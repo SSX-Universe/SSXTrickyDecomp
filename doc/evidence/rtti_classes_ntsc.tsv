@@ -55,7 +55,7 @@ cBezierMan	10cBezierMan	001DB930		003930D8	18	24	1	render/bezierman	6
 cBezierOptionsMenu	18cBezierOptionsMenu	001888B8	cMenu	003891B0	7	1	0		0
 cBlackFadeOverlay	17cBlackFadeOverlay	001BE5E0	cScreenOverlay	0038EE68	18	1	0		0
 cBoarderCache	13cBoarderCache					61	0		0
-cBoarderHandler	15cBoarderHandler	0011F628	cBxSortObjNode,cResetWaitControl,cGetupFromSitControl,cSitAndWaitControl,cSpinControl,cJumpControl,cGateLaunchControl,cGateAnticipateControl,cChangeFakieControl,cCruiseControl,cWipeOutRecoverMotion,cRailSlideMotion			1	0		0
+cBoarderHandler	15cBoarderHandler		cBxSortObjNode,cResetWaitControl,cGetupFromSitControl,cSitAndWaitControl,cSpinControl,cJumpControl,cGateLaunchControl,cGateAnticipateControl,cChangeFakieControl,cCruiseControl,cWipeOutRecoverMotion,cRailSlideMotion			1	0		0
 cBoarderSequence	16cBoarderSequence	0015ABE8	cSkelSequence	00379020	5	1	0		0
 cBoarderState	13cBoarderState	00123278				1	0		0
 cBoolMenuItem	13cBoolMenuItem	0018E6C8	cMenuItem	00389E00	7	1	1	util/menu	5
