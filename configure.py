@@ -45,6 +45,7 @@ CATEGORY_MAP = {
     "bx": "BX engine",
     "lib": "Libs",
     "data": "Data",
+    "_Unknown": "Unknown location",
 }
 
 def clean():

@@ -98,14 +98,340 @@ segments:
       # -- .text
 
       - { type: asm, start: 0x001000, vram: 0x100000, name: lib/sdk/sce/crt0 }
-
+      - [0x5780, cpp, _Unknown/unk_00104780]
+      - { type: asm, start: 0x5790, name: bx/text_00104790 }
+      - [0x7540, cpp, _Unknown/unk_00106540]
+      - { type: asm, start: 0x7548, name: bx/text_00106548 }
+      - [0x7a40, cpp, _Unknown/unk_00106A40]
+      - { type: asm, start: 0x7a48, name: bx/text_00106A48 }
+      - [0x7dc0, cpp, _Unknown/unk_00106DC0]
+      - { type: asm, start: 0x7dc8, name: bx/text_00106DC8 }
+      - [0x9190, cpp, _Unknown/unk_00108190]
+      - { type: asm, start: 0x9198, name: bx/text_00108198 }
+      - [0xbfe0, cpp, _Unknown/unk_0010AFE0]
+      - { type: asm, start: 0xbfe8, name: bx/text_0010AFE8 }
+      - [0xfbc8, cpp, _Unknown/unk_0010EBC8]
+      - { type: asm, start: 0xfbd0, name: bx/text_0010EBD0 }
+      - [0x14738, cpp, _Unknown/unk_00113738]
+      - { type: asm, start: 0x14740, name: bx/text_00113740 }
+      - [0x156a8, cpp, _Unknown/unk_001146A8]
+      - { type: asm, start: 0x156b0, name: bx/text_001146B0 }
+      - [0x15f28, cpp, _Unknown/unk_00114F28]
+      - { type: asm, start: 0x15f30, name: bx/text_00114F30 }
+      - [0x16038, cpp, _Unknown/unk_00115038]
+      - { type: asm, start: 0x16048, name: bx/text_00115048 }
+      - [0x16098, cpp, _Unknown/unk_00115098]
+      - { type: asm, start: 0x160b0, name: bx/text_001150B0 }
+      - [0x1b7a0, cpp, _Unknown/unk_0011A7A0]
+      - { type: asm, start: 0x1b7a8, name: bx/text_0011A7A8 }
+      - [0x23d60, cpp, _Unknown/unk_00122D60]
+      - { type: asm, start: 0x23d98, name: bx/text_00122D98 }
+      - [0x23e50, cpp, _Unknown/unk_00122E50]
+      - { type: asm, start: 0x23e58, name: bx/text_00122E58 }
+      - [0x23fd8, cpp, _Unknown/unk_00122FD8]
+      - { type: asm, start: 0x23ff8, name: bx/text_00122FF8 }
+      - [0x380a8, cpp, _Unknown/unk_001370A8]
+      - { type: asm, start: 0x380c8, name: bx/text_001370C8 }
+      - [0x399c0, cpp, _Unknown/unk_001389C0]
+      - { type: asm, start: 0x399c8, name: bx/text_001389C8 }
+      - [0x3b768, cpp, _Unknown/unk_0013A768]
+      - { type: asm, start: 0x3b788, name: bx/text_0013A788 }
+      - [0x3c670, cpp, _Unknown/unk_0013B670]
+      - { type: asm, start: 0x3c680, name: bx/text_0013B680 }
+      - [0x3c6d8, cpp, _Unknown/unk_0013B6D8]
+      - { type: asm, start: 0x3c6f0, name: bx/text_0013B6F0 }
+      - [0x3c750, cpp, _Unknown/unk_0013B750]
+      - { type: asm, start: 0x3c770, name: bx/text_0013B770 }
+      - [0x3c798, cpp, _Unknown/unk_0013B798]
+      - { type: asm, start: 0x3c7a8, name: bx/text_0013B7A8 }
+      - [0x3c7c0, cpp, _Unknown/unk_0013B7C0]
+      - { type: asm, start: 0x3c7d0, name: bx/text_0013B7D0 }
+      - [0x42188, cpp, _Unknown/unk_00141188]
+      - { type: asm, start: 0x42198, name: bx/text_00141198 }
+      - [0x49d20, cpp, _Unknown/unk_00148D20]
+      - { type: asm, start: 0x49d28, name: bx/text_00148D28 }
+      - [0x4a328, cpp, _Unknown/unk_00149328]
+      - { type: asm, start: 0x4a338, name: bx/text_00149338 }
+      - [0x4a3c0, cpp, _Unknown/unk_001493C0]
+      - { type: asm, start: 0x4a3e8, name: bx/text_001493E8 }
+      - [0x4acc8, cpp, _Unknown/unk_00149CC8]
+      - { type: asm, start: 0x4acd8, name: bx/text_00149CD8 }
+      - [0x4d2b8, cpp, _Unknown/unk_0014C2B8]
+      - { type: asm, start: 0x4d2d0, name: bx/text_0014C2D0 }
+      - [0x4e928, cpp, _Unknown/unk_0014D928]
+      - { type: asm, start: 0x4e930, name: bx/text_0014D930 }
+      - [0x4eba0, cpp, _Unknown/unk_0014DBA0]
+      - { type: asm, start: 0x4eba8, name: bx/text_0014DBA8 }
+      - [0x4ec30, cpp, _Unknown/unk_0014DC30]
+      - { type: asm, start: 0x4ec38, name: bx/text_0014DC38 }
+      - [0x4f830, cpp, _Unknown/unk_0014E830]
+      - { type: asm, start: 0x4f838, name: bx/text_0014E838 }
+      - [0x4fbe8, cpp, _Unknown/unk_0014EBE8]
+      - { type: asm, start: 0x4fbf0, name: bx/text_0014EBF0 }
+      - [0x4fd30, cpp, _Unknown/unk_0014ED30]
+      - { type: asm, start: 0x4fd40, name: bx/text_0014ED40 }
+      - [0x502f0, cpp, _Unknown/unk_0014F2F0]
+      - { type: asm, start: 0x502f8, name: bx/text_0014F2F8 }
+      - [0x50348, cpp, _Unknown/unk_0014F348]
+      - { type: asm, start: 0x50350, name: bx/text_0014F350 }
+      - [0x50400, cpp, _Unknown/unk_0014F400]
+      - { type: asm, start: 0x50408, name: bx/text_0014F408 }
+      - [0x50458, cpp, _Unknown/unk_0014F458]
+      - { type: asm, start: 0x50460, name: bx/text_0014F460 }
+      - [0x504b0, cpp, _Unknown/unk_0014F4B0]
+      - { type: asm, start: 0x504b8, name: bx/text_0014F4B8 }
+      - [0x50508, cpp, _Unknown/unk_0014F508]
+      - { type: asm, start: 0x50510, name: bx/text_0014F510 }
+      - [0x546d8, cpp, _Unknown/unk_001536D8]
+      - { type: asm, start: 0x546f8, name: bx/text_001536F8 }
+      - [0x560c8, cpp, _Unknown/unk_001550C8]
+      - { type: asm, start: 0x560d0, name: bx/text_001550D0 }
+      - [0x560e0, cpp, _Unknown/unk_001550E0]
+      - { type: asm, start: 0x560f0, name: bx/text_001550F0 }
+      - [0x56cc8, cpp, _Unknown/unk_00155CC8]
+      - { type: asm, start: 0x56cd0, name: bx/text_00155CD0 }
+      - [0x65630, cpp, _Unknown/unk_00164630]
+      - { type: asm, start: 0x65638, name: bx/text_00164638 }
+      - [0x68d98, cpp, _Unknown/unk_00167D98]
+      - { type: asm, start: 0x68da0, name: bx/text_00167DA0 }
+      - [0x692d8, cpp, _Unknown/unk_001682D8]
+      - { type: asm, start: 0x692e0, name: bx/text_001682E0 }
+      - [0x6a638, cpp, _Unknown/unk_00169638]
+      - { type: asm, start: 0x6a640, name: bx/text_00169640 }
+      - [0x6e0a8, cpp, _Unknown/unk_0016D0A8]
+      - { type: asm, start: 0x6e0b0, name: bx/text_0016D0B0 }
+      - [0x6ebe0, cpp, _Unknown/unk_0016DBE0]
+      - { type: asm, start: 0x6ebe8, name: bx/text_0016DBE8 }
+      - [0x713b8, cpp, _Unknown/unk_001703B8]
+      - { type: asm, start: 0x713c0, name: bx/text_001703C0 }
+      - [0x72300, cpp, _Unknown/unk_00171300]
+      - { type: asm, start: 0x72308, name: bx/text_00171308 }
+      - [0x740d8, cpp, _Unknown/unk_001730D8]
+      - { type: asm, start: 0x740e0, name: bx/text_001730E0 }
+      - [0x79dc0, cpp, _Unknown/unk_00178DC0]
+      - { type: asm, start: 0x79dc8, name: bx/text_00178DC8 }
+      - [0x7a0b0, cpp, _Unknown/unk_001790B0]
+      - { type: asm, start: 0x7a0b8, name: bx/text_001790B8 }
+      - [0x7cdf0, cpp, _Unknown/unk_0017BDF0]
+      - { type: asm, start: 0x7cdf8, name: bx/text_0017BDF8 }
+      - [0x7d1d0, cpp, _Unknown/unk_0017C1D0]
+      - { type: asm, start: 0x7d1d8, name: bx/text_0017C1D8 }
+      - [0x7ecf0, cpp, _Unknown/unk_0017DCF0]
+      - { type: asm, start: 0x7ed00, name: bx/text_0017DD00 }
+      - [0x7edb0, cpp, _Unknown/unk_0017DDB0]
+      - { type: asm, start: 0x7edc0, name: bx/text_0017DDC0 }
+      - [0x7eed0, cpp, _Unknown/unk_0017DED0]
+      - { type: asm, start: 0x7eee0, name: bx/text_0017DEE0 }
+      - [0x7ef00, cpp, _Unknown/unk_0017DF00]
+      - { type: asm, start: 0x7ef10, name: bx/text_0017DF10 }
+      - [0x829b0, cpp, _Unknown/unk_001819B0]
+      - { type: asm, start: 0x829c8, name: bx/text_001819C8 }
+      - [0x829d8, cpp, _Unknown/unk_001819D8]
+      - { type: asm, start: 0x829e0, name: bx/text_001819E0 }
+      - [0x82a58, cpp, _Unknown/unk_00181A58]
+      - { type: asm, start: 0x82a68, name: bx/text_00181A68 }
+      - [0x82ab8, cpp, _Unknown/unk_00181AB8]
+      - { type: asm, start: 0x82ad0, name: bx/text_00181AD0 }
+      - [0x82b20, cpp, _Unknown/unk_00181B20]
+      - { type: asm, start: 0x82b28, name: bx/text_00181B28 }
+      - [0x83060, cpp, _Unknown/unk_00182060]
+      - { type: asm, start: 0x83070, name: bx/text_00182070 }
+      - [0x853a0, cpp, _Unknown/unk_001843A0]
+      - { type: asm, start: 0x853a8, name: bx/text_001843A8 }
+      - [0x85578, cpp, _Unknown/unk_00184578]
+      - { type: asm, start: 0x85580, name: bx/text_00184580 }
+      - [0x87ba8, cpp, _Unknown/unk_00186BA8]
+      - { type: asm, start: 0x87bb0, name: bx/text_00186BB0 }
+      - [0x88ad0, cpp, _Unknown/unk_00187AD0]
+      - { type: asm, start: 0x88ad8, name: bx/text_00187AD8 }
       - [0x89990, cpp, bx/core/logprint]
-
       - { type: asm, start: 0x899b8, name: bx/unk_rest1 }
-
+      - [0x89ac8, cpp, _Unknown/unk_00188AC8]
+      - { type: asm, start: 0x89ad8, name: bx/text_00188AD8 }
+      - [0x8b818, cpp, _Unknown/unk_0018A818]
+      - { type: asm, start: 0x8b820, name: bx/text_0018A820 }
+      - [0x8fbc8, cpp, _Unknown/unk_0018EBC8]
+      - { type: asm, start: 0x8fbd0, name: bx/text_0018EBD0 }
+      - [0x94058, cpp, _Unknown/unk_00193058]
+      - { type: asm, start: 0x94068, name: bx/text_00193068 }
+      - [0x98ce0, cpp, _Unknown/unk_00197CE0]
+      - { type: asm, start: 0x98cf0, name: bx/text_00197CF0 }
+      - [0xa92e0, cpp, _Unknown/unk_001A82E0]
+      - { type: asm, start: 0xa92e8, name: bx/text_001A82E8 }
+      - [0xa98f8, cpp, _Unknown/unk_001A88F8]
+      - { type: asm, start: 0xa9900, name: bx/text_001A8900 }
+      - [0xaa920, cpp, _Unknown/unk_001A9920]
+      - { type: asm, start: 0xaa928, name: bx/text_001A9928 }
+      - [0xab628, cpp, _Unknown/unk_001AA628]
+      - { type: asm, start: 0xab630, name: bx/text_001AA630 }
+      - [0xaf7a0, cpp, _Unknown/unk_001AE7A0]
+      - { type: asm, start: 0xaf7a8, name: bx/text_001AE7A8 }
+      - [0xb9560, cpp, _Unknown/unk_001B8560]
+      - { type: asm, start: 0xb9568, name: bx/text_001B8568 }
+      - [0xbe308, cpp, _Unknown/unk_001BD308]
+      - { type: asm, start: 0xbe310, name: bx/text_001BD310 }
+      - [0xbf828, cpp, _Unknown/unk_001BE828]
+      - { type: asm, start: 0xbf838, name: bx/text_001BE838 }
+      - [0xc0558, cpp, _Unknown/unk_001BF558]
+      - { type: asm, start: 0xc0568, name: bx/text_001BF568 }
+      - [0xc1048, cpp, _Unknown/unk_001C0048]
+      - { type: asm, start: 0xc1068, name: bx/text_001C0068 }
+      - [0xc19c8, cpp, _Unknown/unk_001C09C8]
+      - { type: asm, start: 0xc19d0, name: bx/text_001C09D0 }
+      - [0xcad50, cpp, _Unknown/unk_001C9D50]
+      - { type: asm, start: 0xcad58, name: bx/text_001C9D58 }
+      - [0xcb308, cpp, _Unknown/unk_001CA308]
+      - { type: asm, start: 0xcb320, name: bx/text_001CA320 }
+      - [0xcb598, cpp, _Unknown/unk_001CA598]
+      - { type: asm, start: 0xcb5a0, name: bx/text_001CA5A0 }
+      - [0xcf3e0, cpp, _Unknown/unk_001CE3E0]
+      - { type: asm, start: 0xcf400, name: bx/text_001CE400 }
+      - [0xd3f50, cpp, _Unknown/unk_001D2F50]
+      - { type: asm, start: 0xd3f60, name: bx/text_001D2F60 }
+      - [0xd3f98, cpp, _Unknown/unk_001D2F98]
+      - { type: asm, start: 0xd3fa0, name: bx/text_001D2FA0 }
+      - [0xd3fc0, cpp, _Unknown/unk_001D2FC0]
+      - { type: asm, start: 0xd3fc8, name: bx/text_001D2FC8 }
+      - [0xd4a48, cpp, _Unknown/unk_001D3A48]
+      - { type: asm, start: 0xd4ac0, name: bx/text_001D3AC0 }
+      - [0xd4ad0, cpp, _Unknown/unk_001D3AD0]
+      - { type: asm, start: 0xd4af0, name: bx/text_001D3AF0 }
+      - [0xd4af8, cpp, _Unknown/unk_001D3AF8]
+      - { type: asm, start: 0xd4b00, name: bx/text_001D3B00 }
+      - [0xd51c8, cpp, _Unknown/unk_001D41C8]
+      - { type: asm, start: 0xd51d8, name: bx/text_001D41D8 }
+      - [0xda8f8, cpp, _Unknown/unk_001D98F8]
+      - { type: asm, start: 0xda900, name: bx/text_001D9900 }
+      - [0xeb1d8, cpp, _Unknown/unk_001EA1D8]
+      - { type: asm, start: 0xeb210, name: bx/text_001EA210 }
+      - [0xeb218, cpp, _Unknown/unk_001EA218]
+      - { type: asm, start: 0xeb238, name: bx/text_001EA238 }
+      - [0xeb2e0, cpp, _Unknown/unk_001EA2E0]
+      - { type: asm, start: 0xeb2f8, name: bx/text_001EA2F8 }
+      - [0xebb88, cpp, _Unknown/unk_001EAB88]
+      - { type: asm, start: 0xebb90, name: bx/text_001EAB90 }
+      - [0x100698, cpp, _Unknown/unk_001FF698]
+      - { type: asm, start: 0x1006a0, name: bx/text_001FF6A0 }
+      - [0x104d38, cpp, _Unknown/unk_00203D38]
+      - { type: asm, start: 0x104d40, name: bx/text_00203D40 }
+      - [0x1132f8, cpp, _Unknown/unk_002122F8]
+      - { type: asm, start: 0x113300, name: bx/text_00212300 }
+      - [0x1133b8, cpp, _Unknown/unk_002123B8]
+      - { type: asm, start: 0x1133c8, name: bx/text_002123C8 }
+      - [0x119e20, cpp, _Unknown/unk_00218E20]
+      - { type: asm, start: 0x119e28, name: bx/text_00218E28 }
+      - [0x11a1b8, cpp, _Unknown/unk_002191B8]
+      - { type: asm, start: 0x11a1c0, name: bx/text_002191C0 }
+      - [0x11c438, cpp, _Unknown/unk_0021B438]
+      - { type: asm, start: 0x11c440, name: bx/text_0021B440 }
+      - [0x11cc60, cpp, _Unknown/unk_0021BC60]
+      - { type: asm, start: 0x11cc68, name: bx/text_0021BC68 }
+      - [0x11d928, cpp, _Unknown/unk_0021C928]
+      - { type: asm, start: 0x11d930, name: bx/text_0021C930 }
+      - [0x136528, cpp, _Unknown/unk_00235528]
+      - { type: asm, start: 0x136530, name: bx/text_00235530 }
+      - [0x136778, cpp, _Unknown/unk_00235778]
+      - { type: asm, start: 0x136780, name: bx/text_00235780 }
+      - [0x13a1c8, cpp, _Unknown/unk_002391C8]
+      - { type: asm, start: 0x13a1d0, name: bx/text_002391D0 }
+      - [0x13ce90, cpp, _Unknown/unk_0023BE90]
+      - { type: asm, start: 0x13ceb0, name: bx/text_0023BEB0 }
+      - [0x13db70, cpp, _Unknown/unk_0023CB70]
+      - { type: asm, start: 0x13db78, name: bx/text_0023CB78 }
+      - [0x13eb08, cpp, _Unknown/unk_0023DB08]
+      - { type: asm, start: 0x13eb10, name: bx/text_0023DB10 }
+      - [0x13ee98, cpp, _Unknown/unk_0023DE98]
+      - { type: asm, start: 0x13eea8, name: bx/text_0023DEA8 }
+      - [0x13fd10, cpp, _Unknown/unk_0023ED10]
+      - { type: asm, start: 0x13fd18, name: bx/text_0023ED18 }
       - [0x141e80, cpp, bx/core/hashname]
-      
       - { type: asm, start: 0x141ef8, name: bx/unk_rest }
+      - [0x146838, cpp, _Unknown/unk_00245838]
+      - { type: asm, start: 0x146840, name: bx/text_00245840 }
+      - [0x151420, cpp, _Unknown/unk_00250420]
+      - { type: asm, start: 0x151428, name: bx/text_00250428 }
+      - [0x1585b0, cpp, _Unknown/unk_002575B0]
+      - { type: asm, start: 0x1585b8, name: bx/text_002575B8 }
+      - [0x15a028, cpp, _Unknown/unk_00259028]
+      - { type: asm, start: 0x15a030, name: bx/text_00259030 }
+      - [0x15e7a0, cpp, _Unknown/unk_0025D7A0]
+      - { type: asm, start: 0x15e7a8, name: bx/text_0025D7A8 }
+      - [0x1619a0, cpp, _Unknown/unk_002609A0]
+      - { type: asm, start: 0x1619a8, name: bx/text_002609A8 }
+      - [0x166c20, cpp, _Unknown/unk_00265C20]
+      - { type: asm, start: 0x166c28, name: bx/text_00265C28 }
+      - [0x166ed0, cpp, _Unknown/unk_00265ED0]
+      - { type: asm, start: 0x166ed8, name: bx/text_00265ED8 }
+      - [0x1722e0, cpp, _Unknown/unk_002712E0]
+      - { type: asm, start: 0x1722e8, name: bx/text_002712E8 }
+      - [0x1722f0, cpp, _Unknown/unk_002712F0]
+      - { type: asm, start: 0x1722f8, name: bx/text_002712F8 }
+      - [0x172308, cpp, _Unknown/unk_00271308]
+      - { type: asm, start: 0x172310, name: bx/text_00271310 }
+      - [0x172320, cpp, _Unknown/unk_00271320]
+      - { type: asm, start: 0x172328, name: bx/text_00271328 }
+      - [0x172338, cpp, _Unknown/unk_00271338]
+      - { type: asm, start: 0x172340, name: bx/text_00271340 }
+      - [0x172350, cpp, _Unknown/unk_00271350]
+      - { type: asm, start: 0x172358, name: bx/text_00271358 }
+      - [0x172368, cpp, _Unknown/unk_00271368]
+      - { type: asm, start: 0x172370, name: bx/text_00271370 }
+      - [0x172380, cpp, _Unknown/unk_00271380]
+      - { type: asm, start: 0x172388, name: bx/text_00271388 }
+      - [0x172390, cpp, _Unknown/unk_00271390]
+      - { type: asm, start: 0x172398, name: bx/text_00271398 }
+      - [0x1723a8, cpp, _Unknown/unk_002713A8]
+      - { type: asm, start: 0x1723d0, name: bx/text_002713D0 }
+      - [0x1723d8, cpp, _Unknown/unk_002713D8]
+      - { type: asm, start: 0x1724c0, name: bx/text_002714C0 }
+      - [0x1773a0, cpp, _Unknown/unk_002763A0]
+      - { type: asm, start: 0x1773b8, name: bx/text_002763B8 }
+      - [0x177418, cpp, _Unknown/unk_00276418]
+      - { type: asm, start: 0x177430, name: bx/text_00276430 }
+      - [0x177460, cpp, _Unknown/unk_00276460]
+      - { type: asm, start: 0x177468, name: bx/text_00276468 }
+      - [0x191dd8, cpp, _Unknown/unk_00290DD8]
+      - { type: asm, start: 0x191de0, name: bx/text_00290DE0 }
+      - [0x1924a0, cpp, _Unknown/unk_002914A0]
+      - { type: asm, start: 0x1924a8, name: bx/text_002914A8 }
+      - [0x194118, cpp, _Unknown/unk_00293118]
+      - { type: asm, start: 0x194120, name: bx/text_00293120 }
+      - [0x194210, cpp, _Unknown/unk_00293210]
+      - { type: asm, start: 0x194220, name: bx/text_00293220 }
+      - [0x19b248, cpp, _Unknown/unk_0029A248]
+      - { type: asm, start: 0x19b258, name: bx/text_0029A258 }
+      - [0x1aac50, cpp, _Unknown/unk_002A9C50]
+      - { type: asm, start: 0x1aac58, name: bx/text_002A9C58 }
+      - [0x1ac910, cpp, _Unknown/unk_002AB910]
+      - { type: asm, start: 0x1ac918, name: bx/text_002AB918 }
+      - [0x1adbe0, cpp, _Unknown/unk_002ACBE0]
+      - { type: asm, start: 0x1adbf0, name: bx/text_002ACBF0 }
+      - [0x1adca8, cpp, _Unknown/unk_002ACCA8]
+      - { type: asm, start: 0x1adcb0, name: bx/text_002ACCB0 }
+      - [0x1ae7d0, cpp, _Unknown/unk_002AD7D0]
+      - { type: asm, start: 0x1ae7d8, name: bx/text_002AD7D8 }
+      - [0x1b7ec0, cpp, _Unknown/unk_002B6EC0]
+      - { type: asm, start: 0x1b7ec8, name: bx/text_002B6EC8 }
+      - [0x1b8bf8, cpp, _Unknown/unk_002B7BF8]
+      - { type: asm, start: 0x1b8c00, name: bx/text_002B7C00 }
+      - [0x1cc828, cpp, _Unknown/unk_002CB828]
+      - { type: asm, start: 0x1cc830, name: bx/text_002CB830 }
+      - [0x1cc9c8, cpp, _Unknown/unk_002CB9C8]
+      - { type: asm, start: 0x1cc9d0, name: bx/text_002CB9D0 }
+      - [0x1d1540, cpp, _Unknown/unk_002D0540]
+      - { type: asm, start: 0x1d1548, name: bx/text_002D0548 }
+      - [0x1dd338, cpp, _Unknown/unk_002DC338]
+      - { type: asm, start: 0x1dd340, name: bx/text_002DC340 }
+      - [0x1e10d8, cpp, _Unknown/unk_002E00D8]
+      - { type: asm, start: 0x1e10e0, name: bx/text_002E00E0 }
+      - [0x1e2130, cpp, _Unknown/unk_002E1130]
+      - { type: asm, start: 0x1e2138, name: bx/text_002E1138 }
+      - [0x1f5548, cpp, _Unknown/unk_002F4548]
+      - { type: asm, start: 0x1f5550, name: bx/text_002F4550 }
+      - [0x1f5d50, cpp, _Unknown/unk_002F4D50]
+      - { type: asm, start: 0x1f5d58, name: bx/text_002F4D58 }
+      - [0x1fc528, cpp, _Unknown/unk_002FB528]
+      - { type: asm, start: 0x1fc538, name: bx/text_002FB538 }
 
       # -- end of text
 
