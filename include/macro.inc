@@ -8,6 +8,26 @@
     \label:
 .endm
 
+# A function entry that is not a symbol's start in splat's view, such as a
+# second entry point falling inside another function.
+.macro alabel label
+    .global \label
+    .type \label, @function
+    \label:
+.endm
+
+# Closes out a function opened with glabel/alabel so it gets a proper ELF size.
+.macro endlabel label
+    .size \label, . - \label
+.endm
+
+# A jump-table target inside a function. Global despite the .L name: most
+# jump tables still sit in the unsplit rodata object, a different file.
+.macro jlabel label
+    .global \label
+    \label:
+.endm
+
 # Closes out a data symbol opened with glabel/dlabel so it gets a proper
 # ELF size (current splat/spimdisasm emits this after every data symbol).
 .macro enddlabel label

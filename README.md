@@ -15,7 +15,7 @@ follows the SSX 3 decomp's process and style.
 
 ## Status
 
-The toolchain is in place and the build matches. Nearly all of the game is still assembly: about 11,700
+The toolchain is in place and the build matches. Nearly all of the game is still assembly: about 9,200
 functions, split out by splat but not yet placed in source files. The game's own RTTI has given 343 class
 names, their vtables and the base classes of 213 of them (`doc/name_sources.md`).
 
@@ -83,7 +83,7 @@ with a plain virtual environment:
 
 ```bash
 $ python3 -m venv .venv && . .venv/bin/activate
-$ pip install splat64==0.34.1 spimdisasm rabbitizer ninja ninja-syntax n64img pygfxd crunch64 mapfile-parser
+$ pip install splat64==0.50.1 spimdisasm rabbitizer ninja ninja-syntax n64img pygfxd crunch64 mapfile-parser
 ```
 
 ## Building

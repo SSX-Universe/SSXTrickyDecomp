@@ -19,6 +19,10 @@ options:
 
   use_legacy_include_asm: False
 
+  # include/macro.inc and include/include_asm.h are hand-maintained; stop splat
+  # (0.35+) from generating its own copies over them.
+  generate_asm_macros_files: False
+
   disasm_unknown: True
   rodata_string_guesser_level: 2
   data_string_guesser_level: 2
@@ -87,7 +91,7 @@ segments:
     type: code
     start: 0x1000
     vram: 0x100000
-    bss_size: 0x50618 # I think?
+    bss_size: 0x50674 # .sbss start (0x3bbb00) to .bss end (0x40c174)
     align: 4
     subalign: null
     subsegments:
