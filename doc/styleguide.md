@@ -1,101 +1,158 @@
-# Style guide
+# Style and naming guide
 
-This is pretty simple.
+How decompiled code in `src/` should look. This is the SSX 3 decomp's guide
+([GlitcherOG/SSX3Decomp](https://github.com/GlitcherOG/SSX3Decomp), `docs/style_guide.md`), adapted for SSX
+Tricky. SSX 3 was built on Tricky's codebase, and its rules were derived from that codebase's real symbols
+(the SSX On Tour PSP debug map and DWARF types, and the SSX 3 prototype asserts), so they describe how this
+code was written better than anything Tricky's stripped executable can show on its own.
 
-## General formatting
+**When a real name is known, always use it, even if it breaks these patterns.** For Tricky that means the
+class names in the game's own RTTI first (`doc/name_sources.md`). The rules below are for choosing names that
+aren't known yet, so that guesses look like the rest of the code.
 
-The SSX codebase and second-party components used Allman brace style, so we're going to stick with that.
+## Files
+
+- One `.cpp` per original translation unit, with the original lower-case file name and directory:
+  `src/bx/core/hashname.cpp`, `src/ai/control/spincontrol.cpp`. File names come from evidence: the `.rodata`
+  translation-unit markers, SSX 3's layout for code both games share, and the few paths in the executables
+  (`gamesock/string_.cpp`, `cmn/hlafile.c`). Keep their spelling, including odd cases.
+- A header with the same name holds the classes of that file: `src/util/menu.h`. Include guards are
+  `DIR_FILE_H` (`UTIL_MENU_H`).
+- Include project headers by path from `src` (`#include "util/menu.h"`). The standard C headers use angle
+  brackets (`#include <string.h>`, `<stdio.h>`, `<stdarg.h>`); stand-ins for those go in `include/`.
+- EA's own C libraries are declared in quoted stand-in headers in `include/`, each wrapping its prototypes in
+  one `extern "C"` block. Add missing prototypes there, never as a loose `extern "C"` in a game source or
+  header. A unit that is entirely C library code can become a `.c` file when it is split.
+
+## Second-party libraries (REAL, SND, SPCH, the file library)
+
+These were written by other EA teams, mostly in C, and keep their own style: functions are
+`<COMPONENT in upper case>_<name in lower case>`, such as `SND_initsys`, `FILE_load`, `FILE_loadpack`,
+`MEM_fill`. SPCH is mostly C++ but exposes the same C-style interface. Don't restyle them to match game code.
+
+## Type names
+
+| Kind | Prefix | Examples |
+|---|---|---|
+| Class (has methods, often virtuals) | `c` | `cErrorMenu`, `cBoarder`, `cSpinControl` |
+| Plain struct / record / value type | `t` | `tARGB`, `tPS2DrawState`, `tBigSwizzler` |
+| Enum | `e` (newer code) or `t` (older code) | `eInputStates`, `tMenuKeys`, `tMIR` |
+| Engine / platform library class | `cBX`, `cBx`, `bx`, `cPS2` | `cBXAudio`, `cBxCache`, `bxSphereTree`, `cPS2MemCard` |
+
+- Types nested in a class keep the same prefixes.
+- Plural or role nouns for managers: `...Man` (`cAppMan`, `cLightMan`, `cSnowFallMan`), `...Handler`,
+  `...State`, `...Control`, `...Motion`, `...Overlay`, `...Load`, `...Node`.
+- **Tricky calls the rider a boarder** (`cBoarder`, `cBoarderState`, `cBoarderHandler`, `cBoarderCache`) where
+  SSX 3 has `cRider`. Use the Tricky name; don't carry `Rider` back.
+- Platform classes carry the platform in their name: `cPS2GridMesh`, `cPS2MemCard` here, `cNGCGridMesh` on
+  GameCube, `cXBoxGraphicsMan` on Xbox. A class name with direct evidence (RTTI) always wins over this rule.
+
+## Members
+
+- **Data members are PascalCase with no prefix:** `MenuDepth`, `FocusItem`, `Items`, `NumItems`,
+  `CurrentToken`. This is by far the most common style in the real symbols.
+- Counts are `NumX`, maxima `MaxX`, flags `IsX`/`HasX` or a plain adjective (`Active`, `Human`, `Local`,
+  `Disabled`).
+- Linked lists use `Next`/`Prev`, and a list owner uses `Head`/`Tail` or `List`.
+- Some later code uses `m`/`m_`/`b` prefixes (`m_missionSet`, `mNextLocation`). Keep those where evidence
+  gives them; don't invent new ones.
+- Singletons are a static member called `instance`, or a global `TheX`.
+
+## Functions
+
+- **Methods are camelCase** in most systems: `getFocus`, `onGainFocus`, `addItem`, `removeHead`. About 80% of
+  the methods in the successor codebase use this style.
+- **Some subsystems use PascalCase methods.** Tricky's own strings show it in the engine layer:
+  `cApplication::Purge`, `Cstring::Set`, `tBigSwizzler::PixMap`. In SSX 3 it is audio, the graphics managers and
+  the script engines. Follow the style of the class you're in.
+- Common verbs: `init`/`purge` (set up / free everything), `reset`, `update`, `render`/`preRender`, `input`,
+  `load`/`unload`, `add`/`rem`, `find`, `lookup`, `create`/`destroy`, `read`/`write`.
+- Accessors: `getX`/`setX`, `isX`/`hasX`. One-line accessors are inline in the header.
+- Event handlers start with `on`: `onGainFocus`, `onLoseFocus`, `onCommand`, `onChange`.
+- Free functions are camelCase or follow their library's style: C libraries keep their own (`memcpy`,
+  `SND_initsys`), the BX engine layer uses `BX`/`bx` prefixes.
+
+## Constants and enumerators
+
+The original code uses several enumerator styles. Match the enum you're extending; for new guesses, prefer
+`k` + PascalCase:
+
+| Style | Examples |
+|---|---|
+| `k` + PascalCase | `kMenuKeyUp`, `kTokenSemicolon` |
+| `k` + group + `_` + name | `kIS_MenuLeft`, `kButtonModifier_Held` |
+| Upper-case group prefix | `MIR_PopMenu`, `MIGF_FromOutside`, `bxA_FALLRECOVER` |
+
+Magic numbers that have a known meaning become named enumerators or are explained in a comment.
+
+## Unknown names
+
+- Keep `func_XXXXXXXX` / `D_XXXXXXXX` names until there is evidence for a real one. Don't invent names to make
+  code look finished.
+- A name carried back from SSX 3 is a candidate: adopt it only when the Tricky function does the same job, and
+  say in the commit where it came from (`doc/name_sources.md` has the rules).
+- When you must name something yourself (a local variable, a parameter, a member no source names), pick a
+  plain descriptive name in the style above. For a member whose purpose is unknown, use its offset:
+  `int Unknown94;` or `char Unknown04[0xA8];`, with a comment saying what is known.
+- A wrapper doesn't take the name of the function it calls.
+- Record unnamed functions and globals in `doc/unnamed_symbols.md`.
+
+## Code layout
 
 ```cpp
-if(i == 2)
+// What the function does, when that isn't obvious from its name.
+tMIR cBoolMenuItem::input()
 {
-    // Do something
+    tMIR result = cMenuItem::input();
+
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
+
+    if (getKey() == kMenuKeySelect) {
+        *Flag = !*Flag;
+        Menu->onChange(this);
+    }
+    return result;
 }
 ```
 
-## Naming
-
-The SSX codebase tends to be a bit all over the place naming wise.
-
-## For second-party components (REAL, SND, SPCH)
-
-<!-- TODO: Finish this. REAL/SND code style is largely very different, since it was written by multiple differing teams and at ~2000 was about 5-6 years old. -->
-
-Second party components largely written in C (or being started to be refactored in C++) name their functions like `[component in uppercase]_[name in lowercase]`.
-
-e.g: `SND_initsys` etc etc.
-
-SPCH is primairly C++ but also uses this C interface pattern.
-
-## For SSX code
-
-Variables use a subset of Systems Hungarian, with some changes. (Function parameters seem to randomly choose to use Hungarian notation or not, so you can worry about using it less there.)
-
-The advised subset is something like this:
-
-| Prefix | Meaning            | Example            |
-| ------ | ------------------ | ------------------ |
-| `p`    | pointer            | `void* pThing;`    |
-| `i`    | integer            | `int iCount;`      |
-| `s`    | short              | `tInt16 sUnk;`     |
-| `u`    | unsigned (integer) | `tUint32 uiThing;` |
-| `sz`   | ASCII string       | `char* pszItem;`   |
-
-Types are marked in camel case:
-
-| Prefix | Meaning          | Example          |
-| ------ | ---------------- | ---------------- |
-| `e`    | `enum`           | `eValue`         |
-| `t`    | `typedef struct` | `tDrawInfo`      |
-| `c`    | `class`          | `cBezierManager` |
-
-There are also special prefixes for variables used in certain cases:
-
-| Prefix | Meaning                                      | Example             |
-| ------ | -------------------------------------------- | ------------------- |
-| `m`    | class member                                 | `void* mpData`      |
-| `g`    | global                                       | `int gCounter`      |
-| `The`  | global also (seems to mostly be for classes) | `cThing* TheThing;` |
-
-Function names are Pascal case regardless of scope (either namespace or class member).
-
-Note that Asyncsys uses second party function naming for.. some reason.
-
-## Examples
-
-A good example of code which follows the style:
-
-```cpp
-class cManager
-{
-public:
-    BX_REAL_ALLOCATED("Manager");
-
-    cManager(int param)
-    {
-
-    }
-
-    // does something.
-    void DoThing();
-};
-
-void cManager::DoThing()
-{
-    return;
-}
-```
-
-A bad example, which will need to be altered.
-
-```cpp
-class CManager {
-    public:
-
-    CManager(int Param) {}
-
-    void do_Thing() {
-
-    }
-};
-```
+- 4-space indents, no tabs. Function braces go on their own line; control-statement braces go on the same
+  line, and they are always used, even for one statement.
+- Use `0` for null pointers (pre-C++11; there's no `nullptr`) and `true`/`false` for `bool`.
+- Float literals have an `f` suffix (`0.0f`, `1.0f`).
+- Float constants usually come from folded math in the original source, so write the natural expression
+  (`180.0f / kPi`, `kPi / 2.0f`) and check its bits against the retail constant. A hand-typed decimal can be
+  one bit off, and objdiff doesn't compare float constants. Parenthesise the constant part:
+  `x * 180.0f / kPi` doesn't fold. Use an exact long literal only when no natural expression gives the retail
+  bits.
+- String literals are byte-for-byte the retail string; objdiff doesn't compare them either. Write control
+  characters as escapes (`"\n"`), never as a raw line break inside the literal.
+- Inline asm is allowed **only in shared math headers**, for EE FPU and VU0 instructions the compiler can't
+  generate, when retail shows that exact sequence inlined in compiled code. Each such helper needs a full
+  rebuild with no lost matches and a note in `doc/problematic_functions.md`. No inline asm to force code
+  generation in game code.
+- Use C++ casts in new code: `static_cast` between related classes, `reinterpret_cast` for pointer/integer
+  reinterpretation. Avoid C-style casts.
+- Keep the statement order needed for a match, but otherwise write the most natural form. Split long
+  conditions over lines at `&&`/`||`.
+- Headers list members in offset order with offset comments (`/* 0x48 */ tMenuKeys Key;`) and mark where the
+  vtable pointer sits (`/* 0x10 */ // vtable pointer`). Put the size of the class in its comment.
+- Declare virtual functions in the order of the retail vtable (`doc/evidence/vtables_ntsc.tsv` lists every
+  slot), and declare the bases the RTTI gives a class, even when only one member is used.
+- Inline functions that retail also has as out-of-line copies keep their inline body in the header, emitted
+  through `#pragma interface` in the header and `#pragma implementation` in the one unit that holds the
+  copies. Don't re-declare such a function without its body and define it in the `.cpp`: other units would
+  stop inlining it.
+- A class derived from one with a virtual destructor declares its own destructor, even an empty one;
+  otherwise the compiler emits an implicit destructor that shows up as a new partial.
+- A function that doesn't fully match keeps a one-line comment above it with its match percentage and a
+  pointer to its entry in `doc/problematic_functions.md`.
+- Comments explain intent or something non-obvious. Don't narrate the code line by line, and don't leave
+  decompiler leftovers (`param_1`, `uVar3`, `// WARNING`).
+- Use C++ the way this compiler era did: classes with access specifiers, `virtual`, references, inline
+  accessors, `new`/`delete`. No templates beyond what the original uses, no STL.
+- **RTTI and exceptions.** Tricky was compiled with RTTI on (every polymorphic class has a type-info function),
+  which SSX 3 was not. That is a compiler setting, not a licence to use it: write `typeid` or `dynamic_cast`
+  only where the retail assembly calls the runtime for one. Whether game code was built with exceptions on is
+  not settled; don't write `try`/`throw` unless the assembly shows it.

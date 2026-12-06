@@ -1,33 +1,59 @@
-# SSX Tricky
+# SSX Tricky (2001) decompilation
 
-This is a work-in-progress decompilation of SSX Tricky for the PlayStation 2.
+A work-in-progress **matching decompilation** of SSX Tricky for the PlayStation 2: C++ source that compiles,
+with the original compiler, into a byte-identical copy of the game's executable. The target is the NTSC-U
+release (`SLUS_203.26`, SHA-1 `45e9fd5fa4c0b30ffbd4155a9e256d5eabc65d23`). Other regions and platforms may
+follow once NTSC-U is done.
 
-This project builds the NTSC-U version of the game (`SLUS_203.26`). Other regions and versions may be considered once NTSC-U has been completed and matched.
+The game was written in C++, so the decompiled code is C++ too: classes, member functions, constructors and
+destructors, with the original names wherever they can be recovered. This repository contains no game assets
+and no original code; you need your own copy of the game to build it.
+
+It is the sister project of the [SSX 3 decompilation](https://github.com/GlitcherOG/SSX3Decomp). SSX 3 was
+built on Tricky's codebase, so the two share an engine, a file layout and many class names, and this project
+follows the SSX 3 decomp's process and style.
+
+## Status
+
+The toolchain is in place and the build matches. Nearly all of the game is still assembly: about 11,700
+functions, split out by splat but not yet placed in source files. The game's own RTTI has given 343 class
+names, their vtables and the base classes of 213 of them (`doc/name_sources.md`).
+
+## How it is developed
+
+This project is developed with AI agents (Claude) working under review, in the same way as the SSX 3
+decompilation. An agent takes one function at a time and writes C++ for it; the work counts only when the
+compiled result matches the retail instructions, and nothing lands on `main` until it has been checked
+against the byte-identical build and read by a reviewer. Hand-written contributions are welcome under the same
+rules. See `doc/manager_brief.md` for the process.
+
+## Where the names come from
+
+Names and file layout are taken only from evidence. Nothing is invented: a function, variable or field with no
+known name keeps a placeholder (`func_XXXXXXXX`, `D_XXXXXXXX`, `UnknownXX`).
+
+| Source | What it gives |
+|---|---|
+| **The game's own RTTI** | The original class names, the class hierarchy, every vtable and its virtual functions, and markers for where each source file's data begins and ends |
+| **The SSX 3 decompilation** | Method, member and source-file names for code both games share. A candidate, never proof: the Tricky assembly decides |
+| **The other Tricky builds** (PAL, Korea, the Jampack demo, GameCube, Xbox) | Cross-checks, platform class names and a few EA library names |
+
+The details and the rules for carrying a name back from SSX 3 are in `doc/name_sources.md`.
 
 ## Setup
 
 You will need:
 
-- a Linux system that can run 32 bit applications. WSL2 should work as well.
-  The compiler in `tools/cc` is a 32 bit i386 binary.
-- Python 3.13, with pipenv
-- A NTSC-U disc image (obtained legally)
+- a Linux system that can run 32 bit applications. WSL2 works. The compiler in `tools/cc` is a 32 bit i386
+  binary.
+- Python 3.13 or newer, and `ninja`
+- an NTSC-U disc image (obtained legally)
 
-### Arch Linux
+Arch Linux: `# pacman -S lib32-gcc-libs`. Debian/Ubuntu: `# apt install -y ninja-build python3-venv`.
+Fedora: `# dnf install -y ninja-build glibc.i686`.
 
-`# pacman -S lib32-gcc-libs`
-
-### Debian/Ubuntu
-
-`# apt install -y pipenv ninja-build`
-
-### Fedora
-
-`# dnf install -y python3.13 ninja-build glibc.i686`
-
-Fedora does not package pipenv; install it with `pip install --user pipenv` or `uv tool install pipenv`.
-
-Make a `disc` directory in the root of this repository, and copy the files from the NTSC-U game disc. Only `disc/SLUS_203.26` is needed to build; the rest of the disc is for asset work later.
+Make a `disc` directory in the root of this repository, and copy the files from the NTSC-U game disc. Only
+`disc/SLUS_203.26` is needed to build; the rest of the disc is for asset work later.
 
 If what you have is a disc image rather than loose files, pull just the executable out of it:
 
@@ -38,44 +64,60 @@ $ sha1sum disc/SLUS_203.26
 45e9fd5fa4c0b30ffbd4155a9e256d5eabc65d23  disc/SLUS_203.26
 ```
 
-Keep the image itself outside the working tree; `disc/` and the usual disc-image extensions are ignored.
+Keep the image itself outside the working tree; `disc/`, `disc_*/` and the usual disc-image extensions are
+ignored. Executables of other builds, kept for reference, go in `disc_*/` folders (`doc/name_sources.md` lists
+them).
 
-Download the toolchain -- the decompals binutils and ee-gcc 2.9, both pinned
-and checked against a sha256:
+Download the toolchain, the decompals binutils and ee-gcc 2.9, both pinned and checked against a sha256:
 
 ```bash
 $ ./download.sh
 ```
 
-Neither lives in the repository. Re-running is a no-op once the versions on disk
-match the pins; delete `tools/binutils` or `tools/cc/ee-991111-01` to force a
-re-download. See `tools/cc/README.md` for where the compiler comes from and
-under what terms.
+Neither lives in the repository. Re-running is a no-op once the versions on disk match the pins; delete
+`tools/binutils` or `tools/cc/ee-991111-01` to force a re-download. See `tools/cc/README.md` for where the
+compiler comes from and under what terms.
 
-Setup a venv for splat:
+Set up Python for splat, either with pipenv (`pipenv install`, then prefix commands with `pipenv run`) or
+with a plain virtual environment:
 
 ```bash
-$ pipenv install
+$ python3 -m venv .venv && . .venv/bin/activate
+$ pip install splat64==0.34.1 spimdisasm rabbitizer ninja ninja-syntax n64img pygfxd crunch64 mapfile-parser
 ```
-
-`pipenv run ./configure.py` ultimately does the setup.
 
 ## Building
 
-`ninja` should do the trick.
+```bash
+$ ./configure.py && ninja
+```
 
-The build is correct when the rebuilt image is byte-identical to the disc's executable, which `ninja` checks for you against `config/checksum.sha1`. Pass `--skip-checksum` to `configure.py` while you are deliberately mid-change.
+The build is correct when the rebuilt image is byte-identical to the disc's executable, which `ninja` checks
+for you against `config/checksum.sha1` (`out/SLUS_203.26: OK`). Pass `--skip-checksum` to `configure.py` while
+you are deliberately mid-change, and `-c` to re-split from scratch after changing `config/us/symbol_addrs.txt`.
 
 ## Tools
 
 | | |
 | --- | --- |
-| `pipenv run python -m mapfile_parser first_diff out/SLUS_203.26.map disc/SLUS_203.26` | report the first byte that diverges from the disc's executable, and which symbol it is in |
+| `python -m mapfile_parser first_diff out/SLUS_203.26.map disc/SLUS_203.26` | report the first byte that diverges from the disc's executable, and which symbol it is in |
 | `tools/compdb` | write `compile_commands.json` for clangd |
 | `./configure.py --objects` | build objects twice, into `obj/target` and `obj/current`, and write `objdiff.json` |
+| `tools/rtti_extract.py`, `tools/rtti_verify.py`, `tools/rtti_symbols.py` | recover classes, vtables and file markers from the game's RTTI, check them, and write the names into the symbol list |
 
 ## Documentation
 
-- `doc/styleguide.md` -- naming and formatting, following the original codebase.
-- `doc/manager_brief.md` -- for whoever runs the project: state, open decisions, process, style and tooling, adapted from the SSX 3 decomp.
-- `doc/name_sources.md` -- where names come from: the game's own RTTI, the SSX 3 decomp, and the other builds.
+- `doc/styleguide.md`: naming and formatting, adapted from the SSX 3 decomp's guide.
+- `doc/manager_brief.md`: for whoever runs the project: state, open decisions, process and tooling.
+- `doc/name_sources.md`: where names come from and how far to trust each source.
+
+## Credits and licence
+
+This project was started from [ssxdecomp/ssxtricky](https://github.com/ssxdecomp/ssxtricky), which set up the
+build, the compiler and the first names. That project is separate and has its own rules for contributions;
+work from this repository is not offered to it.
+
+The project's own source code, tools and documentation are licensed under the GNU General Public License
+v3.0; see `LICENSE`. The files inherited from the upstream project were published there without a licence
+file. The licence covers this repository's contents only. SSX Tricky itself, its code, assets
+and trademarks belong to Electronic Arts, and nothing here grants any right to them.

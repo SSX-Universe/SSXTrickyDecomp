@@ -43,7 +43,9 @@ Build, from the repo root in WSL:
 ## 3. State today
 
 - **Toolchain stage.** The build matches. About 11,700 functions (2.1 MB of code) are split out as assembly in
-  three big `asm` segments; two small C++ files exist (`src/bx/core/logprint.cpp`, `hashname.cpp`).
+  three big `asm` segments (11,705 by splat's split: 4,394 are called directly, 4,853 are reached only through
+  a pointer, and 2,458 have no reference found, so some of those may be false splits; the count includes the
+  Sony SDK and EA libraries); two small C++ files exist (`src/bx/core/logprint.cpp`, `hashname.cpp`).
 - **Names.** `config/us/symbol_addrs.txt` has 300 upstream names (hand-given, C style such as
   `cPadCache__ReadPads`) plus 313 type-info functions and 232 vtables recovered from the game's own RTTI.
 - **Class evidence.** 343 class names, base classes for 213, 350 vtables, and the owning class of 1,637 of the
@@ -56,22 +58,25 @@ Build, from the repo root in WSL:
 
 These block the work or change how it runs. Each has a recommendation.
 
-1. **The LLM policy.** `doc/llm_policy.md` came from upstream and says the project accepts no purely
-   LLM-generated code. If agents are going to decompile here, as they do for SSX 3, that file has to be replaced
-   with this repo's own policy, and nothing from here can be offered back to upstream. *Recommended:* replace
-   it, and say plainly in the README that this repo is developed with AI agents under review.
-2. **Licence.** Upstream has no licence file, so its 21 commits carry no stated terms. *Recommended:* ask
-   upstream, or keep the repo private until that is settled.
-3. **Symbol names: mangled or C style.** Upstream writes `cPadCache__ReadPads`. SSX 3 uses the compiler's own
+Settled by the owner on 2026-12-07:
+
+- **LLM policy.** Upstream's `doc/llm_policy.md` (no purely LLM-generated code) is removed. The README now says
+  the project is developed with AI agents under review. Nothing from here is offered back to upstream, which
+  keeps that policy.
+- **Licence.** GPL-3.0 (`LICENSE`), as on the owner's other SSX projects. Upstream published its 21 commits
+  without a licence file, so the terms of those inherited files are still unstated; keep the repo private
+  until upstream has been asked.
+- **Style guide.** `doc/styleguide.md` is now the SSX 3 guide, adapted for Tricky (section 7).
+
+Still open:
+
+1. **Symbol names: mangled or C style.** Upstream writes `cPadCache__ReadPads`. SSX 3 uses the compiler's own
    GCC mangled names (`ReadPads__9cPadCache`), which is what makes member functions compile and compare as real
    C++. The RTTI names already added are mangled. *Recommended:* mangled names throughout, converting the 300
    upstream ones as their classes are confirmed.
-4. **Which style guide rules.** `doc/styleguide.md` (upstream) and the SSX 3 guide disagree on braces, member
-   prefixes and method case; section 7 lists the differences. *Recommended:* the SSX 3 rules, because they
-   were derived from the real symbols of this codebase's successor, with the real name always winning.
-5. **Pushing.** For Star Trek the rule is commit locally and push only when asked. *Recommended:* the same
+2. **Pushing.** For Star Trek the rule is commit locally and push only when asked. *Recommended:* the same
    here, pushing after each reviewed batch.
-6. **Keeping up with upstream.** *Recommended:* fetch `upstream` now and then and cherry-pick toolchain fixes
+3. **Keeping up with upstream.** *Recommended:* fetch `upstream` now and then and cherry-pick toolchain fixes
    only; the two projects will diverge quickly on names and layout.
 
 ## 5. Rules that don't bend
@@ -145,10 +150,12 @@ the byte-identical build, rolling back on failure.
 
 ## 7. Style
 
-When a real name is known, use it, even if it breaks the pattern. The rules below are for names that aren't
-known yet, so guesses look like the rest of the code.
+`doc/styleguide.md` is the rule book: the SSX 3 guide, adapted for Tricky. When a real name is known, use it,
+even if it breaks the pattern; the rules are for names that aren't known yet, so guesses look like the rest of
+the code. The table shows the main rules and where they differ from the upstream guide they replaced, since
+the 300 upstream names and the two existing C++ files were written to that older guide.
 
-| Topic | Rule (from SSX 3) | Upstream `doc/styleguide.md` says |
+| Topic | Rule | The replaced upstream guide said |
 |---|---|---|
 | Files | One `.cpp` per original translation unit, original lower-case name and directory; header of the same name; include guard `DIR_FILE_H` | Not covered |
 | Types | `c` class, `t` struct, `e` or `t` enum, `cBX`/`cBx`/`cPS2` for engine and platform classes | Same prefixes |
