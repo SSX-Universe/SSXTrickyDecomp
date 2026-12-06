@@ -77,4 +77,5 @@ The build is correct when the rebuilt image is byte-identical to the disc's exec
 ## Documentation
 
 - `doc/styleguide.md` -- naming and formatting, following the original codebase.
+- `doc/manager_brief.md` -- for whoever runs the project: state, open decisions, process, style and tooling, adapted from the SSX 3 decomp.
 - `doc/name_sources.md` -- where names come from: the game's own RTTI, the SSX 3 decomp, and the other builds.
