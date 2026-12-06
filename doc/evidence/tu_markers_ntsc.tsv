@@ -1,0 +1,819 @@
+index	rodata_start	rodata_end	text_first	text_last	funcs_referencing	classes	ssx3_files
+0	0035F700	0035F931	00102800	00102800	1	cSoundManager,cLessonStateHandler,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cWipeOutRecoverControl	bx/appman:2,sound/ps2soundman:1
+1	0035F931	0035F997			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+2	0035F997	0035FAA1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+3	0035FAA1	0035FB0C			0	cResetWaitControl	
+4	0035FB0C	0035FB89			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+5	0035FB89	0035FBE8			0	cWipeOutRecoverMotion	
+6	0035FBE8	0035FC43			0	cRailSlideMotion	
+7	0035FC43	0035FEBC	002DE108	002DE108	1	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+8	0035FEBC	00360071	001055F0	00309250	27	cMemCard,cSoundManager,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cLessonStateHandler,cAppMan,cLoadModule,cGameModule,cExecutionMan,cWipeOutRecoverControl	bx/appman:2,sound/ps2soundman:1
+9	00360071	003600D7	0011F770	002EA480	3	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+10	003600D7	003601E1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+11	003601E1	0036024C			0	cResetWaitControl	
+12	0036024C	003602C9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+13	003602C9	00360328			0	cWipeOutRecoverMotion	
+14	00360328	00360383			0	cRailSlideMotion	
+15	00360383	003605FC			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+16	003605FC	00360719	00105BC0	00105D80	2	cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cWipeOutRecoverControl	sound/ps2soundman:1
+17	00360719	0036077F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+18	0036077F	00360889			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+19	00360889	003608F4			0	cResetWaitControl	
+20	003608F4	00360971			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+21	00360971	003609D0			0	cWipeOutRecoverMotion	
+22	003609D0	00360A2B			0	cRailSlideMotion	
+23	00360A2B	00360D71			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cLessonStateHandler,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cWipeOutRecoverControl	bx/appman:2
+24	00360D71	00360DD7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+25	00360DD7	00360EE1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+26	00360EE1	00360F4C			0	cResetWaitControl	
+27	00360F4C	00360FC9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+28	00360FC9	00361028			0	cWipeOutRecoverMotion	
+29	00361028	00361083			0	cRailSlideMotion	
+30	00361083	0036133C			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+31	0036133C	00361481	00106668	00106668	1	cMemCard,cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cAppMan,cLoadModule,cGameModule,cExecutionMan,cLessonStateHandler,cWipeOutRecoverControl	bx/appman:2,sound/ps2soundman:1
+32	00361481	003614E7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+33	003614E7	003615F1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+34	003615F1	0036165C			0	cResetWaitControl	
+35	0036165C	003616D9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+36	003616D9	00361738			0	cWipeOutRecoverMotion	
+37	00361738	00361793			0	cRailSlideMotion	
+38	00361793	00361A0C			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+39	00361A0C	00361A41	00107628	00107628	1	cWipeOutRecoverControl	
+40	00361A41	00361AA7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+41	00361AA7	00361BB1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+42	00361BB1	00361C1C			0	cResetWaitControl	
+43	00361C1C	00361C99			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+44	00361C99	00361CF8			0	cWipeOutRecoverMotion	
+45	00361CF8	00361D53			0	cRailSlideMotion	
+46	00361D53	00362029			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cAppMan,cLoadModule,cGameModule,cExecutionMan,cWipeOutRecoverControl	bx/appman:2
+47	00362029	0036208F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+48	0036208F	00362199			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+49	00362199	00362204			0	cResetWaitControl	
+50	00362204	00362281			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+51	00362281	003622E0			0	cWipeOutRecoverMotion	
+52	003622E0	0036233B			0	cRailSlideMotion	
+53	0036233B	003625B4			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+54	003625B4	00362659	00108378	00108378	1	cLoadModule,cGameModule,cExecutionMan,cSoundManager,cWipeOutRecoverControl	bx/appman:1,sound/ps2soundman:1
+55	00362659	003626BF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+56	003626BF	003627C9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+57	003627C9	00362834	00113FC8	00113FC8	1	cResetWaitControl	
+58	00362834	003628B1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+59	003628B1	00362910			0	cWipeOutRecoverMotion	
+60	00362910	0036296B			0	cRailSlideMotion	
+61	0036296B	00362BE4			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+62	00362BE4	00362C71			0	cSoundManager,cMemCard,cAppMan,cLoadModule,cGameModule,cExecutionMan,cWipeOutRecoverControl	bx/appman:2,sound/ps2soundman:1
+63	00362C71	00362CD7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+64	00362CD7	00362DE1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+65	00362DE1	00362E4C			0	cResetWaitControl	
+66	00362E4C	00362EC9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+67	00362EC9	00362F28			0	cWipeOutRecoverMotion	
+68	00362F28	00362F83			0	cRailSlideMotion	
+69	00362F83	00363219			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cWipeOutRecoverControl	
+70	00363219	0036327F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+71	0036327F	00363389			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+72	00363389	003633F4			0	cResetWaitControl	
+73	003633F4	00363471			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+74	00363471	003634D0			0	cWipeOutRecoverMotion	
+75	003634D0	0036352B			0	cRailSlideMotion	
+76	0036352B	003637A4			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+77	003637A4	003637E1			0	cSoundManager,cWipeOutRecoverControl	sound/ps2soundman:1
+78	003637E1	00363847			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+79	00363847	00363951			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+80	00363951	003639BC			0	cResetWaitControl	
+81	003639BC	00363A39			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+82	00363A39	00363A98			0	cWipeOutRecoverMotion	
+83	00363A98	00363AF3			0	cRailSlideMotion	
+84	00363AF3	00363DAC			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+85	00363DAC	00363E71			0	cLessonStateHandler,cSoundManager,cTexFlip,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cWipeOutRecoverControl	sound/ps2soundman:1
+86	00363E71	00363ED7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+87	00363ED7	00363FE1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+88	00363FE1	0036404C			0	cResetWaitControl	
+89	0036404C	003640C9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+90	003640C9	00364128			0	cWipeOutRecoverMotion	
+91	00364128	00364183			0	cRailSlideMotion	
+92	00364183	0036443C			0	SphereTreeBufCache,cCourseResolve,cErrorMenu,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+93	0036443C	0036492D	00110BF8	0017E148	37	cLessonStateHandler,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cSoundManager,cTexFlip,cPostAI,cPreAI,cAI	sound/ps2soundman:1,ai/ai:1
+94	0036492D	00364A31	00114CD0	00115048	2	cEndRaceHandler,cRaceHandler,cStartRaceHandler,cCountdownHandler,cSelectLessonHandler,cPreRaceHandler,cAIStateHandler,cBdrLoad,cMemCard,cWipeOutRecoverControl	ai/aistate:4
+95	00364A31	00364A97			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+96	00364A97	00364BA1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+97	00364BA1	00364C0C			0	cResetWaitControl	
+98	00364C0C	00364C89			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+99	00364C89	00364CE8			0	cWipeOutRecoverMotion	
+100	00364CE8	00364D43			0	cRailSlideMotion	
+101	00364D43	00364E28			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+102	00364E28	0036504A	00114C00	0017E148	2	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cAIState	
+103	0036504A	00365149	00115100	001151FC	2	cSoundManager,cMemCard,cWipeOutRecoverControl	sound/ps2soundman:1
+104	00365149	003651AF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+105	003651AF	003652B9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+106	003652B9	00365324			0	cResetWaitControl	
+107	00365324	003653A1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+108	003653A1	00365400			0	cWipeOutRecoverMotion	
+109	00365400	0036545B			0	cRailSlideMotion	
+110	0036545B	0036576C			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+111	0036576C	00365899	00116650	0017E148	3	cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cTexFlip,cAIWorld,cMemCard,cWipeOutRecoverControl	sound/ps2soundman:1
+112	00365899	003658FF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+113	003658FF	00365A09			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+114	00365A09	00365A74			0	cResetWaitControl	
+115	00365A74	00365AF1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+116	00365AF1	00365B50			0	cWipeOutRecoverMotion	
+117	00365B50	00365BAB			0	cRailSlideMotion	
+118	00365BAB	00365FA1			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve	bx/appman:4
+119	00365FA1	003677D2	00116828	00122FF8	41	cLessonStateHandler,cMemCard,cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cBoarderHandler	sound/ps2soundman:1
+120	003677D2	0036794F	0011F628	00122740	13	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+121	0036794F	00367A59	00120E78	001214B8	6	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+122	00367A59	00367AC4	00121860	00121AE0	3	cResetWaitControl	
+123	00367AC4	00367B41	00121C18	00121E98	3	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+124	00367B41	00367BA0	00122108	00122388	3	cWipeOutRecoverMotion	
+125	00367BA0	00367BFB	001224C0	00122740	3	cRailSlideMotion	
+126	00367BFB	00367F59	00122878	00123020	5	SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cBoarderState,cReplayRecordHeader,cAirMotionState,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cWipeOutRecoverControl	bx/appman:2
+127	00367F59	00367FBF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+128	00367FBF	003680C9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+129	003680C9	00368134			0	cResetWaitControl	
+130	00368134	003681B1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+131	003681B1	00368210			0	cWipeOutRecoverMotion	
+132	00368210	0036826B			0	cRailSlideMotion	
+133	0036826B	00368524			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+134	00368524	003685B9	00124DD0	00124DD0	1	cLessonStateHandler,cSoundManager,cMemCard,cTexFlip,cWipeOutRecoverControl	sound/ps2soundman:1
+135	003685B9	0036861F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+136	0036861F	00368729			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+137	00368729	00368794			0	cResetWaitControl	
+138	00368794	00368811			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+139	00368811	00368870			0	cWipeOutRecoverMotion	
+140	00368870	003688CB			0	cRailSlideMotion	
+141	003688CB	00368BDC			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+142	00368BDC	00368E21	00126FC0	00126FC0	1	cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cLessonStateHandler,cAppMan,cLoadModule,cGameModule,cExecutionMan,cSoundManager,cWipeOutRecoverControl	bx/appman:2,sound/ps2soundman:1
+143	00368E21	00368E87			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+144	00368E87	00368F91			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+145	00368F91	00368FFC			0	cResetWaitControl	
+146	00368FFC	00369079			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+147	00369079	003690D8			0	cWipeOutRecoverMotion	
+148	003690D8	00369133			0	cRailSlideMotion	
+149	00369133	003693AC			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+150	003693AC	00369459			0	cSoundManager,cTexFlip,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cWipeOutRecoverControl	sound/ps2soundman:1
+151	00369459	003694BF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+152	003694BF	003695C9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+153	003695C9	00369634			0	cResetWaitControl	
+154	00369634	003696B1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+155	003696B1	00369710			0	cWipeOutRecoverMotion	
+156	00369710	0036976B			0	cRailSlideMotion	
+157	0036976B	00369A3C			0	cBoarderCache,SphereTreeBufCache,cCourseResolve,cErrorMenu,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+158	00369A3C	00369C61	00132648	001356F8	4	cMemCard,cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cWipeOutRecoverControl	sound/ps2soundman:1
+159	00369C61	00369CC7	00137040	00137040	1	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+160	00369CC7	00369DD1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+161	00369DD1	00369E3C			0	cResetWaitControl	
+162	00369E3C	00369EB9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+163	00369EB9	00369F18			0	cWipeOutRecoverMotion	
+164	00369F18	00369F73			0	cRailSlideMotion	
+165	00369F73	0036A2B9	00137040	00137040	1	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cWipeOutRecoverControl	bx/appman:2
+166	0036A2B9	0036A31F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+167	0036A31F	0036A429			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+168	0036A429	0036A494			0	cResetWaitControl	
+169	0036A494	0036A511			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+170	0036A511	0036A570			0	cWipeOutRecoverMotion	
+171	0036A570	0036A5CB			0	cRailSlideMotion	
+172	0036A5CB	0036A884			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+173	0036A884	0036AA83	00138210	0013A628	4	cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cComputer	ai/computer:1
+174	0036AA83	0036AB17	0013A5C8	0013A5C8	1	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+175	0036AB17	0036AC21			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+176	0036AC21	0036AC8C			0	cResetWaitControl	
+177	0036AC8C	0036AD09			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+178	0036AD09	0036AD68			0	cWipeOutRecoverMotion	
+179	0036AD68	0036ADC3			0	cRailSlideMotion	
+180	0036ADC3	0036B091			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cComputerState	bx/appman:2
+181	0036B091	0036B487	0013A840	0013B5F8	17	cTexFlip,cCounterNode	object/counternode:1
+182	0036B487	0036B4D2	0013B610	0013B6F0	3	cControllerNode	
+183	0036B4D2	0036B5F6	0013B7D8	0013B7D8	1	SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cCounterNodeState,cReplayRecordHeader	bx/appman:2
+184	0036B5F6	0036BD09	0013B8C0	0013D538	40	CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cLessonStateHandler,cWipeOutRecoverControl	
+185	0036BD09	0036BD6F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+186	0036BD6F	0036BE79			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+187	0036BE79	0036BEE4			0	cResetWaitControl	
+188	0036BEE4	0036BF61			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+189	0036BF61	0036BFC0			0	cWipeOutRecoverMotion	
+190	0036BFC0	0036C01B			0	cRailSlideMotion	
+191	0036C01B	0036C09E			0	cTexFlip,cScriptNode	
+192	0036C09E	0036C384	0013D5D0	0013D5D0	1	cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cScriptNodeState,cReplayRecordHeader,cAirMotionState,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+193	0036C384	0036D899	0013D6C0	0019AE68	94	cSoundManager,cWipeOutRecoverControl	sound/ps2soundman:1
+194	0036D899	0036D8FF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+195	0036D8FF	0036DA09			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+196	0036DA09	0036DA74			0	cResetWaitControl	
+197	0036DA74	0036DAF1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+198	0036DAF1	0036DB50			0	cWipeOutRecoverMotion	
+199	0036DB50	0036DBAB			0	cRailSlideMotion	
+200	0036DBAB	0036DC1F			0	cRailManNode	object/railmannode:1
+201	0036DC1F	0036DCA7	00149218	001496A0	6	cEmitterNode	
+202	0036DCA7	0036DD37	001494F8	001496A0	5	cCrackedNode	
+203	0036DD37	0036DDF0	00149748	00149A10	6	cUVScrollNode	
+204	0036DDF0	0036E3D4	00149AA0	00149E80	9	cSelectLessonHandler,cAIStateHandler,cBdrLoad,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cRigidBody,cRigidBodyState,cReplayRecordHeader,cRollerNodeState,cTimerNodeState,cRailNodeState,cBoostNodeState,cLapBoostNodeState,cRandomBoostNodeState,cTubeEndBoostNodeState,cZBoostNodeState,cUVScrollNodeState,cTexFlipNodeState,cUVScrollTexFlipNodeState,cFenceNodeState,cFlagNodeState,cCrackedNodeState,cCrowdBoxNodeState,cMeshAnimNodeState,cTrickTriggerNodeState,cCameraNodeState,cCollideEmitterNodeState,cAirMotionState,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2,object/rollermodifier:1
+205	0036E3D4	0036E815	00114C00	0017E148	11	cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cLessonMan	sound/ps2soundman:1
+206	0036E815	0036E989	0014EF70	0014EFD0	2	cLessonEndHandler,cLessonPracticeEndHandler,cLessonPracticeHandler,cLessonPerformHandler,cLessonPreviewEndHandler,cLessonPreviewHandler,cLessonWaitHandler,cLessonStartHandler,cLessonIntroHandler,cLessonInitHandler,cLessonStateHandler,cMemCard,cWipeOutRecoverControl	
+207	0036E989	0036E9EF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+208	0036E9EF	0036EAF9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+209	0036EAF9	0036EB64			0	cResetWaitControl	
+210	0036EB64	0036EBE1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+211	0036EBE1	0036EC40			0	cWipeOutRecoverMotion	
+212	0036EC40	0036EC9B			0	cRailSlideMotion	
+213	0036EC9B	0036F022			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cEndLessonHandler,cSelectLessonHandler,cRestartLessonHandler,cPreLessonHandler,cLoadLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cLessonManState	bx/appman:2
+214	0036F022	0036F098	0014F608	0014F960	3	cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+215	0036F098	0036F2F1	00150E38	00152770	4	cLessonStateHandler,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cPlayer	ai/player:1
+216	0036F2F1	0036F331	00153668	00153668	1	cWipeOutRecoverControl	
+217	0036F331	0036F397			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+218	0036F397	0036F4A1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+219	0036F4A1	0036F50C			0	cResetWaitControl	
+220	0036F50C	0036F589			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+221	0036F589	0036F5E8			0	cWipeOutRecoverMotion	
+222	0036F5E8	0036F643			0	cRailSlideMotion	
+223	0036F643	0036FA50			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cPlayerState,cAppMan,cLoadModule,cGameModule,cExecutionMan,cTexFlip,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:6
+224	0036FA50	0036FB89	001546C8	00155120	5	cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cMemCard,cWipeOutRecoverControl	
+225	0036FB89	0036FBEF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+226	0036FBEF	0036FCF9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+227	0036FCF9	0036FD64			0	cResetWaitControl	
+228	0036FD64	0036FDE1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+229	0036FDE1	0036FE40			0	cWipeOutRecoverMotion	
+230	0036FE40	0036FE9B			0	cRailSlideMotion	
+231	0036FE9B	0037017C	0013ACC4	001546C8	8	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cGameTrickInfo,cTrickInfo,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+232	0037017C	003711E9	00138524	001568B0	6	cMemCard,cLessonStateHandler,cAppMan,cLoadModule,cGameModule,cExecutionMan,cWipeOutRecoverControl	bx/appman:2
+233	003711E9	0037124F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+234	0037124F	00371359			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+235	00371359	003713C4			0	cResetWaitControl	
+236	003713C4	00371441			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+237	00371441	003714A0			0	cWipeOutRecoverMotion	
+238	003714A0	003714FB			0	cRailSlideMotion	
+239	003714FB	00371784			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+240	00371784	003790B3	00157DA0	0015A700	8	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cBoarderSequence	
+241	003790B3	003790F6	0015ABE8	0015AD18	2	cReplayRecordHeader	
+242	003790F6	00379781	0015F060	00161400	10	cWipeOutRecoverControl	
+243	00379781	003797E7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+244	003797E7	003798F1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+245	003798F1	0037995C			0	cResetWaitControl	
+246	0037995C	003799D9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+247	003799D9	00379A38			0	cWipeOutRecoverMotion	
+248	00379A38	00379A93			0	cRailSlideMotion	
+249	00379A93	00379D1C			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+250	00379D1C	0037A1A9	001617A0	00166800	10	CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cLessonStateHandler,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cMemCard,cWipeOutRecoverControl	bx/appman:2
+251	0037A1A9	0037A20F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+252	0037A20F	0037A319			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+253	0037A319	0037A384			0	cResetWaitControl	
+254	0037A384	0037A401			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+255	0037A401	0037A460			0	cWipeOutRecoverMotion	
+256	0037A460	0037A4BB			0	cRailSlideMotion	
+257	0037A4BB	0037A7D8			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cBoarderCache,SphereTreeBufCache,cCourseResolve,cErrorMenu,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+258	0037A7D8	0037B389	00168360	00168360	1	cAppMan,cLoadModule,cGameModule,cExecutionMan,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve	bx/appman:2
+259	0037B389	0037ED20	00168720	0016B8E0	12	cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+260	0037ED20	0037EE11			0	cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve	bx/appman:2
+261	0037EE11	0037EE99	0016B9F0	00178E40	6	cWipeOutRecoverControl	
+262	0037EE99	0037EEFF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+263	0037EEFF	0037F009			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+264	0037F009	0037F074			0	cResetWaitControl	
+265	0037F074	0037F0F1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+266	0037F0F1	0037F150			0	cWipeOutRecoverMotion	
+267	0037F150	0037F1AB			0	cRailSlideMotion	
+268	0037F1AB	0037F350			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+269	0037F350	0037F534	0016DCC0	00179000	8	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+270	0037F534	0037F581	0016DD68	0016DD68	1	cWipeOutRecoverControl	
+271	0037F581	0037F5E7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+272	0037F5E7	0037F6F1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+273	0037F6F1	0037F75C			0	cResetWaitControl	
+274	0037F75C	0037F7D9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+275	0037F7D9	0037F838			0	cWipeOutRecoverMotion	
+276	0037F838	0037F893			0	cRailSlideMotion	
+277	0037F893	0037F999			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject	
+278	0037F999	0037FB84			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+279	0037FB84	0037FBE9	0016E4C0	0016E4C0	1	CamRegion,CamDirector,cWipeOutRecoverControl	
+280	0037FBE9	0037FC4F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+281	0037FC4F	0037FD59			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+282	0037FD59	0037FDC4			0	cResetWaitControl	
+283	0037FDC4	0037FE41			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+284	0037FE41	0037FEA0			0	cWipeOutRecoverMotion	
+285	0037FEA0	0037FEFB			0	cRailSlideMotion	
+286	0037FEFB	003801DC	00157FC8	001BB678	4	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+287	003801DC	00380239	0016E6B0	0016E6B0	1	CamDirector,cWipeOutRecoverControl	
+288	00380239	0038029F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+289	0038029F	003803A9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+290	003803A9	00380414			0	cResetWaitControl	
+291	00380414	00380491			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+292	00380491	003804F0			0	cWipeOutRecoverMotion	
+293	003804F0	0038054B			0	cRailSlideMotion	
+294	0038054B	00380651			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject	
+295	00380651	0038083C			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+296	0038083C	00380879			0	cWipeOutRecoverControl	
+297	00380879	003808DF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+298	003808DF	003809E9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+299	003809E9	00380A54			0	cResetWaitControl	
+300	00380A54	00380AD1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+301	00380AD1	00380B30			0	cWipeOutRecoverMotion	
+302	00380B30	00380B8B			0	cRailSlideMotion	
+303	00380B8B	00380E6C			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+304	00380E6C	00380EA9			0	cWipeOutRecoverControl	
+305	00380EA9	00380F0F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+306	00380F0F	00381019			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+307	00381019	00381084			0	cResetWaitControl	
+308	00381084	00381101			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+309	00381101	00381160			0	cWipeOutRecoverMotion	
+310	00381160	003811BB			0	cRailSlideMotion	
+311	003811BB	0038149C			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+312	0038149C	003814F9	00170470	00173820	2	CamDirector,cWipeOutRecoverControl	
+313	003814F9	0038155F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+314	0038155F	00381669			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+315	00381669	003816D4			0	cResetWaitControl	
+316	003816D4	00381751			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+317	00381751	003817B0			0	cWipeOutRecoverMotion	
+318	003817B0	0038180B			0	cRailSlideMotion	
+319	0038180B	00381911			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject	
+320	00381911	00381AFC			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+321	00381AFC	00381B59	001714C0	00177078	2	CamRegion,cWipeOutRecoverControl	
+322	00381B59	00381BBF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+323	00381BBF	00381CC9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+324	00381CC9	00381D34			0	cResetWaitControl	
+325	00381D34	00381DB1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+326	00381DB1	00381E10			0	cWipeOutRecoverMotion	
+327	00381E10	00381E6B			0	cRailSlideMotion	
+328	00381E6B	00381F71			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject	
+329	00381F71	0038215C			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+330	0038215C	003821A9	001720C0	00173820	2	cWipeOutRecoverControl	
+331	003821A9	0038220F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+332	0038220F	00382319			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+333	00382319	00382384			0	cResetWaitControl	
+334	00382384	00382401			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+335	00382401	00382460			0	cWipeOutRecoverMotion	
+336	00382460	003824BB			0	cRailSlideMotion	
+337	003824BB	003825C1			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject	
+338	003825C1	003827AC			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+339	003827AC	003827E9			0	cWipeOutRecoverControl	
+340	003827E9	0038284F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+341	0038284F	00382959			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+342	00382959	003829C4			0	cResetWaitControl	
+343	003829C4	00382A41			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+344	00382A41	00382AA0			0	cWipeOutRecoverMotion	
+345	00382AA0	00382AFB			0	cRailSlideMotion	
+346	00382AFB	00382DDC			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamCamera,CamAnimation,cOfflineObject,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+347	00382DDC	003831E1	00173820	00177DD8	12	cMemCard,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,CamRegion,CamDirector,cAppMan,cLoadModule,cGameModule,cExecutionMan,cBxCamera,cWipeOutRecoverControl	bx/appman:2
+348	003831E1	00383247			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+349	00383247	00383351			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+350	00383351	003833BC			0	cResetWaitControl	
+351	003833BC	00383439			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+352	00383439	00383498			0	cWipeOutRecoverMotion	
+353	00383498	003834F3			0	cRailSlideMotion	
+354	003834F3	003835F9			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject	
+355	003835F9	003837E4			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+356	003837E4	00383A99	001781C0	00178BE8	21	cCamControl,CamDirector,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cMemCard,cWipeOutRecoverControl	bx/appman:2
+357	00383A99	00383AFF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+358	00383AFF	00383C09			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+359	00383C09	00383C74			0	cResetWaitControl	
+360	00383C74	00383CF1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+361	00383CF1	00383D50			0	cWipeOutRecoverMotion	
+362	00383D50	00383DAB			0	cRailSlideMotion	
+363	00383DAB	00383EB1			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject	
+364	00383EB1	0038409C			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+365	0038409C	003840D9			0	cWipeOutRecoverControl	
+366	003840D9	0038413F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+367	0038413F	00384249			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+368	00384249	003842B4			0	cResetWaitControl	
+369	003842B4	00384331			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+370	00384331	00384390			0	cWipeOutRecoverMotion	
+371	00384390	003843EB			0	cRailSlideMotion	
+372	003843EB	0038470C			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+373	0038470C	00384749			0	cWipeOutRecoverControl	
+374	00384749	003847AF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+375	003847AF	003848B9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+376	003848B9	00384924			0	cResetWaitControl	
+377	00384924	003849A1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+378	003849A1	00384A00			0	cWipeOutRecoverMotion	
+379	00384A00	00384A5B			0	cRailSlideMotion	
+380	00384A5B	00384D7C			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+381	00384D7C	00384DB9			0	cWipeOutRecoverControl	
+382	00384DB9	00384E1F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+383	00384E1F	00384F29			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+384	00384F29	00384F94			0	cResetWaitControl	
+385	00384F94	00385011			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+386	00385011	00385070			0	cWipeOutRecoverMotion	
+387	00385070	003850CB			0	cRailSlideMotion	
+388	003850CB	003853EC			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+389	003853EC	00385790	00110BF8	0017A1A8	5	cErrorMenu,cInput	input/input:1
+390	00385790	003858D5	0017A420	0017AB58	4	cPadDevice	input/ps2pad:1
+391	003858D5	00385975	0017AC40	0017AD68	3	cPS2Device	
+392	00385975	00385BE9	0017B748	0017C0A8	7	cVideoLoadModule,tPS2DrawState,cPS2LightMan,cBezierMan,cLightMan_Generic,CamAnimation,cOfflineObject,cBdrLoad,cWipeOutRecoverControl	render/ps2lightman:1,render/bezierman:1
+393	00385BE9	00385C4F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+394	00385C4F	00385D59			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+395	00385D59	00385DC4			0	cResetWaitControl	
+396	00385DC4	00385E41			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+397	00385E41	00385EA0			0	cWipeOutRecoverMotion	
+398	00385EA0	00385EFB			0	cRailSlideMotion	
+399	00385EFB	00386168			0	SphereTreeBufCache,cCourseResolve,cSoundManager,cMemCard,cErrorMenu,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cApplication,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+400	00386168	00386364	0017C488	0017CBA0	3	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+401	00386364	00386450	0017C0A8	0017C570	3	cAppMan,cLoadModule,cGameModule,cExecutionMan,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:4
+402	00386450	00386669	0017CF50	0017DF10	12	cTexFlip,SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cBxSortObjNode	bx/appman:2
+403	00386669	003866FE	0017DD18	0017DF30	3	cBxTypeObjNodeState,cReplayRecordHeader,cBxSortObjNodeState	
+404	003866FE	00386AD9	0017E0F8	001819E0	6	cVideoLoadModule,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cLessonStateHandler,cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cTexFlip,cMemCard,cWipeOutRecoverControl	render/ps2lightman:1,render/bezierman:1,sound/ps2soundman:1
+405	00386AD9	00386B3F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+406	00386B3F	00386C49			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+407	00386C49	00386CB4			0	cResetWaitControl	
+408	00386CB4	00386D31			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+409	00386D31	00386D90			0	cWipeOutRecoverMotion	
+410	00386D90	00386DEB			0	cRailSlideMotion	
+411	00386DEB	00386EEF			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cGame	main/game:1
+412	00386EEF	00386F40	00181DE8	00181DE8	1	cLoadModule,cGameModule,cExecutionMan	bx/appman:1
+413	00386F40	003871A4	00181E48	00265E28	6	cGameState,cReplayRecordHeader,cAirMotionState,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	main/gamestate:1
+414	003871A4	003871F8	001820B0	001820B0	1	cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+415	003871F8	00387508	00182418	00182BA8	4	cPS2ExecutionMan,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,bx/ps2main:1
+416	00387508	00387772	00182C60	00184318	5	tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cStartScreen,cAppMan,cLoadModule,cGameModule,cExecutionMan,cMemCard	bx/appman:2,render/ps2lightman:1,render/bezierman:1
+417	00387772	00387A11	00184318	0018578C	12	cStartScreenSingle,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cWipeOutRecoverControl	render/ps2lightman:1,render/bezierman:1
+418	00387A11	00387A77			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+419	00387A77	00387B81			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+420	00387B81	00387BEC			0	cResetWaitControl	
+421	00387BEC	00387C69			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+422	00387C69	00387CC8			0	cWipeOutRecoverMotion	
+423	00387CC8	00387D23			0	cRailSlideMotion	
+424	00387D23	00387FFC			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cMemCard,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2,sound/ps2soundman:1
+425	00387FFC	003884F0	00185B18	0025ECE8	4	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+426	003884F0	00388541	00186268	00186268	1	SphereTreeBufCache,cErrorMenu,cCourseResolve	
+427	00388541	003885C9	001864A0	00186620	3	cWipeOutRecoverControl	
+428	003885C9	0038862F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+429	0038862F	00388739			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+430	00388739	003887A4			0	cResetWaitControl	
+431	003887A4	00388821			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+432	00388821	00388880			0	cWipeOutRecoverMotion	
+433	00388880	003888DB			0	cRailSlideMotion	
+434	003888DB	00388A08			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cVideoPlayer,cVideoLoadModule,cVideoModule,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+435	00388A08	00388C1C			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+436	00388C1C	003893A9	00186BB0	00188080	10	tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cDebugMenu,cSoundVolumeMenu,cGameOptionsMenu,cRenderOptionsMenu,cResolutionMenu,cBezierOptionsMenu,cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cMemCard,cWipeOutRecoverControl	render/ps2lightman:1,render/bezierman:1,sound/ps2soundman:1
+437	003893A9	0038940F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+438	0038940F	00389519			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+439	00389519	00389584			0	cResetWaitControl	
+440	00389584	00389601			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+441	00389601	00389660			0	cWipeOutRecoverMotion	
+442	00389660	003896BB			0	cRailSlideMotion	
+443	003896BB	00389974			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+444	00389974	0038A06B	001889B8	0018D8D8	39	cAppMan,cLoadModule,cGameModule,cExecutionMan,cErrorMenu,cRGBMenuItem,cRGBTitleMenuItem,cExpandMenuItem,cExpandMenuItemMenu,cColorMenuItem,cStringMenuItem,cAngleMenuItem,cFloatMenuItem,cIntMenuItem,cSpaceMenuItem,cNullMenuItem,cCommandMenuItem,cPopMenuItem,cSubMenuItem,cEnumMenuItem,cBoolMenuItem,cMenu,cMenuItem	util/menu:16,bx/appman:2
+445	0038A06B	0038A531	0018D6A0	00193F70	13	cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cTexFlip,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cMemCard,cWipeOutRecoverControl	bx/appman:2,sound/ps2soundman:1
+446	0038A531	0038A597			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+447	0038A597	0038A6A1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+448	0038A6A1	0038A70C			0	cResetWaitControl	
+449	0038A70C	0038A789			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+450	0038A789	0038A7E8			0	cWipeOutRecoverMotion	
+451	0038A7E8	0038A843			0	cRailSlideMotion	
+452	0038A843	0038AABC			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+453	0038AABC	0038ABD8	0018F448	00196128	3	cMemCard,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:4
+454	0038ABD8	0038AC09	00198518	00198518	1	cAIPath	path/aipath:1
+455	0038AC09	0038AC45	001983D0	001983D0	1	cEventPath	
+456	0038AC45	0038AC81			0	cWipeOutRecoverControl	
+457	0038AC81	0038ACE7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+458	0038ACE7	0038ADF1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+459	0038ADF1	0038AE5C			0	cResetWaitControl	
+460	0038AE5C	0038AED9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+461	0038AED9	0038AF38			0	cWipeOutRecoverMotion	
+462	0038AF38	0038AF93			0	cRailSlideMotion	
+463	0038AF93	0038B2F8			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:4
+464	0038B2F8	0038B3C8			0	CamAnimation,cOfflineObject,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+465	0038B3C8	0038B401			0	cWipeOutRecoverControl	
+466	0038B401	0038B467			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+467	0038B467	0038B571			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+468	0038B571	0038B5DC			0	cResetWaitControl	
+469	0038B5DC	0038B659			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+470	0038B659	0038B6B8			0	cWipeOutRecoverMotion	
+471	0038B6B8	0038B713			0	cRailSlideMotion	
+472	0038B713	0038BA8C			0	CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+473	0038BA8C	0038BAC9			0	cWipeOutRecoverControl	
+474	0038BAC9	0038BB2F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+475	0038BB2F	0038BC39			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+476	0038BC39	0038BCA4			0	cResetWaitControl	
+477	0038BCA4	0038BD21			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+478	0038BD21	0038BD80			0	cWipeOutRecoverMotion	
+479	0038BD80	0038BDDB			0	cRailSlideMotion	
+480	0038BDDB	0038C1E8			0	CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:4
+481	0038C1E8	0038C297			0	cAppMan,cLoadModule,cGameModule,cExecutionMan,SphereTreeBufCache,cErrorMenu,cCourseResolve,cPath	bx/appman:2,path/pathsys:1
+482	0038C297	0038C329	001983D0	00198518	2	cAppMan,cLoadModule,cGameModule,cExecutionMan,SphereTreeBufCache,cErrorMenu,cCourseResolve	bx/appman:2
+483	0038C329	0038C77B	00198810	0019AD78	15	cMemCard,cBoarderCache,cAnimTexFlipNode	
+484	0038C77B	0038C8E8	0019ACB8	0019B050	5	cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+485	0038C8E8	0038C9D8			0	cAnimObjectNodeState,cReplayRecordHeader,cAnimComboNodeState,cAnimTexFlipNodeState,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:4
+486	0038C9D8	0038CA39	0019C910	0019CCA8	2	cWipeOutRecoverControl	
+487	0038CA39	0038CA9F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+488	0038CA9F	0038CBA9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+489	0038CBA9	0038CC14			0	cResetWaitControl	
+490	0038CC14	0038CC91			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+491	0038CC91	0038CCF0			0	cWipeOutRecoverMotion	
+492	0038CCF0	0038CD4B			0	cRailSlideMotion	
+493	0038CD4B	0038D014			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2,sound/ps2soundman:1
+494	0038D014	0038DBB1	0019E888	001A6B20	6	cLessonStateHandler,cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cWipeOutRecoverControl	sound/ps2soundman:1
+495	0038DBB1	0038DC17			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+496	0038DC17	0038DD21			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+497	0038DD21	0038DD8C			0	cResetWaitControl	
+498	0038DD8C	0038DE09			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+499	0038DE09	0038DE68			0	cWipeOutRecoverMotion	
+500	0038DE68	0038DEC3			0	cRailSlideMotion	
+501	0038DEC3	0038E1F4			0	cSelectLessonHandler,cAIStateHandler,cBdrLoad,cHUDOverlay,cMemCard,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+502	0038E1F4	0038FF99	001A6BA0	001F05A0	82	cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cFE3DSoundBase,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cLessonStateHandler,cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cWipeOutRecoverControl	sound/ps2soundman:1
+503	0038FF99	0038FFFF	00185F90	00185F90	1	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+504	0038FFFF	00390109	0018B870	0025ECE8	15	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+505	00390109	00390174			0	cResetWaitControl	
+506	00390174	003901F1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+507	003901F1	00390250			0	cWipeOutRecoverMotion	
+508	00390250	003902AB			0	cRailSlideMotion	
+509	003902AB	00390372			0	cSelectLessonHandler,cAIStateHandler,cBdrLoad,cSelectNextEventOverlay	
+510	00390372	00390483	001BDD30	001BEA60	4	cPointDistributionOverlay,cLessonControllerOverlay,cLessonOverlay,cBlackFadeOverlay,cPopAsyncLoadOverlay,cPopFinishOverlay,cCountdownOverlay,cPauseMenuOverlay,cUnlockedOverlay	
+511	00390483	00390506	001BEC78	001BF500	5	cNextRaceOverlay,cHiScoreRecordOverlay,cViewHiScoresOverlay,cRaceResultsOverlay	
+512	00390506	0039080C	001BF8B8	001BFFC8	4	cScreenOverlay,cOverlayMan,cMemCard,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+513	0039080C	00390928	001B1CF0	001C03E8	4	cErrorMenu,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,render/ps2lightman:1,render/bezierman:1
+514	00390928	00390BA8	001C0CD8	001EA0C0	13	cErrorMenu,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,render/ps2lightman:1,render/bezierman:1
+515	00390BA8	00390DD9	0017E148	001C7E08	7	tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cLessonStateHandler,cTexFlip,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cMemCard,cWipeOutRecoverControl	render/ps2lightman:1,render/bezierman:1
+516	00390DD9	00390E3F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+517	00390E3F	00390F49			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+518	00390F49	00390FB4			0	cResetWaitControl	
+519	00390FB4	00391031			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+520	00391031	00391090			0	cWipeOutRecoverMotion	
+521	00391090	003910EB			0	cRailSlideMotion	
+522	003910EB	00391454			0	cBoarderCache,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cSkyBoxObjNode,cModelsObjNode,cTerrainObjNode,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+523	00391454	00391590			0	cSelectLessonHandler,cAIStateHandler,cBdrLoad,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,render/ps2lightman:1,render/bezierman:1
+524	00391590	003916A7	001C7E90	001C8DB8	2	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cSnowFallMan	bx/appman:2
+525	003916A7	00391860	001C9B20	001CA3A8	8	tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cPS2FogVolume,cFogObjMan,cFogVolume,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,render/ps2lightman:1,render/bezierman:1
+526	00391860	003918C0	001CAEF8	001CAEF8	1	cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+527	003918C0	00391AE0			0	CamAnimation,cOfflineObject,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+528	00391AE0	00391B9D	00148218	001CBA68	14	SphereTreeBufCache,cErrorMenu,cCourseResolve,cCamAnimFrame,cMeshAnimFrame,cAnimFrame	object/keyframeanim:3
+529	00391B9D	00391BD6	001CBAA0	001CBB38	2	cReplayRecordHeader	
+530	00391BD6	00391CF8	001CBBC8	001CBDB8	2	cLensFXObjNode,SphereTreeBufCache,cCourseResolve,cErrorMenu,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+531	00391CF8	00391EC3	001CD040	001CE110	3	cLightMan_Generic,cLightMan	render/lightman:1
+532	00391EC3	003924B8	001CE490	001D3728	19	cMCOverlayManager,cMemCard,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,main/memcard:1
+533	003924B8	00392681	001D3E40	001D4DE8	6	cLessonStateHandler,cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cWipeOutRecoverControl	sound/ps2soundman:1
+534	00392681	003926E7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+535	003926E7	003927F1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+536	003927F1	0039285C			0	cResetWaitControl	
+537	0039285C	003928D9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+538	003928D9	00392938			0	cWipeOutRecoverMotion	
+539	00392938	00392993			0	cRailSlideMotion	
+540	00392993	00392CF8			0	cSelectLessonHandler,cAIStateHandler,cBdrLoad,cMemCard,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:4
+541	00392CF8	00392FB8	001D8BC8	001D8F50	3	cAppMan,cLoadModule,cGameModule,cExecutionMan,cParticleMan,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:4
+542	00392FB8	003930D5	001D9BE0	001DB1E8	4	tPS2DrawState,cPS2LightMan,cLightMan_Generic,cPS2BezierMan,cBezierMan,cErrorMenu	render/ps2lightman:1,render/ps2bezierman:1,render/bezierman:1
+543	003930D5	00393DA7	001DB908	001EA0C0	17	cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cPS2GridMesh	render/ps2graphicsman:1
+544	00393DA7	00393EA0	001E91E8	001E91E8	1	cPS2GraphicsMan,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cGridMesh,cGraphicsMan,cErrorMenu,cAppMan,cLoadModule,cGameModule,cExecutionMan	render/ps2graphicsman:2,bx/appman:2,render/ps2lightman:1
+545	00393EA0	00393FD0	001EA408	001EA508	3	cPS2LensFXObjNode,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,render/ps2lightman:1,render/bezierman:1
+546	00393FD0	00394499	001EB5D0	001F05A0	12	tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cWipeOutRecoverControl	render/ps2lightman:1,render/bezierman:1,sound/ps2soundman:1
+547	00394499	003944FF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+548	003944FF	00394609			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+549	00394609	00394674			0	cResetWaitControl	
+550	00394674	003946F1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+551	003946F1	00394750			0	cWipeOutRecoverMotion	
+552	00394750	003947AB			0	cRailSlideMotion	
+553	003947AB	00394869			0	cSelectLessonHandler,cAIStateHandler,cBdrLoad,cReplayOverlay	
+554	00394869	00394B88	001F0780	001F0808	2	cMemCard,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:6
+555	00394B88	0039A6F0	001F8C98	001F9F38	6	cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+556	0039A6F0	0039A792	001FA108	001FA640	3	cTexFlip,cSplinePathNode	
+557	0039A792	0039A829	001FB368	001FB368	1	cSelectLessonHandler,cAIStateHandler,cBdrLoad,cMemCard,cWipeOutRecoverControl	
+558	0039A829	0039A88F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+559	0039A88F	0039A999			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+560	0039A999	0039AA04			0	cResetWaitControl	
+561	0039AA04	0039AA81			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+562	0039AA81	0039AAE0			0	cWipeOutRecoverMotion	
+563	0039AAE0	0039AB3B			0	cRailSlideMotion	
+564	0039AB3B	0039AED8			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cSplinePathNodeState,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:6,render/ps2lightman:1,render/bezierman:1
+565	0039AED8	0039AFAA	001FF6F0	001FFE70	6	cAppMan,cLoadModule,cGameModule,cExecutionMan,cVideoStreamMan	bx/appman:2
+566	0039AFAA	0039B0E0	002008F8	002008F8	1	cLightMan_Generic,cBezierMan,cTexFlip,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,render/bezierman:1
+567	0039B0E0	0039DE69	00201B50	00245CB8	3	cWipeOutRecoverControl	
+568	0039DE69	0039DECF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+569	0039DECF	0039DFD9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+570	0039DFD9	0039E044			0	cResetWaitControl	
+571	0039E044	0039E0C1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+572	0039E0C1	0039E120			0	cWipeOutRecoverMotion	
+573	0039E120	0039E17B			0	cRailSlideMotion	
+574	0039E17B	0039E280	00202428	00202428	1	cBdrLoad,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+575	0039E280	0039E464	00202478	00267EA0	4	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+576	0039E464	0039E4EE	00159070	00203D40	5	cErrorMenu,cSkelSequence,cSkelSequenceState,cReplayRecordHeader	
+577	0039E4EE	0039E610	00203E98	00205670	4	tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,render/ps2lightman:1,render/bezierman:1
+578	0039E610	0039E6B8	00208950	00208B78	3	cAsyncSys,cSoundManager	sound/asyncsys:1,sound/ps2soundman:1
+579	0039E6B8	0039E780	00209F70	0020A3D0	4	cBankManager,cSoundManager	sound/bankmanager:1,sound/ps2soundman:1
+580	0039E780	0039E850	0020BB98	0020BD68	3	cBankMonitor,cSoundManager	sound/bankmonitor:1,sound/ps2soundman:1
+581	0039E850	0039E958	0020C560	0020C610	2	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cBankSys,cSoundManager	sound/banksys:1,sound/ps2soundman:1
+582	0039E958	0039F499	0020DA50	0021DCE0	34	cLessonStateHandler,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cMemCard,cBXAudio,cSoundManager,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cWipeOutRecoverControl	sound/ps2soundman:1
+583	0039F499	0039F4FF			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+584	0039F4FF	0039F609			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+585	0039F609	0039F674			0	cResetWaitControl	
+586	0039F674	0039F6F1			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+587	0039F6F1	0039F750			0	cWipeOutRecoverMotion	
+588	0039F750	0039F7AB			0	cRailSlideMotion	
+589	0039F7AB	0039FABC			0	cSelectLessonHandler,cAIStateHandler,cBdrLoad,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+590	0039FABC	0039FBC8	0021E8A0	0021E8D8	2	cController,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager	sound/controller:1,sound/ps2soundman:1
+591	0039FBC8	0039FD38	0021EFB0	00220CE8	6	cCrowdSys,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager	sound/crowdsys:1,sound/ps2soundman:1
+592	0039FD38	0039FE68	00221A00	00222100	9	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cMidiSys,cSoundManager	sound/midisys:1,sound/ps2soundman:1
+593	0039FE68	0039FEB8	00222B10	00222BA0	2	cMonitor,cSoundManager	sound/monitor:1,sound/ps2soundman:1
+594	0039FEB8	003A01D8	00201B50	00253FB0	34	cMusicSys,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/musicsys:1,sound/ps2soundman:1
+595	003A01D8	003A0268	00225FA8	00226370	4	cPS2SoundManager,cSoundManager	sound/ps2soundman:2
+596	003A0268	003A0340	00226848	00226CC0	2	cSndPlayOpts,cSoundManager	sound/sndplayopts:1,sound/ps2soundman:1
+597	003A0340	003A0388	00227960	002279C8	2	cSoundSys,cSoundManager	sound/soundsys:1,sound/ps2soundman:1
+598	003A0388	003A0560	00227B38	00228A00	7	cSpeechSys,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager	sound/speechsys:1,sound/ps2soundman:1
+599	003A0560	003A0668	00228FB0	002299F8	4	cStreamSys,cSoundManager,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/streamsys:1,sound/ps2soundman:1
+600	003A0668	003A0881			0	cBoarderCache,CamAnimation,cOfflineObject,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan,SphereTreeBufCache,cErrorMenu,cCourseResolve	bx/appman:2
+601	003A0881	003A0941	0022A6D8	0022A6D8	1	cBoarderCache,cAppMan,cLoadModule,cGameModule,cExecutionMan,SphereTreeBufCache,cErrorMenu,cCourseResolve	bx/appman:2
+602	003A0941	003A09F1	0022BC40	0022BC40	1	cBoarderCache,cAppMan,cLoadModule,cGameModule,cExecutionMan,SphereTreeBufCache,cErrorMenu,cCourseResolve	bx/appman:2
+603	003A09F1	003A19B9	0022BE18	0022DCE0	91	cWipeOutRecoverControl	
+604	003A19B9	003A1A1F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+605	003A1A1F	003A1B29			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+606	003A1B29	003A1B94			0	cResetWaitControl	
+607	003A1B94	003A1C11			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+608	003A1C11	003A1C70			0	cWipeOutRecoverMotion	
+609	003A1C70	003A1CCB			0	cRailSlideMotion	
+610	003A1CCB	003A1F94	00251EF8	00251EF8	1	cAppMan,cLoadModule,cGameModule,cExecutionMan,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+611	003A1F94	003A2021	0022E550	0022E550	1	cAppMan,cLoadModule,cGameModule,cExecutionMan,cWipeOutRecoverControl	bx/appman:2
+612	003A2021	003A2087			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+613	003A2087	003A2191			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+614	003A2191	003A21FC			0	cResetWaitControl	
+615	003A21FC	003A2279			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+616	003A2279	003A22D8			0	cWipeOutRecoverMotion	
+617	003A22D8	003A2333			0	cRailSlideMotion	
+618	003A2333	003A25BC			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	sound/ps2soundman:1
+619	003A25BC	003A2EE1	002307F0	002355C8	27	cWipeOutRecoverControl	
+620	003A2EE1	003A2F47			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+621	003A2F47	003A3051			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+622	003A3051	003A30BC			0	cResetWaitControl	
+623	003A30BC	003A3139			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+624	003A3139	003A3198			0	cWipeOutRecoverMotion	
+625	003A3198	003A31F3			0	cRailSlideMotion	
+626	003A31F3	003A3524			0	cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cMemCard,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+627	003A3524	003A3921	00232498	00235D58	2	cWipeOutRecoverControl	
+628	003A3921	003A3987			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+629	003A3987	003A3A91			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+630	003A3A91	003A3AFC			0	cResetWaitControl	
+631	003A3AFC	003A3B79			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+632	003A3B79	003A3BD8			0	cWipeOutRecoverMotion	
+633	003A3BD8	003A3C33			0	cRailSlideMotion	
+634	003A3C33	003A3F64			0	cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cMemCard,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+635	003A3F64	003A3FF0	00236530	00236530	1	cLoadModule,cGameModule,cExecutionMan	bx/appman:1
+636	003A3FF0	003A4015	00238AF0	00238AF0	1	SphereTreeBufCache	
+637	003A4015	003A40B5	0013D6C0	00261638	5	cAppMan,cLoadModule,cGameModule,cExecutionMan,cErrorMenu,cCourseResolve,bxSphereTree,SphereTreeBufCache	bx/appman:2,intersect/bxtree:1
+638	003A40B5	003A40D5	00239BA8	00239C38	2	SphereTree	intersect/tree:1
+639	003A40D5	003A4258	0023B4C8	00261038	13	cMemoryBigFile,cAsyncBigFile	
+640	003A4258	003A4282	0023D160	0023D6E0	2	cMemCard	
+641	003A4282	003A47F0	0023D908	0023FB60	21	cPS2MemCard,cMemCard,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,util/bxps2memcard:1
+642	003A47F0	003A4AD5	0023E1B8	00240C78	10	tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan	render/ps2lightman:1,render/bezierman:1
+643	003A4AD5	003A5611	00241BB8	0024EB38	69	tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cFE3DSoundBase,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cMemCard,cWipeOutRecoverControl	render/ps2lightman:1,render/bezierman:1
+644	003A5611	003A5677			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+645	003A5677	003A5781			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+646	003A5781	003A57EC			0	cResetWaitControl	
+647	003A57EC	003A5869			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+648	003A5869	003A58C8			0	cWipeOutRecoverMotion	
+649	003A58C8	003A5923			0	cRailSlideMotion	
+650	003A5923	003A5AC8			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cRiderRankingLoad,cTrickTutorialLoad,cFELoadFromQuit,c2PFELoad,c1PFELoad,c2PTrackLoad,c1PTrackLoad,cFirstLoad,cFlakeSpinnerLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+651	003A5AC8	003A5E21			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cAppMan,cLoadModule,cGameModule,cExecutionMan,SphereTreeBufCache,cErrorMenu,cCourseResolve	bx/appman:4,render/ps2lightman:1,render/bezierman:1
+652	003A5E21	003A5E61			0	cWipeOutRecoverControl	
+653	003A5E61	003A5EC7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+654	003A5EC7	003A5FD1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+655	003A5FD1	003A603C			0	cResetWaitControl	
+656	003A603C	003A60B9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+657	003A60B9	003A6118			0	cWipeOutRecoverMotion	
+658	003A6118	003A6173			0	cRailSlideMotion	
+659	003A6173	003A64E8			0	cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,CamScene,CamPath,CamAnimation,CamCamera,cOfflineObject,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState,cErrorMenu,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:4
+660	003A64E8	003A654A	00251BA0	00251EE0	5	cAIFwdDiffCache,cBxCache	intersect/aifwddiff:1
+661	003A654A	003A71A8	002521E8	002546A8	29	cCourseResolve,cCourseResolve_Common	
+662	003A71A8	003A77D1	002555A8	00256080	10	cCourseResolve,cCourseResolve_PS2,cErrorMenu,SphereTreeBufCache,cErrorMenu,cCourseResolve	
+663	003A77D1	003A78D5	00257810	00257CA0	2	cWorldBoarder,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan,cErrorMenu	bx/appman:2
+664	003A78D5	003A79F8			0	cTexFlip,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+665	003A79F8	003A7AA5			0	cWorldIntersectType,cErrorMenu,cCourseResolve,SphereTreeBufCache	intersect/worldinttypes:1
+666	003A7AA5	003A7B4D	0025D7F0	0025D7F0	1	cWorldLine,cErrorMenu,cCourseResolve,SphereTreeBufCache	intersect/worldline:1
+667	003A7B4D	003A7EF1	00185C28	002609D0	6	tPS2DrawState,cPS2LightMan,cBezierMan,cLightMan_Generic,cMemCard,cWipeOutRecoverControl	render/ps2lightman:1,render/bezierman:1
+668	003A7EF1	003A7F57			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+669	003A7F57	003A8061			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+670	003A8061	003A80CC			0	cResetWaitControl	
+671	003A80CC	003A8149			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+672	003A8149	003A81A8			0	cWipeOutRecoverMotion	
+673	003A81A8	003A8203			0	cRailSlideMotion	
+674	003A8203	003A8524			0	cTexFlip,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,SphereTreeBufCache,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2
+675	003A8524	003A85F5	0025EF8C	00261120	2	cWorldSphere,cErrorMenu,cCourseResolve,SphereTreeBufCache	intersect/worldsphere:1
+676	003A85F5	003A86A5	00261638	00261A48	2	cWorldSphTree,cErrorMenu,cCourseResolve,SphereTreeBufCache	intersect/worldsphtree:1
+677	003A86A5	003A91F1	00262960	0029C010	18	cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cFE3DSoundBase,cWipeOutRecoverControl	
+678	003A91F1	003A9257			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+679	003A9257	003A9361			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+680	003A9361	003A93CC			0	cResetWaitControl	
+681	003A93CC	003A9449			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+682	003A9449	003A94A8			0	cWipeOutRecoverMotion	
+683	003A94A8	003A9503			0	cRailSlideMotion	
+684	003A9503	003A97C0			0	cSoundManager,cFE3D,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cVideoPlayer,SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+685	003A97C0	003A99D4			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+686	003A99D4	003A9D00	00265ED8	00266110	2	cFE3DCharacter,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cBdrLoad,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2
+687	003A9D00	003AA0B9	00267F58	002ABE60	40	cFE3DDialog,cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cFE3DSoundBase,cWipeOutRecoverControl	
+688	003AA0B9	003AA11F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+689	003AA11F	003AA229			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+690	003AA229	003AA294			0	cResetWaitControl	
+691	003AA294	003AA311			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+692	003AA311	003AA370			0	cWipeOutRecoverMotion	
+693	003AA370	003AA3CB			0	cRailSlideMotion	
+694	003AA3CB	003AA660			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+695	003AA660	003AA8F4	00268E40	002B6A08	52	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+696	003AA8F4	003ABCE1	00263B30	0026CC58	33	cFE3DSoundBase,cWipeOutRecoverControl	
+697	003ABCE1	003ABD47			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+698	003ABD47	003ABE51			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+699	003ABE51	003ABEBC			0	cResetWaitControl	
+700	003ABEBC	003ABF39			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+701	003ABF39	003ABF98			0	cWipeOutRecoverMotion	
+702	003ABF98	003ABFF3			0	cRailSlideMotion	
+703	003ABFF3	003AC524			0	cSoundManager,cFE3DCameraCombined,cFE3DCameraScripted,cFE3DCamera,cFE3DAnimTranslate,cFE3DAnimRotate,cFE3DAnim,cFE3DMovieGeometry,cFE3DGeometry,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cTexFlip,SphereTreeBufCache,cErrorMenu,cCourseResolve,cReplayEndRaceHandler,cSelectLessonHandler,cAIStateHandler,cBdrLoad,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2,sound/ps2soundman:1
+704	003AC524	003AC5D1	0026CF60	0026CF60	1	cFE3DSoundBase,cWipeOutRecoverControl	
+705	003AC5D1	003AC637			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+706	003AC637	003AC741			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+707	003AC741	003AC7AC			0	cResetWaitControl	
+708	003AC7AC	003AC829			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+709	003AC829	003AC888			0	cWipeOutRecoverMotion	
+710	003AC888	003AC8E3			0	cRailSlideMotion	
+711	003AC8E3	003ACD04			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2,sound/ps2soundman:1
+712	003ACD04	003ACF71	0026D3B8	0026F9D0	4	cListFE3DWMenuFormatOp,cFE3DMenu,cFE3DSoundBase,cWipeOutRecoverControl	
+713	003ACF71	003ACFD7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+714	003ACFD7	003AD0E1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+715	003AD0E1	003AD14C			0	cResetWaitControl	
+716	003AD14C	003AD1C9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+717	003AD1C9	003AD228			0	cWipeOutRecoverMotion	
+718	003AD228	003AD283			0	cRailSlideMotion	
+719	003AD283	003AD528			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+720	003AD528	003AD72C			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+721	003AD72C	003AD8E8	0026FE50	0026FE50	1	cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator	
+722	003AD8E8	003ADD71	002702E0	00270610	5	cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan,cFE3DSound,cFE3DSoundBase,cWipeOutRecoverControl	bx/appman:2
+723	003ADD71	003ADDD7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+724	003ADDD7	003ADEE1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+725	003ADEE1	003ADF4C			0	cResetWaitControl	
+726	003ADF4C	003ADFC9			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+727	003ADFC9	003AE028			0	cWipeOutRecoverMotion	
+728	003AE028	003AE083			0	cRailSlideMotion	
+729	003AE083	003AE138			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager	sound/ps2soundman:1
+730	003AE138	003AE4CC	00271238	00271238	1	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+731	003AE4CC	003AEC01	002715C8	002AABD0	24	cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cVideoPlayer,cFE3DSoundBase,cWipeOutRecoverControl	
+732	003AEC01	003AEC67			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+733	003AEC67	003AED71			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+734	003AED71	003AEDDC			0	cResetWaitControl	
+735	003AEDDC	003AEE59			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+736	003AEE59	003AEEB8			0	cWipeOutRecoverMotion	
+737	003AEEB8	003AEF13			0	cRailSlideMotion	
+738	003AEF13	003AF1C8			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cFE3DState,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+739	003AF1C8	003AF4A4			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+740	003AF4A4	003B0739	00265CA0	002B0468	54	cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cFE3DSoundBase,cWipeOutRecoverControl	
+741	003B0739	003B079F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+742	003B079F	003B08A9			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+743	003B08A9	003B0914			0	cResetWaitControl	
+744	003B0914	003B0991			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+745	003B0991	003B09F0			0	cWipeOutRecoverMotion	
+746	003B09F0	003B0A4B			0	cRailSlideMotion	
+747	003B0A4B	003B0DE0			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cVideoPlayer,cFE3DStateCustomBody,cFE3DStateCustomBoard,cFE3DStateHintBook,cFE3DStateRiderProfile,cFE3DStateTrickBook,cFE3DStateCharacterAccept,cFE3DStateCharacterModify,cFE3DStateCharacterSelect,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+748	003B0DE0	003B10BC			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+749	003B10BC	003B181C	0028F260	00293320	7	cFEStateMCOverlay	
+750	003B181C	003B1AF9	00293230	00293230	1	cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cFE3DSoundBase,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cMemCard,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cAppMan,cLoadModule,cGameModule,cExecutionMan,cWipeOutRecoverControl	bx/appman:2,render/ps2lightman:1,render/bezierman:1
+751	003B1AF9	003B1B5F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+752	003B1B5F	003B1C69			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+753	003B1C69	003B1CD4			0	cResetWaitControl	
+754	003B1CD4	003B1D51			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+755	003B1D51	003B1DB0			0	cWipeOutRecoverMotion	
+756	003B1DB0	003B1E0B			0	cRailSlideMotion	
+757	003B1E0B	003B2094			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	sound/ps2soundman:1
+758	003B2094	003B36D1	00265A58	0029DC88	55	cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cVideoPlayer,cFE3DStateUserName,cFE3DStateVenueSel,cFE3DStateDifficultSel,cFE3DStateEventSel,cFE3DStateNumPlayers,cFE3DStateModeSelect,cFE3DStateDVDContent,cFE3DStateTitle,cFE3DSoundBase,cWipeOutRecoverControl	
+759	003B36D1	003B3737			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+760	003B3737	003B3841			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+761	003B3841	003B38AC			0	cResetWaitControl	
+762	003B38AC	003B3929			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+763	003B3929	003B3988			0	cWipeOutRecoverMotion	
+764	003B3988	003B39E3			0	cRailSlideMotion	
+765	003B39E3	003B3C88			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+766	003B3C88	003B3F64			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+767	003B3F64	003B4919	0029E920	002AAB58	20	cMemCard,cFE3DStateOptions,cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cFE3DSoundBase,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cVideoPlayer,cWipeOutRecoverControl	render/ps2lightman:1,render/bezierman:1
+768	003B4919	003B497F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+769	003B497F	003B4A89			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+770	003B4A89	003B4AF4			0	cResetWaitControl	
+771	003B4AF4	003B4B71			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+772	003B4B71	003B4BD0			0	cWipeOutRecoverMotion	
+773	003B4BD0	003B4C2B			0	cRailSlideMotion	
+774	003B4C2B	003B4D20			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+775	003B4D20	003B4FFC			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+776	003B4FFC	003B5141	002637A0	002ABB78	6	cFE3DStateVideo,cFE3DSoundBase,cWipeOutRecoverControl	
+777	003B5141	003B51A7			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+778	003B51A7	003B52B1			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+779	003B52B1	003B531C			0	cResetWaitControl	
+780	003B531C	003B5399			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+781	003B5399	003B53F8			0	cWipeOutRecoverMotion	
+782	003B53F8	003B5453			0	cRailSlideMotion	
+783	003B5453	003B5884			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan,cVideoPlayer,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2,sound/ps2soundman:1
+784	003B5884	003B5D50	001BA788	002B51D8	62	cMemCard,cBoarderCache,SphereTreeBufCache,cErrorMenu,cCourseResolve,cFE3DScene,cAppMan,cLoadModule,cGameModule,cExecutionMan,cFE3DGroup,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cFE3DThing,cList,cListNode,cListOperator	bx/appman:2,ui/uidef:2
+785	003B5D50	003B5FE1	001BA788	002B51D8	46	cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cFE3DSoundBase,cWipeOutRecoverControl	
+786	003B5FE1	003B6047			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+787	003B6047	003B6151			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+788	003B6151	003B61BC			0	cResetWaitControl	
+789	003B61BC	003B6239			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+790	003B6239	003B6298			0	cWipeOutRecoverMotion	
+791	003B6298	003B62F3			0	cRailSlideMotion	
+792	003B62F3	003B677C			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cFE3DWidget,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2,sound/ps2soundman:1
+793	003B677C	003B77C9	001BA788	002B51D8	55	cFE3DScrollingText,cFE3DWNameEntry,cFE3DWListBox,cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cFE3DWEntry,cFE3DProgressBar,cFE3DTiledIcon,cFE3DIcon,cFE3DWColouredText,cFE3DWBufferedSingleLineText,cFE3DWSingleLineText,cFE3DWText,cFE3DSoundBase,cWipeOutRecoverControl	
+794	003B77C9	003B782F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+795	003B782F	003B7939			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+796	003B7939	003B79A4			0	cResetWaitControl	
+797	003B79A4	003B7A21			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+798	003B7A21	003B7A80			0	cWipeOutRecoverMotion	
+799	003B7A80	003B7ADB			0	cRailSlideMotion	
+800	003B7ADB	003B7F54			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cFE3DScene,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan,cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	bx/appman:2,sound/ps2soundman:1
+801	003B7F54	003B8209	00274000	002B68E0	18	cFE3DScene,cFE3DTextIcon,cFE3DIconText,cFE3DIconEntry,cFE3DWTextEntry,cFE3DWList,cFE3DSoundBase,cWipeOutRecoverControl	
+802	003B8209	003B826F			0	cGetupFromSitControl,cSitAndWaitControl,cSpinControl	ai/control/spincontrol:1
+803	003B826F	003B8379			0	cJumpControl,cGateLaunchControl,cGateAnticipateControl	
+804	003B8379	003B83E4			0	cResetWaitControl	
+805	003B83E4	003B8461			0	cChangeFakieControl,cCruiseControl	ai/control/cruisecontrol:1
+806	003B8461	003B84C0			0	cWipeOutRecoverMotion	
+807	003B84C0	003B851B			0	cRailSlideMotion	
+808	003B851B	003B87B0			0	SphereTreeBufCache,cErrorMenu,cCourseResolve,cSoundManager,cFE3DWGroup,cListFE3DGetExtentOp,cListFE3DOnInputOp,cListFE3DFormatOp,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateActivityOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DOffsetOp,cListFE3DVisibleOp,cListFE3DUpdateOp,cListFE3DRenderTextOp,cListFE3DRenderOp,cListFE3DDestroyOp,cListFE3DFindHashNameOp,cListOperator,cAppMan,cLoadModule,cGameModule,cExecutionMan	bx/appman:2,sound/ps2soundman:1
+809	003B87B0	003B899C			0	cAirMotionState,cReplayRecordHeader,cGroundMotionState,cRailSlideMotionState,cWipeoutMotionState,cWipeOutRecoverMotionState,cBumpControlState,cCruiseControlState,cFinishLineControlState,cResetWaitControlState,cLessonWaitControlState,cGateAnticipateControlState,cLandNormalControlState,cNaturalAirControlState,cPrewindControlState,cRailSlideControlState,cSpinControlState	
+810	003B899C	003B8A36	002B6EC8	002B7A08	4	CCommDriver	
+811	003B8A36	003B8B53	002B7590	002B7A08	5	CDeci2CopydataCommDriver	
+812	003B8B53	003B8C7E	002B7F58	002B9E78	21	C8bitBuffer	
+813	003B8C7E	003B8DE7	002B9FD8	002BA560	4	cPS2VideoPlayer,tPS2DrawState,cPS2LightMan,cLightMan_Generic,cBezierMan,cAppMan,cLoadModule,cGameModule,cExecutionMan,cVideoPlayer	bx/appman:2,render/ps2lightman:1,render/bezierman:1
+814	003B8DE7	003BA0FB	002BAB58	002F9320	79	bad_exception,exception	
+815	003BA0FB	003BA20B	002F81E0	002F8B98	4	bad_alloc	
+816	003BA20B	003BA33B	002F6AD0	002F93E0	11	__class_type_info,__si_type_info,__user_type_info,bad_typeid,bad_cast,type_info	
+817	003BA33B	003BA4EE	002F9978	002F9E70	23	__array_type_info,__ptmd_type_info,__ptmf_type_info,__func_type_info,__builtin_type_info,__attr_type_info,__pointer_type_info	

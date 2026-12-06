@@ -1,0 +1,344 @@
+class	mangled	tf_func	bases	vtables	virtual_slots	name_string_copies	in_ssx3	ssx3_file	ssx3_named_methods
+C8bitBuffer	11C8bitBuffer	002B9F98		003B8C48	4	1	0		0
+CCommDriver	11CCommDriver	002B7080		003B89A0	16	1	0		0
+CDeci2CopydataCommDriver	24CDeci2CopydataCommDriver	002B7950	CCommDriver	003B8AB0	16	1	0		0
+CamAnimation	12CamAnimation	0016DC68	cOfflineObject	0037EE70,003830E0,003839A8	1,1,1	41	0		0
+CamCamera	9CamCamera	0016DE80	cOfflineObject	0037F558	1	37	0		0
+CamDirector	11CamDirector	0016E770	cOfflineObject	00380200	1	5	0		0
+CamPath	7CamPath	00171388	cOfflineObject	003814C0,003830D0	1,1	37	0		0
+CamRegion	9CamRegion	00171F60	cOfflineObject	00381B20,00383098	1,1	3	0		0
+CamScene	8CamScene	001721E8	cOfflineObject	00382180,003830C0	1,1	37	0		0
+SphereTree	10SphereTree	0023B4C8		003A40B8	1	1	1	intersect/tree	23
+SphereTreeBufCache	18SphereTreeBufCache	00261060				133	0		0
+__array_type_info	17__array_type_info	002F9EA8	type_info	003BA3D8	1	1	0		0
+__attr_type_info	16__attr_type_info	002FA0D8	type_info	003BA428	1	1	0		0
+__builtin_type_info	19__builtin_type_info	002FA068	type_info	003BA418	1	1	0		0
+__class_type_info	17__class_type_info	002F9100	__user_type_info	003BA240	2	1	0		0
+__func_type_info	16__func_type_info	002F9FF8	type_info	003BA408	1	1	0		0
+__pointer_type_info	19__pointer_type_info	002FA148	type_info	003BA438	1	1	0		0
+__ptmd_type_info	16__ptmd_type_info	002F9F18	type_info	003BA3E8	1	1	0		0
+__ptmf_type_info	16__ptmf_type_info	002F9F88	type_info	003BA3F8	1	1	0		0
+__si_type_info	14__si_type_info	002F9190	__user_type_info	003BA258	2	1	0		0
+__user_type_info	16__user_type_info	002F9218	type_info	003BA270	2	1	0		0
+bad_alloc	9bad_alloc	002F8B48	exception	003BA1E8	2	1	0		0
+bad_cast	8bad_cast	002F9368	exception	003BA2A0	2	1	0		0
+bad_exception	13bad_exception	002F6E30	exception	003BA0B0	2	1	0		0
+bad_typeid	10bad_typeid	002F92D0	exception	003BA288	2	1	0		0
+bxSphereTree	12bxSphereTree	002398E0	SphereTree	003A4018	1	1	1	intersect/bxtree	4
+c1PFELoad	9c1PFELoad	00250158	cFlakeSpinnerLoad	003A51B8	11	1	0		0
+c1PTrackLoad	12c1PTrackLoad	002501F8	cFlakeSpinnerLoad	003A5278	11	1	0		0
+c2PFELoad	9c2PFELoad	00250108	cFlakeSpinnerLoad	003A5158	11	1	0		0
+c2PTrackLoad	12c2PTrackLoad	002501A8	cFlakeSpinnerLoad	003A5218	11	1	0		0
+cAI	3cAI	00114CD0	cAIState	00364738	20	1	1	ai/ai	70
+cAIFwdDiffCache	15cAIFwdDiffCache	002520C8	cBxCache	003A6508	1	1	1	intersect/aifwddiff	8
+cAIPath	7cAIPath	00196940	cPath	0038ABD8	4	1	1	path/aipath	6
+cAIState	8cAIState	00114FC0				1	0		0
+cAIStateHandler	15cAIStateHandler	00114F30				51	0		0
+cAIWorld	8cAIWorld	001166A0		00365798	9	1	0		0
+cAirMotionState	15cAirMotionState	001232C8				86	0		0
+cAngleMenuItem	14cAngleMenuItem	0018E310	cMenuItem	00389BC0	7	1	1	util/menu	5
+cAnimComboNodeState	19cAnimComboNodeState	0019AF60				1	0		0
+cAnimFrame	10cAnimFrame	001CBAA0		00391B10	2	1	1	object/keyframeanim	9
+cAnimObjectNodeState	20cAnimObjectNodeState	0019AF10				1	0		0
+cAnimTexFlipNode	16cAnimTexFlipNode	0019ACB8	cAnimTexFlipNodeState			1	0		0
+cAnimTexFlipNodeState	21cAnimTexFlipNodeState	0019AFD8				1	0		0
+cAppMan	7cAppMan	0017C4B0		00386168,003863A8	4,4	136	1	bx/appman	13
+cApplication	12cApplication	0017C3C8	cAppMan	00385B10	4	1	0		0
+cAsyncBigFile	13cAsyncBigFile	0023D088		003A41A8	16	1	0		0
+cAsyncSys	9cAsyncSys	00209AF0	cBankMonitor	0039E630	12	1	1	sound/asyncsys	12
+cBXAudio	8cBXAudio	0021E6E8	cController	0039F200	16	1	0		0
+cBankManager	12cBankManager	0020A7B8	cAsyncSys	0039E6F8	12	1	1	sound/bankmanager	16
+cBankMonitor	12cBankMonitor	0020C468	cMonitor	0039E7E0	9	1	1	sound/bankmonitor	18
+cBankSys	8cBankSys	0020D898	cBankManager	0039E878	13	1	1	sound/banksys	5
+cBdrLoad	8cBdrLoad	002024A0		0039E280,003A9AE0	1,1	54	0		0
+cBezierMan	10cBezierMan	001DB930		003930D8	18	24	1	render/bezierman	6
+cBezierOptionsMenu	18cBezierOptionsMenu	001888B8	cMenu	003891B0	7	1	0		0
+cBlackFadeOverlay	17cBlackFadeOverlay	001BE5E0	cScreenOverlay	0038EE68	18	1	0		0
+cBoarderCache	13cBoarderCache					61	0		0
+cBoarderHandler	15cBoarderHandler	0011F628	cBxSortObjNode,cResetWaitControl,cGetupFromSitControl,cSitAndWaitControl,cSpinControl,cJumpControl,cGateLaunchControl,cGateAnticipateControl,cChangeFakieControl,cCruiseControl,cWipeOutRecoverMotion,cRailSlideMotion			1	0		0
+cBoarderSequence	16cBoarderSequence	0015ABE8	cSkelSequence	00379020	5	1	0		0
+cBoarderState	13cBoarderState	00123278				1	0		0
+cBoolMenuItem	13cBoolMenuItem	0018E6C8	cMenuItem	00389E00	7	1	1	util/menu	5
+cBoostNodeState	15cBoostNodeState	0014A278				1	0		0
+cBumpControlState	17cBumpControlState	00123520				86	0		0
+cBxCache	8cBxCache	00252128		003A6518	1	1	0		0
+cBxCamera	9cBxCamera	00177EC0		003830A8	2	1	0		0
+cBxSortObjNode	14cBxSortObjNode	0017DD18	cBxSortObjNodeState	00386460	33	1	0		0
+cBxSortObjNodeState	19cBxSortObjNodeState	0017E040				1	0		0
+cBxTypeObjNodeState	19cBxTypeObjNodeState	0017DFF0				1	0		0
+cCamAnimFrame	13cCamAnimFrame	001CB908	cAnimFrame	00391AE0	2	1	1	object/keyframeanim	8
+cCamControl	11cCamControl	00178F50		00383958	9	1	0		0
+cCameraNodeState	16cCameraNodeState	0014A908				1	0		0
+cChangeFakieControl	19cChangeFakieControl	00121FD0				86	0		0
+cCollideEmitterNodeState	24cCollideEmitterNodeState	0014A980				1	0		0
+cColorMenuItem	14cColorMenuItem	0018E230	cMenuItem	00389B40	7	1	1	util/menu	5
+cCommandMenuItem	16cCommandMenuItem	0018E528	cMenuItem	00389D00	7	1	1	util/menu	8
+cComputer	9cComputer	0013A5C8	cComputerState,cBoarderHandler			1	1	ai/computer	52
+cComputerState	14cComputerState	0013A7C8				1	0		0
+cController	11cController	0021EC58	cCrowdSys	0039FAD0	16	1	1	sound/controller	4
+cControllerNode	15cControllerNode	0013B7D8	cBxSortObjNode	0036B388	27	1	0		0
+cCountdownHandler	17cCountdownHandler	00114E88	cAIStateHandler	00364840	3	1	1	ai/aistate	3
+cCountdownOverlay	17cCountdownOverlay	001BE7D8	cScreenOverlay	0038F030	18	1	0		0
+cCounterNode	12cCounterNode	0013B610	cCounterNodeState,cControllerNode	0036B0E8	83	1	1	object/counternode	6
+cCounterNodeState	17cCounterNodeState	0013B830				1	0		0
+cCourseResolve	14cCourseResolve	00186118	cCourseResolve_PS2	00388350,003A7D50	35,37	134	0		0
+cCourseResolve_Common	21cCourseResolve_Common	00255568		003A7058	35	1	0		0
+cCourseResolve_PS2	18cCourseResolve_PS2	00256138	cCourseResolve_Common	003A7638	35	1	0		0
+cCrackedNode	12cCrackedNode	00149748	cCrackedNodeState,cControllerNode	0036CBD8	141	1	0		0
+cCrackedNodeState	17cCrackedNodeState	0014A728				1	0		0
+cCrowdBoxNodeState	18cCrowdBoxNodeState	0014A7A0				1	0		0
+cCrowdSys	9cCrowdSys	002214E8	cSpeechSys	0039FC40	16	1	1	sound/crowdsys	18
+cCruiseControl	14cCruiseControl	00122108	cCruiseControlState			86	1	ai/control/cruisecontrol	4
+cCruiseControlState	19cCruiseControlState	00123598				86	0		0
+cDebugMenu	10cDebugMenu	001883C0	cMenu	00389070	7	1	0		0
+cEmitterNode	12cEmitterNode	001494F8		0036C7F8	123	1	0		0
+cEndLessonHandler	17cEndLessonHandler	0014F3B0	cAIStateHandler	0036E720	3	1	0		0
+cEndRaceHandler	15cEndRaceHandler	00114D98	cAIStateHandler	003647E0	3	1	1	ai/aistate	3
+cEnumMenuItem	13cEnumMenuItem	0018E660	cMenuItem	00389DC0	7	1	1	util/menu	9
+cErrorMenu	10cErrorMenu	0018DF80	cMenu	003899E0	7	142	1		1
+cEventPath	10cEventPath	00196AC8	cPath	0038AC10	4	1	0		0
+cExecutionMan	13cExecutionMan	00182C88		00387508	6	139	1	bx/appman	6
+cExpandMenuItem	15cExpandMenuItem	0018E148	cMenuItem	00389AB0	9	1	1	util/menu	15
+cExpandMenuItemMenu	19cExpandMenuItemMenu	0018E1D8	cMenu	00389B00	7	1	1	util/menu	2
+cFE3D	5cFE3D	00265D50	cGameModule	003A90C0	7	1	0		0
+cFE3DAnim	9cFE3DAnim	0026CAB0	cFE3DThing	003AB9F8	28	1	0		0
+cFE3DAnimRotate	15cFE3DAnimRotate	0026C930	cFE3DAnim	003AB910	28	1	0		0
+cFE3DAnimTranslate	18cFE3DAnimTranslate	0026C790	cFE3DAnim	003AB828	28	1	0		0
+cFE3DCamera	11cFE3DCamera	0026C618	cFE3DThing	003AB738	29	1	0		0
+cFE3DCameraCombined	19cFE3DCameraCombined	0026C4A0	cFE3DCamera	003AB558	29	1	0		0
+cFE3DCameraScripted	19cFE3DCameraScripted	0026C548	cFE3DCamera	003AB648	29	1	0		0
+cFE3DCharacter	14cFE3DCharacter	00267E50	cFE3DThing	003A99F8	28	1	0		0
+cFE3DDialog	11cFE3DDialog	00268DE8	cFE3DWGroup	003A9D50	40	1	0		0
+cFE3DGeometry	13cFE3DGeometry	0026CD48	cFE3DThing	003ABBC8	28	1	0		0
+cFE3DGroup	10cFE3DGroup	002AC810	cFE3DThing	003B58D0	28	1	0		0
+cFE3DIcon	9cFE3DIcon	002B47D8	cFE3DWidget	003B6F88	40	1	0		0
+cFE3DIconEntry	14cFE3DIconEntry	00293338	cFE3DWEntry	003B16B8	41	12	0		0
+cFE3DIconText	13cFE3DIconText	002932C0	cFE3DIconEntry	003B1560	42	12	0		0
+cFE3DMenu	9cFE3DMenu	0026FA20	cFE3DWidget	003ACD30	44	1	0		0
+cFE3DMovieGeometry	18cFE3DMovieGeometry	0026CBF0	cFE3DGeometry	003ABAE0	28	1	0		0
+cFE3DProgressBar	16cFE3DProgressBar	002B3EE8	cFE3DWidget	003B6CF8	40	1	0		0
+cFE3DScene	10cFE3DScene	00265DD8	cList	003A9100	2	21	0		0
+cFE3DScrollingText	18cFE3DScrollingText	002B2920	cFE3DWidget	003B67D8	40	1	0		0
+cFE3DSound	10cFE3DSound	002711E8	cFE3DSoundBase	003AD9D8	55	1	0		0
+cFE3DSoundBase	14cFE3DSoundBase	00271260		003AE138	55	17	0		0
+cFE3DState	10cFE3DState	002764E0	cListNode	003AEA90	27	1	0		0
+cFE3DStateCharacterAccept	25cFE3DStateCharacterAccept	0028E4D0	cFE3DState	003B02D0	27	1	0		0
+cFE3DStateCharacterModify	25cFE3DStateCharacterModify	0028E578	cFE3DState	003B03B0	27	1	0		0
+cFE3DStateCharacterSelect	25cFE3DStateCharacterSelect	0028E5E8	cFE3DState	003B0490	27	1	0		0
+cFE3DStateCustomBoard	21cFE3DStateCustomBoard	0028E1C0	cFE3DState	003AFF50	27	1	0		0
+cFE3DStateCustomBody	20cFE3DStateCustomBody	0028E158	cFE3DState	003AFE70	27	1	0		0
+cFE3DStateDVDContent	20cFE3DStateDVDContent	0029DC38	cFE3DState	003B3270	27	1	0		0
+cFE3DStateDifficultSel	22cFE3DStateDifficultSel	0029D968	cFE3DState	003B2EF0	27	1	0		0
+cFE3DStateEventSel	18cFE3DStateEventSel	0029DA10	cFE3DState	003B2FD0	27	1	0		0
+cFE3DStateHintBook	18cFE3DStateHintBook	0028E260	cFE3DState	003B0030	27	1	0		0
+cFE3DStateModeSelect	20cFE3DStateModeSelect	0029DB60	cFE3DState	003B3190	27	1	0		0
+cFE3DStateNumPlayers	20cFE3DStateNumPlayers	0029DAB8	cFE3DState	003B30B0	27	1	0		0
+cFE3DStateOptions	17cFE3DStateOptions	002AAB70	cFE3DState	003B42E8	27	1	0		0
+cFE3DStateRiderProfile	22cFE3DStateRiderProfile	0028E308	cFE3DState	003B0110	27	1	0		0
+cFE3DStateTitle	15cFE3DStateTitle	0029DCA8	cFE3DState	003B3350	27	1	0		0
+cFE3DStateTrickBook	19cFE3DStateTrickBook	0028E428	cFE3DState	003B01F0	27	1	0		0
+cFE3DStateUserName	18cFE3DStateUserName	0029D818	cFE3DState	003B2D30	27	1	0		0
+cFE3DStateVenueSel	18cFE3DStateVenueSel	0029D8C0	cFE3DState	003B2E10	27	1	0		0
+cFE3DStateVideo	15cFE3DStateVideo	002ABBC8	cFE3DState	003B5010	28	1	0		0
+cFE3DTextIcon	13cFE3DTextIcon	00275D68	cFE3DWTextEntry	003AE690,003AFBB8	43,43	12	0		0
+cFE3DThing	10cFE3DThing	002ACE08	cListNode	003B5A00	28	1	0		0
+cFE3DTiledIcon	14cFE3DTiledIcon	002B4398	cFE3DIcon	003B6E40	40	1	0		0
+cFE3DWBufferedSingleLineText	28cFE3DWBufferedSingleLineText	002B49D8	cFE3DWSingleLineText	003B7238	45	1	0		0
+cFE3DWColouredText	18cFE3DWColouredText	002B48F0	cFE3DWSingleLineText	003B70D0	44	1	0		0
+cFE3DWEntry	11cFE3DWEntry	002B3788	cFE3DWidget	003B6BB0	40	1	0		0
+cFE3DWGroup	11cFE3DWGroup	00269338	cFE3DWidget	003A9E98,003AE948,003B0570,003B3430,003B4520	40,40,40,40,40	13	0		0
+cFE3DWList	10cFE3DWList	002B6928	cFE3DMenu	003B7FE0	45	1	0		0
+cFE3DWListBox	13cFE3DWListBox	002B3080	cFE3DWidget	003B6A68	40	1	0		0
+cFE3DWNameEntry	15cFE3DWNameEntry	002B2C58	cFE3DWidget	003B6920	40	1	0		0
+cFE3DWSingleLineText	20cFE3DWSingleLineText	002B4C68	cFE3DWidget	003B73A8	44	1	0		0
+cFE3DWText	10cFE3DWText	002B50E0	cFE3DWidget	003B7510	40	1	0		0
+cFE3DWTextEntry	15cFE3DWTextEntry	00275DE0	cFE3DWEntry	003AE7F0,003AFD18,003B2BD8,003B43C8	42,42,42,42	12	0		0
+cFE3DWidget	11cFE3DWidget	002ADC68	cFE3DThing	003B5E18	40	1	0		0
+cFELoadFromQuit	15cFELoadFromQuit	002500B8	cFlakeSpinnerLoad	003A50F8	11	1	0		0
+cFEStateMCOverlay	17cFEStateMCOverlay	00293230	cFE3DState,cMCOverlayManager	003B1398	56	1	0		0
+cFenceNodeState	15cFenceNodeState	0014A638				1	0		0
+cFinishLineControlState	23cFinishLineControlState	00123610				86	0		0
+cFirstLoad	10cFirstLoad	00250248	cFlakeSpinnerLoad	003A52D8	11	1	0		0
+cFlagNodeState	14cFlagNodeState	0014A6B0				1	0		0
+cFlakeSpinnerLoad	17cFlakeSpinnerLoad	00250298	cLoadModule	003A5338	11	1	0		0
+cFloatMenuItem	14cFloatMenuItem	0018E398	cMenuItem	00389C00	7	1	1	util/menu	10
+cFogObjMan	10cFogObjMan	001CADB8		003916F0	9	1	0		0
+cFogVolume	10cFogVolume	001CAE08		00391740	4	1	0		0
+cGame	5cGame	00181DE8	cGameModule,cGameState			1	1	main/game	74
+cGameModule	11cGameModule	00181ED8		00386F80,00387778,00388A08,003A97C0	7,8,7,7	139	0		0
+cGameOptionsMenu	16cGameOptionsMenu	001885E8	cMenu	003890F0	7	1	0		0
+cGameState	10cGameState	00181FF0				1	1	main/gamestate	12
+cGameTrickInfo	14cGameTrickInfo	00155070	cTrickInfo	0036FA98	6	1	0		0
+cGateAnticipateControl	22cGateAnticipateControl	00121860	cGateAnticipateControlState			86	0		0
+cGateAnticipateControlState	27cGateAnticipateControlState	00123778				86	0		0
+cGateLaunchControl	18cGateLaunchControl	00121728				86	0		0
+cGetupFromSitControl	20cGetupFromSitControl	00120C08				86	0		0
+cGraphicsMan	12cGraphicsMan	001EA318		00393A20	99	1	1	render/graphicsman	54
+cGridMesh	9cGridMesh	001EA298		003939D8	8	1	1	render/ps2graphicsman	1
+cGroundMotionState	18cGroundMotionState	00123340				86	0		0
+cHUDOverlay	11cHUDOverlay	001A6B38	cScreenOverlay	0038DA80	18	1	0		0
+cHiScoreRecordOverlay	21cHiScoreRecordOverlay	001BF2F0				1	0		0
+cInput	6cInput	0017A3A0		00385750	4	1	1	input/input	4
+cIntMenuItem	12cIntMenuItem	0018E400	cMenuItem	00389C40	7	1	1	util/menu	9
+cJumpControl	12cJumpControl	001215F0				86	0		0
+cLandNormalControlState	23cLandNormalControlState	001237F0				86	0		0
+cLapBoostNodeState	18cLapBoostNodeState	0014A2F0				1	0		0
+cLensFXObjNode	14cLensFXObjNode	001CE008		00391BD8	16	1	0		0
+cLessonControllerOverlay	24cLessonControllerOverlay	001BE4A0		0038ED38	18	1	0		0
+cLessonEndHandler	17cLessonEndHandler	0014F020	cLessonStateHandler	0036E5E0	3	1	0		0
+cLessonInitHandler	18cLessonInitHandler	0014F2F8	cLessonStateHandler	0036E700	3	1	0		0
+cLessonIntroHandler	19cLessonIntroHandler	0014F2A0	cLessonStateHandler	0036E6E0	3	1	0		0
+cLessonMan	10cLessonMan	0014EF70	cLessonManState	0036E570	13	1	0		0
+cLessonManState	15cLessonManState	0014F5B0				1	0		0
+cLessonOverlay	14cLessonOverlay	001BE540		0038EDD0	18	1	0		0
+cLessonPerformHandler	21cLessonPerformHandler	0014F110	cLessonStateHandler	0036E640	3	1	0		0
+cLessonPracticeEndHandler	25cLessonPracticeEndHandler	0014F070	cLessonStateHandler	0036E600	3	1	0		0
+cLessonPracticeHandler	22cLessonPracticeHandler	0014F0C0	cLessonStateHandler	0036E620	3	1	0		0
+cLessonPreviewEndHandler	24cLessonPreviewEndHandler	0014F160	cLessonStateHandler	0036E660	3	1	0		0
+cLessonPreviewHandler	21cLessonPreviewHandler	0014F1B0	cLessonStateHandler	0036E680	3	1	0		0
+cLessonStartHandler	19cLessonStartHandler	0014F250	cLessonStateHandler	0036E6C0	3	1	0		0
+cLessonStateHandler	19cLessonStateHandler	0014F350				20	0		0
+cLessonWaitControlState	23cLessonWaitControlState	00123700				86	0		0
+cLessonWaitHandler	18cLessonWaitHandler	0014F200	cLessonStateHandler	0036E6A0	3	1	0		0
+cLightMan	9cLightMan	001CE410		00391E20	15	1	1	render/lightman	3
+cLightMan_Generic	17cLightMan_Generic					25	0		0
+cList	5cList	002ACEE8		003B5AE8	2	1	1	ui/uidef	13
+cListFE3DDestroyOp	18cListFE3DDestroyOp					25	0		0
+cListFE3DFindHashNameOp	23cListFE3DFindHashNameOp	002701C0	cListOperator	003AD778	2	25	0		0
+cListFE3DFormatOp	17cListFE3DFormatOp	00269818	cListOperator	003AA690,003ACE98,003AF1F8,003B0E10,003B3CB8,003B4D50	2,2,2,2,2,2	13	0		0
+cListFE3DGetExtentOp	20cListFE3DGetExtentOp	00269708	cListOperator	003AA660,003AF1C8,003B0DE0,003B3C88,003B4D20	2,2,2,2,2	13	0		0
+cListFE3DOffsetOp	17cListFE3DOffsetOp	00269A20	cListOperator	003AA6F0,003AD528,003AF258,003B0E70,003B3D18,003B4DB0,003B5D80,003B8150	2,2,2,2,2,2,2,2	25	0		0
+cListFE3DOnInputOp	18cListFE3DOnInputOp	00269798	cListOperator	003AA678,003AF1E0,003B0DF8,003B3CA0,003B4D38	2,2,2,2,2	13	0		0
+cListFE3DRenderOp	17cListFE3DRenderOp	00269508	cListOperator	003AA010,003AD760,003AF2A0,003B0EB8,003B3D60,003B4DF8,003B59E8	2,2,2,2,2,2,2	25	0		0
+cListFE3DRenderTextOp	21cListFE3DRenderTextOp	00269478	cListOperator	003A9FF8,003ACEF8,003AD748,003AF288,003B0EA0,003B3D48,003B4DE0,003B59D0	2,2,2,2,2,2,2,2	25	0		0
+cListFE3DResetActivityOp	24cListFE3DResetActivityOp	00269918	cListOperator	003AA6C0,003ACEC8,003AF228,003B0E40,003B3CE8,003B4D80,003B5D50	2,2,2,2,2,2,2	25	0		0
+cListFE3DSetActiveDefaultStartDataOp	36cListFE3DSetActiveDefaultStartDataOp	0026FB28	cListOperator	003ACEB0	2	25	0		0
+cListFE3DSkipActivityOp	23cListFE3DSkipActivityOp	00269998	cListOperator	003AA6D8,003AF240,003B0E58,003B3D00,003B4D98,003B5D68	2,2,2,2,2,2	25	0		0
+cListFE3DUpdateActivityOp	25cListFE3DUpdateActivityOp	00269898	cListOperator	003AA6A8,003AF210,003B0E28,003B3CD0,003B4D68	2,2,2,2,2	25	0		0
+cListFE3DUpdateOp	17cListFE3DUpdateOp	002693F0	cListOperator	003A9FE0,003ACEE0,003AD730,003AF270,003B0E88,003B3D30,003B4DC8,003B59B8	2,2,2,2,2,2,2,2	25	0		0
+cListFE3DVisibleOp	18cListFE3DVisibleOp					25	0		0
+cListFE3DWMenuFormatOp	22cListFE3DWMenuFormatOp	0026F470	cListOperator	003ACD18	2	1	0		0
+cListNode	9cListNode	002ACFE0		003B5B00	3	1	1	ui/uidef	7
+cListOperator	13cListOperator	00269588		003AA708,003AD540,003AD8E8,003AF2B8,003B0ED0,003B3D78,003B4E10,003B5D98,003B87B0	2,2,2,2,2,2,2,2,2	25	1		1
+cLoadLessonHandler	18cLoadLessonHandler	0014F4B8	cAIStateHandler	0036E780	3	1	0		0
+cLoadModule	11cLoadModule	00181E70		00386F40,003A5AC8	7,7	139	0		0
+cMCOverlayManager	17cMCOverlayManager	001D3B08		00392238	56	1	1	main/memcard	141
+cMemCard	8cMemCard	00240120		003A47F0	61	40	1		2
+cMemoryBigFile	14cMemoryBigFile	0023CFF0	cAsyncBigFile	003A4120	16	1	0		0
+cMenu	5cMenu	0018E748		00389E40	7	1	1	util/menu	25
+cMenuItem	9cMenuItem	0018E798		00389E80	7	1	1	util/menu	21
+cMeshAnimFrame	14cMeshAnimFrame	001CB9F0	cAnimFrame	00391AF8	2	1	1	object/keyframeanim	7
+cMeshAnimNodeState	18cMeshAnimNodeState	0014A818				1	0		0
+cMidiSys	8cMidiSys	00222908	cBankSys	0039FD88	13	1	1	sound/midisys	2
+cModelsObjNode	14cModelsObjNode	001C7DA0		00390C48	9	1	0		0
+cMonitor	8cMonitor	00222EF8	cSndPlayOpts	0039FE68	5	1	1	sound/monitor	7
+cMusicSys	9cMusicSys	00225ED0	cStreamSys	003A00B0	14	1	1	sound/musicsys	56
+cNaturalAirControlState	23cNaturalAirControlState	00123868				86	0		0
+cNextRaceOverlay	16cNextRaceOverlay	001BF0D8				1	0		0
+cNullMenuItem	13cNullMenuItem	0018E4C0	cMenuItem	00389CC0	7	1	1	util/menu	5
+cOfflineObject	14cOfflineObject	0016DCE8		0037F350,0037F9A0,00380658,00381918,00381F78,003825C8,00383600,00383EB8	1,1,1,1,1,1,1,1	41	0		0
+cOverlayMan	11cOverlayMan	001C0260		0038FCA8	9	1	0		0
+cPS2BezierMan	13cPS2BezierMan	001DB8B8	cBezierMan	00392FD8	18	1	1	render/ps2bezierman	23
+cPS2Device	10cPS2Device	0017B6F8	cPadDevice	00385908	11	1	0		0
+cPS2ExecutionMan	16cPS2ExecutionMan	00182C10	cExecutionMan	00387480	5	1	1	bx/ps2main	18
+cPS2FogVolume	13cPS2FogVolume	001CAD68	cFogVolume	003916C8	4	1	0		0
+cPS2GraphicsMan	15cPS2GraphicsMan	001EA070	cGraphicsMan	00393610	102	1	1	render/ps2graphicsman	81
+cPS2GridMesh	12cPS2GridMesh	001E8DD0	cGridMesh	003935C8	8	1	1	render/ps2graphicsman	13
+cPS2LensFXObjNode	17cPS2LensFXObjNode	001EB580	cLensFXObjNode	00393EA8	16	1	0		0
+cPS2LightMan	12cPS2LightMan	001EA240	cLightMan	00393958	15	23	1	render/ps2lightman	3
+cPS2MemCard	11cPS2MemCard	002400A8	cMemCard	003A4598	62	1	1	util/bxps2memcard	111
+cPS2SoundManager	16cPS2SoundManager	00226738	cSoundManager	003A01F8	8	1	1	sound/ps2soundman	11
+cPS2VideoPlayer	15cPS2VideoPlayer	002BAB08	cVideoPlayer	003B8D00	6	1	0		0
+cPadDevice	10cPadDevice	0017AB80		00385868	11	1	1	input/ps2pad	2
+cParticleMan	12cParticleMan	001D9AE8		00392D30	9	1	0		0
+cPath	5cPath	00197D30		0038C1E8	4	1	1	path/pathsys	17
+cPauseMenuOverlay	17cPauseMenuOverlay	001BEA60		0038F160	56	1	0		0
+cPlayer	7cPlayer	00153668	cPlayerState,cBoarderHandler			1	1	ai/player	10
+cPlayerState	12cPlayerState	00153758				1	0		0
+cPointDistributionOverlay	25cPointDistributionOverlay	001BE3F8		0038EB70	56	1	0		0
+cPopAsyncLoadOverlay	20cPopAsyncLoadOverlay	001BE688	cScreenOverlay	0038EF00	18	1	0		0
+cPopFinishOverlay	17cPopFinishOverlay	001BE738	cScreenOverlay	0038EF98	18	1	0		0
+cPopMenuItem	12cPopMenuItem	0018E588	cMenuItem	00389D40	7	1	1	util/menu	5
+cPostAI	7cPostAI	00114AB8		00364698	9	1	0		0
+cPreAI	6cPreAI	00114B58		003646E8	9	1	0		0
+cPreLessonHandler	17cPreLessonHandler	0014F460	cAIStateHandler	0036E760	3	1	0		0
+cPreRaceHandler	15cPreRaceHandler	00114ED8	cAIStateHandler	00364860	3	1	1	ai/aistate	3
+cPrewindControlState	20cPrewindControlState	001238E0				86	0		0
+cRGBMenuItem	12cRGBMenuItem	0018E030	cExpandMenuItem	00389A20	9	1	0		0
+cRGBTitleMenuItem	17cRGBTitleMenuItem	0018E0F0	cMenuItem	00389A70	7	1	1	util/menu	5
+cRaceHandler	12cRaceHandler	00114DE8	cAIStateHandler	00364800	3	1	1	ai/aistate	2
+cRaceResultsOverlay	19cRaceResultsOverlay	001BF8B8				1	0		0
+cRailManNode	12cRailManNode	00149218	cBxSortObjNode	0036C510	92	1	1	object/railmannode	9
+cRailNodeState	14cRailNodeState	0014A200				1	0		0
+cRailSlideControlState	22cRailSlideControlState	00123958				86	0		0
+cRailSlideMotion	16cRailSlideMotion	00122878	cRailSlideMotionState			86	0		0
+cRailSlideMotionState	21cRailSlideMotionState	001233B8				86	0		0
+cRandomBoostNodeState	21cRandomBoostNodeState	0014A368				1	0		0
+cRenderOptionsMenu	18cRenderOptionsMenu	001886A8	cMenu	00389130	7	1	0		0
+cReplayEndRaceHandler	21cReplayEndRaceHandler	00181A68	cAIStateHandler			41	0		0
+cReplayOverlay	14cReplayOverlay	001F0780		00394170	75	1	0		0
+cReplayRecordHeader	19cReplayRecordHeader	00114FC0				92	0		0
+cResetWaitControl	17cResetWaitControl	00121C18	cResetWaitControlState			86	0		0
+cResetWaitControlState	22cResetWaitControlState	00123688				86	0		0
+cResolutionMenu	15cResolutionMenu	001887A8	cMenu	00389170	7	1	0		0
+cRestartLessonHandler	21cRestartLessonHandler	0014F408	cAIStateHandler	0036E740	3	1	0		0
+cRiderRankingLoad	17cRiderRankingLoad	00250018	cFlakeSpinnerLoad	003A5038	11	1	0		0
+cRigidBody	10cRigidBody	0014A0C0	cRigidBodyState			1	1	object/rollermodifier	8
+cRigidBodyState	15cRigidBodyState	0014AA10				1	0		0
+cRollerNodeState	16cRollerNodeState	0014A110				1	0		0
+cScreenOverlay	14cScreenOverlay	001C0210		0038FC10	18	1	0		0
+cScriptNode	11cScriptNode	0013D5D0	cScriptNodeState,cBxSortObjNode	0036BC20	11	1	0		0
+cScriptNodeState	16cScriptNodeState	0013D630				1	0		0
+cSelectLessonHandler	20cSelectLessonHandler	001150B0	cAIStateHandler	00364E48,00386960	3,3	51	0		0
+cSelectNextEventOverlay	23cSelectNextEventOverlay	001BDD30		0038E6B0	132	1	0		0
+cSitAndWaitControl	18cSitAndWaitControl	00120D40				86	0		0
+cSkelSequence	13cSkelSequence	00203D78	cSkelSequenceState	0039E470	5	1	0		0
+cSkelSequenceState	18cSkelSequenceState	00203DF8				1	0		0
+cSkyBoxObjNode	14cSkyBoxObjNode	001C7D00		00390BF8	9	1	0		0
+cSndPlayOpts	12cSndPlayOpts	002278D0	cSoundSys	003A02F8	4	1	1	sound/sndplayopts	48
+cSnowFallMan	12cSnowFallMan	001C9A98		003915B8	9	1	0		0
+cSoundManager	13cSoundManager	00226788				62	1	sound/ps2soundman	1
+cSoundSys	9cSoundSys	00227A80		003A0340	4	1	1	sound/soundsys	4
+cSoundVolumeMenu	16cSoundVolumeMenu	001884E0	cMenu	003890B0	7	1	0		0
+cSpaceMenuItem	14cSpaceMenuItem	0018E458	cMenuItem	00389C80	7	1	1	util/menu	5
+cSpeechSys	10cSpeechSys	00228EB8	cMusicSys	003A0470	15	1	1	sound/speechsys	26
+cSpinControl	12cSpinControl	00120E78	cSpinControlState			86	1	ai/control/spincontrol	19
+cSpinControlState	17cSpinControlState	001239D0				86	0		0
+cSplinePathNode	15cSplinePathNode	001FB368	cSplinePathNodeState,cBxSortObjNode	0039A710	11	1	0		0
+cSplinePathNodeState	20cSplinePathNodeState	001FB468				1	0		0
+cStartRaceHandler	17cStartRaceHandler	00114E38	cAIStateHandler	00364820	3	1	0		0
+cStartScreen	12cStartScreen	00184400	cGameModule	00387688	8	1	1	main/loadscreens	8
+cStartScreenSingle	18cStartScreenSingle	00185968	cStartScreen	00387950	8	1	0		0
+cStreamSys	10cStreamSys	0022A2F8	cMidiSys	003A0598	13	1	1	sound/streamsys	30
+cStringMenuItem	15cStringMenuItem	0018E288	cMenuItem	00389B80	7	1	0		0
+cSubMenuItem	12cSubMenuItem	0018E5E8	cMenuItem	00389D80	7	1	1	util/menu	5
+cTerrainObjNode	15cTerrainObjNode	001C7E40		00390C98	9	1	0		0
+cTexFlip	8cTexFlip					17	0		0
+cTexFlipNodeState	17cTexFlipNodeState	0014A548				1	0		0
+cTimerNodeState	15cTimerNodeState	0014A188				1	0		0
+cTrickInfo	10cTrickInfo	00155140		0036FAD0	6	1	0		0
+cTrickTriggerNodeState	22cTrickTriggerNodeState	0014A890				1	0		0
+cTrickTutorialLoad	18cTrickTutorialLoad	00250068	cFlakeSpinnerLoad	003A5098	11	1	0		0
+cTubeEndBoostNodeState	22cTubeEndBoostNodeState	0014A3E0				1	0		0
+cUVScrollNode	13cUVScrollNode	00149AA0	cUVScrollNodeState,cControllerNode	0036D048	260	1	0		0
+cUVScrollNodeState	18cUVScrollNodeState	0014A4D0				1	0		0
+cUVScrollTexFlipNodeState	25cUVScrollTexFlipNodeState	0014A5C0				1	0		0
+cUnlockedOverlay	16cUnlockedOverlay	001BEC78				1	0		0
+cVideoLoadModule	16cVideoLoadModule	001819F8	cLoadModule	00386900	11	3	0		0
+cVideoModule	12cVideoModule	00186AB0	cGameModule	00388570	7	1	0		0
+cVideoPlayer	12cVideoPlayer	002BAB80		003B8DE8	6	8	0		0
+cVideoStreamMan	15cVideoStreamMan	00200300		0039AF08	9	1	0		0
+cViewHiScoresOverlay	20cViewHiScoresOverlay	001BF500				1	0		0
+cWipeOutRecoverControl	22cWipeOutRecoverControl					84	0		0
+cWipeOutRecoverMotion	21cWipeOutRecoverMotion	001224C0	cWipeOutRecoverMotionState			86	0		0
+cWipeOutRecoverMotionState	26cWipeOutRecoverMotionState	001234A8				86	0		0
+cWipeoutMotionState	19cWipeoutMotionState	00123430				86	0		0
+cWorldBoarder	13cWorldBoarder	00257D00	cWorldIntersectType	003A77D8	11	1	0		0
+cWorldIntersectType	19cWorldIntersectType	0025D7B0		003A79F8	10	1	1	intersect/worldinttypes	2
+cWorldLine	10cWorldLine	0025EBE0	cWorldIntersectType	003A7AA8	10	1	1	intersect/worldline	10
+cWorldSphTree	13cWorldSphTree	00261AA8	cWorldIntersectType	003A85F8	11	1	1	intersect/worldsphtree	8
+cWorldSphere	12cWorldSphere	002615B8	cWorldIntersectType	003A8550	10	1	1	intersect/worldsphere	10
+cZBoostNodeState	16cZBoostNodeState	0014A458				1	0		0
+exception	9exception	002F6EC8		003BA0C8	2	1	0		0
+tPS2DrawState	13tPS2DrawState	001C7210		00390AD0,00393948	1,1	23	0		0
+type_info	9type_info	002F93F8		003BA2B8	1	1	0		0
