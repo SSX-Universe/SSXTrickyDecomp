@@ -4,6 +4,7 @@ import os
 import shutil
 import sys
 import json
+import re
 from pathlib import Path
 from typing import Dict, List, Set, Union
 
@@ -42,7 +43,17 @@ COMPILE_CXX_RULE = f"{CC_DIR}/bin/ee-gcc -xc++ -c {COMMON_INCLUDES} {DRIVER_PATH
 DECOMPALS_BINUTILS = "tools/binutils/"
 
 CATEGORY_MAP = {
+    "ai": "AI",
     "bx": "BX engine",
+    "input": "Input",
+    "intersect": "Intersection",
+    "main": "Main",
+    "object": "Objects",
+    "path": "Paths",
+    "render": "Rendering",
+    "sound": "Sound",
+    "ui": "UI",
+    "util": "Utilities",
     "lib": "Libs",
     "data": "Data",
     "_Unknown": "Unknown location",
@@ -199,16 +210,34 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         command=f"cpp {COMMON_INCLUDES} $in -o  - | {DECOMPALS_BINUTILS}/mips-ps2-decompals-as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude -o $out",
     )
 
+    # Units that still hold INCLUDE_ASM are assembled with binutils: EE GCC's own assembler pads short loops
+    # (its R5900 short-loop workaround) in retail asm that already has them laid out, and the unit grows.
+    binutils_as = f"{DECOMPALS_BINUTILS}/mips-ps2-decompals-as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude"
+    strip = f"{DECOMPALS_BINUTILS}/mips-ps2-decompals-strip $out -N dummy-symbol-name"
     ninja.rule(
         "cc",
         description="cc $in",
-        command=f"{COMPILE_C_RULE} $cflags -o $out && {DECOMPALS_BINUTILS}/mips-ps2-decompals-strip $out -N dummy-symbol-name",
+        command=f"{COMPILE_C_RULE} $cflags -S -o $out.s && {binutils_as} $out.s -o $out && {strip}",
     )
 
     ninja.rule(
         "cpp",
         description="cpp $in",
-        command=f"{COMPILE_CXX_RULE} $cflags -o $out && {DECOMPALS_BINUTILS}/mips-ps2-decompals-strip $out -N dummy-symbol-name",
+        command=f"{COMPILE_CXX_RULE} $cflags -S -o $out.s && {binutils_as} $out.s -o $out && {strip}",
+    )
+
+    # Fully compiled code (the -DSKIP_ASM objects) keeps EE GCC's own assembler: retail was assembled with it,
+    # short-loop padding and `move` encoding included, which binutils doesn't reproduce.
+    ninja.rule(
+        "cc_ee_as",
+        description="cc $in",
+        command=f"{COMPILE_C_RULE} $cflags -o $out && {strip}",
+    )
+
+    ninja.rule(
+        "cpp_ee_as",
+        description="cpp $in",
+        command=f"{COMPILE_CXX_RULE} $cflags -o $out && {strip}",
     )
 
     ninja.rule(
@@ -253,13 +282,13 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         elif isinstance(seg, splat.segtypes.common.cpp.CommonSegCpp):
             if dual_objects:
                 build(entry.object_path, entry.src_paths, "cpp", out_dir="obj/target", collect_objdiff=True, orig_entry=entry)
-                build(entry.object_path, entry.src_paths, "cpp", out_dir="obj/current", extra_flags="-DSKIP_ASM")
+                build(entry.object_path, entry.src_paths, "cpp_ee_as", out_dir="obj/current", extra_flags="-DSKIP_ASM")
             else:
                 build(entry.object_path, entry.src_paths, "cpp")
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             if dual_objects:
                 build(entry.object_path, entry.src_paths, "cc", out_dir="obj/target", collect_objdiff=True, orig_entry=entry)
-                build(entry.object_path, entry.src_paths, "cc", out_dir="obj/current", extra_flags="-DSKIP_ASM")
+                build(entry.object_path, entry.src_paths, "cc_ee_as", out_dir="obj/current", extra_flags="-DSKIP_ASM")
             else:
                 build(entry.object_path, entry.src_paths, "cc")
         elif isinstance(seg, splat.segtypes.common.databin.CommonSegDatabin):
@@ -352,6 +381,22 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     else:
         print("Not adding sha1 rule")
 
+def fix_vu_acc_registers():
+    """splat writes the VU0 special registers (ACC, Q, I, R) without a '$' in C/C++ segments, for EE GCC's
+    old assembler, but the cpp rule assembles with binutils, which needs the '$'. Same fix as the SSX 3
+    decomp's configure.py."""
+    vu_line = re.compile(r"^(\s*(?:/\*.*?\*/\s*)?v\w*(?:\.\w+)?\s)(.*)$")
+    reg = re.compile(r"(?<![\w$])(ACC|Q|I|R)\b")
+    for path in (ROOT / "asm" / "nonmatchings").rglob("*.s"):
+        lines = path.read_text(encoding="utf-8").split("\n")
+        fixed = []
+        for line in lines:
+            m = vu_line.match(line)
+            fixed.append(m.group(1) + reg.sub(r"$\1", m.group(2)) if m else line)
+        if fixed != lines:
+            path.write_text("\n".join(fixed), encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Configure the project")
     parser.add_argument(
@@ -393,6 +438,7 @@ def main():
             return
 
     split.main([YAML_FILE], modes="all", verbose=False)
+    fix_vu_acc_registers()
 
     linker_entries = split.linker_writer.entries
 

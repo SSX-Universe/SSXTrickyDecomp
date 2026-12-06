@@ -23,9 +23,11 @@ aren't known yet, so that guesses look like the rest of the code.
 - EA's own C libraries are declared in quoted stand-in headers in `include/`, each wrapping its prototypes in
   one `extern "C"` block. Add missing prototypes there, never as a loose `extern "C"` in a game source or
   header. A unit that is entirely C library code can become a `.c` file when it is split.
-- Decompiled code whose translation unit isn't known yet goes in `src/_Unknown/`, one `.cpp` per contiguous run
-  of functions, named `unk_XXXXXXXX.cpp` after the first function's address. Move it into its real file once
-  evidence places it. The asm that resumes after each split is `bx/text_XXXXXXXX`.
+- `src/_Unknown/` holds code whose file isn't known. `tu_XXXXXXXX.cpp` is a file whose bounds the `.rodata`
+  markers give but whose name no evidence gives yet (`doc/name_sources.md`, "The file split"). `unk_XXXXXXXX.cpp`
+  is a run of decompiled functions that sits outside every bounded file. Both are named after their first
+  function's address. Move the code into its real file once evidence places it. The asm between files is
+  `bx/text_XXXXXXXX`.
 
 ## Second-party libraries (REAL, SND, SPCH, the file library)
 

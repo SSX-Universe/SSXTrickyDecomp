@@ -1,0 +1,63 @@
+#include "common.h"
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268940);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268A80);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268BD0);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268C38);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268CE0);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268CF8);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D00);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D08);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D10);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D38);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D60);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D70);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D80);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D88);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D90);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268DB0);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268DD0);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf11cFE3DDialog);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268E38);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268E40);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268E90);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268EE0);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268F30);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268F90);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268FF0);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_002690B8);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00269190);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_002691C8);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_002691F8);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00269270);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_002692E8);

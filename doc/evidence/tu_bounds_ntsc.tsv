@@ -1,0 +1,175 @@
+start	end	functions	file	named_by	weight	chunks	classes
+00102800	001029D0	1			4	0	
+001055F0	00105A60	1			4	8	
+00105BC0	00105DC0	3			8	16	
+00106668	00106A00	1			4	31	
+00107628	00107730	1			4	39	
+00108378	00109308	1			4	54	
+001108F0	00112848	23	ai/ai	methods split the group	90	93	cAI,cCountdownHandler,cEndRaceHandler,cPostAI,cPreAI,cPreRaceHandler,cRaceHandler,cStartRaceHandler
+00112B88	00114B20	33	ai/aistate	methods split the group	90	93	cAI,cCountdownHandler,cEndRaceHandler,cPostAI,cPreAI,cPreRaceHandler,cRaceHandler,cStartRaceHandler
+00114C00	001150B0	19			13	102	cSelectLessonHandler
+00115100	00115A30	1			4	103	
+00115E28	00116668	12			4	111	cAIWorld
+00116828	00123A88	222			202.5	119,126	
+00124DD0	00125088	1			4	134	
+00126FC0	00127298	1			4	142	
+00132648	00137098	35			24.5	158,159,165	
+00138210	0013A758	34			18.5	173	
+0013A8E0	0013B748	35	object/counternode	classes	34	181,182	cControllerNode,cCounterNode
+0013B880	0013B8C0	1			4	183	
+0013BAD8	0013D5C8	16			31	184	cScriptNode
+0013D680	0013D6C0	1			4	192	
+0013E0B8	001494F8	206	object/railmannode	classes	151	193,201	cCrackedNode,cEmitterNode,cRailManNode,cUVScrollNode
+00149550	001496F8	6			16	202	
+001497A8	00149A50	8			20	203	
+00149B00	0014AAA0	53			36	204	
+0014AAA0	0014F020	78			70	205,206	cEndLessonHandler,cLessonEndHandler,cLessonInitHandler,cLessonIntroHandler,cLessonMan,cLessonPerformHandler,cLessonPracticeEndHandler,cLessonPracticeHandler,cLessonPreviewEndHandler,cLessonPreviewHandler,cLessonStartHandler,cLessonWaitHandler,cLoadLessonHandler,cPreLessonHandler,cRestartLessonHandler
+0014F510	0014F550	1			4	213	
+0014F608	0014FA00	14			12	214	
+00150E38	001536C8	21			21.5	215	
+00154688	00155120	17			14	224	cGameTrickInfo,cTrickInfo
+001551C0	00156900	26			20	232	
+00157DA0	0015A760	55			33	240	cBoarderSequence
+0015AD18	0015ADA8	2			8	241	
+0015F060	00161528	35			40	242	
+001617A0	00166840	94			36	250	
+00168360	00168688	1			4	258	
+00168720	0016B960	42			48	259	
+0016BCB0	0016DCC0	22			5	261	CamAnimation
+0016DF00	0016DF40	1			4	277	
+0016E4C0	0016E518	1			4	279	
+0016E7F0	0016E830	1			4	294	
+00171410	00171450	1			4	319	
+00171FE0	00172020	1			4	328	
+00172268	001722A8	1			4	337	
+00175450	00177EC0	30			33	347	CamAnimation,CamPath,CamRegion,CamScene,cBxCamera
+00177F00	00178078	9			16	354	
+00178240	00178DC8	16			35	356	CamAnimation,cCamControl
+00178FA0	00179068	5			8	363	
+00179860	0017A208	20	input/input	classes	20	389	cInput
+0017A420	0017ABC0	36	input/ps2pad	classes	20	390	cPadDevice
+0017AD10	0017B748	13			19	391	cPS2Device
+0017B748	0017CC08	57	bx/appman	classes	45	392,401	cAppMan,cApplication
+0017CFE0	0017E0F8	68			25	402,403	cBxSortObjNode
+0017E0F8	001819F8	40			28.5	404	cSelectLessonHandler,cVideoLoadModule
+00181AD0	00181F18	42			20	411,412	
+00182060	001820B0	3			6	413	cGameModule,cLoadModule
+001820B0	00182170	1			4	414	
+00182418	00182CC8	14	bx/ps2main	classes	25	415	cPS2ExecutionMan
+00182D08	00184508	20	main/loadscreens	classes	24	416	cExecutionMan,cStartScreen
+001845A0	001859C0	8			15	417	cGameModule,cStartScreenSingle
+00185B18	00186170	13			17	425	cCourseResolve
+00186268	00186348	1			4	426	
+001864F8	00186AB0	8			10	427	cVideoModule
+00186AB0	00186B68	3			8	434	
+00186BB0	00188990	33			54	436	cBezierOptionsMenu,cDebugMenu,cGameOptionsMenu,cRenderOptionsMenu,cResolutionMenu,cSoundVolumeMenu
+001889D8	0018E720	194	util/menu	classes	111	444	cAngleMenuItem,cBoolMenuItem,cColorMenuItem,cCommandMenuItem,cEnumMenuItem,cErrorMenu,cExpandMenuItem,cExpandMenuItemMenu,cFloatMenuItem,cIntMenuItem,cMenu,cMenuItem,cNullMenuItem,cPopMenuItem,cRGBMenuItem,cRGBTitleMenuItem,cSpaceMenuItem,cStringMenuItem,cSubMenuItem
+0018F020	00194138	119			44	445	
+00196128	001961E8	1			4	453	
+00196700	00196758	2	path/aipath	classes	2	454	cAIPath
+00196990	00196A58	4			4	455	cEventPath
+00197910	00197CF0	8	path/pathsys	classes	4	481	cPath
+001983D0	00198688	2			8	482	
+00198810	0019B090	55			83.5	483,484	
+0019B090	0019B0D0	1			4	485	
+0019C910	0019E6A0	30			12	486	
+0019E888	001A6B38	19			21	494	cHUDOverlay
+001A6BA0	001C0210	297			325	502	cBlackFadeOverlay,cCountdownOverlay,cLessonControllerOverlay,cLessonOverlay,cOverlayMan,cPauseMenuOverlay,cPointDistributionOverlay,cPopAsyncLoadOverlay,cPopFinishOverlay,cScreenOverlay,cSelectNextEventOverlay
+001C03E8	001C04F8	1			4	513	
+001C0CD8	001C7210	46			41	514	tPS2DrawState
+001C7810	001C7E08	11			10	515	cModelsObjNode,cSkyBoxObjNode,cTerrainObjNode
+001C7E90	001C9AF0	22			7	524	cSnowFallMan
+001C9B60	001CAD28	15			18	525	cFogObjMan,cFogVolume,cPS2FogVolume
+001CAEF8	001CAFD0	1			4	526	
+001CB300	001CBA68	19	object/keyframeanim	classes	6	528	cAnimFrame,cCamAnimFrame,cMeshAnimFrame
+001CBB38	001CBBC8	2			8	529	
+001CBDB8	001CC088	2			2	530	cLensFXObjNode
+001CD040	001CE400	18	render/lightman	classes	9	531	cLightMan
+001CE580	001D3B08	131	main/memcard	classes	60	532	cMCOverlayManager
+001D3BB0	001D4F80	27			33	533	
+001D8BC8	001D9A68	16			11	541	cParticleMan
+001D9C40	001DB898	25	render/ps2bezierman	classes	26	542	cPS2BezierMan
+001DB908	001EA318	205	render/ps2graphicsman	most methods (render/bezierman 2, render/graphicsman 9, render/ps2graphicsman 110, render/ps2lightman 15)	175	543	cBezierMan,cGraphicsMan,cGridMesh,cPS2GraphicsMan,cPS2GridMesh,cPS2LightMan,tPS2DrawState
+001EA318	001EA358	1			4	544	
+001EA408	001EB580	10			12	545	cPS2LensFXObjNode
+001EB6B8	001F0858	44			52	546,554	cReplayOverlay
+001F8C98	001FA090	20			24	555	
+001FA108	001FB230	9			12	556	cSplinePathNode
+001FF6F0	00200350	24			23	565	cVideoStreamMan
+002008F8	00201018	1			4	566	
+00201B50	00202478	9			12.5	567,574	
+00203A40	00203E88	23			9	576	cSkelSequence
+00203E98	002057A0	29			16	577	
+00208950	00208C48	3	sound/asyncsys	classes	9	578	cAsyncSys
+00209F70	0020A6B0	20	sound/bankmanager	classes	16	579	cBankManager
+0020BB98	0020C200	10	sound/bankmonitor	classes	11	580	cBankMonitor
+0020C560	0020D2D8	7	sound/banksys	classes	6.5	581	cBankSys
+0020DA50	0021E6E0	201			141	582	cBXAudio
+0021E8D8	0021EB70	5	sound/controller	classes	3	590	cController
+0021EFB0	002214D0	32	sound/crowdsys	classes	19.5	591	cCrowdSys
+00221A00	00222888	18	sound/midisys	classes	33.5	592	cMidiSys
+00222BA0	00222C50	2	sound/monitor	classes	2	593	cMonitor
+00222FE8	00225A90	75	sound/musicsys	classes	39	594	cMusicSys
+00225FD8	002266A8	9	sound/ps2soundman	classes	15	595	cPS2SoundManager
+00226848	00226DD8	2	sound/sndplayopts	classes	5	596	cSndPlayOpts
+002279C8	00227A78	2	sound/soundsys	classes	2	597	cSoundSys
+00227B38	00228AC0	22	sound/speechsys	classes	25	598	cSpeechSys
+00228FB0	00229AE8	28	sound/streamsys	classes	13	599	cStreamSys
+0022A6D8	0022AAA0	1			4	601	
+0022BC40	0022BD68	1			4	602	
+0022BE18	0022E1B8	24			20	603	
+0022E550	0022E5A8	1			4	611	
+002307F0	002356A0	64			76	619	
+00235D58	00235DC8	1			4	627	
+00236530	00236758	1			4	635	
+00238AF0	00238DD0	1			4	636	
+0023B520	0023D088	54			45	639	cAsyncBigFile,cMemoryBigFile
+0023D160	0023D738	19			8	640	
+0023D940	002400A8	83	util/bxps2memcard	classes	90	641	cPS2MemCard
+002400F8	00240E80	21			17	642	cMemCard
+00241BB8	0024FF58	112			123.5	643	c1PFELoad,c1PTrackLoad,c2PFELoad,c2PTrackLoad,cFELoadFromQuit,cFirstLoad,cFlakeSpinnerLoad,cRiderRankingLoad,cTrickTutorialLoad
+00250328	00250368	1			4	650	
+00251BC8	00251EF8	8	intersect/aifwddiff	classes	6	660	cAIFwdDiffCache,cBxCache
+00252220	002555A8	113			120	661	cCourseResolve_Common
+002555E8	00256188	13			37	662	cCourseResolve_PS2
+002578C0	00257D00	11			9	663	cWorldBoarder
+0025C7C8	0025D7B0	8	intersect/worldinttypes	classes	3	665	cWorldIntersectType
+0025D948	0025EBE0	8	intersect/worldline	classes	8	666	cWorldLine
+0025EDF0	00260B18	17			12	667	cCourseResolve
+00260FE0	00261030	1			4	674	
+002611B0	002615B8	7	intersect/worldsphere	classes	7	675	cWorldSphere
+00261700	00261AA8	8	intersect/worldsphtree	classes	8	676	cWorldSphTree
+00262960	00265DD8	58			45	677	cFE3D,cFE3DScene
+00265E50	00265E90	1			4	684	
+00265ED8	00267F08	33			11	686	cBdrLoad,cFE3DCharacter
+00268940	00269338	31			18	687	cFE3DDialog,cFE3DWGroup,cListFE3DRenderOp,cListFE3DRenderTextOp,cListFE3DUpdateOp
+00269388	00269A20	33			15	695	cListFE3DFormatOp,cListFE3DGetExtentOp,cListFE3DOffsetOp,cListFE3DOnInputOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListFE3DUpdateActivityOp,cListOperator
+00269B08	0026CC58	72			71	696	cFE3DAnim,cFE3DAnimRotate,cFE3DAnimTranslate,cFE3DCamera,cFE3DCameraCombined,cFE3DCameraScripted,cFE3DGeometry,cFE3DMovieGeometry
+0026CF60	0026D1C0	1			4	704	
+0026D658	0026FA20	66			19	712	cFE3DMenu,cListFE3DFormatOp,cListFE3DRenderTextOp,cListFE3DResetActivityOp,cListFE3DSetActiveDefaultStartDataOp,cListFE3DUpdateOp,cListFE3DWMenuFormatOp
+0026FAA0	0026FE50	20			24	719	
+00270038	002702A0	14			18	721	cListFE3DFindHashNameOp,cListFE3DRenderOp,cListFE3DRenderTextOp,cListFE3DUpdateOp
+00270328	00271140	55			64	722	cFE3DSound,cListOperator
+00271238	002714C0	57			55	730	cFE3DSoundBase
+002715C8	002764B8	104			60	731	cFE3DState,cFE3DTextIcon,cFE3DWGroup,cFE3DWTextEntry
+002766B8	00276BE8	20			44	738	
+00276C70	0028E5E8	101			163	740	cFE3DStateCharacterAccept,cFE3DStateCharacterModify,cFE3DStateCharacterSelect,cFE3DStateCustomBoard,cFE3DStateCustomBody,cFE3DStateHintBook,cFE3DStateRiderProfile,cFE3DStateTrickBook,cFE3DTextIcon,cFE3DWGroup,cFE3DWTextEntry
+0028EB40	0028F260	34			48	747	
+0028F260	00293338	57			50.5	749	cFE3DIconEntry,cFE3DIconText,cFEStateMCOverlay
+002933D0	0029DCA8	107			158	758	cFE3DStateDVDContent,cFE3DStateDifficultSel,cFE3DStateEventSel,cFE3DStateModeSelect,cFE3DStateNumPlayers,cFE3DStateTitle,cFE3DStateUserName,cFE3DStateVenueSel,cFE3DWGroup,cFE3DWTextEntry
+0029E200	0029E920	34			48	765	
+0029F720	002AB860	79			124	767	cFE3DStateOptions,cFE3DWGroup,cFE3DWTextEntry
+002AB860	002ABBC8	13			8	776	cFE3DStateVideo
+002ABC70	002AD250	117	ui/uidef	classes	70	784	cFE3DGroup,cFE3DThing,cList,cListFE3DRenderOp,cListFE3DRenderTextOp,cListFE3DUpdateOp,cListNode
+002AD250	002ADAC0	26			20	785	cFE3DWidget,cListFE3DOffsetOp,cListFE3DResetActivityOp,cListFE3DSkipActivityOp,cListOperator
+002ADCE8	002B4F20	254			82	793	cFE3DIcon,cFE3DProgressBar,cFE3DScrollingText,cFE3DTiledIcon,cFE3DWBufferedSingleLineText,cFE3DWColouredText,cFE3DWEntry,cFE3DWListBox,cFE3DWNameEntry,cFE3DWSingleLineText,cFE3DWText
+002B51D8	002B6880	24			18	801	cFE3DWList,cListFE3DOffsetOp
+002B69B0	002B6A70	4			8	808	
+002B6AE0	002B70C0	17			17	810	CCommDriver
+002B71D0	002B79A0	16			19	811	CDeci2CopydataCommDriver
+002B7F58	002B9F90	62			76	812	C8bitBuffer
+002B9FD8	002BAB08	13			17	813	cPS2VideoPlayer
+002BAB58	002F6EB0	1174			288	814	bad_exception,cVideoPlayer,exception
+002F81E0	002F8BC8	16			13	815	bad_alloc
+002F8D68	002F9438	27			25	816	__class_type_info,__si_type_info,__user_type_info,bad_cast,bad_typeid,type_info
+002F9AF0	002FA1B8	31			75	817	__array_type_info,__attr_type_info,__builtin_type_info,__func_type_info,__pointer_type_info,__ptmd_type_info,__ptmf_type_info

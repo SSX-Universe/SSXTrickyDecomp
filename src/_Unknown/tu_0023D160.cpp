@@ -1,0 +1,39 @@
+#include "common.h"
+
+INCLUDE_ASM("_Unknown/tu_0023D160", cMemoryPool__InitPoolFromDesc);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D368);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", MemPool_Alloc);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D420);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D448);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D458);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D498);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D4A8);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D4C8);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D4D8);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D4F8);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D560);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D5B0);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D5C0);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", debug_printf);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D5F8);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D628);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D680);
+
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D6E0);

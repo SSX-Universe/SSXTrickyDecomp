@@ -1,0 +1,37 @@
+#include "common.h"
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025EDF0);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025F498);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025F598);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FD40);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FE78);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FEB8);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FED0);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_00260060);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_00260108);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_00260278);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_00260458);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_002606F8);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_00260898);
+
+void func_002609A0()
+{
+}
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_002609A8);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_002609B0);
+
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_002609D0);
