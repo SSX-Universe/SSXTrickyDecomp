@@ -28,6 +28,14 @@ aren't known yet, so that guesses look like the rest of the code.
   is a run of decompiled functions that sits outside every bounded file. Both are named after their first
   function's address. Move the code into its real file once evidence places it. The asm between files is
   `bx/text_XXXXXXXX`.
+- A `tu_` file whose contents are identified but whose real file name no evidence gives gets a descriptive
+  file name, as the SSX 3 decomp does: lower case, in the directory and style of its real neighbours, named
+  after its main class without the `c` (`ui/overlayman.cpp` for `cOverlayMan`, `ai/boarder.cpp` for
+  `cBoarder`). Mark it so a later pass can check it against new evidence: the file's first line is
+  `// Descriptive file name (the real one isn't known).`, and its line in `config/us/ssxdvd.yaml` ends with
+  `# descriptive`. `doc/name_sources.md` lists each one with its evidence. A real name, when it turns up,
+  replaces it and drops both marks. A file that matches an SSX 3 file (same classes, same job) takes SSX 3's
+  path and is not descriptive.
 
 ## Second-party libraries (REAL, SND, SPCH, the file library)
 
@@ -99,6 +107,11 @@ Magic numbers that have a known meaning become named enumerators or are explaine
 - When you must name something yourself (a local variable, a parameter, a member no source names), pick a
   plain descriptive name in the style above. For a member whose purpose is unknown, use its offset:
   `int Unknown94;` or `char Unknown04[0xA8];`, with a comment saying what is known.
+- Classes, structs and functions without a real name may get a plain descriptive name once their purpose is
+  clear, as in the SSX 3 decomp: in the style of the real names around them, without `Unknown` in it. Mark
+  every one with a `// descriptive name` comment on its declaration (a comment heading a group covers the
+  group), and add the bare word `descriptive` to its comment in `config/us/symbol_addrs.txt`
+  (`getState__8cBoarder = 0x...; // type:func descriptive`). A real name replaces it and drops the marks.
 - A wrapper doesn't take the name of the function it calls.
 - Record unnamed functions and globals in `doc/unnamed_symbols.md`.
 
