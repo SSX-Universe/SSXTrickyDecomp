@@ -25,7 +25,13 @@ void cAIUnknown38::func_001A7848(int index, int arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7860);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7860__12cAIUnknown38ii);
+#ifdef SKIP_ASM
+void cAIUnknown38::func_001A7860(int index, int arg)
+{
+    Items[index]->func_001A7E70(arg);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7878);
 
@@ -63,7 +69,7 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7D78);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7DB8__16cAIUnknown38Itemi);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7E70);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7E70__16cAIUnknown38Itemi);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7F40);
 

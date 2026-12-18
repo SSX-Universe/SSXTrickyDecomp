@@ -1,0 +1,269 @@
+#ifndef UNKNOWN_TU_0014AAA0_H
+#define UNKNOWN_TU_0014AAA0_H
+
+// The trick lesson system (RTTI names): cLessonMan, which runs a state machine, and its state handlers. This
+// is the header of the unit `_Unknown/tu_0014AAA0` (the file's real name is unknown; SSX 3 has no lessons).
+// Inline functions have out-of-line copies in that unit (#pragma implementation in the .cpp).
+#pragma interface
+
+#include "ai/aiworld.h"
+#include "bx/bxobjnode.h"
+#include "_Unknown/tu_00154688.h"
+
+class cLessonMan;
+
+// What the lesson passes to the rider's control: 0x20 bytes at 0xBC of cLessonMan.
+class tLessonPose {
+public:
+    /* 0x00 */ char Unknown00[0x20];
+};
+
+// A block of 0xA4 bytes (three of them follow the pose in cLessonMan).
+class tLessonBlock {
+public:
+    /* 0x00 */ char Unknown00[0xA4];
+};
+
+// The control of the rider the lesson drives (0x870 of the player, through a link; unnamed): 0x3C bytes of data,
+// then a vtable pointer at 0x38 with at least eight slots.
+class cLessonRiderControl {
+public:
+    virtual void unknownSlot0();
+    virtual void unknownSlot1();
+    virtual void unknownSlot2();
+    virtual void unknownSlot3();
+    virtual void unknownSlot4();
+    virtual void unknownSlot5();
+    virtual void unknownSlot6(const tLessonPose& pose);
+    virtual void unknownSlot7(const tLessonPose& pose);
+
+    /* 0x00 */ char Unknown00[0x2C];
+    /* 0x2C */ int Unknown2C;
+    /* 0x30 */ char Unknown30[8];
+    /* 0x38 */ // vtable pointer
+};
+
+class cLessonRiderLink {
+public:
+    /* 0x0 */ cLessonRiderControl* Unknown0;
+};
+
+// What 0xA4 of the game object points to (unnamed): a large record; the lesson reads a name at 0x5820.
+class cLessonUnknown5820 {
+public:
+    /* 0x0 */ char Unknown0[4];
+};
+class cLessonUnknownA4 {
+public:
+    /* 0x0000 */ char Unknown0000[0x5820];
+    /* 0x5820 */ cLessonUnknown5820 Unknown5820;
+};
+
+// The tricks of the lesson (0x46C of cLessonMan, freed with it): how far the lesson has got.
+class cLessonTrickList {
+public:
+    /* 0x00 */ int Current;
+    /* 0x04 */ int Total;
+};
+
+// The lesson states (cLessonManState::State), numbered after the handler each one selects (func_0014BB08).
+enum tLessonState {
+    kLessonStateNull = 0,
+    kLessonStateInit = 1,
+    kLessonStateIntro = 2,
+    kLessonStateStart = 3,
+    kLessonStateWait = 4,
+    kLessonStatePreview = 5,
+    kLessonStatePreviewEnd = 6,
+    kLessonStatePerform = 7,
+    kLessonStatePractice = 8,
+    kLessonStatePracticeEnd = 9,
+    kLessonStateEnd = 10,
+    kLessonStateBase = 11 // the plain cLessonStateHandler
+};
+
+// The base of the lesson state handlers: the same three-slot interface as the AI's cAIStateHandler, called
+// with the lesson manager. Slot 1's default is an empty function (0x14F348).
+class cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+};
+
+class cLessonInitHandler : public cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+};
+
+class cLessonIntroHandler : public cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+
+    /* 0x4 */ int Unknown04;
+};
+
+class cLessonStartHandler : public cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+};
+
+class cLessonWaitHandler : public cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+};
+
+class cLessonPreviewHandler : public cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+};
+
+class cLessonPreviewEndHandler : public cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+};
+
+class cLessonPerformHandler : public cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+};
+
+class cLessonPracticeHandler : public cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+};
+
+class cLessonPracticeEndHandler : public cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+};
+
+class cLessonEndHandler : public cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnLoseState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+};
+
+// The state of the lesson manager (RTTI base of cLessonMan; 0xC into it). Which members belong to it and which
+// to cLessonMan isn't known: everything the state reset (func_0014B5A8) touches is here.
+class cLessonManState {
+public:
+    /* 0x0C */ int State; // a tLessonState
+    /* 0x10 */ int NextState; // the state setState asked for; update switches to it
+    /* 0x14 */ int PreviousState;
+    /* 0x18 */ cLessonInitHandler InitHandler;
+    /* 0x1C */ cLessonIntroHandler IntroHandler;
+    /* 0x24 */ cLessonStartHandler StartHandler;
+    /* 0x28 */ cLessonWaitHandler WaitHandler;
+    /* 0x2C */ cLessonPreviewHandler PreviewHandler;
+    /* 0x30 */ cLessonPreviewEndHandler PreviewEndHandler;
+    /* 0x34 */ cLessonPerformHandler PerformHandler;
+    /* 0x38 */ cLessonPracticeHandler PracticeHandler;
+    /* 0x3C */ cLessonPracticeEndHandler PracticeEndHandler;
+    /* 0x40 */ cLessonEndHandler EndHandler;
+    /* 0x44 */ cLessonStateHandler BaseHandler;
+    /* 0x48 */ cLessonStateHandler* CurrentHandler;
+    /* 0x4C */ cLessonStateHandler* PreviousHandler;
+    /* 0x50 */ int Ticks; // updates since the last state change
+    /* 0x54 */ int Unknown54; // a flag
+    /* 0x58 */ int Selected; // the menu choice (index into Choices)
+    /* 0x5C */ int NumChoices;
+    /* 0x60 */ int Unknown60;
+    /* 0x64 */ int Unknown64; // a flag
+    /* 0x68 */ const char* Choices[7]; // strings of the menu
+    /* 0x84 */ int Unknown84[7];
+};
+
+// The lesson manager: a node that runs the lesson's state handlers. The vtable pointer is at 8 (cBxObjNode's);
+// it adds four virtuals to cBxObjNode's nine. Size 0x540 or more.
+class cLessonMan : public cBxObjNode, public cLessonManState {
+public:
+    virtual ~cLessonMan();
+    virtual void update();
+    virtual void func_0017DF00();
+    virtual void func_0014EFD0();
+    virtual void func_0014EBE8();
+    virtual void func_0014F348();
+    virtual void func_0014EBF0();
+
+    void func_0014B5A8();
+    void func_0014D7D0();
+    void func_0014D898();
+    void func_0014DAA8();
+    void func_0014B638();
+    void func_0014B768();
+    void func_0014B7C8();
+    void func_0014B8A8();
+    void func_0014B958();
+    void func_0014BAA8(int state);
+    void func_0014CF38(float arg0, float arg1);
+    void func_0014BB08(int state);
+    void func_0014BD98();
+    void func_0014C2A8();
+    void func_0014D930();
+    void func_0014D948();
+    void func_0014D9C8();
+    void func_0014DA38();
+    const char* func_0014ED88(int id);
+
+    // The out-of-line copies of these are the accessors at 0x14EF00-0x14EF68.
+    bool func_0014EF00() { return Unknown50C == 5; }
+    int func_0014EF10() { return 0; }
+    bool func_0014EF18() { return State == kLessonStatePerform; }
+    bool func_0014EF28() { return State == kLessonStatePreview; }
+    int func_0014EF60() { return Unknown4E8; }
+    int func_0014EF68() { return Unknown64; }
+
+    /* 0x0A0 */ char UnknownA0[0x4];
+    /* 0x0A4 */ float UnknownA4;
+    /* 0x0A8 */ void* UnknownA8;
+    /* 0x0AC */ int UnknownAC;
+    /* 0x0B0 */ int UnknownB0;
+    /* 0x0B4 */ int UnknownB4;
+    /* 0x0B8 */ int UnknownB8;
+    /* 0x0BC */ tLessonPose Pose;
+    /* 0x0DC */ tLessonBlock Blocks[3];
+    /* 0x2C8 */ char Unknown2C8[0x1A4];
+    /* 0x46C */ cLessonTrickList* TrickList;
+    /* 0x470 */ char Unknown470[0x78];
+    /* 0x4E8 */ int Unknown4E8;
+    /* 0x4EC */ char Unknown4EC[0xC];
+    /* 0x4F8 */ int Unknown4F8;
+    /* 0x4FC */ char Unknown4FC[0x10];
+    /* 0x50C */ int Unknown50C;
+    /* 0x510 */ int Unknown510;
+    /* 0x514 */ cGameTrickInfo TrickInfo;
+    /* 0x53C */ float Unknown53C;
+};
+
+// Unnamed functions of the game's own code the lesson system calls.
+void func_00174C48();
+void func_0023BCC0(void* object);
+void func_0023BB98(void* object, int flags);
+const char* func_002C5160(cUnknownTextTable* table, int id); // the text of a string id
+void func_00231398(int handle, int value);
+void func_00136EA0(cAIUnknown5AE0* object);
+const char* func_00157978(cLessonUnknown5820* record);
+int func_002FD260(const char* text);
+void func_0017A2F8(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonBlock* c);
+
+#endif /* UNKNOWN_TU_0014AAA0_H */

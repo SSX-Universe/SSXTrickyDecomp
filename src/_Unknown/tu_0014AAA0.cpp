@@ -1,34 +1,194 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "tu_0014AAA0.h"
+#endif
+#include "_Unknown/tu_0014AAA0.h"
+#include "string.h"
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014AAA0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B520);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", _$_10cLessonMan);
+#ifdef SKIP_ASM
+cLessonMan::~cLessonMan()
+{
+    if (TrickList) {
+        delete TrickList;
+    }
+    if (UnknownA8) {
+        func_0023BCC0(UnknownA8);
+        if (UnknownA8) {
+            func_0023BB98(UnknownA8, 3);
+        }
+        UnknownA8 = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B5A8);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B5A8__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014B5A8()
+{
+    PreviousState = 0;
+    PreviousHandler = 0;
+    State = kLessonStateNull;
+    NextState = 0;
+    CurrentHandler = 0;
+    Unknown54 = 0;
+    Selected = 0;
+    NumChoices = 0;
+    Unknown60 = 0;
+    Unknown64 = 0;
+    libc__memset(Choices, 0, sizeof(Choices));
+    int i = 6;
+    do {
+        Unknown84[i] = 1;
+        i--;
+    } while (i >= 0);
+    func_0014BAA8(kLessonStateInit);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B638);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B638__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B768);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B768__10cLessonMan);
+#ifdef SKIP_ASM
+// 95.8%, see doc/problematic_functions.md
+void cLessonMan::func_0014B768()
+{
+    Unknown54 = 0;
+    Unknown64 = 0;
+    UnknownAC = 0;
+    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    if (Unknown50C == 5) {
+        player->Unknown0->Unknown1C = 1.0f;
+        player->Unknown0->Unknown24 = 20.0f;
+    } else {
+        player->Unknown0->Unknown1C = 0.0f;
+        player->Unknown0->Unknown24 = 0.0f;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B7C8);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B7C8__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B8A8);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B8A8__10cLessonMan);
+#ifdef SKIP_ASM
+// 92.6%, see doc/problematic_functions.md
+void cLessonMan::func_0014B8A8()
+{
+    if (func_0014EF28()) {
+        if (TrickList->Current < TrickList->Total) {
+            TrickList->Current++;
+        }
+        D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Unknown0->unknownSlot7(Pose);
+    }
+    if (func_0014EF18()) {
+        if (TrickList->Current < TrickList->Total) {
+            TrickList->Current++;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B958);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B958__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014B958()
+{
+    if (func_0014EF28()) {
+        D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Unknown0->unknownSlot7(Pose);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B9B8);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", update__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014BAA8);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014BAA8__10cLessonMani);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014BAA8(int state)
+{
+    if (state == kLessonStateBase) {
+        func_00174C48();
+        D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
+    }
+    NextState = state;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014BB08);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014BB08__10cLessonMani);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014BB08(int state)
+{
+    if (state == State) {
+        return;
+    }
+    PreviousState = State;
+    PreviousHandler = CurrentHandler;
+    switch (state) {
+    case kLessonStateInit:
+        State = kLessonStateInit;
+        CurrentHandler = &InitHandler;
+        break;
+    case kLessonStateIntro:
+        State = kLessonStateIntro;
+        CurrentHandler = &IntroHandler;
+        break;
+    case kLessonStateStart:
+        State = kLessonStateStart;
+        CurrentHandler = &StartHandler;
+        break;
+    case kLessonStateWait:
+        State = kLessonStateWait;
+        CurrentHandler = &WaitHandler;
+        break;
+    case kLessonStatePreview:
+        State = kLessonStatePreview;
+        CurrentHandler = &PreviewHandler;
+        break;
+    case kLessonStatePreviewEnd:
+        State = kLessonStatePreviewEnd;
+        CurrentHandler = &PreviewEndHandler;
+        break;
+    case kLessonStatePerform:
+        State = kLessonStatePerform;
+        CurrentHandler = &PerformHandler;
+        break;
+    case kLessonStatePractice:
+        State = kLessonStatePractice;
+        CurrentHandler = &PracticeHandler;
+        break;
+    case kLessonStatePracticeEnd:
+        State = kLessonStatePracticeEnd;
+        CurrentHandler = &PracticeEndHandler;
+        break;
+    case kLessonStateEnd:
+        State = kLessonStateEnd;
+        CurrentHandler = &EndHandler;
+        break;
+    case kLessonStateBase:
+        State = kLessonStateBase;
+        CurrentHandler = &BaseHandler;
+        break;
+    default:
+        CurrentHandler = 0;
+        State = kLessonStateNull;
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014BBE8);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0017DF00__10cLessonMan);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014BD98);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014C098);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014C2A8);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014C2A8__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014C2A8()
+{
+    Unknown64 = 1;
+}
+#endif
 
 void func_0014C2B8()
 {
@@ -44,7 +204,15 @@ void func_0014C2C8()
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014C2D0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014CF38);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014CF38__10cLessonManff);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014CF38(float arg0, float arg1)
+{
+    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    TrickInfo.func_00154688(player->Unknown870, Unknown510, Unknown4E8);
+    TrickInfo.func_00154B18(player->Unknown870, arg0, arg1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014CFB0);
 
@@ -56,47 +224,175 @@ INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D5E0);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D6E0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D7D0);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D7D0__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014D7D0()
+{
+    gBucketMan.purgeBucket(3);
+    gBucketMan.purgeBucket(13);
+    gBucketMan.purgeBucket(4);
+    D_00337C58->Unknown730->Unknown38->func_001A7860(12, 0);
+    D_00337C58->Unknown730->UnknownA0->func_00173A98();
+    func_00136EA0(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown0->Unknown46C0.Unknown1420);
+    func_00115DC0(D_00337C58->Unknown730->Unknown14);
+    D_00337C58->Unknown730->LessonMan->func_0014D898();
+    D_00337C58->Unknown730->UnknownA0->func_00177DB0();
+    func_00174C48();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D898);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D898__10cLessonMan);
 
 void func_0014D928()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D930);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D930__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014D930()
+{
+    if (!Unknown54) {
+        Unknown54 = 1;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D948);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D948__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014D948()
+{
+    Selected = 0;
+    NumChoices = 4;
+    libc__memset(Choices, 0, sizeof(Choices));
+    Choices[0] = func_0014ED88(0x22C);
+    Choices[1] = func_0014ED88(0x195);
+    Choices[2] = func_0014ED88(0x191);
+    Choices[3] = func_0014ED88(0x18E);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D9C8);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D9C8__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014D9C8()
+{
+    Selected = 0;
+    NumChoices = 3;
+    libc__memset(Choices, 0, sizeof(Choices));
+    Choices[0] = func_0014ED88(0x22C);
+    Choices[1] = func_0014ED88(0x191);
+    Choices[2] = func_0014ED88(0x18E);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DA38);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DA38__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014DA38()
+{
+    Selected = 0;
+    NumChoices = 3;
+    libc__memset(Choices, 0, sizeof(Choices));
+    Choices[0] = func_0014ED88(0x22C);
+    Choices[1] = func_0014ED88(0x191);
+    Choices[2] = func_0014ED88(0x18E);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DAA8);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DAA8__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014DAA8()
+{
+    switch (UnknownB0) {
+    case 0:
+        Selected = 0;
+        NumChoices = 1;
+        Choices[0] = func_002C5160(D_00337C58->TextTable, 0x22D);
+        break;
+    case 1:
+        Selected = 0;
+        NumChoices = 1;
+        Choices[0] = func_002C5160(D_00337C58->TextTable, 0x22D);
+        break;
+    case 2:
+        Selected = Unknown60;
+        NumChoices = 4;
+        libc__memset(Choices, 0, sizeof(Choices));
+        Choices[0] = func_0014ED88(0x199);
+        Choices[1] = func_0014ED88(0x195);
+        Choices[2] = func_0014ED88(0x198);
+        Choices[3] = func_0014ED88(0x18E);
+        break;
+    }
+}
+#endif
 
-void func_0014DBA0()
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__18cLessonInitHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonInitHandler::OnGainState(cLessonMan& man)
 {
 }
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DBA8);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__19cLessonIntroHandlerR10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DC20);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__19cLessonIntroHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonIntroHandler::OnUpdate(cLessonMan& man)
+{
+    man.func_0014BAA8(kLessonStateStart);
+}
+#endif
 
-void func_0014DC30()
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__19cLessonStartHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonStartHandler::OnGainState(cLessonMan& man)
 {
 }
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DC38);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__19cLessonStartHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonStartHandler::OnUpdate(cLessonMan& man)
+{
+    if (!D_00337C58->Unknown730->UnknownA0->func_00175E50()) {
+        man.func_0014BAA8(kLessonStateWait);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DC88);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__18cLessonWaitHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonWaitHandler::OnGainState(cLessonMan& man)
+{
+    man.func_0014DAA8();
+    man.Unknown53C = 435.0f;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DCC0);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E138);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E270);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__21cLessonPreviewHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonPreviewHandler::OnUpdate(cLessonMan& man)
+{
+    if (man.TrickList->Current >= man.TrickList->Total) {
+        man.Unknown54 = 1;
+    }
+    if (man.Unknown54) {
+        man.func_0014BAA8(kLessonStatePreviewEnd);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E2B0);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnLoseState__21cLessonPreviewHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonPreviewHandler::OnLoseState(cLessonMan& man)
+{
+    func_0017A2F8(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870, &man.Blocks[0], &man.Blocks[1],
+        &man.Blocks[2]);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E2E0);
 
@@ -104,17 +400,50 @@ INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E388);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E558);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E688);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__21cLessonPerformHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonPerformHandler::OnUpdate(cLessonMan& man)
+{
+    if (man.Unknown54) {
+        man.func_0014BAA8(kLessonStateEnd);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E6A8);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnLoseState__21cLessonPerformHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonPerformHandler::OnLoseState(cLessonMan& man)
+{
+    if (man.Unknown64) {
+        func_00231398(D_00343050, 4);
+    } else {
+        func_00231398(D_00343050, 5);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E6D0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E7C0);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__22cLessonPracticeHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonPracticeHandler::OnUpdate(cLessonMan& man)
+{
+    if (man.Unknown54) {
+        man.func_0014BAA8(kLessonStatePracticeEnd);
+        return;
+    }
+    if (func_002FD260(func_00157978(&D_00337C58->Unknown730->UnknownA4->Unknown5820))) {
+        man.Unknown64 = 1;
+    }
+}
+#endif
 
-void func_0014E830()
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnLoseState__22cLessonPracticeHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonPracticeHandler::OnLoseState(cLessonMan& man)
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E838);
 
@@ -124,33 +453,81 @@ INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EA20);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EAC8);
 
-void func_0014EBE8()
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EBE8__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014EBE8()
 {
 }
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EBF0);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EBF0__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014EBF0()
+{
+    D_00337C58->Unknown730->Unknown54 = 1;
+    D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
+    D_00337C58->Unknown730->Unknown38->func_001A7860(14, -1);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EC48);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__21cRestartLessonHandlerR3cAI);
+#ifdef SKIP_ASM
+void cRestartLessonHandler::OnGainState(cAI& ai)
+{
+    D_00337C58->Unknown730->LessonMan->func_0014BAA8(kLessonStateIntro);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EC60);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__21cRestartLessonHandlerR3cAI);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014ECA0);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__18cLoadLessonHandlerR3cAI);
+#ifdef SKIP_ASM
+void cLoadLessonHandler::OnGainState(cAI& ai)
+{
+    ai.Unknown4F8 = 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014ECB0);
 
-void func_0014ED30()
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__17cPreLessonHandlerR3cAI);
+#ifdef SKIP_ASM
+void cPreLessonHandler::OnGainState(cAI& ai)
 {
 }
+#endif
 
-void func_0014ED38()
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__17cPreLessonHandlerR3cAI);
+#ifdef SKIP_ASM
+void cPreLessonHandler::OnUpdate(cAI& ai)
 {
 }
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014ED40);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__17cEndLessonHandlerR3cAI);
+#ifdef SKIP_ASM
+void cEndLessonHandler::OnGainState(cAI& ai)
+{
+    D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Unknown0->Unknown2C = 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014ED68);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__17cEndLessonHandlerR3cAI);
+#ifdef SKIP_ASM
+// 87.5%, see doc/problematic_functions.md
+void cEndLessonHandler::OnUpdate(cAI& ai)
+{
+    ai.Unknown08 += 1.0f / 60.0f;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014ED88);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014ED88__10cLessonMani);
+#ifdef SKIP_ASM
+const char* cLessonMan::func_0014ED88(int id)
+{
+    return func_002C5160(D_00337C58->TextTable, id);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EDB0);
 
@@ -158,19 +535,19 @@ INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EED0);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", tARGB__tARGB);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF00);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF00__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF10);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF10__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF18);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF18__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF28);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF28__10cLessonMan);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF38);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF60);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF60__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF68);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF68__10cLessonMan);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", __tf10cLessonMan);
 

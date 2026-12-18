@@ -364,7 +364,7 @@ INCLUDE_ASM("_Unknown/tu_002BAB58", func_002C5070);
 
 INCLUDE_ASM("_Unknown/tu_002BAB58", func_002C50B0);
 
-INCLUDE_ASM("_Unknown/tu_002BAB58", func_002C5160);
+INCLUDE_ASM("_Unknown/tu_002BAB58", func_002C5160__FP17cUnknownTextTablei);
 
 INCLUDE_ASM("_Unknown/tu_002BAB58", func_002C52F8);
 

@@ -144,6 +144,10 @@ More levers that matched partials here:
 - An inline helper retail needs but no symbol names (it has no address of its own) gets a placeholder after
   what it works on, in the `Unknown` style (`cAIUnknown40::Unknown20Test()`), never a made-up descriptive name.
 - `BXrand()` (0x23D4A8) and `BXrandom` (0x345E58, a `cRandom`) are SSX 3's `bx/bxutil` RNG.
+- A branch that compiles to `xori; bnez` against a constant is an inline bool accessor (`isState(k)`); writing
+  `State == k` in place gives `bne` against a preloaded constant.
+- Write float constants that are fractions as fractions (`365.0f / 512.0f`); decimal guesses miss by one lsb.
+- A switch with two identical case bodies needs both bodies written out.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 

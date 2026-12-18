@@ -11,6 +11,13 @@ class cPS2GraphicsMan;
 #include "bx/bxobjnode.h"
 
 class cAI;
+class cLessonMan;
+class cAIWorld;
+class cLessonUnknownA4;
+class cAIUnknownPlayer;
+class cLessonRiderLink;
+class cAIUnknown38;
+class cUnknownTextTable;
 
 // An object driven by the AI before the game's update (RTTI name; vtable slot 1 is its update).
 class cPreAI : public cBxObjNode {
@@ -101,14 +108,17 @@ public:
 class cLoadLessonHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
 };
 class cPreLessonHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
 };
 class cRestartLessonHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
 };
 class cSelectLessonHandler : public cAIStateHandler {
 public:
@@ -117,6 +127,7 @@ public:
 class cEndLessonHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
 };
 class cReplayEndRaceHandler : public cAIStateHandler {
 public:
@@ -141,6 +152,9 @@ class cAIUnknownA0 {
 public:
     void func_00175EB8(int arg);
     void func_00175DE0(const char* name, int arg);
+    int func_00175E50();
+    void func_00173A98();
+    void func_00177DB0();
 };
 // What the application keeps at 0x72C (unnamed).
 class cAIUnknown72C {
@@ -188,7 +202,11 @@ public:
     void func_00116A68(int count, tAIUnknownEntry* entry);
 
     /* 0x000 */ // vtable pointer
-    /* 0x004 */ char Unknown004[0x4C];
+    /* 0x004 */ char Unknown004[0x18];
+    /* 0x01C */ float Unknown1C;
+    /* 0x020 */ char Unknown020[4];
+    /* 0x024 */ float Unknown24;
+    /* 0x028 */ char Unknown028[0x28];
     /* 0x050 */ tAIUnknownSlot Slots[6];
     /* 0x110 */ char Unknown110[0x5C];
     /* 0x16C */ int Unknown16C;
@@ -217,10 +235,12 @@ public:
 class cAIUnknown38Item {
 public:
     void func_001A7DB8(int arg);
+    void func_001A7E70(int arg);
 };
 class cAIUnknown38 {
 public:
     void func_001A7848(int index, int arg);
+    void func_001A7860(int index, int arg);
 
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ cAIUnknown38Item* Items[1]; // more follow
@@ -244,12 +264,13 @@ public:
 
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ int Unknown10; // the course's index
-    /* 0x14 */ char Unknown14[8];
+    /* 0x14 */ cAIWorld* Unknown14;
+    /* 0x18 */ char Unknown18[4];
     /* 0x1C */ cAI* Unknown1C; // the AI manager
     /* 0x20 */ char Unknown20[0xC];
     /* 0x2C */ cAIUnknown2C* Unknown2C;
     /* 0x30 */ cAIUnknown30* Unknown30;
-    /* 0x34 */ int Unknown34;
+    /* 0x34 */ cLessonMan* LessonMan;
     /* 0x38 */ cAIUnknown38* Unknown38;
     /* 0x3C */ int Unknown3C;
     /* 0x40 */ cAIUnknown40* Unknown40;
@@ -257,7 +278,8 @@ public:
     /* 0x54 */ int Unknown54;
     /* 0x58 */ char Unknown58[0x48];
     /* 0xA0 */ cAIUnknownA0* UnknownA0;
-    /* 0xA4 */ char UnknownA4[0xC];
+    /* 0xA4 */ cLessonUnknownA4* UnknownA4;
+    /* 0xA8 */ char UnknownA8[8];
     /* 0xB0 */ cAIUnknownView Views[1]; // more than one; the count isn't known
     /* 0x130 */ char Unknown130[0x160];
     /* 0x290 */ int CurrentView; // index into Views
@@ -272,7 +294,9 @@ public:
 };
 class cAIUnknownApp {
 public:
-    /* 0x000 */ char Unknown000[0x64];
+    /* 0x000 */ char Unknown000[0x50];
+    /* 0x050 */ cUnknownTextTable* TextTable;
+    /* 0x054 */ char Unknown054[0x10];
     /* 0x064 */ cAIUnknown64 Unknown64;
     /* 0x724 */ cPS2GraphicsMan* Graphics;
     /* 0x728 */ char Unknown728[4];
@@ -386,6 +410,8 @@ void func_00110A40();
 class cAIUnknownPlayer {
 public:
     /* 0x0 */ cAIUnknownBoarder* Unknown0;
+    /* 0x4 */ char Unknown4[0x86C];
+    /* 0x870 */ cLessonRiderLink* Unknown870;
 };
 
 // Two RTTI classes a cAI holds (their code is in other units): an asynchronous big-file loader (0x14 bytes,

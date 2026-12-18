@@ -19,13 +19,13 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BAB0);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BB70);
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BB98);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BB98__FPvi);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BBE8);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BC28);
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BCC0);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BCC0__FPv);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", __13cAsyncBigFile);
 
