@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,354 | 34.16% |
-| Partial | 378 | 5.49% |
-| Not started | 4,159 | 60.35% |
+| Matching | 2,387 | 34.64% |
+| Partial | 380 | 5.51% |
+| Not started | 4,124 | 59.85% |
 | **Total** | **6,891** | |
 
-Code matched: 136,168 of 1,611,616 bytes (8.45%).
+Code matched: 138,832 of 1,611,616 bytes (8.61%).
 
 Not counted above: 2,310 functions (544,660 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -39,6 +39,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `ui/uidef` |  | 81 | 4 | 32 | 117 |
 | `replay/replay` |  | 69 | 14 | 36 | 119 |
 | `util/bxps2memcard` |  | 72 | 2 | 9 | 83 |
+| `object/railmannode` |  | 63 | 10 | 133 | 206 |
 | `main/gamedata` | descriptive | 63 | 6 | 25 | 94 |
 | `sound/musicsys` |  | 58 | 11 | 6 | 75 |
 | `fe/fe3dstates_title` | descriptive | 55 | 10 | 42 | 107 |
@@ -51,7 +52,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `main/lessonman` | descriptive | 42 | 3 | 33 | 78 |
 | `_Unknown/tu_00271238` | placeholder | 43 | 0 | 14 | 57 |
 | `fe/fe3danim` | descriptive | 40 | 2 | 30 | 72 |
-| `object/railmannode` |  | 30 | 8 | 168 | 206 |
 | `input/ps2pad` |  | 29 | 6 | 1 | 36 |
 | `bx/appman` |  | 31 | 1 | 25 | 57 |
 | `sound/icepick/worldtriggermanager` |  | 23 | 8 | 3 | 34 |
@@ -2769,21 +2769,28 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `object/railmannode`
 
-30 matching, 8 partial, 168 not started (206 total)
+63 matching, 10 partial, 133 not started (206 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCamAnimPlayer::~cCamAnimPlayer(void)` | Matching | 100.00% | 88 |
+| `cRailNode::~cRailNode(void)` | Matching | 100.00% | 152 |
+| `cTimerNode::cTimerNode(int, cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cRailManNode::cRailManNode(int, cBxReplayFrame *)` | Matching | 100.00% | 160 |
+| `cDebounceNode::cDebounceNode(int, cBxReplayFrame *)` | Matching | 100.00% | 80 |
+| `cTexFlip::cTexFlip(void)` | Matching | 100.00% | 40 |
+| `cRailNode::cRailNode(int, cBxReplayFrame *)` | Matching | 100.00% | 120 |
 | `cCrackedNode::expire(bool)` | Matching | 100.00% | 128 |
-| `cUVScrollNode::expire(bool)` | Matching | 100.00% | 96 |
-| `cUVScrollNode::func_00140398(int, float)` | Matching | 100.00% | 40 |
+| `cDebounceNode::expire(bool)` | Matching | 100.00% | 96 |
+| `cLapBoostNode::expire(bool)` | Matching | 100.00% | 24 |
+| `cRailNode::expire(bool)` | Matching | 100.00% | 96 |
+| `cRailNode::func_001403C0` | Matching | 100.00% | 64 |
+| `cRailNode::func_00140400` | Matching | 100.00% | 64 |
 | `func_00141188()` | Matching | 100.00% | 8 |
 | `func_00141190()` | Matching | 100.00% | 8 |
-| `cUVScrollNode::func_00141198(int)` | Matching | 100.00% | 24 |
-| `cUVScrollNode::func_001415A0` | Matching | 100.00% | 16 |
-| `cUVScrollNode::func_001419F8` | Matching | 100.00% | 16 |
-| `cCrackedNode::func_001433B8` | Matching | 100.00% | 32 |
+| `cRandomBoostNode::func_001415A0` | Matching | 100.00% | 16 |
+| `cTubeEndBoostNode::func_001419F8` | Matching | 100.00% | 16 |
+| `cTexFlipNode::func_001433B8` | Matching | 100.00% | 32 |
 | `cCrackedNode::func_001457A0` | Matching | 100.00% | 8 |
 | `cCrackedNode::func_001457E8(int, void *)` | Matching | 100.00% | 32 |
 | `func_00145AE8()` | Matching | 100.00% | 64 |
@@ -2799,17 +2806,45 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_001493D0()` | Matching | 100.00% | 8 |
 | `func_001493D8()` | Matching | 100.00% | 8 |
 | `func_001493E0()` | Matching | 100.00% | 8 |
+| `cParticleNode::func_0017DF00` | Matching | 100.00% | 8 |
+| `cCollideEmitterNode::func_0017DF00` | Matching | 100.00% | 8 |
 | `cCrackedNode::loseFocus` | Matching | 100.00% | 96 |
-| `cUVScrollNode::loseFocus` | Matching | 100.00% | 64 |
+| `cDebounceNode::loseFocus` | Matching | 100.00% | 64 |
+| `cRailNode::loseFocus` | Matching | 100.00% | 64 |
+| `cRailNode::signal(int, float)` | Matching | 100.00% | 40 |
+| `cDebounceNode::update` | Matching | 100.00% | 72 |
+| `cRailNode::update` | Matching | 100.00% | 72 |
+| `cBoostNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+| `cFenceNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 104 |
+| `cMovieNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 8 |
+| `cTimerNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+| `cZBoostNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
 | `cCrackedNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+| `cEmitterNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
 | `cRailManNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 64 |
+| `cTexFlipNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+| `cCrowdBoxNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+| `cDebounceNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 64 |
+| `cLapBoostNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+| `cMeshAnimNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+| `cParticleNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 72 |
+| `cUVScrollNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 104 |
+| `cRandomBoostNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+| `cTrickTriggerNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+| `cTubeEndBoostNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 104 |
+| `cCollideEmitterNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 128 |
+| `cUVScrollTexFlipNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
+| `cFlagNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 104 |
+| `cRailNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
 | `cRailManNode::~cRailManNode(void)` | Partial | 95.21% | 192 |
 | `func_00149198()` | Partial | 93.75% | 128 |
 | `cRailManNode::addRail(int, int)` | Partial | 91.35% | 296 |
+| `cParticleNode::signal(int, float)` | Partial | 87.50% | 64 |
 | `cRailManNode::cRailManNode(int)` | Partial | 84.21% | 112 |
-| `cUVScrollNode::func_00140048(int, float)` | Partial | 81.07% | 56 |
+| `cTimerNode::signal(int, float)` | Partial | 81.07% | 56 |
 | `cCrackedNode::signal(int, float)` | Partial | 79.38% | 64 |
 | `cCamAnimPlayer::func_00149348(t3Vector &) const` | Partial | 71.21% | 56 |
+| `cDebounceNode::cDebounceNode(int, tInstanceRecord *, tMakeDebounceData const *)` | Partial | 66.73% | 104 |
 | `cCamAnimPlayer::func_00149380(t4Vector &) const` | Partial | 49.31% | 64 |
 
 ### `object/scriptnode` (descriptive)
