@@ -12,7 +12,7 @@ INCLUDE_ASM("_Unknown/tu_002400F8", func_002401B0);
 
 INCLUDE_ASM("_Unknown/tu_002400F8", func_002401C8);
 
-INCLUDE_ASM("_Unknown/tu_002400F8", func_002401E0);
+INCLUDE_ASM("_Unknown/tu_002400F8", random__7cRandom);
 
 INCLUDE_ASM("_Unknown/tu_002400F8", func_002402C0);
 

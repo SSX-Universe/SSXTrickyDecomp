@@ -1,10 +1,30 @@
 #include "common.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016BCB0);
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C008);
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C228);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C228__FP14tAIUnknown320CiP15tAIUnknownEntry);
+#ifdef SKIP_ASM
+// 78.1%, see doc/problematic_functions.md
+void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries)
+{
+    int found = -1;
+    for (int i = 0; i < count; i++) {
+        tAIUnknownEntry* entry = &entries[i];
+        if (entry->Unknown65 >= 0) {
+            found = i;
+        }
+    }
+    D_0032B390.func_00166550(entries[found].Unknown65);
+    for (int i = 0; i < count; i++) {
+        if (i != found) {
+            out->Values[entries[i].Unknown38] = D_00337C58->Unknown730->Unknown1C->Boarders[i]->Slots[found].Unknown00;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C328);
 

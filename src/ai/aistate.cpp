@@ -2,7 +2,7 @@
 #include "ai/ai.h"
 
 
-INCLUDE_ASM("ai/aistate", func_00112B88);
+INCLUDE_ASM("ai/aistate", OnGainState__15cPreRaceHandlerR3cAI);
 
 INCLUDE_ASM("ai/aistate", func_00112D10);
 
@@ -44,9 +44,54 @@ void cStartRaceHandler::OnLoseState(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00113520);
+INCLUDE_ASM("ai/aistate", OnGainState__17cCountdownHandlerR3cAI);
+#ifdef SKIP_ASM
+// 92.1%, see doc/problematic_functions.md
+void cCountdownHandler::OnGainState(cAI& ai)
+{
+    int skip = ai.func_00112848();
+    if (skip) {
+        func_0013BAD8("StartCountdown");
+        ai.func_00112550();
+        if (!ai.func_001148D0()) {
+            ai.Unknown08 = -300.0f;
+            D_00337C58->Unknown730->Unknown38->func_001A7848(4, -1);
+        }
+    }
+    for (int i = 0; i < ai.Unknown88; i++) {
+        ai.Boarders[i]->func_0011A7D0(skip);
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/aistate", func_00113600);
+
+INCLUDE_ASM("ai/aistate", OnUpdate__17cCountdownHandlerR3cAI);
+#ifdef SKIP_ASM
+// 91.9%, see doc/problematic_functions.md
+void cCountdownHandler::OnUpdate(cAI& ai)
+{
+    ai.Unknown08 = ai.Unknown08 + 2.0f;
+    if (ai.Unknown08 >= 0.0f) {
+        ai.setAIState(AIS_Race);
+        if (ai.func_00112848()) {
+            func_0013BAD8("EndCountdown");
+            ai.func_00112550();
+        }
+        cAIUnknown40* net = D_00337C58->Unknown730->Unknown40;
+        if (!net || !net->inRange()) {
+            func_00215288(D_00343050);
+        }
+    } else {
+        cAIUnknown40* net = D_00337C58->Unknown730->Unknown40;
+        if (!net || !net->inRange()) {
+            if (static_cast<int>(ai.Unknown08) % 60 == 0) {
+                func_00216930(D_00343050);
+            }
+        }
+    }
+}
+#endif
+
 
 INCLUDE_ASM("ai/aistate", OnLoseState__17cCountdownHandlerR3cAI);
 #ifdef SKIP_ASM
@@ -55,11 +100,29 @@ void cCountdownHandler::OnLoseState(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00113740);
+INCLUDE_ASM("ai/aistate", OnGainState__12cRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+// 76.8%, see doc/problematic_functions.md
+void cRaceHandler::OnGainState(cAI& ai)
+{
+    for (int i = 5; i >= 0; i--) {
+        ai.UnknownE4[i] = 0;
+    }
+    if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
+        ai.Unknown08 = D_00332F28[D_0032B390.Roster.Unknown31C].Unknown0C / 100.0f;
+    } else {
+        ai.Unknown08 = 0.0f;
+    }
+    for (int i = 0; i < ai.Unknown88; i++) {
+        ai.Boarders[i]->func_0011A7B0();
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/aistate", func_00113820);
 
-INCLUDE_ASM("ai/aistate", func_00113A88__12cAIUnknown1C);
+INCLUDE_ASM("ai/aistate", OnUpdate__12cRaceHandlerR3cAI);
+
+INCLUDE_ASM("ai/aistate", func_00113A88__3cAI);
 
 INCLUDE_ASM("ai/aistate", func_00113BB0__3cAI);
 #ifdef SKIP_ASM
@@ -188,7 +251,29 @@ void cPostAI::update()
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", func_001147F8);
+INCLUDE_ASM("ai/aistate", func_001147F8__Fv);
+#ifdef SKIP_ASM
+// 91.6%, see doc/problematic_functions.md
+void func_001147F8()
+{
+    int i = 0;
+    if (i < D_00337C58->Unknown730->Unknown1C->Unknown88) {
+        do {
+            cAIUnknownBoarder* boarder = D_00337C58->Unknown730->func_001814A8(i);
+            if (boarder->Unknown46B0) {
+                boarder->Unknown46C0.func_0015F7C8();
+                boarder->func_00129628();
+            }
+            boarder->func_00126748();
+            boarder->Unknown42C = boarder->Unknown16C;
+            i++;
+        } while (i < D_00337C58->Unknown730->Unknown1C->Unknown88);
+    }
+    D_00337C58->Unknown730->Unknown30->func_0014FE18();
+    D_00337C58->Unknown730->Unknown30->func_00150428();
+}
+#endif
+
 
 INCLUDE_ASM("ai/aistate", func_001148D0__3cAI);
 #ifdef SKIP_ASM

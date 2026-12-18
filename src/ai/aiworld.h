@@ -10,10 +10,27 @@ public:
     /* 0x00 */ char Unknown00[0x4C];
     /* 0x4C */ void** Objects;
 };
+// An entry of the table the header at 0x4 points to: 0x100 bytes (unnamed).
+class cAIUnknownRefItem {
+public:
+    /* 0x00 */ char Unknown00[0xE4];
+    /* 0xE4 */ cBxObjNode* UnknownE4;
+    /* 0xE8 */ int UnknownE8;
+    /* 0xEC */ char UnknownEC[0x14];
+};
+class cAIUnknownRefHeader {
+public:
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Count;
+    /* 0x10 */ char Unknown10[0x38];
+    /* 0x48 */ cAIUnknownRefItem* Items;
+};
 class cAIUnknownRefMan {
 public:
+    cAIUnknownRefItem* func_00254A28(int index);
+
     /* 0x00 */ cAIUnknownRefTable* Table;
-    /* 0x04 */ char Unknown04[4];
+    /* 0x04 */ cAIUnknownRefHeader* Header;
 };
 extern cAIUnknownRefMan D_00346488;
 void func_00260060(cAIUnknownRefMan* man, void* object);
@@ -45,6 +62,7 @@ public:
     /* 0x36C */ int Slots[0x6C]; // the id of each entry's object (-1 for none)
 };
 
+void func_00149A88(); // clears a 0x600-byte table
 // Called with a cAIWorld, which it doesn't use.
 void func_00115FE8(cAIWorld* world);
 // Clears the entries, then calls func_00115FE8; func_00116648 forwards to it.

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B520);
 
@@ -36,19 +37,19 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BE40);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BE88);
 
-void func_0023BE90()
+void cAsyncBigFile::func_0023BE90()
 {
 }
 
-void func_0023BE98()
+void cAsyncBigFile::func_0023BE98()
 {
 }
 
-void func_0023BEA0()
+void cAsyncBigFile::func_0023BEA0()
 {
 }
 
-void func_0023BEA8()
+void cAsyncBigFile::func_0023BEA8()
 {
 }
 

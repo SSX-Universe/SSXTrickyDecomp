@@ -1,4 +1,5 @@
 #include "common.h"
+#include "bx/bxutil.h"
 
 INCLUDE_ASM("_Unknown/tu_0023D160", cMemoryPool__InitPoolFromDesc);
 
@@ -14,7 +15,13 @@ INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D458);
 
 INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D498);
 
-INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D4A8);
+INCLUDE_ASM("_Unknown/tu_0023D160", BXrand__Fv);
+#ifdef SKIP_ASM
+unsigned int BXrand()
+{
+    return BXrandom.random();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D4C8);
 

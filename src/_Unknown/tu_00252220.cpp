@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/aiworld.h"
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common___cCourseResolve_Common);
 
@@ -82,7 +83,16 @@ INCLUDE_ASM("_Unknown/tu_00252220", func_002549C8);
 
 INCLUDE_ASM("_Unknown/tu_00252220", func_002549F8);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254A28);
+INCLUDE_ASM("_Unknown/tu_00252220", func_00254A28__16cAIUnknownRefMani);
+#ifdef SKIP_ASM
+cAIUnknownRefItem* cAIUnknownRefMan::func_00254A28(int index)
+{
+    if (index >= Header->Count) {
+        return 0;
+    }
+    return &Header->Items[index];
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00252220", func_00254A50);
 

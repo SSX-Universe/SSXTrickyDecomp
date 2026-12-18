@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00116828);
 
@@ -6,7 +7,17 @@ INCLUDE_ASM("_Unknown/tu_00116828", func_00116990);
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00116A18);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00116A68);
+INCLUDE_ASM("_Unknown/tu_00116828", func_00116A68__17cAIUnknownBoarderiP15tAIUnknownEntry);
+#ifdef SKIP_ASM
+// 59.5%, see doc/problematic_functions.md
+void cAIUnknownBoarder::func_00116A68(int count, tAIUnknownEntry* entry)
+{
+    Unknown1B8 = entry->Unknown40;
+    Unknown460 = count;
+    Unknown420 = entry->Unknown44;
+    Unknown464 = entry;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00116A88);
 
@@ -64,9 +75,28 @@ void func_0011A7A0()
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011A7A8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011A7B0);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011A7B0__17cAIUnknownBoarder);
+#ifdef SKIP_ASM
+void cAIUnknownBoarder::func_0011A7B0()
+{
+    if (Unknown428 == 8) {
+        func_0011F608(9);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011A7D0);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011A7D0__17cAIUnknownBoarderi);
+#ifdef SKIP_ASM
+void cAIUnknownBoarder::func_0011A7D0(int flag)
+{
+    D_00337C58->Unknown730->Unknown38->func_001A7848(0, -1);
+    if (flag) {
+        func_0011F608(8);
+    } else {
+        func_0011F608(0x11);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011A840);
 
@@ -186,7 +216,7 @@ INCLUDE_ASM("_Unknown/tu_00116828", func_0011F488);
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011F4E8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F608);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011F608__17cAIUnknownBoarderi);
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011F610);
 
