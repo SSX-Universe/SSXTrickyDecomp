@@ -8,7 +8,7 @@
 #include "sound/fileparser.h"
 #include "ai/ai.h"
 #include "sound/sndplayopts.h"
-#include "sound/worldtriggermanager.h"
+#include "sound/icepick/worldtriggermanager.h"
 
 // The volume controls' scale factors (unnamed).
 extern float D_00343054;
@@ -1280,7 +1280,7 @@ void cBXAudio::func_0021C510(const char* path)
             libc__strcpy_newlib_(Unknown38E0[Unknown38DC++], name);
         }
     }
-    gWorldTriggerManager->LoadTriggerInfo(path);
+    gWorldTriggerManager->LoadChantBanks(path);
 }
 #endif
 

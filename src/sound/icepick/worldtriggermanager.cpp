@@ -1,70 +1,862 @@
 #include "common.h"
+#include "realmem.h"
+#include <string.h>
+#include <stdio.h>
+#include "sound/fileparser.h"
+#include "sound/bxaudio.h"
+#include "sound/sndplayopts.h"
+#include "ai/ai.h"
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022BE18);
+// The world sound object's lookup of an instance's four volume triggers (SSX 3's cWorldSound::GetAudioVolumeTriggers;
+// the class isn't known here) and the object (D_00346F58), both unnamed.
+void func_0022BAF8(void* worldSound, int pInst, int& trigger0, int& trigger1, int& trigger2, int& trigger3);
+extern void* D_00346F58;
+#include "sound/icepick/worldtriggermanager.h"
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022BE88);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init__Fv);
+#ifdef SKIP_ASM
+void WORLDTRIGGERMANAGER_Init()
+{
+    if (gWorldTriggerManager == 0) {
+        gWorldTriggerManager = new ("WorldTriggerManager", 0) cWorldTriggerManager;
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022BEC0);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_DeInit__Fv);
+#ifdef SKIP_ASM
+void WORLDTRIGGERMANAGER_DeInit()
+{
+    delete gWorldTriggerManager;
+    gWorldTriggerManager = 0;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022BF10);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", __21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+cWorldTriggerInstance::cWorldTriggerInstance()
+{
+    m_bInUse = false;
+    m_iObjectRef = 0;
+    m_iVolNum = 0;
+    m_eAudioTrigger = 0;
+    m_fVolume = 0.0f;
+    m_bPositional = false;
+    m_vPosition.Vector.X = 0.0f;
+    m_vPosition.Vector.Y = 0.0f;
+    m_vPosition.Vector.Z = 0.0f;
+    m_vPosition.Vector.W = 1.0f;
+    m_iAudioHandle = -1;
+    m_bTouch = false;
+    m_bCrowdTrigger = false;
+    m_iSwapBank = -1;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022BF30);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", _$_21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+cWorldTriggerInstance::~cWorldTriggerInstance()
+{
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022BF60);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", SameTriggerInstance__21cWorldTriggerInstanceiii);
+#ifdef SKIP_ASM
+bool cWorldTriggerInstance::SameTriggerInstance(int ObjectRef, int VolNum, int ViewPort)
+{
+    if (ObjectRef == m_iObjectRef && VolNum == m_iVolNum && ViewPort == m_iViewPort) {
+        return true;
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022C5A0);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", Update__21cWorldTriggerInstance);
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022C610);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", Stop__21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+// Fades the trigger's sound out (crowd sounds have their own stop) and forgets it.
+void cWorldTriggerInstance::Stop()
+{
+    if (m_bCrowdTrigger) {
+        D_00343050->CROWD_Stop(m_iAudioHandle, 0.25f);
+    } else {
+        D_00343050->BANKMONITOR_StopHandle(m_iAudioHandle, 0.25f, MONITOR_BANK);
+    }
+    m_iAudioHandle = -1;
+    m_iSwapBank = -1;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022C638);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", TriggerToPatch__21cWorldTriggerInstanceiRiT2i);
+#ifdef SKIP_ASM
+int cWorldTriggerInstance::TriggerToPatch(int trigger, int& bank, int& patch, int viewport)
+{
+    return gWorldTriggerManager->TriggerToPatch(trigger, bank, patch, viewport);
+}
+#endif
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", CrowdTrigger__21cWorldTriggerInstancei);
+#ifdef SKIP_ASM
+bool cWorldTriggerInstance::CrowdTrigger(int trigger)
+{
+    return trigger >= 0x61 && trigger <= 0x63;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022C648);
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022D080);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", Reset__21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+void cWorldTriggerInstance::Reset()
+{
+    m_bInUse = false;
+    m_bTouch = false;
+    m_iAudioHandle = -1;
+    m_iSwapBank = -1;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022D098);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", __20cWorldTriggerManager);
+#ifdef SKIP_ASM
+cWorldTriggerManager::cWorldTriggerManager()
+{
+    mNumHitObjects = 0;
+    mLastHitObject = -1;
+    mLastHitObjectChecked = -1;
+    mLastHitObjectResult = false;
+    mMonitorTriggers = true;
+    Unknown4440 = 1;
+    Unknown4444 = 1;
+    m_aWorldTriggerInstances = new ("m_aWorldTriggerInstances", 0) cWorldTriggerInstance[40];
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022D168);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", _$_20cWorldTriggerManager);
+#ifdef SKIP_ASM
+cWorldTriggerManager::~cWorldTriggerManager()
+{
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022D188);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", GetFreeInstance__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+cWorldTriggerInstance* cWorldTriggerManager::GetFreeInstance()
+{
+    for (int i = 0; i < 40; i++) {
+        if (!m_aWorldTriggerInstances[i].m_bInUse) {
+            return &m_aWorldTriggerInstances[i];
+        }
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022D1B8);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", GetTriggerInstance__20cWorldTriggerManageriii);
+#ifdef SKIP_ASM
+cWorldTriggerInstance* cWorldTriggerManager::GetTriggerInstance(int ObjectRef, int VolNum, int ViewPort)
+{
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].m_bInUse
+            && m_aWorldTriggerInstances[i].SameTriggerInstance(ObjectRef, VolNum, ViewPort)) {
+            return &m_aWorldTriggerInstances[i];
+        }
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022D260);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleTrigger__20cWorldTriggerManageriiiifbG8t3Vector);
+#ifdef SKIP_ASM
+// 94.6%, see doc/problematic_functions.md
+// Keeps the trigger's sound instance up to date, starting one for a new trigger.
+void cWorldTriggerManager::HandleTrigger(int ObjectRef, int VolNum, int ViewPort, int AudioTrigger, float Volume,
+                                         bool Positional, t3Vector Position)
+{
+    if (mMonitorTriggers) {
+        cWorldTriggerInstance* instance = GetTriggerInstance(ObjectRef, VolNum, ViewPort);
+        if (instance == 0) {
+            t4Vector start;
+            start = t4Vector(Position.Vector.X, Position.Vector.Y, Position.Vector.Z, 1.0f);
+            instance = GetFreeInstance();
+            instance->m_bInUse = true;
+            instance->m_iObjectRef = ObjectRef;
+            instance->m_iVolNum = VolNum;
+            instance->m_iViewPort = ViewPort;
+            instance->m_eAudioTrigger = AudioTrigger;
+            instance->m_fVolume = Volume;
+            instance->m_bPositional = Positional;
+            instance->m_vPosition = start;
+        } else {
+            instance->m_fVolume = Volume;
+        }
+        instance->Touch(true);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022D370);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", Update__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+// 82.1%, see doc/problematic_functions.md
+// Updates the triggers touched this frame; the others are released.
+void cWorldTriggerManager::Update()
+{
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].InUse() == true) {
+            if (!m_aWorldTriggerInstances[i].Touched()) {
+                m_aWorldTriggerInstances[i].SetInUse(false);
+                m_aWorldTriggerInstances[i].Stop();
+            } else {
+                m_aWorldTriggerInstances[i].Update();
+            }
+            m_aWorldTriggerInstances[i].Touch(false);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022D408);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", StopAllTriggers__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+// 80.8%, see doc/problematic_functions.md
+void cWorldTriggerManager::StopAllTriggers()
+{
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].InUse() == true) {
+            m_aWorldTriggerInstances[i].SetInUse(false);
+            m_aWorldTriggerInstances[i].Stop();
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022D480);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", StopTrigger__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// 84.3%, see doc/problematic_functions.md
+// Stops every instance playing an audio trigger.
+void cWorldTriggerManager::StopTrigger(int audioTrigger)
+{
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].m_bInUse == true
+            && m_aWorldTriggerInstances[i].m_eAudioTrigger == audioTrigger) {
+            m_aWorldTriggerInstances[i].m_bInUse = false;
+            m_aWorldTriggerInstances[i].Stop();
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022D508);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleCollision__20cWorldTriggerManageriiPC8cBoarderi);
+#ifdef SKIP_ASM
+// 85.4%, see doc/problematic_functions.md
+int cWorldTriggerManager::HandleCollision(int Inst, int AudioTrigger, const cBoarder* Rider, int Vol)
+{
+    if (Inst) {
+        if (Inst != mLastHitObject) {
+            if (HasAfterCollisionTrigger(Inst)) {
+                AddHitObject(Inst);
+            }
+        }
+        mLastHitObject = Inst;
+    }
+    int bank;
+    int patch;
+    if (TriggerToPatch(AudioTrigger, bank, patch, 1)) {
+        D_00343050->SFX_Begin(bank, patch);
+        D_00343050->OPTS_Vol(Vol);
+        D_00343050->OPTS_VolControl(D_00343050->GetCurrAppliedVolumePtr(4));
+        if (Rider) {
+            D_00343050->OPTS_Position(&Rider->Unknown140);
+            D_00343050->OPTS_Viewport(D_00343050->GetClosestCamera(Rider));
+            D_00343050->mPosStatic[D_00343050->mInst] = 1;
+        }
+        return D_00343050->SFX_End();
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022D8A8);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", TriggerToPatch__20cWorldTriggerManageriRiT2i);
+#ifdef SKIP_ASM
+// Gives the bank and patch a trigger plays: bank 6 for a swap trigger, 3 for a crowd one (the patch is the crowd
+// sound), else bank 2 and the patch from the table; viewport is not used. SSX 3's takes a check argument instead
+// and reads the settings file.
+bool cWorldTriggerManager::TriggerToPatch(int trigger, int& bank, int& patch, int viewport)
+{
+    if (SwapTrigger(trigger)) {
+        bank = 6;
+        patch = 0;
+        return true;
+    }
+    bank = 2;
+    switch (trigger) {
+    case 0x2:
+        patch = 0x22;
+        break;
+    case 0x3:
+        patch = 0x2;
+        break;
+    case 0x4:
+        patch = 0x30;
+        break;
+    case 0x5:
+        patch = 0x1;
+        break;
+    case 0x6:
+        patch = 0x20;
+        break;
+    case 0x7:
+        patch = 0x32;
+        break;
+    case 0x8:
+        patch = 0x29;
+        break;
+    case 0x9:
+        patch = 0x30;
+        break;
+    case 0xA:
+        patch = 0x31;
+        break;
+    case 0xB:
+        patch = 0x21;
+        break;
+    case 0xC:
+        patch = 0x33;
+        break;
+    case 0xD:
+        patch = 0x35;
+        break;
+    case 0xE:
+        patch = 0x36;
+        break;
+    case 0xF:
+        patch = 0x33;
+        break;
+    case 0x10:
+        patch = 0x23;
+        break;
+    case 0x11:
+        patch = 0x25;
+        break;
+    case 0x12:
+        patch = 0x13;
+        break;
+    case 0x13:
+        patch = 0x28;
+        break;
+    case 0x14:
+        patch = 0x35;
+        break;
+    case 0x15:
+        patch = 0x35;
+        break;
+    case 0x16:
+        patch = 0x34;
+        break;
+    case 0x17:
+        patch = 0x16;
+        break;
+    case 0x18:
+        patch = 0x18;
+        break;
+    case 0x19:
+        patch = 0x12;
+        break;
+    case 0x1A:
+        patch = 0x53;
+        break;
+    case 0x1B:
+        patch = 0x46;
+        break;
+    case 0x1C:
+        patch = 0x18;
+        break;
+    case 0x1D:
+        patch = 0x51;
+        break;
+    case 0x1E:
+        patch = 0x3;
+        break;
+    case 0x1F:
+        patch = 0x10;
+        break;
+    case 0x20:
+        patch = 0x52;
+        break;
+    case 0x21:
+        patch = 0x32;
+        break;
+    case 0x22:
+        patch = 0x19;
+        break;
+    case 0x23:
+        patch = 0x3A;
+        break;
+    case 0x24:
+        patch = 0x4F;
+        break;
+    case 0x25:
+        patch = 0x32;
+        break;
+    case 0x26:
+        patch = 0x61;
+        break;
+    case 0x27:
+        patch = 0x11;
+        break;
+    case 0x28:
+        patch = 0x17;
+        break;
+    case 0x29:
+        patch = 0x60;
+        break;
+    case 0x2A:
+        patch = 0x61;
+        break;
+    case 0x2B:
+        patch = 0x33;
+        break;
+    case 0x2C:
+        patch = 0x15;
+        break;
+    case 0x2D:
+        patch = 0x14;
+        break;
+    case 0x2E:
+        patch = 0x16;
+        break;
+    case 0x2F:
+        patch = 0x2D;
+        break;
+    case 0x30:
+        patch = 0x30;
+        break;
+    case 0x31:
+        patch = 0x31;
+        break;
+    case 0x32:
+        patch = 0x2A;
+        break;
+    case 0x33:
+        patch = 0x38;
+        break;
+    case 0x34:
+        patch = 0x33;
+        break;
+    case 0x35:
+        patch = 0x36;
+        break;
+    case 0x36:
+        patch = 0x60;
+        break;
+    case 0x37:
+        patch = 0x13;
+        break;
+    case 0x38:
+        patch = 0x47;
+        break;
+    case 0x39:
+        patch = 0x24;
+        break;
+    case 0x3A:
+        patch = 0;
+        break;
+    case 0x3B:
+        patch = 0x2B;
+        break;
+    case 0x3C:
+        patch = 0x21;
+        break;
+    case 0x3D:
+        patch = 0x23;
+        break;
+    case 0x3E:
+        patch = 0x21;
+        break;
+    case 0x3F:
+        patch = 0x40;
+        break;
+    case 0x40:
+        patch = 0x17;
+        break;
+    case 0x41:
+        patch = 0x37;
+        break;
+    case 0x42:
+        patch = 0x41;
+        break;
+    case 0x43:
+        patch = 0x70;
+        break;
+    case 0x44:
+        patch = 0x26;
+        break;
+    case 0x45:
+        patch = 0x60;
+        break;
+    case 0x46:
+        patch = 0x1;
+        break;
+    case 0x47:
+        patch = 0x22;
+        break;
+    case 0x48:
+        patch = 0x31;
+        break;
+    case 0x49:
+        patch = 0x31;
+        break;
+    case 0x4A:
+        patch = 0x34;
+        break;
+    case 0x4B:
+        patch = 0x34;
+        break;
+    case 0x4C:
+        patch = 0x39;
+        break;
+    case 0x4D:
+        patch = 0x36;
+        break;
+    case 0x4E:
+        patch = 0x35;
+        break;
+    case 0x61:
+        bank = 3;
+        patch = 0;
+        break;
+    case 0x62:
+        bank = 3;
+        patch = 1;
+        break;
+    case 0x63:
+        bank = 3;
+        patch = 2;
+        break;
+    case 0x94:
+        patch = 0x6;
+        break;
+    case 0x95:
+        patch = 0x7;
+        break;
+    case 0x96:
+        patch = 0x8;
+        break;
+    case 0x97:
+        patch = 0x9;
+        break;
+    case 0x98:
+        patch = 0x73;
+        break;
+    case 0x99:
+        patch = 0x74;
+        break;
+    case 0x9A:
+        patch = 0x75;
+        break;
+    case 0x9B:
+        patch = 0x76;
+        break;
+    case 0x9C:
+        patch = 0x77;
+        break;
+    case 0x9D:
+        patch = 0x78;
+        break;
+    case 0x9E:
+        patch = 0x79;
+        break;
+    case 0xB3:
+        patch = 0xA;
+        break;
+    case 0xB4:
+        patch = 0xB;
+        break;
+    case 0xB5:
+        patch = 0xC;
+        break;
+    case 0xB6:
+        patch = 0xD;
+        break;
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022DC38);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerPlaying__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// Whether an instance that has loaded a swap bank plays another trigger than the given one.
+bool cWorldTriggerManager::SwapTriggerPlaying(int OtherThan)
+{
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].InUse() == true && m_aWorldTriggerInstances[i].m_iSwapBank != -1
+            && m_aWorldTriggerInstances[i].GetAudioTrigger() != OtherThan) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022DC88);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", PlayingTriggerInstance__20cWorldTriggerManageriiP21cWorldTriggerInstance);
+#ifdef SKIP_ASM
+// Whether another instance than the skipped one is in use for the same object and volume.
+bool cWorldTriggerManager::PlayingTriggerInstance(int ObjectRef, int VolNum, cWorldTriggerInstance* Inst)
+{
+    for (int i = 0; i < 40; i++) {
+        if (m_aWorldTriggerInstances[i].m_bInUse == true && &m_aWorldTriggerInstances[i] != Inst
+            && m_aWorldTriggerInstances[i].m_iObjectRef == ObjectRef
+            && m_aWorldTriggerInstances[i].m_iVolNum == VolNum) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", LoadTriggerInfo__20cWorldTriggerManagerPCc);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", LoadChantBanks__20cWorldTriggerManagerPCc);
+#ifdef SKIP_ASM
+// 94.6%, see doc/problematic_functions.md
+// Reads the chant bank file: the numbers of banks (COUNT) and, in GLOBAL, the names of each character's banks, which
+// the file gives as MAC1, MAC2, ..., MOBY1, ... (descriptive name).
+void cWorldTriggerManager::LoadChantBanks(const char* path)
+{
+    FileParser parser(path, 0x10);
+    NumCharChantBanks = -1;
+    NumGenChantBanks = -1;
+    if (parser.FindSection("COUNT")) {
+        while (!parser.IsEOF()) {
+            parser.GetName();
+            parser.AssignInt("CHARCHANTBANKS", &NumCharChantBanks);
+            parser.AssignInt("GENCHANTBANKS", &NumGenChantBanks);
+        }
+    }
+    if (parser.FindSection("GLOBAL")) {
+        while (!parser.IsEOF()) {
+            char* name = parser.GetName();
+            int i = 0;
+            while (i < 20) {
+                char key[16];
+                char value[0x40];
+                int number = i + 1;
+                sprintf(key, "MAC%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[3][i], "%s", value);
+                    break;
+                }
+                sprintf(key, "MOBY%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[4][i], value);
+                    break;
+                }
+                sprintf(key, "ELISE%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[7][i], value);
+                    break;
+                }
+                sprintf(key, "KAORI%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[1][i], value);
+                    break;
+                }
+                sprintf(key, "JP%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[6][i], value);
+                    break;
+                }
+                sprintf(key, "ZOE%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[5][i], value);
+                    break;
+                }
+                sprintf(key, "LUTHER%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[2][i], value);
+                    break;
+                }
+                sprintf(key, "EDDIE%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[0][i], value);
+                    break;
+                }
+                sprintf(key, "BRODI%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[10][i], value);
+                    break;
+                }
+                sprintf(key, "PSYMON%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[8][i], value);
+                    break;
+                }
+                sprintf(key, "MARISOL%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[11][i], value);
+                    break;
+                }
+                sprintf(key, "SEEIAH%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[9][i], value);
+                    break;
+                }
+                sprintf(key, "GENERAL%d", number);
+                if (stricmp_(name, key) == 0) {
+                    parser.AssignString(name, value);
+                    sprintf(ChantBank[12][i], value);
+                    break;
+                }
+                i = number;
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E1B8);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", HasAfterCollisionTrigger__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// Whether any of the object's four volume triggers waits for the object to be hit.
+bool cWorldTriggerManager::HasAfterCollisionTrigger(int pInst)
+{
+    int triggers[4];
+    func_0022BAF8(D_00346F58, pInst, triggers[0], triggers[1], triggers[2], triggers[3]);
+    if (AfterCollisionTrigger(triggers[0])) {
+        return true;
+    }
+    if (AfterCollisionTrigger(triggers[1])) {
+        return true;
+    }
+    if (AfterCollisionTrigger(triggers[2])) {
+        return true;
+    }
+    return AfterCollisionTrigger(triggers[3]);
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E240);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", AfterCollisionTrigger__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// Whether a trigger waits for its object to be hit: three triggers do.
+int cWorldTriggerManager::AfterCollisionTrigger(int trigger)
+{
+    if (trigger == 0x1C || trigger == 0x10 || trigger == 0x39) {
+        return true;
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E270);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", ObjectHit__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// 77.9%, see doc/problematic_functions.md
+// Whether an object has been hit. The last answer is cached.
+bool cWorldTriggerManager::ObjectHit(int Inst)
+{
+    if (Inst == mLastHitObjectChecked) {
+        return mLastHitObjectResult;
+    }
+    mLastHitObjectChecked = Inst;
+    for (int i = mNumHitObjects - 1; i >= 0; i--) {
+        if (mHitObjects[i] == Inst) {
+            mLastHitObjectResult = true;
+            return true;
+        }
+    }
+    mLastHitObjectResult = false;
+    return false;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E2D0);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", AddHitObject__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// Remembers an object that has been hit (once; the list holds 200).
+void cWorldTriggerManager::AddHitObject(int Inst)
+{
+    if (!ObjectHit(Inst)) {
+        if (mNumHitObjects < 200) {
+            mHitObjects[mNumHitObjects] = Inst;
+            mNumHitObjects++;
+        }
+        mLastHitObjectChecked = -1;
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E338);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", Reset__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+void cWorldTriggerManager::Reset()
+{
+    StopAllTriggers();
+    ResetStates();
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E360);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", ResetStates__20cWorldTriggerManager);
+#ifdef SKIP_ASM
+void cWorldTriggerManager::ResetStates()
+{
+    mNumHitObjects = 0;
+    mLastHitObject = -1;
+    mLastHitObjectChecked = -1;
+    mLastHitObjectResult = false;
+    Unknown4440 = 1;
+    Unknown4444 = 1;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E388);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTrigger__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+// 79.3%, see doc/problematic_functions.md
+// Whether a trigger swaps a sound bank.
+bool cWorldTriggerManager::SwapTrigger(int trigger)
+{
+    if (trigger >= 0x4F && trigger <= 0x60) {
+        return true;
+    }
+    if (trigger >= 0x67 && trigger <= 0x93) {
+        return true;
+    }
+    if (trigger >= 0x9F && trigger <= 0xB2) {
+        return true;
+    }
+    if (trigger >= 0xB7 && trigger <= 0xB9) {
+        return true;
+    }
+    if (func_0022E3F0(trigger)) {
+        return true;
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E3F0);
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E3F0__20cWorldTriggerManageri);
+#ifdef SKIP_ASM
+bool cWorldTriggerManager::func_0022E3F0(int trigger)
+{
+    return trigger == 0x66;
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", MonitorTriggers__20cWorldTriggerManagerbb);
+#ifdef SKIP_ASM
+void cWorldTriggerManager::MonitorTriggers(bool monitor, bool delayed)
+{
+    if (!monitor || !delayed) {
+        mMonitorTriggers = monitor;
+    } else {
+        D_00343050->DelayMonitorTriggers();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E420);
 
