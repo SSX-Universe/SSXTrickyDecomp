@@ -34,7 +34,13 @@ void func_00114F28()
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf15cAIStateHandler);
 
-INCLUDE_ASM("_Unknown/tu_00114C00", func_00114F70);
+INCLUDE_ASM("_Unknown/tu_00114C00", func_00114F70__15tAIUnknownTable);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00114F70()
+{
+    func_0016C228(&Unknown320C, Roster.Count, Roster.Entries);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __builtin_delete);
 #ifdef SKIP_ASM

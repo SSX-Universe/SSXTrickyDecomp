@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ai/ai.h"
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A6BA0);
 
@@ -16,7 +17,13 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A77A8);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A77F8);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7848);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7848__12cAIUnknown38ii);
+#ifdef SKIP_ASM
+void cAIUnknown38::func_001A7848(int index, int arg)
+{
+    Items[index]->func_001A7DB8(arg);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7860);
 
@@ -54,7 +61,7 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7D48);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7D78);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7DB8);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7DB8__16cAIUnknown38Itemi);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A7E70);
 

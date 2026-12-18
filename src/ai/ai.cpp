@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/ai.h"
+#include "bx/bxutil.h"
 
 INCLUDE_ASM("ai/ai", func_001108F0__3cAI);
 #ifdef SKIP_ASM
@@ -79,7 +80,7 @@ int cAI::func_00110F28(int arg)
     int i = 0;
     if (Unknown88 > 0) {
         do {
-            tAIUnknownEntry* entry = &table->Entries[i];
+            tAIUnknownEntry* entry = &table->Roster.Entries[i];
             if (entry->Unknown65 == arg) {
                 return 1;
             }
@@ -90,13 +91,87 @@ int cAI::func_00110F28(int arg)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00110FA0);
+INCLUDE_ASM("ai/ai", func_00110FA0__3cAI);
+#ifdef SKIP_ASM
+// 53.6%, see doc/problematic_functions.md
+void cAI::func_00110FA0()
+{
+    if (CurrentAIStateHandler) {
+        CurrentAIStateHandler->OnLoseState(*this);
+    }
+    for (int i = 0; i < Unknown88; i++) {
+        delete Boarders[i];
+        Unknown8C[i] = 0;
+        Unknown9C[i] = 0;
+        UnknownB4[i] = 0;
+        Boarders[i] = 0;
+    }
+    for (int i = 0; i < 4; i++) {
+        delete Unknown6C[i];
+        Unknown6C[i] = 0;
+    }
+    AsyncFile1.func_0023BEA0();
+    AsyncFile0.func_0023BEA0();
+    D_003211A8.func_00159070();
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_00111108);
 
-INCLUDE_ASM("ai/ai", func_001114D0);
+INCLUDE_ASM("ai/ai", func_00111108__3cAIii);
 
-INCLUDE_ASM("ai/ai", func_00111560);
+INCLUDE_ASM("ai/ai", func_001114D0__3cAI);
+#ifdef SKIP_ASM
+// 87.7%, see doc/problematic_functions.md
+void cAI::func_001114D0()
+{
+    gBucketMan.purgeBucket(3);
+    gBucketMan.purgeBucket(0xD);
+    gBucketMan.purgeBucket(4);
+    D_0032B390.Roster.Unknown324 = BXrand();
+    UnknownDC = 1;
+    UnknownE0 = 0;
+    func_00111108(0, 0);
+}
+#endif
+
+
+INCLUDE_ASM("ai/ai", func_00111560__3cAI);
+#ifdef SKIP_ASM
+// 56.4%, see doc/problematic_functions.md
+void cAI::func_00111560()
+{
+    gBucketMan.purgeBucket(3);
+    gBucketMan.purgeBucket(0xD);
+    gBucketMan.purgeBucket(4);
+    D_0032B390.Roster.Unknown324 = BXrand();
+    UnknownE0 = 1;
+    UnknownDC = 0;
+    cBxObjNode* node;
+    while ((node = gBucketMan.first(8)) != 0) {
+        gBucketMan.remove(node);
+    }
+    tAIUnknownRoster* roster = &D_0032B390.Roster;
+    int numHuman = 0;
+    int numComputer = 0;
+    for (int i = 0; i < roster->Count; i++) {
+        tAIUnknownEntry* entry = &roster->Entries[i];
+        cAIUnknownPlayer** slot;
+        if (entry->Unknown65 < 0) {
+            slot = &Unknown9C[numComputer];
+            numComputer++;
+        } else {
+            slot = &Unknown8C[numHuman];
+            numHuman++;
+        }
+        (*slot)->Unknown0->func_00116A68(i, entry);
+        cAIUnknownPlayer* player = *slot;
+        Boarders[i] = player ? player->Unknown0 : 0;
+        gBucketMan.add(Boarders[i]->Unknown46C0.Unknown1420, 8);
+    }
+    func_00111108(1, 1);
+}
+#endif
+
 
 INCLUDE_ASM("ai/ai", func_00111708__3cAI);
 #ifdef SKIP_ASM

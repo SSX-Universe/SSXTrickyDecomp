@@ -8,6 +8,32 @@ extern float D_003BC070[3];
 INCLUDE_ASM("_Unknown/tu_00115E28", func_00115E28);
 
 INCLUDE_ASM("_Unknown/tu_00115E28", func_00115FE8__FP8cAIWorld);
+#ifdef SKIP_ASM
+// 78.6%, see doc/problematic_functions.md
+void func_00115FE8(cAIWorld* world)
+{
+    int i = 0;
+    if (i < D_00337C58->Unknown730->Unknown1C->Unknown88) {
+        do {
+            D_00337C58->Unknown730->Unknown1C->Boarders[i]->Unknown42C = -1;
+            i++;
+        } while (i < D_00337C58->Unknown730->Unknown1C->Unknown88);
+    }
+    int count = D_00346488.Header->Count;
+    for (int j = 0; j < count; j++) {
+        cAIUnknownRefItem* item = D_00346488.func_00254A28(j);
+        int flags = item->UnknownE8 & 0xFFFF0000;
+        flags |= flags >> 16;
+        item->UnknownE8 = flags | 2;
+        if (item->UnknownE4) {
+            delete item->UnknownE4;
+            item->UnknownE4 = 0;
+        }
+    }
+    func_00149A88();
+}
+#endif
+
 
 INCLUDE_ASM("_Unknown/tu_00115E28", func_001160F8);
 

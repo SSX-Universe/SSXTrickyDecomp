@@ -141,6 +141,9 @@ More levers that matched partials here:
   `unknownSlotN`, or it becomes a new slot and every virtual call through the class shifts.
 - A null test of a pointer-to-member compiles to the index-halfword test: write `if (mCallback != 0)`.
 - A loop whose retail compare is `sltu` wants an `unsigned int` counter.
+- An inline helper retail needs but no symbol names (it has no address of its own) gets a placeholder after
+  what it works on, in the `Unknown` style (`cAIUnknown40::Unknown20Test()`), never a made-up descriptive name.
+- `BXrand()` (0x23D4A8) and `BXrandom` (0x345E58, a `cRandom`) are SSX 3's `bx/bxutil` RNG.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 

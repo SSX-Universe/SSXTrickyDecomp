@@ -124,10 +124,15 @@ public:
 };
 
 // What the application global holds at 0x730 (unnamed): the running game. Only the pointers the AI follows.
+class cAIUnknownBoarder;
+class tAIUnknownEntry;
 class cAIUnknown40 {
 public:
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ int Unknown20;
+    // The test both countdown paths make. An inline (retail keeps its result in a register); the name is a
+    // placeholder after the member it tests.
+    int Unknown20Test() const { return Unknown20 && Unknown20 < 10; }
     /* 0x24 */ char Unknown24[0x28];
     /* 0x4C */ int Unknown4C;
 };
@@ -142,28 +147,83 @@ class cAIUnknown72C {
 public:
     /* 0x00 */ char Unknown00[4];
 };
-// A rider (what the game's rider list holds; unnamed here).
-class cAIUnknownBoarder {
+// What a rider keeps at 0x5AE0 (unnamed): a node of the buckets sits at 0x82C of it.
+class cAIUnknown5AE0Base {
 public:
+    /* 0x00 */ char Unknown00[0x82C];
+};
+class cAIUnknown5AE0 : public cAIUnknown5AE0Base, public cBxObjNode {
+public:
+};
+// A slot of a rider: 0x20 bytes, the byte at 0x0 is read by func_0016C228.
+class tAIUnknownSlot {
+public:
+    /* 0x00 */ signed char Unknown00;
+    /* 0x01 */ char Unknown01[0x1F];
+};
+// What a rider holds at 0x46C0 (unnamed); func_0015F7C8 walks its world at 0x24.
+class cAIUnknown46C0 {
+public:
+    void func_0015F7C8();
+
+    /* 0x0000 */ char Unknown0000[0x1420];
+    /* 0x1420 */ cAIUnknown5AE0* Unknown1420; // 0x5AE0 of the rider
+};
+// A rider (what the game's rider list holds; unnamed here).
+// The vtable pointer of a rider sits at offset 0 (its destructor is slot 0).
+class cAIUnknownVirtual {
+public:
+    virtual ~cAIUnknownVirtual();
+};
+class cAIUnknownBoarder : public cAIUnknownVirtual {
+public:
+    virtual ~cAIUnknownBoarder();
     void func_00117180();
     void func_00117190();
     void func_00129628();
     void func_00126748();
+    void func_0011A7B0();
+    void func_0011A7D0(int flag);
+    void func_0011F608(int arg);
+    void func_00116A68(int count, tAIUnknownEntry* entry);
 
-    /* 0x000 */ char Unknown000[0x16C];
+    /* 0x000 */ // vtable pointer
+    /* 0x004 */ char Unknown004[0x4C];
+    /* 0x050 */ tAIUnknownSlot Slots[6];
+    /* 0x110 */ char Unknown110[0x5C];
     /* 0x16C */ int Unknown16C;
-    /* 0x170 */ char Unknown170[0x2BC];
+    /* 0x170 */ char Unknown170[0x48];
+    /* 0x1B8 */ int Unknown1B8;
+    /* 0x1BC */ char Unknown1BC[0x264];
+    /* 0x420 */ int Unknown420;
+    /* 0x424 */ char Unknown424[4];
+    /* 0x428 */ int Unknown428;
     /* 0x42C */ int Unknown42C;
-    /* 0x430 */ char Unknown430[0x4280];
+    /* 0x430 */ char Unknown430[0x30];
+    /* 0x460 */ int Unknown460;
+    /* 0x464 */ tAIUnknownEntry* Unknown464;
+    /* 0x468 */ char Unknown468[0x4248];
     /* 0x46B0 */ int Unknown46B0;
+    /* 0x46B4 */ char Unknown46B4[0xC];
+    /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
 };
-// The game's rider list (0x1C of the 0x730 object).
-class cAIUnknown1C {
+// What the game keeps at 0x30 (unnamed): a list the AI refreshes after the riders.
+class cAIUnknown30 {
 public:
-    void func_00113A88();
+    void func_0014FE18();
+    void func_00150428();
+};
+// What the game keeps at 0x38 (unnamed): holds an object per index at 0x10.
+class cAIUnknown38Item {
+public:
+    void func_001A7DB8(int arg);
+};
+class cAIUnknown38 {
+public:
+    void func_001A7848(int index, int arg);
 
-    /* 0x00 */ char Unknown00[0x88];
-    /* 0x88 */ int Unknown88; // the number of riders
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ cAIUnknown38Item* Items[1]; // more follow
 };
 // A near/far pair the sky and terrain nodes read (0x60 and 0x64 of what 0x2C of the 0x730 object points to).
 class cAIUnknown2C {
@@ -185,10 +245,13 @@ public:
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ int Unknown10; // the course's index
     /* 0x14 */ char Unknown14[8];
-    /* 0x1C */ cAIUnknown1C* Unknown1C;
+    /* 0x1C */ cAI* Unknown1C; // the AI manager
     /* 0x20 */ char Unknown20[0xC];
     /* 0x2C */ cAIUnknown2C* Unknown2C;
-    /* 0x30 */ char Unknown30[0x10];
+    /* 0x30 */ cAIUnknown30* Unknown30;
+    /* 0x34 */ int Unknown34;
+    /* 0x38 */ cAIUnknown38* Unknown38;
+    /* 0x3C */ int Unknown3C;
     /* 0x40 */ cAIUnknown40* Unknown40;
     /* 0x44 */ char Unknown44[0x10];
     /* 0x54 */ int Unknown54;
@@ -218,6 +281,14 @@ public:
 };
 extern cAIUnknownApp* D_00337C58;
 
+// A game object the AI clears when it is destroyed (unnamed; the global D_003211A8, about 0x2D00 bytes: a table
+// of 0x1BE entries of 0x18 bytes at 0x724, with a list of pointers at 0x18).
+class cAIUnknown3211A8 {
+public:
+    void func_00159070();
+};
+extern cAIUnknown3211A8 D_003211A8;
+
 // Unnamed functions of the game's own code the AI calls.
 void func_0013BAD8(const char* name);
 void func_00181D50(cAIUnknown730* game);
@@ -236,28 +307,65 @@ const char* func_00169BB8(void* list);
 extern int D_00343050; // a handle
 extern char D_0032EDC0[]; // a list object
 extern int D_0032E5EC;
+// A record of the table at 0x332F28 (0x1C bytes).
+class tAIUnknownRecord {
+public:
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ char Unknown10[0xC];
+};
+extern tAIUnknownRecord D_00332F28[];
+void func_00215288(int handle);
+void func_00216930(int handle);
+void func_001147F8();
 extern int D_0032DE8C; // the current mode number (0-9)
 extern int D_00337C68;
 extern int D_00337C6C;
 // A table of entries of 0x84 bytes at 0x27E0 (unnamed).
 class tAIUnknownEntry {
 public:
-    /* 0x00 */ char Unknown00[0x65];
+    /* 0x00 */ char Unknown00[0x38];
+    /* 0x38 */ int Unknown38;
+    /* 0x3C */ char Unknown3C[4];
+    /* 0x40 */ int Unknown40;
+    /* 0x44 */ int Unknown44;
+    /* 0x48 */ char Unknown48[0x1D];
     /* 0x65 */ signed char Unknown65;
     /* 0x66 */ char Unknown66[0x1E];
+};
+// The array at 0x320C of the table: the rest of the table is unknown.
+class tAIUnknown320C {
+public:
+    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x1C */ int Values[2];
+};
+// The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
+// values after them from one base.
+class tAIUnknownRoster {
+public:
+    /* 0x000 */ int Count; // the number of entries
+    /* 0x004 */ tAIUnknownEntry Entries[6];
+    /* 0x31C */ int Unknown31C; // an index into D_00332F28
+    /* 0x320 */ int Unknown320; // a mode (3 and 5 read D_00332F28)
+    /* 0x324 */ int Unknown324; // a random seed (BXrand)
+    /* 0x328 */ char Unknown328[0x708];
 };
 class tAIUnknownTable {
 public:
     void func_00161840();
     void func_00163980();
     void func_00163AB0();
+    void func_00166550(int arg);
+    void func_00114F70();
 
-    /* 0x0000 */ char Unknown0000[0x27E0];
-    /* 0x27E0 */ tAIUnknownEntry Entries[20];
+    /* 0x0000 */ char Unknown0000[0x27DC];
+    /* 0x27DC */ tAIUnknownRoster Roster;
+    /* 0x320C */ tAIUnknown320C Unknown320C;
     /* 0x3230 */ char Unknown3230[0x30];
     /* 0x3260 */ int Unknown3260;
 };
 extern tAIUnknownTable D_0032B390;
+void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
 
 // The state block the replay saves (RTTI base of cAI): 0x18 bytes, 0x0C into the cAI.
 class cAIState {
@@ -274,20 +382,10 @@ void func_00110980();
 int func_001109B0();
 void func_00110A40();
 
-// The AI's players (unnamed): each one leads through two pointers to a byte it is looked up by.
-class cAIUnknownPlayerInfo {
-public:
-    /* 0x00 */ char Unknown00[0x65];
-    /* 0x65 */ signed char Unknown65;
-};
-class cAIUnknownPlayerData {
-public:
-    /* 0x000 */ char Unknown000[0x464];
-    /* 0x464 */ cAIUnknownPlayerInfo* Unknown464;
-};
+// The AI's players (unnamed): each one leads to its rider, and through it to its entry of the table.
 class cAIUnknownPlayer {
 public:
-    /* 0x0 */ cAIUnknownPlayerData* Unknown0;
+    /* 0x0 */ cAIUnknownBoarder* Unknown0;
 };
 
 // Two RTTI classes a cAI holds (their code is in other units): an asynchronous big-file loader (0x14 bytes,
@@ -296,6 +394,10 @@ class cAsyncBigFile {
 public:
     cAsyncBigFile();
     virtual ~cAsyncBigFile();
+    virtual void func_0023BE90();
+    virtual void func_0023BEA0();
+    virtual void func_0023BE98();
+    virtual void func_0023BEA8();
 
     /* 0x00 */ char Unknown00[0x10];
 };
@@ -320,7 +422,7 @@ public:
     virtual void func_00110BF8();
     virtual void func_00112550();
     virtual void func_00110FA0();
-    virtual void func_00111108();
+    virtual void func_00111108(int arg1, int arg2);
     virtual void func_001114D0();
     virtual void func_00111560();
     virtual void func_00111820(int arg);
@@ -328,6 +430,7 @@ public:
     virtual void func_00111738(int arg);
     void forceAIState(tAIState state);
     int func_00112848();
+    void func_00113A88();
     void func_00113BB0();
     void func_00113BC0();
     void func_00113BD0();
@@ -351,15 +454,17 @@ public:
     /* 0x60 */ cAIStateHandler* PreviousAIStateHandler;
     /* 0x64 */ cAIStateHandler* CurrentAIStateHandler;
     /* 0x68 */ const char* AIStateName;
-    /* 0x6C */ int Unknown6C[4];
+    /* 0x6C */ void* Unknown6C[4];
     /* 0x7C */ int Unknown7C; // a count (of Unknown8C)
     /* 0x80 */ char Unknown80[8];
     /* 0x88 */ int Unknown88; // a count (the array at 0xC4 and the table D_0032B390 have this many entries)
     /* 0x8C */ cAIUnknownPlayer* Unknown8C[4];
-    /* 0x9C */ char Unknown9C[0x40];
+    /* 0x9C */ cAIUnknownPlayer* Unknown9C[6];
+    /* 0xB4 */ cAIUnknownPlayer* UnknownB4[4];
+    /* 0xC4 */ cAIUnknownBoarder* Boarders[6]; // the riders, Unknown88 of them
     /* 0xDC */ int UnknownDC;
     /* 0xE0 */ int UnknownE0;
-    /* 0xE4 */ char UnknownE4[0x18];
+    /* 0xE4 */ int UnknownE4[6];
     /* 0xFC */ cAsyncBigFile AsyncFile0;
     /* 0x110 */ cAsyncBigFile AsyncFile1;
     /* 0x124 */ cWipeOutRecoverControl RecoverControl;
