@@ -142,9 +142,9 @@ INCLUDE_ASM("_Unknown/tu_0018F020", func_00192BF0);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00192C00);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192C10);
+INCLUDE_ASM("_Unknown/tu_0018F020", write__14cBxReplayFramePCci);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192CA0);
+INCLUDE_ASM("_Unknown/tu_0018F020", read__14cBxReplayFramePci);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00192CE8);
 
