@@ -3,6 +3,8 @@
 
 #include "common.h"
 #include "snd.h"
+
+class cBoarder;
 #include "sound/streamsys.h"
 #include "sound/banksys.h"
 #include "sound/monitor.h"
@@ -76,6 +78,7 @@ public:
     ~cMusicSys();
     // Unnamed members that forward to the current song.
     void func_00225240();
+    void func_00225C40(cBoarder* rider); // starts the beat monitor (unnamed)
     void func_00225CA8(); // stops the beat monitor if one runs (unnamed)
     void func_00225260();
     void func_002253E8();

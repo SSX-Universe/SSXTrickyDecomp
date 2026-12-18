@@ -46,4 +46,4 @@ INCLUDE_ASM("_Unknown/tu_0022BE18", func_0022DC38);
 
 INCLUDE_ASM("_Unknown/tu_0022BE18", func_0022DC88);
 
-INCLUDE_ASM("_Unknown/tu_0022BE18", func_0022DCE0);
+INCLUDE_ASM("_Unknown/tu_0022BE18", LoadTriggerInfo__20cWorldTriggerManagerPCc);
