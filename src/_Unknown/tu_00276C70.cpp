@@ -3,7 +3,6 @@
 #pragma implementation "fe3dstates_character.h"
 #endif
 #include "fe/fe3dstates_character.h"
-#include "fe3d_char_callees.h"
 #include "realmem.h"
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002764A0__25cFE3DStateCharacterSelect);

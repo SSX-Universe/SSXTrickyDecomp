@@ -6,11 +6,11 @@ INCLUDE_ASM("_Unknown/tu_00262960", func_00262A68);
 
 INCLUDE_ASM("_Unknown/tu_00262960", func_00262AD0);
 
-INCLUDE_ASM("_Unknown/tu_00262960", func_00262B78);
+INCLUDE_ASM("_Unknown/tu_00262960", func_00262B78__FPv);
 
 INCLUDE_ASM("_Unknown/tu_00262960", func_00262BD0);
 
-INCLUDE_ASM("_Unknown/tu_00262960", func_00262C20);
+INCLUDE_ASM("_Unknown/tu_00262960", func_00262C20__FPv);
 
 INCLUDE_ASM("_Unknown/tu_00262960", func_00262C60);
 
