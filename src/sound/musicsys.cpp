@@ -24,14 +24,50 @@ struct tPathSlot {
     /* 0x32 */ char Unknown32[0xA];
 };
 extern tPathSlot D_00343158[24];
+void* func_00223098(int file); // reads a file into a new block
+int func_00223128(); // the library timer callback
 extern int (*D_0034313C)();
+extern void (*D_00343140)(); // the callback the library calls at 100 Hz
+extern void (*D_00343144)(); // called at shutdown
 extern float D_00343058; // the music volume scale
 extern cMusicSys* D_00343150;
 
 
-INCLUDE_ASM("sound/musicsys", func_00222FE8);
+INCLUDE_ASM("sound/musicsys", func_00222FE8__Fii);
+#ifdef SKIP_ASM
+int func_00222FE8(int index, int file)
+{
+    int handle = -1;
+    void* buffer = func_00223098(file);
+    void** slotBuffer = &D_00343158[index].Buffer;
+    *slotBuffer = buffer;
+    if (!buffer) {
+        return -0x27;
+    }
+    if (func_002D0F98(&handle, buffer) == 7) {
+        void* block = func_002CCF98("PATHXbkh", func_002D1428(handle), 0);
+        if (block) {
+            func_002D1448(block, handle);
+            *slotBuffer = block;
+        }
+    }
+    return handle;
+}
+#endif
 
-INCLUDE_ASM("sound/musicsys", func_00223098);
+INCLUDE_ASM("sound/musicsys", func_00223098__Fi);
+#ifdef SKIP_ASM
+void* func_00223098(int file)
+{
+    int size = func_002C7EC8(file);
+    void* buffer = func_002CCF98("PATHXbnk", size, 0);
+    int handle;
+    func_002C8D98(file, 1, 0, &handle);
+    func_002C8E08(handle, 0, buffer, size, 0);
+    func_002C8E48(handle, 0);
+    return buffer;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_00223128__Fv);
 #ifdef SKIP_ASM
@@ -170,7 +206,22 @@ int func_002235A0(int index)
 
 INCLUDE_ASM("sound/musicsys", func_00223648);
 
-INCLUDE_ASM("sound/musicsys", func_00223710);
+INCLUDE_ASM("sound/musicsys", func_00223710__Fv);
+#ifdef SKIP_ASM
+void func_00223710()
+{
+    if (D_0034313C) {
+        func_002D09A0(D_00343140);
+        func_002CEC98(func_00223128);
+        D_0034313C = 0;
+        if (D_00343144) {
+            D_00343144();
+        }
+        D_00343144 = 0;
+        D_00343140 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_00223780);
 
@@ -249,9 +300,15 @@ int func_00223C40(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223CA8);
+INCLUDE_ASM("sound/musicsys", func_00223CA8__FiiiScii);
+#ifdef SKIP_ASM
+cMusicStream* func_00223CA8(int a, int b, int c, signed char d, int e, int f)
+{
+    return new ("SongInstance", 0) cMusicStream(a, b, c, d, e, f);
+}
+#endif
 
-INCLUDE_ASM("sound/musicsys", func_00223D60);
+INCLUDE_ASM("sound/musicsys", __12cMusicStreamiiiScii);
 
 INCLUDE_ASM("sound/musicsys", _$_12cMusicStream);
 #ifdef SKIP_ASM
@@ -525,6 +582,15 @@ void cMusicStream::ApplyDelay(cMusicSys* sys)
 INCLUDE_ASM("sound/musicsys", __9cMusicSysii14eSOUNDDEF_MODE);
 
 INCLUDE_ASM("sound/musicsys", _$_9cMusicSys);
+#ifdef SKIP_ASM
+cMusicSys::~cMusicSys()
+{
+    if (mSongInstance) {
+        delete mSongInstance;
+    }
+    D_00343150 = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_00224CF8);
 

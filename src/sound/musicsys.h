@@ -6,6 +6,7 @@
 #include "sound/streamsys.h"
 #include "sound/banksys.h"
 #include "sound/monitor.h"
+#include "sound/fileparser.h"
 
 class cMusicSys;
 class cBankManager;
@@ -15,6 +16,7 @@ class cBankManager;
 // by decompiled code are declared.
 class cMusicStream {
 public:
+    cMusicStream(int a, int b, int c, signed char d, int e, int f); // not decompiled yet
     ~cMusicStream();
     int GetHandle(); // the stream's handle in the player table
     int GetRandomBank(); // a random number below mNumBankData
@@ -93,7 +95,8 @@ public:
     void MUSIC_LoadLoopBank();
     void func_00225878(cMusicStream* stream);
 
-    /* 0xA54 */ char Unknown0A54[0x36E0 - 0xA54];
+    /* 0xA54 */ FileParser mParser; // reads data/config/music.inf
+    /* 0x1260 */ char Unknown1260[0x36E0 - 0x1260];
     /* 0x36E0 */ int mNumSongs;
     /* 0x36E4 */ int Unknown36E4;
     /* 0x36E8 */ int CurrentSong;

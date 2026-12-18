@@ -19,6 +19,15 @@ void func_002C1A38(int handle);      // destroys the player
 int func_002D14D0(int bank); // whether the bank is in use
 int func_002CFAC0(void); // the library clock
 extern int D_003BBA9C; // its tick rate
+void func_002CEC98(int (*callback)(void)); // unregisters a callback of the library timer
+void* func_002CCF98(const char* name, int size, int flags); // allocates a named block
+int func_002C7EC8(int file);
+int func_002C8D98(int file, int a, int b, int* out);
+int func_002C8E08(int handle, int a, void* buffer, int size, int b);
+int func_002C8E48(int handle, int a);
+int func_002D0F98(int* out, void* data);
+int func_002D1428(int handle);
+void func_002D1448(void* block, int handle);
 int func_002D2AC0(int requests);     // the memory a stream needs
 int func_002D2E50(int stream, int value, int flags); // autovolume: fade to value
 int func_002D3048(int stream, int value, int flags);
