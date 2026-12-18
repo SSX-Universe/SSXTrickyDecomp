@@ -320,15 +320,12 @@ void func_00191278(cAIUnknown40* net);
 void func_00191230(cAIUnknown40* net);
 void func_00193C98(cAIUnknown40* net);
 void func_00180B58(cAIUnknown730* game);
-void func_00235B70(int handle);
-void func_002356A0(int handle);
-void func_002355C8(int handle);
-void func_002356F0(int handle, int value);
 void func_001FF2B0(cAIUnknown72C* obj, float value);
 int* func_00169B60(void* list, int* count);
 const char* func_00169BB8(void* list);
 // Unnamed globals the AI code reads.
-extern int D_00343050; // a handle
+class cBXAudio;
+extern cBXAudio* D_00343050; // the sound system object
 extern char D_0032EDC0[]; // a list object
 extern int D_0032E5EC;
 // A record of the table at 0x332F28 (0x1C bytes).
@@ -339,8 +336,6 @@ public:
     /* 0x10 */ char Unknown10[0xC];
 };
 extern tAIUnknownRecord D_00332F28[];
-void func_00215288(int handle);
-void func_00216930(int handle);
 void func_001147F8();
 extern int D_0032DE8C; // the current mode number (0-9)
 extern int D_00337C68;

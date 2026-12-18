@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/ai.h"
+#include "sound/bxaudio.h"
 
 
 INCLUDE_ASM("ai/aistate", OnGainState__15cPreRaceHandlerR3cAI);
@@ -79,13 +80,13 @@ void cCountdownHandler::OnUpdate(cAI& ai)
         }
         cAIUnknown40* net = D_00337C58->Unknown730->Unknown40;
         if (!net || !net->Unknown20Test()) {
-            func_00215288(D_00343050);
+            D_00343050->func_00215288();
         }
     } else {
         cAIUnknown40* net = D_00337C58->Unknown730->Unknown40;
         if (!net || !net->Unknown20Test()) {
             if (static_cast<int>(ai.Unknown08) % 60 == 0) {
-                func_00216930(D_00343050);
+                D_00343050->func_00216930();
             }
         }
     }

@@ -259,7 +259,6 @@ public:
 // Unnamed functions of the game's own code the lesson system calls.
 void func_00174C48();
 const char* func_002C5160(cUnknownTextTable* table, int id); // the text of a string id
-void func_00231398(int handle, int value);
 void func_00136EA0(cAIUnknown5AE0* object);
 const char* func_00157978(cLessonUnknown5820* record);
 int func_002FD260(const char* text);
