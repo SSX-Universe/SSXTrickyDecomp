@@ -529,7 +529,8 @@ class tAIUnknownRecord {
 public:
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ int Unknown0C;
-    /* 0x10 */ char Unknown10[0xC];
+    /* 0x10 */ const char* Unknown10; // a string read by setTitleString
+    /* 0x14 */ char Unknown14[8];
 };
 extern tAIUnknownRecord D_00332F28[];
 void func_001147F8();
