@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,007 | 29.21% |
-| Partial | 275 | 4.00% |
-| Not started | 4,589 | 66.79% |
+| Matching | 2,083 | 30.32% |
+| Partial | 281 | 4.09% |
+| Not started | 4,507 | 65.59% |
 | **Total** | **6,871** | |
 
-Code matched: 96,976 of 1,606,328 bytes (6.04%).
+Code matched: 101,688 of 1,606,328 bytes (6.33%).
 
 Not counted above: 2,330 functions (549,900 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -29,6 +29,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | File | Name | Matching | Partial | Not started | Total |
 |---|---|---|---|---|---|
 | `fe/fe3dwidgets` | descriptive | 167 | 5 | 82 | 254 |
+| `util/menu` |  | 111 | 10 | 73 | 194 |
 | `ui/overlayman` | descriptive | 90 | 16 | 191 | 297 |
 | `ai/boarder` | descriptive | 83 | 22 | 117 | 222 |
 | `main/courseresolve_common` | descriptive | 93 | 9 | 11 | 113 |
@@ -50,7 +51,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_00271238` | placeholder | 43 | 0 | 14 | 57 |
 | `fe/fe3dstates_character` | descriptive | 33 | 10 | 58 | 101 |
 | `fe/fe3danim` | descriptive | 40 | 2 | 30 | 72 |
-| `util/menu` |  | 35 | 4 | 155 | 194 |
 | `object/railmannode` |  | 30 | 8 | 168 | 206 |
 | `input/ps2pad` |  | 29 | 6 | 1 | 36 |
 | `bx/appman` |  | 31 | 1 | 25 | 57 |
@@ -3671,17 +3671,49 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `util/menu`
 
-35 matching, 4 partial, 155 not started (194 total)
+111 matching, 10 partial, 73 not started (194 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cIntMenuItem::~cIntMenuItem(void)` | Matching | 100.00% | 8 |
+| `cPopMenuItem::~cPopMenuItem(void)` | Matching | 100.00% | 8 |
+| `cSubMenuItem::~cSubMenuItem(void)` | Matching | 100.00% | 8 |
+| `cBoolMenuItem::~cBoolMenuItem(void)` | Matching | 100.00% | 8 |
+| `cEnumMenuItem::~cEnumMenuItem(void)` | Matching | 100.00% | 8 |
+| `cNullMenuItem::~cNullMenuItem(void)` | Matching | 100.00% | 8 |
+| `cAngleMenuItem::~cAngleMenuItem(void)` | Matching | 100.00% | 8 |
+| `cColorMenuItem::~cColorMenuItem(void)` | Matching | 100.00% | 8 |
+| `cFloatMenuItem::~cFloatMenuItem(void)` | Matching | 100.00% | 8 |
+| `cSpaceMenuItem::~cSpaceMenuItem(void)` | Matching | 100.00% | 8 |
+| `cCommandMenuItem::~cCommandMenuItem(void)` | Matching | 100.00% | 8 |
+| `cRGBTitleMenuItem::~cRGBTitleMenuItem(void)` | Matching | 100.00% | 8 |
 | `cMenu::~cMenu(void)` | Matching | 100.00% | 40 |
 | `cMenuSys::~cMenuSys(void)` | Matching | 100.00% | 32 |
 | `cMenuItem::~cMenuItem(void)` | Matching | 100.00% | 40 |
+| `cIntMenuItem::cIntMenuItem(int)` | Matching | 100.00% | 88 |
+| `cIntMenuItem::cIntMenuItem(int, int *, int, int, char const *)` | Matching | 100.00% | 136 |
+| `cPopMenuItem::cPopMenuItem(char const *)` | Matching | 100.00% | 72 |
+| `cSubMenuItem::cSubMenuItem(cMenu *, char const *)` | Matching | 100.00% | 88 |
+| `cBoolMenuItem::cBoolMenuItem(int, bool *, char const *, char const *, char const *)` | Matching | 100.00% | 120 |
+| `cEnumMenuItem::cEnumMenuItem(void)` | Matching | 100.00% | 72 |
+| `cEnumMenuItem::cEnumMenuItem(int)` | Matching | 100.00% | 64 |
+| `cEnumMenuItem::cEnumMenuItem(int, int *, char const *, int, tCFMEnumTag const *)` | Matching | 100.00% | 120 |
+| `cNullMenuItem::cNullMenuItem(char const *)` | Matching | 100.00% | 72 |
+| `cAngleMenuItem::cAngleMenuItem(int, float *, float, float, char const *)` | Matching | 100.00% | 144 |
+| `cColorMenuItem::cColorMenuItem(tARGB *, int)` | Matching | 100.00% | 88 |
+| `cFloatMenuItem::cFloatMenuItem(int, float *, float, float, char const *)` | Matching | 100.00% | 144 |
+| `cSpaceMenuItem::cSpaceMenuItem(int)` | Matching | 100.00% | 72 |
+| `cCommandMenuItem::cCommandMenuItem(void)` | Matching | 100.00% | 56 |
+| `cCommandMenuItem::cCommandMenuItem(int)` | Matching | 100.00% | 72 |
+| `cCommandMenuItem::cCommandMenuItem(int, char const *, int)` | Matching | 100.00% | 88 |
+| `cRGBTitleMenuItem::cRGBTitleMenuItem(char const *, tARGB *)` | Matching | 100.00% | 88 |
 | `cMenu::cMenu(void)` | Matching | 100.00% | 40 |
 | `cMenuSys::cMenuSys(void)` | Matching | 100.00% | 48 |
 | `cMenuSys::activate(int)` | Matching | 100.00% | 8 |
 | `cMenuItem::activate(int)` | Matching | 100.00% | 40 |
+| `cNullMenuItem::canHaveFocus` | Matching | 100.00% | 8 |
+| `cSpaceMenuItem::canHaveFocus` | Matching | 100.00% | 8 |
+| `cRGBTitleMenuItem::canHaveFocus` | Matching | 100.00% | 8 |
 | `cMenuItem::canHaveFocus` | Matching | 100.00% | 72 |
 | `cMenu::checkFocus` | Matching | 100.00% | 88 |
 | `cMenuItem::func_00188B68(int)` | Matching | 100.00% | 32 |
@@ -3689,13 +3721,18 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMenuSys::func_00189720(int)` | Matching | 100.00% | 64 |
 | `cMenuSys::func_00189760(int)` | Matching | 100.00% | 64 |
 | `cMenuSys::func_001897A8` | Matching | 100.00% | 8 |
-| `func_0018A818()` | Matching | 100.00% | 8 |
 | `cMenuItem::gainFocus(tMIGainFocus)` | Matching | 100.00% | 8 |
 | `cMenu::getFocusItem` | Matching | 100.00% | 48 |
 | `cMenu::getFocus` | Matching | 100.00% | 40 |
 | `cMenuSys::getKey` | Matching | 100.00% | 8 |
 | `cMenuItem::getKey` | Matching | 100.00% | 32 |
+| `cCommandMenuItem::init(char const *, int)` | Matching | 100.00% | 16 |
 | `cMenuSys::init` | Matching | 100.00% | 24 |
+| `cPopMenuItem::input` | Matching | 100.00% | 112 |
+| `cSubMenuItem::input` | Matching | 100.00% | 112 |
+| `cBoolMenuItem::input` | Matching | 100.00% | 208 |
+| `cEnumMenuItem::input` | Matching | 100.00% | 648 |
+| `cCommandMenuItem::input` | Matching | 100.00% | 136 |
 | `cMenu::input` | Matching | 100.00% | 136 |
 | `cMenuItem::input` | Matching | 100.00% | 128 |
 | `cMenuSys::isActive` | Matching | 100.00% | 24 |
@@ -3708,10 +3745,55 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMenu::onGainFocus(cMenuSys *)` | Matching | 100.00% | 112 |
 | `cMenu::onLoseFocus` | Matching | 100.00% | 72 |
 | `cMenuSys::popMenu` | Matching | 100.00% | 176 |
+| `cIntMenuItem::preRender` | Matching | 100.00% | 56 |
+| `cPopMenuItem::preRender` | Matching | 100.00% | 56 |
+| `cSubMenuItem::preRender` | Matching | 100.00% | 56 |
+| `cBoolMenuItem::preRender` | Matching | 100.00% | 264 |
+| `cNullMenuItem::preRender` | Matching | 100.00% | 56 |
+| `cSpaceMenuItem::preRender` | Matching | 100.00% | 56 |
+| `cCommandMenuItem::preRender` | Matching | 100.00% | 88 |
+| `cMenu::remAllItems` | Matching | 100.00% | 16 |
+| `cIntMenuItem::render(tRect)` | Matching | 100.00% | 128 |
+| `cPopMenuItem::render(tRect)` | Matching | 100.00% | 80 |
+| `cSubMenuItem::render(tRect)` | Matching | 100.00% | 80 |
+| `cBoolMenuItem::render(tRect)` | Matching | 100.00% | 160 |
+| `cNullMenuItem::render(tRect)` | Matching | 100.00% | 80 |
+| `cSpaceMenuItem::render(tRect)` | Matching | 100.00% | 8 |
+| `cCommandMenuItem::render(tRect)` | Matching | 100.00% | 144 |
 | `cMenuSys::render` | Matching | 100.00% | 64 |
 | `cMenuSys::setActivePad(int)` | Matching | 100.00% | 8 |
+| `cIntMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
+| `cPopMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
+| `cBoolMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
+| `cEnumMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
+| `cNullMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
+| `cAngleMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
+| `cFloatMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
+| `cCommandMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
+| `cRGBTitleMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
+| `cEnumMenuItem::setEnumTagsNullTerm(tCFMEnumTag const *)` | Matching | 100.00% | 64 |
+| `cEnumMenuItem::setEnumTags(int, tCFMEnumTag const *)` | Matching | 100.00% | 16 |
+| `cEnumMenuItem::setEnum(int *)` | Matching | 100.00% | 8 |
+| `cMenu::setFocus(int)` | Matching | 100.00% | 176 |
+| `cSubMenuItem::setMenu(cMenu *)` | Matching | 100.00% | 8 |
+| `cAngleMenuItem::setMinMax(float, float)` | Matching | 100.00% | 16 |
+| `cFloatMenuItem::setMinMax(float, float)` | Matching | 100.00% | 16 |
+| `cNullMenuItem::setStateText(char const *)` | Matching | 100.00% | 8 |
+| `cCommandMenuItem::setStateText(char const *)` | Matching | 100.00% | 8 |
+| `cAngleMenuItem::setValueScale(float, float)` | Matching | 100.00% | 16 |
+| `cFloatMenuItem::setValueScale(float, float)` | Matching | 100.00% | 16 |
+| `cIntMenuItem::setValue(int *)` | Matching | 100.00% | 8 |
+| `cBoolMenuItem::setValue(bool *)` | Matching | 100.00% | 8 |
+| `cAngleMenuItem::setValue(float *)` | Matching | 100.00% | 8 |
+| `cFloatMenuItem::setValue(float *)` | Matching | 100.00% | 8 |
+| `cEnumMenuItem::preRender` | Partial | 98.00% | 280 |
 | `cMenuSys::input` | Partial | 97.37% | 304 |
+| `cIntMenuItem::input` | Partial | 92.55% | 368 |
 | `cMenu::prevFocus` | Partial | 87.58% | 208 |
+| `cIntMenuItem::setMinMax(int, int)` | Partial | 86.12% | 64 |
 | `cMenu::nextFocus` | Partial | 85.94% | 208 |
 | `cMenuSys::pushMenu(cMenu *)` | Partial | 77.64% | 168 |
+| `cEnumMenuItem::render(tRect)` | Partial | 54.52% | 184 |
+| `cMenu::addItem(cMenuItem *, int)` | Partial | 47.21% | 168 |
+| `cMenu::remItem(int)` | Partial | 44.69% | 168 |
 
