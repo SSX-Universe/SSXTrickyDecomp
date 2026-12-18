@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,344 | 34.02% |
-| Partial | 370 | 5.37% |
-| Not started | 4,177 | 60.62% |
+| Matching | 2,354 | 34.16% |
+| Partial | 378 | 5.49% |
+| Not started | 4,159 | 60.35% |
 | **Total** | **6,891** | |
 
-Code matched: 134,112 of 1,611,616 bytes (8.32%).
+Code matched: 136,168 of 1,611,616 bytes (8.45%).
 
 Not counted above: 2,310 functions (544,660 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -41,15 +41,15 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `util/bxps2memcard` |  | 72 | 2 | 9 | 83 |
 | `main/gamedata` | descriptive | 63 | 6 | 25 | 94 |
 | `sound/musicsys` |  | 58 | 11 | 6 | 75 |
+| `fe/fe3dstates_title` | descriptive | 55 | 10 | 42 | 107 |
 | `bx/bxobjnode` | descriptive | 56 | 2 | 10 | 68 |
-| `fe/fe3dstates_title` | descriptive | 50 | 5 | 52 | 107 |
 | `fe/fe3dmenu` | descriptive | 51 | 2 | 13 | 66 |
 | `fe/fe3dstate` | descriptive | 50 | 3 | 51 | 104 |
 | `fe/fe3dscene` | descriptive | 43 | 8 | 7 | 58 |
+| `fe/fe3dstates_character` | descriptive | 38 | 13 | 50 | 101 |
 | `_Unknown/tu_00241BB8` | placeholder | 39 | 9 | 64 | 112 |
 | `main/lessonman` | descriptive | 42 | 3 | 33 | 78 |
 | `_Unknown/tu_00271238` | placeholder | 43 | 0 | 14 | 57 |
-| `fe/fe3dstates_character` | descriptive | 33 | 10 | 58 | 101 |
 | `fe/fe3danim` | descriptive | 40 | 2 | 30 | 72 |
 | `object/railmannode` |  | 30 | 8 | 168 | 206 |
 | `input/ps2pad` |  | 29 | 6 | 1 | 36 |
@@ -1817,7 +1817,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dstates_character` (descriptive)
 
-33 matching, 10 partial, 58 not started (101 total)
+38 matching, 13 partial, 50 not started (101 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1837,11 +1837,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateCharacterAccept::cFE3DStateCharacterAccept(void)` | Matching | 100.00% | 56 |
 | `cFE3DStateCharacterModify::cFE3DStateCharacterModify(void)` | Matching | 100.00% | 56 |
 | `cFE3DStateCustomBoard::func_00274DF0(cFE3DState *)` | Matching | 100.00% | 104 |
+| `cFE3DStateCharacterAccept::func_00274DF0(cFE3DState *)` | Matching | 100.00% | 160 |
 | `cFE3DStateCharacterSelect::func_00274F18` | Matching | 100.00% | 48 |
 | `cFE3DStateRiderProfile::func_00275148` | Matching | 100.00% | 80 |
 | `cFE3DStateRiderProfile::func_00275888(cFE3DWidget *)` | Matching | 100.00% | 32 |
 | `cFE3DStateCustomBoard::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 96 |
 | `cFE3DStateCharacterAccept::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 80 |
+| `cFE3DStateCharacterModify::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 368 |
+| `cFE3DStateCharacterSelect::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 296 |
 | `cFE3DStateHintBook::func_002759A0(cFE3DWidget *)` | Matching | 100.00% | 8 |
 | `cFE3DStateRiderProfile::func_002759A0(cFE3DWidget *)` | Matching | 100.00% | 112 |
 | `cFE3DStateCharacterModify::func_002759A0(cFE3DWidget *)` | Matching | 100.00% | 24 |
@@ -1853,6 +1856,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateCharacterAccept::func_00276430` | Matching | 100.00% | 8 |
 | `cFE3DStateCharacterModify::func_00276430` | Matching | 100.00% | 8 |
 | `cFE3DStateCharacterSelect::func_00276430` | Matching | 100.00% | 8 |
+| `cFE3DStateCharacterAccept::func_0027A240(cFE3DWidget *)` | Matching | 100.00% | 72 |
+| `cFE3DStateCustomBody::func_0028DE90(cFE3DWidget *)` | Matching | 100.00% | 200 |
 | `cFE3DStateTrickBook::func_0028E358` | Matching | 100.00% | 8 |
 | `cFE3DStateCustomBody::func_00275888(cFE3DWidget *)` | Partial | 99.74% | 152 |
 | `cFE3DStateCustomBoard::func_00275888(cFE3DWidget *)` | Partial | 99.74% | 152 |
@@ -1861,8 +1866,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateCharacterAccept::func_00274EC0(cFE3DState *)` | Partial | 97.61% | 184 |
 | `cFE3DStateCustomBody::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Partial | 97.38% | 168 |
 | `cFE3DStateTrickBook::func_002763A8` | Partial | 96.36% | 288 |
+| `cFE3DStateCharacterModify::func_00274DF0(cFE3DState *)` | Partial | 87.96% | 400 |
 | `cFE3DStateCustomBody::func_00274DF0(cFE3DState *)` | Partial | 87.74% | 232 |
+| `cFE3DStateCharacterAccept::func_002759A0(cFE3DWidget *)` | Partial | 87.24% | 152 |
 | `cFE3DStateCharacterAccept::func_002764A0` | Partial | 83.06% | 144 |
+| `cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget *)` | Partial | 78.39% | 336 |
 | `cFE3DStateTrickBook::func_00275888(cFE3DWidget *)` | Partial | 71.88% | 136 |
 
 ### `fe/fe3dstates_options` (descriptive)
@@ -1897,7 +1905,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dstates_title` (descriptive)
 
-50 matching, 5 partial, 52 not started (107 total)
+55 matching, 10 partial, 42 not started (107 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1916,6 +1924,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateModeSelect::cFE3DStateModeSelect(void)` | Matching | 100.00% | 56 |
 | `cFE3DStateNumPlayers::cFE3DStateNumPlayers(void)` | Matching | 100.00% | 56 |
 | `cFE3DStateDifficultSel::cFE3DStateDifficultSel(void)` | Matching | 100.00% | 56 |
+| `cFE3DStateDVDContent::func_00274DF0(cFE3DState *)` | Matching | 100.00% | 128 |
 | `cFE3DStateModeSelect::func_00274DF0(cFE3DState *)` | Matching | 100.00% | 288 |
 | `cFE3DStateNumPlayers::func_00274DF0(cFE3DState *)` | Matching | 100.00% | 264 |
 | `cFE3DStateDifficultSel::func_00274DF0(cFE3DState *)` | Matching | 100.00% | 88 |
@@ -1923,7 +1932,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateDVDContent::func_00274EC0(cFE3DState *)` | Matching | 100.00% | 72 |
 | `cFE3DStateTitle::func_00274F18` | Matching | 100.00% | 128 |
 | `cFE3DStateVenueSel::func_00274F18` | Matching | 100.00% | 48 |
+| `cFE3DStateEventSel::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 248 |
+| `cFE3DStateModeSelect::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 248 |
 | `cFE3DStateNumPlayers::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 128 |
+| `cFE3DStateDifficultSel::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 216 |
 | `cFE3DStateTitle::func_002759A0(cFE3DWidget *)` | Matching | 100.00% | 32 |
 | `cFE3DStateNumPlayers::func_002759A0(cFE3DWidget *)` | Matching | 100.00% | 40 |
 | `cFE3DStateDVDContent::func_002763A0` | Matching | 100.00% | 8 |
@@ -1947,15 +1959,21 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateVenueSel::func_002764A0` | Matching | 100.00% | 80 |
 | `cFE3DStateNumPlayers::func_002764A0` | Matching | 100.00% | 96 |
 | `cFE3DStateDifficultSel::func_002764A0` | Matching | 100.00% | 104 |
+| `cFE3DStateDVDContent::func_00299688` | Matching | 100.00% | 120 |
 | `cFE3DStateModeSelect::func_0029A7A8(cListNode *)` | Matching | 100.00% | 88 |
 | `cFE3DStateNumPlayers::func_0029AD28(cListNode *)` | Matching | 100.00% | 32 |
 | `cFE3DStateEventSel::func_0029B5D0(cListNode *)` | Matching | 100.00% | 112 |
 | `cFE3DStateDifficultSel::func_0029B9F8(cListNode *)` | Matching | 100.00% | 88 |
 | `cFE3DStateTitle::func_00274DF0(cFE3DState *)` | Partial | 92.42% | 288 |
+| `cFE3DStateVenueSel::func_0029BAA0` | Partial | 89.65% | 240 |
+| `cFE3DStateVenueSel::func_00274DF0(cFE3DState *)` | Partial | 86.15% | 208 |
+| `cFE3DStateEventSel::func_00274DF0(cFE3DState *)` | Partial | 85.91% | 224 |
+| `cFE3DStateVenueSel::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Partial | 83.29% | 208 |
 | `cFE3DStateVenueSel::func_00274EC0(cFE3DState *)` | Partial | 81.68% | 136 |
 | `cFE3DStateEventSel::func_00276418` | Partial | 81.00% | 128 |
 | `cFE3DStateModeSelect::func_00276418` | Partial | 81.00% | 128 |
 | `cFE3DStateEventSel::func_002759A0(cFE3DWidget *)` | Partial | 76.84% | 128 |
+| `cFE3DStateModeSelect::func_002759A0(cFE3DWidget *)` | Partial | 69.62% | 200 |
 
 ### `fe/fe3dwidgets` (descriptive)
 

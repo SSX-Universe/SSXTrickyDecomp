@@ -270,6 +270,10 @@ More levers that matched partials here:
 - Many leftover `func_` members are vtable overrides: check the class's rows in doc/evidence/vtables_ntsc.tsv first.
 - A method defined inline in a `#pragma interface` header class wasn't inlined into another class's code in the same
   unit (`cUnknown195FF0::setScale`); open lead for `func_002B4CC8` and `func_002B4E60`.
+- Read a jump table's case order from its `jtbl_*` in rodata (label addresses), not from the case values.
+- `lb` against retail's `lbu` in the FE factory functions: retail inlines the base accessors
+  `func_00276408`/`00276440`/`00276450`, which are out of line in fe3dstate.cpp here; making them header inlines is
+  the lead.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 - GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's
