@@ -9,7 +9,7 @@ cCourseResolve_PS2::~cCourseResolve_PS2()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", cCourseResolve_PS2__ResolveDataHeader);
+INCLUDE_ASM("_Unknown/tu_002555E8", ResolveDataHeader__18cCourseResolve_PS2P12tResolveFile);
 
 INCLUDE_ASM("_Unknown/tu_002555E8", ResolveMeshContext__18cCourseResolve_PS2P15tPS2MeshContext);
 #ifdef SKIP_ASM

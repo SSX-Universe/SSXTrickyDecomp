@@ -4,30 +4,209 @@
 
 #include "common.h"
 #include "ai/aiworld.h"
+#include "main/courseresolve_ps2.h"
+#include "math/matrix.h"
 
 INCLUDE_ASM("_Unknown/tu_00252220", _$_21cCourseResolve_Common);
+#ifdef SKIP_ASM
+cCourseResolve_Common::~cCourseResolve_Common()
+{
+    InitCopy2_();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__InitCopy_);
+INCLUDE_ASM("_Unknown/tu_00252220", InitCopy___21cCourseResolve_Common);
+#ifdef SKIP_ASM
+void cCourseResolve_Common::InitCopy_()
+{
+    Init_();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__Init_);
+INCLUDE_ASM("_Unknown/tu_00252220", Init___21cCourseResolve_Common);
+#ifdef SKIP_ASM
+void cCourseResolve_Common::Init_()
+{
+    Unknown00 = 0;
+    File = 0;
+    Unknown08 = 0;
+    Unknown0C = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00252220", InitCopy2___21cCourseResolve_Common);
+#ifdef SKIP_ASM
+void cCourseResolve_Common::InitCopy2_()
+{
+    Init_();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00252220", func_002522E0__21cCourseResolve_Commoni);
+#ifdef SKIP_ASM
+void* cCourseResolve_Common::func_002522E0(int index)
+{
+    if (index >= 4000) {
+        return 0;
+    }
+    if (!File) {
+        return 0;
+    }
+    if (!File->Unknown68) {
+        return 0;
+    }
+    return File->Unknown68[index];
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00252220", func_00252318__FP17cObjUnknown346488i);
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveData_);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveData___21cCourseResolve_CommonP14tPS2TGroupDataP12tResolveFile);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveData_(tPS2TGroupData* data, tResolveFile* file)
+{
+    int models[4000];
+    int pointers[1000];
+    if (!data) {
+        return 3;
+    }
+    if (!file) {
+        return 4;
+    }
+    if (file->NumModels > 4000) {
+        return 6;
+    }
+    Unknown00 = data;
+    File = file;
+    Unknown08 = models;
+    Unknown0C = pointers;
+    if (ResolveDataHeader(file) != 0 && ResolveTGroupHeader(data, file) != 0) {
+        return 0;
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveGrouplessData_);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveGrouplessData___21cCourseResolve_CommonP12tResolveFile);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveGrouplessData_(tResolveFile* file)
+{
+    int models[4000];
+    int pointers[1000];
+    if (!file) {
+        return 4;
+    }
+    if (file->NumModels > 4000) {
+        return 6;
+    }
+    File = file;
+    Unknown08 = models;
+    Unknown0C = pointers;
+    return ResolveDataHeader(file) == 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveTGroupHeader);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveTGroupHeader__21cCourseResolve_CommonP14tPS2TGroupDataP12tResolveFile);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveTGroupHeader(tPS2TGroupData* data, tResolveFile* file)
+{
+    ResolveDebugPrint("RESOLVING TGROUP HEADER");
+    ResolveDebugPrint("Version %c.%c.%c", file->Version[0], file->Version[1], file->Version[2]);
+    ResolveDebugPrint("%s Endian", file->BigEndian == 0 ? "Little" : "Big");
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Min", static_cast<double>(data->BBoxMin[0]),
+                      static_cast<double>(data->BBoxMin[1]), static_cast<double>(data->BBoxMin[2]));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Max", static_cast<double>(data->BBoxMax[0]),
+                      static_cast<double>(data->BBoxMax[1]), static_cast<double>(data->BBoxMax[2]));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Center", static_cast<double>(data->BBoxCenter[0]),
+                      static_cast<double>(data->BBoxCenter[1]), static_cast<double>(data->BBoxCenter[2]));
+    ResolveDebugPrint("%-24s  %-5.2f", "TGroup Size", static_cast<double>(data->TGroupSize));
+    ResolveDebugPrint("%-24s  %-6d", "TGroup Width", data->TGroupWidth);
+    ResolveDebugPrint("%-24s  %-6d", "TGroup Heigth", data->TGroupHeigth);
+    ResolveDebugPrint("%-24s  %-6d", "TGroup Num", data->NumTGroups);
+    ResolveDebugPrint("%-24s  %-6d", "TGroup NumUsed", data->NumUsed);
+    ResolveDebugPrint("%-24s  %-6d", "TGroup NumEmpty", data->NumEmpty);
+    ResolveDebugPrint("%-24s  %-6d", "TGroup Num", data->NumTGroups);
+    ResolveDebugPrint("%-24s  %-5.2f", "INode Size", static_cast<double>(data->INodeSize));
+    ResolveDebugPrint("%-24s  %-6d", "INode Wide", data->INodeWide);
+    ResolveDebugPrint("%-24s  %-6d", "INode Num", data->NumINodes);
+    ResolveDebugPrint("%-24s  %-6d", "TGroup Entry Offset", reinterpret_cast<int>(data->TGroups));
+    ResolveDebugPrint("%-24s  %-6d", "TGroup Offset", data->TGroupOffset);
+    data->TGroups = reinterpret_cast<tPS2TGroup**>(reinterpret_cast<int>(data->TGroups) + reinterpret_cast<int>(data));
+    data->TGroupOffset += reinterpret_cast<int>(data);
+    if (ResolveTGroups(data) == 0) {
+        ResolveDebugPrint("ERROR RESOLVING DATA HEADER ");
+        return 0;
+    }
+    ResolveDebugPrint("FINISHED RESOLVING DATA HEADER");
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveTGroups);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveTGroups__21cCourseResolve_CommonP14tPS2TGroupData);
+#ifdef SKIP_ASM
+// 94%, see doc/problematic_functions.md
+int cCourseResolve_Common::ResolveTGroups(tPS2TGroupData* data)
+{
+    ResolveDebugPrint("RESOLVING TGROUPS");
+    tPS2TGroup** group = data->TGroups;
+    for (int i = 0; i < data->NumTGroups; i++) {
+        if (*group != 0) {
+            *group = reinterpret_cast<tPS2TGroup*>(reinterpret_cast<int>(*group) + reinterpret_cast<int>(data));
+            ResolveTGroup(*group);
+        }
+        group++;
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveTGroup);
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveINode);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveINode__21cCourseResolve_CommoniP9tPS2INode);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveINode(int base, tPS2INode* node)
+{
+    ResolveDebugPrint("RESOLVING INODE");
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Min", static_cast<double>(node->BBoxMin[0]),
+                      static_cast<double>(node->BBoxMin[1]), static_cast<double>(node->BBoxMin[2]));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Max", static_cast<double>(node->BBoxMax[0]),
+                      static_cast<double>(node->BBoxMax[1]), static_cast<double>(node->BBoxMax[2]));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Center", static_cast<double>(node->BBoxCenter[0]),
+                      static_cast<double>(node->BBoxCenter[1]), static_cast<double>(node->BBoxCenter[2]));
+    ResolveDebugPrint("%-32s  %-6d", "Num Patches Inside", node->NumPatchesInside);
+    ResolveDebugPrint("%-32s  %-6d", "Num Models Inside", node->NumModelsInside);
+    ResolveDebugPrint("%-32s  %-6d", "Num Models & GemsInside", node->NumModelsAndGemsInside);
+    ResolveDebugPrint("%-32s  %-6d", "Num Splines Inside", node->NumSplinesInside);
+    ResolveDebugPrint("%-32s  %-6d", "Num Lights Inside", node->NumLightsInside);
+    ResolveDebugPrint("%-32s  %-6d", "Num Lights Crossing", node->NumLightsCrossing);
+    ResolveDebugPrint("%-32s  %-6d", "Num Particle Models Inside", node->NumParticleModelsInside);
+    ResolveDebugPrint("%-32s  %-6d", "Patches Offset", node->PatchesOffset);
+    ResolveDebugPrint("%-32s  %-6d", "Models Offset", node->ModelsOffset);
+    ResolveDebugPrint("%-32s  %-6d", "Splines Offset", node->SplinesOffset);
+    ResolveDebugPrint("%-32s  %-6d", "Lights Inside Offset", node->LightsInsideOffset);
+    ResolveDebugPrint("%-32s  %-6d", "Lights Crossing Offset", node->LightsCrossingOffset);
+    ResolveDebugPrint("%-32s  %-6d", "Particle Models Offset", node->ParticleModelsOffset);
+    if (node->PatchesOffset != 0) {
+        node->PatchesOffset += base;
+    }
+    if (node->ModelsOffset != 0) {
+        node->ModelsOffset += base;
+    }
+    if (node->SplinesOffset != 0) {
+        node->SplinesOffset += base;
+    }
+    if (node->LightsInsideOffset != 0) {
+        node->LightsInsideOffset += base;
+    }
+    if (node->LightsCrossingOffset != 0) {
+        node->LightsCrossingOffset += base;
+    }
+    if (node->ParticleModelsOffset != 0) {
+        node->ParticleModelsOffset += base;
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveDataHeader);
 
@@ -35,47 +214,359 @@ INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveInstances);
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveParticleInstances);
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveModelPointers);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveModelPointers__21cCourseResolve_CommoniPii);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveModelPointers(int count, int* pointers, int offset)
+{
+    ResolveDebugPrint("### RESOLVING MODEL POINTERS");
+    for (int i = 0; i < count; i++) {
+        *pointers += offset;
+        pointers++;
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveModels);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveModels__21cCourseResolve_CommoniP12tPS2ModelDMA);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveModels(int count, tPS2ModelDMA* models)
+{
+    ResolveDebugPrint("### RESOLVING MODELS");
+    if (count > 0) {
+        do {
+            ResolveModel(models);
+            count--;
+            models = reinterpret_cast<tPS2ModelDMA*>(reinterpret_cast<char*>(models) + models->Length);
+        } while (count != 0);
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveModel);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveModel__21cCourseResolve_CommonP12tPS2ModelDMA);
+#ifdef SKIP_ASM
+// 91%, see doc/problematic_functions.md
+int cCourseResolve_Common::ResolveModel(tPS2ModelDMA* model)
+{
+    ResolveDebugPrint("### RESOLVING MODEL");
+    ResolveDebugPrint("%-24s  %-6d", "Model Length", model->Length);
+    ResolveDebugPrint("%-24s  %-6d", "Num Meshes", model->NumHierarchies);
+    ResolveDebugPrint("%-24s  %-6d", "Heirarchy Offset", reinterpret_cast<int>(model->Hierarchies));
+    ResolveDebugPrint("%-24s  %-6d", "Material Block Offset", model->MaterialBlockOffset);
+    ResolveDebugPrint("%-24s  %-5.2f", "AnimTime", static_cast<double>(model->AnimTime));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "Vertex Scale", static_cast<double>(model->VertexScale[0]),
+                      static_cast<double>(model->VertexScale[1]), static_cast<double>(model->VertexScale[2]));
+    ResolveDebugPrint("%-24s  %-6d", "Num Contexts", model->NumContexts);
+    ResolveDebugPrint("%-24s  %-6d", "Num Strips", model->NumStrips);
+    ResolveDebugPrint("%-24s  %-6d", "Num Strip Verts", model->NumStripVerts);
+    model->Hierarchies = reinterpret_cast<tPS2HierarchyDMA*>(reinterpret_cast<int>(model->Hierarchies) + reinterpret_cast<int>(model));
+    model->MaterialBlockOffset = Unknown08[model->MaterialBlockOffset];
+    ResolveModelHierarchies(model->NumHierarchies, reinterpret_cast<tPS2Hierarchy*>(model->Hierarchies));
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveModelHierarchies);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveModelHierarchies__21cCourseResolve_CommoniP13tPS2Hierarchy);
+#ifdef SKIP_ASM
+// 92%, see doc/problematic_functions.md
+int cCourseResolve_Common::ResolveModelHierarchies(int count, tPS2Hierarchy* hierarchies)
+{
+    ResolveDebugPrint("### RESOLVING MODEL HEIRARCHIES");
+    int i = 0;
+    if (i < count) {
+        do {
+            ResolveDebugPrint("### RESOLVING MODEL HEIRARCHY");
+            ResolveDebugPrint("%-24s  %-6d", "Parent ID", hierarchies->ParentId);
+            ResolveDebugPrint("%-24s  %-6d", "Mesh LOD HI Offset", hierarchies->MeshLodHiOffset);
+            ResolveDebugPrint("%-24s  %-6d", "Mesh LOD MED Offset", hierarchies->MeshLodMedOffset);
+            ResolveDebugPrint("%-24s  %-6d", "Mesh LOD LO Offset", hierarchies->MeshLodLoOffset);
+            ResolveDebugPrint("%-24s  %-6d", "Animation Offset", hierarchies->AnimationOffset);
+            if (hierarchies->MeshLodHiOffset != 0) {
+                hierarchies->MeshLodHiOffset += reinterpret_cast<int>(hierarchies);
+                ResolveMesh(reinterpret_cast<tPS2Mesh*>(hierarchies->MeshLodHiOffset));
+            }
+            if (hierarchies->MeshLodMedOffset != 0) {
+                hierarchies->MeshLodMedOffset += reinterpret_cast<int>(hierarchies);
+                if (hierarchies->MeshLodHiOffset != hierarchies->MeshLodMedOffset) {
+                    ResolveMesh(reinterpret_cast<tPS2Mesh*>(hierarchies->MeshLodMedOffset));
+                }
+            }
+            if (hierarchies->MeshLodLoOffset != 0) {
+                hierarchies->MeshLodLoOffset += reinterpret_cast<int>(hierarchies);
+                if (hierarchies->MeshLodHiOffset != hierarchies->MeshLodLoOffset
+                    && hierarchies->MeshLodMedOffset != hierarchies->MeshLodLoOffset) {
+                    ResolveMesh(reinterpret_cast<tPS2Mesh*>(hierarchies->MeshLodLoOffset));
+                }
+            }
+            if (hierarchies->MatrixOffset == 0xFFFFFFFF) {
+                hierarchies->MatrixOffset = reinterpret_cast<unsigned int>(&t4Matrix::Identity);
+            } else {
+                hierarchies->MatrixOffset += reinterpret_cast<unsigned int>(hierarchies);
+            }
+            if (hierarchies->AnimationOffset != 0) {
+                hierarchies->AnimationOffset += reinterpret_cast<int>(hierarchies);
+                ResolveAnimation(reinterpret_cast<tPS2Animation*>(hierarchies->AnimationOffset));
+            }
+            i++;
+            hierarchies++;
+        } while (i < count);
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveMesh);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveMesh__21cCourseResolve_CommonP8tPS2Mesh);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveMesh(tPS2Mesh* mesh)
+{
+    ResolveDebugPrint("### RESOLVING MESH");
+    ResolveDebugPrint("%-24s  %-6d", "Length", mesh->Length);
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Min", static_cast<double>(mesh->BBoxMin[0]),
+                      static_cast<double>(mesh->BBoxMin[1]), static_cast<double>(mesh->BBoxMin[2]));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Max", static_cast<double>(mesh->BBoxMax[0]),
+                      static_cast<double>(mesh->BBoxMax[1]), static_cast<double>(mesh->BBoxMax[2]));
+    ResolveDebugPrint("%-24s  %-6d", "Flags", mesh->Flags);
+    ResolveDebugPrint("%-24s  %-6d", "Num Contexts", mesh->NumContexts);
+    ResolveDebugPrint("%-24s  %-6d", "Num Faces", mesh->NumFaces);
+    mesh->ContextOffsets = reinterpret_cast<int*>(reinterpret_cast<int>(mesh->ContextOffsets) + reinterpret_cast<int>(mesh));
+    int* context = mesh->ContextOffsets;
+    for (int i = 0; i < mesh->NumContexts; i++) {
+        *context += reinterpret_cast<int>(context);
+        ResolveMeshContext(reinterpret_cast<tPS2MeshContext*>(*context));
+        context++;
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveUnknown_);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveMeshContext__21cCourseResolve_CommonP15tPS2MeshContext);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveMeshContext(tPS2MeshContext* context)
+{
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveParticleModelPointers);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveParticleModelPointers__21cCourseResolve_CommoniPii);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveParticleModelPointers(int count, int* pointers, int offset)
+{
+    ResolveDebugPrint("### RESOLVING PARTICLE MODEL POINTERS");
+    for (int i = 0; i < count; i++) {
+        *pointers += offset;
+        pointers++;
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveParticleModels);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveParticleModels__21cCourseResolve_CommoniP17tPS2ParticleModel);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveParticleModels(int count, tPS2ParticleModel* models)
+{
+    ResolveDebugPrint("### RESOLVING PARTICLE MODELS");
+    if (count > 0) {
+        do {
+            ResolveParticleModel(models);
+            count--;
+            models = reinterpret_cast<tPS2ParticleModel*>(reinterpret_cast<char*>(models) + models->Length);
+        } while (count != 0);
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveParticleModel);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveParticleModel__21cCourseResolve_CommonP17tPS2ParticleModel);
+#ifdef SKIP_ASM
+// 93%, see doc/problematic_functions.md
+int cCourseResolve_Common::ResolveParticleModel(tPS2ParticleModel* model)
+{
+    ResolveDebugPrint("### RESOLVING PARTICLE MODEL");
+    ResolveDebugPrint("%-24s  %-6d", "Model Length", model->Length);
+    ResolveDebugPrint("%-24s  %-6d", "Num Meshes", model->NumHierarchies);
+    ResolveDebugPrint("%-24s  %-6d", "Heirarchy Offset", model->HierarchyOffset);
+    ResolveDebugPrint("%-24s  %-5.2f", "AnimTime", static_cast<double>(model->AnimTime));
+    model->HierarchyOffset += reinterpret_cast<int>(model);
+    ResolveParticleModelHierarchies(model->NumHierarchies, reinterpret_cast<tPS2ParticleHierarchy*>(model->HierarchyOffset));
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveParticleModelHierarchies);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveParticleModelHierarchies__21cCourseResolve_CommoniP21tPS2ParticleHierarchy);
+#ifdef SKIP_ASM
+// 88%, see doc/problematic_functions.md
+int cCourseResolve_Common::ResolveParticleModelHierarchies(int count, tPS2ParticleHierarchy* hierarchies)
+{
+    ResolveDebugPrint("### RESOLVING PARTICLE MODEL HEIRARCHIES");
+    int i = 0;
+    if (i < count) {
+        do {
+            ResolveDebugPrint("### RESOLVING PARTICLE MODEL HEIRARCHY");
+            ResolveDebugPrint("%-24s  %-6d", "Parent ID", hierarchies->ParentId);
+            ResolveDebugPrint("%-24s  %-6d", "Mesh Offset", hierarchies->MeshOffset);
+            ResolveDebugPrint("%-24s  %-6d", "Animation Offset", hierarchies->AnimationOffset);
+            if (hierarchies->MeshOffset != 0) {
+                hierarchies->MeshOffset += reinterpret_cast<int>(hierarchies);
+                ResolveParticleMesh(reinterpret_cast<tPS2ParticleMesh*>(hierarchies->MeshOffset));
+            }
+            if (hierarchies->MatrixOffset == 0xFFFFFFFF) {
+                hierarchies->MatrixOffset = reinterpret_cast<unsigned int>(&t4Matrix::Identity);
+            } else {
+                hierarchies->MatrixOffset += reinterpret_cast<unsigned int>(hierarchies);
+            }
+            if (hierarchies->AnimationOffset != 0) {
+                hierarchies->AnimationOffset += reinterpret_cast<int>(hierarchies);
+                ResolveAnimation(reinterpret_cast<tPS2Animation*>(hierarchies->AnimationOffset));
+            }
+            i++;
+            hierarchies++;
+        } while (i < count);
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveParticleMesh);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveParticleMesh__21cCourseResolve_CommonP16tPS2ParticleMesh);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveParticleMesh(tPS2ParticleMesh* mesh)
+{
+    ResolveDebugPrint("### RESOLVING PARTICLE MESH");
+    ResolveDebugPrint("%-24s  %-6d", "Length", mesh->Length);
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Min", static_cast<double>(mesh->BBoxMin[0]),
+                      static_cast<double>(mesh->BBoxMin[1]), static_cast<double>(mesh->BBoxMin[2]));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "BBox Max", static_cast<double>(mesh->BBoxMax[0]),
+                      static_cast<double>(mesh->BBoxMax[1]), static_cast<double>(mesh->BBoxMax[2]));
+    ResolveDebugPrint("%-24s  %-6d", "Flags", mesh->Flags);
+    ResolveDebugPrint("%-24s  %-6d", "Num Volumes", mesh->NumVolumes);
+    mesh->VolumeOffset += reinterpret_cast<int>(mesh);
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveMaterialBlocks);
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveAnimation);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveAnimation__21cCourseResolve_CommonP13tPS2Animation);
+#ifdef SKIP_ASM
+// 88%, see doc/problematic_functions.md
+int cCourseResolve_Common::ResolveAnimation(tPS2Animation* animation)
+{
+    ResolveDebugPrint("### RESOLVING ANIMATION");
+    int i = 0;
+    animation->Channels = reinterpret_cast<int*>(reinterpret_cast<int>(animation->Channels) + reinterpret_cast<int>(animation));
+    int* channel = animation->Channels;
+    if (i < animation->NumChannels) {
+        do {
+            i++;
+            *channel += reinterpret_cast<int>(animation);
+            ResolveChannel(reinterpret_cast<tPS2Channel*>(*channel));
+            channel++;
+        } while (i < animation->NumChannels);
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveChannel);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveChannel__21cCourseResolve_CommonP11tPS2Channel);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveChannel(tPS2Channel* channel)
+{
+    ResolveDebugPrint("### RESOLVING CHANNEL");
+    channel->Offset += (int)channel;
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveSplines);
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveSplineSegments);
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_PS2__ResolveCameraPointers);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveCameraPointers__21cCourseResolve_CommoniPii);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveCameraPointers(int count, int* pointers, int offset)
+{
+    ResolveDebugPrint("### RESOLVING CAMERA POINTERS");
+    for (int i = 0; i < count; i++) {
+        *pointers += offset;
+        pointers++;
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveCameras);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveCameras__21cCourseResolve_CommoniP10tPS2Camera);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveCameras(int count, tPS2Camera* cameras)
+{
+    ResolveDebugPrint("### RESOLVING CAMERAS");
+    if (count > 0) {
+        do {
+            ResolveCamera(cameras);
+            count--;
+            cameras = reinterpret_cast<tPS2Camera*>(reinterpret_cast<char*>(cameras) + cameras->Length);
+        } while (count != 0);
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveCamera);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveCamera__21cCourseResolve_CommonP10tPS2Camera);
+#ifdef SKIP_ASM
+// 97%, see doc/problematic_functions.md
+int cCourseResolve_Common::ResolveCamera(tPS2Camera* camera)
+{
+    ResolveDebugPrint("### RESOLVING CAMERA");
+    ResolveDebugPrint("%-24s  %-6d", "Camera Length", camera->Length);
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "Translation", static_cast<double>(camera->Translation[0]),
+                      static_cast<double>(camera->Translation[1]), static_cast<double>(camera->Translation[2]));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "Rotation", static_cast<double>(camera->Rotation[0]),
+                      static_cast<double>(camera->Rotation[1]), static_cast<double>(camera->Rotation[2]));
+    ResolveDebugPrint("%-24s  %-6d", "Type", camera->Type);
+    ResolveDebugPrint("%-24s  %-6d", "Focal Length", camera->FocalLength);
+    ResolveDebugPrint("%-24s  %-5.2f", "Aspect Ratio", static_cast<double>(camera->AspectRatio));
+    ResolveDebugPrint("%-24s  %-5.2f  %-5.2f", "Aperture", static_cast<double>(camera->Aperture[0]),
+                      static_cast<double>(camera->Aperture[1]));
+    ResolveDebugPrint("%-24s  %-5.2f  %-5.2f", "Clip Plane", static_cast<double>(camera->ClipPlane[0]),
+                      static_cast<double>(camera->ClipPlane[1]));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "Interest Point", static_cast<double>(camera->InterestPoint[0]),
+                      static_cast<double>(camera->InterestPoint[1]), static_cast<double>(camera->InterestPoint[2]));
+    ResolveDebugPrint("%-24s  (%-5.2f, %-5.2f, %-5.2f)", "UpVector", static_cast<double>(camera->UpVector[0]),
+                      static_cast<double>(camera->UpVector[1]), static_cast<double>(camera->UpVector[2]));
+    if (camera->AnimationOffset != 0) {
+        camera->AnimationOffset += reinterpret_cast<int>(camera);
+        ResolveAnimation(reinterpret_cast<tPS2Animation*>(camera->AnimationOffset));
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveMaterials);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveMaterials__21cCourseResolve_CommoniP12tPS2Material);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveMaterials(int count, tPS2Material* materials)
+{
+    ResolveDebugPrint("### RESOLVING MATERIALS");
+    if (count > 0) {
+        do {
+            ResolveMaterial(materials);
+            count--;
+            materials++;
+        } while (count != 0);
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveMaterial);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveMaterial__21cCourseResolve_CommonP12tPS2Material);
+#ifdef SKIP_ASM
+int cCourseResolve_Common::ResolveMaterial(tPS2Material* material)
+{
+    if (material->Unknown44 == -1) {
+        material->Unknown44 = 0;
+    } else {
+        material->Unknown44 = Unknown0C[material->Unknown44];
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveHashTable);
 
