@@ -200,6 +200,7 @@ const char* func_00169BB8(void* list);
 extern int D_00343050; // a handle
 extern char D_0032EDC0[]; // a list object
 extern int D_0032E5EC;
+extern int D_0032DE8C; // the current mode number (0-9)
 extern int D_00337C68;
 extern int D_00337C6C;
 // A table of entries of 0x84 bytes at 0x27E0 (unnamed).

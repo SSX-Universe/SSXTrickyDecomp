@@ -166,7 +166,13 @@ void func_001165C8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00115E28", func_00116648);
+INCLUDE_ASM("_Unknown/tu_00115E28", func_00116648__FP8cAIWorld);
+#ifdef SKIP_ASM
+void func_00116648(cAIWorld* world)
+{
+    func_00115DC0(world);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00115E28", _$_8cAIWorld);
 #ifdef SKIP_ASM

@@ -1,7 +1,6 @@
 #include "common.h"
 #include "ai/ai.h"
 
-extern int D_0032DE8C;
 
 INCLUDE_ASM("ai/aistate", func_00112B88);
 
@@ -214,7 +213,54 @@ cAIUnknownPlayer* cAI::func_001148E8(int arg)
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00114948);
+INCLUDE_ASM("ai/aistate", func_00114948__Fv);
+#ifdef SKIP_ASM
+// Unnamed globals this function initialises (3 floats each, the first three like func_001165C8's).
+extern float D_003BBFF0[3];
+extern float D_003BBFE0[3];
+extern float D_003BBFD0[3];
+extern struct tAIUnknownInit {
+    int Unknown0;
+    float Unknown4[6];
+} D_003BBFB0;
+extern float D_003BBFA0[3];
+extern float D_003BBF90[3];
+extern float D_003BBF80[3];
+extern float D_003BBF70[3];
+
+// 76%, see doc/problematic_functions.md
+void func_00114948()
+{
+    D_003BBFE0[2] = 0.0f;
+    D_003BBFF0[2] = 0.002f;
+    D_003BBF80[0] = D_003BBFE0[2];
+    D_003BBF70[2] = 0.5f;
+    D_003BBFF0[0] = 1.0f;
+    D_003BBFF0[1] = 0.0758f;
+    D_003BBFE0[0] = 1.0f;
+    D_003BBFE0[1] = 0.4746f;
+    D_003BBFD0[0] = 1.0f;
+    D_003BBFD0[1] = 0.9645f;
+    D_003BBFD0[2] = 0.0f;
+    D_003BBFA0[0] = 1.0f;
+    D_003BBF90[0] = 0.5f;
+    D_003BBF70[0] = D_003BBFE0[2];
+    D_003BBFB0.Unknown0 = -1;
+    D_003BBFB0.Unknown4[5] = 1.0f;
+    D_003BBFA0[2] = 1.0f;
+    D_003BBF90[2] = 0.5f;
+    D_003BBF80[2] = 1.0f;
+    D_003BBF70[1] = D_003BBFE0[2];
+    D_003BBFB0.Unknown4[0] = 1.0f;
+    D_003BBFB0.Unknown4[1] = 1.0f;
+    D_003BBFB0.Unknown4[2] = D_003BBFE0[2];
+    D_003BBFB0.Unknown4[3] = D_003BBFE0[2];
+    D_003BBFB0.Unknown4[4] = 1.0f;
+    D_003BBFA0[1] = D_003BBFE0[2];
+    D_003BBF90[1] = D_003BBFE0[2];
+    D_003BBF80[1] = D_003BBFE0[2];
+}
+#endif
 
 INCLUDE_ASM("ai/aistate", _$_7cPostAI);
 #ifdef SKIP_ASM

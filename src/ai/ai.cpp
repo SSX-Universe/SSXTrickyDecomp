@@ -132,7 +132,33 @@ void cAI::func_001117F0()
 
 INCLUDE_ASM("ai/ai", func_00111820__3cAIi);
 
-INCLUDE_ASM("ai/ai", func_00112550);
+INCLUDE_ASM("ai/ai", func_00112550__3cAI);
+#ifdef SKIP_ASM
+// Reported 55.7% only because retail splits the case bodies (0x112588, 0x112594) into their own symbols, see
+// doc/problematic_functions.md. Passes the name of the game mode the current mode number (D_0032DE8C) belongs to.
+void cAI::func_00112550()
+{
+    switch (D_0032DE8C) {
+    case 1:
+    case 6:
+    case 8:
+    default:
+        func_0013BAD8("FreerideMode");
+        break;
+    case 0:
+    case 2:
+    case 4:
+    case 7:
+    case 9:
+        func_0013BAD8("RaceMode");
+        break;
+    case 3:
+    case 5:
+        func_0013BAD8("ShowoffMode");
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_00112588);
 

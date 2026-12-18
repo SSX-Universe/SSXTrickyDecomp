@@ -47,5 +47,8 @@ public:
 
 // Called with a cAIWorld, which it doesn't use.
 void func_00115FE8(cAIWorld* world);
+// Clears the entries, then calls func_00115FE8; func_00116648 forwards to it.
+void func_00115DC0(cAIWorld* world);
+void func_00116648(cAIWorld* world);
 
 #endif /* AI_AIWORLD_H */
