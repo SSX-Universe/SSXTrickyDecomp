@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,247 | 32.61% |
-| Partial | 332 | 4.82% |
-| Not started | 4,312 | 62.57% |
+| Matching | 2,260 | 32.80% |
+| Partial | 339 | 4.92% |
+| Not started | 4,292 | 62.28% |
 | **Total** | **6,891** | |
 
-Code matched: 124,880 of 1,611,616 bytes (7.75%).
+Code matched: 127,168 of 1,611,616 bytes (7.89%).
 
 Not counted above: 2,310 functions (544,660 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -29,10 +29,10 @@ Only files with at least one Matching or Partial function are listed; the full b
 | File | Name | Matching | Partial | Not started | Total |
 |---|---|---|---|---|---|
 | `fe/fe3dwidgets` | descriptive | 167 | 5 | 82 | 254 |
+| `sound/bxaudio` | descriptive | 115 | 20 | 66 | 201 |
 | `ui/overlayman` | descriptive | 112 | 19 | 166 | 297 |
 | `main/memcard` |  | 119 | 5 | 7 | 131 |
 | `util/menu` |  | 111 | 10 | 74 | 195 |
-| `sound/bxaudio` | descriptive | 102 | 13 | 86 | 201 |
 | `ai/boarder` | descriptive | 86 | 28 | 108 | 222 |
 | `main/courseresolve_common` | descriptive | 93 | 9 | 11 | 113 |
 | `render/ps2graphicsman` |  | 76 | 26 | 103 | 205 |
@@ -3153,11 +3153,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `sound/bxaudio` (descriptive)
 
-102 matching, 13 partial, 86 not started (201 total)
+115 matching, 20 partial, 66 not started (201 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cBXAudio::BeginAllRiderSound` | Matching | 100.00% | 152 |
+| `cBXAudio::BeginRiderSound(cBoarder *)` | Matching | 100.00% | 128 |
 | `cBXAudio::CameraInRange(t4Vector const &, float)` | Matching | 100.00% | 208 |
 | `cBXAudio::DecCurrVolume(int)` | Matching | 100.00% | 40 |
 | `cBXAudio::DelayMonitorTriggers` | Matching | 100.00% | 40 |
@@ -3168,7 +3169,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::GetCurrSetVolumePtr(int)` | Matching | 100.00% | 24 |
 | `cBXAudio::GetCurrSetVolume(int)` | Matching | 100.00% | 24 |
 | `cBXAudio::GetNumViews` | Matching | 100.00% | 40 |
+| `cBXAudio::HandleAIGlide(cBankMonitorInstance *, float)` | Matching | 100.00% | 240 |
+| `cBXAudio::HandleCarve(cBankMonitorInstance *, float)` | Matching | 100.00% | 272 |
+| `cBXAudio::HandleChatter(cBankMonitorInstance *, float)` | Matching | 100.00% | 200 |
 | `cBXAudio::HandleDelayMonitorTriggers(cMonitorInstance *)` | Matching | 100.00% | 48 |
+| `cBXAudio::HandleGlide(cBankMonitorInstance *, float)` | Matching | 100.00% | 288 |
 | `cBXAudio::HandleWind(cBankMonitorInstance *, float)` | Matching | 100.00% | 8 |
 | `cBXAudio::InCameraView(t4Vector const &, float)` | Matching | 100.00% | 232 |
 | `cBXAudio::IncCurrVolume(int)` | Matching | 100.00% | 40 |
@@ -3182,11 +3187,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::SetRailSurface(int)` | Matching | 100.00% | 8 |
 | `cBXAudio::SndRand` | Matching | 100.00% | 32 |
 | `cBXAudio::StopAllRiderSounds` | Matching | 100.00% | 232 |
+| `cBXAudio::Surface(cBoarder *)` | Matching | 100.00% | 144 |
 | `cBXAudio::UpdateDuck` | Matching | 100.00% | 504 |
 | `cBXAudio::WipeoutSlideEnd(cBoarder *)` | Matching | 100.00% | 72 |
+| `cBXAudio::func_0020F430` | Matching | 100.00% | 208 |
 | `cBXAudio::func_0020F500` | Matching | 100.00% | 16 |
 | `cBXAudio::func_0020F510` | Matching | 100.00% | 32 |
 | `cBXAudio::func_0020F530` | Matching | 100.00% | 72 |
+| `cBXAudio::func_0020F578` | Matching | 100.00% | 184 |
 | `cBXAudio::func_00211B18` | Matching | 100.00% | 64 |
 | `cBXAudio::func_00212270(int)` | Matching | 100.00% | 8 |
 | `cBXAudio::func_00212278(int)` | Matching | 100.00% | 8 |
@@ -3211,6 +3219,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::func_00214E00` | Matching | 100.00% | 8 |
 | `cBXAudio::func_00214E08` | Matching | 100.00% | 88 |
 | `cBXAudio::func_002151C8` | Matching | 100.00% | 88 |
+| `cBXAudio::func_00215220` | Matching | 100.00% | 104 |
+| `cBXAudio::func_00215288` | Matching | 100.00% | 232 |
 | `cBXAudio::func_00215458` | Matching | 100.00% | 48 |
 | `cBXAudio::func_00216930` | Matching | 100.00% | 48 |
 | `cBXAudio::func_00218318(cBoarder *)` | Matching | 100.00% | 16 |
@@ -3219,9 +3229,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::func_00218E28(cBoarder *)` | Matching | 100.00% | 136 |
 | `cBXAudio::func_002190F0` | Matching | 100.00% | 200 |
 | `func_002191B8()` | Matching | 100.00% | 8 |
+| `cBXAudio::func_002191C0(cBoarder *)` | Matching | 100.00% | 152 |
 | `cBXAudio::func_00219760(cBoarder *)` | Matching | 100.00% | 120 |
 | `cBXAudio::func_0021A468` | Matching | 100.00% | 48 |
 | `cBXAudio::func_0021A640(char *)` | Matching | 100.00% | 104 |
+| `func_0021A740(cBoarder*)` | Matching | 100.00% | 72 |
+| `func_0021A788(cBoarder*)` | Matching | 100.00% | 64 |
 | `func_0021BC60()` | Matching | 100.00% | 8 |
 | `cBXAudio::func_0021BC68` | Matching | 100.00% | 32 |
 | `cBXAudio::func_0021BC88` | Matching | 100.00% | 32 |
@@ -3259,9 +3272,16 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::func_0021E690` | Matching | 100.00% | 32 |
 | `cBXAudio::func_0021E6B0` | Matching | 100.00% | 8 |
 | `cBXAudio::func_0021E6B8` | Matching | 100.00% | 8 |
+| `cBXAudio::func_0021DCE0(cBoarder *)` | Partial | 99.64% | 224 |
+| `func_0021A6F0(cBoarder*)` | Partial | 98.75% | 32 |
 | `cBXAudio::func_0021CE78(char const *)` | Partial | 97.29% | 192 |
+| `cBXAudio::func_00215370(int)` | Partial | 97.06% | 136 |
+| `cBXAudio::func_0021C6D0` | Partial | 95.79% | 312 |
+| `cBXAudio::func_00211960` | Partial | 92.60% | 440 |
 | `cBXAudio::func_0021C510(char const *)` | Partial | 90.46% | 224 |
 | `cBXAudio::SetCurrVolume(int, float)` | Partial | 89.38% | 368 |
+| `cBXAudio::func_0020EA38(int)` | Partial | 89.13% | 184 |
+| `func_0021A710(cBoarder*)` | Partial | 85.83% | 48 |
 | `cBXAudio::func_0021A498(char *)` | Partial | 81.02% | 176 |
 | `cBXAudio::GetClosestCamera(cBoarder const *)` | Partial | 78.91% | 128 |
 | `cBXAudio::func_00213B38` | Partial | 78.05% | 552 |
@@ -3441,7 +3461,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMusicStream::func_00224420` | Matching | 100.00% | 56 |
 | `cMusicStream::func_00224458(int)` | Matching | 100.00% | 24 |
 | `cMusicStream::func_00224470(int)` | Matching | 100.00% | 24 |
-| `cMusicStream::func_00224488` | Matching | 100.00% | 8 |
+| `cMusicStream::func_00224488(int)` | Matching | 100.00% | 8 |
 | `cMusicStream::func_00224490` | Matching | 100.00% | 8 |
 | `cMusicStream::func_002246A8(int, int)` | Matching | 100.00% | 192 |
 | `cMusicStream::func_00224768` | Matching | 100.00% | 40 |
@@ -3449,7 +3469,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMusicSys::func_00225260` | Matching | 100.00% | 32 |
 | `cMusicSys::func_00225318(int)` | Matching | 100.00% | 104 |
 | `cMusicSys::func_00225380(int)` | Matching | 100.00% | 104 |
-| `cMusicSys::func_002253E8` | Matching | 100.00% | 32 |
+| `cMusicSys::func_002253E8(int)` | Matching | 100.00% | 32 |
 | `cMusicSys::func_00225408` | Matching | 100.00% | 32 |
 | `cMusicSys::func_00225428(signed char)` | Matching | 100.00% | 32 |
 | `cMusicSys::func_00225448(float)` | Matching | 100.00% | 32 |

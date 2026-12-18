@@ -252,6 +252,8 @@ More levers that matched partials here:
   `Init`/`Purge` pair, not a constructor/destructor; name it from SSX 3's manager call sites.
 - A fixed scratchpad store is `*reinterpret_cast<unsigned long*>(0x70000000 + off)` (`lui at; sd`); a pointer local
   gives base-plus-offset instead.
+- Reading a field before a call whose result is used next (`int state = r->X; int s = f(r);`) puts the `lw` in
+  the call's delay slot as retail does.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 - GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's
