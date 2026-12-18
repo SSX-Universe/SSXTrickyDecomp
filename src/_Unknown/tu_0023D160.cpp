@@ -35,7 +35,7 @@ INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D5B0);
 
 INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D5C0);
 
-INCLUDE_ASM("_Unknown/tu_0023D160", debug_printf);
+INCLUDE_ASM("_Unknown/tu_0023D160", debug_printf__FPCce);
 
 INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D5F8);
 
