@@ -6,15 +6,15 @@ INCLUDE_ASM("_Unknown/tu_001C0CD8", cPS2TexMan__InitBuckets_);
 
 INCLUDE_ASM("_Unknown/tu_001C0CD8", cPS2TexMan___cPS2TexMan);
 
-INCLUDE_ASM("_Unknown/tu_001C0CD8", func_001C0EF8);
+INCLUDE_ASM("_Unknown/tu_001C0CD8", AddTexture__10cPS2TexManPCcUiUiUiiT1T1i14eGMTexLockType);
 
-INCLUDE_ASM("_Unknown/tu_001C0CD8", func_001C17C0);
+INCLUDE_ASM("_Unknown/tu_001C0CD8", AddLockedFrameTexture__10cPS2TexManiii);
 
-INCLUDE_ASM("_Unknown/tu_001C0CD8", func_001C1AB8);
+INCLUDE_ASM("_Unknown/tu_001C0CD8", AddFrameTargetPacket__10cPS2TexManiRPUl);
 
-INCLUDE_ASM("_Unknown/tu_001C0CD8", func_001C1BD0);
+INCLUDE_ASM("_Unknown/tu_001C0CD8", AddClearPacket__10cPS2TexManiRC5tARGBRPUl);
 
-INCLUDE_ASM("_Unknown/tu_001C0CD8", func_001C1D58);
+INCLUDE_ASM("_Unknown/tu_001C0CD8", SetNewTextureData__10cPS2TexManPCcT1i);
 
 INCLUDE_ASM("_Unknown/tu_001C0CD8", func_001C1F50);
 
