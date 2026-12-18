@@ -46,6 +46,13 @@ objects (`./configure.py -c --objects && ninja`).
 4. **Check it**: `python3 tools/check_func.py <unit> <symbol>` prints MATCH or the % with a side-by-side diff.
    `--unit <unit>` checks every decompiled function of the unit; run it after editing a shared header.
 
+## Library calls
+
+Calls into the C library, EA's memory and sound libraries or Sony's SDK go through stand-in headers in `include/`
+(`string.h`, `realmem.h`, `snd.h`, `spch.h`), one `extern "C"` block each, declared under the executable's own
+symbol names (`libc__strcmp`, `REAL__MEM_alloc`). The SDK code itself stays asm. `delete[]` of a class array
+calls `func_0014A040__FPv` in retail; `new[]` keeps a 0x10-byte cookie.
+
 ## Budgets and partials
 
 - Fresh function: 2-3 real attempts (compiles), then record it as a partial and move on.
