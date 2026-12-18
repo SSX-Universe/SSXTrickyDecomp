@@ -87,6 +87,15 @@ calls break (one rename cost `sound/musicsys` a match). Keep the symbol and decl
 `D_00337C58` holds the application object (`cAppMan`'s `this`); `src/input/padcache.h` still types it as a
 stand-in, to be settled when `cAppMan::Run` is decompiled.
 
+## Inline functions and their copies
+
+- An inline function GCC couldn't inline is emitted as a weak copy in every unit that uses it, and only one
+  address can carry the name: name and check the first copy, leave the other copies as asm.
+- A constructor that retail inlines into another constructor (`cListNode` into `cList()`) must be defined
+  inline in the header; an out-of-line one adds a `jal`.
+- A derived class with no declared destructor compiles to `j <base dtor>` with no vtable store, as retail's stub
+  destructors do; writing `~Derived() {}` adds the store.
+
 ## Budgets and partials
 
 - Fresh function: 2-3 real attempts (compiles), then record it as a partial and move on.
