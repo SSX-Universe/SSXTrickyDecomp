@@ -13,14 +13,14 @@ Snapshot as of 2026-12-19.
 |---|---|---|
 | Matching | 2,195 | 31.89% |
 | Partial | 301 | 4.37% |
-| Not started | 4,388 | 63.74% |
-| **Total** | **6,884** | |
+| Not started | 4,386 | 63.73% |
+| **Total** | **6,882** | |
 
-Code matched: 120,048 of 1,607,280 bytes (7.47%).
+Code matched: 120,048 of 1,607,104 bytes (7.47%).
 
-Not counted above: 2,317 functions (548,984 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
+Not counted above: 2,319 functions (549,152 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
-**File names:** 42 of 216 source files have a real name, 24 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 150 are placeholders under `src/_Unknown/` (3,139 of the 6,884 functions, awaiting proper splits).
+**File names:** 42 of 216 source files have a real name, 24 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 150 are placeholders under `src/_Unknown/` (3,139 of the 6,882 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -54,7 +54,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `object/railmannode` |  | 30 | 8 | 168 | 206 |
 | `input/ps2pad` |  | 29 | 6 | 1 | 36 |
 | `bx/appman` |  | 31 | 1 | 25 | 57 |
-| `sound/icepick/worldtriggermanager` |  | 23 | 8 | 5 | 36 |
+| `sound/icepick/worldtriggermanager` |  | 23 | 8 | 3 | 34 |
 | `sound/crowdsys` |  | 19 | 9 | 4 | 32 |
 | `sound/streamsys` |  | 21 | 6 | 1 | 28 |
 | `ai/aistate` |  | 20 | 6 | 7 | 33 |
@@ -3264,7 +3264,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `sound/icepick/worldtriggermanager`
 
-23 matching, 8 partial, 5 not started (36 total)
+23 matching, 8 partial, 3 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

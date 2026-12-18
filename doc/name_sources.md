@@ -201,3 +201,9 @@ Boundary changes: `sound/icepick/worldtriggermanager` now also takes the asm gap
 functions, including `MonitorTriggers` and the probable state reset `func_0022E360`); `util/menu` now starts at
 0x1889B8 with `cMenuItem`'s constructor, which was a one-function gap before it.
 
+### Split pass 3 (2026-12-19)
+
+`sound/icepick/worldtriggermanager` now ends at 0x22E4A0. Its last function, 0x22E420, is its static initialiser
+(three float triples in `.bss`). 0x22E4A0 duplicates midisys' pool-aware free, and 0x22E4E0 is called only from
+0x22E5A8 in the next unit; both are back in the asm gap `bx/text_0022E4A0`.
+
