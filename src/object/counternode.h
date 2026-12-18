@@ -14,7 +14,9 @@ public:
 // 8 bytes hold the state (cBxSortObjNodeState), the vtable pointer follows them (GCC 2.x layout).
 class cBxSortObjNode {
 public:
+    cBxSortObjNode(const int bucket, const int type);
     virtual ~cBxSortObjNode();
+    void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x00 */ char Unknown00[8];
 };
