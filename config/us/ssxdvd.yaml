@@ -387,8 +387,7 @@ segments:
       - [0x129fb0, cpp, sound/streamsys]
       - { type: asm, start: 0x12aae8, name: bx/text_00229AE8 }
       - [0x12b6d8, cpp, _Unknown/tu_0022A6D8]
-      - { type: asm, start: 0x12baa0, name: bx/text_0022AAA0 }
-      - [0x12cc40, cpp, _Unknown/tu_0022BC40]
+      - [0x12baa0, cpp, sound/icepick/worldtrigger]
       - { type: asm, start: 0x12cd68, name: bx/text_0022BD68 }
       - [0x12ce18, cpp, sound/icepick/worldtriggermanager]
       - { type: asm, start: 0x12f4a0, name: bx/text_0022E4A0 }

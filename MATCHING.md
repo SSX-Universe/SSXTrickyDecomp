@@ -11,16 +11,16 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,240 | 32.55% |
-| Partial | 330 | 4.80% |
-| Not started | 4,312 | 62.66% |
-| **Total** | **6,882** | |
+| Matching | 2,240 | 32.51% |
+| Partial | 330 | 4.79% |
+| Not started | 4,321 | 62.70% |
+| **Total** | **6,891** | |
 
-Code matched: 122,856 of 1,607,104 bytes (7.64%).
+Code matched: 122,856 of 1,611,616 bytes (7.62%).
 
-Not counted above: 2,319 functions (549,152 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
+Not counted above: 2,310 functions (544,660 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
-**File names:** 43 of 216 source files have a real name, 24 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 149 are placeholders under `src/_Unknown/` (3,093 of the 6,882 functions, awaiting proper splits).
+**File names:** 44 of 216 source files have a real name, 24 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 148 are placeholders under `src/_Unknown/` (3,092 of the 6,891 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -546,10 +546,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 0 matching, 0 partial, 29 not started (29 total)
 
 ### `_Unknown/tu_0022A6D8` (placeholder)
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/tu_0022BC40` (placeholder)
 
 0 matching, 0 partial, 1 not started (1 total)
 
@@ -3314,6 +3310,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cCrowdSys::func_00220BB8` | Partial | 76.71% | 304 |
 | `cCrowdSys::CROWD_Open` | Partial | 75.36% | 440 |
 | `cCrowdSys::func_00221330` | Partial | 69.84% | 152 |
+
+### `sound/icepick/worldtrigger`
+
+0 matching, 0 partial, 10 not started (10 total)
 
 ### `sound/icepick/worldtriggermanager`
 

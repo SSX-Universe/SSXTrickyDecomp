@@ -216,3 +216,9 @@ is assumed from their neighbour `func_001A8688__14cScreenOverlayi`, not proven; 
 |---|---|---|---|
 | `tu_001C0CD8` | `src/render/bxps2tex.cpp` | SSX 3 path | starts with `cPS2TexMan`'s constructor, `InitBuckets` and destructor, then `AddTexture`, `AddLockedFrameTexture`, `AddFrameTargetPacket`, `AddClearPacket`, `SetNewTextureData` (SSX 3's `render/bxps2tex.cpp` jobs, called from `cPS2GraphicsMan`'s matching texture slots); ends with the inline `tPS2DrawState` destructor |
 
+### Split pass 5 (2026-12-19)
+
+| Old unit | File | Name | Evidence |
+|---|---|---|---|
+| asm gap 0x22AAA0 + `tu_0022BC40` | `src/sound/icepick/worldtrigger.cpp` | SSX 3 path | holds SSX 3's `cWorldSound::GetAudioVolumeTriggers` (`func_0022BAF8`, same job), and its functions call `cWorldTriggerManager::HandleTrigger` as SSX 3's `worldtrigger.cpp` (`TriggerWorldAudio`, `TriggerGridAudioNode`) does; `func_0022BC40` is a float function the others call four times (SSX 3's `CalculateVolume` is the likely match, unconfirmed). In SSX 3 the file links after `worldtriggermanager`; here it links just before it. |
+
