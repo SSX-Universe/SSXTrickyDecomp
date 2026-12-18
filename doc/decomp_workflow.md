@@ -234,6 +234,18 @@ More levers that matched partials here:
   each unit that destroys a member of that type; the member must have its real type, not a char array.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
+- GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's
+  2.95 names use (`PCcN21`): translate SSX 3's mangled names before renaming. A struct passed by value is `G<len><name>`
+  (`render__13cBoolMenuItemG5tRect`), and the caller passes the address of a stack copy.
+- A struct that retail copies with four `lw`/`sw` (not `ldl`/`ldr`) has a user-written member-wise copy constructor
+  (`tRect(const tRect& r) { X = r.X; ... }`); with it the by-value `tRect` returns and the `a.W > b.W ? a : b` copy
+  match, and constant fields are folded into the copy (`util/menu` Space `preRender`).
+- Inline setters of a class are emitted out-of-line in the order *opposite* to their declaration; declare them in the
+  reverse of the retail address order. Under `#pragma interface`/`#pragma implementation` the implementation pragma
+  must be inside `#ifdef SKIP_ASM`, or the matching build defines each symbol twice (asm and C++).
+- A tail group of retail's unit is, per class, its inline members, then `__tf<Class>`, then the implicit destructor:
+  the first two address-ordered functions before a `__tf` belong to that class, which settles owner and member offset.
+  Implicit destructors of classes whose constructors are decompiled come for free: just rename the symbol.
 
 ## Banned in game source
 
