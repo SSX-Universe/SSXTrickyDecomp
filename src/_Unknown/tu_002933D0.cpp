@@ -20,7 +20,7 @@ void cFE3DStateTitle::func_00276418()
 {
     Unknown34->unknownSlot4(0);
     if (*getUnknown3C(this)->Unknown140 == 0) {
-        func_00262A68(&D_00337C58->Unknown734->Unknown70);
+        D_00337C58->Unknown734->Unknown70.func_00262A68();
     }
 }
 #endif
@@ -102,7 +102,7 @@ INCLUDE_ASM("_Unknown/tu_002933D0", func_00276428__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
 void cFE3DStateModeSelect::func_00276428()
 {
-    func_00262BD0(&D_00337C58->Unknown734->Unknown70);
+    D_00337C58->Unknown734->Unknown70.func_00262BD0();
 }
 #endif
 
@@ -110,7 +110,7 @@ INCLUDE_ASM("_Unknown/tu_002933D0", func_00276420__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
 void cFE3DStateModeSelect::func_00276420()
 {
-    func_00262CD8(&D_00337C58->Unknown734->Unknown70);
+    D_00337C58->Unknown734->Unknown70.func_00262CD8();
 }
 #endif
 
@@ -120,8 +120,8 @@ INCLUDE_ASM("_Unknown/tu_002933D0", func_00276418__20cFE3DStateModeSelect);
 void cFE3DStateModeSelect::func_00276418()
 {
     int selection = *getUnknown3C(this)->Unknown140;
-    if (selection == 2 || (selection == 1 && !D_00337C58->Unknown734->Unknown00Test())) {
-        func_00262AD0(&D_00337C58->Unknown734->Unknown70);
+    if (selection == 2 || (selection == 1 && !D_00337C58->Unknown734->func_00265C28())) {
+        D_00337C58->Unknown734->Unknown70.func_00262AD0();
     }
 }
 #endif
@@ -160,7 +160,7 @@ INCLUDE_ASM("_Unknown/tu_002933D0", func_00276418__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
 void cFE3DStateNumPlayers::func_00276418()
 {
-    func_00262AD0(&D_00337C58->Unknown734->Unknown70);
+    D_00337C58->Unknown734->Unknown70.func_00262AD0();
 }
 #endif
 
@@ -210,9 +210,9 @@ INCLUDE_ASM("_Unknown/tu_002933D0", func_00276428__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
 void cFE3DStateEventSel::func_00276428()
 {
-    int state = D_00337C58->Unknown734->Unknown70.Unknown80;
+    int state = D_00337C58->Unknown734->UnknownF0;
     if (state == 0 || state == 2) {
-        func_00262C60(&D_00337C58->Unknown734->Unknown70);
+        D_00337C58->Unknown734->Unknown70.func_00262C60();
     }
 }
 #endif
@@ -223,8 +223,8 @@ INCLUDE_ASM("_Unknown/tu_002933D0", func_00276418__18cFE3DStateEventSel);
 void cFE3DStateEventSel::func_00276418()
 {
     int selection = *getUnknown3C(this)->Unknown140;
-    if (selection == 4 || (selection == 1 && !D_00337C58->Unknown734->Unknown00Test())) {
-        func_00262AD0(&D_00337C58->Unknown734->Unknown70);
+    if (selection == 4 || (selection == 1 && !D_00337C58->Unknown734->func_00265C28())) {
+        D_00337C58->Unknown734->Unknown70.func_00262AD0();
     }
 }
 #endif
@@ -297,8 +297,8 @@ INCLUDE_ASM("_Unknown/tu_002933D0", func_00276428__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
 void cFE3DStateVenueSel::func_00276428()
 {
-    if (D_00337C58->Unknown734->Unknown70.Unknown80 == 4) {
-        func_00262C60(&D_00337C58->Unknown734->Unknown70);
+    if (D_00337C58->Unknown734->UnknownF0 == 4) {
+        D_00337C58->Unknown734->Unknown70.func_00262C60();
     }
 }
 #endif

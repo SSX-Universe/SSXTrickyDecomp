@@ -24,7 +24,7 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_00276428__25cFE3DStateCharacterSelect);
 void cFE3DStateCharacterSelect::func_00276428()
 {
     if (Unknown2E == 0) {
-        func_00262C20(D_00337C58->Unknown734->Unknown70);
+        D_00337C58->Unknown734->Unknown70.func_00262C20();
     }
 }
 #endif
@@ -44,11 +44,11 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_00276418__25cFE3DStateCharacterModify);
 void cFE3DStateCharacterModify::func_00276418()
 {
     if (static_cast<cFE3DWidgetUnknown3C*>(Unknown3C)->Unknown140->Unknown0 == 0) {
-        tFE3DScene* scene = D_00337C58->Unknown734;
+        cFE3D* scene = D_00337C58->Unknown734;
         if (Unknown2E + 1 == scene->Unknown04) {
             if (scene->UnknownF0 != 3) {
                 scene->UnknownA4->unknownSlot10(0);
-                func_00262B78(D_00337C58->Unknown734->Unknown70);
+                D_00337C58->Unknown734->Unknown70.func_00262B78();
             }
         }
     }
@@ -210,7 +210,7 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__21cFE3DStateCustomBoardP10cFE
 void cFE3DStateCustomBoard::func_00274DF0(cFE3DState* other)
 {
     func_0026BB38(D_00337C58->Unknown734->Unknown50, 0);
-    func_002622C8(D_00337C58->Unknown734->Unknown70);
+    func_002622C8(&D_00337C58->Unknown734->Unknown70);
     cFE3DState::func_00274DF0(other);
 }
 #endif
@@ -229,7 +229,7 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__21cFE3DStateCustomBoardPCi);
 void cFE3DStateCustomBoard::func_00275888(const int* message)
 {
     int player = Unknown2E;
-    tFE3DScene* scene = D_00337C58->Unknown734;
+    cFE3D* scene = D_00337C58->Unknown734;
     func_00164318(&D_0032B390, player);
     func_00267C20(scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12], Unknown54);
     cFE3DState::func_00275888(message);
@@ -243,7 +243,7 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__21cFE3DStateCustomBoardPCi);
 // 99.7%, see doc/problematic_functions.md
 void cFE3DStateCustomBoard::func_002759A0(const int* message)
 {
-    tFE3DScene* scene = D_00337C58->Unknown734;
+    cFE3D* scene = D_00337C58->Unknown734;
     char index = Unknown2E;
     char* value = func_00164318(&D_0032B390, index);
     func_00266190(scene->Unknown20[scene->Unknown7C[index].Unknown1 % 12], *value);
@@ -270,7 +270,7 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__20cFE3DStateCustomBodyPCi);
 // 73.8%, see doc/problematic_functions.md
 void cFE3DStateCustomBody::func_00275888(const int* message)
 {
-    tFE3DScene* scene = D_00337C58->Unknown734;
+    cFE3D* scene = D_00337C58->Unknown734;
     func_00164318(&D_0032B390, Unknown2E);
     func_00267C48(scene->Unknown20[scene->Unknown7C[Unknown2E].Unknown1 % 12], Unknown54);
     cFE3DState::func_00275888(message);
@@ -284,7 +284,7 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__20cFE3DStateCustomBodyPCi);
 // 99.7%, see doc/problematic_functions.md
 void cFE3DStateCustomBody::func_002759A0(const int* message)
 {
-    tFE3DScene* scene = D_00337C58->Unknown734;
+    cFE3D* scene = D_00337C58->Unknown734;
     char index = Unknown2E;
     char* value = func_00164318(&D_0032B390, index);
     func_00266190(scene->Unknown20[scene->Unknown7C[index].Unknown1 % 12], *value);
