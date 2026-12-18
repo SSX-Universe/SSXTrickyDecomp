@@ -15,8 +15,8 @@ follows the SSX 3 decomp's process and style.
 
 ## Status
 
-The toolchain is in place and the build matches. Nearly all of the game is still assembly: about 9,200
-functions. The `.text` split follows source-file bounds recovered from the RTTI markers: 38 named files
+The toolchain is in place and the build matches. Nearly all of the game is still assembly: about 8,700 to
+8,900 functions. The `.text` split follows source-file bounds recovered from the RTTI markers: 38 named files
 (`src/input/ps2pad.cpp`, `src/sound/musicsys.cpp`, …) and 136 bounded but unnamed ones in `src/_Unknown/`, holding
 6,797 functions between them, mostly as `INCLUDE_ASM`. The 304 empty functions are written in C++. The game's
 own RTTI has given 343 class names, their vtables and the base classes of 213 of them (`doc/name_sources.md`).
@@ -106,6 +106,7 @@ you are deliberately mid-change, and `-c` to re-split from scratch after changin
 | `tools/compdb` | write `compile_commands.json` for clangd |
 | `./configure.py --objects` | build objects twice, into `obj/target` and `obj/current`, and write `objdiff.json` |
 | `tools/rtti_extract.py`, `tools/rtti_verify.py`, `tools/rtti_symbols.py` | recover classes, vtables and file markers from the game's RTTI, check them, and write the names into the symbol list |
+| `tools/check_func.py`, `tools/rename_symbol.py`, `tools/worker_setup.sh` | diff a decompiled function against retail with objdiff, give a function its mangled name, prepare a worktree (`doc/decomp_workflow.md`) |
 | `tools/tu_bounds.py` | find source-file bounds in `.text` from the RTTI markers and name them; writes `doc/evidence/tu_bounds_ntsc.tsv` |
 
 ## Documentation

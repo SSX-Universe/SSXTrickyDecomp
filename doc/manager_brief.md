@@ -42,10 +42,11 @@ Build, from the repo root in WSL:
 
 ## 3. State today
 
-- **Toolchain stage.** The build matches. About 9,200 functions (2.1 MB of code) are split out as assembly in
-  three big `asm` segments (9,182 by splat 0.50.1's split: 4,394 are called directly, 2,338 are reached only
-  through a pointer, and 2,450 have no reference found, so some of those may be false splits; the count includes
-  the Sony SDK and EA libraries. splat 0.34 counted 11,705 because it labelled jump-table targets as functions); two small C++ files exist (`src/bx/core/logprint.cpp`, `hashname.cpp`).
+- **Toolchain stage.** The build matches. The game has about 8,700-8,900 functions (2.16 MB of code): an independent
+  count on the executable finds 4,396 direct call targets, 2,041 reached only through a pointer in data and 2,239
+  function-shaped boundaries nothing refers to (the same method is within 1% on SSX 3). splat's split has 9,203
+  function starts, so a few hundred of them are probably false splits; splat 0.34 counted 11,705 because it labelled
+  jump-table targets as functions. `.text` is split into 174 files bounded by the RTTI markers (`doc/name_sources.md`).
 - **Names.** `config/us/symbol_addrs.txt` has 300 upstream names (hand-given, C style such as
   `cPadCache__ReadPads`) plus 313 type-info functions and 232 vtables recovered from the game's own RTTI.
 - **Class evidence.** 343 class names, base classes for 213, 350 vtables, and the owning class of 1,637 of the
