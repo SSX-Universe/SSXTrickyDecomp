@@ -128,6 +128,10 @@ More levers that matched partials here:
 - Some retail "index" loops are count-down pointer walks in source: `do { ...; n--; e++; } while (n >= 0);`.
 - A `switch` that returns string literals must list its cases in the order of the strings in `.rodata`, or
   `check_strings` rejects them.
+- An out-of-line constructor that passes `a1` straight on to its base constructor is a `(int bucket)`
+  pass-through (`cAI(int bucket) : cBxObjNode(bucket)`), not a default constructor.
+- splat cuts a function with a jump table into several symbols at the case bodies, so objdiff undercounts it
+  (`func_00112550__3cAI` is identical to retail but reports 56%); record it and move on.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
