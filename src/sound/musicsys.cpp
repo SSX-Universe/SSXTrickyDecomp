@@ -3,6 +3,7 @@
 #include "snd.h"
 #include "snd2.h"
 #include "stdio.h"
+#include "string.h"
 #include "sound/musicsys.h"
 #include "sound/controller.h"
 #include "sound/soundsys.h"
@@ -205,7 +206,39 @@ int func_002235A0(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223648);
+INCLUDE_ASM("sound/musicsys", func_00223648__FPFv_iPFv_vT1);
+#ifdef SKIP_ASM
+extern const char* D_003BB9B4; // the PATH library's source file name and line (its assert information)
+extern int D_003BB9B8;
+typedef void (*tPathHook)();
+extern tPathHook D_003BBAAC;
+extern tPathHook D_00343130;
+extern tPathHook D_00343134;
+
+// Starts the PATH player: clears the 24 slots, installs the library's callbacks and hooks.
+void func_00223648(int (*timerCallback)(), void (*callback)(), void (*shutdown)())
+{
+    for (unsigned int i = 0; i < 24; i++) {
+        D_00343158[i].Handle = -1;
+        D_00343158[i].Stream = -1;
+        D_00343158[i].Request = -1;
+        D_00343158[i].Unknown0C = -1;
+        D_00343158[i].Pending = -1;
+        D_00343158[i].IsBank = 0;
+        D_00343158[i].Stopped = 0;
+        D_00343158[i].Buffer = 0;
+    }
+    D_0034313C = timerCallback;
+    D_00343144 = shutdown;
+    D_00343140 = callback;
+    func_002D0968(callback);
+    func_002CEBE8(func_00223128, 5, 100);
+    D_003BB9B4 = "libs/pathxSND.c";
+    D_003BB9B8 = 381;
+    D_00343130 = D_003BBAAC;
+    D_00343134 = bruh;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_00223710__Fv);
 #ifdef SKIP_ASM
@@ -226,7 +259,36 @@ void func_00223710()
 
 INCLUDE_ASM("sound/musicsys", func_00223780);
 
-INCLUDE_ASM("sound/musicsys", func_00223950);
+INCLUDE_ASM("sound/musicsys", func_00223950__FiiPCcUiScScSc);
+#ifdef SKIP_ASM
+int func_00223B70(int index, int value);
+
+// 88%, see doc/problematic_functions.md
+// Queues a file on a PATH slot, or plays a bank sound on it.
+int func_00223950(int index, int priority, const char* name, unsigned int key, signed char volume, signed char patch,
+                  signed char purge)
+{
+    int result;
+    if (volume >= 0) {
+        D_00343158[index].Unknown24 = volume;
+        func_00223B70(index, volume);
+    }
+    if (D_00343158[index].IsBank) {
+        D_00343158[index].Unknown0C = key + patch - 1;
+        func_002D0908();
+        result = func_002D1718(D_00343158[index].Handle, D_00343158[index].Unknown0C, &D_00343158[index].Unknown24);
+        func_002D0938();
+        D_00343158[index].Stream = result;
+    } else {
+        if (purge) {
+            func_002D2968(D_00343158[index].Handle);
+        }
+        result = func_002D2948(D_00343158[index].Handle, priority, name, key * 4);
+        D_00343158[index].Request = result;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_00223A90__Fii);
 #ifdef SKIP_ASM
@@ -593,7 +655,42 @@ cMusicSys::~cMusicSys()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224CF8);
+INCLUDE_ASM("sound/musicsys", func_00224CF8__9cMusicSysPCc);
+#ifdef SKIP_ASM
+// 86.5%, see doc/problematic_functions.md
+extern const char* D_0034314C; // data/config/music.inf
+
+void cMusicSys::func_00224CF8(const char* section)
+{
+    FileParser file(D_0034314C, 0x10);
+    PlayedSongMask = 0;
+    Unknown36E4 = 0;
+    if (file.FindPartialSection(section)) {
+        file.SkipSectionNames();
+        const char* key = "SONG";
+        while (!file.IsEOF() && func_00225588() < 4) {
+            if (stricmp_(key, file.GetName()) == 0) {
+                char song[0x40];
+                file.AssignString(key, song);
+                char (*name)[0x20] = SongNames;
+                for (int i = 0; i < mNumSongs; i++, name++) {
+                    if (func_002FD7F0(*name, song)) {
+                        PlayedSongMask |= 1 << i;
+                        Unknown36E4++;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if (PlayedSongMask == 0) {
+        PlayedSongMask = 1;
+        Unknown36E4++;
+    }
+    CurrentSong = -1;
+    func_00225660();
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_00224E68);
 
@@ -812,6 +909,24 @@ void cMusicSys::func_002256A0()
 #endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_LoadLoopBank__9cMusicSys);
+#ifdef SKIP_ASM
+void cMusicSys::MUSIC_LoadLoopBank()
+{
+    cMusicStream* stream = mSongInstance;
+    if (stream) {
+        int bank = stream->mBank;
+        if (stream->mNumBankData) {
+            if (stream->mNumBankData == 1 && BANK_Used(bank)) {
+                return;
+            }
+            int index = stream->GetRandomBank();
+            char path[0x100];
+            sprintf(path, "%s%s", Unknown1260, mSongInstance->mLoopData[index]);
+            BANK_AsyncLoad(bank, path, 0x10);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_StartBeatMonitor__9cMusicSysi);
 #ifdef SKIP_ASM

@@ -53,6 +53,8 @@ public:
     ~cStreamSys();
     // Stop a stream's playback and ask whether it is playing (SSX 3's names: STREAM_Purge, STREAM_Playing).
     void STREAM_CreateInstance(int stream, int memflags, int size);
+    // Creates a stream under its own level of play options, with the given volume control.
+    void STREAM_Create(int stream, float* volumeScale, int memflags, int size);
     void STREAM_Purge(int stream);
     int STREAM_Playing(int stream);
     // Unnamed members of the same family, in asm outside the unit: the stream's request count, its time

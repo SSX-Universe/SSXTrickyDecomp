@@ -37,8 +37,8 @@ cSndPlayOpts::~cSndPlayOpts()
     if (mExternalVol) {
         delete[] mExternalVol;
     }
-    if (mMapToMaxVol) {
-        delete[] mMapToMaxVol;
+    if (mCloseOnEnd) {
+        delete[] mCloseOnEnd;
     }
 }
 #endif

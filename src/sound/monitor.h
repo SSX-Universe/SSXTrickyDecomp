@@ -14,8 +14,20 @@ typedef int (cController::*tMonitorCallback)(cMonitorInstance*);
 class cMonitorInstance {
 public:
     ~cMonitorInstance();
+    void Reset(); // disables the slot and clears its countdown (SSX 3's name)
+    // Counts the slot down and runs its callback on controller when it reaches zero (SSX 3's name and signature).
+    void Update(cController* ControlPtr);
 
-    /* 0x00 */ char Unknown00[0x2C];
+    /* 0x00 */ int mEnabled;
+    /* 0x04 */ int mCountReset;
+    /* 0x08 */ int mCountdown;
+    /* 0x0C */ tMonitorCallback mCallback;
+    /* 0x14 */ int mCounter;
+    /* 0x18 */ void* mPtr;
+    /* 0x1C */ int mData1;
+    /* 0x20 */ int mData2;
+    /* 0x24 */ int mData3;
+    /* 0x28 */ int mData4;
 };
 
 // Tracks the sounds started through it. Only the members used by decompiled code are declared.

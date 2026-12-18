@@ -1,4 +1,5 @@
 #include "common.h"
+#include "realmem.h"
 #include "sound/asyncsys.h"
 
 INCLUDE_ASM("sound/asyncsys", __9cAsyncSys14eSOUNDDEF_MODE);
@@ -12,4 +13,13 @@ cAsyncSys::~cAsyncSys()
 }
 #endif
 
-INCLUDE_ASM("sound/asyncsys", func_00208B78);
+INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Init__9cAsyncSysUii);
+#ifdef SKIP_ASM
+void cAsyncSys::ASYNCSYS_Init(unsigned int bufferSize, int memType)
+{
+    if (bufferSize) {
+        mBufferSize = bufferSize;
+        mpBuffer = new ("AsyncSysBuffer", memType) char[bufferSize];
+    }
+}
+#endif

@@ -1,9 +1,32 @@
 #include "common.h"
 #include "realmem.h"
 #include "spch.h"
+#include "filesys.h"
+#include "stdio.h"
+#include "string.h"
 #include "sound/speechsys.h"
 
 INCLUDE_ASM("sound/speechsys", LoadSpeechBank__FPCcPv);
+#ifdef SKIP_ASM
+cSpeechBank* LoadSpeechBank(const char* name, void* data)
+{
+    char path[0x100];
+    int ownsData = data == 0;
+    sprintf(path, "%s.hdr", name);
+    if (data == 0) {
+        if (!func_002C7E38(path)) {
+            return 0;
+        }
+        data = REAL__loadfileadr_(path, 0);
+    }
+    cSpeechBank* bank = new ("SpeechBank", 0) cSpeechBank;
+    bank->mOwnsData = ownsData;
+    bank->mData = data;
+    bank->mBank = func_002BB4F0(data);
+    libc__strcpy_newlib_(bank->mName, name);
+    return bank;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", __11cSpeechBank);
 #ifdef SKIP_ASM
@@ -36,8 +59,30 @@ int cSpeechBank::IsBank(int bank)
 #endif
 
 INCLUDE_ASM("sound/speechsys", __15cSpeechInstanceiiiii);
+#ifdef SKIP_ASM
+// 81.8%, see doc/problematic_functions.md
+cSpeechInstance::cSpeechInstance(int index, int stream, int section, int volControl, int a5)
+{
+    mStream = stream;
+    Unknown004 = a5;
+    mNumSlots = 0;
+    mNumBanks = 0;
+    Unknown348 = 0;
+    Unknown34C = 0;
+    Unknown350 = 0;
+    Unknown354 = 0;
+    Unknown368 = 0;
+    Unknown008[0] = 0;
+    for (int i = 0; i < 4; i++) {
+        mSlots[i].mData = 0;
+        mSlots[i].mLoaded = 0;
+    }
+    D_00343700->STREAM_Create(mStream, reinterpret_cast<float*>(volControl), 0, 0x20000);
+    LoadConfig(index, section);
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00227D70);
+INCLUDE_ASM("sound/speechsys", LoadConfig__15cSpeechInstanceii);
 
 INCLUDE_ASM("sound/speechsys", _$_15cSpeechInstance);
 #ifdef SKIP_ASM
@@ -170,7 +215,21 @@ cSpeechSys::~cSpeechSys()
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_00228830);
+INCLUDE_ASM("sound/speechsys", SPEECH_Init__10cSpeechSys);
+#ifdef SKIP_ASM
+void bxLogPrint(char* format, ...);
+
+void cSpeechSys::SPEECH_Init()
+{
+    int sampleDataRate = func_002BAE08(0x5622, 0x10, 1);
+    int random = SndRand();
+    bxLogPrint("SPCH_Init: rNum=%d\n", random);
+    func_002BAF38(findSpeechBank, random, sampleDataRate);
+    int size = func_002BB090(300);
+    mBankMem = REAL__MEM_alloc("bank mem", size, 0);
+    func_002BB098(300, mBankMem);
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_002288D8__10cSpeechSys);
 #ifdef SKIP_ASM

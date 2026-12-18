@@ -11,7 +11,11 @@ class cBankSys : public cBankManager {
 public:
     cBankSys(int MaxBanks, eSOUNDDEF_MODE audioMode);
     ~cBankSys();
-    virtual void func_0020D0D0(); // slot 12, the one new virtual
+    // Slot 12, the one new virtual (SSX 3's name; its body is SFX_Begin then SFX_End): opens a level of play options
+    // for the bank's patch and plays it, returning the sound's handle.
+    virtual int SFX_Play2D(int Bank, int Patch);
+    // Plays the current play-options level's patch and closes the level (SSX 3's name; not decompiled).
+    int SFX_End();
 
     /* 0xA40 */ int* mBank; // the bank of each play-options level ("mBank" is its allocation tag)
     /* 0xA44 */ int* mPatch; // the patch of each level

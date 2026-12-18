@@ -50,7 +50,8 @@ public:
     /* 0x00C */ float* mpVolControl;
     /* 0x010 */ signed char mVolume;
     /* 0x014 */ int mFadingOut;
-    /* 0x018 */ char Unknown018[0xE0];
+    /* 0x018 */ char Unknown018[0x40];
+    /* 0x058 */ char mLoopData[5][0x20]; // the loop bank file names, mNumBankData of them
     /* 0x0F8 */ unsigned int mNumBankData;
     /* 0x0FC */ int mTransitioning; // while a loop bank is loading or the beat monitor runs
     /* 0x100 */ float mBPM; // divides 60.0f in GetBeatLength: a tempo in beats per minute
@@ -100,9 +101,11 @@ public:
     void MUSIC_Stop();
     void MUSIC_LoadLoopBank();
     void MUSIC_QueueBeat(cMusicStream* stream);
+    void func_00224CF8(const char* section); // marks the songs the section of music.inf lists as played
 
     /* 0xA54 */ FileParser mParser; // reads data/config/music.inf
-    /* 0x1260 */ char Unknown1260[0x36E0 - 0x1260];
+    /* 0x1260 */ char Unknown1260[0x12E0 - 0x1260];
+    /* 0x12E0 */ char SongNames[(0x36E0 - 0x12E0) / 0x20][0x20];
     /* 0x36E0 */ int mNumSongs;
     /* 0x36E4 */ int Unknown36E4;
     /* 0x36E8 */ int CurrentSong;

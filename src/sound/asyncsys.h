@@ -35,14 +35,15 @@ public:
     void ASYNCSYS_QueueLoad(int userHandle, char* pFilename, int allocLocation, int memflags);
     void ASYNCSYS_Cancel(int bankID);
     void func_00208C48();
+    void ASYNCSYS_Init(unsigned int bufferSize, int memType); // allocates the load buffer
 
     /* 0x8E4 */ char Unknown8E4[0x10C];
     /* 0x9F0 */ cCircBuffer mUserHandle;
     /* 0xA00 */ cCircBuffer mFilenameIndex;
     /* 0xA10 */ cCircBuffer mMemType;
     /* 0xA20 */ cCircBuffer mMainMemFlags;
-    /* 0xA30 */ int Unknown0A30;
-    /* 0xA34 */ int Unknown0A34;
+    /* 0xA30 */ char* mpBuffer;
+    /* 0xA34 */ unsigned int mBufferSize;
 };
 
 // The one loader, set by the constructor.

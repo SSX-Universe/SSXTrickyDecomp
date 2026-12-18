@@ -1,4 +1,5 @@
 #include "common.h"
+#include "math/vector.h"
 #include "sound/controller.h"
 
 INCLUDE_ASM("sound/crowdsys", func_0021EFB0__14tCrowdInstance);
@@ -68,8 +69,54 @@ void tCrowdInstance::func_00220338(float fadeTime)
 #endif
 
 INCLUDE_ASM("sound/crowdsys", func_002203A8__14tCrowdInstancei);
+#ifdef SKIP_ASM
+// 87.4%, see doc/problematic_functions.md
+void tCrowdInstance::func_002203A8(int intensity)
+{
+    func_00220720();
+    if (mNumCrowdObjects != 0) {
+        mAmbientCheerIntensity = intensity;
+        tCrowdLevelData* data = &D_00343120->CrowdData[intensity];
+        mSwellTime = data->mAttack + data->mDecay;
+        char* name = data->mTrick.GetRandom();
+        if (name) {
+            D_00343120->MIDI_Open(mBank, name);
+            D_00343120->OPTS_Position(mPosition);
+            D_00343120->OPTS_Vol(mVolume);
+            D_00343120->OPTS_VolControl(mVolControl);
+            D_00343120->OPTS_ExternalVol(1);
+            D_00343120->OPTS_Viewport(mViewPort);
+            mHandle = D_00343120->MIDI_Play();
+            mLevel = intensity + 1;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", func_00220538__14tCrowdInstancei);
+#ifdef SKIP_ASM
+// 87.4%, see doc/problematic_functions.md
+void tCrowdInstance::func_00220538(int intensity)
+{
+    func_00220720();
+    if (mNumCrowdObjects != 0) {
+        mAmbientCheerIntensity = intensity;
+        tCrowdLevelData* data = &D_00343120->CrowdData[intensity];
+        mSwellTime = data->mAttack + data->mDecay;
+        char* name = data->mFall.GetRandom();
+        if (name) {
+            D_00343120->MIDI_Open(mBank, name);
+            D_00343120->OPTS_Position(mPosition);
+            D_00343120->OPTS_Vol(mVolume);
+            D_00343120->OPTS_VolControl(mVolControl);
+            D_00343120->OPTS_ExternalVol(1);
+            D_00343120->OPTS_Viewport(mViewPort);
+            mHandle = D_00343120->MIDI_Play();
+            mLevel = ~intensity;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", func_002206C8__14tCrowdInstance);
 #ifdef SKIP_ASM
@@ -261,7 +308,14 @@ void cCrowdSys::func_002210C8(int instance)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_002210E8);
+INCLUDE_ASM("sound/crowdsys", CROWD_Open__9cCrowdSys);
+#ifdef SKIP_ASM
+// 75.4%, see doc/problematic_functions.md
+void cCrowdSys::CROWD_Open()
+{
+    OPTS_Open();
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", CROWD_Play__9cCrowdSysi);
 #ifdef SKIP_ASM
@@ -319,7 +373,28 @@ int cCrowdSys::func_002213F8(int instance)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_00221428);
+INCLUDE_ASM("sound/crowdsys", func_00221428__Fv);
+#ifdef SKIP_ASM
+// 93.8%, see doc/problematic_functions.md
+// The static initialiser of three t3Vector globals (the same three as banksys's func_0020CDB0), listed in the
+// constructor table.
+extern t3Vector D_003D2A38;
+extern t3Vector D_003D2A48;
+extern t3Vector D_003D2A58;
+
+void func_00221428()
+{
+    D_003D2A58.Vector.X = 1.0f;
+    D_003D2A58.Vector.Y = 0.0758f;
+    D_003D2A58.Vector.Z = 0.002f;
+    D_003D2A48.Vector.X = 1.0f;
+    D_003D2A48.Vector.Y = 0.4746f;
+    D_003D2A48.Vector.Z = 0.0f;
+    D_003D2A38.Vector.X = 1.0f;
+    D_003D2A38.Vector.Y = 0.9645f;
+    D_003D2A38.Vector.Z = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("sound/crowdsys", BANKMONITOR_DestroyAll__9cCrowdSysPM11cControllerFP11cControllerP20cBankMonitorInstancef_v);
 #ifdef SKIP_ASM

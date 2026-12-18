@@ -17,6 +17,9 @@ public:
     /* 0x88 */ int mOwnsData; // nonzero: mData is freed with the bank
 };
 
+// The speech library's callback for a sample request: the bank holding it, or -1.
+int findSpeechBank(int request);
+
 // Loads a speech bank, or returns 0.
 cSpeechBank* LoadSpeechBank(const char* name, void* data);
 
@@ -27,6 +30,7 @@ class cSpeechSys : public cMusicSys {
 public:
     cSpeechSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode); // not decompiled yet; declared for the base
     ~cSpeechSys();
+    void SPEECH_Init(); // starts the speech library and gives it its bank memory
     void func_002288D8();
     int func_00228958(int index);
     void func_00228998();
@@ -47,7 +51,8 @@ extern int D_00343704;
 // decompiled code uses is declared.
 class cSpeechInstance {
 public:
-    cSpeechInstance(int a1, int stream, int a3, int a4, int a5); // not decompiled yet; declared for func_00228A00
+    cSpeechInstance(int index, int stream, int section, int volControl, int a5);
+    void LoadConfig(int index, int section); // reads the channel's section of the speech config (not decompiled)
     ~cSpeechInstance();
     int func_002282E0();
     void func_00228370(int value);
