@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_001F9E50(void* value); // takes the application's member at 0x728 (unnamed)
+void* func_001F9E50(void* base, int index); // record 'index' (0x1C bytes each, from base + 8) of the application's member at 0x728 (unnamed); a negative index gives a fixed default record
 
 #ifdef __cplusplus
 }

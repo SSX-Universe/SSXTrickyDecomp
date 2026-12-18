@@ -79,6 +79,13 @@ public:
     void func_002355C8();
     void func_002356F0(int value);
     void func_00231398(int value);
+    // Called by the in-game overlays with the sound system object.
+    void func_002138F0();
+    void func_00213B38();
+    void func_00213D60();
+    void func_00213F88();
+    void func_002141D0();
+    void func_00228D10(int value);
 
     /* 0x382C */ char Unknown382C[0x4];
     /* 0x3830 */ int Unknown3830;

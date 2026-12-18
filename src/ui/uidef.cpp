@@ -249,12 +249,13 @@ void cFE3DThing::unknownSlot7()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", func_002AC4B0__Fv);
+INCLUDE_ASM("ui/uidef", func_002AC4B0__FPvi);
 #ifdef SKIP_ASM
 // 32%, see doc/problematic_functions.md
-void func_002AC4B0()
+// A member of an object the callers pass in a0 (not used here); the record index is the second argument.
+void* func_002AC4B0(void* object, int index)
 {
-    func_001F9E50(static_cast<cApplication*>(D_00337C58)->Unknown728);
+    return func_001F9E50(static_cast<cApplication*>(D_00337C58)->Unknown728, index);
 }
 #endif
 

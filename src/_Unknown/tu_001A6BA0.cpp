@@ -1,13 +1,54 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "tu_001A6BA0.h"
+#pragma implementation "tu_001A6BA0_lesson.h"
 #endif
 #include "ai/ai.h"
 #include "_Unknown/tu_001A6BA0.h"
+#include "_Unknown/tu_001A6BA0_lesson.h"
+#include "_Unknown/tu_001A6BA0_callees.h"
+#include "sound/bxaudio.h"
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A6BA0);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A6BA0__FiPUs);
+#ifdef SKIP_ASM
+// 92.8%, see doc/problematic_functions.md
+// Writes a time in hundredths of a second as text: a fixed text for 50000, another for a negative time.
+void func_001A6BA0(int time, unsigned short* out)
+{
+    if (time == 50000) {
+        func_0017CE38(out, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x15D));
+    } else if (time < 0) {
+        func_0017CE38(out, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x18C));
+    } else if (time > 359999) {
+        func_0017CCB8(out, "59:59.99");
+    } else {
+        int seconds = time / 100;
+        int minutes = seconds / 60;
+        func_0017CE70(out, "%d:%02d.%02d", minutes, seconds - minutes * 60, time % 100);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A6C90);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A6C90__FiPUs);
+#ifdef SKIP_ASM
+// 93.8%, see doc/problematic_functions.md
+// Writes a time in hundredths of a second as text, with a minus sign for a negative one.
+void func_001A6C90(int time, unsigned short* out)
+{
+    if (time > 359999) {
+        func_0017CCB8(out, "59:59.99");
+    } else if (time >= 0) {
+        int seconds = time / 100;
+        int minutes = seconds / 60;
+        func_0017CE70(out, "%d:%02d.%02d", minutes, seconds - minutes * 60, time % 100);
+    } else {
+        time = -time;
+        int seconds = time / 100;
+        int minutes = seconds / 60;
+        func_0017CE70(out, "-%d:%02d.%02d", minutes, seconds - minutes * 60, time % 100);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A6D38);
 
@@ -273,41 +314,384 @@ void func_001A82E0()
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A82E8);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8628);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8628__Fv);
+#ifdef SKIP_ASM
+void func_001A8628()
+{
+    D_00343050->func_002138F0();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8638);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8638__Fv);
+#ifdef SKIP_ASM
+void func_001A8638()
+{
+    D_00343050->func_00213B38();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8648);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8648__Fv);
+#ifdef SKIP_ASM
+void func_001A8648()
+{
+    D_00343050->func_00213D60();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8658);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8658__Fv);
+#ifdef SKIP_ASM
+void func_001A8658()
+{
+    D_00343050->func_00213F88();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8668);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8668__Fv);
+#ifdef SKIP_ASM
+void func_001A8668()
+{
+    D_00343050->func_002138F0();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8678);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8678__Fv);
+#ifdef SKIP_ASM
+void func_001A8678()
+{
+    D_00343050->func_002141D0();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8688);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8688__14cScreenOverlayi);
+#ifdef SKIP_ASM
+// 82.1%, see doc/problematic_functions.md
+// Reads the buttons newly pressed on a pad (the first one with a player when pad is negative).
+int cScreenOverlay::func_001A8688(int pad)
+{
+    if (pad < 0) {
+        int i = 0;
+        if (D_00337C58->Pads->NumPads > 0) {
+            do {
+                if (D_00337C58->Unknown730->Unknown1C->func_00110F28(i) && D_00337C58->Pads->func_0017A898(i)) {
+                    pad = i;
+                    break;
+                }
+                i++;
+            } while (i < D_00337C58->Pads->NumPads);
+        }
+        if (pad < 0) {
+            return 0;
+        }
+    }
+    cPadDevice* device = D_00337C58->Pads->GetPad(pad);
+    int pressed = device->Unknown10 & ~device->Unknown0C;
+    if (pressed) {
+        Unknown1C = 0;
+        Unknown20 = 0;
+    }
+    device->Unknown0C |= device->Unknown10 & pressed;
+    D_003381E0 = device;
+    return pressed;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A87A0);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A87A0__14cScreenOverlayi);
+#ifdef SKIP_ASM
+// 83.3%, see doc/problematic_functions.md
+// Reads the buttons held on a pad (the first one with a player holding what was held last when pad is negative),
+// repeating them after a delay.
+int cScreenOverlay::func_001A87A0(int pad)
+{
+    if (pad < 0) {
+        int i = 0;
+        if (D_00337C58->Pads->NumPads > 0) {
+            do {
+                if (D_00337C58->Unknown730->Unknown1C->func_00110F28(i)) {
+                    int held = D_00337C58->Pads->GetPad(i)->Unknown10;
+                    if (held != 0 && held == Unknown20) {
+                        pad = i;
+                        break;
+                    }
+                }
+                i++;
+            } while (i < D_00337C58->Pads->NumPads);
+        }
+        if (pad < 0) {
+            Unknown1C = 0;
+            Unknown20 = 0;
+            return 0;
+        }
+    }
+    cPadDevice* device = D_00337C58->Pads->GetPad(pad);
+    int buttons = device->Unknown10;
+    if (buttons != 0 && buttons == Unknown20) {
+        Unknown1C = Unknown1C + 1;
+        if (Unknown1C < 61) {
+            if (Unknown1C % 12) {
+                buttons = 0;
+            }
+        } else if (Unknown1C & 1) {
+            buttons = 0;
+        }
+    } else {
+        Unknown20 = buttons;
+        Unknown1C = 0;
+    }
+    D_003381E0 = device;
+    return buttons;
+}
+#endif
 
 void cScreenOverlay::func_001A88F8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8900);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", __16cBackdropOverlay);
+#ifdef SKIP_ASM
+// 92.4%, see doc/problematic_functions.md
+cBackdropOverlay::cBackdropOverlay()
+{
+    Unknown58 = 0.65f;
+    Unknown70 = 1.0f;
+    Unknown90 = 1;
+    Unknown328 = 0;
+    Unknown60 = 1;
+    Unknown38 = 0.0f;
+    Unknown3C = 0.0f;
+    Unknown40 = 0.0f;
+    Unknown48 = 0.0f;
+    Unknown4C = 0.0f;
+    Unknown50 = 0.65f;
+    Unknown54 = 0.0f;
+    Unknown64 = 0.0f;
+    Unknown68 = 0.0f;
+    Unknown6C = 0.0f;
+    Unknown74 = 0.0f;
+    Unknown5C = 0.0f;
+    Unknown7C = 1;
+    Unknown80 = 0.0f;
+    Unknown84 = 0.0f;
+    Unknown88 = 0.0f;
+    Unknown8C = 0.0f;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A89B0);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A89B0__16cBackdropOverlayfi);
+#ifdef SKIP_ASM
+// 94.8%, see doc/problematic_functions.md
+void cBackdropOverlay::func_001A89B0(float value, int bits)
+{
+    Unknown60 = Unknown60 | bits;
+    if (Unknown60 & 2) {
+        Unknown50 = 0.0f;
+        Unknown54 = 0.034f;
+        Unknown58 = value;
+    }
+    int flags = Unknown60;
+    if (flags & 8) {
+        Unknown38 = -640.0f;
+        Unknown3C = 90.0f;
+        Unknown40 = -5.0f;
+        Unknown44 = 10.0f;
+    } else if (flags & 4) {
+        Unknown38 = 640.0f;
+        Unknown3C = -90.0f;
+        Unknown40 = 5.0f;
+        Unknown44 = -10.0f;
+    }
+    if (flags & 0x10) {
+        Unknown48 = -480.0f;
+        Unknown4C = 20.0f;
+    } else if (flags & 0x20) {
+        Unknown48 = 480.0f;
+        Unknown4C = -20.0f;
+    }
+    if (flags & 0x40) {
+        Unknown5C = value;
+        Unknown2C = 60.0f;
+        Unknown30 = 13.0f;
+        Unknown34 = 500.0f;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8AD8);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8AD8__16cBackdropOverlayfi);
+#ifdef SKIP_ASM
+// 94.7%, see doc/problematic_functions.md
+void cBackdropOverlay::func_001A8AD8(float value, int bits)
+{
+    Unknown78 = value;
+    Unknown7C = Unknown7C | bits;
+    if (Unknown7C & 2) {
+        Unknown70 = 0.0f;
+        Unknown74 = 0.034f;
+    }
+    int flags = Unknown7C;
+    if (flags & 8) {
+        Unknown64 = -640.0f;
+        Unknown68 = 10.0f;
+        Unknown6C = 0.0f;
+    } else if (flags & 4) {
+        Unknown64 = 640.0f;
+        Unknown68 = -90.0f;
+        Unknown6C = 5.0f;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8B70);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8B70__16cBackdropOverlayi);
+#ifdef SKIP_ASM
+// 92.3%, see doc/problematic_functions.md
+void cBackdropOverlay::func_001A8B70(int bits)
+{
+    Unknown90 = Unknown90 | bits;
+    if (Unknown90 & 2) {
+        Unknown80 = -850.0f;
+        Unknown84 = 25.0f;
+    }
+    if (Unknown90 & 4) {
+        Unknown88 = -680.0f;
+        Unknown8C = 16.0f;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8BD8);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A88F8__16cBackdropOverlay);
+#ifdef SKIP_ASM
+void cBackdropOverlay::func_001A88F8()
+{
+    Unknown94.func_001F12D0();
+    if (Unknown60 != 1) {
+        func_001A8C50();
+    }
+    if (Unknown7C != 1) {
+        func_001A8E10();
+    }
+    if (Unknown90 != 1) {
+        func_001A8F28();
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8C50);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8C50__16cBackdropOverlay);
+#ifdef SKIP_ASM
+// 94.1%, see doc/problematic_functions.md
+void cBackdropOverlay::func_001A8C50()
+{
+    int flags = Unknown60;
+    if (flags & 2) {
+        Unknown50 = Unknown50 + Unknown54;
+        if (Unknown50 < 0.0f) {
+            Unknown50 = 0.0f;
+            Unknown54 = 0.0f;
+        }
+        if (Unknown58 < Unknown50) {
+            Unknown50 = Unknown58;
+            Unknown54 = 0.0f;
+        }
+    }
+    Unknown38 = Unknown38 + Unknown3C;
+    Unknown3C = Unknown3C + Unknown40;
+    if (flags & 8) {
+        if (Unknown38 > 0.0f) {
+            Unknown38 = 0.0f;
+            Unknown3C = 0.0f;
+            Unknown40 = 0.0f;
+        }
+        if (Unknown3C < Unknown44) {
+            Unknown3C = Unknown44;
+        }
+    } else if (flags & 4) {
+        if (Unknown38 < 0.0f) {
+            Unknown38 = 0.0f;
+            Unknown3C = 0.0f;
+            Unknown40 = 0.0f;
+        }
+        if (Unknown44 < Unknown3C) {
+            Unknown3C = Unknown44;
+        }
+    }
+    if (flags & 0x10) {
+        Unknown48 = Unknown48 + Unknown4C;
+        if (Unknown48 > 0.0f) {
+            Unknown48 = 0.0f;
+            Unknown4C = 0.0f;
+        }
+    } else if (flags & 0x20) {
+        Unknown48 = Unknown48 + Unknown4C;
+        if (Unknown48 < 0.0f) {
+            Unknown48 = 0.0f;
+            Unknown4C = 0.0f;
+        }
+    }
+    if (Unknown5C > 0.0f) {
+        Unknown5C = Unknown5C - 1.0f;
+        return;
+    }
+    if (flags & 0x40) {
+        Unknown2C = Unknown2C + Unknown30;
+        if (Unknown34 < Unknown2C) {
+            Unknown2C = Unknown34;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8E10);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8E10__16cBackdropOverlay);
+#ifdef SKIP_ASM
+// 85.9%, see doc/problematic_functions.md
+void cBackdropOverlay::func_001A8E10()
+{
+    if (Unknown78 > 0.0f) {
+        Unknown70 = 0.0f;
+        Unknown78 = Unknown78 - 1.0f;
+    } else {
+        int flags = Unknown7C;
+        if (flags & 2) {
+            Unknown70 = Unknown70 + Unknown74;
+            if (Unknown70 < 0.0f) {
+                Unknown70 = 0.0f;
+                Unknown74 = 0.0f;
+            }
+            if (Unknown70 > 1.0f) {
+                Unknown70 = 1.0f;
+                Unknown74 = 0.0f;
+            }
+        }
+        Unknown64 = Unknown64 + Unknown68;
+        Unknown68 = Unknown68 + Unknown6C;
+        if (((flags & 8) && Unknown64 > 0.0f) || ((flags & 4) && Unknown64 < 0.0f)) {
+            Unknown64 = 0.0f;
+            Unknown68 = 0.0f;
+            Unknown6C = 0.0f;
+        }
+    }
+    reinterpret_cast<tOverlayTarget*>(Unknown04)->Unknown20 = Unknown64;
+    reinterpret_cast<tOverlayTarget*>(Unknown08)->Unknown20 = Unknown64;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8F28);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8F28__16cBackdropOverlay);
+#ifdef SKIP_ASM
+void cBackdropOverlay::func_001A8F28()
+{
+    int flags = Unknown90;
+    if (flags & 2) {
+        Unknown80 = Unknown80 + Unknown84;
+        if (Unknown80 > 0.0f) {
+            Unknown80 = 0.0f;
+            Unknown84 = 0.0f;
+        }
+    }
+    if (flags & 4) {
+        Unknown88 = Unknown88 + Unknown8C;
+        if (Unknown88 > 0.0f) {
+            Unknown88 = 0.0f;
+            Unknown8C = 0.0f;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001A8FA0);
 
@@ -327,7 +711,7 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001AA090);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001AA268);
 
-void func_001AA628()
+void cBackdropOverlay::func_001C0050(int arg)
 {
 }
 
@@ -456,7 +840,13 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001AF470);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001AF720);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001AF940);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001AF940__Fv);
+#ifdef SKIP_ASM
+void func_001AF940()
+{
+    D_00343050->func_00228D10(0);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001AF950);
 
@@ -496,7 +886,13 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B3F50);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B4120);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B4240);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B4240__Fv);
+#ifdef SKIP_ASM
+void func_001B4240()
+{
+    D_00343050->func_00228D10(0);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B4250);
 
@@ -516,7 +912,13 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B5BF8);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B5EF8);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B6458);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B6458__Fv);
+#ifdef SKIP_ASM
+void func_001B6458()
+{
+    D_00343050->func_00228D10(0);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B6468);
 
@@ -528,7 +930,13 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B6B90);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B6D60);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B7068);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B7068__Fv);
+#ifdef SKIP_ASM
+void func_001B7068()
+{
+    D_00343050->func_00228D10(0);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B7078);
 
@@ -538,9 +946,15 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B7D98);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B81B8);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001B8548);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C0060__14cLessonOverlay);
+#ifdef SKIP_ASM
+void cLessonOverlay::func_001C0060()
+{
+    func_0014C098(D_00337C58->Unknown730->LessonMan, this);
+}
+#endif
 
-void func_001B8560()
+void cLessonControllerOverlay::func_001C0060()
 {
 }
 
@@ -576,7 +990,13 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BA200);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BA208);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BA2F0);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BA2F0__Fv);
+#ifdef SKIP_ASM
+void func_001BA2F0()
+{
+    D_00343050->func_00228D10(0);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BA300);
 
@@ -648,21 +1068,21 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BE2C8);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", __tf25cPointDistributionOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BE450);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", _$_24cLessonControllerOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BE468);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", __24cLessonControllerOverlay);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", __tf24cLessonControllerOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BE4F0);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", _$_14cLessonOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BE508);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", __14cLessonOverlay);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", __tf14cLessonOverlay);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", _$_17cBlackFadeOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BE5A8);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", __17cBlackFadeOverlay);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", __tf17cBlackFadeOverlay);
 
@@ -670,7 +1090,7 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C0050__20cPopAsyncLoadOverlayi);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", _$_20cPopAsyncLoadOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BE650);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", __20cPopAsyncLoadOverlay);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", __tf20cPopAsyncLoadOverlay);
 
@@ -680,13 +1100,13 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C01C8__17cPopFinishOverlay);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", _$_17cPopFinishOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BE700);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", __17cPopFinishOverlay);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", __tf17cPopFinishOverlay);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", _$_17cCountdownOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BE7A0);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", __17cCountdownOverlay);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", __tf17cCountdownOverlay);
 
@@ -814,15 +1234,15 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BFE00);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BFF08);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BFF68);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BFF68__C16cBackdropOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BFF78);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", _$_16cBackdropOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001BFFC8);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", __tf16cBackdropOverlay);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C0018__C14cScreenOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C0020);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C0020__14cScreenOverlayi);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C0040__14cScreenOverlay);
 
@@ -834,7 +1254,7 @@ INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C0058__14cScreenOverlay);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C0060__14cScreenOverlay);
 
-INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C0068);
+INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C0068__14cScreenOverlayiffiff);
 
 INCLUDE_ASM("_Unknown/tu_001A6BA0", func_001C00D8__C14cScreenOverlay);
 
