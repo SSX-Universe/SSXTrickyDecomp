@@ -134,3 +134,4 @@ link-order position agree.
 | `tu_00265ED8` | cFE3DCharacter, cBdrLoad | none in SSX 3 | RTTI; `src/fe/fe3dcharacter.h` |
 | `tu_002AD250`, `tu_00269388`, `tu_0026FAA0` | cFE3DWidget's own code, the FE3D list operators | none in SSX 3 | RTTI |
 | `tu_001617A0` | the game-data table D_0032B390 (`tAIUnknownTable`: roster at 0x27DC, slots at 0x30FC, replay buffer at 0x36FC) | not looked for in SSX 3 yet | `src/main/gamedata.h` |
+| `tu_0018F020` | the replay (`cAIUnknown40` at game+0x40 is SSX 3's `cReplay`; strings "Frame Block", "ReplayCache", "WriteBlock"; same state enumeration) | SSX 3 `replay/replay`, `frame`, `frameptr`, `replaycache` (older layout: no vtable on the frame block, cache inline) | `src/replay/` |

@@ -172,6 +172,10 @@ More levers that matched partials here:
 - A wrapper that calls and then returns (`jal`, not a tail `j`) is `int f() { return callee(); }` with a `bool`
   callee: GCC 2.9 tail-calls only when the return modes match (an `int` or `void` callee tail-calls).
 - A local `int t[10] = {...}` reproduces a stack copy of a rodata table.
+- A `switch` whose jump table splat keeps whole needs every value listed as a case, even those that only
+  `break` (replay `updateControlCmd`: cases 3 and 5-13).
+- Count-down loops that test after the decrement are `do { ...; n--; p++; } while (n >= 0)`.
+- Retail source has dead stores (`func_001932F8` matches only with its second `Unknown18 = 0`); keep them.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
