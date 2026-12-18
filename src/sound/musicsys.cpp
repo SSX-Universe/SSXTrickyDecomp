@@ -423,11 +423,11 @@ void cMusicStream::func_00224470(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224488__12cMusicStream);
+INCLUDE_ASM("sound/musicsys", func_00224488__12cMusicStreami);
 #ifdef SKIP_ASM
-void cMusicStream::func_00224488()
+void cMusicStream::func_00224488(int arg)
 {
-    func_002C1288(mHandle);
+    func_002C1288(mHandle, arg);
 }
 #endif
 
@@ -692,7 +692,7 @@ void cMusicSys::func_00224CF8(const char* section)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224E68);
+INCLUDE_ASM("sound/musicsys", func_00224E68__9cMusicSysPCciPf);
 
 INCLUDE_ASM("sound/musicsys", func_00225090);
 
@@ -765,12 +765,12 @@ void cMusicSys::func_00225380(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002253E8__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", func_002253E8__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::func_002253E8()
+void cMusicSys::func_002253E8(int arg)
 {
     if (mSongInstance) {
-        mSongInstance->func_00224488();
+        mSongInstance->func_00224488(arg);
     }
 }
 #endif

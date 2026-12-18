@@ -38,6 +38,7 @@ public:
     virtual void MONITOR_Update(); // the vtable's one new slot
     // Starts a callback that runs after time (ms) and each time it asks for (SSX 3's name and argument layout).
     void MONITOR_Create(int time, tMonitorCallback callback, void* ptr, int a, int b, int c, int d);
+    void MONITOR_DestroyAll(); // resets every slot (SSX 3's name for the same job)
     void MONITOR_DestroyAll(tMonitorCallback callback); // frees every slot that would call callback
 
     /* 0x80 */ volatile int mCounter;
