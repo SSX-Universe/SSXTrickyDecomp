@@ -27,7 +27,8 @@ objects (`./configure.py -c --objects && ninja`).
    ```
    A repeated parameter type is written `T<n>`, where n is the index of the earlier parameter. Members count
    `this` as 0, so `f(const char*, const char*)` is `f__FPCcT0` as a free function and `f__3FooPCcT1` as a member.
-   Static data members mangle as `_<class>$<member>` (`_8t4Matrix$Identity`). Float arguments don't use up integer
+   Static data members mangle as `_<class>$<member>` (`_8t4Matrix$Identity`); static member functions as
+   `name__<len><class><args>` with no `F` or `v` (`_timerFunction__16cPS2ExecutionMan`). Float arguments don't use up integer
    argument registers (`f(float, cX*)` passes the pointer in a1 after `this` in a0).
    Define functions in address order: two empty virtuals defined in swapped order changed the vtable and the link.
    Vectors: a 16-byte copy compiles to `lq`/`sq` only through the 128-bit `tQuadWord` type (`src/math/vector.h`,
