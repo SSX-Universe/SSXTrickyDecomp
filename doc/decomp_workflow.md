@@ -199,6 +199,10 @@ More levers that matched partials here:
   shared one.
 - `new ("tag", 0x10) T(a, b)` reproduces `REAL__MEM_alloc` with the flag, the memset and a null-checked
   conversion to a second base.
+- GCC 2.9 mangling repeats builtin types (`iiffff`); only class and pointer types become `T<n>`/`N<n><n>`.
+- Inline `Foo() {}` declared before `virtual ~Foo() {}` gives the retail emission order dtor, ctor, `__tf`.
+- String literals show as `.rodata` relocations against retail's `D_xxxx` in objdiff and count as diffs
+  until the rodata is split.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
