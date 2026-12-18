@@ -180,6 +180,12 @@ More levers that matched partials here:
 - A guarded call with a `return 0` tail is `if (x != -1) return f(x); return 0;`, not a `result` local.
 - Type-info functions that `tools/rtti_extract.py` misses (never named) still name classes: follow a
   constructor's vtable store to slot 0 and read the `__rtti_class` name string (how `cBoarder` was found).
+- `{ call(); return; }` inside an `if` that has code after it tail-calls (`j`); retail's `jal` + `b` comes
+  from `if (...) call(); else ...`.
+- `~Derived() {}` inline in the class gives retail's "store vptr, `j` base destructor" stubs.
+- `0xFFFFFFFF` built with `lui`/`ori` (not `addiu -1`) is an `unsigned int` variable.
+- Moving a C++-only function (no INCLUDE_ASM) into a header as an inline: put an INCLUDE_ASM line back, or
+  the matching build loses it.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
