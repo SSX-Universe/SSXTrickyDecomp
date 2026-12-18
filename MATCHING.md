@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,270 | 32.94% |
-| Partial | 342 | 4.96% |
-| Not started | 4,279 | 62.10% |
+| Matching | 2,271 | 32.96% |
+| Partial | 348 | 5.05% |
+| Not started | 4,272 | 61.99% |
 | **Total** | **6,891** | |
 
-Code matched: 128,648 of 1,611,616 bytes (7.98%).
+Code matched: 128,904 of 1,611,616 bytes (8.00%).
 
 Not counted above: 2,310 functions (544,660 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -32,8 +32,8 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `sound/bxaudio` | descriptive | 115 | 20 | 66 | 201 |
 | `ui/overlayman` | descriptive | 112 | 19 | 166 | 297 |
 | `util/menu` |  | 115 | 12 | 68 | 195 |
-| `main/memcard` |  | 119 | 5 | 7 | 131 |
-| `ai/boarder` | descriptive | 86 | 28 | 108 | 222 |
+| `main/memcard` |  | 120 | 6 | 5 | 131 |
+| `ai/boarder` | descriptive | 86 | 29 | 107 | 222 |
 | `main/courseresolve_common` | descriptive | 93 | 9 | 11 | 113 |
 | `render/ps2graphicsman` |  | 76 | 26 | 103 | 205 |
 | `ui/uidef` |  | 81 | 4 | 32 | 117 |
@@ -60,10 +60,10 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `sound/streamsys` |  | 21 | 6 | 1 | 28 |
 | `ai/aistate` |  | 20 | 6 | 7 | 33 |
 | `_Unknown/tu_002AD250` | placeholder | 21 | 2 | 3 | 26 |
+| `fe/fe3dstates_options` | descriptive | 13 | 10 | 68 | 91 |
 | `render/ps2bezierman` |  | 17 | 4 | 4 | 25 |
 | `sound/bankmanager` |  | 17 | 3 | 0 | 20 |
 | `sound/speechsys` |  | 16 | 4 | 2 | 22 |
-| `fe/fe3dstates_options` | descriptive | 13 | 6 | 72 | 91 |
 | `input/input` |  | 14 | 4 | 2 | 20 |
 | `ai/ai` |  | 11 | 6 | 6 | 23 |
 | `sound/midisys` |  | 11 | 5 | 2 | 18 |
@@ -1297,7 +1297,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `ai/boarder` (descriptive)
 
-86 matching, 28 partial, 108 not started (222 total)
+86 matching, 29 partial, 107 not started (222 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1402,6 +1402,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarder::func_0011E9D8` | Partial | 90.00% | 40 |
 | `cBoarder::func_0011F2A0` | Partial | 88.64% | 176 |
 | `cBoarder::func_00118068(int, int)` | Partial | 88.60% | 40 |
+| `cBoarder::func_0011B018(float)` | Partial | 87.88% | 480 |
 | `cBoarder::func_0011D7B0` | Partial | 87.50% | 128 |
 | `cBoarder::func_0011E6F8(int)` | Partial | 87.39% | 424 |
 | `cBoarder::func_0011B1F8` | Partial | 86.11% | 336 |
@@ -1425,7 +1426,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cApplication::InitLocale` | Matching | 100.00% | 112 |
 | `cAppMan::~cAppMan(void)` | Matching | 100.00% | 40 |
 | `cAppMan::cAppMan(cExecutionMan *)` | Matching | 100.00% | 64 |
-| `func_0017B970()` | Matching | 100.00% | 16 |
+| `cApplication::func_0017B970` | Matching | 100.00% | 16 |
 | `func_0017BDF0()` | Matching | 100.00% | 8 |
 | `cApplication::func_0017C118` | Matching | 100.00% | 56 |
 | `func_0017C1D0()` | Matching | 100.00% | 8 |
@@ -1866,7 +1867,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dstates_options` (descriptive)
 
-13 matching, 6 partial, 72 not started (91 total)
+13 matching, 10 partial, 68 not started (91 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1883,9 +1884,13 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateOptions::func_002A9350(cListNode *)` | Matching | 100.00% | 312 |
 | `func_002A9C50()` | Matching | 100.00% | 8 |
 | `cFE3DStateOptions::func_002AA998(cListNode *)` | Matching | 100.00% | 280 |
+| `cFE3DStateOptions::func_0029F178` | Partial | 98.13% | 696 |
+| `cFE3DStateOptions::func_0029F430` | Partial | 96.61% | 216 |
 | `cFE3DStateOptions::func_0029EE30` | Partial | 96.39% | 288 |
 | `cFE3DStateOptions::func_00274F18` | Partial | 93.38% | 376 |
+| `cFE3DStateOptions::func_0029F5F0` | Partial | 92.80% | 304 |
 | `cFE3DStateOptions::cFE3DStateOptions(void)` | Partial | 92.77% | 104 |
+| `cFE3DStateOptions::func_0029F508` | Partial | 92.21% | 232 |
 | `cFE3DStateOptions::func_002764A0` | Partial | 89.38% | 224 |
 | `cFE3DStateOptions::func_002717E8` | Partial | 84.60% | 80 |
 | `cFE3DStateOptions::func_002A9488` | Partial | 81.60% | 664 |
@@ -2532,7 +2537,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `main/memcard`
 
-119 matching, 5 partial, 7 not started (131 total)
+120 matching, 6 partial, 5 not started (131 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2652,9 +2657,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMCOverlayManager::readFile(int, char *, int)` | Matching | 100.00% | 72 |
 | `cMCOverlayManager::readSetFileType(int)` | Matching | 100.00% | 264 |
 | `cMCOverlayManager::readSetSize(int)` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::setTitleString(int)` | Matching | 100.00% | 256 |
 | `cMCOverlayManager::writeClose` | Matching | 100.00% | 48 |
 | `cMCOverlayManager::writeSetFileType(int)` | Matching | 100.00% | 264 |
 | `cMCOverlayManager::writeSetSize(int)` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::SettingsWriteStart` | Partial | 99.40% | 200 |
 | `cMCOverlayManager::func_001D1498` | Partial | 99.37% | 648 |
 | `cMCOverlayManager::UpdateSaveProgress` | Partial | 96.88% | 384 |
 | `cMCOverlayManager::UpdateLoadProgress` | Partial | 96.23% | 424 |

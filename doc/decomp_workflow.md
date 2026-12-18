@@ -258,8 +258,9 @@ More levers that matched partials here:
   `func_00165688`) makes splat drop the label and the link fails.
 - `func_002C5160` (text lookup) is declared once, in `ui/overlayman_callees.h`, returning `const unsigned short*`
   (locale text is 16-bit); `main/lessonman.h` includes it and the lesson's `Choices` are `const unsigned short*`.
-- A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`D_0032B390 + 8`) is `tAIUnknownTable* table = &D_0032B390;
-  &table->Options`; `&D_0032B390.Options` folds the 8 into the `%lo`.
+- A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`D_0032B390 + 8`) is reproduced by holding `&D_0032B390`
+  in a local and taking `&table->Options`, but that local exists only to steer codegen, so it's banned;
+  `&D_0032B390.Options` folds the 8 into the `%lo`. Still open: the natural form behind it.
 - Reading a widget into a local (`cFE3DProgressBar* bar = getByID(2)->Unknown114;`) before `obj->slotN(bar->X)` moves the
   vtable load after the `getByID` call as retail has it; the inline `a->slot(getByID(..)...)` form loads it first.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
