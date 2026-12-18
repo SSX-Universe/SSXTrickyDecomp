@@ -60,6 +60,13 @@ None of these may land, even when they produce a match; record such a find as a 
 `volatile` only to match, redundant `__typeof__` temporaries, same-value reassignments, dead stores, casts that only
 steer code generation, empty or fake `__asm__`, invented symbol names, `extern "C"` for C++ code.
 
+## Compiler flags
+
+Units are compiled with `-G0`: retail addresses its globals with `lui`/`%lo`, not gp-relative (only one
+unit, `_Unknown/tu_002BAB58`, uses `$gp`; it may need `-G8` when decompiled). They also use `-fno-rtti`, which is enough for objdiff matching: virtual calls match. Retail was built
+with RTTI on, though (it has `__tf` type-info functions and a type-info entry in every vtable), so before units are
+linked from C++ instead of asm, check the vtables they emit against retail: those units will probably need `-frtti`.
+
 ## Before committing
 
 - `./configure.py -c && ninja` must end in `out/SLUS_203.26: OK` (the matching build is byte-identical).

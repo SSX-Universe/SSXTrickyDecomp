@@ -299,7 +299,7 @@ void cMenuSys::activate(int active)
 
 INCLUDE_ASM("util/menu", input__8cMenuSys);
 #ifdef SKIP_ASM
-// 97% (needs -G0 for util/menu), see doc/problematic_functions.md
+// 97%, see doc/problematic_functions.md
 void cMenuSys::input()
 {
     int key = D_00337C58->PadCache->func_0017A840(0);
