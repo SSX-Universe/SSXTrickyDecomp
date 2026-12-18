@@ -8,7 +8,7 @@ INCLUDE_ASM("_Unknown/tu_0026FAA0", func_0026FAF8);
 
 INCLUDE_ASM("_Unknown/tu_0026FAA0", __tf36cListFE3DSetActiveDefaultStartDataOp);
 
-INCLUDE_ASM("_Unknown/tu_0026FAA0", func_0026FB78);
+INCLUDE_ASM("_Unknown/tu_0026FAA0", _$_36cListFE3DSetActiveDefaultStartDataOp);
 
 INCLUDE_ASM("_Unknown/tu_0026FAA0", func_0026FB80);
 

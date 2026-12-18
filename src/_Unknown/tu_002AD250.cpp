@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002AD250);
+INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot5__11cFE3DWidget);
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002AD2C0);
+INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot7__11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", func_002AD380);
 
@@ -38,7 +38,7 @@ INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA20);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA28);
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA30);
+INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot29__11cFE3DWidgeti);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA38);
 
@@ -52,4 +52,4 @@ INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA58);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADAA0);
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADAA8);
+INCLUDE_ASM("_Unknown/tu_002AD250", _$_11cFE3DWidget);

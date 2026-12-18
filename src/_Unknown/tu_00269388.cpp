@@ -4,7 +4,7 @@ INCLUDE_ASM("_Unknown/tu_00269388", func_00269388);
 
 INCLUDE_ASM("_Unknown/tu_00269388", func_00269390);
 
-INCLUDE_ASM("_Unknown/tu_00269388", func_00269398);
+INCLUDE_ASM("_Unknown/tu_00269388", _$_17cListFE3DFormatOp);
 
 INCLUDE_ASM("_Unknown/tu_00269388", func_002693A0);
 

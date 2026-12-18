@@ -13,6 +13,8 @@
 class cFE3DWidget : public cFE3DThing {
 public:
     virtual ~cFE3DWidget();
+    virtual void unknownSlot5();
+    virtual void unknownSlot7();
     virtual void unknownSlot28();
     virtual void unknownSlot29(int value);
     virtual void unknownSlot30();
@@ -26,7 +28,9 @@ public:
     virtual void unknownSlot38();
     virtual void unknownSlot39();
 
-    /* 0xA0 */ char Unknown0A0[0x70];
+    /* 0xA0 */ int Unknown0A0;
+    /* 0xA4 */ int Unknown0A4;
+    /* 0xA8 */ char Unknown0A8[0x68];
 };
 
 // A widget that holds a list of widgets (the retail class has 40 slots). Size 0x134.
