@@ -42,11 +42,7 @@ struct tFE3DUnknown3D2E28 {
 };
 extern tFE3DUnknown3D2E28 D_003D2E28;
 void func_00158D18(void* object, int value);
-char func_00164288(void* game);
 cListNode* func_0026FE50(cList* list, unsigned int hash);
-int func_00163E28(void* game, int a, char mode);
-void func_001637D0(void* game, int value);
-void func_001635B8(void* game, int a, int b, void* c);
 int func_0026CEF8(tFE3DUnknown74* record);
 
 
@@ -179,7 +175,7 @@ void tFE3DUnknown70::func_00262D80(int flag)
             func_0026FE50(&D_00337C58->Unknown734->Scene, bxStringHash(D_00347158[i])));
         if (thing) {
             if (D_00337C58->Unknown734->UnknownF0 == 2 && flag) {
-                switch (func_00163E28(&D_0032B390, D_0032B390.Unknown2AFC, D_003A8AF0[i])) {
+                switch (D_0032B390.func_00163E28(D_0032B390.Roster.Unknown320, D_003A8AF0[i])) {
                 case 0:
                     func_00269BE8(thing, 2, 2.0f);
                     func_00269BE8(thing, 4, 1.0f);
@@ -307,7 +303,7 @@ cFE3D::cFE3D(int flag)
     }
     func_00158D18(D_003211A8, 0x7D3E8);
     Unknown08 = 0;
-    Unknown04 = func_00164288(&D_0032B390);
+    Unknown04 = D_0032B390.func_00164288();
     func_00263670(Unknown04);
 }
 #endif
@@ -321,12 +317,12 @@ void cFE3D::func_00263670(char value)
 {
     if (value < Unknown04) {
         for (int i = value; i < Unknown04; i++) {
-            func_001637D0(&D_0032B390, i);
+            D_0032B390.func_001637D0(i);
         }
     } else if (Unknown04 < value) {
         char count = value - static_cast<unsigned char>(Unknown04);
         for (int i = 0; i < count; i++) {
-            func_001635B8(&D_0032B390, Unknown04 + i, Unknown04 + i, 0);
+            D_0032B390.func_001635B8(Unknown04 + i, Unknown04 + i, 0);
         }
     }
     Unknown04 = value;

@@ -6,21 +6,11 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dstate.h"
 #include "_Unknown/tu_0023B520.h"
+#include "main/gamedata.h"
 
 // The front-end menu screens of the unit `_Unknown/tu_00276C70` (RTTI names; each derives from cFE3DState and
 // overrides some of its 27 slots, which keep the base's names). SSX 3 has no 3D front end, so the member names
 // are placeholders.
-
-// The game data record (D_0032B390), unnamed.
-struct tFE3DGame {
-    /* 0x0000 */ char Unknown0000[0x2AFC];
-    /* 0x2AFC */ int Unknown2AFC;
-    /* 0x2B00 */ char Unknown2B00[0x760];
-    /* 0x3260 */ int Unknown3260;
-    /* 0x3264 */ char Unknown3264[0x4AC];
-    /* 0x3710 */ int Unknown3710;
-};
-extern tFE3DGame D_0032B390;
 
 // What the cursor widget at 0x140 of the menu widget holds.
 struct tFE3DMenuCursor {
@@ -174,16 +164,12 @@ public:
 
 // Unnamed functions of other units the screens call (the parameter types are guesses that fit the calls: the
 // first is the scene's object or the game data record).
-char* func_00164318(void* game, int index);
 void func_0026BB38(void* object, int value);
 void func_0026BCB8(void* object, int value);
 void func_002622C8(void* object);
 void func_00267C20(void* widget, int value);
 void func_00267C48(void* widget, int value);
 int func_001F9D28(void* application);
-char* func_00164330(void* game, int value);
-void func_001637D0(void* game, int value);
-void func_001635B8(void* game, int a, int b, void* c);
 void func_00266190(void* widget, int value);
 
 #endif /* FE_FE3DSTATES_CHARACTER_H */

@@ -9,6 +9,7 @@ class cPS2GraphicsMan;
 // are Tricky's (older than SSX 3's: states 1-11, the node header of a cBxObjNode in front).
 
 #include "bx/bxobjnode.h"
+#include "main/gamedata.h"
 
 class cAI;
 class cLessonMan;
@@ -136,7 +137,6 @@ public:
 
 // What the application global holds at 0x730 (unnamed): the running game. Only the pointers the AI follows.
 class cAIUnknownBoarder;
-class tAIUnknownEntry;
 class cAIUnknown40 {
 public:
     /* 0x00 */ char Unknown00[0x20];
@@ -340,50 +340,6 @@ void func_001147F8();
 extern int D_0032DE8C; // the current mode number (0-9)
 extern int D_00337C68;
 extern int D_00337C6C;
-// A table of entries of 0x84 bytes at 0x27E0 (unnamed).
-class tAIUnknownEntry {
-public:
-    /* 0x00 */ char Unknown00[0x38];
-    /* 0x38 */ int Unknown38;
-    /* 0x3C */ char Unknown3C[4];
-    /* 0x40 */ int Unknown40;
-    /* 0x44 */ int Unknown44;
-    /* 0x48 */ char Unknown48[0x1D];
-    /* 0x65 */ signed char Unknown65;
-    /* 0x66 */ char Unknown66[0x1E];
-};
-// The array at 0x320C of the table: the rest of the table is unknown.
-class tAIUnknown320C {
-public:
-    /* 0x00 */ char Unknown00[0x1C];
-    /* 0x1C */ int Values[2];
-};
-// The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
-// values after them from one base.
-class tAIUnknownRoster {
-public:
-    /* 0x000 */ int Count; // the number of entries
-    /* 0x004 */ tAIUnknownEntry Entries[6];
-    /* 0x31C */ int Unknown31C; // an index into D_00332F28
-    /* 0x320 */ int Unknown320; // a mode (3 and 5 read D_00332F28)
-    /* 0x324 */ int Unknown324; // a random seed (BXrand)
-    /* 0x328 */ char Unknown328[0x708];
-};
-class tAIUnknownTable {
-public:
-    void func_00161840();
-    void func_00163980();
-    void func_00163AB0();
-    void func_00166550(int arg);
-    void func_00114F70();
-
-    /* 0x0000 */ char Unknown0000[0x27DC];
-    /* 0x27DC */ tAIUnknownRoster Roster;
-    /* 0x320C */ tAIUnknown320C Unknown320C;
-    /* 0x3230 */ char Unknown3230[0x30];
-    /* 0x3260 */ int Unknown3260;
-};
-extern tAIUnknownTable D_0032B390;
 void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
 
 // The state block the replay saves (RTTI base of cAI): 0x18 bytes, 0x0C into the cAI.
