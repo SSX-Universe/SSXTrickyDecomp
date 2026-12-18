@@ -226,6 +226,12 @@ More levers that matched partials here:
 - A virtual call `lh`/`lw` pair at vtable offset `off` is slot `(off - 4) / 8 - 1` (0x4C is slot 8).
 - A `tVec4F` member set from constructor arguments matches as a mem-initialiser; assigning `tVec4F(...)` in
   the body builds a stack temporary.
+- An unnamed `__tf` function names itself: its `lui $5, %hi(D_...)` points at the class-name string
+  (18 control/motion classes and `cBoarderHandler` in `ai/boarder` were found this way).
+- A `jal` to a vtable-slot function the compiler couldn't devirtualise is a qualified call
+  (`Ptr->cClass::func()`).
+- A non-virtual empty destructor declared inline (`~X() {}`) gets an out-of-line `_$_X(this, int)` copy in
+  each unit that destroys a member of that type; the member must have its real type, not a char array.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 

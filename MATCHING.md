@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,992 | 28.99% |
-| Partial | 271 | 3.94% |
-| Not started | 4,608 | 67.06% |
+| Matching | 2,007 | 29.21% |
+| Partial | 275 | 4.00% |
+| Not started | 4,589 | 66.79% |
 | **Total** | **6,871** | |
 
-Code matched: 95,632 of 1,606,328 bytes (5.95%).
+Code matched: 96,976 of 1,606,328 bytes (6.04%).
 
 Not counted above: 2,330 functions (549,900 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -30,10 +30,10 @@ Only files with at least one Matching or Partial function are listed; the full b
 |---|---|---|---|---|---|
 | `fe/fe3dwidgets` | descriptive | 167 | 5 | 82 | 254 |
 | `ui/overlayman` | descriptive | 90 | 16 | 191 | 297 |
+| `ai/boarder` | descriptive | 83 | 22 | 117 | 222 |
 | `main/courseresolve_common` | descriptive | 93 | 9 | 11 | 113 |
 | `sound/bxaudio` | descriptive | 87 | 6 | 108 | 201 |
 | `render/ps2graphicsman` |  | 69 | 22 | 114 | 205 |
-| `ai/boarder` | descriptive | 68 | 18 | 136 | 222 |
 | `ui/uidef` |  | 81 | 4 | 32 | 117 |
 | `replay/replay` |  | 69 | 14 | 36 | 119 |
 | `util/bxps2memcard` |  | 72 | 2 | 9 | 83 |
@@ -898,8 +898,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00104780()` | Matching | 100.00% | 8 |
-| `func_00104788()` | Matching | 100.00% | 8 |
+| `func_00104780(void*)` | Matching | 100.00% | 8 |
+| `func_00104788(void*, int)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/unk_00106540` (placeholder)
 
@@ -907,7 +907,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00106540()` | Matching | 100.00% | 8 |
+| `func_00106540(void*)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/unk_00106A40` (placeholder)
 
@@ -915,7 +915,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00106A40()` | Matching | 100.00% | 8 |
+| `func_00106A40(void*)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/unk_00106DC0` (placeholder)
 
@@ -931,7 +931,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00108190()` | Matching | 100.00% | 8 |
+| `func_00108190(void*)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/unk_0010AFE0` (placeholder)
 
@@ -939,7 +939,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_0010AFE0()` | Matching | 100.00% | 8 |
+| `func_0010AFE0(void*)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/unk_0010EBC8` (placeholder)
 
@@ -1307,12 +1307,18 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `ai/boarder` (descriptive)
 
-68 matching, 18 partial, 136 not started (222 total)
+83 matching, 22 partial, 117 not started (222 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBoarderCache::~cBoarderCache(void)` | Matching | 100.00% | 40 |
+| `cAIUnknown57B0::~cAIUnknown57B0(void)` | Matching | 100.00% | 32 |
+| `cAIUnknown5820::~cAIUnknown5820(void)` | Matching | 100.00% | 32 |
+| `cBoarder::~cBoarder(void)` | Matching | 100.00% | 136 |
 | `cBoarder::func_00116A18(int)` | Matching | 100.00% | 80 |
 | `cBoarder::func_00116A88(int)` | Matching | 100.00% | 48 |
+| `cBoarder::func_00117180` | Matching | 100.00% | 16 |
+| `cBoarder::func_00117190` | Matching | 100.00% | 8 |
 | `cBoarder::func_0011A798` | Matching | 100.00% | 8 |
 | `func_0011A7A0()` | Matching | 100.00% | 8 |
 | `cBoarder::func_0011A7A8` | Matching | 100.00% | 8 |
@@ -1321,7 +1327,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarder::func_0011AFA8` | Matching | 100.00% | 64 |
 | `cBoarder::func_0011AFE8` | Matching | 100.00% | 48 |
 | `cAIUnknown5AE0Base::func_0011C648(int)` | Matching | 100.00% | 104 |
+| `cAIUnknown5AE0Base::func_0011C770` | Matching | 100.00% | 104 |
 | `cAIUnknown5AE0Base::func_0011C7D8(int)` | Matching | 100.00% | 104 |
+| `cAIUnknown5AE0Base::func_0011C8E8(int)` | Matching | 100.00% | 184 |
 | `cBoarder::func_0011CA88` | Matching | 100.00% | 56 |
 | `cBoarder::func_0011CAC0` | Matching | 100.00% | 40 |
 | `cBoarder::func_0011CFF0(float)` | Matching | 100.00% | 72 |
@@ -1329,6 +1337,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarder::func_0011D3D8` | Matching | 100.00% | 96 |
 | `cBoarder::func_0011D998` | Matching | 100.00% | 72 |
 | `cBoarder::func_0011D9E0` | Matching | 100.00% | 96 |
+| `cBoarder::func_0011E660(float)` | Matching | 100.00% | 152 |
+| `cBoarder::func_0011E8A0(float)` | Matching | 100.00% | 112 |
 | `cBoarder::func_0011E910(float)` | Matching | 100.00% | 32 |
 | `cBoarder::func_0011E930(float)` | Matching | 100.00% | 40 |
 | `cBoarder::func_0011E958(float)` | Matching | 100.00% | 48 |
@@ -1346,6 +1356,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarder::func_0011F468` | Matching | 100.00% | 32 |
 | `cBoarder::func_0011F608(int)` | Matching | 100.00% | 8 |
 | `cBoarder::func_0011F610(int)` | Matching | 100.00% | 8 |
+| `cBoarder::func_00122CE0(int)` | Matching | 100.00% | 32 |
 | `cBoarder::func_00122D38` | Matching | 100.00% | 8 |
 | `cBoarder::func_00122D40(int)` | Matching | 100.00% | 8 |
 | `cBoarder::func_00122D48` | Matching | 100.00% | 8 |
@@ -1379,6 +1390,13 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_00122FE8()` | Matching | 100.00% | 8 |
 | `func_00122FF0()` | Matching | 100.00% | 8 |
 | `cAIUnknown79C::func_00123060(int, int)` | Matching | 100.00% | 56 |
+| `func_00123238(void*)` | Matching | 100.00% | 64 |
+| `cBoarderHandler::func_0017DF00` | Matching | 100.00% | 8 |
+| `cBoarderHandler::update` | Matching | 100.00% | 8 |
+| `cBoarderHandler::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 416 |
+| `cAIUnknown5AE0Base::func_0011C840` | Partial | 97.86% | 168 |
+| `cAIUnknown5AE0Base::func_0011C9A0` | Partial | 97.76% | 232 |
+| `cBoarderHandler::readFromReplayFrame(cBxReplayFrame *)` | Partial | 96.30% | 424 |
 | `cBoarder::func_00119BE0(float, float)` | Partial | 95.45% | 176 |
 | `cBoarder::func_00119C90(float, float, int)` | Partial | 95.00% | 160 |
 | `cBoarder::func_0011A020(float, float, int)` | Partial | 93.33% | 120 |
@@ -1393,6 +1411,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarder::func_0011D7B0` | Partial | 87.50% | 128 |
 | `cBoarder::func_0011B1F8` | Partial | 86.11% | 336 |
 | `cBoarder::func_0011F050(cBoarder *)` | Partial | 84.00% | 200 |
+| `cBoarder::func_00122D00(float, float, unsigned char)` | Partial | 78.57% | 56 |
 | `cBoarder::func_0011ECF8(cBoarder *)` | Partial | 70.55% | 520 |
 | `cBoarder::func_0011EF00(int)` | Partial | 64.72% | 216 |
 | `cBoarder::func_00116A68(int, tAIUnknownEntry *)` | Partial | 59.50% | 32 |

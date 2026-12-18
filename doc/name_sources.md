@@ -188,3 +188,5 @@ Left in `_Unknown/` for now, because the evidence doesn't settle the file: `tu_0
 destructor, apart from `ai/ai`), `tu_0017AD10` (cPS2Device, beside `input/ps2pad`), `tu_00241BB8` (EA Huffman
 code and the loading screens in one unit; needs a boundary split), `tu_0023B520` (unknown class),
 `tu_002AD250`/`tu_00269388`/`tu_0026FAA0` (cFE3DWidget's own code and the list operators in three units).
+
+`cBoarderHandler` (was `cAIUnknown5AE0`, the object at rider+0x5AE0) comes from its type-info function at 0x11F628 (string "15cBoarderHandler"), which `tools/rtti_verify.py` had left out; its `cBxObjNode` sits at 0x82C.
