@@ -129,7 +129,7 @@ INCLUDE_ASM("_Unknown/tu_002ADCE8", func_002B0F18);
 
 INCLUDE_ASM("_Unknown/tu_002ADCE8", func_002B0F68__Fii);
 
-INCLUDE_ASM("_Unknown/tu_002ADCE8", func_002B0FB8);
+INCLUDE_ASM("_Unknown/tu_002ADCE8", func_002B0FB8__FP11cFE3DWidgetPCUs);
 
 INCLUDE_ASM("_Unknown/tu_002ADCE8", func_002B1008);
 

@@ -178,8 +178,8 @@ public:
     int func_00265AF8();
     int func_00265788(char index);
     int func_002658E8(char value);
-    cFE3DState* func_00265970(int value);
-    cFE3DState* func_00265A58(int value);
+    cFE3DState* func_00265970(cFE3DState* caller);
+    cFE3DState* func_00265A58(cFE3DState* caller);
     void func_00265BE8();
     int func_00265BF0();
     void func_00265BF8(int value);

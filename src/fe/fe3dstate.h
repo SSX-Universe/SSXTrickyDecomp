@@ -7,6 +7,10 @@
 #pragma interface
 
 class cFE3DState;
+class cFE3DMenu;
+
+// Returns a pointer into a table of 0x1C-byte records. The caller doesn't pass the index in a1, so the real parameter list is unknown.
+void* func_001F9E50(void* application);
 
 // The message record the front end builds and hands to slot 28 of a widget (word 0 is the type, 0x3C a flag, 0x40 a value).
 extern int D_00347E10[];
@@ -184,14 +188,15 @@ public:
     virtual void func_00276428();
     virtual void func_00276420();
     virtual void func_00276418();
-    virtual void func_00275888(const int* message);
+    virtual void func_00275888(cFE3DWidget* widget); // slots 21 and 26 take the widget that caused the event
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002763B0(const int* message);
     virtual void func_002763A8();
     virtual void func_002763A0();
-    virtual void func_002759A0(const int* message);
+    virtual void func_002759A0(cFE3DWidget* widget);
 
     void func_00275468(cFE3DWidget* widget);
+    void* func_002759C8();
     cListNode* func_00271848(int id);
     int func_00271868(char bit);
     void func_00271888(char bit);
@@ -235,7 +240,7 @@ public:
     /* 0x3C */ cFE3DWidget* Unknown3C;
     /* 0x40 */ cFE3DWidget* Unknown40;
     /* 0x44 */ cFE3DWidget* Unknown44;
-    /* 0x48 */ cFE3DWidget* Unknown48; // holds a cList of children at 0x118 (a menu)
+    /* 0x48 */ cFE3DMenu* Unknown48;
     /* 0x4C */ int Unknown4C;
     /* 0x50 */ int Unknown50;
 };

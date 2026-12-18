@@ -1,6 +1,7 @@
 #include "common.h"
 #include "fe/fe3dstate.h"
 #include "fe/fe3dscene.h"
+#include "fe/fe3dmenu.h"
 
 INCLUDE_ASM("_Unknown/tu_002715C8", __10cFE3DState);
 
@@ -29,6 +30,12 @@ void cFE3DState::func_002717E8()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002715C8", func_00271848__10cFE3DStatei);
+#ifdef SKIP_ASM
+cListNode* cFE3DState::func_00271848(int id)
+{
+    return Unknown48->List.getByID(id);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002715C8", func_00271868__10cFE3DStatec);
 #ifdef SKIP_ASM
@@ -162,9 +169,9 @@ INCLUDE_ASM("_Unknown/tu_002715C8", func_002755E8);
 
 INCLUDE_ASM("_Unknown/tu_002715C8", func_00275760);
 
-INCLUDE_ASM("_Unknown/tu_002715C8", func_00275888__10cFE3DStatePCi);
+INCLUDE_ASM("_Unknown/tu_002715C8", func_00275888__10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DState::func_00275888(const int* message)
+void cFE3DState::func_00275888(cFE3DWidget* widget)
 {
     if (Unknown1C) {
         func_00274878();
@@ -174,15 +181,22 @@ void cFE3DState::func_00275888(const int* message)
 
 INCLUDE_ASM("_Unknown/tu_002715C8", func_002758C0__10cFE3DStateP11cFE3DWidgetT1);
 
-INCLUDE_ASM("_Unknown/tu_002715C8", func_002759A0__10cFE3DStatePCi);
+INCLUDE_ASM("_Unknown/tu_002715C8", func_002759A0__10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DState::func_002759A0(const int* message)
+void cFE3DState::func_002759A0(cFE3DWidget* widget)
 {
     func_002749F0();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002715C8", func_002759C8);
+INCLUDE_ASM("_Unknown/tu_002715C8", func_002759C8__10cFE3DState);
+#ifdef SKIP_ASM
+// 88%, see doc/problematic_functions.md
+void* cFE3DState::func_002759C8()
+{
+    return func_001F9E50(D_00337C58->Unknown728);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002715C8", func_002759F0);
 

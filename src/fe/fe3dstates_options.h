@@ -69,7 +69,7 @@ public:
     virtual void func_002717E8();
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00274F18();
-    virtual void func_00275888(const int* message);
+    virtual void func_00275888(cFE3DWidget* widget);
     virtual void func_002763B0(const int* message);
 
     void func_0029FB40();
