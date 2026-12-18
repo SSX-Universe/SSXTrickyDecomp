@@ -88,7 +88,7 @@ INCLUDE_ASM("input/input", func_00179B18);
 
 INCLUDE_ASM("input/input", func_00179D98__19cInputParserUnknownPCc);
 #ifdef SKIP_ASM
-// 89%, see doc/problematic_functions.md
+// 94.5%, see doc/problematic_functions.md
 // Skips ahead to the entry called name and past its '{'; whether it was found.
 int cInputParserUnknown::func_00179D98(const char* name)
 {
@@ -104,10 +104,7 @@ int cInputParserUnknown::func_00179D98(const char* name)
                 return 0;
             }
             if (func_002FD478(Text, "{", 1) == 0) {
-                if (func_0017A208()) {
-                    return 1;
-                }
-                return 0;
+                return func_0017A208() != 0;
             }
         }
         if (!func_0017A208()) {
@@ -187,13 +184,10 @@ void cInputParserUnknown::func_0017A038(const char* first, const char* second)
 
 INCLUDE_ASM("input/input", func_0017A0A0__19cInputParserUnknownPCcT1);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
 void cInputParserUnknown::func_0017A0A0(const char* first, const char* second)
 {
     C[NumC].First = func_00179E60(first);
-    int enabled = func_00179E60(second) != 0;
-    int index = NumC++;
-    C[index].Second = enabled;
+    C[NumC++].Second = func_00179E60(second) != 0;
 }
 #endif
 
@@ -231,7 +225,7 @@ int cInputParserUnknown::func_0017A138(int index)
 
 INCLUDE_ASM("input/input", func_0017A148__19cInputParserUnknown);
 #ifdef SKIP_ASM
-// 52%, see doc/problematic_functions.md
+// 84.6%, see doc/problematic_functions.md
 // Skips the white space at the read position; whether any text is left.
 int cInputParserUnknown::func_0017A148()
 {
@@ -240,14 +234,13 @@ int cInputParserUnknown::func_0017A148()
         return 0;
     }
     const char* text = Text;
-    while (*text != 0 && *text <= ' ') {
-        remaining--;
-        Remaining = remaining;
-        text++;
-        Text = text;
-        if (remaining <= 0) {
-            break;
-        }
+    if (*text != 0 && *text <= ' ') {
+        do {
+            remaining--;
+            Remaining = remaining;
+            text++;
+            Text = text;
+        } while (*text != 0 && *text <= ' ' && remaining > 0);
     }
     return remaining > 0;
 }

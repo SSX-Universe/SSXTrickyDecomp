@@ -40,6 +40,74 @@ void cPS2SoundManager::Init(eSOUNDDEF_MODE mode)
 #endif
 
 INCLUDE_ASM("sound/ps2soundman", SetMode__16cPS2SoundManager14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
+eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
+{
+    SNDSYSOPTS options;
+    func_002CFEB0(&options);
+    options.Callback = func_00225FA0;
+    options.outputrate = 36000;
+    options.loadiopmodules = 0;
+    options.resamplequality = 50;
+    options.outputrateiopcpu = 24000;
+    options.iopcpuresamplequality = 50;
+    switch (mode) {
+    case keSOUNDDEF_MODE_Num:
+        if (mMode == 1) {
+            return keSOUNDMANAGER_SETMODE_RESTART;
+        }
+        options.voicesmaincpu = 16;
+        options.voicesiopcpu = 8;
+        options.voicesspu = 24;
+        options.outputchannels = 4;
+        options.numrendermodes = mode;
+        options.rendermode[0] = 0x28;
+        options.rendermode[1] = 0x120;
+        options.rendermode[2] = 0x24;
+        options.outputspdifmode = 2;
+        func_002D6AD0();
+        mMode = 2;
+        break;
+    case keSOUNDDEF_MODE_DOLBYSURROUND:
+        if (mMode == mode) {
+            return keSOUNDMANAGER_SETMODE_RESTART;
+        }
+        options.voicesmaincpu = 16;
+        options.voicesiopcpu = 8;
+        options.voicesspu = 48;
+        options.outputspdifmode = 1;
+        options.outputchannels = mode;
+        options.numrendermodes = 6;
+        options.rendermode[0] = 0x48;
+        options.rendermode[1] = 0x140;
+        options.rendermode[2] = 0x44;
+        options.rendermode[3] = 0x28;
+        options.rendermode[4] = 0x120;
+        options.rendermode[5] = 0x24;
+        mMode = 1;
+        break;
+    case keSOUNDDEF_MODE_MONO:
+    case keSOUNDDEF_MODE_STEREO:
+        if (mMode == 2) {
+            return keSOUNDMANAGER_SETMODE_RESTART;
+        }
+        options.voicesmaincpu = 16;
+        options.voicesiopcpu = 8;
+        options.voicesspu = 48;
+        options.outputspdifmode = 1;
+        options.outputchannels = 2;
+        options.numrendermodes = 3;
+        options.rendermode[0] = 0x28;
+        options.rendermode[1] = 0x120;
+        options.rendermode[2] = 0x24;
+        mMode = 1;
+        break;
+    }
+    func_002D0080(&options);
+    return keSOUNDMANAGER_SETMODE_SUCCESS;
+}
+#endif
 
 INCLUDE_ASM("sound/ps2soundman", Shutdown__16cPS2SoundManager);
 #ifdef SKIP_ASM
@@ -125,13 +193,12 @@ int cPS2SoundManager::AllocSoundMem(int size)
 
 INCLUDE_ASM("sound/ps2soundman", DeallocSoundMem__16cPS2SoundManageri);
 #ifdef SKIP_ASM
-// 82.8%, see doc/problematic_functions.md
 void cPS2SoundManager::DeallocSoundMem(int memHandle)
 {
     tSoundBlock* block = &mBlocks[memHandle];
+    int atTop = block->lowAddr == mMainMemHighAddr;
     block->state = 1;
-
-    if (block->lowAddr == mMainMemHighAddr) {
+    if (atTop) {
         FreeBlock(block);
         int head = mFreedHead;
         if (head >= 0) {

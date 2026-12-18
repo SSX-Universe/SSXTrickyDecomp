@@ -44,7 +44,7 @@ public:
 // Monitors the sounds played from banks. Only the members used by decompiled code are declared.
 class cBankMonitor : public cMonitor {
 public:
-    cBankMonitor(eSOUNDDEF_MODE audioMode);
+    cBankMonitor(int MaxBanks, eSOUNDDEF_MODE audioMode);
     ~cBankMonitor();
 
     // Vtable slots 5 and 6 (slot 4 is cMonitor::MONITOR_Update).
