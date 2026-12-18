@@ -3,6 +3,8 @@
 
 #include "math/vector.h"
 #include "ui/uidef.h"
+#include "fe/fe3danim.h"
+#include "fe/fe3dcharacter.h"
 
 // Out-of-line copies of the inline members are in _Unknown/tu_00262960 (#pragma implementation in the .cpp).
 #pragma interface
@@ -182,8 +184,8 @@ public:
     /* 0x14 */ void* Unknown14;
     /* 0x18 */ void* Unknown18;
     /* 0x1C */ void* Unknown1C;
-    /* 0x20 */ cListNode* Unknown20[12];
-    /* 0x50 */ void* Unknown50;
+    /* 0x20 */ cFE3DCharacter* Unknown20[12];
+    /* 0x50 */ cFE3DCameraCombined* Unknown50;
     /* 0x54 */ char Unknown54[0xC];
     /* 0x60 */ t4Vector Unknown60;
     /* 0x70 */ tFE3DUnknown70 Unknown70;
@@ -196,7 +198,7 @@ public:
     /* 0xF0 */ int UnknownF0;
     /* 0xF4 */ int UnknownF4;
     /* 0xF8 */ int UnknownF8;
-    /* 0xFC */ cFE3DThing* UnknownFC[10];
+    /* 0xFC */ cFE3DMovieGeometry* UnknownFC[10];
     /* 0x124 */ void* Unknown124;
 };
 

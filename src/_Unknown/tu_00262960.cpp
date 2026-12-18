@@ -10,10 +10,7 @@
 
 extern int D_0032E5F0;
 
-void func_0026BE38(void* widget, int value);
 void func_00261B38(void* module, int a, int b, int c);
-void func_00269CC8(cFE3DThing* thing);
-void func_00269C70(cFE3DThing* thing, int value);
 void func_00269BE8(cFE3DThing* thing, int index, float value);
 struct tFE3DEventName {
     /* 0x0 */ const char* Name;
@@ -89,7 +86,7 @@ INCLUDE_ASM("_Unknown/tu_00262960", func_00262A68__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262A68()
 {
-    func_0026BE38(D_00337C58->Unknown734->Unknown50, 2);
+    D_00337C58->Unknown734->Unknown50->func_0026BE38(2);
     func_0013BAD8("onTitleOpen");
     D_00337C58->Unknown734->UnknownA4->unknownSlot13(1);
 }
@@ -103,7 +100,7 @@ void tFE3DUnknown70::func_00262AD0()
         D_00337C58->Unknown734->Unknown7C[i].func_00263270();
     }
     func_00261B38(D_00337C58->Unknown734, 0, 1, 4);
-    func_0026BE38(D_00337C58->Unknown734->Unknown50, 6);
+    D_00337C58->Unknown734->Unknown50->func_0026BE38(6);
     D_00337C58->Unknown734->UnknownA4->unknownSlot14(1);
 }
 #endif
@@ -112,7 +109,7 @@ INCLUDE_ASM("_Unknown/tu_00262960", func_00262B78__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262B78()
 {
-    func_0026BE38(D_00337C58->Unknown734->Unknown50, 0xB);
+    D_00337C58->Unknown734->Unknown50->func_0026BE38(0xB);
     D_00337C58->Unknown734->UnknownA4->unknownSlot15(1);
 }
 #endif
@@ -235,12 +232,12 @@ INCLUDE_ASM("_Unknown/tu_00262960", func_00263000__14tFE3DUnknown70ci);
 void tFE3DUnknown70::func_00263000(char value, int flag)
 {
     for (int i = 0; i < 10; i++) {
-        func_00269CC8(D_00337C58->Unknown734->UnknownFC[i]);
+        D_00337C58->Unknown734->UnknownFC[i]->func_00269CC8();
         D_00337C58->Unknown734->UnknownFC[i]->unknownSlot4(0);
     }
     if (static_cast<unsigned char>(value) < 10) {
         if (flag) {
-            func_00269C70(D_00337C58->Unknown734->UnknownFC[value], D_003471D0[value]);
+            D_00337C58->Unknown734->UnknownFC[value]->func_00269C70(D_003471D0[value]);
             D_00337C58->Unknown734->UnknownFC[value]->unknownSlot4(1);
         }
         D_00337C58->Unknown734->UnknownA4->unknownSlot4(D_003A8AF0[value]);
