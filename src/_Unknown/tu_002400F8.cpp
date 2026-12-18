@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_002400F8", func_002400F8);
+INCLUDE_ASM("_Unknown/tu_002400F8", _$_8cMemCard);
 
 INCLUDE_ASM("_Unknown/tu_002400F8", __tf8cMemCard);
 
