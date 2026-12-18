@@ -254,6 +254,10 @@ More levers that matched partials here:
   gives base-plus-offset instead.
 - Reading a field before a call whose result is used next (`int state = r->X; int s = f(r);`) puts the `lw` in
   the call's delay slot as retail does.
+- A symbol must start a function: naming a jump target inside another function (`func_00165778` in
+  `func_00165688`) makes splat drop the label and the link fails.
+- `func_002C5160` (text lookup) is declared twice with different return types (`const unsigned short*` in
+  `ui/overlayman_callees.h`, `const char*` in `main/lessonman.h`); the ushort one fits its consumers. Unify them.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 - GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's

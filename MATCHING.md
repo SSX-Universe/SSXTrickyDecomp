@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,264 | 32.85% |
-| Partial | 341 | 4.95% |
-| Not started | 4,286 | 62.20% |
+| Matching | 2,270 | 32.94% |
+| Partial | 342 | 4.96% |
+| Not started | 4,279 | 62.10% |
 | **Total** | **6,891** | |
 
-Code matched: 127,600 of 1,611,616 bytes (7.92%).
+Code matched: 128,648 of 1,611,616 bytes (7.98%).
 
 Not counted above: 2,310 functions (544,660 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -39,8 +39,8 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `ui/uidef` |  | 81 | 4 | 32 | 117 |
 | `replay/replay` |  | 69 | 14 | 36 | 119 |
 | `util/bxps2memcard` |  | 72 | 2 | 9 | 83 |
+| `main/gamedata` | descriptive | 63 | 6 | 25 | 94 |
 | `sound/musicsys` |  | 58 | 11 | 6 | 75 |
-| `main/gamedata` | descriptive | 57 | 5 | 32 | 94 |
 | `bx/bxobjnode` | descriptive | 56 | 2 | 10 | 68 |
 | `fe/fe3dstates_title` | descriptive | 50 | 5 | 52 | 107 |
 | `fe/fe3dmenu` | descriptive | 51 | 2 | 13 | 66 |
@@ -2396,7 +2396,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `main/gamedata` (descriptive)
 
-57 matching, 5 partial, 32 not started (94 total)
+63 matching, 6 partial, 25 not started (94 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2405,7 +2405,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tAIUnknownTable::func_001618C0` | Matching | 100.00% | 32 |
 | `tAIUnknownTable::func_001618E0` | Matching | 100.00% | 32 |
 | `tAIUnknownTable::func_00161900(int)` | Matching | 100.00% | 40 |
+| `tAIUnknownTable::func_00161A98` | Matching | 100.00% | 168 |
 | `tAIUnknownTable::func_00163468(int, int)` | Matching | 100.00% | 88 |
+| `tAIUnknownTable::func_001634C0(int)` | Matching | 100.00% | 240 |
 | `tAIUnknownTable::func_001635B0` | Matching | 100.00% | 8 |
 | `tAIUnknownTable::func_001637D0(int)` | Matching | 100.00% | 40 |
 | `tAIUnknownTable::func_00163AA8` | Matching | 100.00% | 8 |
@@ -2415,6 +2417,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tAIUnknownTable::func_00163D30(int, int)` | Matching | 100.00% | 104 |
 | `tAIUnknownTable::func_00163D98(int, int)` | Matching | 100.00% | 104 |
 | `tAIUnknownTable::func_00163E00` | Matching | 100.00% | 40 |
+| `tAIUnknownTable::func_00163E70(int)` | Matching | 100.00% | 152 |
 | `tAIUnknownSlotInfo::func_00163F08` | Matching | 100.00% | 8 |
 | `tAIUnknownTable::func_00163F10(char const *)` | Matching | 100.00% | 8 |
 | `tAIUnknownTable::func_00163F18(int)` | Matching | 100.00% | 56 |
@@ -2430,6 +2433,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tAIUnknownTable::func_00164318(int)` | Matching | 100.00% | 24 |
 | `tAIUnknownTable::func_00164368(int)` | Matching | 100.00% | 48 |
 | `func_00164630()` | Matching | 100.00% | 8 |
+| `tAIUnknownTable::func_00164730(int)` | Matching | 100.00% | 216 |
+| `tAIUnknownTable::func_00164808(int)` | Matching | 100.00% | 56 |
+| `tAIUnknownTable::func_00164840(int)` | Matching | 100.00% | 216 |
 | `tAIUnknownTable::func_00164918(int)` | Matching | 100.00% | 56 |
 | `tAIUnknownTable::func_00164950(int, char)` | Matching | 100.00% | 24 |
 | `tAIUnknownTable::func_00164AC8(int)` | Matching | 100.00% | 72 |
@@ -2462,6 +2468,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tAIUnknownSlotInfo::func_00164258(int)` | Partial | 82.50% | 48 |
 | `func_001640A8(int)` | Partial | 58.46% | 96 |
 | `tAIUnknownTable::func_00166450` | Partial | 55.79% | 96 |
+| `tAIUnknownTable::func_00165660(tAIUnknown331EA8 *, tAIUnknownRecord14 *)` | Partial | 46.90% | 40 |
 
 ### `main/lessonman` (descriptive)
 
