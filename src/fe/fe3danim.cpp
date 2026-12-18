@@ -1,3 +1,4 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "fe3danim.h"
@@ -5,11 +6,11 @@
 #include "fe/fe3danim.h"
 #include "object/objnodes.h"
 
-INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot10__13cFE3DGeometryi);
+INCLUDE_ASM("fe/fe3danim", unknownSlot10__13cFE3DGeometryi);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269BE8__FP10cFE3DThingif);
+INCLUDE_ASM("fe/fe3danim", func_00269BE8__FP10cFE3DThingif);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", _$_18cFE3DMovieGeometry);
+INCLUDE_ASM("fe/fe3danim", _$_18cFE3DMovieGeometry);
 #ifdef SKIP_ASM
 cFE3DMovieGeometry::~cFE3DMovieGeometry()
 {
@@ -17,13 +18,13 @@ cFE3DMovieGeometry::~cFE3DMovieGeometry()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269C70__18cFE3DMovieGeometryi);
+INCLUDE_ASM("fe/fe3danim", func_00269C70__18cFE3DMovieGeometryi);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269CC8__18cFE3DMovieGeometry);
+INCLUDE_ASM("fe/fe3danim", func_00269CC8__18cFE3DMovieGeometry);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot10__18cFE3DMovieGeometryi);
+INCLUDE_ASM("fe/fe3danim", unknownSlot10__18cFE3DMovieGeometryi);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269EA0__9cFE3DAnim);
+INCLUDE_ASM("fe/fe3danim", func_00269EA0__9cFE3DAnim);
 #ifdef SKIP_ASM
 // 66.7%, see doc/problematic_functions.md
 void cFE3DAnim::func_00269EA0()
@@ -32,7 +33,7 @@ void cFE3DAnim::func_00269EA0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot12__9cFE3DAnim);
+INCLUDE_ASM("fe/fe3danim", unknownSlot12__9cFE3DAnim);
 #ifdef SKIP_ASM
 void cFE3DAnim::unknownSlot12()
 {
@@ -40,15 +41,15 @@ void cFE3DAnim::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269EE8);
+INCLUDE_ASM("fe/fe3danim", func_00269EE8);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot12__15cFE3DAnimRotate);
+INCLUDE_ASM("fe/fe3danim", unknownSlot12__15cFE3DAnimRotate);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026A430);
+INCLUDE_ASM("fe/fe3danim", func_0026A430);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", __11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026A5D0__11cFE3DCameraPC14cAIUnknownView);
+INCLUDE_ASM("fe/fe3danim", func_0026A5D0__11cFE3DCameraPC14cAIUnknownView);
 #ifdef SKIP_ASM
 // 94.1%, see doc/problematic_functions.md
 void cFE3DCamera::func_0026A5D0(const cAIUnknownView* view)
@@ -58,11 +59,11 @@ void cFE3DCamera::func_0026A5D0(const cAIUnknownView* view)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026A658);
+INCLUDE_ASM("fe/fe3danim", func_0026A658);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", __19cFE3DCameraScripted);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026AC30__19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", func_0026AC30__19cFE3DCameraScripted);
 #ifdef SKIP_ASM
 void cFE3DCameraScripted::func_0026AC30()
 {
@@ -70,11 +71,11 @@ void cFE3DCameraScripted::func_0026AC30()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", destroyListNode__19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", destroyListNode__19cFE3DCameraScripted);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026AC98);
+INCLUDE_ASM("fe/fe3danim", func_0026AC98);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot12__19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", unknownSlot12__19cFE3DCameraScripted);
 #ifdef SKIP_ASM
 void cFE3DCameraScripted::unknownSlot12()
 {
@@ -83,11 +84,11 @@ void cFE3DCameraScripted::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B2F0__19cFE3DCameraScriptedi);
+INCLUDE_ASM("fe/fe3danim", func_0026B2F0__19cFE3DCameraScriptedi);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", __19cFE3DCameraCombined);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot12__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", unknownSlot12__19cFE3DCameraCombined);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::unknownSlot12()
 {
@@ -95,7 +96,7 @@ void cFE3DCameraCombined::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot10__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", unknownSlot10__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::unknownSlot10(int value)
 {
@@ -105,7 +106,7 @@ void cFE3DCameraCombined::unknownSlot10(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot28__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", unknownSlot28__19cFE3DCameraCombined);
 #ifdef SKIP_ASM
 int cFE3DCameraCombined::unknownSlot28()
 {
@@ -113,7 +114,7 @@ int cFE3DCameraCombined::unknownSlot28()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B4E8__19cFE3DCameraCombinedc);
+INCLUDE_ASM("fe/fe3danim", func_0026B4E8__19cFE3DCameraCombinedc);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::func_0026B4E8(char index)
 {
@@ -201,7 +202,7 @@ void cFE3DCameraCombined::func_0026B4E8(char index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B760__19cFE3DCameraCombinedc);
+INCLUDE_ASM("fe/fe3danim", func_0026B760__19cFE3DCameraCombinedc);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::func_0026B760(char index)
 {
@@ -248,7 +249,7 @@ void cFE3DCameraCombined::func_0026B760(char index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B8A8__19cFE3DCameraCombinedc);
+INCLUDE_ASM("fe/fe3danim", func_0026B8A8__19cFE3DCameraCombinedc);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::func_0026B8A8(char index)
 {
@@ -295,7 +296,7 @@ void cFE3DCameraCombined::func_0026B8A8(char index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B9F0__19cFE3DCameraCombinedc);
+INCLUDE_ASM("fe/fe3danim", func_0026B9F0__19cFE3DCameraCombinedc);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::func_0026B9F0(char index)
 {
@@ -342,7 +343,7 @@ void cFE3DCameraCombined::func_0026B9F0(char index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026BB38__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", func_0026BB38__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::func_0026BB38(int flag)
 {
@@ -428,7 +429,7 @@ void cFE3DCameraCombined::func_0026BB38(int flag)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026BCB8__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", func_0026BCB8__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::func_0026BCB8(int flag)
 {
@@ -514,9 +515,9 @@ void cFE3DCameraCombined::func_0026BCB8(int flag)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026BE38__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", func_0026BE38__19cFE3DCameraCombinedi);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C090__19cFE3DCameraCombinedc);
+INCLUDE_ASM("fe/fe3danim", func_0026C090__19cFE3DCameraCombinedc);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::func_0026C090(char index)
 {
@@ -556,7 +557,7 @@ void cFE3DCameraCombined::func_0026C090(char index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C1A8__19cFE3DCameraCombinedc);
+INCLUDE_ASM("fe/fe3danim", func_0026C1A8__19cFE3DCameraCombinedc);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::func_0026C1A8(char index)
 {
@@ -596,7 +597,7 @@ void cFE3DCameraCombined::func_0026C1A8(char index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C2C0__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", func_0026C2C0__19cFE3DCameraCombined);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::func_0026C2C0()
 {
@@ -635,7 +636,7 @@ void cFE3DCameraCombined::func_0026C2C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C370__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", func_0026C370__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::func_0026C370(int index)
 {
@@ -644,76 +645,76 @@ void cFE3DCameraCombined::func_0026C370(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C380);
+INCLUDE_ASM("fe/fe3danim", func_0026C380);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C428__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", func_0026C428__19cFE3DCameraCombined);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C430__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", func_0026C430__19cFE3DCameraCombined);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C438__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", func_0026C438__19cFE3DCameraCombined);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", _$_19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", _$_19cFE3DCameraCombined);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __tf19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", __tf19cFE3DCameraCombined);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot28__19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", unknownSlot28__19cFE3DCameraScripted);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C4F8__19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", func_0026C4F8__19cFE3DCameraScripted);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", _$_19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", _$_19cFE3DCameraScripted);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __tf19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", __tf19cFE3DCameraScripted);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot28__11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", unknownSlot28__11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5A0__11cFE3DCameraf);
+INCLUDE_ASM("fe/fe3danim", func_0026C5A0__11cFE3DCameraf);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5A8__11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", func_0026C5A8__11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5B0__11cFE3DCameraf);
+INCLUDE_ASM("fe/fe3danim", func_0026C5B0__11cFE3DCameraf);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5B8__11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", func_0026C5B8__11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5C0__11cFE3DCameraf);
+INCLUDE_ASM("fe/fe3danim", func_0026C5C0__11cFE3DCameraf);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5C8__11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", func_0026C5C8__11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", _$_11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", _$_11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __tf11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", __tf11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C668__18cFE3DAnimTranslateRC8t4VectorT1);
+INCLUDE_ASM("fe/fe3danim", func_0026C668__18cFE3DAnimTranslateRC8t4VectorT1);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", _$_18cFE3DAnimTranslate);
+INCLUDE_ASM("fe/fe3danim", _$_18cFE3DAnimTranslate);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __18cFE3DAnimTranslate);
+INCLUDE_ASM("fe/fe3danim", __18cFE3DAnimTranslate);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __tf18cFE3DAnimTranslate);
+INCLUDE_ASM("fe/fe3danim", __tf18cFE3DAnimTranslate);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C7E0__15cFE3DAnimRotateRC8t3VectorT1);
+INCLUDE_ASM("fe/fe3danim", func_0026C7E0__15cFE3DAnimRotateRC8t3VectorT1);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", _$_15cFE3DAnimRotate);
+INCLUDE_ASM("fe/fe3danim", _$_15cFE3DAnimRotate);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __15cFE3DAnimRotate);
+INCLUDE_ASM("fe/fe3danim", __15cFE3DAnimRotate);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __tf15cFE3DAnimRotate);
+INCLUDE_ASM("fe/fe3danim", __tf15cFE3DAnimRotate);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C980__9cFE3DAnimP10cFE3DThing);
+INCLUDE_ASM("fe/fe3danim", func_0026C980__9cFE3DAnimP10cFE3DThing);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C988__9cFE3DAnimf);
+INCLUDE_ASM("fe/fe3danim", func_0026C988__9cFE3DAnimf);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C990__9cFE3DAnim);
+INCLUDE_ASM("fe/fe3danim", func_0026C990__9cFE3DAnim);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C998__9cFE3DAnimf);
+INCLUDE_ASM("fe/fe3danim", func_0026C998__9cFE3DAnimf);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", _$_9cFE3DAnim);
+INCLUDE_ASM("fe/fe3danim", _$_9cFE3DAnim);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __9cFE3DAnim);
+INCLUDE_ASM("fe/fe3danim", __9cFE3DAnim);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __tf9cFE3DAnim);
+INCLUDE_ASM("fe/fe3danim", __tf9cFE3DAnim);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __18cFE3DMovieGeometry);
+INCLUDE_ASM("fe/fe3danim", __18cFE3DMovieGeometry);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", __tf18cFE3DMovieGeometry);
+INCLUDE_ASM("fe/fe3danim", __tf18cFE3DMovieGeometry);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", _$_13cFE3DGeometry);
+INCLUDE_ASM("fe/fe3danim", _$_13cFE3DGeometry);

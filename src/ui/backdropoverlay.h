@@ -1,13 +1,13 @@
-#ifndef UNKNOWN_TU_001A6BA0_LESSON_H
-#define UNKNOWN_TU_001A6BA0_LESSON_H
+#ifndef UI_BACKDROPOVERLAY_H
+#define UI_BACKDROPOVERLAY_H
 
-// The lesson overlays of the unit `_Unknown/tu_001A6BA0`, and their base (RTTI name cBackdropOverlay: the string
+// The lesson overlays of the unit `ui/overlayman`, and their base (RTTI name cBackdropOverlay: the string
 // "16cBackdropOverlay" in the type-info function at 0x1BFFC8, the one the vtable at 0x38FB78 points to; the
-// type-info functions of the two lesson overlays call it). Split from tu_001A6BA0.h because the base embeds an
+// type-info functions of the two lesson overlays call it). Split from ui/overlayman.h because the base embeds an
 // object of the loading screens' header. As there, the inline functions have out-of-line copies in the unit.
 #pragma interface
 
-#include "_Unknown/tu_001A6BA0.h"
+#include "ui/overlayman.h"
 #include "_Unknown/tu_00241BB8.h"
 
 class cLessonMan;
@@ -77,4 +77,4 @@ public:
     virtual void func_001C0060();
 };
 
-#endif /* UNKNOWN_TU_001A6BA0_LESSON_H */
+#endif /* UI_BACKDROPOVERLAY_H */

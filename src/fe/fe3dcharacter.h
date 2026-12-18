@@ -7,7 +7,7 @@
 
 class cBoarder;
 
-// The front end's character thing (unit `_Unknown/tu_00265ED8`): a rider shown in a menu. The class name, base and
+// The front end's character thing (unit `fe/fe3dcharacter`): a rider shown in a menu. The class name, base and
 // 28 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders. Inline
 // functions have out-of-line copies in the unit (`#pragma implementation` in its .cpp).
 

@@ -4,7 +4,7 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dstate.h"
 
-// Inline functions have out-of-line copies in _Unknown/tu_002933D0 (#pragma implementation in the .cpp).
+// Inline functions have out-of-line copies in fe/fe3dstates_title (#pragma implementation in the .cpp).
 #pragma interface
 
 // The front end's first menu screens. Their bases and 27-slot vtables come from the RTTI; every virtual that a

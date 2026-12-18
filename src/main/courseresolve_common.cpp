@@ -1,3 +1,4 @@
+// Descriptive file name (the real one isn't known).
 #ifdef SKIP_ASM
 #pragma implementation "airefman.h"
 #endif
@@ -7,7 +8,7 @@
 #include "main/courseresolve_ps2.h"
 #include "math/matrix.h"
 
-INCLUDE_ASM("_Unknown/tu_00252220", _$_21cCourseResolve_Common);
+INCLUDE_ASM("main/courseresolve_common", _$_21cCourseResolve_Common);
 #ifdef SKIP_ASM
 cCourseResolve_Common::~cCourseResolve_Common()
 {
@@ -15,7 +16,7 @@ cCourseResolve_Common::~cCourseResolve_Common()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", InitCopy___21cCourseResolve_Common);
+INCLUDE_ASM("main/courseresolve_common", InitCopy___21cCourseResolve_Common);
 #ifdef SKIP_ASM
 void cCourseResolve_Common::InitCopy_()
 {
@@ -23,7 +24,7 @@ void cCourseResolve_Common::InitCopy_()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", Init___21cCourseResolve_Common);
+INCLUDE_ASM("main/courseresolve_common", Init___21cCourseResolve_Common);
 #ifdef SKIP_ASM
 void cCourseResolve_Common::Init_()
 {
@@ -34,7 +35,7 @@ void cCourseResolve_Common::Init_()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", InitCopy2___21cCourseResolve_Common);
+INCLUDE_ASM("main/courseresolve_common", InitCopy2___21cCourseResolve_Common);
 #ifdef SKIP_ASM
 void cCourseResolve_Common::InitCopy2_()
 {
@@ -42,7 +43,7 @@ void cCourseResolve_Common::InitCopy2_()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002522E0__21cCourseResolve_Commoni);
+INCLUDE_ASM("main/courseresolve_common", func_002522E0__21cCourseResolve_Commoni);
 #ifdef SKIP_ASM
 void* cCourseResolve_Common::func_002522E0(int index)
 {
@@ -59,9 +60,9 @@ void* cCourseResolve_Common::func_002522E0(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00252318__FP17cObjUnknown346488i);
+INCLUDE_ASM("main/courseresolve_common", func_00252318__FP17cObjUnknown346488i);
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveData___21cCourseResolve_CommonP14tPS2TGroupDataP12tResolveFile);
+INCLUDE_ASM("main/courseresolve_common", ResolveData___21cCourseResolve_CommonP14tPS2TGroupDataP12tResolveFile);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveData_(tPS2TGroupData* data, tResolveFile* file)
 {
@@ -87,7 +88,7 @@ int cCourseResolve_Common::ResolveData_(tPS2TGroupData* data, tResolveFile* file
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveGrouplessData___21cCourseResolve_CommonP12tResolveFile);
+INCLUDE_ASM("main/courseresolve_common", ResolveGrouplessData___21cCourseResolve_CommonP12tResolveFile);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveGrouplessData_(tResolveFile* file)
 {
@@ -106,7 +107,7 @@ int cCourseResolve_Common::ResolveGrouplessData_(tResolveFile* file)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveTGroupHeader__21cCourseResolve_CommonP14tPS2TGroupDataP12tResolveFile);
+INCLUDE_ASM("main/courseresolve_common", ResolveTGroupHeader__21cCourseResolve_CommonP14tPS2TGroupDataP12tResolveFile);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveTGroupHeader(tPS2TGroupData* data, tResolveFile* file)
 {
@@ -142,7 +143,7 @@ int cCourseResolve_Common::ResolveTGroupHeader(tPS2TGroupData* data, tResolveFil
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveTGroups__21cCourseResolve_CommonP14tPS2TGroupData);
+INCLUDE_ASM("main/courseresolve_common", ResolveTGroups__21cCourseResolve_CommonP14tPS2TGroupData);
 #ifdef SKIP_ASM
 // 94%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveTGroups(tPS2TGroupData* data)
@@ -160,9 +161,9 @@ int cCourseResolve_Common::ResolveTGroups(tPS2TGroupData* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveTGroup);
+INCLUDE_ASM("main/courseresolve_common", cCourseResolve_Common__ResolveTGroup);
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveINode__21cCourseResolve_CommoniP9tPS2INode);
+INCLUDE_ASM("main/courseresolve_common", ResolveINode__21cCourseResolve_CommoniP9tPS2INode);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveINode(int base, tPS2INode* node)
 {
@@ -208,13 +209,13 @@ int cCourseResolve_Common::ResolveINode(int base, tPS2INode* node)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveDataHeader);
+INCLUDE_ASM("main/courseresolve_common", cCourseResolve_Common__ResolveDataHeader);
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveInstances);
+INCLUDE_ASM("main/courseresolve_common", cCourseResolve_Common__ResolveInstances);
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveParticleInstances);
+INCLUDE_ASM("main/courseresolve_common", cCourseResolve_Common__ResolveParticleInstances);
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveModelPointers__21cCourseResolve_CommoniPii);
+INCLUDE_ASM("main/courseresolve_common", ResolveModelPointers__21cCourseResolve_CommoniPii);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveModelPointers(int count, int* pointers, int offset)
 {
@@ -227,7 +228,7 @@ int cCourseResolve_Common::ResolveModelPointers(int count, int* pointers, int of
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveModels__21cCourseResolve_CommoniP12tPS2ModelDMA);
+INCLUDE_ASM("main/courseresolve_common", ResolveModels__21cCourseResolve_CommoniP12tPS2ModelDMA);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveModels(int count, tPS2ModelDMA* models)
 {
@@ -243,7 +244,7 @@ int cCourseResolve_Common::ResolveModels(int count, tPS2ModelDMA* models)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveModel__21cCourseResolve_CommonP12tPS2ModelDMA);
+INCLUDE_ASM("main/courseresolve_common", ResolveModel__21cCourseResolve_CommonP12tPS2ModelDMA);
 #ifdef SKIP_ASM
 // 91%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveModel(tPS2ModelDMA* model)
@@ -266,7 +267,7 @@ int cCourseResolve_Common::ResolveModel(tPS2ModelDMA* model)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveModelHierarchies__21cCourseResolve_CommoniP13tPS2Hierarchy);
+INCLUDE_ASM("main/courseresolve_common", ResolveModelHierarchies__21cCourseResolve_CommoniP13tPS2Hierarchy);
 #ifdef SKIP_ASM
 // 92%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveModelHierarchies(int count, tPS2Hierarchy* hierarchies)
@@ -315,7 +316,7 @@ int cCourseResolve_Common::ResolveModelHierarchies(int count, tPS2Hierarchy* hie
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveMesh__21cCourseResolve_CommonP8tPS2Mesh);
+INCLUDE_ASM("main/courseresolve_common", ResolveMesh__21cCourseResolve_CommonP8tPS2Mesh);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveMesh(tPS2Mesh* mesh)
 {
@@ -339,7 +340,7 @@ int cCourseResolve_Common::ResolveMesh(tPS2Mesh* mesh)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveMeshContext__21cCourseResolve_CommonP15tPS2MeshContext);
+INCLUDE_ASM("main/courseresolve_common", ResolveMeshContext__21cCourseResolve_CommonP15tPS2MeshContext);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveMeshContext(tPS2MeshContext* context)
 {
@@ -347,7 +348,7 @@ int cCourseResolve_Common::ResolveMeshContext(tPS2MeshContext* context)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveParticleModelPointers__21cCourseResolve_CommoniPii);
+INCLUDE_ASM("main/courseresolve_common", ResolveParticleModelPointers__21cCourseResolve_CommoniPii);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveParticleModelPointers(int count, int* pointers, int offset)
 {
@@ -360,7 +361,7 @@ int cCourseResolve_Common::ResolveParticleModelPointers(int count, int* pointers
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveParticleModels__21cCourseResolve_CommoniP17tPS2ParticleModel);
+INCLUDE_ASM("main/courseresolve_common", ResolveParticleModels__21cCourseResolve_CommoniP17tPS2ParticleModel);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveParticleModels(int count, tPS2ParticleModel* models)
 {
@@ -376,7 +377,7 @@ int cCourseResolve_Common::ResolveParticleModels(int count, tPS2ParticleModel* m
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveParticleModel__21cCourseResolve_CommonP17tPS2ParticleModel);
+INCLUDE_ASM("main/courseresolve_common", ResolveParticleModel__21cCourseResolve_CommonP17tPS2ParticleModel);
 #ifdef SKIP_ASM
 // 93%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveParticleModel(tPS2ParticleModel* model)
@@ -392,7 +393,7 @@ int cCourseResolve_Common::ResolveParticleModel(tPS2ParticleModel* model)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveParticleModelHierarchies__21cCourseResolve_CommoniP21tPS2ParticleHierarchy);
+INCLUDE_ASM("main/courseresolve_common", ResolveParticleModelHierarchies__21cCourseResolve_CommoniP21tPS2ParticleHierarchy);
 #ifdef SKIP_ASM
 // 88%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveParticleModelHierarchies(int count, tPS2ParticleHierarchy* hierarchies)
@@ -426,7 +427,7 @@ int cCourseResolve_Common::ResolveParticleModelHierarchies(int count, tPS2Partic
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveParticleMesh__21cCourseResolve_CommonP16tPS2ParticleMesh);
+INCLUDE_ASM("main/courseresolve_common", ResolveParticleMesh__21cCourseResolve_CommonP16tPS2ParticleMesh);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveParticleMesh(tPS2ParticleMesh* mesh)
 {
@@ -443,9 +444,9 @@ int cCourseResolve_Common::ResolveParticleMesh(tPS2ParticleMesh* mesh)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveMaterialBlocks);
+INCLUDE_ASM("main/courseresolve_common", cCourseResolve_Common__ResolveMaterialBlocks);
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveAnimation__21cCourseResolve_CommonP13tPS2Animation);
+INCLUDE_ASM("main/courseresolve_common", ResolveAnimation__21cCourseResolve_CommonP13tPS2Animation);
 #ifdef SKIP_ASM
 // 88%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveAnimation(tPS2Animation* animation)
@@ -466,7 +467,7 @@ int cCourseResolve_Common::ResolveAnimation(tPS2Animation* animation)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveChannel__21cCourseResolve_CommonP11tPS2Channel);
+INCLUDE_ASM("main/courseresolve_common", ResolveChannel__21cCourseResolve_CommonP11tPS2Channel);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveChannel(tPS2Channel* channel)
 {
@@ -476,11 +477,11 @@ int cCourseResolve_Common::ResolveChannel(tPS2Channel* channel)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveSplines);
+INCLUDE_ASM("main/courseresolve_common", cCourseResolve_Common__ResolveSplines);
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveSplineSegments);
+INCLUDE_ASM("main/courseresolve_common", cCourseResolve_Common__ResolveSplineSegments);
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveCameraPointers__21cCourseResolve_CommoniPii);
+INCLUDE_ASM("main/courseresolve_common", ResolveCameraPointers__21cCourseResolve_CommoniPii);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveCameraPointers(int count, int* pointers, int offset)
 {
@@ -493,7 +494,7 @@ int cCourseResolve_Common::ResolveCameraPointers(int count, int* pointers, int o
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveCameras__21cCourseResolve_CommoniP10tPS2Camera);
+INCLUDE_ASM("main/courseresolve_common", ResolveCameras__21cCourseResolve_CommoniP10tPS2Camera);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveCameras(int count, tPS2Camera* cameras)
 {
@@ -509,7 +510,7 @@ int cCourseResolve_Common::ResolveCameras(int count, tPS2Camera* cameras)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveCamera__21cCourseResolve_CommonP10tPS2Camera);
+INCLUDE_ASM("main/courseresolve_common", ResolveCamera__21cCourseResolve_CommonP10tPS2Camera);
 #ifdef SKIP_ASM
 // 97%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveCamera(tPS2Camera* camera)
@@ -539,7 +540,7 @@ int cCourseResolve_Common::ResolveCamera(tPS2Camera* camera)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveMaterials__21cCourseResolve_CommoniP12tPS2Material);
+INCLUDE_ASM("main/courseresolve_common", ResolveMaterials__21cCourseResolve_CommoniP12tPS2Material);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveMaterials(int count, tPS2Material* materials)
 {
@@ -555,7 +556,7 @@ int cCourseResolve_Common::ResolveMaterials(int count, tPS2Material* materials)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveMaterial__21cCourseResolve_CommonP12tPS2Material);
+INCLUDE_ASM("main/courseresolve_common", ResolveMaterial__21cCourseResolve_CommonP12tPS2Material);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveMaterial(tPS2Material* material)
 {
@@ -568,9 +569,9 @@ int cCourseResolve_Common::ResolveMaterial(tPS2Material* material)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveHashTable);
+INCLUDE_ASM("main/courseresolve_common", cCourseResolve_Common__ResolveHashTable);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254970__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_00254970__16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 tAIUnknownRefEntry* cAIUnknownRefMan::func_00254970(int index)
 {
@@ -581,7 +582,7 @@ tAIUnknownRefEntry* cAIUnknownRefMan::func_00254970(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002549A0__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_002549A0__16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 void** cAIUnknownRefMan::func_002549A0(int index)
 {
@@ -592,7 +593,7 @@ void** cAIUnknownRefMan::func_002549A0(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002549C8__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_002549C8__16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 tAIUnknownRef0C* cAIUnknownRefMan::func_002549C8(int index)
 {
@@ -603,7 +604,7 @@ tAIUnknownRef0C* cAIUnknownRefMan::func_002549C8(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002549F8__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_002549F8__16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 tAIUnknownRef1C0* cAIUnknownRefMan::func_002549F8(int index)
 {
@@ -614,7 +615,7 @@ tAIUnknownRef1C0* cAIUnknownRefMan::func_002549F8(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254A28__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_00254A28__16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 cAIUnknownRefItem* cAIUnknownRefMan::func_00254A28(int index)
 {
@@ -625,7 +626,7 @@ cAIUnknownRefItem* cAIUnknownRefMan::func_00254A28(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254A50__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_00254A50__16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 tAIUnknownRef70* cAIUnknownRefMan::func_00254A50(int index)
 {
@@ -636,7 +637,7 @@ tAIUnknownRef70* cAIUnknownRefMan::func_00254A50(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254A80__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_00254A80__16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 tAIUnknownRef5C* cAIUnknownRefMan::func_00254A80(int index)
 {
@@ -647,7 +648,7 @@ tAIUnknownRef5C* cAIUnknownRefMan::func_00254A80(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254AB0__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254AB0__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 tAIUnknownRef5C* cAIUnknownRefMan::func_00254AB0()
 {
@@ -658,7 +659,7 @@ tAIUnknownRef5C* cAIUnknownRefMan::func_00254AB0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254AD0__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254AD0__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 tAIUnknownRef5C* cAIUnknownRefMan::func_00254AD0()
 {
@@ -669,7 +670,7 @@ tAIUnknownRef5C* cAIUnknownRefMan::func_00254AD0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254AF0__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_00254AF0__16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 tAIUnknownRef48* cAIUnknownRefMan::func_00254AF0(int index)
 {
@@ -680,7 +681,7 @@ tAIUnknownRef48* cAIUnknownRefMan::func_00254AF0(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254B20__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_00254B20__16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 tAIUnknownRef28* cAIUnknownRefMan::func_00254B20(int index)
 {
@@ -691,7 +692,7 @@ tAIUnknownRef28* cAIUnknownRefMan::func_00254B20(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254B50__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_00254B50__16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 tAIUnknownRef80* cAIUnknownRefMan::func_00254B50(int index)
 {
@@ -702,7 +703,7 @@ tAIUnknownRef80* cAIUnknownRefMan::func_00254B50(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254B78__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_00254B78__16cAIUnknownRefMani);
 #ifdef SKIP_ASM
 void* cAIUnknownRefMan::func_00254B78(int index)
 {
@@ -717,7 +718,7 @@ void* cAIUnknownRefMan::func_00254B78(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254BA8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254BA8__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 tAIUnknownRefHashBlock* cAIUnknownRefMan::func_00254BA8()
 {
@@ -725,7 +726,7 @@ tAIUnknownRefHashBlock* cAIUnknownRefMan::func_00254BA8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254BB8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254BB8__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00254BB8()
 {
@@ -736,7 +737,7 @@ int cAIUnknownRefMan::func_00254BB8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254BF0__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254BF0__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 tAIUnknownRefHash* cAIUnknownRefMan::func_00254BF0()
 {
@@ -747,7 +748,7 @@ tAIUnknownRefHash* cAIUnknownRefMan::func_00254BF0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254C28__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254C28__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00254C28()
 {
@@ -758,7 +759,7 @@ int cAIUnknownRefMan::func_00254C28()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254C60__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254C60__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 tAIUnknownRefHash* cAIUnknownRefMan::func_00254C60()
 {
@@ -769,7 +770,7 @@ tAIUnknownRefHash* cAIUnknownRefMan::func_00254C60()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254C98__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254C98__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00254C98()
 {
@@ -780,7 +781,7 @@ int cAIUnknownRefMan::func_00254C98()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254CD0__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254CD0__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 tAIUnknownRefHash* cAIUnknownRefMan::func_00254CD0()
 {
@@ -791,7 +792,7 @@ tAIUnknownRefHash* cAIUnknownRefMan::func_00254CD0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254D08__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254D08__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00254D08()
 {
@@ -802,7 +803,7 @@ int cAIUnknownRefMan::func_00254D08()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254D40__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254D40__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 tAIUnknownRefHash* cAIUnknownRefMan::func_00254D40()
 {
@@ -813,7 +814,7 @@ tAIUnknownRefHash* cAIUnknownRefMan::func_00254D40()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254D78__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254D78__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00254D78()
 {
@@ -824,7 +825,7 @@ int cAIUnknownRefMan::func_00254D78()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254DB0__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254DB0__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 tAIUnknownRefHash* cAIUnknownRefMan::func_00254DB0()
 {
@@ -835,7 +836,7 @@ tAIUnknownRefHash* cAIUnknownRefMan::func_00254DB0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254DE8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254DE8__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00254DE8()
 {
@@ -846,7 +847,7 @@ int cAIUnknownRefMan::func_00254DE8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254E20__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254E20__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 tAIUnknownRefHash* cAIUnknownRefMan::func_00254E20()
 {
@@ -857,7 +858,7 @@ tAIUnknownRefHash* cAIUnknownRefMan::func_00254E20()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254E58__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254E58__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00254E58()
 {
@@ -873,7 +874,7 @@ int cAIUnknownRefMan::func_00254E58()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254E98__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00254E98__16cAIUnknownRefMan);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00254E98()
 {
@@ -889,7 +890,7 @@ int cAIUnknownRefMan::func_00254E98()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254ED8__FiiUiP17tAIUnknownRefHash);
+INCLUDE_ASM("main/courseresolve_common", func_00254ED8__FiiUiP17tAIUnknownRefHash);
 #ifdef SKIP_ASM
 // 53%, see doc/problematic_functions.md
 int func_00254ED8(int low, int high, unsigned int key, tAIUnknownRefHash* table)
@@ -911,7 +912,7 @@ int func_00254ED8(int low, int high, unsigned int key, tAIUnknownRefHash* table)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254F30__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", func_00254F30__16cAIUnknownRefManUi);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00254F30(unsigned int key)
 {
@@ -926,7 +927,7 @@ int cAIUnknownRefMan::func_00254F30(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00254FB8__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", func_00254FB8__16cAIUnknownRefManUi);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00254FB8(unsigned int key)
 {
@@ -941,7 +942,7 @@ int cAIUnknownRefMan::func_00254FB8(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255040__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", func_00255040__16cAIUnknownRefManUi);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00255040(unsigned int key)
 {
@@ -956,7 +957,7 @@ int cAIUnknownRefMan::func_00255040(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002550C8__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", func_002550C8__16cAIUnknownRefManUi);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_002550C8(unsigned int key)
 {
@@ -971,7 +972,7 @@ int cAIUnknownRefMan::func_002550C8(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255150__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", func_00255150__16cAIUnknownRefManUi);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_00255150(unsigned int key)
 {
@@ -986,7 +987,7 @@ int cAIUnknownRefMan::func_00255150(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002551D8__16cAIUnknownRefManUi);
+INCLUDE_ASM("main/courseresolve_common", func_002551D8__16cAIUnknownRefManUi);
 #ifdef SKIP_ASM
 int cAIUnknownRefMan::func_002551D8(unsigned int key)
 {
@@ -1001,7 +1002,7 @@ int cAIUnknownRefMan::func_002551D8(unsigned int key)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255260__16cAIUnknownRefManUiPi);
+INCLUDE_ASM("main/courseresolve_common", func_00255260__16cAIUnknownRefManUiPi);
 #ifdef SKIP_ASM
 // 99%, see doc/problematic_functions.md
 int cAIUnknownRefMan::func_00255260(unsigned int key, int* type)
@@ -1038,82 +1039,82 @@ int cAIUnknownRefMan::func_00255260(unsigned int key, int* type)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveDebugPrint__FPCce);
+INCLUDE_ASM("main/courseresolve_common", ResolveDebugPrint__FPCce);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255338__16cAIUnknownRefManP19cAIUnknownRefHeader);
+INCLUDE_ASM("main/courseresolve_common", func_00255338__16cAIUnknownRefManP19cAIUnknownRefHeader);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255340__16cAIUnknownRefManP18cAIUnknownRefTable);
+INCLUDE_ASM("main/courseresolve_common", func_00255340__16cAIUnknownRefManP18cAIUnknownRefTable);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255348__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_00255348__16cAIUnknownRefMani);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255360__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255360__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255368__16cAIUnknownRefManPPv);
+INCLUDE_ASM("main/courseresolve_common", func_00255368__16cAIUnknownRefManPPv);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255370__16cAIUnknownRefMani);
+INCLUDE_ASM("main/courseresolve_common", func_00255370__16cAIUnknownRefMani);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255388__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255388__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255390__16cAIUnknownRefManPPv);
+INCLUDE_ASM("main/courseresolve_common", func_00255390__16cAIUnknownRefManPPv);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255398__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255398__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002553A8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002553A8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002553B8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002553B8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002553C8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002553C8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002553D8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002553D8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002553E8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002553E8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002553F8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002553F8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255408__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255408__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255418__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255418__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255428__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255428__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255438__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255438__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255448__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255448__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255458__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255458__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255468__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255468__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255478__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255478__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255488__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255488__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255498__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255498__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002554A8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002554A8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002554B8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002554B8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002554C8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002554C8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002554D8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002554D8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002554E8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002554E8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002554F8__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_002554F8__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255508__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255508__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255518__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255518__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255528__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255528__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255538__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255538__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255548__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255548__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255558__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255558__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00255560__16cAIUnknownRefMan);
+INCLUDE_ASM("main/courseresolve_common", func_00255560__16cAIUnknownRefMan);
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common___rtti_init);
+INCLUDE_ASM("main/courseresolve_common", cCourseResolve_Common___rtti_init);

@@ -6,7 +6,7 @@
 #include "main/memcard.h"
 
 // The options menu screen (RTTI cFE3DStateOptions, derived from cFE3DState; 27 slots). Its code is in
-// _Unknown/tu_0029F720. SSX 3's options screens are the 2D cFEStateOptions* set, so there is no counterpart: the
+// fe/fe3dstates_options. SSX 3's options screens are the 2D cFEStateOptions* set, so there is no counterpart: the
 // members are named by offset; every virtual the screen overrides takes the base slot's name (cFE3DState's).
 
 // The memory card overlay screen the options screen opens (RTTI: derived from cFE3DState and cMCOverlayManager, which

@@ -7,7 +7,7 @@
 #include "fe/fe3dcharacter.h"
 #include "bx/appman.h"
 
-// Out-of-line copies of the inline members are in _Unknown/tu_00262960 (#pragma implementation in the .cpp).
+// Out-of-line copies of the inline members are in fe/fe3dscene (#pragma implementation in the .cpp).
 #pragma interface
 
 // The front end's 3D module (RTTI cFE3D, derived from cGameModule) and its scene list (cFE3DScene, derived from
@@ -221,7 +221,7 @@ public:
     /* 0x124 */ void* Unknown124;
 };
 
-// The title screens inline this test; retail also has an out-of-line copy in _Unknown/tu_00262960.
+// The title screens inline this test; retail also has an out-of-line copy in fe/fe3dscene.
 inline bool cFE3D::func_00265C28()
 {
     return func_00265870() >= 2;

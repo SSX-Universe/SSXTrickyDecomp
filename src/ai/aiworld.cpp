@@ -1,3 +1,4 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "ai/aiworld.h"
 
@@ -5,9 +6,9 @@ extern float D_003BC090[3];
 extern float D_003BC080[3];
 extern float D_003BC070[3];
 
-INCLUDE_ASM("_Unknown/tu_00115E28", func_00115E28);
+INCLUDE_ASM("ai/aiworld", func_00115E28);
 
-INCLUDE_ASM("_Unknown/tu_00115E28", func_00115FE8__FP8cAIWorld);
+INCLUDE_ASM("ai/aiworld", func_00115FE8__FP8cAIWorld);
 #ifdef SKIP_ASM
 // 78.6%, see doc/problematic_functions.md
 void func_00115FE8(cAIWorld* world)
@@ -35,9 +36,9 @@ void func_00115FE8(cAIWorld* world)
 #endif
 
 
-INCLUDE_ASM("_Unknown/tu_00115E28", func_001160F8);
+INCLUDE_ASM("ai/aiworld", func_001160F8);
 
-INCLUDE_ASM("_Unknown/tu_00115E28", func_001162C0__8cAIWorld);
+INCLUDE_ASM("ai/aiworld", func_001162C0__8cAIWorld);
 #ifdef SKIP_ASM
 // 83.6%, see doc/problematic_functions.md
 void cAIWorld::func_001162C0()
@@ -54,7 +55,7 @@ void cAIWorld::func_001162C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00115E28", func_001162F8__8cAIWorld);
+INCLUDE_ASM("ai/aiworld", func_001162F8__8cAIWorld);
 #ifdef SKIP_ASM
 void cAIWorld::func_001162F8()
 {
@@ -80,7 +81,7 @@ void cAIWorld::func_001162F8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00115E28", func_001163A0__8cAIWorld);
+INCLUDE_ASM("ai/aiworld", func_001163A0__8cAIWorld);
 #ifdef SKIP_ASM
 void cAIWorld::func_001163A0()
 {
@@ -101,7 +102,7 @@ void cAIWorld::func_001163A0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00115E28", func_00116420__8cAIWorldi);
+INCLUDE_ASM("ai/aiworld", func_00116420__8cAIWorldi);
 #ifdef SKIP_ASM
 // 75%, see doc/problematic_functions.md
 void cAIWorld::func_00116420(int id)
@@ -133,7 +134,7 @@ void cAIWorld::func_00116420(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00115E28", writeToReplayFrame__8cAIWorldP14cBxReplayFrame);
+INCLUDE_ASM("ai/aiworld", writeToReplayFrame__8cAIWorldP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cAIWorld::writeToReplayFrame(cBxReplayFrame* data)
 {
@@ -141,7 +142,7 @@ void cAIWorld::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00115E28", readFromReplayFrame__8cAIWorldP14cBxReplayFrame);
+INCLUDE_ASM("ai/aiworld", readFromReplayFrame__8cAIWorldP14cBxReplayFrame);
 #ifdef SKIP_ASM
 // 66.9%, see doc/problematic_functions.md
 void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
@@ -175,7 +176,7 @@ void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00115E28", func_001165C8__Fv);
+INCLUDE_ASM("ai/aiworld", func_001165C8__Fv);
 #ifdef SKIP_ASM
 // 79%, see doc/problematic_functions.md
 void func_001165C8()
@@ -192,7 +193,7 @@ void func_001165C8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00115E28", func_00116648__FP8cAIWorld);
+INCLUDE_ASM("ai/aiworld", func_00116648__FP8cAIWorld);
 #ifdef SKIP_ASM
 void func_00116648(cAIWorld* world)
 {
@@ -200,7 +201,7 @@ void func_00116648(cAIWorld* world)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00115E28", _$_8cAIWorld);
+INCLUDE_ASM("ai/aiworld", _$_8cAIWorld);
 #ifdef SKIP_ASM
 cAIWorld::~cAIWorld()
 {

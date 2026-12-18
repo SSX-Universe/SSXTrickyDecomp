@@ -1,3 +1,4 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "bxobjnode.h"
@@ -13,7 +14,7 @@ unsigned int cBxSortObjNode::ObjNodeSortIndex;
 unsigned int cBxSortObjNode::ObjNodeNoSortIndex;
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", _$_10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", _$_10cBxObjNode);
 #ifdef SKIP_ASM
 cBxObjNode::~cBxObjNode()
 {
@@ -21,7 +22,7 @@ cBxObjNode::~cBxObjNode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", __14cBxTypeObjNodeii);
+INCLUDE_ASM("bx/bxobjnode", __14cBxTypeObjNodeii);
 #ifdef SKIP_ASM
 cBxTypeObjNode::cBxTypeObjNode(const int bucket, const int type) : cBxObjNode(bucket)
 {
@@ -29,7 +30,7 @@ cBxTypeObjNode::cBxTypeObjNode(const int bucket, const int type) : cBxObjNode(bu
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", __14cBxTypeObjNodeiP14cBxReplayFrame);
+INCLUDE_ASM("bx/bxobjnode", __14cBxTypeObjNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cBxTypeObjNode::cBxTypeObjNode(const int bucket, cBxReplayFrame* data) : cBxObjNode(bucket, data)
 {
@@ -37,7 +38,7 @@ cBxTypeObjNode::cBxTypeObjNode(const int bucket, cBxReplayFrame* data) : cBxObjN
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", __14cBxSortObjNodeii);
+INCLUDE_ASM("bx/bxobjnode", __14cBxSortObjNodeii);
 #ifdef SKIP_ASM
 // Dead nodes (type 5) are numbered separately from the others.
 cBxSortObjNode::cBxSortObjNode(const int bucket, const int type) : cBxTypeObjNode(bucket, type)
@@ -55,7 +56,7 @@ cBxSortObjNode::cBxSortObjNode(const int bucket, const int type) : cBxTypeObjNod
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", __14cBxSortObjNodeiP14cBxReplayFrame);
+INCLUDE_ASM("bx/bxobjnode", __14cBxSortObjNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cBxSortObjNode::cBxSortObjNode(const int bucket, cBxReplayFrame* data) : cBxTypeObjNode(bucket, data)
 {
@@ -63,11 +64,11 @@ cBxSortObjNode::cBxSortObjNode(const int bucket, cBxReplayFrame* data) : cBxType
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D1C8);
+INCLUDE_ASM("bx/bxobjnode", func_0017D1C8);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D1D0);
+INCLUDE_ASM("bx/bxobjnode", func_0017D1D0);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", writeToReplayFrame__14cBxTypeObjNodeP14cBxReplayFrame);
+INCLUDE_ASM("bx/bxobjnode", writeToReplayFrame__14cBxTypeObjNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cBxTypeObjNode::writeToReplayFrame(cBxReplayFrame* data)
 {
@@ -78,7 +79,7 @@ void cBxTypeObjNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", writeToReplayFrame__14cBxSortObjNodeP14cBxReplayFrame);
+INCLUDE_ASM("bx/bxobjnode", writeToReplayFrame__14cBxSortObjNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cBxSortObjNode::writeToReplayFrame(cBxReplayFrame* data)
 {
@@ -90,7 +91,7 @@ void cBxSortObjNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D260__14cBxReplayFrame);
+INCLUDE_ASM("bx/bxobjnode", func_0017D260__14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cBxReplayFrame::func_0017D260()
 {
@@ -99,7 +100,7 @@ void cBxReplayFrame::func_0017D260()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D2A0__14cBxReplayFrame);
+INCLUDE_ASM("bx/bxobjnode", func_0017D2A0__14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cBxReplayFrame::func_0017D2A0()
 {
@@ -108,7 +109,7 @@ void cBxReplayFrame::func_0017D2A0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", __10cBucketMan);
+INCLUDE_ASM("bx/bxobjnode", __10cBucketMan);
 #ifdef SKIP_ASM
 cBucketMan::cBucketMan()
 {
@@ -117,7 +118,7 @@ cBucketMan::cBucketMan()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", init__10cBucketMani);
+INCLUDE_ASM("bx/bxobjnode", init__10cBucketMani);
 #ifdef SKIP_ASM
 // 69.6%, see doc/problematic_functions.md
 void cBucketMan::init(int numBuckets)
@@ -139,7 +140,7 @@ void cBucketMan::init(int numBuckets)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", purge__10cBucketMan);
+INCLUDE_ASM("bx/bxobjnode", purge__10cBucketMan);
 #ifdef SKIP_ASM
 // 87.9%, see doc/problematic_functions.md
 void cBucketMan::purge()
@@ -153,7 +154,7 @@ void cBucketMan::purge()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", add__10cBucketManP10cBxObjNodei);
+INCLUDE_ASM("bx/bxobjnode", add__10cBucketManP10cBxObjNodei);
 #ifdef SKIP_ASM
 // Links a node in at the front of the main list of a bucket, or of its waiting list while flag 1 is set.
 void cBucketMan::add(cBxObjNode* node, const int bucket)
@@ -172,7 +173,7 @@ void cBucketMan::add(cBxObjNode* node, const int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", mergeBucket__10cBucketMani);
+INCLUDE_ASM("bx/bxobjnode", mergeBucket__10cBucketMani);
 #ifdef SKIP_ASM
 // Moves the waiting nodes into the main list in sorted order; a node equal to one already there replaces it.
 void cBucketMan::mergeBucket(int bucket)
@@ -213,7 +214,7 @@ void cBucketMan::mergeBucket(int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", remove__10cBucketManP10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", remove__10cBucketManP10cBxObjNode);
 #ifdef SKIP_ASM
 // Unlinks a node from its bucket list; nodes that aren't linked are left alone.
 void cBucketMan::remove(cBxObjNode* node)
@@ -225,7 +226,7 @@ void cBucketMan::remove(cBxObjNode* node)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", unlink__10cBucketManP10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", unlink__10cBucketManP10cBxObjNode);
 #ifdef SKIP_ASM
 void cBucketMan::unlink(cBxObjNode* node)
 {
@@ -235,7 +236,7 @@ void cBucketMan::unlink(cBxObjNode* node)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D740__10cBucketManP10cBxObjNodei);
+INCLUDE_ASM("bx/bxobjnode", func_0017D740__10cBucketManP10cBxObjNodei);
 #ifdef SKIP_ASM
 void cBucketMan::func_0017D740(cBxObjNode* node, int bucket)
 {
@@ -244,7 +245,7 @@ void cBucketMan::func_0017D740(cBxObjNode* node, int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D788__10cBucketManii);
+INCLUDE_ASM("bx/bxobjnode", func_0017D788__10cBucketManii);
 #ifdef SKIP_ASM
 // Moves every node of fromBucket to bucket, then merges the bucket if it is collecting new nodes.
 void cBucketMan::func_0017D788(int bucket, int fromBucket)
@@ -262,7 +263,7 @@ void cBucketMan::func_0017D788(int bucket, int fromBucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", first__10cBucketMani);
+INCLUDE_ASM("bx/bxobjnode", first__10cBucketMani);
 #ifdef SKIP_ASM
 // Returns the first node in a bucket's main list, or 0 when the list is empty.
 cBxObjNode* cBucketMan::first(int bucket)
@@ -276,7 +277,7 @@ cBxObjNode* cBucketMan::first(int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", last__10cBucketMani);
+INCLUDE_ASM("bx/bxobjnode", last__10cBucketMani);
 #ifdef SKIP_ASM
 cBxObjNode* cBucketMan::last(int bucket)
 {
@@ -285,7 +286,7 @@ cBxObjNode* cBucketMan::last(int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", next__10cBucketManP10cBxObjNodei);
+INCLUDE_ASM("bx/bxobjnode", next__10cBucketManP10cBxObjNodei);
 #ifdef SKIP_ASM
 cBxObjNode* cBucketMan::next(cBxObjNode* node, const int bucket)
 {
@@ -294,7 +295,7 @@ cBxObjNode* cBucketMan::next(cBxObjNode* node, const int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", prev__10cBucketManP10cBxObjNodei);
+INCLUDE_ASM("bx/bxobjnode", prev__10cBucketManP10cBxObjNodei);
 #ifdef SKIP_ASM
 cBxObjNode* cBucketMan::prev(cBxObjNode* node, const int bucket)
 {
@@ -303,7 +304,7 @@ cBxObjNode* cBucketMan::prev(cBxObjNode* node, const int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", addfirst__10cBucketMani);
+INCLUDE_ASM("bx/bxobjnode", addfirst__10cBucketMani);
 #ifdef SKIP_ASM
 cBxObjNode* cBucketMan::addfirst(int bucket)
 {
@@ -315,7 +316,7 @@ cBxObjNode* cBucketMan::addfirst(int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", addnext__10cBucketManP10cBxObjNodei);
+INCLUDE_ASM("bx/bxobjnode", addnext__10cBucketManP10cBxObjNodei);
 #ifdef SKIP_ASM
 cBxObjNode* cBucketMan::addnext(cBxObjNode* node, const int bucket)
 {
@@ -324,7 +325,7 @@ cBxObjNode* cBucketMan::addnext(cBxObjNode* node, const int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", updateBucket__10cBucketMani);
+INCLUDE_ASM("bx/bxobjnode", updateBucket__10cBucketMani);
 #ifdef SKIP_ASM
 // Each node may remove itself while updating, so the next node is fetched first.
 void cBucketMan::updateBucket(int bucket)
@@ -338,7 +339,7 @@ void cBucketMan::updateBucket(int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D9D8__10cBucketMani);
+INCLUDE_ASM("bx/bxobjnode", func_0017D9D8__10cBucketMani);
 #ifdef SKIP_ASM
 void cBucketMan::func_0017D9D8(int bucket)
 {
@@ -348,7 +349,7 @@ void cBucketMan::func_0017D9D8(int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", purgeBucket__10cBucketMani);
+INCLUDE_ASM("bx/bxobjnode", purgeBucket__10cBucketMani);
 #ifdef SKIP_ASM
 // Deletes every node in the bucket.
 void cBucketMan::purgeBucket(int bucket)
@@ -362,7 +363,7 @@ void cBucketMan::purgeBucket(int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", setsortflag__10cBucketMani);
+INCLUDE_ASM("bx/bxobjnode", setsortflag__10cBucketMani);
 #ifdef SKIP_ASM
 void cBucketMan::setsortflag(int bucket)
 {
@@ -370,7 +371,7 @@ void cBucketMan::setsortflag(int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DB00__10cBucketManii);
+INCLUDE_ASM("bx/bxobjnode", func_0017DB00__10cBucketManii);
 #ifdef SKIP_ASM
 // Deletes the nodes with the lowest section ids until fewer than count nodes are left in the bucket.
 void cBucketMan::func_0017DB00(int bucket, int count)
@@ -396,21 +397,21 @@ void cBucketMan::func_0017DB00(int bucket, int count)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", _GLOBAL_$I$gBucketMan);
+INCLUDE_ASM("bx/bxobjnode", _GLOBAL_$I$gBucketMan);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", nextNoSortIndex__14cBxSortObjNode);
+INCLUDE_ASM("bx/bxobjnode", nextNoSortIndex__14cBxSortObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", nextSortIndex__14cBxSortObjNode);
+INCLUDE_ASM("bx/bxobjnode", nextSortIndex__14cBxSortObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", init__14cBxSortObjNode);
+INCLUDE_ASM("bx/bxobjnode", init__14cBxSortObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", getSectionId__14cBxSortObjNode);
+INCLUDE_ASM("bx/bxobjnode", getSectionId__14cBxSortObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", getSortIndex__C14cBxSortObjNode);
+INCLUDE_ASM("bx/bxobjnode", getSortIndex__C14cBxSortObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", equal__C14cBxSortObjNodeP10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", equal__C14cBxSortObjNodeP10cBxObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", compare__C14cBxSortObjNodeP10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", compare__C14cBxSortObjNodeP10cBxObjNode);
 
 void func_0017DCF0()
 {
@@ -420,22 +421,22 @@ void func_0017DCF8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", _$_14cBxSortObjNode);
+INCLUDE_ASM("bx/bxobjnode", _$_14cBxSortObjNode);
 #ifdef SKIP_ASM
 cBxSortObjNode::~cBxSortObjNode()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", __tf14cBxSortObjNode);
+INCLUDE_ASM("bx/bxobjnode", __tf14cBxSortObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DD78__14cBxTypeObjNode);
+INCLUDE_ASM("bx/bxobjnode", func_0017DD78__14cBxTypeObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DD88__14cBxTypeObjNodei);
+INCLUDE_ASM("bx/bxobjnode", func_0017DD88__14cBxTypeObjNodei);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DD98__14cBxTypeObjNode);
+INCLUDE_ASM("bx/bxobjnode", func_0017DD98__14cBxTypeObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DDA0__14cBxTypeObjNode);
+INCLUDE_ASM("bx/bxobjnode", func_0017DDA0__14cBxTypeObjNode);
 
 void func_0017DDB0()
 {
@@ -445,18 +446,18 @@ void func_0017DDB8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", _$_14cBxTypeObjNode);
+INCLUDE_ASM("bx/bxobjnode", _$_14cBxTypeObjNode);
 #ifdef SKIP_ASM
 cBxTypeObjNode::~cBxTypeObjNode()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", __14cBxTypeObjNode);
+INCLUDE_ASM("bx/bxobjnode", __14cBxTypeObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DDF8);
+INCLUDE_ASM("bx/bxobjnode", func_0017DDF8);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", _$_Q210cBucketMan13tBucketHeader);
+INCLUDE_ASM("bx/bxobjnode", _$_Q210cBucketMan13tBucketHeader);
 
 void func_0017DED0()
 {
@@ -466,13 +467,13 @@ void func_0017DED8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", getSectionId__10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", getSectionId__10cBxObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", getSortIndex__C10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", getSortIndex__C10cBxObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", equal__C10cBxObjNodeP10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", equal__C10cBxObjNodeP10cBxObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", compare__C10cBxObjNodeP10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", compare__C10cBxObjNodeP10cBxObjNode);
 
 void func_0017DF00()
 {
@@ -483,16 +484,16 @@ void func_0017DF08()
 }
 
 // The default constructor: defined inline in bxobjnode.h, emitted here by #pragma implementation.
-INCLUDE_ASM("_Unknown/tu_0017CFE0", __10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", __10cBxObjNode);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DF30);
+INCLUDE_ASM("bx/bxobjnode", func_0017DF30);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DF70);
+INCLUDE_ASM("bx/bxobjnode", func_0017DF70);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DFB0);
+INCLUDE_ASM("bx/bxobjnode", func_0017DFB0);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", __tf19cBxTypeObjNodeState);
+INCLUDE_ASM("bx/bxobjnode", __tf19cBxTypeObjNodeState);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", __tf19cBxSortObjNodeState);
+INCLUDE_ASM("bx/bxobjnode", __tf19cBxSortObjNodeState);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017E0B8);
+INCLUDE_ASM("bx/bxobjnode", func_0017E0B8);

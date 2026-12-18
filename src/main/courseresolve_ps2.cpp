@@ -1,7 +1,8 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "main/courseresolve_ps2.h"
 
-INCLUDE_ASM("_Unknown/tu_002555E8", _$_18cCourseResolve_PS2);
+INCLUDE_ASM("main/courseresolve_ps2", _$_18cCourseResolve_PS2);
 #ifdef SKIP_ASM
 cCourseResolve_PS2::~cCourseResolve_PS2()
 {
@@ -9,9 +10,9 @@ cCourseResolve_PS2::~cCourseResolve_PS2()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", ResolveDataHeader__18cCourseResolve_PS2P12tResolveFile);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveDataHeader__18cCourseResolve_PS2P12tResolveFile);
 
-INCLUDE_ASM("_Unknown/tu_002555E8", ResolveMeshContext__18cCourseResolve_PS2P15tPS2MeshContext);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveMeshContext__18cCourseResolve_PS2P15tPS2MeshContext);
 #ifdef SKIP_ASM
 int cCourseResolve_PS2::ResolveMeshContext(tPS2MeshContext* context)
 {
@@ -24,7 +25,7 @@ int cCourseResolve_PS2::ResolveMeshContext(tPS2MeshContext* context)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", ResolveParticleMesh__18cCourseResolve_PS2P16tPS2ParticleMesh);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveParticleMesh__18cCourseResolve_PS2P16tPS2ParticleMesh);
 #ifdef SKIP_ASM
 int cCourseResolve_PS2::ResolveParticleMesh(tPS2ParticleMesh* mesh)
 {
@@ -41,7 +42,7 @@ int cCourseResolve_PS2::ResolveParticleMesh(tPS2ParticleMesh* mesh)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", func_00255DF0__FP18cCourseResolve_PS2PC14tPS2CourseData);
+INCLUDE_ASM("main/courseresolve_ps2", func_00255DF0__FP18cCourseResolve_PS2PC14tPS2CourseData);
 #ifdef SKIP_ASM
 // 83%, see doc/problematic_functions.md
 int func_00255DF0(cCourseResolve_PS2* resolve, const tPS2CourseData* data)
@@ -62,7 +63,7 @@ int func_00255DF0(cCourseResolve_PS2* resolve, const tPS2CourseData* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", func_00255E48__FP18cCourseResolve_PS2iP12tPS2ModelDMA);
+INCLUDE_ASM("main/courseresolve_ps2", func_00255E48__FP18cCourseResolve_PS2iP12tPS2ModelDMA);
 #ifdef SKIP_ASM
 int func_00255E48(cCourseResolve_PS2* resolve, int count, tPS2ModelDMA* models)
 {
@@ -78,7 +79,7 @@ int func_00255E48(cCourseResolve_PS2* resolve, int count, tPS2ModelDMA* models)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", func_00255EB8__FP18cCourseResolve_PS2P12tPS2ModelDMA);
+INCLUDE_ASM("main/courseresolve_ps2", func_00255EB8__FP18cCourseResolve_PS2P12tPS2ModelDMA);
 #ifdef SKIP_ASM
 int func_00255EB8(cCourseResolve_PS2* resolve, tPS2ModelDMA* model)
 {
@@ -88,7 +89,7 @@ int func_00255EB8(cCourseResolve_PS2* resolve, tPS2ModelDMA* model)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", func_00255F08__FP18cCourseResolve_PS2iP16tPS2HierarchyDMAi);
+INCLUDE_ASM("main/courseresolve_ps2", func_00255F08__FP18cCourseResolve_PS2iP16tPS2HierarchyDMAi);
 #ifdef SKIP_ASM
 int func_00255F08(cCourseResolve_PS2* resolve, int count, tPS2HierarchyDMA* hierarchies, int flags)
 {
@@ -116,7 +117,7 @@ int func_00255F08(cCourseResolve_PS2* resolve, int count, tPS2HierarchyDMA* hier
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", func_00255FF0__FP18cCourseResolve_PS2P15tPS2MeshListDMAi);
+INCLUDE_ASM("main/courseresolve_ps2", func_00255FF0__FP18cCourseResolve_PS2P15tPS2MeshListDMAi);
 #ifdef SKIP_ASM
 int func_00255FF0(cCourseResolve_PS2* resolve, tPS2MeshListDMA* list, int flags)
 {
@@ -130,7 +131,7 @@ int func_00255FF0(cCourseResolve_PS2* resolve, tPS2MeshListDMA* list, int flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", func_00256080__FP18cCourseResolve_PS2P11tPS2MeshDMAi);
+INCLUDE_ASM("main/courseresolve_ps2", func_00256080__FP18cCourseResolve_PS2P11tPS2MeshDMAi);
 #ifdef SKIP_ASM
 int func_00256080(cCourseResolve_PS2* resolve, tPS2MeshDMA* mesh, int flags)
 {
@@ -145,14 +146,14 @@ int func_00256080(cCourseResolve_PS2* resolve, tPS2MeshDMA* mesh, int flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", func_00256100__FPCce);
+INCLUDE_ASM("main/courseresolve_ps2", func_00256100__FPCce);
 #ifdef SKIP_ASM
 void func_00256100(const char* format, ...)
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", func_00256128__FP18cCourseResolve_PS2);
+INCLUDE_ASM("main/courseresolve_ps2", func_00256128__FP18cCourseResolve_PS2);
 #ifdef SKIP_ASM
 int func_00256128(cCourseResolve_PS2* resolve)
 {
@@ -160,4 +161,4 @@ int func_00256128(cCourseResolve_PS2* resolve)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002555E8", cCourseResolve_PS2___rtti_init);
+INCLUDE_ASM("main/courseresolve_ps2", cCourseResolve_PS2___rtti_init);

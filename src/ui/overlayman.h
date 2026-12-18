@@ -1,8 +1,8 @@
-#ifndef UNKNOWN_TU_001A6BA0_H
-#define UNKNOWN_TU_001A6BA0_H
+#ifndef UI_OVERLAYMAN_H
+#define UI_OVERLAYMAN_H
 
 // The in-game screen overlays (RTTI names) and the manager that owns them. This is the header of the unit
-// `_Unknown/tu_001A6BA0` (the file's real name is unknown; SSX 3 has no such classes).
+// `ui/overlayman` (the file's real name is unknown; SSX 3 has no such classes).
 // Inline functions have out-of-line copies in that unit (#pragma implementation in the .cpp): retail has them at
 // 0x1C0018-0x1C01E8, the destructor last, in the reverse of the declaration order.
 #pragma interface
@@ -184,4 +184,4 @@ public:
     /* 0x10 */ cScreenOverlay* Items[19];
 };
 
-#endif /* UNKNOWN_TU_001A6BA0_H */
+#endif /* UI_OVERLAYMAN_H */

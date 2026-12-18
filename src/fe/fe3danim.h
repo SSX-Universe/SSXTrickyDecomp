@@ -8,7 +8,7 @@
 
 class cAIUnknownView;
 
-// The front end's animation, camera and geometry things (unit `_Unknown/tu_00269B08`). The class names, bases and
+// The front end's animation, camera and geometry things (unit `fe/fe3danim`). The class names, bases and
 // the 28 or 29 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders.
 // Every virtual an override replaces keeps the base slot's name (cFE3DThing's `unknownSlotN`). Inline functions have
 // out-of-line copies in the unit (`#pragma implementation` in its .cpp), in declaration order.

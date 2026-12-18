@@ -1,3 +1,4 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
@@ -19,11 +20,11 @@ public:
 };
 extern cAIUnknown337FB8 D_00337FB8;
 
-INCLUDE_ASM("_Unknown/tu_00116828", __8cBoarder);
+INCLUDE_ASM("ai/boarder", __8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00116828", _$_8cBoarder);
+INCLUDE_ASM("ai/boarder", _$_8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00116A18__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_00116A18__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_00116A18(int flag)
 {
@@ -34,7 +35,7 @@ void cBoarder::func_00116A18(int flag)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00116A68__8cBoarderiP15tAIUnknownEntry);
+INCLUDE_ASM("ai/boarder", func_00116A68__8cBoarderiP15tAIUnknownEntry);
 #ifdef SKIP_ASM
 // 59.5%, see doc/problematic_functions.md
 void cBoarder::func_00116A68(int count, tAIUnknownEntry* entry)
@@ -46,7 +47,7 @@ void cBoarder::func_00116A68(int count, tAIUnknownEntry* entry)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00116A88__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_00116A88__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_00116A88(int flag)
 {
@@ -58,9 +59,9 @@ void cBoarder::func_00116A88(int flag)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00116AB8__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00116AB8__8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001170D0__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_001170D0__8cBoarder);
 #ifdef SKIP_ASM
 // 92.5%, see doc/problematic_functions.md
 float cBoarder::func_001170D0()
@@ -79,7 +80,7 @@ float cBoarder::func_001170D0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00117170__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00117170__8cBoarder);
 #ifdef SKIP_ASM
 // 0%, see doc/problematic_functions.md
 void cBoarder::func_00117170()
@@ -89,17 +90,17 @@ void cBoarder::func_00117170()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00117180__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00117180__8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00117190__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00117190__8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00117198__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00117198__8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00117D20);
+INCLUDE_ASM("ai/boarder", func_00117D20);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00117EC0);
+INCLUDE_ASM("ai/boarder", func_00117EC0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00118068__8cBoarderii);
+INCLUDE_ASM("ai/boarder", func_00118068__8cBoarderii);
 #ifdef SKIP_ASM
 // 88.6%, see doc/problematic_functions.md
 void cBoarder::func_00118068(int first, int second)
@@ -114,23 +115,23 @@ void cBoarder::func_00118068(int first, int second)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00118090);
+INCLUDE_ASM("ai/boarder", func_00118090);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00118298);
+INCLUDE_ASM("ai/boarder", func_00118298);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00118610);
+INCLUDE_ASM("ai/boarder", func_00118610);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00118830);
+INCLUDE_ASM("ai/boarder", func_00118830);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00118C08);
+INCLUDE_ASM("ai/boarder", func_00118C08);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00118F10);
+INCLUDE_ASM("ai/boarder", func_00118F10);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00119218);
+INCLUDE_ASM("ai/boarder", func_00119218);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00119220);
+INCLUDE_ASM("ai/boarder", func_00119220);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00119BE0__8cBoarderff);
+INCLUDE_ASM("ai/boarder", func_00119BE0__8cBoarderff);
 #ifdef SKIP_ASM
 // 95.5%, see doc/problematic_functions.md
 void cBoarder::func_00119BE0(float first, float second)
@@ -148,7 +149,7 @@ void cBoarder::func_00119BE0(float first, float second)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00119C90__8cBoarderffi);
+INCLUDE_ASM("ai/boarder", func_00119C90__8cBoarderffi);
 #ifdef SKIP_ASM
 // 94.9%, see doc/problematic_functions.md
 void cBoarder::func_00119C90(float first, float second, int third)
@@ -163,9 +164,9 @@ void cBoarder::func_00119C90(float first, float second, int third)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00119D30__8cBoarderffi);
+INCLUDE_ASM("ai/boarder", func_00119D30__8cBoarderffi);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011A020__8cBoarderffi);
+INCLUDE_ASM("ai/boarder", func_0011A020__8cBoarderffi);
 #ifdef SKIP_ASM
 // 93.3%, see doc/problematic_functions.md
 void cBoarder::func_0011A020(float first, float second, int index)
@@ -178,11 +179,11 @@ void cBoarder::func_0011A020(float first, float second, int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011A098);
+INCLUDE_ASM("ai/boarder", func_0011A098);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011A348__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011A348__8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011A798__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011A798__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011A798()
 {
@@ -194,7 +195,7 @@ void func_0011A7A0()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011A7A8__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011A7A8__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011A7A8()
 {
@@ -202,7 +203,7 @@ void cBoarder::func_0011A7A8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011A7B0__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011A7B0__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011A7B0()
 {
@@ -212,7 +213,7 @@ void cBoarder::func_0011A7B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011A7D0__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_0011A7D0__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_0011A7D0(int flag)
 {
@@ -225,9 +226,9 @@ void cBoarder::func_0011A7D0(int flag)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011A840__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_0011A840__8cBoarderi);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011AFA8__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011AFA8__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011AFA8()
 {
@@ -237,7 +238,7 @@ void cBoarder::func_0011AFA8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011AFE8__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011AFE8__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011AFE8()
 {
@@ -246,9 +247,9 @@ void cBoarder::func_0011AFE8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011B018__8cBoarderf);
+INCLUDE_ASM("ai/boarder", func_0011B018__8cBoarderf);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011B1F8__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011B1F8__8cBoarder);
 #ifdef SKIP_ASM
 // 86.1%, see doc/problematic_functions.md
 void cBoarder::func_0011B1F8()
@@ -273,9 +274,9 @@ void cBoarder::func_0011B1F8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011B348);
+INCLUDE_ASM("ai/boarder", func_0011B348);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011C648__18cAIUnknown5AE0Basei);
+INCLUDE_ASM("ai/boarder", func_0011C648__18cAIUnknown5AE0Basei);
 #ifdef SKIP_ASM
 void cAIUnknown5AE0Base::func_0011C648(int state)
 {
@@ -288,13 +289,13 @@ void cAIUnknown5AE0Base::func_0011C648(int state)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011C6B0__18cAIUnknown5AE0Base);
+INCLUDE_ASM("ai/boarder", func_0011C6B0__18cAIUnknown5AE0Base);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011C710__18cAIUnknown5AE0Basei);
+INCLUDE_ASM("ai/boarder", func_0011C710__18cAIUnknown5AE0Basei);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011C770);
+INCLUDE_ASM("ai/boarder", func_0011C770);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011C7D8__18cAIUnknown5AE0Basei);
+INCLUDE_ASM("ai/boarder", func_0011C7D8__18cAIUnknown5AE0Basei);
 #ifdef SKIP_ASM
 void cAIUnknown5AE0Base::func_0011C7D8(int state)
 {
@@ -307,13 +308,13 @@ void cAIUnknown5AE0Base::func_0011C7D8(int state)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011C840__18cAIUnknown5AE0Base);
+INCLUDE_ASM("ai/boarder", func_0011C840__18cAIUnknown5AE0Base);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011C8E8__18cAIUnknown5AE0Basei);
+INCLUDE_ASM("ai/boarder", func_0011C8E8__18cAIUnknown5AE0Basei);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011C9A0);
+INCLUDE_ASM("ai/boarder", func_0011C9A0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011CA88__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011CA88__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_0011CA88()
 {
@@ -324,7 +325,7 @@ int cBoarder::func_0011CA88()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011CAC0__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011CAC0__8cBoarder);
 #ifdef SKIP_ASM
 bool cBoarder::func_0011CAC0()
 {
@@ -335,9 +336,9 @@ bool cBoarder::func_0011CAC0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011CAE8);
+INCLUDE_ASM("ai/boarder", func_0011CAE8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011CFF0__8cBoarderf);
+INCLUDE_ASM("ai/boarder", func_0011CFF0__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::func_0011CFF0(float value)
 {
@@ -351,9 +352,9 @@ void cBoarder::func_0011CFF0(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D038);
+INCLUDE_ASM("ai/boarder", func_0011D038);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D368__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011D368__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_0011D368()
 {
@@ -362,7 +363,7 @@ int cBoarder::func_0011D368()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D3D8__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011D3D8__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_0011D3D8()
 {
@@ -371,11 +372,11 @@ int cBoarder::func_0011D3D8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D438);
+INCLUDE_ASM("ai/boarder", func_0011D438);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D4E8);
+INCLUDE_ASM("ai/boarder", func_0011D4E8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D7B0__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011D7B0__8cBoarder);
 #ifdef SKIP_ASM
 // 87.5%, see doc/problematic_functions.md
 float cBoarder::func_0011D7B0()
@@ -385,9 +386,9 @@ float cBoarder::func_0011D7B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D830);
+INCLUDE_ASM("ai/boarder", func_0011D830);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D998__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011D998__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_0011D998()
 {
@@ -399,7 +400,7 @@ int cBoarder::func_0011D998()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D9E0__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011D9E0__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_0011D9E0()
 {
@@ -413,11 +414,11 @@ int cBoarder::func_0011D9E0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011DA40);
+INCLUDE_ASM("ai/boarder", func_0011DA40);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011DB00);
+INCLUDE_ASM("ai/boarder", func_0011DB00);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011E608__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011E608__8cBoarder);
 #ifdef SKIP_ASM
 // 90.5%, see doc/problematic_functions.md
 void cBoarder::func_0011E608()
@@ -431,13 +432,13 @@ void cBoarder::func_0011E608()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011E660__8cBoarderf);
+INCLUDE_ASM("ai/boarder", func_0011E660__8cBoarderf);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011E6F8);
+INCLUDE_ASM("ai/boarder", func_0011E6F8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011E8A0__8cBoarderf);
+INCLUDE_ASM("ai/boarder", func_0011E8A0__8cBoarderf);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011E910__8cBoarderf);
+INCLUDE_ASM("ai/boarder", func_0011E910__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E910(float value)
 {
@@ -445,7 +446,7 @@ void cBoarder::func_0011E910(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011E930__8cBoarderf);
+INCLUDE_ASM("ai/boarder", func_0011E930__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E930(float value)
 {
@@ -454,7 +455,7 @@ void cBoarder::func_0011E930(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011E958__8cBoarderf);
+INCLUDE_ASM("ai/boarder", func_0011E958__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E958(float value)
 {
@@ -464,7 +465,7 @@ void cBoarder::func_0011E958(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011E988__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011E988__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E988()
 {
@@ -472,7 +473,7 @@ void cBoarder::func_0011E988()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011E9A0__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011E9A0__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E9A0()
 {
@@ -481,7 +482,7 @@ void cBoarder::func_0011E9A0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011E9D8__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011E9D8__8cBoarder);
 #ifdef SKIP_ASM
 // 90.0%, see doc/problematic_functions.md
 float cBoarder::func_0011E9D8()
@@ -490,7 +491,7 @@ float cBoarder::func_0011E9D8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EA00__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011EA00__8cBoarder);
 #ifdef SKIP_ASM
 float cBoarder::func_0011EA00()
 {
@@ -498,7 +499,7 @@ float cBoarder::func_0011EA00()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EA20__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011EA20__8cBoarder);
 #ifdef SKIP_ASM
 float cBoarder::func_0011EA20()
 {
@@ -506,7 +507,7 @@ float cBoarder::func_0011EA20()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EA28__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011EA28__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_0011EA28()
 {
@@ -521,7 +522,7 @@ int cBoarder::func_0011EA28()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EA70__8cBoarderP8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011EA70__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011EA70(cBoarder* other)
 {
@@ -540,7 +541,7 @@ void cBoarder::func_0011EA70(cBoarder* other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EAF8__8cBoarderP8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011EAF8__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
 // 92.0%, see doc/problematic_functions.md
 void cBoarder::func_0011EAF8(cBoarder* other)
@@ -567,7 +568,7 @@ void cBoarder::func_0011EAF8(cBoarder* other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EBF8__8cBoarderP8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011EBF8__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
 // 92.0%, see doc/problematic_functions.md
 void cBoarder::func_0011EBF8(cBoarder* other)
@@ -594,7 +595,7 @@ void cBoarder::func_0011EBF8(cBoarder* other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011ECF8__8cBoarderP8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011ECF8__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
 // 70.5%, see doc/problematic_functions.md
 void cBoarder::func_0011ECF8(cBoarder* other)
@@ -636,7 +637,7 @@ void cBoarder::func_0011ECF8(cBoarder* other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EF00__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_0011EF00__8cBoarderi);
 #ifdef SKIP_ASM
 // 64.7%, see doc/problematic_functions.md
 void cBoarder::func_0011EF00(int which)
@@ -664,7 +665,7 @@ void cBoarder::func_0011EF00(int which)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EFD8__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011EFD8__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011EFD8()
 {
@@ -675,7 +676,7 @@ void cBoarder::func_0011EFD8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F050__8cBoarderP8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011F050__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
 // 84.0%, see doc/problematic_functions.md
 void cBoarder::func_0011F050(cBoarder* other)
@@ -695,9 +696,9 @@ void cBoarder::func_0011F050(cBoarder* other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F118);
+INCLUDE_ASM("ai/boarder", func_0011F118);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F2A0__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011F2A0__8cBoarder);
 #ifdef SKIP_ASM
 // 88.6%, see doc/problematic_functions.md
 int cBoarder::func_0011F2A0()
@@ -714,9 +715,9 @@ int cBoarder::func_0011F2A0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F350);
+INCLUDE_ASM("ai/boarder", func_0011F350);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F3B8__8cBoarderfi);
+INCLUDE_ASM("ai/boarder", func_0011F3B8__8cBoarderfi);
 #ifdef SKIP_ASM
 void cBoarder::func_0011F3B8(float value, int flag)
 {
@@ -730,7 +731,7 @@ void cBoarder::func_0011F3B8(float value, int flag)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F3F8__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_0011F3F8__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_0011F3F8(int flag)
 {
@@ -743,7 +744,7 @@ void cBoarder::func_0011F3F8(int flag)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F430__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011F430__8cBoarder);
 #ifdef SKIP_ASM
 bool cBoarder::func_0011F430()
 {
@@ -751,7 +752,7 @@ bool cBoarder::func_0011F430()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F440__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_0011F440__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_0011F440(int value)
 {
@@ -764,7 +765,7 @@ void cBoarder::func_0011F440(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F468__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011F468__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_0011F468()
 {
@@ -775,7 +776,7 @@ int cBoarder::func_0011F468()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F488__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011F488__8cBoarder);
 #ifdef SKIP_ASM
 // 91.7%, see doc/problematic_functions.md
 bool cBoarder::func_0011F488()
@@ -790,9 +791,9 @@ bool cBoarder::func_0011F488()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F4E8);
+INCLUDE_ASM("ai/boarder", func_0011F4E8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F608__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_0011F608__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_0011F608(int arg)
 {
@@ -800,7 +801,7 @@ void cBoarder::func_0011F608(int arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F610__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_0011F610__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_0011F610(int arg)
 {
@@ -808,133 +809,133 @@ void cBoarder::func_0011F610(int arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F618);
+INCLUDE_ASM("ai/boarder", func_0011F618);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F620);
+INCLUDE_ASM("ai/boarder", func_0011F620);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F628);
+INCLUDE_ASM("ai/boarder", func_0011F628);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F770);
+INCLUDE_ASM("ai/boarder", func_0011F770);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00120998);
+INCLUDE_ASM("ai/boarder", func_00120998);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001209F0);
+INCLUDE_ASM("ai/boarder", func_001209F0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00120AD0);
+INCLUDE_ASM("ai/boarder", func_00120AD0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00120B28);
+INCLUDE_ASM("ai/boarder", func_00120B28);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf20cGetupFromSitControl);
+INCLUDE_ASM("ai/boarder", __tf20cGetupFromSitControl);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00120C60);
+INCLUDE_ASM("ai/boarder", func_00120C60);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf18cSitAndWaitControl);
+INCLUDE_ASM("ai/boarder", __tf18cSitAndWaitControl);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00120D98);
+INCLUDE_ASM("ai/boarder", func_00120D98);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf12cSpinControl);
+INCLUDE_ASM("ai/boarder", __tf12cSpinControl);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00120ED8);
+INCLUDE_ASM("ai/boarder", func_00120ED8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00120FB8);
+INCLUDE_ASM("ai/boarder", func_00120FB8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121018);
+INCLUDE_ASM("ai/boarder", func_00121018);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001210F8);
+INCLUDE_ASM("ai/boarder", func_001210F8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121158);
+INCLUDE_ASM("ai/boarder", func_00121158);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121238);
+INCLUDE_ASM("ai/boarder", func_00121238);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121298);
+INCLUDE_ASM("ai/boarder", func_00121298);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121378);
+INCLUDE_ASM("ai/boarder", func_00121378);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001213D8);
+INCLUDE_ASM("ai/boarder", func_001213D8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001214B8);
+INCLUDE_ASM("ai/boarder", func_001214B8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121510);
+INCLUDE_ASM("ai/boarder", func_00121510);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf12cJumpControl);
+INCLUDE_ASM("ai/boarder", __tf12cJumpControl);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121648);
+INCLUDE_ASM("ai/boarder", func_00121648);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf18cGateLaunchControl);
+INCLUDE_ASM("ai/boarder", __tf18cGateLaunchControl);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121780);
+INCLUDE_ASM("ai/boarder", func_00121780);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf22cGateAnticipateControl);
+INCLUDE_ASM("ai/boarder", __tf22cGateAnticipateControl);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001218C0);
+INCLUDE_ASM("ai/boarder", func_001218C0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001219A0);
+INCLUDE_ASM("ai/boarder", func_001219A0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121A00);
+INCLUDE_ASM("ai/boarder", func_00121A00);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121AE0);
+INCLUDE_ASM("ai/boarder", func_00121AE0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121B38);
+INCLUDE_ASM("ai/boarder", func_00121B38);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf17cResetWaitControl);
+INCLUDE_ASM("ai/boarder", __tf17cResetWaitControl);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121C78);
+INCLUDE_ASM("ai/boarder", func_00121C78);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121D58);
+INCLUDE_ASM("ai/boarder", func_00121D58);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121DB8);
+INCLUDE_ASM("ai/boarder", func_00121DB8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121E98);
+INCLUDE_ASM("ai/boarder", func_00121E98);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00121EF0);
+INCLUDE_ASM("ai/boarder", func_00121EF0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf19cChangeFakieControl);
+INCLUDE_ASM("ai/boarder", __tf19cChangeFakieControl);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122028);
+INCLUDE_ASM("ai/boarder", func_00122028);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf14cCruiseControl);
+INCLUDE_ASM("ai/boarder", __tf14cCruiseControl);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122168);
+INCLUDE_ASM("ai/boarder", func_00122168);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122248);
+INCLUDE_ASM("ai/boarder", func_00122248);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001222A8);
+INCLUDE_ASM("ai/boarder", func_001222A8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122388);
+INCLUDE_ASM("ai/boarder", func_00122388);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001223E0);
+INCLUDE_ASM("ai/boarder", func_001223E0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf21cWipeOutRecoverMotion);
+INCLUDE_ASM("ai/boarder", __tf21cWipeOutRecoverMotion);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122520);
+INCLUDE_ASM("ai/boarder", func_00122520);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122600);
+INCLUDE_ASM("ai/boarder", func_00122600);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122660);
+INCLUDE_ASM("ai/boarder", func_00122660);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122740);
+INCLUDE_ASM("ai/boarder", func_00122740);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122798);
+INCLUDE_ASM("ai/boarder", func_00122798);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf16cRailSlideMotion);
+INCLUDE_ASM("ai/boarder", __tf16cRailSlideMotion);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001228D8);
+INCLUDE_ASM("ai/boarder", func_001228D8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001229B8);
+INCLUDE_ASM("ai/boarder", func_001229B8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122A18);
+INCLUDE_ASM("ai/boarder", func_00122A18);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122AF8);
+INCLUDE_ASM("ai/boarder", func_00122AF8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122B58);
+INCLUDE_ASM("ai/boarder", func_00122B58);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122C38);
+INCLUDE_ASM("ai/boarder", func_00122C38);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122CE0);
+INCLUDE_ASM("ai/boarder", func_00122CE0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122D00);
+INCLUDE_ASM("ai/boarder", func_00122D00);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122D38__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122D38__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_00122D38()
 {
@@ -942,7 +943,7 @@ int cBoarder::func_00122D38()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122D40__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_00122D40__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_00122D40(int value)
 {
@@ -950,7 +951,7 @@ void cBoarder::func_00122D40(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122D48__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122D48__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_00122D48()
 {
@@ -958,7 +959,7 @@ int cBoarder::func_00122D48()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122D50__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_00122D50__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_00122D50(int value)
 {
@@ -966,7 +967,7 @@ void cBoarder::func_00122D50(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122D58__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122D58__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_00122D58()
 {
@@ -1002,9 +1003,9 @@ void func_00122D90()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122D98);
+INCLUDE_ASM("ai/boarder", func_00122D98);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E10__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122E10__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_00122E10()
 {
@@ -1012,7 +1013,7 @@ int cBoarder::func_00122E10()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E18__8cBoarderi);
+INCLUDE_ASM("ai/boarder", func_00122E18__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_00122E18(int value)
 {
@@ -1020,7 +1021,7 @@ void cBoarder::func_00122E18(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E20__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122E20__8cBoarder);
 #ifdef SKIP_ASM
 float cBoarder::func_00122E20()
 {
@@ -1028,7 +1029,7 @@ float cBoarder::func_00122E20()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E30__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122E30__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_00122E30()
 {
@@ -1036,7 +1037,7 @@ int cBoarder::func_00122E30()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E38__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122E38__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_00122E38()
 {
@@ -1044,7 +1045,7 @@ int cBoarder::func_00122E38()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E40__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122E40__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_00122E40()
 {
@@ -1052,7 +1053,7 @@ int cBoarder::func_00122E40()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E48__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122E48__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_00122E48()
 {
@@ -1064,7 +1065,7 @@ void func_00122E50()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E58__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122E58__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_00122E58()
 {
@@ -1072,7 +1073,7 @@ void cBoarder::func_00122E58()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E68__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122E68__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_00122E68()
 {
@@ -1080,7 +1081,7 @@ void cBoarder::func_00122E68()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E78__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122E78__8cBoarder);
 #ifdef SKIP_ASM
 bool cBoarder::func_00122E78()
 {
@@ -1088,7 +1089,7 @@ bool cBoarder::func_00122E78()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E90__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122E90__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_00122E90()
 {
@@ -1096,7 +1097,7 @@ int cBoarder::func_00122E90()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E98__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122E98__8cBoarder);
 #ifdef SKIP_ASM
 bool cBoarder::func_00122E98()
 {
@@ -1104,7 +1105,7 @@ bool cBoarder::func_00122E98()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122EA8__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_00122EA8__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_00122EA8()
 {
@@ -1112,11 +1113,11 @@ void cBoarder::func_00122EA8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf8cBoarder);
+INCLUDE_ASM("ai/boarder", __tf8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122F10);
+INCLUDE_ASM("ai/boarder", func_00122F10);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122FC8__Fv);
+INCLUDE_ASM("ai/boarder", func_00122FC8__Fv);
 #ifdef SKIP_ASM
 int func_00122FC8()
 {
@@ -1124,7 +1125,7 @@ int func_00122FC8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122FD0__Fv);
+INCLUDE_ASM("ai/boarder", func_00122FD0__Fv);
 #ifdef SKIP_ASM
 int func_00122FD0()
 {
@@ -1148,11 +1149,11 @@ void func_00122FF0()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122FF8);
+INCLUDE_ASM("ai/boarder", func_00122FF8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf13cBoarderCache);
+INCLUDE_ASM("ai/boarder", __tf13cBoarderCache);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00123060__13cAIUnknown79Cii);
+INCLUDE_ASM("ai/boarder", func_00123060__13cAIUnknown79Cii);
 #ifdef SKIP_ASM
 void cAIUnknown79C::func_00123060(int first, int second)
 {
@@ -1161,56 +1162,56 @@ void cAIUnknown79C::func_00123060(int first, int second)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00123098);
+INCLUDE_ASM("ai/boarder", func_00123098);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001230A0);
+INCLUDE_ASM("ai/boarder", func_001230A0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001230C0);
+INCLUDE_ASM("ai/boarder", func_001230C0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001230E0);
+INCLUDE_ASM("ai/boarder", func_001230E0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001230F0);
+INCLUDE_ASM("ai/boarder", func_001230F0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001231C0);
+INCLUDE_ASM("ai/boarder", func_001231C0);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001231D8);
+INCLUDE_ASM("ai/boarder", func_001231D8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00123208);
+INCLUDE_ASM("ai/boarder", func_00123208);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00123238);
+INCLUDE_ASM("ai/boarder", func_00123238);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf13cBoarderState);
+INCLUDE_ASM("ai/boarder", __tf13cBoarderState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf15cAirMotionState);
+INCLUDE_ASM("ai/boarder", __tf15cAirMotionState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf18cGroundMotionState);
+INCLUDE_ASM("ai/boarder", __tf18cGroundMotionState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf21cRailSlideMotionState);
+INCLUDE_ASM("ai/boarder", __tf21cRailSlideMotionState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf19cWipeoutMotionState);
+INCLUDE_ASM("ai/boarder", __tf19cWipeoutMotionState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf26cWipeOutRecoverMotionState);
+INCLUDE_ASM("ai/boarder", __tf26cWipeOutRecoverMotionState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf17cBumpControlState);
+INCLUDE_ASM("ai/boarder", __tf17cBumpControlState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf19cCruiseControlState);
+INCLUDE_ASM("ai/boarder", __tf19cCruiseControlState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf23cFinishLineControlState);
+INCLUDE_ASM("ai/boarder", __tf23cFinishLineControlState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf22cResetWaitControlState);
+INCLUDE_ASM("ai/boarder", __tf22cResetWaitControlState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf23cLessonWaitControlState);
+INCLUDE_ASM("ai/boarder", __tf23cLessonWaitControlState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf27cGateAnticipateControlState);
+INCLUDE_ASM("ai/boarder", __tf27cGateAnticipateControlState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf23cLandNormalControlState);
+INCLUDE_ASM("ai/boarder", __tf23cLandNormalControlState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf23cNaturalAirControlState);
+INCLUDE_ASM("ai/boarder", __tf23cNaturalAirControlState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf20cPrewindControlState);
+INCLUDE_ASM("ai/boarder", __tf20cPrewindControlState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf22cRailSlideControlState);
+INCLUDE_ASM("ai/boarder", __tf22cRailSlideControlState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", __tf17cSpinControlState);
+INCLUDE_ASM("ai/boarder", __tf17cSpinControlState);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00123A48);
+INCLUDE_ASM("ai/boarder", func_00123A48);

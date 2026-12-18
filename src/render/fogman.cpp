@@ -1,8 +1,9 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "render/fogman.h"
 #include "realmem.h"
 
-INCLUDE_ASM("_Unknown/tu_001C9B60", _$_10cFogObjMan);
+INCLUDE_ASM("render/fogman", _$_10cFogObjMan);
 #ifdef SKIP_ASM
 cFogObjMan::~cFogObjMan()
 {
@@ -10,7 +11,7 @@ cFogObjMan::~cFogObjMan()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C9B60", func_001C9BA8__10cFogObjMan);
+INCLUDE_ASM("render/fogman", func_001C9BA8__10cFogObjMan);
 #ifdef SKIP_ASM
 // 82%, see doc/problematic_functions.md
 void cFogObjMan::func_001C9BA8()
@@ -32,7 +33,7 @@ void cFogObjMan::func_001C9BA8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C9B60", func_001C9CD0__10cFogObjMan);
+INCLUDE_ASM("render/fogman", func_001C9CD0__10cFogObjMan);
 #ifdef SKIP_ASM
 // 86%, see doc/problematic_functions.md
 void cFogObjMan::func_001C9CD0()
@@ -49,16 +50,16 @@ void cFogObjMan::update()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_001C9B60", func_0017DF00__10cFogObjMan);
+INCLUDE_ASM("render/fogman", func_0017DF00__10cFogObjMan);
 
-INCLUDE_ASM("_Unknown/tu_001C9B60", __10cFogVolume);
+INCLUDE_ASM("render/fogman", __10cFogVolume);
 #ifdef SKIP_ASM
 cFogVolume::cFogVolume()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C9B60", _$_10cFogVolume);
+INCLUDE_ASM("render/fogman", _$_10cFogVolume);
 #ifdef SKIP_ASM
 cFogVolume::~cFogVolume()
 {
@@ -77,7 +78,7 @@ void cFogVolume::unknownSlot3()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_001C9B60", __13cPS2FogVolume);
+INCLUDE_ASM("render/fogman", __13cPS2FogVolume);
 #ifdef SKIP_ASM
 cPS2FogVolume::cPS2FogVolume()
 {
@@ -85,7 +86,7 @@ cPS2FogVolume::cPS2FogVolume()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C9B60", _$_13cPS2FogVolume);
+INCLUDE_ASM("render/fogman", _$_13cPS2FogVolume);
 #ifdef SKIP_ASM
 cPS2FogVolume::~cPS2FogVolume()
 {
@@ -93,10 +94,10 @@ cPS2FogVolume::~cPS2FogVolume()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C9B60", unknownSlot1__13cPS2FogVolumeP14tFogVolumeData);
+INCLUDE_ASM("render/fogman", unknownSlot1__13cPS2FogVolumeP14tFogVolumeData);
 
 void cPS2FogVolume::unknownSlot2()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_001C9B60", unknownSlot3__13cPS2FogVolume);
+INCLUDE_ASM("render/fogman", unknownSlot3__13cPS2FogVolume);

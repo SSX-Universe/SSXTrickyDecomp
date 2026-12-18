@@ -3,7 +3,7 @@
 
 #include "bx/bxobjnode.h"
 
-// The inline accessors of cAIUnknownRefMan have out-of-line copies in _Unknown/tu_00252220.
+// The inline accessors of cAIUnknownRefMan have out-of-line copies in main/courseresolve_common.
 #pragma interface
 
 // An entry of the table at 0x50 of cAIUnknownRefTable (unnamed, 0x54 bytes).

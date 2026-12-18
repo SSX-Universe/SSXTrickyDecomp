@@ -1,9 +1,10 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "object/objnodes.h"
 #include <stdio.h>
 #include "stricmp.h"
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_0017DF00__15cTerrainObjNode);
+INCLUDE_ASM("object/objnodes", func_0017DF00__15cTerrainObjNode);
 #ifdef SKIP_ASM
 // 79%, see doc/problematic_functions.md
 void cTerrainObjNode::func_0017DF00()
@@ -24,7 +25,7 @@ void cTerrainObjNode::func_0017DF00()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_0017DF00__14cModelsObjNode);
+INCLUDE_ASM("object/objnodes", func_0017DF00__14cModelsObjNode);
 #ifdef SKIP_ASM
 void cModelsObjNode::func_0017DF00()
 {
@@ -32,7 +33,7 @@ void cModelsObjNode::func_0017DF00()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C7810", __14cSkyBoxObjNodei);
+INCLUDE_ASM("object/objnodes", __14cSkyBoxObjNodei);
 #ifdef SKIP_ASM
 // Picks the sky box named after the current course.
 cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
@@ -58,36 +59,36 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C7810", _$_14cSkyBoxObjNode);
+INCLUDE_ASM("object/objnodes", _$_14cSkyBoxObjNode);
 #ifdef SKIP_ASM
 cSkyBoxObjNode::~cSkyBoxObjNode()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_0017DF00__14cSkyBoxObjNode);
+INCLUDE_ASM("object/objnodes", func_0017DF00__14cSkyBoxObjNode);
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_001C7C58);
+INCLUDE_ASM("object/objnodes", func_001C7C58);
 
-INCLUDE_ASM("_Unknown/tu_001C7810", __tf14cSkyBoxObjNode);
+INCLUDE_ASM("object/objnodes", __tf14cSkyBoxObjNode);
 
-INCLUDE_ASM("_Unknown/tu_001C7810", _$_14cModelsObjNode);
+INCLUDE_ASM("object/objnodes", _$_14cModelsObjNode);
 #ifdef SKIP_ASM
 cModelsObjNode::~cModelsObjNode()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C7810", __14cModelsObjNodei);
+INCLUDE_ASM("object/objnodes", __14cModelsObjNodei);
 #ifdef SKIP_ASM
 cModelsObjNode::cModelsObjNode(int bucket) : cBxObjNode(bucket)
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C7810", __tf14cModelsObjNode);
+INCLUDE_ASM("object/objnodes", __tf14cModelsObjNode);
 
-INCLUDE_ASM("_Unknown/tu_001C7810", _$_15cTerrainObjNode);
+INCLUDE_ASM("object/objnodes", _$_15cTerrainObjNode);
 #ifdef SKIP_ASM
 cTerrainObjNode::~cTerrainObjNode()
 {

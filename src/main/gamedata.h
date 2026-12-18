@@ -1,7 +1,7 @@
 #ifndef MAIN_GAMEDATA_H
 #define MAIN_GAMEDATA_H
 
-// The game-data table at D_0032B390 (unnamed; the code that works on it is `_Unknown/tu_001617A0`): the riders
+// The game-data table at D_0032B390 (unnamed; the code that works on it is `main/gamedata`): the riders
 // of the race (roster), four player slots, the BXrand seed and what the front end shows about them. Only what
 // decompiled code uses is declared.
 

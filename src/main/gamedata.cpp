@@ -1,11 +1,12 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "main/gamedata.h"
 #include "realmem.h"
 #include "string.h"
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001617A0);
+INCLUDE_ASM("main/gamedata", func_001617A0);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00161838__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_00161838__15tAIUnknownTable);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00161838()
 {
@@ -13,9 +14,9 @@ void tAIUnknownTable::func_00161838()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00161840__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_00161840__15tAIUnknownTable);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001618A0__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_001618A0__15tAIUnknownTable);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_001618A0()
 {
@@ -23,7 +24,7 @@ int tAIUnknownTable::func_001618A0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001618C0__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_001618C0__15tAIUnknownTable);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_001618C0()
 {
@@ -31,7 +32,7 @@ int tAIUnknownTable::func_001618C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001618E0__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_001618E0__15tAIUnknownTable);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_001618E0()
 {
@@ -39,7 +40,7 @@ int tAIUnknownTable::func_001618E0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00161900__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00161900__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00161900(int index)
 {
@@ -47,15 +48,15 @@ int tAIUnknownTable::func_00161900(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00161928);
+INCLUDE_ASM("main/gamedata", func_00161928);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00161A98);
+INCLUDE_ASM("main/gamedata", func_00161A98);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00161B40);
+INCLUDE_ASM("main/gamedata", func_00161B40);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163358);
+INCLUDE_ASM("main/gamedata", func_00163358);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163468__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00163468__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 char* tAIUnknownTable::func_00163468(int which, int index)
 {
@@ -72,9 +73,9 @@ char* tAIUnknownTable::func_00163468(int which, int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001634C0);
+INCLUDE_ASM("main/gamedata", func_001634C0);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001635B0__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_001635B0__15tAIUnknownTable);
 #ifdef SKIP_ASM
 unsigned short tAIUnknownTable::func_001635B0()
 {
@@ -82,9 +83,9 @@ unsigned short tAIUnknownTable::func_001635B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001635B8__15tAIUnknownTableiii);
+INCLUDE_ASM("main/gamedata", func_001635B8__15tAIUnknownTableiii);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001637D0__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_001637D0__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_001637D0(int index)
 {
@@ -94,11 +95,11 @@ void tAIUnknownTable::func_001637D0(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001637F8);
+INCLUDE_ASM("main/gamedata", func_001637F8);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163980__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_00163980__15tAIUnknownTable);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163AA8__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_00163AA8__15tAIUnknownTable);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00163AA8()
 {
@@ -106,9 +107,9 @@ void tAIUnknownTable::func_00163AA8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163AB0__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_00163AB0__15tAIUnknownTable);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163B10__18tAIUnknownSlotInfoi);
+INCLUDE_ASM("main/gamedata", func_00163B10__18tAIUnknownSlotInfoi);
 #ifdef SKIP_ASM
 int tAIUnknownSlotInfo::func_00163B10(int bit)
 {
@@ -119,7 +120,7 @@ int tAIUnknownSlotInfo::func_00163B10(int bit)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163B38__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00163B38__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00163B38(int bit)
 {
@@ -128,9 +129,9 @@ int tAIUnknownTable::func_00163B38(int bit)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163BB8);
+INCLUDE_ASM("main/gamedata", func_00163BB8);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163CC0__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00163CC0__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00163CC0(int which)
 {
@@ -150,7 +151,7 @@ int tAIUnknownTable::func_00163CC0(int which)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163D30__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00163D30__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00163D30(int id, int bit)
 {
@@ -161,7 +162,7 @@ int tAIUnknownTable::func_00163D30(int id, int bit)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163D98__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00163D98__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00163D98(int id, int bit)
 {
@@ -172,7 +173,7 @@ int tAIUnknownTable::func_00163D98(int id, int bit)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163E00__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_00163E00__15tAIUnknownTable);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00163E00()
 {
@@ -181,7 +182,7 @@ int tAIUnknownTable::func_00163E00()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163E28__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00163E28__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 // 88.6%, see doc/problematic_functions.md
 int tAIUnknownTable::func_00163E28(int mode, int index)
@@ -199,9 +200,9 @@ int tAIUnknownTable::func_00163E28(int mode, int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163E70);
+INCLUDE_ASM("main/gamedata", func_00163E70);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163F08__18tAIUnknownSlotInfo);
+INCLUDE_ASM("main/gamedata", func_00163F08__18tAIUnknownSlotInfo);
 #ifdef SKIP_ASM
 int tAIUnknownSlotInfo::func_00163F08()
 {
@@ -209,7 +210,7 @@ int tAIUnknownSlotInfo::func_00163F08()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163F10__15tAIUnknownTablePCc);
+INCLUDE_ASM("main/gamedata", func_00163F10__15tAIUnknownTablePCc);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00163F10(const char* name)
 {
@@ -217,7 +218,7 @@ void tAIUnknownTable::func_00163F10(const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163F18__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00163F18__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int* tAIUnknownTable::func_00163F18(int id)
 {
@@ -225,7 +226,7 @@ int* tAIUnknownTable::func_00163F18(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163F50__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00163F50__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int* tAIUnknownTable::func_00163F50(int id)
 {
@@ -233,7 +234,7 @@ int* tAIUnknownTable::func_00163F50(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163F88__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00163F88__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00163F88(int id)
 {
@@ -247,7 +248,7 @@ int tAIUnknownTable::func_00163F88(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00163FE8__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00163FE8__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 tAIUnknownSlotExtra* tAIUnknownTable::func_00163FE8(int id)
 {
@@ -255,7 +256,7 @@ tAIUnknownSlotExtra* tAIUnknownTable::func_00163FE8(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164020__18tAIUnknownSlotInfoi);
+INCLUDE_ASM("main/gamedata", func_00164020__18tAIUnknownSlotInfoi);
 #ifdef SKIP_ASM
 int tAIUnknownSlotInfo::func_00164020(int count)
 {
@@ -263,7 +264,7 @@ int tAIUnknownSlotInfo::func_00164020(int count)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164060__18tAIUnknownSlotInfo);
+INCLUDE_ASM("main/gamedata", func_00164060__18tAIUnknownSlotInfo);
 #ifdef SKIP_ASM
 int tAIUnknownSlotInfo::func_00164060()
 {
@@ -275,7 +276,7 @@ int tAIUnknownSlotInfo::func_00164060()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001640A8__Fi);
+INCLUDE_ASM("main/gamedata", func_001640A8__Fi);
 #ifdef SKIP_ASM
 // 58.5%, see doc/problematic_functions.md
 int func_001640A8(int count)
@@ -296,7 +297,7 @@ int func_001640A8(int count)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164108__Fi);
+INCLUDE_ASM("main/gamedata", func_00164108__Fi);
 #ifdef SKIP_ASM
 int func_00164108(int count)
 {
@@ -304,7 +305,7 @@ int func_00164108(int count)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164110__Fi);
+INCLUDE_ASM("main/gamedata", func_00164110__Fi);
 #ifdef SKIP_ASM
 int func_00164110(int count)
 {
@@ -329,7 +330,7 @@ int func_00164110(int count)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164178__18tAIUnknownSlotInfoi);
+INCLUDE_ASM("main/gamedata", func_00164178__18tAIUnknownSlotInfoi);
 #ifdef SKIP_ASM
 // 99.7%, see doc/problematic_functions.md
 int tAIUnknownSlotInfo::func_00164178(int count)
@@ -344,7 +345,7 @@ int tAIUnknownSlotInfo::func_00164178(int count)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001641F8__18tAIUnknownSlotInfo);
+INCLUDE_ASM("main/gamedata", func_001641F8__18tAIUnknownSlotInfo);
 #ifdef SKIP_ASM
 int tAIUnknownSlotInfo::func_001641F8()
 {
@@ -359,7 +360,7 @@ int tAIUnknownSlotInfo::func_001641F8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164258__18tAIUnknownSlotInfoi);
+INCLUDE_ASM("main/gamedata", func_00164258__18tAIUnknownSlotInfoi);
 #ifdef SKIP_ASM
 // 82.5%, see doc/problematic_functions.md
 int tAIUnknownSlotInfo::func_00164258(int bit)
@@ -372,7 +373,7 @@ int tAIUnknownSlotInfo::func_00164258(int bit)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164288__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_00164288__15tAIUnknownTable);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164288()
 {
@@ -389,7 +390,7 @@ int tAIUnknownTable::func_00164288()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164318__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164318__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 char* tAIUnknownTable::func_00164318(int index)
 {
@@ -397,9 +398,9 @@ char* tAIUnknownTable::func_00164318(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164330__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164330__15tAIUnknownTablei);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164368__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164368__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164368(int id)
 {
@@ -407,25 +408,25 @@ int tAIUnknownTable::func_00164368(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164398);
+INCLUDE_ASM("main/gamedata", func_00164398);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001644E8);
+INCLUDE_ASM("main/gamedata", func_001644E8);
 
 void func_00164630()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164638);
+INCLUDE_ASM("main/gamedata", func_00164638);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001646B0);
+INCLUDE_ASM("main/gamedata", func_001646B0);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164730);
+INCLUDE_ASM("main/gamedata", func_00164730);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164808);
+INCLUDE_ASM("main/gamedata", func_00164808);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164840);
+INCLUDE_ASM("main/gamedata", func_00164840);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164918__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164918__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164918(int id)
 {
@@ -433,7 +434,7 @@ int tAIUnknownTable::func_00164918(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164950__15tAIUnknownTableic);
+INCLUDE_ASM("main/gamedata", func_00164950__15tAIUnknownTableic);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00164950(int index, char id)
 {
@@ -441,9 +442,9 @@ void tAIUnknownTable::func_00164950(int index, char id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164968);
+INCLUDE_ASM("main/gamedata", func_00164968);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164AC8__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164AC8__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164AC8(int id)
 {
@@ -452,7 +453,7 @@ int tAIUnknownTable::func_00164AC8(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164B10__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00164B10__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164B10(int id, int value)
 {
@@ -460,7 +461,7 @@ int tAIUnknownTable::func_00164B10(int id, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164B60__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164B60__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164B60(int id)
 {
@@ -469,7 +470,7 @@ int tAIUnknownTable::func_00164B60(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164BA8__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00164BA8__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164BA8(int id, int value)
 {
@@ -477,7 +478,7 @@ int tAIUnknownTable::func_00164BA8(int id, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164BF8__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164BF8__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164BF8(int id)
 {
@@ -486,7 +487,7 @@ int tAIUnknownTable::func_00164BF8(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164C40__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00164C40__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164C40(int id, int value)
 {
@@ -494,7 +495,7 @@ int tAIUnknownTable::func_00164C40(int id, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164C90__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164C90__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164C90(int id)
 {
@@ -503,7 +504,7 @@ int tAIUnknownTable::func_00164C90(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164CD8__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00164CD8__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164CD8(int id, int value)
 {
@@ -511,7 +512,7 @@ int tAIUnknownTable::func_00164CD8(int id, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164D28__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164D28__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164D28(int id)
 {
@@ -520,7 +521,7 @@ int tAIUnknownTable::func_00164D28(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164D70__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00164D70__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164D70(int id, int value)
 {
@@ -528,7 +529,7 @@ int tAIUnknownTable::func_00164D70(int id, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164DC0__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164DC0__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164DC0(int id)
 {
@@ -536,7 +537,7 @@ int tAIUnknownTable::func_00164DC0(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164DF8__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00164DF8__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00164DF8(int id, int value)
 {
@@ -544,7 +545,7 @@ void tAIUnknownTable::func_00164DF8(int id, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164E40__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164E40__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164E40(int id)
 {
@@ -552,7 +553,7 @@ int tAIUnknownTable::func_00164E40(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164E78__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00164E78__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00164E78(int id, int value)
 {
@@ -560,7 +561,7 @@ void tAIUnknownTable::func_00164E78(int id, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164EC0__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164EC0__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164EC0(int id)
 {
@@ -568,7 +569,7 @@ int tAIUnknownTable::func_00164EC0(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164EF8__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00164EF8__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00164EF8(int id, int value)
 {
@@ -576,7 +577,7 @@ void tAIUnknownTable::func_00164EF8(int id, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164F40__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00164F40__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164F40(int id)
 {
@@ -584,7 +585,7 @@ int tAIUnknownTable::func_00164F40(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164F78__15tAIUnknownTableii);
+INCLUDE_ASM("main/gamedata", func_00164F78__15tAIUnknownTableii);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00164F78(int id, int value)
 {
@@ -592,9 +593,9 @@ void tAIUnknownTable::func_00164F78(int id, int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00164FC0);
+INCLUDE_ASM("main/gamedata", func_00164FC0);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00165400__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00165400__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00165400(int id)
 {
@@ -610,21 +611,21 @@ void tAIUnknownTable::func_00165400(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00165468);
+INCLUDE_ASM("main/gamedata", func_00165468);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00165558);
+INCLUDE_ASM("main/gamedata", func_00165558);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00165660);
+INCLUDE_ASM("main/gamedata", func_00165660);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00165688);
+INCLUDE_ASM("main/gamedata", func_00165688);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00165A40);
+INCLUDE_ASM("main/gamedata", func_00165A40);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00165B98);
+INCLUDE_ASM("main/gamedata", func_00165B98);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00165CF0__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_00165CF0__15tAIUnknownTable);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00166450__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_00166450__15tAIUnknownTable);
 #ifdef SKIP_ASM
 // 55.8%, see doc/problematic_functions.md
 void tAIUnknownTable::func_00166450()
@@ -641,7 +642,7 @@ void tAIUnknownTable::func_00166450()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001664B0__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_001664B0__15tAIUnknownTable);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_001664B0()
 {
@@ -655,7 +656,7 @@ void tAIUnknownTable::func_001664B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_001664E8__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_001664E8__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_001664E8(int id)
 {
@@ -670,7 +671,7 @@ int tAIUnknownTable::func_001664E8(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00166550__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00166550__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00166550(int id)
 {
@@ -683,7 +684,7 @@ int tAIUnknownTable::func_00166550(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00166580__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00166580__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 char tAIUnknownTable::func_00166580(int index)
 {
@@ -691,7 +692,7 @@ char tAIUnknownTable::func_00166580(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00166598__15tAIUnknownTablei);
+INCLUDE_ASM("main/gamedata", func_00166598__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00166598(int index)
 {
@@ -705,9 +706,9 @@ int tAIUnknownTable::func_00166598(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00166600);
+INCLUDE_ASM("main/gamedata", func_00166600);
 
-INCLUDE_ASM("_Unknown/tu_001617A0", func_00166800__15tAIUnknownTable);
+INCLUDE_ASM("main/gamedata", func_00166800__15tAIUnknownTable);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00166800()
 {

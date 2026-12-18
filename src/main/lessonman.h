@@ -1,8 +1,8 @@
-#ifndef UNKNOWN_TU_0014AAA0_H
-#define UNKNOWN_TU_0014AAA0_H
+#ifndef MAIN_LESSONMAN_H
+#define MAIN_LESSONMAN_H
 
 // The trick lesson system (RTTI names): cLessonMan, which runs a state machine, and its state handlers. This
-// is the header of the unit `_Unknown/tu_0014AAA0` (the file's real name is unknown; SSX 3 has no lessons).
+// is the header of the unit `main/lessonman` (the file's real name is unknown; SSX 3 has no lessons).
 // Inline functions have out-of-line copies in that unit (#pragma implementation in the .cpp).
 #pragma interface
 
@@ -264,4 +264,4 @@ const char* func_00157978(cLessonUnknown5820* record);
 int func_002FD260(const char* text);
 void func_0017A2F8(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonBlock* c);
 
-#endif /* UNKNOWN_TU_0014AAA0_H */
+#endif /* MAIN_LESSONMAN_H */

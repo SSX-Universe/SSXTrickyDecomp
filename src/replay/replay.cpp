@@ -19,9 +19,9 @@ struct tReplayRefRecord {
     unsigned short Valid;
 };
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_0018F020);
+INCLUDE_ASM("replay/replay", func_0018F020);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_0018F0D8__7cReplay);
+INCLUDE_ASM("replay/replay", func_0018F0D8__7cReplay);
 #ifdef SKIP_ASM
 // 79.9%, see doc/problematic_functions.md
 void cReplay::func_0018F0D8()
@@ -46,7 +46,7 @@ void cReplay::func_0018F0D8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_0018F168__7cReplay);
+INCLUDE_ASM("replay/replay", func_0018F168__7cReplay);
 #ifdef SKIP_ASM
 // 81.9%, see doc/problematic_functions.md
 void cReplay::func_0018F168()
@@ -72,19 +72,19 @@ void cReplay::func_0018F168()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_0018F208);
+INCLUDE_ASM("replay/replay", func_0018F208);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_0018F328__7cReplayii);
+INCLUDE_ASM("replay/replay", func_0018F328__7cReplayii);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_0018F448);
+INCLUDE_ASM("replay/replay", func_0018F448);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_0018F5C8);
+INCLUDE_ASM("replay/replay", func_0018F5C8);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_0018F5D0);
+INCLUDE_ASM("replay/replay", func_0018F5D0);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_0018F6C0);
+INCLUDE_ASM("replay/replay", func_0018F6C0);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", restoreBucket__7cReplayP14cBxReplayFramei);
+INCLUDE_ASM("replay/replay", restoreBucket__7cReplayP14cBxReplayFramei);
 #ifdef SKIP_ASM
 // 29.9%, see doc/problematic_functions.md
 void cReplay::restoreBucket(cBxReplayFrame* data, int bucket)
@@ -98,15 +98,15 @@ void cReplay::restoreBucket(cBxReplayFrame* data, int bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", restoreObject__7cReplayP14cBxReplayFramei);
+INCLUDE_ASM("replay/replay", restoreObject__7cReplayP14cBxReplayFramei);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190660);
+INCLUDE_ASM("replay/replay", func_00190660);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190780);
+INCLUDE_ASM("replay/replay", func_00190780);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190878__7cReplayi);
+INCLUDE_ASM("replay/replay", func_00190878__7cReplayi);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C28__7cReplay);
+INCLUDE_ASM("replay/replay", func_00190C28__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::func_00190C28()
 {
@@ -114,7 +114,7 @@ void cReplay::func_00190C28()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C40__7cReplay);
+INCLUDE_ASM("replay/replay", func_00190C40__7cReplay);
 #ifdef SKIP_ASM
 int cReplay::func_00190C40()
 {
@@ -122,7 +122,7 @@ int cReplay::func_00190C40()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C70__7cReplay);
+INCLUDE_ASM("replay/replay", func_00190C70__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::func_00190C70()
 {
@@ -130,7 +130,7 @@ void cReplay::func_00190C70()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C88__7cReplay);
+INCLUDE_ASM("replay/replay", func_00190C88__7cReplay);
 #ifdef SKIP_ASM
 int cReplay::func_00190C88()
 {
@@ -138,7 +138,7 @@ int cReplay::func_00190C88()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190CB8__7cReplayi);
+INCLUDE_ASM("replay/replay", func_00190CB8__7cReplayi);
 #ifdef SKIP_ASM
 int cReplay::func_00190CB8(int arg)
 {
@@ -152,7 +152,7 @@ int cReplay::func_00190CB8(int arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190D40__7cReplay);
+INCLUDE_ASM("replay/replay", func_00190D40__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::func_00190D40()
 {
@@ -162,7 +162,7 @@ void cReplay::func_00190D40()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190D88__7cReplayi);
+INCLUDE_ASM("replay/replay", func_00190D88__7cReplayi);
 #ifdef SKIP_ASM
 cReplayFrame* cReplay::func_00190D88(int index)
 {
@@ -175,7 +175,7 @@ cReplayFrame* cReplay::func_00190D88(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190DB0__7cReplayUi);
+INCLUDE_ASM("replay/replay", func_00190DB0__7cReplayUi);
 #ifdef SKIP_ASM
 // 65.5%, see doc/problematic_functions.md
 cReplayFrame* cReplay::func_00190DB0(unsigned int ticks)
@@ -198,7 +198,7 @@ cReplayFrame* cReplay::func_00190DB0(unsigned int ticks)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190E78__7cReplayUi);
+INCLUDE_ASM("replay/replay", func_00190E78__7cReplayUi);
 #ifdef SKIP_ASM
 cReplayFrame* cReplay::func_00190E78(unsigned int ticks)
 {
@@ -214,7 +214,7 @@ cReplayFrame* cReplay::func_00190E78(unsigned int ticks)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190EE8__7cReplayUi);
+INCLUDE_ASM("replay/replay", func_00190EE8__7cReplayUi);
 #ifdef SKIP_ASM
 cReplayFrame* cReplay::func_00190EE8(unsigned int ticks)
 {
@@ -230,7 +230,7 @@ cReplayFrame* cReplay::func_00190EE8(unsigned int ticks)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190F58__7cReplayiP12cReplayFrame);
+INCLUDE_ASM("replay/replay", func_00190F58__7cReplayiP12cReplayFrame);
 #ifdef SKIP_ASM
 // 71.6%, see doc/problematic_functions.md
 int cReplay::func_00190F58(int player, cReplayFrame* frame)
@@ -244,7 +244,7 @@ int cReplay::func_00190F58(int player, cReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190FC0__7cReplayP12cReplayFrame);
+INCLUDE_ASM("replay/replay", func_00190FC0__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
 int cReplay::func_00190FC0(cReplayFrame* frame)
 {
@@ -259,7 +259,7 @@ int cReplay::func_00190FC0(cReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190FF0__7cReplay);
+INCLUDE_ASM("replay/replay", func_00190FF0__7cReplay);
 #ifdef SKIP_ASM
 int cReplay::func_00190FF0()
 {
@@ -274,7 +274,7 @@ int cReplay::func_00190FF0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191038__7cReplayP12cReplayFrame);
+INCLUDE_ASM("replay/replay", func_00191038__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
 int cReplay::func_00191038(cReplayFrame* frame)
 {
@@ -291,7 +291,7 @@ int cReplay::func_00191038(cReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191078__7cReplay);
+INCLUDE_ASM("replay/replay", func_00191078__7cReplay);
 #ifdef SKIP_ASM
 int cReplay::func_00191078()
 {
@@ -308,7 +308,7 @@ int cReplay::func_00191078()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001910C0__7cReplay);
+INCLUDE_ASM("replay/replay", func_001910C0__7cReplay);
 #ifdef SKIP_ASM
 int cReplay::func_001910C0()
 {
@@ -327,7 +327,7 @@ int cReplay::func_001910C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191100__7cReplay);
+INCLUDE_ASM("replay/replay", func_00191100__7cReplay);
 #ifdef SKIP_ASM
 // 79.9%, see doc/problematic_functions.md
 void cReplay::func_00191100()
@@ -350,7 +350,7 @@ void cReplay::func_00191100()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191190__7cReplay);
+INCLUDE_ASM("replay/replay", func_00191190__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::func_00191190()
 {
@@ -363,7 +363,7 @@ void cReplay::func_00191190()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001911E0__7cReplay);
+INCLUDE_ASM("replay/replay", func_001911E0__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::func_001911E0()
 {
@@ -376,7 +376,7 @@ void cReplay::func_001911E0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", endReplay__7cReplay);
+INCLUDE_ASM("replay/replay", endReplay__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::endReplay()
 {
@@ -387,7 +387,7 @@ void cReplay::endReplay()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", startRace__7cReplay);
+INCLUDE_ASM("replay/replay", startRace__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::startRace()
 {
@@ -397,9 +397,9 @@ void cReplay::startRace()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191298);
+INCLUDE_ASM("replay/replay", func_00191298);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191728__7cReplayP12cReplayFrame);
+INCLUDE_ASM("replay/replay", func_00191728__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
 void cReplay::func_00191728(cReplayFrame* frame)
 {
@@ -409,9 +409,9 @@ void cReplay::func_00191728(cReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191778);
+INCLUDE_ASM("replay/replay", func_00191778);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191820__7cReplay);
+INCLUDE_ASM("replay/replay", func_00191820__7cReplay);
 #ifdef SKIP_ASM
 cReplayFrame* cReplay::func_00191820()
 {
@@ -419,11 +419,11 @@ cReplayFrame* cReplay::func_00191820()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191830);
+INCLUDE_ASM("replay/replay", func_00191830);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191A18);
+INCLUDE_ASM("replay/replay", func_00191A18);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191AC0__7cReplayP14cUnknown193118);
+INCLUDE_ASM("replay/replay", func_00191AC0__7cReplayP14cUnknown193118);
 #ifdef SKIP_ASM
 void cReplay::func_00191AC0(cUnknown193118* player)
 {
@@ -443,7 +443,7 @@ void cReplay::func_00191AC0(cUnknown193118* player)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191B18__7cReplayP14cUnknown195440);
+INCLUDE_ASM("replay/replay", func_00191B18__7cReplayP14cUnknown195440);
 #ifdef SKIP_ASM
 void cReplay::func_00191B18(cUnknown195440* arg)
 {
@@ -455,7 +455,7 @@ void cReplay::func_00191B18(cUnknown195440* arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191B60__7cReplayP14cUnknown195440);
+INCLUDE_ASM("replay/replay", func_00191B60__7cReplayP14cUnknown195440);
 #ifdef SKIP_ASM
 void cReplay::func_00191B60(cUnknown195440* arg)
 {
@@ -472,9 +472,9 @@ void cReplay::func_00191B60(cUnknown195440* arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191BE0__7cReplay);
+INCLUDE_ASM("replay/replay", func_00191BE0__7cReplay);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", addCache__7cReplay);
+INCLUDE_ASM("replay/replay", addCache__7cReplay);
 #ifdef SKIP_ASM
 cReplayCache* cReplay::addCache()
 {
@@ -488,7 +488,7 @@ cReplayCache* cReplay::addCache()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", removeCache__7cReplayP12cReplayCache);
+INCLUDE_ASM("replay/replay", removeCache__7cReplayP12cReplayCache);
 #ifdef SKIP_ASM
 void cReplay::removeCache(cReplayCache* cache)
 {
@@ -508,13 +508,13 @@ void cReplay::removeCache(cReplayCache* cache)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191D88);
+INCLUDE_ASM("replay/replay", func_00191D88);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191EB0);
+INCLUDE_ASM("replay/replay", func_00191EB0);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192058__7cReplayiP14cUnknown193A78);
+INCLUDE_ASM("replay/replay", func_00192058__7cReplayiP14cUnknown193A78);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192178__7cReplayiUi);
+INCLUDE_ASM("replay/replay", func_00192178__7cReplayiUi);
 #ifdef SKIP_ASM
 // 75.4%, see doc/problematic_functions.md
 cUnknown193A78* cReplay::func_00192178(int player, unsigned int ticks)
@@ -529,11 +529,11 @@ cUnknown193A78* cReplay::func_00192178(int player, unsigned int ticks)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001921E0);
+INCLUDE_ASM("replay/replay", func_001921E0);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001922A8);
+INCLUDE_ASM("replay/replay", func_001922A8);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192458__7cReplay);
+INCLUDE_ASM("replay/replay", func_00192458__7cReplay);
 #ifdef SKIP_ASM
 // 72.8%, see doc/problematic_functions.md
 void cReplay::func_00192458()
@@ -550,11 +550,11 @@ void cReplay::func_00192458()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001924A0__7cReplay);
+INCLUDE_ASM("replay/replay", func_001924A0__7cReplay);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001925F8);
+INCLUDE_ASM("replay/replay", func_001925F8);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", __12cReplayCache);
+INCLUDE_ASM("replay/replay", __12cReplayCache);
 #ifdef SKIP_ASM
 cReplayCache::cReplayCache()
 {
@@ -562,12 +562,12 @@ cReplayCache::cReplayCache()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", _$_12cReplayCache);
+INCLUDE_ASM("replay/replay", _$_12cReplayCache);
 #ifdef SKIP_ASM
 cReplayCache::~cReplayCache() {}
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", reset__12cReplayCache);
+INCLUDE_ASM("replay/replay", reset__12cReplayCache);
 #ifdef SKIP_ASM
 void cReplayCache::reset()
 {
@@ -577,7 +577,7 @@ void cReplayCache::reset()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192750__12cReplayCache);
+INCLUDE_ASM("replay/replay", func_00192750__12cReplayCache);
 #ifdef SKIP_ASM
 void cReplayCache::func_00192750()
 {
@@ -585,7 +585,7 @@ void cReplayCache::func_00192750()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", moveTo__12cReplayCacheUi);
+INCLUDE_ASM("replay/replay", moveTo__12cReplayCacheUi);
 #ifdef SKIP_ASM
 bool cReplayCache::moveTo(unsigned int ticks)
 {
@@ -608,7 +608,7 @@ bool cReplayCache::moveTo(unsigned int ticks)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", updateControlCmd__12cReplayCacheRUi);
+INCLUDE_ASM("replay/replay", updateControlCmd__12cReplayCacheRUi);
 #ifdef SKIP_ASM
 // 90%, see doc/problematic_functions.md
 bool cReplayCache::updateControlCmd(unsigned int& cmd)
@@ -643,7 +643,7 @@ bool cReplayCache::updateControlCmd(unsigned int& cmd)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", addCmdFrame__12cReplayCacheRCUi);
+INCLUDE_ASM("replay/replay", addCmdFrame__12cReplayCacheRCUi);
 #ifdef SKIP_ASM
 // 96%, see doc/problematic_functions.md
 void cReplayCache::addCmdFrame(const unsigned int& cmd)
@@ -659,7 +659,7 @@ void cReplayCache::addCmdFrame(const unsigned int& cmd)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", addControlCmd__12cReplayCacheRCUi);
+INCLUDE_ASM("replay/replay", addControlCmd__12cReplayCacheRCUi);
 #ifdef SKIP_ASM
 // 39%, see doc/problematic_functions.md
 bool cReplayCache::addControlCmd(const unsigned int& cmd)
@@ -678,7 +678,7 @@ bool cReplayCache::addControlCmd(const unsigned int& cmd)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", getControlCmd__12cReplayCacheRUi);
+INCLUDE_ASM("replay/replay", getControlCmd__12cReplayCacheRUi);
 #ifdef SKIP_ASM
 // 91%, see doc/problematic_functions.md
 bool cReplayCache::getControlCmd(unsigned int& cmd)
@@ -699,9 +699,9 @@ bool cReplayCache::getControlCmd(unsigned int& cmd)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192A40);
+INCLUDE_ASM("replay/replay", func_00192A40);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", __14cBxReplayFrame);
+INCLUDE_ASM("replay/replay", __14cBxReplayFrame);
 #ifdef SKIP_ASM
 cBxReplayFrame::cBxReplayFrame()
 {
@@ -712,7 +712,7 @@ cBxReplayFrame::cBxReplayFrame()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", initBlock__14cBxReplayFramei);
+INCLUDE_ASM("replay/replay", initBlock__14cBxReplayFramei);
 #ifdef SKIP_ASM
 void cBxReplayFrame::initBlock(int size)
 {
@@ -723,7 +723,7 @@ void cBxReplayFrame::initBlock(int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", purgeBlock__14cBxReplayFrame);
+INCLUDE_ASM("replay/replay", purgeBlock__14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cBxReplayFrame::purgeBlock()
 {
@@ -737,7 +737,7 @@ void cBxReplayFrame::purgeBlock()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", readRewind__14cBxReplayFrame);
+INCLUDE_ASM("replay/replay", readRewind__14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cBxReplayFrame::readRewind()
 {
@@ -745,7 +745,7 @@ void cBxReplayFrame::readRewind()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", writeRewind__14cBxReplayFrame);
+INCLUDE_ASM("replay/replay", writeRewind__14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cBxReplayFrame::writeRewind()
 {
@@ -754,7 +754,7 @@ void cBxReplayFrame::writeRewind()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", write__14cBxReplayFramePCci);
+INCLUDE_ASM("replay/replay", write__14cBxReplayFramePCci);
 #ifdef SKIP_ASM
 // Appends to the block; a write that doesn't fit marks the replay as failed instead.
 void cBxReplayFrame::write(const char* data, int size)
@@ -772,7 +772,7 @@ void cBxReplayFrame::write(const char* data, int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", read__14cBxReplayFramePci);
+INCLUDE_ASM("replay/replay", read__14cBxReplayFramePci);
 #ifdef SKIP_ASM
 void cBxReplayFrame::read(char* data, int size)
 {
@@ -781,7 +781,7 @@ void cBxReplayFrame::read(char* data, int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192CE8__14cBxReplayFramePci);
+INCLUDE_ASM("replay/replay", func_00192CE8__14cBxReplayFramePci);
 #ifdef SKIP_ASM
 void cBxReplayFrame::func_00192CE8(char* data, int size)
 {
@@ -791,7 +791,7 @@ void cBxReplayFrame::func_00192CE8(char* data, int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192D20__FP14cBxReplayFrame);
+INCLUDE_ASM("replay/replay", func_00192D20__FP14cBxReplayFrame);
 #ifdef SKIP_ASM
 // Reads the type of the node state that comes next in the frame, without moving the read cursor (SSX 3's
 // cReplayFramePtr::peekObjNodeType, which is a member there).
@@ -805,9 +805,9 @@ int func_00192D20(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192D60);
+INCLUDE_ASM("replay/replay", func_00192D60);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192DF0__FP14cBxReplayFrameT0);
+INCLUDE_ASM("replay/replay", func_00192DF0__FP14cBxReplayFrameT0);
 #ifdef SKIP_ASM
 // Reads a reference from the frame and gives the table entry it names, or 0. The first parameter is unused.
 cAIUnknownRefItem* func_00192DF0(cBxReplayFrame* unused, cBxReplayFrame* data)
@@ -822,7 +822,7 @@ cAIUnknownRefItem* func_00192DF0(cBxReplayFrame* unused, cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192E40__FP14cBxReplayFrameP10cBxObjNodeT0);
+INCLUDE_ASM("replay/replay", func_00192E40__FP14cBxReplayFrameP10cBxObjNodeT0);
 #ifdef SKIP_ASM
 // As func_00192DF0, and when the saved reference was valid, points the entry at the node with its saved flags.
 cAIUnknownRefItem* func_00192E40(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data)
@@ -841,7 +841,7 @@ cAIUnknownRefItem* func_00192E40(cBxReplayFrame* unused, cBxObjNode* node, cBxRe
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192EC0__FP14cBxReplayFrameT0);
+INCLUDE_ASM("replay/replay", func_00192EC0__FP14cBxReplayFrameT0);
 #ifdef SKIP_ASM
 char* func_00192EC0(cBxReplayFrame* unused, cBxReplayFrame* data)
 {
@@ -851,7 +851,7 @@ char* func_00192EC0(cBxReplayFrame* unused, cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192EF8__FP14cBxReplayFrameT0);
+INCLUDE_ASM("replay/replay", func_00192EF8__FP14cBxReplayFrameT0);
 #ifdef SKIP_ASM
 char* func_00192EF8(cBxReplayFrame* unused, cBxReplayFrame* data)
 {
@@ -861,7 +861,7 @@ char* func_00192EF8(cBxReplayFrame* unused, cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192F30__FP14cBxReplayFrameP17cAIUnknownRefItemT0);
+INCLUDE_ASM("replay/replay", func_00192F30__FP14cBxReplayFrameP17cAIUnknownRefItemT0);
 #ifdef SKIP_ASM
 void func_00192F30(cBxReplayFrame* unused, cAIUnknownRefItem* item, cBxReplayFrame* data)
 {
@@ -873,7 +873,7 @@ void func_00192F30(cBxReplayFrame* unused, cAIUnknownRefItem* item, cBxReplayFra
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192F78__FP14cBxReplayFrameP10cBxObjNodeP17cAIUnknownRefItemT0);
+INCLUDE_ASM("replay/replay", func_00192F78__FP14cBxReplayFrameP10cBxObjNodeP17cAIUnknownRefItemT0);
 #ifdef SKIP_ASM
 void func_00192F78(cBxReplayFrame* unused, cBxObjNode* node, cAIUnknownRefItem* item, cBxReplayFrame* data)
 {
@@ -891,7 +891,7 @@ void func_00192F78(cBxReplayFrame* unused, cBxObjNode* node, cAIUnknownRefItem* 
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192FE8__FP14cBxReplayFramePcT0);
+INCLUDE_ASM("replay/replay", func_00192FE8__FP14cBxReplayFramePcT0);
 #ifdef SKIP_ASM
 void func_00192FE8(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data)
 {
@@ -900,7 +900,7 @@ void func_00192FE8(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193020__FP14cBxReplayFramePcT0);
+INCLUDE_ASM("replay/replay", func_00193020__FP14cBxReplayFramePcT0);
 #ifdef SKIP_ASM
 void func_00193020(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data)
 {
@@ -917,7 +917,7 @@ void func_00193060()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0018F020", clearFrame__12cReplayFrame);
+INCLUDE_ASM("replay/replay", clearFrame__12cReplayFrame);
 #ifdef SKIP_ASM
 void cReplayFrame::clearFrame()
 {
@@ -930,9 +930,9 @@ void cReplayFrame::clearFrame()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193088);
+INCLUDE_ASM("replay/replay", func_00193088);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", __14cUnknown193118i);
+INCLUDE_ASM("replay/replay", __14cUnknown193118i);
 #ifdef SKIP_ASM
 cUnknown193118::cUnknown193118(int player)
 {
@@ -941,7 +941,7 @@ cUnknown193118::cUnknown193118(int player)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", _$_14cUnknown193118);
+INCLUDE_ASM("replay/replay", _$_14cUnknown193118);
 #ifdef SKIP_ASM
 cUnknown193118::~cUnknown193118()
 {
@@ -949,7 +949,7 @@ cUnknown193118::~cUnknown193118()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193198__14cUnknown193118);
+INCLUDE_ASM("replay/replay", func_00193198__14cUnknown193118);
 #ifdef SKIP_ASM
 void cUnknown193118::func_00193198()
 {
@@ -965,7 +965,7 @@ void cUnknown193118::func_00193198()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001931D0__14cUnknown193118);
+INCLUDE_ASM("replay/replay", func_001931D0__14cUnknown193118);
 #ifdef SKIP_ASM
 // 71.9%, see doc/problematic_functions.md
 void cUnknown193118::func_001931D0()
@@ -985,7 +985,7 @@ void cUnknown193118::func_001931D0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193250__14cUnknown193118i);
+INCLUDE_ASM("replay/replay", func_00193250__14cUnknown193118i);
 #ifdef SKIP_ASM
 // How many slots of this type a player may hold (the replay keeps the limits).
 int cUnknown193118::func_00193250(int which)
@@ -1003,7 +1003,7 @@ int cUnknown193118::func_00193250(int which)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001932A8__14cUnknown193118i);
+INCLUDE_ASM("replay/replay", func_001932A8__14cUnknown193118i);
 #ifdef SKIP_ASM
 // How many of the four slots are of this type.
 int cUnknown193118::func_001932A8(int type)
@@ -1025,7 +1025,7 @@ int cUnknown193118::func_001932A8(int type)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001932E8__14cUnknown193118);
+INCLUDE_ASM("replay/replay", func_001932E8__14cUnknown193118);
 #ifdef SKIP_ASM
 void cUnknown193118::func_001932E8()
 {
@@ -1033,7 +1033,7 @@ void cUnknown193118::func_001932E8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001932F0__14cUnknown193118);
+INCLUDE_ASM("replay/replay", func_001932F0__14cUnknown193118);
 #ifdef SKIP_ASM
 void cUnknown193118::func_001932F0()
 {
@@ -1041,7 +1041,7 @@ void cUnknown193118::func_001932F0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001932F8__14cUnknown193118);
+INCLUDE_ASM("replay/replay", func_001932F8__14cUnknown193118);
 #ifdef SKIP_ASM
 void cUnknown193118::func_001932F8()
 {
@@ -1059,17 +1059,17 @@ void cUnknown193118::func_001932F8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193370);
+INCLUDE_ASM("replay/replay", func_00193370);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193448);
+INCLUDE_ASM("replay/replay", func_00193448);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001934F0);
+INCLUDE_ASM("replay/replay", func_001934F0);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001935D8);
+INCLUDE_ASM("replay/replay", func_001935D8);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001937D0);
+INCLUDE_ASM("replay/replay", func_001937D0);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001938A0__14cUnknown193118P14cUnknown193A78);
+INCLUDE_ASM("replay/replay", func_001938A0__14cUnknown193118P14cUnknown193A78);
 #ifdef SKIP_ASM
 void cUnknown193118::func_001938A0(cUnknown193A78* slot)
 {
@@ -1085,11 +1085,11 @@ void cUnknown193118::func_001938A0(cUnknown193A78* slot)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001938C8);
+INCLUDE_ASM("replay/replay", func_001938C8);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001939A0);
+INCLUDE_ASM("replay/replay", func_001939A0);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193A78__14cUnknown193A78);
+INCLUDE_ASM("replay/replay", func_00193A78__14cUnknown193A78);
 #ifdef SKIP_ASM
 void cUnknown193A78::func_00193A78()
 {
@@ -1103,7 +1103,7 @@ void cUnknown193A78::func_00193A78()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193AA0__14cUnknown193A78i);
+INCLUDE_ASM("replay/replay", func_00193AA0__14cUnknown193A78i);
 #ifdef SKIP_ASM
 float cUnknown193A78::func_00193AA0(int which)
 {
@@ -1120,7 +1120,7 @@ float cUnknown193A78::func_00193AA0(int which)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193AD0__14cUnknown193A78);
+INCLUDE_ASM("replay/replay", func_00193AD0__14cUnknown193A78);
 #ifdef SKIP_ASM
 void cUnknown193A78::func_00193AD0()
 {
@@ -1128,7 +1128,7 @@ void cUnknown193A78::func_00193AD0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193AD8__14cUnknown193A78i);
+INCLUDE_ASM("replay/replay", func_00193AD8__14cUnknown193A78i);
 #ifdef SKIP_ASM
 void cUnknown193A78::func_00193AD8(int frames)
 {
@@ -1136,7 +1136,7 @@ void cUnknown193A78::func_00193AD8(int frames)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193B00__14cUnknown193A78PPc);
+INCLUDE_ASM("replay/replay", func_00193B00__14cUnknown193A78PPc);
 #ifdef SKIP_ASM
 void cUnknown193A78::func_00193B00(char** data)
 {
@@ -1165,7 +1165,7 @@ void cUnknown193A78::func_00193B00(char** data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193BD0__14cUnknown193A78PPc);
+INCLUDE_ASM("replay/replay", func_00193BD0__14cUnknown193A78PPc);
 #ifdef SKIP_ASM
 bool cUnknown193A78::func_00193BD0(char** data)
 {
@@ -1187,7 +1187,7 @@ bool cUnknown193A78::func_00193BD0(char** data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", startAutoReplay__7cReplay);
+INCLUDE_ASM("replay/replay", startAutoReplay__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::startAutoReplay()
 {
@@ -1198,7 +1198,7 @@ void cReplay::startAutoReplay()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", stopAutoReplay__7cReplay);
+INCLUDE_ASM("replay/replay", stopAutoReplay__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::stopAutoReplay()
 {
@@ -1210,9 +1210,9 @@ void cReplay::stopAutoReplay()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193CE0);
+INCLUDE_ASM("replay/replay", func_00193CE0);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193D30__7cReplay);
+INCLUDE_ASM("replay/replay", func_00193D30__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::func_00193D30()
 {
@@ -1226,9 +1226,9 @@ void cReplay::func_00193D30()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193D98);
+INCLUDE_ASM("replay/replay", func_00193D98);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", writeBuffered__7cReplay);
+INCLUDE_ASM("replay/replay", writeBuffered__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::writeBuffered()
 {
@@ -1245,7 +1245,7 @@ void cReplay::writeBuffered()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", writeSetup__7cReplayPci);
+INCLUDE_ASM("replay/replay", writeSetup__7cReplayPci);
 #ifdef SKIP_ASM
 // 39.2%, see doc/problematic_functions.md
 void cReplay::writeSetup(char* data, int size)
@@ -1260,4 +1260,4 @@ void cReplay::writeSetup(char* data, int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193F70);
+INCLUDE_ASM("replay/replay", func_00193F70);

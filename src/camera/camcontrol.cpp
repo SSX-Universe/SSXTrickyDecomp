@@ -1,3 +1,4 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "camera/camcontrol.h"
 #include "stdio.h"
@@ -14,7 +15,7 @@ const char* func_00178310();
 const char* func_00178320();
 void func_001786D0(int value);
 
-INCLUDE_ASM("_Unknown/tu_00178240", _$_11cCamControl);
+INCLUDE_ASM("camera/camcontrol", _$_11cCamControl);
 #ifdef SKIP_ASM
 cCamControl::~cCamControl()
 {
@@ -24,7 +25,7 @@ cCamControl::~cCamControl()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_001782A8__FPvT0);
+INCLUDE_ASM("camera/camcontrol", func_001782A8__FPvT0);
 #ifdef SKIP_ASM
 void func_001782A8(void*, void* object)
 {
@@ -34,7 +35,7 @@ void func_001782A8(void*, void* object)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_001782D0__Fv);
+INCLUDE_ASM("camera/camcontrol", func_001782D0__Fv);
 #ifdef SKIP_ASM
 void func_001782D0()
 {
@@ -45,7 +46,7 @@ void func_001782D0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_00178310__Fv);
+INCLUDE_ASM("camera/camcontrol", func_00178310__Fv);
 #ifdef SKIP_ASM
 const char* func_00178310()
 {
@@ -53,7 +54,7 @@ const char* func_00178310()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_00178320__Fv);
+INCLUDE_ASM("camera/camcontrol", func_00178320__Fv);
 #ifdef SKIP_ASM
 const char* func_00178320()
 {
@@ -61,7 +62,7 @@ const char* func_00178320()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_00178330__Fv);
+INCLUDE_ASM("camera/camcontrol", func_00178330__Fv);
 #ifdef SKIP_ASM
 // The name of the current track's data (the track number is D_0032DE88).
 const char* func_00178330()
@@ -95,7 +96,7 @@ const char* func_00178330()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_001783E8__Fv);
+INCLUDE_ASM("camera/camcontrol", func_001783E8__Fv);
 #ifdef SKIP_ASM
 // 92.4%, see doc/problematic_functions.md
 // Loads the camera data files for the current track, the common ones and the scripts.
@@ -115,11 +116,11 @@ void func_001783E8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_001784D0);
+INCLUDE_ASM("camera/camcontrol", func_001784D0);
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_001785C0);
+INCLUDE_ASM("camera/camcontrol", func_001785C0);
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_00178680__Fv);
+INCLUDE_ASM("camera/camcontrol", func_00178680__Fv);
 #ifdef SKIP_ASM
 void func_00178680()
 {
@@ -134,7 +135,7 @@ void func_00178680()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_001786C0__Fv);
+INCLUDE_ASM("camera/camcontrol", func_001786C0__Fv);
 #ifdef SKIP_ASM
 int func_001786C0()
 {
@@ -142,13 +143,13 @@ int func_001786C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_001786D0__Fi);
+INCLUDE_ASM("camera/camcontrol", func_001786D0__Fi);
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_00178968);
+INCLUDE_ASM("camera/camcontrol", func_00178968);
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_00178A28);
+INCLUDE_ASM("camera/camcontrol", func_00178A28);
 
-INCLUDE_ASM("_Unknown/tu_00178240", func_00178BE8);
+INCLUDE_ASM("camera/camcontrol", func_00178BE8);
 
 void func_00178DC0()
 {

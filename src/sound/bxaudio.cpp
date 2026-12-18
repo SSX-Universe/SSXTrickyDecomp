@@ -1,3 +1,4 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "sound/bxaudio.h"
 #include "bx/bxutil.h"
@@ -8,9 +9,9 @@
 #include "ai/ai.h"
 #include "sound/sndplayopts.h"
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", SSXAUDIO_Init__Fi);
+INCLUDE_ASM("sound/bxaudio", SSXAUDIO_Init__Fi);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", SSXAUDIO_DeInit__Fv);
+INCLUDE_ASM("sound/bxaudio", SSXAUDIO_DeInit__Fv);
 #ifdef SKIP_ASM
 void SSXAUDIO_DeInit()
 {
@@ -19,29 +20,29 @@ void SSXAUDIO_DeInit()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", __8cBXAudioii14eSOUNDDEF_MODE);
+INCLUDE_ASM("sound/bxaudio", __8cBXAudioii14eSOUNDDEF_MODE);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020DDB0);
+INCLUDE_ASM("sound/bxaudio", func_0020DDB0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020DF08);
+INCLUDE_ASM("sound/bxaudio", func_0020DF08);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020E430);
+INCLUDE_ASM("sound/bxaudio", func_0020E430);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020E730);
+INCLUDE_ASM("sound/bxaudio", func_0020E730);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020EA38);
+INCLUDE_ASM("sound/bxaudio", func_0020EA38);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020EAF0);
+INCLUDE_ASM("sound/bxaudio", func_0020EAF0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020ED20);
+INCLUDE_ASM("sound/bxaudio", func_0020ED20);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020EE58);
+INCLUDE_ASM("sound/bxaudio", func_0020EE58);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F160);
+INCLUDE_ASM("sound/bxaudio", func_0020F160);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F430);
+INCLUDE_ASM("sound/bxaudio", func_0020F430);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F500__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0020F500__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0020F500()
 {
@@ -49,7 +50,7 @@ void cBXAudio::func_0020F500()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F510__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0020F510__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::func_0020F510()
 {
@@ -57,13 +58,13 @@ int cBXAudio::func_0020F510()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F530);
+INCLUDE_ASM("sound/bxaudio", func_0020F530);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F578);
+INCLUDE_ASM("sound/bxaudio", func_0020F578);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F630);
+INCLUDE_ASM("sound/bxaudio", func_0020F630);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", EndWind__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", EndWind__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::EndWind()
 {
@@ -73,9 +74,9 @@ void cBXAudio::EndWind()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", Surface__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", Surface__8cBXAudioP8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", SetAudioUpdateState__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", SetAudioUpdateState__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::SetAudioUpdateState(int value)
 {
@@ -85,7 +86,7 @@ void cBXAudio::SetAudioUpdateState(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", CameraInRange__8cBXAudioRC8t4Vectorf);
+INCLUDE_ASM("sound/bxaudio", CameraInRange__8cBXAudioRC8t4Vectorf);
 #ifdef SKIP_ASM
 int cBXAudio::CameraInRange(const t4Vector& Pos, float Dist)
 {
@@ -104,7 +105,7 @@ int cBXAudio::CameraInRange(const t4Vector& Pos, float Dist)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", InCameraView__8cBXAudioRC8t4Vectorf);
+INCLUDE_ASM("sound/bxaudio", InCameraView__8cBXAudioRC8t4Vectorf);
 #ifdef SKIP_ASM
 int cBXAudio::InCameraView(const t4Vector& Pos, float Dist)
 {
@@ -124,9 +125,9 @@ int cBXAudio::InCameraView(const t4Vector& Pos, float Dist)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", GetClosestCamera__8cBXAudioP6t4vect);
+INCLUDE_ASM("sound/bxaudio", GetClosestCamera__8cBXAudioP6t4vect);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", GetClosestCamera__8cBXAudioPC8cBoarder);
+INCLUDE_ASM("sound/bxaudio", GetClosestCamera__8cBXAudioPC8cBoarder);
 #ifdef SKIP_ASM
 // 78.9%, see doc/problematic_functions.md
 int cBXAudio::GetClosestCamera(const cBoarder* rider)
@@ -143,13 +144,13 @@ int cBXAudio::GetClosestCamera(const cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", BeginChatter__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", BeginChatter__8cBXAudioP8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", BeginGlide__8cBXAudioP8cBoarderi);
+INCLUDE_ASM("sound/bxaudio", BeginGlide__8cBXAudioP8cBoarderi);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", BeginCarve__8cBXAudioP8cBoarderi);
+INCLUDE_ASM("sound/bxaudio", BeginCarve__8cBXAudioP8cBoarderi);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", BeginAllRiderSound__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", BeginAllRiderSound__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::BeginAllRiderSound()
 {
@@ -161,9 +162,9 @@ void cBXAudio::BeginAllRiderSound()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", BeginRiderSound__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", BeginRiderSound__8cBXAudioP8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", StopAllRiderSounds__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", StopAllRiderSounds__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::StopAllRiderSounds()
 {
@@ -181,15 +182,15 @@ void cBXAudio::StopAllRiderSounds()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210C38);
+INCLUDE_ASM("sound/bxaudio", func_00210C38);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211098);
+INCLUDE_ASM("sound/bxaudio", func_00211098);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002116D8);
+INCLUDE_ASM("sound/bxaudio", func_002116D8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211960);
+INCLUDE_ASM("sound/bxaudio", func_00211960);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211B18__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00211B18__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00211B18()
 {
@@ -201,11 +202,11 @@ void cBXAudio::func_00211B18()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211B58);
+INCLUDE_ASM("sound/bxaudio", func_00211B58);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", SetCurrVolume__8cBXAudioif);
+INCLUDE_ASM("sound/bxaudio", SetCurrVolume__8cBXAudioif);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", GetCurrSetVolume__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", GetCurrSetVolume__8cBXAudioi);
 #ifdef SKIP_ASM
 float cBXAudio::GetCurrSetVolume(int control)
 {
@@ -213,7 +214,7 @@ float cBXAudio::GetCurrSetVolume(int control)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", GetCurrAppliedVolumePtr__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", GetCurrAppliedVolumePtr__8cBXAudioi);
 #ifdef SKIP_ASM
 float* cBXAudio::GetCurrAppliedVolumePtr(int control)
 {
@@ -221,7 +222,7 @@ float* cBXAudio::GetCurrAppliedVolumePtr(int control)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", GetCurrSetVolumePtr__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", GetCurrSetVolumePtr__8cBXAudioi);
 #ifdef SKIP_ASM
 float* cBXAudio::GetCurrSetVolumePtr(int control)
 {
@@ -229,7 +230,7 @@ float* cBXAudio::GetCurrSetVolumePtr(int control)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", IncCurrVolume__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", IncCurrVolume__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::IncCurrVolume(int control)
 {
@@ -237,7 +238,7 @@ void cBXAudio::IncCurrVolume(int control)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", DecCurrVolume__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", DecCurrVolume__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::DecCurrVolume(int control)
 {
@@ -245,7 +246,7 @@ void cBXAudio::DecCurrVolume(int control)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", DuckVolume__8cBXAudioUiff);
+INCLUDE_ASM("sound/bxaudio", DuckVolume__8cBXAudioUiff);
 #ifdef SKIP_ASM
 // 66.7%, see doc/problematic_functions.md
 void cBXAudio::DuckVolume(unsigned int duck, float finalLevel, float time)
@@ -261,9 +262,9 @@ void cBXAudio::DuckVolume(unsigned int duck, float finalLevel, float time)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212018);
+INCLUDE_ASM("sound/bxaudio", func_00212018);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212210__8cBXAudiof);
+INCLUDE_ASM("sound/bxaudio", func_00212210__8cBXAudiof);
 #ifdef SKIP_ASM
 // 75%, see doc/problematic_functions.md
 void cBXAudio::func_00212210(float value)
@@ -272,7 +273,7 @@ void cBXAudio::func_00212210(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212270__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", func_00212270__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::func_00212270(int value)
 {
@@ -280,7 +281,7 @@ void cBXAudio::func_00212270(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212278__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", func_00212278__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::func_00212278(int value)
 {
@@ -288,7 +289,7 @@ void cBXAudio::func_00212278(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", SetMode__8cBXAudio14eSOUNDDEF_MODE);
+INCLUDE_ASM("sound/bxaudio", SetMode__8cBXAudio14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 eSOUNDMANAGER_SETMODE cBXAudio::SetMode(eSOUNDDEF_MODE mode)
 {
@@ -300,7 +301,7 @@ eSOUNDMANAGER_SETMODE cBXAudio::SetMode(eSOUNDDEF_MODE mode)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002122C8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_002122C8__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_002122C8()
 {
@@ -308,7 +309,7 @@ void cBXAudio::func_002122C8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002122E0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_002122E0__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_002122E0()
 {
@@ -320,7 +321,7 @@ void func_002122F8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212300__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00212300__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00212300()
 {
@@ -330,7 +331,7 @@ void cBXAudio::func_00212300()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212348__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00212348__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00212348()
 {
@@ -338,7 +339,7 @@ void cBXAudio::func_00212348()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212378__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00212378__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00212378()
 {
@@ -346,7 +347,7 @@ void cBXAudio::func_00212378()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212388__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00212388__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00212388()
 {
@@ -362,7 +363,7 @@ void func_002123C0()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002123C8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_002123C8__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_002123C8()
 {
@@ -370,7 +371,7 @@ void cBXAudio::func_002123C8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002123F8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_002123F8__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_002123F8()
 {
@@ -378,33 +379,33 @@ void cBXAudio::func_002123F8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212428);
+INCLUDE_ASM("sound/bxaudio", func_00212428);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212680__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00212680__8cBXAudio);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002128D8);
+INCLUDE_ASM("sound/bxaudio", func_002128D8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212960__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00212960__8cBXAudio);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002129F8);
+INCLUDE_ASM("sound/bxaudio", func_002129F8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212E98);
+INCLUDE_ASM("sound/bxaudio", func_00212E98);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002138F0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_002138F0__8cBXAudio);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00213B38__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00213B38__8cBXAudio);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00213D60__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00213D60__8cBXAudio);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00213F88__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00213F88__8cBXAudio);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002141D0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_002141D0__8cBXAudio);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214428);
+INCLUDE_ASM("sound/bxaudio", func_00214428);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214650);
+INCLUDE_ASM("sound/bxaudio", func_00214650);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214878__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00214878__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00214878()
 {
@@ -413,7 +414,7 @@ void cBXAudio::func_00214878()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002148C8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_002148C8__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::func_002148C8()
 {
@@ -427,9 +428,9 @@ int cBXAudio::func_002148C8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214910__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", func_00214910__8cBXAudioi);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214D10__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", func_00214D10__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::func_00214D10(int flag)
 {
@@ -444,7 +445,7 @@ void cBXAudio::func_00214D10(int flag)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214D78__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00214D78__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00214D78()
 {
@@ -456,7 +457,7 @@ void cBXAudio::func_00214D78()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214DD0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00214DD0__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00214DD0()
 {
@@ -464,7 +465,7 @@ void cBXAudio::func_00214DD0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214E00__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00214E00__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00214E00()
 {
@@ -472,7 +473,7 @@ void cBXAudio::func_00214E00()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214E08__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00214E08__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00214E08()
 {
@@ -485,9 +486,9 @@ void cBXAudio::func_00214E08()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214E60);
+INCLUDE_ASM("sound/bxaudio", func_00214E60);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002151C8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_002151C8__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_002151C8()
 {
@@ -501,13 +502,13 @@ void cBXAudio::func_002151C8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215220);
+INCLUDE_ASM("sound/bxaudio", func_00215220);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215288__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00215288__8cBXAudio);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215370);
+INCLUDE_ASM("sound/bxaudio", func_00215370);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", PauseAudio__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", PauseAudio__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::PauseAudio()
 {
@@ -522,7 +523,7 @@ void cBXAudio::PauseAudio()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215458__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00215458__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00215458()
 {
@@ -530,7 +531,7 @@ void cBXAudio::func_00215458()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", ResumeAudio__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", ResumeAudio__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::ResumeAudio()
 {
@@ -545,23 +546,23 @@ void cBXAudio::ResumeAudio()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002154E0);
+INCLUDE_ASM("sound/bxaudio", func_002154E0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215658);
+INCLUDE_ASM("sound/bxaudio", func_00215658);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215998);
+INCLUDE_ASM("sound/bxaudio", func_00215998);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215C28);
+INCLUDE_ASM("sound/bxaudio", func_00215C28);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215F18);
+INCLUDE_ASM("sound/bxaudio", func_00215F18);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002162F0);
+INCLUDE_ASM("sound/bxaudio", func_002162F0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002165C8);
+INCLUDE_ASM("sound/bxaudio", func_002165C8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002168F8);
+INCLUDE_ASM("sound/bxaudio", func_002168F8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00216930__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_00216930__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00216930()
 {
@@ -569,19 +570,19 @@ void cBXAudio::func_00216930()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00216960);
+INCLUDE_ASM("sound/bxaudio", func_00216960);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00216C50);
+INCLUDE_ASM("sound/bxaudio", func_00216C50);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00216D58);
+INCLUDE_ASM("sound/bxaudio", func_00216D58);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002174F8);
+INCLUDE_ASM("sound/bxaudio", func_002174F8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00217D50);
+INCLUDE_ASM("sound/bxaudio", func_00217D50);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002181E8);
+INCLUDE_ASM("sound/bxaudio", func_002181E8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218318__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", func_00218318__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::func_00218318(cBoarder* rider)
 {
@@ -589,13 +590,13 @@ void cBXAudio::func_00218318(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218328);
+INCLUDE_ASM("sound/bxaudio", func_00218328);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218700);
+INCLUDE_ASM("sound/bxaudio", func_00218700);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", HandleWipeoutSlide__8cBXAudioP20cBankMonitorInstancef);
+INCLUDE_ASM("sound/bxaudio", HandleWipeoutSlide__8cBXAudioP20cBankMonitorInstancef);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", WipeoutSlideEnd__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", WipeoutSlideEnd__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::WipeoutSlideEnd(cBoarder* rider)
 {
@@ -606,7 +607,7 @@ void cBXAudio::WipeoutSlideEnd(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218B68__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", func_00218B68__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::func_00218B68(cBoarder* rider)
 {
@@ -614,13 +615,13 @@ void cBXAudio::func_00218B68(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218B78);
+INCLUDE_ASM("sound/bxaudio", func_00218B78);
 
 void func_00218E20()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218E28__8cBXAudioP8cBoarder);
+INCLUDE_ASM("sound/bxaudio", func_00218E28__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 void cBXAudio::func_00218E28(cBoarder* rider)
 {
@@ -635,17 +636,17 @@ void cBXAudio::func_00218E28(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218EB0);
+INCLUDE_ASM("sound/bxaudio", func_00218EB0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002190F0);
+INCLUDE_ASM("sound/bxaudio", func_002190F0);
 
 void func_002191B8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002191C0);
+INCLUDE_ASM("sound/bxaudio", func_002191C0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", TurboUseCheck__8cBXAudioP16cMonitorInstance);
+INCLUDE_ASM("sound/bxaudio", TurboUseCheck__8cBXAudioP16cMonitorInstance);
 #ifdef SKIP_ASM
 // 77.8%, see doc/problematic_functions.md
 int cBXAudio::TurboUseCheck(cMonitorInstance* Inst)
@@ -660,21 +661,21 @@ int cBXAudio::TurboUseCheck(cMonitorInstance* Inst)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002192A8);
+INCLUDE_ASM("sound/bxaudio", func_002192A8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00219760);
+INCLUDE_ASM("sound/bxaudio", func_00219760);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002197D8);
+INCLUDE_ASM("sound/bxaudio", func_002197D8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00219A48);
+INCLUDE_ASM("sound/bxaudio", func_00219A48);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00219D70__8cBXAudiof);
+INCLUDE_ASM("sound/bxaudio", func_00219D70__8cBXAudiof);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00219FC0__8cBXAudiof);
+INCLUDE_ASM("sound/bxaudio", func_00219FC0__8cBXAudiof);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A210);
+INCLUDE_ASM("sound/bxaudio", func_0021A210);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A468__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021A468__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021A468()
 {
@@ -684,7 +685,7 @@ void cBXAudio::func_0021A468()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A498__8cBXAudioPc);
+INCLUDE_ASM("sound/bxaudio", func_0021A498__8cBXAudioPc);
 #ifdef SKIP_ASM
 // 81%, see doc/problematic_functions.md
 void cBXAudio::func_0021A498(char* names)
@@ -699,9 +700,9 @@ void cBXAudio::func_0021A498(char* names)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A548);
+INCLUDE_ASM("sound/bxaudio", func_0021A548);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A640__8cBXAudioPc);
+INCLUDE_ASM("sound/bxaudio", func_0021A640__8cBXAudioPc);
 #ifdef SKIP_ASM
 int cBXAudio::func_0021A640(char* name)
 {
@@ -716,40 +717,40 @@ int cBXAudio::func_0021A640(char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A6A8);
+INCLUDE_ASM("sound/bxaudio", func_0021A6A8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A6F0);
+INCLUDE_ASM("sound/bxaudio", func_0021A6F0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A710);
+INCLUDE_ASM("sound/bxaudio", func_0021A710);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A740);
+INCLUDE_ASM("sound/bxaudio", func_0021A740);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A788);
+INCLUDE_ASM("sound/bxaudio", func_0021A788);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A7C8);
+INCLUDE_ASM("sound/bxaudio", func_0021A7C8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021AE90);
+INCLUDE_ASM("sound/bxaudio", func_0021AE90);
 
 // Empty on the PS2.
 void cBXAudio::HandleWind(cBankMonitorInstance* Inst, float Time)
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", HandleChatter__8cBXAudioP20cBankMonitorInstancef);
+INCLUDE_ASM("sound/bxaudio", HandleChatter__8cBXAudioP20cBankMonitorInstancef);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", HandleGlide__8cBXAudioP20cBankMonitorInstancef);
+INCLUDE_ASM("sound/bxaudio", HandleGlide__8cBXAudioP20cBankMonitorInstancef);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", HandleAIGlide__8cBXAudioP20cBankMonitorInstancef);
+INCLUDE_ASM("sound/bxaudio", HandleAIGlide__8cBXAudioP20cBankMonitorInstancef);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", HandleCarve__8cBXAudioP20cBankMonitorInstancef);
+INCLUDE_ASM("sound/bxaudio", HandleCarve__8cBXAudioP20cBankMonitorInstancef);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021B828);
+INCLUDE_ASM("sound/bxaudio", func_0021B828);
 
 void func_0021BC60()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021BC68__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021BC68__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021BC68()
 {
@@ -762,7 +763,7 @@ void cBXAudio::func_0021BC68()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021BC88__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021BC88__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021BC88()
 {
@@ -774,9 +775,9 @@ void cBXAudio::func_0021BC88()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021BCA8__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", func_0021BCA8__8cBXAudioi);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", ReplayMode__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", ReplayMode__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::ReplayMode()
 {
@@ -788,9 +789,9 @@ int cBXAudio::ReplayMode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", GetCameraPos__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", GetCameraPos__8cBXAudioi);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", GetNumViews__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", GetNumViews__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::GetNumViews()
 {
@@ -802,13 +803,13 @@ int cBXAudio::GetNumViews()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C0A0);
+INCLUDE_ASM("sound/bxaudio", func_0021C0A0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C348);
+INCLUDE_ASM("sound/bxaudio", func_0021C348);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C370);
+INCLUDE_ASM("sound/bxaudio", func_0021C370);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C4D0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021C4D0__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021C4D0()
 {
@@ -821,9 +822,9 @@ void cBXAudio::func_0021C4D0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C510);
+INCLUDE_ASM("sound/bxaudio", func_0021C510);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C5F0__8cBXAudioiii);
+INCLUDE_ASM("sound/bxaudio", func_0021C5F0__8cBXAudioiii);
 #ifdef SKIP_ASM
 int cBXAudio::func_0021C5F0(int a, int b, int c)
 {
@@ -831,9 +832,9 @@ int cBXAudio::func_0021C5F0(int a, int b, int c)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C610);
+INCLUDE_ASM("sound/bxaudio", func_0021C610);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C6C0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021C6C0__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021C6C0()
 {
@@ -842,9 +843,9 @@ void cBXAudio::func_0021C6C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C6D0);
+INCLUDE_ASM("sound/bxaudio", func_0021C6D0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C808__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021C808__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021C808()
 {
@@ -853,7 +854,7 @@ void cBXAudio::func_0021C808()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C868__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021C868__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021C868()
 {
@@ -861,7 +862,7 @@ void cBXAudio::func_0021C868()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C8A8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021C8A8__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021C8A8()
 {
@@ -869,7 +870,7 @@ void cBXAudio::func_0021C8A8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C8E8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021C8E8__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021C8E8()
 {
@@ -881,7 +882,7 @@ void func_0021C928()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C930__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021C930__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021C930()
 {
@@ -889,7 +890,7 @@ void cBXAudio::func_0021C930()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C960__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021C960__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021C960()
 {
@@ -901,7 +902,7 @@ void cBXAudio::func_0021C960()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C9A8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021C9A8__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021C9A8()
 {
@@ -918,9 +919,9 @@ void cBXAudio::func_0021C9A8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021CA20);
+INCLUDE_ASM("sound/bxaudio", func_0021CA20);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021CE78__8cBXAudioPCc);
+INCLUDE_ASM("sound/bxaudio", func_0021CE78__8cBXAudioPCc);
 #ifdef SKIP_ASM
 // 97.3%, see doc/problematic_functions.md
 void cBXAudio::func_0021CE78(const char* path)
@@ -936,7 +937,7 @@ void cBXAudio::func_0021CE78(const char* path)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021CF38__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021CF38__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021CF38()
 {
@@ -946,7 +947,7 @@ void cBXAudio::func_0021CF38()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021CFA0__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", func_0021CFA0__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021CFA0(int index)
 {
@@ -959,7 +960,7 @@ void cBXAudio::func_0021CFA0(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D020__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021D020__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021D020()
 {
@@ -967,7 +968,7 @@ void cBXAudio::func_0021D020()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D028__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021D028__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::func_0021D028()
 {
@@ -979,7 +980,7 @@ int cBXAudio::func_0021D028()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D078__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021D078__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021D078()
 {
@@ -988,7 +989,7 @@ void cBXAudio::func_0021D078()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D0B0__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", func_0021D0B0__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021D0B0(int value)
 {
@@ -997,9 +998,9 @@ void cBXAudio::func_0021D0B0(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D0C0);
+INCLUDE_ASM("sound/bxaudio", func_0021D0C0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D5C8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021D5C8__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021D5C8()
 {
@@ -1010,25 +1011,25 @@ void cBXAudio::func_0021D5C8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D610);
+INCLUDE_ASM("sound/bxaudio", func_0021D610);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D680);
+INCLUDE_ASM("sound/bxaudio", func_0021D680);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D9B0);
+INCLUDE_ASM("sound/bxaudio", func_0021D9B0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021DCE0);
+INCLUDE_ASM("sound/bxaudio", func_0021DCE0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021DDC0);
+INCLUDE_ASM("sound/bxaudio", func_0021DDC0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021DFE8);
+INCLUDE_ASM("sound/bxaudio", func_0021DFE8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E248);
+INCLUDE_ASM("sound/bxaudio", func_0021E248);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E498);
+INCLUDE_ASM("sound/bxaudio", func_0021E498);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E4C0);
+INCLUDE_ASM("sound/bxaudio", func_0021E4C0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E4F0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021E4F0__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021E4F0()
 {
@@ -1037,7 +1038,7 @@ void cBXAudio::func_0021E4F0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E520__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021E520__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021E520()
 {
@@ -1045,11 +1046,11 @@ void cBXAudio::func_0021E520()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E528);
+INCLUDE_ASM("sound/bxaudio", func_0021E528);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E598);
+INCLUDE_ASM("sound/bxaudio", func_0021E598);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E640__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021E640__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::func_0021E640()
 {
@@ -1057,7 +1058,7 @@ int cBXAudio::func_0021E640()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E648__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", func_0021E648__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021E648(int value)
 {
@@ -1065,7 +1066,7 @@ void cBXAudio::func_0021E648(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E650__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", func_0021E650__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021E650(int value)
 {
@@ -1074,7 +1075,7 @@ void cBXAudio::func_0021E650(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E660__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021E660__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021E660()
 {
@@ -1083,7 +1084,7 @@ void cBXAudio::func_0021E660()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", SetRailSurface__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", SetRailSurface__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::SetRailSurface(int value)
 {
@@ -1091,7 +1092,7 @@ void cBXAudio::SetRailSurface(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", GetAudioUpdateState__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", GetAudioUpdateState__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::GetAudioUpdateState()
 {
@@ -1099,7 +1100,7 @@ int cBXAudio::GetAudioUpdateState()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", GetAudioMode__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", GetAudioMode__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::GetAudioMode()
 {
@@ -1107,7 +1108,7 @@ int cBXAudio::GetAudioMode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E688__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021E688__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::func_0021E688()
 {
@@ -1115,7 +1116,7 @@ int cBXAudio::func_0021E688()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E690__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021E690__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::func_0021E690()
 {
@@ -1123,7 +1124,7 @@ int cBXAudio::func_0021E690()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E6B0__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021E6B0__8cBXAudio);
 #ifdef SKIP_ASM
 float cBXAudio::func_0021E6B0()
 {
@@ -1131,7 +1132,7 @@ float cBXAudio::func_0021E6B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E6B8__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", func_0021E6B8__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::func_0021E6B8()
 {
@@ -1139,7 +1140,7 @@ int cBXAudio::func_0021E6B8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", SndRand__8cBXAudio);
+INCLUDE_ASM("sound/bxaudio", SndRand__8cBXAudio);
 #ifdef SKIP_ASM
 unsigned int cBXAudio::SndRand()
 {

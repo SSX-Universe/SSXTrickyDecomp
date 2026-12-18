@@ -1,14 +1,15 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "tu_0014AAA0.h"
+#pragma implementation "lessonman.h"
 #endif
-#include "_Unknown/tu_0014AAA0.h"
+#include "main/lessonman.h"
 #include "sound/bxaudio.h"
 #include "string.h"
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014AAA0);
+INCLUDE_ASM("main/lessonman", func_0014AAA0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", _$_10cLessonMan);
+INCLUDE_ASM("main/lessonman", _$_10cLessonMan);
 #ifdef SKIP_ASM
 cLessonMan::~cLessonMan()
 {
@@ -23,7 +24,7 @@ cLessonMan::~cLessonMan()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B5A8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014B5A8__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014B5A8()
 {
@@ -47,9 +48,9 @@ void cLessonMan::func_0014B5A8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B638__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014B638__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B768__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014B768__10cLessonMan);
 #ifdef SKIP_ASM
 // 95.8%, see doc/problematic_functions.md
 void cLessonMan::func_0014B768()
@@ -68,9 +69,9 @@ void cLessonMan::func_0014B768()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B7C8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014B7C8__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B8A8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014B8A8__10cLessonMan);
 #ifdef SKIP_ASM
 // 92.6%, see doc/problematic_functions.md
 void cLessonMan::func_0014B8A8()
@@ -89,7 +90,7 @@ void cLessonMan::func_0014B8A8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014B958__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014B958__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014B958()
 {
@@ -99,9 +100,9 @@ void cLessonMan::func_0014B958()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", update__10cLessonMan);
+INCLUDE_ASM("main/lessonman", update__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014BAA8__10cLessonMani);
+INCLUDE_ASM("main/lessonman", func_0014BAA8__10cLessonMani);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014BAA8(int state)
 {
@@ -113,7 +114,7 @@ void cLessonMan::func_0014BAA8(int state)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014BB08__10cLessonMani);
+INCLUDE_ASM("main/lessonman", func_0014BB08__10cLessonMani);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014BB08(int state)
 {
@@ -175,13 +176,13 @@ void cLessonMan::func_0014BB08(int state)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0017DF00__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0017DF00__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014BD98);
+INCLUDE_ASM("main/lessonman", func_0014BD98);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014C098__FP10cLessonManP14cScreenOverlay);
+INCLUDE_ASM("main/lessonman", func_0014C098__FP10cLessonManP14cScreenOverlay);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014C2A8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014C2A8__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014C2A8()
 {
@@ -201,9 +202,9 @@ void func_0014C2C8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014C2D0);
+INCLUDE_ASM("main/lessonman", func_0014C2D0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014CF38__10cLessonManff);
+INCLUDE_ASM("main/lessonman", func_0014CF38__10cLessonManff);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014CF38(float arg0, float arg1)
 {
@@ -213,17 +214,17 @@ void cLessonMan::func_0014CF38(float arg0, float arg1)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014CFB0);
+INCLUDE_ASM("main/lessonman", func_0014CFB0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D138);
+INCLUDE_ASM("main/lessonman", func_0014D138);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D320);
+INCLUDE_ASM("main/lessonman", func_0014D320);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D5E0);
+INCLUDE_ASM("main/lessonman", func_0014D5E0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D6E0);
+INCLUDE_ASM("main/lessonman", func_0014D6E0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D7D0__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014D7D0__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014D7D0()
 {
@@ -240,13 +241,13 @@ void cLessonMan::func_0014D7D0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D898__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014D898__10cLessonMan);
 
 void func_0014D928()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D930__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014D930__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014D930()
 {
@@ -256,7 +257,7 @@ void cLessonMan::func_0014D930()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D948__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014D948__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014D948()
 {
@@ -270,7 +271,7 @@ void cLessonMan::func_0014D948()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014D9C8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014D9C8__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014D9C8()
 {
@@ -283,7 +284,7 @@ void cLessonMan::func_0014D9C8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DA38__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014DA38__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014DA38()
 {
@@ -296,7 +297,7 @@ void cLessonMan::func_0014DA38()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DAA8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014DAA8__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014DAA8()
 {
@@ -324,16 +325,16 @@ void cLessonMan::func_0014DAA8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__18cLessonInitHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnGainState__18cLessonInitHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonInitHandler::OnGainState(cLessonMan& man)
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__19cLessonIntroHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnGainState__19cLessonIntroHandlerR10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__19cLessonIntroHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnUpdate__19cLessonIntroHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonIntroHandler::OnUpdate(cLessonMan& man)
 {
@@ -341,14 +342,14 @@ void cLessonIntroHandler::OnUpdate(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__19cLessonStartHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnGainState__19cLessonStartHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonStartHandler::OnGainState(cLessonMan& man)
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__19cLessonStartHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnUpdate__19cLessonStartHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonStartHandler::OnUpdate(cLessonMan& man)
 {
@@ -358,7 +359,7 @@ void cLessonStartHandler::OnUpdate(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__18cLessonWaitHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnGainState__18cLessonWaitHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonWaitHandler::OnGainState(cLessonMan& man)
 {
@@ -367,11 +368,11 @@ void cLessonWaitHandler::OnGainState(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014DCC0);
+INCLUDE_ASM("main/lessonman", func_0014DCC0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E138);
+INCLUDE_ASM("main/lessonman", func_0014E138);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__21cLessonPreviewHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnUpdate__21cLessonPreviewHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonPreviewHandler::OnUpdate(cLessonMan& man)
 {
@@ -384,7 +385,7 @@ void cLessonPreviewHandler::OnUpdate(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnLoseState__21cLessonPreviewHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnLoseState__21cLessonPreviewHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonPreviewHandler::OnLoseState(cLessonMan& man)
 {
@@ -393,13 +394,13 @@ void cLessonPreviewHandler::OnLoseState(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E2E0);
+INCLUDE_ASM("main/lessonman", func_0014E2E0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E388);
+INCLUDE_ASM("main/lessonman", func_0014E388);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E558);
+INCLUDE_ASM("main/lessonman", func_0014E558);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__21cLessonPerformHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnUpdate__21cLessonPerformHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonPerformHandler::OnUpdate(cLessonMan& man)
 {
@@ -409,7 +410,7 @@ void cLessonPerformHandler::OnUpdate(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnLoseState__21cLessonPerformHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnLoseState__21cLessonPerformHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonPerformHandler::OnLoseState(cLessonMan& man)
 {
@@ -421,9 +422,9 @@ void cLessonPerformHandler::OnLoseState(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E6D0);
+INCLUDE_ASM("main/lessonman", func_0014E6D0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__22cLessonPracticeHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnUpdate__22cLessonPracticeHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonPracticeHandler::OnUpdate(cLessonMan& man)
 {
@@ -437,29 +438,29 @@ void cLessonPracticeHandler::OnUpdate(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnLoseState__22cLessonPracticeHandlerR10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnLoseState__22cLessonPracticeHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonPracticeHandler::OnLoseState(cLessonMan& man)
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E838);
+INCLUDE_ASM("main/lessonman", func_0014E838);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014E900);
+INCLUDE_ASM("main/lessonman", func_0014E900);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EA20);
+INCLUDE_ASM("main/lessonman", func_0014EA20);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EAC8);
+INCLUDE_ASM("main/lessonman", func_0014EAC8);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EBE8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014EBE8__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014EBE8()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EBF0__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014EBF0__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014EBF0()
 {
@@ -469,7 +470,7 @@ void cLessonMan::func_0014EBF0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__21cRestartLessonHandlerR3cAI);
+INCLUDE_ASM("main/lessonman", OnGainState__21cRestartLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cRestartLessonHandler::OnGainState(cAI& ai)
 {
@@ -477,9 +478,9 @@ void cRestartLessonHandler::OnGainState(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__21cRestartLessonHandlerR3cAI);
+INCLUDE_ASM("main/lessonman", OnUpdate__21cRestartLessonHandlerR3cAI);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__18cLoadLessonHandlerR3cAI);
+INCLUDE_ASM("main/lessonman", OnGainState__18cLoadLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cLoadLessonHandler::OnGainState(cAI& ai)
 {
@@ -487,23 +488,23 @@ void cLoadLessonHandler::OnGainState(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014ECB0);
+INCLUDE_ASM("main/lessonman", func_0014ECB0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__17cPreLessonHandlerR3cAI);
+INCLUDE_ASM("main/lessonman", OnGainState__17cPreLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cPreLessonHandler::OnGainState(cAI& ai)
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__17cPreLessonHandlerR3cAI);
+INCLUDE_ASM("main/lessonman", OnUpdate__17cPreLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cPreLessonHandler::OnUpdate(cAI& ai)
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnGainState__17cEndLessonHandlerR3cAI);
+INCLUDE_ASM("main/lessonman", OnGainState__17cEndLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndLessonHandler::OnGainState(cAI& ai)
 {
@@ -511,7 +512,7 @@ void cEndLessonHandler::OnGainState(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", OnUpdate__17cEndLessonHandlerR3cAI);
+INCLUDE_ASM("main/lessonman", OnUpdate__17cEndLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 // 87.5%, see doc/problematic_functions.md
 void cEndLessonHandler::OnUpdate(cAI& ai)
@@ -520,7 +521,7 @@ void cEndLessonHandler::OnUpdate(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014ED88__10cLessonMani);
+INCLUDE_ASM("main/lessonman", func_0014ED88__10cLessonMani);
 #ifdef SKIP_ASM
 const char* cLessonMan::func_0014ED88(int id)
 {
@@ -528,26 +529,26 @@ const char* cLessonMan::func_0014ED88(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EDB0);
+INCLUDE_ASM("main/lessonman", func_0014EDB0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EED0__FPvffiff);
+INCLUDE_ASM("main/lessonman", func_0014EED0__FPvffiff);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", tARGB__tARGB);
+INCLUDE_ASM("main/lessonman", tARGB__tARGB);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF00__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014EF00__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF10__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014EF10__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF18__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014EF18__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF28__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014EF28__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF38);
+INCLUDE_ASM("main/lessonman", func_0014EF38);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF60__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014EF60__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EF68__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014EF68__10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", __tf10cLessonMan);
+INCLUDE_ASM("main/lessonman", __tf10cLessonMan);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EFD0);
+INCLUDE_ASM("main/lessonman", func_0014EFD0);

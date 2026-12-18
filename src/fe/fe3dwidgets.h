@@ -3,7 +3,7 @@
 
 #include "fe/fe3dstate.h"
 
-// Inline functions have out-of-line copies in _Unknown/tu_002ADCE8 (#pragma implementation in the .cpp).
+// Inline functions have out-of-line copies in fe/fe3dwidgets (#pragma implementation in the .cpp).
 #pragma interface
 
 // The front end's widget classes. The class names, bases and 40-slot vtables come from the RTTI; none of the

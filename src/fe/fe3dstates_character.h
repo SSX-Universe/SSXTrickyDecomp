@@ -11,7 +11,7 @@
 #include "_Unknown/tu_0023B520.h"
 #include "main/gamedata.h"
 
-// The front-end menu screens of the unit `_Unknown/tu_00276C70` (RTTI names; each derives from cFE3DState and
+// The front-end menu screens of the unit `fe/fe3dstates_character` (RTTI names; each derives from cFE3DState and
 // overrides some of its 27 slots, which keep the base's names). SSX 3 has no 3D front end, so the member names
 // are placeholders.
 

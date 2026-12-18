@@ -97,7 +97,7 @@ calls break (one rename cost `sound/musicsys` a match). Keep the symbol and decl
 
 - Inline functions that retail also has as out-of-line copies in a unit: give the header `#pragma interface`
   and the unit `#pragma implementation "<header basename>"` under `SKIP_ASM`, above the includes (bare file
-  name, not a path), as SSX 3 does (`_Unknown/tu_0017CFE0` with `bxobjnode.h`).
+  name, not a path), as SSX 3 does (`bx/bxobjnode` with `bxobjnode.h`).
 - A global with a constructor gets GCC's static initialiser `_GLOBAL_$I$<first global>`: name the stub that way
   and define the global (`cBucketMan gBucketMan;`) under `SKIP_ASM` only.
 

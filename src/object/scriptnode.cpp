@@ -1,8 +1,9 @@
+// Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "object/scriptnode.h"
 #include "realmem.h"
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013BAD8__FPCc);
+INCLUDE_ASM("object/scriptnode", func_0013BAD8__FPCc);
 #ifdef SKIP_ASM
 // Starts the script of this name, ending any node that already plays it.
 void func_0013BAD8(const char* name)
@@ -15,7 +16,7 @@ void func_0013BAD8(const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013BB88__FPCc);
+INCLUDE_ASM("object/scriptnode", func_0013BB88__FPCc);
 #ifdef SKIP_ASM
 void func_0013BB88(const char* name)
 {
@@ -26,9 +27,9 @@ void func_0013BB88(const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013BBC0__Fi);
+INCLUDE_ASM("object/scriptnode", func_0013BBC0__Fi);
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", __11cScriptNodeiiP12tScriptRiderPC11tScriptPoseT4);
+INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiP12tScriptRiderPC11tScriptPoseT4);
 #ifdef SKIP_ASM
 cScriptNode::cScriptNode(const int bucket, const int script, tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
     : cBxSortObjNode(bucket, 0x3E9)
@@ -43,14 +44,14 @@ cScriptNode::cScriptNode(const int bucket, const int script, tScriptRider* rider
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", _$_11cScriptNode);
+INCLUDE_ASM("object/scriptnode", _$_11cScriptNode);
 #ifdef SKIP_ASM
 cScriptNode::~cScriptNode()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", update__11cScriptNode);
+INCLUDE_ASM("object/scriptnode", update__11cScriptNode);
 #ifdef SKIP_ASM
 void cScriptNode::update()
 {
@@ -58,9 +59,9 @@ void cScriptNode::update()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013BD40);
+INCLUDE_ASM("object/scriptnode", func_0013BD40);
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013BE78__11cScriptNode);
+INCLUDE_ASM("object/scriptnode", func_0013BE78__11cScriptNode);
 #ifdef SKIP_ASM
 // 93%, see doc/problematic_functions.md
 // Counts the delay down, then runs the script's commands until one has to wait or the script ends; then deletes the node.
@@ -98,17 +99,17 @@ void cScriptNode::func_0013BE78()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013BFD0__11cScriptNode);
+INCLUDE_ASM("object/scriptnode", func_0013BFD0__11cScriptNode);
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013C5D0);
+INCLUDE_ASM("object/scriptnode", func_0013C5D0);
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013D0B8);
+INCLUDE_ASM("object/scriptnode", func_0013D0B8);
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013D130);
+INCLUDE_ASM("object/scriptnode", func_0013D130);
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013D2F8);
+INCLUDE_ASM("object/scriptnode", func_0013D2F8);
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", writeToReplayFrame__11cScriptNodeP14cBxReplayFrame);
+INCLUDE_ASM("object/scriptnode", writeToReplayFrame__11cScriptNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
 // 49%, see doc/problematic_functions.md
 // Writes the state block, with the script and pose pointers made relative to their tables, then the rider's index,
@@ -130,9 +131,9 @@ void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013D4B8);
+INCLUDE_ASM("object/scriptnode", func_0013D4B8);
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013D538__FiPv);
+INCLUDE_ASM("object/scriptnode", func_0013D538__FiPv);
 #ifdef SKIP_ASM
 void func_0013D538(int script, void* unknown)
 {

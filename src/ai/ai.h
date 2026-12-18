@@ -11,7 +11,7 @@ class cPS2GraphicsMan;
 #include "bx/bxobjnode.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"
-#include "_Unknown/tu_001A6BA0.h"
+#include "ui/overlayman.h"
 #include "ai/boarderstate.h"
 
 class cAI;

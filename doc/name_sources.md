@@ -138,4 +138,53 @@ link-order position agree.
 | `tu_00116828` | the rider `cBoarder` (0x5B00 bytes; bases `cBoarderCache` at 0, `cBoarderState` at 0x10; type-info 0x122EB0 names "8cBoarder") | SSX 3 `ai/rider.cpp` (`cRider`); `cBoarderCache` is not SSX 3's `cBeing` | `src/ai/` |
 | `tu_0029F720` | `cFE3DStateOptions` (0x29E920-0x2AAB58; the part before 0x29F720 has no unit yet), then weak copies of `cFE3DWGroup`/`cFE3DWTextEntry` inline code | none (SSX 3's options screens are the 2D `cFEStateOptions*`) | `src/fe/fe3dstates_options.h` |
 | `tu_00252220` | `cCourseResolve_Common` (0x252220-0x254970), then `cAIUnknownRefMan`, the accessor class of `D_00346488` (0x254970-0x255560) | none found | `src/ai/airefman.h` |
-| `tu_001A6BA0` | the in-game overlays: `cOverlayMan` (game+0x38, was `cAIUnknown38`), `cScreenOverlay` base (was `cAIUnknown38Item`), countdown/pop-finish/black-fade/lesson/... overlays. The lesson overlays' base is `cBackdropOverlay` (string `16cBackdropOverlay` in its type-info function 0x1BFFC8, vtable 0x38FB78, ctor 0x1A8900; both lesson `__tf` call it), and the pause, point-distribution, select-next-event and replay overlays derive from `cSaveOverlay` (`12cSaveOverlay`, `__tf` 0x1BFF08, bases `cBackdropOverlay` and `cMCOverlayManager`), neither named by `rtti_extract.py` | none (SSX 3 has no overlay classes) | `src/_Unknown/tu_001A6BA0.h`, `tu_001A6BA0_lesson.h` for now |
+| `tu_001A6BA0` | the in-game overlays: `cOverlayMan` (game+0x38, was `cAIUnknown38`), `cScreenOverlay` base (was `cAIUnknown38Item`), countdown/pop-finish/black-fade/lesson/... overlays. The lesson overlays' base is `cBackdropOverlay` (string `16cBackdropOverlay` in its type-info function 0x1BFFC8, vtable 0x38FB78, ctor 0x1A8900; both lesson `__tf` call it), and the pause, point-distribution, select-next-event and replay overlays derive from `cSaveOverlay` (`12cSaveOverlay`, `__tf` 0x1BFF08, bases `cBackdropOverlay` and `cMCOverlayManager`), neither named by `rtti_extract.py` | none (SSX 3 has no overlay classes) | `src/ui/overlayman.h`, `tu_001A6BA0_lesson.h` for now |
+
+## Units renamed in the split pass (2026-12-19)
+
+The identified `tu_` units above moved out of `src/_Unknown/` into files of their own. Where SSX 3 has the same
+file, it gives the path; otherwise the name is descriptive (made up from the main class, in the style of the
+real neighbours) and marked as such: `// Descriptive file name (the real one isn't known).` on the file's first
+line and `# descriptive` on its yaml line (rules in `doc/styleguide.md`, "Files"). A real name, when evidence
+gives one, replaces it.
+
+| Old unit | File | Name |
+|---|---|---|
+| `tu_0017CFE0` | `src/bx/bxobjnode.cpp` | descriptive |
+| `tu_00178240` | `src/camera/camcontrol.cpp` | descriptive |
+| `tu_00185B18` | `src/util/courseresolve.cpp` | descriptive |
+| `tu_00115E28` | `src/ai/aiworld.cpp` | descriptive |
+| `tu_002578C0` | `src/intersect/worldboarder.cpp` | descriptive |
+| `tu_001C7810` | `src/object/objnodes.cpp` | descriptive |
+| `tu_002555E8` | `src/main/courseresolve_ps2.cpp` | descriptive |
+| `tu_0013BAD8` | `src/object/scriptnode.cpp` | descriptive |
+| `tu_001C9B60` | `src/render/fogman.cpp` | descriptive |
+| `tu_0014AAA0` | `src/main/lessonman.cpp` | descriptive |
+| `tu_002715C8` | `src/fe/fe3dstate.cpp` | descriptive |
+| `tu_0020DA50` | `src/sound/bxaudio.cpp` | descriptive |
+| `tu_002933D0` | `src/fe/fe3dstates_title.cpp` | descriptive |
+| `tu_00276C70` | `src/fe/fe3dstates_character.cpp` | descriptive |
+| `tu_0026D658` | `src/fe/fe3dmenu.cpp` | descriptive |
+| `tu_002ADCE8` | `src/fe/fe3dwidgets.cpp` | descriptive |
+| `tu_00262960` | `src/fe/fe3dscene.cpp` | descriptive |
+| `tu_00269B08` | `src/fe/fe3danim.cpp` | descriptive |
+| `tu_00265ED8` | `src/fe/fe3dcharacter.cpp` | descriptive |
+| `tu_001617A0` | `src/main/gamedata.cpp` | descriptive |
+| `tu_0018F020` | `src/replay/replay.cpp` | SSX 3 path |
+| `tu_00116828` | `src/ai/boarder.cpp` | descriptive |
+| `tu_0029F720` | `src/fe/fe3dstates_options.cpp` | descriptive |
+| `tu_00252220` | `src/main/courseresolve_common.cpp` | descriptive |
+| `tu_001A6BA0` | `src/ui/overlayman.cpp` | descriptive |
+
+Headers moved with them: `tu_001A6BA0.h` is `ui/overlayman.h`, `tu_001A6BA0_lesson.h` is `ui/backdropoverlay.h`,
+`tu_001A6BA0_callees.h` is `ui/overlayman_callees.h`, `tu_0014AAA0.h` is `main/lessonman.h`.
+
+Boundary changes: `fe/fe3dstates_options` now starts at 0x29E920 (the RTTI marker's start; the 12 functions
+0x29E920-0x29F720 were an asm gap). `main/courseresolve_common` stays one file: the `cAIUnknownRefMan`
+functions at 0x254970-0x255560 use the layout of `cCourseResolve_Common`'s first four members, so they are
+probably its members, not a second class.
+
+Left in `_Unknown/` for now, because the evidence doesn't settle the file: `tu_00114C00` (cAI constructor and
+destructor, apart from `ai/ai`), `tu_0017AD10` (cPS2Device, beside `input/ps2pad`), `tu_00241BB8` (EA Huffman
+code and the loading screens in one unit; needs a boundary split), `tu_0023B520` (unknown class),
+`tu_002AD250`/`tu_00269388`/`tu_0026FAA0` (cFE3DWidget's own code and the list operators in three units).

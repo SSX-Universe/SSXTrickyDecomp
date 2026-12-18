@@ -1,7 +1,8 @@
+// Descriptive file name (the real one isn't known).
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstates_character.h"
 
-INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot40__9cFE3DMenuP9cListNode);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot40__9cFE3DMenuP9cListNode);
 #ifdef SKIP_ASM
 void cFE3DMenu::unknownSlot40(cListNode* pNode)
 {
@@ -9,17 +10,17 @@ void cFE3DMenu::unknownSlot40(cListNode* pNode)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot39__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot39__9cFE3DMenu);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026D8C8__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026D8C8__9cFE3DMenu);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026DD60);
+INCLUDE_ASM("fe/fe3dmenu", func_0026DD60);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026DF58);
+INCLUDE_ASM("fe/fe3dmenu", func_0026DF58);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026E150);
+INCLUDE_ASM("fe/fe3dmenu", func_0026E150);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026E538__9cFE3DMenuP9cListNode);
+INCLUDE_ASM("fe/fe3dmenu", func_0026E538__9cFE3DMenuP9cListNode);
 #ifdef SKIP_ASM
 cListNode* cFE3DMenu::func_0026E538(cListNode* pNode)
 {
@@ -39,7 +40,7 @@ cListNode* cFE3DMenu::func_0026E538(cListNode* pNode)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026E5C8__9cFE3DMenuP9cListNode);
+INCLUDE_ASM("fe/fe3dmenu", func_0026E5C8__9cFE3DMenuP9cListNode);
 #ifdef SKIP_ASM
 cListNode* cFE3DMenu::func_0026E5C8(cListNode* pNode)
 {
@@ -59,7 +60,7 @@ cListNode* cFE3DMenu::func_0026E5C8(cListNode* pNode)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot41__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot41__9cFE3DMenu);
 #ifdef SKIP_ASM
 // 97.4%, see doc/problematic_functions.md
 void cFE3DMenu::unknownSlot41()
@@ -94,7 +95,7 @@ void cFE3DMenu::unknownSlot41()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot42__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot42__9cFE3DMenu);
 #ifdef SKIP_ASM
 // 97.4%, see doc/problematic_functions.md
 void cFE3DMenu::unknownSlot42()
@@ -129,7 +130,7 @@ void cFE3DMenu::unknownSlot42()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot5__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot5__9cFE3DMenu);
 #ifdef SKIP_ASM
 void cFE3DMenu::unknownSlot5()
 {
@@ -145,7 +146,7 @@ void cFE3DMenu::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot7__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot7__9cFE3DMenu);
 #ifdef SKIP_ASM
 void cFE3DMenu::unknownSlot7()
 {
@@ -155,7 +156,7 @@ void cFE3DMenu::unknownSlot7()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", destroyListNode__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", destroyListNode__9cFE3DMenu);
 #ifdef SKIP_ASM
 void cFE3DMenu::destroyListNode()
 {
@@ -176,9 +177,9 @@ void cFE3DMenu::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026EA98);
+INCLUDE_ASM("fe/fe3dmenu", func_0026EA98);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot12__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot12__9cFE3DMenu);
 #ifdef SKIP_ASM
 void cFE3DMenu::unknownSlot12()
 {
@@ -196,19 +197,19 @@ void cFE3DMenu::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026EC40);
+INCLUDE_ASM("fe/fe3dmenu", func_0026EC40);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026EFD8);
+INCLUDE_ASM("fe/fe3dmenu", func_0026EFD8);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F1F8);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F1F8);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", onListNode__22cListFE3DWMenuFormatOpP9cListNode);
+INCLUDE_ASM("fe/fe3dmenu", onListNode__22cListFE3DWMenuFormatOpP9cListNode);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", __tf22cListFE3DWMenuFormatOp);
+INCLUDE_ASM("fe/fe3dmenu", __tf22cListFE3DWMenuFormatOp);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", _$_22cListFE3DWMenuFormatOp);
+INCLUDE_ASM("fe/fe3dmenu", _$_22cListFE3DWMenuFormatOp);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot18__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot18__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::unknownSlot18()
 {
@@ -216,7 +217,7 @@ int cFE3DMenu::unknownSlot18()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot29__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot29__9cFE3DMenui);
 #ifdef SKIP_ASM
 void cFE3DMenu::unknownSlot29(int value)
 {
@@ -231,9 +232,9 @@ void cFE3DMenu::unknownSlot29(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F5C0);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F5C0);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F678__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F678__9cFE3DMenui);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F678(int value)
 {
@@ -241,7 +242,7 @@ void cFE3DMenu::func_0026F678(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F680__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F680__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F680()
 {
@@ -249,7 +250,7 @@ int cFE3DMenu::func_0026F680()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F688__9cFE3DMenuRC8t4Vector);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F688__9cFE3DMenuRC8t4Vector);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F688(const t4Vector& value)
 {
@@ -257,7 +258,7 @@ void cFE3DMenu::func_0026F688(const t4Vector& value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F698__9cFE3DMenuff);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F698__9cFE3DMenuff);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F698(float x, float y)
 {
@@ -265,7 +266,7 @@ void cFE3DMenu::func_0026F698(float x, float y)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F6C8__9cFE3DMenuP8t4Vector);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F6C8__9cFE3DMenuP8t4Vector);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F6C8(t4Vector* out)
 {
@@ -273,7 +274,7 @@ void cFE3DMenu::func_0026F6C8(t4Vector* out)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F6D8__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F6D8__9cFE3DMenu);
 #ifdef SKIP_ASM
 t4Vector* cFE3DMenu::func_0026F6D8()
 {
@@ -281,7 +282,7 @@ t4Vector* cFE3DMenu::func_0026F6D8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F6E0__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F6E0__9cFE3DMenui);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F6E0(int value)
 {
@@ -289,7 +290,7 @@ void cFE3DMenu::func_0026F6E0(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F6E8__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F6E8__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F6E8()
 {
@@ -297,7 +298,7 @@ int cFE3DMenu::func_0026F6E8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F6F0__9cFE3DMenuf);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F6F0__9cFE3DMenuf);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F6F0(float value)
 {
@@ -305,7 +306,7 @@ void cFE3DMenu::func_0026F6F0(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F6F8__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F6F8__9cFE3DMenu);
 #ifdef SKIP_ASM
 float cFE3DMenu::func_0026F6F8()
 {
@@ -313,7 +314,7 @@ float cFE3DMenu::func_0026F6F8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F700__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F700__9cFE3DMenui);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F700(int value)
 {
@@ -321,7 +322,7 @@ void cFE3DMenu::func_0026F700(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F708__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F708__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F708()
 {
@@ -329,7 +330,7 @@ int cFE3DMenu::func_0026F708()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F710__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F710__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F710()
 {
@@ -337,7 +338,7 @@ int cFE3DMenu::func_0026F710()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F720__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F720__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F720()
 {
@@ -345,7 +346,7 @@ int cFE3DMenu::func_0026F720()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F730__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F730__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F730()
 {
@@ -353,7 +354,7 @@ int cFE3DMenu::func_0026F730()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F740__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F740__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F740()
 {
@@ -361,7 +362,7 @@ int cFE3DMenu::func_0026F740()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F750__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F750__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F750()
 {
@@ -369,7 +370,7 @@ int cFE3DMenu::func_0026F750()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F760__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F760__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F760()
 {
@@ -377,7 +378,7 @@ int cFE3DMenu::func_0026F760()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F770__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F770__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F770()
 {
@@ -385,7 +386,7 @@ int cFE3DMenu::func_0026F770()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F780__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F780__9cFE3DMenui);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F780(int value)
 {
@@ -393,7 +394,7 @@ void cFE3DMenu::func_0026F780(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F788__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F788__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F788()
 {
@@ -401,7 +402,7 @@ int cFE3DMenu::func_0026F788()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F790__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F790__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F790()
 {
@@ -409,7 +410,7 @@ int cFE3DMenu::func_0026F790()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F7A0__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F7A0__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F7A0()
 {
@@ -417,7 +418,7 @@ int cFE3DMenu::func_0026F7A0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F7B0__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F7B0__9cFE3DMenui);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F7B0(int value)
 {
@@ -425,7 +426,7 @@ void cFE3DMenu::func_0026F7B0(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F7B8__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F7B8__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F7B8()
 {
@@ -433,7 +434,7 @@ int cFE3DMenu::func_0026F7B8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F7C0__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F7C0__9cFE3DMenu);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F7C0()
 {
@@ -448,7 +449,7 @@ void cFE3DMenu::func_0026F7C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F830__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F830__9cFE3DMenui);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F830(int value)
 {
@@ -463,7 +464,7 @@ void cFE3DMenu::func_0026F830(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F8A8__9cFE3DMenuP10cFE3DThing);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F8A8__9cFE3DMenuP10cFE3DThing);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F8A8(cFE3DThing* value)
 {
@@ -471,7 +472,7 @@ void cFE3DMenu::func_0026F8A8(cFE3DThing* value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F8B0__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F8B0__9cFE3DMenu);
 #ifdef SKIP_ASM
 cFE3DThing* cFE3DMenu::func_0026F8B0()
 {
@@ -479,7 +480,7 @@ cFE3DThing* cFE3DMenu::func_0026F8B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F8B8__9cFE3DMenuP10cFE3DThing);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F8B8__9cFE3DMenuP10cFE3DThing);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F8B8(cFE3DThing* value)
 {
@@ -487,7 +488,7 @@ void cFE3DMenu::func_0026F8B8(cFE3DThing* value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F8C0__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F8C0__9cFE3DMenu);
 #ifdef SKIP_ASM
 cFE3DThing* cFE3DMenu::func_0026F8C0()
 {
@@ -495,7 +496,7 @@ cFE3DThing* cFE3DMenu::func_0026F8C0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F8C8__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F8C8__9cFE3DMenui);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F8C8(int value)
 {
@@ -503,7 +504,7 @@ void cFE3DMenu::func_0026F8C8(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F8D0__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F8D0__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F8D0()
 {
@@ -511,7 +512,7 @@ int cFE3DMenu::func_0026F8D0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot43__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot43__9cFE3DMenui);
 #ifdef SKIP_ASM
 void cFE3DMenu::unknownSlot43(int index)
 {
@@ -528,7 +529,7 @@ void cFE3DMenu::unknownSlot43(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F958__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F958__9cFE3DMenu);
 #ifdef SKIP_ASM
 cFE3DWidget* cFE3DMenu::func_0026F958()
 {
@@ -536,7 +537,7 @@ cFE3DWidget* cFE3DMenu::func_0026F958()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F960__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F960__9cFE3DMenui);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F960(int value)
 {
@@ -544,7 +545,7 @@ void cFE3DMenu::func_0026F960(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F968__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F968__9cFE3DMenu);
 #ifdef SKIP_ASM
 int cFE3DMenu::func_0026F968()
 {
@@ -552,7 +553,7 @@ int cFE3DMenu::func_0026F968()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F970__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F970__9cFE3DMenui);
 #ifdef SKIP_ASM
 cListNode* cFE3DMenu::func_0026F970(int index)
 {
@@ -560,7 +561,7 @@ cListNode* cFE3DMenu::func_0026F970(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F990__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F990__9cFE3DMenui);
 #ifdef SKIP_ASM
 cListNode* cFE3DMenu::func_0026F990(int id)
 {
@@ -568,7 +569,7 @@ cListNode* cFE3DMenu::func_0026F990(int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F9B0__9cFE3DMenuic);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F9B0__9cFE3DMenuic);
 #ifdef SKIP_ASM
 void cFE3DMenu::func_0026F9B0(int index, char value)
 {
@@ -576,7 +577,7 @@ void cFE3DMenu::func_0026F9B0(int index, char value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F9C0__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", func_0026F9C0__9cFE3DMenui);
 #ifdef SKIP_ASM
 char cFE3DMenu::func_0026F9C0(int index)
 {
@@ -584,7 +585,7 @@ char cFE3DMenu::func_0026F9C0(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0026D658", _$_9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", _$_9cFE3DMenu);
 #ifdef SKIP_ASM
 cFE3DMenu::~cFE3DMenu()
 {
