@@ -1,23 +1,95 @@
 #include "common.h"
+#include "object/objnodes.h"
+#include <stdio.h>
+#include "stricmp.h"
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_001C7810);
+INCLUDE_ASM("_Unknown/tu_001C7810", unknownSlot2__15cTerrainObjNode);
+#ifdef SKIP_ASM
+// 79%, see doc/problematic_functions.md
+void cTerrainObjNode::unknownSlot2()
+{
+    cAIUnknown730* game = D_00337C58->Unknown730;
+    const cAIUnknownView* view = &game->Views[game->CurrentView];
+    float value = 30000.0f;
+    if (game != 0 || game->Unknown2C != 0) {
+        if (game->Unknown298 < 2) {
+            value = game->Unknown2C->Unknown60;
+        } else {
+            value = game->Unknown2C->Unknown64;
+        }
+    }
+    func_00260278(&D_00346488, view, static_cast<int>(value - 1.0f) / 10000 + 1);
+    func_00260458(&D_00346488, view, value);
+    func_002008F8(&D_00346488);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_001C78F0);
+INCLUDE_ASM("_Unknown/tu_001C7810", unknownSlot2__14cModelsObjNode);
+#ifdef SKIP_ASM
+void cModelsObjNode::unknownSlot2()
+{
+    func_00200390(&D_00346488);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_001C7900);
+INCLUDE_ASM("_Unknown/tu_001C7810", __14cSkyBoxObjNode);
+#ifdef SKIP_ASM
+// Picks the sky box named after the current course.
+cSkyBoxObjNode::cSkyBoxObjNode()
+{
+    char name[0x100];
+    int index;
+    int i = 0;
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_001C79D0);
+    sprintf(name, "%s_sky", func_00186350(&D_00337C58->Unknown64, D_00337C58->Unknown730->Unknown10));
+    char* key = name;
+    for (;;) {
+        if (stricmp_(key, D_00337CB8[i]) == 0) {
+            index = i;
+            break;
+        }
+        i++;
+        if (i >= 12) {
+            index = -1;
+            break;
+        }
+    }
+    Data = func_00185D68(&D_00337CE8, index);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_001C79E8);
+INCLUDE_ASM("_Unknown/tu_001C7810", _$_14cSkyBoxObjNode);
+#ifdef SKIP_ASM
+cSkyBoxObjNode::~cSkyBoxObjNode()
+{
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_001C7810", unknownSlot2__14cSkyBoxObjNode);
 
 INCLUDE_ASM("_Unknown/tu_001C7810", func_001C7C58);
 
 INCLUDE_ASM("_Unknown/tu_001C7810", __tf14cSkyBoxObjNode);
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_001C7D50);
+INCLUDE_ASM("_Unknown/tu_001C7810", _$_14cModelsObjNode);
+#ifdef SKIP_ASM
+cModelsObjNode::~cModelsObjNode()
+{
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_001C7D68);
+INCLUDE_ASM("_Unknown/tu_001C7810", __14cModelsObjNode);
+#ifdef SKIP_ASM
+cModelsObjNode::cModelsObjNode()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001C7810", __tf14cModelsObjNode);
 
-INCLUDE_ASM("_Unknown/tu_001C7810", func_001C7DF0);
+INCLUDE_ASM("_Unknown/tu_001C7810", _$_15cTerrainObjNode);
+#ifdef SKIP_ASM
+cTerrainObjNode::~cTerrainObjNode()
+{
+}
+#endif

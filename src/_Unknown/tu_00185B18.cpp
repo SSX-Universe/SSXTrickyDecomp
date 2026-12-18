@@ -6,7 +6,7 @@ INCLUDE_ASM("_Unknown/tu_00185B18", func_00185C28);
 
 INCLUDE_ASM("_Unknown/tu_00185B18", func_00185D50);
 
-INCLUDE_ASM("_Unknown/tu_00185B18", func_00185D68);
+INCLUDE_ASM("_Unknown/tu_00185B18", func_00185D68__FP14cCourseResolvei);
 
 INCLUDE_ASM("_Unknown/tu_00185B18", func_00185DB8);
 

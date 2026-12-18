@@ -86,7 +86,7 @@ void func_0017DCF8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DD00);
+INCLUDE_ASM("_Unknown/tu_0017CFE0", _$_14cBxSortObjNode);
 
 INCLUDE_ASM("_Unknown/tu_0017CFE0", __tf14cBxSortObjNode);
 
