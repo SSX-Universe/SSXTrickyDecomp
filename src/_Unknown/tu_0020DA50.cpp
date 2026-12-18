@@ -72,11 +72,11 @@ INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210048);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_002106C0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210A38);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210A38__8cBXAudio);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210AD0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210B50);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210B50__8cBXAudio);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210C38);
 

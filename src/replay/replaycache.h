@@ -1,0 +1,32 @@
+#ifndef REPLAY_REPLAYCACHE_H
+#define REPLAY_REPLAYCACHE_H
+
+#include "common.h"
+
+// The recorded control commands of one player's replay (SSX 3's cReplayCache in an older layout: the commands
+// are in the object, 0x800C bytes in all, and each has a one-byte run length in a second array).
+class cReplayCache {
+public:
+    cReplayCache();
+    ~cReplayCache();
+    void reset();
+    void func_00192750();
+    // Puts the playback cursor on the command that covers the given frame.
+    bool moveTo(unsigned int ticks);
+    // Records or plays back one frame's command, by what the replay is doing.
+    bool updateControlCmd(unsigned int& cmd);
+    // Records a new command lasting one frame; with the buffer full, the replay is marked as failed.
+    void addCmdFrame(const unsigned int& cmd);
+    // Lengthens the last command when this one repeats it, and records a new one otherwise.
+    bool addControlCmd(const unsigned int& cmd);
+    // Gives the command that covers the next played frame; false once all of them have been played.
+    bool getControlCmd(unsigned int& cmd);
+
+    /* 0x0000 */ unsigned int Commands[0x1999];
+    /* 0x6664 */ unsigned char Counts[0x199C]; // how many frames each command lasts
+    /* 0x8000 */ int RecordCursor;
+    /* 0x8004 */ int PlaybackCursor;
+    /* 0x8008 */ int PlaybackLeft;
+};
+
+#endif /* REPLAY_REPLAYCACHE_H */

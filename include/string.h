@@ -10,6 +10,7 @@ int stricmp_(const char* a, const char* b);
 char* func_002FD7F0(const char* haystack, const char* needle); // strstr
 int libc__strcmp(const char* a, const char* b);
 char* libc__strcpy_newlib_(char* dest, const char* src);
+void libc__memcpy(void* dest, const void* src, unsigned int size);
 void* libc__memset(void* dest, int value, unsigned int size);
 void* libc__unoptimized_memset(void* dest, int value, unsigned int size);
 
