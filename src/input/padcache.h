@@ -131,15 +131,4 @@ public:
     /* 0x18 */ cPadDevice* Pads[4];
 };
 
-// The object behind the game's input global (unnamed): holds the pad cache.
-class cInputUnknown {
-public:
-    /* 0x00 */ char Unknown00[0x24];
-    /* 0x24 */ cPadCache* PadCache;
-    /* 0x28 */ char Unknown28[0x30];
-    /* 0x58 */ int Unknown58;
-};
-
-extern cInputUnknown* D_00337C58;
-
 #endif /* INPUT_PADCACHE_H */

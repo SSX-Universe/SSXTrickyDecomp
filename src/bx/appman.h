@@ -2,12 +2,19 @@
 #define BX_APPMAN_H
 
 #include "common.h"
+#include "input/padcache.h"
 
-// The pad cache (src/input/padcache.h has the full class). Only GetInputs is needed here: padcache.h also declares
-// D_00337C58 (the application, as cInputUnknown*), which would clash with the constructor's store.
-class cPadCache {
+class cPS2GraphicsMan;
+class cAIUnknown72C;
+class cAIUnknown730;
+class cFE3D;
+
+// What the application keeps at 0x64 (unnamed): a table of 0x84-byte records, the name of each at 0x44. It ends
+// where the graphics manager pointer starts.
+class cAIUnknown64 {
 public:
-    int GetInputs();
+    /* 0x000 */ int Unknown000;
+    /* 0x004 */ char Unknown004[0x6BC];
 };
 
 // The base of the execution managers (the object that runs the game's timer and load threads). Its vtable
@@ -49,7 +56,7 @@ public:
 
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ cAppModule* Module;
-    /* 0x08 */ char Unknown08[0x4];
+    /* 0x08 */ int Unknown08; // the loading screens test it against 8 and 9
     /* 0x0C */ volatile int LoadState; // SSX 3 name: set by the load thread (kLoadFinished = 2, kLoadEnd = 3)
     /* 0x10 */ int Unknown10;
     /* 0x14 */ int Unknown14;
@@ -61,8 +68,8 @@ public:
     // vtable pointer at 0x2C
 };
 
-// The application: cAppMan plus the game's systems. Size 0x7CC or more; only the members used by decompiled
-// code are declared.
+// The application (the object D_00337C58 points to): cAppMan plus the game's systems. Size 0x7CC or more; only the
+// members used by decompiled code are declared. Its data members start after cAppMan's vtable pointer.
 class cApplication : public cAppMan {
 public:
     cApplication(cExecutionMan* executionMan);
@@ -82,32 +89,30 @@ public:
     void* func_0017C300();
     bool func_0017C308();
     bool func_0017C318();
-    int func_0017C328();
-    int func_0017C330();
-    int func_0017C338();
-    int func_0017C340();
-    int func_0017C348();
-    void func_0017C350(int value);
-    void func_0017C358(int value);
+    cAIUnknown72C* func_0017C328();
+    void* func_0017C330();
+    cPS2GraphicsMan* func_0017C338();
+    cFE3D* func_0017C340();
+    cAIUnknown730* func_0017C348();
+    void func_0017C350(cAIUnknown730* value);
+    void func_0017C358(cFE3D* value);
     int func_0017C3A0();
     void func_0017C118();
     void InitLocale();
 
     /* 0x030 */ char Unknown30[0x20];
-    /* 0x050 */ void* Unknown50; // a buffer the locale file is read into
+    /* 0x050 */ void* Unknown50; // a buffer the locale file is read into (the text table, a cUnknownTextTable)
     // 0x054: its size, below
     /* 0x054 */ int Unknown54;
     /* 0x058 */ int Unknown58;
     /* 0x05C */ int Unknown5C;
     /* 0x060 */ int Unknown60;
-    /* 0x064 */ int Unknown64;
-    /* 0x068 */ char Unknown68[0x6B8];
-    /* 0x720 */ char Unknown720[0x4];
-    /* 0x724 */ int Unknown724;
-    /* 0x728 */ int Unknown728;
-    /* 0x72C */ int Unknown72C;
-    /* 0x730 */ int Unknown730;
-    /* 0x734 */ int Unknown734;
+    /* 0x064 */ cAIUnknown64 Unknown64;
+    /* 0x724 */ cPS2GraphicsMan* Unknown724;
+    /* 0x728 */ void* Unknown728;
+    /* 0x72C */ cAIUnknown72C* Unknown72C;
+    /* 0x730 */ cAIUnknown730* Unknown730; // the running game
+    /* 0x734 */ cFE3D* Unknown734; // the front end's 3D module
     /* 0x738 */ int Unknown738;
     /* 0x73C */ char Unknown73C[0x4];
     /* 0x740 */ int Unknown740;
@@ -118,7 +123,7 @@ public:
 
 float func_0017B970();
 
-// The application object (cAppMan's this). src/input/padcache.h still declares it under a stand-in type.
-extern cAppMan* D_00337C58;
+// The application object: the one running (cAppMan's constructor stores its this).
+extern cApplication* D_00337C58;
 
 #endif /* BX_APPMAN_H */

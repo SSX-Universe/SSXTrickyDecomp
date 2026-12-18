@@ -1,5 +1,6 @@
 #include "util/menu.h"
 #include "input/padcache.h"
+#include "bx/appman.h"
 
 INCLUDE_ASM("util/menu", _$_9cMenuItem);
 #ifdef SKIP_ASM
@@ -303,7 +304,7 @@ INCLUDE_ASM("util/menu", input__8cMenuSys);
 // 97%, see doc/problematic_functions.md
 void cMenuSys::input()
 {
-    int key = D_00337C58->PadCache->func_0017A840(0);
+    int key = D_00337C58->Pads->func_0017A840(0);
     Key = key;
     if (D_00337C58->Unknown58 == 4) {
         if (key == 13 || key == 100) {
@@ -347,7 +348,7 @@ INCLUDE_ASM("util/menu", func_00189720__8cMenuSysi);
 #ifdef SKIP_ASM
 bool cMenuSys::func_00189720(int key)
 {
-    return D_00337C58->PadCache->GetPad(ActivePad)->Unknown2C == key;
+    return D_00337C58->Pads->GetPad(ActivePad)->Unknown2C == key;
 }
 #endif
 
@@ -355,7 +356,7 @@ INCLUDE_ASM("util/menu", func_00189760__8cMenuSysi);
 #ifdef SKIP_ASM
 int cMenuSys::func_00189760(int mask)
 {
-    return D_00337C58->PadCache->GetPad(ActivePad)->Unknown10 & mask;
+    return D_00337C58->Pads->GetPad(ActivePad)->Unknown10 & mask;
 }
 #endif
 

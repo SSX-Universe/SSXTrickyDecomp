@@ -327,7 +327,7 @@ cFlakeSpinnerLoad::~cFlakeSpinnerLoad()
 {
     Picture0.func_0019C8D0();
     Picture1.func_0019C8D0();
-    D_00337C58->Graphics->func_001E10B0();
+    D_00337C58->Unknown724->func_001E10B0();
 }
 #endif
 
@@ -337,7 +337,7 @@ void cFlakeSpinnerLoad::unknownSlot1()
 {
     Unknown08 = func_002C5E20("data/textures/hud.ssh", 0);
     UnknownB4 = 0;
-    D_00337C58->Graphics->func_001E1088(0x10);
+    D_00337C58->Unknown724->func_001E1088(0x10);
 }
 #endif
 
@@ -389,7 +389,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", func_00182060__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::func_00182060()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Graphics;
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     graphics->func_001E1090();
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     Unknown178.func_001F11C0(1, 1, 100, 2, 5000, 70000);
@@ -474,7 +474,7 @@ int cFirstLoad::unknownSlot10()
     if (func_002C6108(Unknown08) == 1) {
         void* data;
         func_002C6160(Unknown08, &data, 0);
-        Unknown40C = D_00337C58->Graphics->func_001E10B8(func_002C266C(data, 0), "spla", 0);
+        Unknown40C = D_00337C58->Unknown724->func_001E10B8(func_002C266C(data, 0), "spla", 0);
         REAL__MEM_free(data);
         return 1;
     }

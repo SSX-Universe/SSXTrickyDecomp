@@ -1,20 +1,6 @@
 #include "common.h"
 #include "fe/fe3dstate.h"
-
-// What the application global leads to (all unnamed): its scene object at 0x734 and the two records it keeps at 0x74.
-struct tFE3DUnknown74 {
-    /* 0x00 */ char Unknown00[0x3C];
-    /* 0x3C */ int Unknown3C;
-};
-struct tFE3DUnknown734 {
-    /* 0x00 */ char Unknown00[0x74];
-    /* 0x74 */ tFE3DUnknown74* Unknown74[2];
-};
-struct tFE3DUnknownApp {
-    /* 0x000 */ char Unknown000[0x734];
-    /* 0x734 */ tFE3DUnknown734* Unknown734;
-};
-extern tFE3DUnknownApp* D_00337C58;
+#include "fe/fe3dscene.h"
 
 INCLUDE_ASM("_Unknown/tu_002715C8", __10cFE3DState);
 

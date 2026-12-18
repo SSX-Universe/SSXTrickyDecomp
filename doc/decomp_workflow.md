@@ -85,8 +85,6 @@ a mangled `func_XXXXXXXX__<args>` name with `tools/rename_symbol.py` and declare
 swap two names must go in two steps (the tool refuses a name already in use).
 Don't rename a function that other units call through an `extern "C"` declaration to a mangled name: their
 calls break (one rename cost `sound/musicsys` a match). Keep the symbol and declare it in a stand-in header.
-`D_00337C58` holds the application object (`cAppMan`'s `this`); `src/input/padcache.h` still types it as a
-stand-in, to be settled when `cAppMan::Run` is decompiled.
 
 ## Inline functions and their copies
 
@@ -162,9 +160,10 @@ More levers that matched partials here:
   the object embedded at 0x70, not to the outer class.
 - `bnezl` with the store in its delay slot comes from `if (!f()) return 0; x = 0; return 1;`; the nested
   `if (f()) { x = 0; return 1; } return 0;` gives `beqz`.
-- Several headers still declare the app global `D_00337C58` with different placeholder types (ai.h,
-  padcache.h, the FE3D and loading-screen headers), so some units can't include both; unifying them in
-  `bx/appman.h` is pending.
+- The app global `D_00337C58` is declared once, in `bx/appman.h`, as `cApplication*` (`cAppMan`'s constructor stores
+  `this`). `cApplication` derives from `cAppMan`, so its members start after the vtable pointer at 0x2C and hold
+  everything the units read (graphics at 0x724, the game at 0x730, the 3D module at 0x734). Include `bx/appman.h`
+  and use its members; never re-declare the global with a local stand-in type.
 - `#pragma interface` in a header stops every unit that includes it from emitting that header's vtables and
   implicit destructors; they compile only in the unit with `#pragma implementation "<header>"`.
 - A parameter passed straight on to a callee (no `sll`/`sra` sign or zero extension) is an `int`, not a `char`.

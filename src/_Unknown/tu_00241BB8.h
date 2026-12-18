@@ -6,6 +6,7 @@
 
 #include "common.h"
 #include "_Unknown/tu_0023B520.h"
+#include "bx/appman.h"
 
 class cBXAudio;
 class cPS2GraphicsMan;
@@ -72,20 +73,6 @@ struct tSpinnerSlot {
     }
 };
 
-// What the loading screens read from the application object (D_00337C58): only these members.
-class cLoadScreenApp {
-public:
-    /* 0x000 */ char Unknown000[0x8];
-    /* 0x008 */ int Unknown08;
-    /* 0x00C */ char Unknown0C[0x44];
-    /* 0x050 */ void* Unknown50;
-    /* 0x054 */ char Unknown54[0x6D0];
-    /* 0x724 */ cPS2GraphicsMan* Graphics;
-    /* 0x728 */ int Unknown728;
-};
-
-extern cLoadScreenApp* D_00337C58;
-
 int func_002C5E20(const char* name, int flags);
 int func_002C6108(int handle);
 void func_002C6278(int handle);
@@ -133,7 +120,7 @@ public:
     void func_00244290(int a, int b);
     void func_00244330();
 
-    /* 0x004 */ int Unknown04;
+    /* 0x004 */ void* Unknown04;
     /* 0x008 */ int Unknown08;
     /* 0x00C */ cUnknown19C788 Picture0;
     /* 0x048 */ cUnknown19C788 Picture1;

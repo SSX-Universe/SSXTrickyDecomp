@@ -171,7 +171,7 @@ bool cApplication::func_0017C318()
 
 INCLUDE_ASM("bx/appman", func_0017C328__12cApplication);
 #ifdef SKIP_ASM
-int cApplication::func_0017C328()
+cAIUnknown72C* cApplication::func_0017C328()
 {
     return Unknown72C;
 }
@@ -179,7 +179,7 @@ int cApplication::func_0017C328()
 
 INCLUDE_ASM("bx/appman", func_0017C330__12cApplication);
 #ifdef SKIP_ASM
-int cApplication::func_0017C330()
+void* cApplication::func_0017C330()
 {
     return Unknown728;
 }
@@ -187,7 +187,7 @@ int cApplication::func_0017C330()
 
 INCLUDE_ASM("bx/appman", func_0017C338__12cApplication);
 #ifdef SKIP_ASM
-int cApplication::func_0017C338()
+cPS2GraphicsMan* cApplication::func_0017C338()
 {
     return Unknown724;
 }
@@ -195,7 +195,7 @@ int cApplication::func_0017C338()
 
 INCLUDE_ASM("bx/appman", func_0017C340__12cApplication);
 #ifdef SKIP_ASM
-int cApplication::func_0017C340()
+cFE3D* cApplication::func_0017C340()
 {
     return Unknown734;
 }
@@ -203,23 +203,23 @@ int cApplication::func_0017C340()
 
 INCLUDE_ASM("bx/appman", func_0017C348__12cApplication);
 #ifdef SKIP_ASM
-int cApplication::func_0017C348()
+cAIUnknown730* cApplication::func_0017C348()
 {
     return Unknown730;
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017C350__12cApplicationi);
+INCLUDE_ASM("bx/appman", func_0017C350__12cApplicationP13cAIUnknown730);
 #ifdef SKIP_ASM
-void cApplication::func_0017C350(int value)
+void cApplication::func_0017C350(cAIUnknown730* value)
 {
     Unknown730 = value;
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017C358__12cApplicationi);
+INCLUDE_ASM("bx/appman", func_0017C358__12cApplicationP5cFE3D);
 #ifdef SKIP_ASM
-void cApplication::func_0017C358(int value)
+void cApplication::func_0017C358(cFE3D* value)
 {
     Unknown734 = value;
 }
@@ -233,7 +233,7 @@ INCLUDE_ASM("bx/appman", func_0017C3A0__12cApplication);
 #ifdef SKIP_ASM
 int cApplication::func_0017C3A0()
 {
-    return Unknown64;
+    return Unknown64.Unknown000;
 }
 #endif
 
@@ -271,11 +271,9 @@ void func_0017C4F0(void* block)
 
 INCLUDE_ASM("bx/appman", __7cAppManP13cExecutionMan);
 #ifdef SKIP_ASM
-extern cAppMan* D_00337C58;
-
 cAppMan::cAppMan(cExecutionMan* executionMan)
 {
-    D_00337C58 = this;
+    D_00337C58 = static_cast<cApplication*>(this);
     ExecutionMan = executionMan;
     Unknown14 = 10;
     Unknown18 = 1.0f;

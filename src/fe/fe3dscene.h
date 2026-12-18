@@ -5,6 +5,7 @@
 #include "ui/uidef.h"
 #include "fe/fe3danim.h"
 #include "fe/fe3dcharacter.h"
+#include "bx/appman.h"
 
 // Out-of-line copies of the inline members are in _Unknown/tu_00262960 (#pragma implementation in the .cpp).
 #pragma interface
@@ -201,19 +202,6 @@ public:
     /* 0xFC */ cFE3DMovieGeometry* UnknownFC[10];
     /* 0x124 */ void* Unknown124;
 };
-
-// What the application global (D_00337C58) leads to, as far as the front end uses it: the 3D module at 0x734.
-class tFE3DApp {
-public:
-    /* 0x000 */ char Unknown000[8];
-    /* 0x008 */ int Unknown08;
-    /* 0x00C */ char Unknown00C[0x71C];
-    /* 0x728 */ void* Unknown728;
-    /* 0x72C */ int Unknown72C;
-    /* 0x730 */ int Unknown730;
-    /* 0x734 */ cFE3D* Unknown734;
-};
-extern tFE3DApp* D_00337C58;
 
 // The title screens inline this test; retail also has an out-of-line copy in _Unknown/tu_00262960.
 inline bool cFE3D::func_00265C28()

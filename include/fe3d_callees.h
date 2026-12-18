@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_001F9E50(int value); // takes the application's member at 0x728 (unnamed)
+void func_001F9E50(void* value); // takes the application's member at 0x728 (unnamed)
 
 #ifdef __cplusplus
 }

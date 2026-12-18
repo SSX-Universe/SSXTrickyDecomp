@@ -304,12 +304,12 @@ void cLessonMan::func_0014DAA8()
     case 0:
         Selected = 0;
         NumChoices = 1;
-        Choices[0] = func_002C5160(D_00337C58->TextTable, 0x22D);
+        Choices[0] = func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x22D);
         break;
     case 1:
         Selected = 0;
         NumChoices = 1;
-        Choices[0] = func_002C5160(D_00337C58->TextTable, 0x22D);
+        Choices[0] = func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x22D);
         break;
     case 2:
         Selected = Unknown60;
@@ -524,7 +524,7 @@ INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014ED88__10cLessonMani);
 #ifdef SKIP_ASM
 const char* cLessonMan::func_0014ED88(int id)
 {
-    return func_002C5160(D_00337C58->TextTable, id);
+    return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id);
 }
 #endif
 

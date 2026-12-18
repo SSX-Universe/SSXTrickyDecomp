@@ -9,6 +9,7 @@ class cPS2GraphicsMan;
 // are Tricky's (older than SSX 3's: states 1-11, the node header of a cBxObjNode in front).
 
 #include "bx/bxobjnode.h"
+#include "bx/appman.h"
 #include "main/gamedata.h"
 
 class cAI;
@@ -286,24 +287,6 @@ public:
     /* 0x294 */ char Unknown294[4];
     /* 0x298 */ int Unknown298;
 };
-// What the application keeps at 0x64 (unnamed): a table of 0x84-byte records, the name of each at 0x44. It ends
-// where the graphics manager pointer starts.
-class cAIUnknown64 {
-public:
-    /* 0x000 */ char Unknown000[0x6C0];
-};
-class cAIUnknownApp {
-public:
-    /* 0x000 */ char Unknown000[0x50];
-    /* 0x050 */ cUnknownTextTable* TextTable;
-    /* 0x054 */ char Unknown054[0x10];
-    /* 0x064 */ cAIUnknown64 Unknown64;
-    /* 0x724 */ cPS2GraphicsMan* Graphics;
-    /* 0x728 */ char Unknown728[4];
-    /* 0x72C */ cAIUnknown72C* Unknown72C;
-    /* 0x730 */ cAIUnknown730* Unknown730;
-};
-extern cAIUnknownApp* D_00337C58;
 
 // A game object the AI clears when it is destroyed (unnamed; the global D_003211A8, about 0x2D00 bytes: a table
 // of 0x1BE entries of 0x18 bytes at 0x724, with a list of pointers at 0x18).

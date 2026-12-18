@@ -4,6 +4,7 @@
 #endif
 #include "bx/bxobjnode.h"
 #include "realmem.h"
+#include "ai/ai.h"
 
 #ifdef SKIP_ASM
 // Their definitions: the bucket manager and the sort index counters.
@@ -11,22 +12,6 @@ cBucketMan gBucketMan;
 unsigned int cBxSortObjNode::ObjNodeSortIndex;
 unsigned int cBxSortObjNode::ObjNodeNoSortIndex;
 #endif
-
-// What the application global leads to for the section id: the application's game (0x730), its section
-// manager (0x1C), and the id in it. None of these classes are known yet.
-struct tUnknownSectionMan {
-    /* 0x00 */ char Unknown00[0x18];
-    /* 0x18 */ unsigned int Unknown18;
-};
-struct tUnknownGame {
-    /* 0x00 */ char Unknown00[0x1C];
-    /* 0x1C */ tUnknownSectionMan* Unknown1C;
-};
-struct tUnknownApp {
-    /* 0x000 */ char Unknown000[0x730];
-    /* 0x730 */ tUnknownGame* Unknown730;
-};
-extern tUnknownApp* D_00337C58;
 
 INCLUDE_ASM("_Unknown/tu_0017CFE0", _$_10cBxObjNode);
 #ifdef SKIP_ASM
@@ -63,7 +48,7 @@ cBxSortObjNode::cBxSortObjNode(const int bucket, const int type) : cBxTypeObjNod
         SortIndex = nextSortIndex();
     }
     if (D_00337C58->Unknown730 != 0) {
-        SectionId = D_00337C58->Unknown730->Unknown1C->Unknown18;
+        SectionId = D_00337C58->Unknown730->Unknown1C->Tick;
     } else {
         SectionId = 0;
     }
