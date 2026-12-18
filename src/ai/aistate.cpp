@@ -238,7 +238,7 @@ void cPostAI::update()
     int i = 0;
     if (i < D_00337C58->Unknown730->Unknown1C->Unknown88) {
         do {
-            cAIUnknownBoarder* boarder = D_00337C58->Unknown730->func_001814A8(i);
+            cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(i);
             boarder->func_00117180();
             if (boarder->Unknown46B0) {
                 boarder->func_00129628();
@@ -260,7 +260,7 @@ void func_001147F8()
     int i = 0;
     if (i < D_00337C58->Unknown730->Unknown1C->Unknown88) {
         do {
-            cAIUnknownBoarder* boarder = D_00337C58->Unknown730->func_001814A8(i);
+            cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(i);
             if (boarder->Unknown46B0) {
                 boarder->Unknown46C0.func_0015F7C8();
                 boarder->func_00129628();

@@ -5,7 +5,7 @@
 
 #include "ui/uidef.h"
 
-class cAIUnknownBoarder;
+class cBoarder;
 
 // The front end's character thing (unit `_Unknown/tu_00265ED8`): a rider shown in a menu. The class name, base and
 // 28 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders. Inline
@@ -39,7 +39,7 @@ public:
     /* 0xA1 */ char Unknown0A1;
     /* 0xA4 */ int Unknown0A4;
     /* 0xA8 */ tFE3DCharacterData* Unknown0A8;
-    /* 0xAC */ cAIUnknownBoarder* Unknown0AC;
+    /* 0xAC */ cBoarder* Unknown0AC;
     /* 0xB0 */ int Unknown0B0;
     /* 0xB4 */ int Unknown0B4; // a handle, -1 when none
     /* 0xB8 */ int Unknown0B8;
