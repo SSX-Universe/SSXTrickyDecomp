@@ -189,6 +189,11 @@ More levers that matched partials here:
 - A local initialised before a call it is used after is live across the call: `item = 0;` before the
   `read` call reproduced retail's saved register (replay frame-reference helpers).
 - GCC's `<?` / `>?` min/max operators exist in this compiler; `writeBuffered` matches only with `<?`.
+- Through a base at a non-zero offset (`cBoarderState` at +0x10), `Slots[other->Index]` folds the base
+  into the displacement and reloads the index after each store unless index and entry are locals.
+- Indexing a table with a call (`row[(f() & 3) * 4]`) keeps retail's order when the row pointer is a local
+  computed first.
+- A `float` member zeroed with `sw $0` looks like an int store: check its other users before typing it.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
