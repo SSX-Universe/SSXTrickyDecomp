@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00203E98);
+INCLUDE_ASM("_Unknown/tu_00203E98", func_00203E98__18cAIUnknown79CTimeri);
 
 INCLUDE_ASM("_Unknown/tu_00203E98", func_00203F08);
 

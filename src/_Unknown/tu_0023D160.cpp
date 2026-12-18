@@ -25,7 +25,7 @@ unsigned int BXrand()
 
 INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D4C8);
 
-INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D4D8);
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D4D8__Fv);
 
 INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D4F8);
 

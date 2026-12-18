@@ -232,7 +232,7 @@ void cLessonMan::func_0014D7D0()
     gBucketMan.purgeBucket(4);
     D_00337C58->Unknown730->Unknown38->func_001A7860(12, 0);
     D_00337C58->Unknown730->UnknownA0->func_00173A98();
-    func_00136EA0(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown0->Unknown46C0.Unknown1420);
+    func_00136EA0(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown0->Unknown5AE0);
     func_00115DC0(D_00337C58->Unknown730->Unknown14);
     D_00337C58->Unknown730->LessonMan->func_0014D898();
     D_00337C58->Unknown730->UnknownA0->func_00177DB0();

@@ -1,11 +1,38 @@
 #include "common.h"
 #include "ai/ai.h"
 
+// An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
+extern int D_00333098[][3][60];
+unsigned int func_0023D4D8();
+bool func_00196858(int arg, float value);
+void func_002336B8(cBXAudio* audio, cBoarder* first, cBoarder* second);
+
+// The record the unnamed global D_00337FB8 hands out (unnamed).
+class tAIUnknown337FB8Record {
+public:
+    /* 0x00 */ char Unknown00[0x38];
+    /* 0x38 */ float Unknown38;
+};
+class cAIUnknown337FB8 {
+public:
+    tAIUnknown337FB8Record* func_00197EF0();
+};
+extern cAIUnknown337FB8 D_00337FB8;
+
 INCLUDE_ASM("_Unknown/tu_00116828", __8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_00116828", _$_8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00116A18);
+INCLUDE_ASM("_Unknown/tu_00116828", func_00116A18__8cBoarderi);
+#ifdef SKIP_ASM
+void cBoarder::func_00116A18(int flag)
+{
+    Unknown79C.func_002070A8();
+    if (flag) {
+        Unknown46C0.func_0015EE30();
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00116A68__8cBoarderiP15tAIUnknownEntry);
 #ifdef SKIP_ASM
@@ -33,9 +60,34 @@ void cBoarder::func_00116A88(int flag)
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00116AB8__8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_001170D0);
+INCLUDE_ASM("_Unknown/tu_00116828", func_001170D0__8cBoarder);
+#ifdef SKIP_ASM
+// 92.5%, see doc/problematic_functions.md
+float cBoarder::func_001170D0()
+{
+    if (Unknown114 == 0) {
+        return Unknown374;
+    }
+    float step = D_00337FB8.func_00197EF0()->Unknown38;
+    if (step <= 0.0f) {
+        step = 1.0f;
+    }
+    if (Unknown374 < Unknown37C) {
+        return Unknown114 * step + Unknown374;
+    }
+    return (Unknown114 - 1) * step + Unknown374;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00117170);
+INCLUDE_ASM("_Unknown/tu_00116828", func_00117170__8cBoarder);
+#ifdef SKIP_ASM
+// 0%, see doc/problematic_functions.md
+void cBoarder::func_00117170()
+{
+    Unknown46C0.Unknown24 = this;
+    Unknown46C0.func_0015EE30();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00117180__8cBoarder);
 
@@ -53,9 +105,9 @@ INCLUDE_ASM("_Unknown/tu_00116828", func_00118068__8cBoarderii);
 void cBoarder::func_00118068(int first, int second)
 {
     Unknown3A4 = -1;
-    Unknown46C0.Unknown10E0 = first;
+    Unknown57A0 = first;
     Unknown3C4 = -1;
-    Unknown46C0.Unknown10E4 = second;
+    Unknown57A4 = second;
     Unknown344 = 0;
     Unknown340 = 0;
     Unknown348 = 0;
@@ -78,13 +130,53 @@ INCLUDE_ASM("_Unknown/tu_00116828", func_00119218);
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00119220);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00119BE0);
+INCLUDE_ASM("_Unknown/tu_00116828", func_00119BE0__8cBoarderff);
+#ifdef SKIP_ASM
+// 95.5%, see doc/problematic_functions.md
+void cBoarder::func_00119BE0(float first, float second)
+{
+    if (Unknown418 < 0 && func_00196858(Unknown57A4, Unknown344)) {
+        if (first < 0.0f) {
+            first = 0.0f;
+        }
+        Unknown5AE0->Unknown81C = second;
+        Unknown5AE0->Unknown820 = first;
+        Unknown5AE0->Unknown824 = -1;
+        func_0011F610(4);
+        func_0011F608(0x16);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00119C90);
+INCLUDE_ASM("_Unknown/tu_00116828", func_00119C90__8cBoarderffi);
+#ifdef SKIP_ASM
+// 94.9%, see doc/problematic_functions.md
+void cBoarder::func_00119C90(float first, float second, int third)
+{
+    if (Unknown418 < 0 && func_00196858(Unknown57A4, Unknown344)) {
+        Unknown5AE0->Unknown81C = second;
+        Unknown5AE0->Unknown820 = first;
+        Unknown5AE0->Unknown824 = third;
+        func_0011F610(4);
+        func_0011F608(0x16);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00119D30);
+INCLUDE_ASM("_Unknown/tu_00116828", func_00119D30__8cBoarderffi);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011A020);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011A020__8cBoarderffi);
+#ifdef SKIP_ASM
+// 93.3%, see doc/problematic_functions.md
+void cBoarder::func_0011A020(float first, float second, int index)
+{
+    float value = D_00337C58->Unknown730->func_001814A8(index)->Unknown374 + first;
+    if (value < 0.0f) {
+        value = 0.0f;
+    }
+    func_00119D30(value, second, 1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011A098);
 
@@ -94,7 +186,7 @@ INCLUDE_ASM("_Unknown/tu_00116828", func_0011A798__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011A798()
 {
-    func_00136E70(Unknown46C0.Unknown1420);
+    func_00136E70(Unknown5AE0);
 }
 #endif
 
@@ -106,7 +198,7 @@ INCLUDE_ASM("_Unknown/tu_00116828", func_0011A7A8__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011A7A8()
 {
-    func_00136EA0(Unknown46C0.Unknown1420);
+    func_00136EA0(Unknown5AE0);
 }
 #endif
 
@@ -156,7 +248,30 @@ void cBoarder::func_0011AFE8()
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011B018__8cBoarderf);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011B1F8);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011B1F8__8cBoarder);
+#ifdef SKIP_ASM
+// 86.1%, see doc/problematic_functions.md
+void cBoarder::func_0011B1F8()
+{
+    if (Unknown424 == 1 && Unknown24 > 0.0f && Unknown24 <= 1.0f / 60.0f) {
+        Unknown24 = 1.0f / 60.0f;
+    } else {
+        Unknown24 -= 1.0f / 60.0f;
+        if (Unknown24 < 0.0f) {
+            Unknown24 = 0.0f;
+        }
+    }
+    if (func_0011F430()) {
+        Unknown24 = 1.0f;
+        Unknown1C = 1.0f;
+    } else if (Unknown418 < 0 && Unknown1C != 0.0f) {
+        Unknown1C -= (Unknown464->Unknown1B * -15.210359f * (1.0f / 255.0f) + 15.483508f) * 9.166667e-06f;
+        if (Unknown1C < 0.0f) {
+            Unknown1C = 0.0f;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011B348);
 
@@ -209,7 +324,16 @@ int cBoarder::func_0011CA88()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011CAC0);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011CAC0__8cBoarder);
+#ifdef SKIP_ASM
+bool cBoarder::func_0011CAC0()
+{
+    if (Unknown464 != 0) {
+        return Unknown464->Unknown66 == -1;
+    }
+    return true;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011CAE8);
 
@@ -229,15 +353,37 @@ void cBoarder::func_0011CFF0(float value)
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011D038);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D368);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011D368__8cBoarder);
+#ifdef SKIP_ASM
+int cBoarder::func_0011D368()
+{
+    int* row = D_00333098[Unknown464->Unknown5C][Unknown464->Unknown44];
+    return row[(func_0023D4D8() % 15) * 4];
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D3D8);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011D3D8__8cBoarder);
+#ifdef SKIP_ASM
+int cBoarder::func_0011D3D8()
+{
+    int* row = D_00333098[Unknown464->Unknown5C][Unknown464->Unknown44];
+    return row[(func_0023D4D8() & 3) * 4];
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011D438);
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011D4E8);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011D7B0);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011D7B0__8cBoarder);
+#ifdef SKIP_ASM
+// 87.5%, see doc/problematic_functions.md
+float cBoarder::func_0011D7B0()
+{
+    float scale = Unknown464->Unknown1E * (Unknown464->Unknown12 * 2.1457789f * (1.0f / 255.0f) + 0.79599f);
+    return Unknown130 * 7.999995f * scale + scale;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011D830);
 
@@ -247,7 +393,7 @@ int cBoarder::func_0011D998()
 {
     int result = 0;
     if (Unknown418 >= 0 && Unknown428 == 6) {
-        result = Unknown46C0.Unknown1420->Unknown670.func_001065C8() != 0;
+        result = Unknown5AE0->Unknown670.func_001065C8() != 0;
     }
     return result;
 }
@@ -259,7 +405,7 @@ int cBoarder::func_0011D9E0()
 {
     int result = 0;
     if (Unknown418 >= 0) {
-        if (Unknown428 == 1 || (Unknown428 == 6 && Unknown46C0.Unknown1420->Unknown670.func_001065F0())) {
+        if (Unknown428 == 1 || (Unknown428 == 6 && Unknown5AE0->Unknown670.func_001065F0())) {
             result = 1;
         }
     }
@@ -279,7 +425,7 @@ void cBoarder::func_0011E608()
     switch (D_0032DE8C) {
     case 3:
     case 5:
-        func_0011B018(Unknown46C0.Unknown1160.func_00155B10());
+        func_0011B018(Unknown5820.func_00155B10());
         break;
     }
 }
@@ -322,7 +468,7 @@ INCLUDE_ASM("_Unknown/tu_00116828", func_0011E988__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E988()
 {
-    Unknown46C0.Unknown1160.func_00156DE0(D_0032DE8C == 0);
+    Unknown5820.func_00156DE0(D_0032DE8C == 0);
 }
 #endif
 
@@ -330,14 +476,27 @@ INCLUDE_ASM("_Unknown/tu_00116828", func_0011E9A0__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E9A0()
 {
-    Unknown46C0.Unknown1160.func_00155D98();
+    Unknown5820.func_00155D98();
     func_0011B018(1.0f);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011E9D8);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011E9D8__8cBoarder);
+#ifdef SKIP_ASM
+// 90.0%, see doc/problematic_functions.md
+float cBoarder::func_0011E9D8()
+{
+    return Unknown464->Unknown60 * -100.0f + 75.0f;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EA00);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011EA00__8cBoarder);
+#ifdef SKIP_ASM
+float cBoarder::func_0011EA00()
+{
+    return Unknown464->Unknown60 * 90.0f - 90.0f;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011EA20__8cBoarder);
 #ifdef SKIP_ASM
@@ -347,25 +506,213 @@ float cBoarder::func_0011EA20()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EA28);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011EA28__8cBoarder);
+#ifdef SKIP_ASM
+int cBoarder::func_0011EA28()
+{
+    int value = Unknown418;
+    if (value < 0) {
+        value = D_00337C58->Unknown730->Unknown1C->Unknown08 * 100.0f;
+    }
+    if (value < 0) {
+        return 0;
+    }
+    return value;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EA70);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011EA70__8cBoarderP8cBoarder);
+#ifdef SKIP_ASM
+void cBoarder::func_0011EA70(cBoarder* other)
+{
+    int index = other->Unknown460;
+    tAIUnknownEntry* entry = other->Unknown464;
+    Slots[index].Unknown06++;
+    if (entry->Unknown65 >= 0 && Unknown464->Unknown65 < 0) {
+        Slots[index].Unknown03 += 9;
+        if (Slots[index].Unknown03 >= Slots[index].Unknown02) {
+            Slots[index].Unknown03 = Slots[index].Unknown02;
+        }
+        if (Slots[index].Unknown03 == Slots[index].Unknown02) {
+            func_0011ECF8(other);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EAF8);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011EAF8__8cBoarderP8cBoarder);
+#ifdef SKIP_ASM
+// 92.0%, see doc/problematic_functions.md
+void cBoarder::func_0011EAF8(cBoarder* other)
+{
+    int index = other->Unknown460;
+    tAIUnknownEntry* entry = other->Unknown464;
+    Slots[index].Unknown08++;
+    if (entry->Unknown65 >= 0) {
+        if (Unknown464->Unknown65 < 0) {
+            Slots[index].Unknown03 += 0xF;
+            if (Slots[index].Unknown03 >= Slots[index].Unknown02) {
+                Slots[index].Unknown03 = Slots[index].Unknown02;
+            }
+            if (Slots[index].Unknown03 == Slots[index].Unknown02) {
+                func_0011ECF8(other);
+            }
+        }
+    } else if (Unknown464->Unknown65 >= 0) {
+        if (other->Unknown118 != 0 && other->Unknown120 == Unknown460) {
+            other->func_0011EF00(1);
+        }
+        other->Slots[Unknown460].Unknown0C += 1;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EBF8);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011EBF8__8cBoarderP8cBoarder);
+#ifdef SKIP_ASM
+// 92.0%, see doc/problematic_functions.md
+void cBoarder::func_0011EBF8(cBoarder* other)
+{
+    int index = other->Unknown460;
+    tAIUnknownEntry* entry = other->Unknown464;
+    Slots[index].Unknown0A++;
+    if (entry->Unknown65 >= 0) {
+        if (Unknown464->Unknown65 < 0) {
+            Slots[index].Unknown03 += 0x1E;
+            if (Slots[index].Unknown03 >= Slots[index].Unknown02) {
+                Slots[index].Unknown03 = Slots[index].Unknown02;
+            }
+            if (Slots[index].Unknown03 == Slots[index].Unknown02) {
+                func_0011ECF8(other);
+            }
+        }
+    } else if (Unknown464->Unknown65 >= 0) {
+        if (other->Unknown118 != 0 && other->Unknown120 == Unknown460) {
+            other->func_0011EF00(2);
+        }
+        other->Slots[Unknown460].Unknown0C += 2;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011ECF8);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011ECF8__8cBoarderP8cBoarder);
+#ifdef SKIP_ASM
+// 70.5%, see doc/problematic_functions.md
+void cBoarder::func_0011ECF8(cBoarder* other)
+{
+    if (Unknown118 == 0) {
+        Unknown118 = 1;
+        Unknown128 = 0;
+        Unknown11C = D_00337C58->Unknown730->Unknown1C->Tick;
+        Unknown120 = other->Unknown460;
+    } else if (Unknown120 == other->Unknown460) {
+        Unknown128 = 0;
+        Unknown11C = D_00337C58->Unknown730->Unknown1C->Tick;
+    } else {
+        func_0011EF00(0);
+        Unknown118 = 1;
+        Unknown128 = 0;
+        Unknown11C = D_00337C58->Unknown730->Unknown1C->Tick;
+        Unknown120 = other->Unknown460;
+    }
+    if (Slots[Unknown120].Unknown00 >= 80.98926f) {
+        Unknown124 = 2;
+        func_002336B8(D_00343050, this, other);
+        Slots[Unknown120].Unknown0C += 3;
+    } else if (Slots[Unknown120].Unknown00 >= 60.0f) {
+        Unknown124 = 1;
+        Slots[Unknown120].Unknown0C += 2;
+    } else {
+        Unknown124 = 0;
+        Slots[Unknown120].Unknown0C += 1;
+    }
+    if (Slots[Unknown120].Unknown05 == 1) {
+        Unknown124 = 0;
+    }
+    Slots[Unknown120].Unknown00 += 0xF;
+    if (Slots[Unknown120].Unknown01 < Slots[Unknown120].Unknown00) {
+        Slots[Unknown120].Unknown00 = Slots[Unknown120].Unknown01;
+    }
+    Slots[Unknown120].Unknown03 = 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EF00);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011EF00__8cBoarderi);
+#ifdef SKIP_ASM
+// 64.7%, see doc/problematic_functions.md
+void cBoarder::func_0011EF00(int which)
+{
+    if (Unknown118 != 0) {
+        switch (which) {
+        case 0:
+            Unknown128 = 1;
+            Slots[Unknown120].Unknown03 -= 0xF;
+            break;
+        case 1:
+            Slots[Unknown120].Unknown03 -= 0x2D;
+            break;
+        case 2: {
+            int value = Slots[Unknown120].Unknown03;
+            int half = value / 2;
+            Slots[Unknown120].Unknown03 = half < 0x2E ? value - 0x2D : value - half;
+            break;
+        }
+        }
+        if (Slots[Unknown120].Unknown03 < 0) {
+            Slots[Unknown120].Unknown03 = 0;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011EFD8);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011EFD8__8cBoarder);
+#ifdef SKIP_ASM
+void cBoarder::func_0011EFD8()
+{
+    if (Unknown118 != 0 && Unknown124 == 1 && Unknown128 == 0
+        && Unknown11C + 360.44952f < D_00337C58->Unknown730->Unknown1C->Tick) {
+        func_0011EF00(0);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F050);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011F050__8cBoarderP8cBoarder);
+#ifdef SKIP_ASM
+// 84.0%, see doc/problematic_functions.md
+void cBoarder::func_0011F050(cBoarder* other)
+{
+    int index = other->Unknown460;
+    float first = Slots[index].Unknown06;
+    float second = Slots[index].Unknown08;
+    float third = Slots[index].Unknown0A;
+    float low = Slots[index].Unknown04;
+    float high = Slots[index].Unknown00;
+    float total = first + second + third;
+    if (total != 0.0f) {
+        Slots[index].Unknown00 = low + (first + (second + second) + third * 3.0f) / (total * 3.0f) * (high - low);
+    } else {
+        Slots[index].Unknown00 = low;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011F118);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_0011F2A0);
+INCLUDE_ASM("_Unknown/tu_00116828", func_0011F2A0__8cBoarder);
+#ifdef SKIP_ASM
+// 88.6%, see doc/problematic_functions.md
+int cBoarder::func_0011F2A0()
+{
+    if (Unknown418 >= 0) {
+        return func_0011EA28();
+    }
+    float target = func_0011EA20();
+    float remaining = target - func_001170D0();
+    if (remaining <= 0.0f) {
+        return func_0011EA28();
+    }
+    return func_0011EA28() * target / remaining;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011F350);
 
@@ -400,7 +747,7 @@ INCLUDE_ASM("_Unknown/tu_00116828", func_0011F430__8cBoarder);
 #ifdef SKIP_ASM
 bool cBoarder::func_0011F430()
 {
-    return Unknown46C0.Unknown1160.Unknown88 >= 6;
+    return Unknown5820.Unknown88 >= 6;
 }
 #endif
 
@@ -446,12 +793,18 @@ bool cBoarder::func_0011F488()
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011F4E8);
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011F608__8cBoarderi);
+#ifdef SKIP_ASM
+void cBoarder::func_0011F608(int arg)
+{
+    Unknown5AE0->func_0011C7D8(arg);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_0011F610__8cBoarderi);
 #ifdef SKIP_ASM
 void cBoarder::func_0011F610(int arg)
 {
-    Unknown46C0.Unknown1420->func_0011C648(arg);
+    Unknown5AE0->func_0011C648(arg);
 }
 #endif
 
@@ -667,7 +1020,13 @@ void cBoarder::func_00122E18(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00122E20);
+INCLUDE_ASM("_Unknown/tu_00116828", func_00122E20__8cBoarder);
+#ifdef SKIP_ASM
+float cBoarder::func_00122E20()
+{
+    return 1.0f;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00122E30__8cBoarder);
 #ifdef SKIP_ASM
@@ -794,6 +1153,13 @@ INCLUDE_ASM("_Unknown/tu_00116828", func_00122FF8);
 INCLUDE_ASM("_Unknown/tu_00116828", __tf13cBoarderCache);
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00123060__13cAIUnknown79Cii);
+#ifdef SKIP_ASM
+void cAIUnknown79C::func_00123060(int first, int second)
+{
+    First.func_00203E98(first);
+    Second.func_00203E98(second);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00123098);
 

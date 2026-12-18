@@ -8,14 +8,24 @@
 // An entry of the roster: 0x84 bytes at 0x27E0.
 class tAIUnknownEntry {
 public:
-    /* 0x00 */ char Unknown00[0x38];
+    /* 0x00 */ char Unknown00[0x12];
+    /* 0x12 */ unsigned char Unknown12;
+    /* 0x13 */ char Unknown13[8];
+    /* 0x1B */ unsigned char Unknown1B;
+    /* 0x1C */ char Unknown1C[2];
+    /* 0x1E */ unsigned char Unknown1E;
+    /* 0x1F */ char Unknown1F[0x19];
     /* 0x38 */ int Unknown38;
     /* 0x3C */ char Unknown3C[4];
     /* 0x40 */ int Unknown40;
     /* 0x44 */ int Unknown44;
-    /* 0x48 */ char Unknown48[0x1D];
+    /* 0x48 */ char Unknown48[0x14];
+    /* 0x5C */ int Unknown5C; // an index into D_00333098 (0x2D0 bytes each)
+    /* 0x60 */ float Unknown60;
+    /* 0x64 */ char Unknown64;
     /* 0x65 */ signed char Unknown65;
-    /* 0x66 */ char Unknown66[0xA];
+    /* 0x66 */ signed char Unknown66;
+    /* 0x67 */ char Unknown67[9];
     /* 0x70 */ float Unknown70;
     /* 0x74 */ char Unknown74[0x10];
 };
