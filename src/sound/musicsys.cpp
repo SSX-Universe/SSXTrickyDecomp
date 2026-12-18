@@ -92,9 +92,9 @@ INCLUDE_ASM("sound/musicsys", func_002249C0);
 
 INCLUDE_ASM("sound/musicsys", func_00224A50);
 
-INCLUDE_ASM("sound/musicsys", func_00224A98);
+INCLUDE_ASM("sound/musicsys", __9cMusicSysii14eSOUNDDEF_MODE);
 
-INCLUDE_ASM("sound/musicsys", func_00224C90);
+INCLUDE_ASM("sound/musicsys", _$_9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", func_00224CF8);
 

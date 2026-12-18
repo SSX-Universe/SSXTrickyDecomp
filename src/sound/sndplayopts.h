@@ -14,9 +14,11 @@ void func_0014A040(void* block);
 class cSndPlayOpts : public cSoundSys {
 public:
     ~cSndPlayOpts();
+    int OPTS_GetViewport();
+    void OPTS_Close(); // pops a level
 
     /* 0x08 */ char Unknown08[0x18];
-    /* 0x20 */ int Unknown20;
+    /* 0x20 */ volatile int mInst; // the current level
     /* 0x24 */ void* mCurrent;
     /* 0x28 */ void* Unknown28[4];
     /* 0x38 */ void* mPosStatic;
@@ -24,12 +26,23 @@ public:
     /* 0x40 */ void* mVolControl;
     /* 0x44 */ void* Unknown44[8];
     /* 0x64 */ void* mPtr;
-    /* 0x68 */ void* mViewport;
+    /* 0x68 */ int* mViewport;
     /* 0x6C */ void* mVanish;
     /* 0x70 */ void* mRadius;
     /* 0x74 */ void* mDelay;
     /* 0x78 */ void* mExternalVol;
     /* 0x7C */ void* mMapToMaxVol;
 };
+
+// Inline, as in retail: no out-of-line copy is called.
+inline int cSndPlayOpts::OPTS_GetViewport()
+{
+    return mViewport[mInst];
+}
+
+inline void cSndPlayOpts::OPTS_Close()
+{
+    mInst--;
+}
 
 #endif /* SOUND_SNDPLAYOPTS_H */

@@ -2,7 +2,7 @@
 #define SOUND_SPEECHSYS_H
 
 #include "common.h"
-#include "sound/streamsys.h"
+#include "sound/musicsys.h"
 
 // One loaded speech bank ("SpeechBank" is its allocation tag). Size 0x8C; Tricky's layout, not SSX 3's.
 class cSpeechBank {
@@ -20,10 +20,22 @@ public:
 // Loads a speech bank, or returns 0.
 cSpeechBank* LoadSpeechBank(const char* name, void* data);
 
+class cSpeechInstance;
+
 // The speech system. Only what decompiled code uses is declared.
-class cSpeechSys : public cStreamSys {
+class cSpeechSys : public cMusicSys {
 public:
     cSpeechSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode); // not decompiled yet; declared for the base
+    ~cSpeechSys();
+    void func_002288D8();
+    int func_00228958(int index);
+    void func_00228998();
+    void func_00228A00(int index, int a2, int a3, int a4, int a5);
+
+    /* 0x3718 */ cSpeechInstance** mSpeechInstance; // a two-pointer new[] array
+    /* 0x371C */ void* mBankMem; // "bank mem", set by the speech library start-up
+    /* 0x3720 */ void (*mQueueSpeechCallback)(int);
+    /* 0x3724 */ int mCallbackIndex;
 };
 
 // The speech system, set by its constructor.
@@ -35,6 +47,10 @@ extern int D_00343704;
 // decompiled code uses is declared.
 class cSpeechInstance {
 public:
+    cSpeechInstance(int a1, int stream, int a3, int a4, int a5); // not decompiled yet; declared for func_00228A00
+    ~cSpeechInstance();
+    int func_002282E0();
+    void func_00228370(int value);
     void AddBank(const char* name, void* data);
     void Purge();
     int IsPlaying();
@@ -43,12 +59,20 @@ public:
 
     /* 0x000 */ int mStream;
     /* 0x004 */ int Unknown004;
-    /* 0x008 */ char Unknown008[0xE0];
-    /* 0x0E8 */ int Unknown0E8;
+    /* 0x008 */ char Unknown008[0xC0];
+    /* 0x0C8 */ struct {
+        void* mData;
+        int mLoaded;
+    } mSlots[4];
+    /* 0x0E8 */ int mNumSlots;
     /* 0x0EC */ int mNumBanks;
     /* 0x0F0 */ cSpeechBank* mBanks[150];
     /* 0x348 */ int Unknown348;
     /* 0x34C */ int Unknown34C;
+    /* 0x350 */ int Unknown350;
+    /* 0x354 */ int Unknown354;
+    /* 0x358 */ void* mSlotData[4]; // freed with REAL__MEM_free
+    /* 0x368 */ int Unknown368; // size 0x36C
 };
 
 #endif /* SOUND_SPEECHSYS_H */

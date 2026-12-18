@@ -28,10 +28,15 @@ public:
     void Pause();
     void Resume();
     void Fade(float Duration, int Level, bool ResetMonitor);
+    void func_0021E7E0(int bend); // pitch-bends the sound in mHandle inside a critical section (unnamed)
     // Whether callback is the one this instance calls.
     int Calls(tSndPlayCallback Callback) { return Callback == mCallback; }
 
-    /* 0x00 */ char Unknown00[0x9C];
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int mHandle;
+    /* 0x08 */ char Unknown08[0x78];
+    /* 0x80 */ void* mPtr; // the user pointer the play options gave (OPTS_Ptr)
+    /* 0x84 */ char Unknown84[0x18];
     /* 0x9C */ tSndPlayCallback mCallback;
     /* 0xA4 */ char UnknownA4[0xC];
 };
@@ -54,6 +59,7 @@ public:
     void BANKMONITOR_Destroy(int Index);
     void BANKMONITOR_FadeOut(int handle, float fadeTime, eMonitorType type);
     cBankMonitorInstance* BANKMONITOR_GetHandle(int Handle, eMonitorType type);
+    void BANKMONITOR_StopHandle(int Handle, float FadeTime, eMonitorType type);
 
     /* 0x8D0 */ volatile int mReEntry;
     /* 0x8D4 */ int mDopplerEnable;

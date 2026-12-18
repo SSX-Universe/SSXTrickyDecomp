@@ -35,15 +35,67 @@ int cSpeechBank::IsBank(int bank)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_00227CB8);
+INCLUDE_ASM("sound/speechsys", __15cSpeechInstanceiiiii);
 
 INCLUDE_ASM("sound/speechsys", func_00227D70);
 
-INCLUDE_ASM("sound/speechsys", func_00228168);
+INCLUDE_ASM("sound/speechsys", _$_15cSpeechInstance);
+#ifdef SKIP_ASM
+// 65.8%, see doc/problematic_functions.md
+cSpeechInstance::~cSpeechInstance()
+{
+    int i;
+    for (i = 0; i < mNumBanks; i++) {
+        if (mBanks[i]) {
+            delete mBanks[i];
+        }
+    }
+    D_00343704 -= mNumBanks;
+    for (i = 0; i < mNumSlots; i++) {
+        if (mSlotData[i]) {
+            REAL__MEM_free(mSlotData[i]);
+        }
+        if (mSlots[i].mLoaded) {
+            REAL__MEM_free(mSlots[i].mData);
+            mSlots[i].mLoaded = 0;
+            mSlots[i].mData = 0;
+        }
+    }
+    D_00343700->func_00229D40(mStream);
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_002282E0);
+INCLUDE_ASM("sound/speechsys", func_002282E0__15cSpeechInstance);
+#ifdef SKIP_ASM
+int cSpeechInstance::func_002282E0()
+{
+    int state = D_00343700->func_00229F60(mStream);
+    if (state == 0) {
+        return 1;
+    }
+    if (state == 1) {
+        if (D_00343700->STREAM_Playing(mStream)) {
+            bool soon = static_cast<int>(D_00343700->func_00229FC8(mStream)) < 500;
+            int result = 0;
+            if (soon) {
+                result = state;
+            }
+            return result;
+        }
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228370);
+INCLUDE_ASM("sound/speechsys", func_00228370__15cSpeechInstancei);
+#ifdef SKIP_ASM
+void cSpeechInstance::func_00228370(int value)
+{
+    if (func_002282E0()) {
+        func_002BC548(value);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", AddBank__15cSpeechInstancePCcPv);
 #ifdef SKIP_ASM
@@ -91,16 +143,80 @@ int cSpeechInstance::IsPlaying()
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_00228728);
+INCLUDE_ASM("sound/speechsys", __10cSpeechSysii14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+cSpeechSys::cSpeechSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
+    : cMusicSys(MaxBanks, numStreams, audioMode)
+{
+    D_00343700 = this;
+    mBankMem = 0;
+    mQueueSpeechCallback = 0;
+    mCallbackIndex = -1;
+    mSpeechInstance = new ("mSpeechInstance", 0) cSpeechInstance*[2];
+    for (int i = 0; i < 2; i++) {
+        mSpeechInstance[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_002287D8);
+INCLUDE_ASM("sound/speechsys", _$_10cSpeechSys);
+#ifdef SKIP_ASM
+cSpeechSys::~cSpeechSys()
+{
+    if (mSpeechInstance) {
+        func_0014A040(mSpeechInstance);
+    }
+    D_00343700 = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/speechsys", func_00228830);
 
-INCLUDE_ASM("sound/speechsys", func_002288D8);
+INCLUDE_ASM("sound/speechsys", func_002288D8__10cSpeechSys);
+#ifdef SKIP_ASM
+// 85.8%, see doc/problematic_functions.md
+void cSpeechSys::func_002288D8()
+{
+    for (int i = 0; i < 2; i++) {
+        if (mSpeechInstance[i]) {
+            delete mSpeechInstance[i];
+        }
+        mSpeechInstance[i] = 0;
+    }
+    func_002BB018();
+    REAL__MEM_free(mBankMem);
+    mBankMem = 0;
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228958);
+INCLUDE_ASM("sound/speechsys", func_00228958__10cSpeechSysi);
+#ifdef SKIP_ASM
+int cSpeechSys::func_00228958(int index)
+{
+    if (mSpeechInstance[index]) {
+        return mSpeechInstance[index]->func_002282E0();
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228998);
+INCLUDE_ASM("sound/speechsys", func_00228998__10cSpeechSys);
+#ifdef SKIP_ASM
+// 84.4%, see doc/problematic_functions.md
+void cSpeechSys::func_00228998()
+{
+    for (int i = 0; i < 2; i++) {
+        if (mSpeechInstance[i]) {
+            mSpeechInstance[i]->func_00228370(i);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/speechsys", func_00228A00);
+INCLUDE_ASM("sound/speechsys", func_00228A00__10cSpeechSysiiiii);
+#ifdef SKIP_ASM
+void cSpeechSys::func_00228A00(int index, int a2, int a3, int a4, int a5)
+{
+    mSpeechInstance[index] = new ("SpeechInstance", 0) cSpeechInstance(index, a2, a3, a4, a5);
+}
+#endif

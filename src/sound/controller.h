@@ -7,6 +7,7 @@
 // Only what decompiled code uses is declared.
 class cController : public cCrowdSys {
 public:
+    cController(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode); // not decompiled yet; declared for the base
     ~cController();
 };
 

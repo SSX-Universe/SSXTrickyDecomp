@@ -1,7 +1,7 @@
 #include "common.h"
 #include "sound/asyncsys.h"
 
-INCLUDE_ASM("sound/asyncsys", func_00208950);
+INCLUDE_ASM("sound/asyncsys", __9cAsyncSys14eSOUNDDEF_MODE);
 
 INCLUDE_ASM("sound/asyncsys", _$_9cAsyncSys);
 #ifdef SKIP_ASM

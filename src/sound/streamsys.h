@@ -55,6 +55,11 @@ public:
     void STREAM_CreateInstance(int stream, int memflags, int size);
     void STREAM_Purge(int stream);
     int STREAM_Playing(int stream);
+    // Unnamed members of the same family, in asm outside the unit: the stream's request count, its time
+    // remaining, and its destruction.
+    int func_00229F60(int stream);
+    float func_00229FC8(int stream);
+    void func_00229D40(int stream);
 
     /* 0xA4C */ int mNumStreams;
     /* 0xA50 */ cStreamInstance** mStreamInstance; // "StreamArray"
