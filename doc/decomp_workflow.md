@@ -186,6 +186,9 @@ More levers that matched partials here:
 - `0xFFFFFFFF` built with `lui`/`ori` (not `addiu -1`) is an `unsigned int` variable.
 - Moving a C++-only function (no INCLUDE_ASM) into a header as an inline: put an INCLUDE_ASM line back, or
   the matching build loses it.
+- A local initialised before a call it is used after is live across the call: `item = 0;` before the
+  `read` call reproduced retail's saved register (replay frame-reference helpers).
+- GCC's `<?` / `>?` min/max operators exist in this compiler; `writeBuffered` matches only with `<?`.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
