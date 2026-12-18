@@ -19,9 +19,9 @@ INCLUDE_ASM("ai/aistate", OnGainState__17cStartRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 void cStartRaceHandler::OnGainState(cAI& ai)
 {
-    cAIUnknown40* net = D_00337C58->Unknown730->Unknown40;
+    cReplay* net = D_00337C58->Unknown730->Unknown40;
     if (net) {
-        func_00191278(net);
+        net->startRace();
     }
 }
 #endif
@@ -78,13 +78,13 @@ void cCountdownHandler::OnUpdate(cAI& ai)
             func_0013BAD8("EndCountdown");
             ai.func_00112550();
         }
-        cAIUnknown40* net = D_00337C58->Unknown730->Unknown40;
-        if (!net || !net->Unknown20Test()) {
+        cReplay* net = D_00337C58->Unknown730->Unknown40;
+        if (!net || !net->isPlayback()) {
             D_00343050->func_00215288();
         }
     } else {
-        cAIUnknown40* net = D_00337C58->Unknown730->Unknown40;
-        if (!net || !net->Unknown20Test()) {
+        cReplay* net = D_00337C58->Unknown730->Unknown40;
+        if (!net || !net->isPlayback()) {
             if (static_cast<int>(ai.Unknown08) % 60 == 0) {
                 D_00343050->func_00216930();
             }
@@ -161,7 +161,7 @@ INCLUDE_ASM("ai/aistate", func_00113BF0__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndRaceHandler::func_00113BF0(cAI& ai)
 {
-    func_00193C98(D_00337C58->Unknown730->Unknown40);
+    D_00337C58->Unknown730->Unknown40->stopAutoReplay();
     Unknown04 = 0xB;
     D_00337C58->Unknown730->UnknownA0->func_00175EB8(1);
     D_00337C58->Unknown730->UnknownA0->func_00175DE0("PreLoad", 1);
@@ -172,7 +172,7 @@ INCLUDE_ASM("ai/aistate", func_00113C60__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndRaceHandler::func_00113C60(cAI& ai)
 {
-    func_00193C98(D_00337C58->Unknown730->Unknown40);
+    D_00337C58->Unknown730->Unknown40->stopAutoReplay();
     D_0032B390.func_00161840();
     D_0032B390.func_00163980();
     func_00180B58(D_00337C58->Unknown730);
@@ -185,7 +185,7 @@ INCLUDE_ASM("ai/aistate", func_00113CE8__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndRaceHandler::func_00113CE8(cAI& ai)
 {
-    func_00193C98(D_00337C58->Unknown730->Unknown40);
+    D_00337C58->Unknown730->Unknown40->stopAutoReplay();
     Unknown04 = 0xC;
     D_00337C58->Unknown730->UnknownA0->func_00175EB8(1);
     D_00337C58->Unknown730->UnknownA0->func_00175DE0("PreLoad", 1);
@@ -197,7 +197,7 @@ INCLUDE_ASM("ai/aistate", func_00113D58__15cEndRaceHandlerR3cAI);
 void cEndRaceHandler::func_00113D58(cAI& ai)
 {
     Unknown04 = 0xE;
-    func_00193C98(D_00337C58->Unknown730->Unknown40);
+    D_00337C58->Unknown730->Unknown40->stopAutoReplay();
     D_00337C58->Unknown730->UnknownA0->func_00175EB8(1);
     D_00337C58->Unknown730->UnknownA0->func_00175DE0("PreLoad", 1);
     D_0032B390.func_00163AB0();

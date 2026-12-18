@@ -2,6 +2,7 @@
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
 #include "bx/bxobjnode.h"
+#include "replay/replay.h"
 #include "replay/frame.h"
 #include "replay/replaycache.h"
 #include "realmem.h"
@@ -35,41 +36,41 @@ INCLUDE_ASM("_Unknown/tu_0018F020", func_00190780);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00190878);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C28__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C28__7cReplay);
 #ifdef SKIP_ASM
-void cAIUnknown40::func_00190C28()
+void cReplay::func_00190C28()
 {
     Unknown5C[Unknown24].func_001953C8();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C40__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C40__7cReplay);
 #ifdef SKIP_ASM
-int cAIUnknown40::func_00190C40()
+int cReplay::func_00190C40()
 {
     return Unknown5C[Unknown24].func_00194D78();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C70__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C70__7cReplay);
 #ifdef SKIP_ASM
-void cAIUnknown40::func_00190C70()
+void cReplay::func_00190C70()
 {
     Unknown5C[Unknown24].func_001950B8();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C88__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00190C88__7cReplay);
 #ifdef SKIP_ASM
-int cAIUnknown40::func_00190C88()
+int cReplay::func_00190C88()
 {
     return Unknown5C[Unknown24].func_001951D0();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190CB8__12cAIUnknown40i);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00190CB8__7cReplayi);
 #ifdef SKIP_ASM
-int cAIUnknown40::func_00190CB8(int arg)
+int cReplay::func_00190CB8(int arg)
 {
     if (Unknown5C[Unknown24].func_001951F8()) {
         if (Unknown5C[Unknown24].func_00195340(arg)) {
@@ -81,9 +82,9 @@ int cAIUnknown40::func_00190CB8(int arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190D40__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00190D40__7cReplay);
 #ifdef SKIP_ASM
-void cAIUnknown40::func_00190D40()
+void cReplay::func_00190D40()
 {
     for (int i = 0; i < 4; i++) {
         Unknown5C[i].func_00194D18(i);
@@ -91,9 +92,9 @@ void cAIUnknown40::func_00190D40()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190D88__12cAIUnknown40i);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00190D88__7cReplayi);
 #ifdef SKIP_ASM
-cReplayFrame* cAIUnknown40::func_00190D88(int index)
+cReplayFrame* cReplay::func_00190D88(int index)
 {
     cReplayFrame* frame = Unknown00;
     while (index && frame) {
@@ -112,9 +113,9 @@ INCLUDE_ASM("_Unknown/tu_0018F020", func_00190EE8);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00190F58);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190FC0__12cAIUnknown40P12cReplayFrame);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00190FC0__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
-int cAIUnknown40::func_00190FC0(cReplayFrame* frame)
+int cReplay::func_00190FC0(cReplayFrame* frame)
 {
     int index = 0;
     for (cReplayFrame* p = Unknown00; p; p = p->Next) {
@@ -127,9 +128,9 @@ int cAIUnknown40::func_00190FC0(cReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00190FF0__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00190FF0__7cReplay);
 #ifdef SKIP_ASM
-int cAIUnknown40::func_00190FF0()
+int cReplay::func_00190FF0()
 {
     if (!Unknown10) {
         return 0;
@@ -142,9 +143,9 @@ int cAIUnknown40::func_00190FF0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191038__12cAIUnknown40P12cReplayFrame);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00191038__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
-int cAIUnknown40::func_00191038(cReplayFrame* frame)
+int cReplay::func_00191038(cReplayFrame* frame)
 {
     int index = 0;
     for (cReplayFrame* p = Unknown00; p; p = p->Next) {
@@ -159,9 +160,9 @@ int cAIUnknown40::func_00191038(cReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191078__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00191078__7cReplay);
 #ifdef SKIP_ASM
-int cAIUnknown40::func_00191078()
+int cReplay::func_00191078()
 {
     if (!Unknown10) {
         return 0;
@@ -176,9 +177,9 @@ int cAIUnknown40::func_00191078()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_001910C0__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_001910C0__7cReplay);
 #ifdef SKIP_ASM
-int cAIUnknown40::func_001910C0()
+int cReplay::func_001910C0()
 {
     cReplayFrame* last = Unknown10;
     if (!last) {
@@ -201,32 +202,32 @@ INCLUDE_ASM("_Unknown/tu_0018F020", func_00191190);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_001911E0);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191230__FP12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", endReplay__7cReplay);
 #ifdef SKIP_ASM
-void func_00191230(cAIUnknown40* net)
+void cReplay::endReplay()
 {
-    if (!net->Unknown50 && !net->Unknown4C) {
-        net->func_00192458();
+    if (!EndReplay && !Loaded) {
+        func_00192458();
     }
-    net->Unknown50 = 1;
+    EndReplay = 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191278__FP12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", startRace__7cReplay);
 #ifdef SKIP_ASM
-void func_00191278(cAIUnknown40* net)
+void cReplay::startRace()
 {
-    if (net->Unknown20 == 10) {
-        net->Unknown20 = 11;
+    if (State == 10) {
+        State = 11;
     }
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00191298);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191728__12cAIUnknown40P12cReplayFrame);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00191728__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
-void cAIUnknown40::func_00191728(cReplayFrame* frame)
+void cReplay::func_00191728(cReplayFrame* frame)
 {
     if (frame->Prev && frame->Next && frame->Next->Next && !frame->Unknown1C && !frame->Unknown18) {
         func_0018EFA0(frame);
@@ -236,9 +237,9 @@ void cAIUnknown40::func_00191728(cReplayFrame* frame)
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00191778);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191820__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00191820__7cReplay);
 #ifdef SKIP_ASM
-cReplayFrame* cAIUnknown40::func_00191820()
+cReplayFrame* cReplay::func_00191820()
 {
     return Unknown10->Prev ? Unknown10->Prev : Unknown10;
 }
@@ -254,7 +255,7 @@ INCLUDE_ASM("_Unknown/tu_0018F020", func_00191B18);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00191B60);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00191BE0__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00191BE0__7cReplay);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00191CA0);
 
@@ -264,7 +265,7 @@ INCLUDE_ASM("_Unknown/tu_0018F020", func_00191D88);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00191EB0);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192058__12cAIUnknown40iP12cReplayFrame);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00192058__7cReplayiP12cReplayFrame);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00192178);
 
@@ -272,10 +273,10 @@ INCLUDE_ASM("_Unknown/tu_0018F020", func_001921E0);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_001922A8);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192458__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00192458__7cReplay);
 #ifdef SKIP_ASM
 // 72.8%, see doc/problematic_functions.md
-void cAIUnknown40::func_00192458()
+void cReplay::func_00192458()
 {
     cUnknown193118** p = Unknown3920;
     int n = 3;
@@ -353,10 +354,10 @@ INCLUDE_ASM("_Unknown/tu_0018F020", updateControlCmd__12cReplayCacheRUi);
 bool cReplayCache::updateControlCmd(unsigned int& cmd)
 {
     bool ret = false;
-    switch (D_00337C58->Unknown730->Unknown40->Unknown20) {
+    switch (D_00337C58->Unknown730->Unknown40->State) {
     case 0:
-        if (D_00337C58->Unknown730->Unknown40->Unknown50 || D_00337C58->Unknown730->Unknown40->Unknown4C
-            || D_00337C58->Unknown730->Unknown40->Unknown40) {
+        if (D_00337C58->Unknown730->Unknown40->EndReplay || D_00337C58->Unknown730->Unknown40->Loaded
+            || D_00337C58->Unknown730->Unknown40->ReplayError) {
             break;
         }
         addControlCmd(cmd);
@@ -388,8 +389,8 @@ INCLUDE_ASM("_Unknown/tu_0018F020", addCmdFrame__12cReplayCacheRCUi);
 void cReplayCache::addCmdFrame(const unsigned int& cmd)
 {
     if (RecordCursor >= 0x1999) {
-        D_00337C58->Unknown730->Unknown40->Unknown40 = 1;
-        D_00337C58->Unknown730->Unknown40->Unknown3C = 180;
+        D_00337C58->Unknown730->Unknown40->ReplayError = 1;
+        D_00337C58->Unknown730->Unknown40->ShowError = 180;
     } else {
         Counts[RecordCursor] = 1;
         Commands[RecordCursor] = cmd;
@@ -498,7 +499,7 @@ INCLUDE_ASM("_Unknown/tu_0018F020", write__14cBxReplayFramePCci);
 // Appends to the block; a write that doesn't fit marks the replay as failed instead.
 void cBxReplayFrame::write(const char* data, int size)
 {
-    cAIUnknown40* replay = D_00337C58->Unknown730->Unknown40;
+    cReplay* replay = D_00337C58->Unknown730->Unknown40;
     if (!replay->Unknown58) {
         if (replay->Unknown0C - (WriteData - Block) < size) {
             replay->Unknown58 = 1;
@@ -695,26 +696,26 @@ INCLUDE_ASM("_Unknown/tu_0018F020", func_00193B00);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00193BD0);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193C68__12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", startAutoReplay__7cReplay);
 #ifdef SKIP_ASM
-void cAIUnknown40::func_00193C68()
+void cReplay::startAutoReplay()
 {
-    if (!Unknown54 && Unknown20 != 9) {
-        Unknown20 = 9;
+    if (!AutoReplay && State != 9) {
+        State = 9;
         D_00343050->func_00210A38();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00193C98__FP12cAIUnknown40);
+INCLUDE_ASM("_Unknown/tu_0018F020", stopAutoReplay__7cReplay);
 #ifdef SKIP_ASM
-void func_00193C98(cAIUnknown40* net)
+void cReplay::stopAutoReplay()
 {
-    if (net->Unknown54) {
-        net->func_00191BE0();
+    if (AutoReplay) {
+        func_00191BE0();
         D_00343050->func_00210B50();
     }
-    net->Unknown20 = 13;
+    State = 13;
 }
 #endif
 

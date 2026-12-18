@@ -74,7 +74,7 @@ INCLUDE_ASM("ai/ai", func_00110F28__3cAIi);
 #ifdef SKIP_ASM
 int cAI::func_00110F28(int arg)
 {
-    if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->Unknown4C) {
+    if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->Loaded) {
         return arg == D_0032E5EC;
     }
     tAIUnknownTable* table = &D_0032B390;
@@ -187,8 +187,8 @@ INCLUDE_ASM("ai/ai", func_00111738__3cAIi);
 void cAI::func_00111738(int arg)
 {
     if (D_00337C58->Unknown730->Unknown40) {
-        func_00191230(D_00337C58->Unknown730->Unknown40);
-        if (D_00337C58->Unknown730->Unknown40->Unknown4C) {
+        D_00337C58->Unknown730->Unknown40->endReplay();
+        if (D_00337C58->Unknown730->Unknown40->Loaded) {
             setAIState(AIS_ReplayEndRace);
             return;
         }
