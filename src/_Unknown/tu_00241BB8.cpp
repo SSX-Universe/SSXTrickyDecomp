@@ -474,7 +474,7 @@ int cFirstLoad::unknownSlot10()
     if (func_002C6108(Unknown08) == 1) {
         void* data;
         func_002C6160(Unknown08, &data, 0);
-        Unknown40C = D_00337C58->Unknown724->func_001E10B8(func_002C266C(data, 0), "spla", 0);
+        Unknown40C = D_00337C58->Unknown724->AddTexture(reinterpret_cast<const SHAPE*>(func_002C266C(data, 0)), "spla", GM_TEXTYPE_DYNAMIC);
         REAL__MEM_free(data);
         return 1;
     }

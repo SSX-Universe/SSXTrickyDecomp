@@ -6,12 +6,35 @@
 #include "math/matrix.h"
 
 class cPS2TexMan;
+class cFont;
+class cGridMesh;
+struct t2Vector;
+struct tARGB;
+struct tBxVertex;
 
 // How the picture is fitted to the TV (SSX 3's, from the PSP names).
 enum GMDisplayFormat {
     GM_FULLSCREEN = 0,
     GM_WIDESCREEN = 1,
     GM_ANIMORPHIC = 2,
+};
+
+// How a texture added to the graphics manager is held (SSX 3's, from the PSP names).
+enum eGMTexLockType {
+    GM_TEXTYPE_DYNAMIC = 0,
+    GM_TEXTYPE_LOCKED = 1,
+    GM_TEXTYPE_LOCKED8H = 2,
+    GM_TEXTYPE_WINDOW = 3,
+    GM_TEXTYPE_VRAM = 4,
+};
+
+// An image's header, the pixels following it (EA's SHAPE; SSX 3's stand-in). Only what AddTexture reads is declared.
+struct SHAPE {
+    /* 0x00 */ int Unknown00; // its low byte is the pixel type, the rest the offset of the next image (the palette)
+    /* 0x04 */ short width;
+    /* 0x06 */ short height;
+    /* 0x08 */ char Unknown08[0x4];
+    /* 0x0C */ unsigned int Unknown0C; // the top four bits are the mip level count
 };
 
 // The display format the TV is set to (SSX 3 name, size 0x14).
@@ -141,6 +164,12 @@ struct tDrawState {
     /* 0x18 */ void* Unknown18; // kept across a push of the draw state
 };
 
+// The two lighting matrices SetLightMats takes (SSX 3's name; no other member known).
+struct tLightMats {
+    /* 0x00 */ t4Matrix Matrix0;
+    /* 0x40 */ t4Matrix Matrix1;
+};
+
 // One entry of the viewport stack (0x34 bytes; the PS2 build of SSX 3 has a larger one).
 struct tViewportEntry {
     /* 0x00 */ int Orthographic; // 1 after SetViewportOrthographic, 0 after SetViewportPerspective
@@ -164,8 +193,8 @@ struct tViewportEntry {
 class cPS2GraphicsMan : public cGraphicsMan {
 public:
     virtual ~cPS2GraphicsMan();
-    virtual void func_001DBAD8(); // slot 1 (signature unknown, declared to keep the vtable order)
-    virtual void func_001DC168(); // slot 2 (signature unknown, declared to keep the vtable order)
+    virtual void Init();                                       // slot 1
+    virtual void Purge();                                      // slot 2
     virtual void* func_001EA068();                             // slot 3
     virtual bool SetDisplayMode(int mode);                     // slot 4
     virtual int SetDisplayMode(int width, int height, int colourBits, int zBits); // slot 5
@@ -185,35 +214,37 @@ public:
     virtual void SetViewportWindow(const tViewportWindow& window); // slot 19
     virtual void SetViewportPerspective(float fov, float nearZ, float farZ); // slot 20
     virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ); // slot 21
-    virtual void func_001DCC10(); // slot 22 (signature unknown, declared to keep the vtable order)
+    virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 22
     virtual tViewportWindow GetViewportWindow();               // slot 23
     virtual float GetViewportFOV();                            // slot 24
     virtual void GetViewportPerspective(float& fov, float& nearZ, float& farZ); // slot 25
     virtual void PushView();                                   // slot 26
     virtual void PopView();                                    // slot 27
-    virtual void func_001E99A8(); // slot 28 (signature unknown, declared to keep the vtable order)
+    virtual void SetView(float xAngle, float zAngle, float yAngle, const t4Vector& position); // slot 28
     virtual void SetView(const t4Matrix& view);                // slot 29
     virtual const t4Matrix& GetView();                         // slot 30
-    virtual void func_001E98F0(); // slot 31 (signature unknown, declared to keep the vtable order)
+    virtual void AppendView(const t4Matrix& view);             // slot 31
     virtual void IdentityView();                               // slot 32
-    virtual void func_001E9880(); // slot 33 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E9708(); // slot 34 (signature unknown, declared to keep the vtable order)
+    virtual void TranslateView(const t4Vector& translation);   // slot 33
+    virtual void RotateView(float angle, const t4Vector& axis); // slot 34
     virtual void SetTVDisplayFormat(GMDisplayFormat format);   // slot 35
     virtual void SetTVDisplayFormat(const tTVDisplayFormat& format); // slot 36
     virtual const tTVDisplayFormat& GetTVDisplayFormat();      // slot 37
     virtual void func_001E1088(int value); // slot 38 (loading screens call it with 0x10)
     virtual void func_001E1090(); // slot 39 (signature unknown, declared to keep the vtable order)
     virtual void func_001E10B0(); // slot 40 (signature unknown, declared to keep the vtable order)
-    virtual int func_001E10B8(int handle, const char* name, int flags); // slot 41 (loading screens call it with a picture)
-    virtual void func_001E1188(); // slot 42 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E11D0(); // slot 43 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E1358(); // slot 44 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E1648(); // slot 45 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E14B8(); // slot 46 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E1510(); // slot 47 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E1668(); // slot 48 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E16F0(); // slot 49 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E1710(); // slot 50 (signature unknown, declared to keep the vtable order)
+    virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType); // slot 41
+    virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
+                           unsigned int mipLevels, int texelFormat, int clutFormat, const char* clut,
+                           eGMTexLockType lockType); // slot 42 (SSX 3's has two more arguments)
+    virtual void SetNewTextureData(int textureId, const SHAPE* shape); // slot 43
+    virtual void SetNewTextureData(int textureId, const char* data, const char* clut); // slot 44
+    virtual void AddLockedFrameTexture(int width, int height, int texelFormat); // slot 45 (void: retail doesn't tail-call the texture manager)
+    virtual bool LockFrameToTexture(int textureId, bool flag); // slot 46 (flag is unused)
+    virtual bool RestoreFrameLock();                           // slot 47
+    virtual void ShadowClearLockTexture(int textureId, const tARGB& colour); // slot 48
+    virtual unsigned int GetTextureWidth(int textureId);       // slot 49
+    virtual unsigned int GetTextureHeight(int textureId);      // slot 50
     virtual void func_001E9698();                              // slot 51: pushes a copy of the draw state
     virtual void func_001E9670();                              // slot 52: pops the draw state stack
     virtual void func_001E9628(); // slot 53 (signature unknown, declared to keep the vtable order)
@@ -229,14 +260,17 @@ public:
     virtual void func_001E91E8(int mode);                      // slot 63
     virtual unsigned char func_001EA008();                     // slot 64
     virtual unsigned char func_001E9FF8();                     // slot 65
-    virtual void func_001E9098(); // slot 66 (signature unknown, declared to keep the vtable order)
-    virtual void func_001DE7C8(); // slot 67 (signature unknown, declared to keep the vtable order)
-    virtual void func_001DECF0(); // slot 68 (signature unknown, declared to keep the vtable order)
+    virtual void SetLightMats(const tLightMats& mats);         // slot 66
+    virtual void DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unknown); // slot 67
+    virtual cGridMesh* CreateGridMesh(int width, int height, int flags); // slot 68
     virtual void func_001DEE58(); // slot 69 (signature unknown, declared to keep the vtable order)
     virtual void func_001E3260(); // slot 70 (signature unknown, declared to keep the vtable order)
-    virtual void func_001DD5C8(); // slot 71 (signature unknown, declared to keep the vtable order)
-    virtual void func_001DD9F8(); // slot 72 (signature unknown, declared to keep the vtable order)
-    virtual void func_001DE0E0(); // slot 73 (signature unknown, declared to keep the vtable order)
+    virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
+                            const tARGB& colour); // slot 71
+    virtual void DrawString3D(cFont& font, float x, float y, const char* text, float scaleX, float scaleY, float scaleU,
+                              float scaleV, const tARGB& colour, float z); // slot 72 (argument order is SSX 3's)
+    virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* text, float scaleX, float scaleY,
+                              float scaleU, float scaleV, const tARGB& colour, float z); // slot 73
     virtual void func_001E2A60(); // slot 74 (signature unknown, declared to keep the vtable order)
     virtual void func_001E2E60(); // slot 75 (signature unknown, declared to keep the vtable order)
     virtual void func_001E3A98(); // slot 76 (signature unknown, declared to keep the vtable order)
@@ -268,24 +302,33 @@ public:
     void func_001E93B8(int value, int value2);
     void SetScreenBrightness(float brightness);
     int GetBufferBlocks(int width, int height, int psm, int zpsm); // GS memory for the buffers, in blocks
+    bool IsZFormatCompatible(int frameFormat, int zFormat);
+    void AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag); // queues a packet with the current draw state
+    void EnumerateDisplayModes(); // names each display mode "WxHxBPP (size k)"
     void SetRGBScale(const tRGB& colour);
     tRGB GetRGBScale();
     void func_001DEA88();
     void func_001DEB40(tGraphicsNode* node, int list);
     void func_001DEBD0(tGraphicsNode* node);
     void func_001DEC38(int force);
-    int func_001E06E0(unsigned int a, unsigned int b, unsigned int c, unsigned int d, int e, bool f, int g);
-    int func_001E8F28(const t4Vector& point);
+    // Sets the display up from one mode's values. SSX 3's takes the display size and format and a DTV flag too.
+    bool ApplyDisplayMode(unsigned int frameWidth, unsigned int frameHeight, unsigned int frameFormat, unsigned int zFormat,
+                          short resetMode, short interlace, short fieldMode);
+    int projOutCode(const t4Vector& point); // the clip outcode of a point already in clip space
     void func_001E9F48(int value);
     void func_001E9F50(int value);
     void func_001E9F58(int value);
     int func_001E9FC0();
     int func_001E9FC8();
     int func_001E9FD0();
-    void func_001E9FD8(int value);
+    void SetMinFlipWait(int wait); // GS interrupts to wait for while KickState is 4
     void* func_001E9FE0();
-    void func_001E3FE0(); // DMA interrupt work (state 4 -> 5 after Unknown6F0 calls)
-    void func_001E4060(); // GS interrupt work (state 1 -> 2, 3 -> 4)
+    void OnGSInterrupt();  // counts GS interrupts; state 4 -> 5 after MinFlipWait of them
+    void OnDMAInterrupt(); // state 1 -> 2, 3 -> 4
+    void RunDmaKickThread();
+    void FlipDisplayBuffers(bool enable1, bool waitVsync);
+    void PageFlip(bool flag);
+    static void RenderThreadEntry(void* arg); // the render thread's entry (arg is the manager)
     void func_001E91A0(unsigned char value, int selector);
 
     // Out-of-line copies of inline members (no vtable slot).
@@ -326,7 +369,8 @@ public:
     /* 0x66C */ unsigned int RGBScale[3]; // 128 is 1.0
     /* 0x678 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
     /* 0x67C */ float FilterBrightness;  // clamped to 0..2
-    /* 0x680 */ char Unknown680[0x10];
+    /* 0x680 */ unsigned long* VifPtr; // where the next packet goes
+    /* 0x684 */ char Unknown684[0xC];
     /* 0x690 */ int CurrentVifBuf;
     /* 0x694 */ char Unknown694[0xC];
     /* 0x6A0 */ int Unknown6A0;
@@ -338,19 +382,26 @@ public:
     /* 0x6D4 */ int Unknown6D4;
     /* 0x6D8 */ volatile int KickState;
     /* 0x6DC */ volatile int VifBufState[2];
-    /* 0x6E4 */ char Unknown6E4[0xC];
-    /* 0x6F0 */ int Unknown6F0;
-    /* 0x6F4 */ int Unknown6F4;
-    /* 0x6F8 */ char Unknown6F8[0x8];
-    /* 0x700 */ int Unknown700; // semaphore id
-    /* 0x704 */ char Unknown704[0x1020];
+    /* 0x6E4 */ int ActiveVifBuf; // the packet buffer being sent (RunDmaKickThread)
+    /* 0x6E8 */ int ReadyVifBuf; // the packet buffer queued next
+    /* 0x6EC */ unsigned int ReadyVifChain; // its packet chain start
+    /* 0x6F0 */ int MinFlipWait; // GS interrupts to wait for while KickState is 4
+    /* 0x6F4 */ int FlipWaitCount; // GS interrupts counted so far
+    /* 0x6F8 */ int IntcHandlerId; // the GS interrupt handler
+    /* 0x6FC */ int DmacHandlerId; // the DMA channel 1 handler
+    /* 0x700 */ int SemaId; // signalled from the interrupt handlers
+    /* 0x704 */ int FrameSemaId; // a semaphore guarding the frame hand-over
+    /* 0x708 */ int ThreadId; // the render thread
+    /* 0x70C */ char Unknown70C[0x1018];
     /* 0x1724 */ unsigned int ScreenClearColour; // 0x00BBGGRR
     /* 0x1728 */ char Unknown1728[0x88];
     /* 0x17B0 */ t4Vector ScreenMin;
     /* 0x17C0 */ t4Vector ScreenMax;
     /* 0x17D0 */ int NetMatrixValid;
     /* 0x17D4 */ tTVDisplayFormat mTVDisplayFormat;
-    /* 0x17E8 */ char Unknown17E8[0x88];
+    /* 0x17E8 */ char Unknown17E8[0x8];
+    /* 0x17F0 */ t4Matrix LightMatrix0;
+    /* 0x1830 */ t4Matrix LightMatrix1;
     /* 0x1870 */ tGraphicsNode Nodes[64];
     /* 0x1D70 */ tGraphicsNode* ListHeads[3];
     /* 0x1D7C */ int ListCounts[3];

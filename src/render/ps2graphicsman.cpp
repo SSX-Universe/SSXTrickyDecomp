@@ -1,6 +1,8 @@
 #include "common.h"
 #include "render/ps2graphicsman.h"
+#include "render/bxps2tex.h"
 #include "eekernel.h"
+#include <stdio.h>
 
 // Clamps value to low..high.
 static inline float bracket(float low, float value, float high)
@@ -24,7 +26,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001DB9B0);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DB9F0);
 
-INCLUDE_ASM("render/ps2graphicsman", bxCreateGraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", construct__12cGraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", _$_12cGraphicsMan);
 #ifdef SKIP_ASM
@@ -33,9 +35,9 @@ cGraphicsMan::~cGraphicsMan()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", cPS2GraphicsMan__Init);
+INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", cPS2GraphicsMan__Exit);
+INCLUDE_ASM("render/ps2graphicsman", Purge__15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", GetDisplayMode__15cPS2GraphicsManiiii);
 #ifdef SKIP_ASM
@@ -90,8 +92,8 @@ bool cPS2GraphicsMan::SetDisplayMode(int mode)
         return true;
     }
     tDisplayMode* displayMode = &DisplayModes[mode];
-    func_001E06E0(displayMode->FrameWidth, displayMode->FrameHeight, displayMode->FramePSM, displayMode->ZPSM, 0,
-                  displayMode->Unknown90 != 0, 0);
+    ApplyDisplayMode(displayMode->FrameWidth, displayMode->FrameHeight, displayMode->FramePSM, displayMode->ZPSM, 0,
+                     displayMode->Unknown90 != 0, 0);
     CurrentDisplayMode = mode;
     func_001E1090();
     return true;
@@ -111,7 +113,7 @@ void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& fa
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DC3E0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DCC10);
+INCLUDE_ASM("render/ps2graphicsman", SetViewportZBias__15cPS2GraphicsManfRC8t4Vector);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DCE08);
 
@@ -146,13 +148,13 @@ void cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat format)
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DD4F0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DD5C8);
+INCLUDE_ASM("render/ps2graphicsman", DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorT2T2RC5tARGB);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DD9F8);
+INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCcffffRC5tARGBf);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DE0E0);
+INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCUsffffRC5tARGBf);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DE7C8);
+INCLUDE_ASM("render/ps2graphicsman", DrawMenuStrip__15cPS2GraphicsManiPC9tBxVertexi);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DEA88__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -237,7 +239,7 @@ void cPS2GraphicsMan::func_001DEC38(int force)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DECF0);
+INCLUDE_ASM("render/ps2graphicsman", CreateGridMesh__15cPS2GraphicsManiii);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DEE58);
 
@@ -253,7 +255,28 @@ INCLUDE_ASM("render/ps2graphicsman", func_001DFE30);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DFF88);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E04B8);
+INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// The display mode table (Tricky has one mode; SSX 3's has eight).
+extern tDisplayMode modes[];
+
+// 77%, see doc/problematic_functions.md
+// Names each mode "WxHxBPP (size k)".
+void cPS2GraphicsMan::EnumerateDisplayModes()
+{
+    NumDisplayModes = 1;
+    DisplayModes = modes;
+    tDisplayMode* mode = modes;
+    int i = 0;
+    do {
+        int bpp = mode->FramePSM == 2 ? 16 : (mode->FramePSM == 1 ? 24 : 32);
+        float size = (GetBufferBlocks(mode->FrameWidth, mode->FrameHeight, mode->FramePSM, mode->ZPSM) << 8) / 1024.0f;
+        sprintf(mode->Name, "%dx%dx%d (%.2fk)", mode->FrameWidth, mode->FrameHeight, bpp, size);
+        i++;
+        mode++;
+    } while (i < NumDisplayModes);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetBufferBlocks__15cPS2GraphicsManiiii);
 #ifdef SKIP_ASM
@@ -296,9 +319,34 @@ int cPS2GraphicsMan::GetBufferBlocks(int width, int height, int psm, int zpsm)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E0680);
+INCLUDE_ASM("render/ps2graphicsman", IsZFormatCompatible__15cPS2GraphicsManii);
+#ifdef SKIP_ASM
+// GS formats: 32-, 24- and 16S-bit colour go with a 32-, 24- or 16S-bit z buffer, 16-bit colour with a 16-bit one.
+bool cPS2GraphicsMan::IsZFormatCompatible(int frameFormat, int zFormat)
+{
+    switch (frameFormat) {
+    case 0x00:
+    case 0x01:
+    case 0x0A:
+    case 0x30:
+    case 0x31:
+    case 0x3A:
+        if (zFormat == 0x30 || zFormat == 0x31 || zFormat == 0x3A) {
+            return true;
+        }
+        break;
+    case 0x02:
+    case 0x32:
+        if (zFormat == 0x32) {
+            return true;
+        }
+        break;
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E06E0__15cPS2GraphicsManUiUiUiUiibi);
+INCLUDE_ASM("render/ps2graphicsman", ApplyDisplayMode__15cPS2GraphicsManUiUiUiUisss);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E09E0);
 
@@ -360,25 +408,90 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E1090);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E10B0);
 
-INCLUDE_ASM("render/ps2graphicsman", cPS2GraphicsMan__GsAlloc);
+INCLUDE_ASM("render/ps2graphicsman", AddTexture__15cPS2GraphicsManPC5SHAPEPCc14eGMTexLockType);
+#ifdef SKIP_ASM
+// Makes a texture from a shape: 4 bit shapes take their palette from the image that follows them.
+int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType)
+{
+    int texelFormat = 0;
+    int clutFormat = 0;
+    const char* clut = 0;
+    switch (static_cast<unsigned int>(*reinterpret_cast<const unsigned char*>(shape))) {
+    case 2: {
+        texelFormat = 4;
+        const char* palette = (shape->Unknown00 & 0xFFFFFF00) ? reinterpret_cast<const char*>(shape) + (shape->Unknown00 >> 8) : 0;
+        clut = palette + 0x10;
+        clutFormat = 1;
+        break;
+    }
+    case 3:
+        texelFormat = 2;
+        break;
+    case 5:
+        texelFormat = 0;
+        break;
+    }
+    return AddTexture(reinterpret_cast<const char*>(shape) + 0x10, name, shape->width, shape->height,
+                      shape->Unknown0C >> 28, texelFormat, clutFormat, clut, lockType);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1188);
+INCLUDE_ASM("render/ps2graphicsman", AddTexture__15cPS2GraphicsManPCcT1UiUiUiiiT114eGMTexLockType);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
+                                unsigned int mipLevels, int texelFormat, int clutFormat, const char* clut,
+                                eGMTexLockType lockType)
+{
+    return mTexMan->AddTexture(data, width, height, mipLevels, texelFormat, name, clut, clutFormat, lockType);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E11D0);
+INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPC5SHAPE);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1358);
+INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPCcT2);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E14B8);
+INCLUDE_ASM("render/ps2graphicsman", LockFrameToTexture__15cPS2GraphicsManib);
+#ifdef SKIP_ASM
+// Points the GS at a texture so later drawing goes into it.
+bool cPS2GraphicsMan::LockFrameToTexture(int textureId, bool flag)
+{
+    unsigned long* start = VifPtr;
+    mTexMan->AddFrameTargetPacket(textureId, VifPtr);
+    unsigned long* end = VifPtr;
+    VifPtr += 2;
+    AddDMAToWorld(start, end, false);
+    return true;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1510);
+INCLUDE_ASM("render/ps2graphicsman", RestoreFrameLock__15cPS2GraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1648);
+INCLUDE_ASM("render/ps2graphicsman", AddLockedFrameTexture__15cPS2GraphicsManiii);
+#ifdef SKIP_ASM
+// 17.5%, see doc/problematic_functions.md
+void cPS2GraphicsMan::AddLockedFrameTexture(int width, int height, int texelFormat)
+{
+    mTexMan->AddLockedFrameTexture(width, height, texelFormat);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1668);
+INCLUDE_ASM("render/ps2graphicsman", ShadowClearLockTexture__15cPS2GraphicsManiRC5tARGB);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E16F0);
+INCLUDE_ASM("render/ps2graphicsman", GetTextureWidth__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+unsigned int cPS2GraphicsMan::GetTextureWidth(int textureId)
+{
+    return mTexMan->Textures[textureId].Width;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1710);
+INCLUDE_ASM("render/ps2graphicsman", GetTextureHeight__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
+{
+    return mTexMan->Textures[textureId].Height;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E1730);
 
@@ -404,30 +517,30 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E3260);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E3A98);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E3FA8);
+INCLUDE_ASM("render/ps2graphicsman", GSInterruptHandler__FiPvT1);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E3FE0__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", OnGSInterrupt__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_001E3FE0()
+void cPS2GraphicsMan::OnGSInterrupt()
 {
-    Unknown6F4++;
-    if (KickState == 4 && Unknown6F4 >= Unknown6F0) {
+    FlipWaitCount++;
+    if (KickState == 4 && FlipWaitCount >= MinFlipWait) {
         KickState = 5;
-        Unknown6F4 = 0;
-        iSignalSema(Unknown700);
+        FlipWaitCount = 0;
+        iSignalSema(SemaId);
     }
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E4028);
+INCLUDE_ASM("render/ps2graphicsman", DMAInterruptHandler__FiPvT1);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E4060__15cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", OnDMAInterrupt__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_001E4060()
+void cPS2GraphicsMan::OnDMAInterrupt()
 {
     if (KickState == 1) {
         KickState = 2;
-        iSignalSema(Unknown700);
+        iSignalSema(SemaId);
     } else if (KickState == 3) {
         KickState = 4;
     }
@@ -453,11 +566,18 @@ bool cPS2GraphicsMan::IsFrameReady()
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E40F0__15cPS2GraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E4120);
+INCLUDE_ASM("render/ps2graphicsman", RenderThreadEntry__15cPS2GraphicsManPv);
+#ifdef SKIP_ASM
+// 17.5%, see doc/problematic_functions.md
+void cPS2GraphicsMan::RenderThreadEntry(void* arg)
+{
+    static_cast<cPS2GraphicsMan*>(arg)->RunDmaKickThread();
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E4140);
+INCLUDE_ASM("render/ps2graphicsman", RunDmaKickThread__15cPS2GraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E4288);
+INCLUDE_ASM("render/ps2graphicsman", FlipDisplayBuffers__15cPS2GraphicsManbb);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E4E20);
 
@@ -525,9 +645,9 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E81F8);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E8210);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E85B0);
+INCLUDE_ASM("render/ps2graphicsman", ComputeNetMatrix__15cPS2GraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E8838);
+INCLUDE_ASM("render/ps2graphicsman", AddDMAToWorld__15cPS2GraphicsManPUlT1b);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E88C8);
 
@@ -637,9 +757,15 @@ void cPS2GraphicsMan::SetScreenClearColour(const tRGB& colour)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E8EA0);
+INCLUDE_ASM("render/ps2graphicsman", PageFlip__15cPS2GraphicsManb);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::PageFlip(bool flag)
+{
+    FlipDisplayBuffers(flag, true);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E8EA8);
+INCLUDE_ASM("render/ps2graphicsman", WaitVSync__15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", GetCurrentField__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -649,10 +775,10 @@ int cPS2GraphicsMan::GetCurrentField()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E8F28__15cPS2GraphicsManRC8t4Vector);
+INCLUDE_ASM("render/ps2graphicsman", projOutCode__15cPS2GraphicsManRC8t4Vector);
 #ifdef SKIP_ASM
 // 98%, see doc/problematic_functions.md
-int cPS2GraphicsMan::func_001E8F28(const t4Vector& point)
+int cPS2GraphicsMan::projOutCode(const t4Vector& point)
 {
     int code = 0;
     if (point.Vector.X < ScreenMin.Vector.X) {
@@ -688,7 +814,15 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E9038);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E9068);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E9098);
+INCLUDE_ASM("render/ps2graphicsman", SetLightMats__15cPS2GraphicsManRC10tLightMats);
+#ifdef SKIP_ASM
+// 78%, see doc/problematic_functions.md
+void cPS2GraphicsMan::SetLightMats(const tLightMats& mats)
+{
+    LightMatrix0 = mats.Matrix0;
+    LightMatrix1 = mats.Matrix1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", IsRenderIdle__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -706,7 +840,7 @@ bool cPS2GraphicsMan::IsRenderReady()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E9128);
+INCLUDE_ASM("render/ps2graphicsman", CalcSortZ__15cPS2GraphicsManRC8t4Vector);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E91A0__15cPS2GraphicsManUci);
 #ifdef SKIP_ASM
@@ -933,9 +1067,9 @@ void cPS2GraphicsMan::func_001E9698()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E9708);
+INCLUDE_ASM("render/ps2graphicsman", RotateView__15cPS2GraphicsManfRC8t4Vector);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E9880);
+INCLUDE_ASM("render/ps2graphicsman", TranslateView__15cPS2GraphicsManRC8t4Vector);
 
 INCLUDE_ASM("render/ps2graphicsman", IdentityView__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -947,7 +1081,7 @@ void cPS2GraphicsMan::IdentityView()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E98F0);
+INCLUDE_ASM("render/ps2graphicsman", AppendView__15cPS2GraphicsManRC8t4Matrix);
 
 INCLUDE_ASM("render/ps2graphicsman", GetView__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -967,7 +1101,7 @@ void cPS2GraphicsMan::SetView(const t4Matrix& view)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E99A8);
+INCLUDE_ASM("render/ps2graphicsman", SetView__15cPS2GraphicsManfffRC8t4Vector);
 
 INCLUDE_ASM("render/ps2graphicsman", PopView__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -1102,11 +1236,11 @@ int cPS2GraphicsMan::func_001E9FD0()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E9FD8__15cPS2GraphicsMani);
+INCLUDE_ASM("render/ps2graphicsman", SetMinFlipWait__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_001E9FD8(int value)
+void cPS2GraphicsMan::SetMinFlipWait(int wait)
 {
-    Unknown6F0 = value;
+    MinFlipWait = wait;
 }
 #endif
 
