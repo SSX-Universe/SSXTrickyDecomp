@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,098 | 30.48% |
-| Partial | 288 | 4.18% |
-| Not started | 4,498 | 65.34% |
+| Matching | 2,121 | 30.81% |
+| Partial | 296 | 4.30% |
+| Not started | 4,467 | 64.89% |
 | **Total** | **6,884** | |
 
-Code matched: 105,240 of 1,607,280 bytes (6.55%).
+Code matched: 107,712 of 1,607,280 bytes (6.70%).
 
 Not counted above: 2,317 functions (548,984 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -54,6 +54,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `object/railmannode` |  | 30 | 8 | 168 | 206 |
 | `input/ps2pad` |  | 29 | 6 | 1 | 36 |
 | `bx/appman` |  | 31 | 1 | 25 | 57 |
+| `sound/icepick/worldtriggermanager` |  | 23 | 8 | 5 | 36 |
 | `sound/crowdsys` |  | 19 | 9 | 4 | 32 |
 | `sound/streamsys` |  | 21 | 6 | 1 | 28 |
 | `ai/aistate` |  | 20 | 6 | 7 | 33 |
@@ -3184,7 +3185,41 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `sound/icepick/worldtriggermanager`
 
-0 matching, 0 partial, 36 not started (36 total)
+23 matching, 8 partial, 5 not started (36 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldTriggerManager::AddHitObject(int)` | Matching | 100.00% | 104 |
+| `cWorldTriggerManager::AfterCollisionTrigger(int)` | Matching | 100.00% | 48 |
+| `cWorldTriggerInstance::CrowdTrigger(int)` | Matching | 100.00% | 16 |
+| `cWorldTriggerManager::GetFreeInstance` | Matching | 100.00% | 48 |
+| `cWorldTriggerManager::GetTriggerInstance(int, int, int)` | Matching | 100.00% | 168 |
+| `cWorldTriggerManager::HasAfterCollisionTrigger(int)` | Matching | 100.00% | 136 |
+| `cWorldTriggerManager::MonitorTriggers(bool, bool)` | Matching | 100.00% | 32 |
+| `cWorldTriggerManager::PlayingTriggerInstance(int, int, cWorldTriggerInstance *)` | Matching | 100.00% | 88 |
+| `cWorldTriggerManager::ResetStates` | Matching | 100.00% | 40 |
+| `cWorldTriggerManager::Reset` | Matching | 100.00% | 40 |
+| `cWorldTriggerInstance::Reset` | Matching | 100.00% | 24 |
+| `cWorldTriggerInstance::SameTriggerInstance(int, int, int)` | Matching | 100.00% | 48 |
+| `cWorldTriggerInstance::Stop` | Matching | 100.00% | 112 |
+| `cWorldTriggerManager::SwapTriggerPlaying(int)` | Matching | 100.00% | 80 |
+| `cWorldTriggerManager::TriggerToPatch(int, int &, int &, int)` | Matching | 100.00% | 912 |
+| `cWorldTriggerInstance::TriggerToPatch(int, int &, int &, int)` | Matching | 100.00% | 40 |
+| `WORLDTRIGGERMANAGER_DeInit()` | Matching | 100.00% | 56 |
+| `WORLDTRIGGERMANAGER_Init()` | Matching | 100.00% | 112 |
+| `cWorldTriggerManager::~cWorldTriggerManager(void)` | Matching | 100.00% | 32 |
+| `cWorldTriggerInstance::~cWorldTriggerInstance(void)` | Matching | 100.00% | 32 |
+| `cWorldTriggerManager::cWorldTriggerManager(void)` | Matching | 100.00% | 208 |
+| `cWorldTriggerInstance::cWorldTriggerInstance(void)` | Matching | 100.00% | 80 |
+| `cWorldTriggerManager::func_0022E3F0(int)` | Matching | 100.00% | 16 |
+| `cWorldTriggerManager::LoadChantBanks(char const *)` | Partial | 94.62% | 1240 |
+| `cWorldTriggerManager::HandleTrigger(int, int, int, int, float, bool, t3Vector)` | Partial | 94.56% | 272 |
+| `cWorldTriggerManager::HandleCollision(int, int, cBoarder const *, int)` | Partial | 85.39% | 928 |
+| `cWorldTriggerManager::StopTrigger(int)` | Partial | 84.26% | 136 |
+| `cWorldTriggerManager::Update` | Partial | 82.08% | 152 |
+| `cWorldTriggerManager::StopAllTriggers` | Partial | 80.83% | 120 |
+| `cWorldTriggerManager::SwapTrigger(int)` | Partial | 79.35% | 104 |
+| `cWorldTriggerManager::ObjectHit(int)` | Partial | 77.92% | 96 |
 
 ### `sound/midisys`
 

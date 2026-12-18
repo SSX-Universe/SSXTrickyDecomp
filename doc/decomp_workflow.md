@@ -235,6 +235,10 @@ More levers that matched partials here:
 - `a == f()` and `f() == a` give different compare registers (`bne s1, v0` / `bne v0, s1`); try both.
 - A member hidden by a same-named member of another base (`cBankSys::mBank` hides `cBankManager::mBank` in
   `cBXAudio`): qualify it to get retail's offset.
+- Retail's bool tests are often `if (a && b && c) return true; return false;` (as in SSX 3);
+  `return a && b && c` or a result local gave 84% or less (`SameTriggerInstance`).
+- A bool function ending in `return f()` where `f` returns `int` gives retail's final `sltu v0, zero, v0`.
+- `bool` is 4 bytes in this compiler.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 - GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's
