@@ -43,4 +43,4 @@ INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D628);
 
 INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D680);
 
-INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D6E0);
+INCLUDE_ASM("_Unknown/tu_0023D160", CreateInstance__8cMemCard);
