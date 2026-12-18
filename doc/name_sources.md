@@ -259,3 +259,12 @@ The earlier `cUVScrollNode::` names on `loseFocus`/`expire`/`func_00140398`/`fun
 `func_001415A0`/`func_001419F8` and `cCrackedNode::func_001433B8` were wrong owners (they belong to `cRailNode`,
 `cTimerNode`, `cLapBoostNode`, `cRandomBoostNode`, `cTubeEndBoostNode`, `cTexFlipNode`) and were renamed.
 
+### Split pass check: `object/railmannode` stays one unit (2026-12-19)
+
+The unit holds about 20 node classes that SSX 3 keeps in separate files (`debouncenode`, `boostnode`, `fencenode`,
+`flagnode`, `meshanimnode`, `particlenode`, `texflipmodifier`, `uvscrollmodifier`, `railmannode`, ...). It is not
+split: the type-info functions of all their state classes sit together at the unit's tail (0x14A110-0x14A980) and
+all their vtables form one contiguous block (0x36C510-0x36D790, reverse order), which GCC emits for one translation
+unit. Tricky compiled these classes from one source file; its real name isn't known, so the unit keeps
+`object/railmannode` (the SSX 3 file of its main class). Use the SSX 3 per-class files as sources for each class.
+
