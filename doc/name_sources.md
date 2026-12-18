@@ -127,3 +127,5 @@ link-order position agree.
 | `tu_0020DA50` | cBXAudio (derives cController) | SSX 3 `cSSXAudio` (`sound/ssxaudio.h`, `ssxAudio.cpp`, `ssxSFX.cpp`) | same base and slot layout (SetMode, SndRand) |
 | `tu_002933D0` | FE3D title, mode, players, user name, venue, event, difficulty, DVD screens | none in SSX 3 | RTTI; classes in `src/fe/fe3dstates_title.h` |
 | `tu_00276C70` | FE3D character, board, body, hint book, rider profile, trick book screens | none in SSX 3 | RTTI; classes in `src/fe/fe3dstates_character.h` |
+| `tu_0026D658` | cFE3DMenu, cListFE3DWMenuFormatOp | none in SSX 3 | RTTI; `src/fe/fe3dmenu.h` |
+| `tu_002ADCE8` | cFE3DScrollingText, cFE3DWListBox, cFE3DWNameEntry, cFE3DIcon, cFE3DTiledIcon and other widgets | none in SSX 3 | RTTI; `src/fe/fe3dwidgets.h` |

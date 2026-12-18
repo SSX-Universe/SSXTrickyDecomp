@@ -152,6 +152,12 @@ More levers that matched partials here:
   passes it on to the base slot, declare the parameter on the base slot too (cFE3DState slots 14, 15, 21, 26).
 - Value read once before a call and used after it (`lb s0, 0x2e(a0)` kept in a saved register): hold it in a
   local, as the source did.
+- Retail puts the out-of-line copies of a class's inline accessors after the unit's real code, the class's
+  destructor last in each group: the destructor tells which class the accessors before it belong to.
+- A base with a `t4Vector` member is 16-byte aligned, so a derived class's members start at the padded size; no
+  filler member for the padding.
+- A while loop that skips sentinel/unselectable list entries with wrap-around: `while (isSentinel() || !x || y)`
+  with the body re-testing `isSentinel` (cFE3DMenu next/previous).
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
