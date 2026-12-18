@@ -8,6 +8,7 @@
 #pragma interface
 
 #include "bx/bxobjnode.h"
+#include "bx/appman.h"
 #include "fe3d_callees.h"
 
 class cPadDevice;

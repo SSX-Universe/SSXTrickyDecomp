@@ -189,12 +189,12 @@ void cFE3DState::func_002759A0(cFE3DWidget* widget)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002715C8", func_002759C8__10cFE3DState);
+INCLUDE_ASM("_Unknown/tu_002715C8", func_002759C8__10cFE3DStatei);
 #ifdef SKIP_ASM
 // 88%, see doc/problematic_functions.md
-void* cFE3DState::func_002759C8()
+void* cFE3DState::func_002759C8(int index)
 {
-    return func_001F9E50(D_00337C58->Unknown728);
+    return func_001F9E50(D_00337C58->Unknown728, index);
 }
 #endif
 

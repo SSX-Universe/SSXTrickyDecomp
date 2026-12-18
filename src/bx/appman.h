@@ -127,4 +127,8 @@ float func_0017B970();
 // The application object: the one running (cAppMan's constructor stores its this).
 extern cApplication* D_00337C58;
 
+// Record `index` (0x1C bytes each, from base + 8) of the application's member at 0x728 (unnamed); a
+// negative index gives a fixed default record.
+void* func_001F9E50(void* base, int index);
+
 #endif /* BX_APPMAN_H */

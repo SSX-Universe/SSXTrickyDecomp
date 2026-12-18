@@ -10,7 +10,6 @@ class cFE3DState;
 class cFE3DMenu;
 
 // Returns a pointer into a table of 0x1C-byte records. The caller doesn't pass the index in a1, so the real parameter list is unknown.
-void* func_001F9E50(void* application);
 
 // The message record the front end builds and hands to slot 28 of a widget (word 0 is the type, 0x3C a flag, 0x40 a value).
 extern int D_00347E10[];
@@ -196,7 +195,7 @@ public:
     virtual void func_002759A0(cFE3DWidget* widget);
 
     void func_00275468(cFE3DWidget* widget);
-    void* func_002759C8();
+    void* func_002759C8(int index);
     cListNode* func_00271848(int id);
     int func_00271868(char bit);
     void func_00271888(char bit);

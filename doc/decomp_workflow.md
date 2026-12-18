@@ -207,6 +207,11 @@ More levers that matched partials here:
 - `x ? "Big" : "Little"` gave `beqz` where retail has `bnez`; `x == 0 ? "Little" : "Big"` matched.
 - `if (count > 0) { do { f(p); count--; p++; } while (count != 0); }` matches retail's counted loops where a
   `for` gives 97-99%.
+- FE state slots 21 and 26 take the calling `cFE3DWidget*` (the group/menu handler passes `this`); slot 23
+  is unconfirmed (its callers pass a widget too).
+- Before changing a callee's signature, grep every declaration of it: two workers gave `func_001F9E50` two
+  different ones (`(void*)` in fe3dstate.h, `extern "C" (void*, int)` in fe3d_callees.h) and the merge lost
+  matches. The asm (`$a1` used) settled it; one C++ declaration now lives in bx/appman.h.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
