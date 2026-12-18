@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,812 | 26.42% |
-| Partial | 248 | 3.62% |
-| Not started | 4,799 | 69.97% |
+| Matching | 1,828 | 26.65% |
+| Partial | 255 | 3.72% |
+| Not started | 4,776 | 69.63% |
 | **Total** | **6,859** | |
 
-Code matched: 86,624 of 1,602,744 bytes (5.40%).
+Code matched: 88,192 of 1,602,744 bytes (5.50%).
 
 Not counted above: 2,342 functions (553,460 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -39,19 +39,19 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_001617A0` | placeholder | 57 | 5 | 32 | 94 |
 | `_Unknown/tu_0017CFE0` | placeholder | 56 | 2 | 10 | 68 |
 | `_Unknown/tu_0020DA50` | placeholder | 55 | 0 | 146 | 201 |
+| `_Unknown/tu_002933D0` | placeholder | 50 | 5 | 52 | 107 |
 | `_Unknown/tu_0026D658` | placeholder | 51 | 2 | 13 | 66 |
+| `_Unknown/tu_002715C8` | placeholder | 50 | 3 | 51 | 104 |
 | `_Unknown/tu_00262960` | placeholder | 43 | 8 | 7 | 58 |
-| `_Unknown/tu_002715C8` | placeholder | 48 | 3 | 53 | 104 |
 | `_Unknown/tu_00241BB8` | placeholder | 39 | 9 | 64 | 112 |
 | `_Unknown/tu_0014AAA0` | placeholder | 42 | 3 | 33 | 78 |
 | `_Unknown/tu_002ADCE8` | placeholder | 45 | 0 | 209 | 254 |
 | `main/memcard` |  | 45 | 0 | 86 | 131 |
 | `_Unknown/tu_00271238` | placeholder | 43 | 0 | 14 | 57 |
-| `_Unknown/tu_002933D0` | placeholder | 41 | 2 | 64 | 107 |
+| `_Unknown/tu_00276C70` | placeholder | 33 | 10 | 58 | 101 |
 | `_Unknown/tu_00269B08` | placeholder | 40 | 2 | 30 | 72 |
 | `util/menu` |  | 35 | 4 | 155 | 194 |
 | `input/ps2pad` |  | 29 | 6 | 1 | 36 |
-| `_Unknown/tu_00276C70` | placeholder | 28 | 6 | 67 | 101 |
 | `bx/appman` |  | 31 | 1 | 25 | 57 |
 | `sound/crowdsys` |  | 19 | 9 | 4 | 32 |
 | `sound/streamsys` |  | 21 | 6 | 1 | 28 |
@@ -1492,8 +1492,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3D::func_00265788(char)` | Matching | 100.00% | 32 |
 | `cFE3D::func_00265870` | Matching | 100.00% | 120 |
 | `cFE3D::func_002658E8(char)` | Matching | 100.00% | 136 |
-| `cFE3D::func_00265970(int)` | Matching | 100.00% | 232 |
-| `cFE3D::func_00265A58(int)` | Matching | 100.00% | 160 |
+| `cFE3D::func_00265970(cFE3DState *)` | Matching | 100.00% | 232 |
+| `cFE3D::func_00265A58(cFE3DState *)` | Matching | 100.00% | 160 |
 | `cFE3D::func_00265AF8` | Matching | 100.00% | 24 |
 | `tFE3DUnknown74::func_00265BB8` | Matching | 100.00% | 16 |
 | `cFE3D::func_00265BE8` | Matching | 100.00% | 8 |
@@ -1744,7 +1744,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_002715C8` (placeholder)
 
-48 matching, 3 partial, 53 not started (104 total)
+50 matching, 3 partial, 51 not started (104 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1752,12 +1752,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DTextIcon::~cFE3DTextIcon(void)` | Matching | 100.00% | 24 |
 | `cFE3DWTextEntry::~cFE3DWTextEntry(void)` | Matching | 100.00% | 24 |
 | `cFE3DState::func_002717E8` | Matching | 100.00% | 96 |
+| `cFE3DState::func_00271848(int)` | Matching | 100.00% | 32 |
 | `cFE3DState::func_00271888(char)` | Matching | 100.00% | 56 |
 | `cFE3DState::func_002718C0(char)` | Matching | 100.00% | 48 |
 | `cFE3DState::func_00274EC0(cFE3DState *)` | Matching | 100.00% | 88 |
 | `cFE3DState::func_00275468(cFE3DWidget *)` | Matching | 100.00% | 112 |
-| `cFE3DState::func_00275888(int const *)` | Matching | 100.00% | 56 |
-| `cFE3DState::func_002759A0(int const *)` | Matching | 100.00% | 40 |
+| `cFE3DState::func_00275888(cFE3DWidget *)` | Matching | 100.00% | 56 |
+| `cFE3DState::func_002759A0(cFE3DWidget *)` | Matching | 100.00% | 40 |
+| `cFE3DState::func_002759C8(int)` | Matching | 100.00% | 40 |
 | `cFE3DTextIcon::func_00275D38` | Matching | 100.00% | 8 |
 | `cFE3DWTextEntry::func_00275DB8` | Matching | 100.00% | 8 |
 | `cFE3DTextIcon::func_00275DC0` | Matching | 100.00% | 8 |
@@ -1806,7 +1808,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_00276C70` (placeholder)
 
-28 matching, 6 partial, 67 not started (101 total)
+33 matching, 10 partial, 58 not started (101 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1826,9 +1828,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateCharacterAccept::cFE3DStateCharacterAccept(void)` | Matching | 100.00% | 56 |
 | `cFE3DStateCharacterModify::cFE3DStateCharacterModify(void)` | Matching | 100.00% | 56 |
 | `cFE3DStateCustomBoard::func_00274DF0(cFE3DState *)` | Matching | 100.00% | 104 |
+| `cFE3DStateCharacterSelect::func_00274F18` | Matching | 100.00% | 48 |
 | `cFE3DStateRiderProfile::func_00275148` | Matching | 100.00% | 80 |
-| `cFE3DStateRiderProfile::func_00275888(int const *)` | Matching | 100.00% | 32 |
-| `cFE3DStateHintBook::func_002759A0(int const *)` | Matching | 100.00% | 8 |
+| `cFE3DStateRiderProfile::func_00275888(cFE3DWidget *)` | Matching | 100.00% | 32 |
+| `cFE3DStateCustomBoard::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 96 |
+| `cFE3DStateCharacterAccept::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 80 |
+| `cFE3DStateHintBook::func_002759A0(cFE3DWidget *)` | Matching | 100.00% | 8 |
+| `cFE3DStateRiderProfile::func_002759A0(cFE3DWidget *)` | Matching | 100.00% | 112 |
+| `cFE3DStateCharacterModify::func_002759A0(cFE3DWidget *)` | Matching | 100.00% | 24 |
 | `cFE3DStateCharacterModify::func_00276418` | Matching | 100.00% | 152 |
 | `cFE3DStateCustomBody::func_00276428` | Matching | 100.00% | 24 |
 | `cFE3DStateCustomBoard::func_00276428` | Matching | 100.00% | 24 |
@@ -1838,12 +1845,16 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateCharacterModify::func_00276430` | Matching | 100.00% | 8 |
 | `cFE3DStateCharacterSelect::func_00276430` | Matching | 100.00% | 8 |
 | `cFE3DStateTrickBook::func_0028E358` | Matching | 100.00% | 8 |
-| `cFE3DStateCustomBoard::func_00275888(int const *)` | Partial | 99.74% | 152 |
-| `cFE3DStateCustomBody::func_002759A0(int const *)` | Partial | 99.74% | 152 |
-| `cFE3DStateCustomBoard::func_002759A0(int const *)` | Partial | 99.74% | 152 |
+| `cFE3DStateCustomBody::func_00275888(cFE3DWidget *)` | Partial | 99.74% | 152 |
+| `cFE3DStateCustomBoard::func_00275888(cFE3DWidget *)` | Partial | 99.74% | 152 |
+| `cFE3DStateCustomBody::func_002759A0(cFE3DWidget *)` | Partial | 99.74% | 152 |
+| `cFE3DStateCustomBoard::func_002759A0(cFE3DWidget *)` | Partial | 99.74% | 152 |
+| `cFE3DStateCharacterAccept::func_00274EC0(cFE3DState *)` | Partial | 97.61% | 184 |
+| `cFE3DStateCustomBody::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Partial | 97.38% | 168 |
 | `cFE3DStateTrickBook::func_002763A8` | Partial | 96.36% | 288 |
+| `cFE3DStateCustomBody::func_00274DF0(cFE3DState *)` | Partial | 87.74% | 232 |
 | `cFE3DStateCharacterAccept::func_002764A0` | Partial | 83.06% | 144 |
-| `cFE3DStateCustomBody::func_00275888(int const *)` | Partial | 73.76% | 152 |
+| `cFE3DStateTrickBook::func_00275888(cFE3DWidget *)` | Partial | 71.88% | 136 |
 
 ### `_Unknown/tu_0028EB40` (placeholder)
 
@@ -1863,7 +1874,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_002933D0` (placeholder)
 
-41 matching, 2 partial, 64 not started (107 total)
+50 matching, 5 partial, 52 not started (107 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1882,17 +1893,23 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateModeSelect::cFE3DStateModeSelect(void)` | Matching | 100.00% | 56 |
 | `cFE3DStateNumPlayers::cFE3DStateNumPlayers(void)` | Matching | 100.00% | 56 |
 | `cFE3DStateDifficultSel::cFE3DStateDifficultSel(void)` | Matching | 100.00% | 56 |
+| `cFE3DStateModeSelect::func_00274DF0(cFE3DState *)` | Matching | 100.00% | 288 |
+| `cFE3DStateNumPlayers::func_00274DF0(cFE3DState *)` | Matching | 100.00% | 264 |
+| `cFE3DStateDifficultSel::func_00274DF0(cFE3DState *)` | Matching | 100.00% | 88 |
+| `cFE3DStateTitle::func_00274EC0(cFE3DState *)` | Matching | 100.00% | 128 |
 | `cFE3DStateDVDContent::func_00274EC0(cFE3DState *)` | Matching | 100.00% | 72 |
 | `cFE3DStateTitle::func_00274F18` | Matching | 100.00% | 128 |
 | `cFE3DStateVenueSel::func_00274F18` | Matching | 100.00% | 48 |
 | `cFE3DStateNumPlayers::func_002758C0(cFE3DWidget *, cFE3DWidget *)` | Matching | 100.00% | 128 |
-| `cFE3DStateTitle::func_002759A0(int const *)` | Matching | 100.00% | 32 |
-| `cFE3DStateNumPlayers::func_002759A0(int const *)` | Matching | 100.00% | 40 |
+| `cFE3DStateTitle::func_002759A0(cFE3DWidget *)` | Matching | 100.00% | 32 |
+| `cFE3DStateNumPlayers::func_002759A0(cFE3DWidget *)` | Matching | 100.00% | 40 |
 | `cFE3DStateDVDContent::func_002763A0` | Matching | 100.00% | 8 |
 | `cFE3DStateDVDContent::func_002763A8` | Matching | 100.00% | 8 |
 | `cFE3DStateTitle::func_00276418` | Matching | 100.00% | 104 |
 | `cFE3DStateNumPlayers::func_00276418` | Matching | 100.00% | 24 |
+| `cFE3DStateTitle::func_00276420` | Matching | 100.00% | 64 |
 | `cFE3DStateModeSelect::func_00276420` | Matching | 100.00% | 24 |
+| `cFE3DStateNumPlayers::func_00276420` | Matching | 100.00% | 24 |
 | `cFE3DStateEventSel::func_00276428` | Matching | 100.00% | 48 |
 | `cFE3DStateVenueSel::func_00276428` | Matching | 100.00% | 48 |
 | `cFE3DStateModeSelect::func_00276428` | Matching | 100.00% | 24 |
@@ -1904,12 +1921,18 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateModeSelect::func_00276430` | Matching | 100.00% | 8 |
 | `cFE3DStateNumPlayers::func_00276430` | Matching | 100.00% | 8 |
 | `cFE3DStateDifficultSel::func_00276430` | Matching | 100.00% | 8 |
-| `cFE3DStateModeSelect::func_0029A7A8(int const *)` | Matching | 100.00% | 88 |
+| `cFE3DStateVenueSel::func_002764A0` | Matching | 100.00% | 80 |
+| `cFE3DStateNumPlayers::func_002764A0` | Matching | 100.00% | 96 |
+| `cFE3DStateDifficultSel::func_002764A0` | Matching | 100.00% | 104 |
+| `cFE3DStateModeSelect::func_0029A7A8(cListNode *)` | Matching | 100.00% | 88 |
 | `cFE3DStateNumPlayers::func_0029AD28(cListNode *)` | Matching | 100.00% | 32 |
-| `cFE3DStateEventSel::func_0029B5D0(int const *)` | Matching | 100.00% | 112 |
-| `cFE3DStateDifficultSel::func_0029B9F8(int const *)` | Matching | 100.00% | 88 |
+| `cFE3DStateEventSel::func_0029B5D0(cListNode *)` | Matching | 100.00% | 112 |
+| `cFE3DStateDifficultSel::func_0029B9F8(cListNode *)` | Matching | 100.00% | 88 |
+| `cFE3DStateTitle::func_00274DF0(cFE3DState *)` | Partial | 92.42% | 288 |
+| `cFE3DStateVenueSel::func_00274EC0(cFE3DState *)` | Partial | 81.68% | 136 |
 | `cFE3DStateEventSel::func_00276418` | Partial | 81.00% | 128 |
 | `cFE3DStateModeSelect::func_00276418` | Partial | 81.00% | 128 |
+| `cFE3DStateEventSel::func_002759A0(cFE3DWidget *)` | Partial | 76.84% | 128 |
 
 ### `_Unknown/tu_0029E200` (placeholder)
 
