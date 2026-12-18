@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,401 | 34.84% |
-| Partial | 391 | 5.67% |
-| Not started | 4,099 | 59.48% |
+| Matching | 2,410 | 34.97% |
+| Partial | 401 | 5.82% |
+| Not started | 4,080 | 59.21% |
 | **Total** | **6,891** | |
 
-Code matched: 140,144 of 1,611,616 bytes (8.70%).
+Code matched: 141,240 of 1,611,616 bytes (8.76%).
 
 Not counted above: 2,310 functions (544,660 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -33,10 +33,10 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `util/menu` |  | 140 | 19 | 36 | 195 |
 | `sound/bxaudio` | descriptive | 115 | 20 | 66 | 201 |
 | `main/memcard` |  | 120 | 6 | 5 | 131 |
+| `object/railmannode` |  | 86 | 31 | 89 | 206 |
 | `ai/boarder` | descriptive | 86 | 29 | 107 | 222 |
 | `main/courseresolve_common` | descriptive | 93 | 9 | 11 | 113 |
 | `render/ps2graphicsman` |  | 76 | 26 | 103 | 205 |
-| `object/railmannode` |  | 77 | 21 | 108 | 206 |
 | `ui/uidef` |  | 81 | 4 | 32 | 117 |
 | `replay/replay` |  | 69 | 14 | 36 | 119 |
 | `util/bxps2memcard` |  | 72 | 2 | 9 | 83 |
@@ -2769,23 +2769,32 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `object/railmannode`
 
-77 matching, 21 partial, 108 not started (206 total)
+86 matching, 31 partial, 89 not started (206 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBoostNode::~cBoostNode(void)` | Matching | 100.00% | 88 |
+| `cMovieNode::~cMovieNode(void)` | Matching | 100.00% | 88 |
+| `cZBoostNode::~cZBoostNode(void)` | Matching | 100.00% | 88 |
+| `cLapBoostNode::~cLapBoostNode(void)` | Matching | 100.00% | 88 |
 | `cMeshAnimNode::~cMeshAnimNode(void)` | Matching | 100.00% | 80 |
 | `cCamAnimPlayer::~cCamAnimPlayer(void)` | Matching | 100.00% | 88 |
+| `cTrickTriggerNode::~cTrickTriggerNode(void)` | Matching | 100.00% | 88 |
 | `cRailNode::~cRailNode(void)` | Matching | 100.00% | 152 |
+| `cBoostNode::cBoostNode(int, cBxReplayFrame *)` | Matching | 100.00% | 160 |
 | `cMovieNode::cMovieNode(int, cBxReplayFrame *)` | Matching | 100.00% | 88 |
 | `cMovieNode::cMovieNode(int, tInstanceRecord *)` | Matching | 100.00% | 96 |
 | `cTimerNode::cTimerNode(int, cBxReplayFrame *)` | Matching | 100.00% | 80 |
+| `cZBoostNode::cZBoostNode(int, cBxReplayFrame *)` | Matching | 100.00% | 160 |
 | `cCrackedNode::cCrackedNode(int, cBxReplayFrame *)` | Matching | 100.00% | 120 |
 | `cRailManNode::cRailManNode(int, cBxReplayFrame *)` | Matching | 100.00% | 160 |
 | `cTexFlipNode::cTexFlipNode(int, cBxReplayFrame *)` | Matching | 100.00% | 120 |
 | `cCrowdBoxNode::cCrowdBoxNode(int, cBxReplayFrame *)` | Matching | 100.00% | 88 |
 | `cCrowdBoxNode::cCrowdBoxNode(int, tInstanceRecord *, tMakeCrowdBoxData *)` | Matching | 100.00% | 128 |
 | `cDebounceNode::cDebounceNode(int, cBxReplayFrame *)` | Matching | 100.00% | 80 |
+| `cLapBoostNode::cLapBoostNode(int, cBxReplayFrame *)` | Matching | 100.00% | 160 |
 | `cUVScrollNode::cUVScrollNode(int, cBxReplayFrame *)` | Matching | 100.00% | 112 |
+| `cTrickTriggerNode::cTrickTriggerNode(int, cBxReplayFrame *)` | Matching | 100.00% | 176 |
 | `cUVScrollTexFlipNode::cUVScrollTexFlipNode(int, cBxReplayFrame *)` | Matching | 100.00% | 120 |
 | `cTexFlip::cTexFlip(void)` | Matching | 100.00% | 40 |
 | `cRailNode::cRailNode(int, cBxReplayFrame *)` | Matching | 100.00% | 120 |
@@ -2853,24 +2862,34 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cRailManNode::~cRailManNode(void)` | Partial | 95.21% | 192 |
 | `cFenceNode::update` | Partial | 94.33% | 360 |
 | `func_00149198()` | Partial | 93.75% | 128 |
+| `cTubeEndBoostNode::cTubeEndBoostNode(int, cBxReplayFrame *)` | Partial | 92.55% | 168 |
 | `cRailManNode::addRail(int, int)` | Partial | 91.35% | 296 |
 | `cFenceNode::cFenceNode(int, cBxReplayFrame *)` | Partial | 89.09% | 184 |
 | `cFenceNode::setForce(float)` | Partial | 88.10% | 168 |
 | `cParticleNode::signal(int, float)` | Partial | 87.50% | 64 |
 | `cCrowdBoxNode::func_00145C00` | Partial | 85.09% | 136 |
 | `cRailManNode::cRailManNode(int)` | Partial | 84.21% | 112 |
+| `cRandomBoostNode::cRandomBoostNode(int, cBxReplayFrame *)` | Partial | 83.73% | 120 |
 | `cMeshAnimNode::cMeshAnimNode(int, cBxReplayFrame *)` | Partial | 83.59% | 224 |
 | `cTimerNode::signal(int, float)` | Partial | 81.07% | 56 |
 | `cUVScrollNode::signal(int, float)` | Partial | 79.43% | 280 |
 | `cCrackedNode::signal(int, float)` | Partial | 79.38% | 64 |
+| `cTexFlip::func_00142C78(int)` | Partial | 79.10% | 200 |
+| `cRandomBoostNode::cRandomBoostNode(int, tInstanceRecord *, tMakeRandomBoostData *)` | Partial | 72.39% | 224 |
 | `cCamAnimPlayer::func_00149348(t3Vector &) const` | Partial | 71.21% | 56 |
 | `cUVScrollNode::~cUVScrollNode(void)` | Partial | 67.81% | 128 |
 | `cDebounceNode::cDebounceNode(int, tInstanceRecord *, tMakeDebounceData const *)` | Partial | 66.73% | 104 |
 | `cTexFlip::setupMaterialRecords` | Partial | 63.54% | 104 |
 | `cRandomBoostNode::func_001415B0` | Partial | 58.97% | 128 |
 | `cTubeEndBoostNode::func_00141A08` | Partial | 58.97% | 128 |
+| `cTexFlipNode::cTexFlipNode(int, tInstanceRecord *, tMakeTexFlipData *)` | Partial | 57.54% | 432 |
+| `cUVScrollNode::cUVScrollNode(int, int, tInstanceRecord *, tMakeUVScrollData *)` | Partial | 55.38% | 200 |
 | `cCamAnimPlayer::func_00149380(t4Vector &) const` | Partial | 49.31% | 64 |
+| `cZBoostNode::cZBoostNode(int, tInstanceRecord *, tMakeZBoostData *)` | Partial | 48.13% | 240 |
+| `cTubeEndBoostNode::cTubeEndBoostNode(int, tInstanceRecord *, tMakeTubeEndBoostData *)` | Partial | 47.38% | 376 |
+| `cUVScrollNode::func_001421A8` | Partial | 42.10% | 120 |
 | `cUVScrollNode::func_00142220` | Partial | 40.73% | 192 |
+| `cBoostNode::cBoostNode(int, int, tInstanceRecord *, tMakeBoostData *)` | Partial | 35.05% | 248 |
 
 ### `object/scriptnode` (descriptive)
 
