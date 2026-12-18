@@ -16,6 +16,13 @@ struct tSoundVolume {
     /* 0x8 */ float appliedVolume;
 };
 
+// An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes, unnamed): read by func_0021AE90, which sets
+// a rider's sound volume and pitch from it.
+struct tAudioUnknown50 {
+    /* 0x00 */ char* Unknown00; // freed with the rest by func_00211960
+    /* 0x04 */ char Unknown04[0x4C];
+};
+
 // The game's audio front end (RTTI: cBXAudio : cController). SSX 3's counterpart is cSSXAudio (src/sound/ssxAudio.cpp,
 // ssxSFX.cpp, ssxMusic.cpp, ssxSpeech.cpp): both sit on cController and drive the sound system for the game. Tricky's
 // class is the earlier one and its layout differs from SSX 3's, so the members keep offset names until they are
@@ -92,6 +99,13 @@ public:
     void func_00218318(cBoarder* rider);
     void func_00218B68(cBoarder* rider);
     void func_0021C6C0();
+    void func_0021C6D0();
+    void func_0021DDC0();
+    void func_0021DFE8();
+    void func_0021E248();
+    void func_0021DCE0(cBoarder* rider);
+    void func_00211960();
+    void func_0020EE58(int a, float b); // unnamed
     void func_0021CE78(const char* path);
     void func_0021C510(const char* path);
     void func_0021CFA0(int index);
@@ -153,7 +167,14 @@ public:
     void func_00214D10(int flag);
     void func_00214D78();
     void func_00214E08();
+    void func_00215220();
     void func_00215288();
+    void func_0020F430();
+    void func_0020F578();
+    void func_00215370(int viewport);
+    // Which of four levels the focus rider's trick value gives (0-2), or 3.
+    int func_0020EA38(int viewport);
+    void func_002191C0(cBoarder* rider); // starts the turbo check after 3 s
     void BeginAllRiderSound();
     void StopAllRiderSounds();
     void func_0021BC68();
@@ -177,6 +198,10 @@ public:
     void func_002355C8();
     void func_002356F0(int value);
     void func_00231398(int value);
+    // Sounds of a rider (called by the rider with the sound system object).
+    void func_002192A8(cBoarder* rider, int flag);
+    void func_002197D8(cBoarder* rider);
+    void func_00233EE0(cBoarder* rider);
     // Called by the in-game overlays with the sound system object.
     void func_002138F0();
     void func_00213B38();
@@ -225,14 +250,15 @@ public:
     /* 0x6E5C */ int Unknown6E5C;
     /* 0x6E60 */ int Unknown6E60;
     /* 0x6E64 */ int Unknown6E64;
-    /* 0x6E68 */ char Unknown6E68[0x6E7C - 0x6E68];
+    /* 0x6E68 */ int Unknown6E68;
+    /* 0x6E6C */ char Unknown6E6C[0x6E7C - 0x6E6C];
     /* 0x6E7C */ cBoarder* Unknown6E7C;
-    /* 0x6E80 */ int Unknown6E80;
+    /* 0x6E80 */ cBoarder* Unknown6E80;
     /* 0x6E84 */ int Unknown6E84;
     /* 0x6E88 */ int Unknown6E88;
     /* 0x6E8C */ int Unknown6E8C;
     /* 0x6E90 */ int Unknown6E90;
-    /* 0x6E94 */ char Unknown6E94[0x4];
+    /* 0x6E94 */ int Unknown6E94;
     /* 0x6E98 */ int Unknown6E98; // how many names Unknown6E9C holds
     /* 0x6E9C */ char Unknown6E9C[22][0x40];
     /* 0x741C */ char Unknown741C[0x4];
@@ -249,10 +275,13 @@ public:
     /* 0x744C */ int Unknown744C;
     /* 0x7450 */ int Unknown7450;
     /* 0x7454 */ int Unknown7454;
-    /* 0x7458 */ char Unknown7458[0x7DCC - 0x7458];
+    /* 0x7458 */ char Unknown7458[0x4];
+    /* 0x745C */ tAudioUnknown50 Unknown745C[3][10]; // for HandleGlide, HandleAIGlide and HandleCarve, one per surface type
+    /* 0x7DBC */ char Unknown7DBC[0x10];
     /* 0x7DCC */ int Unknown7DCC;
     /* 0x7DD0 */ int Unknown7DD0;
-    /* 0x7DD4 */ char Unknown7DD4[0x7DE0 - 0x7DD4];
+    /* 0x7DD4 */ char Unknown7DD4[0x7DDC - 0x7DD4];
+    /* 0x7DDC */ int Unknown7DDC; // the AI's tick when the sound was reset
 };
 
 // Creates the audio system object (D_00343050) in a speaker mode, if it doesn't exist (SSX 3's name).

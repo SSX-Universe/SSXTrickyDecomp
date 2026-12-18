@@ -11,7 +11,7 @@ extern "C" {
 int func_002C1130(int handle);
 int func_002C1168(int handle);       // returns the handle's slot in the player table
 int func_002C1190(int handle, int* out);
-int func_002C1288(int handle);
+int func_002C1288(int handle, int arg);
 int func_002C15C8(int handle, short value, int flag);
 void func_002C1A38(int handle);      // destroys the player
 

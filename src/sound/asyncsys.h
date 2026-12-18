@@ -38,7 +38,9 @@ public:
     void func_00208C48();
     void ASYNCSYS_Init(unsigned int bufferSize, int memType); // allocates the load buffer
 
-    /* 0x8E4 */ char Unknown8E4[0x10C];
+    /* 0x8E4 */ char Unknown8E4[0x4];
+    /* 0x8E8 */ int Unknown8E8;
+    /* 0x8EC */ char Unknown8EC[0x104];
     /* 0x9F0 */ cCircBuffer mUserHandle;
     /* 0xA00 */ cCircBuffer mFilenameIndex;
     /* 0xA10 */ cCircBuffer mMemType;

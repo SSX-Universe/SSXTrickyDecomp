@@ -12,7 +12,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_002309A8);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00230A00);
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00230D78);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00230D78__FP8cBXAudio);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00230DD0);
 
@@ -56,7 +56,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_002333E0);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233448);
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_002334B0);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_002334B0__FP8cBXAudio);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_002336B8__8cBXAudioP8cBoarderT1);
 
@@ -84,7 +84,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00233E10__8cBXAudioP8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233E78);
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00233EE0__FP8cBXAudioP8cBoarder);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00233EE0__8cBXAudioP8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233FF0);
 

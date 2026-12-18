@@ -38,7 +38,7 @@ public:
     void func_00224420();
     void func_00224458(int value);
     void func_00224470(int value);
-    void func_00224488();
+    void func_00224488(int arg);
     void func_00224490();
     void func_00224498();
     int IsLoopBankBusy(cBankManager* banks);
@@ -79,9 +79,11 @@ public:
     // Unnamed members that forward to the current song.
     void func_00225240();
     void func_00225C40(cBoarder* rider); // starts the beat monitor (unnamed)
+    int func_00225CE0(); // how many songs have been played (the set bits of PlayedSongMask, unnamed)
+    void func_00224E68(const char* name, int count, float* volume); // plays a song by name (unnamed)
     void func_00225CA8(); // stops the beat monitor if one runs (unnamed)
     void func_00225260();
-    void func_002253E8();
+    void func_002253E8(int arg);
     void func_00225408();
     void func_00225428(signed char volume);
     void func_00225448(float seconds);

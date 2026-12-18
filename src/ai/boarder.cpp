@@ -824,7 +824,7 @@ void cBoarder::func_0011D038(int first, int second)
         if (Unknown130 == 0.0f) {
             cReplay* replay = D_00337C58->Unknown730->Unknown40;
             if (replay == 0 || replay->State == 0 || replay->State >= 10) {
-                func_002192A8(D_00343050, this, second);
+                D_00343050->func_002192A8(this, second);
             }
             if (second) {
                 if (Unknown1C > 0.66599226f) {
@@ -868,7 +868,7 @@ void cBoarder::func_0011D038(int first, int second)
         cReplay* replay = D_00337C58->Unknown730->Unknown40;
         if (replay == 0 || replay->State == 0 || replay->State >= 10) {
             if (first && second) {
-                func_002197D8(D_00343050, this);
+                D_00343050->func_002197D8(this);
             }
             if (Unknown130 > 0.0f) {
                 D_00343050->func_00219760(this);
@@ -1030,7 +1030,7 @@ void cBoarder::func_0011E6F8(int amount)
     } else if (D_0032DE8C == 2 || D_0032DE8C == 4) {
         Unknown5820.func_00155C60(0, func_0011F118());
     }
-    func_00233EE0(D_00343050, this);
+    D_00343050->func_00233EE0(this);
 }
 #endif
 

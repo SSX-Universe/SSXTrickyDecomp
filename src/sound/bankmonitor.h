@@ -31,11 +31,14 @@ public:
     // Runs the instance's callback, then repositions the sound (the controller is the bank monitor).
     void Update(cController* Monitor, float Time);
     void Update3D(cBankMonitor* Monitor, float Time);
+    void UpdateVol(int Vol) { mBaseVol = Vol; }
     int Calls(tSndPlayCallback Callback) { return Callback == mCallback; }
 
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int mHandle;
-    /* 0x08 */ char Unknown08[0x78];
+    /* 0x08 */ char Unknown08[0x5C];
+    /* 0x64 */ int mBaseVol; // SSX 3's name
+    /* 0x68 */ char Unknown68[0x18];
     /* 0x80 */ void* mPtr; // the user pointer the play options gave (OPTS_Ptr)
     /* 0x84 */ char Unknown84[0x18];
     /* 0x9C */ tSndPlayCallback mCallback;

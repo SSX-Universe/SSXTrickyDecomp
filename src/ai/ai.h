@@ -258,7 +258,9 @@ public:
     void func_00123F08(cBxReplayFrame* frame);
     void func_00123F30(cBxReplayFrame* frame);
 
-    /* 0x00 */ char Unknown00[0x44];
+    /* 0x00 */ char Unknown00[0x8];
+    /* 0x08 */ float Unknown08; // read by the audio (func_0020EA38)
+    /* 0x0C */ char Unknown0C[0x38];
     /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)
     /* 0x48 */ char Unknown48[0x28];
 };
@@ -268,6 +270,7 @@ public:
     ~cAIUnknown5820() {}
     void func_00156DE0(int arg);
     void func_00155D98();
+    float func_00155410(); // unnamed
     float func_00155B10();
     void func_00155BB8(float arg);
     void func_00157980(cBxReplayFrame* frame);
@@ -518,10 +521,6 @@ const char* func_00169BB8(void* list);
 // Unnamed globals the AI code reads.
 class cBXAudio;
 extern cBXAudio* D_00343050; // the sound system object
-// Unnamed functions of the sound system that the rider calls (their `this` is D_00343050).
-void func_002192A8(cBXAudio* audio, cBoarder* rider, int flag);
-void func_002197D8(cBXAudio* audio, cBoarder* rider);
-void func_00233EE0(cBXAudio* audio, cBoarder* rider);
 void debug_printf(const char* format, ...); // the game's own printf
 extern char D_0032EDC0[]; // a list object
 extern int D_0032E5EC;
