@@ -2,16 +2,121 @@
 #define SOUND_MUSICSYS_H
 
 #include "common.h"
+#include "snd.h"
 #include "sound/streamsys.h"
+#include "sound/banksys.h"
+#include "sound/monitor.h"
+#include "sound/fileparser.h"
 
-// The music system. Only the size is modelled: the members at 0x36E0 to 0x3714 are used by the code in
-// sound/musicsys.cpp, which is not decompiled yet.
+class cMusicSys;
+class cBankManager;
+
+// One song as the music system plays it (SSX 3's cMusicStream, which holds a separate cSongConfiguration; here the
+// song's settings are part of the object). Size 0x7134; the allocation tag is "SongInstance". Only the members used
+// by decompiled code are declared.
+class cMusicStream {
+public:
+    cMusicStream(int a, int b, int c, signed char d, int e, int f); // not decompiled yet
+    ~cMusicStream();
+    int GetHandle(); // the stream's handle in the player table
+    int GetRandomBank(); // a random number below mNumBankData
+    int GetStatus(SNDSTREAMSTATUS* overhead);
+    void GetRequestStatus(SNDREQUESTSTATUS* status);
+    float GetCurrentTime(); // the request's current time, or 0
+    float GetTimeToEnd(); // the request's time to end, or GetBarLength()
+    float GetBeatLength(); // the length of a beat in ms
+    float GetBarLength(); // GetBeatLength() times mBeatsPerMeasure and mMeasuresPerBar
+    float GetTimeRemaining();
+    float GetTimeToNextBeat(); // the time left in the current beat
+    int GetCurrentBeat(); // the current beat number
+    void FadeOut(float seconds);
+    void SetVolume(signed char value) { mVolume = value; }
+    // Unnamed members, each a call into the PATH library on the stream's handle.
+    void func_002243E8();
+    void func_00224420();
+    void func_00224458(int value);
+    void func_00224470(int value);
+    void func_00224488();
+    void func_00224490();
+    void func_00224498();
+    int IsLoopBankBusy(cBankManager* banks);
+    int func_00224768();
+    int func_002246A8(int a, int b);
+    void ApplyDelay(cMusicSys* sys); // copies the song's delay settings into the system's play options
+
+    /* 0x000 */ int mHandle;
+    /* 0x004 */ char* mpStreamBuffer;
+    /* 0x008 */ int mBank;
+    /* 0x00C */ float* mpVolControl;
+    /* 0x010 */ signed char mVolume;
+    /* 0x014 */ int mFadingOut;
+    /* 0x018 */ char Unknown018[0xE0];
+    /* 0x0F8 */ unsigned int mNumBankData;
+    /* 0x0FC */ int mTransitioning; // while a loop bank is loading or the beat monitor runs
+    /* 0x100 */ float mBPM; // divides 60.0f in GetBeatLength: a tempo in beats per minute
+    /* 0x104 */ int mBeatsPerMeasure;
+    /* 0x108 */ int mMeasuresPerBar;
+    /* 0x10C */ unsigned int mPhrasesPerBank;
+    /* 0x110 */ unsigned int Unknown110;
+    /* 0x114 */ int Unknown114;
+    /* 0x118 */ int mPhraseAlign;
+    /* 0x11C */ int mDelayCount;
+    /* 0x120 */ int mDelayFeedback;
+    /* 0x124 */ int mDelayTime;
+    /* 0x128 */ int Unknown128;
+    /* 0x12C */ int mPathLevel;
+    /* 0x130 */ char Unknown130[0x7134 - 0x130];
+};
+
+// The music system. Only the members used by decompiled code are declared.
 class cMusicSys : public cStreamSys {
 public:
     cMusicSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode); // not decompiled yet; declared for the base
     ~cMusicSys();
+    // Unnamed members that forward to the current song.
+    void func_00225240();
+    void func_00225260();
+    void func_002253E8();
+    void func_00225408();
+    void func_00225428(signed char volume);
+    void func_00225448(float seconds);
+    void func_00225318(int value);
+    void func_00225380(int value);
+    int func_00225588();
+    void func_00225618();
+    void func_00225660();
+    void func_002256A0();
+    void MUSIC_ClearBeatMonitor();
+    // Monitor callback: goes on to the pure virtual slot 13, which the audio layer above fills.
+    int MUSIC_BeatCallback(cMonitorInstance* instance);
+    int MUSIC_FadeVolumeCallback(cMonitorInstance* instance); // the fade's monitor callback
+    void MUSIC_FadeVolume(signed char value, float seconds); // fades the song's volume to value over the given time
+    virtual int MusicBeatCallback(cMonitorInstance* cue) = 0;
+    void func_002255C0(int count);
+    int MUSIC_BeatMonitorCallback(cMonitorInstance* instance);
+    int MUSIC_LoopBankFreeCallback(cMonitorInstance* instance);
+    void MUSIC_StartBeatMonitor(int force);
+    void MUSIC_StopBeatMonitor(int force);
+    void MUSIC_Stop();
+    void MUSIC_LoadLoopBank();
+    void MUSIC_QueueBeat(cMusicStream* stream);
 
-    /* 0xA54 */ char Unknown0A54[0x2CC4]; // up to the next member at 0x3718
+    /* 0xA54 */ FileParser mParser; // reads data/config/music.inf
+    /* 0x1260 */ char Unknown1260[0x36E0 - 0x1260];
+    /* 0x36E0 */ int mNumSongs;
+    /* 0x36E4 */ int Unknown36E4;
+    /* 0x36E8 */ int CurrentSong;
+    /* 0x36EC */ int PlayedSongMask; // one bit per song
+    /* 0x36F0 */ cMusicStream* mSongInstance;
+    /* 0x36F4 */ float mFadeStep; // volume fade: step per callback
+    /* 0x36F8 */ float mFadeVolume; // the volume reached
+    /* 0x36FC */ int mFadeTarget;
+    /* 0x3700 */ int Unknown3700;
+    /* 0x3704 */ int Unknown3704;
+    /* 0x3708 */ int Unknown3708;
+    /* 0x370C */ int Unknown370C;
+    /* 0x3710 */ int Unknown3710;
+    /* 0x3714 */ int Unknown3714;
 };
 
 #endif /* SOUND_MUSICSYS_H */

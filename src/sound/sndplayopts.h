@@ -7,6 +7,14 @@
 // Frees a block from the memory pool (unnamed).
 void func_0014A040(void* block);
 
+// The delay effect's settings, one per level (SSX 3's cDelayOpts). Size 0x10.
+struct cDelayOpts {
+    /* 0x0 */ int mTime;
+    /* 0x4 */ int mCount;
+    /* 0x8 */ int mFeedback;
+    /* 0xC */ int mLevel;
+};
+
 // A stack of play options. Tricky's sound classes derive from each other in a plain chain (cSoundSys, which
 // introduces the virtuals, sits at 0x0 and its vtable pointer at 0x4), so the members start at 0x8. The
 // members are those of SSX 3's cSndPlayOpts at 4 bytes further on, and end at 0x80: Tricky has no
@@ -29,7 +37,7 @@ public:
     /* 0x68 */ int* mViewport;
     /* 0x6C */ void* mVanish;
     /* 0x70 */ void* mRadius;
-    /* 0x74 */ void* mDelay;
+    /* 0x74 */ cDelayOpts* mDelay;
     /* 0x78 */ void* mExternalVol;
     /* 0x7C */ void* mMapToMaxVol;
 };

@@ -4,6 +4,12 @@
 #include "common.h"
 #include "sound/sndplayopts.h"
 
+class cController;
+class cMonitorInstance;
+// A callback of a monitor slot: a member of the full sound system, called with the slot (cController's base
+// cMusicSys sits at offset 0, so music callbacks need no adjustment).
+typedef int (cController::*tMonitorCallback)(cMonitorInstance*);
+
 // One periodic callback slot of cMonitor. Size 0x2C. Only what decompiled code uses is declared.
 class cMonitorInstance {
 public:
@@ -18,6 +24,9 @@ public:
     cMonitor(eSOUNDDEF_MODE audioMode);
     ~cMonitor();
     virtual void MONITOR_Update(); // the vtable's one new slot
+    // Starts a callback that runs after time (ms) and each time it asks for (SSX 3's name and argument layout).
+    void MONITOR_Create(int time, tMonitorCallback callback, void* ptr, int a, int b, int c, int d);
+    void MONITOR_DestroyAll(tMonitorCallback callback); // frees every slot that would call callback
 
     /* 0x80 */ volatile int mCounter;
     /* 0x84 */ volatile int Unknown84;

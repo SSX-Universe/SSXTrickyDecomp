@@ -1,0 +1,45 @@
+#ifndef SND2_H
+#define SND2_H
+
+// More calls into EA's sound library (SND) and its PATH music player, plain C. Unnamed: the library's own symbols
+// are not known (see snd.h).
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// PATH player calls: the first argument is a stream's player handle.
+int func_002C1130(int handle);
+int func_002C1168(int handle);       // returns the handle's slot in the player table
+int func_002C1190(int handle, int* out);
+int func_002C1288(int handle);
+int func_002C15C8(int handle, short value, int flag);
+void func_002C1A38(int handle);      // destroys the player
+
+// SND stream calls.
+int func_002D14D0(int bank); // whether the bank is in use
+int func_002CFAC0(void); // the library clock
+extern int D_003BBA9C; // its tick rate
+void func_002CEC98(int (*callback)(void)); // unregisters a callback of the library timer
+void* func_002CCF98(const char* name, int size, int flags); // allocates a named block
+int func_002C7EC8(int file);
+int func_002C8D98(int file, int a, int b, int* out);
+int func_002C8E08(int handle, int a, void* buffer, int size, int b);
+int func_002C8E48(int handle, int a);
+int func_002D0F98(int* out, void* data);
+int func_002D1428(int handle);
+void func_002D1448(void* block, int handle);
+int func_002D2AC0(int requests);     // the memory a stream needs
+int func_002D2E50(int stream, int value, int flags); // autovolume: fade to value
+int func_002D3048(int stream, int value, int flags);
+int func_002D31B8(int stream, int pitch);
+int func_002D3260(int stream);
+int func_002D3358(int stream);
+int func_002D1200(int stream);
+
+float func_002F2908(float x, float y); // fmodf
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* SND2_H */
