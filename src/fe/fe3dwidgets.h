@@ -98,6 +98,71 @@ public:
     /* 0x120 */ char Unknown120[1];
 };
 
+// A widget that draws a bar; four colours sit at 0x110-0x14F and the rest is a run of placeholder settings. Size at
+// least 0x190. Its accessors are defined out of line in fe/fe3dwidgets.
+class cFE3DProgressBar : public cFE3DWidget {
+public:
+    virtual ~cFE3DProgressBar();
+    virtual void destroyListNode();
+    virtual void unknownSlot11();
+    virtual int unknownSlot23();
+    virtual int unknownSlot28(const int* message);
+    virtual void unknownSlot39();
+
+    void func_002AE3C0();
+    void func_002B37E8(float x, float y);
+    void func_002B37F8(float x, float y);
+    void func_002B3808(int value);
+    void func_002B3810(int value);
+    void func_002B3818(int value);
+    void func_002B3820(float y);
+    void func_002B3860(float x);
+    void func_002B38A0(int value);
+    void func_002B38A8(const tVec4F& value);
+    void func_002B38D0(const tVec4F& value);
+    void func_002B38F8(const tVec4F& value);
+    void func_002B3920(const tVec4F& value);
+    void func_002B3948(float value);
+    void func_002B3950(float value);
+    void func_002B3958(float value);
+    void func_002B3960(float value);
+    void func_002B3968(float value);
+    void func_002B3970(float value);
+    int func_002B3978();
+    int func_002B3980();
+    int func_002B3988();
+    float func_002B3990();
+    float func_002B3998();
+    int func_002B39A0();
+    float func_002B39A8();
+    float func_002B39B0();
+    void func_002B3EC8(int value);
+    int func_002B3ED0();
+    void func_002B3ED8(int value);
+    int func_002B3EE0();
+
+    /* 0x110 */ tVec4F Unknown110;
+    /* 0x120 */ tVec4F Unknown120;
+    /* 0x130 */ tVec4F Unknown130;
+    /* 0x140 */ tVec4F Unknown140;
+    /* 0x150 */ float Unknown150;
+    /* 0x154 */ float Unknown154;
+    /* 0x158 */ float Unknown158;
+    /* 0x15C */ float Unknown15C;
+    /* 0x160 */ float Unknown160;
+    /* 0x164 */ float Unknown164;
+    /* 0x168 */ int Unknown168;
+    /* 0x16C */ int Unknown16C;
+    /* 0x170 */ int Unknown170;
+    /* 0x174 */ int Unknown174;
+    /* 0x178 */ float Unknown178;
+    /* 0x17C */ float Unknown17C;
+    /* 0x180 */ float Unknown180;
+    /* 0x184 */ float Unknown184;
+    /* 0x188 */ int Unknown188;
+    /* 0x18C */ int Unknown18C;
+};
+
 // A widget that draws one icon. Size 0x118, padded to 0x120 by the 16-byte alignment of the base.
 class cFE3DIcon : public cFE3DWidget {
 public:
