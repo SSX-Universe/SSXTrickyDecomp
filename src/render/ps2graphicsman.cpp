@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DB908);
+INCLUDE_ASM("render/ps2graphicsman", _$_10cBezierMan);
 
 INCLUDE_ASM("render/ps2graphicsman", __tf10cBezierMan);
 

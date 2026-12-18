@@ -1,4 +1,7 @@
 #include "common.h"
+#include "bx/appman.h"
+#include "realmem.h"
+#include "file_stubs.h"
 
 INCLUDE_ASM("bx/appman", cApplication__cApplication);
 
@@ -8,7 +11,15 @@ INCLUDE_ASM("bx/appman", func_0017B8A8);
 
 INCLUDE_ASM("bx/appman", func_0017B938);
 
-INCLUDE_ASM("bx/appman", func_0017B970);
+INCLUDE_ASM("bx/appman", func_0017B970__Fv);
+#ifdef SKIP_ASM
+extern float D_0032CA44;
+
+float func_0017B970()
+{
+    return D_0032CA44;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_0017B980);
 
@@ -24,9 +35,31 @@ INCLUDE_ASM("bx/appman", cApplication__InitOnce);
 
 INCLUDE_ASM("bx/appman", cApplication__Purge);
 
-INCLUDE_ASM("bx/appman", cApplication__InitLocale);
+INCLUDE_ASM("bx/appman", InitLocale__12cApplication);
+#ifdef SKIP_ASM
+void cApplication::InitLocale()
+{
+    if (Unknown50) {
+        REAL__MEM_free(Unknown50);
+    }
+    Unknown54 = 0;
+    int size = func_002C7EC8("data/lang/american.loc");
+    int length = Unknown54 < size ? size : Unknown54;
+    Unknown54 = length;
+    Unknown50 = REAL__MEM_alloc("locale2", length, 0);
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C118);
+INCLUDE_ASM("bx/appman", func_0017C118__12cApplication);
+#ifdef SKIP_ASM
+void cApplication::func_0017C118()
+{
+    if (Unknown50) {
+        REAL__MEM_free(Unknown50);
+        Unknown50 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/appman", cApplication__AlsoInitLocale_);
 
@@ -38,51 +71,171 @@ INCLUDE_ASM("bx/appman", func_0017C1D8);
 
 INCLUDE_ASM("bx/appman", func_0017C280);
 
-INCLUDE_ASM("bx/appman", func_0017C2A0);
+INCLUDE_ASM("bx/appman", func_0017C2A0__12cApplication);
+#ifdef SKIP_ASM
+int* cApplication::func_0017C2A0()
+{
+    return &Unknown740;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C2A8);
+INCLUDE_ASM("bx/appman", func_0017C2A8__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C2A8()
+{
+    return Unknown738;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C2B0);
+INCLUDE_ASM("bx/appman", func_0017C2B0__12cApplication);
+#ifdef SKIP_ASM
+void cApplication::func_0017C2B0()
+{
+    Unknown7C4 ^= 1;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C2C0);
+INCLUDE_ASM("bx/appman", func_0017C2C0__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C2C0()
+{
+    return Unknown7C4;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C2C8);
+INCLUDE_ASM("bx/appman", func_0017C2C8__12cApplication);
+#ifdef SKIP_ASM
+void cApplication::func_0017C2C8()
+{
+    Unknown7C0 ^= 1;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C2D8);
+INCLUDE_ASM("bx/appman", func_0017C2D8__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C2D8()
+{
+    return Unknown7C0;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_0017C2E0);
 
-INCLUDE_ASM("bx/appman", func_0017C2E8);
+INCLUDE_ASM("bx/appman", func_0017C2E8__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C2E8()
+{
+    return Unknown60;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C2F0);
+INCLUDE_ASM("bx/appman", func_0017C2F0__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C2F0()
+{
+    return Unknown5C;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C2F8);
+INCLUDE_ASM("bx/appman", func_0017C2F8__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C2F8()
+{
+    return Unknown58;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C300);
+INCLUDE_ASM("bx/appman", func_0017C300__12cApplication);
+#ifdef SKIP_ASM
+void* cApplication::func_0017C300()
+{
+    return Unknown50;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C308);
+INCLUDE_ASM("bx/appman", func_0017C308__12cApplication);
+#ifdef SKIP_ASM
+bool cApplication::func_0017C308()
+{
+    return Unknown734 != 0;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C318);
+INCLUDE_ASM("bx/appman", func_0017C318__12cApplication);
+#ifdef SKIP_ASM
+bool cApplication::func_0017C318()
+{
+    return Unknown730 != 0;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C328);
+INCLUDE_ASM("bx/appman", func_0017C328__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C328()
+{
+    return Unknown72C;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C330);
+INCLUDE_ASM("bx/appman", func_0017C330__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C330()
+{
+    return Unknown728;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C338);
+INCLUDE_ASM("bx/appman", func_0017C338__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C338()
+{
+    return Unknown724;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C340);
+INCLUDE_ASM("bx/appman", func_0017C340__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C340()
+{
+    return Unknown734;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C348);
+INCLUDE_ASM("bx/appman", func_0017C348__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C348()
+{
+    return Unknown730;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C350);
+INCLUDE_ASM("bx/appman", func_0017C350__12cApplicationi);
+#ifdef SKIP_ASM
+void cApplication::func_0017C350(int value)
+{
+    Unknown730 = value;
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C358);
+INCLUDE_ASM("bx/appman", func_0017C358__12cApplicationi);
+#ifdef SKIP_ASM
+void cApplication::func_0017C358(int value)
+{
+    Unknown734 = value;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_0017C360);
 
 INCLUDE_ASM("bx/appman", func_0017C380);
 
-INCLUDE_ASM("bx/appman", func_0017C3A0);
+INCLUDE_ASM("bx/appman", func_0017C3A0__12cApplication);
+#ifdef SKIP_ASM
+int cApplication::func_0017C3A0()
+{
+    return Unknown64;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_0017C3A8);
 
@@ -92,27 +245,96 @@ INCLUDE_ASM("bx/appman", cApplication___cApplication);
 
 INCLUDE_ASM("bx/appman", func_0017C468);
 
-INCLUDE_ASM("bx/appman", cAppMan___cAppMan);
+INCLUDE_ASM("bx/appman", _$_7cAppMan);
+#ifdef SKIP_ASM
+cAppMan::~cAppMan()
+{
+}
+#endif
 
 INCLUDE_ASM("bx/appman", cAppMan___rtti_init);
 
-INCLUDE_ASM("bx/appman", func_0017C4F0);
+INCLUDE_ASM("bx/appman", func_0017C4F0__FPv);
+#ifdef SKIP_ASM
+// Frees a block: back to the game's pool when it lies inside it, otherwise to REAL.
+void func_0017C4F0(void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = offset > 0 && offset < D_00345E48.Size;
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/appman", cAppMan__cAppMan);
+INCLUDE_ASM("bx/appman", __7cAppManP13cExecutionMan);
+#ifdef SKIP_ASM
+extern cAppMan* D_00337C58;
+
+cAppMan::cAppMan(cExecutionMan* executionMan)
+{
+    D_00337C58 = this;
+    ExecutionMan = executionMan;
+    Unknown14 = 10;
+    Unknown18 = 1.0f;
+    Pads = 0;
+    Unknown10 = 0;
+    Unknown1C = 0;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", cAppMan__Run);
 
-INCLUDE_ASM("bx/appman", func_0017C6B8);
+INCLUDE_ASM("bx/appman", func_0017C6B8__7cAppManP10cAppModule);
+#ifdef SKIP_ASM
+void cAppMan::func_0017C6B8(cAppModule* module)
+{
+    Module = module;
+    module->Unknown1();
+}
+#endif
 
 INCLUDE_ASM("bx/appman", cAppMan__RunModule);
 
-INCLUDE_ASM("bx/appman", func_0017C908);
+INCLUDE_ASM("bx/appman", func_0017C908__7cAppMan);
+#ifdef SKIP_ASM
+// 92.5%, see doc/problematic_functions.md
+void cAppMan::func_0017C908()
+{
+    if (Module) {
+        LoadState = 3;
+        while (LoadState == 3) {
+            ExecutionMan->wait();
+        }
+        delete Module;
+        Module = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C998);
+INCLUDE_ASM("bx/appman", func_0017C998__7cAppMan);
+#ifdef SKIP_ASM
+void cAppMan::func_0017C998()
+{
+    Module->Unknown4();
+    LoadState = 2;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", cAppMan__OnVBlankEnd);
 
-INCLUDE_ASM("bx/appman", func_0017CB40);
+INCLUDE_ASM("bx/appman", func_0017CB40__7cAppMan);
+#ifdef SKIP_ASM
+void cAppMan::func_0017CB40()
+{
+    while (Pads->GetInputs()) {
+        Module->Unknown5();
+    }
+    Module->Unknown6();
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_0017CBA0);
 
