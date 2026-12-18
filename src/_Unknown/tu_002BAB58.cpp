@@ -1770,7 +1770,7 @@ INCLUDE_ASM("_Unknown/tu_002BAB58", func_002E7258);
 
 INCLUDE_ASM("_Unknown/tu_002BAB58", scePadPortOpen);
 
-INCLUDE_ASM("_Unknown/tu_002BAB58", func_002E74C0);
+INCLUDE_ASM("_Unknown/tu_002BAB58", scePadPortClose);
 
 INCLUDE_ASM("_Unknown/tu_002BAB58", ps2sdk__scePadGetDmaStr);
 

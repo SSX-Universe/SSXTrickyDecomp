@@ -279,9 +279,27 @@ public:
     /* 0x0 */ cAIUnknownPlayerData* Unknown0;
 };
 
+// Two RTTI classes a cAI holds (their code is in other units): an asynchronous big-file loader (0x14 bytes,
+// vtable pointer last) and the wipe-out recovery control (0x3D4 bytes: a vtable pointer at 4 and twelve slots).
+class cAsyncBigFile {
+public:
+    cAsyncBigFile();
+    virtual ~cAsyncBigFile();
+
+    /* 0x00 */ char Unknown00[0x10];
+};
+class cWipeOutRecoverControl {
+public:
+    cWipeOutRecoverControl();
+    ~cWipeOutRecoverControl();
+
+    /* 0x00 */ char Unknown00[0x3D4];
+};
+
 // The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.
 class cAI : public cBxObjNode, public cAIState {
 public:
+    cAI();
     virtual ~cAI();
     virtual void unknownSlot1();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
@@ -330,7 +348,10 @@ public:
     /* 0x9C */ char Unknown9C[0x40];
     /* 0xDC */ int UnknownDC;
     /* 0xE0 */ int UnknownE0;
-    /* 0xE4 */ char UnknownE4[0x414];
+    /* 0xE4 */ char UnknownE4[0x18];
+    /* 0xFC */ cAsyncBigFile AsyncFile0;
+    /* 0x110 */ cAsyncBigFile AsyncFile1;
+    /* 0x124 */ cWipeOutRecoverControl RecoverControl;
     /* 0x4F8 */ int Unknown4F8;
     /* 0x4FC */ int Unknown4FC;
     /* 0x500 */ int Unknown500;

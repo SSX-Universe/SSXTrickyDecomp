@@ -26,9 +26,9 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BC28);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BCC0);
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BD10);
+INCLUDE_ASM("_Unknown/tu_0023B520", __13cAsyncBigFile);
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BD90);
+INCLUDE_ASM("_Unknown/tu_0023B520", _$_13cAsyncBigFile);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BE28);
 

@@ -1,10 +1,22 @@
 #include "common.h"
+#include "ai/ai.h"
+#include "realmem.h"
 
-INCLUDE_ASM("_Unknown/tu_00114C00", func_00114C00);
+INCLUDE_ASM("_Unknown/tu_00114C00", __3cAI);
+#ifdef SKIP_ASM
+cAI::cAI()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf3cAI);
 
-INCLUDE_ASM("_Unknown/tu_00114C00", func_00114D30);
+INCLUDE_ASM("_Unknown/tu_00114C00", _$_3cAI);
+#ifdef SKIP_ASM
+cAI::~cAI()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf15cEndRaceHandler);
 
@@ -25,6 +37,22 @@ INCLUDE_ASM("_Unknown/tu_00114C00", __tf15cAIStateHandler);
 INCLUDE_ASM("_Unknown/tu_00114C00", func_00114F70);
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __builtin_delete);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it came from there, otherwise to REAL.
+void operator delete(void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00114C00", func_00114FC0);
 

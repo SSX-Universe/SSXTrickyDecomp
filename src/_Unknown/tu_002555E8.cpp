@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_002555E8", cCourseResolve_PS2___cCourseResolve_PS2);
+INCLUDE_ASM("_Unknown/tu_002555E8", _$_18cCourseResolve_PS2);
 
 INCLUDE_ASM("_Unknown/tu_002555E8", cCourseResolve_PS2__ResolveDataHeader);
 
