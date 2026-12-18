@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,121 | 30.81% |
-| Partial | 296 | 4.30% |
-| Not started | 4,467 | 64.89% |
+| Matching | 2,195 | 31.89% |
+| Partial | 301 | 4.37% |
+| Not started | 4,388 | 63.74% |
 | **Total** | **6,884** | |
 
-Code matched: 107,712 of 1,607,280 bytes (6.70%).
+Code matched: 120,048 of 1,607,280 bytes (7.47%).
 
 Not counted above: 2,317 functions (548,984 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -29,6 +29,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | File | Name | Matching | Partial | Not started | Total |
 |---|---|---|---|---|---|
 | `fe/fe3dwidgets` | descriptive | 167 | 5 | 82 | 254 |
+| `main/memcard` |  | 119 | 5 | 7 | 131 |
 | `util/menu` |  | 111 | 10 | 74 | 195 |
 | `sound/bxaudio` | descriptive | 102 | 13 | 86 | 201 |
 | `ui/overlayman` | descriptive | 90 | 16 | 191 | 297 |
@@ -47,7 +48,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `fe/fe3dscene` | descriptive | 43 | 8 | 7 | 58 |
 | `_Unknown/tu_00241BB8` | placeholder | 39 | 9 | 64 | 112 |
 | `main/lessonman` | descriptive | 42 | 3 | 33 | 78 |
-| `main/memcard` |  | 45 | 0 | 86 | 131 |
 | `_Unknown/tu_00271238` | placeholder | 43 | 0 | 14 | 57 |
 | `fe/fe3dstates_character` | descriptive | 33 | 10 | 58 | 101 |
 | `fe/fe3danim` | descriptive | 40 | 2 | 30 | 72 |
@@ -2514,55 +2514,134 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `main/memcard`
 
-45 matching, 0 partial, 86 not started (131 total)
+119 matching, 5 partial, 7 not started (131 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cMCOverlayManager::CheckForCard(bool)` | Matching | 100.00% | 304 |
+| `cMCOverlayManager::GatherDeviceInfo` | Matching | 100.00% | 376 |
+| `cMCOverlayManager::GetDeviceDisplayString(int, unsigned short *)` | Matching | 100.00% | 512 |
 | `cMCOverlayManager::GetMaxFiles` | Matching | 100.00% | 96 |
+| `cMCOverlayManager::ManagerGainState` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::ManagerLoseState` | Matching | 100.00% | 48 |
+| `cMCOverlayManager::ManagerStart` | Matching | 100.00% | 96 |
 | `cMCOverlayManager::OnHighlightNextDevice` | Matching | 100.00% | 56 |
 | `cMCOverlayManager::OnHighlightNextFile` | Matching | 100.00% | 80 |
 | `cMCOverlayManager::OnHighlightPrevDevice` | Matching | 100.00% | 48 |
 | `cMCOverlayManager::OnHighlightPrevFile` | Matching | 100.00% | 72 |
 | `cMCOverlayManager::ReadData(char *, int)` | Matching | 100.00% | 64 |
+| `cMCOverlayManager::ReadFailed` | Matching | 100.00% | 104 |
+| `cMCOverlayManager::SetAction(int)` | Matching | 100.00% | 64 |
+| `cMCOverlayManager::UpdateCheckCards` | Matching | 100.00% | 400 |
+| `cMCOverlayManager::UpdateCreateFile` | Matching | 100.00% | 152 |
+| `cMCOverlayManager::UpdateDeleteDoneWait` | Matching | 100.00% | 256 |
+| `cMCOverlayManager::UpdateDeleteProgress` | Matching | 100.00% | 152 |
+| `cMCOverlayManager::UpdateFormatProgress` | Matching | 100.00% | 168 |
+| `cMCOverlayManager::UpdatePreSaveFileDelete` | Matching | 100.00% | 152 |
+| `cMCOverlayManager::UpdatePreSaveFile` | Matching | 100.00% | 152 |
+| `cMCOverlayManager::UpdateReadingCard` | Matching | 100.00% | 624 |
 | `cMCOverlayManager::WriteData(char *, int)` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::WriteFailed` | Matching | 100.00% | 112 |
 | `cMCOverlayManager::WriteFile(unsigned short const *, char *, int)` | Matching | 100.00% | 88 |
 | `cMCOverlayManager::WriteFile(char const *, char *, int)` | Matching | 100.00% | 88 |
 | `cMCOverlayManager::WriteFile(int, char *, int)` | Matching | 100.00% | 88 |
 | `cMCOverlayManager::~cMCOverlayManager(void)` | Matching | 100.00% | 48 |
+| `cMCOverlayManager::callbackReadEnd` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::callbackReadFailed` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::callbackReadUpdate(int)` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::callbackWriteEnd` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::callbackWriteUpdate(int)` | Matching | 100.00% | 8 |
 | `cMCOverlayManager::cleanUp` | Matching | 100.00% | 48 |
+| `cMCOverlayManager::func_001CF628` | Matching | 100.00% | 32 |
+| `cMCOverlayManager::func_001CF648` | Matching | 100.00% | 80 |
+| `cMCOverlayManager::func_001CF698` | Matching | 100.00% | 80 |
+| `cMCOverlayManager::func_001CF6E8` | Matching | 100.00% | 488 |
+| `cMCOverlayManager::func_001CF8D0` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::func_001CFAA8` | Matching | 100.00% | 288 |
+| `cMCOverlayManager::func_001CFCF8` | Matching | 100.00% | 488 |
+| `cMCOverlayManager::func_001D0150` | Matching | 100.00% | 240 |
+| `cMCOverlayManager::func_001D02E8` | Matching | 100.00% | 112 |
+| `cMCOverlayManager::func_001D0358` | Matching | 100.00% | 200 |
+| `cMCOverlayManager::func_001D0420` | Matching | 100.00% | 184 |
+| `cMCOverlayManager::func_001D04D8` | Matching | 100.00% | 288 |
+| `cMCOverlayManager::func_001D05F8` | Matching | 100.00% | 176 |
+| `cMCOverlayManager::func_001D0EC8` | Matching | 100.00% | 88 |
+| `cMCOverlayManager::func_001D0F20` | Matching | 100.00% | 208 |
+| `cMCOverlayManager::func_001D0FF0` | Matching | 100.00% | 200 |
+| `cMCOverlayManager::func_001D10B8` | Matching | 100.00% | 248 |
+| `cMCOverlayManager::func_001D11B0` | Matching | 100.00% | 184 |
+| `cMCOverlayManager::func_001D1268` | Matching | 100.00% | 136 |
+| `cMCOverlayManager::func_001D1720` | Matching | 100.00% | 168 |
+| `cMCOverlayManager::func_001D17C8` | Matching | 100.00% | 432 |
+| `cMCOverlayManager::func_001D1A10` | Matching | 100.00% | 176 |
+| `cMCOverlayManager::func_001D1BC0` | Matching | 100.00% | 112 |
+| `cMCOverlayManager::func_001D1C30` | Matching | 100.00% | 336 |
+| `cMCOverlayManager::func_001D22C8` | Matching | 100.00% | 88 |
+| `cMCOverlayManager::func_001D2320` | Matching | 100.00% | 144 |
+| `cMCOverlayManager::func_001D23B0` | Matching | 100.00% | 120 |
+| `cMCOverlayManager::func_001D2428` | Matching | 100.00% | 120 |
+| `cMCOverlayManager::func_001D24A0` | Matching | 100.00% | 88 |
+| `cMCOverlayManager::func_001D24F8` | Matching | 100.00% | 144 |
+| `cMCOverlayManager::func_001D2588` | Matching | 100.00% | 120 |
+| `cMCOverlayManager::func_001D2600` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::func_001D2648` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::func_001D2690` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::func_001D26D8` | Matching | 100.00% | 152 |
+| `cMCOverlayManager::func_001D2770` | Matching | 100.00% | 152 |
+| `cMCOverlayManager::func_001D2808` | Matching | 100.00% | 152 |
+| `cMCOverlayManager::func_001D28A0` | Matching | 100.00% | 152 |
+| `cMCOverlayManager::func_001D2938` | Matching | 100.00% | 152 |
+| `cMCOverlayManager::func_001D29D0` | Matching | 100.00% | 88 |
+| `cMCOverlayManager::func_001D2A28` | Matching | 100.00% | 120 |
+| `cMCOverlayManager::func_001D2AA0` | Matching | 100.00% | 152 |
+| `cMCOverlayManager::func_001D2B38` | Matching | 100.00% | 88 |
+| `cMCOverlayManager::func_001D2B90` | Matching | 100.00% | 88 |
+| `cMCOverlayManager::func_001D2BE8` | Matching | 100.00% | 144 |
+| `cMCOverlayManager::func_001D2C78` | Matching | 100.00% | 120 |
+| `cMCOverlayManager::func_001D2CF0` | Matching | 100.00% | 96 |
 | `func_001D2F50()` | Matching | 100.00% | 8 |
 | `func_001D2F58()` | Matching | 100.00% | 8 |
 | `func_001D2F98()` | Matching | 100.00% | 8 |
+| `func_001D2FA0(char*, int)` | Matching | 100.00% | 32 |
 | `func_001D2FC0()` | Matching | 100.00% | 8 |
-| `func_001D3A48()` | Matching | 100.00% | 8 |
-| `func_001D3A50()` | Matching | 100.00% | 8 |
-| `func_001D3A58()` | Matching | 100.00% | 8 |
-| `func_001D3A60()` | Matching | 100.00% | 8 |
-| `func_001D3A68()` | Matching | 100.00% | 8 |
-| `func_001D3A70()` | Matching | 100.00% | 8 |
-| `func_001D3A78()` | Matching | 100.00% | 8 |
-| `func_001D3A80()` | Matching | 100.00% | 8 |
-| `func_001D3A88()` | Matching | 100.00% | 8 |
-| `func_001D3A90()` | Matching | 100.00% | 8 |
-| `func_001D3A98()` | Matching | 100.00% | 8 |
-| `func_001D3AA0()` | Matching | 100.00% | 8 |
-| `func_001D3AA8()` | Matching | 100.00% | 8 |
-| `func_001D3AB0()` | Matching | 100.00% | 8 |
-| `func_001D3AB8()` | Matching | 100.00% | 8 |
-| `func_001D3AD0()` | Matching | 100.00% | 8 |
-| `func_001D3AD8()` | Matching | 100.00% | 8 |
-| `func_001D3AE0()` | Matching | 100.00% | 8 |
-| `func_001D3AE8()` | Matching | 100.00% | 8 |
-| `func_001D3AF8()` | Matching | 100.00% | 8 |
+| `func_001D2FC8(char*, int)` | Matching | 100.00% | 32 |
+| `cMCOverlayManager::func_001D3A48` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3A50` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3A58` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3A60` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3A68` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3A70` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3A78` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3A80` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3A88` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3A90` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3A98` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3AA0` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3AA8(unsigned short const *)` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3AB0(unsigned short const *, unsigned short const *, unsigned short const *, int)` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3AD0` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3AD8` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3AE0` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3AF8` | Matching | 100.00% | 8 |
+| `cMCOverlayManager::func_001D3B00` | Matching | 100.00% | 8 |
+| `getProductCode(char*, int)` | Matching | 100.00% | 56 |
 | `cMCOverlayManager::isManagerDone` | Matching | 100.00% | 16 |
 | `cMCOverlayManager::isManagerLoaded` | Matching | 100.00% | 16 |
 | `cMCOverlayManager::isManagerSaved` | Matching | 100.00% | 8 |
 | `cMCOverlayManager::isSaveInProgress` | Matching | 100.00% | 16 |
+| `cMCOverlayManager::managerDeviceSelectUpdate` | Matching | 100.00% | 200 |
 | `cMCOverlayManager::readClose` | Matching | 100.00% | 48 |
 | `cMCOverlayManager::readFile(int, char *, int)` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::readSetFileType(int)` | Matching | 100.00% | 264 |
 | `cMCOverlayManager::readSetSize(int)` | Matching | 100.00% | 72 |
 | `cMCOverlayManager::writeClose` | Matching | 100.00% | 48 |
+| `cMCOverlayManager::writeSetFileType(int)` | Matching | 100.00% | 264 |
 | `cMCOverlayManager::writeSetSize(int)` | Matching | 100.00% | 72 |
+| `cMCOverlayManager::func_001D1498` | Partial | 99.37% | 648 |
+| `cMCOverlayManager::UpdateSaveProgress` | Partial | 96.88% | 384 |
+| `cMCOverlayManager::UpdateLoadProgress` | Partial | 96.23% | 424 |
+| `cMCOverlayManager::update` | Partial | 89.47% | 152 |
+| `cMCOverlayManager::UpdateSaveFile` | Partial | 83.33% | 72 |
 
 ### `object/counternode`
 

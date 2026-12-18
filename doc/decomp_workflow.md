@@ -239,6 +239,12 @@ More levers that matched partials here:
   `return a && b && c` or a result local gave 84% or less (`SameTriggerInstance`).
 - A bool function ending in `return f()` where `f` returns `int` gives retail's final `sltu v0, zero, v0`.
 - `bool` is 4 bytes in this compiler.
+- A jump-table `switch` matches only with its cases written in label-address order (retail lays case bodies
+  out in source order); identical bodies at different labels are separate cases.
+- `__builtin_strcpy(dest, "literal")` gives retail's inline `lwl`/`lwr` string copy.
+- `libc__newlib_memset_` (0x2FD630) is really `strncpy` (`lq`/`pnor` NUL tests, `(dest, src, n)`); rename it
+  when that library unit is worked on.
+- In a shell rename loop write `${a}__17cClass`, not `$a__17cClass` (the latter expands a different variable).
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 - GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's
