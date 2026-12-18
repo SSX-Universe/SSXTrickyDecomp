@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ai/ai.h"
 #include "bx/bxutil.h"
+#include "sound/bxaudio.h"
 
 INCLUDE_ASM("ai/ai", func_001108F0__3cAI);
 #ifdef SKIP_ASM
@@ -30,8 +31,8 @@ INCLUDE_ASM("ai/ai", func_00110980__Fv);
 #ifdef SKIP_ASM
 void func_00110980()
 {
-    func_00235B70(D_00343050);
-    func_002356A0(D_00343050);
+    D_00343050->func_00235B70();
+    D_00343050->func_002356A0();
 }
 #endif
 
@@ -45,9 +46,9 @@ int func_001109B0()
     if (count == 0) {
         return 0;
     }
-    func_002355C8(D_00343050);
+    D_00343050->func_002355C8();
     for (int i = 0; i < count; i++) {
-        func_002356F0(D_00343050, list[i]);
+        D_00343050->func_002356F0(list[i]);
     }
     return 0;
 }

@@ -26,7 +26,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_002312B0);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00231318);
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00231398__Fii);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00231398__8cBXAudioi);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_002314E0);
 
@@ -128,4 +128,4 @@ void func_00235528()
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00235530);
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_002355C8__Fi);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_002355C8__8cBXAudio);

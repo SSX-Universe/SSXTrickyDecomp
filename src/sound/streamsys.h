@@ -62,6 +62,7 @@ public:
     int func_00229F60(int stream);
     float func_00229FC8(int stream);
     void func_00229D40(int stream);
+    void func_00229F18(int stream, int a, int b, int c);
 
     /* 0xA4C */ int mNumStreams;
     /* 0xA50 */ cStreamInstance** mStreamInstance; // "StreamArray"

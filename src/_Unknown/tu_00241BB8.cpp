@@ -1,5 +1,6 @@
 #include "common.h"
 #include "_Unknown/tu_00241BB8.h"
+#include "sound/bxaudio.h"
 #include "render/ps2graphicsman.h"
 #include "realmem.h"
 #include "string.h"
@@ -493,7 +494,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", _$_12c1PTrackLoad);
 #ifdef SKIP_ASM
 c1PTrackLoad::~c1PTrackLoad()
 {
-    func_00214D78(D_00343050);
+    D_00343050->func_00214D78();
 }
 #endif
 
@@ -515,7 +516,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", func_00182060__12c1PTrackLoad);
 #ifdef SKIP_ASM
 void c1PTrackLoad::func_00182060()
 {
-    func_00214910(D_00343050, 1);
+    D_00343050->func_00214910(1);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -539,7 +540,7 @@ void c1PTrackLoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (D_00337C58->Unknown08 >= 8) {
-        func_00214D10(D_00343050, 1);
+        D_00343050->func_00214D10(1);
     }
 }
 #endif
@@ -554,7 +555,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", _$_12c2PTrackLoad);
 #ifdef SKIP_ASM
 c2PTrackLoad::~c2PTrackLoad()
 {
-    func_00214D78(D_00343050);
+    D_00343050->func_00214D78();
 }
 #endif
 
@@ -568,7 +569,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", func_00182060__12c2PTrackLoad);
 #ifdef SKIP_ASM
 void c2PTrackLoad::func_00182060()
 {
-    func_00214910(D_00343050, 1);
+    D_00343050->func_00214910(1);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -591,7 +592,7 @@ void c2PTrackLoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
     if (D_00337C58->Unknown08 >= 8) {
-        func_00214D10(D_00343050, 1);
+        D_00343050->func_00214D10(1);
     }
 }
 #endif
@@ -608,7 +609,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", _$_9c1PFELoad);
 #ifdef SKIP_ASM
 c1PFELoad::~c1PFELoad()
 {
-    func_00214D78(D_00343050);
+    D_00343050->func_00214D78();
 }
 #endif
 
@@ -616,7 +617,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", func_00182060__9c1PFELoad);
 #ifdef SKIP_ASM
 void c1PFELoad::func_00182060()
 {
-    func_00214910(D_00343050, 0);
+    D_00343050->func_00214910(0);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -634,7 +635,7 @@ void c1PFELoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (D_00337C58->Unknown08 >= 8) {
-        func_00214D10(D_00343050, 0);
+        D_00343050->func_00214D10(0);
     }
 }
 #endif
@@ -649,7 +650,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", _$_9c2PFELoad);
 #ifdef SKIP_ASM
 c2PFELoad::~c2PFELoad()
 {
-    func_00214D78(D_00343050);
+    D_00343050->func_00214D78();
 }
 #endif
 
@@ -661,7 +662,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", func_00182060__9c2PFELoad);
 #ifdef SKIP_ASM
 void c2PFELoad::func_00182060()
 {
-    func_00214910(D_00343050, 0);
+    D_00343050->func_00214910(0);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -687,7 +688,7 @@ void c2PFELoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (D_00337C58->Unknown08 >= 8) {
-        func_00214D10(D_00343050, 0);
+        D_00343050->func_00214D10(0);
     }
 }
 #endif
@@ -708,7 +709,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", func_00182060__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 void cFELoadFromQuit::func_00182060()
 {
-    func_00214910(D_00343050, 0);
+    D_00343050->func_00214910(0);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -722,7 +723,7 @@ void cFELoadFromQuit::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (D_00337C58->Unknown08 >= 8) {
-        func_00214D10(D_00343050, 0);
+        D_00343050->func_00214D10(0);
     }
 }
 #endif
@@ -737,7 +738,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", _$_18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 cTrickTutorialLoad::~cTrickTutorialLoad()
 {
-    func_00214D78(D_00343050);
+    D_00343050->func_00214D78();
 }
 #endif
 
@@ -749,7 +750,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", func_00182060__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 void cTrickTutorialLoad::func_00182060()
 {
-    func_00214910(D_00343050, 1);
+    D_00343050->func_00214910(1);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -763,7 +764,7 @@ void cTrickTutorialLoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (D_00337C58->Unknown08 >= 8) {
-        func_00214D10(D_00343050, 1);
+        D_00343050->func_00214D10(1);
     }
 }
 #endif
@@ -778,7 +779,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", _$_17cRiderRankingLoad);
 #ifdef SKIP_ASM
 cRiderRankingLoad::~cRiderRankingLoad()
 {
-    func_00214D78(D_00343050);
+    D_00343050->func_00214D78();
 }
 #endif
 
@@ -790,7 +791,7 @@ INCLUDE_ASM("_Unknown/tu_00241BB8", func_00182060__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 void cRiderRankingLoad::func_00182060()
 {
-    func_00214910(D_00343050, 0);
+    D_00343050->func_00214910(0);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -804,7 +805,7 @@ void cRiderRankingLoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (D_00337C58->Unknown08 == 9) {
-        func_00214D10(D_00343050, 0);
+        D_00343050->func_00214D10(0);
     }
 }
 #endif

@@ -7,7 +7,7 @@
 #include "common.h"
 #include "_Unknown/tu_0023B520.h"
 
-class cController;
+class cBXAudio;
 class cPS2GraphicsMan;
 
 // Four floats stored as a plain struct (4-byte aligned: retail copies it with ldl/ldr, not lq/sq).
@@ -96,13 +96,7 @@ int func_002C266C(void* data, int flags);
 extern char D_003463D8[];
 
 // The sound system object (D_00343050).
-extern cController* D_00343050;
-
-// Unnamed members of the sound system object.
-void func_00214D78(cController* sound);
-void func_00214910(cController* sound, int flag);
-void func_00214878(cController* sound);
-void func_00214D10(cController* sound, int flag);
+extern cBXAudio* D_00343050;
 
 // The base of the modules that run while something loads (RTTI cLoadModule, vtable 0x386F40, size 4).
 // cVideoLoadModule derives from it too. Slots 1-3, 5 and 6 are pure virtual.

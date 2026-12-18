@@ -3,6 +3,7 @@
 #pragma implementation "tu_0014AAA0.h"
 #endif
 #include "_Unknown/tu_0014AAA0.h"
+#include "sound/bxaudio.h"
 #include "string.h"
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014AAA0);
@@ -413,9 +414,9 @@ INCLUDE_ASM("_Unknown/tu_0014AAA0", OnLoseState__21cLessonPerformHandlerR10cLess
 void cLessonPerformHandler::OnLoseState(cLessonMan& man)
 {
     if (man.Unknown64) {
-        func_00231398(D_00343050, 4);
+        D_00343050->func_00231398(4);
     } else {
-        func_00231398(D_00343050, 5);
+        D_00343050->func_00231398(5);
     }
 }
 #endif
