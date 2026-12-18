@@ -21,7 +21,7 @@ float func_0017B970()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017B980);
+INCLUDE_ASM("bx/appman", func_0017B980__12cApplicationf);
 
 INCLUDE_ASM("bx/appman", cApplication__Init);
 

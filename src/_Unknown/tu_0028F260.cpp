@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_0028F260", func_0028F260);
+INCLUDE_ASM("_Unknown/tu_0028F260", __17cFEStateMCOverlayii);
 
 INCLUDE_ASM("_Unknown/tu_0028F260", func_0028F380);
 
