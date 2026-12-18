@@ -1,0 +1,201 @@
+#ifndef MAIN_GAMEDATA_H
+#define MAIN_GAMEDATA_H
+
+// The game-data table at D_0032B390 (unnamed; the code that works on it is `_Unknown/tu_001617A0`): the riders
+// of the race (roster), four player slots, the BXrand seed and what the front end shows about them. Only what
+// decompiled code uses is declared.
+
+// An entry of the roster: 0x84 bytes at 0x27E0.
+class tAIUnknownEntry {
+public:
+    /* 0x00 */ char Unknown00[0x38];
+    /* 0x38 */ int Unknown38;
+    /* 0x3C */ char Unknown3C[4];
+    /* 0x40 */ int Unknown40;
+    /* 0x44 */ int Unknown44;
+    /* 0x48 */ char Unknown48[0x1D];
+    /* 0x65 */ signed char Unknown65;
+    /* 0x66 */ char Unknown66[0xA];
+    /* 0x70 */ float Unknown70;
+    /* 0x74 */ char Unknown74[0x10];
+};
+
+// The array at 0x320C of the table: the rest of the table is unknown.
+class tAIUnknown320C {
+public:
+    void func_0016BCA0();
+    bool func_0016BBD0();
+    bool func_0016BC30();
+    bool func_0016BC40();
+
+    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x1C */ int Values[2];
+};
+
+// The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
+// values after them from one base.
+class tAIUnknownRoster {
+public:
+    /* 0x000 */ int Count; // the number of entries
+    /* 0x004 */ tAIUnknownEntry Entries[6];
+    /* 0x31C */ int Unknown31C; // an index into D_00332F28
+    /* 0x320 */ int Unknown320; // a mode (3 and 5 read D_00332F28)
+    /* 0x324 */ int Unknown324; // a random seed (BXrand)
+    /* 0x328 */ char Unknown328[8];
+    /* 0x330 */ unsigned short Unknown330;
+    /* 0x332 */ char Unknown332[0x5EE];
+};
+
+// What a slot's pointer at 0x14 leads to: five words, the bits of two of them are tested by index.
+class tAIUnknownSlotInfo {
+public:
+    int func_00163F08();
+    int func_00163B10(int bit);
+    int func_00164258(int bit);
+    int func_00164020(int count);
+    int func_00164178(int count);
+    int func_00164060();
+    int func_001641F8();
+
+    /* 0x00 */ int Unknown00; // an index into the array at 0x10 of the table and into D_00332148
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int Unknown10;
+};
+
+// A byte per index in the table a slot's pointer at 0x18 leads to.
+class tAIUnknownExtraEntry {
+public:
+    /* 0x0 */ unsigned char A;
+    /* 0x1 */ unsigned char B;
+    /* 0x2 */ unsigned char C;
+    /* 0x3 */ unsigned char D;
+};
+
+// What a slot's pointer at 0x18 leads to.
+class tAIUnknownSlotExtra {
+public:
+    /* 0x00 */ char Unknown00[0x14];
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ char Unknown18[4];
+    /* 0x1C */ int Unknown1C; // a bit set
+    /* 0x20 */ char Unknown20[4];
+    /* 0x24 */ tAIUnknownExtraEntry Unknown24[13];
+    /* 0x58 */ int Unknown58;
+    /* 0x5C */ int Unknown5C;
+};
+
+// One of the four slots at 0x30FC (0x44 bytes each).
+class tAIUnknownTableSlot {
+public:
+    /* 0x00 */ char Id; // -1: the slot is free
+    /* 0x01 */ char Unknown01[7];
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ tAIUnknownSlotInfo* Unknown14;
+    /* 0x18 */ tAIUnknownSlotExtra* Unknown18;
+    /* 0x1C */ char Unknown1C[0x14];
+    /* 0x30 */ int Unknown30;
+    /* 0x34 */ char Unknown34[0x10];
+};
+
+// A record of 0x150 bytes: three parts of 0x70.
+class tAIUnknownRecord150 {
+public:
+    /* 0x00 */ char A[0x70];
+    /* 0x70 */ char B[0x70];
+    /* 0xE0 */ char C[0x70];
+};
+
+extern int D_003352A0;
+int func_00164108(int count);
+int func_001640A8(int count);
+int func_00164110(int count);
+
+class tAIUnknownTable {
+public:
+    void func_00161840();
+    void func_00163980();
+    void func_00163AB0();
+    int func_00166550(int id);
+    void func_00114F70();
+    void func_00161838();
+    int func_001618A0();
+    int func_001618C0();
+    int func_001618E0();
+    int func_00161900(int index);
+    unsigned short func_001635B0();
+    void func_00163AA8();
+    char* func_00164318(int index);
+    void func_00164950(int index, char id);
+    int func_00164330(int id);
+    void func_001637D0(int index);
+    void func_001635B8(int a, int b, int c);
+    int func_00163E28(int mode, int index);
+    int func_00164288();
+    int func_00163E00();
+    int func_00163D30(int id, int bit);
+    int func_00163D98(int id, int bit);
+    int func_00163CC0(int which);
+    int func_00163B38(int bit);
+    char* func_00163468(int which, int index);
+    void func_00166450();
+    void func_001664B0();
+    int func_00166598(int index);
+    void func_00165400(int id);
+    void func_00165CF0();
+    int func_00163F88(int id);
+    void func_00166800();
+    int func_001664E8(int id);
+    void func_00163F10(const char* name);
+    int* func_00163F18(int id);
+    int* func_00163F50(int id);
+    tAIUnknownSlotExtra* func_00163FE8(int id);
+    int func_00164368(int id);
+    int func_00164918(int id);
+    int func_00164DC0(int id);
+    int func_00164E40(int id);
+    int func_00164EC0(int id);
+    int func_00164F40(int id);
+    void func_00164DF8(int id, int value);
+    void func_00164E78(int id, int value);
+    void func_00164EF8(int id, int value);
+    void func_00164F78(int id, int value);
+    int func_00164AC8(int id);
+    int func_00164B60(int id);
+    int func_00164BF8(int id);
+    int func_00164C90(int id);
+    int func_00164D28(int id);
+    int func_00164B10(int id, int value);
+    int func_00164BA8(int id, int value);
+    int func_00164C40(int id, int value);
+    int func_00164CD8(int id, int value);
+    int func_00164D70(int id, int value);
+    bool func_0016B1D0(int a, int b);
+    bool func_0016B1F8(int a, int b);
+    bool func_0016B220(int a, int b);
+    bool func_0016B248(int a, int b);
+    bool func_0016B270(int a, int b);
+    char func_00166580(int index);
+
+    /* 0x0000 */ char Unknown0000[0x16C4];
+    /* 0x16C4 */ tAIUnknownRecord150 Unknown16C4[13];
+    /* 0x27D4 */ char Unknown27D4[8];
+    /* 0x27DC */ tAIUnknownRoster Roster;
+    /* 0x30FC */ tAIUnknownTableSlot Slots[4];
+    /* 0x320C */ tAIUnknown320C Unknown320C;
+    /* 0x3230 */ char Unknown3230[0x30];
+    /* 0x3260 */ int Unknown3260;
+    /* 0x3264 */ char Unknown3264[0x498];
+    /* 0x36FC */ void* Unknown36FC;
+    /* 0x3700 */ int Unknown3700;
+    /* 0x3704 */ char Unknown3704[0xC];
+    /* 0x3710 */ int Unknown3710;
+    /* 0x3714 */ char Unknown3714[0x11C];
+    /* 0x3830 */ int Unknown3830[1]; // more follow
+};
+extern tAIUnknownTable D_0032B390;
+
+#endif /* MAIN_GAMEDATA_H */

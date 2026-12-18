@@ -27,8 +27,8 @@ INCLUDE_ASM("_Unknown/tu_00265ED8", func_00266190__14cFE3DCharacteri);
 #ifdef SKIP_ASM
 void cFE3DCharacter::func_00266190(int value)
 {
-    func_00164E78(&D_0032B390, value, Unknown158);
-    func_00164DF8(&D_0032B390, value, Unknown159);
+    D_0032B390.func_00164E78(value, Unknown158);
+    D_0032B390.func_00164DF8(value, Unknown159);
 }
 #endif
 

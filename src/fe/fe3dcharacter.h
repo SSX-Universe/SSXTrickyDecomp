@@ -53,7 +53,5 @@ public:
 };
 
 // Unnamed functions of the game data record (the global D_0032B390) the character calls.
-void func_00164E78(void* game, int value, char index);
-void func_00164DF8(void* game, int value, char index);
 
 #endif /* FE_FE3DCHARACTER_H */
