@@ -36,19 +36,21 @@ void func_00110980()
 
 INCLUDE_ASM("ai/ai", func_001109B0__Fv);
 #ifdef SKIP_ASM
-// 82%, see doc/problematic_functions.md
+// 90%, see doc/problematic_functions.md
 int func_001109B0()
 {
     int count;
     int* list = func_00169B60(D_0032EDC0, &count);
-    if (count != 0) {
-        func_002355C8(D_00343050);
-        for (int i = 0; i < count; i++) {
-            func_002356F0(D_00343050, list[i]);
-        }
+    if (count == 0) {
+        return 0;
+    }
+    func_002355C8(D_00343050);
+    for (int i = 0; i < count; i++) {
+        func_002356F0(D_00343050, list[i]);
     }
     return 0;
 }
+
 #endif
 
 INCLUDE_ASM("ai/ai", func_00110A40__Fv);
@@ -68,21 +70,20 @@ INCLUDE_ASM("ai/ai", func_00110BF8__3cAI);
 
 INCLUDE_ASM("ai/ai", func_00110F28__3cAIi);
 #ifdef SKIP_ASM
-// 92%, see doc/problematic_functions.md
 int cAI::func_00110F28(int arg)
 {
     if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->Unknown4C) {
         return arg == D_0032E5EC;
     }
+    tAIUnknownTable* table = &D_0032B390;
     int i = 0;
-    tAIUnknownEntry* entry = D_0032B390.Entries;
     if (Unknown88 > 0) {
         do {
+            tAIUnknownEntry* entry = &table->Entries[i];
             if (entry->Unknown65 == arg) {
                 return 1;
             }
             i++;
-            entry++;
         } while (i < Unknown88);
     }
     return 0;

@@ -12,16 +12,17 @@ void cAnimFrame::update(float time)
     cAnimSegment* segment;
     int* seg = Seg;
     float* val = Vals;
+    cAnimChannel* current = *channel++;
+    int* curSeg = seg++;
     for (int i = 0; i < 16; i++, bit <<= 1, val++) {
-        cAnimChannel* current = *channel;
         if (AnimRecord->m_ChannelMask & bit) {
-            segment = current->getSegment(*seg);
+            segment = current->getSegment(*curSeg);
             if (!segment->checkTime(time)) {
-                segment = current->nextSegment(*seg, time);
+                segment = current->nextSegment(*curSeg, time);
             }
             *val = segment->getValue(time);
-            channel++;
-            seg++;
+            current = *channel++;
+            curSeg = seg++;
         }
     }
 }
