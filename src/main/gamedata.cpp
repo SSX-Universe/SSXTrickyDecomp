@@ -2,7 +2,19 @@
 #include "common.h"
 #include "main/gamedata.h"
 #include "realmem.h"
+#include "ai/ai.h"
+#include "bx/appman.h"
+#include "sound/bxaudio.h"
+#include "ui/overlayman_callees.h"
 #include "string.h"
+
+#ifdef SKIP_ASM
+// The locale text with this id.
+static inline const unsigned short* getText(int id)
+{
+    return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id);
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_001617A0);
 
@@ -50,7 +62,25 @@ int tAIUnknownTable::func_00161900(int index)
 
 INCLUDE_ASM("main/gamedata", func_00161928);
 
-INCLUDE_ASM("main/gamedata", func_00161A98);
+INCLUDE_ASM("main/gamedata", func_00161A98__15tAIUnknownTable);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00161A98()
+{
+    if (D_00343050 == 0) {
+        Unknown3258 = 0;
+    } else {
+        D_00343050->SetCurrVolume(0, Options.Unknown1650);
+        D_00343050->SetCurrVolume(1, Options.Unknown1654);
+        D_00343050->SetCurrVolume(2, Options.Unknown1658);
+        D_00343050->SetCurrVolume(3, Options.Unknown1660);
+        D_00343050->SetCurrVolume(4, Options.Unknown1664);
+        D_00343050->func_00212210(Options.Unknown165C);
+        D_00343050->func_00212270(Options.Unknown166C);
+        Unknown3258 = 0;
+    }
+    func_00166A58();
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00161B40);
 
@@ -73,7 +103,34 @@ tAIUnknownCoursePart* tAIUnknownTable::func_00163468(int which, int index)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_001634C0);
+INCLUDE_ASM("main/gamedata", func_001634C0__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+const unsigned short* tAIUnknownTable::func_001634C0(int n)
+{
+    if (n == 0) {
+        return getText(0x17);
+    }     if (n == 1) {
+        return getText(0x18);
+    }     if (n == 2) {
+        return getText(0x19);
+    }     if (n == 3) {
+        return getText(0x1A);
+    }     if (n == 4) {
+        return getText(0x1B);
+    }     if (n == 5) {
+        return getText(0x1C);
+    }     if (n == 6) {
+        return getText(0x1D);
+    }     if (n == 7) {
+        return getText(0x1E);
+    }     if (n == 8) {
+        return getText(0x1F);
+    }     if (n == 9) {
+        return getText(0x20);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_001635B0__15tAIUnknownTable);
 #ifdef SKIP_ASM
@@ -200,7 +257,16 @@ int tAIUnknownTable::func_00163E28(int mode, int index)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163E70);
+INCLUDE_ASM("main/gamedata", func_00163E70__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00163E70(int id)
+{
+    int index = func_00166550(id);
+    func_00166600(Slots[index].Unknown14->Unknown00);
+    Slots[index].Unknown1C = Options.Records[Slots[index].Unknown14->Unknown00];
+    func_00166A58();
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00163F08__18tAIUnknownSlotInfo);
 #ifdef SKIP_ASM
@@ -420,11 +486,94 @@ INCLUDE_ASM("main/gamedata", func_00164638);
 
 INCLUDE_ASM("main/gamedata", func_001646B0);
 
-INCLUDE_ASM("main/gamedata", func_00164730);
+INCLUDE_ASM("main/gamedata", func_00164730__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+int tAIUnknownTable::func_00164730(int id)
+{
+    tAIUnknownSlotExtra* extra = Slots[func_00166550(id)].Unknown18;
+    int total = extra->Unknown04 + extra->Unknown08;
+    if (total >= 240) {
+        return 0x17;
+    }
+    if (total >= 200) {
+        return 0x18;
+    }
+    if (total >= 160) {
+        return 0x19;
+    }
+    if (total >= 120) {
+        return 0x1A;
+    }
+    if (total >= 90) {
+        return 0x1B;
+    }
+    if (total >= 60) {
+        return 0x1C;
+    }
+    if (total >= 35) {
+        return 0x1D;
+    }
+    if (total >= 20) {
+        return 0x1E;
+    }
+    if (total >= 5) {
+        return 0x1F;
+    }
+    if (total >= 0) {
+        return 0x20;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("main/gamedata", func_00164808);
+INCLUDE_ASM("main/gamedata", func_00164808__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+const unsigned short* tAIUnknownTable::func_00164808(int id)
+{
+    cUnknownTextTable* table = static_cast<cUnknownTextTable*>(D_00337C58->Unknown50);
+    return func_002C5160(table, func_00164730(id));
+}
+#endif
 
-INCLUDE_ASM("main/gamedata", func_00164840);
+INCLUDE_ASM("main/gamedata", func_00164840__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+int tAIUnknownTable::func_00164840(int id)
+{
+    tAIUnknownSlotExtra* extra = Slots[func_00166550(id)].Unknown18;
+    int total = extra->Unknown04 + extra->Unknown08;
+    if (total >= 240) {
+        return 0;
+    }
+    if (total >= 200) {
+        return 1;
+    }
+    if (total >= 160) {
+        return 2;
+    }
+    if (total >= 120) {
+        return 3;
+    }
+    if (total >= 90) {
+        return 4;
+    }
+    if (total >= 60) {
+        return 5;
+    }
+    if (total >= 35) {
+        return 6;
+    }
+    if (total >= 20) {
+        return 7;
+    }
+    if (total >= 5) {
+        return 8;
+    }
+    if (total >= 0) {
+        return 9;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00164918__15tAIUnknownTablei);
 #ifdef SKIP_ASM
@@ -613,15 +762,26 @@ void tAIUnknownTable::func_00165400(int id)
 
 INCLUDE_ASM("main/gamedata", func_00165468);
 
-INCLUDE_ASM("main/gamedata", func_00165558);
+INCLUDE_ASM("main/gamedata", func_00165558__15tAIUnknownTable);
 
-INCLUDE_ASM("main/gamedata", func_00165660);
+INCLUDE_ASM("main/gamedata", func_00165660__15tAIUnknownTableP16tAIUnknown331EA8P18tAIUnknownRecord14);
+#ifdef SKIP_ASM
+// 46.9%, see doc/problematic_functions.md
+void tAIUnknownTable::func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* out)
+{
+    out->Unknown00 = src->Unknown00;
+    out->Unknown04 = src->Unknown28;
+    out->Unknown08 = src->Unknown30;
+    out->Unknown0C = 0;
+    out->Unknown10 = 0;
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00165688);
 
-INCLUDE_ASM("main/gamedata", func_00165A40);
+INCLUDE_ASM("main/gamedata", func_00165A40__15tAIUnknownTable);
 
-INCLUDE_ASM("main/gamedata", func_00165B98);
+INCLUDE_ASM("main/gamedata", func_00165B98__15tAIUnknownTable);
 
 INCLUDE_ASM("main/gamedata", func_00165CF0__15tAIUnknownTable);
 
@@ -706,7 +866,7 @@ int tAIUnknownTable::func_00166598(int index)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00166600);
+INCLUDE_ASM("main/gamedata", func_00166600__15tAIUnknownTablei);
 
 INCLUDE_ASM("main/gamedata", func_00166800__15tAIUnknownTable);
 #ifdef SKIP_ASM
