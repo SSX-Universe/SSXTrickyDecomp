@@ -34,7 +34,7 @@ extern int D_0032DE88; // the current track number
 extern char D_003A8AF0[];
 extern int D_0032DE8C; // the current mode number (0-9)
 int func_001F9D28(void* application);
-void func_002B0F68(int value, int id);
+void func_002B0F68(cFE3DWidget* widget, int id);
 
 // The title screen. Its allocator (slot 10) builds the mode select or the DVD content screen.
 class cFE3DStateTitle : public cFE3DState {

@@ -319,7 +319,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B0EA0);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B0F18);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0F68__Fii);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B0F68__FP11cFE3DWidgeti);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B0FB8__FP11cFE3DWidgetPCUs);
 

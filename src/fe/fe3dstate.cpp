@@ -339,7 +339,7 @@ void cFE3DState::func_002763B8(int value)
 
 INCLUDE_ASM("fe/fe3dstate", func_002763C0__10cFE3DState);
 #ifdef SKIP_ASM
-int cFE3DState::func_002763C0()
+cFE3DWidget* cFE3DState::func_002763C0()
 {
     return Unknown4C;
 }

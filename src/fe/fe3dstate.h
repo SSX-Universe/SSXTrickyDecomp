@@ -252,7 +252,7 @@ public:
     void func_00271888(char bit);
     void func_002718C0(char bit);
     void func_002763B8(int value);
-    int func_002763C0();
+    cFE3DWidget* func_002763C0();
     cFE3DWidget* func_002763C8();
     cFE3DWidget* func_002763D0();
     cFE3DWidget* func_002763D8();
@@ -291,7 +291,7 @@ public:
     /* 0x40 */ cFE3DWidget* Unknown40;
     /* 0x44 */ cFE3DWidget* Unknown44;
     /* 0x48 */ cFE3DMenu* Unknown48;
-    /* 0x4C */ int Unknown4C;
+    /* 0x4C */ cFE3DWidget* Unknown4C;
     /* 0x50 */ int Unknown50;
 };
 
