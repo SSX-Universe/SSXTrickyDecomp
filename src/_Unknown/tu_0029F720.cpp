@@ -229,7 +229,7 @@ void cFE3DStateOptions::func_002763B0(const int* message)
 
 INCLUDE_ASM("_Unknown/tu_0029F720", func_002AA1F8);
 
-INCLUDE_ASM("_Unknown/tu_0029F720", func_00275888__17cFE3DStateOptionsPCi);
+INCLUDE_ASM("_Unknown/tu_0029F720", func_00275888__17cFE3DStateOptionsP11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_0029F720", func_00274F18__17cFE3DStateOptions);
 #ifdef SKIP_ASM

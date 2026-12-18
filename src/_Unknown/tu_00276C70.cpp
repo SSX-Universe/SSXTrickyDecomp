@@ -14,8 +14,15 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__25cFE3DStateCharacterSelect);
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__25cFE3DStateCharacterSelectP10cFE3DState);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00274F18__25cFE3DStateCharacterSelect);
+#ifdef SKIP_ASM
+void cFE3DStateCharacterSelect::func_00274F18()
+{
+    cFE3DState::func_00274F18();
+    func_00278840(static_cast<cFE3DWidgetUnknown3C*>(Unknown3C)->Unknown140);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00278840);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00278840__25cFE3DStateCharacterSelectP15tFE3DMenuCursor);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00275148__25cFE3DStateCharacterSelect);
 
@@ -31,7 +38,7 @@ void cFE3DStateCharacterSelect::func_00276428()
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterSelectP11cFE3DWidgetT1);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterSelectPCi);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterSelectP11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002764A0__25cFE3DStateCharacterModify);
 
@@ -57,7 +64,14 @@ void cFE3DStateCharacterModify::func_00276418()
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterModifyP11cFE3DWidgetT1);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterModifyPCi);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterModifyP11cFE3DWidget);
+#ifdef SKIP_ASM
+void cFE3DStateCharacterModify::func_002759A0(cFE3DWidget* widget)
+{
+    Unknown24 = widget->ID == 0;
+    cFE3DState::func_002759A0(widget);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002764A0__25cFE3DStateCharacterAccept);
 #ifdef SKIP_ASM
@@ -77,12 +91,31 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__25cFE3DStateCharacterAccept);
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__25cFE3DStateCharacterAcceptP10cFE3DState);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00274EC0__25cFE3DStateCharacterAcceptP10cFE3DState);
+#ifdef SKIP_ASM
+// 97.6%, see doc/problematic_functions.md
+void cFE3DStateCharacterAccept::func_00274EC0(cFE3DState* other)
+{
+    cFE3D* scene = D_00337C58->Unknown734;
+    char index = Unknown2E;
+    char* value = D_0032B390.func_00164318(index);
+    scene->Unknown20[scene->Unknown7C[index].Unknown1 % 12]->func_00266190(*value);
+    scene->UnknownA4->unknownSlot10(0);
+    cFE3DState::func_00274EC0(other);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterAcceptP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+void cFE3DStateCharacterAccept::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    func_0027A240(next);
+    cFE3DState::func_002758C0(previous, next);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterAcceptPCi);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterAcceptP11cFE3DWidget);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027A240);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_0027A240__25cFE3DStateCharacterAcceptP11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_0027A288);
 
@@ -96,9 +129,26 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__19cFE3DStateTrickBookP10cFE3D
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00274EC0__19cFE3DStateTrickBookP10cFE3DState);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__19cFE3DStateTrickBookPCi);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__19cFE3DStateTrickBookP11cFE3DWidget);
+#ifdef SKIP_ASM
+// 71.9%, see doc/problematic_functions.md
+void cFE3DStateTrickBook::func_00275888(cFE3DWidget* widget)
+{
+    if (Unknown54 == 0) {
+        int id = widget->ID;
+        if (id >= 7 && id < 12) {
+            func_00275468(Unknown3C);
+            UnknownFC->Unknown110 = static_cast<cFE3DWidgetIndexed*>(Unknown104->Unknown140)->Unknown110;
+            func_002B0FB8(Unknown10C, D_003AF5C8);
+        } else {
+            UnknownF4 = 1;
+            cFE3DState::func_00275888(widget);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__19cFE3DStateTrickBookPCi);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__19cFE3DStateTrickBookP11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__19cFE3DStateTrickBookP11cFE3DWidgetT1);
 
@@ -155,14 +205,24 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_002764A0__22cFE3DStateRiderProfile);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__22cFE3DStateRiderProfileP10cFE3DState);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__22cFE3DStateRiderProfilePCi);
-
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__22cFE3DStateRiderProfilePCi);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__22cFE3DStateRiderProfileP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateRiderProfile::func_00275888(const int* message)
+void cFE3DStateRiderProfile::func_002759A0(cFE3DWidget* widget)
+{
+    if (static_cast<cFE3DWidgetUnknown3C*>(Unknown3C)->Unknown140->Unknown0 == 2) {
+        if (static_cast<cFE3DWidget*>(func_00271848(4))->Unknown0A8) {
+            cFE3DState::func_002759A0(widget);
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__22cFE3DStateRiderProfileP11cFE3DWidget);
+#ifdef SKIP_ASM
+void cFE3DStateRiderProfile::func_00275888(cFE3DWidget* widget)
 {
     if (1 == Unknown54) {
-        cFE3DState::func_00275888(message);
+        cFE3DState::func_00275888(widget);
     }
 }
 #endif
@@ -171,11 +231,11 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__22cFE3DStateRiderProfileP11cF
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__18cFE3DStateHintBook);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__18cFE3DStateHintBookPCi);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__18cFE3DStateHintBookP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateHintBook::func_002759A0(const int* message)
+void cFE3DStateHintBook::func_002759A0(cFE3DWidget* widget)
 {
-    cFE3DState::func_002759A0(message);
+    cFE3DState::func_002759A0(widget);
 }
 #endif
 
@@ -223,39 +283,62 @@ void cFE3DStateCustomBoard::func_00276428()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__21cFE3DStateCustomBoardPCi);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__21cFE3DStateCustomBoardP11cFE3DWidget);
 #ifdef SKIP_ASM
 // 99.7%, see doc/problematic_functions.md
-void cFE3DStateCustomBoard::func_00275888(const int* message)
+void cFE3DStateCustomBoard::func_00275888(cFE3DWidget* widget)
 {
     int player = Unknown2E;
     cFE3D* scene = D_00337C58->Unknown734;
     D_0032B390.func_00164318(player);
     scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12]->func_00267C20(Unknown54);
-    cFE3DState::func_00275888(message);
+    cFE3DState::func_00275888(widget);
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__21cFE3DStateCustomBoardP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+void cFE3DStateCustomBoard::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    cFE3DState::func_002758C0(previous, next);
+    if (previous) {
+        func_0028D668(next);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__21cFE3DStateCustomBoardPCi);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__21cFE3DStateCustomBoardP11cFE3DWidget);
 #ifdef SKIP_ASM
 // 99.7%, see doc/problematic_functions.md
-void cFE3DStateCustomBoard::func_002759A0(const int* message)
+void cFE3DStateCustomBoard::func_002759A0(cFE3DWidget* widget)
 {
     cFE3D* scene = D_00337C58->Unknown734;
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
     scene->Unknown20[scene->Unknown7C[index].Unknown1 % 12]->func_00266190(*value);
-    cFE3DState::func_00275888(message);
+    cFE3DState::func_00275888(widget);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028D668);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_0028D668__21cFE3DStateCustomBoardP11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__20cFE3DStateCustomBody);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__20cFE3DStateCustomBodyP10cFE3DState);
+#ifdef SKIP_ASM
+// 87.7%, see doc/problematic_functions.md
+void cFE3DStateCustomBody::func_00274DF0(cFE3DState* other)
+{
+    int player = Unknown2E;
+    cFE3D* scene = D_00337C58->Unknown734;
+    D_0032B390.func_00164318(player);
+    static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12]->func_00267E30());
+    func_0028DE90(static_cast<cFE3DMenu*>(Unknown3C)->Unknown140);
+    D_00337C58->Unknown734->Unknown50->func_0026BCB8(0);
+    func_00262300(&D_00337C58->Unknown734->Unknown70);
+    cFE3DState::func_00274DF0(other);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00276428__20cFE3DStateCustomBody);
 #ifdef SKIP_ASM
@@ -265,34 +348,49 @@ void cFE3DStateCustomBody::func_00276428()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__20cFE3DStateCustomBodyPCi);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__20cFE3DStateCustomBodyP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 73.8%, see doc/problematic_functions.md
-void cFE3DStateCustomBody::func_00275888(const int* message)
+// 99.7%, see doc/problematic_functions.md
+void cFE3DStateCustomBody::func_00275888(cFE3DWidget* widget)
 {
+    int player = Unknown2E;
     cFE3D* scene = D_00337C58->Unknown734;
-    D_0032B390.func_00164318(Unknown2E);
-    scene->Unknown20[scene->Unknown7C[Unknown2E].Unknown1 % 12]->func_00267C48(Unknown54);
-    cFE3DState::func_00275888(message);
+    D_0032B390.func_00164318(player);
+    scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12]->func_00267C48(Unknown54);
+    cFE3DState::func_00275888(widget);
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__20cFE3DStateCustomBodyP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+// 97.4%, see doc/problematic_functions.md
+void cFE3DStateCustomBody::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    cFE3DState::func_002758C0(previous, next);
+    if (previous) {
+        int player = Unknown2E;
+        cFE3D* scene = D_00337C58->Unknown734;
+        D_0032B390.func_00164318(player);
+        scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12]->func_00267C48(next->ID);
+    }
+    func_0028DE90(next);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__20cFE3DStateCustomBodyPCi);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__20cFE3DStateCustomBodyP11cFE3DWidget);
 #ifdef SKIP_ASM
 // 99.7%, see doc/problematic_functions.md
-void cFE3DStateCustomBody::func_002759A0(const int* message)
+void cFE3DStateCustomBody::func_002759A0(cFE3DWidget* widget)
 {
     cFE3D* scene = D_00337C58->Unknown734;
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
     scene->Unknown20[scene->Unknown7C[index].Unknown1 % 12]->func_00266190(*value);
-    cFE3DState::func_00275888(message);
+    cFE3DState::func_00275888(widget);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028DE90);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_0028DE90__20cFE3DStateCustomBodyP11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_0028DF58);
 

@@ -15,7 +15,7 @@
 // selection at 0x140.
 class cFE3DStateUnknown3C : public cFE3DWGroup {
 public:
-    /* 0x140 */ int* Unknown140;
+    /* 0x140 */ cListNode* Unknown140; // the selected entry
 };
 
 inline cFE3DStateUnknown3C* getUnknown3C(cFE3DState* state)
@@ -26,6 +26,13 @@ inline cFE3DStateUnknown3C* getUnknown3C(cFE3DState* state)
 // Functions of other units that the screens call.
 void func_00262920(tFE3DUnknown70* manager);
 void func_002628E0(tFE3DUnknown70* manager);
+void func_002623F0(tFE3DUnknown70* manager);
+void func_00262438(tFE3DUnknown70* manager);
+void func_002623D8(tFE3DUnknown70* manager);
+void func_00262338(tFE3DUnknown70* manager);
+extern int D_0032DE88; // the current track number
+extern char D_003A8AF0[];
+extern int D_0032DE8C; // the current mode number (0-9)
 int func_001F9D28(void* application);
 void func_002B0F68(int value, int id);
 
@@ -33,9 +40,12 @@ void func_002B0F68(int value, int id);
 class cFE3DStateTitle : public cFE3DState {
 public:
     ~cFE3DStateTitle() {}
+    void func_00274DF0(cFE3DState* other);
+    void func_00274EC0(cFE3DState* other);
     void func_00274F18();
+    void func_00276420();
     void func_00276418();
-    void func_002759A0(const int* message);
+    void func_002759A0(cFE3DWidget* widget);
     int func_00276430() { return 0; }
 
     /* 0x54 */ cFE3DWidget* Unknown54;
@@ -46,7 +56,8 @@ class cFE3DStateModeSelect : public cFE3DState {
 public:
     cFE3DStateModeSelect() {}
     ~cFE3DStateModeSelect() {}
-    void func_0029A7A8(const int* message);
+    void func_00274DF0(cFE3DState* other);
+    void func_0029A7A8(cListNode* widget);
     void func_00276428();
     void func_00276420();
     void func_00276418();
@@ -57,9 +68,12 @@ class cFE3DStateNumPlayers : public cFE3DState {
 public:
     cFE3DStateNumPlayers() {}
     ~cFE3DStateNumPlayers() {}
+    void func_00274DF0(cFE3DState* other);
+    cFE3DState* func_002764A0();
+    void func_00276420();
     void func_00276418();
     void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    void func_002759A0(const int* message);
+    void func_002759A0(cFE3DWidget* widget);
     void func_0029AD28(cListNode* widget);
     int func_00276430() { return 3; }
 };
@@ -85,17 +99,22 @@ class cFE3DStateVenueSel : public cFE3DState {
 public:
     cFE3DStateVenueSel() {}
     ~cFE3DStateVenueSel() {}
+    void func_00274EC0(cFE3DState* other);
+    cFE3DState* func_002764A0();
     void func_00274F18();
     void func_00276428();
-    void func_0029C010(int* selection);
+    void func_0029C010(cListNode* widget);
     int func_00276430() { return 8; }
+
+    /* 0x54 */ char Unknown54[0x28]; // the screen's members, unknown (the object is 0x7C bytes)
 };
 
 class cFE3DStateEventSel : public cFE3DState {
 public:
     cFE3DStateEventSel() {}
     ~cFE3DStateEventSel() {}
-    void func_0029B5D0(const int* message);
+    void func_002759A0(cFE3DWidget* widget);
+    void func_0029B5D0(cListNode* widget);
     void func_00276428();
     void func_00276418();
     int func_00276430() { return 2; }
@@ -105,7 +124,9 @@ class cFE3DStateDifficultSel : public cFE3DState {
 public:
     cFE3DStateDifficultSel() {}
     ~cFE3DStateDifficultSel() {}
-    void func_0029B9F8(const int* message);
+    void func_00274DF0(cFE3DState* other);
+    cFE3DState* func_002764A0();
+    void func_0029B9F8(cListNode* widget);
     int func_00276430() { return 9; }
 };
 

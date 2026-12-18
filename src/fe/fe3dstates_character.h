@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "fe/fe3dscene.h"
+#include "fe/fe3dmenu.h"
 #include "fe/fe3dstate.h"
 #include "fe/fe3danim.h"
 #include "fe/fe3dcharacter.h"
@@ -26,6 +27,17 @@ public:
     /* 0x140 */ tFE3DMenuCursor* Unknown140;
 };
 
+// A widget with an index at 0x110 (the TrickBook screen's entries).
+class cFE3DWidgetIndexed : public cFE3DWidget {
+public:
+    /* 0x110 */ int Unknown110;
+};
+
+// Sets the string of a text widget (the empty string is a single zero word in .rodata).
+void func_002B0FB8(cFE3DWidget* text, const unsigned short* string);
+void func_00262300(tFE3DUnknown70* manager);
+extern const unsigned short D_003AF5C8[];
+
 class cFE3DStateCharacterSelect : public cFE3DState {
 public:
     cFE3DStateCharacterSelect();
@@ -38,7 +50,9 @@ public:
     virtual void func_00275148();
     virtual void func_00276428();
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(const int* message);
+    virtual void func_002759A0(cFE3DWidget* widget);
+
+    void func_00278840(tFE3DMenuCursor* cursor);
 
     /* 0x54 */ char Unknown54[0x100]; // the screen's members, unknown (the object is 0x154 bytes)
 };
@@ -53,7 +67,7 @@ public:
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00276418();
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(const int* message);
+    virtual void func_002759A0(cFE3DWidget* widget);
 };
 
 class cFE3DStateCharacterAccept : public cFE3DState {
@@ -66,7 +80,9 @@ public:
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00274EC0(cFE3DState* other);
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(const int* message);
+    virtual void func_002759A0(cFE3DWidget* widget);
+
+    void func_0027A240(cFE3DWidget* widget);
 };
 
 // Size 0x110 or more.
@@ -79,10 +95,10 @@ public:
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00274EC0(cFE3DState* other);
     virtual void func_00275148();
-    virtual void func_00275888(const int* message);
+    virtual void func_00275888(cFE3DWidget* widget);
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002763A8();
-    virtual void func_002759A0(const int* message);
+    virtual void func_002759A0(cFE3DWidget* widget);
 
     int func_0028E358();
 
@@ -94,11 +110,11 @@ public:
     /* 0x68 */ cUnknown23BB70 Unknown68;
     /* 0xF4 */ int UnknownF4;
     /* 0xF8 */ int UnknownF8;
-    /* 0xFC */ int UnknownFC;
+    /* 0xFC */ cFE3DWidgetIndexed* UnknownFC;
     /* 0x100 */ int Unknown100;
-    /* 0x104 */ int Unknown104;
+    /* 0x104 */ cFE3DMenu* Unknown104;
     /* 0x108 */ int Unknown108;
-    /* 0x10C */ int Unknown10C;
+    /* 0x10C */ cFE3DWidget* Unknown10C;
 };
 
 class cFE3DStateHintBook : public cFE3DState {
@@ -106,7 +122,7 @@ public:
     cFE3DStateHintBook() {}
     virtual ~cFE3DStateHintBook();
     virtual void func_00276460();
-    virtual void func_002759A0(const int* message);
+    virtual void func_002759A0(cFE3DWidget* widget);
 };
 
 // Size 0x4F0 or more.
@@ -118,9 +134,9 @@ public:
     virtual void func_00276460();
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00275148();
-    virtual void func_00275888(const int* message);
+    virtual void func_00275888(cFE3DWidget* widget);
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(const int* message);
+    virtual void func_002759A0(cFE3DWidget* widget);
 
     /* 0x54 */ int Unknown54;
     /* 0x58 */ char Unknown58[0x494];
@@ -135,9 +151,11 @@ public:
     virtual void func_00276460();
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00276428();
-    virtual void func_00275888(const int* message);
+    virtual void func_00275888(cFE3DWidget* widget);
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(const int* message);
+    virtual void func_002759A0(cFE3DWidget* widget);
+
+    void func_0028D668(cFE3DWidget* widget);
 
     /* 0x54 */ char Unknown54;
     /* 0x58 */ int Unknown58;
@@ -157,9 +175,11 @@ public:
     virtual void func_00276460();
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00276428();
-    virtual void func_00275888(const int* message);
+    virtual void func_00275888(cFE3DWidget* widget);
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(const int* message);
+    virtual void func_002759A0(cFE3DWidget* widget);
+
+    void func_0028DE90(cFE3DWidget* widget);
 
     /* 0x54 */ char Unknown54;
 };

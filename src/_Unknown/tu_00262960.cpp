@@ -395,9 +395,9 @@ int cFE3D::func_002658E8(char value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00262960", func_00265970__5cFE3Di);
+INCLUDE_ASM("_Unknown/tu_00262960", func_00265970__5cFE3DP10cFE3DState);
 #ifdef SKIP_ASM
-cFE3DState* cFE3D::func_00265970(int value)
+cFE3DState* cFE3D::func_00265970(cFE3DState* caller)
 {
     cFE3DStateCharacterSelect* state = new ("f3stcharsel", 0) cFE3DStateCharacterSelect;
     if (func_00265AF8()) {
@@ -417,15 +417,15 @@ cFE3DState* cFE3D::func_00265970(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00262960", func_00265A58__5cFE3Di);
+INCLUDE_ASM("_Unknown/tu_00262960", func_00265A58__5cFE3DP10cFE3DState);
 #ifdef SKIP_ASM
-cFE3DState* cFE3D::func_00265A58(int value)
+cFE3DState* cFE3D::func_00265A58(cFE3DState* caller)
 {
     if (func_00265C28()) {
         return new ("f3stnumply", 0) cFE3DStateNumPlayers;
     }
     func_00263670(1);
-    return func_00265970(value);
+    return func_00265970(caller);
 }
 #endif
 
