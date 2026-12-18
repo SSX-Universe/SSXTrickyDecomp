@@ -24,7 +24,7 @@ INCLUDE_ASM("_Unknown/tu_00114C00", __tf15cAIStateHandler);
 
 INCLUDE_ASM("_Unknown/tu_00114C00", func_00114F70);
 
-INCLUDE_ASM("_Unknown/tu_00114C00", operator_delete_);
+INCLUDE_ASM("_Unknown/tu_00114C00", __builtin_delete);
 
 INCLUDE_ASM("_Unknown/tu_00114C00", func_00114FC0);
 

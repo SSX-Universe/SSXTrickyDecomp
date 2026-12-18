@@ -1,4 +1,4 @@
-#include "common.h"
+#include "util/menu.h"
 
 INCLUDE_ASM("util/menu", func_001889D8);
 
@@ -62,33 +62,110 @@ INCLUDE_ASM("util/menu", cMenu__onGainFocus);
 
 INCLUDE_ASM("util/menu", cMenu__onLoseFocus);
 
-INCLUDE_ASM("util/menu", cMenuSys__cMenuSys);
+INCLUDE_ASM("util/menu", __8cMenuSys);
+#ifdef SKIP_ASM
+cMenuSys::cMenuSys()
+{
+    MenuDepth = 0;
+    init();
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenuSys___cMenuSys);
+INCLUDE_ASM("util/menu", _$_8cMenuSys);
+#ifdef SKIP_ASM
+cMenuSys::~cMenuSys()
+{
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenuSys__init);
+INCLUDE_ASM("util/menu", init__8cMenuSys);
+#ifdef SKIP_ASM
+void cMenuSys::init()
+{
+    Key = 0;
+    Unknown38 = 0;
+    Active = 0;
+    MenuDepth = 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenuSys__isActive);
+INCLUDE_ASM("util/menu", isActive__8cMenuSys);
+#ifdef SKIP_ASM
+// 38%, see doc/problematic_functions.md
+bool cMenuSys::isActive()
+{
+    return MenuDepth != 0 && Active != 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenuSys__activate);
+INCLUDE_ASM("util/menu", activate__8cMenuSysi);
+#ifdef SKIP_ASM
+void cMenuSys::activate(int active)
+{
+    Active = active;
+}
+#endif
 
 INCLUDE_ASM("util/menu", cMenuSys__input);
 
-INCLUDE_ASM("util/menu", func_00189718);
+INCLUDE_ASM("util/menu", getKey__8cMenuSys);
+#ifdef SKIP_ASM
+int cMenuSys::getKey()
+{
+    return Key;
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_00189720);
 
 INCLUDE_ASM("util/menu", func_00189760);
 
-INCLUDE_ASM("util/menu", cMenuSys__setActivePad);
+INCLUDE_ASM("util/menu", setActivePad__8cMenuSysi);
+#ifdef SKIP_ASM
+void cMenuSys::setActivePad(int pad)
+{
+    ActivePad = pad;
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_001897A8);
 
-INCLUDE_ASM("util/menu", func_001897B0);
+INCLUDE_ASM("util/menu", render__8cMenuSys);
+#ifdef SKIP_ASM
+void cMenuSys::render()
+{
+    MenuStack[MenuDepth - 1]->render();
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenuSys__pushMenu);
+INCLUDE_ASM("util/menu", pushMenu__8cMenuSysP5cMenu);
+#ifdef SKIP_ASM
+// 78%, see doc/problematic_functions.md
+void cMenuSys::pushMenu(cMenu* menu)
+{
+    if (MenuDepth != 0) {
+        MenuStack[MenuDepth - 1]->onLoseFocus();
+    }
+    MenuStack[MenuDepth++] = menu;
+    menu->onGainFocus(this);
+    activate(1);
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenuSys__popMenu);
+INCLUDE_ASM("util/menu", popMenu__8cMenuSys);
+#ifdef SKIP_ASM
+void cMenuSys::popMenu()
+{
+    MenuDepth--;
+    MenuStack[MenuDepth]->onLoseFocus();
+    if (MenuDepth != 0) {
+        MenuStack[MenuDepth - 1]->onGainFocus(this);
+    }
+    if (MenuDepth == 0) {
+        activate(0);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_00189948);
 
