@@ -11,6 +11,7 @@ class cPS2GraphicsMan;
 #include "bx/bxobjnode.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"
+#include "_Unknown/tu_001A6BA0.h"
 
 class cAI;
 class cLessonMan;
@@ -18,7 +19,6 @@ class cAIWorld;
 class cLessonUnknownA4;
 class cAIUnknownPlayer;
 class cLessonRiderLink;
-class cAIUnknown38;
 class cUnknownTextTable;
 
 // An object driven by the AI before the game's update (RTTI name; vtable slot 1 is its update).
@@ -445,20 +445,6 @@ public:
     void func_0014FE18();
     void func_00150428();
 };
-// What the game keeps at 0x38 (unnamed): holds an object per index at 0x10.
-class cAIUnknown38Item {
-public:
-    void func_001A7DB8(int arg);
-    void func_001A7E70(int arg);
-};
-class cAIUnknown38 {
-public:
-    void func_001A7848(int index, int arg);
-    void func_001A7860(int index, int arg);
-
-    /* 0x00 */ char Unknown00[0x10];
-    /* 0x10 */ cAIUnknown38Item* Items[1]; // more follow
-};
 // A near/far pair the sky and terrain nodes read (0x60 and 0x64 of what 0x2C of the 0x730 object points to).
 class cAIUnknown2C {
 public:
@@ -485,7 +471,7 @@ public:
     /* 0x2C */ cAIUnknown2C* Unknown2C;
     /* 0x30 */ cAIUnknown30* Unknown30;
     /* 0x34 */ cLessonMan* LessonMan;
-    /* 0x38 */ cAIUnknown38* Unknown38;
+    /* 0x38 */ cOverlayMan* Unknown38;
     /* 0x3C */ int Unknown3C;
     /* 0x40 */ cAIUnknown40* Unknown40;
     /* 0x44 */ char Unknown44[0x10];
