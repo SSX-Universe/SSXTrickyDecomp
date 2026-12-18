@@ -1,0 +1,188 @@
+#ifndef AI_AIREFMAN_H
+#define AI_AIREFMAN_H
+
+#include "bx/bxobjnode.h"
+
+// The inline accessors of cAIUnknownRefMan have out-of-line copies in _Unknown/tu_00252220.
+#pragma interface
+
+// An entry of the table at 0x50 of cAIUnknownRefTable (unnamed, 0x54 bytes).
+struct tAIUnknownRefEntry {
+    /* 0x00 */ char Unknown00[0x54];
+};
+
+// The game's table of reference-counted objects (unnamed; the global D_00346488): its first member leads to a
+// block whose pointer at 0x4C is the array objects are looked up in by id.
+class cAIUnknownRefTable {
+public:
+    /* 0x00 */ char Unknown00[0x34];
+    /* 0x34 */ int Count;
+    /* 0x38 */ char Unknown38[0x14];
+    /* 0x4C */ void** Objects;
+    /* 0x50 */ tAIUnknownRefEntry* Entries;
+};
+// An entry of the table the header at 0x4 points to: 0x100 bytes (unnamed).
+class cAIUnknownRefItem {
+public:
+    /* 0x00 */ char Unknown00[0xE4];
+    /* 0xE4 */ cBxObjNode* UnknownE4;
+    /* 0xE8 */ int UnknownE8;
+    /* 0xEC */ char UnknownEC[0x14];
+};
+
+// The tables of a header (unnamed): sizes of the entries only.
+struct tAIUnknownRef0C { char Unknown00[0xC]; };
+struct tAIUnknownRef1C0 { char Unknown00[0x1C0]; };
+struct tAIUnknownRef70 { char Unknown00[0x70]; };
+struct tAIUnknownRef5C { char Unknown00[0x5C]; };
+struct tAIUnknownRef48 { char Unknown00[0x48]; };
+struct tAIUnknownRef28 { char Unknown00[0x28]; };
+struct tAIUnknownRef80 { char Unknown00[0x80]; };
+
+// A sorted table of hash and value pairs (unnamed).
+struct tAIUnknownRefHash {
+    /* 0x00 */ unsigned int Key;
+    /* 0x04 */ int Value;
+};
+
+// The block at 0x80 of the header: the counts and sorted hash tables of its lookups (unnamed).
+struct tAIUnknownRefHashBlock {
+    /* 0x00 */ char Unknown00[4];
+    /* 0x04 */ int Count04;
+    /* 0x08 */ tAIUnknownRefHash* Hashes08;
+    /* 0x0C */ int Count0C;
+    /* 0x10 */ tAIUnknownRefHash* Hashes10;
+    /* 0x14 */ int Count14;
+    /* 0x18 */ tAIUnknownRefHash* Hashes18;
+    /* 0x1C */ int Count1C;
+    /* 0x20 */ tAIUnknownRefHash* Hashes20;
+    /* 0x24 */ int Count24;
+    /* 0x28 */ tAIUnknownRefHash* Hashes28;
+    /* 0x2C */ int Count2C;
+    /* 0x30 */ tAIUnknownRefHash* Hashes30;
+};
+
+class cAIUnknownRefHeader {
+public:
+    /* 0x00 */ char Unknown00[4];
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Count;
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ int Unknown18;
+    /* 0x1C */ int Unknown1C;
+    /* 0x20 */ int Unknown20;
+    /* 0x24 */ int Unknown24;
+    /* 0x28 */ int Unknown28;
+    /* 0x2C */ int Unknown2C;
+    /* 0x30 */ int Unknown30;
+    /* 0x34 */ char Unknown34[4];
+    /* 0x38 */ int Unknown38;
+    /* 0x3C */ char Unknown3C[4];
+    /* 0x40 */ tAIUnknownRef0C* Unknown40;
+    /* 0x44 */ tAIUnknownRef1C0* Unknown44;
+    /* 0x48 */ cAIUnknownRefItem* Items;
+    /* 0x4C */ tAIUnknownRef70* Unknown4C;
+    /* 0x50 */ tAIUnknownRef48* Unknown50;
+    /* 0x54 */ int* Unknown54;
+    /* 0x58 */ tAIUnknownRef5C* Unknown58;
+    /* 0x5C */ tAIUnknownRef28* Unknown5C;
+    /* 0x60 */ tAIUnknownRef80* Unknown60;
+    /* 0x64 */ int* Unknown64;
+    /* 0x68 */ char Unknown68[4];
+    /* 0x6C */ int Unknown6C;
+    /* 0x70 */ char Unknown70[4];
+    /* 0x74 */ int Unknown74;
+    /* 0x78 */ void** Unknown78;
+    /* 0x7C */ int Unknown7C;
+    /* 0x80 */ tAIUnknownRefHashBlock* HashBlock;
+};
+
+class cAIUnknownRefMan {
+public:
+    tAIUnknownRefEntry* func_00254970(int index);
+    void** func_002549A0(int index);
+    tAIUnknownRef0C* func_002549C8(int index);
+    tAIUnknownRef1C0* func_002549F8(int index);
+    cAIUnknownRefItem* func_00254A28(int index);
+    tAIUnknownRef70* func_00254A50(int index);
+    tAIUnknownRef5C* func_00254A80(int index);
+    tAIUnknownRef5C* func_00254AB0();
+    tAIUnknownRef5C* func_00254AD0();
+    tAIUnknownRef48* func_00254AF0(int index);
+    tAIUnknownRef28* func_00254B20(int index);
+    tAIUnknownRef80* func_00254B50(int index);
+    void* func_00254B78(int index);
+    tAIUnknownRefHashBlock* func_00254BA8();
+    int func_00254BB8();
+    tAIUnknownRefHash* func_00254BF0();
+    int func_00254C28();
+    tAIUnknownRefHash* func_00254C60();
+    int func_00254C98();
+    tAIUnknownRefHash* func_00254CD0();
+    int func_00254D08();
+    tAIUnknownRefHash* func_00254D40();
+    int func_00254D78();
+    tAIUnknownRefHash* func_00254DB0();
+    int func_00254DE8();
+    tAIUnknownRefHash* func_00254E20();
+    int func_00254E58();
+    int func_00254E98();
+    int func_00254F30(unsigned int key);
+    int func_00254FB8(unsigned int key);
+    int func_00255040(unsigned int key);
+    int func_002550C8(unsigned int key);
+    int func_00255150(unsigned int key);
+    int func_002551D8(unsigned int key);
+    int func_00255260(unsigned int key, int* type);
+
+    void func_00255338(cAIUnknownRefHeader* header) { Header = header; }
+    void func_00255340(cAIUnknownRefTable* table) { Table = table; }
+    void* func_00255348(int index) { return Unknown0C[index]; }
+    void** func_00255360() { return Unknown0C; }
+    void func_00255368(void** ptrs) { Unknown0C = ptrs; }
+    void* func_00255370(int index) { return Unknown08[index]; }
+    void** func_00255388() { return Unknown08; }
+    void func_00255390(void** ptrs) { Unknown08 = ptrs; }
+    int func_00255398() { return Header->Unknown38; }
+    int func_002553A8() { return Header->Unknown7C; }
+    int func_002553B8() { return Header->Unknown24; }
+    tAIUnknownRef80* func_002553C8() { return Header->Unknown60; }
+    int func_002553D8() { return Header->Unknown20; }
+    tAIUnknownRef28* func_002553E8() { return Header->Unknown5C; }
+    int func_002553F8() { return Header->Unknown18; }
+    int* func_00255408() { return Header->Unknown64; }
+    int* func_00255418() { return Header->Unknown54; }
+    int func_00255428() { return Header->Unknown14; }
+    tAIUnknownRef48* func_00255438() { return Header->Unknown50; }
+    int func_00255448() { return Header->Unknown1C; }
+    int func_00255458() { return Header->Unknown1C; }
+    tAIUnknownRef5C* func_00255468() { return Header->Unknown58; }
+    int func_00255478() { return Header->Unknown10; }
+    tAIUnknownRef70* func_00255488() { return Header->Unknown4C; }
+    int func_00255498() { return Header->Unknown30; }
+    int func_002554A8() { return Header->Unknown74; }
+    int func_002554B8() { return Header->Count; }
+    cAIUnknownRefItem* func_002554C8() { return Header->Items; }
+    int func_002554D8() { return Header->Unknown2C; }
+    int func_002554E8() { return Header->Unknown6C; }
+    int func_002554F8() { return Header->Unknown08; }
+    tAIUnknownRef1C0* func_00255508() { return Header->Unknown44; }
+    int func_00255518() { return Header->Unknown04; }
+    tAIUnknownRef0C* func_00255528() { return Header->Unknown40; }
+    void** func_00255538() { return Table->Objects; }
+    tAIUnknownRefEntry* func_00255548() { return Table->Entries; }
+    cAIUnknownRefHeader* func_00255558() { return Header; }
+    cAIUnknownRefTable* func_00255560() { return Table; }
+
+    /* 0x00 */ cAIUnknownRefTable* Table;
+    /* 0x04 */ cAIUnknownRefHeader* Header;
+    /* 0x08 */ void** Unknown08; // filled by func_00254E58 from the entries of the header at 0x54
+    /* 0x0C */ void** Unknown0C; // filled by func_00254E98 from the entries of the header at 0x64
+};
+
+// Binary search of a sorted hash table for a key: its index, or -1 (unnamed).
+int func_00254ED8(int low, int high, unsigned int key, tAIUnknownRefHash* table);
+
+#endif /* AI_AIREFMAN_H */
