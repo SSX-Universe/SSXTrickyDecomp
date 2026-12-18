@@ -1,11 +1,15 @@
 #ifndef UTIL_MENU_H
 #define UTIL_MENU_H
 
+// Inline methods have out-of-line copies in util/menu.cpp (#pragma implementation).
+#pragma interface
+
 #include "common.h"
 
 class cMenu;
 class cMenuItem;
 class cMenuSys;
+struct tCFMEnumTag;
 
 // Result of cMenuItem::input and cMenu::input.
 enum tMIR {
@@ -23,11 +27,21 @@ enum tMIGainFocus {
     MIGF_FromOutside = 2,
 };
 
+// In pixels. SSX 3 made these floats; Tricky's code compares and copies them as ints.
 struct tRect {
-    float X;
-    float Y;
-    float W;
-    float H;
+    tRect() {}
+    tRect(const tRect& r)
+    {
+        X = r.X;
+        Y = r.Y;
+        W = r.W;
+        H = r.H;
+    }
+
+    int X;
+    int Y;
+    int W;
+    int H;
 };
 
 // One line of a menu. The vtable pointer sits after the members (GCC 2.x layout). Only what decompiled code
@@ -35,13 +49,18 @@ struct tRect {
 // +0x38) and the SSX 3 decomp's cMenuItem.
 class cMenuItem {
 public:
+    cMenuItem(int id);
     virtual ~cMenuItem();
     virtual tMIR input();
     virtual int canHaveFocus();
     virtual tRect preRender() = 0;
-    virtual void render(const tRect& rect) = 0;
+    virtual void render(tRect rect) = 0;
     virtual void gainFocus(tMIGainFocus whence);
     virtual void loseFocus();
+
+    // The items draw their caption and values with these (names from the SSX 3 decomp's cMenuItem).
+    tRect textPreRender(const char* left, const char* center, const char* right);
+    void textRender(tRect rect, const char* left, const char* center, const char* right);
 
     // Flags bit 0: active, bit 3: locked (input is ignored).
     int isActive();
@@ -72,6 +91,10 @@ public:
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
 
+    void addItem(cMenuItem* p, int pos);
+    void remItem(int index);
+    void remAllItems();
+    void setFocus(int item);
     void checkFocus();
     int getFocus();
     cMenuItem* getFocusItem();
@@ -85,6 +108,219 @@ public:
     /* 0x010 */ int TopItem;
     /* 0x014 */ cMenuItem* Items[64];
     /* 0x114 */ // vtable pointer
+};
+
+// A caption-only line.
+class cNullMenuItem : public cMenuItem {
+public:
+    cNullMenuItem(const char* cap);
+    int canHaveFocus();
+    tRect preRender();
+    void render(tRect rect);
+
+    void setCaption(const char* caption) { Caption = caption; }
+    void setStateText(const char* state) { State = state; }
+
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ const char* State;
+};
+
+// Empty vertical space between items.
+class cSpaceMenuItem : public cMenuItem {
+public:
+    cSpaceMenuItem(int space);
+    int canHaveFocus();
+    tRect preRender();
+    void render(tRect rect);
+
+    /* 0x10 */ int Space;  // height in pixels
+};
+
+// Opens another menu when selected.
+class cSubMenuItem : public cMenuItem {
+public:
+    cSubMenuItem(cMenu* sub, const char* caption);
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+    // descriptive name
+    void setMenu(cMenu* sub) { Sub = sub; }
+
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ cMenu* Sub;
+};
+
+// Closes the current menu when selected.
+class cPopMenuItem : public cMenuItem {
+public:
+    cPopMenuItem(const char* cap);
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+    void setCaption(const char* caption) { Caption = caption; }
+
+    /* 0x10 */ const char* Caption;
+};
+
+// Sends Arg to the menu's onCommand() when selected.
+class cCommandMenuItem : public cMenuItem {
+public:
+    cCommandMenuItem();
+    cCommandMenuItem(int id);
+    cCommandMenuItem(int id, const char* cap, int arg);
+    void init(const char* caption, int arg);
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+    void setStateText(const char* state) { State = state; }
+    void setCaption(const char* caption) { Caption = caption; }
+
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ const char* State;  // optional text shown on the right
+    /* 0x18 */ int Arg;
+    /* 0x1C */ void* Data;
+};
+
+// Edits an int between Min and Max.
+class cIntMenuItem : public cMenuItem {
+public:
+    cIntMenuItem(int id);
+    cIntMenuItem(int id, int* value, int mini, int maxi, const char* cap);
+    void setMinMax(int min, int max);
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+    // descriptive names
+    void setValue(int* value) { Value = value; }
+    void setCaption(const char* caption) { Caption = caption; }
+
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ int* Value;
+    /* 0x18 */ int Min;
+    /* 0x1C */ int Max;
+    /* 0x20 */ int AccelCount;
+    /* 0x24 */ int AccelDir;
+    /* 0x28 */ float Fraction;
+    /* 0x2C */ int* Mirror;  // a second int that follows the value
+};
+
+// Edits a float between Min and Max; the shown value is Value * ValueScale + ValueOffset. The members after
+// ValueOffset are only known from the constructor and the input code, which is not decompiled.
+class cFloatMenuItem : public cMenuItem {
+public:
+    cFloatMenuItem(int id, float* value, float minf, float maxf, const char* cap);
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+    // descriptive names
+    void setValue(float* value) { Value = value; }
+    void setMinMax(float min, float max) { Min = min; Max = max; }
+    void setCaption(const char* caption) { Caption = caption; }
+    void setValueScale(float scale, float offset) { ValueScale = scale; ValueOffset = offset; }
+
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ float* Value;
+    /* 0x18 */ float Min;
+    /* 0x1C */ float Max;
+    /* 0x20 */ float ValueScale;
+    /* 0x24 */ float ValueOffset;
+    /* 0x28 */ float Unknown28;
+    /* 0x2C */ float Unknown2C;
+    /* 0x30 */ float* Unknown30;
+};
+
+// Edits an angle; laid out like cFloatMenuItem.
+class cAngleMenuItem : public cMenuItem {
+public:
+    cAngleMenuItem(int id, float* value, float min, float max, const char* caption);
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+    // descriptive names
+    void setValue(float* value) { Value = value; }
+    void setMinMax(float min, float max) { Min = min; Max = max; }
+    void setCaption(const char* caption) { Caption = caption; }
+    void setValueScale(float scale, float offset) { ValueScale = scale; ValueOffset = offset; }
+
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ float* Value;
+    /* 0x18 */ float Min;
+    /* 0x1C */ float Max;
+    /* 0x20 */ float ValueScale;
+    /* 0x24 */ float ValueOffset;
+    /* 0x28 */ float Unknown28;
+    /* 0x2C */ float Unknown2C;
+    /* 0x30 */ float* Unknown30;
+};
+
+struct tARGB;
+
+// Edits one channel of a tARGB colour.
+class cColorMenuItem : public cMenuItem {
+public:
+    cColorMenuItem(tARGB* color, int adjust);
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+
+    /* 0x10 */ tARGB* Color;
+    /* 0x14 */ int Adjust;  // 0, 1 or 2: the channel
+};
+
+// A non-selectable line showing a colour swatch and caption.
+class cRGBTitleMenuItem : public cMenuItem {
+public:
+    cRGBTitleMenuItem(const char* cap, tARGB* c);
+    int canHaveFocus();
+    tRect preRender();
+    void render(tRect rect);
+    void setCaption(const char* caption) { Caption = caption; }
+
+    /* 0x10 */ tARGB* Color;
+    /* 0x14 */ const char* Caption;
+};
+
+// An on/off item showing OnText or OffText.
+class cBoolMenuItem : public cMenuItem {
+public:
+    cBoolMenuItem(int id, bool* flag, const char* cap, const char* on, const char* off);
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+    // descriptive names
+    void setValue(bool* flag) { Flag = flag; }
+    void setCaption(const char* caption) { Caption = caption; }
+
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ const char* OnText;
+    /* 0x18 */ const char* OffText;
+    /* 0x1C */ bool* Flag;
+};
+
+// One entry of a cEnumMenuItem's value list. Lists are terminated by a null Text.
+struct tCFMEnumTag {
+    /* 0x0 */ const char* Text;
+    /* 0x4 */ int Value;
+};
+
+// An item that cycles an int through a list of named values.
+class cEnumMenuItem : public cMenuItem {
+public:
+    cEnumMenuItem();
+    cEnumMenuItem(int id);
+    cEnumMenuItem(int id, int* value, const char* caption, int numTags, const tCFMEnumTag* tags);
+    void setEnumTags(int numTags, const tCFMEnumTag* tags) { NumTags = numTags; Tags = tags; }
+    void setEnumTagsNullTerm(const tCFMEnumTag* tags);
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+    void setEnum(int* value) { Enum = value; }
+    void setCaption(const char* caption) { Caption = caption; }
+
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ int NumTags;
+    /* 0x18 */ const tCFMEnumTag* Tags;
+    /* 0x1C */ int* Enum;
 };
 
 // The menu system: a stack of menus, the top one getting input and drawn.
