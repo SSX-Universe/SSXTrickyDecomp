@@ -1,50 +1,210 @@
 #include "util/menu.h"
+#include "input/padcache.h"
 
-INCLUDE_ASM("util/menu", func_001889D8);
+INCLUDE_ASM("util/menu", _$_9cMenuItem);
+#ifdef SKIP_ASM
+cMenuItem::~cMenuItem()
+{
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_00188A00);
+INCLUDE_ASM("util/menu", input__9cMenuItem);
+#ifdef SKIP_ASM
+tMIR cMenuItem::input()
+{
+    switch (getKey()) {
+    case 8:
+        return MIR_PopMenu;
+    case 0x1B:
+        return MIR_ExitMenu;
+    case 0x4800:
+        return MIR_PrevItem;
+    case 0x5000:
+        return MIR_NextItem;
+    }
+    return MIR_Null;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_00188A80);
+INCLUDE_ASM("util/menu", canHaveFocus__9cMenuItem);
+#ifdef SKIP_ASM
+int cMenuItem::canHaveFocus()
+{
+    return isActive() && !isLocked();
+}
+#endif
 
-void func_00188AC8()
+void cMenuItem::gainFocus(tMIGainFocus whence)
 {
 }
 
-void func_00188AD0()
+void cMenuItem::loseFocus()
 {
 }
 
-INCLUDE_ASM("util/menu", func_00188AD8);
+INCLUDE_ASM("util/menu", isActive__9cMenuItem);
+#ifdef SKIP_ASM
+int cMenuItem::isActive()
+{
+    return Flags & 1;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_00188AE8);
+INCLUDE_ASM("util/menu", activate__9cMenuItemi);
+#ifdef SKIP_ASM
+void cMenuItem::activate(int active)
+{
+    if (active) {
+        Flags |= 1;
+    } else {
+        Flags &= ~1;
+    }
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_00188B10);
+INCLUDE_ASM("util/menu", isLocked__9cMenuItem);
+#ifdef SKIP_ASM
+int cMenuItem::isLocked()
+{
+    return Flags & 8;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_00188B20);
+INCLUDE_ASM("util/menu", lock__9cMenuItemi);
+#ifdef SKIP_ASM
+void cMenuItem::lock(int locked)
+{
+    if (locked) {
+        Flags |= 8;
+    } else {
+        Flags &= ~8;
+    }
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_00188B48);
+INCLUDE_ASM("util/menu", getKey__9cMenuItem);
+#ifdef SKIP_ASM
+int cMenuItem::getKey()
+{
+    return Menu->MenuSys->getKey();
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_00188B68);
+INCLUDE_ASM("util/menu", func_00188B68__9cMenuItemi);
+#ifdef SKIP_ASM
+bool cMenuItem::func_00188B68(int key)
+{
+    return Menu->MenuSys->func_00189720(key);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_00188B88);
+INCLUDE_ASM("util/menu", func_00188B88__9cMenuItemi);
+#ifdef SKIP_ASM
+int cMenuItem::func_00188B88(int mask)
+{
+    return Menu->MenuSys->func_00189760(mask);
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenu__cMenu);
+INCLUDE_ASM("util/menu", __5cMenu);
+#ifdef SKIP_ASM
+cMenu::cMenu()
+{
+    MenuSys = 0;
+    NumItems = 0;
+    FocusItem = 0;
+    TopItem = 0;
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenu___cMenu);
+INCLUDE_ASM("util/menu", _$_5cMenu);
+#ifdef SKIP_ASM
+cMenu::~cMenu()
+{
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenu__checkFocus);
+INCLUDE_ASM("util/menu", checkFocus__5cMenu);
+#ifdef SKIP_ASM
+void cMenu::checkFocus()
+{
+    if (!Items[FocusItem]->canHaveFocus()) {
+        nextFocus();
+    }
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenu__nextFocus);
+INCLUDE_ASM("util/menu", nextFocus__5cMenu);
+#ifdef SKIP_ASM
+// 86%, see doc/problematic_functions.md
+void cMenu::nextFocus()
+{
+    int old = FocusItem;
+    for (;;) {
+        FocusItem = (FocusItem + 1) % NumItems;
+        if (FocusItem == old) {
+            return;
+        }
+        if (Items[FocusItem]->canHaveFocus()) {
+            break;
+        }
+    }
+    Items[old]->loseFocus();
+    Items[FocusItem]->gainFocus(MIGF_FromAbove);
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenu__prevFocus);
+INCLUDE_ASM("util/menu", prevFocus__5cMenu);
+#ifdef SKIP_ASM
+// 88%, see doc/problematic_functions.md
+void cMenu::prevFocus()
+{
+    int old = FocusItem;
+    do {
+        FocusItem = (FocusItem + NumItems - 1) % NumItems;
+        if (FocusItem == old) {
+            return;
+        }
+    } while (!Items[FocusItem]->canHaveFocus());
+    Items[old]->loseFocus();
+    Items[FocusItem]->gainFocus(MIGF_FromBelow);
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenu__input);
+INCLUDE_ASM("util/menu", input__5cMenu);
+#ifdef SKIP_ASM
+tMIR cMenu::input()
+{
+    checkFocus();
+    tMIR result = Items[FocusItem]->input();
+    switch (result) {
+    case MIR_NextItem:
+        nextFocus();
+        return MIR_Null;
+    case MIR_PrevItem:
+        prevFocus();
+        return MIR_Null;
+    }
+    return result;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_00188E78);
+INCLUDE_ASM("util/menu", onCommand__5cMenuP9cMenuItemi);
+#ifdef SKIP_ASM
+tMIR cMenu::onCommand(cMenuItem* item, int command)
+{
+    return MIR_Null;
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenu__onChange);
+INCLUDE_ASM("util/menu", onChange__5cMenuP9cMenuItem);
+#ifdef SKIP_ASM
+void cMenu::onChange(cMenuItem* item)
+{
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenu__render);
+INCLUDE_ASM("util/menu", render__5cMenu);
 
 INCLUDE_ASM("util/menu", func_00189240);
 
@@ -54,13 +214,45 @@ INCLUDE_ASM("util/menu", func_00189390);
 
 INCLUDE_ASM("util/menu", func_001893A0);
 
-INCLUDE_ASM("util/menu", func_00189450);
+INCLUDE_ASM("util/menu", getFocus__5cMenu);
+#ifdef SKIP_ASM
+int cMenu::getFocus()
+{
+    checkFocus();
+    return FocusItem;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_00189478);
+INCLUDE_ASM("util/menu", getFocusItem__5cMenu);
+#ifdef SKIP_ASM
+cMenuItem* cMenu::getFocusItem()
+{
+    return Items[getFocus()];
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenu__onGainFocus);
+INCLUDE_ASM("util/menu", onGainFocus__5cMenuP8cMenuSys);
+#ifdef SKIP_ASM
+// 82%, see doc/problematic_functions.md
+void cMenu::onGainFocus(cMenuSys* menuSys)
+{
+    MenuSys = menuSys;
+    if (FocusItem >= NumItems) {
+        FocusItem = NumItems - 1;
+    }
+    Items[FocusItem]->gainFocus(MIGF_FromOutside);
+    checkFocus();
+}
+#endif
 
-INCLUDE_ASM("util/menu", cMenu__onLoseFocus);
+INCLUDE_ASM("util/menu", onLoseFocus__5cMenu);
+#ifdef SKIP_ASM
+void cMenu::onLoseFocus()
+{
+    Items[FocusItem]->loseFocus();
+    MenuSys = 0;
+}
+#endif
 
 INCLUDE_ASM("util/menu", __8cMenuSys);
 #ifdef SKIP_ASM
@@ -91,10 +283,9 @@ void cMenuSys::init()
 
 INCLUDE_ASM("util/menu", isActive__8cMenuSys);
 #ifdef SKIP_ASM
-// 38%, see doc/problematic_functions.md
 bool cMenuSys::isActive()
 {
-    return MenuDepth != 0 && Active != 0;
+    return (MenuDepth != 0) & (Active != 0);
 }
 #endif
 
@@ -106,7 +297,42 @@ void cMenuSys::activate(int active)
 }
 #endif
 
-INCLUDE_ASM("util/menu", cMenuSys__input);
+INCLUDE_ASM("util/menu", input__8cMenuSys);
+#ifdef SKIP_ASM
+// 97% (needs -G0 for util/menu), see doc/problematic_functions.md
+void cMenuSys::input()
+{
+    int key = D_00337C58->PadCache->func_0017A840(0);
+    Key = key;
+    if (D_00337C58->Unknown58 == 4) {
+        if (key == 13 || key == 100) {
+            Key = 8;
+        }
+        if (Key == 99) {
+            Key = 13;
+        }
+    } else {
+        if (key == 100) {
+            Key = 13;
+        }
+        if (Key == 98) {
+            Key = 8;
+        }
+    }
+    if (MenuDepth != 0) {
+        switch (MenuStack[MenuDepth - 1]->input()) {
+        case 1:
+            popMenu();
+            break;
+        case 2:
+            while (MenuDepth != 0) {
+                popMenu();
+            }
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", getKey__8cMenuSys);
 #ifdef SKIP_ASM
@@ -116,9 +342,21 @@ int cMenuSys::getKey()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_00189720);
+INCLUDE_ASM("util/menu", func_00189720__8cMenuSysi);
+#ifdef SKIP_ASM
+bool cMenuSys::func_00189720(int key)
+{
+    return D_00337C58->PadCache->GetPad(ActivePad)->Unknown2C == key;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_00189760);
+INCLUDE_ASM("util/menu", func_00189760__8cMenuSysi);
+#ifdef SKIP_ASM
+int cMenuSys::func_00189760(int mask)
+{
+    return D_00337C58->PadCache->GetPad(ActivePad)->Unknown10 & mask;
+}
+#endif
 
 INCLUDE_ASM("util/menu", setActivePad__8cMenuSysi);
 #ifdef SKIP_ASM
@@ -128,7 +366,13 @@ void cMenuSys::setActivePad(int pad)
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_001897A8);
+INCLUDE_ASM("util/menu", func_001897A8__8cMenuSys);
+#ifdef SKIP_ASM
+int cMenuSys::func_001897A8()
+{
+    return ActivePad;
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__8cMenuSys);
 #ifdef SKIP_ASM

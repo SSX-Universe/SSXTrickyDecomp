@@ -10,9 +10,9 @@ INCLUDE_ASM("input/ps2pad", cPadCache__ReadPads);
 
 INCLUDE_ASM("input/ps2pad", cPadCache__GetInputs);
 
-INCLUDE_ASM("input/ps2pad", cPadCache__GetPad);
+INCLUDE_ASM("input/ps2pad", GetPad__9cPadCachei);
 
-INCLUDE_ASM("input/ps2pad", func_0017A840);
+INCLUDE_ASM("input/ps2pad", func_0017A840__9cPadCachePi);
 
 INCLUDE_ASM("input/ps2pad", func_0017A898);
 
