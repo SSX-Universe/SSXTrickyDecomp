@@ -1193,7 +1193,7 @@ void cReplay::startAutoReplay()
 {
     if (!AutoReplay && State != 9) {
         State = 9;
-        D_00343050->func_00210A38();
+        D_00343050->BeginAllRiderSound();
     }
 }
 #endif
@@ -1204,7 +1204,7 @@ void cReplay::stopAutoReplay()
 {
     if (AutoReplay) {
         func_00191BE0();
-        D_00343050->func_00210B50();
+        D_00343050->StopAllRiderSounds();
     }
     State = 13;
 }

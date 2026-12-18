@@ -61,6 +61,7 @@ public:
     void BANKMONITOR_FadeOut(int handle, float fadeTime, eMonitorType type);
     cBankMonitorInstance* BANKMONITOR_GetHandle(int Handle, eMonitorType type);
     void BANKMONITOR_StopHandle(int Handle, float FadeTime, eMonitorType type);
+    void BANKMONITOR_CameraChange(); // clears the instances' last distances
 
     /* 0x8D0 */ volatile int mReEntry;
     /* 0x8D4 */ int mDopplerEnable;

@@ -32,6 +32,7 @@ public:
     ~cSpeechSys();
     void SPEECH_Init(); // starts the speech library and gives it its bank memory
     void func_002288D8();
+    void func_00228B88(int index, int value); // calls func_002286D8 of the channel's instance
     int func_00228958(int index);
     void func_00228998();
     void func_00228A00(int index, int a2, int a3, int a4, int a5);

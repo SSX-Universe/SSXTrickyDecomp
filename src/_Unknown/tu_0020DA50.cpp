@@ -1,12 +1,25 @@
 #include "common.h"
 #include "sound/bxaudio.h"
 #include "bx/bxutil.h"
+#include "realmem.h"
+#include <string.h>
+#include <stdio.h>
+#include "sound/fileparser.h"
+#include "ai/ai.h"
+#include "sound/sndplayopts.h"
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020DA50);
+INCLUDE_ASM("_Unknown/tu_0020DA50", SSXAUDIO_Init__Fi);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020DAD0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", SSXAUDIO_DeInit__Fv);
+#ifdef SKIP_ASM
+void SSXAUDIO_DeInit()
+{
+    delete D_00343050;
+    D_00343050 = 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020DB18);
+INCLUDE_ASM("_Unknown/tu_0020DA50", __8cBXAudioii14eSOUNDDEF_MODE);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020DDB0);
 
@@ -36,7 +49,13 @@ void cBXAudio::func_0020F500()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F510);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F510__8cBXAudio);
+#ifdef SKIP_ASM
+int cBXAudio::func_0020F510()
+{
+    return func_00229F60(0) == 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F530);
 
@@ -44,13 +63,21 @@ INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F578);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F630);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F8C0);
-
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F908);
-
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F998__8cBXAudioi);
+INCLUDE_ASM("_Unknown/tu_0020DA50", EndWind__8cBXAudio);
 #ifdef SKIP_ASM
-void cBXAudio::func_0020F998(int value)
+void cBXAudio::EndWind()
+{
+    BANKMONITOR_DestroyAll(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleWind));
+    mWindVolume = 0.0f;
+    mWindPlaying = 0;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_0020DA50", Surface__8cBXAudioP8cBoarder);
+
+INCLUDE_ASM("_Unknown/tu_0020DA50", SetAudioUpdateState__8cBXAudioi);
+#ifdef SKIP_ASM
+void cBXAudio::SetAudioUpdateState(int value)
 {
     if (Unknown6E34 != value) {
         Unknown6E34 = value;
@@ -58,25 +85,101 @@ void cBXAudio::func_0020F998(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020F9B0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", CameraInRange__8cBXAudioRC8t4Vectorf);
+#ifdef SKIP_ASM
+int cBXAudio::CameraInRange(const t4Vector& Pos, float Dist)
+{
+    float rangeSq = Dist * 100.0f;
+    rangeSq *= rangeSq;
+    for (int view = 0; view < GetNumViews(); view++) {
+        t4vect* camera = GetCameraPos(view);
+        t3Vector offset(camera->Vector.X - Pos.Vector.X, camera->Vector.Y - Pos.Vector.Y,
+                        camera->Vector.Z - Pos.Vector.Z);
+        if (offset.Vector.X * offset.Vector.X + offset.Vector.Y * offset.Vector.Y + offset.Vector.Z * offset.Vector.Z <
+            rangeSq) {
+            return view;
+        }
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020FA80);
+INCLUDE_ASM("_Unknown/tu_0020DA50", InCameraView__8cBXAudioRC8t4Vectorf);
+#ifdef SKIP_ASM
+int cBXAudio::InCameraView(const t4Vector& Pos, float Dist)
+{
+    float rangeSq = Dist * 100.0f;
+    rangeSq *= rangeSq;
+    for (int view = 0; view < GetNumViews(); view++) {
+        t4vect* camera = GetCameraPos(view);
+        t3Vector offset(camera->Vector.X - Pos.Vector.X, camera->Vector.Y - Pos.Vector.Y,
+                        camera->Vector.Z - Pos.Vector.Z);
+        if (offset.Vector.X * offset.Vector.X + offset.Vector.Y * offset.Vector.Y + offset.Vector.Z * offset.Vector.Z <
+                rangeSq &&
+            offset.Vector.Z > 0.0f) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020FB68);
+INCLUDE_ASM("_Unknown/tu_0020DA50", GetClosestCamera__8cBXAudioP6t4vect);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020FC60);
+INCLUDE_ASM("_Unknown/tu_0020DA50", GetClosestCamera__8cBXAudioPC8cBoarder);
+#ifdef SKIP_ASM
+// 78.9%, see doc/problematic_functions.md
+int cBXAudio::GetClosestCamera(const cBoarder* rider)
+{
+    if (D_00337C58->Unknown730) {
+        if (rider->Unknown41C == 1) {
+            return rider->Unknown38;
+        }
+        if (GetNumViews() != 1) {
+            return GetClosestCamera(const_cast<t4vect*>(&rider->Unknown140));
+        }
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0020FCE0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", BeginChatter__8cBXAudioP8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210048);
+INCLUDE_ASM("_Unknown/tu_0020DA50", BeginGlide__8cBXAudioP8cBoarderi);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002106C0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", BeginCarve__8cBXAudioP8cBoarderi);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210A38__8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_0020DA50", BeginAllRiderSound__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::BeginAllRiderSound()
+{
+    StopAllRiderSounds();
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+        BeginRiderSound(D_00337C58->Unknown730->func_001814A8(i));
+    }
+    mWindVolume = 0.0f;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210AD0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", BeginRiderSound__8cBXAudioP8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210B50__8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_0020DA50", StopAllRiderSounds__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::StopAllRiderSounds()
+{
+    EndWind();
+    BANKMONITOR_DestroyAll(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleChatter));
+    BANKMONITOR_DestroyAll(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleGlide));
+    BANKMONITOR_DestroyAll(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleAIGlide));
+    BANKMONITOR_DestroyAll(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleCarve));
+    MONITOR_DestroyAll(reinterpret_cast<tMonitorCallback>(&cBXAudio::TurboUseCheck));
+    BANKMONITOR_DestroyAll(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleWipeoutSlide));
+    Unknown6E8C = 0;
+    Unknown6E88 = 0;
+    Unknown6E90 = 0;
+    Unknown6E80 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00210C38);
 
@@ -86,27 +189,88 @@ INCLUDE_ASM("_Unknown/tu_0020DA50", func_002116D8);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211960);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211B18);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211B18__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::func_00211B18()
+{
+    func_00220BB8();
+    if (Unknown6E64) {
+        func_002356A0();
+    }
+    ResumeAudio();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211B58);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211DB0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", SetCurrVolume__8cBXAudioif);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211F20);
+INCLUDE_ASM("_Unknown/tu_0020DA50", GetCurrSetVolume__8cBXAudioi);
+#ifdef SKIP_ASM
+float cBXAudio::GetCurrSetVolume(int control)
+{
+    return mSoundVolume[control].setVolume;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211F38);
+INCLUDE_ASM("_Unknown/tu_0020DA50", GetCurrAppliedVolumePtr__8cBXAudioi);
+#ifdef SKIP_ASM
+float* cBXAudio::GetCurrAppliedVolumePtr(int control)
+{
+    return &mSoundVolume[control].appliedVolume;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211F50);
+INCLUDE_ASM("_Unknown/tu_0020DA50", GetCurrSetVolumePtr__8cBXAudioi);
+#ifdef SKIP_ASM
+float* cBXAudio::GetCurrSetVolumePtr(int control)
+{
+    return &mSoundVolume[control].setVolume;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211F68);
+INCLUDE_ASM("_Unknown/tu_0020DA50", IncCurrVolume__8cBXAudioi);
+#ifdef SKIP_ASM
+void cBXAudio::IncCurrVolume(int control)
+{
+    SetCurrVolume(control, mSoundVolume[control].setVolume + 1.0f / 11.0f);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211F90);
+INCLUDE_ASM("_Unknown/tu_0020DA50", DecCurrVolume__8cBXAudioi);
+#ifdef SKIP_ASM
+void cBXAudio::DecCurrVolume(int control)
+{
+    SetCurrVolume(control, mSoundVolume[control].setVolume - 1.0f / 11.0f);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00211FB8);
+INCLUDE_ASM("_Unknown/tu_0020DA50", DuckVolume__8cBXAudioUiff);
+#ifdef SKIP_ASM
+// 66.7%, see doc/problematic_functions.md
+void cBXAudio::DuckVolume(unsigned int duck, float finalLevel, float time)
+{
+    if (time != 0.0f) {
+        mCurDuck = duck;
+        mDuckFinalValue = finalLevel;
+        mDuckStep = (finalLevel - mDuckCurValue) / time / 60.0f;
+        if (mDuckStep != 0.0f) {
+            mDucking = 1;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212018);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212210);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212210__8cBXAudiof);
+#ifdef SKIP_ASM
+// 75%, see doc/problematic_functions.md
+void cBXAudio::func_00212210(float value)
+{
+    Unknown383C = SNDOPTS_MIN(value, 1.0f) < 0.0f ? 0.0f : SNDOPTS_MIN(value, 1.0f);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00212270__8cBXAudioi);
 #ifdef SKIP_ASM
@@ -136,9 +300,21 @@ eSOUNDMANAGER_SETMODE cBXAudio::SetMode(eSOUNDDEF_MODE mode)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002122C8);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_002122C8__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::func_002122C8()
+{
+    func_00212210(Unknown383C + 1.0f / 11.0f);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002122E0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_002122E0__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::func_002122E0()
+{
+    func_00212210(Unknown383C - 1.0f / 11.0f);
+}
+#endif
 
 void func_002122F8()
 {
@@ -292,7 +468,7 @@ INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214E00__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00214E00()
 {
-    func_0020F998(4);
+    SetAudioUpdateState(4);
 }
 #endif
 
@@ -302,16 +478,28 @@ void cBXAudio::func_00214E08()
 {
     if (Unknown7448) {
         STREAM_Purge(2);
-        func_00229F18(2, 1000, 16, 0);
+        STREAM_Queue(2, 1000, 16, 0);
         Unknown7448 = 0;
     }
-    func_0020F998(5);
+    SetAudioUpdateState(5);
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214E60);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002151C8);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_002151C8__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::func_002151C8()
+{
+    STREAM_Destroy(2);
+    func_00228B88(0, 0);
+    if (Unknown38D8) {
+        REAL__MEM_free(Unknown38D8);
+    }
+    Unknown38D8 = 0;
+    Unknown7448 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215220);
 
@@ -319,7 +507,20 @@ INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215288__8cBXAudio);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215370);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_002153F8);
+INCLUDE_ASM("_Unknown/tu_0020DA50", PauseAudio__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::PauseAudio()
+{
+    if (Unknown3830 == 0) {
+        Unknown3830 = 1;
+        Unknown6E48 = -1;
+        cMonitor::mPaused = 1;
+        BANKMONITOR_Pause();
+        func_00225240();
+        STREAM_Pause();
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215458__8cBXAudio);
 #ifdef SKIP_ASM
@@ -329,7 +530,20 @@ void cBXAudio::func_00215458()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00215488__8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_0020DA50", ResumeAudio__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::ResumeAudio()
+{
+    if (Unknown3830) {
+        Unknown3830 = 0;
+        STREAM_Resume();
+        func_00225260();
+        BANKMONITOR_Resume();
+        cMonitor::mPaused = 0;
+        BANKMONITOR_CameraChange();
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_002154E0);
 
@@ -367,17 +581,38 @@ INCLUDE_ASM("_Unknown/tu_0020DA50", func_00217D50);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_002181E8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218318);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218318__8cBXAudioP8cBoarder);
+#ifdef SKIP_ASM
+void cBXAudio::func_00218318(cBoarder* rider)
+{
+    rider->func_0011F440(1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218328);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218700);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218AD0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", HandleWipeoutSlide__8cBXAudioP20cBankMonitorInstancef);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218B20);
+INCLUDE_ASM("_Unknown/tu_0020DA50", WipeoutSlideEnd__8cBXAudioP8cBoarder);
+#ifdef SKIP_ASM
+void cBXAudio::WipeoutSlideEnd(cBoarder* rider)
+{
+    if (rider->Unknown5AE8 >= 0) {
+        D_00343050->BANKMONITOR_StopHandle(rider->Unknown5AE8, 0.75f, MONITOR_BANK);
+        rider->Unknown5AE8 = -1;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218B68);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218B68__8cBXAudioP8cBoarder);
+#ifdef SKIP_ASM
+void cBXAudio::func_00218B68(cBoarder* rider)
+{
+    rider->func_0011F440(0);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218B78);
 
@@ -385,7 +620,20 @@ void func_00218E20()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218E28);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218E28__8cBXAudioP8cBoarder);
+#ifdef SKIP_ASM
+void cBXAudio::func_00218E28(cBoarder* rider)
+{
+    int handle = Unknown6E0C[rider->Unknown460];
+    if (handle != -1) {
+        cBankMonitorInstance* instance = BANKMONITOR_GetHandle(handle, MONITOR_BANK);
+        if (instance) {
+            instance->Fade(0.1f, -1, false);
+        }
+        Unknown6E0C[rider->Unknown460] = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00218EB0);
 
@@ -397,7 +645,20 @@ void func_002191B8()
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_002191C0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00219258);
+INCLUDE_ASM("_Unknown/tu_0020DA50", TurboUseCheck__8cBXAudioP16cMonitorInstance);
+#ifdef SKIP_ASM
+// 77.8%, see doc/problematic_functions.md
+int cBXAudio::TurboUseCheck(cMonitorInstance* Inst)
+{
+    if (Unknown6E3C == 0) {
+        cBoarder* rider = static_cast<cBoarder*>(Inst->mPtr);
+        if (0.875f < rider->Unknown1C) {
+            func_00233E10(rider);
+        }
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_002192A8);
 
@@ -407,9 +668,9 @@ INCLUDE_ASM("_Unknown/tu_0020DA50", func_002197D8);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00219A48);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00219D70);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00219D70__8cBXAudiof);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00219FC0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00219FC0__8cBXAudiof);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A210);
 
@@ -423,11 +684,37 @@ void cBXAudio::func_0021A468()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A498);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A498__8cBXAudioPc);
+#ifdef SKIP_ASM
+// 81%, see doc/problematic_functions.md
+void cBXAudio::func_0021A498(char* names)
+{
+    int i;
+    for (i = 0; i < Unknown38DC; i++) {
+        libc__strcpy_newlib_(names + i * 0x40, Unknown38E0[i]);
+    }
+    for (i = Unknown38DC; i < 200; i++) {
+        sprintf(&names[i * 0x40], "Unused bank %d", i);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A548);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A640);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A640__8cBXAudioPc);
+#ifdef SKIP_ASM
+int cBXAudio::func_0021A640(char* name)
+{
+    int i = 0;
+    do {
+        if (libc__strcmp(name, Unknown38E0[i]) == 0) {
+            return i;
+        }
+        i++;
+    } while (i < 200);
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A6A8);
 
@@ -443,17 +730,18 @@ INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021A7C8);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021AE90);
 
-void func_0021B438()
+// Empty on the PS2.
+void cBXAudio::HandleWind(cBankMonitorInstance* Inst, float Time)
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021B440);
+INCLUDE_ASM("_Unknown/tu_0020DA50", HandleChatter__8cBXAudioP20cBankMonitorInstancef);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021B508);
+INCLUDE_ASM("_Unknown/tu_0020DA50", HandleGlide__8cBXAudioP20cBankMonitorInstancef);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021B628);
+INCLUDE_ASM("_Unknown/tu_0020DA50", HandleAIGlide__8cBXAudioP20cBankMonitorInstancef);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021B718);
+INCLUDE_ASM("_Unknown/tu_0020DA50", HandleCarve__8cBXAudioP20cBankMonitorInstancef);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021B828);
 
@@ -488,11 +776,31 @@ void cBXAudio::func_0021BC88()
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021BCA8__8cBXAudioi);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021BFD0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", ReplayMode__8cBXAudio);
+#ifdef SKIP_ASM
+int cBXAudio::ReplayMode()
+{
+    cReplay* replay = D_00337C58->Unknown730->Unknown40;
+    if (replay && replay->isPlayback()) {
+        return 1;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C010);
+INCLUDE_ASM("_Unknown/tu_0020DA50", GetCameraPos__8cBXAudioi);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C078);
+INCLUDE_ASM("_Unknown/tu_0020DA50", GetNumViews__8cBXAudio);
+#ifdef SKIP_ASM
+int cBXAudio::GetNumViews()
+{
+    cAIUnknown730* game = D_00337C58->Unknown730;
+    if (game) {
+        return game->Unknown298;
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C0A0);
 
@@ -525,11 +833,25 @@ int cBXAudio::func_0021C5F0(int a, int b, int c)
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C610);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C6C0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C6C0__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::func_0021C6C0()
+{
+    Unknown6E7C = 0;
+    func_00225CA8();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C6D0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C808);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C808__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::func_0021C808()
+{
+    SFX_Play2D(0, 0x20);
+    Unknown7450 = SFX_Play2D(0, 0);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C868__8cBXAudio);
 #ifdef SKIP_ASM
@@ -579,15 +901,63 @@ void cBXAudio::func_0021C960()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C9A8);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021C9A8__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::func_0021C9A8()
+{
+    if (Unknown7450) {
+        func_002D0908();
+        int over = func_002D3338(Unknown7450) != 0;
+        func_002D0938();
+        if (!over) {
+            BANKMONITOR_StopHandle(Unknown7450, 0.5f, MONITOR_BANK);
+        }
+        Unknown7450 = 0;
+        Unknown7454 = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021CA20);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021CE78);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021CE78__8cBXAudioPCc);
+#ifdef SKIP_ASM
+// 97.3%, see doc/problematic_functions.md
+void cBXAudio::func_0021CE78(const char* path)
+{
+    char name[0x40];
+    FileParser file(path, 0x10);
+    if (file.FindSection("GLOBAL")) {
+        while (!file.IsEOF()) {
+            file.AssignString(file.GetName(), name);
+            libc__strcpy_newlib_(Unknown6E9C[Unknown6E98++], name);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021CF38);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021CF38__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::func_0021CF38()
+{
+    MUSIC_FadeVolume(0, 0.5f);
+    STREAM_Create(2, GetCurrAppliedVolumePtr(5), 16, 0x37000);
+    STREAM_SetBigFile(2, "data/audio/jukebox.big");
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021CFA0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021CFA0__8cBXAudioi);
+#ifdef SKIP_ASM
+void cBXAudio::func_0021CFA0(int index)
+{
+    if (index < Unknown6E98) {
+        char* name = Unknown6E9C[index];
+        if (libc__strcmp(name, "") != 0) {
+            STREAM_Queue(2, 2000, name, 0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D020__8cBXAudio);
 #ifdef SKIP_ASM
@@ -613,7 +983,7 @@ INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D078__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021D078()
 {
-    func_00229D40(2);
+    STREAM_Destroy(2);
     MUSIC_FadeVolume(0x7F, 0.5f);
 }
 #endif
@@ -629,7 +999,16 @@ void cBXAudio::func_0021D0B0(int value)
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D0C0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D5C8);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D5C8__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::func_0021D5C8()
+{
+    if (Unknown7424 >= 0) {
+        D_00343050->BANKMONITOR_StopHandle(Unknown7424, 2.0f, MONITOR_BANK);
+    }
+    Unknown7424 = -1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021D610);
 
@@ -649,13 +1028,20 @@ INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E498);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E4C0);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E4F0);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E4F0__8cBXAudio);
+#ifdef SKIP_ASM
+void cBXAudio::func_0021E4F0()
+{
+    func_00228D10(0);
+    PauseAudio();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E520__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0021E520()
 {
-    func_00215488();
+    ResumeAudio();
 }
 #endif
 
@@ -697,25 +1083,25 @@ void cBXAudio::func_0021E660()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E670__8cBXAudioi);
+INCLUDE_ASM("_Unknown/tu_0020DA50", SetRailSurface__8cBXAudioi);
 #ifdef SKIP_ASM
-void cBXAudio::func_0021E670(int value)
+void cBXAudio::SetRailSurface(int value)
 {
     Unknown6E40 = value;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E678__8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_0020DA50", GetAudioUpdateState__8cBXAudio);
 #ifdef SKIP_ASM
-int cBXAudio::func_0021E678()
+int cBXAudio::GetAudioUpdateState()
 {
     return Unknown6E34;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_0021E680__8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_0020DA50", GetAudioMode__8cBXAudio);
 #ifdef SKIP_ASM
-int cBXAudio::func_0021E680()
+int cBXAudio::GetAudioMode()
 {
     return Unknown3838;
 }

@@ -89,6 +89,7 @@ void func_002D42C8(void); // MIDI teardown (unnamed)
 // Stream calls (unnamed). Every one of them but the first two is made inside a critical section.
 void func_002D0908(void); // enter the critical section
 void func_002D0938(void); // leave it
+int func_002D3338(int handle);                              // whether the sound is over (SSX 3's SNDover)
 int func_002D28A8(int stream);                              // destroy
 int func_002D2948(int stream, int priority, const char* name, int offset); // queue a file
 int func_002D2968(int stream);                              // purge
