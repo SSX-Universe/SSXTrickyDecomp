@@ -21,8 +21,9 @@ config/undefined_syms_auto.txt
 .splache
 *.ld
 
-# stuff
-disc/
+# stuff (no trailing slash: a worktree's symlinks to these must be ignored too)
+/disc
+/.venv
 # other builds kept for reference (PAL, Korea, demo, GameCube, Xbox); never committed
 disc_*/
 

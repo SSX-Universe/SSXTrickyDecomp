@@ -6,7 +6,10 @@ set -euo pipefail
 MAIN="${1:-/home/glitcher/ssxtricky}"
 [ "$(realpath .)" = "$(realpath "$MAIN")" ] && { echo "run this in a worktree, not the main checkout"; exit 1; }
 
-link() {  # link <path>: point the worktree's <path> at the main checkout's, unless it already exists
+link() {  # link <path>: point the worktree's <path> at the main checkout's real one, unless it already exists
+    if [ -L "$MAIN/$1" ]; then
+        echo "$MAIN/$1 is a symlink, not the real thing: fix the main checkout first"; exit 1
+    fi
     if [ ! -e "$1" ] && [ -e "$MAIN/$1" ]; then
         mkdir -p "$(dirname "$1")"
         ln -s "$MAIN/$1" "$1"
@@ -20,5 +23,6 @@ link tools/objdiff
 
 . .venv/bin/activate
 ./configure.py -c --objects > /dev/null
-ninja -j3 > /dev/null
+ninja -j3 | tail -3
+[ -f disc/SLUS_203.26 ] || { echo "disc/SLUS_203.26 is missing"; exit 1; }
 echo "worktree ready: tools/check_func.py <unit> <symbol> works"

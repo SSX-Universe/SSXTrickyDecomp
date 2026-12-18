@@ -70,6 +70,10 @@ Calls into the C library, EA's memory and sound libraries or Sony's SDK go throu
 symbol names (`libc__strcmp`, `REAL__MEM_alloc`). The SDK code itself stays asm. `delete[]` of a class array
 calls `func_0014A040__FPv` in retail; `new[]` keeps a 0x10-byte cookie.
 
+EA's PATH music library (`libs/pathxSND.c`, C, allocation tags "PATHXbnk"/"PATHXbkh") is linked inside
+`sound/musicsys` at 0x222FE8-0x223D60. Its functions are decompiled there for now; they belong in their own C unit
+once the unit bounds are settled.
+
 ## Budgets and partials
 
 - Fresh function: 2-3 real attempts (compiles), then record it as a partial and move on.
