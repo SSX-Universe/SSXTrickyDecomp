@@ -7,13 +7,27 @@
 #include "common.h"
 
 // A replay frame (the SSX 3 decomp's cBxReplayFrame): the node state is written to it and read back.
+// A block of replay data with separate write and read cursors (SSX 3's cReplayFramePtr, without the vtable).
+// Size 0x10.
 class cBxReplayFrame {
 public:
+    cBxReplayFrame();
+    void initBlock(int size);
+    void purgeBlock();
+    void readRewind();
+    void writeRewind();
     void write(const char* data, int size);
     void read(char* data, int size);
+    // Reads without moving the read cursor.
+    void func_00192CE8(char* data, int size);
     // Write and read the two sort index counters of cBxSortObjNode.
     void func_0017D260();
     void func_0017D2A0();
+
+    /* 0x0 */ char* Block;
+    /* 0x4 */ char* WriteData;
+    /* 0x8 */ char* ReadData;
+    /* 0xC */ int Size; // bytes written
 };
 
 // The saved state of a node with a type, written to the replay as one block. Size 0xC.

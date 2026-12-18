@@ -58,6 +58,8 @@ public:
     void func_00214D78();
     void func_00214E08();
     void func_00215288();
+    void func_00210A38();
+    void func_00210B50();
     void func_0021BC68();
     void func_0021BC88();
     void func_0021BCA8(int value);

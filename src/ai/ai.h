@@ -138,15 +138,78 @@ public:
 
 // What the application global holds at 0x730 (unnamed): the running game. Only the pointers the AI follows.
 class cAIUnknownBoarder;
+class tAIUnknownEntry;
+// It is the replay (SSX 3's cReplay, in an older layout): its state is the same enumeration (9 StartAutoReplay,
+// 10 PreRace, 11 StartRace, 13 ReplayEnd), and its code sits with the replay strings ("Frame Block",
+// "ReplayCache", "WriteBlock"). Kept under the placeholder name; the real one is cReplay.
+class cReplayFrame;
+class cReplayCache;
+class cUnknown193118;
+// One of the four 0xE24-byte records the replay keeps from 0x5C, one per player (unnamed).
+class cUnknown194D18 {
+public:
+    void func_00194D18(int index);
+    int func_00194D78();
+    void func_001950B8();
+    int func_001951D0();
+    int func_001951F8();
+    int func_00195340(int arg);
+    void func_001953C8();
+
+    /* 0x000 */ char Unknown000[0xE24];
+};
 class cAIUnknown40 {
 public:
-    /* 0x00 */ char Unknown00[0x20];
+    cReplayFrame* func_00190D88(int index);
+    int func_00190FC0(cReplayFrame* frame);
+    int func_00190FF0();
+    int func_00191038(cReplayFrame* frame);
+    int func_00191078();
+    int func_001910C0();
+    cReplayFrame* func_00191820();
+    void func_00192458();
+    void func_00191BE0();
+    void func_00190C28();
+    int func_00190C40();
+    void func_00190C70();
+    int func_00190C88();
+    int func_00190CB8(int arg);
+    void func_00190D40();
+    void func_0018EFA0(cReplayFrame* frame);
+    void func_00191728(cReplayFrame* frame);
+    void func_00192058(int player, cReplayFrame* frame);
+    void func_00193C68();
+
+    /* 0x00 */ cReplayFrame* Unknown00;
+    /* 0x04 */ char Unknown04[8];
+    /* 0x0C */ int Unknown0C; // the size of a frame's block
+    /* 0x10 */ cReplayFrame* Unknown10;
+    /* 0x14 */ cReplayFrame* Unknown14;
+    /* 0x18 */ int Unknown18;
+    /* 0x1C */ cReplayFrame* Unknown1C;
     /* 0x20 */ int Unknown20;
     // The test both countdown paths make. An inline (retail keeps its result in a register); the name is a
     // placeholder after the member it tests.
     int Unknown20Test() const { return Unknown20 && Unknown20 < 10; }
-    /* 0x24 */ char Unknown24[0x28];
+    /* 0x24 */ int Unknown24;
+    /* 0x28 */ int Unknown28;
+    /* 0x2C */ int Unknown2C;
+    /* 0x30 */ unsigned int Unknown30;
+    /* 0x34 */ unsigned int Unknown34;
+    /* 0x38 */ char Unknown38[4];
+    /* 0x3C */ int Unknown3C;
+    /* 0x40 */ int Unknown40;
+    /* 0x44 */ char Unknown44[4];
+    /* 0x48 */ int Unknown48;
     /* 0x4C */ int Unknown4C;
+    /* 0x50 */ int Unknown50;
+    /* 0x54 */ int Unknown54;
+    /* 0x58 */ int Unknown58;
+    /* 0x5C */ cUnknown194D18 Unknown5C[4];
+    /* 0x38EC */ char Unknown38EC[0x30];
+    /* 0x391C */ void* Unknown391C;
+    /* 0x3920 */ cUnknown193118* Unknown3920[4];
+    /* 0x3930 */ cReplayCache* Caches[4];
 };
 // Unnamed members of the game object (0xA0 of the 0x730 object); the calls take it as this.
 class cAIUnknownA0 {
