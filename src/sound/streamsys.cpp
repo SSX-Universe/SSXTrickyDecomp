@@ -1,57 +1,339 @@
 #include "common.h"
+#include "filesys.h"
+#include "realmem.h"
+#include "snd.h"
+#include "string.h"
+#include "sound/sndplayopts.h"
+#include "sound/streamsys.h"
 
-INCLUDE_ASM("sound/streamsys", func_00228FB0);
+INCLUDE_ASM("sound/streamsys", __15cStreamInstanceP12cSndPlayOptsii);
 
-INCLUDE_ASM("sound/streamsys", func_00229250);
+INCLUDE_ASM("sound/streamsys", __15cStreamInstancei);
+#ifdef SKIP_ASM
+cStreamInstance::cStreamInstance(int handle)
+{
+    mHandle = handle;
+    mBuffer = 0;
+    mFileHeader = 0;
+    mBigHandle = 0;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229268);
+INCLUDE_ASM("sound/streamsys", _$_15cStreamInstance);
+#ifdef SKIP_ASM
+cStreamInstance::~cStreamInstance()
+{
+    if (mBuffer) {
+        func_002D28A8(mHandle);
+        if (mBuffer) {
+            func_0014A040(mBuffer);
+        }
+    }
+    if (mFileHeader) {
+        REAL__MEM_free(mFileHeader);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002292E8);
+INCLUDE_ASM("sound/streamsys", SetBigFile__15cStreamInstancePCc);
+#ifdef SKIP_ASM
+// Opens a sound file's header, if the file exists.
+void cStreamInstance::SetBigFile(const char* path)
+{
+    if (func_002C7E38(path)) {
+        libc__strcpy_newlib_(mFileName, path);
+        mFileHeader = func_002C8668(mFileName, mMemAllocType);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229348);
+INCLUDE_ASM("sound/streamsys", Set3DPosition__15cStreamInstanceii);
+#ifdef SKIP_ASM
+void cStreamInstance::Set3DPosition(int Azimuth, int Elevation)
+{
+    func_002D0908();
+    func_002D2EB8(mHandle, Azimuth, Elevation);
+    func_002D0938();
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229398);
+INCLUDE_ASM("sound/streamsys", SetBaseVolume__15cStreamInstancei);
+#ifdef SKIP_ASM
+void cStreamInstance::SetBaseVolume(int Vol)
+{
+    mBaseVol = Vol;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002293A0);
+INCLUDE_ASM("sound/streamsys", SetPitch__15cStreamInstancei);
+#ifdef SKIP_ASM
+void cStreamInstance::SetPitch(int Pitch)
+{
+    func_002D0908();
+    func_002D2F10(mHandle, Pitch);
+    func_002D0938();
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002293E0);
+INCLUDE_ASM("sound/streamsys", Update__15cStreamInstance);
+#ifdef SKIP_ASM
+// 95.5%, see doc/problematic_functions.md
+void cStreamInstance::Update()
+{
+    if (0x78 < mQueuedTimeout) {
+        Purge();
+        mQueuedTimeout = 0;
+    } else if (mVolumeScale) {
+        int volume = static_cast<int>(mBaseVol * *mVolumeScale);
+        if (volume > 127) {
+            volume = 127;
+        }
+        if (volume < 0) {
+            volume = 0;
+        }
+        func_002D0908();
+        func_002D2E10(mHandle, volume);
+        func_002D0938();
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229490);
+INCLUDE_ASM("sound/streamsys", GetStatus__15cStreamInstanceP15SNDSTREAMSTATUS);
+#ifdef SKIP_ASM
+int cStreamInstance::GetStatus(SNDSTREAMSTATUS* status)
+{
+    func_002D0908();
+    int result = func_002D2B08(mHandle, status);
+    func_002D0938();
+    return result;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002294D8);
+INCLUDE_ASM("sound/streamsys", GetRequestStatus__15cStreamInstanceP16SNDREQUESTSTATUSP15SNDSTREAMSTATUS);
+#ifdef SKIP_ASM
+// The state of the request that is playing now.
+int cStreamInstance::GetRequestStatus(SNDREQUESTSTATUS* request, SNDSTREAMSTATUS* status)
+{
+    SNDSTREAMSTATUS localStatus;
+    if (!status) {
+        status = &localStatus;
+    }
+    GetStatus(status);
+    func_002D0908();
+    int result = func_002D2C10(status->currentrequest, request);
+    func_002D0938();
+    return result;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229530);
+INCLUDE_ASM("sound/streamsys", GetTime__15cStreamInstance);
+#ifdef SKIP_ASM
+// 94.4%, see doc/problematic_functions.md
+float cStreamInstance::GetTime()
+{
+    SNDREQUESTSTATUS request;
+    GetRequestStatus(&request, 0);
+    if (request.state == 2) {
+        return request.currenttime;
+    }
+    return 0.0f;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229578);
+INCLUDE_ASM("sound/streamsys", GetTimeRemaining__15cStreamInstance);
+#ifdef SKIP_ASM
+// 94.4%, see doc/problematic_functions.md
+float cStreamInstance::GetTimeRemaining()
+{
+    SNDREQUESTSTATUS request;
+    GetRequestStatus(&request, 0);
+    if (request.state == 2) {
+        return request.timetoend;
+    }
+    return 0.0f;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002295C0);
+INCLUDE_ASM("sound/streamsys", IsBufferFilled__15cStreamInstancei);
+#ifdef SKIP_ASM
+bool cStreamInstance::IsBufferFilled(int count)
+{
+    SNDSTREAMSTATUS status;
+    GetStatus(&status);
+    return status.timebuffered >= count;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002295F8);
+INCLUDE_ASM("sound/streamsys", IsCurrRequestedRead__15cStreamInstance);
+#ifdef SKIP_ASM
+bool cStreamInstance::IsCurrRequestedRead()
+{
+    SNDREQUESTSTATUS request;
+    GetRequestStatus(&request, 0);
+    return request.state == 1;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229628);
+INCLUDE_ASM("sound/streamsys", Playing__15cStreamInstance);
+#ifdef SKIP_ASM
+bool cStreamInstance::Playing()
+{
+    SNDREQUESTSTATUS request;
+    GetRequestStatus(&request, 0);
+    return request.state == 2;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229658);
+INCLUDE_ASM("sound/streamsys", ReleaseHold__15cStreamInstance);
+#ifdef SKIP_ASM
+void cStreamInstance::ReleaseHold()
+{
+    SNDSTREAMSTATUS status;
+    GetStatus(&status);
+    func_002D2D50(status.currentrequest, 0);
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229680);
+INCLUDE_ASM("sound/streamsys", GetCurrActiveSampleHandle__15cStreamInstance);
+#ifdef SKIP_ASM
+int cStreamInstance::GetCurrActiveSampleHandle()
+{
+    SNDSTREAMSTATUS status;
+    GetStatus(&status);
+    if (status.outstandingrequests) {
+        return status.currentrequest;
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002296B0);
+INCLUDE_ASM("sound/streamsys", ReleaseHold__15cStreamInstancei);
+#ifdef SKIP_ASM
+void cStreamInstance::ReleaseHold(int request)
+{
+    func_002D2D50(request, 0);
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002296C0);
+INCLUDE_ASM("sound/streamsys", GetRequestLength__15cStreamInstance);
+#ifdef SKIP_ASM
+// 95.0%, see doc/problematic_functions.md
+float cStreamInstance::GetRequestLength()
+{
+    SNDREQUESTSTATUS request;
+    GetRequestStatus(&request, 0);
+    if (request.state == 2) {
+        return request.currenttime + request.timetoend;
+    }
+    return 0.0f;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229710);
+INCLUDE_ASM("sound/streamsys", Pause__15cStreamInstance);
+#ifdef SKIP_ASM
+// Stops playback by setting the pitch to zero.
+void cStreamInstance::Pause()
+{
+    func_002D0908();
+    func_002D2F10(mHandle, 0);
+    func_002D0938();
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229740);
+INCLUDE_ASM("sound/streamsys", Resume__15cStreamInstance);
+#ifdef SKIP_ASM
+// Restores the normal pitch.
+void cStreamInstance::Resume()
+{
+    func_002D0908();
+    func_002D2F10(mHandle, 0x1000);
+    func_002D0938();
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229770);
+INCLUDE_ASM("sound/streamsys", Queue__15cStreamInstanceiPCci);
+#ifdef SKIP_ASM
+// Queues a file, or the named entry of the opened sound file.
+int cStreamInstance::Queue(int priority, const char* name, int offset)
+{
+    if (mFileHeader) {
+        int entryOffset;
+        func_002CC010(mFileHeader, name, 0, &entryOffset, 0);
+        return func_002D2948(mHandle, priority, mFileName, offset + entryOffset);
+    }
+    return func_002D2948(mHandle, priority, name, offset);
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002297F0);
+INCLUDE_ASM("sound/streamsys", Queue__15cStreamInstanceiii);
+#ifdef SKIP_ASM
+// Queues an entry of the opened sound file by number.
+int cStreamInstance::Queue(int priority, int index, int offset)
+{
+    int request;
+    if (mFileHeader) {
+        int entryOffset;
+        func_002CC010(mFileHeader, 0, index, &entryOffset, 0);
+        request = func_002D2948(mHandle, priority, mFileName, offset + entryOffset);
+    } else {
+        request = 0;
+    }
+    return request;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229868);
+INCLUDE_ASM("sound/streamsys", Purge__15cStreamInstance);
+#ifdef SKIP_ASM
+void cStreamInstance::Purge()
+{
+    func_002D2968(mHandle);
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229870);
+INCLUDE_ASM("sound/streamsys", Requests__15cStreamInstance);
+#ifdef SKIP_ASM
+int cStreamInstance::Requests()
+{
+    SNDSTREAMSTATUS status;
+    GetStatus(&status);
+    return status.outstandingrequests;
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229890);
+INCLUDE_ASM("sound/streamsys", __10cStreamSysii14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+// 80.8%, see doc/problematic_functions.md
+cStreamSys::cStreamSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
+    : cMidiSys(MaxBanks, audioMode)
+{
+    mNumStreams = numStreams;
+    mStreamInstance = new ("StreamArray", 0) cStreamInstance*[numStreams];
+    for (int i = 0; i < mNumStreams; i++) {
+        mStreamInstance[i] = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_00229948);
+INCLUDE_ASM("sound/streamsys", _$_10cStreamSys);
+#ifdef SKIP_ASM
+// 81.1%, see doc/problematic_functions.md
+cStreamSys::~cStreamSys()
+{
+    for (int i = 0; i < mNumStreams; i++) {
+        if (mStreamInstance[i] != 0) {
+            delete mStreamInstance[i];
+        }
+    }
+    if (mStreamInstance) {
+        func_0014A040(mStreamInstance);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/streamsys", func_002299F8);
+INCLUDE_ASM("sound/streamsys", STREAM_CreateInstance__10cStreamSysiii);
+#ifdef SKIP_ASM
+void cStreamSys::STREAM_CreateInstance(int stream, int memflags, int size)
+{
+    mStreamInstance[stream] = new ("StreamBuffer", memflags) cStreamInstance(this, memflags, size);
+}
+#endif

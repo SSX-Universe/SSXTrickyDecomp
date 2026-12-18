@@ -1,0 +1,21 @@
+#ifndef FILESYS_H
+#define FILESYS_H
+
+// The file library (plain C), under the executable's symbol names. Prototypes are added as decompiled code
+// needs them.
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// Whether the file exists (unnamed; 0x002C7E38).
+int func_002C7E38(const char* path);
+// Reads the header of a sound file ("big file") into memory allocated with flags (unnamed; 0x002C8668).
+void* func_002C8668(const char* path, int flags);
+// Finds an entry of a big file by name or, with a null name, by index; stores its offset (unnamed; 0x002CC010).
+int func_002CC010(void* header, const char* name, int index, int* offset, int arg5);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* FILESYS_H */

@@ -1,19 +1,194 @@
 #include "common.h"
+#include "snd.h"
+#include "realmem.h"
+#include "sound/ps2soundman.h"
+#include "sound/sndplayopts.h"
 
-INCLUDE_ASM("sound/ps2soundman", func_00225FD8);
+INCLUDE_ASM("sound/ps2soundman", _$_16cPS2SoundManager);
+#ifdef SKIP_ASM
+cPS2SoundManager::~cPS2SoundManager()
+{
+    if (mSoundHeap) {
+        func_0014A040(mSoundHeap);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/ps2soundman", func_00226040);
+INCLUDE_ASM("sound/ps2soundman", Init__16cPS2SoundManager14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+void cPS2SoundManager::Init(eSOUNDDEF_MODE mode)
+{
+    mSoundHeap = new ("mSoundHeap", 0) char[0x32000];
+    func_002D0548();
+    SetMode(mode);
+    func_002D0260(mSoundHeap, 0x32000, 0x21);
+    mUnusedHead = 31;
+    mFreedHead = -1;
+    for (int i = 31; i >= 0; i--) {
+        mBlocks[i].mId = i;
+        mBlocks[i].lowAddr = -1;
+        mBlocks[i].highAddr = -1;
+        mBlocks[i].size = 0;
+        mBlocks[i].state = 0;
+        mBlocks[i].mNext = i - 1;
+    }
+    mLoadLimited = 0;
+    int base = 0;
+    int size = func_002D0AA0(&base);
+    mMainMemHighAddr = base + size;
+}
+#endif
 
-INCLUDE_ASM("sound/ps2soundman", func_00226168);
+INCLUDE_ASM("sound/ps2soundman", SetMode__16cPS2SoundManager14eSOUNDDEF_MODE);
 
-INCLUDE_ASM("sound/ps2soundman", func_00226320);
+INCLUDE_ASM("sound/ps2soundman", Shutdown__16cPS2SoundManager);
+#ifdef SKIP_ASM
+void cPS2SoundManager::Shutdown()
+{
+    func_002D0A80(-1, -1);
+    func_002D0430();
+    if (mSoundHeap) {
+        func_0014A040(mSoundHeap);
+    }
+    mSoundHeap = 0;
+}
+#endif
 
-INCLUDE_ASM("sound/ps2soundman", func_00226370);
+INCLUDE_ASM("sound/ps2soundman", Construct__13cSoundManager);
+#ifdef SKIP_ASM
+cSoundManager* cSoundManager::Construct()
+{
+    return new ("PS2SoundManager", 0) cPS2SoundManager;
+}
+#endif
 
-INCLUDE_ASM("sound/ps2soundman", func_002263C8);
+INCLUDE_ASM("sound/ps2soundman", AllocSoundMem__16cPS2SoundManageri);
+#ifdef SKIP_ASM
+// Reuses a freed block of the same size, splits a bigger one, or takes new memory below mMainMemHighAddr. Returns the
+// block's id, -1 when there isn't room and -2 while loads are limited.
+// 92.8%, see doc/problematic_functions.md
+int cPS2SoundManager::AllocSoundMem(int size)
+{
+    tSoundBlock* block;
 
-INCLUDE_ASM("sound/ps2soundman", func_00226520);
+    if (mFreedHead >= 0) {
+        tSoundBlock* prev = 0;
+        block = &mBlocks[mFreedHead];
+        for (;;) {
+            if (block->size == size) {
+                block->state = 2;
+                if (prev) {
+                    prev->mNext = block->mNext;
+                }
+                block->mNext = -1;
+                return block->mId;
+            }
+            if (size < block->size) {
+                tSoundBlock* split = AllocBlock();
+                int end = block->highAddr;
+                split->size = size;
+                split->mNext = -1;
+                split->highAddr = end;
+                split->lowAddr = end - size;
+                block->highAddr = end - size;
+                block->size -= size;
+                split->state = 2;
+                return split->mId;
+            }
+            if (block->mNext < 0) {
+                break;
+            }
+            prev = block;
+            block = &mBlocks[block->mNext];
+        }
+    }
 
-INCLUDE_ASM("sound/ps2soundman", func_00226650);
+    int address = 0;
+    if (func_002D0AA0(&address) < size) {
+        return -1;
+    }
+    if (mLoadLimited) {
+        return -2;
+    }
+    block = AllocBlock();
+    int end = mMainMemHighAddr;
+    block->size = size;
+    block->mNext = -1;
+    block->highAddr = end;
+    block->lowAddr = end - size;
+    block->state = 2;
+    mMainMemHighAddr -= size;
+    func_002D0A80(-1, mMainMemHighAddr);
+    return block->mId;
+}
+#endif
 
-INCLUDE_ASM("sound/ps2soundman", func_00226678);
+INCLUDE_ASM("sound/ps2soundman", DeallocSoundMem__16cPS2SoundManageri);
+#ifdef SKIP_ASM
+// 82.8%, see doc/problematic_functions.md
+void cPS2SoundManager::DeallocSoundMem(int memHandle)
+{
+    tSoundBlock* block = &mBlocks[memHandle];
+    block->state = 1;
+
+    if (block->lowAddr == mMainMemHighAddr) {
+        FreeBlock(block);
+        int head = mFreedHead;
+        if (head >= 0) {
+            do {
+                tSoundBlock* next = &mBlocks[head];
+                if (next->lowAddr != mMainMemHighAddr) {
+                    break;
+                }
+                mFreedHead = next->mNext;
+                FreeBlock(next);
+                head = mFreedHead;
+            } while (head >= 0);
+        }
+    } else if (mFreedHead < 0) {
+        block->mNext = mFreedHead;
+        mFreedHead = block->mId;
+    } else {
+        tSoundBlock* prev = 0;
+        tSoundBlock* other = &mBlocks[mFreedHead];
+        for (;;) {
+            if (block->lowAddr < other->lowAddr) {
+                if (prev) {
+                    block->mNext = prev->mNext;
+                    prev->mNext = block->mId;
+                    return;
+                }
+                block->mNext = mFreedHead;
+                mFreedHead = block->mId;
+                return;
+            }
+            if (other->mNext < 0) {
+                other->mNext = block->mId;
+                block->mNext = -1;
+                return;
+            }
+            prev = other;
+            other = &mBlocks[other->mNext];
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/ps2soundman", SetSoundMemLoadLimits__16cPS2SoundManageri);
+#ifdef SKIP_ASM
+void cPS2SoundManager::SetSoundMemLoadLimits(int soundMemHandle)
+{
+    mLoadLimited = 1;
+    tSoundBlock* block = &mBlocks[soundMemHandle];
+    func_002D0A80(block->lowAddr, block->highAddr);
+}
+#endif
+
+INCLUDE_ASM("sound/ps2soundman", RestoreSoundMemLoadLimits__16cPS2SoundManager);
+#ifdef SKIP_ASM
+void cPS2SoundManager::RestoreSoundMemLoadLimits()
+{
+    func_002D0A80(-1, mMainMemHighAddr);
+    mLoadLimited = 0;
+}
+#endif

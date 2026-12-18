@@ -30,6 +30,7 @@ public:
     virtual void DeallocSoundMem(int memHandle);
     virtual void SetSoundMemLoadLimits(int soundMemHandle);
     virtual void RestoreSoundMemLoadLimits();
+    static cSoundManager* Construct(); // makes the platform's manager
 };
 
 // The base of every sound system class, inherited virtually. The vtable pointer sits at 0x4, after pManager.

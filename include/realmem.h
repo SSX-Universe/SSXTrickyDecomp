@@ -10,7 +10,56 @@ extern "C" {
 void* REAL__MEM_alloc(const char* name, int size, int flags);
 void REAL__MEM_free(void* block);
 
+// The pool the game's own allocator hands blocks out of (D_00345E48, 0x1C0 bytes of its header unknown). Only the
+// start and size of the pool's range are known.
+struct tMemPool {
+    /* 0x0 */ int Start;
+    /* 0x4 */ int Size;
+};
+extern struct tMemPool D_00345E48;
+
+// Allocates from the pool (unnamed in the pool's header; 0x0023D3B0).
+void* MemPool_Alloc(struct tMemPool* pool, int size, int flags, const char* name, int arg5, int arg6);
+
+// Returns a block to the pool (unnamed; 0x0023D420).
+void func_0023D420(struct tMemPool* pool, void* block);
+
 #ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+#include "string.h"
+
+// Allocates from the game's pool (bit 0x40000000 of flags) or from REAL (the low 26 bits are its flags), and
+// fills the block: with zeros if the sign bit of flags is set, otherwise with fill (0xDEADC0DE for `new`,
+// 0xDEADC0ED for `new[]`), so uninitialised reads show up. Inline, as in retail.
+inline void* gameAlloc(unsigned int size, const char* name, int flags, unsigned int fill)
+{
+    void* block;
+    if (flags & 0x40000000) {
+        block = MemPool_Alloc(&D_00345E48, size, flags, name, 0, 0);
+    } else {
+        block = REAL__MEM_alloc(name, size, flags & 0x3FFFFFF);
+    }
+    if (block) {
+        if (flags < 0) {
+            libc__memset(block, 0, size);
+        } else {
+            libc__memset(block, fill, size);
+        }
+    }
+    return block;
+}
+
+inline void* operator new(unsigned int size, const char* name, int flags)
+{
+    return gameAlloc(size, name, flags, 0xDEADC0DE);
+}
+
+inline void* operator new[](unsigned int size, const char* name, int flags)
+{
+    return gameAlloc(size, name, flags, 0xDEADC0ED);
 }
 #endif
 

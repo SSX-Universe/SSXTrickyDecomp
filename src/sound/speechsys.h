@@ -22,6 +22,8 @@ cSpeechBank* LoadSpeechBank(const char* name, void* data);
 
 // The speech system. Only what decompiled code uses is declared.
 class cSpeechSys : public cStreamSys {
+public:
+    cSpeechSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode); // not decompiled yet; declared for the base
 };
 
 // The speech system, set by its constructor.

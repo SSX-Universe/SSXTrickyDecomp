@@ -2,15 +2,62 @@
 #define SOUND_STREAMSYS_H
 
 #include "common.h"
-#include "sound/bankmanager.h"
+#include "snd.h"
+#include "sound/midisys.h"
 
-// The streaming system, the base of cSpeechSys. Only the members used by decompiled code are declared (the
-// base chain is not modelled yet).
-class cStreamSys {
+// One playing audio stream (SSX 3's cStreamInstance, whose functions these are). Size 0x80; Tricky has no
+// external-buffer flag, so the layout is shorter than SSX 3's.
+class cStreamInstance {
 public:
+    cStreamInstance(int handle);
+    cStreamInstance(class cSndPlayOpts* opts, int memflags, int size);
+    ~cStreamInstance();
+    void SetBigFile(const char* path);
+    void Set3DPosition(int Azimuth, int Elevation);
+    void SetBaseVolume(int Vol);
+    void SetPitch(int Pitch);
+    void Update();
+    int GetStatus(SNDSTREAMSTATUS* status);
+    int GetRequestStatus(SNDREQUESTSTATUS* request, SNDSTREAMSTATUS* status);
+    float GetTime();
+    float GetTimeRemaining();
+    bool IsBufferFilled(int count);
+    bool IsCurrRequestedRead();
+    bool Playing();
+    void ReleaseHold();
+    int GetCurrActiveSampleHandle();
+    void ReleaseHold(int request);
+    float GetRequestLength();
+    void Pause();
+    void Resume();
+    int Queue(int priority, const char* name, int offset);
+    int Queue(int priority, int index, int offset);
+    void Purge();
+    int Requests();
+
+    /* 0x00 */ char* mBuffer;
+    /* 0x04 */ int mHandle;
+    /* 0x08 */ signed char mBaseVol;
+    /* 0x0C */ float* mVolumeScale; // when set, the volume is mBaseVol times this
+    /* 0x10 */ char mFileName[0x60];
+    /* 0x70 */ void* mFileHeader; // freed with REAL__MEM_free
+    /* 0x74 */ int mBigHandle;
+    /* 0x78 */ int mMemAllocType;
+    /* 0x7C */ int mQueuedTimeout; // the stream is purged once this passes 0x78
+};
+
+// The streaming system, the base of cSpeechSys. Only the members used by decompiled code are declared.
+class cStreamSys : public cMidiSys {
+public:
+    cStreamSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode);
+    ~cStreamSys();
     // Stop a stream's playback and ask whether it is playing (SSX 3's names: STREAM_Purge, STREAM_Playing).
+    void STREAM_CreateInstance(int stream, int memflags, int size);
     void STREAM_Purge(int stream);
     int STREAM_Playing(int stream);
+
+    /* 0xA4C */ int mNumStreams;
+    /* 0xA50 */ cStreamInstance** mStreamInstance; // "StreamArray"
 };
 
 #endif /* SOUND_STREAMSYS_H */

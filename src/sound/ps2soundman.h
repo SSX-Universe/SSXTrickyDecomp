@@ -1,0 +1,44 @@
+#ifndef SOUND_PS2SOUNDMAN_H
+#define SOUND_PS2SOUNDMAN_H
+
+#include "common.h"
+#include "sound/soundsys.h"
+
+// One block of the sound heap (no source name). Size 0x18. Layout and field names from SSX 3's decomp.
+struct tSoundBlock {
+    /* 0x00 */ int mId; // its index in mBlocks
+    /* 0x04 */ int lowAddr; // the block's lowest address
+    /* 0x08 */ int highAddr; // one past its highest
+    /* 0x0C */ int size;
+    /* 0x10 */ int state; // 0 unused, 1 freed, 2 allocated
+    /* 0x14 */ int mNext; // the next block in the free or used list, or -1
+};
+
+// The PS2's sound memory manager. Blocks are taken downwards from the top of the sound library's memory; a block
+// freed above the lowest one waits in a list sorted by address. Size 0x320. The vtable pointer is at 0x0.
+class cPS2SoundManager : public cSoundManager {
+public:
+    cPS2SoundManager();
+    virtual void Init(eSOUNDDEF_MODE mode);
+    virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
+    virtual void Shutdown();
+    virtual int AllocSoundMem(int size);
+    virtual void DeallocSoundMem(int memHandle);
+    virtual void SetSoundMemLoadLimits(int soundMemHandle);
+    virtual void RestoreSoundMemLoadLimits();
+    virtual ~cPS2SoundManager(); // slot 8: cSoundManager declares no destructor
+
+    tSoundBlock* AllocBlock(); // takes a block from the unused list
+    void FreeBlock(tSoundBlock* block); // gives back the lowest block
+
+    /* 0x004 */ char* mSoundHeap;
+    /* 0x008 */ int mMode; // 1 stereo or mono, 2 surround
+    /* 0x00C */ tSoundBlock mBlocks[32];
+    /* 0x30C */ int mMainMemHighAddr; // the lowest address handed out
+    /* 0x310 */ int mUnusedHead; // unused blocks, or -1
+    /* 0x314 */ char Unknown314[0x4];
+    /* 0x318 */ int mFreedHead; // freed blocks above mMainMemHighAddr, by address, or -1
+    /* 0x31C */ int mLoadLimited;
+};
+
+#endif /* SOUND_PS2SOUNDMAN_H */

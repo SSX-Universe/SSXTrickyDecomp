@@ -1,0 +1,22 @@
+#ifndef SOUND_BANKSYS_H
+#define SOUND_BANKSYS_H
+
+#include "common.h"
+#include "sound/bankmanager.h"
+
+// Picks the sound bank and patch per play-options level. Tricky's chain has it between cBankManager and cMidiSys,
+// with the vtable pointer at 0x4 like every class of the chain. Only the members used by decompiled code are
+// declared.
+class cBankSys : public cBankManager {
+public:
+    cBankSys(int MaxBanks, eSOUNDDEF_MODE audioMode);
+    ~cBankSys();
+
+    /* 0xA40 */ int* mBank; // the bank of each play-options level ("mBank" is its allocation tag)
+    /* 0xA44 */ int* mPatch; // the patch of each level
+};
+
+// The one cBankSys, set by its constructor.
+extern cBankSys* D_00342C48;
+
+#endif /* SOUND_BANKSYS_H */
