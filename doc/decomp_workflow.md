@@ -79,6 +79,9 @@ EA's PATH music library (`libs/pathxSND.c`, C, allocation tags "PATHXbnk"/"PATHX
 `sound/musicsys` at 0x222FE8-0x223D60. Its functions are decompiled there for now; they belong in their own C unit
 once the unit bounds are settled.
 
+A game helper with no name and no `extern "C"` caller (e.g. the ushort string helpers at 0x17CC80) can be given
+a mangled `func_XXXXXXXX__<args>` name with `tools/rename_symbol.py` and declared as plain C++; renames that
+swap two names must go in two steps (the tool refuses a name already in use).
 Don't rename a function that other units call through an `extern "C"` declaration to a mangled name: their
 calls break (one rename cost `sound/musicsys` a match). Keep the symbol and declare it in a stand-in header.
 `D_00337C58` holds the application object (`cAppMan`'s `this`); `src/input/padcache.h` still types it as a
