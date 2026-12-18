@@ -51,8 +51,9 @@ objects (`./configure.py -c --objects && ninja`).
 Retail has a `nop` after `mtc1`/`mfc1` when the next instruction reads the register just moved (1,360 of 1,617
 such `nop`s; almost never otherwise). GCC's `-S` output has no `nop` there and our EE assembler (`ee-991111-01`)
 doesn't insert one, so a function with such a move tops out around 95% (`GetTime__15cStreamInstance`). The decompals
-assembler inserts it but fills delay slots differently and lost most matches when tried for all units. Retail's
-assembler is probably a different EE binutils release; until one is found, record such functions as partials
+assembler inserts it but fills delay slots differently and lost most matches when tried for all units. The same assembler gap shows after `mul.s`: retail can
+put a `div.s` in a branch delay slot with no `nop`s, where ours inserts two (`func_00220788__14tCrowdInstance`).
+Retail's assembler is probably a different EE binutils release; until one is found, record such functions as partials
 with "mtc1 hazard nop" in the row and move on.
 
 ## Library calls
