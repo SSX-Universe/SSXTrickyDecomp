@@ -289,19 +289,6 @@ public:
     /* 0x00 */ char Unknown00[0x88];
 };
 void func_001507E8(void* object, t4vect* first, t4vect* second);
-// An entry of a part of the course table (unnamed): 0x14 bytes, the word at 0x10 is a distance.
-class tAIUnknownCourseEntry {
-public:
-    /* 0x00 */ char Unknown00[0x10];
-    /* 0x10 */ int Unknown10;
-};
-// A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
-class tAIUnknownCoursePart {
-public:
-    /* 0x00 */ tAIUnknownCourseEntry Entries[5];
-    /* 0x64 */ int Count;
-    /* 0x68 */ char Unknown68[8];
-};
 // What a rider holds at 0x46C0 (unnamed); func_0015F7C8 walks its world at 0x24. The rider's constructor builds
 // the next object at 0x4838, so it is at most 0x178 bytes.
 class cAIUnknown46C0 {

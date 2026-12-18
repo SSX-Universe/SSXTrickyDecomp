@@ -112,11 +112,24 @@ public:
 };
 
 // A record of 0x150 bytes: three parts of 0x70.
+// An entry of a part of the course table (unnamed): 0x14 bytes, the word at 0x10 is a distance.
+class tAIUnknownCourseEntry {
+public:
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int Unknown10;
+};
+// A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
+class tAIUnknownCoursePart {
+public:
+    /* 0x00 */ tAIUnknownCourseEntry Entries[5];
+    /* 0x64 */ int Count;
+    /* 0x68 */ char Unknown68[8];
+};
 class tAIUnknownRecord150 {
 public:
-    /* 0x00 */ char A[0x70];
-    /* 0x70 */ char B[0x70];
-    /* 0xE0 */ char C[0x70];
+    /* 0x00 */ tAIUnknownCoursePart A;
+    /* 0x70 */ tAIUnknownCoursePart B;
+    /* 0xE0 */ tAIUnknownCoursePart C;
 };
 
 extern int D_003352A0;
@@ -150,7 +163,7 @@ public:
     int func_00163D98(int id, int bit);
     int func_00163CC0(int which);
     int func_00163B38(int bit);
-    char* func_00163468(int which, int index);
+    tAIUnknownCoursePart* func_00163468(int which, int index);
     void func_00166450();
     void func_001664B0();
     int func_00166598(int index);

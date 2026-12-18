@@ -1354,8 +1354,7 @@ INCLUDE_ASM("ai/boarder", func_0011F350__8cBoarder);
 #ifdef SKIP_ASM
 bool cBoarder::func_0011F350()
 {
-    tAIUnknownCoursePart* part = reinterpret_cast<tAIUnknownCoursePart*>(
-        D_0032B390.func_00163468(0, D_0032B390.Roster.Unknown31C));
+    tAIUnknownCoursePart* part = D_0032B390.func_00163468(0, D_0032B390.Roster.Unknown31C);
     return func_0011F2A0() < part->Entries[part->Count - 1].Unknown10;
 }
 #endif

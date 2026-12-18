@@ -58,16 +58,16 @@ INCLUDE_ASM("main/gamedata", func_00163358);
 
 INCLUDE_ASM("main/gamedata", func_00163468__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-char* tAIUnknownTable::func_00163468(int which, int index)
+tAIUnknownCoursePart* tAIUnknownTable::func_00163468(int which, int index)
 {
     if (which == 0) {
-        return Unknown16C4[index].A;
+        return &Unknown16C4[index].A;
     }
     if (which == 1) {
-        return Unknown16C4[index].B;
+        return &Unknown16C4[index].B;
     }
     if (which == 2) {
-        return Unknown16C4[index].C;
+        return &Unknown16C4[index].C;
     }
     return 0;
 }
