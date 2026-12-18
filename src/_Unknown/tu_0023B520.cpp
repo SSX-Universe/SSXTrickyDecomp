@@ -12,7 +12,7 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B5F8);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B6B0);
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B6E8);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B6E8__FRC8t3VectorT0RC8t4Vectorf);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BAB0);
 

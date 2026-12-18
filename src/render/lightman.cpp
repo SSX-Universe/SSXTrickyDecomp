@@ -1,4 +1,6 @@
 #include "common.h"
+#include "math/vector.h"
+#include "render/lightman.h"
 
 INCLUDE_ASM("render/lightman", func_001CD040);
 
@@ -14,13 +16,39 @@ INCLUDE_ASM("render/lightman", __tf14cLensFXObjNode);
 
 INCLUDE_ASM("render/lightman", func_001CE058);
 
-INCLUDE_ASM("render/lightman", func_001CE088);
+INCLUDE_ASM("render/lightman", __dv__C8t3Vectorf);
+#ifdef SKIP_ASM
+// 86%, see doc/problematic_functions.md
+t3Vector t3Vector::operator/(float scale) const
+{
+    float inverse = 1.0f / scale;
+    return t3Vector(Vector.X * inverse, Vector.Y * inverse, Vector.Z * inverse);
+}
+#endif
 
-INCLUDE_ASM("render/lightman", func_001CE0C0);
+INCLUDE_ASM("render/lightman", __ml__C8t3VectorRC8t3Vector);
+#ifdef SKIP_ASM
+float t3Vector::operator*(const t3Vector& v) const
+{
+    return Vector.X * v.Vector.X + Vector.Y * v.Vector.Y + Vector.Z * v.Vector.Z;
+}
+#endif
 
-INCLUDE_ASM("render/lightman", func_001CE0F0);
+INCLUDE_ASM("render/lightman", __9cLightMan);
+#ifdef SKIP_ASM
+cLightMan::cLightMan()
+{
+    TheLightMan = this;
+}
+#endif
 
-INCLUDE_ASM("render/lightman", func_001CE110);
+INCLUDE_ASM("render/lightman", _$_9cLightMan);
+#ifdef SKIP_ASM
+cLightMan::~cLightMan()
+{
+    TheLightMan = 0;
+}
+#endif
 
 INCLUDE_ASM("render/lightman", func_001CE140);
 

@@ -34,6 +34,10 @@ struct t3Vector : t3vect {
         Vector.Z = v.Vector.Z;
         return *this;
     }
+    // Dot product (defined out of line in render/lightman).
+    float operator*(const t3Vector& v) const;
+    // Every component divided by scale, as multiplied by its reciprocal (defined out of line in render/lightman).
+    t3Vector operator/(float scale) const;
 };
 
 // A 128-bit EE quadword (lq/sq).

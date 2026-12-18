@@ -1,8 +1,15 @@
-#include "common.h"
+#include "intersect/worldsphtree.h"
 
 INCLUDE_ASM("intersect/worldsphtree", func_00261700);
 
-INCLUDE_ASM("intersect/worldsphtree", func_00261760);
+INCLUDE_ASM("intersect/worldsphtree", UnTransform__13cWorldSphTree);
+#ifdef SKIP_ASM
+void cWorldSphTree::UnTransform()
+{
+    st = origSt;
+    IsTransformed = 0;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldsphtree", func_00261770);
 
