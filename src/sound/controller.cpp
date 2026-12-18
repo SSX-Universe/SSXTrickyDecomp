@@ -1,6 +1,12 @@
 #include "common.h"
+#include "sound/controller.h"
 
-INCLUDE_ASM("sound/controller", func_0021E8D8);
+INCLUDE_ASM("sound/controller", _$_11cController);
+#ifdef SKIP_ASM
+cController::~cController()
+{
+}
+#endif
 
 INCLUDE_ASM("sound/controller", func_0021E8F0);
 

@@ -1,0 +1,73 @@
+#ifndef SOUND_BANKMANAGER_H
+#define SOUND_BANKMANAGER_H
+
+#include "common.h"
+#include "sound/asyncsys.h"
+
+// The values of cBankInstance::mBankStatus (SSX 3's PSP names).
+enum eBankStatus {
+    EMPTY = 0,
+    USED = 1,
+    LOADING = 2,
+};
+
+// Where a bank's data was allocated (SSX 3's PSP names).
+enum eSoundMemLocation {
+    keSoundMemLocation_Dynamic = 0,
+    keSoundMemLocation_Main = 1,
+    keSoundMemLocation_Sound = 2,
+};
+
+// One loaded sound bank. Size 0x60. The layout is SSX 3's.
+class cBankInstance {
+public:
+    cBankInstance();
+    ~cBankInstance();
+    int IsBankLoaded(char* pFilename);
+    void DeallocMem();
+    void* OnAsyncMainMemAlloc(int size, int memflags);
+    void AllocMem(int mainMemSize, int soundMemSize, int memflags);
+    void Unload();
+    void SharedUnload();
+    void UnshareBank();
+    void ShareBank(cBankInstance* other);
+    void OnBeginAsyncLoad();
+    void SyncLoad(char* Filename, int mainMemFlag);
+    void OnEndAsyncLoad(int soundHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer, int dataSize);
+
+    /* 0x00 */ int mBankStatus; // eBankStatus
+    /* 0x04 */ int mBankHandle;
+    /* 0x08 */ int mAllocLocation; // eSoundMemLocation
+    /* 0x0C */ int mSoundMemHandle;
+    /* 0x10 */ char* mpMainMemData;
+    /* 0x14 */ int mMainMemDataSize;
+    /* 0x18 */ cBankInstance* mpNext;
+    /* 0x1C */ cBankInstance* mpPrev;
+    /* 0x20 */ char mBankFilename[64];
+};
+
+// The sound banks. Only the members used by decompiled code are declared.
+class cBankManager : public cAsyncSys {
+public:
+    cBankManager(int MaxBanks, eSOUNDDEF_MODE audioMode);
+    ~cBankManager();
+    void BANK_ShareBank(int Bank, int otherBank);
+    void BANK_UnshareBank(int Bank);
+    virtual void ASYNCSYS_OnBeginAsyncLoad(int userHandle);
+    virtual void* ASYNCSYS_OnAsyncMainMemAlloc(int userHandle, int size, int memflags);
+    virtual void ASYNCSYS_OnEndAsyncLoad(int userHandle, int soundHandle, eAsyncSysEndState endState, char* pFilename,
+                                         void* pBuffer, int dataSize);
+    void BANK_AllocMem(int Bank, int mainMemSize, int soundMemSize, int memflags);
+    void BANK_UnLoad(int Bank);
+    void BANK_SyncLoad(int Bank, char* Filename, int mainMemFlag);
+    void BANK_DeallocMem(int Bank);
+    void BANK_AsyncLoad(int Bank, char* pFilename, int memflags);
+
+    /* 0xA38 */ int mMaxBanks;
+    /* 0xA3C */ cBankInstance* mBank;
+};
+
+// The one bank manager (set by its constructor).
+extern cBankManager* D_00342C44;
+
+#endif /* SOUND_BANKMANAGER_H */

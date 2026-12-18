@@ -1,0 +1,16 @@
+#ifndef STRING_H
+#define STRING_H
+
+// The C library's string functions, under the names the executable's symbols give them (plain C).
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int libc__strcmp(const char* a, const char* b);
+char* libc__strcpy_newlib_(char* dest, const char* src);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* STRING_H */

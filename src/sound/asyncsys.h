@@ -1,0 +1,51 @@
+#ifndef SOUND_ASYNCSYS_H
+#define SOUND_ASYNCSYS_H
+
+#include "common.h"
+#include "sound/bankmonitor.h"
+
+// How an asynchronous load ended (the PSP build's DWARF names, via the SSX 3 decomp).
+enum eAsyncSysEndState {
+    keAsyncSysEndState_Complete = 0,
+    keAsyncSysEndState_Cancelled = 1,
+    keAsyncSysEndState_Error = 2,
+};
+
+// A circular FIFO of ints (SSX 3's cCircBuffer). Size 0x10.
+class cCircBuffer {
+public:
+    ~cCircBuffer();
+
+    /* 0x0 */ int ArraySize;
+    /* 0x4 */ int* Array;
+    /* 0x8 */ int Head;
+    /* 0xC */ int Tail;
+};
+
+// Asynchronous sound file loading. Only the members used by decompiled code are declared.
+class cAsyncSys : public cBankMonitor {
+public:
+    cAsyncSys(eSOUNDDEF_MODE audioMode);
+    ~cAsyncSys();
+    // Callbacks for the user of the loader (cBankManager); vtable slots 9 to 11.
+    virtual void ASYNCSYS_OnBeginAsyncLoad(int userHandle) = 0;
+    virtual void* ASYNCSYS_OnAsyncMainMemAlloc(int userHandle, int size, int memflags) = 0;
+    virtual void ASYNCSYS_OnEndAsyncLoad(int userHandle, int soundHandle, eAsyncSysEndState endState, char* pFilename,
+                                         void* pBuffer, int dataSize) = 0;
+    void ASYNCSYS_QueueLoad(int userHandle, char* pFilename, int allocLocation, int memflags);
+    void ASYNCSYS_Cancel(int bankID);
+    void func_00208C48();
+
+    /* 0x8E4 */ char Unknown8E4[0x10C];
+    /* 0x9F0 */ cCircBuffer mUserHandle;
+    /* 0xA00 */ cCircBuffer mFilenameIndex;
+    /* 0xA10 */ cCircBuffer mMemType;
+    /* 0xA20 */ cCircBuffer mMainMemFlags;
+    /* 0xA30 */ int Unknown0A30;
+    /* 0xA34 */ int Unknown0A34;
+};
+
+// The one loader, set by the constructor.
+extern cAsyncSys* D_00342C40;
+
+#endif /* SOUND_ASYNCSYS_H */
