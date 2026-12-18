@@ -8,9 +8,19 @@
 #pragma interface
 
 #include "bx/bxobjnode.h"
+#include "fe3d_callees.h"
 
 class cPadDevice;
 extern cPadDevice* D_003381E0; // the pad of the overlay that read the input last
+void func_0014EED0(void* record, float a, float b, int arg, float c, float d);
+
+// What the overlays' Unknown04 and Unknown08 point to (the application's objects at 0x60 and 0x5C): they have a
+// float at 0x20 that the backdrops write.
+class tOverlayTarget {
+public:
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ float Unknown20;
+};
 
 // The base of the overlays. Size 0x2C: the data, then a vtable pointer at 0x28. Flags has a bit per kind of
 // request (func_001A7DB8 sets the bit of its argument and func_001A7E70 clears it; -1 is every bit).
@@ -44,14 +54,22 @@ public:
     bool func_001C0108() const { return Flags && Unknown10; }
     bool func_001C00E8() const { return Flags && Unknown14; }
     bool func_001C00D8() const { return Flags != 0; }
+    // Runs func_0014EED0 on a record of the application's 0x728 member.
+    void func_001C0068(int index, float a, float b, int arg, float c, float d)
+    {
+        func_0014EED0(func_001C0020(index), a, b, arg, c, d);
+    }
     virtual void func_001C0060() {}
     virtual void func_001C0058() {}
     virtual void func_001A88F8();
     virtual void func_001C0050(int arg) {}
     virtual void func_001C0048(int arg) {}
     virtual bool func_001C0040() { return false; }
+    void* func_001C0020(int index) { return func_001F9E50(Unknown00, index); }
     int func_001C0018() const { return Unknown18; }
 
+    int func_001A8688(int pad);
+    int func_001A87A0(int pad);
     void func_001A7878(int pad);
     void func_001A7DB8(int arg);
     void func_001A7E70(int arg);
@@ -72,6 +90,7 @@ public:
 // Fades the screen to black. Size 0x2C.
 class cBlackFadeOverlay : public cScreenOverlay {
 public:
+    cBlackFadeOverlay() {}
     virtual ~cBlackFadeOverlay() {}
     virtual void func_001C0060();
 };
@@ -79,6 +98,7 @@ public:
 // The countdown before a race. Size 0x38.
 class cCountdownOverlay : public cScreenOverlay {
 public:
+    cCountdownOverlay() {}
     virtual ~cCountdownOverlay() {}
     virtual void func_001C0060();
     virtual void func_001A88F8();
@@ -92,6 +112,7 @@ public:
 // Size 0x30.
 class cPopAsyncLoadOverlay : public cScreenOverlay {
 public:
+    cPopAsyncLoadOverlay() {}
     virtual ~cPopAsyncLoadOverlay() {}
     virtual void func_001C0060();
     virtual void func_001C0058() {}
@@ -114,6 +135,7 @@ public:
 // Size 0xA4.
 class cPopFinishOverlay : public cScreenOverlay {
 public:
+    cPopFinishOverlay() {}
     virtual ~cPopFinishOverlay() {}
     virtual cScreenOverlay* func_001C01C8() { return this; }
     virtual void func_001C0060();

@@ -179,7 +179,7 @@ INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0017DF00__10cLessonMan);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014BD98);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014C098);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014C098__FP10cLessonManP14cScreenOverlay);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014C2A8__10cLessonMan);
 #ifdef SKIP_ASM
@@ -530,7 +530,7 @@ const char* cLessonMan::func_0014ED88(int id)
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EDB0);
 
-INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EED0);
+INCLUDE_ASM("_Unknown/tu_0014AAA0", func_0014EED0__FPvffiff);
 
 INCLUDE_ASM("_Unknown/tu_0014AAA0", tARGB__tARGB);
 
