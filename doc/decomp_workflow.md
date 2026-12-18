@@ -46,6 +46,8 @@ objects (`./configure.py -c --objects && ninja`).
    }
    #endif
    ```
+   Slot numbers in `doc/evidence/vtables_ntsc.tsv` skip the type-info entry: a virtual call loading the function
+   from byte offset `8*(slot+1)+4` of the vtable is tsv slot `slot`.
    Classes go in the unit's header (`src/util/menu.h`), members in offset order with offset comments, virtuals in
    retail vtable order. Declare only what decompiled code uses; `UnknownXX` for members whose purpose is unknown.
 4. **Check it**: `python3 tools/check_func.py <unit> <symbol>` prints MATCH or the % with a side-by-side diff.
