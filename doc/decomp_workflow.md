@@ -232,6 +232,9 @@ More levers that matched partials here:
   (`Ptr->cClass::func()`).
 - A non-virtual empty destructor declared inline (`~X() {}`) gets an out-of-line `_$_X(this, int)` copy in
   each unit that destroys a member of that type; the member must have its real type, not a char array.
+- `a == f()` and `f() == a` give different compare registers (`bne s1, v0` / `bne v0, s1`); try both.
+- A member hidden by a same-named member of another base (`cBankSys::mBank` hides `cBankManager::mBank` in
+  `cBXAudio`): qualify it to get retail's offset.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 - GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's
