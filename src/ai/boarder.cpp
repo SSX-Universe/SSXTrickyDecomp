@@ -2,11 +2,105 @@
 #include "common.h"
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
+#include "realmem.h"
+#include "ai/aiworld.h"
 
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
 extern int D_00333098[][3][60];
 unsigned int func_0023D4D8();
 bool func_00196858(int arg, float value);
+void* func_00260CB8(cAIUnknownRefMan* man, unsigned short first, unsigned short second, unsigned short third);
+// Unnamed functions of the rider's controls and handlers: they write and read what they keep at the address
+// they are given to a replay frame.
+// The controls' own functions the handler dispatches to by state, with the control object they work on.
+void func_00108378(void* object);
+void func_0010A0D8(void* object);
+void func_0010B0D0(void* object);
+void func_0010AFE0(void* object);
+void func_0010C2F0(void* object);
+void func_001102C8(void* object);
+void func_00104388(void* object);
+void func_001033C0(void* object);
+void func_00104178(void* object);
+void func_00104688(void* object);
+void func_00106140(void* object);
+void func_00104780(void* object);
+void func_00104790(void* object);
+void func_00104E38(void* object);
+void func_001055A8(void* object);
+void func_001075F0(void* object);
+void func_001029D0(void* object);
+void func_00108190(void* object);
+void func_00108280(void* object);
+void func_00106A48(void* object);
+void func_00104190(void* object, int previous);
+void func_00102FB0(void* object, int previous);
+void func_00103EB8(void* object, int previous);
+void func_00106600(void* object, int previous);
+void func_00105D80(void* object, int previous);
+void func_00105F48(void* object, int previous);
+void func_00106228(void* object, int previous);
+void func_00104788(void* object, int previous);
+void func_001049F8(void* object, int previous);
+void func_001000B8(void* object, int previous);
+void func_00105070(void* object, int previous);
+void func_00106DC8(void* object, int previous);
+void func_00100598(void* object, int previous);
+void func_00108110(void* object, int previous);
+void func_00106500(void* object, int previous);
+void func_00106A88(void* object, int previous);
+void func_00106A40(void* object);
+void func_001041B0(void* object);
+void func_00102FC8(void* object);
+void func_00104030(void* object);
+void func_001043F8(void* object);
+void func_00106668(void* object);
+void func_00105DC0(void* object);
+void func_00105F58(void* object);
+void func_001062B0(void* object);
+void func_001046B0(void* object);
+void func_00104800(void* object);
+void func_00104E68(void* object);
+void func_001000E0(void* object);
+void func_001050E8(void* object);
+void func_001073E0(void* object);
+void func_00100908(void* object);
+void func_00105BC0(void* object);
+void func_00105C60(void* object);
+void func_00108140(void* object);
+void func_00108198(void* object);
+void func_00106540(void* object);
+void func_00106A90(void* object);
+void func_00109668(void* object, cBxReplayFrame* frame);
+void func_0010AED8(void* object, cBxReplayFrame* frame);
+void func_0010C060(void* object, cBxReplayFrame* frame);
+void func_001101C0(void* object, cBxReplayFrame* frame);
+void func_00110770(void* object, cBxReplayFrame* frame);
+void func_001043B8(void* object, cBxReplayFrame* frame);
+void func_00103E78(void* object, cBxReplayFrame* frame);
+void func_00106A00(void* object, cBxReplayFrame* frame);
+void func_001061E8(void* object, cBxReplayFrame* frame);
+void func_00105030(void* object, cBxReplayFrame* frame);
+void func_00100558(void* object, cBxReplayFrame* frame);
+void func_00105AD0(void* object, cBxReplayFrame* frame);
+void func_00108050(void* object, cBxReplayFrame* frame);
+void func_00102DC0(void* object, cBxReplayFrame* frame);
+void func_00106CD8(void* object, cBxReplayFrame* frame);
+void func_00109690(void* object, cBxReplayFrame* frame);
+void func_0010AF00(void* object, cBxReplayFrame* frame);
+void func_0010C088(void* object, cBxReplayFrame* frame);
+void func_00110218(void* object, cBxReplayFrame* frame);
+void func_00110798(void* object, cBxReplayFrame* frame);
+void func_001043E0(void* object, cBxReplayFrame* frame);
+void func_00103EA0(void* object, cBxReplayFrame* frame);
+void func_00106A28(void* object, cBxReplayFrame* frame);
+void func_00106210(void* object, cBxReplayFrame* frame);
+void func_00105058(void* object, cBxReplayFrame* frame);
+void func_00100580(void* object, cBxReplayFrame* frame);
+void func_00105AF8(void* object, cBxReplayFrame* frame);
+void func_00108078(void* object, cBxReplayFrame* frame);
+void func_00102DE8(void* object, cBxReplayFrame* frame);
+void func_00106D00(void* object, cBxReplayFrame* frame);
 
 // The record the unnamed global D_00337FB8 hands out (unnamed).
 class tAIUnknown337FB8Record {
@@ -17,12 +111,25 @@ public:
 class cAIUnknown337FB8 {
 public:
     tAIUnknown337FB8Record* func_00197EF0();
+    int func_00198688(int record);
+    int func_001986D8(int record);
+
+    /* 0x00 */ char Unknown00[4];
+    /* 0x04 */ int Unknown04; // the address of the table of 0x40-byte records
+    /* 0x08 */ char Unknown08[4];
+    /* 0x0C */ int Unknown0C; // the address of the table of 0x3C-byte records
 };
 extern cAIUnknown337FB8 D_00337FB8;
 
 INCLUDE_ASM("ai/boarder", __8cBoarder);
 
 INCLUDE_ASM("ai/boarder", _$_8cBoarder);
+#ifdef SKIP_ASM
+cBoarder::~cBoarder()
+{
+    func_00116A18(1);
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00116A18__8cBoarderi);
 #ifdef SKIP_ASM
@@ -91,14 +198,94 @@ void cBoarder::func_00117170()
 #endif
 
 INCLUDE_ASM("ai/boarder", func_00117180__8cBoarder);
+#ifdef SKIP_ASM
+void cBoarder::func_00117180()
+{
+    Unknown46C0.func_0015F390(1.0f);
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00117190__8cBoarder);
+#ifdef SKIP_ASM
+void cBoarder::func_00117190()
+{
+    Unknown46C0.func_0015F700();
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00117198__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_00117D20);
+INCLUDE_ASM("ai/boarder", writeToReplayFrame__15cBoarderHandlerP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cBoarderState& state = *Boarder;
+    state.Unknown010 = 0x450;
+    state.Unknown014 = 0xDEADBEF8;
+    data->write(reinterpret_cast<const char*>(&state), 0x450);
+    int version[2];
+    version[0] = 1;
+    data->write(reinterpret_cast<const char*>(version), 8);
+    Boarder->Unknown46C0.func_00160058(data);
+    Boarder->Unknown57B0.func_00123F08(data);
+    Boarder->Unknown5820.func_00157980(data);
+    func_00109668(Unknown480, data);
+    func_0010AED8(Unknown4B0, data);
+    func_0010C060(Unknown4C0, data);
+    func_001101C0(Unknown4F0, data);
+    func_00110770(Unknown5F0, data);
+    func_001043B8(Unknown610, data);
+    func_00103E78(Unknown630, data);
+    func_00106A00(&Unknown670, data);
+    func_001061E8(Unknown6A0, data);
+    func_00105030(Unknown6F0, data);
+    func_00100558(Unknown700, data);
+    func_00105AD0(Unknown710, data);
+    func_00108050(Unknown720, data);
+    func_00102DC0(Unknown740, data);
+    func_00106CD8(Unknown810, data);
+    short index[2];
+    index[0] = D_00337FB8.func_00198688(Boarder->Unknown57A0);
+    index[1] = D_00337FB8.func_001986D8(Boarder->Unknown57A4);
+    data->write(reinterpret_cast<const char*>(index), 4);
+}
+#endif
 
-INCLUDE_ASM("ai/boarder", func_00117EC0);
+INCLUDE_ASM("ai/boarder", readFromReplayFrame__15cBoarderHandlerP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// 96.3%, see doc/problematic_functions.md
+void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
+{
+    cBoarderState& state = *Boarder;
+    data->read(reinterpret_cast<char*>(&state), 0x450);
+    int version[2];
+    data->read(reinterpret_cast<char*>(version), 8);
+    Boarder->Unknown46C0.func_001600D0(data);
+    Boarder->Unknown57B0.func_00123F30(data);
+    Boarder->Unknown5820.func_001579A8(data);
+    tAIUnknownCell& cell = Boarder->Unknown430;
+    cell.Unknown00 = func_00260CB8(&D_00346488, cell.Unknown10, cell.Unknown12, cell.Unknown14);
+    func_00109690(Unknown480, data);
+    func_0010AF00(Unknown4B0, data);
+    func_0010C088(Unknown4C0, data);
+    func_00110218(Unknown4F0, data);
+    func_00110798(Unknown5F0, data);
+    func_001043E0(Unknown610, data);
+    func_00103EA0(Unknown630, data);
+    func_00106A28(&Unknown670, data);
+    func_00106210(Unknown6A0, data);
+    func_00105058(Unknown6F0, data);
+    func_00100580(Unknown700, data);
+    func_00105AF8(Unknown710, data);
+    func_00108078(Unknown720, data);
+    func_00102DE8(Unknown740, data);
+    func_00106D00(Unknown810, data);
+    short index[2];
+    data->read(reinterpret_cast<char*>(index), 4);
+    Boarder->Unknown57A0 = D_00337FB8.Unknown0C + index[0] * 0x3C;
+    Boarder->Unknown57A4 = D_00337FB8.Unknown04 + (index[1] << 6);
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00118068__8cBoarderii);
 #ifdef SKIP_ASM
@@ -293,7 +480,34 @@ INCLUDE_ASM("ai/boarder", func_0011C6B0__18cAIUnknown5AE0Base);
 
 INCLUDE_ASM("ai/boarder", func_0011C710__18cAIUnknown5AE0Basei);
 
-INCLUDE_ASM("ai/boarder", func_0011C770);
+INCLUDE_ASM("ai/boarder", func_0011C770__18cAIUnknown5AE0Base);
+#ifdef SKIP_ASM
+void cAIUnknown5AE0Base::func_0011C770()
+{
+    switch (Boarder->Unknown424) {
+    case 0:
+        break;
+    case 1:
+        func_00108378(Unknown480);
+        break;
+    case 2:
+        func_0010A0D8(Unknown4B0);
+        break;
+    case 3:
+        func_0010B0D0(Unknown4C0);
+        break;
+    case 4:
+        func_0010AFE0(Unknown4E0);
+        break;
+    case 5:
+        func_0010C2F0(Unknown4F0);
+        break;
+    case 6:
+        func_001102C8(Unknown5F0);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011C7D8__18cAIUnknown5AE0Basei);
 #ifdef SKIP_ASM
@@ -309,10 +523,195 @@ void cAIUnknown5AE0Base::func_0011C7D8(int state)
 #endif
 
 INCLUDE_ASM("ai/boarder", func_0011C840__18cAIUnknown5AE0Base);
+#ifdef SKIP_ASM
+// 97.9%, see doc/problematic_functions.md
+void cAIUnknown5AE0Base::func_0011C840()
+{
+    switch (Boarder->Unknown428) {
+    case 0:
+        break;
+    case 2:
+        func_00104388(Unknown610);
+        break;
+    case 3:
+        func_001033C0(Unknown630);
+        break;
+    case 4:
+        func_00104178(Unknown650);
+        break;
+    case 5:
+        func_00104688(Unknown660);
+        break;
+    case 8:
+        func_00106140(Unknown6A0);
+        break;
+    case 10:
+        func_00104780(Unknown6D0);
+        break;
+    case 11:
+        func_00104790(Unknown6E0);
+        break;
+    case 12:
+        func_00104E38(Unknown6F0);
+        break;
+    case 14:
+        func_001055A8(Unknown710);
+        break;
+    case 15:
+        func_001075F0(Unknown720);
+        break;
+    case 16:
+        func_001029D0(Unknown740);
+        break;
+    case 19:
+        func_00108190(Unknown7E0);
+        break;
+    case 20:
+        func_00108280(Unknown7F0);
+        break;
+    case 22:
+        func_00106A48(Unknown810);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011C8E8__18cAIUnknown5AE0Basei);
+#ifdef SKIP_ASM
+void cAIUnknown5AE0Base::func_0011C8E8(int previous)
+{
+    switch (Boarder->Unknown428) {
+    case 0:
+        break;
+    case 2:
+        func_00104190(Unknown610, previous);
+        break;
+    case 3:
+        func_00102FB0(Unknown630, previous);
+        break;
+    case 4:
+        func_00103EB8(Unknown650, previous);
+        break;
+    case 6:
+        func_00106600(&Unknown670, previous);
+        break;
+    case 7:
+        func_00105D80(Unknown690, previous);
+        break;
+    case 8:
+        func_00105F48(Unknown6A0, previous);
+        break;
+    case 9:
+        func_00106228(Unknown6C0, previous);
+        break;
+    case 11:
+        func_00104788(Unknown6E0, previous);
+        break;
+    case 12:
+        func_001049F8(Unknown6F0, previous);
+        break;
+    case 13:
+        func_001000B8(Unknown700, previous);
+        break;
+    case 14:
+        func_00105070(Unknown710, previous);
+        break;
+    case 15:
+        func_00106DC8(Unknown720, previous);
+        break;
+    case 16:
+        func_00100598(Unknown740, previous);
+        break;
+    case 19:
+        func_00108110(Unknown7E0, previous);
+        break;
+    case 21:
+        func_00106500(Unknown800, previous);
+        break;
+    case 22:
+        func_00106A88(Unknown810, previous);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/boarder", func_0011C9A0);
+INCLUDE_ASM("ai/boarder", func_0011C9A0__18cAIUnknown5AE0Base);
+#ifdef SKIP_ASM
+// 97.8%, see doc/problematic_functions.md
+void cAIUnknown5AE0Base::func_0011C9A0()
+{
+    switch (Boarder->Unknown428) {
+    case 0:
+        break;
+    case 1:
+        func_00106A40(Unknown600);
+        break;
+    case 2:
+        func_001041B0(Unknown610);
+        break;
+    case 3:
+        func_00102FC8(Unknown630);
+        break;
+    case 4:
+        func_00104030(Unknown650);
+        break;
+    case 5:
+        func_001043F8(Unknown660);
+        break;
+    case 6:
+        func_00106668(&Unknown670);
+        break;
+    case 7:
+        func_00105DC0(Unknown690);
+        break;
+    case 8:
+        func_00105F58(Unknown6A0);
+        break;
+    case 9:
+        func_001062B0(Unknown6C0);
+        break;
+    case 10:
+        func_001046B0(Unknown6D0);
+        break;
+    case 11:
+        func_00104800(Unknown6E0);
+        break;
+    case 12:
+        func_00104E68(Unknown6F0);
+        break;
+    case 13:
+        func_001000E0(Unknown700);
+        break;
+    case 14:
+        func_001050E8(Unknown710);
+        break;
+    case 15:
+        func_001073E0(Unknown720);
+        break;
+    case 16:
+        func_00100908(Unknown740);
+        break;
+    case 17:
+        func_00105BC0(Unknown7C0);
+        break;
+    case 18:
+        func_00105C60(Unknown7D0);
+        break;
+    case 19:
+        func_00108140(Unknown7E0);
+        break;
+    case 20:
+        func_00108198(Unknown7F0);
+        break;
+    case 21:
+        func_00106540(Unknown800);
+        break;
+    case 22:
+        func_00106A90(Unknown810);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011CA88__8cBoarder);
 #ifdef SKIP_ASM
@@ -433,10 +832,33 @@ void cBoarder::func_0011E608()
 #endif
 
 INCLUDE_ASM("ai/boarder", func_0011E660__8cBoarderf);
+#ifdef SKIP_ASM
+void cBoarder::func_0011E660(float value)
+{
+    if (D_0032DE8C == 3 || D_0032DE8C == 5) {
+        if (Unknown424 == 1 || Unknown424 == 3) {
+            Unknown5820.func_00155CD0(value);
+        }
+    }
+    if (Unknown41C == 1) {
+        D_00343050->func_00219D70(value);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011E6F8);
 
 INCLUDE_ASM("ai/boarder", func_0011E8A0__8cBoarderf);
+#ifdef SKIP_ASM
+void cBoarder::func_0011E8A0(float value)
+{
+    if (D_0032DE8C == 3 || D_0032DE8C == 5) {
+        Unknown5820.func_00155BB8(value);
+        D_00337C58->Unknown730->Unknown1C->Unknown08 += value;
+    }
+    D_00343050->func_00219FC0(value);
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011E910__8cBoarderf);
 #ifdef SKIP_ASM
@@ -809,19 +1231,32 @@ void cBoarder::func_0011F610(int arg)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F618);
+INCLUDE_ASM("ai/boarder", update__15cBoarderHandler);
+#ifdef SKIP_ASM
+void cBoarderHandler::update()
+{
+    // Retail calls the rider's function directly, not through the vtable.
+    Boarder->cBoarder::func_00117198();
+}
+#endif
 
-INCLUDE_ASM("ai/boarder", func_0011F620);
+INCLUDE_ASM("ai/boarder", func_0017DF00__15cBoarderHandler);
+#ifdef SKIP_ASM
+void cBoarderHandler::func_0017DF00()
+{
+    func_001364D0();
+}
+#endif
 
-INCLUDE_ASM("ai/boarder", func_0011F628);
+INCLUDE_ASM("ai/boarder", __tf15cBoarderHandler);
 
-INCLUDE_ASM("ai/boarder", func_0011F770);
+INCLUDE_ASM("ai/boarder", _$_15cBoarderHandler);
 
-INCLUDE_ASM("ai/boarder", func_00120998);
+INCLUDE_ASM("ai/boarder", __tf22cWipeOutRecoverControl);
 
 INCLUDE_ASM("ai/boarder", func_001209F0);
 
-INCLUDE_ASM("ai/boarder", func_00120AD0);
+INCLUDE_ASM("ai/boarder", __tf15cWipeOutControl);
 
 INCLUDE_ASM("ai/boarder", func_00120B28);
 
@@ -837,23 +1272,23 @@ INCLUDE_ASM("ai/boarder", __tf12cSpinControl);
 
 INCLUDE_ASM("ai/boarder", func_00120ED8);
 
-INCLUDE_ASM("ai/boarder", func_00120FB8);
+INCLUDE_ASM("ai/boarder", __tf17cRailSlideControl);
 
 INCLUDE_ASM("ai/boarder", func_00121018);
 
-INCLUDE_ASM("ai/boarder", func_001210F8);
+INCLUDE_ASM("ai/boarder", __tf15cPrewindControl);
 
 INCLUDE_ASM("ai/boarder", func_00121158);
 
-INCLUDE_ASM("ai/boarder", func_00121238);
+INCLUDE_ASM("ai/boarder", __tf18cNaturalAirControl);
 
 INCLUDE_ASM("ai/boarder", func_00121298);
 
-INCLUDE_ASM("ai/boarder", func_00121378);
+INCLUDE_ASM("ai/boarder", __tf18cLandNormalControl);
 
 INCLUDE_ASM("ai/boarder", func_001213D8);
 
-INCLUDE_ASM("ai/boarder", func_001214B8);
+INCLUDE_ASM("ai/boarder", __tf16cLandHardControl);
 
 INCLUDE_ASM("ai/boarder", func_00121510);
 
@@ -869,11 +1304,11 @@ INCLUDE_ASM("ai/boarder", __tf22cGateAnticipateControl);
 
 INCLUDE_ASM("ai/boarder", func_001218C0);
 
-INCLUDE_ASM("ai/boarder", func_001219A0);
+INCLUDE_ASM("ai/boarder", __tf18cLessonWaitControl);
 
 INCLUDE_ASM("ai/boarder", func_00121A00);
 
-INCLUDE_ASM("ai/boarder", func_00121AE0);
+INCLUDE_ASM("ai/boarder", __tf17cGate2BaseControl);
 
 INCLUDE_ASM("ai/boarder", func_00121B38);
 
@@ -881,11 +1316,11 @@ INCLUDE_ASM("ai/boarder", __tf17cResetWaitControl);
 
 INCLUDE_ASM("ai/boarder", func_00121C78);
 
-INCLUDE_ASM("ai/boarder", func_00121D58);
+INCLUDE_ASM("ai/boarder", __tf18cFinishLineControl);
 
 INCLUDE_ASM("ai/boarder", func_00121DB8);
 
-INCLUDE_ASM("ai/boarder", func_00121E98);
+INCLUDE_ASM("ai/boarder", __tf19cFakieCruiseControl);
 
 INCLUDE_ASM("ai/boarder", func_00121EF0);
 
@@ -897,11 +1332,11 @@ INCLUDE_ASM("ai/boarder", __tf14cCruiseControl);
 
 INCLUDE_ASM("ai/boarder", func_00122168);
 
-INCLUDE_ASM("ai/boarder", func_00122248);
+INCLUDE_ASM("ai/boarder", __tf12cBumpControl);
 
 INCLUDE_ASM("ai/boarder", func_001222A8);
 
-INCLUDE_ASM("ai/boarder", func_00122388);
+INCLUDE_ASM("ai/boarder", __tf12cVoidControl);
 
 INCLUDE_ASM("ai/boarder", func_001223E0);
 
@@ -909,11 +1344,11 @@ INCLUDE_ASM("ai/boarder", __tf21cWipeOutRecoverMotion);
 
 INCLUDE_ASM("ai/boarder", func_00122520);
 
-INCLUDE_ASM("ai/boarder", func_00122600);
+INCLUDE_ASM("ai/boarder", __tf14cWipeOutMotion);
 
 INCLUDE_ASM("ai/boarder", func_00122660);
 
-INCLUDE_ASM("ai/boarder", func_00122740);
+INCLUDE_ASM("ai/boarder", __tf13cStaticMotion);
 
 INCLUDE_ASM("ai/boarder", func_00122798);
 
@@ -921,19 +1356,32 @@ INCLUDE_ASM("ai/boarder", __tf16cRailSlideMotion);
 
 INCLUDE_ASM("ai/boarder", func_001228D8);
 
-INCLUDE_ASM("ai/boarder", func_001229B8);
+INCLUDE_ASM("ai/boarder", __tf13cGroundMotion);
 
 INCLUDE_ASM("ai/boarder", func_00122A18);
 
-INCLUDE_ASM("ai/boarder", func_00122AF8);
+INCLUDE_ASM("ai/boarder", __tf10cAirMotion);
 
 INCLUDE_ASM("ai/boarder", func_00122B58);
 
 INCLUDE_ASM("ai/boarder", func_00122C38);
 
-INCLUDE_ASM("ai/boarder", func_00122CE0);
+INCLUDE_ASM("ai/boarder", func_00122CE0__8cBoarderi);
+#ifdef SKIP_ASM
+bool cBoarder::func_00122CE0(int type)
+{
+    return type != 6 && type != 10;
+}
+#endif
 
-INCLUDE_ASM("ai/boarder", func_00122D00);
+INCLUDE_ASM("ai/boarder", func_00122D00__8cBoarderffUc);
+#ifdef SKIP_ASM
+// 78.6%, mtc1 hazard nop, see doc/problematic_functions.md
+float cBoarder::func_00122D00(float from, float to, unsigned char amount)
+{
+    return from + amount * (to - from) * (1.0f / 255.0f);
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00122D38__8cBoarder);
 #ifdef SKIP_ASM
@@ -1149,7 +1597,12 @@ void func_00122FF0()
 {
 }
 
-INCLUDE_ASM("ai/boarder", func_00122FF8);
+INCLUDE_ASM("ai/boarder", _$_13cBoarderCache);
+#ifdef SKIP_ASM
+cBoarderCache::~cBoarderCache()
+{
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", __tf13cBoarderCache);
 
@@ -1164,9 +1617,9 @@ void cAIUnknown79C::func_00123060(int first, int second)
 
 INCLUDE_ASM("ai/boarder", func_00123098);
 
-INCLUDE_ASM("ai/boarder", func_001230A0);
+INCLUDE_ASM("ai/boarder", _$_14cAIUnknown5820);
 
-INCLUDE_ASM("ai/boarder", func_001230C0);
+INCLUDE_ASM("ai/boarder", _$_14cAIUnknown57B0);
 
 INCLUDE_ASM("ai/boarder", func_001230E0);
 
@@ -1178,7 +1631,20 @@ INCLUDE_ASM("ai/boarder", func_001231D8);
 
 INCLUDE_ASM("ai/boarder", func_00123208);
 
-INCLUDE_ASM("ai/boarder", func_00123238);
+INCLUDE_ASM("ai/boarder", func_00123238__FPv);
+#ifdef SKIP_ASM
+// Frees a block: back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_00123238(void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = offset > 0 && offset < D_00345E48.Size;
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", __tf13cBoarderState);
 

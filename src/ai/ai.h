@@ -13,6 +13,7 @@ class cPS2GraphicsMan;
 #include "main/gamedata.h"
 #include "ui/overlayman.h"
 #include "ai/boarderstate.h"
+#include "intersect/worldboarder.h"
 
 class cAI;
 class cLessonMan;
@@ -165,6 +166,7 @@ public:
 
     /* 0x0 */ char Unknown00[4]; // the size isn't known
 };
+class cBoarderHandler;
 class cAIUnknown5AE0Base {
 public:
     void func_0011C648(int state);
@@ -173,18 +175,57 @@ public:
     void func_0011C710(int previous);
     void func_0011C840();
     void func_0011C8E8(int previous);
+    void func_0011C770();
+    void func_0011C9A0();
 
     /* 0x000 */ cBoarder* Boarder;
-    /* 0x004 */ char Unknown004[0x66C];
+    /* 0x004 */ char Unknown004[0x47C];
+    /* 0x480 */ char Unknown480[0x30];
+    /* 0x4B0 */ char Unknown4B0[0x10];
+    /* 0x4C0 */ char Unknown4C0[0x20];
+    /* 0x4E0 */ char Unknown4E0[0x10];
+    /* 0x4F0 */ char Unknown4F0[0x100];
+    /* 0x5F0 */ char Unknown5F0[0x10];
+    /* 0x600 */ char Unknown600[0x10];
+    /* 0x610 */ char Unknown610[0x20];
+    /* 0x630 */ char Unknown630[0x20];
+    /* 0x650 */ char Unknown650[0x10];
+    /* 0x660 */ char Unknown660[0x10];
     /* 0x670 */ cAIUnknown670 Unknown670;
-    /* 0x674 */ char Unknown674[0x1A8];
+    /* 0x674 */ char Unknown674[0x1C];
+    /* 0x690 */ char Unknown690[0x10];
+    /* 0x6A0 */ char Unknown6A0[0x20];
+    /* 0x6C0 */ char Unknown6C0[0x10];
+    /* 0x6D0 */ char Unknown6D0[0x10];
+    /* 0x6E0 */ char Unknown6E0[0x10];
+    /* 0x6F0 */ char Unknown6F0[0x10];
+    /* 0x700 */ char Unknown700[0x10];
+    /* 0x710 */ char Unknown710[0x10];
+    /* 0x720 */ char Unknown720[0x20];
+    /* 0x740 */ char Unknown740[0x80];
+    /* 0x7C0 */ char Unknown7C0[0x10];
+    /* 0x7D0 */ char Unknown7D0[0x10];
+    /* 0x7E0 */ char Unknown7E0[0x10];
+    /* 0x7F0 */ char Unknown7F0[0x10];
+    /* 0x800 */ char Unknown800[0x10];
+    /* 0x810 */ char Unknown810[0xC];
     /* 0x81C */ float Unknown81C;
     /* 0x820 */ float Unknown820;
     /* 0x824 */ int Unknown824;
     /* 0x828 */ char Unknown828[4];
 };
-class cAIUnknown5AE0 : public cAIUnknown5AE0Base, public cBxObjNode {
+// The rider's handler (RTTI name "15cBoarderHandler", type-info function 0x11F628, vtable 0x3661F0; cPlayer and
+// cComputer derive from it). The first base holds the rider pointer and the control objects at 0x480 and after
+// (their RTTI names are the control classes the type-info function lists); the vtable belongs to the cBxSortObjNode
+// at 0x82C, whose entries adjust `this` back by 0x82C. The virtuals are the ones the vtable overrides.
+class cBoarderHandler : public cAIUnknown5AE0Base, public cBxObjNode {
 public:
+    virtual ~cBoarderHandler();
+    virtual void update();
+    virtual void func_0017DF00();
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void readFromReplayFrame(cBxReplayFrame* data);
+    void func_001364D0();
 };
 // One of the pair of timers at 0x79C of the rider (0x10 bytes or more).
 class cAIUnknown79CTimer {
@@ -196,19 +237,39 @@ public:
 // A pair of timers the rider keeps at 0x79C (the size of the object isn't known beyond them).
 class cAIUnknown79C {
 public:
+    ~cAIUnknown79C();
     void func_00123060(int first, int second);
     void func_002070A8();
 
     /* 0x00 */ cAIUnknown79CTimer First;
     /* 0x10 */ cAIUnknown79CTimer Second;
 };
+// What a rider keeps at 0x4838 (unnamed, 0xF68 bytes up to the rider's 0x57A0).
+class cAIUnknown4838 {
+public:
+    ~cAIUnknown4838();
+
+    /* 0x000 */ char Unknown000[0xF68];
+};
+// What a rider keeps at 0x57B0 (unnamed; its size isn't known, 0x70 bytes reach the next one).
+class cAIUnknown57B0 {
+public:
+    ~cAIUnknown57B0() {}
+    void func_00123F08(cBxReplayFrame* frame);
+    void func_00123F30(cBxReplayFrame* frame);
+
+    /* 0x00 */ char Unknown00[0x70];
+};
 // What a rider keeps at 0x5820 (unnamed; the size isn't known).
 class cAIUnknown5820 {
 public:
+    ~cAIUnknown5820() {}
     void func_00156DE0(int arg);
     void func_00155D98();
     float func_00155B10();
     void func_00155BB8(float arg);
+    void func_00157980(cBxReplayFrame* frame);
+    void func_001579A8(cBxReplayFrame* frame);
     void func_00155CD0(float arg);
 
     /* 0x00 */ char Unknown00[0x88];
@@ -222,6 +283,8 @@ public:
     void func_0015EE30();
     void func_0015F700();
     void func_0015F390(float value);
+    void func_00160058(cBxReplayFrame* frame);
+    void func_001600D0(cBxReplayFrame* frame);
     float func_0015FE70(int arg);
 
     /* 0x000 */ char Unknown000[0x24];
@@ -262,6 +325,8 @@ public:
     virtual void func_00122D60();
     void func_00117180();
     void func_00117190();
+    bool func_00122CE0(int type);
+    float func_00122D00(float from, float to, unsigned char amount);
     void func_00129628();
     void func_00126748();
     void func_0011A7B0();
@@ -337,19 +402,27 @@ public:
     void func_00117170();
     /* 0x000 */ // vtable pointer (cBoarderCache's)
     /* 0x010 */ // cBoarderState (0x460 bytes; 16-byte aligned)
-    /* 0x470 */ char Unknown470[0x32C];
+    /* 0x470 */ cBoarderSphereTree Unknown470;
+    /* 0x6E0 */ char Unknown6E0[0x20];
+    /* 0x700 */ char Unknown700[0x88];
+    /* 0x788 */ int Unknown788; // the motion type the sound last started with (cBXAudio::BeginRiderSound, Unknown424's value)
+    /* 0x78C */ int Unknown78C; // the same
+    /* 0x790 */ int Unknown790; // the surface type the sound last started with
+    /* 0x794 */ int Unknown794; // the same
+    /* 0x798 */ char Unknown798[4];
     /* 0x79C */ cAIUnknown79C Unknown79C;
     /* 0x7BC */ char Unknown7BC[0x3EF4];
     /* 0x46B0 */ int Unknown46B0;
     /* 0x46B4 */ char Unknown46B4[0xC];
     /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
-    /* 0x4838 */ char Unknown4838[0xF68];
+    /* 0x4838 */ cAIUnknown4838 Unknown4838;
     /* 0x57A0 */ int Unknown57A0;
     /* 0x57A4 */ int Unknown57A4;
-    /* 0x57A8 */ char Unknown57A8[0x78];
+    /* 0x57A8 */ char Unknown57A8[8];
+    /* 0x57B0 */ cAIUnknown57B0 Unknown57B0;
     /* 0x5820 */ cAIUnknown5820 Unknown5820;
     /* 0x58AC */ char Unknown58AC[0x234];
-    /* 0x5AE0 */ cAIUnknown5AE0* Unknown5AE0;
+    /* 0x5AE0 */ cBoarderHandler* Unknown5AE0;
     /* 0x5AE4 */ int Unknown5AE4;
     /* 0x5AE8 */ int Unknown5AE8;
     /* 0x5AEC */ int Unknown5AEC;
@@ -415,8 +488,8 @@ extern cAIUnknown3211A8 D_003211A8;
 // Unnamed functions of the game's own code the AI calls.
 void func_0013BAD8(const char* name);
 void func_00181D50(cAIUnknown730* game);
-void func_00136E70(cAIUnknown5AE0* object);
-void func_00136EA0(cAIUnknown5AE0* object);
+void func_00136E70(cBoarderHandler* object);
+void func_00136EA0(cBoarderHandler* object);
 int func_00181470(int id);
 void func_00180B58(cAIUnknown730* game);
 void func_001FF2B0(cAIUnknown72C* obj, float value);
