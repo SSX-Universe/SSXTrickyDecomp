@@ -11,6 +11,7 @@ class cSndPlayOpts;
 struct tCrowdFileList {
     tCrowdFileList();
     ~tCrowdFileList();
+    char* GetRandom(); // one of the files, or 0 when there are none
     void Purge(); // frees the files
 
     /* 0x00 */ int mNumEventData;
@@ -61,7 +62,8 @@ struct tCrowdInstance {
     void func_00220788(cBankMonitorInstance* monitor, float delta);
 
     /* 0x000 */ int mViewPort;
-    /* 0x004 */ char Unknown004[0x1C];
+    /* 0x004 */ char Unknown004[0xC];
+    /* 0x010 */ char mPosition[0x10]; // the crowd's position vector, given to the play options
     /* 0x020 */ tCrowdSlot mCrowdObjectsInfo[15];
     /* 0x0D4 */ int mNumCrowdObjects;
     /* 0x0D8 */ int mBank;
@@ -95,6 +97,7 @@ public:
     void func_00221088(int intensity, int instance);
     void func_002210A8(int instance);
     void func_002210C8(int instance);
+    void CROWD_Open(); // opens a level of play options (SSX 3's name)
     int CROWD_Play(int sound);
     void func_00221330();
     void func_002213F0(cBankMonitorInstance* monitor, float delta);

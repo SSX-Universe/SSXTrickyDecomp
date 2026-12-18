@@ -6,6 +6,7 @@
 extern "C" {
 #endif
 
+int func_002FCAA0(const char* text, const char* format, ...); // sscanf
 int sprintf(char* dest, const char* format, ...);
 
 #ifdef __cplusplus

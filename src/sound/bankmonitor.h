@@ -6,6 +6,7 @@
 
 class cController;
 class cBankMonitorInstance;
+class cBankMonitor;
 
 // What a monitored instance plays (the SSX 3 decomp's names).
 enum eMonitorType {
@@ -14,9 +15,6 @@ enum eMonitorType {
     MONITOR_MIDI = 2,
     MONITOR_STREAM = 3,
 };
-
-// Called for each monitored sound bank instance (the SSX 3 decomp's type).
-typedef void (cController::*tSndPlayCallback)(cBankMonitorInstance*, float);
 
 // One sound a bank monitor is tracking. Size 0xB0. Only what decompiled code uses is declared.
 class cBankMonitorInstance {
@@ -30,6 +28,9 @@ public:
     void Fade(float Duration, int Level, bool ResetMonitor);
     void func_0021E7E0(int bend); // pitch-bends the sound in mHandle inside a critical section (unnamed)
     // Whether callback is the one this instance calls.
+    // Runs the instance's callback, then repositions the sound (the controller is the bank monitor).
+    void Update(cController* Monitor, float Time);
+    void Update3D(cBankMonitor* Monitor, float Time);
     int Calls(tSndPlayCallback Callback) { return Callback == mCallback; }
 
     /* 0x00 */ int Unknown00;
@@ -50,7 +51,7 @@ public:
     // Vtable slots 5 and 6 (slot 4 is cMonitor::MONITOR_Update).
     virtual void BANKMONITOR_DestroyAll();
     virtual void BANKMONITOR_DestroyAll(tSndPlayCallback Callback); // destroys the instances that call callback
-    virtual void Unknown_7() = 0;
+    virtual void BANKMONITOR_Update(float Time) = 0; // slot 7, overridden by cController (SSX 3's name)
     virtual void Unknown_8() = 0;
 
     int FindFreeInstance(int SkipCount);

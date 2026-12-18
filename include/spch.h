@@ -6,6 +6,16 @@
 extern "C" {
 #endif
 
+// The speech library's start-up calls (unnamed; SSX 3 calls them SPCH_GetSampleDataRate, SPCH_Init,
+// SPCH_GetBankPtrMemSize and SPCH_InitBankMem).
+int func_002BAE08(int sampleRate, int sampleBits, int type);
+void func_002BAF38(int (*sampleRequest)(int), int gameSeed, int sampleDataRate);
+int func_002BB090(int numBanks);
+void func_002BB098(int numBanks, void* bankMem);
+
+// Adds a loaded bank header to the library and returns its bank handle (unnamed; 0x002BB4F0).
+int func_002BB4F0(void* header);
+
 // Frees a bank the library was given (unnamed; 0x002BB2B0).
 void func_002BB2B0(int bank);
 
