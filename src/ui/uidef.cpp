@@ -577,7 +577,7 @@ int cFE3DThing::func_002ACC08()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", func_002ACC10__10cFE3DThingP7tVec4F);
+INCLUDE_ASM("ui/uidef", func_002ACC10__10cFE3DThingP6tVec4F);
 #ifdef SKIP_ASM
 void cFE3DThing::func_002ACC10(tVec4F* out)
 {
@@ -601,7 +601,7 @@ void cFE3DThing::func_002ACC40(float x, float y, float z, float w)
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot9__10cFE3DThingRC7tVec4F);
+INCLUDE_ASM("ui/uidef", unknownSlot9__10cFE3DThingRC6tVec4F);
 #ifdef SKIP_ASM
 void cFE3DThing::unknownSlot9(const tVec4F& value)
 {

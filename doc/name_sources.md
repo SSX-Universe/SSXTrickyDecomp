@@ -130,3 +130,6 @@ link-order position agree.
 | `tu_0026D658` | cFE3DMenu, cListFE3DWMenuFormatOp | none in SSX 3 | RTTI; `src/fe/fe3dmenu.h` |
 | `tu_002ADCE8` | cFE3DScrollingText, cFE3DWListBox, cFE3DWNameEntry, cFE3DIcon, cFE3DTiledIcon and other widgets | none in SSX 3 | RTTI; `src/fe/fe3dwidgets.h` |
 | `tu_00262960` | cFE3D (a cGameModule; app+0x734), cFE3DScene (its cList at 0x80) | none in SSX 3 | RTTI; slot 1 stores `this` at app+0x734; `src/fe/fe3dscene.h` |
+| `tu_00269B08` | cFE3DAnim(+Rotate, Translate), cFE3DCamera(+Combined, Scripted), cFE3DGeometry, cFE3DMovieGeometry | none in SSX 3 | RTTI; `src/fe/fe3danim.h` |
+| `tu_00265ED8` | cFE3DCharacter, cBdrLoad | none in SSX 3 | RTTI; `src/fe/fe3dcharacter.h` |
+| `tu_002AD250`, `tu_00269388`, `tu_0026FAA0` | cFE3DWidget's own code, the FE3D list operators | none in SSX 3 | RTTI |

@@ -165,6 +165,11 @@ More levers that matched partials here:
 - Several headers still declare the app global `D_00337C58` with different placeholder types (ai.h,
   padcache.h, the FE3D and loading-screen headers), so some units can't include both; unifying them in
   `bx/appman.h` is pending.
+- `#pragma interface` in a header stops every unit that includes it from emitting that header's vtables and
+  implicit destructors; they compile only in the unit with `#pragma implementation "<header>"`.
+- A parameter passed straight on to a callee (no `sll`/`sra` sign or zero extension) is an `int`, not a `char`.
+- Jump-table functions that splat leaves whole (all `jlabel`s inside one symbol) match with a plain `switch`,
+  cases in table order.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
