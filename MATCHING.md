@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,240 | 32.51% |
-| Partial | 330 | 4.79% |
-| Not started | 4,321 | 62.70% |
+| Matching | 2,247 | 32.61% |
+| Partial | 332 | 4.82% |
+| Not started | 4,312 | 62.57% |
 | **Total** | **6,891** | |
 
-Code matched: 122,856 of 1,611,616 bytes (7.62%).
+Code matched: 124,880 of 1,611,616 bytes (7.75%).
 
 Not counted above: 2,310 functions (544,660 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -63,6 +63,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `render/ps2bezierman` |  | 17 | 4 | 4 | 25 |
 | `sound/bankmanager` |  | 17 | 3 | 0 | 20 |
 | `sound/speechsys` |  | 16 | 4 | 2 | 22 |
+| `fe/fe3dstates_options` | descriptive | 13 | 6 | 72 | 91 |
 | `input/input` |  | 14 | 4 | 2 | 20 |
 | `ai/ai` |  | 11 | 6 | 6 | 23 |
 | `sound/midisys` |  | 11 | 5 | 2 | 18 |
@@ -76,7 +77,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `ai/aiworld` | descriptive | 5 | 5 | 2 | 12 |
 | `camera/camcontrol` | descriptive | 9 | 1 | 6 | 16 |
 | `fe/fe3dcharacter` | descriptive | 10 | 0 | 23 | 33 |
-| `fe/fe3dstates_options` | descriptive | 6 | 4 | 81 | 91 |
 | `util/courseresolve` | descriptive | 7 | 3 | 3 | 13 |
 | `bx/ps2main` |  | 9 | 0 | 5 | 14 |
 | `sound/ps2soundman` |  | 7 | 2 | 0 | 9 |
@@ -1866,17 +1866,26 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dstates_options` (descriptive)
 
-6 matching, 4 partial, 81 not started (91 total)
+13 matching, 6 partial, 72 not started (91 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFE3DStateOptions::~cFE3DStateOptions(void)` | Matching | 100.00% | 24 |
 | `cFE3DStateOptions::func_00274DF0(cFE3DState *)` | Matching | 100.00% | 248 |
 | `cFE3DStateOptions::func_002763B0(int const *)` | Matching | 100.00% | 352 |
+| `cFE3DStateOptions::func_0029E988` | Matching | 100.00% | 264 |
+| `cFE3DStateOptions::func_0029EA90` | Matching | 100.00% | 304 |
+| `cFE3DStateOptions::func_0029EBC0` | Matching | 100.00% | 176 |
+| `cFE3DStateOptions::func_0029EC70` | Matching | 100.00% | 224 |
+| `cFE3DStateOptions::func_0029ED50` | Matching | 100.00% | 224 |
+| `cFE3DStateOptions::func_0029EF50` | Matching | 100.00% | 552 |
 | `cFE3DStateOptions::func_0029FB40` | Matching | 100.00% | 48 |
-| `cFE3DStateOptions::func_002A9350(int *)` | Matching | 100.00% | 312 |
+| `cFE3DStateOptions::func_002A9350(cListNode *)` | Matching | 100.00% | 312 |
 | `func_002A9C50()` | Matching | 100.00% | 8 |
+| `cFE3DStateOptions::func_002AA998(cListNode *)` | Matching | 100.00% | 280 |
+| `cFE3DStateOptions::func_0029EE30` | Partial | 96.39% | 288 |
 | `cFE3DStateOptions::func_00274F18` | Partial | 93.38% | 376 |
+| `cFE3DStateOptions::cFE3DStateOptions(void)` | Partial | 92.77% | 104 |
 | `cFE3DStateOptions::func_002764A0` | Partial | 89.38% | 224 |
 | `cFE3DStateOptions::func_002717E8` | Partial | 84.60% | 80 |
 | `cFE3DStateOptions::func_002A9488` | Partial | 81.60% | 664 |
