@@ -84,7 +84,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00233E10__8cBXAudioP8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233E78);
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00233EE0);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00233EE0__FP8cBXAudioP8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233FF0);
 

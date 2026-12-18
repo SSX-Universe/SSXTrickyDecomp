@@ -33,6 +33,16 @@ void func_001029D0(void* object);
 void func_00108190(void* object);
 void func_00108280(void* object);
 void func_00106A48(void* object);
+void func_00108368(void* object);
+void func_0010AEC8(void* object);
+void func_0010B090(void* object);
+void func_0010D680(void* object);
+void func_00110290(void* object);
+void func_00108310(void* object, int previous);
+void func_00109858(void* object, int previous);
+void func_0010B068(void* object, int previous);
+void func_0010C198(void* object, int previous);
+void func_00110260(void* object, int previous);
 void func_00104190(void* object, int previous);
 void func_00102FB0(void* object, int previous);
 void func_00103EB8(void* object, int previous);
@@ -477,8 +487,61 @@ void cAIUnknown5AE0Base::func_0011C648(int state)
 #endif
 
 INCLUDE_ASM("ai/boarder", func_0011C6B0__18cAIUnknown5AE0Base);
+#ifdef SKIP_ASM
+// 98.1%, see doc/problematic_functions.md
+void cAIUnknown5AE0Base::func_0011C6B0()
+{
+    switch (Boarder->Unknown424) {
+    case 0:
+        break;
+    case 1:
+        func_00108368(Unknown480);
+        break;
+    case 2:
+        func_0010AEC8(Unknown4B0);
+        break;
+    case 3:
+        func_0010B090(Unknown4C0);
+        break;
+    case 4:
+        break;
+    case 5:
+        func_0010D680(Unknown4F0);
+        break;
+    case 6:
+        func_00110290(Unknown5F0);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011C710__18cAIUnknown5AE0Basei);
+#ifdef SKIP_ASM
+void cAIUnknown5AE0Base::func_0011C710(int previous)
+{
+    switch (Boarder->Unknown424) {
+    case 0:
+        break;
+    case 1:
+        func_00108310(Unknown480, previous);
+        break;
+    case 2:
+        func_00109858(Unknown4B0, previous);
+        break;
+    case 3:
+        func_0010B068(Unknown4C0, previous);
+        break;
+    case 4:
+        break;
+    case 5:
+        func_0010C198(Unknown4F0, previous);
+        break;
+    case 6:
+        func_00110260(Unknown5F0, previous);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011C770__18cAIUnknown5AE0Base);
 #ifdef SKIP_ASM
@@ -751,7 +814,72 @@ void cBoarder::func_0011CFF0(float value)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011D038);
+INCLUDE_ASM("ai/boarder", func_0011D038__8cBoarderii);
+#ifdef SKIP_ASM
+// 80.1%, see doc/problematic_functions.md
+void cBoarder::func_0011D038(int first, int second)
+{
+    float limit;
+    if (first && Unknown1C > 0.0f) {
+        if (Unknown130 == 0.0f) {
+            cReplay* replay = D_00337C58->Unknown730->Unknown40;
+            if (replay == 0 || replay->State == 0 || replay->State >= 10) {
+                func_002192A8(D_00343050, this, second);
+            }
+            if (second) {
+                if (Unknown1C > 0.66599226f) {
+                    limit = 0.7499248f;
+                } else {
+                    limit = 0.6500709f;
+                    if (Unknown1C > 0.33362994f) {
+                        limit = 0.55031186f;
+                    }
+                }
+                Unknown250.Vector.Y = 2.1442268f;
+                Unknown250.Vector.Z = limit;
+                Unknown25C.Vector.Z = 1.0f;
+                Unknown25C.Vector.X = 1.0f;
+                Unknown25C.Vector.Y = 0.0f;
+            }
+        }
+        if (Unknown1C > 0.66599226f) {
+            Unknown130 = 1.0f;
+            limit = 0.7499248f;
+        } else if (Unknown1C > 0.33362994f) {
+            Unknown130 = 0.6013535f;
+            limit = 0.55031186f;
+        } else {
+            Unknown130 = 0.2500284f;
+            limit = 0.6500709f;
+        }
+        if (!func_0011F430()) {
+            Unknown1C -= 0.0007501507f;
+        }
+        if (limit <= Unknown250.Vector.X) {
+            if (Unknown25C.Vector.X == 1.0f) {
+                Unknown25C.Vector.Z = 0.0f;
+                Unknown25C.Vector.Y = fabsf(0.0f - Unknown25C.Vector.X) / 0.06430332f;
+            } else if (Unknown25C.Vector.X <= 0.0f) {
+                Unknown250.Vector.Z = 0.0f;
+                Unknown250.Vector.Y = 1.5258708f;
+            }
+        }
+    } else {
+        cReplay* replay = D_00337C58->Unknown730->Unknown40;
+        if (replay == 0 || replay->State == 0 || replay->State >= 10) {
+            if (first && second) {
+                func_002197D8(D_00343050, this);
+            }
+            if (Unknown130 > 0.0f) {
+                D_00343050->func_00219760(this);
+            }
+        }
+        Unknown130 = 0.0f;
+        Unknown250.Vector.Y = 1.5258708f;
+        Unknown250.Vector.Z = 0.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011D368__8cBoarder);
 #ifdef SKIP_ASM
@@ -771,7 +899,19 @@ int cBoarder::func_0011D3D8()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011D438);
+INCLUDE_ASM("ai/boarder", func_0011D438__8cBoarder);
+#ifdef SKIP_ASM
+// 36.9%, see doc/problematic_functions.md
+void cBoarder::func_0011D438()
+{
+    cAIUnknownRefTable* table = D_00346488.Table;
+    int x = (int)((Unknown140.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
+    int y = (int)((Unknown140.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1;
+    x = x < 0 ? 0 : x <? table->Unknown2C - 1;
+    y = y < 0 ? 0 : y <? D_00346488.Table->Unknown30 - 1;
+    Unknown16C = y * D_00346488.Table->Unknown2C + x;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011D4E8);
 
@@ -813,7 +953,28 @@ int cBoarder::func_0011D9E0()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011DA40);
+INCLUDE_ASM("ai/boarder", func_0011DA40__8cBoarder);
+#ifdef SKIP_ASM
+// 62.2%, see doc/problematic_functions.md
+void cBoarder::func_0011DA40()
+{
+    if (Unknown418 < 0) {
+        Unknown418 = D_00337C58->Unknown730->Unknown1C->Unknown08 * 100.0f;
+        if ((D_0032DE8C == 3 || D_0032DE8C == 5) && Unknown418 == 0) {
+            Unknown5820.Unknown0C = 1;
+        }
+        if (Unknown38 >= 0) {
+            cAIUnknown730* game = D_00337C58->Unknown730;
+            if (game->LessonMan == 0) {
+                cReplay* replay = game->Unknown40;
+                if (replay == 0 || replay->State == 0 || replay->State >= 10) {
+                    D_00337C58->Unknown730->Unknown38->func_001A7848(7, Unknown38);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011DB00);
 
@@ -846,7 +1007,32 @@ void cBoarder::func_0011E660(float value)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011E6F8);
+INCLUDE_ASM("ai/boarder", func_0011E6F8__8cBoarderi);
+#ifdef SKIP_ASM
+// 87.4%, see doc/problematic_functions.md
+void cBoarder::func_0011E6F8(int amount)
+{
+    if (D_0032DE8C == 3 || D_0032DE8C == 5) {
+        if (Unknown418 >= 0) {
+            debug_printf("Check Point past finish\n");
+            return;
+        }
+        Unknown20++;
+        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+            cBoarder* other = D_00337C58->Unknown730->func_001814A8(i);
+            if (other != this && other->Unknown20 >= Unknown20) {
+                return;
+            }
+        }
+        float value = amount;
+        Unknown5820.func_00155C60(1, value);
+        D_00337C58->Unknown730->Unknown1C->Unknown08 += value;
+    } else if (D_0032DE8C == 2 || D_0032DE8C == 4) {
+        Unknown5820.func_00155C60(0, func_0011F118());
+    }
+    func_00233EE0(D_00343050, this);
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011E8A0__8cBoarderf);
 #ifdef SKIP_ASM
@@ -1118,7 +1304,34 @@ void cBoarder::func_0011F050(cBoarder* other)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F118);
+INCLUDE_ASM("ai/boarder", func_0011F118__8cBoarder);
+#ifdef SKIP_ASM
+// 83.3%, see doc/problematic_functions.md
+int cBoarder::func_0011F118()
+{
+    int count = D_00337C58->Unknown730->Unknown1C->Unknown88;
+    for (int i = 0; i < count; i++) {
+        cBoarder* other = D_00337C58->Unknown730->func_001814A8(i);
+        if ((Unknown110 == 0 && other->Unknown110 == 1) || (Unknown110 > 0 && other->Unknown110 == 0)) {
+            float target = func_0011EA20();
+            float otherRemaining = target - other->func_001170D0();
+            float remaining = target - func_001170D0();
+            float rate;
+            if (remaining <= 0.0f) {
+                if (otherRemaining <= 0.0f) {
+                    return 0;
+                }
+                rate = other->func_0011EA28() / otherRemaining;
+            } else {
+                rate = func_0011EA28() / remaining;
+            }
+            int own = func_0011EA28();
+            return (int)(rate * (otherRemaining - remaining)) + own - other->func_0011EA28();
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011F2A0__8cBoarder);
 #ifdef SKIP_ASM
@@ -1137,7 +1350,15 @@ int cBoarder::func_0011F2A0()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F350);
+INCLUDE_ASM("ai/boarder", func_0011F350__8cBoarder);
+#ifdef SKIP_ASM
+bool cBoarder::func_0011F350()
+{
+    tAIUnknownCoursePart* part = reinterpret_cast<tAIUnknownCoursePart*>(
+        D_0032B390.func_00163468(0, D_0032B390.Roster.Unknown31C));
+    return func_0011F2A0() < part->Entries[part->Count - 1].Unknown10;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011F3B8__8cBoarderfi);
 #ifdef SKIP_ASM
@@ -1615,7 +1836,13 @@ void cAIUnknown79C::func_00123060(int first, int second)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00123098);
+INCLUDE_ASM("ai/boarder", func_00123098__13cAIUnknown700P6t4vect);
+#ifdef SKIP_ASM
+void cAIUnknown700::func_00123098(t4vect* box)
+{
+    func_001507E8(this, box, box + 1);
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", _$_14cAIUnknown5820);
 

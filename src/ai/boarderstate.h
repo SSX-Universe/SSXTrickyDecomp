@@ -43,7 +43,7 @@ public:
     /* 0x004 */ int Unknown014; // 0xDEADBEF8 when written
     /* 0x008 */ char Unknown018[4];
     /* 0x00C */ float Unknown1C;
-    /* 0x010 */ char Unknown020[0x4];
+    /* 0x010 */ int Unknown20;
     /* 0x014 */ float Unknown24;
     /* 0x018 */ char Unknown028[0x4];
     /* 0x01C */ int Unknown2C;
@@ -53,7 +53,7 @@ public:
     /* 0x02C */ int Unknown3C;
     /* 0x030 */ char Unknown040[0x10];
     /* 0x040 */ tAIUnknownSlot Slots[6];
-    /* 0x100 */ char Unknown110[0x4];
+    /* 0x100 */ int Unknown110;
     /* 0x104 */ int Unknown114;
     /* 0x108 */ int Unknown118;
     /* 0x10C */ int Unknown11C;
@@ -67,16 +67,24 @@ public:
     /* 0x12C */ int Unknown13C;
     /* 0x130 */ t4vect Unknown140; // 16-byte aligned: the state starts at 0x10 of the rider, not at 4
     /* 0x140 */ t4vect Unknown150;
-    /* 0x150 */ char Unknown160[0xC];
+    /* 0x150 */ float Unknown160; // read by the audio (func_0021A6F0)
+    /* 0x154 */ char Unknown164[8];
     /* 0x15C */ int Unknown16C;
     /* 0x160 */ char Unknown170[0x48];
     /* 0x1A8 */ int Unknown1B8;
     /* 0x1AC */ char Unknown1BC[0x2C];
     /* 0x1D8 */ int Unknown1E8;
     /* 0x1DC */ int Unknown1EC;
-    /* 0x1E0 */ char Unknown1F0[0xA0];
+    /* 0x1E0 */ char Unknown1F0[0x24];
+    /* 0x204 */ float Unknown214; // scaled by 127 for the audio (func_0021A710)
+    /* 0x208 */ char Unknown218[0x38];
+    /* 0x240 */ t3vect Unknown250; // the 12-byte vectors at 0x240 and 0x24C (constructor 0x122F10)
+    /* 0x24C */ t3vect Unknown25C;
+    /* 0x258 */ char Unknown268[0x28];
     /* 0x280 */ int Unknown290; // the rider's surface type (cBXAudio::Surface)
-    /* 0x284 */ char Unknown294[0xAC];
+    /* 0x284 */ char Unknown294[0x8C];
+    /* 0x310 */ t4vect Unknown320; // dotted with Unknown150 by the audio (func_0021A6A8)
+    /* 0x320 */ char Unknown330[0x10];
     /* 0x330 */ int Unknown340;
     /* 0x334 */ float Unknown344;
     /* 0x338 */ int Unknown348;

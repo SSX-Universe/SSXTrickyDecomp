@@ -15,7 +15,13 @@ struct tAIUnknownRefEntry {
 // block whose pointer at 0x4C is the array objects are looked up in by id.
 class cAIUnknownRefTable {
 public:
-    /* 0x00 */ char Unknown00[0x34];
+    /* 0x00 */ char Unknown00[4];
+    /* 0x04 */ float Unknown04; // the origin of a grid of cells the riders are placed in (rider function 0x11D438)
+    /* 0x08 */ float Unknown08;
+    /* 0x0C */ char Unknown0C[0x1C];
+    /* 0x28 */ float Unknown28; // the size of a cell
+    /* 0x2C */ int Unknown2C; // the cells across
+    /* 0x30 */ int Unknown30; // the cells down
     /* 0x34 */ int Count;
     /* 0x38 */ char Unknown38[0x14];
     /* 0x4C */ void** Objects;

@@ -854,7 +854,7 @@ int cBXAudio::TurboUseCheck(cMonitorInstance* Inst)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_002192A8);
+INCLUDE_ASM("sound/bxaudio", func_002192A8__FP8cBXAudioP8cBoarderi);
 
 INCLUDE_ASM("sound/bxaudio", func_00219760__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
@@ -871,7 +871,7 @@ void cBXAudio::func_00219760(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_002197D8);
+INCLUDE_ASM("sound/bxaudio", func_002197D8__FP8cBXAudioP8cBoarder);
 
 INCLUDE_ASM("sound/bxaudio", func_00219A48);
 

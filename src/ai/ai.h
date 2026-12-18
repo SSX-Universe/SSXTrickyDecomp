@@ -258,7 +258,9 @@ public:
     void func_00123F08(cBxReplayFrame* frame);
     void func_00123F30(cBxReplayFrame* frame);
 
-    /* 0x00 */ char Unknown00[0x70];
+    /* 0x00 */ char Unknown00[0x44];
+    /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)
+    /* 0x48 */ char Unknown48[0x28];
 };
 // What a rider keeps at 0x5820 (unnamed; the size isn't known).
 class cAIUnknown5820 {
@@ -271,9 +273,34 @@ public:
     void func_00157980(cBxReplayFrame* frame);
     void func_001579A8(cBxReplayFrame* frame);
     void func_00155CD0(float arg);
+    void func_00155C60(int flag, float value);
+
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ char Unknown10[0x78];
+    /* 0x88 */ int Unknown88;
+};
+// What a rider keeps at 0x700 (unnamed, 0x88 bytes): six pointers of it lead into the pair of vectors at 0x6E0 of
+// the rider (func_001507E8 sets them from two vectors).
+class cAIUnknown700 {
+public:
+    void func_00123098(t4vect* box);
 
     /* 0x00 */ char Unknown00[0x88];
-    /* 0x88 */ int Unknown88;
+};
+void func_001507E8(void* object, t4vect* first, t4vect* second);
+// An entry of a part of the course table (unnamed): 0x14 bytes, the word at 0x10 is a distance.
+class tAIUnknownCourseEntry {
+public:
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int Unknown10;
+};
+// A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
+class tAIUnknownCoursePart {
+public:
+    /* 0x00 */ tAIUnknownCourseEntry Entries[5];
+    /* 0x64 */ int Count;
+    /* 0x68 */ char Unknown68[8];
 };
 // What a rider holds at 0x46C0 (unnamed); func_0015F7C8 walks its world at 0x24. The rider's constructor builds
 // the next object at 0x4838, so it is at most 0x178 bytes.
@@ -358,6 +385,12 @@ public:
     void func_0011E930(float value);
     void func_00118068(int first, int second);
     void func_0011F3B8(float value, int flag);
+    void func_0011DA40();
+    void func_0011E6F8(int amount);
+    void func_0011D438();
+    void func_0011D038(int first, int second);
+    int func_0011F118();
+    bool func_0011F350();
     void func_0011F3F8(int flag);
     void func_0011A7A8();
     void func_0011F610(int arg);
@@ -404,7 +437,7 @@ public:
     /* 0x010 */ // cBoarderState (0x460 bytes; 16-byte aligned)
     /* 0x470 */ cBoarderSphereTree Unknown470;
     /* 0x6E0 */ char Unknown6E0[0x20];
-    /* 0x700 */ char Unknown700[0x88];
+    /* 0x700 */ cAIUnknown700 Unknown700;
     /* 0x788 */ int Unknown788; // the motion type the sound last started with (cBXAudio::BeginRiderSound, Unknown424's value)
     /* 0x78C */ int Unknown78C; // the same
     /* 0x790 */ int Unknown790; // the surface type the sound last started with
@@ -498,6 +531,11 @@ const char* func_00169BB8(void* list);
 // Unnamed globals the AI code reads.
 class cBXAudio;
 extern cBXAudio* D_00343050; // the sound system object
+// Unnamed functions of the sound system that the rider calls (their `this` is D_00343050).
+void func_002192A8(cBXAudio* audio, cBoarder* rider, int flag);
+void func_002197D8(cBXAudio* audio, cBoarder* rider);
+void func_00233EE0(cBXAudio* audio, cBoarder* rider);
+void debug_printf(const char* format, ...); // the game's own printf
 extern char D_0032EDC0[]; // a list object
 extern int D_0032E5EC;
 // A record of the table at 0x332F28 (0x1C bytes).
