@@ -2,6 +2,7 @@
 #include "realmem.h"
 #include "snd.h"
 #include "snd2.h"
+#include "stdio.h"
 #include "sound/musicsys.h"
 #include "sound/soundsys.h"
 
@@ -24,6 +25,7 @@ struct tPathSlot {
 };
 extern tPathSlot D_00343158[24];
 extern int (*D_0034313C)();
+extern float D_00343058; // the music volume scale
 extern cMusicSys* D_00343150;
 
 
@@ -42,7 +44,14 @@ int func_00223128()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223158);
+INCLUDE_ASM("sound/musicsys", func_00223158__Fv);
+#ifdef SKIP_ASM
+// 83%, see doc/problematic_functions.md
+int func_00223158()
+{
+    return static_cast<int>(static_cast<float>(func_002CFAC0()) / static_cast<float>(D_003BBA9C) * 1000.0f);
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_002231A8__Fii);
 #ifdef SKIP_ASM
@@ -311,6 +320,35 @@ void cMusicStream::func_00224490()
 #endif
 
 INCLUDE_ASM("sound/musicsys", func_00224498__12cMusicStream);
+#ifdef SKIP_ASM
+// 80%, see doc/problematic_functions.md
+void cMusicStream::func_00224498()
+{
+    if (mFadingOut == 0) {
+        float volume;
+        if (mpVolControl) {
+            volume = mVolume * (mPathLevel / 100.0f) * *mpVolControl;
+        } else {
+            volume = mVolume * (mPathLevel / 100.0f);
+        }
+        volume *= D_00343058;
+        func_002D0908();
+        int handle = GetHandle();
+        signed char level;
+        if (volume < 127.0f) {
+            if (volume < 0.0f) {
+                level = 0;
+            } else {
+                level = static_cast<signed char>(static_cast<int>(volume));
+            }
+        } else {
+            level = 127;
+        }
+        func_002D2E10(handle, level);
+        func_002D0938();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", FadeOut__12cMusicStreamf);
 #ifdef SKIP_ASM
@@ -454,7 +492,25 @@ int cMusicStream::GetCurrentBeat()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002249C0);
+INCLUDE_ASM("sound/musicsys", IsLoopBankBusy__12cMusicStreamP12cBankManager);
+#ifdef SKIP_ASM
+int cMusicStream::IsLoopBankBusy(cBankManager* banks)
+{
+    if (!mTransitioning) {
+        int bank = mBank;
+        int inUse = 0;
+        func_002D0908();
+        if (banks->BANK_Used(bank)) {
+            inUse = func_002D14D0(banks->BANK_Handle(bank)) == 1;
+        }
+        func_002D0938();
+        if (!inUse) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", ApplyDelay__12cMusicStreamP9cMusicSys);
 #ifdef SKIP_ASM
@@ -588,7 +644,19 @@ int cMusicSys::func_00225588()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002255C0);
+INCLUDE_ASM("sound/musicsys", func_002255C0__9cMusicSysi);
+#ifdef SKIP_ASM
+void cMusicSys::func_002255C0(int count)
+{
+    CurrentSong = -1;
+    func_00225660();
+    if (count > 0) {
+        do {
+            func_00225660();
+        } while (--count);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225618__9cMusicSys);
 #ifdef SKIP_ASM
@@ -634,24 +702,68 @@ void cMusicSys::func_002256A0()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002256C0);
+INCLUDE_ASM("sound/musicsys", MUSIC_LoadLoopBank__9cMusicSys);
 
 INCLUDE_ASM("sound/musicsys", func_00225768);
 
 INCLUDE_ASM("sound/musicsys", func_002257D8);
 
-INCLUDE_ASM("sound/musicsys", func_00225850);
-
-INCLUDE_ASM("sound/musicsys", func_00225878);
-
-INCLUDE_ASM("sound/musicsys", func_00225948__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", MUSIC_BeatCallback__9cMusicSysP16cMonitorInstance);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225948()
+int cMusicSys::MUSIC_BeatCallback(cMonitorInstance* instance)
 {
-    mSongInstance->Unknown0FC = 0;
+    return MusicBeatCallback(instance);
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225958);
+INCLUDE_ASM("sound/musicsys", func_00225878__9cMusicSysP12cMusicStream);
 
-INCLUDE_ASM("sound/musicsys", func_002259D0);
+INCLUDE_ASM("sound/musicsys", MUSIC_ClearBeatMonitor__9cMusicSys);
+#ifdef SKIP_ASM
+void cMusicSys::MUSIC_ClearBeatMonitor()
+{
+    mSongInstance->mTransitioning = 0;
+}
+#endif
+
+INCLUDE_ASM("sound/musicsys", func_00225958__9cMusicSys);
+#ifdef SKIP_ASM
+int cMusicSys::func_00225958()
+{
+    cMusicStream* stream = mSongInstance;
+    switch (cBankManager::mBank[stream->mBank].mBankStatus) {
+    case USED:
+        func_00225878(stream);
+        return 1;
+    case EMPTY:
+        return 1;
+    case LOADING:
+        return 0;
+    default:
+        return 1;
+    }
+}
+#endif
+
+INCLUDE_ASM("sound/musicsys", func_002259D0__9cMusicSys);
+#ifdef SKIP_ASM
+int cMusicSys::func_002259D0()
+{
+    int inUse = 0;
+    int bank = mSongInstance->mBank;
+    func_002D0908();
+    if (BANK_Used(bank)) {
+        inUse = func_002D14D0(BANK_Handle(bank)) == 1;
+    }
+    func_002D0938();
+    if (inUse) {
+        return 0;
+    }
+    mSongInstance->mTransitioning = 0;
+    if (SndRand() & 3) {
+        return 1;
+    }
+    MUSIC_LoadLoopBank();
+    return 1;
+}
+#endif

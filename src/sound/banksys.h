@@ -11,6 +11,7 @@ class cBankSys : public cBankManager {
 public:
     cBankSys(int MaxBanks, eSOUNDDEF_MODE audioMode);
     ~cBankSys();
+    virtual void func_0020D0D0(); // slot 12, the one new virtual
 
     /* 0xA40 */ int* mBank; // the bank of each play-options level ("mBank" is its allocation tag)
     /* 0xA44 */ int* mPatch; // the patch of each level

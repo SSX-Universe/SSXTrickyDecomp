@@ -16,6 +16,9 @@ int func_002C15C8(int handle, short value, int flag);
 void func_002C1A38(int handle);      // destroys the player
 
 // SND stream calls.
+int func_002D14D0(int bank); // whether the bank is in use
+int func_002CFAC0(void); // the library clock
+extern int D_003BBA9C; // its tick rate
 int func_002D2AC0(int requests);     // the memory a stream needs
 int func_002D2E50(int stream, int value, int flags); // autovolume: fade to value
 int func_002D3048(int stream, int value, int flags);

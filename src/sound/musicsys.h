@@ -4,8 +4,11 @@
 #include "common.h"
 #include "snd.h"
 #include "sound/streamsys.h"
+#include "sound/banksys.h"
+#include "sound/monitor.h"
 
 class cMusicSys;
+class cBankManager;
 
 // One song as the music system plays it (SSX 3's cMusicStream, which holds a separate cSongConfiguration; here the
 // song's settings are part of the object). Size 0x7134; the allocation tag is "SongInstance". Only the members used
@@ -33,6 +36,7 @@ public:
     void func_00224488();
     void func_00224490();
     void func_00224498();
+    int IsLoopBankBusy(cBankManager* banks);
     int func_00224768();
     int func_002246A8(int a, int b);
     void ApplyDelay(cMusicSys* sys); // copies the song's delay settings into the system's play options
@@ -45,7 +49,7 @@ public:
     /* 0x014 */ int mFadingOut;
     /* 0x018 */ char Unknown018[0xE0];
     /* 0x0F8 */ unsigned int mNumBankData;
-    /* 0x0FC */ int Unknown0FC;
+    /* 0x0FC */ int mTransitioning; // while a loop bank is loading or the beat monitor runs
     /* 0x100 */ float mBPM; // divides 60.0f in GetBeatLength: a tempo in beats per minute
     /* 0x104 */ int mBeatsPerMeasure;
     /* 0x108 */ int mMeasuresPerBar;
@@ -79,7 +83,15 @@ public:
     void func_00225618();
     void func_00225660();
     void func_002256A0();
-    void func_00225948();
+    void MUSIC_ClearBeatMonitor();
+    // Monitor callback: goes on to the pure virtual slot 13, which the audio layer above fills.
+    int MUSIC_BeatCallback(cMonitorInstance* instance);
+    virtual int MusicBeatCallback(cMonitorInstance* cue) = 0;
+    void func_002255C0(int count);
+    int func_00225958();
+    int func_002259D0();
+    void MUSIC_LoadLoopBank();
+    void func_00225878(cMusicStream* stream);
 
     /* 0xA54 */ char Unknown0A54[0x36E0 - 0xA54];
     /* 0x36E0 */ int mNumSongs;
