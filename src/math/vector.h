@@ -67,6 +67,11 @@ struct __attribute__((aligned(16))) t4vect {
 
 struct __attribute__((aligned(16))) t4Vector : t4vect {
     t4Vector() {}
+    // Retail also copies one with a single lq/sq when it returns one by value.
+    t4Vector(const t4Vector& v)
+    {
+        *reinterpret_cast<tQuadWord*>(this) = *reinterpret_cast<const tQuadWord*>(&v);
+    }
     t4Vector(float x_, float y_, float z_, float w_)
     {
         Vector.X = x_;

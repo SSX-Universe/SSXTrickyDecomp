@@ -144,6 +144,7 @@ public:
 class cFE3DWEntry : public cFE3DWidget {
 public:
     virtual ~cFE3DWEntry();
+    virtual void unknownSlot12();
     virtual int unknownSlot22();
 
     int func_002B3158();
@@ -172,9 +173,10 @@ public:
     float func_002B32A0();
     void func_002B32A8(cFE3DWidget* value);
     cFE3DWidget* func_002B32F8();
-    int func_002B3350();
+    cFE3DWidget* func_002B3350();
+    void func_002B3300(cFE3DWidget* value);
 
-    /* 0x110 */ int Unknown110;
+    /* 0x110 */ cFE3DWidget* Unknown110;
     /* 0x114 */ cFE3DWidget* Unknown114;
     /* 0x118 */ float Unknown118;
     /* 0x11C */ int Unknown11C;
@@ -187,6 +189,17 @@ public:
 class cFE3DWTextEntry : public cFE3DWEntry {
 public:
     virtual ~cFE3DWTextEntry();
+    virtual void destroyListNode();
+    virtual void unknownSlot3(int value);
+    virtual void unknownSlot4(int value);
+    virtual void unknownSlot9(const tVec4F& value);
+    virtual int unknownSlot28(const int* message);
+    virtual void unknownSlot29(int value);
+    virtual void unknownSlot31(int value);
+    virtual void unknownSlot32(const tVec4F& value);
+    virtual void unknownSlot33(const tVec4F& value);
+    virtual void unknownSlot34(const tVec4F& value);
+    virtual void unknownSlot35(const tVec4F& value);
     virtual int func_00275DC0();
     virtual int func_00275DB8();
 };
