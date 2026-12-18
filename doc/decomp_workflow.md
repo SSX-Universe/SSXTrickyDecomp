@@ -33,7 +33,7 @@ objects (`./configure.py -c --objects && ninja`).
    argument registers (`f(float, cX*)` passes the pointer in a1 after `this` in a0).
    Define functions in address order: two empty virtuals defined in swapped order changed the vtable and the link.
    Vectors: a 16-byte copy compiles to `lq`/`sq` only through the 128-bit `tQuadWord` type (`src/math/vector.h`,
-   as in SSX 3's EA vector header); a plain struct copy gives `ld`/`sd`.
+   as in SSX 3's EA vector header); a plain struct copy gives `ld`/`sd`. A `t4Vector` returned by value needs its own copy constructor (`t4Vector(const t4Vector&)`, the same `tQuadWord` copy) to give the hidden-pointer return one `lq`/`sq`; the base `t4vect` must stay free of constructors, or arrays of vectors in other classes grow construction loops.
    Loops over a constant bound often match only as `do { ... i++; } while (i < N);`.
    Names follow `doc/name_sources.md`. A function with no evidence for a name keeps `func_XXXXXXXX` (as a member,
    `func_XXXXXXXX__8cMenuSys...`). Never invent a name.

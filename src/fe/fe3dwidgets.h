@@ -22,6 +22,10 @@ public:
     virtual void unknownSlot38(const t4Vector& value);
     virtual void unknownSlot39();
 
+    void func_002B1E58();
+    int func_002B1EA0();
+    void func_002B1FA8();
+
     void func_002B26B0(int value) { Unknown1B8 = value; }
     void func_002B26B8(int value) { Unknown1B4 = value; }
     int func_002B26C0() { return Unknown1B4; }
@@ -66,6 +70,8 @@ public:
     virtual int unknownSlot28(const int* message);
     virtual void unknownSlot37(t4Vector* out);
 
+    void func_002AFF90(cListNode* node);
+    int func_002AFFD0();
     cFE3DWidget* func_002B2CA8() { return Unknown110; }
 
     /* 0x110 */ cFE3DWidget* Unknown110;
@@ -83,6 +89,8 @@ public:
     virtual int unknownSlot28(const int* message);
     virtual void unknownSlot37(t4Vector* out);
 
+    char func_002B0410();
+    void func_002B0428(char value);
     void func_002B2970(int index, char value) { Unknown120[index] = value; }
     char func_002B2980(int index) { return Unknown120[index]; }
     void func_002B2A08(cFE3DWidget* value) { Unknown11C = value; }
@@ -170,6 +178,12 @@ public:
     virtual void unknownSlot11();
     virtual int unknownSlot19() { return 1; }
 
+    void func_002ADDB0(int value, float x, float y);
+    void func_002ADE40(int a, int b, float x, float y);
+    void func_002ADF18();
+    void func_002ADF30();
+    void func_002ADF48();
+    void func_002ADF88();
     void func_002B43F0(int value) { Unknown114 = value; }
     void func_002B43F8(int value) { Unknown110 = value; }
     int func_002B4400() { return Unknown110; }
@@ -195,6 +209,141 @@ public:
 
     /* 0x120 */ float Unknown120;
     /* 0x124 */ float Unknown124;
+};
+
+// A widget that draws one line of text through the font code. The text is either 8-bit or 16-bit characters (the flag
+// at 0x11C), and can be set by pointer or by a string id. Slots 40-43 are its own. Size 0x130 (padded for the
+// 16-byte alignment of the base).
+class cFE3DWSingleLineText : public cFE3DWidget {
+public:
+    cFE3DWSingleLineText(cFE3DState* state, int a, int b);
+    virtual ~cFE3DWSingleLineText();
+    virtual void unknownSlot11();
+    virtual void unknownSlot12();
+    virtual void unknownSlot37(t4Vector* out);
+    virtual void unknownSlot39();
+    virtual void func_002B15D0(const unsigned short* text);
+    virtual void func_002B15E8(int id);
+    virtual void func_002B1638(const char* text);
+    virtual int func_002B4A28() { return 1; }
+
+    const void* func_002B4A30() { return Unknown124; }
+    const void* func_002B4A38() { return Unknown124; }
+    int func_002B4A40() { return Unknown120; }
+    int func_002B4A48() { return Unknown11C; }
+    int func_002B4A50()
+    {
+        if (Unknown124 == 0) {
+            return 1;
+        }
+        if (Unknown11C) {
+            return *static_cast<const unsigned short*>(Unknown124) == 0;
+        }
+        return *static_cast<const char*>(Unknown124) == 0;
+    }
+    void func_002B4A80(float value) { Unknown118 = value; }
+    float func_002B4A88() { return Unknown118; }
+    void func_002B4A90(int value) { Unknown114 = value; }
+    int func_002B4A98() { return Unknown114; }
+    void func_002B4AA0(int value) { Unknown110 = value; }
+    int func_002B4AA8() { return Unknown110; }
+
+    /* 0x110 */ int Unknown110;
+    /* 0x114 */ int Unknown114;
+    /* 0x118 */ float Unknown118;
+    /* 0x11C */ int Unknown11C; // the text is 16-bit characters
+    /* 0x120 */ int Unknown120; // the string id, or -1
+    /* 0x124 */ const void* Unknown124; // the text
+};
+
+// A line of text with a colour at 0x130 and a length limit at 0x140. Size at least 0x144.
+class cFE3DWColouredText : public cFE3DWSingleLineText {
+public:
+    cFE3DWColouredText(cFE3DState* state, int a, int b);
+    cFE3DWColouredText()
+        : cFE3DWSingleLineText(0, 0, 0)
+    {
+    }
+    virtual ~cFE3DWColouredText();
+    virtual void unknownSlot11();
+    virtual void unknownSlot12();
+    virtual int unknownSlot25() { return 1; }
+    virtual void unknownSlot37(t4Vector* out);
+    virtual void unknownSlot39()
+    {
+        cFE3DWSingleLineText::unknownSlot39();
+        func_002B1A68();
+    }
+
+    void func_002B1A68();
+    // 49%, see doc/problematic_functions.md
+    void func_002B4858(const tVec4F& value) { Unknown130 = value; }
+    tVec4F* func_002B48A8() { return &Unknown130; }
+
+    /* 0x130 */ tVec4F Unknown130;
+    /* 0x140 */ int Unknown140;
+};
+
+// A line of text that keeps its own copy of the string, at 0x130. Slots 40-42 copy the text before setting it. Size at
+// least 0x132.
+class cFE3DWBufferedSingleLineText : public cFE3DWSingleLineText {
+public:
+    virtual ~cFE3DWBufferedSingleLineText() {}
+    cFE3DWBufferedSingleLineText(cFE3DState* state, int a, int b)
+        : cFE3DWSingleLineText(state, a, b)
+    {
+        Unknown130[0] = 0;
+    }
+    cFE3DWBufferedSingleLineText()
+        : cFE3DWSingleLineText(0, 0, 0)
+    {
+    }
+    virtual void func_002B15D0(const unsigned short* text);
+    virtual void func_002B15E8(int id);
+    virtual void func_002B1638(const char* text);
+    virtual int func_002B4940() { return 1; }
+
+    /* 0x130 */ unsigned short Unknown130[1];
+};
+
+// A widget that draws text through an embedded layout object at 0x12C (not declared yet; a layout object of 0xA70 bytes
+// or so, the 0xB9C halfword being its first character). Slots 9, 13, 24, 38 and 39 are its own. Size at least 0xB9E.
+class cFE3DWText : public cFE3DWidget {
+public:
+    virtual ~cFE3DWText();
+    virtual void unknownSlot9(const tVec4F& value);
+    virtual void unknownSlot11();
+    virtual void unknownSlot12();
+    virtual void unknownSlot13(const t4Vector& value);
+    virtual int unknownSlot24() { return 1; }
+    virtual void unknownSlot37(t4Vector* out);
+    virtual void unknownSlot38(const t4Vector& value);
+    virtual void unknownSlot39();
+
+    void func_002B4DE0(int value) { Unknown11C = value; }
+    int func_002B4DE8() { return Unknown11C; }
+    int func_002B4EA0() { return Unknown118; }
+    void func_002B4EA8(int value)
+    {
+        Unknown114 = value;
+        Unknown198 = value;
+    }
+    int func_002B4EB8() { return Unknown114; }
+    void func_002B4EC0(int value) { Unknown110 = value; }
+    int func_002B4EC8() { return Unknown110; }
+
+    /* 0x110 */ int Unknown110;
+    /* 0x114 */ int Unknown114;
+    /* 0x118 */ int Unknown118;
+    /* 0x11C */ int Unknown11C;
+    /* 0x120 */ int Unknown120;
+    /* 0x124 */ int Unknown124;
+    /* 0x128 */ char Unknown128[0x40];
+    /* 0x168 */ tVec4F Unknown168; // a copy of the colour (slot 9)
+    /* 0x178 */ char Unknown178[0x20];
+    /* 0x198 */ int Unknown198;
+    /* 0x19C */ char Unknown19C[0xA00];
+    /* 0xB9C */ unsigned short UnknownB9C;
 };
 
 #endif /* FE_FE3DWIDGETS_H */
