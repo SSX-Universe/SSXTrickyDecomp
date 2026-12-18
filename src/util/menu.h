@@ -253,31 +253,121 @@ public:
     /* 0x30 */ float* Mirror;     // a second float that follows the value
 };
 
-struct tARGB;
+// A colour with three float channels, 0 to 1 (descriptive name). The menu colour items edit one of these; SSX 3's
+// cColorMenuItem edits a four-channel tARGB instead.
+struct tRGB {
+    tRGB(float r, float g, float b)
+    {
+        Channel[0] = r;
+        Channel[1] = g;
+        Channel[2] = b;
+    }
 
-// Edits one channel of a tARGB colour.
+    /* 0x0 */ float Channel[3];
+};
+
+// Edits one channel of a tRGB colour.
 class cColorMenuItem : public cMenuItem {
 public:
-    cColorMenuItem(tARGB* color, int adjust);
+    cColorMenuItem(tRGB* color, int adjust);
     tMIR input();
     tRect preRender();
     void render(tRect rect);
 
-    /* 0x10 */ tARGB* Color;
+    /* 0x10 */ tRGB* Color;
     /* 0x14 */ int Adjust;  // 0, 1 or 2: the channel
+    /* 0x18 */ int AccelCount;
+    /* 0x1C */ int AccelDir;
+};
+
+// A line that edits a text buffer. Only the constructors and init are decompiled; input, preRender and render are
+// still asm.
+class cStringMenuItem : public cMenuItem {
+public:
+    cStringMenuItem(int id);
+    cStringMenuItem(int id, const char* caption, char* text, int size);
+    void init(const char* caption, char* text, int size);
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+
+    /* 0x10 */ const char* Caption;
+    /* 0x14 */ char* Text;
+    /* 0x18 */ int Size;
+    /* 0x1C */ int Unknown1C;
 };
 
 // A non-selectable line showing a colour swatch and caption.
 class cRGBTitleMenuItem : public cMenuItem {
 public:
-    cRGBTitleMenuItem(const char* cap, tARGB* c);
+    cRGBTitleMenuItem(const char* cap, tRGB* c);
     int canHaveFocus();
     tRect preRender();
     void render(tRect rect);
     void setCaption(const char* caption) { Caption = caption; }
 
-    /* 0x10 */ tARGB* Color;
+    /* 0x10 */ tRGB* Color;
     /* 0x14 */ const char* Caption;
+};
+
+class cExpandMenuItem;
+
+// The sub-menu embedded in a cExpandMenuItem; passes its events on to the item.
+class cExpandMenuItemMenu : public cMenu {
+public:
+    tMIR onCommand(cMenuItem* item, int command);
+    void onChange(cMenuItem* item);
+
+    /* 0x118 */ cExpandMenuItem* Item;
+};
+
+// An item that opens in place into a list of child items. Adds two virtuals after cMenuItem's: onCommand
+// (vtable +0x40) and onChange (+0x48).
+class cExpandMenuItem : public cMenuItem {
+public:
+    cExpandMenuItem();
+    cExpandMenuItem(int id, cMenuItem* title);
+    void setTitle(cMenuItem* title);
+    void addItem(cMenuItem* p, int pos);
+    void remItem(int index);
+    void remAllItems();
+    tMIR input();
+    tRect preRender();
+    void render(tRect rect);
+    void gainFocus(tMIGainFocus whence);
+    void loseFocus();
+    virtual tMIR onCommand(cMenuItem* item, int command);
+    virtual void onChange(cMenuItem* item);
+
+    /* 0x010 */ cMenuItem* Title;
+    /* 0x014 */ cExpandMenuItemMenu ExpandMenu;
+    /* 0x130 */ tRect ItemRect[64];
+};
+
+// An expandable item editing a whole tRGB colour through three cColorMenuItems.
+class cRGBMenuItem : public cExpandMenuItem {
+public:
+    cRGBMenuItem(int id, const char* caption, tRGB* color);
+    tMIR input();
+    void setCaption(const char* caption) { Title.setCaption(caption); }
+
+    /* 0x530 */ tRGB* Color;
+    /* 0x534 */ cColorMenuItem Red;
+    /* 0x554 */ cColorMenuItem Green;
+    /* 0x574 */ cColorMenuItem Blue;
+    /* 0x594 */ cRGBTitleMenuItem Title;
+    /* 0x5AC */ tRGB* Unknown5AC;  // a second colour that input() keeps equal to Color
+};
+
+// The error message box: the message, a gap and an "ok" item.
+class cErrorMenu : public cMenu {
+public:
+    cErrorMenu();
+    cErrorMenu(const char* error, const char* ok);
+
+    /* 0x118 */ cNullMenuItem Error;
+    /* 0x130 */ cSpaceMenuItem Space;
+    /* 0x144 */ cPopMenuItem Ok;
 };
 
 // An on/off item showing OnText or OffText.

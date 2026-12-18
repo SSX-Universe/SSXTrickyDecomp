@@ -1154,17 +1154,37 @@ void cAngleMenuItem::render(tRect rect)
 }
 #endif
 
-INCLUDE_ASM("util/menu", __15cStringMenuItem);
+INCLUDE_ASM("util/menu", __15cStringMenuItemi);
+#ifdef SKIP_ASM
+cStringMenuItem::cStringMenuItem(int id) : cMenuItem(id)
+{
+}
+#endif
 
 INCLUDE_ASM("util/menu", __15cStringMenuItemiPCcPci);
+#ifdef SKIP_ASM
+cStringMenuItem::cStringMenuItem(int id, const char* caption, char* text, int size) : cMenuItem(id)
+{
+    init(caption, text, size);
+}
+#endif
 
 INCLUDE_ASM("util/menu", init__15cStringMenuItemPCcPci);
+#ifdef SKIP_ASM
+void cStringMenuItem::init(const char* caption, char* text, int size)
+{
+    Caption = caption;
+    Text = text;
+    Size = size;
+    Unknown1C = 0;
+}
+#endif
 
 INCLUDE_ASM("util/menu", input__15cStringMenuItem);
 
-INCLUDE_ASM("util/menu", __14cColorMenuItemP5tARGBi);
+INCLUDE_ASM("util/menu", __14cColorMenuItemP4tRGBi);
 #ifdef SKIP_ASM
-cColorMenuItem::cColorMenuItem(tARGB* color, int adjust) : cMenuItem(-1)
+cColorMenuItem::cColorMenuItem(tRGB* color, int adjust) : cMenuItem(-1)
 {
     Color = color;
     Adjust = adjust;
@@ -1172,40 +1192,269 @@ cColorMenuItem::cColorMenuItem(tARGB* color, int adjust) : cMenuItem(-1)
 #endif
 
 INCLUDE_ASM("util/menu", input__14cColorMenuItem);
+#ifdef SKIP_ASM
+// 95%, see doc/problematic_functions.md
+// Left/right on the pad changes the selected channel (clamped to 0..1), accelerating while held.
+tMIR cColorMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
+
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
+
+    int dir;
+    if (func_00188B88(8)) {
+        dir = -1;
+    } else {
+        dir = func_00188B88(4) != 0;
+    }
+
+    if (dir == AccelDir) {
+        AccelCount++;
+    } else {
+        AccelCount = 0;
+        AccelDir = dir;
+    }
+
+    if (dir != 0) {
+        int accel = AccelCount * AccelCount / 288;
+        float step = 0.1f / 256.0f;
+        step *= (accel > 0 ? accel : 1);
+        float value = Color->Channel[Adjust];
+        value += (float)dir * step;
+        if (value < 0.0f) {
+            value = 0.0f;
+        }
+        if (value > 1.0f) {
+            value = 1.0f;
+        }
+        Color->Channel[Adjust] = value;
+        Menu->onChange(this);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", onCommand__19cExpandMenuItemMenuP9cMenuItemi);
+#ifdef SKIP_ASM
+tMIR cExpandMenuItemMenu::onCommand(cMenuItem* item, int command)
+{
+    return Item->onCommand(item, command);
+}
+#endif
 
 INCLUDE_ASM("util/menu", onChange__19cExpandMenuItemMenuP9cMenuItem);
+#ifdef SKIP_ASM
+void cExpandMenuItemMenu::onChange(cMenuItem* item)
+{
+    Item->onChange(item);
+}
+#endif
 
 INCLUDE_ASM("util/menu", __15cExpandMenuItem);
+#ifdef SKIP_ASM
+cExpandMenuItem::cExpandMenuItem() : cMenuItem(-1), Title(0)
+{
+    ExpandMenu.Item = this;
+}
+#endif
 
 INCLUDE_ASM("util/menu", __15cExpandMenuItemiP9cMenuItem);
+#ifdef SKIP_ASM
+// 43%, see doc/problematic_functions.md
+cExpandMenuItem::cExpandMenuItem(int id, cMenuItem* title) : cMenuItem(id), Title(title)
+{
+    ExpandMenu.Item = this;
+    if (Title) {
+        addItem(Title, -1);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", addItem__15cExpandMenuItemP9cMenuItemi);
+#ifdef SKIP_ASM
+void cExpandMenuItem::addItem(cMenuItem* p, int pos)
+{
+    ExpandMenu.addItem(p, pos);
+}
+#endif
 
 INCLUDE_ASM("util/menu", remItem__15cExpandMenuItemi);
+#ifdef SKIP_ASM
+void cExpandMenuItem::remItem(int index)
+{
+    ExpandMenu.remItem(index);
+}
+#endif
 
 INCLUDE_ASM("util/menu", remAllItems__15cExpandMenuItem);
+#ifdef SKIP_ASM
+// Removes the children, keeping the title line.
+void cExpandMenuItem::remAllItems()
+{
+    ExpandMenu.remAllItems();
+    if (Title) {
+        addItem(Title, -1);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", setTitle__15cExpandMenuItemP9cMenuItem);
+#ifdef SKIP_ASM
+// 68%, see doc/problematic_functions.md
+// Replaces the title line.
+void cExpandMenuItem::setTitle(cMenuItem* title)
+{
+    for (int i = 0; i < ExpandMenu.NumItems; i++) {
+        if (ExpandMenu.Items[i] == Title) {
+            ExpandMenu.remItem(i);
+            break;
+        }
+    }
+    Title = title;
+    addItem(title, 0);
+}
+#endif
 
 INCLUDE_ASM("util/menu", input__15cExpandMenuItem);
+#ifdef SKIP_ASM
+// Passes input to the focused item of the expanded list. Moving past either end of the list hands the
+// move back to the parent menu (the focus inside the list stays where it was).
+tMIR cExpandMenuItem::input()
+{
+    ExpandMenu.checkFocus();
+    int oldFocus = ExpandMenu.FocusItem;
+    tMIR mir = ExpandMenu.Items[oldFocus]->input();
+
+    if (isLocked()) {
+        return mir;
+    }
+
+    switch (mir) {
+    case MIR_NextItem:
+        ExpandMenu.nextFocus();
+        if (oldFocus < ExpandMenu.FocusItem) {
+            return MIR_Null;
+        }
+        ExpandMenu.setFocus(oldFocus);
+        return MIR_NextItem;
+
+    case MIR_PrevItem:
+        ExpandMenu.prevFocus();
+        if (ExpandMenu.FocusItem < oldFocus) {
+            return MIR_Null;
+        }
+        ExpandMenu.setFocus(oldFocus);
+        return MIR_PrevItem;
+    }
+    return mir;
+}
+#endif
 
 INCLUDE_ASM("util/menu", onCommand__15cExpandMenuItemP9cMenuItemi);
+#ifdef SKIP_ASM
+tMIR cExpandMenuItem::onCommand(cMenuItem* item, int command)
+{
+    return Menu->onCommand(item, command);
+}
+#endif
 
 INCLUDE_ASM("util/menu", onChange__15cExpandMenuItemP9cMenuItem);
+#ifdef SKIP_ASM
+void cExpandMenuItem::onChange(cMenuItem* item)
+{
+    Menu->onChange(item);
+}
+#endif
 
 INCLUDE_ASM("util/menu", preRender__15cExpandMenuItem);
+#ifdef SKIP_ASM
+// 78%, see doc/problematic_functions.md
+// Measures the child items: the height adds up all of them while this item has the focus and only the title
+// otherwise; the width is the widest, with the other children indented by 20.
+tRect cExpandMenuItem::preRender()
+{
+    tRect total;
+    total.X = total.Y = total.W = total.H = 0;
+    ExpandMenu.MenuSys = Menu->MenuSys;
+
+    for (int i = 0; i < ExpandMenu.NumItems; i++) {
+        if (ExpandMenu.Items[i]->isActive()) {
+            ItemRect[i] = ExpandMenu.Items[i]->preRender();
+            if (this == Menu->getFocusItem() || ExpandMenu.Items[i] == Title) {
+                total.H += ItemRect[i].H;
+            }
+            int width = ItemRect[i].W;
+            if (ExpandMenu.Items[i] != Title) {
+                width += 20;
+            }
+            if (total.W < width) {
+                total.W = width;
+            }
+        } else {
+            tRect none;
+            none.X = none.Y = none.W = none.H = 0;
+            ItemRect[i] = none;
+        }
+    }
+    return total;
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__15cExpandMenuItemG5tRect);
+#ifdef SKIP_ASM
+// 59%, see doc/problematic_functions.md
+// Stacks the lines of the list: the title always, and all of them (indented) while the item has the focus.
+void cExpandMenuItem::render(tRect rect)
+{
+    for (int i = 0; i < ExpandMenu.NumItems; i++) {
+        if (ExpandMenu.Items[i]->isActive()) {
+            if (this == Menu->getFocusItem() || ExpandMenu.Items[i] == Title) {
+                int indent = ExpandMenu.Items[i] == Title ? 0 : 20;
+                ItemRect[i].X = rect.X + indent;
+                ItemRect[i].Y = rect.Y;
+                ItemRect[i].W = rect.W - indent;
+                ExpandMenu.Items[i]->render(ItemRect[i]);
+                rect.Y += ItemRect[i].H;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", gainFocus__15cExpandMenuItem12tMIGainFocus);
+#ifdef SKIP_ASM
+// 77%, see doc/problematic_functions.md
+// Entering from above focuses the first item of the list, from below the last.
+void cExpandMenuItem::gainFocus(tMIGainFocus whence)
+{
+    cMenuItem::gainFocus(whence);
+
+    switch (whence) {
+    case MIGF_FromAbove:
+        ExpandMenu.setFocus(0);
+        break;
+    case MIGF_FromBelow:
+        ExpandMenu.setFocus(-1);
+        break;
+    }
+    ExpandMenu.onGainFocus(Menu->MenuSys);
+}
+#endif
 
 INCLUDE_ASM("util/menu", loseFocus__15cExpandMenuItem);
-
-INCLUDE_ASM("util/menu", __17cRGBTitleMenuItemPCcP5tARGB);
 #ifdef SKIP_ASM
-cRGBTitleMenuItem::cRGBTitleMenuItem(const char* cap, tARGB* c) : cMenuItem(-1)
+void cExpandMenuItem::loseFocus()
+{
+    cMenuItem::loseFocus();
+    ExpandMenu.onLoseFocus();
+}
+#endif
+
+INCLUDE_ASM("util/menu", __17cRGBTitleMenuItemPCcP4tRGB);
+#ifdef SKIP_ASM
+cRGBTitleMenuItem::cRGBTitleMenuItem(const char* cap, tRGB* c) : cMenuItem(-1)
 {
     Color = c;
     Caption = cap;
@@ -1220,13 +1469,54 @@ int cRGBTitleMenuItem::canHaveFocus()
 }
 #endif
 
-INCLUDE_ASM("util/menu", __12cRGBMenuItemiPCcP5tARGB);
+INCLUDE_ASM("util/menu", __12cRGBMenuItemiPCcP4tRGB);
+#ifdef SKIP_ASM
+cRGBMenuItem::cRGBMenuItem(int id, const char* caption, tRGB* color)
+    : cExpandMenuItem(id, &Title), Color(color), Red(color, 0), Green(color, 1), Blue(color, 2),
+      Title(caption, color)
+{
+    Unknown5AC = 0;
+    addItem(&Red, -1);
+    addItem(&Green, -1);
+    addItem(&Blue, -1);
+}
+#endif
 
 INCLUDE_ASM("util/menu", input__12cRGBMenuItem);
+#ifdef SKIP_ASM
+tMIR cRGBMenuItem::input()
+{
+    tMIR result = cExpandMenuItem::input();
+
+    if (isLocked()) {
+        return result;
+    }
+    if (Unknown5AC) {
+        *Unknown5AC = *Color;
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", __10cErrorMenu);
+#ifdef SKIP_ASM
+cErrorMenu::cErrorMenu() : Error(0), Space(10), Ok(0)
+{
+    addItem(&Error, -1);
+    addItem(&Space, -1);
+    addItem(&Ok, -1);
+}
+#endif
 
 INCLUDE_ASM("util/menu", __10cErrorMenuPCcT1);
+#ifdef SKIP_ASM
+cErrorMenu::cErrorMenu(const char* error, const char* ok) : Error(error), Space(30), Ok(ok)
+{
+    addItem(&Error, -1);
+    addItem(&Space, -1);
+    addItem(&Ok, -1);
+}
+#endif
 
 INCLUDE_ASM("util/menu", func_0018C288);
 
@@ -1253,12 +1543,33 @@ INCLUDE_ASM("util/menu", preRender__14cColorMenuItem);
 INCLUDE_ASM("util/menu", render__14cColorMenuItemG5tRect);
 
 INCLUDE_ASM("util/menu", preRender__17cRGBTitleMenuItem);
+#ifdef SKIP_ASM
+// The caption plus room for the colour swatch: 53 wider and at least 27 high.
+tRect cRGBTitleMenuItem::preRender()
+{
+    tRect r = textPreRender(Caption, 0, 0);
+    r.W += 53;
+    r.H = r.H >? 27;
+    return r;
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__17cRGBTitleMenuItemG5tRect);
 
-INCLUDE_ASM("util/menu", func_0018DE50);
+INCLUDE_ASM("util/menu", _GLOBAL_$D$_$_9cMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018DE60);
+INCLUDE_ASM("util/menu", _GLOBAL_$I$_$_9cMenuItem);
+#ifdef SKIP_ASM
+// 55%, see doc/problematic_functions.md
+// The menu system instance and the menu's six colours, built by the static initialiser above.
+cMenuSys D_00337E08;
+tRGB D_003CDE88(0.0f, 0.0f, 0.459f);
+tRGB D_003CDE78(1.0f, 1.0f, 0.0f);
+tRGB D_003CDE68(0.6273f, 0.6258f, 1.0f);
+tRGB D_003CDE58(1.0f, 0.0f, 0.0f);
+tRGB D_003CDE48(0.0f, 0.0f, 1.0f);
+tRGB D_003CDE38(0.0f, 0.0f, 0.0199f);
+#endif
 
 INCLUDE_ASM("util/menu", func_0018DF38);
 
@@ -1268,13 +1579,13 @@ INCLUDE_ASM("util/menu", func_0018DF70);
 
 INCLUDE_ASM("util/menu", __tf10cErrorMenu);
 
-INCLUDE_ASM("util/menu", func_0018DFD0);
+INCLUDE_ASM("util/menu", _$_10cErrorMenu);
 
 INCLUDE_ASM("util/menu", setCaption__12cRGBMenuItemPCc);
 
 INCLUDE_ASM("util/menu", __tf12cRGBMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018E080);
+INCLUDE_ASM("util/menu", _$_12cRGBMenuItem);
 
 INCLUDE_ASM("util/menu", setCaption__17cRGBTitleMenuItemPCc);
 
@@ -1284,11 +1595,11 @@ INCLUDE_ASM("util/menu", _$_17cRGBTitleMenuItem);
 
 INCLUDE_ASM("util/menu", __tf15cExpandMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018E198);
+INCLUDE_ASM("util/menu", _$_15cExpandMenuItem);
 
 INCLUDE_ASM("util/menu", __tf19cExpandMenuItemMenu);
 
-INCLUDE_ASM("util/menu", func_0018E228);
+INCLUDE_ASM("util/menu", _$_19cExpandMenuItemMenu);
 
 INCLUDE_ASM("util/menu", __tf14cColorMenuItem);
 
@@ -1296,7 +1607,7 @@ INCLUDE_ASM("util/menu", _$_14cColorMenuItem);
 
 INCLUDE_ASM("util/menu", __tf15cStringMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018E2D8);
+INCLUDE_ASM("util/menu", _$_15cStringMenuItem);
 
 INCLUDE_ASM("util/menu", setValueScale__14cAngleMenuItemff);
 
