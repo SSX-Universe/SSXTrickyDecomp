@@ -23,7 +23,6 @@ public:
     cRailManNode(const int bucket);
     void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x0C */ char Unknown0C[0x1C];
     /* 0x28 */ tRailInfo RailInfo[128];
 
     static cRailManNode* ActiveNode;
