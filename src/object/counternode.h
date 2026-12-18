@@ -17,12 +17,27 @@ struct tInstanceRecord {
 // An object driven by the world's scripts. Size 0x2C.
 class cControllerNode : public cBxSortObjNode {
 public:
+    cControllerNode(const int bucket, const int type, tInstanceRecord* inst);
     cControllerNode(const int bucket, cBxReplayFrame* data);
-    void writeToReplayFrame(cBxReplayFrame* data);
-    void signal(int signal, float arg);
-    // Virtual in retail (slots 21 and 22; the slots before them aren't declared yet).
-    void expire(const bool runscript);
-    void loseFocus();
+    virtual ~cControllerNode();
+    // Retail's slot 10 overrides cBxTypeObjNode::func_0017DD98 (0x0013B7A8); slots 11-20 are new.
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void func_0013B7D0();
+    virtual void func_0013B7C8();
+    virtual void func_0013B7C0();
+    virtual void func_0013B7B8();
+    virtual void func_0013B7B0();
+    virtual void func_0013B7A0();
+    virtual void func_0013B798();
+    virtual void func_0013B770();
+    virtual void func_0013B768();
+    virtual void func_0013B760();
+    virtual void expire(const bool runscript);
+    virtual void loseFocus();
+    virtual void signal(int signal, float arg);
+    virtual void func_0013B758();
+    virtual void func_0013B750();
+    virtual void func_0013B748();
     void setActiveNode(tInstanceRecord* inst);
     void clearActiveNode(tInstanceRecord* inst);
     bool runExpireScript();

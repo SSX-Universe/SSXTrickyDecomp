@@ -1,7 +1,7 @@
 #include "common.h"
 #include "object/counternode.h"
 
-INCLUDE_ASM("object/counternode", func_0013A8E0);
+INCLUDE_ASM("object/counternode", _$_15cControllerNode);
 
 INCLUDE_ASM("object/counternode", loseFocus__15cControllerNode);
 #ifdef SKIP_ASM

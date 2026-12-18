@@ -327,3 +327,9 @@ The last step matters: `--objects` overwrites `build.ninja` with a build that ma
 `out/SLUS_203.26: OK`. `git config core.hooksPath tools/hooks` makes `tools/hooks/pre-commit` do all of this on
 commits that touch `src/`, `include/` or `config/` (it skips `worktree-agent-*` branches, and lets the commit
 through with a note when the build environment is missing).
+- In a unit with several node classes, a function's owner is the `__tf` entry nearest before its slot in the RTTI chain
+  of `vtables_ntsc.tsv` (the chains run into the following classes' vtables), or the vtable a constructor stores
+  (`_vt$<Class>` is the address of the type-info entry). `object/railmannode` was misattributed this way.
+- A node class with two state bases that share member names (`StateSize`, `StateMarker`) needs a `cXState* state = this;`
+  local in `writeToReplayFrame`; qualified or direct member writes give a different register layout. A state that holds a
+  `t4Vector` is 16-aligned, so it starts at 0x30 after `cControllerNode`.

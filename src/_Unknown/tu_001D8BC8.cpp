@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8BC8__FPv);
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8D48);
+INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8D48__FPvP14cBxReplayFrame);
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8D80);
 
