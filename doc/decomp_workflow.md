@@ -203,6 +203,10 @@ More levers that matched partials here:
 - Inline `Foo() {}` declared before `virtual ~Foo() {}` gives the retail emission order dtor, ctor, `__tf`.
 - String literals show as `.rodata` relocations against retail's `D_xxxx` in objdiff and count as diffs
   until the rodata is split.
+- Debug-print format strings in `.rodata` ("Num Contexts", "Parent ID") give field names directly.
+- `x ? "Big" : "Little"` gave `beqz` where retail has `bnez`; `x == 0 ? "Little" : "Big"` matched.
+- `if (count > 0) { do { f(p); count--; p++; } while (count != 0); }` matches retail's counted loops where a
+  `for` gives 97-99%.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
