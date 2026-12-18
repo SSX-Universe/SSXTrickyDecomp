@@ -216,6 +216,8 @@ More levers that matched partials here:
   callback (how cBXAudio's monitor callbacks were found).
 - Two bases with a member of the same name (`cMonitor::mPaused` at 0x8C, `cBankMonitor::mPaused` at 0x8DC):
   qualify it to get the offset retail uses.
+- Bit-test accessors on a flag word match with `(f >> n) & 1`, `f & 1`, `(f & mask) == 0`, `f == 0`.
+- A `tVec4F` member assignment with a plain `operator=` gives retail's `ldl`/`ldr`/`sdl`/`sdr` pairs.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 

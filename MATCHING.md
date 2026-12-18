@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,860 | 27.07% |
-| Partial | 261 | 3.80% |
-| Not started | 4,750 | 69.13% |
+| Matching | 1,918 | 27.91% |
+| Partial | 263 | 3.83% |
+| Not started | 4,690 | 68.26% |
 | **Total** | **6,871** | |
 
-Code matched: 90,760 of 1,606,328 bytes (5.65%).
+Code matched: 91,680 of 1,606,328 bytes (5.71%).
 
 Not counted above: 2,330 functions (549,900 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -29,6 +29,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | File | Name | Matching | Partial | Not started | Total |
 |---|---|---|---|---|---|
 | `ui/overlayman` | descriptive | 90 | 16 | 191 | 297 |
+| `fe/fe3dwidgets` | descriptive | 103 | 2 | 149 | 254 |
 | `main/courseresolve_common` | descriptive | 93 | 9 | 11 | 113 |
 | `sound/bxaudio` | descriptive | 87 | 6 | 108 | 201 |
 | `render/ps2graphicsman` |  | 69 | 22 | 114 | 205 |
@@ -44,7 +45,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `fe/fe3dstate` | descriptive | 50 | 3 | 51 | 104 |
 | `fe/fe3dscene` | descriptive | 43 | 8 | 7 | 58 |
 | `_Unknown/tu_00241BB8` | placeholder | 39 | 9 | 64 | 112 |
-| `fe/fe3dwidgets` | descriptive | 45 | 0 | 209 | 254 |
 | `main/lessonman` | descriptive | 42 | 3 | 33 | 78 |
 | `main/memcard` |  | 45 | 0 | 86 | 131 |
 | `_Unknown/tu_00271238` | placeholder | 43 | 0 | 14 | 57 |
@@ -1927,7 +1927,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dwidgets` (descriptive)
 
-45 matching, 0 partial, 209 not started (254 total)
+103 matching, 2 partial, 149 not started (254 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1964,6 +1964,61 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DWNameEntry::func_002B2A20(int)` | Matching | 100.00% | 8 |
 | `cFE3DWNameEntry::func_002B2A28` | Matching | 100.00% | 8 |
 | `cFE3DWListBox::func_002B2CA8` | Matching | 100.00% | 8 |
+| `cFE3DWEntry::func_002B3158` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3168` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3178` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3188` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3198` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B31A8` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B31B8` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B31C8(int)` | Matching | 100.00% | 8 |
+| `cFE3DWEntry::func_002B31D0` | Matching | 100.00% | 8 |
+| `cFE3DWEntry::func_002B31D8(t4Vector const &)` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B31F8` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3208` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3218` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3228` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3238` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3248` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3258` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3268(int)` | Matching | 100.00% | 8 |
+| `cFE3DWEntry::func_002B3270` | Matching | 100.00% | 8 |
+| `cFE3DWEntry::func_002B3278(t4Vector const &)` | Matching | 100.00% | 16 |
+| `cFE3DWEntry::func_002B3298(float)` | Matching | 100.00% | 8 |
+| `cFE3DWEntry::func_002B32A0` | Matching | 100.00% | 8 |
+| `cFE3DWEntry::func_002B32A8(cFE3DWidget *)` | Matching | 100.00% | 80 |
+| `cFE3DWEntry::func_002B32F8` | Matching | 100.00% | 8 |
+| `cFE3DWEntry::func_002B3350` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B37E8(float, float)` | Matching | 100.00% | 16 |
+| `cFE3DProgressBar::func_002B37F8(float, float)` | Matching | 100.00% | 16 |
+| `cFE3DProgressBar::func_002B3808(int)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3810(int)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3818(int)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3820(float)` | Matching | 100.00% | 64 |
+| `cFE3DProgressBar::func_002B3860(float)` | Matching | 100.00% | 64 |
+| `cFE3DProgressBar::func_002B38A0(int)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B38A8(tVec4F const &)` | Matching | 100.00% | 40 |
+| `cFE3DProgressBar::func_002B38D0(tVec4F const &)` | Matching | 100.00% | 40 |
+| `cFE3DProgressBar::func_002B38F8(tVec4F const &)` | Matching | 100.00% | 40 |
+| `cFE3DProgressBar::func_002B3920(tVec4F const &)` | Matching | 100.00% | 40 |
+| `cFE3DProgressBar::func_002B3948(float)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3950(float)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3958(float)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3960(float)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3968(float)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3970(float)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3978` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3980` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3988` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3990` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3998` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B39A0` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B39A8` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B39B0` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3EC8(int)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3ED0` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3ED8(int)` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::func_002B3EE0` | Matching | 100.00% | 8 |
 | `cFE3DTiledIcon::func_002B3F40(float, float)` | Matching | 100.00% | 16 |
 | `cFE3DTiledIcon::func_002B3F50` | Matching | 100.00% | 8 |
 | `cFE3DTiledIcon::func_002B3F58` | Matching | 100.00% | 8 |
@@ -1973,9 +2028,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DWNameEntry::unknownSlot12` | Matching | 100.00% | 112 |
 | `cFE3DIcon::unknownSlot19` | Matching | 100.00% | 8 |
 | `cFE3DTiledIcon::unknownSlot20` | Matching | 100.00% | 8 |
+| `cFE3DWEntry::unknownSlot22` | Matching | 100.00% | 8 |
+| `cFE3DProgressBar::unknownSlot23` | Matching | 100.00% | 8 |
 | `cFE3DWNameEntry::unknownSlot26` | Matching | 100.00% | 8 |
 | `cFE3DWListBox::unknownSlot37(t4Vector *)` | Matching | 100.00% | 56 |
 | `cFE3DScrollingText::unknownSlot37(t4Vector *)` | Matching | 100.00% | 16 |
+| `cFE3DProgressBar::unknownSlot39` | Matching | 100.00% | 8 |
+| `cFE3DWEntry::func_002B31E8` | Partial | 20.00% | 16 |
+| `cFE3DWEntry::func_002B3288` | Partial | 20.00% | 16 |
 
 ### `input/input`
 
