@@ -97,6 +97,12 @@ stand-in, to be settled when `cAppMan::Run` is decompiled.
 - A derived class with no declared destructor compiles to `j <base dtor>` with no vtable store, as retail's stub
   destructors do; writing `~Derived() {}` adds the store.
 
+- Inline functions that retail also has as out-of-line copies in a unit: give the header `#pragma interface`
+  and the unit `#pragma implementation "<header basename>"` under `SKIP_ASM`, above the includes (bare file
+  name, not a path), as SSX 3 does (`_Unknown/tu_0017CFE0` with `bxobjnode.h`).
+- A global with a constructor gets GCC's static initialiser `_GLOBAL_$I$<first global>`: name the stub that way
+  and define the global (`cBucketMan gBucketMan;`) under `SKIP_ASM` only.
+
 ## Budgets and partials
 
 - Fresh function: 2-3 real attempts (compiles), then record it as a partial and move on.
