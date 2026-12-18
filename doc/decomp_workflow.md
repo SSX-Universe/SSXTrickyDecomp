@@ -139,6 +139,8 @@ More levers that matched partials here:
 - `(double)f` (printf arguments) calls libgcc's `fptodp`: the EE has no hardware double.
 - When a derived class overrides a base virtual, give it the base slot's name (`update`, `func_0017DF00`), not
   `unknownSlotN`, or it becomes a new slot and every virtual call through the class shifts.
+- A null test of a pointer-to-member compiles to the index-halfword test: write `if (mCallback != 0)`.
+- A loop whose retail compare is `sltu` wants an `unsigned int` counter.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 

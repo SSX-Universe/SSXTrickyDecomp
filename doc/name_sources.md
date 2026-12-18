@@ -119,3 +119,4 @@ link-order position agree.
 | `tu_002555E8` | cCourseResolve_PS2 | none in SSX 3 | RTTI: Common <- PS2 <- cCourseResolve |
 | `tu_0013BAD8` | cScriptNode | none in SSX 3 | camera/object script node |
 | `tu_001C9B60` | cFogObjMan, cFogVolume, cPS2FogVolume | unconfirmed (SSX 3 has only `cGame::renderFogVolumes`) | |
+| FileParser, 0x2217D8-0x221FD8 (split across `bx/text_002214D0` and `sound/midisys`) | FileParser | SSX 3 `FileParser`; likely its own `sound/fileparser` unit | same layout and methods; the yaml split should be moved |
