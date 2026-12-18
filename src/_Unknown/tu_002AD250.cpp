@@ -52,4 +52,4 @@ INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA58);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADAA0);
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADAA8);
+INCLUDE_ASM("_Unknown/tu_002AD250", _$_11cFE3DWidget);
