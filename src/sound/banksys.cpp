@@ -29,7 +29,7 @@ cBankSys::~cBankSys()
 }
 #endif
 
-INCLUDE_ASM("sound/banksys", func_0020C680);
+INCLUDE_ASM("sound/banksys", Play2DCallback__8cBankSysP16cMonitorInstance);
 
 INCLUDE_ASM("sound/banksys", SFX_End__8cBankSys);
 

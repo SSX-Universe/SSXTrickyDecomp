@@ -34,6 +34,7 @@ public:
                                          void* pBuffer, int dataSize) = 0;
     void ASYNCSYS_QueueLoad(int userHandle, char* pFilename, int allocLocation, int memflags);
     void ASYNCSYS_Cancel(int bankID);
+    void func_00209A98(); // unnamed
     void func_00208C48();
     void ASYNCSYS_Init(unsigned int bufferSize, int memType); // allocates the load buffer
 

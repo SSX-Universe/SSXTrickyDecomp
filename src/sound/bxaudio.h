@@ -47,10 +47,28 @@ public:
     int GetClosestCamera(const cBoarder* rider);
     // Starts easing the duck level to finalLevel over time seconds (SSX 3 also applies it at once when time is 0).
     void DuckVolume(unsigned int duck, float finalLevel, float time);
+    // Sets one control's duck level and applies it (SSX 3's name, an inline).
+    void ApplyDuck(int control, float level);
+    // Steps the duck level towards its target and applies it to the ducked controls (SSX 3's name).
+    void UpdateDuck();
     // Sounds a rider causes (the rider is the one the sound is for).
     void func_002336B8(cBoarder* rider, cBoarder* opponent);
     void func_00233E10(cBoarder* rider);
     // Each picks one of three sounds by how big the value is (the first by 3 and 5, the second by 5 and 10).
+    void func_00219760(cBoarder* rider);
+    // Starts the monitor that turns the world triggers on after 250 ms (SSX 3's name).
+    void DelayMonitorTriggers();
+    // Its callback (SSX 3's name): turns the world triggers on.
+    int HandleDelayMonitorTriggers(cMonitorInstance* Inst);
+    // Plays a sound three times, at 250, 500 and 750 ms.
+    void func_002190F0();
+    void func_0021C610(cBoarder* rider);
+    void func_002337C8(cBoarder* rider);
+    int func_0021C370(cMonitorInstance* Inst); // monitor callback
+    void func_0021C0A0(cBoarder* rider, int* event, int start); // a rider's music event starts or ends
+    void func_0021C348(int* event); // starts func_0021C370 after a second for the event whose number event holds
+    void func_0021E528(cBoarder* rider);
+    void func_0021D610(int mode, float value);
     void func_00219D70(float value);
     void func_00219FC0(float value);
     // Monitor callbacks (SSX 3's names, in the order StopAllRiderSounds passes them).
@@ -75,10 +93,13 @@ public:
     void func_00218B68(cBoarder* rider);
     void func_0021C6C0();
     void func_0021CE78(const char* path);
+    void func_0021C510(const char* path);
     void func_0021CFA0(int index);
     void func_00218E28(cBoarder* rider);
     void func_0021A498(char* names);
     int func_0021A640(char* name);
+    // Loads the name'd bank 6 in the background: 1 once it is there, else -1.
+    int func_0021A548(int index);
     void func_0021CF38();
     void func_0021C9A8();
     void func_0021E4F0();
@@ -89,6 +110,10 @@ public:
     void func_00212210(float value);
     void func_002122C8();
     void func_002122E0();
+    // The rider the sounds follow: in a replay or for viewport -1 the first local one, else the viewport's (SSX 3's
+    // GetFocusRider(int viewport), Tricky's version).
+    cBoarder* GetFocusRider(int viewport);
+    void func_0020F530();
     int func_0020F510();
     int func_0021E640();
     void func_0021E648(int value);
@@ -133,7 +158,8 @@ public:
     void StopAllRiderSounds();
     void func_0021BC68();
     void func_0021BC88();
-    void func_0021BCA8(int value);
+    // Applies one of the six fixed volume presets and remembers it (SSX 3's name).
+    void SetPreset(int Preset);
     void func_0021C4D0();
     void func_0021D078();
     int func_0021D028();
@@ -143,6 +169,7 @@ public:
     int func_0021C5F0(int a, int b, int c);
     void func_0021C960();
     void func_00212680();
+    void func_002128D8();
     void func_00212960();
     // Called from the AI and the lessons with the sound system object.
     void func_00235B70();
@@ -153,6 +180,8 @@ public:
     // Called by the in-game overlays with the sound system object.
     void func_002138F0();
     void func_00213B38();
+    void func_00214428();
+    void func_00214650();
     void func_00213D60();
     void func_00213F88();
     void func_002141D0();
@@ -160,7 +189,7 @@ public:
 
     /* 0x382C */ char Unknown382C[0x4];
     /* 0x3830 */ int Unknown3830;
-    /* 0x3834 */ int Unknown3834;
+    /* 0x3834 */ int mPreset; // SSX 3's name
     /* 0x3838 */ int Unknown3838;
     /* 0x383C */ float Unknown383C;
     /* 0x3840 */ int Unknown3840;
@@ -192,12 +221,14 @@ public:
     /* 0x6E4C */ int Unknown6E4C;
     /* 0x6E50 */ int Unknown6E50;
     /* 0x6E54 */ int Unknown6E54;
-    /* 0x6E58 */ char Unknown6E58[0x6E64 - 0x6E58];
+    /* 0x6E58 */ cBoarder* Unknown6E58;
+    /* 0x6E5C */ int Unknown6E5C;
+    /* 0x6E60 */ int Unknown6E60;
     /* 0x6E64 */ int Unknown6E64;
     /* 0x6E68 */ char Unknown6E68[0x6E7C - 0x6E68];
-    /* 0x6E7C */ int Unknown6E7C;
+    /* 0x6E7C */ cBoarder* Unknown6E7C;
     /* 0x6E80 */ int Unknown6E80;
-    /* 0x6E84 */ char Unknown6E84[0x4];
+    /* 0x6E84 */ int Unknown6E84;
     /* 0x6E88 */ int Unknown6E88;
     /* 0x6E8C */ int Unknown6E8C;
     /* 0x6E90 */ int Unknown6E90;
@@ -210,7 +241,10 @@ public:
     /* 0x7428 */ int Unknown7428;
     /* 0x742C */ char Unknown742C[0x7434 - 0x742C];
     /* 0x7434 */ int Unknown7434;
-    /* 0x7438 */ char Unknown7438[0x7448 - 0x7438];
+    /* 0x7438 */ int Unknown7438; // a bank handle
+    /* 0x743C */ int Unknown743C;
+    /* 0x7440 */ float Unknown7440;
+    /* 0x7444 */ int Unknown7444;
     /* 0x7448 */ int Unknown7448;
     /* 0x744C */ int Unknown744C;
     /* 0x7450 */ int Unknown7450;
@@ -225,5 +259,11 @@ public:
 void SSXAUDIO_Init(int mode);
 // Deletes the audio system object (SSX 3's name).
 void SSXAUDIO_DeInit();
+
+inline void cBXAudio::ApplyDuck(int control, float level)
+{
+    mDuckLevel[control] = level;
+    mSoundVolume[control].appliedVolume = mSoundVolume[control].curVolume * level;
+}
 
 #endif /* SOUND_BXAUDIO_H */

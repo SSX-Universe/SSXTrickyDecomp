@@ -75,6 +75,9 @@ void func_00225FA0(void);                       // the library's callback (game 
 // Unregisters a function the library calls at 100 Hz (unnamed; 0x002D09A0).
 void func_002D09A0(void (*callback)(void));
 
+// Sets the library's master volume (unnamed; 0x002D2F90, SSX 3's SNDmastervol is the likely match).
+void func_002D2F90(int volume);
+
 // Sound memory calls (unnamed).
 int func_002D0AA0(int* address);          // returns the size of the largest free block and stores its address
 void func_002D0A80(int low, int high);     // limits the loadable range; -1 leaves a bound alone

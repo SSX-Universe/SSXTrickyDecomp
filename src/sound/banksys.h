@@ -16,6 +16,9 @@ public:
     virtual int SFX_Play2D(int Bank, int Patch);
     // Plays the current play-options level's patch and closes the level (SSX 3's name; not decompiled).
     int SFX_End();
+    // The monitor callback of a delayed 2D sound: patch mData2 of bank mData1 at volume mData3 under the volume control
+    // in mPtr (SSX 3's name; not decompiled).
+    int Play2DCallback(cMonitorInstance* Inst);
 
     /* 0xA40 */ int* mBank; // the bank of each play-options level ("mBank" is its allocation tag)
     /* 0xA44 */ int* mPatch; // the patch of each level

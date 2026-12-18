@@ -62,6 +62,7 @@ public:
     void BANK_SyncLoad(int Bank, char* Filename, int mainMemFlag);
     void BANK_DeallocMem(int Bank);
     void BANK_AsyncLoad(int Bank, char* pFilename, int memflags);
+    int BANK_Status(int Bank) { return mBank[Bank].mBankStatus; } // SSX 3's PSP name; inline
     int BANK_Used(int Bank) { return mBank[Bank].mBankStatus == USED; } // SSX 3's PSP name; inline
     int BANK_Handle(int Bank); // the bank's handle, or -1 while it isn't loaded
 
