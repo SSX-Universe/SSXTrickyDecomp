@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Generates MATCHING.md (per-function match status) and doc/progress.svg (the README graphic).
+
+Requires the per-function objects first:  ./configure.py -c --objects && ninja -j3
+(then restore the matching build with     ./configure.py -c && ninja -j3, see doc/decomp_workflow.md).
+
+For each unit it diffs obj/target against obj/current with objdiff and classifies every function as
+  Matching     the way tools/check_func.py --unit does (match_rules.compare plus check_strings), so the report
+               and the checker always agree;
+  Partial      has C++ under #ifdef SKIP_ASM that does not match yet (objdiff's percentage is shown);
+  Not started  still only an INCLUDE_ASM stub.
+Units with no source file (asm gaps between files, the SDK's crt0) are counted apart, not in the totals.
+"""
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_strings
+import match_rules
+
+ROOT = Path(__file__).resolve().parent.parent
+OBJDIFF = ROOT / "tools" / "objdiff" / "objdiff-cli-linux-x86_64"
+OBJDIFF_JSON = ROOT / "objdiff.json"
+YAML = ROOT / "config" / "us" / "ssxdvd.yaml"
+OUTPUT = ROOT / "MATCHING.md"
+GRAPHIC = ROOT / "doc" / "progress.svg"
+PLACEHOLDER_DIR = "_Unknown/"
+
+
+def diff_unit(unit, tmp):
+    """objdiff's JSON for one unit: target against the C++ build, or the target alone for a unit with no source."""
+    if "base_path" in unit:
+        cmd = [str(OBJDIFF), "diff", "-p", str(ROOT), "-u", unit["name"], "-o", tmp, "--format", "json"]
+    else:
+        cmd = [str(OBJDIFF), "diff", "-1", str(ROOT / unit["target_path"]), "-o", tmp, "--format", "json"]
+    if os.path.exists(tmp):
+        os.unlink(tmp)
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0 or not os.path.exists(tmp):
+        sys.exit(f"objdiff failed on {unit['name']}: {res.stderr or res.stdout}")
+    return json.loads(Path(tmp).read_text())
+
+
+def collect(units):
+    """[(unit, name, demangled, size, status, percent)] over every function of every code unit."""
+    retail = Path(check_strings.ELF).read_bytes()
+    tmp = tempfile.mktemp(suffix=".json")
+    rows = []
+    for unit in units:
+        if unit["name"].startswith("data/"):            # data-only splits have no code
+            continue
+        if not (ROOT / unit["target_path"]).exists():
+            sys.exit(f"{unit['target_path']} is missing: run ./configure.py -c --objects && ninja -j3")
+        has_src = "base_path" in unit
+        if has_src and not (ROOT / unit["base_path"]).exists():
+            sys.exit(f"{unit['base_path']} is missing: run ./configure.py -c --objects && ninja -j3")
+        data = diff_unit(unit, tmp)
+        secs = check_strings.sections(str(ROOT / unit["base_path"])) if has_src else None
+        right = {s["name"]: s for s in data.get("right", {}).get("symbols", []) if s.get("kind") == "SYMBOL_FUNCTION"}
+        for left in data.get("left", {}).get("symbols", []):
+            name = left.get("name")
+            if left.get("kind") != "SYMBOL_FUNCTION" or not name or name.endswith(".NON_MATCHING"):
+                continue
+            size = int(left.get("size") or 0)
+            r = right.get(name)
+            # check_func.py --unit only looks at functions the C++ defines (they have instructions)
+            if r is None or not r.get("instructions"):
+                rows.append((unit["name"], name, left.get("demangled_name"), size, "Not started", None))
+                continue
+            matched, pct, _ = match_rules.compare(left, r)
+            if matched and check_strings.wrong_literals(left, r, secs, retail):
+                matched = False
+            rows.append((unit["name"], name, left.get("demangled_name"), size,
+                         "Matching" if matched else "Partial", 100.0 if matched else pct))
+    if os.path.exists(tmp):
+        os.unlink(tmp)
+    return rows
+
+
+def descriptive_units():
+    """Unit names whose yaml line is marked `# descriptive` (a file name made up from its contents)."""
+    out = set()
+    for line in YAML.read_text().splitlines():
+        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+,\s*\w+,\s*([^\]\s]+)\s*\]\s*#.*\bdescriptive\b", line)
+        if m:
+            out.add(m.group(1))
+    return out
+
+
+def tag(unit, desc):
+    if unit.startswith(PLACEHOLDER_DIR):
+        return "placeholder"
+    return "descriptive" if unit in desc else ""
+
+
+def write_markdown(rows, kept, date, desc):
+    by_unit = defaultdict(list)
+    for unit, name, dem, size, status, mp in rows:
+        by_unit[unit].append((name, dem, size, status, mp))
+    cnt = lambda s: sum(1 for r in rows if r[4] == s)
+    total = len(rows)
+    mat, par, nst = cnt("Matching"), cnt("Partial"), cnt("Not started")
+    L = []
+    L += ["# Function matching report", ""]
+    L += ["Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. "
+          "Regenerate with the per-function build (`./configure.py -c --objects && ninja -j3`) followed by "
+          "`python3 tools/matching_report.py`, then restore the matching build with `./configure.py -c && ninja -j3`; "
+          "see [doc/decomp_workflow.md](doc/decomp_workflow.md).", ""]
+    L += [f"Snapshot as of {date}.", ""]
+    L += ["**Status definitions:**",
+          "- **Matching**: the C++ compiles to the same instructions as retail, by the rules of `tools/check_func.py` "
+          "(`tools/match_rules.py`; it also counts a function whose only differences are the retail alignment nop "
+          "after it, or the name of a data symbol that hasn't been split out yet, and fails one with a wrong string "
+          "literal).",
+          "- **Partial**: has C++ under `#ifdef SKIP_ASM`, but it doesn't match yet. The percentage is objdiff's match "
+          "score.",
+          "- **Not started**: still only an `INCLUDE_ASM` stub.", ""]
+    L += ["| | Count | % of total |", "|---|---|---|"]
+    for label, n in (("Matching", mat), ("Partial", par), ("Not started", nst)):
+        L.append(f"| {label} | {n:,} | {n / total * 100:.2f}% |")
+    L += [f"| **Total** | **{total:,}** | |", ""]
+    mb = sum(r[3] for r in rows if r[4] == "Matching")
+    tb = sum(r[3] for r in rows)
+    L += [f"Code matched: {mb:,} of {tb:,} bytes ({mb / tb * 100:.2f}%).", ""]
+    kb = sum(r[3] for r in kept)
+    L += [f"Not counted above: {len(kept):,} functions ({kb:,} bytes) in asm segments with no source file: the Sony "
+          "SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that "
+          "no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such "
+          "as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm "
+          "for good.", ""]
+    n_ph = sum(1 for u in by_unit if u.startswith(PLACEHOLDER_DIR))
+    n_desc = sum(1 for u in by_unit if u in desc)
+    ph_rows = [r for r in rows if r[0].startswith(PLACEHOLDER_DIR)]
+    L += [f"**File names:** {len(by_unit) - n_ph - n_desc} of {len(by_unit)} source files have a real name, "
+          f"{n_desc} a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and "
+          f"{n_ph} are placeholders under `src/_Unknown/` ({len(ph_rows):,} of the {total:,} functions, awaiting "
+          "proper splits).", ""]
+    L += ["## Per-file summary", ""]
+    L += ["Only files with at least one Matching or Partial function are listed; the full breakdown below has every "
+          "file. *Name*: `placeholder` is a unit under `src/_Unknown/`, `descriptive` a made-up file name.", ""]
+    L += ["| File | Name | Matching | Partial | Not started | Total |", "|---|---|---|---|---|---|"]
+    summary = []
+    for unit in sorted(by_unit):
+        it = by_unit[unit]
+        m = sum(1 for x in it if x[3] == "Matching")
+        p = sum(1 for x in it if x[3] == "Partial")
+        summary.append((unit, m, p, len(it) - m - p, len(it)))
+    for unit, m, p, n, t in sorted(summary, key=lambda x: (-(x[1] + x[2]), x[0])):
+        if m or p:
+            L.append(f"| `{unit}` | {tag(unit, desc)} | {m} | {p} | {n} | {t} |")
+    L += ["", "## Full per-file breakdown", ""]
+    L += ["Every file. Matching and Partial functions are listed individually with their match percentage; Not started "
+          "functions are only counted.", ""]
+    for unit, m, p, n, t in sorted(summary):
+        t_ = tag(unit, desc)
+        L += [f"### `{unit}`" + (f" ({t_})" if t_ else ""), "", f"{m} matching, {p} partial, {n} not started ({t} total)", ""]
+        att = [x for x in by_unit[unit] if x[3] != "Not started"]
+        if att:
+            L += ["| Function | Status | Match % | Size |", "|---|---|---|---|"]
+            for name, dem, size, status, mp in sorted(att, key=lambda x: (-x[4], x[0])):
+                L.append(f"| `{(dem or name).replace('|', chr(92) + '|')}` | {status} | {mp:.2f}% | {size} |")
+            L.append("")
+    OUTPUT.write_text("\n".join(L) + "\n")
+    print(f"Wrote {OUTPUT.name}: {mat} matching, {par} partial, {nst} not started")
+
+
+def write_graphic(rows, date, desc):
+    total = len(rows)
+    mat = sum(1 for r in rows if r[4] == "Matching")
+    par = sum(1 for r in rows if r[4] == "Partial")
+    tb = sum(r[3] for r in rows) or 1
+    mb = sum(r[3] for r in rows if r[4] == "Matching")
+    pb = sum(r[3] for r in rows if r[4] == "Partial")
+    units = {r[0] for r in rows}
+    ph = sum(1 for u in units if u.startswith(PLACEHOLDER_DIR))
+    de = sum(1 for u in units if u in desc)
+    real = len(units) - ph - de
+    width, bx, bw = 640, 24, 592
+
+    def bar(y, label, done, part, whole, detail, cls="partial", both=False):
+        dw, pw = bw * done / whole, bw * part / whole
+        pct = (done + part if both else done) / whole * 100
+        return f"""
+  <text x="{bx}" y="{y}" class="label">{label}</text>
+  <text x="{bx + bw}" y="{y}" class="pct" text-anchor="end">{pct:.2f}%</text>
+  <rect x="{bx}" y="{y + 10}" width="{bw}" height="18" rx="4" class="track"/>
+  <rect x="{bx}" y="{y + 10}" width="{dw:.1f}" height="18" rx="4" class="done"/>
+  <rect x="{bx + dw:.1f}" y="{y + 10}" width="{pw:.1f}" height="18" class="{cls}"/>
+  <text x="{bx}" y="{y + 42}" class="detail">{detail}</text>"""
+
+    height = 240
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+  <style>
+    .bg {{ fill: #0d1117; }}
+    .title {{ font: 600 18px sans-serif; fill: #e6edf3; }}
+    .sub {{ font: 12px sans-serif; fill: #8b949e; }}
+    .label {{ font: 600 14px sans-serif; fill: #e6edf3; }}
+    .pct {{ font: 600 14px sans-serif; fill: #3fb950; }}
+    .detail {{ font: 12px sans-serif; fill: #8b949e; }}
+    .track {{ fill: #21262d; }}
+    .done {{ fill: #3fb950; }}
+    .partial {{ fill: #d29922; }}
+    .created {{ fill: #388bfd; }}
+  </style>
+  <rect width="{width}" height="{height}" rx="10" class="bg"/>
+  <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
+  <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · updated {date}</text>{bar(76, "Total matching", mb, pb, tb, f"{mb:,} of {tb:,} bytes of code matched (functions in split source files)")}{bar(136, "Functions", mat, par, total, f"{mat:,} of {total:,} functions matched · {par:,} partial")}{bar(196, "Files", real, de, len(units), f"{len(units)} source files · {real} real names (green) · {de} descriptive (blue) · {ph} placeholders", "created", True)}
+</svg>
+"""
+    GRAPHIC.parent.mkdir(exist_ok=True)
+    GRAPHIC.write_text(svg)
+    print(f"Wrote {GRAPHIC.relative_to(ROOT)}")
+
+
+def main():
+    if not OBJDIFF_JSON.exists() or not (ROOT / "obj" / "target").exists() or not (ROOT / "obj" / "current").exists():
+        sys.exit("obj/target, obj/current or objdiff.json missing. Run `./configure.py -c --objects && ninja -j3` first.")
+    os.chdir(ROOT)
+    units = json.loads(OBJDIFF_JSON.read_text())["units"]
+    rows = collect(units)
+    no_src = {u["name"] for u in units if "base_path" not in u}
+    kept = [r for r in rows if r[0] in no_src]
+    rows = [r for r in rows if r[0] not in no_src]
+    date = datetime.date.today().isoformat()
+    desc = descriptive_units()
+    write_markdown(rows, kept, date, desc)
+    write_graphic(rows, date, desc)
+
+
+if __name__ == "__main__":
+    main()
