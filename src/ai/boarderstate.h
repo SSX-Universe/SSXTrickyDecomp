@@ -20,6 +20,18 @@ public:
     /* 0x10 */ char Unknown10[0x10];
 };
 
+// What the rider keeps at 0x430 (unnamed, 0x18 bytes): three halfwords and the object the game finds from them
+// (func_00260CB8, in the table D_00346488), which the replay reader looks up again when it restores the rider.
+class tAIUnknownCell {
+public:
+    /* 0x00 */ void* Unknown00;
+    /* 0x04 */ char Unknown04[0xC];
+    /* 0x10 */ unsigned short Unknown10;
+    /* 0x12 */ unsigned short Unknown12;
+    /* 0x14 */ unsigned short Unknown14;
+    /* 0x16 */ char Unknown16[2];
+};
+
 // The rider's second base (RTTI name "13cBoarderState", type-info function 0x123278), the object at 0x10 of the
 // rider (the state constructor 0x122F10 and the rider's own code reach its members as this+0x10+offset). Its
 // RTTI base is cReplayRecordHeader, whose members are listed here until that class is declared. 0x460 bytes:
@@ -27,7 +39,9 @@ public:
 // comment is the one in the state), as the units that read them through a cBoarder do.
 class cBoarderState {
 public:
-    /* 0x000 */ char Unknown010[0xC];
+    /* 0x000 */ int Unknown010; // the size of the state when written (0x450)
+    /* 0x004 */ int Unknown014; // 0xDEADBEF8 when written
+    /* 0x008 */ char Unknown018[4];
     /* 0x00C */ float Unknown1C;
     /* 0x010 */ char Unknown020[0x4];
     /* 0x014 */ float Unknown24;
@@ -60,7 +74,9 @@ public:
     /* 0x1AC */ char Unknown1BC[0x2C];
     /* 0x1D8 */ int Unknown1E8;
     /* 0x1DC */ int Unknown1EC;
-    /* 0x1E0 */ char Unknown1F0[0x150];
+    /* 0x1E0 */ char Unknown1F0[0xA0];
+    /* 0x280 */ int Unknown290; // the rider's surface type (cBXAudio::Surface)
+    /* 0x284 */ char Unknown294[0xAC];
     /* 0x330 */ int Unknown340;
     /* 0x334 */ float Unknown344;
     /* 0x338 */ int Unknown348;
@@ -80,7 +96,7 @@ public:
     /* 0x414 */ int Unknown424;
     /* 0x418 */ int Unknown428;
     /* 0x41C */ int Unknown42C;
-    /* 0x420 */ char Unknown430[0x18];
+    /* 0x420 */ tAIUnknownCell Unknown430;
     /* 0x438 */ float Unknown448;
     /* 0x43C */ int Unknown44C;
     /* 0x440 */ char Unknown450[0x10];
