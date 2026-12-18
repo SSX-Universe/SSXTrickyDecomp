@@ -1,48 +1,87 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "fe3dstates_character.h"
+#endif
+#include "fe/fe3dstates_character.h"
+#include "fe3d_char_callees.h"
+#include "realmem.h"
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00276C70);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002764A0__25cFE3DStateCharacterSelect);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00276D78);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00276E28);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__25cFE3DStateCharacterSelect);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00278598);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__25cFE3DStateCharacterSelect);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00278810);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00274F18__25cFE3DStateCharacterSelect);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00278840);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00278F60);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00275148__25cFE3DStateCharacterSelect);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002791C8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276428__25cFE3DStateCharacterSelect);
+#ifdef SKIP_ASM
+void cFE3DStateCharacterSelect::func_00276428()
+{
+    if (Unknown2E == 0) {
+        func_00262C20(D_00337C58->Unknown734->Unknown70);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002791F0);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterSelectP10cFE3DStateT1);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00279318);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterSelect);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00279468);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002764A0__25cFE3DStateCharacterModify);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00279908);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__25cFE3DStateCharacterModify);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00279A80);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__25cFE3DStateCharacterModify);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00279C10);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276418__25cFE3DStateCharacterModify);
+#ifdef SKIP_ASM
+void cFE3DStateCharacterModify::func_00276418()
+{
+    if (static_cast<cFE3DWidgetUnknown3C*>(Unknown3C)->Unknown140->Unknown0 == 0) {
+        tFE3DScene* scene = D_00337C58->Unknown734;
+        if (Unknown2E + 1 == scene->Unknown04) {
+            if (scene->UnknownF0 != 3) {
+                scene->UnknownA4->unknownSlot10(0);
+                func_00262B78(D_00337C58->Unknown734->Unknown70);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00279CA8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterModifyP10cFE3DStateT1);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00279E18);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterModify);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00279E30);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002764A0__25cFE3DStateCharacterAccept);
+#ifdef SKIP_ASM
+// 83.1%, see doc/problematic_functions.md
+cFE3DState* cFE3DStateCharacterAccept::func_002764A0()
+{
+    cFE3DStateCharacterModify* next = new ("f3stusrname", 0) cFE3DStateCharacterModify;
+    next->Unknown2D = Unknown2D;
+    next->Unknown2C = Unknown2C;
+    next->Unknown2E = Unknown2E;
+    return next;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_00279EC0);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__25cFE3DStateCharacterAccept);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027A000);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__25cFE3DStateCharacterAccept);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027A0A0);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00274EC0__25cFE3DStateCharacterAccept);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027A158);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterAcceptP10cFE3DStateT1);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027A1A8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterAccept);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_0027A240);
 
@@ -50,21 +89,41 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_0027A288);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_0027A4A8);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027A5B8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__19cFE3DStateTrickBook);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027DC58);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00275148__19cFE3DStateTrickBook);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027E008);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__19cFE3DStateTrickBook);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027E2A8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00274EC0__19cFE3DStateTrickBook);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027E338);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__19cFE3DStateTrickBook);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027E3C0);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__19cFE3DStateTrickBook);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027E5D0);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__19cFE3DStateTrickBookP10cFE3DStateT1);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0027E7F8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002763A8__19cFE3DStateTrickBook);
+#ifdef SKIP_ASM
+// 96.4%, see doc/problematic_functions.md
+void cFE3DStateTrickBook::func_002763A8()
+{
+    if (Unknown2E == 1) {
+        char index = *func_00164318(&D_0032B390, 1);
+        char* entry = func_00164330(&D_0032B390, index);
+        func_001637D0(&D_0032B390, 0);
+        func_001637D0(&D_0032B390, 1);
+        func_001635B8(&D_0032B390, 0, index, entry);
+    } else {
+        func_001637D0(&D_0032B390, 1);
+    }
+    D_0032B390.Unknown2AFC = 6;
+    D_00337C58->Unknown734->UnknownA4->unknownSlot1(-1);
+    D_00337C58->Unknown734->UnknownF0 = 3;
+    func_00274878();
+    func_00274BE0();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_0027E918);
 
@@ -78,51 +137,161 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_00284F60);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00285230);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028B968);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__22cFE3DStateRiderProfile);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028BDD0);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00275148__22cFE3DStateRiderProfile);
+#ifdef SKIP_ASM
+void cFE3DStateRiderProfile::func_00275148()
+{
+    if (Unknown54 == 0) {
+        if (func_001F9D28(D_00337C58->Unknown728)) {
+            Unknown54 = 1;
+        }
+    }
+    cFE3DState::func_00275148();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028BE20);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002764A0__22cFE3DStateRiderProfile);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028BF08);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__22cFE3DStateRiderProfile);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028C128);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__22cFE3DStateRiderProfile);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028C198);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__22cFE3DStateRiderProfile);
+#ifdef SKIP_ASM
+// 97.5%, see doc/problematic_functions.md
+void cFE3DStateRiderProfile::func_00275888()
+{
+    if (1 == Unknown54) {
+        cFE3DState::func_00275888();
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028C1B8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__22cFE3DStateRiderProfileP10cFE3DStateT1);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028C560);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__18cFE3DStateHintBook);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028C688);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__18cFE3DStateHintBook);
+#ifdef SKIP_ASM
+void cFE3DStateHintBook::func_002759A0()
+{
+    cFE3DState::func_002759A0();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028C690);
+INCLUDE_ASM("_Unknown/tu_00276C70", __21cFE3DStateCustomBoard);
+#ifdef SKIP_ASM
+cFE3DStateCustomBoard::cFE3DStateCustomBoard()
+{
+    Unknown54 = 0;
+    Unknown88 = 0;
+    Unknown8C = 0;
+    int* b = Unknown78;
+    int* a = Unknown68;
+    int n = 3;
+    do {
+        *a = 0;
+        n--;
+        *b = 0;
+        a++;
+        b++;
+    } while (n >= 0);
+    Unknown58 = 0x25;
+    Unknown5C = 0x27;
+    Unknown60 = 0x28;
+    Unknown64 = 0x29;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028C718);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__21cFE3DStateCustomBoard);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028D458);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__21cFE3DStateCustomBoard);
+#ifdef SKIP_ASM
+// 72%, see doc/problematic_functions.md
+void cFE3DStateCustomBoard::func_00274DF0()
+{
+    func_0026BB38(D_00337C58->Unknown734->Unknown50, 0);
+    func_002622C8(D_00337C58->Unknown734->Unknown70);
+    cFE3DState::func_00274DF0();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028D4C0);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276428__21cFE3DStateCustomBoard);
+#ifdef SKIP_ASM
+void cFE3DStateCustomBoard::func_00276428()
+{
+    func_0026BB38(D_00337C58->Unknown734->Unknown50, 1);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028D4D8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__21cFE3DStateCustomBoard);
+#ifdef SKIP_ASM
+// 88.3%, see doc/problematic_functions.md
+void cFE3DStateCustomBoard::func_00275888()
+{
+    int player = Unknown2E;
+    tFE3DScene* scene = D_00337C58->Unknown734;
+    func_00164318(&D_0032B390, player);
+    func_00267C20(scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12], Unknown54);
+    cFE3DState::func_00275888();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028D570);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__21cFE3DStateCustomBoardP10cFE3DStateT1);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028D5D0);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__21cFE3DStateCustomBoard);
+#ifdef SKIP_ASM
+// 63.8%, see doc/problematic_functions.md
+void cFE3DStateCustomBoard::func_002759A0()
+{
+    tFE3DScene* scene = D_00337C58->Unknown734;
+    char* value = func_00164318(&D_0032B390, Unknown2E);
+    func_00266190(scene->Unknown20[scene->Unknown7C[Unknown2E].Unknown1 % 12], *value);
+    cFE3DState::func_00275888();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_0028D668);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028D9C0);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__20cFE3DStateCustomBody);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028DBB8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__20cFE3DStateCustomBody);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028DCA0);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276428__20cFE3DStateCustomBody);
+#ifdef SKIP_ASM
+void cFE3DStateCustomBody::func_00276428()
+{
+    func_0026BCB8(D_00337C58->Unknown734->Unknown50, 1);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028DCB8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__20cFE3DStateCustomBody);
+#ifdef SKIP_ASM
+// 63.8%, see doc/problematic_functions.md
+void cFE3DStateCustomBody::func_00275888()
+{
+    tFE3DScene* scene = D_00337C58->Unknown734;
+    func_00164318(&D_0032B390, Unknown2E);
+    func_00267C48(scene->Unknown20[scene->Unknown7C[Unknown2E].Unknown1 % 12], Unknown54);
+    cFE3DState::func_00275888();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028DD50);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__20cFE3DStateCustomBodyP10cFE3DStateT1);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028DDF8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__20cFE3DStateCustomBody);
+#ifdef SKIP_ASM
+// 63.8%, see doc/problematic_functions.md
+void cFE3DStateCustomBody::func_002759A0()
+{
+    tFE3DScene* scene = D_00337C58->Unknown734;
+    char* value = func_00164318(&D_0032B390, Unknown2E);
+    func_00266190(scene->Unknown20[scene->Unknown7C[Unknown2E].Unknown1 % 12], *value);
+    cFE3DState::func_00275888();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_0028DE90);
 
@@ -150,54 +319,144 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E0A0);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E0B8);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E108);
+INCLUDE_ASM("_Unknown/tu_00276C70", _$_20cFE3DStateCustomBody);
+#ifdef SKIP_ASM
+cFE3DStateCustomBody::~cFE3DStateCustomBody()
+{
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E120);
+INCLUDE_ASM("_Unknown/tu_00276C70", __20cFE3DStateCustomBody);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", __tf20cFE3DStateCustomBody);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E1A8);
+INCLUDE_ASM("_Unknown/tu_00276C70", _$_21cFE3DStateCustomBoard);
+#ifdef SKIP_ASM
+cFE3DStateCustomBoard::~cFE3DStateCustomBoard()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", __tf21cFE3DStateCustomBoard);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E210);
+INCLUDE_ASM("_Unknown/tu_00276C70", _$_18cFE3DStateHintBook);
+#ifdef SKIP_ASM
+cFE3DStateHintBook::~cFE3DStateHintBook()
+{
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E228);
+INCLUDE_ASM("_Unknown/tu_00276C70", __18cFE3DStateHintBook);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", __tf18cFE3DStateHintBook);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E2B0);
+INCLUDE_ASM("_Unknown/tu_00276C70", _$_22cFE3DStateRiderProfile);
+#ifdef SKIP_ASM
+cFE3DStateRiderProfile::~cFE3DStateRiderProfile()
+{
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E2C8);
+INCLUDE_ASM("_Unknown/tu_00276C70", __22cFE3DStateRiderProfile);
+#ifdef SKIP_ASM
+cFE3DStateRiderProfile::cFE3DStateRiderProfile()
+{
+    Unknown54 = 0;
+    Unknown4EC = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", __tf22cFE3DStateRiderProfile);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E358);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E358__19cFE3DStateTrickBook);
+#ifdef SKIP_ASM
+int cFE3DStateTrickBook::func_0028E358()
+{
+    return UnknownF4;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E360);
+INCLUDE_ASM("_Unknown/tu_00276C70", _$_19cFE3DStateTrickBook);
+#ifdef SKIP_ASM
+cFE3DStateTrickBook::~cFE3DStateTrickBook()
+{
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E3B0);
+INCLUDE_ASM("_Unknown/tu_00276C70", __19cFE3DStateTrickBook);
+#ifdef SKIP_ASM
+cFE3DStateTrickBook::cFE3DStateTrickBook()
+    : Unknown54(0), Unknown58(0), Unknown5C(0), Unknown60(-1), Unknown64(-1)
+{
+    UnknownF4 = 0;
+    UnknownF8 = 0;
+    UnknownFC = 0;
+    Unknown100 = 0;
+    Unknown104 = 0;
+    Unknown108 = 0;
+    Unknown10C = 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E420);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276430__19cFE3DStateTrickBook);
+#ifdef SKIP_ASM
+int cFE3DStateTrickBook::func_00276430()
+{
+    return 7;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", __tf19cFE3DStateTrickBook);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E478);
+INCLUDE_ASM("_Unknown/tu_00276C70", _$_25cFE3DStateCharacterAccept);
+#ifdef SKIP_ASM
+cFE3DStateCharacterAccept::~cFE3DStateCharacterAccept()
+{
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E490);
+INCLUDE_ASM("_Unknown/tu_00276C70", __25cFE3DStateCharacterAccept);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E4C8);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276430__25cFE3DStateCharacterAccept);
+#ifdef SKIP_ASM
+int cFE3DStateCharacterAccept::func_00276430()
+{
+    return 5;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", __tf25cFE3DStateCharacterAccept);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E520);
+INCLUDE_ASM("_Unknown/tu_00276C70", _$_25cFE3DStateCharacterModify);
+#ifdef SKIP_ASM
+cFE3DStateCharacterModify::~cFE3DStateCharacterModify()
+{
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E538);
+INCLUDE_ASM("_Unknown/tu_00276C70", __25cFE3DStateCharacterModify);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E570);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276430__25cFE3DStateCharacterModify);
+#ifdef SKIP_ASM
+int cFE3DStateCharacterModify::func_00276430()
+{
+    return 6;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00276C70", __tf25cFE3DStateCharacterModify);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E5C8);
+INCLUDE_ASM("_Unknown/tu_00276C70", _$_25cFE3DStateCharacterSelect);
+#ifdef SKIP_ASM
+cFE3DStateCharacterSelect::~cFE3DStateCharacterSelect()
+{
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_0028E5E0);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_00276430__25cFE3DStateCharacterSelect);
+#ifdef SKIP_ASM
+int cFE3DStateCharacterSelect::func_00276430()
+{
+    return 4;
+}
+#endif
