@@ -56,6 +56,17 @@ public:
     /* 0x38 */ // vtable pointer
 };
 
+// The PS2 pad (size 0x1C0). Declared for the pad cache's constructor; the rest of the class is still asm.
+class cPS2Device : public cPadDevice {
+public:
+    cPS2Device(int port, int slot, int a, int b);
+    virtual int GetInputBufferSize();
+    virtual void Read(void* buffer);
+    virtual void ConvertToBxFormat(void* buffer);
+
+    /* 0x3C */ char Unknown3C[0x1C0 - 0x3C];
+};
+
 // Buffers pad input between frames. Only the members used by decompiled code are declared.
 class cPadCache {
 public:

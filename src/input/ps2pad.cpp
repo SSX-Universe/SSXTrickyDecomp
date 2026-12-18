@@ -1,5 +1,6 @@
 #include "common.h"
 #include "input/padcache.h"
+#include "realmem.h"
 
 // Pad button masks to the key they type, plain and with a shoulder button held (0x3600).
 struct tPadKey {
@@ -29,6 +30,23 @@ static const tPadKey D_003857C0[14] = {
 void func_0014A040(void* block);
 
 INCLUDE_ASM("input/ps2pad", __9cPadCache);
+#ifdef SKIP_ASM
+// 83.8%, see doc/problematic_functions.md
+cPadCache::cPadCache()
+{
+    NumPads = 0;
+    Pads[NumPads++] = new ("PS2joypad0", 0x40) cPS2Device(0, 0, 1, 1);
+    Pads[NumPads++] = new ("PS2joypad1", 0x40) cPS2Device(1, 0, 1, 1);
+    NumFrames = 8;
+    InputSize = 0;
+    for (int i = 0; i < NumPads; i++) {
+        InputSize += Pads[i]->GetInputBufferSize();
+    }
+    Buffer = new ("InputCache", 0) char[InputSize * NumFrames];
+    Unknown10 = 0;
+    Unknown0C = 0;
+}
+#endif
 
 INCLUDE_ASM("input/ps2pad", purge__9cPadCache);
 #ifdef SKIP_ASM

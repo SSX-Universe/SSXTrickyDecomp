@@ -233,14 +233,15 @@ cMenuItem* cMenu::getFocusItem()
 
 INCLUDE_ASM("util/menu", onGainFocus__5cMenuP8cMenuSys);
 #ifdef SKIP_ASM
-// 82%, see doc/problematic_functions.md
 void cMenu::onGainFocus(cMenuSys* menuSys)
 {
     MenuSys = menuSys;
-    if (FocusItem >= NumItems) {
+    int focus = FocusItem;
+    if (focus >= NumItems) {
         FocusItem = NumItems - 1;
+        focus = FocusItem;
     }
-    Items[FocusItem]->gainFocus(MIGF_FromOutside);
+    Items[focus]->gainFocus(MIGF_FromOutside);
     checkFocus();
 }
 #endif

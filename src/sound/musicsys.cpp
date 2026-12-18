@@ -36,7 +36,7 @@ extern cMusicSys* D_00343150;
 
 INCLUDE_ASM("sound/musicsys", func_00222FE8__Fii);
 #ifdef SKIP_ASM
-// 87.6%, see doc/problematic_functions.md
+// 97.3%, see doc/problematic_functions.md
 int func_00222FE8(int index, int file)
 {
     int handle = -1;
@@ -47,7 +47,8 @@ int func_00222FE8(int index, int file)
         return -0x27;
     }
     if (func_002D0F98(&handle, buffer) == 7) {
-        void* block = func_002CCF98("PATHXbkh", func_002D1428(handle), 0);
+        int size = func_002D1428(handle);
+        void* block = func_002CCF98("PATHXbkh", size, 0);
         if (block) {
             func_002D1448(block, handle);
             *slotBuffer = block;
@@ -129,7 +130,6 @@ int func_00223420(int index)
 
 INCLUDE_ASM("sound/musicsys", func_00223450__Fi);
 #ifdef SKIP_ASM
-// 91%, see doc/problematic_functions.md
 void func_00223450(int index)
 {
     tPathSlot* slot = &D_00343158[index];
@@ -141,20 +141,19 @@ void func_00223450(int index)
     } else {
         func_002D28A8(slot->Handle);
     }
-    slot->Buffer = 0;
-    slot->Pending = -1;
     slot->Handle = -1;
     slot->Stream = -1;
     slot->Request = -1;
     slot->Unknown0C = -1;
+    slot->Pending = -1;
     slot->IsBank = 0;
     slot->Stopped = 0;
+    slot->Buffer = 0;
 }
 #endif
 
 INCLUDE_ASM("sound/musicsys", func_002234E0__Fi);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 int func_002234E0(int index)
 {
     tPathSlot* slot = &D_00343158[index];
@@ -178,10 +177,10 @@ int func_002234E0(int index)
     if (result < 0 || request.state == 3) {
         return 1;
     }
-    if (request.state != 2) {
-        return 0;
+    if (request.state == 2 && request.timebuffered >= request.timetoend) {
+        return 1;
     }
-    return request.timebuffered >= request.timetoend;
+    return 0;
 }
 #endif
 

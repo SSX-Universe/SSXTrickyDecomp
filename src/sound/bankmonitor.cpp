@@ -1,7 +1,18 @@
 #include "common.h"
 #include "sound/bankmonitor.h"
+#include "realmem.h"
 
 INCLUDE_ASM("sound/bankmonitor", __12cBankMonitori14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+cBankMonitor::cBankMonitor(int MaxBanks, eSOUNDDEF_MODE audioMode)
+    : cMonitor(MaxBanks, audioMode)
+{
+    mReEntry = 0;
+    mDopplerEnable = 1;
+    mPositionalEnable = 1;
+    mBankMonitorInstance = new ("mBankMonitorInstance", 0) cBankMonitorInstance[64];
+}
+#endif
 
 INCLUDE_ASM("sound/bankmonitor", _$_12cBankMonitor);
 
