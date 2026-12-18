@@ -36,16 +36,17 @@ public:
     virtual void unknownSlot12();
     virtual void unknownSlot13(const t4Vector& value);
     virtual int unknownSlot18();
-    virtual void unknownSlot28();
+    virtual int unknownSlot28(const int* message);
     virtual void unknownSlot29(int value);
-    virtual void unknownSlot36();
-    virtual void unknownSlot37();
+    virtual void unknownSlot36(t3Vector* min, t3Vector* max);
+    virtual void unknownSlot37(t4Vector* out);
     virtual void unknownSlot39();
     virtual void unknownSlot40(cListNode* pNode);
     virtual void unknownSlot41();
     virtual void unknownSlot42();
     virtual void unknownSlot43(int index);
 
+    void func_0026D8C8();
     cListNode* func_0026E538(cListNode* pNode);
     cListNode* func_0026E5C8(cListNode* pNode);
     void func_0026F678(int value);

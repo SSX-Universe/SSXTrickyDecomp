@@ -1,12 +1,17 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "fe3dstate.h"
+#endif
+#include "fe/fe3dstate.h"
+#include "realmem.h"
 
-INCLUDE_ASM("_Unknown/tu_00269388", func_00269388);
+INCLUDE_ASM("_Unknown/tu_00269388", _$_20cListFE3DGetExtentOp);
 
-INCLUDE_ASM("_Unknown/tu_00269388", func_00269390);
+INCLUDE_ASM("_Unknown/tu_00269388", _$_18cListFE3DOnInputOp);
 
 INCLUDE_ASM("_Unknown/tu_00269388", _$_17cListFE3DFormatOp);
 
-INCLUDE_ASM("_Unknown/tu_00269388", func_002693A0);
+INCLUDE_ASM("_Unknown/tu_00269388", _$_25cListFE3DUpdateActivityOp);
 
 INCLUDE_ASM("_Unknown/tu_00269388", _$_24cListFE3DResetActivityOp);
 
@@ -33,26 +38,104 @@ INCLUDE_ASM("_Unknown/tu_00269388", __tf17cListFE3DRenderOp);
 INCLUDE_ASM("_Unknown/tu_00269388", _$_17cListFE3DRenderOp);
 
 INCLUDE_ASM("_Unknown/tu_00269388", _$_13cListOperator);
+#ifdef SKIP_ASM
+cListOperator::~cListOperator()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00269388", __tf13cListOperator);
 
-INCLUDE_ASM("_Unknown/tu_00269388", func_002695C8);
+INCLUDE_ASM("_Unknown/tu_00269388", func_002695C8__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_002695C8(void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00269388", func_00269608);
 
-INCLUDE_ASM("_Unknown/tu_00269388", func_00269620);
+INCLUDE_ASM("_Unknown/tu_00269388", onListNode__20cListFE3DGetExtentOpP9cListNode);
+#ifdef SKIP_ASM
+// 96.3%, see doc/problematic_functions.md
+void* cListFE3DGetExtentOp::onListNode(cListNode* pNode)
+{
+    cFE3DWidget* widget = static_cast<cFE3DWidget*>(pNode);
+    if (widget->Unknown14) {
+        t3Vector low;
+        t3Vector high;
+        widget->unknownSlot36(&low, &high);
+        t3Vector* min = Unknown4;
+        if (low.Vector.X < min->Vector.X) {
+            min->Vector.X = low.Vector.X;
+        }
+        if (low.Vector.Y < min->Vector.Y) {
+            min->Vector.Y = low.Vector.Y;
+        }
+        if (low.Vector.Z < min->Vector.Z) {
+            min->Vector.Z = low.Vector.Z;
+        }
+        t3Vector* max = Unknown8;
+        if (max->Vector.X < high.Vector.X) {
+            max->Vector.X = high.Vector.X;
+        }
+        if (max->Vector.Y < high.Vector.Y) {
+            max->Vector.Y = high.Vector.Y;
+        }
+        if (max->Vector.Z < high.Vector.Z) {
+            max->Vector.Z = high.Vector.Z;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00269388", __tf20cListFE3DGetExtentOp);
 
-INCLUDE_ASM("_Unknown/tu_00269388", func_00269758);
+INCLUDE_ASM("_Unknown/tu_00269388", onListNode__18cListFE3DOnInputOpP9cListNode);
+#ifdef SKIP_ASM
+void* cListFE3DOnInputOp::onListNode(cListNode* pNode)
+{
+    cFE3DWidget* widget = static_cast<cFE3DWidget*>(pNode);
+    if (widget->unknownSlot28(Unknown4)) {
+        return widget;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00269388", __tf18cListFE3DOnInputOp);
 
-INCLUDE_ASM("_Unknown/tu_00269388", func_002697E8);
+INCLUDE_ASM("_Unknown/tu_00269388", onListNode__17cListFE3DFormatOpP9cListNode);
+#ifdef SKIP_ASM
+void* cListFE3DFormatOp::onListNode(cListNode* pNode)
+{
+    static_cast<cFE3DWidget*>(pNode)->unknownSlot39();
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00269388", __tf17cListFE3DFormatOp);
 
-INCLUDE_ASM("_Unknown/tu_00269388", func_00269868);
+INCLUDE_ASM("_Unknown/tu_00269388", onListNode__25cListFE3DUpdateActivityOpP9cListNode);
+#ifdef SKIP_ASM
+void* cListFE3DUpdateActivityOp::onListNode(cListNode* pNode)
+{
+    static_cast<cFE3DWidget*>(pNode)->unknownSlot8();
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00269388", __tf25cListFE3DUpdateActivityOp);
 

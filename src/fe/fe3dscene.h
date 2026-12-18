@@ -41,7 +41,7 @@ public:
     virtual void unknownSlot6();
     virtual void unknownSlot7();
     virtual void unknownSlot8();
-    virtual void unknownSlot9();
+    virtual void unknownSlot9(int value);
     virtual void unknownSlot10(int value);
     virtual void unknownSlot11();
     virtual void unknownSlot12(int value);

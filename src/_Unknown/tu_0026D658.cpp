@@ -1,4 +1,5 @@
 #include "fe/fe3dmenu.h"
+#include "fe/fe3dstates_character.h"
 
 INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot40__9cFE3DMenuP9cListNode);
 #ifdef SKIP_ASM
@@ -10,7 +11,7 @@ void cFE3DMenu::unknownSlot40(cListNode* pNode)
 
 INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot39__9cFE3DMenu);
 
-INCLUDE_ASM("_Unknown/tu_0026D658", func_0026D8C8);
+INCLUDE_ASM("_Unknown/tu_0026D658", func_0026D8C8__9cFE3DMenu);
 
 INCLUDE_ASM("_Unknown/tu_0026D658", func_0026DD60);
 
@@ -59,8 +60,74 @@ cListNode* cFE3DMenu::func_0026E5C8(cListNode* pNode)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot41__9cFE3DMenu);
+#ifdef SKIP_ASM
+// 97.4%, see doc/problematic_functions.md
+void cFE3DMenu::unknownSlot41()
+{
+    cListNode* node;
+    if (Unknown13C) {
+        node = func_0026E5C8(Unknown140);
+    } else {
+        node = func_0026E538(Unknown140);
+    }
+    if (node == Unknown140) {
+        if (D_00337C58->Unknown734) {
+            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown110[0]);
+        }
+        return;
+    }
+    if (D_00337C58->Unknown734) {
+        D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown110[1]);
+    }
+    Unknown140->unknownSlot29(0);
+    if (Unknown0EC) {
+        Unknown0EC->func_002758C0(Unknown140, static_cast<cFE3DWidget*>(node));
+    }
+    cFE3DThing* thing = Unknown14C;
+    Unknown140 = static_cast<cFE3DWidget*>(node);
+    if (thing) {
+        thing->unknownSlot7();
+        thing->unknownSlot3(1);
+    }
+    func_0026D8C8();
+    Unknown140->unknownSlot29(1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot42__9cFE3DMenu);
+#ifdef SKIP_ASM
+// 97.4%, see doc/problematic_functions.md
+void cFE3DMenu::unknownSlot42()
+{
+    cListNode* node;
+    if (Unknown13C) {
+        node = func_0026E538(Unknown140);
+    } else {
+        node = func_0026E5C8(Unknown140);
+    }
+    if (node == Unknown140) {
+        if (D_00337C58->Unknown734) {
+            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown110[0]);
+        }
+        return;
+    }
+    if (D_00337C58->Unknown734) {
+        D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown110[1]);
+    }
+    Unknown140->unknownSlot29(0);
+    if (Unknown0EC) {
+        Unknown0EC->func_002758C0(Unknown140, static_cast<cFE3DWidget*>(node));
+    }
+    cFE3DThing* thing = Unknown148;
+    Unknown140 = static_cast<cFE3DWidget*>(node);
+    if (thing) {
+        thing->unknownSlot7();
+        thing->unknownSlot3(1);
+    }
+    func_0026D8C8();
+    Unknown140->unknownSlot29(1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot5__9cFE3DMenu);
 #ifdef SKIP_ASM
@@ -150,6 +217,19 @@ int cFE3DMenu::unknownSlot18()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0026D658", unknownSlot29__9cFE3DMenui);
+#ifdef SKIP_ASM
+void cFE3DMenu::unknownSlot29(int value)
+{
+    cFE3DWidget::unknownSlot29(value);
+    if (Unknown140) {
+        Unknown140->unknownSlot29(value);
+        if (value) {
+            Unknown0EC->func_002758C0(0, Unknown140);
+        }
+    }
+    func_002AD988();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0026D658", func_0026F5C0);
 

@@ -3,6 +3,14 @@
 
 #include "ui/uidef.h"
 
+// Inline functions have out-of-line copies in _Unknown/tu_002AD250 (#pragma implementation in the .cpp).
+#pragma interface
+
+class cFE3DState;
+
+// The message record the front end builds and hands to slot 28 of a widget (word 0 is the type, 0x3C a flag, 0x40 a value).
+extern int D_00347E10[];
+
 // The front end's 3D classes: the state base class every menu screen derives from, and the widget classes the
 // screens build. There is no counterpart in SSX 3 (its front end is the 2D cUIState/cFEState set), so the member
 // and virtual names are placeholders; the class names, bases and slot counts come from the RTTI.
@@ -15,23 +23,95 @@ public:
     virtual ~cFE3DWidget();
     virtual void unknownSlot5();
     virtual void unknownSlot7();
-    virtual void unknownSlot28();
-    virtual void unknownSlot29(int value);
-    virtual void unknownSlot30();
-    virtual void unknownSlot31();
-    virtual void unknownSlot32();
-    virtual void unknownSlot33();
-    virtual void unknownSlot34();
-    virtual void unknownSlot35();
-    virtual void unknownSlot36();
+    virtual int unknownSlot15();
+    virtual int unknownSlot28(const int* message);
+    virtual void unknownSlot29(int value)
+    {
+        Unknown0A0 = value;
+        func_002AD988();
+    }
+    virtual void unknownSlot30(int value)
+    {
+        Unknown0A4 = value;
+        func_002AD988();
+    }
+    virtual void unknownSlot31(int value)
+    {
+        Unknown0A8 = value;
+        func_002AD988();
+    }
+    virtual void unknownSlot32(const tVec4F& value);
+    virtual void unknownSlot33(const tVec4F& value);
+    virtual void unknownSlot34(const tVec4F& value);
+    virtual void unknownSlot35(const tVec4F& value);
+    virtual void unknownSlot36(t3Vector* min, t3Vector* max);
     virtual void unknownSlot37(t4Vector* out);
     virtual void unknownSlot38(const t4Vector& value);
     virtual void unknownSlot39();
 
+    // Sets the widget's colour from its active and selected flags (unless it is running its 5th transition).
+    void func_002AD988()
+    {
+        if (Unknown10 && Unknown20 == 5) {
+            return;
+        }
+        if (Unknown0A0) {
+            if (Unknown0A8) {
+                unknownSlot9(Unknown0AC);
+            } else {
+                unknownSlot9(Unknown0DC);
+            }
+        } else if (Unknown0A8) {
+            unknownSlot9(Unknown0BC);
+        } else {
+            unknownSlot9(Unknown0CC);
+        }
+    }
+    cFE3DState* func_002AD7E0();
+    void func_002AD7E8(float x, float y, float z, float w);
+    int func_002ADA38();
+    int func_002ADA40();
+    int func_002ADA48();
+    int func_002ADA50();
+    void func_002ADA58(int type, int value);
+
     /* 0xA0 */ int Unknown0A0;
     /* 0xA4 */ int Unknown0A4;
-    /* 0xA8 */ char Unknown0A8[0x58];
+    /* 0xA8 */ int Unknown0A8;
+    /* 0xAC */ tVec4F Unknown0AC;
+    /* 0xBC */ tVec4F Unknown0BC;
+    /* 0xCC */ tVec4F Unknown0CC;
+    /* 0xDC */ tVec4F Unknown0DC;
+    /* 0xEC */ cFE3DState* Unknown0EC;
+    /* 0xF0 */ int Unknown0F0;
+    /* 0xF4 */ char Unknown0F4[0xC];
     /* 0x100 */ t4Vector Unknown100; // size of the widget (slot 37 returns it, slot 38 sets it)
+};
+
+// Operators the front end runs over its widgets. Each calls one virtual slot of the widget on every node.
+class cListFE3DGetExtentOp : public cListOperator {
+public:
+    virtual void* onListNode(cListNode* pNode);
+
+    /* 0x4 */ t3Vector* Unknown4; // lower corner of the extent so far
+    /* 0x8 */ t3Vector* Unknown8; // upper corner
+};
+
+class cListFE3DOnInputOp : public cListOperator {
+public:
+    virtual void* onListNode(cListNode* pNode);
+
+    /* 0x4 */ const int* Unknown4; // the message handed to slot 28
+};
+
+class cListFE3DFormatOp : public cListOperator {
+public:
+    virtual void* onListNode(cListNode* pNode);
+};
+
+class cListFE3DUpdateActivityOp : public cListOperator {
+public:
+    virtual void* onListNode(cListNode* pNode);
 };
 
 // A widget that holds a list of widgets (the retail class has 40 slots). Size 0x134.
