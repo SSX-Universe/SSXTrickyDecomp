@@ -194,6 +194,11 @@ More levers that matched partials here:
 - Indexing a table with a call (`row[(f() & 3) * 4]`) keeps retail's order when the row pointer is a local
   computed first.
 - A `float` member zeroed with `sw $0` looks like an int store: check its other users before typing it.
+- `#pragma interface` stops every class in that header from emitting its vtable in other units, so give a
+  class whose inline copies you need its own header (`ai/airefman.h`) instead of adding the pragma to a
+  shared one.
+- `new ("tag", 0x10) T(a, b)` reproduces `REAL__MEM_alloc` with the flag, the memset and a null-checked
+  conversion to a second base.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
