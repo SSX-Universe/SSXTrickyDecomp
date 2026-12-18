@@ -3,22 +3,77 @@
 
 #include "common.h"
 
-// A pad as the menu system reads it. Only the members used by decompiled code are declared.
+// A pad as the menu system reads it. The vtable pointer sits at 0x38 (GCC 2.x layout). Virtuals are in the order
+// of the retail vtable; slots 8-10 are pure here and filled in by cPS2Device (cPS2Device::GetInputBufferSize,
+// ::Read, ::ConvertToBxFormat in the upstream names). Only the members used by decompiled code are declared.
 class cPadDevice {
 public:
-    /* 0x00 */ char Unknown00[0x10];
+    cPadDevice();
+    virtual ~cPadDevice();
+    virtual int func_0017AA68();
+    virtual float func_0017AA70();
+    virtual void func_0017AA58(int a, int b);
+    virtual void func_0017AA60(int a, float b);
+    virtual void func_0017AA90();
+    virtual void func_0017AA88();
+    virtual void func_0017AA80();
+    virtual int GetInputBufferSize() = 0;
+    virtual void Read(void* buffer) = 0;
+    virtual void ConvertToBxFormat(void* buffer) = 0;
+
+    void func_0017A958();
+    void func_0017AA98(int value);
+    void func_0017AAA0();
+    void func_0017AAB8(int mask);
+    void func_0017AAD0();
+    int func_0017AAD8();
+    float func_0017AAE0();
+    float func_0017AAE8();
+    float func_0017AAF0();
+    float func_0017AAF8();
+    float func_0017AB00();
+    float func_0017AB08();
+    int func_0017AB10();
+    int func_0017AB28();
+    int func_0017AB40();
+    int func_0017AB48();
+    int func_0017AB50();
+
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08; // set to 1 by the constructor
+    /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10;
-    /* 0x14 */ char Unknown14[0x18];
+    /* 0x14 */ float Unknown14;
+    /* 0x18 */ float Unknown18;
+    /* 0x1C */ float Unknown1C;
+    /* 0x20 */ float Unknown20;
+    /* 0x24 */ float Unknown24;
+    /* 0x28 */ float Unknown28;
     /* 0x2C */ int Unknown2C;
+    /* 0x30 */ int Unknown30; // -1 after construction
+    /* 0x34 */ int Unknown34;
+    /* 0x38 */ // vtable pointer
 };
 
 // Buffers pad input between frames. Only the members used by decompiled code are declared.
 class cPadCache {
 public:
+    cPadCache();
+    void purge();
+    void func_0017A658();
+    void ReadPads();
+    int GetInputs();
     cPadDevice* GetPad(int pad);
     int func_0017A840(int* pad);
+    int func_0017A898(int pad);
+    void func_0017A8B0();
 
-    /* 0x00 */ char Unknown00[0x14];
+    /* 0x00 */ char* Buffer;
+    /* 0x04 */ int InputSize; // bytes of one frame, summed over the pads
+    /* 0x08 */ unsigned int NumFrames;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int Unknown10;
     /* 0x14 */ int NumPads;
     /* 0x18 */ cPadDevice* Pads[4];
 };

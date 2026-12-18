@@ -1,0 +1,65 @@
+#ifndef INPUT_INPUT_H
+#define INPUT_INPUT_H
+
+#include "common.h"
+#include "input/padcache.h"
+
+// Reads one pad through tables of button masks, set up from a text file. The vtable pointer sits at the end
+// (0x270, GCC 2.x layout; the object is 0x274 bytes). Only the members used by decompiled code are declared.
+class cInput {
+public:
+    // Virtual slots in the order of the retail vtable; each takes an index into the tables.
+    virtual int func_00179860(int index);
+    virtual int func_00179890(int index);
+    virtual int func_001798C8(int index);
+    virtual int func_00179900(int index);
+
+    float func_00179940(int index);
+
+    /* 0x000 */ cPadDevice* Pad;
+    /* 0x004 */ unsigned int Values[41]; // -1: unused
+    /* 0x0A8 */ int Masks[41];
+    /* 0x14C */ struct {
+        int Flags;
+        int Inverted;
+    } Axes[36];
+    /* 0x26C */ char Unknown26C[4];
+    /* 0x270 */ // vtable pointer
+};
+
+// A pair of values read from a config text file.
+struct tInputPair {
+    int First;
+    int Second;
+};
+
+// Reads the pad config text: entries of button names turned into masks (unnamed). Only the members used by
+// decompiled code are declared.
+class cInputParserUnknown {
+public:
+    int func_00179E60(const char* names);
+    void func_00179FB0(const char* first, const char* second);
+    int func_0017A018(int index);
+    int func_0017A028(int index);
+    void func_0017A038(const char* first, const char* second);
+    void func_0017A0A0(const char* first, const char* second);
+    int func_0017A108(int index);
+    int func_0017A118(int index);
+    int func_0017A128(int index);
+    int func_0017A138(int index);
+    int func_0017A148();
+    int func_00179D98(const char* name);
+    int func_0017A1A8();
+    int func_0017A208();
+
+    /* 0x00 */ const char* Text;
+    /* 0x04 */ int Remaining; // characters left in Text
+    /* 0x08 */ int NumA;
+    /* 0x0C */ int NumB;
+    /* 0x10 */ int NumC;
+    /* 0x14 */ tInputPair A[14];
+    /* 0x84 */ tInputPair B[15];
+    /* 0xFC */ tInputPair C[10];
+};
+
+#endif /* INPUT_INPUT_H */
