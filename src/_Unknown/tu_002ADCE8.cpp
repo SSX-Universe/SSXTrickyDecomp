@@ -310,7 +310,7 @@ INCLUDE_ASM("_Unknown/tu_002ADCE8", func_002B3300);
 
 INCLUDE_ASM("_Unknown/tu_002ADCE8", func_002B3350);
 
-INCLUDE_ASM("_Unknown/tu_002ADCE8", func_002B3358);
+INCLUDE_ASM("_Unknown/tu_002ADCE8", _$_11cFE3DWEntry);
 
 INCLUDE_ASM("_Unknown/tu_002ADCE8", func_002B33A0);
 
