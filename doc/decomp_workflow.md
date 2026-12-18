@@ -158,6 +158,13 @@ More levers that matched partials here:
   filler member for the padding.
 - A while loop that skips sentinel/unselectable list entries with wrap-around: `while (isSentinel() || !x || y)`
   with the body re-testing `isSentinel` (cFE3DMenu next/previous).
+- To find a helper's `this`, read the call's delay slot: `addiu a0, a0, 0x70` there means the helper belongs to
+  the object embedded at 0x70, not to the outer class.
+- `bnezl` with the store in its delay slot comes from `if (!f()) return 0; x = 0; return 1;`; the nested
+  `if (f()) { x = 0; return 1; } return 0;` gives `beqz`.
+- Several headers still declare the app global `D_00337C58` with different placeholder types (ai.h,
+  padcache.h, the FE3D and loading-screen headers), so some units can't include both; unifying them in
+  `bx/appman.h` is pending.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
