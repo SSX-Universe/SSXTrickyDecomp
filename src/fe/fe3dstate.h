@@ -24,13 +24,14 @@ public:
     virtual void unknownSlot34();
     virtual void unknownSlot35();
     virtual void unknownSlot36();
-    virtual void unknownSlot37();
-    virtual void unknownSlot38();
+    virtual void unknownSlot37(t4Vector* out);
+    virtual void unknownSlot38(const t4Vector& value);
     virtual void unknownSlot39();
 
     /* 0xA0 */ int Unknown0A0;
     /* 0xA4 */ int Unknown0A4;
-    /* 0xA8 */ char Unknown0A8[0x68];
+    /* 0xA8 */ char Unknown0A8[0x58];
+    /* 0x100 */ t4Vector Unknown100; // size of the widget (slot 37 returns it, slot 38 sets it)
 };
 
 // A widget that holds a list of widgets (the retail class has 40 slots). Size 0x134.
