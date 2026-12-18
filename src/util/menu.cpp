@@ -7,6 +7,8 @@
 #include "bx/appman.h"
 #include "stdio.h"
 
+INCLUDE_ASM("util/menu", __9cMenuItemi);
+
 INCLUDE_ASM("util/menu", _$_9cMenuItem);
 #ifdef SKIP_ASM
 cMenuItem::~cMenuItem()

@@ -190,3 +190,14 @@ code and the loading screens in one unit; needs a boundary split), `tu_0023B520`
 `tu_002AD250`/`tu_00269388`/`tu_0026FAA0` (cFE3DWidget's own code and the list operators in three units).
 
 `cBoarderHandler` (was `cAIUnknown5AE0`, the object at rider+0x5AE0) comes from its type-info function at 0x11F628 (string "15cBoarderHandler"), which `tools/rtti_verify.py` had left out; its `cBxObjNode` sits at 0x82C.
+
+### Split pass 2 (2026-12-19)
+
+| Old unit | File | Name | Evidence |
+|---|---|---|---|
+| `tu_0022BE18` | `src/sound/icepick/worldtriggermanager.cpp` | SSX 3 path | allocation tag "WorldTriggerManager" (`gWorldTriggerManager`, 0x4448 bytes), `LoadTriggerInfo` and `MonitorTriggers` with SSX 3's jobs |
+
+Boundary changes: `sound/icepick/worldtriggermanager` now also takes the asm gap 0x22E1B8-0x22E550 (12
+functions, including `MonitorTriggers` and the probable state reset `func_0022E360`); `util/menu` now starts at
+0x1889B8 with `cMenuItem`'s constructor, which was a one-function gap before it.
+

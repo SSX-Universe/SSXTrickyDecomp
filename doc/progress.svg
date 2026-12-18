@@ -19,17 +19,17 @@
   <rect x="24" y="86" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="86" width="38.8" height="18" rx="4" class="done"/>
   <rect x="62.8" y="86" width="20.4" height="18" class="partial"/>
-  <text x="24" y="118" class="detail">105,240 of 1,606,328 bytes of code matched (functions in split source files)</text>
+  <text x="24" y="118" class="detail">105,240 of 1,607,280 bytes of code matched (functions in split source files)</text>
   <text x="24" y="136" class="label">Functions</text>
-  <text x="616" y="136" class="pct" text-anchor="end">30.53%</text>
+  <text x="616" y="136" class="pct" text-anchor="end">30.48%</text>
   <rect x="24" y="146" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="146" width="180.8" height="18" rx="4" class="done"/>
-  <rect x="204.8" y="146" width="24.8" height="18" class="partial"/>
-  <text x="24" y="178" class="detail">2,098 of 6,871 functions matched · 288 partial</text>
+  <rect x="24" y="146" width="180.4" height="18" rx="4" class="done"/>
+  <rect x="204.4" y="146" width="24.8" height="18" class="partial"/>
+  <text x="24" y="178" class="detail">2,098 of 6,884 functions matched · 288 partial</text>
   <text x="24" y="196" class="label">Files</text>
-  <text x="616" y="196" class="pct" text-anchor="end">30.09%</text>
+  <text x="616" y="196" class="pct" text-anchor="end">30.56%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="206" width="112.4" height="18" rx="4" class="done"/>
-  <rect x="136.4" y="206" width="65.8" height="18" class="created"/>
-  <text x="24" y="238" class="detail">216 source files · 41 real names (green) · 24 descriptive (blue) · 151 placeholders</text>
+  <rect x="24" y="206" width="115.1" height="18" rx="4" class="done"/>
+  <rect x="139.1" y="206" width="65.8" height="18" class="created"/>
+  <text x="24" y="238" class="detail">216 source files · 42 real names (green) · 24 descriptive (blue) · 150 placeholders</text>
 </svg>

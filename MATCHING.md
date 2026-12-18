@@ -11,16 +11,16 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,098 | 30.53% |
-| Partial | 288 | 4.19% |
-| Not started | 4,485 | 65.27% |
-| **Total** | **6,871** | |
+| Matching | 2,098 | 30.48% |
+| Partial | 288 | 4.18% |
+| Not started | 4,498 | 65.34% |
+| **Total** | **6,884** | |
 
-Code matched: 105,240 of 1,606,328 bytes (6.55%).
+Code matched: 105,240 of 1,607,280 bytes (6.55%).
 
-Not counted above: 2,330 functions (549,900 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
+Not counted above: 2,317 functions (548,984 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
-**File names:** 41 of 216 source files have a real name, 24 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 151 are placeholders under `src/_Unknown/` (3,163 of the 6,871 functions, awaiting proper splits).
+**File names:** 42 of 216 source files have a real name, 24 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 150 are placeholders under `src/_Unknown/` (3,139 of the 6,884 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -29,7 +29,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | File | Name | Matching | Partial | Not started | Total |
 |---|---|---|---|---|---|
 | `fe/fe3dwidgets` | descriptive | 167 | 5 | 82 | 254 |
-| `util/menu` |  | 111 | 10 | 73 | 194 |
+| `util/menu` |  | 111 | 10 | 74 | 195 |
 | `sound/bxaudio` | descriptive | 102 | 13 | 86 | 201 |
 | `ui/overlayman` | descriptive | 90 | 16 | 191 | 297 |
 | `ai/boarder` | descriptive | 83 | 22 | 117 | 222 |
@@ -554,10 +554,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 ### `_Unknown/tu_0022BC40` (placeholder)
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/tu_0022BE18` (placeholder)
-
-0 matching, 0 partial, 24 not started (24 total)
 
 ### `_Unknown/tu_0022E550` (placeholder)
 
@@ -3186,6 +3182,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cCrowdSys::CROWD_Open` | Partial | 75.36% | 440 |
 | `cCrowdSys::func_00221330` | Partial | 69.84% | 152 |
 
+### `sound/icepick/worldtriggermanager`
+
+0 matching, 0 partial, 36 not started (36 total)
+
 ### `sound/midisys`
 
 11 matching, 5 partial, 2 not started (18 total)
@@ -3693,7 +3693,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `util/menu`
 
-111 matching, 10 partial, 73 not started (194 total)
+111 matching, 10 partial, 74 not started (195 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|

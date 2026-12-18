@@ -278,8 +278,7 @@ segments:
       - [0x87ba8, cpp, _Unknown/unk_00186BA8]
       - [0x87bb0, cpp, _Unknown/tu_00186BB0]
       - [0x89990, cpp, bx/core/logprint]
-      - { type: asm, start: 0x899b8, name: bx/text_001889B8 }
-      - [0x899d8, cpp, util/menu]
+      - [0x899b8, cpp, util/menu]
       - { type: asm, start: 0x8f720, name: bx/text_0018E720 }
       - [0x8fbc8, cpp, _Unknown/unk_0018EBC8]
       - { type: asm, start: 0x8fbd0, name: bx/text_0018EBD0 }
@@ -391,8 +390,7 @@ segments:
       - { type: asm, start: 0x12baa0, name: bx/text_0022AAA0 }
       - [0x12cc40, cpp, _Unknown/tu_0022BC40]
       - { type: asm, start: 0x12cd68, name: bx/text_0022BD68 }
-      - [0x12ce18, cpp, _Unknown/tu_0022BE18]
-      - { type: asm, start: 0x12f1b8, name: bx/text_0022E1B8 }
+      - [0x12ce18, cpp, sound/icepick/worldtriggermanager]
       - [0x12f550, cpp, _Unknown/tu_0022E550]
       - { type: asm, start: 0x12f5a8, name: bx/text_0022E5A8 }
       - [0x1317f0, cpp, _Unknown/tu_002307F0]
