@@ -169,17 +169,21 @@ void cPreAI::unknownSlot1()
 
 INCLUDE_ASM("ai/aistate", unknownSlot1__7cPostAI);
 #ifdef SKIP_ASM
-// 89%, see doc/problematic_functions.md
+// 91%, see doc/problematic_functions.md
 void cPostAI::unknownSlot1()
 {
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
-        cAIUnknownBoarder* boarder = D_00337C58->Unknown730->func_001814A8(i);
-        boarder->func_00117180();
-        if (boarder->Unknown46B0) {
-            boarder->func_00129628();
-        }
-        boarder->func_00126748();
-        boarder->Unknown42C = boarder->Unknown16C;
+    int i = 0;
+    if (i < D_00337C58->Unknown730->Unknown1C->Unknown88) {
+        do {
+            cAIUnknownBoarder* boarder = D_00337C58->Unknown730->func_001814A8(i);
+            boarder->func_00117180();
+            if (boarder->Unknown46B0) {
+                boarder->func_00129628();
+            }
+            boarder->func_00126748();
+            boarder->Unknown42C = boarder->Unknown16C;
+            i++;
+        } while (i < D_00337C58->Unknown730->Unknown1C->Unknown88);
     }
     D_00337C58->Unknown730->Unknown1C->func_00113A88();
 }

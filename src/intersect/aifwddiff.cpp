@@ -60,14 +60,14 @@ INCLUDE_ASM("intersect/aifwddiff", func_00251DB8__8cBxCache);
 #ifdef SKIP_ASM
 // Picks the entry to reuse: the first free one (hits + unknown <= 0), else the one with the smallest sum. Marks it
 // used and returns its data.
-// 79%, see doc/problematic_functions.md
+// 87%, see doc/problematic_functions.md
 char* cBxCache::func_00251DB8()
 {
-    tBxCacheSlot* slots = Slots;
-    int count = NumSlots;
     char* data = Data;
-    int best = 0;
+    int count = NumSlots;
+    tBxCacheSlot* slots = Slots;
     int smallest = 2000000000;
+    int best = 0;
     int i;
     for (i = 0; i < count; i++) {
         int sum = slots[i].Unknown4 + slots[i].Hits;

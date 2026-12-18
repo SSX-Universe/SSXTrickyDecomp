@@ -55,28 +55,29 @@ const t4Vector* cWorldIntersectType::func_0025D5B8() const
 
 INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t3VectorT1);
 #ifdef SKIP_ASM
-// 83%, see doc/problematic_functions.md
+// 86%, see doc/problematic_functions.md
 bool cWorldIntersectType::IsInBox(const t3Vector& bMin, const t3Vector& bMax) const
 {
     const t4Vector& max = boxMax;
-    const t4Vector& min = boxMin;
     bool inside = false;
-    if (max.Vector.X > bMin.Vector.X && min.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y &&
-        min.Vector.Y < bMax.Vector.Y && max.Vector.Z > bMin.Vector.Z && min.Vector.Z < bMax.Vector.Z) {
+    if (max.Vector.X > bMin.Vector.X && boxMin.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y &&
+        boxMin.Vector.Y < bMax.Vector.Y && max.Vector.Z > bMin.Vector.Z && boxMin.Vector.Z < bMax.Vector.Z) {
         inside = true;
     }
     return inside;
 }
+
 #endif
 
 INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t4VectorT1);
 #ifdef SKIP_ASM
-// 83%, see doc/problematic_functions.md
+// 86%, see doc/problematic_functions.md
 bool cWorldIntersectType::IsInBox(const t4Vector& bMin, const t4Vector& bMax) const
 {
+    const t4Vector& max = boxMax;
     bool inside = false;
-    if (boxMax.Vector.X > bMin.Vector.X && boxMin.Vector.X < bMax.Vector.X && boxMax.Vector.Y > bMin.Vector.Y &&
-        boxMin.Vector.Y < bMax.Vector.Y && boxMax.Vector.Z > bMin.Vector.Z && boxMin.Vector.Z < bMax.Vector.Z) {
+    if (max.Vector.X > bMin.Vector.X && boxMin.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y &&
+        boxMin.Vector.Y < bMax.Vector.Y && max.Vector.Z > bMin.Vector.Z && boxMin.Vector.Z < bMax.Vector.Z) {
         inside = true;
     }
     return inside;

@@ -65,19 +65,21 @@ bool cPath::isForkInPath(float l, float h)
 
 INCLUDE_ASM("path/pathsys", isPathInBox__C5cPathRC8t3VectorT1);
 #ifdef SKIP_ASM
-// 80%, see doc/problematic_functions.md
+// 93%, see doc/problematic_functions.md
 bool cPath::isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const
 {
-    if (boxMax.Vector.X < MinBound.Vector.X) {
+    const t3Vector& lo = MinBound;
+    if (boxMax.Vector.X < lo.Vector.X) {
         return false;
     }
-    if (boxMax.Vector.Y < MinBound.Vector.Y) {
+    if (boxMax.Vector.Y < lo.Vector.Y) {
         return false;
     }
-    if (MaxBound.Vector.X < boxMin.Vector.X) {
+    const t3Vector& hi = MaxBound;
+    if (hi.Vector.X < boxMin.Vector.X) {
         return false;
     }
-    if (MaxBound.Vector.Y < boxMin.Vector.Y) {
+    if (boxMin.Vector.Y > hi.Vector.Y) {
         return false;
     }
     return true;
