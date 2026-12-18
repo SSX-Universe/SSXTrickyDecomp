@@ -1006,18 +1006,74 @@ cFloatMenuItem::cFloatMenuItem(int id, float* value, float minf, float maxf, con
     Min = minf;
     Max = maxf;
     ValueScale = 1.0f;
-    Unknown2C = 0.0f;
-    Unknown28 = 0.0f;
-    Unknown30 = 0;
+    AccelDir = 0.0f;
+    AccelCount = 0.0f;
+    Mirror = 0;
     ValueOffset = 0.0f;
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_0018ABF8);
+INCLUDE_ASM("util/menu", input__14cFloatMenuItem);
+#ifdef SKIP_ASM
+// 91%, see doc/problematic_functions.md
+// Left/right on the d-pad changes the value by a fraction of the Min..Max range, accelerating while held.
+tMIR cFloatMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
 
-INCLUDE_ASM("util/menu", func_0018ADA8);
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
 
-INCLUDE_ASM("util/menu", func_0018ADE0);
+    float dir = func_00188B88(8) ? -1.0f : func_00188B88(4) ? 1.0f : 0.0f;
+
+    if (dir == AccelDir) {
+        AccelCount = AccelCount + 1.0f;
+    } else {
+        AccelCount = 0.0f;
+        AccelDir = dir;
+    }
+
+    if (dir != 0.0f) {
+        float accel = AccelCount * AccelCount * 50.0f / 60.0f * 50.0f / 60.0f / 200.0f;
+        float step = 0.00005f;
+        if (!(accel < 1.0f)) {
+            step = accel * step;
+        }
+        *Value += dir * (Max - Min) * step;
+        if (*Value < Min) {
+            *Value = Min;
+        }
+        if (*Value > Max) {
+            *Value = Max;
+        }
+        if (Mirror) {
+            *Mirror = *Value;
+        }
+        Menu->onChange(this);
+    }
+    return result;
+}
+#endif
+
+INCLUDE_ASM("util/menu", preRender__14cFloatMenuItem);
+#ifdef SKIP_ASM
+tRect cFloatMenuItem::preRender()
+{
+    return textPreRender(Caption, 0, "-9999999999.999");
+}
+#endif
+
+INCLUDE_ASM("util/menu", render__14cFloatMenuItemG5tRect);
+#ifdef SKIP_ASM
+void cFloatMenuItem::render(tRect rect)
+{
+    char text[100];
+
+    sprintf(text, "%.4f", *Value * ValueScale + ValueOffset);
+    textRender(rect, Caption, 0, text);
+}
+#endif
 
 INCLUDE_ASM("util/menu", __14cAngleMenuItemiPfffPCc);
 #ifdef SKIP_ASM
@@ -1028,26 +1084,83 @@ cAngleMenuItem::cAngleMenuItem(int id, float* value, float min, float max, const
     Min = min;
     Max = max;
     ValueScale = 1.0f;
-    Unknown2C = 0.0f;
-    Unknown28 = 0.0f;
-    Unknown30 = 0;
+    AccelDir = 0.0f;
+    AccelCount = 0.0f;
+    Mirror = 0;
     ValueOffset = 0.0f;
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_0018AF10);
+INCLUDE_ASM("util/menu", input__14cAngleMenuItem);
+#ifdef SKIP_ASM
+// 91%, see doc/problematic_functions.md
+// Left/right on the d-pad changes the value by a fraction of the Min..Max range, accelerating while held.
+tMIR cAngleMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
 
-INCLUDE_ASM("util/menu", func_0018B0C0);
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
 
-INCLUDE_ASM("util/menu", func_0018B0F8);
+    float dir = func_00188B88(8) ? -1.0f : func_00188B88(4) ? 1.0f : 0.0f;
 
-INCLUDE_ASM("util/menu", func_0018B198);
+    if (dir == AccelDir) {
+        AccelCount = AccelCount + 1.0f;
+    } else {
+        AccelCount = 0.0f;
+        AccelDir = dir;
+    }
 
-INCLUDE_ASM("util/menu", func_0018B1D0);
+    if (dir != 0.0f) {
+        float accel = AccelCount * AccelCount * 50.0f / 60.0f * 50.0f / 60.0f / 200.0f;
+        float step = 0.00005f;
+        if (!(accel < 1.0f)) {
+            step = accel * step;
+        }
+        *Value += dir * (Max - Min) * step;
+        if (*Value < Min) {
+            *Value = Min;
+        }
+        if (*Value > Max) {
+            *Value = Max;
+        }
+        if (Mirror) {
+            *Mirror = *Value;
+        }
+        Menu->onChange(this);
+    }
+    return result;
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_0018B240);
+INCLUDE_ASM("util/menu", preRender__14cAngleMenuItem);
+#ifdef SKIP_ASM
+tRect cAngleMenuItem::preRender()
+{
+    return textPreRender(Caption, 0, "-9999999999.999");
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_0018B258);
+INCLUDE_ASM("util/menu", render__14cAngleMenuItemG5tRect);
+#ifdef SKIP_ASM
+// Shows the angle in degrees.
+void cAngleMenuItem::render(tRect rect)
+{
+    char text[100];
+
+    sprintf(text, "%3.2f", *Value * (180.0f / 3.14159265f));
+    textRender(rect, Caption, 0, text);
+}
+#endif
+
+INCLUDE_ASM("util/menu", __15cStringMenuItem);
+
+INCLUDE_ASM("util/menu", __15cStringMenuItemiPCcPci);
+
+INCLUDE_ASM("util/menu", init__15cStringMenuItemPCcPci);
+
+INCLUDE_ASM("util/menu", input__15cStringMenuItem);
 
 INCLUDE_ASM("util/menu", __14cColorMenuItemP5tARGBi);
 #ifdef SKIP_ASM
@@ -1058,37 +1171,37 @@ cColorMenuItem::cColorMenuItem(tARGB* color, int adjust) : cMenuItem(-1)
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_0018B6B8);
+INCLUDE_ASM("util/menu", input__14cColorMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018B810);
+INCLUDE_ASM("util/menu", onCommand__19cExpandMenuItemMenuP9cMenuItemi);
 
-INCLUDE_ASM("util/menu", func_0018B840);
+INCLUDE_ASM("util/menu", onChange__19cExpandMenuItemMenuP9cMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018B870);
+INCLUDE_ASM("util/menu", __15cExpandMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018B8F8);
+INCLUDE_ASM("util/menu", __15cExpandMenuItemiP9cMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018B9A0);
+INCLUDE_ASM("util/menu", addItem__15cExpandMenuItemP9cMenuItemi);
 
-INCLUDE_ASM("util/menu", func_0018B9A8);
+INCLUDE_ASM("util/menu", remItem__15cExpandMenuItemi);
 
-INCLUDE_ASM("util/menu", func_0018B9B0);
+INCLUDE_ASM("util/menu", remAllItems__15cExpandMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018B9F8);
+INCLUDE_ASM("util/menu", setTitle__15cExpandMenuItemP9cMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018BA68);
+INCLUDE_ASM("util/menu", input__15cExpandMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018BB58);
+INCLUDE_ASM("util/menu", onCommand__15cExpandMenuItemP9cMenuItemi);
 
-INCLUDE_ASM("util/menu", func_0018BB88);
+INCLUDE_ASM("util/menu", onChange__15cExpandMenuItemP9cMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018BBB8);
+INCLUDE_ASM("util/menu", preRender__15cExpandMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018BD78);
+INCLUDE_ASM("util/menu", render__15cExpandMenuItemG5tRect);
 
-INCLUDE_ASM("util/menu", func_0018BEB0);
+INCLUDE_ASM("util/menu", gainFocus__15cExpandMenuItem12tMIGainFocus);
 
-INCLUDE_ASM("util/menu", func_0018BF28);
+INCLUDE_ASM("util/menu", loseFocus__15cExpandMenuItem);
 
 INCLUDE_ASM("util/menu", __17cRGBTitleMenuItemPCcP5tARGB);
 #ifdef SKIP_ASM
@@ -1107,13 +1220,13 @@ int cRGBTitleMenuItem::canHaveFocus()
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_0018BFB0);
+INCLUDE_ASM("util/menu", __12cRGBMenuItemiPCcP5tARGB);
 
-INCLUDE_ASM("util/menu", func_0018C0A8);
+INCLUDE_ASM("util/menu", input__12cRGBMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018C118);
+INCLUDE_ASM("util/menu", __10cErrorMenu);
 
-INCLUDE_ASM("util/menu", func_0018C1C8);
+INCLUDE_ASM("util/menu", __10cErrorMenuPCcT1);
 
 INCLUDE_ASM("util/menu", func_0018C288);
 
@@ -1135,13 +1248,13 @@ INCLUDE_ASM("util/menu", func_0018D280);
 
 INCLUDE_ASM("util/menu", func_0018D360);
 
-INCLUDE_ASM("util/menu", func_0018D6A0);
+INCLUDE_ASM("util/menu", preRender__14cColorMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018D8D8);
+INCLUDE_ASM("util/menu", render__14cColorMenuItemG5tRect);
 
-INCLUDE_ASM("util/menu", func_0018DCE0);
+INCLUDE_ASM("util/menu", preRender__17cRGBTitleMenuItem);
 
-INCLUDE_ASM("util/menu", func_0018DD58);
+INCLUDE_ASM("util/menu", render__17cRGBTitleMenuItemG5tRect);
 
 INCLUDE_ASM("util/menu", func_0018DE50);
 
@@ -1157,7 +1270,7 @@ INCLUDE_ASM("util/menu", __tf10cErrorMenu);
 
 INCLUDE_ASM("util/menu", func_0018DFD0);
 
-INCLUDE_ASM("util/menu", func_0018E028);
+INCLUDE_ASM("util/menu", setCaption__12cRGBMenuItemPCc);
 
 INCLUDE_ASM("util/menu", __tf12cRGBMenuItem);
 

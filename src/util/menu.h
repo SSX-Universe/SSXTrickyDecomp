@@ -224,9 +224,9 @@ public:
     /* 0x1C */ float Max;
     /* 0x20 */ float ValueScale;
     /* 0x24 */ float ValueOffset;
-    /* 0x28 */ float Unknown28;
-    /* 0x2C */ float Unknown2C;
-    /* 0x30 */ float* Unknown30;
+    /* 0x28 */ float AccelCount;  // frames the stick has been held in one direction
+    /* 0x2C */ float AccelDir;    // -1, 0 or 1
+    /* 0x30 */ float* Mirror;     // a second float that follows the value
 };
 
 // Edits an angle; laid out like cFloatMenuItem.
@@ -248,9 +248,9 @@ public:
     /* 0x1C */ float Max;
     /* 0x20 */ float ValueScale;
     /* 0x24 */ float ValueOffset;
-    /* 0x28 */ float Unknown28;
-    /* 0x2C */ float Unknown2C;
-    /* 0x30 */ float* Unknown30;
+    /* 0x28 */ float AccelCount;  // frames the stick has been held in one direction
+    /* 0x2C */ float AccelDir;    // -1, 0 or 1
+    /* 0x30 */ float* Mirror;     // a second float that follows the value
 };
 
 struct tARGB;
