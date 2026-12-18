@@ -1,4 +1,6 @@
 #include "common.h"
+#include "object/railmannode.h"
+#include "string.h"
 
 INCLUDE_ASM("object/railmannode", func_0013E0B8);
 
@@ -46,7 +48,18 @@ INCLUDE_ASM("object/railmannode", func_0013FFA8);
 
 INCLUDE_ASM("object/railmannode", func_0013FFE8);
 
-INCLUDE_ASM("object/railmannode", func_00140048);
+INCLUDE_ASM("object/railmannode", func_00140048__13cUVScrollNodeif);
+#ifdef SKIP_ASM
+// 81%, see doc/problematic_functions.md
+void cUVScrollNode::func_00140048(int select, float arg)
+{
+    if (select == 1) {
+        Unknown38 = static_cast<int>(arg * 60.0f);
+    } else {
+        cControllerNode::signal(select, arg);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00140080);
 
@@ -62,11 +75,23 @@ INCLUDE_ASM("object/railmannode", func_001402F8);
 
 INCLUDE_ASM("object/railmannode", func_00140338);
 
-INCLUDE_ASM("object/railmannode", func_00140398);
+INCLUDE_ASM("object/railmannode", func_00140398__13cUVScrollNodeif);
+#ifdef SKIP_ASM
+void cUVScrollNode::func_00140398(int select, float arg)
+{
+    if (select == 0) {
+        func_00140400();
+    } else if (select == 1) {
+        func_001403C0();
+    } else {
+        cControllerNode::signal(select, arg);
+    }
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_001403C0);
+INCLUDE_ASM("object/railmannode", func_001403C0__13cUVScrollNode);
 
-INCLUDE_ASM("object/railmannode", func_00140400);
+INCLUDE_ASM("object/railmannode", func_00140400__13cUVScrollNode);
 
 INCLUDE_ASM("object/railmannode", func_00140440);
 
@@ -100,7 +125,15 @@ void func_00141190()
 {
 }
 
-INCLUDE_ASM("object/railmannode", func_00141198);
+INCLUDE_ASM("object/railmannode", func_00141198__13cUVScrollNodei);
+#ifdef SKIP_ASM
+void cUVScrollNode::func_00141198(int arg)
+{
+    if (arg) {
+        runExpireScript();
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_001411B0);
 
@@ -110,7 +143,13 @@ INCLUDE_ASM("object/railmannode", func_001412E8);
 
 INCLUDE_ASM("object/railmannode", func_00141360);
 
-INCLUDE_ASM("object/railmannode", func_001415A0);
+INCLUDE_ASM("object/railmannode", func_001415A0__13cUVScrollNode);
+#ifdef SKIP_ASM
+void cUVScrollNode::func_001415A0()
+{
+    libc__memset(Unknown180, 0, 6);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_001415B0);
 
@@ -122,7 +161,13 @@ INCLUDE_ASM("object/railmannode", func_00141800);
 
 INCLUDE_ASM("object/railmannode", func_001418A8);
 
-INCLUDE_ASM("object/railmannode", func_001419F8);
+INCLUDE_ASM("object/railmannode", func_001419F8__13cUVScrollNode);
+#ifdef SKIP_ASM
+void cUVScrollNode::func_001419F8()
+{
+    libc__memset(Unknown1AC, 0, 6);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00141A08);
 
@@ -168,7 +213,7 @@ INCLUDE_ASM("object/railmannode", func_00142C78);
 
 INCLUDE_ASM("object/railmannode", func_00142D40);
 
-INCLUDE_ASM("object/railmannode", func_00142DA8);
+INCLUDE_ASM("object/railmannode", func_00142DA8__FPv);
 
 INCLUDE_ASM("object/railmannode", func_00142E90);
 
@@ -178,7 +223,15 @@ INCLUDE_ASM("object/railmannode", func_001430B8);
 
 INCLUDE_ASM("object/railmannode", func_00143378);
 
-INCLUDE_ASM("object/railmannode", func_001433B8);
+INCLUDE_ASM("object/railmannode", func_001433B8__12cCrackedNode);
+#ifdef SKIP_ASM
+void cCrackedNode::func_001433B8()
+{
+    if (Unknown2D0) {
+        func_00142DA8(Unknown58);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_001433D8);
 
@@ -236,15 +289,50 @@ INCLUDE_ASM("object/railmannode", func_001456C0);
 
 INCLUDE_ASM("object/railmannode", func_00145740);
 
-INCLUDE_ASM("object/railmannode", func_001457A0);
+INCLUDE_ASM("object/railmannode", func_001457A0__12cCrackedNode);
+#ifdef SKIP_ASM
+void cCrackedNode::func_001457A0()
+{
+    func_00142DA8(Unknown40);
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_001457A8);
+INCLUDE_ASM("object/railmannode", signal__12cCrackedNodeif);
+#ifdef SKIP_ASM
+// 79%, see doc/problematic_functions.md
+void cCrackedNode::signal(int signal, float arg)
+{
+    if (signal == 1) {
+        StateUnknown08 = static_cast<int>(arg * 60.0f);
+    } else if (signal == 2) {
+        StateUnknown10 = arg;
+    }
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_001457E8);
+INCLUDE_ASM("object/railmannode", func_001457E8__12cCrackedNodeiPv);
+#ifdef SKIP_ASM
+void cCrackedNode::func_001457E8(int unused, void* arg)
+{
+    if (StateUnknown0C == 0) {
+        func_00145808(arg);
+    }
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00145808);
+INCLUDE_ASM("object/railmannode", func_00145808__12cCrackedNodePv);
 
-INCLUDE_ASM("object/railmannode", func_00145888);
+INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cCrackedNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cCrackedNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cControllerNode::writeToReplayFrame(data);
+    cCrackedNodeState* state = this;
+    state->StateSize = 0x14;
+    state->StateMarker = 0xDEADBEFF;
+    data->write(reinterpret_cast<const char*>(state), sizeof(cCrackedNodeState));
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_001458E0);
 
@@ -310,7 +398,13 @@ INCLUDE_ASM("object/railmannode", func_00147E10);
 
 INCLUDE_ASM("object/railmannode", func_00147E60);
 
-INCLUDE_ASM("object/railmannode", func_00147F28);
+INCLUDE_ASM("object/railmannode", func_00147F28__12cEmitterNode);
+#ifdef SKIP_ASM
+void cEmitterNode::func_00147F28()
+{
+    func_001D8BC8(Unknown20);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00147F30);
 
@@ -372,7 +466,18 @@ INCLUDE_ASM("object/railmannode", func_00148D28);
 
 INCLUDE_ASM("object/railmannode", func_00148DC0);
 
-INCLUDE_ASM("object/railmannode", func_00148DC8);
+INCLUDE_ASM("object/railmannode", __12cRailManNodei);
+#ifdef SKIP_ASM
+// 84%, see doc/problematic_functions.md
+cRailManNode::cRailManNode(const int bucket) : cBxSortObjNode(bucket, 0x3ED)
+{
+    ActiveNode = this;
+    for (int i = 0; i < 128; i++) {
+        RailInfo[i].Unknown2 = 0;
+        RailInfo[i].Unknown0 = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00148E38);
 
@@ -382,7 +487,14 @@ INCLUDE_ASM("object/railmannode", func_00148F70);
 
 INCLUDE_ASM("object/railmannode", func_00149030);
 
-INCLUDE_ASM("object/railmannode", func_00149158);
+INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cRailManNodeP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cRailManNode::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cBxSortObjNode::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(RailInfo), sizeof(RailInfo));
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00149198);
 

@@ -6,7 +6,7 @@ INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D048);
 
 INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D090);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D0E0);
+INCLUDE_ASM("_Unknown/tu_0017CFE0", __14cBxSortObjNodeii);
 
 INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D178);
 
@@ -16,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D1D0);
 
 INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D1D8);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D208);
+INCLUDE_ASM("_Unknown/tu_0017CFE0", writeToReplayFrame__14cBxSortObjNodeP14cBxReplayFrame);
 
 INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D260__14cBxReplayFrame);
 
