@@ -1,16 +1,16 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common___cCourseResolve_Common);
+INCLUDE_ASM("_Unknown/tu_00252220", _$_21cCourseResolve_Common);
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__InitCopy_);
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__Init_);
 
-INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__InitCopy2_);
+INCLUDE_ASM("_Unknown/tu_00252220", InitCopy2___21cCourseResolve_Common);
 
 INCLUDE_ASM("_Unknown/tu_00252220", func_002522E0__21cCourseResolve_Commoni);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_00252318);
+INCLUDE_ASM("_Unknown/tu_00252220", func_00252318__FP17cObjUnknown346488i);
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__ResolveData_);
 
@@ -146,7 +146,7 @@ INCLUDE_ASM("_Unknown/tu_00252220", func_002551D8);
 
 INCLUDE_ASM("_Unknown/tu_00252220", func_00255260);
 
-INCLUDE_ASM("_Unknown/tu_00252220", ResolveDebugPrint);
+INCLUDE_ASM("_Unknown/tu_00252220", ResolveDebugPrint__FPCce);
 
 INCLUDE_ASM("_Unknown/tu_00252220", func_00255338);
 

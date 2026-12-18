@@ -160,7 +160,7 @@ INCLUDE_ASM("_Unknown/tu_0018F020", func_00192EC0);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00192EF8);
 
-INCLUDE_ASM("_Unknown/tu_0018F020", func_00192F30);
+INCLUDE_ASM("_Unknown/tu_0018F020", func_00192F30__FP14cBxReplayFramePvT0);
 
 INCLUDE_ASM("_Unknown/tu_0018F020", func_00192F78);
 

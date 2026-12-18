@@ -1,6 +1,10 @@
 #ifndef AI_AI_H
 #define AI_AI_H
 
+#include "math/vector.h"
+
+class cPS2GraphicsMan;
+
 // The AI manager and its state handlers. Only what decompiled code uses is declared; the members and layouts
 // are Tricky's (older than SSX 3's: states 1-11, the node header of a cBxObjNode in front).
 
@@ -161,22 +165,54 @@ public:
     /* 0x00 */ char Unknown00[0x88];
     /* 0x88 */ int Unknown88; // the number of riders
 };
+// A near/far pair the sky and terrain nodes read (0x60 and 0x64 of what 0x2C of the 0x730 object points to).
+class cAIUnknown2C {
+public:
+    /* 0x00 */ char Unknown00[0x60];
+    /* 0x60 */ float Unknown60;
+    /* 0x64 */ float Unknown64;
+};
+// A record of the 0x730 object, stride 0x80, starting at 0xB0; the node classes read the first quadword.
+class cAIUnknownView {
+public:
+    /* 0x00 */ t4vect Position;
+    /* 0x10 */ char Unknown10[0x70];
+};
 class cAIUnknown730 {
 public:
     cAIUnknownBoarder* func_001814A8(int index);
 
-    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int Unknown10; // the course's index
+    /* 0x14 */ char Unknown14[8];
     /* 0x1C */ cAIUnknown1C* Unknown1C;
-    /* 0x20 */ char Unknown20[0x20];
+    /* 0x20 */ char Unknown20[0xC];
+    /* 0x2C */ cAIUnknown2C* Unknown2C;
+    /* 0x30 */ char Unknown30[0x10];
     /* 0x40 */ cAIUnknown40* Unknown40;
     /* 0x44 */ char Unknown44[0x10];
     /* 0x54 */ int Unknown54;
     /* 0x58 */ char Unknown58[0x48];
     /* 0xA0 */ cAIUnknownA0* UnknownA0;
+    /* 0xA4 */ char UnknownA4[0xC];
+    /* 0xB0 */ cAIUnknownView Views[1]; // more than one; the count isn't known
+    /* 0x130 */ char Unknown130[0x160];
+    /* 0x290 */ int CurrentView; // index into Views
+    /* 0x294 */ char Unknown294[4];
+    /* 0x298 */ int Unknown298;
+};
+// What the application keeps at 0x64 (unnamed): a table of 0x84-byte records, the name of each at 0x44. It ends
+// where the graphics manager pointer starts.
+class cAIUnknown64 {
+public:
+    /* 0x000 */ char Unknown000[0x6C0];
 };
 class cAIUnknownApp {
 public:
-    /* 0x000 */ char Unknown000[0x72C];
+    /* 0x000 */ char Unknown000[0x64];
+    /* 0x064 */ cAIUnknown64 Unknown64;
+    /* 0x724 */ cPS2GraphicsMan* Graphics;
+    /* 0x728 */ char Unknown728[4];
     /* 0x72C */ cAIUnknown72C* Unknown72C;
     /* 0x730 */ cAIUnknown730* Unknown730;
 };

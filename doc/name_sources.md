@@ -114,3 +114,8 @@ link-order position agree.
 | `tu_00178240` | cCamControl, CamAnimation | none in SSX 3 | camera control and replay camera editor |
 | `tu_00185B18` | cCourseResolve | none in SSX 3 | course resolver table at D_00337CE8 |
 | `tu_00115E28` | cAIWorld | none in SSX 3 | replay table of reference-counted objects |
+| `tu_002578C0` | cWorldBoarder | SSX 3 `intersect/worldrider.cpp` (`cWorldRider`); name it `intersect/worldboarder` | same 11-slot vtable; UnTransform and GetIdealParam identical |
+| `tu_001C7810` | cSkyBoxObjNode, cModelsObjNode, cTerrainObjNode | none in SSX 3 | Tricky-only world nodes |
+| `tu_002555E8` | cCourseResolve_PS2 | none in SSX 3 | RTTI: Common <- PS2 <- cCourseResolve |
+| `tu_0013BAD8` | cScriptNode | none in SSX 3 | camera/object script node |
+| `tu_001C9B60` | cFogObjMan, cFogVolume, cPS2FogVolume | unconfirmed (SSX 3 has only `cGame::renderFogVolumes`) | |

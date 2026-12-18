@@ -1,22 +1,9 @@
 #ifndef UTIL_COURSERESOLVE_H
 #define UTIL_COURSERESOLVE_H
 
-// The course data resolvers (RTTI names: cCourseResolve : cCourseResolve_PS2 : cCourseResolve_Common). Only what
-// decompiled code uses is declared. Each is 0x14 bytes, the vtable pointer last.
-class cCourseResolve_Common {
-public:
-    virtual ~cCourseResolve_Common();
-    void* func_002522E0(int index);
+#include "main/courseresolve_ps2.h"
 
-    /* 0x00 */ char Unknown00[0x10];
-};
-
-class cCourseResolve_PS2 : public cCourseResolve_Common {
-public:
-    cCourseResolve_PS2();
-    virtual ~cCourseResolve_PS2();
-};
-
+// The course data resolver the game uses (RTTI: cCourseResolve : cCourseResolve_PS2 : cCourseResolve_Common).
 class cCourseResolve : public cCourseResolve_PS2 {
 public:
     cCourseResolve() {}

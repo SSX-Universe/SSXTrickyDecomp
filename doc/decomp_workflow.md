@@ -132,6 +132,13 @@ More levers that matched partials here:
   pass-through (`cAI(int bucket) : cBxObjNode(bucket)`), not a default constructor.
 - splat cuts a function with a jump table into several symbols at the case bodies, so objdiff undercounts it
   (`func_00112550__3cAI` is identical to retail but reports 56%); record it and move on.
+- GCC 2.9 puts a class's vtable pointer after all of the class's own data members, not where the first
+  `virtual` is declared (`cCourseResolve_Common`: vptr at 0x10; the node classes: 8).
+- A `void` function whose last statement is `new (...) T(args);` tail-jumps to the constructor; `return new ...`
+  does not.
+- `(double)f` (printf arguments) calls libgcc's `fptodp`: the EE has no hardware double.
+- When a derived class overrides a base virtual, give it the base slot's name (`update`, `func_0017DF00`), not
+  `unknownSlotN`, or it becomes a new slot and every virtual call through the class shifts.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
