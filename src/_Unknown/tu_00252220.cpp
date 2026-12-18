@@ -8,7 +8,7 @@ INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__Init_);
 
 INCLUDE_ASM("_Unknown/tu_00252220", cCourseResolve_Common__InitCopy2_);
 
-INCLUDE_ASM("_Unknown/tu_00252220", func_002522E0);
+INCLUDE_ASM("_Unknown/tu_00252220", func_002522E0__21cCourseResolve_Commoni);
 
 INCLUDE_ASM("_Unknown/tu_00252220", func_00252318);
 

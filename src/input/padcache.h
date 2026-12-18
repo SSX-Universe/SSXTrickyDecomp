@@ -56,15 +56,57 @@ public:
     /* 0x38 */ // vtable pointer
 };
 
-// The PS2 pad (size 0x1C0). Declared for the pad cache's constructor; the rest of the class is still asm.
+// The pad state that cPS2Device's slots 6 and 7 save to and load from a buffer (members 0x0C-0x28 of cPadDevice).
+struct tPadDeviceState {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ float Unknown08;
+    /* 0x0C */ float Unknown0C;
+    /* 0x10 */ float Unknown10;
+    /* 0x14 */ float Unknown14;
+    /* 0x18 */ float Unknown18;
+    /* 0x1C */ float Unknown1C;
+};
+
+// The PS2 pad (size 0x1C0). Declared for the pad cache's constructor and the slots decompiled so far. Slots 1-7
+// override unnamed cPadDevice virtuals (0x17AA68-0x17AA90, whose real signatures take the arguments these slots
+// read), so they are declared here as plain members of their own names.
 class cPS2Device : public cPadDevice {
 public:
     cPS2Device(int port, int slot, int a, int b);
+    virtual ~cPS2Device();
     virtual int GetInputBufferSize();
     virtual void Read(void* buffer);
     virtual void ConvertToBxFormat(void* buffer);
 
-    /* 0x3C */ char Unknown3C[0x1C0 - 0x3C];
+    void PadReadImpl(void* buffer);
+    int func_0017B610(int button);
+    float func_0017B640(int index);
+    void func_0017B590(int on, int frames);
+    void func_0017B5B0(int frames, float strength);
+    void func_0017B5E8(int mode);
+    void func_0017B668(tPadDeviceState* out);
+    void func_0017B6B0(tPadDeviceState* in);
+
+    /* 0x3C */ int Port;
+    /* 0x40 */ int Slot;
+    /* 0x44 */ int Unknown44;
+    /* 0x48 */ int Unknown48; // 1 after construction; the motor setters do nothing while it is 0
+    /* 0x4C */ int Unknown4C;
+    /* 0x50 */ int Unknown50;
+    /* 0x54 */ int Unknown54;
+    /* 0x58 */ int Unknown58;
+    /* 0x5C */ int Unknown5C;
+    /* 0x60 */ int State; // descriptive name: the setup state machine's state (0 = port closed)
+    /* 0x64 */ int Unknown64;
+    /* 0x68 */ unsigned char Buttons[0x10]; // descriptive name: one byte per button
+    /* 0x78 */ unsigned char SmallMotor; // descriptive name
+    /* 0x79 */ unsigned char LargeMotor; // descriptive name
+    /* 0x7A */ char Unknown7A[6];
+    /* 0x80 */ int MotorsChanged; // descriptive name: the motor bytes need sending to the pad
+    /* 0x84 */ int SmallMotorFrames; // descriptive name: frames the small motor runs for (-1 forever)
+    /* 0x88 */ int LargeMotorFrames; // descriptive name
+    /* 0x8C */ char Unknown8C[0x1C0 - 0x8C];
 };
 
 // Buffers pad input between frames. Only the members used by decompiled code are declared.
