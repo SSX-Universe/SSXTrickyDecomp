@@ -12,7 +12,8 @@ public:
     /* 0x12 */ unsigned char Unknown12;
     /* 0x13 */ char Unknown13[8];
     /* 0x1B */ unsigned char Unknown1B;
-    /* 0x1C */ char Unknown1C[2];
+    /* 0x1C */ char Unknown1C;
+    /* 0x1D */ unsigned char Unknown1D;
     /* 0x1E */ unsigned char Unknown1E;
     /* 0x1F */ char Unknown1F[0x19];
     /* 0x38 */ int Unknown38;
@@ -30,6 +31,58 @@ public:
     /* 0x74 */ char Unknown74[0x10];
 };
 
+// An entry of the table at 0x331EA8 (0x38 bytes): only the words func_00165660 copies are declared.
+class tAIUnknown331EA8 {
+public:
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ char Unknown04[0x24];
+    /* 0x28 */ int Unknown28;
+    /* 0x2C */ char Unknown2C[4];
+    /* 0x30 */ int Unknown30;
+    /* 0x34 */ char Unknown34[4];
+};
+
+// A record of the array at 0x10 of the table (0x14 bytes each, one per index of D_00332148's rows).
+class tAIUnknownRecord14 {
+public:
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int Unknown10;
+};
+
+// The front end's option values at 0x8 of the table (the saved block starts here and is 0x27D4 bytes, up to
+// the roster); the offsets are those the retail code uses from the base D_0032B390 + 8. The options screen
+// reads them through widgets.
+class tAIUnknownOptions {
+public:
+    /* 0x0000 */ char Unknown0000[8];
+    /* 0x0008 */ tAIUnknownRecord14 Records[12]; // at 0x10 of the table
+    /* 0x00F8 */ char Unknown00F8[0x1558];
+    /* 0x1650 */ float Unknown1650;
+    /* 0x1654 */ float Unknown1654;
+    /* 0x1658 */ float Unknown1658;
+    /* 0x165C */ float Unknown165C;
+    /* 0x1660 */ float Unknown1660;
+    /* 0x1664 */ float Unknown1664;
+    /* 0x1668 */ int Unknown1668;
+    /* 0x166C */ int Unknown166C;
+    /* 0x1670 */ int Unknown1670;
+    /* 0x1674 */ int Unknown1674;
+    /* 0x1678 */ int Unknown1678;
+    /* 0x167C */ int Unknown167C;
+    /* 0x1680 */ char Unknown1680[4];
+    /* 0x1684 */ int Unknown1684;
+    /* 0x1688 */ int Unknown1688;
+    /* 0x168C */ char Unknown168C[0x10];
+    /* 0x169C */ int Unknown169C;
+    /* 0x16A0 */ char Unknown16A0[0x10];
+    /* 0x16B0 */ int Unknown16B0;
+    /* 0x16B4 */ int Unknown16B4;
+    /* 0x16B8 */ char Unknown16B8[4];
+};
+
 // The array at 0x320C of the table: the rest of the table is unknown.
 class tAIUnknown320C {
 public:
@@ -37,6 +90,7 @@ public:
     bool func_0016BBD0();
     bool func_0016BC30();
     bool func_0016BC40();
+    void func_0016BC50();
 
     /* 0x00 */ char Unknown00[0x1C];
     /* 0x1C */ int Values[2];
@@ -86,7 +140,10 @@ public:
 // What a slot's pointer at 0x18 leads to.
 class tAIUnknownSlotExtra {
 public:
-    /* 0x00 */ char Unknown00[0x14];
+    /* 0x00 */ char Unknown00[4];
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ char Unknown0C[8];
     /* 0x14 */ int Unknown14;
     /* 0x18 */ char Unknown18[4];
     /* 0x1C */ int Unknown1C; // a bit set
@@ -106,7 +163,7 @@ public:
     /* 0x10 */ int Unknown10;
     /* 0x14 */ tAIUnknownSlotInfo* Unknown14;
     /* 0x18 */ tAIUnknownSlotExtra* Unknown18;
-    /* 0x1C */ char Unknown1C[0x14];
+    /* 0x1C */ tAIUnknownRecord14 Unknown1C;
     /* 0x30 */ int Unknown30;
     /* 0x34 */ char Unknown34[0x10];
 };
@@ -202,14 +259,29 @@ public:
     bool func_0016B248(int a, int b);
     bool func_0016B270(int a, int b);
     char func_00166580(int index);
+    int func_00164730(int id);
+    int func_00164840(int id);
+    const unsigned short* func_00164808(int id);
+    const unsigned short* func_001634C0(int n);
+    void func_00161A98();
+    void func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* out);
+    void func_00163E70(int id);
+    void func_00166600(int index);
+    void func_00165A40();
+    void func_00165B98();
+    void func_00166A58();
 
-    /* 0x0000 */ char Unknown0000[0x16C4];
+    /* 0x0000 */ char Unknown0000[8];
+    /* 0x0008 */ tAIUnknownOptions Options;
     /* 0x16C4 */ tAIUnknownRecord150 Unknown16C4[13];
-    /* 0x27D4 */ char Unknown27D4[8];
+    /* 0x27D4 */ int Unknown27D4; // set to the result of func_002CE04C over the saved block (a checksum)
+    /* 0x27D8 */ int Unknown27D8; // 0x12300003 when saved
     /* 0x27DC */ tAIUnknownRoster Roster;
     /* 0x30FC */ tAIUnknownTableSlot Slots[4];
     /* 0x320C */ tAIUnknown320C Unknown320C;
-    /* 0x3230 */ char Unknown3230[0x30];
+    /* 0x3230 */ char Unknown3230[0x28];
+    /* 0x3258 */ int Unknown3258;
+    /* 0x325C */ int Unknown325C;
     /* 0x3260 */ int Unknown3260;
     /* 0x3264 */ char Unknown3264[0x498];
     /* 0x36FC */ void* Unknown36FC;
