@@ -212,6 +212,10 @@ More levers that matched partials here:
 - Before changing a callee's signature, grep every declaration of it: two workers gave `func_001F9E50` two
   different ones (`(void*)` in fe3dstate.h, `extern "C" (void*, int)` in fe3d_callees.h) and the merge lost
   matches. The asm (`$a1` used) settled it; one C++ declaration now lives in bx/appman.h.
+- A pointer-to-member constant in `.rodata` reads `{0, -1, function address}`; the address names the
+  callback (how cBXAudio's monitor callbacks were found).
+- Two bases with a member of the same name (`cMonitor::mPaused` at 0x8C, `cBankMonitor::mPaused` at 0x8DC):
+  qualify it to get the offset retail uses.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
