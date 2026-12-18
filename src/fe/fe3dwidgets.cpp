@@ -6,11 +6,22 @@
 #include "fe/fe3dwidgets.h"
 #include "bx/appman.h"
 #include "main/lessonman.h"
+#include "ui/overlayman_callees.h"
+#include "main/memcard.h"
+#include <string.h>
+
+// Message tests (the message's type word is 0x4800 / 0x5000).
+int func_0026CE78(const int* message);
+int func_0026CE88(const int* message);
+
+// Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
+int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale);
+int func_0019DC78(tFE3DFont* font, const unsigned short* text, t4Vector* extent, float scale);
 
 // The characters a name can hold, in the order the name entry cycles through them.
 extern char D_003B7F58[];
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002ADCE8);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__9cFE3DIcon);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002ADDB0__9cFE3DIconiff);
 #ifdef SKIP_ASM
@@ -59,7 +70,7 @@ void cFE3DIcon::func_002ADF88()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002ADFC8);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__14cFE3DTiledIcon);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE098);
 
@@ -67,13 +78,41 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002AE230);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE3C0__16cFE3DProgressBar);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AE760);
+INCLUDE_ASM("fe/fe3dwidgets", func_002AE760__16cFE3DProgressBar);
+#ifdef SKIP_ASM
+// 94%, see doc/problematic_functions.md
+float cFE3DProgressBar::func_002AE760()
+{
+    Unknown160 = Unknown160 + Unknown164;
+    if (Unknown158 < Unknown160 && Unknown158 != -9999.0f) {
+        Unknown160 = Unknown158;
+    } else if (Unknown160 > Unknown150) {
+        Unknown160 = Unknown150;
+    }
+    func_002AE3C0();
+    return Unknown160;
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AE7F0);
+INCLUDE_ASM("fe/fe3dwidgets", func_002AE7F0__16cFE3DProgressBar);
+#ifdef SKIP_ASM
+// 94%, see doc/problematic_functions.md
+float cFE3DProgressBar::func_002AE7F0()
+{
+    Unknown160 = Unknown160 - Unknown164;
+    if (Unknown160 < Unknown15C && Unknown15C != -9999.0f) {
+        Unknown160 = Unknown15C;
+    } else if (Unknown160 < Unknown154) {
+        Unknown160 = Unknown154;
+    }
+    func_002AE3C0();
+    return Unknown160;
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AE880);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__16cFE3DProgressBar);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AEF28);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__16cFE3DProgressBarPCi);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__15cFE3DWTextEntryRC6tVec4F);
 #ifdef SKIP_ASM
@@ -210,15 +249,15 @@ void cFE3DWTextEntry::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AF5C0);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot36__11cFE3DWEntryP8t3VectorT1);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AF8C0);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__11cFE3DWEntryP8t4Vector);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AFB30);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__11cFE3DWEntry);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AFE48);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot13__11cFE3DWEntryRC8t4Vector);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AFEC8);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__11cFE3DWEntry);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AFF90__13cFE3DWListBoxP9cListNode);
 #ifdef SKIP_ASM
@@ -240,7 +279,7 @@ int cFE3DWListBox::func_002AFFD0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0000);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__13cFE3DWListBoxPCi);
 
 INCLUDE_ASM("fe/fe3dwidgets", destroyListNode__13cFE3DWListBox);
 #ifdef SKIP_ASM
@@ -252,7 +291,7 @@ void cFE3DWListBox::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0150);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__13cFE3DWListBox);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__13cFE3DWListBoxP8t4Vector);
 #ifdef SKIP_ASM
@@ -286,7 +325,7 @@ void cFE3DWNameEntry::func_002B0428(char value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0468);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__15cFE3DWNameEntryP8t4Vector);
 
 INCLUDE_ASM("fe/fe3dwidgets", destroyListNode__15cFE3DWNameEntry);
 #ifdef SKIP_ASM
@@ -299,13 +338,13 @@ void cFE3DWNameEntry::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0528);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__15cFE3DWNameEntry);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0850);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__15cFE3DWNameEntryPCi);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B0B90);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0DD8);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot12__10cFE3DWText);
 #ifdef SKIP_ASM
@@ -315,19 +354,83 @@ void cFE3DWText::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0EA0);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__10cFE3DWTextP8t4Vector);
+#ifdef SKIP_ASM
+// 90%, see doc/problematic_functions.md
+void cFE3DWText::unknownSlot37(t4Vector* out)
+{
+    *out = t4Vector(Unknown12C.func_001964D8(), Unknown12C.func_00196530(), 0.0f, 0.0f);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0F18);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B0F18__10cFE3DWTextPCUs);
+#ifdef SKIP_ASM
+void cFE3DWText::func_002B0F18(const unsigned short* text)
+{
+    Unknown12C.func_00195FF0();
+    func_002B1008(text);
+    Unknown120 = 1;
+    Unknown124 = -1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B0F68__FP11cFE3DWidgeti);
+#ifdef SKIP_ASM
+// Sets a text widget's text from a string id.
+void func_002B0F68(cFE3DWidget* widget, int id)
+{
+    cFE3DWText* text = static_cast<cFE3DWText*>(widget);
+    text->Unknown12C.func_00195FF0();
+    text->func_002B1070(id);
+    text->Unknown124 = id;
+    text->Unknown120 = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B0FB8__FP11cFE3DWidgetPCUs);
+#ifdef SKIP_ASM
+// Sets a text widget's text from a string.
+void func_002B0FB8(cFE3DWidget* widget, const unsigned short* string)
+{
+    cFE3DWText* text = static_cast<cFE3DWText*>(widget);
+    text->Unknown12C.func_00195FF0();
+    text->func_002B10C8(string);
+    text->Unknown120 = 0;
+    text->Unknown124 = -1;
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1008);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B1008__10cFE3DWTextPCUs);
+#ifdef SKIP_ASM
+void cFE3DWText::func_002B1008(const unsigned short* text)
+{
+    Unknown12C.func_00196028(Unknown110);
+    Unknown12C.func_00196070(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
+    Unknown12C.func_00196088(text);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1070);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B1070__10cFE3DWTexti);
+#ifdef SKIP_ASM
+void cFE3DWText::func_002B1070(int id)
+{
+    func_002B1008(func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id));
+    Unknown124 = id;
+    Unknown120 = 1;
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B10C8);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B10C8__10cFE3DWTextPCUs);
+#ifdef SKIP_ASM
+void cFE3DWText::func_002B10C8(const unsigned short* text)
+{
+    Unknown12C.func_00196028(Unknown110);
+    Unknown12C.func_00196070(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
+    Unknown120 = 0;
+    Unknown124 = -1;
+    Unknown12C.func_00196128(text);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __20cFE3DWSingleLineTextP10cFE3DStateii);
 
@@ -346,7 +449,7 @@ void cFE3DWSingleLineText::unknownSlot39()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1388);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__20cFE3DWSingleLineText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot12__20cFE3DWSingleLineText);
 #ifdef SKIP_ASM
@@ -356,7 +459,29 @@ void cFE3DWSingleLineText::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B14E0);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__20cFE3DWSingleLineTextP8t4Vector);
+#ifdef SKIP_ASM
+// 68%, see doc/problematic_functions.md
+void cFE3DWSingleLineText::unknownSlot37(t4Vector* out)
+{
+    *out = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    if (func_002B4A50()) {
+        return;
+    }
+    int width;
+    if (Unknown11C) {
+        width = func_0019DC78(Unknown110, static_cast<const unsigned short*>(Unknown124), 0, Unknown118);
+    } else {
+        width = func_0019DA30(Unknown110, static_cast<const char*>(Unknown124), 0, Unknown118);
+    }
+    out->Vector.X = width;
+    out->Vector.Y = Unknown110->Unknown0C * Unknown118;
+    if (Unknown114) {
+        out->Vector.Y += 2.0f;
+        out->Vector.X += 2.0f;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B15D0__20cFE3DWSingleLineTextPCUs);
 #ifdef SKIP_ASM
@@ -389,6 +514,13 @@ void cFE3DWSingleLineText::func_002B1638(const char* text)
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B15D0__28cFE3DWBufferedSingleLineTextPCUs);
+#ifdef SKIP_ASM
+void cFE3DWBufferedSingleLineText::func_002B15D0(const unsigned short* text)
+{
+    func_0017CC80(Unknown130, text);
+    cFE3DWSingleLineText::func_002B15D0(Unknown130);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B15E8__28cFE3DWBufferedSingleLineTexti);
 #ifdef SKIP_ASM
@@ -400,6 +532,13 @@ void cFE3DWBufferedSingleLineText::func_002B15E8(int id)
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B1638__28cFE3DWBufferedSingleLineTextPCc);
+#ifdef SKIP_ASM
+void cFE3DWBufferedSingleLineText::func_002B1638(const char* text)
+{
+    libc__strcpy_newlib_(reinterpret_cast<char*>(Unknown130), text);
+    cFE3DWSingleLineText::func_002B1638(reinterpret_cast<char*>(Unknown130));
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __18cFE3DWColouredTextP10cFE3DStateii);
 #ifdef SKIP_ASM
@@ -416,7 +555,7 @@ INCLUDE_ASM("fe/fe3dwidgets", _$_18cFE3DWColouredText);
 cFE3DWColouredText::~cFE3DWColouredText() {}
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1770);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DWColouredText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot12__18cFE3DWColouredText);
 #ifdef SKIP_ASM
@@ -426,17 +565,85 @@ void cFE3DWColouredText::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1A00);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__18cFE3DWColouredTextP8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DWColouredText::unknownSlot37(t4Vector* out)
+{
+    cFE3DWSingleLineText::unknownSlot37(out);
+    if (Unknown140 > 0) {
+        int width = func_0019DA30(Unknown110, " ", 0, Unknown118);
+        out->Vector.X -= width;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B1A68__18cFE3DWColouredText);
+#ifdef SKIP_ASM
+// 98%, see doc/problematic_functions.md
+// Sets Unknown140 to the index of the first space in the text, or -1.
+void cFE3DWColouredText::func_002B1A68()
+{
+    Unknown140 = -1;
+    if (func_002B4A50()) {
+        return;
+    }
+    if (Unknown11C) {
+        for (const unsigned short* p = static_cast<const unsigned short*>(Unknown124); *p != 0; p++) {
+            Unknown140++;
+            if (*p == ' ') {
+                return;
+            }
+        }
+    } else {
+        for (const char* p = static_cast<const char*>(Unknown124); *p != 0; p++) {
+            Unknown140++;
+            if (*p == ' ') {
+                return;
+            }
+        }
+    }
+    Unknown140 = -1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B1B20);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__18cFE3DScrollingText);
+#ifdef SKIP_ASM
+// 87%, see doc/problematic_functions.md
+void cFE3DScrollingText::unknownSlot39()
+{
+    Unknown1B0 = Unknown100.Vector.Y / (Unknown188->Unknown0C * Unknown18C + Unknown1AC);
+    Unknown194 = Unknown198;
+    func_002B1FA8();
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1DA0);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B1DA0__18cFE3DScrollingTexti);
+#ifdef SKIP_ASM
+// 64%, see doc/problematic_functions.md
+void cFE3DScrollingText::func_002B1DA0(int value)
+{
+    for (int i = Unknown1B0 - 1; i >= 0; i++) {
+        if (Unknown110[i] == -1) {
+            Unknown110[i] = value;
+            return;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1DE8);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B1DE8__18cFE3DScrollingText);
+#ifdef SKIP_ASM
+// 53%, see doc/problematic_functions.md
+void cFE3DScrollingText::func_002B1DE8()
+{
+    for (int i = 1; i < Unknown1B0; i++) {
+        Unknown110[i - 1] = Unknown110[i];
+    }
+    Unknown110[Unknown1B0 - 1] = -1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B1E58__18cFE3DScrollingText);
 #ifdef SKIP_ASM
@@ -465,7 +672,26 @@ int cFE3DScrollingText::func_002B1EA0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1EE8);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B1EE8__18cFE3DScrollingText);
+#ifdef SKIP_ASM
+void cFE3DScrollingText::func_002B1EE8()
+{
+    if (func_002B1EA0() < Unknown1B0 && Unknown194 >= Unknown198 && Unknown194 <= Unknown19C) {
+        int index = Unknown194;
+        if (Unknown1A0 == 0) {
+            Unknown194 = index + 1;
+            func_002B1DA0(index);
+        } else {
+            Unknown194 = index - 1;
+            func_002B1DA0(index);
+        }
+    }
+    if (func_002B1EA0() == 0) {
+        Unknown194 = Unknown1A0 == 0 ? Unknown198 : Unknown19C;
+        func_002B1FA8();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B1FA8__18cFE3DScrollingText);
 #ifdef SKIP_ASM
@@ -482,15 +708,85 @@ void cFE3DScrollingText::func_002B1FA8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1FF0);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B1FF0__18cFE3DScrollingTextf);
+#ifdef SKIP_ASM
+void cFE3DScrollingText::func_002B1FF0(float value)
+{
+    float limit = Unknown188->Unknown0C * 0.35f;
+    if (value < 0.1f) {
+        value = 0.1f;
+    } else if (limit < value) {
+        value = limit;
+    }
+    Unknown1A8 = value;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot38__18cFE3DScrollingTextRC8t4Vector);
+#ifdef SKIP_ASM
+// 58%, see doc/problematic_functions.md
+void cFE3DScrollingText::unknownSlot38(const t4Vector& value)
+{
+    Unknown1B0 = value.Vector.Y / (Unknown188->Unknown0C * Unknown18C + Unknown1AC);
+    Unknown100 = value;
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2080);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DScrollingText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2420);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot12__18cFE3DScrollingText);
+#ifdef SKIP_ASM
+// 93%, see doc/problematic_functions.md
+void cFE3DScrollingText::unknownSlot12()
+{
+    if (Unknown14) {
+        if (Unknown1A0 == 0) {
+            Unknown1A4 = Unknown1A4 + Unknown1A8;
+        } else {
+            Unknown1A4 = Unknown1A4 - Unknown1A8;
+        }
+        float step = Unknown188->Unknown0C * Unknown18C + Unknown1AC;
+        if (step < __builtin_fabsf(Unknown1A4)) {
+            if (Unknown1A0 == 0) {
+                func_002B1DE8();
+            } else {
+                func_002B1E58();
+            }
+            if (Unknown1A4 > 0.0f) {
+                Unknown1A4 = Unknown1A4 - step;
+            } else {
+                Unknown1A4 = Unknown1A4 + step;
+            }
+            func_002B1EE8();
+        }
+    }
+    unknownSlot8();
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2510);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__18cFE3DScrollingTextPCi);
+#ifdef SKIP_ASM
+int cFE3DScrollingText::unknownSlot28(const int* message)
+{
+    if (func_0026CE78(message)) {
+        if (Unknown1A0 == 0) {
+            func_002B1FF0(Unknown1A8 + 0.1f);
+        } else {
+            func_002B1FF0(Unknown1A8 - 0.1f);
+        }
+        return 1;
+    }
+    if (func_0026CE88(message)) {
+        if (Unknown1A0 == 1) {
+            func_002B1FF0(Unknown1A8 + 0.1f);
+        } else {
+            func_002B1FF0(Unknown1A8 - 0.1f);
+        }
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B25C0);
 
@@ -1098,6 +1394,19 @@ float cFE3DProgressBar::func_002B39B0()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", destroyListNode__16cFE3DProgressBar);
+#ifdef SKIP_ASM
+void cFE3DProgressBar::destroyListNode()
+{
+    if (Unknown188) {
+        delete Unknown188;
+    }
+    if (Unknown18C) {
+        delete Unknown18C;
+    }
+    Unknown188 = 0;
+    Unknown18C = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_16cFE3DProgressBar);
 #ifdef SKIP_ASM
@@ -1113,7 +1422,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B3D10);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3EC8__16cFE3DProgressBari);
 #ifdef SKIP_ASM
-void cFE3DProgressBar::func_002B3EC8(int value)
+void cFE3DProgressBar::func_002B3EC8(cFE3DWidget* value)
 {
     Unknown18C = value;
 }
@@ -1121,7 +1430,7 @@ void cFE3DProgressBar::func_002B3EC8(int value)
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3ED0__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-int cFE3DProgressBar::func_002B3ED0()
+cFE3DWidget* cFE3DProgressBar::func_002B3ED0()
 {
     return Unknown18C;
 }
@@ -1129,7 +1438,7 @@ int cFE3DProgressBar::func_002B3ED0()
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3ED8__16cFE3DProgressBari);
 #ifdef SKIP_ASM
-void cFE3DProgressBar::func_002B3ED8(int value)
+void cFE3DProgressBar::func_002B3ED8(cFE3DWidget* value)
 {
     Unknown188 = value;
 }
@@ -1137,7 +1446,7 @@ void cFE3DProgressBar::func_002B3ED8(int value)
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3EE0__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-int cFE3DProgressBar::func_002B3EE0()
+cFE3DWidget* cFE3DProgressBar::func_002B3EE0()
 {
     return Unknown188;
 }
@@ -1235,17 +1544,32 @@ INCLUDE_ASM("fe/fe3dwidgets", __tf20cFE3DWSingleLineText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot24__10cFE3DWText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4CC0);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B4CC0__10cFE3DWTextf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4CC8);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B4CC8__10cFE3DWTextf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4CD8);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B4CD8__10cFE3DWText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4CE8);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot13__10cFE3DWTextRC8t4Vector);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4D38);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot38__10cFE3DWTextRC8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DWText::unknownSlot38(const t4Vector& value)
+{
+    Unknown100 = value;
+    Unknown12C.func_00196070(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
+    Unknown12C.func_00196218(Unknown11C);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4D90);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__10cFE3DWText);
+#ifdef SKIP_ASM
+void cFE3DWText::unknownSlot39()
+{
+    Unknown12C.func_00196070(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
+    Unknown12C.func_00196218(Unknown11C);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE0__10cFE3DWTexti);
 
@@ -1257,11 +1581,29 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__10cFE3DWTextRC6tVec4F);
 void cFE3DWText::unknownSlot9(const tVec4F& value)
 {
     Unknown60 = value;
-    Unknown168 = Unknown60;
+    Unknown12C.Unknown3C = Unknown60;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4E60);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B4E60__10cFE3DWTexti);
+#ifdef SKIP_ASM
+// 62%, see doc/problematic_functions.md
+void cFE3DWText::func_002B4E60(int value)
+{
+    if (value == 0) {
+        Unknown12C.Unknown20 = 1;
+        Unknown12C.Unknown24 = 0;
+    } else {
+        if (value == 1) {
+            Unknown12C.Unknown24 = 0;
+        } else {
+            Unknown12C.Unknown24 = 1;
+        }
+        Unknown12C.Unknown20 = 0;
+    }
+    Unknown118 = value;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4EA0__10cFE3DWText);
 
@@ -1273,4 +1615,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4EC0__10cFE3DWTexti);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4EC8__10cFE3DWText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4ED0);
+INCLUDE_ASM("fe/fe3dwidgets", _$_10cFE3DWText);
+#ifdef SKIP_ASM
+cFE3DWText::~cFE3DWText() {}
+#endif

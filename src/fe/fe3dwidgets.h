@@ -10,6 +10,14 @@
 // widgets' own members is named anywhere, so the members and the accessors are placeholders named after their
 // offsets or addresses. Every virtual a widget overrides takes the base slot's name (cFE3DWidget's).
 
+// A font or text style the widgets measure with (descriptive name). Only the int at 0xC, the line height by its use,
+// is known.
+class tFE3DFont {
+public:
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Unknown0C;
+};
+
 // A widget that scrolls a line of text (what the list shows). A list of slot numbers sits at 0x110 and the
 // number of slots in use at 0x1B0. Size at least 0x1BC.
 class cFE3DScrollingText : public cFE3DWidget {
@@ -22,9 +30,13 @@ public:
     virtual void unknownSlot38(const t4Vector& value);
     virtual void unknownSlot39();
 
+    void func_002B1DA0(int value);
+    void func_002B1DE8();
     void func_002B1E58();
     int func_002B1EA0();
+    void func_002B1EE8();
     void func_002B1FA8();
+    void func_002B1FF0(float value);
 
     void func_002B26B0(int value) { Unknown1B8 = value; }
     void func_002B26B8(int value) { Unknown1B4 = value; }
@@ -43,17 +55,17 @@ public:
     int func_002B2730() { return Unknown190; }
     void func_002B2738(float value) { Unknown18C = value; }
     float func_002B2740() { return Unknown18C; }
-    void* func_002B2748() { return Unknown188; }
+    tFE3DFont* func_002B2748() { return Unknown188; }
 
     /* 0x110 */ int Unknown110[30];
-    /* 0x188 */ void* Unknown188;
+    /* 0x188 */ tFE3DFont* Unknown188;
     /* 0x18C */ float Unknown18C;
     /* 0x190 */ int Unknown190;
     /* 0x194 */ int Unknown194;
     /* 0x198 */ int Unknown198;
     /* 0x19C */ int Unknown19C;
     /* 0x1A0 */ int Unknown1A0;
-    /* 0x1A4 */ int Unknown1A4;
+    /* 0x1A4 */ float Unknown1A4;
     /* 0x1A8 */ float Unknown1A8;
     /* 0x1AC */ float Unknown1AC;
     /* 0x1B0 */ int Unknown1B0;
@@ -118,6 +130,8 @@ public:
     virtual void unknownSlot39();
 
     void func_002AE3C0();
+    float func_002AE760();
+    float func_002AE7F0();
     void func_002B37E8(float x, float y);
     void func_002B37F8(float x, float y);
     void func_002B3808(int value);
@@ -144,10 +158,10 @@ public:
     int func_002B39A0();
     float func_002B39A8();
     float func_002B39B0();
-    void func_002B3EC8(int value);
-    int func_002B3ED0();
-    void func_002B3ED8(int value);
-    int func_002B3EE0();
+    void func_002B3EC8(cFE3DWidget* value);
+    cFE3DWidget* func_002B3ED0();
+    void func_002B3ED8(cFE3DWidget* value);
+    cFE3DWidget* func_002B3EE0();
 
     /* 0x110 */ tVec4F Unknown110;
     /* 0x120 */ tVec4F Unknown120;
@@ -167,8 +181,8 @@ public:
     /* 0x17C */ float Unknown17C;
     /* 0x180 */ float Unknown180;
     /* 0x184 */ float Unknown184;
-    /* 0x188 */ int Unknown188;
-    /* 0x18C */ int Unknown18C;
+    /* 0x188 */ cFE3DWidget* Unknown188;
+    /* 0x18C */ cFE3DWidget* Unknown18C;
 };
 
 // A widget that draws one icon. Size 0x118, padded to 0x120 by the 16-byte alignment of the base.
@@ -245,10 +259,10 @@ public:
     float func_002B4A88() { return Unknown118; }
     void func_002B4A90(int value) { Unknown114 = value; }
     int func_002B4A98() { return Unknown114; }
-    void func_002B4AA0(int value) { Unknown110 = value; }
-    int func_002B4AA8() { return Unknown110; }
+    void func_002B4AA0(tFE3DFont* value) { Unknown110 = value; }
+    tFE3DFont* func_002B4AA8() { return Unknown110; }
 
-    /* 0x110 */ int Unknown110;
+    /* 0x110 */ tFE3DFont* Unknown110;
     /* 0x114 */ int Unknown114;
     /* 0x118 */ float Unknown118;
     /* 0x11C */ int Unknown11C; // the text is 16-bit characters
@@ -306,8 +320,42 @@ public:
     /* 0x130 */ unsigned short Unknown130[1];
 };
 
-// A widget that draws text through an embedded layout object at 0x12C (not declared yet; a layout object of 0xA70 bytes
-// or so, the 0xB9C halfword being its first character). Slots 9, 13, 24, 38 and 39 are its own. Size at least 0xB9E.
+// A laid-out line of text: a font, the box it is drawn in and a 16-bit string, 0xA72 bytes. The class is named after
+// its first function; no name for it is known. Its functions are out of line in the asm of bx/.
+class cUnknown195FF0 {
+public:
+    ~cUnknown195FF0() {}
+    void func_00195FF0();
+    void func_00196028(tFE3DFont* font);
+    void func_00196070(float x, float y, float width, float height);
+    void func_00196088(const unsigned short* text);
+    void func_00196128(const unsigned short* text);
+    void func_001961E8(float value);
+    void func_001961F0(float a, float b);
+    void func_00196218(int value);
+    int func_001964D8();
+    int func_00196530();
+
+    /* 0x00 */ tFE3DFont* Unknown00;
+    /* 0x04 */ float Unknown04;
+    /* 0x08 */ float Unknown08;
+    /* 0x0C */ float Unknown0C;
+    /* 0x10 */ float Unknown10;
+    /* 0x14 */ float Unknown14;
+    /* 0x18 */ float Unknown18;
+    /* 0x1C */ int Unknown1C;
+    /* 0x20 */ int Unknown20;
+    /* 0x24 */ int Unknown24;
+    /* 0x28 */ char Unknown28[0x14];
+    /* 0x3C */ tVec4F Unknown3C; // the colour (cFE3DWText slot 9 sets it)
+    /* 0x4C */ char Unknown4C[0x20];
+    /* 0x6C */ int Unknown6C;
+    /* 0x70 */ char Unknown70[0xA00];
+    /* 0xA70 */ unsigned short UnknownA70; // the first character of the string
+};
+
+// A widget that draws text through an embedded layout object at 0x12C. Slots 9, 13, 24, 38 and 39 are its own.
+// Size at least 0xBA0.
 class cFE3DWText : public cFE3DWidget {
 public:
     virtual ~cFE3DWText();
@@ -320,30 +368,33 @@ public:
     virtual void unknownSlot38(const t4Vector& value);
     virtual void unknownSlot39();
 
+    void func_002B0F18(const unsigned short* text);
+    void func_002B1008(const unsigned short* text);
+    void func_002B1070(int id);
+    void func_002B10C8(const unsigned short* text);
+    void func_002B4CC0(float value) { Unknown12C.func_001961E8(value); }
+    int func_002B4CD8() { return Unknown12C.UnknownA70 == 0; }
     void func_002B4DE0(int value) { Unknown11C = value; }
     int func_002B4DE8() { return Unknown11C; }
+    void func_002B4E60(int value);
     int func_002B4EA0() { return Unknown118; }
     void func_002B4EA8(int value)
     {
         Unknown114 = value;
-        Unknown198 = value;
+        Unknown12C.Unknown6C = value;
     }
     int func_002B4EB8() { return Unknown114; }
-    void func_002B4EC0(int value) { Unknown110 = value; }
-    int func_002B4EC8() { return Unknown110; }
+    void func_002B4EC0(tFE3DFont* value) { Unknown110 = value; }
+    tFE3DFont* func_002B4EC8() { return Unknown110; }
 
-    /* 0x110 */ int Unknown110;
+    /* 0x110 */ tFE3DFont* Unknown110;
     /* 0x114 */ int Unknown114;
     /* 0x118 */ int Unknown118;
     /* 0x11C */ int Unknown11C;
     /* 0x120 */ int Unknown120;
     /* 0x124 */ int Unknown124;
-    /* 0x128 */ char Unknown128[0x40];
-    /* 0x168 */ tVec4F Unknown168; // a copy of the colour (slot 9)
-    /* 0x178 */ char Unknown178[0x20];
-    /* 0x198 */ int Unknown198;
-    /* 0x19C */ char Unknown19C[0xA00];
-    /* 0xB9C */ unsigned short UnknownB9C;
+    /* 0x128 */ int Unknown128;
+    /* 0x12C */ cUnknown195FF0 Unknown12C;
 };
 
 #endif /* FE_FE3DWIDGETS_H */
