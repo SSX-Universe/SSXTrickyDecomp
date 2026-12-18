@@ -107,6 +107,15 @@ stand-in, to be settled when `cAppMan::Run` is decompiled.
   of zero stores is rotated (put the store retail emits first last in the source); loops over member arrays match
   in index form; an odd float literal is often a folded expression.
 
+More levers that matched partials here:
+- To keep an index loop from folding a member offset into a symbol or loop pointer, read the element through a
+  pointer local (`T* e = &table->Arr[i]; e->Field`); a pointer local to a global table keeps `sym+0x27E0` apart.
+- A first-branch `return;` makes the other path's call a real `jal` (retail tail-calls on one path only).
+- The declaration order of locals changes register allocation; a reference local defined after the first tests
+  moves its `addiu` into a later delay slot.
+- Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
+  between `c.lt.s` and `bc1t` (assembler).
+
 ## Banned in game source
 
 None of these may land, even when they produce a match; record such a find as a lead in the partial's row:
