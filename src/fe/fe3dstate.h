@@ -88,7 +88,7 @@ public:
     virtual void func_00276420();
     virtual void func_00276418();
     virtual void func_00275888(const int* message);
-    virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
+    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002763B0();
     virtual void func_002763A8();
     virtual void func_002763A0();

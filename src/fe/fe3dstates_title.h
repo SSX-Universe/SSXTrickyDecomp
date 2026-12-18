@@ -91,7 +91,7 @@ public:
     cFE3DStateNumPlayers() {}
     ~cFE3DStateNumPlayers() {}
     void func_00276418();
-    void func_002758C0(cFE3DState* previous, cFE3DState* next);
+    void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     void func_002759A0(const int* message);
     void func_0029AD28(cListNode* widget);
     int func_00276430() { return 3; }

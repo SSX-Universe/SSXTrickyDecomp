@@ -82,7 +82,7 @@ INCLUDE_ASM("_Unknown/tu_002933D0", func_002995A8);
 
 INCLUDE_ASM("_Unknown/tu_002933D0", func_00299688);
 
-INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__20cFE3DStateDVDContentP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__20cFE3DStateDVDContentP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_002933D0", func_002759A0__20cFE3DStateDVDContentPCi);
 
@@ -126,7 +126,7 @@ void cFE3DStateModeSelect::func_00276418()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__20cFE3DStateModeSelectP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__20cFE3DStateModeSelectP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_002933D0", func_0029A7A8__20cFE3DStateModeSelectPCi);
 #ifdef SKIP_ASM
@@ -164,9 +164,9 @@ void cFE3DStateNumPlayers::func_00276418()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__20cFE3DStateNumPlayersP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__20cFE3DStateNumPlayersP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-void cFE3DStateNumPlayers::func_002758C0(cFE3DState* previous, cFE3DState* next)
+void cFE3DStateNumPlayers::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::func_002758C0(previous, next);
     if (previous) {
@@ -229,7 +229,7 @@ void cFE3DStateEventSel::func_00276418()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__18cFE3DStateEventSelP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__18cFE3DStateEventSelP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_002933D0", func_002759A0__18cFE3DStateEventSelPCi);
 
@@ -263,7 +263,7 @@ INCLUDE_ASM("_Unknown/tu_002933D0", func_00276460__22cFE3DStateDifficultSel);
 
 INCLUDE_ASM("_Unknown/tu_002933D0", func_00274DF0__22cFE3DStateDifficultSelP10cFE3DState);
 
-INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__22cFE3DStateDifficultSelP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__22cFE3DStateDifficultSelP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_002933D0", func_0029B9F8__22cFE3DStateDifficultSelPCi);
 #ifdef SKIP_ASM
@@ -312,7 +312,7 @@ void cFE3DStateVenueSel::func_00274F18()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__18cFE3DStateVenueSelP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_002933D0", func_002758C0__18cFE3DStateVenueSelP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_002933D0", func_0029C010__18cFE3DStateVenueSelPi);
 

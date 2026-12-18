@@ -29,7 +29,7 @@ void cFE3DStateCharacterSelect::func_00276428()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterSelectP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterSelectP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterSelectPCi);
 
@@ -55,7 +55,7 @@ void cFE3DStateCharacterModify::func_00276418()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterModifyP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterModifyP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterModifyPCi);
 
@@ -78,7 +78,7 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_00274DF0__25cFE3DStateCharacterAcceptP1
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00274EC0__25cFE3DStateCharacterAcceptP10cFE3DState);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterAcceptP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__25cFE3DStateCharacterAcceptP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__25cFE3DStateCharacterAcceptPCi);
 
@@ -100,7 +100,7 @@ INCLUDE_ASM("_Unknown/tu_00276C70", func_00275888__19cFE3DStateTrickBookPCi);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__19cFE3DStateTrickBookPCi);
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__19cFE3DStateTrickBookP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__19cFE3DStateTrickBookP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002763A8__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
@@ -167,7 +167,7 @@ void cFE3DStateRiderProfile::func_00275888(const int* message)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__22cFE3DStateRiderProfileP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__22cFE3DStateRiderProfileP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_00276460__18cFE3DStateHintBook);
 
@@ -236,7 +236,7 @@ void cFE3DStateCustomBoard::func_00275888(const int* message)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__21cFE3DStateCustomBoardP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__21cFE3DStateCustomBoardP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__21cFE3DStateCustomBoardPCi);
 #ifdef SKIP_ASM
@@ -277,7 +277,7 @@ void cFE3DStateCustomBody::func_00275888(const int* message)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__20cFE3DStateCustomBodyP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_00276C70", func_002758C0__20cFE3DStateCustomBodyP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_00276C70", func_002759A0__20cFE3DStateCustomBodyPCi);
 #ifdef SKIP_ASM

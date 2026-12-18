@@ -186,7 +186,7 @@ void cFE3DState::func_00275888(const int* message)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002715C8", func_002758C0__10cFE3DStateP10cFE3DStateT1);
+INCLUDE_ASM("_Unknown/tu_002715C8", func_002758C0__10cFE3DStateP11cFE3DWidgetT1);
 
 INCLUDE_ASM("_Unknown/tu_002715C8", func_002759A0__10cFE3DStatePCi);
 #ifdef SKIP_ASM

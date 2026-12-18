@@ -89,7 +89,7 @@ public:
     virtual void func_00274F18();
     virtual void func_00275148();
     virtual void func_00276428();
-    virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
+    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002759A0(const int* message);
 };
 
@@ -102,7 +102,7 @@ public:
     virtual int func_00276430();
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00276418();
-    virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
+    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002759A0(const int* message);
 };
 
@@ -115,7 +115,7 @@ public:
     virtual int func_00276430();
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00274EC0(cFE3DState* other);
-    virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
+    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002759A0(const int* message);
 };
 
@@ -130,7 +130,7 @@ public:
     virtual void func_00274EC0(cFE3DState* other);
     virtual void func_00275148();
     virtual void func_00275888(const int* message);
-    virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
+    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002763A8();
     virtual void func_002759A0(const int* message);
 
@@ -169,7 +169,7 @@ public:
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00275148();
     virtual void func_00275888(const int* message);
-    virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
+    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002759A0(const int* message);
 
     /* 0x54 */ int Unknown54;
@@ -186,7 +186,7 @@ public:
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00276428();
     virtual void func_00275888(const int* message);
-    virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
+    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002759A0(const int* message);
 
     /* 0x54 */ char Unknown54;
@@ -208,7 +208,7 @@ public:
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00276428();
     virtual void func_00275888(const int* message);
-    virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
+    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002759A0(const int* message);
 
     /* 0x54 */ char Unknown54;
