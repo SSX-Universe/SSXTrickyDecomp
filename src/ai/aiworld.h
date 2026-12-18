@@ -32,7 +32,7 @@ struct tAIWorldEntry {
 class cAIWorld : public cBxObjNode {
 public:
     virtual ~cAIWorld();
-    virtual void unknownSlot1();
+    virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
 

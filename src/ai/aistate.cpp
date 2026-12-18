@@ -157,9 +157,9 @@ void cEndRaceHandler::OnLoseState(cAI& ai)
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", unknownSlot1__6cPreAI);
+INCLUDE_ASM("ai/aistate", update__6cPreAI);
 #ifdef SKIP_ASM
-void cPreAI::unknownSlot1()
+void cPreAI::update()
 {
     for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
         D_00337C58->Unknown730->func_001814A8(i)->func_00117190();
@@ -167,10 +167,10 @@ void cPreAI::unknownSlot1()
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", unknownSlot1__7cPostAI);
+INCLUDE_ASM("ai/aistate", update__7cPostAI);
 #ifdef SKIP_ASM
 // 91%, see doc/problematic_functions.md
-void cPostAI::unknownSlot1()
+void cPostAI::update()
 {
     int i = 0;
     if (i < D_00337C58->Unknown730->Unknown1C->Unknown88) {
@@ -223,9 +223,9 @@ cPostAI::~cPostAI()
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", __7cPostAI);
+INCLUDE_ASM("ai/aistate", __7cPostAIi);
 #ifdef SKIP_ASM
-cPostAI::cPostAI()
+cPostAI::cPostAI(int bucket) : cBxObjNode(bucket)
 {
 }
 #endif

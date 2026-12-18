@@ -38,7 +38,6 @@ cBxObjNode::~cBxObjNode()
 
 INCLUDE_ASM("_Unknown/tu_0017CFE0", __14cBxTypeObjNodeii);
 #ifdef SKIP_ASM
-// 93.6%, see doc/problematic_functions.md
 cBxTypeObjNode::cBxTypeObjNode(const int bucket, const int type) : cBxObjNode(bucket)
 {
     ObjNodeType = type;
@@ -498,7 +497,8 @@ void func_0017DF08()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DF10);
+// The default constructor: defined inline in bxobjnode.h, emitted here by #pragma implementation.
+INCLUDE_ASM("_Unknown/tu_0017CFE0", __10cBxObjNode);
 
 INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017DF30);
 

@@ -2,9 +2,9 @@
 #include "ai/ai.h"
 #include "realmem.h"
 
-INCLUDE_ASM("_Unknown/tu_00114C00", __3cAI);
+INCLUDE_ASM("_Unknown/tu_00114C00", __3cAIi);
 #ifdef SKIP_ASM
-cAI::cAI()
+cAI::cAI(int bucket) : cBxObjNode(bucket)
 {
 }
 #endif

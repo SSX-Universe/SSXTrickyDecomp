@@ -219,9 +219,9 @@ void cAI::forceAIState(tAIState state)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", unknownSlot1__3cAI);
+INCLUDE_ASM("ai/ai", update__3cAI);
 #ifdef SKIP_ASM
-void cAI::unknownSlot1()
+void cAI::update()
 {
     if (PreviousAIState != CurrentAIState) {
         if (PreviousAIStateHandler != 0) {

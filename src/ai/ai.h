@@ -4,49 +4,23 @@
 // The AI manager and its state handlers. Only what decompiled code uses is declared; the members and layouts
 // are Tricky's (older than SSX 3's: states 1-11, the node header of a cBxObjNode in front).
 
+#include "bx/bxobjnode.h"
+
 class cAI;
-
-// A replay frame: the node state is written to it and read back (see object/counternode.h).
-class cBxReplayFrame {
-public:
-    void write(const char* data, int size);
-    void read(char* data, int size);
-    void func_0017D260();
-    void func_0017D2A0();
-};
-
-// A world node: 8 bytes of state, then the vtable pointer (GCC 2.x layout). Slots 2-8 point at shared empty
-// functions in retail.
-class cBxObjNode {
-public:
-    cBxObjNode();
-    virtual ~cBxObjNode();
-    // Slots 1-6: purpose unknown (2-6 are the same empty function in every node).
-    virtual void unknownSlot1();
-    virtual void unknownSlot2();
-    virtual void unknownSlot3();
-    virtual void unknownSlot4();
-    virtual void unknownSlot5();
-    virtual void unknownSlot6();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
-
-    /* 0x00 */ char Unknown00[8];
-};
 
 // An object driven by the AI before the game's update (RTTI name; vtable slot 1 is its update).
 class cPreAI : public cBxObjNode {
 public:
     virtual ~cPreAI();
-    virtual void unknownSlot1();
+    virtual void update();
 };
 
 // The same after it.
 class cPostAI : public cBxObjNode {
 public:
-    cPostAI();
+    cPostAI(int bucket);
     virtual ~cPostAI();
-    virtual void unknownSlot1();
+    virtual void update();
 };
 
 // The names of Tricky's AI states, taken from the strings forceAIState stores.
@@ -299,9 +273,9 @@ public:
 // The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.
 class cAI : public cBxObjNode, public cAIState {
 public:
-    cAI();
+    cAI(int bucket);
     virtual ~cAI();
-    virtual void unknownSlot1();
+    virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     virtual void setAIState(tAIState state);
