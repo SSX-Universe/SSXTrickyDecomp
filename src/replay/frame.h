@@ -15,6 +15,43 @@ public:
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ unsigned int Unknown20; // the tick the frame starts at
     /* 0x24 */ char Unknown24[0x1C];
+
+    // Empties the frame's block and fields (SSX 3's cReplayFrame::clearFrame, older layout).
+    void clearFrame();
+};
+
+// A slot as the replay saves it (unnamed; 0x20 bytes).
+struct tUnknown193A78Save {
+    /* 0x00 */ int Marker; // 0x11111115
+    /* 0x04 */ int Type;
+    /* 0x08 */ unsigned int Tick; // of the slot's frame, -1 for none
+    /* 0x0C */ int Unknown04;
+    /* 0x10 */ float Unknown0C;
+    /* 0x14 */ float Unknown10;
+    /* 0x18 */ int Index; // of the frame in the replay's list
+    /* 0x1C */ int Player;
+};
+
+// A slot of the replay's per-player tables at 0x3DC8 (unnamed): it keeps a frame, a position in a run of
+// frames and two floats, and sits in a free list while unused (owner -1).
+class cUnknown193A78 {
+public:
+    void func_00193A78();
+    float func_00193AA0(int which);
+    void func_00193AD0();
+    void func_00193AD8(int frames);
+    void func_00193B00(char** data);
+    bool func_00193BD0(char** data);
+
+    /* 0x00 */ cReplayFrame* Unknown00;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ float Unknown0C;
+    /* 0x10 */ float Unknown10;
+    /* 0x14 */ cUnknown193A78* Unknown14; // the next free slot
+    /* 0x18 */ int Unknown18; // the owning player, -1 when free
+    /* 0x1C */ int Unknown1C;
+    /* 0x20 */ int Unknown20;
 };
 
 // What the replay keeps for each of up to four players (unnamed; the replay holds them at 0x3920): the frame
@@ -28,12 +65,14 @@ public:
     void func_001932E8();
     void func_001932F0();
     void func_001932F8();
+    int func_00193250(int which);
+    int func_001932A8(int type);
     // Forgets a frame.
-    void func_001938A0(cReplayFrame* frame);
+    void func_001938A0(cUnknown193A78* slot);
 
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ cReplayFrame* Unknown04;
-    /* 0x08 */ cReplayFrame* Unknown08[4];
+    /* 0x04 */ cUnknown193A78* Unknown04;
+    /* 0x08 */ cUnknown193A78* Unknown08[4];
     /* 0x18 */ cReplayFrame* Unknown18;
 };
 

@@ -140,7 +140,7 @@ More levers that matched partials here:
 - A null test of a pointer-to-member compiles to the index-halfword test: write `if (mCallback != 0)`.
 - A loop whose retail compare is `sltu` wants an `unsigned int` counter.
 - An inline helper retail needs but no symbol names (it has no address of its own) gets a placeholder after
-  what it works on, in the `Unknown` style (`cAIUnknown40::Unknown20Test()`), never a made-up descriptive name.
+  what it works on, in the `Unknown` style (`cReplay::isPlayback()`), never a made-up descriptive name.
 - `BXrand()` (0x23D4A8) and `BXrandom` (0x345E58, a `cRandom`) are SSX 3's `bx/bxutil` RNG.
 - A branch that compiles to `xori; bnez` against a constant is an inline bool accessor (`isState(k)`); writing
   `State == k` in place gives `bne` against a preloaded constant.
