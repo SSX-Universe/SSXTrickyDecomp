@@ -4,6 +4,8 @@
 #pragma interface
 
 #include "fe/fe3dstate.h"
+#include "fe/fe3danim.h"
+#include "fe/fe3dcharacter.h"
 #include "_Unknown/tu_0023B520.h"
 
 // The front-end menu screens of the unit `_Unknown/tu_00276C70` (RTTI names; each derives from cFE3DState and
@@ -39,8 +41,8 @@ public:
     /* 0x00 */ char Unknown00[4];
     /* 0x04 */ char Unknown04;
     /* 0x05 */ char Unknown05[0x1B];
-    /* 0x20 */ void* Unknown20[12];
-    /* 0x50 */ void* Unknown50;
+    /* 0x20 */ cFE3DCharacter* Unknown20[12];
+    /* 0x50 */ cFE3DCameraCombined* Unknown50;
     /* 0x54 */ char Unknown54[0x1C];
     /* 0x70 */ char Unknown70[0xC];
     /* 0x7C */ tFE3DSceneEntry Unknown7C[0x14];
@@ -217,17 +219,12 @@ public:
 // Unnamed functions of other units the screens call (the parameter types are guesses that fit the calls: the
 // first is the scene's object or the game data record).
 char* func_00164318(void* game, int index);
-void func_0026BB38(void* object, int value);
-void func_0026BCB8(void* object, int value);
 void func_002622C8(void* object);
-void func_00267C20(void* widget, int value);
-void func_00267C48(void* widget, int value);
 int func_001F9D28(void* application);
 void func_00262C20(void* object);
 void func_00262B78(void* object);
 char* func_00164330(void* game, int value);
 void func_001637D0(void* game, int value);
 void func_001635B8(void* game, int a, int b, void* c);
-void func_00266190(void* widget, int value);
 
 #endif /* FE_FE3DSTATES_CHARACTER_H */

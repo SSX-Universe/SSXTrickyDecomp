@@ -1,145 +1,719 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "fe3danim.h"
+#endif
+#include "fe/fe3danim.h"
+#include "object/objnodes.h"
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269B08);
+INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot10__13cFE3DGeometryi);
 
 INCLUDE_ASM("_Unknown/tu_00269B08", func_00269BE8);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269C28);
+INCLUDE_ASM("_Unknown/tu_00269B08", _$_18cFE3DMovieGeometry);
+#ifdef SKIP_ASM
+cFE3DMovieGeometry::~cFE3DMovieGeometry()
+{
+    func_00269CC8();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269C70);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_00269C70__18cFE3DMovieGeometry);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269CC8);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_00269CC8__18cFE3DMovieGeometry);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269D10);
+INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot10__18cFE3DMovieGeometryi);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269EA0);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_00269EA0__9cFE3DAnim);
+#ifdef SKIP_ASM
+// 66.7%, see doc/problematic_functions.md
+void cFE3DAnim::func_00269EA0()
+{
+    Unknown0A8 = 1.0f / (Unknown0A4 * 60.0f * 60.0f);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_00269ED0);
+INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot12__9cFE3DAnim);
+#ifdef SKIP_ASM
+void cFE3DAnim::unknownSlot12()
+{
+    Unknown0A0 = Unknown0A0 + Unknown0A8;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00269B08", func_00269EE8);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026A370);
+INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot12__15cFE3DAnimRotate);
 
 INCLUDE_ASM("_Unknown/tu_00269B08", func_0026A430);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026A4B8);
+INCLUDE_ASM("_Unknown/tu_00269B08", __11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026A5D0);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026A5D0__11cFE3DCameraPC14cAIUnknownView);
+#ifdef SKIP_ASM
+// 94.1%, see doc/problematic_functions.md
+void cFE3DCamera::func_0026A5D0(const cAIUnknownView* view)
+{
+    func_00260278(&D_00346488, view, static_cast<int>(Unknown0A8 - 1.0f) / 10000 + 1);
+    func_00260458(&D_00346488, view, Unknown0A8);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00269B08", func_0026A658);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026AB60);
+INCLUDE_ASM("_Unknown/tu_00269B08", __19cFE3DCameraScripted);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026AC30);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026AC30__19cFE3DCameraScripted);
+#ifdef SKIP_ASM
+void cFE3DCameraScripted::func_0026AC30()
+{
+    Unknown0B0->Unknown10 = Unknown0B0->Unknown10 * 100.0f;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026AC50);
+INCLUDE_ASM("_Unknown/tu_00269B08", destroyListNode__19cFE3DCameraScripted);
 
 INCLUDE_ASM("_Unknown/tu_00269B08", func_0026AC98);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B2B0);
+INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot12__19cFE3DCameraScripted);
+#ifdef SKIP_ASM
+void cFE3DCameraScripted::unknownSlot12()
+{
+    unknownSlot8();
+    Unknown0B8 = Unknown0B0->Unknown18;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B2F0);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B2F0__19cFE3DCameraScriptedi);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B3F8);
+INCLUDE_ASM("_Unknown/tu_00269B08", __19cFE3DCameraCombined);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B450);
+INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot12__19cFE3DCameraCombined);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::unknownSlot12()
+{
+    Current->unknownSlot12();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B480);
+INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot10__19cFE3DCameraCombinedi);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::unknownSlot10(int value)
+{
+    if (Unknown14 != 0) {
+        Current->unknownSlot10(value);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B4B8);
+INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot28__19cFE3DCameraCombined);
+#ifdef SKIP_ASM
+int cFE3DCameraCombined::unknownSlot28()
+{
+    return Current->unknownSlot28();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B4E8);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B4E8__19cFE3DCameraCombinedc);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::func_0026B4E8(char index)
+{
+    if (index == (Unknown184 + 1) % 12) {
+        switch (index) {
+        case 0:
+            func_0026C370(0xf);
+            break;
+        case 1:
+            func_0026C370(0x10);
+            break;
+        case 2:
+            func_0026C370(0x11);
+            break;
+        case 3:
+            func_0026C370(0x12);
+            break;
+        case 4:
+            func_0026C370(0x13);
+            break;
+        case 5:
+            func_0026C370(0x14);
+            break;
+        case 6:
+            func_0026C370(0x15);
+            break;
+        case 7:
+            func_0026C370(0x16);
+            break;
+        case 8:
+            func_0026C370(0x17);
+            break;
+        case 9:
+            func_0026C370(0x18);
+            break;
+        case 10:
+            func_0026C370(0x19);
+            break;
+        case 11:
+            func_0026C370(0x1a);
+            break;
+        }
+    } else {
+        switch (index) {
+        case 0:
+            func_0026C370(0x1b);
+            break;
+        case 1:
+            func_0026C370(0x26);
+            break;
+        case 2:
+            func_0026C370(0x25);
+            break;
+        case 3:
+            func_0026C370(0x24);
+            break;
+        case 4:
+            func_0026C370(0x23);
+            break;
+        case 5:
+            func_0026C370(0x22);
+            break;
+        case 6:
+            func_0026C370(0x21);
+            break;
+        case 7:
+            func_0026C370(0x20);
+            break;
+        case 8:
+            func_0026C370(0x1f);
+            break;
+        case 9:
+            func_0026C370(0x1e);
+            break;
+        case 10:
+            func_0026C370(0x1d);
+            break;
+        case 11:
+            func_0026C370(0x1c);
+            break;
+        }
+    }
+    Unknown184 = index;
+    Unknown180 = 7;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B760);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B760__19cFE3DCameraCombinedc);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::func_0026B760(char index)
+{
+    switch (index) {
+    case 0:
+        func_0026C370(0x27);
+        break;
+    case 1:
+        func_0026C370(0x28);
+        break;
+    case 2:
+        func_0026C370(0x29);
+        break;
+    case 3:
+        func_0026C370(0x2a);
+        break;
+    case 4:
+        func_0026C370(0x2b);
+        break;
+    case 5:
+        func_0026C370(0x2c);
+        break;
+    case 6:
+        func_0026C370(0x2d);
+        break;
+    case 7:
+        func_0026C370(0x2e);
+        break;
+    case 8:
+        func_0026C370(0x2f);
+        break;
+    case 9:
+        func_0026C370(0x30);
+        break;
+    case 10:
+        func_0026C370(0x31);
+        break;
+    case 11:
+        func_0026C370(0x32);
+        break;
+    }
+    Unknown184 = index;
+    Unknown180 = 8;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B8A8);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B8A8__19cFE3DCameraCombinedc);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::func_0026B8A8(char index)
+{
+    switch (index) {
+    case 0:
+        func_0026C370(0x33);
+        break;
+    case 1:
+        func_0026C370(0x34);
+        break;
+    case 2:
+        func_0026C370(0x35);
+        break;
+    case 3:
+        func_0026C370(0x36);
+        break;
+    case 4:
+        func_0026C370(0x37);
+        break;
+    case 5:
+        func_0026C370(0x38);
+        break;
+    case 6:
+        func_0026C370(0x39);
+        break;
+    case 7:
+        func_0026C370(0x3a);
+        break;
+    case 8:
+        func_0026C370(0x3b);
+        break;
+    case 9:
+        func_0026C370(0x3c);
+        break;
+    case 10:
+        func_0026C370(0x3d);
+        break;
+    case 11:
+        func_0026C370(0x3e);
+        break;
+    }
+    Unknown184 = index;
+    Unknown180 = 9;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B9F0);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026B9F0__19cFE3DCameraCombinedc);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::func_0026B9F0(char index)
+{
+    switch (index) {
+    case 0:
+        func_0026C370(0x3f);
+        break;
+    case 1:
+        func_0026C370(0x40);
+        break;
+    case 2:
+        func_0026C370(0x41);
+        break;
+    case 3:
+        func_0026C370(0x42);
+        break;
+    case 4:
+        func_0026C370(0x43);
+        break;
+    case 5:
+        func_0026C370(0x44);
+        break;
+    case 6:
+        func_0026C370(0x45);
+        break;
+    case 7:
+        func_0026C370(0x46);
+        break;
+    case 8:
+        func_0026C370(0x47);
+        break;
+    case 9:
+        func_0026C370(0x48);
+        break;
+    case 10:
+        func_0026C370(0x49);
+        break;
+    case 11:
+        func_0026C370(0x4a);
+        break;
+    }
+    Unknown184 = index;
+    Unknown180 = 10;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026BB38__FPvi);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026BB38__19cFE3DCameraCombinedi);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::func_0026BB38(int flag)
+{
+    if (flag == 0) {
+        switch (Unknown184) {
+        case 0:
+            func_0026C370(0x4b);
+            break;
+        case 1:
+            func_0026C370(0x4c);
+            break;
+        case 2:
+            func_0026C370(0x4d);
+            break;
+        case 3:
+            func_0026C370(0x4e);
+            break;
+        case 4:
+            func_0026C370(0x4f);
+            break;
+        case 5:
+            func_0026C370(0x50);
+            break;
+        case 6:
+            func_0026C370(0x51);
+            break;
+        case 7:
+            func_0026C370(0x52);
+            break;
+        case 8:
+            func_0026C370(0x53);
+            break;
+        case 9:
+            func_0026C370(0x54);
+            break;
+        case 10:
+            func_0026C370(0x55);
+            break;
+        case 11:
+            func_0026C370(0x56);
+            break;
+        }
+    } else {
+        switch (Unknown184) {
+        case 0:
+            func_0026C370(0x57);
+            break;
+        case 1:
+            func_0026C370(0x58);
+            break;
+        case 2:
+            func_0026C370(0x59);
+            break;
+        case 3:
+            func_0026C370(0x5a);
+            break;
+        case 4:
+            func_0026C370(0x5b);
+            break;
+        case 5:
+            func_0026C370(0x5c);
+            break;
+        case 6:
+            func_0026C370(0x5d);
+            break;
+        case 7:
+            func_0026C370(0x5e);
+            break;
+        case 8:
+            func_0026C370(0x5f);
+            break;
+        case 9:
+            func_0026C370(0x60);
+            break;
+        case 10:
+            func_0026C370(0x61);
+            break;
+        case 11:
+            func_0026C370(0x62);
+            break;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026BCB8__FPvi);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026BCB8__19cFE3DCameraCombinedi);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::func_0026BCB8(int flag)
+{
+    if (flag == 0) {
+        switch (Unknown184) {
+        case 0:
+            func_0026C370(0x63);
+            break;
+        case 1:
+            func_0026C370(0x64);
+            break;
+        case 2:
+            func_0026C370(0x65);
+            break;
+        case 3:
+            func_0026C370(0x66);
+            break;
+        case 4:
+            func_0026C370(0x67);
+            break;
+        case 5:
+            func_0026C370(0x68);
+            break;
+        case 6:
+            func_0026C370(0x69);
+            break;
+        case 7:
+            func_0026C370(0x6a);
+            break;
+        case 8:
+            func_0026C370(0x6b);
+            break;
+        case 9:
+            func_0026C370(0x6c);
+            break;
+        case 10:
+            func_0026C370(0x6d);
+            break;
+        case 11:
+            func_0026C370(0x6e);
+            break;
+        }
+    } else {
+        switch (Unknown184) {
+        case 0:
+            func_0026C370(0x6f);
+            break;
+        case 1:
+            func_0026C370(0x70);
+            break;
+        case 2:
+            func_0026C370(0x71);
+            break;
+        case 3:
+            func_0026C370(0x72);
+            break;
+        case 4:
+            func_0026C370(0x73);
+            break;
+        case 5:
+            func_0026C370(0x74);
+            break;
+        case 6:
+            func_0026C370(0x75);
+            break;
+        case 7:
+            func_0026C370(0x76);
+            break;
+        case 8:
+            func_0026C370(0x77);
+            break;
+        case 9:
+            func_0026C370(0x78);
+            break;
+        case 10:
+            func_0026C370(0x79);
+            break;
+        case 11:
+            func_0026C370(0x7a);
+            break;
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026BE38);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026BE38__19cFE3DCameraCombinedi);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C090);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C090__19cFE3DCameraCombinedc);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::func_0026C090(char index)
+{
+    switch (index) {
+    case 0:
+        func_0026C370(0x86);
+        break;
+    case 1:
+        func_0026C370(0x8f);
+        break;
+    case 2:
+        func_0026C370(0x8e);
+        break;
+    case 3:
+        func_0026C370(0x8d);
+        break;
+    case 4:
+        func_0026C370(0x8c);
+        break;
+    case 5:
+        func_0026C370(0x8b);
+        break;
+    case 6:
+        func_0026C370(0x8a);
+        break;
+    case 7:
+        func_0026C370(0x89);
+        break;
+    case 8:
+        func_0026C370(0x88);
+        break;
+    case 9:
+        func_0026C370(0x87);
+        break;
+    }
+    Unknown185 = index;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C1A8);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C1A8__19cFE3DCameraCombinedc);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::func_0026C1A8(char index)
+{
+    switch (index) {
+    case 0:
+        func_0026C370(0x7c);
+        break;
+    case 1:
+        func_0026C370(0x7d);
+        break;
+    case 2:
+        func_0026C370(0x7e);
+        break;
+    case 3:
+        func_0026C370(0x7f);
+        break;
+    case 4:
+        func_0026C370(0x80);
+        break;
+    case 5:
+        func_0026C370(0x81);
+        break;
+    case 6:
+        func_0026C370(0x82);
+        break;
+    case 7:
+        func_0026C370(0x83);
+        break;
+    case 8:
+        func_0026C370(0x84);
+        break;
+    case 9:
+        func_0026C370(0x85);
+        break;
+    }
+    Unknown185 = index;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C2C0);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C2C0__19cFE3DCameraCombined);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::func_0026C2C0()
+{
+    switch (Unknown185) {
+    case 0:
+        func_0026C370(0x90);
+        break;
+    case 1:
+        func_0026C370(0x91);
+        break;
+    case 2:
+        func_0026C370(0x92);
+        break;
+    case 3:
+        func_0026C370(0x93);
+        break;
+    case 4:
+        func_0026C370(0x94);
+        break;
+    case 5:
+        func_0026C370(0x95);
+        break;
+    case 6:
+        func_0026C370(0x96);
+        break;
+    case 7:
+        func_0026C370(0x97);
+        break;
+    case 8:
+        func_0026C370(0x98);
+        break;
+    case 9:
+        func_0026C370(0x99);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C370);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C370__19cFE3DCameraCombinedi);
+#ifdef SKIP_ASM
+void cFE3DCameraCombined::func_0026C370(int index)
+{
+    Current = &Scripted;
+    Scripted.func_0026B2F0(index);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C380);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C428);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C428__19cFE3DCameraCombined);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C430);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C430__19cFE3DCameraCombined);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C438);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C438__19cFE3DCameraCombined);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C450);
+INCLUDE_ASM("_Unknown/tu_00269B08", _$_19cFE3DCameraCombined);
 
 INCLUDE_ASM("_Unknown/tu_00269B08", __tf19cFE3DCameraCombined);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C4F0);
+INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot28__19cFE3DCameraScripted);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C4F8);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C4F8__19cFE3DCameraScripted);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C500);
+INCLUDE_ASM("_Unknown/tu_00269B08", _$_19cFE3DCameraScripted);
 
 INCLUDE_ASM("_Unknown/tu_00269B08", __tf19cFE3DCameraScripted);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C598);
+INCLUDE_ASM("_Unknown/tu_00269B08", unknownSlot28__11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5A0);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5A0__11cFE3DCameraf);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5A8);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5A8__11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5B0);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5B0__11cFE3DCameraf);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5B8);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5B8__11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5C0);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5C0__11cFE3DCameraf);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5C8);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5C8__11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C5D0);
+INCLUDE_ASM("_Unknown/tu_00269B08", _$_11cFE3DCamera);
 
 INCLUDE_ASM("_Unknown/tu_00269B08", __tf11cFE3DCamera);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C668);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C668__18cFE3DAnimTranslateRC8t4VectorT1);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C680);
+INCLUDE_ASM("_Unknown/tu_00269B08", _$_18cFE3DAnimTranslate);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C698);
+INCLUDE_ASM("_Unknown/tu_00269B08", __18cFE3DAnimTranslate);
 
 INCLUDE_ASM("_Unknown/tu_00269B08", __tf18cFE3DAnimTranslate);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C7E0);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C7E0__15cFE3DAnimRotateRC8t3VectorT1);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C820);
+INCLUDE_ASM("_Unknown/tu_00269B08", _$_15cFE3DAnimRotate);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C838);
+INCLUDE_ASM("_Unknown/tu_00269B08", __15cFE3DAnimRotate);
 
 INCLUDE_ASM("_Unknown/tu_00269B08", __tf15cFE3DAnimRotate);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C980);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C980__9cFE3DAnimP10cFE3DThing);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C988);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C988__9cFE3DAnimf);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C990);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C990__9cFE3DAnim);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C998);
+INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C998__9cFE3DAnimf);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C9A0);
+INCLUDE_ASM("_Unknown/tu_00269B08", _$_9cFE3DAnim);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026C9B8);
+INCLUDE_ASM("_Unknown/tu_00269B08", __9cFE3DAnim);
 
 INCLUDE_ASM("_Unknown/tu_00269B08", __tf9cFE3DAnim);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026CB00);
+INCLUDE_ASM("_Unknown/tu_00269B08", __18cFE3DMovieGeometry);
 
 INCLUDE_ASM("_Unknown/tu_00269B08", __tf18cFE3DMovieGeometry);
 
-INCLUDE_ASM("_Unknown/tu_00269B08", func_0026CC40);
+INCLUDE_ASM("_Unknown/tu_00269B08", _$_13cFE3DGeometry);
