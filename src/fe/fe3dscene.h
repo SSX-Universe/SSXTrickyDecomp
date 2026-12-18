@@ -1,0 +1,222 @@
+#ifndef FE_FE3DSCENE_H
+#define FE_FE3DSCENE_H
+
+#include "math/vector.h"
+#include "ui/uidef.h"
+
+// Out-of-line copies of the inline members are in _Unknown/tu_00262960 (#pragma implementation in the .cpp).
+#pragma interface
+
+// The front end's 3D module (RTTI cFE3D, derived from cGameModule) and its scene list (cFE3DScene, derived from
+// cList). The application object keeps the module at 0x734. SSX 3 has no 3D front end, so the member and
+// virtual names are placeholders; the class names, bases and slot counts come from the RTTI.
+
+class cFE3DState;
+
+// Base of the game's modules (7 slots; slot 4 has a body, the rest are pure virtual in retail's vtable). Only the
+// vtable pointer is known; the module classes put their members from 0x4.
+class cGameModule {
+public:
+    virtual ~cGameModule();
+    virtual void unknownSlot1() = 0;
+    virtual int unknownSlot2() = 0;
+    virtual int unknownSlot3() = 0;
+    virtual void func_00182068();
+    virtual void unknownSlot5() = 0;
+    virtual void unknownSlot6() = 0;
+};
+
+// An unnamed polymorphic object the module keeps at 0xA4 (its vtable pointer is at 0; 55 slots in retail, only the
+// ones the code calls are typed). Its slot 1 starts a sound or state by number (-1 stops it).
+class tFE3DSceneUnknownA4 {
+public:
+    virtual ~tFE3DSceneUnknownA4();
+    virtual void unknownSlot1(int value);
+    virtual void unknownSlot2();
+    virtual void unknownSlot3(int value);
+    virtual void unknownSlot4(int value);
+    virtual void unknownSlot5();
+    virtual void unknownSlot6();
+    virtual void unknownSlot7();
+    virtual void unknownSlot8();
+    virtual void unknownSlot9();
+    virtual void unknownSlot10(int value);
+    virtual void unknownSlot11();
+    virtual void unknownSlot12(int value);
+    virtual void unknownSlot13(int value);
+    virtual void unknownSlot14(int value);
+    virtual void unknownSlot15(int value);
+    virtual void unknownSlot16();
+    virtual void unknownSlot17();
+    virtual void unknownSlot18();
+    virtual void unknownSlot19();
+    virtual void unknownSlot20();
+    virtual void unknownSlot21();
+    virtual void unknownSlot22();
+    virtual void unknownSlot23();
+    virtual void unknownSlot24();
+    virtual void unknownSlot25();
+    virtual void unknownSlot26();
+    virtual void unknownSlot27();
+    virtual void unknownSlot28();
+    virtual void unknownSlot29();
+    virtual void unknownSlot30();
+    virtual void unknownSlot31();
+    virtual void unknownSlot32();
+    virtual void unknownSlot33();
+    virtual void unknownSlot34();
+    virtual void unknownSlot35();
+    virtual int unknownSlot36();
+};
+
+// The list of the module's 3D things (at 0x80 of cFE3D). Size 0x24; its two slots are cList's.
+class cFE3DScene : public cList {
+public:
+    virtual ~cFE3DScene() {}
+};
+
+// A record the module allocates two of (0x74): 0x50 bytes, its index at 0x40. Seen from the code: a flag byte at 0x44
+// (-1 when unset) and an int at 0x3C that the screens fill in.
+class tFE3DUnknown74 {
+public:
+    ~tFE3DUnknown74();
+    void func_00265BB8();
+
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ char Unknown04[0x30];
+    /* 0x34 */ char Unknown34;
+    /* 0x38 */ int Unknown38;
+    /* 0x3C */ int Unknown3C;
+    /* 0x40 */ int Index;
+    /* 0x44 */ char Unknown44;
+    /* 0x48 */ int Unknown48;
+    /* 0x4C */ int Unknown4C;
+};
+
+// Two bytes of the module's table at 0x7C.
+struct tFE3DSceneEntry {
+    tFE3DSceneEntry()
+    {
+        Unknown0 = 0;
+        Unknown1 = 0;
+    }
+
+    /* 0x0 */ char Unknown0;
+    /* 0x1 */ char Unknown1;
+
+    void func_00263270();
+};
+
+// The two bytes the module keeps at 0x70 (Unknown00 starts at 3, Unknown01 at -1). Its functions are the screens'
+// calls to the module: they fire the script events of the front end ("onTitleOpen", ...) and call into the
+// object at 0xA4; none of them reads `this` but the one that sets the first byte, yet every caller passes this
+// address, so they belong to this type.
+struct tFE3DUnknown70 {
+    tFE3DUnknown70()
+    {
+        Unknown00 = 3;
+        Unknown01 = -1;
+    }
+    ~tFE3DUnknown70();
+    void func_00262960(char value);
+    void func_00262A68();
+    void func_00262AD0();
+    void func_00262B78();
+    void func_00262BD0();
+    void func_00262C20();
+    void func_00262C60();
+    void func_00262CD8();
+    void func_00262D80(int flag);
+    void func_00263000(char value, int flag);
+    void func_00263150(char value);
+    void func_002631B0();
+    void func_002631F0();
+    void func_00263230();
+
+    /* 0x0 */ char Unknown00;
+    /* 0x1 */ char Unknown01;
+};
+
+// The front end's 3D module. Allocated by cApplication::CreateModule (func_00263280 is its constructor, with a
+// flag). Size 0x128 or more.
+class cFE3D : public cGameModule {
+public:
+    cFE3D();
+    cFE3D(int flag);
+    virtual ~cFE3D();
+    virtual void unknownSlot1();
+    virtual int unknownSlot2();
+    virtual int unknownSlot3();
+    virtual void func_00182068();
+    virtual void unknownSlot5();
+    virtual void unknownSlot6();
+
+    void func_00263670(char value);
+    void func_002657A8();
+    int func_00265870();
+    int func_00265AF8();
+    int func_00265788(char index);
+    int func_002658E8(char value);
+    cFE3DState* func_00265970(int value);
+    cFE3DState* func_00265A58(int value);
+    void func_00265BE8();
+    int func_00265BF0();
+    void func_00265BF8(int value);
+    char func_00265C00(int index);
+    void func_00265C10(int index, char value);
+    t4Vector* func_00265C50();
+    void func_00265C58(const t4Vector& value);
+    char func_00265C70();
+    void func_00265C78();
+    void func_00265C88(char value);
+    char func_00265C90();
+    char func_00265C98();
+    bool func_00265C28();
+
+    /* 0x04 */ char Unknown04;
+    /* 0x05 */ char Unknown05;
+    /* 0x06 */ char Unknown06;
+    /* 0x08 */ int Unknown08; // the module's state, slot 3 returns it
+    /* 0x0C */ void* Unknown0C;
+    /* 0x10 */ void* Unknown10;
+    /* 0x14 */ void* Unknown14;
+    /* 0x18 */ void* Unknown18;
+    /* 0x1C */ void* Unknown1C;
+    /* 0x20 */ cListNode* Unknown20[12];
+    /* 0x50 */ void* Unknown50;
+    /* 0x54 */ char Unknown54[0xC];
+    /* 0x60 */ t4Vector Unknown60;
+    /* 0x70 */ tFE3DUnknown70 Unknown70;
+    /* 0x74 */ tFE3DUnknown74* Unknown74[2];
+    /* 0x7C */ tFE3DSceneEntry Unknown7C[2];
+    /* 0x80 */ cFE3DScene Scene;
+    /* 0xA4 */ tFE3DSceneUnknownA4* UnknownA4;
+    /* 0xA8 */ cList UnknownA8;
+    /* 0xCC */ cList UnknownCC;
+    /* 0xF0 */ int UnknownF0;
+    /* 0xF4 */ int UnknownF4;
+    /* 0xF8 */ int UnknownF8;
+    /* 0xFC */ cFE3DThing* UnknownFC[10];
+    /* 0x124 */ void* Unknown124;
+};
+
+// What the application global (D_00337C58) leads to, as far as the front end uses it: the 3D module at 0x734.
+class tFE3DApp {
+public:
+    /* 0x000 */ char Unknown000[8];
+    /* 0x008 */ int Unknown08;
+    /* 0x00C */ char Unknown00C[0x71C];
+    /* 0x728 */ void* Unknown728;
+    /* 0x72C */ int Unknown72C;
+    /* 0x730 */ int Unknown730;
+    /* 0x734 */ cFE3D* Unknown734;
+};
+extern tFE3DApp* D_00337C58;
+
+// The title screens inline this test; retail also has an out-of-line copy in _Unknown/tu_00262960.
+inline bool cFE3D::func_00265C28()
+{
+    return func_00265870() >= 2;
+}
+
+#endif /* FE_FE3DSCENE_H */

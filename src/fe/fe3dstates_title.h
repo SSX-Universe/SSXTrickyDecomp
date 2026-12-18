@@ -1,6 +1,7 @@
 #ifndef FE_FE3DSTATES_TITLE_H
 #define FE_FE3DSTATES_TITLE_H
 
+#include "fe/fe3dscene.h"
 #include "fe/fe3dstate.h"
 
 // Inline functions have out-of-line copies in _Unknown/tu_002933D0 (#pragma implementation in the .cpp).
@@ -9,29 +10,6 @@
 // The front end's first menu screens. Their bases and 27-slot vtables come from the RTTI; every virtual that a
 // screen overrides takes the base slot's name (cFE3DState's), since none of the screens' own functions is named.
 // The Unknown members are laid out from the constructors and the code in tu_002933D0.
-
-// What the application global leads to (all unnamed): the scene object at 0x734 and the manager embedded in it
-// at 0x70 that most of the screens' calls work on.
-struct tFE3DUnknown70 {
-    /* 0x00 */ char Unknown00[0x80];
-    /* 0x80 */ int Unknown80;
-};
-struct tFE3DUnknown734 {
-    /* 0x00 */ char Unknown00[0x50];
-    /* 0x50 */ cFE3DWidget* Unknown50;
-    /* 0x54 */ char Unknown54[0x1C];
-    /* 0x70 */ tFE3DUnknown70 Unknown70;
-
-    bool Unknown00Test();
-};
-struct tFE3DUnknownApp {
-    /* 0x000 */ char Unknown000[0x728];
-    /* 0x728 */ void* Unknown728;
-    /* 0x72C */ int Unknown72C;
-    /* 0x730 */ int Unknown730;
-    /* 0x734 */ tFE3DUnknown734* Unknown734;
-};
-extern tFE3DUnknownApp* D_00337C58;
 
 // The menu widget a screen keeps at 0x3C (cFE3DState::Unknown3C); its class is unknown. It holds a pointer to the
 // selection at 0x140.
@@ -48,17 +26,6 @@ inline cFE3DStateUnknown3C* getUnknown3C(cFE3DState* state)
 // Functions of other units that the screens call.
 void func_00262920(tFE3DUnknown70* manager);
 void func_002628E0(tFE3DUnknown70* manager);
-void func_00262A68(tFE3DUnknown70* manager);
-void func_00262AD0(tFE3DUnknown70* manager);
-void func_00262BD0(tFE3DUnknown70* manager);
-void func_00262C60(tFE3DUnknown70* manager);
-void func_00262CD8(tFE3DUnknown70* manager);
-int func_00265870(tFE3DUnknown734* scene);
-inline bool tFE3DUnknown734::Unknown00Test()
-{
-    return func_00265870(this) >= 2;
-}
-int func_00265AF8(tFE3DUnknown734* scene);
 int func_001F9D28(void* application);
 void func_002B0F68(int value, int id);
 
