@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154688);
+INCLUDE_ASM("_Unknown/tu_00154688", func_00154688__10cTrickInfoP16cLessonRiderLinkii);
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_001546C8);
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154B18);
+INCLUDE_ASM("_Unknown/tu_00154688", func_00154B18__14cGameTrickInfoP16cLessonRiderLinkff);
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00154D20);
 
@@ -16,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_00154688", func_00154F98);
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00155040);
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00155058);
+INCLUDE_ASM("_Unknown/tu_00154688", _$_14cGameTrickInfo);
 
 INCLUDE_ASM("_Unknown/tu_00154688", __tf14cGameTrickInfo);
 

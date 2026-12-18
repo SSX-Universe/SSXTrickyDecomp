@@ -11,6 +11,14 @@ class cPS2GraphicsMan;
 #include "bx/bxobjnode.h"
 
 class cAI;
+class cLessonMan;
+class cAIWorld;
+class cLessonUnknown5AE0;
+class cLessonUnknownA4;
+class cAIUnknownPlayer;
+class cLessonRiderLink;
+class cAIUnknown38;
+class cUnknownTextTable;
 
 // An object driven by the AI before the game's update (RTTI name; vtable slot 1 is its update).
 class cPreAI : public cBxObjNode {
@@ -101,14 +109,17 @@ public:
 class cLoadLessonHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
 };
 class cPreLessonHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
 };
 class cRestartLessonHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
 };
 class cSelectLessonHandler : public cAIStateHandler {
 public:
@@ -117,6 +128,7 @@ public:
 class cEndLessonHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
 };
 class cReplayEndRaceHandler : public cAIStateHandler {
 public:
@@ -136,6 +148,9 @@ class cAIUnknownA0 {
 public:
     void func_00175EB8(int arg);
     void func_00175DE0(const char* name, int arg);
+    int func_00175E50();
+    void func_00173A98();
+    void func_00177DB0();
 };
 // What the application keeps at 0x72C (unnamed).
 class cAIUnknown72C {
@@ -164,6 +179,7 @@ public:
 
     /* 0x00 */ char Unknown00[0x88];
     /* 0x88 */ int Unknown88; // the number of riders
+    /* 0x8C */ cAIUnknownPlayer* Unknown8C[4]; // really a cAI: these are its Unknown88 and Unknown8C
 };
 // A near/far pair the sky and terrain nodes read (0x60 and 0x64 of what 0x2C of the 0x730 object points to).
 class cAIUnknown2C {
@@ -184,17 +200,22 @@ public:
 
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ int Unknown10; // the course's index
-    /* 0x14 */ char Unknown14[8];
+    /* 0x14 */ cAIWorld* Unknown14;
+    /* 0x18 */ char Unknown18[4];
     /* 0x1C */ cAIUnknown1C* Unknown1C;
     /* 0x20 */ char Unknown20[0xC];
     /* 0x2C */ cAIUnknown2C* Unknown2C;
-    /* 0x30 */ char Unknown30[0x10];
+    /* 0x30 */ char Unknown30[4];
+    /* 0x34 */ cLessonMan* LessonMan;
+    /* 0x38 */ cAIUnknown38* Unknown38; // the game's UI/overlay object
+    /* 0x3C */ char Unknown3C[4];
     /* 0x40 */ cAIUnknown40* Unknown40;
     /* 0x44 */ char Unknown44[0x10];
     /* 0x54 */ int Unknown54;
     /* 0x58 */ char Unknown58[0x48];
     /* 0xA0 */ cAIUnknownA0* UnknownA0;
-    /* 0xA4 */ char UnknownA4[0xC];
+    /* 0xA4 */ cLessonUnknownA4* UnknownA4;
+    /* 0xA8 */ char UnknownA8[8];
     /* 0xB0 */ cAIUnknownView Views[1]; // more than one; the count isn't known
     /* 0x130 */ char Unknown130[0x160];
     /* 0x290 */ int CurrentView; // index into Views
@@ -209,7 +230,9 @@ public:
 };
 class cAIUnknownApp {
 public:
-    /* 0x000 */ char Unknown000[0x64];
+    /* 0x000 */ char Unknown000[0x50];
+    /* 0x050 */ cUnknownTextTable* TextTable;
+    /* 0x054 */ char Unknown054[0x10];
     /* 0x064 */ cAIUnknown64 Unknown64;
     /* 0x724 */ cPS2GraphicsMan* Graphics;
     /* 0x728 */ char Unknown728[4];
@@ -282,12 +305,20 @@ public:
 };
 class cAIUnknownPlayerData {
 public:
-    /* 0x000 */ char Unknown000[0x464];
+    /* 0x000 */ char Unknown000[0x1C];
+    /* 0x01C */ float Unknown1C;
+    /* 0x020 */ char Unknown020[4];
+    /* 0x024 */ float Unknown24;
+    /* 0x028 */ char Unknown028[0x43C];
     /* 0x464 */ cAIUnknownPlayerInfo* Unknown464;
+    /* 0x468 */ char Unknown468[0x5678];
+    /* 0x5AE0 */ cLessonUnknown5AE0* Unknown5AE0;
 };
 class cAIUnknownPlayer {
 public:
     /* 0x0 */ cAIUnknownPlayerData* Unknown0;
+    /* 0x4 */ char Unknown4[0x86C];
+    /* 0x870 */ cLessonRiderLink* Unknown870;
 };
 
 // Two RTTI classes a cAI holds (their code is in other units): an asynchronous big-file loader (0x14 bytes,
