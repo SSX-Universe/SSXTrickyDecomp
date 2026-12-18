@@ -1,0 +1,33 @@
+#ifndef SND2_H
+#define SND2_H
+
+// More calls into EA's sound library (SND) and its PATH music player, plain C. Unnamed: the library's own symbols
+// are not known (see snd.h).
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// PATH player calls: the first argument is a stream's player handle.
+int func_002C1130(int handle);
+int func_002C1168(int handle);       // returns the handle's slot in the player table
+int func_002C1190(int handle, int* out);
+int func_002C1288(int handle);
+int func_002C15C8(int handle, short value, int flag);
+void func_002C1A38(int handle);      // destroys the player
+
+// SND stream calls.
+int func_002D2AC0(int requests);     // the memory a stream needs
+int func_002D2E50(int stream, int value, int flags); // autovolume: fade to value
+int func_002D3048(int stream, int value, int flags);
+int func_002D31B8(int stream, int pitch);
+int func_002D3260(int stream);
+int func_002D3358(int stream);
+int func_002D1200(int stream);
+
+float func_002F2908(float x, float y); // fmodf
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* SND2_H */

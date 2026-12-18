@@ -39,7 +39,7 @@ public:
     virtual ~cSoundSys();
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     virtual void Unknown_2() = 0;
-    virtual void Unknown_3() = 0;
+    virtual unsigned int SndRand() = 0;
 
     /* 0x0 */ cSoundManager* pManager;
     /* 0x4 */ // vtable pointer
