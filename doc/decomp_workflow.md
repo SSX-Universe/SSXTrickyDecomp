@@ -46,6 +46,15 @@ objects (`./configure.py -c --objects && ninja`).
 4. **Check it**: `python3 tools/check_func.py <unit> <symbol>` prints MATCH or the % with a side-by-side diff.
    `--unit <unit>` checks every decompiled function of the unit; run it after editing a shared header.
 
+## Known toolchain gap: the `mtc1` hazard nop
+
+Retail has a `nop` after `mtc1`/`mfc1` when the next instruction reads the register just moved (1,360 of 1,617
+such `nop`s; almost never otherwise). GCC's `-S` output has no `nop` there and our EE assembler (`ee-991111-01`)
+doesn't insert one, so a function with such a move tops out around 95% (`GetTime__15cStreamInstance`). The decompals
+assembler inserts it but fills delay slots differently and lost most matches when tried for all units. Retail's
+assembler is probably a different EE binutils release; until one is found, record such functions as partials
+with "mtc1 hazard nop" in the row and move on.
+
 ## Library calls
 
 Calls into the C library, EA's memory and sound libraries or Sony's SDK go through stand-in headers in `include/`
