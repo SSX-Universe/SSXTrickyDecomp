@@ -203,6 +203,7 @@ public:
     void func_00161840();
     void func_00161928();
     void func_00163980();
+    void func_001637F8();
     void func_00163AB0();
     int func_00166550(int id);
     void func_00114F70();
@@ -225,6 +226,7 @@ public:
     int func_00163D98(int id, int bit);
     int func_00163CC0(int which);
     int func_00163B38(int bit);
+    int func_00163BB8(int mode, int index);
     tAIUnknownCoursePart* func_00163468(int which, int index);
     void func_00166450();
     void func_001664B0();

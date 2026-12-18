@@ -27,6 +27,7 @@ public:
 
     void func_00266190(int value);
     void func_002661E8(char value);
+    void func_00267B18(char value);
     void func_002670E0(int value) { Unknown154 = value; }
     void func_00267C20(char value);
     void func_00267C48(char value);

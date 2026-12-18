@@ -73,7 +73,7 @@ INCLUDE_ASM("fe/fe3dcharacter", func_00267910);
 
 INCLUDE_ASM("fe/fe3dcharacter", func_002679A0);
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00267B18);
+INCLUDE_ASM("fe/fe3dcharacter", func_00267B18__14cFE3DCharacterc);
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267C20__14cFE3DCharacterc);
 #ifdef SKIP_ASM

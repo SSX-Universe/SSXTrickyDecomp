@@ -152,7 +152,7 @@ void tAIUnknownTable::func_001637D0(int index)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_001637F8);
+INCLUDE_ASM("main/gamedata", func_001637F8__15tAIUnknownTable);
 
 INCLUDE_ASM("main/gamedata", func_00163980__15tAIUnknownTable);
 
@@ -186,7 +186,7 @@ int tAIUnknownTable::func_00163B38(int bit)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00163BB8);
+INCLUDE_ASM("main/gamedata", func_00163BB8__15tAIUnknownTableii);
 
 INCLUDE_ASM("main/gamedata", func_00163CC0__15tAIUnknownTablei);
 #ifdef SKIP_ASM

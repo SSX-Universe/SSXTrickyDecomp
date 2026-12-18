@@ -15,16 +15,11 @@
 // overrides some of its 27 slots, which keep the base's names). SSX 3 has no 3D front end, so the member names
 // are placeholders.
 
-// What the cursor widget at 0x140 of the menu widget holds.
-struct tFE3DMenuCursor {
-    /* 0x0 */ int Unknown0;
-};
-
 // The menu widget a screen keeps at 0x3C (the base declares it as a plain cFE3DWidget).
 class cFE3DWidgetUnknown3C : public cFE3DWidget {
 public:
     /* 0x110 */ char Unknown110[0x30];
-    /* 0x140 */ tFE3DMenuCursor* Unknown140;
+    /* 0x140 */ cListNode* Unknown140;
 };
 
 // A widget with an index at 0x110 (the TrickBook screen's entries).
@@ -34,9 +29,27 @@ public:
 };
 
 // Sets the string of a text widget (the empty string is a single zero word in .rodata).
+void func_002B0F68(cFE3DWidget* widget, int id);
 void func_002B0FB8(cFE3DWidget* text, const unsigned short* string);
 void func_00262300(tFE3DUnknown70* manager);
+void func_00262228(tFE3DUnknown70* manager);
+void func_00262260(tFE3DUnknown70* manager);
+int func_0026CE08(tFE3DUnknown74* record);
+void func_00261EE0(tFE3DUnknown70* manager, int value);
+void func_00261B38(void* scene, int a, int b, int c);
+void func_00261F20(tFE3DUnknown70* manager);
+void func_00261F60(tFE3DUnknown70* manager);
+void func_00261FA0(tFE3DUnknown70* manager);
+void func_00261FE0(tFE3DUnknown70* manager);
+void func_00262020(tFE3DUnknown70* manager);
 extern const unsigned short D_003AF5C8[];
+
+// What the screen's pointer at 0xEC leads to (only the word at 0x14 is known).
+class tFE3DCharacterSelectUnknownEC {
+public:
+    /* 0x00 */ char Unknown00[0x14];
+    /* 0x14 */ int Unknown14;
+};
 
 class cFE3DStateCharacterSelect : public cFE3DState {
 public:
@@ -52,9 +65,13 @@ public:
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002759A0(cFE3DWidget* widget);
 
-    void func_00278840(tFE3DMenuCursor* cursor);
+    void func_00278840(cListNode* cursor);
 
-    /* 0x54 */ char Unknown54[0x100]; // the screen's members, unknown (the object is 0x154 bytes)
+    /* 0x54 */ char Unknown54[0x70]; // the screen's members, unknown (the object is 0x154 bytes)
+    /* 0xC4 */ int UnknownC4;
+    /* 0xC8 */ char UnknownC8[0x24];
+    /* 0xEC */ tFE3DCharacterSelectUnknownEC* UnknownEC;
+    /* 0xF0 */ char UnknownF0[0x64];
 };
 
 class cFE3DStateCharacterModify : public cFE3DState {

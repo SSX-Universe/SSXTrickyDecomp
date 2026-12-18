@@ -112,6 +112,16 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00298368);
 INCLUDE_ASM("fe/fe3dstates_title", func_00275148__20cFE3DStateDVDContent);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__20cFE3DStateDVDContentP10cFE3DState);
+#ifdef SKIP_ASM
+void cFE3DStateDVDContent::func_00274DF0(cFE3DState* other)
+{
+    if (other->func_00276430() != 0xC) {
+        func_00262508(&D_00337C58->Unknown734->Unknown70);
+        func_001F9CA0(D_00337C58->Unknown728, 2, 1);
+    }
+    cFE3DState::func_00274DF0(other);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274EC0__20cFE3DStateDVDContentP10cFE3DState);
 #ifdef SKIP_ASM
@@ -128,7 +138,16 @@ INCLUDE_ASM("fe/fe3dstates_title", func_002994C8);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002995A8);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00299688);
+INCLUDE_ASM("fe/fe3dstates_title", func_00299688__20cFE3DStateDVDContent);
+#ifdef SKIP_ASM
+void cFE3DStateDVDContent::func_00299688()
+{
+    Unknown58->unknownSlot3(1);
+    Unknown58->Unknown30 = 1;
+    Unknown5C->unknownSlot3(1);
+    Unknown5C->Unknown30 = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__20cFE3DStateDVDContentP11cFE3DWidgetT1);
 
@@ -203,6 +222,37 @@ void cFE3DStateModeSelect::func_00276418()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__20cFE3DStateModeSelectP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+void cFE3DStateModeSelect::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    cFE3D* scene = D_00337C58->Unknown734;
+    if (previous) {
+        cFE3DCameraCombined* camera = scene->Unknown50;
+        switch (next->ID) {
+        case 2:
+            scene->UnknownF0 = 2;
+            camera->func_0026BE38(3);
+            func_00262890(&scene->Unknown70);
+            break;
+        case 1:
+            scene->UnknownF0 = 0;
+            camera->func_0026BE38(5);
+            func_00262840(&scene->Unknown70);
+            break;
+        case 0:
+            scene->UnknownF0 = 1;
+            camera->func_0026BE38(4);
+            func_002627F0(&scene->Unknown70);
+            break;
+        }
+    } else {
+        func_00262840(&scene->Unknown70);
+        scene->UnknownF0 = 0;
+    }
+    func_0029A7A8(next);
+    cFE3DState::func_002758C0(previous, next);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029A7A8__20cFE3DStateModeSelectP9cListNode);
 #ifdef SKIP_ASM
@@ -223,6 +273,27 @@ void cFE3DStateModeSelect::func_0029A7A8(cListNode* widget)
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__20cFE3DStateModeSelectP11cFE3DWidget);
+#ifdef SKIP_ASM
+// 69.6%, see doc/problematic_functions.md
+void cFE3DStateModeSelect::func_002759A0(cFE3DWidget* widget)
+{
+    int id = widget->ID;
+    switch (id) {
+    case 1:
+        Unknown24 = D_00337C58->Unknown734->func_00265870() < 2 ? id : 0;
+        Unknown28 = D_00337C58->Unknown734->func_00265870() < 2 ? id : 0;
+        break;
+    case 0:
+        Unknown24 = 0;
+        break;
+    case 2:
+        Unknown24 = 1;
+        Unknown28 = 1;
+        break;
+    }
+    cFE3DState::func_002759A0(widget);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
@@ -314,6 +385,22 @@ INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__18cFE3DStateEventSel);
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateEventSel);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__18cFE3DStateEventSelP10cFE3DState);
+#ifdef SKIP_ASM
+// 85.9%, see doc/problematic_functions.md
+void cFE3DStateEventSel::func_00274DF0(cFE3DState* other)
+{
+    int selection = getUnknown3C(this)->Unknown140->ID;
+    if (selection == 4 || (selection == 1 && !D_00337C58->Unknown734->func_00265C28())) {
+        D_00337C58->Unknown734->Unknown50->func_0026BE38(2);
+    }
+    if (other && other->func_00276430() == 1) {
+        Unknown20 = 0;
+    }
+    func_00262388(&D_00337C58->Unknown734->Unknown70);
+    cFE3DState::func_00274DF0(other);
+    func_0029B5D0(getUnknown3C(this)->Unknown140);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276428__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
@@ -339,6 +426,32 @@ void cFE3DStateEventSel::func_00276418()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__18cFE3DStateEventSelP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+void cFE3DStateEventSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    cFE3DState::func_002758C0(previous, next);
+    if (previous) {
+        switch (next->ID) {
+        case 1:
+            func_002620E0(&D_00337C58->Unknown734->Unknown70);
+            break;
+        case 2:
+            func_00262060(&D_00337C58->Unknown734->Unknown70);
+            break;
+        case 3:
+            func_002620A0(&D_00337C58->Unknown734->Unknown70);
+            break;
+        case 4:
+            func_00262120(&D_00337C58->Unknown734->Unknown70);
+            break;
+        case 0:
+            func_00262160(&D_00337C58->Unknown734->Unknown70);
+            break;
+        }
+    }
+    func_0029B5D0(next);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__18cFE3DStateEventSelP11cFE3DWidget);
 #ifdef SKIP_ASM
@@ -406,6 +519,30 @@ void cFE3DStateDifficultSel::func_00274DF0(cFE3DState* other)
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__22cFE3DStateDifficultSelP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+void cFE3DStateDifficultSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    cFE3DState::func_002758C0(previous, next);
+    if (previous) {
+        int id = next->ID;
+        switch (id) {
+        case 0:
+            D_00337C58->Unknown734->Unknown70.func_002631B0();
+            D_0032DEA4 = 0;
+            break;
+        case 1:
+            D_00337C58->Unknown734->Unknown70.func_002631F0();
+            D_0032DEA4 = id;
+            break;
+        case 2:
+            D_00337C58->Unknown734->Unknown70.func_00263230();
+            D_0032DEA4 = id;
+            break;
+        }
+    }
+    func_0029B9F8(next);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029B9F8__22cFE3DStateDifficultSelP9cListNode);
 #ifdef SKIP_ASM
@@ -436,11 +573,44 @@ cFE3DState* cFE3DStateVenueSel::func_002764A0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_0029BAA0);
+INCLUDE_ASM("fe/fe3dstates_title", func_0029BAA0__18cFE3DStateVenueSel);
+#ifdef SKIP_ASM
+// 89.6%, see doc/problematic_functions.md
+void cFE3DStateVenueSel::func_0029BAA0()
+{
+    int i = 0;
+    do {
+        int unlocked = D_0032B390.func_00163BB8(D_0032B390.Roster.Unknown320, D_003A8AF0[i]);
+        Unknown54[i]->unknownSlot31(unlocked);
+        func_00269BE8(D_00337C58->Unknown734->UnknownFC[i], 2, unlocked ? 1.0f : 0.0f);
+        i++;
+    } while (i < 10);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateVenueSel);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__18cFE3DStateVenueSelP10cFE3DState);
+#ifdef SKIP_ASM
+// 86%, see doc/problematic_functions.md
+void cFE3DStateVenueSel::func_00274DF0(cFE3DState* other)
+{
+    func_0029BAA0();
+    D_00337C58->Unknown734->Unknown70.func_00262D80(1);
+    if (other && other->func_00276430() == 6) {
+        Unknown20 = 1;
+    } else {
+        Unknown20 = 0;
+    }
+    cFE3DState::func_00274DF0(other);
+    func_0029C010(static_cast<cFE3DMenu*>(Unknown3C)->Unknown140);
+    cFE3DWidget* selected = static_cast<cFE3DMenu*>(Unknown3C)->Unknown140;
+    if (selected) {
+        D_00337C58->Unknown734->Unknown70.func_00263000(selected->ID, selected->Unknown0A8);
+    }
+    func_002624B8(&D_00337C58->Unknown734->Unknown70);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274EC0__18cFE3DStateVenueSelP10cFE3DState);
 #ifdef SKIP_ASM
@@ -477,6 +647,26 @@ void cFE3DStateVenueSel::func_00274F18()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__18cFE3DStateVenueSelP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+// 83.3%, see doc/problematic_functions.md
+void cFE3DStateVenueSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    cFE3DState::func_002758C0(previous, next);
+    if (previous) {
+        char from = previous->ID;
+        char to = next->ID;
+        int id = next->ID;
+        cFE3DCameraCombined* camera = D_00337C58->Unknown734->Unknown50;
+        if ((from < to && from == to - 1) || (to == 0 && from == 9)) {
+            camera->func_0026C1A8(id);
+        } else {
+            camera->func_0026C090(id);
+        }
+    }
+    D_00337C58->Unknown734->Unknown70.func_00263000(next->ID, next->Unknown0A8);
+    func_0029C010(next);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029C010__18cFE3DStateVenueSelP9cListNode);
 
