@@ -119,6 +119,7 @@ extern int D_0033EFD8;
 
 class cMCOverlayManager {
 public:
+    cMCOverlayManager();
     virtual ~cMCOverlayManager();
     virtual void func_001D0EC8();
     virtual int func_001D3B00();
@@ -189,6 +190,7 @@ public:
     void WriteFile(const unsigned short* name, char* data, int size);
     void WriteFile(int slot, char* data, int size);
     void cleanUp();
+    void SettingsWriteStart();
     void WriteData(char* data, int size);
     void ReadData(char* data, int size);
     int GetMaxFiles();

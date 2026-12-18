@@ -69,6 +69,12 @@ public:
     void* func_001C0020(int index) { return func_001F9E50(Unknown00, index); }
     int func_001C0018() const { return Unknown18; }
 
+    void func_001A8628();
+    void func_001A8638();
+    void func_001A8648();
+    void func_001A8658();
+    void func_001A8668();
+    void func_001A8678();
     int func_001A8688(int pad);
     int func_001A87A0(int pad);
     void func_001A7878(int pad);
