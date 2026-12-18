@@ -25,6 +25,9 @@ objects (`./configure.py -c --objects && ninja`).
    python3 tools/rename_symbol.py 0x001895E0 activate__8cMenuSysi   # updates symbol_addrs.txt and INCLUDE_ASM
    ./configure.py -c --objects && ninja -j3                          # re-split under the new names
    ```
+   A repeated parameter type is written `T<n>`, where n is the index of the earlier parameter. Members count
+   `this` as 0, so `f(const char*, const char*)` is `f__FPCcT0` as a free function and `f__3FooPCcT1` as a member.
+   Loops over a constant bound often match only as `do { ... i++; } while (i < N);`.
    Names follow `doc/name_sources.md`. A function with no evidence for a name keeps `func_XXXXXXXX` (as a member,
    `func_XXXXXXXX__8cMenuSys...`). Never invent a name.
 3. **Write the C++** under the `INCLUDE_ASM`, guarded by `SKIP_ASM`. The matching build keeps the asm, and
