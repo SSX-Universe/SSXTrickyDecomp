@@ -113,6 +113,12 @@ More levers that matched partials here:
 - A first-branch `return;` makes the other path's call a real `jal` (retail tail-calls on one path only).
 - The declaration order of locals changes register allocation; a reference local defined after the first tests
   moves its `addiu` into a later delay slot.
+- Holding a test in a named local before a store (`int atTop = a == b; block->state = 1;`) puts the store in
+  the branch delay slot, as retail does.
+- When hand reordering fails, search statement orders: each `check_func.py` run takes about 0.3 s, so a script
+  can hill-climb over a few hundred orders (`func_00223450` matched that way).
+- This compiler's constructors always return `this`: a retail function that doesn't is an init function, not a
+  constructor (`__9cPadCache` is misnamed and needs a real name).
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
