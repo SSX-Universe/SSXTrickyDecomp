@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,260 | 32.80% |
-| Partial | 339 | 4.92% |
-| Not started | 4,292 | 62.28% |
+| Matching | 2,264 | 32.85% |
+| Partial | 341 | 4.95% |
+| Not started | 4,286 | 62.20% |
 | **Total** | **6,891** | |
 
-Code matched: 127,168 of 1,611,616 bytes (7.89%).
+Code matched: 127,600 of 1,611,616 bytes (7.92%).
 
 Not counted above: 2,310 functions (544,660 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -31,8 +31,8 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `fe/fe3dwidgets` | descriptive | 167 | 5 | 82 | 254 |
 | `sound/bxaudio` | descriptive | 115 | 20 | 66 | 201 |
 | `ui/overlayman` | descriptive | 112 | 19 | 166 | 297 |
+| `util/menu` |  | 115 | 12 | 68 | 195 |
 | `main/memcard` |  | 119 | 5 | 7 | 131 |
-| `util/menu` |  | 111 | 10 | 74 | 195 |
 | `ai/boarder` | descriptive | 86 | 28 | 108 | 222 |
 | `main/courseresolve_common` | descriptive | 93 | 9 | 11 | 113 |
 | `render/ps2graphicsman` |  | 76 | 26 | 103 | 205 |
@@ -3914,7 +3914,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `util/menu`
 
-111 matching, 10 partial, 74 not started (195 total)
+115 matching, 12 partial, 68 not started (195 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3993,6 +3993,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cSubMenuItem::preRender` | Matching | 100.00% | 56 |
 | `cBoolMenuItem::preRender` | Matching | 100.00% | 264 |
 | `cNullMenuItem::preRender` | Matching | 100.00% | 56 |
+| `cAngleMenuItem::preRender` | Matching | 100.00% | 56 |
+| `cFloatMenuItem::preRender` | Matching | 100.00% | 56 |
 | `cSpaceMenuItem::preRender` | Matching | 100.00% | 56 |
 | `cCommandMenuItem::preRender` | Matching | 100.00% | 88 |
 | `cMenu::remAllItems` | Matching | 100.00% | 16 |
@@ -4001,6 +4003,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cSubMenuItem::render(tRect)` | Matching | 100.00% | 80 |
 | `cBoolMenuItem::render(tRect)` | Matching | 100.00% | 160 |
 | `cNullMenuItem::render(tRect)` | Matching | 100.00% | 80 |
+| `cAngleMenuItem::render(tRect)` | Matching | 100.00% | 160 |
+| `cFloatMenuItem::render(tRect)` | Matching | 100.00% | 160 |
 | `cSpaceMenuItem::render(tRect)` | Matching | 100.00% | 8 |
 | `cCommandMenuItem::render(tRect)` | Matching | 100.00% | 144 |
 | `cMenuSys::render` | Matching | 100.00% | 64 |
@@ -4032,6 +4036,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cEnumMenuItem::preRender` | Partial | 98.00% | 280 |
 | `cMenuSys::input` | Partial | 97.37% | 304 |
 | `cIntMenuItem::input` | Partial | 92.55% | 368 |
+| `cAngleMenuItem::input` | Partial | 90.81% | 432 |
+| `cFloatMenuItem::input` | Partial | 90.81% | 432 |
 | `cMenu::prevFocus` | Partial | 87.58% | 208 |
 | `cIntMenuItem::setMinMax(int, int)` | Partial | 86.12% | 64 |
 | `cMenu::nextFocus` | Partial | 85.94% | 208 |
