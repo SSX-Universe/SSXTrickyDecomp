@@ -34,9 +34,9 @@ INCLUDE_ASM("_Unknown/tu_00168720", func_00169948);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_001699A0);
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169B60);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00169B60__FPvPi);
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169BB8);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00169BB8__FPv);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169BE8);
 

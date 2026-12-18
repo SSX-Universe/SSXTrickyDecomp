@@ -10,14 +10,15 @@ public:
     int GetInputs();
 };
 
-// The module the application manager runs. Only the virtuals decompiled code calls are declared; their names and
-// the vtable's size are not known.
+// The base of the execution managers (the object that runs the game's timer and load threads). Its vtable
+// pointer is at 0 and it has no data. Slots 1-4 are pure virtual.
 class cExecutionMan {
 public:
     virtual ~cExecutionMan();
-    virtual void init(int hz) = 0;
+    virtual void init() = 0;
     virtual void purge() = 0;
     virtual void wait() = 0; // SSX 3 name for slot 3 (cAppMan::mainLoop waits on it)
+    virtual void wakeup() = 0;
 };
 
 class cAppModule {
@@ -36,6 +37,7 @@ public:
 class cAppMan {
 public:
     cAppMan(cExecutionMan* executionMan);
+    void OnVBlankEnd();
     virtual ~cAppMan();
     virtual void Init() = 0;
     virtual void Purge() = 0;
@@ -115,5 +117,8 @@ public:
 };
 
 float func_0017B970();
+
+// The application object (cAppMan's this). src/input/padcache.h still declares it under a stand-in type.
+extern cAppMan* D_00337C58;
 
 #endif /* BX_APPMAN_H */

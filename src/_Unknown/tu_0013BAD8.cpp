@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013BAD8);
+INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013BAD8__FPCc);
 
 INCLUDE_ASM("_Unknown/tu_0013BAD8", func_0013BB88);
 

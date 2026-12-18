@@ -323,7 +323,7 @@ void cAppMan::func_0017C998()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", cAppMan__OnVBlankEnd);
+INCLUDE_ASM("bx/appman", OnVBlankEnd__7cAppMan);
 
 INCLUDE_ASM("bx/appman", func_0017CB40__7cAppMan);
 #ifdef SKIP_ASM

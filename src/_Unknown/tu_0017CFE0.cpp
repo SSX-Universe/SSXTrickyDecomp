@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", cBxObjNode___cBxObjNode);
+INCLUDE_ASM("_Unknown/tu_0017CFE0", _$_10cBxObjNode);
 
 INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D048);
 
@@ -18,9 +18,9 @@ INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D1D8);
 
 INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D208);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D260);
+INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D260__14cBxReplayFrame);
 
-INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D2A0);
+INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D2A0__14cBxReplayFrame);
 
 INCLUDE_ASM("_Unknown/tu_0017CFE0", func_0017D2E0);
 
