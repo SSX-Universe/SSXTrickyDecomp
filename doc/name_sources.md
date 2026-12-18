@@ -124,3 +124,6 @@ link-order position agree.
 | `tu_00241BB8` | EA Huffman encoder (0x241BB8-0x243A60, writes "HUFF"), then cLoadModule's cFlakeSpinnerLoad and the eight loading screens | none in SSX 3 (its `main/loadscreens` is a different design) | RTTI; Huffman code is EA library, so its names follow the EA naming rule |
 | `tu_002715C8` | cFE3DState, cFE3DWTextEntry, cFE3DTextIcon | none in SSX 3 (2D front end only) | RTTI; classes in `src/fe/fe3dstate.h` |
 | `tu_0023B520` | cUnknown23BB70 (0x8C bytes; constructor 0x23BB70) | unknown | used by cLessonMan and the loading screens |
+| `tu_0020DA50` | cBXAudio (derives cController) | SSX 3 `cSSXAudio` (`sound/ssxaudio.h`, `ssxAudio.cpp`, `ssxSFX.cpp`) | same base and slot layout (SetMode, SndRand) |
+| `tu_002933D0` | FE3D title, mode, players, user name, venue, event, difficulty, DVD screens | none in SSX 3 | RTTI; classes in `src/fe/fe3dstates_title.h` |
+| `tu_00276C70` | FE3D character, board, body, hint book, rider profile, trick book screens | none in SSX 3 | RTTI; classes in `src/fe/fe3dstates_character.h` |

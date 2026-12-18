@@ -127,10 +127,10 @@ void cFE3DState::func_00274BE0()
 
 INCLUDE_ASM("_Unknown/tu_002715C8", func_00274C78__10cFE3DState);
 
-INCLUDE_ASM("_Unknown/tu_002715C8", func_00274DF0__10cFE3DState);
+INCLUDE_ASM("_Unknown/tu_002715C8", func_00274DF0__10cFE3DStateP10cFE3DState);
 #ifdef SKIP_ASM
 // 80%, see doc/problematic_functions.md
-void cFE3DState::func_00274DF0()
+void cFE3DState::func_00274DF0(cFE3DState* other)
 {
     Unknown24 = 0;
     Unknown34->unknownSlot3(1);
@@ -143,9 +143,9 @@ void cFE3DState::func_00274DF0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002715C8", func_00274EC0__10cFE3DState);
+INCLUDE_ASM("_Unknown/tu_002715C8", func_00274EC0__10cFE3DStateP10cFE3DState);
 #ifdef SKIP_ASM
-void cFE3DState::func_00274EC0()
+void cFE3DState::func_00274EC0(cFE3DState* other)
 {
     Unknown34->unknownSlot3(0);
     Unknown34->unknownSlot4(0);
@@ -176,9 +176,9 @@ INCLUDE_ASM("_Unknown/tu_002715C8", func_002755E8);
 
 INCLUDE_ASM("_Unknown/tu_002715C8", func_00275760);
 
-INCLUDE_ASM("_Unknown/tu_002715C8", func_00275888__10cFE3DState);
+INCLUDE_ASM("_Unknown/tu_002715C8", func_00275888__10cFE3DStatePCi);
 #ifdef SKIP_ASM
-void cFE3DState::func_00275888()
+void cFE3DState::func_00275888(const int* message)
 {
     if (Unknown1C) {
         func_00274878();
@@ -186,11 +186,11 @@ void cFE3DState::func_00275888()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002715C8", func_002758C0__10cFE3DState);
+INCLUDE_ASM("_Unknown/tu_002715C8", func_002758C0__10cFE3DStateP10cFE3DStateT1);
 
-INCLUDE_ASM("_Unknown/tu_002715C8", func_002759A0__10cFE3DState);
+INCLUDE_ASM("_Unknown/tu_002715C8", func_002759A0__10cFE3DStatePCi);
 #ifdef SKIP_ASM
-void cFE3DState::func_002759A0()
+void cFE3DState::func_002759A0(const int* message)
 {
     func_002749F0();
 }

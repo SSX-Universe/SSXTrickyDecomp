@@ -85,12 +85,12 @@ public:
     virtual cFE3DState* func_002764A0();
     virtual void func_00276460();
     virtual int func_00276430();
-    virtual void func_00274DF0();
+    virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00274F18();
     virtual void func_00275148();
     virtual void func_00276428();
     virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
-    virtual void func_002759A0();
+    virtual void func_002759A0(const int* message);
 };
 
 class cFE3DStateCharacterModify : public cFE3DState {
@@ -100,10 +100,10 @@ public:
     virtual cFE3DState* func_002764A0();
     virtual void func_00276460();
     virtual int func_00276430();
-    virtual void func_00274DF0();
+    virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00276418();
     virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
-    virtual void func_002759A0();
+    virtual void func_002759A0(const int* message);
 };
 
 class cFE3DStateCharacterAccept : public cFE3DState {
@@ -113,10 +113,10 @@ public:
     virtual cFE3DState* func_002764A0();
     virtual void func_00276460();
     virtual int func_00276430();
-    virtual void func_00274DF0();
-    virtual void func_00274EC0();
+    virtual void func_00274DF0(cFE3DState* other);
+    virtual void func_00274EC0(cFE3DState* other);
     virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
-    virtual void func_002759A0();
+    virtual void func_002759A0(const int* message);
 };
 
 // Size 0x110 or more.
@@ -126,13 +126,13 @@ public:
     virtual ~cFE3DStateTrickBook();
     virtual void func_00276460();
     virtual int func_00276430();
-    virtual void func_00274DF0();
-    virtual void func_00274EC0();
+    virtual void func_00274DF0(cFE3DState* other);
+    virtual void func_00274EC0(cFE3DState* other);
     virtual void func_00275148();
-    virtual void func_00275888();
+    virtual void func_00275888(const int* message);
     virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
     virtual void func_002763A8();
-    virtual void func_002759A0();
+    virtual void func_002759A0(const int* message);
 
     int func_0028E358();
 
@@ -156,7 +156,7 @@ public:
     cFE3DStateHintBook() {}
     virtual ~cFE3DStateHintBook();
     virtual void func_00276460();
-    virtual void func_002759A0();
+    virtual void func_002759A0(const int* message);
 };
 
 // Size 0x4F0 or more.
@@ -166,11 +166,11 @@ public:
     virtual ~cFE3DStateRiderProfile();
     virtual cFE3DState* func_002764A0();
     virtual void func_00276460();
-    virtual void func_00274DF0();
+    virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00275148();
-    virtual void func_00275888();
+    virtual void func_00275888(const int* message);
     virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
-    virtual void func_002759A0();
+    virtual void func_002759A0(const int* message);
 
     /* 0x54 */ int Unknown54;
     /* 0x58 */ char Unknown58[0x494];
@@ -183,11 +183,11 @@ public:
     cFE3DStateCustomBoard();
     virtual ~cFE3DStateCustomBoard();
     virtual void func_00276460();
-    virtual void func_00274DF0();
+    virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00276428();
-    virtual void func_00275888();
+    virtual void func_00275888(const int* message);
     virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
-    virtual void func_002759A0();
+    virtual void func_002759A0(const int* message);
 
     /* 0x54 */ char Unknown54;
     /* 0x58 */ int Unknown58;
@@ -205,11 +205,11 @@ public:
     cFE3DStateCustomBody() { Unknown54 = 0; }
     virtual ~cFE3DStateCustomBody();
     virtual void func_00276460();
-    virtual void func_00274DF0();
+    virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00276428();
-    virtual void func_00275888();
+    virtual void func_00275888(const int* message);
     virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
-    virtual void func_002759A0();
+    virtual void func_002759A0(const int* message);
 
     /* 0x54 */ char Unknown54;
 };

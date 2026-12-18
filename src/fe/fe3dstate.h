@@ -76,19 +76,19 @@ public:
     virtual void func_00276460();
     virtual void func_002717E8();
     virtual int func_00276430();
-    virtual void func_00274DF0();
-    virtual void func_00274EC0();
+    virtual void func_00274DF0(cFE3DState* other);
+    virtual void func_00274EC0(cFE3DState* other);
     virtual void func_00274F18();
     virtual void func_00275148();
     virtual void func_00276428();
     virtual void func_00276420();
     virtual void func_00276418();
-    virtual void func_00275888();
+    virtual void func_00275888(const int* message);
     virtual void func_002758C0(cFE3DState* previous, cFE3DState* next);
     virtual void func_002763B0();
     virtual void func_002763A8();
     virtual void func_002763A0();
-    virtual void func_002759A0();
+    virtual void func_002759A0(const int* message);
 
     void func_00275468(cFE3DWidget* widget);
     cListNode* func_00271848(int id);

@@ -148,6 +148,10 @@ More levers that matched partials here:
   `State == k` in place gives `bne` against a preloaded constant.
 - Write float constants that are fractions as fractions (`365.0f / 512.0f`); decimal guesses miss by one lsb.
 - A switch with two identical case bodies needs both bodies written out.
+- A base virtual that ignores its argument still takes it: if an override keeps `a1` in a saved register and
+  passes it on to the base slot, declare the parameter on the base slot too (cFE3DState slots 14, 15, 21, 26).
+- Value read once before a call and used after it (`lb s0, 0x2e(a0)` kept in a saved register): hold it in a
+  local, as the source did.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
