@@ -2,24 +2,7 @@
 #define OBJECT_COUNTERNODE_H
 
 #include "common.h"
-
-// A replay frame (the SSX 3 decomp's cBxReplayFrame): the node state is written to it and read back.
-class cBxReplayFrame {
-public:
-    void write(const char* data, int size);
-    void read(char* data, int size);
-};
-
-// The base of the world's objects that update each frame. Only what decompiled code uses is declared: the first
-// 8 bytes hold the state (cBxSortObjNodeState), the vtable pointer follows them (GCC 2.x layout).
-class cBxSortObjNode {
-public:
-    cBxSortObjNode(const int bucket, const int type);
-    virtual ~cBxSortObjNode();
-    void writeToReplayFrame(cBxReplayFrame* data);
-
-    /* 0x00 */ char Unknown00[8];
-};
+#include "bx/bxobjnode.h"
 
 class cControllerNode;
 
@@ -44,7 +27,6 @@ public:
     void clearActiveNode(tInstanceRecord* inst);
     bool runExpireScript();
 
-    /* 0x0C */ char Unknown0C[0x1C];
     /* 0x28 */ tInstanceRecord* Instance; // the world instance it drives
 };
 
