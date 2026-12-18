@@ -263,6 +263,10 @@ More levers that matched partials here:
   `&D_0032B390.Options` folds the 8 into the `%lo`. Still open: the natural form behind it.
 - Reading a widget into a local (`cFE3DProgressBar* bar = getByID(2)->Unknown114;`) before `obj->slotN(bar->X)` moves the
   vtable load after the `getByID` call as retail has it; the inline `a->slot(getByID(..)...)` form loads it first.
+- Static init/destructor stubs are `_GLOBAL_$I$_$_<first function's mangled class>` / `_GLOBAL_$D$...`, named
+  from the unit's first function, not its first global.
+- Two different types must not share a name across headers (ODR): Tricky's menu colour is three floats, so it is
+  `tRGB` (SSX 3's name), not the four-float `tARGB` in render/bxps2tex.h.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 - GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's
