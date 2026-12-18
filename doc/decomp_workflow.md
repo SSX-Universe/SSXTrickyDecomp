@@ -223,6 +223,9 @@ More levers that matched partials here:
   (e.g. by its replay marker constant against the `c...NodeState` list in `__tf` order) before naming it.
 - `flags = cond ? flags | 1 : flags & ~1` gives `addiu -2` only with a signed `int` field; `unsigned` gives
   `lui`/`ori`.
+- A virtual call `lh`/`lw` pair at vtable offset `off` is slot `(off - 4) / 8 - 1` (0x4C is slot 8).
+- A `tVec4F` member set from constructor arguments matches as a mem-initialiser; assigning `tVec4F(...)` in
+  the body builds a stack temporary.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
