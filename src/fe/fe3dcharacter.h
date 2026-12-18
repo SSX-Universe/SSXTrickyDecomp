@@ -52,6 +52,5 @@ public:
     /* 0x160 */ int Unknown160;
 };
 
-// Unnamed functions of the game data record (the global D_0032B390) the character calls.
 
 #endif /* FE_FE3DCHARACTER_H */

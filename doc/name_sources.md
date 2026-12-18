@@ -133,3 +133,4 @@ link-order position agree.
 | `tu_00269B08` | cFE3DAnim(+Rotate, Translate), cFE3DCamera(+Combined, Scripted), cFE3DGeometry, cFE3DMovieGeometry | none in SSX 3 | RTTI; `src/fe/fe3danim.h` |
 | `tu_00265ED8` | cFE3DCharacter, cBdrLoad | none in SSX 3 | RTTI; `src/fe/fe3dcharacter.h` |
 | `tu_002AD250`, `tu_00269388`, `tu_0026FAA0` | cFE3DWidget's own code, the FE3D list operators | none in SSX 3 | RTTI |
+| `tu_001617A0` | the game-data table D_0032B390 (`tAIUnknownTable`: roster at 0x27DC, slots at 0x30FC, replay buffer at 0x36FC) | not looked for in SSX 3 yet | `src/main/gamedata.h` |

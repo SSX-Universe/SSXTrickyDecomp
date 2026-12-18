@@ -170,6 +170,9 @@ More levers that matched partials here:
 - A parameter passed straight on to a callee (no `sll`/`sra` sign or zero extension) is an `int`, not a `char`.
 - Jump-table functions that splat leaves whole (all `jlabel`s inside one symbol) match with a plain `switch`,
   cases in table order.
+- A wrapper that calls and then returns (`jal`, not a tail `j`) is `int f() { return callee(); }` with a `bool`
+  callee: GCC 2.9 tail-calls only when the return modes match (an `int` or `void` callee tail-calls).
+- A local `int t[10] = {...}` reproduces a stack copy of a rodata table.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 
