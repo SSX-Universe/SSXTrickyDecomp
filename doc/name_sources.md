@@ -207,8 +207,20 @@ functions, including `MonitorTriggers` and the probable state reset `func_0022E3
 (three float triples in `.bss`). 0x22E4A0 duplicates midisys' pool-aware free, and 0x22E4E0 is called only from
 0x22E5A8 in the next unit; both are back in the asm gap `bx/text_0022E4A0`.
 
-Note: `func_001A8628`-`func_001A8678__14cScreenOverlay` are members (callers pass `this` in a0), but their class
-is assumed from their neighbour `func_001A8688__14cScreenOverlayi`, not proven; recheck when they are decompiled.
+Note: `func_001A8628`-`func_001A8678__14cScreenOverlay` are members (callers pass `this` in a0). Their class is
+cScreenOverlay: they are wrappers around cBXAudio calls that ignore `this`, and the code that calls them
+(`func_0014C098`, the results overlays' update) passes the overlay (the backdrop, the virtual base) in a0.
+
+`tu_001A6BA0` results overlays (from the vtables in `.rodata`, 0x38F328-0x38F880, and their `__tf` functions):
+`cResultsOverlay` (`__tf15cResultsOverlay` 0x1BFD70, destructor 0x1BFC70) has `cBackdropOverlay` as a virtual
+base; `cUnlockedOverlay`, `cHelpRaceOverlay` (name from the unnamed type-info function 0x1BEEA8, now
+`__tf16cHelpRaceOverlay`), `cNextRaceOverlay`, `cHiScoreRecordOverlay` and `cViewHiScoresOverlay` derive from it,
+and `cRaceResultsOverlay` from `cResultsOverlay` and `cSaveOverlay` (0x1BFF08 is `__tf12cSaveOverlay`). The classes
+have no vtable of their own: the object holds the pointer to the backdrop first, then its data (up to 0x54 for
+`cHelpRaceOverlay`, 0x258 for `cNextRaceOverlay`), and the backdrop's cScreenOverlay vtable carries the overrides
+with a `this` delta (`0xFFAC` = -0x54). The vtable data names each class's overrides: the five slots after
+`func_001C0180` are render (`func_001C0060`), `func_001C0058`, update (`func_001A88F8`), `func_001C0050(int)` and
+`func_001C0048(int)`.
 
 ### Split pass 4 (2026-12-19)
 

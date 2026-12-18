@@ -23,6 +23,7 @@ public:
     virtual void func_001C0050(int arg);
     bool func_001BFF68() const { return Unknown328 != 0; }
 
+    void func_001A9BB8(float value, int bits);
     void func_001A89B0(float value, int bits);
     void func_001A8AD8(float value, int bits);
     void func_001A8B70(int bits);

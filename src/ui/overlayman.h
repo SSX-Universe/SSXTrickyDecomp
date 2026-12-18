@@ -19,7 +19,9 @@ void func_0014EED0(void* record, float a, float b, int arg, float c, float d);
 // float at 0x20 that the backdrops write.
 class tOverlayTarget {
 public:
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ char Unknown10[0x10];
     /* 0x20 */ float Unknown20;
 };
 

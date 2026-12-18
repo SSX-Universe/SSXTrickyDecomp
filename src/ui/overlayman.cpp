@@ -1,16 +1,21 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include <string.h>
 #ifdef SKIP_ASM
 #pragma implementation "overlayman.h"
 #pragma implementation "backdropoverlay.h"
 #pragma implementation "saveoverlay.h"
+#pragma implementation "resultsoverlay.h"
 #endif
 #include "ai/ai.h"
 #include "ui/overlayman.h"
 #include "ui/backdropoverlay.h"
 #include "ui/saveoverlay.h"
+#include "ui/resultsoverlay.h"
 #include "ui/overlayman_callees.h"
 #include "sound/bxaudio.h"
+#include "render/bxps2tex.h"
+#include "render/ps2graphicsman.h"
 
 INCLUDE_ASM("ui/overlayman", func_001A6BA0__FiPUs);
 #ifdef SKIP_ASM
@@ -315,7 +320,7 @@ void func_001A82E0()
 {
 }
 
-INCLUDE_ASM("ui/overlayman", func_001A82E8);
+INCLUDE_ASM("ui/overlayman", func_001A82E8__FP14cScreenOverlayiiffff);
 
 INCLUDE_ASM("ui/overlayman", func_001A8628__14cScreenOverlay);
 #ifdef SKIP_ASM
@@ -706,7 +711,7 @@ void func_001A9920()
 
 INCLUDE_ASM("ui/overlayman", func_001A9928);
 
-INCLUDE_ASM("ui/overlayman", func_001A9BB8);
+INCLUDE_ASM("ui/overlayman", func_001A9BB8__16cBackdropOverlayfi);
 
 INCLUDE_ASM("ui/overlayman", func_001A9F80);
 
@@ -724,15 +729,50 @@ INCLUDE_ASM("ui/overlayman", func_001AAC08);
 
 INCLUDE_ASM("ui/overlayman", func_001AACB0);
 
-INCLUDE_ASM("ui/overlayman", func_001AAE10);
+INCLUDE_ASM("ui/overlayman", func_001AAE10__15cResultsOverlayff);
+#ifdef SKIP_ASM
+// Lays out the 17 positions of D_00338550: the first from x, each next one a step further.
+void cResultsOverlay::func_001AAE10(float x, float spacing)
+{
+    D_003385BC = x;
+    float width = reinterpret_cast<tOverlayTarget*>(Unknown04)->Unknown0C * 0.85f;
+    D_00338550[0] = x + width + 12.0f;
+    float step = width + spacing;
+    int i = 1;
+    do {
+        D_00338550[i] = D_00338550[i - 1] + step;
+        i++;
+    } while (i <= 16);
+}
+#endif
 
-INCLUDE_ASM("ui/overlayman", func_001AAE88);
+INCLUDE_ASM("ui/overlayman", func_001AAE88__15cResultsOverlay);
+#ifdef SKIP_ASM
+void cResultsOverlay::func_001AAE88()
+{
+    libc__memset(D_0033C5C0, 0, sizeof D_0033C5C0);
+    libc__memset(D_003385C0, 0, sizeof D_003385C0);
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001AAEC0);
 
 INCLUDE_ASM("ui/overlayman", func_001AB028);
 
-INCLUDE_ASM("ui/overlayman", func_001AB148);
+INCLUDE_ASM("ui/overlayman", func_001A88F8__15cResultsOverlay);
+#ifdef SKIP_ASM
+void cResultsOverlay::func_001A88F8()
+{
+    cBackdropOverlay::func_001A88F8();
+    Unknown3C = 0;
+    Unknown40++;
+    if (Unknown40 < 36) {
+        Unknown3C = 1;
+    } else if (Unknown40 >= 55) {
+        Unknown40 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001AB1A0);
 
@@ -802,6 +842,37 @@ void cCountdownOverlay::func_001A88F8()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0060__17cCountdownOverlay);
+#ifdef SKIP_ASM
+// 82.3%, see doc/problematic_functions.md
+void cCountdownOverlay::func_001C0060()
+{
+    if (D_00337C58->Unknown730->Unknown38->func_001A77F8()) {
+        return;
+    }
+    if (func_0017F158(D_00337C58->Unknown730) == 2) {
+        return;
+    }
+    D_00337C58->Unknown724->func_001E9458(0x13);
+    if (Unknown30 == 0) {
+        float alpha = 1.0f;
+        if (Unknown34 > 0.5f) {
+            alpha = 2.0f - (Unknown34 + Unknown34);
+        }
+        D_00337FE8.A = alpha;
+        D_00337FE8.R = 0.2f;
+        D_00337FE8.G = 1.0f;
+        D_00337FE8.B = 0.2f;
+        func_0019D770(Unknown08, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEAF),
+                      Unknown34 * 3.5f, 320.0f, 215.0f - (Unknown34 - 1.0f) * 13.0f);
+    } else {
+        D_00337FE8.A = 1.0f;
+        D_00337FE8.R = 0.2f;
+        D_00337FE8.G = 1.0f;
+        D_00337FE8.B = 0.2f;
+        func_001A82E8(this, Unknown30, 0x60, 320.0f, 215.0f, Unknown34, 0.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__20cPopAsyncLoadOverlay);
 #ifdef SKIP_ASM
@@ -812,6 +883,27 @@ void cPopAsyncLoadOverlay::func_001A88F8()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0060__20cPopAsyncLoadOverlay);
+#ifdef SKIP_ASM
+// 97.5%, see doc/problematic_functions.md
+void cPopAsyncLoadOverlay::func_001C0060()
+{
+    D_00337C58->Unknown724->func_001E9458(0x13);
+    int font = D_00337C58->Unknown60;
+    float width = 600.0f - func_0019DC78(reinterpret_cast<tFE3DFont*>(font),
+                                         func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x175), 0,
+                                         1.0f);
+    D_00337FE8.A = 1.0f;
+    D_00337FE8.R = 1.0f;
+    D_00337FE8.G = 1.0f;
+    D_00337FE8.B = 1.0f;
+    func_0019D568(font, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x175), 1.0f, width, 440.0f);
+    func_00250D60(Unknown2C * (1.0f / 120.0f) * 3.1415927f);
+    D_00337FE8.A = 1.0f;
+    D_00337FE8.R = 1.0f;
+    D_00337FE8.G = 1.0f;
+    D_00337FE8.B = 1.0f;
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__20cPopAsyncLoadOverlay);
 
@@ -830,6 +922,12 @@ void cPopFinishOverlay::func_001C0050(int arg)
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0048__17cPopFinishOverlayi);
+#ifdef SKIP_ASM
+void cPopFinishOverlay::func_001C0048(int arg)
+{
+    D_00343050->func_00228D10(0);
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__17cPopFinishOverlay);
 
@@ -883,7 +981,19 @@ INCLUDE_ASM("ui/overlayman", func_001B3A00);
 
 INCLUDE_ASM("ui/overlayman", func_001B3E30);
 
-INCLUDE_ASM("ui/overlayman", func_001B3EC8);
+INCLUDE_ASM("ui/overlayman", func_001A88F8__20cViewHiScoresOverlay);
+#ifdef SKIP_ASM
+void cViewHiScoresOverlay::func_001A88F8()
+{
+    cResultsOverlay::func_001A88F8();
+    int buttons = func_001A8688(-1);
+    if (buttons != 0 && (buttons & 0x20) != 0) {
+        func_001A8668();
+        D_00337C58->Unknown730->Unknown38->func_001A7860(0xB, -1);
+        D_00337C58->Unknown730->Unknown38->func_001A7848(1, -1);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001B3F50);
 
@@ -907,7 +1017,16 @@ INCLUDE_ASM("ui/overlayman", func_001B4950);
 
 INCLUDE_ASM("ui/overlayman", func_001B4D98);
 
-INCLUDE_ASM("ui/overlayman", func_001B5878);
+INCLUDE_ASM("ui/overlayman", func_001A88F8__16cNextRaceOverlay);
+#ifdef SKIP_ASM
+void cNextRaceOverlay::func_001A88F8()
+{
+    cResultsOverlay::func_001A88F8();
+    if (D_00337C58->Unknown730->Unknown1C->Unknown4F8 == 0) {
+        Unknown34 = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001B58C0);
 
@@ -927,7 +1046,24 @@ INCLUDE_ASM("ui/overlayman", func_001B6468);
 
 INCLUDE_ASM("ui/overlayman", func_001B65F0);
 
-INCLUDE_ASM("ui/overlayman", func_001B6AC0);
+INCLUDE_ASM("ui/overlayman", func_001A88F8__16cUnlockedOverlay);
+#ifdef SKIP_ASM
+void cUnlockedOverlay::func_001A88F8()
+{
+    cResultsOverlay::func_001A88F8();
+    if (D_00337C58->Unknown730->Unknown1C->Unknown4F8 == 0) {
+        Unknown34 = 1;
+    }
+    int buttons = func_001A8688(-1);
+    if (buttons != 0 && (buttons & 0x800) != 0) {
+        func_001A8668();
+        if (Entries[Unknown38].Unknown00 == 0) {
+            D_00337C58->Unknown730->Unknown38->func_001A7860(0xD, -1);
+            D_00337C58->Unknown730->Unknown38->func_001A7848(1, -1);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001B6B90);
 
@@ -1088,15 +1224,44 @@ INCLUDE_ASM("ui/overlayman", func_001D3AF8__23cSelectNextEventOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001BD190);
 
-INCLUDE_ASM("ui/overlayman", func_001BD2B0);
+INCLUDE_ASM("ui/overlayman", func_001C0050__16cHelpRaceOverlayi);
+#ifdef SKIP_ASM
+void cHelpRaceOverlay::func_001C0050(int arg)
+{
+    cBackdropOverlay::func_001C0050(arg);
+    func_001AAE88();
+    Unknown38 = 0;
+    Unknown34 = 0;
+    Entries[0].Unknown04 = func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x18D);
+    Entries[0].Unknown00 = 0;
+}
+#endif
 
 void func_001BD308()
 {
 }
 
-INCLUDE_ASM("ui/overlayman", func_001BD310);
+INCLUDE_ASM("ui/overlayman", func_001A88F8__16cHelpRaceOverlay);
+#ifdef SKIP_ASM
+void cHelpRaceOverlay::func_001A88F8()
+{
+    cResultsOverlay::func_001A88F8();
+    if (D_00337C58->Unknown730->Unknown1C->Unknown4F8 == 0) {
+        Unknown34 = 1;
+    }
+}
+#endif
 
-INCLUDE_ASM("ui/overlayman", func_001BD358);
+INCLUDE_ASM("ui/overlayman", func_001C0060__16cHelpRaceOverlay);
+#ifdef SKIP_ASM
+void cHelpRaceOverlay::func_001C0060()
+{
+    float saved = Unknown50;
+    Unknown50 = 0.8f;
+    func_001A9BB8(420.0f, 0xE);
+    Unknown50 = saved;
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001BD3B8);
 
@@ -1200,13 +1365,13 @@ INCLUDE_ASM("ui/overlayman", func_001BEAB8);
 
 INCLUDE_ASM("ui/overlayman", __tf16cUnlockedOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001BECD0);
+INCLUDE_ASM("ui/overlayman", func_001BECD0__16cHelpRaceOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001BECD8);
 
-INCLUDE_ASM("ui/overlayman", func_001BEEA8);
+INCLUDE_ASM("ui/overlayman", __tf16cHelpRaceOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001BEF00);
+INCLUDE_ASM("ui/overlayman", func_001BEF00__16cNextRaceOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001BEF08);
 
@@ -1238,53 +1403,77 @@ INCLUDE_ASM("ui/overlayman", func_001BF580);
 
 INCLUDE_ASM("ui/overlayman", __tf19cRaceResultsOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001BF918);
+INCLUDE_ASM("ui/overlayman", func_001BF918__15cResultsOverlayiiPCcf);
+#ifdef SKIP_ASM
+void cResultsOverlay::func_001BF918(int group, int index, const char* suffix, float value)
+{
+    func_0017CE70(D_003385C0[group][index], "%f%s", value, suffix);
+}
+#endif
 
-INCLUDE_ASM("ui/overlayman", func_001BF980);
+INCLUDE_ASM("ui/overlayman", func_001BF980__15cResultsOverlayiif);
+#ifdef SKIP_ASM
+void cResultsOverlay::func_001BF980(int group, int index, float value)
+{
+    func_0017CE70(D_003385C0[group][index], "%f", value);
+}
+#endif
 
-INCLUDE_ASM("ui/overlayman", func_001BF9D8);
+INCLUDE_ASM("ui/overlayman", func_001BF9D8__15cResultsOverlayiiiPCc);
+#ifdef SKIP_ASM
+void cResultsOverlay::func_001BF9D8(int group, int index, int value, const char* suffix)
+{
+    func_0017CE70(D_003385C0[group][index], "%d%s", value, suffix);
+}
+#endif
 
-INCLUDE_ASM("ui/overlayman", func_001BFA08);
+INCLUDE_ASM("ui/overlayman", func_001BFA08__15cResultsOverlayiii);
+#ifdef SKIP_ASM
+void cResultsOverlay::func_001BFA08(int group, int index, int value)
+{
+    func_0017CE70(D_003385C0[group][index], "%d", value);
+}
+#endif
 
-INCLUDE_ASM("ui/overlayman", func_001BFA30);
+INCLUDE_ASM("ui/overlayman", func_001BFA30__15cResultsOverlayiiPCUs);
 
-INCLUDE_ASM("ui/overlayman", func_001BFA50);
+INCLUDE_ASM("ui/overlayman", func_001BFA50__15cResultsOverlayiiPCc);
 
-INCLUDE_ASM("ui/overlayman", func_001BFA70);
+INCLUDE_ASM("ui/overlayman", func_001BFA70__15cResultsOverlayii);
 
-INCLUDE_ASM("ui/overlayman", func_001BFA90);
+INCLUDE_ASM("ui/overlayman", func_001BFA90__C15cResultsOverlayii);
 
-INCLUDE_ASM("ui/overlayman", func_001BFAB0);
+INCLUDE_ASM("ui/overlayman", func_001BFAB0__15cResultsOverlayiPCUs);
 
-INCLUDE_ASM("ui/overlayman", func_001BFAC8);
+INCLUDE_ASM("ui/overlayman", func_001BFAC8__15cResultsOverlayiPCc);
 
-INCLUDE_ASM("ui/overlayman", func_001BFAE0);
+INCLUDE_ASM("ui/overlayman", func_001BFAE0__15cResultsOverlayi);
 
-INCLUDE_ASM("ui/overlayman", func_001BFAF8);
+INCLUDE_ASM("ui/overlayman", func_001BFAF8__C15cResultsOverlayi);
 
-INCLUDE_ASM("ui/overlayman", func_001BFB10);
+INCLUDE_ASM("ui/overlayman", func_001BFB10__15cResultsOverlayPCUs);
 
-INCLUDE_ASM("ui/overlayman", func_001BFB20);
+INCLUDE_ASM("ui/overlayman", func_001BFB20__15cResultsOverlayPCc);
 
-INCLUDE_ASM("ui/overlayman", func_001BFB30);
+INCLUDE_ASM("ui/overlayman", func_001BFB30__15cResultsOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001BFB40);
+INCLUDE_ASM("ui/overlayman", func_001BFB40__C15cResultsOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001BFB50);
+INCLUDE_ASM("ui/overlayman", func_001BFB50__15cResultsOverlayii);
 
-INCLUDE_ASM("ui/overlayman", func_001BFB68);
+INCLUDE_ASM("ui/overlayman", func_001BFB68__C15cResultsOverlayi);
 
-INCLUDE_ASM("ui/overlayman", func_001BFB80);
+INCLUDE_ASM("ui/overlayman", func_001BFB80__15cResultsOverlayif);
 
-INCLUDE_ASM("ui/overlayman", func_001BFBB0);
+INCLUDE_ASM("ui/overlayman", func_001BFBB0__C15cResultsOverlayi);
 
-INCLUDE_ASM("ui/overlayman", func_001BFBE0);
+INCLUDE_ASM("ui/overlayman", func_001BFBE0__15cResultsOverlayif);
 
-INCLUDE_ASM("ui/overlayman", func_001BFBF8);
+INCLUDE_ASM("ui/overlayman", func_001BFBF8__C15cResultsOverlayi);
 
-INCLUDE_ASM("ui/overlayman", func_001BFC10);
+INCLUDE_ASM("ui/overlayman", func_001BFC10__15cResultsOverlayif);
 
-INCLUDE_ASM("ui/overlayman", func_001BFC40);
+INCLUDE_ASM("ui/overlayman", func_001BFC40__C15cResultsOverlayi);
 
 INCLUDE_ASM("ui/overlayman", func_001BFC70);
 
@@ -1299,7 +1488,7 @@ INCLUDE_ASM("ui/overlayman", func_001BFDF8__12cSaveOverlayi);
 INCLUDE_ASM("ui/overlayman", _$_12cSaveOverlay);
 // 64.2%, see doc/problematic_functions.md (defined inline in saveoverlay.h)
 
-INCLUDE_ASM("ui/overlayman", func_001BFF08);
+INCLUDE_ASM("ui/overlayman", __tf12cSaveOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001BFF68__C16cBackdropOverlay);
 
