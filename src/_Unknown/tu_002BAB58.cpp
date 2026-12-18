@@ -800,7 +800,7 @@ INCLUDE_ASM("_Unknown/tu_002BAB58", func_002CDF08);
 
 INCLUDE_ASM("_Unknown/tu_002BAB58", func_002CDFD8);
 
-INCLUDE_ASM("_Unknown/tu_002BAB58", func_002CE04C);
+INCLUDE_ASM("_Unknown/tu_002BAB58", func_002CE04C__FPCvi);
 
 INCLUDE_ASM("_Unknown/tu_002BAB58", libc__memcpy);
 

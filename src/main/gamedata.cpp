@@ -60,7 +60,7 @@ int tAIUnknownTable::func_00161900(int index)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00161928);
+INCLUDE_ASM("main/gamedata", func_00161928__15tAIUnknownTable);
 
 INCLUDE_ASM("main/gamedata", func_00161A98__15tAIUnknownTable);
 #ifdef SKIP_ASM
@@ -91,13 +91,13 @@ INCLUDE_ASM("main/gamedata", func_00163468__15tAIUnknownTableii);
 tAIUnknownCoursePart* tAIUnknownTable::func_00163468(int which, int index)
 {
     if (which == 0) {
-        return &Unknown16C4[index].A;
+        return &Options.Unknown16BC[index].A;
     }
     if (which == 1) {
-        return &Unknown16C4[index].B;
+        return &Options.Unknown16BC[index].B;
     }
     if (which == 2) {
-        return &Unknown16C4[index].C;
+        return &Options.Unknown16BC[index].C;
     }
     return 0;
 }

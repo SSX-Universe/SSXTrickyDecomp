@@ -445,6 +445,36 @@ void cBoarder::func_0011AFE8()
 #endif
 
 INCLUDE_ASM("ai/boarder", func_0011B018__8cBoarderf);
+// 88%, see doc/problematic_functions.md
+#ifdef SKIP_ASM
+void cBoarder::func_0011B018(float value)
+{
+    float amount = value * (Unknown464->Unknown1D * 0.35966223f * (1.0f / 255.0f) + 0.9787758f);
+    func_00122D88(amount);
+    if (Unknown1C < 0.85f && Unknown1C + amount >= 1.0f) {
+        D_00343050->func_002191C0(this);
+    }
+    float level = Unknown1C + amount;
+    Unknown1C = level;
+    if (level < 0.0f) {
+        level = 0.0f;
+    } else if (level > 1.0f) {
+        level = 1.0f;
+    }
+    Unknown1C = level;
+    if (level == 1.0f && 0.0f < value) {
+        float previous = Unknown24;
+        Unknown24 = 20.0f;
+        if (previous <= 0.0f) {
+            Unknown28 = (Unknown28 + 1) % 4;
+        }
+        D_00343050->func_0021DCE0(this);
+        if (previous <= 0.0f) {
+            D_00343050->func_0021C610(this);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011B1F8__8cBoarder);
 #ifdef SKIP_ASM

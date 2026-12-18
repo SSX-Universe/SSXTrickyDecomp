@@ -11,11 +11,11 @@ INCLUDE_ASM("bx/appman", func_0017B8A8);
 
 INCLUDE_ASM("bx/appman", func_0017B938);
 
-INCLUDE_ASM("bx/appman", func_0017B970__Fv);
+INCLUDE_ASM("bx/appman", func_0017B970__12cApplication);
 #ifdef SKIP_ASM
 extern float D_0032CA44;
 
-float func_0017B970()
+float cApplication::func_0017B970()
 {
     return D_0032CA44;
 }

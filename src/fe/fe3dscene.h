@@ -71,9 +71,9 @@ public:
     virtual void unknownSlot35();
     virtual int unknownSlot36();
     virtual int unknownSlot37();
-    virtual void unknownSlot38();
+    virtual void unknownSlot38(int value);
     virtual int unknownSlot39();
-    virtual void unknownSlot40();
+    virtual void unknownSlot40(int value);
     virtual float unknownSlot41();
     virtual void unknownSlot42(float value);
     virtual float unknownSlot43();
@@ -87,7 +87,7 @@ public:
     virtual float unknownSlot51();
     virtual void unknownSlot52(float value);
     virtual int unknownSlot53();
-    virtual void unknownSlot54();
+    virtual void unknownSlot54(int value);
 };
 
 // The list of the module's 3D things (at 0x80 of cFE3D). Size 0x24; its two slots are cList's.

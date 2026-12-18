@@ -334,7 +334,7 @@ public:
     virtual void func_0011A7A0();
     virtual float func_00122E20();
     virtual void func_00122D90();
-    virtual void func_00122D88();
+    virtual void func_00122D88(float value);
     virtual void func_00122D80();
     virtual void func_00122D78();
     virtual void func_00122D70();

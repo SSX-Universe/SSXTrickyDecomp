@@ -4,6 +4,9 @@
 #include <string.h>
 #include "bx/appman.h"
 #include "ui/overlayman_callees.h"
+#include "main/gamedata.h"
+#include "ai/ai.h"
+#include "fe/fe3dstates_title.h"
 
 #ifdef SKIP_ASM
 // The locale text with this id.
@@ -119,6 +122,25 @@ void cMCOverlayManager::writeSetSize(int size)
 #endif
 
 INCLUDE_ASM("main/memcard", setTitleString__17cMCOverlayManageri);
+#ifdef SKIP_ASM
+void cMCOverlayManager::setTitleString(int file)
+{
+    unsigned short fullTitle[0x80];
+    unsigned short title[0x80];
+    char name[8];
+    if (mFileType == 0) {
+        tAIUnknownRecord* record = &D_00332F28[D_0032DE88];
+        libc__newlib_memset_(name, record->Unknown10, 4);
+        name[4] = 0;
+        func_0017CC80(title, getText(0x1CC));
+        func_0017CE38(fullTitle, title, file + 1, name);
+    } else {
+        func_0017CC80(fullTitle, getText(0x1CB));
+    }
+    mpMemCard->SetTitleString(fullTitle);
+    func_0017CC80(mActiveTitleString, fullTitle);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", SetState__17cMCOverlayManageri);
 
@@ -1101,6 +1123,26 @@ void cMCOverlayManager::ReadFailed()
 #endif
 
 INCLUDE_ASM("main/memcard", SettingsWriteStart__17cMCOverlayManager);
+// 99%, see doc/problematic_functions.md
+#ifdef SKIP_ASM
+void cMCOverlayManager::SettingsWriteStart()
+{
+    char fileName[0x41];
+    char settingsName[0x41];
+    char prefix[16];
+    mSaveInProgress = true;
+    tAIUnknownTable* table = &D_0032B390;
+    table->func_00161928();
+    tAIUnknownOptions* options = &table->Options;
+    options->Unknown27CC = 0;
+    options->Unknown27D0 = 0x12300003;
+    options->Unknown27CC = func_002CE04C(options, 0x27D4);
+    func_001D2FC8(settingsName, 0x41);
+    getProductCode(prefix, 16);
+    sprintf(fileName, "%s-%s%04d", prefix, settingsName, 1);
+    WriteFile(fileName, reinterpret_cast<char*>(options), 0x27D4);
+}
+#endif
 
 INCLUDE_ASM("main/memcard", ManagerStart__17cMCOverlayManager);
 #ifdef SKIP_ASM

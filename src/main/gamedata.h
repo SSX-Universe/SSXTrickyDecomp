@@ -52,8 +52,29 @@ public:
     /* 0x10 */ int Unknown10;
 };
 
-// The front end's option values at 0x8 of the table (the saved block starts here and is 0x27D4 bytes, up to
-// the roster); the offsets are those the retail code uses from the base D_0032B390 + 8. The options screen
+// A record of 0x150 bytes: three parts of 0x70.
+// An entry of a part of the course table (unnamed): 0x14 bytes, the word at 0x10 is a distance.
+class tAIUnknownCourseEntry {
+public:
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int Unknown10;
+};
+// A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
+class tAIUnknownCoursePart {
+public:
+    /* 0x00 */ tAIUnknownCourseEntry Entries[5];
+    /* 0x64 */ int Count;
+    /* 0x68 */ char Unknown68[8];
+};
+class tAIUnknownRecord150 {
+public:
+    /* 0x00 */ tAIUnknownCoursePart A;
+    /* 0x70 */ tAIUnknownCoursePart B;
+    /* 0xE0 */ tAIUnknownCoursePart C;
+};
+
+// The front end's option values at 0x8 of the table (the saved block is these 0x27D4 bytes, up to the
+// roster); the offsets are those the retail code uses from the base D_0032B390 + 8. The options screen
 // reads them through widgets.
 class tAIUnknownOptions {
 public:
@@ -81,6 +102,9 @@ public:
     /* 0x16B0 */ int Unknown16B0;
     /* 0x16B4 */ int Unknown16B4;
     /* 0x16B8 */ char Unknown16B8[4];
+    /* 0x16BC */ tAIUnknownRecord150 Unknown16BC[13]; // table + 0x16C4
+    /* 0x27CC */ int Unknown27CC; // set to the result of func_002CE04C over the block (a checksum); table + 0x27D4
+    /* 0x27D0 */ int Unknown27D0; // 0x12300003 when saved
 };
 
 // The array at 0x320C of the table: the rest of the table is unknown.
@@ -168,28 +192,8 @@ public:
     /* 0x34 */ char Unknown34[0x10];
 };
 
-// A record of 0x150 bytes: three parts of 0x70.
-// An entry of a part of the course table (unnamed): 0x14 bytes, the word at 0x10 is a distance.
-class tAIUnknownCourseEntry {
-public:
-    /* 0x00 */ char Unknown00[0x10];
-    /* 0x10 */ int Unknown10;
-};
-// A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
-class tAIUnknownCoursePart {
-public:
-    /* 0x00 */ tAIUnknownCourseEntry Entries[5];
-    /* 0x64 */ int Count;
-    /* 0x68 */ char Unknown68[8];
-};
-class tAIUnknownRecord150 {
-public:
-    /* 0x00 */ tAIUnknownCoursePart A;
-    /* 0x70 */ tAIUnknownCoursePart B;
-    /* 0xE0 */ tAIUnknownCoursePart C;
-};
-
 extern int D_003352A0;
+int func_002CE04C(const void* data, int size); // a checksum of the bytes
 int func_00164108(int count);
 int func_001640A8(int count);
 int func_00164110(int count);
@@ -197,6 +201,7 @@ int func_00164110(int count);
 class tAIUnknownTable {
 public:
     void func_00161840();
+    void func_00161928();
     void func_00163980();
     void func_00163AB0();
     int func_00166550(int id);
@@ -273,9 +278,6 @@ public:
 
     /* 0x0000 */ char Unknown0000[8];
     /* 0x0008 */ tAIUnknownOptions Options;
-    /* 0x16C4 */ tAIUnknownRecord150 Unknown16C4[13];
-    /* 0x27D4 */ int Unknown27D4; // set to the result of func_002CE04C over the saved block (a checksum)
-    /* 0x27D8 */ int Unknown27D8; // 0x12300003 when saved
     /* 0x27DC */ tAIUnknownRoster Roster;
     /* 0x30FC */ tAIUnknownTableSlot Slots[4];
     /* 0x320C */ tAIUnknown320C Unknown320C;

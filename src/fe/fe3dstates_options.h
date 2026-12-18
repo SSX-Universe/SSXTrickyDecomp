@@ -107,7 +107,9 @@ public:
     void func_002AA998(cListNode* widget);
     void func_0029FB40();
     void func_0029EF50();
+    void func_0029F178();
     void func_0029F430();
+    void func_0029F508();
     void func_0029F5F0();
     void func_002A9350(cListNode* selection);
     void func_002A9488();

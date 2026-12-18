@@ -98,6 +98,7 @@ public:
     void func_0017C358(cFE3D* value);
     int func_0017C3A0();
     void func_0017C118();
+    float func_0017B970();
     void func_0017B980(float value);
     void InitLocale();
 
@@ -121,8 +122,6 @@ public:
     /* 0x7C0 */ int Unknown7C0;
     /* 0x7C4 */ int Unknown7C4;
 };
-
-float func_0017B970();
 
 // The application object: the one running (cAppMan's constructor stores its this).
 extern cApplication* D_00337C58;

@@ -256,8 +256,12 @@ More levers that matched partials here:
   the call's delay slot as retail does.
 - A symbol must start a function: naming a jump target inside another function (`func_00165778` in
   `func_00165688`) makes splat drop the label and the link fails.
-- `func_002C5160` (text lookup) is declared twice with different return types (`const unsigned short*` in
-  `ui/overlayman_callees.h`, `const char*` in `main/lessonman.h`); the ushort one fits its consumers. Unify them.
+- `func_002C5160` (text lookup) is declared once, in `ui/overlayman_callees.h`, returning `const unsigned short*`
+  (locale text is 16-bit); `main/lessonman.h` includes it and the lesson's `Choices` are `const unsigned short*`.
+- A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`D_0032B390 + 8`) is `tAIUnknownTable* table = &D_0032B390;
+  &table->Options`; `&D_0032B390.Options` folds the 8 into the `%lo`.
+- Reading a widget into a local (`cFE3DProgressBar* bar = getByID(2)->Unknown114;`) before `obj->slotN(bar->X)` moves the
+  vtable load after the `getByID` call as retail has it; the inline `a->slot(getByID(..)...)` form loads it first.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 - GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's

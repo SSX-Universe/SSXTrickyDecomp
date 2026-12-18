@@ -523,7 +523,7 @@ void cEndLessonHandler::OnUpdate(cAI& ai)
 
 INCLUDE_ASM("main/lessonman", func_0014ED88__10cLessonMani);
 #ifdef SKIP_ASM
-const char* cLessonMan::func_0014ED88(int id)
+const unsigned short* cLessonMan::func_0014ED88(int id)
 {
     return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id);
 }

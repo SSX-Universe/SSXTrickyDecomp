@@ -10,6 +10,7 @@
 #include "bx/bxobjnode.h"
 #include "_Unknown/tu_00154688.h"
 #include "_Unknown/tu_0023B520.h"
+#include "ui/overlayman_callees.h"
 
 class cLessonMan;
 
@@ -190,7 +191,7 @@ public:
     /* 0x5C */ int NumChoices;
     /* 0x60 */ int Unknown60;
     /* 0x64 */ int Unknown64; // a flag
-    /* 0x68 */ const char* Choices[7]; // strings of the menu
+    /* 0x68 */ const unsigned short* Choices[7]; // strings of the menu
     /* 0x84 */ int Unknown84[7];
 };
 
@@ -224,7 +225,7 @@ public:
     void func_0014D948();
     void func_0014D9C8();
     void func_0014DA38();
-    const char* func_0014ED88(int id);
+    const unsigned short* func_0014ED88(int id);
 
     // The out-of-line copies of these are the accessors at 0x14EF00-0x14EF68.
     bool func_0014EF00() { return Unknown50C == 5; }
@@ -258,7 +259,6 @@ public:
 
 // Unnamed functions of the game's own code the lesson system calls.
 void func_00174C48();
-const char* func_002C5160(cUnknownTextTable* table, int id); // the text of a string id
 void func_00136EA0(cBoarderHandler* object);
 const char* func_00157978(cLessonUnknown5820* record);
 int func_002FD260(const char* text);

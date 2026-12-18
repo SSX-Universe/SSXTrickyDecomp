@@ -45,7 +45,7 @@ public:
     /* 0x00C */ float Unknown1C;
     /* 0x010 */ int Unknown20;
     /* 0x014 */ float Unknown24;
-    /* 0x018 */ char Unknown028[0x4];
+    /* 0x018 */ int Unknown28;
     /* 0x01C */ int Unknown2C;
     /* 0x020 */ int Unknown30;
     /* 0x024 */ float Unknown34;
