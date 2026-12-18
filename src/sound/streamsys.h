@@ -60,9 +60,13 @@ public:
     // Unnamed members of the same family, in asm outside the unit: the stream's request count, its time
     // remaining, and its destruction.
     int func_00229F60(int stream);
+    void STREAM_Pause(); // pauses every stream (SSX 3's name)
+    void STREAM_Resume(); // resumes every stream (SSX 3's name)
     float func_00229FC8(int stream);
-    void func_00229D40(int stream);
-    void func_00229F18(int stream, int a, int b, int c);
+    void STREAM_Destroy(int stream); // deletes the stream's instance (SSX 3's name)
+    void STREAM_SetBigFile(int stream, const char* path); // (SSX 3's name)
+    int STREAM_Queue(int stream, int priority, const char* name, int offset); // (SSX 3's name)
+    int STREAM_Queue(int stream, int priority, int index, int offset); // (SSX 3's name)
 
     /* 0xA4C */ int mNumStreams;
     /* 0xA50 */ cStreamInstance** mStreamInstance; // "StreamArray"

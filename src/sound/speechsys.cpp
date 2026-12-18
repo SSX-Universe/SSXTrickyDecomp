@@ -106,7 +106,7 @@ cSpeechInstance::~cSpeechInstance()
             mSlots[i].mData = 0;
         }
     }
-    D_00343700->func_00229D40(mStream);
+    D_00343700->STREAM_Destroy(mStream);
 }
 #endif
 

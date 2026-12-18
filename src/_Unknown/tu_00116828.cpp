@@ -1,11 +1,11 @@
 #include "common.h"
 #include "ai/ai.h"
+#include "sound/bxaudio.h"
 
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
 extern int D_00333098[][3][60];
 unsigned int func_0023D4D8();
 bool func_00196858(int arg, float value);
-void func_002336B8(cBXAudio* audio, cBoarder* first, cBoarder* second);
 
 // The record the unnamed global D_00337FB8 hands out (unnamed).
 class tAIUnknown337FB8Record {
@@ -616,7 +616,7 @@ void cBoarder::func_0011ECF8(cBoarder* other)
     }
     if (Slots[Unknown120].Unknown00 >= 80.98926f) {
         Unknown124 = 2;
-        func_002336B8(D_00343050, this, other);
+        D_00343050->func_002336B8(this, other);
         Slots[Unknown120].Unknown0C += 3;
     } else if (Slots[Unknown120].Unknown00 >= 60.0f) {
         Unknown124 = 1;
