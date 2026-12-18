@@ -170,7 +170,7 @@ struct tWindowRect {
     /* 0x6 */ unsigned short H;
 };
 
-int func_001C7068(tTexStateNode* node, int a, int b); // descriptive name (the class' own): whether the node holds this texture pair
+int func_001C7068(tTexStateNode* node, int a, int b); // whether the node holds this texture pair
 
 // descriptive name: the PS2 draw state manager. It pools the texture pairs and draw states of the frame's draw calls,
 // remembers the state last applied (Current) and builds the GS packets that change it. Size 0xFA70.

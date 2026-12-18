@@ -248,6 +248,10 @@ More levers that matched partials here:
 - A class with a virtual base takes an in-charge flag in a1 in its ctor/dtor (`a1 & 1` delete, `a1 & 2` destroy
   the virtual base); its secondary vtable needs a `_vt$<Class>$<Base>` data symbol for the relocations to match.
 - A derived destructor inlines its base's destructor only when that destructor is inline in the header.
+- A manager function called right after `new` (or right before `delete`) that doesn't return `this` is an
+  `Init`/`Purge` pair, not a constructor/destructor; name it from SSX 3's manager call sites.
+- A fixed scratchpad store is `*reinterpret_cast<unsigned long*>(0x70000000 + off)` (`lui at; sd`); a pointer local
+  gives base-plus-offset instead.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 - GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's

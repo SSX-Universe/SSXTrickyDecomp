@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,227 | 32.36% |
-| Partial | 314 | 4.56% |
-| Not started | 4,341 | 63.08% |
+| Matching | 2,240 | 32.55% |
+| Partial | 330 | 4.80% |
+| Not started | 4,312 | 62.66% |
 | **Total** | **6,882** | |
 
-Code matched: 121,240 of 1,607,104 bytes (7.54%).
+Code matched: 122,856 of 1,607,104 bytes (7.64%).
 
 Not counted above: 2,319 functions (549,152 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -55,6 +55,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `input/ps2pad` |  | 29 | 6 | 1 | 36 |
 | `bx/appman` |  | 31 | 1 | 25 | 57 |
 | `sound/icepick/worldtriggermanager` |  | 23 | 8 | 3 | 34 |
+| `render/bxps2tex` |  | 13 | 16 | 17 | 46 |
 | `sound/crowdsys` |  | 19 | 9 | 4 | 32 |
 | `sound/streamsys` |  | 21 | 6 | 1 | 28 |
 | `ai/aistate` |  | 20 | 6 | 7 | 33 |
@@ -2788,7 +2789,39 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `render/bxps2tex`
 
-0 matching, 0 partial, 46 not started (46 total)
+13 matching, 16 partial, 17 not started (46 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPS2TexMan::AddFrameTargetPacket(int, unsigned long *&)` | Matching | 100.00% | 280 |
+| `cPS2TexMan::Init` | Matching | 100.00% | 208 |
+| `cPS2TexMan::Purge` | Matching | 100.00% | 128 |
+| `cPS2TexMan::func_001C3480(int)` | Matching | 100.00% | 224 |
+| `cPS2DrawStateMan::func_001C4088` | Matching | 100.00% | 208 |
+| `cPS2DrawStateMan::func_001C4158` | Matching | 100.00% | 72 |
+| `cPS2DrawStateMan::func_001C41A0` | Matching | 100.00% | 128 |
+| `cPS2DrawStateMan::func_001C4220(tPS2DrawState *)` | Matching | 100.00% | 80 |
+| `cPS2DrawStateMan::func_001C4270` | Matching | 100.00% | 48 |
+| `cPS2DrawStateMan::func_001C4638(int, int)` | Matching | 100.00% | 24 |
+| `cPS2DrawStateMan::func_001C4D30(int, int)` | Matching | 100.00% | 56 |
+| `cPS2DrawStateMan::func_001C4EE8(tPS2DrawState *)` | Matching | 100.00% | 64 |
+| `tPS2DrawState::func_001C71B0` | Matching | 100.00% | 96 |
+| `cPS2TexMan::func_001C3F68(int, unsigned long *&, int)` | Partial | 97.64% | 288 |
+| `cPS2TexMan::SetNewTextureData(char const *, char const *, int)` | Partial | 90.06% | 504 |
+| `cPS2DrawStateMan::func_001C4340` | Partial | 86.08% | 296 |
+| `cPS2DrawStateMan::func_001C4D68(tPS2DrawState *)` | Partial | 80.94% | 384 |
+| `cPS2TexMan::func_001C3560` | Partial | 80.20% | 240 |
+| `func_001C7068(tTexStateNode*, int, int)` | Partial | 76.88% | 32 |
+| `cPS2TexMan::func_001C3BA8(int, int)` | Partial | 73.66% | 480 |
+| `cPS2TexMan::func_001C3348` | Partial | 69.79% | 312 |
+| `cPS2DrawStateMan::func_001C7088` | Partial | 69.54% | 296 |
+| `cPS2DrawStateMan::func_001C4C38(tWindowRect *)` | Partial | 67.37% | 248 |
+| `cPS2DrawStateMan::func_001C5AC0(int, int, unsigned long *&)` | Partial | 67.17% | 184 |
+| `cPS2TexMan::AddLockedFrameTexture(int, int, int)` | Partial | 65.73% | 760 |
+| `cPS2TexMan::func_001C3D88(int, unsigned long *&, int)` | Partial | 64.53% | 480 |
+| `cPS2TexMan::func_001C3760(int)` | Partial | 60.93% | 184 |
+| `cPS2DrawStateMan::func_001C5A18(int, int, unsigned long *&)` | Partial | 46.29% | 168 |
+| `cPS2TexMan::AddClearPacket(int, tARGB const &, unsigned long *&)` | Partial | 25.81% | 392 |
 
 ### `render/fogman` (descriptive)
 
