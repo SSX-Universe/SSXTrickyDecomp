@@ -5,7 +5,6 @@
 #include "sound/soundsys.h"
 
 // Frees a block from the memory pool (unnamed).
-void func_0014A040(void* block);
 
 // The delay effect's settings, one per level (SSX 3's cDelayOpts). Size 0x10.
 struct cDelayOpts {

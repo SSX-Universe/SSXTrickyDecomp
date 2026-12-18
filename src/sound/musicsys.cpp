@@ -320,7 +320,7 @@ cMusicStream::~cMusicStream()
         func_002C1A38(mHandle);
     }
     if (mpStreamBuffer) {
-        func_0014A040(mpStreamBuffer);
+        delete[] mpStreamBuffer;
     }
 }
 #endif

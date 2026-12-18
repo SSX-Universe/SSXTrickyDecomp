@@ -26,7 +26,7 @@ cStreamInstance::~cStreamInstance()
     if (mBuffer) {
         func_002D28A8(mHandle);
         if (mBuffer) {
-            func_0014A040(mBuffer);
+            delete[] mBuffer;
         }
     }
     if (mFileHeader) {
@@ -325,7 +325,7 @@ cStreamSys::~cStreamSys()
         }
     }
     if (mStreamInstance) {
-        func_0014A040(mStreamInstance);
+        delete[] mStreamInstance;
     }
 }
 #endif

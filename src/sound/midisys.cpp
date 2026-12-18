@@ -59,7 +59,7 @@ INCLUDE_ASM("sound/midisys", _$_8cMidiSys);
 cMidiSys::~cMidiSys()
 {
     if (Unknown0A48) {
-        func_0014A040(Unknown0A48);
+        delete[] Unknown0A48;
     }
     D_00343124 = 0;
     func_002D42C8();

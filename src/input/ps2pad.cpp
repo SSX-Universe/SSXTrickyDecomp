@@ -27,7 +27,6 @@ static const tPadKey D_003857C0[14] = {
 };
 
 // Frees a block from the memory pool (unnamed).
-void func_0014A040(void* block);
 
 INCLUDE_ASM("input/ps2pad", __9cPadCache);
 #ifdef SKIP_ASM
@@ -58,7 +57,7 @@ void cPadCache::purge()
     }
     NumPads = 0;
     if (Buffer) {
-        func_0014A040(Buffer);
+        delete[] Buffer;
     }
     Buffer = 0;
 }

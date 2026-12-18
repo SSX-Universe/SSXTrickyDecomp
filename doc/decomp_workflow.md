@@ -73,8 +73,8 @@ with "mtc1 hazard nop" in the row and move on.
 
 Calls into the C library, EA's memory and sound libraries or Sony's SDK go through stand-in headers in `include/`
 (`string.h`, `realmem.h`, `snd.h`, `spch.h`), one `extern "C"` block each, declared under the executable's own
-symbol names (`libc__strcmp`, `REAL__MEM_alloc`). The SDK code itself stays asm. `delete[]` of a class array
-calls `func_0014A040__FPv` in retail; `new[]` keeps a 0x10-byte cookie.
+symbol names (`libc__strcmp`, `REAL__MEM_alloc`). The SDK code itself stays asm. `delete[]` calls `__builtin_vec_delete`
+(0x14A040), so write `delete[] p;`; `new[]` keeps a 0x10-byte cookie.
 
 EA's PATH music library (`libs/pathxSND.c`, C, allocation tags "PATHXbnk"/"PATHXbkh") is linked inside
 `sound/musicsys` at 0x222FE8-0x223D60. Its functions are decompiled there for now; they belong in their own C unit

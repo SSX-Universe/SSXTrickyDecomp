@@ -164,7 +164,7 @@ INCLUDE_ASM("sound/speechsys", _$_10cSpeechSys);
 cSpeechSys::~cSpeechSys()
 {
     if (mSpeechInstance) {
-        func_0014A040(mSpeechInstance);
+        delete[] mSpeechInstance;
     }
     D_00343700 = 0;
 }

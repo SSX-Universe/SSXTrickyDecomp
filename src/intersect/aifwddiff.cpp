@@ -31,10 +31,10 @@ INCLUDE_ASM("intersect/aifwddiff", func_00251D18__8cBxCache);
 void cBxCache::func_00251D18()
 {
     if (Slots) {
-        func_0014A040(Slots);
+        delete[] Slots;
     }
     if (Data) {
-        func_0014A040(Data);
+        delete[] Data;
     }
     NumSlots = 0;
     SlotSize = 0;

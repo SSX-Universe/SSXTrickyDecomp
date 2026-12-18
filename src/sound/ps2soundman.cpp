@@ -9,7 +9,7 @@ INCLUDE_ASM("sound/ps2soundman", _$_16cPS2SoundManager);
 cPS2SoundManager::~cPS2SoundManager()
 {
     if (mSoundHeap) {
-        func_0014A040(mSoundHeap);
+        delete[] mSoundHeap;
     }
 }
 #endif
@@ -116,7 +116,7 @@ void cPS2SoundManager::Shutdown()
     func_002D0A80(-1, -1);
     func_002D0430();
     if (mSoundHeap) {
-        func_0014A040(mSoundHeap);
+        delete[] mSoundHeap;
     }
     mSoundHeap = 0;
 }

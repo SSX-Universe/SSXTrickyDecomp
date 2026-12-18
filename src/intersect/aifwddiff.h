@@ -4,7 +4,6 @@
 #include "common.h"
 
 // Frees a block from the game's allocator (unnamed; 0x0014A040, what `delete[]` of a plain array calls).
-void func_0014A040(void* block);
 
 // One slot of a cBxCache (the cache's bookkeeping; the data it describes is in the cache's buffer). Size 0x8.
 struct tBxCacheSlot {

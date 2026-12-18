@@ -8,7 +8,6 @@
 struct tPatchRecord;
 
 // Frees a block from the game's allocator (unnamed; 0x0014A040, what `delete[]` of a plain array calls).
-void func_0014A040(void* block);
 
 // The patch manager's interface (SSX 3 name). Only a vtable pointer; every virtual is pure.
 class cBezierMan {

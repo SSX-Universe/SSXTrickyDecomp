@@ -141,7 +141,7 @@ INCLUDE_ASM("render/ps2bezierman", func_001DB1C8__13cPS2BezierMan);
 void cPS2BezierMan::func_001DB1C8()
 {
     if (mPatchPool) {
-        func_0014A040(mPatchPool);
+        delete[] mPatchPool;
     }
 }
 #endif
@@ -153,7 +153,7 @@ INCLUDE_ASM("render/ps2bezierman", func_001DB4F8__13cPS2BezierMan);
 void cPS2BezierMan::func_001DB4F8()
 {
     if (Unknown530) {
-        func_0014A040(Unknown530);
+        delete[] Unknown530;
         Unknown530 = 0;
     }
 }

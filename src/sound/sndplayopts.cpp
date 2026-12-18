@@ -8,37 +8,37 @@ INCLUDE_ASM("sound/sndplayopts", _$_12cSndPlayOpts);
 cSndPlayOpts::~cSndPlayOpts()
 {
     if (mCurrent) {
-        func_0014A040(mCurrent);
+        delete[] mCurrent;
     }
     if (mPosStatic) {
-        func_0014A040(mPosStatic);
+        delete[] mPosStatic;
     }
     if (mBaseVol) {
-        func_0014A040(mBaseVol);
+        delete[] mBaseVol;
     }
     if (mVolControl) {
-        func_0014A040(mVolControl);
+        delete[] mVolControl;
     }
     if (mPtr) {
-        func_0014A040(mPtr);
+        delete[] mPtr;
     }
     if (mViewport) {
-        func_0014A040(mViewport);
+        delete[] mViewport;
     }
     if (mVanish) {
-        func_0014A040(mVanish);
+        delete[] mVanish;
     }
     if (mRadius) {
-        func_0014A040(mRadius);
+        delete[] mRadius;
     }
     if (mDelay) {
-        func_0014A040(mDelay);
+        delete[] mDelay;
     }
     if (mExternalVol) {
-        func_0014A040(mExternalVol);
+        delete[] mExternalVol;
     }
     if (mMapToMaxVol) {
-        func_0014A040(mMapToMaxVol);
+        delete[] mMapToMaxVol;
     }
 }
 #endif

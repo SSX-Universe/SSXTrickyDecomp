@@ -19,10 +19,10 @@ INCLUDE_ASM("sound/banksys", _$_8cBankSys);
 cBankSys::~cBankSys()
 {
     if (mBank) {
-        func_0014A040(mBank);
+        delete[] mBank;
     }
     if (mPatch) {
-        func_0014A040(mPatch);
+        delete[] mPatch;
     }
     D_00342C48 = 0;
 }

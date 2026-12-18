@@ -476,7 +476,6 @@ cGridMesh::~cGridMesh()
 
 INCLUDE_ASM("render/ps2graphicsman", _$_12cPS2GridMesh);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 cPS2GridMesh::~cPS2GridMesh()
 {
     delete[] Unknown24;
