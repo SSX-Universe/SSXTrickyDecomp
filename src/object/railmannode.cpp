@@ -1,6 +1,8 @@
 #include "common.h"
 #include "object/railmannode.h"
 #include "string.h"
+#include "ai/aiworld.h"
+#include "realmem.h"
 
 INCLUDE_ASM("object/railmannode", func_0013E0B8);
 
@@ -71,9 +73,28 @@ INCLUDE_ASM("object/railmannode", func_00140218);
 
 INCLUDE_ASM("object/railmannode", func_001402B0);
 
-INCLUDE_ASM("object/railmannode", func_001402F8);
+INCLUDE_ASM("object/railmannode", loseFocus__13cUVScrollNode);
+#ifdef SKIP_ASM
+void cUVScrollNode::loseFocus()
+{
+    if (Unknown38 >= 0) {
+        delete this;
+    }
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00140338);
+INCLUDE_ASM("object/railmannode", expire__13cUVScrollNodeb);
+#ifdef SKIP_ASM
+void cUVScrollNode::expire(const bool runscript)
+{
+    if (runscript && runExpireScript()) {
+        return;
+    }
+    if (Unknown38 >= 0) {
+        delete this;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00140398__13cUVScrollNodeif);
 #ifdef SKIP_ASM
@@ -285,9 +306,34 @@ INCLUDE_ASM("object/railmannode", func_00145528);
 
 INCLUDE_ASM("object/railmannode", func_001455A0);
 
-INCLUDE_ASM("object/railmannode", func_001456C0);
+INCLUDE_ASM("object/railmannode", expire__12cCrackedNodeb);
+#ifdef SKIP_ASM
+void cCrackedNode::expire(const bool runscript)
+{
+    if (runscript && runExpireScript()) {
+        return;
+    }
+    if (StateUnknown08 >= 0) {
+        Instance->m_iFlags &= 0xFFFF0100;
+        Instance->m_iFlags |= Instance->m_iFlags >> 16;
+        Instance->m_iFlags |= 2;
+        delete this;
+    }
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00145740);
+INCLUDE_ASM("object/railmannode", loseFocus__12cCrackedNode);
+#ifdef SKIP_ASM
+void cCrackedNode::loseFocus()
+{
+    if (StateUnknown08 >= 0) {
+        Instance->m_iFlags &= 0xFFFF0000;
+        Instance->m_iFlags |= Instance->m_iFlags >> 16;
+        Instance->m_iFlags |= 2;
+        delete this;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_001457A0__12cCrackedNode);
 #ifdef SKIP_ASM
@@ -336,7 +382,17 @@ void cCrackedNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", func_001458E0);
 
-INCLUDE_ASM("object/railmannode", func_00145AE8);
+INCLUDE_ASM("object/railmannode", func_00145AE8__Fv);
+#ifdef SKIP_ASM
+// Clears the first half-word of each of the 16 entries of an unnamed table.
+void func_00145AE8()
+{
+    D_0031D370 = 0;
+    for (int i = 0; i < 16; i++) {
+        D_0031D4B8[i].Unknown0 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00145B28);
 
@@ -432,7 +488,13 @@ INCLUDE_ASM("object/railmannode", func_00148478);
 
 INCLUDE_ASM("object/railmannode", func_001484C8);
 
-INCLUDE_ASM("object/railmannode", func_00148550);
+INCLUDE_ASM("object/railmannode", func_00148550__14cCamAnimPlayer);
+#ifdef SKIP_ASM
+void cCamAnimPlayer::func_00148550()
+{
+    Frame.update(Time);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00148560);
 
@@ -479,13 +541,80 @@ cRailManNode::cRailManNode(const int bucket) : cBxSortObjNode(bucket, 0x3ED)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00148E38);
+INCLUDE_ASM("object/railmannode", __12cRailManNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// Restores the tracked rails from the replay and applies each one's state again.
+cRailManNode::cRailManNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNode(bucket, data)
+{
+    ActiveNode = this;
+    data->read(reinterpret_cast<char*>(RailInfo), sizeof(RailInfo));
+    for (int i = 0; i < 128; i++) {
+        if (RailInfo[i].Unknown0 != -1) {
+            func_00148ED8(i);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00148ED8);
+INCLUDE_ASM("object/railmannode", func_00148ED8__12cRailManNodei);
+#ifdef SKIP_ASM
+// Sets or clears the flag of the rail's resource that says whether the rail is on.
+void cRailManNode::func_00148ED8(int index)
+{
+    func_002609B0(&D_00346488, RailInfo[index].Unknown0);
+    if (RailInfo[index].Unknown2) {
+        func_002609B0(&D_00346488, RailInfo[index].Unknown0)->Flags |= 1;
+    } else {
+        func_002609B0(&D_00346488, RailInfo[index].Unknown0)->Flags &= ~1;
+    }
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00148F70);
+INCLUDE_ASM("object/railmannode", _$_12cRailManNode);
+#ifdef SKIP_ASM
+// 95%, see doc/problematic_functions.md
+cRailManNode::~cRailManNode()
+{
+    for (int i = 0; i < 128; i++) {
+        if (RailInfo[i].Unknown0 != -1) {
+            tRailResource* rail = func_002609B0(&D_00346488, RailInfo[i].Unknown0);
+            unsigned int flags = rail->Flags;
+            rail->Flags = (flags & 0xFFFF0000) | (flags >> 16);
+        }
+    }
+    ActiveNode = 0;
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00149030);
+INCLUDE_ASM("object/railmannode", addRail__12cRailManNodeii);
+#ifdef SKIP_ASM
+// 91%, see doc/problematic_functions.md
+// Sets whether a rail is on, listing it first if the manager doesn't track it yet. SSX 3 name.
+void cRailManNode::addRail(int id, int enable)
+{
+    if (ActiveNode == 0) {
+        new ("RailMan", 0x40000000) cRailManNode(3);
+    }
+    int slot = -1;
+    for (int i = 0; i < 128; i++) {
+        if (slot == -1) {
+            if (ActiveNode->RailInfo[i].Unknown0 == -1) {
+                slot = i;
+            }
+        }
+        if (ActiveNode->RailInfo[i].Unknown0 == id) {
+            ActiveNode->RailInfo[i].Unknown2 = enable;
+            ActiveNode->func_00148ED8(i);
+            return;
+        }
+    }
+    if (slot != -1) {
+        ActiveNode->RailInfo[slot].Unknown0 = id;
+        ActiveNode->RailInfo[slot].Unknown2 = enable;
+        ActiveNode->func_00148ED8(slot);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cRailManNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -496,7 +625,23 @@ void cRailManNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00149198);
+INCLUDE_ASM("object/railmannode", func_00149198__Fv);
+#ifdef SKIP_ASM
+// 93.75%, see doc/problematic_functions.md
+// Sets three tables of three floats (unnamed globals).
+void func_00149198()
+{
+    D_003BC340.Unknown0 = 1.0f;
+    D_003BC340.Unknown4 = 0.0758f;
+    D_003BC340.Unknown8 = 0.002f;
+    D_003BC330.Unknown0 = 1.0f;
+    D_003BC330.Unknown4 = 0.4746f;
+    D_003BC330.Unknown8 = 0;
+    D_003BC320.Unknown0 = 1.0f;
+    D_003BC320.Unknown4 = 0.9645f;
+    D_003BC320.Unknown8 = 0;
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __tf12cRailManNode);
 
@@ -512,11 +657,31 @@ void func_00149330()
 {
 }
 
-INCLUDE_ASM("object/railmannode", func_00149338);
+INCLUDE_ASM("object/railmannode", func_00149338__C14cCamAnimPlayerRf);
+#ifdef SKIP_ASM
+void cCamAnimPlayer::func_00149338(float& focalLength) const
+{
+    focalLength = Frame.Vals[11];
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00149348);
+INCLUDE_ASM("object/railmannode", func_00149348__C14cCamAnimPlayerR8t3Vector);
+#ifdef SKIP_ASM
+// 71%, see doc/problematic_functions.md
+void cCamAnimPlayer::func_00149348(t3Vector& angles) const
+{
+    angles = t3Vector(Frame.Vals[3], Frame.Vals[4], Frame.Vals[5]);
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00149380);
+INCLUDE_ASM("object/railmannode", func_00149380__C14cCamAnimPlayerR8t4Vector);
+#ifdef SKIP_ASM
+// 49%, see doc/problematic_functions.md
+void cCamAnimPlayer::func_00149380(t4Vector& position) const
+{
+    position = t4Vector(Frame.Vals[0], Frame.Vals[1], Frame.Vals[2], 1.0f);
+}
+#endif
 
 void func_001493C0()
 {
@@ -540,6 +705,9 @@ void func_001493E0()
 
 INCLUDE_ASM("object/railmannode", func_001493E8);
 
-INCLUDE_ASM("object/railmannode", func_00149448);
+INCLUDE_ASM("object/railmannode", _$_14cCamAnimPlayer);
+#ifdef SKIP_ASM
+cCamAnimPlayer::~cCamAnimPlayer() {}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_001494A0);

@@ -32,6 +32,6 @@ void func_002609A0()
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_002609A8);
 
-INCLUDE_ASM("_Unknown/tu_0025EDF0", func_002609B0);
+INCLUDE_ASM("_Unknown/tu_0025EDF0", func_002609B0__FP16cAIUnknownRefMani);
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_002609D0);
