@@ -152,15 +152,15 @@ INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214428);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214650);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214878);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214878__FP11cController);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_002148C8);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214910);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214910__FP11cControlleri);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214D10);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214D10__FP11cControlleri);
 
-INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214D78);
+INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214D78__FP11cController);
 
 INCLUDE_ASM("_Unknown/tu_0020DA50", func_00214DD0);
 

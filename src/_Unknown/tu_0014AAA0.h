@@ -9,6 +9,7 @@
 #include "ai/aiworld.h"
 #include "bx/bxobjnode.h"
 #include "_Unknown/tu_00154688.h"
+#include "_Unknown/tu_0023B520.h"
 
 class cLessonMan;
 
@@ -235,7 +236,7 @@ public:
 
     /* 0x0A0 */ char UnknownA0[0x4];
     /* 0x0A4 */ float UnknownA4;
-    /* 0x0A8 */ void* UnknownA8;
+    /* 0x0A8 */ cUnknown23BB70* UnknownA8;
     /* 0x0AC */ int UnknownAC;
     /* 0x0B0 */ int UnknownB0;
     /* 0x0B4 */ int UnknownB4;
@@ -257,8 +258,6 @@ public:
 
 // Unnamed functions of the game's own code the lesson system calls.
 void func_00174C48();
-void func_0023BCC0(void* object);
-void func_0023BB98(void* object, int flags);
 const char* func_002C5160(cUnknownTextTable* table, int id); // the text of a string id
 void func_00231398(int handle, int value);
 void func_00136EA0(cAIUnknown5AE0* object);

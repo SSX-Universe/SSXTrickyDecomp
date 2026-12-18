@@ -78,7 +78,7 @@ INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181DE0);
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", cGame___rtti_init);
 
-INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181E48);
+INCLUDE_ASM("_Unknown/tu_00181AD0", _$_11cLoadModule);
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", __tf11cLoadModule);
 

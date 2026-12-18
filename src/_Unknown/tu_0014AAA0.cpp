@@ -15,10 +15,8 @@ cLessonMan::~cLessonMan()
         delete TrickList;
     }
     if (UnknownA8) {
-        func_0023BCC0(UnknownA8);
-        if (UnknownA8) {
-            func_0023BB98(UnknownA8, 3);
-        }
+        UnknownA8->func_0023BCC0();
+        delete UnknownA8;
         UnknownA8 = 0;
     }
 }

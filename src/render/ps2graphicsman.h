@@ -201,10 +201,10 @@ public:
     virtual void SetTVDisplayFormat(GMDisplayFormat format);   // slot 35
     virtual void SetTVDisplayFormat(const tTVDisplayFormat& format); // slot 36
     virtual const tTVDisplayFormat& GetTVDisplayFormat();      // slot 37
-    virtual void func_001E1088(); // slot 38 (signature unknown, declared to keep the vtable order)
+    virtual void func_001E1088(int value); // slot 38 (loading screens call it with 0x10)
     virtual void func_001E1090(); // slot 39 (signature unknown, declared to keep the vtable order)
     virtual void func_001E10B0(); // slot 40 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E10B8(); // slot 41 (signature unknown, declared to keep the vtable order)
+    virtual int func_001E10B8(int handle, const char* name, int flags); // slot 41 (loading screens call it with a picture)
     virtual void func_001E1188(); // slot 42 (signature unknown, declared to keep the vtable order)
     virtual void func_001E11D0(); // slot 43 (signature unknown, declared to keep the vtable order)
     virtual void func_001E1358(); // slot 44 (signature unknown, declared to keep the vtable order)

@@ -120,3 +120,7 @@ link-order position agree.
 | `tu_0013BAD8` | cScriptNode | none in SSX 3 | camera/object script node |
 | `tu_001C9B60` | cFogObjMan, cFogVolume, cPS2FogVolume | unconfirmed (SSX 3 has only `cGame::renderFogVolumes`) | |
 | FileParser, 0x2217D8-0x221FD8 (split across `bx/text_002214D0` and `sound/midisys`) | FileParser | SSX 3 `FileParser`; likely its own `sound/fileparser` unit | same layout and methods; the yaml split should be moved |
+| `tu_0014AAA0` | cLessonMan and its lesson state handlers | none in SSX 3 (no lesson code) | RTTI |
+| `tu_00241BB8` | EA Huffman encoder (0x241BB8-0x243A60, writes "HUFF"), then cLoadModule's cFlakeSpinnerLoad and the eight loading screens | none in SSX 3 (its `main/loadscreens` is a different design) | RTTI; Huffman code is EA library, so its names follow the EA naming rule |
+| `tu_002715C8` | cFE3DState, cFE3DWTextEntry, cFE3DTextIcon | none in SSX 3 (2D front end only) | RTTI; classes in `src/fe/fe3dstate.h` |
+| `tu_0023B520` | cUnknown23BB70 (0x8C bytes; constructor 0x23BB70) | unknown | used by cLessonMan and the loading screens |
