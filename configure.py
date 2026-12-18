@@ -26,7 +26,7 @@ ELF_PATH = f"{OUTDIR}/{BASENAME}"
 MAP_PATH = f"{OUTDIR}/{BASENAME}.map"
 PRE_ELF_PATH = f"{OUTDIR}/{BASENAME}.elf"
 
-COMMON_INCLUDES = "-Iinclude -isystem include/sdk/ee -isystem include/gcc"
+COMMON_INCLUDES = "-Iinclude -Isrc -isystem include/sdk/ee -isystem include/gcc"
 
 
 CC_DIR = f"{TOOLS_DIR}/cc/ee-991111-01"

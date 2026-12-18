@@ -1,0 +1,67 @@
+# Decomp workflow
+
+How a function goes from asm to matching C++, for people and for worker agents. Read `doc/styleguide.md` and
+`doc/name_sources.md` first.
+
+## Setup (worktree)
+
+Work in your own git worktree, never in the main checkout, and never run two builds in one checkout.
+
+```bash
+tools/worker_setup.sh
+```
+
+This links the git-ignored pieces (disc, venv, compilers, objdiff) from the main checkout, re-splits and builds the
+objects (`./configure.py -c --objects && ninja`).
+
+## Decompiling one function
+
+1. **Read the asm**: `asm/nonmatchings/<unit>/<symbol>.s`. Check `doc/evidence/` for its class (vtables,
+   `virtual_owners_ntsc.tsv`) and the SSX 3 decomp (`/home/glitcher/ssx3/src`) for the same class or file. SSX 3 is
+   a later game: its code is a candidate, and Tricky's asm decides. Layouts often differ.
+2. **Name it** if it is a member function: the C++ must define the mangled symbol, so rename it first (GCC 2.9
+   mangling, e.g. `activate__8cMenuSysi`, constructor `__8cMenuSys`, destructor `_$_8cMenuSys`):
+   ```bash
+   python3 tools/rename_symbol.py 0x001895E0 activate__8cMenuSysi   # updates symbol_addrs.txt and INCLUDE_ASM
+   ./configure.py -c --objects && ninja -j3                          # re-split under the new names
+   ```
+   Names follow `doc/name_sources.md`. A function with no evidence for a name keeps `func_XXXXXXXX` (as a member,
+   `func_XXXXXXXX__8cMenuSys...`). Never invent a name.
+3. **Write the C++** under the `INCLUDE_ASM`, guarded by `SKIP_ASM`. The matching build keeps the asm, and
+   objdiff compares your compiled C++ against it:
+   ```cpp
+   INCLUDE_ASM("util/menu", activate__8cMenuSysi);
+   #ifdef SKIP_ASM
+   void cMenuSys::activate(int active)
+   {
+       Active = active;
+   }
+   #endif
+   ```
+   Classes go in the unit's header (`src/util/menu.h`), members in offset order with offset comments, virtuals in
+   retail vtable order. Declare only what decompiled code uses; `UnknownXX` for members whose purpose is unknown.
+4. **Check it**: `python3 tools/check_func.py <unit> <symbol>` prints MATCH or the % with a side-by-side diff.
+   `--unit <unit>` checks every decompiled function of the unit; run it after editing a shared header.
+
+## Budgets and partials
+
+- Fresh function: 2-3 real attempts (compiles), then record it as a partial and move on.
+- An existing partial: up to 8-10 attempts.
+- A partial keeps its best C++ with a one-line comment above it (`// 78%, see doc/problematic_functions.md`) and a
+  row in `doc/problematic_functions.md`: best %, what differs, every form tried.
+- Common fixes (from SSX 3): v0/v1 swapped around a call means the callee's declared return type is wrong; a run
+  of zero stores is rotated (put the store retail emits first last in the source); loops over member arrays match
+  in index form; an odd float literal is often a folded expression.
+
+## Banned in game source
+
+None of these may land, even when they produce a match; record such a find as a lead in the partial's row:
+`goto`, empty `do {} while (0)`, FAKEMATCH markers, unused padding locals, register pins or asm register variables,
+`volatile` only to match, redundant `__typeof__` temporaries, same-value reassignments, dead stores, casts that only
+steer code generation, empty or fake `__asm__`, invented symbol names, `extern "C"` for C++ code.
+
+## Before committing
+
+- `./configure.py -c && ninja` must end in `out/SLUS_203.26: OK` (the matching build is byte-identical).
+- `python3 tools/check_func.py --unit <unit>` for every unit you touched: no MATCH lost, no partial got worse.
+- One commit per batch of functions, message naming the unit and the functions matched.

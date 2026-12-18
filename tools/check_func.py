@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Rebuild one unit and diff one function against the retail code with objdiff.
+
+Usage (from the repo root, venv active, after `python3 configure.py -c --objects`):
+    python3 tools/check_func.py <unit> <mangled symbol> [--quiet]
+    python3 tools/check_func.py --unit <unit>     every decompiled function of the unit, one line each
+                                                    (use it after a shared-header edit to catch regressions)
+
+<unit> is the objdiff unit name, i.e. the src path without `.cpp` (e.g. `main/gamemode`).
+<mangled symbol> is the name used in INCLUDE_ASM (e.g. `getMode__C12cGameModeMan`).
+
+Prints MATCH, or the objdiff match percentage plus a side-by-side listing (target = retail on the left,
+current = your C++ on the right) with the rows objdiff marks as different flagged `!!`.
+A function whose only differences are the retail alignment nop after it, or the name of a data
+symbol (retail D_XXXXXXXX vs. data your C++ defines, e.g. a static table), counts as a MATCH.
+Branch targets print as section offsets, so they can differ between the columns without being a diff.
+Exit status 0 only on a MATCH.
+"""
+import json, os, re, subprocess, sys, tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import match_rules
+import check_strings
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OBJDIFF = os.path.join(ROOT, "tools", "objdiff", "objdiff-cli-linux-x86_64")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    quiet = "--quiet" in sys.argv
+    whole_unit = "--unit" in sys.argv
+    if whole_unit and len(args) == 1:
+        unit_name, symbol = args[0], None
+    elif len(args) == 2 and not whole_unit:
+        unit_name, symbol = args
+    else:
+        sys.exit(__doc__)
+    os.chdir(ROOT)
+
+    units = {u["name"]: u for u in json.load(open("objdiff.json"))["units"]}
+    unit = units.get(unit_name)
+    if unit is None:
+        sys.exit(f"no unit '{unit_name}' in objdiff.json (run `python3 configure.py -c --objects` after adding a cpp segment)")
+
+    # build.ninja has no header dependencies, so always recompile the C++ object: a header-only change
+    # would otherwise be missed.
+    if os.path.exists(unit["base_path"]):
+        os.remove(unit["base_path"])
+    build = subprocess.run(["ninja", unit["target_path"], unit["base_path"]], capture_output=True, text=True)
+    if build.returncode != 0:
+        print(build.stdout[-6000:], build.stderr[-3000:])
+        sys.exit("build failed")
+
+    with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as fh:
+        out = fh.name
+    cmd = [OBJDIFF, "diff", "-p", ".", "-u", unit_name, "-o", out, "--format", "json"]
+    res = subprocess.run(cmd + ([symbol] if symbol else []), capture_output=True, text=True)
+    if res.returncode != 0:
+        print(res.stdout, res.stderr)
+        sys.exit("objdiff failed")
+    data = json.load(open(out))
+    os.unlink(out)
+
+    if symbol is None:
+        sys.exit(check_unit(data, unit))
+
+    def find(side):
+        for s in data[side]["symbols"]:
+            if s["name"] == symbol:
+                return s
+        return None
+
+    left, right = find("left"), find("right")
+    if left is None:
+        sys.exit(f"{symbol} not found in the target object (check the INCLUDE_ASM name)")
+    if right is None:
+        print(f"{symbol}: MISSING from your build (is the SKIP_ASM definition there, with the same mangled name?)")
+        names = sorted(s["name"] for s in data["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION")
+        print("functions your build defines:", ", ".join(names))
+        sys.exit(1)
+
+    matched, pct, notes = match_rules.compare(left, right)
+    # A MATCH can still hide a wrong string literal: data names aren't compared, so check the bytes.
+    secs = check_strings.sections(unit["base_path"])
+    retail = open(check_strings.ELF, "rb").read()
+    wrong = check_strings.wrong_literals(left, right, secs, retail)
+    if wrong:
+        matched = False
+        notes = ["WRONG STRING LITERAL: " + "; ".join(wrong)] + notes
+    # ...and a wrong float constant: $gp-relative .lit4 loads are only compared by name.
+    wrongf = check_strings.wrong_floats(left, right, secs, retail)
+    if wrongf:
+        matched = False
+        notes = ["WRONG FLOAT CONSTANT: " + "; ".join(wrongf)] + notes
+    lr, rr = match_rules.rows(left), match_rules.rows(right)
+    note = f" ({'; '.join(notes)})" if notes else ""
+    print(f"{symbol}: {'MATCH' if matched else f'{pct:.2f}%'}{note}  (target {left.get('size')} bytes, current {right.get('size')} bytes)")
+    if matched or quiet:
+        sys.exit(0 if matched else 1)
+
+    for i in range(max(len(lr), len(rr))):
+        a, ka = lr[i] if i < len(lr) else ("", "")
+        b, kb = rr[i] if i < len(rr) else ("", "")
+        mark = "!!" if ka or kb else "  "
+        print(f"{mark} {i * 4:4X}  {a:<42} | {b}")
+    sys.exit(1)
+
+
+def check_unit(data, unit):
+    """Prints every function the C++ defines that also exists in the retail object. Returns the exit status."""
+    right = {s["name"]: s for s in data["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
+    secs = check_strings.sections(unit["base_path"])
+    retail = open(check_strings.ELF, "rb").read()
+    total = matched_count = 0
+    for left in data["left"]["symbols"]:
+        if left.get("kind") != "SYMBOL_FUNCTION" or left["name"] not in right:
+            continue
+        r = right[left["name"]]
+        if not r.get("instructions"):
+            continue
+        total += 1
+        matched, pct, _ = match_rules.compare(left, r)
+        if matched and check_strings.wrong_literals(left, r, secs, retail):
+            matched = False
+            print(f"WRONG STRING LITERAL in {left['name']} (see check_strings.py)")
+        matched_count += matched
+        print(f"{'MATCH ' if matched else f'{pct:5.1f}%'}  {left['name']}")
+    print(f"{matched_count} of {total} decompiled functions match")
+    return 0 if matched_count == total else 1
+
+
+if __name__ == "__main__":
+    main()
