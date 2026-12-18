@@ -30,6 +30,7 @@ public:
     float GetTimeToNextBeat(); // the time left in the current beat
     int GetCurrentBeat(); // the current beat number
     void FadeOut(float seconds);
+    void SetVolume(signed char value) { mVolume = value; }
     // Unnamed members, each a call into the PATH library on the stream's handle.
     void func_002243E8();
     void func_00224420();
@@ -88,12 +89,17 @@ public:
     void MUSIC_ClearBeatMonitor();
     // Monitor callback: goes on to the pure virtual slot 13, which the audio layer above fills.
     int MUSIC_BeatCallback(cMonitorInstance* instance);
+    int MUSIC_FadeVolumeCallback(cMonitorInstance* instance); // the fade's monitor callback
+    void MUSIC_FadeVolume(signed char value, float seconds); // fades the song's volume to value over the given time
     virtual int MusicBeatCallback(cMonitorInstance* cue) = 0;
     void func_002255C0(int count);
-    int func_00225958();
-    int func_002259D0();
+    int MUSIC_BeatMonitorCallback(cMonitorInstance* instance);
+    int MUSIC_LoopBankFreeCallback(cMonitorInstance* instance);
+    void MUSIC_StartBeatMonitor(int force);
+    void MUSIC_StopBeatMonitor(int force);
+    void MUSIC_Stop();
     void MUSIC_LoadLoopBank();
-    void func_00225878(cMusicStream* stream);
+    void MUSIC_QueueBeat(cMusicStream* stream);
 
     /* 0xA54 */ FileParser mParser; // reads data/config/music.inf
     /* 0x1260 */ char Unknown1260[0x36E0 - 0x1260];
@@ -102,9 +108,15 @@ public:
     /* 0x36E8 */ int CurrentSong;
     /* 0x36EC */ int PlayedSongMask; // one bit per song
     /* 0x36F0 */ cMusicStream* mSongInstance;
-    /* 0x36F4 */ char Unknown36F4[0x3700 - 0x36F4];
+    /* 0x36F4 */ float mFadeStep; // volume fade: step per callback
+    /* 0x36F8 */ float mFadeVolume; // the volume reached
+    /* 0x36FC */ int mFadeTarget;
     /* 0x3700 */ int Unknown3700;
-    /* 0x3704 */ char Unknown3704[0x3718 - 0x3704];
+    /* 0x3704 */ int Unknown3704;
+    /* 0x3708 */ int Unknown3708;
+    /* 0x370C */ int Unknown370C;
+    /* 0x3710 */ int Unknown3710;
+    /* 0x3714 */ int Unknown3714;
 };
 
 #endif /* SOUND_MUSICSYS_H */

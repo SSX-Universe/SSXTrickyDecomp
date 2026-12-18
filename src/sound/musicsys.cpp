@@ -4,6 +4,7 @@
 #include "snd2.h"
 #include "stdio.h"
 #include "sound/musicsys.h"
+#include "sound/controller.h"
 #include "sound/soundsys.h"
 
 // The PATH player table (unnamed): one slot per player, 24 in all. Size 0x3C.
@@ -35,6 +36,7 @@ extern cMusicSys* D_00343150;
 
 INCLUDE_ASM("sound/musicsys", func_00222FE8__Fii);
 #ifdef SKIP_ASM
+// 87.6%, see doc/problematic_functions.md
 int func_00222FE8(int index, int file)
 {
     int handle = -1;
@@ -82,7 +84,7 @@ int func_00223128()
 
 INCLUDE_ASM("sound/musicsys", func_00223158__Fv);
 #ifdef SKIP_ASM
-// 83%, see doc/problematic_functions.md
+// 80%, see doc/problematic_functions.md
 int func_00223158()
 {
     return static_cast<int>(static_cast<float>(func_002CFAC0()) / static_cast<float>(D_003BBA9C) * 1000.0f);
@@ -618,7 +620,22 @@ void cMusicSys::func_00225260()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225280);
+INCLUDE_ASM("sound/musicsys", MUSIC_Stop__9cMusicSys);
+#ifdef SKIP_ASM
+void cMusicSys::MUSIC_Stop()
+{
+    MONITOR_DestroyAll(static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatMonitorCallback));
+    MONITOR_DestroyAll(static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatCallback));
+    MONITOR_DestroyAll(static_cast<tMonitorCallback>(&cMusicSys::MUSIC_LoopBankFreeCallback));
+    if (mSongInstance) {
+        ASYNCSYS_Cancel(mSongInstance->mBank);
+    }
+    func_00225260();
+    delete mSongInstance;
+    mSongInstance = 0;
+    Unknown3700 = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225318__9cMusicSysi);
 #ifdef SKIP_ASM
@@ -692,9 +709,36 @@ void cMusicSys::func_00225448(float seconds)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225468);
+INCLUDE_ASM("sound/musicsys", MUSIC_FadeVolume__9cMusicSysScf);
+#ifdef SKIP_ASM
+// 85%, see doc/problematic_functions.md
+void cMusicSys::MUSIC_FadeVolume(signed char value, float seconds)
+{
+    if (mSongInstance && value != mSongInstance->mVolume) {
+        int current = mSongInstance->mVolume;
+        int delta = (value - current) / 25;
+        mFadeTarget = value;
+        mFadeVolume = current;
+        mFadeStep = delta / seconds;
+        MONITOR_Create(40, static_cast<tMonitorCallback>(&cMusicSys::MUSIC_FadeVolumeCallback), 0, 0, 0, 0, 0);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/musicsys", func_002254F8);
+INCLUDE_ASM("sound/musicsys", MUSIC_FadeVolumeCallback__9cMusicSysP16cMonitorInstance);
+#ifdef SKIP_ASM
+int cMusicSys::MUSIC_FadeVolumeCallback(cMonitorInstance* instance)
+{
+    float step = mFadeStep;
+    mFadeVolume += step;
+    if ((step > 0.0f && mFadeVolume < mFadeTarget) || (step < 0.0f && mFadeVolume > mFadeTarget)) {
+        mSongInstance->SetVolume(static_cast<int>(mFadeVolume));
+        return 0;
+    }
+    mSongInstance->SetVolume(mFadeTarget);
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", func_00225588__9cMusicSys);
 #ifdef SKIP_ASM
@@ -770,9 +814,29 @@ void cMusicSys::func_002256A0()
 
 INCLUDE_ASM("sound/musicsys", MUSIC_LoadLoopBank__9cMusicSys);
 
-INCLUDE_ASM("sound/musicsys", func_00225768);
+INCLUDE_ASM("sound/musicsys", MUSIC_StartBeatMonitor__9cMusicSysi);
+#ifdef SKIP_ASM
+void cMusicSys::MUSIC_StartBeatMonitor(int force)
+{
+    cMusicStream* stream = mSongInstance;
+    if (stream && !stream->mTransitioning && (!force ? !Unknown3708 : (Unknown3710 = 1))) {
+        stream->mTransitioning = 1;
+        MONITOR_Create(0, static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatMonitorCallback), 0, 0, 0, 0, 0);
+    }
+}
+#endif
 
-INCLUDE_ASM("sound/musicsys", func_002257D8);
+INCLUDE_ASM("sound/musicsys", MUSIC_StopBeatMonitor__9cMusicSysi);
+#ifdef SKIP_ASM
+void cMusicSys::MUSIC_StopBeatMonitor(int force)
+{
+    if (mSongInstance && (force || !Unknown3708)) {
+        MONITOR_DestroyAll(static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatMonitorCallback));
+        MONITOR_DestroyAll(static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatCallback));
+        MUSIC_ClearBeatMonitor();
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_BeatCallback__9cMusicSysP16cMonitorInstance);
 #ifdef SKIP_ASM
@@ -782,7 +846,20 @@ int cMusicSys::MUSIC_BeatCallback(cMonitorInstance* instance)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225878__9cMusicSysP12cMusicStream);
+INCLUDE_ASM("sound/musicsys", MUSIC_QueueBeat__9cMusicSysP12cMusicStream);
+#ifdef SKIP_ASM
+void cMusicSys::MUSIC_QueueBeat(cMusicStream* stream)
+{
+    if (mSongInstance) {
+        float beatLength = stream->GetBeatLength();
+        float timeLeft = stream->GetTimeToNextBeat();
+        int beat = stream->GetCurrentBeat() + 1;
+        int offset = stream->func_002246A8(Unknown3704, Unknown3708);
+        MONITOR_Create(static_cast<int>(timeLeft), static_cast<tMonitorCallback>(&cMusicSys::MUSIC_BeatCallback), mSongInstance, offset, beat,
+                       static_cast<int>(beatLength), 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/musicsys", MUSIC_ClearBeatMonitor__9cMusicSys);
 #ifdef SKIP_ASM
@@ -792,14 +869,14 @@ void cMusicSys::MUSIC_ClearBeatMonitor()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225958__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", MUSIC_BeatMonitorCallback__9cMusicSysP16cMonitorInstance);
 #ifdef SKIP_ASM
-int cMusicSys::func_00225958()
+int cMusicSys::MUSIC_BeatMonitorCallback(cMonitorInstance* instance)
 {
     cMusicStream* stream = mSongInstance;
     switch (cBankManager::mBank[stream->mBank].mBankStatus) {
     case USED:
-        func_00225878(stream);
+        MUSIC_QueueBeat(stream);
         return 1;
     case EMPTY:
         return 1;
@@ -811,9 +888,9 @@ int cMusicSys::func_00225958()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002259D0__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", MUSIC_LoopBankFreeCallback__9cMusicSysP16cMonitorInstance);
 #ifdef SKIP_ASM
-int cMusicSys::func_002259D0()
+int cMusicSys::MUSIC_LoopBankFreeCallback(cMonitorInstance* instance)
 {
     int inUse = 0;
     int bank = mSongInstance->mBank;
