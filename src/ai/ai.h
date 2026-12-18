@@ -11,6 +11,7 @@ class cPS2GraphicsMan;
 #include "bx/bxobjnode.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"
+#include "ai/boarderstate.h"
 
 class cAI;
 class cLessonMan;
@@ -246,23 +247,30 @@ public:
     /* 0x000 */ cBoarder* Boarder;
     /* 0x004 */ char Unknown004[0x66C];
     /* 0x670 */ cAIUnknown670 Unknown670;
-    /* 0x674 */ char Unknown674[0x1B8];
+    /* 0x674 */ char Unknown674[0x1A8];
+    /* 0x81C */ float Unknown81C;
+    /* 0x820 */ float Unknown820;
+    /* 0x824 */ int Unknown824;
+    /* 0x828 */ char Unknown828[4];
 };
 class cAIUnknown5AE0 : public cAIUnknown5AE0Base, public cBxObjNode {
 public:
 };
-// A slot of a rider: 0x20 bytes, the byte at 0x0 is read by func_0016C228.
-class tAIUnknownSlot {
+// One of the pair of timers at 0x79C of the rider (0x10 bytes or more).
+class cAIUnknown79CTimer {
 public:
-    /* 0x00 */ signed char Unknown00;
-    /* 0x01 */ char Unknown01[0x1F];
+    void func_00203E98(int value);
+
+    /* 0x00 */ char Unknown00[0x10];
 };
-// A pair of timers the rider keeps at 0x79C (the size of the object isn't known).
+// A pair of timers the rider keeps at 0x79C (the size of the object isn't known beyond them).
 class cAIUnknown79C {
 public:
     void func_00123060(int first, int second);
+    void func_002070A8();
 
-    /* 0x0 */ char Unknown00[4];
+    /* 0x00 */ cAIUnknown79CTimer First;
+    /* 0x10 */ cAIUnknown79CTimer Second;
 };
 // What a rider keeps at 0x5820 (unnamed; the size isn't known).
 class cAIUnknown5820 {
@@ -276,7 +284,8 @@ public:
     /* 0x00 */ char Unknown00[0x88];
     /* 0x88 */ int Unknown88;
 };
-// What a rider holds at 0x46C0 (unnamed); func_0015F7C8 walks its world at 0x24.
+// What a rider holds at 0x46C0 (unnamed); func_0015F7C8 walks its world at 0x24. The rider's constructor builds
+// the next object at 0x4838, so it is at most 0x178 bytes.
 class cAIUnknown46C0 {
 public:
     void func_0015F7C8();
@@ -285,13 +294,9 @@ public:
     void func_0015F390(float value);
     float func_0015FE70(int arg);
 
-    /* 0x0000 */ char Unknown0000[0x10E0];
-    /* 0x10E0 */ int Unknown10E0; // 0x57A0 of the rider
-    /* 0x10E4 */ int Unknown10E4;
-    /* 0x10E8 */ char Unknown10E8[0x78];
-    /* 0x1160 */ cAIUnknown5820 Unknown1160; // 0x5820 of the rider
-    /* 0x11EC */ char Unknown11EC[0x234];
-    /* 0x1420 */ cAIUnknown5AE0* Unknown1420; // 0x5AE0 of the rider
+    /* 0x000 */ char Unknown000[0x24];
+    /* 0x024 */ cBoarder* Unknown24; // the rider
+    /* 0x028 */ char Unknown028[0x150];
 };
 // A rider (what the game's rider list holds). RTTI name "8cBoarder" (type-info function 0x122EB0, vtable
 // 0x367640); Tricky's boarder is SSX 3's cRider. Its RTTI bases are cBoarderCache (the vtable pointer at offset
@@ -307,7 +312,7 @@ public:
     virtual int func_00122FD0();
     virtual int func_00122FC8();
 };
-class cBoarder : public cBoarderCache {
+class cBoarder : public cBoarderCache, public cBoarderState {
 public:
     cBoarder();
     virtual ~cBoarder();
@@ -377,62 +382,44 @@ public:
     void func_0011A840(int arg);
     void func_0011E660(float value);
     void func_0011E8A0(float value);
+    bool func_0011CAC0();
+    int func_0011D3D8();
+    int func_0011D368();
+    float func_0011D7B0();
+    float func_0011EA00();
+    float func_0011E9D8();
+    int func_0011EA28();
+    void func_0011EA70(cBoarder* other);
+    void func_0011EAF8(cBoarder* other);
+    void func_0011EBF8(cBoarder* other);
+    void func_0011ECF8(cBoarder* other);
+    void func_0011EF00(int which);
+    void func_0011EFD8();
+    float func_001170D0();
+    void func_0011F050(cBoarder* other);
+    int func_0011F2A0();
+    void func_00116A18(int flag);
+    void func_00119BE0(float first, float second);
+    void func_00119C90(float first, float second, int third);
+    void func_00119D30(float first, float second, int third);
+    void func_0011A020(float first, float second, int index);
+    void func_0011B1F8();
+    void func_00117170();
     /* 0x000 */ // vtable pointer (cBoarderCache's)
-    /* 0x004 */ char Unknown004[0x18];
-    /* 0x01C */ float Unknown1C;
-    /* 0x020 */ char Unknown020[0x4];
-    /* 0x024 */ float Unknown24;
-    /* 0x028 */ char Unknown028[0x4];
-    /* 0x02C */ int Unknown2C;
-    /* 0x030 */ int Unknown30;
-    /* 0x034 */ float Unknown34;
-    /* 0x038 */ int Unknown38;
-    /* 0x03C */ int Unknown3C;
-    /* 0x040 */ char Unknown040[0x10];
-    /* 0x050 */ tAIUnknownSlot Slots[6];
-    /* 0x110 */ char Unknown110[0x4];
-    /* 0x114 */ char Unknown114[0x18];
-    /* 0x12C */ float Unknown12C;
-    /* 0x130 */ char Unknown130[0x4];
-    /* 0x134 */ float Unknown134;
-    /* 0x138 */ float Unknown138;
-    /* 0x13C */ int Unknown13C;
-    /* 0x140 */ char Unknown140[0x2C];
-    /* 0x16C */ int Unknown16C;
-    /* 0x170 */ char Unknown170[0x48];
-    /* 0x1B8 */ int Unknown1B8;
-    /* 0x1BC */ char Unknown1BC[0x2C];
-    /* 0x1E8 */ int Unknown1E8;
-    /* 0x1EC */ int Unknown1EC;
-    /* 0x1F0 */ char Unknown1F0[0x150];
-    /* 0x340 */ int Unknown340;
-    /* 0x344 */ int Unknown344;
-    /* 0x348 */ int Unknown348;
-    /* 0x34C */ char Unknown34C[0x34];
-    /* 0x380 */ float Unknown380;
-    /* 0x384 */ char Unknown384[0x20];
-    /* 0x3A4 */ int Unknown3A4;
-    /* 0x3A8 */ char Unknown3A8[0x1C];
-    /* 0x3C4 */ int Unknown3C4;
-    /* 0x3C8 */ char Unknown3C8[0x50];
-    /* 0x418 */ int Unknown418;
-    /* 0x41C */ int Unknown41C;
-    /* 0x420 */ int Unknown420;
-    /* 0x424 */ int Unknown424;
-    /* 0x428 */ int Unknown428;
-    /* 0x42C */ int Unknown42C;
-    /* 0x430 */ char Unknown430[0x18];
-    /* 0x448 */ float Unknown448;
-    /* 0x44C */ int Unknown44C;
-    /* 0x450 */ char Unknown450[0x10];
-    /* 0x460 */ int Unknown460;
-    /* 0x464 */ tAIUnknownEntry* Unknown464;
-    /* 0x468 */ char Unknown468[0x334];
+    /* 0x010 */ // cBoarderState (0x460 bytes; 16-byte aligned)
+    /* 0x470 */ char Unknown470[0x32C];
     /* 0x79C */ cAIUnknown79C Unknown79C;
-    /* 0x7A0 */ char Unknown7A0[0x3F10];
+    /* 0x7BC */ char Unknown7BC[0x3EF4];
     /* 0x46B0 */ int Unknown46B0;
     /* 0x46B4 */ char Unknown46B4[0xC];
     /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
+    /* 0x4838 */ char Unknown4838[0xF68];
+    /* 0x57A0 */ int Unknown57A0;
+    /* 0x57A4 */ int Unknown57A4;
+    /* 0x57A8 */ char Unknown57A8[0x78];
+    /* 0x5820 */ cAIUnknown5820 Unknown5820;
+    /* 0x58AC */ char Unknown58AC[0x234];
+    /* 0x5AE0 */ cAIUnknown5AE0* Unknown5AE0;
     /* 0x5AE4 */ int Unknown5AE4;
     /* 0x5AE8 */ int Unknown5AE8;
     /* 0x5AEC */ int Unknown5AEC;

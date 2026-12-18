@@ -167,7 +167,7 @@ void cAI::func_00111560()
         (*slot)->Unknown0->func_00116A68(i, entry);
         cAIUnknownPlayer* player = *slot;
         Boarders[i] = player ? player->Unknown0 : 0;
-        gBucketMan.add(Boarders[i]->Unknown46C0.Unknown1420, 8);
+        gBucketMan.add(Boarders[i]->Unknown5AE0, 8);
     }
     func_00111108(1, 1);
 }
