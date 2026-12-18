@@ -229,3 +229,22 @@ linked from C++ instead of asm, check the vtables they emit against retail: thos
 - `./configure.py -c && ninja` must end in `out/SLUS_203.26: OK` (the matching build is byte-identical).
 - `python3 tools/check_func.py --unit <unit>` for every unit you touched: no MATCH lost, no partial got worse.
 - One commit per batch of functions, message naming the unit and the functions matched.
+
+## Regenerating MATCHING.md and the progress graphic
+
+`MATCHING.md` (per-function status) and `doc/progress.svg` (the README graphic) come from
+`tools/matching_report.py`, which classifies every function with the same rules as `check_func.py --unit`
+(`match_rules.compare` plus the string-literal check), so the two always agree:
+
+```bash
+. .venv/bin/activate
+./configure.py -c --objects && ninja -j3     # per-function objects: obj/target, obj/current, objdiff.json
+python3 tools/matching_report.py             # about 10 seconds; tools/progress.py prints the numbers only
+./configure.py -c && ninja -j3               # restore the matching build
+```
+
+The last step matters: `--objects` overwrites `build.ninja` with a build that makes only the objects, so a plain
+`ninja` afterwards would not link `out/SLUS_203.26`. Run the matching build again and check it ends with
+`out/SLUS_203.26: OK`. `git config core.hooksPath tools/hooks` makes `tools/hooks/pre-commit` do all of this on
+commits that touch `src/`, `include/` or `config/` (it skips `worktree-agent-*` branches, and lets the commit
+through with a note when the build environment is missing).

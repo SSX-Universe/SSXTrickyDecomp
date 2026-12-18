@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240">
+  <style>
+    .bg { fill: #0d1117; }
+    .title { font: 600 18px sans-serif; fill: #e6edf3; }
+    .sub { font: 12px sans-serif; fill: #8b949e; }
+    .label { font: 600 14px sans-serif; fill: #e6edf3; }
+    .pct { font: 600 14px sans-serif; fill: #3fb950; }
+    .detail { font: 12px sans-serif; fill: #8b949e; }
+    .track { fill: #21262d; }
+    .done { fill: #3fb950; }
+    .partial { fill: #d29922; }
+    .created { fill: #388bfd; }
+  </style>
+  <rect width="640" height="240" rx="10" class="bg"/>
+  <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
+  <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · updated 2026-12-19</text>
+  <text x="24" y="76" class="label">Total matching</text>
+  <text x="616" y="76" class="pct" text-anchor="end">5.40%</text>
+  <rect x="24" y="86" width="592" height="18" rx="4" class="track"/>
+  <rect x="24" y="86" width="32.0" height="18" rx="4" class="done"/>
+  <rect x="56.0" y="86" width="17.4" height="18" class="partial"/>
+  <text x="24" y="118" class="detail">86,624 of 1,602,744 bytes of code matched (functions in split source files)</text>
+  <text x="24" y="136" class="label">Functions</text>
+  <text x="616" y="136" class="pct" text-anchor="end">26.42%</text>
+  <rect x="24" y="146" width="592" height="18" rx="4" class="track"/>
+  <rect x="24" y="146" width="156.4" height="18" rx="4" class="done"/>
+  <rect x="180.4" y="146" width="21.4" height="18" class="partial"/>
+  <text x="24" y="178" class="detail">1,812 of 6,859 functions matched · 248 partial</text>
+  <text x="24" y="196" class="label">Files</text>
+  <text x="616" y="196" class="pct" text-anchor="end">18.52%</text>
+  <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
+  <rect x="24" y="206" width="109.6" height="18" rx="4" class="done"/>
+  <rect x="133.6" y="206" width="0.0" height="18" class="created"/>
+  <text x="24" y="238" class="detail">216 source files · 40 real names (green) · 0 descriptive (blue) · 176 placeholders</text>
+</svg>

@@ -1,0 +1,47 @@
+#!/bin/sh
+# Regenerates MATCHING.md and doc/progress.svg before each commit that touches code, and adds them to
+# the commit. Enable once per clone with:  git config core.hooksPath tools/hooks
+#
+# It needs the Linux build environment (WSL, .venv, tools/objdiff, the disc image). Where that isn't available
+# (for example a Windows git client), it prints a note and lets the commit through unchanged.
+#
+# The report needs the per-function objects (`./configure.py -c --objects`), which replace the matching build's
+# build.ninja. The hook builds them, runs tools/matching_report.py, then runs `./configure.py -c && ninja`
+# again so the checkout ends in the matching build and a later plain `ninja` still links out/SLUS_203.26.
+
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# Agent branches (worktree-agent-*) don't regenerate the repo-wide reports: every branch would change
+# them differently and they'd conflict on merge. The branch the work lands on regenerates them.
+case "$(git rev-parse --abbrev-ref HEAD)" in worktree-agent-*) exit 0 ;; esac
+
+# Only when sources, headers or the split/symbol config are part of the commit.
+if ! git diff --cached --name-only | grep -qE '^(src/|include/|config/)'; then
+    exit 0
+fi
+
+if [ ! -f .venv/bin/activate ] || [ ! -x tools/objdiff/objdiff-cli-linux-x86_64 ] || [ ! -f disc/SLUS_203.26 ] \
+        || [ ! -x tools/cc/ee-991111-01/bin/ee-gcc ] || ! command -v ninja >/dev/null 2>&1; then
+    echo "pre-commit: build environment not found; MATCHING.md and doc/progress.svg were not regenerated." >&2
+    echo "pre-commit: in WSL run './configure.py -c --objects && ninja -j3 && python3 tools/matching_report.py'," >&2
+    echo "pre-commit: then './configure.py -c && ninja -j3' to restore the matching build." >&2
+    exit 0
+fi
+
+LOG=${TMPDIR:-/tmp}/ssxtricky-precommit
+. .venv/bin/activate
+if ./configure.py -c --objects >"$LOG-objects.log" 2>&1 && ninja -j3 >>"$LOG-objects.log" 2>&1; then
+    if python3 tools/matching_report.py >"$LOG-report.log" 2>&1; then
+        git add MATCHING.md doc/progress.svg
+        head -n 1 "$LOG-report.log"
+    else
+        echo "pre-commit: matching_report.py failed (see $LOG-report.log); progress files not regenerated." >&2
+    fi
+else
+    echo "pre-commit: the objects build failed (see $LOG-objects.log); progress files not regenerated." >&2
+fi
+# Always put the checkout back into the matching build, whatever happened above.
+if ! { ./configure.py -c && ninja -j3; } >"$LOG-restore.log" 2>&1; then
+    echo "pre-commit: restoring the matching build failed (see $LOG-restore.log); run './configure.py -c && ninja -j3'." >&2
+fi
+exit 0
