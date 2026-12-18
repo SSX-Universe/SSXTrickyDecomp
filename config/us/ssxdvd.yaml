@@ -307,7 +307,7 @@ segments:
       - { type: asm, start: 0xc14f8, name: bx/text_001C04F8 }
       - [0xc19c8, cpp, _Unknown/unk_001C09C8]
       - { type: asm, start: 0xc19d0, name: bx/text_001C09D0 }
-      - [0xc1cd8, cpp, _Unknown/tu_001C0CD8]
+      - [0xc1cd8, cpp, render/bxps2tex]
       - { type: asm, start: 0xc8210, name: bx/text_001C7210 }
       - [0xc8810, cpp, object/objnodes]  # descriptive
       - { type: asm, start: 0xc8e08, name: bx/text_001C7E08 }

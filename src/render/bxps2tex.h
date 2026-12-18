@@ -4,7 +4,7 @@
 #include "render/ps2graphicsman.h"
 
 // The PS2 texture manager (SSX 3's cPS2TexMan, from its source file bxps2tex). Tricky's is an older layout: only what
-// decompiled code calls is declared. Its code is still asm in _Unknown/tu_001C0CD8.
+// decompiled code calls is declared. Its code is still asm in render/bxps2tex.
 struct tPS2TexEntry {
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ int Width;

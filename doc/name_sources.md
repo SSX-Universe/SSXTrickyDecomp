@@ -210,3 +210,9 @@ functions, including `MonitorTriggers` and the probable state reset `func_0022E3
 Note: `func_001A8628`-`func_001A8678__14cScreenOverlay` are members (callers pass `this` in a0), but their class
 is assumed from their neighbour `func_001A8688__14cScreenOverlayi`, not proven; recheck when they are decompiled.
 
+### Split pass 4 (2026-12-19)
+
+| Old unit | File | Name | Evidence |
+|---|---|---|---|
+| `tu_001C0CD8` | `src/render/bxps2tex.cpp` | SSX 3 path | starts with `cPS2TexMan`'s constructor, `InitBuckets` and destructor, then `AddTexture`, `AddLockedFrameTexture`, `AddFrameTargetPacket`, `AddClearPacket`, `SetNewTextureData` (SSX 3's `render/bxps2tex.cpp` jobs, called from `cPS2GraphicsMan`'s matching texture slots); ends with the inline `tPS2DrawState` destructor |
+

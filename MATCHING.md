@@ -20,7 +20,7 @@ Code matched: 121,032 of 1,607,104 bytes (7.53%).
 
 Not counted above: 2,319 functions (549,152 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
-**File names:** 42 of 216 source files have a real name, 24 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 150 are placeholders under `src/_Unknown/` (3,139 of the 6,882 functions, awaiting proper splits).
+**File names:** 43 of 216 source files have a real name, 24 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 149 are placeholders under `src/_Unknown/` (3,093 of the 6,882 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -462,10 +462,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 ### `_Unknown/tu_001C03E8` (placeholder)
 
 0 matching, 0 partial, 1 not started (1 total)
-
-### `_Unknown/tu_001C0CD8` (placeholder)
-
-0 matching, 0 partial, 46 not started (46 total)
 
 ### `_Unknown/tu_001C7E90` (placeholder)
 
@@ -2780,6 +2776,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPath::getEventsInRange(float, float, tPathEventNode ***, int *, int)` | Partial | 85.26% | 232 |
 | `cPath::isForkInPath(float, float)` | Partial | 82.14% | 112 |
 | `cPath::getLength(void) const` | Partial | 64.88% | 64 |
+
+### `render/bxps2tex`
+
+0 matching, 0 partial, 46 not started (46 total)
 
 ### `render/fogman` (descriptive)
 
