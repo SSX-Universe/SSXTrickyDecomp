@@ -17,7 +17,7 @@ public:
     virtual ~cFE3DScrollingText();
     virtual void unknownSlot11();
     virtual void unknownSlot12();
-    virtual void unknownSlot28();
+    virtual int unknownSlot28(const int* message);
     virtual void unknownSlot37(t4Vector* out);
     virtual void unknownSlot38(const t4Vector& value);
     virtual void unknownSlot39();
@@ -63,7 +63,7 @@ public:
     virtual ~cFE3DWListBox();
     virtual void destroyListNode();
     virtual void unknownSlot11();
-    virtual void unknownSlot28();
+    virtual int unknownSlot28(const int* message);
     virtual void unknownSlot37(t4Vector* out);
 
     cFE3DWidget* func_002B2CA8() { return Unknown110; }
@@ -80,7 +80,7 @@ public:
     virtual void unknownSlot11();
     virtual void unknownSlot12();
     virtual int unknownSlot26() { return 1; }
-    virtual void unknownSlot28();
+    virtual int unknownSlot28(const int* message);
     virtual void unknownSlot37(t4Vector* out);
 
     void func_002B2970(int index, char value) { Unknown120[index] = value; }

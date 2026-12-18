@@ -224,7 +224,7 @@ INCLUDE_ASM("ui/uidef", func_002AC220__5cListP13cListOperator);
 
 INCLUDE_ASM("ui/uidef", unknownSlot5__10cFE3DThing);
 
-INCLUDE_ASM("ui/uidef", func_002AC348);
+INCLUDE_ASM("ui/uidef", func_002AC348__10cFE3DThingiRC8t4Vector);
 
 INCLUDE_ASM("ui/uidef", func_002AC3B0);
 

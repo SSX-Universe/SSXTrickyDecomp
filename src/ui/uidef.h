@@ -134,6 +134,7 @@ public:
     t3Vector* func_002ACAF0();
     void func_002ACBA0(t4Vector* out);
     t4Vector* func_002ACBB0();
+    void func_002AC348(int index, const t4Vector& value);
     void func_002ACC40(float x, float y, float z, float w);
     void func_002ACB20(const t4Vector& value);
     void func_002ACB70(float x, float y, float z, float w);
