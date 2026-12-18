@@ -125,6 +125,9 @@ More levers that matched partials here:
   can hill-climb over a few hundred orders (`func_00223450` matched that way).
 - This compiler's constructors always return `this`: a retail function that doesn't is an init function, not a
   constructor (`__9cPadCache` is misnamed and needs a real name).
+- Some retail "index" loops are count-down pointer walks in source: `do { ...; n--; e++; } while (n >= 0);`.
+- A `switch` that returns string literals must list its cases in the order of the strings in `.rodata`, or
+  `check_strings` rejects them.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 

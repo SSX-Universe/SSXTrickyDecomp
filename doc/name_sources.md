@@ -100,3 +100,17 @@ Kept under ignored `disc_*/` folders, and imported on the Ghidra server (`SSX` r
 None of them has a symbol table, debug info, a map file on the disc, or game asserts (the only assert text is
 in the string library `gamesock/string_.cpp` and the MPEG decoder). On the Ghidra server the GameCube builds
 use stock PowerPC, so Gekko paired-single instructions don't disassemble.
+
+## Unnamed units identified so far
+
+Workers report which SSX 3 file an `_Unknown/tu_*` unit corresponds to; units are renamed once a name and the
+link-order position agree.
+
+| Unit | Classes | Likely file | Evidence |
+| --- | --- | --- | --- |
+| `tu_0017CFE0` | cBxObjNode, cBxTypeObjNode, cBxSortObjNode, cBucketMan | SSX 3 `object/objnode.cpp` (Tricky's header is `bxobjnode.h`) | same classes and logic under `Bx` names |
+| `tu_0017AD10` | cPS2Device | SSX 3 `input/ps2pad.cpp` (`cPS2PadDevice`) | same libpad state machine; follows `input/ps2pad` |
+| `tu_00114C00` | cAI constructor and destructor, handler type info | SSX 3 `ai/ai.cpp` | cAI members; follows `ai/aistate` |
+| `tu_00178240` | cCamControl, CamAnimation | none in SSX 3 | camera control and replay camera editor |
+| `tu_00185B18` | cCourseResolve | none in SSX 3 | course resolver table at D_00337CE8 |
+| `tu_00115E28` | cAIWorld | none in SSX 3 | replay table of reference-counted objects |
