@@ -11,6 +11,7 @@ Work in your own git worktree, never in the main checkout, and never run two bui
 tools/worker_setup.sh
 ```
 
+Keep scratch files (baselines, dumps) inside your worktree or a directory of your own: workers share `/tmp`.
 This links the git-ignored pieces (disc, venv, compilers, objdiff) from the main checkout, re-splits and builds the
 objects (`./configure.py -c --objects && ninja`).
 
