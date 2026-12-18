@@ -2,18 +2,39 @@
 #define OBJECT_COUNTERNODE_H
 
 #include "common.h"
+#include "math/vector.h"
 #include "bx/bxobjnode.h"
 #include "object/materialrecord.h"
 
 class cControllerNode;
-struct tModelRecord;
+struct tMeshData {
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ int Unknown20; // summed over a model's meshes by cUVScrollNode
+};
+
+// One mesh of a model. Size 0x18.
+struct tModelMesh {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ tMeshData* Data; // 0 for none
+    /* 0x08 */ char Unknown08[0x10];
+};
+
+// A model, as far as the controller nodes use it (the SSX 3 decomp's tModelRecord has a resource ID, then the
+// mesh count, then the mesh table).
+struct tModelRecord {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ int m_iNumMeshes;
+    /* 0x8 */ tModelMesh* m_Meshes;
+};
 
 // A world instance, as far as the controller nodes use it (the SSX 3 decomp's tInstanceRecord; Tricky's is
 // larger and laid out differently).
 struct tInstanceRecord {
     /* 0x00 */ char Unknown00[0xC0];
     /* 0xC0 */ tModelRecord* m_Model;
-    /* 0xC4 */ char UnknownC4[0x20];
+    /* 0xC4 */ char UnknownC4[8];
+    /* 0xCC */ t3vect m_fvMin; // the bounding box
+    /* 0xD8 */ t3vect m_fvMax;
     /* 0xE4 */ cControllerNode* m_pActiveNode; // the node driving the instance
     /* 0xE8 */ int m_iFlags;
     /* 0xEC */ char UnknownEC[4];

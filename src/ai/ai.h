@@ -16,6 +16,8 @@ class cPS2GraphicsMan;
 #include "intersect/worldboarder.h"
 
 class cAI;
+class cBroadPhaseBox;
+class cVideoStreamMan;
 class cLessonMan;
 class cAIWorld;
 class cLessonUnknownA4;
@@ -455,6 +457,8 @@ public:
 // What the game keeps at 0x30 (unnamed): a list the AI refreshes after the riders.
 class cAIUnknown30 {
 public:
+    int func_0014FA70(cBroadPhaseBox* box); // adds a node's box to the list (returns its index)
+    void func_0014FB38(cBroadPhaseBox* box); // removes it
     void func_0014FE18();
     void func_00150428();
 };
@@ -487,7 +491,8 @@ public:
     /* 0x38 */ cOverlayMan* Unknown38;
     /* 0x3C */ int Unknown3C;
     /* 0x40 */ cReplay* Unknown40; // the replay
-    /* 0x44 */ char Unknown44[0x10];
+    /* 0x44 */ cVideoStreamMan* VideoStreamMan; // descriptive name: plays the movies (RTTI of its vtable)
+    /* 0x48 */ char Unknown48[0xC];
     /* 0x54 */ int Unknown54;
     /* 0x58 */ char Unknown58[0x48];
     /* 0xA0 */ cAIUnknownA0* UnknownA0;

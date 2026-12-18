@@ -5,6 +5,7 @@
 #include "bx/appman.h"
 #include "realmem.h"
 #include "bx/bxutil.h"
+#include "math/eamath.h"
 
 INCLUDE_ASM("object/railmannode", func_0013E0B8);
 
@@ -269,11 +270,42 @@ void cRailNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00140498);
+INCLUDE_ASM("object/railmannode", __10cBoostNodeiiP15tInstanceRecordP14tMakeBoostData);
+#ifdef SKIP_ASM
+// 35%, see doc/problematic_functions.md
+cBoostNode::cBoostNode(const int bucket, const int type, tInstanceRecord* inst, tMakeBoostData* data)
+    : cControllerNode(bucket, type, inst)
+{
+    Type = data->Type;
+    BoostTime = static_cast<int>(data->BoostTime * 60.0f);
+    Time = Type == 1 ? BoostTime : 0;
+    Boost = t4Vector(data->BoostX, data->BoostY, data->BoostZ, 0.0f);
+    Unknown70.setOwner(this);
+    MaxSpeed = data->MaxSpeed * 100.0f;
+    Drag = data->Drag;
+    Unknown70.func_00150818(&Instance->m_fvMin, &Instance->m_fvMax);
+    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown70);
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00140590);
+INCLUDE_ASM("object/railmannode", __10cBoostNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cBoostNode::cBoostNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cBoostNodeState*>(this)), sizeof(cBoostNodeState));
+    Unknown70.setOwner(this);
+    Unknown70.func_00150818(&Instance->m_fvMin, &Instance->m_fvMax);
+    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown70);
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00140630);
+INCLUDE_ASM("object/railmannode", _$_10cBoostNode);
+#ifdef SKIP_ASM
+cBoostNode::~cBoostNode()
+{
+    D_00337C58->Unknown730->Unknown30->func_0014FB38(&Unknown70);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00140688);
 
@@ -306,9 +338,24 @@ void cBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", func_00140948);
 
-INCLUDE_ASM("object/railmannode", func_00140A98);
+INCLUDE_ASM("object/railmannode", __13cLapBoostNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cLapBoostNode::cLapBoostNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cLapBoostNodeState*>(this)), sizeof(cLapBoostNodeState));
+    Unknown70.setOwner(this);
+    Unknown70.func_00150818(&Instance->m_fvMin, &Instance->m_fvMax);
+    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown70);
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00140B38);
+INCLUDE_ASM("object/railmannode", _$_13cLapBoostNode);
+#ifdef SKIP_ASM
+cLapBoostNode::~cLapBoostNode()
+{
+    D_00337C58->Unknown730->Unknown30->func_0014FB38(&Unknown70);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00140B90);
 
@@ -342,9 +389,28 @@ void cLapBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00141208);
+INCLUDE_ASM("object/railmannode", __16cRandomBoostNodeiP15tInstanceRecordP20tMakeRandomBoostData);
+#ifdef SKIP_ASM
+// 72%, see doc/problematic_functions.md
+cRandomBoostNode::cRandomBoostNode(const int bucket, tInstanceRecord* inst, tMakeRandomBoostData* data)
+    : cBoostNode(bucket, 0x10, inst, data)
+{
+    StateUnknown10 = t4Vector(data->X, data->Y, data->Z, 0.0f);
+    libc__memset(StateUnknown80, 0, 6);
+    for (int i = 0; i < 6; i++) {
+        StateUnknown20[i] = t4Vector(1e10f, 1e10f, 1e10f, 0.0f);
+    }
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_001412E8);
+INCLUDE_ASM("object/railmannode", __16cRandomBoostNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// 84%, see doc/problematic_functions.md
+cRandomBoostNode::cRandomBoostNode(const int bucket, cBxReplayFrame* data) : cBoostNode(bucket, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cRandomBoostNodeState*>(this)), sizeof(cRandomBoostNodeState));
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00141360);
 
@@ -383,9 +449,34 @@ void cRandomBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00141688);
+INCLUDE_ASM("object/railmannode", __17cTubeEndBoostNodeiP15tInstanceRecordP21tMakeTubeEndBoostData);
+#ifdef SKIP_ASM
+// 47%, see doc/problematic_functions.md
+cTubeEndBoostNode::cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data)
+    : cBoostNode(bucket, 0x18, inst, data)
+{
+    StateUnknown10[0] = t4Vector(data->Unknown28[0], data->Unknown28[1], data->Unknown28[2], 0.0f);
+    StateUnknown10[1] = t4Vector(data->Unknown28[3], data->Unknown28[4], data->Unknown28[5], 0.0f);
+    StateUnknown10[2] = t4Vector(data->Unknown28[6], data->Unknown28[7], data->Unknown28[8], 0.0f);
+    StateUnknownA0[0] = data->Unknown28[9] * 100.0f;
+    StateUnknownA0[1] = data->Unknown28[10] * 100.0f;
+    StateUnknownA0[2] = data->Unknown28[11] * 100.0f;
+    libc__memset(StateUnknownAC, 0, 6);
+    for (int i = 0; i < 6; i++) {
+        StateUnknown40[i] = t4Vector(1e10f, 1e10f, 1e10f, 0.0f);
+    }
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00141800);
+INCLUDE_ASM("object/railmannode", __17cTubeEndBoostNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// 93%, see doc/problematic_functions.md
+cTubeEndBoostNode::cTubeEndBoostNode(const int bucket, cBxReplayFrame* data) : cBoostNode(bucket, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cTubeEndBoostNodeState*>(this)), sizeof(cTubeEndBoostNodeState));
+    data->read(D_0031D338, 0x18);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_001418A8);
 
@@ -425,11 +516,41 @@ void cTubeEndBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00141AF0);
+INCLUDE_ASM("object/railmannode", __11cZBoostNodeiP15tInstanceRecordP15tMakeZBoostData);
+#ifdef SKIP_ASM
+// 48%, see doc/problematic_functions.md
+cZBoostNode::cZBoostNode(const int bucket, tInstanceRecord* inst, tMakeZBoostData* data) : cControllerNode(bucket, 0x12, inst)
+{
+    StateUnknown10 = t4Vector(data->BoostX, data->BoostY, data->BoostZ, 0.0f);
+    StateMaxSpeed = data->MaxSpeed * 100.0f;
+    StateDrag = data->Drag;
+    StateUnknown2C = data->Unknown20;
+    StateUnknown30 = data->Unknown24;
+    libc__memset(StateUnknown34, 0, 6);
+    Unknown70.setOwner(this);
+    Unknown70.func_00150818(&Instance->m_fvMin, &Instance->m_fvMax);
+    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown70);
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00141BE0);
+INCLUDE_ASM("object/railmannode", __11cZBoostNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cZBoostNode::cZBoostNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cZBoostNodeState*>(this)), sizeof(cZBoostNodeState));
+    Unknown70.setOwner(this);
+    Unknown70.func_00150818(&Instance->m_fvMin, &Instance->m_fvMax);
+    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown70);
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00141C80);
+INCLUDE_ASM("object/railmannode", _$_11cZBoostNode);
+#ifdef SKIP_ASM
+cZBoostNode::~cZBoostNode()
+{
+    D_00337C58->Unknown730->Unknown30->func_0014FB38(&Unknown70);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00141CD8);
 
@@ -445,14 +566,35 @@ void cZBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00141FF0);
+INCLUDE_ASM("object/railmannode", __13cUVScrollNodeiiP15tInstanceRecordP17tMakeUVScrollData);
+#ifdef SKIP_ASM
+// 55%, see doc/problematic_functions.md
+cUVScrollNode::cUVScrollNode(const int bucket, const int type, tInstanceRecord* inst, tMakeUVScrollData* data)
+    : cControllerNode(bucket, type, inst)
+{
+    Unknown50 = data;
+    StateUnknown08 = data->Unknown0C;
+    StateUnknown0C = static_cast<int>(data->Unknown20 * 60.0f);
+    UVOffsetU = 0;
+    UVOffsetV = 0;
+    StateUnknown18 = 0;
+    StateUnknown1C = 1;
+    StateUnknown20 = 30;
+    TimeOn = data->TimeOn;
+    TimeOff = data->TimeOff;
+    Unknown64 = 0;
+    func_001421A8();
+    Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+    func_00142220();
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __13cUVScrollNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cUVScrollNode::cUVScrollNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cUVScrollNodeState*>(this)), sizeof(cUVScrollNodeState));
-    Unknown50 = func_00192EF8(data, data);
+    Unknown50 = reinterpret_cast<tMakeUVScrollData*>(func_00192EF8(data, data));
     func_001421A8();
     func_00142220();
 }
@@ -475,6 +617,24 @@ cUVScrollNode::~cUVScrollNode()
 #endif
 
 INCLUDE_ASM("object/railmannode", func_001421A8__13cUVScrollNode);
+#ifdef SKIP_ASM
+// Takes the scroll values from the script data and counts the instance's meshes' (unknown) sizes.
+// 42%, see doc/problematic_functions.md
+void cUVScrollNode::func_001421A8()
+{
+    ScrollU = Unknown50->ScrollU;
+    ScrollV = Unknown50->ScrollV;
+    TimeOn = Unknown50->TimeOn;
+    TimeOff = Unknown50->TimeOff;
+    tModelRecord* model = Instance->m_Model;
+    Unknown64 = 0;
+    for (int i = 0; i < model->m_iNumMeshes; i++) {
+        if (model->m_Meshes[i].Data) {
+            Unknown64 += model->m_Meshes[i].Data->Unknown20;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00142220__13cUVScrollNode);
 #ifdef SKIP_ASM
@@ -555,7 +715,7 @@ void cUVScrollNode::writeToReplayFrame(cBxReplayFrame* data)
     state->StateSize = sizeof(cUVScrollNodeState);
     state->StateMarker = 0xDEADBF22;
     data->write(reinterpret_cast<const char*>(state), sizeof(cUVScrollNodeState));
-    func_00193020(data, Unknown50, data);
+    func_00193020(data, reinterpret_cast<char*>(Unknown50), data);
 }
 #endif
 
@@ -572,7 +732,25 @@ cTexFlip::cTexFlip()
 
 INCLUDE_ASM("object/railmannode", func_00142AF0__8cTexFlipP15tInstanceRecordi);
 
-INCLUDE_ASM("object/railmannode", func_00142C78);
+INCLUDE_ASM("object/railmannode", func_00142C78__8cTexFlipi);
+#ifdef SKIP_ASM
+// Picks the texture to show: a negative index is a random one, then it is kept inside the flip's textures.
+// 79%, see doc/problematic_functions.md
+void cTexFlip::func_00142C78(int index)
+{
+    if (index < 0) {
+        if (NumTexFlipMaterials < 3) {
+            index = 1;
+        } else {
+            index = static_cast<int>(EA::Math::fCeil(frand(1.0f, static_cast<float>(NumTexFlipMaterials))));
+        }
+    }
+    if (index >= NumTexFlipMaterials) {
+        index = NumTexFlipMaterials - 1;
+    }
+    TexIndex = index;
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", setupMaterialRecords__8cTexFlip);
 #ifdef SKIP_ASM
@@ -590,7 +768,30 @@ void cTexFlip::setupMaterialRecords()
 
 INCLUDE_ASM("object/railmannode", func_00142DA8__8cTexFlip);
 
-INCLUDE_ASM("object/railmannode", func_00142E90);
+INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData);
+#ifdef SKIP_ASM
+// 58%, see doc/problematic_functions.md
+cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data)
+    : cControllerNode(bucket, 0xB, inst)
+{
+    StateUnknown0C = static_cast<int>(data->Unknown18 * 60.0f);
+    StateUnknown20 = data->Unknown10;
+    StateUnknown10 = 0;
+    StateUnknown24 = 30;
+    StateUnknown08 = data->Unknown1C;
+    Unknown2D0 = 1;
+    StateUnknown14 = data->Unknown14 * (1.0f / 60.0f);
+    StateUnknown18 = StateUnknown14;
+    if (data->StartId < StateUnknown10) {
+        StateUnknown1C = static_cast<int>(EA::Math::fCeil(StateUnknown10 + frand(8.0f)));
+    } else {
+        StateUnknown1C = data->StartId;
+    }
+    StateUnknown28 = data->StartId == -2.0f ? 1 : 0;
+    Unknown58.func_00142AF0(Instance, StateUnknown1C);
+    Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -1002,9 +1203,25 @@ void cMeshAnimNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", func_001478F0);
 
-INCLUDE_ASM("object/railmannode", func_001479D0);
+INCLUDE_ASM("object/railmannode", __17cTrickTriggerNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cTrickTriggerNode::cTrickTriggerNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cTrickTriggerNodeState*>(this)), sizeof(cTrickTriggerNodeState));
+    Unknown4C = D_00337C58->Unknown730->func_001814A8(StateUnknown14);
+    Unknown50.setOwner(this);
+    Unknown50.func_00150818(&Instance->m_fvMin, &Instance->m_fvMax);
+    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown50);
+}
+#endif
 
-INCLUDE_ASM("object/railmannode", func_00147A80);
+INCLUDE_ASM("object/railmannode", _$_17cTrickTriggerNode);
+#ifdef SKIP_ASM
+cTrickTriggerNode::~cTrickTriggerNode()
+{
+    D_00337C58->Unknown730->Unknown30->func_0014FB38(&Unknown50);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00147AD8);
 
@@ -1161,7 +1378,13 @@ cMovieNode::cMovieNode(const int bucket, cBxReplayFrame* data) : cControllerNode
 
 INCLUDE_ASM("object/railmannode", func_00148B28__10cMovieNode);
 
-INCLUDE_ASM("object/railmannode", func_00148CC8);
+INCLUDE_ASM("object/railmannode", _$_10cMovieNode);
+#ifdef SKIP_ASM
+cMovieNode::~cMovieNode()
+{
+    D_00337C58->Unknown730->VideoStreamMan->func_00200098(Unknown2C);
+}
+#endif
 
 void func_00148D20()
 {

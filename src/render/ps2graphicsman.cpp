@@ -241,7 +241,7 @@ void cPS2GraphicsMan::func_001DEC38(int force)
 
 INCLUDE_ASM("render/ps2graphicsman", CreateGridMesh__15cPS2GraphicsManiii);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DEE58);
+INCLUDE_ASM("render/ps2graphicsman", DeleteGridMesh__15cPS2GraphicsManP9cGridMesh);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DEE80);
 
@@ -495,9 +495,9 @@ unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E1730);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1B10);
+INCLUDE_ASM("render/ps2graphicsman", func_001E1B10__15cPS2GraphicsManRC8t4VectorT1);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1E10);
+INCLUDE_ASM("render/ps2graphicsman", ClipBoundBox__15cPS2GraphicsManRC8t4VectorT1RC8t4Matrix);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E1E68);
 

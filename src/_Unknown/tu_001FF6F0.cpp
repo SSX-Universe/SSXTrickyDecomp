@@ -28,9 +28,9 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", cVideoStreamMan___cVideoStreamMan);
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", cVideoStreamMan__CreateVideoStream);
 
-INCLUDE_ASM("_Unknown/tu_001FF6F0", cVideoStreamMan__OpenFile);
+INCLUDE_ASM("_Unknown/tu_001FF6F0", OpenFile__15cVideoStreamManPCciiii);
 
-INCLUDE_ASM("_Unknown/tu_001FF6F0", func_00200098);
+INCLUDE_ASM("_Unknown/tu_001FF6F0", func_00200098__15cVideoStreamMani);
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", func_002000F0);
 
@@ -38,7 +38,7 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", func_00200148);
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", cVideoStreamMan__GetGsMemoryHandle);
 
-INCLUDE_ASM("_Unknown/tu_001FF6F0", func_002001C8);
+INCLUDE_ASM("_Unknown/tu_001FF6F0", func_002001C8__15cVideoStreamMani);
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", cVideoStreamMan__Update_);
 

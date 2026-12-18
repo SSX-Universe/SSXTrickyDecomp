@@ -263,7 +263,7 @@ public:
     virtual void SetLightMats(const tLightMats& mats);         // slot 66
     virtual void DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unknown); // slot 67
     virtual cGridMesh* CreateGridMesh(int width, int height, int flags); // slot 68
-    virtual void func_001DEE58(); // slot 69 (signature unknown, declared to keep the vtable order)
+    virtual int DeleteGridMesh(cGridMesh* mesh); // slot 69 (PSP name; retail's returns 1)
     virtual void func_001E3260(); // slot 70 (signature unknown, declared to keep the vtable order)
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
                             const tARGB& colour); // slot 71
@@ -276,8 +276,8 @@ public:
     virtual void func_001E3A98(); // slot 76 (signature unknown, declared to keep the vtable order)
     virtual void func_001E8210(); // slot 77 (signature unknown, declared to keep the vtable order)
     virtual void func_001E1730(); // slot 78 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E1B10(); // slot 79 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E1E10(); // slot 80 (signature unknown, declared to keep the vtable order)
+    virtual int func_001E1B10(const t4Vector& min, const t4Vector& max); // slot 79: clips a box under the current matrix
+    virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 80 (PSP name; 1 = outside the view)
     virtual void func_001E1E68(); // slot 81 (signature unknown, declared to keep the vtable order)
     virtual void func_001EA300(); // slot 82 (signature unknown, declared to keep the vtable order)
     virtual void func_001EA2F8(); // slot 83 (signature unknown, declared to keep the vtable order)

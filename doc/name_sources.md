@@ -311,3 +311,35 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
   and the other `BXrand` users of this unit need them (retail inlines them from `eamath.h`).
 - `func_00192F30` is now declared once, in `object/nodereplay.h`, as `(cBxReplayFrame*, cAIUnknownRefItem*, cBxReplayFrame*)`
   (what replay.cpp defines); `cScriptNode::Unknown0E4` has that type, and `scriptnode.h`/`railmannode.h` both include it.
+
+### `object/railmannode` pass 3 (2026-12-19): shared blockers
+
+- `frand(range)` / `frand(lo, hi)` and `EA::Math::fCeil` (with `fTrunc`, SSX 3's `eamath.h` asm form) are now in
+  `bx/bxutil.h` and `math/eamath.h`. Retail inlines them: `cTexFlip::func_00142C78` matches except the assembler's
+  `nop`s. Tricky's `cTexFlipNode` constructor adds a base to the `(rand - 1) * 8` of the one-argument form.
+- `cPS2GraphicsMan` slot 69 is `DeleteGridMesh(cGridMesh*)` (SSX 3's name; retail's returns 1: `func_001DEB40(node, 2)`
+  on the mesh's 0x54 member), slot 80 is `ClipBoundBox(min, max, transform)` (SSX 3's name; the same VU0 box test,
+  returns 0, 1 or 2), and slot 79 is a two-argument sibling that clips under the current view matrix (`CurrentView`
+  at 0x3F4): `func_001E1B10(const t4Vector& min, const t4Vector& max)`. Slots 59 and 84 (the movie and effect
+  render calls) still need signatures.
+- The 0x90-byte sub-object of the boost, lap boost, Z boost, trick trigger (at 0x50), roller (at 0x2C0) and the
+  riders of `ai/boarder` is **not** an SSX 3 class (SSX 3's nodes keep their instances in a `nash` octree instead;
+  `nash::kNodeType2` is "what rail modifiers use"). It is a broad-phase box: six edges (a lower and an upper one for
+  x, y and z, 0x14 bytes each, from 0x08 and 0x44), each with the owner box, a pointer to the instance's
+  `m_fvMin`/`m_fvMax` float it follows, and a lower flag (1 or 0); the box also holds the list index (0x80) and the
+  owning node (0x84). The manager is what the game keeps at 0x30 (`cAIUnknown30`, a sorted list per axis).
+  Descriptive names (marked): `cBroadPhaseBox` (constructor 0x150670, `func_00150818` points the edges at the
+  instance's bounds, `setOwner` is the inline store), `cAIUnknown30::func_0014FA70` (add, returns the index) and
+  `func_0014FB38` (remove).
+- `cAIUnknown730::Unknown44` is the movie manager: `cVideoStreamMan*` (`_vt$15cVideoStreamMan`; the vtable's own
+  RTTI name). The member is `VideoStreamMan` (descriptive); `cVideoStreamMan::OpenFile`, `func_00200098` (release a
+  slot) and `func_002001C8` (a slot's graphics memory) are mangled and declared in `video/videostreamman.h`.
+- Renamed: 0x140590 `__10cBoostNodeiP14cBxReplayFrame`, 0x140630 `_$_10cBoostNode`, 0x140498 the data constructor,
+  0x140A98/0x140B38 `cLapBoostNode` constructor/destructor, 0x141BE0/0x141C80 `cZBoostNode`, 0x141AF0 its data
+  constructor, 0x1479D0/0x147A80 `cTrickTriggerNode` constructor/destructor, 0x148CC8 `_$_10cMovieNode`, 0x141208,
+  0x1412E8 (`cRandomBoostNode`), 0x141688, 0x141800 (`cTubeEndBoostNode`), 0x141FF0 (`cUVScrollNode` data
+  constructor), 0x142E90 (`cTexFlipNode` data constructor), 0x142C78 `cTexFlip::func_00142C78` (each constructor's
+  vtable store and argument registers, plus the base constructor it calls, name its class).
+- Still open: the lap boost and trick trigger data constructors read `cBoarder` members (0x114 as an `lhu`, 0x460,
+  0x5910) that `ai/` doesn't declare; `func_0013AAF8` is called without its arguments; the particle and emitter nodes'
+  0x10-byte sub-object (`func_001D8488`/`001D8490`/`001D8B00`/`001D8D80`) is another unnamed class.
