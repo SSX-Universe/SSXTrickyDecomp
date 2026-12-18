@@ -5,6 +5,13 @@
 #include "replay/frame.h"
 #include "replay/replaycache.h"
 
+// The thing the replay follows through the frames, set with func_00191B18 (unnamed; no name evidence).
+class cUnknown195440 {
+public:
+    unsigned int func_00195440();
+    unsigned int func_00195460();
+    cReplayFrame* func_001955A0();
+};
 // One of the four 0xE24-byte records the replay keeps from 0x5C, one per player (unnamed).
 class cUnknown194D18 {
 public:
@@ -17,6 +24,11 @@ public:
     void func_001953C8();
 
     /* 0x000 */ char Unknown000[0xE24];
+};
+// A running count and byte sum of the data written to a saved replay (SSX 3's tWriteCheckSum).
+struct tWriteCheckSum {
+    /* 0x0 */ int Size;
+    /* 0x4 */ int CheckSum;
 };
 // The replay: SSX 3's cReplay, in an older layout. Its state is the same enumeration (9 StartAutoReplay,
 // 10 PreRace, 11 StartRace, 13 ReplayEnd), and its code sits with the replay strings ("Frame Block",
@@ -40,7 +52,36 @@ public:
     void func_00190D40();
     void func_0018EFA0(cReplayFrame* frame);
     void func_00191728(cReplayFrame* frame);
-    void func_00192058(int player, cReplayFrame* frame);
+    void func_00192058(int player, cUnknown193A78* slot);
+    void func_00191AC0(cUnknown193118* player);
+    // Gives the first free input cache a new cache, or 0 when all four are taken (SSX 3's addCache).
+    cReplayCache* addCache();
+    // Deletes the cache (SSX 3's removeCache).
+    void removeCache(cReplayCache* cache);
+    void func_001924A0();
+    cReplayFrame* func_0018F328(int ticks, int arg);
+    void func_00191B60(cUnknown195440* arg);
+    void func_00193D30();
+    // Adds the block to the running count and checksum of what is saved, and makes it the next to write.
+    // Restores the objects saved in a bucket from the frame (SSX 3's restoreBucket takes its arguments the other
+    // way round).
+    void restoreBucket(cBxReplayFrame* data, int bucket);
+    void restoreObject(cBxReplayFrame* data, int bucket);
+    void writeSetup(char* data, int size);
+    // Copies as much of the data queued with writeSetup into the write block as still fits.
+    void writeBuffered();
+    void func_00191B18(cUnknown195440* arg);
+    void func_00191190();
+    void func_001911E0();
+    void func_0018F0D8();
+    void func_0018F168();
+    cReplayFrame* func_00190DB0(unsigned int ticks);
+    void func_00190878(int arg);
+    cReplayFrame* func_00190E78(unsigned int ticks);
+    cReplayFrame* func_00190EE8(unsigned int ticks);
+    void func_00191100();
+    int func_00190F58(int player, cReplayFrame* frame);
+    cUnknown193A78* func_00192178(int player, unsigned int ticks);
     // Starts playing the auto replay (the one after a race), unless one is running.
     void startAutoReplay();
     // Ends the auto replay, if one is running, and the replay.
@@ -76,9 +117,25 @@ public:
     /* 0x58 */ int Unknown58;
     /* 0x5C */ cUnknown194D18 Unknown5C[4];
     /* 0x38EC */ char Unknown38EC[0x30];
-    /* 0x391C */ void* Unknown391C;
+    /* 0x391C */ cUnknown195440* Unknown391C;
     /* 0x3920 */ cUnknown193118* Unknown3920[4];
     /* 0x3930 */ cReplayCache* Caches[4];
+    /* 0x3940 */ int Unknown3940[3]; // how many slots of each type (1, 2) a player may hold
+    /* 0x394C */ int Unknown394C[4]; // how many slots each player holds in Unknown3DC8
+    /* 0x395C */ char Unknown395C[8];
+    /* 0x3964 */ cUnknown193A78* Unknown3964; // the free slots
+    /* 0x3968 */ char Unknown3968[0x460];
+    /* 0x3DC8 */ cUnknown193A78* Unknown3DC8[4][10]; // per player, in tick order
+    /* 0x3E68 */ char Unknown3E68[0x244];
+    /* 0x40AC */ char* WriteData; // where the next saved bytes go in the 16KB block (SSX 3 name)
+    /* 0x40B0 */ char Unknown40B0[4];
+    /* 0x40B4 */ char* WriteSrc; // the data being saved (SSX 3 name)
+    /* 0x40B8 */ tWriteCheckSum WriteCheckSum;
+    /* 0x40C0 */ int WriteSrcSize;
+    /* 0x40C4 */ char Unknown40C4[4];
+    /* 0x40C8 */ int WriteSize; // bytes in the write block so far (SSX 3 name)
+    /* 0x40CC */ char Unknown40CC[8];
+    /* 0x40D4 */ int WriteSaveSize;
 };
 
 #endif /* REPLAY_REPLAY_H */
