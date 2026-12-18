@@ -1,0 +1,39 @@
+#ifndef OBJECT_MATERIALRECORD_H
+#define OBJECT_MATERIALRECORD_H
+
+// The material records of a world instance, as far as the texture flip classes use them (the SSX 3 decomp's
+// tMaterialRecord, tTextureFlipRecord and tMaterialBlockRecord; Tricky's records are larger).
+
+// One texture of a flip. Size 0x4.
+struct tTextureFlipEntry {
+    /* 0x0 */ unsigned short Texture;
+    /* 0x2 */ short Unknown2;
+};
+
+// The textures of an animated material (SSX 3's tTextureFlipRecord); the table follows the count.
+struct tTextureFlipRecord {
+    /* 0x0 */ int NumTextures;
+    /* 0x4 */ tTextureFlipEntry Textures[1]; // NumTextures of them
+};
+
+// A material. Size 0x48.
+struct tMaterialRecord {
+    /* 0x00 */ short Texture;
+    /* 0x02 */ char Unknown02[0x42];
+    /* 0x44 */ tTextureFlipRecord* TextureFlip; // 0 for a still material
+};
+
+// A block of material references (SSX 3's tMaterialBlockRecord).
+struct tMaterialBlockRecord {
+    /* 0x0 */ int NumMaterials;
+    /* 0x4 */ tMaterialRecord* Materials[1]; // NumMaterials of them
+};
+
+// A texture flip's own copy of an instance's materials (SSX 3's tTexFlipMaterialBlockRecord). Size 0x264.
+struct tTexFlipMaterialBlockRecord {
+    /* 0x000 */ int NumMaterials;
+    /* 0x004 */ tMaterialRecord* Materials[8];
+    /* 0x024 */ tMaterialRecord MaterialRecords[8];
+};
+
+#endif /* OBJECT_MATERIALRECORD_H */

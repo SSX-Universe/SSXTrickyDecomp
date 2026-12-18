@@ -5,16 +5,13 @@
 #include "object/counternode.h"
 #include "object/keyframeanim.h"
 #include "ai/airefman.h"
+#include "object/nodereplay.h"
 
 // Callees shared by several nodes of this file: they work on a sub-object the node embeds (SSX 3's
 // effect and light helpers); the sub-objects' classes aren't known yet.
 void func_001D8BC8(void* sub);
 void func_001D8AC8(void* sub);
 void func_001D8D48(void* sub, cBxReplayFrame* data);
-// Write a pointed-to value of a node to the replay (unnamed; the last argument is the frame again).
-void func_00192FE8(cBxReplayFrame* frame, char* data, cBxReplayFrame* frame2);
-void func_00193020(cBxReplayFrame* frame, char* data, cBxReplayFrame* frame2);
-void func_00192F30(cBxReplayFrame* frame, cAIUnknownRefItem* item, cBxReplayFrame* frame2);
 
 // Keeps the rails of the loaded sections. Only what decompiled code uses is declared; the virtuals are not
 // declared yet (cBxSortObjNode in retail has about 90 slots, and the functions below are some of them).
@@ -85,13 +82,15 @@ class cTexFlip {
 public:
     cTexFlip();
     virtual ~cTexFlip();
+    void func_00142AF0(tInstanceRecord* inst, int texIndex);
+    void setupMaterialRecords();
     void func_00142DA8();
 
-    /* 0x000 */ int Unknown0;
-    /* 0x004 */ int Unknown4;
-    /* 0x008 */ int Unknown8;
-    /* 0x00C */ int Unknown0C;
-    /* 0x010 */ char Unknown10[0x264];
+    /* 0x000 */ tInstanceRecord* Instance;
+    /* 0x004 */ int TexIndex;
+    /* 0x008 */ int NumMaterials;
+    /* 0x00C */ int NumTexFlipMaterials;
+    /* 0x010 */ tTexFlipMaterialBlockRecord MaterialBlock;
 };
 
 class cCrackedNode : public cControllerNode, public cCrackedNodeState {
@@ -160,6 +159,14 @@ public:
 // vtables name (cZBoostNode and the others derive from cControllerNode, the tube-end and random boost nodes from
 // cBoostNode, cUVScrollTexFlipNode from cUVScrollNode). Only what decompiled code uses is declared.
 
+// A node that rolls an instance (RTTI: cRollerNodeState, cControllerNode; SSX 3's cRollerModifier is the nearest
+// class). Only what decompiled code uses is declared.
+class cRollerNode : public cControllerNode {
+public:
+    cRollerNode(const int bucket, cBxReplayFrame* data);
+    void expire(const bool runscript);
+};
+
 // A timer node's saved state. Size 0x10.
 class cTimerNodeState {
 public:
@@ -209,14 +216,20 @@ public:
     /* 0x00 */ int StateSize; // 0x40 when written
     /* 0x04 */ int StateMarker; // 0xDEADBEFA when written
     /* 0x08 */ char StateUnknown08[8];
-    /* 0x10 */ t4Vector StateUnknown10;
-    /* 0x20 */ char StateUnknown20[0x20];
+    /* 0x10 */ t4Vector Boost; // the direction it pushes
+    /* 0x20 */ float MaxSpeed; // negative for type 2
+    /* 0x24 */ float Drag; // below 0 the node drags instead of boosting
+    /* 0x28 */ int BoostTime; // timer ticks
+    /* 0x2C */ int Time;
+    /* 0x30 */ int Type;
+    /* 0x34 */ char StateUnknown34[0xC];
 };
 
 // Size 0x100.
 class cBoostNode : public cControllerNode, public cBoostNodeState {
 public:
     cBoostNode(const int bucket, cBxReplayFrame* data);
+    void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x70 */ char Unknown70[0x90];
@@ -243,7 +256,9 @@ class cRandomBoostNodeState {
 public:
     /* 0x00 */ int StateSize; // 0x90 when written
     /* 0x04 */ int StateMarker; // 0xDEADBF16 when written
-    /* 0x08 */ char StateUnknown08[0x78];
+    /* 0x08 */ char StateUnknown08[0x18];
+    /* 0x20 */ t4vect StateUnknown20[4]; // a float at the start of each, for each rider
+    /* 0x60 */ char StateUnknown60[0x20];
     /* 0x80 */ char StateUnknown80[6];
     /* 0x86 */ char StateUnknown86[0xA];
 };
@@ -252,6 +267,7 @@ class cRandomBoostNode : public cBoostNode, public cRandomBoostNodeState {
 public:
     cRandomBoostNode(const int bucket, cBxReplayFrame* data);
     void func_001415A0();
+    void func_001415B0();
     void writeToReplayFrame(cBxReplayFrame* data);
 };
 
@@ -263,7 +279,9 @@ class cTubeEndBoostNodeState {
 public:
     /* 0x00 */ int StateSize; // 0xC0 when written
     /* 0x04 */ int StateMarker; // 0xDEADBF29 when written
-    /* 0x08 */ char StateUnknown08[0xA4];
+    /* 0x08 */ char StateUnknown08[0x38];
+    /* 0x40 */ t4vect StateUnknown40[4]; // a float at the start of each, for each rider
+    /* 0x80 */ char StateUnknown80[0x2C];
     /* 0xAC */ char StateUnknownAC[6];
     /* 0xB2 */ char StateUnknownB2[0xE];
 };
@@ -272,6 +290,7 @@ class cTubeEndBoostNode : public cBoostNode, public cTubeEndBoostNodeState {
 public:
     cTubeEndBoostNode(const int bucket, cBxReplayFrame* data);
     void func_001419F8();
+    void func_00141A08();
     void writeToReplayFrame(cBxReplayFrame* data);
 };
 
@@ -294,7 +313,9 @@ class cTexFlipNodeState {
 public:
     /* 0x00 */ int StateSize; // 0x2C when written
     /* 0x04 */ int StateMarker; // 0xDEADBF1D when written
-    /* 0x08 */ char StateUnknown08[0x24];
+    /* 0x08 */ char StateUnknown08[0x14];
+    /* 0x1C */ int StateUnknown1C; // the texture the flip starts at
+    /* 0x20 */ char StateUnknown20[0xC];
 };
 
 class cTexFlipNode : public cControllerNode, public cTexFlipNodeState {
@@ -311,13 +332,29 @@ class cCrowdBoxNodeState {
 public:
     /* 0x00 */ int StateSize; // 0x14 when written
     /* 0x04 */ int StateMarker; // 0xDEADBF00 when written
-    /* 0x08 */ char StateUnknown08[0xC];
+    /* 0x08 */ int StateUnknown08;
+    /* 0x0C */ int StateUnknown0C;
+    /* 0x10 */ int StateUnknown10;
+};
+
+// What a script asks for to make a crowd box node (descriptive name; only two of its values are used so far).
+struct tMakeCrowdBoxData {
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ int Unknown14;
 };
 
 class cCrowdBoxNode : public cControllerNode, public cCrowdBoxNodeState {
 public:
+    cCrowdBoxNode(const int bucket, tInstanceRecord* inst, tMakeCrowdBoxData* data);
     cCrowdBoxNode(const int bucket, cBxReplayFrame* data);
+    void func_00145C00();
+    void func_00145E08();
     void writeToReplayFrame(cBxReplayFrame* data);
+
+    /* 0x40 */ int Unknown40[0x11];
+    /* 0x84 */ int Unknown84[16];
+    /* 0xC4 */ int UnknownC4[16];
 };
 
 class cMeshAnimNodeState {
@@ -330,7 +367,20 @@ public:
 class cMeshAnimNode : public cControllerNode, public cMeshAnimNodeState {
 public:
     cMeshAnimNode(const int bucket, cBxReplayFrame* data);
+    virtual ~cMeshAnimNode();
     void writeToReplayFrame(cBxReplayFrame* data);
+
+    // As in SSX 3's cMeshAnimNode: per-mesh arrays of 24 (rotations, axes, angles, positions, velocities).
+    /* 0x040 */ t4Vector Unknown40[24];
+    /* 0x1C0 */ t4Vector Unknown1C0[24];
+    /* 0x340 */ float Unknown340[24];
+    /* 0x3A0 */ t4Vector Unknown3A0;
+    /* 0x3B0 */ t4Vector Unknown3B0;
+    /* 0x3C0 */ t4Vector Unknown3C0[24];
+    /* 0x540 */ t4Vector Unknown540[24];
+    /* 0x6C0 */ char* Unknown6C0; // an array it frees
+    /* 0x6C4 */ char Unknown6C4[8];
+    /* 0x6CC */ int Unknown6CC;
 };
 
 class cTrickTriggerNodeState {
@@ -374,16 +424,39 @@ class cFenceNodeState {
 public:
     /* 0x00 */ int StateSize; // 0x1C when written
     /* 0x04 */ int StateMarker; // 0xDEADBF03 when written
-    /* 0x08 */ char StateUnknown08[0x14];
+    /* 0x08 */ float Force;
+    /* 0x0C */ float ForceMax;
+    /* 0x10 */ float ForceStep;
+    /* 0x14 */ int NextPropTime; // timer ticks until the wave reaches the next fence
+    /* 0x18 */ int PrevPropTime;
+};
+
+// Two floats with an empty constructor (probably a texture coordinate; SSX 3's t2Vector is not in vector.h yet).
+struct tUnknownVec2 {
+    tUnknownVec2() {}
+    /* 0x0 */ float Unknown0;
+    /* 0x4 */ float Unknown4;
 };
 
 class cFenceNode : public cControllerNode, public cFenceNodeState {
 public:
     cFenceNode(const int bucket, cBxReplayFrame* data);
+    void func_00143FF8();
+    void update();
+    void makeNeighbour(tInstanceRecord* pInst, bool bNext);
+    void neighbourCollide(bool bNext, float force);
+    void updateGrid();
+    void setForce(float force);
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x48 */ char Unknown48[8];
     /* 0x50 */ char* Unknown50;
+    /* 0x54 */ char Unknown54[4];
+    /* 0x58 */ t3Vector Unknown58[16]; // the grid's vertices (SSX 3's Verts)
+    /* 0x118 */ tUnknownVec2 Unknown118[16]; // probably the grid's texture coordinates
+    /* 0x198 */ char Unknown198[0x18];
+    /* 0x1B0 */ tInstanceRecord* NextInstance;
+    /* 0x1B4 */ tInstanceRecord* PrevInstance;
 };
 
 // A flag node's saved state. Size 0xC.
@@ -408,16 +481,37 @@ class cUVScrollNodeState {
 public:
     /* 0x00 */ int StateSize; // 0x24 when written
     /* 0x04 */ int StateMarker; // 0xDEADBF22 when written
-    /* 0x08 */ char StateUnknown08[0x1C];
+    /* 0x08 */ char StateUnknown08[8];
+    /* 0x10 */ float UVOffsetU; // set by signal 5 (SSX 3's cUVScrollModifier::UV)
+    /* 0x14 */ float UVOffsetV; // signal 6
+    /* 0x18 */ char StateUnknown18[0xC];
 };
+
+// How many UV scroll nodes use a model (unnamed table D_0031D938 of 128 entries; descriptive name). Size 0xC.
+struct tUVScrollModelUse {
+    /* 0x0 */ tModelRecord* Model; // 0 for a free entry
+    /* 0x4 */ int Count;
+    /* 0x8 */ int Unknown8; // set when the last node of a model goes
+};
+extern tUVScrollModelUse D_0031D938[128];
 
 // A node that scrolls UVs (RTTI: cUVScrollNodeState, cControllerNode).
 class cUVScrollNode : public cControllerNode, public cUVScrollNodeState {
 public:
     cUVScrollNode(const int bucket, cBxReplayFrame* data);
+    virtual ~cUVScrollNode();
+    void func_001421A8();
+    void func_00142220();
+    void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x50 */ char* Unknown50;
+    /* 0x54 */ float ScrollU; // taken from the script data; set by signal 1 (SSX 3's UVScroll)
+    /* 0x58 */ float ScrollV; // signal 2
+    /* 0x5C */ float TimeOn; // signal 3
+    /* 0x60 */ float TimeOff; // signal 4
+    /* 0x64 */ int Unknown64; // a count taken over the instance's meshes
+    /* 0x68 */ int Unknown68; // the slot of the instance's model in D_0031D938 (-1 for none)
 };
 
 // A UV scroll and texture flip node's saved state. Size 0x24. It comes first in the layout; the UV scroll node
@@ -426,20 +520,28 @@ class cUVScrollTexFlipNodeState {
 public:
     /* 0x00 */ int StateSize; // 0x24 when written
     /* 0x04 */ int StateMarker; // 0xDEADBF23 when written
-    /* 0x08 */ char StateUnknown08[0x1C];
+    /* 0x08 */ char StateUnknown08[8];
+    /* 0x10 */ int StateUnknown10; // the texture the flip starts at
+    /* 0x14 */ char StateUnknown14[0x10];
 };
 
 class cUVScrollTexFlipNode : public cUVScrollTexFlipNodeState, public cUVScrollNode {
 public:
     cUVScrollTexFlipNode(const int bucket, cBxReplayFrame* data);
     void writeToReplayFrame(cBxReplayFrame* data);
+
+    /* 0x90 */ cTexFlip Unknown90;
 };
 
 // A node that plays a movie (RTTI: cControllerNode).
 class cMovieNode : public cControllerNode {
 public:
+    cMovieNode(const int bucket, tInstanceRecord* inst);
     cMovieNode(const int bucket, cBxReplayFrame* data);
+    void func_00148B28();
     void writeToReplayFrame(cBxReplayFrame* data);
+
+    /* 0x2C */ int Unknown2C; // the movie, released when the node goes
 };
 
 // A node that makes particles (RTTI: cControllerNode).

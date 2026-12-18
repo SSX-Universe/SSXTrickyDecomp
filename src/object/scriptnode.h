@@ -4,6 +4,7 @@
 #include "common.h"
 #include "object/counternode.h"
 #include "object/objunknown346488.h"
+#include "object/nodereplay.h"
 
 // A rider the script follows (unnamed; the game's rider list holds them).
 struct tScriptRider {
@@ -17,8 +18,6 @@ struct tScriptPose {
     /* 0x34 */ char Unknown34[0xC];
 };
 
-// Saves what the node at 0xE4 holds to the replay (unnamed; the last argument is the frame again).
-void func_00192F30(cBxReplayFrame* frame, void* data, cBxReplayFrame* frame2);
 // A script of the script table (unnamed): a run of commands, each starting with its type and its size.
 struct tScriptCommand {
     /* 0x00 */ int Type;
@@ -71,7 +70,7 @@ public:
     /* 0xD4 */ int Flag0D4;
     /* 0xD8 */ char Unknown0D8[8];
     /* 0xE0 */ tScriptData* Script; // from the script table
-    /* 0xE4 */ void* Unknown0E4;
+    /* 0xE4 */ cAIUnknownRefItem* Unknown0E4;
     /* 0xE8 */ tScriptRider* Rider;
     /* 0xEC */ int Unknown0EC;
 };

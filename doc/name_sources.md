@@ -268,3 +268,46 @@ all their vtables form one contiguous block (0x36C510-0x36D790, reverse order), 
 unit. Tricky compiled these classes from one source file; its real name isn't known, so the unit keeps
 `object/railmannode` (the SSX 3 file of its main class). Use the SSX 3 per-class files as sources for each class.
 
+
+### `object/railmannode` pass 2 (2026-12-19): SSX 3 per-class files as sources
+
+Names taken from SSX 3's per-class files where Tricky's function does the same job (compared on the asm):
+
+| Tricky function | Name | SSX 3 evidence |
+|---|---|---|
+| 0x1408D0 | `cBoostNode::signal` | `cBoostNode::signal` (signal 1 restarts the timer: `Time = BoostTime`; Tricky also forwards other signals to the base) |
+| 0x142D40 | `cTexFlip::setupMaterialRecords` | `cTexFlipModifier::setupMaterialRecords` (copies each flipping material's current texture into the modifier's material records) |
+| 0x1444D0 | `cFenceNode::setForce` | `cFenceNode::setForce` (same `ForceMax`/`ForceStep` logic, `abs.s`) |
+| 0x143B08 | `cFenceNode::neighbourCollide` | `cFenceNode::neighbourCollide` (`setForce`, then start the next/previous propagation timer at 4) |
+| 0x143B68 | `cFenceNode::update` | `cFenceNode::update` (neighbour timers, `Force += ForceStep`, expire, bounce, `updateGrid`) |
+| 0x143928 | `cFenceNode::makeNeighbour` | `cFenceNode::makeNeighbour` (allocates a `cFenceNode` for the neighbour, or calls its `neighbourCollide`); asm only |
+| 0x143CD0 | `cFenceNode::updateGrid` | `cFenceNode::updateGrid` (the 8-entry bend table D_0031D350); asm only |
+| 0x142948 | `cUVScrollNode::signal` | `cUVScrollModifier::signal` (200-205 there, 1-6 here: scroll speed, on/off times, offset) |
+| 0x1420B8 | `cUVScrollNode(bucket, data)` | `cUVScrollModifier(cBxReplayFrame*)` reads its state; Tricky's also reads a script-data pointer |
+| 0x142AF0 | `cTexFlip::func_00142AF0(inst, texIndex)` | like `cTexFlipModifier::setupTexFlip` plus the instance and start index; unnamed because it differs |
+
+Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes under `cControllerNode`):
+- `cFenceNodeState` is `Force, ForceMax, ForceStep, NextPropTime, PrevPropTime` after the size/marker header (SSX 3 has
+  the tMakeFenceData first); Tricky keeps the make-data *pointer* at 0x50 (a level-data-relative pointer the replay saves
+  with `func_00193020`), the grid mesh at 0x54, and `NextInstance`/`PrevInstance` at 0x1B0/0x1B4.
+- `cBoostNodeState`: `Boost` t4Vector 0x10, `MaxSpeed` 0x20, `Drag` 0x24, `BoostTime` 0x28, `Time` 0x2C, `Type` 0x30, the
+  same members as SSX 3 behind the 0x10-byte header. The nodes of this unit that embed a light/effect sub-object
+  (boost, lap boost, random boost, tube-end boost, Z boost, trick trigger, particle, emitter, roller) call the unnamed
+  light-manager functions `func_0014FB38` (remove), `func_0014FA70` (add), `func_00150670` (constructor) and
+  `func_00150818` (set the instance's matrix); the sub-object's class (0x90 bytes, back pointer at 0x14) has to be
+  defined before those constructors/destructors can be written.
+- Empty-looking loops with `0xF`/`0x17` counts and no stores in a constructor are member arrays of classes with an
+  empty constructor (`t3Vector Verts[16]`, 24-entry `t4Vector` arrays in `cMeshAnimNode`): declare the arrays and
+  the loops appear.
+- `cTexFlip` is SSX 3's `cTexFlipModifier` with the instance first: `Instance`, `TexIndex`, `NumMaterials`,
+  `NumTexFlipMaterials`, then the 0x264-byte `tTexFlipMaterialBlockRecord` (`object/materialrecord.h`).
+- `D_0031D938` (128 entries of 0xC bytes) counts the UV scroll nodes per model (`tUVScrollModelUse`).
+- Unnamed callees still to be given a signature before more of the unit can be written: `func_0013AAF8` (called with
+  only `this`; takes more arguments), the `cPS2GraphicsMan` slots 69, 79 and 80 (`DeleteGridMesh`, the
+  `ClipBoundBox`/render pair; their signatures are in `render/ps2graphicsman.h` as `()`), and `cAIUnknown730::Unknown44`
+  (the movie manager, `func_00200098`/`func_002001C8`).
+- The `frand(lo, hi)` and `fCeil` helpers SSX 3 has (`bx/bxutil.h`, `eamath.h`) are missing in Tricky's `src/bx/bxutil.h`
+  and `src/math`; `func_00142C78`, `func_00142E90`, `func_001430B8`, `func_001460F0`, `func_001462D0`, `func_00144938`
+  and the other `BXrand` users of this unit need them (retail inlines them from `eamath.h`).
+- `func_00192F30` is now declared once, in `object/nodereplay.h`, as `(cBxReplayFrame*, cAIUnknownRefItem*, cBxReplayFrame*)`
+  (what replay.cpp defines); `cScriptNode::Unknown0E4` has that type, and `scriptnode.h`/`railmannode.h` both include it.

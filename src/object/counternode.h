@@ -3,15 +3,21 @@
 
 #include "common.h"
 #include "bx/bxobjnode.h"
+#include "object/materialrecord.h"
 
 class cControllerNode;
+struct tModelRecord;
 
 // A world instance, as far as the controller nodes use it (the SSX 3 decomp's tInstanceRecord; Tricky's is
 // larger and laid out differently).
 struct tInstanceRecord {
-    /* 0x00 */ char Unknown00[0xE4];
+    /* 0x00 */ char Unknown00[0xC0];
+    /* 0xC0 */ tModelRecord* m_Model;
+    /* 0xC4 */ char UnknownC4[0x20];
     /* 0xE4 */ cControllerNode* m_pActiveNode; // the node driving the instance
     /* 0xE8 */ int m_iFlags;
+    /* 0xEC */ char UnknownEC[4];
+    /* 0xF0 */ tMaterialBlockRecord* m_MaterialBlock;
 };
 
 // An object driven by the world's scripts. Size 0x2C.
