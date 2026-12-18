@@ -110,7 +110,7 @@ INCLUDE_ASM("bx/appman", func_0017C908);
 
 INCLUDE_ASM("bx/appman", func_0017C998);
 
-INCLUDE_ASM("bx/appman", cAppMan__OnVBlankEnd);
+INCLUDE_ASM("bx/appman", OnVBlankEnd__7cAppMan);
 
 INCLUDE_ASM("bx/appman", func_0017CB40);
 

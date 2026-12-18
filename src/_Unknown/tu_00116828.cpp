@@ -16,9 +16,9 @@ INCLUDE_ASM("_Unknown/tu_00116828", func_001170D0);
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00117170);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00117180);
+INCLUDE_ASM("_Unknown/tu_00116828", func_00117180__17cAIUnknownBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00116828", func_00117190);
+INCLUDE_ASM("_Unknown/tu_00116828", func_00117190__17cAIUnknownBoarder);
 
 INCLUDE_ASM("_Unknown/tu_00116828", func_00117198);
 

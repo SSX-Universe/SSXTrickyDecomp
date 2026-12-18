@@ -128,4 +128,4 @@ void func_00235528()
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00235530);
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_002355C8);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_002355C8__Fi);

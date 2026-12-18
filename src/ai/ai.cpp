@@ -1,18 +1,93 @@
 #include "common.h"
+#include "ai/ai.h"
 
-INCLUDE_ASM("ai/ai", func_001108F0);
+INCLUDE_ASM("ai/ai", func_001108F0__3cAI);
+#ifdef SKIP_ASM
+// 69%, see doc/problematic_functions.md
+void cAI::func_001108F0()
+{
+    D_00337C68 = 1;
+    D_00337C6C = 1;
+    Unknown500 = -1;
+    PreviousAIState = AIS_Null;
+    PreviousAIStateHandler = 0;
+    CurrentAIState = AIS_Null;
+    CurrentAIStateHandler = 0;
+    AIStateName = 0;
+    UnknownDC = 0;
+    UnknownE0 = 0;
+    Unknown4F8 = 0;
+    Unknown4FC = -1;
+    for (int i = 3; i >= 0; i--) {
+        Unknown6C[i] = 0;
+    }
+    func_00110BF8();
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_00110980);
+INCLUDE_ASM("ai/ai", func_00110980__Fv);
+#ifdef SKIP_ASM
+void func_00110980()
+{
+    func_00235B70(D_00343050);
+    func_002356A0(D_00343050);
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_001109B0);
+INCLUDE_ASM("ai/ai", func_001109B0__Fv);
+#ifdef SKIP_ASM
+// 82%, see doc/problematic_functions.md
+int func_001109B0()
+{
+    int count;
+    int* list = func_00169B60(D_0032EDC0, &count);
+    if (count != 0) {
+        func_002355C8(D_00343050);
+        for (int i = 0; i < count; i++) {
+            func_002356F0(D_00343050, list[i]);
+        }
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_00110A40);
+INCLUDE_ASM("ai/ai", func_00110A40__Fv);
+#ifdef SKIP_ASM
+void func_00110A40()
+{
+    const char* list = func_00169BB8(D_0032EDC0);
+    D_00337C58->Unknown730->UnknownA0->func_00175EB8(1);
+    D_00337C58->Unknown730->UnknownA0->func_00175DE0(list, 1);
+    func_001FF2B0(D_00337C58->Unknown72C, 1.0f);
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_00110AB8);
 
-INCLUDE_ASM("ai/ai", func_00110BF8);
+INCLUDE_ASM("ai/ai", func_00110BF8__3cAI);
 
-INCLUDE_ASM("ai/ai", func_00110F28);
+INCLUDE_ASM("ai/ai", func_00110F28__3cAIi);
+#ifdef SKIP_ASM
+// 92%, see doc/problematic_functions.md
+int cAI::func_00110F28(int arg)
+{
+    if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->Unknown4C) {
+        return arg == D_0032E5EC;
+    }
+    int i = 0;
+    tAIUnknownEntry* entry = D_0032B390.Entries;
+    if (Unknown88 > 0) {
+        do {
+            if (entry->Unknown65 == arg) {
+                return 1;
+            }
+            i++;
+            entry++;
+        } while (i < Unknown88);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_00110FA0);
 
@@ -22,13 +97,39 @@ INCLUDE_ASM("ai/ai", func_001114D0);
 
 INCLUDE_ASM("ai/ai", func_00111560);
 
-INCLUDE_ASM("ai/ai", func_00111708);
+INCLUDE_ASM("ai/ai", func_00111708__3cAI);
+#ifdef SKIP_ASM
+void cAI::func_00111708()
+{
+    setAIState(AIS_StartRace);
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_00111738);
+INCLUDE_ASM("ai/ai", func_00111738__3cAIi);
+#ifdef SKIP_ASM
+void cAI::func_00111738(int arg)
+{
+    if (D_00337C58->Unknown730->Unknown40) {
+        func_00191230(D_00337C58->Unknown730->Unknown40);
+        if (D_00337C58->Unknown730->Unknown40->Unknown4C) {
+            setAIState(AIS_ReplayEndRace);
+            return;
+        }
+    }
+    func_00111820(arg);
+    setAIState(AIS_EndRace);
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_001117F0);
+INCLUDE_ASM("ai/ai", func_001117F0__3cAI);
+#ifdef SKIP_ASM
+void cAI::func_001117F0()
+{
+    setAIState(AIS_EndLesson);
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_00111820);
+INCLUDE_ASM("ai/ai", func_00111820__3cAIi);
 
 INCLUDE_ASM("ai/ai", func_00112550);
 
@@ -36,12 +137,125 @@ INCLUDE_ASM("ai/ai", func_00112588);
 
 INCLUDE_ASM("ai/ai", func_00112594);
 
-INCLUDE_ASM("ai/ai", func_001125A0);
+INCLUDE_ASM("ai/ai", setAIState__3cAI8tAIState);
+#ifdef SKIP_ASM
+void cAI::setAIState(tAIState state)
+{
+    if (state != CurrentAIState) {
+        PreviousAIState = CurrentAIState;
+        PreviousAIStateHandler = CurrentAIStateHandler;
+        forceAIState(state);
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_001125C8);
+INCLUDE_ASM("ai/ai", forceAIState__3cAI8tAIState);
+#ifdef SKIP_ASM
+void cAI::forceAIState(tAIState state)
+{
+    switch (state) {
+    case AIS_PreRace:
+        CurrentAIState = AIS_PreRace;
+        AIStateName = "PreRace";
+        CurrentAIStateHandler = &PreRaceHandler;
+        break;
+    case AIS_StartRace:
+        CurrentAIState = AIS_StartRace;
+        AIStateName = "StartRace";
+        CurrentAIStateHandler = &StartRaceHandler;
+        break;
+    case AIS_Countdown:
+        CurrentAIState = AIS_Countdown;
+        AIStateName = "Countdown";
+        CurrentAIStateHandler = &CountdownHandler;
+        break;
+    case AIS_Race:
+        CurrentAIState = AIS_Race;
+        AIStateName = "Race";
+        CurrentAIStateHandler = &RaceHandler;
+        break;
+    case AIS_EndRace:
+        CurrentAIState = AIS_EndRace;
+        AIStateName = "EndRace";
+        CurrentAIStateHandler = &EndRaceHandler;
+        break;
+    case AIS_LoadLesson:
+        CurrentAIState = AIS_LoadLesson;
+        AIStateName = "LoadLesson";
+        CurrentAIStateHandler = &LoadLessonHandler;
+        break;
+    case AIS_PreLesson:
+        CurrentAIState = AIS_PreLesson;
+        AIStateName = "PreLesson";
+        CurrentAIStateHandler = &PreLessonHandler;
+        break;
+    case AIS_RestartLesson:
+        CurrentAIState = AIS_RestartLesson;
+        AIStateName = "RestartLesson";
+        CurrentAIStateHandler = &RestartLessonHandler;
+        break;
+    case AIS_SelectLesson:
+        CurrentAIState = AIS_SelectLesson;
+        AIStateName = "SelectLesson";
+        CurrentAIStateHandler = &SelectLessonHandler;
+        break;
+    case AIS_EndLesson:
+        CurrentAIState = AIS_EndLesson;
+        AIStateName = "EndLesson";
+        CurrentAIStateHandler = &EndLessonHandler;
+        break;
+    case AIS_ReplayEndRace:
+        CurrentAIState = AIS_ReplayEndRace;
+        AIStateName = "ReplayEndRace";
+        CurrentAIStateHandler = &ReplayEndRaceHandler;
+        break;
+    default:
+        CurrentAIStateHandler = 0;
+        AIStateName = 0;
+        CurrentAIState = AIS_Null;
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_001126F0);
+INCLUDE_ASM("ai/ai", unknownSlot1__3cAI);
+#ifdef SKIP_ASM
+void cAI::unknownSlot1()
+{
+    if (PreviousAIState != CurrentAIState) {
+        if (PreviousAIStateHandler != 0) {
+            PreviousAIStateHandler->OnLoseState(*this);
+        }
+        CurrentAIStateHandler->OnGainState(*this);
+        PreviousAIStateHandler = 0;
+        PreviousAIState = CurrentAIState;
+    }
+    CurrentAIStateHandler->OnUpdate(*this);
+    Tick++;
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_00112790);
+INCLUDE_ASM("ai/ai", writeToReplayFrame__3cAIP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAI::writeToReplayFrame(cBxReplayFrame* data)
+{
+    cAIState* state = this;
+    state->StateSize = 0x18;
+    state->StateMarker = 0xDEADBEF1;
+    data->write(reinterpret_cast<const char*>(state), 0x18);
+    data->func_0017D260();
+}
+#endif
 
-INCLUDE_ASM("ai/ai", func_001127E0);
+INCLUDE_ASM("ai/ai", readFromReplayFrame__3cAIP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cAI::readFromReplayFrame(cBxReplayFrame* data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cAIState*>(this)), 0x18);
+    data->func_0017D2A0();
+    tAIState state = CurrentAIState;
+    forceAIState(PreviousAIState);
+    PreviousAIStateHandler = CurrentAIStateHandler;
+    forceAIState(state);
+}
+#endif
