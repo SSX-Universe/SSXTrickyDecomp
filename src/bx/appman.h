@@ -98,6 +98,7 @@ public:
     void func_0017C358(cFE3D* value);
     int func_0017C3A0();
     void func_0017C118();
+    void func_0017B980(float value);
     void InitLocale();
 
     /* 0x030 */ char Unknown30[0x20];

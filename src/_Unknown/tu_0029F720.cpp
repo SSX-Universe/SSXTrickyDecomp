@@ -1,8 +1,21 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "fe3dstates_options.h"
+#endif
+#include "fe/fe3dstates_options.h"
+#include "realmem.h"
 
 INCLUDE_ASM("_Unknown/tu_0029F720", func_0029F720);
 
-INCLUDE_ASM("_Unknown/tu_0029F720", func_0029FB40);
+INCLUDE_ASM("_Unknown/tu_0029F720", func_0029FB40__17cFE3DStateOptions);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_0029FB40()
+{
+    func_0029EF50();
+    func_0029F430();
+    func_0029F5F0();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0029F720", func_0029FB70);
 
@@ -18,13 +31,122 @@ INCLUDE_ASM("_Unknown/tu_0029F720", func_002A8520);
 
 INCLUDE_ASM("_Unknown/tu_0029F720", func_002A8A30);
 
-INCLUDE_ASM("_Unknown/tu_0029F720", func_002A9208);
+INCLUDE_ASM("_Unknown/tu_0029F720", func_002717E8__17cFE3DStateOptions);
+#ifdef SKIP_ASM
+// 84.6%, see doc/problematic_functions.md
+void cFE3DStateOptions::func_002717E8()
+{
+    cFE3DState::func_002717E8();
+    tFE3DStateOptionsEntry* entry = Unknown80;
+    do {
+        entry->Unknown4 = 0;
+        entry->Unknown0 = 0;
+        entry++;
+    } while (entry < &Unknown80[5]);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0029F720", func_002A9258);
+INCLUDE_ASM("_Unknown/tu_0029F720", func_00274DF0__17cFE3DStateOptionsP10cFE3DState);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_00274DF0(cFE3DState* other)
+{
+    if (D_00337C58->Unknown734->Unknown06 == 0) {
+        cFE3DState::func_00274DF0(other);
+        if (Unknown78 != -1) {
+            Unknown80[Unknown78].Unknown4->unknownSlot4(1);
+        }
+        func_0029FB40();
+        if (other->func_00276430() == 0xD) {
+            func_00274BE0();
+        } else {
+            func_00262608(&D_00337C58->Unknown734->Unknown70);
+        }
+        func_002A9350(Unknown80[1].Unknown0->Unknown140);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0029F720", func_002A9350);
+INCLUDE_ASM("_Unknown/tu_0029F720", func_002A9350__17cFE3DStateOptionsPi);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_002A9350(int* selection)
+{
+    cFE3DStateOptionsItem* item = 0;
+    int value = *selection;
+    cFE3DStateOptionsMenu* menu = Unknown80[1].Unknown0;
+    if (value == 0xABCD1234) {
+        return;
+    }
+    if (value < 8) {
+        if (value >= 4) {
+            value = *menu->Unknown140;
+        }
+    }
+    switch (value) {
+    case 0:
+    case 2:
+        item = static_cast<cFE3DStateOptionsItem*>(menu->List.getByID(2));
+        break;
+    case 1:
+    case 3:
+        item = static_cast<cFE3DStateOptionsItem*>(menu->List.getByID(3));
+        break;
+    }
+    if (*item->Unknown114->Unknown140 == 6) {
+        UnknownC0[0]->unknownSlot4(1);
+        UnknownC0[1]->unknownSlot4(0);
+    } else {
+        UnknownC0[0]->unknownSlot4(0);
+        UnknownC0[1]->unknownSlot4(1);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0029F720", func_002A9488);
+INCLUDE_ASM("_Unknown/tu_0029F720", func_002A9488__17cFE3DStateOptions);
+#ifdef SKIP_ASM
+// 81.6%, see doc/problematic_functions.md
+void cFE3DStateOptions::func_002A9488()
+{
+    int group = 0;
+    do {
+        int count;
+        tFE3DStateOptionsLayout* table;
+        if (group == 0) {
+            count = 7;
+            table = D_003482C8;
+        } else if (group == 1) {
+            count = 9;
+            table = D_00348338;
+        } else if (group == 2) {
+            count = 7;
+            table = D_00348258;
+        }
+        float baseX = UnknownC0[group]->Unknown80.Vector.X;
+        float baseY = UnknownC0[group]->Unknown80.Vector.Y;
+        for (int i = 0; i < count; i++) {
+            cFE3DWidget* node = static_cast<cFE3DWidget*>(UnknownC0[group]->List.getByIndex(i));
+            node->unknownSlot39();
+            tFE3DStateOptionsLayout* row = &table[i];
+            node->func_002ACB20(t4Vector(baseX + row->X, baseY + row->Y, 0.0f, 1.0f));
+            int flags = row->Flags;
+            if (flags & 0x68) {
+                t4Vector size;
+                node->unknownSlot37(&size);
+                if (flags & 8) {
+                    node->unknownSlot13(t4Vector(-size.Vector.X, 0.0f, 0.0f, 0.0f));
+                } else if (flags & 0x20) {
+                    node->unknownSlot13(t4Vector(-size.Vector.X * 0.5f, 0.0f, 0.0f, 0.0f));
+                }
+                if (flags & 4) {
+                    node->unknownSlot13(t4Vector(0.0f, -size.Vector.Y, 0.0f, 0.0f));
+                } else if (flags & 0x40) {
+                    node->unknownSlot13(t4Vector(0.0f, -size.Vector.Y * 0.5f, 0.0f, 0.0f));
+                }
+            }
+        }
+        group++;
+    } while (group < 3);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0029F720", func_002A9720);
 
@@ -36,23 +158,105 @@ void func_002A9C50()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0029F720", func_002A9C58);
+INCLUDE_ASM("_Unknown/tu_0029F720", func_002764A0__17cFE3DStateOptions);
+#ifdef SKIP_ASM
+// 89.4%, see doc/problematic_functions.md
+cFE3DState* cFE3DStateOptions::func_002764A0()
+{
+    if (Unknown78 != 3) {
+        return 0;
+    }
+    int second;
+    int first;
+    switch (*Unknown80[3].Unknown0->Unknown140) {
+    case 0:
+        first = 1;
+        second = 1;
+        break;
+    case 1:
+        first = 1;
+        second = 0;
+        break;
+    case 2:
+        first = 0;
+        second = 0;
+        break;
+    }
+    return new ("cFEStateMCOverlay", 0x10) cFEStateMCOverlay(first, second);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0029F720", func_002A9D38);
 
-INCLUDE_ASM("_Unknown/tu_0029F720", func_002AA098);
+INCLUDE_ASM("_Unknown/tu_0029F720", func_002763B0__17cFE3DStateOptionsPCi);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_002763B0(const int* message)
+{
+    switch (Unknown78) {
+    case 0: {
+        tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
+        switch (message[0]) {
+        case 2:
+            object->unknownSlot42(getMessageFloat(message));
+            object->unknownSlot9(0x12);
+            break;
+        case 3:
+            object->unknownSlot46(getMessageFloat(message));
+            object->unknownSlot9(0x13);
+            break;
+        case 4:
+            object->unknownSlot50(getMessageFloat(message));
+            object->unknownSlot9(0x15);
+            break;
+        case 5:
+            object->unknownSlot52(getMessageFloat(message));
+            object->unknownSlot9(0x16);
+            break;
+        case 6:
+            object->unknownSlot44(getMessageFloat(message));
+            break;
+        }
+        break;
+    }
+    case 2:
+        if (message[0] == 5) {
+            D_00337C58->func_0017B980(getMessageFloat(message));
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0029F720", func_002AA1F8);
 
-INCLUDE_ASM("_Unknown/tu_0029F720", func_002AA5C0);
+INCLUDE_ASM("_Unknown/tu_0029F720", func_00275888__17cFE3DStateOptionsPCi);
 
-INCLUDE_ASM("_Unknown/tu_0029F720", func_002AA820);
+INCLUDE_ASM("_Unknown/tu_0029F720", func_00274F18__17cFE3DStateOptions);
+#ifdef SKIP_ASM
+// 93.4%, see doc/problematic_functions.md
+void cFE3DStateOptions::func_00274F18()
+{
+    cFE3DState::func_00274F18();
+    for (int i = 0; i < 5; i++) {
+        cFE3DWidget* widget = static_cast<cFE3DWidget*>(Unknown80[i].Unknown4->List.getByIndex(0));
+        t4Vector size;
+        widget->unknownSlot37(&size);
+        widget->func_002ACB20(t4Vector((640.0f - size.Vector.X) * 0.5f, widget->Unknown80.Vector.Y, 0.0f, 1.0f));
+    }
+    func_002A9488();
+    cFE3DStateOptionsMenu* menu = Unknown80[3].Unknown0;
+    t3Vector low;
+    t3Vector high;
+    menu->unknownSlot36(&low, &high);
+    menu->func_002ACB20(t4Vector((640.0f - (high.Vector.X - low.Vector.X)) * 0.5f, menu->Unknown80.Vector.Y, 0.0f, 1.0f));
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0029F720", func_002AA998);
 
 INCLUDE_ASM("_Unknown/tu_0029F720", func_002AAAB0);
 
-INCLUDE_ASM("_Unknown/tu_0029F720", func_002AAB58);
+INCLUDE_ASM("_Unknown/tu_0029F720", _$_17cFE3DStateOptions);
 
 INCLUDE_ASM("_Unknown/tu_0029F720", __tf17cFE3DStateOptions);
 

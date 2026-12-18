@@ -114,9 +114,25 @@ public:
     virtual void* onListNode(cListNode* pNode);
 };
 
-// A widget that holds a list of widgets (the retail class has 40 slots). Size 0x134.
+// A widget that holds a list of widgets (the retail class has 40 slots; the overrides below are the retail vtable's,
+// at slots 0, 1, 6-8, 10-13, 21, 28, 36 and 39, out-of-line in _Unknown/tu_00268940 and copied in every unit that
+// uses the class). Size 0x134.
 class cFE3DWGroup : public cFE3DWidget {
 public:
+    virtual ~cFE3DWGroup();
+    virtual void destroyListNode();
+    virtual void unknownSlot6();
+    virtual void unknownSlot7();
+    virtual void unknownSlot8();
+    virtual void unknownSlot10(int value);
+    virtual void unknownSlot11();
+    virtual void unknownSlot12();
+    virtual void unknownSlot13(const t4Vector& value);
+    virtual int unknownSlot21();
+    virtual int unknownSlot28(const int* message);
+    virtual void unknownSlot36(t3Vector* min, t3Vector* max);
+    virtual void unknownSlot39();
+
     /* 0x110 */ cList List;
 };
 
@@ -170,7 +186,7 @@ public:
     virtual void func_00276418();
     virtual void func_00275888(const int* message);
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002763B0();
+    virtual void func_002763B0(const int* message);
     virtual void func_002763A8();
     virtual void func_002763A0();
     virtual void func_002759A0(const int* message);
