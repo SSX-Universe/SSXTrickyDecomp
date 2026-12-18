@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,217 | 32.21% |
-| Partial | 304 | 4.42% |
-| Not started | 4,361 | 63.37% |
+| Matching | 2,224 | 32.32% |
+| Partial | 308 | 4.48% |
+| Not started | 4,350 | 63.21% |
 | **Total** | **6,882** | |
 
-Code matched: 120,496 of 1,607,104 bytes (7.50%).
+Code matched: 121,032 of 1,607,104 bytes (7.53%).
 
 Not counted above: 2,319 functions (549,152 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -35,7 +35,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `sound/bxaudio` | descriptive | 102 | 13 | 86 | 201 |
 | `ai/boarder` | descriptive | 83 | 22 | 117 | 222 |
 | `main/courseresolve_common` | descriptive | 93 | 9 | 11 | 113 |
-| `render/ps2graphicsman` |  | 69 | 22 | 114 | 205 |
+| `render/ps2graphicsman` |  | 76 | 26 | 103 | 205 |
 | `ui/uidef` |  | 81 | 4 | 32 | 117 |
 | `replay/replay` |  | 69 | 14 | 36 | 119 |
 | `util/bxps2memcard` |  | 72 | 2 | 9 | 83 |
@@ -2845,10 +2845,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `render/ps2graphicsman`
 
-69 matching, 22 partial, 114 not started (205 total)
+76 matching, 26 partial, 103 not started (205 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cPS2GraphicsMan::AddTexture(SHAPE const *, char const *, eGMTexLockType)` | Matching | 100.00% | 208 |
+| `cPS2GraphicsMan::AddTexture(char const *, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, eGMTexLockType)` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::DisableFilter` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::EnableFilter` | Matching | 100.00% | 16 |
 | `cPS2GraphicsMan::GS_ID` | Matching | 100.00% | 40 |
@@ -2862,18 +2864,26 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2GraphicsMan::GetScreenHeight` | Matching | 100.00% | 32 |
 | `cPS2GraphicsMan::GetScreenWidth` | Matching | 100.00% | 32 |
 | `cPS2GraphicsMan::GetTVDisplayFormat` | Matching | 100.00% | 8 |
+| `cPS2GraphicsMan::GetTextureHeight(int)` | Matching | 100.00% | 32 |
 | `cPS2GraphicsMan::GetTextureMan` | Matching | 100.00% | 8 |
+| `cPS2GraphicsMan::GetTextureWidth(int)` | Matching | 100.00% | 32 |
 | `cPS2GraphicsMan::GetView` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::GetViewportFOV` | Matching | 100.00% | 24 |
 | `cPS2GraphicsMan::GetViewportPerspective(float &, float &, float &)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::GetViewportWindow` | Matching | 100.00% | 80 |
 | `cPS2GraphicsMan::IsRenderIdle` | Matching | 100.00% | 32 |
 | `cPS2GraphicsMan::IsRenderReady` | Matching | 100.00% | 32 |
+| `cPS2GraphicsMan::IsZFormatCompatible(int, int)` | Matching | 100.00% | 96 |
+| `cPS2GraphicsMan::LockFrameToTexture(int, bool)` | Matching | 100.00% | 88 |
+| `cPS2GraphicsMan::OnDMAInterrupt` | Matching | 100.00% | 64 |
+| `cPS2GraphicsMan::OnGSInterrupt` | Matching | 100.00% | 72 |
+| `cPS2GraphicsMan::PageFlip(bool)` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::PopView` | Matching | 100.00% | 32 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 100.00% | 192 |
 | `cPS2GraphicsMan::PushViewport` | Matching | 100.00% | 136 |
 | `cPS2GraphicsMan::SetDisplayMode(int, int, int, int)` | Matching | 100.00% | 96 |
 | `cPS2GraphicsMan::SetLensFXCallBack(void (*)(void *), void *)` | Matching | 100.00% | 16 |
+| `cPS2GraphicsMan::SetMinFlipWait(int)` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
 | `cPS2GraphicsMan::SetShinyBoarder(bool)` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::SetTVDisplayFormat(tTVDisplayFormat const &)` | Matching | 100.00% | 48 |
@@ -2883,8 +2893,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cGridMesh::~cGridMesh(void)` | Matching | 100.00% | 40 |
 | `cPS2GraphicsMan::func_001DEB40(tGraphicsNode *, int)` | Matching | 100.00% | 144 |
 | `cPS2GraphicsMan::func_001DEC38(int)` | Matching | 100.00% | 184 |
-| `cPS2GraphicsMan::func_001E3FE0` | Matching | 100.00% | 72 |
-| `cPS2GraphicsMan::func_001E4060` | Matching | 100.00% | 64 |
 | `cPS2GraphicsMan::func_001E9378(int, int)` | Matching | 100.00% | 64 |
 | `cPS2GraphicsMan::func_001E93E8(int, int)` | Matching | 100.00% | 48 |
 | `cPS2GraphicsMan::func_001E9448` | Matching | 100.00% | 16 |
@@ -2898,7 +2906,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2GraphicsMan::func_001E9FC0` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::func_001E9FC8` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::func_001E9FD0` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::func_001E9FD8(int)` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::func_001E9FE0` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::func_001E9FF0` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::func_001E9FF8` | Matching | 100.00% | 16 |
@@ -2919,7 +2926,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_001EA2E8()` | Matching | 100.00% | 8 |
 | `func_001EA2F0()` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::SetDisplayMode(int)` | Partial | 99.41% | 136 |
-| `cPS2GraphicsMan::func_001E8F28(t4Vector const &)` | Partial | 97.73% | 176 |
+| `cPS2GraphicsMan::projOutCode(t4Vector const &)` | Partial | 97.73% | 176 |
 | `cPS2GraphicsMan::SetRGBScale(tRGB const &)` | Partial | 96.88% | 256 |
 | `cPS2GraphicsMan::SetScreenBrightness(float)` | Partial | 93.33% | 120 |
 | `cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat)` | Partial | 90.00% | 160 |
@@ -2927,7 +2934,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2GraphicsMan::GetRGBScale` | Partial | 89.06% | 256 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Partial | 86.36% | 88 |
 | `cPS2GraphicsMan::SetFilterBrightness(float)` | Partial | 85.62% | 64 |
+| `cPS2GraphicsMan::SetLightMats(tLightMats const &)` | Partial | 78.30% | 80 |
 | `cPS2GraphicsMan::func_001E91A0(unsigned char, int)` | Partial | 77.50% | 72 |
+| `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 77.26% | 280 |
 | `cPS2GraphicsMan::func_001E93B8(int, int)` | Partial | 76.67% | 48 |
 | `cPS2GraphicsMan::func_001E9418(int)` | Partial | 76.67% | 48 |
 | `cPS2GraphicsMan::func_001DEA88` | Partial | 74.17% | 184 |
@@ -2938,6 +2947,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2GraphicsMan::func_001E9338(int, int)` | Partial | 52.50% | 64 |
 | `cPS2GraphicsMan::PushView` | Partial | 23.17% | 72 |
 | `cPS2GraphicsMan::func_001E91E8(int)` | Partial | 20.52% | 336 |
+| `cPS2GraphicsMan::AddLockedFrameTexture(int, int, int)` | Partial | 17.50% | 32 |
+| `cPS2GraphicsMan::RenderThreadEntry(void *)` | Partial | 17.50% | 32 |
 | `cPS2GraphicsMan::IdentityView` | Partial | 0.00% | 56 |
 | `cPS2GraphicsMan::SetView(t4Matrix const &)` | Partial | 0.00% | 48 |
 
