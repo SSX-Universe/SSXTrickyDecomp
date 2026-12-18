@@ -218,6 +218,11 @@ More levers that matched partials here:
   qualify it to get the offset retail uses.
 - Bit-test accessors on a flag word match with `(f >> n) & 1`, `f & 1`, `(f & mask) == 0`, `f == 0`.
 - A `tVec4F` member assignment with a plain `operator=` gives retail's `ldl`/`ldr`/`sdl`/`sdr` pairs.
+- `object/railmannode` holds the code of about 20 node classes, most known only by a `c...NodeState` RTTI
+  entry; several constructors store vtables other than the ones RTTI attributes. Identify a function's class
+  (e.g. by its replay marker constant against the `c...NodeState` list in `__tf` order) before naming it.
+- `flags = cond ? flags | 1 : flags & ~1` gives `addiu -2` only with a signed `int` field; `unsigned` gives
+  `lui`/`ori`.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 1,918 | 27.91% |
-| Partial | 263 | 3.83% |
-| Not started | 4,690 | 68.26% |
+| Matching | 1,928 | 28.06% |
+| Partial | 268 | 3.90% |
+| Not started | 4,675 | 68.04% |
 | **Total** | **6,871** | |
 
-Code matched: 91,680 of 1,606,328 bytes (5.71%).
+Code matched: 92,560 of 1,606,328 bytes (5.76%).
 
 Not counted above: 2,330 functions (549,900 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -51,13 +51,13 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `fe/fe3dstates_character` | descriptive | 33 | 10 | 58 | 101 |
 | `fe/fe3danim` | descriptive | 40 | 2 | 30 | 72 |
 | `util/menu` |  | 35 | 4 | 155 | 194 |
+| `object/railmannode` |  | 30 | 8 | 168 | 206 |
 | `input/ps2pad` |  | 29 | 6 | 1 | 36 |
 | `bx/appman` |  | 31 | 1 | 25 | 57 |
 | `sound/crowdsys` |  | 19 | 9 | 4 | 32 |
 | `sound/streamsys` |  | 21 | 6 | 1 | 28 |
 | `ai/aistate` |  | 20 | 6 | 7 | 33 |
 | `_Unknown/tu_002AD250` | placeholder | 21 | 2 | 3 | 26 |
-| `object/railmannode` |  | 20 | 3 | 183 | 206 |
 | `render/ps2bezierman` |  | 17 | 4 | 4 | 25 |
 | `sound/bankmanager` |  | 17 | 3 | 0 | 20 |
 | `sound/speechsys` |  | 16 | 4 | 2 | 22 |
@@ -2539,10 +2539,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `object/railmannode`
 
-20 matching, 3 partial, 183 not started (206 total)
+30 matching, 8 partial, 168 not started (206 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cCamAnimPlayer::~cCamAnimPlayer(void)` | Matching | 100.00% | 88 |
+| `cRailManNode::cRailManNode(int, cBxReplayFrame *)` | Matching | 100.00% | 160 |
+| `cCrackedNode::expire(bool)` | Matching | 100.00% | 128 |
+| `cUVScrollNode::expire(bool)` | Matching | 100.00% | 96 |
 | `cUVScrollNode::func_00140398(int, float)` | Matching | 100.00% | 40 |
 | `func_00141188()` | Matching | 100.00% | 8 |
 | `func_00141190()` | Matching | 100.00% | 8 |
@@ -2552,20 +2556,31 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cCrackedNode::func_001433B8` | Matching | 100.00% | 32 |
 | `cCrackedNode::func_001457A0` | Matching | 100.00% | 8 |
 | `cCrackedNode::func_001457E8(int, void *)` | Matching | 100.00% | 32 |
+| `func_00145AE8()` | Matching | 100.00% | 64 |
 | `cEmitterNode::func_00147F28` | Matching | 100.00% | 8 |
+| `cCamAnimPlayer::func_00148550` | Matching | 100.00% | 16 |
 | `func_00148D20()` | Matching | 100.00% | 8 |
+| `cRailManNode::func_00148ED8(int)` | Matching | 100.00% | 152 |
 | `func_00149328()` | Matching | 100.00% | 8 |
 | `func_00149330()` | Matching | 100.00% | 8 |
+| `cCamAnimPlayer::func_00149338(float &) const` | Matching | 100.00% | 16 |
 | `func_001493C0()` | Matching | 100.00% | 8 |
 | `func_001493C8()` | Matching | 100.00% | 8 |
 | `func_001493D0()` | Matching | 100.00% | 8 |
 | `func_001493D8()` | Matching | 100.00% | 8 |
 | `func_001493E0()` | Matching | 100.00% | 8 |
+| `cCrackedNode::loseFocus` | Matching | 100.00% | 96 |
+| `cUVScrollNode::loseFocus` | Matching | 100.00% | 64 |
 | `cCrackedNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
 | `cRailManNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 64 |
+| `cRailManNode::~cRailManNode(void)` | Partial | 95.21% | 192 |
+| `func_00149198()` | Partial | 93.75% | 128 |
+| `cRailManNode::addRail(int, int)` | Partial | 91.35% | 296 |
 | `cRailManNode::cRailManNode(int)` | Partial | 84.21% | 112 |
 | `cUVScrollNode::func_00140048(int, float)` | Partial | 81.07% | 56 |
 | `cCrackedNode::signal(int, float)` | Partial | 79.38% | 64 |
+| `cCamAnimPlayer::func_00149348(t3Vector &) const` | Partial | 71.21% | 56 |
+| `cCamAnimPlayer::func_00149380(t4Vector &) const` | Partial | 49.31% | 64 |
 
 ### `object/scriptnode` (descriptive)
 
