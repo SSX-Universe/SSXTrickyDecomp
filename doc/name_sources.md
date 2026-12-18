@@ -234,3 +234,28 @@ with a `this` delta (`0xFFAC` = -0x54). The vtable data names each class's overr
 |---|---|---|---|
 | asm gap 0x22AAA0 + `tu_0022BC40` | `src/sound/icepick/worldtrigger.cpp` | SSX 3 path | holds SSX 3's `cWorldSound::GetAudioVolumeTriggers` (`func_0022BAF8`, same job), and its functions call `cWorldTriggerManager::HandleTrigger` as SSX 3's `worldtrigger.cpp` (`TriggerWorldAudio`, `TriggerGridAudioNode`) does; `func_0022BC40` is a float function the others call four times (SSX 3's `CalculateVolume` is the likely match, unconfirmed). In SSX 3 the file links after `worldtriggermanager`; here it links just before it. |
 
+## `object/railmannode` class mapping
+
+The unit is not one SSX 3 file: it holds the node classes SSX 3 spreads over `object/boostnode`, `fencenode`,
+`flagnode`, `debouncenode`, `meshanimnode`, `particlenode`, `counternode` and others, plus Tricky-only ones. RTTI
+names only four of them (`cRailManNode`, `cEmitterNode`, `cCrackedNode`, `cUVScrollNode`); the other classes'
+type-info functions (`func_00149270` ...) name themselves by the string they build, and each class's vtable sits in
+`.rodata` 0x36C510-0x36D870 in reverse code order (the vtable symbol is the type-info entry: `_vt$<Class>` at the
+address the constructor stores). Slots of RTTI's chains run on into the next class's vtable, so the owner of a
+slot is the nearest `__tf` entry before it in the chain (`doc/evidence/vtables_ntsc.tsv`). Bases are the `__tf`
+calls (all `cControllerNode` unless noted).
+
+| Tricky class | SSX 3 class (same job) | Evidence |
+| --- | --- | --- |
+| `cDebounceNode` (cControllerNode) | `cDebounceNode` | counts a life down in `update`, expires at 0; same read/write; Tricky has no type member |
+| `cRailManNode` | `cRailManNode` | already matched; `cRailNode` is the node that switches one rail |
+| `cRailNode`, `cTimerNode`, `cZBoostNode`, `cLapBoostNode`, `cRollerNode` | none (`cRollerModifier` is the nearest for the roller) | Tricky-only or reworked |
+| `cBoostNode` (`cTubeEndBoostNode` and `cRandomBoostNode` derive from it) | `cBoostNode` | state block with a `t4Vector` (16-aligned, so the state starts at 0x30) |
+| `cFenceNode`, `cFlagNode`, `cMeshAnimNode`, `cParticleNode`, `cCounterNode` | same names | same classes under `cControllerNode` instead of `cInstanceNode` |
+| `cTexFlipNode`, `cUVScrollNode`, `cUVScrollTexFlipNode`, `cTexFlip` (size 0x278, embedded in the nodes) | `cTexFlipModifier`, `cUVScrollModifier` | embedded `cTexFlip` has the vtable at 0x274 |
+| `cCrowdBoxNode`, `cTrickTriggerNode`, `cMovieNode`, `cCameraNode`, `cCollideEmitterNode`, `cEmitterNode` | none | Tricky-only (`cEmitterNode` and `cCollideEmitterNode` derive `cBxTypeObjNode`) |
+
+The earlier `cUVScrollNode::` names on `loseFocus`/`expire`/`func_00140398`/`func_00140048`/`func_00141198`/
+`func_001415A0`/`func_001419F8` and `cCrackedNode::func_001433B8` were wrong owners (they belong to `cRailNode`,
+`cTimerNode`, `cLapBoostNode`, `cRandomBoostNode`, `cTubeEndBoostNode`, `cTexFlipNode`) and were renamed.
+
