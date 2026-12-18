@@ -207,3 +207,6 @@ functions, including `MonitorTriggers` and the probable state reset `func_0022E3
 (three float triples in `.bss`). 0x22E4A0 duplicates midisys' pool-aware free, and 0x22E4E0 is called only from
 0x22E5A8 in the next unit; both are back in the asm gap `bx/text_0022E4A0`.
 
+Note: `func_001A8628`-`func_001A8678__14cScreenOverlay` are members (callers pass `this` in a0), but their class
+is assumed from their neighbour `func_001A8688__14cScreenOverlayi`, not proven; recheck when they are decompiled.
+

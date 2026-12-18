@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,195 | 31.89% |
-| Partial | 301 | 4.37% |
-| Not started | 4,386 | 63.73% |
+| Matching | 2,217 | 32.21% |
+| Partial | 304 | 4.42% |
+| Not started | 4,361 | 63.37% |
 | **Total** | **6,882** | |
 
-Code matched: 120,048 of 1,607,104 bytes (7.47%).
+Code matched: 120,496 of 1,607,104 bytes (7.50%).
 
 Not counted above: 2,319 functions (549,152 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -29,10 +29,10 @@ Only files with at least one Matching or Partial function are listed; the full b
 | File | Name | Matching | Partial | Not started | Total |
 |---|---|---|---|---|---|
 | `fe/fe3dwidgets` | descriptive | 167 | 5 | 82 | 254 |
+| `ui/overlayman` | descriptive | 112 | 19 | 166 | 297 |
 | `main/memcard` |  | 119 | 5 | 7 | 131 |
 | `util/menu` |  | 111 | 10 | 74 | 195 |
 | `sound/bxaudio` | descriptive | 102 | 13 | 86 | 201 |
-| `ui/overlayman` | descriptive | 90 | 16 | 191 | 297 |
 | `ai/boarder` | descriptive | 83 | 22 | 117 | 222 |
 | `main/courseresolve_common` | descriptive | 93 | 9 | 11 | 113 |
 | `render/ps2graphicsman` |  | 69 | 22 | 114 | 205 |
@@ -3504,10 +3504,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `ui/overlayman` (descriptive)
 
-90 matching, 16 partial, 191 not started (297 total)
+112 matching, 19 partial, 166 not started (297 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSaveOverlay::OnHighlightNextDevice` | Matching | 100.00% | 72 |
+| `cSaveOverlay::OnHighlightNextFile` | Matching | 100.00% | 72 |
+| `cSaveOverlay::OnHighlightPrevDevice` | Matching | 100.00% | 56 |
+| `cSaveOverlay::OnHighlightPrevFile` | Matching | 100.00% | 56 |
 | `cOverlayMan::~cOverlayMan(void)` | Matching | 100.00% | 160 |
 | `cLessonOverlay::~cLessonOverlay(void)` | Matching | 100.00% | 24 |
 | `cScreenOverlay::~cScreenOverlay(void)` | Matching | 100.00% | 40 |
@@ -3524,6 +3528,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPopFinishOverlay::cPopFinishOverlay(void)` | Matching | 100.00% | 56 |
 | `cPopAsyncLoadOverlay::cPopAsyncLoadOverlay(void)` | Matching | 100.00% | 56 |
 | `cLessonControllerOverlay::cLessonControllerOverlay(void)` | Matching | 100.00% | 56 |
+| `cPauseMenuOverlay::callbackWriteEnd` | Matching | 100.00% | 8 |
+| `cPauseMenuOverlay::callbackWriteUpdate(int)` | Matching | 100.00% | 8 |
 | `cOverlayMan::func_001A7758` | Matching | 100.00% | 80 |
 | `cOverlayMan::func_001A77A8` | Matching | 100.00% | 80 |
 | `cOverlayMan::func_001A77F8` | Matching | 100.00% | 80 |
@@ -3543,12 +3549,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cOverlayMan::func_001A7D18` | Matching | 100.00% | 48 |
 | `cOverlayMan::func_001A7D48` | Matching | 100.00% | 48 |
 | `func_001A82E0()` | Matching | 100.00% | 8 |
-| `func_001A8628()` | Matching | 100.00% | 16 |
-| `func_001A8638()` | Matching | 100.00% | 16 |
-| `func_001A8648()` | Matching | 100.00% | 16 |
-| `func_001A8658()` | Matching | 100.00% | 16 |
-| `func_001A8668()` | Matching | 100.00% | 16 |
-| `func_001A8678()` | Matching | 100.00% | 16 |
+| `cScreenOverlay::func_001A8628` | Matching | 100.00% | 16 |
+| `cScreenOverlay::func_001A8638` | Matching | 100.00% | 16 |
+| `cScreenOverlay::func_001A8648` | Matching | 100.00% | 16 |
+| `cScreenOverlay::func_001A8658` | Matching | 100.00% | 16 |
+| `cScreenOverlay::func_001A8668` | Matching | 100.00% | 16 |
+| `cScreenOverlay::func_001A8678` | Matching | 100.00% | 16 |
 | `cScreenOverlay::func_001A88F8` | Matching | 100.00% | 8 |
 | `cBackdropOverlay::func_001A88F8` | Matching | 100.00% | 120 |
 | `cPopAsyncLoadOverlay::func_001A88F8` | Matching | 100.00% | 16 |
@@ -3560,10 +3566,18 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_001B7068()` | Matching | 100.00% | 16 |
 | `func_001BA2F0()` | Matching | 100.00% | 16 |
 | `func_001BD308()` | Matching | 100.00% | 8 |
-| `func_001BE828()` | Matching | 100.00% | 8 |
-| `func_001BE830()` | Matching | 100.00% | 8 |
+| `cSelectNextEventOverlay::func_001BDA18(t4Vector const &)` | Matching | 100.00% | 24 |
+| `cSelectNextEventOverlay::func_001BDA30(int)` | Matching | 100.00% | 8 |
+| `cSelectNextEventOverlay::func_001BDA38` | Matching | 100.00% | 8 |
+| `cSelectNextVenueOverlay::func_001BDD88(int)` | Matching | 100.00% | 8 |
+| `cSelectNextVenueOverlay::func_001BDD90` | Matching | 100.00% | 8 |
+| `cPointDistributionOverlay::func_001BE0E0` | Matching | 100.00% | 8 |
+| `cPauseMenuOverlay::func_001BE848` | Matching | 100.00% | 8 |
+| `cPauseMenuOverlay::func_001BE850` | Matching | 100.00% | 8 |
 | `func_001BF558()` | Matching | 100.00% | 8 |
 | `func_001BF560()` | Matching | 100.00% | 8 |
+| `cSaveOverlay::func_001BFDE8` | Matching | 100.00% | 16 |
+| `cSaveOverlay::func_001BFDF8(int)` | Matching | 100.00% | 8 |
 | `cBackdropOverlay::func_001BFF68(void) const` | Matching | 100.00% | 16 |
 | `cScreenOverlay::func_001C0018(void) const` | Matching | 100.00% | 8 |
 | `cScreenOverlay::func_001C0020(int)` | Matching | 100.00% | 32 |
@@ -3597,6 +3611,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cScreenOverlay::func_001C01D0` | Matching | 100.00% | 8 |
 | `cScreenOverlay::func_001C01D8` | Matching | 100.00% | 8 |
 | `cScreenOverlay::func_001C01E0` | Matching | 100.00% | 8 |
+| `cSaveOverlay::func_001D3A48` | Matching | 100.00% | 8 |
+| `cSaveOverlay::func_001D3A50` | Matching | 100.00% | 8 |
+| `cSaveOverlay::func_001D3A58` | Matching | 100.00% | 8 |
+| `cPauseMenuOverlay::func_001D3AE0` | Matching | 100.00% | 8 |
+| `cPauseMenuOverlay::func_001D3AF8` | Matching | 100.00% | 8 |
+| `cSelectNextEventOverlay::func_001D3AF8` | Matching | 100.00% | 8 |
+| `cPointDistributionOverlay::func_001D3AF8` | Matching | 100.00% | 8 |
+| `cSaveOverlay::func_001D3B00` | Matching | 100.00% | 32 |
 | `cOverlayMan::update` | Matching | 100.00% | 96 |
 | `cBackdropOverlay::func_001A89B0(float, int)` | Partial | 94.76% | 296 |
 | `cBackdropOverlay::func_001A8AD8(float, int)` | Partial | 94.74% | 152 |
@@ -3608,12 +3630,15 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBackdropOverlay::func_001A8B70(int)` | Partial | 92.31% | 104 |
 | `cCountdownOverlay::func_001C0050(int)` | Partial | 92.31% | 104 |
 | `cCountdownOverlay::func_001A88F8` | Partial | 91.94% | 248 |
+| `cSaveOverlay::cSaveOverlay(int)` | Partial | 91.08% | 240 |
 | `cBackdropOverlay::func_001A8E10` | Partial | 85.86% | 280 |
 | `cPopFinishOverlay::func_001C0050(int)` | Partial | 84.29% | 56 |
 | `cScreenOverlay::func_001A87A0(int)` | Partial | 83.35% | 344 |
 | `cScreenOverlay::func_001A8688(int)` | Partial | 82.11% | 280 |
 | `cScreenOverlay::func_001A7878(int)` | Partial | 77.78% | 72 |
+| `cSelectNextVenueOverlay::~cSelectNextVenueOverlay(void)` | Partial | 67.41% | 464 |
 | `cScreenOverlay::func_001A7DB8(int)` | Partial | 64.54% | 184 |
+| `cSaveOverlay::~cSaveOverlay(void)` | Partial | 64.18% | 264 |
 
 ### `ui/uidef`
 
