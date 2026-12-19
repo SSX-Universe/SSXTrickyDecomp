@@ -256,7 +256,7 @@ void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textu
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_001C1F50);
+INCLUDE_ASM("render/bxps2tex", func_001C1F50__10cPS2TexManiiii);
 
 INCLUDE_ASM("render/bxps2tex", func_001C3348__10cPS2TexMan);
 #ifdef SKIP_ASM
@@ -775,7 +775,7 @@ void cPS2DrawStateMan::func_001C4EE8(tPS2DrawState* state)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_001C4F28__16cPS2DrawStateManiiPUli);
+INCLUDE_ASM("render/bxps2tex", func_001C4F28__16cPS2DrawStateManPUlT1i);
 
 INCLUDE_ASM("render/bxps2tex", func_001C4FE0__16cPS2DrawStateManRPUl);
 

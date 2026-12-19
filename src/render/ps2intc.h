@@ -1,0 +1,13 @@
+#ifndef RENDER_PS2INTC_H
+#define RENDER_PS2INTC_H
+
+// The EE interrupt and DMA handler table (SSX 3's cPS2IntC; the instance there is gPS2IntC, here the retail
+// symbol D_0033D7B0). Only what decompiled code uses is declared.
+class cPS2IntC {
+public:
+    void func_001C09C8(); // empty on the PS2 (SSX 3's func_00361F90; cPS2GraphicsMan's frame hand-over calls it)
+};
+
+extern cPS2IntC D_0033D7B0;
+
+#endif /* RENDER_PS2INTC_H */

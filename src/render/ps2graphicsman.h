@@ -4,13 +4,18 @@
 #include "common.h"
 #include "math/vector.h"
 #include "math/matrix.h"
+#include "math/vector2.h"
 
 class cPS2TexMan;
+class cPS2DrawStateMan;
+class cPS2GraphicsMan;
+class tPS2DrawState;
 class cFont;
 class cGridMesh;
-struct t2Vector;
 struct tARGB;
 struct tBxVertex;
+struct tInstanceRecord;
+struct tMaterialBlockRecord;
 
 // How the picture is fitted to the TV (SSX 3's, from the PSP names).
 enum GMDisplayFormat {
@@ -111,19 +116,32 @@ struct tRGB {
     /* 0x08 */ float B;
 };
 
-// An object a graphics node owns, deleted through its virtual destructor.
-class tGraphicsNodeObject {
-public:
-    virtual ~tGraphicsNodeObject();
-};
-
 // One node of the manager's four-list pool (0x14 bytes). List 3 is the unlinked state.
 struct tGraphicsNode {
     /* 0x00 */ tGraphicsNode* Next;
     /* 0x04 */ tGraphicsNode* Prev;
-    /* 0x08 */ tGraphicsNodeObject* Object;
+    /* 0x08 */ cGridMesh* Object; // deleted through its virtual destructor
     /* 0x0C */ int ListIndex;
     /* 0x10 */ unsigned int Unknown10;
+};
+
+// A material (SSX 3's tMaterial; only the texture id is known). Size unknown.
+struct tMaterialRecord {
+    /* 0x0 */ short m_sTexture;
+};
+
+// A block of materials (SSX 3's tMaterialBlockRecord): the first material is all that decompiled code reads.
+struct tMaterialBlockRecord {
+    /* 0x0 */ int Unknown00;
+    /* 0x4 */ tMaterialRecord* FirstMaterial;
+};
+
+// One strip of a grid mesh's packed vertex data (SSX 3's, unnamed there). Size 0x10.
+struct tGridStrip {
+    /* 0x0 */ int cnt;
+    /* 0x4 */ short* Verts; // 16-bit fixed point
+    /* 0x8 */ short* Uvs; // 4.12 fixed point
+    /* 0xC */ short* Colours;
 };
 
 // The grid mesh base class (vtable pointer at 0). Only the destructor is declared.
@@ -135,33 +153,46 @@ public:
 // The PS2 grid mesh. Only what the destructor uses is declared.
 class cPS2GridMesh : public cGridMesh {
 public:
+    cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags);
     virtual ~cPS2GridMesh();
 
-    /* 0x04 */ char Unknown04[0x20];
-    /* 0x24 */ char* Unknown24; // an array the mesh owns
+    virtual bool IsOk(); // slot 1 (SSX 3's name and slot)
+    virtual void Update(t3Vector* verts); // slot 2 (SSX 3's, packs the vertices into the buffer not in use)
+    virtual void Update(t2Vector* uvs); // slot 3 (the same for the UVs)
+    virtual void Update(t3Vector* verts, t3Vector* colours); // slot 4 (the vertices and their colours)
+    virtual void func_001E6AD8(); // slot 5
+    virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix); // slot 6 (SSX 3's: renders with the first material's texture)
+    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix); // slot 7
+
+    // Unnamed, SSX 3's names (this is unused here: the scales are constants).
+    void PackUv(short* uvs, int index, const t2Vector& uv); // packs a UV to 4.12 fixed point
+    void PackColour(short* colours, int index, const t3Vector& colour); // packs a colour to 16-bit fixed point (SSX 3's name; Tricky's takes three floats)
+    void PackVertex(short* verts, int index, const t3Vector& pos); // packs a vertex to 16-bit fixed point (Update(verts) calls it)
+
+    /* 0x04 */ char Unknown04[0x1C];
+    /* 0x20 */ unsigned short m_iWidth; // SSX 3's name
+    /* 0x22 */ unsigned short m_iHeight;
+    /* 0x24 */ char* Unknown24; // an array the mesh owns (SSX 3's m_pMem)
+    /* 0x28 */ int m_ActiveHandle; // the strip buffer last handed to the GS; the other one is updated (SSX 3's name)
+    /* 0x2C */ int m_bUpdate; // set once a buffer has new data
+    /* 0x30 */ char Unknown30[0xC];
+    /* 0x3C */ tGridStrip* Strips[2]; // the two strip buffers (descriptive name)
+    /* 0x44 */ int m_iNumStrip; // height - 1
+    /* 0x48 */ int m_iStripLen; // width * 2
+    /* 0x4C */ cPS2GraphicsMan* m_pGfxMan;
+    /* 0x50 */ bool mbOK; // IsOk returns it
+    /* 0x54 */ tGraphicsNode* Unknown54; // the node in the graphics manager's pool that DeleteGridMesh frees
 };
 
-// The draw state the manager keeps in a stack (Tricky's, 0x1C bytes; SSX 3's is 0x14). Only the fields used by
-// decompiled code are named.
-struct tDrawState {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ unsigned short Unknown04;
-    /* 0x06 */ short Unknown06;
-    /* 0x08 */ short Unknown08;
-    /* 0x0A */ short Unknown0A;
-    /* 0x0C */ unsigned char Unknown0C;
-    /* 0x0D */ unsigned char Unknown0D;
-    /* 0x0E */ unsigned char Unknown0E;
-    /* 0x0F */ unsigned char Unknown0F;
-    /* 0x10 */ unsigned char Unknown10;
-    /* 0x11 */ unsigned char Unknown11;
-    /* 0x12 */ unsigned char Unknown12;
-    /* 0x13 */ unsigned char Unknown13;
-    /* 0x14 */ unsigned char Unknown14;
-    /* 0x15 */ unsigned char Unknown15;
-    /* 0x16 */ unsigned char Unknown16;
-    /* 0x17 */ unsigned char Unknown17;
-    /* 0x18 */ void* Unknown18; // kept across a push of the draw state
+// The draw state the manager keeps in a stack (Tricky's, 0x1C bytes; SSX 3's is 0x14) is the draw state manager's.
+typedef tPS2DrawState tDrawState;
+
+// A window in whole pixels (SSX 3's name).
+struct tScissorRect {
+    /* 0x0 */ unsigned short X;
+    /* 0x2 */ unsigned short Y;
+    /* 0x4 */ unsigned short W;
+    /* 0x6 */ unsigned short H;
 };
 
 // The two lighting matrices SetLightMats takes (SSX 3's name; no other member known).
@@ -207,7 +238,7 @@ public:
     virtual void SetScreenClearColour(const tRGB& colour);     // slot 12
     virtual bool IsRenderReady();                              // slot 13
     virtual bool IsRenderIdle();                               // slot 14
-    virtual void func_001DD4F0(); // slot 15 (signature unknown, declared to keep the vtable order)
+    virtual void DrawFrame(); // slot 15 (SSX 3's: hands the finished frame to the render thread)
     virtual void PushViewport();                               // slot 16
     virtual void PopViewport();                                // slot 17
     virtual void SetViewportWindow(float x, float y, float w, float h); // slot 18
@@ -255,7 +286,7 @@ public:
     virtual unsigned char func_001E9448();                     // slot 58
     virtual void func_001E9418(int value);                     // slot 59
     virtual void func_001E93E8(int value, int value2);         // slot 60
-    virtual void func_001E9378(int value, int selector);       // slot 61
+    virtual void SetTexture(int textureId, unsigned int context); // slot 61 (SSX 3's: sets one of the two texture ids)
     virtual void func_001E9338(int value, int selector);       // slot 62
     virtual void func_001E91E8(int mode);                      // slot 63
     virtual unsigned char func_001EA008();                     // slot 64
@@ -281,7 +312,10 @@ public:
     virtual void func_001E1E68(); // slot 81 (signature unknown, declared to keep the vtable order)
     virtual void func_001EA300(); // slot 82 (signature unknown, declared to keep the vtable order)
     virtual void func_001EA2F8(); // slot 83 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E1F70(); // slot 84 (signature unknown, declared to keep the vtable order)
+    // slot 84 (SSX 3's, same job: builds the net matrix when stale, clips the instance, queues its meshes; Tricky's has no
+    // alpha argument. The caller in object/railmannode passes (instance, materials, node, node + 0x40, 0, 0)).
+    virtual void RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
+                             const t4Matrix& transform, const t4Matrix* animMats, const t4Matrix* animMats2, int flags);
     virtual void func_001E2948(); // slot 85 (signature unknown, declared to keep the vtable order)
     virtual void SetShinyBoarder(bool shiny);                  // slot 86
     virtual void func_001E9068(); // slot 87 (signature unknown, declared to keep the vtable order)
@@ -300,6 +334,7 @@ public:
     virtual void func_001DF2D8(); // slot 100 (signature unknown, declared to keep the vtable order)
     virtual void func_001DF120(); // slot 101 (signature unknown, declared to keep the vtable order)
     void func_001E93B8(int value, int value2);
+    void func_001E88C8(); // sends the draw state manager what changed in the current draw state
     void SetScreenBrightness(float brightness);
     int GetBufferBlocks(int width, int height, int psm, int zpsm); // GS memory for the buffers, in blocks
     bool IsZFormatCompatible(int frameFormat, int zFormat);
@@ -334,6 +369,7 @@ public:
     // Out-of-line copies of inline members (no vtable slot).
     int GS_ID();
     int GS_Revision();
+    int WaitVSync(); // waits for the next vertical sync, returns the field
     int GetCurrentField(); // the GS status register's FIELD bit
     void EnableFilter();
     void DisableFilter();
@@ -355,9 +391,11 @@ public:
     /* 0x474 */ int mDrawStateDirty;
     /* 0x478 */ int mDrawStateDirty2;
     /* 0x47C */ cPS2TexMan* mTexMan;
-    /* 0x480 */ void* Unknown480;
+    /* 0x480 */ cPS2DrawStateMan* mDrawStateMan;
     /* 0x484 */ void* Unknown484;
-    /* 0x488 */ char Unknown488[0x1B8];
+    /* 0x488 */ char Unknown488[0x188];
+    /* 0x610 */ tScissorRect Scissor;
+    /* 0x618 */ char Unknown618[0x28];
     /* 0x640 */ int Unknown640;
     /* 0x644 */ int Unknown644;
     /* 0x648 */ int Unknown648;
@@ -370,21 +408,26 @@ public:
     /* 0x678 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
     /* 0x67C */ float FilterBrightness;  // clamped to 0..2
     /* 0x680 */ unsigned long* VifPtr; // where the next packet goes
-    /* 0x684 */ char Unknown684[0xC];
+    /* 0x684 */ unsigned long* VifBuff; // the start of the current packet buffer
+    /* 0x688 */ int Unknown688;
+    /* 0x68C */ unsigned int VifBuffBase; // the packet buffers, 0x198F80 bytes each
     /* 0x690 */ int CurrentVifBuf;
-    /* 0x694 */ char Unknown694[0xC];
-    /* 0x6A0 */ int Unknown6A0;
+    /* 0x694 */ unsigned long* ActiveVifHead; // the packet chain's head tag, ended before the DMA kick (descriptive name)
+    /* 0x698 */ unsigned int FrameWidth; // the frame buffer's width in pixels (SSX 3's name)
+    /* 0x69C */ unsigned int FrameHeight;
+    /* 0x6A0 */ unsigned int mFramePSM; // the frame buffer's PSM (SSX 3's name)
     /* 0x6A4 */ char Unknown6A4[0xC];
-    /* 0x6B0 */ int Unknown6B0;
+    /* 0x6B0 */ unsigned int FrameBufferWidth; // in 64 pixel units (SSX 3's name)
     /* 0x6B4 */ char Unknown6B4[0x10];
     /* 0x6C4 */ int Unknown6C4;
-    /* 0x6C8 */ char Unknown6C8[0xC];
+    /* 0x6C8 */ char Unknown6C8[0x8];
+    /* 0x6D0 */ unsigned int FrameBufferPage; // the frame buffer's base (SSX 3's name)
     /* 0x6D4 */ int Unknown6D4;
     /* 0x6D8 */ volatile int KickState;
     /* 0x6DC */ volatile int VifBufState[2];
-    /* 0x6E4 */ int ActiveVifBuf; // the packet buffer being sent (RunDmaKickThread)
-    /* 0x6E8 */ int ReadyVifBuf; // the packet buffer queued next
-    /* 0x6EC */ unsigned int ReadyVifChain; // its packet chain start
+    /* 0x6E4 */ volatile int ActiveVifBuf; // the packet buffer being sent (RunDmaKickThread)
+    /* 0x6E8 */ volatile int ReadyVifBuf; // the packet buffer queued next
+    /* 0x6EC */ unsigned long* ReadyVifChain; // its packet chain start
     /* 0x6F0 */ int MinFlipWait; // GS interrupts to wait for while KickState is 4
     /* 0x6F4 */ int FlipWaitCount; // GS interrupts counted so far
     /* 0x6F8 */ int IntcHandlerId; // the GS interrupt handler
@@ -392,7 +435,11 @@ public:
     /* 0x700 */ int SemaId; // signalled from the interrupt handlers
     /* 0x704 */ int FrameSemaId; // a semaphore guarding the frame hand-over
     /* 0x708 */ int ThreadId; // the render thread
-    /* 0x70C */ char Unknown70C[0x1018];
+    /* 0x70C */ char Unknown70C[0x1008];
+    /* 0x1714 */ int Unknown1714; // four values the texture manager is set up with (func_001E1090)
+    /* 0x1718 */ int Unknown1718;
+    /* 0x171C */ int Unknown171C;
+    /* 0x1720 */ int Unknown1720;
     /* 0x1724 */ unsigned int ScreenClearColour; // 0x00BBGGRR
     /* 0x1728 */ char Unknown1728[0x88];
     /* 0x17B0 */ t4Vector ScreenMin;

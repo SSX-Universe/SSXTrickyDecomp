@@ -2,6 +2,8 @@
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
 #include "eekernel.h"
+#include "realmem.h"
+#include "render/ps2intc.h"
 #include <stdio.h>
 
 // Clamps value to low..high.
@@ -146,7 +148,28 @@ void cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat format)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DD4F0);
+INCLUDE_ASM("render/ps2graphicsman", DrawFrame__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// 96.5%, see doc/problematic_functions.md
+void cPS2GraphicsMan::DrawFrame()
+{
+    unsigned long* chain = VifPtr;
+    mDrawStateMan->func_001C4FE0(VifPtr);
+    WaitSema(FrameSemaId);
+    ReadyVifBuf = CurrentVifBuf;
+    ReadyVifChain = chain;
+    VifBufState[ReadyVifBuf] = 2;
+    SignalSema(FrameSemaId);
+    SignalSema(SemaId);
+    CurrentVifBuf = !CurrentVifBuf;
+    VifPtr = VifBuff = reinterpret_cast<unsigned long*>(VifBuffBase + CurrentVifBuf * 0x198F80);
+    func_001E9628();
+    mDrawStateMan->func_001C41A0();
+    mTexMan->func_001C3348();
+    D_0033D7B0.func_001C09C8();
+    func_001DEC38(0);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorT2T2RC5tARGB);
 
@@ -240,8 +263,40 @@ void cPS2GraphicsMan::func_001DEC38(int force)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", CreateGridMesh__15cPS2GraphicsManiii);
+#ifdef SKIP_ASM
+// With flag 0x20000000 a mesh that didn't set itself up is deleted and none is returned.
+cGridMesh* cPS2GraphicsMan::CreateGridMesh(int width, int height, int flags)
+{
+    if (ListCounts[0] == 0) {
+        return 0;
+    }
+    cPS2GridMesh* mesh = new ("cPS2GridMesh", flags) cPS2GridMesh(width, height, this, flags);
+    if (flags & 0x20000000) {
+        if (!mesh) {
+            return 0;
+        }
+        if (!mesh->IsOk()) {
+            delete mesh;
+            return 0;
+        }
+    }
+    tGraphicsNode* node = ListHeads[0];
+    node->Object = mesh;
+    mesh->Unknown54 = node;
+    node->Unknown10 = 0;
+    func_001DEB40(node, 1);
+    return mesh;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", DeleteGridMesh__15cPS2GraphicsManP9cGridMesh);
+#ifdef SKIP_ASM
+int cPS2GraphicsMan::DeleteGridMesh(cGridMesh* mesh)
+{
+    func_001DEB40(static_cast<cPS2GridMesh*>(mesh)->Unknown54, 2);
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DEE80);
 
@@ -402,11 +457,29 @@ float cPS2GraphicsMan::GetScreenBrightness()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1088);
+INCLUDE_ASM("render/ps2graphicsman", func_001E1088__15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001E1088(int value)
+{
+    mTexMan->func_001C3480(value);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1090);
+INCLUDE_ASM("render/ps2graphicsman", func_001E1090__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001E1090()
+{
+    mTexMan->func_001C1F50(Unknown1714, Unknown1718, Unknown171C, Unknown1720);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E10B0);
+INCLUDE_ASM("render/ps2graphicsman", func_001E10B0__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001E10B0()
+{
+    mTexMan->func_001C3560();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", AddTexture__15cPS2GraphicsManPC5SHAPEPCc14eGMTexLockType);
 #ifdef SKIP_ASM
@@ -465,6 +538,35 @@ bool cPS2GraphicsMan::LockFrameToTexture(int textureId, bool flag)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", RestoreFrameLock__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Points the GS back at the frame buffer.
+bool cPS2GraphicsMan::RestoreFrameLock()
+{
+    unsigned long* start = VifPtr;
+    start[0] = 0x10000005;
+    start[1] = 0;
+    start[2] = 0x1300000000000000;
+    start[3] = 0x5000000400000000;
+    start[4] = 0x1000000000008003;
+    start[5] = 0xE;
+    // FRAME_1: FBP, FBW, PSM
+    start[6] = static_cast<unsigned long>(FrameBufferPage) | (static_cast<unsigned long>(FrameBufferWidth) << 16) |
+               (static_cast<unsigned long>(mFramePSM) << 24);
+    start[7] = 0x4C;
+    // SCISSOR_1: the scissor
+    start[8] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
+               (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
+    start[9] = 0x40;
+    // XYOFFSET_1: the frame centred on the GS's 2048 origin
+    start[10] = static_cast<unsigned long>((0x800 - (FrameWidth >> 1)) << 4) |
+                (static_cast<unsigned long>((0x800 - (FrameHeight >> 1)) << 4) << 32);
+    start[11] = 0x18;
+    unsigned long* end = start + 12;
+    VifPtr = end + 2;
+    AddDMAToWorld(start, end, true);
+    return false;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", AddLockedFrameTexture__15cPS2GraphicsManiii);
 #ifdef SKIP_ASM
@@ -476,6 +578,18 @@ void cPS2GraphicsMan::AddLockedFrameTexture(int width, int height, int texelForm
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", ShadowClearLockTexture__15cPS2GraphicsManiRC5tARGB);
+#ifdef SKIP_ASM
+// Fills a locked texture with a colour.
+void cPS2GraphicsMan::ShadowClearLockTexture(int textureId, const tARGB& colour)
+{
+    unsigned long* start = VifPtr;
+    SetTexture(textureId, 0);
+    mTexMan->AddClearPacket(textureId, colour, VifPtr);
+    unsigned long* end = VifPtr;
+    VifPtr += 2;
+    AddDMAToWorld(start, end, true);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetTextureWidth__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
@@ -505,7 +619,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E1EC8);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E1F28);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E1F70);
+INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC15tInstanceRecordPC20tMaterialBlockRecordRC8t4MatrixPC8t4MatrixT4i);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E2948);
 
@@ -565,6 +679,16 @@ bool cPS2GraphicsMan::IsFrameReady()
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E40F0__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+bool cPS2GraphicsMan::func_001E40F0()
+{
+    if (KickState != 0) {
+        return false;
+    }
+    func_001DEC38(1);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", RenderThreadEntry__15cPS2GraphicsManPv);
 #ifdef SKIP_ASM
@@ -576,6 +700,40 @@ void cPS2GraphicsMan::RenderThreadEntry(void* arg)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", RunDmaKickThread__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// 84%, see doc/problematic_functions.md
+void cPS2GraphicsMan::RunDmaKickThread()
+{
+    for (;;) {
+        WaitSema(SemaId);
+        WaitSema(FrameSemaId);
+        if (KickState == 5) {
+            VifBufState[ActiveVifBuf] = 0;
+            KickState = 0;
+            FlipDisplayBuffers(true, false);
+        }
+        if (KickState == 0 && VifBufState[ReadyVifBuf] == 2) {
+            ActiveVifBuf = ReadyVifBuf;
+            VifBufState[ActiveVifBuf] = 3;
+            KickState = 1;
+            FlushCache(0);
+            *reinterpret_cast<volatile int*>(0x10009030) = reinterpret_cast<int>(ReadyVifChain); // D1_TADR
+            *reinterpret_cast<volatile int*>(0x10009000) = 0x185;
+        } else if (KickState == 2) {
+            ActiveVifHead[0] = 0x70000000;
+            ActiveVifHead[1] = 0;
+            if (m_lensFxCallback) {
+                m_lensFxCallback(m_lensFxCallbackArg);
+            }
+            KickState = 3;
+            FlushCache(0);
+            *reinterpret_cast<volatile int*>(0x10009030) = reinterpret_cast<int>(ActiveVifHead);
+            *reinterpret_cast<volatile int*>(0x10009000) = 0x185;
+        }
+        SignalSema(FrameSemaId);
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", FlipDisplayBuffers__15cPS2GraphicsManbb);
 
@@ -585,7 +743,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E4EB8);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E50D8);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E64D8);
+INCLUDE_ASM("render/ps2graphicsman", __12cPS2GridMeshiiP15cPS2GraphicsMani);
 
 INCLUDE_ASM("render/ps2graphicsman", _$_9cGridMesh);
 #ifdef SKIP_ASM
@@ -602,17 +760,106 @@ cPS2GridMesh::~cPS2GridMesh()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E66E8);
+INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3Vector);
+#ifdef SKIP_ASM
+// 53%, see doc/problematic_functions.md
+// Packs each strip's two rows of vertices, interleaved, into the buffer not in use.
+void cPS2GridMesh::Update(t3Vector* verts)
+{
+    int buffer = m_ActiveHandle == 0;
+    for (int strip = 0; strip < m_iNumStrip; strip++) {
+        int width = m_iWidth;
+        tGridStrip* pAStrip = &Strips[buffer][strip];
+        int row = strip * width;
+        int nextRow = row + width;
+        int k = 0;
+        int i = 0;
+        if (i < m_iWidth) {
+            do {
+                PackVertex(pAStrip->Verts, k, verts[row]);
+                PackVertex(pAStrip->Verts, k + 1, verts[nextRow]);
+                k += 2;
+                row++;
+                nextRow++;
+                i++;
+            } while (i < m_iWidth);
+        }
+    }
+    m_bUpdate = 1;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E6820);
+INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t2Vector);
+#ifdef SKIP_ASM
+// 64.5%, see doc/problematic_functions.md
+// As Update(t3Vector*), for the UVs.
+void cPS2GridMesh::Update(t2Vector* uvs)
+{
+    int buffer = m_ActiveHandle == 0;
+    for (int strip = 0; strip < m_iNumStrip; strip++) {
+        int width = m_iWidth;
+        tGridStrip* pAStrip = &Strips[buffer][strip];
+        int row = strip * width;
+        int nextRow = row + width;
+        int k = 0;
+        int i = 0;
+        if (i < m_iWidth) {
+            do {
+                PackUv(pAStrip->Uvs, k, uvs[row]);
+                PackUv(pAStrip->Uvs, k + 1, uvs[nextRow]);
+                k += 2;
+                row++;
+                nextRow++;
+                i++;
+            } while (i < m_iWidth);
+        }
+    }
+    m_bUpdate = 1;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E6950);
+INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorT1);
+#ifdef SKIP_ASM
+// 54.9%, see doc/problematic_functions.md
+// Packs each strip's two rows of vertices and colours, interleaved, into the buffer not in use.
+void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours)
+{
+    int buffer = m_ActiveHandle == 0;
+    for (int strip = 0; strip < m_iNumStrip; strip++) {
+        int width = m_iWidth;
+        tGridStrip* pAStrip = &Strips[buffer][strip];
+        int row = strip * width;
+        int nextRow = row + width;
+        int k = 0;
+        int i = 0;
+        if (i < m_iWidth) {
+            do {
+                PackColour(pAStrip->Colours, k, colours[row]);
+                PackVertex(pAStrip->Verts, k, verts[row]);
+                PackColour(pAStrip->Colours, k + 1, colours[nextRow]);
+                PackVertex(pAStrip->Verts, k + 1, verts[nextRow]);
+                k += 2;
+                row++;
+                nextRow++;
+                i++;
+            } while (i < m_iWidth);
+        }
+    }
+    m_bUpdate = 1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E6AD8);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E6DF8);
+INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixPC20tMaterialBlockRecordP8t4Matrix);
+#ifdef SKIP_ASM
+void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix)
+{
+    Render(instanceMatrix, materials->FirstMaterial->m_sTexture, textureMatrix);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E6E28);
+INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixiP8t4Matrix);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E7298);
 
@@ -629,11 +876,39 @@ void cPS2GraphicsMan::SetLensFXCallBack(void (*callback)(void* data), void* data
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E7AC0);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E7CF8);
+INCLUDE_ASM("render/ps2graphicsman", PackUv__12cPS2GridMeshPsiRC8t2Vector);
+#ifdef SKIP_ASM
+// 93.7%, see doc/problematic_functions.md
+void cPS2GridMesh::PackUv(short* uvs, int index, const t2Vector& uv)
+{
+    uvs[index * 2 + 0] = static_cast<int>(uv.Vector.X * 4096.0f);
+    uvs[index * 2 + 1] = static_cast<int>(uv.Vector.Y * 4096.0f);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E7D38);
+INCLUDE_ASM("render/ps2graphicsman", PackColour__12cPS2GridMeshPsiRC8t3Vector);
+#ifdef SKIP_ASM
+// 88.5%, see doc/problematic_functions.md
+void cPS2GridMesh::PackColour(short* verts, int index, const t3Vector& pos)
+{
+    int i = index * 3;
+    verts[i] = static_cast<int>(pos.Vector.X * 32767.0f);
+    verts[i + 1] = static_cast<int>(pos.Vector.Y * 32767.0f);
+    verts[i + 2] = static_cast<int>(pos.Vector.Z * 32767.0f);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E7DA0);
+INCLUDE_ASM("render/ps2graphicsman", PackVertex__12cPS2GridMeshPsiRC8t3Vector);
+#ifdef SKIP_ASM
+// 88.5%, see doc/problematic_functions.md
+void cPS2GridMesh::PackVertex(short* verts, int index, const t3Vector& pos)
+{
+    int i = index * 3;
+    verts[i] = static_cast<int>(pos.Vector.X * 32767.0f);
+    verts[i + 1] = static_cast<int>(pos.Vector.Y * 32767.0f);
+    verts[i + 2] = static_cast<int>(pos.Vector.Z * 32767.0f);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E7E08);
 
@@ -648,8 +923,35 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E8210);
 INCLUDE_ASM("render/ps2graphicsman", ComputeNetMatrix__15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", AddDMAToWorld__15cPS2GraphicsManPUlT1b);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag)
+{
+    if (mDrawStateDirty != 0) {
+        mDrawStateMan->func_001C4D68(mCurrentDrawState);
+        mDrawStateDirty = 0;
+    }
+    if (mDrawStateDirty2 != 0) {
+        mDrawStateMan->func_001C4D30(mCurrentDrawState->Unknown08, mCurrentDrawState->Unknown0A);
+        mDrawStateDirty2 = 0;
+    }
+    mDrawStateMan->func_001C4F28(start, end, flag);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E88C8);
+INCLUDE_ASM("render/ps2graphicsman", func_001E88C8__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001E88C8()
+{
+    if (mDrawStateDirty != 0) {
+        mDrawStateMan->func_001C4D68(mCurrentDrawState);
+        mDrawStateDirty = 0;
+    }
+    if (mDrawStateDirty2 != 0) {
+        mDrawStateMan->func_001C4D30(mCurrentDrawState->Unknown08, mCurrentDrawState->Unknown0A);
+        mDrawStateDirty2 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetTVDisplayFormat__15cPS2GraphicsManRC16tTVDisplayFormat);
 #ifdef SKIP_ASM
@@ -743,7 +1045,13 @@ int cPS2GraphicsMan::GetNumDisplayModes()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E8DC8);
+INCLUDE_ASM("render/ps2graphicsman", IsOk__12cPS2GridMesh);
+#ifdef SKIP_ASM
+bool cPS2GridMesh::IsOk()
+{
+    return mbOK;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", __tf12cPS2GridMesh);
 
@@ -766,6 +1074,16 @@ void cPS2GraphicsMan::PageFlip(bool flag)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", WaitVSync__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Waits for the next vertical sync and returns the field being displayed (GS_CSR bit 13).
+int cPS2GraphicsMan::WaitVSync()
+{
+    *reinterpret_cast<volatile unsigned long*>(0x12001000) = 8; // clear the VSync interrupt flag
+    while (!(*reinterpret_cast<volatile unsigned long*>(0x12001000) & 8)) {
+    }
+    return (*reinterpret_cast<volatile unsigned long*>(0x12001000) >> 13) & 1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetCurrentField__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -917,20 +1235,20 @@ void cPS2GraphicsMan::func_001E9338(int value, int selector)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E9378__15cPS2GraphicsManii);
+INCLUDE_ASM("render/ps2graphicsman", SetTexture__15cPS2GraphicsManiUi);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_001E9378(int value, int selector)
+void cPS2GraphicsMan::SetTexture(int textureId, unsigned int context)
 {
     tDrawState* state = mCurrentDrawState;
-    if (selector == 0) {
-        if (state->Unknown08 != value) {
-            state->Unknown08 = value;
+    if (context == 0) {
+        if (state->Unknown08 != textureId) {
+            state->Unknown08 = textureId;
             mDrawStateDirty2 = 1;
         }
         return;
     }
-    if (state->Unknown0A != value) {
-        state->Unknown0A = value;
+    if (state->Unknown0A != textureId) {
+        state->Unknown0A = textureId;
         mDrawStateDirty2 = 1;
     }
 }
@@ -1033,14 +1351,23 @@ void cPS2GraphicsMan::func_001E9508(const tDrawStateSettings& settings)
     func_001E9458(settings.Unknown10);
     func_001E9418(settings.Unknown14);
     func_001E93E8(settings.Unknown18, settings.Unknown1C);
-    func_001E9378(settings.Unknown20, 0);
-    func_001E9378(settings.Unknown24, 1);
+    SetTexture(settings.Unknown20, 0);
+    SetTexture(settings.Unknown24, 1);
     func_001E9338(settings.Unknown28, 0);
     func_001E9338(settings.Unknown2C, 1);
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E9628);
+INCLUDE_ASM("render/ps2graphicsman", func_001E9628__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001E9628()
+{
+    mCurrentDrawState->func_001C71B0();
+    mDrawStateDirty = 1;
+    mDrawStateDirty2 = 1;
+    func_001E88C8();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E9670__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -1055,15 +1382,12 @@ void cPS2GraphicsMan::func_001E9670()
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E9698__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 74%, see doc/problematic_functions.md
+// Pushes a copy of the draw state (the implicit assignment keeps the destination's vtable pointer).
 void cPS2GraphicsMan::func_001E9698()
 {
-    void* saved = mCurrentDrawState[1].Unknown18;
     mCurrentDrawState[1] = mCurrentDrawState[0];
-    tDrawState* previous = mCurrentDrawState;
     mCurrentDrawState++;
     mDrawStateDepth++;
-    previous[1].Unknown18 = saved;
 }
 #endif
 
@@ -1216,7 +1540,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E9FC0__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::func_001E9FC0()
 {
-    return Unknown6A0;
+    return mFramePSM;
 }
 #endif
 
@@ -1224,7 +1548,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E9FC8__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::func_001E9FC8()
 {
-    return Unknown6B0;
+    return FrameBufferWidth;
 }
 #endif
 
@@ -1248,7 +1572,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E9FE0__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void* cPS2GraphicsMan::func_001E9FE0()
 {
-    return Unknown480;
+    return mDrawStateMan;
 }
 #endif
 
@@ -1347,7 +1671,13 @@ void func_001EA208()
 {
 }
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA210);
+INCLUDE_ASM("render/ps2graphicsman", func_001EA210__Fv);
+#ifdef SKIP_ASM
+int func_001EA210()
+{
+    return 0;
+}
+#endif
 
 void func_001EA218()
 {
@@ -1365,7 +1695,13 @@ void func_001EA230()
 {
 }
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA238);
+INCLUDE_ASM("render/ps2graphicsman", func_001EA238__Fv);
+#ifdef SKIP_ASM
+int func_001EA238()
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", __tf12cPS2LightMan);
 
@@ -1373,7 +1709,13 @@ INCLUDE_ASM("render/ps2graphicsman", func_001EA290);
 
 INCLUDE_ASM("render/ps2graphicsman", __tf9cGridMesh);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA2D8);
+INCLUDE_ASM("render/ps2graphicsman", func_001EA2D8__Fv);
+#ifdef SKIP_ASM
+int func_001EA2D8()
+{
+    return 0;
+}
+#endif
 
 void func_001EA2E0()
 {
@@ -1387,10 +1729,34 @@ void func_001EA2F0()
 {
 }
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA2F8);
+INCLUDE_ASM("render/ps2graphicsman", func_001EA2F8__Fv);
+#ifdef SKIP_ASM
+int func_001EA2F8()
+{
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA300);
+INCLUDE_ASM("render/ps2graphicsman", func_001EA300__Fv);
+#ifdef SKIP_ASM
+int func_001EA300()
+{
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA308);
+INCLUDE_ASM("render/ps2graphicsman", func_001EA308__Fv);
+#ifdef SKIP_ASM
+int func_001EA308()
+{
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA310);
+INCLUDE_ASM("render/ps2graphicsman", func_001EA310__Fv);
+#ifdef SKIP_ASM
+int func_001EA310()
+{
+    return 1;
+}
+#endif

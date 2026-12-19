@@ -75,6 +75,7 @@ public:
     void SetNewTextureData(const char* data, const char* clut, int textureId);
     void func_001C3480(int flags);
     void func_001C3560();
+    void func_001C1F50(int a, int b, int c, int d); // sets the manager up (called with the four values at graphics manager 0x1714)
     int func_001C3760(int skip);
     void func_001C3BA8(int textureId, int address);
     void func_001C3D88(int textureId, unsigned long*& packet, int value);
@@ -188,7 +189,9 @@ public:
     void func_001C4C38(tWindowRect* window);
     void func_001C4D30(int a, int b);
     void func_001C4D68(tPS2DrawState* state);
+    void func_001C4F28(unsigned long* start, unsigned long* end, int linked); // queues a DMA packet with the current state
     void func_001C4EE8(tPS2DrawState* state);
+    void func_001C4FE0(unsigned long*& chain); // closes the frame's draw call list and links it into the packet chain at chain
     int func_001C7088();
     void func_001C5A18(int mode, int context, unsigned long*& packet);
     void func_001C5AC0(int mode, int context, unsigned long*& packet);

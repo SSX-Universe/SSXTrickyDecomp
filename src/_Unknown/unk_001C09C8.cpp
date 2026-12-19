@@ -1,5 +1,6 @@
 #include "common.h"
+#include "render/ps2intc.h"
 
-void func_001C09C8()
+void cPS2IntC::func_001C09C8()
 {
 }
