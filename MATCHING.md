@@ -20,7 +20,7 @@ Code matched: 143,960 of 1,614,880 bytes (8.91%).
 
 Not counted above: 2,309 functions (541,396 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
-**File names:** 46 of 218 source files have a real name, 31 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 141 are placeholders under `src/_Unknown/` (2,789 of the 6,892 functions, awaiting proper splits).
+**File names:** 91 of 271 source files have a real name, 32 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 148 are placeholders under `src/_Unknown/` (2,371 of the 6,892 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -80,13 +80,13 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `util/courseresolve` | descriptive | 7 | 3 | 3 | 13 |
 | `bx/ps2main` |  | 9 | 0 | 5 | 14 |
 | `sound/ps2soundman` |  | 7 | 2 | 0 | 9 |
-| `_Unknown/tu_002BAB58` | placeholder | 8 | 0 | 1166 | 1174 |
 | `intersect/aifwddiff` |  | 5 | 3 | 0 | 8 |
 | `object/scriptnode` | descriptive | 6 | 2 | 8 | 16 |
 | `render/lightman` |  | 7 | 1 | 10 | 18 |
 | `sound/bankmonitor` |  | 7 | 1 | 2 | 10 |
 | `util/huffwrite` |  | 4 | 4 | 5 | 13 |
 | `object/objnodes` | descriptive | 6 | 1 | 4 | 11 |
+| `_Unknown/tu_002CFEB0` | placeholder | 6 | 0 | 695 | 701 |
 | `intersect/worldboarder` | descriptive | 4 | 2 | 5 | 11 |
 | `intersect/worldinttypes` |  | 3 | 3 | 2 | 8 |
 | `path/pathsys` |  | 2 | 4 | 2 | 8 |
@@ -115,6 +115,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/unk_002FB528` | placeholder | 2 | 0 | 0 | 2 |
 | `bx/core/hashname` |  | 2 | 0 | 0 | 2 |
 | `path/aipath` |  | 2 | 0 | 0 | 2 |
+| `realcore/file/ps2/filesys` |  | 2 | 0 | 35 | 37 |
 | `sound/asyncsys` |  | 2 | 0 | 1 | 3 |
 | `sound/monitor` |  | 1 | 1 | 0 | 2 |
 | `sound/soundsys` |  | 2 | 0 | 0 | 2 |
@@ -767,12 +768,38 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_002BAB58` (placeholder)
 
-8 matching, 0 partial, 1166 not started (1174 total)
+0 matching, 0 partial, 5 not started (5 total)
+
+### `_Unknown/tu_002BEBE8` (placeholder)
+
+0 matching, 0 partial, 22 not started (22 total)
+
+### `_Unknown/tu_002C0AF8` (placeholder)
+
+0 matching, 0 partial, 19 not started (19 total)
+
+### `_Unknown/tu_002C2088` (placeholder)
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `_Unknown/tu_002C34D8` (placeholder)
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `_Unknown/tu_002C3730` (placeholder)
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/tu_002CD798` (placeholder)
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `_Unknown/tu_002CFEB0` (placeholder)
+
+6 matching, 0 partial, 695 not started (701 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002CB828()` | Matching | 100.00% | 8 |
-| `func_002CB9C8()` | Matching | 100.00% | 8 |
 | `func_002D0540()` | Matching | 100.00% | 8 |
 | `func_002DC338()` | Matching | 100.00% | 8 |
 | `func_002E00D8()` | Matching | 100.00% | 8 |
@@ -2241,6 +2268,38 @@ Every file. Matching and Partial functions are listed individually with their ma
 |---|---|---|---|
 | `cWorldSphTree::UnTransform` | Matching | 100.00% | 16 |
 
+### `lib/spch/spchbank`
+
+0 matching, 0 partial, 14 not started (14 total)
+
+### `lib/spch/spchevnt`
+
+0 matching, 0 partial, 31 not started (31 total)
+
+### `lib/spch/spchinit`
+
+0 matching, 0 partial, 9 not started (9 total)
+
+### `lib/spch/spchpick`
+
+0 matching, 0 partial, 32 not started (32 total)
+
+### `lib/spch/spchrand`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `lib/spch/spchrslv`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `lib/spch/spchrule`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `lib/spch/spchsamp`
+
+0 matching, 0 partial, 3 not started (3 total)
+
 ### `main/courseresolve_common` (descriptive)
 
 93 matching, 9 partial, 11 not started (113 total)
@@ -2680,6 +2739,30 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMCOverlayManager::update` | Partial | 89.47% | 152 |
 | `cMCOverlayManager::UpdateSaveFile` | Partial | 83.33% | 72 |
 
+### `mem/memalloc`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `mem/memblock`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `mem/memclass`
+
+0 matching, 0 partial, 9 not started (9 total)
+
+### `mem/memfree`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `mem/memvalid`
+
+0 matching, 0 partial, 7 not started (7 total)
+
+### `mem/resize`
+
+0 matching, 0 partial, 5 not started (5 total)
+
 ### `object/counternode`
 
 13 matching, 1 partial, 21 not started (35 total)
@@ -2900,6 +2983,115 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPath::getEventsInRange(float, float, tPathEventNode ***, int *, int)` | Partial | 85.26% | 232 |
 | `cPath::isForkInPath(float, float)` | Partial | 82.14% | 112 |
 | `cPath::getLength(void) const` | Partial | 64.88% | 64 |
+
+### `realcore/codec/cmn/refdecode`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `realcore/codec/cmn/unpack`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `realcore/file/cmn/hlafile`
+
+0 matching, 0 partial, 20 not started (20 total)
+
+### `realcore/file/cmn/hlsfile`
+
+0 matching, 0 partial, 23 not started (23 total)
+
+### `realcore/file/cmn/loadpack`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `realcore/file/cmn/locatbig`
+
+0 matching, 0 partial, 11 not started (11 total)
+
+### `realcore/file/cmn/stream`
+
+0 matching, 0 partial, 36 not started (36 total)
+
+### `realcore/file/cmn/syncfile`
+
+0 matching, 0 partial, 12 not started (12 total)
+
+### `realcore/file/ps2/cdvd`
+
+0 matching, 0 partial, 17 not started (17 total)
+
+### `realcore/file/ps2/filedev`
+
+0 matching, 0 partial, 10 not started (10 total)
+
+### `realcore/file/ps2/filesys`
+
+2 matching, 0 partial, 35 not started (37 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002CB828()` | Matching | 100.00% | 8 |
+| `func_002CB9C8()` | Matching | 100.00% | 8 |
+
+### `realcore/std/cmn/locale`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `realcore/std/cmn/ustrcore`
+
+0 matching, 0 partial, 10 not started (10 total)
+
+### `realcore/std/cmn/ustrspf`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `realcore/system/cmn/abortmsg`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `realcore/system/cmn/memcopy` (descriptive)
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `realcore/system/cmn/memfill`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `realcore/system/cmn/memmove`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `realcore/system/cmn/mutex2`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `realcore/system/cmn/printstr`
+
+0 matching, 0 partial, 12 not started (12 total)
+
+### `realcore/system/cmn/realexit`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `realcore/system/cmn/ssort`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `realcore/system/cmn/systask`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `realcore/system/cmn/timer`
+
+0 matching, 0 partial, 7 not started (7 total)
+
+### `realcore/system/ps2/inittmr`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `realcore/system/ps2/threads`
+
+0 matching, 0 partial, 22 not started (22 total)
 
 ### `render/bxps2tex`
 
@@ -3236,6 +3428,30 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cReplayCache::addControlCmd(unsigned int const &)` | Partial | 39.50% | 168 |
 | `cReplay::writeSetup(char *, int)` | Partial | 39.21% | 96 |
 | `cReplay::restoreBucket(cBxReplayFrame *, int)` | Partial | 29.90% | 168 |
+
+### `shape/cmn/cluttype`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `shape/cmn/locatshp`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `shape/cmn/shplongname`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `shape/cmn/shpsubs`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `shape/cmn/shptype`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `shape/cmn/unpackf`
+
+0 matching, 0 partial, 5 not started (5 total)
 
 ### `sound/asyncsys`
 

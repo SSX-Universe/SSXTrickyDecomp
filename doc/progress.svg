@@ -27,9 +27,9 @@
   <rect x="233.6" y="146" width="35.5" height="18" class="partial"/>
   <text x="24" y="178" class="detail">2,440 of 6,892 functions matched · 413 partial</text>
   <text x="24" y="196" class="label">Files</text>
-  <text x="616" y="196" class="pct" text-anchor="end">35.32%</text>
+  <text x="616" y="196" class="pct" text-anchor="end">45.39%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="206" width="124.9" height="18" rx="4" class="done"/>
-  <rect x="148.9" y="206" width="84.2" height="18" class="created"/>
-  <text x="24" y="238" class="detail">218 source files · 46 real names (green) · 31 descriptive (blue) · 141 placeholders</text>
+  <rect x="24" y="206" width="198.8" height="18" rx="4" class="done"/>
+  <rect x="222.8" y="206" width="69.9" height="18" class="created"/>
+  <text x="24" y="238" class="detail">271 source files · 91 real names (green) · 32 descriptive (blue) · 148 placeholders</text>
 </svg>
