@@ -11,12 +11,12 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,432 | 35.29% |
-| Partial | 408 | 5.92% |
-| Not started | 4,051 | 58.79% |
+| Matching | 2,440 | 35.41% |
+| Partial | 413 | 5.99% |
+| Not started | 4,038 | 58.60% |
 | **Total** | **6,891** | |
 
-Code matched: 142,808 of 1,611,616 bytes (8.86%).
+Code matched: 143,960 of 1,611,616 bytes (8.93%).
 
 Not counted above: 2,310 functions (544,660 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -37,8 +37,8 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `object/railmannode` |  | 86 | 31 | 89 | 206 |
 | `ai/boarder` | descriptive | 86 | 29 | 107 | 222 |
 | `main/courseresolve_common` | descriptive | 93 | 9 | 11 | 113 |
-| `ui/uidef` |  | 81 | 4 | 32 | 117 |
-| `replay/replay` |  | 69 | 14 | 36 | 119 |
+| `replay/replay` |  | 75 | 18 | 26 | 119 |
+| `ui/uidef` |  | 83 | 5 | 29 | 117 |
 | `util/bxps2memcard` |  | 72 | 2 | 9 | 83 |
 | `main/gamedata` | descriptive | 63 | 6 | 25 | 94 |
 | `sound/musicsys` |  | 58 | 11 | 6 | 75 |
@@ -3166,7 +3166,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `replay/replay`
 
-69 matching, 14 partial, 36 not started (119 total)
+75 matching, 18 partial, 26 not started (119 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3210,8 +3210,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_00192F78(cBxReplayFrame *, cBxObjNode *, cAIUnknownRefItem *, cBxReplayFrame *)` | Matching | 100.00% | 112 |
 | `func_00192FE8(cBxReplayFrame *, char *, cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `func_00193020(cBxReplayFrame *, char *, cBxReplayFrame *)` | Matching | 100.00% | 56 |
-| `func_00193058()` | Matching | 100.00% | 8 |
-| `func_00193060()` | Matching | 100.00% | 8 |
 | `cUnknown193118::func_00193198` | Matching | 100.00% | 56 |
 | `cUnknown193118::func_00193250(int)` | Matching | 100.00% | 88 |
 | `cUnknown193118::func_001932A8(int)` | Matching | 100.00% | 64 |
@@ -3226,13 +3224,21 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cUnknown193A78::func_00193B00(char **)` | Matching | 100.00% | 208 |
 | `cUnknown193A78::func_00193BD0(char **)` | Matching | 100.00% | 152 |
 | `cReplay::func_00193D30` | Matching | 100.00% | 104 |
+| `cBxReplayFrame::getFrameBlock(bool)` | Matching | 100.00% | 8 |
 | `cBxReplayFrame::initBlock(int)` | Matching | 100.00% | 112 |
+| `cReplay::initSave` | Matching | 100.00% | 224 |
+| `cReplay::isPauseAI(void) const` | Matching | 100.00% | 184 |
+| `cBxReplayFrame::loadBlock(char **, tFramePtrSave *)` | Matching | 100.00% | 144 |
+| `cReplayFrame::loadFrame(char **)` | Matching | 100.00% | 144 |
+| `cReplayCache::load(char **)` | Matching | 100.00% | 224 |
 | `cReplayCache::moveTo(unsigned int)` | Matching | 100.00% | 128 |
 | `cBxReplayFrame::purgeBlock` | Matching | 100.00% | 72 |
+| `cBxReplayFrame::putFrameBlock(bool)` | Matching | 100.00% | 8 |
 | `cBxReplayFrame::readRewind` | Matching | 100.00% | 16 |
 | `cBxReplayFrame::read(char *, int)` | Matching | 100.00% | 72 |
 | `cReplay::removeCache(cReplayCache *)` | Matching | 100.00% | 88 |
 | `cReplayCache::reset` | Matching | 100.00% | 24 |
+| `cReplay::restoreFrame(cReplayFrame *)` | Matching | 100.00% | 8 |
 | `cReplay::startAutoReplay` | Matching | 100.00% | 48 |
 | `cReplay::startRace` | Matching | 100.00% | 32 |
 | `cReplay::stopAutoReplay` | Matching | 100.00% | 72 |
@@ -3242,14 +3248,18 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cReplayCache::addCmdFrame(unsigned int const &)` | Partial | 96.07% | 112 |
 | `cReplayCache::getControlCmd(unsigned int &)` | Partial | 91.43% | 168 |
 | `cReplayCache::updateControlCmd(unsigned int &)` | Partial | 90.12% | 168 |
+| `cReplay::saveBucket(cBxReplayFrame *, int)` | Partial | 88.07% | 240 |
 | `cReplay::func_0018F168` | Partial | 81.88% | 160 |
+| `cUnknown193118::func_001934F0(int)` | Partial | 80.83% | 232 |
 | `cReplay::func_0018F0D8` | Partial | 79.86% | 144 |
 | `cReplay::func_00191100` | Partial | 79.86% | 144 |
 | `cReplay::func_00192178(int, unsigned int)` | Partial | 75.42% | 104 |
 | `cReplay::func_00192458` | Partial | 72.78% | 72 |
 | `cUnknown193118::func_001931D0` | Partial | 71.88% | 128 |
 | `cReplay::func_00190F58(int, cReplayFrame *)` | Partial | 71.58% | 104 |
+| `cUnknown193118::func_001938C8(char **)` | Partial | 66.59% | 216 |
 | `cReplay::func_00190DB0(unsigned int)` | Partial | 65.52% | 200 |
+| `cReplay::restoreFrame(cBxReplayFrame *)` | Partial | 59.10% | 320 |
 | `cReplayCache::addControlCmd(unsigned int const &)` | Partial | 39.50% | 168 |
 | `cReplay::writeSetup(char *, int)` | Partial | 39.21% | 96 |
 | `cReplay::restoreBucket(cBxReplayFrame *, int)` | Partial | 29.90% | 168 |
@@ -3927,7 +3937,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `ui/uidef`
 
-81 matching, 4 partial, 32 not started (117 total)
+83 matching, 5 partial, 29 not started (117 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3944,7 +3954,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cListNode::destroyListNode` | Matching | 100.00% | 8 |
 | `cList::first` | Matching | 100.00% | 24 |
 | `cListNode::func_002ABEC0` | Matching | 100.00% | 80 |
-| `cListNode::func_002ABF80(cListOperator *)` | Matching | 100.00% | 48 |
 | `func_002AC4B0(void*, int)` | Matching | 100.00% | 40 |
 | `cFE3DGroup::func_002AC698` | Matching | 100.00% | 32 |
 | `cFE3DThing::func_002ACAA8(float, float, float)` | Matching | 100.00% | 40 |
@@ -3987,9 +3996,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cListNode::removeFromList` | Matching | 100.00% | 72 |
 | `cListNode::setNext(cListNode *)` | Matching | 100.00% | 8 |
 | `cListNode::setPrev(cListNode *)` | Matching | 100.00% | 8 |
+| `cListNode::traverseFlat(cListOperator *)` | Matching | 100.00% | 48 |
 | `cFE3DThing::unknownSlot10(int)` | Matching | 100.00% | 8 |
+| `cFE3DGroup::unknownSlot11` | Matching | 100.00% | 184 |
 | `cFE3DThing::unknownSlot11` | Matching | 100.00% | 8 |
 | `cFE3DGroup::unknownSlot12` | Matching | 100.00% | 96 |
+| `cFE3DThing::unknownSlot12` | Matching | 100.00% | 40 |
 | `cFE3DThing::unknownSlot14` | Matching | 100.00% | 8 |
 | `cFE3DThing::unknownSlot15` | Matching | 100.00% | 8 |
 | `cFE3DThing::unknownSlot16` | Matching | 100.00% | 8 |
@@ -4014,6 +4026,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DThing::unknownSlot9(tVec4F const &)` | Matching | 100.00% | 40 |
 | `cFE3DThing::func_002ACA88(t3Vector const &)` | Partial | 98.50% | 32 |
 | `cList::destroyList` | Partial | 91.96% | 112 |
+| `cList::traverseFlat(cListOperator *)` | Partial | 91.15% | 104 |
 | `cList::size` | Partial | 73.93% | 56 |
 | `cFE3DThing::cFE3DThing(void)` | Partial | 22.34% | 224 |
 
