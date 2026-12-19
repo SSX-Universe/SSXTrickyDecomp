@@ -33,6 +33,16 @@ struct tWriteCheckSum {
 // The replay: SSX 3's cReplay, in an older layout. Its state is the same enumeration (9 StartAutoReplay,
 // 10 PreRace, 11 StartRace, 13 ReplayEnd), and its code sits with the replay strings ("Frame Block",
 // "ReplayCache", "WriteBlock"). It is the object at game+0x40.
+// The header saveBucket writes before a bucket's nodes: how many there are, and a word of flags (SSX 3's tNumObj).
+struct tNumObj {
+    void clear()
+    {
+        Count = 0;
+        Flags = 0;
+    }
+    /* 0x0 */ int Count;
+    /* 0x4 */ int Flags;
+};
 class cReplay {
 public:
     cReplayFrame* func_00190D88(int index);
@@ -66,6 +76,18 @@ public:
     // Restores the objects saved in a bucket from the frame (SSX 3's restoreBucket takes its arguments the other
     // way round).
     void restoreBucket(cBxReplayFrame* data, int bucket);
+    // Saves how many object nodes the bucket holds, then each node's state.
+    void saveBucket(cBxReplayFrame* data, int bucket);
+    void restoreFrame(cReplayFrame* frame);
+    void restoreFrame(cBxReplayFrame* data);
+    // Saves which instances are dead (bucket 0xD): their count, then each one's index in the reference table, and
+    // makes them again (SSX 3's saveDeadBucket and restoreDeadBucket).
+    void saveDeadBucket(cBxReplayFrame* data);
+    void restoreDeadBucket(cBxReplayFrame* data);
+    // Gives the save buffers and clears what a save writes through (SSX 3's initSave, with allocSaveSpace inlined).
+    void initSave();
+    // Whether the AI should hold still for the current replay state (SSX 3's isPauseAI).
+    bool isPauseAI() const;
     void restoreObject(cBxReplayFrame* data, int bucket);
     void writeSetup(char* data, int size);
     // Copies as much of the data queued with writeSetup into the write block as still fits.
@@ -126,16 +148,27 @@ public:
     /* 0x3964 */ cUnknown193A78* Unknown3964; // the free slots
     /* 0x3968 */ char Unknown3968[0x460];
     /* 0x3DC8 */ cUnknown193A78* Unknown3DC8[4][10]; // per player, in tick order
-    /* 0x3E68 */ char Unknown3E68[0x244];
+    /* 0x3E68 */ char Unknown3E68[0x240];
+    /* 0x40A8 */ char* WriteBlock; // the 16KB block handed to the memory card (SSX 3 name)
     /* 0x40AC */ char* WriteData; // where the next saved bytes go in the 16KB block (SSX 3 name)
-    /* 0x40B0 */ char Unknown40B0[4];
+    /* 0x40B0 */ char* WriteTmp; // the temporary write buffer (SSX 3 name)
     /* 0x40B4 */ char* WriteSrc; // the data being saved (SSX 3 name)
     /* 0x40B8 */ tWriteCheckSum WriteCheckSum;
     /* 0x40C0 */ int WriteSrcSize;
-    /* 0x40C4 */ char Unknown40C4[4];
+    /* 0x40C4 */ int Unknown40C4;
     /* 0x40C8 */ int WriteSize; // bytes in the write block so far (SSX 3 name)
-    /* 0x40CC */ char Unknown40CC[8];
+    /* 0x40CC */ int Unknown40CC;
+    /* 0x40D0 */ int Unknown40D0;
     /* 0x40D4 */ int WriteSaveSize;
+    /* 0x40D8 */ int Unknown40D8;
+    /* 0x40DC */ int Unknown40DC;
+    /* 0x40E0 */ int Unknown40E0;
+    /* 0x40E4 */ int Unknown40E4;
+    /* 0x40E8 */ int Unknown40E8;
+    /* 0x40EC */ char Unknown40EC[4];
+    /* 0x40F0 */ int Unknown40F0;
+    /* 0x40F4 */ char Unknown40F4[4];
+    /* 0x40F8 */ int Unknown40F8;
 };
 
 #endif /* REPLAY_REPLAY_H */

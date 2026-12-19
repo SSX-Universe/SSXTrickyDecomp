@@ -8,6 +8,7 @@
 #include "replay/replaycache.h"
 #include "realmem.h"
 #include <string.h>
+int func_00241E28(const unsigned char* src, int unused, unsigned char* dst);
 
 // The base the replay saves pointers into the game's table of references against (unnamed).
 extern char* D_0034649C;
@@ -19,7 +20,53 @@ struct tReplayRefRecord {
     unsigned short Valid;
 };
 
-INCLUDE_ASM("replay/replay", func_0018F020);
+// The buckets a replay frame restores node by node.
+extern const int D_0038AAC0[4];
+
+void func_0023D5C0(cBxReplayFrame* data);
+
+INCLUDE_ASM("replay/replay", isPauseAI__C7cReplay);
+#ifdef SKIP_ASM
+// Whether the AI should hold still for the current replay state (SSX 3's isPauseAI, older layout).
+bool cReplay::isPauseAI() const
+{
+    bool ret = false;
+    switch (State) {
+    case 1:
+    case 2:
+    case 7:
+        if (!Unknown48) {
+            ret = true;
+        }
+        if (!(Unknown34 < Unknown30)) {
+            ret = true;
+        }
+        if (Unknown391C && !(Unknown34 < Unknown391C->func_00195460())) {
+            return true;
+        }
+        break;
+    case 4:
+        if (!(Unknown34 < Unknown30)) {
+            ret = true;
+        }
+        break;
+    case 3:
+    case 5:
+    case 6:
+    case 8:
+    case 9:
+        ret = true;
+        break;
+    case 0:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+        break;
+    }
+    return ret;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_0018F0D8__7cReplay);
 #ifdef SKIP_ASM
@@ -78,11 +125,57 @@ INCLUDE_ASM("replay/replay", func_0018F328__7cReplayii);
 
 INCLUDE_ASM("replay/replay", func_0018F448);
 
-INCLUDE_ASM("replay/replay", func_0018F5C8);
+INCLUDE_ASM("replay/replay", restoreFrame__7cReplayP12cReplayFrame);
+#ifdef SKIP_ASM
+void cReplay::restoreFrame(cReplayFrame* frame)
+{
+    restoreFrame(static_cast<cBxReplayFrame*>(frame));
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_0018F5D0);
+INCLUDE_ASM("replay/replay", saveBucket__7cReplayP14cBxReplayFramei);
+#ifdef SKIP_ASM
+// 88%, see doc/problematic_functions.md
+// Saves how many object nodes the bucket holds, then each node's state.
+void cReplay::saveBucket(cBxReplayFrame* data, int bucket)
+{
+    tNumObj numobj;
+    numobj.clear();
+    cBxObjNode* node = gBucketMan.first(bucket);
+    for (; node; node = gBucketMan.next(node, bucket)) {
+        numobj.Count++;
+    }
+    data->write(reinterpret_cast<const char*>(&numobj), sizeof(numobj));
+    if (numobj.Count > 0) {
+        for (node = gBucketMan.first(bucket); node; node = gBucketMan.next(node, bucket)) {
+            node->writeToReplayFrame(data);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_0018F6C0);
+INCLUDE_ASM("replay/replay", restoreFrame__7cReplayP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// 59%, see doc/problematic_functions.md
+// Puts the game back to the state the frame's block holds (SSX 3's restoreFrame).
+void cReplay::restoreFrame(cBxReplayFrame* data)
+{
+    data->getFrameBlock(true);
+    gBucketMan.purgeBucket(3);
+    gBucketMan.purgeBucket(0xD);
+    gBucketMan.purgeBucket(4);
+    data->readRewind();
+    func_0023D5C0(data);
+    for (int i = 0; i < 4; i++) {
+        for (cBxObjNode* node = gBucketMan.first(D_0038AAC0[i]); node; node = gBucketMan.next(node, D_0038AAC0[i])) {
+            node->readFromReplayFrame(data);
+        }
+    }
+    restoreBucket(data, 3);
+    restoreBucket(data, 4);
+    restoreDeadBucket(data);
+}
+#endif
 
 INCLUDE_ASM("replay/replay", restoreBucket__7cReplayP14cBxReplayFramei);
 #ifdef SKIP_ASM
@@ -100,9 +193,9 @@ void cReplay::restoreBucket(cBxReplayFrame* data, int bucket)
 
 INCLUDE_ASM("replay/replay", restoreObject__7cReplayP14cBxReplayFramei);
 
-INCLUDE_ASM("replay/replay", func_00190660);
+INCLUDE_ASM("replay/replay", saveDeadBucket__7cReplayP14cBxReplayFrame);
 
-INCLUDE_ASM("replay/replay", func_00190780);
+INCLUDE_ASM("replay/replay", restoreDeadBucket__7cReplayP14cBxReplayFrame);
 
 INCLUDE_ASM("replay/replay", func_00190878__7cReplayi);
 
@@ -699,7 +792,28 @@ bool cReplayCache::getControlCmd(unsigned int& cmd)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00192A40);
+INCLUDE_ASM("replay/replay", load__12cReplayCachePPc);
+#ifdef SKIP_ASM
+// Reads a saved command cache: two header words (a signature, then the record cursor), then the two arrays,
+// each as its packed size and the packed data, moving *d past them (SSX 3's load, older layout).
+bool cReplayCache::load(char** d)
+{
+    tReplayCacheSave tmp;
+    libc__memcpy(&tmp, *d, sizeof(tmp));
+    *d += sizeof(tmp);
+    RecordCursor = tmp.RecordCursor;
+    int size;
+    libc__memcpy(&size, *d, sizeof(size));
+    *d += sizeof(size);
+    func_00241E28(reinterpret_cast<const unsigned char*>(*d), 0, reinterpret_cast<unsigned char*>(Commands));
+    *d += size;
+    libc__memcpy(&size, *d, sizeof(size));
+    *d += sizeof(size);
+    func_00241E28(reinterpret_cast<const unsigned char*>(*d), 0, Counts);
+    *d += size;
+    return true;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", __14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -805,7 +919,23 @@ int func_00192D20(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00192D60);
+INCLUDE_ASM("replay/replay", loadBlock__14cBxReplayFramePPcP13tFramePtrSave);
+#ifdef SKIP_ASM
+// Unpacks a saved block into this one and moves *d past it (SSX 3's cReplayFramePtr::loadBlock).
+bool cBxReplayFrame::loadBlock(char** d, tFramePtrSave* ptrsave)
+{
+    int type;
+    libc__memcpy(&type, ptrsave, 4);
+    int packedSize;
+    libc__memcpy(&packedSize, *d, 4);
+    *d += 4;
+    int size = func_00241E28(reinterpret_cast<const unsigned char*>(*d), 0, reinterpret_cast<unsigned char*>(Block));
+    *d += packedSize;
+    WriteData = Block + size;
+    readRewind();
+    return true;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00192DF0__FP14cBxReplayFrameT0);
 #ifdef SKIP_ASM
@@ -909,13 +1039,9 @@ void func_00193020(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data)
 }
 #endif
 
-void func_00193058()
-{
-}
+void cBxReplayFrame::putFrameBlock(bool) {}
 
-void func_00193060()
-{
-}
+void cBxReplayFrame::getFrameBlock(bool) {}
 
 INCLUDE_ASM("replay/replay", clearFrame__12cReplayFrame);
 #ifdef SKIP_ASM
@@ -930,7 +1056,24 @@ void cReplayFrame::clearFrame()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00193088);
+INCLUDE_ASM("replay/replay", loadFrame__12cReplayFramePPc);
+#ifdef SKIP_ASM
+// Reads a saved frame: its header, then its block (SSX 3's loadFrame, older layout).
+bool cReplayFrame::loadFrame(char** d)
+{
+    tReplayFrameSave* src = reinterpret_cast<tReplayFrameSave*>(*d);
+    *d += sizeof(tReplayFrameSave);
+    tReplayFrameSave tmp;
+    libc__memcpy(&tmp, src, sizeof(tmp));
+    Size = tmp.Size;
+    Unknown20 = tmp.Tick;
+    Unknown18 = tmp.Unknown0C;
+    Unknown1C = tmp.Unknown10;
+    loadBlock(d, &src->Data);
+    putFrameBlock(true);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", __14cUnknown193118i);
 #ifdef SKIP_ASM
@@ -1063,7 +1206,25 @@ INCLUDE_ASM("replay/replay", func_00193370);
 
 INCLUDE_ASM("replay/replay", func_00193448);
 
-INCLUDE_ASM("replay/replay", func_001934F0);
+INCLUDE_ASM("replay/replay", func_001934F0__14cUnknown193118i);
+#ifdef SKIP_ASM
+// 81%, see doc/problematic_functions.md
+// The index of the held slot with the smallest value of the given kind (see func_00193AA0), or -1.
+int cUnknown193118::func_001934F0(int which)
+{
+    int best = -1;
+    float bestValue = 1.0e10f;
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown40->Unknown3940[0]; i++) {
+        if (Unknown08[i]) {
+            if (Unknown08[i]->func_00193AA0(which) < bestValue) {
+                best = i;
+                bestValue = Unknown08[i]->func_00193AA0(which);
+            }
+        }
+    }
+    return best;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001935D8);
 
@@ -1085,7 +1246,39 @@ void cUnknown193118::func_001938A0(cUnknown193A78* slot)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_001938C8);
+INCLUDE_ASM("replay/replay", func_001938C8__14cUnknown193118PPc);
+#ifdef SKIP_ASM
+// 66%, see doc/problematic_functions.md
+// Saves what the player holds: a header (marker, how many slots, each slot's frame tick), then each slot.
+void cUnknown193118::func_001938C8(char** data)
+{
+    char* dest = *data;
+    int header[6];
+    header[0] = 0x11111114;
+    *data = dest + 0x18;
+    header[1] = 0;
+    cUnknown193A78** slot = Unknown08;
+    int n = 3;
+    do {
+        if (*slot) {
+            header[2 + header[1]] = (*slot)->Unknown00->Unknown20;
+            header[1]++;
+        }
+        n--;
+        slot++;
+    } while (n >= 0);
+    libc__memcpy(dest, header, 0x18);
+    slot = Unknown08;
+    n = 3;
+    do {
+        if (*slot) {
+            (*slot)->func_00193B00(data);
+        }
+        slot++;
+        n--;
+    } while (n >= 0);
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001939A0);
 
@@ -1226,7 +1419,31 @@ void cReplay::func_00193D30()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00193D98);
+INCLUDE_ASM("replay/replay", initSave__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::initSave()
+{
+    WriteBlock = static_cast<char*>(operator new(0x4000, "WriteBlock", 0x10));
+    WriteTmp = new ("WriteTmp", 0x10) char[0xC800];
+    Unknown40C4 = 0;
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteSize = 0;
+    WriteData = 0;
+    Unknown40CC = 0;
+    Unknown40D0 = 0;
+    Unknown40DC = 0;
+    Unknown40E0 = 0;
+    Unknown40E4 = 0;
+    Unknown40E8 = 0;
+    Unknown40F0 = 0;
+    Unknown40F8 = 0;
+    WriteSaveSize = 0;
+    Unknown40D8 = 0;
+    WriteCheckSum.Size = 0;
+    WriteCheckSum.CheckSum = 0xDEADBEEF;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", writeBuffered__7cReplay);
 #ifdef SKIP_ASM

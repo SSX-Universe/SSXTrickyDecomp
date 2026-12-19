@@ -3,6 +3,12 @@
 
 #include "common.h"
 
+// Written before an input cache's data in a saved replay (SSX 3's tReplayCacheSave).
+struct tReplayCacheSave {
+    /* 0x0 */ int Type;
+    /* 0x4 */ int RecordCursor;
+};
+
 // The recorded control commands of one player's replay (SSX 3's cReplayCache in an older layout: the commands
 // are in the object, 0x800C bytes in all, and each has a one-byte run length in a second array).
 class cReplayCache {
@@ -21,6 +27,8 @@ public:
     bool addControlCmd(const unsigned int& cmd);
     // Gives the command that covers the next played frame; false once all of them have been played.
     bool getControlCmd(unsigned int& cmd);
+    // Reads a saved command cache, moving *d past it.
+    bool load(char** d);
 
     /* 0x0000 */ unsigned int Commands[0x1999];
     /* 0x6664 */ unsigned char Counts[0x199C]; // how many frames each command lasts

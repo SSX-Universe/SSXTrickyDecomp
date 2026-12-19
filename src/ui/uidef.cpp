@@ -1,6 +1,7 @@
 #include "ui/uidef.h"
 #include "bx/appman.h"
 #include "fe3d_callees.h"
+#include "render/ps2graphicsman.h"
 
 INCLUDE_ASM("ui/uidef", destroyListNode__10cFE3DGroup);
 #ifdef SKIP_ASM
@@ -14,6 +15,19 @@ void cFE3DGroup::destroyListNode()
 INCLUDE_ASM("ui/uidef", unknownSlot10__10cFE3DGroupi);
 
 INCLUDE_ASM("ui/uidef", unknownSlot11__10cFE3DGroup);
+#ifdef SKIP_ASM
+void cFE3DGroup::unknownSlot11()
+{
+    if (Unknown14) {
+        cPS2GraphicsMan* graphics = static_cast<cApplication*>(D_00337C58)->Unknown724;
+        int saved = graphics->func_001E9448();
+        graphics->func_001E9458(saved + Unknown70);
+        cListFE3DRenderTextOp op;
+        List.traverseFlat(&op);
+        graphics->func_001E9458(saved);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot12__10cFE3DGroup);
 #ifdef SKIP_ASM
@@ -21,7 +35,7 @@ void cFE3DGroup::unknownSlot12()
 {
     if (Unknown10) {
         cListFE3DUpdateOp op;
-        List.func_002AC220(&op);
+        List.traverseFlat(&op);
         unknownSlot8();
     }
 }
@@ -74,9 +88,9 @@ void cListNode::removeFromList()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", func_002ABF80__9cListNodeP13cListOperator);
+INCLUDE_ASM("ui/uidef", traverseFlat__9cListNodeP13cListOperator);
 #ifdef SKIP_ASM
-void* cListNode::func_002ABF80(cListOperator* pOperator)
+void* cListNode::traverseFlat(cListOperator* pOperator)
 {
     return pOperator->onListNode(this);
 }
@@ -220,13 +234,31 @@ int cList::size()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", func_002AC220__5cListP13cListOperator);
+INCLUDE_ASM("ui/uidef", traverseFlat__5cListP13cListOperator);
+#ifdef SKIP_ASM
+// Visits the nodes until one returns a result. The next node is read first, so a node may remove itself.
+// 91%, see doc/problematic_functions.md
+void* cList::traverseFlat(cListOperator* pOperator)
+{
+    cListNode* node = Start.Next;
+    cListNode* next = node->Next;
+    while (next != node) {
+        void* result = node->traverseFlat(pOperator);
+        if (result) {
+            return result;
+        }
+        node = next;
+        next = node->Next;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot5__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", func_002AC348__10cFE3DThingiRC8t4Vector);
 
-INCLUDE_ASM("ui/uidef", func_002AC3B0);
+INCLUDE_ASM("ui/uidef", func_002AC3B0__10cFE3DThingiRC8t4Vectorii);
 
 INCLUDE_ASM("ui/uidef", unknownSlot6__10cFE3DThing);
 #ifdef SKIP_ASM
@@ -266,7 +298,7 @@ INCLUDE_ASM("ui/uidef", unknownSlot7__10cFE3DGroup);
 void cFE3DGroup::unknownSlot7()
 {
     cListFE3DResetActivityOp op;
-    List.func_002AC220(&op);
+    List.traverseFlat(&op);
     cFE3DThing::unknownSlot7();
 }
 #endif
@@ -276,7 +308,7 @@ INCLUDE_ASM("ui/uidef", unknownSlot6__10cFE3DGroup);
 void cFE3DGroup::unknownSlot6()
 {
     cListFE3DSkipActivityOp op;
-    List.func_002AC220(&op);
+    List.traverseFlat(&op);
     cFE3DThing::unknownSlot6();
 }
 #endif
@@ -537,6 +569,12 @@ t4Vector* cFE3DThing::func_002ACBB0()
 #endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot12__10cFE3DThing);
+#ifdef SKIP_ASM
+void cFE3DThing::unknownSlot12()
+{
+    unknownSlot8();
+}
+#endif
 
 void cFE3DThing::unknownSlot11()
 {

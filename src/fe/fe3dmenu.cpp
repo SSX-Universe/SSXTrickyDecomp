@@ -135,7 +135,7 @@ INCLUDE_ASM("fe/fe3dmenu", unknownSlot5__9cFE3DMenu);
 void cFE3DMenu::unknownSlot5()
 {
     cListFE3DSetActiveDefaultStartDataOp op;
-    List.func_002AC220(&op);
+    List.traverseFlat(&op);
     cFE3DWidget::unknownSlot5();
     if (Unknown148) {
         Unknown148->unknownSlot5();
@@ -151,7 +151,7 @@ INCLUDE_ASM("fe/fe3dmenu", unknownSlot7__9cFE3DMenu);
 void cFE3DMenu::unknownSlot7()
 {
     cListFE3DResetActivityOp op;
-    List.func_002AC220(&op);
+    List.traverseFlat(&op);
     cFE3DWidget::unknownSlot7();
 }
 #endif
@@ -184,7 +184,7 @@ INCLUDE_ASM("fe/fe3dmenu", unknownSlot12__9cFE3DMenu);
 void cFE3DMenu::unknownSlot12()
 {
     cListFE3DUpdateOp op;
-    List.func_002AC220(&op);
+    List.traverseFlat(&op);
     if (Unknown10) {
         unknownSlot8();
     }

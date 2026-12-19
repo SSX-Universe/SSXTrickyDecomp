@@ -33,7 +33,7 @@ INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D560);
 
 INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D5B0);
 
-INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D5C0);
+INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D5C0__FP14cBxReplayFrame);
 
 INCLUDE_ASM("_Unknown/tu_0023D160", debug_printf__FPCce);
 

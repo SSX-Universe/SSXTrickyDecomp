@@ -9,6 +9,9 @@
 // at 0x10).
 class cReplayFrame : public cBxReplayFrame {
 public:
+    // Reads a saved frame: its header, then its block (SSX 3's loadFrame).
+    bool loadFrame(char** d);
+
     /* 0x10 */ cReplayFrame* Next;
     /* 0x14 */ cReplayFrame* Prev;
     /* 0x18 */ int Unknown18;
@@ -18,6 +21,16 @@ public:
 
     // Empties the frame's block and fields (SSX 3's cReplayFrame::clearFrame, older layout).
     void clearFrame();
+};
+
+// A frame as the replay saves it: this header, then the block (unnamed; 0x18 bytes, SSX 3's tReplayFrameSave).
+struct tReplayFrameSave {
+    /* 0x00 */ int Marker;
+    /* 0x04 */ int Size; // of the frame's block
+    /* 0x08 */ unsigned int Tick; // the frame starts at
+    /* 0x0C */ int Unknown0C; // the frame's Unknown18
+    /* 0x10 */ int Unknown10; // the frame's Unknown1C
+    /* 0x14 */ tFramePtrSave Data;
 };
 
 // A slot as the replay saves it (unnamed; 0x20 bytes).
@@ -65,6 +78,8 @@ public:
     void func_001932E8();
     void func_001932F0();
     void func_001932F8();
+    int func_001934F0(int which);
+    void func_001938C8(char** data);
     int func_00193250(int which);
     int func_001932A8(int type);
     // Forgets a frame.

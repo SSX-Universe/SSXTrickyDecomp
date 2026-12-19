@@ -24,7 +24,7 @@ public:
     }
     virtual ~cListNode();
     virtual void destroyListNode();
-    virtual void* func_002ABF80(cListOperator* pOperator);
+    virtual void* traverseFlat(cListOperator* pOperator);
 
     cListNode* next();
     cListNode* prev();
@@ -47,7 +47,7 @@ class cList {
 public:
     cList();
     virtual ~cList();
-    virtual void* func_002AC220(cListOperator* pOperator);
+    virtual void* traverseFlat(cListOperator* pOperator);
 
     cListNode* first();
     cListNode* last();
@@ -135,6 +135,9 @@ public:
     void func_002ACBA0(t4Vector* out);
     t4Vector* func_002ACBB0();
     void func_002AC348(int index, const t4Vector& value);
+    // Sets up a tween of the given kind to a target: Unknown20 = kind, Unknown28 = duration, Unknown2C = loop flag,
+    // and resets Unknown18/24/30 (the update slot counts Unknown24 up to Unknown28). Callers pass a 0 or 1 loop flag.
+    void func_002AC3B0(int kind, const t4Vector& target, int duration, int loop);
     void func_002ACC40(float x, float y, float z, float w);
     void func_002ACB20(const t4Vector& value);
     void func_002ACB70(float x, float y, float z, float w);
