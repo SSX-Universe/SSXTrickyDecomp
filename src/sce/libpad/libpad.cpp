@@ -1,0 +1,62 @@
+// Descriptive file name (the real one isn't known).
+#include "common.h"
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E6F48);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7078);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E71B8);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7258);
+
+INCLUDE_ASM("sce/libpad/libpad", scePadPortOpen);
+
+INCLUDE_ASM("sce/libpad/libpad", scePadPortClose);
+
+INCLUDE_ASM("sce/libpad/libpad", ps2sdk__scePadGetDmaStr);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E75D8);
+
+INCLUDE_ASM("sce/libpad/libpad", ps2sdk__scePadRead);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E76A8);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7720);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7758);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E77C0);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7810);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7848);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7968);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7A88);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7BC0);
+
+INCLUDE_ASM("sce/libpad/libpad", ps2sdk__sceDoSomething);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7D30);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7E08);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7EC0);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7F70);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E7FD0);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E8028);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E8080);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E8150);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E81B8);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E8220);
+
+INCLUDE_ASM("sce/libpad/libpad", func_002E8288);

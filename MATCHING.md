@@ -20,7 +20,7 @@ Code matched: 143,960 of 1,614,880 bytes (8.91%).
 
 Not counted above: 2,309 functions (541,396 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
-**File names:** 91 of 271 source files have a real name, 32 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 148 are placeholders under `src/_Unknown/` (2,371 of the 6,892 functions, awaiting proper splits).
+**File names:** 198 of 403 source files have a real name, 35 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 170 are placeholders under `src/_Unknown/` (1,934 of the 6,892 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -86,7 +86,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `sound/bankmonitor` |  | 7 | 1 | 2 | 10 |
 | `util/huffwrite` |  | 4 | 4 | 5 | 13 |
 | `object/objnodes` | descriptive | 6 | 1 | 4 | 11 |
-| `_Unknown/tu_002CFEB0` | placeholder | 6 | 0 | 695 | 701 |
 | `intersect/worldboarder` | descriptive | 4 | 2 | 5 | 11 |
 | `intersect/worldinttypes` |  | 3 | 3 | 2 | 8 |
 | `path/pathsys` |  | 2 | 4 | 2 | 8 |
@@ -108,6 +107,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `intersect/worldsphere` |  | 3 | 0 | 4 | 7 |
 | `_Unknown/tu_00149B00` | placeholder | 2 | 0 | 51 | 53 |
 | `_Unknown/tu_00182060` | placeholder | 2 | 0 | 1 | 3 |
+| `_Unknown/tu_002F44E0` | placeholder | 2 | 0 | 26 | 28 |
 | `_Unknown/unk_00104780` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/unk_0013B798` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/unk_0013B7C0` | placeholder | 2 | 0 | 0 | 2 |
@@ -166,6 +166,10 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `bx/core/logprint` |  | 1 | 0 | 0 | 1 |
 | `intersect/worldsphtree` |  | 1 | 0 | 7 | 8 |
 | `main/loadscreens` |  | 1 | 0 | 19 | 20 |
+| `snd/cmn/sgettag` |  | 1 | 0 | 1 | 2 |
+| `snd/cmn/ssysreal` |  | 1 | 0 | 3 | 4 |
+| `snd/mix/smixptch` |  | 1 | 0 | 1 | 2 |
+| `snd/ps2/snddrv` |  | 1 | 0 | 58 | 59 |
 | `sound/sndplayopts` |  | 1 | 0 | 1 | 2 |
 
 ## Full per-file breakdown
@@ -794,18 +798,102 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 0 matching, 0 partial, 4 not started (4 total)
 
-### `_Unknown/tu_002CFEB0` (placeholder)
+### `_Unknown/tu_002D0A80` (placeholder)
 
-6 matching, 0 partial, 695 not started (701 total)
+0 matching, 0 partial, 2 not started (2 total)
+
+### `_Unknown/tu_002D2DB0` (placeholder)
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `_Unknown/tu_002D65F0` (placeholder)
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `_Unknown/tu_002DECAC` (placeholder)
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `_Unknown/tu_002E00E0` (placeholder)
+
+0 matching, 0 partial, 17 not started (17 total)
+
+### `_Unknown/tu_002E12A0` (placeholder)
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/tu_002E13F8` (placeholder)
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `_Unknown/tu_002E1D80` (placeholder)
+
+0 matching, 0 partial, 12 not started (12 total)
+
+### `_Unknown/tu_002E39D0` (placeholder)
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `_Unknown/tu_002E3A5C` (placeholder)
+
+0 matching, 0 partial, 9 not started (9 total)
+
+### `_Unknown/tu_002E3FE0` (placeholder)
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `_Unknown/tu_002E4510` (placeholder)
+
+0 matching, 0 partial, 7 not started (7 total)
+
+### `_Unknown/tu_002E4CA0` (placeholder)
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `_Unknown/tu_002E5650` (placeholder)
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/tu_002E62B0` (placeholder)
+
+0 matching, 0 partial, 28 not started (28 total)
+
+### `_Unknown/tu_002E82F0` (placeholder)
+
+0 matching, 0 partial, 21 not started (21 total)
+
+### `_Unknown/tu_002E9B98` (placeholder)
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/tu_002E9C48` (placeholder)
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `_Unknown/tu_002E9E70` (placeholder)
+
+0 matching, 0 partial, 25 not started (25 total)
+
+### `_Unknown/tu_002EA570` (placeholder)
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `_Unknown/tu_002EB630` (placeholder)
+
+0 matching, 0 partial, 69 not started (69 total)
+
+### `_Unknown/tu_002F44E0` (placeholder)
+
+2 matching, 0 partial, 26 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002D0540()` | Matching | 100.00% | 8 |
-| `func_002DC338()` | Matching | 100.00% | 8 |
-| `func_002E00D8()` | Matching | 100.00% | 8 |
-| `func_002E1130()` | Matching | 100.00% | 8 |
 | `func_002F4548()` | Matching | 100.00% | 8 |
 | `func_002F4D50()` | Matching | 100.00% | 8 |
+
+### `_Unknown/tu_002F67B0` (placeholder)
+
+0 matching, 0 partial, 17 not started (17 total)
 
 ### `_Unknown/tu_002F81E0` (placeholder)
 
@@ -2300,6 +2388,26 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 0 matching, 0 partial, 3 not started (3 total)
 
+### `libgcc/_main`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `libgcc/_muldi3`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `libgcc/_pure`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `libgcc/_udivdi3`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `libgcc/dp-bit`
+
+0 matching, 0 partial, 15 not started (15 total)
+
 ### `main/courseresolve_common` (descriptive)
 
 93 matching, 9 partial, 11 not started (113 total)
@@ -3429,6 +3537,70 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cReplay::writeSetup(char *, int)` | Partial | 39.21% | 96 |
 | `cReplay::restoreBucket(cBxReplayFrame *, int)` | Partial | 29.90% | 168 |
 
+### `sce/libcdvd/cdvd005`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libcdvd/cdvd009`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libcdvd/cdvd015`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libcdvd/cdvd039`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libdev/devvif0`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `sce/libdma/libdma`
+
+0 matching, 0 partial, 17 not started (17 total)
+
+### `sce/libgraph/graph001`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `sce/libgraph/graph002`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `sce/libipu/ipuinit`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `sce/libipu/libipu`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `sce/libm/libm` (descriptive)
+
+0 matching, 0 partial, 16 not started (16 total)
+
+### `sce/libmc/libmc` (descriptive)
+
+0 matching, 0 partial, 26 not started (26 total)
+
+### `sce/libmpeg/alalc`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `sce/libmpeg/defhandler`
+
+0 matching, 0 partial, 6 not started (6 total)
+
+### `sce/libmpeg/init`
+
+0 matching, 0 partial, 15 not started (15 total)
+
+### `sce/libpad/libpad` (descriptive)
+
+0 matching, 0 partial, 30 not started (30 total)
+
 ### `shape/cmn/cluttype`
 
 0 matching, 0 partial, 1 not started (1 total)
@@ -3452,6 +3624,378 @@ Every file. Matching and Partial functions are listed individually with their ma
 ### `shape/cmn/unpackf`
 
 0 matching, 0 partial, 5 not started (5 total)
+
+### `snd/cmn/SNDI_cos`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/SNDI_findprime`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/SNDI_sin`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/s3dlow`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/salloc`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `snd/cmn/sattrdef`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/sautovol`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sbadd`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/sballoc`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/sbend`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sbhdrcpy`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sbhdrsze`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sbnkuse`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sbpatinf`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sbplay`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sbremove`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sbvalid`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sclcptch`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/sclnt100`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/sctlfilt`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/seffect`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/sfxlevel`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sgetdata`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sgettag`
+
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002E00D8()` | Matching | 100.00% | 8 |
+
+### `snd/cmn/slib`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/smasterv`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/smath64`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/smemman`
+
+0 matching, 0 partial, 5 not started (5 total)
+
+### `snd/cmn/smidaz`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/smidi`
+
+0 matching, 0 partial, 13 not started (13 total)
+
+### `snd/cmn/smidplay`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/smidptch`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sover`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/spantoaz`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/spat2hdr`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/spatkey`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/spitch`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/spktctoh`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/spktplay`
+
+0 matching, 0 partial, 15 not started (15 total)
+
+### `snd/cmn/splysdef`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/srandom`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/srelease`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/srender`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sresopat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/srrange`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sseqavol`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sseqpaus`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sseqres`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sseqstat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sseqvol`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sserver`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `snd/cmn/sst`
+
+0 matching, 0 partial, 21 not started (21 total)
+
+### `snd/cmn/sst3dpos`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sstautov`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/ssthold`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sstop`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sstopall`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sstovrhd`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/cmn/sstpmult`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sstrstat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sstsetgl`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sststat`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/sstvol`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/ssysinit`
+
+0 matching, 0 partial, 4 not started (4 total)
+
+### `snd/cmn/ssysreal`
+
+1 matching, 0 partial, 3 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002D0540()` | Matching | 100.00% | 8 |
+
+### `snd/cmn/ssysserv`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `snd/cmn/stagpat`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `snd/cmn/stimerem`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/stpparse`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/cmn/svol`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/extern/coda/cmn/mtdecf`
+
+0 matching, 0 partial, 8 not started (8 total)
+
+### `snd/extern/coda/ps2/lpcsynthesis`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/mix/sfclip`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `snd/mix/sinit16`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/mix/sinitut`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/mix/sinitxa`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/mix/smixclip`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/mix/smixfilt`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/mix/smixfram`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/mix/smixhip`
+
+0 matching, 0 partial, 1 not started (1 total)
+
+### `snd/mix/smixptch`
+
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002E1130()` | Matching | 100.00% | 8 |
+
+### `snd/mix/supf`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `snd/mix/suplf`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/mix/supmutf`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/mix/supmutlf`
+
+0 matching, 0 partial, 3 not started (3 total)
+
+### `snd/mix/suppf`
+
+0 matching, 0 partial, 2 not started (2 total)
+
+### `snd/ps2/dtsencoder`
+
+0 matching, 0 partial, 35 not started (35 total)
+
+### `snd/ps2/snddrv`
+
+1 matching, 0 partial, 58 not started (59 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002DC338()` | Matching | 100.00% | 8 |
+
+### `snd/ps2/snddrv_tail`
+
+0 matching, 0 partial, 6 not started (6 total)
 
 ### `sound/asyncsys`
 

@@ -259,6 +259,43 @@ Left unnamed (job known, file not): `tu_00203E98` (rider part loader: "MdfMemBan
 "bord"; builds `cAIUnknown4838`), `tu_002307F0` (`cBXAudio` game-event and speech triggers, like SSX 3's `ssxSFX`/`ssxSpeech`),
 `tu_00126FC0` (one state-advance function on the sequence object at `cBoarder`+0x46C0).
 
+### Identification passes 2 and 3 (2026-12-19): the library unit `tu_002BAB58`
+
+`tu_002BAB58` (0x2BAB58-0x2F6EB0, 1,166 functions) was EA's libraries, the Sony SDK and the GCC runtime in one
+unit. Every function was compared with SSX 3's copies of the same libraries (instruction sequence, size,
+callees, constants; the Ghidra cross-game table for the SDK part). Where Tricky's first function and size agree
+with an SSX 3 file, the unit takes SSX 3's path. The full tables, with per-function evidence and the names that
+can be carried over, are `doc/evidence/libsplit_2BAB58_2CFEB0.md` and `doc/evidence/libsplit_2CFEB0_end.md`.
+
+Link order: video-player tail, SPCH (`lib/spch/*`), PATH, shape (`shape/cmn/*`), codec
+(`realcore/codec/cmn/*`), `realcore/std/cmn/*`, `realcore/file/*`, `realcore/system/cmn/memfill`, `mem/*`, the
+rest of `realcore/system/*`, then EA SND (`snd/cmn/*`, `snd/mix/*`, `snd/ps2/*`, `snd/extern/coda/*`), the Sony
+SDK (libgraph, libdma, libdev, libpad, libcdvd, libmpeg, libipu, libmc, libm) and the GCC runtime (`libgcc/*`). The
+libraries are older than SSX 3's: fewer files, smaller functions, some files in a different order.
+
+Kept in `_Unknown` (no single file supported): `tu_002BAB58` (now 0x2BAB58-0x2BAC78: the `cVideoPlayer` deleting
+destructor, `__tf12cVideoPlayer` and a static-init pair, really the tail of the video player before it), the
+two PATH objects `tu_002BEBE8` (internal `PATHI_*`) and `tu_002C0AF8` (API), `tu_002C2088` (the Tricky-only
+`UnpackStreamingShape`), `tu_002C34D8` (a Tricky-only codec with a 0x47FB header), `tu_002C3730` (an older,
+second copy of `HUFF_decompress`: the full Huffman pair is `util/huffread`/`util/huffwrite` at 0x240EF8),
+`tu_002CD798` (mem init/find), and the SND, SDK and runtime stretches whose evidence is only position or size
+(their `tu_` names are the start addresses in the tables). `realcore/system/cmn/memcopy` (descriptive) holds
+`MEM_copy`, which SSX 3 keeps inside `memfill`. `sce/libpad/libpad`, `sce/libmc/libmc` and `sce/libm/libm` are
+descriptive: SSX 3 leaves those as asm.
+
+Not yet applied:
+- Names. About 150 EA names (SPCH, file, mem, print, timer) and about 500 SDK/GCC/newlib names are listed in the
+  tables. The EA ones follow the EA naming rule.
+- Wrong existing names: `cxxabi____purecall_handler` (0x2F44F0) is `__terminate`, `bruh` (0x2FB578) is `printf`,
+  `libc__newlib_memset_` (0x2FD630) is `strncpy`, `libc__memset` (0x2CC808) is EA's `MEM_fill`, and
+  `libc__memcpy` (0x2CE114) is `MEM_copy`.
+- Hidden function starts splat merged: 0x2F6C88, 0x2F6D08 and 0x2F6D88 (`__throw_bad_cast`, `__throw_bad_typeid`,
+  `uncaught_exception`) inside 0x2F6AD0, and 0x2F8BC8/0x2F8CF0 (`operator new`, `operator new[]`) inside 0x2F8B98.
+- The units after 0x2F6EB0 (the GCC exception code's tail, fp-bit, frame, new, tinfo, tinfo2, newlib libc and
+  libkernl), which sit in asm gaps and small `tu_` units: the second table gives their boundaries.
+- SSX 3 mislabels: its `libc/ctime` unit is `__deregister_frame`, and its two asm blocks commented "SIF RPC" are
+  libpad plus libcdvd (0x300390) and libmc (0x30A940).
+
 ## `object/railmannode` class mapping
 
 The unit is not one SSX 3 file: it holds the node classes SSX 3 spreads over `object/boostnode`, `fencenode`,

@@ -301,8 +301,8 @@ steer code generation, empty or fake `__asm__`, invented symbol names, `extern "
 
 ## Compiler flags
 
-Units are compiled with `-G0`: retail addresses its globals with `lui`/`%lo`, not gp-relative (only one
-unit, `_Unknown/tu_002BAB58`, uses `$gp`; it may need `-G8` when decompiled). They also use `-fno-rtti`, which is enough for objdiff matching: virtual calls match. Retail was built
+Units are compiled with `-G0`: retail addresses its globals with `lui`/`%lo`, not gp-relative (only the EA
+library units split out of the old `tu_002BAB58`, such as `realcore/file/*`, `mem/*` and `snd/*`, use `$gp`; they may need `-G8` when decompiled). They also use `-fno-rtti`, which is enough for objdiff matching: virtual calls match. Retail was built
 with RTTI on, though (it has `__tf` type-info functions and a type-info entry in every vtable), so before units are
 linked from C++ instead of asm, check the vtables they emit against retail: those units will probably need `-frtti`.
 
