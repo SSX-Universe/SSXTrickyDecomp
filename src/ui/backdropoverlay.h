@@ -8,7 +8,7 @@
 #pragma interface
 
 #include "ui/overlayman.h"
-#include "_Unknown/tu_00241BB8.h"
+#include "main/loadmodules.h"
 
 class cLessonMan;
 void func_0014C098(cLessonMan* lessons, cScreenOverlay* overlay); // a cLessonMan member (the object the game keeps at 0x34)

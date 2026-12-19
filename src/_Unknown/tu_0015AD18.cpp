@@ -1,5 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_0015AD18", func_0015AD18);
+INCLUDE_ASM("_Unknown/tu_0015AD18", __tf21cBoarderSequenceState);
 
-INCLUDE_ASM("_Unknown/tu_0015AD18", func_0015AD68);
+INCLUDE_ASM("_Unknown/tu_0015AD18", __tf19cReplayRecordHeader);

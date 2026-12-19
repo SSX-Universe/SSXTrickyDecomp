@@ -1,5 +1,5 @@
-#ifndef UNKNOWN_TU_00241BB8_H
-#define UNKNOWN_TU_00241BB8_H
+#ifndef MAIN_LOADMODULES_H
+#define MAIN_LOADMODULES_H
 
 // The loading screens (RTTI classes cFlakeSpinnerLoad and the eight screens derived from it). The file they were
 // written in isn't known (SSX 3 has no counterpart), so they sit in the header of their unit.
@@ -260,4 +260,4 @@ public:
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
 };
 
-#endif /* UNKNOWN_TU_00241BB8_H */
+#endif /* MAIN_LOADMODULES_H */

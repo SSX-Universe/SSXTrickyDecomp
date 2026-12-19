@@ -12,7 +12,7 @@
 // members are named by offset; every virtual the screen overrides takes the base slot's name (cFE3DState's).
 
 // The memory card overlay screen the options screen opens (RTTI: derived from cFE3DState and cMCOverlayManager, which
-// holds the first 0x42C bytes). Its code is in _Unknown/tu_0028F260. Size 0x2C84.
+// holds the first 0x42C bytes). Its code is in fe/fe3dstatemcoverlay. Size 0x2C84.
 class cFEStateMCOverlay : public cMCOverlayManager, public cFE3DState {
 public:
     cFEStateMCOverlay(int unknown1, int unknown2);

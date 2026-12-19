@@ -234,6 +234,31 @@ with a `this` delta (`0xFFAC` = -0x54). The vtable data names each class's overr
 |---|---|---|---|
 | asm gap 0x22AAA0 + `tu_0022BC40` | `src/sound/icepick/worldtrigger.cpp` | SSX 3 path | holds SSX 3's `cWorldSound::GetAudioVolumeTriggers` (`func_0022BAF8`, same job), and its functions call `cWorldTriggerManager::HandleTrigger` as SSX 3's `worldtrigger.cpp` (`TriggerWorldAudio`, `TriggerGridAudioNode`) does; `func_0022BC40` is a float function the others call four times (SSX 3's `CalculateVolume` is the likely match, unconfirmed). In SSX 3 the file links after `worldtriggermanager`; here it links just before it. |
 
+### Identification pass 1 (2026-12-19): the largest game units
+
+A read-only pass over the eleven largest `_Unknown` game units, checked against the asm before applying.
+
+| Old unit | File | Name | Evidence |
+|---|---|---|---|
+| asm gap 0x240EF8 + `tu_00241BB8` up to 0x241E48 | `src/util/huffread.cpp` | SSX 3 path | EA's Huffman decoder: SSX 3's `util/huffread` functions in the same order and sizes (`HUFF_decompress` 0x240EF8, `HUFF_about` 0x241BB8 writes the 0x84-byte "HUFF" `CODEXABOUT`, `ggetm`, `HUFF_is`, `HUFF_size`, `HUFF_decode`) |
+| `tu_00241BB8` 0x241E48-0x243B88 | `src/util/huffwrite.cpp` | SSX 3 path | SSX 3's `util/huffwrite` in order: `HUFF_deltabytes` 0x241E48, `writebits`, `treechase`, `maketree`, `minrep`, `writenum`, `writeexp`, `writecode`, `init`, `analysis`, `pack`, `packfile`, `HUFF_encode` 0x243A60 (allocates the 0x31EC-byte `HuffEncodeContext`) |
+| `tu_00241BB8` from 0x243B88 | `src/main/loadmodules.cpp` | descriptive | `cFlakeSpinnerLoad` and the eight `cLoadModule` screens (RTTI); `main/loadscreens` is already a different file here |
+| `tu_001EB6B8` | `src/ui/replayoverlay.cpp` | descriptive | `cReplayOverlay` (vtable 0x394170, constructor 0x1EF610 calls `cSaveOverlay`/`cBackdropOverlay`, destructor 0x1F05A0); calls `cReplay` |
+| `tu_0019E888` | `src/ui/hudoverlay.cpp` | descriptive | `cHUDOverlay` (constructor 0x19E888, vtable 0x38DA80, base `cScreenOverlay`) |
+| `tu_001FA108` | `src/object/splinepathnode.cpp` | descriptive | `cSplinePathNode` constructors 0x1FA108 and 0x1FA480 (the replay-frame one), destructor 0x1FA640, `writeToReplayFrame` 0x1FB1A8. Its type-info functions 0x1FB368/0x1FB468 are still in `bx/text_001FB230` |
+| `tu_001D3BB0` | `src/ui/mockupeditor.cpp` | descriptive | a debug mockup editor, not memory-card code: "PRESS START TO EXIT MOCKUP EDITOR", "SHOWOFF STATS", "test text"; 19 entries of 0xD4 bytes. Its entry reset 0x1D3B88 is still in the asm gap before it |
+| `tu_00132648` | `src/ai/boarderrender.cpp` | descriptive | `cBoarderRender`, a class `rtti_extract.py` missed (type-info 0x137040 builds "14cBoarderRender", base `cBoarder`; vtable 0x369B20; constructor 0x135278 creates the "BoardSpray", "BoaderShadow", "PlayerIndicator" and "VisualAnger" effects). Also holds `cBoarderHandler`'s effect update 0x1364D0 |
+| `tu_0028F260` | `src/fe/fe3dstatemcoverlay.cpp` | descriptive | `cFEStateMCOverlay` (bases `cFE3DState`, `cMCOverlayManager`; constructor 0x28F260), the FE memory-card screen. `tu_0028EB40` before it (icon list operators) is probably the same file; not checked |
+
+Names: `tu_0015AD18` is two type-info functions, `__tf21cBoarderSequenceState` (0x15AD18) and `__tf19cReplayRecordHeader`
+(0x15AD68, which settles its old clash with `cAIState`); it is probably the tail of `tu_00157DA0` (`cBoarderSequence`).
+The `HUFF_*` names above come from SSX 3's symbols (EA library rule); they are not applied yet because SSX 3's
+signatures use its `HuffEncodeContext`/`HUFFMemStruct` types, which `src/util/huff.h` calls `tHuffEncoder`/`tHuffBuffer`.
+
+Left unnamed (job known, file not): `tu_00203E98` (rider part loader: "MdfMemBank", "head", "helm", "boot", "suit",
+"bord"; builds `cAIUnknown4838`), `tu_002307F0` (`cBXAudio` game-event and speech triggers, like SSX 3's `ssxSFX`/`ssxSpeech`),
+`tu_00126FC0` (one state-advance function on the sequence object at `cBoarder`+0x46C0).
+
 ## `object/railmannode` class mapping
 
 The unit is not one SSX 3 file: it holds the node classes SSX 3 spreads over `object/boostnode`, `fencenode`,
