@@ -274,6 +274,9 @@ More levers that matched partials here:
 - `lb` against retail's `lbu` in the FE factory functions: retail inlines the base accessors
   `func_00276408`/`00276440`/`00276450`, which are out of line in fe3dstate.cpp here; making them header inlines is
   the lead.
+- GCC's implicit `operator=` keeps the destination's vptr, so a polymorphic struct copy is just `a = b`.
+- Fields that retail reloads every use (DMA buffer indices) are `volatile` in the original, as in SSX 3; take the
+  qualifier from SSX 3's declaration, never add it only to match.
 - Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
   between `c.lt.s` and `bc1t` (assembler).
 - GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's
