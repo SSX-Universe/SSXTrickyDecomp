@@ -1,8 +1,33 @@
 #include "common.h"
 
+#ifdef SKIP_ASM
+#include "snd_internal.h"
+#endif
+
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_gethighchannel__Fii);
+#ifdef SKIP_ASM
+int SNDPKTPLAYI_gethighchannel(int key, int numchan)
+{
+    int high = -1;
+    int index = -1;
+
+    for (int i = 0; i < numchan; i++) {
+        if (D_00350FB8.chan[key].voices[i] > high) {
+            high = D_00350FB8.chan[key].voices[i];
+            index = i;
+        }
+    }
+    return index;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_overhead__Fi);
+#ifdef SKIP_ASM
+int SNDPKTPLAYI_overhead(int channels)
+{
+    return channels * 0x20 + 0x7C;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", func_002DF248);
 
@@ -19,6 +44,12 @@ INCLUDE_ASM("snd/cmn/spktplay", func_002DF878);
 INCLUDE_ASM("snd/cmn/spktplay", func_002DF8A0);
 
 INCLUDE_ASM("snd/cmn/spktplay", func_002DF8C0);
+#ifdef SKIP_ASM
+int func_002DF8C0(void)
+{
+    return -15;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", func_002DF8C8);
 

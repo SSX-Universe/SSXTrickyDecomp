@@ -4,13 +4,28 @@
 const int SN114LIB_INIT_MAGIC = 0x1789A34;
 extern int D_00348DC8;
 
-struct VOXBANKHDR {
-    unsigned short id;
-    unsigned short subId;
-    unsigned char flags;
-    unsigned char count;
-    char pad6[4];
-    unsigned short limit;
+struct VoxInGame {
+    /* 0x00 */ unsigned short id;
+    /* 0x04 */ int value;
 };
+
+extern VoxInGame D_003494B0[8];
+
+struct VOXBANKHDR {
+    /* 0x00 */ unsigned short id;
+    /* 0x02 */ unsigned short subId;
+    /* 0x04 */ unsigned char flags;
+    /* 0x05 */ unsigned char width;
+    /* 0x06 */ unsigned char count;
+    /* 0x07 */ unsigned char scale;
+    /* 0x08 */ unsigned short end;
+    /* 0x0A */ unsigned short limit;
+};
+
+inline unsigned char* slotData(VOXBANKHDR* slot)
+{
+    unsigned char* data = (unsigned char*)slot + (slot->width * ((slot->flags & 15) + 2) + 12);
+    return data + ((slot->flags & 0x70) >> 3);
+}
 
 #endif

@@ -1,6 +1,8 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
+#include "spch_internal.h"
+
 struct RuleTable {
     char pad0[6];
     unsigned char b6;
@@ -25,7 +27,7 @@ INCLUDE_ASM("lib/spch/spchrule", func_002BE218);
 
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_GetRuleID);
 #ifdef SKIP_ASM
-extern "C" int iSPCH_GetRuleID(RuleTable* table, unsigned int index)
+int iSPCH_GetRuleID(RuleTable* table, unsigned int index)
 {
     int result = -1;
     RuleValues entry;
@@ -47,7 +49,7 @@ INCLUDE_ASM("lib/spch/spchrule", func_002BE468);
 
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_TestRuleBits);
 #ifdef SKIP_ASM
-extern "C" int iSPCH_TestRuleBits(unsigned char value, unsigned char ignore, EventSpec* key)
+int iSPCH_TestRuleBits(unsigned char value, unsigned char ignore, EventSpec* key)
 {
     int care = key->mask & ~ignore;
     return ((key->value ^ value) & care) == 0;

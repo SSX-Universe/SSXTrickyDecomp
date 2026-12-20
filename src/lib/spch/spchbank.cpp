@@ -1,7 +1,7 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
-#include "lib/spch/spchpriv.h"
+#include "spch_internal.h"
 
 extern VOXBANKHDR** D_00348DCC;
 extern int D_00348DD0;
@@ -9,7 +9,7 @@ extern int D_00348DD0;
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB060);
 #ifdef SKIP_ASM
-extern "C" void func_002BB060(void)
+void func_002BB060(void)
 {
     D_00348DCC = 0;
     D_00348DD0 = 0;
@@ -18,7 +18,7 @@ extern "C" void func_002BB060(void)
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB078);
 #ifdef SKIP_ASM
-extern "C" void func_002BB078(void)
+void func_002BB078(void)
 {
     D_00348DCC = 0;
     D_00348DD0 = 0;
@@ -27,7 +27,7 @@ extern "C" void func_002BB078(void)
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB090);
 #ifdef SKIP_ASM
-extern "C" int func_002BB090(int count)
+int func_002BB090(int count)
 {
     return count * sizeof(VOXBANKHDR*);
 }
@@ -37,7 +37,7 @@ INCLUDE_ASM("lib/spch/spchbank", func_002BB098);
 
 INCLUDE_ASM("lib/spch/spchbank", SPCH_GetBankPtr);
 #ifdef SKIP_ASM
-extern "C" VOXBANKHDR* SPCH_GetBankPtr(int index)
+VOXBANKHDR* SPCH_GetBankPtr(int index)
 {
     VOXBANKHDR* result = 0;
 
@@ -49,10 +49,25 @@ extern "C" VOXBANKHDR* SPCH_GetBankPtr(int index)
 #endif
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB110);
+#ifdef SKIP_ASM
+int func_002BB110(void)
+{
+    int result = -1;
+    int i;
+
+    for (i = 0; i < D_00348DD0; i++) {
+        if (D_00348DCC[i] == 0) {
+            result = i;
+            break;
+        }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchbank", iSPCH_FindBank);
 #ifdef SKIP_ASM
-extern "C" int iSPCH_FindBank(unsigned short id)
+int iSPCH_FindBank(unsigned short id)
 {
     short i;
 
@@ -69,7 +84,7 @@ extern "C" int iSPCH_FindBank(unsigned short id)
 
 INCLUDE_ASM("lib/spch/spchbank", iSPCH_FindSubBank);
 #ifdef SKIP_ASM
-extern "C" int iSPCH_FindSubBank(unsigned short id, unsigned short subId)
+int iSPCH_FindSubBank(unsigned short id, unsigned short subId)
 {
     short i;
 
@@ -86,7 +101,7 @@ extern "C" int iSPCH_FindSubBank(unsigned short id, unsigned short subId)
 
 INCLUDE_ASM("lib/spch/spchbank", iSPCH_TestSubBankBounds);
 #ifdef SKIP_ASM
-extern "C" int iSPCH_TestSubBankBounds(int index, unsigned int value)
+int iSPCH_TestSubBankBounds(int index, unsigned int value)
 {
     int result = 0;
 
@@ -102,7 +117,7 @@ extern "C" int iSPCH_TestSubBankBounds(int index, unsigned int value)
 
 INCLUDE_ASM("lib/spch/spchbank", SPCH_FreeBank);
 #ifdef SKIP_ASM
-extern "C" void SPCH_FreeBank(int index)
+void SPCH_FreeBank(int index)
 {
     if (D_00348DCC != 0) {
         D_00348DCC[index] = 0;
@@ -111,8 +126,72 @@ extern "C" void SPCH_FreeBank(int index)
 #endif
 
 INCLUDE_ASM("lib/spch/spchbank", iSPCHBank_AddToQueue);
+#ifdef SKIP_ASM
+void iSPCHBank_AddToQueue(VOXBANKHDR* slot, int value)
+{
+    unsigned int count = slot->count;
+    int skip = 0;
+    unsigned char* data;
+    unsigned char* ring;
+    unsigned char pos;
+
+    if (count != 0) {
+        data = slotData(slot);
+        if (slot->flags & 0x80) {
+            skip = (slot->width + 7) / 8 + 1;
+        }
+        ring = data + skip;
+        pos = ring[0];
+        if (pos < count) {
+            ring[pos + 1] = value;
+        }
+        pos++;
+        if (!(pos < (unsigned int)slot->count)) {
+            pos = 0;
+        }
+        ring[0] = pos;
+    }
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchbank", iSPCHBank_GetSampleTimeInQueue);
+#ifdef SKIP_ASM
+int iSPCHBank_GetSampleTimeInQueue(VOXBANKHDR* slot, int value)
+{
+    int count = slot->count;
+    int result = 0;
+    int skip;
+    int idx;
+    int i;
+    unsigned char* data;
+    unsigned char* ring;
+
+    if (count > 0) {
+        data = slotData(slot);
+        skip = 0;
+        if (slot->flags & 0x80) {
+            skip = (slot->width + 7) / 8 + 1;
+        }
+        ring = data + skip;
+        i = 0;
+        idx = ring[0];
+        idx--;
+        ring++;
+        do {
+            if (idx < 0) {
+                idx = count - 1;
+            }
+            if (ring[idx] == value) {
+                result = i + 1;
+                break;
+            }
+            i++;
+            idx--;
+        } while (i < count);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB430);
 

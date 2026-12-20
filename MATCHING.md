@@ -11,12 +11,12 @@ Snapshot as of 2026-12-21.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,476 | 35.91% |
-| Partial | 413 | 5.99% |
-| Not started | 4,006 | 58.10% |
+| Matching | 2,517 | 36.50% |
+| Partial | 427 | 6.19% |
+| Not started | 3,951 | 57.30% |
 | **Total** | **6,895** | |
 
-Code matched: 146,040 of 1,614,880 bytes (9.04%).
+Code matched: 148,976 of 1,614,880 bytes (9.23%).
 
 Not counted above: 2,311 functions (541,808 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -61,16 +61,18 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `ai/aistate` |  | 20 | 6 | 7 | 33 |
 | `_Unknown/tu_002AD250` | placeholder | 21 | 2 | 3 | 26 |
 | `fe/fe3dstates_options` | descriptive | 13 | 10 | 68 | 91 |
+| `lib/spch/spchevnt` |  | 19 | 2 | 10 | 31 |
 | `render/ps2bezierman` |  | 17 | 4 | 4 | 25 |
 | `sound/bankmanager` |  | 17 | 3 | 0 | 20 |
 | `sound/speechsys` |  | 16 | 4 | 2 | 22 |
 | `input/input` |  | 14 | 4 | 2 | 20 |
 | `ai/ai` |  | 11 | 6 | 6 | 23 |
 | `sound/midisys` |  | 11 | 5 | 2 | 18 |
+| `lib/spch/spchpick` |  | 10 | 5 | 17 | 32 |
 | `object/counternode` |  | 13 | 1 | 21 | 35 |
 | `object/keyframeanim` |  | 11 | 3 | 5 | 19 |
-| `lib/spch/spchevnt` |  | 12 | 0 | 19 | 31 |
 | `render/fogman` | descriptive | 10 | 2 | 3 | 15 |
+| `lib/spch/spchbank` |  | 10 | 1 | 3 | 14 |
 | `main/courseresolve_ps2` | descriptive | 10 | 1 | 2 | 13 |
 | `_Unknown/tu_00114C00` | placeholder | 10 | 0 | 9 | 19 |
 | `_Unknown/tu_0017AD10` | placeholder | 8 | 2 | 3 | 13 |
@@ -82,15 +84,15 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `bx/ps2main` |  | 9 | 0 | 5 | 14 |
 | `sound/ps2soundman` |  | 7 | 2 | 0 | 9 |
 | `intersect/aifwddiff` |  | 5 | 3 | 0 | 8 |
-| `lib/spch/spchbank` |  | 8 | 0 | 6 | 14 |
+| `lib/spch/spchinit` |  | 8 | 0 | 1 | 9 |
 | `object/scriptnode` | descriptive | 6 | 2 | 8 | 16 |
 | `render/lightman` |  | 7 | 1 | 10 | 18 |
 | `sound/bankmonitor` |  | 7 | 1 | 2 | 10 |
 | `util/huffwrite` |  | 4 | 4 | 5 | 13 |
-| `lib/spch/spchinit` |  | 7 | 0 | 2 | 9 |
 | `object/objnodes` | descriptive | 6 | 1 | 4 | 11 |
 | `intersect/worldboarder` | descriptive | 4 | 2 | 5 | 11 |
 | `intersect/worldinttypes` |  | 3 | 3 | 2 | 8 |
+| `lib/spch/spchrand` |  | 5 | 1 | 0 | 6 |
 | `path/pathsys` |  | 2 | 4 | 2 | 8 |
 | `_Unknown/tu_0023B520` | placeholder | 5 | 0 | 49 | 54 |
 | `fe/fe3dstatemcoverlay` | descriptive | 5 | 0 | 52 | 57 |
@@ -100,7 +102,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/unk_0013A768` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/unk_0013B750` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/unk_001536D8` | placeholder | 4 | 0 | 0 | 4 |
-| `lib/spch/spchpick` |  | 4 | 0 | 28 | 32 |
 | `sound/banksys` |  | 2 | 2 | 3 | 7 |
 | `util/huffread` |  | 4 | 0 | 2 | 6 |
 | `_Unknown/tu_00154688` | placeholder | 3 | 0 | 14 | 17 |
@@ -109,6 +110,8 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/unk_00181AB8` | placeholder | 3 | 0 | 0 | 3 |
 | `intersect/worldline` |  | 3 | 0 | 5 | 8 |
 | `intersect/worldsphere` |  | 3 | 0 | 4 | 7 |
+| `snd/cmn/smemman` |  | 1 | 2 | 2 | 5 |
+| `snd/cmn/spktplay` |  | 3 | 0 | 12 | 15 |
 | `_Unknown/tu_00149B00` | placeholder | 2 | 0 | 51 | 53 |
 | `_Unknown/tu_00182060` | placeholder | 2 | 0 | 1 | 3 |
 | `_Unknown/tu_002E00E0` | placeholder | 2 | 0 | 15 | 17 |
@@ -120,8 +123,14 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/unk_002FB528` | placeholder | 2 | 0 | 0 | 2 |
 | `bx/core/hashname` |  | 2 | 0 | 0 | 2 |
 | `lib/spch/spchrule` |  | 2 | 0 | 3 | 5 |
+| `lib/spch/spchsamp` |  | 2 | 0 | 1 | 3 |
 | `path/aipath` |  | 2 | 0 | 0 | 2 |
 | `realcore/file/ps2/filesys` |  | 2 | 0 | 35 | 37 |
+| `snd/cmn/ssysreal` |  | 2 | 0 | 2 | 4 |
+| `snd/cmn/ssysserv` |  | 1 | 1 | 1 | 3 |
+| `snd/mix/sfclip` |  | 2 | 0 | 1 | 3 |
+| `snd/mix/sinitut` |  | 2 | 0 | 0 | 2 |
+| `snd/mix/supf` |  | 1 | 1 | 1 | 3 |
 | `sound/asyncsys` |  | 2 | 0 | 1 | 3 |
 | `sound/monitor` |  | 1 | 1 | 0 | 2 |
 | `sound/soundsys` |  | 2 | 0 | 0 | 2 |
@@ -171,11 +180,18 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/unk_002B7BF8` | placeholder | 1 | 0 | 0 | 1 |
 | `bx/core/logprint` |  | 1 | 0 | 0 | 1 |
 | `intersect/worldsphtree` |  | 1 | 0 | 7 | 8 |
-| `lib/spch/spchrand` |  | 1 | 0 | 5 | 6 |
 | `main/loadscreens` |  | 1 | 0 | 19 | 20 |
+| `snd/cmn/sbhdrsze` |  | 1 | 0 | 0 | 1 |
+| `snd/cmn/sbvalid` |  | 1 | 0 | 0 | 1 |
+| `snd/cmn/sclnt100` |  | 1 | 0 | 1 | 2 |
 | `snd/cmn/sgettag` |  | 1 | 0 | 1 | 2 |
-| `snd/cmn/ssysreal` |  | 1 | 0 | 3 | 4 |
+| `snd/cmn/smath64` |  | 1 | 0 | 1 | 2 |
+| `snd/cmn/spantoaz` |  | 1 | 0 | 0 | 1 |
+| `snd/mix/sinit16` |  | 1 | 0 | 0 | 1 |
+| `snd/mix/sinitxa` |  | 1 | 0 | 0 | 1 |
 | `snd/mix/smixptch` |  | 1 | 0 | 1 | 2 |
+| `snd/mix/suplf` |  | 0 | 1 | 1 | 2 |
+| `snd/mix/supmutlf` |  | 1 | 0 | 2 | 3 |
 | `snd/ps2/snddrv` |  | 1 | 0 | 58 | 59 |
 | `sound/sndplayopts` |  | 1 | 0 | 1 | 2 |
 
@@ -2370,7 +2386,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `lib/spch/spchbank`
 
-8 matching, 0 partial, 6 not started (14 total)
+10 matching, 1 partial, 3 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2379,13 +2395,16 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_002BB060` | Matching | 100.00% | 24 |
 | `func_002BB078` | Matching | 100.00% | 24 |
 | `func_002BB090` | Matching | 100.00% | 8 |
+| `func_002BB110` | Matching | 100.00% | 112 |
+| `iSPCHBank_AddToQueue` | Matching | 100.00% | 152 |
 | `iSPCH_FindBank` | Matching | 100.00% | 112 |
 | `iSPCH_FindSubBank` | Matching | 100.00% | 128 |
 | `iSPCH_TestSubBankBounds` | Matching | 100.00% | 64 |
+| `iSPCHBank_GetSampleTimeInQueue` | Partial | 93.29% | 192 |
 
 ### `lib/spch/spchevnt`
 
-12 matching, 0 partial, 19 not started (31 total)
+19 matching, 2 partial, 10 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2394,17 +2413,26 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_002BB7D0` | Matching | 100.00% | 64 |
 | `func_002BBD68` | Matching | 100.00% | 16 |
 | `func_002BC1E8` | Matching | 100.00% | 24 |
+| `func_002BC490` | Matching | 100.00% | 48 |
+| `func_002BC548` | Matching | 100.00% | 144 |
+| `func_002BC5D8` | Matching | 100.00% | 8 |
+| `func_002BC700` | Matching | 100.00% | 32 |
 | `func_002BC720` | Matching | 100.00% | 24 |
 | `func_002BC738` | Matching | 100.00% | 24 |
 | `func_002BC750` | Matching | 100.00% | 24 |
 | `func_002BC768` | Matching | 100.00% | 32 |
+| `func_002BC788` | Matching | 100.00% | 24 |
 | `iSPCH_CheckLastEventIndex` | Matching | 100.00% | 48 |
+| `iSPCH_ClearEvent` | Matching | 100.00% | 288 |
+| `iSPCH_EventInFollowGroup` | Matching | 100.00% | 88 |
 | `iSPCH_FindEventDatInfo` | Matching | 100.00% | 96 |
 | `iSPCH_SearchEventDat` | Matching | 100.00% | 64 |
+| `iSPCH_FindEventSlot` | Partial | 92.93% | 376 |
+| `iSPCH_InitEventQueue` | Partial | 79.78% | 200 |
 
 ### `lib/spch/spchinit`
 
-7 matching, 0 partial, 2 not started (9 total)
+8 matching, 0 partial, 1 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2414,26 +2442,43 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_002BAED0` | Matching | 100.00% | 24 |
 | `func_002BAEE8` | Matching | 100.00% | 40 |
 | `func_002BAF10` | Matching | 100.00% | 40 |
+| `func_002BB018` | Matching | 100.00% | 72 |
 | `iSPCH_InitInGame` | Matching | 100.00% | 72 |
 
 ### `lib/spch/spchpick`
 
-4 matching, 0 partial, 28 not started (32 total)
+10 matching, 5 partial, 17 not started (32 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_002BCCD0` | Matching | 100.00% | 56 |
+| `func_002BD198` | Matching | 100.00% | 128 |
+| `func_002BDAD0` | Matching | 100.00% | 16 |
+| `func_002BDDF0` | Matching | 100.00% | 80 |
+| `func_002BE208` | Matching | 100.00% | 16 |
 | `iSPCH_ClearCycleBit` | Matching | 100.00% | 104 |
 | `iSPCH_DecodeWeight` | Matching | 100.00% | 40 |
 | `iSPCH_OneChosen` | Matching | 100.00% | 40 |
+| `iSPCH_RepeatEvent` | Matching | 100.00% | 72 |
 | `iSPCH_TestBit` | Matching | 100.00% | 56 |
+| `iSPCH_SaveChosenSentence` | Partial | 96.06% | 264 |
+| `iSPCH_IterateChoice` | Partial | 94.12% | 136 |
+| `iSPCH_GetPhraseBank` | Partial | 92.93% | 232 |
+| `iSPCH_InitSentenceChoice` | Partial | 92.35% | 136 |
+| `func_002BCF90` | Partial | 68.33% | 72 |
 
 ### `lib/spch/spchrand`
 
-1 matching, 0 partial, 5 not started (6 total)
+5 matching, 1 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_002BE768` | Matching | 100.00% | 112 |
+| `func_002BE7D8` | Matching | 100.00% | 168 |
+| `func_002BE880` | Matching | 100.00% | 72 |
+| `func_002BE908` | Matching | 100.00% | 280 |
 | `iSPCH_EACrandom` | Matching | 100.00% | 240 |
+| `func_002BE8C8` | Partial | 83.75% | 64 |
 
 ### `lib/spch/spchrslv`
 
@@ -2450,7 +2495,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `lib/spch/spchsamp`
 
-0 matching, 0 partial, 3 not started (3 total)
+2 matching, 0 partial, 1 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002BEBB0` | Matching | 100.00% | 56 |
+| `iSPCH_InitSampleRequest` | Matching | 100.00% | 40 |
 
 ### `libgcc/_main`
 
@@ -3735,7 +3785,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/cmn/sbhdrsze`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDbankheadersize` | Matching | 100.00% | 32 |
 
 ### `snd/cmn/sbnkuse`
 
@@ -3755,7 +3809,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/cmn/sbvalid`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDBANKI_valid` | Matching | 100.00% | 80 |
 
 ### `snd/cmn/sclcptch`
 
@@ -3763,7 +3821,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/cmn/sclnt100`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSYS_add100hzclient` | Matching | 100.00% | 56 |
 
 ### `snd/cmn/sctlfilt`
 
@@ -3799,11 +3861,21 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/cmn/smath64`
 
-0 matching, 0 partial, 2 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSNDdivu64` | Matching | 100.00% | 88 |
 
 ### `snd/cmn/smemman`
 
-0 matching, 0 partial, 5 not started (5 total)
+1 matching, 2 partial, 2 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDMEMI_constrain(unsigned int*, int*)` | Matching | 100.00% | 48 |
+| `SNDMEMI_percentused` | Partial | 83.57% | 56 |
+| `SNDMEMI_init(void*, int)` | Partial | 11.64% | 112 |
 
 ### `snd/cmn/smidaz`
 
@@ -3827,7 +3899,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/cmn/spantoaz`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDI_pantoazimuth(int)` | Matching | 100.00% | 24 |
 
 ### `snd/cmn/spat2hdr`
 
@@ -3847,7 +3923,13 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/cmn/spktplay`
 
-0 matching, 0 partial, 15 not started (15 total)
+3 matching, 0 partial, 12 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDPKTPLAYI_gethighchannel(int, int)` | Matching | 100.00% | 96 |
+| `SNDPKTPLAYI_overhead(int)` | Matching | 100.00% | 16 |
+| `func_002DF8C0` | Matching | 100.00% | 8 |
 
 ### `snd/cmn/splysdef`
 
@@ -3951,15 +4033,21 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/cmn/ssysreal`
 
-1 matching, 0 partial, 3 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_002D0510` | Matching | 100.00% | 16 |
 | `func_002D0540()` | Matching | 100.00% | 8 |
 
 ### `snd/cmn/ssysserv`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 1 partial, 1 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSNDserveraddclient(void (*)(void))` | Matching | 100.00% | 40 |
+| `iSNDserverremoveclient(void (*)(void))` | Partial | 93.50% | 160 |
 
 ### `snd/cmn/stagpat`
 
@@ -3987,19 +4075,37 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/mix/sfclip`
 
-0 matching, 0 partial, 3 not started (3 total)
+2 matching, 0 partial, 1 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SFILTER_clipinit` | Matching | 100.00% | 16 |
+| `SFILTER_clipsetlevel` | Matching | 100.00% | 128 |
 
 ### `snd/mix/sinit16`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MIXI_initunpack16` | Matching | 100.00% | 72 |
 
 ### `snd/mix/sinitut`
 
-0 matching, 0 partial, 2 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002E15C0` | Matching | 100.00% | 56 |
+| `func_002E15F8` | Matching | 100.00% | 8 |
 
 ### `snd/mix/sinitxa`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MIXI_initunpackxa` | Matching | 100.00% | 72 |
 
 ### `snd/mix/smixclip`
 
@@ -4027,11 +4133,20 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/mix/supf`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 1 partial, 1 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002E1AE8` | Matching | 100.00% | 8 |
+| `func_002E1AB0` | Partial | 47.50% | 56 |
 
 ### `snd/mix/suplf`
 
-0 matching, 0 partial, 2 not started (2 total)
+0 matching, 1 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002E1BA8` | Partial | 33.81% | 64 |
 
 ### `snd/mix/supmutf`
 
@@ -4039,7 +4154,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/mix/supmutlf`
 
-0 matching, 0 partial, 3 not started (3 total)
+1 matching, 0 partial, 2 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002E19E0` | Matching | 100.00% | 8 |
 
 ### `snd/mix/suppf`
 
