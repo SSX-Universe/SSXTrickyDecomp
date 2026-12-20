@@ -188,7 +188,12 @@ void cCounterNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/counternode", func_0013B578);
 
-INCLUDE_ASM("object/counternode", func_0013B5F8);
+INCLUDE_ASM("object/counternode", _$_12cCounterNode);
+#ifdef SKIP_ASM
+cCounterNode::~cCounterNode()
+{
+}
+#endif
 
 INCLUDE_ASM("object/counternode", __tf12cCounterNode);
 

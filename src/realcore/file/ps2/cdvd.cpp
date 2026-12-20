@@ -1,5 +1,9 @@
 #include "common.h"
 
+#ifdef SKIP_ASM
+#include "filesys.h"
+#endif
+
 INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C90C8);
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9190);
@@ -13,6 +17,12 @@ INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9440);
 INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9460);
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9488);
+#ifdef SKIP_ASM
+int func_002C9488(const void* a, const void* b)
+{
+    return *static_cast<const int*>(a) - *static_cast<const int*>(b);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9498);
 

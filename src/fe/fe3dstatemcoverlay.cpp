@@ -1,5 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#include "fe/fe3dstatemcoverlay.h"
+#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __17cFEStateMCOverlayii);
 
@@ -109,18 +112,58 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00293228);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __tf17cFEStateMCOverlay);
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00293290);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", unknownSlot22__13cFE3DIconText);
+#ifdef SKIP_ASM
+int cFE3DIconText::unknownSlot22()
+{
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00293298);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", unknownSlot41__13cFE3DIconText);
+#ifdef SKIP_ASM
+int cFE3DIconText::unknownSlot41()
+{
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002932A0);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", unknownSlot19__13cFE3DIconText);
+#ifdef SKIP_ASM
+int cFE3DIconText::unknownSlot19()
+{
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002932A8);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", _$_13cFE3DIconText);
+#ifdef SKIP_ASM
+cFE3DIconText::~cFE3DIconText()
+{
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __tf13cFE3DIconText);
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00293310);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", unknownSlot40__14cFE3DIconEntry);
+#ifdef SKIP_ASM
+int cFE3DIconEntry::unknownSlot40()
+{
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00293318);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", unknownSlot19__14cFE3DIconEntry);
+#ifdef SKIP_ASM
+int cFE3DIconEntry::unknownSlot19()
+{
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00293320);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", _$_14cFE3DIconEntry);
+#ifdef SKIP_ASM
+cFE3DIconEntry::~cFE3DIconEntry()
+{
+}
+#endif

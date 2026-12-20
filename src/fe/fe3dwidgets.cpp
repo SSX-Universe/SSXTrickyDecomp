@@ -1420,7 +1420,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B3A68);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3D10);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3EC8__16cFE3DProgressBari);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B3EC8__16cFE3DProgressBarP11cFE3DWidget);
 #ifdef SKIP_ASM
 void cFE3DProgressBar::func_002B3EC8(cFE3DWidget* value)
 {
@@ -1436,7 +1436,7 @@ cFE3DWidget* cFE3DProgressBar::func_002B3ED0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3ED8__16cFE3DProgressBari);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B3ED8__16cFE3DProgressBarP11cFE3DWidget);
 #ifdef SKIP_ASM
 void cFE3DProgressBar::func_002B3ED8(cFE3DWidget* value)
 {
@@ -1534,7 +1534,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4A90__20cFE3DWSingleLineTexti);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4A98__20cFE3DWSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4AA0__20cFE3DWSingleLineTexti);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B4AA0__20cFE3DWSingleLineTextP9tFE3DFont);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4AA8__20cFE3DWSingleLineText);
 
@@ -1611,7 +1611,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4EA8__10cFE3DWTexti);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4EB8__10cFE3DWText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4EC0__10cFE3DWTexti);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B4EC0__10cFE3DWTextP9tFE3DFont);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4EC8__10cFE3DWText);
 

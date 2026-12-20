@@ -1,16 +1,79 @@
 #include "common.h"
 
+#ifdef SKIP_ASM
+#include "filesys.h"
+
+union OP_def {
+    struct {
+        unsigned int count : 20;
+        unsigned int type : 4;
+        unsigned int index : 8;
+    } sep;
+    int id;
+};
+
+struct FILEOPERATION_def {
+    /* 0x00 */ OP_def op;
+    /* 0x04 */ int cancelled;
+    /* 0x08 */ int status;
+    /* 0x0C */ int error;
+    /* 0x10 */ int priority;
+    /* 0x14 */ void* userdata;
+    /* 0x18 */ char pad18[0x18];
+};
+
+extern int D_00349D44;
+extern FILEOPERATION_def* D_0034EEE4;
+#endif
+
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_overhead);
+#ifdef SKIP_ASM
+int FILESYS_overhead(int handles, int names, int ops)
+{
+    if (handles == 0) {
+        handles = 16;
+    }
+    if (names == 0) {
+        names = 1000;
+    }
+    if (ops == 0) {
+        ops = 32;
+    }
+    return ops * sizeof(FILEOPERATION_def) + handles * 0x10C + names * (D_00349D44 + 12) + 0x40;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA368);
+#ifdef SKIP_ASM
+int func_002CA368(int op)
+{
+    OP_def* id = (OP_def*)&op;
+    if (id->sep.count != D_0034EEE4[id->sep.index].op.sep.count) {
+        return -3;
+    }
+    return D_0034EEE4[id->sep.index].status;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA3B0);
+#ifdef SKIP_ASM
+int func_002CA3B0(int op)
+{
+    return D_0034EEE4[((OP_def*)&op)->sep.index].error;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA3E0);
+#ifdef SKIP_ASM
+void* func_002CA3E0(int op)
+{
+    return D_0034EEE4[((OP_def*)&op)->sep.index].userdata;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_callbackop);
 

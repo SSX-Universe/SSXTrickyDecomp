@@ -1,5 +1,16 @@
 #include "common.h"
 
+#ifdef SKIP_ASM
+#include "snd_internal.h"
+
+struct tSoundDriver {
+    /* 0x000 */ char pad0[0x164];
+    /* 0x164 */ unsigned char Unknown164;
+};
+
+extern tSoundDriver D_003531C0;
+#endif
+
 INCLUDE_ASM("snd/ps2/snddrv", func_002DA8D8);
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0save);
@@ -77,6 +88,16 @@ INCLUDE_ASM("snd/ps2/snddrv", func_002DD408);
 INCLUDE_ASM("snd/ps2/snddrv", func_002DD560);
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_asyncresolvetimbre);
+#ifdef SKIP_ASM
+int SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER* patch, char* mem, int* start)
+{
+    if (*start == 0) {
+        *start = patch->sampleoffset[0];
+    }
+    *patch->paudioramaddr = (int)mem + (patch->sampleoffset[0] - *start);
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DD9C8);
 
@@ -101,6 +122,12 @@ INCLUDE_ASM("snd/ps2/snddrv", func_002DE3B8);
 INCLUDE_ASM("snd/ps2/snddrv", func_002DE418);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DE4A8);
+#ifdef SKIP_ASM
+int func_002DE4A8(void)
+{
+    return 28 - (signed char)D_003531C0.Unknown164;
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_dmatospr);
 

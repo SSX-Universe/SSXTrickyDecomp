@@ -86,6 +86,7 @@ public:
 // retail layout has the controller node first (vtable pointer at 8) and the state at 0x2C.
 class cCounterNode : public cControllerNode, public cCounterNodeState {
 public:
+    virtual ~cCounterNode();
     cCounterNode(const int bucket, cBxReplayFrame* data);
     void writeToReplayFrame(cBxReplayFrame* data);
     void signal(int signal, float arg);

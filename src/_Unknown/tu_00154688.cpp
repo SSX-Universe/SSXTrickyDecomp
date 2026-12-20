@@ -14,7 +14,16 @@ INCLUDE_ASM("_Unknown/tu_00154688", func_00154E20);
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00154F98);
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00155040);
+INCLUDE_ASM("_Unknown/tu_00154688", func_00155040__FPvffiff);
+#ifdef SKIP_ASM
+#include "ui/overlayrecord.h"
+
+void func_00155040(void* record, float a, float b, int arg, float c, float d)
+{
+    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
+    func_001FC178(record, a, b, arg, entry->ScaleX * c, entry->ScaleY * d);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", _$_14cGameTrickInfo);
 

@@ -19,6 +19,15 @@ struct VoxDat;
 struct VoxSentence;
 
 extern "C" {
+unsigned short* func_002BB6B0(EventKey* key);
+void SPCH_AddEventV(int first, int count, ...);
+void func_002BC170(void);
+void func_002BC4C0(int index);
+int func_002BBA80(int* data);
+int func_002BE140(int index);
+int func_002BAC78(VoxDat* bank, int key);
+int func_002BAD70(VoxDat* bank, unsigned int key);
+int func_002BADA0(VoxDat* bank);
 void func_002BB060(void);
 void func_002BB078(void);
 VOXBANKHDR* SPCH_GetBankPtr(int index);

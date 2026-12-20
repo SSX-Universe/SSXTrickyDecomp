@@ -532,6 +532,15 @@ const unsigned short* cLessonMan::func_0014ED88(int id)
 INCLUDE_ASM("main/lessonman", func_0014EDB0);
 
 INCLUDE_ASM("main/lessonman", func_0014EED0__FPvffiff);
+#ifdef SKIP_ASM
+#include "ui/overlayrecord.h"
+
+void func_0014EED0(void* record, float a, float b, int arg, float c, float d)
+{
+    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
+    func_001FC178(record, a, b, arg, entry->ScaleX * c, entry->ScaleY * d);
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", tARGB__tARGB);
 

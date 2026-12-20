@@ -6,6 +6,12 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+int func_002C9488(const void* a, const void* b);
+
+int FILESYS_overhead(int handles, int names, int ops);
+int func_002CA368(int op);
+int func_002CA3B0(int op);
+void* func_002CA3E0(int op);
 
 // Whether the file exists (unnamed; 0x002C7E38).
 int func_002C7E38(const char* path);

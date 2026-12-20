@@ -36,14 +36,19 @@ struct tSndU64 {
 
 struct SoundChannel {
     /* 0x00 */ char pad0[4];
-    /* 0x04 */ short voices[64];
-    /* 0x84 */ char pad84[4];
+    /* 0x04 */ short voices[6];
+    /* 0x10 */ char pad10[0x18];
+    /* 0x28 */ short masterchan;
+    /* 0x2A */ char pad2A[0x88 - 0x2A];
 };
 
 struct SoundGlobals {
     /* 0x000 */ char pad0[0x24];
     /* 0x024 */ unsigned short maxbanks;
-    /* 0x026 */ char pad26[0x1D8 - 0x26];
+    /* 0x026 */ char pad26[5];
+    /* 0x02B */ unsigned char voicesiopcpu;
+    /* 0x02C */ unsigned char voicesspu;
+    /* 0x02D */ char pad2D[0x1D8 - 0x2D];
     /* 0x1D8 */ signed char installed;
     /* 0x1D9 */ char pad1D9[3];
     /* 0x1DC */ signed char numserverclients100hz;
@@ -58,9 +63,22 @@ struct SoundGlobals {
     /* 0x258 */ SNDMEMSTATE* mm;
 };
 
+struct SNDIPATCHHEADER {
+    /* 0x00 */ char pad0[0x64];
+    /* 0x64 */ int* paudioramaddr;
+    /* 0x68 */ int sampleoffset[1];
+};
+
 extern SoundGlobals D_00350FB8;
 
 extern "C" {
+int func_002DF878(int index);
+int func_002DF8A0(int index);
+int SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER* patch, char* mem, int* start);
+int func_002DE4A8(void);
+int func_002E52D0(void);
+int func_002E52D8(void);
+int func_002E52E0(void);
 int func_002DF8C0(void);
 int func_002D0510(void);
 int SNDMEMI_percentused(void);

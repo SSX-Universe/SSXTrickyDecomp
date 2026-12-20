@@ -2,6 +2,14 @@
 
 #ifdef SKIP_ASM
 #include "snd_internal.h"
+
+struct tPacketPlayer {
+    /* 0x00 */ char pad0[0x28];
+    /* 0x28 */ int Unknown28;
+    /* 0x2C */ int Unknown2C;
+};
+
+extern tPacketPlayer* D_00358C38[];
 #endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_gethighchannel__Fii);
@@ -40,8 +48,20 @@ INCLUDE_ASM("snd/cmn/spktplay", func_002DF6F8);
 INCLUDE_ASM("snd/cmn/spktplay", func_002DF840);
 
 INCLUDE_ASM("snd/cmn/spktplay", func_002DF878);
+#ifdef SKIP_ASM
+int func_002DF878(int index)
+{
+    return D_00358C38[index]->Unknown2C + D_00358C38[index]->Unknown28;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", func_002DF8A0);
+#ifdef SKIP_ASM
+int func_002DF8A0(int index)
+{
+    return D_00358C38[index]->Unknown2C;
+}
+#endif
 
 INCLUDE_ASM("snd/cmn/spktplay", func_002DF8C0);
 #ifdef SKIP_ASM

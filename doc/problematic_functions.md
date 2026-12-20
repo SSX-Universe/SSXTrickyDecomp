@@ -5,6 +5,22 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_002B4CC8__10cFE3DWTextf` | `fe/fe3dwidgets` | 9.8% | Same three instructions in a different order. Retail adjusts this before the jump and loads the second float in its delay slot. | Inline forwarding to the embedded layout using its field at 0x14. |
+| `SPCH_AddEventV` | `lib/spch/spchevnt` | 76.4% | Retail saves fa0, fa2, fa4 and fa6. The compiler emits the six integer register saves only. | EE EABI stdarg with a 20-word buffer and a counted do-while loop. |
+| `func_002BAC78` | `lib/spch/spchrslv` | 93.8% | First scan differs in branch-likely instructions and the duplicate-bank return register. | Two indexed scans, returning zero or the result variable on a duplicate. Tricky checks format 0x803. |
+| `func_001843A8__Fv` | `main/loadscreens` | 61.2% | GCC stores zero directly. Retail moves it into a float register and uses swc1. | Direct assignment of all seven record fields. |
+| `FILESYS_overhead` | `realcore/file/ps2/filesys` | 36.1% | Different multiply order and scheduling of default counts. | SSX 3 default arguments with Tricky sizes 0x10C for handles and 0x30 for operations. |
+| `USTR_length` | `realcore/std/cmn/ustrcore` | 74.3% | Length increment is outside the branch delay slot and the short-loop padding differs. | Pointer walk with a separate count. |
+| `func_002C5330` | `realcore/std/cmn/ustrcore` | 64.2% | Different loop induction and character reloads. | Indexed search with -1 on failure. |
+| `func_002C5438` | `realcore/std/cmn/ustrcore` | 54.4% | Loop register allocation and exit tests differ. | Indexed comparison with the difference carried to the next iteration. |
+| `func_002C54B8` | `realcore/std/cmn/ustrcore` | 46.4% | The compiler advances pointers instead of forming indexed addresses as in retail. | Counted copy with a terminating zero after the loop. |
+| `func_002C5510` | `realcore/std/cmn/ustrcore` | 59.7% | Byte loads and destination address calculation scheduled differently. | Indexed copy with unsigned byte extension. |
+| `func_002C2660` | `shape/cmn/shplongname` | 46.7% | Retail loads the count before jr. Ours loads in its delay slot. | Typed shape header with count at offset 8. |
+| `func_002C2B80` | `shape/cmn/unpackf` | 60.0% | Short-loop padding and countdown branch differ. | Accumulate three big-endian bytes starting at offset 2. |
+| `func_002C2BB8` | `shape/cmn/unpackf` | 56.2% | Countdown loop scheduling and padding differ. | Two-byte big-endian signature check against 0x1AFB. |
+| `func_002DF878` | `snd/cmn/spktplay` | 89.0% | The final add has its input registers reversed. | Both operand orders for the fields at 0x28 and 0x2C. |
+| `func_002DF8A0` | `snd/cmn/spktplay` | 80.0% | Retail loads the last word before jr. Ours loads it in the delay slot. | Typed packet player pointer table. |
+| `func_002DE4A8` | `snd/ps2/snddrv` | 54.4% | GCC uses lb on the field directly. Retail uses lbu and two shifts relative to the driver base. | Subtract the signed byte from 28. |
 | `SNDMEMI_init__FPvi` | `snd/cmn/smemman` | 11.6% | Retail reloads the heap pointer after each assignment. GCC combines the alignment arithmetic and caches the pointer. | SSX 3 initialization with Tricky's 24-byte state and 8-byte records. |
 | `SNDMEMI_percentused` | `snd/cmn/smemman` | 83.6% | Retail uses div and mflo. GCC selects div1 and mflo1 following the multiply. | Computed the used percentage from heapsize and lowmark. |
 | `iSNDserverremoveclient__FPFv_v` | `snd/cmn/ssysserv` | 93.5% | Pointer increment moved out of the inner loop branch delay slot. | In-place forward shift after decrementing the client count. |

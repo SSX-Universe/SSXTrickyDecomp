@@ -2,6 +2,7 @@
 
 #ifdef SKIP_ASM
 #include "spch_internal.h"
+#include <stdarg.h>
 
 extern int D_00348900;
 extern unsigned int D_0034951C;
@@ -35,20 +36,8 @@ extern int D_00348DC0;
 extern int D_00348DC4;
 extern int D_003494F8[];
 
-struct VoxDat {
-    char pad0[8];
-    unsigned char b8;
-    unsigned char b9;
-    char padA[6];
-    unsigned short count;
-    char pad12[2];
-    unsigned short filterLength;
-    char pad16[2];
-    unsigned short index[1];
-};
-
 struct EventKey {
-    char pad0[2];
+    unsigned short id;
     unsigned char b2;
     unsigned char b3;
 };
@@ -62,13 +51,6 @@ struct VoxEvents {
 };
 
 extern VoxEvents D_00348E48;
-
-struct EventDat {
-    VoxDat* bank;
-    int value;
-};
-
-extern EventDat D_00348E08[];
 #endif
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_SearchEventDat);
@@ -112,6 +94,18 @@ int iSPCH_FindEventDatInfo(EventKey* key, EventDat** out)
 #endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BB6B0);
+#ifdef SKIP_ASM
+unsigned short* func_002BB6B0(EventKey* key)
+{
+    EventDat* entry;
+    unsigned short* result = 0;
+
+    if (iSPCH_FindEventDatInfo(key, &entry)) {
+        result = iSPCH_SearchEventDat(entry->bank, key->id);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BB700);
 #ifdef SKIP_ASM
@@ -249,6 +243,26 @@ int iSPCH_CheckLastEventIndex(int index)
 INCLUDE_ASM("lib/spch/spchevnt", func_002BBA80);
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_AddEventV);
+#ifdef SKIP_ASM
+void SPCH_AddEventV(int first, int count, ...)
+{
+    int args[20];
+    int* p;
+    va_list ap;
+
+    args[0] = first;
+    va_start(ap, count);
+    if (count > 0) {
+        p = &args[1];
+        do {
+            count--;
+            *p++ = va_arg(ap, int);
+        } while (count != 0);
+    }
+    va_end(ap);
+    func_002BBA80(args);
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BBD68);
 #ifdef SKIP_ASM
@@ -281,6 +295,24 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BBDD0);
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC048);
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC170);
+#ifdef SKIP_ASM
+void func_002BC170(void)
+{
+    int i;
+    for (i = 0; i < 16; i++) {
+        if (D_00348E48.voices[i].active) {
+            D_00348E48.voices[i].active = 0;
+            D_00348E48.counts[D_00348E48.voices[i].slot]--;
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        if (D_00348E48.counts[i]) {
+            D_00348E48.counts[i] = 0;
+        }
+    }
+    iSPCH_InitInGame();
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC1E8);
 #ifdef SKIP_ASM
@@ -349,6 +381,20 @@ int func_002BC490(int a)
 #endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC4C0);
+#ifdef SKIP_ASM
+void func_002BC4C0(int index)
+{
+    if (iSPCH_CheckLastEventIndex(index)) {
+        int last = D_00348E48.b[index];
+        iSPCH_InitSentenceChoice();
+        int chosen = func_002BE140(last);
+        iSPCH_ClearEvent(last);
+        if (chosen) {
+            func_002BDC98(index);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC548);
 #ifdef SKIP_ASM

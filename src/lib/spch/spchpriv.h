@@ -4,6 +4,26 @@
 const int SN114LIB_INIT_MAGIC = 0x1789A34;
 extern int D_00348DC8;
 
+struct VoxDat {
+    /* 0x00 */ unsigned short Format;
+    /* 0x02 */ char pad2[6];
+    /* 0x08 */ unsigned char b8;
+    /* 0x09 */ unsigned char b9;
+    /* 0x0A */ char padA[6];
+    /* 0x10 */ unsigned short count;
+    /* 0x12 */ char pad12[2];
+    /* 0x14 */ unsigned short filterLength;
+    /* 0x16 */ char pad16[2];
+    /* 0x18 */ unsigned short index[1];
+};
+
+struct EventDat {
+    /* 0x00 */ VoxDat* bank;
+    /* 0x04 */ int value;
+};
+
+extern EventDat D_00348E08[];
+
 struct VoxInGame {
     /* 0x00 */ unsigned short id;
     /* 0x04 */ int value;
