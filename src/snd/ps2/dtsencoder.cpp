@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D6AD0);
+INCLUDE_ASM("snd/ps2/dtsencoder", SNDSYS_linkdtsencoder);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D6B08);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_dmatospr);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D6B88);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_dmafromspr);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D6C08);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_putbits);
 
 INCLUDE_ASM("snd/ps2/dtsencoder", func_002D6CC0);
 
@@ -16,7 +16,7 @@ INCLUDE_ASM("snd/ps2/dtsencoder", func_002D7350);
 
 INCLUDE_ASM("snd/ps2/dtsencoder", func_002D76D0);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D7AF0);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_packscales40);
 
 INCLUDE_ASM("snd/ps2/dtsencoder", func_002D7F38);
 
@@ -28,44 +28,44 @@ INCLUDE_ASM("snd/ps2/dtsencoder", func_002D8E78);
 
 INCLUDE_ASM("snd/ps2/dtsencoder", func_002D9220);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D9510);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_copyblock);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D9570);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_s16tofloat);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D95F0);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_window4);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D96D0);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_window6);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D97E0);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_window8);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D9930);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform1);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D9A00);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform2);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D9A90);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform3);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D9BF0);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform4);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D9CC0);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform5);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D9D80);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform6);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D9E90);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform7);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002D9FB0);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform8);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002DA0D0);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform9);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002DA2D0);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform10);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002DA510);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_bandpeaks);
 
 INCLUDE_ASM("snd/ps2/dtsencoder", func_002DA620);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002DA694);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize10bit);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002DA710);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize8bit);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002DA770);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize5bit);
 
-INCLUDE_ASM("snd/ps2/dtsencoder", func_002DA7E0);
+INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_decimatelfe);

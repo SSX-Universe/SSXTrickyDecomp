@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with the per-function build (`./configure.py -c --objects && ninja -j3`) followed by `python3 tools/matching_report.py`, then restore the matching build with `./configure.py -c && ninja -j3`; see [doc/decomp_workflow.md](doc/decomp_workflow.md).
 
-Snapshot as of 2026-12-19.
+Snapshot as of 2026-12-21.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `tools/check_func.py` (`tools/match_rules.py`; it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet, and fails one with a wrong string literal).
@@ -11,16 +11,16 @@ Snapshot as of 2026-12-19.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,440 | 35.40% |
+| Matching | 2,440 | 35.39% |
 | Partial | 413 | 5.99% |
-| Not started | 4,039 | 58.60% |
-| **Total** | **6,892** | |
+| Not started | 4,042 | 58.62% |
+| **Total** | **6,895** | |
 
 Code matched: 143,960 of 1,614,880 bytes (8.91%).
 
-Not counted above: 2,309 functions (541,396 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
+Not counted above: 2,311 functions (541,808 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
-**File names:** 198 of 403 source files have a real name, 35 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 170 are placeholders under `src/_Unknown/` (1,934 of the 6,892 functions, awaiting proper splits).
+**File names:** 198 of 403 source files have a real name, 35 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 170 are placeholders under `src/_Unknown/` (1,937 of the 6,895 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -893,7 +893,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_002F67B0` (placeholder)
 
-0 matching, 0 partial, 17 not started (17 total)
+0 matching, 0 partial, 20 not started (20 total)
 
 ### `_Unknown/tu_002F81E0` (placeholder)
 

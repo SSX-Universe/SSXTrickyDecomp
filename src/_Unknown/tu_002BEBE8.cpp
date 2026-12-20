@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BEBE8);
 
-INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BEC68);
+INCLUDE_ASM("_Unknown/tu_002BEBE8", PATHI_printf__FPce);
 
 INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BECA0);
 
@@ -12,17 +12,17 @@ INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BEDB8);
 
 INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BEDF0);
 
-INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BEE88);
+INCLUDE_ASM("_Unknown/tu_002BEBE8", PATH_numtracks__FUi);
 
 INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BEF08);
 
-INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BEFD8);
+INCLUDE_ASM("_Unknown/tu_002BEBE8", PATHI_sampleoffset__Fi);
 
 INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BF038);
 
 INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BF108);
 
-INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BF290);
+INCLUDE_ASM("_Unknown/tu_002BEBE8", PATHI_routenode__Fii);
 
 INCLUDE_ASM("_Unknown/tu_002BEBE8", func_002BF320);
 

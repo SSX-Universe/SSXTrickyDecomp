@@ -750,8 +750,8 @@ INCLUDE_ASM("ui/overlayman", func_001AAE88__15cResultsOverlay);
 #ifdef SKIP_ASM
 void cResultsOverlay::func_001AAE88()
 {
-    libc__memset(D_0033C5C0, 0, sizeof D_0033C5C0);
-    libc__memset(D_003385C0, 0, sizeof D_003385C0);
+    MEM_fill(D_0033C5C0, 0, sizeof D_0033C5C0);
+    MEM_fill(D_003385C0, 0, sizeof D_003385C0);
 }
 #endif
 

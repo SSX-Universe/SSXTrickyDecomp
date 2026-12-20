@@ -130,7 +130,7 @@ void cMCOverlayManager::setTitleString(int file)
     char name[8];
     if (mFileType == 0) {
         tAIUnknownRecord* record = &D_00332F28[D_0032DE88];
-        libc__newlib_memset_(name, record->Unknown10, 4);
+        strncpy(name, record->Unknown10, 4);
         name[4] = 0;
         func_0017CC80(title, getText(0x1CC));
         func_0017CE38(fullTitle, title, file + 1, name);
@@ -1528,7 +1528,7 @@ void cMCOverlayManager::GatherDeviceInfo()
     mDevices[mCurrCheckDevice].bFormatted = true;
     mDevices[mCurrCheckDevice].bCorrectEncoding = true;
     mDevices[mCurrCheckDevice].bPluggedIn = true;
-    libc__memset(mDevices[mCurrCheckDevice].szName, 0, sizeof(mDevices[mCurrCheckDevice].szName));
+    MEM_fill(mDevices[mCurrCheckDevice].szName, 0, sizeof(mDevices[mCurrCheckDevice].szName));
     if (mpMemCard->IsInvalid()) {
         mDevices[mCurrCheckDevice].bValid = false;
     } else if (!mpMemCard->IsFormatted()) {

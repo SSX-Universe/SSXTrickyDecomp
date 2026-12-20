@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("snd/cmn/srandom", func_002D6928);
+INCLUDE_ASM("snd/cmn/srandom", iSNDrandom__Fv);

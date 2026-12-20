@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("snd/cmn/spantoaz", func_002D6910);
+INCLUDE_ASM("snd/cmn/spantoaz", SNDI_pantoazimuth__Fi);

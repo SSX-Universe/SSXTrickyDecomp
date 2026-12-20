@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("lib/spch/spchinit", func_002BADC0);
+INCLUDE_ASM("lib/spch/spchinit", iSPCH_InitInGame);
 
-INCLUDE_ASM("lib/spch/spchinit", func_002BAE08);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_GetSampleDataRate);
 
-INCLUDE_ASM("lib/spch/spchinit", func_002BAE88);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_InitRuleCallbacks);
 
 INCLUDE_ASM("lib/spch/spchinit", func_002BAEB8);
 

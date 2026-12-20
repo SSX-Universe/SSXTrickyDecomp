@@ -2,17 +2,17 @@
 
 INCLUDE_ASM("_Unknown/tu_002E9E70", func_002E9E70);
 
-INCLUDE_ASM("_Unknown/tu_002E9E70", func_002E9F10);
+INCLUDE_ASM("_Unknown/tu_002E9E70", sceMpegCreate);
 
 INCLUDE_ASM("_Unknown/tu_002E9E70", func_002EA150);
 
 INCLUDE_ASM("_Unknown/tu_002E9E70", func_002EA158);
 
-INCLUDE_ASM("_Unknown/tu_002E9E70", func_002EA190);
+INCLUDE_ASM("_Unknown/tu_002E9E70", sceMpegGetPicture);
 
-INCLUDE_ASM("_Unknown/tu_002E9E70", func_002EA1D8);
+INCLUDE_ASM("_Unknown/tu_002E9E70", sceMpegGetPictureRAW8);
 
-INCLUDE_ASM("_Unknown/tu_002E9E70", func_002EA220);
+INCLUDE_ASM("_Unknown/tu_002E9E70", sceMpegGetPictureRAW8xy);
 
 INCLUDE_ASM("_Unknown/tu_002E9E70", func_002EA270);
 
@@ -30,7 +30,7 @@ INCLUDE_ASM("_Unknown/tu_002E9E70", func_002EA370);
 
 INCLUDE_ASM("_Unknown/tu_002E9E70", func_002EA398);
 
-INCLUDE_ASM("_Unknown/tu_002E9E70", func_002EA3E8);
+INCLUDE_ASM("_Unknown/tu_002E9E70", _dispatchMpegCbNodata);
 
 INCLUDE_ASM("_Unknown/tu_002E9E70", func_002EA410);
 

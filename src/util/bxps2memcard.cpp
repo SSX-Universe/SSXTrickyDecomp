@@ -42,10 +42,10 @@ void cPS2MemCard::Init()
     MaxFiles = 4;
     Unknown18 = -1;
     DeleteSlot = -1;
-    libc__memset(FileName, 0, 0x40);
-    libc__memset(FilePath, 0, 0x40);
-    libc__memset(IconPath, 0, 0x40);
-    libc__memset(DirName, 0, 0x40);
+    MEM_fill(FileName, 0, 0x40);
+    MEM_fill(FilePath, 0, 0x40);
+    MEM_fill(IconPath, 0, 0x40);
+    MEM_fill(DirName, 0, 0x40);
     for (int i = 0; i < 2; i++) {
         Devices[i].Unknown00 = 0;
         Devices[i].FreeSpace = 0;
@@ -53,10 +53,10 @@ void cPS2MemCard::Init()
         Devices[i].Formatted = 0;
         Devices[i].Changed = 0;
     }
-    libc__memset(Unknown380, 0, 0x40);
-    libc__memset(Files, 0, 0x1C0);
-    libc__memset(DirEntries, 0, 0x100);
-    libc__memset(mSourceIconPath, 0, 0x20);
+    MEM_fill(Unknown380, 0, 0x40);
+    MEM_fill(Files, 0, 0x1C0);
+    MEM_fill(DirEntries, 0, 0x100);
+    MEM_fill(mSourceIconPath, 0, 0x20);
 }
 #endif
 
@@ -77,7 +77,7 @@ INCLUDE_ASM("util/bxps2memcard", StartGetSaveDir__11cPS2MemCard);
 #ifdef SKIP_ASM
 void cPS2MemCard::StartGetSaveDir()
 {
-    libc__memset(DirEntries, 0, 0x100);
+    MEM_fill(DirEntries, 0, 0x100);
     D_00345F54 = func_002F1D88(Device, 0, DirName, 0, 4, DirEntries);
     if (D_00345F54 < 0) {
         SetState(1);
@@ -383,9 +383,9 @@ INCLUDE_ASM("util/bxps2memcard", ClearFiles__11cPS2MemCard);
 void cPS2MemCard::ClearFiles()
 {
     Unknown4C = 0;
-    libc__memset(Unknown380, 0, 0x40);
-    libc__memset(Files, 0, 0x1C0);
-    libc__memset(DirEntries, 0, 0x100);
+    MEM_fill(Unknown380, 0, 0x40);
+    MEM_fill(Files, 0, 0x1C0);
+    MEM_fill(DirEntries, 0, 0x100);
     ClearDirEntry();
 }
 #endif
@@ -394,7 +394,7 @@ INCLUDE_ASM("util/bxps2memcard", ClearDirEntry__11cPS2MemCard);
 #ifdef SKIP_ASM
 void cPS2MemCard::ClearDirEntry()
 {
-    libc__memset(Unknown380, 0, 0x40);
+    MEM_fill(Unknown380, 0, 0x40);
 }
 #endif
 

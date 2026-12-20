@@ -776,7 +776,7 @@ INCLUDE_ASM("replay/replay", getControlCmd__12cReplayCacheRUi);
 // 91%, see doc/problematic_functions.md
 bool cReplayCache::getControlCmd(unsigned int& cmd)
 {
-    libc__memset(&cmd, 0, 4);
+    MEM_fill(&cmd, 0, 4);
     if (PlaybackCursor >= RecordCursor) {
         return false;
     }
@@ -799,15 +799,15 @@ INCLUDE_ASM("replay/replay", load__12cReplayCachePPc);
 bool cReplayCache::load(char** d)
 {
     tReplayCacheSave tmp;
-    libc__memcpy(&tmp, *d, sizeof(tmp));
+    MEM_copy(&tmp, *d, sizeof(tmp));
     *d += sizeof(tmp);
     RecordCursor = tmp.RecordCursor;
     int size;
-    libc__memcpy(&size, *d, sizeof(size));
+    MEM_copy(&size, *d, sizeof(size));
     *d += sizeof(size);
     func_00241E28(reinterpret_cast<const unsigned char*>(*d), 0, reinterpret_cast<unsigned char*>(Commands));
     *d += size;
-    libc__memcpy(&size, *d, sizeof(size));
+    MEM_copy(&size, *d, sizeof(size));
     *d += sizeof(size);
     func_00241E28(reinterpret_cast<const unsigned char*>(*d), 0, Counts);
     *d += size;
@@ -878,7 +878,7 @@ void cBxReplayFrame::write(const char* data, int size)
         if (replay->Unknown0C - (WriteData - Block) < size) {
             replay->Unknown58 = 1;
         } else {
-            libc__memcpy(WriteData, data, size);
+            MEM_copy(WriteData, data, size);
             WriteData += size;
             Size += size;
         }
@@ -890,7 +890,7 @@ INCLUDE_ASM("replay/replay", read__14cBxReplayFramePci);
 #ifdef SKIP_ASM
 void cBxReplayFrame::read(char* data, int size)
 {
-    libc__memcpy(data, ReadData, size);
+    MEM_copy(data, ReadData, size);
     ReadData += size;
 }
 #endif
@@ -925,9 +925,9 @@ INCLUDE_ASM("replay/replay", loadBlock__14cBxReplayFramePPcP13tFramePtrSave);
 bool cBxReplayFrame::loadBlock(char** d, tFramePtrSave* ptrsave)
 {
     int type;
-    libc__memcpy(&type, ptrsave, 4);
+    MEM_copy(&type, ptrsave, 4);
     int packedSize;
-    libc__memcpy(&packedSize, *d, 4);
+    MEM_copy(&packedSize, *d, 4);
     *d += 4;
     int size = func_00241E28(reinterpret_cast<const unsigned char*>(*d), 0, reinterpret_cast<unsigned char*>(Block));
     *d += packedSize;
@@ -1064,7 +1064,7 @@ bool cReplayFrame::loadFrame(char** d)
     tReplayFrameSave* src = reinterpret_cast<tReplayFrameSave*>(*d);
     *d += sizeof(tReplayFrameSave);
     tReplayFrameSave tmp;
-    libc__memcpy(&tmp, src, sizeof(tmp));
+    MEM_copy(&tmp, src, sizeof(tmp));
     Size = tmp.Size;
     Unknown20 = tmp.Tick;
     Unknown18 = tmp.Unknown0C;
@@ -1267,7 +1267,7 @@ void cUnknown193118::func_001938C8(char** data)
         n--;
         slot++;
     } while (n >= 0);
-    libc__memcpy(dest, header, 0x18);
+    MEM_copy(dest, header, 0x18);
     slot = Unknown08;
     n = 3;
     do {
@@ -1354,7 +1354,7 @@ void cUnknown193A78::func_00193B00(char** data)
         save.Unknown10 = 0.0f;
         save.Player = 0;
     }
-    libc__memcpy(dest, &save, 0x20);
+    MEM_copy(dest, &save, 0x20);
 }
 #endif
 
@@ -1365,7 +1365,7 @@ bool cUnknown193A78::func_00193BD0(char** data)
     char* src = *data;
     tUnknown193A78Save save;
     *data = src + 0x20;
-    libc__memcpy(&save, src, 0x20);
+    MEM_copy(&save, src, 0x20);
     if (save.Index != -1) {
         Unknown00 = D_00337C58->Unknown730->Unknown40->func_00190D88(save.Index);
     } else {
@@ -1452,7 +1452,7 @@ void cReplay::writeBuffered()
     if (WriteSrc && WriteSrcSize > 0) {
         int size = WriteSrcSize <? (0x4000 - WriteSize);
         if (size > 0) {
-            libc__memcpy(WriteData, WriteSrc, size);
+            MEM_copy(WriteData, WriteSrc, size);
             WriteData += size;
             WriteSrc += size;
             WriteSrcSize -= size;

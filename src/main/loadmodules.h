@@ -73,11 +73,11 @@ struct tSpinnerSlot {
     }
 };
 
-int func_002C5E20(const char* name, int flags);
-int func_002C6108(int handle);
-void func_002C6278(int handle);
-void func_002C6160(int handle, void** out, int flags);
-int func_002C266C(void* data, int flags);
+int ASYNCFILE_load(const char* name, int flags);
+int ASYNCFILE_getstatus(int handle);
+void ASYNCFILE_cancel(int handle);
+void ASYNCFILE_release(int handle, void** out, int flags);
+int SHAPE_pointer(void* data, int flags);
 
 // The path of the picture archive the loading screens open (data/textures/ps2load.big).
 extern char D_003463D8[];

@@ -24,6 +24,12 @@ INCLUDE_ASM("_Unknown/tu_002F67B0", func_002F6AA0);
 
 INCLUDE_ASM("_Unknown/tu_002F67B0", func_002F6AD0);
 
+INCLUDE_ASM("_Unknown/tu_002F67B0", __throw_bad_cast);
+
+INCLUDE_ASM("_Unknown/tu_002F67B0", __throw_bad_typeid);
+
+INCLUDE_ASM("_Unknown/tu_002F67B0", uncaught_exception);
+
 INCLUDE_ASM("_Unknown/tu_002F67B0", func_002F6DC0);
 
 INCLUDE_ASM("_Unknown/tu_002F67B0", func_002F6DE8);

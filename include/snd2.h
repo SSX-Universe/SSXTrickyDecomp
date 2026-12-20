@@ -16,10 +16,10 @@ int func_002C15C8(int handle, short value, int flag);
 void func_002C1A38(int handle);      // destroys the player
 
 // PATH library start-up calls (unnamed): registers a callback the library timer calls (arguments 5 and 100 are what
-// the one caller passes), and a 100 Hz callback; bruh (0x002FB578) is the library's one function pointer slot's value.
+// the one caller passes), and a 100 Hz callback. The C library's printf (0x002FB578) goes in the library's print-hook slot.
 void func_002CEBE8(int (*callback)(void), int a, int b);
-void func_002D0968(void (*callback)(void));
-void bruh(void);
+void SNDSYS_add100hzclient(void (*callback)(void));
+int printf(const char* format, ...);
 
 int func_002D1718(int handle, int value, void* out); // plays a bank sound (unnamed)
 
@@ -27,24 +27,24 @@ int func_002D1718(int handle, int value, void* out); // plays a bank sound (unna
 int func_002D14D0(int bank); // whether the bank is in use
 int func_002CFAC0(void); // the library clock
 extern int D_003BBA9C; // its tick rate
-void func_002CEC98(int (*callback)(void)); // unregisters a callback of the library timer
+void SYNCTASK_del(int (*callback)(void)); // unregisters a callback of the library timer
 void* func_002CCF98(const char* name, int size, int flags); // allocates a named block
 int func_002C7EC8(int file);
 int func_002C8D98(int file, int a, int b, int* out);
 int func_002C8E08(int handle, int a, void* buffer, int size, int b);
 int func_002C8E48(int handle, int a);
 int func_002D0F98(int* out, void* data);
-int func_002D1428(int handle);
+int SNDbankheadersize(int handle);
 void func_002D1448(void* block, int handle);
 int func_002D2AC0(int requests);     // the memory a stream needs
 int func_002D2E50(int stream, int value, int flags); // autovolume: fade to value
 int func_002D3048(int stream, int value, int flags);
-int func_002D31B8(int stream, int pitch);
+int SNDpitchmult(int stream, int pitch);
 int func_002D3260(int stream);
 int func_002D3358(int stream);
 int func_002D1200(int stream);
 
-float func_002F2908(float x, float y); // fmodf
+float fmodf(float x, float y); // fmodf
 
 #ifdef __cplusplus
 }

@@ -1,5 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("sce/libipu/ipuinit", func_002F0E28);
+INCLUDE_ASM("sce/libipu/ipuinit", setD4_CHCR);
 
-INCLUDE_ASM("sce/libipu/ipuinit", func_002F0E90);
+INCLUDE_ASM("sce/libipu/ipuinit", sceIpuInit);

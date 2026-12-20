@@ -396,7 +396,7 @@ cRandomBoostNode::cRandomBoostNode(const int bucket, tInstanceRecord* inst, tMak
     : cBoostNode(bucket, 0x10, inst, data)
 {
     StateUnknown10 = t4Vector(data->X, data->Y, data->Z, 0.0f);
-    libc__memset(StateUnknown80, 0, 6);
+    MEM_fill(StateUnknown80, 0, 6);
     for (int i = 0; i < 6; i++) {
         StateUnknown20[i] = t4Vector(1e10f, 1e10f, 1e10f, 0.0f);
     }
@@ -418,7 +418,7 @@ INCLUDE_ASM("object/railmannode", func_001415A0__16cRandomBoostNode);
 #ifdef SKIP_ASM
 void cRandomBoostNode::func_001415A0()
 {
-    libc__memset(StateUnknown80, 0, 6);
+    MEM_fill(StateUnknown80, 0, 6);
 }
 #endif
 
@@ -461,7 +461,7 @@ cTubeEndBoostNode::cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tM
     StateUnknownA0[0] = data->Unknown28[9] * 100.0f;
     StateUnknownA0[1] = data->Unknown28[10] * 100.0f;
     StateUnknownA0[2] = data->Unknown28[11] * 100.0f;
-    libc__memset(StateUnknownAC, 0, 6);
+    MEM_fill(StateUnknownAC, 0, 6);
     for (int i = 0; i < 6; i++) {
         StateUnknown40[i] = t4Vector(1e10f, 1e10f, 1e10f, 0.0f);
     }
@@ -484,7 +484,7 @@ INCLUDE_ASM("object/railmannode", func_001419F8__17cTubeEndBoostNode);
 #ifdef SKIP_ASM
 void cTubeEndBoostNode::func_001419F8()
 {
-    libc__memset(StateUnknownAC, 0, 6);
+    MEM_fill(StateUnknownAC, 0, 6);
 }
 #endif
 
@@ -526,7 +526,7 @@ cZBoostNode::cZBoostNode(const int bucket, tInstanceRecord* inst, tMakeZBoostDat
     StateDrag = data->Drag;
     StateUnknown2C = data->Unknown20;
     StateUnknown30 = data->Unknown24;
-    libc__memset(StateUnknown34, 0, 6);
+    MEM_fill(StateUnknown34, 0, 6);
     Unknown70.setOwner(this);
     Unknown70.func_00150818(&Instance->m_fvMin, &Instance->m_fvMax);
     D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown70);
@@ -1099,7 +1099,7 @@ INCLUDE_ASM("object/railmannode", func_00145C00__13cCrowdBoxNode);
 // 85%, see doc/problematic_functions.md
 void cCrowdBoxNode::func_00145C00()
 {
-    libc__memset(Unknown40, 0, sizeof(Unknown40));
+    MEM_fill(Unknown40, 0, sizeof(Unknown40));
     Unknown40[0] = 0x10;
     for (int i = 0; i < 16; i++) {
         Unknown84[i] = BXrand() & 0xF;

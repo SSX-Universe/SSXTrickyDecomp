@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BB610);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_SearchEventDat);
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BB650);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEventDatInfo);
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BB6B0);
 
@@ -10,23 +10,23 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BB700);
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BB750);
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BB7A0);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitEventDat);
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BB7D0);
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BB810);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitEventQueue);
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BB8D8);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEventSlot);
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BBA50);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_CheckLastEventIndex);
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BBA80);
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BBCF8);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_AddEventV);
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BBD68);
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BBD78);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_EventInFollowGroup);
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BBDD0);
 
@@ -36,7 +36,7 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BC170);
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC1E8);
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC200);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ClearEvent);
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC320);
 

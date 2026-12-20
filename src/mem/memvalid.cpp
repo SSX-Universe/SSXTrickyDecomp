@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("mem/memvalid", func_002CDC60);
+INCLUDE_ASM("mem/memvalid", func_00252248);
 
 INCLUDE_ASM("mem/memvalid", func_002CDCC8);
 

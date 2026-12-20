@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002EB630);
+INCLUDE_ASM("_Unknown/tu_002EB630", _motionComp0);
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002EB968);
+INCLUDE_ASM("_Unknown/tu_002EB630", _getAllRefs);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002EC018);
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002EC438);
+INCLUDE_ASM("_Unknown/tu_002EB630", _doMC);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002EC5C8);
 
@@ -44,7 +44,7 @@ INCLUDE_ASM("_Unknown/tu_002EB630", func_002ED2D8);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002ED338);
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002ED398);
+INCLUDE_ASM("_Unknown/tu_002EB630", _ipuSetMPEG1);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002ED3C0);
 
@@ -56,15 +56,15 @@ INCLUDE_ASM("_Unknown/tu_002EB630", func_002ED750);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002ED860);
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002ED988);
+INCLUDE_ASM("_Unknown/tu_002EB630", _sliceA0);
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002EDAB0);
+INCLUDE_ASM("_Unknown/tu_002EB630", _slice0);
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002EDCB0);
+INCLUDE_ASM("_Unknown/tu_002EB630", _skipMB0);
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002EDD80);
+INCLUDE_ASM("_Unknown/tu_002EB630", _decMB0);
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002EE2A8);
+INCLUDE_ASM("_Unknown/tu_002EB630", _decode_motion_vector);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002EE330);
 
@@ -108,13 +108,13 @@ INCLUDE_ASM("_Unknown/tu_002EB630", func_002EF548);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002EF638);
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002EF6E8);
+INCLUDE_ASM("_Unknown/tu_002EB630", _decPicture);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002EF7C8);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002EF880);
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002EFC60);
+INCLUDE_ASM("_Unknown/tu_002EB630", _isOutSizeOK);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002EFD00);
 
@@ -130,7 +130,7 @@ INCLUDE_ASM("_Unknown/tu_002EB630", func_002F0398);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002F0480);
 
-INCLUDE_ASM("_Unknown/tu_002EB630", func_002F05C8);
+INCLUDE_ASM("_Unknown/tu_002EB630", _doCSC2);
 
 INCLUDE_ASM("_Unknown/tu_002EB630", func_002F0788);
 

@@ -242,8 +242,8 @@ More levers that matched partials here:
 - A jump-table `switch` matches only with its cases written in label-address order (retail lays case bodies
   out in source order); identical bodies at different labels are separate cases.
 - `__builtin_strcpy(dest, "literal")` gives retail's inline `lwl`/`lwr` string copy.
-- `libc__newlib_memset_` (0x2FD630) is really `strncpy` (`lq`/`pnor` NUL tests, `(dest, src, n)`); rename it
-  when that library unit is worked on.
+- `strncpy` (0x2FD630) was named `libc__newlib_memset_`; the game's memset and memcpy calls go to EA's
+  `MEM_fill` (0x2CC808) and `MEM_copy` (0x2CE114), as in SSX 3.
 - In a shell rename loop write `${a}__17cClass`, not `$a__17cClass` (the latter expands a different variable).
 - A class with a virtual base takes an in-charge flag in a1 in its ctor/dtor (`a1 & 1` delete, `a1 & 2` destroy
   the virtual base); its secondary vtable needs a `_vt$<Class>$<Base>` data symbol for the relocations to match.

@@ -6,7 +6,7 @@ INCLUDE_ASM("snd/cmn/sst", func_002D1840);
 
 INCLUDE_ASM("snd/cmn/sst", func_002D18C8);
 
-INCLUDE_ASM("snd/cmn/sst", func_002D1928);
+INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_getstreamptr__Fi);
 
 INCLUDE_ASM("snd/cmn/sst", func_002D1960);
 

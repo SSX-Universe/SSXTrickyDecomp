@@ -283,18 +283,21 @@ second copy of `HUFF_decompress`: the full Huffman pair is `util/huffread`/`util
 `MEM_copy`, which SSX 3 keeps inside `memfill`. `sce/libpad/libpad`, `sce/libmc/libmc` and `sce/libm/libm` are
 descriptive: SSX 3 leaves those as asm.
 
-Not yet applied:
-- Names. About 150 EA names (SPCH, file, mem, print, timer) and about 500 SDK/GCC/newlib names are listed in the
-  tables. The EA ones follow the EA naming rule.
-- Wrong existing names: `cxxabi____purecall_handler` (0x2F44F0) is `__terminate`, `bruh` (0x2FB578) is `printf`,
-  `libc__newlib_memset_` (0x2FD630) is `strncpy`, `libc__memset` (0x2CC808) is EA's `MEM_fill`, and
-  `libc__memcpy` (0x2CE114) is `MEM_copy`.
-- Hidden function starts splat merged: 0x2F6C88, 0x2F6D08 and 0x2F6D88 (`__throw_bad_cast`, `__throw_bad_typeid`,
-  `uncaught_exception`) inside 0x2F6AD0, and 0x2F8BC8/0x2F8CF0 (`operator new`, `operator new[]`) inside 0x2F8B98.
+Names applied (2026-12-21): 415 library functions take SSX 3's names: the evidence tables' checked EA names and the
+exact, string and callee tiers of the SDK/GCC/newlib table, plus the hidden starts `__throw_bad_cast`, `__throw_bad_typeid`,
+`uncaught_exception` (0x2F6C88-0x2F6D88), `operator new`/`new[]` and `__deregister_frame_info`/`__deregister_frame`. Wrong names fixed:
+`cxxabi____purecall_handler` is `__terminate`, `bruh` is `printf`, `libc__newlib_memset_` is `strncpy`, `libc__memset` is EA's
+`MEM_fill` and `libc__memcpy` is `MEM_copy` (the game's memset/memcpy calls go to them, as in SSX 3). Not applied: the
+BSim-tier candidates, and the existing `REAL__*` names whose SSX 3 names differ (`REAL__CORE__STREAM_*` are SSX 3's `STREAM_*`,
+`REAL__CORE__MUTEX_init` is `MUTEX_create`, `REAL__MEM_alloc`/`free` are `MEM_alloc`/`_MEM_free`), which need their callers'
+declarations changed too.
+
+Still to do:
 - The units after 0x2F6EB0 (the GCC exception code's tail, fp-bit, frame, new, tinfo, tinfo2, newlib libc and
   libkernl), which sit in asm gaps and small `tu_` units: the second table gives their boundaries.
-- SSX 3 mislabels: its `libc/ctime` unit is `__deregister_frame`, and its two asm blocks commented "SIF RPC" are
-  libpad plus libcdvd (0x300390) and libmc (0x30A940).
+
+SSX 3 mislabels found here (its `libc/ctime` unit is `__deregister_frame`; its two asm blocks commented "SIF RPC" are
+libpad plus libcdvd and libmc) were reported and fixed in SSX 3 (05bfabb6, unit `libgcc/deregister_frame`).
 
 ## `object/railmannode` class mapping
 

@@ -48,7 +48,7 @@ int func_00222FE8(int index, int file)
         return -0x27;
     }
     if (func_002D0F98(&handle, buffer) == 7) {
-        int size = func_002D1428(handle);
+        int size = SNDbankheadersize(handle);
         void* block = func_002CCF98("PATHXbkh", size, 0);
         if (block) {
             func_002D1448(block, handle);
@@ -231,12 +231,12 @@ void func_00223648(int (*timerCallback)(), void (*callback)(), void (*shutdown)(
     D_0034313C = timerCallback;
     D_00343144 = shutdown;
     D_00343140 = callback;
-    func_002D0968(callback);
+    SNDSYS_add100hzclient(callback);
     func_002CEBE8(func_00223128, 5, 100);
     D_003BB9B4 = "libs/pathxSND.c";
     D_003BB9B8 = 381;
     D_00343130 = D_003BBAAC;
-    D_00343134 = bruh;
+    D_00343134 = (tPathHook)printf;
 }
 #endif
 
@@ -246,7 +246,7 @@ void func_00223710()
 {
     if (D_0034313C) {
         func_002D09A0(D_00343140);
-        func_002CEC98(func_00223128);
+        SYNCTASK_del(func_00223128);
         D_0034313C = 0;
         if (D_00343144) {
             D_00343144();
@@ -339,7 +339,7 @@ int func_00223B78(int index, signed char pause)
     }
     func_002D0908();
     if (D_00343158[index].IsBank) {
-        func_002D31B8(D_00343158[index].Stream, pitch);
+        SNDpitchmult(D_00343158[index].Stream, pitch);
     } else {
         func_002D2F10(D_00343158[index].Handle, pitch);
     }
@@ -599,7 +599,7 @@ INCLUDE_ASM("sound/musicsys", GetTimeToNextBeat__12cMusicStream);
 float cMusicStream::GetTimeToNextBeat()
 {
     float beat = GetBeatLength();
-    return beat - func_002F2908(GetCurrentTime(), GetBeatLength());
+    return beat - fmodf(GetCurrentTime(), GetBeatLength());
 }
 #endif
 

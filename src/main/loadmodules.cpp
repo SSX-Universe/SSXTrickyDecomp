@@ -43,7 +43,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot1__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 void cFlakeSpinnerLoad::unknownSlot1()
 {
-    Unknown08 = func_002C5E20("data/textures/hud.ssh", 0);
+    Unknown08 = ASYNCFILE_load("data/textures/hud.ssh", 0);
     UnknownB4 = 0;
     D_00337C58->Unknown724->func_001E1088(0x10);
 }
@@ -61,7 +61,7 @@ void cFlakeSpinnerLoad::func_00244290(int a, int b)
     if (b) {
         char* buffer = static_cast<char*>(REAL__MEM_alloc("LoadPicDataBuffer", 0x11800, 0));
         if (buffer) {
-            libc__memset(buffer, 0xDEADC0ED, 0x11800);
+            MEM_fill(buffer, 0xDEADC0ED, 0x11800);
         }
         Unknown16C = buffer;
         Unknown160 = 0;
@@ -78,8 +78,8 @@ void cFlakeSpinnerLoad::func_00244330()
 {
     if (Unknown164) {
         void* data = 0;
-        func_002C6278(Unknown164);
-        func_002C6160(Unknown164, &data, 0);
+        ASYNCFILE_cancel(Unknown164);
+        ASYNCFILE_release(Unknown164, &data, 0);
         REAL__MEM_free(data);
         Unknown160 = 1;
     }
@@ -170,7 +170,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__10cFirstLoad);
 #ifdef SKIP_ASM
 void cFirstLoad::unknownSlot9()
 {
-    Unknown08 = func_002C5E20("data/textures/splash.ssh", 0);
+    Unknown08 = ASYNCFILE_load("data/textures/splash.ssh", 0);
 }
 #endif
 
@@ -179,10 +179,10 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__10cFirstLoad);
 // 99.3%, see doc/problematic_functions.md
 int cFirstLoad::unknownSlot10()
 {
-    if (func_002C6108(Unknown08) == 1) {
+    if (ASYNCFILE_getstatus(Unknown08) == 1) {
         void* data;
-        func_002C6160(Unknown08, &data, 0);
-        Unknown40C = D_00337C58->Unknown724->AddTexture(reinterpret_cast<const SHAPE*>(func_002C266C(data, 0)), "spla", GM_TEXTYPE_DYNAMIC);
+        ASYNCFILE_release(Unknown08, &data, 0);
+        Unknown40C = D_00337C58->Unknown724->AddTexture(reinterpret_cast<const SHAPE*>(SHAPE_pointer(data, 0)), "spla", GM_TEXTYPE_DYNAMIC);
         REAL__MEM_free(data);
         return 1;
     }

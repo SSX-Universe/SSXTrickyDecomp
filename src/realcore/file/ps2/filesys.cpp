@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA170);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA208);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA320);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_overhead);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA368);
 
@@ -12,9 +12,9 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA3B0);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA3E0);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA410);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_callbackop);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA460);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_priorityop);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA5C0);
 
@@ -26,27 +26,27 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA7F8);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA8A8);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA960);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_close);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CAA08);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_read);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CAAE0);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_write);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CABA0);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_size);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CAC38);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_null);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CACA8);
+INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigreadcallback);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CADC0);
+INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigopencallback);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CAE70);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CAFA8);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CAFD8);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_delbig);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CB190);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_atomic);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CB1F0);
 
@@ -56,23 +56,23 @@ INCLUDE_ASM("realcore/file/ps2/filesys", func_002CB300);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CB328);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CB780);
+INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_CommandCompleteCallback);
 
 void func_002CB828()
 {
 }
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CB830);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_bypassqueuefileinfo);
 
 void func_002CB9C8()
 {
 }
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CB9D0);
+INCLUDE_ASM("realcore/file/ps2/filesys", reserveop__Fv);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CBB18);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CBB68);
+INCLUDE_ASM("realcore/file/ps2/filesys", reservehandle__Fv);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CBC28);
 

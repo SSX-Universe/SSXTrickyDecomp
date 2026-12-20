@@ -2,11 +2,11 @@
 
 INCLUDE_ASM("lib/spch/spchpick", func_002BC7A0);
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BC850);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_GetPhraseBank);
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BC938);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ClearCycleBit);
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BC9A0);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_TestBit);
 
 INCLUDE_ASM("lib/spch/spchpick", func_002BC9D8);
 
@@ -18,11 +18,11 @@ INCLUDE_ASM("lib/spch/spchpick", func_002BCCD0);
 
 INCLUDE_ASM("lib/spch/spchpick", func_002BCD08);
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BCDB0);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_DecodeWeight);
 
 INCLUDE_ASM("lib/spch/spchpick", func_002BCDD8);
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BCF48);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_RepeatEvent);
 
 INCLUDE_ASM("lib/spch/spchpick", func_002BCF90);
 
@@ -34,7 +34,7 @@ INCLUDE_ASM("lib/spch/spchpick", func_002BD198);
 
 INCLUDE_ASM("lib/spch/spchpick", func_002BD218);
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BD2E8);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_IterateChoice);
 
 INCLUDE_ASM("lib/spch/spchpick", func_002BD370);
 
@@ -48,11 +48,11 @@ INCLUDE_ASM("lib/spch/spchpick", func_002BD928);
 
 INCLUDE_ASM("lib/spch/spchpick", func_002BDAD0);
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BDAE0);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_InitSentenceChoice);
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BDB68);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_SaveChosenSentence);
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BDC70);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_OneChosen);
 
 INCLUDE_ASM("lib/spch/spchpick", func_002BDC98);
 

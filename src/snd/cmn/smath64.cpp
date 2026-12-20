@@ -2,4 +2,4 @@
 
 INCLUDE_ASM("snd/cmn/smath64", func_002DEFE8);
 
-INCLUDE_ASM("snd/cmn/smath64", func_002DF100);
+INCLUDE_ASM("snd/cmn/smath64", iSNDdivu64);

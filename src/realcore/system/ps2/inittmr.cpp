@@ -8,7 +8,7 @@ INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF608);
 
 INCLUDE_ASM("realcore/system/ps2/inittmr", REAL__inittimer);
 
-INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF798);
+INCLUDE_ASM("realcore/system/ps2/inittmr", TIMER_restore);
 
 INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF7E0);
 

@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("_Unknown/tu_002F44E0", func_002F44E0);
 
-INCLUDE_ASM("_Unknown/tu_002F44E0", cxxabi____purecall_handler);
+INCLUDE_ASM("_Unknown/tu_002F44E0", __terminate);
 
 INCLUDE_ASM("_Unknown/tu_002F44E0", func_002F4518);
 

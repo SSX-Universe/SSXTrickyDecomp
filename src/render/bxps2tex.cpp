@@ -87,7 +87,7 @@ int cPS2TexMan::AddLockedFrameTexture(int width, int height, int texelFormat)
     int pages;
     switch (texelFormat) {
     case 2:
-        libc__newlib_memset_(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
+        strncpy(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
         nodes = LoadTextures;
         nodes[NumLoadTextures].Width = width;
         nodes[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -111,7 +111,7 @@ int cPS2TexMan::AddLockedFrameTexture(int width, int height, int texelFormat)
         nodes[NumLoadTextures].Unknown34 = 0;
         break;
     case 0:
-        libc__newlib_memset_(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
+        strncpy(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
         nodes = LoadTextures;
         nodes[NumLoadTextures].Width = width;
         nodes[NumLoadTextures].WidthLog2 = sizeLog2(width);
@@ -210,16 +210,16 @@ void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textu
     tPS2TexEntry* texture = &Textures[textureId];
     switch (texture->TexelFormat) {
     case 0:
-        libc__memcpy(texture->Data, data, texture->Width * texture->Height * 4);
+        MEM_copy(texture->Data, data, texture->Width * texture->Height * 4);
         break;
     case 2:
-        libc__memcpy(texture->Data, data, texture->Width * texture->Height * 2);
+        MEM_copy(texture->Data, data, texture->Width * texture->Height * 2);
         break;
     case 19:
         if (texture->Unknown3C) {
             Swizzle8(texture->Width, texture->Height, const_cast<char*>(data), texture->Data);
         } else {
-            libc__memcpy(texture->Data, data, texture->Width * texture->Height);
+            MEM_copy(texture->Data, data, texture->Width * texture->Height);
         }
         break;
     }
@@ -237,11 +237,11 @@ void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textu
         char* dst = Textures[textureId].Palette;
         int n = 7;
         do {
-            libc__memcpy(dst, clut, 0x20);
+            MEM_copy(dst, clut, 0x20);
             n--;
-            libc__memcpy(dst + 0x20, clut + 0x40, 0x20);
-            libc__memcpy(dst + 0x40, clut + 0x20, 0x20);
-            libc__memcpy(dst + 0x60, clut + 0x60, 0x20);
+            MEM_copy(dst + 0x20, clut + 0x40, 0x20);
+            MEM_copy(dst + 0x40, clut + 0x20, 0x20);
+            MEM_copy(dst + 0x60, clut + 0x60, 0x20);
             clut += 0x80;
             dst += 0x80;
         } while (n >= 0);

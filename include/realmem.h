@@ -44,9 +44,9 @@ inline void* gameAlloc(unsigned int size, const char* name, int flags, unsigned 
     }
     if (block) {
         if (flags < 0) {
-            libc__memset(block, 0, size);
+            MEM_fill(block, 0, size);
         } else {
-            libc__memset(block, fill, size);
+            MEM_fill(block, fill, size);
         }
     }
     return block;

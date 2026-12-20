@@ -16,20 +16,20 @@ INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9488);
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9498);
 
-INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C94C0);
+INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_issueread);
 
-INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9580);
+INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_readerthread);
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9710);
 
-INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9930);
+INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_checkread);
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9970);
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9CC0);
 
-INCLUDE_ASM("realcore/file/ps2/cdvd", func_002C9E20);
+INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_readstep);
 
-INCLUDE_ASM("realcore/file/ps2/cdvd", func_002CA0B0);
+INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_getentry);
 
-INCLUDE_ASM("realcore/file/ps2/cdvd", func_002CA120);
+INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_findentry);

@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("sce/libcdvd/cdvd005", func_002E9728);
+INCLUDE_ASM("sce/libcdvd/cdvd005", sceCdRead);

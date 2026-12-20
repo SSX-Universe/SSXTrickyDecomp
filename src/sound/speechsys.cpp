@@ -43,7 +43,7 @@ INCLUDE_ASM("sound/speechsys", _$_11cSpeechBank);
 #ifdef SKIP_ASM
 cSpeechBank::~cSpeechBank()
 {
-    func_002BB2B0(mBank);
+    SPCH_FreeBank(mBank);
     if (mOwnsData) {
         REAL__MEM_free(mData);
     }
@@ -221,7 +221,7 @@ void bxLogPrint(char* format, ...);
 
 void cSpeechSys::SPEECH_Init()
 {
-    int sampleDataRate = func_002BAE08(0x5622, 0x10, 1);
+    int sampleDataRate = SPCH_GetSampleDataRate(0x5622, 0x10, 1);
     int random = SndRand();
     bxLogPrint("SPCH_Init: rNum=%d\n", random);
     func_002BAF38(findSpeechBank, random, sampleDataRate);

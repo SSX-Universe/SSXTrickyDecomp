@@ -52,7 +52,7 @@ INCLUDE_ASM("sound/streamsys", Set3DPosition__15cStreamInstanceii);
 void cStreamInstance::Set3DPosition(int Azimuth, int Elevation)
 {
     func_002D0908();
-    func_002D2EB8(mHandle, Azimuth, Elevation);
+    SNDSTRM_setazimuth(mHandle, Azimuth, Elevation);
     func_002D0938();
 }
 #endif

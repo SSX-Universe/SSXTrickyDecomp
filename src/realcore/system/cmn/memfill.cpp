@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("realcore/system/cmn/memfill", libc__memset);
+INCLUDE_ASM("realcore/system/cmn/memfill", MEM_fill);
 
 INCLUDE_ASM("realcore/system/cmn/memfill", func_002CC938);
 

@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("snd/ps2/snddrv_tail", func_002E5218);
+INCLUDE_ASM("snd/ps2/snddrv_tail", SNDDRV_getmastervoice__Fi);
 
-INCLUDE_ASM("snd/ps2/snddrv_tail", func_002E5250);
+INCLUDE_ASM("snd/ps2/snddrv_tail", SNDDRV_getsamplechan__Fi);
 
 INCLUDE_ASM("snd/ps2/snddrv_tail", func_002E52D0);
 

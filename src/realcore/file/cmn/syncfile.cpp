@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("realcore/file/cmn/syncfile", func_002C8BE8);
+INCLUDE_ASM("realcore/file/cmn/syncfile", synccallback__FiiPv);
 
-INCLUDE_ASM("realcore/file/cmn/syncfile", func_002C8CF0);
+INCLUDE_ASM("realcore/file/cmn/syncfile", syncblockio__FiiPviiPFiiPviiPv_i);
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", func_002C8D98);
 

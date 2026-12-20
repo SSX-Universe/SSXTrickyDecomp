@@ -66,7 +66,7 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
         options.rendermode[1] = 0x120;
         options.rendermode[2] = 0x24;
         options.outputspdifmode = 2;
-        func_002D6AD0();
+        SNDSYS_linkdtsencoder();
         mMode = 2;
         break;
     case keSOUNDDEF_MODE_DOLBYSURROUND:

@@ -38,7 +38,7 @@ void cLessonMan::func_0014B5A8()
     NumChoices = 0;
     Unknown60 = 0;
     Unknown64 = 0;
-    libc__memset(Choices, 0, sizeof(Choices));
+    MEM_fill(Choices, 0, sizeof(Choices));
     int i = 6;
     do {
         Unknown84[i] = 1;
@@ -263,7 +263,7 @@ void cLessonMan::func_0014D948()
 {
     Selected = 0;
     NumChoices = 4;
-    libc__memset(Choices, 0, sizeof(Choices));
+    MEM_fill(Choices, 0, sizeof(Choices));
     Choices[0] = func_0014ED88(0x22C);
     Choices[1] = func_0014ED88(0x195);
     Choices[2] = func_0014ED88(0x191);
@@ -277,7 +277,7 @@ void cLessonMan::func_0014D9C8()
 {
     Selected = 0;
     NumChoices = 3;
-    libc__memset(Choices, 0, sizeof(Choices));
+    MEM_fill(Choices, 0, sizeof(Choices));
     Choices[0] = func_0014ED88(0x22C);
     Choices[1] = func_0014ED88(0x191);
     Choices[2] = func_0014ED88(0x18E);
@@ -290,7 +290,7 @@ void cLessonMan::func_0014DA38()
 {
     Selected = 0;
     NumChoices = 3;
-    libc__memset(Choices, 0, sizeof(Choices));
+    MEM_fill(Choices, 0, sizeof(Choices));
     Choices[0] = func_0014ED88(0x22C);
     Choices[1] = func_0014ED88(0x191);
     Choices[2] = func_0014ED88(0x18E);
@@ -315,7 +315,7 @@ void cLessonMan::func_0014DAA8()
     case 2:
         Selected = Unknown60;
         NumChoices = 4;
-        libc__memset(Choices, 0, sizeof(Choices));
+        MEM_fill(Choices, 0, sizeof(Choices));
         Choices[0] = func_0014ED88(0x199);
         Choices[1] = func_0014ED88(0x195);
         Choices[2] = func_0014ED88(0x198);

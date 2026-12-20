@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE3C0);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movedevice__F11PRINTDEVICEi);
 
 INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE3F0);
 
@@ -10,7 +10,7 @@ INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE5D0);
 
 INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE5E8);
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE6E0);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicestate);
 
 INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE748);
 

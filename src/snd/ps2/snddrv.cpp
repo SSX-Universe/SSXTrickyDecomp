@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DA8D8);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DA980);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0save);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DAA20);
 
@@ -14,9 +14,9 @@ INCLUDE_ASM("snd/ps2/snddrv", func_002DAC38);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DACB0);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DACE0);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_getvoicerange__FiPiT1);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DAD58);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_outputcaps__Fv);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DAEE8);
 
@@ -30,7 +30,7 @@ INCLUDE_ASM("snd/ps2/snddrv", func_002DB738);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DBAB8);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DBC10);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_init__Fv);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DC1F0);
 
@@ -46,13 +46,13 @@ INCLUDE_ASM("snd/ps2/snddrv", func_002DC6F0);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DC8E8);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DCC88);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_timemult__Fii);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DCD40);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_setcliplevel);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DCDF0);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DCED0);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_highpass);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DCF80);
 
@@ -76,7 +76,7 @@ INCLUDE_ASM("snd/ps2/snddrv", func_002DD408);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DD560);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DD990);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_asyncresolvetimbre);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DD9C8);
 
@@ -102,17 +102,17 @@ INCLUDE_ASM("snd/ps2/snddrv", func_002DE418);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DE4A8);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE4C8);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_dmatospr);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE548);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_dmafromspr);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE5C8);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_clipsegment);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DE640);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DE848);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE920);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_memlimits__Fii);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DE998);
 

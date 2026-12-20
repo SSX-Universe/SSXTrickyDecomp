@@ -16,8 +16,8 @@ INCLUDE_ASM("realcore/file/cmn/locatbig", func_002CC0A8);
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", func_002CC0D8);
 
-INCLUDE_ASM("realcore/file/cmn/locatbig", func_002CC120);
+INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_locatemany);
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", func_002CC1B0);
 
-INCLUDE_ASM("realcore/file/cmn/locatbig", func_002CC268);
+INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_name);

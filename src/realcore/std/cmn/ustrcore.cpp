@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("realcore/std/cmn/ustrcore", func_002C52F8);
+INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_length);
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", func_002C5330);
 
@@ -18,4 +18,4 @@ INCLUDE_ASM("realcore/std/cmn/ustrcore", func_002C5510);
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", func_002C5558);
 
-INCLUDE_ASM("realcore/std/cmn/ustrcore", func_002C5578);
+INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_format2);

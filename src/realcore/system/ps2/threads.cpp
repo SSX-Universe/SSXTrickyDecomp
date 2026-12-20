@@ -16,7 +16,7 @@ INCLUDE_ASM("realcore/system/ps2/threads", func_002CF0F8);
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CF1A8);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CF200);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_iscurrent);
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CF250);
 

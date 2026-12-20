@@ -1,31 +1,31 @@
 #include "common.h"
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F5AB8);
+INCLUDE_ASM("libgcc/dp-bit", __pack_d);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F5BE8);
+INCLUDE_ASM("libgcc/dp-bit", __unpack_d);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F5C88);
+INCLUDE_ASM("libgcc/dp-bit", _fpadd_parts);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F5EC8);
+INCLUDE_ASM("libgcc/dp-bit", dpadd);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F5F20);
+INCLUDE_ASM("libgcc/dp-bit", dpsub);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F5F88);
+INCLUDE_ASM("libgcc/dp-bit", dpmul);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F6230);
+INCLUDE_ASM("libgcc/dp-bit", dpdiv);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F6398);
+INCLUDE_ASM("libgcc/dp-bit", __fpcmp_parts_d);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F64B0);
+INCLUDE_ASM("libgcc/dp-bit", dpcmp);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F6500);
+INCLUDE_ASM("libgcc/dp-bit", litodp);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F65B8);
+INCLUDE_ASM("libgcc/dp-bit", dptoli);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F6650);
+INCLUDE_ASM("libgcc/dp-bit", dptoul);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F66F0);
+INCLUDE_ASM("libgcc/dp-bit", __negdf2);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F6728);
+INCLUDE_ASM("libgcc/dp-bit", __make_dp);
 
-INCLUDE_ASM("libgcc/dp-bit", func_002F6758);
+INCLUDE_ASM("libgcc/dp-bit", dptofp);

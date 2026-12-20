@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("lib/spch/spchrand", func_002BE678);
+INCLUDE_ASM("lib/spch/spchrand", iSPCH_EACrandom);
 
 INCLUDE_ASM("lib/spch/spchrand", func_002BE768);
 

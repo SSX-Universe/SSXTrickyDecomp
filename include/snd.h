@@ -69,7 +69,7 @@ struct SNDSYSOPTS {
 
 void func_002CFEB0(struct SNDSYSOPTS* options); // fills options with the library's current settings
 void func_002D0080(struct SNDSYSOPTS* options); // applies options
-void func_002D6AD0(void);                       // links in the DTS encoder
+void SNDSYS_linkdtsencoder(void);                       // links in the DTS encoder
 void func_00225FA0(void);                       // the library's callback (game code, unnamed)
 
 // Unregisters a function the library calls at 100 Hz (unnamed; 0x002D09A0).
@@ -100,7 +100,7 @@ int func_002D2B08(int stream, SNDSTREAMSTATUS* status);
 int func_002D2C10(int request, SNDREQUESTSTATUS* status);
 int func_002D2D50(int request, int hold);                   // modify the hold of a request
 int func_002D2E10(int stream, int volume);
-int func_002D2EB8(int stream, int azimuth, int elevation);
+int SNDSTRM_setazimuth(int stream, int azimuth, int elevation);
 int func_002D2F10(int stream, int pitch);                   // pitch multiplier
 
 #ifdef __cplusplus

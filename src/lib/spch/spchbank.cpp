@@ -8,21 +8,21 @@ INCLUDE_ASM("lib/spch/spchbank", func_002BB090);
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB098);
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB0D0);
+INCLUDE_ASM("lib/spch/spchbank", SPCH_GetBankPtr);
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB110);
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB180);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_FindBank);
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB1F0);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_FindSubBank);
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB270);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_TestSubBankBounds);
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB2B0);
+INCLUDE_ASM("lib/spch/spchbank", SPCH_FreeBank);
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB2D8);
+INCLUDE_ASM("lib/spch/spchbank", iSPCHBank_AddToQueue);
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB370);
+INCLUDE_ASM("lib/spch/spchbank", iSPCHBank_GetSampleTimeInQueue);
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB430);
 

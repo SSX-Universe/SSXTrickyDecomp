@@ -1,3 +1,3 @@
 #include "common.h"
 
-INCLUDE_ASM("realcore/codec/cmn/refdecode", func_002C31B0);
+INCLUDE_ASM("realcore/codec/cmn/refdecode", REF_decode__FPvPCvPi);

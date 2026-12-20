@@ -103,7 +103,7 @@ float FileParser::GetFloat()
     float value;
     SkipSpace();
     GetName();
-    func_002FCAA0(mKey, "%f", &value);
+    sscanf(mKey, "%f", &value);
     return value;
 }
 #endif
@@ -115,7 +115,7 @@ int FileParser::GetInt()
     int value;
     SkipSpace();
     GetName();
-    func_002FCAA0(mKey, "%d", &value);
+    sscanf(mKey, "%d", &value);
     return value;
 }
 #endif

@@ -8,11 +8,11 @@ INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0348);
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0538);
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0610);
+INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_reset);
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0630);
+INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_setresamplequality);
 
-INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0640);
+INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_playinit);
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0828);
 

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("snd/cmn/smidi", func_002D37E8);
+INCLUDE_ASM("snd/cmn/smidi", SNDI_midigetseqindex__Fi);
 
 INCLUDE_ASM("snd/cmn/smidi", func_002D3838);
 

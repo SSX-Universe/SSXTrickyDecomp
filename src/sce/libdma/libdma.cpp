@@ -1,14 +1,14 @@
 #include "common.h"
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5800);
+INCLUDE_ASM("sce/libdma/libdma", memclr);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5838);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaGetChan);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5860);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaReset);
 
 INCLUDE_ASM("sce/libdma/libdma", func_002E5940);
 
-INCLUDE_ASM("sce/libdma/libdma", func_002E5950);
+INCLUDE_ASM("sce/libdma/libdma", sceDmaPutEnv);
 
 INCLUDE_ASM("sce/libdma/libdma", func_002E5B28);
 

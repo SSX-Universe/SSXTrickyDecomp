@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("snd/cmn/spktplay", func_002DF1D8);
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_gethighchannel__Fii);
 
-INCLUDE_ASM("snd/cmn/spktplay", func_002DF238);
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_overhead__Fi);
 
 INCLUDE_ASM("snd/cmn/spktplay", func_002DF248);
 
