@@ -11,12 +11,12 @@ Snapshot as of 2026-12-21.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 2,440 | 35.39% |
+| Matching | 2,442 | 35.42% |
 | Partial | 413 | 5.99% |
-| Not started | 4,042 | 58.62% |
+| Not started | 4,040 | 58.59% |
 | **Total** | **6,895** | |
 
-Code matched: 143,960 of 1,614,880 bytes (8.91%).
+Code matched: 144,008 of 1,614,880 bytes (8.92%).
 
 Not counted above: 2,311 functions (541,808 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -107,6 +107,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `intersect/worldsphere` |  | 3 | 0 | 4 | 7 |
 | `_Unknown/tu_00149B00` | placeholder | 2 | 0 | 51 | 53 |
 | `_Unknown/tu_00182060` | placeholder | 2 | 0 | 1 | 3 |
+| `_Unknown/tu_002E00E0` | placeholder | 2 | 0 | 15 | 17 |
 | `_Unknown/tu_002F44E0` | placeholder | 2 | 0 | 26 | 28 |
 | `_Unknown/unk_00104780` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/unk_0013B798` | placeholder | 2 | 0 | 0 | 2 |
@@ -816,7 +817,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_002E00E0` (placeholder)
 
-0 matching, 0 partial, 17 not started (17 total)
+2 matching, 0 partial, 15 not started (17 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MIX_reset` | Matching | 100.00% | 32 |
+| `MIX_setresamplequality` | Matching | 100.00% | 16 |
 
 ### `_Unknown/tu_002E12A0` (placeholder)
 
