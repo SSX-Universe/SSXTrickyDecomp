@@ -26,7 +26,7 @@ Run everything from the repo root, in WSL:
 ```
 
 **Branches and worktrees:**
-- Work on your own branch, made from `splat-0.50-file-split`, the current working branch.
+- Work on your own branch, made from `main`.
 - If you work in a git worktree, run `tools/worker_setup.sh` in it first. It links the git-ignored disc, venv, compiler and objdiff from the main checkout.
 - Never run two builds in one checkout at once.
 
