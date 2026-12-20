@@ -4,7 +4,7 @@
 #include "snd_internal.h"
 
 struct tPacketPlayer {
-    /* 0x00 */ char pad0[0x28];
+    /* 0x00 */ char Unknown00[0x28];
     /* 0x28 */ int Unknown28;
     /* 0x2C */ int Unknown2C;
 };

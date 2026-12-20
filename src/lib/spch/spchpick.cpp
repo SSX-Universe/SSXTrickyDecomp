@@ -19,12 +19,12 @@ struct UnkSlotRef {
 
 struct UnkEventRec {
     unsigned short id;
-    char pad2[6];
+    char Unknown02[6];
     signed char need;
 };
 
 struct VoxSentence {
-    char pad0[3];
+    char Unknown00[3];
     unsigned char b3;
 };
 
@@ -51,7 +51,7 @@ struct ChoiceEntry {
 struct ChoiceRecord {
     int w0;
     VoxSentence* w4;
-    char b8, b9, padA, bB;
+    char b8, b9, UnknownA, bB;
     int data[20];
 };
 

@@ -4,15 +4,15 @@
 #include "snd2.h"
 
 struct BANKVER5 {
-    /* 0x00 */ char pad0[8];
+    /* 0x00 */ char Unknown00[8];
     /* 0x08 */ int hdrsize;
 };
 
 struct BankEntry {
     /* 0x00 */ BANKVER5* phdr;
-    /* 0x04 */ char pad4[8];
+    /* 0x04 */ char Unknown04[8];
     /* 0x0C */ signed char locked;
-    /* 0x0D */ char padD[3];
+    /* 0x0D */ char Unknown0D[3];
 };
 
 struct SNDMEMREC {
@@ -35,36 +35,36 @@ struct tSndU64 {
 };
 
 struct SoundChannel {
-    /* 0x00 */ char pad0[4];
+    /* 0x00 */ char Unknown00[4];
     /* 0x04 */ short voices[6];
-    /* 0x10 */ char pad10[0x18];
+    /* 0x10 */ char Unknown10[0x18];
     /* 0x28 */ short masterchan;
-    /* 0x2A */ char pad2A[0x88 - 0x2A];
+    /* 0x2A */ char Unknown2A[0x88 - 0x2A];
 };
 
 struct SoundGlobals {
-    /* 0x000 */ char pad0[0x24];
+    /* 0x000 */ char Unknown00[0x24];
     /* 0x024 */ unsigned short maxbanks;
-    /* 0x026 */ char pad26[5];
+    /* 0x026 */ char Unknown26[5];
     /* 0x02B */ unsigned char voicesiopcpu;
     /* 0x02C */ unsigned char voicesspu;
-    /* 0x02D */ char pad2D[0x1D8 - 0x2D];
+    /* 0x02D */ char Unknown2D[0x1D8 - 0x2D];
     /* 0x1D8 */ signed char installed;
-    /* 0x1D9 */ char pad1D9[3];
+    /* 0x1D9 */ char Unknown1D9[3];
     /* 0x1DC */ signed char numserverclients100hz;
     /* 0x1DD */ signed char numserverclients;
-    /* 0x1DE */ char pad1DE[0x1EC - 0x1DE];
+    /* 0x1DE */ char Unknown1DE[0x1EC - 0x1DE];
     /* 0x1EC */ void (*serverclient100hz[6])(void);
     /* 0x204 */ void (*serverclient[6])(void);
-    /* 0x21C */ char pad21C[0x240 - 0x21C];
+    /* 0x21C */ char Unknown21C[0x240 - 0x21C];
     /* 0x240 */ SoundChannel* chan;
     /* 0x244 */ BankEntry* banklist;
-    /* 0x248 */ char pad248[0x10];
+    /* 0x248 */ char Unknown248[0x10];
     /* 0x258 */ SNDMEMSTATE* mm;
 };
 
 struct SNDIPATCHHEADER {
-    /* 0x00 */ char pad0[0x64];
+    /* 0x00 */ char Unknown00[0x64];
     /* 0x64 */ int* paudioramaddr;
     /* 0x68 */ int sampleoffset[1];
 };

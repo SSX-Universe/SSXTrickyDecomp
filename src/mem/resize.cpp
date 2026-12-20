@@ -7,11 +7,11 @@ struct tMemBlock {
     /* 0x00 */ unsigned short Unknown00;
     /* 0x02 */ unsigned short Type;
     /* 0x04 */ int Size;
-    /* 0x08 */ char pad8[8];
+    /* 0x08 */ char Unknown08[8];
 };
 
 struct tMemClass {
-    /* 0x00 */ char pad0[0x30];
+    /* 0x00 */ char Unknown00[0x30];
     /* 0x30 */ int InfoSize;
 };
 

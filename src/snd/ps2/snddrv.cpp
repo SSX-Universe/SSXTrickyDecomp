@@ -4,7 +4,7 @@
 #include "snd_internal.h"
 
 struct tSoundDriver {
-    /* 0x000 */ char pad0[0x164];
+    /* 0x000 */ char Unknown00[0x164];
     /* 0x164 */ unsigned char Unknown164;
 };
 

@@ -4,7 +4,7 @@
 #include "spch_internal.h"
 
 struct RuleTable {
-    char pad0[6];
+    char Unknown00[6];
     unsigned char b6;
 };
 
@@ -17,7 +17,7 @@ struct RuleValues {
 };
 
 struct EventSpec {
-    unsigned char pad0;
+    unsigned char Unknown00;
     unsigned char mask;
     unsigned char value;
 };

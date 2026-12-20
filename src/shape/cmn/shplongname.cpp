@@ -4,7 +4,7 @@
 #include "shape.h"
 
 struct tShapeHeader {
-    /* 0x00 */ char pad0[8];
+    /* 0x00 */ char Unknown00[8];
     /* 0x08 */ int Count;
 };
 #endif

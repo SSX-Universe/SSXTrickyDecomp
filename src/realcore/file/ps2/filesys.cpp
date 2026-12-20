@@ -19,7 +19,7 @@ struct FILEOPERATION_def {
     /* 0x0C */ int error;
     /* 0x10 */ int priority;
     /* 0x14 */ void* userdata;
-    /* 0x18 */ char pad18[0x18];
+    /* 0x18 */ char Unknown18[0x18];
 };
 
 extern int D_00349D44;

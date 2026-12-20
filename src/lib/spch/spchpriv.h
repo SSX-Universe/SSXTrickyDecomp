@@ -6,14 +6,14 @@ extern int D_00348DC8;
 
 struct VoxDat {
     /* 0x00 */ unsigned short Format;
-    /* 0x02 */ char pad2[6];
+    /* 0x02 */ char Unknown02[6];
     /* 0x08 */ unsigned char b8;
     /* 0x09 */ unsigned char b9;
-    /* 0x0A */ char padA[6];
+    /* 0x0A */ char Unknown0A[6];
     /* 0x10 */ unsigned short count;
-    /* 0x12 */ char pad12[2];
+    /* 0x12 */ char Unknown12[2];
     /* 0x14 */ unsigned short filterLength;
-    /* 0x16 */ char pad16[2];
+    /* 0x16 */ char Unknown16[2];
     /* 0x18 */ unsigned short index[1];
 };
 

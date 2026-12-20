@@ -16,7 +16,7 @@ struct UNPACKINITPARAMS {
 struct UNPACKFSTATE {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int (*filterfn)(void*, int, void*, void*, int);
-    /* 0x08 */ char pad8[8];
+    /* 0x08 */ char Unknown08[8];
     /* 0x10 */ void* psample;
     /* 0x14 */ int curframe;
     /* 0x18 */ int totalframes;
@@ -26,7 +26,7 @@ struct UNPACKFSTATE {
 struct UNPACKLFSTATE {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int (*filterfn)(void*, int, void*, void*, int);
-    /* 0x08 */ char pad8[8];
+    /* 0x08 */ char Unknown08[8];
     /* 0x10 */ void* psample;
     /* 0x14 */ int curframe;
     /* 0x18 */ int sustainstart;
@@ -35,27 +35,27 @@ struct UNPACKLFSTATE {
 };
 
 struct UnpackUTState {
-    /* 0x000 */ char pad0[0xD68];
+    /* 0x000 */ char Unknown00[0xD68];
     /* 0xD68 */ int curframe;
 };
 
 typedef void (*UnpackInit)(void*, UNPACKINITPARAMS*);
 
 struct MixerState {
-    /* 0x000 */ char pad0[0xC];
+    /* 0x000 */ char Unknown00[0xC];
     /* 0x00C */ short outputframeincr;
     /* 0x00E */ unsigned char resamplequality;
-    /* 0x00F */ char padF[0x2C - 0xF];
+    /* 0x00F */ char Unknown0F[0x2C - 0xF];
     /* 0x02C */ UnpackInit filterunpackinit[9][3];
     /* 0x098 */ int filterunpacksize[9][3];
-    /* 0x104 */ char pad104[0x1CC - 0x104];
+    /* 0x104 */ char Unknown104[0x1CC - 0x104];
     /* 0x1CC */ void (*mix)(int, float*, float*, float);
 };
 
 struct CLIPSTATE {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int (*filterfn)(void*, int, void*, void*, int);
-    /* 0x08 */ char pad8[8];
+    /* 0x08 */ char Unknown08[8];
     /* 0x10 */ short Min[8];
     /* 0x20 */ short Max[8];
     /* 0x30 */ short Gain[8];
