@@ -309,7 +309,6 @@ public:
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
     /* 0x6A0 */ unsigned short Texts[1][0x1E];
     /* 0x6DC */ cUnknown195FF0 Unknown6DC;
-    /* ..... */ char UnknownRest[0x1470 - sizeof(cUnknown195FF0)]; // the class looks 0x1470 bytes long
     /* 0x1B4C */ unsigned int Unknown1B4C; // which of the texts from 0xCFF on is shown
     /* 0x1B50 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0x1E60 */ bool Unknown1E60; // whether the textures of the pictures are there
