@@ -20,6 +20,10 @@ int REAL__CORE__STREAM_state(int handle); // SSX 3's STREAM_isendofstream
 void* UnpackStreamingShape(void* shape);
 // The shape type of a pixel depth.
 int func_002C26D8(int depth);
+// The shape called name (four letters) of a shape file, or 0.
+struct SHAPE* func_002C2528(void* shapes, const char* name);
+// Loads a file into a block of its own; the caller frees it.
+void* func_002C8A70(const char* path, int flags);
 
 #ifdef __cplusplus
 }

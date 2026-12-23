@@ -242,7 +242,6 @@ cVideoStreamMan::cVideoStreamMan(int bucket) : cBxObjNode(bucket)
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", _$_15cVideoStreamMan);
 #ifdef SKIP_ASM
-// 89.5%, see doc/problematic_functions.md
 cVideoStreamMan::~cVideoStreamMan()
 {
     for (int i = 0; i < NumStreams; i++) {
@@ -266,7 +265,6 @@ bool cVideoStreamMan::CreateVideoStream(int width, int height)
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", OpenFile__15cVideoStreamManPCciiii);
 #ifdef SKIP_ASM
-// 5.7%, see doc/problematic_functions.md
 int cVideoStreamMan::OpenFile(const char* path, int width, int height, int loop, int framesPerSecond)
 {
     for (int i = 0; i < NumStreams; i++) {
@@ -303,7 +301,6 @@ int cVideoStreamMan::func_00200098(int slot)
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", func_002000F0__15cVideoStreamMani);
 #ifdef SKIP_ASM
-// 90.7%, see doc/problematic_functions.md
 int cVideoStreamMan::func_002000F0(int slot)
 {
     if (Unknown1C[slot] > 0) {
@@ -350,7 +347,6 @@ int cVideoStreamMan::func_002001C8(int slot)
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", update__15cVideoStreamMan);
 #ifdef SKIP_ASM
-// 75.3%, see doc/problematic_functions.md
 void cVideoStreamMan::update()
 {
     for (int i = 0; i < NumStreams; i++) {
@@ -363,7 +359,6 @@ void cVideoStreamMan::update()
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", func_0017DF00__15cVideoStreamMan);
 #ifdef SKIP_ASM
-// 75.3%, see doc/problematic_functions.md
 void cVideoStreamMan::func_0017DF00()
 {
     for (int i = 0; i < NumStreams; i++) {

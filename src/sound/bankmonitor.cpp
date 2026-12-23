@@ -85,7 +85,6 @@ void cBankMonitor::BANKMONITOR_DestroyAll()
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_DestroyAll__12cBankMonitorPM11cControllerFP11cControllerP20cBankMonitorInstancef_v);
 #ifdef SKIP_ASM
-// 84%, see doc/problematic_functions.md
 void cBankMonitor::BANKMONITOR_DestroyAll(tSndPlayCallback Callback)
 {
     for (int i = 0; i < 64; i++) {

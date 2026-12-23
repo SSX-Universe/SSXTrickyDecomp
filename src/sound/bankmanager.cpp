@@ -156,7 +156,6 @@ void cBankInstance::OnEndAsyncLoad(int soundHandle, eAsyncSysEndState endState, 
 
 INCLUDE_ASM("sound/bankmanager", __12cBankManageri14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 cBankManager::cBankManager(int MaxBanks, eSOUNDDEF_MODE audioMode)
     : cAsyncSys(audioMode)
 {
@@ -168,7 +167,6 @@ cBankManager::cBankManager(int MaxBanks, eSOUNDDEF_MODE audioMode)
 
 INCLUDE_ASM("sound/bankmanager", _$_12cBankManager);
 #ifdef SKIP_ASM
-// 88.8%, see doc/problematic_functions.md
 cBankManager::~cBankManager()
 {
     D_00342C44 = 0;
