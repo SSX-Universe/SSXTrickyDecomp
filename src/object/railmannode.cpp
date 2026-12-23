@@ -2465,7 +2465,6 @@ void cMeshAnimNode::init()
 
 INCLUDE_ASM("object/railmannode", update__13cMeshAnimNode);
 #ifdef SKIP_ASM
-// 98.1%, see doc/problematic_functions.md
 // Counts the life down (expiring at zero), then spins each mesh about its axis and lets it fall.
 void cMeshAnimNode::update()
 {
