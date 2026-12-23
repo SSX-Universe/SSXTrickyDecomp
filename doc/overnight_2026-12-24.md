@@ -87,3 +87,12 @@ It found that the 16 border rows the decomp worker added for split pass 8's unit
 out: 22 copies stopped counting (7,775 → 7,753) until their borders are proved, and a worker is now proving them (or
 finding the border wrong). SSX 3 defines operator delete out of line in bx/bx.cpp, so Tricky's inline version is
 inferred from the 129 per-file copies.
+
+**Borders proved:** 11 of the 16 rows are back with real evidence (Matching 7,753 → 7,768 before decomp worker 4's
++2). All 13 operator delete rows hold up. The proof found five split pass 8 borders wrong, which the next split pass
+fixes:
+- sound/musicsys should start at 0x222F88;
+- intersect/tree should end at 0x23B5F8, with 0x23B5F8-0x23BB70 another file;
+- intersect/bxtree probably starts at 0x2391C8;
+- ai/player may start before 0x150E38 (cUnknown150A70 is called only by cPlayer);
+- gamesock/string_ should take CString() and CString(char) at 0x2B7EF0.
