@@ -104,7 +104,7 @@ void func_0013BD40(tInstanceRecord* inst, tScriptRider* rider, const tScriptPose
 
 INCLUDE_ASM("object/scriptnode", func_0013BE78__11cScriptNode);
 #ifdef SKIP_ASM
-// 97.0%, see doc/problematic_functions.md
+// 99.3%, see doc/problematic_functions.md
 // Counts the delay down, then runs the script's commands until one has to wait or the script ends; then deletes the node.
 void cScriptNode::func_0013BE78()
 {

@@ -131,6 +131,7 @@ cComputer::cComputer(const int bucket) : cBoarderHandler(bucket)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001383B0__9cComputer);
 #ifdef SKIP_ASM
+// 96.3%, see doc/problematic_functions.md
 void cComputer::func_001383B0()
 {
     Unknown87C = 0;
@@ -162,7 +163,7 @@ void cComputer::func_00116AB8()
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00122E20__9cComputer);
 #ifdef SKIP_ASM
-// 79.1%, see doc/problematic_functions.md
+// 92.7%, see doc/problematic_functions.md
 float cComputer::func_00122E20()
 {
     if (!D_0032DEA4) {
@@ -286,7 +287,6 @@ void cComputer::func_001389C8(tComputerInput* input)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00138AC0__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
 void cComputer::func_00138AC0(tComputerInput* input)
 {
     Unknown884 = 1;
@@ -311,6 +311,7 @@ void cComputer::func_00138B60(tComputerInput* input)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00138BB8__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
+// 92.3%, see doc/problematic_functions.md
 void cComputer::func_00138BB8(tComputerInput* input)
 {
     int passed;
@@ -357,7 +358,6 @@ int cComputer::func_00139210()
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001392A8__9cComputerPfPiT2T2);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
 bool cComputer::func_001392A8(float* angle, int* passed, int* left, int* right)
 {
     tPathEventNode** events;
