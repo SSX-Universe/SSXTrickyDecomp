@@ -23,6 +23,23 @@
 #include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
 
+#ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
+
+// Four more colours the file makes, as main/lessonman does (unused in the code here; descriptive names).
+static tRGB OverlayMagenta(1.0f, 0.0f, 1.0f);
+static tRGB OverlayPurple(0.5f, 0.0f, 0.5f);
+static tRGB OverlayBlue(0.0f, 0.0f, 1.0f);
+static tRGB OverlayDarkBlue(0.0f, 0.0f, 0.5f);
+
+extern float D_00338220;
+
+tARGB D_003381E8(1.0f, 0.0f, 0.0f, 1.0f);
+tARGB D_003381F8(1.0f, 1.0f, 0.0f, 0.0f);
+float D_003CE788 = D_00338220 + 131.0f; // the x of the first column
+#endif
+
 INCLUDE_ASM("ui/overlayman", func_001A6BA0__FiPUs);
 #ifdef SKIP_ASM
 // Writes a time in hundredths of a second as text: a fixed text for 50000, another for a negative time.
@@ -5943,7 +5960,7 @@ void cHelpRaceOverlay::func_001C0058()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001BD898);
+INCLUDE_ASM("ui/overlayman", _GLOBAL_$I$_$_14cScreenOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001BDA18__14cUnknown337FE8RC5tARGB);
 #ifdef SKIP_ASM

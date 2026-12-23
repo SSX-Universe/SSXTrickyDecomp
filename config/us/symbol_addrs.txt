@@ -2734,6 +2734,7 @@ func_001C0048__16cHelpRaceOverlayi = 0x001BD308; // type:func
 func_001A88F8__16cHelpRaceOverlay = 0x001BD310; //type:func
 func_001C0060__16cHelpRaceOverlay = 0x001BD358; //type:func
 func_001C0058__16cHelpRaceOverlay = 0x001BD3B8; //type:func
+_GLOBAL_$I$_$_14cScreenOverlay = 0x001BD898; //type:func
 func_001BDA18__14cUnknown337FE8RC5tARGB = 0x001BDA18; //type:func
 func_001BDA30__23cSelectNextEventOverlayi = 0x001BDA30; //type:func
 func_001C01B8__23cSelectNextEventOverlay = 0x001BDA38; //type:func
