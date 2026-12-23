@@ -1,4 +1,5 @@
 #include "intersect/worldsphtree.h"
+#include "realmem.h"
 
 INCLUDE_ASM("intersect/worldsphtree", __13cWorldSphTreeP12bxSphereTreeb);
 
@@ -98,4 +99,15 @@ cWorldSphTree::~cWorldSphTree()
 
 INCLUDE_ASM("intersect/worldsphtree", __tf13cWorldSphTree);
 
-INCLUDE_ASM("intersect/worldsphtree", func_00261AF8);
+INCLUDE_ASM("intersect/worldsphtree", func_00261AF8__FPv);
+#ifdef SKIP_ASM
+// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
+void func_00261AF8(void* block)
+{
+    if (isInPool(&D_00345E48, block)) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

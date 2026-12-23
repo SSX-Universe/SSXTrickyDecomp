@@ -1,6 +1,7 @@
 #ifndef BX_APPMAN_H
 #define BX_APPMAN_H
 
+#include "_Unknown/tu_00256188.h"
 #include "common.h"
 #include "input/padcache.h"
 #include "_Unknown/tu_0023B520.h"
@@ -185,16 +186,6 @@ public:
 };
 
 // The application object: the one running (cAppMan's constructor stores its this).
-// The object at D_00346480 (unnamed class).
-class cUnknown346480 {
-public:
-    void func_002575B8();
-    void func_00257630();
-
-    /* 0x0 */ void* Channel; // descriptive name: the registers of DMA channel 0 (VIF0)
-};
-extern cUnknown346480 D_00346480;
-
 extern cApplication* D_00337C58;
 
 // As in SSX 3 (bx/appman.h), where it returns TheAppMan. cAppMan's constructor stores this in D_00337C58 the same way.

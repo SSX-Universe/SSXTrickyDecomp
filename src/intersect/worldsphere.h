@@ -6,6 +6,7 @@
 // A sphere test (SSX 3 name and layout, as far as Tricky's code shows it). Size 0x80.
 class cWorldSphere : public cWorldIntersectType {
 public:
+    cWorldSphere(const t4Vector& center, float radius);
     virtual void Transform(const t4Matrix& matrix, float scale);
     virtual void UnTransform();
     virtual float GetIdealParam() const;

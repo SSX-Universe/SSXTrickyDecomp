@@ -2,8 +2,22 @@
 #include "common.h"
 #include "intersect/worldboarder.h"
 #include "intersect/tree.h"
+#include "realmem.h"
 
 INCLUDE_ASM("intersect/worldboarder", __13cWorldBoarderP18cBoarderSphereTreeb);
+#ifdef SKIP_ASM
+// The test's box is the tree's bounds (SSX 3's body).
+cWorldBoarder::cWorldBoarder(cBoarderSphereTree* tree, bool isLow)
+{
+    st = origSt = tree;
+    IsTransformed = 0;
+    Precision = isLow ? kIntPrecision_Low : kIntPrecision_Med;
+    tree->func_00236830(boxMin, boxMax);
+    boxCenter = 0.5f * (boxMin + boxMax);
+    Unknown2D0 = 0;
+    Unknown2F0 = 0;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldboarder", func_0025D7A8__13cWorldBoarderRC8t4Vector);
 #ifdef SKIP_ASM
@@ -133,4 +147,15 @@ INCLUDE_ASM("intersect/worldboarder", __tf13cWorldBoarder);
 
 INCLUDE_ASM("intersect/worldboarder", func_00257D50);
 
-INCLUDE_ASM("intersect/worldboarder", func_00257D80);
+INCLUDE_ASM("intersect/worldboarder", func_00257D80__FPv);
+#ifdef SKIP_ASM
+// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
+void func_00257D80(void* block)
+{
+    if (isInPool(&D_00345E48, block)) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

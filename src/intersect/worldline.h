@@ -16,6 +16,7 @@ struct tPatchRecord {
 // A line segment test (SSX 3 name and layout, as far as Tricky's code shows it). Size 0xA0.
 class cWorldLine : public cWorldIntersectType {
 public:
+    cWorldLine(const t4Vector& start, const t4Vector& end, float ideal, tIntPrecision precision);
     virtual void Transform(const t4Matrix& matrix, float scale);
     virtual void UnTransform();
     virtual float GetIdealParam() const;
