@@ -800,44 +800,65 @@ int DTSENC_encodeframe(int* data, int output, char* buf)
 }
 #endif
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_copyblock);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_s16tofloat);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_window4);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_window6);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_window8);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform1);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform2);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform3);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform4);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform5);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform6);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform7);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform8);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform9);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform10);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_bandpeaks);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize12bit);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize10bit);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize8bit);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize5bit);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_decimatelfe);

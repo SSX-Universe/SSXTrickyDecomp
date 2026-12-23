@@ -373,4 +373,5 @@ int func_002E2848(int have, short* pbuf, int want, short** ppdst)
 }
 #endif
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("_Unknown/tu_002E1D80", func_002E28C8);

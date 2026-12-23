@@ -4,6 +4,7 @@
 #include "sndmix.h"
 #endif
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("_Unknown/tu_002E4510", func_002E4510);
 
 INCLUDE_ASM("_Unknown/tu_002E4510", func_002E45A0);
@@ -173,4 +174,5 @@ void SFILTER_rsfinit(RSFSTATE* prss, int cpu, int method)
 }
 #endif
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("_Unknown/tu_002E4510", MIXI_mixscaled);

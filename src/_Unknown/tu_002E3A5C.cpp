@@ -5,8 +5,10 @@
 #include "snd_internal.h"
 #endif
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3A5C);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3B2C);
 
 INCLUDE_ASM("_Unknown/tu_002E3A5C", func_002E3BB0);

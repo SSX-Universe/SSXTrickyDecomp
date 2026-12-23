@@ -58,6 +58,8 @@ void func_002E4EC0(void)
 }
 #endif
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("_Unknown/tu_002E4CA0", func_002E4F18);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("_Unknown/tu_002E4CA0", func_002E4F98);

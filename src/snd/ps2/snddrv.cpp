@@ -48,6 +48,7 @@ void SNDDRV_vu0setmacflags(int flags)
 }
 #endif
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0save);
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0restore);
