@@ -5,6 +5,11 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `update__12cSnowFallMan` | `_Unknown/tu_001C7E90` | 16.5% | Retail uses VU0 multiply and add. | Recovered the four-component update and 1/60 tick as scalar C++. |
+| `func_001C9218__12cSnowFallMan` | `_Unknown/tu_001C7E90` | 57.8% | Retail subtracts the displacement with VU0. | Compared separate component calculations with a local displacement vector. |
+| `func_001C9130__12cSnowFallManf` | `_Unknown/tu_001C7E90` | 63.1% | Retail reloads size for each axis. | Tried explicit indices and argument versus field reads. |
+| `func_001C90D0__12cSnowFallManf` | `_Unknown/tu_001C7E90` | 87.5% | Float hazard nops around count conversion. | Tried computing from the argument and moving the density store. |
+| `func_001C8EC8__12cSnowFallMan` | `_Unknown/tu_001C7E90` | 86.7% | Float hazard nops and cell vector store scheduling. | Compared random seed component order and axis assignments. |
 | `func_00199258__14cAnimComboNode` | `_Unknown/tu_00198810` | 83.3% | Frame loop and transform call register choices differ. | Compared the two loops and the base fallback. |
 | `signal__14cAnimComboNodeif` | `_Unknown/tu_00198810` | 69.5% | Matrix copy loop and start time load scheduling. | Tried indexed mesh access and a walking pointer. |
 | `update__14cAnimComboNode` | `_Unknown/tu_00198810` | 97.8% | Saved registers for the node and base are swapped. | Tried early return, local base pointer and operand order. |
