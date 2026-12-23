@@ -218,15 +218,14 @@ bool cUnknown23BB70::func_0023BCC0()
 
 INCLUDE_ASM("_Unknown/tu_0023B520", __13cAsyncBigFile);
 #ifdef SKIP_ASM
-// 92.8%, see doc/problematic_functions.md
-cAsyncBigFile::cAsyncBigFile() : Unknown00(1), Unknown04(0), Unknown0C(0)
+cAsyncBigFile::cAsyncBigFile() : Unknown00(1), Unknown04(0), Unknown0C(false)
 {
     if (D_00343A54 == 0) {
         D_00343A50 = func_002CF468();
     }
     D_00343A54++;
     Unknown08 = 0;
-    Unknown0C = 1;
+    Unknown0C = true;
 }
 #endif
 
@@ -672,7 +671,7 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023D040__13cAsyncBigFile);
 #ifdef SKIP_ASM
 void cAsyncBigFile::func_0023D040()
 {
-    Unknown0C = 1;
+    Unknown0C = true;
 }
 #endif
 
@@ -680,7 +679,7 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023D050__13cAsyncBigFile);
 #ifdef SKIP_ASM
 void cAsyncBigFile::func_0023D050()
 {
-    Unknown0C = 0;
+    Unknown0C = false;
 }
 #endif
 

@@ -34,7 +34,7 @@ public:
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04;
     /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
+    /* 0x0C */ bool Unknown0C;
 };
 
 #endif
