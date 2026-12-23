@@ -172,32 +172,44 @@ public:
     void func_002AE3C0();
     float func_002AE760();
     float func_002AE7F0();
-    void func_002B37E8(float x, float y);
-    void func_002B37F8(float x, float y);
-    void func_002B3808(int value);
-    void func_002B3810(int value);
-    void func_002B3818(int value);
-    void func_002B3820(float y);
-    void func_002B3860(float x);
-    void func_002B38A0(int value);
-    void func_002B38A8(const tVec4F& value);
-    void func_002B38D0(const tVec4F& value);
-    void func_002B38F8(const tVec4F& value);
-    void func_002B3920(const tVec4F& value);
-    void func_002B3948(float value);
-    void func_002B3950(float value);
-    void func_002B3958(float value);
-    void func_002B3960(float value);
-    void func_002B3968(float value);
-    void func_002B3970(float value);
-    int func_002B3978();
-    int func_002B3980();
-    int func_002B3988();
-    float func_002B3990();
-    float func_002B3998();
-    int func_002B39A0();
-    float func_002B39A8();
-    float func_002B39B0();
+    void func_002B37E8(float x, float y)
+    {
+        Unknown180 = x;
+        Unknown184 = y;
+    }
+    void func_002B37F8(float x, float y)
+    {
+        Unknown178 = x;
+        Unknown17C = y;
+    }
+    void func_002B3808(int value) { Unknown174 = value; }
+    void func_002B3810(int value) { Unknown170 = value; }
+    void func_002B3818(int value) { Unknown16C = value; }
+    void func_002B3820(float y) { unknownSlot38(t4Vector(Unknown100.Vector.X, y, 0.0f, 0.0f)); }
+    void func_002B3860(float x) { unknownSlot38(t4Vector(x, Unknown100.Vector.Y, 0.0f, 0.0f)); }
+    void func_002B38A0(int value) { Unknown168 = value; }
+    void func_002B38A8(const tVec4F& value) { Unknown140 = value; }
+    void func_002B38D0(const tVec4F& value) { Unknown130 = value; }
+    void func_002B38F8(const tVec4F& value) { Unknown120 = value; }
+    void func_002B3920(const tVec4F& value) { Unknown110 = value; }
+    void func_002B3948(float value) { Unknown164 = value; }
+    void func_002B3950(float value)
+    {
+        Unknown160 = value;
+        func_002AE3C0();
+    }
+    void func_002B3958(float value) { Unknown15C = value; }
+    void func_002B3960(float value) { Unknown158 = value; }
+    void func_002B3968(float value) { Unknown154 = value; }
+    void func_002B3970(float value) { Unknown150 = value; }
+    int func_002B3978() { return Unknown174; }
+    int func_002B3980() { return Unknown170; }
+    int func_002B3988() { return Unknown16C; }
+    float func_002B3990() { return Unknown100.Vector.Y; }
+    float func_002B3998() { return Unknown100.Vector.X; }
+    int func_002B39A0() { return Unknown168; }
+    float func_002B39A8() { return Unknown164; }
+    float func_002B39B0() { return Unknown160; }
     void func_002B3EC8(cFE3DWidget* value);
     cFE3DThing* func_002B3ED0();
     void func_002B3ED8(cFE3DWidget* value);
