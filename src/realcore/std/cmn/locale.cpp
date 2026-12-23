@@ -85,7 +85,17 @@ int getstringidbyindex(unsigned short key, const LOCALE_INDEX* index)
 
 INCLUDE_ASM("realcore/std/cmn/locale", func_002C5160__FP17cUnknownTextTablei);
 #ifdef SKIP_ASM
-// Partial (96.1%, SN compiler): only the registers of id and language differ.
+// Descriptive name: a language's string by its number, 0 if it has no such string. Written in place in the function
+// below, the registers of id and language change places (96.1%).
+static inline const unsigned short* getstring(const LOCALE_LANGUAGE* language, int id)
+{
+    if (id >= 0 && static_cast<unsigned int>(id) < getLittleEndian(&language->stringcount, 4)) {
+        return reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(language) +
+                                                       getLittleEndian(&language->StringOffsets[id], 4));
+    }
+    return 0;
+}
+
 // The string of an id in the current language, or 0 when it is out of range (SSX 3's LOCALE_getstr). A file with an
 // index maps the id through it first.
 const unsigned short* func_002C5160(cUnknownTextTable* table, int id)
@@ -99,10 +109,6 @@ const unsigned short* func_002C5160(cUnknownTextTable* table, int id)
     }
     const LOCALE_LANGUAGE* language = reinterpret_cast<const LOCALE_LANGUAGE*>(
         data + getLittleEndian(&header->LanguageOffsets[getLittleEndian(&header->languageid, 2)], 4));
-    if (id >= 0 && static_cast<unsigned int>(id) < getLittleEndian(&language->stringcount, 4)) {
-        return reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(language) +
-                                                       getLittleEndian(&language->StringOffsets[id], 4));
-    }
-    return 0;
+    return getstring(language, id);
 }
 #endif

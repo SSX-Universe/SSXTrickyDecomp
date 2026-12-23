@@ -1,6 +1,5 @@
 #include "common.h"
 #include "filesys_internal.h"
-#include "eeasm.h"
 #include "string.h"
 
 #ifdef SKIP_ASM
@@ -8,24 +7,30 @@ extern void* (*D_003BB958)(const char* name, int size, int flags); // the file l
 extern int (*D_003BB95C)(void* block);                              // and its free
 
 // Writes back and invalidates the whole data cache: 64 sets of two 0x40-byte lines (cache operation 0x14).
-// Descriptive name: both loaders below have this loop.
+// Descriptive name: both loaders below have this loop, which is hand-written in retail; see
+// doc/evidence/handwritten_asm.tsv.
 static inline void flushDataCache()
 {
-    int line;
-    for (line = 0; line < 0x1000; line += 0x40) {
-        EE_SYNC();
-        EE_CACHE(0x14, 0, line);
-        EE_SYNC();
-        EE_CACHE(0x14, 1, line);
-        EE_SYNC();
-    }
+    asm volatile(".set noreorder\n\t"
+                 "addiu $8, $0, 0\n"
+                 "1:\n\t"
+                 "sync\n\t"
+                 "cache 0x14, 0($8)\n\t"
+                 "sync\n\t"
+                 "cache 0x14, 1($8)\n\t"
+                 "sync\n\t"
+                 "addiu $8, $8, 0x40\n\t"
+                 "slti $9, $8, 0x1000\n\t"
+                 "bnez $9, 1b\n\t"
+                 "nop\n\t"
+                 "nop\n\t"
+                 ".set reorder"
+                 : : : "$8", "$9");
 }
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/loadpack", FILE_loadpackz);
 #ifdef SKIP_ASM
-// Partial (96.2%, SN compiler): only the cache loop differs; retail's is hand-written, with
-// $8 and $9 and two nops at its end.
 // Loads a packed file and unpacks it into a new buffer. A file that isn't packed comes back as loaded.
 void* FILE_loadpackz(const char* name, int memFlags)
 {
@@ -69,8 +74,6 @@ void* FILE_loadpack(const char* name, int memFlags)
 
 INCLUDE_ASM("realcore/file/cmn/loadpack", FILE_loadpackatz);
 #ifdef SKIP_ASM
-// Partial (94.9%, SN compiler): only the cache loop differs; retail's is hand-written, with
-// $8 and $9 and two nops at its end.
 // Loads a file, unpacking it if it is packed, into the caller's buffer (at most size bytes when size is positive).
 // Returns the number of bytes copied.
 int FILE_loadpackatz(const char* name, void* buffer, int size)
