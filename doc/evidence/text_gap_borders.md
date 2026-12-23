@@ -104,7 +104,7 @@ from splat's empty functions and are no evidence of a file.
 | 20C538-20C560 | `_Unknown/tu_0020C538` | type info 0x20C468; per-file copy of __builtin_delete 0x20C4F8 end the file before it | `sound/banksys` |
 | 20D928-20DA50 | `_Unknown/tu_0020D928` | type info 0x20D898; per-file copy of __builtin_delete 0x20D8E8 end the file before it | `sound/bxaudio` |
 | 222998-222BA0 | `_Unknown/tu_00222998` | static initialiser 0x222888; type info 0x222908; per-file copy of __builtin_delete 0x222958 end the file before it | `sound/monitor` (0x222B10 shares class cMonitor with it) |
-| 222F88-222FE8 | `_Unknown/tu_00222F88` | type info 0x222EF8; per-file copy of __builtin_delete 0x222F48 end the file before it | `sound/musicsys` |
+| 222F88-222FE8 | `sound/musicsys` (start; `_Unknown/tu_00222F88` until split pass 9) | type info 0x222EF8; per-file copy of __builtin_delete 0x222F48 end the file before it | - |
 | 225A90-225FA0 | `_Unknown/tu_00225A90` | none: it starts where the unit before ends | `sound/musicsys` |
 | 227B00-227B38 | `_Unknown/tu_00227B00` | type info 0x227A80 (2); per-file copy of __builtin_delete 0x227AC0 end the file before it | `sound/speechsys` |
 | 228F88-228FB0 | `_Unknown/tu_00228F88` | static initialiser 0x228E38; type info 0x228EB8; per-file copy of __builtin_delete 0x228F48 end the file before it | `sound/streamsys` |

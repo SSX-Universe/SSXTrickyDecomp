@@ -376,6 +376,14 @@ PATH hooks (0x343130-0x343147) and the PATH slot array (0x343158), so the file w
 `musicsys`. `_Unknown/tu_00222F88` uses the same slot array and follows `monitor`'s `operator delete` copy, so it
 is probably the start of this file too.
 
+### Split pass 9 (2026-12-24)
+
+Fixes to borders of pass 8 that a border-proof pass found wrong.
+
+| Old unit or range | New file | Evidence |
+|---|---|---|
+| `_Unknown/tu_00222F88` | `sound/musicsys` | `monitor` ends with its type info and `operator delete` copy at 0x222F88; `func_00222FB0` searches `musicsys`' slot array and only `musicsys` calls it; no file ends between the two units. The file's static initialiser is now named after its first function (`_GLOBAL_$I$func_00222F88__FPce`). The 8-byte `func_00225FA0` after `musicsys`' copies is not one of them: it is the sound library callback whose address only `cPS2SoundManager::SetMode` takes, so it stays in `ps2soundman` |
+
 ## `object/railmannode` class mapping
 
 The unit is not one SSX 3 file: it holds the node classes SSX 3 spreads over `object/boostnode`, `fencenode`,

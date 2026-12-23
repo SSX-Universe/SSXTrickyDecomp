@@ -25,6 +25,28 @@ extern cMusicSys* D_00343150;
 
 int func_002FD260(const char* text); // strlen
 
+INCLUDE_ASM("sound/musicsys", func_00222F88__FPce);
+#ifdef SKIP_ASM
+// A print that is compiled out.
+void func_00222F88(char* format, ...)
+{
+}
+#endif
+
+INCLUDE_ASM("sound/musicsys", func_00222FB0__Fv);
+#ifdef SKIP_ASM
+int func_00222FB0()
+{
+    unsigned int slot;
+    for (slot = 0; slot < 24; slot++) {
+        if (D_00343158[slot].Handle < 0) {
+            break;
+        }
+    }
+    return slot;
+}
+#endif
+
 INCLUDE_ASM("sound/musicsys", func_00222FE8__FiPCc);
 #ifdef SKIP_ASM
 int func_00222FE8(int index, const char* file)
@@ -1346,7 +1368,7 @@ char* cMusicSys::func_00225D20(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", _GLOBAL_$I$func_00222FE8__FiPCc);
+INCLUDE_ASM("sound/musicsys", _GLOBAL_$I$func_00222F88__FPce);
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
