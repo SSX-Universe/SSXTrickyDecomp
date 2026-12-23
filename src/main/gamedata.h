@@ -70,7 +70,8 @@ public:
 // An entry of a part of the course table (unnamed): 0x14 bytes, the word at 0x10 is a distance.
 class tAIUnknownCourseEntry {
 public:
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ char Unknown00[0xC]; // a name
+    /* 0x0C */ int Unknown0C; // an index into D_00331EA8
     /* 0x10 */ int Unknown10;
 };
 // A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
