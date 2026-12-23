@@ -1,0 +1,2 @@
+address	length	text	function before it	reason
+0x0038E338	25	Trick Book not available	func_001AC678__17cPauseMenuOverlay	No word, lui pair or symbol in the executable refers to it; probably from removed code in func_001AC7E0__17cPauseMenuOverlay. Ours has padding there, before the jump table of func_001ACE00__17cPauseMenuOverlay.

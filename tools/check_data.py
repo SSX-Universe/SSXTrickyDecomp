@@ -16,6 +16,11 @@ Run after `python3 configure.py -c --objects && ninja` (it reads obj/current).
 Exits non-zero if a matching function has a wrong value. Partials are only listed, because their rows may be paired wrongly.
 What can't be decided is listed under "check by hand"; a partial's references with no counterpart are only counted.
 
+doc/evidence/unreferenced_data.tsv lists strings that retail has between two objects and that nothing refers to: address,
+length with the final zero, text, the function whose data comes before it, reason. Zeros of ours at exactly such an address
+are accepted when retail's bytes there are the listed text. The rows used are printed. A row that doesn't fit retail fails,
+and so does one that no longer changes a result (looked at only without arguments).
+
 It doesn't look at strings (check_strings.py), jump tables (check_jumptables.py), vtables or the type-info functions, whose
 strings and tables of bases tools/type_info.py compares with their real length, and it can't see:
   - data the C++ only declares (`extern float D_XXXXXXXX;`): there is no value to compare;
@@ -35,6 +40,44 @@ WIDTH = {"lb": 1, "lbu": 1, "sb": 1, "lh": 2, "lhu": 2, "sh": 2, "lw": 4, "lwu":
          "lwr": 4, "swr": 4, "ld": 8, "sd": 8, "ldr": 8, "sdr": 8, "lq": 16, "sq": 16, "lqc2": 16, "sqc2": 16}
 OTHER_HALF = ("lwl", "swl", "ldl", "sdl")       # its lwr/ldr partner has the address of the whole value
 BASE = re.compile(r"\((\w+)\)$")
+UNREFERENCED = os.path.join("doc", "evidence", "unreferenced_data.tsv")
+
+
+class Unreferenced:
+    """The listed strings of retail that nothing refers to."""
+
+    def __init__(self, text, retail):
+        self.rows, self.wrong, self.used = {}, [], set()    # rows: address -> (length, text, function)
+        for line in text.splitlines()[1:]:
+            fields = line.split("\t")
+            try:
+                address, length, string, function, reason = fields
+                address, length = int(address, 16), int(length)
+                expected = string.encode("ascii") + b"\0"
+            except ValueError:
+                self.wrong.append(f"not a row of five fields: {line}")
+                continue
+            if not string or not function or not reason:
+                self.wrong.append(f"0x{address:08X}: the text, the function or the reason is missing")
+            elif address in self.rows:
+                self.wrong.append(f"0x{address:08X}: listed twice")
+            elif length != len(expected) or retail_bytes(retail, address, length) != expected:
+                self.wrong.append(f"0x{address:08X}: retail doesn't have this text, or the length isn't {len(expected)}")
+            else:
+                self.rows[address] = (length, string, function)
+
+    def accepts(self, address, ours):
+        """Whether these bytes of ours are zeros where retail has a listed string"""
+        if any(ours):
+            return False
+        for start, (length, _, _) in self.rows.items():
+            if start <= address and address + len(ours) <= start + (length + 3 & ~3):
+                self.used.add(start)
+                return True
+        return False
+
+
+unreferenced = Unreferenced("", b"")
 
 
 def decimal(word):
@@ -173,7 +216,7 @@ def compare_object(data, section, offset, address, retail, seen, width=None):
             p, d = compare_pointer(data, section, offset + i, int.from_bytes(b, "little"), retail, seen)
             problems += [f"+0x{i:X}: {t}" for t in p]
             doubts += [f"+0x{i:X}: {t}" for t in d]
-        elif a != b:
+        elif a != b and not unreferenced.accepts(address + i, a):
             x, y = int.from_bytes(a, "little"), int.from_bytes(b, "little")
             padding = a[:max(0, used - i)] == b[:max(0, used - i)]
             text = f"0x{address + i:08X} (+0x{i:X}) is {number(y)}, the C++ has {number(x)}"
@@ -230,7 +273,9 @@ def main():
     if missing:
         sys.exit(f"{len(missing)} objects are missing (e.g. {missing[0]}): run ./configure.py -c --objects && ninja")
 
+    global unreferenced
     retail = open(ELF, "rb").read()
+    unreferenced = Unreferenced(open(UNREFERENCED, encoding="utf-8").read() if os.path.exists(UNREFERENCED) else "", retail)
     types = type_info.Retail(retail)
     wrong, partial, by_hand = [], [], []
     functions = references = skipped = 0
@@ -268,11 +313,21 @@ def main():
             print(title)
         for where, lines in found:
             print("\n".join([f"  {where}"] + [f"    {line}" for line in lines]))
+    if unreferenced.used:
+        print(f"Strings of retail that nothing refers to, accepted from {UNREFERENCED}:")
+    for start in sorted(unreferenced.used):
+        length, string, function = unreferenced.rows[start]
+        print(f'  0x{start:08X}, {length} bytes, after the data of {function}: "{string}"')
+    stale = [] if sys.argv[1:] else sorted(set(unreferenced.rows) - unreferenced.used)
+    for start in stale:
+        print(f"NO LONGER NEEDED: take 0x{start:08X} out of {UNREFERENCED}")
+    for line in unreferenced.wrong:
+        print(f"WRONG ROW in {UNREFERENCED}: {line}")
     print(f"{functions} compiled functions, {references} references to their own data compared, {skipped} in partials "
           "without a counterpart")
     print(f"{len(wrong)} matching function(s) with a wrong value, {len(partial)} partial(s) with a difference, "
           f"{len(by_hand)} to check by hand")
-    return 1 if wrong else 0
+    return 1 if wrong or stale or unreferenced.wrong else 0
 
 
 if __name__ == "__main__":
