@@ -1,0 +1,3 @@
+# Stage B (doc/data_sections.md): units whose matching-build object is their compiled C++ (the -DSKIP_ASM compile,
+# what obj/current holds) instead of the INCLUDE_ASM object. One unit per line, the src path without the extension.
+# Add a unit only when the full link still ends with `out/SLUS_203.26: OK`.
