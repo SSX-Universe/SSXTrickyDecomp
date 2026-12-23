@@ -76,7 +76,6 @@ void func_00243B88(int time, unsigned short* out)
 
 INCLUDE_ASM("main/loadmodules", __17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
-// 95.6%, see doc/problematic_functions.md
 cFlakeSpinnerLoad::cFlakeSpinnerLoad()
     : Font0(0x10), Font1(0x10), Unknown164(0), Unknown168(0), Unknown16C(0), Unknown170(0), Unknown174(0),
       Unknown160(1)
@@ -277,17 +276,18 @@ void cFlakeSpinnerLoad::func_00182060()
 
 INCLUDE_ASM("main/loadmodules", unknownSlot3__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
-// 60.0%, see doc/problematic_functions.md
 int cFlakeSpinnerLoad::unknownSlot3()
 {
     Unknown90 = 1;
-    return Unknown8C == 1.0f ? 1 : 0;
+    if (Unknown8C == 1.0f) {
+        return 1;
+    }
+    return 0;
 }
 #endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot5__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
-// 63.6%, see doc/problematic_functions.md
 void cFlakeSpinnerLoad::unknownSlot5()
 {
     Unknown88 += 1.0f / 60.0f;
@@ -384,7 +384,6 @@ void cFlakeSpinnerLoad::func_002449F8(tSpinnerSlot* slots)
 
 INCLUDE_ASM("main/loadmodules", unknownSlot6__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 void cFlakeSpinnerLoad::unknownSlot6()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
