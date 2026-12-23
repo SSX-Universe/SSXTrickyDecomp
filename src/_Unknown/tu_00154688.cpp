@@ -13,6 +13,8 @@ struct tTrickInfoEntry {
     /* 0x14 */ int RecordIndex;
 };
 extern tTrickInfoEntry D_0031E0F0[];
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00154688__10cTrickInfoP16cLessonRiderLinkii);
@@ -55,7 +57,7 @@ void cGameTrickInfo::func_001550E0(float* x, int index, float y)
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00154E20__14cGameTrickInfoP16cLessonRiderLink);
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154F98);
+INCLUDE_ASM("_Unknown/tu_00154688", _GLOBAL_$I$func_00154688__10cTrickInfoP16cLessonRiderLinkii);
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00155040__FPvffiff);
 #ifdef SKIP_ASM

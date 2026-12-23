@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
-#include "ai/trickname.h"
+#include "sound/bxaudio.h"
 #include <stdio.h>
 #include "string.h"
 
@@ -1068,9 +1068,85 @@ void cAIUnknown5820::func_00156148(int type, float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_00156568);
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00156568__14cAIUnknown5820i);
+#ifdef SKIP_ASM
+// Ends the run: scores the trick being made when it can be named, clears the run and starts its record afresh.
+float cAIUnknown5820::func_00156568(int type)
+{
+    tTrickNameDef trick;
+    if (func_00157490(&trick, 0, type, 0)) {
+        func_00157088(&trick, func_00157268(&trick) > 0);
+    }
+    Angle30 = 0;
+    Angle34 = 0;
+    Best48 = 0;
+    Best4C = 0;
+    Unknown40 = 0;
+    Unknown20 = 0;
+    Unknown38 = -1;
+    Unknown3C = -1;
+    MEM_fill(Unknown60, 0, sizeof(Unknown60));
+    func_00156618(type, 0, 0, 1);
+    return 0.0f;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_00156618);
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00156618__14cAIUnknown5820iiii);
+#ifdef SKIP_ASM
+float cAIUnknown5820::func_00156618(int arg1, int rail, int arg3, int arg4)
+{
+    if (func_00157C50()) {
+        D_00343050->Unknown6E04 = 1;
+        D_00343050->Unknown6E00 = 0;
+    }
+    float score = 0.0f;
+    if (Unknown20) {
+        Angle30 = func_00157198(Angle30);
+        int turns = Angle30 / 180;
+        int spins = turns < 0 ? -turns : turns;
+        float time = Unknown3C * (1.0f / 60.0f);
+        Unknown80++;
+        UnknownCC += time;
+        if (time > UnknownD8) {
+            UnknownD8 = time;
+        }
+        if (time > 1.0f) {
+            UnknownF4++;
+        }
+        tTrickNameDef trick;
+        MEM_fill(&trick, 0, sizeof(trick));
+        trick.rail = rail;
+        trick.railSpin = spins;
+        func_00157088(&trick, 0);
+        func_001579E0(&trick);
+        score = func_00155410();
+        int points = func_00155440();
+        if (points > 0) {
+            func_00157330(2, points, func_001554C0(), 2.5f);
+            UnknownF0 += points;
+            if (points > UnknownE4) {
+                UnknownE4 = points;
+                UnknownE8 = trick;
+            }
+        }
+        func_00157008();
+        if (arg1) {
+            Multiplier = 1.3f;
+        } else {
+            Multiplier = 1.0f;
+        }
+    }
+    if (Unknown44 < 0) {
+        Unknown44 = 0;
+    }
+    Unknown10 = arg1;
+    Unknown14 = arg3;
+    Unknown20 = rail;
+    Unknown18 = arg4;
+    Unknown1C = arg4 && func_00155440() > 0;
+    return score;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00156898__14cAIUnknown5820);
 #ifdef SKIP_ASM
