@@ -89,8 +89,8 @@ public:
     virtual void update(float time);
     // The time is ignored (the PSP build's linkonce version does the same).
     void setAnimRecord(tAnimRecord* record, float time);
-    void getAngles(t3Vector& angles) const; // channels 3-5
-    void getPosition(t4Vector& position) const; // channels 0-2
+    void getAngles(t3Vector& angles) const { angles = t3Vector(Vals[3], Vals[4], Vals[5]); } // channels 3-5
+    void getPosition(t4Vector& position) const { position = t4Vector(Vals[0], Vals[1], Vals[2], 1.0f); } // channels 0-2
     void getFocalLength(float& focalLength) const; // channel 11
 };
 

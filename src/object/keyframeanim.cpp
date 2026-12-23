@@ -121,20 +121,8 @@ void cCamAnimFrame::getFocalLength(float& focalLength) const
 #endif
 
 INCLUDE_ASM("object/keyframeanim", getAngles__C13cCamAnimFrameR8t3Vector);
-#ifdef SKIP_ASM
-void cCamAnimFrame::getAngles(t3Vector& angles) const
-{
-    angles = t3Vector(Vals[3], Vals[4], Vals[5]);
-}
-#endif
 
 INCLUDE_ASM("object/keyframeanim", getPosition__C13cCamAnimFrameR8t4Vector);
-#ifdef SKIP_ASM
-void cCamAnimFrame::getPosition(t4Vector& position) const
-{
-    position = t4Vector(Vals[0], Vals[1], Vals[2], 1.0f);
-}
-#endif
 
 INCLUDE_ASM("object/keyframeanim", setAnimRecord__13cCamAnimFrameP11tAnimRecordf);
 #ifdef SKIP_ASM
