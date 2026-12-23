@@ -64,6 +64,7 @@ INCLUDE_ASM("_Unknown/tu_002E4CA0", func_002E4F18);
 // Adds psrc to pdst, 16 frames a pass, without overflow (paddsw).
 void func_002E4F18(int frames, int* psrc, int* pdst)
 {
+    // $4 is in the clobbers although the asm never writes it: retail copies the argument out of it first.
     __asm__ volatile(".set push\n"
                      ".set noreorder\n"
                      "daddu      $22, %0, $0\n"
@@ -228,7 +229,7 @@ void func_002E4F98(SNDFXDELAY* pdelay, int frames, int* psrc, int* pdst)
                          :
                          : "r"(pdelay), "r"(psrc), "r"(psrc + frames), "r"(pdst), "r"(pwrite), "r"(pread)
                          : "$2", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24",
-                           "$25", "memory");
+                           "$25", "hi", "lo", "memory");
     }
 }
 #endif

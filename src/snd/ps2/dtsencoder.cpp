@@ -1234,7 +1234,7 @@ void DTSENC_transform2(void* src, void* dst)
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform3);
 #ifdef SKIP_ASM
-// Descriptive names, for the vu0 steps below.
+// Descriptive names for the vu0 steps below, from SSX 3's dtsencoder.
 static inline void vu0LoadRows16(const void* p)
 {
     __asm__ volatile(
@@ -1529,7 +1529,7 @@ void DTSENC_transform5(void* src, void* dst)
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform6);
 #ifdef SKIP_ASM
-// Descriptive names, for the vu0 steps below.
+// Descriptive names for the vu0 steps below, from SSX 3's dtsencoder.
 static inline void vu0LoadTwiddle(const void* p)
 {
     __asm__ volatile("lqc2 $vf16, 0x0(%0)\n" : : "r"(p) : "memory");
@@ -1664,7 +1664,7 @@ void DTSENC_transform6(char* src, void* table)
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform7);
 #ifdef SKIP_ASM
-// Descriptive names, for the vu0 steps below.
+// Descriptive names for the vu0 steps below, from SSX 3's dtsencoder.
 static inline void vu0LoadTwiddles15and16(const void* p)
 {
     __asm__ volatile(
@@ -1748,6 +1748,7 @@ static inline void vu0AddSubRows1to4Loop(void)
         "vsub.xyzw  $vf12, $vf1, $vf3\n");
 }
 
+// 94.4%, see doc/problematic_functions.md
 // Sums and differences of rows, scaled by two rows of the table, over four blocks of eight.
 void DTSENC_transform7(char* src, void* table, char* dst)
 {
@@ -1784,7 +1785,7 @@ void DTSENC_transform7(char* src, void* table, char* dst)
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform8);
 #ifdef SKIP_ASM
-// Descriptive names, for the vu0 steps below.
+// Descriptive names for the vu0 steps below, from SSX 3's dtsencoder.
 static inline void vu0AddRowHalves(void)
 {
     __asm__ volatile(

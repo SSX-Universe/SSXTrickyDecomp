@@ -385,6 +385,7 @@ void func_002E28C8(XADECODE* pxa)
 {
     int left;
 
+    // $4 is in the clobbers although the asm never writes it: retail copies the argument out of it first.
     __asm__ volatile(".set push\n"
                      ".set noreorder\n"
                      "daddu      $23, %2, $0\n"
@@ -563,7 +564,7 @@ void func_002E28C8(XADECODE* pxa)
                      : "=r"(left)
                      : "r"(pxa), "r"(D_0035A700)
                      : "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$22", "$23",
-                       "memory");
+                       "hi", "lo", "memory");
     pxa->frames = left;
 }
 #endif
