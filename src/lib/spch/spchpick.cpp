@@ -201,18 +201,14 @@ int iSPCH_CheckTemplateSample(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SampleExists);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
 int iSPCH_SampleExists(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample)
 {
     int result = 1;
 
     if (bank->width < sample) {
         result = 0;
-    } else {
-        if (pick->row != -1) {
-            result = iSPCH_CheckTemplateSample(pick, bank, sample);
-        }
-        if (result && (bank->flags & 0x80)) {
+    } else if (pick->row == -1 || (result = iSPCH_CheckTemplateSample(pick, bank, sample)) != 0) {
+        if (bank->flags & 0x80) {
             result = iSPCH_TestBit(slotData(bank) + 1, sample);
         }
     }
@@ -271,7 +267,6 @@ int func_002BCCD0(int a)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceLength);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
 int iSPCH_SentenceLength(VoxSentence* sentence, SentencePickInfo* q)
 {
     int total = 0;
@@ -279,8 +274,9 @@ int iSPCH_SentenceLength(VoxSentence* sentence, SentencePickInfo* q)
 
     for (int i = 0; i < n; i++) {
         SampleRequest sample;
+        int value = q->buf[q->entries[i].sel];
 
-        if (iSPCH_GetSampleSizeData(D_00348DCC[q->entries[i].id], q->buf[q->entries[i].sel], &sample)) {
+        if (iSPCH_GetSampleSizeData(D_00348DCC[q->entries[i].id], value, &sample)) {
             total += sample.length;
         }
     }

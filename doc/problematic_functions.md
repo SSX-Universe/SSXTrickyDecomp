@@ -23,7 +23,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_00164398__15tAIUnknownTableii` | `main/gamedata` | 97.1% | Stat and point registers differ during scaling. | Cached rider index before updating scaled points. Tried local ratios and extra data pointer. |
 | `func_00165468__15tAIUnknownTableP19tAIUnknownTableSlotP10tBoardInfoP10tRiderStat` | `main/gamedata` | 90.1% | Array base registers and float conversion scheduling differ in the four-stat loop. | Tried indexed and incremented output, local array pointers and a local board bonus. |
 | `func_0025FE78__FP17cObjUnknown346488P15tInstanceRecordi` | `_Unknown/tu_0025EDF0` | 97.2% | v0 and v1 swapped for the instance pointer and row stride. | Combined and separate null guards, local row index. |
-| `iSPCH_InitEventDat` | `lib/spch/spchevnt` | 70.0% | short loop delay slots | SSX 3 body |
+| `iSPCH_InitEventDat` | `lib/spch/spchevnt` | 70.0% | short loop, see notes/w16.md | SSX 3 body |
 | `func_002BB098` | `lib/spch/spchbank` | 74.3% | short loop delay slots | SSX 3 body |
 | `SPCH_AddEventV` | `lib/spch/spchevnt` | 76.4% | register use and instruction order; not narrowed down | SSX 3 body |
 | `func_002BAC78` | `lib/spch/spchrslv` | 93.8% | register use and instruction order; not narrowed down | SSX 3 body |
@@ -31,14 +31,14 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_002DF878` | `snd/cmn/spktplay` | 89.0% | The final add has its input registers reversed. | Both operand orders for the fields at 0x28 and 0x2C. |
 | `func_002DF8A0` | `snd/cmn/spktplay` | 80.0% | Retail loads the last word before jr. Ours loads it in the delay slot. | Typed packet player pointer table. |
 | `iSPCHBank_GetSampleTimeInQueue` | `lib/spch/spchbank` | 93.3% | register use and instruction order; not narrowed down | SSX 3 body |
-| `iSPCH_InitEventQueue` | `lib/spch/spchevnt` | 79.8% | register use and instruction order; not narrowed down | SSX 3 body |
+| `iSPCH_InitEventQueue` | `lib/spch/spchevnt` | 79.8% | short loop, see notes/w16.md | SSX 3 body |
 | `iSPCH_FindEventSlot` | `lib/spch/spchevnt` | 92.9% | SSX 3 leaves through a `goto` | SSX 3 body |
 | `iSPCH_GetPhraseBank` | `lib/spch/spchpick` | 92.9% | six more return forms, none better | SSX 3 body |
 | `func_002BCF90` | `lib/spch/spchpick` | 68.3% | register use and instruction order; not narrowed down | SSX 3 body |
 | `iSPCH_IterateChoice` | `lib/spch/spchpick` | 94.1% | register use and instruction order; not narrowed down | SSX 3 body |
-| `iSPCH_InitSentenceChoice` | `lib/spch/spchpick` | 92.4% | register use and instruction order; not narrowed down | SSX 3 body |
-| `iSPCH_SaveChosenSentence` | `lib/spch/spchpick` | 96.1% | register use and instruction order; not narrowed down | SSX 3 body |
-| `func_002BE8C8` | `lib/spch/spchrand` | 83.8% | register use and instruction order; not narrowed down | SSX 3 body |
+| `iSPCH_InitSentenceChoice` | `lib/spch/spchpick` | 92.4% | short loop, see notes/w16.md | SSX 3 body |
+| `iSPCH_SaveChosenSentence` | `lib/spch/spchpick` | 96.1% | short loop, see notes/w16.md | SSX 3 body |
+| `func_002BE8C8` | `lib/spch/spchrand` | 83.8% | short loop, see notes/w16.md | SSX 3 body |
 | `input__12cIntMenuItem` | `util/menu` | 98.8% | Retail loads the 0.1f constant into f2 before the first branch (`mul.s f2, f0, f2`), ours into f0; the max clamp ends in `bnezl` with the store in the delay slot in retail, `beqz` + a pointer copy in ours. | One source form, written from the asm (left/right via `func_00188B88(8)` and `(4)`, `AccelCount * AccelCount / 288`, step `(int)f`, `Mirror`). |
 | `input__8cMenuSys` | `util/menu` | 97% | One delay-slot order: retail puts `lw a0, D_00337C58` before `daddu a1, v0, zero` after the pad call; ours the reverse. | `Key = ...->func_0017A840(0)`; a local `int key` holding the result; `Key` used directly instead of a local (same). |
 | `ShareBank__13cBankInstanceP13cBankInstance` | `sound/bankmanager` | 91% | Retail loads `other->mAllocLocation` once for the test and stores that same register into `mAllocLocation`; ours reloads it (it follows the `mMainMemDataSize` store). Everything else, incl. the store order (size, alloc, data, handle), is identical. | Source order alloc/data/size/handle (88%, 4 bytes short); alloc/size/data/handle (88%); size/alloc/data/handle (91%, best); with a local `int location = other->mAllocLocation` (87%); the same local read before the share-ring code (80%); size and data loaded into locals before the stores (87%). Retail loads `0x14` and `0x10` of `other` before the first store and `0xC` after the second. |
@@ -119,13 +119,11 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_002BBA80` | `lib/spch/spchevnt` | 92.1% | SSX 3 leaves through a `goto`; do/while(0) is worse (85%) | SSX 3 body |
 | `func_002BC5E0` | `lib/spch/spchevnt` | 90.4% | SSX 3 leaves through a `goto` | SSX 3 body |
 | `func_002BAF38` | `lib/spch/spchinit` | 90.5% | our assembler does not fill the delay slot of the short copy loop; `lui` register order | SSX 3 body |
-| `iSPCH_SampleExists` | `lib/spch/spchpick` | 97.2% | early return: 87% | SSX 3 body |
-| `iSPCH_SentenceLength` | `lib/spch/spchpick` | 95.2% | register use and instruction order; not narrowed down | SSX 3 body |
 | `iSPCH_OrderSentences` | `lib/spch/spchpick` | 93.6% | register use and instruction order; not narrowed down | SSX 3 body |
 | `iSPCH_SentenceGetChoices` | `lib/spch/spchpick` | 70.3% | SSX 3 leaves through a `goto` | SSX 3 body |
-| `iSPCH_ChooseSentenceIteratively` | `lib/spch/spchpick` | 80.9% | register use and instruction order; not narrowed down | SSX 3 body |
+| `iSPCH_ChooseSentenceIteratively` | `lib/spch/spchpick` | 80.9% | short loop, see notes/w16.md; retail also keeps `done` in a register and tests it before `ok`; 15 loop forms tried | SSX 3 body |
 | `iSPCH_PickPhraseSample` | `lib/spch/spchpick` | 94.9% | register use and instruction order; not narrowed down | SSX 3 body |
-| `iSPCH_SentenceMakeChoice` | `lib/spch/spchpick` | 84.4% | SSX 3 leaves through a `goto` | SSX 3 body |
+| `iSPCH_SentenceMakeChoice` | `lib/spch/spchpick` | 84.4% | matches only with a `goto` out of the loop at each of two tests; early returns, `break`, an inline helper: 74.9-97.1% | SSX 3 body |
 | `iSPCH_MakeSampleRequests` | `lib/spch/spchpick` | 84.3% | register use and instruction order; not narrowed down | SSX 3 body |
 | `iSPCH_ChooseSentence` | `lib/spch/spchpick` | 83.7% | register use and instruction order; not narrowed down | SSX 3 body |
 | `iSPCH_RuleSet` | `lib/spch/spchrule` | 97.0% | extra register copies of the rule fields (9 forms) | SSX 3 body |
@@ -357,7 +355,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_002BA290__15cPS2VideoPlayerP5tMpegPUc` | `_Unknown/tu_002B9FD8` | 85.1% | register use; the best form (96.8%) needs a dead first load | - |
 | `_$_15cPS2VideoPlayer` | `_Unknown/tu_002B9FD8` | 95.5% | the place of one store | - |
 | `SPCH_Init` | `lib/spch/spchinit` | 90.5% | the delay slot of the short copy loop is not filled; `lui` register order | SSX 3 body |
-| `SPCH_InitBankMem` | `lib/spch/spchbank` | 74.3% | short loop delay slots | SSX 3 body |
+| `SPCH_InitBankMem` | `lib/spch/spchbank` | 74.3% | short loop, see notes/w16.md | SSX 3 body |
 | `SPCH_AddBank` | `lib/spch/spchbank` | 84.2% | register use and instruction order; not narrowed down | plain early returns (kept); an inline: 79.9% |
 | `iSPCH_AddEvent` | `lib/spch/spchevnt` | 92.1% | SSX 3 leaves through a `goto` | SSX 3 body; do/while(0) is worse (85%) |
 | `SPCH_Choose` | `lib/spch/spchevnt` | 90.4% | SSX 3 leaves through a `goto` | SSX 3 body |
