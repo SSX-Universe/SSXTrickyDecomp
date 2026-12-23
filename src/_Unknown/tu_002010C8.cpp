@@ -33,7 +33,7 @@ void cBdrLoad::func_002010C8(cBoarder* rider, int arg)
 {
     rider->Unknown4838.func_00204068();
     if (arg) {
-        rider->Unknown5AE0->Unknown008->func_001C8C70();
+        rider->Unknown5AE0->Unknown008->LockShadowTexture();
     }
 }
 #endif
@@ -132,7 +132,7 @@ void cBdrLoad::func_00201138(tBdrLoadSlot* slot)
                 }
             }
             if (slot->Flags.Unknown0 & 8) {
-                rider->Unknown5AE0->Unknown008->func_001C8C70();
+                rider->Unknown5AE0->Unknown008->LockShadowTexture();
             }
         } else {
             for (int i = 0; i < 5; i++) {
