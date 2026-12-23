@@ -4,7 +4,7 @@
 #include "ui/overlayman.h"
 #include "bx/appman.h"
 #include "ai/ai.h"
-#include "_Unknown/tu_00150E38.h"
+#include "ai/player.h"
 #include "main/gamedata.h"
 
 INCLUDE_ASM("_Unknown/tu_00112848", func_00112848__3cAI);

@@ -2,7 +2,7 @@
 #ifdef SKIP_ASM
 #include "main/loadmodules.h"
 #include "ai/ai.h"
-#include "_Unknown/tu_00150E38.h"
+#include "ai/player.h"
 #include "camera/camera.h"
 #include "ai/aiworld.h"
 #include "ai/animbank.h"

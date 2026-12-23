@@ -742,7 +742,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `fe/fe3dstates_title` | `cFE3DStateDVDContent::func_00297178` | 99.9% |
 | `render/ps2bezierman` | `cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan *)` | 99.9% |
 | `_Unknown/tu_0010C198` | `cWipeOutMotion::func_0010E190(float, tIntersectInfo *)` | 99.8% |
-| `_Unknown/tu_00150E38` | `cPlayer::func_00122E50(tComputerInput *)` | 99.8% |
+| `ai/player` | `cPlayer::func_00122E50(tComputerInput *)` | 99.8% |
 | `util/bxps2memcard` | `cPS2MemCard::Update` | 99.8% |
 | `render/lightman` | `cLensFXObjNode::func_001CD040` | 99.8% |
 | `_Unknown/tu_00198810` | `cAnimTexFlipNode::cAnimTexFlipNode(int, tInstanceRecord *, tAnimObjectData *, int)` | 99.8% |

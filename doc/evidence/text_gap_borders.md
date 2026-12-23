@@ -50,7 +50,7 @@ from splat's empty functions and are no evidence of a file.
 | 1371E0-138210 | `ai/cmpturn` | type info 0x137040; per-file copy of __builtin_delete 0x1371A0 end the file before it | - |
 | 13D6C0-13E0B8 | `_Unknown/tu_0013D6C0` | type info 0x13D680 (3) ends the file before it | `object/railmannode` |
 | 14FA00-150670 | `_Unknown/tu_0014FA00` | none: it starts where the unit before ends | `_Unknown/tu_0014F608` |
-| 150670-150E38 | `_Unknown/tu_00150670` | per-file copy of __builtin_delete 0x150630 ends the file before it | `_Unknown/tu_00150E38` |
+| 150670-150E38 | `_Unknown/tu_00150670` | per-file copy of __builtin_delete 0x150630 ends the file before it | `ai/player` |
 | 1537D0-154578 | `_Unknown/tu_001537D0` | type info 0x153758 (2); per-file copy of __builtin_delete 0x153718 end the file before it | - |
 | 154578-154688 | `_Unknown/tu_00154578` | static initialiser 0x1544C0; per-file inline copy 0x154548 end the file before it | `_Unknown/tu_00154688` |
 | 15A760-15ADA8 | `_Unknown/tu_0015A760` | none: it starts where the unit before ends | `_Unknown/tu_00157DA0` |
@@ -162,7 +162,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 13D5C8-13D6C0 | `object/scriptnode` (end) | class or vtable | `cScriptNode`'s functions (0x13D5D0 here) lie on both sides and nowhere else | - |
 | 1494F8-14AAA0 | `object/railmannode` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: the type info of all 25 classes of `object/railmannode.h`, last declared class first, with their inline copies between (0x149218-0x149EE0), then that of their state classes and the copy of `cReplayRecordHeader`'s (0x14A0C0-0x14AAA0). Compiled as one file, ours writes the same type info | static initialiser 0x149198 ends the functions before it |
 | 14F020-14F608 | `main/lessonman` (end) | class or vtable | `cLoadLessonHandler`'s functions (0x14F4B8 here) lie on both sides and nowhere else | - |
-| 1536C8-1537D0 | `_Unknown/tu_00150E38` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 1536C8-1537D0 | `ai/player` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
 | 155120-1551C0 | `_Unknown/tu_00154688` (end) | class or vtable | `cTrickInfo`'s functions (0x155140 here) lie on both sides and nowhere else | - |
 | 156900-157D58 | `_Unknown/tu_001551C0` (end) | class or vtable | `cAIUnknown5820`'s functions (0x157C50 here) lie on both sides and nowhere else | - |
 | 157D58-157DA0 | `_Unknown/tu_00157DA0` (start) | class or vtable | `tAnimMemBank`'s functions (0x157D58 here) lie on both sides and nowhere else | the initialiser at 0x157CB0 ends the file before it |
@@ -339,7 +339,7 @@ has the class's vtable functions or methods.
 | `_Unknown/unk_0014F400` | 14F400 | `main/lessonman` |
 | `_Unknown/unk_0014F458` | 14F458 | `main/lessonman` |
 | `_Unknown/unk_0014F4B0` | 14F4B0 | `main/lessonman` |
-| `_Unknown/unk_001536D8` | 1536D8 | `_Unknown/tu_00150E38` |
+| `_Unknown/unk_001536D8` | 1536D8 | `ai/player` |
 | `_Unknown/unk_00167D98` | 167D98 | `_Unknown/tu_00167208` |
 | `_Unknown/unk_001682D8` | 1682D8 | `_Unknown/tu_00167208` |
 | `_Unknown/unk_001703B8` | 1703B8 | `_Unknown/tu_0016E8F0` |

@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "_Unknown/tu_00150E38.h"
+#include "ai/player.h"
 #include "ai/ai.h"
 #include "input/input.h"
 #include "main/gamedata.h"
@@ -18,7 +18,7 @@
 extern int D_00333098[][3][15][4];
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", __7cPlayerii);
+INCLUDE_ASM("ai/player", __7cPlayerii);
 #ifdef SKIP_ASM
 cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
 {
@@ -32,7 +32,7 @@ cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", _$_7cPlayer);
+INCLUDE_ASM("ai/player", _$_7cPlayer);
 #ifdef SKIP_ASM
 cPlayer::~cPlayer()
 {
@@ -46,7 +46,7 @@ cPlayer::~cPlayer()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00122E50__7cPlayerP14tComputerInput);
+INCLUDE_ASM("ai/player", func_00122E50__7cPlayerP14tComputerInput);
 #ifdef SKIP_ASM
 // The input word of a frame, as each of the rider's control states packs it. ai/computer.cpp has the
 // computer riders' view of the same word.
@@ -443,9 +443,9 @@ void cPlayer::func_00122E50(tComputerInput* input)
 }
 #endif
 
-INCLUDE_RODATA("_Unknown/tu_00150E38", D_0036F118);
+INCLUDE_RODATA("ai/player", D_0036F118);
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00152770__7cPlayerP6cInput);
+INCLUDE_ASM("ai/player", func_00152770__7cPlayerP6cInput);
 #ifdef SKIP_ASM
 // Sets up the player's pad from a button map file, and the rumble with it.
 void cPlayer::func_00152770(cInput* input)
@@ -513,7 +513,7 @@ void cPlayer::func_00152770(cInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153130__7cPlayer);
+INCLUDE_ASM("ai/player", func_00153130__7cPlayer);
 #ifdef SKIP_ASM
 // Descriptive name: a value kept inside a range, as in tu_0015F060.cpp and ai/computer.cpp.
 static inline float clamp(float value, float low, float high)
@@ -536,7 +536,7 @@ void cPlayer::func_00153130()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153220__7cPlayerif);
+INCLUDE_ASM("ai/player", func_00153220__7cPlayerif);
 #ifdef SKIP_ASM
 bool cPlayer::func_00153220(int type, float distance)
 {
@@ -553,7 +553,7 @@ bool cPlayer::func_00153220(int type, float distance)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_0011A798__7cPlayerRC8t4VectorT1T1);
+INCLUDE_ASM("ai/player", func_0011A798__7cPlayerRC8t4VectorT1T1);
 #ifdef SKIP_ASM
 void cPlayer::func_0011A798(const t4Vector& position, const t4Vector& a, const t4Vector& b)
 {
@@ -565,7 +565,7 @@ void cPlayer::func_0011A798(const t4Vector& position, const t4Vector& a, const t
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_0011A7A0__7cPlayerf);
+INCLUDE_ASM("ai/player", func_0011A7A0__7cPlayerf);
 #ifdef SKIP_ASM
 void cPlayer::func_0011A7A0(float amount)
 {
@@ -576,7 +576,7 @@ void cPlayer::func_0011A7A0(float amount)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", update__7cPlayer);
+INCLUDE_ASM("ai/player", update__7cPlayer);
 #ifdef SKIP_ASM
 void cPlayer::update()
 {
@@ -588,7 +588,7 @@ void cPlayer::update()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", writeToReplayFrame__7cPlayerP14cBxReplayFrame);
+INCLUDE_ASM("ai/player", writeToReplayFrame__7cPlayerP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cPlayer::writeToReplayFrame(cBxReplayFrame* data)
 {
@@ -600,7 +600,7 @@ void cPlayer::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", readFromReplayFrame__7cPlayerP14cBxReplayFrame);
+INCLUDE_ASM("ai/player", readFromReplayFrame__7cPlayerP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cPlayer::readFromReplayFrame(cBxReplayFrame* data)
 {
@@ -609,9 +609,9 @@ void cPlayer::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", _GLOBAL_$I$__7cPlayerii);
+INCLUDE_ASM("ai/player", _GLOBAL_$I$__7cPlayerii);
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153538__7cPlayeri);
+INCLUDE_ASM("ai/player", func_00153538__7cPlayeri);
 #ifdef SKIP_ASM
 cUnknown193A78* cPlayer::func_00153538(int index)
 {
@@ -622,7 +622,7 @@ cUnknown193A78* cPlayer::func_00153538(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153558__7cPlayeri);
+INCLUDE_ASM("ai/player", func_00153558__7cPlayeri);
 #ifdef SKIP_ASM
 bool cPlayer::func_00153558(int index)
 {
@@ -634,7 +634,7 @@ bool cPlayer::func_00153558(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00122D68__7cPlayer);
+INCLUDE_ASM("ai/player", func_00122D68__7cPlayer);
 #ifdef SKIP_ASM
 void cPlayer::func_00122D68()
 {
@@ -644,7 +644,7 @@ void cPlayer::func_00122D68()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00122D70__7cPlayer);
+INCLUDE_ASM("ai/player", func_00122D70__7cPlayer);
 #ifdef SKIP_ASM
 void cPlayer::func_00122D70()
 {
@@ -654,7 +654,7 @@ void cPlayer::func_00122D70()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00122D80__7cPlayerf);
+INCLUDE_ASM("ai/player", func_00122D80__7cPlayerf);
 #ifdef SKIP_ASM
 void cPlayer::func_00122D80(float value)
 {
@@ -667,7 +667,7 @@ void cPlayer::func_00122D80(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00122D88__7cPlayerf);
+INCLUDE_ASM("ai/player", func_00122D88__7cPlayerf);
 #ifdef SKIP_ASM
 void cPlayer::func_00122D88(float value)
 {
@@ -680,7 +680,7 @@ void cPlayer::func_00122D88(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00122D90__7cPlayeri);
+INCLUDE_ASM("ai/player", func_00122D90__7cPlayeri);
 #ifdef SKIP_ASM
 void cPlayer::func_00122D90(int value)
 {
@@ -690,7 +690,7 @@ void cPlayer::func_00122D90(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153660__7cPlayer);
+INCLUDE_ASM("ai/player", func_00153660__7cPlayer);
 #ifdef SKIP_ASM
 cInput* cPlayer::func_00153660()
 {
@@ -698,13 +698,13 @@ cInput* cPlayer::func_00153660()
 }
 #endif
 
-INCLUDE_RODATA("_Unknown/tu_00150E38", _vt$7cPlayer$8cBoarder);
+INCLUDE_RODATA("ai/player", _vt$7cPlayer$8cBoarder);
 
-INCLUDE_RODATA("_Unknown/tu_00150E38", _vt$7cPlayer);
+INCLUDE_RODATA("ai/player", _vt$7cPlayer);
 
-INCLUDE_ASM("_Unknown/tu_00150E38", __tf7cPlayer);
+INCLUDE_ASM("ai/player", __tf7cPlayer);
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001536C8__Fv);
+INCLUDE_ASM("ai/player", func_001536C8__Fv);
 #ifdef SKIP_ASM
 // No reference to this function or to the next one is known.
 int func_001536C8()
@@ -713,7 +713,7 @@ int func_001536C8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001536D0__Fv);
+INCLUDE_ASM("ai/player", func_001536D0__Fv);
 #ifdef SKIP_ASM
 int func_001536D0()
 {
@@ -721,38 +721,38 @@ int func_001536D0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001536D8__Fv);
+INCLUDE_ASM("ai/player", func_001536D8__Fv);
 #ifdef SKIP_ASM
 void func_001536D8()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001536E0__Fv);
+INCLUDE_ASM("ai/player", func_001536E0__Fv);
 #ifdef SKIP_ASM
 void func_001536E0()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001536E8__Fv);
+INCLUDE_ASM("ai/player", func_001536E8__Fv);
 #ifdef SKIP_ASM
 void func_001536E8()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001536F0__Fv);
+INCLUDE_ASM("ai/player", func_001536F0__Fv);
 #ifdef SKIP_ASM
 void func_001536F0()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001536F8);
+INCLUDE_ASM("ai/player", func_001536F8);
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153718);
+INCLUDE_ASM("ai/player", func_00153718);
 
-INCLUDE_RODATA("_Unknown/tu_00150E38", D_0036F2F8);
+INCLUDE_RODATA("ai/player", D_0036F2F8);
 
-INCLUDE_ASM("_Unknown/tu_00150E38", __tf12cPlayerState);
+INCLUDE_ASM("ai/player", __tf12cPlayerState);

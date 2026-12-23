@@ -3,7 +3,7 @@
 #include "stdio.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
-#include "_Unknown/tu_00150E38.h"
+#include "ai/player.h"
 #include "main/gamedata.h"
 #include "main/lessonman.h"
 #include "math/eamath.h"

@@ -1,6 +1,6 @@
 #include "common.h"
 #include "ai/ai.h"
-#include "_Unknown/tu_00150E38.h"
+#include "ai/player.h"
 #include "sound/bxaudio.h"
 #include "bx/bxobjnode.h"
 #include "replay/replay.h"
