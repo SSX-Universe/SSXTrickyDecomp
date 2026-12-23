@@ -21,8 +21,7 @@
 #include <string.h>
 
 void* getOverlay(void* object, int index);         // the overlay record of an icon
-void func_001FC728(void* record, float a, float b, float c, float d, int arg, float tileWidth, float tileHeight);
-// The same with a colour for each corner.
+// func_001FC728 with a colour for each corner.
 void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, float tileWidth,
                    float tileHeight, const tVec4F& corner0, const tVec4F& corner1, const tVec4F& corner2,
                    const tVec4F& corner3);
@@ -36,7 +35,6 @@ unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, in
 static tVec4F D_003D3700(1.0f, 0.8f, 0.1f, 0.1f);
 static tVec4F D_003D36F0(1.0f, 1.0f, 1.0f, 1.0f); // white
 #endif
-extern float D_00348464; // the width and the height of a cell of the name entry
 extern float D_00348468;
 // Descriptive name: The scale of the text in the front end name entry's last cell.
 extern float kNameEntryLastCellScale; // the scale of its last cell's text
@@ -517,9 +515,9 @@ void cFE3DWEntry::setDisabledFocusedColour(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", setVisible__11cFE3DWEntryi);
+INCLUDE_ASM("fe/fe3dwidgets", setVisible__11cFE3DWEntryb);
 #ifdef SKIP_ASM
-void cFE3DWEntry::setVisible(int value)
+void cFE3DWEntry::setVisible(bool value)
 {
     Unknown14 = value;
     Unknown110->setVisible(value);
@@ -2329,7 +2327,7 @@ INCLUDE_ASM("fe/fe3dwidgets", setTextScale__20cFE3DWSingleLineTextf);
 
 INCLUDE_ASM("fe/fe3dwidgets", getTextScale__20cFE3DWSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", setShadow__20cFE3DWSingleLineTexti);
+INCLUDE_ASM("fe/fe3dwidgets", setShadow__20cFE3DWSingleLineTextb);
 
 INCLUDE_ASM("fe/fe3dwidgets", hasShadow__20cFE3DWSingleLineText);
 

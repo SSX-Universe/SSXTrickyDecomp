@@ -1444,8 +1444,6 @@ void cPS2GraphicsMan::func_001DFE30(int unknown, int unknown2, const unsigned lo
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DFF88__15cPS2GraphicsManiiPC13cAIUnknown79CRC5tARGB);
 #ifdef SKIP_ASM
-extern t4Matrix D_00341FC0[]; // the bones' matrices of the model being drawn
-
 // 96.9%, see doc/problematic_functions.md
 // Draws the rider's shadow model with its bones, in one colour.
 void cPS2GraphicsMan::func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour)

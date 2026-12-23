@@ -2,6 +2,7 @@
 #define MAIN_MEMCARD_H
 
 #include "common.h"
+#include "_Unknown/tu_0017CC48.h"
 
 // The memory card device interface (RTTI name cMemCard). Its virtuals are declared in retail vtable order;
 // doc/evidence/vtables_ntsc.tsv numbers them from the destructor (slot 0). Names follow the SSX 3 decomp's
@@ -9,7 +10,6 @@
 // GetLastSavedFile, the IsDeviceChanged group, IsUsable, SetBrokenFile, IsWrongDevice or FileExistsError.
 // Copies the game's product code ("BASLUS-20326") into the buffer.
 void getProductCode(char* dest, int size);
-int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
 void func_001D2FA0(char* dest, int size); // copies "REP" (the replay file name part)
 void func_001D2FC8(char* dest, int size); // copies "SET" (the settings file name part)
 

@@ -23,9 +23,6 @@ struct cGSPacket {
     /* 0x8 */ unsigned long* Start; // the room for the tags, before the entries
 };
 
-// Starts a DMA transfer of the packet at start (unnamed; 0x002408C8).
-void func_002408C8(void* start, int channel);
-
 // A colour with float components, 0 to 1 (SSX 3's name; the order follows the name).
 struct tARGB {
     tARGB() {}

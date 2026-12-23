@@ -726,9 +726,9 @@ INCLUDE_ASM("ui/uidef", setTweenReversed__10cFE3DThingi);
 
 INCLUDE_ASM("ui/uidef", isTweenReversed__10cFE3DThing);
 
-INCLUDE_ASM("ui/uidef", setVisible__10cFE3DThingi);
+INCLUDE_ASM("ui/uidef", setVisible__10cFE3DThingb);
 #ifdef SKIP_ASM
-void cFE3DThing::setVisible(int value)
+void cFE3DThing::setVisible(bool value)
 {
     Unknown14 = value;
 }

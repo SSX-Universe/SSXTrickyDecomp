@@ -15,7 +15,7 @@ INCLUDE_ASM("_Unknown/tu_00109858", gainFocus__13cGroundMotioni);
 #ifdef SKIP_ASM
 void cGroundMotion::gainFocus(int previous)
 {
-    Unknown1DC = 0;
+    Unknown1DC = tUnknown1DC_0;
     Unknown08 = 0.0f;
     D_00343050->func_00218B68(this);
 }

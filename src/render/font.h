@@ -132,6 +132,4 @@ public:
                        int cursor);
 };
 
-unsigned short* func_0017CCB8(unsigned short* out, const char* text); // widens a string
-
 #endif /* RENDER_FONT_H */

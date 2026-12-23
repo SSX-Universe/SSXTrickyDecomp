@@ -1,6 +1,8 @@
 #include "common.h"
 #include "ai/ai.h"
 
+class cBXAudio;
+extern cBXAudio* D_00343050; // from sound/bxaudio.h, whose types would add to this object
 unsigned int func_0023D4D8(); // a random number
 void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
 extern const float D_00368540[5];

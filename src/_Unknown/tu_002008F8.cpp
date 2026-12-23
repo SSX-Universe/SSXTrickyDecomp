@@ -152,5 +152,7 @@ INCLUDE_ASM("_Unknown/tu_002008F8", _GLOBAL_$I$renderPatches__FP17cObjUnknown346
 
 INCLUDE_ASM("_Unknown/tu_002008F8", func_00201098);
 
+INCLUDE_RODATA("_Unknown/tu_002008F8", D_0039AFB0);
+
 INCLUDE_RODATA("_Unknown/tu_002008F8", D_0039AFB8);
 

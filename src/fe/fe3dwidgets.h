@@ -397,16 +397,16 @@ public:
     float getTextScale() { return Unknown118; }
     // Descriptive name: Stores the flag that makes render draw a black copy 2 pixels off first (cFont 0x19D3F0,
     // 0x19D568).
-    void setShadow(int value) { Unknown114 = value; }
+    void setShadow(bool value) { Unknown114 = value; }
     // Descriptive name: Returns the shadow flag.
-    int hasShadow() { return Unknown114; }
+    bool hasShadow() { return Unknown114; }
     // Descriptive name: Stores the text's font.
     void setFont(cFont* value) { Unknown110 = value; }
     // Descriptive name: Returns the text's font.
     cFont* getFont() { return Unknown110; }
 
     /* 0x110 */ cFont* Unknown110;
-    /* 0x114 */ int Unknown114;
+    /* 0x114 */ bool Unknown114;
     /* 0x118 */ float Unknown118;
     // Descriptive name: Whether the text has 16-bit characters.
     /* 0x11C */ int IsWideText; // the text is 16-bit characters
@@ -542,5 +542,8 @@ public:
 void setTextByID(cFE3DWidget* widget, int id);
 // Descriptive name: Replaces a text box's text with an 8-bit string.
 void setText(cFE3DWidget* widget, const char* string);
+
+// The width and the height of a cell of the name entry. fe/fe3dstates_options defines it.
+extern float D_00348464;
 
 #endif /* FE_FE3DWIDGETS_H */

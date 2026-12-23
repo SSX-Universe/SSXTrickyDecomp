@@ -1183,9 +1183,9 @@ void tSkelSequenceList::changeHeadingOffset(float delta)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", setIsFlipped__17tSkelSequenceListi);
+INCLUDE_ASM("_Unknown/tu_00157DA0", setIsFlipped__17tSkelSequenceListb);
 #ifdef SKIP_ASM
-void tSkelSequenceList::setIsFlipped(int value)
+void tSkelSequenceList::setIsFlipped(bool value)
 {
     for (cSkelSequence* node = Head.Next; node != &Tail; node = node->Next) {
         static_cast<cBoarderSequence*>(node)->Unknown64 = value;

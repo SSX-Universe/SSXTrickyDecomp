@@ -18,7 +18,6 @@ extern int D_00337780;
 extern cBxCamera* D_00337788[];
 extern int D_00337770;
 extern int D_00337774;
-extern cMenuSys D_00337E08;
 
 #ifdef SKIP_ASM
 CamAnimation D_003366A0[8]; // of the riders a camera scene places

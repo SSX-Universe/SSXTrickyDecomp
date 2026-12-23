@@ -29,7 +29,7 @@ public:
     // Descriptive name: Stores the active flag that isActive returns; groups pass it on.
     virtual void setActive(int value);
     // Descriptive name: Stores the visible flag that isVisible returns.
-    virtual void setVisible(int value);
+    virtual void setVisible(bool value);
     virtual void unknownSlot9(const tVec4F& value);
     virtual void renderText();
     virtual void update();

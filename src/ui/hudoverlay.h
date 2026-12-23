@@ -18,6 +18,7 @@ struct tScoreColour {
     /* 0x00 */ float Points;
     /* 0x04 */ tARGB Colour;
 };
+extern tScoreColour D_00338120[6];
 
 class cFont;
 

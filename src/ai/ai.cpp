@@ -14,6 +14,8 @@
 #endif
 #include "realmem.h"
 
+void func_0013BAD8(const char* name); // from object/scriptnode.h, whose types would add to this object
+
 INCLUDE_ASM("ai/ai", init__3cAI);
 #ifdef SKIP_ASM
 void cAI::init()

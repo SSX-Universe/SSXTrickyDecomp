@@ -7,10 +7,10 @@ INCLUDE_ASM("_Unknown/tu_00102FB0", gainFocus__14cCruiseControli);
 #ifdef SKIP_ASM
 void cCruiseControl::gainFocus(int previous)
 {
-    Unknown10 = 0;
-    Unknown1DC = 0;
-    Unknown0C = 0.0f;
     cCruiseControlState::Unknown08 = 0.0f;
+    Unknown0C = 0.0f;
+    Unknown1DC = tUnknown1DC_0;
+    Unknown10 = 0;
 }
 #endif
 
@@ -208,11 +208,11 @@ INCLUDE_ASM("_Unknown/tu_00102FB0", gainFocus__19cChangeFakieControli);
 #ifdef SKIP_ASM
 void cChangeFakieControl::gainFocus(int previous)
 {
-    Unknown1B4 ^= 1;
+    Unknown1B4 = !Unknown1B4;
     rotateOrientation(Unknown1A0, 3.1415927f);
     Unknown46C0.changeHeadingOffset(3.1415927f);
     cBoarder* rider = this;
-    int isFakie = rider->Unknown1B4;
+    bool isFakie = rider->Unknown1B4;
     float heading = isFakie ? 3.1415927f : 0.0f;
     cAIUnknown46C0* animation = &rider->Unknown46C0;
     animation->setHeadingOffset(heading);
@@ -329,7 +329,6 @@ void cBumpControl::readFromReplayFrame(cBxReplayFrame* frame)
 
 INCLUDE_ASM("_Unknown/tu_00102FB0", update__19cFakieCruiseControlRC11tControlCmd);
 #ifdef SKIP_ASM
-// 96.8%, see doc/problematic_functions.md
 void cFakieCruiseControl::update(const tControlCmd& cmd)
 {
     int id = Unknown46C0.getCurrentAnimID(0);
@@ -341,7 +340,7 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
             turn = 1.0f;
         }
         if (EA::Math::fAbs(turn) > 0.5f || Unknown180 * Velocity < 0.0f) {
-            Unknown1B4 ^= 1;
+            Unknown1B4 = !Unknown1B4;
             Unknown46C0.setHeadingOffset(Unknown1B4 ? 3.1415927f : 0.0f);
             Unknown46C0.setUnknown014(Unknown1B4);
             if (Unknown464->Unknown40) {
@@ -606,7 +605,7 @@ void cPrewindControl::update(const tControlCmd& cmd)
         } else {
             float rate = Unknown1DC ? 4.00101f : 2.000505f;
             slidePrewind(cmd.CruiseCmd.getUnknown5(), 0, &Unknown220, rate);
-            slidePrewind(cmd.CruiseCmd.getUnknown11(), Unknown1B4 ^ 1, &Unknown22C, rate);
+            slidePrewind(cmd.CruiseCmd.getUnknown11(), !Unknown1B4, &Unknown22C, rate);
         }
         turn = bracket(-0.5f, turn, 0.5f);
         if (Velocity * Unknown180 > 0.0f) {

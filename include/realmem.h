@@ -44,10 +44,12 @@ static inline int isInPool(const tMemPool* pool, const void* block)
     return offset > 0 && offset < pool->Size;
 }
 
-// Allocates from the game's pool (bit 0x40000000 of flags) or from REAL (the low 26 bits are its flags), and
-// fills the block: with zeros if the sign bit of flags is set, otherwise with fill (0xDEADC0DE for `new`,
-// 0xDEADC0ED for `new[]`), so uninitialised reads show up. Inline, as in retail.
-inline void* gameAlloc(unsigned int size, const char* name, int flags, unsigned int fill)
+// Both forms allocate from the game's pool (bit 0x40000000 of flags) or from REAL (the low 26 bits are its flags), and fill
+// the block: with zeros if the sign bit of flags is set, otherwise with 0xDEADC0DE (new) or 0xDEADC0ED (new[]), so
+// uninitialised reads show up. Inline, as in retail. Each has the code itself, as the two forms of delete have
+// (gamedelete.h). Through a shared helper cFE3DState::func_002719C0 falls from a match to 94.0%, the only function that tells the
+// two apart, and only for new: nothing shows it for new[], which follows delete[] here.
+inline void* operator new(unsigned int size, const char* name, int flags)
 {
     void* block;
     if (flags & 0x40000000) {
@@ -59,20 +61,28 @@ inline void* gameAlloc(unsigned int size, const char* name, int flags, unsigned 
         if (flags & 0x80000000) {
             MEM_fill(block, 0, size);
         } else {
-            MEM_fill(block, fill, size);
+            MEM_fill(block, 0xDEADC0DE, size);
         }
     }
     return block;
 }
 
-inline void* operator new(unsigned int size, const char* name, int flags)
-{
-    return gameAlloc(size, name, flags, 0xDEADC0DE);
-}
-
 inline void* operator new[](unsigned int size, const char* name, int flags)
 {
-    return gameAlloc(size, name, flags, 0xDEADC0ED);
+    void* block;
+    if (flags & 0x40000000) {
+        block = MemPool_Alloc(&gBlockMan, size, flags, name, 0, 0);
+    } else {
+        block = REAL__MEM_alloc(name, size, flags & 0x3FFFFFF);
+    }
+    if (block) {
+        if (flags & 0x80000000) {
+            MEM_fill(block, 0, size);
+        } else {
+            MEM_fill(block, 0xDEADC0ED, size);
+        }
+    }
+    return block;
 }
 #endif
 

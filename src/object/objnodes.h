@@ -21,7 +21,6 @@ class cAIUnknown64;
 
 struct tModelRecord;
 
-const char* func_00186350(cAIUnknown64* list, int index);
 // The names of the sky boxes the course data can ask for.
 
 // A world node that draws the sky box. The node header of cBxObjNode is 0xC bytes (vtable pointer at 8). Only what

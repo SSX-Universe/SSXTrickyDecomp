@@ -631,7 +631,7 @@ void cFE3DStateDVDContent::func_00296870(int id)
         const unsigned short* text = LOCALE_getstr(getTextTable(), i);
         cFE3DWSingleLineText* line;
         float scale;
-        int unknown114;
+        bool unknown114;
         if (*text == D_00337E48[0]) {
             line = new ("f3DVDtxt", 0)
                 cFE3DWBufferedSingleLineText(this, list, cAppMan::TheAppMan->Unknown5C);
@@ -644,7 +644,7 @@ void cFE3DStateDVDContent::func_00296870(int id)
             previous = 1;
             colour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
             scale = 0.6f;
-            unknown114 = 1;
+            unknown114 = true;
         } else {
             line = new ("f3DVDtxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
             line->setUnicodeStringByID(i);
@@ -656,7 +656,7 @@ void cFE3DStateDVDContent::func_00296870(int id)
             previous = 0;
             colour = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
             scale = 0.7f;
-            unknown114 = 0;
+            unknown114 = false;
         }
         line->setShadow(unknown114);
         line->setUnfocusedColour(colour);

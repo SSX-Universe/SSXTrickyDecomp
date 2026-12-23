@@ -433,6 +433,8 @@ public:
 // Descriptive name: Sends the announcer's speech event for ten seconds left in a showoff.
 void SayTenSecondsLeft(cBXAudio* audio, cBoarder* rider);
 
+extern cBXAudio* D_00343050; // the audio system object
+
 // Creates the audio system object (D_00343050) in a speaker mode, if it doesn't exist (SSX 3's name).
 void SSXAUDIO_Init(int mode);
 // Deletes the audio system object (SSX 3's name).

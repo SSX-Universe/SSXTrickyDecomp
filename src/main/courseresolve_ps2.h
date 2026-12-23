@@ -504,10 +504,6 @@ int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tPS2Hiera
 int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2MeshListDMA* list, int flags);
 // Descriptive name: Resolves the DMA data of a mesh context (prints "RESOLVING PS2 MESH CONTEXT DMA").
 int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshDMA* mesh, int flags);
-// Unpack a mesh's VIF packets (unnamed; the second is the variant for flag 0x10).
-void func_00240A98(int data, int a, int b, int c);
-void func_00240C78(int data, int a, int b, int c);
-
 // The debug output of the resolver: compiled out in retail, the call keeps its arguments in the frame.
 void ResolveDebugPrint(const char* format, ...);
 void func_00256100(const char* format, ...);

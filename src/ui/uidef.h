@@ -89,7 +89,7 @@ public:
     // Descriptive name: Stores the active flag that isActive returns; groups pass it on.
     virtual void setActive(int value);
     // Descriptive name: Stores the visible flag that isVisible returns.
-    virtual void setVisible(int value);
+    virtual void setVisible(bool value);
     virtual void setActiveDefaultStartData();
     virtual void skipActivity();
     virtual void resetActivity();
@@ -182,9 +182,9 @@ public:
     void setPosition(float x, float y, float z, float w) { setPosition(t4Vector(x, y, z, w)); }
 
     /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
+    /* 0x14 */ bool Unknown14;
+    /* 0x18 */ bool Unknown18;
+    /* 0x1C */ bool Unknown1C;
     /* 0x20 */ int Unknown20;
     /* 0x24 */ int Unknown24;
     /* 0x28 */ int Unknown28;
@@ -204,9 +204,9 @@ public:
 
 inline cFE3DThing::cFE3DThing()
     : Unknown10(0),
-      Unknown14(1),
-      Unknown18(0),
-      Unknown1C(0),
+      Unknown14(true),
+      Unknown18(false),
+      Unknown1C(false),
       Unknown20(0),
       Unknown24(0),
       Unknown28(1),

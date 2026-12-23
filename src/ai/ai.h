@@ -75,12 +75,6 @@ class tAIUnknownEntry;
 class cBxCamera; // camera/camera.h
 class cBoarderHandler;
 
-// Descriptive names: whether an animation is played mirrored.
-enum tAnimMirror {
-    ANIM_NORMAL = 0,
-    ANIM_MIRRORED = 1,
-};
-
 // One of the skeletons the rider's sequences move (unnamed): it takes up to ten animations at a time.
 class cAIUnknown7C0 {
 public:
@@ -93,7 +87,7 @@ public:
     // Descriptive name: Removes all animations from the blend.
     void reset();
     // Descriptive name: Adds an animation with its weight to the blend.
-    void addAnim(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count);
+    void addAnim(tSequenceAnim* anim, float frame, float weight, float value, bool isMirrored, int count);
     void func_00202990();
     void func_002029D8();
     void func_00202B00();
@@ -110,7 +104,7 @@ public:
     /* 0x2B8 */ float Unknown2B8[10];
     /* 0x2E0 */ float Unknown2E0[10];
     /* 0x308 */ float Unknown308[10];
-    /* 0x330 */ tAnimMirror Unknown330[10]; // an enum: addAnim stores one without reading the count again
+    /* 0x330 */ bool Unknown330[10];
     /* 0x358 */ int Unknown358[10];
     /* 0x380 */ float Unknown380;
     /* 0x384 */ int Unknown384; // which of an animation's children it takes (tSequenceFrames's Unknown08)
@@ -143,6 +137,8 @@ public:
     // Descriptive name: Gives the other parts the bone matrices of the parts they hang on.
     void copyBones();
     // Descriptive name. cFE3DCharacter's func_002663F8 needs it for the order of the address (w11).
+    // Descriptive name. Retail has it in line in cAIUnknown46C0::setupAnimation: with the member read in place that is 93.9%.
+    int getNumSkeletons() const { return Unknown20; }
     cAIUnknown7C0* getSkeleton(int index) { return &Unknown24[index]; }
     // Descriptive name. In line six times in func_00127D08 and about 50 times in the controls at 0x1000B8-0x108378: the bit of one
     // of the skeleton's bones in cAIUnknown46C0's Unknown01C.
@@ -192,7 +188,7 @@ public:
     void setFrameRateFactor(float factor) { Unknown018 = factor; } // SSX 3's name
     void setHeadingOffset(float angle) { Unknown020 = minradian(angle); } // SSX 3's name
     // Descriptive name. In line in cRailSlideControl::gainFocus and function 0x107730, which take the address first.
-    void setUnknown014(int value) { Unknown014 = value; }
+    void setUnknown014(bool value) { Unknown014 = value; }
     void clearGraftingMask() { Unknown01C = 0xFFFFFFFF; } // SSX 3's name
     void setupAnimation();
     void reset();
@@ -207,7 +203,7 @@ public:
     void func_0015F020();
     int getCurrentAnimCategory(int layer);
     void changeHeadingOffset(float delta);
-    void changeIsFlipped(int value);
+    void changeIsFlipped(bool value);
     // Descriptive name: ends every sequence whose animation is of this kind.
     void stopKind(int kind);
     void func_0015F050();
@@ -256,7 +252,7 @@ public:
     /* 0x000 */ int StateSize;
     /* 0x004 */ int StateMarker;
     /* 0x008 */ int SequenceIds[3];
-    /* 0x014 */ int Unknown014;
+    /* 0x014 */ bool Unknown014;
     /* 0x018 */ float Unknown018;
     /* 0x01C */ unsigned int Unknown01C; // SSX 3's GraftingMask
     /* 0x020 */ float Unknown020;
@@ -269,7 +265,6 @@ public:
 #include "main/game.h"
 
 // Unnamed functions of the game's own code the AI calls.
-void func_0013BAD8(const char* name);
 // Descriptive name: divides the screen between the views.
 void divideScreen(cGame* game);
 // Descriptive name: goes back to the usual number of views and divides the screen again.
@@ -280,8 +275,6 @@ cBxCamera* getCamera(int id);
 void func_00180B58(cGame* game);
 
 // Unnamed globals the AI code reads.
-class cBXAudio;
-extern cBXAudio* D_00343050; // the sound system object
 void debug_printf(const char* format, ...); // the game's own printf
 extern tRaceLoadList D_0032EDC0;
 extern int D_0032E5EC;

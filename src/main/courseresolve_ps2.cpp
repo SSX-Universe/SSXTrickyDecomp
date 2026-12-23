@@ -1,6 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "main/courseresolve_ps2.h"
+#include "render/dmautil.h"
 
 INCLUDE_ASM("main/courseresolve_ps2", __18cCourseResolve_PS2);
 #ifdef SKIP_ASM

@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "render/font.h"
+#include "_Unknown/tu_0017CC48.h"
 #include "bx/appman.h"
 #include "gamesock_libc.h"
 #include "math/eamath.h"
@@ -13,11 +14,9 @@
 #include <string.h>
 #include "ui/overlaycolours.h"
 
-int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
 unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, int count); // copies count characters
 void narrowTextPart(char* out, const unsigned short* text, int count); // the same, narrowing them
 
-extern cBXAudio* D_00343050;
 // Descriptive name: Whether the blinking text cursor shows.
 extern int gTextCursorVisible; // whether the cursor shows
 // Descriptive name: Counts down the frames to the text cursor's next change.
