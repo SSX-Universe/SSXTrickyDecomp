@@ -138,7 +138,6 @@ void func_00182680(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsigne
 
 INCLUDE_ASM("bx/ps2main", func_00182728__Fv);
 #ifdef SKIP_ASM
-// 98.3%, see doc/problematic_functions.md
 // Reports how much of both was used.
 void func_00182728()
 {
