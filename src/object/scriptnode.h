@@ -21,6 +21,14 @@ struct tScriptCommand {
     /* 0x00 */ int Type;
     /* 0x04 */ int Size;
 };
+// Descriptive name: a command with numbers after its header. Which of them it reads, and as what, depends on its type.
+struct tScriptArgCommand : tScriptCommand {
+    union tArg {
+        int Integer;
+        float Real;
+    };
+    /* 0x08 */ tArg Args[3];
+};
 struct tScriptData {
     /* 0x00 */ int NumCommands;
     /* 0x04 */ char* Commands;
@@ -100,10 +108,12 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     void func_0013BE78();
     int func_0013BFD0();
+    void func_0013C5D0(tScriptArgCommand* command);
+    void func_0013D130(tScriptArgCommand* command);
     void func_0013D0B8(struct tMakeCameraData* data);
 
     /* 0xE0 */ tScriptData* Script; // from the script table
-    /* 0xE4 */ cAIUnknownRefItem* Unknown0E4;
+    /* 0xE4 */ tInstanceRecord* Unknown0E4; // the instance the script runs on, 0 for none
     /* 0xE8 */ tScriptRider* Rider;
     /* 0xEC */ int Unknown0EC;
 };

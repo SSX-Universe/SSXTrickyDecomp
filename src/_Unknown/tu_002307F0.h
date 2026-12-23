@@ -140,4 +140,8 @@ extern const char* D_0034399C; // the narrator's script file
 // Whether a line of kind `kind` may be spoken now: random, with chances that depend on how talkative the announcer is.
 int func_00235D58(cBXAudio* audio, int kind);
 
+// Tell the sound system about a rider (unnamed; the script commands 17 and 18 call them).
+void func_002340B8(cBXAudio* audio, cBoarder* rider);
+void func_00234308(cBXAudio* audio, cBoarder* rider);
+
 #endif /* UNKNOWN_TU_002307F0_H */
