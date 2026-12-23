@@ -11,6 +11,7 @@
 #include "render/linebuilder.h"
 #include "math/eamath.h"
 #include "math/vu0micro.h"
+#include "render/dmautil.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
 #include "bx/appman.h"
@@ -41,7 +42,8 @@ static inline int floatBits(float value)
     return bits.Int;
 }
 
-// Descriptive name: what func_001E93B8 does, inlined. Sets the command (and its packet) the draw state manager runs next.
+// Descriptive name: what func_001E93B8 does, inlined. Sets the command (and its packet) the draw state manager runs
+// next.
 static inline void setCommand(tDrawState* state, bool& dirty, int command, unsigned long* packet)
 {
     int address = reinterpret_cast<int>(packet);
@@ -1956,6 +1958,225 @@ void cPS2GraphicsMan::RunDmaKickThread()
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", FlipDisplayBuffers__15cPS2GraphicsManbb);
+#ifdef SKIP_ASM
+// 90.0%, see doc/problematic_functions.md
+extern unsigned long D_003D1070[]; // the flip's GS packet (gFlipPacket in SSX 3)
+
+// Flips the display and frame buffers, waits for the DMA channels, VIF1 and the GS FIFO to drain (and for a vsync if
+// waitVsync), writes the display registers (PMODE with enable1, SMODE2, DISPFB1, DISPLAY1, BGCOLOR), then sends the GS
+// the frame's set-up: with the filter on, a copy of the drawn frame into the display buffer through the brightness
+// colour; then the draw context and a clear of the frame buffer. With a squashed TV picture the bars above and below
+// are cleared to black.
+void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
+{
+    Unknown6C4++;
+    if (FilterEnabled == 0 && (Unknown6C4 & 1)) {
+        FrameBufferPage = FrameBufferBase;
+        Unknown6D4 = DisplayBufferBase;
+    } else {
+        FrameBufferPage = DisplayBufferBase;
+        Unknown6D4 = FrameBufferBase;
+    }
+
+    while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) { // D1_CHCR busy
+    }
+    while (*reinterpret_cast<volatile int*>(0x1000A000) & 0x100) { // D2_CHCR busy
+    }
+    while (*reinterpret_cast<volatile int*>(0x10003C00) & 0x1F000003) { // VIF1_STAT
+    }
+    while ((*reinterpret_cast<volatile unsigned long*>(0x12001000) & 0xC000) != 0x4000) { // GS_CSR FIFO not empty
+    }
+    if (waitVsync) {
+        *reinterpret_cast<volatile unsigned long*>(0x12001000) = 8; // GS_CSR: clear VSINT
+        while (!(*reinterpret_cast<volatile unsigned long*>(0x12001000) & 8)) {
+        }
+        *reinterpret_cast<volatile unsigned long*>(0x12001000);
+    }
+
+    // PMODE: EN1, MMOD, ALP 0xFF
+    *reinterpret_cast<volatile unsigned long*>(0x12000000) =
+        static_cast<unsigned long>(enable1) | (1UL << 5) | (0xFFUL << 8);
+    // SMODE2: INT, FFMD
+    *reinterpret_cast<volatile unsigned long*>(0x12000020) =
+        static_cast<unsigned long>(Interlace) | (static_cast<unsigned long>(FieldMode) << 1);
+    // DISPFB1: FBP, FBW, PSM
+    *reinterpret_cast<volatile unsigned long*>(0x12000070) =
+        static_cast<unsigned long>(static_cast<unsigned int>(Unknown6D4)) |
+        (static_cast<unsigned long>(FrameBufferWidth) << 9) | (static_cast<unsigned long>(mFramePSM) << 15);
+    // DISPLAY1: DX, DY, MAGH, MAGV, DW, DH
+    int fieldScale;
+    if (Interlace != 0) {
+        fieldScale = FieldMode == 1 ? 2 : 1;
+    } else {
+        fieldScale = 1;
+    }
+    *reinterpret_cast<volatile unsigned long*>(0x12000080) =
+        641UL | (50UL << 12) | (static_cast<unsigned long>(static_cast<unsigned int>(DisplayMagH)) << 23) |
+        (static_cast<unsigned long>(static_cast<unsigned int>(DisplayMagV)) << 27) | (2560UL << 32) | (static_cast<unsigned long>((FrameHeight - 1) * fieldScale) << 44);
+    *reinterpret_cast<volatile unsigned long*>(0x120000E0) = 0; // BGCOLOR
+
+    unsigned long* start = D_003D1070;
+    unsigned long* p = start;
+    if (FilterEnabled != 0) {
+        // Copy the drawn frame into the display buffer: GIF tag, 9 A+D
+        p[0] = 0x1000000000000009;
+        p[1] = 0xE;
+        p[2] = static_cast<unsigned long>(static_cast<unsigned int>(Unknown6D4)) |
+               (static_cast<unsigned long>(FrameBufferWidth) << 16) | (static_cast<unsigned long>(mFramePSM) << 24);
+        p[3] = 0x4C;
+        p[4] = 0x61;
+        p[5] = 0x14;
+        p[6] = static_cast<unsigned long>(FrameBufferPage << 5) | (static_cast<unsigned long>(FrameBufferWidth) << 14) |
+               (static_cast<unsigned long>(mFramePSM) << 20) | (10UL << 26) | (9UL << 30);
+        p[7] = 6;
+        p[8] = 0x30002;
+        p[9] = 0x47;
+        p[10] = (0x80UL << 32) | 0x44;
+        p[11] = 0x42;
+        p[12] = 5;
+        p[13] = 8;
+        p[14] = (static_cast<unsigned long>(FrameWidth - 1) << 16) |
+                (static_cast<unsigned long>(FrameHeight - 1) << 48);
+        p[15] = 0x40;
+        p[16] = (static_cast<unsigned long>(FrameWidth - 1) << 16) |
+                (static_cast<unsigned long>(FrameHeight - 1) << 48);
+        p[17] = 0x41;
+        p[18] = 0;
+        p[19] = 0x3F;
+        p[20] = 0xA400000000000001;
+        p[21] = 0x5353535310;
+        int blend = ScreenFade != 0x80;
+        p[22] = (static_cast<unsigned long>(blend) << 6) | 0x11E;
+        p += 23;
+        *p++ = static_cast<unsigned long>(EA::Math::floatToInt(static_cast<float>(RGBScale[0]) * FilterBrightness)) |
+               (static_cast<unsigned long>(EA::Math::floatToInt(static_cast<float>(RGBScale[1]) * FilterBrightness))
+                << 8) |
+               (static_cast<unsigned long>(EA::Math::floatToInt(static_cast<float>(RGBScale[2]) * FilterBrightness))
+                << 16) |
+               (static_cast<unsigned long>(ScreenFade) << 24) | (static_cast<unsigned long>(floatBits(1.0f)) << 32);
+        *p++ = 8UL << 16;
+        *p++ = static_cast<unsigned long>((-(FrameWidth >> 1) << 4) + 0x7FF8) |
+               (static_cast<unsigned long>((-(FrameHeight >> 1) << 4) + 0x7FF8) << 16) | (0x8000UL << 32);
+        *p++ = static_cast<unsigned long>(FrameWidth << 4) | (static_cast<unsigned long>((FrameHeight << 4) - 8) << 16);
+        *p++ = static_cast<unsigned long>(((FrameWidth >> 1) << 4) + 0x7FF8) |
+               (static_cast<unsigned long>(((FrameHeight >> 1) << 4) + 0x7FE8) << 16) | (0x8000UL << 32);
+        *p++ = static_cast<unsigned long>((FrameHeight << 4) - 8) << 16;
+        *p++ = static_cast<unsigned long>((-(FrameWidth >> 1) << 4) + 0x8000) |
+               (static_cast<unsigned long>(((FrameHeight >> 1) << 4) + 0x7FE8) << 16) | (0x8000UL << 32);
+        *p++ = static_cast<unsigned long>(FrameWidth << 4) | (static_cast<unsigned long>((FrameHeight << 4) - 8) << 16);
+        *p++ = static_cast<unsigned long>(((FrameWidth >> 1) << 4) + 0x8000) |
+               (static_cast<unsigned long>(((FrameHeight >> 1) << 4) + 0x7FF8) << 16) | (0x8000UL << 32);
+    }
+
+    // The draw context: GIF tag, 16 A+D, end of packet
+    *p++ = 0x1000000000008010;
+    *p++ = 0xE;
+    *p++ = static_cast<unsigned long>(FrameBufferPage) | (static_cast<unsigned long>(FrameBufferWidth) << 16) |
+           (static_cast<unsigned long>(mFramePSM) << 24);
+    *p++ = 0x4C;
+    *p++ = static_cast<unsigned long>(FrameBufferPage) | (static_cast<unsigned long>(FrameBufferWidth) << 16) |
+           (static_cast<unsigned long>(mFramePSM) << 24);
+    *p++ = 0x4D;
+    *p++ = static_cast<unsigned long>(static_cast<unsigned int>(ZBufferPage)) |
+           (static_cast<unsigned long>(static_cast<unsigned int>(mZPSM) - 0x30) << 24);
+    *p++ = 0x4E;
+    *p++ = static_cast<unsigned long>(static_cast<unsigned int>(ZBufferPage)) |
+           (static_cast<unsigned long>(static_cast<unsigned int>(mZPSM) - 0x30) << 24);
+    *p++ = 0x4F;
+    *p++ = static_cast<unsigned long>((0x800 - (FrameWidth >> 1)) << 4) |
+           (static_cast<unsigned long>((0x800 - (FrameHeight >> 1)) << 4) << 32);
+    *p++ = 0x18;
+    *p++ = static_cast<unsigned long>((0x800 - (FrameWidth >> 1)) << 4) |
+           (static_cast<unsigned long>((0x800 - (FrameHeight >> 1)) << 4) << 32);
+    *p++ = 0x19;
+    *p++ = 0;
+    *p++ = 0x4A;
+    *p++ = 0;
+    *p++ = 0x4B;
+    *p++ = (0x80UL << 32) | 0x80;
+    *p++ = 0x3B;
+    *p++ = 1;
+    *p++ = 0x1A;
+    *p++ = 1;
+    *p++ = 0x46;
+    *p++ = static_cast<unsigned int>(DitherEnable);
+    *p++ = 0x45;
+    *p++ = *reinterpret_cast<unsigned long*>(&DitherMatrix);
+    *p++ = 0x44;
+    *p++ = 0;
+    *p++ = 0x49;
+    *p++ = 0;
+    *p++ = 0x22;
+    *p++ = 0;
+    *p++ = 0x3F;
+    if (mTVDisplayFormat.mfTVYScale != 1.0f) {
+        // Three rectangles: the bar above the picture, the picture and the bar below it
+        int pictureHeight = static_cast<int>(mTVDisplayFormat.mfTVYScale * static_cast<float>(FrameHeight));
+        int bar = (FrameHeight - pictureHeight) >> 1;
+        int top = 0x800 - (FrameHeight >> 1);
+        int left = 0x800 - (FrameWidth >> 1);
+        int x0 = left << 4;
+        int x1 = (FrameWidth + left) << 4;
+        int y0 = top << 4;
+        int y1 = (bar + top) << 4;
+        int y2 = (bar + pictureHeight + top) << 4;
+        int y3 = (bar + top + (FrameHeight - bar)) << 4;
+        *p++ = 0x100000000000800E;
+        *p++ = 0xE;
+        *p++ = 0x30000;
+        *p++ = 0x47;
+        *p++ = 6;
+        *p++ = 0;
+        *p++ = 0x3F80000080000000;
+        *p++ = 1;
+        *p++ = static_cast<unsigned long>(x0) | (static_cast<unsigned long>(y0) << 16);
+        *p++ = 5;
+        *p++ = static_cast<unsigned long>(x1) | (static_cast<unsigned long>(y1) << 16);
+        *p++ = 5;
+        *p++ = 6;
+        *p++ = 0;
+        *p++ = static_cast<unsigned long>(ScreenClearColour | 0x80000000) | (0x3F800000UL << 32);
+        *p++ = 1;
+        *p++ = static_cast<unsigned long>(x0) | (static_cast<unsigned long>(y1) << 16);
+        *p++ = 5;
+        *p++ = static_cast<unsigned long>(x1) | (static_cast<unsigned long>(y2) << 16);
+        *p++ = 5;
+        *p++ = 6;
+        *p++ = 0;
+        *p++ = 0x3F80000080000000;
+        *p++ = 1;
+        *p++ = static_cast<unsigned long>(x0) | (static_cast<unsigned long>(y2) << 16);
+        *p++ = 5;
+        *p++ = static_cast<unsigned long>(x1) | (static_cast<unsigned long>(y3) << 16);
+        *p++ = 5;
+        *p++ = 0x500AD;
+        *p++ = 0x47;
+    } else {
+        int top = 0x800 - (FrameHeight >> 1);
+        int left = 0x800 - (FrameWidth >> 1);
+        int x0 = left << 4;
+        int x1 = (FrameWidth + left) << 4;
+        int y0 = top << 4;
+        int y1 = (FrameHeight + top) << 4;
+        *p++ = 0x1000000000008006;
+        *p++ = 0xE;
+        *p++ = 0x30000;
+        *p++ = 0x47;
+        *p++ = 6;
+        *p++ = 0;
+        *p++ = static_cast<unsigned long>(ScreenClearColour | 0x80000000) | (0x3F800000UL << 32);
+        *p++ = 1;
+        *p++ = static_cast<unsigned long>(x0) | (static_cast<unsigned long>(y0) << 16);
+        *p++ = 5;
+        *p++ = static_cast<unsigned long>(x1) | (static_cast<unsigned long>(y1) << 16);
+        *p++ = 5;
+        *p++ = 0x500AD;
+        *p++ = 0x47;
+    }
+    FlushCache(0);
+    sendGifDma(D_003D1070, (reinterpret_cast<unsigned int>(p) - reinterpret_cast<unsigned int>(start)) >> 4, 6);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", UploadImage__15cPS2GraphicsManiiiii);
 #ifdef SKIP_ASM
