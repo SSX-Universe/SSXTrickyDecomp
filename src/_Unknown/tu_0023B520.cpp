@@ -721,8 +721,51 @@ int cAsyncBigFile::func_0023D080()
 
 INCLUDE_ASM("_Unknown/tu_0023B520", __tf13cAsyncBigFile);
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023D0C8);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023D0C8__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete.
+void func_0023D0C8(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023D108);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023D108__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete.
+void func_0023D108(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", __9cBlockMan);
+#ifdef SKIP_ASM
+#include "bx/blockman.h"
+
+cBlockMan::cBlockMan()
+{
+    Start = 0;
+    Size = 0;
+    Groups = 0;
+    NumGroups = 0;
+}
+#endif
