@@ -8,6 +8,7 @@
 class cController;
 class cBankMonitorInstance;
 class cBankMonitor;
+class cStreamInstance;
 
 // What a monitored instance plays (the SSX 3 decomp's names).
 enum eMonitorType {
@@ -17,13 +18,23 @@ enum eMonitorType {
     MONITOR_STREAM = 3,
 };
 
-// One sound a bank monitor is tracking. Size 0xB0. Only what decompiled code uses is declared.
+// One sound a bank monitor is tracking. Size 0xB0. The names are SSX 3's.
 class cBankMonitorInstance {
 public:
     cBankMonitorInstance();
     ~cBankMonitorInstance();
     void Reset();
-    int IsFree();
+    bool DonePlaying(); // whether the sound is over, asked of the library that plays this kind of sound
+    bool IsFree();
+    float DistSq(const t4vect& a, const t4vect& b);
+    int Dist2Vol(int Vol, float Dist, float Vanish);
+    float Doppler(float Delta, float Time);
+    void PosUpdate(int Azimuth, int Elevation);
+    void VolUpdate(int Vol);
+    void StopSound();
+    void RestartSound(cBankMonitor* Monitor);
+    bool CheckActive(cBankMonitor* Monitor, float Dist);
+    void InvalidateDoppler() { mLastDist = -1.0f; }
     void Pause();
     void Resume();
     void SetStream(int bank, const char* name, int unknown);
@@ -67,13 +78,21 @@ public:
     void SetBank(int Bank, int Patch);
     void SetLastDistance(cBankMonitor* Monitor);
 
-    // The names are SSX 3's.
     /* 0x00 */ eMonitorType mMonitorType;
     /* 0x04 */ int mHandle;
     /* 0x08 */ bool mActive;
-    /* 0x0C */ int mRestartBank;
-    /* 0x10 */ int mRestartPatch;
-    /* 0x14 */ char Unknown14[0x44];
+    // What to start again, by the kind of sound.
+    union {
+        /* 0x0C */ int mRestartBank;
+        /* 0x0C */ char* mRestartData; // a MIDI file, by SetMIDI
+        /* 0x0C */ cStreamInstance* mStream;
+    };
+    union {
+        /* 0x10 */ int mRestartPatch;
+        /* 0x10 */ char mRestartName[0x40]; // a stream's file name, by SetStream
+    };
+    /* 0x50 */ int Unknown50;
+    /* 0x54 */ int mFading;
     /* 0x58 */ bool mCloseStateLocked;
     /* 0x5C */ float mLastDist;
     /* 0x60 */ float* mVolControl;
@@ -89,7 +108,9 @@ public:
     /* 0x94 */ bool mExternalVol;
     /* 0x98 */ bool mCloseOnEnd;
     /* 0x9C */ tSndPlayCallback mCallback;
-    /* 0xA4 */ char UnknownA4[0xC];
+    /* 0xA4 */ int mLastPitch;
+    /* 0xA8 */ int mLastVolume;
+    /* 0xAC */ int mLastAzimuth;
 };
 
 // Monitors the sounds played from banks. Only the members used by decompiled code are declared.
@@ -115,11 +136,20 @@ public:
     void BANKMONITOR_FadeOut(int handle, float fadeTime, eMonitorType type);
     cBankMonitorInstance* BANKMONITOR_GetHandle(int Handle, eMonitorType type);
     void BANKMONITOR_StopHandle(int Handle, float FadeTime, eMonitorType type);
+    int BANKMONITOR_Active(); // how many instances are sounding
+    int BANKMONITOR_Used();   // how many instances are not free
     void BANKMONITOR_CameraChange(); // clears the instances' last distances
+    // Inline in SSX 3's header; retail has these copies in the reverse of its order.
+    bool BANKMONITOR_PositionalEnabled();
+    bool BANKMONITOR_DopplerEnabled();
+    void BANKMONITOR_SetPositional(bool Enable);
+    void BANKMONITOR_SetDoppler(bool Enable);
+    int BANKMONITOR_Paused();
+    cBankMonitorInstance* BANKMONITOR_GetInstance(int Index);
 
     /* 0x8D0 */ volatile int mReEntry;
-    /* 0x8D4 */ int mDopplerEnable;
-    /* 0x8D8 */ int mPositionalEnable;
+    /* 0x8D4 */ bool mDopplerEnable;
+    /* 0x8D8 */ bool mPositionalEnable;
     /* 0x8DC */ int mPaused;
     /* 0x8E0 */ cBankMonitorInstance* mBankMonitorInstance;
 };
