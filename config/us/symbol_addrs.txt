@@ -5312,6 +5312,7 @@ __9cListNode = 0x002ACFB8; //type:func
 _vt$5cList = 0x003B5AE8;
 __tf23cListFE3DFindHashNameOp = 0x002701C0; // type:func
 _$_23cListFE3DFindHashNameOp = 0x00270210; //type:func
+_$_14cUnknown270218 = 0x00270218; //type:func
 _$_10cFE3DSound = 0x00270328; //type:func
 func_002714B8__10cFE3DSoundi = 0x00270378; //type:func
 func_002714B0__10cFE3DSoundSc = 0x002703D0; //type:func

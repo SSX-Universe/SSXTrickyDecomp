@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "_Unknown/tu_00270038.h"
 #include "ui/uidef.h"
 
 // Size 0x8. The implicit destructor matches the tail call to the base destructor.
@@ -39,7 +40,12 @@ INCLUDE_ASM("_Unknown/tu_00270038", __tf23cListFE3DFindHashNameOp);
 
 INCLUDE_ASM("_Unknown/tu_00270038", _$_23cListFE3DFindHashNameOp);
 
-INCLUDE_ASM("_Unknown/tu_00270038", func_00270218);
+INCLUDE_ASM("_Unknown/tu_00270038", _$_14cUnknown270218);
+#ifdef SKIP_ASM
+cUnknown270218::~cUnknown270218()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00270038", func_00270238);
 
