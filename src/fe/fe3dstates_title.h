@@ -93,6 +93,20 @@ inline void set2E(cFE3DState* state, char value)
 {
     state->Unknown2E = value;
 }
+inline tAIUnknown331EA8* getRider(int id)
+{
+    return &D_00331EA8[id];
+}
+// Moves a thing's running tween to its last frame.
+inline void skipTween(cFE3DThing* thing)
+{
+    if (thing->Unknown14) {
+        thing->Unknown30 = 1;
+        if (thing->Unknown24 >= thing->Unknown28 - 1) {
+            thing->Unknown24 = thing->Unknown28 - 2;
+        }
+    }
+}
 extern const float D_003AE520; // the scale of the menu text
 
 // The texts of the DVD content screen's entries (12 bytes each).
@@ -102,6 +116,7 @@ struct tFE3DStateDVDText {
     /* 0x8 */ const char* Unknown8;
 };
 extern tFE3DStateDVDText D_003480C8[];
+extern const char* D_00348068[]; // the riders' names on the DVD content screen
 
 // The title screen. Its allocator (slot 10) builds the mode select or the DVD content screen.
 class cFE3DStateTitle : public cFE3DState {
@@ -261,7 +276,7 @@ public:
     /* 0x54 */ int Unknown54;
     /* 0x58 */ cFE3DWEntry* Unknown58;
     /* 0x5C */ cFE3DWEntry* Unknown5C;
-    /* 0x60 */ int Unknown60;
+    /* 0x60 */ cFE3DWEntry* Unknown60;
     /* 0x64 */ cFE3DWidget* Unknown64;
     /* 0x68 */ cFE3DMenu* Unknown68;
     /* 0x6C */ cFE3DMenu* Unknown6C;
@@ -269,7 +284,10 @@ public:
     /* 0x74 */ cFE3DMenu* Unknown74;
     /* 0x78 */ cFE3DWidget* Unknown78;
     /* 0x7C */ cFE3DWidget* Unknown7C;
-    /* 0x80 */ char Unknown80[0x10];
+    /* 0x80 */ cFE3DWidget* Unknown80;
+    /* 0x84 */ cFE3DWidget* Unknown84;
+    /* 0x88 */ cFE3DWidget* Unknown88;
+    /* 0x8C */ cFE3DWidget* Unknown8C;
     /* 0x90 */ int Unknown90;
     /* 0x94 */ cFE3DWidget* Unknown94;
     /* 0x98 */ int Unknown98;
@@ -277,7 +295,8 @@ public:
     /* 0xA0 */ cFE3DWEntry* UnknownA0;
     /* 0xA4 */ cFE3DWEntry* UnknownA4;
     /* 0xA8 */ int UnknownA8;
-    /* 0xAC */ char UnknownAC[8];
+    /* 0xAC */ int UnknownAC;
+    /* 0xB0 */ int UnknownB0;
     /* 0xB4 */ int UnknownB4;
 };
 

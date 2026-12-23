@@ -297,6 +297,129 @@ void cFE3DStateDVDContent::func_00299688()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__20cFE3DStateDVDContentP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+void cFE3DStateDVDContent::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    cFE3DState::func_002758C0(previous, next);
+    if (Unknown30 == Unknown68) {
+        UnknownAC = -5;
+        switch (next->ID) {
+        case 0:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x47);
+            UnknownAC = 0x71;
+            break;
+        case 2:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x46);
+            UnknownAC = 0x72;
+            break;
+        case 3:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x43);
+            UnknownAC = 0x73;
+            break;
+        case 4:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x44);
+            UnknownAC = 0x74;
+            break;
+        case 5:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x4b);
+            UnknownAC = 0x75;
+            break;
+        case 7:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x4a);
+            UnknownAC = 0x76;
+            break;
+        case 8:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x4c);
+            UnknownAC = 0x77;
+            break;
+        case 9:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x4d);
+            UnknownAC = 0x78;
+            break;
+        case 10:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x4e);
+            UnknownAC = 0x79;
+            break;
+        case 11:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x49);
+            UnknownAC = 0x7a;
+            break;
+        }
+        skipTween(Unknown78);
+        Unknown78->unknownSlot3(1);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->func_002B15E8(0xDD0);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->func_002B1638(D_00348068[next->ID]);
+        Unknown60->unknownSlot39();
+    } else {
+        Unknown78->unknownSlot4(0);
+    }
+    if (Unknown30 == Unknown6C) {
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->func_002B1638(D_00348068[next->ID]);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->func_002B1638(getRider(next->ID)->Unknown04);
+        Unknown60->unknownSlot39();
+    }
+    if (Unknown30 == Unknown3C) {
+        switch (next->ID) {
+        case 3:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x3d);
+            UnknownB0 = 0x6b;
+            break;
+        case 7:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x41);
+            UnknownB0 = 0x6f;
+            break;
+        case 0:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x3a);
+            UnknownB0 = 0x68;
+            break;
+        case 6:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x40);
+            UnknownB0 = 0x6e;
+            break;
+        case 5:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x3f);
+            UnknownB0 = 0x6d;
+            break;
+        case 1:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x3c);
+            UnknownB0 = 0x6a;
+            break;
+        case 4:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x3e);
+            UnknownB0 = 0x6c;
+            break;
+        case 2:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x3b);
+            UnknownB0 = 0x69;
+            break;
+        case 8:
+            D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x42);
+            UnknownB0 = 0x70;
+            break;
+        }
+        Unknown7C->unknownSlot3(1);
+        skipTween(Unknown7C);
+    } else {
+        Unknown7C->unknownSlot4(0);
+    }
+    if (Unknown30 == Unknown70) {
+        cFE3DWidget* entry = next;
+        if (next->unknownSlot17()) {
+            if (previous) {
+                int index = static_cast<cFE3DMenu*>(previous)->Unknown140->func_002ABEC0();
+                while (index >= 0 && !static_cast<cFE3DMenu*>(next)->List.getByIndex(index)) {
+                    index--;
+                }
+                static_cast<cFE3DMenu*>(next)->unknownSlot43(index);
+            }
+            entry = static_cast<cFE3DMenu*>(next)->Unknown140;
+        }
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->func_002B15E8(0xDD4);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->func_002B1638(D_003480C8[entry->ID].Unknown4);
+        Unknown60->unknownSlot39();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__20cFE3DStateDVDContentP11cFE3DWidget);
 #ifdef SKIP_ASM
