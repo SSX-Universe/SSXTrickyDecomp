@@ -55,7 +55,7 @@ int cInput::func_00179900(int index)
 
 INCLUDE_ASM("input/input", func_00179940__6cInputi);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
+// 87.4%, see doc/problematic_functions.md
 // The value of an axis entry: the first of its pad inputs that is not zero, negated, zeroed when it points the
 // wrong way for the entry or is inside the dead zone.
 float cInput::func_00179940(int index)
@@ -73,7 +73,7 @@ float cInput::func_00179940(int index)
         value = -((flags & 0x71C7) ? Pad->Unknown24 : Pad->Unknown28);
     }
     if (((flags & 0x12492) && value < 0.0f) || ((flags & 0x24924) && value > 0.0f)
-        || __builtin_fabsf(value) < 0.38046828f) {
+        || 0.38046828f > __builtin_fabsf(value)) {
         value = 0.0f;
     } else if (Axes[index].Inverted) {
         value = -value;
@@ -88,35 +88,31 @@ INCLUDE_ASM("input/input", func_00179B18);
 
 INCLUDE_ASM("input/input", func_00179D98__19cInputParserUnknownPCc);
 #ifdef SKIP_ASM
-// 94.5%, see doc/problematic_functions.md
 // Skips ahead to the entry called name and past its '{'; whether it was found.
 int cInputParserUnknown::func_00179D98(const char* name)
 {
-    for (;;) {
+    do {
         if (!func_0017A148()) {
-            return 0;
+            break;
         }
         if (func_002FD478(Text, name, func_002FD260(name)) == 0) {
-            if (!func_0017A208()) {
-                return 0;
-            }
-            if (!func_0017A148()) {
-                return 0;
+            if (!func_0017A208() || !func_0017A148()) {
+                break;
             }
             if (func_002FD478(Text, "{", 1) == 0) {
-                return func_0017A208() != 0;
+                if (!func_0017A208()) {
+                    break;
+                }
+                return 1;
             }
         }
-        if (!func_0017A208()) {
-            return 0;
-        }
-    }
+    } while (func_0017A208());
+    return 0;
 }
 #endif
 
 INCLUDE_ASM("input/input", func_00179E60__19cInputParserUnknownPCc);
 #ifdef SKIP_ASM
-// 93.8%, see doc/problematic_functions.md
 // Turns a list of button names (separated by blanks, tabs or '|') into the mask of those buttons; stops at the
 // first name it doesn't know.
 int cInputParserUnknown::func_00179E60(const char* names)
@@ -138,7 +134,7 @@ int cInputParserUnknown::func_00179E60(const char* names)
         if (i >= 47) {
             return mask;
         }
-        while (*names == ' ' || *names == '|' || *names == '\t') {
+        while (*names != 0 && (*names == ' ' || *names == '|' || *names == '\t')) {
             names++;
         }
     }
@@ -225,24 +221,17 @@ int cInputParserUnknown::func_0017A138(int index)
 
 INCLUDE_ASM("input/input", func_0017A148__19cInputParserUnknown);
 #ifdef SKIP_ASM
-// 84.6%, see doc/problematic_functions.md
 // Skips the white space at the read position; whether any text is left.
 int cInputParserUnknown::func_0017A148()
 {
-    int remaining = Remaining;
-    if (remaining <= 0) {
+    if (Remaining <= 0) {
         return 0;
     }
-    const char* text = Text;
-    if (*text != 0 && *text <= ' ') {
-        do {
-            remaining--;
-            Remaining = remaining;
-            text++;
-            Text = text;
-        } while (*text != 0 && *text <= ' ' && remaining > 0);
+    while (*Text != 0 && *Text <= ' ' && Remaining > 0) {
+        Remaining--;
+        Text++;
     }
-    return remaining > 0;
+    return Remaining > 0;
 }
 #endif
 

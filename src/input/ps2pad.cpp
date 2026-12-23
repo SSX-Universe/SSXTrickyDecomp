@@ -30,20 +30,21 @@ static const tPadKey D_003857C0[14] = {
 
 INCLUDE_ASM("input/ps2pad", init__9cPadCache);
 #ifdef SKIP_ASM
-// 83.8%, see doc/problematic_functions.md
 void cPadCache::init()
 {
     NumPads = 0;
-    Pads[NumPads++] = new ("PS2joypad0", 0x40) cPS2Device(0, 0, 1, 1);
-    Pads[NumPads++] = new ("PS2joypad1", 0x40) cPS2Device(1, 0, 1, 1);
+    Pads[NumPads] = new ("PS2joypad0", 0x40) cPS2Device(0, 0, 1, 1);
+    NumPads++;
+    Pads[NumPads] = new ("PS2joypad1", 0x40) cPS2Device(1, 0, 1, 1);
+    NumPads++;
     NumFrames = 8;
     InputSize = 0;
     for (int i = 0; i < NumPads; i++) {
         InputSize += Pads[i]->GetInputBufferSize();
     }
     Buffer = new ("InputCache", 0) char[InputSize * NumFrames];
-    Unknown10 = 0;
     Unknown0C = 0;
+    Unknown10 = 0;
 }
 #endif
 

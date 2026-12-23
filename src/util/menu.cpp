@@ -368,7 +368,7 @@ void cMenuSys::activate(int active)
 
 INCLUDE_ASM("util/menu", input__8cMenuSys);
 #ifdef SKIP_ASM
-// 97%, see doc/problematic_functions.md
+// 97.4%, see doc/problematic_functions.md
 void cMenuSys::input()
 {
     int key = D_00337C58->Pads->func_0017A840(0);
@@ -929,7 +929,7 @@ void cIntMenuItem::setMinMax(int min, int max)
 
 INCLUDE_ASM("util/menu", input__12cIntMenuItem);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
+// 94.5%, see doc/problematic_functions.md
 // Left/right on the d-pad changes the value; holding it accelerates. The fractional part is kept between
 // frames in Fraction.
 tMIR cIntMenuItem::input()
@@ -1012,6 +1012,7 @@ cFloatMenuItem::cFloatMenuItem(int id, float* value, float minf, float maxf, con
 
 INCLUDE_ASM("util/menu", input__14cFloatMenuItem);
 #ifdef SKIP_ASM
+// 92.6%, see doc/problematic_functions.md
 // Left/right on the d-pad changes the value by a fraction of the Min..Max range, accelerating while held.
 tMIR cFloatMenuItem::input()
 {
@@ -1089,6 +1090,7 @@ cAngleMenuItem::cAngleMenuItem(int id, float* value, float min, float max, const
 
 INCLUDE_ASM("util/menu", input__14cAngleMenuItem);
 #ifdef SKIP_ASM
+// 92.6%, see doc/problematic_functions.md
 // Left/right on the d-pad changes the value by a fraction of the Min..Max range, accelerating while held.
 tMIR cAngleMenuItem::input()
 {
@@ -1188,6 +1190,7 @@ cColorMenuItem::cColorMenuItem(tRGB* color, int adjust) : cMenuItem(-1)
 
 INCLUDE_ASM("util/menu", input__14cColorMenuItem);
 #ifdef SKIP_ASM
+// 95.3%, see doc/problematic_functions.md
 // Left/right on the pad changes the selected channel (clamped to 0..1), accelerating while held.
 tMIR cColorMenuItem::input()
 {
@@ -1362,7 +1365,6 @@ void cExpandMenuItem::onChange(cMenuItem* item)
 
 INCLUDE_ASM("util/menu", preRender__15cExpandMenuItem);
 #ifdef SKIP_ASM
-// 98.3%, see doc/problematic_functions.md
 // Measures the child items: the height adds up all of them while this item has the focus and only the title
 // otherwise; the width is the widest, with the other children indented by 20.
 tRect cExpandMenuItem::preRender()
@@ -1377,16 +1379,19 @@ tRect cExpandMenuItem::preRender()
             if (this == Menu->getFocusItem() || ExpandMenu.Items[i] == Title) {
                 total.H += ItemRect[i].H;
             }
-            int width = ItemRect[i].W;
-            if (ExpandMenu.Items[i] != Title) {
-                width += 20;
+            int width = ItemRect[i].W + 20;
+            if (ExpandMenu.Items[i] == Title) {
+                width = ItemRect[i].W;
             }
             if (total.W < width) {
                 total.W = width;
             }
         } else {
             tRect none;
-            none.X = none.Y = none.W = none.H = 0;
+            none.X = 0;
+            none.Y = 0;
+            none.W = 0;
+            none.H = 0;
             ItemRect[i] = none;
         }
     }
@@ -1550,7 +1555,7 @@ INCLUDE_ASM("util/menu", _GLOBAL_$D$_$_9cMenuItem);
 
 INCLUDE_ASM("util/menu", _GLOBAL_$I$_$_9cMenuItem);
 #ifdef SKIP_ASM
-// 55%, see doc/problematic_functions.md
+// 54.6%, see doc/problematic_functions.md
 // The menu system instance and the menu's six colours, built by the static initialiser above.
 cMenuSys D_00337E08;
 tRGB D_003CDE88(0.0f, 0.0f, 0.459f);

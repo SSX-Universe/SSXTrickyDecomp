@@ -81,7 +81,6 @@ void func_00185F80()
 INCLUDE_ASM("util/courseresolve", func_00185F90__Fv);
 #ifdef SKIP_ASM
 // Sets up the global: constructs its ten resolvers, counts the courses and clears the slots.
-// 98.6%, see doc/problematic_functions.md
 void func_00185F90()
 {
     cCourseResolveUnknown* p = &D_00337CE8;
@@ -102,13 +101,9 @@ void func_00185F90()
         } while (e->Count != -1);
         p->NumCourses = n;
     }
-    int* slot = &p->Slots[11];
-    int k = 11;
-    do {
-        *slot = -1;
-        k--;
-        slot--;
-    } while (k >= 0);
+    for (int k = 0; k < 12; k++) {
+        p->Slots[k] = -1;
+    }
 }
 #endif
 
