@@ -1,80 +1,22 @@
 vtable	wrong slots, with our function	owner	reason
-_vt$10cBoostNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 length:28	w02	
-_vt$10cBxObjNode	1:update__10cBxObjNode 7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w04	
-_vt$10cFenceNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 17:0013B798	w02	
 _vt$10cFirstLoad	8:unknownSlot8__10cFirstLoad	w11	
-_vt$10cFogObjMan	7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w07	
-_vt$10cLessonMan	7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame length:13	w02	
-_vt$10cMovieNode	1:update__14cBxSortObjNode 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
-_vt$10cPS2Device	1:0017AA68 2:0017AA70 3:0017AA58 4:0017AA60 5:0017AA90 6:0017AA88 7:0017AA80	w04	
-_vt$10cTimerNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
 _vt$10cTrickInfo	5:00154B18	w03	
-_vt$11CCommDriver	1:unknownSlot1__11CCommDriver	w14	
-_vt$11cCamControl	2:0017DF00 7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w04	
 _vt$11cFE3DWidget	39:unknownSlot39__11cFE3DWidget	w11,w14	
-_vt$11cOverlayMan	7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w06	
-_vt$11cRollerNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
-_vt$11cScriptNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w02	
-_vt$11cZBoostNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
-_vt$12cCounterNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
-_vt$12cCrackedNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 17:0013B798	w02	
-_vt$12cEmitterNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w02	
-_vt$12cGraphicsMan	length:1	w07	
-_vt$12cParticleMan	1:update__10cBxObjNode 7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w07	
 _vt$12cRaceHandler	1:OnLoseState__12cRaceHandlerR3cAI	w01	
-_vt$12cRailManNode	1:update__14cBxSortObjNode 2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w02	
-_vt$12cRestoreNode	1:update__14cBxSortObjNode 2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 21:0013A980 23:0013AA48	w02	
-_vt$12cSnowFallMan	2:0017DF00 7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w10	
-_vt$12cTexFlipNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
 _vt$13cAIUnknown730	1:unknownSlot1__13cAIUnknown730	w04	
-_vt$13cCrowdBoxNode	8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
-_vt$13cDebounceNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
 _vt$13cFE3DWListBox	39:unknownSlot39__11cFE3DWidget	w14	
-_vt$13cLapBoostNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 22:0013A928	w02	
-_vt$13cMeshAnimNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
-_vt$13cParticleNode	8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
 _vt$13cSkelSequence	0:unknownSlot0__13cSkelSequence	w08	
-_vt$13cUVScrollNode	8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
-_vt$14cAnimComboNode	8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 15:0013B7B0 20:0013B760 24:0013B758 26:0013B748	w05	
-_vt$14cAnimDeltaNode	1:00199058 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 15:0013B7B0 20:0013B760 24:0013B758 26:0013B748	w05	
-_vt$14cBxSortObjNode	1:update__14cBxSortObjNode 2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w04	
-_vt$14cBxTypeObjNode	1:update__14cBxTypeObjNode 2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w04	
+_vt$14cAnimComboNode	15:0013B7B0 20:0013B760 24:0013B758 26:0013B748	w05	
+_vt$14cAnimDeltaNode	1:00199058 15:0013B7B0 20:0013B760 24:0013B758 26:0013B748	w05	
 _vt$14cFE3DTiledIcon	39:unknownSlot39__11cFE3DWidget	w14	
-_vt$14cLensFXObjNode	1:update__10cBxObjNode 7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w07	
 _vt$14cMemoryBigFile	6:0023C088	w10	
-_vt$14cModelsObjNode	1:update__10cBxObjNode 7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w07	
-_vt$14cSkyBoxObjNode	1:update__10cBxObjNode 7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w07	
-_vt$15cAnimObjectNode	8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 15:0013B7B0 20:0013B760 24:0013B758 26:0013B748	w05	
-_vt$15cControllerNode	1:update__14cBxSortObjNode 2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
+_vt$15cAnimObjectNode	15:0013B7B0 20:0013B760 24:0013B758 26:0013B748	w05	
 _vt$15cFE3DWNameEntry	39:unknownSlot39__11cFE3DWidget	w14	
-_vt$15cTerrainObjNode	1:update__10cBxObjNode 7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w07	
-_vt$15cVideoStreamMan	7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w08	
-_vt$16cAnimTexFlipNode	1:00199058 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 15:0013B7B0 20:0013B760 24:0013B758 26:0013B748	w05	
-_vt$16cRandomBoostNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 27:00140838 length:28	w02	
-_vt$17cEndLessonHandler	1:OnLoseState__15cAIStateHandlerR3cAI	w02	
-_vt$17cLessonEndHandler	1:OnLoseState__17cLessonEndHandlerR10cLessonMan	w02	
-_vt$17cPreLessonHandler	1:OnLoseState__15cAIStateHandlerR3cAI	w02	
-_vt$17cTrickTriggerNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
-_vt$17cTubeEndBoostNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 27:00140838 length:28	w02	
-_vt$18cLessonInitHandler	1:OnLoseState__18cLessonInitHandlerR10cLessonMan 2:OnUpdate__18cLessonInitHandlerR10cLessonMan	w02	
-_vt$18cLessonWaitHandler	1:OnLoseState__18cLessonWaitHandlerR10cLessonMan	w02	
-_vt$18cLoadLessonHandler	1:OnLoseState__15cAIStateHandlerR3cAI	w02	
-_vt$19cCollideEmitterNode	8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w02	
-_vt$19cLessonIntroHandler	1:OnLoseState__19cLessonIntroHandlerR10cLessonMan	w02	
-_vt$19cLessonStartHandler	1:OnLoseState__19cLessonStartHandlerR10cLessonMan	w02	
-_vt$20cUVScrollTexFlipNode	1:update__14cBxSortObjNode 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
-_vt$21cRestartLessonHandler	1:OnLoseState__15cAIStateHandlerR3cAI	w02	
-_vt$24cLessonPreviewEndHandler	1:OnLoseState__24cLessonPreviewEndHandlerR10cLessonMan	w02	
-_vt$25cLessonPracticeEndHandler	1:OnLoseState__25cLessonPracticeEndHandlerR10cLessonMan	w02	
-_vt$6cPreAI	7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w01	
-_vt$7cPostAI	7:writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame	w01	
+_vt$16cAnimTexFlipNode	1:00199058 15:0013B7B0 20:0013B760 24:0013B758 26:0013B748	w05	
 _vt$8cMemCard	length:62	w10	
 _vt$9cComputer$8cBoarder	9:00122E50	w02	
-_vt$9cDeadNode	1:update__14cBxSortObjNode 2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98 21:0013A980 22:0013A928 23:0013AA48	w02	
 _vt$9cFE3DIcon	39:unknownSlot39__11cFE3DWidget	w14	
-_vt$9cFlagNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
 _vt$9cLightMan	length:1	w07	
-_vt$9cRailNode	2:0017DF00 8:readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame 10:0017DD98	w02	
 _vt$19cLessonRiderControl	not found	w02	our own placeholder class: retail has no type info of a class with this name
 _vt$19cLessonStateHandler	not found	w02	retail has its type info, but no table: nothing makes an object of the class itself
 _vt$19tFE3DSceneUnknownA4	not found	w11	our own placeholder class: retail has no type info of a class with this name
