@@ -787,7 +787,6 @@ static inline t4Vector flipped(const t4Vector& v, int flip)
 }
 
 // Moves the trail's particles and adds to it while the rider carves through the snow.
-// Partial, 93.7% (doc/problematic_functions.md).
 void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
 {
     for (int i = 0; i < Unknown0050; i++) {
@@ -805,22 +804,22 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
             particle.Unknown40[j] += acceleration * (1.0f / 60.0f);
         }
     }
-    float lean = boarder->Unknown214.X * (1.0f - fabsf(boarder->Unknown1FC.X));
+    float lean = boarder->Unknown214.X;
+    lean *= 1.0f - EA::Math::fAbs(boarder->Unknown1FC.X);
     if (boarder->Unknown1B4) {
         lean = -lean;
     }
     const tAIUnknown24* surface = &D_00337C58->Unknown730->Unknown24->Unknown000[boarder->Unknown290];
-    t4Vector axis = boarder->Unknown4A60.getXAxis();
+    const t4Vector& axis = boarder->Unknown4A60.getXAxis();
     t4Vector edge = !((axis % boarder->Unknown2A0) + (lean > 0.0f ? surface->Unknown5C : -surface->Unknown5C) * boarder->Unknown2A0);
     t4Vector position = boarder->Unknown2D0;
-    float speed = ~boarder->Unknown150; // the rider's speed; named: the match needs it
-    float push = surface->Unknown60 * speed * lean;
-    float amount = maxFloat(surface->Unknown58 * (fabsf(lean) - 0.2f), 0.0f);
+    float push = surface->Unknown60 * ~boarder->Unknown150 * lean;
+    float amount = surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f) < 0.0f ? 0.0f : surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f);
     if (Unknown0000) {
         if (Unknown0034 != 0.0f && (push < 0.0f) != (Unknown0034 < 0.0f)) {
             Unknown0000 = 0;
             func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150,
-                          Unknown0034 * Unknown0030 + Unknown0034, 0.0f);
+                          Unknown0030 * Unknown0034 + Unknown0034, 0.0f);
         } else {
             Unknown0034 = push * (1.0f / 30.0f) + Unknown0034 * (29.0f / 30.0f);
             Unknown0040 = !(edge * (1.0f / 6.0f) + (5.0f / 6.0f) * Unknown0040);
@@ -839,7 +838,7 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
                 func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, 0.0f);
             }
         }
-    } else if (boarder->Unknown424 == MS_Ground && fabsf(lean) > 0.3f && boarder->Unknown2E0 != tUnknown2E0_2) {
+    } else if (boarder->Unknown424 == MS_Ground && EA::Math::fAbs(lean) > 0.3f && boarder->Unknown2E0 != tUnknown2E0_2) {
         Unknown0040 = edge;
         Unknown0034 = 0.0f;
         Unknown0038 = amount;
@@ -1012,7 +1011,7 @@ void cAIUnknown3E0Part4B60::func_00131160()
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001311B0__21cAIUnknown3E0Part4B60P8cBoarder);
 #ifdef SKIP_ASM
-// Partial, 94.0% (doc/problematic_functions.md).
+// Partial, 95.4% (doc/problematic_functions.md).
 // Steps the emitters, then throws a new one behind the board: powder on snow, a trail in the air, chips on a rail, and
 // sparks on the hard surfaces.
 void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
@@ -1059,10 +1058,10 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
             throwing += up * (lean * 1.1f * speed);
             rate += lean * lean * 149.0f * rate;
             float across = throwing * up; // how much of it goes along the board's up
-            if (fabsf(across) < 450.0f) {
+            if (EA::Math::fAbs(across) < 450.0f) {
                 upSpeed = 300.0f;
             } else {
-                upSpeed = fabsf(across) - 150.0f;
+                upSpeed = EA::Math::fAbs(across) - 150.0f;
                 if (across < 0.0f) {
                     throwing -= ((across + 450.0f) * 0.5f) * up;
                 } else {
