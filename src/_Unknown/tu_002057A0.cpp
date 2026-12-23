@@ -414,7 +414,6 @@ void func_002070E8(cAIUnknown79C* model)
 
 INCLUDE_ASM("_Unknown/tu_002057A0", func_00207198__13cAIUnknown79CP8t4Matrixf);
 #ifdef SKIP_ASM
-// 90.7%, see doc/problematic_functions.md
 // Descriptive name: swaps the rotation's rows and columns and turns the position back through it, which undoes a matrix
 // without scale.
 static inline void invertRigid(t4Matrix& matrix)
@@ -428,19 +427,34 @@ static inline void invertRigid(t4Matrix& matrix)
     swap = matrix.Rows[1].Vector.Z;
     matrix.Rows[1].Vector.Z = matrix.Rows[2].Vector.Y;
     matrix.Rows[2].Vector.Y = swap;
-    t4Vector position = -1.0f * getRow(matrix, 3);
+    t4Vector position = -1.0f * matrix.getOffset();
     position.Vector.W = 0.0f;
     position = func_00178078(matrix, position);
     position.Vector.W = 1.0f;
-    matrix.Rows[3] = position;
+    matrix.Rows[3].Quad = position.Quad; // as t4Matrix::setOffset does
 }
 
-// Descriptive name: the matrix after the same scale in x, y and z.
-static inline void scaleFirst(t4Matrix& matrix, float value)
+// Descriptive names: what func_00207198 sets in a skeleton and in a part. They take the array's elements by reference;
+// retail's order of the addresses shows it, and it differs from that of getSkeleton and &array[i].
+static inline void setChild(cAIUnknown7C0& skeleton, int id)
 {
-    t4Matrix scale = t4Matrix::Identity;
-    scale = scale.scale(t4Vector(value, value, value, 1.0f));
-    matrix = matrix * scale;
+    skeleton.Unknown384 = id;
+}
+static inline void setTargets(cAIUnknown7C0& skeleton, int count)
+{
+    skeleton.Unknown38C = count;
+    skeleton.Unknown388 = 0;
+}
+static inline void setJoints(cAIUnknown7C0& skeleton, int count, tAnimJoint* joints)
+{
+    skeleton.Unknown38C = count;
+    skeleton.Unknown388 = joints;
+}
+static inline void setPose(cUnknown205018* part, cAIUnknown7C0& skeleton, t4Matrix& joints, t4Matrix& start)
+{
+    part->Unknown00 = &skeleton;
+    part->Unknown04 = &joints;
+    part->Unknown08 = &start;
 }
 
 // Gives each of the models' parts its skeleton and matrices, sets the matrices its joints start with, and turns the ones
@@ -457,33 +471,28 @@ void cAIUnknown79C::func_00207198(t4Matrix* matrices, float value)
         for (int j = 0; j < model->NumParts; j++) {
             cUnknown205018* part = &model->Parts[j];
             int numJoints = part->Header->mNumBones;
-            int id = part->Header->mPartId;
             int numTargets = part->Header->mNumMorphTargs;
+            int id = part->Header->mPartId;
             if (numJoints || numTargets) {
+                int index = 0;
                 int offset = 0;
-                int count = Unknown20;
-                int index;
-                for (index = 0; index < count; index++) {
-                    offset += getSkeleton(index)->getNumJoints();
+                for (; index < Unknown20; index++) {
+                    offset += Unknown24[index].getNumJoints();
                     if (Unknown24[index].Unknown384 == id) {
                         break;
                     }
                 }
-                part->Unknown00 = getSkeleton(index);
-                part->Unknown04 = &matrices[offset];
-                part->Unknown08 = &model->Unknown4C70[offset];
-                if (index > count - 1) {
-                    Unknown20 = count + 1;
-                    Unknown24[index].Unknown384 = id;
-                    Unknown3D3C[id] = index;
+                setPose(part, Unknown24[index], matrices[offset], model->Unknown4C70[offset]);
+                if (index > Unknown20 - 1) {
+                    Unknown20++;
+                    setChild(Unknown24[index], id);
                     Unknown3CF8[id] = part;
+                    Unknown3D3C[id] = index;
                     if (numTargets) {
-                        getSkeleton(index)->Unknown38C = numTargets;
-                        getSkeleton(index)->Unknown388 = 0;
+                        setTargets(Unknown24[index], numTargets);
                     } else {
-                        getSkeleton(index)->Unknown38C = numJoints;
+                        setJoints(Unknown24[index], numJoints, part->Unknown18);
                         Unknown24[index].Unknown390 = offset;
-                        getSkeleton(index)->Unknown388 = part->Unknown18;
                     }
                 }
             }
@@ -511,12 +520,15 @@ void cAIUnknown79C::func_00207198(t4Matrix* matrices, float value)
             model->Unknown4C = 1;
             for (int j = 0; j < 50; j++) {
                 invertRigid(model->Unknown4C70[j]);
-                scaleFirst(model->Unknown4C70[j], value);
+                t4Matrix scale = t4Matrix::Identity;
+                scale = scale.scale(t4Vector(value, value, value, 1.0f));
+                model->Unknown4C70[j] = model->Unknown4C70[j] * scale;
             }
         } else {
-            t4Matrix& matrix = model->Unknown4C70[19];
-            invertRigid(matrix);
-            scaleFirst(matrix, value);
+            invertRigid(model->Unknown4C70[19]);
+            t4Matrix scale = t4Matrix::Identity;
+            scale = scale.scale(t4Vector(value, value, value, 1.0f));
+            model->Unknown4C70[19] = model->Unknown4C70[19] * scale;
         }
     }
 }
