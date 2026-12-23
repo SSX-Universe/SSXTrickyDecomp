@@ -434,8 +434,7 @@ public:
     /* 0x4C */ char Unknown4C[0x20];
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ char Unknown70[0xA00];
-    /* 0xA70 */ unsigned short UnknownA70; // the first character of the string
-    /* 0xA72 */ char UnknownA72[0x7FE];
+    /* 0xA70 */ unsigned short UnknownA70[0x400]; // the string
     // Size 0x1470: func_001957D8 reads a word per line here, and in func_001D3A88__12cSaveOverlay the next local
     // after an object at sp+0 is at sp+0x1470.
     /* 0x1270 */ int Unknown1270[0x80]; // the width of each line
@@ -462,7 +461,7 @@ public:
     void func_002B10C8(const unsigned short* text);
     void func_002B4CC0(float value) { Unknown12C.func_001961E8(value); }
     void func_002B4CC8(float value) { Unknown12C.func_001961F0(value, Unknown12C.Unknown14); }
-    int func_002B4CD8() { return Unknown12C.UnknownA70 == 0; }
+    int func_002B4CD8() { return Unknown12C.UnknownA70[0] == 0; }
     void func_002B4DE0(int value) { Unknown11C = value; }
     int func_002B4DE8() { return Unknown11C; }
     void func_002B4E60(int value)
