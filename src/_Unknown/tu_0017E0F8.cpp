@@ -111,7 +111,7 @@ static const tBlockPoolDesc blockPools[12] = {
     {192, 0x400}, {60, 0x580}, {40, 0x800}, {1, 0x1000}, {1, 0x2000}, {1, 0x4000},
 };
 
-// 98.1%, see doc/problematic_functions.md
+// 98.5%, see doc/problematic_functions.md
 // Loads a race: makes the game's managers, its views, its fonts and overlays. Unknown08 counts the steps.
 void cGame::Init()
 {
@@ -122,8 +122,8 @@ void cGame::Init()
     D_00346480.func_00257630();
     D_00337C58->Unknown724->func_001E1088(0);
     D_00337C58->Unknown08 = 1;
-    D_00337C58->Pads->GetPad(0)->func_0017AA90(table->Options.Unknown1670 != 0);
-    D_00337C58->Pads->GetPad(1)->func_0017AA90(table->Options.Unknown1674 != 0);
+    D_00337C58->Pads->GetPad(0)->func_0017AA90(table->getOptions()->Unknown1670 != 0);
+    D_00337C58->Pads->GetPad(1)->func_0017AA90(table->getOptions()->Unknown1674 != 0);
     Unknown68 = 0;
     Unknown48 = 0;
     Unknown70 = -1.0f;
