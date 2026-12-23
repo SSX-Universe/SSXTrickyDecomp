@@ -1065,9 +1065,7 @@ void func_0016B960(void* block)
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "_Unknown/tu_00167208.h"
-#endif
 
 int D_00335258 = 1;
 tAIUnknown335260 D_00335260[4] = {

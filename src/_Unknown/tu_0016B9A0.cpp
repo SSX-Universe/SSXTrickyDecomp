@@ -203,9 +203,7 @@ void tAIUnknown320C::func_0016BCA8()
 INCLUDE_RODATA("_Unknown/tu_0016B9A0", D_0037EE18);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "_Unknown/tu_0016B9A0.h"
-#endif
 
 tCourseOrder D_003352F0[8] = {
     { (tVenue)0, { 1, 2, 3 } },
