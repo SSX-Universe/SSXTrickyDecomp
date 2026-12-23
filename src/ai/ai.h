@@ -21,6 +21,7 @@ class cPS2GraphicsMan;
 class cAI;
 class cBroadPhaseBox;
 class cVideoStreamMan;
+class cParticleMan;
 class cLessonMan;
 class cAIWorld;
 class cLessonUnknownA4;
@@ -766,7 +767,8 @@ public:
     /* 0x6C */ char Unknown6C[8];
     /* 0x74 */ int Unknown74;
     /* 0x78 */ float Unknown78;
-    /* 0x7C */ char Unknown7C[8];
+    /* 0x7C */ char Unknown7C[4];
+    /* 0x80 */ cParticleMan* ParticleMan;
     /* 0x84 */ int Unknown84;
     /* 0x88 */ char Unknown88[8];
     /* 0x90 */ tGameView Views[4];

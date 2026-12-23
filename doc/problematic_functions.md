@@ -5,6 +5,8 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_001D9138__12cParticleMani` | `_Unknown/tu_001D8BC8` | 80.8% | Active count handling and slot address scheduling differ. | Compared early returns, result variable, slot pointer and store order. |
+| `__12cParticleMani` | `_Unknown/tu_001D8BC8` | 96.1% | Array construction loop and free list registers. | Compared direct member initialization with a local pool pointer, indexed links and a walking pointer. |
 | `signal__20cUVScrollTexFlipNodeif` | `object/railmannode` | 68.4% | Texture rounding and index updates differ. | Compared switch dispatch and chained conditions. The latter matches the branch order. |
 | `signal__12cTexFlipNodeif` | `object/railmannode` | 75.8% | Floating-point rounding, hazard nops and texture index updates. | Tried switch and chained conditions with explicit rounding. |
 | `func_001605A0__14cAIUnknown46C0P16cBoarderSequencef` | `_Unknown/tu_0015F060` | 98.2% | Retail inserts a nop before frame count conversion. | Checked both animation calls and weight stores. |
