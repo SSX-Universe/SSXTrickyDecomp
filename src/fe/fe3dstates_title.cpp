@@ -308,6 +308,224 @@ void cFE3DStateDVDContent::func_00298368()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00275148__20cFE3DStateDVDContent);
+#ifdef SKIP_ASM
+// 99.5%, see doc/problematic_functions.md
+void cFE3DStateDVDContent::func_00275148()
+{
+    if (UnknownA8) {
+        float progress = static_cast<float>(Unknown94->Unknown24) / static_cast<float>(Unknown94->Unknown28);
+        if (!Unknown94->Unknown10 || progress >= 0.5f) {
+            if (Unknown94->Next->isSentinel()) {
+                switch (UnknownA8) {
+                case 1:
+                    if (func_001F9D28(D_00337C58->Unknown728)) {
+                        UnknownA8 = 0;
+                        func_00275468(Unknown3C);
+                    }
+                    func_002994C8(0xCF3);
+                    Unknown80->unknownSlot4(1);
+                    Unknown84->unknownSlot4(1);
+                    Unknown88->unknownSlot4(1);
+                    Unknown8C->unknownSlot4(1);
+                    break;
+                case 2:
+                    if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown140->ID == 4) {
+                        UnknownA8 = 3;
+                        Unknown94 = static_cast<cFE3DWidget*>(Unknown68->List.getByIndex(0));
+                        func_001F9CA0(D_00337C58->Unknown728, 3, 1);
+                        func_00262548(&D_00337C58->Unknown734->Unknown70);
+                    } else if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown140->ID == 7) {
+                        UnknownA8 = 8;
+                        Unknown94 = static_cast<cFE3DWidget*>(
+                            static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(0))->List.getByIndex(0));
+                        func_00262588(&D_00337C58->Unknown734->Unknown70);
+                        static_cast<cFE3DWidget*>(
+                            static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->unknownSlot3(1);
+                        static_cast<cFE3DWidget*>(
+                            static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->Unknown30 = 0;
+                    } else if (static_cast<cFE3DMenu*>(Unknown3C)->Unknown140->ID == 8) {
+                        UnknownA8 = 10;
+                        Unknown94 = static_cast<cFE3DWidget*>(Unknown74->List.getByIndex(0));
+                        func_002625C8(&D_00337C58->Unknown734->Unknown70);
+                    }
+                    Unknown80->unknownSlot4(0);
+                    Unknown84->unknownSlot4(0);
+                    Unknown88->unknownSlot4(0);
+                    Unknown8C->unknownSlot4(0);
+                    Unknown94->unknownSlot3(1);
+                    Unknown94->Unknown30 = 0;
+                    break;
+                case 3:
+                    if (func_001F9D28(D_00337C58->Unknown728)) {
+                        UnknownA8 = 0;
+                        Unknown94 = 0;
+                        func_00275468(Unknown68);
+                        func_002994C8(0xCF8);
+                        Unknown60->unknownSlot3(1);
+                        Unknown60->Unknown30 = 0;
+                    }
+                    break;
+                case 8:
+                    if (func_001F9D28(D_00337C58->Unknown728)) {
+                        UnknownA8 = 0;
+                        Unknown94 = 0;
+                        func_00275468(Unknown70);
+                        UnknownA0->unknownSlot4(1);
+                        UnknownA4->unknownSlot4(1);
+                        D_00337C58->Unknown734->UnknownA4->unknownSlot27();
+                        func_00299338(static_cast<cFE3DMenu*>(Unknown70->Unknown140)->Unknown140);
+                    }
+                    func_002994C8(0xCFC);
+                    Unknown60->unknownSlot3(1);
+                    Unknown60->Unknown30 = 0;
+                    break;
+                case 5:
+                case 9:
+                case 11:
+                    Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown3C)->List.getByIndex(0));
+                    Unknown94->unknownSlot3(1);
+                    Unknown94->Unknown30 = 0;
+                    func_00299688();
+                    if (UnknownA8 != 11) {
+                        Unknown60->unknownSlot3(1);
+                        Unknown60->Unknown30 = 1;
+                    }
+                    UnknownA8 = 1;
+                    UnknownA0->unknownSlot4(0);
+                    UnknownA4->unknownSlot4(0);
+                    break;
+                case 4:
+                    UnknownA8 = 6;
+                    Unknown94 = static_cast<cFE3DWidget*>(Unknown6C->List.getByIndex(0));
+                    Unknown94->unknownSlot3(1);
+                    Unknown94->Unknown30 = 0;
+                    Unknown64->unknownSlot4(1);
+                    func_00299688();
+                    Unknown60->unknownSlot3(1);
+                    Unknown60->Unknown30 = 1;
+                    break;
+                case 6:
+                    UnknownA8 = 0;
+                    Unknown94 = 0;
+                    func_00275468(Unknown6C);
+                    func_002995A8(D_00348098[Unknown68->Unknown140->ID]);
+                    Unknown60->unknownSlot3(1);
+                    Unknown60->Unknown30 = 0;
+                    break;
+                case 7:
+                    UnknownA8 = 3;
+                    Unknown94 = static_cast<cFE3DWidget*>(Unknown68->List.getByIndex(0));
+                    Unknown94->unknownSlot3(1);
+                    Unknown94->Unknown30 = 0;
+                    func_00299688();
+                    Unknown60->unknownSlot3(1);
+                    Unknown60->Unknown30 = 1;
+                    break;
+                case 10:
+                    UnknownA8 = 0;
+                    Unknown94 = 0;
+                    func_00275468(Unknown74);
+                    func_002994C8(0xCFD);
+                    break;
+                }
+            } else {
+                cFE3DWidget* last = Unknown94;
+                Unknown94 = static_cast<cFE3DWidget*>(last->Next);
+                Unknown94->unknownSlot3(1);
+                Unknown94->func_002ACCE0(last->func_002ACCE8());
+                if (UnknownA8 == 8 || UnknownA8 == 9) {
+                    cFE3DMenu* column = static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1));
+                    cFE3DWidget* entry = static_cast<cFE3DWidget*>(column->func_0026F970(Unknown94->func_002ABEC0()));
+                    if (entry) {
+                        entry->unknownSlot3(1);
+                        entry->Unknown30 = last->Unknown30;
+                    }
+                }
+            }
+        }
+    } else if (Unknown30 == Unknown70) {
+        if (D_00337C58->Unknown734->UnknownA4->unknownSlot30()) {
+            int id = (UnknownB4 + 1) % 21;
+            cFE3DMenu* left = static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(0));
+            cFE3DMenu* right = static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1));
+            cFE3DWidget* entry = static_cast<cFE3DWidget*>(left->List.getByID(id));
+            if (entry) {
+                left->unknownSlot43(entry->func_002ABEC0());
+                Unknown70->unknownSlot43(0);
+            } else {
+                entry = static_cast<cFE3DWidget*>(right->List.getByID(id));
+                right->unknownSlot43(entry->func_002ABEC0());
+                Unknown70->unknownSlot43(1);
+            }
+            func_00299338(entry);
+        }
+    } else if (Unknown30 == Unknown68) {
+        if (!Unknown78->Unknown14) {
+            if (func_001F9D28(D_00337C58->Unknown728)) {
+                Unknown78->unknownSlot4(1);
+                Unknown78->Unknown110 = UnknownAC;
+                Unknown78->unknownSlot3(1);
+                Unknown78->Unknown30 = 0;
+                Unknown78->unknownSlot7();
+            }
+        } else if (Unknown78->Unknown30 == 1 && Unknown78->Unknown24 == Unknown78->Unknown28) {
+            Unknown78->Unknown110 = UnknownAC;
+            Unknown78->unknownSlot3(1);
+            Unknown78->Unknown30 = 0;
+            Unknown78->unknownSlot7();
+        }
+    } else if (Unknown30 == Unknown3C) {
+        if (!Unknown7C->Unknown14) {
+            if (func_001F9D28(D_00337C58->Unknown728)) {
+                Unknown7C->unknownSlot4(1);
+                Unknown7C->Unknown110 = UnknownB0;
+                Unknown7C->unknownSlot3(1);
+                Unknown7C->Unknown30 = 0;
+                Unknown7C->unknownSlot7();
+            }
+        } else if (Unknown7C->Unknown30 == 1 && Unknown7C->Unknown24 == Unknown7C->Unknown28) {
+            Unknown7C->Unknown110 = UnknownB0;
+            Unknown7C->unknownSlot3(1);
+            Unknown7C->Unknown30 = 0;
+            Unknown7C->unknownSlot7();
+        }
+    }
+    Unknown54->unknownSlot4(0);
+    Unknown98->unknownSlot4(0);
+    Unknown9C->unknownSlot4(0);
+    if (Unknown30 && Unknown30 != Unknown6C && Unknown30 != Unknown70) {
+        cFE3DWidget* entry = static_cast<cFE3DMenu*>(Unknown30)->Unknown140;
+        if (entry) {
+            t4Vector position(entry->Unknown80);
+            t4Vector size;
+            entry->unknownSlot37(&size);
+            position.Vector.Y += size.Vector.Y * 0.5f;
+            position.Vector.X -= 80.0f;
+            cFE3DWidget* cursor = Unknown54;
+            t4Vector offset(position - cursor->Unknown80);
+            offset.Vector.W = 1.0f;
+            cursor->unknownSlot13(offset);
+            Unknown54->unknownSlot4(1);
+        }
+    } else if (Unknown30 == Unknown70) {
+        cFE3DWidget* entry = static_cast<cFE3DMenu*>(Unknown70->Unknown140)->Unknown140;
+        if (entry) {
+            t4Vector position(entry->Unknown80);
+            t4Vector size;
+            entry->unknownSlot37(&size);
+            position.Vector.Y += size.Vector.Y * 0.5f;
+            position.Vector.X -= 5.0f;
+            cFE3DWidget* cursor = Unknown98;
+            t4Vector offset(position - cursor->Unknown80);
+            offset.Vector.W = 1.0f;
+            cursor->unknownSlot13(offset);
+            Unknown98->unknownSlot4(1);
+        }
+        Unknown9C->unknownSlot4(1);
+    }
+    cFE3DState::func_00275148();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__20cFE3DStateDVDContentP10cFE3DState);
 #ifdef SKIP_ASM

@@ -26,6 +26,9 @@ void func_00262920(tFE3DUnknown70* manager);
 void func_002628E0(tFE3DUnknown70* manager);
 void func_002623F0(tFE3DUnknown70* manager);
 void func_00262438(tFE3DUnknown70* manager);
+void func_00262548(tFE3DUnknown70* manager);
+void func_00262588(tFE3DUnknown70* manager);
+void func_002625C8(tFE3DUnknown70* manager);
 void func_002623D8(tFE3DUnknown70* manager);
 void func_00262508(tFE3DUnknown70* manager);
 void func_00262388(tFE3DUnknown70* manager);
@@ -249,7 +252,7 @@ public:
     void func_002995A8(const char* text);
     void func_00299688();
 
-    /* 0x54 */ int Unknown54;
+    /* 0x54 */ cFE3DWidget* Unknown54;
     /* 0x58 */ cFE3DWEntry* Unknown58;
     /* 0x5C */ cFE3DWEntry* Unknown5C;
     /* 0x60 */ cFE3DWEntry* Unknown60;
@@ -258,15 +261,15 @@ public:
     /* 0x6C */ cFE3DMenu* Unknown6C;
     /* 0x70 */ cFE3DMenu* Unknown70;
     /* 0x74 */ cFE3DMenu* Unknown74;
-    /* 0x78 */ cFE3DWidget* Unknown78;
-    /* 0x7C */ cFE3DWidget* Unknown7C;
+    /* 0x78 */ cFE3DIcon* Unknown78;
+    /* 0x7C */ cFE3DIcon* Unknown7C;
     /* 0x80 */ cFE3DWidget* Unknown80;
     /* 0x84 */ cFE3DWidget* Unknown84;
     /* 0x88 */ cFE3DWidget* Unknown88;
     /* 0x8C */ cFE3DWidget* Unknown8C;
     /* 0x90 */ int Unknown90;
     /* 0x94 */ cFE3DWidget* Unknown94;
-    /* 0x98 */ int Unknown98;
+    /* 0x98 */ cFE3DWidget* Unknown98;
     /* 0x9C */ cFE3DWidget* Unknown9C;
     /* 0xA0 */ cFE3DWEntry* UnknownA0;
     /* 0xA4 */ cFE3DWEntry* UnknownA4;
