@@ -30,8 +30,15 @@ struct tSoundVolume {
 // An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes, unnamed): read by func_0021AE90, which sets
 // a rider's sound volume and pitch from it.
 struct tAudioUnknown50 {
-    /* 0x00 */ char* Unknown00; // freed with the rest by func_00211960
-    /* 0x04 */ char Unknown04[0x4C];
+    tAudioUnknown50() : Unknown00(0), Unknown44(0), Unknown48(0) {}
+    ~tAudioUnknown50(); // 0x0021E738
+    void Free() { delete Unknown00; Unknown00 = 0; }
+
+    /* 0x00 */ unsigned char* Unknown00; // the program's bytes ("BoardProg" is the allocation tag)
+    /* 0x04 */ int Unknown04[16]; // the stack of func_0021AE90, which runs it
+    /* 0x44 */ int Unknown44; // the place in the program: its length once compiled
+    /* 0x48 */ int Unknown48; // the stack's depth
+    /* 0x4C */ int Unknown4C; // the value being worked on
 };
 
 // The game's audio front end (RTTI: cBXAudio : cController). SSX 3's counterpart is cSSXAudio (src/sound/ssxAudio.cpp,
@@ -238,6 +245,10 @@ public:
     void func_00211B58();
     void func_002116D8();
     void func_00214E60(int flag);
+    void func_00210C38();
+    void func_0021B828();
+    void func_0021D0C0();
+    void FreeBoardPrograms(); // an inline, as in retail (descriptive name)
     // The history of sounds that shouldn't repeat yet, four values per entry in mPlayHistory (SSX 3's names).
     int PlayHistoryExists(int instance);
     void PlayHistoryUpdate();
@@ -261,9 +272,14 @@ public:
     void ChangePosition(cBoarder* rider1, cBoarder* rider2, cBoarder* rider3, int from, int to);
     void func_00233D38(cBoarder* rider);
     void func_002347C8(cBoarder* rider, cBoarder* other);
-    void func_00218EB0();
+    void func_00218EB0(cBoarder* rider);
     void func_0021A210();
-    void func_00233A18();
+    void func_00233A18(cBoarder* rider);
+    void func_00233950(cBoarder* rider, int a2);
+    void func_00235170(cBoarder* rider, int a2);
+    void func_00212E98(int which);
+    void func_00216D58(cBoarder* rider);
+    void func_002174F8(cBoarder* rider, int a2);
     void func_00233E78(cBoarder* rider);
 
     /* 0x382C */ char Unknown382C[0x4];
@@ -296,7 +312,7 @@ public:
     /* 0x6E38 */ int Unknown6E38;
     /* 0x6E3C */ int Unknown6E3C;
     /* 0x6E40 */ int Unknown6E40;
-    /* 0x6E44 */ char Unknown6E44[0x6E48 - 0x6E44];
+    /* 0x6E44 */ int Unknown6E44; // the next piece of the track's stream
     /* 0x6E48 */ int Unknown6E48;
     /* 0x6E4C */ int Unknown6E4C;
     /* 0x6E50 */ int Unknown6E50;
@@ -332,7 +348,10 @@ public:
     /* 0x7450 */ int Unknown7450;
     /* 0x7454 */ int Unknown7454;
     /* 0x7458 */ int Unknown7458; // a sound of bank 5
-    /* 0x745C */ tAudioUnknown50 Unknown745C[3][10]; // for HandleGlide, HandleAIGlide and HandleCarve, one per surface type
+    // The programs of HandleGlide, HandleAIGlide and HandleCarve, one per surface type.
+    /* 0x745C */ tAudioUnknown50 Unknown745C[10];
+    /* 0x777C */ tAudioUnknown50 Unknown777C[10];
+    /* 0x7A9C */ tAudioUnknown50 Unknown7A9C[10];
     /* 0x7DBC */ cCircBuffer* Unknown7DBC; // speech handles waiting to be played
     /* 0x7DC0 */ tAudioUnknown7C* Unknown7DC0; // an array of Unknown7DC4 entries
     /* 0x7DC4 */ int Unknown7DC4;
@@ -348,6 +367,15 @@ public:
 void SSXAUDIO_Init(int mode);
 // Deletes the audio system object (SSX 3's name).
 void SSXAUDIO_DeInit();
+
+inline void cBXAudio::FreeBoardPrograms()
+{
+    for (int i = 0; i < 10; i++) {
+        Unknown745C[i].Free();
+        Unknown777C[i].Free();
+        Unknown7A9C[i].Free();
+    }
+}
 
 inline void cBXAudio::ApplyDuck(int control, float level)
 {
