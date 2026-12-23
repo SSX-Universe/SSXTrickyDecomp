@@ -1827,9 +1827,9 @@ void cMCOverlayManager::func_001D2CF0()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", GetDeviceDisplayString__17cMCOverlayManageriPUs);
+INCLUDE_ASM("main/memcard", GetDeviceDisplayString__17cMCOverlayManageriPUsi);
 #ifdef SKIP_ASM
-void cMCOverlayManager::GetDeviceDisplayString(int device, unsigned short* pString)
+void cMCOverlayManager::GetDeviceDisplayString(int device, unsigned short* pString, int size)
 {
     if (mDevices[device].bPluggedIn) {
         if (!mDevices[device].bValid) {

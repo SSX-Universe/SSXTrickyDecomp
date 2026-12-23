@@ -20,11 +20,17 @@ struct tMemCardDevice {
 
 // A save file's entry in cPS2MemCard. Size 0x70 (0x78 in SSX 3, which keeps a date); no source name.
 struct tMemCardFile {
-    /* 0x00 */ int Broken;
-    /* 0x04 */ int Unknown04; // a non-zero value also counts as broken
-    /* 0x08 */ int Disabled;
+    /* 0x00 */ bool Broken;
+    /* 0x04 */ bool Unknown04; // also counts as broken
+    /* 0x08 */ bool Disabled;
     /* 0x0C */ char Name[0x40];
     /* 0x4C */ char Title[0x24];
+};
+
+// A libmc directory entry, filled by sceMcGetDir. Size 0x40.
+struct tMemCardDirEntry {
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ char Name[0x20];
 };
 
 // The PS2 memory card device. Only the members used by decompiled code are declared.
@@ -148,7 +154,7 @@ public:
     /* 0x380 */ char Unknown380[0x10]; // a libmc directory entry, filled by sceMcGetDir
     /* 0x390 */ int FileSize;
     /* 0x394 */ char Unknown394[0x2C];
-    /* 0x3C0 */ char DirEntries[0x100];
+    /* 0x3C0 */ tMemCardDirEntry DirEntries[4];
     /* 0x4C0 */ char mSourceIconPath[0x20];
     /* 0x4E0 */ char Unknown4E0[0x20];
 };

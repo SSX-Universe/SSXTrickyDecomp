@@ -3,12 +3,38 @@
 #include "realmem.h"
 #include "libmc.h"
 #include "bx/appman.h"
+#include "main/loadmodules.h"
 #include "ui/overlayman_callees.h"
 #include <stdio.h>
 #include <string.h>
 
 char* func_0017CCF8(char* dest, const unsigned short* src);
 int func_002FD260(const char* text); // strlen
+
+// A save's icon.sys file (libmc's format). Size 0x3C4.
+struct tMemCardIconSys {
+    /* 0x000 */ char Head[4];
+    /* 0x004 */ unsigned short Unknown04;
+    /* 0x006 */ unsigned short LineFeed;
+    /* 0x008 */ unsigned int Unknown08;
+    /* 0x00C */ unsigned int Transparency;
+    /* 0x010 */ int Background[4][4];
+    /* 0x050 */ float LightDirection[3][4];
+    /* 0x080 */ float LightColor[3][4];
+    /* 0x0B0 */ float Ambient[4];
+    /* 0x0C0 */ unsigned short Title[34];
+    /* 0x104 */ char ListIcon[0x40];
+    /* 0x144 */ char CopyIcon[0x40];
+    /* 0x184 */ char DeleteIcon[0x40];
+    /* 0x1C4 */ char Unknown1C4[0x200];
+};
+extern tMemCardIconSys D_00346010;
+extern char* D_00345F40[3]; // the icon file names: list, copy and delete
+extern int D_00345F60[4][4]; // the icon's background colours
+extern float D_00345FA0[3][4]; // light directions
+extern float D_00345FD0[3][4]; // light colours
+extern float D_00346000[4]; // ambient light
+extern const int D_003A49E0[]; // the icon files' sizes
 
 INCLUDE_ASM("util/bxps2memcard", _$_11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -23,7 +49,7 @@ cPS2MemCard::~cPS2MemCard()
 
 INCLUDE_ASM("util/bxps2memcard", Init__11cPS2MemCard);
 #ifdef SKIP_ASM
-// 98.5%, see doc/problematic_functions.md
+// 98.7%, see doc/problematic_functions.md
 void cPS2MemCard::Init()
 {
     Unknown0C = 0x16;
@@ -41,10 +67,10 @@ void cPS2MemCard::Init()
     Unknown34 = 0;
     ReadFailed = 0;
     WriteFailed = 0;
-    Unknown38 = -1;
-    MaxFiles = 4;
     Unknown18 = -1;
     DeleteSlot = -1;
+    Unknown38 = -1;
+    MaxFiles = 4;
     MEM_fill(FileName, 0, 0x40);
     MEM_fill(FilePath, 0, 0x40);
     MEM_fill(IconPath, 0, 0x40);
@@ -335,6 +361,353 @@ void cPS2MemCard::SetReadClose()
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", SetState__11cPS2MemCardi);
+#ifdef SKIP_ASM
+// Enters a state of the card state machine and starts its libmc call. A call that fails at once moves to state 1
+// (16 while listing the files).
+void cPS2MemCard::SetState(int state)
+{
+    State = state;
+    switch (state) {
+    case 1: {
+        Devices[Device].Result = D_00345F54;
+        if (LoadBuffer) {
+            REAL__MEM_free(LoadBuffer);
+            LoadBuffer = 0;
+        }
+        if (Unknown18 >= 0) {
+            int result = func_002F1598(Unknown18);
+            D_00345F54 = result;
+            if (result >= 0) {
+                SetState(2);
+            }
+            Unknown18 = -1;
+        }
+        TransferData = 0;
+        DeleteSlot = -1;
+        TransferSize = 0;
+        break;
+    }
+    case 3:
+        StartGetInfo();
+        break;
+    case 36: {
+        WriteFailed = 0;
+        int result = func_002F1560(Device, 0, FilePath);
+        D_00345F54 = result;
+        if (result < 0) {
+            SetState(1);
+        }
+        break;
+    }
+    case 37: {
+        char* path = IconPath;
+        sprintf(path, "%s/%s", FilePath, "icon.sys");
+        int result = func_002F1428(Device, 0, path, 0x203);
+        D_00345F54 = result;
+        Unknown18 = -1;
+        if (result < 0) {
+            SetState(1);
+        }
+        break;
+    }
+    case 38: {
+        char* title = TitleString;
+        MEM_fill(&D_00346010, 0, 0x3C4);
+        strcpy(D_00346010.Head, "PS2D");
+        AsciiToShiftJIS(this, D_00346010.Title, title);
+        if (Unknown0C > 0) {
+            D_00346010.LineFeed = Unknown0C;
+        } else {
+            D_00346010.LineFeed = func_002FD260(title) * 2;
+        }
+        D_00346010.Transparency = 0x60;
+        MEM_copy(D_00346010.Background, D_00345F60, 0x40);
+        MEM_copy(D_00346010.LightDirection, D_00345FA0, 0x30);
+        MEM_copy(D_00346010.LightColor, D_00345FD0, 0x30);
+        MEM_copy(D_00346010.Ambient, D_00346000, 0x10);
+        libc__strcpy_newlib_(D_00346010.ListIcon, D_00345F40[0]);
+        libc__strcpy_newlib_(D_00346010.CopyIcon, D_00345F40[1]);
+        libc__strcpy_newlib_(D_00346010.DeleteIcon, D_00345F40[2]);
+        int result = func_002F18D8(Unknown18, &D_00346010, 0x3C4);
+        D_00345F54 = result;
+        if (result < 0) {
+            SetState(1);
+        }
+        break;
+    }
+    case 39: {
+        int result = func_002F1598(Unknown18);
+        D_00345F54 = result;
+        if (result < 0) {
+            Unknown18 = -1;
+            SetState(1);
+        } else {
+            Unknown18 = -1;
+        }
+        break;
+    }
+    case 40:
+    case 44:
+    case 48: {
+        char path[64];
+        if (LoadBuffer) {
+            REAL__MEM_free(LoadBuffer);
+            LoadBuffer = 0;
+        }
+        int icon = State == 44 ? 1 : (State == 48 ? 2 : 0);
+        sprintf(path, "%s/%s", mSourceIconPath, D_00345F40[icon]);
+        Unknown38 = ASYNCFILE_load(path, 0x10);
+        break;
+    }
+    case 41:
+    case 45:
+    case 49: {
+        int icon = State == 45 ? 1 : (State == 49 ? 2 : 0);
+        char* path = IconPath;
+        sprintf(path, "/%s/%s", FileName, D_00345F40[icon]);
+        int result = func_002F1428(Device, 0, path, 0x203);
+        D_00345F54 = result;
+        if (result < 0) {
+            Unknown18 = -1;
+            SetState(1);
+        } else {
+            Unknown18 = -1;
+        }
+        break;
+    }
+    case 42:
+    case 46:
+    case 50: {
+        int result = func_002F18D8(Unknown18, LoadBuffer, Unknown34);
+        D_00345F54 = result;
+        if (result < 0) {
+            SetState(1);
+        }
+        break;
+    }
+    case 43:
+    case 47:
+    case 51: {
+        if (LoadBuffer) {
+            REAL__MEM_free(LoadBuffer);
+            LoadBuffer = 0;
+        }
+        int result = func_002F1598(Unknown18);
+        D_00345F54 = result;
+        if (result < 0) {
+            Unknown18 = -1;
+            SetState(1);
+        } else {
+            Unknown18 = -1;
+        }
+        break;
+    }
+    case 22: {
+        int result = func_002F1428(Device, 0, FilePath, 0x203);
+        D_00345F54 = result;
+        if (result < 0) {
+            Unknown18 = -1;
+            SetState(1);
+        } else {
+            Unknown18 = -1;
+        }
+        break;
+    }
+    case 23: {
+        D_00345F54 = func_002F18D8(Unknown18, TransferData, TransferSize);
+        TransferData = 0;
+        TransferSize = 0;
+        if (D_00345F54 < 0) {
+            SetState(1);
+        }
+        break;
+    }
+    case 24:
+        if (Unknown18 >= 0) {
+            int result = func_002F1598(Unknown18);
+            D_00345F54 = result;
+            if (result < 0) {
+                Unknown18 = -1;
+                SetState(1);
+            } else {
+                Unknown18 = -1;
+            }
+        } else {
+            SetState(25);
+        }
+        break;
+    case 28: {
+        ReadFailed = 0;
+        int result = func_002F1428(Device, 0, FilePath, 1);
+        D_00345F54 = result;
+        Unknown18 = -1;
+        if (result != 0) {
+            SetState(1);
+        }
+        break;
+    }
+    case 29: {
+        int result = func_002F17B8(Unknown18, TransferData, TransferSize);
+        D_00345F54 = result;
+        if (result != 0) {
+            SetState(1);
+        }
+        break;
+    }
+    case 30:
+        if (Unknown18 >= 0) {
+            int result = func_002F1598(Unknown18);
+            D_00345F54 = result;
+            if (result < 0) {
+                Unknown18 = -1;
+                SetState(1);
+            } else {
+                Unknown18 = -1;
+            }
+        } else {
+            SetState(31);
+        }
+        break;
+    case 54: {
+        Devices[Device].Result = 0;
+        int result = func_002F2180(Device, 0, FilePath);
+        D_00345F54 = result;
+        if (result < 0) {
+            SetState(1);
+        }
+        break;
+    }
+    case 55:
+    case 56:
+    case 57: {
+        int icon = State == 56 ? 1 : (State == 57 ? 2 : 0);
+        char* path = IconPath;
+        sprintf(path, "/%s/%s", FileName, D_00345F40[icon]);
+        int result = func_002F2180(Device, 0, path);
+        D_00345F54 = result;
+        if (result < 0) {
+            SetState(1);
+        }
+        break;
+    }
+    case 58: {
+        char* path = IconPath;
+        sprintf(path, "/%s/%s", FileName, "icon.sys");
+        int result = func_002F2180(Device, 0, path);
+        D_00345F54 = result;
+        if (result < 0) {
+            SetState(1);
+        }
+        break;
+    }
+    case 59: {
+        int result = func_002F2180(Device, 0, FileName);
+        D_00345F54 = result;
+        if (result < 0) {
+            SetState(1);
+        }
+        break;
+    }
+    case 7:
+        for (Unknown28 = 0; Unknown28 < MaxFiles; Unknown28++) {
+            if (HasFileName(Unknown28)) {
+                sprintf(IconPath, "/%s/%s", Files[Unknown28].Name, "icon.sys");
+                SetState(8);
+                break;
+            }
+        }
+        break;
+    case 8: {
+        int result = func_002F1428(Device, 0, IconPath, 1);
+        D_00345F54 = result;
+        if (result < 0) {
+            Unknown18 = -1;
+            SetBadFile(Unknown28);
+            SetState(16);
+        } else {
+            Unknown18 = -1;
+        }
+        break;
+    }
+    case 10: {
+        int result = func_002F17B8(Unknown18, &D_00346010, 0x3C4);
+        D_00345F54 = result;
+        if (result < 0) {
+            SetBadFile(Unknown28);
+            SetState(15);
+        }
+        break;
+    }
+    case 9: {
+        int result = func_002F1598(Unknown18);
+        D_00345F54 = result;
+        if (result < 0) {
+            SetState(16);
+        } else {
+            Unknown18 = -1;
+        }
+        break;
+    }
+    case 11: {
+        char* path = FilePath;
+        char* entry = Unknown380;
+        char* name = Files[Unknown28].Name;
+        sprintf(path, "/%s/%s", name, name);
+        MEM_fill(entry, 0, 0x40);
+        int result = func_002F1D88(Device, 0, path, 0, 1, entry);
+        D_00345F54 = result;
+        if (result < 0) {
+            SetState(16);
+        }
+        break;
+    }
+    case 12:
+    case 13:
+    case 14: {
+        int icon = State == 13 ? 1 : (State == 14 ? 2 : 0);
+        char* path = IconPath;
+        char* entry = Unknown380;
+        sprintf(path, "/%s/%s", Files[Unknown28].Name, D_00345F40[icon]);
+        MEM_fill(entry, 0, 0x40);
+        int result = func_002F1D88(Device, 0, path, 0, 1, entry);
+        D_00345F54 = result;
+        if (result < 0) {
+            SetState(16);
+        }
+        break;
+    }
+    case 15: {
+        int result = func_002F1598(Unknown18);
+        D_00345F54 = result;
+        if (result < 0) {
+            Unknown18 = -1;
+            SetState(16);
+        } else {
+            Unknown18 = -1;
+        }
+        break;
+    }
+    case 2:
+    case 4:
+    case 6:
+    case 16:
+    case 18:
+    case 21:
+    case 25:
+    case 27:
+    case 31:
+    case 35:
+    case 52:
+    case 53:
+        break;
+    default:
+        if (Unknown3C == 0) {
+            StartGetInfo();
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", StartGetInfo__11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -361,8 +734,38 @@ bool cPS2MemCard::IsBusy()
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", DidFormatFail__11cPS2MemCard);
+#ifdef SKIP_ASM
+bool cPS2MemCard::DidFormatFail()
+{
+    switch (Devices[Device].Result) {
+    case -10002:
+    case -10001:
+    case -10:
+    case -9:
+    case -8:
+    case -3:
+    case -1:
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", GetResult__11cPS2MemCardi);
+#ifdef SKIP_ASM
+int cPS2MemCard::GetResult(int device)
+{
+    switch (Devices[device].Result) {
+    case -7 ... 0:
+    case -10002:
+    case -10001:
+        return Devices[device].Result;
+    case -10 ... -8:
+    default:
+        return -10;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", DidErrorOccur__11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -426,6 +829,18 @@ int cPS2MemCard::GetFreeSpace()
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", IsAvailable__11cPS2MemCardi);
+#ifdef SKIP_ASM
+bool cPS2MemCard::IsAvailable(int device)
+{
+    switch (Devices[device].Result) {
+    case -10001:
+    case -7:
+    case -5 ... 0:
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", IsFormatted__11cPS2MemCardi);
 #ifdef SKIP_ASM
@@ -502,7 +917,7 @@ INCLUDE_ASM("util/bxps2memcard", SetBrokenFile__11cPS2MemCardi);
 #ifdef SKIP_ASM
 void cPS2MemCard::SetBrokenFile(int slot)
 {
-    Files[slot].Broken = 1;
+    Files[slot].Broken = true;
 }
 #endif
 
@@ -510,7 +925,7 @@ INCLUDE_ASM("util/bxps2memcard", SetBadFile__11cPS2MemCardi);
 #ifdef SKIP_ASM
 void cPS2MemCard::SetBadFile(int slot)
 {
-    Files[slot].Unknown04 = 1;
+    Files[slot].Unknown04 = true;
 }
 #endif
 
@@ -518,7 +933,7 @@ INCLUDE_ASM("util/bxps2memcard", IsFileSlotBroken__11cPS2MemCardi);
 #ifdef SKIP_ASM
 bool cPS2MemCard::IsFileSlotBroken(int slot)
 {
-    if (Files[slot].Unknown04 != 0 || Files[slot].Broken != 0) {
+    if (Files[slot].Unknown04 || Files[slot].Broken) {
         return true;
     }
     return false;
@@ -529,11 +944,305 @@ INCLUDE_ASM("util/bxps2memcard", IsFileSlotDisabled__11cPS2MemCardi);
 #ifdef SKIP_ASM
 bool cPS2MemCard::IsFileSlotDisabled(int slot)
 {
-    return Files[slot].Disabled != 0;
+    if (Files[slot].Disabled) {
+        return true;
+    }
+    return false;
 }
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", Update__11cPS2MemCard);
+#ifdef SKIP_ASM
+// Runs the card state machine: waits for the libmc call of the state, then enters the next one.
+// 99.8%, see doc/problematic_functions.md
+void cPS2MemCard::Update()
+{
+    if (Devices[Device].Formatted == 0) {
+        Unknown4C = 0;
+        MEM_fill(Files, 0, 0x1C0);
+    }
+    if (Unknown3C != 0) {
+        D_00345F54 = 0;
+        if (func_002F1AC8(1, 0, &D_00345F54) == 0) {
+            return;
+        }
+        if (D_00345F54 == -1) {
+            Devices[Device].Changed = 1;
+        }
+        if ((D_00345F54 >= -19 && D_00345F54 <= -11) || (D_00345F54 >= -49 && D_00345F54 <= -40) ||
+            (D_00345F54 >= -59 && D_00345F54 <= -50) || (D_00345F54 >= -79 && D_00345F54 <= -70)) {
+            D_00345F54 = -10;
+        }
+        if (!IsSystemError(D_00345F54)) {
+            if (D_00345F4C != 2) {
+                D_00345F54 = -10002;
+            } else if (D_00345F58 == 0) {
+                D_00345F54 = -2;
+            }
+        }
+        Devices[Device].Result = D_00345F54;
+        Unknown3C = 0;
+        Devices[Device].Unknown00 = D_00345F4C;
+        Devices[Device].FreeSpace = D_00345F50;
+        Devices[Device].Formatted = D_00345F58;
+    }
+    switch (State) {
+    case 2:
+    case 6:
+    case 8 ... 15:
+    case 18:
+    case 22 ... 24:
+    case 28 ... 30:
+    case 35 ... 39:
+    case 41 ... 43:
+    case 45 ... 47:
+    case 49 ... 51:
+    case 54 ... 59:
+        D_00345F54 = 0;
+        if (func_002F1AC8(1, 0, &D_00345F54) == 0) {
+            return;
+        }
+        if (D_00345F54 == -1) {
+            Devices[Device].Changed = 1;
+        }
+        if (D_00345F54 < 0) {
+            if (State == 36 || (State >= 54 && State <= 59)) {
+                if (D_00345F54 == -4) {
+                    D_00345F54 = 0;
+                }
+            } else if (State >= 8 && State <= 15 && D_00345F54 != -1 && !IsSystemError(D_00345F54)) {
+                SetBrokenFile(Unknown28);
+                SetState(16);
+                return;
+            }
+            if (D_00345F54 < 0) {
+                if (State == 35 || State == 7) {
+                    ClearDirEntry();
+                }
+                if (State == 6) {
+                    ClearFiles();
+                }
+                if (State == 19) {
+                    DeleteSlot = -1;
+                }
+                SetState(1);
+                return;
+            }
+        }
+        Devices[Device].Result = 0;
+        break;
+    }
+    if (ReadFailed != 0) {
+        ReadFailed = 0;
+        SetState(30);
+        return;
+    }
+    if (WriteFailed != 0) {
+        WriteFailed = 0;
+        SetState(24);
+        return;
+    }
+    switch (State) {
+    case 0:
+    case 1:
+        break;
+    case 2:
+        D_00345F54 = 0;
+        if (func_002F1AC8(1, 0, &D_00345F54) == 0) {
+            return;
+        }
+        if (D_00345F54 == -1) {
+            Devices[Device].Changed = 1;
+        }
+        break;
+    case 3:
+        SetState(4);
+        break;
+    case 5:
+        if (!DidErrorOccur()) {
+            StartGetSaveDir();
+            return;
+        }
+        break;
+    case 34:
+        if (!DidErrorOccur()) {
+            StartDeleteLookup();
+            return;
+        }
+        break;
+    case 6:
+        Unknown4C = D_00345F54;
+        if (Unknown4C > MaxFiles) {
+            Unknown4C = MaxFiles;
+        }
+        MEM_fill(Files, 0, 0x1C0);
+        for (int i = 0; i < MaxFiles; i++) {
+            unsigned char digit = i + '1';
+            for (int j = 0; j < Unknown4C; j++) {
+                int length = func_002FD260(DirEntries[j].Name);
+                if (length != 0 && static_cast<unsigned char>(DirEntries[j].Name[length - 1]) == digit) {
+                    libc__strcpy_newlib_(Files[i].Name, DirEntries[j].Name);
+                    break;
+                }
+            }
+        }
+        D_00345F54 = 0;
+        SetState(7);
+        return;
+    case 8:
+        Unknown18 = D_00345F54;
+        SetState(10);
+        return;
+    case 10:
+        ShiftJISToAscii(this, Files[Unknown28].Title, reinterpret_cast<const short*>(D_00346010.Title));
+        SetState(9);
+        return;
+    case 9:
+        SetState(11);
+        return;
+    case 11:
+        if (FileSize != SaveDataSize) {
+            SetBrokenFile(Unknown28);
+            SetState(16);
+        }
+        SetState(12);
+        return;
+    case 12:
+    case 13:
+    case 14: {
+        int icon = State == 13 ? 1 : (State == 14 ? 2 : 0);
+        if (FileSize != D_003A49E0[icon]) {
+            SetBadFile(Unknown28);
+            SetState(16);
+            return;
+        }
+    }
+        // fall through: the next file
+    case 15:
+    case 16:
+        while (++Unknown28 < MaxFiles) {
+            if (HasFileName(Unknown28)) {
+                sprintf(IconPath, "/%s/%s", Files[Unknown28].Name, "icon.sys");
+                SetState(8);
+                return;
+            }
+        }
+        // fall through: no more files
+    case 7:
+        DisableFullSlots();
+        break;
+    case 35:
+        if (D_00345F54 != 1) {
+            ClearDirEntry();
+        }
+        D_00345F54 = 0;
+        break;
+    case 17:
+        if (Devices[Device].Formatted == 0) {
+            StartFormat();
+            return;
+        }
+        break;
+    case 19:
+        if (!DidErrorOccur()) {
+            StartDeleteIcon();
+            return;
+        }
+        break;
+    case 40:
+    case 44:
+    case 48:
+        if (ASYNCFILE_getstatus(Unknown38) != 1) {
+            return;
+        }
+        LoadBuffer = 0;
+        Unknown34 = 0;
+        ASYNCFILE_release(Unknown38, &LoadBuffer, &Unknown34);
+        SetState(State + 1);
+        return;
+    case 22:
+    case 28:
+    case 37:
+    case 41:
+    case 45:
+    case 49:
+        Unknown18 = D_00345F54;
+        SetState(State + 1);
+        return;
+    case 20:
+        if (!DidErrorOccur()) {
+            SetState(36);
+            return;
+        }
+        break;
+    case 36:
+    case 38:
+    case 39:
+    case 42:
+    case 46:
+    case 50:
+        SetState(State + 1);
+        return;
+    case 27:
+        if (!DidErrorOccur()) {
+            SetState(28);
+            return;
+        }
+        break;
+    case 54:
+        SetState(State + 1);
+        return;
+    case 55:
+        SetState(58);
+        return;
+    case 56:
+        SetState(58);
+        return;
+    case 57:
+    case 58:
+        SetState(State + 1);
+        return;
+    case 21:
+        if (!DidErrorOccur()) {
+            SetState(22);
+            return;
+        }
+        break;
+    case 23:
+        SetState(52);
+        return;
+    case 29:
+        if (D_00345F54 != TransferSize) {
+            D_00345F54 = -10001;
+            SetState(1);
+            return;
+        }
+        SetState(53);
+        return;
+    case 25:
+        Files[DeleteSlot].Unknown04 = false;
+        Files[DeleteSlot].Broken = false;
+        Files[DeleteSlot].Disabled = false;
+        libc__strcpy_newlib_(Files[DeleteSlot].Name, FileName);
+        libc__strcpy_newlib_(Files[DeleteSlot].Title, TitleString);
+        break;
+    case 52:
+    case 53:
+        return;
+    case 59:
+        break;
+    }
+    if (GetResult(Device) == -10 || GetResult(Device) == -1) {
+        ClearDeviceInfo();
+    }
+    if (GetResult(Device) == -10 || GetResult(Device) == -2) {
+        ClearFiles();
+    }
+    if (State != 0) {
+        SetState(0);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", GetTitleString__11cPS2MemCardiPUs);
 #ifdef SKIP_ASM
@@ -569,12 +1278,12 @@ void cPS2MemCard::DisableFullSlots()
     int freeSpace = GetFreeSpace();
     int needed = SpaceRequired(SaveDataSize);
     for (int i = 0; i < MaxFiles; i++) {
-        Files[i].Disabled = 0;
+        Files[i].Disabled = false;
         if (!HasFileName(i)) {
             if (freeSpace >= needed) {
                 freeSpace -= needed;
             } else {
-                Files[i].Disabled = 1;
+                Files[i].Disabled = true;
             }
         }
     }
@@ -611,6 +1320,16 @@ bool cPS2MemCard::IsSystemError(int result)
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", GetDeviceName__11cPS2MemCardiPUsi);
+#ifdef SKIP_ASM
+void cPS2MemCard::GetDeviceName(int device, unsigned short* name, int size)
+{
+    if (device < 2) {
+        if (device >= 0) {
+            func_0017CC80(name, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEB1));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", SetFileSlotInfo__11cPS2MemCardPCci);
 #ifdef SKIP_ASM

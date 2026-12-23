@@ -79,7 +79,6 @@ public:
     virtual int GetMaxDevices() = 0;
     virtual void GetDeviceName(int device, unsigned short* name, int size) = 0;
     virtual bool DidErrorOccur() = 0;
-    virtual void RequestDeleteSlot(int slot) = 0;
 };
 
 // The memory card overlay. The vtable pointer sits at the end (0x428). Only the members used by decompiled code
@@ -199,7 +198,7 @@ public:
     void ManagerGainState();
     void ManagerLoseState();
     void update();
-    void GetDeviceDisplayString(int device, unsigned short* pString);
+    void GetDeviceDisplayString(int device, unsigned short* pString, int size);
     void func_001D1498();
     void UpdateReadingCard();
     void func_001CFCF8();

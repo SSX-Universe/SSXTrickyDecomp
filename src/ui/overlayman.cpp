@@ -5135,7 +5135,7 @@ void cSaveOverlay::func_001D3A90()
             graphics->func_001E9458(0xE);
             D_00337FE8.func_0014EEE8(tARGB(0.7f, 0.15625f, 0.29296875f, 0.78125f));
         }
-        GetDeviceDisplayString(i, name); // retail also passes 0x100, the size
+        GetDeviceDisplayString(i, name, 0x100);
         if (mDevices[i].bPluggedIn && mDevices[i].bValid) {
             D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         } else {
