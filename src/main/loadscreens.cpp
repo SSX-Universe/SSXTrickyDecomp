@@ -409,3 +409,12 @@ INCLUDE_ASM("main/loadscreens", func_00184508);
 INCLUDE_ASM("main/loadscreens", func_00184528);
 
 INCLUDE_ASM("main/loadscreens", func_00184538);
+
+INCLUDE_ASM("main/loadscreens", func_00184578__Fv);
+#ifdef SKIP_ASM
+void func_00184578()
+{
+}
+#endif
+
+INCLUDE_ASM("main/loadscreens", func_00184580);

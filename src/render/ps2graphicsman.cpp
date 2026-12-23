@@ -4508,3 +4508,11 @@ INCLUDE_ASM("render/ps2graphicsman", func_001EA300__12cGraphicsMan);
 INCLUDE_ASM("render/ps2graphicsman", IsRenderIdle__12cGraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", IsRenderReady__12cGraphicsMan);
+
+INCLUDE_ASM("render/ps2graphicsman", __tf12cGraphicsMan);
+
+INCLUDE_ASM("render/ps2graphicsman", func_001EA358);
+
+INCLUDE_ASM("render/ps2graphicsman", func_001EA388);
+
+INCLUDE_ASM("render/ps2graphicsman", func_001EA3C8);

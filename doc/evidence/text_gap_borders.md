@@ -301,43 +301,81 @@ borders. They become one unit only when it is certain which file the small unit 
 
 | Placeholder | Range | Belongs to the range |
 |---|---|---|
-| `_Unknown/tu_00104790` | 104790-1055F0 | 102FB0-1055F0 |
-| `_Unknown/tu_00106548` | 106548-1065C8 | 106500-1065C8 |
-| `_Unknown/tu_00106A48` | 106A48-106DC0 | 106A00-106DC0 |
-| `_Unknown/tu_00108198` | 108198-108310 | 108110-108310 |
-| `_Unknown/tu_0010EBD0` | 10EBD0-1108F0 | 10C198-1108F0 |
-| `_Unknown/tu_001370C8` | 1370C8-1371E0 | 137098-1371E0 |
-| `_Unknown/tu_0013A788` | 13A788-13A840 | 13A758-13A840 |
-| `_Unknown/tu_0013B770` | 13B770-13B798 | 13B748-13B8C0 |
-| `_Unknown/tu_0013B7A8` | 13B7A8-13B7C0 | 13B748-13B8C0 |
-| `_Unknown/tu_0013B7D0` | 13B7D0-13B880 | 13B748-13B8C0 |
-| `_Unknown/tu_0014F2F8` | 14F2F8-14F348 | 14F020-14F608 |
-| `_Unknown/tu_0014F350` | 14F350-14F400 | 14F020-14F608 |
-| `_Unknown/tu_0014F408` | 14F408-14F458 | 14F020-14F608 |
-| `_Unknown/tu_0014F460` | 14F460-14F4B0 | 14F020-14F608 |
-| `_Unknown/tu_0014F4B8` | 14F4B8-14F508 | 14F020-14F608 |
 | `_Unknown/tu_0014F550` | 14F550-14F608 | 14F020-14F608 |
-| `_Unknown/tu_001536F8` | 1536F8-1537D0 | 1536C8-1537D0 |
-| `_Unknown/tu_00167DA0` | 167DA0-1682D8 | 167208-168360 |
-| `_Unknown/tu_001682E0` | 1682E0-168360 | 167208-168360 |
 | `_Unknown/tu_0016DF40` | 16DF40-16DF80 | 16DD68-16DF80 |
 | `_Unknown/tu_0016E830` | 16E830-16E870 | 16E6B0-16E870 |
-| `_Unknown/tu_001703C0` | 1703C0-170470 | 16E8F0-170470 |
-| `_Unknown/tu_00171308` | 171308-171410 | 170470-1714C0 |
 | `_Unknown/tu_00171450` | 171450-1714C0 | 170470-1714C0 |
 | `_Unknown/tu_00172020` | 172020-1720C0 | 1714C0-1720C0 |
 | `_Unknown/tu_001722A8` | 1722A8-1722E8 | 1720C0-1722E8 |
-| `_Unknown/tu_001730E0` | 1730E0-1731F8 | 1722E8-1731F8 |
-| `_Unknown/tu_00181A68` | 181A68-181AB8 | 1819F8-181AD0 |
-| `_Unknown/tu_00184580` | 184580-1845A0 | 184508-1845A0 |
-| `_Unknown/tu_0018EBD0` | 18EBD0-18F020 | 18E850-18F020 |
-| `_Unknown/tu_001C09D0` | 1C09D0-1C0CD8 | 1C08A8-1C0CD8 |
-| `_Unknown/tu_001EA358` | 1EA358-1EA408 | 1EA318-1EA408 |
-| `_Unknown/tu_001FF6A0` | 1FF6A0-1FF6F0 | 1FECC8-1FF6F0 |
-| `_Unknown/tu_00235780` | 235780-235D58 | 2356A0-235D58 |
 | `_Unknown/tu_00250368` | 250368-250420 | 24FF58-250420 |
-| `_Unknown/tu_002575B8` | 2575B8-257810 | 256188-257810 |
-| `_Unknown/tu_00259030` | 259030-25C7C8 | 257DC0-25C7C8 |
 | `_Unknown/tu_00261030` | 261030-261120 | 260B18-261120 |
 | `_Unknown/tu_00265E90` | 265E90-265ED0 | 265DD8-265ED0 |
-| `_Unknown/tu_002B7C00` | 2B7C00-2B7F58 | 2B79F8-2B7F58 |
+
+## Small units folded in
+
+An existing unit of splat's empty functions was folded in only where one unit's code lies on both sides of it and no
+sign of a border falls on its edges. A unit of type info was folded only into the unit before it, and only if that unit
+has the class's vtable functions or methods.
+
+| Small unit | Address | Now in |
+|---|---|---|
+| `_Unknown/unk_00104780` | 104780 | `_Unknown/tu_00102FB0` |
+| `_Unknown/unk_00106540` | 106540 | `_Unknown/tu_00106500` |
+| `_Unknown/unk_00106A40` | 106A40 | `_Unknown/tu_00106A00` |
+| `_Unknown/unk_00108190` | 108190 | `_Unknown/tu_00108110` |
+| `_Unknown/unk_0010EBC8` | 10EBC8 | `_Unknown/tu_0010C198` |
+| `_Unknown/unk_001370A8` | 1370A8 | `ai/boarderrender` |
+| `_Unknown/unk_0013A768` | 13A768 | `_Unknown/tu_00138210` |
+| `_Unknown/unk_0013B750` | 13B750 | `object/counternode` |
+| `_Unknown/unk_0013B798` | 13B798 | `object/counternode` |
+| `_Unknown/unk_0013B7C0` | 13B7C0 | `object/counternode` |
+| `_Unknown/unk_0014F2F0` | 14F2F0 | `main/lessonman` |
+| `_Unknown/unk_0014F348` | 14F348 | `main/lessonman` |
+| `_Unknown/unk_0014F400` | 14F400 | `main/lessonman` |
+| `_Unknown/unk_0014F458` | 14F458 | `main/lessonman` |
+| `_Unknown/unk_0014F4B0` | 14F4B0 | `main/lessonman` |
+| `_Unknown/unk_001536D8` | 1536D8 | `_Unknown/tu_00150E38` |
+| `_Unknown/unk_00167D98` | 167D98 | `_Unknown/tu_00167208` |
+| `_Unknown/unk_001682D8` | 1682D8 | `_Unknown/tu_00167208` |
+| `_Unknown/unk_001703B8` | 1703B8 | `_Unknown/tu_0016E8F0` |
+| `_Unknown/unk_00171300` | 171300 | `_Unknown/tu_00170470` |
+| `_Unknown/unk_001730D8` | 1730D8 | `_Unknown/tu_001722E8` |
+| `_Unknown/unk_00181A58` | 181A58 | `_Unknown/tu_0017E0F8` |
+| `_Unknown/unk_00184578` | 184578 | `main/loadscreens` |
+| `_Unknown/unk_0018EBC8` | 18EBC8 | `_Unknown/tu_0018E850` |
+| `_Unknown/unk_001C09C8` | 1C09C8 | `_Unknown/tu_001C08A8` |
+| `_Unknown/tu_001EA318` | 1EA318 | `render/ps2graphicsman` |
+| `_Unknown/unk_001FF698` | 1FF698 | `_Unknown/tu_001FECC8` |
+| `_Unknown/unk_00235778` | 235778 | `_Unknown/tu_002356A0` |
+| `_Unknown/unk_002575B0` | 2575B0 | `_Unknown/tu_00256188` |
+| `_Unknown/unk_00259028` | 259028 | `_Unknown/tu_00257DC0` |
+| `_Unknown/unk_002B7BF8` | 2B7BF8 | `_Unknown/tu_002B79F8` |
+
+## Small units kept
+
+| Unit | Address | Why it stays |
+|---|---|---|
+| `_Unknown/unk_00106DC0` | 106DC0 | a border sign at its start |
+| `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
+| `_Unknown/tu_0013B880` | 13B880 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
+| `_Unknown/tu_0013D680` | 13D680 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
+| `_Unknown/unk_0014F508` | 14F508 | no unit on both sides of it |
+| `_Unknown/tu_0014F510` | 14F510 | type info of `cAIStateHandler`, and no function of that class in the unit before it |
+| `_Unknown/tu_0015AD18` | 15AD18 | type info of `cBoarderSequenceState` and `cReplayRecordHeader`, and no function of those classes in the unit before it |
+| `_Unknown/tu_0016DF00` | 16DF00 | type info of `cOfflineObject`, and no function of that class in the unit before it |
+| `_Unknown/tu_0016E7F0` | 16E7F0 | type info of `cOfflineObject`, and no function of that class in the unit before it |
+| `_Unknown/tu_00171410` | 171410 | type info of `cOfflineObject`, and no function of that class in the unit before it |
+| `_Unknown/tu_00171FE0` | 171FE0 | type info of `cOfflineObject`, and no function of that class in the unit before it |
+| `_Unknown/tu_00172268` | 172268 | type info of `cOfflineObject`, and no function of that class in the unit before it |
+| `_Unknown/unk_001790B0` | 1790B0 | a border sign at its start |
+| `_Unknown/unk_00181AB8` | 181AB8 | another unit begins right after it |
+| `_Unknown/tu_00182060` | 182060 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
+| `_Unknown/unk_00186BA8` | 186BA8 | a border sign at its start |
+| `_Unknown/tu_0019B090` | 19B090 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
+| `_Unknown/tu_001CBB38` | 1CBB38 | type info of `cAnimFrameState` and `cReplayRecordHeader`, and no function of those classes in the unit before it |
+| `_Unknown/unk_002391C8` | 2391C8 | a border sign at its start |
+| `_Unknown/tu_00250328` | 250328 | type info of `cLoadModule`, and no function of that class in the unit before it |
+| `_Unknown/unk_00250420` | 250420 | a border sign at its start |
+| `_Unknown/tu_00260FE0` | 260FE0 | type info of `cCourseResolve`, and no function of that class in the unit before it |
+| `_Unknown/tu_00265E50` | 265E50 | type info of `cGameModule`, and no function of that class in the unit before it |
+| `_Unknown/unk_00265ED0` | 265ED0 | a border sign at its start |

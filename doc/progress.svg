@@ -15,17 +15,17 @@
   <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · updated 2026-12-23</text>
   <text x="24" y="76" class="label">Total matching</text>
-  <text x="616" y="76" class="pct" text-anchor="end">51.14%</text>
+  <text x="616" y="76" class="pct" text-anchor="end">51.17%</text>
   <rect x="24" y="86" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="86" width="302.7" height="18" rx="4" class="done"/>
-  <rect x="326.7" y="86" width="101.6" height="18" class="partial"/>
-  <text x="24" y="118" class="detail">1,056,352 of 2,065,800 bytes of code matched (functions in split source files)</text>
+  <rect x="24" y="86" width="302.9" height="18" rx="4" class="done"/>
+  <rect x="326.9" y="86" width="101.7" height="18" class="partial"/>
+  <text x="24" y="118" class="detail">1,056,976 of 2,065,800 bytes of code matched (functions in split source files)</text>
   <text x="24" y="136" class="label">Functions</text>
-  <text x="616" y="136" class="pct" text-anchor="end">66.49%</text>
+  <text x="616" y="136" class="pct" text-anchor="end">66.59%</text>
   <rect x="24" y="146" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="146" width="393.6" height="18" rx="4" class="done"/>
-  <rect x="417.6" y="146" width="23.8" height="18" class="partial"/>
-  <text x="24" y="178" class="detail">5,796 of 8,717 functions matched · 350 partial</text>
+  <rect x="24" y="146" width="394.2" height="18" rx="4" class="done"/>
+  <rect x="418.2" y="146" width="24.0" height="18" class="partial"/>
+  <text x="24" y="178" class="detail">5,805 of 8,717 functions matched · 353 partial</text>
   <text x="24" y="196" class="label">Data</text>
   <text x="616" y="196" class="pct" text-anchor="end">0.00%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
@@ -33,9 +33,9 @@
   <rect x="24.0" y="206" width="0.0" height="18" class="partial"/>
   <text x="24" y="238" class="detail">0 of 648,745 bytes of initialised data (.data, .rodata, .sdata) in C++ source files · data not split yet</text>
   <text x="24" y="256" class="label">Files</text>
-  <text x="616" y="256" class="pct" text-anchor="end">42.55%</text>
+  <text x="616" y="256" class="pct" text-anchor="end">47.81%</text>
   <rect x="24" y="266" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="266" width="215.2" height="18" rx="4" class="done"/>
-  <rect x="239.2" y="266" width="36.7" height="18" class="created"/>
-  <text x="24" y="298" class="detail">564 source files · 205 real names (green) · 35 descriptive (blue) · 324 placeholders</text>
+  <rect x="24" y="266" width="241.8" height="18" rx="4" class="done"/>
+  <rect x="265.8" y="266" width="41.3" height="18" class="created"/>
+  <text x="24" y="298" class="detail">502 source files · 205 real names (green) · 35 descriptive (blue) · 262 placeholders</text>
 </svg>

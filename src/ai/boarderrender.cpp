@@ -1350,3 +1350,43 @@ INCLUDE_ASM("ai/boarderrender", __tf14cBoarderRender);
 INCLUDE_ASM("ai/boarderrender", func_00137098);
 
 INCLUDE_ASM("ai/boarderrender", func_001370A0);
+
+INCLUDE_ASM("ai/boarderrender", func_001370A8__Fv);
+#ifdef SKIP_ASM
+void func_001370A8()
+{
+}
+#endif
+
+INCLUDE_ASM("ai/boarderrender", func_001370B0__Fv);
+#ifdef SKIP_ASM
+void func_001370B0()
+{
+}
+#endif
+
+INCLUDE_ASM("ai/boarderrender", func_001370B8__Fv);
+#ifdef SKIP_ASM
+void func_001370B8()
+{
+}
+#endif
+
+INCLUDE_ASM("ai/boarderrender", func_001370C0__Fv);
+#ifdef SKIP_ASM
+void func_001370C0()
+{
+}
+#endif
+
+INCLUDE_ASM("ai/boarderrender", func_001370C8);
+
+INCLUDE_ASM("ai/boarderrender", func_001370D8);
+
+INCLUDE_ASM("ai/boarderrender", __dv__C6t3vectf);
+
+INCLUDE_ASM("ai/boarderrender", __ml__C6t3vectRC6t3vect);
+
+INCLUDE_ASM("ai/boarderrender", func_00137170);
+
+INCLUDE_ASM("ai/boarderrender", func_001371A0);

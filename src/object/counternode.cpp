@@ -419,3 +419,74 @@ void cDeadNode::expire(const bool runscript)
 INCLUDE_ASM("object/counternode", __tf9cDeadNode);
 
 INCLUDE_ASM("object/counternode", func_0013B748);
+
+INCLUDE_ASM("object/counternode", func_0013B750__Fv);
+#ifdef SKIP_ASM
+void func_0013B750()
+{
+}
+#endif
+
+INCLUDE_ASM("object/counternode", func_0013B758__15cControllerNodeRC8t4VectorRC8t3Vector);
+#ifdef SKIP_ASM
+// What a node does with the pose a spline path gives its instance: nothing here; cAnimObjectNode overrides it.
+void cControllerNode::func_0013B758(const t4Vector& position, const t3Vector& rotation)
+{
+}
+#endif
+
+INCLUDE_ASM("object/counternode", func_0013B760__Fv);
+#ifdef SKIP_ASM
+void func_0013B760()
+{
+}
+#endif
+
+INCLUDE_ASM("object/counternode", func_0013B768__Fv);
+#ifdef SKIP_ASM
+void func_0013B768()
+{
+}
+#endif
+
+INCLUDE_ASM("object/counternode", func_0013B770);
+
+INCLUDE_ASM("object/counternode", func_0013B798__Fv);
+#ifdef SKIP_ASM
+void func_0013B798()
+{
+}
+#endif
+
+INCLUDE_ASM("object/counternode", func_0013B7A0__Fv);
+#ifdef SKIP_ASM
+void func_0013B7A0()
+{
+}
+#endif
+
+INCLUDE_ASM("object/counternode", func_0017DD98__15cControllerNode);
+
+INCLUDE_ASM("object/counternode", func_0013B7B0);
+
+INCLUDE_ASM("object/counternode", func_0013B7B8);
+
+INCLUDE_ASM("object/counternode", func_0013B7C0__Fv);
+#ifdef SKIP_ASM
+void func_0013B7C0()
+{
+}
+#endif
+
+INCLUDE_ASM("object/counternode", func_0013B7C8__Fv);
+#ifdef SKIP_ASM
+void func_0013B7C8()
+{
+}
+#endif
+
+INCLUDE_ASM("object/counternode", func_0013B7D0);
+
+INCLUDE_ASM("object/counternode", __tf15cControllerNode);
+
+INCLUDE_ASM("object/counternode", __tf17cCounterNodeState);

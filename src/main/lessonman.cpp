@@ -32,6 +32,7 @@ static tRGB LessonBlue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB LessonDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 
 #include "ui/overlaydefaults.h"
+#include "ai/ai.h"
 
 extern const char D_0031DF38[];
 extern const char D_0031DF58[];
@@ -1444,3 +1445,52 @@ INCLUDE_ASM("main/lessonman", __tf18cLessonWaitHandler);
 INCLUDE_ASM("main/lessonman", __tf19cLessonStartHandler);
 
 INCLUDE_ASM("main/lessonman", __tf19cLessonIntroHandler);
+
+INCLUDE_ASM("main/lessonman", OnUpdate__18cLessonInitHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonInitHandler::OnUpdate(cLessonMan& man)
+{
+}
+#endif
+
+INCLUDE_ASM("main/lessonman", __tf18cLessonInitHandler);
+
+INCLUDE_ASM("main/lessonman", OnLoseState__19cLessonStateHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonStateHandler::OnLoseState(cLessonMan& man)
+{
+}
+#endif
+
+INCLUDE_ASM("main/lessonman", __tf19cLessonStateHandler);
+
+INCLUDE_ASM("main/lessonman", _$_14cUnknown195FF0);
+
+INCLUDE_ASM("main/lessonman", __tf17cEndLessonHandler);
+
+INCLUDE_ASM("main/lessonman", OnLoseState__21cRestartLessonHandlerR3cAI);
+#ifdef SKIP_ASM
+void cRestartLessonHandler::OnLoseState(cAI& ai)
+{
+}
+#endif
+
+INCLUDE_ASM("main/lessonman", __tf21cRestartLessonHandler);
+
+INCLUDE_ASM("main/lessonman", OnLoseState__17cPreLessonHandlerR3cAI);
+#ifdef SKIP_ASM
+void cPreLessonHandler::OnLoseState(cAI& ai)
+{
+}
+#endif
+
+INCLUDE_ASM("main/lessonman", __tf17cPreLessonHandler);
+
+INCLUDE_ASM("main/lessonman", OnLoseState__18cLoadLessonHandlerR3cAI);
+#ifdef SKIP_ASM
+void cLoadLessonHandler::OnLoseState(cAI& ai)
+{
+}
+#endif
+
+INCLUDE_ASM("main/lessonman", __tf18cLoadLessonHandler);

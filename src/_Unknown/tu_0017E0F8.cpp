@@ -970,3 +970,19 @@ cVideoLoadModule::~cVideoLoadModule()
 INCLUDE_ASM("_Unknown/tu_0017E0F8", __tf16cVideoLoadModule);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181A48__14cUnknown337FE8RC4tRGB);
+
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181A58__Fv);
+#ifdef SKIP_ASM
+void func_00181A58()
+{
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181A60__Fv);
+#ifdef SKIP_ASM
+void func_00181A60()
+{
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_0017E0F8", __tf21cReplayEndRaceHandler);
