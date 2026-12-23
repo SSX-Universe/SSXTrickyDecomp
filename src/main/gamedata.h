@@ -1,6 +1,8 @@
 #ifndef MAIN_GAMEDATA_H
 #define MAIN_GAMEDATA_H
 
+#include "_Unknown/tu_00168720.h"
+
 // The game-data table at D_0032B390 (unnamed; the code that works on it is `main/gamedata`): the riders
 // of the race (roster), four player slots, the BXrand seed and what the front end shows about them. Only what
 // decompiled code uses is declared.
@@ -35,7 +37,8 @@ public:
     /* 0x67 */ char Unknown67[9];
     /* 0x70 */ float Unknown70;
     /* 0x74 */ int Unknown74; // 0-9; func_00155588 picks its thresholds by it
-    /* 0x78 */ char Unknown78[0xC];
+    /* 0x78 */ char Unknown78[8];
+    /* 0x80 */ int Unknown80;
 };
 
 // An entry of the table at 0x331EA8 (0x38 bytes).
@@ -186,12 +189,6 @@ public:
     /* 0x1C */ int Values[12];
 };
 
-// An entry of the roster's array at 0x33C (0x64 bytes).
-struct tAIUnknownRosterMode {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ char Unknown04[0x60];
-};
-
 // The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
 // values after them from one base.
 class tAIUnknownRoster {
@@ -205,9 +202,9 @@ public:
     /* 0x32C */ int Unknown32C;
     /* 0x330 */ int Unknown330;
     /* 0x334 */ char Unknown334[8];
-    /* 0x33C */ tAIUnknownRosterMode Unknown33C[15]; // per animation mode of tRaceLoadList
-    /* 0x918 */ int Unknown918; // the index of a rider
-    /* 0x91C */ char Unknown91C[4];
+    /* 0x33C */ tRaceLoadMode Modes[15];
+    /* 0x918 */ int Unknown918; // an index into Entries, -1 for none
+    /* 0x91C */ int Unknown91C;
 };
 
 // What a slot's pointer at 0x14 leads to: five words, the bits of two of them are tested by index.
@@ -399,13 +396,5 @@ public:
     /* 0x38D0 */ int MinStats[4][4];
 };
 extern tAIUnknownTable D_0032B390;
-
-// The object at 0x32ECF0 the race setup hands the roster to (unnamed).
-class cAIUnknown32ECF0 {
-public:
-    void func_00168720(int course, int event, int mode, int arg);
-    void func_00168B88(tAIUnknownRoster* roster);
-};
-extern cAIUnknown32ECF0 D_0032ECF0;
 
 #endif /* MAIN_GAMEDATA_H */

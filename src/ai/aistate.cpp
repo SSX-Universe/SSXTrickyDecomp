@@ -50,7 +50,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         State = 2;
     }
     if (State == 2) {
-        if (D_0032B390.Roster.Unknown33C[0].Unknown00 == 0x39) {
+        if (D_0032B390.Roster.Modes[0].View == 0x39) {
             State = 6;
         } else {
             D_0032EDC0.func_001699A0(0);
@@ -76,7 +76,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
     }
     if (State == 6) {
         gWorldTriggerManager->MonitorTriggers(true, true);
-        if (D_0032B390.Roster.Unknown33C[1].Unknown00 == 0x39) {
+        if (D_0032B390.Roster.Modes[1].View == 0x39) {
             State = 10;
         } else {
             D_0032EDC0.func_001699A0(1);
@@ -102,7 +102,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         }
     }
     if (State == 10) {
-        if (D_0032B390.Roster.Unknown33C[2].Unknown00 == 0x39) {
+        if (D_0032B390.Roster.Modes[2].View == 0x39) {
             State = 14;
         } else {
             for (int i = 0; i < ai.Unknown88; i++) {
@@ -604,7 +604,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
     ai.Unknown08 += 1.0f / 60.0f;
     ai.func_00112920();
     if (Unknown04 == 0) {
-        if (Unknown08 == 0x10 || D_0032B390.Roster.Unknown33C[Unknown08].Unknown00 == 0x39) {
+        if (Unknown08 == 0x10 || D_0032B390.Roster.Modes[Unknown08].View == 0x39) {
             Unknown04 = 4;
         } else {
             D_0032EDC0.func_001699A0(Unknown08);
@@ -630,7 +630,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         }
     }
     if (Unknown04 == 4) {
-        if (Unknown0C == 0x10 || D_0032B390.Roster.Unknown33C[Unknown0C].Unknown00 == 0x39) {
+        if (Unknown0C == 0x10 || D_0032B390.Roster.Modes[Unknown0C].View == 0x39) {
             Unknown04 = 8;
         } else {
             D_0032EDC0.func_001699A0(Unknown0C);

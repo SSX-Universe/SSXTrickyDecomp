@@ -20,6 +20,7 @@ class cPS2GraphicsMan;
 #include "_Unknown/tu_00203E98.h"
 #include "ai/boarderstate.h"
 #include "ai/trickname.h"
+#include "_Unknown/tu_00168720.h"
 #include "intersect/worldboarder.h"
 
 class cAI;
@@ -730,31 +731,6 @@ void func_00136EA0(cBoarderHandler* object);
 cBxCamera* func_00181470(int id);
 void func_00180B58(cAIUnknown730* game);
 void func_001FF2B0(cAIUnknown72C* obj, float value);
-// descriptive name
-struct tRaceLoadMode {
-    /* 0x00 */ int View;
-    /* 0x04 */ char Unknown04[0x60];
-};
-
-// descriptive name
-class tRaceLoadList {
-public:
-    tRaceLoadList();
-    ~tRaceLoadList();
-    void func_00169688();
-    int* func_00169948(int* count);
-    void func_001699A0(int mode);
-    void func_00169698(tAIUnknownRoster* roster);
-    int* func_00169B60(int* count);
-    const char* func_00169BB8();
-    void func_00169BE8(cBoarder* rider, int animation);
-
-    /* 0x000 */ int Mode;
-    /* 0x004 */ char Unknown004[0x438];
-    /* 0x43C */ tRaceLoadMode* Modes;
-    /* 0x440 */ int Sounds[6];
-    /* 0x458 */ int Animations[90];
-};
 
 // Unnamed globals the AI code reads.
 class cBXAudio;

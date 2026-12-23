@@ -1,0 +1,85 @@
+#ifndef TU_00168720_H
+#define TU_00168720_H
+
+class cBoarder;
+class tAIUnknownRoster;
+
+// One of the six parts of a race's opening (descriptive name). Size 0x10.
+struct tRaceLoadPart {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ int Unknown4;
+    /* 0x8 */ int Unknown8; // an animation, 0x1BF when there is none
+    /* 0xC */ int UnknownC[1]; // others, -1 when there is none
+};
+
+// descriptive name
+struct tRaceLoadMode {
+    /* 0x00 */ int View;
+    /* 0x04 */ tRaceLoadPart Parts[6];
+};
+
+// What tRaceLoadList keeps of a part (descriptive name). Size 0xC.
+struct tRaceLoadChoice {
+    /* 0x0 */ int Unknown0;
+    /* 0x4 */ int Unknown4;
+    /* 0x8 */ int Unknown8; // one of the part's UnknownC, -1 when there is none
+};
+
+// descriptive name
+class tRaceLoadList {
+public:
+    tRaceLoadList();
+    ~tRaceLoadList();
+    void func_00169688();
+    void func_00169698(tAIUnknownRoster* roster);
+    int* func_00169948(int* count);
+    void func_001699A0(int mode);
+    int* func_00169B60(int* count);
+    const char* func_00169BB8();
+    void func_00169BE8(cBoarder* rider, int animation);
+
+    /* 0x000 */ int Mode;
+    /* 0x004 */ tRaceLoadChoice Choices[15][6]; // descriptive name
+    /* 0x43C */ tRaceLoadMode* Modes;
+    /* 0x440 */ int Sounds[6];
+    /* 0x458 */ int Animations[90];
+};
+
+// An entry of the tables at 0x37B390-0x37CD6C (unnamed): what the race must be for its record to be picked. Size 0xC.
+struct tAIUnknown37B390 {
+    /* 0x0 */ unsigned char Rider; // 12 = not checked, 13 = any (counts as a match)
+    /* 0x1 */ unsigned char Unknown1; // 13 = not checked, 14 = any
+    /* 0x2 */ unsigned char Unknown2; // 10 = not checked, 11 = any
+    /* 0x3 */ unsigned char Unknown3; // 3 = not checked, 4 = any
+    /* 0x4 */ signed char Others[5]; // the riders that must be in the race too, 12 = none
+    /* 0x9 */ unsigned int Record : 16; // 0x1AD = none
+    /* 0xB */ unsigned int View : 8;
+};
+
+// The object at 0x32ECF0 that picks the records of a race's opening (unnamed). Size 0xD0.
+class cAIUnknown32ECF0 {
+public:
+    cAIUnknown32ECF0();
+    ~cAIUnknown32ECF0();
+    void func_001686A8();
+    void func_00168720(int rider, int course, int mode, int arg);
+    int func_001687F0(int rider, int course, int mode, int arg, const tAIUnknown37B390* rule);
+    int func_001688F0(int rider, int course, int mode, int arg, const int* others, int count,
+                      const tAIUnknown37B390* rule);
+    void func_001689E0(const tAIUnknown37B390* rule);
+    void func_00168A18(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg);
+    void func_00168B88(tAIUnknownRoster* roster);
+    void func_001691F0(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg,
+                       const int* others, int otherCount);
+    void func_00169378(tAIUnknownRoster* roster, int variant);
+
+    /* 0x00 */ int Others[5];
+    /* 0x14 */ int Records[15];
+    /* 0x50 */ int Views[15];
+    /* 0x8C */ int Variants[15];
+    /* 0xC8 */ int Rider;
+    /* 0xCC */ char UnknownCC[4];
+};
+extern cAIUnknown32ECF0 D_0032ECF0;
+
+#endif /* TU_00168720_H */
