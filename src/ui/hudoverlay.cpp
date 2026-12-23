@@ -455,7 +455,7 @@ void cHUDOverlay::func_001A1EB0()
 
 INCLUDE_ASM("ui/hudoverlay", func_001A88F8__11cHUDOverlay);
 #ifdef SKIP_ASM
-// 97.6%, see doc/problematic_functions.md
+// 96.4%, see doc/problematic_functions.md
 void cHUDOverlay::func_001A88F8()
 {
     func_001A1EB0();
@@ -602,7 +602,7 @@ void cHUDOverlay::func_001A88F8()
                         rider->Unknown098 = 0.0f;
                     }
                 } else {
-                    int total = boarder->Unknown5820.UnknownF0;
+                    int total = boarder->Unknown5820.Unknown74.Unknown7C;
                     if (total >= Unknown0F8[0] && rider->Unknown094 == 2) {
                         rider->Unknown094 = 3;
                         rider->Unknown098 += 1.0f / 120.0f;
@@ -729,7 +729,7 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
             float entryY = y + first.Y + second.Y - rider->Unknown0AC;
             D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             D_00337FE8.Colour.A *= alpha;
-            int count = boarder->Unknown5820.Unknown88;
+            int count = boarder->Unknown5820.Unknown74.Unknown14;
             for (int i = 0; i < 6; i++) {
                 const tHUDEntry& entry = *getEntry(D_00338198[i].Entry);
                 if (i < count) {

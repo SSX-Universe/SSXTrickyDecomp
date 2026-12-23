@@ -34,13 +34,6 @@ void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the 
 #endif
 
 #ifdef SKIP_ASM
-// The translation of a transform. Descriptive name.
-static inline t4Vector getMatrixPosition(const t4Matrix& m)
-{
-    t4Vector position = m.Rows[3];
-    return position;
-}
-
 // Descriptive name: the texture a flip starts at, the one the script names or a random one from first up.
 static inline int startTexture(int id, float first)
 {

@@ -28,7 +28,7 @@ struct tFE3DUnknown347F20 {
 };
 extern tFE3DUnknown347F20 D_00347F20[17];
 
-extern const unsigned short D_003AE5C8[]; // an empty string
+extern const char D_003AE5C8[]; // an empty string
 int func_0026CE08(tFE3DUnknown74* record);
 int func_0026CEF8(tFE3DUnknown74* record);
 
@@ -263,7 +263,7 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
         panel->func_002762E0(Unknown48);
     }
     Unknown44 = panel;
-    Unknown4C = new ("f3hlptxt", 0) cFE3DWText(this, Unknown44, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
+    Unknown4C = new ("f3hlptxt", 0) cFE3DWText(this, Unknown44, D_00337C58->Unknown60);
     Unknown4C->unknownSlot9(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     static_cast<cFE3DWText*>(Unknown4C)->func_002B4EA8(1);
     Unknown4C->func_002ACB20(t4Vector(20.0f, 37.0f, 0.0f, 1.0f));
@@ -271,7 +271,7 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
     Unknown4C->func_002AD7E8(480.0f, 40.0f, 0.0f, 0.0f);
     func_002B0FB8(Unknown4C, D_003AE5C8);
     static_cast<cFE3DWText*>(Unknown4C)->func_002B4CC8(0.8f);
-    static_cast<cFE3DWText*>(Unknown4C)->func_002B4CC0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->MaxCharHeight);
+    static_cast<cFE3DWText*>(Unknown4C)->func_002B4CC0(D_00337C58->Unknown60->MaxCharHeight);
     static_cast<cFE3DWGroup*>(Unknown44)->func_002762E0(Unknown4C);
     Unknown40->Unknown70 = 6;
     Unknown44->Unknown70 = 6;

@@ -6,6 +6,7 @@
 #include "_Unknown/tu_0026FAA0.h"
 #include "fe/fe3dstate.h"
 #include "math/vector.h"
+#include "ui/uilistops.h"
 
 // Tests of a message's type (word 0).
 int func_0026CE30(const int* message);

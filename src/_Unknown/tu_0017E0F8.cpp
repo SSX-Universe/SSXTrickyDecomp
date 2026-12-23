@@ -189,14 +189,14 @@ void cAIUnknown730::Init()
     float slow = 5.0f + frand(0.0f, 1.0f);
     snow->func_001C91C0(slow, 7.0f - frand(0.0f, 1.0f));
     D_00337C58->Unknown08 = 5;
-    reinterpret_cast<cUnknown19C788*>(D_00337C58->Unknown5C)->func_0019C858("data/fonts/title.sfn", 0);
-    reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown5C)->ScaleY = 1.3f;
-    reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown5C)->ScaleX = 1.4f;
-    reinterpret_cast<cUnknown19C788*>(D_00337C58->Unknown60)->func_0019C858("data/fonts/menu.sfn", 0);
-    reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->ScaleX = 1.8f;
-    reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->ScaleY = 1.4f;
+    D_00337C58->Unknown5C->loadFont("data/fonts/title.sfn", 0);
+    D_00337C58->Unknown5C->ScaleY = 1.3f;
+    D_00337C58->Unknown5C->ScaleX = 1.4f;
+    D_00337C58->Unknown60->loadFont("data/fonts/menu.sfn", 0);
+    D_00337C58->Unknown60->ScaleX = 1.8f;
+    D_00337C58->Unknown60->ScaleY = 1.4f;
     D_00337E08.init();
-    D_00337E08.Font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
+    D_00337E08.Font = D_00337C58->Unknown60;
     D_00337C58->func_0017B848(Unknown10);
     D_00337C58->Unknown08 = 6;
     func_0025EDF0(&D_00346488, Unknown10);
@@ -236,7 +236,6 @@ void cAIUnknown730::Init()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", _$_13cAIUnknown730);
 #ifdef SKIP_ASM
-// 97.8%, see doc/problematic_functions.md
 cAIUnknown730::~cAIUnknown730()
 {
     D_00337C58->Unknown08 = 0;

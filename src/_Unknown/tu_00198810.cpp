@@ -41,7 +41,7 @@ inline void cAnimObjectNode::func_0019AAB0()
 
 INCLUDE_ASM("_Unknown/tu_00198810", __15cAnimObjectNodeiiP15tInstanceRecordP15tAnimObjectDataii);
 #ifdef SKIP_ASM
-// 96.9%, see doc/problematic_functions.md
+// 98.2%, see doc/problematic_functions.md
 cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance, tAnimObjectData* data, int start,
                                  int flag)
     : cControllerNode(bucket, type, instance)
@@ -477,7 +477,6 @@ void cAnimDeltaNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("_Unknown/tu_00198810", __14cAnimComboNodeiP15tInstanceRecordP15tAnimObjectDatai);
 #ifdef SKIP_ASM
-// 98.5%, see doc/problematic_functions.md
 cAnimComboNode::cAnimComboNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start)
     : cAnimObjectNode(bucket, 0x102, instance, data, start, 0)
 {

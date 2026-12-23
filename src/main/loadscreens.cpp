@@ -90,7 +90,6 @@ int cStartScreen::unknownSlot2()
 
 INCLUDE_ASM("main/loadscreens", unknownSlot6__12cStartScreen);
 #ifdef SKIP_ASM
-// 97.8%, see doc/problematic_functions.md
 int cStartScreen::unknownSlot6()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;

@@ -20,7 +20,7 @@ public:
 
 class cFE3DIconText : public cFE3DIconEntry {
 public:
-    cFE3DIconText(cFE3DState* state, cFE3DWidget* parent, int font);
+    cFE3DIconText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DIconText();
     virtual int unknownSlot19();
     virtual int unknownSlot22();
@@ -41,7 +41,7 @@ inline cFE3DIconEntry::cFE3DIconEntry(cFE3DState* state, cFE3DWidget* parent)
     func_002B3300(new ("f3icnNTRY", 0) cFE3DIcon(state, parent));
 }
 
-inline cFE3DIconText::cFE3DIconText(cFE3DState* state, cFE3DWidget* parent, int font)
+inline cFE3DIconText::cFE3DIconText(cFE3DState* state, cFE3DWidget* parent, cFont* font)
     : cFE3DIconEntry(state, parent)
 {
     func_002B32A8(new ("f3icnTXTntry", 0) cFE3DWSingleLineText(state, parent, font));

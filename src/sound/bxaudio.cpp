@@ -1954,7 +1954,6 @@ void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
 
 INCLUDE_ASM("sound/bxaudio", func_002168F8__8cBXAudioP15tInstanceRecord);
 #ifdef SKIP_ASM
-// 91.0%, see doc/problematic_functions.md
 void cBXAudio::func_002168F8(tInstanceRecord* inst)
 {
     cControllerNode* node = inst->m_pActiveNode;

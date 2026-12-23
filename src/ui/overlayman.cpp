@@ -1531,7 +1531,7 @@ void cResultsOverlay::func_001C0058()
 
 INCLUDE_ASM("ui/overlayman", __17cPauseMenuOverlayi);
 #ifdef SKIP_ASM
-// 95.3%, see doc/problematic_functions.md
+// 97.6%, see doc/problematic_functions.md
 cPauseMenuOverlay::cPauseMenuOverlay()
 {
     D_00338230[0] = appText(0x1D8);
@@ -4328,8 +4328,8 @@ void cUnlockedOverlay::func_001C0058()
             unsigned short line[200];
             func_0017CCB8(name, Unknown1B0[i]);
             func_0017CE70(line, "%s%s", appText(0xDF6), name);
-            func_0019D568(cScreenOverlay::Unknown08, 0.656f, 116.0f, y, line);
-            func_0019D568(cScreenOverlay::Unknown08, 0.8f, 116.0f, y + 28.0f, appText(0xDF7));
+            cScreenOverlay::Unknown08->func_0019D568(0.656f, 116.0f, y, line);
+            cScreenOverlay::Unknown08->func_0019D568(0.8f, 116.0f, y + 28.0f, appText(0xDF7));
             y += 148.0f;
         }
     }
@@ -4344,7 +4344,7 @@ void cUnlockedOverlay::func_001C0058()
     }
     if (Unknown1A8 || Unknown1AC) {
         cUnknown195FF0 text;
-        text.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04));
+        text.func_00196028(cScreenOverlay::Unknown04);
         text.func_00195EE8();
         text.Unknown3C = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
         text.func_001961F0(0.85f, 0.85f);
@@ -5406,22 +5406,22 @@ void cPointDistributionOverlay::func_001C0058()
         D_00337C58->Unknown724->func_001E9458(0xF);
         int level = D_0032B390.func_00164730(D_0032B390.func_00166580(0));
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        func_0019D770(cScreenOverlay::Unknown04, 0.9f, 320.0f, 165.0f, appText(0xD25));
-        func_0019D770(cScreenOverlay::Unknown04, 0.9f, 320.0f, 200.0f, appText(0xD26));
+        cScreenOverlay::Unknown04->func_0019D770(0.9f, 320.0f, 165.0f, appText(0xD25));
+        cScreenOverlay::Unknown04->func_0019D770(0.9f, 320.0f, 200.0f, appText(0xD26));
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        func_0019D770(cScreenOverlay::Unknown04, 1.2f, 320.0f, 230.0f, appText(level + 1));
+        cScreenOverlay::Unknown04->func_0019D770(1.2f, 320.0f, 230.0f, appText(level + 1));
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        func_0019D770(cScreenOverlay::Unknown04, 0.9f, 320.0f, 265.0f, appText(0xD27));
+        cScreenOverlay::Unknown04->func_0019D770(0.9f, 320.0f, 265.0f, appText(0xD27));
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        func_0019D770(cScreenOverlay::Unknown04, 1.2f, 320.0f, 295.0f, appText(level));
+        cScreenOverlay::Unknown04->func_0019D770(1.2f, 320.0f, 295.0f, appText(level));
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->func_0019D868(0.87f, 600.0f, 323.0f, appText(0x175));
+        cScreenOverlay::Unknown04->func_0019D868(0.87f, 600.0f, 323.0f, appText(0x175));
         return;
     }
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     func_001A9BB8(460.0f, 12);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    func_0019D568(cScreenOverlay::Unknown08, 0.77f, 115.0f, 48.0f, appText(0xEA6));
+    cScreenOverlay::Unknown08->func_0019D568(0.77f, 115.0f, 48.0f, appText(0xEA6));
     graphics->func_001E9458(0xF);
     cFE3DProgressBar bar(0, 0);
     bar.func_002B3818(0x44);
@@ -5441,7 +5441,7 @@ void cPointDistributionOverlay::func_001C0058()
     bar.func_002ACB70(335.0f, 244.0f, 0.0f, 1.0f);
     bar.unknownSlot11();
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->func_0019D868(0.88f, 328.0f, 240.0f, appText(0xC7B));
+    cScreenOverlay::Unknown04->func_0019D868(0.88f, 328.0f, 240.0f, appText(0xC7B));
     tRiderStat stats[4];
     D_0032B390.func_00164638(D_0032B390.func_00166580(0), stats);
     float y = 270.0f;
@@ -5454,7 +5454,7 @@ void cPointDistributionOverlay::func_001C0058()
         } else {
             D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         }
-        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->func_0019D868(0.88f, 177.0f, y - 5.0f, title);
+        cScreenOverlay::Unknown04->func_0019D868(0.88f, 177.0f, y - 5.0f, title);
         bar.func_002B3860(stats[i].Total * 5.0f);
         bar.func_002B3820(10.0f);
         bar.func_002B37E8(stats[i].Total, 1.0f);
@@ -5464,7 +5464,7 @@ void cPointDistributionOverlay::func_001C0058()
         bar.func_002ACB70(200.0f, y, 0.0f, 1.0f);
         char text[16];
         sprintf(text, "%d/%d", stats[i].Unknown04 + stats[i].BoardBonus, stats[i].Total);
-        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->func_0019D3F0(0.88f, 470.0f, y - 5.0f, text);
+        cScreenOverlay::Unknown04->func_0019D3F0(0.88f, 470.0f, y - 5.0f, text);
         bar.unknownSlot11();
         y += 19.0f;
     }
@@ -5472,11 +5472,11 @@ void cPointDistributionOverlay::func_001C0058()
     tAIUnknown331EA8* rider = &D_00331EA8[D_0032B390.func_00164330(D_0032B390.func_00166580(0))];
     libc__strcpy_newlib_(name, rider->Unknown04);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
-    reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08)->func_0019D6E0(1.3f, 320.0f, 113.0f, name);
+    cScreenOverlay::Unknown08->func_0019D6E0(1.3f, 320.0f, 113.0f, name);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    func_0019D770(cScreenOverlay::Unknown08, 0.88f, 320.0f, 75.0f, appText(0xE50));
+    cScreenOverlay::Unknown08->func_0019D770(0.88f, 320.0f, 75.0f, appText(0xE50));
     cUnknown195FF0 help;
-    help.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04));
+    help.func_00196028(cScreenOverlay::Unknown04);
     help.func_00195EE8();
     help.Unknown3C = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
     help.Unknown6C = 1;
@@ -5493,7 +5493,7 @@ void cPointDistributionOverlay::func_001C0058()
     } else {
         appText(0x197);
         cUnknown195FF0 left;
-        left.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04));
+        left.func_00196028(cScreenOverlay::Unknown04);
         left.func_00195EE8();
         left.Unknown3C = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
         left.Unknown38 = Unknown70;

@@ -22,7 +22,7 @@ class cParticleMan;
 class cPostAI;
 class cPreAI;
 class cReplay;
-class cUnknown19C788;
+class cFont;
 class cVideoStreamMan;
 
 // What the game keeps at 0x30 (unnamed): a list the AI refreshes after the riders.
@@ -182,8 +182,8 @@ public:
     void func_00181D60();
     int func_00181D70();
     int func_00181D78();
-    cUnknown19C788* func_00181D80();
-    cUnknown19C788* func_00181D90();
+    cFont* func_00181D80();
+    cFont* func_00181D90();
     void func_00181DA0();
     void func_00181DA8();
     int func_00181DB8();

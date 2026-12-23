@@ -884,7 +884,7 @@ void cFE3DStateTrickBook::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next
         gGenTrickName(text, &func_00154638(D_0032B390.func_00164330(character), trick)->Name);
         func_0019E840(trick / 5, &colour);
         Unknown100->unknownSlot9(colour);
-        func_002B0FB8(Unknown10C, reinterpret_cast<unsigned short*>(text));
+        func_002B0FB8(Unknown10C, text);
         Unknown10C->unknownSlot39();
         func_002718F0(0x800C);
         if (next->Unknown0A8) {
@@ -974,7 +974,7 @@ void cFE3DStateRiderProfile::func_00284C70()
     cFE3DWGroup* group = Unknown4F0[4];
     char character = *D_0032B390.func_00164318(Unknown2E);
     cFE3DScrollingText* text = new ("f3rdrbiotxt", 0)
-            cFE3DScrollingText(this, group, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
+            cFE3DScrollingText(this, group, D_00337C58->Unknown60);
     int index = D_0032B390.func_00164330(character);
     // The IDs of the heading and the last line, for each rider.
     int ranges[12][2] = {
@@ -1008,7 +1008,7 @@ void cFE3DStateRiderProfile::func_00284F60()
     cFE3DWGroup* group = Unknown4F0[1];
     char character = *D_0032B390.func_00164318(Unknown2E);
     cFE3DScrollingText* text = new ("f3rdrbiotxt", 0)
-            cFE3DScrollingText(this, group, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
+            cFE3DScrollingText(this, group, D_00337C58->Unknown60);
     int index = D_0032B390.func_00164330(character);
     int first = 0;
     int last = 0;
