@@ -269,7 +269,7 @@ void cLessonMan::func_0014BB08(int state)
         break;
     case kLessonStateBase:
         State = kLessonStateBase;
-        CurrentHandler = &BaseHandler;
+        CurrentHandler = &ExitHandler;
         break;
     default:
         CurrentHandler = 0;
@@ -1072,16 +1072,16 @@ void cLessonEndHandler::OnUpdate(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014EBE8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnGainState__18cLessonExitHandlerR10cLessonMan);
 #ifdef SKIP_ASM
-void cLessonMan::func_0014EBE8()
+void cLessonExitHandler::OnGainState(cLessonMan& man)
 {
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014EBF0__10cLessonMan);
+INCLUDE_ASM("main/lessonman", OnUpdate__18cLessonExitHandlerR10cLessonMan);
 #ifdef SKIP_ASM
-void cLessonMan::func_0014EBF0()
+void cLessonExitHandler::OnUpdate(cLessonMan& man)
 {
     D_00337C58->Unknown730->Unknown54 = 1;
     D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);

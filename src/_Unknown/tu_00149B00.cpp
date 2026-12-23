@@ -51,13 +51,19 @@ INCLUDE_ASM("_Unknown/tu_00149B00", __tf16cRandomBoostNode);
 
 INCLUDE_ASM("_Unknown/tu_00149B00", __tf13cLapBoostNode);
 
-void func_00149CC8()
+INCLUDE_ASM("_Unknown/tu_00149B00", boostEnd__10cBoostNode);
+#ifdef SKIP_ASM
+void cBoostNode::boostEnd()
 {
 }
+#endif
 
-void func_00149CD0()
+INCLUDE_ASM("_Unknown/tu_00149B00", boostStart__10cBoostNode);
+#ifdef SKIP_ASM
+void cBoostNode::boostStart()
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00149B00", __tf10cBoostNode);
 

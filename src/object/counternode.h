@@ -77,8 +77,10 @@ public:
     cControllerNode(const int bucket, const int type, tInstanceRecord* inst);
     cControllerNode(const int bucket, cBxReplayFrame* data);
     virtual ~cControllerNode();
-    // Retail's slot 10 overrides cBxTypeObjNode::func_0017DD98 (0x0013B7A8); slots 11-20 are new.
     virtual void writeToReplayFrame(cBxReplayFrame* data);
+    // Slot 10, 0x0013B7A8. It returns the instance; the base declares an int.
+    virtual int func_0017DD98() { return reinterpret_cast<int>(Instance); }
+    // Slots 11-26 are new.
     virtual int func_0013B7D0();
     virtual void func_0013B7C8();
     virtual void func_0013B7C0();
@@ -110,6 +112,9 @@ class cDeadNode : public cControllerNode {
 public:
     cDeadNode(tInstanceRecord* inst, int flag);
     virtual ~cDeadNode();
+    virtual void expire(const bool runscript);
+    virtual void loseFocus();
+    virtual void signal(int signal, float arg);
 };
 
 class cRestoreNode : public cControllerNode {
@@ -117,6 +122,8 @@ public:
     cRestoreNode(tInstanceRecord* inst);
     cRestoreNode(int bucket, cBxReplayFrame* data);
     virtual ~cRestoreNode();
+    virtual void expire(const bool runscript);
+    virtual void signal(int signal, float arg);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 

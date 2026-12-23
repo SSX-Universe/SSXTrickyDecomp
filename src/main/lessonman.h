@@ -210,6 +210,13 @@ public:
     virtual void OnUpdate(cLessonMan& man);
 };
 
+// Leaves the lesson.
+class cLessonExitHandler : public cLessonStateHandler {
+public:
+    virtual void OnGainState(cLessonMan& man);
+    virtual void OnUpdate(cLessonMan& man);
+};
+
 // The state of the lesson manager (RTTI base of cLessonMan; 0xC into it). Which members belong to it and which
 // to cLessonMan isn't known: everything the state reset (func_0014B5A8) touches is here.
 class cLessonManState {
@@ -227,7 +234,7 @@ public:
     /* 0x38 */ cLessonPracticeHandler PracticeHandler;
     /* 0x3C */ cLessonPracticeEndHandler PracticeEndHandler;
     /* 0x40 */ cLessonEndHandler EndHandler;
-    /* 0x44 */ cLessonStateHandler BaseHandler;
+    /* 0x44 */ cLessonExitHandler ExitHandler;
     /* 0x48 */ cLessonStateHandler* CurrentHandler;
     /* 0x4C */ cLessonStateHandler* PreviousHandler;
     /* 0x50 */ int Ticks; // updates since the last state change
@@ -247,10 +254,6 @@ public:
     virtual ~cLessonMan();
     virtual void update();
     virtual void func_0017DF00();
-    virtual void func_0014EFD0();
-    virtual void func_0014EBE8();
-    virtual void func_0014F348();
-    virtual void func_0014EBF0();
 
     void func_0014B5A8();
     int func_0014D6E0();

@@ -51,7 +51,7 @@ void cRollerNode::expire(const bool runscript)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_0013E8A8);
+INCLUDE_ASM("object/railmannode", update__11cRollerNode);
 
 INCLUDE_ASM("object/railmannode", func_0013ED30);
 
@@ -63,7 +63,7 @@ INCLUDE_ASM("object/railmannode", func_0013F448);
 
 INCLUDE_ASM("object/railmannode", func_0013F5C8);
 
-INCLUDE_ASM("object/railmannode", func_0013F9F8);
+INCLUDE_ASM("object/railmannode", func_0017DF00__11cRollerNode);
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__11cRollerNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -156,7 +156,7 @@ cTimerNode::cTimerNode(const int bucket, cBxReplayFrame* data) : cControllerNode
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_0013FEA0);
+INCLUDE_ASM("object/railmannode", update__10cTimerNode);
 
 INCLUDE_ASM("object/railmannode", loseFocus__10cTimerNode);
 #ifdef SKIP_ASM
@@ -370,12 +370,12 @@ cBoostNode::~cBoostNode()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00140688);
+INCLUDE_ASM("object/railmannode", update__10cBoostNode);
 
-INCLUDE_ASM("object/railmannode", func_00140838__10cBoostNodeP8cBoarder);
+INCLUDE_ASM("object/railmannode", applyBoost__10cBoostNodeP8cBoarder);
 #ifdef SKIP_ASM
 // Pushes a rider until it moves at the node's top speed along the push.
-void cBoostNode::func_00140838(cBoarder* rider)
+void cBoostNode::applyBoost(cBoarder* rider)
 {
     t4Vector& velocity = static_cast<t4Vector&>(rider->Unknown150);
     float speed = MaxSpeed - velocity * Boost;
@@ -448,15 +448,21 @@ cLapBoostNode::~cLapBoostNode()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00140B90);
+INCLUDE_ASM("object/railmannode", update__13cLapBoostNode);
 
-void func_00141188()
+INCLUDE_ASM("object/railmannode", func_0017DF00__13cLapBoostNode);
+#ifdef SKIP_ASM
+void cLapBoostNode::func_0017DF00()
 {
 }
+#endif
 
-void func_00141190()
+INCLUDE_ASM("object/railmannode", loseFocus__13cLapBoostNode);
+#ifdef SKIP_ASM
+void cLapBoostNode::loseFocus()
 {
 }
+#endif
 
 INCLUDE_ASM("object/railmannode", expire__13cLapBoostNodeb);
 #ifdef SKIP_ASM
@@ -501,19 +507,19 @@ cRandomBoostNode::cRandomBoostNode(const int bucket, cBxReplayFrame* data) : cBo
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00141360);
+INCLUDE_ASM("object/railmannode", applyBoost__16cRandomBoostNodeP8cBoarder);
 
-INCLUDE_ASM("object/railmannode", func_001415A0__16cRandomBoostNode);
+INCLUDE_ASM("object/railmannode", boostStart__16cRandomBoostNode);
 #ifdef SKIP_ASM
-void cRandomBoostNode::func_001415A0()
+void cRandomBoostNode::boostStart()
 {
     MEM_fill(StateUnknown80, 0, 6);
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001415B0__16cRandomBoostNode);
+INCLUDE_ASM("object/railmannode", boostEnd__16cRandomBoostNode);
 #ifdef SKIP_ASM
-void cRandomBoostNode::func_001415B0()
+void cRandomBoostNode::boostEnd()
 {
     if (Time <= 0) {
         for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
@@ -564,19 +570,19 @@ cTubeEndBoostNode::cTubeEndBoostNode(const int bucket, cBxReplayFrame* data) : c
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001418A8);
+INCLUDE_ASM("object/railmannode", applyBoost__17cTubeEndBoostNodeP8cBoarder);
 
-INCLUDE_ASM("object/railmannode", func_001419F8__17cTubeEndBoostNode);
+INCLUDE_ASM("object/railmannode", boostStart__17cTubeEndBoostNode);
 #ifdef SKIP_ASM
-void cTubeEndBoostNode::func_001419F8()
+void cTubeEndBoostNode::boostStart()
 {
     MEM_fill(StateUnknownAC, 0, 6);
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00141A08__17cTubeEndBoostNode);
+INCLUDE_ASM("object/railmannode", boostEnd__17cTubeEndBoostNode);
 #ifdef SKIP_ASM
-void cTubeEndBoostNode::func_00141A08()
+void cTubeEndBoostNode::boostEnd()
 {
     if (Time <= 0) {
         for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
@@ -636,7 +642,7 @@ cZBoostNode::~cZBoostNode()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00141CD8);
+INCLUDE_ASM("object/railmannode", update__11cZBoostNode);
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__11cZBoostNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -744,7 +750,7 @@ void cUVScrollNode::func_00142220()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001422E0);
+INCLUDE_ASM("object/railmannode", update__13cUVScrollNode);
 
 INCLUDE_ASM("object/railmannode", func_0013B798__13cUVScrollNodeP12tScriptRiderPC11tScriptPoseT2);
 #ifdef SKIP_ASM
@@ -986,7 +992,7 @@ cTexFlipNode::cTexFlipNode(const int bucket, cBxReplayFrame* data) : cController
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001430B8);
+INCLUDE_ASM("object/railmannode", update__12cTexFlipNode);
 
 INCLUDE_ASM("object/railmannode", func_0013B798__12cTexFlipNodeP12tScriptRiderPC11tScriptPoseT2);
 #ifdef SKIP_ASM
@@ -999,9 +1005,9 @@ void cTexFlipNode::func_0013B798(tScriptRider* rider, const tScriptPose* start, 
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001433B8__12cTexFlipNode);
+INCLUDE_ASM("object/railmannode", func_0017DF00__12cTexFlipNode);
 #ifdef SKIP_ASM
-void cTexFlipNode::func_001433B8()
+void cTexFlipNode::func_0017DF00()
 {
     if (Unknown2D0) {
         Unknown58.func_00142DA8();
@@ -1173,11 +1179,13 @@ INCLUDE_ASM("object/railmannode", updateGrid__10cFenceNode);
 
 INCLUDE_ASM("object/railmannode", func_00143FF8__10cFenceNode);
 
-INCLUDE_ASM("object/railmannode", func_00144428__10cFenceNodeiPC11tNodeImpact);
+INCLUDE_ASM("object/railmannode", func_0013B798__10cFenceNodeP12tScriptRiderPC11tScriptPoseT2);
 #ifdef SKIP_ASM
 // Something hit the fence: it takes the force and passes it to both neighbours.
-void cFenceNode::func_00144428(int unused, const tNodeImpact* impact)
+// It gets a rider's hit in the place of the poses.
+void cFenceNode::func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
 {
+    const tNodeImpact* impact = reinterpret_cast<const tNodeImpact*>(start);
     if (ForceMax >= 1.0f) {
         return;
     }
@@ -1214,7 +1222,7 @@ void cFenceNode::setForce(float force)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00144578);
+INCLUDE_ASM("object/railmannode", func_0017DF00__10cFenceNode);
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__10cFenceNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -1280,7 +1288,7 @@ void cFlagNode::update()
 
 INCLUDE_ASM("object/railmannode", func_00144EC8__9cFlagNode);
 
-INCLUDE_ASM("object/railmannode", func_00145258);
+INCLUDE_ASM("object/railmannode", func_0017DF00__9cFlagNode);
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__9cFlagNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -1319,7 +1327,7 @@ cCrackedNode::cCrackedNode(const int bucket, cBxReplayFrame* data) : cController
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001455A0);
+INCLUDE_ASM("object/railmannode", update__12cCrackedNode);
 
 INCLUDE_ASM("object/railmannode", expire__12cCrackedNodeb);
 #ifdef SKIP_ASM
@@ -1350,9 +1358,9 @@ void cCrackedNode::loseFocus()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001457A0__12cCrackedNode);
+INCLUDE_ASM("object/railmannode", func_0017DF00__12cCrackedNode);
 #ifdef SKIP_ASM
-void cCrackedNode::func_001457A0()
+void cCrackedNode::func_0017DF00()
 {
     Unknown40.func_00142DA8();
 }
@@ -1370,12 +1378,13 @@ void cCrackedNode::signal(int signal, float arg)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001457E8__12cCrackedNodeiPC11tNodeImpact);
+INCLUDE_ASM("object/railmannode", func_0013B798__12cCrackedNodeP12tScriptRiderPC11tScriptPoseT2);
 #ifdef SKIP_ASM
-void cCrackedNode::func_001457E8(int unused, const tNodeImpact* impact)
+// It gets a rider's hit in the place of the poses.
+void cCrackedNode::func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
 {
     if (StateUnknown0C == 0) {
-        func_00145808(impact);
+        func_00145808(reinterpret_cast<const tNodeImpact*>(start));
     }
 }
 #endif
@@ -1454,7 +1463,7 @@ void cCrowdBoxNode::func_00145C00()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00145C88);
+INCLUDE_ASM("object/railmannode", update__13cCrowdBoxNode);
 
 INCLUDE_ASM("object/railmannode", func_00145E08__13cCrowdBoxNode);
 #ifdef SKIP_ASM
@@ -1546,7 +1555,7 @@ cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, cBxReplayFrame* dat
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001462D0);
+INCLUDE_ASM("object/railmannode", update__20cUVScrollTexFlipNode);
 
 INCLUDE_ASM("object/railmannode", func_0017DF00__20cUVScrollTexFlipNode);
 #ifdef SKIP_ASM
@@ -1617,7 +1626,7 @@ cMeshAnimNode::~cMeshAnimNode()
 
 INCLUDE_ASM("object/railmannode", func_00146F40);
 
-INCLUDE_ASM("object/railmannode", func_00147230);
+INCLUDE_ASM("object/railmannode", update__13cMeshAnimNode);
 
 INCLUDE_ASM("object/railmannode", loseFocus__13cMeshAnimNode);
 #ifdef SKIP_ASM
@@ -1634,7 +1643,7 @@ void cMeshAnimNode::loseFocus()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00147518);
+INCLUDE_ASM("object/railmannode", func_0017DF00__13cMeshAnimNode);
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__13cMeshAnimNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -1686,7 +1695,7 @@ cTrickTriggerNode::~cTrickTriggerNode()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00147AD8);
+INCLUDE_ASM("object/railmannode", update__17cTrickTriggerNode);
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__17cTrickTriggerNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -1746,9 +1755,9 @@ void cEmitterNode::update()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00147F28__12cEmitterNode);
+INCLUDE_ASM("object/railmannode", func_0017DF00__12cEmitterNode);
 #ifdef SKIP_ASM
-void cEmitterNode::func_00147F28()
+void cEmitterNode::func_0017DF00()
 {
     Effect.func_001D8BC8();
 }
@@ -2102,9 +2111,12 @@ cMovieNode::~cMovieNode()
 }
 #endif
 
-void func_00148D20()
+INCLUDE_ASM("object/railmannode", update__10cMovieNode);
+#ifdef SKIP_ASM
+void cMovieNode::update()
 {
 }
+#endif
 
 INCLUDE_ASM("object/railmannode", func_0017DF00__10cMovieNode);
 #ifdef SKIP_ASM

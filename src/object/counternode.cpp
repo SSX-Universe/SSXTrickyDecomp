@@ -375,26 +375,41 @@ cCounterNode::~cCounterNode()
 
 INCLUDE_ASM("object/counternode", __tf12cCounterNode);
 
-void func_0013B670()
+INCLUDE_ASM("object/counternode", signal__12cRestoreNodeif);
+#ifdef SKIP_ASM
+void cRestoreNode::signal(int signal, float arg)
 {
 }
+#endif
 
-void func_0013B678()
+INCLUDE_ASM("object/counternode", expire__12cRestoreNodeb);
+#ifdef SKIP_ASM
+void cRestoreNode::expire(const bool runscript)
 {
 }
+#endif
 
 INCLUDE_ASM("object/counternode", __tf12cRestoreNode);
 
-void func_0013B6D8()
+INCLUDE_ASM("object/counternode", signal__9cDeadNodeif);
+#ifdef SKIP_ASM
+void cDeadNode::signal(int signal, float arg)
 {
 }
+#endif
 
-void func_0013B6E0()
+INCLUDE_ASM("object/counternode", loseFocus__9cDeadNode);
+#ifdef SKIP_ASM
+void cDeadNode::loseFocus()
 {
 }
+#endif
 
-void func_0013B6E8()
+INCLUDE_ASM("object/counternode", expire__9cDeadNodeb);
+#ifdef SKIP_ASM
+void cDeadNode::expire(const bool runscript)
 {
 }
+#endif
 
 INCLUDE_ASM("object/counternode", __tf9cDeadNode);

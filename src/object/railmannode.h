@@ -152,8 +152,9 @@ class cCrackedNode : public cControllerNode, public cCrackedNodeState {
 public:
     cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, const tNodeImpact* impact);
     cCrackedNode(const int bucket, cBxReplayFrame* data);
-    void func_001457A0();
-    void func_001457E8(int unused, const tNodeImpact* impact);
+    virtual void update();
+    virtual void func_0017DF00(); // SSX 3's render
+    virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     void func_00145808(const tNodeImpact* impact);
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
@@ -170,7 +171,7 @@ public:
     cEmitterNode(const int bucket, cBxReplayFrame* data);
     virtual ~cEmitterNode();
     virtual void update();
-    void func_00147F28();
+    virtual void func_0017DF00(); // SSX 3's render
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x18 */ tInstanceRecord* Unknown18;
@@ -308,6 +309,8 @@ class cRollerNode : public cControllerNode, public cRigidBody, public cRollerNod
 public:
     cRollerNode(const int bucket, cBxReplayFrame* data);
     virtual ~cRollerNode();
+    virtual void update();
+    virtual void func_0017DF00(); // SSX 3's render
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual int func_0013B7D0();
     virtual void func_0013B7C8();
@@ -415,10 +418,13 @@ class cBoostNode : public cControllerNode, public cBoostNodeState {
 public:
     cBoostNode(const int bucket, const int type, tInstanceRecord* inst, tMakeBoostData* data);
     cBoostNode(const int bucket, cBxReplayFrame* data);
+    virtual void update();
     ~cBoostNode();
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void func_00140838(cBoarder* rider); // slot 27
+    virtual void applyBoost(cBoarder* rider);
+    virtual void boostStart();
+    virtual void boostEnd();
 
     /* 0x70 */ cBroadPhaseBox Unknown70;
 };
@@ -450,6 +456,9 @@ public:
     cLapBoostNode(const int bucket, cBxReplayFrame* data);
     ~cLapBoostNode();
     void expire(const bool runscript);
+    virtual void loseFocus();
+    virtual void update();
+    virtual void func_0017DF00(); // SSX 3's render
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x70 */ cBroadPhaseBox Unknown70;
@@ -479,8 +488,9 @@ public:
     virtual ~cRandomBoostNode();
     cRandomBoostNode(const int bucket, tInstanceRecord* inst, tMakeRandomBoostData* data);
     cRandomBoostNode(const int bucket, cBxReplayFrame* data);
-    void func_001415A0();
-    void func_001415B0();
+    virtual void applyBoost(cBoarder* rider);
+    virtual void boostStart();
+    virtual void boostEnd();
     void writeToReplayFrame(cBxReplayFrame* data);
 };
 
@@ -510,8 +520,9 @@ public:
     virtual ~cTubeEndBoostNode();
     cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data);
     cTubeEndBoostNode(const int bucket, cBxReplayFrame* data);
-    void func_001419F8();
-    void func_00141A08();
+    virtual void applyBoost(cBoarder* rider);
+    virtual void boostStart();
+    virtual void boostEnd();
     void writeToReplayFrame(cBxReplayFrame* data);
 };
 
@@ -546,6 +557,7 @@ class cZBoostNode : public cControllerNode, public cZBoostNodeState {
 public:
     cZBoostNode(const int bucket, tInstanceRecord* inst, tMakeZBoostData* data);
     cZBoostNode(const int bucket, cBxReplayFrame* data);
+    virtual void update();
     ~cZBoostNode();
     void writeToReplayFrame(cBxReplayFrame* data);
 
@@ -583,7 +595,8 @@ public:
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data);
     cTexFlipNode(const int bucket, cBxReplayFrame* data);
-    void func_001433B8();
+    virtual void update();
+    virtual void func_0017DF00(); // SSX 3's render
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
 
@@ -621,6 +634,7 @@ public:
     virtual ~cCrowdBoxNode();
     cCrowdBoxNode(const int bucket, tInstanceRecord* inst, tMakeCrowdBoxData* data);
     cCrowdBoxNode(const int bucket, cBxReplayFrame* data);
+    virtual void update();
     void func_00145C00();
     void func_00145E08();
     void func_0017DF00();
@@ -641,7 +655,9 @@ public:
 class cMeshAnimNode : public cControllerNode, public cMeshAnimNodeState {
 public:
     cMeshAnimNode(const int bucket, cBxReplayFrame* data);
+    virtual void update();
     virtual ~cMeshAnimNode();
+    virtual void func_0017DF00(); // SSX 3's render
     void loseFocus();
     void writeToReplayFrame(cBxReplayFrame* data);
 
@@ -682,6 +698,7 @@ class cTrickTriggerNode : public cControllerNode, public cTrickTriggerNodeState 
 public:
     cTrickTriggerNode(const int bucket, tInstanceRecord* inst, tMakeTrickTriggerData* data, cBoarder* rider);
     cTrickTriggerNode(const int bucket, cBxReplayFrame* data);
+    virtual void update();
     ~cTrickTriggerNode();
     void writeToReplayFrame(cBxReplayFrame* data);
 
@@ -748,7 +765,8 @@ public:
     void makeNeighbour(tInstanceRecord* pInst, bool bNext);
     void neighbourCollide(bool bNext, float force);
     void updateGrid();
-    void func_00144428(int unused, const tNodeImpact* impact);
+    virtual void func_0017DF00(); // SSX 3's render
+    virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     void setForce(float force);
     void writeToReplayFrame(cBxReplayFrame* data);
 
@@ -780,6 +798,7 @@ public:
     cFlagNode(const int bucket, tInstanceRecord* inst, tMakeFlagData* data);
     cFlagNode(const int bucket, cBxReplayFrame* data);
     void update();
+    virtual void func_0017DF00(); // SSX 3's render
     void func_00144938();
     void func_00144EC8(); // moves the grid
     void writeToReplayFrame(cBxReplayFrame* data);
@@ -832,6 +851,7 @@ class cUVScrollNode : public cControllerNode, public cUVScrollNodeState {
 public:
     cUVScrollNode(const int bucket, const int type, tInstanceRecord* inst, tMakeUVScrollData* data);
     cUVScrollNode(const int bucket, cBxReplayFrame* data);
+    virtual void update();
     virtual ~cUVScrollNode();
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     void func_001421A8();
@@ -876,6 +896,7 @@ struct tMakeUVScrollTexFlipData : tMakeUVScrollData {
 class cUVScrollTexFlipNode : public cUVScrollTexFlipNodeState, public cUVScrollNode {
 public:
     virtual ~cUVScrollTexFlipNode();
+    virtual void update();
     void func_0017DF00();
     void signal(int signal, float arg);
     cUVScrollTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeUVScrollTexFlipData* data);
@@ -892,6 +913,7 @@ public:
     cMovieNode(const int bucket, tInstanceRecord* inst);
     cMovieNode(const int bucket, cBxReplayFrame* data);
     ~cMovieNode();
+    virtual void update();
     void func_0017DF00();
     void func_00148B28();
     void writeToReplayFrame(cBxReplayFrame* data);
