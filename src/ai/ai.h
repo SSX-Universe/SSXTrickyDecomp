@@ -373,6 +373,28 @@ public:
     /* 0x4 */ t4Matrix* Unknown4;
 };
 
+// One of the skeletons the rider's sequences move (unnamed): it takes up to ten animations at a time.
+class cAIUnknown7C0 {
+public:
+    void func_00202868();
+    void func_00202930(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count);
+    void func_00202990();
+
+    /* 0x000 */ char Unknown000[0x28C];
+    /* 0x28C */ int Unknown28C; // the count of the animations
+    /* 0x290 */ tSequenceAnim* Unknown290[10];
+    /* 0x2B8 */ float Unknown2B8[10];
+    /* 0x2E0 */ float Unknown2E0[10];
+    /* 0x308 */ float Unknown308[10];
+    /* 0x330 */ int Unknown330[10];
+    /* 0x358 */ int Unknown358[10];
+    /* 0x380 */ char Unknown380[4];
+    /* 0x384 */ int Unknown384; // which of an animation's children it takes (tSequenceFrames's Unknown08)
+    /* 0x388 */ void* Unknown388;
+    /* 0x38C */ int Unknown38C;
+    /* 0x390 */ char Unknown390[4];
+};
+
 // What the rider keeps at 0x79C: a pair of timers first (the size of the object isn't known).
 class cAIUnknown79C {
 public:
@@ -385,7 +407,9 @@ public:
 
     /* 0x00 */ cAIUnknown79CTimer First;
     /* 0x10 */ cAIUnknown79CTimer Second;
-    /* 0x20 */ char Unknown20[0x3CD8];
+    /* 0x0020 */ int Unknown20; // the count of Unknown24
+    /* 0x0024 */ cAIUnknown7C0 Unknown24[1]; // how many it has room for isn't known
+    /* 0x03B8 */ char Unknown3B8[0x3940];
     /* 0x3CF8 */ cAIUnknown3CF8* Unknown3CF8;
     /* 0x3CFC */ cAIUnknown3CF8* Unknown3CFC;
 };
