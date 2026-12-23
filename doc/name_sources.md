@@ -362,6 +362,7 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | 0x2403A8-0x240E80 of `tu_002401A0` | `render/dmautil` | `sendGifDma` to `RebaseChainRefs` with the names and order of SSX 3 `render/dmautil.cpp` (the start rests on that order; `func_00240370`, which also touches the GIF channel, stays in the placeholder) |
 | `tu_001D8BC8`: 0x1D8BC8-0x1D8E30 to `_Unknown/tu_001D50B0`, the rest renamed | `render/particleman` (descriptive) | the `tNodeEffect` tail ends in the file's inline helper and `operator delete` copy 0x1D8DF0, before `cParticleMan` (RTTI) starts |
 | `path/pathsys` (renamed) | `path/basepath` | `cPath::initPath`, `populateNode`, `populateEvent`, `intersectPath` of SSX 3 `path/basepath.cpp`; its own static initialiser ends it |
+| `tu_00197DA0`, `tu_001983D0` | `path/pathsys` | `cPathSys` load, purge, near-path and reader functions in the order of SSX 3 `path/pathsys.cpp`; one static initialiser and one `operator delete` copy, at the end |
 
 ## `object/railmannode` class mapping
 
