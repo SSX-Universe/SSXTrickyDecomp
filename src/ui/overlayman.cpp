@@ -2043,6 +2043,174 @@ void cPauseMenuOverlay::func_001AD628()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001ADD28__17cPauseMenuOverlay);
+#ifdef SKIP_ASM
+// The options page: moves between its lines and changes the value of the chosen one.
+void cPauseMenuOverlay::func_001ADD28()
+{
+    tPauseMenuPage* page = &Unknown438[1];
+    int pressed = func_001A8688(-1);
+    int held = func_001A87A0(-1);
+    if (pressed & 0x20) {
+        func_001A8658();
+        func_001AC580();
+        return;
+    }
+    if (pressed & 0x100) {
+        func_001A8658();
+        while (Unknown7E8 >= 0) {
+            func_001AC580();
+        }
+    } else if (held & 0x18000C) {
+        tPauseMenuEntry* entry = &page->Entries[page->Unknown014];
+        if (entry->Unknown0C > 0) {
+            if (entry->Unknown10) {
+                if (held & 0x80004) {
+                    if (entry->Unknown08 < entry->Unknown0C - 1) {
+                        entry->Unknown08++;
+                    } else {
+                        entry->Unknown08 = 0;
+                    }
+                } else if (entry->Unknown08 > 0) {
+                    entry->Unknown08--;
+                } else {
+                    entry->Unknown08 = entry->Unknown0C - 1;
+                }
+            } else if (held & 0x80004) {
+                if (entry->Unknown08 < entry->Unknown0C) {
+                    entry->Unknown08++;
+                }
+            } else if (entry->Unknown08 > 0) {
+                entry->Unknown08--;
+            }
+        }
+        switch (entry->Unknown00) {
+        case 14: {
+            if (held & 0x80004) {
+                D_00343050->IncCurrVolume(0);
+            } else {
+                D_00343050->DecCurrVolume(0);
+            }
+            int value = static_cast<int>(D_00343050->GetCurrSetVolume(0) * 50.0f);
+            if (entry->Unknown08 != value) {
+                D_00343050->func_00212E98(0);
+            }
+            entry->Unknown08 = value;
+            D_0032B390.getOptions()->Unknown1650 = D_00343050->GetCurrSetVolume(0);
+            break;
+        }
+        case 15: {
+            if (held & 0x80004) {
+                D_00343050->IncCurrVolume(1);
+            } else {
+                D_00343050->DecCurrVolume(1);
+            }
+            int value = static_cast<int>(D_00343050->GetCurrSetVolume(1) * 50.0f);
+            if (entry->Unknown08 != value) {
+                D_00343050->func_00212E98(1);
+            }
+            entry->Unknown08 = value;
+            D_0032B390.getOptions()->Unknown1654 = D_00343050->GetCurrSetVolume(1);
+            break;
+        }
+        case 16: {
+            if (held & 0x80004) {
+                D_00343050->IncCurrVolume(2);
+            } else {
+                D_00343050->DecCurrVolume(2);
+            }
+            int value = static_cast<int>(D_00343050->GetCurrSetVolume(2) * 50.0f);
+            if (entry->Unknown08 != value) {
+                D_00343050->func_00212E98(2);
+            }
+            entry->Unknown08 = value;
+            D_0032B390.getOptions()->Unknown1658 = D_00343050->GetCurrSetVolume(2);
+            break;
+        }
+        case 19: {
+            if (held & 0x80004) {
+                D_00343050->IncCurrVolume(4);
+            } else {
+                D_00343050->DecCurrVolume(4);
+            }
+            int value = static_cast<int>(D_00343050->GetCurrSetVolume(4) * 50.0f);
+            if (entry->Unknown08 != value) {
+                D_00343050->func_00212E98(4);
+            }
+            entry->Unknown08 = value;
+            D_0032B390.getOptions()->Unknown1664 = D_00343050->GetCurrSetVolume(4);
+            break;
+        }
+        case 21: {
+            if (held & 0x80004) {
+                D_00343050->IncCurrVolume(3);
+            } else {
+                D_00343050->DecCurrVolume(3);
+            }
+            int value = static_cast<int>(D_00343050->GetCurrSetVolume(3) * 50.0f);
+            if (entry->Unknown08 != value) {
+                D_00343050->func_00212E98(3);
+            }
+            entry->Unknown08 = value;
+            D_0032B390.getOptions()->Unknown1660 = D_00343050->GetCurrSetVolume(3);
+            break;
+        }
+        case 13:
+            D_00343050->func_00213D60();
+            if (held & 0x80004) {
+                D_00343050->func_00225660();
+            } else {
+                D_00343050->func_00225618();
+            }
+            D_00343050->func_00215220();
+            break;
+        case 8:
+            D_00337C58->func_0017B980(entry->Unknown08 / 50.0f);
+            func_001A8668();
+            break;
+        case 9:
+            D_00337C58->Unknown730->func_0017F168(entry->Unknown08);
+            func_001A8668();
+            break;
+        case 10:
+            D_00337C58->Unknown730->func_0017F1A0(entry->Unknown08 != 0);
+            func_001A8668();
+            break;
+        case 11:
+        case 12: {
+            int view = 0;
+            if (entry->Unknown00 == 12) {
+                view = 1;
+            }
+            func_00181470(view)->func_00173E70(!(held & 0x80004));
+            func_00181470(view)->func_00177078();
+            entry->Unknown08 = func_00181470(view)->func_00173E08();
+            if (entry->Unknown00 == 11) {
+                D_0032B390.Options.Unknown16A0[0] = entry->Unknown08;
+            } else if (entry->Unknown00 == 12) {
+                D_0032B390.Options.Unknown16A0[1] = entry->Unknown08;
+            }
+            func_001A8668();
+            break;
+        }
+        default:
+            func_001A8668();
+            break;
+        }
+    } else if (pressed & 0x20001) {
+        func_001A8648();
+        page->Unknown014--;
+        if (page->Unknown014 < 0) {
+            page->Unknown014 = page->Unknown018 - 1;
+        }
+    } else if (pressed & 0x40002) {
+        func_001A8648();
+        page->Unknown014++;
+        if (page->Unknown014 == page->Unknown018) {
+            page->Unknown014 = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__17cCountdownOverlayi);
 #ifdef SKIP_ASM
@@ -2374,6 +2542,31 @@ void cPopFinishOverlay::func_001C0058()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0060__17cBlackFadeOverlay);
+#ifdef SKIP_ASM
+// Darkens or lightens the view while its rider asks for it, in a replay only for the riders the replay has.
+void cBlackFadeOverlay::func_001C0060()
+{
+    cAIUnknown730* game = D_00337C58->Unknown730;
+    tGameView& view = game->Views[game->CurrentView];
+    cBoarder* rider = reinterpret_cast<cBoarder*>(view.Unknown14);
+    if (rider->Unknown44C > 0.0f) {
+        cReplay* replay = game->Unknown40;
+        if (!replay || !replay->isPlayback() || replay->func_00193CE0(rider)) {
+            cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+            graphics->func_001E9458(0xB);
+            graphics->SetTexture(-1, 0);
+            graphics->func_001E9418(3);
+            D_00337FE8.Colour.A = rider->Unknown44C;
+            D_00337FE8.Colour.R = 1.0f;
+            D_00337FE8.Colour.G = 1.0f;
+            D_00337FE8.Colour.B = 1.0f;
+            graphics->func_001E94E8(0);
+            D_00337FE8.func_0019B108(0.0f, 0.0f, 640.0f, 480.0f);
+            graphics->func_001E94E8(1);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", __19cRaceResultsOverlayi);
 #ifdef SKIP_ASM
