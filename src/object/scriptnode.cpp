@@ -591,3 +591,5 @@ INCLUDE_ASM("object/scriptnode", __tf11cScriptNode);
 INCLUDE_RODATA("object/scriptnode", D_0036C0A0);
 
 INCLUDE_ASM("object/scriptnode", __tf16cScriptNodeState);
+
+INCLUDE_ASM("object/scriptnode", func_0013D680);
