@@ -25,7 +25,10 @@ It doesn't look at strings (check_strings.py), jump tables (check_jumptables.py)
 strings and tables of bases tools/type_info.py compares with their real length, and it can't see:
   - data the C++ only declares (`extern float D_XXXXXXXX;`): there is no value to compare;
   - data no compiled function refers to, and functions that are still INCLUDE_ASM;
-  - the end of an unnamed object when retail's has more elements than ours.
+  - the end of an unnamed object when retail's has more elements than ours;
+  - the type names (e.g. 13cSoundManager) that the compiler puts behind a unit's own data for the classes of its headers.
+    Nothing refers to most of them, and which ones are there depends on the headers. An object ends where such a name begins:
+    a string of ours that is the name of a class whose type info retail builds, and whose type_info our object names too.
 """
 import functools, json, os, re, struct, sys
 
@@ -127,7 +130,7 @@ def hint(ours, theirs):
 class Data:
     """The data sections of a compiled object, and where the objects in them end."""
 
-    def __init__(self, obj):
+    def __init__(self, obj, classes):
         self.obj = obj
         self.starts = {}                        # section -> offsets something refers to or a symbol starts at
         for section, found in obj.relocations.items():
@@ -135,9 +138,24 @@ class Data:
                 # lwl, ldl, swl and sdl refer to the last byte of a value
                 if kind == R_MIPS_32 or obj.word(section, at) >> 26 not in (0x22, 0x1A, 0x2A, 0x2C):
                     self.starts.setdefault(where, set()).add(offset)
+        for name in classes.intersection(s[0][4:] for s in obj.symbols if s[0].startswith(("__ti", "__tf"))):
+            for section, offset in self.strings(name):
+                self.starts.setdefault(section, set()).add(offset)
         self.symbols = [s for s in obj.symbols if 0 < s[4] < 0xFF00 and s[3] < 3]
         for _, value, _, _, section in self.symbols:
             self.starts.setdefault(section, set()).add(value)
+
+    def strings(self, text):
+        """(section, offset) of every aligned string of the data sections that is exactly this text"""
+        for section, (_, kind, flags, _, start, size, *_) in enumerate(self.obj.headers):
+            if kind != 1 or not flags & 2 or flags & 4:             # SHT_PROGBITS, SHF_ALLOC and not SHF_EXECINSTR
+                continue
+            content = b"\0" + self.obj.data[start:start + size]
+            found = content.find(b"\0" + text.encode() + b"\0")
+            while found >= 0:
+                if found % 4 == 0:
+                    yield section, found
+                found = content.find(b"\0" + text.encode() + b"\0", found + 1)
 
     def is_code(self, section):
         return bool(self.obj.headers[section][2] & 4)               # SHF_EXECINSTR
@@ -277,6 +295,7 @@ def main():
     retail = open(ELF, "rb").read()
     unreferenced = Unreferenced(open(UNREFERENCED, encoding="utf-8").read() if os.path.exists(UNREFERENCED) else "", retail)
     types = type_info.Retail(retail)
+    classes = set(types.objects.values())       # the classes whose type info retail builds
     wrong, partial, by_hand = [], [], []
     functions = references = skipped = 0
     for unit in chosen:
@@ -284,7 +303,7 @@ def main():
         compiled = {name: section for name, _, size, kind, section in obj.symbols if kind == 2 and size and section}
         if not compiled:
             continue
-        data = Data(obj)
+        data = Data(obj, classes)
         diff = check_strings.diff_unit(unit["name"])
         right = {s["name"]: s for s in diff["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
         for left in diff["left"]["symbols"]:
