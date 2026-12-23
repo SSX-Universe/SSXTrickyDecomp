@@ -726,7 +726,7 @@ void cFE3DStateDVDContent::func_00297178()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00297FA0__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 93.8%, see doc/problematic_functions.md
+// 91.2%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00297FA0()
 {
     tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
