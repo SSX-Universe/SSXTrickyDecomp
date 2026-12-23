@@ -508,7 +508,7 @@ segments:
       - [0x1d6410, cpp, snd/cmn/stpparse]
       - [0x1d6960, cpp, snd/cmn/stagpat]
       - [0x1d70b0, cpp, snd/cmn/spat2hdr]
-      - [0x1d75f0, cpp, _Unknown/tu_002D65F0]
+      - [0x1d75f0, c, _Unknown/tu_002D65F0] # C: matches only as C (measured)
       - [0x1d7910, cpp, snd/cmn/spantoaz]
       - [0x1d7928, cpp, snd/cmn/srandom]
       - [0x1d7a18, cpp, snd/cmn/sbend]
