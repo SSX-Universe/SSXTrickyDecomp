@@ -751,6 +751,85 @@ cLapBoostNode::~cLapBoostNode()
 #endif
 
 INCLUDE_ASM("object/railmannode", update__13cLapBoostNode);
+#ifdef SKIP_ASM
+// 97.5%, see doc/problematic_functions.md
+// Carries the riders that touch it over the lap line: pulls each one to its middle once, slows him sideways and pushes
+// him along. Also notes on which side of the node he came in, for the boost at the end of the tube.
+void cLapBoostNode::update()
+{
+    int touched[6];
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
+        touched[i] = 0;
+    }
+    for (cBroadPhasePair* pair = Unknown70.Pairs; pair; pair = pair->Next[pair->func_00110838(&Unknown70)]) {
+        int other = !pair->func_00110838(&Unknown70);
+        cBxSortObjNode* owner = pair->Boxes[other]->Owner;
+        if (owner->ObjNodeType != 0x3EF) {
+            continue;
+        }
+        cBoarder* rider = static_cast<cBoarderHandler*>(owner);
+        touched[rider->Unknown460] = 1;
+        if (StateUnknown28[rider->Unknown460] >= rider->Unknown114) {
+            StateUnknown28[rider->Unknown460]--;
+        }
+        if (StateUnknown28[rider->Unknown460] < 0) {
+            continue;
+        }
+        if (StateUnknown34[rider->Unknown460] == 0) {
+            tInstanceRecord* inst = Instance;
+            int type = 0;
+            if (rider->Unknown140.Vector.Z - inst->m_fvMin.Vector.Z > 1000.0f) {
+                type = 2;
+                t4Vector min(inst->m_fvMin.Vector.X, inst->m_fvMin.Vector.Y, 0.0f, 1.0f);
+                t4Vector max(inst->m_fvMax.Vector.X, inst->m_fvMax.Vector.Y, 0.0f, 1.0f);
+                t4Vector center = min + (max - min) * 0.5f;
+                t4Vector position(rider->Unknown140.Vector.X, rider->Unknown140.Vector.Y, 0.0f, 1.0f);
+                t4Vector axis = inst->m_fmTransform * t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
+                axis.Vector.Z = 0.0f;
+                if ((position - center) * axis < 0.0f) {
+                    type = 1;
+                }
+            }
+            D_0031D338[rider->Unknown460] = type;
+        }
+        if (rider->Unknown424 == 6) {
+            static_cast<t4Vector&>(rider->Unknown150) *= 0.95f;
+            continue;
+        }
+        if (rider->Unknown424 == 5) {
+            rider->Unknown150.Vector.X *= 0.95f;
+            rider->Unknown150.Vector.Y *= 0.95f;
+            // The rider's body while he wipes out: ai/boarderhandler.h has it as cAIUnknown560, with cRigidBody's layout.
+            reinterpret_cast<cRigidBody&>(rider->Unknown5AE0->cWipeOutMotion::Unknown70).setV(static_cast<t4Vector&>(rider->Unknown150));
+        }
+        t4Vector offset((Instance->m_fvMax + Instance->m_fvMin) * 0.5f, 1.0f);
+        offset -= static_cast<t4Vector&>(rider->Unknown140);
+        offset.Vector.Z = 0.0f;
+        if (~offset <= 1000.0f || StateUnknown34[rider->Unknown460]) {
+            if (StateUnknown34[rider->Unknown460] == 0) {
+                offset = !offset;
+                offset *= 20.0f;
+                offset.Vector.Z = 10.0f;
+                static_cast<t4Vector&>(rider->Unknown140) += offset;
+            }
+            StateUnknown34[rider->Unknown460] = 1;
+            rider->Unknown150.Vector.X *= 0.92f;
+            rider->Unknown150.Vector.Y *= 0.92f;
+            t4Vector& velocity = static_cast<t4Vector&>(rider->Unknown150);
+            float speed = StateMaxSpeed - velocity * StateUnknown10;
+            if (speed > 0.0f) {
+                t4Vector push = StateUnknown10 * (speed * StateDrag * (1.0f / 60.0f));
+                velocity += push;
+            }
+        }
+    }
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
+        if (touched[i] == 0) {
+            StateUnknown34[i] = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_0017DF00__13cLapBoostNode);
 #ifdef SKIP_ASM
