@@ -171,7 +171,8 @@ public:
     /* 0x00 */ char Unknown00[4];
     /* 0x04 */ int Unknown04;
     /* 0x08 */ int Unknown08;
-    /* 0x0C */ char Unknown0C[8];
+    /* 0x0C */ char Unknown0C[4];
+    /* 0x10 */ unsigned char Stats[4];
     /* 0x14 */ int Unknown14;
     /* 0x18 */ char Unknown18[4];
     /* 0x1C */ int Unknown1C; // a bit set
@@ -196,6 +197,20 @@ public:
     /* 0x34 */ char Unknown34[0x10];
 };
 
+struct tBoardInfo {
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ unsigned char Bonuses[4];
+};
+
+struct tRiderStat {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int BoardBonus;
+    /* 0x0C */ int Total;
+};
+
+extern tBoardInfo D_00332148[][12];
+extern int D_003352AC;
 extern int D_003352A0;
 int func_002CE04C(const void* data, int size); // a checksum of the bytes
 int func_00164108(int count);
@@ -272,6 +287,9 @@ public:
     bool func_0016B248(int a, int b);
     bool func_0016B270(int a, int b);
     char func_00166580(int index);
+    void func_00164638(int id, tRiderStat* stats);
+    void func_001646B0(int id, int board, tRiderStat* stats);
+    void func_00165468(tAIUnknownTableSlot* slot, tBoardInfo* board, tRiderStat* stats);
     int func_00164730(int id);
     int func_00164840(int id);
     const unsigned short* func_00164808(int id);
@@ -280,6 +298,8 @@ public:
     void func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* out);
     void func_00163E70(int id);
     void func_00166600(int index);
+    void func_00165558();
+    void func_00165778();
     void func_00165A40();
     void func_00165B98();
     void func_00166A58();
@@ -299,7 +319,10 @@ public:
     /* 0x3704 */ char Unknown3704[0xC];
     /* 0x3710 */ int Unknown3710;
     /* 0x3714 */ char Unknown3714[0x11C];
-    /* 0x3830 */ int Unknown3830[1]; // more follow
+    /* 0x3830 */ int Unknown3830[4];
+    /* 0x3840 */ char Unknown3840[0x50];
+    /* 0x3890 */ int Unknown3890[4][4];
+    /* 0x38D0 */ int Unknown38D0[4][4];
 };
 extern tAIUnknownTable D_0032B390;
 

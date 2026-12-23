@@ -511,9 +511,24 @@ void func_00164630()
 {
 }
 
-INCLUDE_ASM("main/gamedata", func_00164638);
+INCLUDE_ASM("main/gamedata", func_00164638__15tAIUnknownTableiP10tRiderStat);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00164638(int id, tRiderStat* stats)
+{
+    int index = func_00166550(id);
+    tAIUnknownSlotInfo* info = Slots[index].Unknown14;
+    func_00165468(&Slots[index], &D_00332148[info->Unknown00][info->Unknown10], stats);
+}
+#endif
 
-INCLUDE_ASM("main/gamedata", func_001646B0);
+INCLUDE_ASM("main/gamedata", func_001646B0__15tAIUnknownTableiiP10tRiderStat);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_001646B0(int id, int board, tRiderStat* stats)
+{
+    int index = func_00166550(id);
+    func_00165468(&Slots[index], &D_00332148[Slots[index].Unknown14->Unknown00][board], stats);
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00164730__15tAIUnknownTablei);
 #ifdef SKIP_ASM
@@ -789,24 +804,84 @@ void tAIUnknownTable::func_00165400(int id)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00165468);
+INCLUDE_ASM("main/gamedata", func_00165468__15tAIUnknownTableP19tAIUnknownTableSlotP10tBoardInfoP10tRiderStat);
+#ifdef SKIP_ASM
+// 86.6%, see doc/problematic_functions.md
+void tAIUnknownTable::func_00165468(tAIUnknownTableSlot* slot, tBoardInfo* board, tRiderStat* stats)
+{
+    int index = func_00166550(slot->Id);
+    tAIUnknownSlotExtra* extra = slot->Unknown18;
+    int* base = Unknown3890[index];
+    for (int i = 0; i < 4; i++) {
+        int bonus = (int)(board->Bonuses[i] * 0.1f);
+        stats[i].Unknown00 = Unknown38D0[index][i];
+        stats[i].Unknown04 = extra->Stats[i];
+        stats[i].BoardBonus = bonus;
+        stats[i].Total = base[i] + stats[i].BoardBonus;
+        if (D_003352AC) {
+            stats[i].Unknown04 = base[i];
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00165558__15tAIUnknownTable);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00165558()
+{
+    MEM_fill(Unknown3264, 0, sizeof(Unknown3264));
+    switch (Roster.Unknown320) {
+    case 4:
+    case 5:
+        Unknown320C.func_0016BC50();
+        break;
+    case 2:
+        func_00165CF0();
+        break;
+    case 7:
+        func_00166450();
+        break;
+    case 6:
+        func_00165778();
+        break;
+    case 8:
+        func_00165A40();
+        break;
+    case 9:
+        func_00165B98();
+        break;
+    case 0:
+        Roster.Count = 6;
+        func_00165CF0();
+        break;
+    case 3:
+        func_001664B0();
+        break;
+    default:
+        func_001664B0();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00165660__15tAIUnknownTableP16tAIUnknown331EA8P18tAIUnknownRecord14);
 #ifdef SKIP_ASM
-// 46.9%, see doc/problematic_functions.md
 void tAIUnknownTable::func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* out)
 {
-    out->Unknown00 = src->Unknown00;
-    out->Unknown04 = src->Unknown28;
-    out->Unknown08 = src->Unknown30;
-    out->Unknown0C = 0;
+    int value00 = src->Unknown00;
+    int value28 = src->Unknown28;
+    int value30 = src->Unknown30;
+    out->Unknown00 = value00;
+    out->Unknown04 = value28;
+    out->Unknown08 = value30;
     out->Unknown10 = 0;
+    out->Unknown0C = 0;
 }
 #endif
 
 INCLUDE_ASM("main/gamedata", func_00165688);
+
+INCLUDE_ASM("main/gamedata", func_00165778__15tAIUnknownTable);
 
 INCLUDE_ASM("main/gamedata", func_00165A40__15tAIUnknownTable);
 
