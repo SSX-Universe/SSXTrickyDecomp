@@ -6779,6 +6779,7 @@ __tf11cScriptNode = 0x0013D5D0; // type:func
 _vt$11cScriptNode = 0x0036BC20;
 __tf16cScriptNodeState = 0x0013D630; // type:func
 __11cRollerNodeiP15tInstanceRecordP8cBoarderPC12tCollideInfoPC11tScriptPoseP15tMakeRollerData = 0x0013D6C0; //type:func
+__11cRollerNodeiP14cBxReplayFrame = 0x0013DEE8; //type:func
 _$_11cRollerNode = 0x0013E0B8; //type:func
 updateMOI__11cRollerNode = 0x0013E140; //type:func
 func_0013E6A0__11cRollerNode = 0x0013E6A0; //type:func
