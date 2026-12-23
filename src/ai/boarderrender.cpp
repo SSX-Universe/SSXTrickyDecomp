@@ -137,29 +137,34 @@ public:
 struct tAIUnknown3E8Entry {
     tAIUnknown3E8Entry() {}
 
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ char Unknown04[0x24];
+    /* 0x00 */ float Unknown00; // from the count below: up to 1 at 60, up to 2 at 81, over 2 above
+    /* 0x04 */ char Unknown04[0xC];
+    /* 0x10 */ t4Vector Position; // above the rider's head
+    /* 0x20 */ char Unknown20[8];
     /* 0x28 */ float Unknown28;
     /* 0x2C */ float Unknown2C;
     /* 0x30 */ float Unknown30;
     /* 0x34 */ int Unknown34;
     /* 0x38 */ tBoarderRenderVector Unknown38;
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ int Unknown4C;
-    /* 0x50 */ int Unknown50;
-    /* 0x54 */ int Unknown54;
-    /* 0x58 */ char Unknown58;
-    /* 0x5C */ int Unknown5C;
-    /* 0x60 */ int Unknown60;
-    /* 0x64 */ int Unknown64;
-    /* 0x68 */ int Unknown68;
-    /* 0x6C */ char Unknown6C[0x14];
+    /* 0x48 */ int IsShown;
+    /* 0x4C */ int Unknown4C; // the attack last made on the player
+    /* 0x50 */ int Unknown50; // whether the pulse for an attack runs
+    /* 0x54 */ float Unknown54;
+    /* 0x58 */ signed char Unknown58; // the count of the last frame
+    /* 0x5C */ int Unknown5C; // whether the pulse for a higher count runs
+    /* 0x60 */ float Unknown60;
+    /* 0x64 */ int Unknown64; // whether the value below goes up
+    /* 0x68 */ float Unknown68; // goes between 0 and 1
+    /* 0x6C */ int Unknown6C;
+    /* 0x70 */ int Unknown70;
+    /* 0x74 */ char Unknown74[0xC];
 };
 
 // The object at 0x3E8 of cBoarderRender (unnamed; its allocation is called "VisualAnger").
 class cAIUnknown3E8 {
 public:
     cAIUnknown3E8();
+    void func_001343D0(cBoarder* boarder);
 
     /* 0x000 */ t4vect Unknown000[4];
     /* 0x040 */ int Unknown040;
@@ -412,7 +417,6 @@ INCLUDE_ASM("ai/boarderrender", func_00133C20);
 
 INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E8);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
 cAIUnknown3E8::cAIUnknown3E8()
 {
     Unknown000[0] = t4Vector(0.33327362f, 1.0f, 1.0f, 1.0f);
@@ -421,27 +425,119 @@ cAIUnknown3E8::cAIUnknown3E8()
     Unknown000[3] = t4Vector(0.33327362f, 1.99f, 0.0f, 0.0f);
     Unknown040 = 1;
     for (int i = 0; i < 2; i++) {
-        tAIUnknown3E8Entry& entry = Unknown050[i];
-        entry.Unknown00 = 0;
-        entry.Unknown48 = 0;
-        entry.Unknown38 = tBoarderRenderVector(1.0f, 1.0f, 1.0f, 1.0f);
-        entry.Unknown28 = 0.0f;
-        entry.Unknown2C = 1.0f;
-        entry.Unknown30 = 1.0f;
-        entry.Unknown34 = 0;
-        entry.Unknown58 = 0;
-        entry.Unknown5C = 0;
-        entry.Unknown60 = 0;
-        entry.Unknown4C = 3;
-        entry.Unknown50 = 0;
-        entry.Unknown54 = 0;
-        entry.Unknown64 = 1;
-        entry.Unknown68 = 0;
+        Unknown050[i].Unknown00 = 0;
+        Unknown050[i].IsShown = 0;
+        Unknown050[i].Unknown38 = tBoarderRenderVector(1.0f, 1.0f, 1.0f, 1.0f);
+        Unknown050[i].Unknown28 = 0.0f;
+        Unknown050[i].Unknown2C = 1.0f;
+        Unknown050[i].Unknown30 = 1.0f;
+        Unknown050[i].Unknown34 = 0;
+        Unknown050[i].Unknown58 = 0;
+        Unknown050[i].Unknown5C = 0;
+        Unknown050[i].Unknown60 = 0;
+        Unknown050[i].Unknown4C = 3;
+        Unknown050[i].Unknown50 = 0;
+        Unknown050[i].Unknown54 = 0;
+        Unknown050[i].Unknown64 = 1;
+        Unknown050[i].Unknown68 = 0;
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", func_001343D0);
+INCLUDE_ASM("ai/boarderrender", func_001343D0__13cAIUnknown3E8P8cBoarder);
+#ifdef SKIP_ASM
+// 95.7%, see doc/problematic_functions.md
+// Works out what the display above another rider shows: how much he has against each player.
+void cAIUnknown3E8::func_001343D0(cBoarder* boarder)
+{
+    Unknown050[0].IsShown = 0;
+    Unknown050[1].IsShown = 0;
+    int mode = D_0032B390.Roster.Unknown320;
+    if (mode != 4 && mode != 2) {
+        return;
+    }
+    if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->isPlayback()) {
+        return;
+    }
+    cAI* ai = D_00337C58->Unknown730->Unknown1C;
+    if (ai->CurrentAIState != 4 || boarder->Unknown41C == 1) {
+        return;
+    }
+    int players[2];
+    if (D_00337C58->Unknown730->Unknown298 >= 2 && ai->Unknown7C >= 2) {
+        Unknown040 = 2;
+        players[0] = D_0032B390.func_00166598(0);
+        players[1] = D_0032B390.func_00166598(1);
+    } else {
+        Unknown040 = 1;
+        players[0] = D_0032B390.func_00166598(0);
+    }
+    for (int i = 0; i < Unknown040; i++) {
+        Unknown050[i].IsShown = 1;
+        float amount = boarder->Slots[players[i]].Unknown10;
+        Unknown050[i].Unknown00 = amount < 60.0f ? amount / 60.0f
+            : amount < 80.98926f                 ? (amount - 60.0f) / 20.989258f + 1.0f
+                                                 : (amount - 80.98926f) / 40.0f + 2.0f;
+
+        if (Unknown050[i].Unknown50) {
+            if (Unknown050[i].Unknown54 >= 1.0f) {
+                Unknown050[i].Unknown54 = 0.0f;
+                Unknown050[i].Unknown50 = 0;
+            }
+            Unknown050[i].Unknown54 += 0.016386366f;
+            if (Unknown050[i].Unknown54 > 1.0f) {
+                Unknown050[i].Unknown54 = 1.0f;
+            }
+        } else if (Unknown050[i].Unknown5C) {
+            if (Unknown050[i].Unknown60 >= 1.0f) {
+                Unknown050[i].Unknown60 = 0.0f;
+                Unknown050[i].Unknown5C = 0;
+            }
+            Unknown050[i].Unknown60 += 0.016652344f;
+            if (Unknown050[i].Unknown60 > 1.0f) {
+                Unknown050[i].Unknown60 = 1.0f;
+            }
+        }
+
+        if (Unknown050[i].Unknown64) {
+            Unknown050[i].Unknown68 += 0.066181876f;
+            if (Unknown050[i].Unknown68 >= 1.0f) {
+                Unknown050[i].Unknown64 = 0;
+                Unknown050[i].Unknown68 = 1.0f - (Unknown050[i].Unknown68 - 1.0f);
+            }
+        } else {
+            Unknown050[i].Unknown68 -= 0.066181876f;
+            if (Unknown050[i].Unknown68 <= 0.0f) {
+                Unknown050[i].Unknown64 = 1;
+                Unknown050[i].Unknown68 = -Unknown050[i].Unknown68;
+            }
+        }
+
+        Unknown050[i].Unknown6C = 0;
+        if (boarder->Unknown118 && boarder->Unknown120 == players[i]) {
+            int attack = boarder->Unknown124;
+            Unknown050[i].Unknown6C = 1;
+            Unknown050[i].Unknown70 = attack;
+            if (attack != Unknown050[i].Unknown4C) {
+                Unknown050[i].Unknown4C = attack;
+                Unknown050[i].Unknown50 = 1;
+                Unknown050[i].Unknown54 = 0.0f;
+                if (Unknown050[i].Unknown5C) {
+                    Unknown050[i].Unknown5C = 0;
+                    Unknown050[i].Unknown60 = 0.0f;
+                }
+            }
+        }
+        if (!Unknown050[i].Unknown50 && Unknown050[i].Unknown58 < boarder->Slots[players[i]].Unknown13) {
+            Unknown050[i].Unknown60 = 0.0f;
+            Unknown050[i].Unknown5C = 1;
+        }
+        Unknown050[i].Unknown58 = boarder->Slots[players[i]].Unknown13;
+        t4Matrix* bones = boarder->Unknown79C.Unknown3CF8 ? boarder->Unknown79C.Unknown3CF8->Unknown4 : 0;
+        Unknown050[i].Position = getRow(bones[4], 3) + getRow(boarder->Unknown4AA0, 2) * 95.90865f;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00134830);
 

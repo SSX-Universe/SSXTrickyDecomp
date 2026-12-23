@@ -228,9 +228,11 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_0011D4E8__8cBoarder` | `ai/boarder` | 97.2% | retail keeps the matrix's address in a register for rows 1 and 2, ours addresses them from the rider | about 12, among them a matrix reference and each row as a local |
 | `func_00122C38__FPvPC16tAIUnknownMotionP16tAIUnknownMotion` | `ai/boarder` | 60.4% | ours shares constants and addresses between the blocks, retail loads them in each | about 16 |
 | `__13cAIUnknown3E8` | `ai/boarderrender` | 99.0% | ours addresses the array through base + 0x50, retail from the object | - |
+| `func_00136C48__14cBoarderRenderP20tBoarderRenderMatrix` | `ai/boarderrender` | 88.9% | retail interleaves the loads and stores of the final point through two pointers (s0, s1) | about 25 |
 | `__14cBoarderRenderi` | `ai/boarderrender` | 98.6% | not analysed | - |
 | `func_00136C48__14cBoarderRenderP20tBoarderRenderMatrix` | `ai/boarderrender` | 88.9% | retail interleaves the loads and stores of the final point through two pointers (s0, s1) | about 25 |
 | `func_00133940__13cAIUnknown3E4P8cBoarder` | `ai/boarderrender` | 95.1% | retail loads the pulse's value and forms its address at the start of both colour branches, ours after them; registers follow | an early local (88.8%), through a pointer (87.5%), read in each branch (94.0%), the rest of the function in each branch (62.5%) |
+| `func_001343D0__13cAIUnknown3E8P8cBoarder` | `ai/boarderrender` | 95.7% | retail has div.s in two branch delay slots; registers of the mode test; the address of the rider's matrix is kept in a register | level by a local and by a conditional expression (best), mode test as a switch, matrix through an accessor |
 | `_$_7cPlayer` | `_Unknown/tu_00150E38` | 71.2% | retail copies more of the vtable-thunk deltas | - |
 | `func_00156618__14cAIUnknown5820iiii` | `_Unknown/tu_001551C0` | 98.4% | v0 and v1 swapped in the bitfield masks | - |
 | `func_00157ED8__10tAnimTrackf` | `_Unknown/tu_00157DA0` | 98.4% | retail has one more, unused copy of the part's header, so later registers shift by one | bitfield union, bitfield struct, inline getters, size in an inline function |
