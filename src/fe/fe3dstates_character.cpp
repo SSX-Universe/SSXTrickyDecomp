@@ -73,7 +73,7 @@ void cFE3DStateCharacterSelect::func_00275148()
                     Unknown118->unknownSlot4(0);
                 }
                 for (int i = 0; i < 4; i++) {
-                    reinterpret_cast<cFE3DWidget*>(UnknownC8[i]->Unknown0F0)->unknownSlot4(1);
+                    UnknownC8[i]->Unknown0F0->unknownSlot4(1);
                     UnknownD8[i]->unknownSlot4(1);
                 }
                 UnknownC4 = 270;
@@ -85,7 +85,7 @@ void cFE3DStateCharacterSelect::func_00275148()
                     Unknown118->unknownSlot4(1);
                 }
                 for (int i = 0; i < 4; i++) {
-                    reinterpret_cast<cFE3DWidget*>(UnknownC8[i]->Unknown0F0)->unknownSlot4(0);
+                    UnknownC8[i]->Unknown0F0->unknownSlot4(0);
                     UnknownD8[i]->unknownSlot4(0);
                 }
                 UnknownC4 = 120;
@@ -168,7 +168,7 @@ void cFE3DStateCharacterModify::func_00276460()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
         item->func_002B4A80(D_003AE520);
         item->func_002B15E8(ids[i]);
         item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -291,7 +291,7 @@ void cFE3DStateCharacterAccept::func_00276460()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
         item->func_002B4A80(D_003AE520);
         item->func_002B15E8(ids[i]);
         item->ID = i;
@@ -516,7 +516,7 @@ void cFE3DStateHintBook::func_00276460()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
         item->func_002B4A80(D_003AE520);
         item->func_002B15E8(ids[i]);
         item->ID = i;
@@ -628,7 +628,7 @@ void cFE3DStateCustomBody::func_00276460()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     for (int i = 0; i < 7; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
         item->func_002B4A80(D_003AE520);
         item->ID = i;
         menu->unknownSlot40(item);

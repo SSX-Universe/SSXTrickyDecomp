@@ -337,7 +337,7 @@ void cFE3DWList::unknownSlot36(t3Vector* min, t3Vector* max)
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot37__10cFE3DWListP8t4Vector);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
+// 97.5%, see doc/problematic_functions.md
 void cFE3DWList::unknownSlot37(t4Vector* out)
 {
     out->Vector.X = 0;

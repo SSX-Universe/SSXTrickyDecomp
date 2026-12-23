@@ -211,9 +211,9 @@ public:
     float func_002B39A8() { return Unknown164; }
     float func_002B39B0() { return Unknown160; }
     void func_002B3EC8(cFE3DWidget* value);
-    cFE3DThing* func_002B3ED0();
+    cFE3DWidget* func_002B3ED0();
     void func_002B3ED8(cFE3DWidget* value);
-    cFE3DThing* func_002B3EE0();
+    cFE3DWidget* func_002B3EE0();
 
     /* 0x110 */ tVec4F Unknown110;
     /* 0x120 */ tVec4F Unknown120;
@@ -233,8 +233,8 @@ public:
     /* 0x17C */ float Unknown17C;
     /* 0x180 */ float Unknown180;
     /* 0x184 */ float Unknown184;
-    /* 0x188 */ cFE3DThing* Unknown188;
-    /* 0x18C */ cFE3DThing* Unknown18C;
+    /* 0x188 */ cFE3DWidget* Unknown188;
+    /* 0x18C */ cFE3DWidget* Unknown18C;
 };
 
 // A widget that draws one icon. Size 0x118, padded to 0x120 by the 16-byte alignment of the base.

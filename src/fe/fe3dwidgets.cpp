@@ -224,7 +224,7 @@ void cFE3DProgressBar::func_002AE3C0()
         } else {
             Unknown188->unknownSlot4(1);
             t4Vector size;
-            static_cast<cFE3DWidget*>(Unknown188)->unknownSlot37(&size);
+            Unknown188->unknownSlot37(&size);
             t4Vector place = Unknown80;
             if (Unknown168 == 1) {
                 place.Vector.X += Unknown100.Vector.X + 5.0f;
@@ -250,7 +250,7 @@ void cFE3DProgressBar::func_002AE3C0()
         } else {
             Unknown18C->unknownSlot4(1);
             t4Vector size;
-            static_cast<cFE3DWidget*>(Unknown18C)->unknownSlot37(&size);
+            Unknown18C->unknownSlot37(&size);
             t4Vector place = Unknown80;
             if (Unknown168 == 1) {
                 place.Vector.X -= size.Vector.X + 5.0f;
@@ -966,7 +966,7 @@ void cFE3DWNameEntry::unknownSlot11()
         if (i == Unknown110 && Unknown0A0) {
             if (Unknown11C) {
                 tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
-                float cursorY = y + font->Unknown0C * Unknown118 * 0.5f + 2.0f;
+                float cursorY = y + font->MaxCharHeight * Unknown118 * 0.5f + 2.0f;
                 Unknown11C->func_002ACB20(t4Vector(x + 1.0f, cursorY, 0.0f, 1.0f));
                 Unknown11C->unknownSlot11();
             }
@@ -977,17 +977,17 @@ void cFE3DWNameEntry::unknownSlot11()
         if (text[0] == 'e') {
             tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
             float scale = Unknown118 * D_0034846C;
-            float textY = y + font->Unknown0C * (Unknown118 - D_0034846C) * 0.5f;
+            float textY = y + font->MaxCharHeight * (Unknown118 - D_0034846C) * 0.5f;
             func_0019D770(reinterpret_cast<int>(font),
                           func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x112),
                           scale, x, textY);
         } else if (text[0] == 'd') {
             tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
-            float height = font->Unknown0C * Unknown118;
+            float height = font->MaxCharHeight * Unknown118;
             float iconY = y + height - static_cast<tOverlayRecord*>(func_002AC4B0(this, 0x3B))->ScaleY;
             func_0014EED0(func_002AC4B0(this, 0x3B), x, iconY, 0x20, 1.0f, 1.0f);
         } else {
-            func_0019D6E0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60), text, Unknown118, x, y);
+            reinterpret_cast<cFont*>(D_00337C58->Unknown60)->func_0019D6E0(Unknown118, x, y, text);
         }
     }
     graphics->func_001E9458(saved);
@@ -1246,7 +1246,7 @@ void cFE3DWSingleLineText::unknownSlot39()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__20cFE3DWSingleLineText);
 #ifdef SKIP_ASM
-// 85.9%, see doc/problematic_functions.md
+// 90.0%, see doc/problematic_functions.md
 void cFE3DWSingleLineText::unknownSlot11()
 {
     if (!Unknown14) {
@@ -1382,7 +1382,7 @@ cFE3DWColouredText::~cFE3DWColouredText() {}
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DWColouredText);
 #ifdef SKIP_ASM
-// 85.6%, see doc/problematic_functions.md
+// 93.0%, see doc/problematic_functions.md
 // Draws the first Unknown140 characters in the text's own colour and the ones after the next in the widget's.
 void cFE3DWColouredText::unknownSlot11()
 {
@@ -1631,7 +1631,7 @@ void cFE3DScrollingText::unknownSlot38(const t4Vector& value)
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 96.5%, see doc/problematic_functions.md
+// 98.2%, see doc/problematic_functions.md
 // Draws the lines, fading the first and the last with the scroll position.
 void cFE3DScrollingText::unknownSlot11()
 {
@@ -1641,7 +1641,7 @@ void cFE3DScrollingText::unknownSlot11()
     tFE3DFont* font = Unknown188;
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     float y = Unknown80.Vector.Y - Unknown1A4;
-    float step = font->Unknown0C * Unknown18C + Unknown1AC;
+    float step = font->MaxCharHeight * Unknown18C + Unknown1AC;
     int saved = graphics->func_001E9448();
     graphics->func_001E9458(saved + Unknown70);
     for (int i = 0; i < Unknown1B0; i++) {
@@ -1651,7 +1651,7 @@ void cFE3DScrollingText::unknownSlot11()
             if (i == 0) {
                 alpha = 1.0f - __builtin_fabsf(Unknown1A4) / step;
             } else if (i + 1 == Unknown1B0) {
-                alpha = __builtin_fabsf(Unknown1A4) / font->Unknown0C;
+                alpha = __builtin_fabsf(Unknown1A4) / font->MaxCharHeight;
             }
             if (alpha < 0.0f) {
                 alpha = 0.0f;
@@ -1680,7 +1680,7 @@ void cFE3DScrollingText::unknownSlot11()
                 if (Unknown1B8) {
                     func_0019D568(reinterpret_cast<int>(font), text, Unknown18C, x, y);
                 } else {
-                    func_0019D0C0(font, text, x, y, Unknown18C);
+                    font->text(x, y, Unknown18C, text);
                 }
             } else {
                 tVec4F colour = Unknown0BC;
@@ -1689,7 +1689,7 @@ void cFE3DScrollingText::unknownSlot11()
                 if (Unknown1B4) {
                     func_0019D568(reinterpret_cast<int>(font), text, Unknown18C, x, y);
                 } else {
-                    func_0019D0C0(font, text, x, y, Unknown18C);
+                    font->text(x, y, Unknown18C, text);
                 }
             }
         }
@@ -2222,7 +2222,7 @@ void cFE3DProgressBar::func_002B3EC8(cFE3DWidget* value)
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3ED0__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-cFE3DThing* cFE3DProgressBar::func_002B3ED0()
+cFE3DWidget* cFE3DProgressBar::func_002B3ED0()
 {
     return Unknown18C;
 }
@@ -2238,7 +2238,7 @@ void cFE3DProgressBar::func_002B3ED8(cFE3DWidget* value)
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3EE0__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-cFE3DThing* cFE3DProgressBar::func_002B3EE0()
+cFE3DWidget* cFE3DProgressBar::func_002B3EE0()
 {
     return Unknown188;
 }

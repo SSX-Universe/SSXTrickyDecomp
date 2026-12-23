@@ -70,7 +70,7 @@ INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot1__24CDeci2CopydataCommDriver);
 // Opens the link.
 void CDeci2CopydataCommDriver::unknownSlot1()
 {
-    libc__unoptimized_memset(&D_003D37C0, 0, sizeof(D_003D37C0));
+    memset(&D_003D37C0, 0, sizeof(D_003D37C0));
     D_003D37C0.Unknown0C = uncached(D_003D3800);
     D_003D37C0.Unknown10 = uncached(D_003E3800);
     D_003D37C0.Unknown14 = 0;

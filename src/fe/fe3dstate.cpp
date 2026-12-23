@@ -365,7 +365,6 @@ INCLUDE_ASM("fe/fe3dstate", func_002755E8);
 
 INCLUDE_ASM("fe/fe3dstate", func_00275760__10cFE3DStatei);
 #ifdef SKIP_ASM
-// 81.9%, see doc/problematic_functions.md
 void cFE3DState::func_00275760(int id)
 {
     if (Unknown40) {

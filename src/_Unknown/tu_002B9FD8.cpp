@@ -96,10 +96,10 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA240__15cPS2VideoPlayeri);
 // Throws away what a stream has buffered.
 void cPS2VideoPlayer::func_002BA240(int stream)
 {
-    unsigned char* chunk = REAL__CORE__STREAM_get(stream);
+    unsigned char* chunk = STREAM_get(stream);
     while (chunk) {
-        REAL__CORE__STREAM_release(stream, chunk);
-        chunk = REAL__CORE__STREAM_get(stream);
+        STREAM_release(stream, chunk);
+        chunk = STREAM_get(stream);
     }
 }
 #endif
@@ -163,7 +163,7 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA438__15cPS2VideoPlayerP5tMpegPv);
 int cPS2VideoPlayer::func_002BA438(tMpeg* mpeg, void* data)
 {
     unsigned char* chunk;
-    while ((chunk = REAL__CORE__STREAM_get(Unknown38)) == 0 && !REAL__CORE__STREAM_state(Unknown38)) {
+    while ((chunk = STREAM_get(Unknown38)) == 0 && !STREAM_isendofstream(Unknown38)) {
         func_002CED00(0);
     }
     int size;
@@ -175,7 +175,7 @@ int cPS2VideoPlayer::func_002BA438(tMpeg* mpeg, void* data)
         for (i = length; i < size + 16; i += 4) {
             *reinterpret_cast<int*>(UnknownBC + i) = 0;
         }
-        REAL__CORE__STREAM_release(Unknown38, chunk);
+        STREAM_release(Unknown38, chunk);
     } else {
         size = 16;
         for (i = 0; i < 16; i += 4) {
@@ -197,7 +197,7 @@ void cPS2VideoPlayer::unknownSlot1(const char* name, int value)
     Unknown0C = value;
     Unknown10 = 0;
     Unknown14 = 0;
-    if (!func_002C7E38(name)) {
+    if (!FILE_exists(name)) {
         __builtin_strcpy(fallback, "data/video/eabig.mpc");
         name = fallback;
     }
@@ -206,21 +206,21 @@ void cPS2VideoPlayer::unknownSlot1(const char* name, int value)
     Unknown2C = REAL__MEM_alloc("streambuff", 0x100000, 0);
     UnknownB8 = REAL__MEM_alloc("chunkbuff", 0x32000, 0x40);
     UnknownBC = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(UnknownB8) & 0x0FFFFFFF) | 0x30000000);
-    Unknown38 = REAL__CORE__STREAM_create(2, 2, 2, Unknown2C, 0x100000);
+    Unknown38 = STREAM_create(2, 2, 2, Unknown2C, 0x100000);
     Unknown34 = STREAM_taphandle(Unknown38, 2);
     STREAM_setfilter(Unknown38, 1, 0xFFFF, 0x4353, 2);
-    Unknown3C = REAL__CORE__STREAM_queuefile(Unknown38, name, 0, 0);
+    Unknown3C = STREAM_queuefile(Unknown38, name, 0, 0);
     func_002E9E70();
     sceMpegCreate(&Unknown68, Unknown28, 0x168800);
     func_002EA370(&Unknown68, 1, func_002BA408, this);
-    while (func_002C7C10(Unknown38) < 0x64000 && func_002C7C40(Unknown38) == 1) {
+    while (STREAM_gettable(Unknown38) < 0x64000 && STREAM_state(Unknown38) == 1) {
         func_002CED00(0);
     }
     func_002D4A60(&Unknown40);
-    int size = func_002D2A88(1, 30);
+    int size = SNDSTRM_overheadtap(1, 30);
     Unknown30 = REAL__MEM_alloc("audiobuff", size, D_003BB978);
     UnknownB0 = func_002D2DD8(Unknown34, &Unknown40, 1, 30, Unknown30, size);
-    if (!func_002C7C10(Unknown34)) {
+    if (!STREAM_gettable(Unknown34)) {
         UnknownB4 = -1;
     } else {
         UnknownB4 = func_002D2DB0(UnknownB0, 0, Unknown3C);
@@ -279,7 +279,7 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA998__15cPS2VideoPlayer);
 void cPS2VideoPlayer::func_002BA998()
 {
     func_002D28A8(UnknownB0);
-    REAL__CORE__STREAM_destroy(Unknown38);
+    STREAM_destroy(Unknown38);
     func_002EA150(&Unknown68);
     REAL__MEM_free(Unknown30);
     REAL__MEM_free(UnknownB8);

@@ -3,27 +3,17 @@
 
 // Library functions that the PS2 video player calls, under the executable's symbol names. Unnamed ones keep their
 // address; what they do is read from the player's use of them.
+#include "stream.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-// EA's stream library. The names and types are SSX 3's (its stream.h).
-int REAL__CORE__STREAM_create(int a, int b, int c, void* buffer, int bufferSize);
-void REAL__CORE__STREAM_destroy(int handle);
-int REAL__CORE__STREAM_queuefile(int handle, const char* fileName, int offset, int id);
-unsigned char* REAL__CORE__STREAM_get(int handle);
-void REAL__CORE__STREAM_release(int handle, void* chunk);
-int REAL__CORE__STREAM_state(int handle);
-void STREAM_setfilter(int handle, int filternum, int mask, int value, int tapnum);
-int STREAM_taphandle(int handle, int tapnum);
-int func_002C7C10(int handle); // how much is buffered
-int func_002C7C40(int handle);
 
 // Allocates a named block with an alignment.
 void* func_002CCF50(const char* name, int size, int flags, int d, int e);
 
 // SND stream calls (see snd.h).
-int func_002D2A88(int a, int b); // the memory a stream needs
+int SNDSTRM_overheadtap(int a, int b); // the memory a stream needs
 int func_002D2DD8(int streamHandle, struct SNDPLAYOPTS* options, int a, int b, void* memory, int size); // create
 int func_002D2DB0(int stream, int a, int request); // queue a request of the tapped stream
 
