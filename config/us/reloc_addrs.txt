@@ -112,6 +112,11 @@ rom:0x139E1C reloc:MIPS_HI16 symbol:D_003439B4
 rom:0x149768 reloc:MIPS_LO16 symbol:D_0032B390
 // func_0024A188__9c1PFELoad (main/loadmodules)
 rom:0x14B2A0 reloc:MIPS_LO16 symbol:D_0032B390
+// func_00259330__FP17cObjUnknown346488RC8t4VectorT1P14tIntersectInfo (_Unknown/tu_00257DC0)
+rom:0x15A7BC reloc:MIPS_HI16 symbol:D_003A7838 addend:0xA8
+rom:0x15A7F8 reloc:MIPS_HI16 symbol:D_003A7838 addend:0xC0
+rom:0x15AA44 reloc:MIPS_LO16 symbol:D_003A7838 addend:0xA8
+rom:0x15AA74 reloc:MIPS_LO16 symbol:D_003A7838 addend:0xC0
 // func_0026BE38__19cFE3DCameraCombinedi (fe/fe3danim)
 rom:0x16CFC4 reloc:MIPS_LO16 symbol:D_00337C58
 rom:0x16CFF8 reloc:MIPS_LO16 symbol:D_00337C58
