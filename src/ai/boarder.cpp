@@ -141,7 +141,6 @@ void func_00106D00(void* object, cBxReplayFrame* frame);
 
 INCLUDE_ASM("ai/boarder", __8cBoarder);
 #ifdef SKIP_ASM
-// 97.6%, see doc/problematic_functions.md
 cBoarder::cBoarder()
 {
     t4Vector position(0.0f, 0.0f, 0.0f, 1.0f);
@@ -810,7 +809,7 @@ cBoarderHandler::cBoarderHandler(short bucket) : cBxSortObjNode(bucket, 0x3EF)
     Unknown5AE0 = this;
     Unknown700.setOwner(this);
     Unknown700.func_00123098(Unknown6E0);
-    D_00337C58->Unknown730->Unknown30->func_0014FA70(reinterpret_cast<cBroadPhaseBox*>(&Unknown700));
+    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown700);
 }
 #endif
 
@@ -2216,9 +2215,9 @@ void cAIUnknown79C::func_00123060(int first, int second)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00123098__13cAIUnknown700P6t4vect);
+INCLUDE_ASM("ai/boarder", func_00123098__14cBroadPhaseBoxP6t4vect);
 #ifdef SKIP_ASM
-void cAIUnknown700::func_00123098(t4vect* box)
+void cBroadPhaseBox::func_00123098(t4vect* box)
 {
     func_001507E8(this, box, box + 1);
 }

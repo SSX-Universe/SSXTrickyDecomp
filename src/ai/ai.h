@@ -7,6 +7,7 @@
 #include "ai/skelsequence.h"
 #include "math/eamath.h"
 #include "math/matrix.h"
+#include "object/broadphasebox.h"
 
 class cDebugMenu;
 class cPS2GraphicsMan;
@@ -27,7 +28,6 @@ class cPS2GraphicsMan;
 #include "intersect/worldboarder.h"
 
 class cAI;
-class cBroadPhaseBox;
 class cVideoStreamMan;
 class cParticleMan;
 class cLessonMan;
@@ -514,16 +514,6 @@ public:
     /* 0x24C */ int Unknown24C;
     /* 0x250 */ char Unknown250[0x70];
 };
-// What a rider keeps at 0x700 (unnamed, 0x88 bytes): six pointers of it lead into the pair of vectors at 0x6E0 of
-// the rider (func_001507E8 sets them from two vectors).
-class cAIUnknown700 {
-public:
-    void func_00123098(t4vect* box);
-    void setOwner(cBxSortObjNode* node) { Unknown84 = node; }
-
-    /* 0x00 */ char Unknown00[0x84];
-    /* 0x84 */ cBxSortObjNode* Unknown84; // the rider's handler (cBroadPhaseBox::Owner)
-};
 void func_001507E8(void* object, t4vect* first, t4vect* second);
 // What a rider holds at 0x46C0 (unnamed); func_0015F7C8 walks its world at 0x24. The rider's constructor builds
 // the next object at 0x4838, so it is at most 0x178 bytes.
@@ -725,7 +715,7 @@ public:
     /* 0x010 */ // cBoarderState (0x460 bytes; 16-byte aligned)
     /* 0x470 */ cBoarderSphereTree Unknown470;
     /* 0x6E0 */ t4vect Unknown6E0[2]; // the corners the box at 0x700 is set to
-    /* 0x700 */ cAIUnknown700 Unknown700;
+    /* 0x700 */ cBroadPhaseBox Unknown700; // its edges follow Unknown6E0
     /* 0x788 */ int Unknown788; // the motion type the sound last started with (cBXAudio::BeginRiderSound, Unknown424's value)
     /* 0x78C */ int Unknown78C; // the same
     /* 0x790 */ int Unknown790; // the surface type the sound last started with
