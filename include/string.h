@@ -13,7 +13,7 @@ char* libc__strcat(char* dest, const char* src);
 char* libc__strcpy_newlib_(char* dest, const char* src);
 void MEM_copy(void* dest, const void* src, unsigned int size); // EA realcore (memcopy), used as memcpy
 char* strncpy(char* dest, const char* src, unsigned int size);
-void* MEM_fill(void* dest, int value, unsigned int size); // EA realcore (memfill), used as memset
+void* MEM_fill(void* dest, unsigned int value, unsigned int size); // EA realcore (memfill), used as memset
 void* libc__unoptimized_memset(void* dest, int value, unsigned int size);
 
 #ifdef __cplusplus
