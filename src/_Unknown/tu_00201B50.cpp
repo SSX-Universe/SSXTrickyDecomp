@@ -187,7 +187,7 @@ void cAsyncBdrLoad::func_002021F8(int index)
             slot->BoardData[i] = 0;
         }
     }
-    if (rider->Unknown46B0) {
+    if (rider->Unknown79C.Unknown3F14) {
         if (slot->Flags.has8()) {
             rider->func_00116A18(!slot->Flags.Unknown13);
         } else if (slot->Flags.has9()) {

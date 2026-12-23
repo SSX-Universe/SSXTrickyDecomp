@@ -83,7 +83,7 @@ void func_002008F8(cObjUnknown346488* obj)
         if (group->NodesInView == 0) {
             continue;
         }
-        for (int j = 0; j < obj->Table->NumINodes; j++) {
+        for (int j = 0; j < obj->Resolver.Table->NumINodes; j++) {
             tPS2INode* node = &group->Unknown38INodes[j];
             if (node->NumPatchesInside == 0) {
                 continue;

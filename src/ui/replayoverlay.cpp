@@ -17,6 +17,7 @@
 #include "replay/replay.h"
 #include "fe/fe3dwidgets.h"
 #include "render/ps2graphicsman.h"
+#include "render/font.h"
 #include "render/unknown337fe8.h"
 // The interface defaults this file's static initialiser sets up (0x001F04B8); the colours come first in retail.
 #include "ui/overlaycolours.h"
@@ -590,9 +591,9 @@ void cReplayControlOverlay::func_001C0060()
         if (!Unknown4A4) {
             float width;
             if (Unknown488 == Unknown48C) {
-                width = func_0019DC78(Unknown348, appText(0x16A), 0, 1.0f);
+                width = Unknown348->textExtent(appText(0x16A), 0, 1.0f);
             } else {
-                width = func_0019DC78(Unknown348, appText(0x16B), 0, 1.0f);
+                width = Unknown348->textExtent(appText(0x16B), 0, 1.0f);
             }
             graphics->func_001E9458(0xE);
             D_00337FE8.func_0014EEE8(shadow);
@@ -680,7 +681,7 @@ void cReplayControlOverlay::func_001ECEA0()
             if (text == -1) {
                 Unknown34C->func_0019D3F0(scale, 20.0f, top, "Artist");
             } else {
-                func_0019D568(reinterpret_cast<int>(Unknown34C), scale, 20.0f, top, appText(text));
+                Unknown34C->func_0019D568(scale, 20.0f, top, appText(text));
             }
             float a;
             float b;
@@ -689,22 +690,22 @@ void cReplayControlOverlay::func_001ECEA0()
             int rider = 0;
             func_00178968(&a, &b, &c, &d, &rider);
             const char* name = D_0032B390.getRoster()->Entries[rider].Name;
-            func_0019DA30(Unknown34C, name, 0, scale);
+            Unknown34C->textExtent(name, 0, scale);
             Unknown34C->func_0019D6E0(scale, 320.0f, top, name);
         }
         if (Unknown4A0) {
             D_00337FE8.func_0014EEE8(red);
             float x = Unknown35C + Unknown364 - 71.0f;
             float y = Unknown350 - 28.0f;
-            int font = D_00337C58->Unknown60;
-            func_0019D568(font, 0.9f, x, y, appText(0xDEC));
+            cFont* font = D_00337C58->Unknown60;
+            font->func_0019D568(0.9f, x, y, appText(0xDEC));
         }
         if (Unknown478 > 0.0f) {
             D_00337FE8.setColour(Unknown478, 1.0f, 1.0f, 1.0f);
-            float width = func_0019DC78(Unknown348, appText(Unknown480), 0, 1.0f);
+            float width = Unknown348->textExtent(appText(Unknown480), 0, 1.0f);
             float x = Unknown35C + (Unknown360 - Unknown35C) * 0.5f - width * 0.5f;
             float y = Unknown350 + -2.0f;
-            func_0019D568(reinterpret_cast<int>(Unknown348), 1.0f, x, y, appText(Unknown480));
+            Unknown348->func_0019D568(1.0f, x, y, appText(Unknown480));
         }
         if (!Unknown4A4) {
             D_00337FE8.func_0014EEE8(yellow);
@@ -1002,33 +1003,33 @@ void cReplayControlOverlay::func_001EE720()
     y1 -= shift;
     graphics->func_001E9458(0xD);
     {
-        float x = textX0 - func_0019DC78(Unknown348, appText(0x1A9), 0, 0.85f);
-        func_0019D568(reinterpret_cast<int>(Unknown348), 0.85f, x, y0, appText(0x1A9));
+        float x = textX0 - Unknown348->textExtent(appText(0x1A9), 0, 0.85f);
+        Unknown348->func_0019D568(0.85f, x, y0, appText(0x1A9));
     }
     {
-        float x = textX0 - func_0019DC78(Unknown348, appText(0x1B4), 0, 0.85f);
-        func_0019D568(reinterpret_cast<int>(Unknown348), 0.85f, x, y1, appText(0x1B4));
+        float x = textX0 - Unknown348->textExtent(appText(0x1B4), 0, 0.85f);
+        Unknown348->func_0019D568(0.85f, x, y1, appText(0x1B4));
     }
     {
-        float x = textX1 - func_0019DC78(Unknown348, appText(0x1B3), 0, 0.85f);
-        func_0019D568(reinterpret_cast<int>(Unknown348), 0.85f, x, y0, appText(0x1B3));
+        float x = textX1 - Unknown348->textExtent(appText(0x1B3), 0, 0.85f);
+        Unknown348->func_0019D568(0.85f, x, y0, appText(0x1B3));
     }
     {
-        float x = textX1 - func_0019DC78(Unknown348, appText(0x1B7), 0, 0.85f);
-        func_0019D568(reinterpret_cast<int>(Unknown348), 0.85f, x, y1, appText(0x1B7));
+        float x = textX1 - Unknown348->textExtent(appText(0x1B7), 0, 0.85f);
+        Unknown348->func_0019D568(0.85f, x, y1, appText(0x1B7));
     }
     {
-        float x = textX2 - func_0019DC78(Unknown348, appText(0x1B2), 0, 0.85f);
-        func_0019D568(reinterpret_cast<int>(Unknown348), 0.85f, x, y0, appText(0x1B2));
+        float x = textX2 - Unknown348->textExtent(appText(0x1B2), 0, 0.85f);
+        Unknown348->func_0019D568(0.85f, x, y0, appText(0x1B2));
     }
     {
-        float x = textX2 - func_0019DC78(Unknown348, appText(0x1B1), 0, 0.85f);
-        func_0019D568(reinterpret_cast<int>(Unknown348), 0.85f, x, y1, appText(0x1B1));
+        float x = textX2 - Unknown348->textExtent(appText(0x1B1), 0, 0.85f);
+        Unknown348->func_0019D568(0.85f, x, y1, appText(0x1B1));
     }
     const char* start = "START";
     const char* select = "SELECT";
-    Unknown348->func_0019D3F0(0.7f, pictureX0 - func_0019DA30(Unknown348, start, 0, 0.7f) * 0.5f, y1 + 20.0f, start);
-    Unknown348->func_0019D3F0(0.7f, pictureX1 - func_0019DA30(Unknown348, select, 0, 0.8f) * 0.5f, y0 + 20.0f, select);
+    Unknown348->func_0019D3F0(0.7f, pictureX0 - Unknown348->textExtent(start, 0, 0.7f) * 0.5f, y1 + 20.0f, start);
+    Unknown348->func_0019D3F0(0.7f, pictureX1 - Unknown348->textExtent(select, 0, 0.8f) * 0.5f, y0 + 20.0f, select);
 }
 #endif
 
@@ -1067,7 +1068,7 @@ void cReplayControlOverlay::func_001EEE00()
     graphics->func_001E9458(0xD);
     graphics->func_001E9418(3);
     for (i = 0; i < 18; i++) {
-        float offset = func_0019DC78(Unknown348, appText(D_0033F150[i].Text), 0, scale);
+        float offset = Unknown348->textExtent(appText(D_0033F150[i].Text), 0, scale);
         if (D_0033F150[i].Align == 0) {
             offset *= 0.5f;
         } else if (D_0033F150[i].Align == 1) {
@@ -1076,7 +1077,7 @@ void cReplayControlOverlay::func_001EEE00()
         D_00337FE8.func_0014EEE8(textColour);
         float x = centre + D_0033F150[i].X - offset;
         float y = top + D_0033F150[i].Y;
-        func_0019D568(reinterpret_cast<int>(Unknown348), scale, x, y, appText(D_0033F150[i].Text));
+        Unknown348->func_0019D568(scale, x, y, appText(D_0033F150[i].Text));
     }
     graphics->func_001E9418(3);
     D_00337FE8.func_0014EEE8(lineColour);
@@ -1096,7 +1097,7 @@ void cReplayControlOverlay::func_001EEE00()
                 end = x - D_0033F150[i].Length;
                 func_001C0068(-5, x, y, 8, D_0033F150[i].Length, 3.0f);
                 if (D_0033F150[i].Picture != -1) {
-                    float width = func_0019DC78(Unknown348, appText(D_0033F150[i].Text), 0, scale);
+                    float width = Unknown348->textExtent(appText(D_0033F150[i].Text), 0, scale);
                     tOverlayPicture* picture = static_cast<tOverlayPicture*>(func_001C0020(D_0033F150[i].Picture));
                     float pictureX;
                     float pictureY;
@@ -1115,7 +1116,7 @@ void cReplayControlOverlay::func_001EEE00()
                 end = x + D_0033F150[i].Length;
                 func_001C0068(-5, x, y, 0, D_0033F150[i].Length, 3.0f);
                 if (D_0033F150[i].Picture != -1) {
-                    float width = func_0019DC78(Unknown348, appText(D_0033F150[i].Text), 0, scale);
+                    float width = Unknown348->textExtent(appText(D_0033F150[i].Text), 0, scale);
                     tOverlayPicture* picture = static_cast<tOverlayPicture*>(func_001C0020(D_0033F150[i].Picture));
                     float pictureX;
                     float pictureY;

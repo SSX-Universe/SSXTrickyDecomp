@@ -250,8 +250,7 @@ void cSplinePathNode::func_0017DF00()
             rotateMatrix(transform, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Poses[i].Rotation.Vector.X);
             transform.Rows[3].Quad = Poses[i].Position.Quad;
             if (Instance->m_pActiveNode && Instance->m_pActiveNode->func_0017DD78()) {
-                // The callee passes this on as a model's transform.
-                func_0017D1C8(Instance->m_pActiveNode)->func_00199320(reinterpret_cast<tInstanceRecord*>(&transform), 0);
+                func_0017D1C8(Instance->m_pActiveNode)->func_00199320(&transform, 0);
             } else {
                 tLightMats lights;
                 func_001CE278(&lights);

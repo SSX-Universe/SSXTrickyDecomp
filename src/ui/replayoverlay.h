@@ -9,7 +9,7 @@
 #include "ui/saveoverlay.h"
 
 class cBoarder;
-class tFE3DFont;
+class cFont;
 
 // A picture of the full button list, from the list's middle. Size 0xC.
 struct tUnknown33F0B0 {
@@ -57,8 +57,8 @@ public:
     void func_001F07E0() { Unknown49C = 0; }
     void func_001F07D8() { Unknown498 = 0; }
 
-    /* 0x348 */ tFE3DFont* Unknown348;
-    /* 0x34C */ tFE3DFont* Unknown34C;
+    /* 0x348 */ cFont* Unknown348;
+    /* 0x34C */ cFont* Unknown34C;
     /* 0x350 */ float Unknown350; // the top of the panel, which slides to one of the next two
     /* 0x354 */ float Unknown354;
     /* 0x358 */ float Unknown358;

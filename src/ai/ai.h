@@ -335,7 +335,6 @@ public:
     const tCamShot& func_00173C18(); // the shot at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
     int func_00173E08(); // 0 to 3 from Unknown428
     void func_00173E70(int back);
-    void func_00173C50(cBoarder* rider);
     void func_00173EB0(int value);
     void func_00177DB0();
     void func_001776D0(int mode);
