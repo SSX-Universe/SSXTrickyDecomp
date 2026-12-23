@@ -3,6 +3,7 @@
 #ifdef SKIP_ASM
 #pragma implementation "game.h"
 #include "ai/ai.h"
+#include "render/unknown337fe8.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181AD0);
@@ -298,3 +299,13 @@ INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181FB0);
 INCLUDE_ASM("_Unknown/tu_00181AD0", __tf10cGameState);
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00182040__14cUnknown337FE8fff);
+#ifdef SKIP_ASM
+// Sets the colour, with an alpha of 1.
+void cUnknown337FE8::func_00182040(float r, float g, float b)
+{
+    Colour.A = 1.0f;
+    Colour.R = r;
+    Colour.G = g;
+    Colour.B = b;
+}
+#endif
