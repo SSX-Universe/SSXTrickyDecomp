@@ -202,6 +202,8 @@ void cUnknown205018::func_00205E98(int joint, int joint2, int joint3, const t4Ve
     float sine;
     float cosine;
     func_00250C10(bend, &sine, &cosine);
+    // Where the end is with the second bone turned, first from this joint and then in the model. The match needs the names of
+    // these vectors and of the angle (94 to 99% without one of them).
     t4Vector reach(getX(Unknown18[joint2].Unknown18) + cosine * getX(Unknown18[joint3].Unknown18),
                    sine * getX(Unknown18[joint3].Unknown18), 0.0f, 1.0f);
     t4Vector end = matrices[joint] * reach;

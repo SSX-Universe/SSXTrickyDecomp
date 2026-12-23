@@ -38,6 +38,7 @@ INCLUDE_ASM("_Unknown/tu_00202520", func_00202758__FRC8t3VectorT0R8t3Vectorf);
 // Turns part of the way.
 void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount)
 {
+    // The match needs the name (74.8% without).
     t3Vector turn = func_00202520(from, to);
     out = from + func_00102F80(turn, amount);
 }
