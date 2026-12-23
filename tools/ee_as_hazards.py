@@ -4,9 +4,10 @@
 usage: tools/ee_as_hazards.py [--no-loop-padding] in.s out.s
 (configure.py runs it between cc1 and `as` for some of the -DSKIP_ASM objects)
 
-Used only for the units that 2.9-991111-01's `as` still assembles: EA's libraries (LIBRARY_GROUPS in configure.py: the units
-of SN's compiler and lib/spch) and any game unit written in C. The game's C++ units go through 2.9-991111's `as`, which
-writes the move and cmp nops itself, and their cc1plus writes no nops before `div.s`.
+Used only for the units that 2.9-991111-01's `as` still assembles: EA's libraries that SN's compiler
+builds (LIBRARY_GROUPS in configure.py) and any game unit written in C. lib/spch has a compiler and an `as` of its own,
+2.9-990721. The game's C++ units go through 2.9-991111's `as`, which writes the move and cmp nops itself, and their
+cc1plus writes no nops before `div.s`.
 
 The `as` in tools/cc/ee-991111-01 leaves out nops that retail's assembler put between coprocessor 1 instructions, and
 our compiler writes two nops of its own that retail doesn't have. No option of any assembler available to the project
@@ -28,15 +29,15 @@ div   Drops the two nops cc1 writes before every `div.s`.
       Retail: 0 of 370 `div.s` have two. 34 have one, all of them right after an `mtc1`: the move rule.
       cc1 does the same for `sqrt.s` and `rsqrt.s`; retail has none outside the SDK, so those are left alone.
 
-With --no-loop-padding, for the units of EA's sound and speech libraries (LIBRARY_GROUPS in configure.py):
+With --no-loop-padding, for the units of EA's sound library (LIBRARY_GROUPS in configure.py):
 
 loops Points every backward branch at a second name for its label, defined at the end of the file. Our `as` fills loops
       of fewer than six instructions up with nops, and has no option against it that still accepts EE instructions; it
       doesn't do it when it can't tell yet that the branch goes backward. The branch itself assembles the same.
       This gives retail's instructions; it isn't how retail's assembler worked, which simply didn't pad these loops.
       The option is set per library, from the counts below, never per function.
-      Retail loops of that size, padded / not padded: sound library 1 / 52 (the one is SFILTER_remove), speech library
-      0 / 12. The rest of EA's libraries were built with the padding (72 / 5) and so was the game.
+      Retail loops of that size, padded / not padded: sound library 1 / 52 (the one is SFILTER_remove).
+      The rest of EA's libraries that this script runs for were built with the padding (72 / 5).
 
 An instruction in a `.set noreorder` block doesn't start a move or cmp hazard: assemblers leave such code alone.
 """

@@ -138,8 +138,10 @@ int iSPCH_GetPhraseBank(PhraseKey* key, unsigned int* table, UnkSlotRef* out)
         out->slot = slot;
         break;
     }
-    short invalid = -1;
-    return out->slot > invalid;
+    if (out->slot <= -1) {
+        return 0;
+    }
+    return 1;
 }
 #endif
 
@@ -264,9 +266,10 @@ int iSPCH_SentenceLength(VoxSentence* sentence, SentencePickInfo* q)
 
     for (int i = 0; i < n; i++) {
         SampleRequest sample;
-        int value = q->buf[q->entries[i].sel];
+        int picked = q->buf[q->entries[i].sel];
+        VOXBANKHDR* bank = D_00348DCC[q->entries[i].id];
 
-        if (iSPCH_GetSampleSizeData(D_00348DCC[q->entries[i].id], value, &sample)) {
+        if (iSPCH_GetSampleSizeData(bank, picked, &sample)) {
             total += sample.length;
         }
     }
@@ -858,13 +861,12 @@ int iSPCH_ChooseSentence(int* data)
         if (n <= 0) {
             result = -1;
         } else {
-            int more = i < n;
             hasContext = (rec->flags >> 3) & 1;
             if (hasContext) {
                 mask = validParmsMask(rec, data);
             }
             result = 0;
-            if (more) {
+            if (i < n) {
                 unsigned short* offsets = rec->index;
 
                 while (true) {
