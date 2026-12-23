@@ -72,11 +72,11 @@ void CDVD_scandir(int sector, int sectors)
 
     savedSector = read->Sector;
     read->Sector = sector;
-    record = (tCdRecord*)CDVD_readsector();
+    record = reinterpret_cast<tCdRecord*>(CDVD_readsector());
     sectors--;
     // Skip the "." and ".." records.
-    record = (tCdRecord*)((char*)record + record->Length);
-    record = (tCdRecord*)((char*)record + record->Length);
+    record = reinterpret_cast<tCdRecord*>(reinterpret_cast<char*>(record) + record->Length);
+    record = reinterpret_cast<tCdRecord*>(reinterpret_cast<char*>(record) + record->Length);
     while (1) {
         if (record->Length == 0) {
             if (sectors != 0) {
@@ -201,8 +201,8 @@ void CDVD_issueread(void)
     }
 }
 
-// Descriptive name: plans the next step of a read: whole sectors straight to the destination when it is aligned for DMA, else one
-// sector through the buffer.
+// Plans the next step of a read: whole sectors straight to the destination when it is aligned for DMA, else one
+// sector through the buffer (SSX 3's NextStep, cdvd.c:646).
 static inline void NextStep(tCdRead* read, int count)
 {
     if (count < 0x800) {

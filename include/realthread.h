@@ -10,6 +10,9 @@ void func_002CF4D0(int sema);
 void func_002CF550(int sema);
 void func_002CF598(void (*callback)(void));
 void func_002CF608(void (*callback)(void));
+// Runs the exit functions, last one first, and forgets them. REAL_exit then stops the program with a break.
+void REAL_restore(void);
+void REAL_exit(void);
 void REAL_addexit(void (*func)(void));
 void REAL_removeexit(void (*func)(void));
 int func_002CF408(int sema);

@@ -2,13 +2,34 @@
 
 #ifdef SKIP_ASM
 #include "realthread.h"
+#include "eeasm.h"
 
 extern void (*D_0034F4F8[64])(void);
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/realexit", REAL_restore);
+#ifdef SKIP_ASM
+void REAL_restore(void)
+{
+    int i;
+
+    for (i = 63; i >= 0; i--) {
+        if (D_0034F4F8[i] != 0) {
+            D_0034F4F8[i]();
+        }
+        D_0034F4F8[i] = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/realexit", REAL_exit);
+#ifdef SKIP_ASM
+void REAL_exit(void)
+{
+    REAL_restore();
+    EE_BREAK(63, 1023);
+}
+#endif
 
 INCLUDE_ASM("realcore/system/cmn/realexit", REAL_addexit);
 #ifdef SKIP_ASM

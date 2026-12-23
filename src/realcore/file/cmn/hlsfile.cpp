@@ -105,7 +105,7 @@ int loadfileatom(int priority, void* data)
     }
     FILESYS_readsync(handle, 0, buffer, size, pri);
     FILESYS_closesync(handle, pri);
-    return (int)buffer;
+    return reinterpret_cast<int>(buffer);
 }
 #endif
 
@@ -117,7 +117,7 @@ void* REAL__loadfileadr_(const char* name, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 1;
-    return (void*)FILESYS_atomic(loadfileatom, func_002CEBB0(name), D_003BB930, &req);
+    return reinterpret_cast<void*>(FILESYS_atomic(loadfileatom, func_002CEBB0(name), D_003BB930, &req));
 }
 #endif
 

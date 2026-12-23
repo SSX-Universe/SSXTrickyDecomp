@@ -1058,6 +1058,7 @@ TIMER_waittimeout = 0x002CFB48; //type:func descriptive
 TIMER_testtimeout = 0x002CFB80; //type:func descriptive
 TIMER_waitticks = 0x002CFBB0; //type:func
 SORT_shell = 0x002CFD90; //type:func
+PRINT_debuggerfunc__F12PRINTCHANNELPCc = 0x002CFE90; //type:func
 SNDREAL_systemtask__Fii = 0x002D0520; //type:func
 scePadPortOpen = 0x002E72D8; //type:func
 scePadPortClose = 0x002E74C0; //type:func

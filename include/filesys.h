@@ -6,8 +6,8 @@
 #ifdef __cplusplus
 extern "C" {
 int FILESYS_completeop(int operation);
-void REAL__unpack_wrapper_(void* data, void* dest);
-int REAL__unpacksize_wrapper_(void* data);
+int REAL__unpack_wrapper_(const void* data, void* dest);
+int REAL__unpacksize_wrapper_(const void* data);
 #endif
 int func_002C9488(const void* a, const void* b);
 

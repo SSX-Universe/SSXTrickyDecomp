@@ -92,7 +92,7 @@ void USTR_ncopy(unsigned short* dest, const unsigned short* src, int count)
 
 INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_copycstr);
 #ifdef SKIP_ASM
-void USTR_copycstr(unsigned short* dest, const unsigned char* src)
+void USTR_copycstr(unsigned short* dest, const char* src)
 {
     int i;
     for (i = 0; src[i] != 0; i++) {

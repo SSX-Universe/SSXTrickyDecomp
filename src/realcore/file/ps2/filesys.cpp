@@ -47,9 +47,9 @@ int FILESYS_initadr(int handles, int names, int ops, void* buffer)
         D_0034EEC0.minpriority = 0xFF;
         D_0034EEC0.maxopen = handles;
         MUTEX_create(&D_0034EEC0.mutex);
-        D_0034EEC0.oplist = (FILEOPERATION_def*)buffer;
+        D_0034EEC0.oplist = static_cast<FILEOPERATION_def*>(buffer);
         MEM_fill(D_0034EEC0.oplist, 0, FILESYS_overhead(handles, names, ops));
-        D_0034EEC0.handlelist = (char*)(D_0034EEC0.oplist + D_0034EEC0.maxfileops);
+        D_0034EEC0.handlelist = reinterpret_cast<char*>(D_0034EEC0.oplist + D_0034EEC0.maxfileops);
         if (D_00349D40.MediaMode != 0) {
             files = CDVD_init(names, D_0034EEC0.handlelist + D_0034EEC0.maxopen * sizeof(HANDLE_def),
                               iFILESYS_CommandCompleteCallback);
@@ -218,7 +218,7 @@ int FILESYS_completeop(int op)
         switch (fop->op.sep.type) {
         case FOPTYPE_open:
         case FOPTYPE_addbig:
-            result = (int)fop->handle;
+            result = reinterpret_cast<int>(fop->handle);
             break;
         case FOPTYPE_close:
         case FOPTYPE_null:
@@ -302,9 +302,9 @@ int FILESYS_close(int handle, int priority, void* userdata)
     fop->op.sep.type = FOPTYPE_close;
     fop->priority = priority;
     fop->userdata = userdata;
-    fop->handle = (HANDLE_def*)handle;
+    fop->handle = reinterpret_cast<HANDLE_def*>(handle);
     while (big != 0) {
-        if (big->handle == (HANDLE_def*)handle) {
+        if (big->handle == reinterpret_cast<HANDLE_def*>(handle)) {
             fop->error = 3;
             iFILE_perror(fop);
             break;
@@ -329,7 +329,7 @@ int FILESYS_read(int handle, int offset, void* data, int size, int priority, voi
         fop->error = 6;
         iFILE_perror(fop);
     }
-    fop->handle = (HANDLE_def*)handle;
+    fop->handle = reinterpret_cast<HANDLE_def*>(handle);
     if (fop->handle->length < offset + size) {
         size = fop->handle->length - offset;
     }
@@ -353,7 +353,7 @@ int FILESYS_write(int handle, int offset, void* data, int size, int priority, vo
         fop->error = 6;
         iFILE_perror(fop);
     }
-    fop->handle = (HANDLE_def*)handle;
+    fop->handle = reinterpret_cast<HANDLE_def*>(handle);
     fop->priority = priority;
     fop->amount = size;
     fop->value = offset;
@@ -373,7 +373,7 @@ int FILESYS_size(int handle, int priority, void* userdata)
     fop->userdata = userdata;
     fop->priority = priority;
     if (handle != 0) {
-        fop->value = ((HANDLE_def*)handle)->length;
+        fop->value = reinterpret_cast<HANDLE_def*>(handle)->length;
         fop->status = 1;
     } else {
         fop->error = 6;
@@ -496,22 +496,22 @@ int FILESYS_delbig(int handle, int priority, void* userdata)
     FILEBIG_def* big = D_0034EEC0.bigfilelist;
     FILEBIG_def* prevBig = 0;
     FILEOPERATION_def* fop = reserveop();
-    HANDLE_def* file = (HANDLE_def*)D_0034EEC0.handlelist;
+    HANDLE_def* file = reinterpret_cast<HANDLE_def*>(D_0034EEC0.handlelist);
     int i;
     fop->op.sep.type = FOPTYPE_delbig;
     fop->userdata = userdata;
     fop->priority = priority;
-    if (((HANDLE_def*)handle)->bigoffset != 0) {
+    if (reinterpret_cast<HANDLE_def*>(handle)->bigoffset != 0) {
         fop->error = 1;
     }
     for (i = 0; i < D_0034EEC0.maxopen; i++, file++) {
-        if (file != 0 && file->bigoffset != 0 && file->info.pBig->handle == (HANDLE_def*)handle) {
+        if (file != 0 && file->bigoffset != 0 && file->info.pBig->handle == reinterpret_cast<HANDLE_def*>(handle)) {
             fop->status = -2;
             fop->error = 1;
             break;
         }
     }
-    while (big != 0 && big->handle != (HANDLE_def*)handle) {
+    while (big != 0 && big->handle != reinterpret_cast<HANDLE_def*>(handle)) {
         prevBig = big;
         big = big->next;
     }
@@ -598,8 +598,8 @@ void FILESYS_getcurrentpath(char* dest)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_ExecCommand);
 #ifdef SKIP_ASM
-// Queues command (if not null) by priority, then, unless an operation is running or the system is paused (Unknown10),
-// starts the first queued operation whose priority is within Unknown08. Opens and existence checks look the file
+// Queues command (if not null) by priority, then, unless an operation is running or the system is paused (waitlevel),
+// starts the first queued operation whose priority is within minpriority. Opens and existence checks look the file
 // up on the device and in the added big files as FILESYS_bypassqueuefileinfo does; reads and writes go to the
 // device (a read of a big file's member reads the big file at its offset). Operations that finish here report
 // through iFILESYS_CommandCompleteCallback.
@@ -673,7 +673,7 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
         if (type & 1) {
             if (FILEDEV_open(command->handle->name, command->value, &command->handle->info.fh) != 0) {
                 found = 1;
-                if ((int)command->op.sep.type == FOPTYPE_exist) {
+                if (static_cast<int>(command->op.sep.type) == FOPTYPE_exist) {
                     FILEDEV_close(command->handle->info.fh);
                 } else {
                     command->handle->length = FILEDEV_getsize(command->handle->info.fh);
@@ -696,7 +696,7 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
                 big = big->next;
             }
         }
-        if ((int)command->op.sep.type == FOPTYPE_exist) {
+        if (static_cast<int>(command->op.sep.type) == FOPTYPE_exist) {
             freehandle(command->handle);
             command->value = found;
         }
@@ -888,8 +888,8 @@ HANDLE_def* reservehandle()
 
     MUTEX_lock(&D_0034EEC0.mutex);
     for (i = 0; i < D_0034EEC0.maxopen; i++) {
-        if (((HANDLE_def*)D_0034EEC0.handlelist)[i].info.fh == 0) {
-            ((HANDLE_def*)D_0034EEC0.handlelist)[i].info.fh = 1;
+        if (reinterpret_cast<HANDLE_def*>(D_0034EEC0.handlelist)[i].info.fh == 0) {
+            reinterpret_cast<HANDLE_def*>(D_0034EEC0.handlelist)[i].info.fh = 1;
             break;
         }
     }
@@ -898,7 +898,7 @@ HANDLE_def* reservehandle()
         for (;;) {
         }
     }
-    return &((HANDLE_def*)D_0034EEC0.handlelist)[i];
+    return &reinterpret_cast<HANDLE_def*>(D_0034EEC0.handlelist)[i];
 }
 #endif
 

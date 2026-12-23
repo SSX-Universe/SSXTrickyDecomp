@@ -40,11 +40,14 @@ extern int D_003BBA38;                  // nonzero once PRINT_init has run (PRIN
 void PRINT_movedevice(PRINTDEVICE device, int state);
 void PRINT_movechannel(PRINTCHANNEL channel, int state);
 
+void PRINT_debuggerfunc(PRINTCHANNEL channel, const char* text);
+
 extern "C" {
 void PRINT_init();
 void PRINT_string(int channel, const char* format, ...);
 void PRINT_setdevicestate(PRINTDEVICE device, int state);
 void PRINT_setchannelstate(PRINTCHANNEL channel, int state);
+int printf(const char* format, ...);
 int vsprintf(char* dest, const char* format, va_list args);
 }
 
