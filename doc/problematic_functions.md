@@ -105,7 +105,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001B5BF8__16cUnlockedOverlayii` | `ui/overlayman` | 82.4% | order of the address arithmetic for the call to func_0017CE38 | - |
 | `func_001C0050__16cUnlockedOverlayi` | `ui/overlayman` | 98.4% | saved registers | - |
 | `SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAYOPTS` | `snd/cmn/stagpat` | 98.7% | See forms. | Needs a jump from the loop to the clean-up (SSX 3's `goto`). |
-| `func_002D6618` | `_Unknown/tu_002D65F0` | 80.9% | See forms. | Two sums split into two statements each: 91.3, but that only steers. Loop direction, shifts or masks, unsigned locals. |
 | `DTSENC_init` | `snd/ps2/dtsencoder` | 90.8% | See forms. | SSX 3's form and reordered fills; register allocation in the table loops. |
 | `DTSENC_transform7` | `snd/ps2/dtsencoder` | 94.4% | Retail's loop is not aligned to 8 bytes; GCC aligns every real loop. | do while; MATCH only with a goto loop, as SSX 3 has it (goto is not allowed). |
 | `SNDPLATFORM_outputcaps__Fv` | `snd/ps2/snddrv` | 96.9% | Only the order the constants are loaded in, and so their registers. | SSX 3's statement order with resamplequality moved down (best; 53.9% without the move); 90.1% with it inside the speaker table; capability and settings blocks in address order, in every block order; the asm's store order; about 60 random swaps. |

@@ -390,10 +390,11 @@ SN's compiler orders the arms of some `if`s differently, so a library function w
 conditions turned around. If a library function doesn't match as C++, try it as C.
 
 Library files are C++ unless a function in them matches only as C, measured with the unit's own compiler and flags. Then
-the file is `.c` and its yaml segment `c`, with the comment `# C: matches only as C (measured)`. So far that is one file:
-`snd/cmn/smath64.c`, where `func_002DEFE8` (SSX 3's `iSNDmulu64`) matches as C and gets 58.4% as C++ from the same body
+the file is `.c` and its yaml segment `c`, with the comment `# C: matches only as C (measured)`. So far that is two files:
+`_Unknown/tu_002D65F0.c` (`func_002D6618`, 98.1% as C++ from the same body) and `snd/cmn/smath64.c`, where `func_002DEFE8` (SSX 3's `iSNDmulu64`) matches as C and gets 58.4% as C++ from the same body
 (`iSNDdivu64` matches as both). A C file is compiled with the same flags minus the C++ ones, and its header must be valid
-C (`include/smath64.h`). The other library partials of 2026-12-23 were tried as C too, and none matches.
+C (`include/smath64.h`, and since 2026-12-24 `include/snd_internal.h` with what it includes). The other library partials of
+2026-12-23 were tried as C too, and none matches.
 
 `volatile` fields need nothing special: their loads stay out of delay slots, as in retail.
 
