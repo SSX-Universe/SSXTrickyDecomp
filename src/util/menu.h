@@ -10,6 +10,7 @@
 class cMenu;
 class cMenuItem;
 class cMenuSys;
+class tFE3DFont;
 struct tCFMEnumTag;
 
 // Result of cMenuItem::input and cMenu::input.
@@ -31,6 +32,13 @@ enum tMIGainFocus {
 // In pixels. SSX 3 made these floats; Tricky's code compares and copies them as ints.
 struct tRect {
     tRect() {}
+    tRect(int x, int y, int w, int h)
+    {
+        X = x;
+        Y = y;
+        W = w;
+        H = h;
+    }
     tRect(const tRect& r)
     {
         X = r.X;
@@ -62,6 +70,8 @@ public:
     // The items draw their caption and values with these (names from the SSX 3 decomp's cMenuItem).
     tRect textPreRender(const char* left, const char* center, const char* right);
     void textRender(tRect rect, const char* left, const char* center, const char* right);
+    void textRender(tRect rect, const char* left, const char* center, const char* right, tRGB boxColour,
+                    tRGB textColour);
 
     // Flags bit 0: active, bit 3: locked (input is ignored).
     int isActive();
@@ -101,8 +111,13 @@ public:
     cMenuItem* getFocusItem();
     void nextFocus();
     void prevFocus();
+    // Names from the SSX 3 decomp's cMenu.
+    void preRender();
+    void postRender();
+    void renderUpArrow(const tRect& rect);
+    void renderDownArrow(const tRect& rect);
 
-    /* 0x000 */ int Unknown000;
+    /* 0x000 */ int Unknown000; // the graphics manager's draw layer, kept while the menu draws
     /* 0x004 */ cMenuSys* MenuSys;
     /* 0x008 */ int NumItems;
     /* 0x00C */ int FocusItem;
@@ -425,7 +440,7 @@ public:
     /* 0x2C */ int ActivePad;
     /* 0x30 */ int Key;
     /* 0x34 */ int Active;
-    /* 0x38 */ int Unknown38;
+    /* 0x38 */ tFE3DFont* Font; // descriptive name
 };
 
 #endif /* UTIL_MENU_H */

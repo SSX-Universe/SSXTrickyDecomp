@@ -7,6 +7,46 @@
 #include "input/padcache.h"
 #include "bx/appman.h"
 #include "stdio.h"
+#include "fe/fe3dwidgets.h"
+#include "render/unknown337fe8.h"
+
+// Draws a text at x, y and measures one (unnamed).
+void func_0019CF70(tFE3DFont* font, const char* text, float x, float y, float scale);
+int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale);
+
+int func_002FD260(const char* text); // the length of a text
+
+void drawBox(tRect rect, tRGB colour, int);
+
+extern const tRGB D_003CDE38; // the text of a locked item
+extern const tRGB D_003CDE48; // the text of the focused item
+extern const tRGB D_003CDE58; // the text of the other items
+extern const tRGB D_003CDE68; // the box of a locked item
+extern const tRGB D_003CDE78; // the box of the focused item
+extern const tRGB D_003CDE88; // the box of the other items
+extern const char* D_0038A088[3]; // "Red", "Green", "Blue"
+
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+// The width of a text in the menu system's font.
+#define TEXT_WIDTH(text) func_0019DA30(Menu->MenuSys->Font, text, 0, 1.0f)
+
+// The width of a text, 0 without one (the SSX 3 decomp's helper).
+inline int textWidthOrZero(cMenuItem* item, const char* text)
+{
+    int width;
+    if (text) {
+        width = func_0019DA30(item->Menu->MenuSys->Font, text, 0, 1.0f);
+    } else {
+        width = 0;
+    }
+    return width;
+}
+
+// Descriptive name.
+inline float clampFloat(float value, float min, float max)
+{
+    return value < min ? min : (max < value ? max : value);
+}
 
 INCLUDE_ASM("util/menu", __9cMenuItemi);
 
@@ -216,6 +256,70 @@ void cMenu::onChange(cMenuItem* item)
 #endif
 
 INCLUDE_ASM("util/menu", render__5cMenu);
+#ifdef SKIP_ASM
+// Draws the items centred on the screen. A list that doesn't fit scrolls so that the focused item stays
+// visible, with an arrow at each end that has more items.
+void cMenu::render()
+{
+    tRect area;
+    tRect rects[64];
+
+    area.X = area.Y = area.W = area.H = 0;
+    int item;
+    for (item = 0; item < NumItems; item++) {
+        if (Items[item]->isActive()) {
+            rects[item] = Items[item]->preRender();
+            area.H += rects[item].H;
+            if (area.W < rects[item].W) {
+                area.W = rects[item].W;
+            }
+        } else {
+            rects[item].W = rects[item].H = 0;
+        }
+    }
+
+    area.X = (640 - area.W) / 2;
+    if (area.H > 420) {
+        if (FocusItem < TopItem) {
+            TopItem = FocusItem;
+        }
+        int visible = 0;
+        for (int i = TopItem; i <= FocusItem; i++) {
+            visible += rects[i].H;
+        }
+        for (int i = TopItem; i < FocusItem && visible > 420; i++) {
+            visible -= rects[i].H;
+            TopItem = i + 1;
+        }
+        area.Y = 30;
+    } else {
+        TopItem = 0;
+        area.Y = (480 - area.H) / 2;
+    }
+
+    preRender();
+    for (item = TopItem; item < NumItems; item++) {
+        if (Items[item]->isActive()) {
+            if (item != FocusItem && area.Y + rects[item].H > 450) {
+                break;
+            }
+            rects[item].X = area.X;
+            rects[item].Y = area.Y;
+            rects[item].W = area.W;
+            area.Y += rects[item].H;
+            Items[item]->render(rects[item]);
+        }
+    }
+
+    if (TopItem != 0) {
+        renderUpArrow(tRect(309, 8, 22, 15));
+    }
+    if (item != NumItems) {
+        renderDownArrow(tRect(309, 457, 22, 15));
+    }
+    postRender();
+}
+#endif
 
 INCLUDE_ASM("util/menu", addItem__5cMenuP9cMenuItemi);
 #ifdef SKIP_ASM
@@ -344,7 +448,7 @@ INCLUDE_ASM("util/menu", init__8cMenuSys);
 void cMenuSys::init()
 {
     Key = 0;
-    Unknown38 = 0;
+    Font = 0;
     Active = 0;
     MenuDepth = 0;
 }
@@ -929,7 +1033,7 @@ void cIntMenuItem::setMinMax(int min, int max)
 
 INCLUDE_ASM("util/menu", input__12cIntMenuItem);
 #ifdef SKIP_ASM
-// 94.5%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 // Left/right on the d-pad changes the value; holding it accelerates. The fractional part is kept between
 // frames in Fraction.
 tMIR cIntMenuItem::input()
@@ -1012,7 +1116,6 @@ cFloatMenuItem::cFloatMenuItem(int id, float* value, float minf, float maxf, con
 
 INCLUDE_ASM("util/menu", input__14cFloatMenuItem);
 #ifdef SKIP_ASM
-// 92.6%, see doc/problematic_functions.md
 // Left/right on the d-pad changes the value by a fraction of the Min..Max range, accelerating while held.
 tMIR cFloatMenuItem::input()
 {
@@ -1090,7 +1193,6 @@ cAngleMenuItem::cAngleMenuItem(int id, float* value, float min, float max, const
 
 INCLUDE_ASM("util/menu", input__14cAngleMenuItem);
 #ifdef SKIP_ASM
-// 92.6%, see doc/problematic_functions.md
 // Left/right on the d-pad changes the value by a fraction of the Min..Max range, accelerating while held.
 tMIR cAngleMenuItem::input()
 {
@@ -1178,6 +1280,87 @@ void cStringMenuItem::init(const char* caption, char* text, int size)
 #endif
 
 INCLUDE_ASM("util/menu", input__15cStringMenuItem);
+#ifdef SKIP_ASM
+// 96.2%, see doc/problematic_functions.md
+// Whether the item accepts the character (the SSX 3 decomp's cTextMenuItem_validChar is this test).
+inline bool isValidChar(char c)
+{
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';
+}
+
+// The next valid character in the direction step.
+inline char stepChar(char c, int step)
+{
+    do {
+        c += step;
+    } while (!isValidChar(c));
+    return c;
+}
+
+// Left and right move the cursor (right also adds a character at the end); four other keys step the character
+// under it, insert one and delete one.
+tMIR cStringMenuItem::input()
+{
+    tMIR result = cMenuItem::input();
+
+    if (isLocked() || result != MIR_Null) {
+        return result;
+    }
+
+    switch (getKey()) {
+    case 0x4B00:
+        if (Unknown1C != 0) {
+            Unknown1C--;
+        }
+        break;
+    case 0x4D00: {
+        int length = func_002FD260(Text);
+        if (Unknown1C < length - 1) {
+            Unknown1C++;
+        } else if (length < Size - 1) {
+            Unknown1C = length;
+            Text[length] = stepChar(0, 1);
+            Text[length + 1] = 0;
+            Menu->onChange(this);
+        }
+        break;
+    }
+    case 0x63:
+        Text[Unknown1C] = stepChar(Text[Unknown1C], 1);
+        Menu->onChange(this);
+        break;
+    case 0xD:
+        Text[Unknown1C] = stepChar(Text[Unknown1C], -1);
+        Menu->onChange(this);
+        break;
+    case 0x61: {
+        int length = func_002FD260(Text);
+        if (length < Size - 1) {
+            Text[length + 1] = 0;
+            int i = length;
+            while (Unknown1C < i--) {
+                Text[i + 1] = Text[i];
+            }
+            Text[Unknown1C] = stepChar(0, 1);
+            Menu->onChange(this);
+        }
+        break;
+    }
+    case 0x41: {
+        int i = Unknown1C;
+        while ((Text[i] = Text[i + 1]) != 0) {
+            i++;
+        }
+        if (Unknown1C >= i) {
+            Unknown1C = i - 1;
+        }
+        Menu->onChange(this);
+        break;
+    }
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("util/menu", __14cColorMenuItemP4tRGBi);
 #ifdef SKIP_ASM
@@ -1190,7 +1373,6 @@ cColorMenuItem::cColorMenuItem(tRGB* color, int adjust) : cMenuItem(-1)
 
 INCLUDE_ASM("util/menu", input__14cColorMenuItem);
 #ifdef SKIP_ASM
-// 95.3%, see doc/problematic_functions.md
 // Left/right on the pad changes the selected channel (clamped to 0..1), accelerating while held.
 tMIR cColorMenuItem::input()
 {
@@ -1513,29 +1695,248 @@ cErrorMenu::cErrorMenu(const char* error, const char* ok) : Error(error), Space(
 }
 #endif
 
-INCLUDE_ASM("util/menu", func_0018C288);
+INCLUDE_ASM("util/menu", preRender__5cMenu);
+#ifdef SKIP_ASM
+void cMenu::preRender()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
 
-INCLUDE_ASM("util/menu", func_0018C318);
+    Unknown000 = graphics->func_001E9448();
+    graphics->func_001E9458(0xC);
+    graphics->func_001E9478(2, 2, 0.08f);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_0018C380);
+INCLUDE_ASM("util/menu", postRender__5cMenu);
+#ifdef SKIP_ASM
+void cMenu::postRender()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
 
-INCLUDE_ASM("util/menu", func_0018C728);
+    graphics->func_001E9458(Unknown000);
+    graphics->func_001E9478(1, 2, 0.08f);
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_0018C9D0);
+INCLUDE_ASM("util/menu", drawBox__FG5tRectG4tRGBi);
+#ifdef SKIP_ASM
+// 98.7%, see doc/problematic_functions.md
+// Fills the box and draws its edges, lighter at the top and left and darker at the bottom and right.
+void drawBox(tRect rect, tRGB colour, int)
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+
+    graphics->func_001E9458(0xB);
+    graphics->SetTexture(-1, 0);
+    graphics->func_001E9418(3);
+    D_00337FE8.func_0018DF60(colour, 0.8f);
+    D_00337FE8.func_0018DF38(rect);
+    tRGB light(clampFloat(colour.R * 1.4f, 0.0f, 1.0f), clampFloat(colour.G * 1.4f, 0.0f, 1.0f),
+               clampFloat(colour.B * 1.4f, 0.0f, 1.0f));
+    D_00337FE8.func_0018DF60(light, 0.8f);
+    D_00337FE8.func_0019C1E8(rect.X + 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + 0.5f);
+    D_00337FE8.func_0019C1E8(rect.X + 0.5f, rect.Y + 0.5f, rect.X + 0.5f, rect.Y + rect.H - 0.5f);
+    tRGB dark(colour.R * 0.7f, colour.G * 0.7f, colour.B * 0.7f);
+    D_00337FE8.func_0018DF60(dark, 0.8f);
+    D_00337FE8.func_0019C1E8(rect.X + 0.5f, rect.Y + rect.H - 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
+    D_00337FE8.func_0019C1E8(rect.X + rect.W - 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + rect.H - 0.5f);
+    graphics->func_001E9458(0xC);
+}
+#endif
+
+INCLUDE_ASM("util/menu", renderUpArrow__5cMenuRC5tRect);
+#ifdef SKIP_ASM
+void cMenu::renderUpArrow(const tRect& rect)
+{
+    drawBox(rect, D_003CDE78, 1);
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->SetTexture(-1, 0);
+    graphics->func_001E9418(0);
+    D_00337FE8.func_00181A48(D_003CDE58);
+    D_00337FE8.func_0019C1E8(rect.X + 4.0f, rect.Y + rect.H - 4.0f, rect.X + rect.W * 0.5f, rect.Y + 4.0f);
+    D_00337FE8.func_0019C1E8(rect.X + rect.W * 0.5f, rect.Y + 4.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 4.0f);
+    D_00337FE8.func_0019C1E8(rect.X + 4.0f, rect.Y + rect.H - 5.0f, rect.X + rect.W * 0.5f, rect.Y + 3.0f);
+    D_00337FE8.func_0019C1E8(rect.X + rect.W * 0.5f, rect.Y + 3.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 5.0f);
+}
+#endif
+
+INCLUDE_ASM("util/menu", renderDownArrow__5cMenuRC5tRect);
+#ifdef SKIP_ASM
+void cMenu::renderDownArrow(const tRect& rect)
+{
+    drawBox(rect, D_003CDE78, 1);
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->SetTexture(-1, 0);
+    graphics->func_001E9418(0);
+    D_00337FE8.func_00181A48(D_003CDE58);
+    D_00337FE8.func_0019C1E8(rect.X + 4.0f, rect.Y + 4.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f);
+    D_00337FE8.func_0019C1E8(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f, rect.X + rect.W - 4.0f, rect.Y + 4.0f);
+    D_00337FE8.func_0019C1E8(rect.X + 4.0f, rect.Y + 5.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 3.0f);
+    D_00337FE8.func_0019C1E8(rect.X + rect.W * 0.5f, rect.Y + rect.H - 3.0f, rect.X + rect.W - 4.0f, rect.Y + 5.0f);
+}
+#endif
 
 INCLUDE_ASM("util/menu", textPreRender__9cMenuItemPCcT1T1);
+#ifdef SKIP_ASM
+tRect cMenuItem::textPreRender(const char* caption, const char* value, const char* widest)
+{
+    tRect rect;
 
-INCLUDE_ASM("util/menu", func_0018CEB8);
+    rect.X = rect.Y = 0;
+    if (caption && value && widest) {
+        rect.W = TEXT_WIDTH(value) + MAX(TEXT_WIDTH(caption), TEXT_WIDTH(widest)) * 2 + 0x28;
+        rect.H = Menu->MenuSys->Font->Unknown0C;
+    } else {
+        int width = textWidthOrZero(this, caption);
+        if (value) {
+            width += TEXT_WIDTH(value);
+        }
+        if (widest) {
+            width += TEXT_WIDTH(widest);
+        }
+        rect.W = width;
+        rect.H = Menu->MenuSys->Font->Unknown0C;
+        if ((caption && (value || widest)) || (value && widest)) {
+            rect.W += 0x14;
+        }
+    }
+    rect.H += 4;
+    rect.W = (rect.W >? 200) + 0x14;
+    return rect;
+}
+#endif
+
+INCLUDE_ASM("util/menu", textRender__9cMenuItemG5tRectPCcT2T2G4tRGBT5);
+#ifdef SKIP_ASM
+void cMenuItem::textRender(tRect rect, const char* caption, const char* value, const char* widest, tRGB boxColour,
+                           tRGB textColour)
+{
+    drawBox(rect, boxColour, 1);
+    D_00337FE8.func_00181A48(textColour);
+    if (caption) {
+        func_0019CF70(Menu->MenuSys->Font, caption, rect.X + 10, rect.Y + 1, 1.0f);
+    }
+    if (value) {
+        int width = TEXT_WIDTH(value);
+        func_0019CF70(Menu->MenuSys->Font, value, rect.X + (rect.W - width) / 2, rect.Y + 1, 1.0f);
+    }
+    if (widest) {
+        int width = TEXT_WIDTH(widest);
+        func_0019CF70(Menu->MenuSys->Font, widest, rect.X + (rect.W - width) - 10, rect.Y + 1, 1.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", textRender__9cMenuItemG5tRectPCcT2T2);
+#ifdef SKIP_ASM
+void cMenuItem::textRender(tRect rect, const char* caption, const char* value, const char* widest)
+{
+    bool focused = this == Menu->getFocusItem();
 
-INCLUDE_ASM("util/menu", func_0018D280);
+    if (isLocked()) {
+        textRender(rect, caption, value, widest, D_003CDE68, D_003CDE38);
+    } else {
+        textRender(rect, caption, value, widest, focused ? D_003CDE78 : D_003CDE88, focused ? D_003CDE48 : D_003CDE58);
+    }
+}
+#endif
 
-INCLUDE_ASM("util/menu", func_0018D360);
+INCLUDE_ASM("util/menu", preRender__15cStringMenuItem);
+#ifdef SKIP_ASM
+tRect cStringMenuItem::preRender()
+{
+    tRect rect;
+
+    rect.X = rect.Y = 0;
+    rect.W = TEXT_WIDTH(Caption) + 0x14;
+    rect.W += TEXT_WIDTH("BoogldyDoBoogldyDi");
+    rect.H = Menu->MenuSys->Font->Unknown0C;
+    rect.H += 4;
+    rect.W = (rect.W >? 200) + 0x14;
+    return rect;
+}
+#endif
+
+INCLUDE_ASM("util/menu", render__15cStringMenuItemG5tRect);
+#ifdef SKIP_ASM
+// The caption, the text at the right edge and, in the focused item, a cursor under the current character.
+void cStringMenuItem::render(tRect rect)
+{
+    bool focused = this == Menu->getFocusItem();
+
+    drawBox(rect, focused ? D_003CDE78 : D_003CDE88, 1);
+    tRGB textColour = focused ? D_003CDE48 : D_003CDE58;
+    D_00337FE8.func_00181A48(textColour);
+    func_0019CF70(Menu->MenuSys->Font, Caption, rect.X + 10, rect.Y + 1, 1.0f);
+    int width = TEXT_WIDTH(Text);
+    func_0019CF70(Menu->MenuSys->Font, Text, rect.X + (rect.W - width) - 10, rect.Y + 1, 1.0f);
+
+    char saved = Text[Unknown1C];
+    Text[Unknown1C] = 0;
+    int left = TEXT_WIDTH(Text);
+    Text[Unknown1C] = saved;
+    saved = Text[Unknown1C + 1];
+    Text[Unknown1C + 1] = 0;
+    int right = left + 2 >? TEXT_WIDTH(Text);
+    Text[Unknown1C + 1] = saved;
+    if (focused) {
+        D_00337FE8.func_0019C1E8((float)rect.X + (rect.W - width + left) - 10.0f, rect.Y + 5.0f,
+                                 (float)rect.X + (rect.W - width + right) - 10.0f, rect.Y + 5.0f);
+        D_00337FE8.func_0019C1E8((float)rect.X + (rect.W - width + left) - 10.0f, rect.Y + 6.0f,
+                                 (float)rect.X + (rect.W - width + right) - 10.0f, rect.Y + 6.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("util/menu", preRender__14cColorMenuItem);
+#ifdef SKIP_ASM
+// 99.8%, see doc/problematic_functions.md
+tRect cColorMenuItem::preRender()
+{
+    tRect rect;
+
+    rect.X = rect.Y = 0;
+    rect.H = Menu->MenuSys->Font->Unknown0C + 4;
+    rect.W = MAX(MAX(TEXT_WIDTH(D_0038A088[0]), TEXT_WIDTH(D_0038A088[1])), TEXT_WIDTH(D_0038A088[2]));
+    rect.W = rect.W + TEXT_WIDTH("999") + 0xF2;
+    return rect;
+}
+#endif
 
 INCLUDE_ASM("util/menu", render__14cColorMenuItemG5tRect);
+#ifdef SKIP_ASM
+// 98.0%, see doc/problematic_functions.md
+// The channel's name and value, then a bar that runs through the channel's range with a marker at the value.
+void cColorMenuItem::render(tRect rect)
+{
+    drawBox(rect, this == Menu->getFocusItem() ? D_003CDE78 : D_003CDE88, 1);
+    int barX = rect.X + rect.W - 0xC0;
+    int valueX = barX - 0x14;
+    tRGB textColour = this == Menu->getFocusItem() ? D_003CDE48 : D_003CDE58;
+    D_00337FE8.func_00181A48(textColour);
+    const char* name = D_0038A088[Adjust];
+    func_0019CF70(Menu->MenuSys->Font, name, rect.X + 10, rect.Y + 1, 1.0f);
+    char text[16];
+    sprintf(text, "%d", static_cast<int>((*Color)[Adjust] * 255.99f));
+    tFE3DFont* font = Menu->MenuSys->Font;
+    func_0019CF70(font, text, valueX - func_0019DA30(font, text, 0, 1.0f), rect.Y + 1, 1.0f);
+
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->SetTexture(-1, 0);
+    graphics->func_001E9418(0);
+    tRect bar(barX, rect.Y + rect.H - 13, 0xB6, 11);
+    tRGB from = *Color;
+    tRGB to = *Color;
+    from[Adjust] = 0.0f;
+    to[Adjust] = 1.0f;
+    tARGB left(1.0f, from.R, from.G, from.B);
+    tARGB right(1.0f, to.R, to.G, to.B);
+    D_00337FE8.func_0019B2A0(bar.X, bar.Y, bar.W, bar.H, left, right, right, left);
+    float marker = static_cast<int>(bar.X + bar.W * (*Color)[Adjust]);
+    D_00337FE8.func_0019C1E8(marker, bar.Y - 2.0f, marker - 5.0f, bar.Y - 7.0f);
+    D_00337FE8.func_0019C1E8(marker, bar.Y - 2.0f, marker + 5.0f, bar.Y - 7.0f);
+}
+#endif
 
 INCLUDE_ASM("util/menu", preRender__17cRGBTitleMenuItem);
 #ifdef SKIP_ASM
@@ -1550,25 +1951,36 @@ tRect cRGBTitleMenuItem::preRender()
 #endif
 
 INCLUDE_ASM("util/menu", render__17cRGBTitleMenuItemG5tRect);
+#ifdef SKIP_ASM
+// The caption and a swatch of the colour at the right edge.
+void cRGBTitleMenuItem::render(tRect rect)
+{
+    textRender(rect, Caption, 0, 0);
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    D_00337FE8.func_00181A48(*Color);
+    graphics->SetTexture(-1, 0);
+    graphics->func_001E9418(0);
+    D_00337FE8.func_0018DF38(tRect(rect.X + rect.W - 0x21, rect.Y + 4, 0x17, 0x17));
+}
+#endif
 
 INCLUDE_ASM("util/menu", _GLOBAL_$D$_$_9cMenuItem);
 
 INCLUDE_ASM("util/menu", _GLOBAL_$I$_$_9cMenuItem);
 #ifdef SKIP_ASM
-// 96.3%, see doc/problematic_functions.md
 // The menu system instance and the menu's six colours, built by the static initialiser above.
 cMenuSys D_00337E08;
-tRGB D_003CDE88 = tRGB(0.0f, 0.0f, 0.459f);
-tRGB D_003CDE78 = tRGB(1.0f, 1.0f, 0.0f);
-tRGB D_003CDE68 = tRGB(0.6273f, 0.6258f, 1.0f);
-tRGB D_003CDE58 = tRGB(1.0f, 1.0f, 0.0f);
-tRGB D_003CDE48 = tRGB(0.0f, 0.0f, 1.0f);
-tRGB D_003CDE38 = tRGB(0.0f, 0.0f, 0.0199f);
+const tRGB D_003CDE88 = tRGB(0.0f, 0.0f, 0.459f);
+const tRGB D_003CDE78 = tRGB(1.0f, 1.0f, 0.0f);
+const tRGB D_003CDE68 = tRGB(0.6273f, 0.6258f, 1.0f);
+const tRGB D_003CDE58 = tRGB(1.0f, 1.0f, 0.0f);
+const tRGB D_003CDE48 = tRGB(0.0f, 0.0f, 1.0f);
+const tRGB D_003CDE38 = tRGB(0.0f, 0.0f, 0.0199f);
 #endif
 
-INCLUDE_ASM("util/menu", func_0018DF38);
+INCLUDE_ASM("util/menu", func_0018DF38__14cUnknown337FE8RC5tRect);
 
-INCLUDE_ASM("util/menu", func_0018DF60);
+INCLUDE_ASM("util/menu", func_0018DF60__14cUnknown337FE8G4tRGBf);
 
 INCLUDE_ASM("util/menu", func_0018DF70);
 
