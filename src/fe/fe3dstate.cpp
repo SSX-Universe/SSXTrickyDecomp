@@ -13,6 +13,7 @@
 #include "fe/fe3dwidgets.h"
 #include "_Unknown/tu_001F8C98.h"
 #include "_Unknown/tu_00268940.h"
+#include "_Unknown/tu_0026CDC8.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "fe/fe3danim.h"
 #include "fe/fe3dtextentry.h"
@@ -34,7 +35,6 @@ struct tFE3DUnknown347F20 {
 extern tFE3DUnknown347F20 D_00347F20[17];
 
 extern const char D_003AE5C8[]; // an empty string
-int func_0026CE08(const tFE3DUnknown74* record);
 
 INCLUDE_RODATA("fe/fe3dstate", D_003AE4E0);
 
