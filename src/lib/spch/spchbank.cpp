@@ -2,9 +2,6 @@
 
 #ifdef SKIP_ASM
 #include "spch_internal.h"
-
-extern VOXBANKHDR** D_00348DCC;
-extern int D_00348DD0;
 #endif
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB060);
@@ -207,6 +204,74 @@ int iSPCHBank_GetSampleTimeInQueue(VOXBANKHDR* slot, int value)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB430);
+INCLUDE_ASM("lib/spch/spchbank", iSPCH_SetCycleBits);
+#ifdef SKIP_ASM
+// Marks this game's share of a cycled bank's samples as usable.
+void iSPCH_SetCycleBits(VOXBANKHDR* bank)
+{
+    unsigned char* data = slotData(bank);
+    int n = data[0];
+
+    if (n > 0) {
+        int width = bank->width;
+        unsigned int part = static_cast<unsigned int>(D_003494F0) % n;
+        unsigned int first = part * width / n;
+        unsigned int last = (part + 1) * width / n;
+        int bit = first & 7;
+        unsigned int byte = (first >> 3) + 1;
+        int count = last - first;
+
+        for (int i = 0; i < count; i++) {
+            data[byte] |= 1 << bit;
+            bit++;
+            if (bit == 8) {
+                bit = 0;
+                byte++;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB4F0);
+#ifdef SKIP_ASM
+// Whether a bank's repeat queue is still as it was loaded: position 0, every entry 0xFF.
+inline int isQueueEmpty(VOXBANKHDR* bank)
+{
+    int skip = 0;
+    unsigned char* data = slotData(bank);
+
+    if (bank->flags & 0x80) {
+        skip = (bank->width + 7) / 8 + 1;
+    }
+    data += skip;
+    if (data[0] != 0) {
+        return 0;
+    }
+    for (int i = 0; i < bank->count; i++) {
+        if (data[i + 1] != 0xFF) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int func_002BB4F0(void* header)
+{
+    VOXBANKHDR* bank = static_cast<VOXBANKHDR*>(header);
+    int result = -1;
+
+    if (D_00348DCC != 0) {
+        if (bank->count == 0 || isQueueEmpty(bank)) {
+            result = func_002BB110();
+            if (result >= 0) {
+                if (bank->flags & 0x80) {
+                    iSPCH_SetCycleBits(bank);
+                }
+                D_00348DCC[result] = bank;
+            }
+        }
+    }
+    return result;
+}
+#endif

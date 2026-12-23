@@ -3,7 +3,7 @@
 #ifdef SKIP_ASM
 #include "spch_internal.h"
 
-extern int D_00348DE0[5];
+extern void (*D_00348DD4)(int first, int count, ...);
 extern int D_00348DF8[3];
 #endif
 
@@ -43,8 +43,8 @@ INCLUDE_ASM("lib/spch/spchinit", SPCH_InitRuleCallbacks);
 void SPCH_InitRuleCallbacks(int a, int b)
 {
     if (D_00348DC8 == SN114LIB_INIT_MAGIC) {
-        D_00348DE0[1] = a;
-        D_00348DE0[2] = b;
+        D_00348DE0.getRule = reinterpret_cast<int (*)(EventKey*, int, int, int)>(a);
+        D_00348DE0.setRule = reinterpret_cast<void (*)(EventKey*, int, int, int)>(b);
     }
 }
 #endif
@@ -63,9 +63,9 @@ INCLUDE_ASM("lib/spch/spchinit", func_002BAED0);
 #ifdef SKIP_ASM
 void func_002BAED0(void)
 {
-    D_00348DE0[0] = 0;
-    D_00348DE0[1] = 0;
-    D_00348DE0[2] = 0;
+    D_00348DE0.sample = 0;
+    D_00348DE0.getRule = 0;
+    D_00348DE0.setRule = 0;
 }
 #endif
 
@@ -74,7 +74,7 @@ INCLUDE_ASM("lib/spch/spchinit", func_002BAEE8);
 void func_002BAEE8(int callback)
 {
     if (D_00348DC8 == SN114LIB_INIT_MAGIC) {
-        D_00348DE0[4] = callback;
+        D_00348DE0.reparm = reinterpret_cast<int (*)(int, int*)>(callback);
     }
 }
 #endif
@@ -84,12 +84,35 @@ INCLUDE_ASM("lib/spch/spchinit", func_002BAF10);
 void func_002BAF10(int callback)
 {
     if (D_00348DC8 == SN114LIB_INIT_MAGIC) {
-        D_00348DE0[3] = callback;
+        D_00348DE0.eventRule = reinterpret_cast<int (*)(int)>(callback);
     }
 }
 #endif
 
 INCLUDE_ASM("lib/spch/spchinit", func_002BAF38);
+#ifdef SKIP_ASM
+int func_002BAF38(int (*sampleRequest)(int), int gameSeed, int sampleDataRate)
+{
+    func_002BAED0();
+    func_002BAEB8();
+    D_00348DE0.sample = reinterpret_cast<int (*)(SamplePlayInfo*)>(sampleRequest);
+    D_003494F4 = sampleDataRate;
+    D_00348DD4 = SPCH_AddEventV;
+    D_003494F0 = gameSeed;
+    func_002BE8C8(gameSeed);
+    iSPCH_InitSentenceChoice();
+    func_002BE208(0);
+    for (int i = 7; i >= 0; i--) {
+        D_003494F8[i] = 0;
+    }
+    iSPCH_InitEventDat();
+    iSPCH_InitInGame();
+    func_002BB060();
+    iSPCH_InitEventQueue();
+    D_00348DC8 = SN114LIB_INIT_MAGIC;
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchinit", func_002BB018);
 #ifdef SKIP_ASM

@@ -4,53 +4,35 @@
 #include "spch_internal.h"
 #include <stdarg.h>
 
+extern int D_003488FC;
 extern int D_00348900;
 extern unsigned int D_0034951C;
 extern unsigned short D_00349520;
-
-struct VoxEvent {
-    unsigned short id;
-    unsigned short timeout;
-    unsigned short level;
-};
-
-struct Voice {
-    unsigned int age;
-    unsigned short sub;
-    unsigned char active;
-    unsigned char slot;
-    short busy;
-    short next;
-    VoxEvent* sound;
-    int data[20];
-};
 
 struct UnkIdList {
     int count;
     unsigned short* ids;
 };
 
-extern int (*D_00348DEC)(int);
+// Whether a queued event's level is below the one its bank sets.
+inline int iSPCH_BelowBankLevel(int index, UnkEventRec* rec)
+{
+    EventKey key;
+    EventDat* entry;
+    int result = 0;
+
+    key = *reinterpret_cast<EventKey*>(D_00348E48.voices[index].data);
+    if (iSPCH_FindEventDatInfo(&key, &entry)) {
+        if (rec->level < entry->bank->level) {
+            result = 1;
+        }
+    }
+    return result;
+}
 
 extern int D_00348DC0;
 extern int D_00348DC4;
-extern int D_003494F8[];
 
-struct EventKey {
-    unsigned short id;
-    unsigned char b2;
-    unsigned char b3;
-};
-
-struct VoxEvents {
-    int counts[8];
-    int a[8];
-    int b[8];
-    int stolen;
-    Voice voices[16];
-};
-
-extern VoxEvents D_00348E48;
 #endif
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_SearchEventDat);
@@ -253,6 +235,85 @@ int iSPCH_CheckLastEventIndex(int index)
 #endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BBA80);
+#ifdef SKIP_ASM
+int func_002BBA80(int* data)
+{
+    EventKey key;
+    int slot;
+    int ok = 0;
+    int prev = -1;
+    int last = -1;
+
+    if (D_003488FC == 0) {
+        UnkEventRec* rec;
+
+        D_003488FC = 1;
+        key = *reinterpret_cast<EventKey*>(data);
+        rec = reinterpret_cast<UnkEventRec*>(func_002BB6B0(&key));
+        if (rec != 0 && func_002BB700(&key, &slot)) {
+            int linked = (rec->flags >> 5) & 1;
+            int level;
+            int index;
+            unsigned int now;
+            int i;
+
+            if (linked) {
+                if (!iSPCH_CheckLastEventIndex(slot)) {
+                    D_003488FC = 0;
+                    return ok;
+                }
+                last = D_00348E48.b[slot];
+                prev = D_00348E48.a[slot];
+                level = D_00348E48.voices[last].sound->level;
+            } else {
+                if (rec->priority < func_002BE908(100, -1)) {
+                    D_003488FC = 0;
+                    return ok;
+                }
+                level = rec->level;
+            }
+            index = iSPCH_FindEventSlot(level, slot, linked);
+            if (index < 0) {
+                if (linked) {
+                    iSPCH_ClearEvent(last);
+                }
+                D_003488FC = 0;
+                return ok;
+            }
+            now = func_002BEBB0();
+            if (now == D_0034951C) {
+                D_00349520++;
+            } else {
+                D_00349520 = 0;
+            }
+            D_0034951C = now;
+            D_00348E48.voices[index].sound = rec;
+            D_00348E48.voices[index].slot = slot;
+            D_00348E48.voices[index].sub = D_00349520;
+            D_00348E48.voices[index].age = now;
+            D_00348E48.voices[index].next = -1;
+            D_00348E48.voices[index].busy = linked;
+            if (linked) {
+                D_00348E48.voices[prev].next = index;
+            }
+            for (i = 0; i < 20; i++) {
+                D_00348E48.voices[index].data[i] = data[i];
+            }
+            if (!linked) {
+                D_00348E48.counts[slot]++;
+            }
+            D_00348E48.voices[index].active = 1;
+            D_00348E48.a[slot] = index;
+            if (!linked) {
+                D_00348E48.b[slot] = index;
+            }
+            ok = 1;
+        }
+    }
+    D_003488FC = 0;
+    return ok;
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_AddEventV);
 #ifdef SKIP_ASM
@@ -302,9 +363,104 @@ int iSPCH_EventInFollowGroup(unsigned short id, UnkIdList* list)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BBDD0);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ChooseEventSearch);
+#ifdef SKIP_ASM
+// The best waiting event of a slot (highest level, then newest), only from the follow list when one is given.
+int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot)
+{
+    unsigned int now;
+    int i;
+    unsigned int bestAge = 0xFFFFFFFF;
+    int bestLevel;
+    int best;
+    unsigned int bestSub;
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC048);
+    best = -1;
+    bestLevel = 0;
+    bestSub = 0;
+
+    now = func_002BEBB0() + D_00349518;
+    for (i = 0; i < 16; i++) {
+        if (D_00348E48.voices[i].active != 0 && D_00348E48.voices[i].slot == slot && D_00348E48.voices[i].busy == 0) {
+            UnkEventRec* rec = D_00348E48.voices[i].sound;
+            int timedOut = 0;
+            int locked = 0;
+            int listed = 1;
+            unsigned int age;
+
+            if (follow != 0) {
+                listed = iSPCH_EventInFollowGroup(rec->id, follow);
+            }
+            age = now - D_00348E48.voices[i].age;
+            if (rec->timeout != 0 && rec->timeout < age) {
+                timedOut = 1;
+            }
+            if (D_003494F8[slot] == 1 && (rec->flags & 1)) {
+                locked = iSPCH_BelowBankLevel(i, rec);
+            }
+            if (timedOut) {
+                iSPCH_ClearEvent(i);
+            } else if (listed && !locked) {
+                if (bestLevel < rec->level) {
+                    best = i;
+                    bestAge = age;
+                    bestLevel = rec->level;
+                    bestSub = D_00348E48.voices[best].sub;
+                } else if (rec->level == bestLevel) {
+                    if (age < bestAge || (age == bestAge && bestSub < D_00348E48.voices[i].sub)) {
+                        best = i;
+                        bestAge = age;
+                        bestSub = D_00348E48.voices[best].sub;
+                    }
+                }
+            }
+        }
+    }
+    return best;
+}
+#endif
+
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ChooseEvent);
+#ifdef SKIP_ASM
+int iSPCH_ChooseEvent(int slot)
+{
+    UnkIdList follow;
+    int listed = 0;
+    int event;
+
+    func_002BBD68(reinterpret_cast<EventDat*>(&follow));
+    if (D_003494B0[slot].id != 0xFFFF) {
+        UnkEventRec* rec =
+            reinterpret_cast<UnkEventRec*>(func_002BB6B0(reinterpret_cast<EventKey*>(&D_003494B0[slot])));
+
+        if (rec != 0) {
+            int found = 0;
+
+            if ((rec->flags >> 4) & 1) {
+                unsigned char* p = reinterpret_cast<unsigned char*>(rec) + (((rec->count * 2 + 3) & 0xFFFFFFFC) + 0xC);
+                p += (rec->extra * 3 + 3) & ~3;
+
+                found = 1;
+                if ((rec->flags >> 3) & 1) {
+                    p += (rec->count * 2 + 7) & 0xFFFFFFFC;
+                }
+                follow.count = p[0];
+                follow.ids = reinterpret_cast<unsigned short*>(p + 2);
+            }
+            listed = found;
+        }
+    }
+    if (listed) {
+        event = iSPCH_ChooseEventSearch(&follow, slot);
+    } else {
+        event = iSPCH_ChooseEventSearch(0, slot);
+    }
+    if (listed && event < 0) {
+        event = iSPCH_ChooseEventSearch(0, slot);
+    }
+    return event;
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC170);
 #ifdef SKIP_ASM
@@ -377,7 +533,41 @@ void iSPCH_ClearEvent(unsigned int index)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC320);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ClearOldEvents);
+#ifdef SKIP_ASM
+// Drops the events of a slot that are older than the given one, unless they ask to be kept.
+void iSPCH_ClearOldEvents(int index)
+{
+    unsigned int age;
+    unsigned int slot;
+    unsigned int sub;
+    int i;
+
+    age = D_00348E48.voices[index].age;
+    slot = D_00348E48.voices[index].slot;
+    sub = D_00348E48.voices[index].sub;
+    D_00348E48.stolen = 0;
+    for (i = 0; i < 16; i++) {
+        if (i == index) {
+            continue;
+        }
+        if (!D_00348E48.voices[i].active || D_00348E48.voices[i].slot != slot || D_00348E48.voices[i].busy != 0) {
+            continue;
+        }
+        unsigned int otherAge = D_00348E48.voices[i].age;
+        unsigned int otherSub = D_00348E48.voices[i].sub;
+        if (otherAge < age || (otherAge == age && otherSub < sub)) {
+            if (((D_00348E48.voices[i].sound->flags >> 2) & 1) == 0) {
+                iSPCH_ClearEvent(i);
+            }
+        } else if (D_00348E48.voices[i].sound->priority == 100) {
+            if (D_00348E48.voices[i].slot == slot) {
+                D_00348E48.stolen = 1;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC490);
 #ifdef SKIP_ASM
@@ -385,8 +575,8 @@ int func_002BC490(int a)
 {
     int result = 1;
 
-    if (D_00348DEC != 0) {
-        result = D_00348DEC(a);
+    if (D_00348DE0.eventRule != 0) {
+        result = D_00348DE0.eventRule(a);
     }
     return result;
 }
@@ -436,6 +626,42 @@ void func_002BC5D8(void)
 #endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC5E0);
+#ifdef SKIP_ASM
+int func_002BC5E0(int slot)
+{
+    int result = 0;
+    int done = 0;
+
+    if (D_00348E48.counts[slot] != 0) {
+        int event;
+        int next;
+
+        do {
+            EventKey key;
+
+            event = iSPCH_ChooseEvent(slot);
+            if (event < 0) {
+                return result;
+            }
+            key = *reinterpret_cast<EventKey*>(D_00348E48.voices[event].data);
+            if (func_002BC490(reinterpret_cast<int>(&key)) == 1) {
+                done = 1;
+            } else {
+                iSPCH_ClearEvent(event);
+            }
+        } while (!done);
+        iSPCH_ClearOldEvents(event);
+        next = event;
+        iSPCH_InitSentenceChoice();
+        do {
+            result = func_002BE140(next);
+            next = D_00348E48.voices[next].next;
+        } while (next != -1 && result != 0);
+        iSPCH_ClearEvent(event);
+    }
+    return result;
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC700);
 #ifdef SKIP_ASM

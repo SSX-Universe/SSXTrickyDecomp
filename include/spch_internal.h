@@ -16,6 +16,7 @@ struct UnkEventRec;
 struct UnkIdList;
 struct UnkSlotRef;
 struct VoxDat;
+struct VoxPhrase;
 struct VoxSentence;
 
 extern "C" {
@@ -91,6 +92,29 @@ void func_002BE8C8(unsigned int seed);
 int iSPCH_GetRuleID(RuleTable* table, unsigned int index);
 int iSPCH_TestRuleBits(unsigned char value, unsigned char ignore, EventSpec* key);
 void iSPCH_InitSampleRequest(SampleRequest* obj);
+int iSPCH_GetSampleSizeData(VOXBANKHDR* bank, int index, SampleRequest* out);
+void iSPCH_SetCycleBits(VOXBANKHDR* bank);
+int iSPCH_ChooseEventSearch(UnkIdList* follow, int slot);
+int iSPCH_ChooseEvent(int slot);
+void iSPCH_ClearOldEvents(int index);
+int iSPCH_SentenceUsesParm(VoxSentence* sentence, int id);
+void iSPCH_RuleSet(EventKey* key, UnkEventRec* rec, int which, int* args);
+int iSPCH_GetRuleSettings(EventKey* key, UnkEventRec* rec, int* args, unsigned char* missed);
+int iSPCH_MatchSample(int bank, SampleRequest* sample, VoxPhrase* phrase, int* values);
+int iSPCH_CheckTemplateSample(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample);
+int iSPCH_SampleExists(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample);
+int iSPCH_ChooseSamples(SentencePickInfo* q, PhrasePickInfo* pick, VoxPhrase* phrase, int* values);
+int iSPCH_SentenceLength(VoxSentence* sentence, SentencePickInfo* q);
+void iSPCH_OrderSentences(UnkEventRec* rec, unsigned char* order);
+int func_002BCFD8(int bank, int column);
+int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* sentence, int* values, int settings, int missed, int mode);
+void iSPCH_RandomizeSentencePicks(VoxSentence* sentence, SentencePickInfo* q);
+int iSPCH_ChooseSentenceIteratively(VoxSentence* sentence, SentencePickInfo* q, int limit);
+int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInfo* pick);
+int iSPCH_SentenceMakeChoice(SentencePickInfo* q, VoxSentence* sentence, int mode, int limit);
+void iSPCH_ConstantRuleSet(EventKey* key, RuleTable* table, VoxSentence* sentence, int first);
+int iSPCH_MakeSampleRequests(VoxSentence* sentence, EventKey* key, int first);
+int iSPCH_ChooseSentence(int* data);
 }
 
 #endif

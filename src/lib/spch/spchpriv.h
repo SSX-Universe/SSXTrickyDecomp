@@ -13,9 +13,141 @@ struct VoxDat {
     /* 0x10 */ unsigned short count;
     /* 0x12 */ char Unknown12[2];
     /* 0x14 */ unsigned short filterLength;
-    /* 0x16 */ char Unknown16[2];
+    /* 0x16 */ unsigned short level;
     /* 0x18 */ unsigned short index[1];
 };
+
+// An event's id and the bank data it belongs to; the first word of an event's data.
+struct EventKey {
+    /* 0x00 */ unsigned short id;
+    /* 0x02 */ unsigned char b2; // matched against VoxDat::b9
+    /* 0x03 */ unsigned char b3; // matched against VoxDat::b8
+};
+
+// Names a phrase's bank: b3 is the kind of lookup, b2 the event value it uses.
+struct PhraseKey {
+    /* 0x00 */ unsigned short id;
+    /* 0x02 */ unsigned char b2;
+    /* 0x03 */ unsigned char b3;
+};
+
+// The rule bits a sentence needs.
+struct EventSpec {
+    /* 0x00 */ unsigned char Unknown00;
+    /* 0x01 */ unsigned char mask;
+    /* 0x02 */ unsigned char value;
+};
+
+struct VoxSentence {
+    /* 0x00 */ EventSpec rule;
+    /* 0x03 */ unsigned char b3;     // phrase count << 2, filter mode in the low two bits
+    /* 0x04 */ unsigned char hdr[1]; // word offsets of the phrases
+};
+
+// One phrase of a sentence: up to four sample parameters to match.
+struct VoxPhrase {
+    /* 0x00 */ PhraseKey key;
+    /* 0x04 */ signed char count;
+    /* 0x05 */ char Unknown05[3];
+    /* 0x08 */ unsigned char ids[4]; // 0 and 0xFF = any, 0xFE = posted for later phrases, else an event value
+    /* 0x0C */ unsigned char idx[4];
+    /* 0x10 */ unsigned int mask[4];
+};
+
+// An event of a bank's data, as iSPCH_SearchEventDat returns it.
+struct UnkEventRec {
+    /* 0x00 */ unsigned short id;
+    /* 0x02 */ unsigned short timeout; // 0 = never times out
+    /* 0x04 */ unsigned short level;
+    /* 0x06 */ unsigned char count;    // sentences
+    /* 0x07 */ signed char extra;      // three-byte rule entries after the sentence offsets
+    /* 0x08 */ signed char need;
+    /* 0x09 */ signed char priority;   // 100 = top
+    /* 0x0A */ unsigned char flags;
+    /* 0x0B */ char Unknown0B;
+    /* 0x0C */ unsigned short index[1]; // word offsets of the sentences
+};
+
+struct RuleEntry {
+    unsigned char a, b, c;
+};
+
+struct RuleValues {
+    int a, b, c;
+};
+
+// The rule entries after an event's sentence offsets.
+inline RuleEntry* eventRules(UnkEventRec* rec)
+{
+    return reinterpret_cast<RuleEntry*>(reinterpret_cast<char*>(rec) + (((rec->count * 2 + 3) & 0x3FC) + 0xC));
+}
+
+// The size and parameters of one sample in a bank.
+struct SampleRequest {
+    /* 0x00 */ int length;
+    /* 0x04 */ int start;
+    /* 0x08 */ int count;
+    /* 0x0C */ unsigned char ids[4];
+};
+
+// One phrase's pick while a sentence is chosen.
+struct PhrasePickInfo {
+    /* 0x00 */ short id;  // index into the bank table
+    /* 0x02 */ short row; // sub-bank row, -1 = none
+    /* 0x04 */ unsigned char start;
+    /* 0x05 */ unsigned char count;
+    /* 0x06 */ unsigned char sel;
+    /* 0x07 */ unsigned char flag;
+};
+
+struct SentencePickInfo {
+    /* 0x00 */ PhrasePickInfo entries[12];
+    /* 0x60 */ unsigned char b60;
+    /* 0x61 */ unsigned char used;
+    /* 0x62 */ unsigned char buf[100];
+};
+
+struct Voice {
+    /* 0x00 */ unsigned int age;
+    /* 0x04 */ unsigned short sub;
+    /* 0x06 */ unsigned char active;
+    /* 0x07 */ unsigned char slot;
+    /* 0x08 */ short busy;
+    /* 0x0A */ short next;
+    /* 0x0C */ UnkEventRec* sound;
+    /* 0x10 */ int data[20];
+};
+
+struct VoxEvents {
+    /* 0x00 */ int counts[8];
+    /* 0x20 */ int a[8];
+    /* 0x40 */ int b[8];
+    /* 0x60 */ int stolen;
+    /* 0x64 */ Voice voices[16];
+};
+
+extern VoxEvents D_00348E48;
+
+// What the sample callback gets.
+struct SamplePlayInfo {
+    /* 0x00 */ int id;
+    /* 0x04 */ int pos;
+    /* 0x08 */ int length;
+    /* 0x0C */ EventKey key;
+    /* 0x10 */ int value;
+    /* 0x14 */ int subId;
+    /* 0x18 */ int dat;
+};
+
+struct SpchCallbacks {
+    /* 0x00 */ int (*sample)(SamplePlayInfo* info);
+    /* 0x04 */ int (*getRule)(EventKey* key, int rule, int value, int dat);
+    /* 0x08 */ void (*setRule)(EventKey* key, int rule, int value, int dat);
+    /* 0x0C */ int (*eventRule)(int key);
+    /* 0x10 */ int (*reparm)(int attempt, int* data);
+};
+
+extern SpchCallbacks D_00348DE0;
 
 struct EventDat {
     /* 0x00 */ VoxDat* bank;
@@ -31,6 +163,12 @@ struct VoxInGame {
 
 extern VoxInGame D_003494B0[8];
 
+extern int D_00348DD8;
+extern int D_003494F0;   // seed
+extern int D_003494F4;   // sample data rate
+extern int D_003494F8[]; // filter setting per channel
+extern int D_00349518;   // preload ticks
+
 struct VOXBANKHDR {
     /* 0x00 */ unsigned short id;
     /* 0x02 */ unsigned short subId;
@@ -40,7 +178,11 @@ struct VOXBANKHDR {
     /* 0x07 */ unsigned char scale;
     /* 0x08 */ unsigned short end;
     /* 0x0A */ unsigned short limit;
+    /* 0x0C */ unsigned char rows[1]; // per sample: big-endian offset (0x80 = the same data as sample [1]), parameters
 };
+
+extern VOXBANKHDR** D_00348DCC;
+extern int D_00348DD0;
 
 inline unsigned char* slotData(VOXBANKHDR* slot)
 {
