@@ -42,6 +42,29 @@ struct tMdfModelHeader {
     /* 0x44 */ char Unknown44[4];
     /* 0x48 */ short mNumMorphTargs;
     /* 0x4A */ signed char mPartId;
+    /* 0x4B */ char Unknown4B[5];
+};
+
+struct tCharModel;
+class cAIUnknown79CTimer;
+
+// The start of a rider's model file (SSX 3's names and layout, from the PSP build).
+struct tMdfArchive {
+    /* 0x0 */ int mCookie;
+    /* 0x4 */ short mNumModels;
+    /* 0x6 */ short mHeaderOffset;
+    /* 0x8 */ int mBodyOffset;
+};
+
+// A loaded model file (SSX 3's names; there the class also keeps the file at 0x0).
+class cMdfArchive {
+public:
+    void linkArchive(const tMdfArchive* archive);
+    void func_00208488(const char* name, tCharModel* model); // adds the part with this name to the model
+
+    /* 0x0 */ const tMdfArchive* ArchiveHeader;
+    /* 0x4 */ const tMdfModelHeader* ModelHeaders;
+    /* 0x8 */ const char* Data;
 };
 
 // The morph target weights of a model part. Only what decompiled code uses is declared.
@@ -67,11 +90,19 @@ struct tCharModelPart {
 // Size 0x5900: the code at 0x00207238 steps through cAIUnknown79C::Unknown3F18 with it. Only what decompiled code uses is
 // declared.
 struct tCharModel {
+    void func_00206D68(int numParts); // makes the parts, which are empty
+
     /* 0x00 */ int NumParts;
     /* 0x04 */ tCharModelPart* Parts;
     /* 0x08 */ char Unknown08[0x48];
     /* 0x50 */ int NumBlendedMatrices;
-    /* 0x54 */ tMdfBlendedMatrix BlendedMatrices[(0x5900 - 0x54) / 0xC]; // the length isn't known
+    /* 0x0054 */ tMdfBlendedMatrix BlendedMatrices[256];
+    /* 0x0C60 */ t4Matrix Unknown0C60[256];
+    /* 0x4C60 */ int Unknown4C60;
+    /* 0x4C70 */ t4Matrix Unknown4C70[50];
+    /* 0x58F0 */ int Unknown58F0;
+    /* 0x58F4 */ cAIUnknown79CTimer* Unknown58F4; // the rider's two allocators: cAIUnknown79C's First and Second
+    /* 0x58F8 */ cAIUnknown79CTimer* Unknown58F8;
 };
 
 #endif /* RENDER_CHARMODEL_H */

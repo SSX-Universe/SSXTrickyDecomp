@@ -452,6 +452,14 @@ public:
     cAIUnknown7C0* getSkeleton(int index) { return &Unknown24[index]; }
     // Descriptive name. In line in functions 0x116AB8 and 0x2021F8, which read it through a pointer to this object.
     int isLoaded() const { return Unknown3F14; }
+    void func_00207198(t4Matrix* matrices, float value);
+    void func_00207B58(int count); // makes that many models
+    void func_00208220(float value);
+    void func_002082B8(cAIUnknown4838* textures);
+    void func_00208328(cAIUnknown4838* textures);
+    // Descriptive names: the rider loader has both inlined (without them its code differs).
+    tCharModel* getModels() { return Unknown3F18; }
+    void setLoaded(int loaded) { Unknown3F14 = loaded; }
 
     /* 0x00 */ cAIUnknown79CTimer First;
     /* 0x10 */ cAIUnknown79CTimer Second;
