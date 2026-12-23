@@ -27,6 +27,9 @@ union tComputerInput {
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
 extern int D_00333098[][3][60];
 bool func_00196858(cAIPath* arg, float value);
+float func_00250D60(float angle); // the sine
+void func_00250C10(float angle, float* sine, float* cosine);
+t3Vector func_00102F80(const t3Vector& v, float scale);
 
 // Descriptive name: the direction of a vector in the ground plane.
 static inline float getDirection(float x, float y)
@@ -1866,7 +1869,117 @@ void cBoarder::func_0011DA40()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011DB00);
+// Descriptive name: the part of v along n. Written in place the function drops to 99.3% (an address kept in a register);
+// func_00132648 has the same helper.
+static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
+
+// The four below are tquat's, with SSX 3's names.
+// Descriptive name: makes it no rotation. With the call written in place the function drops to 97%: retail makes the
+// zeros and the address again after it, as after an inline function.
+static inline tquat& identity(tquat& q)
+{
+    q.func_0010C120(1.0f, 0.0f, 0.0f, 0.0f);
+    return q;
+}
+inline void tquat::prerotate(const t4Vector& axis, float angle)
+{
+    float sine;
+    float cosine;
+    func_00250C10(angle * 0.5f, &sine, &cosine);
+    *this = func_00102E80(tquat(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z), *this);
+}
+inline t4Vector tquat::xform(const t4Vector& v) const
+{
+    const t3Vector& p = reinterpret_cast<const t3Vector&>(v);
+    t3Vector cross = V % p;
+    t3Vector cross2 = V % cross;
+    return t4Vector(p + func_00102F80(cross, W + W) + func_00102F80(cross2, 2.0f), 0.0f);
+}
+inline tquat tquat::invert() const
+{
+    tquat result = *this;
+    result.V.Vector.X = -result.V.Vector.X;
+    result.V.Vector.Y = -result.V.Vector.Y;
+    result.V.Vector.Z = -result.V.Vector.Z;
+    return result;
+}
+inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
+{
+    if (W > 0.0f) {
+        angle = 2.0f * EA::Math::fACos(1.0f < W ? 1.0f : W);
+        axis = t4Vector(V.Vector.X, V.Vector.Y, V.Vector.Z, 0.0f) / func_00250D60(angle * 0.5f);
+    } else {
+        angle = 2.0f * EA::Math::fACos(-(W < -1.0f ? -1.0f : W));
+        axis = t4Vector(V.Vector.X, V.Vector.Y, V.Vector.Z, 0.0f) / func_00250D60(angle * -0.5f);
+    }
+}
+// Descriptive name: the product in line, where func_00102E80 is the real function.
+static inline tquat multiply(const tquat& a, const tquat& b)
+{
+    tquat result;
+    result.W = a.W * b.W - a.V.Vector.X * b.V.Vector.X - a.V.Vector.Y * b.V.Vector.Y - a.V.Vector.Z * b.V.Vector.Z;
+    result.V.Vector.X = a.W * b.V.Vector.X + a.V.Vector.X * b.W + a.V.Vector.Y * b.V.Vector.Z - a.V.Vector.Z * b.V.Vector.Y;
+    result.V.Vector.Y = a.W * b.V.Vector.Y + a.V.Vector.Y * b.W + a.V.Vector.Z * b.V.Vector.X - a.V.Vector.X * b.V.Vector.Z;
+    result.V.Vector.Z = a.W * b.V.Vector.Z + a.V.Vector.Z * b.W + a.V.Vector.X * b.V.Vector.Y - a.V.Vector.Y * b.V.Vector.X;
+    return result;
+}
+
+INCLUDE_ASM("ai/boarder", func_0011DB00__8cBoarderR8t4VectorRf);
+#ifdef SKIP_ASM
+// The turn that takes the rider's rotation to the one that stands on Unknown57B0's normal and looks along the
+// velocity, forwards or backwards, whichever is the smaller turn.
+void cBoarder::func_0011DB00(t4Vector& axis, float& angle)
+{
+    bool isTurning = Unknown57B0.Unknown40 != 6 && Unknown57B0.Unknown40 != 10;
+    if (!isTurning) {
+        angle = 0.0f;
+        return;
+    }
+    t4Vector up = !(Unknown57B0.Unknown30 + t4Vector(0.0f, 0.0f, Unknown57B0.Unknown30.Vector.Z * 0.5f, 0.0f));
+    tquat rotation;
+    tquat other;
+    identity(rotation);
+    rotation.rotateto(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), up);
+    t4Vector forward = rotation.xform(t4Vector(0.0f, 1.0f, 0.0f, 0.0f));
+    other = rotation;
+    t4Vector direction = !(Unknown180 - along(Unknown180, up));
+    t4Vector turn = forward % direction;
+    float sine = ~turn;
+    float between;
+    if (sine > 0.0001f) {
+        turn /= sine;
+        if (sine > 0.99999f) {
+            sine = 0.99999f;
+        }
+        if (forward * direction < 0.0f) {
+            between = 3.1415927f - EA::Math::fASin(sine);
+        } else {
+            between = EA::Math::fASin(sine);
+        }
+        rotation.prerotate(turn, between);
+    } else if (forward * direction < 0.0f) {
+        rotation.prerotate(up, 3.1415927f);
+    }
+    rotation = multiply(Unknown170.invert(), rotation);
+    rotation.getAngleAxis(angle, axis);
+    if (Unknown420 != 2) {
+        float otherAngle;
+        t4Vector otherAxis;
+        if (sine > 0.0001f) {
+            between -= 3.1415927f;
+            other.prerotate(turn, between);
+        } else if (forward * direction > 0.0f) {
+            other.prerotate(up, 3.1415927f);
+        }
+        other = multiply(Unknown170.invert(), other);
+        other.getAngleAxis(otherAngle, otherAxis);
+        if (EA::Math::fAbs(minradian(otherAngle)) < EA::Math::fAbs(minradian(angle))) {
+            angle = otherAngle;
+            axis = otherAxis;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011E608__8cBoarderi);
 #ifdef SKIP_ASM

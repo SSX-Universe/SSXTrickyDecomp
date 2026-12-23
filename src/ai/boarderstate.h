@@ -62,6 +62,34 @@ public:
 
 // Each of these rider values starts with equal X and Z and a zero Y.
 // descriptive name
+// A quaternion, real part first (PSP name). Its product, setter and rotateto are real functions in retail.
+struct tquat {
+    tquat() {}
+    tquat(float w, float x, float y, float z)
+    {
+        W = w;
+        V.Vector.X = x;
+        V.Vector.Y = y;
+        V.Vector.Z = z;
+    }
+    tquat& func_0010C120(float w, float x, float y, float z); // sets the four, out of line
+    tquat& operator=(const tquat& q)
+    {
+        V = q.V;
+        W = q.W;
+        return *this;
+    }
+    void rotateto(const t4Vector& from, const t4Vector& to); // makes it the turn from one vector to the other (PSP name)
+    inline void prerotate(const t4Vector& axis, float angle); // PSP name
+    inline t4Vector xform(const t4Vector& v) const; // PSP name
+    inline tquat invert() const; // PSP name
+    inline void getAngleAxis(float& angle, t4Vector& axis) const; // PSP name
+
+    /* 0x0 */ float W;
+    /* 0x4 */ t3Vector V;
+};
+tquat func_00102E80(const tquat& a, const tquat& b); // the product a * b
+
 // Moves cur towards target by at most rate (a global helper in the PSP build; SSX 3's body).
 inline float rateslide(float cur, float target, float rate)
 {
@@ -151,7 +179,7 @@ public:
     /* 0x154 */ float Unknown164;
     /* 0x158 */ float Unknown168;
     /* 0x15C */ int Unknown16C;
-    /* 0x160 */ char Unknown170[0x10];
+    /* 0x160 */ tquat Unknown170; // the rotation
     /* 0x170 */ t4Vector Unknown180;
     /* 0x180 */ t4Vector Unknown190;
     /* 0x190 */ t4Vector Unknown1A0;

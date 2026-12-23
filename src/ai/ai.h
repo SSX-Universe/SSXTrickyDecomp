@@ -585,6 +585,7 @@ public:
     void func_00123FC8();
     void func_00129500();
     void func_00118F10(float time);
+    void func_0011DB00(t4Vector& axis, float& angle);
     void func_00126FC0();
     void func_0011A7B0();
     void func_0011A7D0(int flag);
