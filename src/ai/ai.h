@@ -309,6 +309,7 @@ public:
     void func_00118F10(float time);
     void func_0011DB00(t4Vector& axis, float& angle);
     void func_00125C48(const t4Vector& vector);
+    void func_001267A0(const t4Vector& offset);
     void func_00126948(float value);
     void func_00126AC8(float value);
     void func_00126B38(float first, float second);

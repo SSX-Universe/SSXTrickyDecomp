@@ -152,7 +152,7 @@ public:
     /* 0x170 */ t4Vector Unknown180;
     /* 0x180 */ t4Vector Unknown190;
     /* 0x190 */ t4Vector Unknown1A0;
-    /* 0x1A0 */ float Unknown1B0; // passed to cBoarder::func_0011CAE8
+    /* 0x1A0 */ float Unknown1B0; // the angle of Unknown180 in the ground plane; passed to cBoarder::func_0011CAE8
     /* 0x1A4 */ int Unknown1B4;
     /* 0x1A8 */ int Unknown1B8;
     /* 0x1AC */ float Unknown1BC;

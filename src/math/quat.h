@@ -27,6 +27,7 @@ struct tquat {
         W = q.W;
         return *this;
     }
+    inline void normalize(); // PSP name
     void prerotateto(const t4Vector& from, const t4Vector& to); // turns it by the turn from one vector to the other (PSP name)
     inline void prerotate(const t4Vector& axis, float angle); // PSP name
     inline t4Vector xform(const t4Vector& v) const; // PSP name
@@ -57,7 +58,18 @@ inline tquat multiply(const tquat& a, const tquat& b)
     return result;
 }
 
-// The four below are tquat's, with SSX 3's names.
+// The five below are tquat's, with SSX 3's names.
+inline void tquat::normalize()
+{
+    float square = W * W + V.Vector.X * V.Vector.X + V.Vector.Y * V.Vector.Y + V.Vector.Z * V.Vector.Z;
+    if (square != 0.0f) {
+        float scale = 1.0f / square;
+        W *= scale;
+        V *= scale;
+    } else {
+        W = 1.0f;
+    }
+}
 inline void tquat::prerotate(const t4Vector& axis, float angle)
 {
     float sine;

@@ -38,7 +38,24 @@ void cBoarder::func_00126748()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00125088", func_001267A0);
+INCLUDE_ASM("_Unknown/tu_00125088", func_001267A0__8cBoarderRC8t4Vector);
+#ifdef SKIP_ASM
+// Moves the rider's collision spheres and box (SSX 3's cRider::moveFromCollision).
+void cBoarder::func_001267A0(const t4Vector& offset)
+{
+    t4Vector move = offset; // retail works this out too and then moves by offset
+    if (Unknown424 == 2) {
+        float depth = offset * Unknown2A0;
+        if (depth < 0.0f) {
+            move = offset + depth * Unknown2A0;
+        }
+    }
+    Unknown470.ApplyOffset(offset);
+    static_cast<t4Vector&>(Unknown6E0[0]) += offset;
+    static_cast<t4Vector&>(Unknown6E0[1]) += offset;
+    D_00337C58->Unknown730->Unknown30->func_0014FE68(&Unknown700);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00125088", func_00126888);
 

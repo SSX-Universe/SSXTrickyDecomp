@@ -7482,6 +7482,7 @@ func_00123F30__14cAIUnknown57B0P14cBxReplayFrame = 0x00123F30; //type:func
 func_00123FC8__8cBoarder = 0x00123FC8; //type:func
 func_00125C48__8cBoarderRC8t4Vector = 0x00125C48; //type:func
 func_00126748__8cBoarder = 0x00126748; //type:func
+func_001267A0__8cBoarderRC8t4Vector = 0x001267A0; //type:func
 func_00126948__8cBoarderf = 0x00126948; //type:func
 func_00126AC8__8cBoarderf = 0x00126AC8; //type:func
 func_00126B38__8cBoarderff = 0x00126B38; //type:func
