@@ -59,7 +59,20 @@ cRollerNode::~cRollerNode()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_0013E140);
+INCLUDE_ASM("object/railmannode", updateMOI__11cRollerNode);
+#ifdef SKIP_ASM
+// The inverse moment of inertia in world space: the body's, turned by its rotation.
+void cRollerNode::updateMOI()
+{
+    t4Matrix rotation4;
+    Pose.Q.matrix(rotation4);
+    t3Matrix rotation;
+    t3Matrix transposed;
+    rotation = transposed = as3Matrix(rotation4);
+    transposed.transpose();
+    setInvMOI(rotation * InvBodyMOI * transposed);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_0013E6A0__11cRollerNode);
 #ifdef SKIP_ASM
@@ -84,7 +97,50 @@ void cRollerNode::expire(const bool runscript)
 }
 #endif
 
+#ifdef SKIP_ASM
+// SSX 3's name: clamps x to [lo, hi].
+static inline float bracket(float lo, float x, float hi)
+{
+    return x < lo ? lo : hi < x ? hi : x;
+}
+#endif
+
 INCLUDE_ASM("object/railmannode", update__11cRollerNode);
+#ifdef SKIP_ASM
+// 95.4%, see doc/problematic_functions.md
+// It tumbles under gravity and drag until its smoothed energy runs low or its last hit is ten seconds ago; then it
+// stops and expires.
+void cRollerNode::update()
+{
+    if (func_0013B7D0()) {
+        return;
+    }
+    StateUnknown08 = StateUnknown08 * 0.95f + getKineticEnergy() * 0.05f / getM();
+    Life += 1.0f / 60.0f;
+    if (StateUnknown08 < 10000.0f || Life >= 10.0f) {
+        Life = 0.0f;
+        setP(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
+        setL(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
+        expire(true);
+        return;
+    }
+    HitFrequency *= 5.0f / 6.0f;
+    float hits = bracket(0.0f, HitFrequency * 10.0f, 2.0f);
+    float drag = Life * 2.0f * hits + hits;
+    t4Vector force = t4Vector(0.0f, 0.0f, -980.0f / getInvM(), 0.0f) - drag * BodyUnknown50;
+    t4Vector torque = t4Vector(0.0f, 0.0f, 0.0f, 0.0f) - drag * BodyUnknown60;
+    stepMotion(1.0f / 60.0f, force, torque);
+    updateMOI();
+    updateImplicit();
+    Unknown150.func_00239D60(func_0013E6A0().func_00250428());
+    Unknown2A0 = Unknown150.transCenter
+                 - t4Vector(Unknown150.GetRadius(), Unknown150.GetRadius(), Unknown150.GetRadius(), 0.0f);
+    Unknown2B0 = Unknown150.transCenter
+                 + t4Vector(Unknown150.GetRadius(), Unknown150.GetRadius(), Unknown150.GetRadius(), 0.0f);
+    D_00337C58->Unknown730->Unknown30->func_0014FE68(&Unknown2C0);
+    func_0013EDA8();
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_0013ED30__11cRollerNodeRC8t4Vector);
 #ifdef SKIP_ASM

@@ -340,6 +340,37 @@ struct tquat {
         m.Rows[1].Vector.W = 0.0f;
         m.Rows[2].Vector.W = 0.0f;
     }
+    void matrix(t4Matrix& m) const
+    {
+        float x2 = V.Vector.X + V.Vector.X;
+        float y2 = V.Vector.Y + V.Vector.Y;
+        float z2 = V.Vector.Z + V.Vector.Z;
+        float xx = V.Vector.X * x2;
+        float xy = V.Vector.X * y2;
+        float xz = V.Vector.X * z2;
+        float yy = V.Vector.Y * y2;
+        float yz = V.Vector.Y * z2;
+        float zz = V.Vector.Z * z2;
+        float wx = W * x2;
+        float wy = W * y2;
+        float wz = W * z2;
+        m.Rows[0].Vector.X = 1.0f - yy - zz;
+        m.Rows[1].Vector.X = xy - wz;
+        m.Rows[2].Vector.X = xz + wy;
+        m.Rows[0].Vector.Y = xy + wz;
+        m.Rows[1].Vector.Y = 1.0f - xx - zz;
+        m.Rows[2].Vector.Y = yz - wx;
+        m.Rows[0].Vector.Z = xz - wy;
+        m.Rows[1].Vector.Z = yz + wx;
+        m.Rows[2].Vector.Z = 1.0f - xx - yy;
+        m.Rows[3].Vector.X = 0.0f;
+        m.Rows[3].Vector.Y = 0.0f;
+        m.Rows[3].Vector.Z = 0.0f;
+        m.Rows[3].Vector.W = 1.0f;
+        m.Rows[0].Vector.W = 0.0f;
+        m.Rows[1].Vector.W = 0.0f;
+        m.Rows[2].Vector.W = 0.0f;
+    }
 
     /* 0x0 */ float W;
     /* 0x4 */ t3Vector V;
@@ -390,7 +421,20 @@ public:
     void func_00154480(cBxReplayFrame* data); // writes the state
     void applyImpulse(const t4Vector& pos, const t4Vector& impulse); // PSP name; pos is relative to the centre of mass
 
+    void updateImplicit(); // SSX 3's name: the velocities from the momenta
+    // SSX 3's name: moves the body on by dt, with a force and a torque on it.
+    void stepMotion(float dt, const t4Vector& force, const t4Vector& torque);
+
     // SSX 3's inline functions (PSP names).
+    float getInvM() const { return InvM; }
+    float getM() const { return InvM == 0.0f ? -1.0f : 1.0f / InvM; }
+    float getKineticEnergy() const { return Vel * BodyUnknown50 + AngVel * BodyUnknown60; }
+    void setInvMOI(const t3Matrix& m) { InvMOI = m; }
+    void setP(const t4Vector& p)
+    {
+        BodyUnknown50 = p;
+        Vel = p * InvM;
+    }
     void setL(const t4Vector& l)
     {
         BodyUnknown60 = l;
@@ -424,7 +468,9 @@ public:
     /* 0x20 */ float StopContactSpeed; // PSP name
     /* 0x24 */ float Life;             // PSP name
     /* 0x28 */ float HitFrequency;     // PSP name
-    /* 0x2C */ char StateUnknown2C[0x44];
+    /* 0x2C */ char StateUnknown2C[0x14];
+    /* 0x40 */ t3Matrix InvBodyMOI; // PSP name
+    /* 0x64 */ char StateUnknown64[0xC];
     /* 0x70 */ t4Vector StateUnknown70; // the instance's origin from the body's centre
     /* 0x80 */ int StateUnknown80; // a flag
     /* 0x84 */ char StateUnknown84[0xC];
@@ -445,6 +491,7 @@ public:
     void expire(const bool runscript);
     virtual void loseFocus();
     tPose func_0013E6A0();                      // where the instance is
+    void updateMOI();                           // SSX 3's name: turns the inverse inertia with the body
     void func_0013ED30(const t4Vector& offset); // moves the body, its spheres and its box
     void func_0013EDA8();                       // the hits with the terrain and the instances
     void func_0013F330(cControllerNode* node);  // the hit with another instance
