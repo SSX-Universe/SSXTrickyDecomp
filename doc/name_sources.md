@@ -271,6 +271,7 @@ with a `this` delta (`0xFFAC` = -0x54). The vtable data names each class's overr
 
 The undivided `bx/text_` asm below 0x2C6000 became units: placeholders named by address, or a part of the unit beside it.
 No new names. Each border and its sign: `doc/evidence/text_gap_borders.md`.
+`bx/appman` keeps `cAppMan`'s code from 0x17C530; `cApplication`'s file before it is `tu_0017B748`.
 
 ### Identification pass 1 (2026-12-19): the largest game units
 

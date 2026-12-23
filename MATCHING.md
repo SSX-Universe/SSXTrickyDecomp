@@ -24,7 +24,7 @@ Code matched: 1,056,976 of 2,065,800 bytes (51.17%).
 
 Not counted above: 485 functions (94,496 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 5 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps are parts of libgcc, libstdc++ and libc (see `doc/evidence/libsplit_2CFEB0_end.md`). They count once they are split into files.
 
-**File names:** 205 of 502 source files have a real name, 35 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 262 are placeholders under `src/_Unknown/` (3,110 of the 8,717 functions, awaiting proper splits).
+**File names:** 205 of 503 source files have a real name, 35 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 263 are placeholders under `src/_Unknown/` (3,157 of the 8,717 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -60,11 +60,11 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `fe/fe3dstatemcoverlay` | descriptive | 51 | 7 | 0 | 58 |
 | `_Unknown/tu_00270328` | placeholder | 56 | 0 | 2 | 58 |
 | `_Unknown/tu_00271238` | placeholder | 56 | 0 | 1 | 57 |
-| `bx/appman` |  | 53 | 2 | 3 | 58 |
 | `_Unknown/tu_00157DA0` | placeholder | 48 | 6 | 3 | 57 |
 | `_Unknown/tu_00198810` | placeholder | 51 | 2 | 2 | 55 |
 | `_Unknown/tu_0023B520` | placeholder | 52 | 1 | 5 | 58 |
 | `fe/fe3dscene` | descriptive | 52 | 1 | 7 | 60 |
+| `_Unknown/tu_0017B748` | placeholder | 46 | 1 | 0 | 47 |
 | `render/bxps2tex` |  | 42 | 5 | 1 | 48 |
 | `object/counternode` |  | 45 | 1 | 7 | 53 |
 | `_Unknown/tu_0017E0F8` | placeholder | 41 | 3 | 1 | 45 |
@@ -166,6 +166,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_001864F8` | placeholder | 8 | 0 | 1 | 9 |
 | `_Unknown/tu_00201B50` | placeholder | 6 | 2 | 4 | 12 |
 | `_Unknown/tu_002E3A5C` | placeholder | 8 | 0 | 1 | 9 |
+| `bx/appman` |  | 7 | 1 | 3 | 11 |
 | `intersect/worldsphere` |  | 8 | 0 | 1 | 9 |
 | `realcore/system/ps2/inittmr` |  | 7 | 1 | 0 | 8 |
 | `snd/extern/coda/cmn/mtdecf` |  | 8 | 0 | 0 | 8 |
@@ -1242,6 +1243,60 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2Device::func_0017AA88(tPadDeviceState *)` | Matching | 100.00% | 72 |
 | `cPS2Device::func_0017AA90(int)` | Matching | 100.00% | 40 |
 | `cPS2Device::PadReadImpl(void *)` | Partial | 93.73% | 1288 |
+
+### `_Unknown/tu_0017B748` (placeholder)
+
+46 matching, 1 partial, 0 not started (47 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cApplication::AlsoInitLocale_(int)` | Matching | 100.00% | 128 |
+| `cApplication::CreateModule` | Matching | 100.00% | 536 |
+| `cApplication::InitLocale` | Matching | 100.00% | 112 |
+| `cApplication::InitOnce` | Matching | 100.00% | 336 |
+| `cApplication::Purge` | Matching | 100.00% | 352 |
+| `cApplication::~cApplication(void)` | Matching | 100.00% | 80 |
+| `cUnknown1CAEF8::~cUnknown1CAEF8(void)` | Matching | 100.00% | 32 |
+| `cUnknown1F8C98::~cUnknown1F8C98(void)` | Matching | 100.00% | 32 |
+| `cAppMan::~cAppMan(void)` | Matching | 100.00% | 40 |
+| `global constructors keyed to cApplication::cApplication(cExecutionMan *)` | Matching | 100.00% | 168 |
+| `cApplication::cApplication(cExecutionMan *)` | Matching | 100.00% | 256 |
+| `cApplication type_info function` | Matching | 100.00% | 80 |
+| `cAppMan type_info function` | Matching | 100.00% | 64 |
+| `cApplication::func_0017B848(int)` | Matching | 100.00% | 96 |
+| `cApplication::func_0017B8A8` | Matching | 100.00% | 144 |
+| `cApplication::func_0017B938` | Matching | 100.00% | 56 |
+| `cApplication::func_0017B970` | Matching | 100.00% | 16 |
+| `cApplication::func_0017B980(float)` | Matching | 100.00% | 208 |
+| `func_0017BDF0()` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C118` | Matching | 100.00% | 56 |
+| `func_0017C1D0(void*)` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C2A0` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C2A8` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C2B0` | Matching | 100.00% | 16 |
+| `cApplication::func_0017C2C0` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C2C8` | Matching | 100.00% | 16 |
+| `cApplication::func_0017C2D8` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C2E0` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C2E8` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C2F0` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C2F8` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C300` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C308` | Matching | 100.00% | 16 |
+| `cApplication::func_0017C318` | Matching | 100.00% | 16 |
+| `cApplication::func_0017C328` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C330` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C338` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C340` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C348` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C350(cGame *)` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C358(cFE3D *)` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C360(int)` | Matching | 100.00% | 32 |
+| `cApplication::func_0017C380(int)` | Matching | 100.00% | 32 |
+| `cApplication::func_0017C3A0` | Matching | 100.00% | 8 |
+| `cApplication::func_0017C3A8(int)` | Matching | 100.00% | 32 |
+| `func_0017C4F0(void*)` | Matching | 100.00% | 64 |
+| `cApplication::Init(int, char **)` | Partial | 92.73% | 392 |
 
 ### `_Unknown/tu_0017CC48` (placeholder)
 
@@ -3467,64 +3522,17 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `bx/appman`
 
-53 matching, 2 partial, 3 not started (58 total)
+7 matching, 1 partial, 3 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cApplication::AlsoInitLocale_(int)` | Matching | 100.00% | 128 |
-| `cApplication::CreateModule` | Matching | 100.00% | 536 |
-| `cApplication::InitLocale` | Matching | 100.00% | 112 |
-| `cApplication::InitOnce` | Matching | 100.00% | 336 |
 | `cAppMan::OnVBlankEnd` | Matching | 100.00% | 360 |
-| `cApplication::Purge` | Matching | 100.00% | 352 |
 | `cAppMan::Run(int, char **)` | Matching | 100.00% | 328 |
-| `cApplication::~cApplication(void)` | Matching | 100.00% | 80 |
-| `cUnknown1CAEF8::~cUnknown1CAEF8(void)` | Matching | 100.00% | 32 |
-| `cUnknown1F8C98::~cUnknown1F8C98(void)` | Matching | 100.00% | 32 |
-| `cAppMan::~cAppMan(void)` | Matching | 100.00% | 40 |
-| `global constructors keyed to cApplication::cApplication(cExecutionMan *)` | Matching | 100.00% | 168 |
-| `cApplication::cApplication(cExecutionMan *)` | Matching | 100.00% | 256 |
 | `cAppMan::cAppMan(cExecutionMan *)` | Matching | 100.00% | 64 |
-| `cApplication type_info function` | Matching | 100.00% | 80 |
-| `cAppMan type_info function` | Matching | 100.00% | 64 |
-| `cApplication::func_0017B848(int)` | Matching | 100.00% | 96 |
-| `cApplication::func_0017B8A8` | Matching | 100.00% | 144 |
-| `cApplication::func_0017B938` | Matching | 100.00% | 56 |
-| `cApplication::func_0017B970` | Matching | 100.00% | 16 |
-| `cApplication::func_0017B980(float)` | Matching | 100.00% | 208 |
-| `func_0017BDF0()` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C118` | Matching | 100.00% | 56 |
-| `func_0017C1D0(void*)` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C2A0` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C2A8` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C2B0` | Matching | 100.00% | 16 |
-| `cApplication::func_0017C2C0` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C2C8` | Matching | 100.00% | 16 |
-| `cApplication::func_0017C2D8` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C2E0` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C2E8` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C2F0` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C2F8` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C300` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C308` | Matching | 100.00% | 16 |
-| `cApplication::func_0017C318` | Matching | 100.00% | 16 |
-| `cApplication::func_0017C328` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C330` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C338` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C340` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C348` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C350(cGame *)` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C358(cFE3D *)` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C360(int)` | Matching | 100.00% | 32 |
-| `cApplication::func_0017C380(int)` | Matching | 100.00% | 32 |
-| `cApplication::func_0017C3A0` | Matching | 100.00% | 8 |
-| `cApplication::func_0017C3A8(int)` | Matching | 100.00% | 32 |
-| `func_0017C4F0(void*)` | Matching | 100.00% | 64 |
 | `cAppMan::func_0017C6B8(cLoadModule *)` | Matching | 100.00% | 48 |
 | `cAppMan::func_0017C908` | Matching | 100.00% | 144 |
 | `cAppMan::func_0017C998` | Matching | 100.00% | 64 |
 | `cAppMan::func_0017CB40` | Matching | 100.00% | 96 |
-| `cApplication::Init(int, char **)` | Partial | 92.73% | 392 |
 | `cAppMan::RunModule` | Partial | 26.43% | 544 |
 
 ### `bx/blockman`

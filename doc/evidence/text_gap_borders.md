@@ -138,6 +138,13 @@ from splat's empty functions and are no evidence of a file.
 | 2B7118-2B71D0 | `_Unknown/tu_002B7118` | type info 0x2B7080; per-file inline copy 0x2B70C0 end the file before it | `_Unknown/tu_002B71D0` |
 | 2B79F8-2B7F58 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `_Unknown/tu_002B7F58` (0x2B7EF0 shares class CString with it) |
 
+## `bx/appman` divided at 0x17C530
+
+`cAppMan`'s destructor and type info are there twice (0x17C488 and 0x17C4B0; 0x17CBA0 and 0x17CBC8), and so is the
+per-file copy of `__builtin_delete` (0x17C4F0 and 0x17CC08, the same bytes). GCC writes each of these once per file, after
+the file's functions. The first set ends `cApplication`'s file (0x17B748-0x17C52F, with the static initialiser at
+0x17C1D8), now `_Unknown/tu_0017B748`. `cAppMan`'s own functions follow from 0x17C530 and keep the name `bx/appman`.
+
 ## Parts that join an existing unit
 
 The start of a part that joins the unit after it has its own sign, given in the last column.

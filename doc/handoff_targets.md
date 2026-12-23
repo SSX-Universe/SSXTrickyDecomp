@@ -17,8 +17,8 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 |---|---|---|
 | `ai/boarder` | `_$_14cAIUnknown57B0` | 0x1c |
 | `ai/boarder` | `_$_14cAIUnknown5820` | 0x1c |
-| `bx/appman` | `_$_14cUnknown1CAEF8` | 0x1c |
-| `bx/appman` | `_$_14cUnknown1F8C98` | 0x1c |
+| `_Unknown/tu_0017B748` | `_$_14cUnknown1CAEF8` | 0x1c |
+| `_Unknown/tu_0017B748` | `_$_14cUnknown1F8C98` | 0x1c |
 | `bx/appman` | `func_0017CBA0` | 0x24 |
 | `bx/blockman` | `func_0023D448` | 0xc |
 | `bx/bxobjnode` | `_GLOBAL_$I$gBucketMan` | 0xc |

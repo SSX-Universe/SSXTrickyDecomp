@@ -217,7 +217,8 @@ segments:
       - [0x7a860, cpp, input/input]
       - [0x7b420, cpp, input/ps2pad]
       - [0x7bc40, cpp, _Unknown/tu_0017AD10]
-      - [0x7c748, cpp, bx/appman]
+      - [0x7c748, cpp, _Unknown/tu_0017B748]
+      - [0x7d530, cpp, bx/appman]
       - [0x7dc48, cpp, _Unknown/tu_0017CC48]
       - [0x7df50, cpp, bx/bxobjnode]  # descriptive
       - [0x7f0f8, cpp, _Unknown/tu_0017E0F8]
