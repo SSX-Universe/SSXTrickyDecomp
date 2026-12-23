@@ -20,7 +20,7 @@ void cCruiseControl::update(const tControlCmd& cmd)
 {
     int id = Unknown46C0.getCurrentAnimID(0);
     if (Unknown418 >= 0 && id != 0x221) {
-        setControlState(6);
+        setControlState(CS_FinishLine);
         return;
     }
     func_0011D038(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
@@ -47,7 +47,7 @@ void cCruiseControl::update(const tControlCmd& cmd)
         if (!unknown && Unknown10) {
             moveBrake(0.0f);
             if (Brake.X == 0.0f) {
-                setControlState(0xE);
+                setControlState(CS_Prewind);
                 func_00122D90(1);
                 return;
             }
@@ -238,12 +238,12 @@ void cChangeFakieControl::update(const tControlCmd& cmd)
 {
     int id = Unknown46C0.getCurrentAnimID(0);
     if (id == 0x202) {
-        setControlState(5);
+        setControlState(CS_FakieCruise);
     } else if (id == 0x1FF || id == 0x221) {
         if (cmd.CruiseCmd.Unknown2) {
-            setControlState(0xE);
+            setControlState(CS_Prewind);
         } else {
-            setControlState(3);
+            setControlState(CS_Cruise);
         }
     }
     setupLean(cmd.CruiseCmd.getUnknown5());
@@ -284,9 +284,9 @@ void cBumpControl::update(const tControlCmd& cmd)
         rotateOrientation(Unknown1A0, Unknown0C - angle);
         Unknown0C = angle;
     } else if (cmd.CruiseCmd.Unknown2) {
-        setControlState(0xE);
+        setControlState(CS_Prewind);
     } else {
-        setControlState(3);
+        setControlState(CS_Cruise);
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
@@ -356,7 +356,7 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
             }
         }
     } else if (id == 0x1FF || id == 0x221) {
-        setControlState(3);
+        setControlState(CS_Cruise);
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
@@ -426,12 +426,12 @@ void cLandHardControl::update(const tControlCmd& cmd)
     int id = Unknown46C0.getCurrentAnimID(0);
     if (id == 0x1FF) {
         if (cmd.CruiseCmd.Unknown2) {
-            setControlState(0xE);
+            setControlState(CS_Prewind);
         } else {
-            setControlState(3);
+            setControlState(CS_Cruise);
         }
     } else if (id == 0x202) {
-        setControlState(5);
+        setControlState(CS_FakieCruise);
     }
     if (Velocity * Unknown180 < 0.0f) {
         setupLean(-cmd.CruiseCmd.getUnknown5());
@@ -502,9 +502,9 @@ void cLandNormalControl::update(const tControlCmd& cmd)
 {
     if (cLandNormalControlState::Unknown08 <= Unknown208.X) {
         if (cmd.CruiseCmd.Unknown2) {
-            setControlState(0xE);
+            setControlState(CS_Prewind);
         } else {
-            setControlState(3);
+            setControlState(CS_Cruise);
         }
     }
     if (!cmd.CruiseCmd.Unknown2) {
@@ -569,7 +569,7 @@ void cPrewindControl::update(const tControlCmd& cmd)
         cPrewindControlState::Unknown08 = 1;
         if (Unknown220.X == 0.0f && Unknown22C.X == 0.0f) {
             Unknown46C0.play(0x1FF, 0, 5);
-            setControlState(3);
+            setControlState(CS_Cruise);
             return;
         }
     } else if (!cmd.CruiseCmd.Unknown1) {
@@ -594,7 +594,7 @@ void cPrewindControl::update(const tControlCmd& cmd)
             }
         }
         playPrewindAnim();
-        setControlState(0xA);
+        setControlState(CS_Jump);
         return;
     } else {
         func_0011D038(cmd.CruiseCmd.Unknown3, false);

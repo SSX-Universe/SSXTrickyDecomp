@@ -180,7 +180,7 @@ void cRailSlideMotion::resolve()
         spin.Unknown76C = 0.0f;
         spin.Unknown770 = 0.0f;
         spin.Unknown58 = 0;
-        setControlState(0x10);
+        setControlState(CS_Spin);
     } else {
         Unknown470.sphMask = 3;
         checkObjectCollisions();

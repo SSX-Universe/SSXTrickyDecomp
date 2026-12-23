@@ -39,7 +39,7 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
             spin.cSpinControlState::Unknown76C = 0.0f;
             spin.cSpinControlState::Unknown770 = 0.0f;
             spin.Unknown58 = 0;
-            setControlState(0x10);
+            setControlState(CS_Spin);
         }
     } else if (isPressed) {
         Lean.RateSlide(0.0f, 4.0f);
@@ -490,8 +490,8 @@ int cSpinControl::startGrabSpin(const tControlCmd& cmd)
             Unknown46C0.play(0x22B, 0, 5);
         }
         flagEventBoostPowerUp(Unknown5820.evLateSpin(Unknown1B4));
-        setControlState(1);
-        setControlState(0x10);
+        setControlState(CS_Void);
+        setControlState(CS_Spin);
         return 1;
     }
     return 0;
