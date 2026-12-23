@@ -5380,6 +5380,7 @@ __tf9cMenuItem = 0x0018E798; // type:func
 _vt$9cMenuItem = 0x00389E80;
 __tf14cMeshAnimFrame = 0x001CB9F0; // type:func
 _$_10cAnimFrame = 0x001CBA40; //type:func
+__10cAnimFrame = 0x001CBA68; //type:func
 _vt$14cMeshAnimFrame = 0x00391AF8;
 __tf18cMeshAnimNodeState = 0x0014A818; // type:func
 __tf8cMidiSys = 0x00222908; // type:func
