@@ -196,6 +196,7 @@ porting, not copying.
 | `propose_splits.py`, `merge_unknown.py` | Place `_Unknown` units into real files on evidence | Early |
 | `find_candidates.py` | List named functions with no C++, smallest first | Early |
 | `check_strings.py` | Compare string literals with retail (objdiff doesn't) | Early |
+| `check_jumptables.py` | Compare switch jump tables with retail: wrong `case` labels, which objdiff does not show | Early |
 | `tools/decomp_server`, `agent_client.py`, `review_queue.py`, `claim_tasks.py` | Task server, agent client and review queue | When agents start |
 | `psp_class.py`, `psp_disasm.py` and the other `psp_*` | Names and layouts from the SSX On Tour PSP debug build | Later: a name from there is two games removed from Tricky |
 
