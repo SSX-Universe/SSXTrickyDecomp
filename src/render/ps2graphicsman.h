@@ -126,6 +126,14 @@ struct tRGB {
         G = g;
         B = b;
     }
+    // Retail copies by-value arguments channel by channel, and block-copies the last class argument a second time;
+    // without this constructor there is only the block copy.
+    tRGB(const tRGB& c)
+    {
+        R = c.R;
+        G = c.G;
+        B = c.B;
+    }
     float& operator[](int channel) { return (&R)[channel]; }
     /* 0x00 */ float R;
     /* 0x04 */ float G;
