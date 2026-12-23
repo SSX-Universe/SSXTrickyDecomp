@@ -4,21 +4,21 @@
 #include "sndmix.h"
 #endif
 
-INCLUDE_ASM("snd/mix/sinitut", func_002E15C0);
+INCLUDE_ASM("snd/mix/sinitut", MIXI_initunpackmt);
 #ifdef SKIP_ASM
-void func_002E15C0(void)
+void MIXI_initunpackmt(void)
 {
-    D_00358CB8.filterunpackinit[2][0] = func_002E1760;
-    D_00358CB8.filterunpacksize[2][0] = 0xD6C;
-    D_00358CB8.filterunpackinit[2][2] = func_002E1968;
-    D_00358CB8.filterunpacksize[2][2] = 0xD78;
+    sndmix.filterunpackinit[9] = SFILTER_unpackmtfinit;
+    sndmix.filterunpacksize[9] = 0xD6C;
+    sndmix.filterunpackinit[11] = SFILTER_unpackmtpfinit;
+    sndmix.filterunpacksize[11] = 0xD78;
 }
 #endif
 
-INCLUDE_ASM("snd/mix/sinitut", func_002E15F8);
+INCLUDE_ASM("snd/mix/sinitut", SFILTER_unpackgetframemtf);
 #ifdef SKIP_ASM
-int func_002E15F8(void* state)
+int SFILTER_unpackgetframemtf(void* pstate)
 {
-    return static_cast<UnpackUTState*>(state)->curframe;
+    return ((UNPACKMTFSTATE*)pstate)->curframe;
 }
 #endif

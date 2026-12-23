@@ -4,7 +4,71 @@
 #include "sndmix.h"
 #endif
 
-INCLUDE_ASM("snd/mix/sfclip", func_002E4300);
+INCLUDE_ASM("snd/mix/sfclip", SFILTER_clip);
+#ifdef SKIP_ASM
+// Clips samples and scales them: pulls the input from the node feeding it, if any, passing on a result of 0 or less;
+// each sample is clamped to the node's range and multiplied by the gain >> 7, four at a time.
+int SFILTER_clip(void* pstate, int frames, short* psrc, short* pdst, int requester)
+{
+    CLIPSTATE* clipper = (CLIPSTATE*)pstate;
+    int i;
+    short* sp;
+    short* dp;
+    int framesIn;
+
+    if (clipper->sfn.pfnnext != 0) {
+        framesIn = clipper->sfn.pfnnext->filterfn(clipper->sfn.pfnnext, frames, pdst, psrc, clipper->sfn.requester);
+        if (framesIn <= 0) {
+            return framesIn;
+        }
+    }
+    sp = psrc;
+    dp = pdst;
+    for (i = 0; i < frames; i += 4) {
+        int sample0, sample1, sample2, sample3;
+        short clipped0, clipped1, clipped2, clipped3;
+        sample0 = sp[0];
+        if (sample0 > clipper->Max[0]) {
+            clipped0 = clipper->Max[0];
+        } else if (sample0 < clipper->Min[0]) {
+            clipped0 = clipper->Min[0];
+        } else {
+            clipped0 = sample0;
+        }
+        sample1 = sp[1];
+        if (sample1 > clipper->Max[0]) {
+            clipped1 = clipper->Max[0];
+        } else if (sample1 < clipper->Min[0]) {
+            clipped1 = clipper->Min[0];
+        } else {
+            clipped1 = sample1;
+        }
+        sample2 = sp[2];
+        if (sample2 > clipper->Max[0]) {
+            clipped2 = clipper->Max[0];
+        } else if (sample2 < clipper->Min[0]) {
+            clipped2 = clipper->Min[0];
+        } else {
+            clipped2 = sample2;
+        }
+        sample3 = sp[3];
+        if (sample3 > clipper->Max[0]) {
+            clipped3 = clipper->Max[0];
+        } else if (sample3 < clipper->Min[0]) {
+            clipped3 = clipper->Min[0];
+        } else {
+            clipped3 = sample3;
+        }
+        dp[0] = clipped0 * clipper->Gain[0] >> 7;
+        dp[1] = clipped1 * clipper->Gain[0] >> 7;
+        dp[2] = clipped2 * clipper->Gain[0] >> 7;
+        dp[3] = clipped3 * clipper->Gain[0] >> 7;
+        sp += 4;
+        dp += 4;
+    }
+    return frames;
+}
+#endif
 
 INCLUDE_ASM("snd/mix/sfclip", SFILTER_clipsetlevel);
 #ifdef SKIP_ASM
@@ -28,6 +92,6 @@ INCLUDE_ASM("snd/mix/sfclip", SFILTER_clipinit);
 #ifdef SKIP_ASM
 void SFILTER_clipinit(CLIPSTATE* state)
 {
-    state->filterfn = func_002E4300;
+    state->sfn.filterfn = SFILTER_clip;
 }
 #endif

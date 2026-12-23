@@ -2,22 +2,48 @@
 
 #ifdef SKIP_ASM
 #include "sndmix.h"
+#include "snd_internal.h"
 #endif
 
-INCLUDE_ASM("snd/mix/suplf", func_002E1AF0);
-
-INCLUDE_ASM("snd/mix/suplf", func_002E1BA8);
+INCLUDE_ASM("snd/mix/suplf", SFILTER_unpacklf);
 #ifdef SKIP_ASM
-// 33.8%, see doc/problematic_functions.md
-void func_002E1BA8(void* state, UNPACKINITPARAMS* params)
+// Reads looped 16-bit PCM.
+int SFILTER_unpacklf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
-    UNPACKLFSTATE* unpack = static_cast<UNPACKLFSTATE*>(state);
-    unpack->filterfn = func_002E1AF0;
-    unpack->psample = params->psample;
-    unpack->curframe = 0;
-    unpack->sustainstart = params->sustainstart;
-    unpack->sustainend = params->sustainend;
-    unpack->bits16 = params->bits16;
-    params->unpackgetframe = func_002E1AE8;
+    UNPACKLFSTATE* pups = (UNPACKLFSTATE*)pstate;
+    int frames;
+
+    while (framestoup > 0) {
+        frames = pups->sustainend - pups->curframe + 1;
+        if (framestoup < frames) {
+            frames = framestoup;
+        }
+        if (pups->bits16 != 0) {
+            func_002DECAC(pdst, pups->psample + pups->curframe, frames * 2);
+        }
+        pdst += frames;
+        pups->curframe += frames;
+        framestoup -= frames;
+        if (pups->curframe > pups->sustainend) {
+            pups->curframe = pups->sustainstart;
+        }
+    }
+    return 1;
+}
+#endif
+
+INCLUDE_ASM("snd/mix/suplf", SFILTER_unpacklfinit);
+#ifdef SKIP_ASM
+void SFILTER_unpacklfinit(void* pstate, UNPACKINITPARAMS* pupip)
+{
+    UNPACKLFSTATE* pups = (UNPACKLFSTATE*)pstate;
+
+    pups->sfn.filterfn = SFILTER_unpacklf;
+    pups->psample = (short*)pupip->psample;
+    pups->curframe = 0;
+    pups->sustainstart = pupip->sustainstart;
+    pups->sustainend = pupip->sustainend;
+    pups->bits16 = pupip->bits16;
+    pupip->unpackgetframe = SFILTER_unpacklfgetframe;
 }
 #endif

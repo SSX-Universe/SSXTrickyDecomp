@@ -1,3 +1,19 @@
 #include "common.h"
 
-INCLUDE_ASM("snd/mix/smixfram", func_002E1030);
+#ifdef SKIP_ASM
+#include "sndmix.h"
+#include "snd_internal.h"
+#endif
+
+INCLUDE_ASM("snd/mix/smixfram", MIX_getframe);
+#ifdef SKIP_ASM
+int MIX_getframe(int voice)
+{
+    SNDMIXVOICE* psmv = &sndmix.smv[voice];
+
+    if (psmv->unpackgetframe != 0) {
+        return psmv->unpackgetframe(psmv->pups);
+    }
+    return -1;
+}
+#endif

@@ -108,7 +108,8 @@ struct SoundChannel {
 struct SoundGlobals {
     /* 0x000 */ char Unknown00[0x24];
     /* 0x024 */ unsigned short maxbanks;
-    /* 0x026 */ char Unknown26[5];
+    /* 0x026 */ unsigned short outputrate;
+    /* 0x028 */ char Unknown28[3];
     /* 0x02B */ unsigned char voicesiopcpu;
     /* 0x02C */ unsigned char voicesspu;
     /* 0x02D */ char Unknown2D[0x37 - 0x2D];
@@ -127,7 +128,8 @@ struct SoundGlobals {
     /* 0x1DA */ char Unknown1DA[2];
     /* 0x1DC */ signed char numserverclients100hz;
     /* 0x1DD */ signed char numserverclients;
-    /* 0x1DE */ char Unknown1DE[2];
+    /* 0x1DE */ char Unknown1DE;
+    /* 0x1DF */ unsigned char Unknown1DF; // the CPU byte the mixer's decoders and resampler get
     /* 0x1E0 */ short voicestotal;
     /* 0x1E2 */ char Unknown1E2[2];
     /* 0x1E4 */ unsigned int audiotick; // counts the 100 Hz server's runs
@@ -288,6 +290,8 @@ int SNDVOICEI_isreserved(int voice, int count);
 int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end);
 void SNDVOICEI_free(int voice);
 int SNDVOICEI_get(int handle);
+int SNDDRV_getmastervoice(int voice);
+int SNDDRV_getsamplechan(int voice);
 void iSNDcalcvol(int channel);
 int iSNDdetunetolinear(int detune);
 void iSNDcalcpitch(int key);

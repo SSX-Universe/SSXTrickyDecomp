@@ -38,6 +38,7 @@ int SNDI_gettag(SNDTAGINFO* info)
 }
 #endif
 
-void func_002E00D8()
+// An empty stub on the PS2, as in SSX 3.
+void SNDMIX_setmasterlowpass(float ratio)
 {
 }
