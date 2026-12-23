@@ -561,34 +561,29 @@ void cPrewindControl::gainFocus(int previous)
 
 INCLUDE_ASM("_Unknown/tu_00102FB0", update__15cPrewindControlRC11tControlCmd);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 void cPrewindControl::update(const tControlCmd& cmd)
 {
     if (Unknown1DC == 0 && (cmd.CruiseCmd.Unknown2 || cPrewindControlState::Unknown08 || Unknown418 >= 0)) {
-        cBoarder* rider = this;
-        rider->Unknown220.RateSlide(0.0f, 2.000505f);
-        rider->Unknown22C.RateSlide(0.0f, 2.000505f);
+        Unknown220.RateSlide(0.0f, 2.000505f);
+        Unknown22C.RateSlide(0.0f, 2.000505f);
         cPrewindControlState::Unknown08 = 1;
-        if (rider->Unknown220.X == 0.0f && rider->Unknown22C.X == 0.0f) {
-            rider->Unknown46C0.func_0015FCF8(0x1FF, 0, 5);
+        if (Unknown220.X == 0.0f && Unknown22C.X == 0.0f) {
+            Unknown46C0.func_0015FCF8(0x1FF, 0, 5);
             func_0011F608(3);
             return;
         }
     } else if (!cmd.CruiseCmd.Unknown1) {
-        cBoarder* rider = this;
-        rider->Unknown208.RateSlide(0.0f, 13.333333f);
-        float spin = EA::Math::fAbs(rider->Unknown220.X);
-        float flip = EA::Math::fAbs(rider->Unknown22C.X);
-        rider->Unknown1C8 = rider->Unknown208.X;
+        Unknown208.RateSlide(0.0f, 13.333333f);
+        Unknown1C8 = Unknown208.X;
+        float spin = EA::Math::fAbs(Unknown220.X);
+        float flip = EA::Math::fAbs(Unknown22C.X);
         if (spin < 0.2f) {
-            tBoarderValue& value = rider->Unknown220;
-            value.clear();
-            spin = value.Y;
+            Unknown220.clear();
+            spin = 0.0f;
         }
         if (flip < 0.2f) {
-            tBoarderValue& value = rider->Unknown22C;
-            value.clear();
-            flip = value.Y;
+            Unknown22C.clear();
+            flip = 0.0f;
         }
         if (spin != 0.0f || flip != 0.0f) {
             float angle = EA::Math::fATan2(flip, spin);

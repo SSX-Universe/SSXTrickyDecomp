@@ -420,6 +420,8 @@ int cFE3DCameraCombined::unknownSlot28()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3danim", D_003AA900);
+
 INCLUDE_RODATA("fe/fe3danim", D_003AA918);
 
 INCLUDE_RODATA("fe/fe3danim", D_003AA938);

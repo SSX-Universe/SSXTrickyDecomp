@@ -517,6 +517,8 @@ void cCrowdSys::CROWD_Update()
 }
 #endif
 
+INCLUDE_RODATA("sound/crowdsys", D_0039FBC8);
+
 INCLUDE_RODATA("sound/crowdsys", D_0039FBD8);
 
 INCLUDE_ASM("sound/crowdsys", CROWD_Init__9cCrowdSysPCcT1ii);

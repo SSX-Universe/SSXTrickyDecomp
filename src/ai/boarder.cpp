@@ -1,8 +1,5 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
-#ifdef SKIP_ASM
-#pragma implementation "boarder.h"
-#endif
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
 #include "bx/bxutil.h"
@@ -1046,6 +1043,8 @@ static inline int isEventOver(int previous, int current, int type)
     return ((~current & previous) >> type) & 1;
 }
 
+INCLUDE_RODATA("ai/boarder", D_00365FC0);
+
 INCLUDE_ASM("ai/boarder", func_0011A348__8cBoarderP14tPathEventNode);
 #ifdef SKIP_ASM
 void cBoarder::func_0011A348(tPathEventNode* event)
@@ -1855,7 +1854,6 @@ void cBoarder::func_0011D438()
 
 INCLUDE_ASM("ai/boarder", func_0011D4E8__8cBoarder);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
 // Every 18 ticks, picks how the rider leans (the third animation layer) from his speed and the direction he moves in.
 void cBoarder::func_0011D4E8()
 {
@@ -1877,14 +1875,14 @@ void cBoarder::func_0011D4E8()
             }
         }
     } else {
-        float forward = Unknown150 * getRow(Unknown4AA0, 1);
+        float forward = Unknown150 * Unknown4AA0.getYAxis();
         if (speed < 833.3333f) {
             id = forward < 0.0f ? 0x2F1 : 0x2F4;
         } else {
-            float side = Unknown150 * getRow(Unknown4AA0, 0);
-            float up = Unknown150 * getRow(Unknown4AA0, 2);
-            float sideSize = fabsf(side);
-            float upSize = fabsf(up);
+            float side = Unknown150 * Unknown4AA0.getXAxis();
+            float up = Unknown150 * Unknown4AA0.getZAxis();
+            float sideSize = EA::Math::fAbs(side);
+            float upSize = EA::Math::fAbs(up);
             if (sideSize < upSize && upSize > 611.1111f) {
                 id = up < 0.0f ? 0x2F8 : 0x2F3;
             } else if (sideSize > 416.66666f) {
@@ -2995,44 +2993,19 @@ cBoarderState::cBoarderState()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00122FC8__Fv);
-#ifdef SKIP_ASM
-int func_00122FC8()
-{
-    return 0;
-}
-#endif
+INCLUDE_ASM("ai/boarder", func_00122FC8__13cBoarderCache);
 
-INCLUDE_ASM("ai/boarder", func_00122FD0__Fv);
-#ifdef SKIP_ASM
-int func_00122FD0()
-{
-    return 0;
-}
-#endif
+INCLUDE_ASM("ai/boarder", func_00122FD0__13cBoarderCache);
 
-void func_00122FD8()
-{
-}
+INCLUDE_ASM("ai/boarder", func_00122FD8__13cBoarderCache);
 
-void func_00122FE0()
-{
-}
+INCLUDE_ASM("ai/boarder", func_00122FE0__13cBoarderCache);
 
-void func_00122FE8()
-{
-}
+INCLUDE_ASM("ai/boarder", func_00122FE8__13cBoarderCache);
 
-void func_00122FF0()
-{
-}
+INCLUDE_ASM("ai/boarder", func_00122FF0__13cBoarderCache);
 
 INCLUDE_ASM("ai/boarder", _$_13cBoarderCache);
-#ifdef SKIP_ASM
-cBoarderCache::~cBoarderCache()
-{
-}
-#endif
 
 INCLUDE_RODATA("ai/boarder", D_00367C60);
 

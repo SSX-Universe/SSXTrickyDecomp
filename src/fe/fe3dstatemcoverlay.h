@@ -6,19 +6,10 @@
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dtextentry.h"
 #include "_Unknown/tu_00268940.h"
+#include "_Unknown/tu_0026CDC8.h"
 #include "main/gamedata.h"
 #include "main/memcard.h"
 #include "replay/replay.h"
-
-class tFE3DUnknown74;
-int func_0026CDE8(const int* message);
-int func_0026CDF8(const int* message);
-int func_0026CE08(const tFE3DUnknown74* record);
-int func_0026CE30(const tFE3DUnknown74* message);
-int func_0026CE68(const int* message);
-int func_0026CE78(const int* message);
-int func_0026CE88(const int* message);
-void func_002B0F68(cFE3DWidget* widget, int id);
 
 // The memory card overlay screen (RTTI: derived from cFE3DState and cMCOverlayManager, which holds the first 0x42C
 // bytes; the constructor at 0x28F260 places the front-end state at 0x42C). Size 0x2C84.
@@ -95,6 +86,5 @@ inline cFE3DWidget* getWidget(cFE3DState* state, int id)
 
 extern int D_00348028;
 extern const int D_003AE51C;
-void func_002B0FB8(cFE3DWidget* text, const char* string);
 
 #endif

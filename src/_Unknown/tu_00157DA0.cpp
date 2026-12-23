@@ -9,16 +9,16 @@
 #include "math/eamath.h"
 #include <stdio.h>
 
-extern const char* D_003258B0[];
 extern tAnimKey D_0039E468;
 extern tAnimKey D_003BC530[0x584];
 extern int D_003BDB40[0x584];
 extern const char D_00321190[]; // "data/char/anm.big"
-extern char* D_003242A0[0x584];
 
 int bxStringHash(char* name);
 
 #endif
+
+#include "_Unknown/tu_00157DA0_data.inc"
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", __12tAnimMemBank);
 #ifdef SKIP_ASM
@@ -1218,8 +1218,3 @@ cBoarderSequence* tSkelSequenceList::func_0015A700()
 #endif
 
 INCLUDE_RODATA("_Unknown/tu_00157DA0", _vt$16cBoarderSequence);
-
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
-#include "_Unknown/tu_00157DA0_data.inc"
-#include "_Unknown/tu_00157DA0_names.inc"

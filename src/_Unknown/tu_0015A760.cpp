@@ -117,3 +117,6 @@ INCLUDE_ASM("_Unknown/tu_0015A760", func_0015ACD8);
 
 INCLUDE_RODATA("_Unknown/tu_0015A760", D_003790B8);
 
+INCLUDE_ASM("_Unknown/tu_0015A760", __tf21cBoarderSequenceState);
+
+INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AD68);

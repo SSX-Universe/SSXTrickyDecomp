@@ -112,26 +112,20 @@ void cGateLaunchControl::gainFocus(int previous)
 
 INCLUDE_ASM("_Unknown/tu_00105DC0", update__18cGateLaunchControlRC11tControlCmd);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
 void cGateLaunchControl::update(const tControlCmd& cmd)
 {
     Unknown238.update();
-    cBoarder* rider = this;
     if (~Unknown150 == 0.0f) {
-        if (rider->Unknown46C0.func_0015FDE0(2, 0) <= rider->Unknown238.X) {
-            cBoarder* mover = this;
-            mover->Unknown150 = mover->Unknown180 *
-                ((mover->Unknown464->Unknown0E[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * mover->Unknown1C8);
+        if (Unknown238.X >= Unknown46C0.func_0015FDE0(2, 0)) {
+            Unknown150 = Unknown180 * ((Unknown464->Unknown0E[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * Unknown1C8);
             func_0011F610(2);
         }
-        rider = this;
     }
-    if (rider->Unknown238.X == 1.0f) {
-        if (rider->Unknown424 != 2) {
-            rider->func_0011F610(2);
-            rider = this;
+    if (Unknown238.X == 1.0f) {
+        if (Unknown424 != 2) {
+            func_0011F610(2);
         }
-        rider->Unknown46C0.func_0015FCF8(0x1FD, 0, 5);
+        Unknown46C0.func_0015FCF8(0x1FD, 0, 5);
         func_0011F608(7);
     }
     Unknown1C0 = func_0011E9D8();

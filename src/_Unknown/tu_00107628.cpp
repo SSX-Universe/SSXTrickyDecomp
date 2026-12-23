@@ -41,3 +41,6 @@ void cRailSlideControl::func_00107628()
     cRailSlideControlState::Unknown08 = 0;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00107628", D_00361A28);
+

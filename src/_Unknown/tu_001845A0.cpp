@@ -28,6 +28,8 @@ void cStartScreenSingle::func_00182068()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_001845A0", D_003877C0);
+
 INCLUDE_ASM("_Unknown/tu_001845A0", unknownSlot5__18cStartScreenSingle);
 #ifdef SKIP_ASM
 void cStartScreenSingle::unknownSlot5()
@@ -519,6 +521,8 @@ void cStartScreenSingle::unknownSlot7()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001845A0", _GLOBAL_$I$func_00182068__18cStartScreenSingle);
+
+INCLUDE_RODATA("_Unknown/tu_001845A0", D_00387950);
 
 INCLUDE_ASM("_Unknown/tu_001845A0", __tf18cStartScreenSingle);
 

@@ -41,6 +41,8 @@ struct tAIUnknown335260 {
 extern tAIUnknown335260 D_00335260[4];
 #endif
 
+#include "_Unknown/tu_00169E38_data.inc"
+
 INCLUDE_ASM("_Unknown/tu_00169E38", __14cUnknown169E38);
 #ifdef SKIP_ASM
 cUnknown169E38::cUnknown169E38()
@@ -1053,20 +1055,11 @@ int tAIUnknownTable::func_0016B8E0(int course)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B960__FPv);
-// The unit's .data, at the end of the file (doc/data_sections.md).
-#include "_Unknown/tu_00167208.h"
 
-bool D_00335258 = true;
-tAIUnknown335260 D_00335260[4] = {
-    { 2, { 3, 5, 16 } },
-    { 2, { 0, 11, 16 } },
-    { 2, { 4, 8, 16 } },
-    { 3, { 6, 12, 15 } },
-};
-int D_003352A0 = 0;
-bool D_003352A4 = false;
-bool D_003352A8 = false;
-int D_003352AC = 0;
-int D_003352B0 = 0;
-cAggressionManager* D_003352B4 = 0;
-int D_003352B8[1] = { 0 };
+INCLUDE_RODATA("_Unknown/tu_00169E38", D_0037ECE0);
+
+INCLUDE_RODATA("_Unknown/tu_00169E38", D_0037ED20);
+
+INCLUDE_RODATA("_Unknown/tu_00169E38", D_0037ED24);
+
+INCLUDE_RODATA("_Unknown/tu_00169E38", D_0037ED28);

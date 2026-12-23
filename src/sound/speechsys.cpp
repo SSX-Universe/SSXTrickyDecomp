@@ -10,6 +10,10 @@
 #include "sound/controller.h"
 
 
+INCLUDE_RODATA("sound/speechsys", D_003A0388);
+
+INCLUDE_RODATA("sound/speechsys", D_003A0398);
+
 INCLUDE_ASM("sound/speechsys", LoadSpeechBank__FPCcPv);
 #ifdef SKIP_ASM
 cSpeechBank* LoadSpeechBank(const char* name, void* data)

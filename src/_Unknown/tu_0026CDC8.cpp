@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "_Unknown/tu_0026CDC8.h"
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
 #include "input/padcache.h"

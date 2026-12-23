@@ -166,5 +166,7 @@ void cAirMotion::resolve()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00108378", D_003625B8);
+
 INCLUDE_RODATA("_Unknown/tu_00108378", D_003625C8);
 

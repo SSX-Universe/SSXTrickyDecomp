@@ -393,7 +393,6 @@ float func_001741D0(float angle, float centre) { return minradian(angle - centre
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00174238__9cBxCamera);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
 // Moves the view (Unknown42C) towards where the camera wants it (Unknown484), or puts it there.
 void cBxCamera::func_00174238()
 {
@@ -409,12 +408,15 @@ void cBxCamera::func_00174238()
         } else {
             Unknown4DC = Unknown484.Unknown00;
         }
+        // How long the position takes, as `frames` is for the angles. A local because retail divides 1.0 by it at run time
+        // (div.s at 0x001743E4); the compiler folds a literal.
+        float positionFrames = 1.0f;
         float frames = Unknown484.Unknown48;
         if (frames < 50.0f && Unknown020 > 0.0f) {
             frames = Unknown020 * 20.0f + 10.0f;
         }
         if (Unknown00C < 3) {
-            Unknown42C.Unknown00 += divided(target - Unknown42C.Unknown00, 1.0f);
+            Unknown42C.Unknown00 += divided(target - Unknown42C.Unknown00, positionFrames);
         }
         if (Unknown484.Unknown30) {
             if (Unknown020 > 0.0f) {
