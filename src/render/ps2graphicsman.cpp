@@ -3017,6 +3017,62 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, const tMaterialBlockRe
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixiP8t4Matrix);
+#ifdef SKIP_ASM
+// Shows the strip buffer that was updated last, then queues the grid: the instance's matrix, the texture's and a call to the
+// current strip buffer.
+void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix)
+{
+    int update = m_bUpdate;
+    Unknown54->Unknown10 = m_pGfxMan->Unknown6C4;
+    if (update) {
+        m_bUpdate = 0;
+        m_ActiveHandle = (m_ActiveHandle + 1) & 1;
+    }
+    m_pGfxMan->ComputeNetMatrix();
+    tDrawState* state = m_pGfxMan->mCurrentDrawState;
+    if (state->Unknown10 != 5 || state->Unknown00 != 0) {
+        state->Unknown10 = 5;
+        state->Unknown00 = 0;
+        m_pGfxMan->mDrawStateDirty = true;
+    }
+    m_pGfxMan->func_001E9418(3);
+    m_pGfxMan->SetTexture(texture, 0);
+    unsigned long* start = m_pGfxMan->VifPtr;
+    const unsigned long* matrix = reinterpret_cast<const unsigned long*>(instanceMatrix);
+    const unsigned long* uvMatrix = reinterpret_cast<const unsigned long*>(textureMatrix);
+    start[0] = 0x1000000C;
+    start[1] = 0;
+    start[2] = 0;
+    start[3] = 0x6C0B800000000000;
+    start[4] = matrix[0];
+    start[5] = matrix[1];
+    start[6] = matrix[2];
+    start[7] = matrix[3];
+    start[8] = matrix[4];
+    start[9] = matrix[5];
+    start[10] = matrix[6];
+    start[11] = matrix[7];
+    start[12] = uvMatrix[0];
+    start[13] = uvMatrix[1];
+    start[14] = uvMatrix[2];
+    start[15] = uvMatrix[3];
+    start[16] = uvMatrix[4];
+    start[17] = uvMatrix[5];
+    start[18] = uvMatrix[8];
+    start[19] = uvMatrix[9];
+    start[20] = uvMatrix[10];
+    start[21] = uvMatrix[11];
+    start[22] = uvMatrix[12];
+    start[23] = uvMatrix[13];
+    start[24] = uvMatrix[14];
+    start[25] = uvMatrix[15];
+    start[26] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(Packets[m_ActiveHandle])) << 32 | 0x50000000;
+    start[27] = 0;
+    unsigned long* end = start + 28;
+    m_pGfxMan->VifPtr = end + 2;
+    m_pGfxMan->AddDMAToWorld(start, end, false);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetPacketSize__12cPS2GridMeshii);
 #ifdef SKIP_ASM
