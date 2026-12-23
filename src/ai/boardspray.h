@@ -48,9 +48,13 @@ public:
 
 // One particle of the second ring (unnamed). Size 0xA0.
 struct tBoardSprayParticle1C20 {
-    /* 0x00 */ t2Vector Unknown00[4];
-    /* 0x20 */ t2Vector Unknown20[4];
-    /* 0x40 */ char Unknown40[0x60];
+    /* 0x00 */ t4Vector Unknown00[4]; // the points across the trail
+    /* 0x40 */ t4Vector Unknown40[4]; // their velocities
+    /* 0x80 */ tBoarderRenderVector Unknown80; // the colour, alpha first
+    /* 0x90 */ float Unknown90; // where its texture is along the trail
+    /* 0x94 */ float Unknown94;
+    /* 0x98 */ char Unknown98[4];
+    /* 0x9C */ int Unknown9C;
 };
 
 class cAIUnknown3E0Part1C20 {
@@ -59,12 +63,19 @@ public:
     void func_0012FED8(); // empties the ring
     void func_0012FEF0(cBoarder* boarder);
     void func_00130B98();
+    // Adds a particle of about this colour.
+    void func_00130960(const tBoarderRenderVector& colour, int arg);
+    // Lays out the points and velocities of the next particle.
+    void func_001306B0(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
+                       const t4Vector& velocity, float width, float alpha);
 
     /* 0x0000 */ int Unknown0000;
     /* 0x0004 */ int Unknown0004;
-    /* 0x0008 */ char Unknown0008[0x28];
-    /* 0x0030 */ int Unknown0030;
-    /* 0x0034 */ char Unknown0034[0x1C];
+    /* 0x0008 */ char Unknown0008[0x18];
+    /* 0x0020 */ t4Vector Unknown0020;
+    /* 0x0030 */ float Unknown0030; // wanders between -0.3 and 0.3
+    /* 0x0034 */ char Unknown0034[0xC];
+    /* 0x0040 */ t4Vector Unknown0040;
     /* 0x0050 */ int Unknown0050;
     /* 0x0054 */ int Unknown0054;
     /* 0x0058 */ char Unknown0058[8];
@@ -159,34 +170,37 @@ public:
     /* 0x1984 */ char Unknown1984[0xC];
 };
 
-// A strip of 25 points across, thrown up from the board (unnamed). Size 0x3C0.
+// A strip of 25 points along each of the board's edges, five of them (unnamed). Size 0x3C0.
 struct tBoardSprayStrip {
     tBoardSprayStrip() {}
 
-    /* 0x000 */ t4Vector Left[25];  // the two edges
-    /* 0x190 */ t4Vector Right[25];
-    /* 0x320 */ t4Vector Position; // where it was thrown up
-    /* 0x330 */ t4Vector Velocity;
-    /* 0x340 */ float Alpha[25];
-    /* 0x3A4 */ tBoarderRenderVector Colour;
-    /* 0x3B4 */ int NumPoints;
-    /* 0x3B8 */ float Unknown3B8; // its age
-    /* 0x3BC */ float Unknown3BC;
+    /* 0x000 */ t4Vector Unknown000[25]; // where the points started, from Unknown320
+    /* 0x190 */ t4Vector Unknown190[25]; // their velocities
+    /* 0x320 */ t4Vector Unknown320;
+    /* 0x330 */ t4Vector Unknown330; // the velocity of the whole strip
+    /* 0x340 */ float Unknown340[25]; // the alpha of each point
+    /* 0x3A4 */ tBoarderRenderVector Unknown3A4; // the colour, alpha first
+    /* 0x3B4 */ int Unknown3B4; // the points in use
+    /* 0x3B8 */ float Unknown3B8; // the strip's age
+    /* 0x3BC */ float Unknown3BC; // the age it ends at
 };
 
-// The object at 0x970 of the fifth part, named after its place in the effects object. Size 0x12E0. A ring of five
-// strips.
+// The object at 0x970 of the fifth part, named after its place in the effects object. Size 0x12E0.
 class cAIUnknown3E0PartA320 {
 public:
     cAIUnknown3E0PartA320();
     void func_0012C178(); // empties it
     void func_0012C7E0(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
-    void func_0012CCC8(cBoarder* boarder, float amount);
     void func_0012D890();
-    void func_0012D108(cBoarder* boarder);
-    void func_0012C190(tBoardSprayStrip& strip, float size, const t4Vector& velocity, const t4Vector& side, const t4Vector& up, float jitter, float alpha, float along);
+    void func_0012CCC8(cBoarder* boarder, float amount);
+    // Two shapes of a strip: an arch and a fan.
+    void func_0012C190(tBoardSprayStrip& strip, float size, const t4Vector& lean, const t4Vector& side, const t4Vector& up,
+                       float jitter, float alpha, float along);
     void func_0012C4D0(tBoardSprayStrip& strip, float size, const t4Vector& lean, const t4Vector& side, const t4Vector& up,
                        const t4Vector& across, float width, float alpha, float along);
+    // Where a point of a strip is, a time after the strip's age.
+    t4Vector func_0012D6C0(const tBoardSprayStrip* strip, int index, float time);
+    void func_0012D108(cBoarder* boarder);
 
     /* 0x0000 */ t4Vector Unknown0000; // where the last strip was laid
     /* 0x0010 */ float Unknown0010;

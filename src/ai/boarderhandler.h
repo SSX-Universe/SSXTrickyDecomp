@@ -252,8 +252,7 @@ public:
     /* 0x3E4 */ cAIUnknown3E4* Unknown3E4; // the player's indicator (0x260 bytes)
     /* 0x3E8 */ cAIUnknown3E8* Unknown3E8; // 0x150 bytes
     /* 0x3EC */ int Unknown3EC; // set while the two particle systems below run
-    /* 0x3F0 */ int Unknown3F0;
-    /* 0x3F4 */ int Unknown3F4;
+    /* 0x3F0 */ int Unknown3F0[2]; // the ids of the two particle systems, by side
     /* 0x3F8 */ int Unknown3F8;
     /* 0x3FC */ int Unknown3FC;
     /* 0x400 */ tBoarderRenderVector Unknown400;

@@ -56,7 +56,7 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C190__21cAIUnknown3E0PartA320R16tBo
 void cAIUnknown3E0PartA320::func_0012C190(tBoardSprayStrip& strip, float size, const t4Vector& velocity, const t4Vector& side, const t4Vector& up, float jitter, float alpha, float along)
 {
     float scale = 1.0f; // the random share of the radius
-    for (int i = 0; i < strip.NumPoints - 1; i++) {
+    for (int i = 0; i < strip.Unknown3B4 - 1; i++) {
         scale += frand(-0.3f, 0.3f);
         if (scale < 0.8f) {
             scale = 1.6f - scale;
@@ -64,19 +64,19 @@ void cAIUnknown3E0PartA320::func_0012C190(tBoardSprayStrip& strip, float size, c
         if (scale > 1.2f) {
             scale = 2.4f - scale;
         }
-        float angle = (i * 2) * EA::Math::kPi / (strip.NumPoints - 1.0f);
+        float angle = (i * 2) * EA::Math::kPi / (strip.Unknown3B4 - 1.0f);
         float wave = fabsf(minradian(angle) / EA::Math::kPi) * 2.0f - 1.0f;
         float sine, cosine;
         func_00250C10(angle, &sine, &cosine);
         t4Vector offset = cosine * side + sine * up;
         float radius = (1.0f - jitter * wave) * scale * size;
-        strip.Left[i] = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
-        strip.Right[i] = radius * (offset + along * velocity);
-        strip.Alpha[i] = alpha * scale;
+        strip.Unknown000[i] = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+        strip.Unknown190[i] = radius * (offset + along * velocity);
+        strip.Unknown340[i] = alpha * scale;
     }
-    strip.Left[strip.NumPoints - 1] = strip.Left[0];
-    strip.Right[strip.NumPoints - 1] = strip.Right[0];
-    strip.Alpha[strip.NumPoints - 1] = strip.Alpha[0];
+    strip.Unknown000[strip.Unknown3B4 - 1] = strip.Unknown000[0];
+    strip.Unknown190[strip.Unknown3B4 - 1] = strip.Unknown190[0];
+    strip.Unknown340[strip.Unknown3B4 - 1] = strip.Unknown340[0];
 }
 #endif
 
@@ -90,7 +90,7 @@ void cAIUnknown3E0PartA320::func_0012C4D0(tBoardSprayStrip& strip, float size, c
 {
     float scale = 1.0f; // the random share of the radius
     float spread = frand(EA::Math::kPi / 6.0f, EA::Math::kPi * 55.0f / 180.0f); // half the fan's angle
-    for (int i = 0; i < strip.NumPoints; i++) {
+    for (int i = 0; i < strip.Unknown3B4; i++) {
         scale += frand(-0.3f, 0.3f);
         if (scale < 0.8f) {
             scale = 1.6f - scale;
@@ -98,16 +98,16 @@ void cAIUnknown3E0PartA320::func_0012C4D0(tBoardSprayStrip& strip, float size, c
         if (scale > 1.2f) {
             scale = 2.4f - scale;
         }
-        float place = i / (strip.NumPoints - 1.0f) * 2.0f - 1.0f; // from -1 to 1
+        float place = i / (strip.Unknown3B4 - 1.0f) * 2.0f - 1.0f; // from -1 to 1
         float square = place * place;
         float sine, cosine;
         func_00250C10(place * spread, &sine, &cosine);
         float taper = 1.0f - square * square;
         t4Vector offset = cosine * side + sine * up;
         float radius = scale * size * taper;
-        strip.Left[i] = across * width * place;
-        strip.Right[i] = radius * (offset + along * lean);
-        strip.Alpha[i] = alpha * scale * taper;
+        strip.Unknown000[i] = across * width * place;
+        strip.Unknown190[i] = radius * (offset + along * lean);
+        strip.Unknown340[i] = alpha * scale * taper;
     }
 }
 #endif
@@ -137,11 +137,11 @@ void cAIUnknown3E0PartA320::func_0012C7E0(cBoarder* boarder, const t4Vector& pos
     t4Vector side = !(flat % b);
     t4Vector up = b % side;
     strip.Unknown3BC = kStripLife;
-    strip.NumPoints = 25;
+    strip.Unknown3B4 = 25;
     strip.Unknown3B8 = 0.0f;
-    strip.Colour = boarder->Unknown5AE0->Unknown470;
-    strip.Position = position + 5.0f * b;
-    strip.Velocity = throwVelocity(boarder->Unknown150 - b * (boarder->Unknown150 * b), b);
+    strip.Unknown3A4 = boarder->Unknown5AE0->Unknown470;
+    strip.Unknown320 = position + 5.0f * b;
+    strip.Unknown330 = throwVelocity(boarder->Unknown150 - b * (boarder->Unknown150 * b), b);
     float size = frand(250.0f, 400.0f);
     func_0012C190(strip, size, b, up, side, frand(0.0f, 0.3f), surface->Unknown58 * 0.8f, 0.4f);
 }
@@ -172,11 +172,11 @@ void cAIUnknown3E0PartA320::func_0012CCC8(cBoarder* boarder, float amount)
     t4Vector side = !(flat % boarder->Unknown2A0);
     t4Vector up = boarder->Unknown2A0 % side;
     strip.Unknown3BC = (speed * (0.8f / 490.53189f) + 0.2f) * kStripLife;
-    strip.NumPoints = 25;
+    strip.Unknown3B4 = 25;
     strip.Unknown3B8 = 0.0f;
-    strip.Colour = boarder->Unknown5AE0->Unknown470;
-    strip.Position = boarder->Unknown2D0 + 3.0f * boarder->Unknown2A0;
-    strip.Velocity = throwVelocity(flat, boarder->Unknown2A0);
+    strip.Unknown3A4 = boarder->Unknown5AE0->Unknown470;
+    strip.Unknown320 = boarder->Unknown2D0 + 3.0f * boarder->Unknown2A0;
+    strip.Unknown330 = throwVelocity(flat, boarder->Unknown2A0);
     func_0012C190(strip, speed, boarder->Unknown2A0, up, side, bracket(0.2f, ~flat / ~boarder->Unknown150, 0.8f), surface->Unknown58 * 0.8f, 0.4f);
 }
 #endif
@@ -211,11 +211,11 @@ void cAIUnknown3E0PartA320::func_0012D108(cBoarder* boarder)
                     side = -1.0f * side;
                 }
                 strip.Unknown3B8 = 0.0f;
-                strip.NumPoints = 12;
+                strip.Unknown3B4 = 12;
                 strip.Unknown3BC = (speed * (0.8f / kStripMaxSpeed) + 0.2f) * kStripLife;
-                strip.Colour = boarder->Unknown5AE0->Unknown470;
-                strip.Position = boarder->Unknown2D0;
-                strip.Velocity = flat;
+                strip.Unknown3A4 = boarder->Unknown5AE0->Unknown470;
+                strip.Unknown320 = boarder->Unknown2D0;
+                strip.Unknown330 = flat;
                 func_0012C4D0(strip, speed, normal, forward, side, across, 80.0f, surface->Unknown58 * 0.4f, 0.4f);
                 Unknown0014 += (1.0f - speed * (0.6f / kStripMaxSpeed)) * 0.25f + frand(0.0f, 0.08f);
             }
@@ -232,13 +232,34 @@ void cAIUnknown3E0PartA320::func_0012D108(cBoarder* boarder)
             Unknown0018 = i;
             break;
         }
-        strip.Velocity *= 0.98197895f;
-        strip.Position += (1.0f / 60.0f) * strip.Velocity;
+        strip.Unknown330 *= 0.98197895f;
+        strip.Unknown320 += (1.0f / 60.0f) * strip.Unknown330;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D6C0);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D6C0__21cAIUnknown3E0PartA320PC16tBoardSprayStripif);
+#ifdef SKIP_ASM
+// Descriptive name: e to the power of -x, as the reciprocal of the fourth power of a polynomial for e to the x/4.
+static inline float expNeg(float x)
+{
+    float quarter =
+        x * (x * (x * (x * (x * (x * 6.906e-07f + 5.4302e-06f) + 0.000171562f) + 0.0025913713f) + 0.031257585f) +
+             0.24999869f) + 1.0f;
+    quarter *= quarter;
+    quarter *= quarter;
+    return 1.0f / quarter;
+}
+
+t4Vector cAIUnknown3E0PartA320::func_0012D6C0(const tBoardSprayStrip* strip, int index, float time)
+{
+    float age = strip->Unknown3B8;
+    t4Vector gravity(0.0f, 0.0f, -55.555553f, 0.0f);
+    t4Vector drift = strip->Unknown190[index] * time;
+    t4Vector fall = gravity * time * (time * 0.2f + 0.8f);
+    return strip->Unknown320 + strip->Unknown000[index] + drift * (1.0f - expNeg(age * 1.25f)) + fall * age;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D890__21cAIUnknown3E0PartA320);
 
@@ -278,6 +299,34 @@ void cAIUnknown3E0Part99B0::func_0012E008(cBoarder* boarder, const t4Vector& pos
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E0E8__21cAIUnknown3E0Part99B0P8cBoarderf);
+#ifdef SKIP_ASM
+// Descriptive name: the value kept inside the range.
+static inline int clampInt(int x, int lo, int hi)
+{
+    return x < lo ? lo : (x > hi ? hi : x);
+}
+
+// Throws up spray around the board, more of it the faster the rider goes.
+void cAIUnknown3E0Part99B0::func_0012E0E8(cBoarder* boarder, float speed)
+{
+    Unknown0970.func_0012CCC8(boarder, speed);
+    if (boarder->Unknown2E0 == tUnknown2E0_2) {
+        return;
+    }
+    const tBoarderRenderVector& light = boarder->Unknown5AE0->Unknown470;
+    int count = static_cast<int>(speed * -0.00090000004f);
+    count = clampInt(count, 2, 8);
+    float spread = (0.2f - speed * 0.00051428576f) * 1.5f;
+    for (int i = 0; i < count; i++) {
+        t4Vector position = boarder->Unknown140;
+        position += frand(-40.0f, 40.0f) * boarder->Unknown320;
+        position += frand(-40.0f, 40.0f) * boarder->Unknown330;
+        func_0012E330(light, position, boarder->Unknown2A0, boarder->Unknown150, 0.1f);
+    }
+    Unknown096C = minFloat(Unknown096C + spread, 1.5f);
+    Unknown0968 = 1.0f;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E330__21cAIUnknown3E0Part99B0RC20tBoarderRenderVectorRC8t4VectorT2T2f);
 
@@ -489,9 +538,70 @@ void cAIUnknown3E0Part1C20::func_0012FED8()
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FEF0__21cAIUnknown3E0Part1C20P8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001306B0);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001306B0__21cAIUnknown3E0Part1C20RC8t4VectorT1T1T1ff);
+#ifdef SKIP_ASM
+// Descriptive name: keeps every channel of the colour inside the range.
+static inline void clampColour(tBoarderRenderVector& colour, float lo, float hi)
+{
+    colour.Values[1] = bracket(lo, colour.Values[1], hi);
+    colour.Values[2] = bracket(lo, colour.Values[2], hi);
+    colour.Values[3] = bracket(lo, colour.Values[3], hi);
+    colour.Values[0] = bracket(lo, colour.Values[0], hi);
+}
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960);
+// 73%, see doc/problematic_functions.md
+void cAIUnknown3E0Part1C20::func_001306B0(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
+                                          const t4Vector& velocity, float width, float alpha)
+{
+    tBoardSprayParticle1C20& particle = Unknown0060[Unknown0054];
+    particle.Unknown94 = 0.0f;
+    particle.Unknown80.Values[0] = alpha * (Unknown0030 * 1.2f + 1.0f);
+    float size = width * (Unknown0030 + 1.0f);
+    clampColour(particle.Unknown80, 0.0f, 1.0f);
+    float scale = 100.0f / ~velocity;
+    for (int i = 0; i < 4; i++) {
+        particle.Unknown40[i] = i * 0.25f * size * direction;
+        particle.Unknown00[i] = position - 50.0f * across + particle.Unknown40[i] * scale;
+    }
+    Unknown0020 = position + 50.0f * across;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960__21cAIUnknown3E0Part1C20RC20tBoarderRenderVectori);
+#ifdef SKIP_ASM
+// Descriptive name: moves the colour part of the way to the grey of the same brightness.
+static inline void greyOut(tBoarderRenderVector& colour, float amount)
+{
+    float average = (colour.Values[1] + colour.Values[2] + colour.Values[3]) * (1.0f / 3.0f);
+    colour.Values[1] += (average - colour.Values[1]) * amount;
+    colour.Values[2] += (average - colour.Values[2]) * amount;
+    colour.Values[3] += (average - colour.Values[3]) * amount;
+}
+
+// 93%, see doc/problematic_functions.md
+// Adds a particle of about this colour at the start of the trail.
+void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, int arg)
+{
+    Unknown0030 += frand(-0.13333334f, 0.13333334f);
+    if (Unknown0030 > 0.3f) {
+        Unknown0030 = 0.6f - Unknown0030;
+    }
+    if (Unknown0030 < -0.3f) {
+        Unknown0030 = -0.6f - Unknown0030;
+    }
+    if (Unknown0050 < 75) {
+        Unknown0050++;
+    }
+    Unknown0054 = (Unknown0054 + 74) % 75;
+    tBoardSprayParticle1C20& particle = Unknown0060[Unknown0054];
+    particle.Unknown80 = colour;
+    particle.Unknown9C = arg;
+    float scroll = Unknown0004 * 0.25f;
+    greyOut(particle.Unknown80, 0.8f);
+    Unknown0004++;
+    particle.Unknown90 = scroll - (static_cast<int>(scroll * (1.0f / 64.0f)) * 64.0f + 32.0f);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130B98__21cAIUnknown3E0Part1C20);
 
