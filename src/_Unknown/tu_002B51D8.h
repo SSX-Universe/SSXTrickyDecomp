@@ -22,7 +22,7 @@ public:
     virtual void unknownSlot12();
     virtual void unknownSlot13(const t4Vector& value);
     virtual int unknownSlot17();
-    virtual void unknownSlot36(t3Vector* min, t3Vector* max);
+    virtual void unknownSlot36(t4Vector* min, t4Vector* max);
     virtual void unknownSlot37(t4Vector* out);
     virtual void unknownSlot39();
     virtual void unknownSlot41();

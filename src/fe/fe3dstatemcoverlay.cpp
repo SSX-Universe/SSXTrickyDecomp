@@ -233,8 +233,8 @@ void cFEStateMCOverlay::func_00276460()
     func_002763E0()->Unknown20 = 0;
     func_002763D0()->func_002ACB70(0.0f, 0.0f, 0.0f, 1.0f);
     func_002763D0()->Unknown20 = 0;
-    t3Vector low;
-    t3Vector high;
+    t4Vector low;
+    t4Vector high;
     func_002763C8()->unknownSlot36(&low, &high);
     func_002763C8()->func_002ACB70(0.0f, 480.0f - (high.Vector.Y - low.Vector.Y), 0.0f, 1.0f);
     func_002763C8()->Unknown20 = 0;

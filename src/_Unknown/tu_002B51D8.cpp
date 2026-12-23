@@ -314,14 +314,14 @@ void cFE3DWList::unknownSlot39()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot36__10cFE3DWListP8t3VectorT1);
+INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot36__10cFE3DWListP8t4VectorT1);
 #ifdef SKIP_ASM
-void cFE3DWList::unknownSlot36(t3Vector* min, t3Vector* max)
+void cFE3DWList::unknownSlot36(t4Vector* min, t4Vector* max)
 {
     cFE3DMenu::unknownSlot36(min, max);
     if (Unknown194) {
-        t3Vector otherMin;
-        t3Vector otherMax;
+        t4Vector otherMin;
+        t4Vector otherMax;
         Unknown194->unknownSlot36(&otherMin, &otherMax);
         min->Vector.X = otherMin.Vector.X < min->Vector.X ? otherMin.Vector.X : min->Vector.X;
         min->Vector.Y = otherMin.Vector.Y < min->Vector.Y ? otherMin.Vector.Y : min->Vector.Y;

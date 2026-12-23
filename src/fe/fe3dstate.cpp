@@ -392,7 +392,7 @@ void cFE3DState::func_002742E8()
     if (Unknown40) {
         t4Vector min;
         t4Vector max;
-        Unknown40->unknownSlot36(reinterpret_cast<t3Vector*>(&min), reinterpret_cast<t3Vector*>(&max));
+        Unknown40->unknownSlot36(&min, &max);
         func_002763D0()->func_002ACB20(t4Vector(0.0f, min.Vector.Y - max.Vector.Y, 0.0f, 1.0f));
         Unknown40->func_002AC3B0(1, t4Vector(0.0f, 0.0f, 0.0f, 1.0f), 30, 0);
         Unknown40->unknownSlot3(0);
@@ -402,7 +402,7 @@ void cFE3DState::func_002742E8()
         t4Vector min(0.0f, 480.0f, 0.0f, 1.0f);
         Unknown44->func_002ACB20(min);
         t4Vector max;
-        Unknown44->unknownSlot36(reinterpret_cast<t3Vector*>(&min), reinterpret_cast<t3Vector*>(&max));
+        Unknown44->unknownSlot36(&min, &max);
         t4Vector position(0.0f, 480.0f - (max.Vector.Y - min.Vector.Y), 0.0f, 1.0f);
         Unknown44->func_002AC3B0(1, position, 30, 0);
         Unknown44->unknownSlot3(0);

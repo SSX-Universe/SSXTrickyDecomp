@@ -294,9 +294,9 @@ void cFE3DWGroup::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot36__11cFE3DWGroupP8t3VectorT1);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot36__11cFE3DWGroupP8t4VectorT1);
 #ifdef SKIP_ASM
-void cFE3DWGroup::unknownSlot36(t3Vector* min, t3Vector* max)
+void cFE3DWGroup::unknownSlot36(t4Vector* min, t4Vector* max)
 {
     min->Vector.X = min->Vector.Y = min->Vector.Z = 9999.0f;
     max->Vector.X = max->Vector.Y = max->Vector.Z = -9999.0f;

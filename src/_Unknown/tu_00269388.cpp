@@ -102,8 +102,8 @@ void* cListFE3DGetExtentOp::onListNode(cListNode* pNode)
 {
     cFE3DWidget* widget = static_cast<cFE3DWidget*>(pNode);
     if (widget->Unknown14) {
-        t3Vector low;
-        t3Vector high;
+        t4Vector low;
+        t4Vector high;
         widget->unknownSlot36(&low, &high);
         lowerTo(Unknown4->Vector.X, low.Vector.X);
         lowerTo(Unknown4->Vector.Y, low.Vector.Y);

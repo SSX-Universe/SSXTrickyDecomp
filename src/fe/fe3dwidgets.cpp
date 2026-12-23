@@ -597,7 +597,7 @@ void cFE3DWEntry::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot36__11cFE3DWEntryP8t3VectorT1);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot36__11cFE3DWEntryP8t4VectorT1);
 #ifdef SKIP_ASM
 // 98.9%, see doc/problematic_functions.md
 // Descriptive names: they move one coordinate of a box's corner so that the box takes in a value.
@@ -605,13 +605,13 @@ inline void lower(float& corner, const float& value) { corner = value < corner ?
 inline void raise(float& corner, const float& value) { corner = corner < value ? value : corner; }
 
 // The corners of the entry: its box and both widgets.
-void cFE3DWEntry::unknownSlot36(t3Vector* min, t3Vector* max)
+void cFE3DWEntry::unknownSlot36(t4Vector* min, t4Vector* max)
 {
-    reinterpret_cast<t4Vector&>(*min) = Unknown80;
-    reinterpret_cast<t4Vector&>(*max) = reinterpret_cast<t4Vector&>(*min) + Unknown120;
-    t4Vector low = reinterpret_cast<t4Vector&>(*max);
+    *min = Unknown80;
+    *max = *min + Unknown120;
+    t4Vector low = *max;
     t4Vector high;
-    Unknown110->unknownSlot36(reinterpret_cast<t3Vector*>(&low), reinterpret_cast<t3Vector*>(&high));
+    Unknown110->unknownSlot36(&low, &high);
     lower(min->Vector.X, low.Vector.X);
     lower(min->Vector.Y, low.Vector.Y);
     lower(min->Vector.Z, low.Vector.Z);
@@ -633,7 +633,7 @@ void cFE3DWEntry::unknownSlot36(t3Vector* min, t3Vector* max)
             float bottom = Unknown80.Vector.Y + Unknown140.Vector.Y;
             raise(max->Vector.Y, bottom);
         }
-        Unknown114->unknownSlot36(reinterpret_cast<t3Vector*>(&low), reinterpret_cast<t3Vector*>(&high));
+        Unknown114->unknownSlot36(&low, &high);
         lower(min->Vector.X, low.Vector.X);
         lower(min->Vector.Y, low.Vector.Y);
         lower(min->Vector.Z, low.Vector.Z);

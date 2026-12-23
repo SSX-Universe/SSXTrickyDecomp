@@ -166,21 +166,19 @@ void cFE3DWidget::unknownSlot37(t4Vector* out)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot36__11cFE3DWidgetP8t3VectorT1);
+INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot36__11cFE3DWidgetP8t4VectorT1);
 #ifdef SKIP_ASM
-void cFE3DWidget::unknownSlot36(t3Vector* min, t3Vector* max)
+void cFE3DWidget::unknownSlot36(t4Vector* min, t4Vector* max)
 {
     const t4Vector* pos = &Unknown80;
-    t4Vector* min4 = reinterpret_cast<t4Vector*>(min);
-    t4Vector* max4 = reinterpret_cast<t4Vector*>(max);
     t4Vector size;
-    min4->x() = pos->Vector.X;
-    min4->y() = pos->Vector.Y;
-    min4->z() = pos->Vector.Z;
+    min->x() = pos->Vector.X;
+    min->y() = pos->Vector.Y;
+    min->z() = pos->Vector.Z;
     unknownSlot37(&size);
-    max4->x() = pos->Vector.X + size.Vector.X;
-    max4->y() = pos->Vector.Y + size.Vector.Y;
-    max4->z() = pos->Vector.Z + size.Vector.Z;
+    max->x() = pos->Vector.X + size.Vector.X;
+    max->y() = pos->Vector.Y + size.Vector.Y;
+    max->z() = pos->Vector.Z + size.Vector.Z;
 }
 #endif
 

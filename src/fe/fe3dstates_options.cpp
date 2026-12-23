@@ -1017,8 +1017,8 @@ void cFE3DStateOptions::func_00276460()
     func_002A7FD8();
     func_002A8380();
     for (int i = 0; i < 5; i++) {
-        t3Vector low;
-        t3Vector high;
+        t4Vector low;
+        t4Vector high;
         t4Vector size;
         t4Vector boxSize;
         Unknown7C[i].Unknown4->unknownSlot37(&size);
@@ -1579,8 +1579,8 @@ void cFE3DStateOptions::func_00274F18()
     }
     func_002A9488();
     cFE3DMenu* menu = Unknown7C[3].Unknown4;
-    t3Vector low;
-    t3Vector high;
+    t4Vector low;
+    t4Vector high;
     menu->unknownSlot36(&low, &high);
     menu->func_002ACB20(t4Vector((640.0f - (high.Vector.X - low.Vector.X)) * 0.5f, menu->Unknown80.Vector.Y, 0.0f, 1.0f));
 }

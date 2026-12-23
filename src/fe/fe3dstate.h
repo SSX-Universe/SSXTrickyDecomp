@@ -67,7 +67,7 @@ public:
     virtual void unknownSlot33(const tVec4F& value);
     virtual void unknownSlot34(const tVec4F& value);
     virtual void unknownSlot35(const tVec4F& value);
-    virtual void unknownSlot36(t3Vector* min, t3Vector* max);
+    virtual void unknownSlot36(t4Vector* min, t4Vector* max);
     virtual void unknownSlot37(t4Vector* out);
     virtual void unknownSlot38(const t4Vector& value);
     virtual void unknownSlot39();
@@ -116,8 +116,8 @@ class cListFE3DGetExtentOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode);
 
-    /* 0x4 */ t3Vector* Unknown4; // lower corner of the extent so far
-    /* 0x8 */ t3Vector* Unknown8; // upper corner
+    /* 0x4 */ t4Vector* Unknown4; // lower corner of the extent so far
+    /* 0x8 */ t4Vector* Unknown8; // upper corner
 };
 
 class cListFE3DOnInputOp : public cListOperator {
@@ -155,7 +155,7 @@ public:
     virtual void unknownSlot13(const t4Vector& value);
     virtual int unknownSlot21();
     virtual int unknownSlot28(const int* message);
-    virtual void unknownSlot36(t3Vector* min, t3Vector* max);
+    virtual void unknownSlot36(t4Vector* min, t4Vector* max);
     virtual void unknownSlot39();
 
     void func_002762E0(cListNode* node) { List.addToEnd(node); }

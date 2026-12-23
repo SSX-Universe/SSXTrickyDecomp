@@ -74,7 +74,7 @@ void cFE3DMenu::func_0026D8C8()
     }
     t4Vector min;
     t4Vector max;
-    Unknown140->unknownSlot36(reinterpret_cast<t3Vector*>(&min), reinterpret_cast<t3Vector*>(&max));
+    Unknown140->unknownSlot36(&min, &max);
     float middle = (min.Vector.Y + max.Vector.Y) * 0.5f;
     float left = min.Vector.X;
     if (Unknown150 == 0) {
@@ -487,36 +487,34 @@ void cFE3DMenu::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot36__9cFE3DMenuP8t3VectorT1);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot36__9cFE3DMenuP8t4VectorT1);
 #ifdef SKIP_ASM
 // 99.6%, see doc/problematic_functions.md
-void cFE3DMenu::unknownSlot36(t3Vector* min, t3Vector* max)
+void cFE3DMenu::unknownSlot36(t4Vector* min, t4Vector* max)
 {
-    t4Vector* min4 = reinterpret_cast<t4Vector*>(min);
-    t4Vector* max4 = reinterpret_cast<t4Vector*>(max);
     cListNode* node = List.first();
-    *min4 = t4Vector(99999.0f, 99999.0f, 99999.0f, 99999.0f);
-    *max4 = t4Vector(-99999.0f, -99999.0f, -99999.0f, -99999.0f);
+    *min = t4Vector(99999.0f, 99999.0f, 99999.0f, 99999.0f);
+    *max = t4Vector(-99999.0f, -99999.0f, -99999.0f, -99999.0f);
     while (!node->isSentinel()) {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
         if (widget->Unknown14) {
             t4Vector low;
             t4Vector high;
-            widget->unknownSlot36(reinterpret_cast<t3Vector*>(&low), reinterpret_cast<t3Vector*>(&high));
-            min4->Vector.X = low.Vector.X < min4->Vector.X ? low.Vector.X : min4->Vector.X;
-            min4->Vector.Y = low.Vector.Y < min4->Vector.Y ? low.Vector.Y : min4->Vector.Y;
-            min4->Vector.Z = low.Vector.Z < min4->Vector.Z ? low.Vector.Z : min4->Vector.Z;
-            min4->Vector.W = low.Vector.W < min4->Vector.W ? low.Vector.W : min4->Vector.W;
-            max4->Vector.X = max4->Vector.X < high.Vector.X ? high.Vector.X : max4->Vector.X;
-            max4->Vector.Y = max4->Vector.Y < high.Vector.Y ? high.Vector.Y : max4->Vector.Y;
-            max4->Vector.Z = max4->Vector.Z < high.Vector.Z ? high.Vector.Z : max4->Vector.Z;
-            max4->Vector.W = max4->Vector.W < high.Vector.W ? high.Vector.W : max4->Vector.W;
+            widget->unknownSlot36(&low, &high);
+            min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
+            min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
+            min->Vector.Z = low.Vector.Z < min->Vector.Z ? low.Vector.Z : min->Vector.Z;
+            min->Vector.W = low.Vector.W < min->Vector.W ? low.Vector.W : min->Vector.W;
+            max->Vector.X = max->Vector.X < high.Vector.X ? high.Vector.X : max->Vector.X;
+            max->Vector.Y = max->Vector.Y < high.Vector.Y ? high.Vector.Y : max->Vector.Y;
+            max->Vector.Z = max->Vector.Z < high.Vector.Z ? high.Vector.Z : max->Vector.Z;
+            max->Vector.W = max->Vector.W < high.Vector.W ? high.Vector.W : max->Vector.W;
         }
         node = node->Next;
     }
     if (Unknown148) {
-        t3Vector low;
-        t3Vector high;
+        t4Vector low;
+        t4Vector high;
         static_cast<cFE3DWidget*>(Unknown148)->unknownSlot36(&low, &high);
         min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
         min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
@@ -526,8 +524,8 @@ void cFE3DMenu::unknownSlot36(t3Vector* min, t3Vector* max)
         max->Vector.Z = max->Vector.Z < high.Vector.Z ? high.Vector.Z : max->Vector.Z;
     }
     if (Unknown14C) {
-        t3Vector low;
-        t3Vector high;
+        t4Vector low;
+        t4Vector high;
         static_cast<cFE3DWidget*>(Unknown14C)->unknownSlot36(&low, &high);
         min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
         min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
@@ -546,7 +544,7 @@ void cFE3DMenu::unknownSlot37(t4Vector* out)
     if (Unknown180) {
         t4Vector min;
         t4Vector max;
-        unknownSlot36(reinterpret_cast<t3Vector*>(&min), reinterpret_cast<t3Vector*>(&max));
+        unknownSlot36(&min, &max);
         *out = max - min;
         return;
     }
