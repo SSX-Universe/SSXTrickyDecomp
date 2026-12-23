@@ -186,7 +186,7 @@ extern char D_003B9188[];
 extern char* D_00353180; // the IOP module path prefix
 extern char D_00353D50[];            // where the sound thread saves VU0
 extern char D_00355F80[];            // the packet buffer
-extern SNDFXCONFIG D_00358B80;       // the settings of any effect type but 1
+extern unsigned char D_00358B80[24]; // the settings (a SNDFXCONFIG with four delays) of any effect type but 1
 extern int D_00358B98[10];           // the memory each reverb mode takes
 extern int D_00358BC0;               // counts the effect changes
 extern SNDDRVSOURCE D_00358BC8[6];   // the usual layout
@@ -195,6 +195,7 @@ extern SNDDRVSOURCE D_00358BF8[6];   // the same with render mode bit 0x40
 extern SNDDRVSOURCE D_00358C10[4];   // four channels on two speakers
 extern SNDDRVSOURCE D_00358C20[4];   // the same with render mode bit 0x40
 extern int D_00358C30;               // the last SIF transfer
+extern char* D_00358C34;             // the library's author string (SSX 3's sndlibauthor)
 extern struct SemaParam D_00403B70;  // the mutex's parameters
 
 int SNDPLATFORM_init(void);

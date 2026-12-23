@@ -723,7 +723,7 @@ segments:
       - [0x252a98, .data, snd/cmn/srandom]
       - [0x252b00, .data, snd/ps2/dtsencoder]
       - [0x254180, .data, snd/ps2/snddrv]
-      - [0x259b80, data]
+      - [0x259c38, data]
       - [0x259ec0, .data, snd/mix/smixer]
       - [0x25b700, .data, _Unknown/tu_002E1D80]
       - [0x25b710, .data, snd/extern/coda/cmn/mtdecf]

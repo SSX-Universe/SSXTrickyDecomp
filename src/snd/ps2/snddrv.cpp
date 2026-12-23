@@ -1099,7 +1099,7 @@ void SNDDRV_setupiopfx(int type)
         if (type == 1) {
             config = (SNDFXCONFIG*)bus->Unknown08;
         } else {
-            config = &D_00358B80;
+            config = reinterpret_cast<SNDFXCONFIG*>(D_00358B80);
         }
         func_002DECAC(&D_003531C0.UnknownB1C[1], config,
                       (config->numdelays[0] + config->numdelays[1] + config->numdelays[2]) * 4 + 8);
@@ -1168,7 +1168,7 @@ void SNDDRV_initfx(int flags, int type)
             if (type == 1) {
                 config = (SNDFXCONFIG*)bus->Unknown08;
             } else {
-                config = &D_00358B80;
+                config = reinterpret_cast<SNDFXCONFIG*>(D_00358B80);
             }
             func_002E4CA0(D_00350FB8.sso.set.outputrate, config);
             sndmix.Unknown10 = func_002E0C10;
@@ -1966,6 +1966,33 @@ char D_00353D50[0x210] __attribute__((aligned(16))) = { 0 };
 char D_00353F60[0x2000] __attribute__((aligned(16))) = { 0 };
 int D_00355F60 = 0;
 char D_00355F80[0x2C00] __attribute__((aligned(64))) = { 0 };
+unsigned char D_00358B80[24] = {
+    'F', 'X', 0x00, 0x00, 0x04, 0x00, 0x00, 0xFA,
+    0x00, 0x64, 0x40, 0x00,
+    0x00, 0x46, 0x40, 0x5F,
+    0x00, 0x31, 0x4C, 0x00,
+    0x00, 0x22, 0x4C, 0x5F,
+};
+int D_00358B98[10] = { 16, 140992, 139072, 149568, 159712, 175584, 194240, 229440, 229440, 146432 };
+int D_00358BC0 = 0;
+SNDDRVSOURCE D_00358BC8[6] = {
+    { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 }, { 0, 32767 },
+};
+SNDDRVSOURCE D_00358BE0[6] = {
+    { -8192, 32767 }, { 0, 32767 }, { 8192, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 0, 0 },
+};
+SNDDRVSOURCE D_00358BF8[6] = {
+    { -8192, 32767 }, { 0, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 8192, 32767 }, { 0, 0 },
+};
+SNDDRVSOURCE D_00358C10[4] = {
+    { -8192, 32767 }, { 8192, 32767 }, { 8192, 32767 }, { -8192, 32767 },
+};
+SNDDRVSOURCE D_00358C20[4] = {
+    { -8192, 32767 }, { 8192, 32767 }, { -8192, 32767 }, { 8192, 32767 },
+};
+int D_00358C30 = 0;
+extern char D_003B91A0[];
+char* D_00358C34 = D_003B91A0;
 
 INCLUDE_RODATA("snd/ps2/snddrv", D_003B91A0);
 
