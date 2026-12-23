@@ -582,6 +582,63 @@ void cAIUnknown3E0PartB600::func_0012F4B0()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012F4C0__21cAIUnknown3E0PartB600P8cBoarder);
+#ifdef SKIP_ASM
+// Ages the particles and, on powder, adds some along the board, more the faster the rider goes.
+void cAIUnknown3E0PartB600::func_0012F4C0(cBoarder* boarder)
+{
+    for (int i = Unknown0D50 - 1; i >= 0; i--) {
+        int index = Unknown0D54 + i;
+        tBoardSprayParticleB600& particle = Unknown0050[index % 64];
+        particle.Unknown00 += 1.0f / 60.0f;
+        if (particle.Unknown00 > 1.0f) {
+            Unknown0D50 -= i + 1;
+            Unknown0D54 = (index + 1) % 64;
+            break;
+        }
+    }
+    Unknown0040 = boarder->Unknown5AE0->Unknown470;
+    greyOut(Unknown0040, 0.5f);
+    Unknown0040.Values[0] = 0.0f;
+    clampColour(Unknown0040, 0.0f, 0.7f);
+    if (boarder->Unknown424 == MS_Ground) {
+        Unknown0000 = boarder->Unknown2D0;
+    } else {
+        Unknown0000 = boarder->Unknown140;
+    }
+    Unknown0010 = !(boarder->Unknown150 - (boarder->Unknown150 * boarder->Unknown2A0) * boarder->Unknown2A0);
+    Unknown0020 = Unknown0010 % boarder->Unknown2A0;
+    Unknown0030 = boarder->Unknown2A0;
+    if (boarder->Unknown2E0 == tUnknown2E0_2 || boarder->Unknown424 != MS_Ground ||
+        (boarder->Unknown290 != 3 && boarder->Unknown290 != 4)) {
+        return;
+    }
+    float speed = ~boarder->Unknown150;
+    int count = static_cast<int>(speed / 1270.69507f + 0.5f);
+    if (count <= 0) {
+        count = 1;
+    }
+    for (int i = 0; i < count; i++) {
+        if (Unknown0D50 == 64) {
+            Unknown0D54 = (Unknown0D54 + 1) % 64;
+            Unknown0D50 = 63;
+        }
+        tBoardSprayParticleB600& particle = Unknown0050[(Unknown0D54 + Unknown0D50++) % 64];
+        int flipX = BXrand() & 1;
+        int flipY = BXrand() & 1;
+        particle.Unknown00 = 0.0f;
+        particle.Unknown14 = frand(-44.168846f, 44.168846f);
+        particle.Unknown18 = frand(-44.168846f, 44.168846f);
+        particle.Unknown04[0] = t2Vector(flipX, flipY);
+        particle.Unknown04[1] = t2Vector(flipX == 0 ? 1.0f : 0.0f, flipY == 0 ? 1.0f : 0.0f);
+        particle.Unknown1C = BXrand() & 3;
+        particle.Unknown20 = 0.1699688f;
+        particle.Unknown24 = 0.0f;
+        particle.Unknown28 = frand(0.8f, 1.2f) * 0.44652596f * (speed / 972.222168f > 1.0f ? 1.0f : speed / 972.222168f);
+        particle.Unknown2C = frand(0.8f, 1.2f) * 18.493296f;
+        particle.Unknown30 = frand(0.8f, 1.2f) * 113.950874f;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FB40__21cAIUnknown3E0PartB600);
 #ifdef SKIP_ASM
@@ -600,15 +657,16 @@ void cAIUnknown3E0PartB600::func_0012FB40()
         graphics->SetTexture(D_00337C58->Unknown30->Textures[particle.Unknown1C + 24], 0);
         float size = maxFloat(particle.Unknown30 / particle.Unknown28 * particle.Unknown00, particle.Unknown2C);
         if (particle.Unknown00 < particle.Unknown24) {
-            Unknown0040.A = particle.Unknown20 * particle.Unknown00 / particle.Unknown24;
+            Unknown0040.Values[0] = particle.Unknown20 * particle.Unknown00 / particle.Unknown24;
         } else {
-            Unknown0040.A = (particle.Unknown28 - particle.Unknown00) * particle.Unknown20 /
+            Unknown0040.Values[0] = (particle.Unknown28 - particle.Unknown00) * particle.Unknown20 /
                             (particle.Unknown28 - particle.Unknown24);
         }
         // where the particle is drawn; named: the match needs it
         t4Vector position = Unknown0000 + (particle.Unknown14 - particle.Unknown00 * 200.0f) * Unknown0010 +
                             particle.Unknown18 * Unknown0020 + (size * 0.5f) * Unknown0030;
-        graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown04[0], particle.Unknown04[1], Unknown0040);
+        graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown04[0], particle.Unknown04[1],
+                             reinterpret_cast<const tARGB&>(Unknown0040));
     }
     graphics->func_001E9478(0, 2, 0.08f);
     graphics->func_001E94E8(0);

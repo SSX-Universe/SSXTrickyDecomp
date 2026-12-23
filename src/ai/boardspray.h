@@ -267,7 +267,7 @@ public:
     /* 0x0010 */ t4Vector Unknown0010;
     /* 0x0020 */ t4Vector Unknown0020;
     /* 0x0030 */ t4Vector Unknown0030;
-    /* 0x0040 */ tARGB Unknown0040;
+    /* 0x0040 */ tBoarderRenderVector Unknown0040; // the colour, alpha first
     /* 0x0050 */ tBoardSprayParticleB600 Unknown0050[64];
     /* 0x0D50 */ int Unknown0D50; // the particles in use
     /* 0x0D54 */ int Unknown0D54; // the oldest one
