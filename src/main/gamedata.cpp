@@ -870,14 +870,15 @@ void tAIUnknownTable::func_00164950(int index, char id)
 
 INCLUDE_ASM("main/gamedata", func_00164968__15tAIUnknownTableiPCc);
 #ifdef SKIP_ASM
-// Sets the name of the player in the slot of id (and of his roster entry), unless it is blank; gives the slot's name.
 char* tAIUnknownTable::func_00164968(int id, const char* name)
 {
     int slot = func_00166550(id);
     char* dest = Slots[slot].Name;
-    const char* c = name;
-    while (*c && *c == ' ') {
-        c++;
+    const char* c;
+    for (c = name; *c; c++) {
+        if (*c != ' ') {
+            break;
+        }
     }
     if (*c == 0) {
         return dest;

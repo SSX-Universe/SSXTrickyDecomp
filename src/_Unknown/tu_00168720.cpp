@@ -15,7 +15,7 @@ extern tRiderOption D_003CD0E0[12][7];
 extern int D_003CD620[12][12];
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00168720__18cAIUnknown32ECF0iiii);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00168720__16cAIUnknown32ECF0iiii);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_001687F0);
 
@@ -27,7 +27,7 @@ INCLUDE_ASM("_Unknown/tu_00168720", func_00168A18);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00168B80);
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00168B88__18cAIUnknown32ECF0P16tAIUnknownRoster);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00168B88__16cAIUnknown32ECF0P16tAIUnknownRoster);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_001691F0);
 

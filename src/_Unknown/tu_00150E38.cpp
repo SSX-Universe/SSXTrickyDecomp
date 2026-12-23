@@ -50,7 +50,19 @@ public:
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00150E38);
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00151080);
+INCLUDE_ASM("_Unknown/tu_00150E38", _$_7cPlayer);
+#ifdef SKIP_ASM
+cPlayer::~cPlayer()
+{
+    if (ReplayCache) {
+        D_00337C58->Unknown730->Unknown40->removeCache(ReplayCache);
+    }
+    if (Unknown87C) {
+        D_00337C58->Unknown730->Unknown40->func_00191AC0(Unknown87C);
+    }
+    delete Unknown874;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00151250);
 
@@ -64,7 +76,7 @@ bool cPlayer::func_00153220(int type, float distance)
 {
     tPathEventNode** events;
     int typeMask = 0;
-    int count = Boarder->Unknown57A4->getEventsInRange(Boarder->Unknown340, Boarder->Unknown344 + distance, &events,
+    int count = Unknown57A4->getEventsInRange(Unknown340, Unknown344 + distance, &events,
                                                        &typeMask, 0);
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == type) {
@@ -79,7 +91,7 @@ INCLUDE_ASM("_Unknown/tu_00150E38", func_0011A798__7cPlayeriRC8t4VectorT2);
 #ifdef SKIP_ASM
 void cPlayer::func_0011A798(int arg, const t4Vector& a, const t4Vector& b)
 {
-    Boarder->cBoarder::func_0011A798();
+    cBoarder::func_0011A798();
     if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->isPlayback()) {
         return;
     }
@@ -102,7 +114,7 @@ INCLUDE_ASM("_Unknown/tu_00150E38", update__7cPlayer);
 #ifdef SKIP_ASM
 void cPlayer::update()
 {
-    Boarder->cBoarder::func_00117198();
+    cBoarder::update();
     cReplay* replay = D_00337C58->Unknown730->Unknown40;
     if (!replay || !replay->isPlayback()) {
         Unknown874->func_00150D18();
