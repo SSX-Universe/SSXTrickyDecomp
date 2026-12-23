@@ -459,15 +459,14 @@ static inline void getChange(const tFlight& flight, tFlight& change)
     if (flight.Velocity.Vector.Z > 0.0f) {
         gravity = -850.241394f;
     }
-    change.Place = flight.Velocity;
     t4Vector fall(0.0f, 0.0f, gravity, 0.0f);
+    change.Place = flight.Velocity;
     t4Vector drag(flight.Velocity.Vector.X * -0.200024784f, flight.Velocity.Vector.Y * -0.200024784f, 0.0f, 0.0f);
     change.Velocity = fall + drag;
 }
 
 // Flies the rider for a time (Runge-Kutta, in steps of 0.2 s if fine). Not fine, each round takes the whole time as its
 // step, as retail does.
-// 98.7%, see doc/problematic_functions.md
 void cBoarder::func_0012B340(t4Vector& position, t4Vector& velocity, float time, int fine)
 {
     Unknown1C4 = 3347.22217f;
