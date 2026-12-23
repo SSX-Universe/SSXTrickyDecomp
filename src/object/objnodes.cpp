@@ -14,11 +14,11 @@
 #include "ui/overlaydefaults.h"
 #endif
 
-INCLUDE_ASM("object/objnodes", func_0017DF00__15cTerrainObjNode);
+INCLUDE_ASM("object/objnodes", render__15cTerrainObjNode);
 #ifdef SKIP_ASM
-void cTerrainObjNode::func_0017DF00()
+void cTerrainObjNode::render()
 {
-    cGame* game = D_00337C58->Unknown730;
+    cGame* game = cAppMan::TheAppMan->Unknown730;
     const cAIUnknownView* view = &game->func_00181D28()->View;
     float value = 30000.0f;
     if (game != 0 || game->Unknown2C != 0) {
@@ -28,17 +28,17 @@ void cTerrainObjNode::func_0017DF00()
             value = game->Unknown2C->Unknown60;
         }
     }
-    func_00260278(&D_00346488, view, static_cast<int>(value - 1.0f) / 10000 + 1);
-    func_00260458(&D_00346488, view, value);
-    func_002008F8(&D_00346488);
+    func_00260278(&gCourseData, view, static_cast<int>(value - 1.0f) / 10000 + 1);
+    func_00260458(&gCourseData, view, value);
+    renderPatches(&gCourseData);
 }
 #endif
 
-INCLUDE_ASM("object/objnodes", func_0017DF00__14cModelsObjNode);
+INCLUDE_ASM("object/objnodes", render__14cModelsObjNode);
 #ifdef SKIP_ASM
-void cModelsObjNode::func_0017DF00()
+void cModelsObjNode::render()
 {
-    func_00200390(&D_00346488);
+    renderModels(&gCourseData);
 }
 #endif
 
@@ -51,10 +51,10 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
     int index;
     int i = 0;
 
-    sprintf(name, "%s_sky", func_00186350(&D_00337C58->Unknown64, D_00337C58->Unknown730->Unknown10));
+    sprintf(name, "%s_sky", func_00186350(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Unknown730->Unknown10));
     char* key = name;
     for (;;) {
-        if (stricmp_(key, D_00337CB8[i]) == 0) {
+        if (stricmp_(key, kCourseFileNames[i]) == 0) {
             index = i;
             break;
         }
@@ -75,17 +75,17 @@ cSkyBoxObjNode::~cSkyBoxObjNode()
 }
 #endif
 
-INCLUDE_ASM("object/objnodes", func_0017DF00__14cSkyBoxObjNode);
+INCLUDE_ASM("object/objnodes", render__14cSkyBoxObjNode);
 #ifdef SKIP_ASM
 // Draws the sky box around the current view, in full ambient light and behind everything else.
-void cSkyBoxObjNode::func_0017DF00()
+void cSkyBoxObjNode::render()
 {
     if (Data == 0) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     t4Matrix transform = t4Matrix::Identity;
-    transform.Rows[3].Quad = D_00337C58->Unknown730->func_00181D28()->View.Position.Quad;
+    transform.Rows[3].Quad = cAppMan::TheAppMan->Unknown730->func_00181D28()->View.Position.Quad;
     tLightMats lights;
     t4Vector direction0(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector direction1(0.0f, 0.0f, 0.0f, 0.0f);
@@ -95,20 +95,20 @@ void cSkyBoxObjNode::func_0017DF00()
     t4Vector colour2(0.0f, 0.0f, 0.0f, 0.0f);
     t4Vector ambient(1.0f, 1.992f, 1.992f, 1.992f);
     func_001CE140(&lights, &ambient, &direction0, &colour0, &direction1, &colour1, &direction2, &colour2);
-    int previous = graphics->func_001E9448();
-    graphics->func_001E9458(0);
-    graphics->func_001E9338(1, 0);
-    graphics->func_001E94E8(1);
-    graphics->func_001E9478(2, 0, 0.08f);
+    int previous = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(0);
+    graphics->SetTextureClamp(1, 0);
+    graphics->SetDepthMask(1);
+    graphics->SetPixelTest(2, 0, 0.08f);
     graphics->RenderModel(Data, Data->UnknownC, transform, &lights.Matrix0, 0, 0);
-    graphics->func_001E9478(0, 2, 0.08f);
-    graphics->func_001E94E8(0);
-    graphics->func_001E9338(0, 0);
-    graphics->func_001E9458(previous);
+    graphics->SetPixelTest(0, 2, 0.08f);
+    graphics->SetDepthMask(0);
+    graphics->SetTextureClamp(0, 0);
+    graphics->SetDrawLayer(previous);
 }
 #endif
 
-INCLUDE_ASM("object/objnodes", _GLOBAL_$I$func_0017DF00__15cTerrainObjNode);
+INCLUDE_ASM("object/objnodes", _GLOBAL_$I$render__15cTerrainObjNode);
 
 INCLUDE_RODATA("object/objnodes", _vt$14cSkyBoxObjNode);
 

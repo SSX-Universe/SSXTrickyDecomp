@@ -35,14 +35,21 @@ public:
     virtual void unknownSlot2();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
-    void func_00159B50();
+    // Descriptive name: forgets the sequence's animations.
+    void reset();
     void func_00159BA8(int index, tSequenceAnim* anim);
-    void func_00159BB8(int index, int animation);
-    void func_00159D88(int frames);
-    void func_00159E38(int frames);
-    float func_00159E80();
-    void func_0015A030(float delta);
-    void func_0015A330(int frames);
+    // Descriptive name: puts an animation in a slot, unless it is there already.
+    void setAnimID(int index, int animation);
+    // Descriptive name: makes the sequence fade out in a number of frames, or in those it has left.
+    void fadeOut(int frames);
+    // Descriptive name: makes the sequence fade in in a number of frames.
+    void fadeIn(int frames);
+    // Descriptive name: how much of the sequence has played, from 0 to 1.
+    float getProgress();
+    // Descriptive name: moves the sequence on and notes the marks and sounds it passes.
+    void updateFrames(float delta);
+    // Descriptive name: sets where before its end the sequence starts to fade out.
+    void setFadeOutFrame(int frames);
     tSequenceAnim* func_0015ABD8(int index) const { return Animations[index]; }
     tSequenceAnim* func_0015ABC8(int index) { return Animations[index]; }
     int func_0015ABC0() const { return Count; }
@@ -54,10 +61,12 @@ public:
     int func_0015AB58() const { return Animations[0]->Frames->Count; }
     int func_0015AB50() const { return Unknown68; }
     int func_0015AB48() const { return Unknown64; }
-    // Descriptive name: inlined by func_0015A030 and in the rider's sequences (tu_0015F060).
+    // Descriptive name: inlined by updateFrames and in the rider's sequences (tu_0015F060).
     bool hasEnded() const { return Frames[0] >= Animations[0]->Frames->Count - 1; }
-    int func_0015AAF8(int index) const { return (Flags74 >> index) & 1; }
-    int func_0015AAE8(int index) const { return (Flags75 >> index) & 1; }
+    // Descriptive name: whether the sequence has passed a mark.
+    int isEventSet(int index) const { return (Flags74 >> index) & 1; }
+    // Descriptive name: whether the sequence passed a mark in this frame.
+    int isEventJustSet(int index) const { return (Flags75 >> index) & 1; }
     int func_0015AAD8(int index) const { return (Flags76 >> index) & 1; }
     int func_0015AAC8(int index) const { return (SoundFlags >> index) & 1; }
     void func_0015AAC0(int count) { Count = count; }

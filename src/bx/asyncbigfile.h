@@ -4,7 +4,7 @@
 #include "common.h"
 
 // The flags the file library allocates with (SSX 3's mb_default).
-extern int D_003BB978;
+extern int mb_default;
 
 // A mounted .big archive (SSX 3's cBigFile; Tricky's also keeps the file name). Named by its constructor's address.
 // Size 0x8C.
@@ -12,10 +12,11 @@ class cUnknown23BB70 {
 public:
     cUnknown23BB70();
     ~cUnknown23BB70();
-    bool func_0023BC28(const char* path, int flags); // mounts it (SSX 3's open)
-    bool func_0023BCC0(); // SSX 3's close
+    bool open(const char* path, int flags); // mounts it (SSX 3's open)
+    bool close(); // SSX 3's close
 
-    void func_0023BBE8(); // clears every member
+    // Descriptive name: Clears the archive's handle, name and mounted flag.
+    void reset(); // clears every member
 
     /* 0x00 */ bool Mounted;
     /* 0x04 */ char Name[0x81];

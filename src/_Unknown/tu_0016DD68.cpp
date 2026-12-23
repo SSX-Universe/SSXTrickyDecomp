@@ -9,22 +9,22 @@ INCLUDE_ASM("_Unknown/tu_0016DD68", __9CamCameraPCc);
 #ifdef SKIP_ASM
 CamCamera::CamCamera(const char* name)
 {
-    Data = static_cast<tCamDataPair*>(func_0016E518(name, 0));
+    Data = static_cast<tCamDataPair*>(find(name, 0));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DDA8__9CamCamera);
+INCLUDE_ASM("_Unknown/tu_0016DD68", getPosition__9CamCamera);
 #ifdef SKIP_ASM
-tCamData* CamCamera::func_0016DDA8()
+tCamData* CamCamera::getPosition()
 {
     Data->Unknown11C = &Data->Unknown000;
     return Data;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DDB8__9CamCamera);
+INCLUDE_ASM("_Unknown/tu_0016DD68", getLook__9CamCamera);
 #ifdef SKIP_ASM
-tCamLook* CamCamera::func_0016DDB8()
+tCamLook* CamCamera::getLook()
 {
     tCamLook* look = &Data->Unknown120;
     look->Unknown44 = &look->Unknown00;

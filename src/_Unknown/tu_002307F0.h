@@ -58,21 +58,27 @@ inline float Dot(const t3vect& a, const t4vect& b)
 }
 
 void func_00234F68(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
-void func_00250C10(float angle, float* sine, float* cosine);
+void fSinCos(float angle, float* sine, float* cosine);
 
 extern int D_0032DE88; // the current track number
-extern float D_00343998; // how near a camera must be for a rider to be heard
+// Descriptive name: How near a camera must be for a rider's speech to be heard.
+extern float gRiderHearingRadius; // how near a camera must be for a rider to be heard
 extern const int D_003A2750[10];
 extern const int D_003A38E8[3]; // the points a trick needs for each kind of remark
-extern const char* D_0034399C; // the narrator's script file
+// Descriptive name: The path of the narrator's script file.
+extern const char* kpNarratorScriptFilename; // the narrator's script file
 
 // Whether a line of kind `kind` may be spoken now: random, with chances that depend on how talkative the announcer is.
-int func_00235D58(cBXAudio* audio, int kind);
+// Descriptive name: Decides at random whether an announcer line of this kind is said, by its chance at the current
+// speech level.
+int ShouldSay(cBXAudio* audio, int kind);
 
 // Tell the sound system about a rider (unnamed; the script commands 17 and 18 call them).
 void func_002340B8(cBXAudio* audio, cBoarder* rider);
 void func_00234308(cBXAudio* audio, cBoarder* rider);
-void func_00235530(int handle); // called when a line ends
-void func_00235BA8(cBXAudio* audio, cBoarder* rider, int line, int queue);
+// Descriptive name: Adds the sample handle of a character script's speech to its queue.
+void StoreScriptHandle(int handle); // called when a line ends
+// Descriptive name: Requests a character script's speech line, at the rider if there is one.
+void SayScriptLine(cBXAudio* audio, cBoarder* rider, int line, int queue);
 
 #endif /* UNKNOWN_TU_002307F0_H */

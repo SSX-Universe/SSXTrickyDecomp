@@ -184,9 +184,9 @@ bool cWorldIntersectType::IsMeshInt(const tPolyModelMesh* mesh, bool is2Sided, t
 }
 #endif
 
-INCLUDE_ASM("intersect/worldinttypes", func_0025D5B8__C19cWorldIntersectType);
+INCLUDE_ASM("intersect/worldinttypes", getBoxCenter__C19cWorldIntersectType);
 #ifdef SKIP_ASM
-const t4Vector* cWorldIntersectType::func_0025D5B8() const
+const t4Vector* cWorldIntersectType::getBoxCenter() const
 {
     return &boxCenter;
 }

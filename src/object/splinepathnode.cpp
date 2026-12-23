@@ -19,7 +19,7 @@ static tRGB PathPurple = tRGB(0.5f, 0.0f, 0.5f);
 static tRGB PathBlue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB PathDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 
-void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
+void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 void func_001CE278(tLightMats* mats);
 cAnimObjectNode& func_0017D1C8(cControllerNode& node); // the node a controller is part of
 #endif
@@ -36,7 +36,7 @@ cSplinePathNode::cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplin
     Unknown44 = data->Unknown20;
     Unknown3C = data->Unknown24 != 0;
     Poses = new ("SplinePathModelPoses", 0x40000000) tSplinePathPose[NumPoses];
-    Path.func_002514C0(data->Path);
+    Path.init(data->Path);
     Unknown40 = 0;
     Speed = data->Speed * 100.0f / 60.0f;
     Spacing = Path.getLength() / NumPoses;
@@ -81,12 +81,12 @@ cSplinePathNode::cSplinePathNode(int bucket, cBxReplayFrame* data)
     : cBxSortObjNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cSplinePathNodeState*>(this)), sizeof(cSplinePathNodeState));
-    Instance = reinterpret_cast<tInstanceRecord*>(func_00192DF0(data, data));
+    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
     Unknown80 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMin), 1.0f) - reinterpret_cast<const t4Matrix*>(Instance)->getOffset();
     Unknown90 = t4Vector(static_cast<const t3Vector&>(Instance->m_fvMax), 1.0f) - reinterpret_cast<const t4Matrix*>(Instance)->getOffset();
     Poses = new ("SplinePathModelPoses", 0x40000000) tSplinePathPose[NumPoses];
     data->read(reinterpret_cast<char*>(Poses), NumPoses * sizeof(tSplinePathPose));
-    Path.func_00251A28(data);
+    Path.readFromReplayFrame(data);
 }
 #endif
 
@@ -110,7 +110,7 @@ void cSplinePathNode::update()
         return;
     }
     t4Vector direction(0.0f, 0.0f, 0.0f, 0.0f);
-    func_001FA838(&direction);
+    updatePoses(&direction);
     Distance += Speed;
     if (Distance < 0.0f) {
         Distance = 0.0f;
@@ -132,19 +132,19 @@ void cSplinePathNode::update()
         func_001FAAD0(&direction);
     }
     if (NumPoses == 1 && Instance->m_pActiveNode && (Instance->m_iFlags & 0x80)) {
-        Instance->m_pActiveNode->func_0013B758(Poses[0].Position, Poses[0].Rotation);
+        Instance->m_pActiveNode->setPosition(Poses[0].Position, Poses[0].Rotation);
     }
 }
 #endif
 
-INCLUDE_ASM("object/splinepathnode", func_001FA838__15cSplinePathNodeP8t4Vector);
+INCLUDE_ASM("object/splinepathnode", updatePoses__15cSplinePathNodeP8t4Vector);
 #ifdef SKIP_ASM
-void cSplinePathNode::func_001FA838(t4Vector* direction)
+void cSplinePathNode::updatePoses(t4Vector* direction)
 {
     float distance = Distance;
 
     for (int i = 0; i < NumPoses; i++) {
-        func_001FA8D8(i, direction, distance);
+        updatePose(i, direction, distance);
         distance += Spacing;
         if (distance >= Path.getLength()) {
             distance -= Path.getLength();
@@ -153,14 +153,14 @@ void cSplinePathNode::func_001FA838(t4Vector* direction)
 }
 #endif
 
-INCLUDE_ASM("object/splinepathnode", func_001FA8D8__15cSplinePathNodeiP8t4Vectorf);
+INCLUDE_ASM("object/splinepathnode", updatePose__15cSplinePathNodeiP8t4Vectorf);
 #ifdef SKIP_ASM
-void cSplinePathNode::func_001FA8D8(int index, t4Vector* direction, float distance)
+void cSplinePathNode::updatePose(int index, t4Vector* direction, float distance)
 {
     float pitch = 0.0f;
     float roll = 0.0f; // stays 0; retail works the pitch out from this second variable, not from pitch itself
 
-    Path.func_002515C8(&Poses[index].Position, direction, distance);
+    Path.getPos(&Poses[index].Position, direction, distance);
     float heading = Unknown44 + EA::Math::kPi / 2.0f;
     if (Unknown34 == 2 && Speed < 0.0f) {
         heading += EA::Math::kPi;
@@ -183,15 +183,15 @@ INCLUDE_ASM("object/splinepathnode", func_001FAAD0__15cSplinePathNodeP8t4Vector)
 #ifdef SKIP_ASM
 void cSplinePathNode::func_001FAAD0(t4Vector* direction)
 {
-    cPlayer* last = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
-    for (int i = 1; i < D_00337C58->Unknown730->Unknown1C->getNumPlayers(); i++) {
-        cPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[i];
+    cPlayer* last = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[0];
+    for (int i = 1; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumPlayers(); i++) {
+        cPlayer* player = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[i];
         if (player->Unknown110 < last->Unknown110) {
             last = player;
         }
     }
     float distance = Poses[0].Position * *direction;
-    float target = static_cast<const t4Vector&>(last->Unknown140) * *direction + 6000.0f;
+    float target = static_cast<const t4Vector&>(last->Position) * *direction + 6000.0f;
     Speed = (distance - target) / -10.0f;
 }
 #endif
@@ -203,7 +203,7 @@ static inline void rotateMatrix(t4Matrix& matrix, const t4Vector& axis, float an
     t4Matrix rotation;
     float s;
     float c;
-    func_00250C10(angle, &s, &c);
+    fSinCos(angle, &s, &c);
     float t = 1.0f - c;
     float tx = t * axis.Vector.X;
     float ty = t * axis.Vector.Y;
@@ -231,20 +231,20 @@ static inline void rotateMatrix(t4Matrix& matrix, const t4Vector& axis, float an
 }
 #endif
 
-INCLUDE_ASM("object/splinepathnode", func_0017DF00__15cSplinePathNode);
+INCLUDE_ASM("object/splinepathnode", render__15cSplinePathNode);
 #ifdef SKIP_ASM
 // Draws the instance's model at each position that is in view.
-void cSplinePathNode::func_0017DF00()
+void cSplinePathNode::render()
 {
     if (Unknown3C) {
-        Path.func_00251748(&Unknown54);
+        Path.draw(&Unknown54);
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     tModelRecord* model = Instance->m_Model;
     for (int i = 0; i < NumPoses; i++) {
         t4Vector min = Unknown80 + Poses[i].Position;
         t4Vector max = Unknown90 + Poses[i].Position;
-        if (graphics->func_001E1B10(min, max) != 1) {
+        if (graphics->ClipBoxToView(min, max) != 1) {
             t4Matrix transform = t4Matrix::Identity;
             rotateMatrix(transform, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), Poses[i].Rotation.Vector.Z);
             rotateMatrix(transform, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Poses[i].Rotation.Vector.Y);
@@ -271,25 +271,25 @@ void cSplinePathNode::writeToReplayFrame(cBxReplayFrame* data)
     state->StateSize = sizeof(cSplinePathNodeState);
     state->StateMarker = 0xDEADBF1C;
     data->write(reinterpret_cast<const char*>(state), sizeof(cSplinePathNodeState));
-    func_00192F30(data, reinterpret_cast<cAIUnknownRefItem*>(Instance), data);
+    writeReplayInstance(data, reinterpret_cast<cAIUnknownRefItem*>(Instance), data);
     data->write(reinterpret_cast<const char*>(Poses), NumPoses * sizeof(tSplinePathPose));
-    Path.func_002519B0(data);
+    Path.writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("object/splinepathnode", _GLOBAL_$I$__15cSplinePathNodeiP15tInstanceRecordPC15tSplinePathData);
 
-INCLUDE_ASM("object/splinepathnode", func_001FB300__15cSplinePathNodeRC4tRGB);
+INCLUDE_ASM("object/splinepathnode", setColour__15cSplinePathNodeRC4tRGB);
 #ifdef SKIP_ASM
-void cSplinePathNode::func_001FB300(const tRGB& colour)
+void cSplinePathNode::setColour(const tRGB& colour)
 {
     Unknown54 = tUnknown1FA108(1.0f, colour.R, colour.G, colour.B);
 }
 #endif
 
-INCLUDE_ASM("object/splinepathnode", func_001FB350__15cSplinePathNodef);
+INCLUDE_ASM("object/splinepathnode", setSpeed__15cSplinePathNodef);
 #ifdef SKIP_ASM
-void cSplinePathNode::func_001FB350(float speed)
+void cSplinePathNode::setSpeed(float speed)
 {
     Speed = speed / 60.0f;
 }

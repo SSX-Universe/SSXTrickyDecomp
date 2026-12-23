@@ -34,7 +34,7 @@ objects (`./configure.py -c --objects && ninja`).
    Define functions in address order: two empty virtuals defined in swapped order changed the vtable and the link.
    Vectors: a 16-byte copy compiles to `lq`/`sq` only through the 128-bit `tQuadWord` type (`src/math/vector.h`,
    as in SSX 3's EA vector header); a plain struct copy gives `ld`/`sd`. A `t4Vector` returned by value needs its own copy constructor (`t4Vector(const t4Vector&)`, the same `tQuadWord` copy) to give the hidden-pointer return one `lq`/`sq`; the base `t4vect` must stay free of constructors, or arrays of vectors in other classes grow construction loops.
-   A callee declared `void` that really returns a value can swap v0 and v1 after the call (`func_0017CD30` returns its
+   A callee declared `void` that really returns a value can swap v0 and v1 after the call (`copyTextPart` returns its
    destination, as `strncpy` does; `cFE3DWColouredText::unknownSlot11` matched once it was declared so).
    GS register values are best written as the Sony SDK's libgraph macros, with every field, zeros included
    (`SCE_GS_SET_CLAMP` in `render/bxps2ds`: the zero fields change the code).
@@ -148,7 +148,7 @@ More levers that matched partials here:
 - Holding a test in a named local before a store (`int atTop = a == b; block->state = 1;`) puts the store in
   the branch delay slot, as retail does.
 - When hand reordering fails, search statement orders: each `check_func.py` run takes about 0.3 s, so a script
-  can hill-climb over a few hundred orders (`func_00223450` matched that way).
+  can hill-climb over a few hundred orders (`pathxSND_close` matched that way).
 - This compiler's constructors always return `this`: a retail function that doesn't is an init function, not a
   constructor (`__9cPadCache` is misnamed and needs a real name).
 - Some retail "index" loops are count-down pointer walks in source: `do { ...; n--; e++; } while (n >= 0);`.
@@ -164,7 +164,7 @@ More levers that matched partials here:
 - A `void` function whose last statement is `new (...) T(args);` tail-jumps to the constructor; `return new ...`
   does not.
 - `(double)f` (printf arguments) calls libgcc's `fptodp`: the EE has no hardware double.
-- When a derived class overrides a base virtual, give it the base slot's name (`update`, `func_0017DF00`), not
+- When a derived class overrides a base virtual, give it the base slot's name (`update`, `render`), not
   `unknownSlotN`, or it becomes a new slot and every virtual call through the class shifts.
 - A null test of a pointer-to-member compiles to the index-halfword test: write `if (mCallback != 0)`.
 - A loop whose retail compare is `sltu` wants an `unsigned int` counter.
@@ -238,7 +238,7 @@ More levers that matched partials here:
   `for` gives 97-99%.
 - FE state slots 21 and 26 take the calling `cFE3DWidget*` (the group/menu handler passes `this`); slot 23
   is unconfirmed (its callers pass a widget too).
-- Before changing a callee's signature, grep every declaration of it: two workers gave `func_001F9E50` two
+- Before changing a callee's signature, grep every declaration of it: two workers gave `getPicture` two
   different ones (`(void*)` in fe3dstate.h, `extern "C" (void*, int)` in fe3d_callees.h) and the merge lost
   matches. The asm (`$a1` used) settled it; one C++ declaration now lives in bx/appman.h.
 - A pointer-to-member constant in `.rodata` reads `{0, -1, function address}`; the address names the
@@ -283,14 +283,14 @@ More levers that matched partials here:
   gives base-plus-offset instead.
 - Reading a field before a call whose result is used next (`int state = r->X; int s = f(r);`) puts the `lw` in
   the call's delay slot as retail does.
-- A symbol must start a function: naming a jump target inside another function (`func_00165778` in
-  `func_00165688`) makes splat drop the label and the link fails.
-- `func_002C5160` (text lookup) is declared once, in `ui/overlayman_callees.h`, returning `const unsigned short*`
+- A symbol must start a function: naming a jump target inside another function (`setupPractice` in
+  `setupSingle`) makes splat drop the label and the link fails.
+- `LOCALE_getstr` (text lookup) is declared once, in `ui/overlayman_callees.h`, returning `const unsigned short*`
   (locale text is 16-bit); `main/lessonman.h` includes it and the lesson's `Choices` are `const unsigned short*`.
 - A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`D_0032B390 + 8`) is an inline accessor returning the
   member's address: `D_0032B390.getOptions()` (`main/gamedata.h`, `return &Options;`). `&D_0032B390.Options` folds the 8
   into the `%lo`. Code outside `tAIUnknownTable` always reads the block through the accessor; the class's own methods
-  use `Options` directly (the accessor there breaks three matches: `func_00161A98`, `func_00163468`, `func_00163E70`).
+  use `Options` directly (the accessor there breaks three matches: `applyOptions`, `getRecords`, `resetRider`).
 - `Items + i + 1` and `&Items[i + 1]` are both natural forms and can compile differently: use the one that matches.
 - Reading a widget into a local (`cFE3DProgressBar* bar = getByID(2)->Unknown114;`) before `obj->slotN(bar->X)` moves the
   vtable load after the `getByID` call as retail has it; the inline `a->slot(getByID(..)...)` form loads it first.
@@ -312,7 +312,7 @@ More levers that matched partials here:
   unit (`cUnknown195FF0::setScale`); open lead for `func_002B4CC8` and `func_002B4E60`.
 - Read a jump table's case order from its `jtbl_*` in rodata (label addresses), not from the case values.
 - `lb` against retail's `lbu` in the FE factory functions: retail inlines the base accessors
-  `func_00276408`/`00276440`/`00276450`, which are out of line in fe3dstate.cpp here; making them header inlines is
+  `getUserNum`/`00276440`/`00276450`, which are out of line in fe3dstate.cpp here; making them header inlines is
   the lead.
 - GCC's implicit `operator=` keeps the destination's vptr, so a polymorphic struct copy is just `a = b`.
 - Fields that retail reloads every use (DMA buffer indices) are `volatile` in the original, as in SSX 3; take the
@@ -333,9 +333,9 @@ More levers that matched partials here:
 
 - Naming a base class on a member (`cResultsOverlay::Entries[i]`) can compile to other code than the plain name
   (`Entries[i]`): the address is added the other way round. Qualify only where the name is ambiguous
-  (`cRaceResultsOverlay::func_001A88F8` matched this way).
+  (`cRaceResultsOverlay::updateOverlay` matched this way).
 - In an inline helper, where a local object is declared among the stores moves registers in the caller
-  (`cBoarder::func_0012B340` matched with `fall` declared before the first store).
+  (`cBoarder::predictFlight` matched with `fall` declared before the first store).
 
 ## Banned in game source
 

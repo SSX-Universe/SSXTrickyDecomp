@@ -23,7 +23,7 @@ void MIX_setpitch(int voice, int pitch)
         method = sndmix.resamplequality > 0x18;
         psmv->prss->sfn.restorefn = 0;
         psmv->prss->sfn.priority = 0xA0;
-        SFILTER_rsfinit(psmv->prss, D_00350FB8.cputypes, method);
+        SFILTER_rsfinit(psmv->prss, sndgs.cputypes, method);
         SFILTER_add(&psmv->filterhead, &psmv->prss->sfn);
     }
     SFILTER_rsfsetpitch(psmv->prss, pitch);

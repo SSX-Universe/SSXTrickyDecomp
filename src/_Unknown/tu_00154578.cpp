@@ -2,58 +2,62 @@
 #ifdef SKIP_ASM
 #include "ai/trickname.h"
 #include "filesys_internal.h"
-extern char D_0031E070[]; // data/tutorial/trickdef.dat
-extern int D_0031E08C;    // whether it is loaded
+// Descriptive name: The path "data/tutorial/trickdef.dat".
+extern char kTrickDefFilename[]; // data/tutorial/trickdef.dat
+// Descriptive name: Set while the trick definition file is loaded.
+extern int gTrickDefLoaded;    // whether it is loaded
 
-extern tUnknown31E210 D_0031E210[12][30];
+extern tUnknown31E210 gTrickKeys[12][30];
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00154578", func_00154578);
 
-INCLUDE_ASM("_Unknown/tu_00154578", func_00154580__Fv);
+INCLUDE_ASM("_Unknown/tu_00154578", loadTrickDefs__Fv);
 #ifdef SKIP_ASM
-void func_00154580()
+void loadTrickDefs()
 {
-    FILE_loadat(D_0031E070, D_0031E210, sizeof(D_0031E210));
-    D_0031E08C = 1;
+    FILE_loadat(kTrickDefFilename, gTrickKeys, sizeof(gTrickKeys));
+    gTrickDefLoaded = 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154578", func_001545B8__Fv);
+INCLUDE_ASM("_Unknown/tu_00154578", unloadTrickDefs__Fv);
 #ifdef SKIP_ASM
-void func_001545B8()
+void unloadTrickDefs()
 {
-    D_0031E08C = 0;
+    gTrickDefLoaded = 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154578", func_001545C8__FiiRC14tUnknown31E210);
+INCLUDE_ASM("_Unknown/tu_00154578", setTrickDef__FiiRC14tUnknown31E210);
 #ifdef SKIP_ASM
 // Changes a trick and saves the file.
-void func_001545C8(int page, int index, const tUnknown31E210& trick)
+// Descriptive name: changes a trick of the tutorial's trick file and saves the file.
+void setTrickDef(int page, int index, const tUnknown31E210& trick)
 {
-    D_0031E210[page][index] = trick;
-    FILE_save(D_0031E070, reinterpret_cast<const char*>(D_0031E210), sizeof(D_0031E210));
+    gTrickKeys[page][index] = trick;
+    FILE_save(kTrickDefFilename, reinterpret_cast<const char*>(gTrickKeys), sizeof(gTrickKeys));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154578", func_00154638__Fii);
+INCLUDE_ASM("_Unknown/tu_00154578", getTrickDef__Fii);
 #ifdef SKIP_ASM
-const tUnknown31E210* func_00154638(int page, int index)
+const tUnknown31E210* getTrickDef(int page, int index)
 {
-    return &D_0031E210[page][index];
+    return &gTrickKeys[page][index];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154578", func_00154660__Fii);
+INCLUDE_ASM("_Unknown/tu_00154578", getTrickDefToEdit__Fii);
 #ifdef SKIP_ASM
-tUnknown31E210* func_00154660(int page, int index)
+// Descriptive name: a trick of the tutorial's trick file, to change.
+tUnknown31E210* getTrickDefToEdit(int page, int index)
 {
-    return &D_0031E210[page][index];
+    return &gTrickKeys[page][index];
 }
 #endif
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-char D_0031E070[] = "data/tutorial/trickdef.dat";
-int D_0031E08C = 0; // whether it is loaded
+char kTrickDefFilename[] = "data/tutorial/trickdef.dat";
+int gTrickDefLoaded = 0; // whether it is loaded

@@ -5,7 +5,7 @@
 #include "math/vector.h"
 
 // The allocation labelled "dynamic particles" holds 250 linked records of 0x80 bytes.
-// Descriptive names, the members' too, from what func_001D9208 does with them.
+// Descriptive names, the members' too, from what updateSlot does with them.
 struct tDynamicParticle {
     /* 0x00 */ tDynamicParticle* Prev;
     /* 0x04 */ tDynamicParticle* Next;
@@ -57,15 +57,22 @@ class cParticleMan : public cBxObjNode {
 public:
     cParticleMan(int bucket);
     virtual ~cParticleMan();
-    tDynamicParticle* func_001D8FD8();
-    int func_001D9018(tDynamicParticle* particle);
-    int func_001D9060(const tParticleSettings* settings);
-    tParticleSettings* func_001D9108(int index);
-    int func_001D9138(int index);
-    int func_001D9208(int index, const t4Vector& position, const t4Vector& velocity);
-    int func_001D9700(int index);
+    // Descriptive name: Takes a particle from the free list, or returns 0 if it's empty.
+    tDynamicParticle* allocParticle();
+    // Descriptive name: Puts a particle back in the free list.
+    int freeParticle(tDynamicParticle* particle);
+    // Descriptive name: Copies the settings into a free emitter slot and returns its index, or -1.
+    int addSlot(const tParticleSettings* settings);
+    // Descriptive name: Returns the settings of an active emitter slot.
+    tParticleSettings* getSettings(int index);
+    // Descriptive name: Frees the particles of an emitter slot and the slot.
+    int removeSlot(int index);
+    // Descriptive name: Moves an emitter slot to a position and updates its particles.
+    int updateSlot(int index, const t4Vector& position, const t4Vector& velocity);
+    // Descriptive name: Draws the particles of an emitter slot.
+    int renderSlot(int index);
     virtual void update(); // slot 1 of retail's table (0x00392D30)
-    virtual void func_0017DF00();
+    virtual void render();
 
     /* 0x00C */ int ActiveSlots;
     /* 0x010 */ tParticleSlot Slots[12];

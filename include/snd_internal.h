@@ -398,9 +398,9 @@ typedef struct SNDMIDISTATE {
     /* 0x7C0 */ int lasthandle;
 } SNDMIDISTATE;
 
-extern SNDSTREAMCHANNEL* D_00350768[]; // the streams
-extern SNDMIDISTATE D_003507F0;
-extern int D_003507E8; // the last partial a note was given
+extern SNDSTREAMCHANNEL* sndss[]; // the streams
+extern SNDMIDISTATE sndms;
+extern int lastpartial; // the last partial a note was given
 
 int SNDI_midigetseqindex(int handle);
 int SNDI_midiupdatefade(int seqindex); // whether the fade stopped the sequence
@@ -412,23 +412,24 @@ void SNDI_midiparsepitchbend(int seqindex, SNDMIDICHAN* smc, int channel, int ls
 void SNDI_midiprocesstick(int seqindex);
 void SNDI_midiserver(void);
 
-extern SNDGLOBALSTATE D_00350FB8;
+extern SNDGLOBALSTATE sndgs;
 
 // Descriptive name: the library's globals. SNDSYS_setopts (87.7%) and SNDPLATFORM_outputset (96.8%) don't match without an
 // inline function like this one: retail works the address out again for each statement.
 static inline SNDGLOBALSTATE* getSndGlobals()
 {
-    return &D_00350FB8;
+    return &sndgs;
 }
 
-extern SNDPACKETCHAN* D_00358C38[]; // the packet players' channels
-extern int D_00351270;              // the count in the high bytes of the last handle given out
-extern short D_00351278[];          // the channels SNDVOICEI_alloc has picked so far
-extern unsigned char D_00351288[];  // the fractional semitone steps iSNDdetunetolinear scales by
-extern unsigned char D_00351390;    // the last patch key SNDBANKI_findfreekey gave out
-extern signed char D_00351388[];    // the envelope of a patch that has none
-extern signed char D_00351398[256][6]; // each speaker's volume by azimuth
-extern unsigned int D_00351A98[6];  // the random number generator's state
+extern SNDPACKETCHAN* sndpps[]; // the packet players' channels
+extern int lasthandle;              // the count in the high bytes of the last handle given out
+extern short sndvoicereserved[];          // the channels SNDVOICEI_alloc has picked so far
+extern unsigned char sndcents[];  // the fractional semitone steps iSNDdetunetolinear scales by
+extern unsigned char freekey;    // the last patch key SNDBANKI_findfreekey gave out
+extern signed char snddefaultenvelope[];    // the envelope of a patch that has none
+// Descriptive name: Each speaker's volume, by azimuth.
+extern signed char sndspeakervolumes[256][6]; // each speaker's volume by azimuth
+extern unsigned int SNDIrandseed[6];  // the random number generator's state
 
 int SNDVOICEI_isreserved(int voice, int count);
 int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end);

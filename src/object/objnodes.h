@@ -10,8 +10,10 @@
 
 // The object the terrain node draws through (unnamed; a global at 0x346488).
 class cAIUnknownView;
-void func_00200390(cObjUnknown346488* obj);
-void func_002008F8(cObjUnknown346488* obj);
+// Descriptive name: Renders the models of the world.
+void renderModels(cObjUnknown346488* obj);
+// Descriptive name: Renders the terrain patches.
+void renderPatches(cObjUnknown346488* obj);
 void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count);
 void func_00260458(cObjUnknown346488* obj, const cAIUnknownView* view, float value);
 
@@ -27,7 +29,7 @@ class cSkyBoxObjNode : public cBxObjNode {
 public:
     cSkyBoxObjNode(int bucket);
     virtual ~cSkyBoxObjNode();
-    virtual void func_0017DF00();
+    virtual void render();
 
     /* 0x0C */ tModelRecord* Data;
 };
@@ -37,7 +39,7 @@ class cModelsObjNode : public cBxObjNode {
 public:
     cModelsObjNode(int bucket) : cBxObjNode(bucket) {}
     virtual ~cModelsObjNode();
-    virtual void func_0017DF00();
+    virtual void render();
 };
 
 // A world node for the terrain (RTTI name).
@@ -45,7 +47,7 @@ class cTerrainObjNode : public cBxObjNode {
 public:
     cTerrainObjNode(int bucket) : cBxObjNode(bucket) {}
     virtual ~cTerrainObjNode();
-    virtual void func_0017DF00();
+    virtual void render();
 };
 
 #endif /* OBJECT_OBJNODES_H */

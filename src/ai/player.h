@@ -24,9 +24,11 @@ public:
     virtual ~cPlayer();
     // These override the rider's virtuals of the same address (cPlayer's vtable of the rider is at 0x36F168).
     virtual void update();
-    virtual void func_00122E50(tComputerInput* input);
-    virtual void func_0011A798(const t4Vector& position, const t4Vector& a, const t4Vector& b);
-    virtual void func_0011A7A0(float amount);
+    virtual void getControlCmd(tComputerInput* input);
+    // Descriptive name: shakes the player's pad when he hits a surface, by the speed into it.
+    virtual void rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b);
+    // Descriptive name: shakes the player's pad by an amount.
+    virtual void rumble(float amount);
     virtual void func_00122D90(int value);
     virtual void func_00122D88(float value);
     virtual void func_00122D80(float value);
@@ -35,12 +37,14 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     // Whether an event of the type lies on the AI path up to this far ahead of the rider.
-    bool func_00153220(int type, float distance);
-    void func_00152770(cInput* input);
-    void func_00153130();
+    // Descriptive name: whether the path has an event of a type within a distance ahead.
+    bool isEventAhead(int type, float distance);
+    void setInput(cInput* input);
+    // Descriptive name: speeds the player up a little by how far behind the rider he is tied to he is.
+    void updateSpeedScale();
     cUnknown193A78* func_00153538(int index);
     bool func_00153558(int index);
-    cInput* func_00153660();
+    cInput* getInput();
 
     /* 0x870 */ cInput* Unknown870;
     /* 0x874 */ cUnknown150A70* Unknown874;

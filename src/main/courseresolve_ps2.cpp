@@ -82,8 +82,8 @@ int cCourseResolve_PS2::ResolveDataHeader(tResolveFile* file)
     if (file->TextureFlipOffset != 0) {
         file->TextureFlipOffset += reinterpret_cast<int>(file);
     }
-    RefMan.func_00254E58();
-    RefMan.func_00254E98();
+    RefMan.indexMaterialBlocks();
+    RefMan.indexTextureFlips();
     if (file->MaterialOffset != 0) {
         ResolveMaterials(file->NumMaterials, file->Materials);
     }
@@ -271,7 +271,7 @@ int func_00255E48(cCourseResolve_PS2* resolve, int count, tPS2ModelDMA* models)
     ResolveDebugPrint("### RESOLVING MODELS DMA");
     if (count > 0) {
         do {
-            func_00255EB8(resolve, models);
+            ResolveModelDMA(resolve, models);
             count--;
             models = reinterpret_cast<tPS2ModelDMA*>(reinterpret_cast<char*>(models) + models->Length);
         } while (count != 0);
@@ -280,19 +280,19 @@ int func_00255E48(cCourseResolve_PS2* resolve, int count, tPS2ModelDMA* models)
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", func_00255EB8__FP18cCourseResolve_PS2P12tPS2ModelDMA);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveModelDMA__FP18cCourseResolve_PS2P12tPS2ModelDMA);
 #ifdef SKIP_ASM
-int func_00255EB8(cCourseResolve_PS2* resolve, tPS2ModelDMA* model)
+int ResolveModelDMA(cCourseResolve_PS2* resolve, tPS2ModelDMA* model)
 {
     ResolveDebugPrint("### RESOLVING MODEL DMA");
-    func_00255F08(resolve, model->NumHierarchies, model->HierarchiesDMA, model->Flags);
+    ResolveModelDMAHierarchies(resolve, model->NumHierarchies, model->HierarchiesDMA, model->Flags);
     return 1;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", func_00255F08__FP18cCourseResolve_PS2iP16tPS2HierarchyDMAi);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveModelDMAHierarchies__FP18cCourseResolve_PS2iP16tPS2HierarchyDMAi);
 #ifdef SKIP_ASM
-int func_00255F08(cCourseResolve_PS2* resolve, int count, tPS2HierarchyDMA* hierarchies, int flags)
+int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tPS2HierarchyDMA* hierarchies, int flags)
 {
     ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHIES");
     int i = 0;
@@ -301,14 +301,14 @@ int func_00255F08(cCourseResolve_PS2* resolve, int count, tPS2HierarchyDMA* hier
         do {
             ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHY");
             if (hierarchy->First != 0) {
-                func_00255FF0(resolve, hierarchy->First, flags);
+                ResolveMeshDMA(resolve, hierarchy->First, flags);
             }
             if (hierarchy->Second != 0 && hierarchy->First != hierarchy->Second) {
-                func_00255FF0(resolve, hierarchy->Second, flags);
+                ResolveMeshDMA(resolve, hierarchy->Second, flags);
             }
             if (hierarchy->Third != 0 && hierarchy->First != hierarchy->Third
                 && hierarchy->Second != hierarchy->Third) {
-                func_00255FF0(resolve, hierarchy->Third, flags);
+                ResolveMeshDMA(resolve, hierarchy->Third, flags);
             }
             i++;
             hierarchy++;
@@ -318,23 +318,23 @@ int func_00255F08(cCourseResolve_PS2* resolve, int count, tPS2HierarchyDMA* hier
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", func_00255FF0__FP18cCourseResolve_PS2P15tPS2MeshListDMAi);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveMeshDMA__FP18cCourseResolve_PS2P15tPS2MeshListDMAi);
 #ifdef SKIP_ASM
-int func_00255FF0(cCourseResolve_PS2* resolve, tPS2MeshListDMA* list, int flags)
+int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2MeshListDMA* list, int flags)
 {
     ResolveDebugPrint("### RESOLVING MESH DMA ");
     tPS2MeshDMA** mesh = list->Meshes;
     for (int i = 0; i < list->NumMeshes; i++) {
-        func_00256080(resolve, *mesh, flags);
+        ResolveMeshContextDMA(resolve, *mesh, flags);
         mesh++;
     }
     return 1;
 }
 #endif
 
-INCLUDE_ASM("main/courseresolve_ps2", func_00256080__FP18cCourseResolve_PS2P11tPS2MeshDMAi);
+INCLUDE_ASM("main/courseresolve_ps2", ResolveMeshContextDMA__FP18cCourseResolve_PS2P11tPS2MeshDMAi);
 #ifdef SKIP_ASM
-int func_00256080(cCourseResolve_PS2* resolve, tPS2MeshDMA* mesh, int flags)
+int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshDMA* mesh, int flags)
 {
     ResolveDebugPrint("### RESOLVING PS2 MESH CONTEXT DMA ");
     if (flags & 0x10) {

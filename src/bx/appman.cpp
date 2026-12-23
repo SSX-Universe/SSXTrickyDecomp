@@ -26,13 +26,13 @@
 #include "string.h"
 
 void func_0017C1D0(void* text);
-void func_0023BE28();
+void clearAsyncBigFileRequests();
 
 INCLUDE_ASM("bx/appman", __7cAppManP13cExecutionMan);
 #ifdef SKIP_ASM
 cAppMan::cAppMan(cExecutionMan* executionMan)
 {
-    D_00337C58 = static_cast<cApplication*>(this);
+    cAppMan::TheAppMan = static_cast<cApplication*>(this);
     ExecutionMan = executionMan;
     Unknown14 = 10;
     Unknown18 = 1.0f;
@@ -63,14 +63,14 @@ int cAppMan::Run(int argc, char** argv)
     delete pads;
     ExecutionMan->purge();
     delete ExecutionMan;
-    D_00337C58 = 0;
+    cAppMan::TheAppMan = 0;
     return 0;
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017C6B8__7cAppManP11cLoadModule);
+INCLUDE_ASM("bx/appman", startLoadModule__7cAppManP11cLoadModule);
 #ifdef SKIP_ASM
-void cAppMan::func_0017C6B8(cLoadModule* module)
+void cAppMan::startLoadModule(cLoadModule* module)
 {
     Module = module;
     module->unknownSlot1();
@@ -89,7 +89,7 @@ inline void cAppMan::runOneModule()
     int steps = 0;
     int done = 0;
     ActiveModule->Init();
-    func_0017C908();
+    endLoadModule();
     ActiveModule->func_00182068();
     Pads->func_0017A658();
     for (;;) {
@@ -102,7 +102,7 @@ inline void cAppMan::runOneModule()
             ActiveModule = 0;
             if (!Unknown20) {
                 ActiveModule = CreateModule();
-                func_0017C998();
+                showLoadModule();
             }
             return;
         }
@@ -136,9 +136,9 @@ void cAppMan::RunModule()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017C908__7cAppMan);
+INCLUDE_ASM("bx/appman", endLoadModule__7cAppMan);
 #ifdef SKIP_ASM
-void cAppMan::func_0017C908()
+void cAppMan::endLoadModule()
 {
     if (Module) {
         LoadState = 3;
@@ -151,9 +151,9 @@ void cAppMan::func_0017C908()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017C998__7cAppMan);
+INCLUDE_ASM("bx/appman", showLoadModule__7cAppMan);
 #ifdef SKIP_ASM
-void cAppMan::func_0017C998()
+void cAppMan::showLoadModule()
 {
     Module->func_00182060();
     LoadState = 2;
@@ -181,16 +181,16 @@ void cAppMan::OnVBlankEnd()
     case 1:
         Module->func_00182060();
         LoadState = 2;
-        func_0017CB40();
+        updateLoadModule();
         break;
     case 2:
-        func_0017CB40();
+        updateLoadModule();
         break;
     case 3:
         if (Module->unknownSlot3()) {
             LoadState = 0;
         } else {
-            func_0017CB40();
+            updateLoadModule();
         }
         break;
     }
@@ -198,9 +198,9 @@ void cAppMan::OnVBlankEnd()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017CB40__7cAppMan);
+INCLUDE_ASM("bx/appman", updateLoadModule__7cAppMan);
 #ifdef SKIP_ASM
-void cAppMan::func_0017CB40()
+void cAppMan::updateLoadModule()
 {
     while (Pads->GetInputs()) {
         Module->unknownSlot5();
@@ -218,5 +218,5 @@ INCLUDE_ASM("bx/appman", func_0017CC08);
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 class cApplication;
-cApplication* D_00337C58 = 0;
+cApplication* cAppMan::TheAppMan = 0;
 int D_00337C5C = 1;

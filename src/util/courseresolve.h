@@ -38,16 +38,25 @@ public:
         }
     }
     ~cCourseResolveUnknown();
-    void func_001859C0();
-    void func_00185A28();
-    void func_00185A78(int index);
-    cCourseResolve* func_00185D50(int index);
+    // Descriptive name: empties every resolver and forgets the loaded models.
+    void init();
+    // Descriptive name: frees every loaded model, the last one first.
+    void freeAll();
+    // Descriptive name: frees one loaded model.
+    void free(int index);
+    // Descriptive name: the resolver of a course by its index.
+    cCourseResolve* getResolver(int index);
     void* func_00185D68(int slot);
-    int func_00185DC0();
-    void func_00185DC8(int value);
-    int func_00185C28(const char* name);
-    void func_00185B18(int id);
-    void func_00185DD0(cCourseResolve* resolve, const char* path);
+    // Descriptive name: how many resolvers are loaded.
+    int getNumLoaded();
+    // Descriptive name: sets how many resolvers are loaded.
+    void setNumLoaded(int value);
+    // Descriptive name: loads a model file into the next free resolver and returns its number, or -1.
+    int load(const char* name);
+    // Descriptive name: loads the model files of a course into their slots.
+    void loadCourse(int id);
+    // Descriptive name: replaces a loaded file's texture numbers with the textures of its shape file.
+    void setTextures(cCourseResolve* resolve, const char* path);
 
     /* 0x00 */ int NumCourses;
     /* 0x04 */ cCourseResolve Resolvers[10];
@@ -55,6 +64,7 @@ public:
     /* 0xD0 */ int Slots[12];
 };
 extern cCourseResolveUnknown D_00337CE8;
-extern const char* D_00337CB8[]; // the file names, by file id
+// Descriptive name: The course file names, by file id.
+extern const char* kCourseFileNames[]; // the file names, by file id
 
 #endif /* UTIL_COURSERESOLVE_H */

@@ -2,10 +2,10 @@
 #include "ai/ai.h"
 #include "ai/boarderhandler.h"
 
-INCLUDE_ASM("_Unknown/tu_00126948", func_00126948__8cBoarderf);
+INCLUDE_ASM("_Unknown/tu_00126948", setupLean__8cBoarderf);
 #ifdef SKIP_ASM
 // SSX 3's cRider::setupLean: leans towards value, less below full speed and slower in deep snow.
-void cBoarder::func_00126948(float value)
+void cBoarder::setupLean(float value)
 {
     if (Unknown130 == 0.0f) {
         value = bracket(-0.90518558f, value, 0.90518558f);
@@ -17,48 +17,48 @@ void cBoarder::func_00126948(float value)
             fullSpeed = 1134.9739f;
         }
     }
-    float speedScale = ~Unknown150 / fullSpeed;
+    float speedScale = ~Velocity / fullSpeed;
     if (speedScale < 1.0f) {
         value *= speedScale;
     }
-    float rate = bracket(0.1f, EA::Math::fAbs(value - Unknown214.X) * 7.0173593f, 8.0183487f);
-    if (Unknown290 == 3 || Unknown290 == 4) {
+    float rate = bracket(0.1f, EA::Math::fAbs(value - Lean.X) * 7.0173593f, 8.0183487f);
+    if (SurfaceType == 3 || SurfaceType == 4) {
         rate *= 0.59997261f;
     }
-    Unknown214.RateSlide(value, rate);
+    Lean.RateSlide(value, rate);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00126948", func_00126AC8__8cBoarderf);
+INCLUDE_ASM("_Unknown/tu_00126948", setupRailBalance__8cBoarderf);
 #ifdef SKIP_ASM
 // Like SSX 3's cRider::setupRailBalance.
-void cBoarder::func_00126AC8(float value)
+void cBoarder::setupRailBalance(float value)
 {
-    Unknown214.RateSlide(value, bracket(0.1f, EA::Math::fAbs(value - Unknown214.X) * 7.0173593f, 8.0183487f));
+    Lean.RateSlide(value, bracket(0.1f, EA::Math::fAbs(value - Lean.X) * 7.0173593f, 8.0183487f));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00126948", func_00126B38__8cBoarderff);
+INCLUDE_ASM("_Unknown/tu_00126948", setupCrouchBrake__8cBoarderff);
 #ifdef SKIP_ASM
 // SSX 3's cRider::setupCrouchBrake: one of the two must be back at zero before the other moves.
-void cBoarder::func_00126B38(float first, float second)
+void cBoarder::setupCrouchBrake(float first, float second)
 {
-    if (first > 0.0f && Unknown1FC.X != 0.0f) {
-        Unknown1FC.RateSlide(0.0f, 5.0353317f);
+    if (first > 0.0f && Brake.X != 0.0f) {
+        Brake.RateSlide(0.0f, 5.0353317f);
     } else if (second != 0.0f && Unknown208.X > 0.0f) {
         Unknown208.RateSlide(0.0f, 5.0024881f);
     } else {
-        func_00126C00(first);
-        func_00126C78(second);
+        moveCrouch(first);
+        moveBrake(second);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00126948", func_00126C00__8cBoarderf);
+INCLUDE_ASM("_Unknown/tu_00126948", moveCrouch__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::func_00126C00(float value)
+void cBoarder::moveCrouch(float value)
 {
-    if (value > 0.0f && Unknown1FC.X != 0.0f) {
+    if (value > 0.0f && Brake.X != 0.0f) {
         value = 0.0f;
     }
     float distance = EA::Math::fAbs(value - Unknown208.X);
@@ -67,52 +67,52 @@ void cBoarder::func_00126C00(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00126948", func_00126C78__8cBoarderf);
+INCLUDE_ASM("_Unknown/tu_00126948", moveBrake__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::func_00126C78(float value)
+void cBoarder::moveBrake(float value)
 {
     if (Unknown130 == 0.0f && Unknown428 != 6) {
         value = bracket(-1.0f, value, 1.0f);
     }
     float target = value;
-    float lean = Unknown214.X;
-    float leanTarget = Unknown214.Z;
+    float lean = Lean.X;
+    float leanTarget = Lean.Z;
     if (target != 0.0f && Unknown208.X > 0.0f) {
         target = 0.0f;
     }
     if ((leanTarget < 0.0f && target > 0.0f) || (leanTarget > 0.0f && target < 0.0f)) {
         target = -value;
         if ((lean > 0.0f && leanTarget < 0.0f) || (lean < 0.0f && leanTarget > 0.0f)) {
-            leanTarget = EA::Math::fAbs(Unknown214.Y * Unknown1FC.X / lean);
-            Unknown1FC.RateSlide(target, leanTarget);
+            leanTarget = EA::Math::fAbs(Lean.Y * Brake.X / lean);
+            Brake.RateSlide(target, leanTarget);
         }
     }
-    float distance = EA::Math::fAbs(target - Unknown1FC.X);
+    float distance = EA::Math::fAbs(target - Brake.X);
     float rate = distance < 0.1f ? 0.1f : distance;
     if (target == 0.0f) {
         rate = 1.1f - rate;
     }
-    Unknown1FC.RateSlide(target, rate * 5.0353317f);
+    Brake.RateSlide(target, rate * 5.0353317f);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00126948", func_00126E30__8cBoarder);
+INCLUDE_ASM("_Unknown/tu_00126948", leavePrewind__8cBoarder);
 #ifdef SKIP_ASM
-void cBoarder::func_00126E30()
+void cBoarder::leavePrewind()
 {
     func_0012BEE0();
-    switch (Unknown46C0.func_0015FDD0(0)) {
+    switch (Unknown46C0.getCurrentAnimID(0)) {
     case 0x218:
         Unknown1F0.set(1.0f - Unknown208.X);
         // fall through
     case 0x260:
     case 0x261: {
-        func_00127298();
+        playJumpAnim();
         cSpinControlState& spin = *Unknown5AE0;
         spin.Unknown76C = 0.0f;
         spin.Unknown770 = 0.0f;
         spin.Unknown58 = 0;
-        func_0011F608(0x10);
+        setControlState(0x10);
         break;
     }
     default: {
@@ -129,8 +129,8 @@ void cBoarder::func_00126E30()
         spin.Unknown76C = turn;
         spin.Unknown770 = flip;
         spin.Unknown58 = 0;
-        func_00126FC0();
-        func_0011F608(0x10);
+        playPrewindAnim();
+        setControlState(0x10);
         break;
     }
     }

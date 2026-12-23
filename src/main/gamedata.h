@@ -23,7 +23,7 @@ enum tBoardKind { tBoardKind_0, tBoardKind_1, tBoardKind_2 };
 class tAIUnknownEntry {
 public:
     // Descriptive name: the rider the entry is for. Weak evidence: only func_00168028 and func_00168180, the same loop
-    // twice, match with it and not with the member; func_00167EA0 reads the member directly and doesn't match with this.
+    // twice, match with it and not with the member; setupRoster reads the member directly and doesn't match with this.
     tRiderId getRider() const { return Unknown38; }
 
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
@@ -41,7 +41,7 @@ public:
     /* 0x50 */ tEntryValue Unknown50; // the character's
     /* 0x54 */ tEntryValue Unknown54; // the board's
     /* 0x58 */ tEntryValue Unknown58; // the character's
-    /* 0x5C */ tEntryValue Unknown5C; // an index into D_00333098 (0x2D0 bytes each)
+    /* 0x5C */ tEntryValue Unknown5C; // an index into kTrickInputs (0x2D0 bytes each)
     /* 0x60 */ float Unknown60;
     /* 0x64 */ unsigned char Unknown64;
     /* 0x65 */ signed char Unknown65;
@@ -51,7 +51,7 @@ public:
     /* 0x69 */ char Unknown69[3];
     /* 0x6C */ int Unknown6C; // the number of the button map file the player's pad is set up from
     /* 0x70 */ float Unknown70;
-    /* 0x74 */ int Unknown74; // 0-9; func_00155588 picks its thresholds by it
+    /* 0x74 */ int Unknown74; // 0-9; getTrickGrade picks its thresholds by it
     /* 0x78 */ bool Unknown78;
     /* 0x7C */ bool Unknown7C;
     /* 0x80 */ tEntryValue Unknown80;
@@ -63,7 +63,7 @@ public:
     /* 0x00 */ tRiderId Unknown00;
     /* 0x04 */ const char* Unknown04; // the rider's name
     /* 0x08 */ const char* Prefix;
-    /* 0x0C */ unsigned char Unknown0C[0x10]; // averaged into the four stats (func_0016B298)
+    /* 0x0C */ unsigned char Unknown0C[0x10]; // averaged into the four stats (averageStats)
     /* 0x1C */ unsigned char StatScale[4];
     /* 0x20 */ unsigned char Unknown20;
     /* 0x21 */ char Unknown21[3];
@@ -80,7 +80,7 @@ class tAIUnknownRecord14 {
 public:
     /* 0x00 */ tRiderId Unknown00;
     /* 0x04 */ int Unknown04;
-    // These three aren't ints either: func_00165660 only matches if its loads can pass the stores to them.
+    // These three aren't ints either: resetRecord only matches if its loads can pass the stores to them.
     /* 0x08 */ tEntryValue Unknown08;
     /* 0x0C */ tEntryValue Unknown0C;
     /* 0x10 */ tEntryValue Unknown10;
@@ -97,7 +97,8 @@ public:
 // A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
 class tAIUnknownCoursePart {
 public:
-    void func_001668F0(int a, bool b, int count); // empties the entries, with random riders
+    // Descriptive name: sets up a course's table of bests with random riders and no values.
+    void init(int a, bool b, int count); // empties the entries, with random riders
 
     /* 0x00 */ tAIUnknownCourseEntry Entries[5];
     /* 0x64 */ int Count;
@@ -111,12 +112,12 @@ public:
     /* 0xE0 */ tAIUnknownCoursePart C;
 };
 
-// A byte per index in the table a slot's pointer at 0x18 leads to. Bitfields: func_00166600 only matches with them.
+// A byte per index in the table a slot's pointer at 0x18 leads to. Bitfields: resetProgress only matches with them.
 class tAIUnknownExtraEntry {
 public:
     /* 0x0 */ unsigned int A : 8;
     /* 0x1 */ unsigned int B : 8;
-    // Flags of a byte each: func_00163BB8 returns them as a bool without comparing them with 0.
+    // Flags of a byte each: isCourseOpen returns them as a bool without comparing them with 0.
     /* 0x2 */ bool C : 8;
     /* 0x3 */ bool D : 8;
 };
@@ -127,11 +128,11 @@ struct tSlotValue {
     /* 0x04 */ int Unknown04;
 };
 
-// Descriptive name: a track, an index into D_00332F28. An enum: func_00161B40 stores the bests' tracks and the ints around
+// Descriptive name: a track, an index into D_00332F28. An enum: resetOptions stores the bests' tracks and the ints around
 // them in another order than for ints.
 enum tCourseId { COURSE_NONE = 13 }; // one more than the last course
 
-// Descriptive name: a best value and the track it was made on (func_00166CB0 keeps them).
+// Descriptive name: a best value and the track it was made on (updateRiderRecords keeps them).
 struct tRiderBest {
     /* 0x00 */ int Value;
     /* 0x04 */ tCourseId Track;
@@ -200,7 +201,7 @@ public:
     /* 0x1694 */ int Unknown1694;
     /* 0x1698 */ int Unknown1698;
     /* 0x169C */ int Unknown169C;
-    /* 0x16A0 */ int Unknown16A0[2]; // per view: the camera (func_00173E08)
+    /* 0x16A0 */ int Unknown16A0[2]; // per view: the camera (getViewNumber)
     /* 0x16A8 */ int Unknown16A8;
     /* 0x16AC */ float Unknown16AC; // the filter brightness less 0.5
     /* 0x16B0 */ int Unknown16B0;
@@ -222,9 +223,12 @@ class cUnknown169E38 {
 public:
     cUnknown169E38();
     ~cUnknown169E38();
-    void func_0016A9D8(tAIUnknownTableSlot* slot, tAIUnknownEntry* entry);
-    void func_0016AE68(tAIUnknown331EA8* record, tSlotValue* value, tAIUnknownEntry* entry);
-    void func_0016B298(unsigned char* out, const unsigned char* values);
+    // Descriptive name: fills a roster entry for a player.
+    void setupPlayer(tAIUnknownTableSlot* slot, tAIUnknownEntry* entry);
+    // Descriptive name: fills a roster entry for a rider of the computer, with a random outfit and board.
+    void setupComputer(tAIUnknown331EA8* record, tSlotValue* value, tAIUnknownEntry* entry);
+    // Descriptive name: makes the four shown stats, each the average of some of the rider's values.
+    void averageStats(unsigned char* out, const unsigned char* values);
     tEntryValue func_0016B1D0(int rider, int index);
     tEntryValue func_0016B1F8(int rider, int index);
     tEntryValue func_0016B220(int rider, int index);
@@ -239,25 +243,38 @@ class tAIUnknown320C : public cUnknown169E38 {
 public:
     tAIUnknown320C();
     ~tAIUnknown320C();
-    void func_0016BBA0(tAIUnknownTableSlot* slot);
-    void func_0016BCA0();
+    // Descriptive name: points at the player's slot, the options, the roster and the results.
+    void init(tAIUnknownTableSlot* slot);
+    // Descriptive name: goes back to the first rival race.
+    void resetRivalRace();
     void func_0016BCA8();
-    void func_0016C328();
-    int func_0016C3B0();
+    // Descriptive name: writes the kept relations to the player's save slot.
+    void saveRelations();
+    // Descriptive name: goes to the next heat when the player got through, otherwise back to the first.
+    int nextRace();
     void func_0016D0A8();
-    bool func_0016D0B0();
+    // Descriptive name: whether the player got into the next heat, with a head start by his place.
+    bool checkQualified();
     void func_0016D1F8(int amount);
-    void func_0016D300();
-    bool func_0016BBD0();
+    // Descriptive name: sets the roster up for a race, with rivals for the heat.
+    void setupRace();
+    // Descriptive name: whether the course is the last one of its kind of race.
+    bool isLastCourse();
     bool func_0016BC30();
     bool func_0016BC40();
-    void func_0016BC50();
+    // Descriptive name: clears the values and sets up the race or the showoff by the mode.
+    void setup();
     void func_0016BCB0();
-    void func_0016C008(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots);
-    void func_0016C420(int before, int after, int medal); // gives the prizes for the points before and after the race
+    // Descriptive name: fills in how each rider of the roster gets on with the others, with the values kept from the
+    // last heat.
+    void setupRelations(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots);
+    // Descriptive name: gives the prizes for a medal and for what is complete now.
+    void addPrizes(int before, int after, int medal); // gives the prizes for the points before and after the race
     void givePrizes(int before, int after, int medal); // descriptive name
-    void func_0016CFD8(int index, int rider); // fills an entry of the roster in for a rider
-    void func_0016D230();
+    // Descriptive name: fills a roster entry: the player's own or a rival's.
+    void setupEntry(int index, int rider); // fills an entry of the roster in for a rider
+    // Descriptive name: sets the roster up for a showoff, with the player alone.
+    void setupShowoff();
 
     /* 0x04 */ tAIUnknownOptions* Options; // descriptive name
     /* 0x08 */ tAIUnknownRoster* Roster;
@@ -269,7 +286,7 @@ public:
 };
 
 // Descriptive names: the venues, named after the records of D_00332F28 they index. An enum, as retail's stores of one
-// move past stores of ints (func_001C0050__23cSelectNextVenueOverlayi).
+// move past stores of ints (onShow__23cSelectNextVenueOverlayi).
 enum tVenue {
     kVenueNone = -1,
     kVenueGaribaldi = 0,
@@ -287,7 +304,7 @@ enum tVenue {
     kVenueFe = 12
 };
 
-// Descriptive names: the game's modes (func_00163BB8 has a mask of venues for each). An enum for the same reason; the
+// Descriptive names: the game's modes (isCourseOpen has a mask of venues for each). An enum for the same reason; the
 // constants are only numbered, as nothing names the modes.
 enum tGameMode {
     kGameMode0 = 0,
@@ -310,7 +327,7 @@ public:
     // Descriptive names; inline in the HUD's constructor.
     int getCourse() const { return Unknown31C; }
     int getMode() const { return Unknown320; }
-    // Descriptive name. Inline in cBoarder::func_00118F10: in place it falls from 100% to 46.9%.
+    // Descriptive name. Inline in cBoarder::resetToPath: in place it falls from 100% to 46.9%.
     int getCount() const { return Count; }
 
     /* 0x000 */ int Count; // the number of entries
@@ -333,11 +350,16 @@ class tAIUnknownSlotInfo {
 public:
     int func_00163F08();
     int func_00163B10(int bit);
-    int func_00164258(int bit);
-    int func_00164020(int count);
-    int func_00164178(int count);
-    int func_00164060();
-    int func_001641F8();
+    // Descriptive name: whether an entry of the book is done, now or before.
+    int isDone(int bit);
+    // Descriptive name: whether every entry of a page of the book is done.
+    int isPageComplete(int count);
+    // Descriptive name: how many entries of a page are done.
+    int countDoneOnPage(int count);
+    // Descriptive name: the first page of the book that isn't complete.
+    int countCompletePages();
+    // Descriptive name: the first of the book's 30 entries that isn't done, -1 if all are.
+    int getFirstNotDone();
 
     /* 0x00 */ tRiderId Unknown00; // an index into the array at 0x10 of the table and into D_00332148
     /* 0x04 */ bool Unknown04;
@@ -365,7 +387,7 @@ public:
 struct tBoardInfo {
     /* 0x00 */ const char* Unknown00; // the board's name
     /* 0x04 */ int Unknown04; // its index among the rider's boards
-    /* 0x08 */ tBoardKind Unknown08; // which of the three tables of D_00333098 the board uses
+    /* 0x08 */ tBoardKind Unknown08; // which of the three tables of kTrickInputs the board uses
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ unsigned char Bonuses[4];
 };
@@ -401,12 +423,15 @@ inline const tBoardInfo& riderBoard(int rider, int board)
 extern int D_003352AC;
 extern int D_003352A0;
 int func_002CE04C(const void* data, int size); // a checksum of the bytes
-int func_00164108(int count);
-int func_001640A8(int count);
-int func_00164110(int count);
+// Descriptive name: how many entries a page of the book has: five.
+int getPageSize(int count);
+// Descriptive name: which page of the book an entry is on.
+int getPage(int count);
+// Descriptive name: the first entry of a page of the book.
+int getFirstOfPage(int count);
 
 // What a rider's record says of him and one of the players (unnamed); 3 is the player's own record. That it's an enum is
-// inferred from cAI::func_00111820, whose stores come in another order with an int (99.7%).
+// inferred from cAI::rankRiders, whose stores come in another order with an int (99.7%).
 enum tUnknown9C { tUnknown9C_0, tUnknown9C_1, tUnknown9C_2, tUnknown9C_3 };
 
 // One of the six records in the table's results (unnamed). Size 0xBC.
@@ -456,70 +481,110 @@ public:
     tAIUnknownTable();
     ~tAIUnknownTable();
     void func_00161840();
-    int func_00161928();
-    void func_00163980();
-    char* func_00164968(int id, const char* name); // sets the name of a pad's rider, returns the stored one
-    void func_00165688();
-    void func_001637F8();
+    // Descriptive name: copies the sound's volumes and speaker mode into the options.
+    int takeSoundOptions();
+    // Descriptive name: makes the roster for the race, and keeps the players' slots as they are now.
+    void setupRoster();
+    // Descriptive name: changes the player's name, also in the roster.
+    char* setPlayerName(int id, const char* name); // sets the name of a pad's rider, returns the stored one
+    // Descriptive name: fills the roster with the first player alone.
+    void setupSingle();
+    // Descriptive name: copies each rider's record from the slot of the first player who uses him to the saved ones.
+    void saveRecords();
     void func_00163AB0();
-    int func_00166550(int id);
-    void func_00114F70();
-    void func_001617A0();
-    void func_00161B40();
-    void func_00161838();
-    int func_001618A0();
+    // Descriptive name: the slot a player is in, or -1.
+    int findSlot(int id);
+    // Descriptive name: keeps how each rider feels about the player at the end of a race.
+    void keepRiderRelations();
+    // Descriptive name: makes the aggression manager and gives everything that is saved its starting values.
+    void init();
+    // Descriptive name: gives everything that is saved its starting values.
+    void resetOptions();
+    // Descriptive name: goes back to the first rival race.
+    void resetRivalRace();
+    // Descriptive name: whether the course is the last one of its kind of race.
+    int isLastCourse();
     int func_001618C0();
     int func_001618E0();
-    int func_00161900(int index);
-    unsigned short func_001635B0();
+    // Descriptive name: whether a player is in the slot.
+    int isSlotUsed(int index);
+    // Descriptive name: the heat of the race, the low half of the roster's member at 0x330.
+    unsigned short getHeat();
     // Descriptive name: the roster. Retail forms the address of the object first and adds 0x27DC to it.
     tAIUnknownRoster* getRoster() { return &Roster; }
     // Descriptive name: the results. Retail forms this address first and indexes from it (func_001B0998 of cRaceResultsOverlay:
     // 96.9% when it is written in place).
     tAIUnknown3264* getResults() { return &Unknown3264; }
-    void func_00163358();
-    void func_00164FC0();
+    // Descriptive name: names the four players by number, in the game's language.
+    void resetPlayerNames();
+    // Descriptive name: ends a race: enters the players' riders in the course's tables of bests.
+    void endRace();
     void func_00166FA0(int id, int course, int value);
     void func_00166FE0(int id, int course, int value);
     void func_00163AA8();
     char* func_00164318(int index);
-    void func_00164950(int index, int id);
-    int func_00164330(int id);
-    void func_001637D0(int index);
-    void func_001635B8(int a, int b, int c);
-    int func_00163E28(int mode, int index);
-    int func_00164288();
-    void func_001668A0();
+    // Descriptive name: sets which player is in a slot.
+    void setSlotId(int index, int id);
+    // Descriptive name: the player's rider.
+    int getRiderId(int id);
+    // Descriptive name: empties a player's slot.
+    void clearSlot(int index);
+    // Descriptive name: puts a player with a rider in a slot.
+    void setupSlot(int a, int b, int c);
+    // Descriptive name: the player's medal for a course in a race or a showoff, 3 for none.
+    int getMedal(int mode, int index);
+    // Descriptive name: how many players have a rider.
+    int countPlayers();
+    // Descriptive name: loads the replay from the file that was read, and frees the file.
+    void loadReplay();
     void func_00167010(int id, int index);
-    int func_00163E00();
-    int func_00163D30(int id, int bit);
+    // Descriptive name: whether the mode is none of race, showoff and practice.
+    int isSingleEvent();
+    // Descriptive name: whether the player's rider has a board.
+    int hasBoard(int id, int bit);
     int func_00163D98(int id, int bit);
-    int func_00163CC0(int which);
+    // Descriptive name: whether the present course can be chosen in a race or a showoff.
+    int isThisCourseOpen(int which);
     int func_00163B38(int bit);
-    bool func_00163BB8(int mode, int index);
-    tAIUnknownCoursePart* func_00163468(int which, int index);
+    // Descriptive name: whether a course can be chosen in a mode.
+    bool isCourseOpen(int mode, int index);
+    // Descriptive name: one of a course's three tables of bests.
+    tAIUnknownCoursePart* getRecords(int which, int index);
     void func_00166450();
-    void func_001664B0();
-    int func_00166598(int index);
+    // Descriptive name: fills the roster with the players' riders alone.
+    void setupVersus();
+    // Descriptive name: the roster entry of the player in a slot, or -1.
+    int findEntry(int index);
     bool func_00167038(int index);
-    void func_00165400(int id);
-    void func_00165CF0();
-    int func_00163F88(int id);
-    void func_00166800();
-    void func_00166840();
-    int func_001664E8(int id);
+    // Descriptive name: forgets what the player has just earned.
+    void clearNew(int id);
+    // Descriptive name: fills the roster for a race: the players' riders, their rivals and others, in a random order.
+    void setupRace();
+    // Descriptive name: how many bits of the slot's member at 0x10 are set, what the player has just earned.
+    int countNew(int id);
+    // Descriptive name: takes memory for a replay file that is to be read.
+    void allocReplayFile();
+    // Descriptive name: frees the replay file that was read.
+    void freeReplayFile();
+    // Descriptive name: the rider the player had when the roster was last made, -1 for another player and 12 for none.
+    int getLastRider(int id);
     void func_00163F10(const char* name);
     int* func_00163F18(int id);
     int* func_00163F50(int id);
-    tAIUnknownSlotExtra* func_00163FE8(int id);
-    int func_00164368(int id);
-    char* func_00164918(int id); // the name in the slot of id
+    // Descriptive name: the saved progress of the player's rider.
+    tAIUnknownSlotExtra* getProgress(int id);
+    // Descriptive name: how many stat points the player has left.
+    int getPoints(int id);
+    // Descriptive name: the player's name.
+    char* getPlayerName(int id); // the name in the slot of id
     int func_00164DC0(int id);
-    int func_00164E40(int id);
+    // Descriptive name: the player's board.
+    int getBoard(int id);
     int func_00164EC0(int id);
     bool func_00164F40(int id);
     void func_00164DF8(int id, int value);
-    void func_00164E78(int id, int value);
+    // Descriptive name: sets the player's board.
+    void setBoard(int id, int value);
     void func_00164EF8(int id, int value);
     void func_00164F78(int id, bool value);
     int func_00164AC8(int id);
@@ -542,29 +607,50 @@ public:
     int func_0016B860(int course);
     int func_0016B8E0(int course);
     void func_0016A998(int index);
-    char func_00166580(int index);
-    int func_00164398(int id, int stat);
-    int func_001644E8(int id, int stat);
-    void func_00164638(int id, tRiderStat* stats);
-    void func_001646B0(int id, int board, tRiderStat* stats);
-    void func_00165468(tAIUnknownTableSlot* slot, tBoardInfo* board, tRiderStat* stats);
-    int func_00164730(int id);
-    int func_00164840(int id);
-    const unsigned short* func_00164808(int id);
-    const unsigned short* func_001634C0(int n);
-    void func_00161A98();
+    // Descriptive name: which player is in a slot.
+    char getSlotId(int index);
+    // Descriptive name: spends a point on a stat, if there is one and the stat can go up.
+    int raiseStat(int id, int stat);
+    // Descriptive name: takes a point back from a stat, down to what it was.
+    int lowerStat(int id, int stat);
+    // Descriptive name: the player's stats with his own board.
+    void getStats(int id, tRiderStat* stats);
+    // Descriptive name: the player's stats with another board.
+    void getStatsWithBoard(int id, int board, tRiderStat* stats);
+    // Descriptive name: works out a player's four stats with a board.
+    void fillStats(tAIUnknownTableSlot* slot, tBoardInfo* board, tRiderStat* stats);
+    // Descriptive name: the number of the text for the player's rank.
+    int getRankTextId(int id);
+    // Descriptive name: the player's rank, from 0 for the highest to 9.
+    int getRank(int id);
+    // Descriptive name: the name of the player's rank.
+    const unsigned short* getRankText(int id);
+    // Descriptive name: the name of a rank, from 0 for the highest to 9.
+    const unsigned short* getRankName(int n);
+    // Descriptive name: gives the sound the volumes and speaker mode of the options.
+    void applyOptions();
     void func_00166C70();
-    void func_00166CB0(int rider, tAIUnknown3294 results, int course);
-    void func_00166870();
-    void func_00167060(int index);
-    void func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* out);
-    void func_00163E70(int id);
-    void func_00166600(int index);
-    void func_00165558();
-    void func_00165778();
+    // Descriptive name: keeps a rider's bests, and the course each was made on.
+    void updateRiderRecords(int rider, tAIUnknown3294 results, int course);
+    // Descriptive name: takes the roster of the replay file that was read.
+    void useReplayRoster();
+    // Descriptive name: empties all slots and gives the first one this pad.
+    void setSinglePad(int index);
+    // Descriptive name: gives a rider's record the values he starts with.
+    void resetRecord(tAIUnknown331EA8* src, tAIUnknownRecord14* out);
+    // Descriptive name: gives the player's rider his starting values and record again.
+    void resetRider(int id);
+    // Descriptive name: gives a rider's record and progress their starting values.
+    void resetProgress(int index);
+    // Descriptive name: makes the roster for the present mode.
+    void setupEvent();
+    // Descriptive name: fills the roster with the first player alone, with middling stats and the first board.
+    void setupPractice();
     void func_00165A40();
-    void func_00165B98();
-    void func_00166A58();
+    // Descriptive name: fills the roster with as many riders of the computer as the options ask for.
+    void setupComputers();
+    // Descriptive name: gives each pad's rider his points, his stats and what these can be raised to.
+    void setupStatPoints();
     // Used by other classes; tAIUnknownTable's own methods read Options directly.
     tAIUnknownOptions* getOptions() { return &Options; } // descriptive name
     // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (func_00285230 of

@@ -26,7 +26,8 @@ struct tTrickInfoEntry {
 };
 
 #ifdef SKIP_ASM
-extern tTrickInfoEntry D_0031E0F0[12]; // the characters that are drawn as pictures
+// Descriptive name: The characters of a trick text that are drawn as pictures, with offsets and width.
+extern tTrickInfoEntry kTrickTextPictures[12]; // the characters that are drawn as pictures
 
 #endif
 
@@ -45,7 +46,8 @@ struct tTrickKeys {
 };
 
 #ifdef SKIP_ASM
-extern tTrickKeys D_0031E210[][30];
+// Descriptive name: The keys of each lesson trick, by rider and trick ([12][30]).
+extern tTrickKeys gTrickKeys[][30];
 
 #endif
 
@@ -61,27 +63,28 @@ extern tButtonCharacter D_0031E090[12];
 #include "ui/overlaydefaults.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154688__10cTrickInfoP6cInputii);
+INCLUDE_ASM("_Unknown/tu_00154688", setTrick__10cTrickInfoP6cInputii);
 #ifdef SKIP_ASM
-void cTrickInfo::func_00154688(cInput* input, int arg0, int arg1)
+void cTrickInfo::setTrick(cInput* input, int arg0, int arg1)
 {
     Unknown08 = arg0;
     Unknown0C = arg1;
-    Unknown10 = func_00154E20(input);
+    Unknown10 = getWidth(input);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_001546C8__FP6cInputPcPC10tTrickKeys);
+INCLUDE_ASM("_Unknown/tu_00154688", getTrickKeysText__FP6cInputPcPC10tTrickKeys);
 #ifdef SKIP_ASM
 // Writes how a trick is done, with a character for each button.
-void func_001546C8(cInput* input, char* text, const tTrickKeys* trick)
+// Descriptive name: writes how a trick is done, with a character for each button.
+void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
 {
     int length = 0;
     MEM_fill(text, 0, 0x30);
     int flips = trick->Flips;
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown7C; i++) {
-        if (D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown870 == input) {
-            if (D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown464->Unknown40) {
+    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown7C; i++) {
+        if (cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[i]->Unknown870 == input) {
+            if (cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[i]->Unknown464->Unknown40) {
                 flips = -flips;
             }
             break;
@@ -183,20 +186,20 @@ void func_001546C8(cInput* input, char* text, const tTrickKeys* trick)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154B18__14cGameTrickInfoP6cInputff);
+INCLUDE_ASM("_Unknown/tu_00154688", draw__14cGameTrickInfoP6cInputff);
 #ifdef SKIP_ASM
 // Draws the trick, centred on x.
-void cGameTrickInfo::func_00154B18(cInput* input, float x, float y)
+void cGameTrickInfo::draw(cInput* input, float x, float y)
 {
     func_001550E8();
     float left = x - Unknown10 * 0.5f;
     char text[0x30];
-    func_001546C8(input, text, &D_0031E210[Unknown08][Unknown0C]);
+    getTrickKeysText(input, text, &gTrickKeys[Unknown08][Unknown0C]);
     for (char* c = text; *c; c++) {
         unsigned int i;
         for (i = 0; i < 12; i++) {
-            if (*c == D_0031E0F0[i].Character) {
-                func_001550E0(&left, i, y);
+            if (*c == kTrickTextPictures[i].Character) {
+                drawIcon(&left, i, y);
                 break;
             }
         }
@@ -216,7 +219,7 @@ void cGameTrickInfo::func_00154B18(cInput* input, float x, float y)
         if (*c == ' ') {
             left += 8.0f;
         } else {
-            Font->func_0019D3F0(1.0f, left / Unknown20 + dx, y / Unknown20 + dy, buffer);
+            Font->textShadowed(1.0f, left / Unknown20 + dx, y / Unknown20 + dy, buffer);
             left += Font->getScaleX() * Font->charAdvance(*c) * Unknown20 + 1.0f;
         }
     }
@@ -233,31 +236,31 @@ cGameTrickInfo::cGameTrickInfo()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_001550E0__14cGameTrickInfoPfif);
+INCLUDE_ASM("_Unknown/tu_00154688", drawIcon__14cGameTrickInfoPfif);
 #ifdef SKIP_ASM
-void cGameTrickInfo::func_001550E0(float* x, int index, float y)
+void cGameTrickInfo::drawIcon(float* x, int index, float y)
 {
-    float dx = D_0031E0F0[index].OffsetX;
-    y += D_0031E0F0[index].OffsetY;
-    func_0014EED0(func_001F9E50(D_00337C58->Unknown728, D_0031E0F0[index].RecordIndex),
+    float dx = kTrickTextPictures[index].OffsetX;
+    y += kTrickTextPictures[index].OffsetY;
+    func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, kTrickTextPictures[index].RecordIndex),
                   *x + dx, y, 0, 1.0f, 1.0f);
-    *x += D_0031E0F0[index].Advance;
+    *x += kTrickTextPictures[index].Advance;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154E20__14cGameTrickInfoP6cInput);
+INCLUDE_ASM("_Unknown/tu_00154688", getWidth__14cGameTrickInfoP6cInput);
 #ifdef SKIP_ASM
 // How wide the trick is drawn.
-float cGameTrickInfo::func_00154E20(cInput* input)
+float cGameTrickInfo::getWidth(cInput* input)
 {
     float width = 0.0f;
     char text[0x30];
-    func_001546C8(input, text, &D_0031E210[Unknown08][Unknown0C]);
+    getTrickKeysText(input, text, &gTrickKeys[Unknown08][Unknown0C]);
     for (char* c = text; *c; c++) {
         unsigned int i;
         for (i = 0; i < 12; i++) {
-            if (*c == D_0031E0F0[i].Character) {
-                width += D_0031E0F0[i].Advance;
+            if (*c == kTrickTextPictures[i].Character) {
+                width += kTrickTextPictures[i].Advance;
                 break;
             }
         }
@@ -274,7 +277,7 @@ float cGameTrickInfo::func_00154E20(cInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", _GLOBAL_$I$func_00154688__10cTrickInfoP6cInputii);
+INCLUDE_ASM("_Unknown/tu_00154688", _GLOBAL_$I$setTrick__10cTrickInfoP6cInputii);
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00155040__FPvffiff);
 #ifdef SKIP_ASM
@@ -314,24 +317,24 @@ void cGameTrickInfo::func_001550C0(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154B18__10cTrickInfoP6cInputff);
+INCLUDE_ASM("_Unknown/tu_00154688", draw__10cTrickInfoP6cInputff);
 #ifdef SKIP_ASM
-void cTrickInfo::func_00154B18(cInput* input, float x, float y)
+void cTrickInfo::draw(cInput* input, float x, float y)
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154E20__10cTrickInfoP6cInput);
+INCLUDE_ASM("_Unknown/tu_00154688", getWidth__10cTrickInfoP6cInput);
 #ifdef SKIP_ASM
-float cTrickInfo::func_00154E20(cInput* input)
+float cTrickInfo::getWidth(cInput* input)
 {
     return 0.0f;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_001550E0__10cTrickInfoPfif);
+INCLUDE_ASM("_Unknown/tu_00154688", drawIcon__10cTrickInfoPfif);
 #ifdef SKIP_ASM
-void cTrickInfo::func_001550E0(float* x, int index, float y)
+void cTrickInfo::drawIcon(float* x, int index, float y)
 {
 }
 #endif
@@ -343,9 +346,9 @@ void cTrickInfo::func_001550E8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_001550F0__10cTrickInfoP5cFont);
+INCLUDE_ASM("_Unknown/tu_00154688", setFont__10cTrickInfoP5cFont);
 #ifdef SKIP_ASM
-void cTrickInfo::func_001550F0(cFont* font)
+void cTrickInfo::setFont(cFont* font)
 {
     Font = font;
 }
@@ -379,7 +382,7 @@ tButtonCharacter D_0031E090[12] = {
     { 1, 'w' },
     { 2, 'x' },
 };
-tTrickInfoEntry D_0031E0F0[12] = {
+tTrickInfoEntry kTrickTextPictures[12] = {
     { '@', 1.0f, 4, 1, 32, 110 },
     { '!', 1.0f, 4, 1, 32, 112 },
     { '$', 1.0f, 4, -8, 32, 111 },
@@ -394,4 +397,4 @@ tTrickInfoEntry D_0031E0F0[12] = {
     { 'x', 1.0f, 5, 4, 18, 101 },
 };
 // The trick keys, by rider and trick.
-tTrickKeys D_0031E210[12][30] = { { { 0 } } };
+tTrickKeys gTrickKeys[12][30] = { { { 0 } } };

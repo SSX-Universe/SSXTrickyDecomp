@@ -110,8 +110,11 @@ class cPS2TexMan {
 public:
     void Init(); // SSX 3's name (cPS2GraphicsMan::Init calls it right after creating the manager)
     void Purge(); // SSX 3's name (cPS2GraphicsMan::Purge calls it before deleting the manager)
-    void func_001C0DA8(); // sets the texture filter bias from the game's view
-    void func_001C3348();
+    // Descriptive name: Works out the texture LOD settings from the game's current view mode.
+    void UpdateLodSettings(); // sets the texture filter bias from the game's view
+    // Descriptive name: Lowers every texture's use count each frame and sets the LOD values again when the view mode
+    // changes.
+    void UpdateTextures();
     int AddLockedFrameTexture(int width, int height, int texelFormat);
     void AddFrameTargetPacket(int textureId, unsigned long*& packet); // makes the texture the render target
     void AddClearPacket(int textureId, const tARGB& colour, unsigned long*& packet);
@@ -119,12 +122,18 @@ public:
     void func_001C3480(int flags);
     void func_001C3560();
     void func_001C1F50(int a, int b, int c, int d); // sets the manager up (called with the four values at graphics manager 0x1714)
-    int func_001C3650(int size, int skip); // finds a block for a texture of this size, throwing out the least wanted one
-    int func_001C3760(int skip);
-    int func_001C3818(int textureId, int slot, unsigned long*& packet); // makes a texture resident for texture slot 1 or 2
-    void func_001C3BA8(int textureId, int address);
-    void func_001C3D88(int textureId, unsigned long*& packet, int value);
-    void func_001C3F68(int textureId, unsigned long*& packet, int value);
+    // Descriptive name: Returns a free texture block of this size, or frees the least used one.
+    int EvictBlock(int size, int skip); // finds a block for a texture of this size, throwing out the least wanted one
+    // Descriptive name: Returns a free palette slot, or frees the least used one.
+    int EvictSlot(int skip);
+    // Descriptive name: Makes sure that a texture is in GS memory, and adds the uploads if it isn't.
+    int EnsureResident(int textureId, int slot, unsigned long*& packet); // makes a texture resident for texture slot 1 or 2
+    // Descriptive name: Sends a texture's image to an address in GS memory.
+    void UploadImage(int textureId, int address);
+    // Descriptive name: Adds the upload of a texture's image.
+    void AddUploadPacket(int textureId, unsigned long*& packet, int value);
+    // Descriptive name: Adds the upload of a texture's palette.
+    void AddClutUploadPacket(int textureId, unsigned long*& packet, int value);
     // The texture swizzle (SSX 3's names), in _Unknown/tu_001FB4E0.
     int Swizzle4Block(unsigned char* src, unsigned char* dst);
     int Swizzle8Block(unsigned char* src, unsigned char* dst);
@@ -187,8 +196,10 @@ struct tDrawStateNode {
     /* 0x3C */ tDrawStateNode* Next; // the next draw state of its texture pair
 };
 
-bool func_001C6F98(const tPS2DrawState* a, const tPS2DrawState* b); // whether the two states are the same
-bool func_001C7068(tTexStateNode* node, int a, int b); // whether the node holds this texture pair
+// Descriptive name: Returns whether two draw states have the same settings, textures aside.
+bool isSameDrawState(const tPS2DrawState* a, const tPS2DrawState* b); // whether the two states are the same
+// Descriptive name: Returns whether a texture state is for these two textures.
+bool hasTextures(tTexStateNode* node, int a, int b); // whether the node holds this texture pair
 
 // One cached set of view matrices, the graphics manager's from ViewMatrix to ScreenOffset (SSX 3's stand-in names,
 // where its PS2 defer manager keeps them). Size 0x180.
@@ -208,31 +219,55 @@ struct tDeferViewState {
 // remembers the state last applied (Current) and builds the GS packets that change it. Size 0xFA70.
 class cPS2DrawStateMan {
 public:
-    void func_001C4088();
-    void func_001C4158();
-    void func_001C41A0();
-    void func_001C4220(tPS2DrawState* state);
-    void func_001C4270();
-    void func_001C42A0();
-    void func_001C4340();
-    void func_001C4468(int linked);
-    void func_001C4638(int a, int b);
-    void func_001C4650(const t4Matrix* matrices); // finds or adds the view state (SSX 3's SelectViewState)
-    void func_001C4C38(tWindowRect* window);
-    void func_001C4D30(int a, int b);
+    // Descriptive name: Allocates the texture state and draw state pools and clears the manager.
+    void Init();
+    // Descriptive name: Frees the texture state and draw state pools.
+    void Purge();
+    // Descriptive name: Empties the manager for a new frame and sets the default draw state.
+    void Clear();
+    // Descriptive name: Writes the default values into a draw state.
+    void SetDefaultState(tPS2DrawState* state);
+    // Descriptive name: Empties the 512 texture state buckets.
+    void ClearBuckets();
+    // Descriptive name: Sorts the draw states by their key, the low half first and then the high half.
+    void SortDrawStates();
+    // Descriptive name: Selects the node for the current two textures, or adds it.
+    void SelectTexState();
+    // Descriptive name: Selects the node with the current draw state under the current texture state, or adds it.
+    void SelectDrawState(int linked);
+    // Descriptive name: Sets the format and the page of the Z buffer.
+    void SetZBuffer(int a, int b);
+    // Descriptive name: Selects the view state for a matrix.
+    void SelectViewState(const t4Matrix* matrices); // finds or adds the view state (SSX 3's SelectViewState)
+    // Descriptive name: Selects the window with this rectangle, or adds it.
+    void SetScissor(tWindowRect* window);
+    // Descriptive name: Sets the two current textures.
+    void SetTextures(int a, int b);
     void func_001C4D68(tPS2DrawState* state);
-    void func_001C4F28(unsigned long* start, unsigned long* end, int linked); // queues a DMA packet with the current state
-    void func_001C4EE8(tPS2DrawState* state);
-    unsigned long* func_001C4FE0(unsigned long*& chain); // closes the frame's draw call list and links it into the packet chain at chain
-    void func_001C51F0(unsigned long*& packet); // builds the packet that sets every register to the default state
-    void func_001C5368(tDrawStateNode* node, int viewState, int window, unsigned long*& packet); // applies a draw state
-    int func_001C7088();
-    void func_001C5C88(int shader, int stage, int microprogram, unsigned long*& packet); // sends a microprogram and its constants
-    void func_001C56A8(int window, unsigned long*& packet); // sets both scissors to the window
-    void func_001C57B8(int mode, int context, unsigned long*& packet); // sets the alpha blending
-    void func_001C5A18(int mode, int context, unsigned long*& packet);
-    void func_001C5AC0(int mode, int context, unsigned long*& packet);
-    void func_001C5B78(int depthTest, int alphaTest, int context, float reference, unsigned long*& packet); // sets the pixel tests
+    // Descriptive name: Links a DMA packet to the node of the current textures and draw state.
+    void AddDMA(unsigned long* start, unsigned long* end, int linked); // queues a DMA packet with the current state
+    // Descriptive name: Sets the current draw state and its two textures.
+    void SetStateAndTextures(tPS2DrawState* state);
+    // Descriptive name: Builds the frame's DMA chain from the sorted draw states.
+    unsigned long* BuildChain(unsigned long*& chain); // closes the frame's draw call list and links it into the packet chain at chain
+    // Descriptive name: Adds packets that set the default draw state.
+    void WriteDrawState(unsigned long*& packet); // builds the packet that sets every register to the default state
+    // Descriptive name: Adds packets for the settings that differ from the current draw state.
+    void SetupDrawState(tDrawStateNode* node, int viewState, int window, unsigned long*& packet); // applies a draw state
+    // Descriptive name: Works out the key that the draw states are sorted by.
+    int getSortKey();
+    // Descriptive name: Adds the packets that set up a shader's VU1 program.
+    void WriteVu1ProgramSetup(int shader, int stage, int microprogram, unsigned long*& packet); // sends a microprogram and its constants
+    // Descriptive name: Adds a packet that sets the scissor rectangle of both contexts to a window.
+    void WriteScissor(int window, unsigned long*& packet); // sets both scissors to the window
+    // Descriptive name: Adds a packet that sets the blend equation of a context.
+    void WriteAlpha(int mode, int context, unsigned long*& packet); // sets the alpha blending
+    // Descriptive name: Adds a packet that sets the texture clamp of a context.
+    void WriteClamp(int mode, int context, unsigned long*& packet);
+    // Descriptive name: Adds a packet that sets the Z buffer and its mask for a context.
+    void WriteZBuffer(int mode, int context, unsigned long*& packet);
+    // Descriptive name: Adds a packet that sets the alpha and depth tests of a context.
+    void WriteTest(int depthTest, int alphaTest, int context, float reference, unsigned long*& packet); // sets the pixel tests
 
     /* 0x0000 */ int NumTexStates;
     /* 0x0004 */ tTexStateNode* TexStates; // "Texture State Pool", 0x800 nodes

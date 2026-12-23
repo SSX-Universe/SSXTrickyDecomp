@@ -16,7 +16,7 @@ int SNDseqautovol(int handle, int fadeTime, int volume)
     if (index < 0) {
         return index;
     }
-    seq = &D_003507F0.ssi[index];
+    seq = &sndms.ssi[index];
     if (seq->status == 3) {
         if (fadeTime <= 0) {
             fadeTime = 1;

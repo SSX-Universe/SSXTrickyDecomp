@@ -82,7 +82,7 @@ struct tGameView {
     /* 0x20 */ cAIUnknownView View;
 
     tGameView() {}
-    // Retail copies a view field by field, down to the members of View (func_00180518, func_00180848).
+    // Retail copies a view field by field, down to the members of View (resetViews, showLeaderFirst).
     tGameView(const tGameView& v) : Window(v.Window)
     {
         Unknown10 = v.Unknown10;
@@ -113,27 +113,31 @@ class cGameState : public cReplayRecordHeader {
 
 // One of the records of the object the game keeps at 0x24 (unnamed). Size 0x64.
 struct tAIUnknown24 {
-    /* 0x00 */ float Unknown00; // the gravity (SSX 3's Gravity)
+    /* 0x00 */ float Gravity; // the gravity (SSX 3's Gravity)
     /* 0x04 */ float Unknown04; // the three terms of the friction, by speed
     /* 0x08 */ float Unknown08;
     /* 0x0C */ float Unknown0C;
-    /* 0x10 */ float Unknown10; // how well an edge digs in (SSX 3's Dig)
-    /* 0x14 */ float Unknown14; // degrees
-    /* 0x18 */ float Unknown18; // how high over the snow the rider is in the air (SSX 3's AirHeight)
-    /* 0x1C */ float Unknown1C;
-    /* 0x20 */ float Unknown20;
-    /* 0x24 */ float Unknown24; // the snow's damping (SSX 3's PowderDamping)
+    /* 0x10 */ float Dig; // how well an edge digs in (SSX 3's Dig)
+    /* 0x14 */ float MaxLeanAngle; // degrees
+    /* 0x18 */ float AirHeight; // how high over the snow the rider is in the air (SSX 3's AirHeight)
+    /* 0x1C */ float PowderDepth1G;
+    /* 0x20 */ float PowderDepth3G;
+    /* 0x24 */ float PowderDamping; // the snow's damping (SSX 3's PowderDamping)
     /* 0x28 */ float Unknown28;
-    /* 0x2C */ float Unknown2C; // km/h (SSX 3's AutoBoostSpeed)
-    /* 0x30 */ float Unknown30; // SSX 3's AutoBoostFactor
+    /* 0x2C */ float AutoBoostSpeed; // km/h (SSX 3's AutoBoostSpeed)
+    /* 0x30 */ float AutoBoostFactor; // SSX 3's AutoBoostFactor
     /* 0x34 */ float Unknown34;
     /* 0x38 */ float Unknown38;
-    /* 0x3C */ float Unknown3C;
-    /* 0x40 */ float Unknown40;
-    /* 0x44 */ int Unknown44; // the index of a texture
+    // Descriptive name: The shortest life of a spray particle.
+    /* 0x3C */ float SprayMinLife;
+    // Descriptive name: The longest life of a spray particle.
+    /* 0x40 */ float SprayMaxLife;
+    // Descriptive name: The texture of the snow spray's particles.
+    /* 0x44 */ int SprayTexture; // the index of a texture
     /* 0x48 */ float Unknown48;
     /* 0x4C */ float Unknown4C;
-    /* 0x50 */ float Unknown50;
+    // Descriptive name: The opacity of a spray particle.
+    /* 0x50 */ float SprayOpacity;
     /* 0x54 */ int Unknown54;
     /* 0x58 */ float Unknown58;
     /* 0x5C */ float Unknown5C;
@@ -171,33 +175,54 @@ public:
     virtual void func_00182068();
     virtual void unknownSlot5();
     virtual int unknownSlot6();
-    void func_00180A10();
+    // Descriptive name: starts the race again.
+    void restart();
     bool func_0017F1F0(int id); // whether the rider with this id is the one to follow
-    void func_00180030(); // makes the cameras
-    void func_001802B8(); // deletes them
-    void func_00180518(); // puts the view swapped by func_00180848 back
-    int func_00180760(); // the view of the leader
-    void func_00180848(); // swaps the leader's view with the first
+    // Descriptive name: makes the views with their cameras, one for each player of up to two.
+    void createViews(); // makes the cameras
+    // Descriptive name: deletes the views' cameras.
+    void deleteViews(); // deletes them
+    // Descriptive name: gives each view its own rider again.
+    void resetViews(); // puts the view swapped by showLeaderFirst back
+    // Descriptive name: which view's rider leads, by score or by place.
+    int getLeader(); // the view of the leader
+    // Descriptive name: puts the view of the leading rider first.
+    void showLeaderFirst(); // swaps the leader's view with the first
     void func_00180C70();
-    void func_00181638();
-    bool func_0017F078();
+    // Descriptive name: updates the game for a frame, or its pause menu.
+    void update();
+    // Descriptive name: whether the game stands still: paused, in the debug menu, in a replay that stops the riders or
+    // by an overlay.
+    bool isPaused();
     bool func_0017F0F8();
     void func_0017F168(int value);
     void func_0017F1A0(bool value);
     bool func_0017F190();
-    void func_0017F328();
-    void func_0017F390();
-    void func_001814C0();
-    bool func_001815A0();
-    void func_00181878();
-    cBoarder* func_001814A8(int index);
-    cCamControl* func_00181B68();
-    t4Matrix* func_00181B70(int index);
-    t3Vector func_00181B80(const t3Vector& point, int index);
-    t4Matrix* func_00181C08();
+    // Descriptive name: makes the camera of every view start anew instead of moving smoothly.
+    void restartCameras();
+    // Descriptive name: fills in each view's place, matrix and field of view from its camera.
+    void updateViews();
+    // Descriptive name: updates the buckets of nodes, only some of them during a pause.
+    void updateBuckets();
+    // Descriptive name: whether the player may pause now.
+    bool canPause();
+    // Descriptive name: updates the cameras and the views they give.
+    void updateCameras();
+    // Descriptive name: the rider with a number.
+    cBoarder* getRider(int index);
+    // Descriptive name: the camera control of the game.
+    cCamControl* getCamControl();
+    // Descriptive name: the matrix of a view.
+    t4Matrix* getViewMatrix(int index);
+    // Descriptive name: a point through the matrix of a view.
+    t3Vector toView(const t3Vector& point, int index);
+    // Descriptive name: the matrix of the view being drawn.
+    t4Matrix* getViewMatrix();
     t4Matrix* func_00181C20(int index);
-    cBxCamera* func_00181C30();
-    cBxCamera* func_00181C48(int index);
+    // Descriptive name: the camera of the view being drawn.
+    cBxCamera* getViewCamera();
+    // Descriptive name: the camera of a view.
+    cBxCamera* getViewCamera(int index);
     float func_00181C58();
     float func_00181C70(int index);
     void func_00181C80(float value);
@@ -206,17 +231,21 @@ public:
     cAIUnknownView* func_00181CC8();
     cAIUnknownView* func_00181CE0(int index);
     void func_00181CF0(bool value);
-    int func_00181CF8();
-    cBoarder* func_00181D00(int index);
-    cBoarder* func_00181D10();
+    int getCurrentRenderViewNum();
+    // Descriptive name: the rider of a view.
+    cBoarder* getViewRider(int index);
+    // Descriptive name: the rider of the view being drawn.
+    cBoarder* getViewRider();
     // The view being drawn and a view by its index. Inline is an inference: most of retail's uses add the index to the
     // object before the array's offset, which this gives and Views[index] written in place doesn't; the game's own
-    // func_00180030 and func_00180518 only match with Views[index].
+    // createViews and resetViews only match with Views[index].
     tGameView* func_00181D28() { return &Views[CurrentView]; }
     tGameView* func_00181D40(int index) { return &Views[index]; }
-    void func_00181D60();
-    int func_00181D70();
-    int func_00181D78();
+    // Descriptive name: gives the whole screen to one view.
+    void useOneView();
+    // Descriptive name: the usual number of views.
+    int getUsualNumViews();
+    int getNumGameView();
     cFont* func_00181D80();
     cFont* func_00181D90();
     void func_00181DA0();
@@ -248,7 +277,7 @@ public:
     /* 0x54 */ bool Unknown54;
     /* 0x58 */ bool Unknown58; // set once the loading screen has been made
     /* 0x5C */ tRGB Unknown5C; // the colour the screen is cleared to
-    /* 0x68 */ int Unknown68; // the view func_00180848 swapped with the first
+    /* 0x68 */ int Unknown68; // the view showLeaderFirst swapped with the first
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ float Unknown70;
     /* 0x74 */ bool Unknown74; // whether snow falls (the debug menu)

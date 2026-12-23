@@ -28,18 +28,21 @@ class cFE3DTextIcon : public cFE3DWTextEntry {
 public:
     cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DTextIcon() {}
-    void func_0028E020(int icon, float x, float y) { static_cast<cFE3DIcon*>(Unknown114)->func_002ADDB0(x, y, icon); }
-    virtual int unknownSlot19() { return 1; }
+    void func_0028E020(int icon, float x, float y) { static_cast<cFE3DIcon*>(Unknown114)->setIcon(x, y, icon); }
+    // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
+    virtual int isIcon() { return 1; }
     virtual int func_00275DC0() { return 1; }
     virtual int func_00275D38() { return 1; }
-    virtual int unknownSlot22() { return 1; }
+    // Descriptive name: Whether this is an entry with a widget; 1 from cFE3DWEntry down.
+    virtual int isEntry() { return 1; }
 };
 
 class cFE3DIconEntry : public cFE3DWEntry {
 public:
     cFE3DIconEntry(cFE3DState* state, cFE3DWidget* parent);
     virtual ~cFE3DIconEntry();
-    virtual int unknownSlot19();
+    // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
+    virtual int isIcon();
     virtual int unknownSlot40();
 };
 
@@ -47,8 +50,10 @@ class cFE3DIconText : public cFE3DIconEntry {
 public:
     cFE3DIconText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DIconText();
-    virtual int unknownSlot19();
-    virtual int unknownSlot22();
+    // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
+    virtual int isIcon();
+    // Descriptive name: Whether this is an entry with a widget; 1 from cFE3DWEntry down.
+    virtual int isEntry();
     virtual int unknownSlot41();
 };
 
@@ -57,48 +62,48 @@ public:
 inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, cFont* font)
     : cFE3DWEntry(state, parent, 2, 6)
 {
-    func_002B3300(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, parent, font));
+    setEntry(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, parent, font));
 }
 
 // Descriptive name: no symbol is known for these two. Inlined in cFE3DStateRiderProfile::func_00282D30: with the call written in
 // place, the sum for the text's address has its operands the other way round.
 inline void cFE3DWTextEntry::setText(const unsigned short* text)
 {
-    static_cast<cFE3DWSingleLineText*>(Unknown110)->func_002B15D0(text);
+    static_cast<cFE3DWSingleLineText*>(Unknown110)->setUnicodeString(text);
 }
 
 inline void cFE3DWTextEntry::setText(const char* text)
 {
-    static_cast<cFE3DWSingleLineText*>(Unknown110)->func_002B1638(text);
+    static_cast<cFE3DWSingleLineText*>(Unknown110)->setAsciiString(text);
 }
 
 // Descriptive name, like the two above: the text of a string id. Retail reads an id out of an array before it sets up the call
-// (the stat loops of func_00276460 of cFE3DStateCustomBoard and cFE3DStateCharacterSelect), as an argument of an inline is.
+// (the stat loops of onCreateScreen of cFE3DStateCustomBoard and cFE3DStateCharacterSelect), as an argument of an inline is.
 inline void cFE3DWTextEntry::setText(int id)
 {
-    static_cast<cFE3DWSingleLineText*>(Unknown110)->func_002B15E8(id);
+    static_cast<cFE3DWSingleLineText*>(Unknown110)->setUnicodeStringByID(id);
 }
 
 inline cFE3DIconEntry::cFE3DIconEntry(cFE3DState* state, cFE3DWidget* parent)
     : cFE3DWEntry(state, parent, 2, 6)
 {
-    func_002B3300(new ("f3icnNTRY", 0) cFE3DIcon(state, parent));
+    setEntry(new ("f3icnNTRY", 0) cFE3DIcon(state, parent));
 }
 
 inline cFE3DIconText::cFE3DIconText(cFE3DState* state, cFE3DWidget* parent, cFont* font)
     : cFE3DIconEntry(state, parent)
 {
-    func_002B32A8(new ("f3icnTXTntry", 0) cFE3DWSingleLineText(state, parent, font));
-    Unknown110->func_002AD7E8(15.0f, 15.0f, 0.0f, 0.0f);
-    func_002AD7E8(18.0f, 15.0f, 0.0f, 0.0f);
+    setWidget(new ("f3icnTXTntry", 0) cFE3DWSingleLineText(state, parent, font));
+    Unknown110->setSize(15.0f, 15.0f, 0.0f, 0.0f);
+    setSize(18.0f, 15.0f, 0.0f, 0.0f);
 }
 
 inline cFE3DTextIcon::cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, cFont* font)
     : cFE3DWTextEntry(state, parent, font)
 {
     cFE3DIcon* icon = new ("f3txtICNntr", 0) cFE3DIcon(state, parent);
-    func_002B32A8(icon);
-    icon->func_002AD7E8(15.0f, 15.0f, 0.0f, 0.0f);
+    setWidget(icon);
+    icon->setSize(15.0f, 15.0f, 0.0f, 0.0f);
 }
 #endif
 

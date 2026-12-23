@@ -278,8 +278,10 @@ struct SNDFXCONFIG { // descriptive name
 
 extern SNDMIXSTATE sndmix;
 extern SNDFXSTATE D_00358EC0;
-extern SNDFXDELAY D_0035AB98[11];
-extern int D_0035AD28[3]; // the delay lines in use, by stage
+// Descriptive name: The effect's 11 delay lines.
+extern SNDFXDELAY sndfxdelaylines[11];
+// Descriptive name: How many delay lines are in use, by stage.
+extern int sndfxnumdelays[3]; // the delay lines in use, by stage
 
 extern "C" {
 void func_002E00E0(SNDMIXVOICE* psmv);

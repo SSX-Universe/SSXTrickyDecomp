@@ -7,7 +7,7 @@
 #include "math/eamath.h"
 
 extern tPathEventNode* D_00337EF0[];
-extern int D_00337E70[0x20]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
+extern int kEventTypeToUID[0x20]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
 
 INCLUDE_ASM("path/basepath", initPath__5cPathPc);
 #ifdef SKIP_ASM
@@ -62,7 +62,7 @@ INCLUDE_ASM("path/basepath", populateNode__5cPathPcPQ25cPath9tPathNode);
 void cPath::populateNode(char* data, tPathNode* node)
 {
     pathREAD_t3Vector(&node->Dir, data);
-    func_00198750(&node->Len, data + 0xC);
+    pathREAD_float(&node->Len, data + 0xC);
 }
 #endif
 
@@ -76,16 +76,16 @@ void cPath::populateEvent(char* data, tPathEventNode* node)
     data += 4;
     node->Type = tPathEventType_0;
     for (int i = 0; i < 0x20; i++) {
-        if (D_00337E70[i] == uid) {
+        if (kEventTypeToUID[i] == uid) {
             node->Type = static_cast<tPathEventType>(i);
             break;
         }
     }
     pathREAD_tInt32(&node->Arg, data);
     data += 4;
-    func_00198750(&node->ParamStart, data);
+    pathREAD_float(&node->ParamStart, data);
     data += 4;
-    func_00198750(&node->ParamEnd, data);
+    pathREAD_float(&node->ParamEnd, data);
 }
 #endif
 
@@ -195,10 +195,10 @@ t4Vector cPath::func_00197738(float distance)
 }
 #endif
 
-INCLUDE_ASM("path/basepath", func_001977A0__5cPathii);
+INCLUDE_ASM("path/basepath", findEvent__5cPathii);
 #ifdef SKIP_ASM
 // The first event of a type with an argument, or 0.
-tPathEventNode* cPath::func_001977A0(int type, int arg)
+tPathEventNode* cPath::findEvent(int type, int arg)
 {
     tPathEventNode* event = Events;
     for (int i = 0; i < NumEvents; i++, event++) {
@@ -210,10 +210,10 @@ tPathEventNode* cPath::func_001977A0(int type, int arg)
 }
 #endif
 
-INCLUDE_ASM("path/basepath", func_001977F0__5cPathi);
+INCLUDE_ASM("path/basepath", findEvent__5cPathi);
 #ifdef SKIP_ASM
 // The first event of a type, or 0.
-tPathEventNode* cPath::func_001977F0(int type)
+tPathEventNode* cPath::findEvent(int type)
 {
     tPathEventNode* event = Events;
     for (int i = 0; i < NumEvents; i++, event++) {
@@ -390,7 +390,7 @@ INCLUDE_ASM("path/basepath", func_00197D70__FRC8t4Vectorf);
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 // The ID of each event type in the path data (SSX 3's kEventTypeToUID).
-int D_00337E70[0x20] = {
+int kEventTypeToUID[0x20] = {
     -1, 0, 1, 2, 3, 4, 5, 6,
     7, 8, 9, 10, 11, 12, 13, 14,
     15, 16, 17, 18, 19, 20, 21, 22,

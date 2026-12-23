@@ -14,7 +14,7 @@ compared on all 253 game `.cpp` units at commit 927d4855, which had 4,672 compil
 The last row, with 991111's `as`, is what `configure.py` uses. No function matches only with 991111-01.
 
 When the build switched, at 46e1206c (with `-frtti` on both sides), 65 of 6,034 compiled functions changed: 35 partials became
-matches (5,566 to 5,601), no match was lost, and 3 partials got lower: `func_00158030__10tAnimTrackPCUcf` (99.11% to 99.07%),
+matches (5,566 to 5,601), no match was lost, and 3 partials got lower: `getSegmentValue__10tAnimTrackPCUcf` (99.11% to 99.07%),
 `FlipDisplayBuffers__15cPS2GraphicsManbb` (90.04% to 90.03%) and `func_0024F520__17cRiderRankingLoad` (85.46% to 85.44%). The
 212 type-info functions are the same with both: 174 match and 38 don't. So are the 10 further copies that count as matches.
 
@@ -38,15 +38,15 @@ and stack slot choice. In 7 of the 14, retail has 991111b's code at every site w
 |---|---|---|---|
 | `_$_15cBoarderHandler` | `ai/boarder` | 99.42% | match |
 | `__15cBoarderHandleris` | `ai/boarder` | 99.35% | match |
-| `func_0016B298__15tAIUnknownTablePUcPCUc` | `_Unknown/tu_00168720` | 99.21% | match |
+| `averageStats__15tAIUnknownTablePUcPCUc` | `_Unknown/tu_00168720` | 99.21% | match |
 | `Update__12cPS2GridMeshP8t3Vector` | `render/ps2graphicsman` | 99.94% | match |
-| `func_00210C38__8cBXAudio` | `sound/bxaudio` | 99.14% | match |
-| `func_00110FA0__3cAI` | `ai/ai` | 85.16% | 85.22% |
-| `func_00230A00__FP8cBXAudioPCc` | `_Unknown/tu_002307F0` | 96.21% | 96.24% |
+| `LoadBoardPrograms__8cBXAudio` | `sound/bxaudio` | 99.14% | match |
+| `shutdown__3cAI` | `ai/ai` | 85.16% | 85.22% |
+| `LoadNarratorBreakpoints__FP8cBXAudioPCc` | `_Unknown/tu_002307F0` | 96.21% | 96.24% |
 
 The other 7 are partials whose source isn't settled, so they decide nothing. Four of them score 0.01 to 0.11 points lower with
-991111b than with 991111-01: `func_00158030__10tAnimTrackPCUcf`, `func_001635B8__15tAIUnknownTableiii`,
-`Update__12cPS2GridMeshP8t3VectorT1P8t2Vector` and `func_0024F520__17cRiderRankingLoad`. `func_001635B8` was the only
+991111b than with 991111-01: `getSegmentValue__10tAnimTrackPCUcf`, `setupSlot__15tAIUnknownTableiii`,
+`Update__12cPS2GridMeshP8t3VectorT1P8t2Vector` and `func_0024F520__17cRiderRankingLoad`. `setupSlot` was the only
 one that leaned the other way (3 of 12 sites). Its source has improved since, and at 101ec03f and 46e1206c both compilers give the same
 code for it.
 

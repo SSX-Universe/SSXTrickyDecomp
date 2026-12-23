@@ -8,7 +8,7 @@
 #include "math/vector.h"
 #include "ui/uilistops.h"
 
-// Descriptive name: places a thing at pos. A cFE3DThing method in all but name: it would sit beside func_002ACB20 in ui/uidef.h.
+// Descriptive name: places a thing at pos. A cFE3DThing method in all but name: it would sit beside setPosition in ui/uidef.h.
 inline void placeThing(cFE3DThing* thing, const t4Vector& pos)
 {
     t4Vector offset = pos - thing->Unknown80;
@@ -78,10 +78,10 @@ public:
     cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int unknown150, int unknown154, int unknown158);
     virtual ~cFE3DMenu() { destroyListNode(); }
     virtual void destroyListNode();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
+    virtual void setActiveDefaultStartData();
+    virtual void resetActivity();
+    virtual void renderText();
+    virtual void update();
     virtual void unknownSlot13(const t4Vector& value)
     {
         cListFE3DOffsetOp op;
@@ -97,44 +97,55 @@ public:
             Unknown14C->unknownSlot13(value);
         }
     }
-    virtual int unknownSlot18() { return 1; }
-    virtual int unknownSlot28(const tFE3DUnknown74* message);
-    virtual void unknownSlot29(int value)
+    // Descriptive name: Whether this is a menu; 1 from cFE3DMenu down.
+    virtual int isMenu() { return 1; }
+    virtual int onInput(const tFE3DUnknown74* message);
+    // Descriptive name: Stores the focus flag and updates the colour.
+    virtual void setFocus(int value)
     {
-        cFE3DWidget::unknownSlot29(value);
+        cFE3DWidget::setFocus(value);
         if (Unknown140) {
-            Unknown140->unknownSlot29(value);
+            Unknown140->setFocus(value);
             if (value) {
-                Unknown0EC->func_002758C0(0, Unknown140);
+                Unknown0EC->onSelectionChange(0, Unknown140);
             }
         }
-        func_002AD988();
+        updateColour();
     }
-    virtual void unknownSlot36(t4Vector* min, t4Vector* max);
+    virtual void getExtent(t4Vector* min, t4Vector* max);
     virtual void unknownSlot37(t4Vector* out);
-    virtual void unknownSlot39();
-    virtual void unknownSlot40(cListNode* pNode);
-    virtual void unknownSlot41();
-    virtual void unknownSlot42();
-    virtual void unknownSlot43(int index)
+    virtual void format();
+    // Descriptive name: Adds an entry to the end of the menu's list (cFE3DMenu and cFE3DWList only).
+    virtual void addEntry(cListNode* pNode);
+    // Descriptive name: Selects the next entry (cFE3DMenu and cFE3DWList only).
+    virtual void selectNext();
+    // Descriptive name: Selects the previous entry (cFE3DMenu and cFE3DWList only).
+    virtual void selectPrevious();
+    // Descriptive name: Takes the focus from the selected entry and selects the one with the index.
+    virtual void setSelectedByIndex(int index)
     {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(List.getByIndex(index));
         if (widget) {
             if (Unknown140) {
-                Unknown140->unknownSlot29(0);
+                Unknown140->setFocus(0);
             }
             if (Unknown0A0) {
-                widget->unknownSlot29(1);
+                widget->setFocus(1);
             }
             Unknown140 = widget;
         }
     }
 
-    void func_0026D8C8(); // places the two arrows beside the selected entry
+    // Descriptive name: Puts the menu's two arrows beside the selected entry and hides one at the end of the list.
+    void placeArrows(); // places the two arrows beside the selected entry
     void func_0026DD60(cFE3DWidget* entry, cFE3DWidget* other); // puts other before entry (above or left of it)
     void func_0026DF58(cFE3DWidget* entry, cFE3DWidget* other); // puts other after entry
-    cListNode* func_0026E538(cListNode* pNode);
-    cListNode* func_0026E5C8(cListNode* pNode);
+    // Descriptive name: Walks forward over the sentinel and entries that are hidden or static, and stays put at the end
+    // without wrapping.
+    cListNode* getNext(cListNode* pNode);
+    // Descriptive name: Walks backward over the sentinel and entries that are hidden or static, and stays put at the
+    // start without wrapping.
+    cListNode* getPrev(cListNode* pNode);
     void func_0026F678(int value) { Unknown180 = value; }
     int func_0026F680() { return Unknown180; }
     void func_0026F688(const t4Vector& value);
@@ -143,58 +154,88 @@ public:
     t4Vector* func_0026F6D8() { return &Unknown170; }
     void func_0026F6E0(int value) { Unknown160 = value; }
     int func_0026F6E8() { return Unknown160; }
-    void func_0026F6F0(float value) { Unknown15C = value; }
-    float func_0026F6F8() { return Unknown15C; }
-    void func_0026F700(int value) { Unknown158 = value; }
-    int func_0026F708() { return Unknown158; }
-    int func_0026F710() { return (Unknown154 & 0xC) == 0; }
-    int func_0026F720() { return (Unknown154 >> 3) & 1; }
-    int func_0026F730() { return (Unknown154 >> 2) & 1; }
-    int func_0026F740() { return Unknown154 == 0; }
-    int func_0026F750() { return (Unknown154 & 3) == 0; }
-    int func_0026F760() { return (Unknown154 >> 1) & 1; }
-    int func_0026F770() { return Unknown154 & 1; }
-    void func_0026F780(int value) { Unknown154 = value; }
-    int func_0026F788() { return Unknown154; }
-    int func_0026F790() { return Unknown150 == 1; }
-    int func_0026F7A0() { return Unknown150 == 0; }
-    void func_0026F7B0(int value) { Unknown150 = value; }
-    int func_0026F7B8() { return Unknown150; }
-    void func_0026F7C0()
+    // Descriptive name: Stores the space between the entries.
+    void setSpacing(float value) { Unknown15C = value; }
+    // Descriptive name: Returns the space between the entries.
+    float getSpacing() { return Unknown15C; }
+    // Descriptive name: Stores the flag that lets getNext and getPrev go past the ends.
+    void setWrap(int value) { Unknown158 = value; }
+    // Descriptive name: Returns the wrap flag.
+    int isWrap() { return Unknown158; }
+    // Descriptive name: Whether the entries are centred between top and bottom.
+    int isCentredVertically() { return (Unknown154 & 0xC) == 0; }
+    // Descriptive name: Whether the entries are aligned at the bottom.
+    int isAlignedBottom() { return (Unknown154 >> 3) & 1; }
+    // Descriptive name: Whether the entries are aligned at the top.
+    int isAlignedTop() { return (Unknown154 >> 2) & 1; }
+    // Descriptive name: Whether the entries are centred in both directions.
+    int isCentred() { return Unknown154 == 0; }
+    // Descriptive name: Whether the entries are centred between left and right.
+    int isCentredHorizontally() { return (Unknown154 & 3) == 0; }
+    // Descriptive name: Whether the entries are aligned at the left.
+    int isAlignedLeft() { return (Unknown154 >> 1) & 1; }
+    // Descriptive name: Whether the entries are aligned at the right.
+    int isAlignedRight() { return Unknown154 & 1; }
+    // Descriptive name: Stores the alignment flags of the entries.
+    void setAlignment(int value) { Unknown154 = value; }
+    // Descriptive name: Returns the alignment flags of the entries.
+    int getAlignment() { return Unknown154; }
+    // Descriptive name: Tests the orientation, 1 for vertical; the menu picks up and down with it.
+    int isVertical() { return Unknown150 == 1; }
+    // Descriptive name: Tests the orientation, 0 for horizontal; the menu picks left and right with it.
+    int isHorizontal() { return Unknown150 == 0; }
+    // Descriptive name: Stores the orientation that isVertical and isHorizontal test.
+    void setOrientation(int value) { Unknown150 = value; }
+    // Descriptive name: Returns the menu's orientation, 0 horizontal and 1 vertical.
+    int getOrientation() { return Unknown150; }
+    // Descriptive name: Calls the arrows' text drawing while the menu has the focus.
+    void renderArrowText()
     {
         if (Unknown0A0) {
             if (Unknown148) {
-                Unknown148->unknownSlot11();
+                Unknown148->renderText();
             }
             if (Unknown14C) {
-                Unknown14C->unknownSlot11();
+                Unknown14C->renderText();
             }
         }
     }
-    void func_0026F830(int value)
+    // Descriptive name: Draws the arrows while the menu has the focus.
+    void renderArrows(int value)
     {
         if (Unknown0A0) {
             if (Unknown148) {
-                Unknown148->unknownSlot10(value);
+                Unknown148->render(value);
             }
             if (Unknown14C) {
-                Unknown14C->unknownSlot10(value);
+                Unknown14C->render(value);
             }
         }
     }
-    void func_0026F8A8(cFE3DThing* value) { Unknown14C = value; }
-    cFE3DThing* func_0026F8B0() { return Unknown14C; }
-    void func_0026F8B8(cFE3DThing* value) { Unknown148 = value; }
-    cFE3DThing* func_0026F8C0() { return Unknown148; }
+    // Descriptive name: Stores the arrow that shows there is a next entry.
+    void setNextArrow(cFE3DThing* value) { Unknown14C = value; }
+    // Descriptive name: Returns the arrow that shows there is a next entry.
+    cFE3DThing* getNextArrow() { return Unknown14C; }
+    // Descriptive name: Stores the arrow that shows there is a previous entry.
+    void setPreviousArrow(cFE3DThing* value) { Unknown148 = value; }
+    // Descriptive name: Returns the arrow that shows there is a previous entry.
+    cFE3DThing* getPreviousArrow() { return Unknown148; }
     void func_0026F8C8(int value) { Unknown144 = value; }
     int func_0026F8D0() { return Unknown144; }
-    cFE3DWidget* func_0026F958() { return Unknown140; }
-    void func_0026F960(int value) { Unknown13C = value; }
-    int func_0026F968() { return Unknown13C; }
-    cListNode* func_0026F970(int index) { return List.getByIndex(index); }
-    cListNode* func_0026F990(int id) { return List.getByID(id); }
-    void func_0026F9B0(int index, char value) { Unknown110[index] = value; }
-    char func_0026F9C0(int index) { return Unknown110[index]; }
+    // Descriptive name: Returns the selected widget.
+    cFE3DWidget* getSelected() { return Unknown140; }
+    // Descriptive name: Stores the flag that swaps next and previous.
+    void setFlipInput(int value) { Unknown13C = value; }
+    // Descriptive name: Returns the flag that swaps next and previous.
+    int isFlipInput() { return Unknown13C; }
+    // Descriptive name: Returns the entry with the index from the menu's list.
+    cListNode* getByIndex(int index) { return List.getByIndex(index); }
+    // Descriptive name: Returns the entry with the ID.
+    cListNode* getEntryByID(int id) { return List.getByID(id); }
+    // Descriptive name: Stores a sound number in the table of sounds by event.
+    void setSound(int index, char value) { Unknown110[index] = value; }
+    // Descriptive name: Returns the sound number of an event.
+    char getSound(int index) { return Unknown110[index]; }
 
     /* 0x110 */ char Unknown110[8];
     /* 0x118 */ cList List;

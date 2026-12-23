@@ -20,7 +20,7 @@ enum tFE3DCharacterRider {
 };
 
 // A menu light rig: an ambient colour and three coloured directional lights, whose directions are worked out from
-// the angles in degrees. func_002673F8 and func_00267508 fill in two rigs and func_00267670 blends them. The member
+// the angles in degrees. func_002673F8 and func_00267508 fill in two rigs and blendLights blends them. The member
 // names are descriptive.
 struct tFE3DCharacterLights {
     /* 0x00 */ tVec4F Ambient;
@@ -36,8 +36,8 @@ class cFE3DCharacter : public cFE3DThing {
 public:
     cFE3DCharacter(int value);
     virtual ~cFE3DCharacter();
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot12();
+    virtual void render(int value);
+    virtual void update();
 
     void func_00266190(int value);
     void func_00266208();
@@ -50,7 +50,8 @@ public:
     int func_002663E8();
     void func_002673F8(tFE3DCharacterLights* lights);
     void func_00267508(tFE3DCharacterLights* lights);
-    void func_00267670(tFE3DCharacterLights* out, const tFE3DCharacterLights* a, const tFE3DCharacterLights* b, float amount);
+    // Descriptive name: Blends two sets of lights by an amount.
+    void blendLights(tFE3DCharacterLights* out, const tFE3DCharacterLights* a, const tFE3DCharacterLights* b, float amount);
     int func_00267858(char first, char id, char bit);
     int func_00267910(char first, char id, char bit);
     char func_002679A0(char player, char bit, char step);
@@ -58,12 +59,17 @@ public:
     int func_00267CC0(int player, char bit);
     void func_00267B18(char value);
     void func_002670E0(int value);
-    void func_00267C20(char value);
-    void func_00267C48(char value);
-    char func_00267E30() { return Unknown159; }
-    char func_00267E38() { return Unknown158; }
+    // Descriptive name: Changes the character's board and asks for a reload.
+    void setBoard(char value);
+    // Descriptive name: Changes the character's body and asks for a reload.
+    void setBody(char value);
+    // Descriptive name: Returns the character's body.
+    char getBody() { return Unknown159; }
+    // Descriptive name: Returns the character's board.
+    char getBoard() { return Unknown158; }
     void func_00267E40(int value) { Unknown0B8 = value; }
-    int func_00267E48() { return Unknown0B0; }
+    // Descriptive name: Returns which rider the character is.
+    int getRider() { return Unknown0B0; }
 
     /* 0xA0 */ char Unknown0A0;
     /* 0xA1 */ char Unknown0A1;

@@ -13,7 +13,7 @@ struct tAIUnknownRefEntry {
     /* 0x00 */ char Unknown00[0x54];
 };
 
-// The game's table of reference-counted objects (unnamed; the global D_00346488): its first member leads to a
+// The game's table of reference-counted objects (unnamed; the global gCourseData): its first member leads to a
 // block whose pointer at 0x4C is the array objects are looked up in by id.
 class cAIUnknownRefTable {
 public:
@@ -125,8 +125,8 @@ struct tAIUnknownRef28 {
 };
 // One segment of a spline (unnamed).
 struct tAIUnknownRef80 {
-    void func_00251390(float distance, t4vect* position, t4vect* direction) const; // the point at a distance
-    int func_00251A98() const; // is its box in view?
+    void getPos(float distance, t4vect* position, t4vect* direction) const; // the point at a distance
+    int isVisible() const; // is its box in view?
 
     /* 0x00 */ t4Matrix Curve; // descriptive name: the point at t is this * (t^3, t^2, t, 1)
     /* 0x40 */ t4vect Unknown40; // a cubic from the distance / 100 to the curve's parameter
@@ -229,88 +229,161 @@ public:
 
 class cAIUnknownRefMan {
 public:
-    tAIUnknownRefEntry* func_00254970(int index);
-    void** func_002549A0(int index);
-    tAIUnknownRef0C* func_002549C8(int index);
-    tAIUnknownRef1C0* func_002549F8(int index);
-    cAIUnknownRefItem* func_00254A28(int index);
-    tAIUnknownRef70* func_00254A50(int index);
-    tAIUnknownRef5C* func_00254A80(int index);
-    tAIUnknownRef5C* func_00254AB0();
-    tAIUnknownRef5C* func_00254AD0();
-    tAIUnknownRef48* func_00254AF0(int index);
-    tAIUnknownRef28* func_00254B20(int index);
-    tAIUnknownRef80* func_00254B50(int index);
-    void* func_00254B78(int index);
-    tAIUnknownRefHashBlock* func_00254BA8();
-    int func_00254BB8();
-    tAIUnknownRefHash* func_00254BF0();
-    int func_00254C28();
-    tAIUnknownRefHash* func_00254C60();
-    int func_00254C98();
-    tAIUnknownRefHash* func_00254CD0();
-    int func_00254D08();
-    tAIUnknownRefHash* func_00254D40();
-    int func_00254D78();
-    tAIUnknownRefHash* func_00254DB0();
-    int func_00254DE8();
-    tAIUnknownRefHash* func_00254E20();
-    int func_00254E58();
-    int func_00254E98();
-    int func_00254F30(unsigned int key);
-    int func_00254FB8(unsigned int key);
-    int func_00255040(unsigned int key);
-    int func_002550C8(unsigned int key);
-    int func_00255150(unsigned int key);
-    int func_002551D8(unsigned int key);
-    int func_00255260(unsigned int key, int* type);
+    // Descriptive name: Returns an entry of the table, 0 past the end.
+    tAIUnknownRefEntry* getEntry(int index);
+    // Descriptive name: Returns the address of a patch group's pointer in the table, 0 past the end.
+    void** getGroupSlot(int index);
+    // Descriptive name: Returns the player start with the index, 0 past the end.
+    tAIUnknownRef0C* getPlayerStart(int index);
+    // Descriptive name: Returns the patch with the index, 0 past the end.
+    tAIUnknownRef1C0* getPatch(int index);
+    // Descriptive name: Returns the instance with the index, 0 past the end.
+    cAIUnknownRefItem* getInstance(int index);
+    // Descriptive name: Returns the particle instance with the index, 0 past the end.
+    tAIUnknownRef70* getParticleInstance(int index);
+    // Descriptive name: Returns the light with the index, 0 past the end.
+    tAIUnknownRef5C* getLight(int index);
+    // Descriptive name: Returns the first light.
+    tAIUnknownRef5C* getFirstLight();
+    // Descriptive name: Returns the light after the first one, 0 if there are no lights.
+    tAIUnknownRef5C* getSecondLight();
+    // Descriptive name: Returns the material with the index, 0 past the end.
+    tAIUnknownRef48* getMaterial(int index);
+    // Descriptive name: Returns the spline with the index, 0 past the end.
+    tAIUnknownRef28* getSpline(int index);
+    // Descriptive name: Returns the spline segment with the index, 0 past the end.
+    tAIUnknownRef80* getSplineSegment(int index);
+    // Descriptive name: Returns the camera with the index, 0 without a camera table.
+    void* getCamera(int index);
+    // Descriptive name: Returns the course file's hash table.
+    tAIUnknownRefHashBlock* getHashTable();
+    // Descriptive name: Returns the number of lights in the hash table.
+    int getNumLightHashes();
+    // Descriptive name: Returns the lights' hashes.
+    tAIUnknownRefHash* getLightHashes();
+    // Descriptive name: Returns the number of patches in the hash table.
+    int getNumPatchHashes();
+    // Descriptive name: Returns the patches' hashes.
+    tAIUnknownRefHash* getPatchHashes();
+    // Descriptive name: Returns the number of models in the hash table.
+    int getNumModelHashes();
+    // Descriptive name: Returns the models' hashes.
+    tAIUnknownRefHash* getModelHashes();
+    // Descriptive name: Returns the number of instances in the hash table.
+    int getNumInstanceHashes();
+    // Descriptive name: Returns the instances' hashes.
+    tAIUnknownRefHash* getInstanceHashes();
+    // Descriptive name: Returns the number of cameras in the hash table.
+    int getNumCameraHashes();
+    // Descriptive name: Returns the cameras' hashes.
+    tAIUnknownRefHash* getCameraHashes();
+    // Descriptive name: Returns the number of splines in the hash table.
+    int getNumSplineHashes();
+    // Descriptive name: Returns the splines' hashes.
+    tAIUnknownRefHash* getSplineHashes();
+    // Descriptive name: Fills the table of pointers to the material blocks, which differ in size.
+    int indexMaterialBlocks();
+    // Descriptive name: Fills the table of pointers to the texture flips, which differ in size.
+    int indexTextureFlips();
+    // Descriptive name: Finds a light by its hash.
+    int findLightByHash(unsigned int key);
+    // Descriptive name: Finds a patch by its hash.
+    int findPatchByHash(unsigned int key);
+    // Descriptive name: Finds a model by its hash.
+    int findModelByHash(unsigned int key);
+    // Descriptive name: Finds an instance by its hash.
+    int findInstanceByHash(unsigned int key);
+    // Descriptive name: Finds a camera by its hash.
+    int findCameraByHash(unsigned int key);
+    // Descriptive name: Finds a spline by its hash.
+    int findSplineByHash(unsigned int key);
+    // Descriptive name: Looks a hash up in the patches, instances, lights, splines and cameras, and returns the object
+    // and its kind.
+    int findObjectByHash(unsigned int key, int* type);
 
-    void func_00255338(cAIUnknownRefHeader* header) { Header = header; }
-    void func_00255340(cAIUnknownRefTable* table) { Table = table; }
-    void* func_00255348(int index) { return Unknown0C[index]; }
-    void** func_00255360() { return Unknown0C; }
-    void func_00255368(void** ptrs) { Unknown0C = ptrs; }
-    void* func_00255370(int index) { return Unknown08[index]; }
-    void** func_00255388() { return Unknown08; }
-    void func_00255390(void** ptrs) { Unknown08 = ptrs; }
-    int func_00255398() { return Header->Unknown38; }
-    int func_002553A8() { return Header->Unknown7C; }
-    int func_002553B8() { return Header->Unknown24; }
-    tAIUnknownRef80* func_002553C8() { return Header->Unknown60; }
-    int func_002553D8() { return Header->Unknown20; }
-    tAIUnknownRef28* func_002553E8() { return Header->Unknown5C; }
-    int func_002553F8() { return Header->Unknown18; }
-    int* func_00255408() { return Header->Unknown64; }
-    int* func_00255418() { return Header->Unknown54; }
-    int func_00255428() { return Header->Unknown14; }
-    tAIUnknownRef48* func_00255438() { return Header->Unknown50; }
+    // Descriptive name: Stores the course file's header.
+    void setHeader(cAIUnknownRefHeader* header) { Header = header; }
+    // Descriptive name: Stores the table of patch groups.
+    void setTable(cAIUnknownRefTable* table) { Table = table; }
+    // Descriptive name: Returns the texture flip with the index.
+    void* getTextureFlip(int index) { return Unknown0C[index]; }
+    // Descriptive name: Returns the table of pointers to the texture flips.
+    void** getTextureFlips() { return Unknown0C; }
+    // Descriptive name: Stores the table of pointers to the texture flips.
+    void setTextureFlips(void** ptrs) { Unknown0C = ptrs; }
+    // Descriptive name: Returns the material block with the index.
+    void* getMaterialBlock(int index) { return Unknown08[index]; }
+    // Descriptive name: Returns the table of pointers to the material blocks.
+    void** getMaterialBlocks() { return Unknown08; }
+    // Descriptive name: Stores the table of pointers to the material blocks.
+    void setMaterialBlocks(void** ptrs) { Unknown08 = ptrs; }
+    // Descriptive name: Returns the header's number of cameras.
+    int getNumCameras() { return Header->Unknown38; }
+    // Descriptive name: Returns where the header's cameras start.
+    int getCameraData() { return Header->Unknown7C; }
+    // Descriptive name: Returns the header's number of spline segments.
+    int getNumSplineSegments() { return Header->Unknown24; }
+    // Descriptive name: Returns the header's spline segments.
+    tAIUnknownRef80* getSplineSegments() { return Header->Unknown60; }
+    // Descriptive name: Returns the header's number of splines.
+    int getNumSplines() { return Header->Unknown20; }
+    // Descriptive name: Returns the header's splines.
+    tAIUnknownRef28* getSplines() { return Header->Unknown5C; }
+    // Descriptive name: Returns the header's number of material blocks.
+    int getNumMaterialBlocks() { return Header->Unknown18; }
+    // Descriptive name: Returns where the header's texture flips start.
+    int* getTextureFlipData() { return Header->Unknown64; }
+    // Descriptive name: Returns where the header's material blocks start.
+    int* getMaterialBlockData() { return Header->Unknown54; }
+    // Descriptive name: Returns the header's number of materials.
+    int getNumMaterials() { return Header->Unknown14; }
+    // Descriptive name: Returns the header's materials.
+    tAIUnknownRef48* getMaterials() { return Header->Unknown50; }
     int func_00255448() { return Header->Unknown1C; }
     int func_00255458() { return Header->Unknown1C; }
-    tAIUnknownRef5C* func_00255468() { return Header->Unknown58; }
-    int func_00255478() { return Header->Unknown10; }
-    tAIUnknownRef70* func_00255488() { return Header->Unknown4C; }
-    int func_00255498() { return Header->NumFogVolumes; }
-    int func_002554A8() { return Header->Unknown74; }
-    int func_002554B8() { return Header->Count; }
-    cAIUnknownRefItem* func_002554C8() { return Header->Items; }
-    int func_002554D8() { return Header->Unknown2C; }
-    int func_002554E8() { return Header->Unknown6C; }
-    int func_002554F8() { return Header->Unknown08; }
-    tAIUnknownRef1C0* func_00255508() { return Header->Unknown44; }
-    int func_00255518() { return Header->Unknown04; }
-    tAIUnknownRef0C* func_00255528() { return Header->Unknown40; }
-    void** func_00255538() { return Table->Objects; }
-    tAIUnknownRefEntry* func_00255548() { return Table->Entries; }
-    cAIUnknownRefHeader* func_00255558() { return Header; }
-    cAIUnknownRefTable* func_00255560() { return Table; }
+    // Descriptive name: Returns the header's lights.
+    tAIUnknownRef5C* getLights() { return Header->Unknown58; }
+    // Descriptive name: Returns the header's number of particle instances.
+    int getNumParticleInstances() { return Header->Unknown10; }
+    // Descriptive name: Returns the header's particle instances.
+    tAIUnknownRef70* getParticleInstances() { return Header->Unknown4C; }
+    // Descriptive name: Returns the header's number of particle models.
+    int getNumParticleModels() { return Header->NumFogVolumes; }
+    // Descriptive name: Returns where the header's particle models start.
+    int getParticleModelData() { return Header->Unknown74; }
+    // Descriptive name: Returns the header's number of instances.
+    int getNumInstances() { return Header->Count; }
+    // Descriptive name: Returns the header's instances.
+    cAIUnknownRefItem* getInstances() { return Header->Items; }
+    // Descriptive name: Returns the header's number of models.
+    int getNumModels() { return Header->Unknown2C; }
+    // Descriptive name: Returns where the header's models start.
+    int getModelData() { return Header->Unknown6C; }
+    // Descriptive name: Returns the header's number of patches.
+    int getNumPatches() { return Header->Unknown08; }
+    // Descriptive name: Returns the header's patches.
+    tAIUnknownRef1C0* getPatches() { return Header->Unknown44; }
+    // Descriptive name: Returns the header's number of player starts.
+    int getNumPlayerStarts() { return Header->Unknown04; }
+    // Descriptive name: Returns the header's player starts.
+    tAIUnknownRef0C* getPlayerStarts() { return Header->Unknown40; }
+    // Descriptive name: Returns the table's patch groups.
+    void** getGroups() { return Table->Objects; }
+    // Descriptive name: Returns the table's entries.
+    tAIUnknownRefEntry* getEntries() { return Table->Entries; }
+    // Descriptive name: Returns the course file's header.
+    cAIUnknownRefHeader* getHeader() { return Header; }
+    // Descriptive name: Returns the table of patch groups.
+    cAIUnknownRefTable* getTable() { return Table; }
 
     /* 0x00 */ cAIUnknownRefTable* Table;
     /* 0x04 */ cAIUnknownRefHeader* Header;
-    /* 0x08 */ void** Unknown08; // filled by func_00254E58 from the entries of the header at 0x54
-    /* 0x0C */ void** Unknown0C; // filled by func_00254E98 from the entries of the header at 0x64
+    /* 0x08 */ void** Unknown08; // filled by indexMaterialBlocks from the entries of the header at 0x54
+    /* 0x0C */ void** Unknown0C; // filled by indexTextureFlips from the entries of the header at 0x64
 };
 
 // Binary search of a sorted hash table for a key: its index, or -1 (unnamed).
-int func_00254ED8(int low, int high, unsigned int key, tAIUnknownRefHash* table);
+// Descriptive name: Finds a key in a sorted hash list by binary search and returns its index, -1 without one.
+int findHash(int low, int high, unsigned int key, tAIUnknownRefHash* table);
 
 #endif /* AI_AIREFMAN_H */

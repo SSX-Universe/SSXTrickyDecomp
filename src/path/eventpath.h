@@ -16,9 +16,9 @@ public:
     virtual void populateDataWithDefaults();
     virtual void populateData(char* p, int id, int size);
 
-    float getBaseDistanceLeft() const { return Unknown38; } // SSX 3's cTrackPath has it
+    float getBaseDistanceLeft() const { return BaseDistanceLeft; } // SSX 3's cTrackPath has it
 
-    /* 0x38 */ float Unknown38; // the distance left to the end of the course at the path's start
+    /* 0x38 */ float BaseDistanceLeft; // the distance left to the end of the course at the path's start
 };
 
 #endif /* PATH_EVENTPATH_H */

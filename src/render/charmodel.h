@@ -23,7 +23,8 @@ struct tMdfArchive {
 class cMdfArchive {
 public:
     void linkArchive(const tMdfArchive* archive);
-    void func_00208488(const char* name, tCharModel* model); // adds the part with this name to the model
+    // Descriptive name: Finds the model by name in the archive and adds it to a character model.
+    void addModelPart(const char* name, tCharModel* model); // adds the part with this name to the model
 
     /* 0x0 */ const tMdfArchive* ArchiveHeader;
     /* 0x4 */ const tMdfModelHeader* ModelHeaders;
@@ -35,12 +36,18 @@ public:
 struct tCharModel {
     tCharModel() : NumParts(0), Parts(0), Unknown4C(0), NumBlendedMatrices(0), Unknown4C60(1) {}
     ~tCharModel();
-    void func_00206AC0(const tMdfModelHeader* header, const void* data);
-    void func_00206C10();
-    void func_00206D68(int numParts); // makes the parts, which are empty
-    void func_00206E30(float scale);
-    void func_00206EA0(cAIUnknown4838* textures);
-    void func_00206F10(cAIUnknown4838* textures);
+    // Descriptive name: Adds a part to the character model.
+    void addPart(const tMdfModelHeader* header, const void* data);
+    // Descriptive name: Gives equal blended matrices of the parts one shared index.
+    void mergeBlendedMatrices();
+    // Descriptive name: Allocates the parts of the character model.
+    void allocParts(int numParts); // makes the parts, which are empty
+    // Descriptive name: Sets the scale of every part.
+    void setScale(float scale);
+    // Descriptive name: Adds the texture names of every part to the texture list.
+    void addTextureNames(cAIUnknown4838* textures);
+    // Descriptive name: Finds the texture ids of every part.
+    void resolveTextures(cAIUnknown4838* textures);
     // Descriptive name: the part with an ID, 0 if the model has none.
     cUnknown205018* getPart(int id)
     {

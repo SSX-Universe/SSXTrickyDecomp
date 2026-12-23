@@ -10,12 +10,18 @@
 
 // The orders of the 4 and 8 bit texture swizzles (SSX 3's kSwizzle4Order, kSwizzle8Order, and the block and column orders
 // of each).
-extern unsigned int D_00340B10[256];
-extern unsigned int D_00340F10[128];
-extern unsigned int D_00341110[32];
-extern unsigned int D_00341190[32];
-extern unsigned int D_00341210[32];
-extern unsigned int D_00341290[32];
+// Descriptive name: SSX 3 (descriptive): kSwizzle4Order at 0x0044B9E0.
+extern unsigned int kSwizzle4Order[256];
+// Descriptive name: SSX 3 (descriptive): kSwizzle8Order at 0x0044BDE0.
+extern unsigned int kSwizzle8Order[128];
+// Descriptive name: SSX 3 (descriptive): kSwizzleBlockOrderA at 0x0044BFE0.
+extern unsigned int kSwizzleBlockOrderA[32];
+// Descriptive name: SSX 3 (descriptive): kSwizzleColumnOrderA at 0x0044C060.
+extern unsigned int kSwizzleColumnOrderA[32];
+// Descriptive name: SSX 3 (descriptive): kSwizzleBlockOrderB at 0x0044C0E0.
+extern unsigned int kSwizzleBlockOrderB[32];
+// Descriptive name: SSX 3 (descriptive): kSwizzleColumnOrderB at 0x0044C160.
+extern unsigned int kSwizzleColumnOrderB[32];
 
 inline tVec4F operator*(const tVec4F& a, float scale)
 {
@@ -40,7 +46,7 @@ inline tVec4F operator+(const tVec4F& a, const tVec4F& b)
 
 INCLUDE_ASM("_Unknown/tu_001FB4E0", Swizzle4Block__10cPS2TexManPUcT1);
 #ifdef SKIP_ASM
-// Swizzles four 64-byte blocks of 4-bit texels through the D_00340B10 nibble order (the odd blocks use its
+// Swizzles four 64-byte blocks of 4-bit texels through the kSwizzle4Order nibble order (the odd blocks use its
 // second half), two nibbles per output byte (unnamed).
 int cPS2TexMan::Swizzle4Block(unsigned char* src, unsigned char* dst)
 {
@@ -53,11 +59,11 @@ int cPS2TexMan::Swizzle4Block(unsigned char* src, unsigned char* dst)
         for (j = 0; j < 16; j++) {
             unsigned int m;
             for (m = 0; m < 4; m++) {
-                unsigned int index = D_00340B10[k++];
+                unsigned int index = kSwizzle4Order[k++];
                 int loShift = (index & 1) * 4;
                 unsigned int byte = index >> 1;
                 unsigned char* loSrc = &block[byte];
-                index = D_00340B10[k++];
+                index = kSwizzle4Order[k++];
                 int hiShift = (index & 1) * 4;
                 byte = index >> 1;
                 int lo = (*loSrc & (0xF << loShift)) >> loShift;
@@ -74,7 +80,7 @@ int cPS2TexMan::Swizzle4Block(unsigned char* src, unsigned char* dst)
 
 INCLUDE_ASM("_Unknown/tu_001FB4E0", Swizzle8Block__10cPS2TexManPUcT1);
 #ifdef SKIP_ASM
-// Swizzles four 64-byte blocks through the D_00340F10 byte order (the odd blocks use its second half) (unnamed).
+// Swizzles four 64-byte blocks through the kSwizzle8Order byte order (the odd blocks use its second half) (unnamed).
 int cPS2TexMan::Swizzle8Block(unsigned char* src, unsigned char* dst)
 {
     int n = 0;
@@ -82,7 +88,7 @@ int cPS2TexMan::Swizzle8Block(unsigned char* src, unsigned char* dst)
         unsigned int k = (i & 1) * 64;
         for (unsigned int j = 0; j < 16; j++) {
             for (unsigned int m = 0; m < 4; m++) {
-                dst[n++] = src[D_00340F10[k++]];
+                dst[n++] = src[kSwizzle8Order[k++]];
             }
         }
         src += 64;
@@ -116,7 +122,7 @@ int cPS2TexMan::Swizzle4Tile(int width, int height, unsigned char* src, unsigned
     int k;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
-            int slot = D_00341190[n++];
+            int slot = kSwizzleColumnOrderA[n++];
             slotX[slot] = j;
             slotY[slot] = i;
         }
@@ -129,7 +135,7 @@ int cPS2TexMan::Swizzle4Tile(int width, int height, unsigned char* src, unsigned
     memset(out, 0, 0x100);
     for (i = 0; i < blocksY; i++) {
         for (j = 0; j < blocksX; j++) {
-            int id = D_00341110[i * blocksX + j];
+            int id = kSwizzleBlockOrderA[i * blocksX + j];
             tSwizzleRow16* srcRow = reinterpret_cast<tSwizzleRow16*>(src + (i * 16) * srcPitch + j * 16);
             tSwizzleRow16* blockRow = reinterpret_cast<tSwizzleRow16*>(block);
             for (k = 0; k < 16; k++) {
@@ -167,7 +173,7 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
     int k;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
-            int slot = D_00341290[n++];
+            int slot = kSwizzleColumnOrderB[n++];
             slotX[slot] = j;
             slotY[slot] = i;
         }
@@ -180,7 +186,7 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
     memset(out, 0, 0x100);
     for (i = 0; i < blocksY; i++) {
         for (j = 0; j < blocksX; j++) {
-            int id = D_00341210[i * blocksX + j];
+            int id = kSwizzleBlockOrderB[i * blocksX + j];
             tSwizzleRow16* srcRow = reinterpret_cast<tSwizzleRow16*>(src + (i * 16) * srcPitch + j * 16);
             tSwizzleRow16* blockRow = reinterpret_cast<tSwizzleRow16*>(block);
             for (k = 0; k < 16; k++) {
@@ -359,7 +365,7 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", func_001FC178__FPvffffi);
 void func_001FC178(void* object, float x, float y, float width, float height, int flags)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(record->Unknown00, 0);
     float drawX = x;
     float drawY = y;
@@ -403,19 +409,20 @@ void func_001FC178(void* object, float x, float y, float width, float height, in
     if (flags & 0x10) {
         D_00337FE8.func_0019BDF8(drawX, drawY, height, width, top, left, right, bottom);
     } else {
-        D_00337FE8.func_0019B730(drawX, drawY, width, height, top, left, right, bottom);
+        D_00337FE8.drawTexturedRect(drawX, drawY, width, height, top, left, right, bottom);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FB4E0", func_001FC330__FPvffiffRC6tVec4FT6T6T6);
+INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPicture__FPvffiffRC6tVec4FT6T6T6);
 #ifdef SKIP_ASM
 // The same with a colour for each corner.
-void func_001FC330(void* object, float x, float y, int flags, float width, float height, const tVec4F& colour0,
+// Descriptive name: Draws an overlay picture with a colour for each corner.
+void drawPicture(void* object, float x, float y, int flags, float width, float height, const tVec4F& colour0,
                    const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(record->Unknown00, 0);
     float drawX = x;
     float drawY = y;
@@ -475,7 +482,7 @@ void func_001FC330(void* object, float x, float y, int flags, float width, float
     if (flags & 0x10) {
         D_00337FE8.func_0019BF90(drawX, drawY, height, width, topLeft, topRight, bottomLeft, bottomRight, top, left, right, bottom);
     } else {
-        D_00337FE8.func_0019B4D8(drawX, drawY, width, height, topLeft, topRight, bottomLeft, bottomRight, top, left, right, bottom);
+        D_00337FE8.drawTexturedRect(drawX, drawY, width, height, topLeft, topRight, bottomLeft, bottomRight, top, left, right, bottom);
     }
 }
 #endif
@@ -487,7 +494,7 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", func_001FC728__FPvffffiff);
 void func_001FC728(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(record->Unknown00, 0);
     float drawX = x;
     float drawY = y;
@@ -542,11 +549,11 @@ void func_001FC728(void* object, float x, float y, float width, float height, in
                 }
             } else {
                 for (j = 0; j < columns; j++) {
-                    D_00337FE8.func_0019B730(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
+                    D_00337FE8.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, top, left, right, bottom);
                     tileX += tileWidth;
                 }
                 if (columns != tilesX) {
-                    D_00337FE8.func_0019B730(tileX, tileY, drawX + width - tileX, tileHeight, top, left,
+                    D_00337FE8.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left,
                                              left + (right - left) * (tilesX - columns), bottom);
                 }
             }
@@ -570,11 +577,11 @@ void func_001FC728(void* object, float x, float y, float width, float height, in
             float lastBottom = top + (bottom - top) * (tilesY - rows);
             tileHeight = drawY + height - tileY;
             for (j = 0; j < columns; j++) {
-                D_00337FE8.func_0019B730(tileX, tileY, tileWidth, tileHeight, top, left, right, lastBottom);
+                D_00337FE8.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, top, left, right, lastBottom);
                 tileX += tileWidth;
             }
             if (columns != tilesX) {
-                D_00337FE8.func_0019B730(tileX, tileY, drawX + width - tileX, tileHeight, top, left,
+                D_00337FE8.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, top, left,
                                          left + (right - left) * (tilesX - columns), lastBottom);
             }
         }
@@ -582,14 +589,15 @@ void func_001FC728(void* object, float x, float y, float width, float height, in
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FB4E0", func_001FCCC8__FPvffffiffRC6tVec4FT8T8T8);
+INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureTiled__FPvffffiffRC6tVec4FT8T8T8);
 #ifdef SKIP_ASM
 // The same with a colour for each corner of the rectangle; the tiles' corners get colours in between.
-void func_001FCCC8(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY,
+// Descriptive name: Draws an overlay picture as tiles with a colour for each corner.
+void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY,
                    const tVec4F& colour0, const tVec4F& colour1, const tVec4F& colour2, const tVec4F& colour3)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(record->Unknown00, 0);
     float drawX = x;
     float drawY = y;
@@ -705,7 +713,7 @@ void func_001FCCC8(void* object, float x, float y, float width, float height, in
                         rightTop = rowRight * part + rowLeft * (1.0f - part);
                         rightBottom = nextRight * part + nextLeft * (1.0f - part);
                     }
-                    D_00337FE8.func_0019B4D8(tileX, tileY, tileWidth, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, bottom);
+                    D_00337FE8.drawTexturedRect(tileX, tileY, tileWidth, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, bottom);
                     tileX += tileWidth;
                     leftTop = rightTop;
                     leftBottom = rightBottom;
@@ -713,7 +721,7 @@ void func_001FCCC8(void* object, float x, float y, float width, float height, in
                 if (columns != tilesX) {
                     rightTop = rowRight;
                     rightBottom = nextRight;
-                    D_00337FE8.func_0019B4D8(tileX, tileY, drawX + width - tileX, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
+                    D_00337FE8.drawTexturedRect(tileX, tileY, drawX + width - tileX, tileHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
                                              bottom);
                 }
             }
@@ -765,7 +773,7 @@ void func_001FCCC8(void* object, float x, float y, float width, float height, in
                     rightTop = topRight * part + topLeft * (1.0f - part);
                     rightBottom = bottomRight * part + bottomLeft * (1.0f - part);
                 }
-                D_00337FE8.func_0019B4D8(tileX, tileY, tileWidth, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, lastBottom);
+                D_00337FE8.drawTexturedRect(tileX, tileY, tileWidth, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, right, lastBottom);
                 tileX += tileWidth;
                 leftTop = rightTop;
                 leftBottom = rightBottom;
@@ -773,7 +781,7 @@ void func_001FCCC8(void* object, float x, float y, float width, float height, in
             if (columns != tilesX) {
                 rightTop = topRight;
                 rightBottom = bottomRight;
-                D_00337FE8.func_0019B4D8(tileX, tileY, drawX + width - tileX, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
+                D_00337FE8.drawTexturedRect(tileX, tileY, drawX + width - tileX, lastHeight, leftTop, rightTop, leftBottom, rightBottom, top, left, left + (right - left) * (tilesX - columns),
                                          lastBottom);
             }
         }
@@ -781,13 +789,14 @@ void func_001FCCC8(void* object, float x, float y, float width, float height, in
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FB4E0", func_001FEAF0__FPvfffiff);
+INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureRotated__FPvfffiff);
 #ifdef SKIP_ASM
 // func_001FC178 turned by an angle.
-void func_001FEAF0(void* object, float angle, float x, float y, int flags, float width, float height)
+// Descriptive name: Draws an overlay picture turned by an angle.
+void drawPictureRotated(void* object, float angle, float x, float y, int flags, float width, float height)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(record->Unknown00, 0);
     float drawX = x;
     float drawY = y;
@@ -828,7 +837,7 @@ void func_001FEAF0(void* object, float angle, float x, float y, int flags, float
             }
         }
     }
-    D_00337FE8.func_0019BB48(angle, drawX, drawY, width, height, top, left, right, bottom);
+    D_00337FE8.drawRotatedTexturedRect(angle, drawX, drawY, width, height, top, left, right, bottom);
 }
 #endif
 
@@ -836,7 +845,7 @@ INCLUDE_ASM("_Unknown/tu_001FB4E0", func_001FEC90);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-unsigned int D_00340B10[256] = {
+unsigned int kSwizzle4Order[256] = {
     0x00, 0x44, 0x08, 0x4C, 0x10, 0x54, 0x18, 0x5C,
     0x01, 0x45, 0x09, 0x4D, 0x11, 0x55, 0x19, 0x5D,
     0x02, 0x46, 0x0A, 0x4E, 0x12, 0x56, 0x1A, 0x5E,
@@ -870,7 +879,7 @@ unsigned int D_00340B10[256] = {
     0x22, 0x66, 0x2A, 0x6E, 0x32, 0x76, 0x3A, 0x7E,
     0x23, 0x67, 0x2B, 0x6F, 0x33, 0x77, 0x3B, 0x7F
 };
-unsigned int D_00340F10[128] = {
+unsigned int kSwizzle8Order[128] = {
     0x00, 0x24, 0x08, 0x2C, 0x01, 0x25, 0x09, 0x2D,
     0x02, 0x26, 0x0A, 0x2E, 0x03, 0x27, 0x0B, 0x2F,
     0x04, 0x20, 0x0C, 0x28, 0x05, 0x21, 0x0D, 0x29,
@@ -888,25 +897,25 @@ unsigned int D_00340F10[128] = {
     0x10, 0x34, 0x18, 0x3C, 0x11, 0x35, 0x19, 0x3D,
     0x12, 0x36, 0x1A, 0x3E, 0x13, 0x37, 0x1B, 0x3F
 };
-unsigned int D_00341110[32] = {
+unsigned int kSwizzleBlockOrderA[32] = {
     0x00, 0x02, 0x08, 0x0A, 0x01, 0x03, 0x09, 0x0B,
     0x04, 0x06, 0x0C, 0x0E, 0x05, 0x07, 0x0D, 0x0F,
     0x10, 0x12, 0x18, 0x1A, 0x11, 0x13, 0x19, 0x1B,
     0x14, 0x16, 0x1C, 0x1E, 0x15, 0x17, 0x1D, 0x1F
 };
-unsigned int D_00341190[32] = {
+unsigned int kSwizzleColumnOrderA[32] = {
     0x00, 0x01, 0x04, 0x05, 0x10, 0x11, 0x14, 0x15,
     0x02, 0x03, 0x06, 0x07, 0x12, 0x13, 0x16, 0x17,
     0x08, 0x09, 0x0C, 0x0D, 0x18, 0x19, 0x1C, 0x1D,
     0x0A, 0x0B, 0x0E, 0x0F, 0x1A, 0x1B, 0x1E, 0x1F
 };
-unsigned int D_00341210[32] = {
+unsigned int kSwizzleBlockOrderB[32] = {
     0x00, 0x01, 0x04, 0x05, 0x10, 0x11, 0x14, 0x15,
     0x02, 0x03, 0x06, 0x07, 0x12, 0x13, 0x16, 0x17,
     0x08, 0x09, 0x0C, 0x0D, 0x18, 0x19, 0x1C, 0x1D,
     0x0A, 0x0B, 0x0E, 0x0F, 0x1A, 0x1B, 0x1E, 0x1F
 };
-unsigned int D_00341290[32] = {
+unsigned int kSwizzleColumnOrderB[32] = {
     0x00, 0x01, 0x04, 0x05, 0x10, 0x11, 0x14, 0x15,
     0x02, 0x03, 0x06, 0x07, 0x12, 0x13, 0x16, 0x17,
     0x08, 0x09, 0x0C, 0x0D, 0x18, 0x19, 0x1C, 0x1D,

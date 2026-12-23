@@ -14,7 +14,7 @@ int SNDfxlevel(int handle, int bus, int value)
     if (voice >= 0) {
         int key = -1;
         while (iSNDpatchkey(voice, &key)) {
-            D_00350FB8.chan[key].progfxlevel[bus] = value;
+            sndgs.chan[key].progfxlevel[bus] = value;
             SNDI_calcfxlevel(bus, key);
             SNDPLATFORM_setfxlevel(key, bus);
         }

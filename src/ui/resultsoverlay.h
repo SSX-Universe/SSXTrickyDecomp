@@ -4,7 +4,7 @@
 // The results screen of the unit `ui/overlayman` (RTTI name cResultsOverlay: the string "15cResultsOverlay" in the
 // type-info function at 0x1BFD70, which follows its destructor at 0x1BFC70; the destructor has an in-charge flag, so
 // cBackdropOverlay is a virtual base). Its inline members format and read the text and number
-// tables the results screens fill in (D_003385C0 and D_0033C5C0 are 16-bit text, 0x80 bytes per entry, the first in
+// tables the results screens fill in (gResultsText and gResultsHeadings are 16-bit text, 0x80 bytes per entry, the first in
 // groups of 16; D_0033C9C0 is one more text; the others are number tables). Retail has out-of-line copies of them in
 // the unit (#pragma implementation in the .cpp), in the reverse of the declaration order.
 #pragma interface
@@ -19,29 +19,36 @@
 
 extern const unsigned short* D_003384C0[3];
 extern float D_003385BC;
-extern unsigned short D_003385C0[8][16][64];
-extern unsigned short D_0033C5C0[8][64];
+// Descriptive name: The results screens' texts, by group and index, 64 characters each.
+extern unsigned short gResultsText[8][16][64];
+// Descriptive name: The heading of each results column.
+extern unsigned short gResultsHeadings[8][64];
 extern unsigned short D_0033C9C0[];
-// Descriptive names: where a column of the results puts its text (func_001C0058 of cResultsOverlay). An enum and not an
-// int: retail moves the stores of these past the ones around them, which func_001C0050__21cHiScoreRecordOverlayi shows.
+// Descriptive names: where a column of the results puts its text (renderFront of cResultsOverlay). An enum and not an
+// int: retail moves the stores of these past the ones around them, which onShow__21cHiScoreRecordOverlayi shows.
 enum tResultsAlign {
     kResultsAlignLeft = 0,
     kResultsAlignCentre = 1,
     kResultsAlignRight = 2,
 };
-extern tResultsAlign D_003384D0[8];
-// Descriptive names, from the colours func_001C0058 of cResultsOverlay draws them in. The higher of a cell's row and column
-// counts. An enum and not an int: in func_001C0050__20cViewHiScoresOverlayi the stores don't stop a load of an int.
+// Descriptive name: The alignment of each results column.
+extern tResultsAlign gResultsColumnAlign[8];
+// Descriptive names, from the colours renderFront of cResultsOverlay draws them in. The higher of a cell's row and column
+// counts. An enum and not an int: in onShow__20cViewHiScoresOverlayi the stores don't stop a load of an int.
 enum tResultsColour {
     kResultsColourNone = -1, // white, like kResultsColourWhite
     kResultsColourYellow = 0,
     kResultsColourOrange = 1,
     kResultsColourWhite = 2,
 };
-extern tResultsColour D_003384F0[8];   // of each column
-extern tResultsColour D_00338510[16];  // of each row
-extern float D_00338598[];
-extern float D_00338550[17];
+// Descriptive name: The colour of each results column.
+extern tResultsColour gResultsColumnColours[8];   // of each column
+// Descriptive name: The colour of each results row.
+extern tResultsColour gResultsRowColours[16];  // of each row
+// Descriptive name: The x of the edges between the results columns.
+extern float gResultsColumnPositions[];
+// Descriptive name: The 17 edges that the results rows lie between.
+extern float gResultsRowPositions[17];
 
 // A line of the results screens: a flag and its text.
 struct tResultsEntry {
@@ -60,12 +67,17 @@ class cResultsOverlay : public virtual cBackdropOverlay {
 public:
     cResultsOverlay();
     virtual ~cResultsOverlay() {}
-    void func_001AAE10(float x, float spacing);
-    void func_001AAEC0(float x);
+    // Descriptive name: Sets where the rows of the results table start and the space between them.
+    void setRowLayout(float x, float spacing);
+    // Descriptive name: Draws the backdrop and the header of the results table.
+    void drawHeader(float x);
     void func_001AB028();
-    virtual void func_001C0058();
-    void func_001AAE88(); // clears the text tables
-    virtual void func_001A88F8(); // the update every results overlay shares
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
+    // Descriptive name: Empties the results table.
+    void clear(); // clears the text tables
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay(); // the update every results overlay shares
 
     /* 0x00 */ // pointer to the virtual base cBackdropOverlay
     /* 0x04 */ int Unknown04;
@@ -80,35 +92,57 @@ public:
     /* 0x4C */ int Unknown4C;
     /* 0x50 */ bool Unknown50;
     // Inline members, declared in the reverse of their retail address order.
-    float func_001BFC40(int index) const { return D_00338550[index + 1] - D_00338550[index]; }
-    void func_001BFC10(int index, float delta) { D_00338550[index + 1] = D_00338550[index] + delta; }
-    float func_001BFBF8(int index) const { return D_00338598[index]; }
-    void func_001BFBE0(int index, float value) { D_00338598[index] = value; }
-    float func_001BFBB0(int index) const { return D_00338598[index + 1] - D_00338598[index]; }
-    void func_001BFB80(int index, float delta) { D_00338598[index + 1] = D_00338598[index] + delta; }
-    tResultsAlign func_001BFB68(int index) const { return D_003384D0[index]; }
-    void func_001BFB50(int index, tResultsAlign value) { D_003384D0[index] = value; }
-    const unsigned short* func_001BFB40() const { return D_0033C9C0; }
-    unsigned short* func_001BFB30() { return D_0033C9C0; }
-    void func_001BFB20(const char* text) { func_0017CCB8(D_0033C9C0, text); }
-    void func_001BFB10(const unsigned short* text) { func_0017CC80(D_0033C9C0, text); }
-    const unsigned short* func_001BFAF8(int index) const { return D_0033C5C0[index]; }
-    unsigned short* func_001BFAE0(int index) { return D_0033C5C0[index]; }
-    void func_001BFAC8(int index, const char* text) { func_0017CCB8(D_0033C5C0[index], text); }
-    void func_001BFAB0(int index, const unsigned short* text) { func_0017CC80(D_0033C5C0[index], text); }
-    const unsigned short* func_001BFA90(int group, int index) const { return D_003385C0[group][index]; }
-    unsigned short* func_001BFA70(int group, int index) { return D_003385C0[group][index]; }
-    void func_001BFA50(int group, int index, const char* text) { func_0017CCB8(D_003385C0[group][index], text); }
-    void func_001BFA30(int group, int index, const unsigned short* text)
+    float func_001BFC40(int index) const { return gResultsRowPositions[index + 1] - gResultsRowPositions[index]; }
+    void func_001BFC10(int index, float delta) { gResultsRowPositions[index + 1] = gResultsRowPositions[index] + delta; }
+    // Descriptive name: Returns the x position of a column.
+    float getColumnX(int index) const { return gResultsColumnPositions[index]; }
+    // Descriptive name: Sets the x position of a column.
+    void setColumnX(int index, float value) { gResultsColumnPositions[index] = value; }
+    // Descriptive name: Returns the distance from a column to the next one.
+    float getColumnWidth(int index) const { return gResultsColumnPositions[index + 1] - gResultsColumnPositions[index]; }
+    // Descriptive name: Sets the width of a column by placing the next one.
+    void setColumnWidth(int index, float delta) { gResultsColumnPositions[index + 1] = gResultsColumnPositions[index] + delta; }
+    // Descriptive name: Returns the alignment of a column.
+    tResultsAlign getColumnAlign(int index) const { return gResultsColumnAlign[index]; }
+    // Descriptive name: Sets the alignment of a column.
+    void setColumnAlign(int index, tResultsAlign value) { gResultsColumnAlign[index] = value; }
+    // Descriptive name: Returns the title of the results screen.
+    const unsigned short* getTitle() const { return D_0033C9C0; }
+    // Descriptive name: Returns the title of the results screen.
+    unsigned short* getTitle() { return D_0033C9C0; }
+    // Descriptive name: Sets the title of the results screen.
+    void setTitle(const char* text) { func_0017CCB8(D_0033C9C0, text); }
+    // Descriptive name: Sets the title of the results screen.
+    void setTitle(const unsigned short* text) { copyText(D_0033C9C0, text); }
+    // Descriptive name: Returns the header text of a column.
+    const unsigned short* getColumnHeader(int index) const { return gResultsHeadings[index]; }
+    // Descriptive name: Returns the header text of a column.
+    unsigned short* getColumnHeader(int index) { return gResultsHeadings[index]; }
+    // Descriptive name: Sets the header text of a column.
+    void setColumnHeader(int index, const char* text) { func_0017CCB8(gResultsHeadings[index], text); }
+    // Descriptive name: Sets the header text of a column.
+    void setColumnHeader(int index, const unsigned short* text) { copyText(gResultsHeadings[index], text); }
+    // Descriptive name: Returns the text of a cell of the results table.
+    const unsigned short* getColumnText(int group, int index) const { return gResultsText[group][index]; }
+    // Descriptive name: Returns the text of a cell of the results table.
+    unsigned short* getColumnText(int group, int index) { return gResultsText[group][index]; }
+    // Descriptive name: Copies a text into a cell of the results table.
+    void setColumnText(int group, int index, const char* text) { func_0017CCB8(gResultsText[group][index], text); }
+    // Descriptive name: Copies a text into a cell of the results table.
+    void setColumnText(int group, int index, const unsigned short* text)
     {
-        func_0017CC80(D_003385C0[group][index], text);
+        copyText(gResultsText[group][index], text);
     }
     // These four format a number into a text of the table; defined in the unit (their string literals would
     // otherwise be emitted in every build of it).
-    void func_001BFA08(int group, int index, int value);
-    void func_001BF9D8(int group, int index, int value, const char* suffix);
-    void func_001BF980(int group, int index, float value);
-    void func_001BF918(int group, int index, const char* suffix, float value);
+    // Descriptive name: Writes a number into a cell of the results table.
+    void setColumnText(int group, int index, int value);
+    // Descriptive name: Writes a number and a suffix into a cell of the results table.
+    void setColumnText(int group, int index, int value, const char* suffix);
+    // Descriptive name: Writes a number into a cell of the results table.
+    void setColumnText(int group, int index, float value);
+    // Descriptive name: Writes a number and a suffix into a cell of the results table.
+    void setColumnText(int group, int index, const char* suffix, float value);
 };
 
 // The overlays derived from cResultsOverlay (RTTI names; the type-info functions call cResultsOverlay's).
@@ -117,12 +151,18 @@ class cHelpRaceOverlay : public cResultsOverlay {
 public:
     cHelpRaceOverlay();
     virtual ~cHelpRaceOverlay() {}
-    virtual cHelpRaceOverlay* func_001C01A0() { return this; }
-    virtual void func_001C0060();
-    virtual void func_001A88F8();
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0048(int arg);
-    virtual void func_001C0058();
+    // Descriptive name: Returns the overlay itself if it's the race help overlay, else 0.
+    virtual cHelpRaceOverlay* getHelpRaceOverlay() { return this; }
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
 };
 
 extern const unsigned short* D_00338268[10]; // the text of each kind, for one
@@ -133,23 +173,34 @@ class cUnlockedOverlay : public cResultsOverlay {
 public:
     cUnlockedOverlay();
     virtual ~cUnlockedOverlay() {}
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0048(int arg);
-    virtual void func_001C0060();
-    virtual void func_001C0058();
-    virtual void func_001A88F8();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
     void func_001B5BF8(int kind, int slot); // adds a line for what the player of the slot unlocked
 
-    /* 0x054 */ int Unknown054[4][10]; // per player slot: how many of each kind were unlocked
-    /* 0x0F4 */ int Unknown0F4[4][10]; // the last of each kind
-    /* 0x194 */ bool Unknown194[4]; // nonzero: the slot unlocked something
-    /* 0x1A4 */ int Unknown1A4; // the next line
+    // Descriptive name: How many of each kind each player slot unlocked.
+    /* 0x054 */ int UnlockCounts[4][10]; // per player slot: how many of each kind were unlocked
+    // Descriptive name: The last unlocked thing of each kind, by player slot.
+    /* 0x0F4 */ int LastUnlocks[4][10]; // the last of each kind
+    // Descriptive name: Whether each player slot unlocked something.
+    /* 0x194 */ bool HasUnlocks[4]; // nonzero: the slot unlocked something
+    // Descriptive name: The number of text lines filled in, so the next one's index.
+    /* 0x1A4 */ int NumLines; // the next line
     /* 0x1A8 */ int Unknown1A8;
     /* 0x1AC */ int Unknown1AC;
-    /* 0x1B0 */ const char* Unknown1B0[4]; // the name func_00164918 gives for the slot
+    /* 0x1B0 */ const char* Unknown1B0[4]; // the name getPlayerName gives for the slot
     /* 0x1C0 */ const char* Unknown1C0[4]; // the name to show for the slot
-    /* 0x1D0 */ int Unknown1D0[10]; // the picture of each kind
-    /* 0x1F8 */ int Unknown1F8[28]; // the picture of each line, -1 for none
+    // Descriptive name: The picture of each kind.
+    /* 0x1D0 */ int KindPictures[10]; // the picture of each kind
+    // Descriptive name: The picture of each line, -1 for none.
+    /* 0x1F8 */ int LinePictures[28]; // the picture of each line, -1 for none
 };
 
 // Size 0x39C.
@@ -157,9 +208,12 @@ class cViewHiScoresOverlay : public cResultsOverlay {
 public:
     cViewHiScoresOverlay();
     virtual ~cViewHiScoresOverlay() {}
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0060();
-    virtual void func_001A88F8();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
 };
 
 extern const unsigned short* D_00338290[3];
@@ -171,12 +225,18 @@ class cNextRaceOverlay : public cResultsOverlay {
 public:
     cNextRaceOverlay();
     virtual ~cNextRaceOverlay() {}
-    virtual cNextRaceOverlay* func_001C01A8() { return this; }
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0048(int arg);
-    virtual void func_001C0060();
-    virtual void func_001C0058();
-    virtual void func_001A88F8();
+    // Descriptive name: Returns the overlay itself if it's the next race overlay, else 0.
+    virtual cNextRaceOverlay* getNextRaceOverlay() { return this; }
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
     void func_001B4250();
     void func_001B44C0();
     void func_001B4890();
@@ -201,31 +261,45 @@ struct tHiScoreRecord {
 extern tHiScoreRecord D_0032ECA0[];
 
 extern float D_00338214; // a counter from 0 to 30 for the animation of func_001A91C8
-extern float D_00338218; // the width of a character's cell
-extern float D_0033821C; // its height
-extern float D_00338224; // the y of the first row
-extern char D_003382A0[3][14]; // the characters a name can have; 0x64 deletes one and 0x65 ends
+// Descriptive name: The width of a character's cell in the name entry.
+extern float kNameEntryCellWidth; // the width of a character's cell
+// Descriptive name: The height of a character's cell in the name entry.
+extern float kNameEntryCellHeight; // its height
+// Descriptive name: The y of the name entry's first row.
+extern float kNameEntryTop; // the y of the first row
+// Descriptive name: The characters of the name entry by row and column.
+extern char gNameEntryCharacters[3][14]; // the characters a name can have; 0x64 deletes one and 0x65 ends
 
 // The entry of a new record. The backdrop is at 0x118.
 class cHiScoreRecordOverlay : public cResultsOverlay {
 public:
     cHiScoreRecordOverlay();
     virtual ~cHiScoreRecordOverlay() {}
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0048(int arg);
-    virtual void func_001C0060();
-    virtual void func_001C0058();
-    virtual void func_001A88F8();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
     int func_001B81B8();
 
     /* 0x054 */ float Unknown054;
-    /* 0x058 */ int Unknown058; // the row of the selected character
-    /* 0x05C */ int Unknown05C; // its column
-    /* 0x060 */ int Unknown060; // the length of the name
-    /* 0x064 */ char Unknown064[0xC]; // the name
+    // Descriptive name: The row of the selected character.
+    /* 0x058 */ int CursorRow; // the row of the selected character
+    // Descriptive name: The column of the selected character.
+    /* 0x05C */ int CursorColumn; // its column
+    // Descriptive name: The length of the name typed.
+    /* 0x060 */ int NameLength; // the length of the name
+    // Descriptive name: The name typed.
+    /* 0x064 */ char Name[0xC]; // the name
     /* 0x070 */ unsigned short Unknown070[0x50];
     /* 0x110 */ int Unknown110;
-    /* 0x114 */ bool Unknown114; // the next character replaces the name
+    // Descriptive name: Whether the next character replaces the name.
+    /* 0x114 */ bool ReplaceName; // the next character replaces the name
 };
 
 // Descriptive name: a rider's line of the results. Size 0x78.
@@ -236,7 +310,8 @@ struct tResultsRider {
 };
 
 extern const unsigned short* D_003384B0[3];
-extern tResultsRider D_003382D0[4];
+// Descriptive name: The four riders the results screens show.
+extern tResultsRider gResultsRiders[4];
 extern const float D_00390810[]; // the x of the marker of each place
 extern const int D_00390828[3]; // the picture of each medal
 
@@ -246,16 +321,23 @@ class cRaceResultsOverlay : public virtual cSaveOverlay, public virtual cResults
 public:
     cRaceResultsOverlay();
     virtual ~cRaceResultsOverlay() {}
-    virtual cRaceResultsOverlay* func_001C01D0() { return this; }
-    virtual void func_001D3AF8() { SettingsWriteStart(); }
+    // Descriptive name: Returns the overlay itself if it's the race results overlay, else 0.
+    virtual cRaceResultsOverlay* getRaceResultsOverlay() { return this; }
+    // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
+    virtual void callbackWriteStart() { SettingsWriteStart(); }
     virtual int callbackWriteUpdate(int remaining) { return 0; }
     virtual void callbackWriteEnd() {}
     virtual void func_001D3AE0() {}
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0048(int arg);
-    virtual void func_001C0060();
-    virtual void func_001C0058();
-    virtual void func_001A88F8();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
     void func_001AF950();
     void func_001B0188();
     void func_001B07F8();

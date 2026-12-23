@@ -6,9 +6,10 @@
 #include "math/matrix.h"
 #include "math/vector.h"
 
-float func_00250D60(float angle); // the sine
-void func_00250C10(float angle, float* sine, float* cosine);
-t3Vector func_00102F80(const t3Vector& v, float scale);
+float fSin(float angle); // the sine
+void fSinCos(float angle, float* sine, float* cosine);
+// Descriptive name: a vector times a number.
+t3Vector scaled(const t3Vector& v, float scale);
 
 // tquat itself is in math/vector.h, before the empty constructors; see there.
 
@@ -96,7 +97,8 @@ inline void tquat::matrix(t4Matrix& m) const
     m.Rows[1].Vector.W = 0.0f;
     m.Rows[2].Vector.W = 0.0f;
 }
-tquat func_00102E80(const tquat& a, const tquat& b); // the product a * b
+// Descriptive name: the product of two rotations.
+tquat multiplyQuats(const tquat& a, const tquat& b); // the product a * b
 
 // Descriptive name: makes it no rotation. An inline of the original, inferred: retail makes the zeros and the address
 // again after the call, as after an inline function (97% with func_0010C120 called directly).
@@ -106,7 +108,7 @@ inline tquat& identity(tquat& q)
     return q;
 }
 
-// Descriptive name: func_00102E80 in line.
+// Descriptive name: multiplyQuats in line.
 inline tquat multiply(const tquat& a, const tquat& b)
 {
     tquat result;
@@ -119,7 +121,7 @@ inline tquat multiply(const tquat& a, const tquat& b)
 
 inline tquat& tquat::operator*=(const tquat& q)
 {
-    return *this = func_00102E80(*this, q);
+    return *this = multiplyQuats(*this, q);
 }
 
 // Those below are tquat's, with SSX 3's names.
@@ -140,23 +142,23 @@ inline void tquat::rotate(const t4Vector& axis, float angle)
 {
     float sine;
     float cosine;
-    func_00250C10(angle * 0.5f, &sine, &cosine);
+    fSinCos(angle * 0.5f, &sine, &cosine);
     tquat rotation(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z);
-    *this = func_00102E80(*this, rotation);
+    *this = multiplyQuats(*this, rotation);
 }
 inline void tquat::prerotate(const t4Vector& axis, float angle)
 {
     float sine;
     float cosine;
-    func_00250C10(angle * 0.5f, &sine, &cosine);
-    *this = func_00102E80(tquat(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z), *this);
+    fSinCos(angle * 0.5f, &sine, &cosine);
+    *this = multiplyQuats(tquat(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z), *this);
 }
 inline t3Vector tquat::xform(const t3Vector& v) const
 {
     const t3Vector& axis = imaginary();
     t3Vector cross = axis % v;
     t3Vector cross2 = axis % cross;
-    return v + func_00102F80(cross, W + W) + func_00102F80(cross2, 2.0f);
+    return v + scaled(cross, W + W) + scaled(cross2, 2.0f);
 }
 inline t4Vector tquat::xform(const t4Vector& v) const
 {
@@ -164,7 +166,7 @@ inline t4Vector tquat::xform(const t4Vector& v) const
     const t3Vector& p = reinterpret_cast<const t3Vector&>(v);
     t3Vector cross = axis % p;
     t3Vector cross2 = axis % cross;
-    return t4Vector(p + func_00102F80(cross, W + W) + func_00102F80(cross2, 2.0f), 0.0f);
+    return t4Vector(p + scaled(cross, W + W) + scaled(cross2, 2.0f), 0.0f);
 }
 inline t4Vector tquat::invxform(const t4Vector& v) const
 {
@@ -172,7 +174,7 @@ inline t4Vector tquat::invxform(const t4Vector& v) const
     const t3Vector& p = reinterpret_cast<const t3Vector&>(v);
     t3Vector cross = axis % p;
     t3Vector cross2 = axis % cross;
-    return t4Vector(p - func_00102F80(cross, W + W) + func_00102F80(cross2, 2.0f), 0.0f);
+    return t4Vector(p - scaled(cross, W + W) + scaled(cross2, 2.0f), 0.0f);
 }
 inline tquat tquat::invert() const
 {
@@ -186,10 +188,10 @@ inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
 {
     if (W > 0.0f) {
         angle = 2.0f * EA::Math::fACos(1.0f < W ? 1.0f : W);
-        axis = t4Vector(X, Y, Z, 0.0f) / func_00250D60(angle * 0.5f);
+        axis = t4Vector(X, Y, Z, 0.0f) / fSin(angle * 0.5f);
     } else {
         angle = 2.0f * EA::Math::fACos(-(W < -1.0f ? -1.0f : W));
-        axis = t4Vector(X, Y, Z, 0.0f) / func_00250D60(angle * -0.5f);
+        axis = t4Vector(X, Y, Z, 0.0f) / fSin(angle * -0.5f);
     }
 }
 

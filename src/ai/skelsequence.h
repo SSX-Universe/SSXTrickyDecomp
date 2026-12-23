@@ -27,12 +27,18 @@ public:
     virtual void unknownSlot2();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
-    void func_00203C90(cSkelSequence* node);
-    void func_00203C98(cSkelSequence* node);
-    cSkelSequence* func_00203CA0();
-    cSkelSequence* func_00203CA8();
-    void func_00203CB0();
-    void func_00203CD8(cSkelSequence* node);
+    // Descriptive name: Sets the next sequence.
+    void setNext(cSkelSequence* node);
+    // Descriptive name: Sets the previous sequence.
+    void setPrevious(cSkelSequence* node);
+    // Descriptive name: Returns the next sequence.
+    cSkelSequence* getNext();
+    // Descriptive name: Returns the previous sequence.
+    cSkelSequence* getPrevious();
+    // Descriptive name: Takes the sequence out of its list.
+    void unlink();
+    // Descriptive name: Puts the sequence into a list after another one.
+    void insertAfter(cSkelSequence* node);
 
     /* 0x2C */ cSkelSequence* Previous;
     /* 0x30 */ cSkelSequence* Next;
@@ -43,22 +49,34 @@ class cBoarderSequence;
 // descriptive name
 class tSkelSequenceList {
 public:
-    tSkelSequenceList() { func_00203B48(); }
-    void func_0015A600(int frames);
-    void func_0015A658(float delta);
-    void func_0015A690(bool value);
-    cBoarderSequence* func_0015A6C8(int id);
-    cBoarderSequence* func_0015A700();
+    tSkelSequenceList() { init(); }
+    // Descriptive name: makes every sequence of the list fade out.
+    void fadeOutAll(int frames);
+    // Descriptive name: turns every sequence of the list by an angle.
+    void changeHeadingOffset(float delta);
+    // Descriptive name: sets the mirror flag of every sequence of the list.
+    void setIsFlipped(bool value);
+    // Descriptive name: the list's sequence with this id.
+    cBoarderSequence* getSequence(int id);
+    // Descriptive name: makes a sequence.
+    cBoarderSequence* newSequence();
     void func_0015A760();
-    void func_0015A798(cBxReplayFrame* data);
-    void func_0015A818(cBxReplayFrame* data);
-    void func_00203AE0(cSkelSequence* node);
+    // Descriptive name: writes every sequence of the list to the replay.
+    void writeToReplayFrame(cBxReplayFrame* data);
+    // Descriptive name: reads the sequences of the list from the replay.
+    void readFromReplayFrame(cBxReplayFrame* data);
+    // Descriptive name: Adds the sequence at the front of the list.
+    void addHead(cSkelSequence* node);
     void func_00203B00(cSkelSequence* node);
-    void func_00203B48();
-    cSkelSequence* func_00203B60(int index);
-    int func_00203B98();
+    // Descriptive name: Empties the list.
+    void init();
+    // Descriptive name: Returns the sequence with this index.
+    cSkelSequence* get(int index);
+    // Descriptive name: Returns the number of sequences in the list.
+    int getCount();
     void func_00203BD8(cSkelSequence* node);
-    void func_00203C20();
+    // Descriptive name: Removes every sequence from the list.
+    void clear();
 
     /* 0x00 */ cSkelSequence Head;
     /* 0x38 */ cSkelSequence Tail;

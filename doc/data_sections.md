@@ -72,7 +72,7 @@ section to 8 bytes, as retail's objects are, so no filler variable is needed for
    `src/<dir>/<name>_data.inc`, included where it would be. splat's asm shows small integers as `D_80`, `D_20000`
    and so on: write the number. Take float values from the retail bytes, not from splat's rounded text.
 5. **Labels inside an object** that asm still uses need the object's size in `config/us/symbol_addrs.txt`
-   (`D_00346010 = 0x00346010; // size:0x3C4`), so that splat writes them as `object + offset`. Add only the sizes
+   (`gMemCardIconSys = 0x00346010; // size:0x3C4`), so that splat writes them as `object + offset`. Add only the sizes
    that are needed, and relink: `D_00325FA8`, which needed none, made another unit's `.rodata` come out 0x18
    bytes short.
 6. **Check.** `./configure.py -c && ninja` must end with `out/SLUS_203.26: OK`. If it doesn't, compare where
@@ -106,11 +106,11 @@ Things the second round (2026-12-24) added to the steps:
   file's variables with both `lui`s first: once both are defined in the unit, the relocations are against `.data`,
   and it reports one variable at two addresses. The link is right, and `tools/check_bytes.py` pairs them as the
   linker does since 1d790624. `snd/ps2/snddrv`'s piece stops before its effect settings (0x358B80) until the other
-  tool does too (`SNDDRV_setupiopfx`, `SNDDRV_startnexttransfer`). `D_00337FFC` (read by `render/font`) stays in asm
+  tool does too (`SNDDRV_setupiopfx`, `SNDDRV_startnexttransfer`). `gTextCursorVisible` (read by `render/font`) stays in asm
   for another reason: it isn't aligned to 8, so it can't start an object's `.data` and belongs to the piece of
   `D_00337FE8`, which has a constructor.
 - **A variable that another unit's C++ names** must stay a symbol: `lib/spch/spchinit`'s piece stops before
-  `D_00348DF8`, whose third element `lib/spch/spchsamp` calls as `D_00348E00`.
+  `gExtVecs`, whose third element `lib/spch/spchsamp` calls as `D_00348E00`.
 
 Not moved yet, and why:
 
@@ -120,7 +120,7 @@ Not moved yet, and why:
   zero and a `_GLOBAL_$I$` function fills them. The C++ build defines them already; a definition in the matching
   build would add a second copy of that function to the code. They can move when the unit links its compiled
   object (stage B).
-- `snd/cmn/smemman`: its piece is the middle of `D_00350FB8`, the sound library's state.
+- `snd/cmn/smemman`: its piece is the middle of `sndgs`, the sound library's state.
 - `_Unknown/tu_002BAB58`, `_Unknown/tu_002E4CA0`: no decompiled code uses the piece, so its type isn't known.
 - The Sony SDK's and the C++ runtime's units, whose code stays asm.
 - The unnamed pieces that more than one unit could own.
@@ -132,7 +132,7 @@ Not moved yet, and why:
 values of local arrays and structs, vtables) only exist in `obj/current`. SSX 3 is the same: `INCLUDE_RODATA` supplies
 them until the unit links its compiled object (stage B, `config/linked_cxx.txt`). So a unit whose functions all match
 still keeps them in asm. Several of the biggest `INCLUDE_RODATA` symbols are of this kind: the local arrays of
-`cPrewindControl::func_001055F0` (`D_0035FED0`), `cAirMotion::resolve` (`D_003625C8`) and `cAIUnknown32ECF0`'s
+`cPrewindControl::playPrewindAnim` (`D_0035FED0`), `cAirMotion::resolve` (`D_003625C8`) and `cAIUnknown32ECF0`'s
 constructor (`D_0037AB50`).
 
 **What can.** A named `const` table, one the C++ declares `extern` and reads. Define it outside `SKIP_ASM`, in place

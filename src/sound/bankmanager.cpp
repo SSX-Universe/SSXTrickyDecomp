@@ -77,7 +77,7 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
         break;
     }
     if (mAllocLocation == keSoundMemLocation_Sound) {
-        D_00342C44->pManager->SetSoundMemLoadLimits(mSoundMemHandle);
+        gpBankManager->pManager->SetSoundMemLoadLimits(mSoundMemHandle);
     }
     switch (SNDbankadd(&mBankHandle, data)) {
     case 7: {
@@ -106,7 +106,7 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
         mBankStatus = EMPTY;
         break;
     }
-    D_00342C44->pManager->RestoreSoundMemLoadLimits();
+    gpBankManager->pManager->RestoreSoundMemLoadLimits();
     libc__strcpy_newlib_(mBankFilename, pFilename);
 }
 #endif
@@ -142,7 +142,7 @@ void cBankInstance::AllocMem(int mainMemSize, int soundMemSize, int memflags)
     }
     mAllocLocation = keSoundMemLocation_Main;
     if (soundMemSize != 0) {
-        int handle = D_00342C44->pManager->AllocSoundMem(soundMemSize);
+        int handle = gpBankManager->pManager->AllocSoundMem(soundMemSize);
         if (handle >= 0) {
             mSoundMemHandle = handle;
             mAllocLocation = keSoundMemLocation_Sound;
@@ -163,7 +163,7 @@ void cBankInstance::DeallocMem()
     Unload();
     if (mAllocLocation != keSoundMemLocation_Dynamic) {
         if (mAllocLocation == keSoundMemLocation_Sound) {
-            D_00342C44->pManager->DeallocSoundMem(mSoundMemHandle);
+            gpBankManager->pManager->DeallocSoundMem(mSoundMemHandle);
             mSoundMemHandle = -1;
         }
         REAL__MEM_free(mpMainMemData);
@@ -246,7 +246,7 @@ void cBankInstance::OnBeginAsyncLoad()
     SharedUnload();
     mBankStatus = LOADING;
     if (mAllocLocation == keSoundMemLocation_Sound) {
-        D_00342C44->pManager->SetSoundMemLoadLimits(mSoundMemHandle);
+        gpBankManager->pManager->SetSoundMemLoadLimits(mSoundMemHandle);
     }
 }
 #endif
@@ -270,7 +270,7 @@ INCLUDE_ASM("sound/bankmanager", OnEndAsyncLoad__13cBankInstancei17eAsyncSysEndS
 void cBankInstance::OnEndAsyncLoad(int soundHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer,
                                    int dataSize)
 {
-    D_00342C44->pManager->RestoreSoundMemLoadLimits();
+    gpBankManager->pManager->RestoreSoundMemLoadLimits();
     mBankHandle = soundHandle;
     if (endState == keAsyncSysEndState_Complete) {
         mBankStatus = USED;
@@ -288,7 +288,7 @@ cBankManager::cBankManager(int MaxBanks, eSOUNDDEF_MODE audioMode)
 {
     mMaxBanks = MaxBanks;
     mBank = new ("BankInstances", 0) cBankInstance[MaxBanks];
-    D_00342C44 = this;
+    gpBankManager = this;
 }
 #endif
 
@@ -296,7 +296,7 @@ INCLUDE_ASM("sound/bankmanager", _$_12cBankManager);
 #ifdef SKIP_ASM
 cBankManager::~cBankManager()
 {
-    D_00342C44 = 0;
+    gpBankManager = 0;
     delete[] mBank;
 }
 #endif

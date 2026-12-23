@@ -3,7 +3,8 @@
 
 // The generated sentence functions: each fills in an event from its parameters, bit masks of the choices for a word,
 // and returns what the speech library makes of it.
-int func_0022E4E0(const int& a, const int& b, const int& c); // the same in tu_0022E4E0, for event 0
+// Descriptive name: Sends the speech event 0.
+int AddSpeechEvent0(const int& a, const int& b, const int& c); // the same in tu_0022E4E0, for event 0
 int func_0022E6A8(const int& a, const int& b, const int& c, const int& d, const int& e, int f, int g, const int& h);
 int func_0022E778(int a);
 int func_0022E7C0(const int& a, const int& b, const int& c);

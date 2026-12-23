@@ -3,7 +3,7 @@
 
 #include "math/matrix.h"
 
-void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
+void fSinCos(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 
 // A 3x3 matrix (PSP name; the SSX 3 decomp has the same class). Size 0x24. Only what decompiled code uses is
 // declared.
@@ -68,7 +68,7 @@ struct t3Matrix {
     {
         float s;
         float c;
-        func_00250C10(angle, &s, &c);
+        fSinCos(angle, &s, &c);
         float t = 1.0f - c;
         float tx = t * axis.Vector.X;
         float ty = t * axis.Vector.Y;

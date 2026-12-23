@@ -96,13 +96,13 @@ float cFE3DSoundBase::func_00271370()
 }
 #endif
 
-void cFE3DSoundBase::func_00271380(int value)
+void cFE3DSoundBase::setPreset(int value)
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_00271238", func_00271388__14cFE3DSoundBase);
+INCLUDE_ASM("_Unknown/tu_00271238", getPreset__14cFE3DSoundBase);
 #ifdef SKIP_ASM
-int cFE3DSoundBase::func_00271388()
+int cFE3DSoundBase::getPreset()
 {
     return 0;
 }

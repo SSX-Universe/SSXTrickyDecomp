@@ -56,9 +56,9 @@ cParticleMan::~cParticleMan()
 }
 #endif
 
-INCLUDE_ASM("render/particleman", func_001D8FD8__12cParticleMan);
+INCLUDE_ASM("render/particleman", allocParticle__12cParticleMan);
 #ifdef SKIP_ASM
-tDynamicParticle* cParticleMan::func_001D8FD8()
+tDynamicParticle* cParticleMan::allocParticle()
 {
     int count = FreeCount;
     if (!count) {
@@ -75,9 +75,9 @@ tDynamicParticle* cParticleMan::func_001D8FD8()
 }
 #endif
 
-INCLUDE_ASM("render/particleman", func_001D9018__12cParticleManP16tDynamicParticle);
+INCLUDE_ASM("render/particleman", freeParticle__12cParticleManP16tDynamicParticle);
 #ifdef SKIP_ASM
-int cParticleMan::func_001D9018(tDynamicParticle* particle)
+int cParticleMan::freeParticle(tDynamicParticle* particle)
 {
     if (FreeList) {
         particle->Next = FreeList;
@@ -93,9 +93,9 @@ int cParticleMan::func_001D9018(tDynamicParticle* particle)
 }
 #endif
 
-INCLUDE_ASM("render/particleman", func_001D9060__12cParticleManPC17tParticleSettings);
+INCLUDE_ASM("render/particleman", addSlot__12cParticleManPC17tParticleSettings);
 #ifdef SKIP_ASM
-int cParticleMan::func_001D9060(const tParticleSettings* settings)
+int cParticleMan::addSlot(const tParticleSettings* settings)
 {
     if (ActiveSlots >= 12) {
         return -1;
@@ -118,11 +118,11 @@ int cParticleMan::func_001D9060(const tParticleSettings* settings)
 }
 #endif
 
-INCLUDE_ASM("render/particleman", func_001D9108__12cParticleMani);
+INCLUDE_ASM("render/particleman", getSettings__12cParticleMani);
 #ifdef SKIP_ASM
-tParticleSettings* cParticleMan::func_001D9108(int index)
+tParticleSettings* cParticleMan::getSettings(int index)
 {
-    // Retail accepts 12 here, although func_001D9060 only allocates indices 0 through 11.
+    // Retail accepts 12 here, although addSlot only allocates indices 0 through 11.
     if (index < 0 || index > 12 || !Slots[index].Active) {
         return 0;
     }
@@ -130,9 +130,9 @@ tParticleSettings* cParticleMan::func_001D9108(int index)
 }
 #endif
 
-INCLUDE_ASM("render/particleman", func_001D9138__12cParticleMani);
+INCLUDE_ASM("render/particleman", removeSlot__12cParticleMani);
 #ifdef SKIP_ASM
-int cParticleMan::func_001D9138(int index)
+int cParticleMan::removeSlot(int index)
 {
     if (!ActiveSlots) {
         return 0;
@@ -144,7 +144,7 @@ int cParticleMan::func_001D9138(int index)
         tDynamicParticle* particle = Slots[index].Head;
         while (particle) {
             tDynamicParticle* next = particle->Next;
-            func_001D9018(particle);
+            freeParticle(particle);
             Slots[index].Count--;
             particle = next;
         }
@@ -157,10 +157,10 @@ int cParticleMan::func_001D9138(int index)
 }
 #endif
 
-INCLUDE_ASM("render/particleman", func_001D9208__12cParticleManiRC8t4VectorT2);
+INCLUDE_ASM("render/particleman", updateSlot__12cParticleManiRC8t4VectorT2);
 #ifdef SKIP_ASM
 // Moves an emitter to position, moves its particles on a tick, removes those whose time is up and makes new ones.
-int cParticleMan::func_001D9208(int index, const t4Vector& position, const t4Vector& velocity)
+int cParticleMan::updateSlot(int index, const t4Vector& position, const t4Vector& velocity)
 {
     if (!ActiveSlots || !Slots[index].Active) {
         return 0;
@@ -187,7 +187,7 @@ int cParticleMan::func_001D9208(int index, const t4Vector& position, const t4Vec
                 particle->Next->Prev = particle->Prev;
             }
             tDynamicParticle* next = particle->Next;
-            func_001D9018(particle);
+            freeParticle(particle);
             particle = next;
             slot->Count--;
         } else {
@@ -213,7 +213,7 @@ int cParticleMan::func_001D9208(int index, const t4Vector& position, const t4Vec
         t4Vector endColour;
         startColour = settings->StartColour + settings->StartColourR * frand(-1.0f, 1.0f);
         endColour = settings->EndColour + settings->EndColourR * frand(-1.0f, 1.0f);
-        particle = func_001D8FD8();
+        particle = allocParticle();
         if (!particle) {
             return 1;
         }
@@ -239,18 +239,18 @@ int cParticleMan::func_001D9208(int index, const t4Vector& position, const t4Vec
 }
 #endif
 
-INCLUDE_ASM("render/particleman", func_001D9700__12cParticleMani);
+INCLUDE_ASM("render/particleman", renderSlot__12cParticleMani);
 #ifdef SKIP_ASM
 // Draws an emitter: a glow at its position, then its particles.
-int cParticleMan::func_001D9700(int index)
+int cParticleMan::renderSlot(int index)
 {
     if (!ActiveSlots || !Slots[index].Active) {
         return 0;
     }
     tParticleSlot* slot = &Slots[index];
     tDynamicParticle* particle = slot->Head;
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    graphics->SetTexture(D_00337C58->Unknown30->Textures[28], 0);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[28], 0);
     graphics->DrawSprite(slot->Settings.Position, t2Vector(18.871937f, 18.871937f), t2Vector(0.0f, 0.0f), t2Vector(0.5f, 0.5f),
                          tARGB(slot->Settings.Brightness * 1.6129689f + 0.37703115f, 0.9979741f, 0.998004f, 0.9905221f));
     graphics->SetTexture(slot->Settings.TextureId, 0);
@@ -271,25 +271,25 @@ void cParticleMan::update()
 }
 #endif
 
-INCLUDE_ASM("render/particleman", func_0017DF00__12cParticleMan);
+INCLUDE_ASM("render/particleman", render__12cParticleMan);
 #ifdef SKIP_ASM
-void cParticleMan::func_0017DF00()
+void cParticleMan::render()
 {
     if (ActiveSlots) {
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-        graphics->func_001E9418(3);
-        graphics->func_001E93E8(2, 0);
-        graphics->func_001E9478(0, 0, 0.08f);
-        graphics->func_001E94E8(1);
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        graphics->SetBlendMode(3);
+        graphics->SetAlphaSort(2, 0);
+        graphics->SetPixelTest(0, 0, 0.08f);
+        graphics->SetDepthMask(1);
         for (int i = 0; i < 12; i++) {
             if (Slots[i].Active) {
-                func_001D9700(i);
+                renderSlot(i);
             }
         }
-        graphics->func_001E9418(3);
-        graphics->func_001E9478(0, 2, 0.08f);
-        graphics->func_001E94E8(0);
-        graphics->func_001E93E8(0, 0);
+        graphics->SetBlendMode(3);
+        graphics->SetPixelTest(0, 2, 0.08f);
+        graphics->SetDepthMask(0);
+        graphics->SetAlphaSort(0, 0);
     }
 }
 #endif

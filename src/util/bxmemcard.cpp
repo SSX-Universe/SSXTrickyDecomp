@@ -13,10 +13,13 @@ struct tSjisTrailRange {
     unsigned char first;
     unsigned char ascii;
 };
-extern tSjisRange D_00345E88[];     // digits, upper case, lower case (kSjisAsciiRanges in SSX 3)
-extern unsigned short D_00345E98[]; // the punctuation, in ASCII order from the space (kSjisPunctuation)
+// Descriptive name: SSX 3 (descriptive): kSjisAsciiRanges at 0x00445940.
+extern tSjisRange kSjisAsciiRanges[];     // digits, upper case, lower case (kSjisAsciiRanges in SSX 3)
+// Descriptive name: SSX 3 (descriptive): kSjisPunctuation at 0x00445950.
+extern unsigned short kSjisPunctuation[]; // the punctuation, in ASCII order from the space (kSjisPunctuation)
 extern tSjisTrailRange D_00345EE0[]; // digits, upper case, lower case
-extern unsigned char D_00345EE8[];  // the full-width punctuation, from trail byte 0x40 (kSJISPunctuationToAscii)
+// Descriptive name: SSX 3 (descriptive): kSJISPunctuationToAscii at 0x00445998.
+extern unsigned char kSJISPunctuationToAscii[];  // the full-width punctuation, from trail byte 0x40 (kSJISPunctuationToAscii)
 
 #ifdef SKIP_ASM
 // The two per-character conversions.
@@ -92,9 +95,9 @@ short asciiToShiftJIS(unsigned char ascii)
         return 0;
     }
     if (offset != 0) {
-        code = D_00345E98[(ascii - 0x20) + 1 - offset];
+        code = kSjisPunctuation[(ascii - 0x20) + 1 - offset];
     } else {
-        code = D_00345E88[range].base + ascii - D_00345E88[range].first;
+        code = kSjisAsciiRanges[range].base + ascii - kSjisAsciiRanges[range].first;
     }
     return (code << 8) | (code >> 8);
 }
@@ -111,7 +114,7 @@ unsigned char shiftJISToAscii(int character)
     unsigned int trail = (code >> 8) & 0xFF;
     code &= 0xFF;
     if (code == 0x81) {
-        return D_00345EE8[trail - 0x40];
+        return kSJISPunctuationToAscii[trail - 0x40];
     }
     if (code == 0x82) {
         int i = 0;
@@ -131,14 +134,14 @@ unsigned char shiftJISToAscii(int character)
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 // Digits, upper case, lower case (kSjisAsciiRanges in SSX 3).
-tSjisRange D_00345E88[4] = {
+tSjisRange kSjisAsciiRanges[4] = {
     { 0x824F, 0x30 },
     { 0x8260, 0x41 },
     { 0x8281, 0x61 },
     { 0x0000, 0x00 }
 };
 // The punctuation, in ASCII order from the space (kSjisPunctuation).
-unsigned short D_00345E98[36] = {
+unsigned short kSjisPunctuation[36] = {
     0x8140, 0x8149, 0x8168, 0x8194, 0x8190, 0x8193, 0x8195, 0x8166,
     0x8169, 0x816A, 0x8196, 0x817B, 0x8143, 0x817C, 0x8144, 0x815E,
     0x8146, 0x8147, 0x8171, 0x8181, 0x8172, 0x8148, 0x8197, 0x816D,
@@ -148,7 +151,7 @@ unsigned short D_00345E98[36] = {
 // The same the other way round (SSX 3's trail ranges).
 tSjisTrailRange D_00345EE0[4] = { { 0x4F, 0x30 }, { 0x60, 0x41 }, { 0x81, 0x61 }, { 0x00, 0x00 } };
 // The full-width punctuation, from trail byte 0x40 (kSJISPunctuationToAscii).
-unsigned char D_00345EE8[88] = {
+unsigned char kSJISPunctuationToAscii[88] = {
     0x20, 0x00, 0x00, 0x2C, 0x2E, 0x00, 0x3A, 0x3B, 0x3F, 0x21, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x5E, 0x7E, 0x5F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x2F, 0x00, 0x00, 0x00, 0x7C, 0x00,

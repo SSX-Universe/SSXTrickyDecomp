@@ -67,8 +67,10 @@ public:
     float func_00197250(const t4vect& position, t4vect* nearest, float* distance);
     float func_00197478(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last);
     t4Vector func_00197738(float distance); // the direction there
-    tPathEventNode* func_001977A0(int type, int arg); // its first event of a type with an argument
-    tPathEventNode* func_001977F0(int type); // its first event of a type
+    // Descriptive name: Returns the path's event of a type with an argument.
+    tPathEventNode* findEvent(int type, int arg); // its first event of a type with an argument
+    // Descriptive name: Returns the path's first event of a type.
+    tPathEventNode* findEvent(int type); // its first event of a type
     // How far position is from the path's bounds along the worst axis, 0 inside them (SSX 3 name).
     float getProximity(const t4vect& position) const;
     // The sum of the segments' lengths.

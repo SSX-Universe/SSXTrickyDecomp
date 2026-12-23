@@ -58,7 +58,7 @@ void cRaceHandler::func_00115100(cAI& ai)
             if (rider->Unknown418 >= 0) {
                 keys[i] = 0x7FFFFFFF - rider->Unknown418;
             } else {
-                keys[i] = -static_cast<int>(rider->func_001170D0() + static_cast<float>(rider->Unknown110 * 20));
+                keys[i] = -static_cast<int>(rider->getDistanceLeft() + static_cast<float>(rider->Unknown110 * 20));
             }
             break;
         }
@@ -110,7 +110,7 @@ void cRaceHandler::func_00115100(cAI& ai)
         }
         int group = ai.Unknown88 / ai.Unknown7C;
         int player = 0;
-        float length = D_00337FB8.func_00197EF0()->Unknown38;
+        float length = gPaths.getMainPath()->BaseDistanceLeft;
         if (length <= 0.0f) {
             length = 1.0f;
         }
@@ -161,7 +161,7 @@ void cRaceHandler::func_00115100(cAI& ai)
             cBoarder* target = ai.Boarders[players[player]];
             float slack = 0.0f;
             rider->Unknown100 = players[player];
-            float done = (length - rider->Unknown378) / length;
+            float done = (length - rider->MinDistanceLeft) / length;
             rider->Unknown108 = length;
             rider->Unknown104 = -length;
             if (mode == 4) {
@@ -202,8 +202,8 @@ void cRaceHandler::func_00115100(cAI& ai)
                 } else {
                     limit += gapScale * gap;
                 }
-                rider->Unknown108 = limit + (target->Unknown378 < finish ? target->Unknown378 * (1.0f - finishScale) : slack * done);
-            } else if (target->Unknown378 < finish) {
+                rider->Unknown108 = limit + (target->MinDistanceLeft < finish ? target->MinDistanceLeft * (1.0f - finishScale) : slack * done);
+            } else if (target->MinDistanceLeft < finish) {
                 rider->Unknown104 = -length;
             } else {
                 float limit = mode == 2 ? table0[computers[i]] : table2[computers[i]];

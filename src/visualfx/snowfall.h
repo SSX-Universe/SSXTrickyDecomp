@@ -25,13 +25,17 @@ class cSnowFallMan : public cBxObjNode {
 public:
     cSnowFallMan(int bucket);
     virtual void update();
-    virtual void func_0017DF00();
-    void func_001C8EC8();
-    void func_001C90C8(float alpha);
+    virtual void render();
+    // Descriptive name: Sets up the eight cells of the snowfall.
+    void initCells();
+    // Descriptive name: Sets the alpha of the snowfall.
+    void setAlpha(float alpha);
     void func_001C90D0(float density);
-    void func_001C9130(float size);
+    // Descriptive name: Sets the size of a snowfall cell.
+    void setCellSize(float size);
     void func_001C91C0(float first, float second);
-    void func_001C9208(const t4Vector& velocity);
+    // Descriptive name: Sets the velocity of the snowfall.
+    void setVelocity(const t4Vector& velocity);
     void func_001C9218();
     void func_001C9310(const t4Vector& corner, tSnowBoxData* cell);
     void func_001C9388(const t4Vector& centre, int x, int y, int z, int depth, int inside);
