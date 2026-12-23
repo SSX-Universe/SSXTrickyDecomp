@@ -19,15 +19,17 @@ Run after `python3 configure.py -c --objects && ninja` (it reads obj/current; de
 Where a slot is wrong because the base class lacks a virtual, the base's declaration gets fixed, not a stub added in the derived
 class.
 
-doc/evidence/vtables_known.tsv lists the wrong slots there still are, one line per table, each as the slot and the address of our
-function in it. Slot 0 is the first function after the type info. The list can only shrink. Exits non-zero if
-  - a slot is wrong that isn't in the list, or is still wrong with another function than the list says;
-  - a slot in the list is right now, or its table is no longer emitted (only in a run over every unit): take it out then;
-  - with --base <commit>, the list has a wrong slot that the list of that commit doesn't have.
-The rest of its lines are the tables that can't be found in retail, with the reason; they don't fail. Neither do these, which are
-only printed:
+doc/evidence/vtables_known.tsv lists the wrong slots there still are, one line per table, each as the slot and our function in it: its
+address, or its name if it has none. Slot 0 is the first function after the type info. Tables that can't be found in retail have a
+line with the reason. The list can only shrink. Exits non-zero if
+  - a slot is wrong that isn't in the list, or is still wrong with another function than the list says. A function of ours that
+    exists nowhere is wrong too when retail's has a name: an override with other arguments than its base's looks like that;
+  - a table can't be found in retail and has no line, for example because its class was renamed;
+  - a line is out of date: its slot is right now, or its table is found, or no longer emitted (only in a run over every unit);
+  - with --base <commit>, the list has a slot or a "not found" line that the list of that commit doesn't have. If that commit has
+    no list, the change has to be the one that adds it; the growth isn't checked then, and a line says so.
+Only printed:
   - unnamed: retail's function has no name in symbol_addrs.txt, and ours has a name without an address;
-  - no such function: ours has a name without an address (a placeholder in a header), and retail's has a name;
   - copy: retail's function has no name, and the same instructions as ours at another address.
 
 It can't see:
@@ -142,14 +144,17 @@ def compare(table, address, retail):
         name, function = ALIAS.get(ours[2], ours[2]), retails[2]
         shown = retail.names.get(function)
         a = retail.syms.get(name) or match_rules._call_address(name)      # an override can have its base's func_ name
-        key = f"{i}:{a or 0:08X}"
+        key = f"{i}:{a:08X}" if a else f"{i}:{name}"
         if ours[:2] != retails[:2]:
             wrong[key] = f"slot {i}: {name} has `this` adjustment {ours[:2]}, retail {retails[:2]}"
         if a == function:
             continue
         if a is None:
-            listed.append(f"slot {i}: {'no such function' if shown else 'unnamed'}: {name}, retail 0x{function:08X}"
-                          + (f" {shown}" if shown else ""))
+            if shown:                                               # an override whose arguments differ, or a wrong name
+                text = f"slot {i}: no function has the name {name}, retail has {shown} (0x{function:08X})"
+                wrong[key] = "\n    ".join(filter(None, (wrong.get(key), text)))
+            else:
+                listed.append(f"slot {i}: unnamed: {name}, retail 0x{function:08X}")
         elif not shown and retail.same_code(a, function):
             listed.append(f"slot {i}: copy: {name}, retail 0x{function:08X}")
         else:
@@ -177,6 +182,12 @@ def known_tables(text):
 
 def read_known():
     return known_tables(open(KNOWN, encoding="utf-8").read() if os.path.exists(KNOWN) else "")
+
+
+def git(*args):
+    """What a git command prints, or None if it fails"""
+    res = subprocess.run(["git", *args], capture_output=True, text=True)
+    return res.stdout if res.returncode == 0 else None
 
 
 def order(keys):
@@ -258,21 +269,31 @@ def main():
     new = {n: {k: v for k, v in w.items() if k not in known.get(n, ())} for n, w in problems.items()}
     old = {n: {k: v for k, v in w.items() if k in known.get(n, ())} for n, w in problems.items()}
     show("Only names differ:", [(at(n), lines, u) for (n, lines), u in sorted(names.items())])
-    show("Not found in retail:", [(n, [lost.get(n, "no reason in the list")], u) for n, u in sorted(absent.items())])
+    show("Known, not found in retail:", [(n, [lost[n]], u) for n, u in sorted(absent.items()) if n in lost])
+    unlisted = {n: u for n, u in absent.items() if n not in lost}
+    show("NOT FOUND in retail, and not in the list:", [(n, [], u) for n, u in sorted(unlisted.items())])
     show("Known wrong slots:", [(at(n), w.values(), where[n][1]) for n, w in sorted(old.items()) if w])
     show("WRONG:", [(at(n), w.values(), where[n][1]) for n, w in sorted(new.items()) if w])
     fixed = {} if chosen else {n: k - set(problems.get(n, ())) for n, k in known.items()}
     fixed = {n: k for n, k in fixed.items() if k}
+    if not chosen:
+        fixed.update({n: {"not found"} for n in lost if n not in absent})
     if fixed:
         print(f"Right now, or no longer emitted: take them out of {KNOWN}")
     for name, k in sorted(fixed.items()):
         print(f"  {name}: {' '.join(order(k))}")
-    grown = {}
+    grown, unchecked = {}, False
     if base:
-        res = subprocess.run(["git", "show", f"{base}:{KNOWN.replace(os.sep, '/')}"], capture_output=True, text=True)
-        if res.returncode == 0:                                     # the commit that adds the list has nothing to compare with
-            before = known_tables(res.stdout)[0]
+        text = git("show", f"{base}:{KNOWN.replace(os.sep, '/')}")
+        if text is not None:
+            before, before_lost, _ = known_tables(text)
             grown = {n: k - before.get(n, set()) for n, k in known.items() if k - before.get(n, set())}
+            grown.update({n: {"not found"} for n in lost if n not in before_lost})
+        elif git("rev-parse", "--verify", f"{base}^{{commit}}") is None or not os.path.exists(KNOWN):
+            unchecked = True
+            print(f"NOT CHECKED: whether the list grew: {base} has no list, and this change doesn't add one")
+        else:
+            print(f"{base} has no list: this change adds it, so its {sum(map(len, known.values()))} slots aren't compared with anything")
     for name, k in sorted(grown.items()):
         print(f"GROWN: {name}: {' '.join(order(k))} isn't in the list of {base}, which can only shrink")
     if "--write" in options:
@@ -284,9 +305,10 @@ def main():
             print(f"  {cls}: {', '.join(f'0x{a:08X} ({len(retail.slots(a))} slots)' for a in retail.tables[cls])}")
     bad = sum(1 for w in new.values() if w)
     print(f"{len(problems)} vtables compared, {count} times with {slots} slots; {bad} with a wrong slot that isn't known, "
-          f"{sum(1 for w in old.values() if w)} with known ones, {len(fixed)} to take out of the list, {len(absent)} not found in retail"
+          f"{sum(1 for w in old.values() if w)} with {sum(map(len, old.values()))} known ones, {len(fixed)} to take out of the list, "
+          f"{len(absent)} not found in retail"
           + (f"; {len(unseen)} classes with a vtable that we don't emit" if unseen else ""))
-    return 1 if bad or fixed or grown else 0
+    return 1 if bad or fixed or grown or unlisted or unchecked else 0
 
 
 if __name__ == "__main__":
