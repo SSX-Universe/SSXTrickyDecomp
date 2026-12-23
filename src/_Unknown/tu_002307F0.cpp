@@ -2670,7 +2670,6 @@ int func_00234730(cBoarder* rider)
 INCLUDE_ASM("_Unknown/tu_002307F0", func_002347C8__8cBXAudioP8cBoarderT1);
 #ifdef SKIP_ASM
 // Two riders near each other meet: one of them talks to the other.
-// 99.1%, see doc/problematic_functions.md
 void cBXAudio::func_002347C8(cBoarder* rider, cBoarder* opponent)
 {
     if (D_00337C58->Unknown730->Unknown1C->Tick - Unknown7DDC < 600) {
@@ -2686,15 +2685,17 @@ void cBXAudio::func_002347C8(cBoarder* rider, cBoarder* opponent)
         if (view >= 0 && view == CameraInRange(static_cast<const t4Vector&>(opponent->Unknown140), D_00343998)) {
             int riderTalks = 0;
             int opponentTalks = 0;
-            if (rider->Unknown41C == 1 || rider == focus ||
-                D_003352B4->func_00167E00(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38) == 1 ||
-                (rider->Slots[opponent->Unknown460].Unknown10 > 60.0f &&
-                 rider->Slots[opponent->Unknown460].Unknown1C > 0)) {
+            if (rider->Unknown41C == 1 || rider == focus) {
+                riderTalks = 1;
+            } else if (D_003352B4->func_00167E00(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38) == 1 ||
+                       (rider->Slots[opponent->Unknown460].Unknown10 > 60.0f &&
+                        rider->Slots[opponent->Unknown460].Unknown1C > 0)) {
                 riderTalks = 1;
             }
-            if (opponent->Unknown41C == 1 || opponent == focus ||
-                D_003352B4->func_00167E00(opponent->Unknown464->Unknown38, rider->Unknown464->Unknown38) == 1 ||
-                opponent->Slots[rider->Unknown460].Unknown10 > 60.0f) {
+            if (opponent->Unknown41C == 1 || opponent == focus) {
+                opponentTalks = 1;
+            } else if (D_003352B4->func_00167E00(opponent->Unknown464->Unknown38, rider->Unknown464->Unknown38) == 1 ||
+                       opponent->Slots[rider->Unknown460].Unknown10 > 60.0f) {
                 opponentTalks = 1;
             }
             if (opponentTalks || riderTalks) {
