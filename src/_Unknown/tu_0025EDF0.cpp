@@ -266,7 +266,19 @@ void func_0025F498(cObjUnknown346488* obj, int keepPaths)
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025F598__FP17cObjUnknown346488PCc);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
+// The packed sphere trees and collision meshes of one list of the course's script file.
+// Descriptive names: getSphereTreeList and getPolyModelList. Retail has them inlined: with the element indexed in place,
+// func_0025F598 falls to 99.9% (the first counting loop adds the index first).
+inline tPackedModels* getSphereTreeList(const tCourseScripts* scripts, int index)
+{
+    return &scripts->SphereTreeLists[index];
+}
+
+inline tPackedModels* getPolyModelList(const tCourseScripts* scripts, int index)
+{
+    return &scripts->PolyModelLists[index];
+}
+
 // Loads the course's script file: the instances' and rails' flags, the scripts, the sphere trees and collision meshes.
 void func_0025F598(cObjUnknown346488* obj, const char* name)
 {
@@ -348,12 +360,12 @@ void func_0025F598(cObjUnknown346488* obj, const char* name)
         int id = 0;
         int count = 0;
         for (i = 0; i < obj->Scripts->NumSphereTreeLists; i++) {
-            count += obj->Scripts->SphereTreeLists[i].Count;
+            count += getSphereTreeList(obj->Scripts, i)->Count;
         }
         obj->AllSphereTrees = new ("SphereTrees", 0) bxSphereTree[count];
         int first = 0;
         for (i = 0; i < obj->Scripts->NumSphereTreeLists; i++) {
-            tPackedModels* packed = &obj->Scripts->SphereTreeLists[i];
+            tPackedModels* packed = getSphereTreeList(obj->Scripts, i);
             tSphereTreeList* list = &obj->SphereTrees[i];
             list->Trees = &obj->AllSphereTrees[first];
             list->Count = packed->Count;
@@ -372,13 +384,12 @@ void func_0025F598(cObjUnknown346488* obj, const char* name)
         int k;
         int count = 0;
         for (k = 0; k < obj->Scripts->NumPolyModelLists; k++) {
-            tPackedModels* packed = &obj->Scripts->PolyModelLists[k];
-            count += packed->Count;
+            count += getPolyModelList(obj->Scripts, k)->Count;
         }
         obj->AllPolyModelMeshes = new ("Poly Models", 0) tPolyModelMesh[count];
         int first = 0;
         for (k = 0; k < obj->Scripts->NumPolyModelLists; k++) {
-            tPackedModels* packed = &obj->Scripts->PolyModelLists[k];
+            tPackedModels* packed = getPolyModelList(obj->Scripts, k);
             tPolyModelMeshList* list = &obj->PolyModelMeshes[k];
             list->Meshes = &obj->AllPolyModelMeshes[first];
             list->Count = packed->Count;
