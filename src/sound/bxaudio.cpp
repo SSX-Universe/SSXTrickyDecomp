@@ -74,7 +74,7 @@ INCLUDE_ASM("sound/bxaudio", GetFocusRider__8cBXAudioi);
 
 INCLUDE_ASM("sound/bxaudio", func_0020EE58__8cBXAudioif);
 
-INCLUDE_ASM("sound/bxaudio", func_0020F160);
+INCLUDE_ASM("sound/bxaudio", func_0020F160__8cBXAudioi);
 
 INCLUDE_ASM("sound/bxaudio", func_0020F430__8cBXAudio);
 #ifdef SKIP_ASM
@@ -670,7 +670,7 @@ void cBXAudio::func_002123F8()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00212428);
+INCLUDE_ASM("sound/bxaudio", func_00212428__8cBXAudio);
 
 INCLUDE_ASM("sound/bxaudio", func_00212680__8cBXAudio);
 
@@ -707,7 +707,7 @@ void cBXAudio::func_00212960()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_002129F8);
+INCLUDE_ASM("sound/bxaudio", func_002129F8__8cBXAudioi);
 
 INCLUDE_ASM("sound/bxaudio", func_00212E98);
 
@@ -1057,7 +1057,7 @@ void cBXAudio::func_002190F0()
 }
 #endif
 
-void func_002191B8()
+void cBXAudio::func_002191B8()
 {
 }
 
@@ -1774,7 +1774,7 @@ void cBXAudio::func_0021C8E8()
 }
 #endif
 
-void func_0021C928()
+void cBXAudio::func_0021C928()
 {
 }
 

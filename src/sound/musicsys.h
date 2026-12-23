@@ -78,6 +78,13 @@ public:
     ~cMusicSys();
     // Unnamed members that forward to the current song.
     void func_00225240();
+    void func_00225A90();
+    void func_00225AC8();
+    void func_00225B10();
+    void func_00225B58();
+    void func_00225BA0();
+    void func_00225BE8();
+    void func_00225C30();
     void func_00225C40(cBoarder* rider); // starts the beat monitor (unnamed)
     int func_00225CE0(); // how many songs have been played (the set bits of PlayedSongMask, unnamed)
     void func_00224E68(const char* name, int count, float* volume); // plays a song by name (unnamed)

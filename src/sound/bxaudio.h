@@ -149,6 +149,8 @@ public:
     void func_00212388();
     void func_002123C8();
     void func_002123F8();
+    void func_00212428();
+    void func_002129F8(int value);
     void func_00214DD0();
     void func_00215458();
     void func_00216930();
@@ -159,6 +161,9 @@ public:
     void func_00212300();
     void func_0021A468();
     void func_0020F500();
+    void func_002191B8();
+    void func_0021C928();
+    void func_0022E5A8(int value);
     void func_00212378();
     // The loading screen's bank (bank 13) and its sounds.
     void func_00214878();
@@ -169,6 +174,7 @@ public:
     void func_00214E08();
     void func_00215220();
     void func_00215288();
+    void func_0020F160(int value);
     void func_0020F430();
     void func_0020F578();
     void func_00215370(int viewport);

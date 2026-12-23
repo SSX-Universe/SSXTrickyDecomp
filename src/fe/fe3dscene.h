@@ -94,6 +94,7 @@ public:
 class cFE3DScene : public cList {
 public:
     virtual ~cFE3DScene() {}
+    void func_0026FF88();
 };
 
 // A record the module allocates two of (0x74): 0x50 bytes, its index at 0x40. Seen from the code: a flag byte at 0x44
