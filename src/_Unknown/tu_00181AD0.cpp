@@ -255,9 +255,9 @@ int cGame::func_00181DC8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181DD0__5cGamei);
+INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181DD0__5cGameb);
 #ifdef SKIP_ASM
-void cGame::func_00181DD0(int value)
+void cGame::func_00181DD0(bool value)
 {
     Unknown48 = value;
 }
@@ -316,3 +316,13 @@ void cUnknown337FE8::func_00182040(float r, float g, float b)
     Colour.B = b;
 }
 #endif
+
+void func_00182060()
+{
+}
+
+void func_00182068()
+{
+}
+
+INCLUDE_ASM("_Unknown/tu_00181AD0", func_00182070);

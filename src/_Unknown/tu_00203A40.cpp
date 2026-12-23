@@ -210,6 +210,10 @@ void cSkelSequence::unknownSlot0()
 
 INCLUDE_ASM("_Unknown/tu_00203A40", __13cSkelSequence);
 
+INCLUDE_RODATA("_Unknown/tu_00203A40", D_0039E468);
+
+INCLUDE_RODATA("_Unknown/tu_00203A40", D_0039E470);
+
 INCLUDE_ASM("_Unknown/tu_00203A40", __tf13cSkelSequence);
 
 INCLUDE_ASM("_Unknown/tu_00203A40", func_00203DC8);

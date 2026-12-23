@@ -38,6 +38,12 @@ cFE3DStateCharacterSelect::cFE3DStateCharacterSelect()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF4B0);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF4C0);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF4F0);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateCharacterSelect::func_002764A0()
@@ -67,9 +73,11 @@ void cFE3DStateCharacterSelect::func_00276D78()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF520);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
-// 93.4%, see doc/problematic_functions.md
+// 98.3%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::func_00276460()
 {
     func_00274208(105.0f, Unknown2E == 0 ? 0xDA7 : 0xDA8, 0x200A);
@@ -88,17 +96,17 @@ void cFE3DStateCharacterSelect::func_00276460()
             cFE3DWSingleLineText(this, 0, D_00337C58->Unknown5C);
         Unknown124[i] = item;
         item->func_002B4A80(D_003AE520);
-        item->func_002B1638(D_00331EA8[character].Unknown04);
+        item->func_002B1638(riderRecord(character).Unknown04);
         item->ID = i;
         menu->unknownSlot40(item);
-        Unknown84[i] = &D_00331EA8[character];
+        Unknown84[i] = &riderRecord(character);
     }
     func_00276D78();
     Unknown120 = new ("f3CHARattribGroup", 0) cFE3DWGroup(this, Unknown44);
     static_cast<cFE3DWGroup*>(Unknown44)->func_002762E0(Unknown120);
     for (int i = 0; i < 4; i++) {
         float y = i * 15.0f + 45.0f;
-        cFE3DWGroup* group = static_cast<cFE3DWGroup*>(Unknown120);
+        cFE3DWGroup* group = Unknown120;
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
         cFE3DProgressBar* bar = new ("f3bar", 0) cFE3DProgressBar(this, entry);
         entry->func_002B32A8(bar);
@@ -106,11 +114,11 @@ void cFE3DStateCharacterSelect::func_00276460()
         entry->func_002ACB70(170.0f, y, 0.0f, 1.0f);
         entry->Unknown11C = 1;
         entry->Unknown130 = 2;
-        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(UnknownB4[i]);
+        entry->setText(UnknownB4[i]);
         entry->Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(1);
         entry->func_002ACC00(3);
         entry->Unknown118 = 8.0f;
-        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(1);
         bar->func_002B3818(0x1F);
         bar->func_002B3810(0x1E);
         bar->func_002B3808(0x1D);
@@ -134,7 +142,7 @@ void cFE3DStateCharacterSelect::func_00276460()
         group->func_002762E0(entry);
         group->func_002762E0(value);
     }
-    cFE3DWGroup* group = static_cast<cFE3DWGroup*>(Unknown120);
+    cFE3DWGroup* group = Unknown120;
     float width = func_002759C8(0x1C)->ScaleX;
     float height = func_002759C8(0x1C)->ScaleY;
     cFE3DWSingleLineText* status = new ("f3charstatus", 0)
@@ -154,12 +162,12 @@ void cFE3DStateCharacterSelect::func_00276460()
     UnknownEC = status;
     cFE3DWTextEntry* rank = new ("f3rdrranktxt", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
     UnknownE8 = rank;
-    static_cast<cFE3DWSingleLineText*>(rank->Unknown110)->func_002B15E8(0xDD);
+    rank->setText(0xDD);
     UnknownE8->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(UnknownE8)->Unknown110)->func_002B4A80(0.8f);
-    static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(UnknownE8)->Unknown110)->func_002B4A90(1);
+    static_cast<cFE3DWSingleLineText*>(UnknownE8->Unknown110)->func_002B4A80(0.8f);
+    static_cast<cFE3DWSingleLineText*>(UnknownE8->Unknown110)->func_002B4A90(1);
     UnknownE8->unknownSlot4(0);
-    static_cast<cFE3DWEntry*>(UnknownE8)->Unknown11C = 1;
+    UnknownE8->Unknown11C = 1;
     UnknownE8->func_002ACB70(250.0f - width - 6.0f, 75.0f, 0.0f, 1.0f);
     UnknownE8->func_002ACC00(3);
     UnknownE8->unknownSlot39();
@@ -182,7 +190,7 @@ void cFE3DStateCharacterSelect::func_00276460()
     current->func_002ACB70(250.0f, 73.0f, 0.0f, 1.0f);
     Unknown118->func_002AD7E8(3.0f, func_002759C8(0x1B)->ScaleY + 9.0f, 0.0f, 0.0f);
     Unknown118->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
-    static_cast<cFE3DIcon*>(Unknown118)->func_002B43F0(0x60);
+    Unknown118->func_002B43F0(0x60);
     Unknown118->unknownSlot4(0);
     Unknown118->func_002ACC00(3);
     group->func_002762E0(Unknown118);
@@ -443,6 +451,30 @@ void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF548);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF558);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF560);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF568);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF578);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF588);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF598);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF5A8);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF5B8);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF5C8);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF5D0);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF5D8);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterModify);
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateCharacterModify::func_002764A0()
@@ -587,6 +619,20 @@ void cFE3DStateCharacterModify::func_00276418()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF618);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF628);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF638);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF648);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF658);
+
+INCLUDE_RODATA("fe/fe3dstates_character", jtbl_003AF670);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF688);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_002758C0__25cFE3DStateCharacterModifyP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
 void cFE3DStateCharacterModify::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
@@ -726,6 +772,8 @@ void cFE3DStateCharacterAccept::func_0027A240(cFE3DWidget* widget)
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF6B8);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_0027A288__19cFE3DStateTrickBooki);
 #ifdef SKIP_ASM
 void cFE3DStateTrickBook::func_0027A288(int index)
@@ -813,9 +861,11 @@ void cFE3DStateTrickBook::func_0027A4A8(int count)
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF6F0);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
+// 99.9%, see doc/problematic_functions.md
 void cFE3DStateTrickBook::func_00276460()
 {
     static const int titles[6] = { 0xDFB, 0xDFC, 0xDFD, 0xDFE, 0xDFF, 0xE00 }; // string ids of the menu's entries
@@ -1672,6 +1722,8 @@ void cFE3DStateRiderProfile::func_0027F600()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF8D0);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_00282D30__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
 // Fills the third page: the best times and scores on each track, and the list of ranks.
@@ -1926,6 +1978,30 @@ void cFE3DStateRiderProfile::func_00284C70()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF918);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF930);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF940);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF950);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF958);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF970);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF978);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF988);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF998);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF9A8);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF9B8);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF9C8);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_00284F60__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
 void cFE3DStateRiderProfile::func_00284F60()
@@ -2006,15 +2082,20 @@ void cFE3DStateRiderProfile::func_00284F60()
 }
 #endif
 
+// Descriptive name: a track's record.
+inline const tAIUnknownRecord& trackRecord(int track)
+{
+    return D_00332F28[track];
+}
+
 INCLUDE_ASM("fe/fe3dstates_character", func_00285230__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 // Fills the fourth page: the rider's bests with the track of each, and the favourite track.
 void cFE3DStateRiderProfile::func_00285230()
 {
     char character = *D_0032B390.func_00164318(Unknown2E);
     cFE3DWGroup* group = Unknown4F0[3];
-    tRiderBests bests = D_0032B390.Options.Unknown00F8[D_0032B390.func_00164330(character)].Unknown60;
+    tRiderBests bests = D_0032B390.getRiderBests(D_0032B390.func_00164330(character));
     {
         t4Vector place(80.0f, 0.0f, 0.0f, 0.0f);
         int line = 0;
@@ -2023,10 +2104,10 @@ void cFE3DStateRiderProfile::func_00285230()
             cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
             cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
             cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
-            entry->Unknown118 = 15.0f;
             entry->Unknown11C = 5;
             entry->func_002B32A8(value);
             entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
             value->Unknown11C = 6;
             value->Unknown130 = 6;
             value->Unknown120 = place;
@@ -2040,15 +2121,15 @@ void cFE3DStateRiderProfile::func_00285230()
                 venue->func_002B1638("---");
             } else {
                 func_0017CE70(D_003D3098[line], "%d", bests.Unknown00[0].Value);
-                venue->func_002B1638(D_00332F28[bests.Unknown00[0].Track].Unknown04);
+                venue->func_002B1638(trackRecord(bests.Unknown00[0].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
-            venue->func_002B4A80(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
             venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
             menu->unknownSlot40(entry);
         }
         {
@@ -2072,7 +2153,7 @@ void cFE3DStateRiderProfile::func_00285230()
                 venue->func_002B1638("---");
             } else {
                 func_0017CE70(D_003D3098[line], "%d", bests.Unknown00[1].Value);
-                venue->func_002B1638(D_00332F28[bests.Unknown00[1].Track].Unknown04);
+                venue->func_002B1638(trackRecord(bests.Unknown00[1].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2104,7 +2185,7 @@ void cFE3DStateRiderProfile::func_00285230()
                 venue->func_002B1638("---");
             } else {
                 func_0017CE70(D_003D3098[line], "%d", bests.Unknown00[2].Value);
-                venue->func_002B1638(D_00332F28[bests.Unknown00[2].Track].Unknown04);
+                venue->func_002B1638(trackRecord(bests.Unknown00[2].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2136,7 +2217,7 @@ void cFE3DStateRiderProfile::func_00285230()
                 venue->func_002B1638("---");
             } else {
                 func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[0].Value);
-                venue->func_002B1638(D_00332F28[bests.Unknown6C[0].Track].Unknown04);
+                venue->func_002B1638(trackRecord(bests.Unknown6C[0].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2168,7 +2249,7 @@ void cFE3DStateRiderProfile::func_00285230()
                 venue->func_002B1638("---");
             } else {
                 func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[1].Value);
-                venue->func_002B1638(D_00332F28[bests.Unknown6C[1].Track].Unknown04);
+                venue->func_002B1638(trackRecord(bests.Unknown6C[1].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2200,7 +2281,7 @@ void cFE3DStateRiderProfile::func_00285230()
                 venue->func_002B1638("---");
             } else {
                 func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[2].Value);
-                venue->func_002B1638(D_00332F28[bests.Unknown6C[2].Track].Unknown04);
+                venue->func_002B1638(trackRecord(bests.Unknown6C[2].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2232,7 +2313,7 @@ void cFE3DStateRiderProfile::func_00285230()
                 venue->func_002B1638("---");
             } else {
                 func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[3].Value);
-                venue->func_002B1638(D_00332F28[bests.Unknown6C[3].Track].Unknown04);
+                venue->func_002B1638(trackRecord(bests.Unknown6C[3].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2264,7 +2345,7 @@ void cFE3DStateRiderProfile::func_00285230()
                 venue->func_002B1638("---");
             } else {
                 func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[4].Value);
-                venue->func_002B1638(D_00332F28[bests.Unknown6C[4].Track].Unknown04);
+                venue->func_002B1638(trackRecord(bests.Unknown6C[4].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2296,7 +2377,7 @@ void cFE3DStateRiderProfile::func_00285230()
                 venue->func_002B1638("---");
             } else {
                 func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[5].Value);
-                venue->func_002B1638(D_00332F28[bests.Unknown6C[5].Track].Unknown04);
+                venue->func_002B1638(trackRecord(bests.Unknown6C[5].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2328,7 +2409,7 @@ void cFE3DStateRiderProfile::func_00285230()
                 venue->func_002B1638("---");
             } else {
                 func_0017CE70(D_003D3098[line], "%d", bests.Unknown00[3].Value);
-                venue->func_002B1638(D_00332F28[bests.Unknown00[3].Track].Unknown04);
+                venue->func_002B1638(trackRecord(bests.Unknown00[3].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2359,8 +2440,8 @@ void cFE3DStateRiderProfile::func_00285230()
                 func_0017CCB8(D_003D3098[line], "-");
                 venue->func_002B1638("---");
             } else {
-                func_001A6BA0(static_cast<int>(bests.Unknown20[0].Value * 100.0f), D_003D3098[line]);
-                venue->func_002B1638(D_00332F28[bests.Unknown20[0].Track].Unknown04);
+                func_001A6BA0(EA::Math::floatToInt(bests.Unknown20[0].Value * 100.0f), D_003D3098[line]);
+                venue->func_002B1638(trackRecord(bests.Unknown20[0].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2391,8 +2472,8 @@ void cFE3DStateRiderProfile::func_00285230()
                 func_0017CCB8(D_003D3098[line], "-");
                 venue->func_002B1638("---");
             } else {
-                func_001A6BA0(static_cast<int>(bests.Unknown20[1].Value * 100.0f), D_003D3098[line]);
-                venue->func_002B1638(D_00332F28[bests.Unknown20[1].Track].Unknown04);
+                func_001A6BA0(EA::Math::floatToInt(bests.Unknown20[1].Value * 100.0f), D_003D3098[line]);
+                venue->func_002B1638(trackRecord(bests.Unknown20[1].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2423,8 +2504,8 @@ void cFE3DStateRiderProfile::func_00285230()
                 func_0017CCB8(D_003D3098[line], "-");
                 venue->func_002B1638("---");
             } else {
-                func_001A6BA0(static_cast<int>(bests.Unknown20[2].Value * 100.0f), D_003D3098[line]);
-                venue->func_002B1638(D_00332F28[bests.Unknown20[2].Track].Unknown04);
+                func_001A6BA0(EA::Math::floatToInt(bests.Unknown20[2].Value * 100.0f), D_003D3098[line]);
+                venue->func_002B1638(trackRecord(bests.Unknown20[2].Track).Unknown04);
             }
             value->setText(D_003D3098[line++]);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
@@ -2448,8 +2529,8 @@ void cFE3DStateRiderProfile::func_00285230()
         venue->func_002B4A90(0);
         venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
         venue->func_002B4A80(0.8f);
-        unsigned int most = 0;
         int favourite = 13;
+        unsigned int most = 0;
         for (int i = 0; i < 13; i++) {
             if (bests.Unknown38[i] > most) {
                 most = bests.Unknown38[i];
@@ -2457,7 +2538,7 @@ void cFE3DStateRiderProfile::func_00285230()
             }
         }
         if (favourite != 13) {
-            sprintf(D_003D33B8, "%s (%d)", D_00332F28[favourite].Unknown04, most);
+            sprintf(D_003D33B8, "%s (%d)", trackRecord(favourite).Unknown04, most);
             venue->func_002B1638(D_003D33B8);
         } else {
             venue->func_002B1638("---");
@@ -2486,6 +2567,8 @@ void cFE3DStateRiderProfile::func_00285230()
     group->unknownSlot3(1);
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFAC0);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
@@ -2740,9 +2823,11 @@ cFE3DStateCustomBoard::cFE3DStateCustomBoard()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFB58);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__21cFE3DStateCustomBoard);
 #ifdef SKIP_ASM
-// 96.5%, see doc/problematic_functions.md
+// 99.2%, see doc/problematic_functions.md
 void cFE3DStateCustomBoard::func_00276460()
 {
     int player = Unknown2E;
@@ -2762,7 +2847,7 @@ void cFE3DStateCustomBoard::func_00276460()
     }
     Unknown8C = new ("f3BoardattribGrp", 0) cFE3DWGroup(this, Unknown44);
     static_cast<cFE3DWGroup*>(Unknown44)->func_002762E0(Unknown8C);
-    cFE3DWGroup* group = static_cast<cFE3DWGroup*>(Unknown8C);
+    cFE3DWGroup* group = Unknown8C;
     for (int i = 0; i < 4; i++) {
         float y = i * 15.0f + 45.0f;
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
@@ -2774,7 +2859,7 @@ void cFE3DStateCustomBoard::func_00276460()
         entry->Unknown130 = 2;
         entry->Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(1);
-        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(Unknown58[i]);
+        entry->setText(Unknown58[i]);
         entry->Unknown70 = 4;
         entry->Unknown118 = 8.0f;
         bar->func_002B3818(0x1F);
@@ -2809,7 +2894,7 @@ void cFE3DStateCustomBoard::func_00276460()
     Unknown88->func_002ACB70(D_003AE538, 18.0f, 0.0f, 1.0f);
     static_cast<cFE3DWGroup*>(Unknown44)->func_002762E0(Unknown88);
     func_002742E8();
-    Unknown20 = 0;
+    func_00276480(0);
     char current = character->func_00267E38();
     Unknown54 = current;
     Unknown3C->unknownSlot43(current);
@@ -3041,6 +3126,28 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028E018);
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E020__13cFE3DTextIconiff);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E028);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFB78);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFBA0);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFE70);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFF50);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003B002C);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003B0030);
+
+INCLUDE_RODATA("fe/fe3dstates_character", _vt$22cFE3DStateRiderProfile);
+
+INCLUDE_RODATA("fe/fe3dstates_character", _vt$19cFE3DStateTrickBook);
+
+INCLUDE_RODATA("fe/fe3dstates_character", _vt$25cFE3DStateCharacterAccept);
+
+INCLUDE_RODATA("fe/fe3dstates_character", _vt$25cFE3DStateCharacterModify);
+
+INCLUDE_RODATA("fe/fe3dstates_character", _vt$25cFE3DStateCharacterSelect);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E040);
 

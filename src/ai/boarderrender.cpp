@@ -137,6 +137,8 @@ static tRGB VisualAngerColour = tRGB(0.8f, 0.8f, 0.9f); // descriptive name
 
 #endif
 
+INCLUDE_RODATA("ai/boarderrender", D_00369A50);
+
 INCLUDE_ASM("ai/boarderrender", func_00132648__21cAIUnknown3E0Part8020P8cBoarder);
 #ifdef SKIP_ASM
 // Descriptive names, from func_00132648. The match needs along, clamp and cAIUnknown3E0Part8020::fadeEnd in line: retail
@@ -1078,7 +1080,7 @@ void cBoarderRender::func_00135EB8()
     }
     cAIUnknown2C* world = D_00337C58->Unknown730->Unknown2C;
     t3Vector colour(Unknown400.Values[1], Unknown400.Values[2], Unknown400.Values[3]);
-    t3Vector target(world->Unknown84.Vector.X, world->Unknown84.Vector.Y, world->Unknown84.Vector.Z);
+    t3Vector target(world->Unknown84.R, world->Unknown84.G, world->Unknown84.B);
     float amount = world->Unknown80;
     t3Vector mixed = colour + func_00102F80(target - colour, amount);
     float brightness = world->Unknown90;

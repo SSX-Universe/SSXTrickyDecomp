@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 // The library's per-voice play options (names from the PSP debug info). Size 0x18.
-struct SNDPLAYOPTS {
+typedef struct SNDPLAYOPTS {
     /* 0x00 */ signed char vol;
     /* 0x01 */ signed char bend;
     /* 0x02 */ signed char fxlevel0; // Tricky's order of these bytes isn't the PSP's: see SNDI_midiparsenoteon
@@ -24,24 +24,24 @@ struct SNDPLAYOPTS {
     /* 0x12 */ unsigned short pad2;
     /* 0x14 */ unsigned short lowpasscutoff;
     /* 0x16 */ unsigned short highpasscutoff;
-};
+} SNDPLAYOPTS;
 
 int SNDplaysetdef(SNDPLAYOPTS* opts);
 
 // A stream request's state (SSX 3's PSP layout). Only the members used by decompiled code are named.
-struct SNDREQUESTSTATUS {
+typedef struct SNDREQUESTSTATUS {
     /* 0x0 */ int state;
     /* 0x4 */ int currenttime;
     /* 0x8 */ int timetoend;
     /* 0xC */ int timebuffered;
-};
+} SNDREQUESTSTATUS;
 
 // A stream's status, filled by the library's stream status call (unnamed; 0x002D2B08).
-struct SNDSTREAMSTATUS {
+typedef struct SNDSTREAMSTATUS {
     /* 0x0 */ int outstandingrequests; // zero while there is no current request
     /* 0x4 */ int currentrequest;
     /* 0x8 */ int timebuffered;
-};
+} SNDSTREAMSTATUS;
 
 int SNDSYS_getopts(struct SNDSYSOPTS* options); // fills options with the library's current settings
 int SNDSYS_setopts(struct SNDSYSOPTS* options); // applies options

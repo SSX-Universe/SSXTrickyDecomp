@@ -1,7 +1,3 @@
-#ifdef SKIP_ASM
-#pragma implementation "menu.h"
-#endif
-
 #include "util/menu.h"
 #include "math/eamath.h"
 #include "input/padcache.h"
