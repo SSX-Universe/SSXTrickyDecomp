@@ -343,15 +343,6 @@ struct SNDSTREAMCHANNEL {
     /* 0x10C */ SNDFILTERDEF filter[1];
 };
 
-// What a stream passes the user data clients (PSP debug info).
-struct SNDUSERDATACBINFO {
-    /* 0x00 */ int type;
-    /* 0x04 */ void* pdata;
-    /* 0x08 */ int size;
-    /* 0x0C */ int shandle;
-    /* 0x10 */ int sndstrmrequest;
-};
-
 // One MIDI channel of a sequence (PSP debug info, like the three structs after it).
 struct SNDMIDICHAN {
     unsigned int azimuth10 : 10;

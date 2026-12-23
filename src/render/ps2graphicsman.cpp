@@ -3,6 +3,7 @@
 #include "render/bxps2tex.h"
 #include "eekernel.h"
 #include "realmem.h"
+#include "refpack.h"
 #include "render/ps2intc.h"
 #include "render/font.h"
 #include "math/eamath.h"
