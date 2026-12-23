@@ -477,11 +477,11 @@ void cSpeechSys::func_00228BB0(int index, int value)
 INCLUDE_ASM("sound/speechsys", func_00228BD8__10cSpeechSysiP6t4vectPFi_vif);
 #ifdef SKIP_ASM
 // Plays what the speech library has chosen on a channel, at a position.
-// 98.4%, see doc/problematic_functions.md
+// Retail stores mPtr before the radius test and again after it.
 void cSpeechSys::func_00228BD8(int index, t4vect* position, void (*callback)(int), int speaker, float radius)
 {
     if (mSpeechInstance[index]) {
-        mSpeechInstance[index]->mPosition = position;
+        mSpeechInstance[index]->SetPosition(position, reinterpret_cast<void*>(speaker));
         if (radius > 0.0f) {
             mSpeechInstance[index]->mRadius = radius;
         }

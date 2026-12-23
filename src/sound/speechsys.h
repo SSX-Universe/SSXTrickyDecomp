@@ -83,6 +83,12 @@ public:
     int IsPlaying();
     void func_002286D8(int value);
     void func_002286E0(int value);
+    // Descriptive name. That func_00228BD8 used such an inline is a guess, from its two stores of mPtr.
+    void SetPosition(t4vect* position, void* ptr)
+    {
+        mPosition = position;
+        mPtr = ptr;
+    }
 
     /* 0x000 */ int mStream;
     /* 0x004 */ int Unknown004;
