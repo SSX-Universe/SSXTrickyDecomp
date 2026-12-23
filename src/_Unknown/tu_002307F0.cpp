@@ -389,6 +389,7 @@ INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A2720);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00231398__8cBXAudioi);
 #ifdef SKIP_ASM
+// 92.5%, see doc/problematic_functions.md
 void cBXAudio::func_00231398(int value)
 {
     if (!ReplayMode()) {
@@ -428,8 +429,7 @@ void cBXAudio::func_00231398(int value)
             event |= 0x40;
             break;
         }
-        int which = 1;
-        func_00230388(event, func_002309A8(this), which);
+        func_00230388(event, func_002309A8(this), 1);
         func_00228BD8(0, 0, 0, 0, 0.0f);
     }
 }

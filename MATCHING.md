@@ -26,7 +26,7 @@ Of the matching functions, 430 are type info: the compiler writes them from the 
 
 **Byte check:** 11 functions that objdiff's rules accept are counted as Partial (99.99%), because once linked they would not give retail's bytes (`tools/check_bytes.py`): `_Unknown/tu_001D9BA8` _GLOBAL_$I$D_003D0EF0; `_Unknown/tu_001F8C98` _GLOBAL_$I$D_003D2060; `_Unknown/tu_001F8C98` func_001F9E50__FPvi; `render/ps2bezierman` DrawPatches__13cPS2BezierManP15cPS2GraphicsMan; `render/ps2bezierman` _GLOBAL_$I$D_003D0F58; `util/menu` _GLOBAL_$I$_$_9cMenuItem; `util/menu` renderDownArrow__5cMenuRC5tRect; `util/menu` renderUpArrow__5cMenuRC5tRect; `util/menu` render__14cColorMenuItemG5tRect; `util/menu` render__15cStringMenuItemG5tRect; `util/menu` textRender__9cMenuItemG5tRectPCcT2T2.
 
-Code matched: 1,552,348 of 2,065,800 bytes (75.15%).
+Code matched: 1,552,196 of 2,065,800 bytes (75.14%).
 
 1 of 327 vtables differ from retail (`tools/check_vtables.py`; the slots are in [doc/evidence/vtables_known.tsv](doc/evidence/vtables_known.tsv)).
 
@@ -64,14 +64,14 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `sound/musicsys` |  | 75 | 0 | 0 | 75 |
 | `fe/fe3danim` | descriptive | 74 | 0 | 1 | 75 |
 | `bx/bxobjnode` | descriptive | 70 | 0 | 0 | 70 |
-| `_Unknown/tu_002307F0` | placeholder | 62 | 2 | 0 | 64 |
+| `_Unknown/tu_002307F0` | placeholder | 61 | 3 | 0 | 64 |
 | `_Unknown/tu_00268940` | placeholder | 64 | 0 | 6 | 70 |
 | `_Unknown/tu_002B7F58` | placeholder | 62 | 1 | 1 | 64 |
 | `fe/fe3dscene` | descriptive | 58 | 1 | 1 | 60 |
 | `fe/fe3dstatemcoverlay` | descriptive | 57 | 2 | 0 | 59 |
 | `snd/ps2/snddrv` |  | 54 | 5 | 0 | 59 |
 | `_Unknown/tu_00270328` | placeholder | 58 | 0 | 0 | 58 |
-| `_Unknown/tu_00157DA0` | placeholder | 52 | 4 | 1 | 57 |
+| `_Unknown/tu_00157DA0` | placeholder | 53 | 3 | 1 | 57 |
 | `_Unknown/tu_00271238` | placeholder | 56 | 0 | 1 | 57 |
 | `sound/streamsys` |  | 56 | 0 | 0 | 56 |
 | `_Unknown/tu_0023B520` | placeholder | 54 | 1 | 2 | 57 |
@@ -1226,7 +1226,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_00157DA0` (placeholder)
 
-52 matching, 4 partial, 1 not started (57 total)
+53 matching, 3 partial, 1 not started (57 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1268,6 +1268,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderSequence::func_00159B50` | Matching | 100.00% | 88 |
 | `cBoarderSequence::func_00159BA8(int, tSequenceAnim *)` | Matching | 100.00% | 16 |
 | `cBoarderSequence::func_00159BB8(int, int)` | Matching | 100.00% | 464 |
+| `cBoarderSequence::func_00159D88(int)` | Matching | 100.00% | 176 |
 | `cBoarderSequence::func_00159E38(int)` | Matching | 100.00% | 72 |
 | `cBoarderSequence::func_00159E80` | Matching | 100.00% | 104 |
 | `cBoarderSequence::func_0015A030(float)` | Matching | 100.00% | 768 |
@@ -1284,7 +1285,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderSequence::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 216 |
 | `tAnimTrack::func_00158030(unsigned char const *, float)` | Partial | 99.10% | 1680 |
 | `tAnimTrack::func_00157ED8(float)` | Partial | 98.49% | 344 |
-| `cBoarderSequence::func_00159D88(int)` | Partial | 97.02% | 176 |
 | `cAIUnknown3211A8::func_00159738(int, int)` | Partial | 88.76% | 152 |
 
 ### `_Unknown/tu_0015A760` (placeholder)
@@ -3083,7 +3083,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_002307F0` (placeholder)
 
-62 matching, 2 partial, 0 not started (64 total)
+61 matching, 3 partial, 0 not started (64 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3100,7 +3100,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_002310C8(cBXAudio*, cBoarder*, int)` | Matching | 100.00% | 488 |
 | `func_002312B0(cBXAudio*)` | Matching | 100.00% | 104 |
 | `cBXAudio::func_00231318` | Matching | 100.00% | 128 |
-| `cBXAudio::func_00231398(int)` | Matching | 100.00% | 328 |
 | `cBXAudio::func_002314E0(int)` | Matching | 100.00% | 104 |
 | `func_00231548(cBXAudio*)` | Matching | 100.00% | 152 |
 | `func_002315E0(cBXAudio*, int)` | Matching | 100.00% | 544 |
@@ -3151,6 +3150,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::func_002355C8` | Matching | 100.00% | 216 |
 | `cBXAudio::func_00232498(cBoarder *, tTrickNameDef const *, int)` | Partial | 98.42% | 3232 |
 | `cBXAudio::func_00231FF8` | Partial | 97.25% | 584 |
+| `cBXAudio::func_00231398(int)` | Partial | 92.48% | 328 |
 
 ### `_Unknown/tu_002356A0` (placeholder)
 

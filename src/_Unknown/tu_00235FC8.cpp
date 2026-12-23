@@ -82,31 +82,23 @@ cBoarderSphereTree::~cBoarderSphereTree()
 
 INCLUDE_ASM("_Unknown/tu_00235FC8", Update__18cBoarderSphereTree);
 #ifdef SKIP_ASM
-// Descriptive name: where a bone is. Without this inline the function drops to 91%: retail stores two temporary copies
-// of each position.
-static inline t4Vector bonePosition(const t4Matrix& bone)
-{
-    t4Vector position = bone.Rows[3];
-    return position;
-}
-
 // Moves the spheres to the bones; the last four lie on the line through spheres 12 and 13.
 void cBoarderSphereTree::Update()
 {
-    Spheres[0].Center = bonePosition(Bones[2]);
-    Spheres[1].Center = bonePosition(Bones[4]);
-    Spheres[2].Center = bonePosition(Bones[6]);
-    Spheres[3].Center = bonePosition(Bones[10]);
-    Spheres[4].Center = bonePosition(Bones[7]);
-    Spheres[5].Center = bonePosition(Bones[11]);
-    Spheres[6].Center = bonePosition(Bones[8]);
-    Spheres[7].Center = bonePosition(Bones[12]);
-    Spheres[8].Center = bonePosition(Bones[13]);
-    Spheres[9].Center = bonePosition(Bones[16]);
-    Spheres[10].Center = bonePosition(Bones[14]);
-    Spheres[11].Center = bonePosition(Bones[17]);
-    Spheres[12].Center = bonePosition(Bones[15]);
-    Spheres[13].Center = bonePosition(Bones[18]);
+    Spheres[0].Center = getMatrixPosition(Bones[2]);
+    Spheres[1].Center = getMatrixPosition(Bones[4]);
+    Spheres[2].Center = getMatrixPosition(Bones[6]);
+    Spheres[3].Center = getMatrixPosition(Bones[10]);
+    Spheres[4].Center = getMatrixPosition(Bones[7]);
+    Spheres[5].Center = getMatrixPosition(Bones[11]);
+    Spheres[6].Center = getMatrixPosition(Bones[8]);
+    Spheres[7].Center = getMatrixPosition(Bones[12]);
+    Spheres[8].Center = getMatrixPosition(Bones[13]);
+    Spheres[9].Center = getMatrixPosition(Bones[16]);
+    Spheres[10].Center = getMatrixPosition(Bones[14]);
+    Spheres[11].Center = getMatrixPosition(Bones[17]);
+    Spheres[12].Center = getMatrixPosition(Bones[15]);
+    Spheres[13].Center = getMatrixPosition(Bones[18]);
     boundCen = 0.5f * (Spheres[8].Center + Spheres[9].Center);
     t4Vector direction = !(Spheres[12].Center - Spheres[13].Center);
     t4Vector middle = 0.5f * (Spheres[12].Center + Spheres[13].Center);

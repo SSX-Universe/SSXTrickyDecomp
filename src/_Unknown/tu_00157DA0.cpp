@@ -916,7 +916,6 @@ void cBoarderSequence::func_00159BB8(int index, int animation)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159D88__16cBoarderSequencei);
 #ifdef SKIP_ASM
-// 97.0%, see doc/problematic_functions.md
 void cBoarderSequence::func_00159D88(int frames)
 {
     float speed = EA::Math::fAbs(Unknown10);
@@ -928,7 +927,7 @@ void cBoarderSequence::func_00159D88(int frames)
         }
     }
     if (frames < 0) {
-        frames = Animations[0]->Frames->Count - (static_cast<int>(Frames[0]) + 1);
+        frames = Animations[0]->Frames->Count - 1 - static_cast<int>(Frames[0]);
         if (frames <= 0) {
             frames = 1;
         }
@@ -1091,8 +1090,7 @@ void cBoarderSequence::func_0015A330(int frames)
         Unknown6C = 0xFFFFFFF;
         Unknown70 = -1.0f;
     } else {
-        int next = frames + 1; // the match needs the name: 83.0% without
-        Unknown6C = Animations[0]->Frames->Count - next;
+        Unknown6C = Animations[0]->Frames->Count - 1 - frames;
         Unknown70 = EA::Math::fAbs(Unknown10) * -30.0f / (frames * 60.0f);
     }
 }

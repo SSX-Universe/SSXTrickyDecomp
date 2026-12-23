@@ -46,7 +46,8 @@ float cGroundMotion::getSnowForce(const tAIUnknown24* surface, float depth, floa
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: the smaller of the two. Written in place, getBoostForce drops to 95.8%.
+// Descriptive name: the smaller of the two, taken to be a min helper of the original. With the comparison written in
+// getBoostForce it matches less (99.2% as an if, 96.5% as a conditional, against 99.9%).
 static inline float least(float a, float b)
 {
     return !(a < b) ? b : a;
@@ -68,9 +69,9 @@ float cGroundMotion::getBoostForce(const tAIUnknown24* surface)
     pathFactor = least(pathFactor, 1.0f);
     float boost = Unknown130;
     if (Unknown134 > 0.0f) {
-        float least = pathFactor * 5.5f;
-        if (boost < least) {
-            boost = least;
+        float minimum = pathFactor * 5.5f;
+        if (boost < minimum) {
+            boost = minimum;
         }
     }
     if (boost > 0.0f) {

@@ -52,8 +52,8 @@ public:
     /* 0x4 */ const tFE3DUnknown74* Unknown4; // the message handed to slot 28
 };
 
-// Descriptive name: lowers a limit to a smaller value. Inlined in retail: with this and raiseTo written in place,
-// cListFE3DGetExtentOp's function drops to 82.0%.
+// Descriptive name: lowers a limit to a smaller value. A min and max pair by reference, inferred: with these two
+// written in cListFE3DGetExtentOp::onListNode it drops to 82.0%.
 inline void lowerTo(float& limit, float value)
 {
     if (value < limit) {

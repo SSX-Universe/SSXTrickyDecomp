@@ -9,6 +9,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_00231398__8cBXAudioi` | `_Unknown/tu_002307F0` | 92.5% | Retail stores the third argument of func_00230388 (1) in its stack slot before the call of func_002309A8; ours makes that temporary after the call (316 bytes against 328). | The literal 1 (this form), `true`. It matched with `int which = 1;` or `const int which = 1;` before the call, which is left out: a plain constant in a local, and nothing says what the argument means. |
 | `renderUpArrow__5cMenuRC5tRect` | `util/menu` | 99.99% | Same instructions, but the constants it uses are initialised `.data` here, where retail has them in `.bss`, filled by the static initialiser (tools/check_bytes.py: DATA-SECTION). | Audit of 2026-12-24; being rewritten so the compiler puts them in `.bss`. |
 | `renderDownArrow__5cMenuRC5tRect` | `util/menu` | 99.99% | Same instructions, but the constants it uses are initialised `.data` here, where retail has them in `.bss`, filled by the static initialiser (tools/check_bytes.py: DATA-SECTION). | Audit of 2026-12-24; being rewritten so the compiler puts them in `.bss`. |
 | `textRender__9cMenuItemG5tRectPCcT2T2` | `util/menu` | 99.99% | Same instructions, but the constants it uses are initialised `.data` here, where retail has them in `.bss`, filled by the static initialiser (tools/check_bytes.py: DATA-SECTION). | Audit of 2026-12-24; being rewritten so the compiler puts them in `.bss`. |

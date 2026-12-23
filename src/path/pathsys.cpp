@@ -181,16 +181,12 @@ float cPath::func_00197478(const t4vect& position, t4vect* nearest, float* dista
 INCLUDE_ASM("path/pathsys", func_00197738__5cPathf);
 #ifdef SKIP_ASM
 // The direction of the segment that holds the distance (SSX 3's getPathHeading).
-t4Vector cPath::func_00197738(float distance) return heading;
+t4Vector cPath::func_00197738(float distance)
 {
     for (int i = 0;; i++) {
         tPathNode* node = &Nodes[i];
         if (i == NumNodes - 1 || distance <= node->Len) {
-            heading.Vector.X = node->Dir.Vector.X;
-            heading.Vector.Y = node->Dir.Vector.Y;
-            heading.Vector.Z = node->Dir.Vector.Z;
-            heading.Vector.W = 0.0f;
-            return;
+            return t4Vector(node->Dir, 0.0f);
         }
         distance -= node->Len;
     }

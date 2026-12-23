@@ -98,8 +98,8 @@ inline void tquat::matrix(t4Matrix& m) const
 }
 tquat func_00102E80(const tquat& a, const tquat& b); // the product a * b
 
-// Descriptive name: makes it no rotation. With the call written in place the function drops to 97%: retail makes the
-// zeros and the address again after it, as after an inline function.
+// Descriptive name: makes it no rotation. An inline of the original, inferred: retail makes the zeros and the address
+// again after the call, as after an inline function (97% with func_0010C120 called directly).
 inline tquat& identity(tquat& q)
 {
     q.func_0010C120(1.0f, 0.0f, 0.0f, 0.0f);
