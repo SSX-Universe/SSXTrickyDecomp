@@ -22,13 +22,22 @@ struct tMaterialRecord {
     /* 0x02 */ short Unknown02[3];
     /* 0x08 */ char Unknown08[0x38];
     /* 0x40 */ int Unknown40;
-    /* 0x44 */ tTextureFlipRecord* TextureFlip; // 0 for a still material
+    union { // SSX 3's tTextureFlipID
+        /* 0x44 */ int m_iTextureFlip; // an offset until the course is resolved
+        /* 0x44 */ tTextureFlipRecord* TextureFlip; // 0 for a still material
+    };
+};
+
+// A material reference: an ID until it's resolved into a pointer (SSX 3's).
+union tMaterialID {
+    unsigned int m_uiID;
+    tMaterialRecord* m_pMaterial;
 };
 
 // A block of material references (SSX 3's tMaterialBlockRecord).
 struct tMaterialBlockRecord {
     /* 0x0 */ int NumMaterials;
-    /* 0x4 */ tMaterialRecord* Materials[1]; // NumMaterials of them
+    /* 0x4 */ tMaterialID Materials[1]; // NumMaterials of them
 };
 
 // A texture flip's own copy of an instance's materials (SSX 3's tTexFlipMaterialBlockRecord). Size 0x264.

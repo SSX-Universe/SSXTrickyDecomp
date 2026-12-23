@@ -7,6 +7,13 @@
 // descriptive name
 struct tAnimObjectData;
 
+// The translation of a transform. Descriptive name.
+inline t4Vector getMatrixPosition(const t4Matrix& m)
+{
+    t4Vector position = m.Rows[3];
+    return position;
+}
+
 // Animating course objects. The state precedes the controller in each replay constructor.
 class cAnimObjectNodeState {
 public:

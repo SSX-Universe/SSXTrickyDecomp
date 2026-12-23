@@ -3,22 +3,6 @@
 #include "object/railmannode.h"
 #include "ai/ai.h"
 #include "realmem.h"
-
-// A quaternion (SSX 3 name); the real part comes first here.
-struct tquat {
-    tquat(float w, float x, float y, float z)
-    {
-        W = w;
-        X = x;
-        Y = y;
-        Z = z;
-    }
-
-    /* 0x0 */ float W;
-    /* 0x4 */ float X;
-    /* 0x8 */ float Y;
-    /* 0xC */ float Z;
-};
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00149B00", __tf11cZBoostNode);
@@ -152,8 +136,8 @@ INCLUDE_ASM("_Unknown/tu_00149B00", func_00149F08__FRC5tquatT0);
 #ifdef SKIP_ASM
 tquat func_00149F08(const tquat& a, const tquat& b)
 {
-    tquat q(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z, a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
-            a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z, a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
+    tquat q(a.W * b.W - a.V.Vector.X * b.V.Vector.X - a.V.Vector.Y * b.V.Vector.Y - a.V.Vector.Z * b.V.Vector.Z, a.W * b.V.Vector.X + a.V.Vector.X * b.W + a.V.Vector.Y * b.V.Vector.Z - a.V.Vector.Z * b.V.Vector.Y,
+            a.W * b.V.Vector.Y + a.V.Vector.Y * b.W + a.V.Vector.Z * b.V.Vector.X - a.V.Vector.X * b.V.Vector.Z, a.W * b.V.Vector.Z + a.V.Vector.Z * b.W + a.V.Vector.X * b.V.Vector.Y - a.V.Vector.Y * b.V.Vector.X);
     return q;
 }
 #endif

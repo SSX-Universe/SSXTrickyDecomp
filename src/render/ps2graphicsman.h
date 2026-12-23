@@ -43,7 +43,9 @@ struct tMeshQuadContext {
     /* 0xC */ char* Data; // UVs at 0x90, normals at 0xD0, vertices at 0x100
 };
 struct tMeshQuadRecord {
-    /* 0x00 */ char Unknown00[0x28];
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ int Unknown20; // summed over a model's meshes by cUVScrollNode
+    /* 0x24 */ char Unknown24[4];
     /* 0x28 */ tMeshQuadContext** Contexts;
 };
 

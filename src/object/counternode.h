@@ -12,6 +12,7 @@ inline bool isNodeType(const cBxTypeObjNode* node, int type) { return node->ObjN
 
 class cControllerNode;
 struct tScriptRider;
+struct tCollideInfo;
 
 // A rider the script follows (unnamed; the game's rider list holds them).
 struct tScriptRider {
@@ -32,18 +33,16 @@ struct tMakeDeadData {
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ int Type;
 };
-struct tMeshData {
-    /* 0x00 */ char Unknown00[0x20];
-    /* 0x20 */ int Unknown20; // summed over a model's meshes by cUVScrollNode
-};
+
+struct tMeshQuadRecord;
 
 // One mesh of a model. Size 0x18.
 struct tModelMesh {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ tMeshData* Data; // 0 for none
+    /* 0x00 */ int Unknown00; // the parent mesh, -1 for none
+    /* 0x04 */ tMeshQuadRecord* Data; // 0 for none
     /* 0x08 */ char Unknown08[8];
     /* 0x10 */ int Unknown10; // nonzero when the mesh has an animation frame
-    /* 0x14 */ char Unknown14[4];
+    /* 0x14 */ const t4Matrix* Unknown14; // its matrix under its parent, 0 for none
 };
 
 // A model, as far as the controller nodes use it (the SSX 3 decomp's tModelRecord has a resource ID, then the
@@ -51,7 +50,14 @@ struct tModelMesh {
 struct tModelRecord {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ int m_iNumMeshes;
-    /* 0x8 */ tModelMesh* m_Meshes;
+    union {
+        /* 0x8 */ int m_iMeshes; // an offset until the course is resolved
+        /* 0x8 */ tModelMesh* m_Meshes;
+    };
+    /* 0xC */ char UnknownC[4];
+    /* 0x10 */ int Unknown10; // flags; bit 0: a crowd
+    /* 0x14 */ char Unknown14[4];
+    /* 0x18 */ t3Vector Unknown18; // the scale of the packed vertices
 };
 
 // A world instance, as far as the controller nodes use it (the SSX 3 decomp's tInstanceRecord; Tricky's is
@@ -60,14 +66,22 @@ struct tInstanceRecord {
     /* 0x00 */ t4Matrix m_fmTransform;
     /* 0x40 */ t4Matrix Unknown40; // passed to the graphics manager as the model's animation matrices
     /* 0x80 */ char Unknown80[0x40];
-    /* 0xC0 */ tModelRecord* m_Model;
-    /* 0xC4 */ char UnknownC4[8];
+    // An ID or offset in the file, a pointer once the course is resolved (a union in SSX 3 too: m_ModelID, m_pModel).
+    union {
+        /* 0xC0 */ int m_iModel;
+        /* 0xC0 */ tModelRecord* m_Model;
+    };
+    /* 0xC4 */ tInstanceRecord* UnknownC4; // the previous fence
+    /* 0xC8 */ tInstanceRecord* UnknownC8; // the next fence
     /* 0xCC */ t3Vector m_fvMin; // the bounding box
     /* 0xD8 */ t3Vector m_fvMax;
     /* 0xE4 */ cControllerNode* m_pActiveNode; // the node driving the instance
     /* 0xE8 */ int m_iFlags;
     /* 0xEC */ struct tInstanceScripts* UnknownEC;
-    /* 0xF0 */ tMaterialBlockRecord* m_MaterialBlock;
+    union {
+        /* 0xF0 */ int m_iMaterialBlock; // the block's number until the course is resolved
+        /* 0xF0 */ tMaterialBlockRecord* m_MaterialBlock;
+    };
     /* 0xF4 */ struct tInstanceAudio* Audio; // descriptive name: the sound code's record (sound/icepick/worldsound.h)
 };
 
@@ -88,7 +102,7 @@ public:
     virtual void func_0013B7B0();
     virtual void func_0013B7A0();
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
-    virtual void func_0013B770();
+    virtual void func_0013B770(const tCollideInfo* collide, const tCollideInfo* hit); // something rolled into it
     virtual void func_0013B768();
     virtual void func_0013B760();
     virtual void expire(const bool runscript);

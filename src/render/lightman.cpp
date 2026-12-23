@@ -118,7 +118,7 @@ cLightMan::~cLightMan()
 }
 #endif
 
-INCLUDE_ASM("render/lightman", func_001CE140__FP14tLightMatricesPC8t4VectorT1T1T1T1T1T1);
+INCLUDE_ASM("render/lightman", func_001CE140__FP10tLightMatsPC8t4VectorT1T1T1T1T1T1);
 
 INCLUDE_ASM("render/lightman", func_001CE278__FP10tLightMats);
 #ifdef SKIP_ASM
@@ -160,7 +160,7 @@ void func_001CE278(tLightMats* mats)
 }
 #endif
 
-INCLUDE_ASM("render/lightman", func_001CE310);
+INCLUDE_ASM("render/lightman", func_001CE310__FP10tLightMatsPC8t4Matrix);
 
 void func_001CE3E0()
 {

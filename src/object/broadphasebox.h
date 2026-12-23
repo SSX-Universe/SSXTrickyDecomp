@@ -20,6 +20,15 @@ struct tBroadPhaseEdge {
     /* 0x10 */ int Unknown10;
 };
 
+// Two boxes that overlap (descriptive name). Each box has a list of the pairs it is in.
+class cBroadPhasePair {
+public:
+    int func_00110838(cBroadPhaseBox* box); // 1 if the box is the second one
+
+    /* 0x00 */ cBroadPhaseBox* Boxes[2];
+    /* 0x08 */ cBroadPhasePair* Next[2]; // the next pair in each box's list
+};
+
 // A box a node keeps in the game's broad phase list (descriptive name); a rider has one too. Size 0x88.
 class cBroadPhaseBox {
 public:
@@ -30,7 +39,7 @@ public:
 
     void setOwner(cBxSortObjNode* node) { Owner = node; }
 
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ cBroadPhasePair* Pairs;
     /* 0x04 */ int Unknown04;
     /* 0x08 */ tBroadPhaseEdge Lower[3]; // x, y, z
     /* 0x44 */ tBroadPhaseEdge Upper[3];

@@ -1934,7 +1934,7 @@ bool cPS2GraphicsMan::func_001E40F0()
 
 INCLUDE_ASM("render/ps2graphicsman", RenderThreadEntry__15cPS2GraphicsManPv);
 #ifdef SKIP_ASM
-// 17%, see doc/problematic_functions.md
+// 17.5%, see doc/problematic_functions.md
 void cPS2GraphicsMan::RenderThreadEntry(void* arg)
 {
     static_cast<cPS2GraphicsMan*>(arg)->RunDmaKickThread();
@@ -2260,7 +2260,7 @@ INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixPC20tMater
 #ifdef SKIP_ASM
 void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix)
 {
-    Render(instanceMatrix, materials->Materials[0]->Texture, textureMatrix);
+    Render(instanceMatrix, materials->Materials[0].m_pMaterial->Texture, textureMatrix);
 }
 #endif
 

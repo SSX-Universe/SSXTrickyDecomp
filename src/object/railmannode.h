@@ -7,6 +7,9 @@
 #include "ai/airefman.h"
 #include "object/nodereplay.h"
 #include "object/broadphasebox.h"
+#include "intersect/tree.h"
+#include "math/vector2.h"
+#include "object/materialrecord.h"
 #include "video/videostreamman.h"
 
 class cBoarder;
@@ -24,13 +27,6 @@ struct tParticleData {
     /* 0x4C */ float VelY;
     /* 0x50 */ float VelZ;
     /* 0x54 */ char Unknown54[0x78];
-};
-
-// Two floats with an empty constructor (probably a texture coordinate; SSX 3's t2Vector is not in vector.h yet).
-struct tUnknownVec2 {
-    tUnknownVec2() {}
-    /* 0x0 */ float Unknown0;
-    /* 0x4 */ float Unknown4;
 };
 
 // The words every script's node data starts with (descriptive name).
@@ -79,13 +75,10 @@ struct tRailResource {
 tRailResource* func_002609B0(cAIUnknownRefMan* man, int id);
 
 void func_00149198();
+void func_001458E0(); // loads the crowd's pictures and gives every crowd instance a random one
 
-// An entry of the table D_0031D4B8 (unnamed). Size 0x48.
-struct tUnknownEntry48 {
-    /* 0x00 */ short Unknown0;
-    /* 0x02 */ char Unknown02[0x46];
-};
-extern tUnknownEntry48 D_0031D4B8[16];
+// The crowd's 16 materials, one per picture of data/textures/crowd.ssh.
+extern tMaterialRecord D_0031D4B8[16];
 extern int D_0031D370;
 void func_00145AE8();
 
@@ -104,12 +97,12 @@ public:
 };
 
 // A cracked node's saved state, written to the replay as one block. Size 0x14.
-// What hits a node (descriptive names). Only what the nodes read is known.
-struct tNodeImpact {
-    /* 0x00 */ t4Vector Position;
-    /* 0x10 */ t4Vector Normal;
-    /* 0x20 */ t4Vector Direction;
-    /* 0x30 */ float Speed;
+// What hits a node (SSX 3's, with the PSP names).
+struct tCollideInfo {
+    /* 0x00 */ t4Vector Pos;
+    /* 0x10 */ t4Vector Direct;
+    /* 0x20 */ t4Vector Reflect;
+    /* 0x30 */ float Vel;
 };
 
 class cCrackedNodeState {
@@ -150,12 +143,12 @@ struct tMakeCrackedData : tMakeNodeData {
 
 class cCrackedNode : public cControllerNode, public cCrackedNodeState {
 public:
-    cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, const tNodeImpact* impact);
+    cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, const tCollideInfo* collide);
     cCrackedNode(const int bucket, cBxReplayFrame* data);
     virtual void update();
     virtual void func_0017DF00(); // SSX 3's render
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
-    void func_00145808(const tNodeImpact* impact);
+    void func_00145808(const tCollideInfo* collide);
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
     void expire(const bool runscript);
@@ -266,18 +259,127 @@ public:
 
 // A node that rolls an instance (RTTI: cRollerNodeState, cControllerNode; SSX 3's cRollerModifier is the nearest
 // class). Only what decompiled code uses is declared.
+t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // a += b, out of line
+t3Vector func_00102F80(const t3Vector& v, float scale);
+
+// A quaternion, real part first (PSP name; tBoarderQuaternion in ai/boarderhandler.h is the same thing).
+struct tquat {
+    tquat() {}
+    tquat(float w, float x, float y, float z)
+    {
+        W = w;
+        V.Vector.X = x;
+        V.Vector.Y = y;
+        V.Vector.Z = z;
+    }
+    tquat& operator=(const tquat& q)
+    {
+        V = q.V;
+        W = q.W;
+        return *this;
+    }
+    // Scales it to unit length, or makes it no rotation when it is all zero (PSP name).
+    void normalize()
+    {
+        float length = EA::Math::fSqrt(V.Vector.X * V.Vector.X + V.Vector.Y * V.Vector.Y + V.Vector.Z * V.Vector.Z + W * W);
+        if (length != 0.0f) {
+            float scale = 1.0f / length;
+            W *= scale;
+            V.Vector.X *= scale;
+            V.Vector.Y *= scale;
+            V.Vector.Z *= scale;
+        } else {
+            W = 1.0f;
+        }
+    }
+    // Turns it by an angle about a unit axis (PSP name).
+    inline void rotate(const t4Vector& axis, float angle);
+    // A vector rotated by it (PSP name).
+    t3Vector xform(const t3Vector& v) const
+    {
+        t3Vector cross = V % v;
+        t3Vector cross2 = V % cross;
+        return v + func_00102F80(cross, W + W) + func_00102F80(cross2, 2.0f);
+    }
+    // The rotation as a matrix, moved to offset (SSX 3's tquat::matrix and tPose::matrix).
+    void matrix(t4Matrix& m, const t4Vector& offset) const
+    {
+        m.Rows[3].Vector.X = 0.0f;
+        m.Rows[3].Vector.Y = 0.0f;
+        m.Rows[3].Vector.Z = 0.0f;
+        m.Rows[3].Vector.W = 1.0f;
+        m.Rows[3] = offset;
+        float x2 = V.Vector.X + V.Vector.X;
+        float y2 = V.Vector.Y + V.Vector.Y;
+        float z2 = V.Vector.Z + V.Vector.Z;
+        float xx = V.Vector.X * x2;
+        float xy = V.Vector.X * y2;
+        float xz = V.Vector.X * z2;
+        float yy = V.Vector.Y * y2;
+        float yz = V.Vector.Y * z2;
+        float zz = V.Vector.Z * z2;
+        float wx = W * x2;
+        float wy = W * y2;
+        float wz = W * z2;
+        m.Rows[0].Vector.X = 1.0f - yy - zz;
+        m.Rows[1].Vector.X = xy - wz;
+        m.Rows[2].Vector.X = xz + wy;
+        m.Rows[0].Vector.Y = xy + wz;
+        m.Rows[1].Vector.Y = 1.0f - xx - zz;
+        m.Rows[2].Vector.Y = yz - wx;
+        m.Rows[0].Vector.Z = xz - wy;
+        m.Rows[1].Vector.Z = yz + wx;
+        m.Rows[2].Vector.Z = 1.0f - xx - yy;
+        m.Rows[0].Vector.W = 0.0f;
+        m.Rows[1].Vector.W = 0.0f;
+        m.Rows[2].Vector.W = 0.0f;
+    }
+
+    /* 0x0 */ float W;
+    /* 0x4 */ t3Vector V;
+};
+tquat func_00102E80(const tquat& a, const tquat& b); // the product a * b
+void func_00250C10(float angle, float* sine, float* cosine);
+
+inline void tquat::rotate(const t4Vector& axis, float angle)
+{
+    float sine;
+    float cosine;
+    func_00250C10(angle * 0.5f, &sine, &cosine);
+    tquat rotation(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z);
+    *this = func_00102E80(*this, rotation);
+}
+
+// A position and a rotation (SSX 3 name).
+struct tPose {
+    tPose() {}
+    tPose(const t4Matrix& m); // 0x002504F0
+    tPose(const t4Vector& p, const tquat& q) : Q(q) { P = p; }
+    t4Matrix func_00250428() const; // as a matrix
+
+    /* 0x00 */ t4Vector P;
+    /* 0x10 */ tquat Q;
+};
+
 // A rigid body's saved state (RTTI name). Size 0x90.
 class cRigidBodyState {
 public:
     /* 0x00 */ int StateSize; // 0x90 when written
     /* 0x04 */ int StateMarker; // 0xDEADBF17 when written
-    /* 0x08 */ char BodyUnknown08[8];
-    /* 0x10 */ t4Vector BodyUnknown10;
-    /* 0x20 */ char BodyUnknown20[0x70];
+    /* 0x08 */ char BodyUnknown08[0x28];
+    /* 0x30 */ t4Vector Pos;
+    /* 0x40 */ tquat Q;
+    /* 0x50 */ t4Vector BodyUnknown50; // the velocity times the mass
+    /* 0x60 */ t4Vector BodyUnknown60; // the angular velocity times the inertia
+    /* 0x70 */ t4Vector Vel;
+    /* 0x80 */ t4Vector AngVel;
 };
 
 class cRigidBody : public cRigidBodyState {
 public:
+    void func_00110830(const t4Vector& offset); // moves the body
+    // The response to a hit at a point with a surface of the given normal; bounce and friction.
+    void func_00153EE8(float bounce, float friction, const t4Vector& point, const t4Vector& normal);
     void func_00154480(cBxReplayFrame* data); // writes the state
 };
 
@@ -291,18 +393,10 @@ public:
     /* 0x10 */ float StateUnknown10;
     /* 0x14 */ char StateUnknown14[0xC];
     /* 0x20 */ t4Vector StateUnknown20;
-    /* 0x30 */ char StateUnknown30[0x50];
+    /* 0x30 */ char StateUnknown30[0x40];
+    /* 0x70 */ t4Vector StateUnknown70; // the instance's origin from the body's centre
     /* 0x80 */ int StateUnknown80; // a flag
     /* 0x84 */ char StateUnknown84[0xC];
-};
-
-// Collision spheres (type name from its vtable symbol). Its vtable pointer is at 0; the size is what the roller node
-// has room for.
-class bxSphereTree {
-public:
-    ~bxSphereTree();
-
-    /* 0x000 */ char Unknown000[0x170];
 };
 
 class cRollerNode : public cControllerNode, public cRigidBody, public cRollerNodeState {
@@ -317,11 +411,17 @@ public:
     virtual void func_0013B7C0();
     void expire(const bool runscript);
     virtual void loseFocus();
+    tPose func_0013E6A0();                      // where the instance is
+    void func_0013ED30(const t4Vector& offset); // moves the body, its spheres and its box
+    void func_0013F330(cControllerNode* node);  // the hit with another instance
+    void func_0013F448(cBoarder* rider);        // set off by a rider, or by 0
     float func_00149E30();
     float func_00149E38();
     bxSphereTree* func_00149E40();
 
     /* 0x150 */ bxSphereTree Unknown150;
+    /* 0x2A0 */ t4Vector Unknown2A0;
+    /* 0x2B0 */ t4Vector Unknown2B0;
     /* 0x2C0 */ cBroadPhaseBox Unknown2C0;
 };
 
@@ -418,13 +518,14 @@ class cBoostNode : public cControllerNode, public cBoostNodeState {
 public:
     cBoostNode(const int bucket, const int type, tInstanceRecord* inst, tMakeBoostData* data);
     cBoostNode(const int bucket, cBxReplayFrame* data);
-    virtual void update();
     ~cBoostNode();
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
+    // The names of slots 27 to 29 are SSX 3's.
     virtual void applyBoost(cBoarder* rider);
     virtual void boostStart();
     virtual void boostEnd();
+    virtual void update();
 
     /* 0x70 */ cBroadPhaseBox Unknown70;
 };
@@ -435,8 +536,8 @@ public:
     /* 0x04 */ int StateMarker; // 0xDEADBF0D when written
     /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector StateUnknown10;
-    /* 0x20 */ float StateUnknown20;
-    /* 0x24 */ float StateUnknown24;
+    /* 0x20 */ float StateMaxSpeed;
+    /* 0x24 */ float StateDrag;
     /* 0x28 */ short StateUnknown28[6]; // Unknown114 of each rider when the node was made
     /* 0x34 */ short StateUnknown34[6]; // one for each rider
 };
@@ -488,10 +589,10 @@ public:
     virtual ~cRandomBoostNode();
     cRandomBoostNode(const int bucket, tInstanceRecord* inst, tMakeRandomBoostData* data);
     cRandomBoostNode(const int bucket, cBxReplayFrame* data);
-    virtual void applyBoost(cBoarder* rider);
     virtual void boostStart();
     virtual void boostEnd();
     void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void applyBoost(cBoarder* rider);
 };
 
 // Written to the replay after the node's own state: 0x18 bytes of an unnamed global.
@@ -520,10 +621,10 @@ public:
     virtual ~cTubeEndBoostNode();
     cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data);
     cTubeEndBoostNode(const int bucket, cBxReplayFrame* data);
-    virtual void applyBoost(cBoarder* rider);
     virtual void boostStart();
     virtual void boostEnd();
     void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void applyBoost(cBoarder* rider);
 };
 
 class cZBoostNodeState {
@@ -537,7 +638,7 @@ public:
     /* 0x28 */ char StateUnknown28[4];
     /* 0x2C */ float StateUnknown2C;
     /* 0x30 */ float StateUnknown30;
-    /* 0x34 */ char StateUnknown34[6];
+    /* 0x34 */ char StateUnknown34[6]; // whether each rider is being lifted
     /* 0x3A */ char StateUnknown3A[6];
 };
 
@@ -557,8 +658,8 @@ class cZBoostNode : public cControllerNode, public cZBoostNodeState {
 public:
     cZBoostNode(const int bucket, tInstanceRecord* inst, tMakeZBoostData* data);
     cZBoostNode(const int bucket, cBxReplayFrame* data);
-    virtual void update();
     ~cZBoostNode();
+    virtual void update();
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x70 */ cBroadPhaseBox Unknown70;
@@ -610,7 +711,7 @@ extern int D_0031D378[4][16]; // the materials of the four animations
 // The materials the crowd is drawn with, one for each block (descriptive name).
 struct tCrowdBoxMaterialBlock {
     /* 0x00 */ int NumMaterials;
-    /* 0x04 */ tUnknownEntry48* Materials[16];
+    /* 0x04 */ tMaterialRecord* Materials[16];
 };
 
 class cCrowdBoxNodeState {
@@ -632,9 +733,9 @@ struct tMakeCrowdBoxData {
 class cCrowdBoxNode : public cControllerNode, public cCrowdBoxNodeState {
 public:
     virtual ~cCrowdBoxNode();
+    virtual void update();
     cCrowdBoxNode(const int bucket, tInstanceRecord* inst, tMakeCrowdBoxData* data);
     cCrowdBoxNode(const int bucket, cBxReplayFrame* data);
-    virtual void update();
     void func_00145C00();
     void func_00145E08();
     void func_0017DF00();
@@ -649,30 +750,47 @@ class cMeshAnimNodeState {
 public:
     /* 0x00 */ int StateSize; // 0xC when written
     /* 0x04 */ int StateMarker; // 0xDEADBF10 when written
-    /* 0x08 */ int StateUnknown08;
+    /* 0x08 */ int StateLife; // ticks left (SSX 3's Life, in seconds there)
 };
-
+// What a script asks for to throw an instance's meshes about (SSX 3 names).
+struct tMakeMeshAnimData {
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Type;
+    /* 0x10 */ float Drag;
+    /* 0x14 */ float Life; // seconds
+    /* 0x18 */ float VelX;
+    /* 0x1C */ float VelY;
+    /* 0x20 */ float VelZ;
+    /* 0x24 */ float DisperseX;
+    /* 0x28 */ float DisperseY;
+    /* 0x2C */ float DisperseZ;
+    /* 0x30 */ float VelScale;
+};
+// SSX 3's names, but for the last members.
 class cMeshAnimNode : public cControllerNode, public cMeshAnimNodeState {
 public:
+    cMeshAnimNode(const int bucket, tInstanceRecord* inst, tMakeMeshAnimData* data, const tCollideInfo* collide,
+                  cControllerNode* parent);
     cMeshAnimNode(const int bucket, cBxReplayFrame* data);
-    virtual void update();
     virtual ~cMeshAnimNode();
+    virtual void update();
     virtual void func_0017DF00(); // SSX 3's render
     void loseFocus();
     void writeToReplayFrame(cBxReplayFrame* data);
+    void init();
 
-    // As in SSX 3's cMeshAnimNode: per-mesh arrays of 24 (rotations, axes, angles, positions, velocities).
-    /* 0x040 */ t4Vector Unknown40[24];
-    /* 0x1C0 */ t4Vector Unknown1C0[24];
-    /* 0x340 */ float Unknown340[24];
-    /* 0x3A0 */ t4Vector Unknown3A0;
-    /* 0x3B0 */ t4Vector Unknown3B0;
-    /* 0x3C0 */ t4Vector Unknown3C0[24];
-    /* 0x540 */ t4Vector Unknown540[24];
-    /* 0x6C0 */ char* Unknown6C0; // an array it frees
-    /* 0x6C4 */ int Unknown6C4;
-    /* 0x6C8 */ int Unknown6C8;
-    /* 0x6CC */ int Unknown6CC;
+    /* 0x038 */ tquat Qrot[24]; // per-mesh rotations
+    /* 0x1C0 */ t4Vector Axis[24];
+    /* 0x340 */ float Angle[24];
+    /* 0x3A0 */ t4Vector Disperse;
+    /* 0x3B0 */ t4Vector InitVel;
+    /* 0x3C0 */ t4Vector Pos[24];
+    /* 0x540 */ t4Vector Vel[24];
+    /* 0x6C0 */ t4Matrix* Unknown6C0; // an array it frees; its first position is where the light is taken
+    /* 0x6C4 */ int Type;
+    /* 0x6C8 */ float Drag;
+    /* 0x6CC */ int Unknown6CC; // whether the meshes still move and draw
+    /* 0x6D0 */ int Unknown6D0; // set once it has been in view; always drawn from then on
 };
 
 class cTrickTriggerNodeState {
@@ -698,8 +816,8 @@ class cTrickTriggerNode : public cControllerNode, public cTrickTriggerNodeState 
 public:
     cTrickTriggerNode(const int bucket, tInstanceRecord* inst, tMakeTrickTriggerData* data, cBoarder* rider);
     cTrickTriggerNode(const int bucket, cBxReplayFrame* data);
-    virtual void update();
     ~cTrickTriggerNode();
+    virtual void update();
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x4C */ cBoarder* Unknown4C; // the rider
@@ -758,14 +876,15 @@ struct tMakeFenceData : tMakeNodeData {
 class cFenceNode : public cControllerNode, public cFenceNodeState {
 public:
     virtual ~cFenceNode();
+    cFenceNode(const int bucket, tInstanceRecord* inst, tMakeFenceData* data, const tCollideInfo* collide);
     cFenceNode(const int bucket, tInstanceRecord* inst, tMakeFenceData* data, bool next, float force);
     cFenceNode(const int bucket, cBxReplayFrame* data);
-    void func_00143FF8();
+    void setupFence();
     void update();
     void makeNeighbour(tInstanceRecord* pInst, bool bNext);
     void neighbourCollide(bool bNext, float force);
     void updateGrid();
-    virtual void func_0017DF00(); // SSX 3's render
+    void func_0017DF00();
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     void setForce(float force);
     void writeToReplayFrame(cBxReplayFrame* data);
@@ -775,9 +894,9 @@ public:
     /* 0x50 */ tMakeFenceData* FenceData;
     /* 0x54 */ cGridMesh* GridMesh;
     /* 0x58 */ t3Vector Unknown58[16]; // the grid's vertices (SSX 3's Verts)
-    /* 0x118 */ tUnknownVec2 Unknown118[16]; // probably the grid's texture coordinates
-    /* 0x198 */ t3Vector Unknown198; // the grid's colour
-    /* 0x1A4 */ t3Vector Unknown1A4;
+    /* 0x118 */ t2Vector Unknown118[16]; // the grid's texture coordinates
+    /* 0x198 */ t3Vector Unknown198; // the grid's normal
+    /* 0x1A4 */ t3Vector Unknown1A4; // the scale it is drawn with
     /* 0x1B0 */ tInstanceRecord* NextInstance;
     /* 0x1B4 */ tInstanceRecord* PrevInstance;
 };
@@ -790,7 +909,13 @@ public:
     /* 0x08 */ int StateUnknown08;
 };
 
-struct tMakeFlagData;
+// What a script asks for to make a flag (SSX 3 naming style, as tMakeFenceData).
+struct tMakeFlagData : tMakeNodeData {
+    /* 0x0C */ int Type;
+    /* 0x10 */ float Unknown10; // waves per second; -1 for a random value
+    /* 0x14 */ float Unknown14; // the wave's height; -1 for a random value
+    /* 0x18 */ float Time; // in seconds
+};
 
 class cFlagNode : public cControllerNode, public cFlagNodeState {
 public:
@@ -798,19 +923,20 @@ public:
     cFlagNode(const int bucket, tInstanceRecord* inst, tMakeFlagData* data);
     cFlagNode(const int bucket, cBxReplayFrame* data);
     void update();
-    virtual void func_0017DF00(); // SSX 3's render
     void func_00144938();
     void func_00144EC8(); // moves the grid
+    void func_0017DF00();
     void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x38 */ int Unknown38;
+    /* 0x38 */ int Unknown38; // from the script data: 0 when the first column is the fixed one
     /* 0x3C */ float Unknown3C; // added to 0x44 every update
     /* 0x40 */ float Unknown40;
     /* 0x44 */ float Unknown44; // wraps at 1
     /* 0x48 */ tMakeFlagData* FlagData;
     /* 0x4C */ cGridMesh* GridMesh;
     /* 0x50 */ t3Vector Unknown50[16]; // the grid's vertices
-    /* 0x110 */ tUnknownVec2 Unknown110[16]; // probably the grid's texture coordinates
+    /* 0x110 */ t2Vector Unknown110[16]; // the grid's texture coordinates
+    /* 0x190 */ t3Vector Unknown190; // the scale it is drawn with
 };
 
 // A UV scroll node's saved state. Size 0x24.
@@ -820,9 +946,9 @@ public:
     /* 0x04 */ int StateMarker; // 0xDEADBF22 when written
     /* 0x08 */ int StateUnknown08;
     /* 0x0C */ int StateUnknown0C;
-    /* 0x10 */ tUnknownVec2 UVOffset; // set by signals 5 and 6 (SSX 3's cUVScrollModifier::UV)
-    /* 0x18 */ int StateUnknown18;
-    /* 0x1C */ int StateUnknown1C;
+    /* 0x10 */ t2Vector UVOffset; // set by signals 5 and 6 (SSX 3's cUVScrollModifier::UV)
+    /* 0x18 */ float StateUnknown18; // seconds since it last started or stopped
+    /* 0x1C */ int StateUnknown1C; // whether it is scrolling
     /* 0x20 */ int StateUnknown20;
 };
 
@@ -851,9 +977,9 @@ class cUVScrollNode : public cControllerNode, public cUVScrollNodeState {
 public:
     cUVScrollNode(const int bucket, const int type, tInstanceRecord* inst, tMakeUVScrollData* data);
     cUVScrollNode(const int bucket, cBxReplayFrame* data);
-    virtual void update();
     virtual ~cUVScrollNode();
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    virtual void update();
     void func_001421A8();
     void func_00142220();
     void func_0017DF00();
@@ -862,8 +988,7 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x50 */ tMakeUVScrollData* Unknown50;
-    /* 0x54 */ float ScrollU; // taken from the script data; set by signal 1 (SSX 3's UVScroll)
-    /* 0x58 */ float ScrollV; // signal 2
+    /* 0x54 */ t2Vector UVScroll; // SSX 3's name; from the script data, then set by signals 1 and 2
     /* 0x5C */ float TimeOn; // signal 3
     /* 0x60 */ float TimeOff; // signal 4
     /* 0x64 */ int Unknown64; // a count taken over the instance's meshes
