@@ -1341,7 +1341,6 @@ void cFE3DStateVenueSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029C010__18cFE3DStateVenueSelP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cFE3DStateVenueSel::func_0029C010(cFE3DWidget* widget)
 {
     int track = D_003A8AF0[widget->ID];

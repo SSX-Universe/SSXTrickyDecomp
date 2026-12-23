@@ -307,7 +307,6 @@ cBoarder* cBXAudio::GetFocusRider(int viewport)
 
 INCLUDE_ASM("sound/bxaudio", func_0020EE58__8cBXAudioif);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // The audio system's update: the ducking for a playing stream, the tunnel and wind sounds, then the state's own work.
 void cBXAudio::func_0020EE58(int a, float b)
 {
