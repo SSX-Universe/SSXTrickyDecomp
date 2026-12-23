@@ -85,7 +85,7 @@ INCLUDE_ASM("fe/fe3dcharacter", func_00266208__14cFE3DCharacter);
 // Fills in what the boarder is loaded with from the rider and the looks.
 void cFE3DCharacter::func_00266208()
 {
-    const tBoardInfo* board = &D_00332148[Unknown0B0][Unknown158];
+    const tBoardInfo* board = &gBoardInfo[Unknown0B0][Unknown158];
     Unknown0A8->Unknown40 = static_cast<tEntryValue>(0);
     Unknown0A8->Unknown44 = board->Unknown08;
     Unknown0A8->Unknown48 = D_0032B390.func_0016B1D0(Unknown0B0, Unknown158);
@@ -93,7 +93,7 @@ void cFE3DCharacter::func_00266208()
     Unknown0A8->Unknown4C = D_0032B390.func_0016B1F8(Unknown0B0, Unknown159);
     Unknown0A8->Unknown58 = D_0032B390.func_0016B270(Unknown0B0, 0);
     Unknown0A8->Unknown54 = D_0032B390.func_0016B248(Unknown0B0, 0);
-    const tAIUnknown331EA8* rider = &D_00331EA8[Unknown0B0];
+    const tAIUnknown331EA8* rider = &gRiderRecords[Unknown0B0];
     Unknown0A8->Unknown38 = rider->Unknown00;
     Unknown0A8->Unknown60 = rider->Unknown24;
     Unknown0A8->Unknown3C = rider->Unknown00;

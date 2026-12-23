@@ -1094,8 +1094,8 @@ INCLUDE_ASM("_Unknown/tu_001551C0", evTakeoff__14cAIUnknown5820iiii);
 float cAIUnknown5820::evTakeoff(int arg1, int rail, int arg3, int arg4)
 {
     if (func_00157C50()) {
-        D_00343050->Unknown6E04 = 1;
-        D_00343050->Unknown6E00 = 0;
+        gpBXAudio->Unknown6E04 = 1;
+        gpBXAudio->Unknown6E00 = 0;
     }
     float score = 0.0f;
     if (Unknown20) {
@@ -1396,9 +1396,9 @@ void cAIUnknown5820::addTrick(const tTrickNameDef* trick, int arg)
     gGenTrickName(LastTrickName, trick);
     if (func_00157C50()) {
         if (arg && D_0032DE8C != 6) {
-            func_002333E0(D_00343050, Rider);
+            func_002333E0(gpBXAudio, Rider);
         } else {
-            D_00343050->SayTrick(Rider, trick, getCurTrickPointsWithMult());
+            gpBXAudio->SayTrick(Rider, trick, getCurTrickPointsWithMult());
         }
     }
     if (arg) {
@@ -1518,7 +1518,7 @@ void cAIUnknown5820::addHUDfx(int type, int value, int arg, float duration)
         }
     }
     Events[index].set(type, value, arg, duration);
-    func_00233220(D_00343050, Rider, type, value);
+    func_00233220(gpBXAudio, Rider, type, value);
 }
 #endif
 
@@ -1705,7 +1705,7 @@ void cAIUnknown5820::checkTrickGoals(const tTrickNameDef* trick)
     }
     if (found) {
         addHUDfx(17, 0, 0, 1.2f);
-        D_00343050->func_002190F0();
+        gpBXAudio->func_002190F0();
     }
 }
 #endif

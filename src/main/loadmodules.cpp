@@ -33,7 +33,7 @@ inline cUnknownTextTable* getTexts()
 // Descriptive name: getRiderName.
 inline const char* getRiderName(int rider)
 {
-    const tAIUnknown331EA8* entry = &D_00331EA8[rider];
+    const tAIUnknown331EA8* entry = &gRiderRecords[rider];
     return entry->Unknown04;
 }
 
@@ -71,7 +71,7 @@ void func_00243B88(int time, unsigned short* out)
     } else if (time < 0) {
         formatText(out, LOCALE_getstr(getTexts(), 0x18C));
     } else if (time > 359999) {
-        func_0017CCB8(out, "59:59.99");
+        widenText(out, "59:59.99");
     } else {
         int seconds = time / 100;
         time %= 100;
@@ -385,8 +385,8 @@ void cFlakeSpinnerLoad::drawBorder(tSpinnerSlot* slots)
     D_00337FE8.setColour(white);
     graphics->SetDrawLayer(5);
     float height = slots[3].ScaleY;
-    func_001FC728(&slots[3], 0.0f, 480.0f - height - 80.0f + 18.0f, 700.0f, height + height, 0, 6.0f, 1.0f);
-    func_001FC728(&slots[3], -57.0f, -76.0f, 700.0f, height + height, 2, 6.0f, 1.0f);
+    drawPictureTiled(&slots[3], 0.0f, 480.0f - height - 80.0f + 18.0f, 700.0f, height + height, 0, 6.0f, 1.0f);
+    drawPictureTiled(&slots[3], -57.0f, -76.0f, 700.0f, height + height, 2, 6.0f, 1.0f);
 }
 #endif
 
@@ -441,7 +441,7 @@ void cFlakeSpinnerLoad::drawFlake(float x, float value)
     D_00337FE8.Colour.R = 1.0f;
     D_00337FE8.Colour.G = 1.0f;
     D_00337FE8.Colour.B = 1.0f;
-    func_001FC178(&Slot, x, 420.5f, width, 45.0f, 0);
+    drawPictureSized(&Slot, x, 420.5f, width, 45.0f, 0);
 }
 #endif
 
@@ -602,7 +602,7 @@ INCLUDE_ASM("main/loadmodules", _$_12c1PTrackLoad);
 #ifdef SKIP_ASM
 c1PTrackLoad::~c1PTrackLoad()
 {
-    D_00343050->UnloadLoadingScreenBank();
+    gpBXAudio->UnloadLoadingScreenBank();
 }
 #endif
 
@@ -730,7 +730,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__12c1PTrackLoad);
 #ifdef SKIP_ASM
 void c1PTrackLoad::unknownSlot9()
 {
-    D_00343050->LoadLoadingScreenBank();
+    gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     UnknownE24 = false;
@@ -971,7 +971,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__12c1PTrackLoad);
 #ifdef SKIP_ASM
 int c1PTrackLoad::unknownSlot10()
 {
-    if (D_00343050->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
         UnknownE24 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -1038,7 +1038,7 @@ void c1PTrackLoad::func_00246700()
     copyText(Texts[12], D_0032B390.func_0016B3F8(getLoadTrack()));
     copyText(Texts[13], D_0032B390.func_0016B4C0(getLoadTrack()));
     copyText(Texts[14], D_0032B390.func_0016B588(getLoadTrack()));
-    func_0017CCB8(Texts[15], getRiderName(rider));
+    widenText(Texts[15], getRiderName(rider));
     copyText(Texts[16], D_0032B390.getRankText(D_0032B390.getSlotId(0)));
     int level = getLevel(0);
     if (level == 6) {
@@ -1060,23 +1060,23 @@ void c1PTrackLoad::func_00246700()
         copyText(Texts[18], LOCALE_getstr(getTexts(), 0x132));
         break;
     }
-    Unknown40C.addRecord(1, 1, 2, 0, 0, func_0017CC48(Texts[0]));
+    Unknown40C.addRecord(1, 1, 2, 0, 0, textLength(Texts[0]));
     Unknown40C.addRecord(2, 1, 70, 3, 0, 1000);
     Unknown40C.addRecord(19, 1, 1, 0, 0, 130);
     Unknown40C.addRecord(4, 1, 70, 3, 0, 1000);
-    Unknown40C.addRecord(17, 1, 2, 0, 0, func_0017CC48(Texts[18]) + 60);
-    Unknown40C.addRecord(5, 2, 2, 0, 0, func_0017CC48(Texts[2]));
+    Unknown40C.addRecord(17, 1, 2, 0, 0, textLength(Texts[18]) + 60);
+    Unknown40C.addRecord(5, 2, 2, 0, 0, textLength(Texts[2]));
     Unknown40C.addRecord(6, 2, 60, 3, 0, 1000);
     Unknown40C.addRecord(7, 3, 50, 2, 400, 1000);
     Unknown40C.addRecord(8, 3, 70, 3, 0, 1000);
-    Unknown40C.addRecord(9, 3, 2, 0, 0, func_0017CC48(Texts[11]) + 20);
-    Unknown40C.addRecord(10, 4, 2, 0, 0, func_0017CC48(Texts[12]) + 20);
-    Unknown40C.addRecord(11, 5, 2, 0, 0, func_0017CC48(Texts[13]) + 20);
-    Unknown40C.addRecord(12, 6, 2, 0, 0, func_0017CC48(Texts[14]) + 20);
+    Unknown40C.addRecord(9, 3, 2, 0, 0, textLength(Texts[11]) + 20);
+    Unknown40C.addRecord(10, 4, 2, 0, 0, textLength(Texts[12]) + 20);
+    Unknown40C.addRecord(11, 5, 2, 0, 0, textLength(Texts[13]) + 20);
+    Unknown40C.addRecord(12, 6, 2, 0, 0, textLength(Texts[14]) + 20);
     Unknown40C.addRecord(13, 7, 50, 3, 0, 1000);
-    Unknown40C.addRecord(14, 7, 2, 0, 0, func_0017CC48(Texts[15]) + 20);
-    Unknown40C.addRecord(15, 8, 2, 0, 0, func_0017CC48(Texts[16]) + 20);
-    Unknown40C.addRecord(16, 9, 2, 0, 0, func_0017CC48(Texts[17]) + 20);
+    Unknown40C.addRecord(14, 7, 2, 0, 0, textLength(Texts[15]) + 20);
+    Unknown40C.addRecord(15, 8, 2, 0, 0, textLength(Texts[16]) + 20);
+    Unknown40C.addRecord(16, 9, 2, 0, 0, textLength(Texts[17]) + 20);
 }
 #endif
 
@@ -1084,7 +1084,7 @@ INCLUDE_ASM("main/loadmodules", func_00182060__12c1PTrackLoad);
 #ifdef SKIP_ASM
 void c1PTrackLoad::func_00182060()
 {
-    D_00343050->func_00214910(1);
+    gpBXAudio->func_00214910(1);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -1108,7 +1108,7 @@ void c1PTrackLoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        D_00343050->func_00214D10(1);
+        gpBXAudio->func_00214D10(1);
     }
 }
 #endif
@@ -1244,7 +1244,7 @@ INCLUDE_ASM("main/loadmodules", _$_12c2PTrackLoad);
 #ifdef SKIP_ASM
 c2PTrackLoad::~c2PTrackLoad()
 {
-    D_00343050->UnloadLoadingScreenBank();
+    gpBXAudio->UnloadLoadingScreenBank();
 }
 #endif
 
@@ -1252,7 +1252,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__12c2PTrackLoad);
 #ifdef SKIP_ASM
 void c2PTrackLoad::unknownSlot9()
 {
-    D_00343050->LoadLoadingScreenBank();
+    gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     Unknown40C = false;
@@ -1278,7 +1278,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__12c2PTrackLoad);
 #ifdef SKIP_ASM
 int c2PTrackLoad::unknownSlot10()
 {
-    if (D_00343050->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
         Unknown40C = true;
         setSpinnerSlots(this, Unknown04);
         Unknown04->copyPicture(0xC7, 0x11);
@@ -1347,8 +1347,8 @@ void c2PTrackLoad::func_002485F8()
     }
     int rider0 = D_0032B390.getRiderId(D_0032B390.getSlotId(0));
     int rider1 = D_0032B390.getRiderId(D_0032B390.getSlotId(1));
-    func_0017CCB8(Texts[8], getRiderName(rider0));
-    func_0017CCB8(Texts[9], getRiderName(rider1));
+    widenText(Texts[8], getRiderName(rider0));
+    widenText(Texts[9], getRiderName(rider1));
     copyText(Texts[2], LOCALE_getstr(getTexts(), 0x120));
     copyText(Texts[7], LOCALE_getstr(getTexts(), 0x123));
     copyText(Texts[3], LOCALE_getstr(getTexts(), gTwoPlayerLoadTexts[0]));
@@ -1376,7 +1376,7 @@ INCLUDE_ASM("main/loadmodules", func_00182060__12c2PTrackLoad);
 #ifdef SKIP_ASM
 void c2PTrackLoad::func_00182060()
 {
-    D_00343050->func_00214910(1);
+    gpBXAudio->func_00214910(1);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -1399,7 +1399,7 @@ void c2PTrackLoad::unknownSlot5()
 {
     cFlakeSpinnerLoad::unknownSlot5();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        D_00343050->func_00214D10(1);
+        gpBXAudio->func_00214D10(1);
     }
 }
 #endif
@@ -1533,7 +1533,7 @@ INCLUDE_ASM("main/loadmodules", _$_9c1PFELoad);
 #ifdef SKIP_ASM
 c1PFELoad::~c1PFELoad()
 {
-    D_00343050->UnloadLoadingScreenBank();
+    gpBXAudio->UnloadLoadingScreenBank();
 }
 #endif
 
@@ -1541,7 +1541,7 @@ INCLUDE_ASM("main/loadmodules", func_00182060__9c1PFELoad);
 #ifdef SKIP_ASM
 void c1PFELoad::func_00182060()
 {
-    D_00343050->func_00214910(0);
+    gpBXAudio->func_00214910(0);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -1550,7 +1550,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__9c1PFELoad);
 #ifdef SKIP_ASM
 void c1PFELoad::unknownSlot9()
 {
-    D_00343050->LoadLoadingScreenBank();
+    gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     UnknownF14 = false;
@@ -1561,7 +1561,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__9c1PFELoad);
 #ifdef SKIP_ASM
 int c1PFELoad::unknownSlot10()
 {
-    if (D_00343050->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
         UnknownF14 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -1621,7 +1621,7 @@ void c1PFELoad::func_0024A188()
     copyText(Texts[10], LOCALE_getstr(getTexts(), 0x129));
     copyText(Texts[11], LOCALE_getstr(getTexts(), 0x12A));
     copyText(Texts[12], LOCALE_getstr(getTexts(), 0x12B));
-    func_0017CCB8(Texts[13], getRiderName(rider));
+    widenText(Texts[13], getRiderName(rider));
     copyText(Texts[14], D_0032B390.getRankText(D_0032B390.getSlotId(0)));
     int level0 = getLevel(0);
     if (level0 == 6) {
@@ -1636,20 +1636,20 @@ void c1PFELoad::func_0024A188()
     func_00243B88(EA::Math::floatToInt(record->Unknown5C * 100.0f), Texts[20]);
     func_00243B88(EA::Math::floatToInt(record->Unknown60 * 100.0f), Texts[21]);
     func_00243B88(EA::Math::floatToInt(record->Unknown64 * 100.0f), Texts[22]);
-    Unknown40C.addRecord(1, 1, 1, 0, 0, func_0017CC48(Texts[0]));
-    Unknown40C.addRecord(2, 2, 1, 0, 0, func_0017CC48(Texts[1]));
-    Unknown40C.addRecord(3, 3, 1, 0, 0, func_0017CC48(Texts[2]));
+    Unknown40C.addRecord(1, 1, 1, 0, 0, textLength(Texts[0]));
+    Unknown40C.addRecord(2, 2, 1, 0, 0, textLength(Texts[1]));
+    Unknown40C.addRecord(3, 3, 1, 0, 0, textLength(Texts[2]));
     Unknown40C.addRecord(4, 4, 70, 3, 0, 1000);
-    Unknown40C.addRecord(5, 4, 1, 0, 0, func_0017CC48(Texts[13]) + 8);
-    Unknown40C.addRecord(6, 5, 1, 0, 0, func_0017CC48(Texts[15]) + 8);
-    Unknown40C.addRecord(7, 6, 1, 0, 0, func_0017CC48(Texts[14]) + 8);
-    Unknown40C.addRecord(8, 7, 1, 0, 0, func_0017CC48(Texts[16]) + 8);
-    Unknown40C.addRecord(9, 8, 1, 0, 0, func_0017CC48(Texts[17]) + 8);
-    Unknown40C.addRecord(10, 9, 1, 0, 0, func_0017CC48(Texts[18]) + 8);
-    Unknown40C.addRecord(11, 10, 1, 0, 0, func_0017CC48(Texts[19]) + 8);
-    Unknown40C.addRecord(12, 11, 1, 0, 0, func_0017CC48(Texts[20]) + 8);
-    Unknown40C.addRecord(13, 12, 1, 0, 0, func_0017CC48(Texts[21]) + 8);
-    Unknown40C.addRecord(14, 13, 1, 0, 0, func_0017CC48(Texts[22]) + 60);
+    Unknown40C.addRecord(5, 4, 1, 0, 0, textLength(Texts[13]) + 8);
+    Unknown40C.addRecord(6, 5, 1, 0, 0, textLength(Texts[15]) + 8);
+    Unknown40C.addRecord(7, 6, 1, 0, 0, textLength(Texts[14]) + 8);
+    Unknown40C.addRecord(8, 7, 1, 0, 0, textLength(Texts[16]) + 8);
+    Unknown40C.addRecord(9, 8, 1, 0, 0, textLength(Texts[17]) + 8);
+    Unknown40C.addRecord(10, 9, 1, 0, 0, textLength(Texts[18]) + 8);
+    Unknown40C.addRecord(11, 10, 1, 0, 0, textLength(Texts[19]) + 8);
+    Unknown40C.addRecord(12, 11, 1, 0, 0, textLength(Texts[20]) + 8);
+    Unknown40C.addRecord(13, 12, 1, 0, 0, textLength(Texts[21]) + 8);
+    Unknown40C.addRecord(14, 13, 1, 0, 0, textLength(Texts[22]) + 60);
 }
 #endif
 
@@ -1660,7 +1660,7 @@ void c1PFELoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        D_00343050->func_00214D10(0);
+        gpBXAudio->func_00214D10(0);
     }
 }
 #endif
@@ -1760,7 +1760,7 @@ INCLUDE_ASM("main/loadmodules", _$_9c2PFELoad);
 #ifdef SKIP_ASM
 c2PFELoad::~c2PFELoad()
 {
-    D_00343050->UnloadLoadingScreenBank();
+    gpBXAudio->UnloadLoadingScreenBank();
 }
 #endif
 
@@ -1768,7 +1768,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__9c2PFELoad);
 #ifdef SKIP_ASM
 void c2PFELoad::unknownSlot9()
 {
-    D_00343050->LoadLoadingScreenBank();
+    gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     Unknown116C = false;
@@ -1794,7 +1794,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__9c2PFELoad);
 #ifdef SKIP_ASM
 int c2PFELoad::unknownSlot10()
 {
-    if (D_00343050->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
         Unknown116C = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -1807,7 +1807,7 @@ INCLUDE_ASM("main/loadmodules", func_00182060__9c2PFELoad);
 #ifdef SKIP_ASM
 void c2PFELoad::func_00182060()
 {
-    D_00343050->func_00214910(0);
+    gpBXAudio->func_00214910(0);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -1873,7 +1873,7 @@ void c2PFELoad::func_0024BBD0()
     copyText(Texts[10], LOCALE_getstr(getTexts(), 0x129));
     copyText(Texts[11], LOCALE_getstr(getTexts(), 0x12A));
     copyText(Texts[12], LOCALE_getstr(getTexts(), 0x12B));
-    func_0017CCB8(Texts[13], getRiderName(rider0));
+    widenText(Texts[13], getRiderName(rider0));
     copyText(Texts[14], D_0032B390.getRankText(D_0032B390.getSlotId(0)));
     int level0 = getLevel(0);
     if (level0 == 6) {
@@ -1888,7 +1888,7 @@ void c2PFELoad::func_0024BBD0()
     func_00243B88(EA::Math::floatToInt(record0->Unknown5C * 100.0f), Texts[20]);
     func_00243B88(EA::Math::floatToInt(record0->Unknown60 * 100.0f), Texts[21]);
     func_00243B88(EA::Math::floatToInt(record0->Unknown64 * 100.0f), Texts[22]);
-    func_0017CCB8(Texts[23], getRiderName(rider1));
+    widenText(Texts[23], getRiderName(rider1));
     copyText(Texts[24], D_0032B390.getRankText(D_0032B390.getSlotId(1)));
     int level1 = getLevel(1);
     if (level1 == 6) {
@@ -1913,7 +1913,7 @@ void c2PFELoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        D_00343050->func_00214D10(0);
+        gpBXAudio->func_00214D10(0);
     }
 }
 #endif
@@ -2014,7 +2014,7 @@ INCLUDE_ASM("main/loadmodules", _$_15cFELoadFromQuit);
 #ifdef SKIP_ASM
 cFELoadFromQuit::~cFELoadFromQuit()
 {
-    D_00343050->UnloadLoadingScreenBank();
+    gpBXAudio->UnloadLoadingScreenBank();
 }
 #endif
 
@@ -2022,7 +2022,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 void cFELoadFromQuit::unknownSlot9()
 {
-    D_00343050->LoadLoadingScreenBank();
+    gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     Unknown1E60 = false;
@@ -2033,7 +2033,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 int cFELoadFromQuit::unknownSlot10()
 {
-    if (D_00343050->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
         Unknown1E60 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -2046,7 +2046,7 @@ INCLUDE_ASM("main/loadmodules", func_00182060__15cFELoadFromQuit);
 #ifdef SKIP_ASM
 void cFELoadFromQuit::func_00182060()
 {
-    D_00343050->func_00214910(0);
+    gpBXAudio->func_00214910(0);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -2072,9 +2072,9 @@ void cFELoadFromQuit::func_0024D1A0()
             } while (Unknown1B4C == 17);
         }
     }
-    Unknown40C.addRecord(1, 1, 2, 0, 0, func_0017CC48(Texts[0]));
-    Unknown40C.addRecord(2, 2, 1, 0, 0, func_0017CC48(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xCFF)));
-    Unknown40C.addRecord(3, 3, 1, 0, 0, func_0017CC48(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xD00)));
+    Unknown40C.addRecord(1, 1, 2, 0, 0, textLength(Texts[0]));
+    Unknown40C.addRecord(2, 2, 1, 0, 0, textLength(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xCFF)));
+    Unknown40C.addRecord(3, 3, 1, 0, 0, textLength(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xD00)));
 }
 #endif
 
@@ -2085,7 +2085,7 @@ void cFELoadFromQuit::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        D_00343050->func_00214D10(0);
+        gpBXAudio->func_00214D10(0);
     }
 }
 #endif
@@ -2167,7 +2167,7 @@ INCLUDE_ASM("main/loadmodules", _$_18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 cTrickTutorialLoad::~cTrickTutorialLoad()
 {
-    D_00343050->UnloadLoadingScreenBank();
+    gpBXAudio->UnloadLoadingScreenBank();
 }
 #endif
 
@@ -2175,7 +2175,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 void cTrickTutorialLoad::unknownSlot9()
 {
-    D_00343050->LoadLoadingScreenBank();
+    gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     Unknown9EC = false;
@@ -2186,7 +2186,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 int cTrickTutorialLoad::unknownSlot10()
 {
-    if (D_00343050->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
         Unknown9EC = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -2199,7 +2199,7 @@ INCLUDE_ASM("main/loadmodules", func_00182060__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 void cTrickTutorialLoad::func_00182060()
 {
-    D_00343050->func_00214910(1);
+    gpBXAudio->func_00214910(1);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -2219,7 +2219,7 @@ void cTrickTutorialLoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 >= 8) {
-        D_00343050->func_00214D10(1);
+        gpBXAudio->func_00214D10(1);
     }
 }
 #endif
@@ -2308,7 +2308,7 @@ INCLUDE_ASM("main/loadmodules", _$_17cRiderRankingLoad);
 #ifdef SKIP_ASM
 cRiderRankingLoad::~cRiderRankingLoad()
 {
-    D_00343050->UnloadLoadingScreenBank();
+    gpBXAudio->UnloadLoadingScreenBank();
 }
 #endif
 
@@ -2316,7 +2316,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 void cRiderRankingLoad::unknownSlot9()
 {
-    D_00343050->LoadLoadingScreenBank();
+    gpBXAudio->LoadLoadingScreenBank();
     Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     UnknownD70 = false;
@@ -2338,7 +2338,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot10__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 int cRiderRankingLoad::unknownSlot10()
 {
-    if (D_00343050->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
+    if (gpBXAudio->IsLoadingScreenBankLoaded() && func_001F9D28(Unknown04)) {
         UnknownD70 = true;
         setSpinnerSlots(this, Unknown04);
         return 1;
@@ -2351,7 +2351,7 @@ INCLUDE_ASM("main/loadmodules", func_00182060__17cRiderRankingLoad);
 #ifdef SKIP_ASM
 void cRiderRankingLoad::func_00182060()
 {
-    D_00343050->func_00214910(0);
+    gpBXAudio->func_00214910(0);
     cFlakeSpinnerLoad::func_00182060();
 }
 #endif
@@ -2380,8 +2380,8 @@ void cRiderRankingLoad::func_0024F520()
     copyText(Text2, LOCALE_getstr(getTexts(), 0xD2C));
     copyText(Text3, D_0032B390.getRankText(D_0032B390.getSlotId(0)));
     copyText(Text4, LOCALE_getstr(getTexts(), 0xD2D));
-    const tBoardInfo* info = &D_00332148[rider][board];
-    func_0017CCB8(Text5, info->Unknown00);
+    const tBoardInfo* info = &gBoardInfo[rider][board];
+    widenText(Text5, info->Unknown00);
     copyText(Text6, LOCALE_getstr(getTexts(), 0xD2E));
     if (info->Unknown08 == 0) {
         copyText(Text7, LOCALE_getstr(getTexts(), 0x81));
@@ -2390,11 +2390,11 @@ void cRiderRankingLoad::func_0024F520()
     } else if (info->Unknown08 == 2) {
         copyText(Text7, LOCALE_getstr(getTexts(), 0x79));
     }
-    Unknown40C.addRecord(1, 1, 2, 0, 0, func_0017CC48(Text0));
-    Unknown40C.addRecord(2, 2, 1, 0, 0, func_0017CC48(Text1));
-    Unknown40C.addRecord(3, 3, 2, 0, 0, func_0017CC48(Text3) + 4);
-    Unknown40C.addRecord(4, 4, 2, 0, 0, func_0017CC48(Text5) + 4);
-    Unknown40C.addRecord(5, 5, 2, 0, 0, func_0017CC48(Text7) + 4);
+    Unknown40C.addRecord(1, 1, 2, 0, 0, textLength(Text0));
+    Unknown40C.addRecord(2, 2, 1, 0, 0, textLength(Text1));
+    Unknown40C.addRecord(3, 3, 2, 0, 0, textLength(Text3) + 4);
+    Unknown40C.addRecord(4, 4, 2, 0, 0, textLength(Text5) + 4);
+    Unknown40C.addRecord(5, 5, 2, 0, 0, textLength(Text7) + 4);
 }
 #endif
 
@@ -2405,7 +2405,7 @@ void cRiderRankingLoad::unknownSlot5()
     cFlakeSpinnerLoad::unknownSlot5();
     Unknown40C.func_001F12D0();
     if (cAppMan::TheAppMan->Unknown08 == 9) {
-        D_00343050->func_00214D10(0);
+        gpBXAudio->func_00214D10(0);
     }
 }
 #endif
@@ -2533,7 +2533,7 @@ INCLUDE_ASM("main/loadmodules", func_002502E8__FPvffiff);
 void func_002502E8(void* record, float a, float b, int arg, float c, float d)
 {
     tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    func_001FC178(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
+    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
 }
 #endif
 

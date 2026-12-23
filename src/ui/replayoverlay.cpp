@@ -128,13 +128,13 @@ void cReplayControlOverlay::updateOverlay()
     RepeatButton = 0;
     if (pressed & 1) {
         if (Unknown488 < Unknown48C) {
-            D_00343050->func_00214428();
+            gpBXAudio->func_00214428();
             PanelMoving = true;
             Unknown488++;
         }
     } else if (pressed & 2) {
         if (Unknown488 > 0) {
-            D_00343050->func_00214428();
+            gpBXAudio->func_00214428();
             PanelMoving = true;
             Unknown488--;
         }
@@ -174,7 +174,7 @@ void cReplayControlOverlay::updateOverlay()
     } else {
         int frameStep = held & 0x200;
         if (frameStep && (pressed & 0x1000)) {
-            D_00343050->ClearAndPurge(0);
+            gpBXAudio->ClearAndPurge(0);
             cAppMan::TheAppMan->Unknown730->Unknown40->func_00191B18(0);
             if (cAppMan::TheAppMan->Unknown730->Unknown40->isPlaybackInput()) {
                 if (cAppMan::TheAppMan->Unknown730->Unknown40->PlaybackTick) {
@@ -186,7 +186,7 @@ void cReplayControlOverlay::updateOverlay()
                 command = 7;
             }
         } else if (frameStep && (pressed & 0x2000)) {
-            D_00343050->ClearAndPurge(0);
+            gpBXAudio->ClearAndPurge(0);
             cAppMan::TheAppMan->Unknown730->Unknown40->func_00191B18(0);
             if (cAppMan::TheAppMan->Unknown730->Unknown40->isPlaybackInput()) {
                 if (!cAppMan::TheAppMan->Unknown730->Unknown40->isEndOfPlayback() &&
@@ -209,7 +209,7 @@ void cReplayControlOverlay::updateOverlay()
                 if (!repeat) {
                     if (cAppMan::TheAppMan->Unknown730->Unknown40->isPlaybackInput()) {
                         if (cAppMan::TheAppMan->Unknown730->Unknown40->PlaybackTick) {
-                            D_00343050->ClearAndPurge(0);
+                            gpBXAudio->ClearAndPurge(0);
                             if (pressed & 0x1000) {
                                 playMoveSound();
                             }
@@ -232,7 +232,7 @@ void cReplayControlOverlay::updateOverlay()
                 if (!repeat) {
                     if (cAppMan::TheAppMan->Unknown730->Unknown40->isPlaybackInput()) {
                         if (cAppMan::TheAppMan->Unknown730->Unknown40->PlaybackTick != cAppMan::TheAppMan->Unknown730->Unknown40->RecordTick) {
-                            D_00343050->ClearAndPurge(0);
+                            gpBXAudio->ClearAndPurge(0);
                             if (pressed & 0x2000) {
                                 playMoveSound();
                             }
@@ -322,7 +322,7 @@ void cReplayControlOverlay::updateOverlay()
                 // nothing
             } else if (pressed & 0x100) {
                 playMoveSound();
-                D_00343050->func_00214650();
+                gpBXAudio->func_00214650();
                 nextReplayCamera(1);
                 if (!Unknown4A8 && getReplayCameraMode() == 8) {
                     nextReplayCamera(1);
@@ -338,7 +338,7 @@ void cReplayControlOverlay::updateOverlay()
                         moveReplayCamera(5, 1.0f);
                     }
                     gWorldTriggerManager->Update();
-                    D_00343050->func_00215370(cAppMan::TheAppMan->Unknown730->CurrentView);
+                    gpBXAudio->func_00215370(cAppMan::TheAppMan->Unknown730->CurrentView);
                     cAppMan::TheAppMan->Unknown730->Unknown40->func_00190C70(cAppMan::TheAppMan->Unknown730->Unknown40->PlaybackTick);
                 }
             } else if (pressed & 0x100000) {
@@ -442,12 +442,12 @@ void cReplayControlOverlay::updateOverlay()
     }
     if (command == 0) {
         if (cAppMan::TheAppMan->Unknown730->Unknown40->isPlaybackInput()) {
-            D_00343050->PauseAudio();
+            gpBXAudio->PauseAudio();
         }
     } else if (command == 6) {
-        D_00343050->ResumeAudio();
+        gpBXAudio->ResumeAudio();
     } else {
-        D_00343050->PauseAudio();
+        gpBXAudio->PauseAudio();
     }
     if (command) {
         cAppMan::TheAppMan->Unknown730->Unknown40->Unknown28 = command;
@@ -1271,7 +1271,7 @@ void cReplayOverlay::setState(int state)
             func_001C0128(0, 0);
             static_cast<cReplayControlOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C40())->func_001F07E0();
             static_cast<cReplayControlOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C40())->func_001F07D8();
-            D_00343050->ResumeAudio();
+            gpBXAudio->ResumeAudio();
             startFade();
             state = 1;
             break;
@@ -1298,11 +1298,11 @@ void cReplayOverlay::setState(int state)
                 cAppMan::TheAppMan->Unknown730->useOneView();
             }
             cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(5, -1);
-            D_00343050->STREAM_Purge(2);
-            D_00343050->STREAM_Purge(0);
-            D_00343050->BANKMONITOR_DestroyAll();
-            D_00343050->func_00215288();
-            D_00343050->PauseAudio();
+            gpBXAudio->STREAM_Purge(2);
+            gpBXAudio->STREAM_Purge(0);
+            gpBXAudio->BANKMONITOR_DestroyAll();
+            gpBXAudio->func_00215288();
+            gpBXAudio->PauseAudio();
             startFade();
             break;
         }
@@ -1317,7 +1317,7 @@ void cReplayOverlay::setState(int state)
             static_cast<cReplayControlOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C40())->func_001F07D8();
             static_cast<cReplayControlOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C40())->func_001F07F8();
             SelectedLine = 1;
-            D_00343050->PauseAudio();
+            gpBXAudio->PauseAudio();
             startFade();
             break;
         case 5:
@@ -1329,11 +1329,11 @@ void cReplayOverlay::setState(int state)
             cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(5, -1);
             if (NextOverlay != -1) {
                 cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(NextOverlay, -1);
-                D_00343050->STREAM_Purge(2);
-                D_00343050->STREAM_Purge(0);
-                D_00343050->BANKMONITOR_DestroyAll();
-                D_00343050->ResumeAudio();
-                D_00343050->MUSIC_Stop();
+                gpBXAudio->STREAM_Purge(2);
+                gpBXAudio->STREAM_Purge(0);
+                gpBXAudio->BANKMONITOR_DestroyAll();
+                gpBXAudio->ResumeAudio();
+                gpBXAudio->MUSIC_Stop();
             } else {
                 cAppMan::TheAppMan->Unknown730->Unknown54 = 1;
             }

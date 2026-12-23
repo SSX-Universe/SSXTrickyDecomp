@@ -39,7 +39,7 @@ int cAIUnknown46C0::startSequence(cBoarderSequence* sequence, tSkelSequenceList*
         sequence->unknownSlot0();
         return 0x300;
     }
-    tRiderSequenceInfo* info = &D_00325FA8[id];
+    tRiderSequenceInfo* info = &gRiderSequenceInfo[id];
     sequence->Unknown68 = 1;
     sequence->Id = id;
     sequence->Unknown28 = 1;
@@ -114,7 +114,7 @@ void cAIUnknown46C0::checkForSoundEvents(cBoarderSequence* sequence)
 {
     for (int i = 0; i < 4; i++) {
         if ((sequence->SoundFlags >> i) & 1) {
-            D_00343050->PlayScriptEvent(Unknown24, sequence->Animations[0]->Frames->Unknown1C[i]);
+            gpBXAudio->PlayScriptEvent(Unknown24, sequence->Animations[0]->Frames->Unknown1C[i]);
         }
     }
 }
@@ -138,7 +138,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", updateRule__14cAIUnknown46C0P16cBoarderSeque
 #ifdef SKIP_ASM
 void cAIUnknown46C0::updateRule(cBoarderSequence* sequence, float delta)
 {
-    switch (D_00325FA8[sequence->Id].UpdateType) {
+    switch (gRiderSequenceInfo[sequence->Id].UpdateType) {
     case 0:
         onUpdateFWD(sequence, delta);
         break;
@@ -186,9 +186,9 @@ INCLUDE_ASM("_Unknown/tu_0015F060", expireRule__14cAIUnknown46C0P16cBoarderSeque
 void cAIUnknown46C0::expireRule(cBoarderSequence* sequence)
 {
     int id = sequence->Id;
-    int layer = D_00325FA8[id].Layer;
+    int layer = gRiderSequenceInfo[id].Layer;
     if (sequence->Unknown68) {
-        switch (D_00325FA8[id].EndType) {
+        switch (gRiderSequenceInfo[id].EndType) {
         case 0:
             SequenceIds[layer] = onExpireNOP(sequence, id);
             break;
@@ -334,10 +334,10 @@ INCLUDE_ASM("_Unknown/tu_0015F060", play__14cAIUnknown46C0iii);
 #ifdef SKIP_ASM
 int cAIUnknown46C0::play(int id, int arg, int frames)
 {
-    int layer = D_00325FA8[id].Layer;
+    int layer = gRiderSequenceInfo[id].Layer;
     tSkelSequenceList* list = &Layers[layer];
     SequenceIds[layer] = startSequence(list->newSequence(), list, id, arg, frames);
-    D_00343050->func_00235778(getCurrentAnimCategory(layer));
+    gpBXAudio->func_00235778(getCurrentAnimCategory(layer));
     return SequenceIds[layer];
 }
 #endif
@@ -963,7 +963,7 @@ int cAIUnknown46C0::onExpireNOP(cBoarderSequence* sequence, int id)
     if (id != sequence->Id) {
         next = id;
     }
-    Layers[D_00325FA8[id].Layer].func_00203BD8(sequence);
+    Layers[gRiderSequenceInfo[id].Layer].func_00203BD8(sequence);
     return next;
 }
 #endif

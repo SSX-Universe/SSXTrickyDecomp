@@ -497,7 +497,7 @@ INCLUDE_ASM("_Unknown/tu_0017B748", getModelName__12cApplicationi);
 #ifdef SKIP_ASM
 const char* cApplication::getModelName(int index)
 {
-    return func_00186350(&Unknown64, index);
+    return getModelEntryName(&Unknown64, index);
 }
 #endif
 

@@ -140,7 +140,7 @@ void cCruiseControl::func_00103660()
                         Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 6) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 7) |
                         Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 8) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 1) |
                         Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 2));
-                    func_00234F68(D_00343050, this, cAppMan::TheAppMan->Unknown730->getRider(i));
+                    func_00234F68(gpBXAudio, this, cAppMan::TheAppMan->Unknown730->getRider(i));
                     if (EA::Math::fAbs(angle) > 2.3561945f) {
                         Unknown46C0.play(0x211, 0, 5);
                     } else if ((angle < 0.0f) == Unknown1B4) {

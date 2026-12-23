@@ -65,7 +65,7 @@ INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot5__12cVideoModule);
 #ifdef SKIP_ASM
 void cVideoModule::unknownSlot5()
 {
-    D_00343050->func_0020EE58(0, 0.02f);
+    gpBXAudio->func_0020EE58(0, 0.02f);
     if (!Player->unknownSlot4()) {
         Player->unknownSlot2();
         return;

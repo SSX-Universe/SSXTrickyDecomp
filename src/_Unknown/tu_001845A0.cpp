@@ -159,7 +159,7 @@ void cStartScreenSingle::unknownSlot5()
                 tAIUnknownTable* table = &D_0032B390;
                 MEM_copy(&table->Options, &Options, sizeof(Options));
                 int mode = Options.Unknown1668;
-                if (D_00343050->SetMode(static_cast<eSOUNDDEF_MODE>(mode)) == 1) {
+                if (gpBXAudio->SetMode(static_cast<eSOUNDDEF_MODE>(mode)) == 1) {
                     SSXAUDIO_DeInit();
                     SSXAUDIO_Init(mode);
                 }

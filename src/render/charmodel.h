@@ -72,6 +72,7 @@ struct tCharModel {
     /* 0x58F8 */ cAIUnknown79CTimer* Unknown58F8;
 };
 
-extern t4Matrix D_00341FC0[50]; // the bones' matrices of the model that is drawn
+// Descriptive name: The bones' matrices of the model being drawn (50).
+extern t4Matrix gBoneMatrices[50]; // the bones' matrices of the model that is drawn
 
 #endif /* RENDER_CHARMODEL_H */

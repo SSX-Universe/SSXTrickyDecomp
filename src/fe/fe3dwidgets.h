@@ -544,6 +544,7 @@ void setTextByID(cFE3DWidget* widget, int id);
 void setText(cFE3DWidget* widget, const char* string);
 
 // The width and the height of a cell of the name entry. fe/fe3dstates_options defines it.
-extern float D_00348464;
+// Descriptive name: The size of a cell in the front end's name entry.
+extern float kNameEntryCellSize;
 
 #endif /* FE_FE3DWIDGETS_H */

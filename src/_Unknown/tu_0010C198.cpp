@@ -39,7 +39,7 @@ void cWipeOutMotion::gainFocus(int previous)
     rider->Unknown268.RateSlide(0.0f, 2.0f);
     rider->Unknown244.RateSlide(0.0f, 2.0f);
     rider->Unknown1F0.RateSlide(0.0f, 2.0f);
-    D_00343050->func_00218318(rider);
+    gpBXAudio->func_00218318(rider);
 }
 #endif
 
@@ -177,7 +177,7 @@ void cWipeOutMotion::resolve()
     }
     if (grounded && Unknown10 > 0.25f && isSafeSurface(SurfaceType)) {
         float up = Unknown180 * GroundNormal;
-        D_00343050->WipeoutSlideStart(this);
+        gpBXAudio->WipeoutSlideStart(this);
         if (GroundNormal.Vector.Z > 0.34906584f) {
             if (up > 0.75f) {
                 Unknown46C0.play(0x2DC, 0, 5);
@@ -231,9 +231,9 @@ INCLUDE_ASM("_Unknown/tu_0010C198", loseFocus__14cWipeOutMotioni);
 #ifdef SKIP_ASM
 void cWipeOutMotion::loseFocus(int next)
 {
-    D_00343050->WipeoutSlideEnd(this);
+    gpBXAudio->WipeoutSlideEnd(this);
     if (next != 6) {
-        D_00343050->func_00218B68(this);
+        gpBXAudio->func_00218B68(this);
     }
     func_00122D70();
 }
@@ -386,7 +386,7 @@ void cWipeOutMotion::resolveBody(float time, tIntersectInfo* result)
                 addNormalDivergence(info.Inorm);
                 Unknown70.rigidImpact(0.5f, 0.0f, info.Ipos, info.Inorm);
             }
-            D_00343050->CollisionSound(this, inst);
+            gpBXAudio->CollisionSound(this, inst);
         }
     }
     for (cBroadPhasePair* pair = Unknown700.Pairs; pair; pair = pair->Next[pair->isSecond(&Unknown700)]) {
@@ -551,7 +551,7 @@ void cWipeOutMotion::playFallAnim()
 {
     int lying = Unknown46C0.getCurrentAnimCategory(0) == 0x11;
     float along = Unknown1A0 * GroundNormal;
-    D_00343050->WipeoutHit(this);
+    gpBXAudio->WipeoutHit(this);
     if (along < -0.7f) {
         if (lying) {
             Unknown46C0.play(0x2E4, 0, 5);
@@ -696,7 +696,7 @@ void cWipeOutRecoverMotion::loseFocus(int next)
 {
     updateGround();
     Unknown08 = 0;
-    D_00343050->func_00218B68(this);
+    gpBXAudio->func_00218B68(this);
 }
 #endif
 

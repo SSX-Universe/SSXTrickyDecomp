@@ -192,7 +192,7 @@ INCLUDE_ASM("render/font", centertext__5cFontffPCcf);
 void cFont::centertext(float x, float y, const char* str, float scale)
 {
     unsigned short buffer[200];
-    func_0017CCB8(buffer, str);
+    widenText(buffer, str);
     centertext(x, y, buffer, scale);
 }
 #endif
@@ -212,7 +212,7 @@ INCLUDE_ASM("render/font", righttext__5cFontffPCcf);
 void cFont::righttext(float x, float y, const char* str, float scale)
 {
     unsigned short buffer[200];
-    func_0017CCB8(buffer, str);
+    widenText(buffer, str);
     righttext(x, y, buffer, scale);
 }
 #endif
@@ -305,7 +305,7 @@ INCLUDE_ASM("render/font", textRight__5cFontfffPCc);
 void cFont::textRight(float scale, float x, float y, const char* str)
 {
     unsigned short buffer[200];
-    func_0017CCB8(buffer, str);
+    widenText(buffer, str);
     textRight(scale, x, y, buffer);
 }
 #endif
@@ -459,7 +459,7 @@ INCLUDE_ASM("render/font", func_0019DEF0__14cUnknown19DEC0iPCcfffii);
 void cUnknown19DEC0::func_0019DEF0(int align, const char* text, float scale, float x, float y, int count, int shadow)
 {
     unsigned short buffer[176];
-    func_0017CCB8(buffer, text);
+    widenText(buffer, text);
     func_0019DF90(align, scale, x, y, buffer, count, shadow, 1);
 }
 #endif
@@ -497,7 +497,7 @@ void cUnknown19DEC0::func_0019DF90(int align, float scale, float x, float y, con
         }
         return;
     }
-    int length = func_0017CC48(text);
+    int length = textLength(text);
     unsigned short typed[176];
     unsigned short next[2];
     next[0] = 0;
@@ -591,7 +591,7 @@ void cUnknown19E388::func_0019E3B8(int align, const char* text, float scale, flo
                                    int shadow, int cursor)
 {
     unsigned short buffer[176];
-    func_0017CCB8(buffer, text);
+    widenText(buffer, text);
     func_0019E460(align, scale, x, y, buffer, count, shadow, cursor);
 }
 #endif
@@ -609,7 +609,7 @@ void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, con
         }
         return;
     }
-    int length = func_0017CC48(text);
+    int length = textLength(text);
     char typed[176];
     strcpy(typed, "");
     narrowTextPart(typed, text, count);
@@ -628,7 +628,7 @@ void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, con
         D_00337FE8.drawRect(x + width + 3.0f, y, 10.0f, height);
     }
     if (count > 0 && length >= count && Unknown04) {
-        D_00343050->func_00214DD0();
+        gpBXAudio->func_00214DD0();
     }
 }
 #endif

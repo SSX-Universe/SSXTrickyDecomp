@@ -7,9 +7,9 @@
 #include "ustr.h"
 
 
-INCLUDE_ASM("_Unknown/tu_0017CC48", func_0017CC48__FPCUs);
+INCLUDE_ASM("_Unknown/tu_0017CC48", textLength__FPCUs);
 #ifdef SKIP_ASM
-int func_0017CC48(const unsigned short* string)
+int textLength(const unsigned short* string)
 {
     int length = 0;
 
@@ -34,9 +34,9 @@ unsigned short* copyText(unsigned short* dest, const unsigned short* src)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017CC48", func_0017CCB8__FPUsPCc);
+INCLUDE_ASM("_Unknown/tu_0017CC48", widenText__FPUsPCc);
 #ifdef SKIP_ASM
-unsigned short* func_0017CCB8(unsigned short* dest, const char* src)
+unsigned short* widenText(unsigned short* dest, const char* src)
 {
     unsigned short* start = dest;
     while (*src != 0) {

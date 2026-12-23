@@ -66,7 +66,7 @@ void cAI::updateModelLoad()
         }
     }
     int animations = D_003211A8.isLoaded();
-    bool sounds = D_00343050->IsScriptLineReady();
+    bool sounds = gpBXAudio->IsScriptLineReady();
     if (animations != 0 && idle && sounds) {
         cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(8, -1);
         if (busy && Unknown500 >= 0) {

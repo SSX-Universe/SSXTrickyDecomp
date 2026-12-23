@@ -171,9 +171,9 @@ void cGame::Init()
     }
     cSnowFallMan* snow = new ("SnowFallMan", 0) cSnowFallMan(2);
     Unknown78 = frand(0.0f, 1.0f) * 0.15f + 0.05f;
-    snow->func_001C90D0(Unknown78);
+    snow->setDensity(Unknown78);
     float slow = 5.0f + frand(0.0f, 1.0f);
-    snow->func_001C91C0(slow, 7.0f - frand(0.0f, 1.0f));
+    snow->setRange(slow, 7.0f - frand(0.0f, 1.0f));
     cAppMan::TheAppMan->Unknown08 = 5;
     cAppMan::TheAppMan->Unknown5C->loadFont("data/fonts/title.sfn", 0);
     cAppMan::TheAppMan->Unknown5C->ScaleY = 1.3f;
@@ -181,19 +181,19 @@ void cGame::Init()
     cAppMan::TheAppMan->Unknown60->loadFont("data/fonts/menu.sfn", 0);
     cAppMan::TheAppMan->Unknown60->ScaleX = 1.8f;
     cAppMan::TheAppMan->Unknown60->ScaleY = 1.4f;
-    D_00337E08.init();
-    D_00337E08.Font = cAppMan::TheAppMan->Unknown60;
+    gMenuSystem.init();
+    gMenuSystem.Font = cAppMan::TheAppMan->Unknown60;
     cAppMan::TheAppMan->func_0017B848(Unknown10);
     cAppMan::TheAppMan->Unknown08 = 6;
     loadCourse(&gCourseData, Unknown10);
     checkAllClasses();
     cAppMan::TheAppMan->Unknown08 = 7;
     char name[0x40];
-    libc__strcpy_newlib_(name, func_00186350(&cAppMan::TheAppMan->Unknown64, Unknown10));
+    libc__strcpy_newlib_(name, getModelEntryName(&cAppMan::TheAppMan->Unknown64, Unknown10));
     for (int i = 0; name[i]; i++) {
         name[i] = upperCase(name[i]);
     }
-    D_00343050->func_00224CF8(name);
+    gpBXAudio->func_00224CF8(name);
     loadTrickDefs();
     cAppMan::TheAppMan->Unknown08 = 8;
     Unknown38 = new ("OverlayNode", 0) cOverlayMan(12);
@@ -216,7 +216,7 @@ void cGame::Init()
     cAppMan::TheAppMan->func_0017C2E0();
     DebugMenu = new ("DebugMenu", 0x80000000) cDebugMenu;
     func_00180C70();
-    D_00343050->func_00211098();
+    gpBXAudio->func_00211098();
     cAppMan::TheAppMan->Unknown08 = 10;
 }
 #endif
@@ -229,12 +229,12 @@ cGame::~cGame()
     while (!cAppMan::TheAppMan->Unknown724->IsRenderIdle()) {
     }
     gWorldTriggerManager->Reset();
-    D_00343050->func_00211960();
-    D_00343050->func_00211B18();
+    gpBXAudio->func_00211960();
+    gpBXAudio->func_00211B18();
     delete Unknown40;
     Unknown3C = 0;
     delete Unknown38;
-    D_00337E08.Font = 0;
+    gMenuSystem.Font = 0;
     cAppMan::TheAppMan->Unknown5C->purge();
     cAppMan::TheAppMan->Unknown60->purge();
     cAppMan::TheAppMan->Unknown724->func_001E10B0();
@@ -280,7 +280,7 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", isPaused__5cGame);
 bool cGame::isPaused()
 {
     bool paused = false;
-    if (Unknown48 || D_00337E08.isActive() || (Unknown40 && Unknown40->isPauseAI()) || Unknown38->func_001A77F8()) {
+    if (Unknown48 || gMenuSystem.isActive() || (Unknown40 && Unknown40->isPauseAI()) || Unknown38->func_001A77F8()) {
         paused = true;
     }
     return paused;
@@ -292,7 +292,7 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F0F8__5cGame);
 bool cGame::func_0017F0F8()
 {
     bool paused = false;
-    if (Unknown48 || D_00337E08.isActive() || Unknown38->func_001A77F8()) {
+    if (Unknown48 || gMenuSystem.isActive() || Unknown38->func_001A77F8()) {
         paused = true;
     }
     return paused;
@@ -625,7 +625,7 @@ void cGame::restart()
     Unknown1C->restart();
     restartWorld(Unknown14);
     gWorldTriggerManager->Reset();
-    D_00343050->func_00211B58();
+    gpBXAudio->func_00211B58();
     cAppMan::TheAppMan->Pads->func_0017A658();
     tAIUnknownTable* table = &D_0032B390;
     tAIUnknownRoster* roster = &table->Roster;
@@ -655,7 +655,7 @@ void func_00180B58(cGame* game)
     game->Unknown1C->func_00111560();
     restartWorld(game->Unknown14);
     gWorldTriggerManager->Reset();
-    D_00343050->func_00211B58();
+    gpBXAudio->func_00211B58();
     cAppMan::TheAppMan->Pads->func_0017A658();
 }
 #endif
@@ -683,7 +683,7 @@ void cGame::func_00182068()
     cAppMan::TheAppMan->Unknown724->SetScreenClearColour(Unknown5C);
     cAppMan::TheAppMan->Unknown724->func_001E1090();
     gWorldTriggerManager->Reset();
-    D_00343050->func_002116D8();
+    gpBXAudio->func_002116D8();
     if (Unknown40 && Unknown40->Loaded) {
         Unknown38->setPad(D_0032E5EC);
         Unknown38->showOverlay(9, -1);
@@ -757,7 +757,7 @@ int cGame::unknownSlot6()
     if (!Unknown54) {
         cAppMan::TheAppMan->Unknown72C->renderFade();
         func_001C72E8(this);
-        D_00343050->func_0020EE58(1, Unknown50 / 60.0f);
+        gpBXAudio->func_0020EE58(1, Unknown50 / 60.0f);
         gWorldTriggerManager->Update();
         Unknown50 = 0;
     } else {
@@ -773,7 +773,7 @@ int cGame::unknownSlot6()
         D_00337FE8.func_00181A48(tRGB(0.0f, 0.0f, 0.0f));
         D_00337FE8.drawRect(0.0f, 0.0f, 1.0f, 1.0f);
         graphics->DrawFrame();
-        D_00343050->func_0020EE58(1, Unknown50 / 60.0f);
+        gpBXAudio->func_0020EE58(1, Unknown50 / 60.0f);
         Unknown50 = 0;
     }
     return 1;
@@ -853,8 +853,8 @@ void cGame::update()
         Unknown40->update();
     }
     updateBuckets();
-    if (D_00337E08.isActive()) {
-        D_00337E08.input();
+    if (gMenuSystem.isActive()) {
+        gMenuSystem.input();
     } else if (canPause()) {
         bool found = false;
         int pad = 0;
@@ -873,10 +873,10 @@ void cGame::update()
                     cAppMan::TheAppMan->Unknown730->Unknown38->getReplayOverlay()->func_001EFDB0(pad);
                 }
             } else {
-                D_00337E08.setActivePad(pad);
+                gMenuSystem.setActivePad(pad);
                 Unknown38->setPad(pad);
-                if (D_00337E08.MenuDepth) {
-                    D_00337E08.activate(1);
+                if (gMenuSystem.MenuDepth) {
+                    gMenuSystem.activate(1);
                 } else {
                     Unknown38->showOverlay(6, -1);
                 }

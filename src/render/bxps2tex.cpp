@@ -1216,7 +1216,7 @@ void cPS2TexMan::UploadImage(int textureId, int address)
     scratchpad(0xA0) = 0;
     scratchpad(0xA8) = 0x3F;
     FlushCache(0);
-    func_002408C8(reinterpret_cast<void*>(0x70000000), 6);
+    sendGifChain(reinterpret_cast<void*>(0x70000000), 6);
 }
 #endif
 

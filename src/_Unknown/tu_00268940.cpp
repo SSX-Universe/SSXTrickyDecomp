@@ -57,18 +57,18 @@ void cFE3DDialog::drawBox()
     if (func_00268D90()) {
         height -= EdgeHeight - overlap;
     }
-    func_001FC178(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
+    drawPictureSized(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
     if (EdgeHeight != 0.0f) {
         x = Unknown80.Vector.X + inset;
         y = Unknown80.Vector.Y + EdgeHeight - half;
         width = Unknown100.Vector.X - (inset + inset);
         height = half - overlap;
         if (func_00268DB0()) {
-            func_001FC178(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
+            drawPictureSized(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
         }
         if (func_00268D90()) {
             y = Unknown80.Vector.Y + Unknown100.Vector.Y - EdgeHeight + overlap;
-            func_001FC178(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
+            drawPictureSized(getOverlay(this, EdgeRecords[0]), x, y, width, height, 0);
         }
         graphics->SetDrawLayer(saved + 1);
         D_00337FE8.setColour(reinterpret_cast<const tARGB&>(EdgeColour));
@@ -77,18 +77,18 @@ void cFE3DDialog::drawBox()
         if (func_00268DB0()) {
             x = Unknown80.Vector.X;
             y = Unknown80.Vector.Y;
-            func_001FC178(getOverlay(this, EdgeRecords[1]), x, y, width, height, 0);
+            drawPictureSized(getOverlay(this, EdgeRecords[1]), x, y, width, height, 0);
             x = Unknown80.Vector.X + Unknown100.Vector.X;
             y = Unknown80.Vector.Y;
-            func_001FC178(getOverlay(this, EdgeRecords[2]), x, y, width, height, 8);
+            drawPictureSized(getOverlay(this, EdgeRecords[2]), x, y, width, height, 8);
         }
         if (func_00268D90()) {
             x = Unknown80.Vector.X + Unknown100.Vector.X;
             y = Unknown80.Vector.Y + Unknown100.Vector.Y;
-            func_001FC178(getOverlay(this, EdgeRecords[3]), x, y, width, height, 0xC);
+            drawPictureSized(getOverlay(this, EdgeRecords[3]), x, y, width, height, 0xC);
             x = Unknown80.Vector.X;
             y = Unknown80.Vector.Y + Unknown100.Vector.Y;
-            func_001FC178(getOverlay(this, EdgeRecords[4]), x, y, width, height, 4);
+            drawPictureSized(getOverlay(this, EdgeRecords[4]), x, y, width, height, 4);
         }
         graphics->SetDrawLayer(saved);
     }
