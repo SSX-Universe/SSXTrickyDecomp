@@ -30,20 +30,72 @@ public:
 // An entry of the table the header at 0x4 points to: 0x100 bytes (unnamed).
 class cAIUnknownRefItem {
 public:
-    /* 0x00 */ char Unknown00[0xE4];
+    /* 0x00 */ char Unknown00[0xC0];
+    /* 0xC0 */ union {
+        int ModelIndex; // resolved to a pointer
+        void* Model;
+    };
+    /* 0xC4 */ union {
+        int UnknownC4; // the index of another item or -1, resolved to a pointer or 0
+        cAIUnknownRefItem* UnknownC4Item;
+    };
+    /* 0xC8 */ union {
+        int UnknownC8; // the same
+        cAIUnknownRefItem* UnknownC8Item;
+    };
+    /* 0xCC */ char UnknownCC[0x18];
     /* 0xE4 */ cBxObjNode* UnknownE4;
     /* 0xE8 */ int UnknownE8;
-    /* 0xEC */ char UnknownEC[0x14];
+    /* 0xEC */ char UnknownEC[4];
+    /* 0xF0 */ union {
+        int MaterialBlockIndex; // resolved to a pointer
+        void* MaterialBlock;
+    };
+    /* 0xF4 */ int UnknownF4;
+    /* 0xF8 */ char UnknownF8[8];
 };
 
-// The tables of a header (unnamed): sizes of the entries only.
+// The tables of a header (unnamed): patches, particle instances, materials, lights, splines and spline segments, by
+// the course resolver's debug strings.
 struct tAIUnknownRef0C { char Unknown00[0xC]; };
 struct tAIUnknownRef1C0 { char Unknown00[0x1C0]; };
-struct tAIUnknownRef70 { char Unknown00[0x70]; };
+struct tAIUnknownRef70 {
+    /* 0x00 */ char Unknown00[0x40];
+    /* 0x40 */ union {
+        int ParticleModelIndex; // resolved to a pointer
+        void* ParticleModel;
+    };
+    /* 0x44 */ char Unknown44[0x20];
+    /* 0x64 */ int Unknown64;
+    /* 0x68 */ char Unknown68[8];
+};
 struct tAIUnknownRef5C { char Unknown00[0x5C]; };
 struct tAIUnknownRef48 { char Unknown00[0x48]; };
-struct tAIUnknownRef28 { char Unknown00[0x28]; };
-struct tAIUnknownRef80 { char Unknown00[0x80]; };
+struct tAIUnknownRef80;
+struct tAIUnknownRef28 {
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ union {
+        int SegmentIndex; // resolved to a pointer
+        tAIUnknownRef80* Segment;
+    };
+    /* 0x24 */ char Unknown24[4];
+};
+struct tAIUnknownRef80 {
+    /* 0x00 */ char Unknown00[0x50];
+    /* 0x50 */ union {
+        int Unknown50; // the index of another segment or -1, resolved to a pointer or 0
+        tAIUnknownRef80* Unknown50Segment;
+    };
+    /* 0x54 */ union {
+        int Unknown54; // the same
+        tAIUnknownRef80* Unknown54Segment;
+    };
+    /* 0x58 */ union {
+        int SplineIndex; // resolved to a pointer
+        tAIUnknownRef28* Spline;
+    };
+    /* 0x5C */ char Unknown5C[0x24];
+};
 
 // A sorted table of hash and value pairs (unnamed).
 struct tAIUnknownRefHash {
@@ -53,7 +105,7 @@ struct tAIUnknownRefHash {
 
 // The block at 0x80 of the header: the counts and sorted hash tables of its lookups (unnamed).
 struct tAIUnknownRefHashBlock {
-    /* 0x00 */ char Unknown00[4];
+    /* 0x00 */ int Length;
     /* 0x04 */ int Count04;
     /* 0x08 */ tAIUnknownRefHash* Hashes08;
     /* 0x0C */ int Count0C;
@@ -96,7 +148,7 @@ public:
     /* 0x5C */ tAIUnknownRef28* Unknown5C;
     /* 0x60 */ tAIUnknownRef80* Unknown60;
     /* 0x64 */ int* Unknown64;
-    /* 0x68 */ char Unknown68[4];
+    /* 0x68 */ void** Unknown68;
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ char Unknown70[4];
     /* 0x74 */ int Unknown74;

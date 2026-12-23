@@ -8,6 +8,8 @@
 struct tObjUnknown346488Head {
     /* 0x00 */ char Unknown00[0x30];
     /* 0x30 */ int NumFogVolumes;
+    /* 0x34 */ char Unknown34[0x3C];
+    /* 0x70 */ void** Unknown70;
 };
 
 class cObjUnknown346488 {

@@ -20,7 +20,7 @@ int cCourseResolve_PS2::ResolveMeshContext(tPS2MeshContext* context)
     ResolveDebugPrint("%-24s  %-6d", "Length", context->Length);
     ResolveDebugPrint("%-24s  %-6d", "Material Index", context->MaterialIndex);
     ResolveDebugPrint("%-24s  %-6d", "VIF Offset", context->VifOffset);
-    context->VifOffset += File->Unknown84;
+    context->VifOffset += reinterpret_cast<tResolveFile*>(RefMan.Header)->Unknown84;
     return 1;
 }
 #endif
@@ -84,7 +84,7 @@ INCLUDE_ASM("main/courseresolve_ps2", func_00255EB8__FP18cCourseResolve_PS2P12tP
 int func_00255EB8(cCourseResolve_PS2* resolve, tPS2ModelDMA* model)
 {
     ResolveDebugPrint("### RESOLVING MODEL DMA");
-    func_00255F08(resolve, model->NumHierarchies, model->Hierarchies, model->Flags);
+    func_00255F08(resolve, model->NumHierarchies, model->HierarchiesDMA, model->Flags);
     return 1;
 }
 #endif
@@ -157,7 +157,7 @@ INCLUDE_ASM("main/courseresolve_ps2", func_00256128__FP18cCourseResolve_PS2);
 #ifdef SKIP_ASM
 int func_00256128(cCourseResolve_PS2* resolve)
 {
-    return resolve->File->Unknown84;
+    return reinterpret_cast<tResolveFile*>(resolve->RefMan.Header)->Unknown84;
 }
 #endif
 
