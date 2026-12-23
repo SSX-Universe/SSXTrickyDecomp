@@ -353,6 +353,10 @@ public:
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ char Unknown70[0xA00];
     /* 0xA70 */ unsigned short UnknownA70; // the first character of the string
+    /* 0xA72 */ char UnknownA72[0x7FE];
+    // Size 0x1470: func_001957D8 reads a word per line here, and in func_001D3A88__12cSaveOverlay the next local
+    // after an object at sp+0 is at sp+0x1470.
+    /* 0x1270 */ int Unknown1270[0x80]; // the width of each line
 };
 
 // A widget that draws text through an embedded layout object at 0x12C. Slots 9, 13, 24, 38 and 39 are its own.
