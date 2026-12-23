@@ -168,9 +168,9 @@ void func_001785C0(int on, int player)
 }
 #endif
 
-INCLUDE_ASM("camera/camcontrol", func_00178680__Fv);
+INCLUDE_ASM("camera/camcontrol", func_00178680__Fi);
 #ifdef SKIP_ASM
-void func_00178680()
+void func_00178680(int)
 {
     D_003368A0++;
     if (D_003368A0 >= 9) {
