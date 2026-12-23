@@ -123,6 +123,7 @@ public:
     virtual ~cTexFlip();
     void func_00142AF0(tInstanceRecord* inst, int texIndex);
     void setupMaterialRecords();
+    int getNumTextures() const { return NumTexFlipMaterials; } // descriptive name
     void func_00142C78(int index);
     void func_00142DA8();
 

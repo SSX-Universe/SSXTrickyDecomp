@@ -55,6 +55,21 @@ static inline void freeModelSlot(int slot)
 
 #endif
 
+#ifdef SKIP_ASM
+// How many riders the race has (descriptive name).
+static inline int numRiders() { return D_00337C58->Unknown730->Unknown1C->Unknown88; }
+
+// The position and the angles a camera animation's frame holds (descriptive names).
+static inline t4Vector framePosition(const cCamAnimFrame& frame)
+{
+    return t4Vector(frame.Vals[0], frame.Vals[1], frame.Vals[2], 1.0f);
+}
+static inline t3Vector frameAngles(const cCamAnimFrame& frame)
+{
+    return t3Vector(frame.Vals[3], frame.Vals[4], frame.Vals[5]);
+}
+#endif
+
 INCLUDE_ASM("object/railmannode", _$_11cRollerNode);
 #ifdef SKIP_ASM
 cRollerNode::~cRollerNode()
@@ -431,14 +446,13 @@ void cBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __13cLapBoostNodeiP15tInstanceRecordP17tMakeLapBoostData);
 #ifdef SKIP_ASM
-// 88.6%, see doc/problematic_functions.md
 cLapBoostNode::cLapBoostNode(const int bucket, tInstanceRecord* inst, tMakeLapBoostData* data)
     : cControllerNode(bucket, 15, inst)
 {
     StateUnknown10 = t4Vector(data->X, data->Y, data->Z, 0.0f);
     StateUnknown20 = data->Unknown10 * 100.0f;
     StateUnknown24 = data->Unknown0C;
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+    for (int i = 0; i < numRiders(); i++) {
         StateUnknown28[i] = D_00337C58->Unknown730->func_001814A8(i)->Unknown114;
         StateUnknown34[i] = 0;
     }
@@ -1026,7 +1040,6 @@ void cTexFlipNode::func_001433B8()
 
 INCLUDE_ASM("object/railmannode", signal__12cTexFlipNodeif);
 #ifdef SKIP_ASM
-// 84.7%, see doc/problematic_functions.md
 void cTexFlipNode::signal(int signal, float arg)
 {
     switch (signal) {
@@ -1035,17 +1048,13 @@ void cTexFlipNode::signal(int signal, float arg)
         break;
     case 2:
         if (arg >= 0.0f && arg < 9.0f) {
-            float index = static_cast<int>(arg);
-            if (index < arg) {
-                index += 1.0f;
-            }
-            StateUnknown1C = static_cast<int>(index);
+            StateUnknown1C = static_cast<int>(EA::Math::fCeil(arg));
             Unknown58.func_00142C78(StateUnknown1C);
         }
         break;
     case 3:
         StateUnknown1C++;
-        if (StateUnknown1C >= Unknown58.NumTexFlipMaterials) {
+        if (StateUnknown1C >= Unknown58.getNumTextures()) {
             StateUnknown1C = 1;
         }
         Unknown58.func_00142C78(StateUnknown1C);
@@ -1197,10 +1206,9 @@ INCLUDE_ASM("object/railmannode", func_00144428);
 
 INCLUDE_ASM("object/railmannode", setForce__10cFenceNodef);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
 void cFenceNode::setForce(float force)
 {
-    ForceMax += __builtin_fabsf(force);
+    ForceMax = ForceMax + __builtin_fabsf(force);
     if (ForceMax > 1.0f) {
         ForceMax = 1.0f;
     }
@@ -1562,16 +1570,12 @@ void cUVScrollTexFlipNode::signal(int signal, float arg)
         cUVScrollTexFlipNodeState::StateUnknown18 = arg;
     } else if (signal == 22) {
         if (arg >= 0.0f && arg < 9.0f) {
-            float index = static_cast<int>(arg);
-            if (index < arg) {
-                index += 1.0f;
-            }
-            cUVScrollTexFlipNodeState::StateUnknown10 = static_cast<int>(index);
+            cUVScrollTexFlipNodeState::StateUnknown10 = static_cast<int>(EA::Math::fCeil(arg));
             Unknown90.func_00142C78(cUVScrollTexFlipNodeState::StateUnknown10);
         }
     } else if (signal == 23) {
         cUVScrollTexFlipNodeState::StateUnknown10++;
-        if (cUVScrollTexFlipNodeState::StateUnknown10 >= Unknown90.NumTexFlipMaterials) {
+        if (cUVScrollTexFlipNodeState::StateUnknown10 >= Unknown90.getNumTextures()) {
             cUVScrollTexFlipNodeState::StateUnknown10 = 1;
         }
         Unknown90.func_00142C78(cUVScrollTexFlipNodeState::StateUnknown10);
@@ -1715,20 +1719,17 @@ cEmitterNode::~cEmitterNode()
 
 INCLUDE_ASM("object/railmannode", update__12cEmitterNode);
 #ifdef SKIP_ASM
-// 84.0%, see doc/problematic_functions.md
 void cEmitterNode::update()
 {
     if ((Unknown18->m_iFlags & 0x900) != 0x100) {
         delete this;
-        return;
-    }
-    if (Effect.Unknown00 < 0.0f) {
+    } else if (Effect.Unknown00 < 0.0f) {
         Effect.func_001D8B20();
-        return;
-    }
-    Effect.func_001D8B20();
-    if (Effect.Unknown00 <= 0.0f) {
-        delete this;
+    } else {
+        Effect.func_001D8B20();
+        if (Effect.Unknown00 <= 0.0f) {
+            delete this;
+        }
     }
 }
 #endif
@@ -2225,19 +2226,17 @@ void cCameraNodeState::func_00149338(float& focalLength) const
 
 INCLUDE_ASM("object/railmannode", func_00149348__C16cCameraNodeStateR8t3Vector);
 #ifdef SKIP_ASM
-// 71.2%, see doc/problematic_functions.md
 void cCameraNodeState::func_00149348(t3Vector& angles) const
 {
-    angles = t3Vector(Frame.Vals[3], Frame.Vals[4], Frame.Vals[5]);
+    angles = frameAngles(Frame);
 }
 #endif
 
 INCLUDE_ASM("object/railmannode", func_00149380__C16cCameraNodeStateR8t4Vector);
 #ifdef SKIP_ASM
-// 49.3%, see doc/problematic_functions.md
 void cCameraNodeState::func_00149380(t4Vector& position) const
 {
-    position = t4Vector(Frame.Vals[0], Frame.Vals[1], Frame.Vals[2], 1.0f);
+    position = framePosition(Frame);
 }
 #endif
 
