@@ -44,6 +44,8 @@ public:
 
     // Reads the path from its data; returns the bytes used (SSX 3 name).
     int initPath(char* data);
+    void populateNode(char* data, tPathNode* node); // SSX 3 names
+    void populateEvent(char* data, tPathEventNode* node);
     // The position at a distance along the path (SSX 3 name; the flag is cleared past the end).
     t4Vector getPathPos(float distance, bool* onPath) const;
 
@@ -53,6 +55,13 @@ public:
     float func_00197250(const t4vect& position, t4vect* nearest, float* distance);
     float func_00197478(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last);
     t4Vector func_00197738(float distance); // the direction there
+    tPathEventNode* func_001977A0(int type, int arg); // its first event of a type with an argument
+    tPathEventNode* func_001977F0(int type); // its first event of a type
+    // How far position is from the path's bounds along the worst axis, 0 inside them (SSX 3 name).
+    float getProximity(const t4vect& position) const;
+    int getNumEvents() const; // SSX 3 names
+    tPathEventNode* getAllEvents();
+    t4Vector getStart() const;
     // The sum of the segments' lengths.
     float getLength() const;
 
@@ -66,6 +75,10 @@ public:
     virtual void populateDataWithDefaults();
     virtual void populateData(char* p, int id, int size);
 
+    t4Vector getResetPos(float& dist) const; // SSX 3 names
+    int getPathAttributes() const;
+    int getIsResetPath() const;
+
     /* 0x38 */ int PathAttributes;
     /* 0x3C */ int IsResetPath;
 };
@@ -78,16 +91,20 @@ public:
     virtual void populateDataWithDefaults();
     virtual void populateData(char* p, int id, int size);
 
-    /* 0x38 */ float Unknown38;
+    float getBaseDistanceLeft() const; // SSX 3's cTrackPath has it
+
+    /* 0x38 */ float Unknown38; // the distance left to the end of the course at the path's start
 };
 
 // The course's paths (SSX 3's cPathSys, an older layout).
 class cPathSys {
 public:
+    void loadPaths(const char* fileName); // SSX 3 names
+    void purgePaths();
     cEventPath* func_001982D0(t4vect* position, float distance);
     int func_00197F08(const t4vect& position, cAIPath** paths, int count);
-    int func_00197F28(const t4vect& position, cAIPath** paths, int count, int unknown);
-    int func_00198110(const t4vect& position, cEventPath** paths, int count);
+    int func_00197F28(const t4vect& position, cAIPath** paths, int maxPaths, int resetOnly);
+    int func_00198110(const t4vect& position, cEventPath** paths, int maxPaths);
     int loadTrackPaths(char* data); // SSX 3 names
     int loadAIPaths(char* data);
     // Replay frames identify the rider's event and AI paths by index.
@@ -111,5 +128,6 @@ extern cPathSys D_00337FB8;
 // Copy a value out of path data (SSX 3 names).
 void func_00198750(float* dest, const char* src);
 void pathREAD_tInt32(int* dest, const char* src);
+void pathREAD_t3Vector(t3Vector* dest, const char* src);
 
 #endif /* PATH_PATHSYS_H */

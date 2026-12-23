@@ -51,6 +51,7 @@ struct tFontFile {
 class cFont {
 public:
     cFont(int memFlags);
+    cFont(const char* fileName, int memFlags);
     ~cFont();
     void loadFont(const char* fileName, int memFlags);
     void purge();

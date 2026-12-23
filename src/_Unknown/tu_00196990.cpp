@@ -39,8 +39,20 @@ bool cEventPath::isForkInPath(float l, float h)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196990", func_00196A58);
+INCLUDE_ASM("_Unknown/tu_00196990", _GLOBAL_$I$populateDataWithDefaults__10cEventPath);
+#ifdef SKIP_ASM
+static const t3Vector D_003CDFA8 = t3Vector(1.0f, 0.0f, 1.0f);
+static const t3Vector D_003CDF98 = t3Vector(0.5f, 0.0f, 0.5f);
+static const t3Vector D_003CDF88 = t3Vector(0.0f, 0.0f, 1.0f);
+static const t3Vector D_003CDF78 = t3Vector(0.0f, 0.0f, 0.5f);
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00196990", func_00196AC0);
+INCLUDE_ASM("_Unknown/tu_00196990", getBaseDistanceLeft__C10cEventPath);
+#ifdef SKIP_ASM
+float cEventPath::getBaseDistanceLeft() const
+{
+    return Unknown38;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00196990", __tf10cEventPath);

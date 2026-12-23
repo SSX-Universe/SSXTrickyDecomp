@@ -631,8 +631,46 @@ void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, con
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019E6A0);
+INCLUDE_ASM("render/font", _GLOBAL_$I$linkFont__5cFontPCcii);
+#ifdef SKIP_ASM
+// Three colours nothing reads.
+const tRGB D_003CE2C8 = tRGB(1.0f, 0.0758f, 0.002f);
+const tRGB D_003CE2B8 = tRGB(1.0f, 0.4746f, 0.0f);
+const tRGB D_003CE2A8 = tRGB(1.0f, 0.9645f, 0.0f);
+#endif
 
-INCLUDE_ASM("render/font", func_0019E720);
+INCLUDE_ASM("render/font", func_0019E720__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete.
+void func_0019E720(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("render/font", func_0019E760);
+INCLUDE_ASM("render/font", func_0019E760__FPv);
+#ifdef SKIP_ASM
+// And again.
+void func_0019E760(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

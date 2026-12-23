@@ -24,14 +24,75 @@ void cAIPath::populateData(char* p, int id, int size)
 }
 #endif
 
-INCLUDE_ASM("path/aipath", func_00196758);
+INCLUDE_ASM("path/aipath", getResetPos__C7cAIPathRf);
+#ifdef SKIP_ASM
+// Where a rider who falls at dist is put back: past any jump that covers dist, or to the reset zone around it.
+t4Vector cAIPath::getResetPos(float& dist) const
+{
+    float start = dist;
+    float pastJump = start;
+    float reset = start;
+    for (int i = 0; i < NumEvents; i++) {
+        if (start < Events[i].ParamStart || Events[i].ParamEnd < start) {
+            continue;
+        }
+        if (Events[i].Type == 0x19) {
+            pastJump = Events[i].ParamEnd < pastJump ? pastJump : Events[i].ParamEnd;
+        } else if (Events[i].Type == 0x1C) {
+            reset = reset < Events[i].ParamStart ? reset : Events[i].ParamStart;
+        } else if (Events[i].Type == 0x1E) {
+            reset = Events[i].ParamEnd < reset ? reset : Events[i].ParamEnd;
+        }
+    }
+    if (reset != start) {
+        dist = reset;
+    } else {
+        dist = pastJump;
+    }
+    return getPathPos(dist, 0);
+}
+#endif
 
 INCLUDE_ASM("path/aipath", func_00196858__FP7cAIPathf);
+#ifdef SKIP_ASM
+// False when an event of type 0x1D covers the distance, so a rider can't be reset there (SSX 3's
+// cAIPath::isResetPermitted).
+bool func_00196858(cAIPath* path, float dist)
+{
+    for (int i = 0; i < path->NumEvents; i++) {
+        if (dist < path->Events[i].ParamStart || path->Events[i].ParamEnd < dist) {
+            continue;
+        }
+        if (path->Events[i].Type == 0x1D) {
+            return false;
+        }
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("path/aipath", func_001968C8);
+INCLUDE_ASM("path/aipath", _GLOBAL_$I$populateDataWithDefaults__7cAIPath);
+#ifdef SKIP_ASM
+static const t3Vector D_003CDF68 = t3Vector(1.0f, 0.0f, 1.0f);
+static const t3Vector D_003CDF58 = t3Vector(0.5f, 0.0f, 0.5f);
+static const t3Vector D_003CDF48 = t3Vector(0.0f, 0.0f, 1.0f);
+static const t3Vector D_003CDF38 = t3Vector(0.0f, 0.0f, 0.5f);
+#endif
 
-INCLUDE_ASM("path/aipath", func_00196930);
+INCLUDE_ASM("path/aipath", getIsResetPath__C7cAIPath);
+#ifdef SKIP_ASM
+int cAIPath::getIsResetPath() const
+{
+    return IsResetPath;
+}
+#endif
 
-INCLUDE_ASM("path/aipath", func_00196938);
+INCLUDE_ASM("path/aipath", getPathAttributes__C7cAIPath);
+#ifdef SKIP_ASM
+int cAIPath::getPathAttributes() const
+{
+    return PathAttributes;
+}
+#endif
 
 INCLUDE_ASM("path/aipath", __tf7cAIPath);
