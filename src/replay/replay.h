@@ -100,7 +100,10 @@ public:
     void func_001947A0();
     void func_00194808();
     void func_00194820();
+    ~cReplay();
     void func_0018EBD0();
+    void func_00191298();
+    bool func_00193CE0(cBoarder* rider);
     void func_00194870();
     void func_001948C0();
     cReplayFrame* func_00190D88(int index);

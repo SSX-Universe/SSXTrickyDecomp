@@ -374,6 +374,7 @@ public:
     void func_001635B8(int a, int b, int c);
     int func_00163E28(int mode, int index);
     int func_00164288();
+    void func_001668A0();
     void func_00167010(int id, int index);
     int func_00163E00();
     int func_00163D30(int id, int bit);

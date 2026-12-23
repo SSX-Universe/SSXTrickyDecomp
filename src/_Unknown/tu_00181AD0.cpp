@@ -14,9 +14,9 @@ INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181B28);
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181B68__13cAIUnknown730);
 #ifdef SKIP_ASM
-int cAIUnknown730::func_00181B68()
+cCamControl* cAIUnknown730::func_00181B68()
 {
-    return Unknown84;
+    return CamControl;
 }
 #endif
 
@@ -143,7 +143,7 @@ int cAIUnknown730::func_00181CF8()
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181D00__13cAIUnknown730i);
 #ifdef SKIP_ASM
-cLessonUnknownA4* cAIUnknown730::func_00181D00(int index)
+cBoarder* cAIUnknown730::func_00181D00(int index)
 {
     tGameView* view = &Views[index];
     return view->Unknown14;
@@ -152,7 +152,7 @@ cLessonUnknownA4* cAIUnknown730::func_00181D00(int index)
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181D10__13cAIUnknown730);
 #ifdef SKIP_ASM
-cLessonUnknownA4* cAIUnknown730::func_00181D10()
+cBoarder* cAIUnknown730::func_00181D10()
 {
     tGameView* view = &Views[CurrentView];
     return view->Unknown14;
@@ -211,7 +211,7 @@ int cAIUnknown730::func_00181D78()
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181D80__13cAIUnknown730);
 #ifdef SKIP_ASM
-int cAIUnknown730::func_00181D80()
+cUnknown19C788* cAIUnknown730::func_00181D80()
 {
     return D_00337C58->Unknown60;
 }
@@ -219,7 +219,7 @@ int cAIUnknown730::func_00181D80()
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181D90__13cAIUnknown730);
 #ifdef SKIP_ASM
-int cAIUnknown730::func_00181D90()
+cUnknown19C788* cAIUnknown730::func_00181D90()
 {
     return D_00337C58->Unknown5C;
 }

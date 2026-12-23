@@ -54,7 +54,9 @@ public:
     virtual void unknownSlot6(const tLessonPose& pose);
     virtual void unknownSlot7(const tLessonPose& pose);
 
-    /* 0x00 */ char Unknown00[0xC];
+    /* 0x00 */ char Unknown00[4];
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ char Unknown08[4];
     /* 0x0C */ int ConsumedButtons;
     /* 0x10 */ int Buttons;
     /* 0x14 */ char Unknown14[0x18];

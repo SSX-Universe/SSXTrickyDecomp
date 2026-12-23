@@ -1,4 +1,5 @@
 #include "common.h"
+#include "util/debugmenu.h"
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", func_00186BB0);
 
@@ -22,7 +23,7 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187828);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", cDebugMenu__cDebugMenu);
 
-void func_00187AD0()
+void cDebugMenu::func_00187AD0()
 {
 }
 

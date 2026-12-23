@@ -11,6 +11,7 @@ class cPS2GraphicsMan;
 class cAIUnknown72C;
 class cAIUnknown730;
 class cFE3D;
+class cLoadModule;
 class cUnknown19C788;
 
 // One model in the application's list. Size 0x84.
@@ -55,17 +56,6 @@ public:
     virtual void wakeup() = 0;
 };
 
-class cAppModule {
-public:
-    virtual ~cAppModule();
-    virtual void Unknown1();
-    virtual int Unknown2();
-    virtual int Unknown3();
-    virtual void Unknown4();
-    virtual void Unknown5();
-    virtual void Unknown6();
-};
-
 // Base of the game's modules (7 slots; slot 4 has a body, the rest are pure virtual in retail's vtable). Only the
 // vtable pointer is known; the module classes put their members from 0x4.
 class cGameModule {
@@ -91,13 +81,14 @@ public:
     virtual cGameModule* CreateModule() = 0;
     int Run(int argc, char** argv);
     void RunModule();
-    void func_0017C6B8(cAppModule* module);
+    void runActiveModule(); // descriptive name; inline in RunModule
+    void func_0017C6B8(cLoadModule* module);
     void func_0017C998();
     void func_0017C908();
     void func_0017CB40();
 
     /* 0x00 */ cGameModule* ActiveModule; // SSX 3 name: the module that is running
-    /* 0x04 */ cAppModule* Module; // the loading screen
+    /* 0x04 */ cLoadModule* Module; // the loading screen
     /* 0x08 */ int Unknown08; // the loading screens test it against 8 and 9
     /* 0x0C */ volatile int LoadState; // SSX 3 name: set by the load thread (kLoadFinished = 2, kLoadEnd = 3)
     /* 0x10 */ int Unknown10;
@@ -133,8 +124,8 @@ public:
     int func_0017C2C0();
     void func_0017C2C8();
     int func_0017C2D8();
-    int func_0017C2E8();
-    int func_0017C2F0();
+    cUnknown19C788* func_0017C2E8();
+    cUnknown19C788* func_0017C2F0();
     int func_0017C2F8();
     void* func_0017C300();
     bool func_0017C308();
@@ -164,8 +155,8 @@ public:
     // 0x054: its size, below
     /* 0x054 */ int Unknown54;
     /* 0x058 */ int Unknown58;
-    /* 0x05C */ int Unknown5C;
-    /* 0x060 */ int Unknown60;
+    /* 0x05C */ cUnknown19C788* Unknown5C; // the title font
+    /* 0x060 */ cUnknown19C788* Unknown60; // the menu font
     /* 0x064 */ cAIUnknown64 Unknown64;
     /* 0x698 */ cUnknown23BB70 Unknown698;
     /* 0x724 */ cPS2GraphicsMan* Unknown724;

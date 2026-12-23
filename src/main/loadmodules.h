@@ -137,7 +137,7 @@ class cLoadModule {
 public:
     virtual ~cLoadModule();
     virtual void unknownSlot1() = 0;
-    virtual void unknownSlot2() = 0;
+    virtual int unknownSlot2() = 0;
     virtual int unknownSlot3() = 0;
     virtual void func_00182060(); // empty
     virtual void unknownSlot5() = 0;
@@ -153,7 +153,7 @@ public:
     cFlakeSpinnerLoad();
     virtual ~cFlakeSpinnerLoad();
     virtual void unknownSlot1();
-    virtual void unknownSlot2();
+    virtual int unknownSlot2();
     virtual int unknownSlot3();
     virtual void func_00182060();
     virtual void unknownSlot5();

@@ -128,6 +128,7 @@ public:
     void setMark(tAnimKey key, int index, int value) { Entries[key.Bank].func_00158818(key.Anim, index, value); }
     void getPosition(tAnimKey key, t4Vector& position) { Entries[key.Bank].func_001586C0(key.Anim, position); }
     void func_00159070();
+    void func_00158EA0(int mode, int flag, int* list, int count);
     void func_00159140(int immediate);
     void func_00159150(int immediate);
     void func_00159730(int immediate);

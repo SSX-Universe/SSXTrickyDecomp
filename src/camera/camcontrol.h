@@ -6,6 +6,7 @@
 // The camera control node (RTTI name). Only what decompiled code uses is declared.
 class cCamControl : public cBxObjNode {
 public:
+    cCamControl(int bucket);
     virtual ~cCamControl();
 };
 

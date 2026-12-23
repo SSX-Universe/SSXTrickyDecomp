@@ -46,8 +46,8 @@ cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan),
     Unknown7C8 = 0;
     Unknown7C0 = 1;
     Unknown7C4 = 1;
-    Unknown5C = reinterpret_cast<int>(new ("Title Font", 0) cUnknown19C788(0));
-    Unknown60 = reinterpret_cast<int>(new ("Menu Font", 0) cUnknown19C788(0));
+    Unknown5C = new ("Title Font", 0) cUnknown19C788(0);
+    Unknown60 = new ("Menu Font", 0) cUnknown19C788(0);
 }
 #endif
 
@@ -165,8 +165,8 @@ INCLUDE_ASM("bx/appman", Purge__12cApplication);
 void cApplication::Purge()
 {
     debug_printf("cApplication::Purge\n");
-    delete reinterpret_cast<cUnknown19C788*>(Unknown60);
-    delete reinterpret_cast<cUnknown19C788*>(Unknown5C);
+    delete Unknown60;
+    delete Unknown5C;
     FILESYS_delbigsync(Unknown34, 100);
     FILESYS_delbigsync(Unknown38, 100);
     FILESYS_delbigsync(Unknown3C, 100);
@@ -303,7 +303,7 @@ void cApplication::func_0017C2E0()
 
 INCLUDE_ASM("bx/appman", func_0017C2E8__12cApplication);
 #ifdef SKIP_ASM
-int cApplication::func_0017C2E8()
+cUnknown19C788* cApplication::func_0017C2E8()
 {
     return Unknown60;
 }
@@ -311,7 +311,7 @@ int cApplication::func_0017C2E8()
 
 INCLUDE_ASM("bx/appman", func_0017C2F0__12cApplication);
 #ifdef SKIP_ASM
-int cApplication::func_0017C2F0()
+cUnknown19C788* cApplication::func_0017C2F0()
 {
     return Unknown5C;
 }
@@ -507,12 +507,12 @@ int cAppMan::Run(int argc, char** argv)
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017C6B8__7cAppManP10cAppModule);
+INCLUDE_ASM("bx/appman", func_0017C6B8__7cAppManP11cLoadModule);
 #ifdef SKIP_ASM
-void cAppMan::func_0017C6B8(cAppModule* module)
+void cAppMan::func_0017C6B8(cLoadModule* module)
 {
     Module = module;
-    module->Unknown1();
+    module->unknownSlot1();
 }
 #endif
 
@@ -523,6 +523,50 @@ extern int D_00337C5C;
 // 26.4%, see doc/problematic_functions.md
 // Runs the modules one after another until Unknown20 is set: each is started, stepped while it runs and deleted
 // when it is done.
+// Runs the active module until it is told to stop and agrees, then makes the next one. Descriptive name.
+inline void cAppMan::runActiveModule()
+{
+    int steps = 0;
+    int done = 0;
+    ActiveModule->unknownSlot1();
+    func_0017C908();
+    ActiveModule->func_00182068();
+    Pads->func_0017A658();
+    for (;;) {
+        func_002CED00(0);
+        if (Unknown20 || (!done && Module && Module->unknownSlot2())) {
+            done = 1;
+        }
+        if (done && ActiveModule->unknownSlot2()) {
+            delete ActiveModule;
+            ActiveModule = 0;
+            if (!Unknown20) {
+                ActiveModule = CreateModule();
+                func_0017C998();
+            }
+            return;
+        }
+        while (Pads->GetInputs()) {
+            steps++;
+            ActiveModule->unknownSlot5();
+            if (!D_00337C5C) {
+                ActiveModule->unknownSlot6();
+            }
+            if (steps >= Unknown14) {
+                Pads->func_0017A658();
+                break;
+            }
+        }
+        if (D_00337C5C) {
+            if (!steps || !ActiveModule->unknownSlot6()) {
+                ExecutionMan->wait();
+            } else {
+                steps = 0;
+            }
+        }
+    }
+}
+
 void cAppMan::RunModule()
 {
     while (!Unknown20) {
@@ -588,7 +632,7 @@ INCLUDE_ASM("bx/appman", func_0017C998__7cAppMan);
 #ifdef SKIP_ASM
 void cAppMan::func_0017C998()
 {
-    Module->Unknown4();
+    Module->func_00182060();
     LoadState = 2;
 }
 #endif
@@ -612,7 +656,7 @@ void cAppMan::OnVBlankEnd()
     case 0:
         break;
     case 1:
-        Module->Unknown4();
+        Module->func_00182060();
         LoadState = 2;
         func_0017CB40();
         break;
@@ -620,7 +664,7 @@ void cAppMan::OnVBlankEnd()
         func_0017CB40();
         break;
     case 3:
-        if (Module->Unknown3()) {
+        if (Module->unknownSlot3()) {
             LoadState = 0;
         } else {
             func_0017CB40();
@@ -636,9 +680,9 @@ INCLUDE_ASM("bx/appman", func_0017CB40__7cAppMan);
 void cAppMan::func_0017CB40()
 {
     while (Pads->GetInputs()) {
-        Module->Unknown5();
+        Module->unknownSlot5();
     }
-    Module->Unknown6();
+    Module->unknownSlot6();
 }
 #endif
 

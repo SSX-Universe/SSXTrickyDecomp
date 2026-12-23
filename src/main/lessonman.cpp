@@ -968,7 +968,7 @@ void cLessonPracticeHandler::OnGainState(cLessonMan& man)
     man.func_0014B768();
     int choices[] = {0x241, 0x243, 0x132};
     man.UnknownAC = choices[BXrand() % 3];
-    D_00337C58->Unknown730->Views[0].Unknown14->Unknown5A70 = 0;
+    reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->Views[0].Unknown14)->Unknown5A70 = 0;
     D_00343050->func_00228D10(0);
     D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
     D_00337C58->Unknown730->Unknown38->func_001A7848(14, -1);
@@ -984,7 +984,7 @@ void cLessonPracticeHandler::OnUpdate(cLessonMan& man)
         man.func_0014BAA8(kLessonStatePracticeEnd);
         return;
     }
-    if (func_002FD260(func_00157978(&D_00337C58->Unknown730->Views[0].Unknown14->Unknown5820))) {
+    if (func_002FD260(func_00157978(&reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->Views[0].Unknown14)->Unknown5820))) {
         man.Unknown64 = 1;
     }
 }

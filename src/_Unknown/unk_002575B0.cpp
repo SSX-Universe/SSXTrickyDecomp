@@ -1,5 +1,6 @@
 #include "common.h"
+#include "ai/ai.h"
 
-void func_002575B0()
+void cAIUnknown24::func_002575B0()
 {
 }

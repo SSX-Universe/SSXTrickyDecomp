@@ -15,6 +15,7 @@ class cPS2GraphicsMan;
 
 #include "bx/bxobjnode.h"
 #include "bx/appman.h"
+#include "util/menu.h"
 #include "main/gamedata.h"
 #include "ui/overlayman.h"
 #include "_Unknown/tu_00201B50.h"
@@ -30,7 +31,6 @@ class cVideoStreamMan;
 class cParticleMan;
 class cLessonMan;
 class cAIWorld;
-class cLessonUnknownA4;
 class cAIUnknownPlayer;
 class cLessonRiderLink;
 class cUnknownTextTable;
@@ -184,6 +184,7 @@ public:
 // The camera in each player view. Its destructor installs the cBxCamera vtable at 0xEB8.
 class cBxCamera {
 public:
+    cBxCamera();
     virtual ~cBxCamera();
     virtual void func_00177078();
     void func_00175C70();
@@ -196,10 +197,11 @@ public:
     void func_00175DE0(const char* name, int arg);
     int func_00175E50();
     void func_00173A98();
-    void func_00173C50(cBoarder* rider);
     const t3vect& func_00173C18(); // the vector at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
     int func_00173E08(); // 0 to 3 from Unknown428
     void func_00173E70(int back);
+    void func_00173C50(cBoarder* rider);
+    void func_00173EB0(int value);
     void func_00177DB0();
     void func_001776D0(int mode);
     void func_001776F0(int value);
@@ -242,6 +244,8 @@ class cAIUnknown72C {
 public:
     cAIUnknown72C();
     void func_001FF4C8(float value);
+    void func_001FECE8();
+    void func_001FF000();
 
     /* 0x00 */ char Unknown00[0x7C];
 };
@@ -621,6 +625,7 @@ public:
 // What the game keeps at 0x30 (unnamed): a list the AI refreshes after the riders.
 class cAIUnknown30 {
 public:
+    ~cAIUnknown30();
     int func_0014FA70(cBroadPhaseBox* box); // adds a node's box to the list (returns its index)
     void func_0014FB38(cBroadPhaseBox* box); // removes it
     void func_0014FE18();
@@ -646,15 +651,13 @@ public:
     /* 0x50 */ float Unknown50;
     /* 0x54 */ float Unknown54;
     /* 0x58 */ float Unknown58;
-    /* 0x5C */ char Unknown5C[4];
 };
 
 // descriptive name
 struct tGameView {
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ tRect Window; // descriptive name: the part of the screen it draws to, in pixels
     /* 0x10 */ cBxCamera* Unknown10;
-    /* 0x14 */ cLessonUnknownA4* Unknown14;
-    /* 0x18 */ char Unknown18[8];
+    /* 0x14 */ cBoarder* Unknown14;
     /* 0x20 */ cAIUnknownView View;
 };
 
@@ -665,6 +668,24 @@ public:
 };
 
 // The running game (RTTI cGame: cGameState at 0, cGameModule at 8). Size 0x2B0.
+// Two of its objects (unnamed): "SnowCache" at 0x24 and "WorldConf" at 0x28.
+class cAIUnknown24 {
+public:
+    void func_002575B0(); // empty
+
+    /* 0x000 */ char Unknown000[0x7D0];
+};
+
+class cAIUnknown28 {
+public:
+    void func_00259028(); // empty
+
+    /* 0x000 */ char Unknown000[0x784];
+};
+
+class cCamControl;
+class cDebugMenu;
+
 class cAIUnknown730 : public cGameState, public cGameModule {
 public:
     cAIUnknown730();
@@ -676,6 +697,14 @@ public:
     virtual void unknownSlot5();
     virtual int unknownSlot6();
     void func_00180A10();
+    bool func_0017F1F0(int id); // whether the rider with this id is the one to follow
+    void func_00180030(); // makes the cameras
+    void func_001802B8(); // deletes them
+    void func_00180518(); // puts the view swapped by func_00180848 back
+    int func_00180760(); // the view of the leader
+    void func_00180848(); // swaps the leader's view with the first
+    void func_00180C70();
+    void func_00181638();
     bool func_0017F078();
     bool func_0017F0F8();
     int func_0017F1F0(int index);
@@ -688,7 +717,7 @@ public:
     bool func_001815A0();
     void func_00181878();
     cBoarder* func_001814A8(int index);
-    int func_00181B68();
+    cCamControl* func_00181B68();
     t4Matrix* func_00181B70(int index);
     t4Matrix* func_00181C08();
     t4Matrix* func_00181C20(int index);
@@ -703,8 +732,8 @@ public:
     cAIUnknownView* func_00181CE0(int index);
     void func_00181CF0(int value);
     int func_00181CF8();
-    cLessonUnknownA4* func_00181D00(int index);
-    cLessonUnknownA4* func_00181D10();
+    cBoarder* func_00181D00(int index);
+    cBoarder* func_00181D10();
     tGameView* func_00181D28();
     tGameView* func_00181D40(int index);
     void func_00181D60();
@@ -712,8 +741,8 @@ public:
     int func_00180A10();
     int func_00181D70();
     int func_00181D78();
-    int func_00181D80();
-    int func_00181D90();
+    cUnknown19C788* func_00181D80();
+    cUnknown19C788* func_00181D90();
     void func_00181DA0();
     void func_00181DA8();
     int func_00181DB8();
@@ -725,10 +754,11 @@ public:
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10; // the course's index
     /* 0x14 */ cAIWorld* Unknown14;
-    /* 0x18 */ char Unknown18[4];
+    /* 0x18 */ cPreAI* PreAI; // descriptive name
     /* 0x1C */ cAI* Unknown1C; // the AI manager
-    /* 0x20 */ cPostAI* Unknown20;
-    /* 0x24 */ char Unknown24[8];
+    /* 0x20 */ cPostAI* PostAI; // descriptive name
+    /* 0x24 */ cAIUnknown24* Unknown24;
+    /* 0x28 */ cAIUnknown28* Unknown28;
     /* 0x2C */ cAIUnknown2C* Unknown2C;
     /* 0x30 */ cAIUnknown30* Unknown30;
     /* 0x34 */ cLessonMan* LessonMan;
@@ -740,14 +770,16 @@ public:
     /* 0x4C */ int Unknown4C;
     /* 0x50 */ int Unknown50;
     /* 0x54 */ int Unknown54;
-    /* 0x58 */ char Unknown58[0x10];
-    /* 0x68 */ int Unknown68;
-    /* 0x6C */ char Unknown6C[8];
+    /* 0x58 */ int Unknown58; // set once the loading screen has been made
+    /* 0x5C */ tRGB Unknown5C; // the colour the screen is cleared to
+    /* 0x68 */ int Unknown68; // the view func_00180848 swapped with the first
+    /* 0x6C */ int Unknown6C;
+    /* 0x70 */ float Unknown70;
     /* 0x74 */ int Unknown74;
     /* 0x78 */ float Unknown78;
     /* 0x7C */ char Unknown7C[4];
     /* 0x80 */ cParticleMan* ParticleMan;
-    /* 0x84 */ int Unknown84;
+    /* 0x84 */ cCamControl* CamControl; // descriptive name
     /* 0x88 */ char Unknown88[8];
     /* 0x90 */ tGameView Views[4];
     /* 0x290 */ int CurrentView;
