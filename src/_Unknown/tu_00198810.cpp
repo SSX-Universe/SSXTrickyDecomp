@@ -627,15 +627,17 @@ void cAnimComboNode::func_00199258()
 
 INCLUDE_ASM("_Unknown/tu_00198810", __16cAnimTexFlipNodeiP15tInstanceRecordP15tAnimObjectDatai);
 #ifdef SKIP_ASM
-// 91.1%, see doc/problematic_functions.md
+// 99.8%, see doc/problematic_functions.md
 cAnimTexFlipNode::cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start)
     : cAnimObjectNode(bucket, 0x103, instance, data, start, 1)
 {
     tAnimTexFlipData* flipData = static_cast<tAnimTexFlipData*>(data);
+    float step = flipData->FlipSpeed * (1.0f / 60.0f);
+    float texture = flipData->StartTexture;
     FlipTime = 0;
-    FlipStep = flipData->FlipSpeed * (1.0f / 60.0f);
+    FlipStep = step;
     float first = FlipTime;
-    if (flipData->StartTexture < first) {
+    if (texture < first) {
         Texture = EA::Math::floatToInt(EA::Math::fCeil(frand(8.0f) + first));
     } else {
         Texture = flipData->StartTexture;
@@ -660,24 +662,22 @@ cAnimTexFlipNode::cAnimTexFlipNode(int bucket, cBxReplayFrame* data) : cAnimObje
 
 INCLUDE_ASM("_Unknown/tu_00198810", update__16cAnimTexFlipNode);
 #ifdef SKIP_ASM
-// 96.1%, see doc/problematic_functions.md
 void cAnimTexFlipNode::update()
 {
     if (FlipStep > 0.0f) {
         FlipTime += FlipStep;
         if (FlipTime >= 1.0f) {
             FlipTime -= 1.0f;
-            cTexFlip& flip = Flip;
-            if (RandomTexture && flip.NumTexFlipMaterials >= 2) {
+            if (RandomTexture && Flip.getNumTextures() >= 2) {
                 Texture = EA::Math::floatToInt(
-                    EA::Math::fCeil(frand(0.0f, static_cast<float>(flip.NumTexFlipMaterials - 1))));
+                    EA::Math::fCeil(frand(0.0f, static_cast<float>(Flip.getNumTextures() - 1))));
             } else {
                 Texture++;
-                if (Texture >= flip.NumTexFlipMaterials) {
+                if (Texture >= Flip.getNumTextures()) {
                     Texture = 0;
                 }
             }
-            flip.func_00142C78(Texture);
+            Flip.func_00142C78(Texture);
         }
     }
     cAnimObjectNode::update();
