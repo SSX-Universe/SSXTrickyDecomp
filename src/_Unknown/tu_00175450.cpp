@@ -18,7 +18,7 @@
 extern int D_00337774;
 extern const char* D_00336650[]; // for each rider number, the suffix of the names of its own animations, or none
 extern int D_003365F8;
-extern int D_003365FC;
+extern float D_003365FC;
 extern float D_00336600;
 
 void func_00230EE0(cBXAudio* audio, int id);
@@ -386,7 +386,7 @@ void cBxCamera::func_00175F50()
             case 0x17:
                 D_003365F8 = 1;
                 D_00336600 = 0.5f;
-                D_003365FC = 0;
+                D_003365FC = 0.0f;
                 break;
             case 0x21:
                 if (!func_002312B0(D_00343050)) {
@@ -802,12 +802,12 @@ void cBxCamera::func_00177078()
         break;
     case 10: {
         {
-        const tCamShot& shot = D_003365F0->func_00173C18();
+        const tCamShot* shot = D_003365F0->func_00173C18();
         CamCamera camera("manual target");
         tCamData* data = camera.func_0016DDA8();
         tCamLook* look = camera.func_0016DDB8();
-        data->func_001703A0(shot.Unknown00.Vector.X, shot.Unknown00.Vector.Y, shot.Unknown00.Vector.Z);
-        look->func_001730C0(0.0f, 0.0f, 0.0f, shot.Unknown18);
+        data->func_001703A0(shot->Unknown00.Vector.X, shot->Unknown00.Vector.Y, shot->Unknown00.Vector.Z);
+        look->func_001730C0(0.0f, 0.0f, 0.0f, shot->Unknown18);
         }
         func_00174C70("manual target");
         break;

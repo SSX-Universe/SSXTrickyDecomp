@@ -431,22 +431,22 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F390__5cGame);
 void cGame::func_0017F390()
 {
     for (int i = 0; i < Unknown298; i++) {
-        const tCamShot& shot = Views[i].Unknown10->func_00173C18();
+        const tCamShot* shot = Views[i].Unknown10->func_00173C18();
         t3Vector forward(0.0f, -1.0f, 0.0f);
         t3Matrix rotation = t3Matrix::Identity;
-        rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), -shot.Unknown0C - 1.5707964f);
-        rotation.rotate(t3Vector(1.0f, 0.0f, 0.0f), shot.Unknown10);
+        rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), -shot->Unknown0C - 1.5707964f);
+        rotation.rotate(t3Vector(1.0f, 0.0f, 0.0f), shot->Unknown10);
         forward = rotation * forward;
 
         t3Vector up(0.0f, 0.0f, 1.0f);
-        rotation.rotate(t3Vector(0.0f, 1.0f, 0.0f), shot.Unknown14);
+        rotation.rotate(t3Vector(0.0f, 1.0f, 0.0f), shot->Unknown14);
         up = rotation * up;
         up = up - projectedOnto(up, forward);
         up = !up;
         t3Vector right;
         right = forward % up;
 
-        t3Vector position = shot.Unknown00;
+        t3Vector position = shot->Unknown00;
         t4Matrix basis;
         setMatrix(basis, right.Vector.X, up.Vector.X, forward.Vector.X, 0.0f, right.Vector.Y, up.Vector.Y,
                   forward.Vector.Y, 0.0f, right.Vector.Z, up.Vector.Z, forward.Vector.Z, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -457,10 +457,10 @@ void cGame::func_0017F390()
         t4Matrix& matrix = view; // retail reads three of the rows back through this address, not from the stack
         matrix.transpose();
         Views[i].View.Matrix = matrix;
-        Views[i].View.Unknown50 = bracket(0.054831136f, shot.Unknown18 * 0.5f, 1.3962634f);
-        Views[i].View.Position = t4Vector(shot.Unknown00, 1.0f);
-        Views[i].View.Unknown54 = shot.Unknown1C < 1.0f ? 1.0f : shot.Unknown1C;
-        Views[i].View.Unknown58 = shot.Unknown20;
+        Views[i].View.Unknown50 = bracket(0.054831136f, shot->Unknown18 * 0.5f, 1.3962634f);
+        Views[i].View.Position = t4Vector(shot->Unknown00, 1.0f);
+        Views[i].View.Unknown54 = shot->Unknown1C < 1.0f ? 1.0f : shot->Unknown1C;
+        Views[i].View.Unknown58 = shot->Unknown20;
     }
 }
 #endif

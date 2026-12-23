@@ -16,6 +16,11 @@ public:
     void* func_0016E518(const char* name, int kind);
     void* func_0016E588(const char* name, const char* suffix, int kind);
 };
+// Descriptive names. An enum, as retail copies the member out of its order among the ints (it doesn't alias with them)
+// and compares it as signed.
+enum tCamShotKind {
+    CAM_SHOT_KIND_NONE = -1
+};
 // Where and how a camera looks (unnamed, 0x58 bytes).
 struct tCamShot {
     /* 0x00 */ t3Vector Unknown00;
@@ -29,7 +34,7 @@ struct tCamShot {
     /* 0x30 */ int Unknown30;
     /* 0x34 */ int Unknown34;
     /* 0x38 */ int Unknown38;
-    /* 0x3C */ void* Unknown3C; // or another type than the three before it: retail copies it out of their order
+    /* 0x3C */ tCamShotKind Unknown3C;
     /* 0x40 */ int Unknown40;
     /* 0x44 */ float Unknown44;
     /* 0x48 */ float Unknown48;
@@ -101,7 +106,7 @@ struct tCamData {
     void func_0016E8F0(float first, float second);
     void func_001703A0(float x, float y, float z);
     void func_001703B8();
-    void func_0016E900(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3);
+    int func_0016E900(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3);
 
     /* 0x000 */ tCamDataValues Unknown000;
     /* 0x11C */ tCamDataValues* Unknown11C;
@@ -110,6 +115,8 @@ struct tCamData {
 struct tCamDataPair : tCamData {
     /* 0x120 */ tCamLook Unknown120;
     /* 0x168 */ float Unknown168;
+    /* 0x16C */ char Unknown16C[4];
+    /* 0x170 */ int Unknown170;
 };
 // The camera of a name (RTTI name; vtable 0x37F558).
 class CamCamera : public cOfflineObject {
@@ -130,6 +137,7 @@ struct tCamPathData {
 // The camera path of a name (RTTI name; type-info function 0x171388, vtable 0x3814C0).
 class CamPath : public cOfflineObject {
 public:
+    CamPath() {}
     CamPath(const char* name);
     void func_00170510(tCamTarget* targets);
     t3Vector func_00170610(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
@@ -160,6 +168,7 @@ struct tCamSceneActor {
 // The camera scene of a name (RTTI name; type-info function 0x1721E8, vtable 0x382180).
 class CamScene : public cOfflineObject {
 public:
+    CamScene() {}
     CamScene(const char* name);
     int func_00172100(int index, t4Vector* position, float* angle);
 
@@ -175,6 +184,7 @@ struct tCamAnimationList {
 // CamAnimation derives from cOfflineObject (RTTI at 0x16DC68). Its vtable is at 0x37EE70.
 class CamAnimation : public cOfflineObject {
 public:
+    CamAnimation() {}
     CamAnimation(const char* name);
     CamAnimation(const char* name, const char* suffix);
     void func_0016DA10(int rider, bool flag, const t4Vector& position, float value);
@@ -268,17 +278,23 @@ public:
     int func_00177DD0();
     void func_00175DE0(const char* name, int arg);
     int func_00175E50();
+    void func_001739F0();
+    void func_00173A60();
     void func_00173A88();
     void func_00173A98();
-    const tCamShot& func_00173C18(); // the shot at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
+    const tCamShot* func_00173C18(); // the shot at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
+    const tCamShot* func_00173C48();
     int func_00173E08(); // 0 to 3 from Unknown428
     void func_00173E70(int back);
     void func_00173EB0(int value);
+    void func_00173EB8();
+    int func_00173F60(int target);
     void func_00177DB0();
     void func_001776D0(int mode);
     void func_001776F0(int value);
     void func_00174010();
     void func_00174238();
+    void func_00174888(const char* name);
     void func_00174B38();
     void func_00174C58(CamCamera& camera);
     void func_00174C70(const char* name);
@@ -290,7 +306,7 @@ public:
     void func_00177640(int back);
     void func_00177758(float first, float second);
 
-    /* 0x000 */ char Unknown000[4];
+    /* 0x000 */ int Unknown000; // the player's choice, 0 to 3
     /* 0x004 */ int Unknown004;
     /* 0x008 */ int Unknown008;
     /* 0x00C */ int Unknown00C;
