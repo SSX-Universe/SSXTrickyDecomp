@@ -401,6 +401,17 @@ void cFE3DGroup::unknownSlot6()
 #endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot13__10cFE3DGroupRC8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DGroup::unknownSlot13(const t4Vector& value)
+{
+    cListFE3DOffsetOp op;
+    op.Offset = value;
+    List.traverseFlat(&op);
+    t4Vector offset = value;
+    offset.Vector.W = 0.0f;
+    Unknown80 += offset;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", func_002AC698__10cFE3DGroup);
 #ifdef SKIP_ASM
@@ -589,6 +600,14 @@ INCLUDE_ASM("ui/uidef", func_002ACAD0__10cFE3DThingP8t3Vector);
 INCLUDE_ASM("ui/uidef", func_002ACAF0__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", unknownSlot13__10cFE3DThingRC8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DThing::unknownSlot13(const t4Vector& value)
+{
+    t4Vector offset = value;
+    offset.Vector.W = 0.0f;
+    Unknown80 += offset;
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACB20__10cFE3DThingRC8t4Vector);
 #ifdef SKIP_ASM
