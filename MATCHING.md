@@ -2435,8 +2435,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2LensFXObjNode::func_001EAA68(tViewInfo *)` | Matching | 100.00% | 288 |
 | `cPS2LensFXObjNode::func_001EAB88` | Matching | 100.00% | 8 |
 | `cPS2LensFXObjNode::sampleZBuffer(tLensRect &, tLensRect &, float)` | Matching | 100.00% | 1136 |
-| `cPS2LensFXObjNode::func_001EB0A8(tLensSun *)` | Partial | 60.89% | 1240 |
-| `cPS2LensFXObjNode::func_001EAB90(tLensHalo *)` | Partial | 33.10% | 1304 |
+| `cPS2LensFXObjNode::func_001EB0A8(tLensSun *)` | Partial | 68.32% | 1240 |
+| `cPS2LensFXObjNode::func_001EAB90(tLensHalo *)` | Partial | 48.38% | 1304 |
 
 ### `_Unknown/tu_001F08D0` (placeholder)
 
@@ -8700,7 +8700,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *)` | Partial | 94.13% | 392 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 91.36% | 280 |
 | `cPS2GraphicsMan::FlipDisplayBuffers(bool, bool)` | Partial | 90.03% | 2968 |
-| `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Partial | 53.79% | 1480 |
+| `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Partial | 57.05% | 1480 |
 | `cPS2GraphicsMan::RenderThreadEntry(void *)` | Partial | 17.50% | 32 |
 
 ### `replay/replay`
