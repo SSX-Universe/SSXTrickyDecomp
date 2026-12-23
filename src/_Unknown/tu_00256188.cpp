@@ -527,13 +527,10 @@ void cUnknown346480::func_00257630()
 
 INCLUDE_ASM("_Unknown/tu_00256188", func_002576A8__14cUnknown346480PC8t4Matrix);
 #ifdef SKIP_ASM
-// 93.3%, see doc/problematic_functions.md
 // EA hand-written VU0 code (SSX 3 has the same function).
 void cUnknown346480::func_002576A8(const t4Matrix* basis)
 {
-    asm volatile(".set push\n"
-                 ".set noreorder\n"
-                 "lqc2 $vf1, 0x0(%0)\n"
+    asm volatile("lqc2 $vf1, 0x0(%0)\n"
                  "lqc2 $vf2, 0x10(%0)\n"
                  "lqc2 $vf3, 0x20(%0)\n"
                  "lqc2 $vf4, 0x30(%0)\n"
@@ -555,8 +552,7 @@ void cUnknown346480::func_002576A8(const t4Matrix* basis)
                  "ctc2.ni $2, $vi27\n"
                  "vnop\n"
                  "vnop\n"
-                 "vcallmsr $vi27\n"
-                 ".set pop"
+                 "vcallmsr $vi27"
                  :
                  : "r"(basis)
                  : "$2", "memory");
