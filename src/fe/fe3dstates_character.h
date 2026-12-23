@@ -10,6 +10,7 @@
 #include "fe/fe3dcharacter.h"
 #include "_Unknown/tu_0023B520.h"
 #include "main/gamedata.h"
+#include "fe/fe3dwidgets.h"
 
 // The front-end menu screens of the unit `fe/fe3dstates_character` (RTTI names; each derives from cFE3DState and
 // overrides some of its 27 slots, which keep the base's names). SSX 3 has no 3D front end, so the member names
@@ -43,6 +44,7 @@ void func_00261FA0(tFE3DUnknown70* manager);
 void func_00261FE0(tFE3DUnknown70* manager);
 void func_00262020(tFE3DUnknown70* manager);
 extern const unsigned short D_003AF5C8[];
+extern const float D_003AE520; // the scale of a menu entry's text
 
 // What the screen's pointer at 0xEC leads to (only the word at 0x14 is known).
 class tFE3DCharacterSelectUnknownEC {
@@ -66,12 +68,14 @@ public:
     virtual void func_002759A0(cFE3DWidget* widget);
 
     void func_00278840(cListNode* cursor);
+    void func_00276D78();
 
     /* 0x54 */ char Unknown54[0x70]; // the screen's members, unknown (the object is 0x154 bytes)
     /* 0xC4 */ int UnknownC4;
     /* 0xC8 */ char UnknownC8[0x24];
     /* 0xEC */ tFE3DCharacterSelectUnknownEC* UnknownEC;
-    /* 0xF0 */ char UnknownF0[0x64];
+    /* 0xF0 */ char UnknownF0[0x34];
+    /* 0x124 */ cFE3DWidget* Unknown124[12]; // one per character
 };
 
 class cFE3DStateCharacterModify : public cFE3DState {
@@ -118,6 +122,8 @@ public:
     virtual void func_002759A0(cFE3DWidget* widget);
 
     int func_0028E358();
+    void func_0027A288(int index);
+    void func_0027A4A8(int count);
 
     /* 0x54 */ int Unknown54;
     /* 0x58 */ int Unknown58;
@@ -130,7 +136,7 @@ public:
     /* 0xFC */ cFE3DWidgetIndexed* UnknownFC;
     /* 0x100 */ int Unknown100;
     /* 0x104 */ cFE3DMenu* Unknown104;
-    /* 0x108 */ int Unknown108;
+    /* 0x108 */ cFE3DWSingleLineText* Unknown108;
     /* 0x10C */ cFE3DWidget* Unknown10C;
 };
 

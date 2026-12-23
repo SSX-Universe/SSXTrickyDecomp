@@ -9,6 +9,7 @@
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"
+#include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
 #endif
 
@@ -31,7 +32,16 @@ cFE3DState* cFE3DStateCharacterSelect::func_002764A0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", func_00276D78);
+INCLUDE_ASM("fe/fe3dstates_character", func_00276D78__25cFE3DStateCharacterSelect);
+#ifdef SKIP_ASM
+void cFE3DStateCharacterSelect::func_00276D78()
+{
+    for (int i = 0; i < 12; i++) {
+        int character = D_00337C58->Unknown734->func_00265788(i);
+        Unknown124[i]->unknownSlot31(reinterpret_cast<tAIUnknownSlotInfo*>(&D_0032B390)->func_00163B10(character));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__25cFE3DStateCharacterSelect);
 
@@ -114,6 +124,25 @@ void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterModify);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__25cFE3DStateCharacterModify);
+#ifdef SKIP_ASM
+void cFE3DStateCharacterModify::func_00276460()
+{
+    func_00274278(314.0f, Unknown2E == 0 ? 0xDAE : 0xDAF, 0x200A);
+    static const int ids[] = { 0xE01, 0xE13, 0xDFA, 0xE16, 0xE1A, 0xE1C };
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
+        cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+        item->func_002B4A80(D_003AE520);
+        item->func_002B15E8(ids[i]);
+        item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        item->ID = i;
+        menu->unknownSlot40(item);
+    }
+    func_002742E8();
+    Unknown20 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__25cFE3DStateCharacterModifyP10cFE3DState);
 #ifdef SKIP_ASM
@@ -218,6 +247,24 @@ cFE3DState* cFE3DStateCharacterAccept::func_002764A0()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__25cFE3DStateCharacterAccept);
+#ifdef SKIP_ASM
+void cFE3DStateCharacterAccept::func_00276460()
+{
+    func_00274208(105.0f, Unknown2E == 0 ? 0xDAE : 0xDAF, 0x200A);
+    static const int ids[] = { 0xE01 };
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
+        cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+        item->func_002B4A80(D_003AE520);
+        item->func_002B15E8(ids[i]);
+        item->ID = i;
+        menu->unknownSlot40(item);
+    }
+    func_002742E8();
+    Unknown20 = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__25cFE3DStateCharacterAcceptP10cFE3DState);
 #ifdef SKIP_ASM
@@ -280,9 +327,22 @@ void cFE3DStateCharacterAccept::func_0027A240(cFE3DWidget* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", func_0027A288);
+INCLUDE_ASM("fe/fe3dstates_character", func_0027A288__19cFE3DStateTrickBooki);
 
-INCLUDE_ASM("fe/fe3dstates_character", func_0027A4A8);
+INCLUDE_ASM("fe/fe3dstates_character", func_0027A4A8__19cFE3DStateTrickBooki);
+#ifdef SKIP_ASM
+void cFE3DStateTrickBook::func_0027A4A8(int count)
+{
+    tAIUnknownSlotInfo* slot = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(*D_0032B390.func_00164318(Unknown2E)));
+    int total = slot->func_00164178(count);
+    t4Vector size;
+    unsigned short text[56];
+    func_0017CE38(text, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xE6B), total, Unknown58);
+    Unknown108->func_002B15D0(text);
+    Unknown108->unknownSlot37(&size);
+    Unknown108->func_002ACB20(t4Vector((640.0f - size.Vector.X) * 0.5f, Unknown108->Unknown80.Vector.Y, 0.0f, 1.0f));
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__19cFE3DStateTrickBook);
 
@@ -397,6 +457,23 @@ void cFE3DStateRiderProfile::func_00275888(cFE3DWidget* widget)
 INCLUDE_ASM("fe/fe3dstates_character", func_002758C0__22cFE3DStateRiderProfileP11cFE3DWidgetT1);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__18cFE3DStateHintBook);
+#ifdef SKIP_ASM
+void cFE3DStateHintBook::func_00276460()
+{
+    func_00274208(105.0f, 0xE19, 0x200A);
+    static const int ids[] = { 0xE02 };
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    for (int i = 0; i < static_cast<int>(sizeof(ids) / sizeof(ids[0])); i++) {
+        cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+        item->func_002B4A80(D_003AE520);
+        item->func_002B15E8(ids[i]);
+        item->ID = i;
+        menu->unknownSlot40(item);
+    }
+    func_002742E8();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__18cFE3DStateHintBookP11cFE3DWidget);
 #ifdef SKIP_ASM

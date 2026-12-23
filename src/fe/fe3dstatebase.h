@@ -41,6 +41,10 @@ public:
     virtual void func_002763A0();
     virtual void func_002759A0(cFE3DWidget* widget);
 
+    // Build the screen's title and menu; the mask picks the menu entries that are enabled.
+    void func_00274208(float y, int titleId, int mask);
+    void func_00274278(float y, int titleId, int mask);
+    void func_002742E8();
     void func_002718F0(int mask); // enables the menu entries whose ID bits are in the mask
     void func_00275468(cFE3DWidget* widget);
     int func_002754D8();

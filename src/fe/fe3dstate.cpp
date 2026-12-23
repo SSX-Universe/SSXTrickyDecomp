@@ -103,7 +103,7 @@ void cFE3DState::func_002718F0(int mask)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_002719C0);
+INCLUDE_ASM("fe/fe3dstate", func_002719C0__10cFE3DStateiP11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dstate", func_002720F8);
 
@@ -111,13 +111,13 @@ INCLUDE_ASM("fe/fe3dstate", func_00273F18);
 
 INCLUDE_ASM("fe/fe3dstate", func_00274000);
 
-INCLUDE_ASM("fe/fe3dstate", func_00274108);
+INCLUDE_ASM("fe/fe3dstate", func_00274108__10cFE3DStateP11cFE3DWidget);
 
-INCLUDE_ASM("fe/fe3dstate", func_00274208);
+INCLUDE_ASM("fe/fe3dstate", func_00274208__10cFE3DStatefii);
 
-INCLUDE_ASM("fe/fe3dstate", func_00274278);
+INCLUDE_ASM("fe/fe3dstate", func_00274278__10cFE3DStatefii);
 
-INCLUDE_ASM("fe/fe3dstate", func_002742E8);
+INCLUDE_ASM("fe/fe3dstate", func_002742E8__10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", func_002747B0__10cFE3DState);
 #ifdef SKIP_ASM
@@ -637,7 +637,7 @@ INCLUDE_ASM("fe/fe3dstate", func_002763E0__10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", func_002763E8__10cFE3DState);
 
-INCLUDE_ASM("fe/fe3dstate", func_002763F0);
+INCLUDE_ASM("fe/fe3dstate", func_002763F0__10cFE3DStateP11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dstate", func_002763F8);
 
