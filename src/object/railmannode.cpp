@@ -1410,9 +1410,9 @@ void cParticleNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", func_00148218);
 
-INCLUDE_ASM("object/railmannode", func_001482C0);
+INCLUDE_ASM("object/railmannode", __11cCameraNodeiPC15tCameraNodeData);
 
-INCLUDE_ASM("object/railmannode", func_00148350);
+INCLUDE_ASM("object/railmannode", func_00148350__11cCameraNodePC15tCameraNodeData);
 
 INCLUDE_ASM("object/railmannode", func_00148478);
 
