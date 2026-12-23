@@ -271,6 +271,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_0012F178__18cAIUnknown3E0Part0` | `_Unknown/tu_0012C0E8` | 98.7% | Retail keeps a copy of the particle's age (`mov.s`) for the fade out and loads the ring's count before the graphics vtable at the loop's end. | The age in the member (this form) and in a local; the larger size as an `if`, a ternary and an inline function (this form). |
 | `func_0012FB40__21cAIUnknown3E0PartB600` | `_Unknown/tu_0012C0E8` | 99.4% | The same two differences as `func_0012F178`. | As above. |
 | `func_00132308__21cAIUnknown3E0Part4B60` | `_Unknown/tu_0012C0E8` | 99.8% | At the loop's end retail loads the ring's count before the graphics vtable, ours after. | The plain `for` loop over the ring (this form). |
+| `func_001325B8__21cAIUnknown3E0Part8020P15cBoarderHandlerRC8t4Vector` | `_Unknown/tu_0012C0E8` | 97.1% | Retail's loop pointer is at the colours (0x410) and reaches the directions at +0x30; ours is at the directions. | The colour as a reference declared before and inside the test, and no local (83.9%). |
 
 ## Type info that differs from retail's
 

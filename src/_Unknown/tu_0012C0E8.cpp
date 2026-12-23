@@ -293,3 +293,19 @@ void cAIUnknown3E0Part8020::func_00132518()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001325B8__21cAIUnknown3E0Part8020P15cBoarderHandlerRC8t4Vector);
+#ifdef SKIP_ASM
+// How much light the rider gets from a direction: the ambient colour, and each light that shines from that side.
+float cAIUnknown3E0Part8020::func_001325B8(cBoarderHandler* handler, const t4Vector& direction)
+{
+    const tBoarderRenderVector& ambient = handler->Unknown400;
+    float total = ambient.Values[1] + ambient.Values[2] + ambient.Values[3];
+    for (int i = 0; i < 3; i++) {
+        const tBoarderRenderVector& colour = handler->Unknown410[i];
+        float facing = direction * reinterpret_cast<const t4Vector&>(handler->Unknown440[i]); // the light's direction
+        if (facing > 0.0f) {
+            total += facing * (colour.Values[1] + colour.Values[2] + colour.Values[3]);
+        }
+    }
+    return total;
+}
+#endif
