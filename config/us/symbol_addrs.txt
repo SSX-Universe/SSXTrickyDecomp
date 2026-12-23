@@ -1413,6 +1413,7 @@ __fixunsdfdi = 0x0030EC28; //type:func
 __moddi3 = 0x0030EDB0; //type:func
 __umoddi3 = 0x0030F418; //type:func
 _12cRailManNode$ActiveNode = 0x0031D4B0;
+D_00337C58 = 0x00337C58;
 gBucketMan = 0x00337C60; // size:0x8
 _14cBxSortObjNode$ObjNodeNoSortIndex = 0x00337C68; // size:0x4
 _14cBxSortObjNode$ObjNodeSortIndex = 0x00337C6C; // size:0x4
