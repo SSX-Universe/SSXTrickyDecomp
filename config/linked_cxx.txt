@@ -1,9 +1,7 @@
 # Stage B (doc/data_sections.md): units whose matching-build object is their compiled C++ (the -DSKIP_ASM compile,
 # what obj/current holds) instead of the INCLUDE_ASM object. One unit per line, the src path without the extension.
 # Add a unit only when the full link still ends with `out/SLUS_203.26: OK`.
-_Unknown/tu_0022E550
 _Unknown/tu_0022E6A8
-_Unknown/tu_0026CDC8
 _Unknown/tu_0016B9A0
 util/huffwrite
 _Unknown/tu_0017CC48
@@ -19,7 +17,6 @@ _Unknown/tu_00250368
 _Unknown/tu_00161720
 _Unknown/tu_00238DD0
 _Unknown/unk_00181AB8
-_Unknown/tu_0019E7A0
 _Unknown/tu_0020D928
 _Unknown/unk_002FB528
 bx/core/hashname

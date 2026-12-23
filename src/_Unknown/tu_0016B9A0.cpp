@@ -2,7 +2,6 @@
 #include "main/gamedata.h"
 #ifdef SKIP_ASM
 #include "_Unknown/tu_0016B9A0.h"
-#include "ui/overlayman_callees.h"
 
 extern const tVenue D_0037EE18[10];
 extern bool D_003353F0; // whether the prize of number 6 was given
