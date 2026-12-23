@@ -140,18 +140,17 @@ tCamShot CamPath::func_001708E8(const tCamShot& before, const tCamShot& from, co
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00170470", func_00170CA8__7CamPathP10tCamTargetPi);
+INCLUDE_ASM("_Unknown/tu_00170470", func_00170CA8__7CamPathP10tCamTargetPb);
 #ifdef SKIP_ASM
-// 95.9%, see doc/problematic_functions.md
 // Moves along the path by one frame's distance and returns the shot there. Sets *ended after the last camera.
-tCamShot CamPath::func_00170CA8(tCamTarget* targets, int* ended)
+tCamShot CamPath::func_00170CA8(tCamTarget* targets, bool* ended)
 {
     int first = 1;
     if (Data->Count < 2) {
-        *ended = 1;
+        *ended = true;
         return tCamShot();
     }
-    *ended = 0;
+    *ended = false;
     tCamShot shots[4];
     t3Vector position;
     float ratio;
@@ -184,7 +183,7 @@ tCamShot CamPath::func_00170CA8(tCamTarget* targets, int* ended)
             } else if (amount < 0.0f) {
                 amount = 0.0f;
             }
-            if (fabsf(step) < 0.000001f) {
+            if (EA::Math::fAbs(step) < 0.000001f) {
                 found = 1;
                 break;
             }
@@ -194,19 +193,19 @@ tCamShot CamPath::func_00170CA8(tCamTarget* targets, int* ended)
                 speed = Data->Unknown130;
             }
             float excess = ~(position - Unknown10) - speed / 60.0f;
-            if (!(fabsf(excess) > speed / 60.0f / 10.0f)) {
+            if (!(EA::Math::fAbs(excess) > speed / 60.0f / 10.0f)) {
                 found = 1;
                 break;
             }
             if (excess > 0.0f) {
                 back = 1;
-                step = -fabsf(step) * 0.5f;
+                step = -EA::Math::fAbs(step) * 0.5f;
             } else {
                 if (!(amount < 1.0f)) {
                     break;
                 }
                 if (back) {
-                    step = fabsf(excess * step / (excess - previous));
+                    step = EA::Math::fAbs(excess * step / (excess - previous));
                 }
             }
             amount += step;
@@ -216,7 +215,7 @@ tCamShot CamPath::func_00170CA8(tCamTarget* targets, int* ended)
             if (Unknown04 >= Data->Count - 2) {
                 found = 1;
                 amount = 1.0f;
-                *ended = 1;
+                *ended = true;
             } else {
                 Unknown04++;
                 amount = 0.0f;
@@ -269,6 +268,10 @@ void func_00171300()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00170470", _GLOBAL_$I$__7CamPathPCc);
+
+INCLUDE_RODATA("_Unknown/tu_00170470", D_003814B0);
+
+INCLUDE_RODATA("_Unknown/tu_00170470", D_003814C0);
 
 INCLUDE_ASM("_Unknown/tu_00170470", __tf7CamPath);
 

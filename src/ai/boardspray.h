@@ -54,7 +54,7 @@ struct tBoardSprayParticle1C20 {
     /* 0x90 */ float Unknown90; // where its texture is along the trail
     /* 0x94 */ float Unknown94; // its age
     /* 0x98 */ char Unknown98[4];
-    /* 0x9C */ int Unknown9C;
+    /* 0x9C */ bool Unknown9C; // the trail stops here
 };
 
 class cAIUnknown3E0Part1C20 {
@@ -63,8 +63,8 @@ public:
     void func_0012FED8(); // empties the ring
     void func_0012FEF0(cBoarder* boarder);
     void func_00130B98();
-    // Adds a particle of about this colour.
-    void func_00130960(const tBoarderRenderVector& colour, int arg);
+    // Adds a particle of about this colour; the trail stops at it when isEnd is set.
+    void func_00130960(const tBoarderRenderVector& colour, bool isEnd);
     // Lays out the points and velocities of the next particle.
     void func_001306B0(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
                        const t4Vector& velocity, float width, float alpha);
@@ -104,10 +104,10 @@ public:
 
     /* 0x0000 */ int Unknown0000;
     /* 0x0004 */ int Unknown0004;
-    /* 0x0008 */ int Unknown0008;
+    /* 0x0008 */ bool Unknown0008;
     /* 0x000C */ float Unknown000C; // the particles a second thrown in the air
     /* 0x0010 */ t4Vector Unknown0010; // where the last sparks were thrown from
-    /* 0x0020 */ int Unknown0020;      // set while sparks are being thrown
+    /* 0x0020 */ bool Unknown0020;      // set while sparks are being thrown
     /* 0x0024 */ tBoarderRenderVector Unknown0024; // the colour, alpha first
     /* 0x0034 */ char Unknown0034[0xC];
     /* 0x0040 */ tBoardSprayParticle4B60 Unknown0040[40];

@@ -47,8 +47,8 @@ float cGroundMotion::getSnowForce(const tAIUnknown24* surface, float depth, floa
 
 #ifdef SKIP_ASM
 // Descriptive name: the smaller of the two, taken to be a min helper of the original. With the comparison written in
-// getBoostForce it matches less (99.2% as an if, 96.5% as a conditional, against 99.9%).
-static inline float least(float a, float b)
+// getBoostForce it matches less (99.2% as an if, 96.5% as a conditional); by value, one load takes another register.
+static inline float least(const float& a, const float& b)
 {
     return !(a < b) ? b : a;
 }
@@ -56,7 +56,6 @@ static inline float least(float a, float b)
 
 INCLUDE_ASM("_Unknown/tu_00109858", getBoostForce__13cGroundMotionPC12tAIUnknown24);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // The forward push from boosting and from the surface's own boost, weaker when the rider faces away from the path.
 float cGroundMotion::getBoostForce(const tAIUnknown24* surface)
 {

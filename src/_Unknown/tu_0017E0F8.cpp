@@ -104,7 +104,16 @@ static const tBlockPoolDesc blockPools[12] = {
     {192, 0x400}, {60, 0x580}, {40, 0x800}, {1, 0x1000}, {1, 0x2000}, {1, 0x4000},
 };
 
-// 97.4%, see doc/problematic_functions.md
+// Descriptive name: a letter in upper case.
+static inline char upperCase(char c)
+{
+    if (c >= 'a' && c <= 'z') {
+        return c - 0x20;
+    }
+    return c;
+}
+
+// 99.6%, see doc/problematic_functions.md
 // Loads a race: makes the game's managers, its views, its fonts and overlays. Unknown08 counts the steps.
 void cGame::Init()
 {
@@ -118,7 +127,7 @@ void cGame::Init()
     D_00337C58->Pads->GetPad(0)->func_0017AA90(table->getOptions()->Unknown1670 != 0);
     D_00337C58->Pads->GetPad(1)->func_0017AA90(table->getOptions()->Unknown1674 != 0);
     Unknown68 = 0;
-    Unknown48 = 0;
+    Unknown48 = false;
     Unknown70 = -1.0f;
     func_0023D4C8(roster->Unknown328);
     Unknown54 = false;
@@ -191,8 +200,7 @@ void cGame::Init()
     char name[0x40];
     libc__strcpy_newlib_(name, func_00186350(&D_00337C58->Unknown64, Unknown10));
     for (int i = 0; name[i]; i++) {
-        int c = name[i]; // to upper case
-        name[i] = static_cast<unsigned int>(c - 'a') < 26 ? c - 0x20 : c;
+        name[i] = upperCase(name[i]);
     }
     D_00343050->func_00224CF8(name);
     func_00154580();
@@ -210,7 +218,8 @@ void cGame::Init()
     new ("FogMan", 0) cFogObjMan(1);
     func_001458E0();
     func_0017F168(func_0017F158(this));
-    D_00337C58->func_0017B980(D_00337C58->func_0017B970());
+    cApplication* app = D_00337C58;
+    app->func_0017B980(app->func_0017B970());
     func_0017F1A0(func_0017F190());
     D_00337C58->Unknown08 = 9;
     D_00337C58->func_0017C2E0();

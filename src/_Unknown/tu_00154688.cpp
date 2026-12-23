@@ -73,18 +73,15 @@ void cTrickInfo::func_00154688(cInput* input, int arg0, int arg1)
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_001546C8__FP6cInputPcPC10tTrickKeys);
 #ifdef SKIP_ASM
-// 91.6%, see doc/problematic_functions.md
 // Writes how a trick is done, with a character for each button.
 void func_001546C8(cInput* input, char* text, const tTrickKeys* trick)
 {
     int length = 0;
     MEM_fill(text, 0, 0x30);
     int flips = trick->Flips;
-    cAI* ai = D_00337C58->Unknown730->Unknown1C;
-    for (int i = 0; i < ai->Unknown7C; i++) {
-        cPlayer* player = ai->Unknown8C[i];
-        if (player->Unknown870 == input) {
-            if (player->Unknown464->Unknown40) {
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown7C; i++) {
+        if (D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown870 == input) {
+            if (D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown464->Unknown40) {
                 flips = -flips;
             }
             break;
@@ -317,9 +314,12 @@ void cGameTrickInfo::func_001550C0(int value)
 }
 #endif
 
-void func_001550C8()
+INCLUDE_ASM("_Unknown/tu_00154688", func_00154B18__10cTrickInfoP6cInputff);
+#ifdef SKIP_ASM
+void cTrickInfo::func_00154B18(cInput* input, float x, float y)
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00154E20__10cTrickInfoP6cInput);
 #ifdef SKIP_ASM
@@ -329,13 +329,19 @@ float cTrickInfo::func_00154E20(cInput* input)
 }
 #endif
 
-void func_001550E0()
+INCLUDE_ASM("_Unknown/tu_00154688", func_001550E0__10cTrickInfoPfif);
+#ifdef SKIP_ASM
+void cTrickInfo::func_001550E0(float* x, int index, float y)
 {
 }
+#endif
 
-void func_001550E8()
+INCLUDE_ASM("_Unknown/tu_00154688", func_001550E8__10cTrickInfo);
+#ifdef SKIP_ASM
+void cTrickInfo::func_001550E8()
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_001550F0__10cTrickInfoP5cFont);
 #ifdef SKIP_ASM

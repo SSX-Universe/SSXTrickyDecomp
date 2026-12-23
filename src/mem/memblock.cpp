@@ -2,8 +2,8 @@
 
 #ifdef SKIP_ASM
 #include "memclass.h"
+#include "string.h"
 
-int func_002FD260(const char* text); // strlen
 #endif
 
 INCLUDE_ASM("mem/memblock", MEM_initblock);

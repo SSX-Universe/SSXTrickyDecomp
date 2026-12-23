@@ -8,6 +8,8 @@
 #include "sound/bxaudio.h"
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00115100", D_00365050);
+
 INCLUDE_RODATA("_Unknown/tu_00115100", D_00365060);
 
 INCLUDE_RODATA("_Unknown/tu_00115100", D_00365078);
@@ -226,3 +228,6 @@ void cRaceHandler::func_00115100(cAI& ai)
     }
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00115100", D_00365110);
+

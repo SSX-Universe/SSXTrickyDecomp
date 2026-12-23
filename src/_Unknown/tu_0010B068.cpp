@@ -32,13 +32,6 @@ void cRailSlideMotion::loseFocus(int next)
 
 INCLUDE_ASM("_Unknown/tu_0010B068", resolve__16cRailSlideMotion);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
-// Descriptive name: a row of a matrix, by value.
-static inline t4Vector row(const t4Matrix& m, int i)
-{
-    return m.Rows[i];
-}
-
 // Moves the rider one frame along the rail, or away from it when he's too far off.
 void cRailSlideMotion::resolve()
 {
@@ -46,10 +39,10 @@ void cRailSlideMotion::resolve()
     float time = Unknown12C * (1.0f / 60.0f);
     tIntersectInfo info;
     t4Vector direction = !Unknown150;
-    const t4Vector& boardPos = row(Unknown4A60, 3);
-    const t4Vector& side = row(Unknown4A60, 0);
-    const t4Vector& front = row(Unknown4A60, 1);
-    const t4Vector& up = row(Unknown4A60, 2);
+    const t4Vector& boardPos = Unknown4A60.getOffset();
+    const t4Vector& side = Unknown4A60.getXAxis();
+    const t4Vector& front = Unknown4A60.getYAxis();
+    const t4Vector& up = Unknown4A60.getZAxis();
     if (func_00259330(&D_00346488, boardPos, direction, &info)) {
         Unknown290 = info.Stype;
         Unknown2D0 = info.Ipos;

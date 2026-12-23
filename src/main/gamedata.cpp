@@ -13,7 +13,7 @@
 
 #ifdef SKIP_ASM
 #include "_Unknown/tu_00167208.h"
-extern int D_003352C0[4];
+extern tRiderId D_003352C0[12]; // the riders in the order of the front end
 
 // Descriptive name: the locale text with this id.
 static inline const unsigned short* getText(int id)
@@ -21,6 +21,8 @@ static inline const unsigned short* getText(int id)
     return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id);
 }
 #endif
+
+INCLUDE_RODATA("main/gamedata", D_00379D20);
 
 INCLUDE_ASM("main/gamedata", func_001617A0__15tAIUnknownTable);
 #ifdef SKIP_ASM
@@ -158,7 +160,6 @@ INCLUDE_RODATA("main/gamedata", D_00379D58);
 
 INCLUDE_ASM("main/gamedata", func_00161B40__15tAIUnknownTable);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 // Gives everything that is saved its starting values.
 void tAIUnknownTable::func_00161B40()
 {
@@ -530,7 +531,7 @@ void tAIUnknownTable::func_00161B40()
     strcpy(Options.Unknown16BC[7].B.Entries[4].Unknown00, "YAKBAR");
     strcpy(Options.Unknown16BC[7].C.Entries[4].Unknown00, "YAKBAR");
     Options.Unknown0000 = 0x407;
-    Options.Unknown0004 = ((1 << D_003352C0[0]) | (1 << D_003352C0[3])) | ((1 << D_003352C0[2]) | (1 << D_003352C0[1]));
+    Options.Unknown0004 = (1 << D_003352C0[0]) | (1 << D_003352C0[1]) | (1 << D_003352C0[2]) | (1 << D_003352C0[3]);
     Unknown3260 = 2;
     Unknown36FC = 0;
     for (int i = 0; i < 12; i++) {
@@ -1153,11 +1154,10 @@ INCLUDE_ASM("main/gamedata", func_00164258__18tAIUnknownSlotInfoi);
 #ifdef SKIP_ASM
 int tAIUnknownSlotInfo::func_00164258(int bit)
 {
-    int result = 1;
-    if (!((Unknown08 >> bit) & 1)) {
-        result = (Unknown04 >> bit) & 1;
+    if (!((Unknown08 >> bit) & 1) && !((Unknown04 >> bit) & 1)) {
+        return 0;
     }
-    return result;
+    return 1;
 }
 #endif
 
@@ -1374,11 +1374,14 @@ void tAIUnknownTable::func_00164950(int index, int id)
 
 INCLUDE_ASM("main/gamedata", func_00164968__15tAIUnknownTableiPCc);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
+// Gives the player with this id a new name, unless the name is empty or blank.
 char* tAIUnknownTable::func_00164968(int id, const char* name)
 {
     int slot = func_00166550(id);
     char* dest = Slots[slot].Name;
+    if (*name == 0) {
+        return dest;
+    }
     const char* c;
     for (c = name; *c; c++) {
         if (*c != ' ') {
@@ -1558,12 +1561,19 @@ void tAIUnknownTable::func_00164F78(int id, int value)
 
 INCLUDE_ASM("main/gamedata", func_00164FC0__15tAIUnknownTable);
 #ifdef SKIP_ASM
-// 95.9%, see doc/problematic_functions.md
+// Descriptive names. The three record lists of a course (tAIUnknownRecord150). An enum: with an int here the stores into the
+// list below come in another order than retail's.
+enum tRecordList {
+    kRecordList_A,
+    kRecordList_B,
+    kRecordList_C
+};
+
 // Descriptive member names. A course record that a rider of the race has beaten (unnamed); the list ends with a
 // negative rider. Size 0x10.
 struct tAIUnknown32ECA0 {
     /* 0x0 */ int Rider;
-    /* 0x4 */ int Kind; // which of the course's three lists it is in
+    /* 0x4 */ tRecordList Kind; // the list it is in
     /* 0x8 */ tAIUnknownCoursePart* Part;
     /* 0xC */ tAIUnknownCourseEntry* Entry;
 };
@@ -1612,7 +1622,7 @@ void tAIUnknownTable::func_00164FC0()
                     func_00166968(&record->B, Unknown3264.Unknown30[index].Unknown7C, &entry);
                 if (added) {
                     D_0032ECA0[count].Rider = rider->Unknown65;
-                    D_0032ECA0[count].Kind = 1;
+                    D_0032ECA0[count].Kind = kRecordList_B;
                     D_0032ECA0[count].Part = &record->B;
                     D_0032ECA0[count].Entry = added;
                     count++;
@@ -1632,7 +1642,7 @@ void tAIUnknownTable::func_00164FC0()
                 tAIUnknownCourseEntry* added = func_00166968(&record->A, Unknown3264.Unknown18[index], &entry);
                 if (added) {
                     D_0032ECA0[count].Rider = rider->Unknown65;
-                    D_0032ECA0[count].Kind = 0;
+                    D_0032ECA0[count].Kind = kRecordList_A;
                     D_0032ECA0[count].Part = &record->A;
                     D_0032ECA0[count].Entry = added;
                     count++;
@@ -1649,7 +1659,7 @@ void tAIUnknownTable::func_00164FC0()
         tAIUnknownCourseEntry* added = func_00166968(&record->C, Unknown3264.Unknown18[index], &entry);
         if (added) {
             D_0032ECA0[count].Rider = rider->Unknown65;
-            D_0032ECA0[count].Kind = 2;
+            D_0032ECA0[count].Kind = kRecordList_C;
             D_0032ECA0[count].Part = &record->C;
             D_0032ECA0[count].Entry = added;
             count++;
@@ -1847,7 +1857,6 @@ void tAIUnknownTable::func_00165B98()
 
 INCLUDE_ASM("main/gamedata", func_00165CF0__15tAIUnknownTable);
 #ifdef SKIP_ASM
-// 98.1%, see doc/problematic_functions.md
 // Fills the roster for a race: the players' riders, then their rivals, then others at random, in a random order.
 void tAIUnknownTable::func_00165CF0()
 {
@@ -1863,10 +1872,9 @@ void tAIUnknownTable::func_00165CF0()
     }
     for (int i = 0; i < 4 && count != Roster.Count; i++) {
         if (Slots[i].Id >= 0) {
+            riders[count] = Slots[i].Unknown14->Unknown00;
             slots[count] = i;
-            tRiderId rider = Slots[i].Unknown14->Unknown00;
-            riders[count] = rider;
-            used |= 1 << rider;
+            used |= 1 << riders[count];
             extra = Slots[i].Unknown18;
             count++;
         }
@@ -1915,8 +1923,8 @@ void tAIUnknownTable::func_00165CF0()
         for (int i = 0; i < Roster.Count; i++) {
             int j = BXrand() % Roster.Count;
             {
-                rider = riders[j];
                 slot = slots[j];
+                rider = riders[j];
                 int otherSlot = slots[i];
                 tRiderId otherRider = riders[i];
                 slots[j] = otherSlot;
@@ -1931,8 +1939,8 @@ void tAIUnknownTable::func_00165CF0()
         }
         if (Roster.Unknown31C == 11 && (place == 2 || place == 3)) {
             {
-                rider = riders[1];
                 slot = slots[1];
+                rider = riders[1];
                 int otherSlot = slots[place];
                 tRiderId otherRider = riders[place];
                 slots[1] = otherSlot;
@@ -1955,8 +1963,8 @@ void tAIUnknownTable::func_00165CF0()
                         other = 0;
                     }
                     {
-                        rider = riders[0];
                         slot = slots[0];
+                        rider = riders[0];
                         int otherSlot = slots[1];
                         tRiderId otherRider = riders[1];
                         slots[0] = otherSlot;
@@ -1967,8 +1975,8 @@ void tAIUnknownTable::func_00165CF0()
                     place = 1;
                 }
                 {
-                    rider = riders[place - 1];
                     slot = slots[place - 1];
+                    rider = riders[place - 1];
                     int otherSlot = slots[other];
                     tRiderId otherRider = riders[other];
                     slots[place - 1] = otherSlot;
@@ -1991,8 +1999,8 @@ void tAIUnknownTable::func_00165CF0()
                         other = place;
                     }
                     {
-                        rider = riders[place];
                         slot = slots[place];
+                        rider = riders[place];
                         int otherSlot = slots[Roster.Count - 2];
                         tRiderId otherRider = riders[Roster.Count - 2];
                         slots[place] = otherSlot;
@@ -2003,8 +2011,8 @@ void tAIUnknownTable::func_00165CF0()
                     place = Roster.Count - 2;
                 }
                 {
-                    rider = riders[place + 1];
                     slot = slots[place + 1];
+                    rider = riders[place + 1];
                     int otherSlot = slots[other];
                     tRiderId otherRider = riders[other];
                     slots[place + 1] = otherSlot;
@@ -2172,41 +2180,3 @@ void tAIUnknownTable::func_00166800()
     Unknown36FC = REAL__MEM_alloc("Replay load", 0x80000, 0x10);
 }
 #endif
-
-// The unit's .data, at the end of the file (doc/data_sections.md).
-// The riders' names and prefixes, in .sdata.
-extern const char D_0037DD10[];
-extern const char D_0037DD18[];
-extern const char D_0037DD20[];
-extern const char D_0037DD28[];
-extern const char D_0037DD30[];
-extern const char D_0037DD38[];
-extern const char D_0037DD40[];
-extern const char D_0037DD48[];
-extern const char D_0037DD50[];
-extern const char D_0037DD58[];
-extern const char D_0037DD60[];
-extern const char D_0037DD68[];
-extern const char D_0037DD70[];
-extern const char D_0037DD78[];
-extern const char D_0037DD80[];
-extern const char D_0037DD88[];
-extern const char D_0037DD90[];
-extern const char D_0037DD98[];
-extern const char D_0037DDA0[];
-extern const char D_0037DDA8[];
-extern const char D_0037DDB0[];
-tAIUnknown331EA8 D_00331EA8[12] = {
-    { (tRiderId)0, D_0037DD10, D_0037DD18, { 40, 75, 80, 23, 20, 23, 28, 70, 20, 70, 75, 40, 28, 60, 48, 28 }, { 85, 95, 85, 85 }, 80, { 0 }, 0.85f, 1, 0, (tEntryValue)0, 0 },
-    { (tRiderId)1, D_0037DD20, D_0037DD28, { 28, 48, 95, 28, 13, 28, 43, 80, 13, 90, 94, 28, 43, 40, 50, 43 }, { 85, 85, 80, 99 }, 60, { 0 }, 0.7f, 0, 1, (tEntryValue)1, 1 },
-    { (tRiderId)2, D_0037DD30, D_0037DD38, { 25, 99, 80, 23, 50, 23, 13, 64, 50, 50, 55, 25, 13, 99, 95, 13 }, { 85, 85, 99, 80 }, 127, { 0 }, 1.0f, 0, 2, (tEntryValue)2, 2 },
-    { (tRiderId)3, D_0037DD40, D_0037DD40, { 28, 65, 90, 23, 15, 23, 45, 85, 15, 94, 88, 28, 45, 45, 56, 45 }, { 80, 85, 85, 99 }, 65, { 0 }, 0.75f, 0, 3, (tEntryValue)3, 3 },
-    { (tRiderId)4, D_0037DD48, D_0037DD48, { 30, 85, 80, 23, 23, 23, 35, 75, 23, 70, 80, 30, 35, 66, 84, 35 }, { 85, 85, 90, 90 }, 75, { 0 }, 0.87f, 1, 4, (tEntryValue)4, 4 },
-    { (tRiderId)5, D_0037DD50, D_0037DD50, { 33, 75, 80, 28, 20, 28, 30, 82, 20, 75, 75, 33, 30, 56, 82, 30 }, { 85, 90, 85, 90 }, 65, { 0 }, 0.85f, 0, 5, (tEntryValue)5, 5 },
-    { (tRiderId)6, D_0037DD58, D_0037DD60, { 30, 70, 85, 18, 23, 18, 40, 88, 23, 80, 65, 30, 40, 80, 72, 40 }, { 80, 88, 83, 99 }, 85, { 0 }, 0.9f, 1, 6, (tEntryValue)6, 6 },
-    { (tRiderId)7, D_0037DD68, D_0037DD70, { 30, 85, 75, 25, 25, 25, 30, 70, 25, 70, 70, 30, 30, 88, 64, 30 }, { 80, 95, 85, 90 }, 70, { 0 }, 0.95f, 1, 7, (tEntryValue)7, 7 },
-    { (tRiderId)8, D_0037DD78, D_0037DD80, { 38, 95, 75, 15, 30, 15, 28, 70, 30, 75, 70, 38, 28, 85, 10, 28 }, { 90, 88, 88, 85 }, 84, { 0 }, 0.85f, 0, 8, (tEntryValue)7, 8 },
-    { (tRiderId)9, D_0037DD88, D_0037DD90, { 33, 65, 80, 23, 18, 23, 38, 75, 18, 75, 80, 33, 38, 70, 10, 38 }, { 85, 90, 75, 99 }, 63, { 0 }, 0.9f, 1, 9, (tEntryValue)7, 9 },
-    { (tRiderId)10, D_0037DD98, D_0037DDA0, { 43, 40, 75, 20, 33, 20, 15, 70, 33, 70, 65, 43, 15, 90, 10, 15 }, { 90, 99, 90, 70 }, 93, { 0 }, 0.98f, 0, 10, (tEntryValue)7, 10 },
-    { (tRiderId)11, D_0037DDA8, D_0037DDB0, { 40, 55, 80, 28, 13, 28, 30, 80, 13, 80, 80, 40, 30, 50, 10, 30 }, { 90, 95, 80, 85 }, 54, { 0 }, 0.85f, 0, 11, (tEntryValue)7, 11 },
-};

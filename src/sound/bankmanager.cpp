@@ -129,6 +129,8 @@ void cBankInstance::Unload()
 }
 #endif
 
+INCLUDE_RODATA("sound/bankmanager", D_0039E6B8);
+
 INCLUDE_ASM("sound/bankmanager", AllocMem__13cBankInstanceiii);
 #ifdef SKIP_ASM
 // Allocates the bank's sound memory and main memory. If the sound manager returns -3, the sound part is

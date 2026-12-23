@@ -3,6 +3,7 @@
 
 // Unnamed functions of the game's own code that the overlays call (the text helpers work on the 16-bit
 // strings of the locale tables).
+#include "_Unknown/tu_0016B9A0.h"
 #include "ai/trickname.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"
@@ -17,12 +18,6 @@ class cGame;
 class cBXAudio;
 
 // Speech of the results and selection screens (_Unknown/tu_002307F0).
-
-int func_0016BB58(int value); // at most 3
-int func_0016BAA8(int score, int course); // 0 to 2: gold, silver or bronze for a score; 3: none
-tVenue func_0016B9A0(int index); // entries of three tables, -1 when out of range
-tVenue func_0016B9C8(int index);
-tVenue func_0016B9F0(int index);
 
 int func_0017F158(cGame* game);
 void func_001FC728(void* record, float x, float y, float width, float height, int flags, float u, float v);

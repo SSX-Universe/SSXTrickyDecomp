@@ -98,6 +98,8 @@ INCLUDE_ASM("sound/controller", _GLOBAL_$I$__11cControllerii14eSOUNDDEF_MODE);
 #include "ui/overlaycolours.h"
 #endif
 
+INCLUDE_RODATA("sound/controller", D_0039FAC0);
+
 INCLUDE_RODATA("sound/controller", _vt$11cController);
 
 INCLUDE_ASM("sound/controller", __tf11cController);

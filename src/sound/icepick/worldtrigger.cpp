@@ -269,3 +269,6 @@ float func_0022BDE8(const t3Vector& a, const t3Vector& b)
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
 }
 #endif
+
+INCLUDE_RODATA("sound/icepick/worldtrigger", D_003A0968);
+

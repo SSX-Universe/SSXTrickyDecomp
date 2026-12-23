@@ -28,6 +28,8 @@ static inline cSkelSequence* getHead(tSkelSequenceList* list) { return list->Hea
 static inline cSkelSequence* getTail(tSkelSequenceList* list) { return &list->Tail; }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_0015F060", D_00379100);
+
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F060__14cAIUnknown46C0P16cBoarderSequenceP17tSkelSequenceListiii);
 #ifdef SKIP_ASM
 // 97.2%, see doc/problematic_functions.md
@@ -970,3 +972,6 @@ int cAIUnknown46C0::func_00161640(cBoarderSequence* sequence, int id)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", _GLOBAL_$I$func_0015F060__14cAIUnknown46C0P16cBoarderSequenceP17tSkelSequenceListiii);
+
+INCLUDE_RODATA("_Unknown/tu_0015F060", D_00379768);
+

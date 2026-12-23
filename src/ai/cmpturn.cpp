@@ -254,3 +254,14 @@ void cComputer::avoidTargetCruise(tComputerInput* input)
 INCLUDE_ASM("ai/cmpturn", _GLOBAL_$I$calcTilt__9cComputerRC6t4vect);
 
 INCLUDE_ASM("ai/cmpturn", func_001381E0);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "ai/computer.h"
+
+// The handlers a computer rider switches between.
+cComputer::Handler D_0031D318[4] = {
+    &cComputer::jumpSetupCruise,
+    &cComputer::followPathCruise,
+    &cComputer::avoidTargetCruise,
+    &cComputer::attackTargetCruise,
+};

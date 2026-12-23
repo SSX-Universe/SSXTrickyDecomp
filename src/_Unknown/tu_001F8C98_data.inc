@@ -1,950 +1,278 @@
-// The initialised data of this unit, in address order (doc/data_sections.md).
-extern const char D_00394B88[];
-extern const char D_00394BA0[];
-extern const char D_00394BC0[];
-extern const char D_00394BE0[];
-extern const char D_00394C00[];
-extern const char D_00394C20[];
-extern const char D_00394C40[];
-extern const char D_00394C60[];
-extern const char D_00394C80[];
-extern const char D_00394CA0[];
-extern const char D_00394CC0[];
-extern const char D_00394CE0[];
-extern const char D_00394D00[];
-extern const char D_00394D20[];
-extern const char D_00394D40[];
-extern const char D_00394D60[];
-extern const char D_00394D80[];
-extern const char D_00394DA0[];
-extern const char D_00394DC0[];
-extern const char D_00394DD8[];
-extern const char D_00394DF8[];
-extern const char D_00394E18[];
-extern const char D_00394E38[];
-extern const char D_00394E58[];
-extern const char D_00394E78[];
-extern const char D_00394E98[];
-extern const char D_00394EB8[];
-extern const char D_00394ED8[];
-extern const char D_00394EF8[];
-extern const char D_00394F10[];
-extern const char D_00394F28[];
-extern const char D_00394F40[];
-extern const char D_00394F60[];
-extern const char D_00394F80[];
-extern const char D_00394FA0[];
-extern const char D_00394FC0[];
-extern const char D_00394FE0[];
-extern const char D_00395000[];
-extern const char D_00395020[];
-extern const char D_00395040[];
-extern const char D_00395060[];
-extern const char D_00395080[];
-extern const char D_003950A0[];
-extern const char D_003950C0[];
-extern const char D_003950E0[];
-extern const char D_00395100[];
-extern const char D_00395120[];
-extern const char D_00395140[];
-extern const char D_00395160[];
-extern const char D_00395180[];
-extern const char D_003951A0[];
-extern const char D_003951C0[];
-extern const char D_003951E0[];
-extern const char D_00395200[];
-extern const char D_00395220[];
-extern const char D_00395240[];
-extern const char D_00395260[];
-extern const char D_00395280[];
-extern const char D_003952A0[];
-extern const char D_003952C0[];
-extern const char D_003952E0[];
-extern const char D_00395300[];
-extern const char D_00395320[];
-extern const char D_00395340[];
-extern const char D_00395360[];
-extern const char D_00395380[];
-extern const char D_003953A0[];
-extern const char D_003953C0[];
-extern const char D_003953E0[];
-extern const char D_00395400[];
-extern const char D_00395420[];
-extern const char D_00395440[];
-extern const char D_00395460[];
-extern const char D_00395480[];
-extern const char D_003954A0[];
-extern const char D_003954C0[];
-extern const char D_003954E0[];
-extern const char D_00395500[];
-extern const char D_00395520[];
-extern const char D_00395540[];
-extern const char D_00395560[];
-extern const char D_00395580[];
-extern const char D_003955A0[];
-extern const char D_003955C0[];
-extern const char D_003955E0[];
-extern const char D_00395600[];
-extern const char D_00395620[];
-extern const char D_00395640[];
-extern const char D_00395660[];
-extern const char D_00395680[];
-extern const char D_003956A0[];
-extern const char D_003956C0[];
-extern const char D_003956E0[];
-extern const char D_00395700[];
-extern const char D_00395720[];
-extern const char D_00395740[];
-extern const char D_00395760[];
-extern const char D_00395780[];
-extern const char D_003957A0[];
-extern const char D_003957C0[];
-extern const char D_003957E0[];
-extern const char D_00395800[];
-extern const char D_00395820[];
-extern const char D_00395840[];
-extern const char D_00395860[];
-extern const char D_00395880[];
-extern const char D_003958A0[];
-extern const char D_003958C0[];
-extern const char D_003958E0[];
-extern const char D_00395900[];
-extern const char D_00395920[];
-extern const char D_00395940[];
-extern const char D_00395960[];
-extern const char D_00395980[];
-extern const char D_003959A0[];
-extern const char D_003959C0[];
-extern const char D_003959E0[];
-extern const char D_00395A00[];
-extern const char D_00395A20[];
-extern const char D_00395A40[];
-extern const char D_00395A60[];
-extern const char D_00395A80[];
-extern const char D_00395AA0[];
-extern const char D_00395AC0[];
-extern const char D_00395AE0[];
-extern const char D_00395B00[];
-extern const char D_00395B20[];
-extern const char D_00395B40[];
-extern const char D_00395B60[];
-extern const char D_00395B80[];
-extern const char D_00395BA0[];
-extern const char D_00395BC0[];
-extern const char D_00395BE0[];
-extern const char D_00395C00[];
-extern const char D_00395C20[];
-extern const char D_00395C40[];
-extern const char D_00395C60[];
-extern const char D_00395C80[];
-extern const char D_00395CA0[];
-extern const char D_00395CC0[];
-extern const char D_00395CE0[];
-extern const char D_00395D00[];
-extern const char D_00395D20[];
-extern const char D_00395D40[];
-extern const char D_00395D60[];
-extern const char D_00395D80[];
-extern const char D_00395DA0[];
-extern const char D_00395DC0[];
-extern const char D_00395DE0[];
-extern const char D_00395E00[];
-extern const char D_00395E20[];
-extern const char D_00395E40[];
-extern const char D_00395E60[];
-extern const char D_00395E80[];
-extern const char D_00395EA0[];
-extern const char D_00395EC0[];
-extern const char D_00395EE0[];
-extern const char D_00395F00[];
-extern const char D_00395F20[];
-extern const char D_00395F40[];
-extern const char D_00395F60[];
-extern const char D_00395F80[];
-extern const char D_00395FA0[];
-extern const char D_00395FC0[];
-extern const char D_00395FE0[];
-extern const char D_00396000[];
-extern const char D_00396020[];
-extern const char D_00396040[];
-extern const char D_00396060[];
-extern const char D_00396080[];
-extern const char D_003960A0[];
-extern const char D_003960C0[];
-extern const char D_003960E0[];
-extern const char D_00396100[];
-extern const char D_00396120[];
-extern const char D_00396140[];
-extern const char D_00396160[];
-extern const char D_00396180[];
-extern const char D_003961A0[];
-extern const char D_003961C0[];
-extern const char D_003961E0[];
-extern const char D_00396200[];
-extern const char D_00396220[];
-extern const char D_00396240[];
-extern const char D_00396260[];
-extern const char D_00396280[];
-extern const char D_003962A0[];
-extern const char D_003962C0[];
-extern const char D_003962E0[];
-extern const char D_00396300[];
-extern const char D_00396320[];
-extern const char D_00396340[];
-extern const char D_00396360[];
-extern const char D_00396380[];
-extern const char D_003963A0[];
-extern const char D_003963C0[];
-extern const char D_003963E0[];
-extern const char D_00396400[];
-extern const char D_00396420[];
-extern const char D_00396440[];
-extern const char D_00396460[];
-extern const char D_00396480[];
-extern const char D_003964A0[];
-extern const char D_003964C0[];
-extern const char D_003964E0[];
-extern const char D_00396500[];
-extern const char D_00396520[];
-extern const char D_00396540[];
-extern const char D_00396560[];
-extern const char D_00396580[];
-extern const char D_003965A0[];
-extern const char D_003965C0[];
-extern const char D_003965E0[];
-extern const char D_00396600[];
-extern const char D_00396620[];
-extern const char D_00396640[];
-extern const char D_00396660[];
-extern const char D_00396680[];
-extern const char D_003966A0[];
-extern const char D_003966C0[];
-extern const char D_003966E0[];
-extern const char D_00396700[];
-extern const char D_00396720[];
-extern const char D_00396740[];
-extern const char D_00396760[];
-extern const char D_00396780[];
-extern const char D_003967A0[];
-extern const char D_003967C0[];
-extern const char D_003967E0[];
-extern const char D_00396800[];
-extern const char D_00396820[];
-extern const char D_00396840[];
-extern const char D_00396860[];
-extern const char D_00396880[];
-extern const char D_003968A0[];
-extern const char D_003968C0[];
-extern const char D_003968E0[];
-extern const char D_00396900[];
-extern const char D_00396920[];
-extern const char D_00396940[];
-extern const char D_00396960[];
-extern const char D_00396980[];
-extern const char D_003969A0[];
-extern const char D_003969C0[];
-extern const char D_003969E0[];
-extern const char D_00396A00[];
-extern const char D_00396A20[];
-extern const char D_00396A40[];
-extern const char D_00396A60[];
-extern const char D_00396A80[];
-extern const char D_00396AA0[];
-extern const char D_00396AC0[];
-extern const char D_00396AE0[];
-extern const char D_00396B00[];
-extern const char D_00396B20[];
-extern const char D_00396B40[];
-extern const char D_00396B60[];
-extern const char D_00396B80[];
-extern const char D_00396BA0[];
-extern const char D_00396BC0[];
-extern const char D_00396BE0[];
-extern const char D_00396C00[];
-extern const char D_00396C20[];
-extern const char D_00396C40[];
-extern const char D_00396C60[];
-extern const char D_00396C80[];
-extern const char D_00396CA0[];
-extern const char D_00396CC0[];
-extern const char D_00396CE0[];
-extern const char D_00396D00[];
-extern const char D_00396D20[];
-extern const char D_00396D40[];
-extern const char D_00396D60[];
-extern const char D_00396D80[];
-extern const char D_00396DA0[];
-extern const char D_00396DC0[];
-extern const char D_00396DE0[];
-extern const char D_00396E00[];
-extern const char D_00396E20[];
-extern const char D_00396E40[];
-extern const char D_00396E60[];
-extern const char D_00396E80[];
-extern const char D_00396EA0[];
-extern const char D_00396EC0[];
-extern const char D_00396EE0[];
-extern const char D_00396F00[];
-extern const char D_00396F20[];
-extern const char D_00396F40[];
-extern const char D_00396F60[];
-extern const char D_00396F80[];
-extern const char D_00396FA0[];
-extern const char D_00396FC0[];
-extern const char D_00396FE0[];
-extern const char D_00397000[];
-extern const char D_00397020[];
-extern const char D_00397040[];
-extern const char D_00397060[];
-extern const char D_00397080[];
-extern const char D_003970A0[];
-extern const char D_003970C0[];
-extern const char D_003970E0[];
-extern const char D_00397100[];
-extern const char D_00397120[];
-extern const char D_00397140[];
-extern const char D_00397160[];
-extern const char D_00397180[];
-extern const char D_003971A0[];
-extern const char D_003971C0[];
-extern const char D_003971E0[];
-extern const char D_00397200[];
-extern const char D_00397220[];
-extern const char D_00397240[];
-extern const char D_00397260[];
-extern const char D_00397280[];
-extern const char D_003972A0[];
-extern const char D_003972C0[];
-extern const char D_003972E0[];
-extern const char D_00397300[];
-extern const char D_00397320[];
-extern const char D_00397340[];
-extern const char D_00397360[];
-extern const char D_00397380[];
-extern const char D_003973A0[];
-extern const char D_003973C0[];
-extern const char D_003973E0[];
-extern const char D_00397400[];
-extern const char D_00397420[];
-extern const char D_00397440[];
-extern const char D_00397460[];
-extern const char D_00397480[];
-extern const char D_003974A0[];
-extern const char D_003974C0[];
-extern const char D_003974E0[];
-extern const char D_00397500[];
-extern const char D_00397520[];
-extern const char D_00397540[];
-extern const char D_00397560[];
-extern const char D_00397580[];
-extern const char D_003975A0[];
-extern const char D_003975C0[];
-extern const char D_003975E0[];
-extern const char D_00397600[];
-extern const char D_00397620[];
-extern const char D_00397640[];
-extern const char D_00397660[];
-extern const char D_00397680[];
-extern const char D_003976A0[];
-extern const char D_003976C0[];
-extern const char D_003976E0[];
-extern const char D_00397700[];
-extern const char D_00397720[];
-extern const char D_00397740[];
-extern const char D_00397760[];
-extern const char D_00397780[];
-extern const char D_003977A0[];
-extern const char D_003977C0[];
-extern const char D_003977E0[];
-extern const char D_00397800[];
-extern const char D_00397820[];
-extern const char D_00397840[];
-extern const char D_00397860[];
-extern const char D_00397880[];
-extern const char D_003978A0[];
-extern const char D_003978C0[];
-extern const char D_003978E0[];
-extern const char D_00397900[];
-extern const char D_00397920[];
-extern const char D_00397940[];
-extern const char D_00397960[];
-extern const char D_00397980[];
-extern const char D_003979A0[];
-extern const char D_003979C0[];
-extern const char D_003979E0[];
-extern const char D_00397A00[];
-extern const char D_00397A20[];
-extern const char D_00397A40[];
-extern const char D_00397A60[];
-extern const char D_00397A80[];
-extern const char D_00397AA0[];
-extern const char D_00397AC0[];
-extern const char D_00397AE0[];
-extern const char D_00397B00[];
-extern const char D_00397B20[];
-extern const char D_00397B40[];
-extern const char D_00397B60[];
-extern const char D_00397B80[];
-extern const char D_00397BA0[];
-extern const char D_00397BC0[];
-extern const char D_00397BE0[];
-extern const char D_00397C00[];
-extern const char D_00397C20[];
-extern const char D_00397C40[];
-extern const char D_00397C60[];
-extern const char D_00397C80[];
-extern const char D_00397CA0[];
-extern const char D_00397CC0[];
-extern const char D_00397CE0[];
-extern const char D_00397D00[];
-extern const char D_00397D20[];
-extern const char D_00397D40[];
-extern const char D_00397D60[];
-extern const char D_00397D80[];
-extern const char D_00397DA0[];
-extern const char D_00397DC0[];
-extern const char D_00397DE0[];
-extern const char D_00397E00[];
-extern const char D_00397E20[];
-extern const char D_00397E40[];
-extern const char D_00397E60[];
-extern const char D_00397E80[];
-extern const char D_00397EA0[];
-extern const char D_00397EC0[];
-extern const char D_00397EE0[];
-extern const char D_00397F00[];
-extern const char D_00397F20[];
-extern const char D_00397F40[];
-extern const char D_00397F60[];
-extern const char D_00397F80[];
-extern const char D_00397FA0[];
-extern const char D_00397FC0[];
-extern const char D_00397FE0[];
-extern const char D_00398000[];
-extern const char D_00398020[];
-extern const char D_00398040[];
-extern const char D_00398060[];
-extern const char D_00398080[];
-extern const char D_003980A0[];
-extern const char D_003980C0[];
-extern const char D_003980E0[];
-extern const char D_00398100[];
-extern const char D_00398120[];
-extern const char D_00398140[];
-extern const char D_00398160[];
-extern const char D_00398180[];
-extern const char D_003981A0[];
-extern const char D_003981C0[];
-extern const char D_003981E0[];
-extern const char D_00398200[];
-extern const char D_00398220[];
-extern const char D_00398240[];
-extern const char D_00398260[];
-extern const char D_00398280[];
-extern const char D_003982A0[];
-extern const char D_003982C0[];
-extern const char D_003982E0[];
-extern const char D_00398300[];
-extern const char D_00398320[];
-extern const char D_00398340[];
-extern const char D_00398360[];
-extern const char D_00398380[];
-extern const char D_003983A0[];
-extern const char D_003983C0[];
-extern const char D_003983E0[];
-extern const char D_00398400[];
-extern const char D_00398420[];
-extern const char D_00398440[];
-extern const char D_00398460[];
-extern const char D_00398480[];
-extern const char D_003984A0[];
-extern const char D_003984C0[];
-extern const char D_003984E0[];
-extern const char D_00398500[];
-extern const char D_00398520[];
-extern const char D_00398540[];
-extern const char D_00398560[];
-extern const char D_00398580[];
-extern const char D_003985A0[];
-extern const char D_003985C0[];
-extern const char D_003985E0[];
-extern const char D_00398600[];
-extern const char D_00398620[];
-extern const char D_00398640[];
-extern const char D_00398660[];
-extern const char D_00398680[];
-extern const char D_003986A0[];
-extern const char D_003986C0[];
-extern const char D_003986E0[];
-extern const char D_00398700[];
-extern const char D_00398720[];
-extern const char D_00398740[];
-extern const char D_00398760[];
-extern const char D_00398780[];
-extern const char D_003987A0[];
-extern const char D_003987C0[];
-extern const char D_003987E0[];
-extern const char D_00398800[];
-extern const char D_00398820[];
-extern const char D_00398840[];
-extern const char D_00398860[];
-extern const char D_00398880[];
-extern const char D_003988A0[];
-extern const char D_003988C0[];
-extern const char D_003988E0[];
-extern const char D_00398900[];
-extern const char D_00398920[];
-extern const char D_00398940[];
-extern const char D_00398960[];
-extern const char D_00398980[];
-extern const char D_003989A0[];
-extern const char D_003989C0[];
-extern const char D_003989E0[];
-extern const char D_00398A00[];
-extern const char D_00398A20[];
-extern const char D_00398A40[];
-extern const char D_00398A60[];
-extern const char D_00398A80[];
-extern const char D_00398AA0[];
-extern const char D_00398AC0[];
-extern const char D_00398AE0[];
-extern const char D_00398B00[];
-extern const char D_00398B20[];
-extern const char D_00398B40[];
-extern const char D_00398B60[];
-extern const char D_00398B80[];
-extern const char D_00398BA0[];
-extern const char D_00398BC0[];
-extern const char D_00398BE0[];
-extern const char D_00398C00[];
-extern const char D_00398C20[];
-extern const char D_00398C40[];
-extern const char D_00398C60[];
-extern const char D_00398C80[];
-extern const char D_00398CA0[];
-extern const char D_00398CC0[];
-extern const char D_00398CE0[];
-extern const char D_00398D00[];
-extern const char D_00398D20[];
-extern const char D_00398D40[];
-extern const char D_00398D60[];
-extern const char D_00398D80[];
-extern const char D_00398DA0[];
-extern const char D_00398DC0[];
-extern const char D_00398DE0[];
-extern const char D_00398E00[];
-extern const char D_00398E20[];
-extern const char D_00398E40[];
-extern const char D_00398E60[];
-extern const char D_00398E80[];
-extern const char D_00398EA0[];
-extern const char D_00398EC0[];
-extern const char D_00398EE0[];
-extern const char D_00398F00[];
-extern const char D_00398F20[];
-extern const char D_00398F40[];
-extern const char D_00398F60[];
-extern const char D_00398F80[];
-extern const char D_00398FA0[];
-extern const char D_00398FC0[];
-extern const char D_00398FE0[];
-extern const char D_00399000[];
-extern const char D_00399020[];
-extern const char D_00399040[];
-extern const char D_00399060[];
-extern const char D_00399080[];
-extern const char D_003990A0[];
-extern const char D_003990C0[];
-extern const char D_003990E0[];
-extern const char D_00399100[];
-extern const char D_00399120[];
-extern const char D_00399140[];
-extern const char D_00399160[];
-extern const char D_00399180[];
-extern const char D_003991A0[];
-extern const char D_003991C0[];
-extern const char D_003991E0[];
-extern const char D_00399200[];
-extern const char D_00399220[];
-extern const char D_00399240[];
-extern const char D_00399260[];
-extern const char D_00399280[];
-extern const char D_003992A0[];
-extern const char D_003992C0[];
-extern const char D_003992E0[];
-extern const char D_00399300[];
-extern const char D_00399320[];
-extern const char D_00399340[];
-extern const char D_00399360[];
-extern const char D_00399380[];
-extern const char D_003993A0[];
-extern const char D_003993C0[];
-extern const char D_003993E0[];
-extern const char D_00399400[];
-extern const char D_00399420[];
-extern const char D_00399440[];
-extern const char D_00399460[];
-extern const char D_00399480[];
-extern const char D_003994A0[];
-extern const char D_003994C0[];
-extern const char D_003994E0[];
-extern const char D_00399500[];
-extern const char D_00399520[];
-extern const char D_00399540[];
-extern const char D_00399560[];
-extern const char D_00399580[];
-extern const char D_003995A0[];
-extern const char D_003995C0[];
-extern const char D_003995E0[];
-extern const char D_00399600[];
-extern const char D_00399620[];
-extern const char D_00399640[];
-extern const char D_00399660[];
-extern const char D_00399680[];
-extern const char D_003996A0[];
-extern const char D_003996C0[];
-extern const char D_003996E0[];
-extern const char D_00399700[];
-extern const char D_00399720[];
-extern const char D_00399740[];
-extern const char D_00399760[];
-extern const char D_00399780[];
-extern const char D_003997A0[];
-extern const char D_003997C0[];
-extern const char D_003997E0[];
-extern const char D_00399800[];
-extern const char D_00399820[];
-extern const char D_00399840[];
-extern const char D_00399860[];
-extern const char D_00399880[];
-extern const char D_003998A0[];
-extern const char D_003998C0[];
-extern const char D_003998E0[];
-extern const char D_00399900[];
-extern const char D_00399920[];
-extern const char D_00399940[];
-extern const char D_00399960[];
-extern const char D_00399980[];
-extern const char D_003999A0[];
-extern const char D_003999C0[];
-extern const char D_003999E0[];
-extern const char D_00399A00[];
-extern const char D_00399A20[];
-extern const char D_00399A40[];
-extern const char D_00399A60[];
-extern const char D_00399A80[];
-extern const char D_00399AA0[];
-extern const char D_00399AC0[];
-extern const char D_00399AE0[];
-extern const char D_00399B00[];
-extern const char D_00399B20[];
-extern const char D_00399B40[];
-extern const char D_00399B60[];
-extern const char D_00399B80[];
-extern const char D_00399BA0[];
-extern const char D_00399BC0[];
-extern const char D_00399BE0[];
-extern const char D_00399C00[];
-extern const char D_00399C20[];
-extern const char D_00399C40[];
-extern const char D_00399C60[];
-extern const char D_00399C80[];
-extern const char D_00399CA0[];
-extern const char D_00399CC0[];
-extern const char D_00399CE0[];
-extern const char D_00399D00[];
-extern const char D_00399D20[];
-extern const char D_00399D40[];
-extern const char D_00399D60[];
-extern const char D_00399D80[];
-extern const char D_00399DA0[];
-extern const char D_00399DC0[];
-extern const char D_00399DE0[];
-extern const char D_00399E00[];
-extern const char D_00399E20[];
-extern const char D_00399E40[];
-extern const char D_00399E60[];
-extern const char D_00399E80[];
-extern const char D_00399EA0[];
-extern const char D_00399EC0[];
-extern const char D_00399EE0[];
-extern const char D_00399F00[];
-extern const char D_00399F20[];
-extern const char D_00399F40[];
-extern const char D_00399F60[];
-extern const char D_00399F80[];
-extern const char D_00399FA0[];
-extern const char D_00399FC0[];
-extern const char D_00399FE0[];
-extern const char D_0039A000[];
-extern const char D_0039A020[];
-extern const char D_0039A040[];
-extern const char D_0039A060[];
-extern const char D_0039A080[];
-extern const char D_0039A0A0[];
-extern const char D_0039A0C0[];
-extern const char D_0039A0E0[];
-extern const char D_0039A100[];
-extern const char D_0039A120[];
-extern const char D_0039A140[];
-extern const char D_0039A160[];
-extern const char D_0039A180[];
-extern const char D_0039A1A0[];
-extern const char D_0039A1C0[];
-extern const char D_0039A1E0[];
-extern const char D_0039A200[];
-extern const char D_0039A220[];
-extern const char D_0039A240[];
-extern const char D_0039A260[];
-extern const char D_0039A280[];
-extern const char D_0039A2A0[];
-extern const char D_0039A2C0[];
-extern const char D_0039A2E0[];
-extern const char D_0039A300[];
-extern const char D_0039A320[];
-extern const char D_0039A340[];
-extern const char D_0039A360[];
-extern const char D_0039A378[];
-extern const char D_0039A398[];
-extern const char D_0039A3B8[];
-tUnknown33F3B8 D_0033F3B8[717] = {
-    { D_00394B88, 0 }, { D_00394BA0, 0 }, { D_00394BC0, 0 },
-    { D_00394BE0, 0 }, { D_00394C00, 0 }, { D_00394C20, 0 },
-    { D_00394C40, 0 }, { D_00394C60, 0 }, { D_00394C80, 0 },
-    { D_00394CA0, 0 }, { D_00394CC0, 0 }, { D_00394CE0, 0 },
-    { D_00394D00, 0 }, { D_00394D20, 0 }, { D_00394D40, 0 },
-    { D_00394D60, 0 }, { D_00394D80, 0 }, { D_00394DA0, 0 },
-    { D_00394DC0, 0 }, { D_00394DD8, 0 }, { D_00394DF8, 0 },
-    { D_00394E18, 0 }, { D_00394E38, 0 }, { D_00394E58, 0 },
-    { D_00394E78, 0 }, { D_00394E98, 0 }, { D_00394EB8, 0 },
-    { D_00394ED8, 0 }, { D_00394EF8, 0 }, { D_00394EF8, 0 },
-    { D_00394EF8, 0 }, { D_00394F10, 0 }, { D_00394EF8, 0 },
-    { D_00394EF8, 0 }, { D_00394EF8, 0 }, { D_00394EF8, 0 },
-    { D_00394F10, 0 }, { D_00394EF8, 0 }, { D_00394F28, 0 },
-    { D_00394F28, 0 }, { D_00394F40, 0 }, { D_00394F60, 0 },
-    { D_00394F80, 0 }, { D_00394FA0, 0 }, { D_00394FC0, 0 },
-    { D_00394FE0, 0 }, { D_00395000, 0 }, { D_00395020, 0 },
-    { D_00395040, 0 }, { D_00395060, 0 }, { D_00395080, 0 },
-    { D_003950A0, 0 }, { D_003950C0, 0 }, { D_003950E0, 0 },
-    { D_00395100, 0 }, { D_00395120, 0 }, { D_00395140, 0 },
-    { D_00395160, 0 }, { D_00395180, 0 }, { D_003951A0, 0 },
-    { D_003951C0, 0 }, { D_003951E0, 0 }, { D_00395200, 0 },
-    { D_00395220, 0 }, { D_00395240, 0 }, { D_00395260, 0 },
-    { D_00395280, 0 }, { D_003952A0, 0 }, { D_003952C0, 0 },
-    { D_003952E0, 0 }, { D_00395300, 0 }, { D_00395320, 0 },
-    { D_00395340, 0 }, { D_00395360, 0 }, { D_00395380, 0 },
-    { D_003953A0, 0 }, { D_003953C0, 0 }, { D_003953E0, 0 },
-    { D_00395400, 0 }, { D_00395420, 0 }, { D_00395440, 0 },
-    { D_00395460, 0 }, { D_00395480, 0 }, { D_003954A0, 0 },
-    { D_003954C0, 0 }, { D_003954E0, 0 }, { D_00395500, 0 },
-    { D_00395520, 0 }, { D_00395540, 0 }, { D_00395560, 0 },
-    { D_00395580, 0 }, { D_003955A0, 0 }, { D_003955C0, 0 },
-    { D_003955E0, 0 }, { D_00395600, 0 }, { D_00395620, 0 },
-    { D_00395640, 0 }, { D_00395660, 0 }, { D_00395680, 0 },
-    { D_003956A0, 0 }, { D_003956C0, 0 }, { D_003956E0, 0 },
-    { D_00395700, 0 }, { D_00395720, 0 }, { D_00395740, 0 },
-    { D_00395760, 0 }, { D_00395780, 0 }, { D_003957A0, 0 },
-    { D_003957C0, 0 }, { D_003957E0, 0 }, { D_00395800, 0 },
-    { D_00395820, 0 }, { D_00395840, 0 }, { D_00395860, 0 },
-    { D_00395880, 0 }, { D_003958A0, 0 }, { D_003958C0, 0 },
-    { D_003958E0, 0 }, { D_00395900, 0 }, { D_00395920, 0 },
-    { D_00395940, 0 }, { D_00395960, 0 }, { D_00395980, 0 },
-    { D_003959A0, 0 }, { D_003959C0, 0 }, { D_003959E0, 0 },
-    { D_00395A00, 0 }, { D_00395A20, 0 }, { D_00395A40, 0 },
-    { D_00395A60, 0 }, { D_00395A80, 0 }, { D_00395AA0, 0 },
-    { D_00395AC0, 0 }, { D_00395AE0, 0 }, { D_00395B00, 0 },
-    { D_00395B20, 0 }, { D_00395B40, 0 }, { D_00395B60, 0 },
-    { D_00395B80, 0 }, { D_00395BA0, 0 }, { D_00395BC0, 0 },
-    { D_00395BE0, 0 }, { D_00395C00, 0 }, { D_00395C20, 0 },
-    { D_00395C40, 0 }, { D_00395C60, 0 }, { D_00395C80, 0 },
-    { D_00395CA0, 0 }, { D_00395CC0, 0 }, { D_00395CE0, 0 },
-    { D_00395D00, 0 }, { D_00395D20, 0 }, { D_00395D40, 0 },
-    { D_00395D60, 0 }, { D_00395D80, 0 }, { D_00395DA0, 0 },
-    { D_00395DC0, 0 }, { D_00395DE0, 0 }, { D_00395E00, 0 },
-    { D_00395E20, 0 }, { D_00395E40, 0 }, { D_00395E60, 0 },
-    { D_00395E80, 0 }, { D_00395EA0, 0 }, { D_00395EC0, 0 },
-    { D_00395EE0, 0 }, { D_00395F00, 0 }, { D_00395F20, 0 },
-    { D_00395F40, 0 }, { D_00395F60, 0 }, { D_00395F80, 0 },
-    { D_00395FA0, 0 }, { D_00395FC0, 0 }, { D_00395FE0, 0 },
-    { D_00396000, 0 }, { D_00396020, 0 }, { D_00396040, 0 },
-    { D_00396060, 0 }, { D_00396080, 0 }, { D_003960A0, 0 },
-    { D_003960C0, 0 }, { D_003960E0, 0 }, { D_00396100, 0 },
-    { D_00396120, 0 }, { D_00396140, 0 }, { D_00396160, 0 },
-    { D_00396180, 0 }, { D_003961A0, 0 }, { D_003961C0, 0 },
-    { D_003961E0, 0 }, { D_00396200, 0 }, { D_00396220, 0 },
-    { D_00396240, 0 }, { D_00396260, 0 }, { D_00396280, 0 },
-    { D_003962A0, 0 }, { D_003962C0, 0 }, { D_003962E0, 0 },
-    { D_00396300, 0 }, { D_00396320, 0 }, { D_00396340, 0 },
-    { D_00396360, 0 }, { D_00396380, 0 }, { D_003963A0, 0 },
-    { D_003963C0, 0 }, { D_003963E0, 0 }, { D_00396400, 0 },
-    { D_00396420, 0 }, { D_00396440, 0 }, { D_00396460, 0 },
-    { D_00396480, 0 }, { D_003964A0, 0 }, { D_003964C0, 0 },
-    { D_003964E0, 0 }, { D_00396500, 0 }, { D_00396520, 0 },
-    { D_00396540, 0 }, { D_00396560, 0 }, { D_00396580, 0 },
-    { D_003965A0, 0 }, { D_003965C0, 0 }, { D_003965E0, 0 },
-    { D_00396600, 0 }, { D_00396620, 0 }, { D_00396640, 0 },
-    { D_00396660, 0 }, { D_00396680, 0 }, { D_003966A0, 0 },
-    { D_003966C0, 0 }, { D_003966E0, 0 }, { D_00396700, 0 },
-    { D_00396720, 0 }, { D_00396740, 0 }, { D_00396760, 0 },
-    { D_00396780, 0 }, { D_003967A0, 0 }, { D_003967C0, 0 },
-    { D_003967E0, 0 }, { D_00396800, 0 }, { D_00396820, 0 },
-    { D_00396840, 0 }, { D_00396860, 0 }, { D_00396880, 0 },
-    { D_003968A0, 0 }, { D_003968C0, 0 }, { D_003968E0, 0 },
-    { D_00396900, 0 }, { D_00396920, 0 }, { D_00396940, 0 },
-    { D_00396960, 0 }, { D_00396980, 0 }, { D_003969A0, 0 },
-    { D_003969C0, 0 }, { D_003969E0, 0 }, { D_00396A00, 0 },
-    { D_00396A20, 0 }, { D_00396A40, 0 }, { D_00396A60, 0 },
-    { D_00396A80, 0 }, { D_00396AA0, 0 }, { D_00396AC0, 0 },
-    { D_00396AE0, 0 }, { D_00396B00, 0 }, { D_00396B20, 0 },
-    { D_00396B40, 0 }, { D_00396B60, 0 }, { D_00396B80, 0 },
-    { D_00396BA0, 0 }, { D_00396BC0, 0 }, { D_00396BE0, 0 },
-    { D_00396C00, 0 }, { D_00396C20, 0 }, { D_00396C40, 0 },
-    { D_00396C60, 0 }, { D_00396C80, 0 }, { D_00396CA0, 0 },
-    { D_00396CC0, 0 }, { D_00396CE0, 0 }, { D_00396D00, 0 },
-    { D_00396D20, 0 }, { D_00396D40, 0 }, { D_00396D60, 0 },
-    { D_00396D80, 0 }, { D_00396DA0, 0 }, { D_00396DC0, 0 },
-    { D_00396DE0, 0 }, { D_00396E00, 0 }, { D_00396E20, 0 },
-    { D_00396E40, 0 }, { D_00396E60, 0 }, { D_00396E80, 0 },
-    { D_00396EA0, 0 }, { D_00396EC0, 0 }, { D_00396EE0, 0 },
-    { D_00396F00, 0 }, { D_00396F20, 0 }, { D_00396F40, 0 },
-    { D_00396F60, 0 }, { D_00396F80, 0 }, { D_00396FA0, 0 },
-    { D_00396FC0, 0 }, { D_00396FE0, 0 }, { D_00397000, 0 },
-    { D_00397020, 0 }, { D_00397040, 0 }, { D_00397060, 0 },
-    { D_00397080, 0 }, { D_003970A0, 0 }, { D_003970C0, 0 },
-    { D_003970E0, 0 }, { D_00397100, 0 }, { D_00397120, 0 },
-    { D_00397140, 0 }, { D_00397160, 0 }, { D_00397180, 0 },
-    { D_003971A0, 0 }, { D_003971C0, 0 }, { D_003971E0, 0 },
-    { D_00397200, 0 }, { D_00397220, 0 }, { D_00397240, 0 },
-    { D_00397260, 0 }, { D_00397280, 0 }, { D_003972A0, 0 },
-    { D_003972C0, 0 }, { D_003972E0, 0 }, { D_00397300, 0 },
-    { D_00397320, 0 }, { D_00397340, 0 }, { D_00397360, 0 },
-    { D_00397380, 0 }, { D_003973A0, 0 }, { D_003973C0, 0 },
-    { D_003973E0, 0 }, { D_00397400, 0 }, { D_00397420, 0 },
-    { D_00397440, 0 }, { D_00397460, 0 }, { D_00397480, 0 },
-    { D_003974A0, 0 }, { D_003974C0, 0 }, { D_003974E0, 0 },
-    { D_00397500, 0 }, { D_00397520, 0 }, { D_00397540, 0 },
-    { D_00397560, 0 }, { D_00397580, 0 }, { D_003975A0, 0 },
-    { D_003975C0, 0 }, { D_003975E0, 0 }, { D_00397600, 0 },
-    { D_00397620, 0 }, { D_00397640, 0 }, { D_00397660, 0 },
-    { D_00397680, 0 }, { D_003976A0, 0 }, { D_003976C0, 0 },
-    { D_003976E0, 0 }, { D_00397700, 0 }, { D_00397720, 0 },
-    { D_00397740, 0 }, { D_00397760, 0 }, { D_00397780, 0 },
-    { D_003977A0, 0 }, { D_003977C0, 0 }, { D_003977E0, 0 },
-    { D_00397800, 0 }, { D_00397820, 0 }, { D_00397840, 0 },
-    { D_00397860, 0 }, { D_00397880, 0 }, { D_003978A0, 0 },
-    { D_003978C0, 0 }, { D_003978E0, 0 }, { D_00397900, 0 },
-    { D_00397920, 0 }, { D_00397940, 0 }, { D_00397960, 0 },
-    { D_00397980, 0 }, { D_003979A0, 0 }, { D_003979C0, 0 },
-    { D_003979E0, 0 }, { D_00397A00, 0 }, { D_00397A20, 0 },
-    { D_00397A40, 0 }, { D_00397A60, 0 }, { D_00397A80, 0 },
-    { D_00397AA0, 0 }, { D_00397AC0, 0 }, { D_00397AE0, 0 },
-    { D_00397B00, 0 }, { D_00397B20, 0 }, { D_00397B40, 0 },
-    { D_00397B60, 0 }, { D_00397B80, 0 }, { D_00397BA0, 0 },
-    { D_00397BC0, 0 }, { D_00397BE0, 0 }, { D_00397C00, 0 },
-    { D_00397C20, 0 }, { D_00397C40, 0 }, { D_00397C60, 0 },
-    { D_00397C80, 0 }, { D_00397CA0, 0 }, { D_00397CC0, 0 },
-    { D_00397CE0, 0 }, { D_00397D00, 0 }, { D_00397D20, 0 },
-    { D_00397D40, 0 }, { D_00397D60, 0 }, { D_00397D80, 0 },
-    { D_00397DA0, 0 }, { D_00397DC0, 0 }, { D_00397DE0, 0 },
-    { D_00397E00, 0 }, { D_00397E20, 0 }, { D_00397E40, 0 },
-    { D_00397E60, 0 }, { D_00397E80, 0 }, { D_00397EA0, 0 },
-    { D_00397EC0, 0 }, { D_00397EE0, 0 }, { D_00397F00, 0 },
-    { D_00397F20, 0 }, { D_00397F40, 0 }, { D_00397F60, 0 },
-    { D_00397F80, 0 }, { D_00397FA0, 0 }, { D_00397FC0, 0 },
-    { D_00397FE0, 0 }, { D_00398000, 0 }, { D_00398020, 0 },
-    { D_00398040, 0 }, { D_00398060, 0 }, { D_00398080, 0 },
-    { D_003980A0, 0 }, { D_003980C0, 0 }, { D_003980E0, 0 },
-    { D_00398100, 0 }, { D_00398120, 0 }, { D_00398140, 0 },
-    { D_00398160, 0 }, { D_00398180, 0 }, { D_003981A0, 0 },
-    { D_003981C0, 0 }, { D_003981E0, 0 }, { D_00398200, 0 },
-    { D_00398220, 0 }, { D_00398240, 0 }, { D_00398260, 0 },
-    { D_00398280, 0 }, { D_003982A0, 0 }, { D_003982C0, 0 },
-    { D_003982E0, 0 }, { D_00398300, 0 }, { D_00398320, 0 },
-    { D_00398340, 0 }, { D_00398360, 0 }, { D_00398380, 0 },
-    { D_003983A0, 0 }, { D_003983C0, 0 }, { D_003983E0, 0 },
-    { D_00398400, 0 }, { D_00398420, 0 }, { D_00398440, 0 },
-    { D_00398460, 0 }, { D_00398480, 0 }, { D_003984A0, 0 },
-    { D_003984C0, 0 }, { D_003984E0, 0 }, { D_00398500, 0 },
-    { D_00398520, 0 }, { D_00398540, 0 }, { D_00398560, 0 },
-    { D_00398580, 0 }, { D_003985A0, 0 }, { D_003985C0, 0 },
-    { D_003985E0, 0 }, { D_00398600, 0 }, { D_00398620, 0 },
-    { D_00398640, 0 }, { D_00398660, 0 }, { D_00398680, 0 },
-    { D_003986A0, 0 }, { D_003986C0, 0 }, { D_003986E0, 0 },
-    { D_00398700, 0 }, { D_00398720, 0 }, { D_00398740, 0 },
-    { D_00398760, 0 }, { D_00398780, 0 }, { D_003987A0, 0 },
-    { D_003987C0, 0 }, { D_003987E0, 0 }, { D_00398800, 0 },
-    { D_00398820, 0 }, { D_00398840, 0 }, { D_00398860, 0 },
-    { D_00398880, 0 }, { D_003988A0, 0 }, { D_003988C0, 0 },
-    { D_003988E0, 0 }, { D_00398900, 0 }, { D_00398920, 0 },
-    { D_00398940, 0 }, { D_00398960, 0 }, { D_00398980, 0 },
-    { D_003989A0, 0 }, { D_003989C0, 0 }, { D_003989E0, 0 },
-    { D_00398A00, 0 }, { D_00398A20, 0 }, { D_00398A40, 0 },
-    { D_00398A60, 0 }, { D_00398A80, 0 }, { D_00398AA0, 0 },
-    { D_00398AC0, 0 }, { D_00398AE0, 0 }, { D_00398B00, 0 },
-    { D_00398B20, 0 }, { D_00398B40, 0 }, { D_00398B60, 0 },
-    { D_00398B80, 0 }, { D_00398BA0, 0 }, { D_00398BC0, 0 },
-    { D_00398BE0, 0 }, { D_00398C00, 0 }, { D_00398C20, 0 },
-    { D_00398C40, 0 }, { D_00398C60, 0 }, { D_00398C80, 0 },
-    { D_00398CA0, 0 }, { D_00398CC0, 0 }, { D_00398CE0, 0 },
-    { D_00398D00, 0 }, { D_00398D20, 0 }, { D_00398D40, 0 },
-    { D_00398D60, 0 }, { D_00398D80, 0 }, { D_00398DA0, 0 },
-    { D_00398DC0, 0 }, { D_00398DE0, 0 }, { D_00398E00, 0 },
-    { D_00398E20, 0 }, { D_00398E40, 0 }, { D_00398E60, 0 },
-    { D_00398E80, 0 }, { D_00398EA0, 0 }, { D_00398EC0, 0 },
-    { D_00398EE0, 0 }, { D_00398F00, 0 }, { D_00398F20, 0 },
-    { D_00398F40, 0 }, { D_00398F60, 0 }, { D_00398F80, 0 },
-    { D_00398FA0, 0 }, { D_00398FC0, 0 }, { D_00398FE0, 0 },
-    { D_00399000, 0 }, { D_00399020, 0 }, { D_00399040, 0 },
-    { D_00399060, 0 }, { D_00399080, 0 }, { D_003990A0, 0 },
-    { D_003990C0, 0 }, { D_003990E0, 0 }, { D_00399100, 0 },
-    { D_00399120, 0 }, { D_00399140, 0 }, { D_00399160, 0 },
-    { D_00399180, 0 }, { D_003991A0, 0 }, { D_003991C0, 0 },
-    { D_003991E0, 0 }, { D_00399200, 0 }, { D_00399220, 0 },
-    { D_00399240, 0 }, { D_00399260, 0 }, { D_00399280, 0 },
-    { D_003992A0, 0 }, { D_003992C0, 0 }, { D_003992E0, 0 },
-    { D_00399300, 0 }, { D_00399320, 0 }, { D_00399340, 0 },
-    { D_00399360, 0 }, { D_00399380, 0 }, { D_003993A0, 0 },
-    { D_003993C0, 0 }, { D_003993E0, 0 }, { D_00399400, 0 },
-    { D_00399420, 0 }, { D_00399440, 0 }, { D_00399460, 0 },
-    { D_00399480, 0 }, { D_003994A0, 0 }, { D_003994C0, 0 },
-    { D_003994E0, 0 }, { D_00399500, 0 }, { D_00399520, 0 },
-    { D_00399540, 0 }, { D_00399560, 0 }, { D_00399580, 0 },
-    { D_003995A0, 0 }, { D_003995C0, 0 }, { D_003995E0, 0 },
-    { D_00399600, 0 }, { D_00399620, 0 }, { D_00399640, 0 },
-    { D_00399660, 0 }, { D_00399680, 0 }, { D_003996A0, 0 },
-    { D_003996C0, 0 }, { D_003996E0, 0 }, { D_00399700, 0 },
-    { D_00399720, 0 }, { D_00399740, 0 }, { D_00399760, 0 },
-    { D_00399780, 0 }, { D_003997A0, 0 }, { D_003997C0, 0 },
-    { D_003997E0, 0 }, { D_00399800, 0 }, { D_00399820, 0 },
-    { D_00399840, 0 }, { D_00399860, 0 }, { D_00399880, 0 },
-    { D_003998A0, 0 }, { D_003998C0, 0 }, { D_003998E0, 0 },
-    { D_00399900, 0 }, { D_00399920, 0 }, { D_00399940, 0 },
-    { D_00399960, 0 }, { D_00399980, 0 }, { D_003999A0, 0 },
-    { D_003999C0, 0 }, { D_003999E0, 0 }, { D_00399A00, 0 },
-    { D_00399A20, 0 }, { D_00399A40, 0 }, { D_00399A60, 0 },
-    { D_00399A80, 0 }, { D_00399AA0, 0 }, { D_00399AC0, 0 },
-    { D_00399AE0, 0 }, { D_00399B00, 0 }, { D_00399B20, 0 },
-    { D_00399B40, 0 }, { D_00399B60, 0 }, { D_00399B80, 0 },
-    { D_00399BA0, 0 }, { D_00399BC0, 0 }, { D_00399BE0, 0 },
-    { D_00399C00, 0 }, { D_00399C20, 0 }, { D_00399C40, 0 },
-    { D_00399C60, 0 }, { D_00399C80, 0 }, { D_00399CA0, 0 },
-    { D_00399CC0, 0 }, { D_00399CE0, 0 }, { D_00399D00, 0 },
-    { D_00399D20, 0 }, { D_00399D40, 0 }, { D_00399D60, 0 },
-    { D_00399D80, 0 }, { D_00399DA0, 0 }, { D_00399DC0, 0 },
-    { D_00399DE0, 0 }, { D_00399E00, 0 }, { D_00399E20, 0 },
-    { D_00399E40, 0 }, { D_00399E60, 0 }, { D_00399E80, 0 },
-    { D_00399EA0, 0 }, { D_00399EC0, 0 }, { D_00399EE0, 0 },
-    { D_00399F00, 0 }, { D_00399F20, 0 }, { D_00399F40, 0 },
-    { D_00399F60, 0 }, { D_00399F80, 0 }, { D_00399FA0, 0 },
-    { D_00399FC0, 0 }, { D_00399FE0, 0 }, { D_0039A000, 0 },
-    { D_0039A020, 0 }, { D_0039A040, 0 }, { D_0039A060, 0 },
-    { D_0039A080, 0 }, { D_0039A0A0, 0 }, { D_0039A0C0, 0 },
-    { D_0039A0E0, 0 }, { D_0039A100, 0 }, { D_0039A120, 0 },
-    { D_0039A140, 0 }, { D_0039A160, 0 }, { D_0039A180, 0 },
-    { D_0039A1A0, 0 }, { D_0039A1C0, 0 }, { D_0039A1E0, 0 },
-    { D_0039A200, 0 }, { D_0039A220, 0 }, { D_0039A240, 0 },
-    { D_0039A260, 0 }, { D_0039A280, 0 }, { D_0039A2A0, 0 },
-    { D_0039A2C0, 0 }, { D_0039A2E0, 0 }, { D_0039A300, 0 },
-    { D_0039A320, 0 }, { D_0039A340, 0 }, { D_0039A360, 0 },
-    { D_0039A378, 16 }, { D_0039A398, 16 }, { D_0039A3B8, 0 }
+// The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
+// come before the functions' constants.
+static tUnknown33F3B8 D_0033F3B8[717] = {
+    { "data/textures/load.ssh", 0 }, { "data/textures/trikcy.ssh", 0 }, { "data/textures/dvd_main.ssh", 0 },
+    { "data/textures/dvd_char.ssh", 0 }, { "data/textures/tbc_elis.ssh", 0 }, { "data/textures/tbc_eddi.ssh", 0 },
+    { "data/textures/tbc_jp.ssh", 0 }, { "data/textures/tbc_luth.ssh", 0 }, { "data/textures/tbc_kaor.ssh", 0 },
+    { "data/textures/tbc_mac.ssh", 0 }, { "data/textures/tbc_moby.ssh", 0 }, { "data/textures/tbc_zoe.ssh", 0 },
+    { "data/textures/tbc_psym.ssh", 0 }, { "data/textures/tbc_seei.ssh", 0 }, { "data/textures/tbc_brod.ssh", 0 },
+    { "data/textures/tbc_mari.ssh", 0 }, { "data/textures/rp_elis.ssh", 0 }, { "data/textures/rp_eddi.ssh", 0 },
+    { "data/textures/rp_jp.ssh", 0 }, { "data/textures/rp_luth.ssh", 0 }, { "data/textures/rp_kaor.ssh", 0 },
+    { "data/textures/rp_mac.ssh", 0 }, { "data/textures/rp_moby.ssh", 0 }, { "data/textures/rp_zoe.ssh", 0 },
+    { "data/textures/rp_psym.ssh", 0 }, { "data/textures/rp_seei.ssh", 0 }, { "data/textures/rp_brod.ssh", 0 },
+    { "data/textures/rp_mari.ssh", 0 }, { "data/textures/nam1.ssh", 0 }, { "data/textures/nam1.ssh", 0 },
+    { "data/textures/nam1.ssh", 0 }, { "data/textures/nam2.ssh", 0 }, { "data/textures/nam1.ssh", 0 },
+    { "data/textures/nam1.ssh", 0 }, { "data/textures/nam1.ssh", 0 }, { "data/textures/nam1.ssh", 0 },
+    { "data/textures/nam2.ssh", 0 }, { "data/textures/nam1.ssh", 0 }, { "data/textures/nam3.ssh", 0 },
+    { "data/textures/nam3.ssh", 0 }, { "data/textures/tb_elis0.ssh", 0 }, { "data/textures/tb_elis1.ssh", 0 },
+    { "data/textures/tb_elis2.ssh", 0 }, { "data/textures/tb_elis3.ssh", 0 }, { "data/textures/tb_elis4.ssh", 0 },
+    { "data/textures/tb_elis5.ssh", 0 }, { "/data/textures/t00elis.ssh", 0 }, { "/data/textures/t01elis.ssh", 0 },
+    { "/data/textures/t02elis.ssh", 0 }, { "/data/textures/t03elis.ssh", 0 }, { "/data/textures/t04elis.ssh", 0 },
+    { "/data/textures/t05elis.ssh", 0 }, { "/data/textures/t06elis.ssh", 0 }, { "/data/textures/t07elis.ssh", 0 },
+    { "/data/textures/t08elis.ssh", 0 }, { "/data/textures/t09elis.ssh", 0 }, { "/data/textures/t10elis.ssh", 0 },
+    { "/data/textures/t11elis.ssh", 0 }, { "/data/textures/t12elis.ssh", 0 }, { "/data/textures/t13elis.ssh", 0 },
+    { "/data/textures/t14elis.ssh", 0 }, { "/data/textures/t15elis.ssh", 0 }, { "/data/textures/t16elis.ssh", 0 },
+    { "/data/textures/t17elis.ssh", 0 }, { "/data/textures/t18elis.ssh", 0 }, { "/data/textures/t19elis.ssh", 0 },
+    { "/data/textures/t20elis.ssh", 0 }, { "/data/textures/t21elis.ssh", 0 }, { "/data/textures/t22elis.ssh", 0 },
+    { "/data/textures/t23elis.ssh", 0 }, { "/data/textures/t24elis.ssh", 0 }, { "/data/textures/t25elis.ssh", 0 },
+    { "/data/textures/t26elis.ssh", 0 }, { "/data/textures/t27elis.ssh", 0 }, { "/data/textures/t28elis.ssh", 0 },
+    { "/data/textures/t29elis.ssh", 0 }, { "/data/textures/t30elis.ssh", 0 }, { "/data/textures/t31elis.ssh", 0 },
+    { "/data/textures/t32elis.ssh", 0 }, { "/data/textures/t33elis.ssh", 0 }, { "/data/textures/t34elis.ssh", 0 },
+    { "/data/textures/t35elis.ssh", 0 }, { "/data/textures/t36elis.ssh", 0 }, { "/data/textures/t37elis.ssh", 0 },
+    { "/data/textures/t38elis.ssh", 0 }, { "/data/textures/t39elis.ssh", 0 }, { "/data/textures/t40elis.ssh", 0 },
+    { "/data/textures/t41elis.ssh", 0 }, { "/data/textures/t42elis.ssh", 0 }, { "/data/textures/t43elis.ssh", 0 },
+    { "/data/textures/t44elis.ssh", 0 }, { "/data/textures/t45elis.ssh", 0 }, { "/data/textures/t46elis.ssh", 0 },
+    { "/data/textures/t47elis.ssh", 0 }, { "/data/textures/t48elis.ssh", 0 }, { "/data/textures/t49elis.ssh", 0 },
+    { "data/textures/tb_eddi0.ssh", 0 }, { "data/textures/tb_eddi1.ssh", 0 }, { "data/textures/tb_eddi2.ssh", 0 },
+    { "data/textures/tb_eddi3.ssh", 0 }, { "data/textures/tb_eddi4.ssh", 0 }, { "data/textures/tb_eddi5.ssh", 0 },
+    { "/data/textures/t00eddi.ssh", 0 }, { "/data/textures/t01eddi.ssh", 0 }, { "/data/textures/t02eddi.ssh", 0 },
+    { "/data/textures/t03eddi.ssh", 0 }, { "/data/textures/t04eddi.ssh", 0 }, { "/data/textures/t05eddi.ssh", 0 },
+    { "/data/textures/t06eddi.ssh", 0 }, { "/data/textures/t07eddi.ssh", 0 }, { "/data/textures/t08eddi.ssh", 0 },
+    { "/data/textures/t09eddi.ssh", 0 }, { "/data/textures/t10eddi.ssh", 0 }, { "/data/textures/t11eddi.ssh", 0 },
+    { "/data/textures/t12eddi.ssh", 0 }, { "/data/textures/t13eddi.ssh", 0 }, { "/data/textures/t14eddi.ssh", 0 },
+    { "/data/textures/t15eddi.ssh", 0 }, { "/data/textures/t16eddi.ssh", 0 }, { "/data/textures/t17eddi.ssh", 0 },
+    { "/data/textures/t18eddi.ssh", 0 }, { "/data/textures/t19eddi.ssh", 0 }, { "/data/textures/t20eddi.ssh", 0 },
+    { "/data/textures/t21eddi.ssh", 0 }, { "/data/textures/t22eddi.ssh", 0 }, { "/data/textures/t23eddi.ssh", 0 },
+    { "/data/textures/t24eddi.ssh", 0 }, { "/data/textures/t25eddi.ssh", 0 }, { "/data/textures/t26eddi.ssh", 0 },
+    { "/data/textures/t27eddi.ssh", 0 }, { "/data/textures/t28eddi.ssh", 0 }, { "/data/textures/t29eddi.ssh", 0 },
+    { "/data/textures/t30eddi.ssh", 0 }, { "/data/textures/t31eddi.ssh", 0 }, { "/data/textures/t32eddi.ssh", 0 },
+    { "/data/textures/t33eddi.ssh", 0 }, { "/data/textures/t34eddi.ssh", 0 }, { "/data/textures/t35eddi.ssh", 0 },
+    { "/data/textures/t36eddi.ssh", 0 }, { "/data/textures/t37eddi.ssh", 0 }, { "/data/textures/t38eddi.ssh", 0 },
+    { "/data/textures/t39eddi.ssh", 0 }, { "/data/textures/t40eddi.ssh", 0 }, { "/data/textures/t41eddi.ssh", 0 },
+    { "/data/textures/t42eddi.ssh", 0 }, { "/data/textures/t43eddi.ssh", 0 }, { "/data/textures/t44eddi.ssh", 0 },
+    { "/data/textures/t45eddi.ssh", 0 }, { "/data/textures/t46eddi.ssh", 0 }, { "/data/textures/t47eddi.ssh", 0 },
+    { "/data/textures/t48eddi.ssh", 0 }, { "/data/textures/t49eddi.ssh", 0 }, { "data/textures/tb_jp0.ssh", 0 },
+    { "data/textures/tb_jp1.ssh", 0 }, { "data/textures/tb_jp2.ssh", 0 }, { "data/textures/tb_jp3.ssh", 0 },
+    { "data/textures/tb_jp4.ssh", 0 }, { "data/textures/tb_jp5.ssh", 0 }, { "/data/textures/t00jp.ssh", 0 },
+    { "/data/textures/t01jp.ssh", 0 }, { "/data/textures/t02jp.ssh", 0 }, { "/data/textures/t03jp.ssh", 0 },
+    { "/data/textures/t04jp.ssh", 0 }, { "/data/textures/t05jp.ssh", 0 }, { "/data/textures/t06jp.ssh", 0 },
+    { "/data/textures/t07jp.ssh", 0 }, { "/data/textures/t08jp.ssh", 0 }, { "/data/textures/t09jp.ssh", 0 },
+    { "/data/textures/t10jp.ssh", 0 }, { "/data/textures/t11jp.ssh", 0 }, { "/data/textures/t12jp.ssh", 0 },
+    { "/data/textures/t13jp.ssh", 0 }, { "/data/textures/t14jp.ssh", 0 }, { "/data/textures/t15jp.ssh", 0 },
+    { "/data/textures/t16jp.ssh", 0 }, { "/data/textures/t17jp.ssh", 0 }, { "/data/textures/t18jp.ssh", 0 },
+    { "/data/textures/t19jp.ssh", 0 }, { "/data/textures/t20jp.ssh", 0 }, { "/data/textures/t21jp.ssh", 0 },
+    { "/data/textures/t22jp.ssh", 0 }, { "/data/textures/t23jp.ssh", 0 }, { "/data/textures/t24jp.ssh", 0 },
+    { "/data/textures/t25jp.ssh", 0 }, { "/data/textures/t26jp.ssh", 0 }, { "/data/textures/t27jp.ssh", 0 },
+    { "/data/textures/t28jp.ssh", 0 }, { "/data/textures/t29jp.ssh", 0 }, { "/data/textures/t30jp.ssh", 0 },
+    { "/data/textures/t31jp.ssh", 0 }, { "/data/textures/t32jp.ssh", 0 }, { "/data/textures/t33jp.ssh", 0 },
+    { "/data/textures/t34jp.ssh", 0 }, { "/data/textures/t35jp.ssh", 0 }, { "/data/textures/t36jp.ssh", 0 },
+    { "/data/textures/t37jp.ssh", 0 }, { "/data/textures/t38jp.ssh", 0 }, { "/data/textures/t39jp.ssh", 0 },
+    { "/data/textures/t40jp.ssh", 0 }, { "/data/textures/t41jp.ssh", 0 }, { "/data/textures/t42jp.ssh", 0 },
+    { "/data/textures/t43jp.ssh", 0 }, { "/data/textures/t44jp.ssh", 0 }, { "/data/textures/t45jp.ssh", 0 },
+    { "/data/textures/t46jp.ssh", 0 }, { "/data/textures/t47jp.ssh", 0 }, { "/data/textures/t48jp.ssh", 0 },
+    { "/data/textures/t49jp.ssh", 0 }, { "data/textures/tb_luth0.ssh", 0 }, { "data/textures/tb_luth1.ssh", 0 },
+    { "data/textures/tb_luth2.ssh", 0 }, { "data/textures/tb_luth3.ssh", 0 }, { "data/textures/tb_luth4.ssh", 0 },
+    { "data/textures/tb_luth5.ssh", 0 }, { "/data/textures/t00luth.ssh", 0 }, { "/data/textures/t01luth.ssh", 0 },
+    { "/data/textures/t02luth.ssh", 0 }, { "/data/textures/t03luth.ssh", 0 }, { "/data/textures/t04luth.ssh", 0 },
+    { "/data/textures/t05luth.ssh", 0 }, { "/data/textures/t06luth.ssh", 0 }, { "/data/textures/t07luth.ssh", 0 },
+    { "/data/textures/t08luth.ssh", 0 }, { "/data/textures/t09luth.ssh", 0 }, { "/data/textures/t10luth.ssh", 0 },
+    { "/data/textures/t11luth.ssh", 0 }, { "/data/textures/t12luth.ssh", 0 }, { "/data/textures/t13luth.ssh", 0 },
+    { "/data/textures/t14luth.ssh", 0 }, { "/data/textures/t15luth.ssh", 0 }, { "/data/textures/t16luth.ssh", 0 },
+    { "/data/textures/t17luth.ssh", 0 }, { "/data/textures/t18luth.ssh", 0 }, { "/data/textures/t19luth.ssh", 0 },
+    { "/data/textures/t20luth.ssh", 0 }, { "/data/textures/t21luth.ssh", 0 }, { "/data/textures/t22luth.ssh", 0 },
+    { "/data/textures/t23luth.ssh", 0 }, { "/data/textures/t24luth.ssh", 0 }, { "/data/textures/t25luth.ssh", 0 },
+    { "/data/textures/t26luth.ssh", 0 }, { "/data/textures/t27luth.ssh", 0 }, { "/data/textures/t28luth.ssh", 0 },
+    { "/data/textures/t29luth.ssh", 0 }, { "/data/textures/t30luth.ssh", 0 }, { "/data/textures/t31luth.ssh", 0 },
+    { "/data/textures/t32luth.ssh", 0 }, { "/data/textures/t33luth.ssh", 0 }, { "/data/textures/t34luth.ssh", 0 },
+    { "/data/textures/t35luth.ssh", 0 }, { "/data/textures/t36luth.ssh", 0 }, { "/data/textures/t37luth.ssh", 0 },
+    { "/data/textures/t38luth.ssh", 0 }, { "/data/textures/t39luth.ssh", 0 }, { "/data/textures/t40luth.ssh", 0 },
+    { "/data/textures/t41luth.ssh", 0 }, { "/data/textures/t42luth.ssh", 0 }, { "/data/textures/t43luth.ssh", 0 },
+    { "/data/textures/t44luth.ssh", 0 }, { "/data/textures/t45luth.ssh", 0 }, { "/data/textures/t46luth.ssh", 0 },
+    { "/data/textures/t47luth.ssh", 0 }, { "/data/textures/t48luth.ssh", 0 }, { "/data/textures/t49luth.ssh", 0 },
+    { "data/textures/tb_kaor0.ssh", 0 }, { "data/textures/tb_kaor1.ssh", 0 }, { "data/textures/tb_kaor2.ssh", 0 },
+    { "data/textures/tb_kaor3.ssh", 0 }, { "data/textures/tb_kaor4.ssh", 0 }, { "data/textures/tb_kaor5.ssh", 0 },
+    { "/data/textures/t00kaor.ssh", 0 }, { "/data/textures/t01kaor.ssh", 0 }, { "/data/textures/t02kaor.ssh", 0 },
+    { "/data/textures/t03kaor.ssh", 0 }, { "/data/textures/t04kaor.ssh", 0 }, { "/data/textures/t05kaor.ssh", 0 },
+    { "/data/textures/t06kaor.ssh", 0 }, { "/data/textures/t07kaor.ssh", 0 }, { "/data/textures/t08kaor.ssh", 0 },
+    { "/data/textures/t09kaor.ssh", 0 }, { "/data/textures/t10kaor.ssh", 0 }, { "/data/textures/t11kaor.ssh", 0 },
+    { "/data/textures/t12kaor.ssh", 0 }, { "/data/textures/t13kaor.ssh", 0 }, { "/data/textures/t14kaor.ssh", 0 },
+    { "/data/textures/t15kaor.ssh", 0 }, { "/data/textures/t16kaor.ssh", 0 }, { "/data/textures/t17kaor.ssh", 0 },
+    { "/data/textures/t18kaor.ssh", 0 }, { "/data/textures/t19kaor.ssh", 0 }, { "/data/textures/t20kaor.ssh", 0 },
+    { "/data/textures/t21kaor.ssh", 0 }, { "/data/textures/t22kaor.ssh", 0 }, { "/data/textures/t23kaor.ssh", 0 },
+    { "/data/textures/t24kaor.ssh", 0 }, { "/data/textures/t25kaor.ssh", 0 }, { "/data/textures/t26kaor.ssh", 0 },
+    { "/data/textures/t27kaor.ssh", 0 }, { "/data/textures/t28kaor.ssh", 0 }, { "/data/textures/t29kaor.ssh", 0 },
+    { "/data/textures/t30kaor.ssh", 0 }, { "/data/textures/t31kaor.ssh", 0 }, { "/data/textures/t32kaor.ssh", 0 },
+    { "/data/textures/t33kaor.ssh", 0 }, { "/data/textures/t34kaor.ssh", 0 }, { "/data/textures/t35kaor.ssh", 0 },
+    { "/data/textures/t36kaor.ssh", 0 }, { "/data/textures/t37kaor.ssh", 0 }, { "/data/textures/t38kaor.ssh", 0 },
+    { "/data/textures/t39kaor.ssh", 0 }, { "/data/textures/t40kaor.ssh", 0 }, { "/data/textures/t41kaor.ssh", 0 },
+    { "/data/textures/t42kaor.ssh", 0 }, { "/data/textures/t43kaor.ssh", 0 }, { "/data/textures/t44kaor.ssh", 0 },
+    { "/data/textures/t45kaor.ssh", 0 }, { "/data/textures/t46kaor.ssh", 0 }, { "/data/textures/t47kaor.ssh", 0 },
+    { "/data/textures/t48kaor.ssh", 0 }, { "/data/textures/t49kaor.ssh", 0 }, { "data/textures/tb_mac0.ssh", 0 },
+    { "data/textures/tb_mac1.ssh", 0 }, { "data/textures/tb_mac2.ssh", 0 }, { "data/textures/tb_mac3.ssh", 0 },
+    { "data/textures/tb_mac4.ssh", 0 }, { "data/textures/tb_mac5.ssh", 0 }, { "/data/textures/t00mac.ssh", 0 },
+    { "/data/textures/t01mac.ssh", 0 }, { "/data/textures/t02mac.ssh", 0 }, { "/data/textures/t03mac.ssh", 0 },
+    { "/data/textures/t04mac.ssh", 0 }, { "/data/textures/t05mac.ssh", 0 }, { "/data/textures/t06mac.ssh", 0 },
+    { "/data/textures/t07mac.ssh", 0 }, { "/data/textures/t08mac.ssh", 0 }, { "/data/textures/t09mac.ssh", 0 },
+    { "/data/textures/t10mac.ssh", 0 }, { "/data/textures/t11mac.ssh", 0 }, { "/data/textures/t12mac.ssh", 0 },
+    { "/data/textures/t13mac.ssh", 0 }, { "/data/textures/t14mac.ssh", 0 }, { "/data/textures/t15mac.ssh", 0 },
+    { "/data/textures/t16mac.ssh", 0 }, { "/data/textures/t17mac.ssh", 0 }, { "/data/textures/t18mac.ssh", 0 },
+    { "/data/textures/t19mac.ssh", 0 }, { "/data/textures/t20mac.ssh", 0 }, { "/data/textures/t21mac.ssh", 0 },
+    { "/data/textures/t22mac.ssh", 0 }, { "/data/textures/t23mac.ssh", 0 }, { "/data/textures/t24mac.ssh", 0 },
+    { "/data/textures/t25mac.ssh", 0 }, { "/data/textures/t26mac.ssh", 0 }, { "/data/textures/t27mac.ssh", 0 },
+    { "/data/textures/t28mac.ssh", 0 }, { "/data/textures/t29mac.ssh", 0 }, { "/data/textures/t30mac.ssh", 0 },
+    { "/data/textures/t31mac.ssh", 0 }, { "/data/textures/t32mac.ssh", 0 }, { "/data/textures/t33mac.ssh", 0 },
+    { "/data/textures/t34mac.ssh", 0 }, { "/data/textures/t35mac.ssh", 0 }, { "/data/textures/t36mac.ssh", 0 },
+    { "/data/textures/t37mac.ssh", 0 }, { "/data/textures/t38mac.ssh", 0 }, { "/data/textures/t39mac.ssh", 0 },
+    { "/data/textures/t40mac.ssh", 0 }, { "/data/textures/t41mac.ssh", 0 }, { "/data/textures/t42mac.ssh", 0 },
+    { "/data/textures/t43mac.ssh", 0 }, { "/data/textures/t44mac.ssh", 0 }, { "/data/textures/t45mac.ssh", 0 },
+    { "/data/textures/t46mac.ssh", 0 }, { "/data/textures/t47mac.ssh", 0 }, { "/data/textures/t48mac.ssh", 0 },
+    { "/data/textures/t49mac.ssh", 0 }, { "data/textures/tb_moby0.ssh", 0 }, { "data/textures/tb_moby1.ssh", 0 },
+    { "data/textures/tb_moby2.ssh", 0 }, { "data/textures/tb_moby3.ssh", 0 }, { "data/textures/tb_moby4.ssh", 0 },
+    { "data/textures/tb_moby5.ssh", 0 }, { "/data/textures/t00moby.ssh", 0 }, { "/data/textures/t01moby.ssh", 0 },
+    { "/data/textures/t02moby.ssh", 0 }, { "/data/textures/t03moby.ssh", 0 }, { "/data/textures/t04moby.ssh", 0 },
+    { "/data/textures/t05moby.ssh", 0 }, { "/data/textures/t06moby.ssh", 0 }, { "/data/textures/t07moby.ssh", 0 },
+    { "/data/textures/t08moby.ssh", 0 }, { "/data/textures/t09moby.ssh", 0 }, { "/data/textures/t10moby.ssh", 0 },
+    { "/data/textures/t11moby.ssh", 0 }, { "/data/textures/t12moby.ssh", 0 }, { "/data/textures/t13moby.ssh", 0 },
+    { "/data/textures/t14moby.ssh", 0 }, { "/data/textures/t15moby.ssh", 0 }, { "/data/textures/t16moby.ssh", 0 },
+    { "/data/textures/t17moby.ssh", 0 }, { "/data/textures/t18moby.ssh", 0 }, { "/data/textures/t19moby.ssh", 0 },
+    { "/data/textures/t20moby.ssh", 0 }, { "/data/textures/t21moby.ssh", 0 }, { "/data/textures/t22moby.ssh", 0 },
+    { "/data/textures/t23moby.ssh", 0 }, { "/data/textures/t24moby.ssh", 0 }, { "/data/textures/t25moby.ssh", 0 },
+    { "/data/textures/t26moby.ssh", 0 }, { "/data/textures/t27moby.ssh", 0 }, { "/data/textures/t28moby.ssh", 0 },
+    { "/data/textures/t29moby.ssh", 0 }, { "/data/textures/t30moby.ssh", 0 }, { "/data/textures/t31moby.ssh", 0 },
+    { "/data/textures/t32moby.ssh", 0 }, { "/data/textures/t33moby.ssh", 0 }, { "/data/textures/t34moby.ssh", 0 },
+    { "/data/textures/t35moby.ssh", 0 }, { "/data/textures/t36moby.ssh", 0 }, { "/data/textures/t37moby.ssh", 0 },
+    { "/data/textures/t38moby.ssh", 0 }, { "/data/textures/t39moby.ssh", 0 }, { "/data/textures/t40moby.ssh", 0 },
+    { "/data/textures/t41moby.ssh", 0 }, { "/data/textures/t42moby.ssh", 0 }, { "/data/textures/t43moby.ssh", 0 },
+    { "/data/textures/t44moby.ssh", 0 }, { "/data/textures/t45moby.ssh", 0 }, { "/data/textures/t46moby.ssh", 0 },
+    { "/data/textures/t47moby.ssh", 0 }, { "/data/textures/t48moby.ssh", 0 }, { "/data/textures/t49moby.ssh", 0 },
+    { "data/textures/tb_zoe0.ssh", 0 }, { "data/textures/tb_zoe1.ssh", 0 }, { "data/textures/tb_zoe2.ssh", 0 },
+    { "data/textures/tb_zoe3.ssh", 0 }, { "data/textures/tb_zoe4.ssh", 0 }, { "data/textures/tb_zoe5.ssh", 0 },
+    { "/data/textures/t00zoe.ssh", 0 }, { "/data/textures/t01zoe.ssh", 0 }, { "/data/textures/t02zoe.ssh", 0 },
+    { "/data/textures/t03zoe.ssh", 0 }, { "/data/textures/t04zoe.ssh", 0 }, { "/data/textures/t05zoe.ssh", 0 },
+    { "/data/textures/t06zoe.ssh", 0 }, { "/data/textures/t07zoe.ssh", 0 }, { "/data/textures/t08zoe.ssh", 0 },
+    { "/data/textures/t09zoe.ssh", 0 }, { "/data/textures/t10zoe.ssh", 0 }, { "/data/textures/t11zoe.ssh", 0 },
+    { "/data/textures/t12zoe.ssh", 0 }, { "/data/textures/t13zoe.ssh", 0 }, { "/data/textures/t14zoe.ssh", 0 },
+    { "/data/textures/t15zoe.ssh", 0 }, { "/data/textures/t16zoe.ssh", 0 }, { "/data/textures/t17zoe.ssh", 0 },
+    { "/data/textures/t18zoe.ssh", 0 }, { "/data/textures/t19zoe.ssh", 0 }, { "/data/textures/t20zoe.ssh", 0 },
+    { "/data/textures/t21zoe.ssh", 0 }, { "/data/textures/t22zoe.ssh", 0 }, { "/data/textures/t23zoe.ssh", 0 },
+    { "/data/textures/t24zoe.ssh", 0 }, { "/data/textures/t25zoe.ssh", 0 }, { "/data/textures/t26zoe.ssh", 0 },
+    { "/data/textures/t27zoe.ssh", 0 }, { "/data/textures/t28zoe.ssh", 0 }, { "/data/textures/t29zoe.ssh", 0 },
+    { "/data/textures/t30zoe.ssh", 0 }, { "/data/textures/t31zoe.ssh", 0 }, { "/data/textures/t32zoe.ssh", 0 },
+    { "/data/textures/t33zoe.ssh", 0 }, { "/data/textures/t34zoe.ssh", 0 }, { "/data/textures/t35zoe.ssh", 0 },
+    { "/data/textures/t36zoe.ssh", 0 }, { "/data/textures/t37zoe.ssh", 0 }, { "/data/textures/t38zoe.ssh", 0 },
+    { "/data/textures/t39zoe.ssh", 0 }, { "/data/textures/t40zoe.ssh", 0 }, { "/data/textures/t41zoe.ssh", 0 },
+    { "/data/textures/t42zoe.ssh", 0 }, { "/data/textures/t43zoe.ssh", 0 }, { "/data/textures/t44zoe.ssh", 0 },
+    { "/data/textures/t45zoe.ssh", 0 }, { "/data/textures/t46zoe.ssh", 0 }, { "/data/textures/t47zoe.ssh", 0 },
+    { "/data/textures/t48zoe.ssh", 0 }, { "/data/textures/t49zoe.ssh", 0 }, { "data/textures/tb_psym0.ssh", 0 },
+    { "data/textures/tb_psym1.ssh", 0 }, { "data/textures/tb_psym2.ssh", 0 }, { "data/textures/tb_psym3.ssh", 0 },
+    { "data/textures/tb_psym4.ssh", 0 }, { "data/textures/tb_psym5.ssh", 0 }, { "/data/textures/t00psym.ssh", 0 },
+    { "/data/textures/t01psym.ssh", 0 }, { "/data/textures/t02psym.ssh", 0 }, { "/data/textures/t03psym.ssh", 0 },
+    { "/data/textures/t04psym.ssh", 0 }, { "/data/textures/t05psym.ssh", 0 }, { "/data/textures/t06psym.ssh", 0 },
+    { "/data/textures/t07psym.ssh", 0 }, { "/data/textures/t08psym.ssh", 0 }, { "/data/textures/t09psym.ssh", 0 },
+    { "/data/textures/t10psym.ssh", 0 }, { "/data/textures/t11psym.ssh", 0 }, { "/data/textures/t12psym.ssh", 0 },
+    { "/data/textures/t13psym.ssh", 0 }, { "/data/textures/t14psym.ssh", 0 }, { "/data/textures/t15psym.ssh", 0 },
+    { "/data/textures/t16psym.ssh", 0 }, { "/data/textures/t17psym.ssh", 0 }, { "/data/textures/t18psym.ssh", 0 },
+    { "/data/textures/t19psym.ssh", 0 }, { "/data/textures/t20psym.ssh", 0 }, { "/data/textures/t21psym.ssh", 0 },
+    { "/data/textures/t22psym.ssh", 0 }, { "/data/textures/t23psym.ssh", 0 }, { "/data/textures/t24psym.ssh", 0 },
+    { "/data/textures/t25psym.ssh", 0 }, { "/data/textures/t26psym.ssh", 0 }, { "/data/textures/t27psym.ssh", 0 },
+    { "/data/textures/t28psym.ssh", 0 }, { "/data/textures/t29psym.ssh", 0 }, { "/data/textures/t30psym.ssh", 0 },
+    { "/data/textures/t31psym.ssh", 0 }, { "/data/textures/t32psym.ssh", 0 }, { "/data/textures/t33psym.ssh", 0 },
+    { "/data/textures/t34psym.ssh", 0 }, { "/data/textures/t35psym.ssh", 0 }, { "/data/textures/t36psym.ssh", 0 },
+    { "/data/textures/t37psym.ssh", 0 }, { "/data/textures/t38psym.ssh", 0 }, { "/data/textures/t39psym.ssh", 0 },
+    { "/data/textures/t40psym.ssh", 0 }, { "/data/textures/t41psym.ssh", 0 }, { "/data/textures/t42psym.ssh", 0 },
+    { "/data/textures/t43psym.ssh", 0 }, { "/data/textures/t44psym.ssh", 0 }, { "/data/textures/t45psym.ssh", 0 },
+    { "/data/textures/t46psym.ssh", 0 }, { "/data/textures/t47psym.ssh", 0 }, { "/data/textures/t48psym.ssh", 0 },
+    { "/data/textures/t49psym.ssh", 0 }, { "data/textures/tb_seei0.ssh", 0 }, { "data/textures/tb_seei1.ssh", 0 },
+    { "data/textures/tb_seei2.ssh", 0 }, { "data/textures/tb_seei3.ssh", 0 }, { "data/textures/tb_seei4.ssh", 0 },
+    { "data/textures/tb_seei5.ssh", 0 }, { "/data/textures/t00seei.ssh", 0 }, { "/data/textures/t01seei.ssh", 0 },
+    { "/data/textures/t02seei.ssh", 0 }, { "/data/textures/t03seei.ssh", 0 }, { "/data/textures/t04seei.ssh", 0 },
+    { "/data/textures/t05seei.ssh", 0 }, { "/data/textures/t06seei.ssh", 0 }, { "/data/textures/t07seei.ssh", 0 },
+    { "/data/textures/t08seei.ssh", 0 }, { "/data/textures/t09seei.ssh", 0 }, { "/data/textures/t10seei.ssh", 0 },
+    { "/data/textures/t11seei.ssh", 0 }, { "/data/textures/t12seei.ssh", 0 }, { "/data/textures/t13seei.ssh", 0 },
+    { "/data/textures/t14seei.ssh", 0 }, { "/data/textures/t15seei.ssh", 0 }, { "/data/textures/t16seei.ssh", 0 },
+    { "/data/textures/t17seei.ssh", 0 }, { "/data/textures/t18seei.ssh", 0 }, { "/data/textures/t19seei.ssh", 0 },
+    { "/data/textures/t20seei.ssh", 0 }, { "/data/textures/t21seei.ssh", 0 }, { "/data/textures/t22seei.ssh", 0 },
+    { "/data/textures/t23seei.ssh", 0 }, { "/data/textures/t24seei.ssh", 0 }, { "/data/textures/t25seei.ssh", 0 },
+    { "/data/textures/t26seei.ssh", 0 }, { "/data/textures/t27seei.ssh", 0 }, { "/data/textures/t28seei.ssh", 0 },
+    { "/data/textures/t29seei.ssh", 0 }, { "/data/textures/t30seei.ssh", 0 }, { "/data/textures/t31seei.ssh", 0 },
+    { "/data/textures/t32seei.ssh", 0 }, { "/data/textures/t33seei.ssh", 0 }, { "/data/textures/t34seei.ssh", 0 },
+    { "/data/textures/t35seei.ssh", 0 }, { "/data/textures/t36seei.ssh", 0 }, { "/data/textures/t37seei.ssh", 0 },
+    { "/data/textures/t38seei.ssh", 0 }, { "/data/textures/t39seei.ssh", 0 }, { "/data/textures/t40seei.ssh", 0 },
+    { "/data/textures/t41seei.ssh", 0 }, { "/data/textures/t42seei.ssh", 0 }, { "/data/textures/t43seei.ssh", 0 },
+    { "/data/textures/t44seei.ssh", 0 }, { "/data/textures/t45seei.ssh", 0 }, { "/data/textures/t46seei.ssh", 0 },
+    { "/data/textures/t47seei.ssh", 0 }, { "/data/textures/t48seei.ssh", 0 }, { "/data/textures/t49seei.ssh", 0 },
+    { "data/textures/tb_brod0.ssh", 0 }, { "data/textures/tb_brod1.ssh", 0 }, { "data/textures/tb_brod2.ssh", 0 },
+    { "data/textures/tb_brod3.ssh", 0 }, { "data/textures/tb_brod4.ssh", 0 }, { "data/textures/tb_brod5.ssh", 0 },
+    { "/data/textures/t00brod.ssh", 0 }, { "/data/textures/t01brod.ssh", 0 }, { "/data/textures/t02brod.ssh", 0 },
+    { "/data/textures/t03brod.ssh", 0 }, { "/data/textures/t04brod.ssh", 0 }, { "/data/textures/t05brod.ssh", 0 },
+    { "/data/textures/t06brod.ssh", 0 }, { "/data/textures/t07brod.ssh", 0 }, { "/data/textures/t08brod.ssh", 0 },
+    { "/data/textures/t09brod.ssh", 0 }, { "/data/textures/t10brod.ssh", 0 }, { "/data/textures/t11brod.ssh", 0 },
+    { "/data/textures/t12brod.ssh", 0 }, { "/data/textures/t13brod.ssh", 0 }, { "/data/textures/t14brod.ssh", 0 },
+    { "/data/textures/t15brod.ssh", 0 }, { "/data/textures/t16brod.ssh", 0 }, { "/data/textures/t17brod.ssh", 0 },
+    { "/data/textures/t18brod.ssh", 0 }, { "/data/textures/t19brod.ssh", 0 }, { "/data/textures/t20brod.ssh", 0 },
+    { "/data/textures/t21brod.ssh", 0 }, { "/data/textures/t22brod.ssh", 0 }, { "/data/textures/t23brod.ssh", 0 },
+    { "/data/textures/t24brod.ssh", 0 }, { "/data/textures/t25brod.ssh", 0 }, { "/data/textures/t26brod.ssh", 0 },
+    { "/data/textures/t27brod.ssh", 0 }, { "/data/textures/t28brod.ssh", 0 }, { "/data/textures/t29brod.ssh", 0 },
+    { "/data/textures/t30brod.ssh", 0 }, { "/data/textures/t31brod.ssh", 0 }, { "/data/textures/t32brod.ssh", 0 },
+    { "/data/textures/t33brod.ssh", 0 }, { "/data/textures/t34brod.ssh", 0 }, { "/data/textures/t35brod.ssh", 0 },
+    { "/data/textures/t36brod.ssh", 0 }, { "/data/textures/t37brod.ssh", 0 }, { "/data/textures/t38brod.ssh", 0 },
+    { "/data/textures/t39brod.ssh", 0 }, { "/data/textures/t40brod.ssh", 0 }, { "/data/textures/t41brod.ssh", 0 },
+    { "/data/textures/t42brod.ssh", 0 }, { "/data/textures/t43brod.ssh", 0 }, { "/data/textures/t44brod.ssh", 0 },
+    { "/data/textures/t45brod.ssh", 0 }, { "/data/textures/t46brod.ssh", 0 }, { "/data/textures/t47brod.ssh", 0 },
+    { "/data/textures/t48brod.ssh", 0 }, { "/data/textures/t49brod.ssh", 0 }, { "data/textures/tb_mari0.ssh", 0 },
+    { "data/textures/tb_mari1.ssh", 0 }, { "data/textures/tb_mari2.ssh", 0 }, { "data/textures/tb_mari3.ssh", 0 },
+    { "data/textures/tb_mari4.ssh", 0 }, { "data/textures/tb_mari5.ssh", 0 }, { "/data/textures/t00mari.ssh", 0 },
+    { "/data/textures/t01mari.ssh", 0 }, { "/data/textures/t02mari.ssh", 0 }, { "/data/textures/t03mari.ssh", 0 },
+    { "/data/textures/t04mari.ssh", 0 }, { "/data/textures/t05mari.ssh", 0 }, { "/data/textures/t06mari.ssh", 0 },
+    { "/data/textures/t07mari.ssh", 0 }, { "/data/textures/t08mari.ssh", 0 }, { "/data/textures/t09mari.ssh", 0 },
+    { "/data/textures/t10mari.ssh", 0 }, { "/data/textures/t11mari.ssh", 0 }, { "/data/textures/t12mari.ssh", 0 },
+    { "/data/textures/t13mari.ssh", 0 }, { "/data/textures/t14mari.ssh", 0 }, { "/data/textures/t15mari.ssh", 0 },
+    { "/data/textures/t16mari.ssh", 0 }, { "/data/textures/t17mari.ssh", 0 }, { "/data/textures/t18mari.ssh", 0 },
+    { "/data/textures/t19mari.ssh", 0 }, { "/data/textures/t20mari.ssh", 0 }, { "/data/textures/t21mari.ssh", 0 },
+    { "/data/textures/t22mari.ssh", 0 }, { "/data/textures/t23mari.ssh", 0 }, { "/data/textures/t24mari.ssh", 0 },
+    { "/data/textures/t25mari.ssh", 0 }, { "/data/textures/t26mari.ssh", 0 }, { "/data/textures/t27mari.ssh", 0 },
+    { "/data/textures/t28mari.ssh", 0 }, { "/data/textures/t29mari.ssh", 0 }, { "/data/textures/t30mari.ssh", 0 },
+    { "/data/textures/t31mari.ssh", 0 }, { "/data/textures/t32mari.ssh", 0 }, { "/data/textures/t33mari.ssh", 0 },
+    { "/data/textures/t34mari.ssh", 0 }, { "/data/textures/t35mari.ssh", 0 }, { "/data/textures/t36mari.ssh", 0 },
+    { "/data/textures/t37mari.ssh", 0 }, { "/data/textures/t38mari.ssh", 0 }, { "/data/textures/t39mari.ssh", 0 },
+    { "/data/textures/t40mari.ssh", 0 }, { "/data/textures/t41mari.ssh", 0 }, { "/data/textures/t42mari.ssh", 0 },
+    { "/data/textures/t43mari.ssh", 0 }, { "/data/textures/t44mari.ssh", 0 }, { "/data/textures/t45mari.ssh", 0 },
+    { "/data/textures/t46mari.ssh", 0 }, { "/data/textures/t47mari.ssh", 0 }, { "/data/textures/t48mari.ssh", 0 },
+    { "/data/textures/t49mari.ssh", 0 }, { "data/textures/undconst.ssh", 0 }, { "data/textures/fe_1.ssh", 0 },
+    { "data/textures/hudtrick.ssh", 16 }, { "data/textures/hudgame.ssh", 16 }, { "data/textures/loading.ssh", 0 }
+};
+
+
+
+static tUnknown340A20 D_00340A20[30] = {
+    { 0, "tb00" },
+    { 1, "tb01" },
+    { 2, "tb02" },
+    { 3, "tb03" },
+    { 4, "tb04" },
+    { 0, "tb05" },
+    { 1, "tb06" },
+    { 2, "tb07" },
+    { 3, "tb08" },
+    { 4, "tb09" },
+    { 0, "tb10" },
+    { 1, "tb11" },
+    { 2, "tb12" },
+    { 3, "tb13" },
+    { 4, "tb14" },
+    { 0, "tb15" },
+    { 1, "tb16" },
+    { 2, "tb17" },
+    { 3, "tb18" },
+    { 4, "tb19" },
+    { 0, "tb20" },
+    { 1, "tb21" },
+    { 2, "tb22" },
+    { 3, "tb23" },
+    { 4, "tb24" },
+    { 0, "tb25" },
+    { 1, "tb26" },
+    { 2, "tb27" },
+    { 3, "tb28" },
+    { 4, "tb29" },
 };

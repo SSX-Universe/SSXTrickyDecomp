@@ -79,6 +79,13 @@ section to 8 bytes, as retail's objects are, so no filler variable is needed for
    each piece lands in `out/SLUS_203.26.map` with its yaml address. Then build the objects
    (`./configure.py -c --objects && ninja`) and run `tools/check_bytes.py <unit>`.
 
+**Tables of strings go above the functions, with literals** (2026-12-24). In retail the strings of a unit's tables
+come first in its `.rodata`, in the tables' order, before the functions' constants. That is what GCC gives for tables
+defined above the functions with string literals (`{ "Eddie", "Eddi", ... }`), so such a table owns its strings too and
+needs no `INCLUDE_RODATA`. The static initialiser keeps its name if the table is `static`; asm functions of the same
+unit still reach it by its `D_` label. A table that another unit reads must stay global, so it can only go in a unit
+without a static initialiser. Examples: `tu_001F8C98`, `tu_001551C0` (static), `tu_00169E38`, `tu_002010C8` (global).
+
 `tools/undefined_data.py --data` (SSX 3's) lists the variables the C++ uses but nothing defines yet. SSX 3's
 `data_reloc_check.py` isn't ported: `tools/check_bytes.py` and `tools/check_addresses.py` already resolve every
 relocation of the compiled objects against retail.
@@ -214,10 +221,11 @@ moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA
   pass over those units. The same goes for `13cBoarderCache`, `18SphereTreeBufCache`, `10cErrorMenu`,
   `14cCourseResolve`. Most `.rodata` size differences are this, and the 0x554-byte block of the ai control classes
   in ~40 ai units (retail has those blocks too, 86 copies, so the boundaries of those units are also off).
-- **Header literals at the end.** Retail writes a header inline's string literal after the unit's own data and type
-  names ("CircFIFOBuff" of sound/asyncsys.h's cCircBuffer constructor in sound/bankmanager, banksys, soundsys,
-  fileparser...), our compile at the point where the header is parsed (checked with a test file: in-class,
-  out-of-class and template inlines all come first). sound/bankmanager and bankmonitor stop at this.
+- **Header literals at the start.** A header inline's string literal ("CircFIFOBuff" of sound/asyncsys.h's cCircBuffer
+  constructor, "Script") comes first in a unit's `.rodata`, in retail as in our compile. The yaml borders were 8 to
+  0x18 bytes too late, so the literal looked like the end of the unit before. Moved on 2026-12-24. The compiled
+  `.rodata` of sound/bankmanager, bankmonitor, streamsys and asyncsys, and of intersect/worldboarder and
+  worldinttypes, is in retail as a whole at the new addresses.
 - **Function order.** Retail has some small members after the static initialiser or after the `__tf` functions
   (path/aipath's getIsResetPath and getPathAttributes, intersect/aifwddiff's two 8-byte cBxCache members): our
   compile writes them in source order, before. They're probably inline members retail emitted out of line.
