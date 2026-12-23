@@ -605,7 +605,6 @@ cAnimObjectNode* func_0017D1C8(cControllerNode* node); // the animation node a c
 
 INCLUDE_ASM("_Unknown/tu_00257DC0", func_00259030__FP17cObjUnknown346488RC8t4VectorPfPiP8t4Vector);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
 int func_00259030(cObjUnknown346488* table, const t4Vector& position, float* height, int* surface, t4Vector* normal)
 {
     t4Vector start = position;
@@ -635,15 +634,18 @@ int func_00259030(cObjUnknown346488* table, const t4Vector& position, float* hei
     tIntersectInfo info;
     cWorldLine line(start, end, (position.Vector.Z - start.Vector.Z) / (end.Vector.Z - start.Vector.Z),
                     kIntPrecision_High);
-    if (func_0025AFF8(table, &line, &info, 0) >= 0.0f) {
+    // How far along the line the nearest hit is, negative without one. The match needs it (98.4% without).
+    float hitParam = func_0025AFF8(table, &line, &info, 0);
+    int found = 0;
+    if (hitParam >= 0.0f) {
         *height = info.Ipos.Vector.Z;
         *surface = info.HitType == 0 ? info.Stype : 1;
         if (normal) {
             *normal = info.Inorm;
         }
-        return 1;
+        found = 1;
     }
-    return 0;
+    return found;
 }
 #endif
 
@@ -1219,7 +1221,7 @@ float func_0025BF48(cObjUnknown346488* table, cWorldIntersectType* test, tInters
     if (method != 3 && method != 1 && method != 2) {
         return -1.0f;
     }
-    const t4Matrix* root = &inst->m_fmTransform;
+    const t4Matrix* root = &inst->m_fmTransform; // as in SSX 3's instanceIntersect
     float ideal = test->GetIdealParam();
     tModelRecord* model = inst->m_Model;
     const tModelMesh* mesh = model->m_Meshes;
