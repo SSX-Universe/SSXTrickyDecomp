@@ -55,12 +55,13 @@ struct __attribute__((aligned(16))) t4vect {
         /* 0x0 */ struct {
             float M[4];
         } Array;
+        /* 0x0 */ tQuadWord Quad;
     };
 
     // Retail copies a vector with one lq and one sq.
     t4vect& operator=(const t4vect& v)
     {
-        *reinterpret_cast<tQuadWord*>(this) = *reinterpret_cast<const tQuadWord*>(&v);
+        Quad = v.Quad;
         return *this;
     }
 };
@@ -70,7 +71,7 @@ struct __attribute__((aligned(16))) t4Vector : t4vect {
     // Retail also copies one with a single lq/sq when it returns one by value.
     t4Vector(const t4Vector& v)
     {
-        *reinterpret_cast<tQuadWord*>(this) = *reinterpret_cast<const tQuadWord*>(&v);
+        Quad = v.Quad;
     }
     t4Vector(float x_, float y_, float z_, float w_)
     {
