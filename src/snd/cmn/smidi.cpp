@@ -17,7 +17,7 @@ int SNDI_midigetseqindex(int handle)
     if (index >= 16) {
         return -8;
     }
-    if (D_003507F0.ssi[index].seqhandle != handle) {
+    if (sndms.ssi[index].seqhandle != handle) {
         return -8;
     }
     return index;
@@ -28,7 +28,7 @@ INCLUDE_ASM("snd/cmn/smidi", SNDI_midiupdatefade__Fi);
 #ifdef SKIP_ASM
 int SNDI_midiupdatefade(int seqindex)
 {
-    SNDSEQINSTANCE* seq = &D_003507F0.ssi[seqindex];
+    SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
 
     seq->progvol += seq->fadepertick;
     if (seq->fadepertick < 0) {
@@ -45,7 +45,7 @@ int SNDI_midiupdatefade(int seqindex)
         return 1;
     }
     for (int i = 0; i < 24; i++) {
-        SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
+        SNDMIDIPARTIAL* partial = &sndms.smp[i];
         if (partial->seqindex == seqindex && partial->shandle >= 0) {
             SNDvol(partial->shandle, static_cast<int>(seq->smc[partial->channel].vol) * (seq->progvol >> 16) >> 7);
         }
@@ -61,7 +61,7 @@ int SNDI_midiseqover(int seqindex)
     int over = 1;
 
     for (int i = 0; i < 24; i++) {
-        SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
+        SNDMIDIPARTIAL* partial = &sndms.smp[i];
         if (partial->seqindex == seqindex && partial->shandle >= 0 && SNDVOICEI_get(partial->shandle) >= 0) {
             over = 0;
             break;
@@ -77,18 +77,18 @@ INCLUDE_ASM("snd/cmn/smidi", SNDI_midiparsenoteon__FiP11SNDMIDICHANii);
 // drum bank when the sequence has one.
 void SNDI_midiparsenoteon(int seqindex, SNDMIDICHAN* smc, int channel, int key)
 {
-    SNDSEQINSTANCE* seq = &D_003507F0.ssi[seqindex];
+    SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
     SNDMIDIPARTIAL* partial = 0;
     SNDPLAYOPTS opts;
-    int end = D_003507E8 + 25;
+    int end = lastpartial + 25;
     int found = 0;
     int i;
     int bank;
     int patch;
 
-    for (i = ++D_003507E8; i < end; i++) {
-        D_003507E8 = i % 24;
-        partial = &D_003507F0.smp[D_003507E8];
+    for (i = ++lastpartial; i < end; i++) {
+        lastpartial = i % 24;
+        partial = &sndms.smp[lastpartial];
         if (SNDVOICEI_get(partial->shandle) < 0) {
             found = 1;
             break;
@@ -130,12 +130,12 @@ INCLUDE_ASM("snd/cmn/smidi", SNDI_midiparsenoteoff__Fiii);
 #ifdef SKIP_ASM
 void SNDI_midiparsenoteoff(int seqindex, int channel, int key)
 {
-    SNDSEQINSTANCE* seq = &D_003507F0.ssi[seqindex];
+    SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
     int i = 0;
 
     seq->psongpos++;
     do {
-        SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
+        SNDMIDIPARTIAL* partial = &sndms.smp[i];
 
         if (partial->seqindex == seqindex && partial->channel == channel && partial->key == key &&
             partial->velocity >= 0) {
@@ -152,7 +152,7 @@ INCLUDE_ASM("snd/cmn/smidi", SNDI_midiparsecontrol__FiP11SNDMIDICHANii);
 #ifdef SKIP_ASM
 void SNDI_midiparsecontrol(int seqindex, SNDMIDICHAN* smc, int channel, int control)
 {
-    SNDSEQINSTANCE* seq = &D_003507F0.ssi[seqindex];
+    SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
     int i;
 
     if (control == 20) {
@@ -170,7 +170,7 @@ void SNDI_midiparsecontrol(int seqindex, SNDMIDICHAN* smc, int channel, int cont
     } else if (control == 7) {
         smc->vol = *seq->psongpos++;
         for (i = 0; i < 24; i++) {
-            SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
+            SNDMIDIPARTIAL* partial = &sndms.smp[i];
             if (partial->seqindex == seqindex && partial->channel == channel) {
                 SNDvol(partial->shandle, static_cast<int>(smc->vol) * (seq->progvol >> 16) >> 7);
             }
@@ -178,7 +178,7 @@ void SNDI_midiparsecontrol(int seqindex, SNDMIDICHAN* smc, int channel, int cont
     } else if (control == 10) {
         smc->azimuth10 = SNDI_pantoazimuth(*seq->psongpos++) >> 6;
         for (i = 0; i < 24; i++) {
-            SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
+            SNDMIDIPARTIAL* partial = &sndms.smp[i];
             if (partial->seqindex == seqindex && partial->channel == channel) {
                 SND3dpos(partial->shandle, ((smc->azimuth10 << 6) + seq->azimuth) & 0xFFFF, 0);
             }
@@ -193,12 +193,12 @@ INCLUDE_ASM("snd/cmn/smidi", SNDI_midiparsepitchbend__FiP11SNDMIDICHANii);
 #ifdef SKIP_ASM
 void SNDI_midiparsepitchbend(int seqindex, SNDMIDICHAN* smc, int channel, int lsb)
 {
-    SNDSEQINSTANCE* seq = &D_003507F0.ssi[seqindex];
+    SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
     int msb = *seq->psongpos++;
 
     smc->bend = ((msb << 7) + lsb) / 128;
     for (int i = 0; i < 24; i++) {
-        SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
+        SNDMIDIPARTIAL* partial = &sndms.smp[i];
         if (partial->seqindex == seqindex && partial->channel == channel) {
             SNDpitchbend(partial->shandle, smc->bend);
         }
@@ -212,7 +212,7 @@ INCLUDE_ASM("snd/cmn/smidi", SNDI_midiprocesstick__Fi);
 // parses events until one is followed by a delay or the sequence stops playing.
 void SNDI_midiprocesstick(int seqindex)
 {
-    SNDSEQINSTANCE* seq = &D_003507F0.ssi[seqindex];
+    SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
     unsigned char delta;
     unsigned char status;
     unsigned char data;
@@ -289,7 +289,7 @@ INCLUDE_ASM("snd/cmn/smidi", SNDI_midiserver__Fv);
 void SNDI_midiserver(void)
 {
     for (int i = 0; i < 16; i++) {
-        SNDSEQINSTANCE* seq = &D_003507F0.ssi[i];
+        SNDSEQINSTANCE* seq = &sndms.ssi[i];
         if (seq->status == 3) {
             if (seq->fadepertick != 0 && SNDI_midiupdatefade(i)) {
                 continue;
@@ -311,19 +311,19 @@ int SNDmidiinit(void)
 {
     SNDSYS_entercritical();
     for (int i = 0; i < 24; i++) {
-        SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
+        SNDMIDIPARTIAL* partial = &sndms.smp[i];
         partial->channel = -1;
         partial->key = 0;
         partial->velocity = 0;
         partial->shandle = -1;
     }
     for (int j = 0; j < 16; j++) {
-        SNDSEQINSTANCE* seq = &D_003507F0.ssi[j];
+        SNDSEQINSTANCE* seq = &sndms.ssi[j];
         seq->seqhandle = -1;
         seq->status = 0;
     }
     SNDSYS_add100hzclient(SNDI_midiserver);
-    D_00350FB8.midirestore = SNDmidirestore;
+    sndgs.midirestore = SNDmidirestore;
     SNDSYS_leavecritical();
     return 0;
 }
@@ -336,7 +336,7 @@ int SNDmidirestore(void)
     SNDSYS_entercritical();
     SNDmidistopall();
     SNDSYS_remove100hzclient(SNDI_midiserver);
-    D_00350FB8.midirestore = 0;
+    sndgs.midirestore = 0;
     SNDSYS_leavecritical();
     return 0;
 }
@@ -348,7 +348,7 @@ int SNDmidistopall(void)
 {
     SNDSYS_entercritical();
     for (int i = 0; i < 16; i++) {
-        SNDseqstop(D_003507F0.ssi[i].seqhandle);
+        SNDseqstop(sndms.ssi[i].seqhandle);
     }
     SNDSYS_leavecritical();
     return 0;
@@ -365,10 +365,10 @@ int SNDseqstop(int handle)
     if (index < 0) {
         return index;
     }
-    seq = &D_003507F0.ssi[index];
+    seq = &sndms.ssi[index];
     if (seq->status != 0) {
         for (int i = 0; i < 24; i++) {
-            SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
+            SNDMIDIPARTIAL* partial = &sndms.smp[i];
             if (partial->seqindex == index) {
                 if (partial->shandle >= 0) {
                     SNDstop(partial->shandle);

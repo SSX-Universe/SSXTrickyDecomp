@@ -46,9 +46,9 @@ void cBlockMan::init(int numPools, const tBlockPoolDesc* descs)
 }
 #endif
 
-INCLUDE_ASM("bx/blockman", func_0023D368__9cBlockMan);
+INCLUDE_ASM("bx/blockman", purge__9cBlockMan);
 #ifdef SKIP_ASM
-void cBlockMan::func_0023D368()
+void cBlockMan::purge()
 {
     if (Start) {
         delete[] reinterpret_cast<char*>(Start);

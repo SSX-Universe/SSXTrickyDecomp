@@ -8,7 +8,7 @@
 
 struct tDeci2Header;
 
-// Descriptive name: what func_002B7550 reads. Only its size is known, from the length retail passes.
+// Descriptive name: what receivePacket reads. Only its size is known, from the length retail passes.
 struct tDeci2Packet {
     /* 0x000 */ char Data[0x4D8];
 };
@@ -29,9 +29,12 @@ public:
     virtual bool unknownSlot6();
     virtual int unknownSlot7();
     virtual int unknownSlot8();
-    int func_002B7550(tDeci2Packet* packet);
-    void func_002B7530(tDeci2Header* header, int size, int protocol, int source, int dest, int value);
-    int func_002B7570();
+    // Descriptive name: Reads one packet into the caller's buffer.
+    int receivePacket(tDeci2Packet* packet);
+    // Descriptive name: Fills the header of a DECI2 packet.
+    void fillHeader(tDeci2Header* header, int size, int protocol, int source, int dest, int value);
+    // Descriptive name: Reads one packet into a buffer of its own.
+    int readPacket();
 
     // Nothing reads these. The first and last are bools (or pointers): retail's inlined constructor moves the middle
     // store past them, which the compiler doesn't do when all three are ints.
@@ -40,6 +43,7 @@ public:
     /* 0x1D4 */ bool Unknown1D4;
 };
 
-int func_002B7700(); // whether a packet is waiting
+// Descriptive name: Whether received data is waiting.
+int isDataWaiting(); // whether a packet is waiting
 
 #endif /* UNKNOWN_TU_002B71D0_H */

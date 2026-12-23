@@ -6,6 +6,6 @@ INCLUDE_ASM("snd/cmn/sbhdrsze", SNDbankheadersize);
 
 int SNDbankheadersize(int bankHandle)
 {
-    return D_00350FB8.banklist[bankHandle].phdr->hdrsize;
+    return sndgs.banklist[bankHandle].phdr->hdrsize;
 }
 #endif

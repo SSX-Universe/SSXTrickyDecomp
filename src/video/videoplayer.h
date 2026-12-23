@@ -11,6 +11,7 @@ public:
     virtual int unknownSlot5() = 0;
 };
 
-cVideoPlayer* func_002B9FD8();
+// Descriptive name: Creates the PS2's video player.
+cVideoPlayer* createVideoPlayer();
 
 #endif /* VIDEO_VIDEOPLAYER_H */

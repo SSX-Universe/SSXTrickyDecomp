@@ -18,8 +18,8 @@ void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int event)
         info.type = event;
         info.pdata = patch->puserdata[patch->numuserdata];
         info.size = patch->userdatasize[patch->numuserdata];
-        for (int i = 0; i < D_00350FB8.numuserdataclients; i++) {
-            D_00350FB8.userdataclient[i](&info);
+        for (int i = 0; i < sndgs.numuserdataclients; i++) {
+            sndgs.userdataclient[i](&info);
         }
     }
 }
@@ -40,9 +40,9 @@ int SNDbankadd(int* handle, void* data)
     int transfer;
     int state;
 
-    D_00350FB8.bankremove = SNDbankremove;
+    sndgs.bankremove = SNDbankremove;
     *handle = SNDBANKI_alloc();
-    bank = &D_00350FB8.banklist[*handle];
+    bank = &sndgs.banklist[*handle];
     bank->locked = 1;
     bank->phdr = header;
     bank->Unknown04 = 0;

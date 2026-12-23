@@ -87,8 +87,8 @@ void cController::Update(float time)
     ASYNCSYS_Update();
     CROWD_Update();
     BANKMONITOR_Update(time);
-    func_002256A0();
-    func_00228998();
+    updateVolume();
+    SPEECH_Update();
     STREAM_Update();
 }
 #endif

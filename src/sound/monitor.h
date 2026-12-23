@@ -79,9 +79,9 @@ public:
 };
 
 // The monitor the 100 Hz callback drives; set by the constructor, cleared by the destructor.
-extern cMonitor* D_00343128;
+extern cMonitor* gMonitor;
 
-// The 100 Hz callback that drives D_00343128.
+// The 100 Hz callback that drives gMonitor.
 void MONITOR_Callback();
 
 #endif /* SOUND_MONITOR_H */

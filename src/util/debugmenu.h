@@ -82,7 +82,8 @@ public:
     cSoundVolumeMenu();
     virtual tMIR input();
     virtual void onChange(cMenuItem* item);
-    void func_00187F58(); // lists the songs
+    // Descriptive name: fills the menu's list of songs.
+    void setupSongs(); // lists the songs
 
     /* 0x118 */ int MusicVolume;
     /* 0x11C */ int SFXVolume;
@@ -117,7 +118,8 @@ public:
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
     void func_00187AD0(); // empty
-    cSoundVolumeMenu* func_001883B8();
+    // Descriptive name: the menu of the sound volumes.
+    cSoundVolumeMenu* getSoundMenu();
 
     /* 0x118 */ cNullMenuItem Title;
     /* 0x130 */ cNullMenuItem NameItem;

@@ -130,7 +130,7 @@ INCLUDE_ASM("bx/ps2main", _timerFunction__16cPS2ExecutionMan);
 #ifdef SKIP_ASM
 void cPS2ExecutionMan::_timerFunction()
 {
-    iSignalSema(static_cast<cPS2ExecutionMan*>(D_00337C58->ExecutionMan)->TimerSema);
+    iSignalSema(static_cast<cPS2ExecutionMan*>(cAppMan::TheAppMan->ExecutionMan)->TimerSema);
 }
 #endif
 
@@ -141,7 +141,7 @@ void cPS2ExecutionMan::_timerThreadFunc(void* arg)
     cPS2ExecutionMan* self = static_cast<cPS2ExecutionMan*>(arg);
     for (;;) {
         WaitSema(self->TimerSema);
-        D_00337C58->OnVBlankEnd();
+        cAppMan::TheAppMan->OnVBlankEnd();
     }
 }
 #endif
@@ -168,10 +168,10 @@ void cPS2ExecutionMan::wakeup()
 }
 #endif
 
-INCLUDE_ASM("bx/ps2main", func_00182680__FPUiT0T0);
+INCLUDE_ASM("bx/ps2main", markFreeMemory__FPUiT0T0);
 #ifdef SKIP_ASM
-// Fills the space before the heap and the stack below this frame with a marker, for func_00182728 to measure.
-void func_00182680(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsigned int* stackBase)
+// Fills the space before the heap and the stack below this frame with a marker, for reportUsedMemory to measure.
+void markFreeMemory(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsigned int* stackBase)
 {
     unsigned int here[4];
     D_003CDD14 = preHeapEnd;
@@ -187,10 +187,10 @@ void func_00182680(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsigne
 }
 #endif
 
-INCLUDE_ASM("bx/ps2main", func_00182728__Fv);
+INCLUDE_ASM("bx/ps2main", reportUsedMemory__Fv);
 #ifdef SKIP_ASM
 // Reports how much of both was used.
-void func_00182728()
+void reportUsedMemory()
 {
     if (!D_003CDD14) {
         return;
@@ -271,10 +271,10 @@ void bxInit()
         *p = 0xDEAFC0DE;
     }
     func_002CD798(reinterpret_cast<void*>(heapStart), heapSize);
-    func_00182680(reinterpret_cast<unsigned int*>(heapStart), static_cast<unsigned int*>(mallocHeap),
+    markFreeMemory(reinterpret_cast<unsigned int*>(heapStart), static_cast<unsigned int*>(mallocHeap),
                   reinterpret_cast<unsigned int*>(heapEnd));
     REAL__inittimer(0x3C);
-    D_00349D40.MediaMode = 2;
+    cdoptions.MediaMode = 2;
     FILESYS_init(0x30, 0x1F4, 0x20);
     ASYNCFILE_init(0x10, 0);
     FILESYS_setcurrentpath("cd:");
@@ -303,13 +303,13 @@ INCLUDE_ASM("bx/ps2main", func_00182CC8__FPv);
 // The same code as operator delete, once more.
 void func_00182CC8(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

@@ -17,8 +17,8 @@ struct tUnknown201A98 {
     void func_00201AD8(); // the preset of cFE3DCharacter's slot 12
     void func_00201B10(); // only the board's third and fourth files
 
-    // Descriptive names, after the bits: retail shifts and masks each bit before it tests it, in func_00201E68,
-    // func_002021F8 and cBdrLoad's two, as inline accessors do.
+    // Descriptive names, after the bits: retail shifts and masks each bit before it tests it, in startLoad,
+    // finishLoad and cBdrLoad's two, as inline accessors do.
     unsigned int has8() const { return Unknown8; }
     unsigned int has9() const { return Unknown9; }
     unsigned int has10() const { return Unknown10; }
@@ -52,14 +52,17 @@ class cBdrLoad {
 public:
     cBdrLoad() { Unknown00 = 0; }
     virtual ~cBdrLoad() {}
-    void func_002010C8(cBoarder* rider, int arg);
+    // Descriptive name: Creates the textures of the boarder.
+    void createTextures(cBoarder* rider, int arg);
     // Adds the file's part with this name to the model, if there are both.
     void func_00201118(const char* name, tCharModel* model, cMdfArchive* file);
-    void func_00201138(tBdrLoadSlot* slot); // gives the loaded data to the rider
+    // Descriptive name: Builds the boarder from the loaded files.
+    void buildBoarder(tBdrLoadSlot* slot); // gives the loaded data to the rider
     // Loads the files that flags asks for now, gives them to the rider and frees them. It is among this class's functions,
-    // before cAsyncBdrLoad's, and uses its object only to call func_00201138.
+    // before cAsyncBdrLoad's, and uses its object only to call buildBoarder.
     void func_00201788(int wait);
-    void func_00201790(cBoarder* rider, int arg, tUnknown201A98 flags);
+    // Descriptive name: Loads the boarder's files and builds him before it returns.
+    void loadBoarder(cBoarder* rider, int arg, tUnknown201A98 flags);
 
     /* 0x00 */ int Unknown00; // whether to wait for the drawing to finish before a rider's models change
     /* 0x04 */ // vtable pointer
@@ -71,14 +74,21 @@ public:
     cAsyncBdrLoad();
     virtual ~cAsyncBdrLoad();
     void func_00201C10(cAsyncBigFile* characters, cAsyncBigFile* bodies, cAsyncBigFile* boards);
-    void func_00201C20(int index); // frees a slot
-    bool func_00201D30(int index); // whether a slot's files are loaded
-    int func_00201E68(cBoarder* rider, int arg, tUnknown201A98 flags); // starts loading; returns the slot, or -1 when none is free
-    void func_002021F8(int index); // uses what was loaded
+    // Descriptive name: Cancels the load in a slot.
+    void cancel(int index); // frees a slot
+    // Descriptive name: Tells whether the files of a slot are loaded.
+    bool isLoaded(int index); // whether a slot's files are loaded
+    // Descriptive name: Starts to load a boarder's files and returns the slot.
+    int startLoad(cBoarder* rider, int arg, tUnknown201A98 flags); // starts loading; returns the slot, or -1 when none is free
+    // Descriptive name: Builds the boarder from the loaded files of a slot.
+    void finishLoad(int index); // uses what was loaded
 
-    /* 0x08 */ cAsyncBigFile* Unknown08; // the character's files
-    /* 0x0C */ cAsyncBigFile* Unknown0C; // where the third of them comes from, or 0
-    /* 0x10 */ cAsyncBigFile* Unknown10; // the board's files
+    // Descriptive name: The archive of the character's files.
+    /* 0x08 */ cAsyncBigFile* CharacterArchive; // the character's files
+    // Descriptive name: The archive the third character file comes from, or 0.
+    /* 0x0C */ cAsyncBigFile* BodyArchive; // where the third of them comes from, or 0
+    // Descriptive name: The archive of the board's files.
+    /* 0x10 */ cAsyncBigFile* BoardArchive; // the board's files
     /* 0x14 */ tBdrLoadSlot Slots[12];
 };
 

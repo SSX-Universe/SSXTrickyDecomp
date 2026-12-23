@@ -15,28 +15,47 @@ public:
     };
 
     // Virtual slots in the order of the retail vtable; each takes an index into the tables.
-    virtual bool func_00179860(int index);
-    virtual bool func_00179890(int index);
-    virtual bool func_001798C8(int index);
-    virtual bool func_00179900(int index);
+    // Descriptive name: whether the buttons held are exactly an entry's.
+    virtual bool checkExact(int index);
+    // Descriptive name: whether any of an entry's buttons is held.
+    virtual bool checkAny(int index);
+    // Descriptive name: whether the buttons that just went down are exactly an entry's.
+    virtual bool checkExactPressed(int index);
+    // Descriptive name: whether any of an entry's buttons just went down.
+    virtual bool checkAnyPressed(int index);
 
-    void func_00179238(cPadDevice* pad);
-    bool func_00179758(int index);
-    bool func_001797A8(int index);
-    int func_00179780(int index);
-    int func_001797D0(int index);
-    float func_001797F8(int index);
-    float func_00179940(int index);
-    void func_00179818(int index, unsigned int value, int others);
-    void func_00179838(int index, int flags, int inverted);
+    // Descriptive name: sets up the default controls on a pad.
+    void setDefaults(cPadDevice* pad);
+    // Descriptive name: whether the buttons held are exactly an entry's.
+    bool isExact(int index);
+    // Descriptive name: whether the buttons that just went down are exactly an entry's.
+    bool isExactPressed(int index);
+    // Descriptive name: whether any of an entry's buttons is held.
+    int isAny(int index);
+    // Descriptive name: whether any of an entry's buttons just went down.
+    int isAnyPressed(int index);
+    // Descriptive name: the value of an axis entry.
+    float getAxis(int index);
+    // Descriptive name: the value of an axis entry, 0 inside the dead zone or when it points the wrong way.
+    float readAxis(int index);
+    // Descriptive name: sets an entry's buttons, and the others that must be up.
+    void setButtons(int index, unsigned int value, int others);
+    // Descriptive name: sets an axis entry's inputs, and whether it is inverted.
+    void setAxis(int index, int flags, int inverted);
     void func_00179850(int index, int value);
-    void func_0017A290(unsigned int* values, int* masks, tAxis* axes); // copies its three tables out
-    void func_0017A2F8(unsigned int* values, int* masks, tAxis* axes); // the reverse
+    // Descriptive name: copies the buttons and axes out.
+    void getMap(unsigned int* values, int* masks, tAxis* axes); // copies its three tables out
+    // Descriptive name: copies the buttons and axes in.
+    void setMap(unsigned int* values, int* masks, tAxis* axes); // the reverse
     int func_0017A358(int index);
-    unsigned int func_0017A368(int index);
-    cPadDevice* func_0017A378();
-    void func_0017A380();
-    int func_0017A390();
+    // Descriptive name: an entry's buttons.
+    unsigned int getButtons(int index);
+    // Descriptive name: the pad the controls are on.
+    cPadDevice* getPad();
+    // Descriptive name: forgets the pad's present key.
+    void clearKey();
+    // Descriptive name: the pad's present key.
+    int getKey();
 
     /* 0x000 */ cPadDevice* Pad;
     /* 0x004 */ unsigned int Values[41]; // -1: unused
@@ -59,22 +78,30 @@ public:
     cInputParserUnknown() : NumA(0), NumB(0), NumC(0) {}
     ~cInputParserUnknown() {}
 
-    int func_00179A88(int index); // reads a button map file
-    int func_00179E60(const char* names);
+    // Descriptive name: loads a button map file, data/config/btnmap%d.dat.
+    int loadFile(int index); // reads a button map file
+    // Descriptive name: turns a list of button names into their mask.
+    int parseButtons(const char* names);
     void func_00179FB0(const char* first, const char* second);
     int func_0017A018(int index);
     int func_0017A028(int index);
     void func_0017A038(const char* first, const char* second);
-    void func_0017A0A0(const char* first, const char* second);
+    // Descriptive name: adds an entry to the list IS_ANALOG.
+    void addAnalog(const char* first, const char* second);
     int func_0017A108(int index);
     int func_0017A118(int index);
     int func_0017A128(int index);
     int func_0017A138(int index);
-    int func_0017A148();
-    int func_00179D98(const char* name);
-    int func_0017A1A8();
-    int func_0017A208();
-    void func_00179B18(); // parses its text
+    // Descriptive name: skips the white space at the read position.
+    int skipSpace();
+    // Descriptive name: skips to a list by its name and past its opening bracket.
+    int findEntry(const char* name);
+    // Descriptive name: whether the text is at the end of a list or has run out.
+    int isAtEnd();
+    // Descriptive name: moves to the start of the next line.
+    int nextLine();
+    // Descriptive name: reads the three lists of a button map.
+    void parse(); // parses its text
 
     /* 0x00 */ const char* Text;
     /* 0x04 */ int Remaining; // characters left in Text

@@ -28,8 +28,9 @@ struct ChoiceState {
     ChoiceRecord records[8];
 };
 
-extern int D_00348930[8];
-extern ChoiceState D_00348950;
+extern int multiple[8];
+// Descriptive name: SSX 3 (descriptive): gChosenKey at 0x00450700.
+extern ChoiceState gChosenKey;
 
 inline int iSPCH_AddSampleToValidPicks(SentencePickInfo* q, int value)
 {
@@ -217,7 +218,7 @@ int iSPCH_ChooseSamples(SentencePickInfo* q, PhrasePickInfo* pick, VoxPhrase* ph
     int bestTime = 0;
     int best = -1;
     int id = pick->id;
-    VOXBANKHDR* bank = D_00348DCC[id];
+    VOXBANKHDR* bank = gVoxBanks[id];
     int width = bank->width;
 
     for (int i = 0; i < width; i++) {
@@ -250,8 +251,8 @@ int func_002BCCD0(int a)
 {
     int result = 0;
 
-    if (D_003494F4 != 0) {
-        result = a * 100 / D_003494F4;
+    if (gDataRate != 0) {
+        result = a * 100 / gDataRate;
     }
     return result;
 }
@@ -267,7 +268,7 @@ int iSPCH_SentenceLength(VoxSentence* sentence, SentencePickInfo* q)
     for (int i = 0; i < n; i++) {
         SampleRequest sample;
         int picked = q->buf[q->entries[i].sel];
-        VOXBANKHDR* bank = D_00348DCC[q->entries[i].id];
+        VOXBANKHDR* bank = gVoxBanks[q->entries[i].id];
 
         if (iSPCH_GetSampleSizeData(bank, picked, &sample)) {
             total += sample.length;
@@ -281,7 +282,7 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_DecodeWeight);
 #ifdef SKIP_ASM
 int iSPCH_DecodeWeight(unsigned char a)
 {
-    return (a & 0x1F) * D_00348930[a >> 5];
+    return (a & 0x1F) * multiple[a >> 5];
 }
 #endif
 
@@ -333,9 +334,9 @@ int iSPCH_RepeatEvent(UnkEventRec* rec, int channel)
 {
     int result = 1;
 
-    if (rec->id == D_003494B0[channel].id) {
+    if (rec->id == gVoxInGame[channel].id) {
         int need = rec->need;
-        if (need > 0 && D_003494B0[channel].value >= need) {
+        if (need > 0 && gVoxInGame[channel].value >= need) {
             result = 0;
         }
     }
@@ -366,7 +367,7 @@ INCLUDE_ASM("lib/spch/spchpick", func_002BCFD8);
 // The parameter a bank ties one of its sample columns to, or -1.
 int func_002BCFD8(int index, int column)
 {
-    VOXBANKHDR* bank = D_00348DCC[index];
+    VOXBANKHDR* bank = gVoxBanks[index];
     int result = -1;
     unsigned char* parms = bank->rows + bank->width * ((bank->flags & 0xF) + 2);
     int n = (bank->flags & 0x70) >> 4;
@@ -518,7 +519,7 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_PickPhraseSample);
 int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInfo* pick)
 {
     int ok = 0;
-    VOXBANKHDR* bank = D_00348DCC[pick->id];
+    VOXBANKHDR* bank = gVoxBanks[pick->id];
     int n = phrase->count;
     int bound = 0;
 
@@ -616,7 +617,7 @@ void iSPCH_ConstantRuleSet(EventKey* key, RuleTable* table, VoxSentence* sentenc
     int n;
     int i;
 
-    if (D_00348DE0.setRule == 0) {
+    if (gCallbacks.setRule == 0) {
         return;
     }
     func_002BB750(key, &dat);
@@ -631,11 +632,11 @@ void iSPCH_ConstantRuleSet(EventKey* key, RuleTable* table, VoxSentence* sentenc
 
             if (rule != 0xFF) {
                 int id = iSPCH_GetRuleID(table, rule);
-                int picked = static_cast<unsigned short>(D_00348950.entries[i + first].c);
+                int picked = static_cast<unsigned short>(gChosenKey.entries[i + first].c);
 
-                if (iSPCH_GetSampleSizeData(D_00348DCC[D_00348950.entries[i + first].a], picked, &sample)) {
+                if (iSPCH_GetSampleSizeData(gVoxBanks[gChosenKey.entries[i + first].a], picked, &sample)) {
                     long value = 1 << sample.ids[j];
-                    D_00348DE0.setRule(key, id, static_cast<int>(value), dat);
+                    gCallbacks.setRule(key, id, static_cast<int>(value), dat);
                 }
             }
         }
@@ -653,19 +654,19 @@ int iSPCH_MakeSampleRequests(VoxSentence* sentence, EventKey* key, int first)
     int value = 0;
     int dat;
 
-    if (D_00348DE0.sample != 0) {
+    if (gCallbacks.sample != 0) {
         func_002BB750(key, &dat);
         func_002BB700(key, &value);
         int n = sentence->b3 >> 2;
         for (int i = 0; i < n; i++) {
             SampleRequest sample;
             SamplePlayInfo info;
-            ChoiceEntry* entry = &D_00348950.entries[first + i];
+            ChoiceEntry* entry = &gChosenKey.entries[first + i];
             int id = entry->a;
             int picked = static_cast<unsigned short>(entry->c);
-            VOXBANKHDR* bank = D_00348DCC[id];
+            VOXBANKHDR* bank = gVoxBanks[id];
 
-            if ((bank->flags & 0x80) && D_00348DD8 != 0) {
+            if ((bank->flags & 0x80) && gClearCycle != 0) {
                 iSPCH_ClearCycleBit(bank, picked);
             }
             if (iSPCH_GetSampleSizeData(bank, picked, &sample)) {
@@ -683,7 +684,7 @@ int iSPCH_MakeSampleRequests(VoxSentence* sentence, EventKey* key, int first)
                 info.dat = dat;
                 info.value = value;
                 info.subId = bank->subId;
-                D_00348DE0.sample(&info);
+                gCallbacks.sample(&info);
                 iSPCHBank_AddToQueue(bank, picked);
             }
         }
@@ -708,21 +709,21 @@ void iSPCH_InitSentenceChoice(void)
 {
     int i;
 
-    D_00348950.key = -1;
-    D_00348950.value = 0;
-    D_00348950.w8 = 0;
+    gChosenKey.key = -1;
+    gChosenKey.value = 0;
+    gChosenKey.w8 = 0;
     for (i = 0; i < 8; i++) {
-        D_00348950.records[i].w0 = 0;
-        D_00348950.records[i].w4 = 0;
-        D_00348950.records[i].b8 = 0;
-        D_00348950.records[i].b9 = 0;
-        D_00348950.records[i].bB = 0;
+        gChosenKey.records[i].w0 = 0;
+        gChosenKey.records[i].w4 = 0;
+        gChosenKey.records[i].b8 = 0;
+        gChosenKey.records[i].b9 = 0;
+        gChosenKey.records[i].bB = 0;
     }
     for (i = 0; i < 48; i++) {
-        D_00348950.entries[i].a = -1;
-        D_00348950.entries[i].b = -1;
-        D_00348950.entries[i].c = 0;
-        D_00348950.entries[i].d = 0;
+        gChosenKey.entries[i].a = -1;
+        gChosenKey.entries[i].b = -1;
+        gChosenKey.entries[i].c = 0;
+        gChosenKey.entries[i].d = 0;
     }
 }
 #endif
@@ -736,25 +737,25 @@ void iSPCH_SaveChosenSentence(SentencePickInfo* q, int key, int w0, VoxSentence*
     int m;
     int j;
 
-    if (D_00348950.key < 0 || D_00348950.key == key) {
-        n = D_00348950.value++;
+    if (gChosenKey.key < 0 || gChosenKey.key == key) {
+        n = gChosenKey.value++;
         if (n < 8) {
-            D_00348950.key = key;
-            D_00348950.records[n].w0 = w0;
-            D_00348950.records[n].w4 = rec;
-            D_00348950.records[n].b8 = b8;
+            gChosenKey.key = key;
+            gChosenKey.records[n].w0 = w0;
+            gChosenKey.records[n].w4 = rec;
+            gChosenKey.records[n].b8 = b8;
             for (i = 0; i < 20; i++) {
-                D_00348950.records[n].data[i] = data[i];
+                gChosenKey.records[n].data[i] = data[i];
             }
-            D_00348950.records[n].b9 = 1;
+            gChosenKey.records[n].b9 = 1;
             m = rec->b3 >> 2;
-            j = D_00348950.w8;
+            j = gChosenKey.w8;
             for (i = 0; i < m; i++) {
-                D_00348950.entries[j + i].a = q->entries[i].id;
-                D_00348950.entries[j + i].b = q->entries[i].row;
-                D_00348950.entries[j + i].c = q->buf[q->entries[i].sel];
+                gChosenKey.entries[j + i].a = q->entries[i].id;
+                gChosenKey.entries[j + i].b = q->entries[i].row;
+                gChosenKey.entries[j + i].c = q->buf[q->entries[i].sel];
             }
-            D_00348950.w8 += m;
+            gChosenKey.w8 += m;
         }
     }
 }
@@ -766,8 +767,8 @@ int iSPCH_OneChosen(int a)
 {
     int result = 0;
 
-    if (D_00348950.key == a) {
-        result = D_00348950.value > 0;
+    if (gChosenKey.key == a) {
+        result = gChosenKey.value > 0;
     }
     return result;
 }
@@ -780,23 +781,23 @@ int iSPCH_PlayChosen(int channel)
     int total = 0;
 
     if (iSPCH_OneChosen(channel)) {
-        int n = D_00348950.value;
+        int n = gChosenKey.value;
 
         for (int i = 0; i < n; i++) {
-            EventKey key = *reinterpret_cast<EventKey*>(D_00348950.records[i].data);
+            EventKey key = *reinterpret_cast<EventKey*>(gChosenKey.records[i].data);
 
-            iSPCH_RuleSet(&key, reinterpret_cast<UnkEventRec*>(D_00348950.records[i].w0), D_00348950.records[i].b8,
-                          D_00348950.records[i].data);
-            iSPCH_ConstantRuleSet(&key, reinterpret_cast<RuleTable*>(D_00348950.records[i].w0),
-                                  D_00348950.records[i].w4, total);
-            iSPCH_MakeSampleRequests(D_00348950.records[i].w4, &key, total);
-            total += D_00348950.records[i].w4->b3 >> 2;
+            iSPCH_RuleSet(&key, reinterpret_cast<UnkEventRec*>(gChosenKey.records[i].w0), gChosenKey.records[i].b8,
+                          gChosenKey.records[i].data);
+            iSPCH_ConstantRuleSet(&key, reinterpret_cast<RuleTable*>(gChosenKey.records[i].w0),
+                                  gChosenKey.records[i].w4, total);
+            iSPCH_MakeSampleRequests(gChosenKey.records[i].w4, &key, total);
+            total += gChosenKey.records[i].w4->b3 >> 2;
             if (i == 0) {
-                if (key.id == D_003494B0[channel].id) {
-                    D_003494B0[channel].value++;
+                if (key.id == gVoxInGame[channel].id) {
+                    gVoxInGame[channel].value++;
                 } else {
-                    *reinterpret_cast<EventKey*>(&D_003494B0[channel]) = key;
-                    D_003494B0[channel].value = 1;
+                    *reinterpret_cast<EventKey*>(&gVoxInGame[channel]) = key;
+                    gVoxInGame[channel].value = 1;
                 }
             }
         }
@@ -851,8 +852,8 @@ int iSPCH_ChooseSentence(int* data)
     key = *reinterpret_cast<EventKey*>(data);
     rec = reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(&key));
     if (rec != 0 && func_002BB700(&key, &channel) && iSPCH_RepeatEvent(rec, channel)) {
-        mode = D_003494F8[channel];
-        if (D_00348E48.stolen == 1) {
+        mode = gFilterSetting[channel];
+        if (gVoxEvents.stolen == 1) {
             mode++;
             if (mode > 2) {
                 mode = 2;
@@ -914,15 +915,15 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSingleSentence);
 #ifdef SKIP_ASM
 int iSPCH_ChooseSingleSentence(int index)
 {
-    int* data = D_00348E48.voices[index].data;
+    int* data = gVoxEvents.voices[index].data;
     int result = iSPCH_ChooseSentence(data);
 
-    if (result == 0 && D_00348DE0.reparm != 0) {
+    if (result == 0 && gCallbacks.reparm != 0) {
         int attempt = 0;
         int status;
 
         do {
-            status = D_00348DE0.reparm(attempt, data);
+            status = gCallbacks.reparm(attempt, data);
             if (status >= 0) {
                 result = iSPCH_ChooseSentence(data);
             }
@@ -937,6 +938,6 @@ INCLUDE_ASM("lib/spch/spchpick", func_002BE208);
 #ifdef SKIP_ASM
 void func_002BE208(int value)
 {
-    D_00349518 = value;
+    gPreLoadTicks = value;
 }
 #endif

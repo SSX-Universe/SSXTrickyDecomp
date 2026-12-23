@@ -13,8 +13,8 @@ int SNDPKTPLAYI_gethighchannel(int key, int numchan)
     int index = -1;
 
     for (int i = 0; i < numchan; i++) {
-        if (D_00350FB8.chan[key].voices[i] > high) {
-            high = D_00350FB8.chan[key].voices[i];
+        if (sndgs.chan[key].voices[i] > high) {
+            high = sndgs.chan[key].voices[i];
             index = i;
         }
     }
@@ -48,12 +48,12 @@ int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
     int handle;
 
     SNDSYS_entercritical();
-    for (handle = 0; handle < D_00350FB8.sso.set.maxstreams; handle++) {
-        if (D_00358C38[handle] == 0) {
+    for (handle = 0; handle < sndgs.sso.set.maxstreams; handle++) {
+        if (sndpps[handle] == 0) {
             break;
         }
     }
-    if (handle == D_00350FB8.sso.set.maxstreams) {
+    if (handle == sndgs.sso.set.maxstreams) {
         SNDSYS_leavecritical();
         return -9;
     }
@@ -71,7 +71,7 @@ int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
     pc->pframesfunc = pframesfunc;
     pc->pclientdata = pclientdata;
     pc->shandle = -1;
-    D_00358C38[handle] = pc;
+    sndpps[handle] = pc;
     SNDSYS_leavecritical();
     return handle;
 }
@@ -92,7 +92,7 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
     int rendermode;
     int i;
     int numchan;
-    SNDPACKETCHAN* pc = D_00358C38[channel];
+    SNDPACKETCHAN* pc = sndpps[channel];
 
     patch.numchan = format->channels;
     patch.rendermode = attr->rendermode;
@@ -124,7 +124,7 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
         } else {
             pc->shandle = handle;
             pc->masterpacketchan = SNDPKTPLAYI_gethighchannel(voice, format->channels);
-            CHANPUB* chan = &D_00350FB8.chan[voice];
+            CHANPUB* chan = &sndgs.chan[voice];
             chan->builtinazimuth = 0;
             chan->azimuth = options->azimuth;
             chan->bhandle = -1;
@@ -169,7 +169,7 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
                 break;
             }
             for (i = 0; i < numchan; i++) {
-                SNDVOICEI_free(D_00350FB8.chan[voice].voices[i]);
+                SNDVOICEI_free(sndgs.chan[voice].voices[i]);
             }
             pc->shandle = error;
         }
@@ -184,7 +184,7 @@ INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_submit);
 // Queues a packet. Returns its handle, or -13 when the queue is full.
 int SNDPKTPLAY_submit(int chan, SNDPACKET* packet)
 {
-    SNDPACKETCHAN* pc = D_00358C38[chan];
+    SNDPACKETCHAN* pc = sndpps[chan];
     int handle;
 
     if (pc->outstandingpackets[0] >= pc->maxpackets - 1) {
@@ -216,7 +216,7 @@ INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_submitspace);
 // How many more packets can be submitted.
 int SNDPKTPLAY_submitspace(int chan)
 {
-    SNDPACKETCHAN* pc = D_00358C38[chan];
+    SNDPACKETCHAN* pc = sndpps[chan];
     return pc->maxpackets - pc->outstandingpackets[0] - 1;
 }
 #endif
@@ -225,7 +225,7 @@ INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_framesoutstanding);
 #ifdef SKIP_ASM
 int SNDPKTPLAY_framesoutstanding(int index)
 {
-    return D_00358C38[index]->totalframes + D_00358C38[index]->outstandingframes;
+    return sndpps[index]->totalframes + sndpps[index]->outstandingframes;
 }
 #endif
 
@@ -233,7 +233,7 @@ INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_hardwareframesoutstanding);
 #ifdef SKIP_ASM
 int SNDPKTPLAY_hardwareframesoutstanding(int index)
 {
-    return D_00358C38[index]->outstandingframes;
+    return sndpps[index]->outstandingframes;
 }
 #endif
 
@@ -249,7 +249,7 @@ INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_stop);
 #ifdef SKIP_ASM
 int SNDPKTPLAY_stop(int chan)
 {
-    SNDPACKETCHAN* pc = D_00358C38[chan];
+    SNDPACKETCHAN* pc = sndpps[chan];
 
     SNDstop(pc->shandle);
     SNDPKTPLAY_purge(chan, 0, 0x7FFFFFFF);
@@ -268,7 +268,7 @@ INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_destroy);
 int SNDPKTPLAY_destroy(int chan)
 {
     SNDPLATFORM_packetplaydestroy(chan);
-    D_00358C38[chan] = 0;
+    sndpps[chan] = 0;
     return 0;
 }
 #endif
@@ -281,7 +281,7 @@ INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_get__FiiPiT2);
 // has finished with.
 void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation)
 {
-    SNDPACKETCHAN* pc = D_00358C38[chan];
+    SNDPACKETCHAN* pc = sndpps[chan];
 
     if (pc->outstandingpackets[platchan] == 0) {
         if (platchan == pc->masterpacketchan && pc->Unknown23 == 0 && pc->playpacket[platchan] != pc->releasepacket) {
@@ -331,7 +331,7 @@ INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_freeframes__Fiii);
 // The platform played frames: counted (and passed to pframesfunc) for the master channel only.
 void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames)
 {
-    SNDPACKETCHAN* pc = D_00358C38[chan];
+    SNDPACKETCHAN* pc = sndpps[chan];
 
     if (platchan == pc->masterpacketchan) {
         pc->outstandingframes -= frames;

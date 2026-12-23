@@ -14,7 +14,7 @@ INCLUDE_ASM("_Unknown/tu_00186268", __12cAIUnknown64);
 #ifdef SKIP_ASM
 cAIUnknown64::cAIUnknown64()
 {
-    func_00186348();
+    clear();
 }
 #endif
 
@@ -22,14 +22,14 @@ INCLUDE_ASM("_Unknown/tu_00186268", _$_12cAIUnknown64);
 #ifdef SKIP_ASM
 cAIUnknown64::~cAIUnknown64()
 {
-    func_00186348();
+    clear();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", func_00186268__12cAIUnknown64);
+INCLUDE_ASM("_Unknown/tu_00186268", fill__12cAIUnknown64);
 #ifdef SKIP_ASM
 // Fills the list with the models of the character table, all but the one at index 12.
-int cAIUnknown64::func_00186268()
+int cAIUnknown64::fill()
 {
     Unknown000 = 0;
     for (int i = 0; i < 13; i++) {
@@ -44,10 +44,10 @@ int cAIUnknown64::func_00186268()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", func_00186348__12cAIUnknown64);
+INCLUDE_ASM("_Unknown/tu_00186268", clear__12cAIUnknown64);
 #ifdef SKIP_ASM
 // Empties the list.
-void cAIUnknown64::func_00186348()
+void cAIUnknown64::clear()
 {
     Unknown000 = 0;
 }
@@ -61,18 +61,18 @@ const char* func_00186350(cAIUnknown64* list, int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", func_00186368__12cAIUnknown64i);
+INCLUDE_ASM("_Unknown/tu_00186268", getPath__12cAIUnknown64i);
 #ifdef SKIP_ASM
-char* cAIUnknown64::func_00186368(int index)
+char* cAIUnknown64::getPath(int index)
 {
     return Unknown004[index].Path;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", func_00186380__12cAIUnknown64PCc);
+INCLUDE_ASM("_Unknown/tu_00186268", findName__12cAIUnknown64PCc);
 #ifdef SKIP_ASM
 // The index of the entry with this name, or the number of entries when there is none.
-int cAIUnknown64::func_00186380(const char* name)
+int cAIUnknown64::findName(const char* name)
 {
     int i;
     for (i = 0; i < Unknown000; i++) {
@@ -84,10 +84,10 @@ int cAIUnknown64::func_00186380(const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", func_001863F8__12cAIUnknown64i);
+INCLUDE_ASM("_Unknown/tu_00186268", findId__12cAIUnknown64i);
 #ifdef SKIP_ASM
 // The index of the entry with this id, or -1.
-int cAIUnknown64::func_001863F8(int value)
+int cAIUnknown64::findId(int value)
 {
     for (int i = 0; i < Unknown000; i++) {
         if (Unknown004[i].Unknown80 == value) {
@@ -98,10 +98,10 @@ int cAIUnknown64::func_001863F8(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", func_00186440__12cAIUnknown64i);
+INCLUDE_ASM("_Unknown/tu_00186268", getId__12cAIUnknown64i);
 #ifdef SKIP_ASM
 // The id of an entry, at most 13.
-int cAIUnknown64::func_00186440(int index)
+int cAIUnknown64::getId(int index)
 {
     int id = Unknown004[index].Unknown80;
     if (id >= 14) {

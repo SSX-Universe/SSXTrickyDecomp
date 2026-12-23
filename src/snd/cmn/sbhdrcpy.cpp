@@ -16,8 +16,8 @@ int SNDbankheadercopy(void* dest, int bank)
     if (size < 0) {
         result = size;
     } else {
-        func_002DECAC(dest, D_00350FB8.banklist[bank].phdr, size);
-        D_00350FB8.banklist[bank].phdr = static_cast<BANKVER5*>(dest);
+        func_002DECAC(dest, sndgs.banklist[bank].phdr, size);
+        sndgs.banklist[bank].phdr = static_cast<BANKVER5*>(dest);
     }
     return result;
 }

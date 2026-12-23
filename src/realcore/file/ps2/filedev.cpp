@@ -14,14 +14,16 @@ struct FILEDEV_READREQ {
 // volatile, as SSX 3 declares it: a completion callback that starts the next command can queue a request from the disc
 // reader thread. FILEDEV_readexec's asm reads fd, offset and size again with no call in between; for the other two
 // members only the order of the accesses shows it.
-extern volatile FILEDEV_READREQ D_004039E8;
-extern int D_003BBA60;         // the file system in use: 1 the disc, 2 the host (SSX 3's currentfilesystem)
-extern int D_003BBA64;         // the ones that can be used: bit 0 the disc, bit 1 the host (availablefilesystems)
-extern const char* D_003BBA58; // the host prefix (REAL_filedevice)
-extern const char* D_003BB96C; // the disc prefix (CDdevicename)
-extern int D_003BB970;         // the host file FILEDEV_readexec last read (hostreadfd)
-extern int D_003BB974;         // and where its read position is (hostreadpos)
-extern char D_0034EEF8[];      // the current directory (currentdirectory)
+extern volatile FILEDEV_READREQ gReadRequest;
+extern int currentfilesystem;         // the file system in use: 1 the disc, 2 the host (SSX 3's currentfilesystem)
+extern int availablefilesystems;         // the ones that can be used: bit 0 the disc, bit 1 the host (availablefilesystems)
+extern const char* REAL_filedevice; // the host prefix (REAL_filedevice)
+extern const char* CDdevicename; // the disc prefix (CDdevicename)
+// Descriptive name: SSX 3 (descriptive): hostreadfd at 0x00450C40.
+extern int hostreadfd;         // the host file FILEDEV_readexec last read (hostreadfd)
+// Descriptive name: SSX 3 (descriptive): hostreadpos at 0x00450C4C.
+extern int hostreadpos;         // and where its read position is (hostreadpos)
+extern char currentdirectory[];      // the current directory (currentdirectory)
 
 int func_002FD478(const char* a, const char* b, int length); // strncmp
 
@@ -33,14 +35,14 @@ INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_init__Fii);
 // Starts the read task and picks the device: the host always, the disc too (and first) when names is nonzero.
 void FILEDEV_init(int handles, int names)
 {
-    D_003BBA64 = 0;
+    availablefilesystems = 0;
     SYNCTASK_add(FILEDEV_readexec, 0, 0);
-    D_003BBA64 |= 2;
+    availablefilesystems |= 2;
     if (names != 0) {
-        D_003BBA64 |= 1;
-        D_003BBA60 = 1;
+        availablefilesystems |= 1;
+        currentfilesystem = 1;
     } else {
-        D_003BBA60 = 2;
+        currentfilesystem = 2;
     }
 }
 #endif
@@ -72,17 +74,17 @@ void FILEDEV_resolvename(const char* path, char* out, int* kind)
 {
     int device;
     out[0] = 0;
-    device = D_003BBA60;
+    device = currentfilesystem;
     if (func_002FCE78(path, ':') != 0) {
-        int length = func_002FD260(D_003BBA58);
-        if (func_002FD478(path, D_003BB96C, 3) == 0) {
+        int length = func_002FD260(REAL_filedevice);
+        if (func_002FD478(path, CDdevicename, 3) == 0) {
             device = 1;
             path += 3;
-        } else if (func_002FD478(path, D_003BBA58, length) == 0) {
+        } else if (func_002FD478(path, REAL_filedevice, length) == 0) {
             path += length;
             device = 2;
         } else {
-            if (D_003BBA60 == 1) {
+            if (currentfilesystem == 1) {
                 return;
             }
             if (path[2] != ':') {
@@ -91,10 +93,10 @@ void FILEDEV_resolvename(const char* path, char* out, int* kind)
         }
     }
     if (device == 2) {
-        libc__strcat(out, D_003BBA58);
+        libc__strcat(out, REAL_filedevice);
     }
     if (path[0] != '\\' && path[0] != '/' && path[0] != '~') {
-        libc__strcat(out, D_0034EEF8);
+        libc__strcat(out, currentdirectory);
     }
     libc__strcat(out, path);
     for (; *out != 0; out++) {
@@ -166,8 +168,8 @@ int FILEDEV_close(int handle)
 
     if (device == 2) {
         sceClose(fd);
-        if (D_003BB970 == fd) {
-            D_003BB970 = -1;
+        if (hostreadfd == fd) {
+            hostreadfd = -1;
         }
     }
     return 0;
@@ -186,12 +188,12 @@ int FILEDEV_readreq(int fd, void* data, int offset, int size)
     if (device == 1) {
         return CDVD_readstep(handle, data, offset, size);
     }
-    if (device == 2 && D_004039E8.Unknown00 == 0) {
-        D_004039E8.Unknown00 = 1;
-        D_004039E8.fd = handle;
-        D_004039E8.data = data;
-        D_004039E8.offset = offset;
-        D_004039E8.size = size;
+    if (device == 2 && gReadRequest.Unknown00 == 0) {
+        gReadRequest.Unknown00 = 1;
+        gReadRequest.fd = handle;
+        gReadRequest.data = data;
+        gReadRequest.offset = offset;
+        gReadRequest.size = size;
         return 1;
     }
     return 0;
@@ -204,15 +206,15 @@ INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_readexec__Fv);
 // remembers where the file now is and finishes the running file operation with whether everything was read. Returns 0.
 int FILEDEV_readexec(void)
 {
-    if (D_004039E8.Unknown00 != 0) {
-        if (D_003BB970 != D_004039E8.fd || D_003BB974 != D_004039E8.offset) {
-            sceLseek(D_004039E8.fd, D_004039E8.offset, 0);
+    if (gReadRequest.Unknown00 != 0) {
+        if (hostreadfd != gReadRequest.fd || hostreadpos != gReadRequest.offset) {
+            sceLseek(gReadRequest.fd, gReadRequest.offset, 0);
         }
         {
-            int ok = func_0030AE30(D_004039E8.fd, D_004039E8.data, D_004039E8.size) == D_004039E8.size;
-            D_003BB970 = D_004039E8.fd;
-            D_003BB974 = D_004039E8.offset + D_004039E8.size;
-            D_004039E8.Unknown00 = 0;
+            int ok = func_0030AE30(gReadRequest.fd, gReadRequest.data, gReadRequest.size) == gReadRequest.size;
+            hostreadfd = gReadRequest.fd;
+            hostreadpos = gReadRequest.offset + gReadRequest.size;
+            gReadRequest.Unknown00 = 0;
             iFILESYS_CommandCompleteCallback(ok);
         }
     }

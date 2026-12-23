@@ -27,7 +27,7 @@ cUnknown1CAEF8::cUnknown1CAEF8()
         if (shape == 0) {
             Textures[i] = 0;
         } else {
-            Textures[i] = D_00337C58->Unknown724->AddTexture(shape, D_0033EDF0[i].Name, D_0033EDF0[i].LockType);
+            Textures[i] = cAppMan::TheAppMan->Unknown724->AddTexture(shape, D_0033EDF0[i].Name, D_0033EDF0[i].LockType);
         }
     }
     REAL__MEM_free(file);

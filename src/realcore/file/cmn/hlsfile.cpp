@@ -19,10 +19,10 @@ struct FILELISTREQUEST {
     /* 0x0C */ int memFlags;
     /* 0x10 */ int abortflag;
 };
-extern int D_003BB930; // the priority the synchronous calls queue their operations with (SSX 3's sync_priority)
+extern int sync_priority; // the priority the synchronous calls queue their operations with (SSX 3's sync_priority)
 extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
 extern int (*D_003BB95C)(void* block);                              // and its free
-extern const char* D_003BBA58; // the device FILE_save puts before a name (SSX 3's REAL_filedevice)
+extern const char* REAL_filedevice; // the device FILE_save puts before a name (SSX 3's REAL_filedevice)
 
 int func_002FD478(const char* a, const char* b, int length); // strncmp
 
@@ -35,7 +35,7 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_exists);
 #ifdef SKIP_ASM
 int FILE_exists(const char* name)
 {
-    return FILESYS_existssync(name, D_003BB930);
+    return FILESYS_existssync(name, sync_priority);
 }
 #endif
 
@@ -66,7 +66,7 @@ int FILE_size(const char* name)
     FILEREQUEST req;
     req.name = name;
     req.abortflag = 1;
-    return FILESYS_atomic(filesizeatom, func_002CEBB0(name), D_003BB930, &req);
+    return FILESYS_atomic(filesizeatom, func_002CEBB0(name), sync_priority, &req);
 }
 #endif
 
@@ -77,7 +77,7 @@ int FILE_sizez(const char* name)
     FILEREQUEST req;
     req.name = name;
     req.abortflag = 0;
-    return FILESYS_atomic(filesizeatom, func_002CEBB0(name), D_003BB930, &req);
+    return FILESYS_atomic(filesizeatom, func_002CEBB0(name), sync_priority, &req);
 }
 #endif
 
@@ -116,7 +116,7 @@ void* REAL__loadfileadr_(const char* name, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 1;
-    return reinterpret_cast<void*>(FILESYS_atomic(loadfileatom, func_002CEBB0(name), D_003BB930, &req));
+    return reinterpret_cast<void*>(FILESYS_atomic(loadfileatom, func_002CEBB0(name), sync_priority, &req));
 }
 #endif
 
@@ -128,7 +128,7 @@ void* FILE_loadz(const char* name, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 0;
-    return (void*)FILESYS_atomic(loadfileatom, func_002CEBB0(name), D_003BB930, &req);
+    return (void*)FILESYS_atomic(loadfileatom, func_002CEBB0(name), sync_priority, &req);
 }
 #endif
 
@@ -169,7 +169,7 @@ void* FILE_loadsize(const char* name, int* size, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 1;
-    buffer = (void*)FILESYS_atomic(loadfilesizeatom, func_002CEBB0(name), D_003BB930, &req);
+    buffer = (void*)FILESYS_atomic(loadfilesizeatom, func_002CEBB0(name), sync_priority, &req);
     if (size != 0) {
         *size = req.parm;
     }
@@ -186,7 +186,7 @@ void* FILE_loadsizez(const char* name, int* size, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 0;
-    buffer = (void*)FILESYS_atomic(loadfilesizeatom, func_002CEBB0(name), D_003BB930, &req);
+    buffer = (void*)FILESYS_atomic(loadfilesizeatom, func_002CEBB0(name), sync_priority, &req);
     if (size != 0) {
         *size = req.parm;
     }
@@ -226,7 +226,7 @@ int FILE_loadat(const char* name, void* address, int maxsize)
     req.location = address;
     req.parm = maxsize;
     req.abortflag = 1;
-    return FILESYS_atomic(loadfileatatom, func_002CEBB0(name), D_003BB930, &req);
+    return FILESYS_atomic(loadfileatatom, func_002CEBB0(name), sync_priority, &req);
 }
 #endif
 
@@ -239,7 +239,7 @@ int FILE_loadatz(const char* name, void* address, int maxsize)
     req.location = address;
     req.parm = maxsize;
     req.abortflag = 0;
-    return FILESYS_atomic(loadfileatatom, func_002CEBB0(name), D_003BB930, &req);
+    return FILESYS_atomic(loadfileatatom, func_002CEBB0(name), sync_priority, &req);
 }
 #endif
 
@@ -274,7 +274,7 @@ int FILE_scatterload(int count, const char** names, void** results, int memFlags
     req.results = results;
     req.memFlags = memFlags;
     req.abortflag = 1;
-    return FILESYS_atomic(scatterloadatom, func_002CEBB0(names[0]), D_003BB930, &req);
+    return FILESYS_atomic(scatterloadatom, func_002CEBB0(names[0]), sync_priority, &req);
 }
 #endif
 
@@ -291,7 +291,7 @@ int FILE_scatterloadz(int count, const char** names, void** results, int memFlag
     req.results = results;
     req.memFlags = memFlags;
     req.abortflag = 0;
-    return FILESYS_atomic(scatterloadatom, func_002CEBB0(names[0]), D_003BB930, &req);
+    return FILESYS_atomic(scatterloadatom, func_002CEBB0(names[0]), sync_priority, &req);
 }
 #endif
 
@@ -348,7 +348,7 @@ void* FILE_loadbigheader(const char* name, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 1;
-    return (void*)FILESYS_atomic(loadbigheaderatom, func_002CEBB0(name), D_003BB930, &req);
+    return (void*)FILESYS_atomic(loadbigheaderatom, func_002CEBB0(name), sync_priority, &req);
 }
 #endif
 
@@ -360,7 +360,7 @@ void* FILE_loadbigheaderz(const char* name, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 0;
-    return (void*)FILESYS_atomic(loadbigheaderatom, func_002CEBB0(name), D_003BB930, &req);
+    return (void*)FILESYS_atomic(loadbigheaderatom, func_002CEBB0(name), sync_priority, &req);
 }
 #endif
 
@@ -371,8 +371,8 @@ int FILE_save(const char* path, const char* data, int size)
     char name[0x100];
     int file;
     name[0] = 0;
-    if (func_002FD478(path, D_003BBA58, func_002FD260(D_003BBA58))) {
-        libc__strcpy_newlib_(name, D_003BBA58);
+    if (func_002FD478(path, REAL_filedevice, func_002FD260(REAL_filedevice))) {
+        libc__strcpy_newlib_(name, REAL_filedevice);
     }
     libc__strcat(name, path);
     file = sceOpen(name, 0x602);
@@ -400,8 +400,8 @@ int FILE_savez(const char* path, const char* data, int size)
     char name[0x100];
     int file;
     name[0] = 0;
-    if (func_002FD478(path, D_003BBA58, func_002FD260(D_003BBA58))) {
-        libc__strcpy_newlib_(name, D_003BBA58);
+    if (func_002FD478(path, REAL_filedevice, func_002FD260(REAL_filedevice))) {
+        libc__strcpy_newlib_(name, REAL_filedevice);
     }
     libc__strcat(name, path);
     file = sceOpen(name, 0x602);

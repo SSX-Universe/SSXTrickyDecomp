@@ -31,8 +31,10 @@ int func_002CD798(void* start, int size); // gives the library its heap
 }
 
 // Mark the space before the heap and below the stack, and report how much of it was used.
-void func_00182680(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsigned int* stackBase);
-void func_00182728();
+// Descriptive name: fills the unused space before the heap and the stack with a marker.
+void markFreeMemory(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsigned int* stackBase);
+// Descriptive name: prints how much of the marked space was used.
+void reportUsedMemory();
 // Boot-time set-up: the IOP and its modules, the random numbers, the heap, the timer and the file system.
 void bxInit();
 // Sets up the engine and creates the execution manager.

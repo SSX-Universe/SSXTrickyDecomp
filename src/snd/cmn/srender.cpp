@@ -13,8 +13,8 @@ int SNDI_validrendermode(int* index, SNDIPATCHHEADER* patch)
 {
     int result = 0;
 
-    for (; *index < D_00350FB8.sso.set.numrendermodes; (*index)++) {
-        int kind = D_00350FB8.sso.set.rendermode[*index] & 0x71C;
+    for (; *index < sndgs.sso.set.numrendermodes; (*index)++) {
+        int kind = sndgs.sso.set.rendermode[*index] & 0x71C;
         if (patch->rendermode & 0x71C) {
             result = patch->rendermode & kind;
             if (result == 0) {
@@ -23,7 +23,7 @@ int SNDI_validrendermode(int* index, SNDIPATCHHEADER* patch)
         } else {
             result = kind;
         }
-        int format = D_00350FB8.sso.set.rendermode[*index] & 0xE0;
+        int format = sndgs.sso.set.rendermode[*index] & 0xE0;
         if (patch->rendermode & 0xE0) {
             int match = patch->rendermode & format;
             result |= match;

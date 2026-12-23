@@ -90,7 +90,7 @@ INCLUDE_ASM("sound/monitor", MONITOR_Callback__Fv);
 #ifdef SKIP_ASM
 void MONITOR_Callback()
 {
-    D_00343128->MONITOR_Update();
+    gMonitor->MONITOR_Update();
 }
 #endif
 
@@ -99,7 +99,7 @@ INCLUDE_ASM("sound/monitor", __8cMonitor14eSOUNDDEF_MODE);
 cMonitor::cMonitor(eSOUNDDEF_MODE audioMode)
     : cSndPlayOpts(audioMode), mCounter(0), mLastCounter(0), mReEntryCheck(0)
 {
-    D_00343128 = this;
+    gMonitor = this;
     SNDSYS_add100hzclient(MONITOR_Callback);
 }
 #endif
@@ -109,7 +109,7 @@ INCLUDE_ASM("sound/monitor", _$_8cMonitor);
 cMonitor::~cMonitor()
 {
     SNDSYS_remove100hzclient(MONITOR_Callback);
-    D_00343128 = 0;
+    gMonitor = 0;
 }
 #endif
 
@@ -202,4 +202,4 @@ INCLUDE_ASM("sound/monitor", __tf8cMonitor);
 INCLUDE_ASM("sound/monitor", func_00222F48__FPv);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-cMonitor* D_00343128 = 0;
+cMonitor* gMonitor = 0;

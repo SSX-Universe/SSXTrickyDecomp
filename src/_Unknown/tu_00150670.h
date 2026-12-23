@@ -9,9 +9,12 @@ class cPadDevice;
 class cUnknown150A70 {
 public:
     cUnknown150A70(cPadDevice* pad);
-    void func_00150A80(const t4Vector& velocity, const t4Vector& normal); // a hit
-    void func_00150BE8(float amount);
-    void func_00150D18(); // passes the level to the pad and lets it fade
+    // Descriptive name: adds a hit to the rumble, by the speed into the surface.
+    void addHit(const t4Vector& velocity, const t4Vector& normal); // a hit
+    // Descriptive name: adds an amount to the rumble, up to 2.
+    void addAmount(float amount);
+    // Descriptive name: passes the rumble's level to the pad and lets it fade.
+    void update(); // passes the level to the pad and lets it fade
 
     /* 0x0 */ cPadDevice* Pad;
     /* 0x4 */ float Unknown4; // the rumble's level

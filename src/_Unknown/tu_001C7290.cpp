@@ -10,15 +10,16 @@
 #include "util/menu.h"
 
 extern cMenuSys D_00337E08;
-extern int D_0033D7D8[13]; // the buckets that are drawn, in order
+extern int gRenderBuckets[13]; // the buckets that are drawn, in order
 
-INCLUDE_ASM("_Unknown/tu_001C7290", func_001C7290__FP5cGame);
+INCLUDE_ASM("_Unknown/tu_001C7290", renderBuckets__FP5cGame);
 #ifdef SKIP_ASM
 // Draws the nodes of the buckets, in the order of the table.
-void func_001C7290(cGame* game)
+// Descriptive name: Renders the game's draw buckets.
+void renderBuckets(cGame* game)
 {
     for (int i = 0; i < 13; i++) {
-        gBucketMan.func_0017D9D8(D_0033D7D8[i]);
+        gBucketMan.renderBucket(gRenderBuckets[i]);
     }
 }
 #endif
@@ -34,11 +35,11 @@ static inline float clamp(float value, float low, float high)
 // Draws the game: each view, then the menu, the lessons and the overlays over the whole screen.
 void func_001C72E8(cGame* game)
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (game->Unknown70 < 0.0f) {
         game->Unknown70 = 0.0f;
     }
-    int now = D_00337C58->Unknown10;
+    int now = cAppMan::TheAppMan->Unknown10;
     int last = game->Unknown6C;
     game->Unknown6C = now;
     int ticks = now - last;
@@ -46,11 +47,11 @@ void func_001C72E8(cGame* game)
         game->Unknown70 = game->Unknown70 * (5.0f / 6.0f) + 60.0f / ticks * (1.0f / 6.0f);
     }
     float farZ = 30000.0f;
-    if (D_00337C58->Unknown730->Unknown40 != 0 && D_00337C58->Unknown730->Unknown40->isPlayback()) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown40 != 0 && cAppMan::TheAppMan->Unknown730->Unknown40->isPlayback()) {
         if (!(game->Unknown2C->Unknown60 < farZ)) {
             farZ = game->Unknown2C->Unknown60;
         }
-    } else if (D_00337C58->Unknown730->Unknown1C->CurrentAIState == 1) {
+    } else if (cAppMan::TheAppMan->Unknown730->Unknown1C->CurrentAIState == 1) {
         farZ = game->Unknown2C->Unknown60 < 30000.0f ? 30000.0f : game->Unknown2C->Unknown60;
     } else if (game->Unknown2C != 0) {
         if (game->Unknown298 >= 2) {
@@ -59,7 +60,7 @@ void func_001C72E8(cGame* game)
             farZ = game->Unknown2C->Unknown60;
         }
     }
-    graphics->func_001E9338(0, 0);
+    graphics->SetTextureClamp(0, 0);
     if (game->Unknown298 >= 2) {
         graphics->Unknown640 = kUnknown640_0;
     } else {
@@ -72,21 +73,21 @@ void func_001C72E8(cGame* game)
         graphics->SetViewportPerspective((game->Views + game->CurrentView)->View.Unknown50,
                                          (game->Views + game->CurrentView)->View.Unknown54, farZ);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
-        graphics->func_001E9418(0);
-        int layer = graphics->func_001E9448();
-        graphics->func_001E9458(3);
-        func_001C7290(game);
-        graphics->func_001E9458(layer);
-        layer = graphics->func_001E9448();
-        graphics->func_001E9458(2);
+        graphics->SetBlendMode(0);
+        int layer = graphics->GetDrawLayer();
+        graphics->SetDrawLayer(3);
+        renderBuckets(game);
+        graphics->SetDrawLayer(layer);
+        layer = graphics->GetDrawLayer();
+        graphics->SetDrawLayer(2);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->func_001E9038();
-        graphics->func_001E9458(layer);
+        graphics->SetDrawLayer(layer);
         if (game->Views[game->CurrentView].View.Unknown58 > brightness) {
             brightness = game->Views[game->CurrentView].View.Unknown58;
         }
     }
-    if (D_00337C58->Unknown730->Unknown38->func_001A77F8()) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77F8()) {
         graphics->SetScreenBrightness(0.0f);
     } else {
         graphics->SetScreenBrightness(clamp(brightness, 0.0f, 1.0f));
@@ -97,7 +98,7 @@ void func_001C72E8(cGame* game)
         D_00337E08.render();
     }
     if (game->LessonMan != 0) {
-        game->LessonMan->func_0017DF00();
+        game->LessonMan->render();
     }
     graphics->DrawFrame();
     graphics->Unknown640 = kUnknown640_1;
@@ -106,4 +107,4 @@ void func_001C72E8(cGame* game)
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-int D_0033D7D8[13] = { 0, 1, 2, 3, 5, 7, 8, 4, 9, 10, 11, 6, 12 }; // the buckets that are drawn, in order
+int gRenderBuckets[13] = { 0, 1, 2, 3, 5, 7, 8, 4, 9, 10, 11, 6, 12 }; // the buckets that are drawn, in order

@@ -21,8 +21,10 @@ public:
     ~cBoarderSphereTree();
     void setSphMask(unsigned int mask) { sphMask = mask; }
     cBoarderSphereTree& operator=(const cBoarderSphereTree& other);
-    void func_00236050(float size);
-    void func_00236128(t4Matrix* bones);
+    // Descriptive name: Clears the 18 body spheres and sets their radii.
+    void init(float size);
+    // Descriptive name: Stores the pointer to the bone matrices.
+    void setBones(t4Matrix* bones);
     void Update();
     void ApplyOffset(const t4Vector& offset);
     void ApplyTransform(const t4Matrix& matrix);

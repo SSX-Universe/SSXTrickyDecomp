@@ -11,9 +11,9 @@
 // The chance (of 1024) of each kind of line, for each of ten levels of talkativeness.
 extern const int D_003A3528[][10];
 
-INCLUDE_ASM("_Unknown/tu_00235D58", func_00235D58__FP8cBXAudioi);
+INCLUDE_ASM("_Unknown/tu_00235D58", ShouldSay__FP8cBXAudioi);
 #ifdef SKIP_ASM
-int func_00235D58(cBXAudio* audio, int kind)
+int ShouldSay(cBXAudio* audio, int kind)
 {
     int level = audio->Unknown383C;
     if (audio->Unknown6E68 < level) {
@@ -23,7 +23,7 @@ int func_00235D58(cBXAudio* audio, int kind)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00235D58", _GLOBAL_$I$func_00235D58__FP8cBXAudioi);
+INCLUDE_ASM("_Unknown/tu_00235D58", _GLOBAL_$I$ShouldSay__FP8cBXAudioi);
 
 INCLUDE_ASM("_Unknown/tu_00235D58", func_00235E70__FP11cCircBufferi);
 #ifdef SKIP_ASM
@@ -44,13 +44,13 @@ INCLUDE_ASM("_Unknown/tu_00235D58", func_00235EC8__FPv);
 // The same code as operator delete.
 void func_00235EC8(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }
@@ -62,13 +62,13 @@ INCLUDE_ASM("_Unknown/tu_00235D58", func_00235F08__FPv);
 // The same code as operator delete.
 void func_00235F08(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

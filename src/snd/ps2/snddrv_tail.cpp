@@ -9,9 +9,9 @@ INCLUDE_ASM("snd/ps2/snddrv_tail", SNDDRV_getmastervoice__Fi);
 int SNDDRV_getmastervoice(int voice)
 {
     CHANPUB* chan;
-    voice += D_00350FB8.sso.set.voicesspu;
-    voice += D_00350FB8.sso.set.voicesiopcpu;
-    chan = &D_00350FB8.chan[voice];
+    voice += sndgs.sso.set.voicesspu;
+    voice += sndgs.sso.set.voicesiopcpu;
+    chan = &sndgs.chan[voice];
     return chan->masterchan == -1 ? voice : chan->masterchan;
 }
 #endif
@@ -20,18 +20,18 @@ INCLUDE_ASM("snd/ps2/snddrv_tail", SNDDRV_getsamplechan__Fi);
 #ifdef SKIP_ASM
 int SNDDRV_getsamplechan(int voice)
 {
-    int index = voice + D_00350FB8.sso.set.voicesspu + D_00350FB8.sso.set.voicesiopcpu;
+    int index = voice + sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu;
     CHANPUB* channel;
     int master;
     short* member;
     int slot;
 
-    channel = &D_00350FB8.chan[index];
+    channel = &sndgs.chan[index];
     master = channel->masterchan;
     if (master == -1) {
         return 0;
     }
-    member = &D_00350FB8.chan[master].voices[1];
+    member = &sndgs.chan[master].voices[1];
     for (slot = 1; slot < 6; slot++, member++) {
         if (*member == index) {
             return slot;
@@ -71,13 +71,13 @@ INCLUDE_ASM("snd/ps2/snddrv_tail", SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFO
 int SNDPLATFORM_packetplay(int chan, int voice, int timemult, int pad2, int lowpasscutoff, int highpasscutoff,
                            SNDSAMPLEFORMAT* format, void** ptsdata)
 {
-    CHANPUB* channel = &D_00350FB8.chan[voice];
+    CHANPUB* channel = &sndgs.chan[voice];
     int i;
 
     if (!(channel->rendermode & 8)) {
         if (channel->rendermode & 4) {
             for (i = 0; i < channel->numchan; i++) {
-                MIX_playinit(channel->voices[i] - (D_00350FB8.sso.set.voicesspu + D_00350FB8.sso.set.voicesiopcpu),
+                MIX_playinit(channel->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu),
                              format->samplerep,
                              0, 0, ptsdata[i], channel->numchan, channel->frames, -1, -1, i);
             }
@@ -89,7 +89,7 @@ int SNDPLATFORM_packetplay(int chan, int voice, int timemult, int pad2, int lowp
             SNDPLATFORM_lowpass(channel->voices[0], lowpasscutoff);
             SNDPLATFORM_highpass(channel->voices[0], highpasscutoff);
             for (i = 0; i < channel->numchan; i++) {
-                MIX_play(channel->voices[i] - (D_00350FB8.sso.set.voicesspu + D_00350FB8.sso.set.voicesiopcpu));
+                MIX_play(channel->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu));
             }
         }
     }

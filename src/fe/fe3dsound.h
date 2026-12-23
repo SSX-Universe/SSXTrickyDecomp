@@ -43,8 +43,10 @@ public:
     virtual int func_002713A0(); // slot 36
     virtual int func_00271398(); // slot 37
     virtual void func_00271390(int mode); // slot 38
-    virtual int func_00271388(); // slot 39
-    virtual void func_00271380(int value); // slot 40
+    // Descriptive name: Returns the sound manager's preset.
+    virtual int getPreset(); // slot 39
+    // Descriptive name: Sets the sound manager's preset.
+    virtual void setPreset(int value); // slot 40
     virtual float func_00271370(); // slot 41
     virtual void func_00271368(float value); // slot 42
     virtual float func_00271358(); // slot 43
@@ -103,8 +105,10 @@ public:
     virtual int func_002713A0(); // slot 36
     virtual int func_00271398(); // slot 37
     virtual void func_00271390(int mode); // slot 38
-    virtual int func_00271388(); // slot 39
-    virtual void func_00271380(int value); // slot 40
+    // Descriptive name: Returns the sound manager's preset.
+    virtual int getPreset(); // slot 39
+    // Descriptive name: Sets the sound manager's preset.
+    virtual void setPreset(int value); // slot 40
     virtual float func_00271370(); // slot 41
     virtual void func_00271368(float value); // slot 42
     virtual float func_00271358(); // slot 43

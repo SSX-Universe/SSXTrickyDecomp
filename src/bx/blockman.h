@@ -37,7 +37,8 @@ public:
     // Rounds a size up to a multiple of 16 (SSX 3's name and spelling; the alignment is a member there).
     static int allignSize(int size) { return (size + 15) / 16 * 16; }
     void init(int numPools, const tBlockPoolDesc* descs);
-    void func_0023D368(); // frees the memory
+    // Descriptive name: Frees every group of blocks.
+    void purge(); // frees the memory
 
     /* 0x8 */ tBlockGroup* Groups;
     /* 0xC */ int NumGroups;

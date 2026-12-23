@@ -11,11 +11,11 @@
 inline void makeRelative(tScriptPose& pose)
 {
     pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(pose.Unknown30) -
-                                             reinterpret_cast<int>(D_00346488.SphereTrees));
+                                             reinterpret_cast<int>(gCourseData.SphereTrees));
 }
 inline void makeAbsolute(tScriptPose& pose)
 {
-    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(D_00346488.SphereTrees) +
+    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(gCourseData.SphereTrees) +
                                              reinterpret_cast<int>(pose.Unknown30));
 }
 
@@ -69,7 +69,7 @@ struct tRailScript {
     /* 0x0 */ unsigned int Flags; // the high half is what it starts with
     /* 0x4 */ int Unknown4;
 };
-// The scripts of an instance, by the index func_0025FE78's callers pass (0 to 4 are used); -1 for none.
+// The scripts of an instance, by the index getWScriptHeaderId's callers pass (0 to 4 are used); -1 for none.
 // Descriptive name. Size 0x1C.
 struct tInstanceScriptRow {
     /* 0x0 */ int Scripts[7];
@@ -123,21 +123,27 @@ struct tCourseScripts {
     };
 };
 
-int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index);
-tScriptData* func_0025FEB8(cObjUnknown346488* table, int script);
+int getWScriptHeaderId(cObjUnknown346488* table, tInstanceRecord* inst, int index);
+tScriptData* getWScriptScript(cObjUnknown346488* table, int script);
 
-// What the script table (D_00346488) hands out for a script (unnamed; 0x0025FEB8 and 0x00260E68).
-tScriptData* func_00260E68(cObjUnknown346488* table, int script);
+// What the script table (gCourseData) hands out for a script (unnamed; 0x0025FEB8 and 0x00260E68).
+// Descriptive name: Returns the named script with the index, 0 without scripts or for a negative index.
+tScriptData* getNamedScript(cObjUnknown346488* table, int script);
 
 // The index of the script with this name in the script table, or -1 (unnamed).
-int func_00260DD8(cObjUnknown346488* table, const char* name);
+// Descriptive name: Finds a script by its name and returns its index, -1 without one.
+int findNamedScript(cObjUnknown346488* table, const char* name);
 // Deletes the script nodes that play this script (unnamed).
-void func_0013BBC0(int script);
+// Descriptive name: ends the node that plays this script.
+void stopScript(int script);
 
-void func_0013BD40(tInstanceRecord* inst, tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+// Descriptive name: starts an instance's collision script, or tells the node that drives it of the hit.
+void onInstanceCollide(tInstanceRecord* inst, tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
 void func_0013BAD8(const char* name);
-void func_0013BB88(const char* name);
-void func_0013D538(int script, void* unknown);
+// Descriptive name: ends the node that plays the script of this name.
+void stopScript(const char* name);
+// Descriptive name: starts a script, without a rider.
+void startScript(int script, void* unknown);
 
 // A script node's saved state (RTTI name), written to the replay as one piece. Size 0xB0.
 class cScriptNodeState : public cReplayRecordHeader {
@@ -179,14 +185,21 @@ public:
     cScriptNode(const int bucket, cBxReplayFrame* data);
     virtual ~cScriptNode();
     virtual void update();
-    void func_0013BA30(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    // Descriptive name: keeps the rider and copies of the two poses the script gets.
+    void setRider(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     void writeToReplayFrame(cBxReplayFrame* data);
-    void func_0013BE78();
-    int func_0013BFD0();
-    void func_0013C5D0(tScriptArgCommand* command);
-    void func_0013D130(tScriptArgCommand* command);
-    void func_0013D0B8(struct tMakeCameraData* data);
-    tScriptRider* func_0013D5C8();
+    // Descriptive name: counts the delay down, then runs commands until one has to wait or the script ends.
+    void runCommands();
+    // Descriptive name: runs the current command; 1 to go on, 0 to wait, -1 to end the script.
+    int runCommand();
+    // Descriptive name: makes the node a command asks for, in place of the one that drives the instance.
+    void makeNode(tScriptArgCommand* command);
+    // Descriptive name: makes the emitter or the spline path a command asks for.
+    void makeEffect(tScriptArgCommand* command);
+    // Descriptive name: makes a camera node from a command.
+    void makeCamera(struct tMakeCameraData* data);
+    // Descriptive name: the rider the script follows.
+    tScriptRider* getRider();
 
     /* 0xE0 */ tScriptData* Script; // from the script table
     /* 0xE4 */ tInstanceRecord* Unknown0E4; // the instance the script runs on, 0 for none

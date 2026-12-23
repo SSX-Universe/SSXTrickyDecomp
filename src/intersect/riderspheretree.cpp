@@ -34,10 +34,10 @@ cBoarderSphereTree::cBoarderSphereTree(const cBoarderSphereTree& other)
 }
 #endif
 
-INCLUDE_ASM("intersect/riderspheretree", func_00236050__18cBoarderSphereTreef);
+INCLUDE_ASM("intersect/riderspheretree", init__18cBoarderSphereTreef);
 #ifdef SKIP_ASM
 // Sets the spheres' radii and turns them all on; the bounding sphere's radius is 100 times size.
-void cBoarderSphereTree::func_00236050(float size)
+void cBoarderSphereTree::init(float size)
 {
     sphMask = 0xFFFFFFFF;
     Count = 18;
@@ -64,9 +64,9 @@ void cBoarderSphereTree::func_00236050(float size)
 }
 #endif
 
-INCLUDE_ASM("intersect/riderspheretree", func_00236128__18cBoarderSphereTreeP8t4Matrix);
+INCLUDE_ASM("intersect/riderspheretree", setBones__18cBoarderSphereTreeP8t4Matrix);
 #ifdef SKIP_ASM
-void cBoarderSphereTree::func_00236128(t4Matrix* bones)
+void cBoarderSphereTree::setBones(t4Matrix* bones)
 {
     Bones = bones;
 }
@@ -542,7 +542,7 @@ INCLUDE_ASM("intersect/riderspheretree", Draw__C18cBoarderSphereTree);
 // Draws the bounding sphere (blue) and the active spheres (red).
 void cBoarderSphereTree::Draw() const
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->DrawSphere(boundCen, boundRad, tARGB(1.0f, 0.0f, 0.0f, 1.0f), -1);
     for (int i = 0; i < Count; i++) {
         if (sphMask & (1 << i)) {

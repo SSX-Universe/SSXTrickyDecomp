@@ -26,12 +26,18 @@ class cAIUnknown64 {
 public:
     cAIUnknown64();
     ~cAIUnknown64();
-    void func_00186348();
-    int func_00186380(const char* name);
-    int func_00186268();
-    char* func_00186368(int index);
-    int func_001863F8(int value);
-    int func_00186440(int index);
+    // Descriptive name: empties the list.
+    void clear();
+    // Descriptive name: the number of the entry with this name, or how many entries there are.
+    int findName(const char* name);
+    // Descriptive name: fills the list with the models of the character table.
+    int fill();
+    // Descriptive name: the file of an entry.
+    char* getPath(int index);
+    // Descriptive name: the number of the entry with this id, or -1.
+    int findId(int value);
+    // Descriptive name: the id of an entry, at most 13.
+    int getId(int index);
 
     /* 0x000 */ int Unknown000; // how many entries are filled in
     /* 0x004 */ tAIUnknown64Entry Unknown004[12];
@@ -100,10 +106,16 @@ public:
     inline void runOneModule(); // descriptive name (see appman.cpp)
     void RunModule();
     static cAppMan* getAppMan();
-    void func_0017C6B8(cLoadModule* module);
-    void func_0017C998();
-    void func_0017C908();
-    void func_0017CB40();
+    // SSX 3 declares it cAppMan*; the game's code reads cApplication's members through it.
+    static class cApplication* TheAppMan;
+    // Descriptive name: takes a loading screen and prepares it.
+    void startLoadModule(cLoadModule* module);
+    // Descriptive name: starts to show the loading screen.
+    void showLoadModule();
+    // Descriptive name: waits for the loading screen to end and deletes it.
+    void endLoadModule();
+    // Descriptive name: updates the loading screen for each input there is, and draws it.
+    void updateLoadModule();
 
     /* 0x00 */ cGameModule* ActiveModule; // SSX 3 name: the module that is running
     /* 0x04 */ cLoadModule* Module; // the loading screen
@@ -129,7 +141,7 @@ enum tLanguage {
     kLanguageJapanese = 4
 };
 
-// The application (the object D_00337C58 points to): cAppMan plus the game's systems. Size 0x7CC; only the
+// The application (the object cAppMan::TheAppMan points to): cAppMan plus the game's systems. Size 0x7CC; only the
 // members used by decompiled code are declared. Its data members start after cAppMan's vtable pointer.
 class cApplication : public cAppMan {
 public:
@@ -141,12 +153,15 @@ public:
     void InitOnce();
     void AlsoInitLocale_(int language);
     void func_0017B848(int index);
-    void func_0017B8A8();
-    void func_0017B938();
+    // Descriptive name: loads the particle textures and gives three of them to the texture manager.
+    void loadEffects();
+    // Descriptive name: deletes the particle textures.
+    void freeEffects();
     void func_0017C2E0();
     int func_0017C360(int index);
     int func_0017C380(int value);
-    const char* func_0017C3A8(int index);
+    // Descriptive name: the name of a model by its index.
+    const char* getModelName(int index);
     char* func_0017C2A0();
     int func_0017C2A8();
     void func_0017C2B0();
@@ -156,20 +171,31 @@ public:
     cFont* func_0017C2E8();
     cFont* func_0017C2F0();
     int func_0017C2F8();
-    void* func_0017C300();
-    bool func_0017C308();
-    bool func_0017C318();
+    // Descriptive name: the text table.
+    void* getTextTable();
+    // Descriptive name: whether the front end is running.
+    bool hasFE3D();
+    // Descriptive name: whether the race game is running.
+    bool hasGame();
     cAIUnknown72C* func_0017C328();
-    void* func_0017C330();
-    cPS2GraphicsMan* func_0017C338();
-    cFE3D* func_0017C340();
-    cGame* func_0017C348();
-    void func_0017C350(cGame* value);
-    void func_0017C358(cFE3D* value);
+    // Descriptive name: the pictures that drawing code takes by index.
+    void* getPictures();
+    // Descriptive name: the graphics manager.
+    cPS2GraphicsMan* getGraphicsMan();
+    // Descriptive name: the front end, 0 if it isn't running.
+    cFE3D* getFE3D();
+    // Descriptive name: the race game, 0 if it isn't running.
+    cGame* getGame();
+    // Descriptive name: sets the race game.
+    void setGame(cGame* value);
+    // Descriptive name: sets the front end.
+    void setFE3D(cFE3D* value);
     int func_0017C3A0();
-    void func_0017C118();
+    // Descriptive name: frees the text table.
+    void freeTextTable();
     float func_0017B970();
-    void func_0017B980(float value);
+    // Descriptive name: sets the brightness and marks the options as changed.
+    void setBrightness(float value);
     void InitLocale();
 
     /* 0x030 */ cUnknown1CAEF8* Unknown30;
@@ -202,13 +228,13 @@ public:
 };
 
 // The application object: the one running (cAppMan's constructor stores its this).
-extern cApplication* D_00337C58;
 
-// As in SSX 3 (bx/appman.h), where it returns TheAppMan. cAppMan's constructor stores this in D_00337C58 the same way.
-inline cAppMan* cAppMan::getAppMan() { return D_00337C58; }
+// As in SSX 3 (bx/appman.h), where it returns TheAppMan. cAppMan's constructor stores this in cAppMan::TheAppMan the same way.
+inline cAppMan* cAppMan::getAppMan() { return cAppMan::TheAppMan; }
 
 // Record `index` (0x1C bytes each, from base + 8) of the application's member at 0x728 (unnamed); a
 // negative index gives a fixed default record.
-void* func_001F9E50(void* base, int index);
+// Descriptive name: Returns the picture with this index.
+void* getPicture(void* base, int index);
 
 #endif /* BX_APPMAN_H */

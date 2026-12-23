@@ -21,29 +21,30 @@
 #endif
 
 // The scripts a front-end camera can play.
-extern tFE3DCameraScriptEntry D_00347208[];
+// Descriptive name: The scripts a front-end camera can play.
+extern tFE3DCameraScriptEntry kFrontEndCameraScripts[];
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__13cFE3DGeometryi);
+INCLUDE_ASM("fe/fe3danim", render__13cFE3DGeometryi);
 #ifdef SKIP_ASM
 // Draws the instance with full ambient light. Unknown70 is added to the draw state's 0x0F meanwhile.
-void cFE3DGeometry::unknownSlot10(int value)
+void cFE3DGeometry::render(int value)
 {
     if (Unknown0A0 && Unknown14) {
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-        int previous = graphics->func_001E9448();
-        graphics->func_001E9458(previous + Unknown70);
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        int previous = graphics->GetDrawLayer();
+        graphics->SetDrawLayer(previous + Unknown70);
         tLightMats lights;
         func_001CE278(&lights);
         t4Matrix transform = Unknown0A0->m_fmTransform;
-        func_00200680(&D_00346488, Unknown0A0, &transform, &lights);
-        graphics->func_001E9458(previous);
+        renderInstance(&gCourseData, Unknown0A0, &transform, &lights);
+        graphics->SetDrawLayer(previous);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_00269BE8__FP10cFE3DThingif);
+INCLUDE_ASM("fe/fe3danim", signalInstance__FP10cFE3DThingif);
 #ifdef SKIP_ASM
-void func_00269BE8(cFE3DThing* thing, int signal, float arg)
+void signalInstance(cFE3DThing* thing, int signal, float arg)
 {
     tInstanceRecord* inst = static_cast<cFE3DGeometry*>(thing)->Unknown0A0;
     if (inst && inst->m_pActiveNode) {
@@ -56,44 +57,44 @@ INCLUDE_ASM("fe/fe3danim", _$_18cFE3DMovieGeometry);
 #ifdef SKIP_ASM
 cFE3DMovieGeometry::~cFE3DMovieGeometry()
 {
-    func_00269CC8();
+    closeMovie();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_00269C70__18cFE3DMovieGeometryPCc);
+INCLUDE_ASM("fe/fe3danim", openMovie__18cFE3DMovieGeometryPCc);
 #ifdef SKIP_ASM
-void cFE3DMovieGeometry::func_00269C70(const char* file)
+void cFE3DMovieGeometry::openMovie(const char* file)
 {
     if (Unknown0B0 < 0) {
-        cVideoStreamMan* movies = static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124);
+        cVideoStreamMan* movies = static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124);
         Unknown0B0 = movies->OpenFile(file, 0x80, 0x80, 1, 0xF);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_00269CC8__18cFE3DMovieGeometry);
+INCLUDE_ASM("fe/fe3danim", closeMovie__18cFE3DMovieGeometry);
 #ifdef SKIP_ASM
-void cFE3DMovieGeometry::func_00269CC8()
+void cFE3DMovieGeometry::closeMovie()
 {
     if (Unknown0B0 >= 0) {
-        static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124)->func_00200098(Unknown0B0);
+        static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124)->releaseStream(Unknown0B0);
         Unknown0B0 = -1;
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__18cFE3DMovieGeometryi);
+INCLUDE_ASM("fe/fe3danim", render__18cFE3DMovieGeometryi);
 #ifdef SKIP_ASM
 // Draws the instance with the movie's current picture as its material; without a movie, as a plain geometry.
-void cFE3DMovieGeometry::unknownSlot10(int value)
+void cFE3DMovieGeometry::render(int value)
 {
     if (Unknown0A0 && Unknown14) {
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-        int previous = graphics->func_001E9448();
-        graphics->func_001E9458(previous + Unknown70);
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        int previous = graphics->GetDrawLayer();
+        graphics->SetDrawLayer(previous + Unknown70);
         if (Unknown0B0 >= 0) {
-            int material = static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124)->func_002001C8(Unknown0B0);
-            graphics->func_001E9418(3);
+            int material = static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->Unknown734->Unknown124)->func_002001C8(Unknown0B0);
+            graphics->SetBlendMode(3);
             tLightMats lights;
             t4Vector ambient(1.0f, 0.5f, 0.5f, 0.5f);
             t4Vector direction(0.0f, 0.0f, 0.0f, 1.0f);
@@ -102,32 +103,32 @@ void cFE3DMovieGeometry::unknownSlot10(int value)
             graphics->RenderModel(Unknown0A0->m_Model, reinterpret_cast<const tMaterialBlockRecord*>(material),
                                   Unknown0A0->m_fmTransform, &lights.Matrix0, 0, 0);
         } else {
-            cFE3DGeometry::unknownSlot10(value);
+            cFE3DGeometry::render(value);
         }
-        graphics->func_001E9458(previous);
+        graphics->SetDrawLayer(previous);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_00269EA0__9cFE3DAnim);
+INCLUDE_ASM("fe/fe3danim", updateStep__9cFE3DAnim);
 #ifdef SKIP_ASM
-void cFE3DAnim::func_00269EA0()
+void cFE3DAnim::updateStep()
 {
     Unknown0A8 = 1.0f / (Unknown0A4 * 60.0f * 60.0f);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot12__9cFE3DAnim);
+INCLUDE_ASM("fe/fe3danim", update__9cFE3DAnim);
 #ifdef SKIP_ASM
-void cFE3DAnim::unknownSlot12()
+void cFE3DAnim::update()
 {
     Unknown0A0 = Unknown0A0 + Unknown0A8;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__15cFE3DAnimRotatei);
+INCLUDE_ASM("fe/fe3danim", render__15cFE3DAnimRotatei);
 #ifdef SKIP_ASM
-void func_00250C10(float angle, float* sine, float* cosine);
+void fSinCos(float angle, float* sine, float* cosine);
 
 // Descriptive name: writes the four components of a vector.
 inline void setVector(t4Vector& v, float x, float y, float z, float w)
@@ -143,7 +144,7 @@ inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
 {
     float s;
     float c;
-    func_00250C10(angle, &s, &c);
+    fSinCos(angle, &s, &c);
     float t = 1.0f - c;
     float tx = t * axis.Vector.X;
     float ty = t * axis.Vector.Y;
@@ -177,7 +178,7 @@ inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
     m *= rotation;
 }
 
-void cFE3DAnimRotate::unknownSlot10(int value)
+void cFE3DAnimRotate::render(int value)
 {
     if (Unknown0AC == 0) {
         t4Matrix copy = *reinterpret_cast<t4Matrix*>(value);
@@ -192,7 +193,7 @@ void cFE3DAnimRotate::unknownSlot10(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot12__15cFE3DAnimRotate);
+INCLUDE_ASM("fe/fe3danim", update__15cFE3DAnimRotate);
 #ifdef SKIP_ASM
 // Descriptive name: the part of the way from one vector to another. Inlined in retail: written in place, the function
 // below drops to 86%.
@@ -202,9 +203,9 @@ inline t3Vector unknownDelta(const t3Vector& from, const t3Vector& to, float fra
                     (to.Vector.Z - from.Vector.Z) * fraction);
 }
 
-void cFE3DAnimRotate::unknownSlot12()
+void cFE3DAnimRotate::update()
 {
-    cFE3DAnim::unknownSlot12();
+    cFE3DAnim::update();
     t3Vector value = unknownDelta(Unknown0B0, Unknown0BC, Unknown0A0);
     value += Unknown0B0;
     if (Unknown0AC) {
@@ -215,9 +216,9 @@ void cFE3DAnimRotate::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__18cFE3DAnimTranslatei);
+INCLUDE_ASM("fe/fe3danim", render__18cFE3DAnimTranslatei);
 #ifdef SKIP_ASM
-void cFE3DAnimTranslate::unknownSlot10(int value)
+void cFE3DAnimTranslate::render(int value)
 {
     if (Unknown0AC == 0) {
         t4Matrix copy = *reinterpret_cast<t4Matrix*>(value);
@@ -237,18 +238,18 @@ cFE3DCamera::cFE3DCamera()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026A5D0__11cFE3DCameraPC14cAIUnknownView);
+INCLUDE_ASM("fe/fe3danim", drawWorld__11cFE3DCameraPC14cAIUnknownView);
 #ifdef SKIP_ASM
-void cFE3DCamera::func_0026A5D0(const cAIUnknownView* view)
+void cFE3DCamera::drawWorld(const cAIUnknownView* view)
 {
-    func_00260278(&D_00346488, view, static_cast<int>(Unknown0A8 - 1.0f) / 10000 + 1);
-    func_00260458(&D_00346488, view, Unknown0A8);
+    func_00260278(&gCourseData, view, static_cast<int>(Unknown0A8 - 1.0f) / 10000 + 1);
+    func_00260458(&gCourseData, view, Unknown0A8);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__11cFE3DCamerai);
+INCLUDE_ASM("fe/fe3danim", render__11cFE3DCamerai);
 #ifdef SKIP_ASM
-void cFE3DCamera::unknownSlot10(int value)
+void cFE3DCamera::render(int value)
 {
     if (Unknown14) {
         t4Matrix view = t4Matrix::Identity;
@@ -263,10 +264,10 @@ void cFE3DCamera::unknownSlot10(int value)
         setVector(axis, 0.0f, 1.0f, 0.0f, 0.0f);
         rotate(view, axis, Unknown90.Vector.Y);
         view.translate(Unknown80);
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         graphics->SetViewportPerspective(Unknown0A0, Unknown0A4, Unknown0A8);
         graphics->SetView(view);
-        func_0026A5D0(reinterpret_cast<cAIUnknownView*>(&Unknown80));
+        drawWorld(reinterpret_cast<cAIUnknownView*>(&Unknown80));
     }
 }
 #endif
@@ -288,9 +289,9 @@ cFE3DCameraScripted::cFE3DCameraScripted()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026AC30__19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", rushScript__19cFE3DCameraScripted);
 #ifdef SKIP_ASM
-void cFE3DCameraScripted::func_0026AC30()
+void cFE3DCameraScripted::rushScript()
 {
     Unknown0B0->Speed = Unknown0B0->Speed * 100.0f;
 }
@@ -307,10 +308,10 @@ void cFE3DCameraScripted::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__19cFE3DCameraScriptedi);
+INCLUDE_ASM("fe/fe3danim", render__19cFE3DCameraScriptedi);
 #ifdef SKIP_ASM
 // Places the view where the script's current frame has the camera.
-void cFE3DCameraScripted::unknownSlot10(int value)
+void cFE3DCameraScripted::render(int value)
 {
     if (Unknown14) {
         const cCamAnimFrame& frame = Unknown0B0->Frame;
@@ -345,34 +346,34 @@ void cFE3DCameraScripted::unknownSlot10(int value)
         Unknown90 = angles;
         Unknown0A0 = fov;
         Unknown80 = position;
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         graphics->SetViewportPerspective(fov, Unknown0A4, Unknown0A8);
         graphics->SetView(view);
-        func_0026A5D0(reinterpret_cast<cAIUnknownView*>(&eye));
+        drawWorld(reinterpret_cast<cAIUnknownView*>(&eye));
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot12__19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", update__19cFE3DCameraScripted);
 #ifdef SKIP_ASM
-void cFE3DCameraScripted::unknownSlot12()
+void cFE3DCameraScripted::update()
 {
-    unknownSlot8();
+    updateActivity();
     Unknown0B8 = Unknown0B0->Finished;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026B2F0__19cFE3DCameraScriptedi);
+INCLUDE_ASM("fe/fe3danim", startScript__19cFE3DCameraScriptedi);
 #ifdef SKIP_ASM
-void cFE3DCameraScripted::func_0026B2F0(int index)
+void cFE3DCameraScripted::startScript(int index)
 {
     tCameraNodeData data;
-    data.Name = D_00347208[index].Name;
-    data.Reverse = D_00347208[index].Unknown10;
-    data.Speed = D_00347208[index].Unknown0C;
+    data.Name = kFrontEndCameraScripts[index].Name;
+    data.Reverse = kFrontEndCameraScripts[index].Unknown10;
+    data.Speed = kFrontEndCameraScripts[index].Unknown0C;
     if (Unknown0B4 != index) {
-        data.Start = D_00347208[index].Unknown04;
-        data.End = D_00347208[index].Unknown08;
+        data.Start = kFrontEndCameraScripts[index].Unknown04;
+        data.End = kFrontEndCameraScripts[index].Unknown08;
         if (Unknown0B0) {
             delete Unknown0B0;
         }
@@ -394,29 +395,29 @@ cFE3DCameraCombined::cFE3DCameraCombined()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot12__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", update__19cFE3DCameraCombined);
 #ifdef SKIP_ASM
-void cFE3DCameraCombined::unknownSlot12()
+void cFE3DCameraCombined::update()
 {
-    Current->unknownSlot12();
+    Current->update();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", render__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
-void cFE3DCameraCombined::unknownSlot10(int value)
+void cFE3DCameraCombined::render(int value)
 {
     if (Unknown14 != 0) {
-        Current->unknownSlot10(value);
+        Current->render(value);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot28__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", isFinished__19cFE3DCameraCombined);
 #ifdef SKIP_ASM
-int cFE3DCameraCombined::unknownSlot28()
+int cFE3DCameraCombined::isFinished()
 {
-    return Current->unknownSlot28();
+    return Current->isFinished();
 }
 #endif
 
@@ -555,79 +556,79 @@ void cFE3DCameraCombined::func_0026B4E8(char index)
     if (index == (Unknown184 + 1) % 12) {
         switch (index) {
         case 0:
-            func_0026C370(0xf);
+            startScript(0xf);
             break;
         case 1:
-            func_0026C370(0x10);
+            startScript(0x10);
             break;
         case 2:
-            func_0026C370(0x11);
+            startScript(0x11);
             break;
         case 3:
-            func_0026C370(0x12);
+            startScript(0x12);
             break;
         case 4:
-            func_0026C370(0x13);
+            startScript(0x13);
             break;
         case 5:
-            func_0026C370(0x14);
+            startScript(0x14);
             break;
         case 6:
-            func_0026C370(0x15);
+            startScript(0x15);
             break;
         case 7:
-            func_0026C370(0x16);
+            startScript(0x16);
             break;
         case 8:
-            func_0026C370(0x17);
+            startScript(0x17);
             break;
         case 9:
-            func_0026C370(0x18);
+            startScript(0x18);
             break;
         case 10:
-            func_0026C370(0x19);
+            startScript(0x19);
             break;
         case 11:
-            func_0026C370(0x1a);
+            startScript(0x1a);
             break;
         }
     } else {
         switch (index) {
         case 0:
-            func_0026C370(0x1b);
+            startScript(0x1b);
             break;
         case 1:
-            func_0026C370(0x26);
+            startScript(0x26);
             break;
         case 2:
-            func_0026C370(0x25);
+            startScript(0x25);
             break;
         case 3:
-            func_0026C370(0x24);
+            startScript(0x24);
             break;
         case 4:
-            func_0026C370(0x23);
+            startScript(0x23);
             break;
         case 5:
-            func_0026C370(0x22);
+            startScript(0x22);
             break;
         case 6:
-            func_0026C370(0x21);
+            startScript(0x21);
             break;
         case 7:
-            func_0026C370(0x20);
+            startScript(0x20);
             break;
         case 8:
-            func_0026C370(0x1f);
+            startScript(0x1f);
             break;
         case 9:
-            func_0026C370(0x1e);
+            startScript(0x1e);
             break;
         case 10:
-            func_0026C370(0x1d);
+            startScript(0x1d);
             break;
         case 11:
-            func_0026C370(0x1c);
+            startScript(0x1c);
             break;
         }
     }
@@ -642,40 +643,40 @@ void cFE3DCameraCombined::func_0026B760(char index)
 {
     switch (index) {
     case 0:
-        func_0026C370(0x27);
+        startScript(0x27);
         break;
     case 1:
-        func_0026C370(0x28);
+        startScript(0x28);
         break;
     case 2:
-        func_0026C370(0x29);
+        startScript(0x29);
         break;
     case 3:
-        func_0026C370(0x2a);
+        startScript(0x2a);
         break;
     case 4:
-        func_0026C370(0x2b);
+        startScript(0x2b);
         break;
     case 5:
-        func_0026C370(0x2c);
+        startScript(0x2c);
         break;
     case 6:
-        func_0026C370(0x2d);
+        startScript(0x2d);
         break;
     case 7:
-        func_0026C370(0x2e);
+        startScript(0x2e);
         break;
     case 8:
-        func_0026C370(0x2f);
+        startScript(0x2f);
         break;
     case 9:
-        func_0026C370(0x30);
+        startScript(0x30);
         break;
     case 10:
-        func_0026C370(0x31);
+        startScript(0x31);
         break;
     case 11:
-        func_0026C370(0x32);
+        startScript(0x32);
         break;
     }
     Unknown184 = index;
@@ -689,40 +690,40 @@ void cFE3DCameraCombined::func_0026B8A8(char index)
 {
     switch (index) {
     case 0:
-        func_0026C370(0x33);
+        startScript(0x33);
         break;
     case 1:
-        func_0026C370(0x34);
+        startScript(0x34);
         break;
     case 2:
-        func_0026C370(0x35);
+        startScript(0x35);
         break;
     case 3:
-        func_0026C370(0x36);
+        startScript(0x36);
         break;
     case 4:
-        func_0026C370(0x37);
+        startScript(0x37);
         break;
     case 5:
-        func_0026C370(0x38);
+        startScript(0x38);
         break;
     case 6:
-        func_0026C370(0x39);
+        startScript(0x39);
         break;
     case 7:
-        func_0026C370(0x3a);
+        startScript(0x3a);
         break;
     case 8:
-        func_0026C370(0x3b);
+        startScript(0x3b);
         break;
     case 9:
-        func_0026C370(0x3c);
+        startScript(0x3c);
         break;
     case 10:
-        func_0026C370(0x3d);
+        startScript(0x3d);
         break;
     case 11:
-        func_0026C370(0x3e);
+        startScript(0x3e);
         break;
     }
     Unknown184 = index;
@@ -736,40 +737,40 @@ void cFE3DCameraCombined::func_0026B9F0(char index)
 {
     switch (index) {
     case 0:
-        func_0026C370(0x3f);
+        startScript(0x3f);
         break;
     case 1:
-        func_0026C370(0x40);
+        startScript(0x40);
         break;
     case 2:
-        func_0026C370(0x41);
+        startScript(0x41);
         break;
     case 3:
-        func_0026C370(0x42);
+        startScript(0x42);
         break;
     case 4:
-        func_0026C370(0x43);
+        startScript(0x43);
         break;
     case 5:
-        func_0026C370(0x44);
+        startScript(0x44);
         break;
     case 6:
-        func_0026C370(0x45);
+        startScript(0x45);
         break;
     case 7:
-        func_0026C370(0x46);
+        startScript(0x46);
         break;
     case 8:
-        func_0026C370(0x47);
+        startScript(0x47);
         break;
     case 9:
-        func_0026C370(0x48);
+        startScript(0x48);
         break;
     case 10:
-        func_0026C370(0x49);
+        startScript(0x49);
         break;
     case 11:
-        func_0026C370(0x4a);
+        startScript(0x4a);
         break;
     }
     Unknown184 = index;
@@ -784,79 +785,79 @@ void cFE3DCameraCombined::func_0026BB38(int flag)
     if (flag == 0) {
         switch (Unknown184) {
         case 0:
-            func_0026C370(0x4b);
+            startScript(0x4b);
             break;
         case 1:
-            func_0026C370(0x4c);
+            startScript(0x4c);
             break;
         case 2:
-            func_0026C370(0x4d);
+            startScript(0x4d);
             break;
         case 3:
-            func_0026C370(0x4e);
+            startScript(0x4e);
             break;
         case 4:
-            func_0026C370(0x4f);
+            startScript(0x4f);
             break;
         case 5:
-            func_0026C370(0x50);
+            startScript(0x50);
             break;
         case 6:
-            func_0026C370(0x51);
+            startScript(0x51);
             break;
         case 7:
-            func_0026C370(0x52);
+            startScript(0x52);
             break;
         case 8:
-            func_0026C370(0x53);
+            startScript(0x53);
             break;
         case 9:
-            func_0026C370(0x54);
+            startScript(0x54);
             break;
         case 10:
-            func_0026C370(0x55);
+            startScript(0x55);
             break;
         case 11:
-            func_0026C370(0x56);
+            startScript(0x56);
             break;
         }
     } else {
         switch (Unknown184) {
         case 0:
-            func_0026C370(0x57);
+            startScript(0x57);
             break;
         case 1:
-            func_0026C370(0x58);
+            startScript(0x58);
             break;
         case 2:
-            func_0026C370(0x59);
+            startScript(0x59);
             break;
         case 3:
-            func_0026C370(0x5a);
+            startScript(0x5a);
             break;
         case 4:
-            func_0026C370(0x5b);
+            startScript(0x5b);
             break;
         case 5:
-            func_0026C370(0x5c);
+            startScript(0x5c);
             break;
         case 6:
-            func_0026C370(0x5d);
+            startScript(0x5d);
             break;
         case 7:
-            func_0026C370(0x5e);
+            startScript(0x5e);
             break;
         case 8:
-            func_0026C370(0x5f);
+            startScript(0x5f);
             break;
         case 9:
-            func_0026C370(0x60);
+            startScript(0x60);
             break;
         case 10:
-            func_0026C370(0x61);
+            startScript(0x61);
             break;
         case 11:
-            func_0026C370(0x62);
+            startScript(0x62);
             break;
         }
     }
@@ -870,79 +871,79 @@ void cFE3DCameraCombined::func_0026BCB8(int flag)
     if (flag == 0) {
         switch (Unknown184) {
         case 0:
-            func_0026C370(0x63);
+            startScript(0x63);
             break;
         case 1:
-            func_0026C370(0x64);
+            startScript(0x64);
             break;
         case 2:
-            func_0026C370(0x65);
+            startScript(0x65);
             break;
         case 3:
-            func_0026C370(0x66);
+            startScript(0x66);
             break;
         case 4:
-            func_0026C370(0x67);
+            startScript(0x67);
             break;
         case 5:
-            func_0026C370(0x68);
+            startScript(0x68);
             break;
         case 6:
-            func_0026C370(0x69);
+            startScript(0x69);
             break;
         case 7:
-            func_0026C370(0x6a);
+            startScript(0x6a);
             break;
         case 8:
-            func_0026C370(0x6b);
+            startScript(0x6b);
             break;
         case 9:
-            func_0026C370(0x6c);
+            startScript(0x6c);
             break;
         case 10:
-            func_0026C370(0x6d);
+            startScript(0x6d);
             break;
         case 11:
-            func_0026C370(0x6e);
+            startScript(0x6e);
             break;
         }
     } else {
         switch (Unknown184) {
         case 0:
-            func_0026C370(0x6f);
+            startScript(0x6f);
             break;
         case 1:
-            func_0026C370(0x70);
+            startScript(0x70);
             break;
         case 2:
-            func_0026C370(0x71);
+            startScript(0x71);
             break;
         case 3:
-            func_0026C370(0x72);
+            startScript(0x72);
             break;
         case 4:
-            func_0026C370(0x73);
+            startScript(0x73);
             break;
         case 5:
-            func_0026C370(0x74);
+            startScript(0x74);
             break;
         case 6:
-            func_0026C370(0x75);
+            startScript(0x75);
             break;
         case 7:
-            func_0026C370(0x76);
+            startScript(0x76);
             break;
         case 8:
-            func_0026C370(0x77);
+            startScript(0x77);
             break;
         case 9:
-            func_0026C370(0x78);
+            startScript(0x78);
             break;
         case 10:
-            func_0026C370(0x79);
+            startScript(0x79);
             break;
         case 11:
-            func_0026C370(0x7a);
+            startScript(0x7a);
             break;
         }
     }
@@ -957,30 +958,30 @@ int cFE3DCameraCombined::func_0026BE38(int value)
         return 0;
     }
     int previous = Unknown180;
-    cFE3D* scene = D_00337C58->Unknown734;
+    cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     int result = 0;
     switch (value) {
     case 1:
         result = previous != 0;
-        func_0026C370(0);
+        startScript(0);
         break;
     case 2:
         if (previous == 1) {
-            func_0026C370(1);
+            startScript(1);
         } else {
             switch (scene->UnknownF0) {
             case 1:
             case 3:
             case 4:
-                func_0026C370(4);
+                startScript(4);
                 value = 4;
                 break;
             case 0:
-                func_0026C370(3);
+                startScript(3);
                 value = 5;
                 break;
             case 2:
-                func_0026C370(2);
+                startScript(2);
                 value = 3;
                 break;
             }
@@ -989,48 +990,48 @@ int cFE3DCameraCombined::func_0026BE38(int value)
     case 5:
         switch (Unknown180) {
         case 4:
-            func_0026C370(8);
+            startScript(8);
             break;
         case 3:
-            func_0026C370(7);
+            startScript(7);
             break;
         }
         break;
     case 3:
-        func_0026C370(5);
+        startScript(5);
         break;
     case 4:
-        func_0026C370(6);
+        startScript(6);
         break;
     case 6:
         switch (scene->UnknownF0) {
         case 1:
         case 3:
         case 4:
-            if (D_00337C58->Unknown58 == kLanguageJapanese) {
-                func_0026C370(0xE);
+            if (cAppMan::TheAppMan->Unknown58 == kLanguageJapanese) {
+                startScript(0xE);
             } else {
-                func_0026C370(0xB);
+                startScript(0xB);
             }
             break;
         case 0:
-            if (D_00337C58->Unknown58 == kLanguageJapanese) {
-                func_0026C370(0xD);
+            if (cAppMan::TheAppMan->Unknown58 == kLanguageJapanese) {
+                startScript(0xD);
             } else {
-                func_0026C370(0xA);
+                startScript(0xA);
             }
             break;
         case 2:
-            if (D_00337C58->Unknown58 == kLanguageJapanese) {
-                func_0026C370(0xC);
+            if (cAppMan::TheAppMan->Unknown58 == kLanguageJapanese) {
+                startScript(0xC);
             } else {
-                func_0026C370(9);
+                startScript(9);
             }
             break;
         }
         break;
     case 11:
-        func_0026C370(0x7B);
+        startScript(0x7B);
         Unknown185 = 0;
         break;
     }
@@ -1045,34 +1046,34 @@ void cFE3DCameraCombined::func_0026C090(char index)
 {
     switch (index) {
     case 0:
-        func_0026C370(0x86);
+        startScript(0x86);
         break;
     case 1:
-        func_0026C370(0x8f);
+        startScript(0x8f);
         break;
     case 2:
-        func_0026C370(0x8e);
+        startScript(0x8e);
         break;
     case 3:
-        func_0026C370(0x8d);
+        startScript(0x8d);
         break;
     case 4:
-        func_0026C370(0x8c);
+        startScript(0x8c);
         break;
     case 5:
-        func_0026C370(0x8b);
+        startScript(0x8b);
         break;
     case 6:
-        func_0026C370(0x8a);
+        startScript(0x8a);
         break;
     case 7:
-        func_0026C370(0x89);
+        startScript(0x89);
         break;
     case 8:
-        func_0026C370(0x88);
+        startScript(0x88);
         break;
     case 9:
-        func_0026C370(0x87);
+        startScript(0x87);
         break;
     }
     Unknown185 = index;
@@ -1085,34 +1086,34 @@ void cFE3DCameraCombined::func_0026C1A8(char index)
 {
     switch (index) {
     case 0:
-        func_0026C370(0x7c);
+        startScript(0x7c);
         break;
     case 1:
-        func_0026C370(0x7d);
+        startScript(0x7d);
         break;
     case 2:
-        func_0026C370(0x7e);
+        startScript(0x7e);
         break;
     case 3:
-        func_0026C370(0x7f);
+        startScript(0x7f);
         break;
     case 4:
-        func_0026C370(0x80);
+        startScript(0x80);
         break;
     case 5:
-        func_0026C370(0x81);
+        startScript(0x81);
         break;
     case 6:
-        func_0026C370(0x82);
+        startScript(0x82);
         break;
     case 7:
-        func_0026C370(0x83);
+        startScript(0x83);
         break;
     case 8:
-        func_0026C370(0x84);
+        startScript(0x84);
         break;
     case 9:
-        func_0026C370(0x85);
+        startScript(0x85);
         break;
     }
     Unknown185 = index;
@@ -1125,45 +1126,45 @@ void cFE3DCameraCombined::func_0026C2C0(char index)
 {
     switch (Unknown185) {
     case 0:
-        func_0026C370(0x90);
+        startScript(0x90);
         break;
     case 1:
-        func_0026C370(0x91);
+        startScript(0x91);
         break;
     case 2:
-        func_0026C370(0x92);
+        startScript(0x92);
         break;
     case 3:
-        func_0026C370(0x93);
+        startScript(0x93);
         break;
     case 4:
-        func_0026C370(0x94);
+        startScript(0x94);
         break;
     case 5:
-        func_0026C370(0x95);
+        startScript(0x95);
         break;
     case 6:
-        func_0026C370(0x96);
+        startScript(0x96);
         break;
     case 7:
-        func_0026C370(0x97);
+        startScript(0x97);
         break;
     case 8:
-        func_0026C370(0x98);
+        startScript(0x98);
         break;
     case 9:
-        func_0026C370(0x99);
+        startScript(0x99);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026C370__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", startScript__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
-void cFE3DCameraCombined::func_0026C370(int index)
+void cFE3DCameraCombined::startScript(int index)
 {
     Current = &Scripted;
-    Scripted.func_0026B2F0(index);
+    Scripted.startScript(index);
 }
 #endif
 
@@ -1171,9 +1172,9 @@ INCLUDE_ASM("fe/fe3danim", _GLOBAL_$I$_$_9cFE3DAnim);
 
 INCLUDE_ASM("fe/fe3danim", func_0026C428__19cFE3DCameraCombined);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C430__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", rushScript__19cFE3DCameraCombined);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C438__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", isScripted__19cFE3DCameraCombined);
 
 INCLUDE_ASM("fe/fe3danim", _$_19cFE3DCameraCombined);
 
@@ -1195,33 +1196,33 @@ INCLUDE_RODATA("fe/fe3danim", _vt$13cFE3DGeometry);
 
 INCLUDE_ASM("fe/fe3danim", __tf19cFE3DCameraCombined);
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot28__19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", isFinished__19cFE3DCameraScripted);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C4F8__19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", getScript__19cFE3DCameraScripted);
 
 INCLUDE_ASM("fe/fe3danim", _$_19cFE3DCameraScripted);
 
 INCLUDE_ASM("fe/fe3danim", __tf19cFE3DCameraScripted);
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot28__11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", isFinished__11cFE3DCamera);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C5A0__11cFE3DCameraf);
+INCLUDE_ASM("fe/fe3danim", setFarPlane__11cFE3DCameraf);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C5A8__11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", getFarPlane__11cFE3DCamera);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C5B0__11cFE3DCameraf);
+INCLUDE_ASM("fe/fe3danim", setNearPlane__11cFE3DCameraf);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C5B8__11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", getNearPlane__11cFE3DCamera);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C5C0__11cFE3DCameraf);
+INCLUDE_ASM("fe/fe3danim", setFieldOfView__11cFE3DCameraf);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C5C8__11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", getFieldOfView__11cFE3DCamera);
 
 INCLUDE_ASM("fe/fe3danim", _$_11cFE3DCamera);
 
 INCLUDE_ASM("fe/fe3danim", __tf11cFE3DCamera);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C668__18cFE3DAnimTranslateRC8t4VectorT1);
+INCLUDE_ASM("fe/fe3danim", setRange__18cFE3DAnimTranslateRC8t4VectorT1);
 
 INCLUDE_ASM("fe/fe3danim", _$_18cFE3DAnimTranslate);
 
@@ -1229,7 +1230,7 @@ INCLUDE_ASM("fe/fe3danim", __18cFE3DAnimTranslate);
 
 INCLUDE_ASM("fe/fe3danim", __tf18cFE3DAnimTranslate);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C7E0__15cFE3DAnimRotateRC8t3VectorT1);
+INCLUDE_ASM("fe/fe3danim", setRange__15cFE3DAnimRotateRC8t3VectorT1);
 
 INCLUDE_ASM("fe/fe3danim", _$_15cFE3DAnimRotate);
 
@@ -1237,13 +1238,13 @@ INCLUDE_ASM("fe/fe3danim", __15cFE3DAnimRotate);
 
 INCLUDE_ASM("fe/fe3danim", __tf15cFE3DAnimRotate);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C980__9cFE3DAnimP10cFE3DThing);
+INCLUDE_ASM("fe/fe3danim", setTarget__9cFE3DAnimP10cFE3DThing);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C988__9cFE3DAnimf);
+INCLUDE_ASM("fe/fe3danim", setProgress__9cFE3DAnimf);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C990__9cFE3DAnim);
+INCLUDE_ASM("fe/fe3danim", getProgress__9cFE3DAnim);
 
-INCLUDE_ASM("fe/fe3danim", func_0026C998__9cFE3DAnimf);
+INCLUDE_ASM("fe/fe3danim", setDuration__9cFE3DAnimf);
 
 INCLUDE_ASM("fe/fe3danim", _$_9cFE3DAnim);
 
@@ -1329,7 +1330,7 @@ extern char D_003AB230[];
 extern char D_003AB258[];
 extern char D_003AB280[];
 
-tFE3DCameraScriptEntry D_00347208[154] = {
+tFE3DCameraScriptEntry kFrontEndCameraScripts[154] = {
     { D_003AA918, 0.0f, 0.0f, 30.0f, 0 },
     { D_003AA918, 0.0f, -1.0f, 30.0f, 0 },
     { D_003AA940, 0.0f, 0.0f, 30.0f, 0 },

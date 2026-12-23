@@ -11,7 +11,7 @@ cUnknown2B7A08::cUnknown2B7A08(int size)
 {
     BufferSize = size + sizeof(tCommPacket);
     Driver.unknownSlot9(func_002B7B10, 0);
-    D_00348670 = new char[BufferSize];
+    gCommPacketBuffer = new char[BufferSize];
 }
 #endif
 
@@ -30,18 +30,18 @@ cUnknown2B7A08::~cUnknown2B7A08()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7B70__14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", isOpen__14cUnknown2B7A08);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::func_002B7B70()
+int cUnknown2B7A08::isOpen()
 {
     return Open;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7B78__14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", open__14cUnknown2B7A08);
 #ifdef SKIP_ASM
 // 98.5%, see doc/problematic_functions.md
-int cUnknown2B7A08::func_002B7B78()
+int cUnknown2B7A08::open()
 {
     Driver.unknownSlot11(func_002B7BE0, this, func_002B7BE8, this, func_002B7BF0, this);
     Driver.unknownSlot1();
@@ -105,9 +105,9 @@ int cUnknown2B7A08::func_002B7C28()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7C30__14cUnknown2B7A08PFP11tCommPacketPc_vi);
+INCLUDE_ASM("_Unknown/tu_002B79F8", setHandler__14cUnknown2B7A08PFP11tCommPacketPc_vi);
 #ifdef SKIP_ASM
-void cUnknown2B7A08::func_002B7C30(tCommPacketHandler handler, int kind)
+void cUnknown2B7A08::setHandler(tCommPacketHandler handler, int kind)
 {
     if (kind < 2) {
         Handlers[kind] = handler;
@@ -115,14 +115,14 @@ void cUnknown2B7A08::func_002B7C30(tCommPacketHandler handler, int kind)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7C50__14cUnknown2B7A08P11tCommPacketPCvi);
+INCLUDE_ASM("_Unknown/tu_002B79F8", sendPacket__14cUnknown2B7A08P11tCommPacketPCvi);
 #ifdef SKIP_ASM
 // 95.4%, see doc/problematic_functions.md
 // Sends a packet, and waits for the answer if it needs one.
-int cUnknown2B7A08::func_002B7C50(tCommPacket* packet, const void* data, int size)
+int cUnknown2B7A08::sendPacket(tCommPacket* packet, const void* data, int size)
 {
-    char* buffer = D_00348670;
-    packet->Checksum = func_002B7180(data, size);
+    char* buffer = gCommPacketBuffer;
+    packet->Checksum = computeChecksum(data, size);
     packet->Size = size;
     memcpy(buffer, packet, sizeof(tCommPacket));
     memcpy(buffer + sizeof(tCommPacket), data, size);
@@ -137,21 +137,21 @@ int cUnknown2B7A08::func_002B7C50(tCommPacket* packet, const void* data, int siz
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7D30__14cUnknown2B7A08P11tCommPacketPv);
+INCLUDE_ASM("_Unknown/tu_002B79F8", receivePacket__14cUnknown2B7A08P11tCommPacketPv);
 #ifdef SKIP_ASM
 // Takes the packet that is waiting, and answers whether its checksum is right if it needs an answer.
-int cUnknown2B7A08::func_002B7D30(tCommPacket* packet, void* data)
+int cUnknown2B7A08::receivePacket(tCommPacket* packet, void* data)
 {
-    if (!Driver.func_002B7550(reinterpret_cast<tDeci2Packet*>(D_00348670))) {
+    if (!Driver.receivePacket(reinterpret_cast<tDeci2Packet*>(gCommPacketBuffer))) {
         return 0;
     }
-    memcpy(packet, D_00348670, sizeof(tCommPacket));
+    memcpy(packet, gCommPacketBuffer, sizeof(tCommPacket));
     if (BufferSize - static_cast<int>(sizeof(tCommPacket)) < packet->Size) {
         return 0;
     }
-    memcpy(data, D_00348670 + sizeof(tCommPacket), packet->Size);
+    memcpy(data, gCommPacketBuffer + sizeof(tCommPacket), packet->Size);
     if (packet->NeedsAnswer) {
-        if (func_002B7180(data, packet->Size) == packet->Checksum) {
+        if (computeChecksum(data, packet->Size) == packet->Checksum) {
             Driver.unknownSlot5(0);
         } else {
             Driver.unknownSlot5(1);
@@ -161,26 +161,26 @@ int cUnknown2B7A08::func_002B7D30(tCommPacket* packet, void* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7E30__14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", poll__14cUnknown2B7A08);
 #ifdef SKIP_ASM
-int cUnknown2B7A08::func_002B7E30()
+int cUnknown2B7A08::poll()
 {
-    int waiting = func_002B7700();
+    int waiting = isDataWaiting();
     if (waiting) {
-        func_002B7E78();
+        handlePacket();
     }
     return waiting;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B7E78__14cUnknown2B7A08);
+INCLUDE_ASM("_Unknown/tu_002B79F8", handlePacket__14cUnknown2B7A08);
 #ifdef SKIP_ASM
 // Takes a packet and calls the handler of its kind.
-int cUnknown2B7A08::func_002B7E78()
+int cUnknown2B7A08::handlePacket()
 {
-    char* data = D_00348670 + sizeof(tCommPacket);
-    func_002B7D30(reinterpret_cast<tCommPacket*>(D_00348670), data);
-    tCommPacket* packet = reinterpret_cast<tCommPacket*>(D_00348670);
+    char* data = gCommPacketBuffer + sizeof(tCommPacket);
+    receivePacket(reinterpret_cast<tCommPacket*>(gCommPacketBuffer), data);
+    tCommPacket* packet = reinterpret_cast<tCommPacket*>(gCommPacketBuffer);
     if (packet->Kind < 2 && Handlers[packet->Kind]) {
         Handlers[packet->Kind](packet, data);
     }
@@ -190,4 +190,4 @@ int cUnknown2B7A08::func_002B7E78()
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-char* D_00348670 = 0; // the packet being sent or received
+char* gCommPacketBuffer = 0; // the packet being sent or received

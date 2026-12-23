@@ -10,9 +10,9 @@ INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot4__11CCommDriverPii);
 void CCommDriver::unknownSlot4(int* value, int size)
 {
     if (Unknown00.Count) {
-        Unknown00.func_002B7118();
+        Unknown00.pop();
         Unknown00.push(true);
-        Unknown0C.func_002B7118();
+        Unknown0C.pop();
         Unknown0C.push(*value != 0);
     }
 }
@@ -29,9 +29,9 @@ bool CCommDriver::unknownSlot6()
     Unknown0C.push(false);
     while (!Unknown00.top() && unknownSlot7() - start > unknownSlot8()) {
     }
-    Unknown00.func_002B7118();
+    Unknown00.pop();
     bool answer = Unknown0C.top();
-    Unknown0C.func_002B7118();
+    Unknown0C.pop();
     return answer;
 }
 #endif
@@ -97,17 +97,17 @@ int CCommDriver::unknownSlot13(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", func_002B6E60__11CCommDriver);
+INCLUDE_ASM("_Unknown/tu_002B6AE0", getAnswers__11CCommDriver);
 #ifdef SKIP_ASM
-cUnknown2B70C0* CCommDriver::func_002B6E60()
+cUnknown2B70C0* CCommDriver::getAnswers()
 {
     return &Unknown0C;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", func_002B6E68__11CCommDriver);
+INCLUDE_ASM("_Unknown/tu_002B6AE0", getAnswered__11CCommDriver);
 #ifdef SKIP_ASM
-cUnknown2B70C0* CCommDriver::func_002B6E68()
+cUnknown2B70C0* CCommDriver::getAnswered()
 {
     return &Unknown00;
 }
@@ -157,9 +157,9 @@ INCLUDE_RODATA("_Unknown/tu_002B6AE0", D_003B89A0);
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", __tf11CCommDriver);
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", func_002B70C0__14cUnknown2B70C0i);
+INCLUDE_ASM("_Unknown/tu_002B6AE0", resize__14cUnknown2B70C0i);
 #ifdef SKIP_ASM
-void cUnknown2B70C0::func_002B70C0(int count)
+void cUnknown2B70C0::resize(int count)
 {
     Data = static_cast<bool*>(libc__realloc(Data, count * sizeof(bool)));
     Count = count;

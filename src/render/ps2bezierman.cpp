@@ -33,7 +33,7 @@ static unsigned int D_003D0F10[6] = {
     VU1_ADDRESS(PatchMixed_68), VU1_ADDRESS(PatchMixed_28), VU1_ADDRESS(PatchMixed_180)
 };
 
-// Descriptive name: func_001E93B8 with no packet, in line. Sets the command the draw state manager runs next.
+// Descriptive name: SetVu1Program with no packet, in line. Sets the command the draw state manager runs next.
 // Written in place, DrawPatches drops from a match to 96.6% and func_001DA5C8 to 98.0%.
 static inline void setCommand(cPS2GraphicsMan* graphics, int command)
 {
@@ -119,9 +119,9 @@ void cPS2BezierMan::Init()
     Unknown28 = 8.0f;
     mNearLODcm = 3000.0f;
     mFarLODcm = 15000.0f;
-    func_001DB150();
+    InitPatchPool();
     Unknown530 = 0;
-    func_001DB1E8();
+    InitTables();
 }
 #endif
 
@@ -129,8 +129,8 @@ INCLUDE_ASM("render/ps2bezierman", Purge__13cPS2BezierMan);
 #ifdef SKIP_ASM
 void cPS2BezierMan::Purge()
 {
-    func_001DB1C8();
-    func_001DB4F8();
+    PurgePatchPool();
+    PurgeTables();
 }
 #endif
 
@@ -204,9 +204,9 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001D9EB8__13cPS2BezierManPC8t4VectorPC8t4MatrixT2fi);
+INCLUDE_ASM("render/ps2bezierman", QueueProjectiveTexture__13cPS2BezierManPC8t4VectorPC8t4MatrixT2fi);
 #ifdef SKIP_ASM
-void cPS2BezierMan::func_001D9EB8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
+void cPS2BezierMan::QueueProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                   int index)
 {
     mQueued[mNumQueued].Vector = *vector;
@@ -248,10 +248,10 @@ void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
     unsigned long* packet;
     unsigned short texture = 0xFFFF;
     unsigned short lightMap = 0xFFFF;
-    gfxMan->func_001E9478(1, 0, 0.08f);
+    gfxMan->SetPixelTest(1, 0, 0.08f);
     gfxMan->func_001E91E8(1, 1);
-    gfxMan->func_001E9338(0, 0);
-    gfxMan->func_001E9338(2, 1);
+    gfxMan->SetTextureClamp(0, 0);
+    gfxMan->SetTextureClamp(2, 1);
     for (int i = 0; i < 3; i++) {
         tPatchList* list = &mLists[i];
         if (list->NumPatches) {
@@ -304,8 +304,8 @@ void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
     }
     gfxMan->SetTexture(-1, 0);
     gfxMan->SetTexture(-1, 1);
-    gfxMan->func_001E9478(0, 2, 0.08f);
-    gfxMan->func_001E9338(0, 1);
+    gfxMan->SetPixelTest(0, 2, 0.08f);
+    gfxMan->SetTextureClamp(0, 1);
     setCommand(gfxMan, 0);
 }
 #endif
@@ -335,8 +335,8 @@ void cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan* gfxMan)
     }
     texture = 0xFFFF;
     lightMap = 0xFFFF;
-    gfxMan->func_001E9338(0, 0);
-    gfxMan->func_001E9338(2, 1);
+    gfxMan->SetTextureClamp(0, 0);
+    gfxMan->SetTextureClamp(2, 1);
     gfxMan->ComputeNetMatrix();
     for (i = 0; i < 3; i++) {
         tPatchList* list = &mLists[i];
@@ -484,24 +484,24 @@ void cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan* gfxMan)
     }
     gfxMan->SetTexture(-1, 0);
     gfxMan->SetTexture(-1, 1);
-    gfxMan->func_001E9478(0, 2, 0.08f);
-    gfxMan->func_001E9338(0, 1);
+    gfxMan->SetPixelTest(0, 2, 0.08f);
+    gfxMan->SetTextureClamp(0, 1);
     setCommand(gfxMan, 0);
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB150__13cPS2BezierMan);
+INCLUDE_ASM("render/ps2bezierman", InitPatchPool__13cPS2BezierMan);
 #ifdef SKIP_ASM
-void cPS2BezierMan::func_001DB150()
+void cPS2BezierMan::InitPatchPool()
 {
     mPatchPool = new ("REND PATCH", 0) tPatchEntry[2048];
     ClearPatches();
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB1C8__13cPS2BezierMan);
+INCLUDE_ASM("render/ps2bezierman", PurgePatchPool__13cPS2BezierMan);
 #ifdef SKIP_ASM
-void cPS2BezierMan::func_001DB1C8()
+void cPS2BezierMan::PurgePatchPool()
 {
     if (mPatchPool) {
         delete[] mPatchPool;
@@ -509,11 +509,11 @@ void cPS2BezierMan::func_001DB1C8()
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB1E8__13cPS2BezierMan);
+INCLUDE_ASM("render/ps2bezierman", InitTables__13cPS2BezierMan);
 #ifdef SKIP_ASM
 // Builds the constants of the patch programs, one block for each grid size (4, 6, 8 and the mixed one): the powers of
-// the parameter (func_001DB530), then the lightmap coordinates of the grid's points.
-void cPS2BezierMan::func_001DB1E8()
+// the parameter (FillBasisTable), then the lightmap coordinates of the grid's points.
+void cPS2BezierMan::InitTables()
 {
     if (Unknown530) {
         delete[] Unknown530;
@@ -533,7 +533,7 @@ void cPS2BezierMan::func_001DB1E8()
     float step;
     float s;
     int i;
-    func_001DB530(table);
+    FillBasisTable(table);
     p = table;
     step = Unknown28 * (1.0f / 128.0f) * (1.0f / 3.0f);
     s = 0.0f;
@@ -549,7 +549,7 @@ void cPS2BezierMan::func_001DB1E8()
         s += step;
     }
     table = reinterpret_cast<float*>(Unknown534[1]);
-    func_001DB530(table);
+    FillBasisTable(table);
     p = table;
     step = Unknown28 * (1.0f / 128.0f) * (1.0f / 5.0f);
     s = 0.0f;
@@ -565,7 +565,7 @@ void cPS2BezierMan::func_001DB1E8()
         s += step;
     }
     table = reinterpret_cast<float*>(Unknown534[2]);
-    func_001DB530(table);
+    FillBasisTable(table);
     p = table;
     step = Unknown28 * (1.0f / 128.0f) * (1.0f / 7.0f);
     s = 0.0f;
@@ -581,7 +581,7 @@ void cPS2BezierMan::func_001DB1E8()
         s += step;
     }
     table = reinterpret_cast<float*>(Unknown534[3]);
-    func_001DB530(table);
+    FillBasisTable(table);
     p = table;
     step = Unknown28 * (1.0f / 128.0f) * (1.0f / 7.0f);
     s = step;
@@ -599,9 +599,9 @@ void cPS2BezierMan::func_001DB1E8()
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB4F8__13cPS2BezierMan);
+INCLUDE_ASM("render/ps2bezierman", PurgeTables__13cPS2BezierMan);
 #ifdef SKIP_ASM
-void cPS2BezierMan::func_001DB4F8()
+void cPS2BezierMan::PurgeTables()
 {
     if (Unknown530) {
         delete[] Unknown530;
@@ -610,9 +610,9 @@ void cPS2BezierMan::func_001DB4F8()
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", func_001DB530__13cPS2BezierManRPf);
+INCLUDE_ASM("render/ps2bezierman", FillBasisTable__13cPS2BezierManRPf);
 #ifdef SKIP_ASM
-void cPS2BezierMan::func_001DB530(float*& table)
+void cPS2BezierMan::FillBasisTable(float*& table)
 {
     float* p = table;
     float step = 1.0f / 7.0f;

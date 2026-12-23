@@ -3,12 +3,13 @@
 #include "bx/appman.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0022E550", func_0022E550__Fv);
+INCLUDE_ASM("_Unknown/tu_0022E550", GetSpeechLanguageMask__Fv);
 #ifdef SKIP_ASM
 // The bit that stands for the game's language in the announcer's sentences.
-int func_0022E550()
+// Descriptive name: Returns the speech bit of the game's language.
+int GetSpeechLanguageMask()
 {
-    switch (D_00337C58->Unknown58) {
+    switch (cAppMan::TheAppMan->Unknown58) {
     case kLanguageGerman:
         return 2;
     case kLanguageAmerican:

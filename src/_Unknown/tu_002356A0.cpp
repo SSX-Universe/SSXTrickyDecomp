@@ -6,16 +6,16 @@
 #include "bx/appman.h"
 #include "sound/bxaudio.h"
 
-extern float D_00343998; // a radius
+extern float gRiderHearingRadius; // a radius
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002356A0", func_002356A0__8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_002356A0", PurgeScriptSpeech__8cBXAudio);
 #ifdef SKIP_ASM
 // Stops the speech and frees its queue.
-void cBXAudio::func_002356A0()
+void cBXAudio::PurgeScriptSpeech()
 {
     if (Unknown6E64) {
-        func_00228D10(1);
+        ClearAndPurge(1);
         Unknown6E64 = 0;
         delete Unknown7DD4;
         Unknown7DD4 = 0;
@@ -23,26 +23,26 @@ void cBXAudio::func_002356A0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002356A0", func_002356F0__8cBXAudioi);
+INCLUDE_ASM("_Unknown/tu_002356A0", QueueScriptLine__8cBXAudioi);
 #ifdef SKIP_ASM
 // Queues a line for no rider; the numbers below 1000 are sounds.
-void cBXAudio::func_002356F0(int line)
+void cBXAudio::QueueScriptLine(int line)
 {
     if (line < 1000) {
         return;
     }
-    func_00235BA8(this, 0, line, 1);
+    SayScriptLine(this, 0, line, 1);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002356A0", func_00235710__8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_002356A0", IsScriptLineReady__8cBXAudio);
 #ifdef SKIP_ASM
-bool cBXAudio::func_00235710()
+bool cBXAudio::IsScriptLineReady()
 {
     if (!Unknown6E64) {
         return 1;
     }
-    int handle = func_00228E10(1);
+    int handle = SPEECH_GetStreamHandle(1);
     if (!STREAM_Requests(handle)) {
         return 1;
     }
@@ -57,11 +57,11 @@ void cBXAudio::func_00235778(int)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002356A0", func_00235780__8cBXAudioP8cBoarderi);
+INCLUDE_ASM("_Unknown/tu_002356A0", PlayScriptEvent__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 // Plays what a rider says or does: below 128 a sound of bank 7, below 256 one of two music events, from 1000 on a line
 // of speech. When there is a speech queue, the lines waiting in it are given the rider's position and started.
-void cBXAudio::func_00235780(cBoarder* rider, int event)
+void cBXAudio::PlayScriptEvent(cBoarder* rider, int event)
 {
     if (!Unknown7DD0) {
         return;
@@ -71,8 +71,8 @@ void cBXAudio::func_00235780(cBoarder* rider, int event)
             SFX_Begin(7, event);
             OPTS_Viewport(GetClosestCamera(rider));
             OPTS_VolControl(GetCurrAppliedVolumePtr(3));
-            OPTS_Radius(D_00343998, -1.0f);
-            OPTS_Position(&rider->Unknown140);
+            OPTS_Radius(gRiderHearingRadius, -1.0f);
+            OPTS_Position(&rider->Position);
             Unknown6E08 = SFX_End();
         } else if (event < 0x100) {
             int musicEvent = event - 0x80;
@@ -83,13 +83,13 @@ void cBXAudio::func_00235780(cBoarder* rider, int event)
             }
         }
     } else if (!Unknown6E64) {
-        func_00235BA8(this, rider, event, 0);
+        SayScriptLine(this, rider, event, 0);
     } else if (Unknown7DD4->Head != Unknown7DD4->Tail) {
         int handle = Pop(Unknown7DD4);
         while (handle != -2) {
             if (handle >= 0) {
-                BANKMONITOR_GetHandle(handle, MONITOR_STREAM)->mPosition = &rider->Unknown140;
-                STREAM_ReleaseHold(func_00228E10(1), handle);
+                BANKMONITOR_GetHandle(handle, MONITOR_STREAM)->mPosition = &rider->Position;
+                STREAM_ReleaseHold(SPEECH_GetStreamHandle(1), handle);
             }
             handle = Pop(Unknown7DD4);
         }
@@ -97,20 +97,20 @@ void cBXAudio::func_00235780(cBoarder* rider, int event)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002356A0", func_00235B70__8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_002356A0", StopAISpeech__8cBXAudio);
 #ifdef SKIP_ASM
 // Stops the rider's sound and the speech.
-void cBXAudio::func_00235B70()
+void cBXAudio::StopAISpeech()
 {
     BANKMONITOR_StopHandle(Unknown6E08, 0.0f, MONITOR_BANK);
-    func_00228D10(1);
+    ClearAndPurge(1);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002356A0", func_00235BA8__FP8cBXAudioP8cBoarderii);
+INCLUDE_ASM("_Unknown/tu_002356A0", SayScriptLine__FP8cBXAudioP8cBoarderii);
 #ifdef SKIP_ASM
 // Starts a line of speech at a rider, or at the first one when the line is queued without a rider.
-void func_00235BA8(cBXAudio* audio, cBoarder* rider, int line, int queue)
+void SayScriptLine(cBXAudio* audio, cBoarder* rider, int line, int queue)
 {
     if (line < 1000) {
         return;
@@ -118,21 +118,21 @@ void func_00235BA8(cBXAudio* audio, cBoarder* rider, int line, int queue)
     func_0022FD00(line);
     t4vect* position = 0;
     if (rider) {
-        position = &rider->Unknown140;
+        position = &rider->Position;
     } else if (queue) {
-        position = &D_00337C58->Unknown730->func_001814A8(0)->Unknown140;
+        position = &cAppMan::TheAppMan->Unknown730->getRider(0)->Position;
     }
     if (queue) {
         audio->func_00228BB0(1, -1);
         audio->Unknown7DD8 = 0;
-        audio->func_00228BD8(1, position, func_00235530, 0, 1500.0f);
+        audio->SPEECH_SetRequest(1, position, StoreScriptHandle, 0, 1500.0f);
         if (!audio->Unknown7DD8) {
             Push(audio->Unknown7DD4, -1);
         }
         Push(audio->Unknown7DD4, -2);
         audio->func_00228BB0(1, 0);
     } else {
-        audio->func_00228BD8(1, position, 0, 0, 1500.0f);
+        audio->SPEECH_SetRequest(1, position, 0, 0, 1500.0f);
     }
 }
 #endif

@@ -36,21 +36,31 @@ class cReplayControlOverlay : public cBackdropOverlay {
 public:
     cReplayControlOverlay();
     virtual ~cReplayControlOverlay();
-    virtual void func_001C0060();
-    virtual void func_001A88F8();
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0048(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
 
-    void func_001EC6E8();
-    void func_001EC728();
-    void func_001ECEA0(); // the panel's texts
+    // Descriptive name: Puts the replay panel at the resting place for its state.
+    void snapPanel();
+    // Descriptive name: Moves the replay panel a step towards the resting place for its state.
+    void slidePanel();
+    // Descriptive name: Draws the text of the replay's state.
+    void drawStateText(); // the panel's texts
     void func_001EDED0(int value);
     void func_001EE660();
     void func_001EE6E8();
-    void func_001ED490();
-    void func_001EDEF0();
+    // Descriptive name: Draws the marks on the replay timeline.
+    void drawTimelineMarks();
+    // Descriptive name: Draws the replay timeline.
+    void drawTimeline();
     void func_001EE720(); // the short list of the buttons, without the replay controls
-    void func_001EEE00(); // the full list of the buttons
+    // Descriptive name: Draws the help for the replay controls.
+    void drawHelp(); // the full list of the buttons
 
     // Declared in the reverse of the order retail keeps their copies in.
     void func_001F07F8() { Unknown49C = true; }
@@ -60,10 +70,12 @@ public:
 
     /* 0x348 */ cFont* Unknown348;
     /* 0x34C */ cFont* Unknown34C;
-    /* 0x350 */ float Unknown350; // the top of the panel, which slides to one of the next two
+    // Descriptive name: The top of the sliding panel.
+    /* 0x350 */ float PanelTop; // the top of the panel, which slides to one of the next two
     /* 0x354 */ float Unknown354;
     /* 0x358 */ float Unknown358;
-    /* 0x35C */ float Unknown35C; // the panel's left, right and width
+    // Descriptive name: The panel's left edge.
+    /* 0x35C */ float PanelLeft; // the panel's left, right and width
     /* 0x360 */ float Unknown360;
     /* 0x364 */ float Unknown364;
     /* 0x368 */ char Unknown368[4];
@@ -73,24 +85,34 @@ public:
     /* 0x378 */ cUnknown1956B0 Unknown378; // what the replay holds
     /* 0x3F0 */ unsigned short Unknown3F0[0x20]; // the title
     /* 0x430 */ cUnknown195440 Unknown430; // the slots the replay is told to follow
-    /* 0x460 */ int Unknown460; // how many ticks the close view covers
-    /* 0x464 */ int Unknown464; // the first of them, before Unknown474 is added
+    // Descriptive name: How many ticks the view covers.
+    /* 0x460 */ int ViewTicks; // how many ticks the close view covers
+    // Descriptive name: The first tick of the view.
+    /* 0x464 */ int ViewStart; // the first of them, before Unknown474 is added
     /* 0x468 */ int Unknown468;
-    /* 0x46C */ int Unknown46C; // the tick a marked part starts at
+    // Descriptive name: The tick at which the marked part starts.
+    /* 0x46C */ int MarkStartTick; // the tick a marked part starts at
     /* 0x470 */ int Unknown470;
     /* 0x474 */ int Unknown474;
-    /* 0x478 */ float Unknown478; // how opaque the message is
+    // Descriptive name: How opaque the message is.
+    /* 0x478 */ float MessageAlpha; // how opaque the message is
     /* 0x47C */ int Unknown47C;
-    /* 0x480 */ int Unknown480; // the message's string id
-    /* 0x484 */ int Unknown484; // the player the replay follows
+    // Descriptive name: The message's text id.
+    /* 0x480 */ int MessageText; // the message's string id
+    // Descriptive name: The player the replay follows.
+    /* 0x484 */ int Player; // the player the replay follows
     /* 0x488 */ int Unknown488;
     /* 0x48C */ int Unknown48C;
-    /* 0x490 */ int Unknown490; // how many frames a repeating button has been held
-    /* 0x494 */ int Unknown494; // that button
+    // Descriptive name: How many frames a repeating button has been held.
+    /* 0x490 */ int RepeatFrames; // how many frames a repeating button has been held
+    // Descriptive name: The button that repeats.
+    /* 0x494 */ int RepeatButton; // that button
     /* 0x498 */ bool Unknown498;
     /* 0x49C */ bool Unknown49C; // the panel is drawn dimmed
-    /* 0x4A0 */ bool Unknown4A0; // a part is being marked
-    /* 0x4A4 */ bool Unknown4A4; // the panel is sliding
+    // Descriptive name: Set while a part is being marked.
+    /* 0x4A0 */ bool Marking; // a part is being marked
+    // Descriptive name: Set while the panel slides.
+    /* 0x4A4 */ bool PanelMoving; // the panel is sliding
     /* 0x4A8 */ bool Unknown4A8;
 };
 
@@ -100,32 +122,48 @@ class cReplayOverlay : public cSaveOverlay {
 public:
     cReplayOverlay();
     virtual ~cReplayOverlay() {}
-    virtual cReplayOverlay* func_001C01E0() { return this; }
-    void func_001F0590(int value) { Unknown440 = value; }
+    // Descriptive name: Returns the overlay itself if it's the replay overlay, else 0.
+    virtual cReplayOverlay* getReplayOverlay() { return this; }
+    void func_001F0590(int value) { NextOverlay = value; }
     void func_001F0588() { func_001A8668(); }
-    void func_001F0580() { func_001A8658(); }
-    void func_001F0578() { func_001A8648(); }
-    virtual int func_001D3B00() { return func_001A8688(-1); }
+    void func_001F0580() { playBackSound(); }
+    void func_001F0578() { playMoveSound(); }
+    // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
+    virtual int getInput() { return getPressed(-1); }
     virtual void callbackWriteEnd();
     virtual void func_001D3AE0();
     virtual int callbackWriteUpdate(int remaining);
-    virtual void func_001D3AF8();
-    virtual void func_001A88F8();
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0048(int arg);
-    virtual void func_001C0060();
+    // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
+    virtual void callbackWriteStart();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
 
-    void func_001EF990(int state); // changes Unknown438 and does what goes with it
+    // Descriptive name: Sets the state of the replay overlay.
+    void setState(int state); // changes Unknown438 and does what goes with it
     void func_001EFDB0(int pad);
-    void func_001EFEF0();
-    void func_001F00C8();
-    void func_001F01E8();
+    // Descriptive name: Handles the input in the replay menu.
+    void updateMenu();
+    // Descriptive name: Handles the answer to the question whether to quit the replay.
+    void updateQuitMessage();
+    // Descriptive name: Draws the replay menu.
+    void drawReplayMenu();
 
-    /* 0x438 */ int Unknown438; // 0 saving, 1 playing, 2 the menu, 4 asking whether to leave, 5 leaving
-    /* 0x43C */ int Unknown43C; // the selected line of the menu
-    /* 0x440 */ int Unknown440; // the overlay to open afterwards, -1 for none
-    /* 0x444 */ cBoarder* Unknown444; // the rider the camera goes back to
-    /* 0x448 */ int Unknown448; // the player the replay follows
+    // Descriptive name: What the overlay does: 0 saving, 1 playing, 2 menu, 4 asking to leave, 5 leaving.
+    /* 0x438 */ int OverlayState; // 0 saving, 1 playing, 2 the menu, 4 asking whether to leave, 5 leaving
+    // Descriptive name: The selected line of the menu.
+    /* 0x43C */ int SelectedLine; // the selected line of the menu
+    // Descriptive name: The overlay to open afterwards, -1 for none.
+    /* 0x440 */ int NextOverlay; // the overlay to open afterwards, -1 for none
+    // Descriptive name: The rider the camera goes back to.
+    /* 0x444 */ cBoarder* PreviousRider; // the rider the camera goes back to
+    // Descriptive name: The player the replay follows.
+    /* 0x448 */ int Player; // the player the replay follows
 };
 
 #endif /* UI_REPLAYOVERLAY_H */

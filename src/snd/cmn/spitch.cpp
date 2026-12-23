@@ -15,7 +15,7 @@ int SNDpitchmult(int handle, int pitch)
     if (voice >= 0) {
         key = -1;
         while (iSNDpatchkey(voice, &key)) {
-            CHANPUB* chan = &D_00350FB8.chan[key];
+            CHANPUB* chan = &sndgs.chan[key];
 
             if (chan->progpitch == pitch) {
                 return 0;

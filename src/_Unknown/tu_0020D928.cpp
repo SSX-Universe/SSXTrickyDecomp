@@ -31,9 +31,10 @@ int func_0020D928(int curve, int input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0020D928", func_0020D9F0__Fi);
+INCLUDE_ASM("_Unknown/tu_0020D928", GetVolumeControl__Fi);
 #ifdef SKIP_ASM
-int func_0020D9F0(int value)
+// Descriptive name: Returns the volume control that a kind of stream uses.
+int GetVolumeControl(int value)
 {
     int control = 5;
     switch (value) {

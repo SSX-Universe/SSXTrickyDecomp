@@ -25,8 +25,10 @@ class cAIUnknown3E8;
 // control classes have cRider: the pointer to the shared rider comes after the class's own state. The offsets in the
 // comments are the ones in the class; the handler's offset of each is in its type-info record at 0x3677D8.
 
-tquat func_001230F0(const tquat& a, const tquat& b); // the product a * b, as func_00102E80
-t3Vector func_00123208(const t3vect& v, float scale);
+// Descriptive name: the product of two rotations.
+tquat multiplyQuat(const tquat& a, const tquat& b); // the product a * b, as multiplyQuats
+// Descriptive name: a vector times a number.
+t3Vector scaled(const t3vect& v, float scale);
 
 // The saved states. Each derives from cReplayRecordHeader (their type info).
 class cAirMotionState : public cReplayRecordHeader {
@@ -77,7 +79,7 @@ public:
 
 class cCruiseControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ float Unknown08; // the seconds since func_001033D0 last had something to do
+    /* 0x08 */ float Unknown08; // the seconds since lookBehind last had something to do
     /* 0x0C */ float Unknown0C; // the same for func_00103660
     /* 0x10 */ int Unknown10;
 };
@@ -144,7 +146,7 @@ public:
     /* 0x28 */ float Unknown28;
     /* 0x2C */ float Unknown76C; // how fast he turns, in radians a second; its handler offset, as the rider has an Unknown2C
     /* 0x30 */ float Unknown770; // how fast he flips; its handler offset
-    /* 0x34 */ float Unknown34; // the angle about Unknown40 (func_0011DB00)
+    /* 0x34 */ float Unknown34; // the angle about Unknown40 (getAirTurn)
     /* 0x38 */ char Unknown38[8];
     /* 0x40 */ t4Vector Unknown40;
     /* 0x50 */ float Unknown50;
@@ -236,11 +238,15 @@ public:
     cBoarderRender();
     virtual ~cBoarderRender();
     virtual void update();
-    void func_00135EB8();
-    void func_00136148();
-    void func_00136370();
-    void func_00136C48(tBoarderRenderMatrix* out);
-    void func_00136E38(tBoarderRenderMatrix* out);
+    // Descriptive name: takes the light at the rider from the world: the ambient colour, three lights and their sum.
+    void updateLights();
+    // Descriptive name: adds a point to the streamers behind the hands and the board, or takes one away.
+    void updateStreamers();
+    void updateLOD();
+    // Descriptive name: the points past both hands and at both elbows, for the streamer.
+    void getHandPoints(tBoarderRenderMatrix* out);
+    // Descriptive name: the four points of the board's streamer.
+    void getBoardPoints(tBoarderRenderMatrix* out);
 
     /* 0x000 */ // cBoarder virtual base pointer
     /* 0x004 */ int Unknown004;
@@ -268,7 +274,9 @@ inline t4Vector scaled(const t4Vector& v, float scale) { return scale * v; }
 // Handler offset 0x480 (motion state 1). Size 0x30.
 class cAirMotion : virtual public cBoarder, private cAirMotionState {
 public:
-    void func_00109308(float turn, float lean, float fall);
+    // Descriptive name: starts the landing: the animation goes by how far the rider is turned and leans, and by how
+    // fast he falls.
+    void playLandAnim(float turn, float lean, float fall);
     void gainFocus(int previous);
     void loseFocus(int next);
     void resolve();
@@ -308,7 +316,7 @@ public:
 };
 
 // 0x4F0 (motion state 5). Size 0x100.
-// Retail has cWipeoutMotionState as a private base (its type info), but cBoarder::func_0011D830 and
+// Retail has cWipeoutMotionState as a private base (its type info), but cBoarder::flagEventWipeout and
 // cBXAudio::HandleWipeoutSlide use the state from outside, and how retail lets them isn't known.
 class cWipeOutMotion : virtual public cBoarder, public cWipeoutMotionState {
 public:
@@ -317,17 +325,27 @@ public:
     void resolve();
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
-    t4Vector func_0010D6F8(); // gives the body the rider's mass, and returns the centre of it
-    void func_0010DAD8(); // gives the body the rider's place and motion
+    // Descriptive name: gives the body the rider's mass and inertia, and returns the centre of it.
+    t4Vector setupMass(); // gives the body the rider's mass, and returns the centre of it
+    // Descriptive name: gives the body the rider's place and motion.
+    void setupBody(); // gives the body the rider's place and motion
     void func_0010EBC8(cBoarder* rider); // does nothing
-    void func_0010EBD0(cControllerNode* node);
-    void func_0010ED68(cRollerNode* roller);
-    void func_0010F178();
-    void func_0010F9A0(); // starts the animation for the way he falls
-    void func_0010DCA8(float time, tIntersectInfo* info); // moves the body, and the rider with it
-    void func_0010E190(float time, tIntersectInfo* result); // moves the body out of what it hits
-    float func_0010FC88(const tAIUnknown24* surface, float depth, float depthSpeed);
-    bool func_0010FD58(); // looks for the ground under the body
+    // Descriptive name: bounces the body off an object that a controller node drives, and lets the node react.
+    void hitNode(cControllerNode* node);
+    // Descriptive name: bounces the body and a roller off each other, and sets the roller off.
+    void hitRoller(cRollerNode* roller);
+    // Descriptive name: starts the animation for getting up, by how the rider lies to the point he is to face.
+    void playGetUpAnim();
+    // Descriptive name: starts the animation for the way the rider falls.
+    void playFallAnim(); // starts the animation for the way he falls
+    // Descriptive name: moves the body, and the rider with it.
+    void stepBody(float time, tIntersectInfo* info); // moves the body, and the rider with it
+    // Descriptive name: moves the body out of the ground and off the objects it hits.
+    void resolveBody(float time, tIntersectInfo* result); // moves the body out of what it hits
+    // Descriptive name: the snow's push on the body at a depth.
+    float getSnowForce(const tAIUnknown24* surface, float depth, float depthSpeed);
+    // Descriptive name: looks for the ground under the body and keeps its surface, normal and height.
+    bool findGround(); // looks for the ground under the body
     /* 0x64 */ char Unknown64[0xC];
     /* 0x70 */ cRigidBody Unknown70; // the body that tumbles
 };
@@ -373,9 +391,11 @@ public:
     void update(const tControlCmd& cmd);
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
-    void func_001033D0();
+    // Descriptive name: once a second, turns the head to a rider close behind.
+    void lookBehind();
     void func_00103660();
-    void func_00103B88();
+    // Descriptive name: now and then, moves the arms while the rider leans far into a turn.
+    void playLeanAnim();
 };
 
 // 0x650 (control state 4). Size 0x10.
@@ -492,8 +512,10 @@ public:
     void update(const tControlCmd& cmd);
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
-    void func_001055F0();
-    void func_00105A60(float target, int flip, tBoarderValue* value, float rate);
+    // Descriptive name: starts the animation for the direction of the prewind.
+    void playPrewindAnim();
+    // Descriptive name: moves one of the two prewind values towards its target, faster for a better rider.
+    void slidePrewind(float target, int flip, tBoarderValue* value, float rate);
 };
 
 // 0x720 (control state 15). Size 0x20.
@@ -504,9 +526,12 @@ public:
     void update(const tControlCmd& cmd);
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
-    void func_00107628();
-    void func_00107730(int arg);
-    void func_00107FC8();
+    // Descriptive name: starts the animation for the way the rider now stands on the rail, when a turn is done.
+    void updateTurn();
+    // Descriptive name: turns the rider a quarter on the rail to one side, with its animation.
+    void turnOnRail(int arg);
+    // Descriptive name: turns the rider's front to his back: flips him, his heading and his stick values.
+    void changeFakie();
 };
 
 // 0x740 (control state 16). Size 0x80.
@@ -518,7 +543,8 @@ public:
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     void func_00102800();
-    int func_00102158(const tControlCmd& cmd);
+    // Descriptive name: starts a spin during a grab in the direction of the stick, if there is one.
+    int startGrabSpin(const tControlCmd& cmd);
 };
 
 // 0x7C0 (control state 17). Size 0x10.
@@ -587,25 +613,33 @@ public:
     cBoarderHandler(short bucket = 0);
     virtual ~cBoarderHandler();
     virtual void update();
-    virtual void func_0017DF00();
+    virtual void render();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
-    void func_0011C648(int state);
-    void func_0011C7D8(int state);
-    void func_0011C6B0(int next);
-    void func_0011C710(int previous);
-    void func_0011C840(int next);
-    void func_0011C8E8(int previous);
-    void func_0011C770();
-    void func_0011C9A0(const tControlCmd& cmd);
-    void func_001364D0();
-    void func_00136E70(const t4Vector& position, const t4Vector& a, const t4Vector& b);
-    void func_00136E90(float speed);
-    tBoarderRenderVector* func_00136FF0(int index);
-    tBoarderRenderVector* func_00137000(int index);
-    tBoarderRenderVector* func_00137010();
-    tBoarderRenderVector* func_00137018();
-    void func_00137020();
+    void _setMotionState(int state);
+    void _setControlState(int state);
+    void loseMotionState(int next);
+    void gainMotionState(int previous);
+    void loseControlState(int next);
+    void gainControlState(int previous);
+    void resolveMotion();
+    void updateControl(const tControlCmd& cmd);
+    // Descriptive name: draws what goes with the rider: the trails, the displays above him and his shadow.
+    void renderEffects();
+    // Descriptive name: hands a trail to the rider's sprays.
+    void addTrail(const t4Vector& position, const t4Vector& a, const t4Vector& b);
+    // Descriptive name: hands a landing to the rider's sprays.
+    void addLanding(float speed);
+    // Descriptive name: the direction of one of the rider's lights.
+    tBoarderRenderVector* getLightDirection(int index);
+    // Descriptive name: the colour of one of the rider's lights.
+    tBoarderRenderVector* getLightColour(int index);
+    // Descriptive name: the ambient colour at the rider.
+    tBoarderRenderVector* getAmbient();
+    // Descriptive name: the sum of the lights at the rider.
+    tBoarderRenderVector* getTotalLight();
+    // Descriptive name: clears both streamers.
+    void clearStreamers();
 };
 
 void func_00106DC0(cBoarder* rider); // empty

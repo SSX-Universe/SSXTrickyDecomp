@@ -19,77 +19,135 @@ class cFE3DState : public cListNode {
 public:
     cFE3DState();
     virtual ~cFE3DState();
-    int func_002764D8() { return Unknown10; }
-    int func_002764C8() { return Unknown10 == 2; }
-    int func_002764B8() { return Unknown10 == 5; }
-    virtual void func_002747B0();
-    virtual void func_00274878();
-    virtual void func_002749F0();
-    virtual void func_002764A8() { Unknown10 = 2; }
-    virtual void func_00274B48();
-    virtual void func_00274BE0();
-    virtual void func_00274C78();
-    virtual cFE3DState* func_002764A0() { return 0; }
-    void func_00276498(int value) { Unknown18 = value; }
-    void func_00276490(int value) { Unknown1C = value; }
-    int func_00276488() { return Unknown1C; }
-    void func_00276480(int value) { Unknown20 = value; }
-    void func_00276478(int value) { Unknown24 = value; }
-    void func_00276470(int value) { Unknown28 = value; }
-    int func_00276468() { return Unknown28; }
-    virtual void func_00276460() {}
-    void func_00276458(char value) { Unknown2C = value; }
-    char func_00276450() { return Unknown2C; }
-    void func_00276448(char value) { Unknown2D = value; }
-    char func_00276440() { return Unknown2D; }
-    void func_00276438() { Unknown2D = 0; }
-    virtual void func_002717E8();
-    virtual int func_00276430() { return 0xF; }
-    virtual void func_00274DF0(cFE3DState* other);
-    virtual void func_00274EC0(cFE3DState* other);
-    virtual void func_00274F18();
-    virtual void func_00275148();
-    virtual void func_00276428() {}
-    virtual void func_00276420() {}
-    virtual void func_00276418() {}
-    void func_00276410(char value) { Unknown2E = value; }
-    char func_00276408() { return Unknown2E; }
-    cFE3DWidget* func_00276400() { return Unknown30; }
-    void func_002763F8(cFE3DWidget* widget) { Unknown34->func_002ABC60(widget); }
-    void func_002763F0(cFE3DWidget* widget) { Unknown34->func_002ABC68(widget); }
-    cFE3DGroup* func_002763E8() { return Unknown34; }
-    cFE3DWidget* func_002763E0() { return Unknown38; }
-    cFE3DMenu* func_002763D8() { return Unknown3C; }
-    cFE3DWidget* func_002763D0() { return Unknown40; }
-    cFE3DWidget* func_002763C8() { return Unknown44; }
-    cFE3DWidget* func_002763C0() { return Unknown4C; }
+    // Descriptive name: Returns what the screen is doing: opening, open, closing or done.
+    int getPhase() { return Unknown10; }
+    // Descriptive name: Whether the screen is open (phase 2).
+    int isOpen() { return Unknown10 == 2; }
+    // Descriptive name: Whether the screen has done its closing (phase 5).
+    int isDone() { return Unknown10 == 5; }
+    // Descriptive name: Starts moving the panels in.
+    virtual void startOpening();
+    // Descriptive name: Starts the way back: fades if asked to and moves the panels out.
+    virtual void startClosingBack();
+    // Descriptive name: Starts the way to the next screen: fades if asked to and moves the panels out.
+    virtual void startClosingForward();
+    // Descriptive name: Marks the screen as open.
+    virtual void markOpen() { Unknown10 = 2; }
+    // Descriptive name: Ends the closing: goes back to the screen before, or creates the next one.
+    virtual void finishClosing();
+    // Descriptive name: Ends the opening or closing at once.
+    virtual void skipTransition();
+    // Descriptive name: Goes on to the next step when the panels have stopped moving.
+    virtual void updateTransition();
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    virtual cFE3DState* createNextState() { return 0; }
+    // Descriptive name: Stores whether key 0x61 opens the options.
+    void setOptionsAllowed(int value) { Unknown18 = value; }
+    // Descriptive name: Stores whether the player can go back from the screen.
+    void setBackAllowed(int value) { Unknown1C = value; }
+    // Descriptive name: Whether the player can go back from the screen.
+    int isBackAllowed() { return Unknown1C; }
+    // Descriptive name: Stores the kind of fade on the way back.
+    void setBackFade(int value) { Unknown20 = value; }
+    // Descriptive name: Stores the kind of fade on the way to the next screen.
+    void setForwardFade(int value) { Unknown24 = value; }
+    // Descriptive name: Stores whether select may rush the camera script.
+    void setCameraSkippable(int value) { Unknown28 = value; }
+    // Descriptive name: Whether select may rush the camera script.
+    int isCameraSkippable() { return Unknown28; }
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen() {}
+    // Descriptive name: Stores the number of the pad that selected the character, counted from 1.
+    void setCurrentCtrl(char value) { Unknown2C = value; }
+    // Descriptive name: Returns the number of the pad that selected the character, counted from 1.
+    char getCurrentCtrl() { return Unknown2C; }
+    // Descriptive name: Stores the mask of the pads that the screen listens to, one bit each.
+    void setAllCtrlBits(char value) { Unknown2D = value; }
+    // Descriptive name: Returns the mask of the pads that the screen listens to, one bit each.
+    char getCtrlBitMask() { return Unknown2D; }
+    // Descriptive name: Takes all pads out of the mask.
+    void clearAllCtrlBits() { Unknown2D = 0; }
+    // Descriptive name: Called when the state is popped; deletes the widgets.
+    virtual void onDestroyScreen();
+    // Descriptive name: Returns the number of the kind of screen.
+    virtual int getStateType() { return 0xF; }
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    virtual void onGainFocus(cFE3DState* other);
+    // Descriptive name: Called with the other state when this one stops being the top of the stack.
+    virtual void onLoseFocus(cFE3DState* other);
+    // Descriptive name: Lays out all of the screen's widgets.
+    virtual void formatWidgets();
+    // Descriptive name: Called every frame on the top state by the stack's update.
+    virtual void onUpdate();
+    // Descriptive name: Called when the screen starts to close on the way back.
+    virtual void onStartClosingBack() {}
+    // Descriptive name: Called when the opening has ended.
+    virtual void onOpened() {}
+    // Descriptive name: Called when the closing on the way to the next screen has ended.
+    virtual void onClosedForward() {}
+    // Descriptive name: Stores the player that the screen is for, counted from 0.
+    void setUserNum(char value) { Unknown2E = value; }
+    // Descriptive name: Returns the player that the screen is for, counted from 0.
+    char getUserNum() { return Unknown2E; }
+    // Descriptive name: Returns the widget with the focus.
+    cFE3DWidget* getFocusedWidget() { return Unknown30; }
+    // Descriptive name: Adds a widget to the front of the screen's group.
+    void addWidgetToFront(cFE3DWidget* widget) { Unknown34->addToFront(widget); }
+    // Descriptive name: Adds a widget to the end of the screen's group.
+    void addWidgetToEnd(cFE3DWidget* widget) { Unknown34->addToEnd(widget); }
+    // Descriptive name: Returns the group that holds all of the screen's widgets.
+    cFE3DGroup* getRootGroup() { return Unknown34; }
+    // Descriptive name: Returns the panel that holds the menu.
+    cFE3DWidget* getMenuPanel() { return Unknown38; }
+    // Descriptive name: Returns the screen's menu.
+    cFE3DMenu* getMenu() { return Unknown3C; }
+    // Descriptive name: Returns the panel with the title.
+    cFE3DWidget* getTitlePanel() { return Unknown40; }
+    // Descriptive name: Returns the panel that comes in from the bottom.
+    cFE3DWidget* getBottomPanel() { return Unknown44; }
+    // Descriptive name: Returns the widget that shows the help text.
+    cFE3DWidget* getHelpText() { return Unknown4C; }
     void func_002763B8(int value) { Unknown50 = value; }
-    virtual void func_00275888(cFE3DWidget* widget); // slots 21 and 26 take the widget that caused the event
-    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002763B0(const int* message) {}
-    virtual void func_002763A8(cFE3DWidget* widget) {}
-    virtual void func_002763A0(cFE3DWidget* widget) {}
-    virtual void func_002759A0(cFE3DWidget* widget);
+    // Descriptive name: Called when the player goes back from a widget.
+    virtual void onBack(cFE3DWidget* widget); // slots 21 and 26 take the widget that caused the event
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    virtual void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called with the progress bar whose value the player changed.
+    virtual void onValueChange(const int* message) {}
+    // Descriptive name: Called when the player presses key 0x63 on a menu entry.
+    virtual void onKeyC(cFE3DWidget* widget) {}
+    // Descriptive name: Called when the player presses key 0x61 on a menu entry.
+    virtual void onKeyA(cFE3DWidget* widget) {}
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
 
     // Build the screen's title and menu; the mask picks the menu entries that are enabled.
     void func_00274208(float y, int titleId, int mask);
     void func_00274278(float y, int titleId, int mask);
     void func_002742E8();
-    void func_002718F0(int mask); // enables the menu entries whose ID bits are in the mask
+    // Descriptive name: Enables the command buttons whose bits are in the mask.
+    void enableButtons(int mask); // enables the menu entries whose ID bits are in the mask
     void func_002719C0(int mask, cFE3DWidget* parent);
     void func_002720F8(int titleId, int mask, int duration);
     void func_00273F18(float y, int duration);
     void func_00274000(cFE3DWidget* parent);
     void func_00274108(cFE3DWidget* parent);
     void func_002755E8(float y);
-    void func_00275468(cFE3DWidget* widget);
+    // Descriptive name: Moves the focus to a widget, or away from the old one for 0.
+    void setFocusedWidget(cFE3DWidget* widget);
     int func_002754D8();
-    void func_00275760(int id);
-    tOverlayRecord* func_002759C8(int index); // a picture
-    cListNode* func_00271848(int id);
-    int func_00271868(char bit);
-    void func_00271888(char bit);
-    void func_002718C0(char bit);
+    // Descriptive name: Sets the text of the title panel and fits the panel to it.
+    void setTitle(int id);
+    // Descriptive name: Returns the overlay picture with the index.
+    tOverlayRecord* getOverlay(int index); // a picture
+    // Descriptive name: Returns the command button with the ID.
+    cListNode* getButton(int id);
+    // Descriptive name: Whether the state listens to a pad.
+    int isCtrlBitSet(char bit);
+    // Descriptive name: SSX 3 (descriptive), ui/uistate.h: adds one pad to the mask, or all pads for a negative number.
+    void setCtrlBitsByCtrlIndex(char bit);
+    // Descriptive name: SSX 3 (descriptive), ui/uistate.h: takes one pad out of the mask.
+    void clearCtrlBits(char bit);
     bool isUnknown10(int value) { return Unknown10 == value; }
 
     /* 0x10 */ int Unknown10; // what the screen is doing: 0 opening, 1 and 3 closing, 2 open, 4 waiting for the camera, 5 done

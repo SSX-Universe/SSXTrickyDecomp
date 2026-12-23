@@ -6,17 +6,17 @@
 
 INCLUDE_ASM("snd/cmn/spantoaz", SNDI_pantoazimuth__Fi);
 #ifdef SKIP_ASM
-extern unsigned short D_00351998[];
+extern unsigned short sndpantoazimuthtab[];
 
 int SNDI_pantoazimuth(int index)
 {
-    return D_00351998[index];
+    return sndpantoazimuthtab[index];
 }
 #endif
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-unsigned short D_00351998[128] = {
+unsigned short sndpantoazimuthtab[128] = {
     0xC000, 0xC007, 0xC016, 0xC02F, 0xC052, 0xC07E, 0xC0B5, 0xC0F5,
     0xC13F, 0xC192, 0xC1EF, 0xC256, 0xC2C6, 0xC340, 0xC3C3, 0xC44F,
     0xC4E4, 0xC583, 0xC62A, 0xC6DB, 0xC794, 0xC856, 0xC921, 0xC9F4,

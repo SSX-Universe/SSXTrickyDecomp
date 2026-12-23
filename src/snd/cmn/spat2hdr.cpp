@@ -126,10 +126,10 @@ void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SN
     }
     attr->rendermode = flags;
     for (ch = format->channels - 1; ch >= 0; ch--) {
-        if (D_00350FB8.sso.set.outputchannels == 2 && format->channels == 2) {
+        if (sndgs.sso.set.outputchannels == 2 && format->channels == 2) {
             vals[ch] = 0;
         }
-        attr->azimuth[ch] = D_00350FB8.srcchancfg3d[format->channels - 1][ch] + vals[ch];
+        attr->azimuth[ch] = sndgs.srcchancfg3d[format->channels - 1][ch] + vals[ch];
         if (attr->rendermode & 4) {
             desc->psamples[ch] = static_cast<char*>(bank) + reinterpret_cast<int>(desc->psamples[ch]);
         }

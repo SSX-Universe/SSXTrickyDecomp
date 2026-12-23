@@ -12,7 +12,7 @@ struct tSphTreeInfo;
 bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
 
 // Run-length encodes len bytes of in into out; returns the encoded size.
-int func_00239960(unsigned char* out, unsigned char* in, int len, int minRun);
+int sphTreeRLE(unsigned char* out, unsigned char* in, int len, int minRun);
 // Unpacks a run-length encoded tree into dest; returns the unpacked size.
 int sphTreeUnRLE(unsigned char* dest, unsigned char* src);
 
@@ -58,7 +58,8 @@ public:
     void TransformRel(const t4Matrix& matrix);
     void func_00239D60(const t4Matrix& matrix); // SSX 3's TransformAbs
     void AddOffset(const t4Vector& offset);
-    void func_00239D18(const t4Vector& offset); // SSX 3's MoveOffset
+    // Descriptive name: Moves the transformed centre of the tree by the offset.
+    void addOffset(const t4Vector& offset); // SSX 3's MoveOffset
     bool IsSphereCollision(const t4Vector& center, float radius, t4Vector& hitPos, t4Vector& hitNorm);
     bool IsTreeCollision(SphereTree& other, t4Vector& hitPos, t4Vector& hitNorm);
     bool IsPlaneCollision(const t4Vector& plane, t4Vector& hitPos, t4Vector& hitNorm);

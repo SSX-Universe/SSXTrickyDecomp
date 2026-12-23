@@ -331,11 +331,11 @@ tNodeEffect::tNodeEffect()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D50B0", func_001D8490__11tNodeEffectRC8t4MatrixPC13tParticleData);
+INCLUDE_ASM("_Unknown/tu_001D50B0", init__11tNodeEffectRC8t4MatrixPC13tParticleData);
 #ifdef SKIP_ASM
 // Sets the effect up from a particle effect's data, in the space of transform. A negative duration plays forever and
 // starts at the longest life.
-void tNodeEffect::func_001D8490(const t4Matrix& transform, const tParticleData* data)
+void tNodeEffect::init(const t4Matrix& transform, const tParticleData* data)
 {
     TextureId = data->TextureId;
     BlendMode = data->BlendMode;
@@ -392,10 +392,10 @@ tNodeEffect::~tNodeEffect()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D50B0", func_001D8B20__11tNodeEffect);
+INCLUDE_ASM("_Unknown/tu_001D50B0", update__11tNodeEffect);
 #ifdef SKIP_ASM
 // Moves the particles on a sixtieth of a second; a negative duration never runs out.
-void tNodeEffect::func_001D8B20()
+void tNodeEffect::update()
 {
     if (Unknown00 == 0.0f) {
         return;
@@ -412,25 +412,25 @@ void tNodeEffect::func_001D8B20()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D50B0", func_001D8BC8__11tNodeEffect);
+INCLUDE_ASM("_Unknown/tu_001D50B0", render__11tNodeEffect);
 #ifdef SKIP_ASM
 // Draws the emitter unless its bounds are outside the view (SSX 3's cStaticEmitter::render).
-void tNodeEffect::func_001D8BC8()
+void tNodeEffect::render()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    if (graphics->func_001E1B10(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    if (graphics->ClipBoxToView(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
         return;
     }
     // Looked up before the calls below, as in retail, which works the index out before it forms the table's address
     // (written as an index: 87.6%).
     int blendMode = *(D_00392CF8 + bracket(0, BlendMode, 10));
-    graphics->func_001E94E8(1);
-    graphics->func_001E9478(0, 0, 0.08f);
-    graphics->func_001E9418(blendMode);
-    graphics->SetTexture(D_00337C58->Unknown30->Textures[TextureId], 0);
+    graphics->SetDepthMask(1);
+    graphics->SetPixelTest(0, 0, 0.08f);
+    graphics->SetBlendMode(blendMode);
+    graphics->SetTexture(cAppMan::TheAppMan->Unknown30->Textures[TextureId], 0);
     graphics->RenderParticleEmitter(Emitter);
-    graphics->func_001E9478(0, 2, 0.08f);
-    graphics->func_001E94E8(0);
+    graphics->SetPixelTest(0, 2, 0.08f);
+    graphics->SetDepthMask(0);
 }
 #endif
 

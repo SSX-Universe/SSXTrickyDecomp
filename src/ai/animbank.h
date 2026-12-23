@@ -4,15 +4,19 @@
 #include "ai/asyncbigfile.h"
 #include "math/vector.h"
 
-// Named by the allocation tag of its buffer, "AnimMemBank" (0x378FA0, in func_00157DA0).
+// Named by the allocation tag of its buffer, "AnimMemBank" (0x378FA0, in init).
 class tAnimMemBank {
 public:
     tAnimMemBank();
     ~tAnimMemBank();
-    void func_00157DA0(int size);
-    void func_00157D68();
-    char* func_00157E68(int size);
-    void func_00157EA8();
+    // Descriptive name: takes memory for animations of this size.
+    void init(int size);
+    // Descriptive name: frees the bank's memory.
+    void purge();
+    // Descriptive name: gives the next block of the bank, rounded up to 128 bytes.
+    char* allocate(int size);
+    // Descriptive name: makes the whole bank free again.
+    void reset();
 
     /* 0x00 */ char* Buffer;
     /* 0x04 */ char* Next;
@@ -35,7 +39,7 @@ struct tSequenceFrames {
 // A joint of a skeleton (descriptive name). Size 0x54.
 struct tAnimJoint {
     /* 0x00 */ char Unknown00[0x10];
-    /* 0x10 */ short Unknown10; // the part ID of the model part its parent is in (func_00206818)
+    /* 0x10 */ short Unknown10; // the part ID of the model part its parent is in (copyBones)
     /* 0x12 */ short Unknown12; // its parent's number in that part, -1 for none
     /* 0x14 */ unsigned short Flags; // descriptive name: 1 and 2 each add three tracks
     /* 0x16 */ short Unknown16; // the joint it takes the tracks of when the animation is played mirrored
@@ -50,17 +54,22 @@ struct tAnimJoint {
 struct tAnimTrack {
     /* 0x0 */ const char* Data;
 
-    float func_00157ED8(float time);
-    float func_00158030(const unsigned char* data, float time);
+    // Descriptive name: the track's value at a time.
+    float getValue(float time);
+    // Descriptive name: the value of one segment of a track at a time.
+    float getSegmentValue(const unsigned char* data, float time);
 };
 
 // descriptive name
 class tSequenceAnim {
 public:
     tSequenceAnim();
-    void func_001598E8(tSequenceFrames* frames, char* first, char* second);
-    void func_00159910(const tAnimJoint* joints, int count);
-    void func_00159A80();
+    // Descriptive name: points the animation at its frames and tracks.
+    void setData(tSequenceFrames* frames, char* first, char* second);
+    // Descriptive name: finds the track of each joint's values.
+    void setupTracks(const tAnimJoint* joints, int count);
+    // Descriptive name: deletes the animation and its parts.
+    void destroy();
 
     /* 0x000 */ int AnimIndex;
     /* 0x004 */ int BankIndex;
@@ -107,18 +116,29 @@ public:
         Second = 0;
         Request = -1;
     }
-    ~tAnimBankEntry() { func_00158AF0(); }
-    void func_001586C0(int anim, t4Vector& position);
-    float func_00158798(int anim, int mark);
-    int func_001587E8(int anim, int index);
-    void func_00158818(int anim, int index, int value);
-    tSequenceAnim* func_00158868(int anim);
-    void func_00158908(int index);
-    void func_001589B8(cAsyncBigFile* file, int index);
-    int func_00158A30(cAsyncBigFile* file);
-    void func_00158AF0();
-    void func_00158B10(tAnimKey* key);
-    void func_00158C10(char* data);
+    ~tAnimBankEntry() { reset(); }
+    // Descriptive name: where the first joint of an animation is at its start.
+    void getPosition(int anim, t4Vector& position);
+    // Descriptive name: when a mark of an animation comes, as a share of its length.
+    float getMarkTime(int anim, int mark);
+    // Descriptive name: the frame of a sound mark, -1 if there is none.
+    int getSoundMark(int anim, int index);
+    // Descriptive name: sets one of the sounds or marks of an animation, -1 for none.
+    void setSoundMark(int anim, int index, int value);
+    // Descriptive name: makes the object that plays an animation of the bank.
+    tSequenceAnim* createAnim(int anim);
+    // Descriptive name: loads the bank's file and unpacks it.
+    void load(int index);
+    // Descriptive name: asks for the bank's file.
+    void startLoad(cAsyncBigFile* file, int index);
+    // Descriptive name: whether the bank's file is there.
+    int updateLoad(cAsyncBigFile* file);
+    // Descriptive name: forgets the bank's data.
+    void reset();
+    // Descriptive name: enters the bank's animations in the table of keys, by the hash of their names.
+    void mapNames(tAnimKey* key);
+    // Descriptive name: finds the parts of a loaded bank.
+    void setData(char* data);
 
     /* 0x00 */ tAnimMemBank* Bank;
     /* 0x04 */ tAnimFileHeader* Header;
@@ -132,23 +152,34 @@ public:
 class cAIUnknown3211A8 {
 public:
     cAIUnknown3211A8();
-    void func_00158CC8();
-    void func_00158D18(int size);
-    tAnimKey func_00158D68(int index);
-    tSequenceAnim* func_00158DC0(tAnimKey key);
-    void func_00158EA0(int mode, int immediate, int* list, int count);
-    int func_00158FC0();
+    // Descriptive name: frees the animations' memory.
+    void purge();
+    // Descriptive name: takes memory for the animations of all banks.
+    void init(int size);
+    // Descriptive name: the bank and the number of an animation.
+    tAnimKey getKey(int index);
+    // Descriptive name: makes the object that plays an animation, with one for each of its parts.
+    tSequenceAnim* createAnim(tAnimKey key);
+    // Descriptive name: loads the banks a part of the game needs, at once or in the background.
+    void loadMode(int mode, int immediate, int* list, int count);
+    // Descriptive name: whether every bank asked for has been loaded.
+    int isLoaded();
     // Descriptive names: retail inlines these. It copies the key before each call, as an argument passed by value.
-    float getMarkTime(tAnimKey key, int mark) { return Entries[key.Bank].func_00158798(key.Anim, mark); }
-    int getMark(tAnimKey key, int index) { return Entries[key.Bank].func_001587E8(key.Anim, index); }
-    void setMark(tAnimKey key, int index, int value) { Entries[key.Bank].func_00158818(key.Anim, index, value); }
-    void getPosition(tAnimKey key, t4Vector& position) { Entries[key.Bank].func_001586C0(key.Anim, position); }
-    void func_00159070();
+    float getMarkTime(tAnimKey key, int mark) { return Entries[key.Bank].getMarkTime(key.Anim, mark); }
+    int getMark(tAnimKey key, int index) { return Entries[key.Bank].getSoundMark(key.Anim, index); }
+    void setMark(tAnimKey key, int index, int value) { Entries[key.Bank].setSoundMark(key.Anim, index, value); }
+    void getPosition(tAnimKey key, t4Vector& position) { Entries[key.Bank].getPosition(key.Anim, position); }
+    // Descriptive name: forgets every bank.
+    void reset();
     void func_00159140(int immediate);
-    void func_00159150(int immediate);
-    void func_00159730(int immediate);
-    void func_00159738(int index, int immediate);
-    void func_001597D0();
+    // Descriptive name: loads the banks a race needs, by its riders.
+    void loadRace(int immediate);
+    // Descriptive name: loads the animations of a race.
+    void loadRaceBanks(int immediate);
+    // Descriptive name: loads a bank, at once or in the background.
+    void loadBank(int index, int immediate);
+    // Descriptive name: enters the animations of every bank in the table of keys.
+    void mapNames();
     void InitAnimationNameHash();
 
     /* 0x000 */ tAnimMemBank Bank;

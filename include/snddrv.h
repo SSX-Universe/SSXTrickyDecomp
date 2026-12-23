@@ -170,33 +170,51 @@ struct SNDDRVINITCMD { // descriptive name
     /* 0x12 */ unsigned char voicesiopcpu;
 };
 
-extern SNDPLATFORMSTATE D_003531C0;
-extern int D_00353184;               // set once the IOP driver is running
-extern char D_00353F60[];            // the sound thread's stack
-extern int D_00355F60;               // the sound thread
-extern struct ThreadParam D_00403B10; // its parameters
-extern struct SemaParam D_00403B40;  // its semaphore's parameters
-extern SNDDRVINITCMD D_00403B58;
-extern char D_00403B90[];            // the SIF command handler table
+// Descriptive name: SSX 3 (descriptive): SndDrvPs2 at 0x0050AD00.
+extern SNDPLATFORMSTATE SndDrvPs2;
+// Descriptive name: SSX 3 (descriptive): snddrvbound at 0x0044DD40.
+extern int snddrvbound;               // set once the IOP driver is running
+// Descriptive name: The sound thread's stack.
+extern char snddrvthreadstack[];            // the sound thread's stack
+// Descriptive name: The sound thread's id.
+extern int snddrvthreadid;               // the sound thread
+// Descriptive name: SSX 3 (descriptive): snddrvthreadparam at 0x0050AC80.
+extern struct ThreadParam snddrvthreadparam; // its parameters
+// Descriptive name: SSX 3 (descriptive): snddrvsemaparam at 0x0050ACB0.
+extern struct SemaParam snddrvsemaparam;  // its semaphore's parameters
+// Descriptive name: SSX 3 (descriptive): snddrvinitcmd at 0x0050ACC8.
+extern SNDDRVINITCMD snddrvinitcmd;
+// Descriptive name: The SIF command handler table.
+extern char snddrvsifhandlers[];            // the SIF command handler table
 extern char D_00403C10[];            // the data passed to our handler
 extern char D_003B9138[];            // the IOP modules' names, for the module path and for the host
 extern char D_003B9148[];
 extern char D_003B9178[];
 extern char D_003B9188[];
-extern char* D_00353180; // the IOP module path prefix
-extern char D_00353D50[];            // where the sound thread saves VU0
-extern char D_00355F80[];            // the packet buffer
-extern unsigned char D_00358B80[24]; // the settings (a SNDFXCONFIG with four delays) of any effect type but 1
-extern int D_00358B98[10];           // the memory each reverb mode takes
-extern int D_00358BC0;               // counts the effect changes
+// Descriptive name: SSX 3 (descriptive): snddrvmodulepath at 0x0044DD3C.
+extern char* snddrvmodulepath; // the IOP module path prefix
+// Descriptive name: Where the sound thread saves VU0's registers.
+extern char snddrvvu0save[];            // where the sound thread saves VU0
+// Descriptive name: SSX 3 (descriptive): snddrvcmdbuffer at 0x00512B80.
+extern char snddrvcmdbuffer[];            // the packet buffer
+// Descriptive name: The effect settings used for every effect type but 1.
+extern unsigned char snddrvdefaultfx[24]; // the settings (a SNDFXCONFIG with four delays) of any effect type but 1
+// Descriptive name: SSX 3 (descriptive): sndreverbmemsize at 0x0044DD48.
+extern int sndreverbmemsize[10];           // the memory each reverb mode takes
+// Descriptive name: Counts the effect changes.
+extern int snddrvfxchanges;               // counts the effect changes
 extern SNDDRVSOURCE D_00358BC8[6];   // the usual layout
-extern SNDDRVSOURCE D_00358BE0[6];   // six channels on two speakers
+// Descriptive name: SSX 3 (descriptive): sndspkrlayout3 at 0x0044E210.
+extern SNDDRVSOURCE sndspkrlayout3[6];   // six channels on two speakers
 extern SNDDRVSOURCE D_00358BF8[6];   // the same with render mode bit 0x40
-extern SNDDRVSOURCE D_00358C10[4];   // four channels on two speakers
+// Descriptive name: SSX 3 (descriptive): sndspkrlayout5 at 0x0044E240.
+extern SNDDRVSOURCE sndspkrlayout5[4];   // four channels on two speakers
 extern SNDDRVSOURCE D_00358C20[4];   // the same with render mode bit 0x40
-extern int D_00358C30;               // the last SIF transfer
-extern char* D_00358C34;             // the library's author string (SSX 3's sndlibauthor)
-extern struct SemaParam D_00403B70;  // the mutex's parameters
+// Descriptive name: SSX 3 (descriptive): snddrvlastdma at 0x0044E178.
+extern int snddrvlastdma;               // the last SIF transfer
+extern char* sndlibauthor;             // the library's author string (SSX 3's sndlibauthor)
+// Descriptive name: SSX 3 (descriptive): snddrvmutexparam at 0x0050ACE0.
+extern struct SemaParam snddrvmutexparam;  // the mutex's parameters
 
 int SNDPLATFORM_init(void);
 int SNDPLATFORM_outputcaps(void);

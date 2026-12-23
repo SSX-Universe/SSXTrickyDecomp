@@ -12,9 +12,9 @@ inline int clampCell(int value, int low, int high)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00260B18", func_00260B18__17cObjUnknown346488RC8t4VectorPiT2);
+INCLUDE_ASM("_Unknown/tu_00260B18", getINodeAt__17cObjUnknown346488RC8t4VectorPiT2);
 #ifdef SKIP_ASM
-tPS2INode* cObjUnknown346488::func_00260B18(const t4Vector& position, int* x, int* y)
+tPS2INode* cObjUnknown346488::getINodeAt(const t4Vector& position, int* x, int* y)
 {
     cAIUnknownRefTable* table = Resolver.RefMan.Table;
     if (!table) {
@@ -23,13 +23,13 @@ tPS2INode* cObjUnknown346488::func_00260B18(const t4Vector& position, int* x, in
     int nodeSize = static_cast<int>(table->Unknown28 / table->INodeWide);
     *x = static_cast<int>((position.Vector.X - table->Unknown04) / nodeSize);
     *y = static_cast<int>((position.Vector.Y - table->Unknown08) / nodeSize);
-    return func_00260BA8(*x, *y);
+    return getINode(*x, *y);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00260B18", func_00260BA8__17cObjUnknown346488ii);
+INCLUDE_ASM("_Unknown/tu_00260B18", getINode__17cObjUnknown346488ii);
 #ifdef SKIP_ASM
-tPS2INode* cObjUnknown346488::func_00260BA8(int x, int y)
+tPS2INode* cObjUnknown346488::getINode(int x, int y)
 {
     if (x < 0 || x >= Resolver.RefMan.Table->Unknown2C * Resolver.RefMan.Table->INodeWide || !Resolver.RefMan.Table || y < 0 ||
         y >= Resolver.RefMan.Table->Unknown30 * Resolver.RefMan.Table->INodeWide) {
@@ -48,18 +48,19 @@ tPS2INode* cObjUnknown346488::func_00260BA8(int x, int y)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00260B18", func_00260CA0__17cObjUnknown346488PC15tInstanceRecord);
+INCLUDE_ASM("_Unknown/tu_00260B18", getSphereTreeInfo__17cObjUnknown346488PC15tInstanceRecord);
 #ifdef SKIP_ASM
-tSphereTreeList* cObjUnknown346488::func_00260CA0(const tInstanceRecord* inst)
+tSphereTreeList* cObjUnknown346488::getSphereTreeInfo(const tInstanceRecord* inst)
 {
     return &SphereTrees[inst->UnknownEC->Unknown12];
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00260B18", func_00260CB8__FP16cAIUnknownRefManiii);
+INCLUDE_ASM("_Unknown/tu_00260B18", getGroupPatch__FP16cAIUnknownRefManiii);
 #ifdef SKIP_ASM
 // 83.1%, see doc/problematic_functions.md
-void* func_00260CB8(cAIUnknownRefMan* man, int group, int node, int patch)
+// Descriptive name: Returns a patch by its group, node and number, 0 for group 0xFFFF.
+void* getGroupPatch(cAIUnknownRefMan* man, int group, int node, int patch)
 {
     if (group == 0xFFFF) {
         return 0;
@@ -78,9 +79,9 @@ int func_00260D00()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00260B18", func_00260D08__17cObjUnknown346488PC10tPS2TGroupff);
+INCLUDE_ASM("_Unknown/tu_00260B18", getINodeInGroup__17cObjUnknown346488PC10tPS2TGroupff);
 #ifdef SKIP_ASM
-tPS2INode* cObjUnknown346488::func_00260D08(const tPS2TGroup* group, float x, float y)
+tPS2INode* cObjUnknown346488::getINodeInGroup(const tPS2TGroup* group, float x, float y)
 {
     int column = clampCell(static_cast<int>(Resolver.RefMan.Table->INodeWide * (x + Resolver.RefMan.Table->Unknown28 * 0.5f) /
                                             Resolver.RefMan.Table->Unknown28),
@@ -92,9 +93,9 @@ tPS2INode* cObjUnknown346488::func_00260D08(const tPS2TGroup* group, float x, fl
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00260B18", func_00260DD8__FP17cObjUnknown346488PCc);
+INCLUDE_ASM("_Unknown/tu_00260B18", findNamedScript__FP17cObjUnknown346488PCc);
 #ifdef SKIP_ASM
-int func_00260DD8(cObjUnknown346488* table, const char* name)
+int findNamedScript(cObjUnknown346488* table, const char* name)
 {
     if (table->Scripts) {
         for (int i = 0; i < table->Scripts->NumNamedScripts; i++) {
@@ -107,9 +108,9 @@ int func_00260DD8(cObjUnknown346488* table, const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00260B18", func_00260E68__FP17cObjUnknown346488i);
+INCLUDE_ASM("_Unknown/tu_00260B18", getNamedScript__FP17cObjUnknown346488i);
 #ifdef SKIP_ASM
-tScriptData* func_00260E68(cObjUnknown346488* table, int script)
+tScriptData* getNamedScript(cObjUnknown346488* table, int script)
 {
     if (table->Scripts && script >= 0) {
         return &table->Scripts->NamedScripts[script].Script;
@@ -122,19 +123,19 @@ INCLUDE_ASM("_Unknown/tu_00260B18", func_00260E98);
 
 INCLUDE_ASM("_Unknown/tu_00260B18", func_00260EA8);
 
-INCLUDE_ASM("_Unknown/tu_00260B18", func_00260F90__17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_00260B18", clearGroups__17cObjUnknown346488);
 #ifdef SKIP_ASM
-void cObjUnknown346488::func_00260F90()
+void cObjUnknown346488::clearGroups()
 {
-    Unknown3C.func_0025EC88();
+    Unknown3C.clear();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00260B18", func_00260F98__17cObjUnknown346488P10tPS2TGroup);
+INCLUDE_ASM("_Unknown/tu_00260B18", addGroup__17cObjUnknown346488P10tPS2TGroup);
 #ifdef SKIP_ASM
-void cObjUnknown346488::func_00260F98(tPS2TGroup* group)
+void cObjUnknown346488::addGroup(tPS2TGroup* group)
 {
-    Unknown3C.func_0025ECC8(group);
+    Unknown3C.addGroup(group);
 }
 #endif
 

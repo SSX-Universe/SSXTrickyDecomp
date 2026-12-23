@@ -12,12 +12,15 @@
 extern int D_00335718;
 extern int D_0033571C;
 extern int D_00335720;
-extern float D_00337798[189]; // how far a shaking camera is off, over the frames
+// Descriptive name: How far a shaking camera is off, frame by frame.
+extern float kCameraShakeOffsets[189]; // how far a shaking camera is off, over the frames
 
-int func_001777D0(int which, t4Vector* position, float* angle);
-float func_001741D0(float angle, float centre); // how far one angle is from another, less than half a turn
-int func_0016FB08(t3Vector* position, const t3Vector* target, float size);
-int func_0016FE60(t3Vector* position, const t3Vector* target, float distance);
+int stageAreaToWorld(int which, t4Vector* position, float* angle);
+float angleDifference(float angle, float centre); // how far one angle is from another, less than half a turn
+// Descriptive name: moves a camera off the ground or wall it is too near to.
+int pushOffGround(t3Vector* position, const t3Vector* target, float size);
+// Descriptive name: moves a camera so that the course isn't between it and its target.
+int keepInView(t3Vector* position, const t3Vector* target, float distance);
 
 // Component i (SSX 3's t4Vector has the same operator[], which adds the index to the base; so does retail here).
 static inline float getComponent(const t3Vector& v, int i)
@@ -41,18 +44,18 @@ void tCamData::func_0016E8F0(float first, float second)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016E900__8tCamDataP8tCamShotP10tCamTargetiPf);
+INCLUDE_ASM("_Unknown/tu_0016E8F0", placeShot__8tCamDataP8tCamShotP10tCamTargetiPf);
 #ifdef SKIP_ASM
 // Places the shot's camera: behind the target it follows, or where the file says. snap: at once, not smoothly. Whether the
 // course was in the way. The match needs the bones to have their names: 97.3% without.
-int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float* angle)
+int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* angle)
 {
     float areaAngle = 0.0f;
     t3Vector position(Unknown11C->Unknown03C, Unknown11C->Unknown068, Unknown11C->Unknown094);
     t3Vector offset(0.0f, 0.0f, 0.0f);
     if (Unknown11C->Unknown030) {
         t4Vector moved(position, 1.0f);
-        if (func_001777D0(Unknown11C->Unknown030, &moved, &areaAngle)) {
+        if (stageAreaToWorld(Unknown11C->Unknown030, &moved, &areaAngle)) {
             position = asVector3(moved);
         }
     }
@@ -108,7 +111,7 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
         rotation = t3Matrix::Identity;
         float yaw = Unknown11C->Unknown0DC;
         if (Unknown11C->Unknown0E0 && targets[Unknown11C->Unknown004].Boarder->Unknown464->Unknown40) {
-            yaw = func_001741D0(3.1415927f, yaw) + 3.1415927f;
+            yaw = angleDifference(3.1415927f, yaw) + 3.1415927f;
         }
         if (Unknown11C->Unknown0D4 && Unknown11C->Unknown000 && targets[Unknown11C->Unknown004].Boarder) {
             const tCamTarget& target = targets[Unknown11C->Unknown004];
@@ -135,10 +138,10 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
             follows = 1;
         }
         if (Unknown11C->Unknown030 && !Unknown11C->Unknown0D4 && !Unknown11C->Unknown0D8) {
-            yaw = func_001741D0(yaw + areaAngle, 0.0f);
+            yaw = angleDifference(yaw + areaAngle, 0.0f);
         }
         if (follows == 1 && !snap && Unknown11C->Unknown010 && Unknown11C->Unknown014 != 0.0f) {
-            yaw = shot->Unknown4C + func_001741D0(yaw, shot->Unknown4C) / Unknown11C->Unknown014;
+            yaw = shot->Unknown4C + angleDifference(yaw, shot->Unknown4C) / Unknown11C->Unknown014;
         }
         shot->Unknown4C = yaw;
         rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), -yaw);
@@ -187,12 +190,12 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
     }
     int moved = 0;
     if (Unknown11C->Unknown0C8) {
-        moved = func_0016FE60(&offset, &centre, Unknown11C->Unknown0CC);
+        moved = keepInView(&offset, &centre, Unknown11C->Unknown0CC);
     }
     shot->Unknown00 = offset;
     if (Unknown11C->Unknown0B8 > 0.0f) {
-        shot->Unknown00 += t3Vector(D_00337798[D_00335718] * Unknown11C->Unknown0C4, 0.0f,
-                                    D_00337798[D_0033571C] * Unknown11C->Unknown0C4);
+        shot->Unknown00 += t3Vector(kCameraShakeOffsets[D_00335718] * Unknown11C->Unknown0C4, 0.0f,
+                                    kCameraShakeOffsets[D_0033571C] * Unknown11C->Unknown0C4);
         D_00335718 += 3;
         if (D_00335718 >= 189) {
             D_00335718 = 0;
@@ -207,11 +210,11 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016FB08__FP8t3VectorPC8t3Vectorf);
+INCLUDE_ASM("_Unknown/tu_0016E8F0", pushOffGround__FP8t3VectorPC8t3Vectorf);
 #ifdef SKIP_ASM
 // Puts a camera on the ground or wall that is within size of it, size off the surface: above and below as seen towards the
 // target, then to the sides. Whether there is one.
-int func_0016FB08(t3Vector* position, const t3Vector* target, float size)
+int pushOffGround(t3Vector* position, const t3Vector* target, float size)
 {
     t4Vector from(*position, 1.0f);
     tIntersectInfo info;
@@ -221,13 +224,13 @@ int func_0016FB08(t3Vector* position, const t3Vector* target, float size)
     up = !(up - (up * front) * front);
     up *= size;
     cWorldLine line(from + up, from - up, 0.5f, kIntPrecision_Med);
-    if (func_0025AFF8(&D_00346488, &line, &info, 0) > 0.0f) {
+    if (terrainIntersect(&gCourseData, &line, &info, 0) > 0.0f) {
         *position = asVector3(info.Ipos + info.Inorm * size);
         return 1;
     }
     up = up % front;
     line = cWorldLine(from + up, from - up, 0.5f, kIntPrecision_Med);
-    if (func_0025AFF8(&D_00346488, &line, &info, 0) > 0.0f) {
+    if (terrainIntersect(&gCourseData, &line, &info, 0) > 0.0f) {
         *position = asVector3(info.Ipos + info.Inorm * size);
         return 1;
     }
@@ -235,10 +238,10 @@ int func_0016FB08(t3Vector* position, const t3Vector* target, float size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016FE60__FP8t3VectorPC8t3Vectorf);
+INCLUDE_ASM("_Unknown/tu_0016E8F0", keepInView__FP8t3VectorPC8t3Vectorf);
 #ifdef SKIP_ASM
 // Keeps a camera out of the course on its way from the target, distance away. Whether something was in the way.
-int func_0016FE60(t3Vector* position, const t3Vector* target, float distance)
+int keepInView(t3Vector* position, const t3Vector* target, float distance)
 {
     int moved = 0;
     t4Vector from(*position, 1.0f);
@@ -248,16 +251,16 @@ int func_0016FE60(t3Vector* position, const t3Vector* target, float distance)
     if (centre != t3Vector(0.0f, 0.0f, 0.0f)) {
         cWorldLine line(t4Vector(centre, 1.0f), t4Vector(centre, 1.0f) + t4Vector(0.0f, 0.0f, 150.0f, 0.0f), 0.0f,
                         kIntPrecision_High);
-        if (func_0025AFF8(&D_00346488, &line, &info, 0) > 0.0f && info.Inorm.Vector.Z > 0.0f) {
+        if (terrainIntersect(&gCourseData, &line, &info, 0) > 0.0f && info.Inorm.Vector.Z > 0.0f) {
             centre = asVector3(info.Ipos + 20.0f * info.Inorm);
         }
         line = cWorldLine(t4Vector(centre, 1.0f), from, 0.0f, kIntPrecision_High);
-        if (func_0025C690(&D_00346488, &line, &info)) {
+        if (func_0025C690(&gCourseData, &line, &info)) {
             t4Vector pastHit = from - info.Ipos; // the match needs the name: 97.9% without
             *position -= asVector3((pastHit * info.Inorm) * info.Inorm);
             from = t4Vector(*position, 1.0f);
             line = cWorldLine(t4Vector(centre, 1.0f), from, 0.0f, kIntPrecision_High);
-            if (func_0025C690(&D_00346488, &line, &info)) {
+            if (func_0025C690(&gCourseData, &line, &info)) {
                 *position = asVector3(info.Ipos);
                 from = t4Vector(*position, 1.0f);
             }
@@ -271,9 +274,9 @@ int func_0016FE60(t3Vector* position, const t3Vector* target, float distance)
         }
         if (!moved) {
             if (distance > 500.0f) {
-                func_0016FB08(position, &centre, 100.0f);
+                pushOffGround(position, &centre, 100.0f);
             } else {
-                func_0016FB08(position, &centre, 40.0f);
+                pushOffGround(position, &centre, 40.0f);
             }
         }
     }
@@ -281,9 +284,9 @@ int func_0016FE60(t3Vector* position, const t3Vector* target, float distance)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016E8F0", func_001703A0__8tCamDatafff);
+INCLUDE_ASM("_Unknown/tu_0016E8F0", setPosition__8tCamDatafff);
 #ifdef SKIP_ASM
-void tCamData::func_001703A0(float x, float y, float z)
+void tCamData::setPosition(float x, float y, float z)
 {
     Unknown11C->Unknown03C = x;
     Unknown11C->Unknown068 = y;
