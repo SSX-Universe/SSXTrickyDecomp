@@ -41,9 +41,9 @@ void cLensFXObjNode::func_0017DF00()
     }
     NumViews[Buffer] = D_00337C58->Unknown730->Unknown298;
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    Views[Buffer][View].ViewRect = graphics->GetViewportWindow();
-    Views[Buffer][View].ViewMat = graphics->GetView();
-    graphics->GetViewportPerspective(Views[Buffer][View].FOV, Views[Buffer][View].ZNear, Views[Buffer][View].ZFar);
+    Views[Buffer][View].mViewRect = graphics->GetViewportWindow();
+    Views[Buffer][View].mViewMat = graphics->GetView();
+    graphics->GetViewportPerspective(Views[Buffer][View].mFOV, Views[Buffer][View].mZNear, Views[Buffer][View].mZFar);
     NumHalos[Buffer][View] = 0;
     const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(D_00337C58->Unknown730->Unknown2C);
     Unknown2FC4[0] = Intensity * settings->Unknown3C;

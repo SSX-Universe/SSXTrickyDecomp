@@ -10,43 +10,109 @@
 #include "math/vector.h"
 #include "render/ps2graphicsman.h"
 
-// The part of a halo the depth test uses (descriptive name). Size 0xD0.
+// A rectangle in pixels: util/menu.h's tRect, whose header can't be included with render/ps2graphicsman.h (both define
+// tRGB; descriptive name).
+struct tLensRect {
+    int X;
+    int Y;
+    int W;
+    int H;
+};
+
+// A rectangle and the texture area it shows, in pixels (descriptive name).
+struct tLensQuad {
+    /* 0x00 */ int X;
+    /* 0x04 */ int Y;
+    /* 0x08 */ int W;
+    /* 0x0C */ int H;
+    /* 0x10 */ int U;
+    /* 0x14 */ int V;
+    /* 0x18 */ int UW;
+    /* 0x1C */ int VH;
+};
+
+// Descriptive name.
+struct tLensPoint {
+    /* 0x0 */ float X;
+    /* 0x4 */ float Y;
+};
+
+// A light's halo on the screen: two upright rectangles and a turned one (descriptive name). Size 0xD0.
 struct tLensHalo {
-    /* 0x00 */ int Active;
+    /* 0x00 */ int Active; // nothing is drawn while this is 0
     /* 0x04 */ char Unknown04[0x1C];
-    /* 0x20 */ float Unknown20;
-    /* 0x24 */ int Unknown24[4];
-    /* 0x34 */ int Unknown34[4];
-    /* 0x44 */ float Visibility; // what the depth test gave
-    /* 0x48 */ char Unknown48[0x88];
+    /* 0x20 */ float Unknown20; // the depth
+    /* 0x24 */ tLensRect Unknown24;
+    /* 0x34 */ tLensRect Unknown34; // the part of the z buffer the depth test reads
+    /* 0x44 */ float Visibility; // what the depth test gave, a factor of the alpha
+    /* 0x48 */ float Unknown48; // the other factor of the alpha
+    /* 0x4C */ float Red;
+    /* 0x50 */ float Green;
+    /* 0x54 */ float Blue;
+    /* 0x58 */ tLensQuad Quads[2];
+    /* 0x98 */ tLensPoint Corners[4]; // in order around the rectangle
+    /* 0xB8 */ int U;
+    /* 0xBC */ int V;
+    /* 0xC0 */ int UW;
+    /* 0xC4 */ int VH;
+    /* 0xC8 */ char UnknownC8[8];
 };
 
-// A view's sun (descriptive name). Size 0x360.
-struct tLensSun : public tLensHalo {
-    /* 0xD0 */ char UnknownD0[0x290];
+// The alpha of a point of the sun's rays, at the centre and at the edge (descriptive name).
+struct tLensRayAlpha {
+    /* 0x0 */ float Centre;
+    /* 0x4 */ float Edge;
 };
 
-// The camera a view's halos are projected with (SSX 3's struct; descriptive name). Size 0x60.
-struct tLensView {
-    /* 0x00 */ tViewportWindow ViewRect;
-    /* 0x10 */ t4Matrix ViewMat;
-    /* 0x50 */ float FOV;
-    /* 0x54 */ float ZNear;
-    /* 0x58 */ float ZFar;
+// The sun's halo: a rectangle and a fan of rays around the centre (descriptive name). It's laid out like tLensHalo up
+// to Visibility. Size 0x360.
+struct tLensSun {
+    /* 0x000 */ int Active; // nothing is drawn while this is 0
+    /* 0x004 */ char Unknown004[0xC];
+    /* 0x010 */ tLensPoint Centre;
+    /* 0x018 */ char Unknown018[8];
+    /* 0x020 */ float Unknown20; // the depth
+    /* 0x024 */ tLensRect Unknown24;
+    /* 0x034 */ tLensRect Unknown34; // the part of the z buffer the depth test reads
+    /* 0x044 */ float Visibility; // what the depth test gave, a factor of the alpha
+    /* 0x048 */ tLensQuad Quad;
+    /* 0x068 */ char Unknown068[4];
+    /* 0x06C */ float Red;
+    /* 0x070 */ float Green;
+    /* 0x074 */ float Blue;
+    /* 0x078 */ char Unknown078[4];
+    /* 0x07C */ float RayRed;
+    /* 0x080 */ float RayGreen;
+    /* 0x084 */ float RayBlue;
+    /* 0x088 */ int NumPoints;
+    /* 0x08C */ tLensPoint Points[45];
+    /* 0x1F4 */ tLensRayAlpha Alphas[45];
+    /* 0x35C */ char Unknown35C[4];
 };
 
-// The node that draws the lens effects (RTTI name): two buffers, one filled while the other is drawn, for two views.
+// The camera a view's halos are projected with (SSX 3's name and members). Size 0x60.
+struct tViewInfo {
+    /* 0x00 */ tViewportWindow mViewRect;
+    /* 0x10 */ t4Matrix mViewMat;
+    /* 0x50 */ float mFOV;
+    /* 0x54 */ float mZNear;
+    /* 0x58 */ float mZFar;
+};
+
+// The node that draws the lens effects (RTTI name): two buffers, one filled while the other is drawn,
+// for two views. The virtuals from slot 10 on are named after cPS2LensFXObjNode's functions.
 class cLensFXObjNode : public cBxObjNode {
 public:
+    cLensFXObjNode(const int bucket);
     virtual ~cLensFXObjNode();
     virtual void func_0017DF00();
-    virtual float unknownSlot9(float depth, const int* rect, const int* sampleRect) = 0; // tests a halo's depth
-    virtual void unknownSlot10() = 0;
-    virtual void unknownSlot11(tLensView* view) = 0;
-    virtual void unknownSlot12(tLensHalo* halo) = 0;
-    virtual void unknownSlot13(tLensSun* sun) = 0;
-    virtual void unknownSlot14() = 0;
-    virtual void unknownSlot15() = 0;
+    virtual float sampleZBuffer(tLensRect& sampleRect, tLensRect& box, float z) = 0; // SSX 3's name; its own signature
+    virtual void func_001EA990() = 0;                    // starts the packet
+    virtual void func_001EAA68(tViewInfo* viewInfo) = 0; // sets the view and its scissor rectangle
+    virtual void func_001EAB90(tLensHalo* halo) = 0;     // draws a halo
+    virtual void func_001EB0A8(tLensSun* sun) = 0;       // draws the sun
+    virtual void func_001EAB88() = 0;
+    virtual void func_001EAA40() = 0; // ends the packet
 
     void func_001CC190();
     void func_001CD040();
@@ -62,12 +128,12 @@ public:
     /* 0x001C */ int TextureHeight;
     /* 0x0020 */ int NumViews[2]; // [buffer]
     /* 0x0028 */ char Unknown0028[8];
-    /* 0x0030 */ tLensView Views[2][2];     // [buffer][view]
+    /* 0x0030 */ tViewInfo Views[2][2];     // [buffer][view]
     /* 0x01B0 */ int NumHalos[2][2];        // [buffer][view]
     /* 0x01C0 */ tLensHalo Halos[2][2][10]; // [buffer][view]
     /* 0x2240 */ tLensSun Suns[2][2];       // [buffer][view]
     /* 0x2FC0 */ int Texture;
-    /* 0x2FC4 */ float Unknown2FC4[5];
+    /* 0x2FC4 */ float Unknown2FC4[5]; // alphas: a halo's three rectangles, the sun's rectangle and its rays
     /* 0x2FD8 */ float Intensity; // 0 to 1
 };
 

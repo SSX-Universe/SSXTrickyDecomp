@@ -80,6 +80,7 @@ struct tDisplayMode {
 
 // The window of the current viewport in whole pixels.
 struct tViewportWindow {
+    tViewportWindow() {}
     tViewportWindow(int x, int y, int w, int h)
     {
         X = x;

@@ -25,7 +25,7 @@ void cLensFXObjNode::func_001CDC80()
         for (int view = 0; view < NumViews[buffer]; view++) {
             tLensSun* sun = &Suns[buffer][view];
             if (sun->Active) {
-                sun->Visibility = unknownSlot9(sun->Unknown20, sun->Unknown34, sun->Unknown24);
+                sun->Visibility = sampleZBuffer(sun->Unknown34, sun->Unknown24, sun->Unknown20);
                 if (sun->Visibility != 0.0f) {
                     visible = true;
                 }
@@ -33,7 +33,7 @@ void cLensFXObjNode::func_001CDC80()
             for (int i = 0; i < NumHalos[buffer][view]; i++) {
                 tLensHalo* halo = &Halos[buffer][view][i];
                 if (halo->Active) {
-                    halo->Visibility = unknownSlot9(halo->Unknown20, halo->Unknown34, halo->Unknown24);
+                    halo->Visibility = sampleZBuffer(halo->Unknown34, halo->Unknown24, halo->Unknown20);
                     if (halo->Visibility != 0.0f) {
                         visible = true;
                     }
@@ -41,19 +41,19 @@ void cLensFXObjNode::func_001CDC80()
             }
         }
         if (visible) {
-            unknownSlot10();
+            func_001EA990();
             for (int view = 0; view < NumViews[buffer]; view++) {
-                unknownSlot11(&Views[buffer][view]);
+                func_001EAA68(&Views[buffer][view]);
                 tLensSun* sun = &Suns[buffer][view];
                 if (sun->Active) {
-                    unknownSlot13(sun);
+                    func_001EB0A8(sun);
                 }
                 for (int i = 0; i < NumHalos[buffer][view]; i++) {
-                    unknownSlot12(&Halos[buffer][view][i]);
+                    func_001EAB90(&Halos[buffer][view][i]);
                 }
-                unknownSlot14();
+                func_001EAB88();
             }
-            unknownSlot15();
+            func_001EAA40();
         }
     }
 }
