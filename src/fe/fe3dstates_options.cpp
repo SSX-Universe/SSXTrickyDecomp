@@ -22,6 +22,15 @@ inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, 
 {
     func_002B3300(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, reinterpret_cast<int>(parent), font));
 }
+
+// Descriptive name: adds a line of text to a list.
+inline void addListText(cFE3DState* state, cFE3DWList* list, int id, int textId)
+{
+    cFE3DWSingleLineText* text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = id;
+    text->func_002B15E8(textId);
+    list->unknownSlot40(text);
+}
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", __17cFE3DStateOptions);
@@ -548,16 +557,7 @@ void cFE3DStateOptions::func_0029FB70()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A36E8__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// Descriptive name: adds a line of text to a list.
 // 97.3%, see doc/problematic_functions.md
-inline void addListText(cFE3DState* state, cFE3DWList* list, int id, int textId)
-{
-    cFE3DWSingleLineText* text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, reinterpret_cast<int>(list), D_00337C58->Unknown60);
-    text->ID = id;
-    text->func_002B15E8(textId);
-    list->unknownSlot40(text);
-}
-
 void cFE3DStateOptions::func_002A36E8()
 {
     cFE3DWGroup* page = Unknown7C[1].Unknown8;
