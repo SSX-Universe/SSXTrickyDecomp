@@ -67,6 +67,19 @@ inline int floatToInt(float x)
     return r;
 }
 
+// The next random number of VU0's R register after seeding it with seed; the result is in [1, 2) (SSX 3's name and body).
+inline float fVURandom(float seed)
+{
+    float result;
+    asm volatile("qmtc2.ni %1, $vf3\n"
+                 "vrinit R, $vf3x\n"
+                 "vrnext.x $vf3, R\n"
+                 "qmfc2.ni %0, $vf3"
+                 : "=r"(result)
+                 : "r"(seed));
+    return result;
+}
+
 // The angle of (x, y) (SSX 3's inline).
 inline float fATan2(float y, float x)
 {

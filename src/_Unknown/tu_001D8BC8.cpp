@@ -20,7 +20,7 @@ INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8BC8__11tNodeEffect);
 void tNodeEffect::func_001D8BC8()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    if (graphics->func_001E1B10(BoundBoxMin, BoundBoxMax) == 1) {
+    if (graphics->func_001E1B10(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
         return;
     }
     int index = bracket(0, BlendMode, 10);
