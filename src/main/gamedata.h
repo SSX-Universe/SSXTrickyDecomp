@@ -16,11 +16,18 @@ struct tAIUnknownEntry20 {
     /* 0x3 */ int Unknown3 : 8;
 };
 
+// Descriptive names, both: retail's code shows that these are enums, as func_0016A9D8 and func_0016AE68 load them ahead of
+// earlier stores to ints, or ints ahead of earlier stores to them, which our compiler only does if the two types can't
+// alias. The constants aren't known; those here only give the range of the values that occur.
+enum tRiderId { RIDER_NONE = -1, RIDER_LAST = 11 }; // a rider's number, an index into D_00331EA8
+enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
+
 // An entry of the roster: 0x84 bytes at 0x27E0.
 class tAIUnknownEntry {
 public:
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
-    /* 0x04 */ char Name[0xE]; // descriptive name
+    /* 0x04 */ char Name[0xA]; // descriptive name
+    /* 0x0E */ unsigned char Unknown0E[4]; // the first of the rider's sixteen values (percent of 255), to 0x1D
     /* 0x12 */ unsigned char Unknown12;
     /* 0x13 */ char Unknown13;
     /* 0x14 */ unsigned char Unknown14;
@@ -32,41 +39,45 @@ public:
     /* 0x1E */ unsigned char Unknown1E;
     /* 0x1F */ char Unknown1F;
     /* 0x20 */ tAIUnknownEntry20 Unknown20[6]; // one per rider
-    /* 0x38 */ int Unknown38;
-    /* 0x3C */ int Unknown3C;
-    /* 0x40 */ int Unknown40;
+    /* 0x38 */ tRiderId Unknown38;
+    /* 0x3C */ tRiderId Unknown3C;
+    /* 0x40 */ tEntryValue Unknown40;
     /* 0x44 */ int Unknown44;
-    /* 0x48 */ int Unknown48; // which of the rider's models and textures to load: the board's
-    /* 0x4C */ int Unknown4C;
-    /* 0x50 */ int Unknown50; // the character's
-    /* 0x54 */ int Unknown54; // the board's
-    /* 0x58 */ int Unknown58; // the character's
-    /* 0x5C */ int Unknown5C; // an index into D_00333098 (0x2D0 bytes each)
+    /* 0x48 */ tEntryValue Unknown48; // which of the rider's models and textures to load: the board's
+    /* 0x4C */ tEntryValue Unknown4C;
+    /* 0x50 */ tEntryValue Unknown50; // the character's
+    /* 0x54 */ tEntryValue Unknown54; // the board's
+    /* 0x58 */ tEntryValue Unknown58; // the character's
+    /* 0x5C */ tEntryValue Unknown5C; // an index into D_00333098 (0x2D0 bytes each)
     /* 0x60 */ float Unknown60;
     /* 0x64 */ unsigned char Unknown64;
     /* 0x65 */ signed char Unknown65;
     /* 0x66 */ signed char Unknown66;
-    /* 0x67 */ char Unknown67[5];
+    /* 0x67 */ signed char Unknown67;
+    /* 0x68 */ signed char Slot; // descriptive name: the number of the player's slot, -1 for none
+    /* 0x69 */ char Unknown69[3];
     /* 0x6C */ int Unknown6C; // the number of the button map file the player's pad is set up from
     /* 0x70 */ float Unknown70;
     /* 0x74 */ int Unknown74; // 0-9; func_00155588 picks its thresholds by it
-    /* 0x78 */ char Unknown78[8];
-    /* 0x80 */ int Unknown80;
+    /* 0x78 */ int Unknown78;
+    /* 0x7C */ int Unknown7C;
+    /* 0x80 */ tEntryValue Unknown80;
 };
 
 // An entry of the table at 0x331EA8 (0x38 bytes).
 class tAIUnknown331EA8 {
 public:
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ tRiderId Unknown00;
     /* 0x04 */ const char* Unknown04; // the rider's name
     /* 0x08 */ const char* Prefix;
     /* 0x0C */ unsigned char Unknown0C[0x10]; // averaged into the four stats (func_0016B298)
     /* 0x1C */ unsigned char StatScale[4];
-    /* 0x20 */ char Unknown20[4];
+    /* 0x20 */ unsigned char Unknown20;
+    /* 0x21 */ char Unknown21[3];
     /* 0x24 */ float Unknown24;
     /* 0x28 */ int Unknown28;
-    /* 0x2C */ char Unknown2C[4];
-    /* 0x30 */ int Unknown30;
+    /* 0x2C */ int Unknown2C;
+    /* 0x30 */ tEntryValue Unknown30;
     /* 0x34 */ unsigned char Unknown34;
     /* 0x35 */ char Unknown35[3];
 };
@@ -74,22 +85,12 @@ public:
 // A record of the array at 0x10 of the table (0x14 bytes each, one per index of D_00332148's rows).
 class tAIUnknownRecord14 {
 public:
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ tRiderId Unknown00;
     /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10;
-
-    // Descriptive name: starts the record, its last two numbers at zero. An inline, as retail reads all three
-    // arguments before the first store.
-    void set(int first, int second, int third)
-    {
-        Unknown00 = first;
-        Unknown04 = second;
-        Unknown08 = third;
-        Unknown10 = 0;
-        Unknown0C = 0;
-    }
+    // These three aren't ints either: func_00165660 only matches if its loads can pass the stores to them.
+    /* 0x08 */ tEntryValue Unknown08;
+    /* 0x0C */ tEntryValue Unknown0C;
+    /* 0x10 */ tEntryValue Unknown10;
 };
 
 // A record of 0x150 bytes: three parts of 0x70.
@@ -238,6 +239,7 @@ public:
     bool func_0016BC30();
     bool func_0016BC40();
     void func_0016BC50();
+    void func_0016BCB0();
 
     /* 0x04 */ int Unknown04;
     /* 0x08 */ tAIUnknownRoster* Roster;
@@ -398,7 +400,7 @@ public:
     char* func_00164968(int id, const char* name); // sets the name of a pad's rider, returns the stored one
     void func_00165688();
     void func_0016A9D8(tAIUnknownTableSlot* slot, tAIUnknownEntry* entry);
-    void func_0016AE68(tAIUnknown331EA8* record, int arg, tAIUnknownEntry* entry);
+    void func_0016AE68(tAIUnknown331EA8* record, tSlotValue* value, tAIUnknownEntry* entry);
     void func_0016B298(unsigned char* out, const unsigned char* values);
     void func_001637F8();
     void func_00163AB0();
@@ -468,7 +470,7 @@ public:
     int func_00164C40(int id, int value);
     int func_00164CD8(int id, int value);
     int func_00164D70(int id, int value);
-    int func_0016B1D0(int rider, int index);
+    tEntryValue func_0016B1D0(int rider, int index);
     const unsigned short* func_0016B330(int course);
     const unsigned short* func_0016B3F8(int course);
     const unsigned short* func_0016B4C0(int course);
@@ -479,10 +481,10 @@ public:
     int func_0016B860(int course);
     int func_0016B8E0(int course);
     void func_0016A998(int index);
-    int func_0016B1F8(int rider, int index);
-    int func_0016B220(int rider, int index);
-    int func_0016B248(int rider, int index);
-    int func_0016B270(int rider, int index);
+    tEntryValue func_0016B1F8(int rider, int index);
+    tEntryValue func_0016B220(int rider, int index);
+    tEntryValue func_0016B248(int rider, int index);
+    tEntryValue func_0016B270(int rider, int index);
     char func_00166580(int index);
     int func_00164398(int id, int stat);
     int func_001644E8(int id, int stat);

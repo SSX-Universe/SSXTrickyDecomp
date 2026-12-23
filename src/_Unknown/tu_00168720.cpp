@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "math/eamath.h"
 #include "bx/bxutil.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
@@ -35,6 +36,9 @@ extern const tAIUnknown37B390 D_0037CD60[1];
 extern const char* D_0032F380[];
 extern tRiderOption D_003CD0E0[12][7];
 extern int D_003CD620[12][12];
+extern int D_003352A4;
+extern int D_003352A8;
+extern int D_003352B0;
 extern int D_003352B8[1];
 extern int D_00335258; // set until the tables above are filled
 
@@ -171,7 +175,13 @@ void cAIUnknown32ECF0::func_00168A18(int slot, int count, const tAIUnknown37B390
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00168B80);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00168B80__16cAIUnknown32ECF0);
+#ifdef SKIP_ASM
+int* cAIUnknown32ECF0::func_00168B80()
+{
+    return Others;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00168B88__16cAIUnknown32ECF0P16tAIUnknownRoster);
 #ifdef SKIP_ASM
@@ -1063,46 +1073,195 @@ void tAIUnknownTable::func_0016A998(int index)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016A9D8__15tAIUnknownTableP19tAIUnknownTableSlotP15tAIUnknownEntry);
+#ifdef SKIP_ASM
+// 98.8%, see doc/problematic_functions.md
+// Fills a roster entry for a player.
+void tAIUnknownTable::func_0016A9D8(tAIUnknownTableSlot* slot, tAIUnknownEntry* entry)
+{
+    tAIUnknownSlotInfo* info = slot->Unknown14;
+    const tAIUnknown331EA8* record = &riderRecord(info->Unknown00);
+    const tBoardInfo* board = &riderBoard(info->Unknown00, info->Unknown10);
+    tAIUnknownSlotExtra* extra = slot->Unknown18;
+    bool raised = false;
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016AE68__15tAIUnknownTableP16tAIUnknown331EA8iP15tAIUnknownEntry);
+    libc__strcpy_newlib_(entry->Name, slot->Name);
+    entry->Unknown38 = record->Unknown00;
+    entry->Unknown3C = record->Unknown00;
+    entry->Unknown1E = record->Unknown20;
+    entry->Unknown5C = static_cast<tEntryValue>(record->Unknown2C);
+    entry->Unknown60 = record->Unknown24;
+    entry->Unknown64 = record->Unknown34;
+    entry->Unknown40 = static_cast<tEntryValue>(info->Unknown04);
+    entry->Unknown65 = slot->Id;
+    entry->Unknown6C = slot->Unknown04;
+    entry->Slot = D_0032B390.func_00166550(slot->Id);
+    entry->Unknown44 = board->Unknown08;
+    entry->Unknown67 = entry->Unknown66 = -1;
+    if (D_0032B390.Roster.Unknown320 == 6) {
+        entry->Unknown78 = 0;
+        entry->Unknown7C = 0;
+    } else {
+        entry->Unknown78 = D_003352A4;
+        entry->Unknown7C = D_003352A8;
+    }
+    entry->Unknown70 = 0.0f;
+    entry->Unknown80 = static_cast<tEntryValue>(2);
+    entry->Unknown74 = D_0032B390.func_00164840(slot->Id);
+    entry->Unknown4C = func_0016B1F8(record->Unknown00, info->Unknown0C);
+    entry->Unknown50 = func_0016B220(record->Unknown00, info->Unknown0C);
+    entry->Unknown54 = func_0016B248(record->Unknown00, info->Unknown0C);
+    entry->Unknown58 = func_0016B270(record->Unknown00, info->Unknown0C);
+    entry->Unknown48 = func_0016B1D0(record->Unknown00, info->Unknown10);
+    if (D_003352B8[0]) {
+        entry->Unknown80 = static_cast<tEntryValue>(0);
+        entry->Unknown50 = static_cast<tEntryValue>(12);
+        entry->Unknown54 = static_cast<tEntryValue>(12);
+        entry->Unknown4C = static_cast<tEntryValue>(0x54);
+        entry->Unknown58 = static_cast<tEntryValue>(12);
+        entry->Unknown48 = static_cast<tEntryValue>(0x91);
+        if (D_0032B390.Roster.Unknown320 != 6) {
+            entry->Unknown3C = static_cast<tRiderId>(1);
+            entry->Unknown60 = 0.8f;
+        }
+    }
+    if (entry->Unknown80 != 2) {
+        raised = true;
+        entry->Unknown64 = 12;
+    }
+    if (D_003352B0 && entry->Unknown38 == 7) {
+        entry->Unknown4C = static_cast<tEntryValue>(0x55);
+        entry->Unknown48 = static_cast<tEntryValue>(0x90);
+        raised = true;
+    }
+
+    // The sixteen values: the rider's own, raised by the player's stats and the board.
+    unsigned char stats[4];
+    MEM_copy(entry->Unknown0E, record->Unknown0C, 16);
+    func_0016B298(stats, record->Unknown0C);
+    for (int i = 0; i < 4; i++) {
+        float bonus = board->Bonuses[i] * 0.2f;
+        float amount;
+        if (stats[i] == 100) {
+            amount = 0.0f;
+        } else {
+            amount = static_cast<float>(extra->ScaledStats[i] - stats[i]) / static_cast<float>(100 - stats[i]);
+        }
+        for (int j = 0; j < D_00335260[i].Count; j++) {
+            int index = D_00335260[i].Indices[j];
+            float value = record->Unknown0C[index];
+            if ((D_003352AC || raised) && D_0032B390.getRoster()->Unknown320 != 6) {
+                entry->Unknown0E[index] = record->StatScale[i];
+            } else {
+                entry->Unknown0E[index] = EA::Math::floatToInt(bonus + (value + amount * (100.0f - value)) * 0.8f);
+            }
+        }
+    }
+    for (int k = 0; k < 16; k++) {
+        entry->Unknown0E[k] = EA::Math::floatToInt(entry->Unknown0E[k]) * 255 / 100;
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016AE68__15tAIUnknownTableP16tAIUnknown331EA8P10tSlotValueP15tAIUnknownEntry);
+#ifdef SKIP_ASM
+// Fills a roster entry for a rider of the computer, with a random outfit and board.
+void tAIUnknownTable::func_0016AE68(tAIUnknown331EA8* record, tSlotValue* value, tAIUnknownEntry* entry)
+{
+    libc__strcpy_newlib_(entry->Name, record->Unknown04);
+    int outfit = BXrand() % 5;
+    int board = BXrand() % 12;
+    entry->Unknown38 = record->Unknown00;
+    entry->Unknown3C = record->Unknown00;
+    entry->Unknown1E = record->Unknown20;
+    entry->Unknown60 = record->Unknown24;
+    entry->Unknown40 = static_cast<tEntryValue>(record->Unknown28);
+    entry->Unknown5C = static_cast<tEntryValue>(record->Unknown2C);
+    entry->Unknown44 = riderBoard(entry->Unknown38, board).Unknown08;
+    entry->Unknown64 = record->Unknown34;
+    entry->Unknown65 = -1;
+    entry->Unknown66 = -1;
+    entry->Unknown67 = -1;
+    entry->Unknown70 = 0.0f;
+    entry->Unknown74 = 0;
+    entry->Unknown78 = 0;
+    entry->Unknown7C = 0;
+    entry->Unknown6C = -1;
+    entry->Slot = -1;
+    entry->Unknown80 = static_cast<tEntryValue>(2);
+    entry->Unknown4C = func_0016B1F8(record->Unknown00, outfit);
+    entry->Unknown50 = func_0016B220(record->Unknown00, outfit);
+    entry->Unknown54 = func_0016B248(record->Unknown00, outfit);
+    entry->Unknown58 = func_0016B270(record->Unknown00, outfit);
+    entry->Unknown48 = func_0016B1D0(record->Unknown00, board);
+    MEM_copy(entry->Unknown0E, record->Unknown0C, 16);
+    if (value) {
+        unsigned char stats[4];
+        func_0016B298(stats, record->Unknown0C);
+        float bonus = 0.0f;
+        for (int i = 0; i < 4; i++) {
+            float amount;
+            if (stats[i] == 100) {
+                amount = 0.0f;
+            } else {
+                amount = value->Unknown00 * 0.25f / static_cast<float>(100 - stats[i]);
+            }
+            if (amount > 1.0f) {
+                amount = 1.0f;
+            }
+            for (int j = 0; j < D_00335260[i].Count; j++) {
+                int index = D_00335260[i].Indices[j];
+                float start = record->Unknown0C[index];
+                if (D_003352AC) {
+                    entry->Unknown0E[index] = record->StatScale[i];
+                } else {
+                    entry->Unknown0E[index] = EA::Math::floatToInt(bonus + start + amount * (100.0f - start));
+                }
+            }
+        }
+    }
+    for (int k = 0; k < 16; k++) {
+        entry->Unknown0E[k] = EA::Math::floatToInt(entry->Unknown0E[k]) * 255 / 100;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B1D0__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-int tAIUnknownTable::func_0016B1D0(int rider, int index)
+tEntryValue tAIUnknownTable::func_0016B1D0(int rider, int index)
 {
-    return D_003CD620[rider][index];
+    return static_cast<tEntryValue>(D_003CD620[rider][index]);
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B1F8__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-int tAIUnknownTable::func_0016B1F8(int rider, int index)
+tEntryValue tAIUnknownTable::func_0016B1F8(int rider, int index)
 {
-    return D_003CD0E0[rider][index].Id;
+    return static_cast<tEntryValue>(D_003CD0E0[rider][index].Id);
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B220__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-int tAIUnknownTable::func_0016B220(int rider, int index)
+tEntryValue tAIUnknownTable::func_0016B220(int rider, int index)
 {
-    return D_003CD0E0[rider][index].Unknown08;
+    return static_cast<tEntryValue>(D_003CD0E0[rider][index].Unknown08);
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B248__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-int tAIUnknownTable::func_0016B248(int rider, int index)
+tEntryValue tAIUnknownTable::func_0016B248(int rider, int index)
 {
-    return D_003CD0E0[rider][index].Unknown04;
+    return static_cast<tEntryValue>(D_003CD0E0[rider][index].Unknown04);
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B270__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-int tAIUnknownTable::func_0016B270(int rider, int index)
+tEntryValue tAIUnknownTable::func_0016B270(int rider, int index)
 {
-    return D_003CD0E0[rider][index].Unknown0C;
+    return static_cast<tEntryValue>(D_003CD0E0[rider][index].Unknown0C);
 }
 #endif
 

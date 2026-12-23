@@ -1062,6 +1062,111 @@ void tAIUnknownTable::func_00164F78(int id, int value)
 #endif
 
 INCLUDE_ASM("main/gamedata", func_00164FC0__15tAIUnknownTable);
+#ifdef SKIP_ASM
+// 93.7%, see doc/problematic_functions.md
+// Descriptive member names. A course record that a rider of the race has beaten (unnamed); the list ends with a
+// negative rider. Size 0x10.
+struct tAIUnknown32ECA0 {
+    /* 0x0 */ int Rider;
+    /* 0x4 */ int Kind; // which of the course's three lists it is in
+    /* 0x8 */ tAIUnknownCoursePart* Part;
+    /* 0xC */ tAIUnknownCourseEntry* Entry;
+};
+extern tAIUnknown32ECA0 D_0032ECA0[5];
+
+// Puts an entry in the list where its value belongs; 0 when it isn't good enough.
+tAIUnknownCourseEntry* func_00166968(tAIUnknownCoursePart* part, int value, const tAIUnknownCourseEntry* entry);
+
+// Ends a race: enters the riders of the players in the course's record lists.
+void tAIUnknownTable::func_00164FC0()
+{
+    int i;
+    if (Roster.Unknown320 == 3 || Roster.Unknown320 == 5) {
+        for (i = 0; i < Roster.Count; i++) {
+            cBoarder* rider = D_00337C58->Unknown730->func_001814A8(i);
+            if (Roster.Entries[i].Unknown65 >= 0 && rider->Unknown418 <= 0) {
+                func_00165400(Roster.Entries[i].Unknown65);
+            }
+        }
+    }
+    Unknown320C.func_0016BCB0();
+    func_00166A58();
+    for (i = 0; i < 4; i++) {
+        if (Slots[i].Unknown10) {
+            Unknown3258 = 1;
+        }
+        Slots[i].Unknown10 = 0;
+    }
+    for (i = 0; i < 5; i++) {
+        D_0032ECA0[i].Rider = -1;
+    }
+    int count = 0;
+    tAIUnknownCourseEntry entry;
+    tAIUnknownRecord150* record = &Options.Unknown16BC[Roster.Unknown31C];
+    switch (Roster.Unknown320) {
+    case 3:
+    case 5:
+        for (i = 0; i < Roster.Count; i++) {
+            int index = Unknown3264.Unknown00[i];
+            tAIUnknownEntry* rider = &Roster.Entries[index];
+            if (rider->Unknown65 >= 0) {
+                int slot = func_00166550(rider->Unknown65);
+                libc__strcpy_newlib_(entry.Unknown00, func_00164918(rider->Unknown65));
+                entry.Unknown0C = Slots[slot].Unknown14->Unknown00;
+                tAIUnknownCourseEntry* added =
+                    func_00166968(&record->B, Unknown3264.Unknown30[index].Unknown7C, &entry);
+                if (added) {
+                    D_0032ECA0[count].Rider = rider->Unknown65;
+                    D_0032ECA0[count].Kind = 1;
+                    D_0032ECA0[count].Part = &record->B;
+                    D_0032ECA0[count].Entry = added;
+                    count++;
+                }
+            }
+        }
+        break;
+    case 2:
+    case 4:
+        for (i = 0; i < Roster.Count; i++) {
+            int index = Unknown3264.Unknown00[i];
+            tAIUnknownEntry* rider = &Roster.Entries[index];
+            if (rider->Unknown65 >= 0) {
+                int slot = func_00166550(rider->Unknown65);
+                libc__strcpy_newlib_(entry.Unknown00, func_00164918(rider->Unknown65));
+                entry.Unknown0C = Slots[slot].Unknown14->Unknown00;
+                tAIUnknownCourseEntry* added = func_00166968(&record->A, Unknown3264.Unknown18[index], &entry);
+                if (added) {
+                    D_0032ECA0[count].Rider = rider->Unknown65;
+                    D_0032ECA0[count].Kind = 0;
+                    D_0032ECA0[count].Part = &record->A;
+                    D_0032ECA0[count].Entry = added;
+                    count++;
+                }
+            }
+        }
+        break;
+    case 7: {
+        int index = Unknown3264.Unknown00[0];
+        tAIUnknownEntry* rider = &Roster.Entries[index];
+        int slot = func_00166550(rider->Unknown65);
+        libc__strcpy_newlib_(entry.Unknown00, func_00164918(rider->Unknown65));
+        entry.Unknown0C = Slots[slot].Unknown14->Unknown00;
+        tAIUnknownCourseEntry* added = func_00166968(&record->C, Unknown3264.Unknown18[index], &entry);
+        if (added) {
+            D_0032ECA0[count].Rider = rider->Unknown65;
+            D_0032ECA0[count].Kind = 2;
+            D_0032ECA0[count].Part = &record->C;
+            D_0032ECA0[count].Entry = added;
+            count++;
+        }
+        break;
+    }
+    }
+    if (count > 0) {
+        Unknown3258 = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00165400__15tAIUnknownTablei);
 #ifdef SKIP_ASM
@@ -1143,7 +1248,11 @@ INCLUDE_ASM("main/gamedata", func_00165660__15tAIUnknownTableP16tAIUnknown331EA8
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* out)
 {
-    out->set(src->Unknown00, src->Unknown28, src->Unknown30);
+    out->Unknown00 = src->Unknown00;
+    out->Unknown04 = src->Unknown28;
+    out->Unknown08 = src->Unknown30;
+    out->Unknown10 = static_cast<tEntryValue>(0);
+    out->Unknown0C = static_cast<tEntryValue>(0);
 }
 #endif
 
@@ -1245,6 +1354,205 @@ void tAIUnknownTable::func_00165B98()
 #endif
 
 INCLUDE_ASM("main/gamedata", func_00165CF0__15tAIUnknownTable);
+#ifdef SKIP_ASM
+// 96.2%, see doc/problematic_functions.md
+// Fills the roster for a race: the players' riders, then their rivals, then others at random, in a random order.
+void tAIUnknownTable::func_00165CF0()
+{
+    int riders[6];
+    int slots[6];
+    tAIUnknownSlotExtra* extra = 0;
+    int used = 0;
+    int count = 0;
+    Roster.Unknown330 = 3;
+    for (int i = 0; i < 6; i++) {
+        riders[i] = 12;
+        slots[i] = -1;
+    }
+    for (int i = 0; i < 4 && count != Roster.Count; i++) {
+        if (Slots[i].Id >= 0) {
+            slots[count] = i;
+            int rider = Slots[i].Unknown14->Unknown00;
+            riders[count] = rider;
+            used |= 1 << rider;
+            extra = Slots[i].Unknown18;
+            count++;
+        }
+    }
+    if (riders[0] == 12) {
+        riders[0] = BXrand() % 12;
+        used |= 1 << riders[0];
+        count++;
+    }
+    D_0032ECF0.func_00168720(riders[0], Roster.Unknown31C, Roster.Unknown320, 3);
+    int* rivals = D_0032ECF0.func_00168B80();
+    for (int i = 0; i < 5 && count != Roster.Count; i++) {
+        if (rivals[i] != 12 && !((used >> rivals[i]) & 1)) {
+            riders[count] = rivals[i];
+            used |= 1 << riders[count];
+            count++;
+        }
+    }
+    if (count < Roster.Count) {
+        int weights[12];
+        for (int i = 0; i < 12; i++) {
+            if ((used >> i) & 1) {
+                weights[i] = -1;
+            } else {
+                weights[i] = BXrand() % 10000;
+            }
+        }
+        while (count < Roster.Count) {
+            int most = -1;
+            int rider = 12;
+            for (int i = 0; i < 12; i++) {
+                if (weights[i] > most) {
+                    most = weights[i];
+                    rider = i;
+                }
+            }
+            weights[rider] = -1;
+            riders[count] = rider;
+            count++;
+        }
+    }
+    if (Roster.Count >= 2) {
+        int first = riders[0];
+        int rider;
+        int slot;
+        for (int i = 0; i < Roster.Count; i++) {
+            int j = BXrand() % Roster.Count;
+            {
+                rider = riders[j];
+                slot = slots[j];
+                int otherSlot = slots[i];
+                int otherRider = riders[i];
+                slots[j] = otherSlot;
+                riders[j] = otherRider;
+                slots[i] = slot;
+                riders[i] = rider;
+            }
+        }
+        int place = 0;
+        while (place < Roster.Count && riders[place] != first) {
+            place++;
+        }
+        if (Roster.Unknown31C == 11 && (place == 2 || place == 3)) {
+            {
+                rider = riders[1];
+                slot = slots[1];
+                int otherSlot = slots[place];
+                int otherRider = riders[place];
+                slots[1] = otherSlot;
+                riders[1] = otherRider;
+                slots[place] = slot;
+                riders[place] = rider;
+            }
+            place = 1;
+        }
+        if (rivals[0] != 12) {
+            int other = -1;
+            for (int i = 0; i < Roster.Count && other == -1; i++) {
+                if (riders[i] == rivals[0]) {
+                    other = i;
+                }
+            }
+            if (other >= 0) {
+                if (place == 0) {
+                    if (other == 1) {
+                        other = 0;
+                    }
+                    {
+                        rider = riders[0];
+                        slot = slots[0];
+                        int otherSlot = slots[1];
+                        int otherRider = riders[1];
+                        slots[0] = otherSlot;
+                        riders[0] = otherRider;
+                        slots[1] = slot;
+                        riders[1] = rider;
+                    }
+                    place = 1;
+                }
+                {
+                    rider = riders[place - 1];
+                    slot = slots[place - 1];
+                    int otherSlot = slots[other];
+                    int otherRider = riders[other];
+                    slots[place - 1] = otherSlot;
+                    riders[place - 1] = otherRider;
+                    slots[other] = slot;
+                    riders[other] = rider;
+                }
+            }
+        }
+        if (rivals[1] != 12) {
+            int other = -1;
+            for (int i = 0; i < Roster.Count && other == -1; i++) {
+                if (riders[i] == rivals[1]) {
+                    other = i;
+                }
+            }
+            if (other >= 0) {
+                if (place == Roster.Count - 1) {
+                    if (other == Roster.Count - 2) {
+                        other = place;
+                    }
+                    {
+                        rider = riders[place];
+                        slot = slots[place];
+                        int otherSlot = slots[Roster.Count - 2];
+                        int otherRider = riders[Roster.Count - 2];
+                        slots[place] = otherSlot;
+                        riders[place] = otherRider;
+                        slots[Roster.Count - 2] = slot;
+                        riders[Roster.Count - 2] = rider;
+                    }
+                    place = Roster.Count - 2;
+                }
+                {
+                    rider = riders[place + 1];
+                    slot = slots[place + 1];
+                    int otherSlot = slots[other];
+                    int otherRider = riders[other];
+                    slots[place + 1] = otherSlot;
+                    riders[place + 1] = otherRider;
+                    slots[other] = slot;
+                    riders[other] = rider;
+                }
+            }
+        }
+    }
+    for (int i = 0; i < Roster.Count; i++) {
+        int slot = slots[i];
+        int rider = riders[i];
+        if (slot < 0) {
+            if (extra) {
+                func_0016AE68(&D_00331EA8[rider], &extra->Values[rider], &Roster.Entries[i]);
+            } else {
+                func_0016AE68(&D_00331EA8[rider], 0, &Roster.Entries[i]);
+            }
+        } else {
+            int outfit = Slots[slot].Unknown14->Unknown0C;
+            // An outfit that another player's same rider wears is changed, and the new one is checked again.
+            int j = 0;
+            while (j < 4) {
+                if (j != slot && Slots[j].Id >= 0 && Slots[j].Unknown14->Unknown00 == rider &&
+                    Slots[j].Unknown14->Unknown0C == Slots[slot].Unknown14->Unknown0C) {
+                    Slots[slot].Unknown14->Unknown0C = (Slots[j].Unknown14->Unknown0C + 1) % 7;
+                } else {
+                    j++;
+                }
+            }
+            Slots[slot].Unknown04 = Options.Unknown1684[Slots[slot].Id];
+            func_0016A9D8(&Slots[slot], &Roster.Entries[i]);
+            Slots[slot].Unknown14->Unknown0C = outfit;
+        }
+    }
+    D_0032ECF0.func_00168B88(&Roster);
+    D_003352B4->func_00167EA0(Roster.Count, Roster.Entries, Slots);
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00166450__15tAIUnknownTable);
 #ifdef SKIP_ASM

@@ -82,7 +82,7 @@ INCLUDE_ASM("fe/fe3dcharacter", func_00266208__14cFE3DCharacter);
 void cFE3DCharacter::func_00266208()
 {
     const tBoardInfo* board = &D_00332148[Unknown0B0][Unknown158];
-    Unknown0A8->Unknown40 = 0;
+    Unknown0A8->Unknown40 = static_cast<tEntryValue>(0);
     Unknown0A8->Unknown44 = board->Unknown08;
     Unknown0A8->Unknown48 = D_0032B390.func_0016B1D0(Unknown0B0, Unknown158);
     Unknown0A8->Unknown50 = D_0032B390.func_0016B220(Unknown0B0, 0);

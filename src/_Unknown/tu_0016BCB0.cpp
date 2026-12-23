@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ai/ai.h"
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016BCB0);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016BCB0__14tAIUnknown320C);
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C008);
 

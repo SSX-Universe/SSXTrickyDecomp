@@ -76,6 +76,7 @@ public:
                       const tAIUnknown37B390* rule);
     void func_001689E0(const tAIUnknown37B390* rule);
     void func_00168A18(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg);
+    int* func_00168B80();
     void func_00168B88(tAIUnknownRoster* roster);
     void func_001691F0(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg,
                        const int* others, int otherCount);
