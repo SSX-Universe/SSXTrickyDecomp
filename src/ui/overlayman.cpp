@@ -152,7 +152,7 @@ void cOverlayMan::func_0017DF00()
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
     graphics->IdentityView();
     graphics->func_001E9418(0);
-    D_00337FF8 = 0.15f;
+    D_00337FE8.Unknown10 = 0.15f;
     graphics->func_001E94E8(1);
     graphics->func_001E9478(2, 2, 0.08f);
     for (int i = 0; i < 19; i++) {
@@ -902,7 +902,7 @@ void cBackdropOverlay::func_001AA630(int align, float x, float y, const unsigned
         colour.G = 1.0f;
         colour.B = 1.0f;
         D_00337FE8.func_0014EEE8(colour);
-        D_00337FE8.A *= Unknown70;
+        D_00337FE8.Colour.A *= Unknown70;
         func_0019D568(Unknown04, title, 1.2f, titleX, top);
         top += reinterpret_cast<tOverlayTarget*>(Unknown04)->Unknown0C * 1.2f + 9.0f;
     }
@@ -913,7 +913,7 @@ void cBackdropOverlay::func_001AA630(int align, float x, float y, const unsigned
         colour.G = 1.0f;
         colour.B = 1.0f;
         D_00337FE8.func_0014EEE8(colour);
-        D_00337FE8.A *= Unknown70;
+        D_00337FE8.Colour.A *= Unknown70;
         float pictureY;
         if (selected >= 0) {
             pictureY = top + lineHeight * selected + reinterpret_cast<tOverlayTarget*>(Unknown04)->Unknown0C * scale * 0.5f;
@@ -939,7 +939,7 @@ void cBackdropOverlay::func_001AA630(int align, float x, float y, const unsigned
                 colour.B = 0.4f;
                 D_00337FE8.func_0014EEE8(colour);
             }
-            D_00337FE8.A *= Unknown70;
+            D_00337FE8.Colour.A *= Unknown70;
             func_0019D568(Unknown04, texts[i], scale * D_00338208, left, top - offset);
         } else {
             tARGB colour;
@@ -955,7 +955,7 @@ void cBackdropOverlay::func_001AA630(int align, float x, float y, const unsigned
                 colour.B = 0.4f;
                 D_00337FE8.func_0014EEE8(colour);
             }
-            D_00337FE8.A *= Unknown70;
+            D_00337FE8.Colour.A *= Unknown70;
             func_0019D568(Unknown04, texts[i], scale, left, top);
         }
         top += lineHeight;
@@ -1044,7 +1044,7 @@ void cResultsOverlay::func_001AAEC0(float y)
     colour.G = 0.773f;
     colour.B = 0.827f;
     D_00337FE8.func_0014EEE8(colour);
-    D_00337FE8.A *= Unknown70;
+    D_00337FE8.Colour.A *= Unknown70;
     top += 7.0f;
     cUnknownTextTable* texts = static_cast<cUnknownTextTable*>(D_00337C58->Unknown50);
     func_0019D568(cScreenOverlay::Unknown08, func_002C5160(texts, D_0032B390.func_0016B650(D_0032B390.Roster.Unknown31C)), 0.78f, 116.0f, top);
@@ -1066,9 +1066,9 @@ void cResultsOverlay::func_001AB028()
     graphics->SetTexture(-1, 0);
     graphics->func_001E9418(3);
     if (D_0032B390.Roster.Unknown320 == 3) {
-        func_0019B108(&D_00337FE8, 286.5f, 155.0f, 3.0f, 260.0f);
+        D_00337FE8.func_0019B108(286.5f, 155.0f, 3.0f, 260.0f);
     } else {
-        func_0019B108(&D_00337FE8, 316.5f, 120.0f, 3.0f, 214.0f);
+        D_00337FE8.func_0019B108(316.5f, 120.0f, 3.0f, 214.0f);
     }
 }
 #endif

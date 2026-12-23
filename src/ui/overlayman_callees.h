@@ -6,6 +6,7 @@
 // Unnamed functions of the game's own code that the overlays call (the text helpers work on the 16-bit
 // strings of the locale tables).
 #include "bx/appman.h"
+#include "render/unknown337fe8.h"
 
 class cUnknownTextTable;
 
@@ -13,9 +14,6 @@ class cScreenOverlay;
 class tAIUnknownTable;
 class cLessonMan;
 class cAIUnknown730;
-
-extern float D_00337FF8;
-
 int func_0016BB58(int value); // at most 3
 int func_0016BAA8(int score, int course); // 0 to 2: gold, silver or bronze for a score; 3: none
 int func_0016B9A0(int index); // entries of three tables, -1 when out of range
@@ -38,7 +36,6 @@ void func_0019D6E0(tFE3DFont* font, const char* text, float scale, float x, floa
 void func_0019D3F0(tFE3DFont* font, const char* format, float scale, float x, float y, ...);
 void func_0019D0C0(tFE3DFont* font, const unsigned short* text, float x, float y, float scale);
 void func_0019CF70(tFE3DFont* font, const char* text, float x, float y, float scale);
-void func_0019B108(const tARGB* colour, float x, float y, float width, float height); // fills a rectangle; reads a depth after the colour
 float func_00250D60(float angle); // a sine or cosine (range reduction by 1/pi)
 
 const unsigned short* func_002C5160(cUnknownTextTable* table, int id); // the text of a string id

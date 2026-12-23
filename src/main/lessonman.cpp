@@ -855,7 +855,7 @@ void func_0014EED0(void* record, float a, float b, int arg, float c, float d)
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014EEE8__5tARGBRC5tARGB);
+INCLUDE_ASM("main/lessonman", func_0014EEE8__14cUnknown337FE8RC5tARGB);
 
 INCLUDE_ASM("main/lessonman", func_0014EF00__10cLessonMan);
 
