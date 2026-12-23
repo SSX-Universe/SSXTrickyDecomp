@@ -860,7 +860,7 @@ public:
     /* 0xE4 */ int UnknownE4[6];
     /* 0xFC */ cAsyncBigFile AsyncFile0;
     /* 0x110 */ cAsyncBigFile AsyncFile1;
-    /* 0x124 */ cAsyncBdrLoad Unknown124;
+    /* 0x124 */ cAsyncBdrLoad RecoverControl;
     /* 0x4F8 */ int Unknown4F8;
     /* 0x4FC */ int Unknown4FC;
     /* 0x500 */ int Unknown500;
