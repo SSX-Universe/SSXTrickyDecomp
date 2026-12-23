@@ -4,7 +4,7 @@ Used by check_func.py (one function) and matching_report.py (every function).
 
 A function matches when objdiff reports 100%, or when the only differences are:
   - the trailing nop that pads the retail function to an 8-byte boundary (part of the retail symbol's
-    size but not of the compiled function's), or
+    size but not of the compiled function's): one nop only, since more is another alignment, or
   - the name of a data symbol: retail code still refers to unsplit data as D_XXXXXXXX (or jtbl_/lit_),
     while the C++ defines that data itself (a static table, a string literal, a vtable). When both sides
     name a symbol with a known address, the two addresses, addends included, must be equal, or
@@ -395,8 +395,10 @@ def compare(left, right):
         return True
 
     def is_padding(i):
-        return all(lr[j][0].strip() in ("nop", "") and (j >= len(rr) or not rr[j][0].strip())
-                   for j in range(i, len(lr)))
+        # One nop at most: what 8-byte alignment can need after a compiled function. More would be another
+        # alignment (hand-written asm padded to 16), which a real link wouldn't reproduce (audit of 2026-12-24).
+        return len([j for j in range(i, len(lr)) if lr[j][0].strip()]) <= 1 and \
+            all(lr[j][0].strip() in ("nop", "") and (j >= len(rr) or not rr[j][0].strip()) for j in range(i, len(lr)))
 
     first_diff = next((i for i in range(max(len(lr), len(rr)))
                        if ((i < len(lr) and lr[i][1]) or (i < len(rr) and rr[i][1])) and not same_but_data_name(i)),

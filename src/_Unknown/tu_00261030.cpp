@@ -5,7 +5,7 @@ INCLUDE_ASM("_Unknown/tu_00261030", func_00261030);
 
 INCLUDE_ASM("_Unknown/tu_00261030", func_00261038);
 
-INCLUDE_ASM("_Unknown/tu_00261030", __tf18SphereTreeBufCache);
+INCLUDE_ASM("_Unknown/tu_00261030", func_00261060);
 
 INCLUDE_ASM("_Unknown/tu_00261030", func_002610A0__FPv);
 #ifdef SKIP_ASM

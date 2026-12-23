@@ -3162,4 +3162,4 @@ INCLUDE_ASM("ai/boarder", __tf22cRailSlideControlState);
 
 INCLUDE_ASM("ai/boarder", __tf17cSpinControlState);
 
-INCLUDE_ASM("ai/boarder", func_00123A48);
+INCLUDE_ASM("ai/boarder", __tf19cReplayRecordHeader);
