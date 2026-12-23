@@ -947,7 +947,6 @@ void cFE3DWNameEntry::destroyListNode()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__15cFE3DWNameEntry);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 // Draws the grid of 42 characters, with the cursor widget at the selected one. An 'e' stands for the text of string 0x112
 // and a 'd' for an icon.
 void cFE3DWNameEntry::unknownSlot11()
@@ -980,9 +979,8 @@ void cFE3DWNameEntry::unknownSlot11()
             tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
             float scale = Unknown118 * D_0034846C;
             float textY = y + font->MaxCharHeight * (Unknown118 - D_0034846C) * 0.5f;
-            func_0019D770(reinterpret_cast<int>(font),
-                          func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x112),
-                          scale, x, textY);
+            func_0019D770(reinterpret_cast<int>(font), scale, x, textY,
+                          func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x112));
         } else if (text[0] == 'd') {
             tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
             float height = font->MaxCharHeight * Unknown118;
@@ -1246,7 +1244,7 @@ void cFE3DWSingleLineText::unknownSlot39()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__20cFE3DWSingleLineText);
 #ifdef SKIP_ASM
-// 90.0%, see doc/problematic_functions.md
+// 92.9%, see doc/problematic_functions.md
 void cFE3DWSingleLineText::unknownSlot11()
 {
     if (!Unknown14) {
@@ -1382,7 +1380,7 @@ cFE3DWColouredText::~cFE3DWColouredText() {}
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DWColouredText);
 #ifdef SKIP_ASM
-// 93.0%, see doc/problematic_functions.md
+// 95.5%, see doc/problematic_functions.md
 // Draws the first Unknown140 characters in the text's own colour and the ones after the next in the widget's.
 void cFE3DWColouredText::unknownSlot11()
 {
@@ -1631,7 +1629,7 @@ void cFE3DScrollingText::unknownSlot38(const t4Vector& value)
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 98.2%, see doc/problematic_functions.md
+// 99.1%, see doc/problematic_functions.md
 // Draws the lines, fading the first and the last with the scroll position.
 void cFE3DScrollingText::unknownSlot11()
 {
@@ -1678,7 +1676,7 @@ void cFE3DScrollingText::unknownSlot11()
                 colour.X = alpha;
                 D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(colour));
                 if (Unknown1B8) {
-                    func_0019D568(reinterpret_cast<int>(font), text, Unknown18C, x, y);
+                    func_0019D568(reinterpret_cast<int>(font), Unknown18C, x, y, text);
                 } else {
                     font->text(x, y, Unknown18C, text);
                 }
@@ -1687,7 +1685,7 @@ void cFE3DScrollingText::unknownSlot11()
                 colour.X = alpha;
                 D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(colour));
                 if (Unknown1B4) {
-                    func_0019D568(reinterpret_cast<int>(font), text, Unknown18C, x, y);
+                    func_0019D568(reinterpret_cast<int>(font), Unknown18C, x, y, text);
                 } else {
                     font->text(x, y, Unknown18C, text);
                 }

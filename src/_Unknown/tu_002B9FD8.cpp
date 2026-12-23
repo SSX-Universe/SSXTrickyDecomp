@@ -7,6 +7,7 @@
 #include "render/ps2graphicsman.h"
 #include "snd.h"
 #include "video/videoplayer.h"
+#include "synctask.h"
 #include "videoplayer_callees.h"
 
 // Plays an MPEG film with its sound (the class name is from its type information). Size 0xC0.
@@ -142,7 +143,7 @@ void cPS2VideoPlayer::func_002BA290(tMpeg* mpeg, unsigned char* picture)
         }
         graphics->UploadImage(x, 0, 16, height, reinterpret_cast<int>(Unknown20));
         picture += rows * 0x400;
-        func_002CED00(0);
+        SYNCTASK_run(0);
         x += 16;
     }
 }
@@ -164,7 +165,7 @@ int cPS2VideoPlayer::func_002BA438(tMpeg* mpeg, void* data)
 {
     unsigned char* chunk;
     while ((chunk = STREAM_get(Unknown38)) == 0 && !STREAM_isendofstream(Unknown38)) {
-        func_002CED00(0);
+        SYNCTASK_run(0);
     }
     int size;
     int i;
@@ -214,7 +215,7 @@ void cPS2VideoPlayer::unknownSlot1(const char* name, int value)
     sceMpegCreate(&Unknown68, Unknown28, 0x168800);
     func_002EA370(&Unknown68, 1, func_002BA408, this);
     while (STREAM_gettable(Unknown38) < 0x64000 && STREAM_state(Unknown38) == 1) {
-        func_002CED00(0);
+        SYNCTASK_run(0);
     }
     func_002D4A60(&Unknown40);
     int size = SNDSTRM_overheadtap(1, 30);
@@ -227,7 +228,7 @@ void cPS2VideoPlayer::unknownSlot1(const char* name, int value)
     }
     while (!Unknown10) {
         unknownSlot2();
-        func_002CED00(0);
+        SYNCTASK_run(0);
         unknownSlot3(-1);
     }
 }
@@ -267,7 +268,7 @@ void cPS2VideoPlayer::unknownSlot3(int value)
     }
     func_002BA290(&Unknown68, Unknown24);
     while (*reinterpret_cast<volatile unsigned long*>(0x12001000) & 0x2000) { // GS_CSR's field bit
-        func_002CED00(0);
+        SYNCTASK_run(0);
     }
     D_00337C58->Unknown724->PageFlip(true);
 }

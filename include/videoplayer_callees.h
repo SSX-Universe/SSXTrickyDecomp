@@ -35,7 +35,6 @@ extern int D_003BB978; // the default allocation flags
 
 #ifdef __cplusplus
 }
-int func_002CED00(int value); // unnamed: called in every wait loop
 #endif
 
 #endif /* VIDEOPLAYER_CALLEES_H */

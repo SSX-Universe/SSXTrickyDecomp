@@ -77,7 +77,7 @@ void CDeci2CopydataCommDriver::unknownSlot1()
     D_003D37C0.Unknown00 = ps2sdk__sceDeci2Open(0xE001, &D_003D37C0, CDeci2CopyDataDriver__DeciHandler);
     if (D_003D37C0.Unknown00 >= 0) {
         D_00403800 = this;
-        func_002CEBE8(func_002B7848, 0, 0);
+        SYNCTASK_add(func_002B7848, 0, 0);
     }
 }
 #endif
