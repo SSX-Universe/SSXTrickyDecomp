@@ -904,7 +904,6 @@ void cReplayControlOverlay::func_001EDED0(int value)
 INCLUDE_ASM("ui/replayoverlay", func_001EDEF0__21cReplayControlOverlay);
 #ifdef SKIP_ASM
 // 99.2%, see doc/problematic_functions.md
-// 99.2%, see doc/problematic_functions.md
 void cReplayControlOverlay::func_001EDEF0()
 {
     if (Unknown4A4 || Unknown488) {
@@ -1289,8 +1288,9 @@ void cReplayOverlay::func_001EF990(int state)
             }
             int view = D_0032B390.func_00166550(
                 D_00337C58->Unknown730->Unknown1C->Unknown8C[Unknown448]->Unknown0->Unknown464->Unknown65);
-            D_00337C58->Unknown730->Views[0].Unknown10->func_00173C50(
-                (D_00337C58->Unknown730->Views + view)->Unknown10->func_00174008());
+            // The rider the view's camera follows, named for the match (98.1% without it).
+            cBoarder* rider = (D_00337C58->Unknown730->Views + view)->Unknown10->func_00174008();
+            D_00337C58->Unknown730->Views[0].Unknown10->func_00173C50(rider);
             if (!D_00337C58->Unknown730->Unknown40->EndReplay) {
                 D_00337C58->Unknown730->func_00181D60();
             }

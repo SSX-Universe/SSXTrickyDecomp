@@ -18,6 +18,7 @@ extern int D_00392CF8[]; // blend modes
 INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8BC8__11tNodeEffect);
 #ifdef SKIP_ASM
 // Draws the emitter unless its bounds are outside the view (SSX 3's cStaticEmitter::render).
+// 87.6%, see doc/problematic_functions.md
 void tNodeEffect::func_001D8BC8()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
