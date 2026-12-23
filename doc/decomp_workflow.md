@@ -118,6 +118,11 @@ calls break (one rename cost `sound/musicsys` a match). Keep the symbol and decl
 - A global with a constructor gets GCC's static initialiser `_GLOBAL_$I$<first global>`: name the stub that way
   and define the global (`cBucketMan gBucketMan;`) under `SKIP_ASM` only.
 
+- `operator delete` was inline in a header of the original: retail has a copy of it among the inline copies of many
+  files. A unit that lacks only that copy (`inline_copies.py`: "retail has func_X, ours doesn't write it", with X the
+  pool-or-REAL free) includes `include/gamedelete.h` under `SKIP_ASM`, directly after `common.h`, so the copy is written
+  where retail has it. One missing copy keeps every copy of the unit from counting.
+
 ## Budgets and partials
 
 - Fresh function: 2-3 real attempts (compiles), then record it as a partial and move on.
