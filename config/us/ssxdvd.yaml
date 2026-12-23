@@ -150,9 +150,7 @@ segments:
       - [0x381e0, cpp, ai/cmpturn]
       - [0x39210, cpp, ai/computer]
       - [0x3b840, cpp, object/counternode]
-      - [0x3c880, cpp, _Unknown/tu_0013B880]
       - [0x3c8c0, cpp, object/scriptnode]  # descriptive
-      - [0x3e680, cpp, _Unknown/tu_0013D680]
       - [0x3e6c0, cpp, _Unknown/tu_0013D6C0]
       - [0x3f0b8, cpp, object/railmannode]
       - [0x4baa0, cpp, main/lessonman]  # descriptive
@@ -781,9 +779,7 @@ segments:
       - [0x26aa60, .rodata, ai/boarderrender]
       - [0x26b890, .rodata, ai/computer]
       - [0x26c0a0, .rodata, object/counternode]
-      - [0x26c5e0, .rodata, _Unknown/tu_0013B880]
       - [0x26c600, .rodata, object/scriptnode]
-      - [0x26d1b0, .rodata, _Unknown/tu_0013D680]
       - [0x26d390, .rodata, object/railmannode]
       - [0x26f3e0, .rodata, main/lessonman]
       - [0x26fdd0, .rodata, _Unknown/tu_0014F510]
