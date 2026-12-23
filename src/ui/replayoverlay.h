@@ -1,46 +1,129 @@
 #ifndef UI_REPLAYOVERLAY_H
 #define UI_REPLAYOVERLAY_H
 
+// The two overlays of a replay. The inline functions have out-of-line copies in the unit (#pragma implementation in
+// the .cpp).
+#pragma interface
+
+#include "replay/replay.h"
 #include "ui/saveoverlay.h"
 
-// RTTI at 0x1F0780 identifies the save overlay base. The backdrop is a virtual base.
-class cReplayOverlay : public cSaveOverlay {
+class cBoarder;
+class tFE3DFont;
+
+// A picture of the full button list, from the list's middle. Size 0xC.
+struct tUnknown33F0B0 {
+    /* 0x0 */ float X;
+    /* 0x4 */ float Y;
+    /* 0x8 */ int Picture;
+};
+
+// A text of the full button list, with the lines from it to its button. Size 0x20.
+struct tUnknown33F150 {
+    /* 0x00 */ float X;
+    /* 0x04 */ float Y;
+    /* 0x08 */ int Text;
+    /* 0x0C */ int Align; // 0 centred, 1 from X, 2 up to X
+    /* 0x10 */ float Length; // the first line's, 0 for none
+    /* 0x14 */ float Drop; // the second line's, upwards when negative
+    /* 0x18 */ int Picture; // -1 for none
+    /* 0x1C */ int Unknown1C; // how the picture is drawn, 0 for from its corner
+};
+
+// The replay's controls (RTTI name: the string "21cReplayControlOverlay" in the type-info function at 0x1F0808,
+// which calls cBackdropOverlay's). Its vtable is at 0x394338.
+class cReplayControlOverlay : public cBackdropOverlay {
 public:
-    virtual ~cReplayOverlay();
+    virtual ~cReplayControlOverlay();
+    virtual void func_001C0060();
+    virtual void func_001A88F8();
+    virtual void func_001C0050(int arg);
+    virtual void func_001C0048(int arg);
+
     void func_001EC6E8();
+    void func_001EC728();
+    void func_001ECEA0(); // the panel's texts
     void func_001EDED0(int value);
-    void func_001EC7D8();
     void func_001EE660();
     void func_001EE6E8();
-    virtual void func_001D3AE0();
-    virtual void callbackWriteEnd();
-    virtual int func_001D3B00();
-    void func_001EF990(int value);
-    void func_001EFDB0(int pad);
-    void func_001F0578();
-    void func_001F0580();
-    void func_001F0588();
-    void func_001F0590(int value);
-    cReplayOverlay* func_001F0598();
-    void func_001F07D8();
-    void func_001F07E0();
-    void func_001F07E8();
-    void func_001F07F8();
+    void func_001ED490();
+    void func_001EDEF0();
+    void func_001EE720(); // the short list of the buttons, without the replay controls
+    void func_001EEE00(); // the full list of the buttons
 
-    /* 0x438 */ char Unknown438[8];
-    /* 0x440 */ int Unknown440;
-    /* 0x444 */ char Unknown444[0x478 - 0x444];
-    /* 0x478 */ float Unknown478;
+    // Declared in the reverse of the order retail keeps their copies in.
+    void func_001F07F8() { Unknown49C = 1; }
+    void func_001F07E8() { Unknown498 = 1; }
+    void func_001F07E0() { Unknown49C = 0; }
+    void func_001F07D8() { Unknown498 = 0; }
+
+    /* 0x348 */ tFE3DFont* Unknown348;
+    /* 0x34C */ tFE3DFont* Unknown34C;
+    /* 0x350 */ float Unknown350; // the top of the panel, which slides to one of the next two
+    /* 0x354 */ float Unknown354;
+    /* 0x358 */ float Unknown358;
+    /* 0x35C */ float Unknown35C; // the panel's left, right and width
+    /* 0x360 */ float Unknown360;
+    /* 0x364 */ float Unknown364;
+    /* 0x368 */ char Unknown368[4];
+    /* 0x36C */ float Unknown36C;
+    /* 0x370 */ char Unknown370[8];
+    /* 0x378 */ cUnknown1956B0 Unknown378; // what the replay holds
+    /* 0x3F0 */ unsigned short Unknown3F0[0x20]; // the title
+    /* 0x430 */ cUnknown195440 Unknown430; // the slots the replay is told to follow
+    /* 0x460 */ int Unknown460; // how many ticks the close view covers
+    /* 0x464 */ int Unknown464; // the first of them, before Unknown474 is added
+    /* 0x468 */ int Unknown468;
+    /* 0x46C */ int Unknown46C; // the tick a marked part starts at
+    /* 0x470 */ int Unknown470;
+    /* 0x474 */ int Unknown474;
+    /* 0x478 */ float Unknown478; // how opaque the message is
     /* 0x47C */ int Unknown47C;
-    /* 0x480 */ int Unknown480;
-    /* 0x484 */ char Unknown484[4];
+    /* 0x480 */ int Unknown480; // the message's string id
+    /* 0x484 */ int Unknown484; // the player the replay follows
     /* 0x488 */ int Unknown488;
-    /* 0x48C */ char Unknown48C[0xC];
+    /* 0x48C */ int Unknown48C;
+    /* 0x490 */ int Unknown490; // how many frames a repeating button has been held
+    /* 0x494 */ int Unknown494; // that button
     /* 0x498 */ int Unknown498;
-    /* 0x49C */ int Unknown49C;
-    /* 0x4A0 */ int Unknown4A0;
-    /* 0x4A4 */ char Unknown4A4[4];
+    /* 0x49C */ int Unknown49C; // the panel is drawn dimmed
+    /* 0x4A0 */ int Unknown4A0; // a part is being marked
+    /* 0x4A4 */ int Unknown4A4; // the panel is sliding
     /* 0x4A8 */ int Unknown4A8;
 };
 
-#endif
+// The menu over a replay: save it, leave it or go back to it. RTTI at 0x1F0780 identifies the save overlay base. The
+// backdrop is a virtual base, at 0x44C.
+class cReplayOverlay : public cSaveOverlay {
+public:
+    cReplayOverlay();
+    virtual ~cReplayOverlay() {}
+    virtual cReplayOverlay* func_001C01E0() { return this; }
+    void func_001F0590(int value) { Unknown440 = value; }
+    void func_001F0588() { func_001A8668(); }
+    void func_001F0580() { func_001A8658(); }
+    void func_001F0578() { func_001A8648(); }
+    virtual int func_001D3B00() { return func_001A8688(-1); }
+    virtual void callbackWriteEnd();
+    virtual void func_001D3AE0();
+    virtual int callbackWriteUpdate(int remaining);
+    virtual void func_001D3AF8();
+    virtual void func_001A88F8();
+    virtual void func_001C0050(int arg);
+    virtual void func_001C0048(int arg);
+    virtual void func_001C0060();
+
+    void func_001EF990(int state); // changes Unknown438 and does what goes with it
+    void func_001EFDB0(int pad);
+    void func_001EFEF0();
+    void func_001F00C8();
+    void func_001F01E8();
+
+    /* 0x438 */ int Unknown438; // 0 saving, 1 playing, 2 the menu, 4 asking whether to leave, 5 leaving
+    /* 0x43C */ int Unknown43C; // the selected line of the menu
+    /* 0x440 */ int Unknown440; // the overlay to open afterwards, -1 for none
+    /* 0x444 */ cBoarder* Unknown444; // the rider the camera goes back to
+    /* 0x448 */ int Unknown448; // the player the replay follows
+};
+
+#endif /* UI_REPLAYOVERLAY_H */
