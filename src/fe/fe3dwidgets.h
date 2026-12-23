@@ -324,6 +324,7 @@ public:
     cUnknown195FF0();
     ~cUnknown195FF0() {}
     void func_00195EE8(); // sets every member to its default
+    void func_001957D8(int count, int arg); // draws up to count characters (-1: all of them)
     int func_001964A0(); // how many lines the text has
     void func_00195FF0();
     void func_00196028(tFE3DFont* font);
@@ -358,7 +359,6 @@ public:
     // after an object at sp+0 is at sp+0x1470.
     /* 0x1270 */ int Unknown1270[0x80]; // the width of each line
 };
-void func_001957D8(cUnknown195FF0* text, int count, int arg); // draws up to count characters (-1: all of them)
 
 // A widget that draws text through an embedded layout object at 0x12C. Slots 9, 13, 24, 38 and 39 are its own.
 // Size at least 0xBA0.

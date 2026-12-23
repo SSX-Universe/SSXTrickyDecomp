@@ -1807,7 +1807,7 @@ void cPauseMenuOverlay::func_001AC7E0()
         func_0019D770(Unknown08, 0.76f, 550.0f, 245.0f, number);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         char name[0x100];
-        gGenTrickName(name, func_00154638(rider, Unknown7F4));
+        gGenTrickName(name, &func_00154638(rider, Unknown7F4)->Name);
         if (static_cast<unsigned int>(func_002FD260(name)) < 50) {
             reinterpret_cast<tFE3DFont*>(Unknown04)->func_0019D6E0(0.8f, 320.0f, 273.0f, name);
         } else {

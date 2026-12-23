@@ -310,12 +310,6 @@ void func_00136EA0(cBoarderHandler* object);
 const char* func_00157978(cLessonUnknown5820* record);
 int func_002FD260(const char* text);
 
-// A trick of the lessons (an entry of the table D_0031E210). Size 0x1C.
-struct tUnknown31E210 {
-    /* 0x00 */ tTrickNameDef Name;
-    /* 0x08 */ char Unknown08[0x14];
-};
-const tUnknown31E210* func_00154638(int page, int index);
 void func_0017A2F8(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonShortBlock* c);
 
 #endif /* MAIN_LESSONMAN_H */

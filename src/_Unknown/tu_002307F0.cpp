@@ -776,7 +776,7 @@ void func_00231C50(cBXAudio* audio)
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00231FF8__FP8cBXAudio);
 #ifdef SKIP_ASM
 // Tells the crowd's favour before the race: how many of the others like or dislike the first player's rider.
-// 98.3%, see doc/problematic_functions.md
+// 97.3%, see doc/problematic_functions.md
 void func_00231FF8(cBXAudio* audio)
 {
     func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
