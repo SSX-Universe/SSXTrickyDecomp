@@ -197,7 +197,7 @@ void cBoarder::func_00116A88(int flag)
 
 INCLUDE_ASM("ai/boarder", func_00116AB8__8cBoarder);
 #ifdef SKIP_ASM
-// 87.4%, see doc/problematic_functions.md
+// 88.4%, see doc/problematic_functions.md
 // Puts the rider at the start of his path and resets him.
 void cBoarder::func_00116AB8()
 {
@@ -359,7 +359,7 @@ void cBoarder::func_00117190()
 
 INCLUDE_ASM("ai/boarder", update__8cBoarder);
 #ifdef SKIP_ASM
-// 99.41%, see doc/problematic_functions.md
+// 99.6%, see doc/problematic_functions.md
 void cBoarder::update()
 {
     func_001166F0();
@@ -578,7 +578,6 @@ void cBoarder::func_00118068(cEventPath* first, cAIPath* second)
 
 INCLUDE_ASM("ai/boarder", func_00118090__8cBoarder);
 #ifdef SKIP_ASM
-// 96.9%, see doc/problematic_functions.md
 void cBoarder::func_00118090()
 {
     Unknown340 = Unknown344;
@@ -766,7 +765,6 @@ void cBoarder::func_00118830(int leave)
 
 INCLUDE_ASM("ai/boarder", func_00118C08__8cBoarderf);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Follows the AI path to a distance ahead of the rider, changing to another one when that fits better.
 void cBoarder::func_00118C08(float ahead)
 {
@@ -910,7 +908,6 @@ void cBoarder::func_00119C90(float first, float second, int third)
 
 INCLUDE_ASM("ai/boarder", func_00119D30__8cBoarderffi);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
 void cBoarder::func_00119D30(float first, float second, int third)
 {
     t4Vector position;
@@ -962,7 +959,6 @@ void cBoarder::func_0011A020(float first, float second, int index)
 
 INCLUDE_ASM("ai/boarder", func_0011A098__8cBoarderRC8t4Matrix);
 #ifdef SKIP_ASM
-// 98.3%, see doc/problematic_functions.md
 // Puts the rider at his place by a start position: 300 units to the side of it, ahead of it or both.
 void cBoarder::func_0011A098(const t4Matrix& start)
 {
@@ -1273,7 +1269,6 @@ void cBoarder::func_0011B1F8()
 
 INCLUDE_ASM("ai/boarder", __15cBoarderHandleris);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 cBoarderHandler::cBoarderHandler(short bucket) : cBxSortObjNode(bucket, 0x3EF)
 {
     Unknown5AE0 = this;
@@ -2325,7 +2320,6 @@ void cBoarder::func_0011F050(cBoarder* other)
 
 INCLUDE_ASM("ai/boarder", func_0011F118__8cBoarder);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
 int cBoarder::func_0011F118()
 {
     int count = D_00337C58->Unknown730->Unknown1C->Unknown88;
@@ -2489,7 +2483,6 @@ INCLUDE_ASM("ai/boarder", __tf15cBoarderHandler);
 
 INCLUDE_ASM("ai/boarder", _$_15cBoarderHandler);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 cBoarderHandler::~cBoarderHandler()
 {
 }

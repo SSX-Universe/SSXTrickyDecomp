@@ -816,7 +816,6 @@ void cFE3DStateDVDContent::func_00298368()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00275148__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00275148()
 {
     if (UnknownA8) {

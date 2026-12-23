@@ -458,7 +458,7 @@ void cAIUnknown46C0::func_00160140(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001601D0__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 96.8%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_001601D0(cBoarderSequence* sequence)
 {
     float x = Unknown24->Unknown27C;
@@ -612,7 +612,7 @@ void cAIUnknown46C0::func_00160AF0(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00160B20__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 97.6%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
 {
     float x = Unknown24->Unknown220.Vector.X;

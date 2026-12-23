@@ -2,7 +2,11 @@
 """Rewrites EE GCC's assembly so that our `as` gives what retail's assembler gave.
 
 usage: tools/ee_as_hazards.py [--no-loop-padding] in.s out.s
-(configure.py runs it between cc1 and `as` for the -DSKIP_ASM objects)
+(configure.py runs it between cc1 and `as` for some of the -DSKIP_ASM objects)
+
+Used only for the units that 2.9-991111-01's `as` still assembles: EA's libraries (LIBRARY_GROUPS in configure.py: the units
+of SN's compiler and lib/spch) and any game unit written in C. The game's C++ units go through 2.9-991111's `as`, which
+writes the move and cmp nops itself, and their cc1plus writes no nops before `div.s`.
 
 The `as` in tools/cc/ee-991111-01 leaves out nops that retail's assembler put between coprocessor 1 instructions, and
 our compiler writes two nops of its own that retail doesn't have. No option of any assembler available to the project

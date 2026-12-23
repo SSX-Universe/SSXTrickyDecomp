@@ -375,7 +375,6 @@ void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& fa
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportPerspective__15cPS2GraphicsManfff);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 // Sets a perspective projection for the top viewport: the matrices to clip space, guard band and GS coordinates, the
 // scissor and the sort key's range. The near plane is kept away from the camera, further while the race is set up.
 void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
@@ -536,7 +535,6 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportZBias__15cPS2GraphicsManfRC8t4Vector);
 #ifdef SKIP_ASM
-// 96.8%, see doc/problematic_functions.md
 // Moves the depth range so that what is drawn at pos comes out bias nearer or further along the view's z axis.
 void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 {
@@ -572,7 +570,7 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportOrthographic__15cPS2GraphicsManffffff);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
+// 97.4%, see doc/problematic_functions.md
 // The same for an orthographic projection of the box at (left, top), right wide and bottom high.
 void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ)
 {
@@ -3182,7 +3180,6 @@ cPS2GridMesh::~cPS2GridMesh()
 
 INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3Vector);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Packs each strip's two rows of vertices, interleaved, into the buffer not in use.
 void cPS2GridMesh::Update(t3Vector* verts)
 {

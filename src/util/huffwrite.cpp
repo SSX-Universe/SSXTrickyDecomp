@@ -747,7 +747,6 @@ void HUFF_analysis(HuffEncodeContext* EC, unsigned int opt, unsigned int chainsa
 
 INCLUDE_ASM("util/huffwrite", HUFF_pack__FP17HuffEncodeContextP13HUFFMemStructUi);
 #ifdef SKIP_ASM
-// 99.96%, see doc/problematic_functions.md
 void HUFF_pack(HuffEncodeContext* EC, HUFFMemStruct* dest, unsigned int opt)
 {
     unsigned char *bptr1;

@@ -239,7 +239,7 @@ void func_0022B330(void* block)
 
 INCLUDE_ASM("sound/icepick/worldtrigger", TriggerWorldAudio__11cWorldSoundRC8t4Vectori);
 #ifdef SKIP_ASM
-// 96.0%, see doc/problematic_functions.md
+// 99.6%, see doc/problematic_functions.md
 // Triggers every audio volume near the view's position: those of the instances in its grid cell.
 void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
 {
@@ -452,7 +452,6 @@ void func_0022BAF8(void* worldSound, int instance, int& trigger0, int& trigger1,
 
 INCLUDE_ASM("sound/icepick/worldtrigger", CalculateVolume__11cWorldSoundff);
 #ifdef SKIP_ASM
-// 95.8%, see doc/problematic_functions.md
 // The volume at a distance (0 at the centre to 1 at the edge) for a falloff curve.
 float cWorldSound::CalculateVolume(float type, float distance)
 {

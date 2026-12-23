@@ -462,7 +462,7 @@ void cHUDOverlay::func_001A1EB0()
 
 INCLUDE_ASM("ui/hudoverlay", func_001A88F8__11cHUDOverlay);
 #ifdef SKIP_ASM
-// 96.4%, see doc/problematic_functions.md
+// 97.9%, see doc/problematic_functions.md
 void cHUDOverlay::func_001A88F8()
 {
     func_001A1EB0();
@@ -629,7 +629,6 @@ void cHUDOverlay::func_001A88F8()
 
 INCLUDE_ASM("ui/hudoverlay", func_001C0060__11cHUDOverlay);
 #ifdef SKIP_ASM
-// 96.4%, see doc/problematic_functions.md
 void cHUDOverlay::func_001C0060()
 {
     if (D_00337C58->Unknown730->Unknown38->func_001A7BE0()->Flags) {
@@ -656,7 +655,6 @@ void cHUDOverlay::func_001C0060()
 
 INCLUDE_ASM("ui/hudoverlay", func_001C0058__11cHUDOverlay);
 #ifdef SKIP_ASM
-// 96.5%, see doc/problematic_functions.md
 void cHUDOverlay::func_001C0058()
 {
     if (D_00337C58->Unknown730->Unknown38->func_001A7BE0()->Flags) {
@@ -685,7 +683,7 @@ void cHUDOverlay::func_001C0058()
 
 INCLUDE_ASM("ui/hudoverlay", func_001A2C40__11cHUDOverlayiffff);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
+// 97.6%, see doc/problematic_functions.md
 // Draws one view's shapes and the texts of the score events. The panel positions are the layout's, moved by the view's.
 void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, float height)
 {

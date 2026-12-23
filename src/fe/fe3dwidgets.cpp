@@ -310,7 +310,6 @@ float cFE3DProgressBar::func_002AE7F0()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-// 98.1%, see doc/problematic_functions.md
 // Draws the bar: the empty part, the end mark, the part up to Unknown158 when that is above the value, the filled part in
 // a colour between the two of the ends, and the arrows when the widget is active.
 void cFE3DProgressBar::unknownSlot11()

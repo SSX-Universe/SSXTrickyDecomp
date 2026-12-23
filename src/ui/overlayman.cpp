@@ -957,7 +957,6 @@ void cBackdropOverlay::func_001A8FA0(float x, float y, float time, float unknown
 
 INCLUDE_ASM("ui/overlayman", func_001A91C8__16cBackdropOverlayfffff);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
 // Draws a percentage bar for a change from one value to another, with the new value and a word for it.
 void cBackdropOverlay::func_001A91C8(float x, float y, float from, float to, float time)
 {
@@ -1112,7 +1111,7 @@ void cBackdropOverlay::func_001A9BB8(float height, int layer)
 
 INCLUDE_ASM("ui/overlayman", func_001A9F80__16cBackdropOverlayiffff);
 #ifdef SKIP_ASM
-// 93.4%, see doc/problematic_functions.md
+// 95.2%, see doc/problematic_functions.md
 // Draws a box: its filling (bit 0) and its frame, a layer above (bit 1).
 void cBackdropOverlay::func_001A9F80(int flags, float x, float y, float width, float height)
 {
@@ -2066,7 +2065,6 @@ void cPauseMenuOverlay::func_001AD628()
 
 INCLUDE_ASM("ui/overlayman", func_001ADD28__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
 // The options page: moves between its lines and changes the value of the chosen one.
 void cPauseMenuOverlay::func_001ADD28()
 {
@@ -3342,7 +3340,7 @@ void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, int align, float x
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 81.7%, see doc/problematic_functions.md
+// 82.2%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001C0058()
 {
     if (cBackdropOverlay::Unknown328[0]) {

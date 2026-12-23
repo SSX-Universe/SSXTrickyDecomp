@@ -24,7 +24,7 @@ carrying names backwards.
 | GitHub | `origin` = [GlitcherOG/SSXTrickyDecomp](https://github.com/GlitcherOG/SSXTrickyDecomp) (private). `upstream` = [ssxdecomp/ssxtricky](https://github.com/ssxdecomp/ssxtricky), the public project this was started from |
 | Target executable | `disc/SLUS_203.26` (git-ignored) |
 | Other builds | `disc_pal/`, `disc_korea/`, `disc_demo_jampack2001/`, `disc_gc_us/`, `disc_gc_eu/`, `disc_xbox/` (all git-ignored); table in `doc/name_sources.md` |
-| Compiler and binutils | `tools/cc/ee-991111-01` (ee-gcc 2.9-991111-01) and `tools/binutils`, fetched by `./download.sh` |
+| Compilers and binutils | Matching build: `tools/cc/ee-991111-01` (ee-gcc 2.9-991111-01) and `tools/binutils`, fetched by `./download.sh`. Decompiled game code: `tools/cc/ee-991111b` (Wine) and `tools/cc/ee-991111`; EA libraries: SN's. Both set up as in `tools/cc/README.md` |
 | Python | `.venv` (Python 3.14; pipenv and 3.13 aren't installed). Packages pinned from `Pipfile.lock`, except `mapfile-parser` |
 | Name evidence | `doc/name_sources.md`, `doc/evidence/*.tsv`, generators `tools/rtti_*.py`. File ends: `doc/evidence/static_initialisers_ntsc.md` |
 | Ghidra server | Repository `SSX`, folder `/SSXTricky/`: seven programs, one per build. `PS2_US_SLUS-20326/SLUS_203.26` carries the decomp's names. Connection details are in `C:\Ghidra\CLIENT-SETUP.md` on the server PC |
@@ -210,7 +210,7 @@ New tools this project needs and SSX 3 doesn't have:
 
 ## 9. Compiler notes
 
-- **The compiler differs from SSX 3's.** Tricky uses ee-gcc 2.9-991111-01; SSX 3 uses EE GCC 2.95.3 (SN BUILD
+- **The compiler differs from SSX 3's.** Tricky uses ee-gcc 2.9-991111b; SSX 3 uses EE GCC 2.95.3 (SN BUILD
   v1.36). Mangling and vtable layout are the same family, but SSX 3's code-generation tips (cross-jumping,
   store scheduling, delay slots) are leads to test, not rules.
 - **Current flags:** `-O2 -fomit-frame-pointer` for C and C++ (EA library units add

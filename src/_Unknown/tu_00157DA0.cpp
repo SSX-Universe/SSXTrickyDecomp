@@ -286,7 +286,6 @@ void tAnimBankEntry::func_001586C0(int anim, t4Vector& position)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158798__14tAnimBankEntryii);
 #ifdef SKIP_ASM
-// 92.0%, see doc/problematic_functions.md
 float tAnimBankEntry::func_00158798(int anim, int mark)
 {
     tSequenceFrames* record = &Records[anim];
@@ -937,7 +936,7 @@ void cBoarderSequence::func_00159E38(int frames)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E80__16cBoarderSequence);
 #ifdef SKIP_ASM
-// 82.3%, see doc/problematic_functions.md
+// 90.2%, see doc/problematic_functions.md
 float cBoarderSequence::func_00159E80()
 {
     float last = Animations[0]->Frames->Count - 1;

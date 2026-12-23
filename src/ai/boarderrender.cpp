@@ -722,7 +722,7 @@ cAIUnknown3E8::cAIUnknown3E8()
 
 INCLUDE_ASM("ai/boarderrender", func_001343D0__13cAIUnknown3E8P8cBoarder);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
+// 96.5%, see doc/problematic_functions.md
 // Works out what the display above another rider shows: how much he has against each player.
 void cAIUnknown3E8::func_001343D0(cBoarder* boarder)
 {
@@ -817,7 +817,7 @@ void cAIUnknown3E8::func_001343D0(cBoarder* boarder)
 
 INCLUDE_ASM("ai/boarderrender", func_00134830__13cAIUnknown3E8);
 #ifdef SKIP_ASM
-// 93.4%, see doc/problematic_functions.md
+// 95.2%, see doc/problematic_functions.md
 // Draws the display above the rider for the player whose view this is.
 void cAIUnknown3E8::func_00134830()
 {

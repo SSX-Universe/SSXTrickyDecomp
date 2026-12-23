@@ -60,7 +60,7 @@ void cFE3DWidget::unknownSlot7()
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot8__11cFE3DWidget);
 #ifdef SKIP_ASM
-// 81.5%, see doc/problematic_functions.md
+// 83.3%, see doc/problematic_functions.md
 // Steps the tween: 1 moves the widget, 3 sets its size and 5 its colour.
 void cFE3DWidget::unknownSlot8()
 {

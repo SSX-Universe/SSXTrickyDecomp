@@ -863,7 +863,7 @@ void cReplayControlOverlay::func_001EDED0(int value)
 
 INCLUDE_ASM("ui/replayoverlay", func_001EDEF0__21cReplayControlOverlay);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
+// 99.2%, see doc/problematic_functions.md
 void cReplayControlOverlay::func_001EDEF0()
 {
     if (Unknown4A4 || Unknown488) {

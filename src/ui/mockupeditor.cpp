@@ -450,7 +450,7 @@ void cUnknown1D42F0::func_001D47C0()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D47F0__14cUnknown1D42F0);
 #ifdef SKIP_ASM
-// 98%, see doc/problematic_functions.md
+// 99.6%, see doc/problematic_functions.md
 void cUnknown1D42F0::func_001D47F0()
 {
     cPadDevice* pad = D_00337C58->Pads->GetPad(0);

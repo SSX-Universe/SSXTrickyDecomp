@@ -4,7 +4,7 @@ This is for an AI assistant (or a person) picking up the simpler decomp work on 
 
 ## What the project is
 
-This is a matching decompilation of SSX Tricky (2001), PS2, NTSC-U executable `SLUS_203.26`. The goal is C++ that the original compiler (ee-gcc 2.9-ee-991111-01) turns into exactly the retail machine code, function by function.
+This is a matching decompilation of SSX Tricky (2001), PS2, NTSC-U executable `SLUS_203.26`. The goal is C++ that the original compiler (ee-gcc 2.9-ee-991111b, `doc/evidence/game_compiler.md`) turns into exactly the retail machine code, function by function.
 
 The game was written in C++, so all game code goes in `.cpp` files. As of 2026-12-21:
 - 2,440 of 6,895 functions match;

@@ -99,7 +99,6 @@ void cRollerNode::expire(const bool runscript)
 
 INCLUDE_ASM("object/railmannode", update__11cRollerNode);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
 // It tumbles under gravity and drag until its smoothed energy runs low or its last hit is ten seconds ago; then it
 // stops and expires.
 void cRollerNode::update()
@@ -3014,7 +3013,7 @@ cCameraNode::cCameraNode(const int bucket, const tCameraNodeData* params) : cBxT
 
 INCLUDE_ASM("object/railmannode", func_00148350__11cCameraNodePC15tCameraNodeData);
 #ifdef SKIP_ASM
-// 90.6%, see doc/problematic_functions.md
+// 92.8%, see doc/problematic_functions.md
 void cCameraNode::func_00148350(const tCameraNodeData* params)
 {
     int hash = bxStringHash(params->Name);

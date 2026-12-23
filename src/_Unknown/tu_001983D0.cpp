@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("_Unknown/tu_001983D0", loadTrackPaths__8cPathSysPc);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
 // Reads the event paths, a count and then each path; returns the bytes used.
 int cPathSys::loadTrackPaths(char* data)
 {
@@ -28,7 +27,6 @@ int cPathSys::loadTrackPaths(char* data)
 
 INCLUDE_ASM("_Unknown/tu_001983D0", loadAIPaths__8cPathSysPc);
 #ifdef SKIP_ASM
-// 96.6%, see doc/problematic_functions.md
 // Reads the riders' paths: a count, the paths the starts use, then each path; returns the bytes used.
 int cPathSys::loadAIPaths(char* data)
 {

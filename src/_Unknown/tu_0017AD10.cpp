@@ -341,7 +341,6 @@ int cPS2Device::func_0017AA68(int button)
 
 INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA70__10cPS2Devicei);
 #ifdef SKIP_ASM
-// 80.0%, see doc/problematic_functions.md
 float cPS2Device::func_0017AA70(int button)
 {
     return Buttons[button] / 255.0f;

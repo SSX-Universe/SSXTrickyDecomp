@@ -41,7 +41,6 @@ inline void cAnimObjectNode::func_0019AAB0()
 
 INCLUDE_ASM("_Unknown/tu_00198810", __15cAnimObjectNodeiiP15tInstanceRecordP15tAnimObjectDataii);
 #ifdef SKIP_ASM
-// 98.2%, see doc/problematic_functions.md
 cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance, tAnimObjectData* data, int start,
                                  int flag)
     : cControllerNode(bucket, type, instance)

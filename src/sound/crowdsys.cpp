@@ -373,7 +373,6 @@ void tCrowdInstance::func_00220720()
 
 INCLUDE_ASM("sound/crowdsys", func_00220788__14tCrowdInstanceP20cBankMonitorInstancef);
 #ifdef SKIP_ASM
-// 94.8%, see doc/problematic_functions.md
 void tCrowdInstance::func_00220788(cBankMonitorInstance* monitor, float delta)
 {
     if (monitor->mHandle < 0) {

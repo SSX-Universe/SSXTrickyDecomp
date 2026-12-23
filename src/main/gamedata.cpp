@@ -1249,7 +1249,6 @@ void tAIUnknownTable::func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* o
 
 INCLUDE_ASM("main/gamedata", func_00165688__15tAIUnknownTable);
 #ifdef SKIP_ASM
-// 93.3%, see doc/problematic_functions.md
 void tAIUnknownTable::func_00165688()
 {
     Roster.Unknown330 = 3;

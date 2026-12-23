@@ -756,7 +756,6 @@ void cGame::unknownSlot5()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot6__5cGame);
 #ifdef SKIP_ASM
-// 95.0%, see doc/problematic_functions.md
 int cGame::unknownSlot6()
 {
     if (!D_00337C58->Unknown724->IsRenderReady()) {

@@ -1267,7 +1267,6 @@ tEntryValue cUnknown169E38::func_0016B270(int rider, int index)
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B298__14cUnknown169E38PUcPCUc);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
 void cUnknown169E38::func_0016B298(unsigned char* out, const unsigned char* values)
 {
     for (int i = 0; i < 4; i++) {

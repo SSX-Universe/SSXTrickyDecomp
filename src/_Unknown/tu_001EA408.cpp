@@ -60,7 +60,6 @@ cPS2LensFXObjNode::~cPS2LensFXObjNode()
 
 INCLUDE_ASM("_Unknown/tu_001EA408", sampleZBuffer__17cPS2LensFXObjNodeR9tLensRectT1f);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 // Reads the z buffer under sampleRect back from the GS (a local-to-host transfer through VIF1) and returns how much
 // of the box is visible: the share of its samples no further than z, or when part of the box is off screen, how far
 // that share is above a half (0 at worst).

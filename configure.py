@@ -101,7 +101,20 @@ LIBRARY_GROUPS = [
     },
 ]
 
-# SN's compiler is a Windows program. Only it runs under Wine: preprocessing and compiling, not assembling. Each checkout
+# The decompiled code of the game (the -DSKIP_ASM objects of every .cpp unit outside LIBRARY_GROUPS). Only cc1plus is
+# 991111b, a Windows program. The preprocessor and `as` are the native ones of 991111: the preprocessed text is the same,
+# and so are the objects its `as` makes. The matching build keeps the compiler above. Why: doc/evidence/game_compiler.md.
+GAME_DIR = f"{TOOLS_DIR}/cc/ee-991111"
+GAME_CC1PLUS = f"{TOOLS_DIR}/cc/ee-991111b/lib/gcc-lib/ee/2.9-ee-991111/cc1plus.exe"
+GAME_MISSING = "ee-gcc 2.9-991111b / 991111 / wine not found: needed to compile game code, see tools/cc/README.md"
+GAME_CHECKSUMS = "tools/cc/ee-991111b.sha256"
+GAME_PATH_FLAG = f"-B{GAME_DIR}/lib/gcc-lib/ee/2.9-ee-991111/"
+# 991111b accepts `#pragma implementation` only after it has seen a `#pragma interface`, else it stops with "can only appear
+# at top-level". This header holds just that line, which changes nothing in the code it generates.
+GAME_PRAGMA_FIX = "include/pragma_interface.h"
+GAME_AS = f"{GAME_DIR}/ee/bin/as -G0 -O2 -mabi=eabi"
+
+# SN's compiler and the game's cc1plus are Windows programs, and only they run under Wine, not the assembler. Each checkout
 # has a Wine prefix of its own, because one wineserver would serialize the compiles of every worktree.
 SN_DIR = f"{TOOLS_DIR}/cc/eegcc-2.95.3-V1.14"
 SN_MISSING = "SN ee-gcc 1.14 / wine not found: needed only for EA library units, see tools/cc/README.md"
@@ -118,8 +131,8 @@ SN_FLAGS = f"-c {COMMON_INCLUDES} -B{SN_DIR}/lib/gcc-lib/ee/2.95.3/ {COMMON_CFLA
 COMPILE_C_RULE = f"{CC_DIR}/bin/ee-gcc -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} $in"
 COMPILE_CXX_RULE = f"{CC_DIR}/bin/ee-gcc -xc++ -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} {COMMON_CXXFLAGS} $in"
 
-# EE GCC's own assembler, with the options its driver passes. Compiled code goes through EE_AS_HAZARDS first, which puts
-# back the coprocessor nops of retail's assembler that this one leaves out.
+# The assembler of 991111-01, with the options its driver passes, for the units that GAME_AS doesn't assemble (LIBRARY_GROUPS
+# and .c units). Their code goes through EE_AS_HAZARDS first, which puts back the coprocessor nops this one leaves out.
 EE_AS = f"{CC_DIR}/ee/bin/as -G0 $asflags -O2 -mabi=eabi"
 EE_AS_HAZARDS = "tools/ee_as_hazards.py"
 
@@ -164,14 +177,16 @@ def clean():
 
 def write_permuter_settings():
     with open("permuter_settings.toml", "w", encoding="utf-8") as f:
-        f.write(f"""compiler_command = "{COMPILE_CXX_RULE} -D__GNUC__"
+        # The permuter runs one native program per try: 991111, whose code differs from 991111b's only in a few functions
+        # (doc/evidence/game_compiler.md). tools/check_func.py decides whether a find matches.
+        f.write(f"""compiler_command = "{GAME_DIR}/bin/ee-gcc -xc++ -c {COMMON_INCLUDES} {GAME_PATH_FLAG} {COMMON_CFLAGS} {COMMON_CXXFLAGS} -D__GNUC__"
 assembler_command = "{DECOMPALS_BINUTILS}/mips-ps2-decompals-as -march=r5900 -mabi=eabi -Iinclude"
 compiler_type = "gcc"
 
 [preserve_macros]
 
 [decompme.compilers]
-"tools/cc/ee-991111-01/bin/ee-gcc" = "ee-gcc2.9-991111-01"
+"tools/cc/ee-991111/bin/ee-gcc" = "ee-gcc2.9-991111"
 """)
 
 def unit_cflags(entry: LinkerEntry, extra_flags: str = "") -> str:
@@ -185,10 +200,12 @@ def current_build(entry: LinkerEntry, language: str) -> dict:
     """The rule, flags and variables that compile a C/C++ unit's decompiled code (language: "cc" or "cpp")."""
     unit = str(Path(entry.src_paths[0]).with_suffix("")).removeprefix("src/")
     group = next((g for g in LIBRARY_GROUPS if unit.startswith(g["units"])), None)
-    if group is None:
+    if group is None and language == "cpp":
         library = unit.startswith(LIBRARY_PREFIXES) or unit in LIBRARY_UNKNOWN_UNITS
-        rtti = f"{RTTI_CXXFLAGS} " if language == "cpp" and not library else ""
-        return {"task": f"{language}_ee_as", "extra_flags": unit_cflags(entry, f"{rtti}-DSKIP_ASM")}
+        return {"task": "cpp_991111b", "extra_flags": "-DSKIP_ASM",
+                "variables": {"unitflags": unit_cflags(entry, "" if library else RTTI_CXXFLAGS)}}
+    if group is None:
+        return {"task": f"{language}_ee_as", "extra_flags": unit_cflags(entry, "-DSKIP_ASM")}
     variables = {} if group["loop_padding"] else {"hazardflags": "--no-loop-padding"}
     if "asflags" in group:
         variables["asflags"] = group["asflags"]
@@ -240,44 +257,66 @@ def make_wine_prefix(wine: str, server: str, environment: Dict[str, str]):
             os.rename(new, WINE_PREFIX)
 
 
-def prepare_sn_compiler() -> Optional[str]:
-    """Get SN's compiler ready and return the command that runs it. Returns None, with a warning that says why, when it
-    or Wine is missing or doesn't work: library objects then fail to build, everything else is unaffected."""
+def prepare_wine_compiler(program: str, files: List[str], checksums: str, test: List[str], missing: str, used_for: str) -> Optional[str]:
+    """Get a Windows compiler ready and return the command that runs it. Returns None, with a warning that says why, when
+    one of its files or Wine is missing or doesn't work: the objects that need it then fail to build, everything else is
+    unaffected. test: arguments that make it do something harmless."""
     try:
-        if not os.path.isfile(f"{SN_DIR}/bin/ee-gcc.exe"):
-            raise FileNotFoundError(f"{SN_DIR}/bin/ee-gcc.exe not found")
+        for path in [program, *files]:
+            if not os.path.isfile(path):
+                raise FileNotFoundError(f"{path} not found")
         wine, server = find_wine()
         environment = dict(WINE_ENV)
         if not shutil.which("wineserver"):
             environment["WINESERVER"] = server
-        for line in (ROOT / SN_CHECKSUMS).read_text(encoding="utf-8").splitlines():
+        for line in (ROOT / checksums).read_text(encoding="utf-8").splitlines():
             digest, name = line.split()
             path = TOOLS_DIR / "cc" / name
             if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-                print(f"warning: tools/cc/{name} is missing or isn't the file listed in {SN_CHECKSUMS}: "
-                      "library code may not compile, or compile differently")
+                print(f"warning: tools/cc/{name} is missing or isn't the file listed in {checksums}: "
+                      f"{used_for} may not compile, or compile differently")
         if not os.path.isdir(WINE_PREFIX):
             make_wine_prefix(wine, server, environment)
-        command = ["python3", RUN_WINE, wine, server, f"{SN_DIR}/bin/ee-gcc.exe"]
+        command = ["python3", RUN_WINE, wine, server, program]
         # A Wine without 32-bit support makes a prefix but can't run the compiler.
-        subprocess.run([*command, "-dumpversion"], env={**os.environ, **environment}, check=True, capture_output=True,
+        subprocess.run([*command, *test], env={**os.environ, **environment}, check=True, capture_output=True,
                        text=True, timeout=300)
     except (OSError, subprocess.SubprocessError) as error:
-        detail = (getattr(error, "stderr", None) or "").strip().splitlines()[-3:]
-        print(f"warning: {SN_MISSING}\n  reason: " + "\n  ".join([str(error), *detail]))
+        detail = [line for name in ("stdout", "stderr") for line in (getattr(error, name, None) or "").strip().splitlines()[-3:]]
+        print(f"warning: {missing}\n  reason: " + "\n  ".join([str(error), *detail]))
         return None
     return " ".join([*(f"{k}='{v}'" for k, v in environment.items()), *command])
 
 
-def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_only=False, dual_objects=False, sn_gcc: Optional[str] = None):
+def prepare_sn_compiler() -> Optional[str]:
+    return prepare_wine_compiler(f"{SN_DIR}/bin/ee-gcc.exe", [], SN_CHECKSUMS, ["-dumpversion"], SN_MISSING, "library code")
+
+
+def prepare_game_compiler() -> Optional[str]:
+    native = [f"{GAME_DIR}/bin/ee-gcc", f"{GAME_DIR}/lib/gcc-lib/ee/2.9-ee-991111/cpp", f"{GAME_DIR}/ee/bin/as"]
+    return prepare_wine_compiler(GAME_CC1PLUS, native, GAME_CHECKSUMS, ["/dev/null", "-quiet", "-o", "/dev/null"],
+                                 GAME_MISSING, "game code")
+
+
+def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_only=False, dual_objects=False, sn_gcc: Optional[str] = None,
+                game_cc1plus: Optional[str] = None):
     """
     Build the objects and the final ELF file.
     If objects_only is True, only build objects and skip linking/checksum.
     If dual_objects is True, build objects twice: once normally, once with -DSKIP_ASM.
-    sn_gcc is the command that runs SN's compiler; without it the objects that need it fail to build.
+    sn_gcc and game_cc1plus are the commands that run SN's compiler and the game's; without one, the objects that need it
+    fail to build.
     """
     built_objects: Set[Path] = set()
     objdiff_units = []  # For objdiff.json
+    implicit_inputs = {task: [EE_AS_HAZARDS] for task in ("cc_ee_as", "cpp_ee_as")}
+    implicit_inputs.update({task: [EE_AS_HAZARDS, RUN_WINE] for task in ("cc_sn_ee_as", "cpp_sn_ee_as")})
+    implicit_inputs["cpp_991111b"] = [RUN_WINE, GAME_PRAGMA_FIX]
+    unbuildable = set()
+    if not sn_gcc:
+        unbuildable |= {"cc_sn_ee_as", "cpp_sn_ee_as"}
+    if not game_cc1plus:
+        unbuildable.add("cpp_991111b")
 
     def build(
         object_paths: Union[Path, List[Path]],
@@ -338,7 +377,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                 rule=task,
                 inputs=[str(s) for s in src_paths],
                 variables=build_vars,
-                implicit=[EE_AS_HAZARDS, *([RUN_WINE] if "_sn_" in task else [])] if task.endswith("_ee_as") else None,
+                implicit=implicit_inputs.get(task),
                 implicit_outputs=implicit_outputs,
             )
             # Collect for objdiff.json if requested
@@ -380,7 +419,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                     if has_src:
                         base_path = str(object_path).replace("target", "current")
                         unit["base_path"] = base_path
-                        if not sn_gcc and "_sn_" in current_build(orig_entry, task)["task"]:
+                        if current_build(orig_entry, task)["task"] in unbuildable:
                             unit["metadata"]["not_built"] = True        # for the tools that go through every unit
                     objdiff_units.append(unit)
 
@@ -415,8 +454,21 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         **headers,
     )
 
-    # Fully compiled code (the -DSKIP_ASM objects) keeps EE GCC's own assembler: retail was assembled with it,
-    # short-loop padding and `move` encoding included, which binutils doesn't reproduce.
+    # Fully compiled code (the -DSKIP_ASM objects) needs EE GCC's own assembler: binutils doesn't reproduce its short-loop
+    # padding and `move` encoding. The game's goes through 991111's, which writes retail's nops itself.
+    no_game = f"echo '{GAME_MISSING}' && false"
+    ninja.rule(
+        "cpp_991111b",
+        description="cpp (991111b) $in",
+        command=no_game if not game_cc1plus else
+                f"{GAME_DIR}/bin/ee-gcc -xc++ -E -include {GAME_PRAGMA_FIX} {COMMON_INCLUDES} {GAME_PATH_FLAG} {COMMON_CFLAGS} "
+                f"{COMMON_CXXFLAGS} $in $cflags {write_headers} -o $out.ii && "
+                f"{game_cc1plus} $out.ii -quiet -dumpbase $in {COMMON_CFLAGS} {COMMON_CXXFLAGS} $unitflags -o $out.s && "
+                f"{GAME_AS} -o $out $out.s && {strip}",
+        **headers,
+    )
+
+    # The units that are compiled another way: 991111-01's assembler, with its missing nops put back.
     ee_as = f"python3 {EE_AS_HAZARDS} $hazardflags $out.s $out.hazards.s && {EE_AS} -o $out $out.hazards.s"
     ninja.rule(
         "cc_ee_as",
@@ -651,7 +703,8 @@ def main():
     linker_entries = split.linker_writer.entries
 
     if do_objects:
-        build_stuff(linker_entries, skip_checksum=True, objects_only=True, dual_objects=True, sn_gcc=prepare_sn_compiler())
+        build_stuff(linker_entries, skip_checksum=True, objects_only=True, dual_objects=True, sn_gcc=prepare_sn_compiler(),
+                    game_cc1plus=prepare_game_compiler())
     else:
         build_stuff(linker_entries, do_skip_checksum)
 

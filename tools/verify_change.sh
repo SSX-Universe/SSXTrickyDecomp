@@ -15,8 +15,10 @@
 #    must be retail's, slot by slot, but for the slots in doc/evidence/vtables_known.tsv, a list that can only shrink
 #    (tools/check_vtables.py), and a function with inline asm needs its row of evidence (tools/check_asm_rows.py);
 # 4. builds and links the full executable, which must end with "out/SLUS_203.26: OK".
-# Where EA's library units can't be built (no Wine or SN compiler, see tools/cc/README.md), it says so and checks the
+# Where EA's library units can't be built (no SN compiler, see tools/cc/README.md), it says so and checks the
 # rest: their functions count neither as matching nor as lost, and MATCHING.md and the graphic stay as they are.
+# Where game code can't be compiled (no Wine or 991111b), no function can be checked and it fails at once. The matching
+# build needs neither: `./configure.py -c && ninja` must still end with "out/SLUS_203.26: OK".
 # Exit status 0 only when there is no DROP, no LOST-MATCH, no unknown callee, no wrong jump table,
 # data value, address or vtable slot, no inline asm without evidence, and the link is OK.
 BASE="${1:-HEAD}"
@@ -28,6 +30,12 @@ NOTE=
 git show "$BASE:MATCHING.md" > "$T/base.md" || exit 1
 configure() { ./configure.py -c "$@" >"$T/configure.log" 2>&1 || { tail -5 "$T/configure.log"; echo "FAIL: configure.py stopped"; exit 1; }; }
 configure --objects
+if grep -q "^warning: ee-gcc 2.9-991111b" "$T/configure.log"; then
+    grep -A4 "^warning: ee-gcc 2.9-991111b" "$T/configure.log"
+    echo "FAIL: game code can't be compiled here, so no function was checked. The matching build doesn't need that compiler:"
+    echo "      ./configure.py -c && ninja"
+    exit 1
+fi
 UNBUILT=$(grep -c '"not_built": true' objdiff.json)
 REPORT=MATCHING.md
 if [ "$UNBUILT" = 0 ]; then
@@ -37,7 +45,7 @@ else
     grep -A4 "^warning: SN ee-gcc" "$T/configure.log"
     echo "NOT BUILT: $UNBUILT EA library units. Their matches are not counted below, and neither checked nor lost."
     REPORT="$T/new.md"
-    ninja -j"${JOBS:-2}" $(ninja -t targets all | sed -e '/_sn_ee_as$/d' -e 's/: [a-z_]*$//') 2>&1 | grep -E "error|FAILED" -A2 | head -20
+    ninja -j"${JOBS:-2}" $(ninja -t targets all | sed -e '/_sn_ee_as$/d' -e 's/: [a-z0-9_]*$//') 2>&1 | grep -E "error|FAILED" -A2 | head -20
     python3 tools/matching_report.py --without-libraries "$REPORT" > "$T/report.log" || STATUS=1
 fi
 head -1 "$T/report.log"

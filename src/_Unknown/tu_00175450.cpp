@@ -894,7 +894,6 @@ void cBxCamera::func_00177758(float first, float second)
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_001777D0__FiP8t4VectorPf);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
 // Descriptive name: the hash of the name of the start area's model (which: 1) or the finish area's (2).
 static inline unsigned int getStageAreaModel(int which)
 {
@@ -929,7 +928,7 @@ int func_001777D0(int which, t4Vector* position, float* angle)
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_001779B8__FiP8t4VectorPf);
 #ifdef SKIP_ASM
-// 92.6%, see doc/problematic_functions.md
+// 94.4%, see doc/problematic_functions.md
 // The other way round: takes a position from the course's frame to the model's.
 int func_001779B8(int which, t4Vector* position, float* angle)
 {

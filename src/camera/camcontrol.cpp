@@ -232,7 +232,6 @@ void func_00178968(float* a, float* b, float* c, float* d, int* rider)
 
 INCLUDE_ASM("camera/camcontrol", func_00178A28__Fiiffff);
 #ifdef SKIP_ASM
-// 98.5%, see doc/problematic_functions.md
 void func_00178A28(int rider, int update, float a, float b, float c, float d)
 {
     CamCamera camera("replay cam");

@@ -1559,7 +1559,7 @@ void cRiderRankingLoad::func_00182060()
 
 INCLUDE_ASM("main/loadmodules", func_0024F520__17cRiderRankingLoad);
 #ifdef SKIP_ASM
-// 85.5%, see doc/problematic_functions.md
+// 85.4%, see doc/problematic_functions.md
 void cRiderRankingLoad::func_0024F520()
 {
     // The rider of the first pad and the board among the prizes of the race (0 if there is none).

@@ -20,9 +20,15 @@ link disc
 link .venv
 link tools/binutils
 link tools/cc/ee-991111-01
+link tools/cc/ee-991111              # game code: preprocessor and assembler
+link tools/cc/ee-991111b             # game code: cc1plus, run with Wine
 link tools/cc/eegcc-2.95.3-V1.14     # EA library units only; run with Wine
 link tools/objdiff
 [ -e tools/cc/eegcc-2.95.3-V1.14 ] || echo "no SN compiler in $MAIN/tools/cc/eegcc-2.95.3-V1.14: EA library units will not build, see tools/cc/README.md"
+
+for c in ee-991111 ee-991111b; do
+    [ -e "tools/cc/$c" ] || { echo "no $MAIN/tools/cc/$c: game code can't be compiled without it, see tools/cc/README.md"; exit 1; }
+done
 
 . .venv/bin/activate
 ./configure.py -c --objects > /dev/null

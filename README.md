@@ -54,6 +54,8 @@ You will need:
 - a Linux system that can run 32 bit applications. WSL2 works. The compiler in `tools/cc` is a 32 bit i386
   binary.
 - Python 3.13 or newer, and `ninja`
+- to compile decompiled code and compare it with retail: Wine with 32-bit support, and the compilers that
+  `tools/cc/README.md` lists. The matching build needs neither
 - an NTSC-U disc image (obtained legally)
 
 Arch Linux: `# pacman -S lib32-gcc-libs`. Debian/Ubuntu: `# apt install -y ninja-build python3-venv`.

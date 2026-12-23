@@ -18,11 +18,65 @@ Source for the GPL parts, patched to build on a modern gcc:
 Fetching rather than committing keeps this repository from redistributing GPL
 binaries with no source and no notice, which is what it did before.
 
+This compiler builds the matching build: every C and C++ unit, whose functions are still retail asm there
+(`INCLUDE_ASM`), assembled with binutils. It also compiles the decompiled code of `lib/spch`. The game's decompiled code has
+a compiler of its own:
+
+## The compiler of the game's code
+
+The decompiled code of the game's C++ units (the `--objects` build) goes through two packages. Why these:
+`doc/evidence/game_compiler.md`.
+
+| Folder | What | Used from it |
+|---|---|---|
+| `ee-991111b/` | ee-gcc 2.9-ee-991111b/r4, SN Systems' build for Windows | `cc1plus.exe`, under Wine |
+| `ee-991111/` | ee-gcc 2.9-ee-991111, a native Linux build | `ee-gcc` and `cpp` to preprocess, `as` to assemble; `cc1plus` for the permuter only |
+
+Neither is in the repository, and they must not be committed; `download.sh` doesn't fetch them. Both come from decomp.me's
+compiler store. The two archives have the same name but for the ending:
+
+| Archive | Size in bytes | Unpack in |
+|---|---|---|
+| `ee-gcc2.9-991111.tar.gz` (Windows) | 3,494,403 | `tools/cc/ee-991111b/` |
+| `ee-gcc2.9-991111.tar.xz` (Linux) | 2,170,168 | `tools/cc/ee-991111/` |
+
+From the repository root:
+
+```bash
+store=https://github.com/decompme/compilers/releases/download/compilers
+curl -fL -o /tmp/991111b.tar.gz $store/ee-gcc2.9-991111.tar.gz
+curl -fL -o /tmp/991111.tar.xz $store/ee-gcc2.9-991111.tar.xz
+sha256sum -c <<'END'
+9ebbb042eb1e5d33d772293c5e9286a54dbec29865a3d7fbb398c97436f33583  /tmp/991111b.tar.gz
+99cb5db603cd985b50fc6851157020ad69489f2227309ccf825bd43ac7bc19dd  /tmp/991111.tar.xz
+END
+mkdir -p tools/cc/ee-991111b tools/cc/ee-991111
+tar -C tools/cc/ee-991111b -xf /tmp/991111b.tar.gz
+tar -C tools/cc/ee-991111 -xf /tmp/991111.tar.xz
+(cd tools/cc && sha256sum -c ee-991111b.sha256)     # four times OK
+```
+
+`ee-991111b.sha256` lists the checksums of the four files the build uses; `./configure.py --objects` warns about one that
+differs. `tools/worker_setup.sh` links both folders from the main checkout into a worktree. `cc1plus.exe` is the same file as
+the one in SN's ProDG for PS2.
+
+`cc1plus.exe` is a 32-bit Windows program, so Wine needs its 32-bit part (on Debian and Ubuntu: `apt install wine wine32:i386`,
+after `dpkg --add-architecture i386`). Wine 9.0 is what the match counts were measured with. `configure.py` looks for `wine` on
+`PATH` and in `WINE_DIRS`, and for `wineserver` also next to the `wine` binary, and it makes the Wine prefix itself; the
+section on EA's libraries below says where. The Linux programs are 32-bit too, like those of `ee-991111-01`.
+
+Without them or a working Wine, `./configure.py --objects` warns and says why, and game objects fail with "ee-gcc
+2.9-991111b / 991111 / wine not found". The matching build and its link need neither:
+
+```bash
+./configure.py -c && ninja      # ends with "out/SLUS_203.26: OK"
+```
+
 ## The compiler of EA's libraries
 
 `eegcc-2.95.3-V1.14/` is SN Systems' ee-gcc 2.95.3, build 1.14 (ProDG), a Windows program. EA's `realcore`, `mem`, `shape`
 and `snd` libraries were built with it: their functions save `$31` with `sq`, which no native compiler here does. Only the
-decompiled code of those units uses it (the `--objects` build); game code and the matching build never do.
+decompiled code of those units uses it (the `--objects` build); the matching build never does.
 
 It isn't in the repository and must not be committed. To install it, copy `tools/cc/eegcc-2.95.3-V1.14/` from an SSX 3
 decomp checkout. That project gets it from decomp.me's compiler store:
@@ -37,10 +91,11 @@ own, `~/.wine-pool/<directory name>`, so that builds in several worktrees don't 
 to use another one). The first run makes `~/.wine-pool/tricky-template` (580 MB); the prefixes hard-link its files and
 take 3 MB each. After a Wine upgrade, or when a worktree is gone, they can simply be deleted.
 
-Without the compiler or a working Wine, `./configure.py --objects` warns and says why, and the matching build and its
-link still work. In the `--objects` build the library units fail with "SN ee-gcc 1.14 / wine not found"; game units don't
-(`tools/check_func.py` on one works, and `ninja -k 0` builds them all). `tools/matching_report.py` needs every object, so
-it stops; `tools/verify_change.sh` leaves the library units out and says so.
+Without this compiler, `./configure.py --objects` warns and says why, and the matching build and its link still work. In the
+`--objects` build the library units fail with "SN ee-gcc 1.14 / wine not found"; game units don't (`tools/check_func.py` on
+one works, and `ninja -k 0` builds them all). `tools/matching_report.py` needs every object, so it stops;
+`tools/verify_change.sh` leaves the library units out and says so. Without Wine no game unit can be compiled either, and
+`tools/verify_change.sh` fails.
 
 ## Which compiler the game used
 
@@ -60,15 +115,15 @@ We have been able to recover important compiler flags (for at least C) from a ma
 | Release (and ReleaseCD) | `-O2 -fno-edge-lcm -fomit-frame-pointer` | Adds fp-omission.                                                  |
 
 These are SSX OG's flags. `-fno-edge-lcm` doesn't fit Tricky's game code (measured: +119/-2 matches without it). Of the
-decompiled code only EA's speech library (`lib/spch`) is compiled with that flag, by the same compiler as the game. See "Compiler flags" in `doc/decomp_workflow.md`.
+decompiled code only EA's speech library (`lib/spch`) is compiled with that flag, by 2.9-991111-01. See "Compiler flags" in `doc/decomp_workflow.md`.
 
 `-fno-exceptions` is no longer a guess: without it, gcc 2.9 emits a
 `_GLOBAL_$F$<translation unit>` frame-registration entry into `.data` for every
 C++ translation unit -- 0x18 bytes apiece -- and a build carrying those cannot
 match. Passing it takes the object's `.data` to zero.
 
-`-fno-rtti` is still an assumption. On a trivial translation unit it changes
-nothing observable (it does *not* suppress the frame entry on its own), so it can
-only be confirmed or refuted against real classes with virtual functions.
+`-fno-rtti` is wrong for the game's own code, which has type info: its decompiled
+code is built with `-frtti`. The matching build keeps `-fno-rtti`. See "RTTI" in
+`doc/decomp_workflow.md`.
 
 `-fno-edge-lcm` does not exist in ee-990721, which is how it has been figured out that ee-991111 was used for the final builds.

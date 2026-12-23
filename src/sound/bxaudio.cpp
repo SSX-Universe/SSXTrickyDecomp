@@ -223,7 +223,6 @@ int cBXAudio::PlayPositional(int stream, const char* name, int offset, t4vect* p
 
 INCLUDE_ASM("sound/bxaudio", Calc3DPos__8cBXAudioPC20cBankMonitorInstanceP11SNDPLAYOPTS);
 #ifdef SKIP_ASM
-// 98.3%, see doc/problematic_functions.md
 extern int D_0032CA00; // whether sounds are placed around the listener
 
 // Gives the sound its direction as its view's camera hears it, and returns the square of its distance in metres.
@@ -766,7 +765,6 @@ void cBXAudio::StopAllRiderSounds()
 
 INCLUDE_ASM("sound/bxaudio", func_00210C38__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
 extern const char* D_0034307C; // the board sound programs' .INF file
 
 // Loads the programs of the glide, AI glide and carve sounds for each of the ten surfaces.

@@ -309,7 +309,6 @@ void cFE3DCameraScripted::destroyListNode()
 
 INCLUDE_ASM("fe/fe3danim", unknownSlot10__19cFE3DCameraScriptedi);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
 // Places the view where the script's current frame has the camera.
 void cFE3DCameraScripted::unknownSlot10(int value)
 {

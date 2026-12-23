@@ -414,8 +414,8 @@ def compare(left, right):
 
 
 def buildable(units):
-    """The units of objdiff.json without EA's library units where configure.py found no way to build them."""
+    """The units of objdiff.json without the units whose compiler configure.py didn't find."""
     built = [u for u in units if not u["metadata"].get("not_built")]
     if len(built) < len(units):
-        print(f"not checked: {len(units) - len(built)} EA library units, which can't be built here (see tools/cc/README.md)")
+        print(f"not checked: {len(units) - len(built)} units, which can't be built here (see tools/cc/README.md)")
     return built

@@ -61,10 +61,13 @@ objects (`./configure.py -c --objects && ninja`).
 
 ## The assembler step, and the toolchain gap it emulates
 
-Our `as` (`ee-991111-01`) isn't the assembler retail was built with: it leaves out nops that retail's put between
-floating-point instructions, and our compiler writes two nops before `div.s` that retail doesn't have. That gap is now
-emulated. `configure.py` compiles the `-DSKIP_ASM` objects to assembly, runs `tools/ee_as_hazards.py` on it and then
-assembles it with the same `as`. The script applies three rules to every unit, with no exceptions per function:
+Game code (`.cpp` units outside `LIBRARY_GROUPS`) needs no emulation. `configure.py` preprocesses it with 991111's native
+`cpp`, compiles it with 991111b's `cc1plus` under Wine and assembles it with 991111's native `as`, which writes the same nops
+between coprocessor instructions as retail's (`doc/evidence/game_compiler.md`).
+
+The rest, EA's libraries, is assembled with the `as` of `ee-991111-01`. That one leaves out those nops, and its compiler writes
+two nops before `div.s` that retail doesn't have. `configure.py` compiles these units to assembly, runs
+`tools/ee_as_hazards.py` on it and then assembles it. The script applies three rules, with no exceptions per function:
 
 - a `nop` after `mtc1`/`mfc1`/`li.s` when the next instruction reads the register just moved;
 - a `nop` between `c.<cond>.s` and `bc1t`/`bc1f`;
@@ -75,13 +78,12 @@ Retail follows them everywhere except in three EA library functions, which leave
 the sound and speech libraries only, keeps `as` from padding short loops; see "Compiler flags". It is chosen per library,
 from the counts in retail, never per function. These rules reproduce retail's instructions, not how its assembler worked.
 
-The script's header gives the retail counts for each rule. With the three rules the game units went from 2,999 to 3,081 matching
-functions and lost none (2026-12-23). Never write source that tries to produce these nops, and
-don't record them as the reason for a partial: a nop that still differs comes from the code around it.
+The script's header gives the retail counts for each rule. In any unit: never write source that tries to produce these nops,
+and don't record them as the reason for a partial: a nop that still differs comes from the code around it.
 
-Still out of reach: retail can put a `div.s` in a branch delay slot (`func_00220788__14tCrowdInstance`). Our compiler
-never does, because it treats `div.s` and its two nops as one unit. Record such functions as partials with "div.s in
-the delay slot" in the row and move on.
+A `div.s` in a branch delay slot is within reach since the game is compiled with 991111b (2026-12-23). A partial recorded
+before that with "div.s in the delay slot", or with a register or stack slot swap as its only difference, is worth
+compiling again.
 
 ## Library calls
 
@@ -320,15 +322,20 @@ steer code generation, empty or fake `__asm__`, invented symbol names, `extern "
 Game code is built with `-O2 -G0 -fomit-frame-pointer -fno-exceptions`, and its C++ with `-frtti` or `-fno-rtti`: see the
 table and "RTTI" below. EA's libraries were built apart from the
 game, with other compilers and flags; `LIBRARY_GROUPS` in `configure.py` picks them by path for the decompiled code (the
-`-DSKIP_ASM` objects). The matching build, which is all retail asm, doesn't use the table and needs no Wine.
+`-DSKIP_ASM` objects). The matching build, which is all retail asm, doesn't use the
+table: every C and C++ unit goes through ee-gcc 2.9-991111-01 and binutils, and it needs no Wine.
 
 | Units | Compiler | Flags besides the common ones | Short loops |
 |---|---|---|---|
-| the game's decompiled C++ (the `-DSKIP_ASM` objects) | ee-gcc 2.9-ee-991111-01 | `-frtti` | padded |
+| the game's decompiled C++ (the `-DSKIP_ASM` objects) | ee-gcc 2.9-ee-991111b, assembled with 991111's `as` | `-frtti` | padded |
 | the game in the matching build and in `obj/target` | ee-gcc 2.9-ee-991111-01 | `-fno-rtti` | as in the asm |
 | `lib/spch` | ee-gcc 2.9-ee-991111-01 | `-fno-edge-lcm` | not padded |
 | `realcore`, `mem`, `shape` | SN ee-gcc 2.95.3 v1.14 | `-G8 -fno-strength-reduce -funsigned-char` | padded |
 | `snd` | SN ee-gcc 2.95.3 v1.14 | none | not padded |
+
+A `.c` unit of the game (there is none) would still be built with 991111-01. The permuter's settings
+(`permuter_settings.toml`, written by `configure.py`) use the native 991111, which needs no Wine: its code differs from
+991111b's in 14 of 4,672 functions, in registers and stack slots. `tools/check_func.py` decides whether a find matches.
 
 `_Unknown` units inside the library range are in the group of the code around them. How each was measured (2026-12-23):
 
@@ -345,8 +352,8 @@ game, with other compilers and flags; `LIBRARY_GROUPS` in `configure.py` picks t
 - **Short loops** (fewer than six instructions), padded with nops / not padded in retail: `snd` 1 / 52, `lib/spch` 0 / 12, the
   other EA libraries 72 / 5. Our `as` always pads, so for `snd` and `lib/spch` `tools/ee_as_hazards.py --no-loop-padding`
   hides from it that the branches go backward. That reproduces retail's instructions, but it isn't how retail's assembler
-  worked. The setting belongs to the group in the table, never to a function. The assembler is always the one in
-  `ee-991111-01`.
+  worked. The setting belongs to the group in the table, never to a function. The assembler of the library units is always
+  the one in `ee-991111-01`.
 - **`-fno-edge-lcm`**: `lib/spch` matches 74 of 103 decompiled functions with it, 62 without. In the game it loses 119.
   `util/huffread` and `util/huffwrite` are EA code but match with the game's compiler and flags (9 of 12; 1 with SN's).
 
