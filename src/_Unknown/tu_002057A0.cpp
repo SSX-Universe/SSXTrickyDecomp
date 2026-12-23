@@ -64,7 +64,7 @@ static inline void poseJoint(t4Matrix& joint, const t4Matrix& parent, const t3Ve
 static t3Vector D_003D2978 = t3Vector(1.0f, 0.0758f, 0.002f);
 static t3Vector D_003D2968 = t3Vector(1.0f, 0.4746f, 0.0f);
 static t3Vector D_003D2958 = t3Vector(1.0f, 0.9645f, 0.0f);
-t4Matrix D_00341FC0[50]; // the bones' matrices of the model that is drawn
+t4Matrix D_00341FC0[50];
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002057A0", func_002057A0__14cUnknown205018iP8t4Matrix);
