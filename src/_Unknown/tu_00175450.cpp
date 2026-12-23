@@ -123,7 +123,7 @@ INCLUDE_ASM("_Unknown/tu_00175450", func_00177020__9cBxCamera);
 void cBxCamera::func_00177020()
 {
     if (Unknown210) {
-        tCameraResource* resource = Resources;
+        CamAnimation* resource = Resources;
         for (int i = 0; i < 8; i++) {
             if (resource->Unknown10) {
                 resource->func_0016DAA8();

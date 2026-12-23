@@ -115,18 +115,31 @@ public:
 };
 
 // The array at 0x320C of the table: the rest of the table is unknown.
+class tAIUnknownRoster;
+class tAIUnknownTableSlot;
+
 class tAIUnknown320C {
 public:
     void func_0016BCA0();
     void func_0016BCA8();
+    void func_0016C328();
     int func_0016C3B0();
+    void func_0016D0A8();
+    bool func_0016D0B0();
+    void func_0016D1F8(int amount);
+    void func_0016D300();
     bool func_0016BBD0();
     bool func_0016BC30();
     bool func_0016BC40();
     void func_0016BC50();
 
-    /* 0x00 */ char Unknown00[0x1C];
-    /* 0x1C */ int Values[2];
+    /* 0x00 */ char Unknown00[8];
+    /* 0x08 */ tAIUnknownRoster* Roster;
+    /* 0x0C */ char Unknown0C[4];
+    /* 0x10 */ tAIUnknownTableSlot* Slot;
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ float Unknown18;
+    /* 0x1C */ int Values[12];
 };
 
 // The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
@@ -170,6 +183,11 @@ public:
     /* 0x3 */ unsigned char D;
 };
 
+struct tSlotValue {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Unknown04;
+};
+
 // What a slot's pointer at 0x18 leads to.
 class tAIUnknownSlotExtra {
 public:
@@ -185,6 +203,8 @@ public:
     /* 0x24 */ tAIUnknownExtraEntry Unknown24[13];
     /* 0x58 */ int Unknown58;
     /* 0x5C */ int Unknown5C;
+    /* 0x60 */ char Unknown60[0x104];
+    /* 0x164 */ tSlotValue Values[12];
 };
 
 // One of the four slots at 0x30FC (0x44 bytes each).
@@ -320,7 +340,6 @@ public:
     /* 0x27DC */ tAIUnknownRoster Roster;
     /* 0x30FC */ tAIUnknownTableSlot Slots[4];
     /* 0x320C */ tAIUnknown320C Unknown320C;
-    /* 0x3230 */ char Unknown3230[0x28];
     /* 0x3258 */ int Unknown3258;
     /* 0x325C */ int Unknown325C;
     /* 0x3260 */ int Unknown3260;

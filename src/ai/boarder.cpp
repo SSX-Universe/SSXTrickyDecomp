@@ -808,7 +808,7 @@ bool cBoarder::func_0011CAC0()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011CAE8);
+INCLUDE_ASM("ai/boarder", func_0011CAE8__8cBoarderRC8t4VectorT1iff);
 
 INCLUDE_ASM("ai/boarder", func_0011CFF0__8cBoarderf);
 #ifdef SKIP_ASM

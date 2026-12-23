@@ -148,12 +148,23 @@ class cBoarder;
 class tAIUnknownEntry;
 #include "replay/replay.h"
 
-struct tCameraResource {
+// CamAnimation derives from cOfflineObject (RTTI at 0x16DC68). Its vtable is at 0x37EE70.
+class CamAnimation {
+public:
+    void func_0016DA10(int rider, bool flag, const t4Vector& position, float value);
     void func_0016DAA8();
+    bool func_0016DB88();
 
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ char Unknown00[4]; // cOfflineObject vtable pointer
+    /* 0x04 */ int* Animations;
+    /* 0x08 */ int Index;
+    /* 0x0C */ int Rider;
     /* 0x10 */ int Unknown10;
-    /* 0x14 */ char Unknown14[0x2C];
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ char Unknown18[8];
+    /* 0x20 */ t4Vector Position;
+    /* 0x30 */ float Unknown30;
+    /* 0x34 */ char Unknown34[0xC];
 };
 
 // The camera in each player view. Its destructor installs the cBxCamera vtable at 0xEB8.
@@ -197,7 +208,7 @@ public:
     /* 0x1E8 */ char Unknown1E8[0x28];
     /* 0x210 */ int Unknown210;
     /* 0x214 */ char Unknown214[0xC];
-    /* 0x220 */ tCameraResource Resources[8];
+    /* 0x220 */ CamAnimation Resources[8];
     /* 0x420 */ int Unknown420;
     /* 0x424 */ char Unknown424[4];
     /* 0x428 */ int Mode;
@@ -590,6 +601,7 @@ public:
     void func_0011E958(float value);
     void func_0011E608(int points);
     cBxCamera* func_0011CA88();
+    void func_0011CAE8(const t4Vector& position, const t4Vector& vector, int flag, float value, float arg);
     int func_0011D998();
     int func_0011D9E0();
     bool func_0011F488();
@@ -785,6 +797,7 @@ public:
     int* func_00169948(int* count);
     int* func_00169B60(int* count);
     const char* func_00169BB8();
+    void func_00169BE8(cBoarder* rider, int animation);
 
     /* 0x000 */ int Mode;
     /* 0x004 */ char Unknown004[0x438];

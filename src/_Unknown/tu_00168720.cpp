@@ -99,7 +99,7 @@ const char* tRaceLoadList::func_00169BB8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169BE8);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00169BE8__13tRaceLoadListP8cBoarderi);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169D28);
 
