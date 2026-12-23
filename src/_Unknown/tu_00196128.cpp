@@ -15,6 +15,8 @@ extern const unsigned short D_00337E58[];
 
 INCLUDE_ASM("_Unknown/tu_00196128", __14cUnknown195FF0);
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
 cUnknown195FF0::cUnknown195FF0()
 {
     func_00195EE8();
@@ -397,7 +399,7 @@ void cUnknown195FF0::func_001965B8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_001965E8);
+INCLUDE_ASM("_Unknown/tu_00196128", _GLOBAL_$I$__14cUnknown195FF0);
 
 INCLUDE_ASM("_Unknown/tu_00196128", func_00196690__14cUnknown337FE8RC5tARGB);
 #ifdef SKIP_ASM

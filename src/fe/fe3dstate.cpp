@@ -316,10 +316,9 @@ void cFE3DState::func_00273F18(float y, int duration)
 
 INCLUDE_ASM("fe/fe3dstate", func_00274000__10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 void cFE3DState::func_00274000(cFE3DWidget* parent)
 {
-    cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 0, 0, 1);
+    cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 2, 0, 0, 1);
     Unknown3C = list;
     list->unknownSlot44();
     Unknown3C->Unknown144 = 1;
@@ -333,7 +332,7 @@ INCLUDE_ASM("fe/fe3dstate", func_00274108__10cFE3DStateP11cFE3DWidget);
 #ifdef SKIP_ASM
 void cFE3DState::func_00274108(cFE3DWidget* parent)
 {
-    cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 0, 0, 1);
+    cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 2, 0, 0, 1);
     Unknown3C = list;
     list->Unknown150 = 1;
     list->Unknown190 = 1;

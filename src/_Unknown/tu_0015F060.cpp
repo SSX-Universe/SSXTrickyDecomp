@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
 #include "ai/ai.h"
 #include "math/eamath.h"
 #include "ai/boardersequence.h"
@@ -886,4 +887,4 @@ int cAIUnknown46C0::func_00161640(cBoarderSequence* sequence, int id)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_001616A0);
+INCLUDE_ASM("_Unknown/tu_0015F060", _GLOBAL_$I$func_0015F060__14cAIUnknown46C0P16cBoarderSequenceP17tSkelSequenceListiii);

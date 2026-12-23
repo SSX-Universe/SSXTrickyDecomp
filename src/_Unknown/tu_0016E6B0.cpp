@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
 #include "ai/ai.h"
 #include "camera/camdirector.h"
 #endif
@@ -12,7 +13,7 @@ CamDirector::CamDirector(const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016E6B0", func_0016E6F0);
+INCLUDE_ASM("_Unknown/tu_0016E6B0", _GLOBAL_$I$__11CamDirectorPCc);
 
 INCLUDE_RODATA("_Unknown/tu_0016E6B0", _vt$11CamDirector);
 

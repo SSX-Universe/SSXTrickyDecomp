@@ -1560,7 +1560,7 @@ void cFE3DStateRiderProfile::func_00282D30()
     title->func_002B4A80(0.8f);
     group->func_002762E0(title);
     t4Vector offset(120.0f, 20.0f, 0.0f, 0.0f);
-    cFE3DWList* list = new ("f3wlstWCrank", 0) cFE3DWList(this, group, 0, 0, 1);
+    cFE3DWList* list = new ("f3wlstWCrank", 0) cFE3DWList(this, group, 2, 0, 0, 1);
     list->func_0026F7B0(1);
     list->func_002B6818(1);
     list->func_0026F780(1);

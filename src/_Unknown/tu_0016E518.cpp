@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
 #include "ai/ai.h"
 #include "camera/camera.h"
 #include "camera/camcontrol.h"
@@ -42,4 +43,4 @@ void* cOfflineObject::func_0016E588(const char* name, const char* suffix, int ki
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016E518", func_0016E630);
+INCLUDE_ASM("_Unknown/tu_0016E518", _GLOBAL_$I$func_0016E518__14cOfflineObjectPCci);

@@ -48,6 +48,8 @@ INCLUDE_RODATA("replay/replay", D_0038A0A0);
 
 INCLUDE_ASM("replay/replay", isPauseAI__C7cReplay);
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
 // Whether the AI should hold still for the current replay state (SSX 3's isPauseAI, older layout).
 bool cReplay::isPauseAI() const
 {
@@ -3159,7 +3161,7 @@ void cUnknown195440::func_001955E0(int index)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_001955E8);
+INCLUDE_ASM("replay/replay", _GLOBAL_$I$isPauseAI__C7cReplay);
 
 INCLUDE_ASM("replay/replay", func_00195690__14cUnknown195440);
 #ifdef SKIP_ASM

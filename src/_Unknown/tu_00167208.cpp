@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
 #include "main/gamedata.h"
 #include "_Unknown/tu_00167208.h"
 #endif
@@ -754,4 +755,4 @@ void func_001682D8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", func_001682E0);
+INCLUDE_ASM("_Unknown/tu_00167208", _GLOBAL_$I$func_00167208__18cAggressionManager);

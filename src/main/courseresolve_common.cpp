@@ -1519,6 +1519,12 @@ int cAIUnknownRefMan::func_00255260(unsigned int key, int* type)
 #endif
 
 INCLUDE_ASM("main/courseresolve_common", ResolveDebugPrint__FPCce);
+#ifdef SKIP_ASM
+// Prints nothing in the retail build.
+void ResolveDebugPrint(const char*, ...)
+{
+}
+#endif
 
 INCLUDE_ASM("main/courseresolve_common", func_00255338__16cAIUnknownRefManP19cAIUnknownRefHeader);
 
