@@ -207,7 +207,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `__8cBXAudioii14eSOUNDDEF_MODE` | `sound/bxaudio` | 90.7% | 23 rows in the virtual base set-up | - |
 | `func_00211098__8cBXAudio` | `sound/bxaudio` | 97.9% | the upper-casing uses one register more; retail sets the loop count 5 in the first constructor call's delay slot | range test, ?:, if/else, int and char locals |
 | `func_001A6D38__FPCcffffRC5tARGBi` | `ui/overlayman` | 87.8% | saved float registers of y and scale swapped; retail does not rotate the outer loop | break in an endless loop (87.8), && condition (85.1) |
-| `func_001A9F80__16cBackdropOverlayiffff` | `ui/overlayman` | 95.2% | argument order of the flags does not change the body | flags last and first: both 93.4 |
 | `func_001C0058__15cResultsOverlay` | `ui/overlayman` | 97.2% | not narrowed down further | first correct version |
 | `func_001AD628__17cPauseMenuOverlay` | `ui/overlayman` | 95.7% | not narrowed down further | first correct version |
 | `func_001C0058__17cPopFinishOverlay` | `ui/overlayman` | 91.8% | not narrowed down further | first correct version |

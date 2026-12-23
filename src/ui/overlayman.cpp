@@ -1119,7 +1119,6 @@ void cBackdropOverlay::func_001A9BB8(float height, int layer)
 
 INCLUDE_ASM("ui/overlayman", func_001A9F80__16cBackdropOverlayiffff);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
 // Draws a box: its filling (bit 0) and its frame, a layer above (bit 1).
 void cBackdropOverlay::func_001A9F80(int flags, float x, float y, float width, float height)
 {
@@ -1127,8 +1126,8 @@ void cBackdropOverlay::func_001A9F80(int flags, float x, float y, float width, f
     graphics->func_001E9418(3);
     tOverlayPicture* picture = static_cast<tOverlayPicture*>(func_001C0020(0x2A));
     if (flags & 1) {
-        float scaleX = width / picture->Unknown04;
         float scaleY = (height - 0.5f) / picture->Unknown08;
+        float scaleX = width / picture->Unknown04;
         func_001C0068(0x2A, x, y, 0, scaleX, scaleY);
     }
     if (flags & 2) {
@@ -1548,7 +1547,7 @@ cPauseMenuOverlay::cPauseMenuOverlay()
     func_001AD198();
     Unknown7E8 = -1;
     Unknown7F8.Font = reinterpret_cast<cFont*>(D_00337C58->Unknown60);
-    D_0032B390.Unknown3704 = 0;
+    D_0032B390.Unknown3704 = false;
     D_0032B390.Unknown3708 = 0;
     D_0032B390.Unknown370C = 0;
 }
@@ -1677,7 +1676,7 @@ void cPauseMenuOverlay::func_001A88F8()
         update();
         if (isManagerDone()) {
             if (isManagerSaved()) {
-                D_0032B390.Unknown3704 = 1;
+                D_0032B390.Unknown3704 = true;
                 D_0032B390.func_00161A98();
                 D_0032B390.func_00161840();
                 D_0032B390.Unknown3260 = 2;
@@ -1712,7 +1711,7 @@ void cPauseMenuOverlay::func_001A88F8()
             return;
         }
         if (Unknown7EC != 0) {
-            D_0032B390.Unknown3704 = 1;
+            D_0032B390.Unknown3704 = true;
             D_0032B390.func_00161A98();
             D_0032B390.func_00161840();
             D_0032B390.Unknown3260 = 2;
@@ -5118,7 +5117,6 @@ void cSaveOverlay::func_001D3AA8(const unsigned short* message)
 
 INCLUDE_ASM("ui/overlayman", func_001D3A90__12cSaveOverlay);
 #ifdef SKIP_ASM
-// 95.0%, see doc/problematic_functions.md
 void cSaveOverlay::func_001D3A90()
 {
     unsigned short name[0x100];
@@ -5153,23 +5151,24 @@ void cSaveOverlay::func_001D3A90()
     }
     tARGB on(1.0f, 1.0f, 1.0f, 1.0f);
     tARGB off(0.5f, 1.0f, 1.0f, 1.0f);
+    float top = 288.0f;
+    float x = 512.0f;
     const unsigned short* choose = appText(0x155);
     const unsigned short* back = appText(0x154);
-    float x = 512.0f;
     float height = font->MaxCharHeight + 4.0f;
-    float backY = height * 3.0f + 288.0f;
-    float chooseY = height + height + 288.0f;
+    float backY = height * 3.0f + top;
+    float chooseY = height + height + top;
     if (mDevices[Unknown21C].bPluggedIn && mDevices[Unknown21C].bValid) {
         D_00337FE8.func_0014EEE8(on);
     } else {
         D_00337FE8.func_0014EEE8(off);
     }
-    font->func_0019D568(1.0f, 512.0f, chooseY, choose);
+    font->func_0019D568(1.0f, x, chooseY, choose);
     D_00337FE8.func_0014EEE8(on);
-    font->func_0019D568(1.0f, 512.0f, backY, back);
-    backY += -2.0f;
+    font->func_0019D568(1.0f, x, backY, back);
     x -= 28.0f;
     chooseY += -2.0f;
+    backY += -2.0f;
     if (mDevices[Unknown21C].bPluggedIn && mDevices[Unknown21C].bValid) {
         D_00337FE8.func_0014EEE8(on);
     } else {
