@@ -355,7 +355,10 @@ public:
     /* 0x08 */ float Unknown08; // read by the audio (func_0020EA38)
     /* 0x0C */ char Unknown0C[0x38];
     /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)
-    /* 0x48 */ char Unknown48[0x28];
+    /* 0x48 */ char Unknown48[0x4];
+    /* 0x4C */ float Unknown4C; // the audio fades the music over it and Unknown50 (func_0021B828)
+    /* 0x50 */ float Unknown50;
+    /* 0x54 */ char Unknown54[0x1C];
 };
 // descriptive name
 struct tRiderScoreEvent {
