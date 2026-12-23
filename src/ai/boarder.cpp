@@ -740,14 +740,16 @@ void cBoarder::resetToPath(float time)
                (roster->Unknown320 == 2 || roster->Unknown320 == 7 || roster->Unknown320 == 4)) {
         int place = Unknown110 >= roster->Count - 1 ? Unknown110 - 1 : Unknown110 + 1;
         float speed = 0.0f;
-        for (int i = 0; i < roster->getCount(); i++) {
-            // Retail looks the rider up twice: it keeps the first result for the speed and tests the place of the second.
-            // With other in the condition this gives 45.6%, with other inside the if 91.3%.
-            cBoarder* other = cAppMan::TheAppMan->getGame()->getRider(i);
-            if (cAppMan::TheAppMan->getGame()->getRider(i)->getPlace() == place) {
-                speed = ~other->getVelocity();
-                break;
-            }
+        int i = 0;
+        if (roster->Count > 0) {
+            do {
+                cBoarder* other = cAppMan::TheAppMan->Unknown730->getRider(i);
+                if (cAppMan::TheAppMan->Unknown730->getRider(i)->Unknown110 == place) {
+                    speed = ~other->Velocity;
+                    break;
+                }
+                i++;
+            } while (i < roster->Count);
         }
         if (Unknown464->Unknown65 < 0) {
             speed = 0.0f;

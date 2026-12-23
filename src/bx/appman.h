@@ -186,8 +186,6 @@ public:
     cFE3D* getFE3D();
     // Descriptive name: the race game, 0 if it isn't running.
     cGame* getGame();
-    // SSX 3's name (cSSXApp::getGame). Inline in cBoarder::resetToPath: in place it falls from 100% to 46.9%.
-    cGame* getGame() { return Unknown730; }
     // Descriptive name: sets the race game.
     void setGame(cGame* value);
     // Descriptive name: sets the front end.
