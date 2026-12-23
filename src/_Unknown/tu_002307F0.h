@@ -15,22 +15,6 @@ struct tAudioUnknown7C {
     /* 0x04 */ int Unknown04[30];
 };
 
-// An entry of D_0032ECA0, ended by a negative number. Size 0x10.
-struct tAudioUnknown10 {
-    /* 0x0 */ int Unknown0; // a character
-    /* 0x4 */ char Unknown4[0xC];
-};
-extern tAudioUnknown10 D_0032ECA0[];
-
-// An entry of D_00335400. Size 0xC.
-struct tAudioUnknownC {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ int Unknown4;
-    /* 0x8 */ int Unknown8; // a track
-};
-extern tAudioUnknownC D_00335400[];
-extern int D_003353F8; // how many
-
 // SSX 3's inlines of cCircBuffer (src/sound/asyncsys.h there; PSP names).
 inline bool Empty(const cCircBuffer* buffer)
 {
@@ -79,7 +63,11 @@ int func_0022A278(cBXAudio* audio, int handle);
 
 // The generated sentence functions (0x0022E5A8 to 0x002307F0): each fills in a request from its parameters, bit masks
 // of the choices for a word, and returns what the speech library makes of it.
+int func_0022E6A8(const int& a, const int& b, const int& c, const int& d, const int& e, int lineA, int lineB,
+                  const int& f);
+int func_0022E778(int line);
 int func_0022E8C0();
+int func_0022E8F8(const int& a, const int& b, const int& c, const int& d);
 int func_0022E9B8(const int& a, const int& b, const int& c);
 int func_0022EA30(const int& a, const int& b, const int& c);
 int func_0022EB30();
@@ -146,6 +134,7 @@ extern int D_0032DE88; // the current track number
 extern int D_0032DE8C; // the current mode number (0-9)
 extern float D_00343998; // how near a camera must be for a rider to be heard
 extern const int D_003A2750[10];
+extern const int D_003A38E8[3]; // the points a trick needs for each kind of remark
 extern const char* D_0034399C; // the narrator's script file
 
 // Whether a line of kind `kind` may be spoken now: random, with chances that depend on how talkative the announcer is.

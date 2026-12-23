@@ -2665,7 +2665,7 @@ void cRaceResultsOverlay::func_001C0050(int arg)
     }
     Unknown10 = cResultsOverlay::Unknown34;
     Unknown430 = 0;
-    func_00231C50(D_00343050);
+    D_00343050->func_00231C50();
 }
 #endif
 
@@ -3764,7 +3764,7 @@ void cNextRaceOverlay::func_001C0050(int arg)
         func_001B4890();
         break;
     }
-    func_00231FF8(D_00343050);
+    D_00343050->func_00231FF8();
 }
 #endif
 
@@ -4268,7 +4268,7 @@ void cUnlockedOverlay::func_001C0050(int arg)
         }
         Unknown94.func_001F11C0(line, line, 1, 0, 0, func_0017CC48(text) + extra);
     }
-    func_00232330(D_00343050);
+    D_00343050->func_00232330();
 }
 #endif
 
@@ -4727,7 +4727,7 @@ int cHiScoreRecordOverlay::func_001B81B8()
         if (entry == record->Unknown0C) {
             D_00338510[i] = 2;
             Unknown054 = D_00338550[i];
-            func_00232240(D_00343050, i);
+            D_00343050->func_00232240(i);
             if (Unknown114) {
                 libc__strcpy_newlib_(Unknown064, entry->Unknown00);
                 func_0017CE38(Unknown070, appText(0x114), Unknown064);
@@ -5260,7 +5260,7 @@ void cPointDistributionOverlay::func_001C0050(int arg)
     D_0032B390.func_00163F10("");
     D_0032B390.Unknown0004 = 0;
     if (D_0032B390.Unknown370C == 1) {
-        func_002314E0(D_00343050, D_0032B390.func_00164840(D_0032B390.func_00166580(0)));
+        D_00343050->func_002314E0(D_0032B390.func_00164840(D_0032B390.func_00166580(0)));
     }
 }
 #endif

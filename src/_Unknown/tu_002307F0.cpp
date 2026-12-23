@@ -6,9 +6,11 @@
 #include "main/gamedata.h"
 #include "main/lessonman.h"
 #include "memfill.h"
+#include "main/loadmodules.h"
 #include "realmem.h"
 #include "sound/fileparser.h"
 #include "stdio.h"
+#include "ui/resultsoverlay.h"
 #include "string.h"
 
 #ifdef SKIP_ASM
@@ -308,7 +310,7 @@ void func_002310C8(cBXAudio* audio, cBoarder* rider, int kind)
 {
     if (D_0032B390.Roster.Unknown320 == 4 && D_0032B390.func_001635B0() == 0) {
         int track = func_00230910() | 0x400;
-        const int speaker = func_002307F0(static_cast<unsigned char>(rider->Unknown464->Unknown64));
+        const int speaker = func_002307F0(rider->Unknown464->Unknown64);
         const int language = func_002309A8(audio);
         int others = 0;
         switch (kind) {
@@ -417,13 +419,13 @@ void cBXAudio::func_00231398(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_002314E0__FP8cBXAudioi);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_002314E0__8cBXAudioi);
 #ifdef SKIP_ASM
-void func_002314E0(cBXAudio* audio, int index)
+void cBXAudio::func_002314E0(int index)
 {
     int which = D_003A2750[index];
-    func_00230400(which, func_002309A8(audio));
-    func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+    func_00230400(which, func_002309A8(this));
+    func_00228BD8(this, 0, 0, 0, 0, 0.0f);
 }
 #endif
 
@@ -459,9 +461,8 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_002315E0__FP8cBXAudioi);
 int func_002315E0(cBXAudio* audio, int id)
 {
     int result = 0;
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
-    tAIUnknown3264* results = &table->Unknown3264;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tAIUnknown3264* results = &D_0032B390.Unknown3264;
     for (int i = 0; i < roster->Count; i++) {
         if (roster->Entries[i].Unknown65 == id) {
             tAIUnknown3294* rider = &results->Unknown30[i];
@@ -565,7 +566,6 @@ int func_002315E0(cBXAudio* audio, int id)
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00231800__FP8cBXAudio);
 #ifdef SKIP_ASM
 // Introduces the first player's rider and its place.
-// 97.1%, see doc/problematic_functions.md
 int func_00231800(cBXAudio* audio)
 {
     if (audio->Unknown7DCC & 1) {
@@ -576,9 +576,8 @@ int func_00231800(cBXAudio* audio)
     }
     int place = -1;
     int id = -1;
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
-    tAIUnknown3264* results = &table->Unknown3264;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    tAIUnknown3264* results = &D_0032B390.Unknown3264;
     for (int i = 0; i < roster->Count; i++) {
         int current = roster->Entries[results->Unknown00[i]].Unknown65;
         if (current >= 0) {
@@ -610,9 +609,9 @@ int func_00231800(cBXAudio* audio)
         }
     }
     int known = 1;
-    int character;
-    for (int i = 0; (character = D_0032ECA0[i].Unknown0) >= 0; i++) {
-        if (character == id) {
+    tHiScoreRecord* records = D_0032ECA0;
+    for (int i = 0; records[i].Unknown00 >= 0; i++) {
+        if (records[i].Unknown00 == id) {
             known = 2;
             break;
         }
@@ -656,13 +655,12 @@ int func_00231AF8(cBXAudio* audio)
     if (audio->ReplayMode()) {
         return 0;
     }
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Count >= 2) {
         return 0;
     }
     int id = roster->Entries[0].Unknown65;
-    int place = func_0016BAA8(table->Unknown3264.Unknown30[0].Unknown7C, roster->Unknown31C);
+    int place = func_0016BAA8(D_0032B390.Unknown3264.Unknown30[0].Unknown7C, roster->Unknown31C);
     int medal = 0;
     switch (place) {
     case 0:
@@ -688,30 +686,30 @@ int func_00231AF8(cBXAudio* audio)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00231C50__FP8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00231C50__8cBXAudio);
 #ifdef SKIP_ASM
 // Sums up the race once it is over.
-// 91.7%, see doc/problematic_functions.md
-void func_00231C50(cBXAudio* audio)
+// 98.3%, see doc/problematic_functions.md
+void cBXAudio::func_00231C50()
 {
-    if (audio->Unknown7DCC & 0x10) {
+    if (Unknown7DCC & 0x10) {
         return;
     }
-    audio->Unknown7DCC |= 0x10;
-    if (func_00231548(audio)) {
+    Unknown7DCC |= 0x10;
+    if (func_00231548(this)) {
         func_00230610(2);
-        func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+        func_00228BD8(this, 0, 0, 0, 0, 0.0f);
     }
-    const int language = func_002309A8(audio);
-    int kind = 2;
     tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
+    const int language = func_002309A8(this);
+    int kind = 2;
+    tAIUnknownRoster* roster = table->getRoster();
     tAIUnknown3264* results = &table->Unknown3264;
     if (roster->Unknown320 == 4) {
         int id = -1;
         int found = 0;
         for (int i = 0; i < D_0032B390.Roster.Count; i++) {
-            int current = roster->Entries[results->Unknown00[i]].Unknown65;
+            int current = D_0032B390.getRoster()->Entries[results->Unknown00[i]].Unknown65;
             if (current >= 0) {
                 if (id <= -1) {
                     id = current;
@@ -737,15 +735,19 @@ void func_00231C50(cBXAudio* audio)
                 break;
             }
             func_00230240(0xB, next, language, kind);
-            func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+            func_00228BD8(this, 0, 0, 0, 0, 0.0f);
             int best = 0;
             int player = 0;
             for (int i = 0; i < D_0032B390.Roster.Count; i++) {
-                if (D_0032B390.Roster.Entries[i].Unknown65 >= 0) {
-                    player += D_0032B390.Roster.Entries[i].Unknown65 < id;
+                int other = D_0032B390.getRoster()->Entries[i].Unknown65;
+                if (other >= 0) {
+                    player += other < id;
                 }
             }
-            int count = round != 2 ? D_0032B390.Roster.Count / 2 : D_0032B390.Roster.Count;
+            int count = D_0032B390.Roster.Count / 2;
+            if (round == 2) {
+                count = D_0032B390.Roster.Count;
+            }
             int most = 2;
             for (int i = 0; i < count; i++) {
                 int entry = results->Unknown00[i];
@@ -756,40 +758,39 @@ void func_00231C50(cBXAudio* audio)
                 }
             }
             if (best) {
-                if (!audio->func_00228958(0)) {
+                if (!func_00228958(0)) {
                     func_00230610(2);
-                    func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+                    func_00228BD8(this, 0, 0, 0, 0, 0.0f);
                 }
                 func_00230168(best, language);
-                func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+                func_00228BD8(this, 0, 0, 0, 0, 0.0f);
             }
         }
     } else if (roster->Unknown320 == 5) {
         if (func_0016BAA8(results->Unknown30[0].Unknown7C, roster->Unknown31C) != 3) {
             func_00230240(0x11, 4, language, kind);
-            func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+            func_00228BD8(this, 0, 0, 0, 0, 0.0f);
         }
     }
-    func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+    func_00228BD8(this, 0, 0, 0, 0, 0.0f);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00231FF8__FP8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00231FF8__8cBXAudio);
 #ifdef SKIP_ASM
 // Tells the crowd's favour before the race: how many of the others like or dislike the first player's rider.
 // 97.3%, see doc/problematic_functions.md
-void func_00231FF8(cBXAudio* audio)
+void cBXAudio::func_00231FF8()
 {
-    func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
-    if ((roster->Unknown320 == 4 || roster->Unknown320 == 2) && table->func_00164288() < 2) {
-        if (!audio->func_00228958(0)) {
+    func_00228BD8(this, 0, 0, 0, 0, 0.0f);
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    if ((roster->Unknown320 == 4 || roster->Unknown320 == 2) && D_0032B390.func_00164288() < 2) {
+        if (!func_00228958(0)) {
             func_00230610(2);
-            func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+            func_00228BD8(this, 0, 0, 0, 0, 0.0f);
         }
-        const int language = func_002309A8(audio);
-        int id = static_cast<signed char>(*table->func_00164318(0));
+        const int language = func_002309A8(this);
+        int id = static_cast<signed char>(*D_0032B390.func_00164318(0));
         int entry = -1;
         for (int i = 0; i < roster->Count; i++) {
             if (roster->Entries[i].Unknown65 == id) {
@@ -825,17 +826,17 @@ void func_00231FF8(cBXAudio* audio)
             mood |= 8;
         }
         func_002306C0(mood, language);
-        func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+        func_00228BD8(this, 0, 0, 0, 0, 0.0f);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00232240__FP8cBXAudioi);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00232240__8cBXAudioi);
 #ifdef SKIP_ASM
-void func_00232240(cBXAudio* audio, int seconds)
+void cBXAudio::func_00232240(int seconds)
 {
-    if (!func_00231548(audio)) {
-        const int language = func_002309A8(audio);
+    if (!func_00231548(this)) {
+        const int language = func_002309A8(this);
         int event = 1;
         int which = 1;
         switch (D_0032DE8C) {
@@ -859,29 +860,29 @@ void func_00232240(cBXAudio* audio, int seconds)
             break;
         }
         func_002301C8(event, which, language);
-        func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+        func_00228BD8(this, 0, 0, 0, 0, 0.0f);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00232330__FP8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00232330__8cBXAudio);
 #ifdef SKIP_ASM
-// 90.0%, see doc/problematic_functions.md
-void func_00232330(cBXAudio* audio)
+void cBXAudio::func_00232330()
 {
-    if (func_00231548(audio)) {
+    if (func_00231548(this)) {
         func_00230610(2);
-        func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+        func_00228BD8(this, 0, 0, 0, 0, 0.0f);
     }
-    const int language = func_002309A8(audio);
+    const int language = func_002309A8(this);
     int count = D_003353F8;
+    const tAIUnknown335400* entries = D_00335400;
     for (int i = 0; i < count; i++) {
-        if (D_00335400[i].Unknown4 < 0) {
+        if (entries[i].Unknown04 < 0) {
             continue;
         }
-        if (D_00335400[i].Unknown4 < 3) {
+        if (entries[i].Unknown04 < 3) {
             int track = 0;
-            switch (D_00335400[i].Unknown8) {
+            switch (entries[i].Unknown08) {
             case 0:
                 track = 0x10;
                 break;
@@ -916,11 +917,1088 @@ void func_00232330(cBXAudio* audio)
             func_002302C8(track, language);
         }
     }
-    func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
+    func_00228BD8(this, 0, 0, 0, 0, 0.0f);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00232498);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00232498__8cBXAudioP8cBoarderPC19tAudioUnknown232498i);
+#ifdef SKIP_ASM
+// Announces a trick, and describes it when Unknown6E00 is still 0. The original assigns lineB again at the end without
+// using it: the second name is never spoken, but its jump table is in the game.
+// 98.4%, see doc/problematic_functions.md
+void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, int points)
+{
+    if (!ReplayMode() && Unknown6E04 && rider->Unknown418 < 0) {
+        int kind = 2;
+        while (kind >= 0 && points < D_003A38E8[kind]) {
+            kind--;
+        }
+        if (func_00235D58(this, kind)) {
+            func_0022E8F8(4, 2, 2, points < 4000 ? 1 : 2);
+            if (Unknown6E00 == 0) {
+                int mask24 = 0;
+                int mask10 = 0;
+                int mask14 = 0;
+                int mask18 = 0;
+                int mask1C = 0;
+                int mask20 = 0;
+                int lineA = -1;
+                int lineB = -1;
+                switch (trick->Unknown04_16) {
+                case 0:
+                    mask14 = 2;
+                    break;
+                case 1:
+                    mask14 = 2;
+                    break;
+                case 2:
+                    mask14 = 1;
+                    break;
+                case 3:
+                    mask14 = 1;
+                    break;
+                }
+                if (trick->Unknown04_4 || trick->Unknown04_12 || trick->Unknown03_0 || trick->Unknown04_8 ||
+                    trick->Unknown00 || trick->Unknown01) {
+                    switch (trick->Unknown04_27) {
+                    case 0:
+                        break;
+                    case 1:
+                        mask24 = 1;
+                        break;
+                    case 2:
+                        mask24 = 2;
+                        break;
+                    }
+                    switch (trick->Unknown04_12) {
+                    case 0:
+                        mask14 = 2;
+                        break;
+                    case 1:
+                        mask14 = 4;
+                        mask24 |= 4;
+                        break;
+                    case 2:
+                        mask14 = 1;
+                        mask24 |= 4;
+                        break;
+                    case 3:
+                        mask14 = 1;
+                        mask24 |= 4;
+                        break;
+                    case 4:
+                        mask14 = 1;
+                        mask24 |= 4;
+                        break;
+                    }
+                    switch (trick->Unknown03_0) {
+                    case 0:
+                        mask10 = 0x1;
+                        break;
+                    case 1:
+                        mask10 = 0x2;
+                        break;
+                    case 2:
+                        mask10 = 0x4;
+                        break;
+                    case 3:
+                        mask10 = 0x8;
+                        break;
+                    case 4:
+                        mask10 = 0x10;
+                        break;
+                    case 5:
+                        mask10 = 0x20;
+                        break;
+                    case 6:
+                        mask10 = 0x40;
+                        break;
+                    case 7:
+                        mask10 = 0x80;
+                        break;
+                    case 8:
+                        mask10 = 0x100;
+                        break;
+                    case 9:
+                        mask10 = 0x200;
+                        break;
+                    case 10:
+                        mask10 = 0x400;
+                        break;
+                    }
+                    switch (trick->Unknown04_24) {
+                    case 0:
+                        mask20 = 1;
+                        break;
+                    case 1:
+                        mask20 = 2;
+                        break;
+                    case 2:
+                        mask20 = 4;
+                        break;
+                    case 3:
+                        mask20 = 8;
+                        break;
+                    }
+                    switch (trick->Unknown04_8) {
+                    case 0:
+                        break;
+                    case 1:
+                        mask18 = 1;
+                        break;
+                    case 2:
+                        mask18 = 2;
+                        break;
+                    case 3:
+                        mask1C = 1;
+                        break;
+                    case 4:
+                        mask1C = 2;
+                        break;
+                    }
+                    switch (trick->Unknown01) {
+                    case 0:
+                        break;
+                    case 101:
+                        lineA = 0x1E;
+                        break;
+                    case 1:
+                        lineA = 0xF;
+                        break;
+                    case 2:
+                        lineA = 0x15;
+                        break;
+                    case 3:
+                        lineA = 0x10;
+                        break;
+                    case 4:
+                        lineA = 0x2C;
+                        break;
+                    case 5:
+                        lineA = 0x19;
+                        break;
+                    case 6:
+                        lineA = 0x7;
+                        break;
+                    case 7:
+                        lineA = 0x11;
+                        break;
+                    case 8:
+                        lineA = 0x4;
+                        break;
+                    case 9:
+                        lineA = 0xA;
+                        break;
+                    case 10:
+                        lineA = 0x12;
+                        break;
+                    case 11:
+                        lineA = 0x13;
+                        break;
+                    case 12:
+                        lineA = 0x5;
+                        break;
+                    case 13:
+                        lineA = 0x3;
+                        break;
+                    case 14:
+                        lineA = 0x1;
+                        break;
+                    case 15:
+                        lineA = 0x16;
+                        break;
+                    case 16:
+                        lineA = 0x17;
+                        break;
+                    case 17:
+                        lineA = 0xB;
+                        break;
+                    case 18:
+                        lineA = 0x9;
+                        break;
+                    case 19:
+                        lineA = 0x68;
+                        break;
+                    case 20:
+                        lineA = 0xC;
+                        break;
+                    case 21:
+                        lineA = 0x18;
+                        break;
+                    case 22:
+                        lineA = 0x8;
+                        break;
+                    case 23:
+                        lineA = 0x6;
+                        break;
+                    case 24:
+                        lineA = 0x14;
+                        break;
+                    case 25:
+                        lineA = 0xE;
+                        break;
+                    case 26:
+                        lineA = 0x2;
+                        break;
+                    case 27:
+                        lineA = 0x6F;
+                        break;
+                    case 28:
+                        lineA = 0x70;
+                        break;
+                    case 29:
+                        lineA = 0x23;
+                        break;
+                    case 30:
+                        lineA = 0x71;
+                        break;
+                    case 31:
+                        lineA = 0x72;
+                        break;
+                    case 32:
+                        lineA = 0x73;
+                        break;
+                    case 33:
+                        lineA = 0x74;
+                        break;
+                    case 34:
+                        lineA = 0x75;
+                        break;
+                    case 35:
+                        lineA = 0x76;
+                        break;
+                    case 36:
+                        lineA = 0x77;
+                        break;
+                    case 37:
+                        lineA = 0x78;
+                        break;
+                    case 38:
+                        lineA = 0x79;
+                        break;
+                    case 39:
+                        lineA = 0x7A;
+                        break;
+                    case 40:
+                        lineA = 0x7B;
+                        break;
+                    case 41:
+                        lineA = 0x7C;
+                        break;
+                    case 42:
+                        lineA = 0x7D;
+                        break;
+                    case 43:
+                        lineA = 0x7E;
+                        break;
+                    case 44:
+                        lineA = 0x7F;
+                        break;
+                    case 45:
+                        lineA = 0x80;
+                        break;
+                    case 46:
+                        lineA = 0x81;
+                        break;
+                    case 47:
+                        lineA = 0x82;
+                        break;
+                    case 48:
+                        lineA = 0x83;
+                        break;
+                    case 49:
+                        lineA = 0x84;
+                        break;
+                    case 50:
+                        lineA = 0x85;
+                        break;
+                    case 51:
+                        lineA = 0x86;
+                        break;
+                    case 52:
+                        lineA = 0x87;
+                        break;
+                    case 53:
+                        lineA = 0x88;
+                        break;
+                    case 54:
+                        lineA = 0x89;
+                        break;
+                    case 55:
+                        lineA = 0x8A;
+                        break;
+                    case 56:
+                        lineA = 0x8B;
+                        break;
+                    case 57:
+                        lineA = 0x8C;
+                        break;
+                    case 58:
+                        lineA = 0x8D;
+                        break;
+                    case 59:
+                        lineA = 0x8E;
+                        break;
+                    case 60:
+                        lineA = 0x8F;
+                        break;
+                    case 61:
+                        lineA = 0x90;
+                        break;
+                    case 62:
+                        lineA = 0x91;
+                        break;
+                    case 63:
+                        lineA = 0x92;
+                        break;
+                    case 64:
+                        lineA = 0x93;
+                        break;
+                    case 65:
+                        lineA = 0x94;
+                        break;
+                    case 66:
+                        lineA = 0x95;
+                        break;
+                    case 67:
+                        lineA = 0x96;
+                        break;
+                    case 68:
+                        lineA = 0x97;
+                        break;
+                    case 69:
+                        lineA = 0x98;
+                        break;
+                    case 70:
+                        lineA = 0x99;
+                        break;
+                    case 71:
+                        lineA = 0x9A;
+                        break;
+                    case 72:
+                        lineA = 0x9B;
+                        break;
+                    case 73:
+                        lineA = 0x9C;
+                        break;
+                    case 74:
+                        lineA = 0x9D;
+                        break;
+                    case 75:
+                        lineA = 0x9E;
+                        break;
+                    case 76:
+                        lineA = 0x9F;
+                        break;
+                    case 77:
+                        lineA = 0xA0;
+                        break;
+                    case 78:
+                        lineA = 0xA1;
+                        break;
+                    case 79:
+                        lineA = 0xA2;
+                        break;
+                    case 80:
+                        lineA = 0xA3;
+                        break;
+                    case 81:
+                        lineA = 0xA4;
+                        break;
+                    case 82:
+                        lineA = 0xA5;
+                        break;
+                    case 83:
+                        lineA = 0xA6;
+                        break;
+                    case 84:
+                        lineA = 0xA7;
+                        break;
+                    case 85:
+                        lineA = 0xA8;
+                        break;
+                    case 86:
+                        lineA = 0xA9;
+                        break;
+                    case 87:
+                        lineA = 0xAA;
+                        break;
+                    case 88:
+                        lineA = 0xAB;
+                        break;
+                    case 89:
+                        lineA = 0xAC;
+                        break;
+                    case 90:
+                        lineA = 0xAD;
+                        break;
+                    case 91:
+                        lineA = 0xAE;
+                        break;
+                    case 92:
+                        lineA = 0xAF;
+                        break;
+                    case 93:
+                        lineA = 0xB0;
+                        break;
+                    case 94:
+                        lineA = 0xB1;
+                        break;
+                    case 95:
+                        lineA = 0xB2;
+                        break;
+                    case 96:
+                        lineA = 0xB3;
+                        break;
+                    case 97:
+                        lineA = 0xB4;
+                        break;
+                    case 98:
+                        lineA = 0xB5;
+                        break;
+                    case 99:
+                        lineA = 0xB6;
+                        break;
+                    case 100:
+                        lineA = 0xB7;
+                        break;
+                    }
+                    switch (trick->Unknown00) {
+                    case 1:
+                        lineB = 0x67;
+                        break;
+                    case 2:
+                        lineB = 0x69;
+                        break;
+                    case 3:
+                        lineB = 0x6A;
+                        break;
+                    case 4:
+                        lineB = 0x6B;
+                        break;
+                    case 5:
+                        lineB = 0x6C;
+                        break;
+                    case 6:
+                        lineB = 0x48;
+                        break;
+                    case 7:
+                        lineB = 0x44;
+                        break;
+                    case 8:
+                        lineB = 0x45;
+                        break;
+                    case 9:
+                        lineB = 0x3A;
+                        break;
+                    case 10:
+                        lineB = 0x46;
+                        break;
+                    case 11:
+                        lineB = 0x49;
+                        break;
+                    case 12:
+                        lineB = 0x24;
+                        break;
+                    case 13:
+                        lineB = 0x3B;
+                        break;
+                    case 14:
+                        lineB = 0x25;
+                        break;
+                    case 15:
+                        lineB = 0x34;
+                        break;
+                    case 16:
+                        lineB = 0x26;
+                        break;
+                    case 17:
+                        lineB = 0x28;
+                        break;
+                    case 18:
+                        lineB = 0x3C;
+                        break;
+                    case 19:
+                        lineB = 0x2F;
+                        break;
+                    case 20:
+                        lineB = 0x41;
+                        break;
+                    case 21:
+                        lineB = 0x35;
+                        break;
+                    case 22:
+                        lineB = 0x36;
+                        break;
+                    case 23:
+                        lineB = 0x42;
+                        break;
+                    case 24:
+                        lineB = 0x40;
+                        break;
+                    case 25:
+                        lineB = 0x47;
+                        break;
+                    case 26:
+                        lineB = 0x4E;
+                        break;
+                    case 27:
+                        lineB = 0x4D;
+                        break;
+                    case 28:
+                        lineB = 0x4C;
+                        break;
+                    case 29:
+                        lineB = 0x4B;
+                        break;
+                    case 30:
+                        lineB = 0x2A;
+                        break;
+                    case 31:
+                        lineB = 0x27;
+                        break;
+                    case 32:
+                        lineB = 0x4F;
+                        break;
+                    case 33:
+                        lineB = 0x37;
+                        break;
+                    case 34:
+                        lineB = 0x38;
+                        break;
+                    case 35:
+                        lineB = 0x31;
+                        break;
+                    case 36:
+                        lineB = 0x2E;
+                        break;
+                    case 37:
+                        lineB = 0x30;
+                        break;
+                    case 38:
+                        lineB = 0x3D;
+                        break;
+                    case 39:
+                        lineB = 0x3F;
+                        break;
+                    case 40:
+                        lineB = 0x3E;
+                        break;
+                    case 41:
+                        lineB = 0x4A;
+                        break;
+                    case 42:
+                        lineB = 0x43;
+                        break;
+                    case 43:
+                        lineB = 0x29;
+                        break;
+                    case 0:
+                    case 44:
+                        lineB = -1;
+                        break;
+                    }
+                    if (trick->Unknown00 == 44) {
+                        lineB = 0x3D;
+                    }
+                    if (trick->Unknown03_4) {
+                        switch (trick->Unknown03_4) {
+                        case 0:
+                            mask10 = 0x1;
+                            break;
+                        case 1:
+                            mask10 = 0x2;
+                            break;
+                        case 2:
+                            mask10 = 0x4;
+                            break;
+                        case 3:
+                            mask10 = 0x8;
+                            break;
+                        case 4:
+                            mask10 = 0x10;
+                            break;
+                        case 5:
+                            mask10 = 0x20;
+                            break;
+                        case 6:
+                            mask10 = 0x40;
+                            break;
+                        case 7:
+                            mask10 = 0x80;
+                            break;
+                        case 8:
+                            mask10 = 0x100;
+                            break;
+                        case 9:
+                            mask10 = 0x200;
+                            break;
+                        case 10:
+                            mask10 = 0x400;
+                            break;
+                        }
+                    }
+                    Unknown6E04 = func_0022E6A8(mask10, mask14, mask18, mask1C, mask20, lineA, lineB, mask24);
+                    if (Unknown6E04) {
+                        Unknown6E00++;
+                        if (trick->Unknown02) {
+                            lineA = -1;
+                            switch (trick->Unknown02) {
+                            case 0:
+                                break;
+                            case 101:
+                                lineA = 0x1E;
+                                break;
+                            case 1:
+                                lineA = 0xF;
+                                break;
+                            case 2:
+                                lineA = 0x15;
+                                break;
+                            case 3:
+                                lineA = 0x10;
+                                break;
+                            case 4:
+                                lineA = 0x2C;
+                                break;
+                            case 5:
+                                lineA = 0x19;
+                                break;
+                            case 6:
+                                lineA = 0x7;
+                                break;
+                            case 7:
+                                lineA = 0x11;
+                                break;
+                            case 8:
+                                lineA = 0x4;
+                                break;
+                            case 9:
+                                lineA = 0xA;
+                                break;
+                            case 10:
+                                lineA = 0x12;
+                                break;
+                            case 11:
+                                lineA = 0x13;
+                                break;
+                            case 12:
+                                lineA = 0x5;
+                                break;
+                            case 13:
+                                lineA = 0x3;
+                                break;
+                            case 14:
+                                lineA = 0x1;
+                                break;
+                            case 15:
+                                lineA = 0x16;
+                                break;
+                            case 16:
+                                lineA = 0x17;
+                                break;
+                            case 17:
+                                lineA = 0xB;
+                                break;
+                            case 18:
+                                lineA = 0x9;
+                                break;
+                            case 19:
+                                lineA = 0x68;
+                                break;
+                            case 20:
+                                lineA = 0xC;
+                                break;
+                            case 21:
+                                lineA = 0x18;
+                                break;
+                            case 22:
+                                lineA = 0x8;
+                                break;
+                            case 23:
+                                lineA = 0x6;
+                                break;
+                            case 24:
+                                lineA = 0x14;
+                                break;
+                            case 25:
+                                lineA = 0xE;
+                                break;
+                            case 26:
+                                lineA = 0x2;
+                                break;
+                            case 27:
+                                lineA = 0x6F;
+                                break;
+                            case 28:
+                                lineA = 0x70;
+                                break;
+                            case 29:
+                                lineA = 0x23;
+                                break;
+                            case 30:
+                                lineA = 0x71;
+                                break;
+                            case 31:
+                                lineA = 0x72;
+                                break;
+                            case 32:
+                                lineA = 0x73;
+                                break;
+                            case 33:
+                                lineA = 0x74;
+                                break;
+                            case 34:
+                                lineA = 0x75;
+                                break;
+                            case 35:
+                                lineA = 0x76;
+                                break;
+                            case 36:
+                                lineA = 0x77;
+                                break;
+                            case 37:
+                                lineA = 0x78;
+                                break;
+                            case 38:
+                                lineA = 0x79;
+                                break;
+                            case 39:
+                                lineA = 0x7A;
+                                break;
+                            case 40:
+                                lineA = 0x7B;
+                                break;
+                            case 41:
+                                lineA = 0x7C;
+                                break;
+                            case 42:
+                                lineA = 0x7D;
+                                break;
+                            case 43:
+                                lineA = 0x7E;
+                                break;
+                            case 44:
+                                lineA = 0x7F;
+                                break;
+                            case 45:
+                                lineA = 0x80;
+                                break;
+                            case 46:
+                                lineA = 0x81;
+                                break;
+                            case 47:
+                                lineA = 0x82;
+                                break;
+                            case 48:
+                                lineA = 0x83;
+                                break;
+                            case 49:
+                                lineA = 0x84;
+                                break;
+                            case 50:
+                                lineA = 0x85;
+                                break;
+                            case 51:
+                                lineA = 0x86;
+                                break;
+                            case 52:
+                                lineA = 0x87;
+                                break;
+                            case 53:
+                                lineA = 0x88;
+                                break;
+                            case 54:
+                                lineA = 0x89;
+                                break;
+                            case 55:
+                                lineA = 0x8A;
+                                break;
+                            case 56:
+                                lineA = 0x8B;
+                                break;
+                            case 57:
+                                lineA = 0x8C;
+                                break;
+                            case 58:
+                                lineA = 0x8D;
+                                break;
+                            case 59:
+                                lineA = 0x8E;
+                                break;
+                            case 60:
+                                lineA = 0x8F;
+                                break;
+                            case 61:
+                                lineA = 0x90;
+                                break;
+                            case 62:
+                                lineA = 0x91;
+                                break;
+                            case 63:
+                                lineA = 0x92;
+                                break;
+                            case 64:
+                                lineA = 0x93;
+                                break;
+                            case 65:
+                                lineA = 0x94;
+                                break;
+                            case 66:
+                                lineA = 0x95;
+                                break;
+                            case 67:
+                                lineA = 0x96;
+                                break;
+                            case 68:
+                                lineA = 0x97;
+                                break;
+                            case 69:
+                                lineA = 0x98;
+                                break;
+                            case 70:
+                                lineA = 0x99;
+                                break;
+                            case 71:
+                                lineA = 0x9A;
+                                break;
+                            case 72:
+                                lineA = 0x9B;
+                                break;
+                            case 73:
+                                lineA = 0x9C;
+                                break;
+                            case 74:
+                                lineA = 0x9D;
+                                break;
+                            case 75:
+                                lineA = 0x9E;
+                                break;
+                            case 76:
+                                lineA = 0x9F;
+                                break;
+                            case 77:
+                                lineA = 0xA0;
+                                break;
+                            case 78:
+                                lineA = 0xA1;
+                                break;
+                            case 79:
+                                lineA = 0xA2;
+                                break;
+                            case 80:
+                                lineA = 0xA3;
+                                break;
+                            case 81:
+                                lineA = 0xA4;
+                                break;
+                            case 82:
+                                lineA = 0xA5;
+                                break;
+                            case 83:
+                                lineA = 0xA6;
+                                break;
+                            case 84:
+                                lineA = 0xA7;
+                                break;
+                            case 85:
+                                lineA = 0xA8;
+                                break;
+                            case 86:
+                                lineA = 0xA9;
+                                break;
+                            case 87:
+                                lineA = 0xAA;
+                                break;
+                            case 88:
+                                lineA = 0xAB;
+                                break;
+                            case 89:
+                                lineA = 0xAC;
+                                break;
+                            case 90:
+                                lineA = 0xAD;
+                                break;
+                            case 91:
+                                lineA = 0xAE;
+                                break;
+                            case 92:
+                                lineA = 0xAF;
+                                break;
+                            case 93:
+                                lineA = 0xB0;
+                                break;
+                            case 94:
+                                lineA = 0xB1;
+                                break;
+                            case 95:
+                                lineA = 0xB2;
+                                break;
+                            case 96:
+                                lineA = 0xB3;
+                                break;
+                            case 97:
+                                lineA = 0xB4;
+                                break;
+                            case 98:
+                                lineA = 0xB5;
+                                break;
+                            case 99:
+                                lineA = 0xB6;
+                                break;
+                            case 100:
+                                lineA = 0xB7;
+                                break;
+                            }
+                            if (lineA == -1) {
+                                switch (trick->Unknown02) {
+                                case 1:
+                                    lineB = 0x67;
+                                    break;
+                                case 2:
+                                    lineB = 0x69;
+                                    break;
+                                case 3:
+                                    lineB = 0x6A;
+                                    break;
+                                case 4:
+                                    lineB = 0x6B;
+                                    break;
+                                case 5:
+                                    lineB = 0x6C;
+                                    break;
+                                case 6:
+                                    lineB = 0x48;
+                                    break;
+                                case 7:
+                                    lineB = 0x44;
+                                    break;
+                                case 8:
+                                    lineB = 0x45;
+                                    break;
+                                case 9:
+                                    lineB = 0x3A;
+                                    break;
+                                case 10:
+                                    lineB = 0x46;
+                                    break;
+                                case 11:
+                                    lineB = 0x49;
+                                    break;
+                                case 12:
+                                    lineB = 0x24;
+                                    break;
+                                case 13:
+                                    lineB = 0x3B;
+                                    break;
+                                case 14:
+                                    lineB = 0x25;
+                                    break;
+                                case 15:
+                                    lineB = 0x34;
+                                    break;
+                                case 16:
+                                    lineB = 0x26;
+                                    break;
+                                case 17:
+                                    lineB = 0x28;
+                                    break;
+                                case 18:
+                                    lineB = 0x3C;
+                                    break;
+                                case 19:
+                                    lineB = 0x2F;
+                                    break;
+                                case 20:
+                                    lineB = 0x41;
+                                    break;
+                                case 21:
+                                    lineB = 0x35;
+                                    break;
+                                case 22:
+                                    lineB = 0x36;
+                                    break;
+                                case 23:
+                                    lineB = 0x42;
+                                    break;
+                                case 24:
+                                    lineB = 0x40;
+                                    break;
+                                case 25:
+                                    lineB = 0x47;
+                                    break;
+                                case 26:
+                                    lineB = 0x4E;
+                                    break;
+                                case 27:
+                                    lineB = 0x4D;
+                                    break;
+                                case 28:
+                                    lineB = 0x4C;
+                                    break;
+                                case 29:
+                                    lineB = 0x4B;
+                                    break;
+                                case 30:
+                                    lineB = 0x2A;
+                                    break;
+                                case 31:
+                                    lineB = 0x27;
+                                    break;
+                                case 32:
+                                    lineB = 0x4F;
+                                    break;
+                                case 33:
+                                    lineB = 0x37;
+                                    break;
+                                case 34:
+                                    lineB = 0x38;
+                                    break;
+                                case 35:
+                                    lineB = 0x31;
+                                    break;
+                                case 36:
+                                    lineB = 0x2E;
+                                    break;
+                                case 37:
+                                    lineB = 0x30;
+                                    break;
+                                case 38:
+                                    lineB = 0x3D;
+                                    break;
+                                case 39:
+                                    lineB = 0x3F;
+                                    break;
+                                case 40:
+                                    lineB = 0x3E;
+                                    break;
+                                case 41:
+                                    lineB = 0x4A;
+                                    break;
+                                case 42:
+                                    lineB = 0x43;
+                                    break;
+                                case 43:
+                                    lineB = 0x29;
+                                    break;
+                                case 0:
+                                case 44:
+                                    lineB = -1;
+                                    break;
+                                }
+                            }
+                            func_0022E778(lineA);
+                        }
+                    }
+                }
+            }
+        }
+        if (func_00235D58(this, 0x10) && (D_0032DE8C == 5 || D_0032DE8C == 3)) {
+            func_0022F270(1);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233138__FPiiii);
 #ifdef SKIP_ASM
@@ -1066,13 +2144,12 @@ void func_00233448(cBXAudio* audio, cBoarder* rider)
 INCLUDE_ASM("_Unknown/tu_002307F0", func_002334B0__FP8cBXAudio);
 #ifdef SKIP_ASM
 // Announces the event and the track.
-// 93.8%, see doc/problematic_functions.md
 void func_002334B0(cBXAudio* audio)
 {
     if (!func_00235D58(audio, 5)) {
         return;
     }
-    tAIUnknownRoster* roster = &D_0032B390.Roster;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 != 6 && !audio->ReplayMode()) {
         int round;
         int event;
@@ -1106,7 +2183,7 @@ void func_002334B0(cBXAudio* audio)
             break;
         }
         event |= 1;
-        switch (D_0032B390.Roster.Unknown31C) {
+        switch (D_0032B390.getRoster()->Unknown31C) {
         case 0:
             track = 0x400;
             break;
@@ -1143,8 +2220,8 @@ void func_002334B0(cBXAudio* audio)
             track = 0;
             break;
         }
-        func_00233138(&round, D_0032B390.func_001635B0(), D_0032B390.Roster.Unknown31C,
-                      D_0032B390.Roster.Unknown320);
+        func_00233138(&round, D_0032B390.func_001635B0(), D_0032B390.getRoster()->Unknown31C,
+                      D_0032B390.getRoster()->Unknown320);
         func_0022EFA0(event, track, kind);
         if (round & 2) {
             func_0022EA30(event, track, kind);
@@ -1356,11 +2433,10 @@ void func_00233CB8(cBXAudio* audio, cBoarder* rider)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233D38__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
 void cBXAudio::func_00233D38(cBoarder* rider)
 {
     if (rider->Unknown418 < 0 && !ReplayMode()) {
-        tAIUnknownRoster* roster = &D_0032B390.Roster;
+        tAIUnknownRoster* roster = D_0032B390.getRoster();
         if (roster->Unknown320 != 6 && rider == GetFocusRider(-1)) {
             if (func_00235D58(this, 8)) {
                 func_0022EBB8(func_00233B70(rider));
@@ -1401,11 +2477,10 @@ void cBXAudio::func_00233E78(cBoarder* rider)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233EE0__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 98.3%, see doc/problematic_functions.md
 void cBXAudio::func_00233EE0(cBoarder* rider)
 {
     if (rider->Unknown418 < 0 && !ReplayMode()) {
-        tAIUnknownRoster* roster = &D_0032B390.Roster;
+        tAIUnknownRoster* roster = D_0032B390.getRoster();
         if (roster->Unknown320 != 6 && rider->Unknown41C == 1) {
             Unknown6E6C[rider->Unknown38]++;
             if (rider == GetFocusRider(-1) && func_00235D58(this, 0xB) && roster->Unknown320 >= 2 &&
@@ -1448,9 +2523,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_002340B8__FP8cBXAudioP8cBoarder);
 void func_002340B8(cBXAudio* audio, cBoarder* rider)
 {
     if (!audio->ReplayMode() && rider->Unknown41C == 1) {
-        audio->OPTS_Open();
-        audio->mBank[audio->mInst] = 0;
-        audio->mPatch[audio->mInst] = 0x73;
+        audio->SFX_Begin(0, 0x73);
         audio->OPTS_VolControl(audio->GetCurrAppliedVolumePtr(4));
         audio->SFX_End();
         func_0022EE88(2);
@@ -1464,9 +2537,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00234308__FP8cBXAudioP8cBoarder);
 void func_00234308(cBXAudio* audio, cBoarder* rider)
 {
     if (!audio->ReplayMode() && rider->Unknown41C == 1) {
-        audio->OPTS_Open();
-        audio->mBank[audio->mInst] = 0;
-        audio->mPatch[audio->mInst] = 0x72;
+        audio->SFX_Begin(0, 0x72);
         audio->OPTS_VolControl(audio->GetCurrAppliedVolumePtr(4));
         audio->SFX_End();
         func_0022EED8(1);
@@ -1517,7 +2588,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00234698__FP8cBoarder);
 // The rider's character as the speaker of a sentence.
 int func_00234698(cBoarder* rider)
 {
-    switch (static_cast<unsigned char>(rider->Unknown464->Unknown64)) {
+    switch (rider->Unknown464->Unknown64) {
     case 0:
         return 0x40;
     case 1:
@@ -1553,7 +2624,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00234730__FP8cBoarder);
 // The rider's character as the one spoken to.
 int func_00234730(cBoarder* rider)
 {
-    switch (static_cast<unsigned char>(rider->Unknown464->Unknown64)) {
+    switch (rider->Unknown464->Unknown64) {
     case 0:
         return 0x40;
     case 1:
@@ -1636,7 +2707,7 @@ void cBXAudio::func_002347C8(cBoarder* rider, cBoarder* opponent)
                         } else {
                             func_0022F3F0(speaker, listener);
                         }
-                        func_00228BD8(this, 1, &rider->Unknown140, 0, static_cast<unsigned char>(rider->Unknown464->Unknown64), 0.0f);
+                        func_00228BD8(this, 1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
                     } else {
                         int close = func_00234C38(this, opponent, rider);
                         int speaker = func_00234698(opponent);
@@ -1646,7 +2717,7 @@ void cBXAudio::func_002347C8(cBoarder* rider, cBoarder* opponent)
                         } else {
                             func_0022F4B0(speaker, listener);
                         }
-                        func_00228BD8(this, 1, &opponent->Unknown140, 0, static_cast<unsigned char>(opponent->Unknown464->Unknown64), 0.0f);
+                        func_00228BD8(this, 1, &opponent->Unknown140, 0, opponent->Unknown464->Unknown64, 0.0f);
                     }
                 }
             }
@@ -1703,7 +2774,7 @@ void func_00234D00(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int har
     if (rider->Unknown418 >= 0 || opponent->Unknown418 >= 0) {
         return;
     }
-    func_00234BB8(audio, static_cast<unsigned char>(opponent->Unknown464->Unknown64));
+    func_00234BB8(audio, opponent->Unknown464->Unknown64);
     if (!audio->func_00228958(1)) {
         return;
     }
@@ -1720,7 +2791,7 @@ void func_00234D00(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int har
     if (opponentHeard && riderHeard) {
         opponentTalks = BXrand() & 1;
     } else if (riderHeard) {
-        opponentTalks = 0; // stores the value it has; retail has the move
+        opponentTalks = 0; // already 0; retail has the move too (0x234DD4 and 0x234DE8)
     }
     cBoarder* focus = audio->GetFocusRider(-1);
     if (rider->Unknown41C != 1 && opponent->Unknown41C != 1 && rider != focus && opponent != focus) {
@@ -1739,7 +2810,7 @@ void func_00234D00(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int har
         int close = func_00234C38(audio, rider, opponent);
         position = &rider->Unknown140;
         speaker = func_00234698(rider);
-        channel = static_cast<unsigned char>(rider->Unknown464->Unknown64);
+        channel = rider->Unknown464->Unknown64;
         if (!close) {
             if (hard) {
                 line |= 2;
@@ -1781,7 +2852,7 @@ void func_00234F68(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
             int view = audio->CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), D_00343998);
             if (view >= 0 && view == audio->CameraInRange(static_cast<const t4Vector&>(opponent->Unknown140), D_00343998)) {
                 func_0022F330(func_00234698(rider), func_00234730(opponent));
-                func_00228BD8(audio, 1, &rider->Unknown140, 0, static_cast<unsigned char>(rider->Unknown464->Unknown64), 0.0f);
+                func_00228BD8(audio, 1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
             }
         }
     }
@@ -1793,7 +2864,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00235090__8cBXAudioP8cBoarder);
 void cBXAudio::func_00235090(cBoarder* rider)
 {
     if (rider->Unknown418 < 0) {
-        func_00234BB8(this, static_cast<unsigned char>(rider->Unknown464->Unknown64));
+        func_00234BB8(this, rider->Unknown464->Unknown64);
         func_00234BB8(this, 12);
         if (func_00228958(1) && CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), D_00343998) >= 0) {
             int speaker = func_00234698(rider);
@@ -1825,7 +2896,7 @@ void cBXAudio::func_00235170(cBoarder* rider, int which)
                 func_0022F6E0(speaker);
                 break;
             }
-            func_00228BD8(this, 1, &rider->Unknown140, 0, static_cast<unsigned char>(rider->Unknown464->Unknown64), 0.0f);
+            func_00228BD8(this, 1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
         }
     }
 }
@@ -1843,7 +2914,7 @@ void func_00235298(cBXAudio* audio, cBoarder* rider, float amount)
             } else {
                 func_0022F780(speaker);
             }
-            func_00228BD8(audio, 1, &rider->Unknown140, 0, static_cast<unsigned char>(rider->Unknown464->Unknown64), 0.0f);
+            func_00228BD8(audio, 1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
         }
     }
 }
@@ -1854,7 +2925,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00235398__FP8cBXAudioP8cBoarderi);
 void func_00235398(cBXAudio* audio, cBoarder* rider, int which)
 {
     if (rider->Unknown418 < 0) {
-        func_00234BB8(audio, static_cast<unsigned char>(rider->Unknown464->Unknown64));
+        func_00234BB8(audio, rider->Unknown464->Unknown64);
         if (audio->func_00228958(1) && audio->CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), D_00343998) >= 0) {
             if (which) {
                 func_0022F5D0(func_00234698(rider));
@@ -1875,7 +2946,7 @@ void func_00235468(cBXAudio* audio, cBoarder* rider)
         int speaker = func_00234698(rider);
         if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), D_00343998) >= 0) {
             func_0022F820(speaker);
-            func_00228BD8(audio, 1, &rider->Unknown140, 0, static_cast<unsigned char>(rider->Unknown464->Unknown64), 0.0f);
+            func_00228BD8(audio, 1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
         }
     }
 }

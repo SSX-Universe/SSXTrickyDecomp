@@ -16,11 +16,6 @@ class cAIUnknown730;
 class cBXAudio;
 
 // Speech of the results and selection screens (_Unknown/tu_002307F0).
-void func_002314E0(cBXAudio* audio, int index);
-void func_00231C50(cBXAudio* audio);
-void func_00231FF8(cBXAudio* audio);
-void func_00232240(cBXAudio* audio, int line);
-void func_00232330(cBXAudio* audio);
 
 int func_0016BB58(int value); // at most 3
 int func_0016BAA8(int score, int course); // 0 to 2: gold, silver or bronze for a score; 3: none

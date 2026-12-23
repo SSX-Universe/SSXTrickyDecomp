@@ -33,6 +33,24 @@ struct tAudioUnknown50 {
     /* 0x4C */ int Unknown4C; // the value being worked on
 };
 
+// A trick, packed into two words.
+struct tAudioUnknown232498 {
+    /* 0x00 */ unsigned int Unknown00 : 8;
+    /* 0x01 */ unsigned int Unknown01 : 8;
+    /* 0x02 */ unsigned int Unknown02 : 8;
+    /* 0x03 */ unsigned int Unknown03_0 : 4;
+    unsigned int Unknown03_4 : 4;
+    /* 0x04 */ unsigned int Unknown04_0 : 4;
+    unsigned int Unknown04_4 : 4;
+    unsigned int Unknown04_8 : 4;
+    unsigned int Unknown04_12 : 4;
+    unsigned int Unknown04_16 : 4;
+    unsigned int Unknown04_20 : 4;
+    unsigned int Unknown04_24 : 3;
+    unsigned int Unknown04_27 : 3;
+    unsigned int Unknown04_30 : 2;
+};
+
 // The game's audio front end (RTTI: cBXAudio : cController). SSX 3's counterpart is cSSXAudio (src/sound/ssxAudio.cpp,
 // ssxSFX.cpp, ssxMusic.cpp, ssxSpeech.cpp): both sit on cController and drive the sound system for the game. Tricky's
 // class is the earlier one and its layout differs from SSX 3's, so the members keep offset names until they are
@@ -230,6 +248,13 @@ public:
     void func_002192A8(cBoarder* rider, int flag);
     void func_002197D8(cBoarder* rider);
     void func_00233EE0(cBoarder* rider);
+    // The announcer (in _Unknown/tu_002307F0).
+    void func_002314E0(int index);
+    void func_00231C50();
+    void func_00231FF8();
+    void func_00232240(int seconds);
+    void func_00232330();
+    void func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, int points);
     void func_00233740(cBoarder* rider);
     void func_00233BA0(cBoarder* rider, int previous, int current);
     void func_00234058();
@@ -365,11 +390,6 @@ public:
     /* 0x7DD8 */ int Unknown7DD8;
     /* 0x7DDC */ int Unknown7DDC; // the AI's tick when the sound was reset
 };
-void func_002314E0(cBXAudio* audio, int index);
-void func_00231C50(cBXAudio* audio);
-void func_00231FF8(cBXAudio* audio);
-void func_00232240(cBXAudio* audio, int seconds);
-void func_00232330(cBXAudio* audio);
 
 void func_00233FF0(cBXAudio* audio, cBoarder* rider);
 
