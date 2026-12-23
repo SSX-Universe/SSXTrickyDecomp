@@ -16,17 +16,17 @@
   <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · updated 2026-12-24</text>
   <text x="24" y="76" class="label">Total matching</text>
-  <text x="616" y="76" class="pct" text-anchor="end">83.62%</text>
+  <text x="616" y="76" class="pct" text-anchor="end">83.64%</text>
   <rect x="24" y="86" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="86" width="495.0" height="18" rx="4" class="done"/>
-  <rect x="519.0" y="86" width="71.8" height="18" class="partial"/>
-  <text x="24" y="118" class="detail">1,727,436 of 2,065,800 bytes of code matched (functions in split source files)</text>
+  <rect x="24" y="86" width="495.1" height="18" rx="4" class="done"/>
+  <rect x="519.1" y="86" width="71.7" height="18" class="partial"/>
+  <text x="24" y="118" class="detail">1,727,780 of 2,065,800 bytes of code matched (functions in split source files)</text>
   <text x="24" y="136" class="label">Functions</text>
-  <text x="616" y="136" class="pct" text-anchor="end">90.78%</text>
+  <text x="616" y="136" class="pct" text-anchor="end">90.79%</text>
   <rect x="24" y="146" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="146" width="537.4" height="18" rx="4" class="done"/>
-  <rect x="561.4" y="146" width="11.5" height="18" class="partial"/>
-  <text x="24" y="178" class="detail">7,913 of 8,717 functions matched · 169 partial</text>
+  <rect x="24" y="146" width="537.5" height="18" rx="4" class="done"/>
+  <rect x="561.5" y="146" width="11.4" height="18" class="partial"/>
+  <text x="24" y="178" class="detail">7,914 of 8,717 functions matched · 168 partial</text>
   <text x="24" y="196" class="label">Data</text>
   <text x="616" y="196" class="pct" text-anchor="end">83.50%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
@@ -35,17 +35,17 @@
   <text x="24" y="238" class="detail">541,720 of 648,745 bytes of initialised data (.data, .rodata, .sdata) in C++ source files</text>
   <text x="24" y="270" class="section">Names</text>
   <text x="24" y="292" class="label">Function names</text>
-  <text x="616" y="292" class="pct" text-anchor="end">45.18%</text>
+  <text x="616" y="292" class="pct" text-anchor="end">71.22%</text>
   <rect x="24" y="302" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="302" width="255.8" height="18" rx="4" class="done"/>
-  <rect x="279.8" y="302" width="11.6" height="18" class="created"/>
-  <text x="24" y="334" class="detail">3,938 of 8,717 functions named · 3,767 original (green) · 171 created (blue)</text>
+  <rect x="24" y="302" width="266.6" height="18" rx="4" class="done"/>
+  <rect x="290.6" y="302" width="155.0" height="18" class="created"/>
+  <text x="24" y="334" class="detail">6,208 of 8,717 functions named · 3,926 original (green) · 2,282 created (blue)</text>
   <text x="24" y="352" class="label">Variable names</text>
-  <text x="616" y="352" class="pct" text-anchor="end">14.41%</text>
+  <text x="616" y="352" class="pct" text-anchor="end">27.24%</text>
   <rect x="24" y="362" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="362" width="85.3" height="18" rx="4" class="done"/>
-  <rect x="109.3" y="362" width="0.0" height="18" class="created"/>
-  <text x="24" y="394" class="detail">305 of 2,116 variables named · 305 original (green) · 0 created (blue)</text>
+  <rect x="24" y="362" width="116.6" height="18" rx="4" class="done"/>
+  <rect x="140.6" y="362" width="44.7" height="18" class="created"/>
+  <text x="24" y="394" class="detail">577 of 2,118 variables named · 417 original (green) · 160 created (blue)</text>
   <text x="24" y="412" class="label">Files</text>
   <text x="616" y="412" class="pct" text-anchor="end">53.24%</text>
   <rect x="24" y="422" width="592" height="18" rx="4" class="track"/>
