@@ -5,6 +5,7 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_002B7700__Fv` | `_Unknown/tu_002B71D0` | 65.7% | Retail forms the state address before loading offset 0x14. The compiler folds the offset into the relocation. | Direct member access and a local state pointer. |
 | `func_00136E38__15cBoarderHandlerP8t4Matrix` | `ai/boarderrender` | 68.2% | Retail reloads the rider pointer between row copies. The compiler keeps it in a2. | Four row assignments and whole matrix assignment. |
 | `__17tOverlapIndexPooli` | `_Unknown/tu_0014F608` | 88.3% | Saved registers swapped for this and allocation result. | Local array pointer, member indexing and allocation by count or capacity. |
 | `func_0014F780__12tOverlapListP8tOverlap` | `_Unknown/tu_0014F608` | 88.3% | Stores to the two node links are reversed. | Set previous first, next first and update the tail between them. |
