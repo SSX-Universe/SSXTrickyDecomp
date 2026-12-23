@@ -81,7 +81,7 @@ public:
     /* 0x068 */ char mBasePath[0x60]; // SSX 3's name
     /* 0x0C8 */ struct {
         void* mData;
-        int mLoaded;
+        bool mLoaded; // whether mData was loaded by itself, not found in the headers file
     } mSlots[4];
     /* 0x0E8 */ int mNumSlots;
     /* 0x0EC */ int mNumBanks;

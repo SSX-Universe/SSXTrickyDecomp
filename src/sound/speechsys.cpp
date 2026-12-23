@@ -79,7 +79,7 @@ cSpeechInstance::cSpeechInstance(int index, int stream, const char* section, flo
     Unknown008[0] = 0;
     for (int i = 0; i < 4; i++) {
         mSlots[i].mData = 0;
-        mSlots[i].mLoaded = 0;
+        mSlots[i].mLoaded = false;
     }
     D_00343700->STREAM_Create(mStream, volControl, 0, 0x20000);
     LoadConfig(index, section);
@@ -88,7 +88,6 @@ cSpeechInstance::cSpeechInstance(int index, int stream, const char* section, flo
 
 INCLUDE_ASM("sound/speechsys", LoadConfig__15cSpeechInstanceiPCc);
 #ifdef SKIP_ASM
-// 94.5%, see doc/problematic_functions.md
 extern const char* D_003436FC; // the speech config file
 
 // Reads the section's file names, and loads its headers file and banks.
@@ -120,14 +119,14 @@ void cSpeechInstance::LoadConfig(int index, const char* section)
                     for (int i = 0; i < length; i++) {
                         if (path[i] == '|') {
                             strncpy(directory, path, i + 1);
-                            entry = path + i + 1;
+                            entry = &path[i + 1];
                             directory[i + 1] = 0;
                             break;
                         }
                     }
                     void* events = BIG_locatez(mSlotData[mNumSlots], entry);
-                    mSlots[mNumSlots].mLoaded = 0;
                     mSlots[mNumSlots].mData = events;
+                    mSlots[mNumSlots].mLoaded = false;
                     if (!events) {
                         REAL__MEM_free(mSlotData[mNumSlots]);
                         mSlotData[mNumSlots] = 0;
@@ -153,7 +152,7 @@ void cSpeechInstance::LoadConfig(int index, const char* section)
                     if (!events) {
                         break;
                     }
-                    mSlots[mNumSlots].mLoaded = 1;
+                    mSlots[mNumSlots].mLoaded = true;
                     func_002BAD70(static_cast<VoxDat*>(events), index);
                     mNumSlots++;
                 }
@@ -185,7 +184,7 @@ cSpeechInstance::~cSpeechInstance()
         }
         if (mSlots[i].mLoaded) {
             REAL__MEM_free(mSlots[i].mData);
-            mSlots[i].mLoaded = 0;
+            mSlots[i].mLoaded = false;
             mSlots[i].mData = 0;
         }
     }
@@ -239,7 +238,6 @@ void cSpeechInstance::AddBank(const char* name, void* data)
 
 INCLUDE_ASM("sound/speechsys", func_00228400__15cSpeechInstanceP13tSpeechSample);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
 int cSpeechInstance::func_00228400(tSpeechSample* sample)
 {
     for (int i = 0; i < mNumBanks; i++) {
@@ -266,6 +264,8 @@ int cSpeechInstance::func_00228400(tSpeechSample* sample)
                             }
                             return handle;
                         }
+                        return D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, Unknown34C, mPtr,
+                                                          mRadius);
                     } else {
                         otherTime -= 30;
                         otherTime += length;
@@ -278,6 +278,9 @@ int cSpeechInstance::func_00228400(tSpeechSample* sample)
                         }
                         return handle;
                     }
+                } else {
+                    return D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, Unknown34C, mPtr,
+                                                      mRadius);
                 }
             } else if (Unknown348 && Unknown004 != -1) {
                 otherTime -= 30;

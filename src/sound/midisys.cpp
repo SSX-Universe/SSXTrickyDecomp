@@ -261,10 +261,7 @@ int cMidiSys::MIDI_Play()
     }
     int inst = mInst;
     int handle = -1;
-    int bank = -1;
-    if (BANK_Used(mMidiBank[inst].mBank)) {
-        bank = cBankManager::mBank[mMidiBank[inst].mBank].mBankHandle;
-    }
+    int bank = BANK_Handle(mMidiBank[inst].mBank);
     if (OPTS_GetRadius() == 0.0f && bank >= 0) {
         char* data = mMidiBank[inst].mData;
         SNDSYS_entercritical();
