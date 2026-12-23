@@ -260,7 +260,7 @@ void cFE3DSoundBase::func_002714A0(signed char value)
 {
 }
 
-void cFE3DSoundBase::func_002714A8()
+void cFE3DSoundBase::func_002714A8(int)
 {
 }
 

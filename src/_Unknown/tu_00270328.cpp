@@ -95,9 +95,9 @@ void cFE3DSound::func_002714B0(signed char value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002714A8__10cFE3DSound);
+INCLUDE_ASM("_Unknown/tu_00270328", func_002714A8__10cFE3DSoundi);
 #ifdef SKIP_ASM
-void cFE3DSound::func_002714A8()
+void cFE3DSound::func_002714A8(int)
 {
     func_00271400();
 }

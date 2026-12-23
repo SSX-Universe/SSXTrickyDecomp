@@ -431,7 +431,7 @@ void cFE3DState::func_002747B0()
     }
     Unknown10 = 0;
     if (Unknown44 || Unknown40) {
-        D_00337C58->Unknown734->UnknownA4->unknownSlot26();
+        D_00337C58->Unknown734->UnknownA4->func_002713F0();
     }
 }
 #endif
@@ -468,7 +468,7 @@ void cFE3DState::func_00274878()
         Unknown44->unknownSlot3(1);
     }
     Unknown10 = 1;
-    D_00337C58->Unknown734->UnknownA4->unknownSlot25();
+    D_00337C58->Unknown734->UnknownA4->func_002713F8();
 }
 #endif
 
@@ -503,7 +503,7 @@ void cFE3DState::func_002749F0()
         Unknown44->unknownSlot3(1);
     }
     Unknown10 = 3;
-    D_00337C58->Unknown734->UnknownA4->unknownSlot25();
+    D_00337C58->Unknown734->UnknownA4->func_002713F8();
 }
 #endif
 

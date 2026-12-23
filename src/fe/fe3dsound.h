@@ -7,7 +7,7 @@ public:
     virtual ~cFE3DSoundBase();
     virtual void func_002714B8(int value); // slot 1
     virtual void func_002714B0(signed char value); // slot 2
-    virtual void func_002714A8(); // slot 3
+    virtual void func_002714A8(int value); // slot 3
     virtual void func_002714A0(signed char value); // slot 4
     virtual void func_00271498(); // slot 5
     virtual void func_00271490(); // slot 6
@@ -67,7 +67,7 @@ public:
     virtual ~cFE3DSound();
     virtual void func_002714B8(int value); // slot 1
     virtual void func_002714B0(signed char value); // slot 2
-    virtual void func_002714A8(); // slot 3
+    virtual void func_002714A8(int value); // slot 3
     virtual void func_002714A0(signed char value); // slot 4
     virtual void func_00271498(); // slot 5
     virtual void func_00271490(); // slot 6

@@ -1011,7 +1011,7 @@ int cFE3DWNameEntry::unknownSlot28(const int* message)
             }
         }
         if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[0]);
+            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
         }
         return 1;
     }
@@ -1030,7 +1030,7 @@ int cFE3DWNameEntry::unknownSlot28(const int* message)
             }
         }
         if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[0]);
+            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
         }
         return 1;
     }
@@ -1051,7 +1051,7 @@ int cFE3DWNameEntry::unknownSlot28(const int* message)
             }
         }
         if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[0]);
+            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
         }
         return 1;
     }
@@ -1068,21 +1068,21 @@ int cFE3DWNameEntry::unknownSlot28(const int* message)
             }
         }
         if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[0]);
+            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
         }
         return 1;
     }
     if (func_0026CE08(reinterpret_cast<tFE3DUnknown74*>(const_cast<int*>(message)))) {
         Unknown0EC->func_002759A0(this);
         if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[1]);
+            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[1]);
         }
         return 1;
     }
     if (func_0026CE30(message)) {
         Unknown0EC->func_00275888(this);
         if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[2]);
+            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[2]);
         }
         return 1;
     }

@@ -103,7 +103,7 @@ void tFE3DUnknown70::func_00262A68()
 {
     D_00337C58->Unknown734->Unknown50->func_0026BE38(2);
     func_0013BAD8("onTitleOpen");
-    D_00337C58->Unknown734->UnknownA4->unknownSlot13(1);
+    D_00337C58->Unknown734->UnknownA4->func_00271458(1);
 }
 #endif
 
@@ -116,7 +116,7 @@ void tFE3DUnknown70::func_00262AD0()
     }
     func_00261B38(D_00337C58->Unknown734, 0, 1, 4);
     D_00337C58->Unknown734->Unknown50->func_0026BE38(6);
-    D_00337C58->Unknown734->UnknownA4->unknownSlot14(1);
+    D_00337C58->Unknown734->UnknownA4->func_00271450(1);
 }
 #endif
 
@@ -125,7 +125,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262B78__14tFE3DUnknown70);
 void tFE3DUnknown70::func_00262B78()
 {
     D_00337C58->Unknown734->Unknown50->func_0026BE38(0xB);
-    D_00337C58->Unknown734->UnknownA4->unknownSlot15(1);
+    D_00337C58->Unknown734->UnknownA4->func_00271448(1);
 }
 #endif
 
@@ -133,7 +133,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262BD0__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262BD0()
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot12(0);
+    D_00337C58->Unknown734->UnknownA4->func_00271460(0);
     func_00262960(3);
 }
 #endif
@@ -142,7 +142,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262C20__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262C20()
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot13(0);
+    D_00337C58->Unknown734->UnknownA4->func_00271458(0);
 }
 #endif
 
@@ -150,7 +150,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262C60__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262C60()
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot14(0);
+    D_00337C58->Unknown734->UnknownA4->func_00271450(0);
 }
 #endif
 
@@ -158,7 +158,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262CA0__Fv);
 #ifdef SKIP_ASM
 void func_00262CA0()
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot20();
+    D_00337C58->Unknown734->UnknownA4->func_00271420();
 }
 #endif
 
@@ -167,8 +167,8 @@ INCLUDE_ASM("fe/fe3dscene", func_00262CD8__14tFE3DUnknown70);
 void tFE3DUnknown70::func_00262CD8()
 {
     func_0013BAD8("onTitleStop");
-    D_00337C58->Unknown734->UnknownA4->unknownSlot19();
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(3);
+    D_00337C58->Unknown734->UnknownA4->func_00271428();
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(3);
 }
 #endif
 
@@ -176,7 +176,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262D48__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262D48()
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot18();
+    D_00337C58->Unknown734->UnknownA4->func_00271430();
 }
 #endif
 
@@ -218,7 +218,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262F48__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262F48()
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot21();
+    D_00337C58->Unknown734->UnknownA4->func_00271418();
 }
 #endif
 
@@ -226,7 +226,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262F80__Fv);
 #ifdef SKIP_ASM
 void func_00262F80()
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(1);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(1);
 }
 #endif
 
@@ -234,7 +234,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262FC0__Fv);
 #ifdef SKIP_ASM
 void func_00262FC0()
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(2);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(2);
 }
 #endif
 
@@ -251,7 +251,7 @@ void tFE3DUnknown70::func_00263000(char value, int flag)
             D_00337C58->Unknown734->UnknownFC[value]->func_00269C70(D_003471D0[value]);
             D_00337C58->Unknown734->UnknownFC[value]->unknownSlot4(1);
         }
-        D_00337C58->Unknown734->UnknownA4->unknownSlot4(D_003A8AF0[value]);
+        D_00337C58->Unknown734->UnknownA4->func_002714A0(D_003A8AF0[value]);
     }
 }
 #endif
@@ -262,7 +262,7 @@ void tFE3DUnknown70::func_00263150(char value)
 {
     Unknown01 = value;
     func_0013BAD8(D_00347180[value].Name);
-    D_00337C58->Unknown734->UnknownA4->unknownSlot3(0);
+    D_00337C58->Unknown734->UnknownA4->func_002714A8(0);
 }
 #endif
 
@@ -270,7 +270,7 @@ INCLUDE_ASM("fe/fe3dscene", func_002631B0__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_002631B0()
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x2C);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x2C);
 }
 #endif
 
@@ -278,7 +278,7 @@ INCLUDE_ASM("fe/fe3dscene", func_002631F0__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_002631F0()
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x2D);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x2D);
 }
 #endif
 
@@ -286,7 +286,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00263230__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00263230()
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x2E);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x2E);
 }
 #endif
 
@@ -340,7 +340,7 @@ cFE3D::~cFE3D()
     delete Unknown14;
     delete Unknown74[0];
     delete Unknown74[1];
-    UnknownA4->unknownSlot35();
+    UnknownA4->func_002713A8();
     delete UnknownA4;
     delete Unknown124;
     D_00337C58->func_0017B938();
@@ -377,7 +377,7 @@ INCLUDE_ASM("fe/fe3dscene", unknownSlot2__5cFE3D);
 #ifdef SKIP_ASM
 int cFE3D::unknownSlot2()
 {
-    if (!UnknownA4->unknownSlot36()) {
+    if (!UnknownA4->func_002713A0()) {
         return 0;
     }
     Unknown08 = 0;
@@ -564,8 +564,8 @@ void cFE3D::Init()
     }
     if (UnknownA4 == 0) {
         D_003471F8 ^= 1;
-        UnknownA4 = reinterpret_cast<tFE3DSceneUnknownA4*>(new ("fe3dsound", 0) cFE3DSound(static_cast<char>(D_003471F8)));
-        UnknownA4->unknownSlot34();
+        UnknownA4 = new ("fe3dsound", 0) cFE3DSound(static_cast<char>(D_003471F8));
+        UnknownA4->func_002713B0();
     }
     D_00337C58->Unknown08 = 9;
     switch (D_0032B390.Unknown3260) {

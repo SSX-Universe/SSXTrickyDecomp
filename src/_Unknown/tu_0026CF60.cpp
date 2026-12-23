@@ -66,7 +66,7 @@ void func_0026CF60(tFE3DUnknown74* record)
             }
         }
         if (found) {
-            D_00337C58->Unknown734->UnknownA4->unknownSlot9(3);
+            D_00337C58->Unknown734->UnknownA4->func_00271478(3);
         }
     }
     record->Unknown34 = 0;

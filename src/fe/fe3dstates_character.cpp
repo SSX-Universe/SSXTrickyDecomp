@@ -103,7 +103,7 @@ void cFE3DStateCharacterSelect::func_00274DF0(cFE3DState* other)
             scene->Unknown20[i]->func_002661E8(0);
         }
     }
-    scene->UnknownA4->unknownSlot10(1);
+    scene->UnknownA4->func_00271470(1);
     if (!D_00337C58->Unknown734->func_00265AF8()) {
         func_002621A0(&scene->Unknown70);
     }
@@ -300,7 +300,7 @@ void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
             func_00271888(i);
         }
     }
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(-1);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(-1);
     Unknown28 = 1;
     cFE3D* scene = D_00337C58->Unknown734;
     int player = Unknown2E;
@@ -323,8 +323,8 @@ cFE3DState* cFE3DStateCharacterModify::func_002764A0()
             if (scene->UnknownF0 == 4) {
                 next = new ("f3stvenuesel", 0) cFE3DStateVenueSel;
             } else if (scene->UnknownF0 == 3) {
-                scene->UnknownA4->unknownSlot11();
-                D_00337C58->Unknown734->UnknownA4->unknownSlot1(-1);
+                scene->UnknownA4->func_00271468();
+                D_00337C58->Unknown734->UnknownA4->func_002714B8(-1);
                 scene->func_002657A8();
             } else {
                 next = new ("f3steventsel", 0) cFE3DStateEventSel;
@@ -346,7 +346,7 @@ cFE3DState* cFE3DStateCharacterModify::func_002764A0()
     } else {
         switch (id) {
         case 5:
-            scene->UnknownA4->unknownSlot1(0x23);
+            scene->UnknownA4->func_002714B8(0x23);
             next = new ("f3stusrname", 0) cFE3DStateUserName;
             next->func_00276448(func_00276440());
             next->func_00276458(func_00276450());
@@ -354,28 +354,28 @@ cFE3DState* cFE3DStateCharacterModify::func_002764A0()
             static_cast<cFE3DStateUserName*>(next)->Unknown6C = 0;
             break;
         case 4:
-            scene->UnknownA4->unknownSlot1(0x22);
+            scene->UnknownA4->func_002714B8(0x22);
             next = new ("f3sttkbk", 0) cFE3DStateTrickBook;
             next->func_00276448(func_00276440());
             next->func_00276410(func_00276408());
             next->func_00276458(func_00276450());
             break;
         case 3:
-            scene->UnknownA4->unknownSlot1(0x20);
+            scene->UnknownA4->func_002714B8(0x20);
             next = new ("f3stprofile", 0) cFE3DStateRiderProfile;
             next->func_00276448(func_00276440());
             next->func_00276410(func_00276408());
             next->func_00276458(func_00276450());
             break;
         case 2:
-            scene->UnknownA4->unknownSlot1(0x1F);
+            scene->UnknownA4->func_002714B8(0x1F);
             next = new ("f3stboard", 0) cFE3DStateCustomBoard;
             next->func_00276448(func_00276440());
             next->func_00276410(func_00276408());
             next->func_00276458(func_00276450());
             break;
         case 1:
-            scene->UnknownA4->unknownSlot1(0x1E);
+            scene->UnknownA4->func_002714B8(0x1E);
             next = new ("f3stoutfit", 0) cFE3DStateCustomBody;
             next->func_00276448(func_00276440());
             next->func_00276410(func_00276408());
@@ -447,7 +447,7 @@ void cFE3DStateCharacterModify::func_00276418()
         cFE3D* scene = D_00337C58->Unknown734;
         if (Unknown2E + 1 == scene->Unknown04) {
             if (scene->UnknownF0 != 3) {
-                scene->UnknownA4->unknownSlot10(0);
+                scene->UnknownA4->func_00271470(0);
                 D_00337C58->Unknown734->Unknown70.func_00262B78();
             }
         }
@@ -482,7 +482,7 @@ void cFE3DStateCharacterModify::func_002758C0(cFE3DWidget* previous, cFE3DWidget
         func_00262020(&D_00337C58->Unknown734->Unknown70);
         break;
     case 0:
-        D_00337C58->Unknown734->UnknownA4->unknownSlot1(-1);
+        D_00337C58->Unknown734->UnknownA4->func_002714B8(-1);
         func_002B0F68(Unknown4C, 0xCA8);
         break;
     }
@@ -538,7 +538,7 @@ void cFE3DStateCharacterAccept::func_00274DF0(cFE3DState* other)
 {
     cFE3D* scene = D_00337C58->Unknown734;
     func_00262228(&scene->Unknown70);
-    scene->UnknownA4->unknownSlot10(1);
+    scene->UnknownA4->func_00271470(1);
     func_0027A240(Unknown3C->Unknown140);
     cFE3DState::func_00274DF0(other);
     if (D_0032B390.Unknown3260 == 0x10) {
@@ -744,7 +744,7 @@ INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__19cFE3DStateTrickBookP10cF
 #ifdef SKIP_ASM
 void cFE3DStateTrickBook::func_00274DF0(cFE3DState* other)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot20();
+    D_00337C58->Unknown734->UnknownA4->func_00271420();
     UnknownF4 = 0;
     func_00154580();
     char character = *D_0032B390.func_00164318(Unknown2E);
@@ -2163,7 +2163,7 @@ INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__22cFE3DStateRiderProfileP1
 // 97.4%, see doc/problematic_functions.md
 void cFE3DStateRiderProfile::func_00274DF0(cFE3DState* other)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot20();
+    D_00337C58->Unknown734->UnknownA4->func_00271420();
     char character = *D_0032B390.func_00164318(Unknown2E);
     if (Unknown54 == 0) {
         int file;

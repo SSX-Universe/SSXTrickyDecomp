@@ -136,16 +136,16 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029EF50__17cFE3DStateOptions);
 void cFE3DStateOptions::func_0029EF50()
 {
     cList* items = &Unknown7C[0].Unknown4->List;
-    tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(object->unknownSlot37());
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(object->unknownSlot39());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->func_002B3950(object->unknownSlot41());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->func_002B3950(object->unknownSlot45());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Unknown114)->func_002B3950(object->unknownSlot49());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Unknown114)->func_002B3950(object->unknownSlot43());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Unknown114)->func_002B3950(object->unknownSlot51());
+    cFE3DSoundBase* object = D_00337C58->Unknown734->UnknownA4;
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(object->func_00271398());
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(object->func_00271388());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->func_002B3950(object->func_00271370());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->func_002B3950(object->func_00271340());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Unknown114)->func_002B3950(object->func_00271310());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Unknown114)->func_002B3950(object->func_00271358());
+    static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Unknown114)->func_002B3950(object->func_002712F8());
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Unknown114);
-    if (object->unknownSlot53()) {
+    if (object->func_002712E8()) {
         menu->unknownSlot43(0);
     } else {
         menu->unknownSlot43(1);
@@ -159,49 +159,49 @@ void cFE3DStateOptions::func_0029F178()
 {
     tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[0].Unknown4->List;
-    tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
+    cFE3DSoundBase* object = D_00337C58->Unknown734->UnknownA4;
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, 0));
     switch (menu->Unknown140->ID) {
     case 8:
         options->Unknown1668 = 0;
-        object->unknownSlot38(0);
+        object->func_00271390(0);
         break;
     case 9:
         options->Unknown1668 = 1;
-        object->unknownSlot38(1);
+        object->func_00271390(1);
         break;
     case 10:
         options->Unknown1668 = 2;
-        object->unknownSlot38(2);
+        object->func_00271390(2);
         break;
     case 11:
         options->Unknown1668 = 3;
-        object->unknownSlot38(3);
+        object->func_00271390(3);
         break;
     }
     menu = static_cast<cFE3DMenu*>(getItem(items, 1));
-    object->unknownSlot40(menu->Unknown140->func_002ABEC0());
+    object->func_00271380(menu->Unknown140->func_002ABEC0());
     cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(getItem(items, 2));
-    object->unknownSlot42(bar->Unknown160);
+    object->func_00271368(bar->Unknown160);
     options->Unknown1650 = bar->Unknown160;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 3));
-    object->unknownSlot46(bar->Unknown160);
+    object->func_00271338(bar->Unknown160);
     options->Unknown1658 = bar->Unknown160;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 4));
-    object->unknownSlot50(bar->Unknown160);
+    object->func_00271308(bar->Unknown160);
     options->Unknown1660 = bar->Unknown160;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 5));
-    object->unknownSlot44(bar->Unknown160);
+    object->func_00271350(bar->Unknown160);
     options->Unknown1654 = bar->Unknown160;
     bar = static_cast<cFE3DProgressBar*>(getItem(items, 6));
-    object->unknownSlot52(bar->Unknown160);
+    object->func_002712F0(bar->Unknown160);
     options->Unknown1664 = bar->Unknown160;
     menu = static_cast<cFE3DMenu*>(getItem(items, 7));
     if (menu->Unknown140->ID == 0x12) {
-        object->unknownSlot54(1);
+        object->func_002712E0(1);
         options->Unknown166C = 1;
     } else {
-        object->unknownSlot54(0);
+        object->func_002712E0(0);
         options->Unknown166C = 0;
     }
 }
@@ -1164,7 +1164,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_002A9720__17cFE3DStateOptionsP11cFE3DW
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
 {
-    tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
+    cFE3DSoundBase* object = D_00337C58->Unknown734->UnknownA4;
     switch (next->ID) {
     case 0:
     case 1:
@@ -1179,8 +1179,8 @@ void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
     case 9:
     case 10:
     case 11:
-        object->unknownSlot38(next->func_002ABEC0());
-        object->unknownSlot9(0x10);
+        object->func_00271390(next->func_002ABEC0());
+        object->func_00271478(0x10);
         break;
     case 12:
     case 13:
@@ -1188,14 +1188,14 @@ void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
     case 15:
     case 16:
     case 17:
-        object->unknownSlot40(next->func_002ABEC0());
+        object->func_00271380(next->func_002ABEC0());
         func_0029EF50();
-        object->unknownSlot9(0x11);
+        object->func_00271478(0x11);
         break;
     case 18:
     case 19:
-        object->unknownSlot54(next->ID == 0x12);
-        object->unknownSlot9(0x17);
+        object->func_002712E0(next->ID == 0x12);
+        object->func_00271478(0x17);
         break;
     }
 }
@@ -1401,26 +1401,26 @@ void cFE3DStateOptions::func_002763B0(const int* message)
 {
     switch (Unknown78) {
     case 0: {
-        tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
+        cFE3DSoundBase* object = D_00337C58->Unknown734->UnknownA4;
         switch (message[0]) {
         case 2:
-            object->unknownSlot42(getMessageFloat(message));
-            object->unknownSlot9(0x12);
+            object->func_00271368(getMessageFloat(message));
+            object->func_00271478(0x12);
             break;
         case 3:
-            object->unknownSlot46(getMessageFloat(message));
-            object->unknownSlot9(0x13);
+            object->func_00271338(getMessageFloat(message));
+            object->func_00271478(0x13);
             break;
         case 4:
-            object->unknownSlot50(getMessageFloat(message));
-            object->unknownSlot9(0x15);
+            object->func_00271308(getMessageFloat(message));
+            object->func_00271478(0x15);
             break;
         case 6:
-            object->unknownSlot52(getMessageFloat(message));
-            object->unknownSlot9(0x16);
+            object->func_002712F0(getMessageFloat(message));
+            object->func_00271478(0x16);
             break;
         case 5:
-            object->unknownSlot44(getMessageFloat(message));
+            object->func_00271350(getMessageFloat(message));
             break;
         }
         break;
@@ -1559,7 +1559,7 @@ void cFE3DStateOptions::func_00275888(cFE3DWidget* widget)
     if (Unknown78 != -1) {
         func_002763D8()->unknownSlot4(1);
         Unknown7C[Unknown78].Unknown8->unknownSlot4(0);
-        D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x24);
+        D_00337C58->Unknown734->UnknownA4->func_002714B8(0x24);
     }
     Unknown78 = -1;
     func_00275468(func_002763D8());

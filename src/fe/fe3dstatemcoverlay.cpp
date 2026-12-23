@@ -404,7 +404,7 @@ int cFEStateMCOverlay::callbackReadEnd()
         tAIUnknownTable* table = &D_0032B390;
         tAIUnknownOptions* options = &table->Options;
         MEM_copy(options, &Unknown4A4, sizeof(Unknown4A4));
-        D_00337C58->Unknown734->UnknownA4->unknownSlot38(options->Unknown1668);
+        D_00337C58->Unknown734->UnknownA4->func_00271390(options->Unknown1668);
         table->func_00161A98();
         Unknown49C = 1;
         break;

@@ -266,9 +266,9 @@ int cFE3DMenu::unknownSlot28(const int* message)
         cFE3D* scene = D_00337C58->Unknown734;
         if (scene) {
             if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
-                scene->UnknownA4->unknownSlot9(Unknown110[2]);
+                scene->UnknownA4->func_00271478(Unknown110[2]);
             } else {
-                scene->UnknownA4->unknownSlot9(Unknown110[0]);
+                scene->UnknownA4->func_00271478(Unknown110[0]);
             }
         }
         if (Unknown0EC && Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
@@ -283,7 +283,7 @@ int cFE3DMenu::unknownSlot28(const int* message)
                 return 1;
             }
             if (Unknown0EC->Unknown1C) {
-                scene->UnknownA4->unknownSlot9(Unknown110[3]);
+                scene->UnknownA4->func_00271478(Unknown110[3]);
             }
         }
         if (Unknown0EC) {
@@ -295,9 +295,9 @@ int cFE3DMenu::unknownSlot28(const int* message)
         cFE3D* scene = D_00337C58->Unknown734;
         if (scene) {
             if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
-                scene->UnknownA4->unknownSlot9(Unknown110[4]);
+                scene->UnknownA4->func_00271478(Unknown110[4]);
             } else {
-                scene->UnknownA4->unknownSlot9(Unknown110[6]);
+                scene->UnknownA4->func_00271478(Unknown110[6]);
             }
         }
         if (Unknown0EC && Unknown140->Unknown0A4 == 0) {
@@ -307,9 +307,9 @@ int cFE3DMenu::unknownSlot28(const int* message)
         cFE3D* scene = D_00337C58->Unknown734;
         if (scene) {
             if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
-                scene->UnknownA4->unknownSlot9(Unknown110[5]);
+                scene->UnknownA4->func_00271478(Unknown110[5]);
             } else {
-                scene->UnknownA4->unknownSlot9(Unknown110[0]);
+                scene->UnknownA4->func_00271478(Unknown110[0]);
             }
         }
         if (Unknown0EC && Unknown140->Unknown0A4 == 0) {
@@ -372,12 +372,12 @@ void cFE3DMenu::unknownSlot41()
     }
     if (node == Unknown140) {
         if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown110[0]);
+            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown110[0]);
         }
         return;
     }
     if (D_00337C58->Unknown734) {
-        D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown110[1]);
+        D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown110[1]);
     }
     Unknown140->unknownSlot29(0);
     if (Unknown0EC) {
@@ -406,12 +406,12 @@ void cFE3DMenu::unknownSlot42()
     }
     if (node == Unknown140) {
         if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown110[0]);
+            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown110[0]);
         }
         return;
     }
     if (D_00337C58->Unknown734) {
-        D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown110[1]);
+        D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown110[1]);
     }
     Unknown140->unknownSlot29(0);
     if (Unknown0EC) {

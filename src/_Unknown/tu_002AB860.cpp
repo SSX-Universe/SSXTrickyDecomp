@@ -57,7 +57,7 @@ INCLUDE_ASM("_Unknown/tu_002AB860", func_00274DF0__15cFE3DStateVideoP10cFE3DStat
 #ifdef SKIP_ASM
 void cFE3DStateVideo::func_00274DF0(cFE3DState* other)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot32();
+    D_00337C58->Unknown734->UnknownA4->func_002713C0();
 }
 #endif
 
@@ -66,9 +66,9 @@ INCLUDE_ASM("_Unknown/tu_002AB860", func_00274EC0__15cFE3DStateVideoP10cFE3DStat
 void cFE3DStateVideo::func_00274EC0(cFE3DState* other)
 {
     cFE3D* fe = D_00337C58->Unknown734;
-    tFE3DSceneUnknownA4* scene = fe->UnknownA4;
+    cFE3DSoundBase* scene = fe->UnknownA4;
     fe->UnknownF4 = 0;
-    scene->unknownSlot33();
+    scene->func_002713B8();
 }
 #endif
 
