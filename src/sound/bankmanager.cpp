@@ -170,7 +170,6 @@ void cBankInstance::DeallocMem()
 
 INCLUDE_ASM("sound/bankmanager", ShareBank__13cBankInstanceP13cBankInstance);
 #ifdef SKIP_ASM
-// 91%, see doc/problematic_functions.md
 // Joins other's share ring and takes over its memory.
 void cBankInstance::ShareBank(cBankInstance* other)
 {

@@ -39,7 +39,7 @@ public:
 
     /* 0x00 */ int mBankStatus; // eBankStatus
     /* 0x04 */ int mBankHandle;
-    /* 0x08 */ int mAllocLocation; // eSoundMemLocation
+    /* 0x08 */ eSoundMemLocation mAllocLocation;
     /* 0x0C */ int mSoundMemHandle;
     /* 0x10 */ char* mpMainMemData;
     /* 0x14 */ int mMainMemDataSize;
