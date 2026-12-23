@@ -12,6 +12,7 @@
 
 INCLUDE_ASM("_Unknown/tu_00251390", func_00251390__C15tAIUnknownRef80fP6t4vectT2);
 #ifdef SKIP_ASM
+// 93.8%, see doc/problematic_functions.md
 // The point at a distance along the spline and the direction there, a unit vector. The distance goes through a cubic
 // that gives the curve's parameter, and that through the segment's curve and its derivative.
 void tAIUnknownRef80::func_00251390(float distance, t4vect* position, t4vect* direction) const
@@ -20,11 +21,8 @@ void tAIUnknownRef80::func_00251390(float distance, t4vect* position, t4vect* di
     const t4vect& cubic = Unknown40;
     float t = ((cubic.Vector.X * x + cubic.Vector.Y) * x + cubic.Vector.Z) * x + cubic.Vector.W;
     float t2 = t * t;
-    t4Vector powers(t2 * t, t2, t, 1.0f);
-    *position = Curve * powers;
-    t4Vector derivative(t2 * 3.0f, t + t, 1.0f, 0.0f);
-    *direction = Curve * derivative;
-    *direction = !static_cast<t4Vector&>(*direction);
+    *position = Curve * t4Vector(t2 * t, t2, t, 1.0f);
+    *direction = !(Curve * t4Vector(t2 * 3.0f, t + t, 1.0f, 0.0f));
 }
 #endif
 
@@ -87,13 +85,13 @@ void cUnknown2514C0::func_002515C8(t4vect* position, t4vect* direction, float di
 
 INCLUDE_ASM("_Unknown/tu_00251390", func_002516A8__14cUnknown2514C0);
 #ifdef SKIP_ASM
+// 21.1%, see doc/problematic_functions.md
 // Is any of the path's box in view?
 int cUnknown2514C0::func_002516A8()
 {
     tAIUnknownRef28* spline = D_00346488.Resolver.func_00254B20(getIndex());
-    t4Vector min(spline->BoundMin, 1.0f);
-    t4Vector max(spline->BoundMax, 1.0f);
-    return D_00337C58->Unknown724->func_001E1B10(min, max) != 1;
+    return D_00337C58->Unknown724->func_001E1B10(t4Vector(spline->BoundMin, 1.0f),
+                                                     t4Vector(spline->BoundMax, 1.0f)) != 1;
 }
 #endif
 

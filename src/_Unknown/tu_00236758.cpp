@@ -321,11 +321,11 @@ bool cBoarderSphereTree::IsBoxCollision(const t3Vector& bMin, const t3Vector& bM
         if (!(sphMask & (1 << i))) {
             continue;
         }
-            if (gIsBoxSphereInt(bMin, bMax, boundCen, boundRad, position, normal, depth) && depth > best) {
-                overlap = depth * normal;
-                ipos = position;
-                best = depth;
-            }
+        if (gIsBoxSphereInt(bMin, bMax, boundCen, boundRad, position, normal, depth) && depth > best) {
+            overlap = depth * normal;
+            ipos = position;
+            best = depth;
+        }
     }
     return best != -1.0f;
 }
