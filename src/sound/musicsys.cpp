@@ -746,14 +746,7 @@ INCLUDE_ASM("sound/musicsys", IsLoopBankBusy__12cMusicStreamP12cBankManager);
 int cMusicStream::IsLoopBankBusy(cBankManager* banks)
 {
     if (!mTransitioning) {
-        int bank = mBank;
-        int inUse = 0;
-        func_002D0908();
-        if (banks->BANK_Used(bank)) {
-            inUse = func_002D14D0(banks->BANK_Handle(bank)) == 1;
-        }
-        func_002D0938();
-        if (!inUse) {
+        if (!banks->BANK_InUse(mBank)) {
             return 0;
         }
     }
@@ -1209,14 +1202,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_LoopBankFreeCallback__9cMusicSysP16cMonitorI
 #ifdef SKIP_ASM
 int cMusicSys::MUSIC_LoopBankFreeCallback(cMonitorInstance* instance)
 {
-    int inUse = 0;
-    int bank = mSongInstance->mBank;
-    func_002D0908();
-    if (BANK_Used(bank)) {
-        inUse = func_002D14D0(BANK_Handle(bank)) == 1;
-    }
-    func_002D0938();
-    if (inUse) {
+    if (BANK_InUse(mSongInstance->mBank)) {
         return 0;
     }
     mSongInstance->mTransitioning = 0;

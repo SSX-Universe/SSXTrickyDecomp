@@ -2,6 +2,8 @@
 #define SOUND_BANKMANAGER_H
 
 #include "common.h"
+#include "snd.h"
+#include "snd2.h"
 #include "sound/asyncsys.h"
 
 // The values of cBankInstance::mBankStatus (SSX 3's PSP names).
@@ -64,7 +66,26 @@ public:
     void BANK_AsyncLoad(int Bank, char* pFilename, int memflags);
     int BANK_Status(int Bank) { return mBank[Bank].mBankStatus; } // SSX 3's PSP name; inline
     int BANK_Used(int Bank) { return mBank[Bank].mBankStatus == USED; } // SSX 3's PSP name; inline
-    int BANK_Handle(int Bank); // the bank's handle, or -1 while it isn't loaded
+    // Whether a sound of the loaded bank is still playing (SSX 3's PSP name; inline). It comes before BANK_Handle, as in
+    // SSX 3: retail calls BANK_Handle from it instead of inlining it.
+    int BANK_InUse(int Bank)
+    {
+        func_002D0908();
+        int inUse = 0;
+        if (BANK_Used(Bank)) {
+            inUse = func_002D14D0(BANK_Handle(Bank)) == 1;
+        }
+        func_002D0938();
+        return inUse;
+    }
+    // The bank's handle, or -1 while it isn't loaded (inline: retail's copy follows sound/bankmanager).
+    int BANK_Handle(int Bank)
+    {
+        if (BANK_Used(Bank)) {
+            return mBank[Bank].mBankHandle;
+        }
+        return -1;
+    }
 
     /* 0xA38 */ int mMaxBanks;
     /* 0xA3C */ cBankInstance* mBank;
