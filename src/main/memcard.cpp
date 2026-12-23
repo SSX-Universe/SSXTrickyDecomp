@@ -1012,7 +1012,6 @@ void cMCOverlayManager::UpdateSaveProgress()
 
 INCLUDE_ASM("main/memcard", func_001D0A38__17cMCOverlayManager);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 // The save slot list's update: leaves it when the card can't be used, then acts on the last button press (save to the
 // slot, delete it, go back) and reads the next one.
 void cMCOverlayManager::func_001D0A38()

@@ -2142,7 +2142,7 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
         state->Unknown00 = 0;
         mDrawStateDirty = true;
     }
-    tMaterialRecord* const* materialList = materials->Materials;
+    const tMaterialID* materialList = materials->Materials;
     const t4Matrix* meshMats = animMats;
     func_001E9418(3);
     scale = t4Vector(model->Unknown18.Vector.X, model->Unknown18.Vector.Y, model->Unknown18.Vector.Z, 1.0f);
@@ -2172,7 +2172,7 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
         }
         for (int j = 0; j < data->Unknown20; j++) {
             const tMeshQuadContext* context = data->Contexts[j];
-            const tMaterialRecord* material = materialList[context->Material];
+            const tMaterialRecord* material = materialList[context->Material].m_pMaterial;
             SetTexture(material->Texture, 0);
             if (material->Unknown40 & 0x40000) {
                 if (Unknown640) {
