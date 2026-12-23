@@ -130,6 +130,27 @@ struct tSlotValue {
     /* 0x04 */ int Unknown04;
 };
 
+// Descriptive name: a best value and the track it was made on.
+struct tRiderBest {
+    /* 0x00 */ int Value;
+    /* 0x04 */ int Track; // an index into D_00332F28
+};
+
+// Descriptive name: the same for a time.
+struct tRiderBestTime {
+    /* 0x00 */ float Value; // in seconds
+    /* 0x04 */ int Track;
+};
+
+// Descriptive name: the bests of a rider, as the rider profile's fourth page shows them (cFE3DStateRiderProfile::func_00285230
+// copies all 0x9C bytes). The comments are the ids of the labels there.
+struct tRiderBests {
+    /* 0x00 */ tRiderBest Unknown00[4]; // 0xC60, 0xC61, 0xC62, 0xC63
+    /* 0x20 */ tRiderBestTime Unknown20[3]; // 0xC64, 0xC65, 0xC66
+    /* 0x38 */ unsigned int Unknown38[13]; // by track; the largest is the favourite (0xC67)
+    /* 0x6C */ tRiderBest Unknown6C[6]; // 0xC68 to 0xC6C, 0xDB2
+};
+
 // What a slot's pointer at 0x18 leads to.
 class tAIUnknownSlotExtra {
 public:
@@ -145,7 +166,7 @@ public:
     /* 0x24 */ tAIUnknownExtraEntry Unknown24[13];
     /* 0x58 */ int Unknown58;
     /* 0x5C */ int Unknown5C;
-    /* 0x60 */ char Unknown60[0x9C];
+    /* 0x60 */ tRiderBests Unknown60;
     /* 0xFC */ int UnknownFC[13]; // by track
     /* 0x130 */ int Unknown130[13]; // by track
     /* 0x164 */ tSlotValue Values[12];
