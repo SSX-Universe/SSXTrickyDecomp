@@ -1,10 +1,12 @@
 #include "common.h"
+#include "object/counternode.h"
 
 void func_0013B750()
 {
 }
 
-void func_0013B758()
+// What a node does with the pose a spline path gives its instance: nothing here; cAnimObjectNode overrides it.
+void cControllerNode::func_0013B758(const t4Vector& position, const t3Vector& rotation)
 {
 }
 
