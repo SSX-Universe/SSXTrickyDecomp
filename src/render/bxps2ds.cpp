@@ -7,14 +7,11 @@ extern unsigned long D_0033D6C0[]; // where closeList builds the tags of a list 
 
 INCLUDE_ASM("render/bxps2ds", setScissor__9cGSPacketiiii);
 #ifdef SKIP_ASM
-// 94%, see doc/problematic_functions.md
 // Limits both contexts' drawing to the w by h rectangle at (x, y).
 void cGSPacket::setScissor(int x, int w, int y, int h)
 {
-    int x1 = x + (w - 1);
-    int y1 = y + (h - 1);
-    unsigned long scissor = ((unsigned long)y1 << 48) | (unsigned long)x | ((unsigned long)y << 32) |
-                            ((unsigned long)x1 << 16);
+    unsigned long scissor = (unsigned long)x | ((unsigned long)(x + (w - 1)) << 16) | ((unsigned long)y << 32) |
+                            ((unsigned long)(y + (h - 1)) << 48);
     *Next++ = scissor;
     *Next++ = 0x40; // SCISSOR_1
     *Next++ = scissor;
