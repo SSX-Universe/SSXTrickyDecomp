@@ -9,7 +9,7 @@ public:
     virtual ~cAsyncBigFile();
     virtual void func_0023BE90(const char* path, int flags);
     virtual void func_0023BEA0();
-    virtual void func_0023BE98();
+    virtual void func_0023BE98(const char* path, int flags);
     virtual void func_0023BEA8();
     virtual int func_0023D080();
     virtual void func_0023C088();

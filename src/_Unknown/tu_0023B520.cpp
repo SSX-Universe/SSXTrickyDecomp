@@ -274,7 +274,7 @@ void cAsyncBigFile::func_0023BE90(const char* path, int flags)
 {
 }
 
-void cAsyncBigFile::func_0023BE98()
+void cAsyncBigFile::func_0023BE98(const char* path, int flags)
 {
 }
 
