@@ -55,6 +55,7 @@ int func_002FD260(const char* text); // strlen
 int bxStringHash(char* name);
 // Descriptive name of the helper below: the text table the application keeps at 0x50.
 class cUnknownTextTable;
+class cFE3DWList;
 inline cUnknownTextTable* getTextTable()
 {
     return static_cast<cUnknownTextTable*>(D_00337C58->Unknown50);
@@ -92,6 +93,8 @@ extern const char* D_00348098[]; // the texts of the riders' entries, or 0
 extern float D_00348030; // the line spacing of the lists
 extern float D_003481C8;
 extern float D_003481CC;
+extern const char* D_00348038[]; // their real names, or 0
+extern const unsigned short D_00337E48[]; // a tilde: what a question starts with
 extern const char* D_00348068[]; // the riders' names on the DVD content screen
 
 // The title screen. Its allocator (slot 10) builds the mode select or the DVD content screen.
@@ -256,9 +259,9 @@ public:
     /* 0x58 */ cFE3DWEntry* Unknown58;
     /* 0x5C */ cFE3DWEntry* Unknown5C;
     /* 0x60 */ cFE3DWEntry* Unknown60;
-    /* 0x64 */ cFE3DWidget* Unknown64;
+    /* 0x64 */ cFE3DWSingleLineText* Unknown64;
     /* 0x68 */ cFE3DMenu* Unknown68;
-    /* 0x6C */ cFE3DMenu* Unknown6C;
+    /* 0x6C */ cFE3DWList* Unknown6C;
     /* 0x70 */ cFE3DMenu* Unknown70;
     /* 0x74 */ cFE3DMenu* Unknown74;
     /* 0x78 */ cFE3DIcon* Unknown78;

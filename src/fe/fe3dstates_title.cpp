@@ -218,20 +218,156 @@ cFE3DState* cFE3DStateDVDContent::func_002764A0()
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateDVDContent);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00296870__20cFE3DStateDVDContenti);
+#ifdef SKIP_ASM
+// 99.1%, see doc/problematic_functions.md
+// Fills the list with what the DVD tells about one rider: the lines that start with a tilde are the questions.
+// 99.2%, see doc/problematic_functions.md
+void cFE3DStateDVDContent::func_00296870(int id)
+{
+    if (Unknown6C) {
+        Unknown6C->destroyListNode();
+    } else {
+        Unknown6C = new ("f3DVDOnecharLst", 0) cFE3DWList(this, 0, 0, 0, 1);
+        Unknown6C->Unknown70 = 2;
+    }
+    cFE3DWList* list = Unknown6C;
+    setMenuKey(list, 1, -1);
+    setMenuKey(Unknown6C, 0, -1);
+    setMenuKey(Unknown6C, 6, -1);
+    setMenuKey(Unknown6C, 2, -1);
+    setMenuKey(Unknown6C, 4, -1);
+    setMenuKey(Unknown6C, 5, -1);
+    setPosition(list, 0.0f, 0.0f);
+    setMenuKey(list, 4, -1);
+    setMenuKey(list, 5, -1);
+    Unknown64->func_002B1638(D_00348038[id]);
+    int first = 0;
+    int last = 0;
+    switch (id) {
+    case 0:
+        first = 0xD33;
+        last = 0xD3F;
+        break;
+    case 2:
+        first = 0xD40;
+        last = 0xD49;
+        break;
+    case 3:
+        first = 0xD4A;
+        last = 0xD52;
+        break;
+    case 4:
+        first = 0xD53;
+        last = 0xD5C;
+        break;
+    case 5:
+        first = 0xD5D;
+        last = 0xD68;
+        break;
+    case 7:
+        first = 0xD69;
+        last = 0xD74;
+        break;
+    case 8:
+        first = 0xD75;
+        last = 0xD7F;
+        break;
+    case 9:
+        first = 0xD80;
+        last = 0xD89;
+        break;
+    case 10:
+        first = 0xD8A;
+        last = 0xD94;
+        break;
+    case 11:
+        first = 0xD95;
+        last = 0xDA2;
+        break;
+    }
+    tVec4F colour(1.0f, 0.0f, 0.0f, 0.0f);
+    t4Vector position(90.0f, 130.0f, 0.0f, 0.0f);
+    int previous = -1;
+    for (int i = first; i <= last; i++) {
+        const unsigned short* text = func_002C5160(getTextTable(), i);
+        cFE3DWSingleLineText* line;
+        float scale;
+        int unknown114;
+        if (*text == D_00337E48[0]) {
+            line = new ("f3DVDtxt", 0)
+                cFE3DWBufferedSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown5C);
+            line->func_002B15D0(text + 1);
+            if (previous == 0) {
+                position.Vector.Y += 25.0f;
+            } else if (previous == 1) {
+                position.Vector.Y += 20.0f;
+            }
+            previous = 1;
+            colour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+            scale = 0.6f;
+            unknown114 = 1;
+        } else {
+            line = new ("f3DVDtxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+            line->func_002B15E8(i);
+            if (previous == 1) {
+                position.Vector.Y += 20.0f;
+            } else if (previous == 0) {
+                position.Vector.Y += 15.0f;
+            }
+            previous = 0;
+            colour = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
+            scale = 0.7f;
+            unknown114 = 0;
+        }
+        line->func_002B4A90(unknown114);
+        line->unknownSlot33(colour);
+        t4Vector offset(position - line->Unknown80);
+        offset.Vector.W = 1.0f;
+        line->unknownSlot13(offset);
+        line->func_002B4A80(scale);
+        line->unknownSlot30(1);
+        list->unknownSlot40(line);
+    }
+    cFE3DIcon* icon = new ("f3DVDicon", 0) cFE3DIcon(this, list);
+    icon->Unknown110 = -5;
+    icon->unknownSlot32(tVec4F(0.0f, 0.0f, 0.0f, 0.0f));
+    icon->unknownSlot33(tVec4F(0.0f, 0.0f, 0.0f, 0.0f));
+    icon->func_002AD7E8(10.0f, 10.0f, 0.0f, 0.0f);
+    setPosition(icon, 100.0f, 400.0f);
+    icon->ID = id;
+    list->unknownSlot40(icon);
+    list->Unknown154 = 6;
+    list->Unknown190 = 1;
+    list->Unknown150 = 1;
+    list->Unknown180 = 1;
+    list->Unknown13C = 0;
+    list->unknownSlot39();
+    setPosition(list, -640.0f, 0.0f);
+    func_002763F0(list);
+    cFE3DWidget* widget = static_cast<cFE3DWidget*>(Unknown6C->List.getByIndex(0));
+    t4Vector target(640.0f, 0.0f, 0.0f, 0.0f);
+    while (widget && !widget->isSentinel()) {
+        widget->func_002AC3B0(2, target, 15, 0);
+        widget->unknownSlot3(0);
+        widget = static_cast<cFE3DWidget*>(widget->Next);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00297178__20cFE3DStateDVDContent);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00297FA0__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 91.1%, see doc/problematic_functions.md
+// 93.8%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00297FA0()
 {
     tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
     tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
+    float spacing = D_00348030;
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 0, 0, 1);
-    list->Unknown15C = D_00348030;
+    list->Unknown15C = spacing;
     int ids[] = { 0, 9, 7, 5, 8, 2, 11, 10, 4, 3, 6, 1 };
     for (int i = 0; i < 12; i++) {
         if (D_00348098[ids[i]]) {
@@ -251,14 +387,14 @@ void cFE3DStateDVDContent::func_00297FA0()
             list->unknownSlot40(item);
         }
     }
-    list->Unknown190 = 1;
-    list->Unknown154 = 2;
     list->Unknown150 = 1;
+    list->Unknown190 = 1;
     list->Unknown70 = 2;
+    list->Unknown154 = 2;
     list->Unknown13C = 0;
     setPosition(list, -640.0f, 132.0f);
-    setMenuKey(list, 5, -1);
     setMenuKey(list, 4, -1);
+    setMenuKey(list, 5, -1);
     list->unknownSlot39();
     Unknown68 = list;
     func_002763F0(list);
@@ -293,14 +429,14 @@ void cFE3DStateDVDContent::func_00298368()
         item->unknownSlot31(1);
         list->unknownSlot40(item);
     }
-    list->Unknown190 = 1;
-    list->Unknown154 = 2;
     list->Unknown150 = 1;
+    list->Unknown190 = 1;
     list->Unknown70 = 2;
+    list->Unknown154 = 2;
     list->Unknown13C = 0;
     setPosition(list, -640.0f, 200.0f);
-    setMenuKey(list, 5, -1);
     setMenuKey(list, 4, -1);
+    setMenuKey(list, 5, -1);
     list->unknownSlot39();
     Unknown74 = list;
     func_002763F0(list);
@@ -309,7 +445,7 @@ void cFE3DStateDVDContent::func_00298368()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00275148__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
+// 99.4%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00275148()
 {
     if (UnknownA8) {
@@ -617,7 +753,7 @@ void cFE3DStateDVDContent::func_00299688()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__20cFE3DStateDVDContentP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
+// 99.8%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::func_002758C0(previous, next);
