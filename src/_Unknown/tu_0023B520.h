@@ -3,13 +3,6 @@
 
 #include "common.h"
 
-extern "C" {
-// Synchronous wrappers of the file library (SSX 3's FILESYS_existssync, FILESYS_addbigsync and FILESYS_delbigsync):
-// whether the file exists, mount a big file, unmount it.
-int func_002C9018(const char* path, int priority);
-int func_002C8F50(const char* path, int flags, int priority, int* handle);
-int func_002C8FC0(int handle, int priority);
-}
 // The flags the file library allocates with (SSX 3's mb_default).
 extern int D_003BB978;
 

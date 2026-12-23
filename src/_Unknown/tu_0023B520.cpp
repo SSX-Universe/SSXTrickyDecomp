@@ -5,6 +5,7 @@
 #ifdef SKIP_ASM
 #include "main/loadmodules.h"
 #include "filesys.h"
+#include "filesys_internal.h"
 #include "realmem.h"
 #include "realthread.h"
 #include "string.h"
@@ -124,9 +125,9 @@ bool cUnknown23BB70::func_0023BC28(const char* path, int flags)
     libc__strcpy_newlib_(Name, path);
     int oldFlags = D_003BB978;
     D_003BB978 = flags;
-    Mounted = func_002C9018(Name, 100) != 0;
+    Mounted = FILESYS_existssync(Name, 100) != 0;
     if (Mounted) {
-        Mounted = func_002C8F50(Name, flags, 100, &Handle) != 0;
+        Mounted = FILESYS_addbigsync(Name, flags, 100, &Handle) != 0;
     }
     D_003BB978 = oldFlags;
     return Mounted;
@@ -139,7 +140,7 @@ bool cUnknown23BB70::func_0023BCC0()
 {
     bool closed = false;
     if (Mounted) {
-        closed = func_002C8FC0(Handle, 100) != 0;
+        closed = FILESYS_delbigsync(Handle, 100) != 0;
     }
     func_0023BBE8();
     return closed;

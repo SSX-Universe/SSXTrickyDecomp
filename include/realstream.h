@@ -2,6 +2,7 @@
 #define REALSTREAM_H
 
 // The shape helpers that go with EA's stream library (plain C).
+#include "shape.h"
 #include "stream.h"
 
 #ifdef __cplusplus
@@ -12,8 +13,6 @@ extern "C" {
 void* UnpackStreamingShape(void* shape);
 // The shape type of a pixel depth.
 int SHAPE_type(int depth);
-// The shape called name (four letters) of a shape file, or 0.
-struct SHAPE* SHAPE_locatez(void* shapes, const char* name);
 
 #ifdef __cplusplus
 }

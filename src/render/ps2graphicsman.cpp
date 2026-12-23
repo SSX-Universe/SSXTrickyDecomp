@@ -198,7 +198,7 @@ void cPS2GraphicsMan::Init()
     MinFlipWait = 1;
     FlipWaitCount = 0;
     SemaParam sema;
-    libc__unoptimized_memset(&sema, 0, sizeof(sema));
+    memset(&sema, 0, sizeof(sema));
     sema.maxCount = 0x10;
     sema.initCount = 0;
     SemaId = CreateSema(&sema);
@@ -206,7 +206,7 @@ void cPS2GraphicsMan::Init()
     sema.initCount = 1;
     FrameSemaId = CreateSema(&sema);
     ThreadParam thread;
-    libc__unoptimized_memset(&thread, 0, sizeof(thread));
+    memset(&thread, 0, sizeof(thread));
     thread.stackSize = 0x1000;
     thread.status = 0x10;
     thread.entry = RenderThreadEntry;
