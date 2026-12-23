@@ -2380,3 +2380,71 @@ INCLUDE_ASM("fe/fe3dstates_title", func_0029E130);
 INCLUDE_ASM("fe/fe3dstates_title", func_0029E1A8);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029E1B0);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E200);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E250);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E258);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E260);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E268);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E270);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E278);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E280);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E288);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E290);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E298);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E2A0);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E2C8);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E308);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E3F0);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E440);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E480);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E4D0);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E500);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E550);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E580);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E5D0);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E600);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E650);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E680);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E6D0);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E708);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E758);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E788);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E7D8);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E808);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E858);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E890);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E8E0);

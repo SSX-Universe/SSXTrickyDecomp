@@ -398,7 +398,6 @@ segments:
       - [0x190260, cpp, fe/fe3dstatemcoverlay]  # descriptive
       - [0x194388, cpp, _Unknown/tu_00293388]
       - [0x1943d0, cpp, fe/fe3dstates_title]  # descriptive
-      - [0x19f200, cpp, _Unknown/tu_0029E200]
       - [0x19f920, cpp, fe/fe3dstates_options]  # descriptive
       - [0x1ac860, cpp, _Unknown/tu_002AB860]
       - [0x1acc18, cpp, ui/uidef]
