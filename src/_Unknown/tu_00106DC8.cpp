@@ -106,6 +106,7 @@ void cRailSlideControl::gainFocus(int previous)
 
 INCLUDE_ASM("_Unknown/tu_00106DC8", update__17cRailSlideControlRC11tControlCmd);
 #ifdef SKIP_ASM
+// 94.7%, see doc/problematic_functions.md
 void cRailSlideControl::update(const tControlCmd& cmd)
 {
     func_0011D038(cmd.CruiseCmd.Unknown4, false);
