@@ -218,7 +218,7 @@ INCLUDE_ASM("fe/fe3dstate", func_00274B48__10cFE3DState);
 void cFE3DState::func_00274B48()
 {
     if (Unknown10 == 1) {
-        cFE3DUnknown2759F0* states = reinterpret_cast<cFE3DUnknown2759F0*>(&D_00337C58->Unknown734->UnknownA8);
+        cFE3DUnknown2759F0* states = &D_00337C58->Unknown734->UnknownA8;
         states->Unknown00.last();
         states->func_00275C10();
     } else {

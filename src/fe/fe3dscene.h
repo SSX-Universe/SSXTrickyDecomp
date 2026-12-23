@@ -5,6 +5,7 @@
 #include "ui/uidef.h"
 #include "fe/fe3danim.h"
 #include "fe/fe3dcharacter.h"
+#include "fe/fe3dstatebase.h"
 #include "bx/appman.h"
 
 // Out-of-line copies of the inline members are in fe/fe3dscene (#pragma implementation in the .cpp).
@@ -213,8 +214,7 @@ public:
     /* 0x7C */ tFE3DSceneEntry Unknown7C[2];
     /* 0x80 */ cFE3DScene Scene;
     /* 0xA4 */ tFE3DSceneUnknownA4* UnknownA4;
-    /* 0xA8 */ cList UnknownA8;
-    /* 0xCC */ cList UnknownCC;
+    /* 0xA8 */ cFE3DUnknown2759F0 UnknownA8; // the open screens
     /* 0xF0 */ int UnknownF0;
     /* 0xF4 */ int UnknownF4;
     /* 0xF8 */ cFE3DState* UnknownF8;
