@@ -7,6 +7,15 @@
 struct __attribute__((aligned(16))) t4Matrix {
     /* 0x00 */ t4vect Rows[4];
 
+    t4Matrix() {}
+    // Retail copies the four rows with lq/sq here too.
+    t4Matrix(const t4Matrix& m)
+    {
+        Rows[0] = m.Rows[0];
+        Rows[1] = m.Rows[1];
+        Rows[2] = m.Rows[2];
+        Rows[3] = m.Rows[3];
+    }
     t4Matrix& operator=(const t4Matrix& m)
     {
         Rows[0] = m.Rows[0];
@@ -16,7 +25,127 @@ struct __attribute__((aligned(16))) t4Matrix {
         return *this;
     }
 
+    // The operators below run on VU0 with SSX 3's bodies; Tricky has the same instructions in line in dozens of
+    // functions.
+
+    // The product: row i is other[0] * this[i].x + other[1] * this[i].y + other[2] * this[i].z + other[3] * this[i].w.
+    // The noreorder keeps the last store out of a following branch's delay slot.
+    t4Matrix operator*(const t4Matrix& other) const
+    {
+        t4Matrix result;
+        asm volatile("lqc2 $vf4, 0x0(%1)\n"
+                     "lqc2 $vf5, 0x10(%1)\n"
+                     "lqc2 $vf6, 0x20(%1)\n"
+                     "lqc2 $vf7, 0x30(%1)\n"
+                     "lqc2 $vf8, 0x0(%2)\n"
+                     "lqc2 $vf9, 0x10(%2)\n"
+                     "lqc2 $vf10, 0x20(%2)\n"
+                     "lqc2 $vf11, 0x30(%2)\n"
+                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
+                     "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf9x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf9y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf9z\n"
+                     "vmaddw.xyzw $vf13, $vf7, $vf9w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf10x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf10y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf10z\n"
+                     "vmaddw.xyzw $vf14, $vf7, $vf10w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf11x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf11y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf11z\n"
+                     "vmaddw.xyzw $vf15, $vf7, $vf11w\n"
+                     "sqc2 $vf12, 0x0(%0)\n"
+                     "sqc2 $vf13, 0x10(%0)\n"
+                     "sqc2 $vf14, 0x20(%0)\n"
+                     ".set push\n"
+                     ".set noreorder\n"
+                     "sqc2 $vf15, 0x30(%0)\n"
+                     ".set pop"
+                     :
+                     : "r"(&result), "r"(&other), "r"(this)
+                     : "memory");
+        return result;
+    }
+
+    // Puts other in front, in place: this matrix becomes other * this (not this * other).
+    void operator*=(const t4Matrix& other)
+    {
+        asm volatile("lqc2 $vf4, 0x0(%0)\n"
+                     "lqc2 $vf5, 0x10(%0)\n"
+                     "lqc2 $vf6, 0x20(%0)\n"
+                     "lqc2 $vf7, 0x30(%0)\n"
+                     "lqc2 $vf8, 0x0(%1)\n"
+                     "lqc2 $vf9, 0x10(%1)\n"
+                     "lqc2 $vf10, 0x20(%1)\n"
+                     "lqc2 $vf11, 0x30(%1)\n"
+                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
+                     "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf9x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf9y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf9z\n"
+                     "vmaddw.xyzw $vf13, $vf7, $vf9w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf10x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf10y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf10z\n"
+                     "vmaddw.xyzw $vf14, $vf7, $vf10w\n"
+                     "vmulax.xyzw ACC, $vf4, $vf11x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf11y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf11z\n"
+                     "vmaddw.xyzw $vf15, $vf7, $vf11w\n"
+                     "sqc2 $vf12, 0x0(%0)\n"
+                     "sqc2 $vf13, 0x10(%0)\n"
+                     "sqc2 $vf14, 0x20(%0)\n"
+                     "sqc2 $vf15, 0x30(%0)"
+                     :
+                     : "r"(this), "r"(&other)
+                     : "memory");
+    }
+
+    // Moves the last row to this * v (PSP name).
+    void translate(const t4Vector& v)
+    {
+        asm volatile("lqc2 $vf4, 0x0(%0)\n"
+                     "lqc2 $vf5, 0x10(%0)\n"
+                     "lqc2 $vf6, 0x20(%0)\n"
+                     "lqc2 $vf7, 0x30(%0)\n"
+                     "lqc2 $vf8, %1\n"
+                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
+                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
+                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
+                     "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
+                     "sqc2 $vf12, 0x30(%0)"
+                     :
+                     : "r"(this), "m"(v)
+                     : "memory");
+    }
+
     static const t4Matrix Identity; // PSP name
 };
+
+// A vector through a matrix: m[0] * v.x + m[1] * v.y + m[2] * v.z + m[3] * v.w. SSX 3's loads the vector before the
+// matrix; all of Tricky's load it after.
+inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
+{
+    t4Vector result;
+    asm("lqc2 $vf4, 0x0(%1)\n"
+        "lqc2 $vf5, 0x10(%1)\n"
+        "lqc2 $vf6, 0x20(%1)\n"
+        "lqc2 $vf7, 0x30(%1)\n"
+        "lqc2 $vf8, %2\n"
+        "vmulax.xyzw ACC, $vf4, $vf8x\n"
+        "vmadday.xyzw ACC, $vf5, $vf8y\n"
+        "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
+        "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
+        "sqc2 $vf12, %0"
+        : "=m"(result)
+        : "r"(&m), "o"(v)
+        : "memory");
+    return result;
+}
 
 #endif /* MATH_MATRIX_H */
