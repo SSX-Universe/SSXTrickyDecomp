@@ -34,19 +34,20 @@ struct tHUDRiderScale {
 // What the HUD keeps for each rider with a view. Descriptive name.
 struct tHUDRider {
     /* 0x000 */ float Unknown000;
-    /* 0x004 */ char Unknown004[8];
+    /* 0x004 */ int Unknown004; // counts towards the rider's points, 50 at a time
+    /* 0x008 */ int Unknown008;
     /* 0x00C */ tHUDRiderScale Unknown00C[14];
     /* 0x07C */ float Unknown07C;
     /* 0x080 */ float Unknown080;
     /* 0x084 */ float Unknown084;
     /* 0x088 */ float Unknown088;
-    /* 0x08C */ float Unknown08C;
+    /* 0x08C */ bool Unknown08C;
     /* 0x090 */ float Unknown090;
-    /* 0x094 */ float Unknown094;
+    /* 0x094 */ int Unknown094;
     /* 0x098 */ float Unknown098;
-    /* 0x09C */ float Unknown09C;
-    /* 0x0A0 */ float Unknown0A0;
-    /* 0x0A4 */ float Unknown0A4;
+    /* 0x09C */ int Unknown09C;
+    /* 0x0A0 */ int Unknown0A0;
+    /* 0x0A4 */ bool Unknown0A4;
     /* 0x0A8 */ float Unknown0A8;
     /* 0x0AC */ float Unknown0AC;
     /* 0x0B0 */ float Unknown0B0;
@@ -54,7 +55,7 @@ struct tHUDRider {
     /* 0x0B8 */ float Unknown0B8;
     /* 0x0BC */ float Unknown0BC;
     /* 0x0C0 */ float Unknown0C0;
-    /* 0x0C4 */ int Unknown0C4[6]; // one per rider in the race
+    /* 0x0C4 */ float Unknown0C4[6]; // one per rider in the race
     /* 0x0DC */ float MarkerDistances[25]; // descriptive name: how far each of the overlay's markers is ahead
 };
 
