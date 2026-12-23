@@ -6,6 +6,8 @@
 #include "fe/fe3dscene.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
 
 void func_002CED00(int);
 int func_002FD260(const char* text);
@@ -114,7 +116,7 @@ void func_0017C1D0()
 {
 }
 
-INCLUDE_ASM("bx/appman", func_0017C1D8);
+INCLUDE_ASM("bx/appman", _GLOBAL_$I$__12cApplicationP13cExecutionMan);
 
 INCLUDE_ASM("bx/appman", _$_13cAIUnknown728);
 

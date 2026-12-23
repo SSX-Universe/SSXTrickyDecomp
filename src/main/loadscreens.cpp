@@ -2,9 +2,7 @@
 #ifdef SKIP_ASM
 #pragma implementation "loadscreens.h"
 #include "main/loadscreens.h"
-#include "ui/overlayrecord.h"
-
-extern tOverlayRecord D_003CDD28;
+#include "ui/overlaydefaults.h"
 #endif
 
 INCLUDE_ASM("main/loadscreens", unknownSlot1__12cStartScreen);
@@ -35,19 +33,7 @@ void func_001843A0()
 {
 }
 
-INCLUDE_ASM("main/loadscreens", func_001843A8__Fv);
-#ifdef SKIP_ASM
-void func_001843A8()
-{
-    D_003CDD28.Unknown00 = -1;
-    D_003CDD28.ScaleX = 1.0f;
-    D_003CDD28.ScaleY = 1.0f;
-    D_003CDD28.Unknown0C = 0.0f;
-    D_003CDD28.Unknown10 = 0.0f;
-    D_003CDD28.Unknown14 = 1.0f;
-    D_003CDD28.Unknown18 = 1.0f;
-}
-#endif
+INCLUDE_ASM("main/loadscreens", _GLOBAL_$I$func_001843A0__Fv);
 
 INCLUDE_ASM("main/loadscreens", func_001843E0__FPvffiff);
 #ifdef SKIP_ASM

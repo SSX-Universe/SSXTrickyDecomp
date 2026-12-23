@@ -8,6 +8,8 @@
 #include "replay/replay.h"
 #include "ui/overlayman.h"
 #include "util/menu.h"
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
 
 extern int D_00337C70[11];
 extern int D_00337CA0[3];
@@ -210,7 +212,7 @@ void cAIUnknown730::func_00181878()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001818C0);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181908);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", _GLOBAL_$I$func_0017F078__13cAIUnknown730);
 
 void func_001819B0()
 {

@@ -2,6 +2,8 @@
 #ifdef SKIP_ASM
 #include "fe/fe3dscene.h"
 #include "video/videoplayer.h"
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
 
 class cVideoModule : public cGameModule {
 public:
@@ -61,7 +63,7 @@ INCLUDE_ASM("_Unknown/tu_001864F8", func_00186620);
 
 INCLUDE_ASM("_Unknown/tu_001864F8", func_00186970);
 
-INCLUDE_ASM("_Unknown/tu_001864F8", func_00186A00);
+INCLUDE_ASM("_Unknown/tu_001864F8", _GLOBAL_$I$_$_12cVideoModule);
 
 INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot3__12cVideoModule);
 #ifdef SKIP_ASM

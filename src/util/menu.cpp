@@ -1555,15 +1555,15 @@ INCLUDE_ASM("util/menu", _GLOBAL_$D$_$_9cMenuItem);
 
 INCLUDE_ASM("util/menu", _GLOBAL_$I$_$_9cMenuItem);
 #ifdef SKIP_ASM
-// 54.6%, see doc/problematic_functions.md
+// 96.3%, see doc/problematic_functions.md
 // The menu system instance and the menu's six colours, built by the static initialiser above.
 cMenuSys D_00337E08;
-tRGB D_003CDE88(0.0f, 0.0f, 0.459f);
-tRGB D_003CDE78(1.0f, 1.0f, 0.0f);
-tRGB D_003CDE68(0.6273f, 0.6258f, 1.0f);
-tRGB D_003CDE58(1.0f, 0.0f, 0.0f);
-tRGB D_003CDE48(0.0f, 0.0f, 1.0f);
-tRGB D_003CDE38(0.0f, 0.0f, 0.0199f);
+tRGB D_003CDE88 = tRGB(0.0f, 0.0f, 0.459f);
+tRGB D_003CDE78 = tRGB(1.0f, 1.0f, 0.0f);
+tRGB D_003CDE68 = tRGB(0.6273f, 0.6258f, 1.0f);
+tRGB D_003CDE58 = tRGB(1.0f, 1.0f, 0.0f);
+tRGB D_003CDE48 = tRGB(0.0f, 0.0f, 1.0f);
+tRGB D_003CDE38 = tRGB(0.0f, 0.0f, 0.0199f);
 #endif
 
 INCLUDE_ASM("util/menu", func_0018DF38);
