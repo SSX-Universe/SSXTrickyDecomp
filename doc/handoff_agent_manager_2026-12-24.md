@@ -50,7 +50,7 @@ All of it is in doc/data_sections.md. In short:
   rename the one `_GLOBAL_$I$`/`$D$` to retail's name after compiling (14 units). Re-run configure.py after editing
   the list.
 - **Stage B (SSX 3's linked C++).** config/linked_cxx.txt lists units whose compiled object is linked in place of
-  their asm and data. 39 game units are linked (116 KB of code). tools/unit_link_check.py `--matching` finds which
+  their asm and data. 39 game units and 113 EA library units are linked. tools/unit_link_check.py `--matching` finds which
   fully matching units fit; tools/unit_link_place.py places COMMON symbols, .bss and unnamed symbols from retail;
   tools/unit_link_carve.py finds where retail holds a unit's compiled data. config/linked_cxx_sections.txt places
   sections and symbols. Tricky has no `.gnu.linkonce`, no `.lit4` and no unity file, so SSX 3's linkonce tools aren't
@@ -60,15 +60,14 @@ All of it is in doc/data_sections.md. In short:
   2. header inline string literals land in a different place than retail's;
   3. function order (small members after the static initialiser or `__tf` functions in retail);
   4. units with Partials need SSX 3's asm_keep.py ported; data_reloc_check.py isn't ported either.
-- **Held back, owner's decision pending:** stage B also linked 113 EA library units byte-identically (commit
-  117bc57), but that makes the matching build need SN's compiler under Wine, which needs the owner's approval. It was
-  reverted on main (80edd6f). Don't re-apply it without the owner's OK.
+- **EA library units:** stage B also links 113 EA library units (SN's compiler under Wine, ee-gcc 990721 for
+  lib/spch). The owner approved this after the handoff; it is on main as eeba93d.
 
 ## What verify_change.sh needs on this PC compared with 52e02209
 
 Nothing new to install. The new tools (check_bytes, name_progress, rename_static_init, unit_link_*,
-undefined_data, split_data, place_rodata, rodata_gaps) use only the Python standard library. The linked game units
-build with the same 991111b compiler under Wine as the per-function build. Pitfalls:
+undefined_data, split_data, place_rodata, rodata_gaps) use only the Python standard library. The linked units
+build with the same compilers under Wine as the per-function build (991111b; SN and 990721 for the EA library units). Pitfalls:
 - `export PATH="$PATH:/usr/lib/i386-linux-gnu/wine"` on every command that compiles;
 - running configure.py without `-c` must start with `rm .splache`, or undefined_syms_auto.txt comes out short;
 - after any yaml change, delete asm/ or use `-c`: stale extracted files break the link;
@@ -104,7 +103,6 @@ and reviews pushes only when the owner asks for a review.
 
 ## Open decisions for the owner
 
-- the 113 EA library units in stage B (above);
 - the medium split proposals in doc/evidence/split_proposals_2026-12-24.tsv;
 - ai/player's start; merging tu_00178FA0 into camcontrol and tu_0016E7F0/tu_0016E830 into the CamDirector file;
 - the five DTSENC functions that differ only by 16-byte padding (Partial).
