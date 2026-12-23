@@ -115,7 +115,6 @@ bool cAsyncBdrLoad::func_00201D30(int index)
 
 INCLUDE_ASM("_Unknown/tu_00201B50", func_00201E68__13cAsyncBdrLoadP8cBoarderiG14tUnknown201A98);
 #ifdef SKIP_ASM
-// 98.3%, see doc/problematic_functions.md
 int cAsyncBdrLoad::func_00201E68(cBoarder* rider, int arg, tUnknown201A98 flags)
 {
     tAIUnknownEntry* entry = rider->Unknown464;
@@ -144,15 +143,15 @@ int cAsyncBdrLoad::func_00201E68(cBoarder* rider, int arg, tUnknown201A98 flags)
                     slot->CharacterFiles[2] = Unknown08->func_0023C210(D_00341F98, 0x10, 0, 0);
                 }
             }
-            if (flags.Unknown12) {
+            if (flags.has12()) {
                 slot->BoardFiles[0] = Unknown10->func_0023C210(D_00341CE8[entry->Unknown54].Unknown0, 0x10, 0, 0);
                 slot->BoardFiles[1] = Unknown10->func_0023C210(D_00341CE8[entry->Unknown54].Unknown4, 0x10, 0, 0);
             }
-            if (flags.Unknown11) {
+            if (flags.has11()) {
                 slot->BoardFiles[2] = Unknown10->func_0023C210(D_00341A38[entry->Unknown4C].Unknown0, 0x10, 0, 0);
                 slot->BoardFiles[3] = Unknown10->func_0023C210(D_00341A38[entry->Unknown4C].Unknown4, 0x10, 0, 0);
             }
-            if (flags.Unknown10) {
+            if (flags.has10()) {
                 slot->BoardFiles[4] = Unknown10->func_0023C210(D_00341D50[entry->Unknown48], 0x10, 0, 0);
             }
             return i;
@@ -164,11 +163,11 @@ int cAsyncBdrLoad::func_00201E68(cBoarder* rider, int arg, tUnknown201A98 flags)
 
 INCLUDE_ASM("_Unknown/tu_00201B50", func_002021F8__13cAsyncBdrLoadi);
 #ifdef SKIP_ASM
-// 93.9%, see doc/problematic_functions.md
 void cAsyncBdrLoad::func_002021F8(int index)
 {
     tBdrLoadSlot* slot = &Slots[index];
     cBoarder* rider = slot->Boarder;
+    cAIUnknown79C* character = &rider->Unknown79C;
     for (int i = 0; i < 3; i++) {
         if (slot->CharacterFiles[i] >= 0) {
             if (Unknown0C && i == 2) {
@@ -187,11 +186,11 @@ void cAsyncBdrLoad::func_002021F8(int index)
             slot->BoardData[i] = 0;
         }
     }
-    if (rider->Unknown79C.Unknown3F14) {
+    if (character->Unknown3F14) {
         if (slot->Flags.has8()) {
             rider->func_00116A18(!slot->Flags.Unknown13);
         } else if (slot->Flags.has9()) {
-            func_002070E8(&rider->Unknown79C);
+            func_002070E8(character);
         }
     }
     func_00201138(slot);
