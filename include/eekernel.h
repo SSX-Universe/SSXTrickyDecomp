@@ -53,7 +53,7 @@ int AddIntcHandler2(int cause, int (*handler)(int cause, void* arg, void* addr),
 int RemoveIntcHandler(int cause, int id);
 int DisableIntc(int cause);
 int EnableIntc(int cause);
-int FlushCache(int mode);
+void FlushCache(int mode);
 
 #ifdef __cplusplus
 }

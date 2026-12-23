@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eeasm.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
 #include "eekernel.h"
@@ -2548,6 +2549,19 @@ void cPS2GraphicsMan::DrawSphere(const t4Vector& center, float radius, const tAR
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", GSInterruptHandler__FiPvT1);
+#ifdef SKIP_ASM
+// The start of a vertical blank (interrupt 2); arg is the manager.
+int GSInterruptHandler(int cause, void* arg, void* addr)
+{
+    if (cause != 2) {
+        EE_BREAK(0, 0);
+    }
+    static_cast<cPS2GraphicsMan*>(arg)->OnGSInterrupt();
+    EE_SYNC();
+    EE_EI();
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", OnGSInterrupt__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -2563,6 +2577,19 @@ void cPS2GraphicsMan::OnGSInterrupt()
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", DMAInterruptHandler__FiPvT1);
+#ifdef SKIP_ASM
+// The end of a transfer on DMA channel 1 (VIF1); arg is the manager.
+int DMAInterruptHandler(int channel, void* arg, void* addr)
+{
+    if (channel != 1) {
+        EE_BREAK(0, 0);
+    }
+    static_cast<cPS2GraphicsMan*>(arg)->OnDMAInterrupt();
+    EE_SYNC();
+    EE_EI();
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", OnDMAInterrupt__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -2614,7 +2641,6 @@ void cPS2GraphicsMan::RenderThreadEntry(void* arg)
 
 INCLUDE_ASM("render/ps2graphicsman", RunDmaKickThread__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 98.6%, see doc/problematic_functions.md
 void cPS2GraphicsMan::RunDmaKickThread()
 {
     for (;;) {
