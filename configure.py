@@ -144,6 +144,7 @@ def clean():
     files_to_clean = [
         ".splache",
         ".ninja_log",
+        ".ninja_deps",
         "build.ninja",
         "permuter_settings.toml",
         LD_PATH
@@ -392,16 +393,21 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     # (its R5900 short-loop workaround) in retail asm that already has them laid out, and the unit grows.
     binutils_as = f"{DECOMPALS_BINUTILS}/mips-ps2-decompals-as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude"
     strip = f"{DECOMPALS_BINUTILS}/mips-ps2-decompals-strip $out -N dummy-symbol-name"
+    # Both preprocessors write the headers a unit includes to $out.d. ninja keeps them in .ninja_deps and deletes the file.
+    write_headers = "-Wp,-MD,$out.d"
+    headers = {"depfile": "$out.d", "deps": "gcc"}
     ninja.rule(
         "cc",
         description="cc $in",
-        command=f"{COMPILE_C_RULE} $cflags -S -o $out.s && {binutils_as} $out.s -o $out && {strip}",
+        command=f"{COMPILE_C_RULE} $cflags {write_headers} -S -o $out.s && {binutils_as} $out.s -o $out && {strip}",
+        **headers,
     )
 
     ninja.rule(
         "cpp",
         description="cpp $in",
-        command=f"{COMPILE_CXX_RULE} $cflags -S -o $out.s && {binutils_as} $out.s -o $out && {strip}",
+        command=f"{COMPILE_CXX_RULE} $cflags {write_headers} -S -o $out.s && {binutils_as} $out.s -o $out && {strip}",
+        **headers,
     )
 
     # Fully compiled code (the -DSKIP_ASM objects) keeps EE GCC's own assembler: retail was assembled with it,
@@ -410,13 +416,15 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     ninja.rule(
         "cc_ee_as",
         description="cc $in",
-        command=f"{COMPILE_C_RULE} $cflags -S -o $out.s && {ee_as} && {strip}",
+        command=f"{COMPILE_C_RULE} $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        **headers,
     )
 
     ninja.rule(
         "cpp_ee_as",
         description="cpp $in",
-        command=f"{COMPILE_CXX_RULE} $cflags -S -o $out.s && {ee_as} && {strip}",
+        command=f"{COMPILE_CXX_RULE} $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        **headers,
     )
 
     # The same with SN's compiler, for EA's libraries.
@@ -424,13 +432,15 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     ninja.rule(
         "cc_sn_ee_as",
         description="cc (sn) $in",
-        command=no_sn if not sn_gcc else f"{sn_gcc} {SN_FLAGS} $in $cflags -S -o $out.s && {ee_as} && {strip}",
+        command=no_sn if not sn_gcc else f"{sn_gcc} {SN_FLAGS} $in $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        **headers,
     )
 
     ninja.rule(
         "cpp_sn_ee_as",
         description="cpp (sn) $in",
-        command=no_sn if not sn_gcc else f"{sn_gcc} -xc++ {SN_FLAGS} {COMMON_CXXFLAGS} $in $cflags -S -o $out.s && {ee_as} && {strip}",
+        command=no_sn if not sn_gcc else f"{sn_gcc} -xc++ {SN_FLAGS} {COMMON_CXXFLAGS} $in $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        **headers,
     )
 
     ninja.rule(

@@ -15,7 +15,7 @@ retail's, and turns the entries into offsets from the start of the function.
     python3 tools/check_jumptables.py <unit> <symbol>    one function
     add --list to print every table that was compared, with its case range
 
-Run after `python3 configure.py -c --objects && ninja` (it reads obj/current; delete that first if a header changed). Exits
+Run after `python3 configure.py -c --objects && ninja` (it reads obj/current). Exits
 non-zero if a fully matching function has a wrong table.
 
 What it can't detect:

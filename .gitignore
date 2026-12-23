@@ -8,6 +8,7 @@ permuter_settings.toml
 *.ninja
 .ninja_lock
 .ninja_log
+.ninja_deps
 compile_commands.json
 
 # clangd

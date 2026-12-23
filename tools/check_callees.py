@@ -13,7 +13,7 @@ those that none of these have:
     python3 tools/check_callees.py <unit> [...]    only these units (e.g. sound/bxaudio)
     python3 tools/check_callees.py --vtables       also the names that only fill a vtable slot
 
-Run after `python3 configure.py -c --objects && ninja`. Delete obj/current first if a header changed: ninja doesn't track headers.
+Run after `python3 configure.py -c --objects && ninja`.
 Prints one line per symbol the code uses, with its units, and exits non-zero if there is any. A name that is only in a
 vtable (a virtual function declared in a header under a placeholder name) is counted but isn't an error.
 """

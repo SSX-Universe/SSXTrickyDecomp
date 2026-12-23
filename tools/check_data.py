@@ -12,7 +12,7 @@ that the C++ object itself defines, this compares the compiled bytes with retail
     python3 tools/check_data.py                 every unit
     python3 tools/check_data.py <unit> [...]    only these units (e.g. sound/bxaudio)
 
-Run after `python3 configure.py -c --objects && ninja` (it reads obj/current; delete that first if a header changed).
+Run after `python3 configure.py -c --objects && ninja` (it reads obj/current).
 Exits non-zero if a matching function has a wrong value. Partials are only listed, because their rows may be paired wrongly.
 What can't be decided is listed under "check by hand"; a partial's references with no counterpart are only counted.
 
