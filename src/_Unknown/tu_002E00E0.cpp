@@ -202,7 +202,7 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* p
         upip.sustainstart = sustainstart;
         upip.sustainend = sustainend;
         upip.voice = voice;
-        upip.cpu = D_00350FB8.Unknown1DF;
+        upip.cpu = D_00350FB8.cputypes;
         psmv->pups->restorefn = 0;
         psmv->pups->priority = 0xF0;
         psmv->pups->requester = requester;

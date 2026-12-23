@@ -8,9 +8,9 @@ INCLUDE_ASM("snd/ps2/snddrv_tail", SNDDRV_getmastervoice__Fi);
 #ifdef SKIP_ASM
 int SNDDRV_getmastervoice(int voice)
 {
-    SoundChannel* chan;
-    voice += D_00350FB8.voicesspu;
-    voice += D_00350FB8.voicesiopcpu;
+    CHANPUB* chan;
+    voice += D_00350FB8.sso.set.voicesspu;
+    voice += D_00350FB8.sso.set.voicesiopcpu;
     chan = &D_00350FB8.chan[voice];
     return chan->masterchan == -1 ? voice : chan->masterchan;
 }
@@ -20,8 +20,8 @@ INCLUDE_ASM("snd/ps2/snddrv_tail", SNDDRV_getsamplechan__Fi);
 #ifdef SKIP_ASM
 int SNDDRV_getsamplechan(int voice)
 {
-    int index = voice + D_00350FB8.voicesspu + D_00350FB8.voicesiopcpu;
-    SoundChannel* channel;
+    int index = voice + D_00350FB8.sso.set.voicesspu + D_00350FB8.sso.set.voicesiopcpu;
+    CHANPUB* channel;
     int master;
     short* member;
     int slot;
@@ -72,13 +72,14 @@ INCLUDE_ASM("snd/ps2/snddrv_tail", SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFO
 int SNDPLATFORM_packetplay(int chan, int voice, int timemult, int pad2, int lowpasscutoff, int highpasscutoff,
                            SNDSAMPLEFORMAT* format, void** ptsdata)
 {
-    SoundChannel* channel = &D_00350FB8.chan[voice];
+    CHANPUB* channel = &D_00350FB8.chan[voice];
     int i;
 
     if (!(channel->rendermode & 8)) {
         if (channel->rendermode & 4) {
             for (i = 0; i < channel->numchan; i++) {
-                MIX_playinit(channel->voices[i] - (D_00350FB8.voicesspu + D_00350FB8.voicesiopcpu), format->samplerep,
+                MIX_playinit(channel->voices[i] - (D_00350FB8.sso.set.voicesspu + D_00350FB8.sso.set.voicesiopcpu),
+                             format->samplerep,
                              0, 0, ptsdata[i], channel->numchan, channel->frames, -1, -1, i);
             }
             SNDPLATFORM_setpitch(channel->voices[0]);
@@ -89,7 +90,7 @@ int SNDPLATFORM_packetplay(int chan, int voice, int timemult, int pad2, int lowp
             SNDPLATFORM_lowpass(channel->voices[0], lowpasscutoff);
             SNDPLATFORM_highpass(channel->voices[0], highpasscutoff);
             for (i = 0; i < channel->numchan; i++) {
-                MIX_play(channel->voices[i] - (D_00350FB8.voicesspu + D_00350FB8.voicesiopcpu));
+                MIX_play(channel->voices[i] - (D_00350FB8.sso.set.voicesspu + D_00350FB8.sso.set.voicesiopcpu));
             }
         }
     }

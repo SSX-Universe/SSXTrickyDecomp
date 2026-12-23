@@ -6,7 +6,7 @@ INCLUDE_ASM("snd/cmn/sbvalid", SNDBANKI_valid);
 
 int SNDBANKI_valid(int bank)
 {
-    if (bank < 0 || bank >= D_00350FB8.maxbanks) {
+    if (bank < 0 || bank >= D_00350FB8.sso.set.maxbanks) {
         return -8;
     }
     if (D_00350FB8.banklist[bank].phdr != 0) {

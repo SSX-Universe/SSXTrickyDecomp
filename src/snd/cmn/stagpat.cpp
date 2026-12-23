@@ -15,7 +15,7 @@ int SNDBANKI_findfreekey()
         D_00351390++;
     }
     for (int i = 0; i < D_00350FB8.voicestotal; i++) {
-        SoundChannel* chan = &D_00350FB8.chan[i];
+        CHANPUB* chan = &D_00350FB8.chan[i];
         if (chan->status != 0 && chan->patchkey == D_00351390) {
             return SNDBANKI_findfreekey();
         }
@@ -50,7 +50,7 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
         SNDPLATFORM_getvoicerange(rendermode, &first, &end);
         int voice = SNDVOICEI_alloc(patch->numchan, patch->priority, &handle, first, end);
         if (voice >= 0) {
-            SoundChannel* chan = &D_00350FB8.chan[voice];
+            CHANPUB* chan = &D_00350FB8.chan[voice];
             int pan = patch->pan;
             if (patch->randpan != 0) {
                 pan += randrange(patch->randpan);
@@ -156,7 +156,7 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int bhandle, int patnum, 
     SNDIPATCHHEADER header;
     int handles[12];
     int count = 0;
-    SoundChannel* chan = 0;
+    CHANPUB* chan = 0;
     int result = -9;
     int randomized = 0;
     int detune = 0;

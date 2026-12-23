@@ -1,6 +1,8 @@
 #ifndef SND_H
 #define SND_H
 
+#include "sndsysopts.h"
+
 // EA's sound library (SND), plain C. Prototypes are added as decompiled code needs them.
 #ifdef __cplusplus
 extern "C" {
@@ -40,33 +42,6 @@ struct SNDSTREAMSTATUS {
     /* 0x0 */ int outstandingrequests; // zero while there is no current request
     /* 0x4 */ int currentrequest;
     /* 0x8 */ int timebuffered;
-};
-
-// The sound library's set-up block (0x002CFEB0 fills it with the defaults, 0x002D0080 applies it). Field names are
-// SSX 3's SNDSYSOPTS where the values line up; the offsets are from the asm and differ from SSX 3's. Size 0x110 as
-// far as known (the frame of its one user).
-struct SNDSYSOPTS {
-    /* 0x00 */ char Unknown00[0x26];
-    /* 0x26 */ unsigned short outputrate;
-    /* 0x28 */ unsigned short outputrateiopcpu;
-    /* 0x2A */ unsigned char voicesmaincpu;
-    /* 0x2B */ unsigned char voicesiopcpu;
-    /* 0x2C */ unsigned char voicesspu;
-    /* 0x2D */ char Unknown2D[6];
-    /* 0x33 */ unsigned char loadiopmodules;
-    /* 0x34 */ char Unknown34;
-    /* 0x35 */ unsigned char resamplequality;
-    /* 0x36 */ unsigned char iopcpuresamplequality;
-    /* 0x37 */ char Unknown37[4];
-    /* 0x3B */ unsigned char outputchannels;
-    /* 0x3C */ char Unknown3C;
-    /* 0x3D */ unsigned char outputspdifmode;
-    /* 0x3E */ char Unknown3E;
-    /* 0x3F */ unsigned char numrendermodes;
-    /* 0x40 */ unsigned short rendermode[6];
-    /* 0x4C */ char Unknown4C[0xF8 - 0x4C];
-    /* 0xF8 */ void (*Callback)(void);
-    /* 0xFC */ char UnknownFC[0x14];
 };
 
 void func_002CFEB0(struct SNDSYSOPTS* options); // fills options with the library's current settings

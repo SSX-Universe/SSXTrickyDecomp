@@ -11,7 +11,7 @@ int SNDpitchbend(int handle, int bend)
 {
     int voice;
     int key;
-    SoundChannel* chan;
+    CHANPUB* chan;
 
     voice = SNDVOICEI_get(handle);
     if (voice >= 0) {

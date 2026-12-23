@@ -49,12 +49,12 @@ int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
     int handle;
 
     func_002D0908();
-    for (handle = 0; handle < D_00350FB8.maxstreams; handle++) {
+    for (handle = 0; handle < D_00350FB8.sso.set.maxstreams; handle++) {
         if (D_00358C38[handle] == 0) {
             break;
         }
     }
-    if (handle == D_00350FB8.maxstreams) {
+    if (handle == D_00350FB8.sso.set.maxstreams) {
         func_002D0938();
         return -9;
     }
@@ -80,7 +80,7 @@ int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_start);
 #ifdef SKIP_ASM
-// 84.6%, see doc/problematic_functions.md
+// 84.8%, see doc/problematic_functions.md
 // Sets a voice up for the channel's packets and starts it, trying each render mode until one plays.
 // Returns the sound's handle, or a negative error.
 int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, SNDPLAYOPTS* options)
@@ -125,7 +125,7 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
         } else {
             pc->shandle = handle;
             pc->masterpacketchan = SNDPKTPLAYI_gethighchannel(voice, format->channels);
-            SoundChannel* chan = &D_00350FB8.chan[voice];
+            CHANPUB* chan = &D_00350FB8.chan[voice];
             chan->builtinazimuth = 0;
             chan->azimuth = options->azimuth;
             chan->bhandle = -1;
@@ -181,14 +181,16 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_submit);
 #ifdef SKIP_ASM
-// 66.4%, see doc/problematic_functions.md
+// 61.9%, see doc/problematic_functions.md
 // Queues a packet. Returns its handle, or -13 when the queue is full.
 int SNDPKTPLAY_submit(int chan, SNDPACKET* packet)
 {
     SNDPACKETCHAN* pc = D_00358C38[chan];
-    int handle = -13;
+    int handle;
 
-    if (pc->outstandingpackets[0] < pc->maxpackets - 1) {
+    if (pc->outstandingpackets[0] >= pc->maxpackets - 1) {
+        handle = -13;
+    } else {
         SNDPACKETENTRY* pe = &pc->pe[pc->submitpacket];
         pe->numframes = packet->numframes;
         pe->continuation = packet->continuation;

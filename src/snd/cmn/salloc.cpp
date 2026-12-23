@@ -27,7 +27,7 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
     int i;
     int found = 0;
     int result = -9;
-    SoundChannel* chan;
+    CHANPUB* chan;
     int voice;
     int best;
     unsigned int oldest;
@@ -125,7 +125,7 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
 INCLUDE_ASM("snd/cmn/salloc", SNDVOICEI_free__Fi);
 #ifdef SKIP_ASM
 // 96.1%, see doc/problematic_functions.md
-static inline void freechannel(SoundChannel* chan)
+static inline void freechannel(CHANPUB* chan)
 {
     chan->status = 0;
     chan->patchkey = 0;
@@ -137,14 +137,14 @@ static inline void freechannel(SoundChannel* chan)
 // until the others have gone.
 void SNDVOICEI_free(int voice)
 {
-    SoundChannel* chan = &D_00350FB8.chan[voice];
+    CHANPUB* chan = &D_00350FB8.chan[voice];
     int patchkey = chan->patchkey;
     int count = 0;
     int master = -1;
 
     if (patchkey != 0) {
         for (int i = 0; i < D_00350FB8.voicestotal; i++) {
-            SoundChannel* other = &D_00350FB8.chan[i];
+            CHANPUB* other = &D_00350FB8.chan[i];
             if (other->patchkey == patchkey && other->handle >= 0 && other->status != 0) {
                 count++;
                 if (other->ismaster) {
@@ -181,7 +181,7 @@ int SNDVOICEI_get(int handle)
     if (handle < 0 || (voice = handle & 0xFF) >= D_00350FB8.voicestotal) {
         return -8;
     }
-    SoundChannel* chan = &D_00350FB8.chan[voice];
+    CHANPUB* chan = &D_00350FB8.chan[voice];
     if (chan->status == 0 || chan->handle != handle) {
         voice = -8;
     }

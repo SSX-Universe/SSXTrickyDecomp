@@ -21,7 +21,7 @@ void MIX_sethighpass(int voice, int cutoff)
             func_002E3E08(psmv->phps);
             SFILTER_add(&psmv->filterhead, &psmv->phps->sfn);
         }
-        func_002E4238(psmv->phps, cutoff, D_00350FB8.outputrate);
+        func_002E4238(psmv->phps, cutoff, D_00350FB8.sso.set.outputrate);
     } else if (psmv->phps != 0) {
         SFILTER_remove(&psmv->filterhead, &psmv->phps->sfn);
         SNDMEMI_free(psmv->phps);

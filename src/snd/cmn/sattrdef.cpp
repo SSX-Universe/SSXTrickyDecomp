@@ -37,11 +37,11 @@ INCLUDE_ASM("snd/cmn/sattrdef", SNDI_calcfxlevel);
 // Works out a channel's effect levels on one bus from its patch and programmed levels and the bus's own.
 void SNDI_calcfxlevel(int bus, int voice)
 {
-    SoundChannel* chan = &D_00350FB8.chan[voice];
+    CHANPUB* chan = &D_00350FB8.chan[voice];
     int level = chan->Unknown5C[bus] * chan->progfxlevel[bus];
 
     chan->Unknown5E[bus] = level * D_00350FB8.fxbus[bus].Unknown04 >> 14;
-    if (D_00350FB8.Unknown37 != 0) {
+    if (D_00350FB8.sso.set.routemaincpufxtoiopcpu != 0) {
         chan->Unknown5F[bus] = level * D_00350FB8.fxbus[bus].Unknown06 >> 14;
     } else {
         chan->Unknown5F[bus] = level * D_00350FB8.fxbus[bus].Unknown05 >> 14;

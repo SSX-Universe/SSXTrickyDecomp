@@ -1,0 +1,68 @@
+#ifndef SNDSYSOPTS_H
+#define SNDSYSOPTS_H
+
+// The sound library's set-up values: func_002CFEB0 fills them with the defaults, func_002D0080 applies them. Type and
+// member names from EA's PSP debug info (SNDSYSOPTS), lined up by offset and use; the rest stays Unknown.
+
+// The settings.
+struct SNDSYSSET {
+    /* 0x00 */ char Unknown00[4];
+    /* 0x04 */ unsigned short maxbanks;
+    /* 0x06 */ unsigned short outputrate;
+    /* 0x08 */ unsigned short outputrateiopcpu;
+    /* 0x0A */ unsigned char voicesmaincpu;
+    /* 0x0B */ unsigned char voicesiopcpu;
+    /* 0x0C */ unsigned char voicesspu;
+    /* 0x0D */ char Unknown0D[5];
+    /* 0x12 */ unsigned char Unknown12;
+    /* 0x13 */ unsigned char loadiopmodules;
+    /* 0x14 */ unsigned char Unknown14;
+    /* 0x15 */ unsigned char resamplequality;
+    /* 0x16 */ unsigned char iopcpuresamplequality;
+    /* 0x17 */ unsigned char routemaincpufxtoiopcpu; // the mixer's effect send goes to the IOP
+    /* 0x18 */ char Unknown18[2];
+    /* 0x1A */ unsigned char maxstreams;
+    /* 0x1B */ unsigned char outputchannels;
+    /* 0x1C */ unsigned char outputlfe;
+    /* 0x1D */ unsigned char outputspdifmode;
+    /* 0x1E */ unsigned char dtsquality;
+    /* 0x1F */ unsigned char numrendermodes;
+    /* 0x20 */ unsigned short rendermode[6];
+    /* 0x2C */ char Unknown2C[8];
+    /* 0x34 */ unsigned int fastramaddr;
+    /* 0x38 */ int fastramsize;
+    /* 0x3C */ char* iopmodulepath;
+    /* 0x40 */ unsigned short virtualspkrcfg3d[6][6]; // speaker azimuths, by output channel count - 1
+    /* 0x88 */ char Unknown88[0x48];
+};
+
+// The output capabilities.
+struct SNDSYSCAP {
+    /* 0x00 */ unsigned short outputratemin;
+    /* 0x02 */ unsigned short outputratemax;
+    /* 0x04 */ unsigned char outputchannelsmin;
+    /* 0x05 */ unsigned char outputchannelsmax;
+    /* 0x06 */ unsigned char voicesmaincpumax;
+    /* 0x07 */ unsigned char voicesiopcpumax;
+    /* 0x08 */ unsigned char voicesspumax;
+    /* 0x09 */ char Unknown09[3];
+    /* 0x0C */ unsigned char Unknown0C;
+    /* 0x0D */ char Unknown0D[6];
+    /* 0x13 */ unsigned char numrendermodes;
+    /* 0x14 */ unsigned short rendermode[6];
+};
+
+// The callbacks.
+struct SNDSYSVEC {
+    /* 0x00 */ char Unknown00[8];
+    /* 0x08 */ void (*abortmsg)(void);
+    /* 0x0C */ char Unknown0C[0xC];
+};
+
+struct SNDSYSOPTS {
+    /* 0x00 */ struct SNDSYSCAP cap;
+    /* 0x20 */ struct SNDSYSSET set;
+    /* 0xF0 */ struct SNDSYSVEC vec;
+};
+
+#endif /* SNDSYSOPTS_H */

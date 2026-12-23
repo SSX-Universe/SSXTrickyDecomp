@@ -26,27 +26,27 @@ void func_002D6618(void)
         int after;
         int total;
 
-        if (D_00350FB8.outputchannels == 1) {
+        if (D_00350FB8.sso.set.outputchannels == 1) {
             D_00351398[az][0] = 127;
         } else {
-            for (i = 0; i < D_00350FB8.outputchannels; i++) {
+            for (i = 0; i < D_00350FB8.sso.set.outputchannels; i++) {
                 D_00351398[az][i] = 0;
             }
-            unsigned short* cfg = D_00350FB8.virtualspkrcfg3d[D_00350FB8.outputchannels - 1];
+            unsigned short* cfg = D_00350FB8.sso.set.virtualspkrcfg3d[D_00350FB8.sso.set.outputchannels - 1];
             if (angle <= cfg[0]) {
                 after = cfg[0] - angle;
-                before = angle + 0x10000 - cfg[D_00350FB8.outputchannels - 1];
+                before = angle + 0x10000 - cfg[D_00350FB8.sso.set.outputchannels - 1];
                 total = after + before;
                 D_00351398[az][0] = func_002D65F0(before * 127 / total);
-                D_00351398[az][D_00350FB8.outputchannels - 1] = func_002D65F0(after * 127 / total);
-            } else if (angle >= cfg[D_00350FB8.outputchannels - 1]) {
-                before = angle - cfg[D_00350FB8.outputchannels - 1];
+                D_00351398[az][D_00350FB8.sso.set.outputchannels - 1] = func_002D65F0(after * 127 / total);
+            } else if (angle >= cfg[D_00350FB8.sso.set.outputchannels - 1]) {
+                before = angle - cfg[D_00350FB8.sso.set.outputchannels - 1];
                 after = cfg[0] + 0x10000 - angle;
                 total = after + before;
                 D_00351398[az][0] = func_002D65F0(before * 127 / total);
-                D_00351398[az][D_00350FB8.outputchannels - 1] = func_002D65F0(after * 127 / total);
+                D_00351398[az][D_00350FB8.sso.set.outputchannels - 1] = func_002D65F0(after * 127 / total);
             } else {
-                for (i = 0; i < D_00350FB8.outputchannels; i++) {
+                for (i = 0; i < D_00350FB8.sso.set.outputchannels; i++) {
                     if (angle >= cfg[i] && angle <= cfg[i + 1]) {
                         before = angle - cfg[i];
                         after = cfg[i + 1] - angle;
@@ -68,7 +68,7 @@ void func_002D68A8(int azimuth, short* volumes)
 {
     int step = (azimuth & 0xFFFF) >> 8;
 
-    for (int i = 0; i < D_00350FB8.outputchannels; i++) {
+    for (int i = 0; i < D_00350FB8.sso.set.outputchannels; i++) {
         volumes[i] = D_00351398[step][i] * 0x102;
     }
 }

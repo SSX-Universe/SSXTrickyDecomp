@@ -46,26 +46,26 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
 {
     SNDSYSOPTS options;
     func_002CFEB0(&options);
-    options.Callback = func_00225FA0;
-    options.outputrate = 36000;
-    options.loadiopmodules = 0;
-    options.resamplequality = 50;
-    options.outputrateiopcpu = 24000;
-    options.iopcpuresamplequality = 50;
+    options.vec.abortmsg = func_00225FA0;
+    options.set.outputrate = 36000;
+    options.set.loadiopmodules = 0;
+    options.set.resamplequality = 50;
+    options.set.outputrateiopcpu = 24000;
+    options.set.iopcpuresamplequality = 50;
     switch (mode) {
     case keSOUNDDEF_MODE_Num:
         if (mMode == 1) {
             return keSOUNDMANAGER_SETMODE_RESTART;
         }
-        options.voicesmaincpu = 16;
-        options.voicesiopcpu = 8;
-        options.voicesspu = 24;
-        options.outputchannels = 4;
-        options.numrendermodes = mode;
-        options.rendermode[0] = 0x28;
-        options.rendermode[1] = 0x120;
-        options.rendermode[2] = 0x24;
-        options.outputspdifmode = 2;
+        options.set.voicesmaincpu = 16;
+        options.set.voicesiopcpu = 8;
+        options.set.voicesspu = 24;
+        options.set.outputchannels = 4;
+        options.set.numrendermodes = mode;
+        options.set.rendermode[0] = 0x28;
+        options.set.rendermode[1] = 0x120;
+        options.set.rendermode[2] = 0x24;
+        options.set.outputspdifmode = 2;
         SNDSYS_linkdtsencoder();
         mMode = 2;
         break;
@@ -73,18 +73,18 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
         if (mMode == mode) {
             return keSOUNDMANAGER_SETMODE_RESTART;
         }
-        options.voicesmaincpu = 16;
-        options.voicesiopcpu = 8;
-        options.voicesspu = 48;
-        options.outputspdifmode = 1;
-        options.outputchannels = mode;
-        options.numrendermodes = 6;
-        options.rendermode[0] = 0x48;
-        options.rendermode[1] = 0x140;
-        options.rendermode[2] = 0x44;
-        options.rendermode[3] = 0x28;
-        options.rendermode[4] = 0x120;
-        options.rendermode[5] = 0x24;
+        options.set.voicesmaincpu = 16;
+        options.set.voicesiopcpu = 8;
+        options.set.voicesspu = 48;
+        options.set.outputspdifmode = 1;
+        options.set.outputchannels = mode;
+        options.set.numrendermodes = 6;
+        options.set.rendermode[0] = 0x48;
+        options.set.rendermode[1] = 0x140;
+        options.set.rendermode[2] = 0x44;
+        options.set.rendermode[3] = 0x28;
+        options.set.rendermode[4] = 0x120;
+        options.set.rendermode[5] = 0x24;
         mMode = 1;
         break;
     case keSOUNDDEF_MODE_MONO:
@@ -92,15 +92,15 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
         if (mMode == 2) {
             return keSOUNDMANAGER_SETMODE_RESTART;
         }
-        options.voicesmaincpu = 16;
-        options.voicesiopcpu = 8;
-        options.voicesspu = 48;
-        options.outputspdifmode = 1;
-        options.outputchannels = 2;
-        options.numrendermodes = 3;
-        options.rendermode[0] = 0x28;
-        options.rendermode[1] = 0x120;
-        options.rendermode[2] = 0x24;
+        options.set.voicesmaincpu = 16;
+        options.set.voicesiopcpu = 8;
+        options.set.voicesspu = 48;
+        options.set.outputspdifmode = 1;
+        options.set.outputchannels = 2;
+        options.set.numrendermodes = 3;
+        options.set.rendermode[0] = 0x28;
+        options.set.rendermode[1] = 0x120;
+        options.set.rendermode[2] = 0x24;
         mMode = 1;
         break;
     }

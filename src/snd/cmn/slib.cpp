@@ -10,7 +10,7 @@ INCLUDE_ASM("snd/cmn/slib", iSNDcalcvol__Fi);
 // A channel's volume: the patch, programmed, envelope and master volumes, then the volume LFO and the volume table.
 void iSNDcalcvol(int channel)
 {
-    SoundChannel* chan = &D_00350FB8.chan[channel];
+    CHANPUB* chan = &D_00350FB8.chan[channel];
 
     chan->finalvol = chan->builtinvol * (chan->programmedVol >> 16) * (chan->envvol >> 16) * D_00350FB8.mastervol /
                      (127 * 127 * 127);

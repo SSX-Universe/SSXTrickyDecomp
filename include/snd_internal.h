@@ -3,6 +3,7 @@
 
 #include "smath64.h"
 #include "snd2.h"
+#include "sndsysopts.h"
 
 struct BANKVER5 {
     /* 0x00 */ char Unknown00[6];
@@ -12,7 +13,7 @@ struct BANKVER5 {
     /* 0x14 */ int patch[1];
 };
 
-struct BankEntry {
+struct BANKLIST {
     /* 0x00 */ BANKVER5* phdr;
     /* 0x04 */ char Unknown04[8];
     /* 0x0C */ signed char locked;
@@ -64,7 +65,7 @@ struct SNDFXBUS {
     /* 0xC */ int Unknown0C; // the reverb feedback
 };
 
-struct SoundChannel {
+struct CHANPUB {
     /* 0x00 */ int handle;
     /* 0x04 */ short voices[6];
     /* 0x10 */ short patnum;
@@ -121,97 +122,40 @@ struct SoundChannel {
     /* 0x86 */ unsigned short finalpitch; // detunepitch * progpitch >> 12
 };
 
-// The settings block (SSX 3's SNDSYSOPTS.set); SoundGlobals' members from 0x20 name its fields.
-struct SNDSYSSET {
-    /* 0x00 */ char Unknown00[4];
-    /* 0x04 */ unsigned short maxbanks;
-    /* 0x06 */ unsigned short outputrate;
-    /* 0x08 */ unsigned short outputrateiopcpu;
-    /* 0x0A */ unsigned char voicesmaincpu;
-    /* 0x0B */ unsigned char voicesiopcpu;
-    /* 0x0C */ unsigned char voicesspu;
-    /* 0x0D */ char Unknown0D[8];
-    /* 0x15 */ unsigned char resamplequality;
-    /* 0x16 */ unsigned char iopcpuresamplequality;
-    /* 0x17 */ char Unknown17[3];
-    /* 0x1A */ unsigned char maxstreams;
-    /* 0x1B */ unsigned char outputchannels;
-    /* 0x1C */ unsigned char outputlfe;
-    /* 0x1D */ unsigned char outputspdifmode;
-    /* 0x1E */ unsigned char dtsquality;
-    /* 0x1F */ char Unknown1F[0x34 - 0x1F];
-    /* 0x34 */ unsigned int fastramaddr;
-    /* 0x38 */ int fastramsize;
-    /* 0x3C */ char Unknown3C[0xD0 - 0x3C];
-};
-
-struct SoundGlobals {
-    // The output capabilities (SSX 3's SNDSYSCAP).
-    /* 0x000 */ unsigned short outputratemin;
-    /* 0x002 */ unsigned short outputratemax;
-    /* 0x004 */ unsigned char outputchannelsmin;
-    /* 0x005 */ unsigned char outputchannelsmax;
-    /* 0x006 */ unsigned char voicesmaincpumax;
-    /* 0x007 */ unsigned char voicesiopcpumax;
-    /* 0x008 */ unsigned char voicesspumax;
-    /* 0x009 */ char Unknown09[3];
-    /* 0x00C */ unsigned char Unknown0C;
-    /* 0x00D */ char Unknown0D[6];
-    /* 0x013 */ unsigned char capnumrendermodes;
-    /* 0x014 */ unsigned short caprendermode[6];
-    // The settings, up to 0xF0: a SNDSYSSET as a whole.
-    /* 0x020 */ char Unknown20[4];
-    /* 0x024 */ unsigned short maxbanks;
-    /* 0x026 */ unsigned short outputrate;
-    /* 0x028 */ unsigned short outputrateiopcpu;
-    /* 0x02A */ unsigned char voicesmaincpu;
-    /* 0x02B */ unsigned char voicesiopcpu;
-    /* 0x02C */ unsigned char voicesspu;
-    /* 0x02D */ char Unknown2D[0x32 - 0x2D];
-    /* 0x032 */ unsigned char Unknown32;
-    /* 0x033 */ unsigned char loadiopmodules;
-    /* 0x034 */ unsigned char Unknown34;
-    /* 0x035 */ unsigned char resamplequality;
-    /* 0x036 */ unsigned char iopcpuresamplequality;
-    /* 0x037 */ unsigned char Unknown37; // the mixer's effect send goes to the IOP; picks which of a bus's levels SNDI_calcfxlevel uses
-    /* 0x038 */ char Unknown38[2];
-    /* 0x03A */ unsigned char maxstreams;
-    /* 0x03B */ unsigned char outputchannels;
-    /* 0x03C */ unsigned char outputlfe;
-    /* 0x03D */ unsigned char outputspdifmode;
-    /* 0x03E */ unsigned char dtsquality;
-    /* 0x03F */ unsigned char numrendermodes;
-    /* 0x040 */ unsigned short rendermode[6];
-    /* 0x04C */ char Unknown4C[0x54 - 0x4C];
-    /* 0x054 */ unsigned int fastramaddr;
-    /* 0x058 */ int fastramsize;
-    /* 0x05C */ char* iopmodulepath;
-    /* 0x060 */ unsigned short virtualspkrcfg3d[6][6]; // speaker azimuths, by output channel count - 1
-    /* 0x0A8 */ char UnknownA8[0x108 - 0xA8];
+// The library's globals. Names from the PSP debug info, lined up by offset and use; the volatile members are volatile
+// there too.
+struct SNDGLOBALSTATE {
+    /* 0x000 */ SNDSYSOPTS sso;
     /* 0x108 */ SNDSYSSET prevset; // the settings before the last change
     /* 0x1D8 */ signed char installed;
     /* 0x1D9 */ signed char mastervol;
-    /* 0x1DA */ char Unknown1DA;
-    /* 0x1DB */ volatile unsigned char incritical; // shared with the sound thread
+    /* 0x1DA */ unsigned char Unknown1DA; // set while the timer service runs
+    /* 0x1DB */ volatile unsigned char incritical;
     /* 0x1DC */ signed char numserverclients100hz;
     /* 0x1DD */ signed char numserverclients;
-    /* 0x1DE */ char Unknown1DE;
-    /* 0x1DF */ unsigned char Unknown1DF; // the CPU byte the mixer's decoders and resampler get
+    /* 0x1DE */ signed char numuserdataclients;
+    /* 0x1DF */ unsigned char cputypes; // what the mixer's decoders and resampler get
     /* 0x1E0 */ short voicestotal;
     /* 0x1E2 */ char Unknown1E2[2];
-    /* 0x1E4 */ volatile unsigned int audiotick; // counts the 100 Hz server's runs; shared with the sound thread
+    /* 0x1E4 */ volatile unsigned int audiotick; // counts the 100 Hz server's runs
     /* 0x1E8 */ char Unknown1E8[4];
     /* 0x1EC */ void (*serverclient100hz[6])(void);
     /* 0x204 */ void (*serverclient[6])(void);
-    /* 0x21C */ char Unknown21C[0x240 - 0x21C];
-    /* 0x240 */ SoundChannel* chan;
-    /* 0x244 */ BankEntry* banklist;
+    /* 0x21C */ void (*userdataclient[4])(void* info);
+    /* 0x22C */ char Unknown22C[4];
+    /* 0x230 */ int (*bankremove)(int handle);
+    /* 0x234 */ int (*midirestore)(void);
+    /* 0x238 */ char Unknown238[4];
+    /* 0x23C */ int (*streamrestore)(void);
+    /* 0x240 */ CHANPUB* chan;
+    /* 0x244 */ BANKLIST* banklist;
     /* 0x248 */ SNDFXBUS fxbus[1];
     /* 0x258 */ SNDMEMSTATE* mm;
     /* 0x25C */ unsigned short srcchancfg3d[6][6]; // azimuths of a sound's channels, by channel count - 1
     /* 0x2A4 */ void (*profileenter)(void); // the sound thread calls these around each frame, when set
     /* 0x2A8 */ void (*profileleave)(void);
-    /* 0x2AC */ volatile unsigned int servertick; // shared with the sound thread
+    /* 0x2AC */ volatile unsigned int servertick; // counts the timer service's runs
+    /* 0x2B0 */ volatile short currenttimerhz; // the rate servertick counts at
 };
 
 // One timbre of a patch, as SNDI_parsetimbre unpacks its tags.
@@ -323,18 +267,17 @@ struct SNDPACKETENTRY {
     /* 0x08 */ void* psamples[6];
 };
 
-// A packet player's channel. Shared with the interrupt thread: the volatile members are the ones its side
-// (SNDPKTPLAYI_get, SNDPKTPLAYI_freeframes, SNDPKTPLAYI_voicetopackethandle) reads or writes.
+// A packet player's channel. Names from the PSP debug info; the volatile members are volatile there too.
 struct SNDPACKETCHAN {
     /* 0x00 */ volatile int shandle; // the bank sound playing the channel
-    /* 0x04 */ int lastpackethandle;
+    /* 0x04 */ volatile int lastpackethandle;
     /* 0x08 */ volatile short playpacket[6];
     /* 0x14 */ volatile short outstandingpackets[6];
     /* 0x20 */ volatile short maxpackets;
     /* 0x22 */ volatile signed char masterpacketchan;
     /* 0x23 */ unsigned char Unknown23; // cleared once the master channel has taken the last packet
     /* 0x24 */ volatile short releasepacket;
-    /* 0x26 */ short submitpacket;
+    /* 0x26 */ volatile short submitpacket;
     /* 0x28 */ volatile unsigned int totalframes;
     /* 0x2C */ volatile unsigned int outstandingframes;
     /* 0x30 */ void* pplatformmem;
@@ -346,7 +289,7 @@ struct SNDPACKETCHAN {
     /* 0x5C */ SNDPACKETENTRY pe[1];
 };
 
-extern SoundGlobals D_00350FB8;
+extern SNDGLOBALSTATE D_00350FB8;
 extern SNDPACKETCHAN* D_00358C38[]; // the packet players' channels
 extern int D_00351270;              // the count in the high bytes of the last handle given out
 extern short D_00351278[];          // the channels SNDVOICEI_alloc has picked so far
