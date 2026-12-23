@@ -11,7 +11,7 @@
 class tFE3DFont;
 
 int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale); // the width of a text
-void func_0019D3F0(int font, const char* text, float scale, float x, float y);       // draws a text
+void func_0019D3F0(tFE3DFont* font, const char* text, float scale, float x, float y, ...); // draws a text
 void func_0014EED0(void* record, float x, float y, int arg, float scaleX, float scaleY);
 char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
 
@@ -81,7 +81,6 @@ public:
 
 INCLUDE_ASM("ui/mockupeditor", func_001D3BB0__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D3BB0()
 {
     strcpy(Name, "");
@@ -94,19 +93,19 @@ void cUnknown1D3BB0::func_001D3BB0()
     TextId = -1;
     strcpy(Text, "");
     Record = -1;
-    Field = 0;
     ScaleX = 0.0f;
     ScaleY = 0.0f;
+    Field = 0;
 }
 #endif
 
 INCLUDE_ASM("ui/mockupeditor", func_001D3C00__14cUnknown1D3BB0i);
 #ifdef SKIP_ASM
-// 84%, see doc/problematic_functions.md
+// 97%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D3C00(int selected)
 {
     D_00337C58->Unknown724->func_001E9458(0x13);
-    D_00337FE8 = Colour;
+    D_00337FE8.func_0014EEE8(Colour);
     float alpha = 1.0f;
     if (++D_0033F010 > 40) {
         D_0033F010 = 0;
@@ -141,7 +140,7 @@ void cUnknown1D3BB0::func_001D3C00(int selected)
             offset = -(width * 0.5f);
             break;
         }
-        func_0019D3F0(Font, text, Scale, X + offset, Y);
+        func_0019D3F0(reinterpret_cast<tFE3DFont*>(Font), text, Scale, X + offset, Y);
     }
 }
 #endif
@@ -343,12 +342,11 @@ void cUnknown1D42F0::func_001D42F0()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D4338__14cUnknown1D42F0);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 void cUnknown1D42F0::func_001D4338()
 {
     if (Count > 0 && Visible) {
         D_00337FE8.A = 1.0f;
-        func_0019D3F0(D_00337C58->Unknown60, "PRESS START TO EXIT MOCKUP EDITOR", 0.82f, 18.0f, 445.0f);
+        func_0019D3F0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60), "PRESS START TO EXIT MOCKUP EDITOR", 0.82f, 18.0f, 445.0f);
         for (int i = 0; i < Count; i++) {
             if (Current == i) {
                 Items[i].func_001D3C00(1);
@@ -586,31 +584,15 @@ void cUnknown1D42F0::func_001D4D78()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D4DE8__14cUnknown1D42F0i);
 #ifdef SKIP_ASM
-// 14%, see doc/problematic_functions.md
+// 96%, see doc/problematic_functions.md
 void cUnknown1D42F0::func_001D4DE8(int page)
 {
     if (page == 0) {
-        tARGB colour;
-        colour.A = 1.0f;
-        colour.R = 1.0f;
-        colour.G = 1.0f;
-        colour.B = 1.0f;
-        func_001D4660("test text", "tuvwxyz", D_00337C58->Unknown60, 50.0f, 50.0f, 1.0f, colour, 0);
-        colour.A = 1.0f;
-        colour.R = 0.953f;
-        colour.G = 0.729f;
-        colour.B = 0.106f;
-        func_001D4660("test2", "SHOWOFF STATS", D_00337C58->Unknown5C, 70.0f, 150.0f, 1.3f, colour, 0);
-        colour.A = 1.0f;
-        colour.R = 1.0f;
-        colour.G = 1.0f;
-        colour.B = 1.0f;
-        func_001D4538("string ID", 0x1E4, D_00337C58->Unknown60, 70.0f, 200.0f, 1.0f, colour, 0);
-        colour.A = 1.0f;
-        colour.R = 1.0f;
-        colour.G = 1.0f;
-        colour.B = 1.0f;
-        func_001D4410("texture", 0x2E, 30.0f, 300.0f, 1.2f, 1.2f, colour, 0);
+        func_001D4660("test text", "tuvwxyz", D_00337C58->Unknown60, 50.0f, 50.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+        func_001D4660("test2", "SHOWOFF STATS", D_00337C58->Unknown5C, 70.0f, 150.0f, 1.3f,
+                      tARGB(1.0f, 0.953f, 0.729f, 0.106f), 0);
+        func_001D4538("string ID", 0x1E4, D_00337C58->Unknown60, 70.0f, 200.0f, 1.0f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
+        func_001D4410("texture", 0x2E, 30.0f, 300.0f, 1.2f, 1.2f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 0);
     }
 }
 #endif

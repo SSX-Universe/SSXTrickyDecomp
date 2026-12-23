@@ -252,7 +252,6 @@ void cPS2GraphicsMan::Init()
 
 INCLUDE_ASM("render/ps2graphicsman", Purge__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 97%, see doc/problematic_functions.md
 void cPS2GraphicsMan::Purge()
 {
     delete[] BlendedMats;

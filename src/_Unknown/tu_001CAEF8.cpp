@@ -1,10 +1,9 @@
 #include "common.h"
+#include "shape.h"
 #include "bx/appman.h"
 #include "filesys.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
-
-const SHAPE* func_002C2528(const void* file, const char* name); // finds a shape in a shape file
 
 // A particle texture: its shape's name and how it is loaded.
 struct tParticleTexture {
@@ -23,12 +22,11 @@ public:
 
 INCLUDE_ASM("_Unknown/tu_001CAEF8", __14cUnknown1CAEF8);
 #ifdef SKIP_ASM
-// 97%, see doc/problematic_functions.md
 cUnknown1CAEF8::cUnknown1CAEF8()
 {
     void* file = REAL__loadfileadr_("data/textures/particle.ssh", 0x10);
     for (int i = 0; i < 38; i++) {
-        const SHAPE* shape = func_002C2528(file, D_0033EDF0[i].Name);
+        const SHAPE* shape = SHAPE_locatez(file, D_0033EDF0[i].Name);
         if (shape == 0) {
             Textures[i] = 0;
         } else {

@@ -32,7 +32,6 @@ void cAnimFrame::update(float time)
 
 INCLUDE_ASM("object/keyframeanim", update__14cMeshAnimFramef);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // The matrix of a position and three angles (radians).
 static inline void setFrameMatrix(t4Matrix& matrix, const t4Vector& position, const t3Vector& angles)
 {
