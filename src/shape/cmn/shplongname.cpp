@@ -25,5 +25,14 @@ char* SHAPE_longname(const SHAPE* shape)
 }
 #endif
 
-// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("shape/cmn/shplongname", func_002C2660);
+#ifdef SKIP_ASM
+// The number of images in a shape file. Hand-written: GCC would load the count in the delay slot of the return.
+int func_002C2660(const void* file)
+{
+    int count;
+    __asm__ volatile("lw %0, 0x8(%1)\n" : "=r"(count) : "r"(file));
+    return count;
+}
+#endif
