@@ -329,7 +329,7 @@ class cPS2GraphicsMan : public cGraphicsMan {
 public:
     virtual void Init();                                       // slot 1
     virtual void Purge();                                      // slot 2
-    virtual void* func_001EA068();                             // slot 3
+    virtual cBezierMan* func_001EA068();                       // slot 3: the patch manager
     virtual bool SetDisplayMode(int mode);                     // slot 4
     virtual int SetDisplayMode(int width, int height, int colourBits, int zBits); // slot 5
     virtual int GetDisplayMode(int width, int height, int colourBits, int zBits); // slot 6

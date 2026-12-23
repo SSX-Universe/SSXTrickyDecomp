@@ -1,6 +1,7 @@
 #include "math/eamath.h"
 #include "common.h"
 #include "render/bxps2tex.h"
+#include "render/ps2bezierman.h"
 #include "string.h"
 #include "sort.h"
 #include "eekernel.h"
@@ -1553,6 +1554,612 @@ void cPS2DrawStateMan::func_001C5B78(int depthTest, int alphaTest, int context, 
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C5C88__16cPS2DrawStateManiiiRPUl);
+#ifdef SKIP_ASM
+// 51.7%, see doc/problematic_functions.md
+// The patch shaders' VU1 programs (DMA chains).
+extern char D_0030F960[], D_003110F0[], D_00312AF0[], D_00314620[];
+extern char D_00319E30[], D_0031C260[], D_0031C790[], D_00318080[];
+
+// Descriptive name. Adds count vectors to the packet, two doublewords each.
+static inline void addVectors(unsigned long*& packet, const void* vectors, int count)
+{
+    const unsigned long* from = reinterpret_cast<const unsigned long*>(vectors);
+    while (count--) {
+        *packet++ = *from++;
+        *packet++ = *from++;
+    }
+}
+
+// Adds what a patch shader needs to the packet. Stage 0 calls its VU1 program and sends the clip matrix with the
+// shader's constants, stage 1 sends the matrix again for another view, stage 2 only calls the microprogram (8 and 9).
+void cPS2DrawStateMan::func_001C5C88(int shader, int stage, int microprogram, unsigned long*& packet)
+{
+    tDeferViewState& view = ViewStates[CurrentUnknown1C];
+    const unsigned long* constants = reinterpret_cast<const unsigned long*>(&view);
+    switch (shader) {
+    case 0:
+        break;
+    case 3:
+        switch (stage) {
+        case 0: {
+            unsigned long* p = packet;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_0030F960)) << 32) | 0x50000000;
+            p[0] = 0;
+            p[1] = 0x1000000C;
+            p[2] = 0;
+            p[3] = 0;
+            p[4] = 0x6C2D000000000000;
+            p[5] = constants[16];
+            p[6] = constants[17];
+            p[7] = constants[18];
+            p[8] = constants[19];
+            p[9] = constants[20];
+            p[10] = constants[21];
+            p[11] = constants[22];
+            p[12] = constants[23];
+            p[13] = constants[24];
+            p[14] = constants[25];
+            p[15] = constants[26];
+            p[16] = constants[27];
+            int* scale = reinterpret_cast<int*>(&p[17]);
+            scale[0] = 128;
+            scale[1] = 128;
+            scale[2] = 128;
+            scale[3] = 128;
+            p[19] = 0x302E400000008000;
+            p[20] = 0x412;
+            p[21] = 0x312E400000008000;
+            p[22] = 0x412;
+            p[23] = 0x302EC00000008000;
+            p[24] = 0x412;
+            p[25] = 0x312EC00000008000;
+            p[26] = 0x412;
+            packet = p + 27;
+            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(D_00337C58->Unknown724->func_001EA068());
+            unsigned long* q = packet;
+            *q++ = (static_cast<unsigned long>(bezier->Unknown534[0]) << 32) | 0x30000022;
+            q[0] = 0;
+            packet = q + 1;
+            break;
+        }
+        case 1: {
+            unsigned long* p = packet;
+            *p++ = 0x10000007;
+            p[0] = 0;
+            p[1] = 0;
+            p[2] = 0x6C06000000000000;
+            p[3] = constants[16];
+            p[4] = constants[17];
+            p[5] = constants[18];
+            p[6] = constants[19];
+            p[7] = constants[20];
+            p[8] = constants[21];
+            p[9] = constants[22];
+            p[10] = constants[23];
+            p[11] = constants[24];
+            p[12] = constants[25];
+            p[13] = constants[26];
+            p[14] = constants[27];
+            packet = p + 15;
+            break;
+        }
+        case 2:
+            break;
+        }
+        break;
+    case 2:
+        switch (stage) {
+        case 0: {
+            unsigned long* p = packet;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_003110F0)) << 32) | 0x50000000;
+            p[0] = 0;
+            p[1] = 0x1000000C;
+            p[2] = 0;
+            p[3] = 0;
+            p[4] = 0x6C41000000000000;
+            p[5] = constants[16];
+            p[6] = constants[17];
+            p[7] = constants[18];
+            p[8] = constants[19];
+            p[9] = constants[20];
+            p[10] = constants[21];
+            p[11] = constants[22];
+            p[12] = constants[23];
+            p[13] = constants[24];
+            p[14] = constants[25];
+            p[15] = constants[26];
+            p[16] = constants[27];
+            int* scale = reinterpret_cast<int*>(&p[17]);
+            scale[0] = 128;
+            scale[1] = 128;
+            scale[2] = 128;
+            scale[3] = 128;
+            p[19] = 0x302E400000008000;
+            p[20] = 0x412;
+            p[21] = 0x312E400000008000;
+            p[22] = 0x412;
+            p[23] = 0x302EC00000008000;
+            p[24] = 0x412;
+            p[25] = 0x312EC00000008000;
+            p[26] = 0x412;
+            packet = p + 27;
+            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(D_00337C58->Unknown724->func_001EA068());
+            unsigned long* q = packet;
+            *q++ = (static_cast<unsigned long>(bezier->Unknown534[1]) << 32) | 0x30000036;
+            q[0] = 0;
+            packet = q + 1;
+            break;
+        }
+        case 1: {
+            unsigned long* p = packet;
+            *p++ = 0x10000007;
+            p[0] = 0;
+            p[1] = 0;
+            p[2] = 0x6C06000000000000;
+            p[3] = constants[16];
+            p[4] = constants[17];
+            p[5] = constants[18];
+            p[6] = constants[19];
+            p[7] = constants[20];
+            p[8] = constants[21];
+            p[9] = constants[22];
+            p[10] = constants[23];
+            p[11] = constants[24];
+            p[12] = constants[25];
+            p[13] = constants[26];
+            p[14] = constants[27];
+            packet = p + 15;
+            break;
+        }
+        case 2:
+            break;
+        }
+        break;
+    case 1:
+        switch (stage) {
+        case 0: {
+            unsigned long* p = packet;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00312AF0)) << 32) | 0x50000000;
+            p[0] = 0;
+            p[1] = 0x1000000C;
+            p[2] = 0;
+            p[3] = 0;
+            p[4] = 0x6C5D000000000000;
+            p[5] = constants[16];
+            p[6] = constants[17];
+            p[7] = constants[18];
+            p[8] = constants[19];
+            p[9] = constants[20];
+            p[10] = constants[21];
+            p[11] = constants[22];
+            p[12] = constants[23];
+            p[13] = constants[24];
+            p[14] = constants[25];
+            p[15] = constants[26];
+            p[16] = constants[27];
+            int* scale = reinterpret_cast<int*>(&p[17]);
+            scale[0] = 128;
+            scale[1] = 128;
+            scale[2] = 128;
+            scale[3] = 128;
+            p[19] = 0x302E400000008000;
+            p[20] = 0x412;
+            p[21] = 0x312E400000008000;
+            p[22] = 0x412;
+            p[23] = 0x302EC00000008000;
+            p[24] = 0x412;
+            p[25] = 0x312EC00000008000;
+            p[26] = 0x412;
+            packet = p + 27;
+            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(D_00337C58->Unknown724->func_001EA068());
+            unsigned long* q = packet;
+            *q++ = (static_cast<unsigned long>(bezier->Unknown534[2]) << 32) | 0x30000052;
+            q[0] = 0;
+            packet = q + 1;
+            break;
+        }
+        case 1: {
+            unsigned long* p = packet;
+            *p++ = 0x10000007;
+            p[0] = 0;
+            p[1] = 0;
+            p[2] = 0x6C06000000000000;
+            p[3] = constants[16];
+            p[4] = constants[17];
+            p[5] = constants[18];
+            p[6] = constants[19];
+            p[7] = constants[20];
+            p[8] = constants[21];
+            p[9] = constants[22];
+            p[10] = constants[23];
+            p[11] = constants[24];
+            p[12] = constants[25];
+            p[13] = constants[26];
+            p[14] = constants[27];
+            packet = p + 15;
+            break;
+        }
+        case 2:
+            break;
+        }
+        break;
+    case 4:
+        switch (stage) {
+        case 0: {
+            unsigned long* p = packet;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00314620)) << 32) | 0x50000000;
+            p[0] = 0;
+            p[1] = 0x1000000C;
+            p[2] = 0;
+            p[3] = 0;
+            p[4] = 0x6C41000000000000;
+            p[5] = constants[16];
+            p[6] = constants[17];
+            p[7] = constants[18];
+            p[8] = constants[19];
+            p[9] = constants[20];
+            p[10] = constants[21];
+            p[11] = constants[22];
+            p[12] = constants[23];
+            p[13] = constants[24];
+            p[14] = constants[25];
+            p[15] = constants[26];
+            p[16] = constants[27];
+            int* scale = reinterpret_cast<int*>(&p[17]);
+            scale[0] = 128;
+            scale[1] = 128;
+            scale[2] = 128;
+            scale[3] = 128;
+            p[19] = 0x302E400000008000;
+            p[20] = 0x412;
+            p[21] = 0x312E400000008000;
+            p[22] = 0x412;
+            p[23] = 0x302EC00000008000;
+            p[24] = 0x412;
+            p[25] = 0x312EC00000008000;
+            p[26] = 0x412;
+            packet = p + 27;
+            cPS2BezierMan* bezier = static_cast<cPS2BezierMan*>(D_00337C58->Unknown724->func_001EA068());
+            unsigned long* q = packet;
+            *q++ = (static_cast<unsigned long>(bezier->Unknown534[3]) << 32) | 0x30000036;
+            q[0] = 0;
+            packet = q + 1;
+            break;
+        }
+        case 1: {
+            unsigned long* p = packet;
+            *p++ = 0x10000007;
+            p[0] = 0;
+            p[1] = 0;
+            p[2] = 0x6C06000000000000;
+            p[3] = constants[16];
+            p[4] = constants[17];
+            p[5] = constants[18];
+            p[6] = constants[19];
+            p[7] = constants[20];
+            p[8] = constants[21];
+            p[9] = constants[22];
+            p[10] = constants[23];
+            p[11] = constants[24];
+            p[12] = constants[25];
+            p[13] = constants[26];
+            p[14] = constants[27];
+            packet = p + 15;
+            break;
+        }
+        case 2:
+            break;
+        }
+        break;
+    case 5:
+        switch (stage) {
+        case 0: {
+            unsigned long* p = packet;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00319E30)) << 32) | 0x50000000;
+            p[0] = 0;
+            p[1] = 0x10000007;
+            p[2] = 0;
+            p[3] = 0;
+            p[4] = 0x6C06000000000000;
+            p[5] = constants[16];
+            p[6] = constants[17];
+            p[7] = constants[18];
+            p[8] = constants[19];
+            p[9] = constants[20];
+            p[10] = constants[21];
+            p[11] = constants[22];
+            p[12] = constants[23];
+            p[13] = constants[24];
+            p[14] = constants[25];
+            p[15] = constants[26];
+            p[16] = constants[27];
+            p[17] = 0x10000004;
+            p[18] = 0;
+            p[19] = 0;
+            p[20] = 0x6C0103C800000000;
+            p[21] = 0x302EC00000008000;
+            p[22] = 0x412;
+            p[23] = 0;
+            p[24] = 0x6C0103E400000000;
+            p[25] = 0x302EC00000008000;
+            p[26] = 0x412;
+            packet = p + 27;
+            break;
+        }
+        case 1: {
+            unsigned long* p = packet;
+            *p++ = 0x10000007;
+            p[0] = 0;
+            p[1] = 0;
+            p[2] = 0x6C06000000000000;
+            p[3] = constants[16];
+            p[4] = constants[17];
+            p[5] = constants[18];
+            p[6] = constants[19];
+            p[7] = constants[20];
+            p[8] = constants[21];
+            p[9] = constants[22];
+            p[10] = constants[23];
+            p[11] = constants[24];
+            p[12] = constants[25];
+            p[13] = constants[26];
+            p[14] = constants[27];
+            packet = p + 15;
+            break;
+        }
+        case 2:
+            break;
+        }
+        break;
+    case 6:
+        switch (stage) {
+        case 0: {
+            unsigned long* p = packet;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_0031C260)) << 32) | 0x50000000;
+            float x = view.ViewProj.Rows[0].Vector.X;
+            p[0] = 0;
+            p[1] = 0x10000008;
+            p[2] = 0;
+            p[3] = 0;
+            p[4] = 0x6C07000000000000;
+            packet = p + 5;
+            float y = view.ViewProj.Rows[1].Vector.Y;
+            addVectors(packet, &view.WorldClip, 4);
+            t4Vector scale = view.ScreenScale;
+            scale.Vector.Z *= 0.0625f;
+            addVectors(packet, &scale, 1);
+            t4Vector offset = view.ScreenOffset;
+            offset.Vector.Z *= 0.0625f;
+            addVectors(packet, &offset, 1);
+            t4Vector projection(x, y, 0.0f, 0.0f);
+            addVectors(packet, &projection, 1);
+            break;
+        }
+        case 1: {
+            unsigned long* p = packet;
+            *p++ = 0x10000008;
+            float x = view.ViewProj.Rows[0].Vector.X;
+            p[0] = 0;
+            p[1] = 0;
+            p[2] = 0x6C07000000000000;
+            packet = p + 3;
+            float y = view.ViewProj.Rows[1].Vector.Y;
+            addVectors(packet, &view.WorldClip, 4);
+            t4Vector scale = view.ScreenScale;
+            scale.Vector.Z *= 0.0625f;
+            addVectors(packet, &scale, 1);
+            t4Vector offset = view.ScreenOffset;
+            offset.Vector.Z *= 0.0625f;
+            addVectors(packet, &offset, 1);
+            t4Vector projection(x, y, 0.0f, 0.0f);
+            addVectors(packet, &projection, 1);
+            break;
+        }
+        case 2:
+            break;
+        }
+        break;
+    case 7:
+        switch (stage) {
+        case 0: {
+            unsigned long* p = packet;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_0031C790)) << 32) | 0x50000000;
+            float x = view.ViewProj.Rows[0].Vector.X;
+            p[0] = 0;
+            p[1] = 0x10000008;
+            p[2] = 0;
+            p[3] = 0;
+            p[4] = 0x6C07000000000000;
+            packet = p + 5;
+            float y = view.ViewProj.Rows[1].Vector.Y;
+            addVectors(packet, &view.WorldClip, 4);
+            t4Vector scale = view.ScreenScale;
+            scale.Vector.Z *= 0.0625f;
+            addVectors(packet, &scale, 1);
+            t4Vector offset = view.ScreenOffset;
+            offset.Vector.Z *= 0.0625f;
+            addVectors(packet, &offset, 1);
+            t4Vector projection(x, y, 0.0f, 0.0f);
+            addVectors(packet, &projection, 1);
+            break;
+        }
+        case 1: {
+            unsigned long* p = packet;
+            *p++ = 0x10000008;
+            float x = view.ViewProj.Rows[0].Vector.X;
+            p[0] = 0;
+            p[1] = 0;
+            p[2] = 0x6C07000000000000;
+            packet = p + 3;
+            float y = view.ViewProj.Rows[1].Vector.Y;
+            addVectors(packet, &view.WorldClip, 4);
+            t4Vector scale = view.ScreenScale;
+            scale.Vector.Z *= 0.0625f;
+            addVectors(packet, &scale, 1);
+            t4Vector offset = view.ScreenOffset;
+            offset.Vector.Z *= 0.0625f;
+            addVectors(packet, &offset, 1);
+            t4Vector projection(x, y, 0.0f, 0.0f);
+            addVectors(packet, &projection, 1);
+            break;
+        }
+        case 2:
+            break;
+        }
+        break;
+    case 8:
+        switch (stage) {
+        case 0: {
+            unsigned long* p = packet;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00318080)) << 32) | 0x50000000;
+            p[0] = 0;
+            p[1] = 0x10000007;
+            p[2] = 0;
+            p[3] = 0;
+            p[4] = 0x6C06000000000000;
+            p[5] = constants[16];
+            p[6] = constants[17];
+            p[7] = constants[18];
+            p[8] = constants[19];
+            p[9] = constants[20];
+            p[10] = constants[21];
+            p[11] = constants[22];
+            p[12] = constants[23];
+            p[13] = constants[24];
+            p[14] = constants[25];
+            p[15] = constants[26];
+            p[16] = constants[27];
+            p[17] = 0x10000004;
+            p[18] = 0;
+            p[19] = 0;
+            p[20] = 0x6C0103C800000000;
+            p[21] = 0x300EC00000008000;
+            p[22] = 0x412;
+            p[23] = 0;
+            p[24] = 0x6C0103E400000000;
+            p[25] = 0x300EC00000008000;
+            p[26] = 0x412;
+            p[27] = 0x10000005;
+            p[28] = 0;
+            p[29] = 0;
+            p[30] = 0x6C04039200000000;
+            p[31] = 0x312E400000008000;
+            p[32] = 0x412;
+            packet = p + 33;
+            view.World.transpose();
+            t4Matrix world = view.World;
+            const unsigned long* rows = reinterpret_cast<const unsigned long*>(&world);
+            unsigned long* q = packet;
+            *q++ = rows[0];
+            q[0] = rows[1];
+            q[1] = rows[2];
+            q[2] = rows[3];
+            q[3] = rows[4];
+            q[4] = rows[5];
+            packet = q + 5;
+            if (microprogram) {
+                unsigned long* q = packet;
+                *q++ = (static_cast<unsigned long>(static_cast<unsigned int>(microprogram)) << 32) | 0x50000000;
+                q[0] = 0;
+                packet = q + 1;
+            }
+            break;
+        }
+        case 1: {
+            unsigned long* p = packet;
+            *p++ = 0x10000007;
+            p[0] = 0;
+            p[1] = 0;
+            p[2] = 0x6C06000000000000;
+            p[3] = constants[16];
+            p[4] = constants[17];
+            p[5] = constants[18];
+            p[6] = constants[19];
+            p[7] = constants[20];
+            p[8] = constants[21];
+            p[9] = constants[22];
+            p[10] = constants[23];
+            p[11] = constants[24];
+            p[12] = constants[25];
+            p[13] = constants[26];
+            p[14] = constants[27];
+            p[15] = 0x10000005;
+            p[16] = 0;
+            p[17] = 0;
+            p[18] = 0x6C04039200000000;
+            p[19] = 0x312E400000008000;
+            p[20] = 0x412;
+            packet = p + 21;
+            view.World.transpose();
+            t4Matrix world = view.World;
+            const unsigned long* rows = reinterpret_cast<const unsigned long*>(&world);
+            unsigned long* q = packet;
+            *q++ = rows[0];
+            q[0] = rows[1];
+            q[1] = rows[2];
+            q[2] = rows[3];
+            q[3] = rows[4];
+            q[4] = rows[5];
+            packet = q + 5;
+            if (microprogram) {
+                unsigned long* q = packet;
+                *q++ = (static_cast<unsigned long>(static_cast<unsigned int>(microprogram)) << 32) | 0x50000000;
+                q[0] = 0;
+                packet = q + 1;
+            }
+            break;
+        }
+        case 2:
+            if (microprogram) {
+                unsigned long* q = packet;
+                *q++ = (static_cast<unsigned long>(static_cast<unsigned int>(microprogram)) << 32) | 0x50000000;
+                q[0] = 0;
+                packet = q + 1;
+            }
+            break;
+        }
+        break;
+    case 9:
+        switch (stage) {
+        case 0: {
+            unsigned long* p = packet;
+            *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_00318080)) << 32) | 0x50000000;
+            p[0] = 0;
+            p[1] = 0x10000004;
+            p[2] = 0;
+            p[3] = 0;
+            p[4] = 0x6C0103C800000000;
+            p[5] = 0x300EC00000008000;
+            p[6] = 0x412;
+            p[7] = 0;
+            p[8] = 0x6C0103E400000000;
+            p[9] = 0x300EC00000008000;
+            p[10] = 0x412;
+            packet = p + 11;
+            if (microprogram) {
+                unsigned long* q = packet;
+                *q++ = (static_cast<unsigned long>(static_cast<unsigned int>(microprogram)) << 32) | 0x50000000;
+                q[0] = 0;
+                packet = q + 1;
+            }
+            break;
+        }
+        case 1:
+        case 2:
+            if (microprogram) {
+                unsigned long* q = packet;
+                *q++ = (static_cast<unsigned long>(static_cast<unsigned int>(microprogram)) << 32) | 0x50000000;
+                q[0] = 0;
+                packet = q + 1;
+            }
+            break;
+        }
+        break;
+    case 10:
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C6F98__FPC13tPS2DrawStateT0);
 #ifdef SKIP_ASM

@@ -3442,7 +3442,7 @@ void cPS2GraphicsMan::SetViewportWindow(const tViewportWindow& window)
 
 INCLUDE_ASM("render/ps2graphicsman", func_001EA068__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-void* cPS2GraphicsMan::func_001EA068()
+cBezierMan* cPS2GraphicsMan::func_001EA068()
 {
     return mBezierMan;
 }
