@@ -157,7 +157,7 @@ void CDeci2CopydataCommDriver::func_002B7530(tDeci2Header* header, int size, int
 INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B7550__24CDeci2CopydataCommDriverP12tDeci2Packet);
 #ifdef SKIP_ASM
 // See doc/problematic_functions.md: retail also reserves room for a packet on the stack.
-// Reads one packet of a fixed size into the caller's buffer. Nothing in retail calls it.
+// Reads one packet of a fixed size into the caller's buffer. func_002B7D30 calls it.
 int CDeci2CopydataCommDriver::func_002B7550(tDeci2Packet* packet)
 {
     return func_002B7718(packet, sizeof(tDeci2Packet));
