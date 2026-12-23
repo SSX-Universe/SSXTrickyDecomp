@@ -83,6 +83,7 @@ public:
     /* 0x00 */ char Unknown00[0x10];
     // vtable pointer at 0x10
     virtual ~cGraphicsMan();
+    static cPS2GraphicsMan* construct(); // makes the PS2 graphics manager
 };
 
 // The window of the current viewport in whole pixels.
