@@ -799,9 +799,9 @@ INCLUDE_ASM("sound/crowdsys", func_002215A8__FP20cBankMonitorInstancei);
 // The same code as cBankMonitorInstance::func_0021E7E0 again.
 void func_002215A8(cBankMonitorInstance* instance, int bend)
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     SNDpitchbend(instance->mHandle, bend);
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif
 

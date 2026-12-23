@@ -16,11 +16,6 @@ struct tDeci2Header {
     /* 0x08 */ int Unknown08;
 };
 
-// Descriptive name: what func_002B7550 reads. Only its size is known, from the length retail passes.
-struct tDeci2Packet {
-    /* 0x000 */ char Data[0x4D8];
-};
-
 // descriptive name
 // The link's state, shared with DeciHandler, which Sony's Deci2 code calls while the driver runs. A member is volatile when
 // both sides use it.

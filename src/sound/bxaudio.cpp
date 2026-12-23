@@ -3937,9 +3937,9 @@ INCLUDE_ASM("sound/bxaudio", func_0021E7E0__20cBankMonitorInstancei);
 #ifdef SKIP_ASM
 void cBankMonitorInstance::func_0021E7E0(int bend)
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     SNDpitchbend(mHandle, bend);
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif
 

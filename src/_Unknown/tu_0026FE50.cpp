@@ -4,6 +4,7 @@
 #include "fe/fe3dscene.h"
 // This one adds the static initialiser retail has.
 #include "ui/overlaydefaults.h"
+#include "ui/uilistops.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0026FE50", func_0026FE50__FP5cListUi);

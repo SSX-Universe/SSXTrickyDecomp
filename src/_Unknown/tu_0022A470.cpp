@@ -84,7 +84,7 @@ int cWorldSound::ResolveAudioFile()
     for (int i = 0; i < NumInstances; i++, audio++) {
         audio->Data = reinterpret_cast<tInstanceAudioData*>(file + reinterpret_cast<int>(audio->Data));
         audio->Instance = reinterpret_cast<tInstanceRecord*>(
-            D_00346488.func_002550C8(reinterpret_cast<unsigned int>(audio->Instance)));
+            D_00346488.Resolver.func_002550C8(reinterpret_cast<unsigned int>(audio->Instance)));
         if (audio->Instance) {
             audio->Instance->Audio = audio;
         }

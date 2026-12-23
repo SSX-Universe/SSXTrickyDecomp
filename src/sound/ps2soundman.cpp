@@ -306,7 +306,7 @@ void cPS2SoundManager::FreeBlock(tSoundBlock* block)
     block->state = 0;
     mUnusedHead = block->mId;
     if (!mLoadLimited) {
-        func_002D0A80(-1, mMainMemHighAddr);
+        SNDmemlimits(-1, mMainMemHighAddr);
     }
 }
 #endif

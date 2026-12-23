@@ -36,25 +36,25 @@ bool cBankMonitorInstance::DonePlaying()
 {
     switch (mMonitorType) {
     case MONITOR_BANK: {
-        func_002D0908();
+        SNDSYS_entercritical();
         bool over = SNDover(mHandle) != 0;
-        func_002D0938();
+        SNDSYS_leavecritical();
         return over;
     }
     case MONITOR_MIDI: {
-        func_002D0908();
+        SNDSYS_entercritical();
         int status = SNDseqstatus(mHandle);
-        func_002D0938();
+        SNDSYS_leavecritical();
         return status == 2 || status < 0;
     }
     case MONITOR_STREAM: {
         SNDREQUESTSTATUS status;
-        func_002D0908();
+        SNDSYS_entercritical();
         if (SNDSTRM_requeststatus(mHandle, &status) >= 0) {
-            func_002D0938();
+            SNDSYS_leavecritical();
             return status.state == 3;
         }
-        func_002D0938();
+        SNDSYS_leavecritical();
         return true;
     }
     }
@@ -195,14 +195,14 @@ void cBankMonitorInstance::PosUpdate(int azimuth, int elevation)
     mLastAzimuth = azimuth;
     switch (mMonitorType) {
     case MONITOR_BANK:
-        func_002D0908();
+        SNDSYS_entercritical();
         SND3dpos(mHandle, azimuth, elevation);
-        func_002D0938();
+        SNDSYS_leavecritical();
         break;
     case MONITOR_MIDI:
-        func_002D0908();
+        SNDSYS_entercritical();
         SNDMIDI_azimuth(mHandle, azimuth);
-        func_002D0938();
+        SNDSYS_leavecritical();
         break;
     case MONITOR_STREAM:
         mStream->Set3DPosition(azimuth, elevation);
@@ -224,14 +224,14 @@ void cBankMonitorInstance::PitchUpdate(int Pitch)
     mLastPitch = Pitch;
     switch (mMonitorType) {
     case MONITOR_BANK:
-        func_002D0908();
+        SNDSYS_entercritical();
         SNDpitchmult(mHandle, Pitch);
-        func_002D0938();
+        SNDSYS_leavecritical();
         break;
     case MONITOR_MIDI:
-        func_002D0908();
+        SNDSYS_entercritical();
         SNDMIDI_pitchmult(mHandle, Pitch);
-        func_002D0938();
+        SNDSYS_leavecritical();
         break;
     case MONITOR_STREAM:
         mStream->SetPitch(Pitch);
@@ -258,13 +258,13 @@ void cBankMonitorInstance::VolUpdate(int Vol)
             return;
         }
         mLastVolume = Vol;
-        func_002D0908();
+        SNDSYS_entercritical();
         if (requested == -1) {
             SNDstop(mHandle);
         } else {
             SNDvol(mHandle, Vol);
         }
-        func_002D0938();
+        SNDSYS_leavecritical();
         return;
     case MONITOR_MIDI: // MIDI sequence
         if (mVolMultiplier >= 0.0f) {
@@ -276,13 +276,13 @@ void cBankMonitorInstance::VolUpdate(int Vol)
             return;
         }
         mLastVolume = Vol;
-        func_002D0908();
+        SNDSYS_entercritical();
         if (requested == -1) {
             SNDseqstop(mHandle);
         } else {
             SNDseqvol(mHandle, Vol);
         }
-        func_002D0938();
+        SNDSYS_leavecritical();
         return;
     case MONITOR_STREAM: // stream
         if (mVolMultiplier >= 0.0f) {
@@ -318,14 +318,14 @@ void cBankMonitorInstance::StopSound()
     mFading = 1;
     switch (mMonitorType) {
     case MONITOR_BANK: // bank
-        func_002D0908();
+        SNDSYS_entercritical();
         SNDautovol(mHandle, 25, -1);
-        func_002D0938();
+        SNDSYS_leavecritical();
         break;
     case MONITOR_MIDI: // MIDI sequence
-        func_002D0908();
+        SNDSYS_entercritical();
         SNDseqautovol(mHandle, 25, -1);
-        func_002D0938();
+        SNDSYS_leavecritical();
         break;
     }
 }
@@ -342,18 +342,18 @@ void cBankMonitorInstance::RestartSound(cBankMonitor* monitor)
         monitor->OPTS_Open();
         monitor->OPTS_VolControl(mVolControl);
         monitor->OPTS_Vol(0);
-        func_002D0908();
-        mHandle = func_002D1718(mRestartBank, mRestartPatch, monitor->OPTS_Current());
-        func_002D0938();
+        SNDSYS_entercritical();
+        mHandle = SNDBANK_play(mRestartBank, mRestartPatch, monitor->OPTS_Current());
+        SNDSYS_leavecritical();
         monitor->OPTS_Close();
         break;
     case MONITOR_MIDI:
         monitor->OPTS_Open();
         monitor->OPTS_VolControl(mVolControl);
         monitor->OPTS_Vol(0);
-        func_002D0908();
+        SNDSYS_entercritical();
         mHandle = SNDMIDI_play(monitor->OPTS_Current(), mRestartData, mRestartPatch, -1);
-        func_002D0938();
+        SNDSYS_leavecritical();
         monitor->OPTS_Close();
         break;
     case MONITOR_STREAM: // streams are not restarted
@@ -397,9 +397,9 @@ void cBankMonitorInstance::Update3D(cBankMonitor* monitor, float delta)
     int vol = 0;
     if (mMonitorType == MONITOR_STREAM) {
         SNDREQUESTSTATUS status;
-        func_002D0908();
+        SNDSYS_entercritical();
         int result = SNDSTRM_requeststatus(mHandle, &status);
-        func_002D0938();
+        SNDSYS_leavecritical();
         if (result <= 0 && status.state != 2) {
             return;
         }
@@ -493,22 +493,22 @@ void cBankMonitorInstance::Fade(float time, int volume, bool stopAtEnd)
     }
     switch (mMonitorType) {
     case MONITOR_BANK:
-        func_002D0908();
+        SNDSYS_entercritical();
         if (time != 0.0f) {
             SNDautovol(mHandle, static_cast<int>(time * 100.0f), volume);
         } else {
             SNDvol(mHandle, volume);
         }
-        func_002D0938();
+        SNDSYS_leavecritical();
         break;
     case MONITOR_MIDI:
-        func_002D0908();
+        SNDSYS_entercritical();
         if (time != 0.0f) {
             SNDseqautovol(mHandle, static_cast<int>(time * 100.0f), volume);
         } else {
             SNDseqvol(mHandle, volume);
         }
-        func_002D0938();
+        SNDSYS_leavecritical();
         break;
     case MONITOR_STREAM:
         if (mFading) {

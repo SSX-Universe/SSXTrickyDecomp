@@ -511,9 +511,9 @@ INCLUDE_ASM("sound/streamsys", STREAM_IsRequestedDequeued__10cStreamSysi);
 bool cStreamSys::STREAM_IsRequestedDequeued(int request)
 {
     SNDREQUESTSTATUS status;
-    func_002D0908();
+    SNDSYS_entercritical();
     int result = SNDSTRM_requeststatus(request, &status);
-    func_002D0938();
+    SNDSYS_leavecritical();
     bool done = false;
     if (status.state == 3 || result < 0) {
         done = true;
@@ -528,9 +528,9 @@ INCLUDE_ASM("sound/streamsys", STREAM_IsRequestedPlaying__10cStreamSysi);
 bool cStreamSys::STREAM_IsRequestedPlaying(int request)
 {
     SNDREQUESTSTATUS status;
-    func_002D0908();
+    SNDSYS_entercritical();
     int result = SNDSTRM_requeststatus(request, &status);
-    func_002D0938();
+    SNDSYS_leavecritical();
     return status.state == 2 && result >= 0;
 }
 #endif
