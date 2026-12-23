@@ -82,7 +82,7 @@ public:
     virtual int func_0013B7D0();
     virtual void func_0013B7C8();
     virtual void func_0013B7C0();
-    virtual void func_0013B7B8();
+    virtual int func_0013B7B8();
     virtual void func_0013B7B0();
     virtual void func_0013B7A0();
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
