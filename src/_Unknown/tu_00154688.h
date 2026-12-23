@@ -2,6 +2,7 @@
 #define UNKNOWN_TU_00154688_H
 
 // The trick information at 0x514 in cLessonMan. Both classes have size 0x28.
+class cFont;
 class cLessonRiderLink;
 
 class cTrickInfo {
@@ -12,9 +13,9 @@ public:
     virtual void func_001550E0(float* x, int index, float y);
     virtual float func_00154E20(cLessonRiderLink* link);
     virtual void func_00154B18(cLessonRiderLink* link, float arg0, float arg1);
-    void func_001550F0(int value);
+    void func_001550F0(cFont* font);
 
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ cFont* Font; // descriptive name
     /* 0x04 */ int Unknown04;
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;

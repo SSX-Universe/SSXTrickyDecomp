@@ -1,18 +1,45 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "_Unknown/tu_00154688.h"
+#include "ai/ai.h"
+#include "input/input.h"
+#include "render/font.h"
+#include "stdio.h"
+#include "string.h"
 #include "ui/overlayman.h"
 
 // descriptive name
 struct tTrickInfoEntry {
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ char Character;
     /* 0x04 */ float Unknown04;
     /* 0x08 */ int OffsetX;
     /* 0x0C */ int OffsetY;
     /* 0x10 */ int Advance;
     /* 0x14 */ int RecordIndex;
 };
-extern tTrickInfoEntry D_0031E0F0[];
+extern tTrickInfoEntry D_0031E0F0[12]; // the characters that are drawn as pictures
+
+// descriptive name: how a trick is done
+struct tTrickKeys {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ unsigned int Unknown04; // half turns of its rail part in bits 4-7
+    /* 0x08 */ short Spins;   // descriptive names: full turns and half turns, below zero the other way
+    /* 0x0A */ short Flips;
+    /* 0x0C */ short Rail;
+    /* 0x0E */ short Unknown0E;
+    /* 0x10 */ short Unknown10; // whether the first grab takes the tweak buttons
+    /* 0x12 */ short Unknown12; // the same for the second
+    /* 0x14 */ int Grab;        // descriptive names: inputs, 26 for none
+    /* 0x18 */ int NextGrab;
+};
+extern tTrickKeys D_0031E210[][30];
+
+// descriptive name: the character that stands for a button
+struct tButtonCharacter {
+    /* 0x0 */ int Mask;
+    /* 0x4 */ char Character;
+};
+extern tButtonCharacter D_0031E090[12];
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #endif
@@ -27,9 +54,164 @@ void cTrickInfo::func_00154688(cLessonRiderLink* link, int arg0, int arg1)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_001546C8);
+INCLUDE_ASM("_Unknown/tu_00154688", func_001546C8__FP6cInputPcPC10tTrickKeys);
+#ifdef SKIP_ASM
+// Writes how a trick is done, with a character for each button.
+void func_001546C8(cInput* input, char* text, const tTrickKeys* trick)
+{
+    int length = 0;
+    MEM_fill(text, 0, 0x30);
+    int flips = trick->Flips;
+    cAI* ai = D_00337C58->Unknown730->Unknown1C;
+    int i = 0;
+    if (ai->Unknown7C > 0) {
+        cAIUnknownPlayer** list = ai->Unknown8C;
+        do {
+            cAIUnknownPlayer* player = list[i];
+            if (reinterpret_cast<cInput*>(player->Unknown870) == input) {
+                if (player->Unknown0->Unknown464->Unknown40) {
+                    flips = -flips;
+                }
+                break;
+            }
+            i++;
+        } while (i < ai->Unknown7C);
+    }
+    if (flips) {
+        if (flips < 0) {
+            text[0] = 'a';
+            length = sprintf(text + 1, "%d", -flips * 180) + 1;
+        } else {
+            text[0] = 'd';
+            length = sprintf(text + 1, "%d", flips * 180) + 1;
+        }
+    }
+    if (trick->Spins) {
+        if (trick->Flips) {
+            text[length++] = '+';
+        }
+        if (trick->Spins < 0) {
+            text[length++] = 'x';
+            length += sprintf(text + length, "%d", -trick->Spins * 360);
+        } else {
+            text[length++] = 'w';
+            length += sprintf(text + length, "%d", trick->Spins * 360);
+        }
+    }
+    if (trick->Rail) {
+        length += sprintf(text + length, " RAIL");
+        if (trick->Unknown04 & 0xF0) {
+            length += sprintf(text + length, " %d", ((trick->Unknown04 >> 4) & 0xF) * 180);
+        }
+    }
+    text[length++] = ' ';
+    if (trick->Grab != 26) {
+        int buttons = input->Unknown1CC[trick->Grab];
+        if (buttons != -1) {
+            for (unsigned int i = 0; i < 12; i++) {
+                if (buttons & D_0031E090[i].Mask) {
+                    text[length++] = D_0031E090[i].Character;
+                }
+            }
+        }
+    }
+    if (trick->Unknown10) {
+        length += sprintf(text + length, "+");
+        int count = 0;
+        int buttons = input->Unknown1CC[32];
+        for (unsigned int i = 0; i < 12; i++) {
+            if (buttons & D_0031E090[i].Mask) {
+                if (count == 1) {
+                    text[length] = text[length - 1];
+                    text[length - 1] = '(';
+                    length++;
+                }
+                count++;
+                if (count != 1) {
+                    length += sprintf(text + length, "OR");
+                }
+                text[length++] = D_0031E090[i].Character;
+            }
+        }
+        if (count > 1) {
+            text[length++] = ')';
+        }
+    }
+    if (trick->NextGrab != 26) {
+        length += sprintf(text + length, " TO ");
+        int buttons = input->Unknown1CC[trick->NextGrab];
+        if (buttons != -1) {
+            for (unsigned int i = 0; i < 12; i++) {
+                if (buttons & D_0031E090[i].Mask) {
+                    text[length++] = D_0031E090[i].Character;
+                }
+            }
+        }
+    }
+    if (trick->Unknown12) {
+        length += sprintf(text + length, "+");
+        int count = 0;
+        int buttons = input->Unknown1CC[32];
+        for (unsigned int i = 0; i < 12; i++) {
+            if (buttons & D_0031E090[i].Mask) {
+                if (count == 1) {
+                    text[length] = text[length - 1];
+                    text[length - 1] = '(';
+                    length++;
+                }
+                count++;
+                if (count != 1) {
+                    length += sprintf(text + length, "OR");
+                }
+                text[length++] = D_0031E090[i].Character;
+            }
+        }
+        if (count > 1) {
+            text[length] = ')';
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00154B18__14cGameTrickInfoP16cLessonRiderLinkff);
+#ifdef SKIP_ASM
+// Draws the trick, centred on x.
+void cGameTrickInfo::func_00154B18(cLessonRiderLink* link, float x, float y)
+{
+    func_001550E8();
+    float left = x - Unknown10 * 0.5f;
+    char text[0x30];
+    func_001546C8(reinterpret_cast<cInput*>(link), text, &D_0031E210[Unknown08][Unknown0C]);
+    for (char* c = text; *c; c++) {
+        unsigned int i;
+        for (i = 0; i < 12; i++) {
+            if (*c == D_0031E0F0[i].Character) {
+                func_001550E0(&left, i, y);
+                break;
+            }
+        }
+        if (i < 12) {
+            continue;
+        }
+        float dx = 0.0f;
+        float dy = 0.0f;
+        if (*c == '(' || *c == ')') {
+            dy = -1.0f;
+        } else if (*c == '+') {
+            dy = -2.0f;
+        }
+        char buffer[2];
+        buffer[0] = *c;
+        buffer[1] = 0;
+        if (*c == ' ') {
+            left += 8.0f;
+        } else {
+            Font->func_0019D3F0(1.0f, left / Unknown20 + dx, y / Unknown20 + dy, buffer);
+            left += Font->getScaleX() * Font->charAdvance(*c) * Unknown20 + 1.0f;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", __14cGameTrickInfo);
 #ifdef SKIP_ASM
@@ -38,7 +220,7 @@ cGameTrickInfo::cGameTrickInfo()
     Unknown14 = 240.0f;
     Unknown18 = 20.0f;
     Unknown20 = 1.0f;
-    Unknown00 = 0;
+    Font = 0;
     Unknown04 = 0;
 }
 #endif
@@ -56,6 +238,33 @@ void cGameTrickInfo::func_001550E0(float* x, int index, float y)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00154E20__14cGameTrickInfoP16cLessonRiderLink);
+#ifdef SKIP_ASM
+// How wide the trick is drawn.
+float cGameTrickInfo::func_00154E20(cLessonRiderLink* link)
+{
+    float width = 0.0f;
+    char text[0x30];
+    func_001546C8(reinterpret_cast<cInput*>(link), text, &D_0031E210[Unknown08][Unknown0C]);
+    for (char* c = text; *c; c++) {
+        unsigned int i;
+        for (i = 0; i < 12; i++) {
+            if (*c == D_0031E0F0[i].Character) {
+                width += D_0031E0F0[i].Advance;
+                break;
+            }
+        }
+        if (i < 12) {
+            continue;
+        }
+        if (*c == ' ') {
+            width += 8.0f;
+        } else {
+            width += Font->getScaleX() * Font->charAdvance(*c) * Unknown20 + 1.0f;
+        }
+    }
+    return width;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00154688", _GLOBAL_$I$func_00154688__10cTrickInfoP16cLessonRiderLinkii);
 
@@ -107,11 +316,11 @@ void func_001550E8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_001550F0__10cTrickInfoi);
+INCLUDE_ASM("_Unknown/tu_00154688", func_001550F0__10cTrickInfoP5cFont);
 #ifdef SKIP_ASM
-void cTrickInfo::func_001550F0(int value)
+void cTrickInfo::func_001550F0(cFont* font)
 {
-    Unknown00 = value;
+    Font = font;
 }
 #endif
 
