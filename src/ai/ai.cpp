@@ -159,7 +159,6 @@ static inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
     return &table->Roster;
 }
 
-// 99.5%, see doc/problematic_functions.md
 void cAI::func_00111108(int load, int restart)
 {
     D_00337C58->Unknown730->Unknown38->func_001A7758();
@@ -187,7 +186,8 @@ void cAI::func_00111108(int load, int restart)
             }
         } else {
             for (int i = 0; i < roster->Count; i++) {
-                tAIUnknown201A98 options;
+                tUnknown201A98 options;
+                options.func_00201A98();
                 if (UnknownE0 || UnknownDC) {
                     RecoverControl.func_00201790(Boarders[i], 1, options);
                 } else {
