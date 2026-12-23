@@ -267,6 +267,5 @@ public:
 // Unnamed functions of the game's own code the lesson system calls.
 // Descriptive name: keeps the view dark for ten frames.
 void startBlack();
-void func_00136EA0(cBoarderHandler* object);
 
 #endif /* MAIN_LESSONMAN_H */
