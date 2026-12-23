@@ -136,7 +136,6 @@ link-order position agree.
 | `tu_002555E8` | cCourseResolve_PS2 | none in SSX 3 | RTTI: Common <- PS2 <- cCourseResolve |
 | `tu_0013BAD8` | cScriptNode | none in SSX 3 | camera/object script node |
 | `tu_001C9B60` | cFogObjMan, cFogVolume, cPS2FogVolume | unconfirmed (SSX 3 has only `cGame::renderFogVolumes`) | |
-| FileParser, 0x2217D8-0x221FD8 (split across `bx/text_002214D0` and `sound/midisys`) | FileParser | SSX 3 `FileParser`; likely its own `sound/fileparser` unit | same layout and methods; the yaml split should be moved |
 | `tu_0014AAA0` | cLessonMan and its lesson state handlers | none in SSX 3 (no lesson code) | RTTI |
 | `tu_00241BB8` | EA Huffman encoder (0x241BB8-0x243A60, writes "HUFF"), then cLoadModule's cFlakeSpinnerLoad and the eight loading screens | none in SSX 3 (its `main/loadscreens` is a different design) | RTTI; Huffman code is EA library, so its names follow the EA naming rule |
 | `tu_002715C8` | cFE3DState, cFE3DWTextEntry, cFE3DTextIcon | none in SSX 3 (2D front end only) | RTTI; classes in `src/fe/fe3dstate.h` |
@@ -356,6 +355,7 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `tu_00150E38` | `ai/player` | RTTI `cPlayer`; constructor, control, vibration and replay as SSX 3 `ai/player.cpp` |
 | `tu_002391D0` | `intersect/bxtree` | RTTI `bxSphereTree`; `__as`, `Load`, the two collision tests, `Draw`, `drawLeaves` as SSX 3 `intersect/bxtree.cpp` |
 | `tu_002E00E0` | `snd/mix/smixer` | `SNDMIXI_volramp`, `MIX_create` to `MIX_audioslice` in the order of SSX 3 `snd/mix/smixer.cpp` |
+| 0x221668-0x222080 of `sound/midisys` | `sound/fileparser` | `FileParser`, ending in its `operator delete` copy 0x222040; SSX 3 `sound/fileparser.cpp` |
 
 ## `object/railmannode` class mapping
 
