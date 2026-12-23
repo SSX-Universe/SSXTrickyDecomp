@@ -89,7 +89,6 @@ void cAIWorld::func_00115DF0()
 
 INCLUDE_ASM("ai/aiworld", update__8cAIWorld);
 #ifdef SKIP_ASM
-// 89.9%, see doc/problematic_functions.md
 void cAIWorld::update()
 {
     D_003464B0.func_00251D70();
@@ -97,16 +96,14 @@ void cAIWorld::update()
     for (i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
         D_00337C58->Unknown730->Unknown1C->Boarders[i]->func_0011D438();
     }
-    cAI* ai = D_00337C58->Unknown730->Unknown1C;
-    int count = ai->Unknown88;
+    int count = D_00337C58->Unknown730->Unknown1C->Unknown88;
     int useCamera = 0;
     for (i = 0; i < count; i++) {
-        cBoarder* boarder = ai->Boarders[i];
-        if (boarder->Unknown42C != boarder->Unknown16C) {
+        if (D_00337C58->Unknown730->Unknown1C->Boarders[i]->Unknown42C != D_00337C58->Unknown730->Unknown1C->Boarders[i]->Unknown16C) {
             break;
         }
-        useCamera = ai->CurrentAIState < 2;
-        if (useCamera) {
+        if (D_00337C58->Unknown730->Unknown1C->CurrentAIState < 2) {
+            useCamera = 1;
             break;
         }
     }
