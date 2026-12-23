@@ -2350,7 +2350,6 @@ void cCrowdBoxNode::update()
 
 INCLUDE_ASM("object/railmannode", func_00145E08__13cCrowdBoxNode);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
 void cCrowdBoxNode::func_00145E08()
 {
     int i;
@@ -2370,9 +2369,9 @@ void cCrowdBoxNode::func_00145E08()
     for (i = 0; i < StateUnknown08; i++) {
         for (int column = 0; column < StateUnknown0C; column++) {
             if (Unknown84[block] >= 0) {
-                Materials.Materials[block] = &D_0031D4B8[D_0031D378[UnknownC4[block]][(Unknown84[block] + block) & 0xF]];
+                Materials.setMaterial(block, &D_0031D4B8[D_0031D378[UnknownC4[block]][(Unknown84[block] + block) & 0xF]]);
             } else {
-                Materials.Materials[block] = &D_0031D4B8[D_0031D378[UnknownC4[block]][0]];
+                Materials.setMaterial(block, &D_0031D4B8[D_0031D378[UnknownC4[block]][0]]);
             }
             block++;
         }
