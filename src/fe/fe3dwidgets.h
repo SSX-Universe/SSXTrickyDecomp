@@ -322,6 +322,9 @@ public:
 class cUnknown195FF0 {
 public:
     ~cUnknown195FF0() {}
+    void func_00195EE8(); // sets every member to its default
+    void func_001957D8(int count, int arg); // draws up to count characters (-1: all of them)
+    int func_001964A0(); // how many lines the text has
     void func_00195FF0();
     void func_00196028(tFE3DFont* font);
     void func_00196070(float x, float y, float width, float height);

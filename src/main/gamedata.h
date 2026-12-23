@@ -301,6 +301,7 @@ class tAIUnknownTable {
 public:
     void func_00161840();
     int func_00161928();
+    const char* func_00164968(int pad, const char* name); // sets the name of a pad's rider, returns the stored one
     void func_00163980();
     char* func_00164968(int id, const char* name);
     void func_00165688();

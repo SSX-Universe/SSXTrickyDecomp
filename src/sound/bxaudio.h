@@ -220,6 +220,11 @@ public:
     void func_002355C8();
     void func_002356F0(int value);
     void func_00231318();
+    void func_002314E0(int index);
+    void func_00231C50();
+    void func_00231FF8();
+    void func_00232240(int line);
+    void func_00232330();
     void func_00231398(int value);
     void func_00235778(int id);
     void func_00235780(cBoarder* rider, int id);

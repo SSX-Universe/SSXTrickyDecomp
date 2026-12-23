@@ -197,6 +197,8 @@ public:
     void func_00173A98();
     void func_00173C50(cBoarder* rider);
     const t3vect& func_00173C18(); // the vector at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
+    int func_00173E08(); // 0 to 3 from Unknown428
+    void func_00173E70(int back);
     void func_00177DB0();
     void func_001776D0(int mode);
     void func_001776F0(int value);
@@ -657,6 +659,7 @@ struct tGameView {
 
 class cAIUnknown730 {
 public:
+    void func_00180A10();
     bool func_0017F078();
     bool func_0017F0F8();
     void func_0017F168(int value);
