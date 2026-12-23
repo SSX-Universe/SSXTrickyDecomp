@@ -11,9 +11,9 @@ Snapshot as of 2026-12-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,753 | 88.94% |
+| Matching | 7,755 | 88.96% |
 | Partial | 258 | 2.96% |
-| Not started | 706 | 8.10% |
+| Not started | 704 | 8.08% |
 | **Total** | **8,717** | |
 
 Of the matching functions, 432 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 71 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
@@ -22,11 +22,11 @@ Of the matching functions, 432 are type info: the compiler writes them from the 
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,090 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,092 matching functions written as C++ by hand.
 
 **Byte check:** 1 functions that objdiff's rules accept are counted as Partial (99.99%), because once linked they would not give retail's bytes (`tools/check_bytes.py`): `_Unknown/tu_001D9BA8` _GLOBAL_$I$D_003D0EF0.
 
-Code matched: 1,567,652 of 2,065,800 bytes (75.89%).
+Code matched: 1,567,916 of 2,065,800 bytes (75.90%).
 
 1 of 327 vtables differ from retail (`tools/check_vtables.py`; the slots are in [doc/evidence/vtables_known.tsv](doc/evidence/vtables_known.tsv)).
 
@@ -250,6 +250,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_0010B068` | placeholder | 5 | 1 | 3 | 9 |
 | `_Unknown/tu_00126948` | placeholder | 6 | 0 | 0 | 6 |
 | `_Unknown/tu_002401A0` | placeholder | 6 | 0 | 0 | 6 |
+| `_Unknown/tu_0025EC60` | placeholder | 6 | 0 | 0 | 6 |
 | `_Unknown/tu_0026FE50` | placeholder | 6 | 0 | 1 | 7 |
 | `_Unknown/tu_002E4510` | placeholder | 5 | 1 | 1 | 7 |
 | `lib/spch/spchrand` |  | 6 | 0 | 0 | 6 |
@@ -284,7 +285,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_0016E6B0` | placeholder | 4 | 0 | 1 | 5 |
 | `_Unknown/tu_001F1520` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/tu_00250368` | placeholder | 4 | 0 | 0 | 4 |
-| `_Unknown/tu_0025EC60` | placeholder | 4 | 0 | 2 | 6 |
 | `_Unknown/tu_002B7118` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/tu_002CD798` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/tu_002E3FE0` | placeholder | 4 | 0 | 0 | 4 |
@@ -3146,11 +3146,13 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_0025EC60` (placeholder)
 
-4 matching, 0 partial, 2 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cObjUnknown346488::~cObjUnknown346488(void)` | Matching | 100.00% | 128 |
 | `cUnknown25EC60::cUnknown25EC60(void)` | Matching | 100.00% | 40 |
+| `cObjUnknown346488::cObjUnknown346488(void)` | Matching | 100.00% | 136 |
 | `cUnknown25EC60::func_0025EC88` | Matching | 100.00% | 48 |
 | `cUnknown25EC60::func_0025ECB8(int)` | Matching | 100.00% | 16 |
 | `cUnknown25EC60::func_0025ECC8(tPS2TGroup *)` | Matching | 100.00% | 32 |
@@ -4451,7 +4453,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarder::func_00119220(float, int)` | Partial | 98.40% | 2496 |
 | `cBoarder::func_0011D4E8` | Partial | 97.24% | 712 |
 | `cBoarder::func_00116AB8` | Partial | 97.02% | 1560 |
-| `cWipeOutMotion type_info function` | Partial | 94.38% | 96 |
+| `cWipeOutMotion type_info function` | Partial | 95.21% | 96 |
 | `func_00122C38(void*, const tAIUnknownMotion*, tAIUnknownMotion*)` | Partial | 60.36% | 168 |
 
 ### `ai/boarderrender` (descriptive)
