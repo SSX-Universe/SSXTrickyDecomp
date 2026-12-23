@@ -164,6 +164,12 @@ inline t3Vector& t3Vector::operator=(const t4Vector& v)
     return *this;
 }
 
+inline t4Vector operator*(const t4Vector& a, float scale);
+// Every component times scale. Defined before the operator it uses, so GCC keeps a real call to that one: retail has an
+// out-of-line copy of operator*(const t4Vector&, float) in 34 units (the first at 0x102F50), while `vector * float` itself
+// is inline everywhere.
+inline t4Vector operator*(float scale, const t4Vector& a) { return a * scale; }
+
 // EA's VU0 vector operators, inline asm in the original (the bodies are SSX 3's). Retail writes the result of the
 // compound forms straight back to the left operand and the result of the others to a temporary. SSX 3's +, - and /
 // have a "memory" clobber; in Tricky GCC moves loads and stores across them (cFE3DWidget's slot 8, func_00236530,
@@ -240,8 +246,7 @@ inline t4Vector operator*(const t4Vector& a, float scale)
         "vmulx.xyzw $vf5, $vf4, $vf3x\n"
         "sqc2 $vf5, %0"
         : "=m"(result), "=&r"(bits)
-        : "o"(a), "f"(scale)
-        : "memory");
+        : "o"(a), "f"(scale));
     return result;
 }
 
@@ -353,8 +358,5 @@ inline t4Vector operator!(const t4Vector& a)
         : "o"(a));
     return result;
 }
-
-// Every component times scale (0x102F50, a real call in retail).
-t4Vector operator*(float scale, const t4Vector& a);
 
 #endif /* MATH_VECTOR_H */
