@@ -135,12 +135,6 @@ static inline t4Vector SubPatchColumn(const t4Matrix& rows, int k)
     return t4Vector(rows.Rows[0].Array.M[k], rows.Rows[1].Array.M[k], rows.Rows[2].Array.M[k], rows.Rows[3].Array.M[k]);
 }
 
-// Descriptive name (as in sound/bxaudio): the x, y and z of a t4Vector.
-static inline const t3Vector& asVector3(const t4Vector& v)
-{
-    return reinterpret_cast<const t3Vector&>(v);
-}
-
 // Refines (u, v) by four Newton steps on the patch towards the line. Each step solves [dP/du dP/dv -dp] * delta =
 // p0 - P(u, v); if u or v leaves [0, 1] it returns without a hit, else it writes P(u, v) and the surface normal.
 // The line parameter isn't kept (SSX 3's body; Tricky's takes u and v by value).
