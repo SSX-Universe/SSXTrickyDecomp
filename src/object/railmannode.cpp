@@ -364,7 +364,23 @@ void cBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00140948);
+INCLUDE_ASM("object/railmannode", __13cLapBoostNodeiP15tInstanceRecordP17tMakeLapBoostData);
+#ifdef SKIP_ASM
+cLapBoostNode::cLapBoostNode(const int bucket, tInstanceRecord* inst, tMakeLapBoostData* data)
+    : cControllerNode(bucket, 15, inst)
+{
+    StateUnknown10 = t4Vector(data->X, data->Y, data->Z, 0.0f);
+    StateUnknown20 = data->Unknown10 * 100.0f;
+    StateUnknown24 = data->Unknown0C;
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+        StateUnknown28[i] = D_00337C58->Unknown730->func_001814A8(i)->Unknown114;
+        StateUnknown34[i] = 0;
+    }
+    Unknown70.setOwner(this);
+    Unknown70.func_00150818(&Instance->m_fvMin, &Instance->m_fvMax);
+    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown70);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __13cLapBoostNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -1085,7 +1101,20 @@ void cFlagNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00145458);
+INCLUDE_ASM("object/railmannode", __12cCrackedNodeiP15tInstanceRecordP16tMakeCrackedDataPv);
+#ifdef SKIP_ASM
+cCrackedNode::cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, void* arg)
+    : cControllerNode(bucket, 14, inst)
+{
+    StateUnknown08 = static_cast<int>(data->Time * 60.0f);
+    StateUnknown10 = data->Unknown10;
+    StateUnknown0C = 30;
+    func_00145808(arg);
+    Instance->m_iFlags &= ~2u;
+    Instance->m_iFlags |= 4;
+    Unknown40.func_00142AF0(Instance, -1);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __12cCrackedNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -1359,7 +1388,7 @@ void cMeshAnimNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001478F0);
+INCLUDE_ASM("object/railmannode", __17cTrickTriggerNodeiP15tInstanceRecordP21tMakeTrickTriggerDataP8cBoarder);
 
 INCLUDE_ASM("object/railmannode", __17cTrickTriggerNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -1423,7 +1452,22 @@ cEmitterNode::~cEmitterNode()
 {}
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00147E60);
+INCLUDE_ASM("object/railmannode", update__12cEmitterNode);
+#ifdef SKIP_ASM
+void cEmitterNode::update()
+{
+    if ((Unknown18->m_iFlags & 0x900) != 0x100) {
+        delete this;
+    } else if (Effect.Unknown00 < 0.0f) {
+        Effect.func_001D8B20();
+    } else {
+        Effect.func_001D8B20();
+        if (Effect.Unknown00 <= 0.0f) {
+            delete this;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_00147F28__12cEmitterNode);
 #ifdef SKIP_ASM

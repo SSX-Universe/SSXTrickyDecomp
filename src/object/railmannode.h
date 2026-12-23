@@ -135,8 +135,15 @@ public:
     /* 0x010 */ tTexFlipMaterialBlockRecord MaterialBlock;
 };
 
+// What a script asks for to make a cracked node (descriptive name).
+struct tMakeCrackedData : tMakeNodeData {
+    /* 0x0C */ float Time; // seconds
+    /* 0x10 */ float Unknown10;
+};
+
 class cCrackedNode : public cControllerNode, public cCrackedNodeState {
 public:
+    cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, void* arg);
     cCrackedNode(const int bucket, cBxReplayFrame* data);
     void func_001457A0();
     void func_001457E8(int unused, void* arg);
@@ -155,6 +162,7 @@ public:
     cEmitterNode(const int bucket, tInstanceRecord* inst, tMakeParticleData* data);
     cEmitterNode(const int bucket, cBxReplayFrame* data);
     virtual ~cEmitterNode();
+    virtual void update();
     void func_00147F28();
     void writeToReplayFrame(cBxReplayFrame* data);
 
@@ -319,11 +327,24 @@ public:
     /* 0x04 */ int StateMarker; // 0xDEADBF0D when written
     /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector StateUnknown10;
-    /* 0x20 */ char StateUnknown20[0x20];
+    /* 0x20 */ float StateUnknown20;
+    /* 0x24 */ float StateUnknown24;
+    /* 0x28 */ short StateUnknown28[6]; // Unknown124 of each rider when the node was made
+    /* 0x34 */ short StateUnknown34[6]; // one for each rider
+};
+
+// What a script asks for to make a lap boost node (descriptive name).
+struct tMakeLapBoostData : tMakeNodeData {
+    /* 0x0C */ float Unknown0C;
+    /* 0x10 */ float Unknown10;
+    /* 0x14 */ float X;
+    /* 0x18 */ float Y;
+    /* 0x1C */ float Z;
 };
 
 class cLapBoostNode : public cControllerNode, public cLapBoostNodeState {
 public:
+    cLapBoostNode(const int bucket, tInstanceRecord* inst, tMakeLapBoostData* data);
     cLapBoostNode(const int bucket, cBxReplayFrame* data);
     ~cLapBoostNode();
     void expire(const bool runscript);
@@ -538,8 +559,16 @@ public:
     /* 0x1C */ int StateUnknown1C;
 };
 
+// What a script asks for to make a trick trigger node (descriptive name).
+struct tMakeTrickTriggerData : tMakeNodeData {
+    /* 0x0C */ short Unknown0C;
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ float Time; // seconds
+};
+
 class cTrickTriggerNode : public cControllerNode, public cTrickTriggerNodeState {
 public:
+    cTrickTriggerNode(const int bucket, tInstanceRecord* inst, tMakeTrickTriggerData* data, cBoarder* rider);
     cTrickTriggerNode(const int bucket, cBxReplayFrame* data);
     ~cTrickTriggerNode();
     void writeToReplayFrame(cBxReplayFrame* data);

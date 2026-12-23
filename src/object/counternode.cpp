@@ -119,7 +119,56 @@ void cControllerNode::func_0013ABF0()
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013AC88);
+INCLUDE_ASM("object/counternode", makeDead__FP15tInstanceRecordPC13tMakeDeadData);
+#ifdef SKIP_ASM
+void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
+{
+    switch (data->Type) {
+    case 0:
+        if (inst->m_pActiveNode != 0) {
+            if (inst->m_pActiveNode->ObjNodeType == 5) {
+                break;
+            }
+            delete inst->m_pActiveNode;
+        }
+        inst->m_iFlags &= 0xFFFF0100;
+        inst->m_iFlags = inst->m_iFlags | (inst->m_iFlags >> 16) | 2;
+        break;
+    case 1:
+        if (inst->m_pActiveNode != 0) {
+            inst->m_pActiveNode->expire(true);
+        }
+        break;
+    case 2:
+        if (inst->m_pActiveNode != 0) {
+            if (inst->m_pActiveNode->ObjNodeType == 5) {
+                break;
+            }
+            delete inst->m_pActiveNode;
+        }
+        new ("DeadNode", 0x40000000) cDeadNode(inst, 0);
+        break;
+    case 3:
+        if (inst->m_pActiveNode != 0) {
+            if (inst->m_pActiveNode->ObjNodeType == 5) {
+                break;
+            }
+            delete inst->m_pActiveNode;
+        }
+        new ("DeadNode", 0x40000000) cDeadNode(inst, 1);
+        break;
+    case 4:
+        if (inst->m_pActiveNode != 0) {
+            if (inst->m_pActiveNode->ObjNodeType == 5 || inst->m_pActiveNode->ObjNodeType == 0x3EE) {
+                break;
+            }
+            delete inst->m_pActiveNode;
+        }
+        new ("RestoreNode", 0x40000000) cRestoreNode(inst);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/counternode", writeToReplayFrame__15cControllerNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM

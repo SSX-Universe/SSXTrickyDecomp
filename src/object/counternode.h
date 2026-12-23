@@ -10,6 +10,12 @@
 class cControllerNode;
 struct tScriptRider;
 struct tScriptPose;
+
+// What a script asks for to take an instance out of the world or put it back (SSX 3 name).
+struct tMakeDeadData {
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Type;
+};
 struct tMeshData {
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ int Unknown20; // summed over a model's meshes by cUVScrollNode
@@ -96,6 +102,8 @@ public:
     virtual ~cRestoreNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
+
+void makeDead(tInstanceRecord* inst, const tMakeDeadData* data);
 
 // A counter node's saved state, written to the replay as one block. Size 0x10.
 class cCounterNodeState {
