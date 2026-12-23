@@ -118,7 +118,6 @@ bool cUnknown1F0E58::func_001F0E80()
 
 INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F0F48__14cUnknown1F0E58);
 #ifdef SKIP_ASM
-// 91.8%, see doc/problematic_functions.md
 float cUnknown1F0E58::func_001F0F48()
 {
     switch (Type) {
@@ -130,11 +129,12 @@ float cUnknown1F0E58::func_001F0F48()
         float end = static_cast<float>(End) / 1000.0f;
         float base = static_cast<float>(Base) / 1000.0f;
         float wave = func_00250D60(static_cast<float>(Count) / Rate * 6.28318f); // the sine, from -1 to 1
-        float middle = (end + base) * 0.5f;
+        float level = (end + base) * 0.5f; // the middle, then moved by the wave
+        level += wave * (end - level);
         if (Count == 0) {
             return 0.0f;
         }
-        return middle + wave * (end - middle);
+        return level;
     }
     case RECORDTYPE_LINE: {
         float end = static_cast<float>(End) / 1000.0f;
