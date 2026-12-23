@@ -280,7 +280,11 @@ public:
     /* 0x21C */ int Unknown21C;
     /* 0x220 */ int mCurrCheckDevice;
     /* 0x224 */ cMemCard* mpMemCard;
-    /* 0x228 */ char Unknown228[0x200];
+    /* 0x228 */ char Unknown228[0x128];
+    /* 0x350 */ float Unknown350;
+    /* 0x354 */ float Unknown354;
+    /* 0x358 */ float Unknown358;
+    /* 0x35C */ char Unknown35C[0x428 - 0x35C];
 };
 
 #endif /* MAIN_MEMCARD_H */

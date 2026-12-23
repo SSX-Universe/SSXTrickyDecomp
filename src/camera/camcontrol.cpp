@@ -118,7 +118,7 @@ void func_001783E8()
 
 INCLUDE_ASM("camera/camcontrol", func_001784D0);
 
-INCLUDE_ASM("camera/camcontrol", func_001785C0);
+INCLUDE_ASM("camera/camcontrol", func_001785C0__Fii);
 
 INCLUDE_ASM("camera/camcontrol", func_00178680__Fv);
 #ifdef SKIP_ASM

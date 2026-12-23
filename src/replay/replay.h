@@ -45,6 +45,8 @@ struct tNumObj {
 };
 class cReplay {
 public:
+    void func_00194870();
+    void func_001948C0();
     cReplayFrame* func_00190D88(int index);
     int func_00190FC0(cReplayFrame* frame);
     int func_00190FF0();
