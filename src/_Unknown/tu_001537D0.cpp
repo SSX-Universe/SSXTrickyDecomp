@@ -36,7 +36,7 @@ void cRigidBody::updateImplicit()
 
 INCLUDE_ASM("_Unknown/tu_001537D0", stepMotion__10cRigidBodyfRC8t4VectorT2);
 #ifdef SKIP_ASM
-// 93.5%, see doc/problematic_functions.md
+// 96.2%, see doc/problematic_functions.md
 // Moves the body on by dt: position and rotation by the velocities, the momenta by the force and torque (SSX 3's).
 void cRigidBody::stepMotion(float dt, const t4Vector& force, const t4Vector& torque)
 {
@@ -50,7 +50,7 @@ void cRigidBody::stepMotion(float dt, const t4Vector& force, const t4Vector& tor
 
 INCLUDE_ASM("_Unknown/tu_001537D0", rigidImpact__10cRigidBodyffRC8t4VectorT3);
 #ifdef SKIP_ASM
-// 93.6%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 // An impulse against the sliding at the hit point (friction), then one along the normal that turns the approach
 // speed round, scaled by elastic (SSX 3's).
 void cRigidBody::rigidImpact(float elastic, float friction, const t4Vector& hitP, const t4Vector& hitN)

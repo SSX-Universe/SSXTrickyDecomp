@@ -6,12 +6,6 @@
 #include "ui/overlaycolours.h"
 #endif
 
-// Keeps a value within two limits (SSX 3's name).
-static inline float bracket(float low, float value, float high)
-{
-    return value < low ? low : high < value ? high : value;
-}
-
 void func_00106DC0(cBoarder* rider); // empty (_Unknown/unk_00106DC0)
 t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
 
@@ -34,10 +28,9 @@ void cBoarder::func_00128470()
 INCLUDE_ASM("_Unknown/tu_00128470", func_001284E0__8cBoarderf);
 #ifdef SKIP_ASM
 // Makes the rider jump, by how long the crouch lasted (SSX 3's cRider::applyJumpPop).
-// 98.1%, see doc/problematic_functions.md
 void cBoarder::func_001284E0(float minimum)
 {
-    float strength = static_cast<unsigned char>(Unknown464->Unknown13[4]) * 0.78700274f * 0.003921569f + 0.09851468f;
+    float strength = Unknown464->Unknown0E[9] * 0.78700274f * 0.003921569f + 0.09851468f;
     float held = Unknown1C8 - Unknown208.Vector.X;
     float pop = held < 0.0f ? 0.0f : held;
     float speed = ~Unknown150;

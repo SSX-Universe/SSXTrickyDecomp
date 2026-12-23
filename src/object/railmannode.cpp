@@ -74,7 +74,7 @@ void cRollerNode::updateMOI()
 
 INCLUDE_ASM("object/railmannode", func_0013E6A0__11cRollerNode);
 #ifdef SKIP_ASM
-// 94.1%, see doc/problematic_functions.md
+// 94.2%, see doc/problematic_functions.md
 // The pose of the instance: the body's, moved back by the offset of its centre (SSX 3's getBodyPose).
 tPose cRollerNode::func_0013E6A0()
 {

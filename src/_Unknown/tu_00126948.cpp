@@ -2,11 +2,6 @@
 #include "ai/ai.h"
 #include "ai/boarderhandler.h"
 
-#ifdef SKIP_ASM
-// x kept between lo and hi (a global helper in the PSP build; SSX 3's name).
-static inline float bracket(float lo, float x, float hi) { return x < lo ? lo : (hi < x ? hi : x); }
-#endif
-
 INCLUDE_ASM("_Unknown/tu_00126948", func_00126948__8cBoarderf);
 #ifdef SKIP_ASM
 // SSX 3's cRider::setupLean: leans towards value, less below full speed and slower in deep snow.
@@ -114,14 +109,14 @@ void cBoarder::func_00126E30()
     case 0x261: {
         func_00127298();
         cSpinControlState& spin = *Unknown5AE0;
-        spin.Unknown2C = 0.0f;
-        spin.Unknown30 = 0.0f;
+        spin.Unknown76C = 0.0f;
+        spin.Unknown770 = 0.0f;
         spin.Unknown58 = 0;
         func_0011F608(0x10);
         break;
     }
     default: {
-        float amount = (Unknown464->Unknown1A * 0.67417812f * (1.0f / 255.0f) + 0.54491389f) * 11.5171995f;
+        float amount = (Unknown464->Unknown0E[12] * 0.67417812f * (1.0f / 255.0f) + 0.54491389f) * 11.5171995f;
         float turn = amount * Unknown220.Vector.X;
         float flip = amount * (2.0f / 3.0f) * Unknown22C.Vector.X;
         if (Unknown420 == 2) {
@@ -131,8 +126,8 @@ void cBoarder::func_00126E30()
             flip = -flip;
         }
         cSpinControlState& spin = *Unknown5AE0;
-        spin.Unknown2C = turn;
-        spin.Unknown30 = flip;
+        spin.Unknown76C = turn;
+        spin.Unknown770 = flip;
         spin.Unknown58 = 0;
         func_00126FC0();
         func_0011F608(0x10);
