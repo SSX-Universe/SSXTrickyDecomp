@@ -32,7 +32,7 @@ float func_00250D60(float angle); // the sine
 void func_00250C10(float angle, float* sine, float* cosine);
 t3Vector func_00102F80(const t3Vector& v, float scale);
 
-void* func_00260CB8(cAIUnknownRefMan* man, unsigned short first, unsigned short second, unsigned short third);
+void* func_00260CB8(cAIUnknownRefMan* man, int group, int node, int patch);
 // Unnamed functions of the rider's controls and handlers: they write and read what they keep at the address
 // they are given to a replay frame.
 // The controls' own functions the handler dispatches to by state, with the control object they work on.

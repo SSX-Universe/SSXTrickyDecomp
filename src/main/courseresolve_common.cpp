@@ -9,7 +9,13 @@
 #include "math/matrix.h"
 #include "render/fogman.h"
 
-INCLUDE_ASM("main/courseresolve_common", cCourseResolve_Common__cCourseResolve_Common);
+INCLUDE_ASM("main/courseresolve_common", __21cCourseResolve_Common);
+#ifdef SKIP_ASM
+cCourseResolve_Common::cCourseResolve_Common()
+{
+    InitCopy_();
+}
+#endif
 
 INCLUDE_ASM("main/courseresolve_common", _$_21cCourseResolve_Common);
 #ifdef SKIP_ASM

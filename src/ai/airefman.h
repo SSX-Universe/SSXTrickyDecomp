@@ -26,8 +26,9 @@ public:
     /* 0x2C */ int Unknown2C; // the cells across
     /* 0x30 */ int Unknown30; // the cells down
     /* 0x34 */ int Count;
-    /* 0x38 */ char Unknown38[0x10];
-    /* 0x48 */ int NumINodes; // the name is the course resolver's debug string
+    /* 0x38 */ char Unknown38[0xC];
+    /* 0x44 */ int INodeWide; // this name and the next are the course resolver's debug strings
+    /* 0x48 */ int NumINodes;
     /* 0x4C */ void** Objects;
     /* 0x50 */ tAIUnknownRefEntry* Entries;
 };

@@ -34,9 +34,15 @@ struct tScriptData {
     /* 0x00 */ int NumCommands;
     /* 0x04 */ char* Commands;
 };
+// A script that is found by its name (descriptive name). Size 0x18.
+struct tNamedScript {
+    /* 0x00 */ tScriptData Script;
+    /* 0x08 */ char Name[0x10];
+};
 // descriptive name
 struct tInstanceScripts {
-    /* 0x00 */ char Unknown00[0x14];
+    /* 0x00 */ char Unknown00[0x12];
+    /* 0x12 */ short Unknown12; // an index into cObjUnknown346488's SphereTrees
     /* 0x14 */ short Index;
 };
 
@@ -46,6 +52,8 @@ struct tCourseScripts {
     /* 0x10 */ int (*Indices)[7];
     /* 0x14 */ char Unknown14[0x14];
     /* 0x28 */ tScriptData* Scripts;
+    /* 0x2C */ int NumNamedScripts;
+    /* 0x30 */ tNamedScript* NamedScripts;
 };
 
 int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index);

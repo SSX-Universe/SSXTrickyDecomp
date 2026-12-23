@@ -2,19 +2,32 @@
 #define OBJECT_OBJUNKNOWN346488_H
 
 #include "ai/airefman.h"
+#include "math/vector.h"
 
 // The course data the world nodes read (unnamed global D_00346488): the sky box, models, terrain, script and fog nodes
 // all go through it. Only what decompiled code uses is declared.
 
 struct t4Matrix;
+struct tCourseScripts;
 struct tInstanceRecord; // object/counternode.h
 struct tLightMats;      // render/ps2graphicsman.h
-
+struct tPS2INode;
 struct tPS2TGroup;
+
+// An entry of the table at 0x18 (unnamed): an array of sphere trees.
+class bxSphereTree;
+struct tSphereTreeList {
+    ~tSphereTreeList();
+
+    /* 0x0 */ bxSphereTree* Trees;
+    /* 0x4 */ int Count;
+};
 
 // A list of up to 0xA2 terrain groups (unnamed; the functions at 0x0025EC60-0x0025ECC8). A null entry ends it.
 class cUnknown25EC60 {
 public:
+    cUnknown25EC60();
+    ~cUnknown25EC60();
     void func_0025EC88(); // empties it
     tPS2TGroup* func_0025ECB8(int index);
     void func_0025ECC8(tPS2TGroup* group); // adds one
@@ -25,13 +38,25 @@ public:
 
 class cObjUnknown346488 {
 public:
+    // The node of the grid the point is in, or 0; x and y are set to its cell, counted over the whole course.
+    tPS2INode* func_00260B18(const t4Vector& position, int* x, int* y);
+    tPS2INode* func_00260BA8(int x, int y);
+    tSphereTreeList* func_00260CA0(const tInstanceRecord* inst);
+    // The group's node at x and y, which are relative to the group's centre and kept inside the group.
+    tPS2INode* func_00260D08(const tPS2TGroup* group, float x, float y);
     void func_00260F90(); // empties the list at 0x3C
     void func_00260F98(tPS2TGroup* group); // adds to it
 
     /* 0x00 */ cAIUnknownRefMan Resolver; // descriptive name: finds the course's records by index or hash
     /* 0x10 */ char Unknown10[4]; // the resolver's vtable
-    /* 0x14 */ int ScriptBase; // subtracted from a script pointer when it is saved
-    /* 0x18 */ int PoseBase; // subtracted from the pointer in a pose
+    /* 0x14 */ union {
+        int ScriptBase; // subtracted from a script pointer when it is saved
+        tCourseScripts* Scripts;
+    };
+    /* 0x18 */ union {
+        int PoseBase; // subtracted from the pointer in a pose
+        tSphereTreeList* SphereTrees;
+    };
     /* 0x1C */ char Unknown1C[0x20];
     /* 0x3C */ cUnknown25EC60 Unknown3C; // the groups in view
 };

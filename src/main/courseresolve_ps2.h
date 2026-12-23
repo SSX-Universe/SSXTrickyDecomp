@@ -433,6 +433,7 @@ struct tPS2CourseData {
 
 class cCourseResolve_Common {
 public:
+    cCourseResolve_Common();
     virtual ~cCourseResolve_Common();
     virtual void InitCopy_(); // slot 1
     virtual void Init_(); // slot 2
