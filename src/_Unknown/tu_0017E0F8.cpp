@@ -55,17 +55,16 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F158__FP13cAIUnknown730);
 #ifdef SKIP_ASM
 int func_0017F158(cAIUnknown730* game)
 {
-    return D_0032B390.Options.Unknown16A8;
+    return D_0032B390.getOptions()->Unknown16A8;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F168__13cAIUnknown730i);
 #ifdef SKIP_ASM
-// 87.8%, see doc/problematic_functions.md
 void cAIUnknown730::func_0017F168(int value)
 {
-    if (value != D_0032B390.Options.Unknown16A8) {
-        D_0032B390.Options.Unknown16A8 = value;
+    if (value != D_0032B390.getOptions()->Unknown16A8) {
+        D_0032B390.getOptions()->Unknown16A8 = value;
         D_0032B390.Unknown3258 = 1;
     }
 }
@@ -75,19 +74,18 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F190__13cAIUnknown730);
 #ifdef SKIP_ASM
 bool cAIUnknown730::func_0017F190()
 {
-    return D_0032B390.Options.Unknown1680 != 0;
+    return D_0032B390.getOptions()->Unknown1680 != 0;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1A0__13cAIUnknown730i);
 #ifdef SKIP_ASM
-// 93.9%, see doc/problematic_functions.md
 void cAIUnknown730::func_0017F1A0(int value)
 {
     Unknown29C = value ^ 1;
     func_00180350(this);
-    if (value != D_0032B390.Options.Unknown1680) {
-        D_0032B390.Options.Unknown1680 = value;
+    if (value != D_0032B390.getOptions()->Unknown1680) {
+        D_0032B390.getOptions()->Unknown1680 = value;
         D_0032B390.Unknown3258 = 1;
     }
 }

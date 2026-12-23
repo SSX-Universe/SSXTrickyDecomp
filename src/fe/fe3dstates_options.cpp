@@ -122,11 +122,11 @@ void cFE3DStateOptions::func_0029EF50()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029F178__17cFE3DStateOptions);
-// 98%, see doc/problematic_functions.md
+// 99.0%, see doc/problematic_functions.md
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F178()
 {
-    tAIUnknownOptions* options = &D_0032B390.Options;
+    tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown80[0].Unknown0->List;
     tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
     cFE3DMenu* menu0 = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114);
@@ -177,11 +177,10 @@ void cFE3DStateOptions::func_0029F178()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029F430__17cFE3DStateOptions);
-// 96%, see doc/problematic_functions.md
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F430()
 {
-    tAIUnknownOptions* options = &D_0032B390.Options;
+    tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown80[1].Unknown0->List;
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(options->Unknown1670);
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(options->Unknown1674);
@@ -191,11 +190,11 @@ void cFE3DStateOptions::func_0029F430()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029F508__17cFE3DStateOptions);
-// 92%, see doc/problematic_functions.md
+// 97.6%, see doc/problematic_functions.md
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F508()
 {
-    tAIUnknownOptions* options = &D_0032B390.Options;
+    tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown80[1].Unknown0->List;
     if (static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->Unknown140->ID == 5) {
         options->Unknown1670 = 1;
@@ -221,11 +220,11 @@ void cFE3DStateOptions::func_0029F508()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029F5F0__17cFE3DStateOptions);
-// 92%, see doc/problematic_functions.md
+// 94.4%, see doc/problematic_functions.md
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F5F0()
 {
-    tAIUnknownOptions* options = &D_0032B390.Options;
+    tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown80[2].Unknown0->List;
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(options->Unknown1678);
     static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(options->Unknown167C);

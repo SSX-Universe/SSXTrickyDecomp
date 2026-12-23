@@ -1123,7 +1123,7 @@ void cMCOverlayManager::ReadFailed()
 #endif
 
 INCLUDE_ASM("main/memcard", SettingsWriteStart__17cMCOverlayManager);
-// 94.4%, see doc/problematic_functions.md
+// 99.4%, see doc/problematic_functions.md
 #ifdef SKIP_ASM
 void cMCOverlayManager::SettingsWriteStart()
 {
@@ -1132,13 +1132,13 @@ void cMCOverlayManager::SettingsWriteStart()
     char prefix[16];
     mSaveInProgress = true;
     D_0032B390.func_00161928();
-    D_0032B390.Options.Unknown27CC = 0;
-    D_0032B390.Options.Unknown27D0 = 0x12300003;
-    D_0032B390.Options.Unknown27CC = func_002CE04C(&D_0032B390.Options, 0x27D4);
+    D_0032B390.getOptions()->Unknown27CC = 0;
+    D_0032B390.getOptions()->Unknown27D0 = 0x12300003;
+    D_0032B390.getOptions()->Unknown27CC = func_002CE04C(D_0032B390.getOptions(), 0x27D4);
     func_001D2FC8(settingsName, 0x41);
     getProductCode(prefix, 16);
     sprintf(fileName, "%s-%s%04d", prefix, settingsName, 1);
-    WriteFile(fileName, reinterpret_cast<char*>(&D_0032B390.Options), 0x27D4);
+    WriteFile(fileName, reinterpret_cast<char*>(D_0032B390.getOptions()), 0x27D4);
 }
 #endif
 

@@ -258,9 +258,10 @@ More levers that matched partials here:
   `func_00165688`) makes splat drop the label and the link fails.
 - `func_002C5160` (text lookup) is declared once, in `ui/overlayman_callees.h`, returning `const unsigned short*`
   (locale text is 16-bit); `main/lessonman.h` includes it and the lesson's `Choices` are `const unsigned short*`.
-- A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`D_0032B390 + 8`) is reproduced by holding `&D_0032B390`
-  in a local and taking `&table->Options`, but that local exists only to steer codegen, so it's banned;
-  `&D_0032B390.Options` folds the 8 into the `%lo`. Still open: the natural form behind it.
+- A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`D_0032B390 + 8`) is an inline accessor returning the
+  member's address: `D_0032B390.getOptions()` (`main/gamedata.h`, `return &Options;`). `&D_0032B390.Options` folds the 8
+  into the `%lo`. Code outside `tAIUnknownTable` always reads the block through the accessor; the class's own methods
+  use `Options` directly (the accessor there breaks three matches: `func_00161A98`, `func_00163468`, `func_00163E70`).
 - `Items + i + 1` and `&Items[i + 1]` are both natural forms and can compile differently: use the one that matches.
 - Reading a widget into a local (`cFE3DProgressBar* bar = getByID(2)->Unknown114;`) before `obj->slotN(bar->X)` moves the
   vtable load after the `getByID` call as retail has it; the inline `a->slot(getByID(..)...)` form loads it first.
