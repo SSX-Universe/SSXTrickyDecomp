@@ -21,18 +21,6 @@ extern char D_00337DE8[]; // the caption of the debug menu's second line
 void bxLogPrint(char* format, ...);
 void func_00180350(cAIUnknown730* game);
 
-// The PSP map's global helper (SSX 3: include/eamath.h). render/ps2graphicsman.cpp has the same inline.
-static inline float bracket(float low, float value, float high)
-{
-    if (value < low) {
-        return low;
-    }
-    if (high < value) {
-        return high;
-    }
-    return value;
-}
-
 static const tCFMEnumTag DisplayFormatNames[] = { // descriptive name
     { "FullScreen", 0 },
     { "WideScreen", 1 },

@@ -9,7 +9,6 @@
 #include "realmem.h"
 #include "bx/appman.h"
 #include "ai/ai.h"
-#include "fe/fe3dscene.h"
 
 int func_002FD478(const char* a, const char* b, int length);
 
@@ -1217,12 +1216,8 @@ unsigned long* cPS2DrawStateMan::func_001C4FE0(unsigned long*& chain)
         }
     }
     cAIUnknown730* game = D_00337C58->Unknown730;
-    if (game) {
-        // cGame's second base; ai/ai.h doesn't have its bases yet.
-        cGameModule* module = reinterpret_cast<cGameModule*>(&game->Unknown00[8]);
-        if (module->unknownSlot3()) {
-            texMan->func_001C3818(D_00337C58->Unknown30->Textures[28], 1, chain);
-        }
+    if (game && game->unknownSlot3()) {
+        texMan->func_001C3818(D_00337C58->Unknown30->Textures[28], 1, chain);
     }
     *chain++ = 0x70000000;
     *chain++ = 0;
