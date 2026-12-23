@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/ai.h"
+#include "_Unknown/tu_00138210.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 static tRGB Magenta = tRGB(1.0f, 0.0f, 1.0f); // descriptive names; nothing in the file uses these four
@@ -13,7 +14,7 @@ INCLUDE_ASM("_Unknown/tu_00115A30", func_00115A30__15cEndRaceHandlerR3cAI);
 void cEndRaceHandler::func_00115A30(cAI& ai)
 {
     for (int i = 0; i < ai.Unknown80; i++) {
-        ai.Unknown9C[i]->Unknown0->Unknown100 = -1;
+        ai.Unknown9C[i]->Unknown100 = -1;
     }
 }
 #endif

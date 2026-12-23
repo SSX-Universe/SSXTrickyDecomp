@@ -4,16 +4,17 @@
 #include "bx/bxutil.h"
 #include "camera/camera.h"
 #include "sound/bxaudio.h"
+#include "input/input.h"
+#include "_Unknown/tu_00138210.h"
+#include "_Unknown/tu_00150E38.h"
+#include "realmem.h"
 
 INCLUDE_ASM("ai/ai", func_001108F0__3cAI);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 void cAI::func_001108F0()
 {
     cBxSortObjNode::ObjNodeSortIndex = 1;
     cBxSortObjNode::ObjNodeNoSortIndex = 1;
-    Unknown4FC = -1;
-    Unknown500 = -1;
     PreviousAIState = AIS_Null;
     PreviousAIStateHandler = 0;
     CurrentAIState = AIS_Null;
@@ -22,6 +23,8 @@ void cAI::func_001108F0()
     UnknownDC = 0;
     UnknownE0 = 0;
     Unknown4F8 = 0;
+    Unknown4FC = -1;
+    Unknown500 = -1;
     for (int i = 3; i >= 0; i--) {
         Unknown6C[i] = 0;
     }
@@ -100,6 +103,36 @@ int cAI::func_00110AB8()
 #endif
 
 INCLUDE_ASM("ai/ai", func_00110BF8__3cAI);
+#ifdef SKIP_ASM
+// Creates the pads' inputs, a player or a computer rider for each entry of the roster, and starts the models' loading.
+void cAI::func_00110BF8()
+{
+    Unknown7C = Unknown80 = Unknown84 = Unknown88 = 0;
+    for (int i = 0; i < 4; i++) {
+        Unknown6C[i] = new ("Controller", 0) cInput;
+    }
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    for (int i = 0; i < roster->Count; i++) {
+        tAIUnknownEntry* entry = &roster->Entries[i];
+        if (entry->Unknown65 < 0) {
+            Unknown9C[Unknown80] = new ("Computer", 0x80000000) cComputer(8);
+            Unknown9C[Unknown80]->func_00116A88(0);
+            Unknown9C[Unknown80]->func_00116A68(Unknown88, entry);
+            Boarders[Unknown88++] = Unknown9C[Unknown80++];
+        } else {
+            Unknown6C[Unknown7C]->func_00179238(D_00337C58->Pads->GetPad(entry->Unknown65));
+            Unknown8C[Unknown7C] = new ("Player", 0x80000000) cPlayer(8);
+            Unknown8C[Unknown7C]->func_00116A88(0);
+            Unknown8C[Unknown7C]->func_00116A68(Unknown88, entry);
+            Unknown8C[Unknown7C]->func_00152770(Unknown6C[Unknown7C]);
+            Boarders[Unknown88++] = Unknown8C[Unknown7C++];
+        }
+    }
+    AsyncFile1.func_0023BE90("data/char/texps2.big", 0x10);
+    AsyncFile0.func_0023BE90("data/char/mdlps2.big", 0x10);
+    Unknown124.func_00201C10(&AsyncFile0, 0, &AsyncFile1);
+}
+#endif
 
 INCLUDE_ASM("ai/ai", func_00110F28__3cAIi);
 #ifdef SKIP_ASM
@@ -125,7 +158,6 @@ int cAI::func_00110F28(int arg)
 
 INCLUDE_ASM("ai/ai", func_00110FA0__3cAI);
 #ifdef SKIP_ASM
-// 85.2%, see doc/problematic_functions.md
 void cAI::func_00110FA0()
 {
     if (CurrentAIStateHandler) {
@@ -139,7 +171,9 @@ void cAI::func_00110FA0()
         Boarders[i] = 0;
     }
     for (int i = 0; i < 4; i++) {
-        delete Unknown6C[i];
+        if (Unknown6C[i]) {
+            delete Unknown6C[i];
+        }
         Unknown6C[i] = 0;
     }
     AsyncFile1.func_0023BEA0();
@@ -228,13 +262,12 @@ void cAI::func_00111108(int load, int restart)
 
 INCLUDE_ASM("ai/ai", func_001114D0__3cAI);
 #ifdef SKIP_ASM
-// 87.7%, see doc/problematic_functions.md
 void cAI::func_001114D0()
 {
     gBucketMan.purgeBucket(3);
     gBucketMan.purgeBucket(0xD);
     gBucketMan.purgeBucket(4);
-    D_0032B390.Roster.Unknown324 = BXrand();
+    D_0032B390.getRoster()->Unknown324 = BXrand();
     UnknownDC = 1;
     UnknownE0 = 0;
     func_00111108(0, 0);
@@ -244,35 +277,30 @@ void cAI::func_001114D0()
 
 INCLUDE_ASM("ai/ai", func_00111560__3cAI);
 #ifdef SKIP_ASM
-// 69.4%, see doc/problematic_functions.md
 void cAI::func_00111560()
 {
     gBucketMan.purgeBucket(3);
     gBucketMan.purgeBucket(0xD);
     gBucketMan.purgeBucket(4);
-    D_0032B390.Roster.Unknown324 = BXrand();
+    D_0032B390.getRoster()->Unknown324 = BXrand();
     UnknownE0 = 1;
     UnknownDC = 0;
     cBxObjNode* node;
     while ((node = gBucketMan.first(8)) != 0) {
         gBucketMan.remove(node);
     }
-    tAIUnknownRoster* roster = &D_0032B390.Roster;
-    int numHuman = 0;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     int numComputer = 0;
+    int numHuman = 0;
     for (int i = 0; i < roster->Count; i++) {
         tAIUnknownEntry* entry = &roster->Entries[i];
-        cAIUnknownPlayer** slot;
         if (entry->Unknown65 < 0) {
-            slot = &Unknown9C[numComputer];
-            numComputer++;
+            Unknown9C[numComputer]->func_00116A68(i, entry);
+            Boarders[i] = Unknown9C[numComputer++];
         } else {
-            slot = &Unknown8C[numHuman];
-            numHuman++;
+            Unknown8C[numHuman]->func_00116A68(i, entry);
+            Boarders[i] = Unknown8C[numHuman++];
         }
-        (*slot)->Unknown0->func_00116A68(i, entry);
-        cAIUnknownPlayer* player = *slot;
-        Boarders[i] = player ? player->Unknown0 : 0;
         gBucketMan.add(Boarders[i]->Unknown5AE0, 8);
     }
     func_00111108(1, 1);

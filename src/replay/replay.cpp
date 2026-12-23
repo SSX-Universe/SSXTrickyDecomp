@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ai/ai.h"
+#include "_Unknown/tu_00150E38.h"
 #include "sound/bxaudio.h"
 #include "bx/bxobjnode.h"
 #include "replay/replay.h"
@@ -441,11 +442,7 @@ void cReplay::func_00190878(int arg)
         D_00337C58->Unknown730->Unknown1C->func_001128B8();
         if (AutoReplay && Unknown391C) {
             int index = Unknown38EC.func_00195428()->Unknown18;
-            cBoarder* rider = 0;
-            cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[index];
-            if (player) {
-                rider = player->Unknown0;
-            }
+            cBoarder* rider = D_00337C58->Unknown730->Unknown1C->Unknown8C[index];
             float a, b, c, d;
             int unused;
             func_00178968(&a, &b, &c, &d, &unused);
@@ -484,11 +481,7 @@ void cReplay::func_00190878(int arg)
                 Unknown34 = 0;
                 func_0018F0D8();
                 func_00190878(1);
-                cBoarder* rider = 0;
-                cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[Unknown24];
-                if (player) {
-                    rider = player->Unknown0;
-                }
+                cBoarder* rider = D_00337C58->Unknown730->Unknown1C->Unknown8C[Unknown24];
                 float a, b, c, d;
                 int index;
                 func_00178968(&a, &b, &c, &d, &index);

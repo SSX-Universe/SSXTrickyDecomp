@@ -14,6 +14,7 @@
 #include "replay/replay.h"
 #include "string.h"
 #include "input/input.h"
+#include "_Unknown/tu_00150E38.h"
 #include "main/loadmodules.h"
 #include "filesys.h"
 #include "main/gamedata.h"
@@ -73,8 +74,8 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     TrickList = new ("LessonBuffer", 0) cLessonTrickList;
     TrickList->Current = 0;
     TrickList->Total = 0;
-    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
-    Unknown510 = player->Unknown0->Unknown464->Unknown38;
+    cPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    Unknown510 = player->Unknown464->Unknown38;
     const tAIUnknown331EA8* rider = &D_00331EA8[Unknown510];
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     int texture = 0;
@@ -102,7 +103,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     };
     cInputParserUnknown parser;
     if (parser.func_00179A88(0)) {
-        int (*row)[4] = D_00333098[player->Unknown0->Unknown464->Unknown5C][player->Unknown0->Unknown464->Unknown44];
+        int (*row)[4] = D_00333098[player->Unknown464->Unknown5C][player->Unknown464->Unknown44];
         for (int i = 0; buttons[i] != 0; i++) {
             input->func_00179818(row[i][0], parser.func_0017A128(i), parser.func_0017A138(i));
         }
@@ -220,13 +221,13 @@ void cLessonMan::func_0014B768()
     Unknown54 = 0;
     Unknown64 = 0;
     UnknownAC = 0;
-    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    cPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
     if (Unknown50C == 5) {
-        player->Unknown0->Unknown1C = 1.0f;
-        player->Unknown0->Unknown24 = 20.0f;
+        player->cBoarderState::Unknown1C = 1.0f;
+        player->cBoarderState::Unknown24 = 20.0f;
     } else {
-        player->Unknown0->Unknown1C = 0.0f;
-        player->Unknown0->Unknown24 = 0.0f;
+        player->cBoarderState::Unknown1C = 0.0f;
+        player->cBoarderState::Unknown24 = 0.0f;
     }
 }
 #endif
@@ -236,7 +237,7 @@ INCLUDE_ASM("main/lessonman", func_0014B7C8__10cLessonMan);
 void cLessonMan::func_0014B7C8()
 {
     if (func_0014EF28()) {
-        cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+        cPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
         player->Unknown870->Pad->func_0017AA88(&Pose);
         tPadDeviceState pose = TrickList->Tricks[TrickList->Current].Pose;
         player->Unknown870->Pad->func_0017AA80(&pose);
@@ -411,7 +412,7 @@ void cLessonMan::func_0014BD98()
     if (TrickList->Current <= 120) {
         return;
     }
-    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    cPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
     graphics->func_001E9458(9);
     D_00337FE8.Colour.A = 1.0f;
     D_00337FE8.Colour.R = 1.0f;
@@ -675,7 +676,7 @@ INCLUDE_ASM("main/lessonman", func_0014CF38__10cLessonManff);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014CF38(float arg0, float arg1)
 {
-    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    cPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
     TrickInfo.func_00154688(player->Unknown870, Unknown510, Unknown4E8);
     TrickInfo.func_00154B18(player->Unknown870, arg0, arg1);
 }
@@ -803,7 +804,7 @@ void cLessonMan::func_0014D7D0()
     gBucketMan.purgeBucket(4);
     D_00337C58->Unknown730->Unknown38->func_001A7860(12, 0);
     D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00173A98();
-    func_00136EA0(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown0->Unknown5AE0);
+    func_00136EA0(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown5AE0);
     func_00115DC0(D_00337C58->Unknown730->Unknown14);
     D_00337C58->Unknown730->LessonMan->func_0014D898();
     D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00177DB0();
@@ -815,12 +816,12 @@ INCLUDE_ASM("main/lessonman", func_0014D898__10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonMan::func_0014D898()
 {
-    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    cPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
     cEventPath* first = D_00337FB8.func_00197EF0();
     cAIPath* second = D_00337FB8.func_00197EF8(0);
-    player->Unknown0->func_00118068(first, second);
-    player->Unknown0->func_00116AB8();
-    player->Unknown0->func_0011AFE8();
+    player->func_00118068(first, second);
+    player->func_00116AB8();
+    player->func_0011AFE8();
 }
 #endif
 
@@ -1104,9 +1105,9 @@ void cLessonPreviewEndHandler::OnGainState(cLessonMan& man)
     D_00337C58->Unknown730->Unknown38->func_001A7848(10, -1);
     D_00337C58->Unknown730->Unknown38->func_001A7860(14, -1);
     D_00337C58->Unknown730->Unknown1C->func_001117F0();
-    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    cPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
     player->Unknown870->Pad->Unknown2C = 0;
-    player->Unknown0->func_0011DA40();
+    player->func_0011DA40();
     man.func_0014D948();
     man.Unknown53C = 240.0f;
 }
@@ -1228,9 +1229,9 @@ void cLessonPracticeEndHandler::OnGainState(cLessonMan& man)
     D_00337C58->Unknown730->Unknown38->func_001A7848(10, -1);
     D_00337C58->Unknown730->Unknown38->func_001A7860(14, -1);
     D_00337C58->Unknown730->Unknown1C->func_001117F0();
-    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    cPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
     player->Unknown870->Pad->Unknown2C = 0;
-    player->Unknown0->func_0011DA40();
+    player->func_0011DA40();
     man.func_0014D9C8();
     man.Unknown53C = 240.0f;
     cReplay* replay = D_00337C58->Unknown730->Unknown40;
@@ -1268,9 +1269,9 @@ void cLessonEndHandler::OnGainState(cLessonMan& man)
     D_00337C58->Unknown730->Unknown38->func_001A7848(10, -1);
     D_00337C58->Unknown730->Unknown38->func_001A7860(14, -1);
     D_00337C58->Unknown730->Unknown1C->func_001117F0();
-    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    cPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
     player->Unknown870->Pad->Unknown2C = 0;
-    player->Unknown0->func_0011DA40();
+    player->func_0011DA40();
     man.func_0014DA38();
     man.Unknown53C = 330.0f;
 }

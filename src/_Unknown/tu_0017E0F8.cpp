@@ -485,9 +485,9 @@ void cGame::func_00180030()
             cBoarder* rider;
             // getNumPlayers() here would cost the match (98.2%).
             for (int j = 0; j < Unknown1C->Unknown7C; j++) {
-                int place = D_0032B390.func_00166550(Unknown1C->Unknown8C[j]->Unknown0->Unknown464->Unknown65);
+                int place = D_0032B390.func_00166550(Unknown1C->Unknown8C[j]->Unknown464->Unknown65);
                 if (place < lowest && last < place) {
-                    rider = Unknown1C->Unknown8C[j] ? Unknown1C->Unknown8C[j]->Unknown0 : 0;
+                    rider = Unknown1C->Unknown8C[j];
                     lowest = place;
                 }
             }

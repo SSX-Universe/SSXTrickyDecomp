@@ -4,6 +4,7 @@
 #include "ui/overlayman.h"
 #include "bx/appman.h"
 #include "ai/ai.h"
+#include "_Unknown/tu_00150E38.h"
 #include "main/gamedata.h"
 
 INCLUDE_ASM("_Unknown/tu_00112848", func_00112848__3cAI);
@@ -86,7 +87,7 @@ INCLUDE_ASM("_Unknown/tu_00112848", func_00112AF0__15cPreRaceHandlerR3cAI);
 int cPreRaceHandler::func_00112AF0(cAI& ai)
 {
     for (int i = 0; i < ai.Unknown7C; i++) {
-        if (D_0032B390.func_00164840(ai.Unknown8C[i]->Unknown0->Unknown464->Unknown65) >= 8) {
+        if (D_0032B390.func_00164840(ai.Unknown8C[i]->Unknown464->Unknown65) >= 8) {
             return 1;
         }
     }

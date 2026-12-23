@@ -347,7 +347,7 @@ void cRaceHandler::OnUpdate(cAI& ai)
         int finished = 1;
         if (ai.Unknown7C > 0) {
             for (int i = 0; i < ai.Unknown7C && finished; i++) {
-                finished = ai.Unknown8C[i]->Unknown0->func_0011D998();
+                finished = ai.Unknown8C[i]->func_0011D998();
             }
         } else {
             for (int i = 0; i < ai.Unknown88 && finished; i++) {
@@ -374,12 +374,12 @@ void cAI::func_00113A88()
         return;
     }
     for (int i = 0; i < Unknown7C; i++) {
-        cAIUnknownPlayer* player = Unknown8C[i];
+        cPlayer* player = Unknown8C[i];
         if (UnknownE4[i] && player->Unknown870->func_00179758(31)) {
-            player->Unknown0->func_0011CA88()->func_001776F0(1);
+            player->func_0011CA88()->func_001776F0(1);
         } else {
             UnknownE4[i] = player->Unknown870->func_001797A8(31);
-            player->Unknown0->func_0011CA88()->func_001776F0(0);
+            player->func_0011CA88()->func_001776F0(0);
         }
     }
 }
@@ -764,11 +764,11 @@ bool cAI::func_001148D0()
 
 INCLUDE_ASM("ai/aistate", func_001148E8__3cAIi);
 #ifdef SKIP_ASM
-cAIUnknownPlayer* cAI::func_001148E8(int arg)
+cPlayer* cAI::func_001148E8(int arg)
 {
-    cAIUnknownPlayer* found = Unknown8C[0];
+    cPlayer* found = Unknown8C[0];
     for (int i = 0; i < Unknown7C; i++) {
-        if (Unknown8C[i]->Unknown0->Unknown464->Unknown65 == arg) {
+        if (Unknown8C[i]->Unknown464->Unknown65 == arg) {
             found = Unknown8C[i];
             break;
         }

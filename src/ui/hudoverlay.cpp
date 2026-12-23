@@ -3,6 +3,7 @@
 #include "stdio.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "_Unknown/tu_00150E38.h"
 #include "main/gamedata.h"
 #include "main/lessonman.h"
 #include "math/eamath.h"
@@ -1444,7 +1445,7 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
             func_001A6D38(text, left + entry.X, top + height - entry.Y, width * 0.4f, entry.ScaleX, colour, entry.Flags);
         } else if (!D_00337C58->Unknown730->LessonMan && boarder->Unknown24 > 0.0f &&
                    D_0032B390.func_00164840(boarder->Unknown464->Unknown65) >= 8 && boarder->Unknown418 < 0) {
-            cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->func_001148E8(boarder->Unknown464->Unknown65);
+            cPlayer* player = D_00337C58->Unknown730->Unknown1C->func_001148E8(boarder->Unknown464->Unknown65);
             float part = boarder->Unknown24 / 5.0f;
             if (part > 1.0f) {
                 part = 1.0f;

@@ -3,6 +3,7 @@
 #ifdef SKIP_ASM
 #include "object/splinepathnode.h"
 #include "ai/ai.h"
+#include "_Unknown/tu_00150E38.h"
 #include "math/matrix.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
@@ -187,7 +188,7 @@ void cSplinePathNode::func_001FAAD0(t4Vector* direction)
         }
     }
     float distance = Poses[0].Position * *direction;
-    float target = static_cast<const t4Vector&>(last->Unknown0->Unknown140) * *direction + 6000.0f;
+    float target = static_cast<const t4Vector&>(last->Unknown140) * *direction + 6000.0f;
     Speed = (distance - target) / -10.0f;
 }
 #endif

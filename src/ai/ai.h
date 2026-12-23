@@ -45,7 +45,8 @@ class cVideoStreamMan;
 class cParticleMan;
 class cLessonMan;
 class cAIWorld;
-class cAIUnknownPlayer;
+class cComputer;
+class cPlayer;
 class cInput;
 union tComputerInput; // defined in ai/boarderstate.h or tu_00138210.cpp
 class cUnknownTextTable;

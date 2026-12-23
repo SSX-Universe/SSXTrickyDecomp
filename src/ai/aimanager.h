@@ -34,7 +34,7 @@ public:
     void func_00113BC0();
     void func_00113BD0();
     void func_00113BE0();
-    cAIUnknownPlayer* func_001148E8(int arg);
+    cPlayer* func_001148E8(int arg);
     void func_00110980();
     int func_001109B0();
     void func_00110A40();
@@ -69,17 +69,17 @@ public:
     /* 0x60 */ cAIStateHandler* PreviousAIStateHandler;
     /* 0x64 */ cAIStateHandler* CurrentAIStateHandler;
     /* 0x68 */ const char* AIStateName;
-    /* 0x6C */ void* Unknown6C[4];
+    /* 0x6C */ cInput* Unknown6C[4];
     /* 0x7C */ int Unknown7C; // a count (of Unknown8C)
     /* 0x80 */ int Unknown80; // the number of computer riders (func_00115100)
     /* 0x84 */ int Unknown84; // a count too: Unknown8C holds Unknown7C + Unknown84 (func_001785C0)
     /* 0x88 */ int Unknown88; // a count (the array at 0xC4 and the table D_0032B390 have this many entries)
-    /* 0x8C */ cAIUnknownPlayer* Unknown8C[4];
-    /* 0x9C */ cAIUnknownPlayer* Unknown9C[6];
-    /* 0xB4 */ cAIUnknownPlayer* UnknownB4[4];
+    /* 0x8C */ cPlayer* Unknown8C[4];
+    /* 0x9C */ cComputer* Unknown9C[6];
+    /* 0xB4 */ void* UnknownB4[4]; // only cleared in what is decompiled
     /* 0xC4 */ cBoarder* Boarders[6]; // the riders, Unknown88 of them
-    /* 0xDC */ int UnknownDC;
-    /* 0xE0 */ int UnknownE0;
+    /* 0xDC */ bool UnknownDC;
+    /* 0xE0 */ bool UnknownE0;
     /* 0xE4 */ bool UnknownE4[6];
     /* 0xFC */ cAsyncBigFile AsyncFile0;
     /* 0x110 */ cAsyncBigFile AsyncFile1;

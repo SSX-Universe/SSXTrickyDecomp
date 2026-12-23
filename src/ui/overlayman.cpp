@@ -1893,7 +1893,7 @@ void cPauseMenuOverlay::func_001AC7E0()
         } else {
             Unknown04->func_0019D6E0(0.8f * 0.87f, 320.0f, 275.0f, name);
         }
-        cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->func_001148E8(id);
+        cPlayer* player = D_00337C58->Unknown730->Unknown1C->func_001148E8(id);
         Unknown7F8.func_00154688(player->Unknown870, rider, Unknown7F4);
         Unknown7F8.func_00154B18(player->Unknown870, 320.0f, 303.0f);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));

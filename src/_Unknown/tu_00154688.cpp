@@ -3,6 +3,7 @@
 #pragma implementation "tu_00154688.h"
 #include "_Unknown/tu_00154688.h"
 #include "ai/ai.h"
+#include "_Unknown/tu_00150E38.h"
 #include "input/input.h"
 #include "render/font.h"
 #include "stdio.h"
@@ -66,9 +67,9 @@ void func_001546C8(cInput* input, char* text, const tTrickKeys* trick)
     int flips = trick->Flips;
     cAI* ai = D_00337C58->Unknown730->Unknown1C;
     for (int i = 0; i < ai->Unknown7C; i++) {
-        cAIUnknownPlayer* player = ai->Unknown8C[i];
+        cPlayer* player = ai->Unknown8C[i];
         if (player->Unknown870 == input) {
-            if (player->Unknown0->Unknown464->Unknown40) {
+            if (player->Unknown464->Unknown40) {
                 flips = -flips;
             }
             break;
