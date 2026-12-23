@@ -1,6 +1,15 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ai/ai.h"
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016E6B0", __11CamDirectorPCc);
+#ifdef SKIP_ASM
+CamDirector::CamDirector(const char* name)
+{
+    Data = static_cast<tCamDirectorData*>(func_0016E518(name, 2));
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016E6B0", func_0016E6F0);
 

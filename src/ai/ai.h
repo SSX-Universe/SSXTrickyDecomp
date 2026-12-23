@@ -147,6 +147,7 @@ struct tCamLookValues {
 struct tCamLook {
     void func_001722E8(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3, int arg4, int arg5, float arg6);
     void func_001730C0(float x, float y, float z, float value);
+    void func_001730D8();
 
     /* 0x00 */ tCamLookValues Unknown00;
     /* 0x44 */ tCamLookValues* Unknown44;
@@ -171,6 +172,7 @@ struct tCamDataValues {
 struct tCamData {
     void func_0016E8F0(float first, float second);
     void func_001703A0(float x, float y, float z);
+    void func_001703B8();
     void func_0016E900(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3);
 
     /* 0x000 */ tCamDataValues Unknown000;
@@ -188,6 +190,7 @@ public:
     virtual ~CamCamera();
     tCamData* func_0016DDA8();
     tCamLook* func_0016DDB8();
+    void func_0016DDD0();
 
     /* 0x4 */ tCamDataPair* Data;
 };
@@ -495,6 +498,10 @@ public:
 
     void func_0015F020();
     int func_0015EEC0(int layer);
+    void func_0015EEF8(float delta);
+    void func_0015EF48(int value);
+    void func_0015EF98(int kind);
+    void func_0015F050();
     int func_0015F060(cBoarderSequence* sequence, tSkelSequenceList* list, int id, int offset, int start);
     void func_0015F5B8(cBoarderSequence* sequence);
     t4Vector func_0015FA40(int layer);
@@ -533,7 +540,7 @@ public:
     /* 0x008 */ int SequenceIds[3];
     /* 0x014 */ int Unknown014;
     /* 0x018 */ float Unknown018;
-    /* 0x01C */ int Unknown01C;
+    /* 0x01C */ unsigned int Unknown01C;
     /* 0x020 */ float Unknown020;
     /* 0x024 */ cBoarder* Unknown24; // the rider
     /* 0x028 */ tSkelSequenceList Layers[3];

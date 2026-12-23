@@ -828,13 +828,56 @@ int cAIUnknown46C0::func_00161400(cBoarderSequence* sequence)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161528__14cAIUnknown46C0P16cBoarderSequence);
+#ifdef SKIP_ASM
+int cAIUnknown46C0::func_00161528(cBoarderSequence* sequence)
+{
+    Layers[0].func_00203BD8(sequence);
+    return func_0015FCF8(0x223, 0, 5);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161568__14cAIUnknown46C0P16cBoarderSequence);
+#ifdef SKIP_ASM
+int cAIUnknown46C0::func_00161568(cBoarderSequence* sequence)
+{
+    Layers[0].func_00203BD8(sequence);
+    return func_0015FCF8(0x2DF, 0, 5);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001615A8__14cAIUnknown46C0P16cBoarderSequence);
+#ifdef SKIP_ASM
+int cAIUnknown46C0::func_001615A8(cBoarderSequence* sequence)
+{
+    Layers[0].func_00203BD8(sequence);
+    return func_0015FCF8(0x2DE, 0, 5);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001615E8__14cAIUnknown46C0P16cBoarderSequence);
+#ifdef SKIP_ASM
+int cAIUnknown46C0::func_001615E8(cBoarderSequence* sequence)
+{
+    Layers[0].func_00203BD8(sequence);
+    if (Unknown24->Unknown420 == 2) {
+        return func_0015FCF8(0x202, 0, 5);
+    }
+    return func_0015FCF8(0x1FF, 0, 5);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161640__14cAIUnknown46C0P16cBoarderSequencei);
+#ifdef SKIP_ASM
+// Ends a sequence; the result is the id that follows, 0x300 if it's the same one.
+int cAIUnknown46C0::func_00161640(cBoarderSequence* sequence, int id)
+{
+    int next = 0x300;
+    if (id != sequence->Id) {
+        next = id;
+    }
+    Layers[D_00325FA8[id].Layer].func_00203BD8(sequence);
+    return next;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001616A0);

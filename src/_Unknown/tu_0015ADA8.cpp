@@ -4,6 +4,25 @@
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015ADA8__FiP8cBoarder);
+#ifdef SKIP_ASM
+int func_0015ADA8(int id, cBoarder* rider)
+{
+    int source = D_00325FA8[id].Kind;
+    if (source == 0) {
+        return D_003C0BD0[id][rider->Unknown420];
+    } else if (source == 1) {
+        if (rider->Unknown464->Unknown3C < 12) {
+            return D_003C2FC8[id][rider->Unknown464->Unknown3C];
+        }
+        return 0x585;
+    } else if (source == 3) {
+        tRiderSequenceVariants range = D_003BF180[id];
+        int row = range.First + func_0023D4D8() % range.Count;
+        return D_003BFD80[row][rider->Unknown420];
+    }
+    return D_003BFFD0[id];
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015AEC0__Fv);
 #ifdef SKIP_ASM
@@ -2093,17 +2112,95 @@ void func_0015AEC0()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015ADA8", __14cAIUnknown46C0);
+#ifdef SKIP_ASM
+cAIUnknown46C0::cAIUnknown46C0()
+{
+    if (D_0032B38C == 0) {
+        func_0015AEC0();
+        D_0032B38C = 1;
+    }
+    func_0015EE30();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015EE30__14cAIUnknown46C0);
+#ifdef SKIP_ASM
+void cAIUnknown46C0::func_0015EE30()
+{
+    for (int i = 0; i < 3; i++) {
+        Layers[i].func_00203C20();
+        SequenceIds[i] = 0x300;
+    }
+    Unknown020 = 0.0f;
+    Unknown01C = 0xFFFFFFFF;
+    Unknown018 = 1.0f;
+    Unknown014 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015EEC0__14cAIUnknown46C0i);
+#ifdef SKIP_ASM
+int cAIUnknown46C0::func_0015EEC0(int layer)
+{
+    if (SequenceIds[layer] == 0x300) {
+        return 8;
+    }
+    return D_00325FA8[SequenceIds[layer]].Unknown00;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015EEF8);
+INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015EEF8__14cAIUnknown46C0f);
+#ifdef SKIP_ASM
+void cAIUnknown46C0::func_0015EEF8(float delta)
+{
+    for (int i = 0; i < 3; i++) {
+        Layers[i].func_0015A658(delta);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015EF48);
+INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015EF48__14cAIUnknown46C0i);
+#ifdef SKIP_ASM
+void cAIUnknown46C0::func_0015EF48(int value)
+{
+    for (int i = 0; i < 3; i++) {
+        Layers[i].func_0015A690(value);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015EF98);
+INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015EF98__14cAIUnknown46C0i);
+#ifdef SKIP_ASM
+// 90.3%, see doc/problematic_functions.md
+void cAIUnknown46C0::func_0015EF98(int kind)
+{
+    for (int i = 0; i < 3; i++) {
+        cBoarderSequence* sequence = static_cast<cBoarderSequence*>((Layers + i)->Head.Next);
+        cSkelSequence* end = &(Layers + i)->Tail;
+        while (sequence != end) {
+            int id = sequence->Id;
+            if (kind == 28 || D_00325FA8[id].Unknown00 == kind) {
+                sequence->Unknown60 = -1;
+            }
+            sequence = static_cast<cBoarderSequence*>(sequence->Next);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015F020__14cAIUnknown46C0);
+#ifdef SKIP_ASM
+void cAIUnknown46C0::func_0015F020()
+{
+    Layers[1].func_00203C20();
+    SequenceIds[1] = 0x300;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015F050);
+INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015F050__14cAIUnknown46C0);
+#ifdef SKIP_ASM
+void cAIUnknown46C0::func_0015F050()
+{
+    Layers[1].func_0015A600(10);
+}
+#endif

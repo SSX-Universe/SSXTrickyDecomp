@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ai/ai.h"
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016E8F0__8tCamDataff);
 
@@ -10,9 +13,9 @@ INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016FE60);
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_001703A0__8tCamDatafff);
 
-INCLUDE_ASM("_Unknown/tu_0016E8F0", func_001703B8__Fv);
+INCLUDE_ASM("_Unknown/tu_0016E8F0", func_001703B8__8tCamData);
 #ifdef SKIP_ASM
-void func_001703B8()
+void tCamData::func_001703B8()
 {
 }
 #endif

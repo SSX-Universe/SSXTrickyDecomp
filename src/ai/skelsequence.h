@@ -43,6 +43,7 @@ class cBoarderSequence;
 // descriptive name
 class tSkelSequenceList {
 public:
+    tSkelSequenceList() { func_00203B48(); }
     void func_0015A600(int frames);
     void func_0015A658(float delta);
     void func_0015A690(int value);

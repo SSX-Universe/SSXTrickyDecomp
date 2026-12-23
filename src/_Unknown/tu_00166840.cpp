@@ -1,30 +1,223 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "main/gamedata.h"
+#include "bx/appman.h"
+#include "bx/bxutil.h"
+#include "realmem.h"
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00166840__15tAIUnknownTable);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00166840()
+{
+    REAL__MEM_free(Unknown36FC);
+    Unknown36FC = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00166870__15tAIUnknownTable);
+#ifdef SKIP_ASM
+// 45.6%, see doc/problematic_functions.md
+void tAIUnknownTable::func_00166870()
+{
+    Unknown3710 = 1;
+    MEM_copy(&Roster, Unknown36FC, sizeof(Roster));
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_001668A0__15tAIUnknownTable);
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_001668F0);
+INCLUDE_ASM("_Unknown/tu_00166840", func_001668F0__20tAIUnknownCoursePartiii);
+#ifdef SKIP_ASM
+void tAIUnknownCoursePart::func_001668F0(int a, int b, int count)
+{
+    Unknown68 = a;
+    Unknown6C = b;
+    Count = count;
+    for (int i = 0; i < 5; i++) {
+        tAIUnknownCourseEntry* entry = &Entries[i];
+        entry->Unknown00[0] = 0;
+        entry->Unknown10 = 0;
+        entry->Unknown0C = BXrand() % 12;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00166968__FP20tAIUnknownCoursePartiPC21tAIUnknownCourseEntry);
+#ifdef SKIP_ASM
+// Puts an entry in its place by its value; returns where, or 0 if it isn't good enough.
+tAIUnknownCourseEntry* func_00166968(tAIUnknownCoursePart* part, int value, const tAIUnknownCourseEntry* entry)
+{
+    for (int i = 0; i < part->Count; i++) {
+        tAIUnknownCourseEntry* place = &part->Entries[i];
+        if (part->Unknown68 ? place->Unknown10 < value : value < place->Unknown10) {
+            for (int j = part->Count - 2; j >= i; j--) {
+                part->Entries[j + 1] = part->Entries[j];
+            }
+            *place = *entry;
+            place->Unknown10 = value;
+            return place;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00166A58__15tAIUnknownTable);
+#ifdef SKIP_ASM
+// The points of the pads' riders, their stats and what these can be raised to.
+void tAIUnknownTable::func_00166A58()
+{
+    for (int i = 0; i < 4; i++) {
+        if (Slots[i].Id >= 0) {
+            tAIUnknownSlotExtra* extra = Slots[i].Unknown18;
+            PointScale[i] = extra->ScaledPoints;
+            AvailablePoints[i] = static_cast<int>(PointScale[i] * 0.4f + 0.5f);
+            Unknown3840[i] = AvailablePoints[i];
+            if (D_003352AC) {
+                AvailablePoints[i] = 0;
+                Unknown3840[i] = 0;
+            }
+            int total = 0;
+            for (int j = 0; j < 4; j++) {
+                MinStats[i][j] = extra->Stats[j];
+                CurrentStats[i][j] = MinStats[i][j];
+                MaxStats[i][j] = static_cast<int>(D_00331EA8[Slots[i].Unknown14->Unknown00].StatScale[j] * 0.4f + 0.5f);
+                if (D_003352AC) {
+                    CurrentStats[i][j] = MaxStats[i][j];
+                    MinStats[i][j] = MaxStats[i][j];
+                }
+                total += MaxStats[i][j] - CurrentStats[i][j];
+            }
+            if (total < Unknown3840[i]) {
+                Unknown3840[i] = total;
+                AvailablePoints[i] = total;
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00166C70);
+INCLUDE_ASM("_Unknown/tu_00166840", func_00166C70__15tAIUnknownTable);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00166C70()
+{
+    for (int i = 0; i < 13; i++) {
+        Options.Unknown00F8[i].Unknown14 = i;
+        Options.Unknown00F8[i].Unknown18 = 0;
+        Options.Unknown00F8[i].Unknown1C = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00166CB0);
+INCLUDE_ASM("_Unknown/tu_00166840", func_00166CB0__15tAIUnknownTableiG14tAIUnknown3294i);
+#ifdef SKIP_ASM
+// Keeps a rider's bests, and the course each was made on.
+void tAIUnknownTable::func_00166CB0(int rider, tAIUnknown3294 results, int course)
+{
+    if (Options.Unknown00F8[rider].Unknown60.Unknown00[0].Value < results.Unknown48) {
+        Options.Unknown00F8[rider].Unknown60.Unknown00[0].Value = results.Unknown48;
+        Options.Unknown00F8[rider].Unknown60.Unknown00[0].Track = static_cast<tCourseId>(course);
+    }
+    if (Options.Unknown00F8[rider].Unknown60.Unknown00[1].Value < results.Unknown1C) {
+        Options.Unknown00F8[rider].Unknown60.Unknown00[1].Value = results.Unknown1C;
+        Options.Unknown00F8[rider].Unknown60.Unknown00[1].Track = static_cast<tCourseId>(course);
+    }
+    if (Options.Unknown00F8[rider].Unknown60.Unknown00[2].Value < results.Unknown10) {
+        Options.Unknown00F8[rider].Unknown60.Unknown00[2].Value = results.Unknown10;
+        Options.Unknown00F8[rider].Unknown60.Unknown00[2].Track = static_cast<tCourseId>(course);
+    }
+    if (Options.Unknown00F8[rider].Unknown60.Unknown00[3].Value < results.Unknown14) {
+        Options.Unknown00F8[rider].Unknown60.Unknown00[3].Value = results.Unknown14;
+        Options.Unknown00F8[rider].Unknown60.Unknown00[3].Track = static_cast<tCourseId>(course);
+    }
+    if (Options.Unknown00F8[rider].Unknown60.Unknown20[0].Value < results.Unknown5C) {
+        Options.Unknown00F8[rider].Unknown60.Unknown20[0].Value = results.Unknown5C;
+        Options.Unknown00F8[rider].Unknown60.Unknown20[0].Track = static_cast<tCourseId>(course);
+    }
+    if (Options.Unknown00F8[rider].Unknown60.Unknown20[1].Value < results.Unknown60) {
+        Options.Unknown00F8[rider].Unknown60.Unknown20[1].Value = results.Unknown60;
+        Options.Unknown00F8[rider].Unknown60.Unknown20[1].Track = static_cast<tCourseId>(course);
+    }
+    if (Options.Unknown00F8[rider].Unknown60.Unknown20[2].Value < results.Unknown64) {
+        Options.Unknown00F8[rider].Unknown60.Unknown20[2].Value = results.Unknown64;
+        Options.Unknown00F8[rider].Unknown60.Unknown20[2].Track = static_cast<tCourseId>(course);
+    }
+    for (int i = 0; i < 6; i++) {
+        if (results.Unknown84[i] > Options.Unknown00F8[rider].Unknown60.Unknown6C[i].Value) {
+            Options.Unknown00F8[rider].Unknown60.Unknown6C[i].Value = results.Unknown84[i];
+            Options.Unknown00F8[rider].Unknown60.Unknown6C[i].Track = static_cast<tCourseId>(course);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00166FA0__15tAIUnknownTableiii);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00166FA0(int id, int course, int value)
+{
+    if (value < Options.Unknown00F8[id].UnknownFC[course] || Options.Unknown00F8[id].UnknownFC[course] == -1) {
+        Options.Unknown00F8[id].UnknownFC[course] = value;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00166FE0__15tAIUnknownTableiii);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00166FE0(int id, int course, int value)
+{
+    if (Options.Unknown00F8[id].Unknown130[course] < value) {
+        Options.Unknown00F8[id].Unknown130[course] = value;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00167010__15tAIUnknownTableii);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00167010(int id, int index)
+{
+    Options.Unknown00F8[id].Unknown60.Unknown38[index]++;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00167038__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+bool tAIUnknownTable::func_00167038(int id)
+{
+    return func_00164DC0(id) == 6;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00167060__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00167060(int pad)
+{
+    int i;
+    for (i = 0; i < 4; i++) {
+        D_0032B390.func_001637D0(i);
+    }
+    D_0032B390.func_001635B8(0, pad, 0);
+    for (i = 0; i < D_0032B390.getRoster()->Count; i++) {
+        if (D_0032B390.getRoster()->Entries[i].Unknown65 == pad) {
+            break;
+        }
+    }
+    if (i >= D_0032B390.getRoster()->Count) {
+        int pads[2];
+        pads[0] = pad;
+        pads[1] = 0;
+        if (pad == 0) {
+            pads[1] = 1;
+        }
+        int next = 0;
+        for (i = 0; i < D_0032B390.getRoster()->Count; i++) {
+            if (D_0032B390.getRoster()->Entries[i].Unknown65 != -1) {
+                D_0032B390.getRoster()->Entries[i].Unknown65 = pads[next++];
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00167170);
 

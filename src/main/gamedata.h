@@ -90,9 +90,11 @@ public:
 // A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
 class tAIUnknownCoursePart {
 public:
+    void func_001668F0(int a, int b, int count); // empties the entries, with random riders
+
     /* 0x00 */ tAIUnknownCourseEntry Entries[5];
     /* 0x64 */ int Count;
-    /* 0x68 */ char Unknown68[4];
+    /* 0x68 */ int Unknown68;
     /* 0x6C */ int Unknown6C; // the values are times
 };
 class tAIUnknownRecord150 {
@@ -118,16 +120,20 @@ struct tSlotValue {
     /* 0x04 */ int Unknown04;
 };
 
-// Descriptive name: a best value and the track it was made on.
+// Descriptive name: a track, an index into D_00332F28. An enum: func_00161B40 stores the bests' tracks and the ints around
+// them in another order than for ints.
+enum tCourseId { COURSE_NONE = 13 }; // one more than the last course
+
+// Descriptive name: a best value and the track it was made on (func_00166CB0 keeps them).
 struct tRiderBest {
     /* 0x00 */ int Value;
-    /* 0x04 */ int Track; // an index into D_00332F28
+    /* 0x04 */ tCourseId Track;
 };
 
 // Descriptive name: the same for a time.
 struct tRiderBestTime {
     /* 0x00 */ float Value; // in seconds
-    /* 0x04 */ int Track;
+    /* 0x04 */ tCourseId Track;
 };
 
 // Descriptive name: the bests of a rider, as the rider profile's fourth page shows them (cFE3DStateRiderProfile::func_00285230
@@ -148,7 +154,7 @@ public:
     /* 0x0C */ unsigned char ScaledStats[4];
     /* 0x10 */ unsigned char Stats[4];
     /* 0x14 */ int Unknown14;
-    /* 0x18 */ char Unknown18[4];
+    /* 0x18 */ int Unknown18;
     /* 0x1C */ int Unknown1C; // a bit set
     /* 0x20 */ int Unknown20; // set once all six prizes of kind 5 have been given
     /* 0x24 */ tAIUnknownExtraEntry Unknown24[13];
@@ -184,7 +190,8 @@ public:
     /* 0x167C */ int Unknown167C;
     /* 0x1680 */ int Unknown1680;
     /* 0x1684 */ int Unknown1684[4]; // one per player (copied to the player's slot)
-    /* 0x1694 */ char Unknown1694[8];
+    /* 0x1694 */ int Unknown1694;
+    /* 0x1698 */ int Unknown1698;
     /* 0x169C */ int Unknown169C;
     /* 0x16A0 */ int Unknown16A0[2]; // per view: the camera (func_00173E08)
     /* 0x16A8 */ int Unknown16A8;
@@ -394,7 +401,9 @@ struct tAIUnknown3294 {
     /* 0x70 */ char Unknown70[4];
     /* 0x74 */ tTrickNameDef Unknown74; // the trick the results show
     /* 0x7C */ int Unknown7C; // the score
-    /* 0x80 */ char Unknown80[0x24];
+    /* 0x80 */ char Unknown80[4];
+    /* 0x84 */ int Unknown84[6];
+    /* 0x9C */ char Unknown9C[8];
     /* 0xA4 */ int UnknownA4[2]; // per player
     /* 0xAC */ int UnknownAC[2];
     /* 0xB4 */ int UnknownB4[2]; // one per player
@@ -512,6 +521,8 @@ public:
     const unsigned short* func_00164808(int id);
     const unsigned short* func_001634C0(int n);
     void func_00161A98();
+    void func_00166C70();
+    void func_00166CB0(int rider, tAIUnknown3294 results, int course);
     void func_00166870();
     void func_00167060(int index);
     void func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* out);

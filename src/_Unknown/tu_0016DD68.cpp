@@ -1,12 +1,43 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ai/ai.h"
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016DD68", __9CamCameraPCc);
+#ifdef SKIP_ASM
+CamCamera::CamCamera(const char* name)
+{
+    Data = static_cast<tCamDataPair*>(func_0016E518(name, 0));
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DDA8__9CamCamera);
+#ifdef SKIP_ASM
+tCamData* CamCamera::func_0016DDA8()
+{
+    Data->Unknown11C = &Data->Unknown000;
+    return Data;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DDB8__9CamCamera);
+#ifdef SKIP_ASM
+tCamLook* CamCamera::func_0016DDB8()
+{
+    tCamLook* look = &Data->Unknown120;
+    look->Unknown44 = &look->Unknown00;
+    return look;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DDD0);
+INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DDD0__9CamCamera);
+#ifdef SKIP_ASM
+void CamCamera::func_0016DDD0()
+{
+    Data->func_001703B8();
+    Data->Unknown120.func_001730D8();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DE00);
 

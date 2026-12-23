@@ -603,22 +603,148 @@ void func_00167D98()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00167208", func_00167DA0__18cAggressionManagerii);
+#ifdef SKIP_ASM
+int cAggressionManager::func_00167DA0(int first, int second)
+{
+    return Relations[first][second].Unknown4;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00167208", func_00167DC0__18cAggressionManagerii);
+#ifdef SKIP_ASM
+int cAggressionManager::func_00167DC0(int first, int second)
+{
+    return Relations[first][second].Unknown0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00167208", func_00167DE0__18cAggressionManagerii);
+#ifdef SKIP_ASM
+int cAggressionManager::func_00167DE0(int first, int second)
+{
+    return Relations[first][second].Unknown8;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00167208", func_00167E00__18cAggressionManagerii);
+#ifdef SKIP_ASM
+int cAggressionManager::func_00167E00(int first, int second)
+{
+    return Relations[first][second].UnknownC;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", func_00167E20);
+INCLUDE_ASM("_Unknown/tu_00167208", func_00167E20__18cAggressionManageri);
+#ifdef SKIP_ASM
+// The rider this one has a relation of 1 with, 12 for none.
+int cAggressionManager::func_00167E20(int rider)
+{
+    int other = 12;
+    for (int i = 0; i < 12; i++) {
+        if (Relations[rider][i].UnknownC == 1) {
+            other = i;
+        }
+    }
+    return other;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", func_00167E60);
+INCLUDE_ASM("_Unknown/tu_00167208", func_00167E60__18cAggressionManageri);
+#ifdef SKIP_ASM
+// The rider this one has a relation of 2 with, 12 for none.
+int cAggressionManager::func_00167E60(int rider)
+{
+    int other = 12;
+    for (int i = 0; i < 12; i++) {
+        if (Relations[rider][i].UnknownC == 2) {
+            other = i;
+        }
+    }
+    return other;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00167208", func_00167EA0__18cAggressionManageriP15tAIUnknownEntryP19tAIUnknownTableSlot);
+#ifdef SKIP_ASM
+// Fills in how each entry's rider gets on with the others.
+void cAggressionManager::func_00167EA0(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots)
+{
+    for (int i = 0; i < count; i++) {
+        for (int j = 0; j < count; j++) {
+            int first = entries[i].Unknown38;
+            int second = entries[j].Unknown38;
+            if (entries[j].Unknown65 >= 0) {
+                entries[i].Unknown20[j].Unknown0 = slots[D_0032B390.func_00166550(entries[j].Unknown65)].Unknown18->Values[first].Unknown04;
+            } else {
+                entries[i].Unknown20[j].Unknown0 = func_00167DA0(first, second);
+            }
+            entries[i].Unknown20[j].Unknown1 = func_00167DE0(first, second);
+            entries[i].Unknown20[j].Unknown2 = func_00167DC0(first, second);
+            entries[i].Unknown20[j].Unknown3 = func_00167E00(first, second);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00167208", func_00168028__18cAggressionManageriP15tAIUnknownEntry);
+#ifdef SKIP_ASM
+// 99.3%, see doc/problematic_functions.md
+void cAggressionManager::func_00168028(int count, tAIUnknownEntry* entries)
+{
+    for (int i = 0; i < count; i++) {
+        for (int j = 0; j < count; j++) {
+            switch (entries[i].Unknown20[j].Unknown3) {
+            case 1:
+                entries[i].Unknown20[j].Unknown0 -= 3;
+                break;
+            case 2:
+                entries[i].Unknown20[j].Unknown0--;
+                break;
+            case 0:
+                entries[i].Unknown20[j].Unknown0 -= 2;
+                break;
+            }
+            if (entries[i].Unknown20[j].Unknown0 < 0) {
+                entries[i].Unknown20[j].Unknown0 = 0;
+            }
+            int start = func_00167DA0(entries[i].Unknown38, entries[j].Unknown38);
+            if (entries[i].Unknown20[j].Unknown0 < start) {
+                entries[i].Unknown20[j].Unknown0 = start;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00167208", func_00168180__18cAggressionManageriP15tAIUnknownEntry);
+#ifdef SKIP_ASM
+// 99.3%, see doc/problematic_functions.md
+void cAggressionManager::func_00168180(int count, tAIUnknownEntry* entries)
+{
+    for (int i = 0; i < count; i++) {
+        for (int j = 0; j < count; j++) {
+            switch (entries[i].Unknown20[j].Unknown3) {
+            case 1:
+                entries[i].Unknown20[j].Unknown0 -= 3;
+                break;
+            case 2:
+                entries[i].Unknown20[j].Unknown0--;
+                break;
+            case 0:
+                entries[i].Unknown20[j].Unknown0 -= 2;
+                break;
+            }
+            if (entries[i].Unknown20[j].Unknown0 < 0) {
+                entries[i].Unknown20[j].Unknown0 = 0;
+            }
+            int start = func_00167DA0(entries[i].Unknown38, entries[j].Unknown38);
+            if (entries[i].Unknown20[j].Unknown0 < start) {
+                entries[i].Unknown20[j].Unknown0 = start;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00167208", func_001682D8__Fv);
 #ifdef SKIP_ASM
