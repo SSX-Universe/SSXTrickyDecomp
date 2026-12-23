@@ -32,6 +32,12 @@ public:
     float* OPTS_GetVolControl() { return mVolControl[mInst]; }
     const void* OPTS_GetPos() { return mPosition[mInst]; }
     float OPTS_GetRadius() { return mRadius[mInst]; }
+    bool OPTS_GetStaticPos() { return mPosStatic[mInst]; }
+    tSndPlayCallback OPTS_GetCallback() { return mCallback[mInst]; }
+    void* OPTS_GetPtr() { return mPtr[mInst]; }
+    float OPTS_GetVanish() { return mVanish[mInst]; }
+    bool OPTS_GetExternalVol() { return mExternalVol[mInst]; }
+    bool OPTS_GetCloseOnEnd() { return mCloseOnEnd[mInst]; }
     cDelayOpts* OPTS_GetDelay() { return &mDelay[mInst]; }
     SNDPLAYOPTS* OPTS_Current() { return &mCurrent[mInst]; }
     void OPTS_Open(); // pushes a level with the defaults
