@@ -43,7 +43,19 @@ public:
     /* 0x0034 */ char Unknown0034[0x348C];
 };
 
-// The trail: a ring of up to 100 records of 0x40 bytes.
+// A record of the trail (unnamed): the two edges of the board. Size 0x40.
+struct tAIUnknownTrail {
+    /* 0x00 */ t4Vector Left;
+    /* 0x10 */ t4Vector Right;
+    /* 0x20 */ char Unknown20[0xC];
+    /* 0x2C */ float LeftAlpha;
+    /* 0x30 */ float RightAlpha;
+    /* 0x34 */ int Unknown34;
+    /* 0x38 */ int IsEnd; // the strip stops here
+    /* 0x3C */ float Width; // of the texture
+};
+
+// The trail: a ring of up to 100 records.
 class cAIUnknown3E0Part8020 {
 public:
     cAIUnknown3E0Part8020();
@@ -52,10 +64,13 @@ public:
     void func_001331A8();
     void func_001333C0(int side);
 
-    /* 0x0000 */ char Unknown0000[0x1940];
-    /* 0x1940 */ int Unknown1940;
+    /* 0x0000 */ tAIUnknownTrail Current;
+    /* 0x0040 */ tAIUnknownTrail Records[100];
+    /* 0x1940 */ int Unknown1940; // the next record to write
     /* 0x1944 */ int Unknown1944; // the number of records in use
-    /* 0x1948 */ char Unknown1948[0x48];
+    /* 0x1948 */ char Unknown1948[8];
+    /* 0x1950 */ int Unknown1950; // whether the current record is drawn
+    /* 0x1954 */ char Unknown1954[0x3C];
 };
 
 class cAIUnknown3E0Part99B0 {
@@ -98,21 +113,6 @@ public:
     /* 0xB600 */ cAIUnknown3E0PartB600 UnknownB600;
 };
 
-// Descriptive name: a vertex as cPS2GraphicsMan::DrawMenuStrip takes it. Size 0x30.
-struct tBoarderVertex {
-    tBoarderVertex() {}
-
-    /* 0x00 */ float U;
-    /* 0x04 */ float V;
-    /* 0x08 */ float Q;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int R;
-    /* 0x14 */ int G;
-    /* 0x18 */ int B;
-    /* 0x1C */ int A;
-    /* 0x20 */ t4Vector Position;
-};
-
 // The object at 0x3E4 of cBoarderRender (unnamed; its allocation is called "PlayerIndicator").
 class cAIUnknown3E4 {
 public:
@@ -125,7 +125,7 @@ public:
     /* 0x020 */ t4Vector Unknown020;
     /* 0x030 */ t4Vector Unknown030;
     /* 0x040 */ t4Vector Unknown040[8];
-    /* 0x0C0 */ tBoarderVertex Unknown0C0[8];
+    /* 0x0C0 */ tBxVertex Unknown0C0[8];
     /* 0x240 */ float Unknown240;
     /* 0x244 */ float Unknown244;
     /* 0x248 */ float Unknown248;
@@ -177,6 +177,136 @@ INCLUDE_ASM("ai/boarderrender", func_00132648__21cAIUnknown3E0Part8020P8cBoarder
 INCLUDE_ASM("ai/boarderrender", func_001331A8__21cAIUnknown3E0Part8020);
 
 INCLUDE_ASM("ai/boarderrender", func_001333C0__21cAIUnknown3E0Part8020i);
+#ifdef SKIP_ASM
+// Draws one side of the trail as strips; the texture's narrow end is at the fainter edge.
+void cAIUnknown3E0Part8020::func_001333C0(int side)
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    t4Vector offset = 10.0f * getRow(graphics->GetView(), 2);
+    int brightness = side ? 0x80 : -0x40;
+    int count = 0;
+    int odd = 0;
+    tBxVertex vertices[202];
+    int wide = -1; // which edge has the wide end, 0 right and 1 left
+    tBxVertex* last[2];
+    last[0] = 0;
+    last[1] = 0;
+    if (Unknown1950) {
+        int left = static_cast<int>(Current.LeftAlpha * brightness);
+        int right = static_cast<int>(Current.RightAlpha * brightness);
+        if (left < 0) {
+            left = 0;
+        }
+        if (right < 0) {
+            right = 0;
+        }
+        float leftU;
+        float rightU;
+        if (right < left) {
+            leftU = 0.0f;
+            rightU = Current.Width;
+            wide = 0;
+        } else {
+            leftU = Current.Width;
+            rightU = 0.0f;
+            wide = 1;
+        }
+        vertices[count].Position = Current.Left - offset;
+        vertices[count].R = 0x80;
+        vertices[count].G = 0x80;
+        vertices[count].A = left;
+        vertices[count].B = 0x80;
+        vertices[count].Unknown08 = 1.0f;
+        vertices[count].U = leftU;
+        vertices[count].V = 0.0f;
+        last[0] = &vertices[count];
+        count++;
+        vertices[count].Position = Current.Right - offset;
+        vertices[count].R = 0x80;
+        vertices[count].G = 0x80;
+        vertices[count].A = right;
+        vertices[count].B = 0x80;
+        vertices[count].Unknown08 = 1.0f;
+        vertices[count].U = rightU;
+        vertices[count].V = 0.0f;
+        last[1] = &vertices[count];
+        count++;
+        odd = !odd;
+    }
+    int index = Unknown1940 - 1;
+    for (int i = 0; i < Unknown1944 - 1; i++) {
+        if (index < 0) {
+            index += 100;
+        }
+        int left = static_cast<int>(Records[index].LeftAlpha * brightness);
+        int right = static_cast<int>(Records[index].RightAlpha * brightness);
+        if (left < 0) {
+            left = 0;
+        }
+        if (right < 0) {
+            right = 0;
+        }
+        float leftU;
+        float rightU;
+        if (right < left) {
+            leftU = 0.0f;
+            rightU = Records[index].Width;
+            if (wide != 0) {
+                if (wide != -1) {
+                    right = 0;
+                    left = 0;
+                    last[0]->A = 0;
+                    last[1]->A = 0;
+                }
+                wide = 0;
+            }
+        } else {
+            leftU = Records[index].Width;
+            rightU = 0.0f;
+            if (wide != 1) {
+                if (wide != -1) {
+                    right = 0;
+                    left = 0;
+                    last[0]->A = 0;
+                    last[1]->A = 0;
+                }
+                wide = 1;
+            }
+        }
+        vertices[count].Position = Records[index].Left - offset;
+        vertices[count].R = 0x80;
+        vertices[count].G = 0x80;
+        vertices[count].A = left;
+        vertices[count].B = 0x80;
+        vertices[count].Unknown08 = 1.0f;
+        vertices[count].U = leftU;
+        vertices[count].V = odd ? 1.0f : 0.0f;
+        last[0] = &vertices[count];
+        count++;
+        vertices[count].Position = Records[index].Right - offset;
+        vertices[count].R = 0x80;
+        vertices[count].G = 0x80;
+        vertices[count].A = right;
+        vertices[count].B = 0x80;
+        vertices[count].Unknown08 = 1.0f;
+        vertices[count].U = rightU;
+        vertices[count].V = odd ? 1.0f : 0.0f;
+        last[1] = &vertices[count];
+        count++;
+        odd = !odd;
+        if (Records[index].IsEnd) {
+            if (count >= 3) {
+                graphics->DrawMenuStrip(count, vertices, 0);
+            }
+            count = 0;
+        }
+        index--;
+    }
+    if (count >= 3) {
+        graphics->DrawMenuStrip(count, vertices, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E4);
 #ifdef SKIP_ASM
@@ -192,7 +322,7 @@ void cAIUnknown3E4::func_00133890()
 {
     for (int i = 0; i < 8; i++) {
         Unknown040[i] = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-        Unknown0C0[i].Q = 1.0f;
+        Unknown0C0[i].Unknown08 = 1.0f;
     }
     Unknown240 = 20000.0f;
     Unknown244 = -130.90843f;
