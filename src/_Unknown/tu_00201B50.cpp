@@ -167,7 +167,6 @@ void cAsyncBdrLoad::func_002021F8(int index)
 {
     tBdrLoadSlot* slot = &Slots[index];
     cBoarder* rider = slot->Boarder;
-    cAIUnknown79C* character = &rider->Unknown79C;
     for (int i = 0; i < 3; i++) {
         if (slot->CharacterFiles[i] >= 0) {
             if (Unknown0C && i == 2) {
@@ -186,11 +185,11 @@ void cAsyncBdrLoad::func_002021F8(int index)
             slot->BoardData[i] = 0;
         }
     }
-    if (character->Unknown3F14) {
+    if (rider->Unknown79C.isLoaded()) {
         if (slot->Flags.has8()) {
             rider->func_00116A18(!slot->Flags.Unknown13);
         } else if (slot->Flags.has9()) {
-            func_002070E8(character);
+            func_002070E8(&rider->Unknown79C);
         }
     }
     func_00201138(slot);
