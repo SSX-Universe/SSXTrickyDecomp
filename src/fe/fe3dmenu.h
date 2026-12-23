@@ -16,7 +16,7 @@ int func_0026CE88(const int* message);
 int func_0026CE98(const int* message);
 int func_0026CEA8(const int* message);
 
-// Places a thing at pos. A cFE3DThing method in all but name: it would sit beside func_002ACB20 in ui/uidef.h.
+// Descriptive name: places a thing at pos. A cFE3DThing method in all but name: it would sit beside func_002ACB20 in ui/uidef.h.
 inline void placeThing(cFE3DThing* thing, const t4Vector& pos)
 {
     t4Vector offset = pos - thing->Unknown80;

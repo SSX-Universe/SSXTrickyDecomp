@@ -183,6 +183,7 @@ void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
 
 INCLUDE_ASM("fe/fe3dstate", func_002720F8__10cFE3DStateiii);
 #ifdef SKIP_ASM
+// 96.3%, see doc/problematic_functions.md
 void cFE3DState::func_002720F8(float y, int titleId, int commands, int duration)
 {
     float barHeight = func_002759C8(9)->Height;

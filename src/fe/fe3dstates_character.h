@@ -24,12 +24,6 @@ public:
     /* 0x140 */ cListNode* Unknown140;
 };
 
-// A widget with an index at 0x110 (the TrickBook screen's entries).
-class cFE3DWidgetIndexed : public cFE3DWidget {
-public:
-    /* 0x110 */ int Unknown110;
-};
-
 // Sets the string of a text widget (the empty string is a single zero word in .rodata).
 void func_002B0F68(cFE3DWidget* widget, int id);
 void func_002B0FB8(cFE3DWidget* text, const unsigned short* string);
@@ -83,7 +77,7 @@ public:
     /* 0xD8 */ cFE3DWSingleLineText* UnknownD8[4]; // the stats as text
     /* 0xE8 */ cFE3DWidget* UnknownE8;
     /* 0xEC */ cFE3DWSingleLineText* UnknownEC;
-    /* 0xF0 */ cFE3DWidgetIndexed* UnknownF0[10];
+    /* 0xF0 */ cFE3DIcon* UnknownF0[10];
     /* 0x118 */ cFE3DWidget* Unknown118;
     /* 0x11C */ cFE3DWSingleLineText* Unknown11C;
     /* 0x120 */ cFE3DWidget* Unknown120;
@@ -155,12 +149,12 @@ public:
     /* 0x68 */ cUnknown23BB70 Unknown68;
     /* 0xF4 */ int UnknownF4;
     /* 0xF8 */ int UnknownF8;
-    /* 0xFC */ cFE3DWidgetIndexed* UnknownFC;
+    /* 0xFC */ cFE3DIcon* UnknownFC;
     /* 0x100 */ cFE3DWidget* Unknown100; // takes the colour of the page
     /* 0x104 */ cFE3DMenu* Unknown104;
     /* 0x108 */ cFE3DWSingleLineText* Unknown108;
     /* 0x10C */ cFE3DWidget* Unknown10C;
-    /* 0x110 */ cFE3DWidgetIndexed* Unknown110;
+    /* 0x110 */ cFE3DIcon* Unknown110;
 };
 
 class cFE3DStateHintBook : public cFE3DState {
@@ -197,7 +191,7 @@ public:
 
     /* 0x54 */ int Unknown54;
     /* 0x58 */ char Unknown58[0x494];
-    /* 0x4EC */ cFE3DWidgetIndexed* Unknown4EC;
+    /* 0x4EC */ cFE3DIcon* Unknown4EC;
     /* 0x4F0 */ cFE3DWGroup* Unknown4F0[5]; // one for each page
     /* 0x504 */ cFE3DMenu* Unknown504;
     /* 0x508 */ cFE3DWidget* Unknown508; // marks the row of the menu
