@@ -1,6 +1,7 @@
 #include "common.h"
 #include "realmem.h"
 #include "ai/aiworld.h"
+#include "math/eamath.h"
 #include "sound/icepick/worldsound.h"
 #include "sound/icepick/worldtriggermanager.h"
 
@@ -182,6 +183,146 @@ void func_0022B330(void* block)
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtrigger", TriggerWorldAudio__11cWorldSoundRC8t4Vectori);
+#ifdef SKIP_ASM
+// 96.1%, see doc/problematic_functions.md
+// Triggers every audio volume near the view's position: those of the instances in its grid cell.
+void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
+{
+    int x = static_cast<int>((position.Vector.X - Origin.Vector.X + CellSize) / CellSize) - 1;
+    int y = static_cast<int>((position.Vector.Y - Origin.Vector.Y + CellSize) / CellSize) - 1;
+    int index = Width * y + x;
+    if (index < 0 || index >= Width * Height) {
+        return;
+    }
+    for (tAudioGridNode* node = Cells[index].Head; node != 0; node = node->Next) {
+        tInstanceAudio* audio = node->Audio;
+        t3Vector instancePos;
+        tAudioVolume* volumes[4];
+        t3Vector pos;
+        t3Vector delta;
+        instancePos = t3Vector(audio->Instance->Position.Vector.X, audio->Instance->Position.Vector.Y,
+                               audio->Instance->Position.Vector.Z);
+
+        tInstanceAudioData* data = audio->Data;
+        int numVolumes = data->NumVolumes;
+        char* cursor = data->Volumes;
+        for (int j = 0; j < numVolumes; j++) {
+            tAudioVolume* volume = reinterpret_cast<tAudioVolume*>(cursor);
+            volumes[j] = volume;
+            switch (volume->m_eType) {
+            case kAUDIO_VOLUME_SPHERE:
+                cursor += sizeof(tAudioVolumeSphere);
+                break;
+            case kAUDIO_VOLUME_ELLIPSE:
+                cursor += sizeof(tAudioVolumeEllipse);
+                break;
+            case kAUDIO_VOLUME_CONE:
+                cursor += sizeof(tAudioVolumeCone);
+                break;
+            case kAUDIO_VOLUME_AMBIENT:
+                cursor += sizeof(tAudioVolumeAmbient);
+                break;
+            }
+        }
+
+        for (int i = 0; i < numVolumes; i++) {
+            float distance;
+            switch (volumes[i]->m_eType) {
+            case kAUDIO_VOLUME_SPHERE: {
+                tAudioVolumeSphere* sphere = static_cast<tAudioVolumeSphere*>(volumes[i]);
+                pos = instancePos + t3Vector(sphere->m_f3pos[0], sphere->m_f3pos[1], sphere->m_f3pos[2]);
+                delta = t3Vector(position.Vector.X - pos.Vector.X, position.Vector.Y - pos.Vector.Y,
+                                 position.Vector.Z - pos.Vector.Z);
+                distance = __builtin_fabsf(~delta);
+                if (distance < sphere->m_fRadius) {
+                    gWorldTriggerManager->HandleTrigger(
+                        reinterpret_cast<int>(audio->Instance), i, view, sphere->m_eTrigger,
+                        CalculateVolume(sphere->m_fDecayRate, distance / sphere->m_fRadius), true, pos);
+                }
+                break;
+            }
+            case kAUDIO_VOLUME_ELLIPSE: {
+                tAudioVolumeEllipse* ellipse = static_cast<tAudioVolumeEllipse*>(volumes[i]);
+                pos = instancePos + t3Vector(ellipse->m_f3pos[0], ellipse->m_f3pos[1], ellipse->m_f3pos[2]);
+                delta = t3Vector(position.Vector.X - pos.Vector.X, position.Vector.Y - pos.Vector.Y,
+                                 position.Vector.Z - pos.Vector.Z);
+                t3Vector dir;
+                t3Vector side;
+                t3Vector up;
+                t3Vector zAxis;
+                dir = t3Vector(ellipse->m_f3dir[0], ellipse->m_f3dir[1], ellipse->m_f3dir[2]);
+                zAxis = t3Vector(0.0f, 0.0f, 1.0f);
+                side = zAxis % dir;
+                side = side * (1.0f / ~side);
+                up = dir % side;
+                float along =
+                    dir.Vector.X * delta.Vector.X + dir.Vector.Y * delta.Vector.Y +
+                    dir.Vector.Z * delta.Vector.Z;
+                float across =
+                    side.Vector.X * delta.Vector.X + side.Vector.Y * delta.Vector.Y +
+                    side.Vector.Z * delta.Vector.Z;
+                float above =
+                    up.Vector.X * delta.Vector.X + up.Vector.Y * delta.Vector.Y +
+                    up.Vector.Z * delta.Vector.Z;
+                float alongTerm =
+                    ellipse->m_f3radius[0] != 0.0f
+                        ? (along * along) / (ellipse->m_f3radius[0] * ellipse->m_f3radius[0])
+                        : 0.0f;
+                float acrossTerm =
+                    ellipse->m_f3radius[1] != 0.0f
+                        ? (across * across) / (ellipse->m_f3radius[1] * ellipse->m_f3radius[1])
+                        : 0.0f;
+                float aboveTerm =
+                    ellipse->m_f3radius[2] != 0.0f
+                        ? (above * above) / (ellipse->m_f3radius[2] * ellipse->m_f3radius[2])
+                        : 0.0f;
+                distance = alongTerm + acrossTerm + aboveTerm;
+                if (distance < 1.0f) {
+                    gWorldTriggerManager->HandleTrigger(reinterpret_cast<int>(audio->Instance), i, view,
+                                                        ellipse->m_eTrigger, CalculateVolume(ellipse->m_fDecayRate, distance), true, pos);
+                }
+                break;
+            }
+            case kAUDIO_VOLUME_CONE: {
+                tAudioVolumeCone* cone = static_cast<tAudioVolumeCone*>(volumes[i]);
+                pos = instancePos + t3Vector(cone->m_f3pos[0], cone->m_f3pos[1], cone->m_f3pos[2]);
+                t3Vector dir = t3Vector(position.Vector.X - pos.Vector.X, position.Vector.Y - pos.Vector.Y,
+                                               position.Vector.Z - pos.Vector.Z);
+                distance = __builtin_fabsf(~dir);
+                if (distance < cone->m_fRadius) {
+                    dir *= 1.0f / distance;
+                    t3Vector axis(cone->m_f3dir[0], cone->m_f3dir[1], cone->m_f3dir[2]);
+                    float cosAngle =
+                        dir.Vector.X * axis.Vector.X + dir.Vector.Y * axis.Vector.Y +
+                        dir.Vector.Z * axis.Vector.Z;
+                    if (cosAngle > cone->m_fcoscone) {
+                        float volume = CalculateVolume(cone->m_fDecayRate, distance / cone->m_fRadius);
+                        float coneAngle = EA::Math::fACos(cone->m_fcoscone);
+                        float angle = EA::Math::fACos(cosAngle);
+                        volume *= CalculateVolume(cone->m_fDropOff, angle / coneAngle);
+                        gWorldTriggerManager->HandleTrigger(reinterpret_cast<int>(audio->Instance), i, view,
+                                                        cone->m_eTrigger, volume, true, pos);
+                    }
+                }
+                break;
+            }
+            case kAUDIO_VOLUME_AMBIENT: {
+                tAudioVolumeAmbient* ambient = static_cast<tAudioVolumeAmbient*>(volumes[i]);
+                pos = instancePos + t3Vector(ambient->m_f3pos[0], ambient->m_f3pos[1], ambient->m_f3pos[2]);
+                t3Vector toView = t3Vector(position.Vector.X - pos.Vector.X, position.Vector.Y - pos.Vector.Y,
+                                               position.Vector.Z - pos.Vector.Z);
+                distance = __builtin_fabsf(~toView);
+                if (distance < ambient->m_fRadius) {
+                    gWorldTriggerManager->HandleTrigger(reinterpret_cast<int>(audio->Instance), i, view,
+                                                        ambient->m_eTrigger, 1.0f, false, pos);
+                }
+                break;
+            }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtrigger", func_0022BAF8__FPviRiT2T2T2);
 #ifdef SKIP_ASM
