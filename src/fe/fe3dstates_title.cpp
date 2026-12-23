@@ -19,6 +19,15 @@
 #include "ui/overlaycolours.h"
 #endif
 
+#ifdef SKIP_ASM
+// Always inlined in retail; the same as fe/fe3dstate's.
+inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, int font)
+    : cFE3DWEntry(state, parent, 2, 6)
+{
+    func_002B3300(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, reinterpret_cast<int>(parent), font));
+}
+#endif
+
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__15cFE3DStateTitle);
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateTitle::func_002764A0()
@@ -355,6 +364,119 @@ void cFE3DStateDVDContent::func_00296870(int id)
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00297178__20cFE3DStateDVDContent);
+#ifdef SKIP_ASM
+// 99.3%, see doc/problematic_functions.md
+// Builds the jukebox: two columns of tracks, and the title and artist of the one that plays.
+// 99.3%, see doc/problematic_functions.md
+void cFE3DStateDVDContent::func_00297178()
+{
+    tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
+    tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
+    tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
+    tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
+    float spacing = D_00348030;
+    cFE3DWList* columns = new ("f3DVDjukeLst", 0) cFE3DWList(this, 0, 0, 0, 1);
+    cFE3DWList* left = new ("f3DVDLeftJukeLst", 0) cFE3DWList(this, 0, 0, 0, 1);
+    cFE3DWList* right = new ("f3DVDRightJukeLst", 0) cFE3DWList(this, 0, 0, 0, 1);
+    left->Unknown15C = spacing;
+    right->Unknown15C = spacing;
+    columns->unknownSlot40(left);
+    columns->unknownSlot40(right);
+    for (int i = 0; i < 21; i++) {
+        cFE3DWSingleLineText* item;
+        if (i < 11) {
+            item = new ("f3dtxtTRACK", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(left), D_00337C58->Unknown60);
+            item->func_002AC3B0(2, t4Vector(640.0f, 0.0f, 0.0f, 0.0f), 30, 0);
+            item->unknownSlot3(0);
+            item->unknownSlot31(1);
+            left->unknownSlot40(item);
+        } else {
+            item = new ("f3dtxtTRACK", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(right), D_00337C58->Unknown60);
+            item->func_002AC3B0(2, t4Vector(-640.0f, 0.0f, 0.0f, 0.0f), 30, 0);
+            item->unknownSlot3(0);
+            item->unknownSlot31(1);
+            right->unknownSlot40(item);
+        }
+        item->ID = i;
+        item->func_002B1638(D_003480C8[i].Unknown0);
+        item->unknownSlot32(colour0);
+        item->unknownSlot33(colour1);
+        item->unknownSlot34(colour3);
+        item->unknownSlot35(colour2);
+        item->unknownSlot9(colour1);
+        item->func_002B4A80(D_003481C4);
+        item->func_002B4A90(0);
+    }
+    setPosition(left, -600.0f, 0.0f);
+    setPosition(right, 1020.0f, 0.0f);
+    left->Unknown154 = 6;
+    left->Unknown190 = 1;
+    left->Unknown150 = 1;
+    left->Unknown13C = 0;
+    left->Unknown158 = 1;
+    right->Unknown154 = 6;
+    right->Unknown190 = 1;
+    right->Unknown150 = 1;
+    right->Unknown13C = 0;
+    right->Unknown158 = 1;
+    columns->Unknown154 = 6;
+    columns->Unknown190 = 1;
+    columns->Unknown13C = 0;
+    columns->Unknown150 = 0;
+    columns->Unknown158 = 1;
+    columns->Unknown70 = 2;
+    setPosition(columns, 0.0f, 160.0f);
+    columns->Unknown180 = 1;
+    setMenuKey(left, 4, -1);
+    setMenuKey(left, 5, -1);
+    setMenuKey(right, 4, -1);
+    setMenuKey(right, 5, -1);
+    setMenuKey(columns, 4, -1);
+    setMenuKey(columns, 5, -1);
+    columns->unknownSlot39();
+    Unknown70 = columns;
+    func_002763F0(columns);
+    float y = 115.0f;
+    float x = 250.0f;
+    float scale = 0.9f;
+    UnknownA0 = new ("f3DVDcurPlayTitle", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown60);
+    UnknownA4 = new ("f3DVDcurPlayArtist", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown60);
+    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown110)->func_002B15E8(0xDD1);
+    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown110)->func_002B15E8(0xDD2);
+    UnknownA0->Unknown11C = 9;
+    UnknownA4->Unknown11C = 9;
+    UnknownA0->Unknown130 = 10;
+    UnknownA4->Unknown130 = 10;
+    UnknownA0->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    UnknownA4->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown110)->func_002B4A90(0);
+    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown110)->func_002B4A80(scale);
+    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown110)->func_002B4A90(0);
+    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown110)->func_002B4A80(scale);
+    cFE3DWSingleLineText* text = new ("f3DVDPlayTitle", 0)
+        cFE3DWSingleLineText(this, reinterpret_cast<int>(UnknownA0), D_00337C58->Unknown60);
+    text->func_002B4A90(0);
+    text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    text->func_002B1638("");
+    text->func_002B4A80(scale);
+    UnknownA0->func_002B32A8(text);
+    text = new ("f3DVDPlayArtist", 0)
+        cFE3DWSingleLineText(this, reinterpret_cast<int>(UnknownA4), D_00337C58->Unknown60);
+    text->func_002B4A90(0);
+    text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    text->func_002B1638("");
+    text->func_002B4A80(scale);
+    UnknownA4->func_002B32A8(text);
+    setPosition(UnknownA0, x, y);
+    setPosition(UnknownA4, x, y + 30.0f);
+    UnknownA0->unknownSlot39();
+    UnknownA4->unknownSlot39();
+    UnknownA0->unknownSlot4(0);
+    UnknownA4->unknownSlot4(0);
+    func_002763F0(UnknownA0);
+    func_002763F0(UnknownA4);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00297FA0__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
