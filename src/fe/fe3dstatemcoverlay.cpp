@@ -20,7 +20,7 @@ cFEStateMCOverlay::cFEStateMCOverlay(int fileType, int save)
 {
     Unknown484 = 0;
     Unknown480 = 0;
-    Unknown488 = 0;
+    Unknown488 = false;
     Unknown4A0 = 0;
     Unknown2C78 = 0;
     Unknown2C7C = 0;
@@ -65,7 +65,6 @@ cFEStateMCOverlay::~cFEStateMCOverlay()
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00276460__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 void cFEStateMCOverlay::func_00276460()
 {
     char text[0x30];
@@ -161,12 +160,7 @@ void cFEStateMCOverlay::func_00276460()
         cFE3DWText(this, Unknown2C78, D_00337C58->Unknown60);
     widget->ID = 16;
     widget->Unknown70 = 1;
-    {
-        t4Vector target(0.0f, 50.0f, 0.0f, 0.0f);
-        t4Vector offset(target - widget->Unknown80);
-        offset.Vector.W = 1.0f;
-        widget->unknownSlot13(offset);
-    }
+    placeThing(widget, t4Vector(0.0f, 50.0f, 0.0f, 0.0f));
     widget->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     func_002B0FB8(widget, "  ");
     Unknown2C78->func_002762E0(widget);
@@ -198,15 +192,9 @@ void cFEStateMCOverlay::func_00276460()
     Unknown2C7C->Unknown70 = 1;
     cFE3DWText* status = Unknown2C7C;
     if (mSave) {
-        t4Vector target(20.0f, 255.0f, 0.0f, 0.0f);
-        t4Vector offset(target - status->Unknown80);
-        offset.Vector.W = 1.0f;
-        status->unknownSlot13(offset);
+        placeThing(status, t4Vector(20.0f, 255.0f, 0.0f, 0.0f));
     } else {
-        t4Vector target(20.0f, 280.0f, 0.0f, 0.0f);
-        t4Vector offset(target - status->Unknown80);
-        offset.Vector.W = 1.0f;
-        status->unknownSlot13(offset);
+        placeThing(status, t4Vector(20.0f, 280.0f, 0.0f, 0.0f));
     }
     Unknown2C7C->unknownSlot38(t4Vector(600.0f, 50.0f, 0.0f, 0.0f));
     static_cast<cFE3DWGroup*>(func_002763E0())->func_002762E0(Unknown2C7C);
@@ -216,12 +204,7 @@ void cFEStateMCOverlay::func_00276460()
     Unknown2C80->unknownSlot4(0);
     Unknown2C80->Unknown70 = 1;
     cFE3DWText* prompt = Unknown2C80;
-    {
-        t4Vector target(0.0f, 325.0f, 0.0f, 0.0f);
-        t4Vector offset(target - prompt->Unknown80);
-        offset.Vector.W = 1.0f;
-        prompt->unknownSlot13(offset);
-    }
+    placeThing(prompt, t4Vector(0.0f, 325.0f, 0.0f, 0.0f));
     Unknown2C80->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     static_cast<cFE3DWGroup*>(func_002763E0())->func_002762E0(Unknown2C80);
     func_002742E8();
@@ -359,7 +342,6 @@ void cFEStateMCOverlay::func_001D3AD8()
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3AD0__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-// 89.5%, see doc/problematic_functions.md
 void cFEStateMCOverlay::func_001D3AD0()
 {
     switch (mFileType) {
@@ -369,7 +351,7 @@ void cFEStateMCOverlay::func_001D3AD0()
         break;
     case 0: {
         void* block = D_0032B390.Unknown36FC;
-        Unknown488 = 1;
+        Unknown488 = true;
         Unknown4A0 = static_cast<char*>(block);
         readFile(mFileCursor, static_cast<char*>(block), sizeof(tAIUnknownRoster));
         break;
@@ -380,7 +362,6 @@ void cFEStateMCOverlay::func_001D3AD0()
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackReadUpdate__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
 int cFEStateMCOverlay::callbackReadUpdate(int remaining)
 {
     if (mFileType != 0) {
@@ -388,7 +369,7 @@ int cFEStateMCOverlay::callbackReadUpdate(int remaining)
     }
     if (Unknown488) {
         tAIUnknownRoster* roster = reinterpret_cast<tAIUnknownRoster*>(Unknown4A0);
-        Unknown488 = 0;
+        Unknown488 = false;
         int checksum = roster->Unknown334;
         roster->Unknown334 = 0;
         int sum = func_002CE04C(roster, sizeof(tAIUnknownRoster));
@@ -737,7 +718,6 @@ void cFEStateMCOverlay::func_00291DA8(int id, int arg, int flags)
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291E00__17cFEStateMCOverlayPCUsii);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
 void cFEStateMCOverlay::func_00291E00(const unsigned short* text, int visible, int flags)
 {
     t4Vector lineSize;
@@ -1072,7 +1052,6 @@ void cFEStateMCOverlay::func_00292D80()
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292E70__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
 void cFEStateMCOverlay::func_00292E70()
 {
     t4Vector size;
@@ -1082,26 +1061,18 @@ void cFEStateMCOverlay::func_00292E70()
     mpMemCard->GetDeviceName(Unknown21C, text, 0x80);
     static_cast<cFE3DWSingleLineText*>(widget)->func_002B15D0(text);
     widget->unknownSlot37(&size);
-    float height = size.Vector.Y;
-    position.Vector.X = 320.0f - size.Vector.X * 0.5f;
-    position.Vector.Y = Unknown38->Unknown80.Vector.Y + 60.0f;
-    {
-        t4Vector offset(position - widget->Unknown80);
-        offset.Vector.W = 1.0f;
-        widget->unknownSlot13(offset);
-    }
+    float height = size.y();
+    position.x() = 320.0f - size.x() * 0.5f;
+    position.y() = func_002763E0()->Unknown80.y() + 60.0f;
+    placeThing(widget, position);
     widget->unknownSlot4(1);
     widget = getWidget(this, 0x16);
     mpMemCard->GetStatus(text);
     static_cast<cFE3DWText*>(widget)->func_002B0F18(text);
     widget->unknownSlot37(&size);
-    position.Vector.X = 320.0f - size.Vector.X * 0.5f;
-    position.Vector.Y = Unknown38->Unknown80.Vector.Y + 60.0f + height + 7.0f;
-    {
-        t4Vector offset(position - widget->Unknown80);
-        offset.Vector.W = 1.0f;
-        widget->unknownSlot13(offset);
-    }
+    position.x() = 320.0f - size.x() * 0.5f;
+    position.y() = func_002763E0()->Unknown80.y() + 60.0f + height + 7.0f;
+    placeThing(widget, position);
     widget->unknownSlot4(1);
 }
 #endif

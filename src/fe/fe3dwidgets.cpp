@@ -1102,7 +1102,7 @@ cFE3DWText::cFE3DWText(cFE3DState* state, cFE3DWidget* parent, cFont* font)
     Unknown12C.func_00196028(Unknown110);
     cFE3DWText::unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     func_002B4E60(1);
-    Unknown11C = 0;
+    Unknown11C = false;
 }
 #endif
 
@@ -2356,7 +2356,7 @@ void cFE3DWText::unknownSlot39()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE0__10cFE3DWTexti);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE0__10cFE3DWTextb);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE8__10cFE3DWText);
 

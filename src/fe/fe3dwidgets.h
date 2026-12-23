@@ -433,8 +433,8 @@ public:
     /* 0x14 */ float Unknown14;
     /* 0x18 */ float Unknown18;
     /* 0x1C */ int Unknown1C;
-    /* 0x20 */ int Unknown20;
-    /* 0x24 */ int Unknown24;
+    /* 0x20 */ bool Unknown20;
+    /* 0x24 */ bool Unknown24;
     /* 0x28 */ char Unknown28[0x10];
     /* 0x38 */ float Unknown38; // multiplies the alpha
     /* 0x3C */ tVec4F Unknown3C; // the colour (cFE3DWText slot 9 sets it)
@@ -473,7 +473,7 @@ public:
         text->func_001961F0(value, text->Unknown14);
     }
     int func_002B4CD8() { return Unknown12C.UnknownA70[0] == 0; }
-    void func_002B4DE0(int value) { Unknown11C = value; }
+    void func_002B4DE0(bool value) { Unknown11C = value; }
     int func_002B4DE8() { return Unknown11C; }
     void func_002B4E60(int value)
     {
@@ -499,7 +499,7 @@ public:
     /* 0x110 */ cFont* Unknown110;
     /* 0x114 */ int Unknown114;
     /* 0x118 */ int Unknown118;
-    /* 0x11C */ int Unknown11C;
+    /* 0x11C */ bool Unknown11C;
     /* 0x120 */ int Unknown120;
     /* 0x124 */ int Unknown124;
     /* 0x128 */ int Unknown128;

@@ -74,7 +74,7 @@ public:
 
     /* 0x480 */ int Unknown480;
     /* 0x484 */ int Unknown484;
-    /* 0x488 */ int Unknown488; // set until the checksum of the first block read is checked
+    /* 0x488 */ bool Unknown488; // set until the checksum of the first block read is checked
     /* 0x48C */ char Unknown48C[4];
     /* 0x490 */ int Unknown490; // a text id the constructor picks from the file type and direction
     /* 0x494 */ int Unknown494;
