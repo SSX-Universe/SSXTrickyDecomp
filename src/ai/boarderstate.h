@@ -69,6 +69,13 @@ public:
 // Each of these rider values starts with equal X and Z and a zero Y.
 // descriptive name
 // X goes towards Z by Y in a second.
+// How hard the rider's last contact with another was (descriptive names). An enum: retail reads ints past its stores.
+enum tContactStrength {
+    kContactLight = 0,
+    kContactMedium = 1,
+    kContactHard = 2
+};
+
 struct tBoarderValue {
     // Descriptive name. In line eleven times in update__8cBoarder.
     void update() { X = rateslide(X, Z, Y * (1.0f / 60.0f)); }
@@ -85,6 +92,12 @@ struct tBoarderValue {
     {
         Z = target;
         Y = rate;
+    }
+    // Descriptive name: lets it go to target in time.
+    void TimeSlide(float target, float time)
+    {
+        Z = target;
+        Y = fabsf(target - X) / time;
     }
     // Descriptive name: func_001230E0 in line, as in function 0x116AB8.
     void set(float value)
@@ -140,8 +153,8 @@ public:
     /* 0x108 */ int Unknown118;
     /* 0x10C */ int Unknown11C;
     /* 0x110 */ int Unknown120; // the slot in use
-    /* 0x114 */ int Unknown124;
-    /* 0x118 */ int Unknown128;
+    /* 0x114 */ tContactStrength Unknown124;
+    /* 0x118 */ bool Unknown128;
     /* 0x11C */ float Unknown12C;
     /* 0x120 */ float Unknown130;
     /* 0x124 */ float Unknown134;
