@@ -1879,7 +1879,7 @@ int cPS2GraphicsMan::AddTexture(const char* data, const char* name, unsigned int
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPC5SHAPE);
 #ifdef SKIP_ASM
-// 93.7%, see doc/problematic_functions.md
+// 94.0%, see doc/problematic_functions.md
 // The size a refpacked block unpacks to (three bytes, high byte first).
 static inline int unpackedSize(const unsigned char* packed)
 {
@@ -2965,7 +2965,7 @@ void cPS2GraphicsMan::UploadImageRows(int src, int dbp, int w, int height, int d
         packet[14] = static_cast<unsigned long>(qwc) | (1UL << 15) | (2UL << 58);
         packet[15] = 0;
         unsigned long srcHi = static_cast<unsigned long>(src) << 32;
-        packet[16] = qwc | (height != 0 ? srcHi | (3UL << 28) : srcHi);
+        packet[16] = qwc | ((static_cast<unsigned long>(src) << 32) | (height != 0 ? 3UL << 28 : 0));
         dsay += rows;
         packet[17] = 0;
         packet += 18;
