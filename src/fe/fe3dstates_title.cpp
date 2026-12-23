@@ -214,7 +214,7 @@ cFE3DState* cFE3DStateDVDContent::func_002764A0()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateDVDContent);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00296870);
+INCLUDE_ASM("fe/fe3dstates_title", func_00296870__20cFE3DStateDVDContenti);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00297178);
 
@@ -295,8 +295,99 @@ void cFE3DStateDVDContent::func_00299688()
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__20cFE3DStateDVDContentP11cFE3DWidgetT1);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__20cFE3DStateDVDContentP11cFE3DWidget);
+#ifdef SKIP_ASM
+// 99.9%, see doc/problematic_functions.md
+void cFE3DStateDVDContent::func_002759A0(cFE3DWidget* widget)
+{
+    if (UnknownA8 != 0) {
+        return;
+    }
+    if (Unknown30 == Unknown3C) {
+        switch (widget->ID) {
+        case 4:
+        case 7:
+        case 8:
+            UnknownA8 = 2;
+            Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown30)->List.getByIndex(0));
+            Unknown94->Unknown30 = 1;
+            Unknown94->unknownSlot3(1);
+            func_00275468(0);
+            func_00299688();
+            Unknown7C->Unknown30 = 1;
+            Unknown7C->unknownSlot3(1);
+            D_00337C58->Unknown734->UnknownA4->unknownSlot9(1);
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 5:
+        case 6:
+            cFE3DState::func_002759A0(widget);
+            break;
+        }
+    } else if (Unknown30 == Unknown68) {
+        int id = widget->ID;
+        UnknownA8 = 4;
+        Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown30)->List.getByIndex(0));
+        Unknown94->Unknown30 = 1;
+        Unknown94->unknownSlot3(1);
+        func_00275468(0);
+        func_00296870(id);
+        func_002718F0(this, 0xC);
+        Unknown78->Unknown30 = 1;
+        Unknown78->unknownSlot3(1);
+    } else if (Unknown30 == Unknown70) {
+        func_00299338(widget);
+    } else if (Unknown30 == Unknown6C) {
+        cFE3DState::func_002759A0(widget);
+    } else if (Unknown30 == Unknown74) {
+        cFE3DState::func_002759A0(widget);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00275888__20cFE3DStateDVDContentP11cFE3DWidget);
+#ifdef SKIP_ASM
+// 100.0%, see doc/problematic_functions.md
+void cFE3DStateDVDContent::func_00275888(cFE3DWidget* widget)
+{
+    if (Unknown30 == Unknown3C) {
+        cFE3DState::func_00275888(widget);
+        return;
+    }
+    if (Unknown30 == Unknown68) {
+        UnknownA8 = 5;
+        Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown30)->List.getByIndex(0));
+        Unknown94->Unknown30 = 1;
+        Unknown94->unknownSlot3(1);
+        Unknown78->Unknown30 = 1;
+        Unknown78->unknownSlot3(1);
+        func_001F9CA0(D_00337C58->Unknown728, 2, 1);
+    } else if (Unknown30 == Unknown6C) {
+        UnknownA8 = 7;
+        Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown30)->List.getByIndex(0));
+        Unknown94->Unknown30 = 1;
+        Unknown94->unknownSlot3(1);
+        Unknown64->unknownSlot4(0);
+        func_002718F0(this, 10);
+    } else if (Unknown30 == Unknown70) {
+        D_00337C58->Unknown734->UnknownA4->unknownSlot31();
+        UnknownA8 = 9;
+        Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(0))->List.getByIndex(0));
+        Unknown94->Unknown30 = 1;
+        Unknown94->unknownSlot3(1);
+        static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->Unknown30 = 1;
+        static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown70->List.getByIndex(1))->List.getByIndex(0))->unknownSlot3(1);
+    } else if (Unknown30 == Unknown74) {
+        UnknownA8 = 11;
+        Unknown94 = static_cast<cFE3DWidget*>(static_cast<cFE3DMenu*>(Unknown30)->List.getByIndex(0));
+        Unknown94->Unknown30 = 1;
+        Unknown94->unknownSlot3(1);
+    }
+    func_00275468(0);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002763A0__20cFE3DStateDVDContent);
 
