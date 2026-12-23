@@ -6,6 +6,7 @@
 #include "bx/bxutil.h"
 #include "realmem.h"
 #include "replay/replay.h"
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00166840", func_00166840__15tAIUnknownTable);
@@ -239,6 +240,9 @@ void tAIUnknownTable::func_00167060(int pad)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00167170);
+INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$D$func_00166840__15tAIUnknownTable);
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_00167180);
+INCLUDE_ASM("_Unknown/tu_00166840", _GLOBAL_$I$func_00166840__15tAIUnknownTable);
+#ifdef SKIP_ASM
+tAIUnknownTable D_0032B390; // its constructor and the colours make the initialiser
+#endif

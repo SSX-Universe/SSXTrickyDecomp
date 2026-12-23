@@ -8327,3 +8327,5 @@ D_68 = 0x68; // allow_duplicated:True
 D_80 = 0x80; // allow_duplicated:True
 D_E0 = 0xE0; // allow_duplicated:True
 D_180 = 0x180; // allow_duplicated:True
+_GLOBAL_$I$func_00166840__15tAIUnknownTable = 0x00167180; //type:func
+_GLOBAL_$D$func_00166840__15tAIUnknownTable = 0x00167170; //type:func
