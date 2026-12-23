@@ -2250,7 +2250,7 @@ void cBXAudio::Tweak(cBoarder* rider)
 }
 #endif
 
-void func_00218E20()
+void cBXAudio::func_00218E20(cBoarder* rider)
 {
 }
 
