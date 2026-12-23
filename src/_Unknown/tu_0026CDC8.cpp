@@ -135,3 +135,9 @@ int func_0026CEF8(tFE3DUnknown74* record)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0026CDC8", func_0026CF28__FP14tFE3DUnknown74i);
+#ifdef SKIP_ASM
+void func_0026CF28(tFE3DUnknown74* record, int value)
+{
+    D_00337C58->Pads->GetPad(record->Index)->Unknown08 = value;
+}
+#endif

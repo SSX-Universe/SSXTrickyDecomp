@@ -57,23 +57,6 @@ inline float Dot(const t3vect& a, const t4vect& b)
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
 }
 
-void func_00235530(int handle); // called when a line ends
-void func_0022FD00(int line);
-void func_00235BA8(cBXAudio* audio, cBoarder* rider, int line, int queue);
-
-extern "C" {
-// The speech system's functions that are still plain assembly.
-void func_00228BD8(cBXAudio* audio, int channel, const t4vect* position, void (*callback)(int), int speaker,
-                   float value);
-void func_00228BB0(cBXAudio* audio, int channel, int value);
-int func_00228E10(cBXAudio* audio, int channel);
-int func_0022A0C8(cBXAudio* audio, int handle);
-int func_0022A278(cBXAudio* audio, int handle);
-int func_0022A048(cBXAudio* audio, int handle, int time);
-void func_0022A1E0(cBXAudio* audio, int handle, int request);
-
-}
-
 int func_0016BAA8(int a, int b);
 void func_00250C10(float angle, float* sine, float* cosine);
 

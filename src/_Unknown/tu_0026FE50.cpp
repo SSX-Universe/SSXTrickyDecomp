@@ -19,10 +19,33 @@ cListNode* func_0026FE50(cList* list, unsigned int hash)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0026FE50", func_0026FEB0__10cFE3DScene);
+#ifdef SKIP_ASM
+void cFE3DScene::func_0026FEB0()
+{
+    destroyList();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0026FE50", func_0026FEB8__10cFE3DScene);
+#ifdef SKIP_ASM
+void cFE3DScene::func_0026FEB8()
+{
+    cUnknown270218 matrix;
+    static_cast<t4Matrix&>(matrix) = t4Matrix::Identity;
+    cListFE3DRenderOp op;
+    op.Unknown4 = reinterpret_cast<int>(&matrix);
+    traverseFlat(&op);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0026FE50", func_0026FF40__10cFE3DScene);
+#ifdef SKIP_ASM
+void cFE3DScene::func_0026FF40()
+{
+    cListFE3DRenderTextOp op;
+    traverseFlat(&op);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0026FE50", func_0026FF88__10cFE3DScene);
 #ifdef SKIP_ASM

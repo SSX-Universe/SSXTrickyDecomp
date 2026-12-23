@@ -82,10 +82,10 @@ public:
 class cFE3DScene : public cList {
 public:
     virtual ~cFE3DScene() {}
-    void func_0026FF88();
     void func_0026FEB0();
     void func_0026FEB8(); // draws the things
-    void func_0026FF40(); // draws their texts
+    void func_0026FF40(); // draws their text
+    void func_0026FF88(); // updates them
 };
 
 // A record the module allocates two of (0x74): 0x50 bytes, its index at 0x40. Seen from the code: a flag byte at 0x44
@@ -93,14 +93,14 @@ public:
 class tFE3DUnknown74 {
 public:
     tFE3DUnknown74(int index)
+        : Unknown00(0),
+          Unknown34(0),
+          Unknown38(1),
+          Unknown3C(1),
+          Index(index),
+          Unknown48(0),
+          Unknown4C(0)
     {
-        Index = index;
-        Unknown00 = 0;
-        Unknown34 = 0;
-        Unknown38 = 1;
-        Unknown3C = 1;
-        Unknown48 = 0;
-        Unknown4C = 0;
         func_00265BB8();
     }
     ~tFE3DUnknown74();

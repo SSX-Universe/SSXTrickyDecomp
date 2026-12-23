@@ -55,6 +55,16 @@ void func_00261B38(void* scene, int player, int current, int selected)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00261B38", func_00261E98__14tFE3DUnknown70);
+#ifdef SKIP_ASM
+// Undoes func_00263150: fires the second event of the current entry.
+void tFE3DUnknown70::func_00261E98()
+{
+    if (Unknown01 >= 0) {
+        func_0013BAD8(D_00347180[Unknown01].Unknown4);
+        Unknown01 = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00261B38", func_00261EE0__FP14tFE3DUnknown70i);
 #ifdef SKIP_ASM
