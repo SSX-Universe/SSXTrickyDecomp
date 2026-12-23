@@ -246,7 +246,6 @@ void cFE3DStateOptions::func_0029F5F0()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029F720__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 96.2%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_0029F720()
 {
     tAIUnknownOptions* options = getOptions(&D_0032B390);
@@ -545,7 +544,6 @@ void cFE3DStateOptions::func_002A9848(cFE3DWidget* previous, cFE3DWidget* next)
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A99A0__17cFE3DStateOptionsP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
-// 95.3%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next)
 {
     switch (next->ID) {
@@ -880,7 +878,6 @@ void cFE3DStateOptions::func_00275888(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_options", func_00274F18__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_00274F18()
 {
     cFE3DState::func_00274F18();

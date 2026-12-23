@@ -256,8 +256,8 @@ public:
     void func_00274DF0(cFE3DState* other);
     void func_00274EC0(cFE3DState* other);
     int func_00276430() { return 0xB; }
-    void func_002763A0() {}
-    void func_002763A8() {}
+    void func_002763A0(cFE3DWidget* widget) {}
+    void func_002763A8(cFE3DWidget* widget) {}
     void func_00296870(int id);
     void func_00297178();
     void func_00297FA0();

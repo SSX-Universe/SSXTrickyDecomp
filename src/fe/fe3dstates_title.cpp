@@ -39,7 +39,6 @@ cFE3DState* cFE3DStateTitle::func_002764A0()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__15cFE3DStateTitle);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 void cFE3DStateTitle::func_00276460()
 {
     func_00274108(0);
@@ -225,7 +224,7 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00297178__20cFE3DStateDVDContent);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00297FA0__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 90.7%, see doc/problematic_functions.md
+// 91.1%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00297FA0()
 {
     tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
@@ -269,7 +268,7 @@ void cFE3DStateDVDContent::func_00297FA0()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00298368__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 91.8%, see doc/problematic_functions.md
+// 92.3%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00298368()
 {
     tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
@@ -598,9 +597,9 @@ void cFE3DStateDVDContent::func_00275888(cFE3DWidget* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002763A0__20cFE3DStateDVDContent);
+INCLUDE_ASM("fe/fe3dstates_title", func_002763A0__20cFE3DStateDVDContentP11cFE3DWidget);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_002763A8__20cFE3DStateDVDContent);
+INCLUDE_ASM("fe/fe3dstates_title", func_002763A8__20cFE3DStateDVDContentP11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__20cFE3DStateModeSelect);
 #ifdef SKIP_ASM
