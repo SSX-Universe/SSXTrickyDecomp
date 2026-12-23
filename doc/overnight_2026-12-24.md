@@ -35,6 +35,14 @@
    difference from SSX 3's convention; tell me if you'd rather match SSX 3 and rename instead.
 9. **.sdata can't move into C++ yet.** The matching build uses `-G0`, so small variables land in .data. Moving them
    needs `-G8` per unit (or a `section(".sdata")` attribute). Which do you want?
+10. **cCourseResolve::unknownInit()/unknownPurge()** (util/courseresolve.h) are two inline wrappers, inferred: retail
+    calls the resolver member's virtuals through the vtable, which happens when they're called from inside an inline
+    method of the class (`this` there isn't known to be exact). Nothing names them. The cObjUnknown346488 constructor and
+    destructor match with them. Keep them, or drop them and leave those two Partial?
+11. **Decomp yield is falling.** Decomp worker 4 matched only 2 functions. Most of the small game functions left are
+    compiler-written copies (handled by border proofs), and what's left is big: cBoarderRender::update (1,984 bytes),
+    cAI func_00111820 (3,376), the tu_0012C0E8 particle functions, and cFE3DStateTrickBook's func_00276460 (13,984).
+    I'm pointing the next workers at those big ones, one per worker.
 
 ## Split review
 
@@ -71,3 +79,11 @@ the Data bar goes from 38.9% to 52.6% (+89,088 bytes). It is being merged with s
 - types with constructors (fogman, bxutil, camcontrol);
 - bytes of unknown type (smemman, srandom, inittmr, smixer);
 - all .sdata.
+
+## Inline copies: stricter
+
+The operator delete worker made 38 delete/delete[] copies come from include/gamedelete.h and gamevecdelete.h.
+It found that the 16 border rows the decomp worker added for split pass 8's units had no real evidence. I took them
+out: 22 copies stopped counting (7,775 → 7,753) until their borders are proved, and a worker is now proving them (or
+finding the border wrong). SSX 3 defines operator delete out of line in bx/bx.cpp, so Tricky's inline version is
+inferred from the 129 per-file copies.
