@@ -48,6 +48,8 @@ public:
     ~cUnknown1F10C0();
     void func_001F11C0(int a, int b, int c, int d, int e, int f);
     void func_001F12D0(); // update
+    void func_001F1258(); // removes every record
+    int func_001F1448(int id); // the word at 0x14 of the record with that id, 0 if there is none
 
     /* 0x000 */ int Unknown000[0x294 / 4];
 };
