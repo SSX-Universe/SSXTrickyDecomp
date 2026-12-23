@@ -1377,6 +1377,65 @@ void c2PTrackLoad::unknownSlot5()
 #endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot7__12c2PTrackLoad);
+#ifdef SKIP_ASM
+void c2PTrackLoad::unknownSlot7()
+{
+    if (Unknown40C) {
+        func_00244FC8(Slots);
+        func_002449F8(Slots);
+        cFE3DProgressBar bar(0, 0);
+        bar.func_002B3920(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        bar.func_002B38F8(tVec4F(1.0f, 1.0f, 0.471f, 0.039f));
+        bar.func_002B38A8(tVec4F(1.0f, 1.0f, 0.0f, 0.0f));
+        tRiderStat stats[2][4];
+        D_0032B390.func_00164638(D_0032B390.func_00166580(0), stats[0]);
+        D_0032B390.func_00164638(D_0032B390.func_00166580(1), stats[1]);
+        bar.func_002B3820(10.0f);
+        float y = 237.0f;
+        for (int i = 0; i < 4; i++) {
+            bar.func_002B3818(0xC3);
+            bar.func_002B3808(0xC4);
+            bar.func_002B3810(0xC2);
+            bar.func_002B38A0(1);
+            float width = stats[0][i].Total * 3.75f;
+            bar.func_002B3860(width);
+            bar.Unknown150 = stats[0][i].Total;
+            bar.func_002B3950(stats[0][i].Unknown04);
+            bar.Unknown158 = static_cast<float>(stats[0][i].Unknown04) + stats[0][i].BoardBonus;
+            bar.func_002B37E8(stats[0][i].Total, 1.0f);
+            bar.func_002ACB20(t4Vector(215.0f - width, y, 0.0f, 1.0f));
+            bar.unknownSlot11();
+
+            bar.func_002B3818(0xC6);
+            bar.func_002B3808(0xC7);
+            bar.func_002B3810(0xC5);
+            bar.func_002B38A0(0);
+            bar.func_002B3860(stats[1][i].Total * 3.75f);
+            bar.Unknown150 = stats[1][i].Total;
+            bar.func_002B3950(stats[1][i].Unknown04);
+            bar.Unknown158 = static_cast<float>(stats[1][i].Unknown04) + stats[1][i].BoardBonus;
+            bar.func_002B37E8(stats[1][i].Total, 1.0f);
+            bar.func_002ACB20(t4Vector(425.0f, y, 0.0f, 1.0f));
+            bar.unknownSlot11();
+            y += bar.getSize().Vector.Y + 10.0f;
+        }
+        for (int i = 0; i < 2; i++) {
+            tLoadPicture* picture = &Pictures[i];
+            if (picture->Unknown00 == 1) {
+                switch (i) {
+                case 0:
+                    func_002447A8(Slots, picture->Texture, 23.0f, 100.0f, 0, 1.0f, 192.0f, 7);
+                    break;
+                case 1:
+                    func_002447A8(Slots, picture->Texture, 360.0f, 100.0f, 0, 1.0f, 192.0f, 7);
+                    break;
+                }
+            }
+        }
+        func_00244540(Slots, D_00337C58->Unknown08);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_00249250__12c2PTrackLoadffff);
 #ifdef SKIP_ASM

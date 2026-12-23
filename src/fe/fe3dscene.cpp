@@ -422,12 +422,12 @@ void cFE3D::func_00182068()
     if (D_0032B390.Unknown3260 == 1) {
         cFE3DStateVideo* intro = new ("f3dstvid", 0x10) cFE3DStateVideo;
         intro->func_002ABB58("data/video/ssxintro.mpc");
-        intro->Unknown15C = D_003471FC;
+        intro->func_002ABB50(D_003471FC);
         intro->func_00276460();
         UnknownF8 = new ("f3dstvid", 0x10) cFE3DStateVideo;
         UnknownF8->func_002ABB58("data/video/eabig.mpc");
         UnknownF8->func_002ABA70(0);
-        UnknownF8->Unknown15C = intro;
+        UnknownF8->func_002ABB50(intro);
         UnknownF8->func_00276460();
         UnknownA8.func_00275B10(UnknownF8);
         D_0032B390.Unknown3260 = 2;
@@ -657,8 +657,6 @@ int cFE3D::unknownSlot6()
 
 INCLUDE_ASM("fe/fe3dscene", unknownSlot5__5cFE3D);
 #ifdef SKIP_ASM
-// Descriptive name. cFE3D::unknownSlot5 reads the application before it makes the module it passes.
-inline cApplication* getApp() { return D_00337C58; }
 void cFE3D::unknownSlot5()
 {
     D_00337C58->Unknown72C->func_001FECE8();
@@ -666,13 +664,13 @@ void cFE3D::unknownSlot5()
     if (Unknown06 != 0) {
         if (Unknown06 == 1) {
             if (D_0032B390.Unknown3710 == 1) {
-                getApp()->func_0017C6B8(reinterpret_cast<cAppModule*>(new ("GameLoad", 0x10) cFELoadFromQuit(1)));
+                cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) cFELoadFromQuit(1));
             } else if (D_0032B390.Roster.Unknown320 == 6) {
-                getApp()->func_0017C6B8(reinterpret_cast<cAppModule*>(new ("GameLoad", 0x10) cTrickTutorialLoad));
+                cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) cTrickTutorialLoad);
             } else if (Unknown04 == 2) {
-                getApp()->func_0017C6B8(reinterpret_cast<cAppModule*>(new ("GameLoad", 0x10) c2PTrackLoad));
+                cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) c2PTrackLoad);
             } else {
-                getApp()->func_0017C6B8(reinterpret_cast<cAppModule*>(new ("GameLoad", 0x10) c1PTrackLoad));
+                cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) c1PTrackLoad);
             }
             Unknown06 = 2;
         }

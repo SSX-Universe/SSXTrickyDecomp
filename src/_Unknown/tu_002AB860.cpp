@@ -90,13 +90,7 @@ void cFE3DStateVideo::unknownSlot27()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AB860", func_002ABB50__15cFE3DStateVideoi);
-#ifdef SKIP_ASM
-void cFE3DStateVideo::func_002ABB50(int value)
-{
-    Unknown15C = value;
-}
-#endif
+INCLUDE_ASM("_Unknown/tu_002AB860", func_002ABB50__15cFE3DStateVideoP10cFE3DState);
 
 INCLUDE_ASM("_Unknown/tu_002AB860", func_002ABB58__15cFE3DStateVideoPCc);
 #ifdef SKIP_ASM

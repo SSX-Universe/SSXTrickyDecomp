@@ -194,7 +194,7 @@ void func_002ABC18(t4Matrix* out, const t4Matrix* in);
 // A thing that holds a list of things. Size 0xC4.
 class cFE3DGroup : public cFE3DThing {
 public:
-    cFE3DGroup() {}
+    cFE3DGroup();
     virtual ~cFE3DGroup();
     virtual void destroyListNode();
     virtual void unknownSlot6();
@@ -207,7 +207,6 @@ public:
     void func_002ABC60(cListNode* node);
     void func_002ABC68(cListNode* node);
     cListNode* func_002AC698();
-    void func_002ABC68(cListNode* node); // adds it to the list
 
     /* 0xA0 */ cList List;
 };
