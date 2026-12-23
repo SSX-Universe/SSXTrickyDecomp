@@ -35,26 +35,27 @@ public:
     /* 0x158 */ tDialogData Unknown158;
 };
 
-// Inline in the group's header: retail has them inside cFE3DDialog's as well.
-inline void cFE3DWGroup::unknownSlot10(int value)
+// What slots 10 and 11 of the widget group do; retail has them inside cFE3DDialog's as well.
+// Descriptive names: renderGroup, renderGroupText.
+static inline void renderGroup(cFE3DWGroup* group, int value)
 {
-    if (Unknown14) {
+    if (group->Unknown14) {
         int saved = D_00337C58->Unknown724->func_001E9448();
-        D_00337C58->Unknown724->func_001E9458(saved + Unknown70);
+        D_00337C58->Unknown724->func_001E9458(saved + group->Unknown70);
         cListFE3DRenderOp op;
         op.Unknown4 = value;
-        List.traverseFlat(&op);
+        group->List.traverseFlat(&op);
         D_00337C58->Unknown724->func_001E9458(saved);
     }
 }
 
-inline void cFE3DWGroup::unknownSlot11()
+static inline void renderGroupText(cFE3DWGroup* group)
 {
-    if (Unknown14) {
+    if (group->Unknown14) {
         int saved = D_00337C58->Unknown724->func_001E9448();
-        D_00337C58->Unknown724->func_001E9458(saved + Unknown70);
+        D_00337C58->Unknown724->func_001E9458(saved + group->Unknown70);
         cListFE3DRenderTextOp op;
-        List.traverseFlat(&op);
+        group->List.traverseFlat(&op);
         D_00337C58->Unknown724->func_001E9458(saved);
     }
 }
@@ -68,7 +69,7 @@ void cFE3DDialog::unknownSlot10(int value)
         cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
         int saved = graphics->func_001E9448();
         graphics->func_001E9458(saved + 1);
-        cFE3DWGroup::unknownSlot10(value);
+        renderGroup(this, value);
         graphics->func_001E9458(saved);
     }
 }
@@ -84,7 +85,7 @@ void cFE3DDialog::unknownSlot11()
         graphics->func_001E9458(saved + Unknown70);
         func_00268308();
         graphics->func_001E9458(saved + 1);
-        cFE3DWGroup::unknownSlot11();
+        renderGroupText(this);
         graphics->func_001E9458(saved);
     }
 }
@@ -277,12 +278,18 @@ void cFE3DWGroup::unknownSlot12()
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot11__11cFE3DWGroup);
 #ifdef SKIP_ASM
-// Defined inline above.
+void cFE3DWGroup::unknownSlot11()
+{
+    renderGroupText(this);
+}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot10__11cFE3DWGroupi);
 #ifdef SKIP_ASM
-// Defined inline above.
+void cFE3DWGroup::unknownSlot10(int value)
+{
+    renderGroup(this, value);
+}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot39__11cFE3DWGroup);
