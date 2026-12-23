@@ -577,12 +577,6 @@ void startScript(int script, void* unknown)
 #endif
 
 INCLUDE_ASM("object/scriptnode", getRider__11cScriptNode);
-#ifdef SKIP_ASM
-tScriptRider* cScriptNode::getRider()
-{
-    return Rider;
-}
-#endif
 
 INCLUDE_RODATA("object/scriptnode", _vt$11cScriptNode);
 
