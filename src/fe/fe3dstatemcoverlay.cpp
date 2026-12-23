@@ -290,7 +290,7 @@ void cFEStateMCOverlay::func_002924D0(int visible)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292638);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292638__17cFEStateMCOverlay);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002927A8__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
@@ -393,7 +393,7 @@ void cFEStateMCOverlay::SetAction(int action)
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292D80__17cFEStateMCOverlay);
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292E70);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292E70__17cFEStateMCOverlay);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002930A8__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
