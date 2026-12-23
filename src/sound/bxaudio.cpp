@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "math/eamath.h"
 #include "sound/bxaudio.h"
 #include "bx/bxutil.h"
 #include "math/eamath.h"
@@ -265,7 +266,7 @@ cBoarder* cBXAudio::GetFocusRider(int viewport)
 
 INCLUDE_ASM("sound/bxaudio", func_0020EE58__8cBXAudioif);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
+// 99.9%, see doc/problematic_functions.md
 // The audio system's update: the ducking for a playing stream, the tunnel and wind sounds, then the state's own work.
 void cBXAudio::func_0020EE58(int a, float b)
 {
@@ -322,7 +323,7 @@ void cBXAudio::func_0020EE58(int a, float b)
         } else if (D_0032DE88 != 10) {
             float speed = GetFocusRider(-1)->Unknown1C * 1.5f;
             float level = SNDOPTS_FMAX(SNDOPTS_MIN(speed, 1.0f), 0.0f);
-            func_002253E8(static_cast<int>(level * 99.0f));
+            func_002253E8(EA::Math::floatToInt(level * 99.0f));
         }
         PlayHistoryUpdate();
         break;
@@ -348,14 +349,14 @@ void cBXAudio::func_0020F160(int character)
 
     FileParser banks(D_00343074, 0x10);
     char path[0x80];
-    banks.mCursor = banks.mStart;
+    banks.rewind();
     if (banks.FindSection("GLOBAL")) {
         while (!banks.IsEOF()) {
             banks.GetName();
             banks.AssignString("BASEPATH", path);
         }
     }
-    banks.mCursor = banks.mStart;
+    banks.rewind();
     if (banks.FindSection("FE")) {
         char base[0x80];
         char key[0x80];
@@ -378,7 +379,7 @@ void cBXAudio::func_0020F160(int character)
         }
     }
     SPEECH_Init();
-    func_00228A00(0, 0, reinterpret_cast<int>("FE"), reinterpret_cast<int>(GetCurrAppliedVolumePtr(2)), -1);
+    func_00228A00(0, 0, "FE", GetCurrAppliedVolumePtr(2), -1);
     func_00228B88(0, 0);
     ASYNCSYS_Init(0, 0);
 }
@@ -578,7 +579,7 @@ int cBXAudio::InCameraView(const t4Vector& Pos, float Dist)
 
 INCLUDE_ASM("sound/bxaudio", GetClosestCamera__8cBXAudioP6t4vect);
 #ifdef SKIP_ASM
-// Descriptive name.
+// Descriptive name: the x, y and z of a t4Vector.
 static inline const t3Vector& asVector3(const t4Vector& v)
 {
     return reinterpret_cast<const t3Vector&>(v);
@@ -1497,7 +1498,7 @@ INCLUDE_ASM("sound/bxaudio", func_00214E60__8cBXAudioi);
 #ifdef SKIP_ASM
 extern const char* D_00343078; // the track ambience .INF file
 
-// Descriptive name.
+// Descriptive name: a letter in lower case.
 static inline char toLower(char c)
 {
     if (static_cast<unsigned int>(c - 'A') < 26) {
@@ -1825,12 +1826,11 @@ INCLUDE_ASM("sound/bxaudio", func_00216C50);
 
 INCLUDE_ASM("sound/bxaudio", func_00216D58__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
-// Descriptive name.
+// 99.9%, see doc/problematic_functions.md
 #define BXAUDIO_CLAMP(value, low, high) SNDOPTS_FMAX(SNDOPTS_MIN(value, high), low)
 // Descriptive name: value of range, on a volume's scale of 0 to 127.
 #define BXAUDIO_SCALE(value, range) \
-    BXAUDIO_CLAMP(static_cast<int>(static_cast<float>((value) * 127 / (range))), 0, 127)
+    BXAUDIO_CLAMP(EA::Math::floatToInt(static_cast<float>((value) * 127 / (range))), 0, 127)
 
 // The surface's sound for the player's landing (unnamed), louder the harder the board digs in.
 void cBXAudio::func_00216D58(cBoarder* rider)
@@ -1850,7 +1850,7 @@ void cBXAudio::func_00216D58(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", func_002174F8__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
+// 99.8%, see doc/problematic_functions.md
 // The rider takes off: the speech's remarks and the crowd for a long jump, then the surface's sound.
 void cBXAudio::func_002174F8(cBoarder* rider, int a2)
 {
@@ -2364,7 +2364,7 @@ INCLUDE_ASM("sound/bxaudio", func_0021A6F0__FP8cBoarder);
 // 98.7%, see doc/problematic_functions.md
 int func_0021A6F0(cBoarder* rider)
 {
-    int value = static_cast<int>(rider->Unknown160);
+    int value = EA::Math::floatToInt(rider->Unknown160);
     return value < 0 ? -value : value;
 }
 #endif
@@ -2374,7 +2374,7 @@ INCLUDE_ASM("sound/bxaudio", func_0021A710__FP8cBoarder);
 // 85.8%, see doc/problematic_functions.md
 int func_0021A710(cBoarder* rider)
 {
-    int value = static_cast<int>(rider->Unknown214.Vector.X * 127.0f);
+    int value = EA::Math::floatToInt(rider->Unknown214.Vector.X * 127.0f);
     return value < 0 ? -value : value;
 }
 #endif
@@ -2495,8 +2495,8 @@ tAudioUnknown50* func_0021A7C8(tAudioUnknown50* program, FileParser* file, const
 
 INCLUDE_ASM("sound/bxaudio", func_0021AE90__FP15tAudioUnknown50P8cBoarderPiT2);
 #ifdef SKIP_ASM
-// 87.8%, see doc/problematic_functions.md
-// Descriptive name: reads an int of a sound program, low byte first.
+// 99.3%, see doc/problematic_functions.md
+// Descriptive name: reads the int emitInt wrote.
 static inline int readInt(tAudioUnknown50* program)
 {
     int value = 0;
@@ -2506,13 +2506,13 @@ static inline int readInt(tAudioUnknown50* program)
     return value;
 }
 
-// Descriptive name.
+// Descriptive name: puts a value on the program's stack.
 static inline void push(tAudioUnknown50* program, int value)
 {
     program->Unknown04[program->Unknown48++] = value;
 }
 
-// Descriptive name.
+// Descriptive name: takes the last value off the program's stack.
 static inline int pop(tAudioUnknown50* program)
 {
     return program->Unknown04[--program->Unknown48];
@@ -2522,6 +2522,7 @@ static inline int pop(tAudioUnknown50* program)
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* bend)
 {
     int done = 0;
+    int value;
     program->Unknown44 = 0;
     program->Unknown48 = 0;
     while (!done) {
@@ -2549,16 +2550,15 @@ void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* ben
             program->Unknown4C = readInt(program);
             break;
         case 2: {
-            int value = program->Unknown4C;
             int range = readInt(program);
-            program->Unknown4C = BXAUDIO_SCALE(value, range);
+            program->Unknown4C = BXAUDIO_SCALE(program->Unknown4C, range);
             break;
         }
         case 3:
             program->Unknown4C = program->Unknown4C * program->Unknown4C;
             break;
         case 4:
-            program->Unknown4C = static_cast<int>(EA::Math::fSqrt(static_cast<float>(program->Unknown4C)));
+            program->Unknown4C = EA::Math::floatToInt(EA::Math::fSqrt(static_cast<float>(program->Unknown4C)));
             break;
         case 5:
             break;
@@ -2578,12 +2578,13 @@ void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* ben
             program->Unknown4C = -program->Unknown4C;
             break;
         case 11:
-            if (program->Unknown4C < 0) {
-                program->Unknown4C = -program->Unknown4C;
+            value = program->Unknown4C;
+            if (value < 0) {
+                program->Unknown4C = -value;
             }
             break;
         case 12: {
-            int value = program->Unknown4C;
+            value = program->Unknown4C;
             int low = readInt(program);
             int high = readInt(program);
             program->Unknown4C = BXAUDIO_CLAMP(value, low, high);
@@ -2759,23 +2760,14 @@ void cBXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
 
 INCLUDE_ASM("sound/bxaudio", func_0021B828__8cBXAudio);
 #ifdef SKIP_ASM
-// 90.4%, see doc/problematic_functions.md
-// Descriptive name.
-static inline signed char fadeLevel(float level, float low, float high)
-{
-    return static_cast<signed char>(BXAUDIO_CLAMP(level, low, high));
-}
-
+// 97.5%, see doc/problematic_functions.md
 extern int D_00343090; // D_0034308C as it was in the last update
 
 // Fades the music out, and the wind in, while the focused rider is on a long jump.
 void cBXAudio::func_0021B828()
 {
-    float airTime = 0.0f;
     cBoarder* rider = GetFocusRider(-1);
-    if (rider->Unknown424 == 1) {
-        airTime = rider->Unknown57B0.Unknown44;
-    }
+    float airTime = rider->Unknown424 == 1 ? rider->Unknown57B0.Unknown44 : 0.0f;
     if (Unknown3708 == 0) {
         Unknown389C = 0.0f;
     } else {
@@ -2789,18 +2781,20 @@ void cBXAudio::func_0021B828()
             lowest = 0x32;
         }
         cAIUnknown57B0* jump = &rider->Unknown57B0;
-        float lowestLevel = lowest;
-        float fadeEnd = jump->Unknown50 * 0.5f + jump->Unknown4C;
+        float time = jump->Unknown4C;
+        float fadeEnd = jump->Unknown50 * 0.5f + time;
         D_0034308C = 1;
-        float level = (1.0f - (1.0f - lowestLevel / 127.0f) * airTime * 0.5f) * 127.0f;
-        level = BXAUDIO_CLAMP(level, lowestLevel, 127.0f);
-        if (jump->Unknown4C < fadeEnd) {
-            float part = jump->Unknown4C / fadeEnd;
-            int vol = fadeLevel(127.0f - (127 - lowest) * part, lowestLevel, 127.0f);
+        float level = (1.0f - (1.0f - lowest / 127.0f) * airTime * 0.5f) * 127.0f;
+        level = BXAUDIO_CLAMP(level, lowest, 127.0f);
+        if (time < fadeEnd) {
+            float part = time / fadeEnd;
+            float fade = 127.0f - (127 - lowest) * part;
+            signed char vol = BXAUDIO_CLAMP(fade, lowest, 127.0f);
             if (Unknown3708 == 0) {
                 Unknown389C = (127 - (vol - lowest)) / 127.0f * *GetCurrAppliedVolumePtr(1);
             }
-            vol = fadeLevel(127.0f - (127.0f - level) * part, level, 127.0f);
+            fade = 127.0f - (127.0f - level) * part;
+            vol = BXAUDIO_CLAMP(fade, level, 127.0f);
             mWindVolume = (127 - vol) / 127.0f;
             func_00225428(vol);
         } else {

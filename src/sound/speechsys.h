@@ -45,7 +45,7 @@ public:
     void func_00228B88(int index, int value); // calls func_002286D8 of the channel's instance
     int func_00228958(int index);
     void func_00228998();
-    void func_00228A00(int index, int a2, int a3, int a4, int a5);
+    void func_00228A00(int index, int stream, const char* section, float* volControl, int a5);
 
     /* 0x3718 */ cSpeechInstance** mSpeechInstance; // a two-pointer new[] array
     /* 0x371C */ void* mBankMem; // "bank mem", set by the speech library start-up
@@ -62,8 +62,8 @@ extern int D_00343704;
 // decompiled code uses is declared.
 class cSpeechInstance {
 public:
-    cSpeechInstance(int index, int stream, int section, int volControl, int a5);
-    void LoadConfig(int index, int section); // reads the channel's section of the speech config (not decompiled)
+    cSpeechInstance(int index, int stream, const char* section, float* volControl, int a5);
+    void LoadConfig(int index, const char* section); // reads the channel's section of the speech config
     ~cSpeechInstance();
     int func_002282E0();
     int func_00228400(tSpeechSample* sample); // plays the sample, or times it against the other stream (unnamed)

@@ -63,9 +63,9 @@ int cSpeechBank::IsBank(int bank)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", __15cSpeechInstanceiiiii);
+INCLUDE_ASM("sound/speechsys", __15cSpeechInstanceiiPCcPfi);
 #ifdef SKIP_ASM
-cSpeechInstance::cSpeechInstance(int index, int stream, int section, int volControl, int a5)
+cSpeechInstance::cSpeechInstance(int index, int stream, const char* section, float* volControl, int a5)
 {
     mStream = stream;
     Unknown004 = a5;
@@ -81,21 +81,21 @@ cSpeechInstance::cSpeechInstance(int index, int stream, int section, int volCont
         mSlots[i].mData = 0;
         mSlots[i].mLoaded = 0;
     }
-    D_00343700->STREAM_Create(mStream, reinterpret_cast<float*>(volControl), 0, 0x20000);
+    D_00343700->STREAM_Create(mStream, volControl, 0, 0x20000);
     LoadConfig(index, section);
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", LoadConfig__15cSpeechInstanceii);
+INCLUDE_ASM("sound/speechsys", LoadConfig__15cSpeechInstanceiPCc);
 #ifdef SKIP_ASM
-// 94.6%, see doc/problematic_functions.md
+// 94.5%, see doc/problematic_functions.md
 extern const char* D_003436FC; // the speech config file
 
 // Reads the section's file names, and loads its headers file and banks.
-void cSpeechInstance::LoadConfig(int index, int section)
+void cSpeechInstance::LoadConfig(int index, const char* section)
 {
     FileParser file(D_003436FC, 0x10);
-    if (file.FindPartialSection(reinterpret_cast<const char*>(section))) {
+    if (file.FindPartialSection(section)) {
         file.SkipSectionNames();
         char path[0x100];
         char value[0x40];
@@ -407,10 +407,10 @@ void cSpeechSys::func_00228998()
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", func_00228A00__10cSpeechSysiiiii);
+INCLUDE_ASM("sound/speechsys", func_00228A00__10cSpeechSysiiPCcPfi);
 #ifdef SKIP_ASM
-void cSpeechSys::func_00228A00(int index, int a2, int a3, int a4, int a5)
+void cSpeechSys::func_00228A00(int index, int stream, const char* section, float* volControl, int a5)
 {
-    mSpeechInstance[index] = new ("SpeechInstance", 0) cSpeechInstance(index, a2, a3, a4, a5);
+    mSpeechInstance[index] = new ("SpeechInstance", 0) cSpeechInstance(index, stream, section, volControl, a5);
 }
 #endif
