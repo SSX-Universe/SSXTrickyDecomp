@@ -212,8 +212,8 @@ void cFE3DState::func_002720F8(float y, int titleId, int commands, int duration)
         group->func_002762E0(icon);
         icon = new ("f3icntitle2", 0) cFE3DIcon(this, group);
         icon->Unknown110 = 0x20;
-        icon->func_002ACB20(t4Vector(size.Vector.X + 20.0f, bottom, 0.0f, 1.0f));
         icon->Unknown114 = 4;
+        icon->func_002ACB20(t4Vector(size.Vector.X + 20.0f, bottom, 0.0f, 1.0f));
         icon->func_002AD7E8(func_002759C8(0x20)->Width, bottom - 0.0f, 0.0f, 0.0f);
         icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
         icon->Unknown70 = 2;
