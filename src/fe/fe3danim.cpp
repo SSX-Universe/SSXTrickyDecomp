@@ -1113,7 +1113,7 @@ INCLUDE_ASM("fe/fe3danim", __tf18cFE3DMovieGeometry);
 
 INCLUDE_ASM("fe/fe3danim", _$_13cFE3DGeometry);
 
-INCLUDE_ASM("fe/fe3danim", func_0026CC58);
+INCLUDE_ASM("fe/fe3danim", __13cFE3DGeometry);
 
 INCLUDE_ASM("fe/fe3danim", __tf13cFE3DGeometry);
 

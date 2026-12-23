@@ -123,17 +123,6 @@ int CCommDriver::unknownSlot12(int* result)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot11__11CCommDriverPFP11CCommDriveriPv_iPvPFP11CCommDriverPv_iT2T3T2);
-#ifdef SKIP_ASM
-void CCommDriver::unknownSlot11(tCommStart start, void* first, tCommCallback step, void* second, tCommCallback end, void* third)
-{
-    Unknown20 = start;
-    Unknown24 = first;
-    Unknown28 = step;
-    Unknown2C = second;
-    Unknown30 = end;
-    Unknown34 = third;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot10__11CCommDriver);
 #ifdef SKIP_ASM
@@ -144,13 +133,6 @@ tCommHandler CCommDriver::unknownSlot10()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot9__11CCommDriverPFiPviPv_iPv);
-#ifdef SKIP_ASM
-void CCommDriver::unknownSlot9(tCommHandler handler, void* context)
-{
-    Unknown18 = handler;
-    Unknown1C = context;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot8__11CCommDriver);
 #ifdef SKIP_ASM
@@ -174,3 +156,11 @@ INCLUDE_ASM("_Unknown/tu_002B6AE0", __11CCommDriver);
 INCLUDE_ASM("_Unknown/tu_002B6AE0", __tf11CCommDriver);
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", func_002B70C0__14cUnknown2B70C0i);
+#ifdef SKIP_ASM
+void cUnknown2B70C0::func_002B70C0(int count)
+{
+    Data = static_cast<bool*>(libc__realloc(Data, count * sizeof(bool)));
+    Count = count;
+    Last = Data + count - 1;
+}
+#endif

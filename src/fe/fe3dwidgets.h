@@ -458,6 +458,7 @@ public:
 // Size at least 0x159C.
 class cFE3DWText : public cFE3DWidget {
 public:
+    cFE3DWText() {}
     cFE3DWText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DWText();
     virtual void unknownSlot9(const tVec4F& value);

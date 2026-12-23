@@ -7,6 +7,9 @@
 #include "bx/appman.h"
 #include "main/gamedata.h"
 #include "render/ps2graphicsman.h"
+// These two add the static initialiser retail has.
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
 
 extern cBXAudio* D_00343050;
 
@@ -664,6 +667,6 @@ void cFE3DSound::func_002712E0(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_00271140);
+INCLUDE_ASM("_Unknown/tu_00270328", _GLOBAL_$I$__10cFE3DSoundi);
 
 INCLUDE_ASM("_Unknown/tu_00270328", __tf10cFE3DSound);

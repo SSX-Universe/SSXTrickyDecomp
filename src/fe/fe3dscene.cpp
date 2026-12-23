@@ -52,11 +52,6 @@ extern int D_0032E5F0;
 
 void func_00261B38(void* module, int a, int b, int c);
 void func_00269BE8(cFE3DThing* thing, int index, float value);
-struct tFE3DEventName {
-    /* 0x0 */ const char* Name;
-    /* 0x4 */ int Unknown4;
-};
-extern tFE3DEventName D_00347180[];
 extern char* D_00347158[];
 extern char D_003A8AF0[];
 extern const char* D_003471D0[];
@@ -178,9 +173,9 @@ void tFE3DUnknown70::func_00262CD8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", func_00262D48__Fv);
+INCLUDE_ASM("fe/fe3dscene", func_00262D48__14tFE3DUnknown70);
 #ifdef SKIP_ASM
-void func_00262D48()
+void tFE3DUnknown70::func_00262D48()
 {
     D_00337C58->Unknown734->UnknownA4->unknownSlot18();
 }
@@ -220,9 +215,9 @@ void tFE3DUnknown70::func_00262D80(int flag)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", func_00262F48__Fv);
+INCLUDE_ASM("fe/fe3dscene", func_00262F48__14tFE3DUnknown70);
 #ifdef SKIP_ASM
-void func_00262F48()
+void tFE3DUnknown70::func_00262F48()
 {
     D_00337C58->Unknown734->UnknownA4->unknownSlot21();
 }

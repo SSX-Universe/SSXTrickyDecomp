@@ -1,15 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "_Unknown/tu_00270038.h"
-#include "ui/uidef.h"
-
-// Size 0x8. The implicit destructor matches the tail call to the base destructor.
-class cListFE3DFindHashNameOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode);
-
-    /* 0x04 */ int Hash;
-};
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00270038", func_00270038);

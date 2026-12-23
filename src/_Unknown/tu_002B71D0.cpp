@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "_Unknown/tu_002B6AE0.h"
+#pragma implementation "tu_002B71D0.h"
+#include "_Unknown/tu_002B71D0.h"
 #include "deci2_callees.h"
 #include "snd2.h"
 #include "string.h"
@@ -35,32 +36,12 @@ struct tDeci2State {
     /* 0x20 */ volatile int Unknown20; // whether the send has ended: the driver clears it and waits until the handler sets it
 };
 
-class CDeci2CopydataCommDriver : public CCommDriver {
-public:
-    CDeci2CopydataCommDriver();
-    virtual ~CDeci2CopydataCommDriver();
-    virtual void unknownSlot1();
-    virtual bool unknownSlot2(const void* data, int size);
-    virtual void unknownSlot5(int value);
-    virtual bool unknownSlot6();
-    virtual int unknownSlot7();
-    virtual int unknownSlot8();
-    void func_002B7530(tDeci2Header* header, int size, int protocol, int source, int dest, int value);
-    int func_002B7550(tDeci2Packet* packet);
-    int func_002B7570();
-
-    /* 0x1CC */ int Unknown1CC;
-    /* 0x1D0 */ int Unknown1D0;
-    /* 0x1D4 */ int Unknown1D4;
-};
-
 extern tDeci2State D_003D37C0;
 extern char D_003D3800[0x10000]; // sent from here
 extern char D_003E3800[0x10000]; // the last whole packet
 extern char D_003F3800[0x10000]; // received into here
 extern CDeci2CopydataCommDriver* D_00403800;
 
-int func_002B7700();
 int func_002B7718(void* buffer, int size);
 int func_002B7848();
 
@@ -315,14 +296,6 @@ CDeci2CopydataCommDriver::~CDeci2CopydataCommDriver()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002B71D0", __24CDeci2CopydataCommDriver);
-#ifdef SKIP_ASM
-CDeci2CopydataCommDriver::CDeci2CopydataCommDriver()
-    : Unknown1CC(0),
-      Unknown1D0(0),
-      Unknown1D4(0)
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B71D0", __tf24CDeci2CopydataCommDriver);
 

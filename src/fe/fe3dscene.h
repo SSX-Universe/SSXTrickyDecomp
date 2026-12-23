@@ -23,7 +23,7 @@ class tFE3DSceneUnknownA4 {
 public:
     virtual ~tFE3DSceneUnknownA4();
     virtual void unknownSlot1(int value);
-    virtual void unknownSlot2();
+    virtual void unknownSlot2(char value);
     virtual void unknownSlot3(int value);
     virtual void unknownSlot4(int value);
     virtual void unknownSlot5();
@@ -107,6 +107,7 @@ public:
     void func_00265BB8();
     void func_0026D1C0(int value);
     void func_0026D1C8();
+    void func_0026D348();
 
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04[12]; // the buttons pressed while L1 and R1 are held, for the cheat codes
@@ -128,6 +129,9 @@ struct tFE3DSceneEntry {
         Unknown0 = 0;
         Unknown1 = 0;
     }
+    // Descriptive names: the two accessors are guesses, from how func_00261B38 reads and writes the byte.
+    char getUnknown1() { return Unknown1; }
+    void setUnknown1(char value) { Unknown1 = value; }
 
     /* 0x0 */ char Unknown0;
     /* 0x1 */ char Unknown1;
@@ -146,6 +150,7 @@ struct tFE3DUnknown70 {
         Unknown01 = -1;
     }
     ~tFE3DUnknown70();
+    void func_00261E98();
     void func_00262960(char value);
     void func_00262A68();
     void func_00262AD0();
@@ -154,7 +159,9 @@ struct tFE3DUnknown70 {
     void func_00262C20();
     void func_00262C60();
     void func_00262CD8();
+    void func_00262D48();
     void func_00262D80(int flag);
+    void func_00262F48();
     void func_00263000(char value, int flag);
     void func_00263150(char value);
     void func_002631B0();
@@ -165,6 +172,13 @@ struct tFE3DUnknown70 {
     /* 0x0 */ char Unknown00;
     /* 0x1 */ char Unknown01;
 };
+
+// The pairs of script events that tFE3DUnknown70 fires for its Unknown01.
+struct tFE3DEventName {
+    /* 0x0 */ const char* Name;
+    /* 0x4 */ const char* Unknown4; // the event that ends it
+};
+extern tFE3DEventName D_00347180[];
 
 // The front end's 3D module. Allocated by cApplication::CreateModule (func_00263280 is its constructor, with a
 // flag). Size 0x128 or more.

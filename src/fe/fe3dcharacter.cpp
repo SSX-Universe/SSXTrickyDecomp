@@ -210,6 +210,12 @@ void cFE3DCharacter::func_002670A0()
 #endif
 
 INCLUDE_ASM("fe/fe3dcharacter", func_002670E0__14cFE3DCharacteri);
+#ifdef SKIP_ASM
+void cFE3DCharacter::func_002670E0(int value)
+{
+    Unknown154 = value;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dcharacter", func_002670E8__14cFE3DCharacter);
 #ifdef SKIP_ASM

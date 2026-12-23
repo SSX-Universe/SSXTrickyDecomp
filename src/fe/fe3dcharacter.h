@@ -57,7 +57,7 @@ public:
     int func_00267C70(int player, char bit);
     int func_00267CC0(int player, char bit);
     void func_00267B18(char value);
-    void func_002670E0(int value) { Unknown154 = value; }
+    void func_002670E0(int value);
     void func_00267C20(char value);
     void func_00267C48(char value);
     char func_00267E30() { return Unknown159; }

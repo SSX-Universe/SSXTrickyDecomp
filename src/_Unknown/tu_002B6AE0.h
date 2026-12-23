@@ -56,9 +56,21 @@ public:
     virtual bool unknownSlot6();
     virtual int unknownSlot7() = 0;
     virtual int unknownSlot8();
-    virtual void unknownSlot9(tCommHandler handler, void* context);
+    virtual void unknownSlot9(tCommHandler handler, void* context)
+    {
+        Unknown18 = handler;
+        Unknown1C = context;
+    }
     virtual tCommHandler unknownSlot10();
-    virtual void unknownSlot11(tCommStart start, void* first, tCommCallback step, void* second, tCommCallback end, void* third);
+    virtual void unknownSlot11(tCommStart start, void* first, tCommCallback step, void* second, tCommCallback end, void* third)
+    {
+        Unknown20 = start;
+        Unknown24 = first;
+        Unknown28 = step;
+        Unknown2C = second;
+        Unknown30 = end;
+        Unknown34 = third;
+    }
     virtual int unknownSlot12(int* result);
     virtual int unknownSlot13(int value);
     virtual void unknownSlot14(const CString& name, const CString& value);

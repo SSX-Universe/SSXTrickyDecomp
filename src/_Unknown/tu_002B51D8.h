@@ -1,10 +1,24 @@
 #ifndef TU_002B51D8_H
 #define TU_002B51D8_H
 
+// Inline functions have out-of-line copies in _Unknown/tu_002B51D8 (#pragma implementation in the .cpp).
+#pragma interface
+
 #include "fe/fe3dmenu.h"
 
 class cFE3DWList : public cFE3DMenu {
 public:
+    // Retail's constructor; it takes the kind of list before the menu's three values.
+    cFE3DWList(cFE3DState* state, cFE3DWidget* parent, int kind, int unknown150, int unknown154, int unknown158)
+        : cFE3DMenu(state, parent, unknown150, unknown154, unknown158),
+          Unknown190(kind),
+          Unknown194(0),
+          Unknown198(0),
+          Unknown19C(0),
+          Unknown1A0(0)
+    {
+    }
+    // The same with kind 2, for the screens that don't pass it yet: they should pass 2 to the one above.
     cFE3DWList(cFE3DState* state, cFE3DWidget* parent, int unknown150, int unknown154, int unknown158)
         : cFE3DMenu(state, parent, unknown150, unknown154, unknown158),
           Unknown190(2),
@@ -12,6 +26,10 @@ public:
           Unknown198(0),
           Unknown19C(0),
           Unknown1A0(0)
+    {
+    }
+    cFE3DWList()
+        : cFE3DMenu(0, 0, 1, 2, 0)
     {
     }
     virtual ~cFE3DWList();

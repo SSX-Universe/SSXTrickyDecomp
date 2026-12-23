@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#pragma implementation "tu_002B51D8.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "bx/appman.h"
 #include "fe/fe3dwidgets.h"
@@ -552,9 +553,9 @@ cFE3DWList::~cFE3DWList()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6880);
+INCLUDE_ASM("_Unknown/tu_002B51D8", __10cFE3DWListP10cFE3DStateP11cFE3DWidgetiiii);
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B68E0);
+INCLUDE_ASM("_Unknown/tu_002B51D8", __10cFE3DWList);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", __tf10cFE3DWList);
 
