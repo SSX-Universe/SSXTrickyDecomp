@@ -9,6 +9,7 @@
 #include "ai/aiworld.h"
 #include "ai/trickname.h"
 #include "bx/bxobjnode.h"
+#include "input/input.h"
 #include "_Unknown/tu_00154688.h"
 #include "_Unknown/tu_0023B520.h"
 #include "ui/overlayman_callees.h"
@@ -16,54 +17,11 @@
 class cLessonMan;
 class cAsyncBdrLoad;
 
-// What the lesson passes to the rider's control: 0x20 bytes at 0xBC of cLessonMan.
-class tLessonPose {
-public:
-    /* 0x00 */ char Unknown00[4];
-    /* 0x04 */ int Unknown04; // the low four bits are pad directions
-    /* 0x08 */ char Unknown08[0x18];
-};
-
-// The rider link copies two full blocks and a shorter third block.
-class tLessonBlock {
-public:
-    /* 0x00 */ char Unknown00[0xA4];
-};
-
-// descriptive name
-class tLessonShortBlock {
-public:
-    /* 0x00 */ char Unknown00[0x80];
-};
-
-// descriptive name
+// What the lesson saves of a cInput (descriptive name): its three tables.
 struct tLessonControls {
-    /* 0x000 */ tLessonBlock Blocks[2];
-    /* 0x148 */ tLessonShortBlock ShortBlock;
-};
-
-// The control of the rider the lesson drives (0x870 of the player, through a link; unnamed): 0x3C bytes of data,
-// then a vtable pointer at 0x38 with at least eight slots.
-class cLessonRiderControl {
-public:
-    virtual void unknownSlot0();
-    virtual void unknownSlot1();
-    virtual void unknownSlot2();
-    virtual void unknownSlot3();
-    virtual void unknownSlot4();
-    virtual void unknownSlot5();
-    virtual void unknownSlot6(const tLessonPose& pose);
-    virtual void unknownSlot7(const tLessonPose& pose);
-
-    /* 0x00 */ char Unknown00[4];
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ char Unknown08[4];
-    /* 0x0C */ int ConsumedButtons;
-    /* 0x10 */ int Buttons;
-    /* 0x14 */ char Unknown14[0x18];
-    /* 0x2C */ int Unknown2C;
-    /* 0x30 */ char Unknown30[8];
-    /* 0x38 */ // vtable pointer
+    /* 0x000 */ unsigned int Values[41];
+    /* 0x0A4 */ int Masks[41];
+    /* 0x148 */ cInput::tAxis Axes[16];
 };
 
 union tComputerInput;
@@ -81,9 +39,9 @@ public:
 // Descriptive name: the tricks of the lesson (0x46C of cLessonMan, freed with it) and how far the lesson has got.
 struct tLessonTrick {
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04; // a bit for each entry of cLessonRiderLink::Unknown70
-    /* 0x08 */ int Unknown08; // a bit for each entry of cLessonRiderLink::Unknown4
-    /* 0x0C */ tLessonPose Pose;
+    /* 0x04 */ int Unknown04; // a bit for each entry of the last 14 of cInput::Values
+    /* 0x08 */ int Unknown08; // a bit for each entry of the first 26 of cInput::Values
+    /* 0x0C */ tPadDeviceState Pose;
 };
 
 class cLessonTrickList {
@@ -284,7 +242,7 @@ public:
     /* 0x0B0 */ int UnknownB0;
     /* 0x0B4 */ int UnknownB4;
     /* 0x0B8 */ int UnknownB8;
-    /* 0x0BC */ tLessonPose Pose;
+    /* 0x0BC */ tPadDeviceState Pose;
     /* 0x0DC */ tLessonControls Controls;
     /* 0x2A4 */ tLessonControls PreviewControls;
     /* 0x46C */ cLessonTrickList* TrickList;
@@ -303,8 +261,5 @@ public:
 void func_00174C48();
 void func_00136EA0(cBoarderHandler* object);
 int func_002FD260(const char* text);
-
-void func_0017A290(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonShortBlock* c);
-void func_0017A2F8(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonShortBlock* c);
 
 #endif /* MAIN_LESSONMAN_H */

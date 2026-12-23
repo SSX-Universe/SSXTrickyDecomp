@@ -45,13 +45,13 @@ extern tButtonCharacter D_0031E090[12];
 #include "ui/overlaydefaults.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154688__10cTrickInfoP16cLessonRiderLinkii);
+INCLUDE_ASM("_Unknown/tu_00154688", func_00154688__10cTrickInfoP6cInputii);
 #ifdef SKIP_ASM
-void cTrickInfo::func_00154688(cLessonRiderLink* link, int arg0, int arg1)
+void cTrickInfo::func_00154688(cInput* input, int arg0, int arg1)
 {
     Unknown08 = arg0;
     Unknown0C = arg1;
-    Unknown10 = func_00154E20(link);
+    Unknown10 = func_00154E20(input);
 }
 #endif
 
@@ -67,7 +67,7 @@ void func_001546C8(cInput* input, char* text, const tTrickKeys* trick)
     cAI* ai = D_00337C58->Unknown730->Unknown1C;
     for (int i = 0; i < ai->Unknown7C; i++) {
         cAIUnknownPlayer* player = ai->Unknown8C[i];
-        if (reinterpret_cast<cInput*>(player->Unknown870) == input) {
+        if (player->Unknown870 == input) {
             if (player->Unknown0->Unknown464->Unknown40) {
                 flips = -flips;
             }
@@ -170,15 +170,15 @@ void func_001546C8(cInput* input, char* text, const tTrickKeys* trick)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154B18__14cGameTrickInfoP16cLessonRiderLinkff);
+INCLUDE_ASM("_Unknown/tu_00154688", func_00154B18__14cGameTrickInfoP6cInputff);
 #ifdef SKIP_ASM
 // Draws the trick, centred on x.
-void cGameTrickInfo::func_00154B18(cLessonRiderLink* link, float x, float y)
+void cGameTrickInfo::func_00154B18(cInput* input, float x, float y)
 {
     func_001550E8();
     float left = x - Unknown10 * 0.5f;
     char text[0x30];
-    func_001546C8(reinterpret_cast<cInput*>(link), text, &D_0031E210[Unknown08][Unknown0C]);
+    func_001546C8(input, text, &D_0031E210[Unknown08][Unknown0C]);
     for (char* c = text; *c; c++) {
         unsigned int i;
         for (i = 0; i < 12; i++) {
@@ -232,14 +232,14 @@ void cGameTrickInfo::func_001550E0(float* x, int index, float y)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154E20__14cGameTrickInfoP16cLessonRiderLink);
+INCLUDE_ASM("_Unknown/tu_00154688", func_00154E20__14cGameTrickInfoP6cInput);
 #ifdef SKIP_ASM
 // How wide the trick is drawn.
-float cGameTrickInfo::func_00154E20(cLessonRiderLink* link)
+float cGameTrickInfo::func_00154E20(cInput* input)
 {
     float width = 0.0f;
     char text[0x30];
-    func_001546C8(reinterpret_cast<cInput*>(link), text, &D_0031E210[Unknown08][Unknown0C]);
+    func_001546C8(input, text, &D_0031E210[Unknown08][Unknown0C]);
     for (char* c = text; *c; c++) {
         unsigned int i;
         for (i = 0; i < 12; i++) {
@@ -261,7 +261,7 @@ float cGameTrickInfo::func_00154E20(cLessonRiderLink* link)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", _GLOBAL_$I$func_00154688__10cTrickInfoP16cLessonRiderLinkii);
+INCLUDE_ASM("_Unknown/tu_00154688", _GLOBAL_$I$func_00154688__10cTrickInfoP6cInputii);
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_00155040__FPvffiff);
 #ifdef SKIP_ASM
@@ -295,9 +295,9 @@ void func_001550C8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00154E20__10cTrickInfoP16cLessonRiderLink);
+INCLUDE_ASM("_Unknown/tu_00154688", func_00154E20__10cTrickInfoP6cInput);
 #ifdef SKIP_ASM
-float cTrickInfo::func_00154E20(cLessonRiderLink* link)
+float cTrickInfo::func_00154E20(cInput* input)
 {
     return 0.0f;
 }

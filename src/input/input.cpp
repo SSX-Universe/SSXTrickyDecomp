@@ -338,9 +338,9 @@ int cInputParserUnknown::func_0017A208()
 }
 #endif
 
-INCLUDE_ASM("input/input", func_0017A290__FP16cLessonRiderLinkP12tLessonBlockT1P17tLessonShortBlock);
+INCLUDE_ASM("input/input", func_0017A290__6cInputPUiPiPQ26cInput5tAxis);
 
-INCLUDE_ASM("input/input", func_0017A2F8__FP16cLessonRiderLinkP12tLessonBlockT1P17tLessonShortBlock);
+INCLUDE_ASM("input/input", func_0017A2F8__6cInputPUiPiPQ26cInput5tAxis);
 
 INCLUDE_ASM("input/input", func_0017A358__6cInputi);
 #ifdef SKIP_ASM

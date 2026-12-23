@@ -150,16 +150,16 @@ void cPlayer::func_00122E50(tComputerInput* input)
         float scale = 31.0f;
         func_00153130();
         input->Air.Unknown5 = static_cast<int>(Unknown870->func_001797F8(4) * scale);
-        input->Air.Unknown1 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_001797A8(0x1B);
-        input->Air.Unknown2 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x1B);
-        input->Air.Unknown0 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_001797A8(0x25);
+        input->Air.Unknown1 = Unknown870->func_001797A8(0x1B);
+        input->Air.Unknown2 = Unknown870->func_00179758(0x1B);
+        input->Air.Unknown0 = Unknown870->func_001797A8(0x25);
         input->Air.Unknown3 = Unknown870->func_00179780(0x1D);
         input->Air.Unknown4 = Unknown870->func_001797D0(0x1D);
         input->Air.Unknown17 = static_cast<int>(Unknown870->func_001797F8(0) * scale);
         input->Air.Unknown11 = static_cast<int>(Unknown870->func_001797F8(1) * scale);
-        if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x26)) {
+        if (Unknown870->func_00179758(0x26)) {
             input->Air.Unknown23 = axisDirection(-1.0f);
-        } else if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x27)) {
+        } else if (Unknown870->func_00179758(0x27)) {
             input->Air.Unknown23 = axisDirection(1.0f);
         } else {
             input->Air.Unknown23 = axisDirection(Unknown870->func_001797F8(5));
@@ -174,9 +174,9 @@ void cPlayer::func_00122E50(tComputerInput* input)
         input->Air.Unknown5 = static_cast<int>(Unknown870->func_001797F8(4) * scale);
         input->Air.Unknown11 = static_cast<int>(Unknown870->func_001797F8(1) * scale);
         input->Air.Unknown17 = static_cast<int>(Unknown870->func_001797F8(7) * scale);
-        input->Air.Unknown1 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_001797A8(0x1B);
-        input->Air.Unknown2 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x1B);
-        input->Air.Unknown0 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_001797A8(0x25);
+        input->Air.Unknown1 = Unknown870->func_001797A8(0x1B);
+        input->Air.Unknown2 = Unknown870->func_00179758(0x1B);
+        input->Air.Unknown0 = Unknown870->func_001797A8(0x25);
         input->Air.Unknown3 = Unknown870->func_00179780(0x22);
         input->Air.Unknown4 = Unknown870->func_00179780(0x1D);
         break;
@@ -186,19 +186,19 @@ void cPlayer::func_00122E50(tComputerInput* input)
         input->Air.Unknown17 = static_cast<int>(Unknown870->func_001797F8(12) * scale);
         input->Air.Unknown5 = static_cast<int>(Unknown870->func_001797F8(13) * scale);
         input->Air.Unknown11 = static_cast<int>(Unknown870->func_001797F8(14) * scale);
-        input->Air.Unknown0 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_001797A8(0x25);
-        input->Air.Unknown1 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x1B);
-        input->Air.Unknown2 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x1C);
+        input->Air.Unknown0 = Unknown870->func_001797A8(0x25);
+        input->Air.Unknown1 = Unknown870->func_00179758(0x1B);
+        input->Air.Unknown2 = Unknown870->func_00179758(0x1C);
         input->Air.Unknown3 = Unknown870->func_00179780(0x1D);
         input->Air.Unknown4 = Unknown870->func_00179780(0x23);
         break;
     }
     case 10:
-        input->Air.Unknown1 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x1B);
-        input->Air.Unknown0 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_001797A8(0x25);
+        input->Air.Unknown1 = Unknown870->func_00179758(0x1B);
+        input->Air.Unknown0 = Unknown870->func_001797A8(0x25);
         break;
     case 16:
-        input->Spin.Unknown8 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_001797A8(0x25);
+        input->Spin.Unknown8 = Unknown870->func_001797A8(0x25);
         input->Spin.Unknown9 = Unknown870->func_00179780(0x20);
         input->Spin.Unknown10 = Unknown870->func_00179780(0x21);
         input->Spin.Unknown12 = axisDirection(Unknown870->func_001797F8(2));
@@ -208,191 +208,191 @@ void cPlayer::func_00122E50(tComputerInput* input)
         input->Spin.Unknown20 = axisDirection(Unknown870->func_001797F8(10));
         input->Spin.Unknown22 = axisDirection(Unknown870->func_001797F8(11));
         input->Spin.Unknown0 = 0x1A;
-        input->Spin.Unknown11 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x24);
-        if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x26)) {
+        input->Spin.Unknown11 = Unknown870->func_00179758(0x24);
+        if (Unknown870->func_00179758(0x26)) {
             input->Spin.Unknown24 = axisDirection(-1.0f);
-        } else if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x27)) {
+        } else if (Unknown870->func_00179758(0x27)) {
             input->Spin.Unknown24 = axisDirection(1.0f);
         } else {
             input->Spin.Unknown24 = axisDirection(Unknown870->func_001797F8(5));
         }
         input->Spin.Unknown26 = axisDirection(Unknown870->func_001797F8(6));
         if (!input->Spin.Unknown11) {
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0)) {
+            if (Unknown870->func_00179758(0)) {
                 input->Spin.Unknown0 = 0;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(1)) {
+            if (Unknown870->func_00179758(1)) {
                 input->Spin.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(2)) {
+            if (Unknown870->func_00179758(2)) {
                 input->Spin.Unknown0 = 2;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(3)) {
+            if (Unknown870->func_00179758(3)) {
                 input->Spin.Unknown0 = 3;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(4)) {
+            if (Unknown870->func_00179758(4)) {
                 input->Spin.Unknown0 = 4;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(5)) {
+            if (Unknown870->func_00179758(5)) {
                 input->Spin.Unknown0 = 5;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(6)) {
+            if (Unknown870->func_00179758(6)) {
                 input->Spin.Unknown0 = 6;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(7)) {
+            if (Unknown870->func_00179758(7)) {
                 input->Spin.Unknown0 = 7;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(8)) {
+            if (Unknown870->func_00179758(8)) {
                 input->Spin.Unknown0 = 8;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(9)) {
+            if (Unknown870->func_00179758(9)) {
                 input->Spin.Unknown0 = 9;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(10)) {
+            if (Unknown870->func_00179758(10)) {
                 input->Spin.Unknown0 = 10;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(11)) {
+            if (Unknown870->func_00179758(11)) {
                 input->Spin.Unknown0 = 11;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(12)) {
+            if (Unknown870->func_00179758(12)) {
                 input->Spin.Unknown0 = 12;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(13)) {
+            if (Unknown870->func_00179758(13)) {
                 input->Spin.Unknown0 = 13;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(14)) {
+            if (Unknown870->func_00179758(14)) {
                 input->Spin.Unknown0 = 14;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(15)) {
+            if (Unknown870->func_00179758(15)) {
                 input->Spin.Unknown0 = 15;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(16)) {
+            if (Unknown870->func_00179758(16)) {
                 input->Spin.Unknown0 = 16;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(17)) {
+            if (Unknown870->func_00179758(17)) {
                 input->Spin.Unknown0 = 17;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(18)) {
+            if (Unknown870->func_00179758(18)) {
                 input->Spin.Unknown0 = 18;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(19)) {
+            if (Unknown870->func_00179758(19)) {
                 input->Spin.Unknown0 = 19;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(20)) {
+            if (Unknown870->func_00179758(20)) {
                 input->Spin.Unknown0 = 20;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(21)) {
+            if (Unknown870->func_00179758(21)) {
                 input->Spin.Unknown0 = 21;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(22)) {
+            if (Unknown870->func_00179758(22)) {
                 input->Spin.Unknown0 = 22;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(23)) {
+            if (Unknown870->func_00179758(23)) {
                 input->Spin.Unknown0 = 23;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(24)) {
+            if (Unknown870->func_00179758(24)) {
                 input->Spin.Unknown0 = 24;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(25)) {
+            if (Unknown870->func_00179758(25)) {
                 input->Spin.Unknown0 = 25;
             }
         }
         break;
     case 13: {
         float scale = 31.0f;
-        input->Prewind.Unknown1 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_001797A8(0x25);
+        input->Prewind.Unknown1 = Unknown870->func_001797A8(0x25);
         input->Prewind.Unknown8 = static_cast<int>(Unknown870->func_001797F8(4) * scale);
         input->Prewind.Unknown14 = static_cast<int>(Unknown870->func_001797F8(13) * scale);
         input->Prewind.Unknown20 = static_cast<int>(Unknown870->func_001797F8(14) * scale);
         input->Prewind.Unknown2 = static_cast<int>(Unknown870->func_001797F8(1) * scale);
-        if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x26)) {
+        if (Unknown870->func_00179758(0x26)) {
             input->Prewind.Unknown26 = axisDirection(-1.0f);
-        } else if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x27)) {
+        } else if (Unknown870->func_00179758(0x27)) {
             input->Prewind.Unknown26 = axisDirection(1.0f);
         } else {
             input->Prewind.Unknown26 = axisDirection(Unknown870->func_001797F8(5));
         }
         input->Prewind.Unknown28 = axisDirection(Unknown870->func_001797F8(6));
         cPlayerState::Unknown08 = 0x1A;
-        if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0x24)) {
+        if (Unknown870->func_00179758(0x24)) {
             input->Prewind.Unknown0 = 1;
         } else {
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(0)) {
+            if (Unknown870->func_00179758(0)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(1)) {
+            if (Unknown870->func_00179758(1)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(2)) {
+            if (Unknown870->func_00179758(2)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(3)) {
+            if (Unknown870->func_00179758(3)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(4)) {
+            if (Unknown870->func_00179758(4)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(5)) {
+            if (Unknown870->func_00179758(5)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(6)) {
+            if (Unknown870->func_00179758(6)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(7)) {
+            if (Unknown870->func_00179758(7)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(8)) {
+            if (Unknown870->func_00179758(8)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(9)) {
+            if (Unknown870->func_00179758(9)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(10)) {
+            if (Unknown870->func_00179758(10)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(11)) {
+            if (Unknown870->func_00179758(11)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(12)) {
+            if (Unknown870->func_00179758(12)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(13)) {
+            if (Unknown870->func_00179758(13)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(14)) {
+            if (Unknown870->func_00179758(14)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(15)) {
+            if (Unknown870->func_00179758(15)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(16)) {
+            if (Unknown870->func_00179758(16)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(17)) {
+            if (Unknown870->func_00179758(17)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(18)) {
+            if (Unknown870->func_00179758(18)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(19)) {
+            if (Unknown870->func_00179758(19)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(20)) {
+            if (Unknown870->func_00179758(20)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(21)) {
+            if (Unknown870->func_00179758(21)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(22)) {
+            if (Unknown870->func_00179758(22)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(23)) {
+            if (Unknown870->func_00179758(23)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(24)) {
+            if (Unknown870->func_00179758(24)) {
                 input->Prewind.Unknown0 = 1;
             }
-            if (reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_00179758(25)) {
+            if (Unknown870->func_00179758(25)) {
                 input->Prewind.Unknown0 = 1;
             }
         }
@@ -402,11 +402,11 @@ void cPlayer::func_00122E50(tComputerInput* input)
         float scale = 31.0f;
         input->Ground.Unknown1 = static_cast<int>(Unknown870->func_001797F8(10) * scale);
         input->Ground.Unknown7 = static_cast<int>(Unknown870->func_001797F8(11) * scale);
-        input->Ground.Unknown0 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_001797A8(0x25);
+        input->Ground.Unknown0 = Unknown870->func_001797A8(0x25);
         break;
     }
     case 20:
-        input->Ground.Unknown0 = reinterpret_cast<cLessonRiderLink*>(Unknown870)->func_001797A8(0x25);
+        input->Ground.Unknown0 = Unknown870->func_001797A8(0x25);
         break;
     case 8:
     case 9:

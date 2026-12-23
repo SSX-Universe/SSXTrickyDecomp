@@ -70,7 +70,7 @@ void cInput::func_00179238(cPadDevice* pad)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00179238", func_00179758__16cLessonRiderLinki);
+INCLUDE_ASM("_Unknown/tu_00179238", func_00179758__6cInputi);
 
 INCLUDE_ASM("_Unknown/tu_00179238", func_00179780__6cInputi);
 #ifdef SKIP_ASM
@@ -80,7 +80,7 @@ int cInput::func_00179780(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00179238", func_001797A8__16cLessonRiderLinki);
+INCLUDE_ASM("_Unknown/tu_00179238", func_001797A8__6cInputi);
 
 INCLUDE_ASM("_Unknown/tu_00179238", func_001797D0__6cInputi);
 #ifdef SKIP_ASM

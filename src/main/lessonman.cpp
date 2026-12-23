@@ -94,8 +94,8 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     UnknownA8 = 0;
     UnknownA8 = new ("inputbig", 0) cUnknown23BB70;
     UnknownA8->func_0023BC28(path, 0);
-    cLessonRiderLink* link = player->Unknown870;
-    func_0017A290(link, &Controls.Blocks[0], &Controls.Blocks[1], &Controls.ShortBlock);
+    cInput* input = player->Unknown870;
+    input->func_0017A290(Controls.Values, Controls.Masks, Controls.Axes);
     int buttons[16] = {
         0x1000, 0x400, 0x2000, 0x200, 0x2400, 0x1200, 0x2200, 0x3000,
         0x600, 0x1400, 0x2600, 0x3400, 0x1600, 0x3200, 0x3600, 0
@@ -104,41 +104,41 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     if (parser.func_00179A88(0)) {
         int (*row)[4] = D_00333098[player->Unknown0->Unknown464->Unknown5C][player->Unknown0->Unknown464->Unknown44];
         for (int i = 0; buttons[i] != 0; i++) {
-            reinterpret_cast<cInput*>(link)->func_00179818(row[i][0], parser.func_0017A128(i), parser.func_0017A138(i));
+            input->func_00179818(row[i][0], parser.func_0017A128(i), parser.func_0017A138(i));
         }
-        reinterpret_cast<cInput*>(link)->func_00179818(27, parser.func_0017A018(0), parser.func_0017A028(0));
-        reinterpret_cast<cInput*>(link)->func_00179818(28, parser.func_0017A018(1), parser.func_0017A028(1));
-        reinterpret_cast<cInput*>(link)->func_00179818(29, parser.func_0017A018(2), parser.func_0017A028(2));
-        reinterpret_cast<cInput*>(link)->func_00179818(30, parser.func_0017A018(3), parser.func_0017A028(3));
-        reinterpret_cast<cInput*>(link)->func_00179818(31, parser.func_0017A018(4), parser.func_0017A028(4));
-        reinterpret_cast<cInput*>(link)->func_00179818(32, parser.func_0017A018(5), parser.func_0017A028(5));
-        reinterpret_cast<cInput*>(link)->func_00179818(33, parser.func_0017A018(6), parser.func_0017A028(6));
-        reinterpret_cast<cInput*>(link)->func_00179818(34, parser.func_0017A018(7), parser.func_0017A028(7));
-        reinterpret_cast<cInput*>(link)->func_00179818(35, parser.func_0017A018(8), parser.func_0017A028(8));
-        reinterpret_cast<cInput*>(link)->func_00179818(36, parser.func_0017A018(9), parser.func_0017A028(9));
-        reinterpret_cast<cInput*>(link)->func_00179818(37, parser.func_0017A018(10), parser.func_0017A028(10));
-        reinterpret_cast<cInput*>(link)->func_00179818(38, parser.func_0017A018(11), parser.func_0017A028(11));
-        reinterpret_cast<cInput*>(link)->func_00179818(39, parser.func_0017A018(12), parser.func_0017A028(12));
-        reinterpret_cast<cInput*>(link)->func_00179818(40, parser.func_0017A018(13), parser.func_0017A028(13));
-        reinterpret_cast<cInput*>(link)->func_00179838(0, parser.func_0017A108(0), parser.func_0017A118(0));
-        reinterpret_cast<cInput*>(link)->func_00179838(1, parser.func_0017A108(1), parser.func_0017A118(1));
-        reinterpret_cast<cInput*>(link)->func_00179838(2, parser.func_0017A108(2), parser.func_0017A118(2));
-        reinterpret_cast<cInput*>(link)->func_00179838(3, parser.func_0017A108(3), parser.func_0017A118(3));
-        reinterpret_cast<cInput*>(link)->func_00179838(4, parser.func_0017A108(4), parser.func_0017A118(4));
-        reinterpret_cast<cInput*>(link)->func_00179838(5, parser.func_0017A108(5), parser.func_0017A118(5));
-        reinterpret_cast<cInput*>(link)->func_00179838(6, parser.func_0017A108(6), parser.func_0017A118(6));
-        reinterpret_cast<cInput*>(link)->func_00179838(7, parser.func_0017A108(7), parser.func_0017A118(7));
-        reinterpret_cast<cInput*>(link)->func_00179838(8, parser.func_0017A108(8), parser.func_0017A118(8));
-        reinterpret_cast<cInput*>(link)->func_00179838(9, parser.func_0017A108(9), parser.func_0017A118(9));
-        reinterpret_cast<cInput*>(link)->func_00179838(10, parser.func_0017A108(10), parser.func_0017A118(10));
-        reinterpret_cast<cInput*>(link)->func_00179838(11, parser.func_0017A108(11), parser.func_0017A118(11));
-        reinterpret_cast<cInput*>(link)->func_00179838(12, parser.func_0017A108(12), parser.func_0017A118(12));
-        reinterpret_cast<cInput*>(link)->func_00179838(13, parser.func_0017A108(13), parser.func_0017A118(13));
-        reinterpret_cast<cInput*>(link)->func_00179838(14, parser.func_0017A108(14), parser.func_0017A118(14));
-        reinterpret_cast<cInput*>(link)->func_00179838(15, parser.func_0017A108(15), parser.func_0017A118(15));
+        input->func_00179818(27, parser.func_0017A018(0), parser.func_0017A028(0));
+        input->func_00179818(28, parser.func_0017A018(1), parser.func_0017A028(1));
+        input->func_00179818(29, parser.func_0017A018(2), parser.func_0017A028(2));
+        input->func_00179818(30, parser.func_0017A018(3), parser.func_0017A028(3));
+        input->func_00179818(31, parser.func_0017A018(4), parser.func_0017A028(4));
+        input->func_00179818(32, parser.func_0017A018(5), parser.func_0017A028(5));
+        input->func_00179818(33, parser.func_0017A018(6), parser.func_0017A028(6));
+        input->func_00179818(34, parser.func_0017A018(7), parser.func_0017A028(7));
+        input->func_00179818(35, parser.func_0017A018(8), parser.func_0017A028(8));
+        input->func_00179818(36, parser.func_0017A018(9), parser.func_0017A028(9));
+        input->func_00179818(37, parser.func_0017A018(10), parser.func_0017A028(10));
+        input->func_00179818(38, parser.func_0017A018(11), parser.func_0017A028(11));
+        input->func_00179818(39, parser.func_0017A018(12), parser.func_0017A028(12));
+        input->func_00179818(40, parser.func_0017A018(13), parser.func_0017A028(13));
+        input->func_00179838(0, parser.func_0017A108(0), parser.func_0017A118(0));
+        input->func_00179838(1, parser.func_0017A108(1), parser.func_0017A118(1));
+        input->func_00179838(2, parser.func_0017A108(2), parser.func_0017A118(2));
+        input->func_00179838(3, parser.func_0017A108(3), parser.func_0017A118(3));
+        input->func_00179838(4, parser.func_0017A108(4), parser.func_0017A118(4));
+        input->func_00179838(5, parser.func_0017A108(5), parser.func_0017A118(5));
+        input->func_00179838(6, parser.func_0017A108(6), parser.func_0017A118(6));
+        input->func_00179838(7, parser.func_0017A108(7), parser.func_0017A118(7));
+        input->func_00179838(8, parser.func_0017A108(8), parser.func_0017A118(8));
+        input->func_00179838(9, parser.func_0017A108(9), parser.func_0017A118(9));
+        input->func_00179838(10, parser.func_0017A108(10), parser.func_0017A118(10));
+        input->func_00179838(11, parser.func_0017A108(11), parser.func_0017A118(11));
+        input->func_00179838(12, parser.func_0017A108(12), parser.func_0017A118(12));
+        input->func_00179838(13, parser.func_0017A108(13), parser.func_0017A118(13));
+        input->func_00179838(14, parser.func_0017A108(14), parser.func_0017A118(14));
+        input->func_00179838(15, parser.func_0017A108(15), parser.func_0017A118(15));
     }
-    func_0017A290(link, &PreviewControls.Blocks[0], &PreviewControls.Blocks[1], &PreviewControls.ShortBlock);
-    func_0017A2F8(link, &Controls.Blocks[0], &Controls.Blocks[1], &Controls.ShortBlock);
+    input->func_0017A290(PreviewControls.Values, PreviewControls.Masks, PreviewControls.Axes);
+    input->func_0017A2F8(Controls.Values, Controls.Masks, Controls.Axes);
 }
 #endif
 
@@ -237,9 +237,9 @@ void cLessonMan::func_0014B7C8()
 {
     if (func_0014EF28()) {
         cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
-        player->Unknown870->Unknown0->unknownSlot6(Pose);
-        tLessonPose pose = TrickList->Tricks[TrickList->Current].Pose;
-        player->Unknown870->Unknown0->unknownSlot7(pose);
+        player->Unknown870->Pad->func_0017AA88(&Pose);
+        tPadDeviceState pose = TrickList->Tricks[TrickList->Current].Pose;
+        player->Unknown870->Pad->func_0017AA80(&pose);
     }
 }
 #endif
@@ -252,7 +252,7 @@ void cLessonMan::func_0014B8A8(tComputerInput* input)
         if (TrickList->Current < TrickList->Total) {
             TrickList->Current++;
         }
-        D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Unknown0->unknownSlot7(Pose);
+        D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Pad->func_0017AA80(&Pose);
     }
     if (func_0014EF18()) {
         if (TrickList->Current < TrickList->Total) {
@@ -267,7 +267,7 @@ INCLUDE_ASM("main/lessonman", func_0014B958__10cLessonMan);
 void cLessonMan::func_0014B958()
 {
     if (func_0014EF28()) {
-        D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Unknown0->unknownSlot7(Pose);
+        D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Pad->func_0017AA80(&Pose);
     }
 }
 #endif
@@ -774,9 +774,9 @@ INCLUDE_ASM("main/lessonman", func_0014D6E0__10cLessonMan);
 int cLessonMan::func_0014D6E0()
 {
     int state = UnknownB0;
-    cLessonRiderControl* control = D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Unknown0;
-    int pressed = control->Buttons & ~control->ConsumedButtons;
-    control->ConsumedButtons |= control->Buttons & pressed;
+    cPadDevice* pad = D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Pad;
+    int pressed = pad->Unknown10 & ~pad->Unknown0C;
+    pad->Unknown0C |= pad->Unknown10 & pressed;
     if (state == 2) {
         if (pressed & 0x20001) {
             if (Selected > 0) {
@@ -1060,8 +1060,8 @@ INCLUDE_ASM("main/lessonman", OnGainState__21cLessonPreviewHandlerR10cLessonMan)
 void cLessonPreviewHandler::OnGainState(cLessonMan& man)
 {
     char path[256];
-    func_0017A2F8(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870,
-        &man.PreviewControls.Blocks[0], &man.PreviewControls.Blocks[1], &man.PreviewControls.ShortBlock);
+    D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->func_0017A2F8(
+        man.PreviewControls.Values, man.PreviewControls.Masks, man.PreviewControls.Axes);
     man.func_0014B768();
     D_00343050->func_00228D10(0);
     D_00343050->func_00231398(1);
@@ -1092,8 +1092,8 @@ INCLUDE_ASM("main/lessonman", OnLoseState__21cLessonPreviewHandlerR10cLessonMan)
 #ifdef SKIP_ASM
 void cLessonPreviewHandler::OnLoseState(cLessonMan& man)
 {
-    func_0017A2F8(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870,
-        &man.Controls.Blocks[0], &man.Controls.Blocks[1], &man.Controls.ShortBlock);
+    D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->func_0017A2F8(
+        man.Controls.Values, man.Controls.Masks, man.Controls.Axes);
 }
 #endif
 
@@ -1105,7 +1105,7 @@ void cLessonPreviewEndHandler::OnGainState(cLessonMan& man)
     D_00337C58->Unknown730->Unknown38->func_001A7860(14, -1);
     D_00337C58->Unknown730->Unknown1C->func_001117F0();
     cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
-    player->Unknown870->Unknown0->Unknown2C = 0;
+    player->Unknown870->Pad->Unknown2C = 0;
     player->Unknown0->func_0011DA40();
     man.func_0014D948();
     man.Unknown53C = 240.0f;
@@ -1229,7 +1229,7 @@ void cLessonPracticeEndHandler::OnGainState(cLessonMan& man)
     D_00337C58->Unknown730->Unknown38->func_001A7860(14, -1);
     D_00337C58->Unknown730->Unknown1C->func_001117F0();
     cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
-    player->Unknown870->Unknown0->Unknown2C = 0;
+    player->Unknown870->Pad->Unknown2C = 0;
     player->Unknown0->func_0011DA40();
     man.func_0014D9C8();
     man.Unknown53C = 240.0f;
@@ -1269,7 +1269,7 @@ void cLessonEndHandler::OnGainState(cLessonMan& man)
     D_00337C58->Unknown730->Unknown38->func_001A7860(14, -1);
     D_00337C58->Unknown730->Unknown1C->func_001117F0();
     cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
-    player->Unknown870->Unknown0->Unknown2C = 0;
+    player->Unknown870->Pad->Unknown2C = 0;
     player->Unknown0->func_0011DA40();
     man.func_0014DA38();
     man.Unknown53C = 330.0f;
@@ -1369,7 +1369,7 @@ INCLUDE_ASM("main/lessonman", OnGainState__17cEndLessonHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndLessonHandler::OnGainState(cAI& ai)
 {
-    D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Unknown0->Unknown2C = 0;
+    D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Pad->Unknown2C = 0;
 }
 #endif
 

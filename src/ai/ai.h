@@ -46,7 +46,7 @@ class cParticleMan;
 class cLessonMan;
 class cAIWorld;
 class cAIUnknownPlayer;
-class cLessonRiderLink;
+class cInput;
 union tComputerInput; // defined in ai/boarderstate.h or tu_00138210.cpp
 class cUnknownTextTable;
 class tSequenceAnim;
@@ -293,7 +293,7 @@ class cAIUnknownPlayer {
 public:
     /* 0x0 */ cBoarder* Unknown0;
     /* 0x4 */ char Unknown4[0x86C];
-    /* 0x870 */ cLessonRiderLink* Unknown870;
+    /* 0x870 */ cInput* Unknown870;
 };
 
 // The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.
