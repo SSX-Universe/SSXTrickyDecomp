@@ -24,10 +24,9 @@ void cFogObjMan::func_001C9BA8()
     if (i < NumVolumes) {
         do {
             tFogVolumeData* data = func_00252318(&D_00346488, i);
-            cPS2FogVolume* volume = new ("FogVolume", 0) cPS2FogVolume;
-            Volumes[i++] = volume;
-            data->Volume = volume;
-            volume->unknownSlot1(data);
+            data->Volume = Volumes[i] = new ("FogVolume", 0) cPS2FogVolume;
+            data->Volume->unknownSlot1(data);
+            i++;
         } while (i < NumVolumes);
     }
 }

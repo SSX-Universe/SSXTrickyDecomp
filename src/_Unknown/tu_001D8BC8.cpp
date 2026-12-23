@@ -97,11 +97,11 @@ void func_001D8DF0(void* block)
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", __12cParticleMani);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 cParticleMan::cParticleMan(int bucket) : cBxObjNode(bucket)
 {
     ActiveSlots = 0;
-    for (int i = 11; i >= 0; i--) {
+    int i;
+    for (i = 11; i >= 0; i--) {
         Slots[i].Active = 0;
     }
     tDynamicParticle* pool = new ("dynamic particles", 0) tDynamicParticle[250];
@@ -110,9 +110,9 @@ cParticleMan::cParticleMan(int bucket) : cBxObjNode(bucket)
     FreeList = pool;
     UsedCount = 0;
     pool[0].Prev = 0;
-    for (int j = 0; j < 249; j++) {
-        pool[j].Next = &pool[j + 1];
-        pool[j + 1].Prev = &pool[j];
+    for (i = 0; i < 249; i++) {
+        pool[i].Next = &pool[i + 1];
+        pool[i + 1].Prev = &pool[i];
     }
     pool[249].Next = 0;
 }
@@ -124,7 +124,8 @@ cParticleMan::~cParticleMan()
 {
     tDynamicParticle* pool = Pool;
     ActiveSlots = 0;
-    for (int i = 11; i >= 0; i--) {
+    int i;
+    for (i = 11; i >= 0; i--) {
         Slots[i].Active = 0;
     }
     if (pool) {
@@ -210,29 +211,28 @@ tParticleSettings* cParticleMan::func_001D9108(int index)
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9138__12cParticleMani);
 #ifdef SKIP_ASM
-// 91%, see doc/problematic_functions.md
 int cParticleMan::func_001D9138(int index)
 {
-    int result = 0;
-    if (ActiveSlots) {
-        if (Slots[index].Active) {
-            if (Slots[index].Count) {
-                tDynamicParticle* particle = Slots[index].Head;
-                while (particle) {
-                    tDynamicParticle* next = particle->Next;
-                    func_001D9018(particle);
-                    Slots[index].Count--;
-                    particle = next;
-                }
-                Slots[index].Head = 0;
-                Slots[index].Count = 0;
-            }
-            ActiveSlots--;
-            Slots[index].Active = 0;
-        }
-        result = 1;
+    if (!ActiveSlots) {
+        return 0;
     }
-    return result;
+    if (!Slots[index].Active) {
+        return 1;
+    }
+    if (Slots[index].Count) {
+        tDynamicParticle* particle = Slots[index].Head;
+        while (particle) {
+            tDynamicParticle* next = particle->Next;
+            func_001D9018(particle);
+            Slots[index].Count--;
+            particle = next;
+        }
+        Slots[index].Head = 0;
+        Slots[index].Count = 0;
+    }
+    ActiveSlots--;
+    Slots[index].Active = 0;
+    return 1;
 }
 #endif
 

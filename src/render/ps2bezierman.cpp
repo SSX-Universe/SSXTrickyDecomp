@@ -12,16 +12,15 @@ cPS2BezierMan::~cPS2BezierMan()
 
 INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
 #ifdef SKIP_ASM
-// 89%, see doc/problematic_functions.md
 void cPS2BezierMan::Init()
 {
     mLmapStart = 0;
+    mWireModeEnabled = true;
+    mLightMapsEnabled = true;
     mShadowsEnabled = true;
     Unknown28 = 8.0f;
     mNearLODcm = 3000.0f;
     mFarLODcm = 15000.0f;
-    mWireModeEnabled = true;
-    mLightMapsEnabled = true;
     func_001DB150();
     Unknown530 = 0;
     func_001DB1E8();
@@ -110,15 +109,14 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
 
 INCLUDE_ASM("render/ps2bezierman", func_001D9EB8__13cPS2BezierManPC8t4VectorPC8t4MatrixT2fi);
 #ifdef SKIP_ASM
-// 86%, see doc/problematic_functions.md
 void cPS2BezierMan::func_001D9EB8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                   int index)
 {
     mQueued[mNumQueued].Vector = *vector;
     mQueued[mNumQueued].First = *first;
     mQueued[mNumQueued].Second = *second;
-    mQueued[mNumQueued].Index = index;
     mQueued[mNumQueued].Value = value;
+    mQueued[mNumQueued].Index = index;
     mNumQueued++;
 }
 #endif
@@ -166,34 +164,31 @@ void cPS2BezierMan::func_001DB530(float*& table)
 {
     float* p = table;
     float t = 0.0f;
-    for (int i = 7; i >= 0; i--) {
+    for (int i0 = 7; i0 >= 0; i0--) {
         float t2 = t * t;
-        p[0] = t2 * t;
-        p[2] = t;
-        p[1] = t2;
+        *p++ = t2 * t;
+        *p++ = t2;
+        *p++ = t;
+        *p++ = 1.0f;
         t += 0.14285715f;
-        p[3] = 1.0f;
-        p += 4;
     }
     t = 0.0f;
-    for (int i = 5; i >= 0; i--) {
+    for (int i1 = 5; i1 >= 0; i1--) {
         float t2 = t * t;
-        p[0] = t2 * t;
-        p[2] = t;
-        p[1] = t2;
+        *p++ = t2 * t;
+        *p++ = t2;
+        *p++ = t;
+        *p++ = 1.0f;
         t += 0.2f;
-        p[3] = 1.0f;
-        p += 4;
     }
     t = 0.0f;
-    for (int i = 3; i >= 0; i--) {
+    for (int i2 = 3; i2 >= 0; i2--) {
         float t2 = t * t;
-        p[0] = t2 * t;
-        p[2] = t;
-        p[1] = t2;
+        *p++ = t2 * t;
+        *p++ = t2;
+        *p++ = t;
+        *p++ = 1.0f;
         t += 0.33333334f;
-        p[3] = 1.0f;
-        p += 4;
     }
     table += 0x48;
 }
