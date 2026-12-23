@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "intersect/aifwddiff.h"
 #ifdef SKIP_ASM
 #include "_Unknown/tu_00256188.h"
@@ -229,27 +232,5 @@ char* cBxCache::func_00252120()
 INCLUDE_ASM("intersect/aifwddiff", __tf8cBxCache);
 
 INCLUDE_ASM("intersect/aifwddiff", func_00252168__FPv);
-#ifdef SKIP_ASM
-// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
-void func_00252168(void* block)
-{
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("intersect/aifwddiff", func_002521A8__FPv);
-#ifdef SKIP_ASM
-// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
-void func_002521A8(void* block)
-{
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
