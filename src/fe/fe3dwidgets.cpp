@@ -1241,7 +1241,6 @@ void cFE3DWSingleLineText::unknownSlot39()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__20cFE3DWSingleLineText);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 void cFE3DWSingleLineText::unknownSlot11()
 {
     if (!Unknown14) {
@@ -1256,15 +1255,14 @@ void cFE3DWSingleLineText::unknownSlot11()
             func_0019D568(reinterpret_cast<int>(Unknown110), Unknown118, Unknown80.Vector.X, Unknown80.Vector.Y,
                           static_cast<const unsigned short*>(Unknown124));
         } else {
-            Unknown110->text(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown118,
-                             static_cast<const unsigned short*>(Unknown124));
+            Unknown110->text(Unknown80.Vector.X, Unknown80.Vector.Y, static_cast<const unsigned short*>(Unknown124), Unknown118);
         }
     } else {
         if (Unknown114) {
             Unknown110->func_0019D3F0(Unknown118, Unknown80.Vector.X, Unknown80.Vector.Y,
                                       static_cast<const char*>(Unknown124));
         } else {
-            Unknown110->text(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown118, static_cast<const char*>(Unknown124));
+            Unknown110->text(Unknown80.Vector.X, Unknown80.Vector.Y, static_cast<const char*>(Unknown124), Unknown118);
         }
     }
     graphics->func_001E9458(saved);
@@ -1398,7 +1396,7 @@ void cFE3DWColouredText::unknownSlot11()
             if (Unknown114) {
                 func_0019D568(reinterpret_cast<int>(Unknown110), Unknown118, x, Unknown80.Vector.Y, buffer);
             } else {
-                Unknown110->text(x, Unknown80.Vector.Y, Unknown118, buffer);
+                Unknown110->text(x, Unknown80.Vector.Y, buffer, Unknown118);
             }
             width = func_0019DC78(Unknown110, buffer, 0, Unknown118);
         } else {
@@ -1408,7 +1406,7 @@ void cFE3DWColouredText::unknownSlot11()
             if (Unknown114) {
                 Unknown110->func_0019D3F0(Unknown118, x, Unknown80.Vector.Y, buffer);
             } else {
-                Unknown110->text(x, Unknown80.Vector.Y, Unknown118, buffer);
+                Unknown110->text(x, Unknown80.Vector.Y, buffer, Unknown118);
             }
             width = func_0019DA30(Unknown110, buffer, 0, Unknown118);
         }
@@ -1422,14 +1420,14 @@ void cFE3DWColouredText::unknownSlot11()
         if (Unknown114) {
             func_0019D568(reinterpret_cast<int>(Unknown110), Unknown118, x, Unknown80.Vector.Y, text);
         } else {
-            Unknown110->text(x, Unknown80.Vector.Y, Unknown118, text);
+            Unknown110->text(x, Unknown80.Vector.Y, text, Unknown118);
         }
     } else {
         const char* text = static_cast<const char*>(Unknown124) + Unknown140 + 1;
         if (Unknown114) {
             Unknown110->func_0019D3F0(Unknown118, x, Unknown80.Vector.Y, text);
         } else {
-            Unknown110->text(x, Unknown80.Vector.Y, Unknown118, text);
+            Unknown110->text(x, Unknown80.Vector.Y, text, Unknown118);
         }
     }
     graphics->func_001E9458(saved);
@@ -1675,7 +1673,7 @@ void cFE3DScrollingText::unknownSlot11()
                 if (Unknown1B8) {
                     func_0019D568(reinterpret_cast<int>(font), Unknown18C, x, y, text);
                 } else {
-                    font->text(x, y, Unknown18C, text);
+                    font->text(x, y, text, Unknown18C);
                 }
             } else {
                 tVec4F colour = Unknown0BC;
@@ -1684,7 +1682,7 @@ void cFE3DScrollingText::unknownSlot11()
                 if (Unknown1B4) {
                     func_0019D568(reinterpret_cast<int>(font), Unknown18C, x, y, text);
                 } else {
-                    font->text(x, y, Unknown18C, text);
+                    font->text(x, y, text, Unknown18C);
                 }
             }
         }

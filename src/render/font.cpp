@@ -138,10 +138,10 @@ void cFont::downloadTexture(const SHAPE* shape)
 }
 #endif
 
-INCLUDE_ASM("render/font", text__5cFontfffPCc);
+INCLUDE_ASM("render/font", text__5cFontffPCcf);
 #ifdef SKIP_ASM
 // Draws str at (x, y).
-void cFont::text(float x, float y, float scale, const char* str)
+void cFont::text(float x, float y, const char* str, float scale)
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     float scaleX = scale * ScaleX;
@@ -156,9 +156,9 @@ void cFont::text(float x, float y, float scale, const char* str)
 }
 #endif
 
-INCLUDE_ASM("render/font", text__5cFontfffPCUs);
+INCLUDE_ASM("render/font", text__5cFontffPCUsf);
 #ifdef SKIP_ASM
-void cFont::text(float x, float y, float scale, const unsigned short* str)
+void cFont::text(float x, float y, const unsigned short* str, float scale)
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     float scaleX = scale * ScaleX;
@@ -173,29 +173,29 @@ void cFont::text(float x, float y, float scale, const unsigned short* str)
 }
 #endif
 
-INCLUDE_ASM("render/font", centertext__5cFontfffPCc);
+INCLUDE_ASM("render/font", centertext__5cFontffPCcf);
 #ifdef SKIP_ASM
-void cFont::centertext(float x, float y, float scale, const char* str)
+void cFont::centertext(float x, float y, const char* str, float scale)
 {
     unsigned short buffer[200];
     func_0017CCB8(buffer, str);
-    centertext(x, y, scale, buffer);
+    centertext(x, y, buffer, scale);
 }
 #endif
 
-INCLUDE_ASM("render/font", centertext__5cFontfffPCUs);
+INCLUDE_ASM("render/font", centertext__5cFontffPCUsf);
 
-INCLUDE_ASM("render/font", righttext__5cFontfffPCc);
+INCLUDE_ASM("render/font", righttext__5cFontffPCcf);
 #ifdef SKIP_ASM
-void cFont::righttext(float x, float y, float scale, const char* str)
+void cFont::righttext(float x, float y, const char* str, float scale)
 {
     unsigned short buffer[200];
     func_0017CCB8(buffer, str);
-    righttext(x, y, scale, buffer);
+    righttext(x, y, buffer, scale);
 }
 #endif
 
-INCLUDE_ASM("render/font", righttext__5cFontfffPCUs);
+INCLUDE_ASM("render/font", righttext__5cFontffPCUsf);
 
 INCLUDE_ASM("render/font", func_0019D3F0__5cFontfffPCce);
 #ifdef SKIP_ASM
@@ -216,12 +216,12 @@ void cFont::func_0019D3F0(float scale, float x, float y, const char* format, ...
         layer = 0;
     }
     D_00337C58->Unknown724->func_001E9458(layer);
-    text(x + 2.0f, y + 2.0f, scale, buffer);
+    text(x + 2.0f, y + 2.0f, buffer, scale);
     D_00337FE8.Colour.R = colour.R;
     D_00337FE8.Colour.G = colour.G;
     D_00337FE8.Colour.B = colour.B;
     D_00337C58->Unknown724->func_001E9458(layer + 1);
-    text(x, y, scale, buffer);
+    text(x, y, buffer, scale);
 }
 #endif
 
@@ -251,7 +251,7 @@ void cFont::textf(float scale, float x, float y, const char* format, ...)
     va_list args;
     va_start(args, format);
     vsprintf(buffer, format, args);
-    text(x, y, scale, buffer);
+    text(x, y, buffer, scale);
 }
 #endif
 
@@ -336,8 +336,8 @@ void cUnknown19E388::func_0019E3B8(int align, const char* text, float scale, flo
 {
     unsigned short buffer[176];
     func_0017CCB8(buffer, text);
-    func_0019E460(align, buffer, scale, x, y, count, shadow, cursor);
+    func_0019E460(align, scale, x, y, buffer, count, shadow, cursor);
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019E460__14cUnknown19E388iPCUsfffiii);
+INCLUDE_ASM("render/font", func_0019E460__14cUnknown19E388ifffPCUsiii);

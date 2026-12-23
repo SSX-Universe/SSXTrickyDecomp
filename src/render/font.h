@@ -52,12 +52,12 @@ public:
     void linkFont(const char* data, int advance, int offsetY);
     const tGlyph* findChar(int code) const;
     void downloadTexture(const SHAPE* shape);
-    void text(float x, float y, float scale, const char* str);
-    void text(float x, float y, float scale, const unsigned short* str);
-    void centertext(float x, float y, float scale, const char* str);
-    void centertext(float x, float y, float scale, const unsigned short* str);
-    void righttext(float x, float y, float scale, const char* str);
-    void righttext(float x, float y, float scale, const unsigned short* str);
+    void text(float x, float y, const char* str, float scale);
+    void text(float x, float y, const unsigned short* str, float scale);
+    void centertext(float x, float y, const char* str, float scale);
+    void centertext(float x, float y, const unsigned short* str, float scale);
+    void righttext(float x, float y, const char* str, float scale);
+    void righttext(float x, float y, const unsigned short* str, float scale);
     void func_0019D3F0(float scale, float x, float y, const char* format, ...); // textf with a black shadow
     void func_0019D6E0(float scale, float x, float y, const char* str); // centred on x, with a shadow
     void func_0019D800(float scale, float x, float y, const char* str);
@@ -108,7 +108,7 @@ public:
     cUnknown19E388();
     ~cUnknown19E388();
     void func_0019E3B8(int align, const char* text, float scale, float x, float y, int count, int shadow, int cursor);
-    void func_0019E460(int align, const unsigned short* text, float scale, float x, float y, int count, int shadow,
+    void func_0019E460(int align, float scale, float x, float y, const unsigned short* text, int count, int shadow,
                        int cursor);
 };
 

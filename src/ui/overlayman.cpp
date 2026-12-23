@@ -4495,7 +4495,7 @@ void cHiScoreRecordOverlay::func_001C0060()
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__21cHiScoreRecordOverlay);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
+// 98.9%, see doc/problematic_functions.md
 void cHiScoreRecordOverlay::func_001C0058()
 {
     int mode = D_0032B390.Roster.Unknown320;
@@ -4514,12 +4514,12 @@ void cHiScoreRecordOverlay::func_001C0058()
             }
             if (text[0] == 'e') {
                 float width = func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), appText(0x112), 0, 0.55f);
-                reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->text(x - width * 0.5f, y + 4.0f, 0.55f, appText(0x112));
+                reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->text(x - width * 0.5f, y + 4.0f, appText(0x112), 0.55f);
             } else if (text[0] == 'd') {
                 func_001C0068(0x32, x - 5.0f, y + 3.0f, 1, 1.23f, 1.23f);
             } else {
                 float width = func_0019DA30(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), text, 0, 1.0f);
-                reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->text(x - width * 0.5f, y, 1.0f, text);
+                reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->text(x - width * 0.5f, y, text, 1.0f);
             }
             x += D_00338218;
         }
@@ -5106,7 +5106,7 @@ void cSaveOverlay::func_001D3A90()
     graphics->func_001E9418(3);
     graphics->func_001E9338(1, 0);
     graphics->SetTexture(-1, 0);
-    font->text(640.0f * 0.06f, 480.0f * 0.04f, 1.3f, appText(Unknown434));
+    font->text(640.0f * 0.06f, 480.0f * 0.04f, appText(Unknown434), 1.3f);
     for (int i = 0; i < mpMemCard->GetMaxDevices(); i++) {
         if (i == Unknown21C) {
             graphics->func_001E9458(0xA);

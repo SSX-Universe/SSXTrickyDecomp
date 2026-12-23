@@ -224,7 +224,6 @@ float cStartScreen::func_00183788(int count, int buttons)
 
 INCLUDE_ASM("main/loadscreens", func_00183AE8__12cStartScreenffiPCUs);
 #ifdef SKIP_ASM
-// 95.0%: only cFont::text's argument order (it matches with the text before the scale)
 float cStartScreen::func_00183AE8(float x, float y, int button, const unsigned short* text)
 {
     int icon;
@@ -248,7 +247,7 @@ float cStartScreen::func_00183AE8(float x, float y, int button, const unsigned s
     }
     func_0014EED0(func_001F9E50(D_00337C58->Unknown728, icon), x, y, 0, 1.0f, 1.0f);
     D_00337FE8.func_00181A48(tRGB(1.0f, 1.0f, 1.0f));
-    reinterpret_cast<cFont*>(&Picture)->text(x + 35.0f, y, 1.0f, text);
+    reinterpret_cast<cFont*>(&Picture)->text(x + 35.0f, y, text, 1.0f);
     return func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), text, 0, 1.0f) + 60.0f;
 }
 #endif
