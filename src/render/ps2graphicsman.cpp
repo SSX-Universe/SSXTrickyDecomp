@@ -99,43 +99,6 @@ static inline void rotateMatrix(t4Matrix& matrix, const t4Vector& axis, float an
     matrix *= rotation;
 }
 
-INCLUDE_ASM("render/ps2graphicsman", _$_10cBezierMan);
-#ifdef SKIP_ASM
-cBezierMan::~cBezierMan()
-{
-}
-#endif
-
-INCLUDE_ASM("render/ps2graphicsman", __tf10cBezierMan);
-
-INCLUDE_ASM("render/ps2graphicsman", func_001DB970__FPv);
-#ifdef SKIP_ASM
-// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
-void func_001DB970(void* block)
-{
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
-
-INCLUDE_ASM("render/ps2graphicsman", func_001DB9B0__FPv);
-#ifdef SKIP_ASM
-// The same for arrays.
-void func_001DB9B0(void* block)
-{
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
-
-INCLUDE_RODATA("render/ps2graphicsman", _vt$10cBezierMan);
-
 INCLUDE_ASM("render/ps2graphicsman", construct__9cLightMan);
 #ifdef SKIP_ASM
 // The PS2 build always makes the PS2 light manager.

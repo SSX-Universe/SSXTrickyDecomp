@@ -357,6 +357,7 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `tu_002E00E0` | `snd/mix/smixer` | `SNDMIXI_volramp`, `MIX_create` to `MIX_audioslice` in the order of SSX 3 `snd/mix/smixer.cpp` |
 | 0x221668-0x222080 of `sound/midisys` | `sound/fileparser` | `FileParser`, ending in its `operator delete` copy 0x222040; SSX 3 `sound/fileparser.cpp` |
 | `tu_0022A470`, `tu_0022A6D8`, 0x22AAA0-0x22B370 of `worldtrigger` | `sound/icepick/worldsound` | SSX 3 `sound/icepick/worldsound.cpp` in its function order; a static initialiser and two `operator delete` copies end it at 0x22B370 (`TriggerWorldAudio` and `CalculateVolume` are in SSX 3 `worldtrigger.cpp`) |
+| 0x1DB908-0x1DB9F0 of `render/ps2graphicsman` | `render/ps2bezierman` | `cBezierMan` destructor, type info, vtable and the file's `operator delete` copies, after `ps2bezierman`'s static initialiser |
 
 ## `object/railmannode` class mapping
 

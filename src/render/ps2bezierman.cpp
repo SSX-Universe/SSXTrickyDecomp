@@ -308,6 +308,7 @@ void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
 #endif
 
 INCLUDE_ASM("render/ps2bezierman", func_001DA5C8__13cPS2BezierManP15cPS2GraphicsMan);
+
 // 99.9%: only the stack slot of the first `second` differs (0x58; ours 0x5C)
 #ifdef SKIP_ASM
 // Draws the patches that the queued entries' boxes fall on, a second pass for each entry over the patch, and takes them
@@ -770,3 +771,40 @@ unsigned int cPS2BezierMan::func_001DB8B0()
 INCLUDE_RODATA("render/ps2bezierman", _vt$13cPS2BezierMan);
 
 INCLUDE_ASM("render/ps2bezierman", __tf13cPS2BezierMan);
+
+INCLUDE_ASM("render/ps2bezierman", _$_10cBezierMan);
+#ifdef SKIP_ASM
+cBezierMan::~cBezierMan()
+{
+}
+#endif
+
+INCLUDE_ASM("render/ps2bezierman", __tf10cBezierMan);
+
+INCLUDE_ASM("render/ps2bezierman", func_001DB970__FPv);
+#ifdef SKIP_ASM
+// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
+void func_001DB970(void* block)
+{
+    if (isInPool(&D_00345E48, block)) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
+
+INCLUDE_ASM("render/ps2bezierman", func_001DB9B0__FPv);
+#ifdef SKIP_ASM
+// The same for arrays.
+void func_001DB9B0(void* block)
+{
+    if (isInPool(&D_00345E48, block)) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
+
+INCLUDE_RODATA("render/ps2bezierman", _vt$10cBezierMan);

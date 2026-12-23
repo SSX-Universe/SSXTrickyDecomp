@@ -277,7 +277,7 @@ segments:
       - [0xd9bc8, cpp, _Unknown/tu_001D8BC8]
       - [0xdaba8, cpp, _Unknown/tu_001D9BA8]
       - [0xdabe0, cpp, render/ps2bezierman]
-      - [0xdc908, cpp, render/ps2graphicsman]
+      - [0xdc9f0, cpp, render/ps2graphicsman]
       - [0xeb408, cpp, _Unknown/tu_001EA408]
       - [0xec5d0, cpp, ui/replayoverlay]  # descriptive
       - [0xf18d0, cpp, _Unknown/tu_001F08D0]
@@ -886,7 +886,7 @@ segments:
       - [0x2934e8, .rodata, ui/mockupeditor]
       - [0x293cf8, .rodata, _Unknown/tu_001D8BC8]
       - [0x293fb8, .rodata, render/ps2bezierman]
-      - [0x2940b8, .rodata, render/ps2graphicsman]
+      - [0x294170, .rodata, render/ps2graphicsman]
       - [0x294ea0, .rodata, _Unknown/tu_001EA408]
       - [0x295010, .rodata, ui/replayoverlay]
       - [0x295b88, rodata]
