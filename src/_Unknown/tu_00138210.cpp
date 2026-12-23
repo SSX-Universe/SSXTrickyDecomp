@@ -488,6 +488,7 @@ void cComputer::func_00139D58(int left, int right)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00139F60__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
+// 94.0%, see doc/problematic_functions.md
 void cComputer::func_00139F60(tComputerInput* input)
 {
     float scale = Unknown86C == 1.0f ? 1.0f : Unknown86C / 2.211699f;
@@ -500,6 +501,7 @@ void cComputer::func_00139F60(tComputerInput* input)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A028__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
+// 96.0%, see doc/problematic_functions.md
 void cComputer::func_0013A028(tComputerInput* input)
 {
     float scale = Unknown86C == 1.0f ? 1.0f : Unknown86C / 2.211699f;
