@@ -523,6 +523,63 @@ void cAppMan::func_0017C6B8(cAppModule* module)
 #endif
 
 INCLUDE_ASM("bx/appman", RunModule__7cAppMan);
+#ifdef SKIP_ASM
+// 99.2%, see doc/problematic_functions.md
+extern int D_00337C5C;
+
+// Runs the modules one after another until Unknown20 is set: each is started, stepped while it runs and deleted
+// when it is done.
+// Runs the active module until it is told to stop and agrees, then makes the next one. Descriptive name.
+inline void cAppMan::runActiveModule()
+{
+    int steps = 0;
+    int done = 0;
+    ActiveModule->unknownSlot1();
+    func_0017C908();
+    ActiveModule->func_00182068();
+    Pads->func_0017A658();
+    for (;;) {
+        func_002CED00(0);
+        if (Unknown20 || (!done && Module && Module->Unknown2())) {
+            done = 1;
+        }
+        if (done && ActiveModule->unknownSlot2()) {
+            delete ActiveModule;
+            ActiveModule = 0;
+            if (!Unknown20) {
+                ActiveModule = CreateModule();
+                func_0017C998();
+            }
+            return;
+        }
+        while (Pads->GetInputs()) {
+            steps++;
+            ActiveModule->unknownSlot5();
+            if (!D_00337C5C) {
+                ActiveModule->unknownSlot6();
+            }
+            if (steps >= Unknown14) {
+                Pads->func_0017A658();
+                break;
+            }
+        }
+        if (D_00337C5C) {
+            if (!steps || !ActiveModule->unknownSlot6()) {
+                ExecutionMan->wait();
+            } else {
+                steps = 0;
+            }
+        }
+    }
+}
+
+void cAppMan::RunModule()
+{
+    while (!Unknown20) {
+        runActiveModule();
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_0017C908__7cAppMan);
 #ifdef SKIP_ASM

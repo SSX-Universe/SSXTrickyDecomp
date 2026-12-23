@@ -246,6 +246,7 @@ _$_12cVideoModule = 0x001864F8; //type:func
 unknownSlot1__12cVideoModule = 0x00186558; //type:func
 unknownSlot2__12cVideoModule = 0x00186580; //type:func
 func_00182068__12cVideoModule = 0x001865D8; //type:func
+unknownSlot6__12cVideoModule = 0x00186970; //type:func
 _GLOBAL_$I$_$_12cVideoModule = 0x00186A00; //type:func
 unknownSlot3__12cVideoModule = 0x00186AA8; //type:func
 cVideoModule___rtti_init = 0x00186AB0; //type:func

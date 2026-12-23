@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "fe/fe3dscene.h"
+#include "render/ps2graphicsman.h"
 #include "video/videoplayer.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
@@ -61,7 +62,18 @@ void cVideoModule::func_00182068()
 
 INCLUDE_ASM("_Unknown/tu_001864F8", func_00186620);
 
-INCLUDE_ASM("_Unknown/tu_001864F8", func_00186970);
+INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot6__12cVideoModule);
+#ifdef SKIP_ASM
+int cVideoModule::unknownSlot6()
+{
+    if (!D_00337C58->Unknown724->IsRenderReady()) {
+        return 0;
+    }
+    Player->unknownSlot3(-1);
+    D_00337C58->Unknown724->DrawFrame();
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001864F8", _GLOBAL_$I$_$_12cVideoModule);
 

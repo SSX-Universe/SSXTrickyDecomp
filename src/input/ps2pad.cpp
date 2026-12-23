@@ -73,7 +73,6 @@ void cPadCache::func_0017A658()
 
 INCLUDE_ASM("input/ps2pad", ReadPads__9cPadCache);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
 void cPadCache::ReadPads()
 {
     int i = 0;
