@@ -3,6 +3,15 @@
 #include "sound/asyncsys.h"
 
 INCLUDE_ASM("sound/asyncsys", __9cAsyncSys14eSOUNDDEF_MODE);
+#ifdef SKIP_ASM
+cAsyncSys::cAsyncSys(eSOUNDDEF_MODE audioMode)
+    : cBankMonitor(audioMode), mBusy(0), mFileIndex(0), mUserHandle(4), mFilenameIndex(4), mMemType(4), mMainMemFlags(4)
+{
+    mpBuffer = 0;
+    mBufferSize = 0;
+    D_00342C40 = this;
+}
+#endif
 
 INCLUDE_ASM("sound/asyncsys", _$_9cAsyncSys);
 #ifdef SKIP_ASM

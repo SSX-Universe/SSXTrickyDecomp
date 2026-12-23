@@ -835,7 +835,7 @@ void cBXAudio::func_00211960()
     BANKMONITOR_DestroyAll();
     STREAM_Destroy(2);
     func_00209A98();
-    if (Unknown8E8 != 0) {
+    if (mBusy != 0) {
         func_002CFBB0(2);
         func_00209A98();
     }

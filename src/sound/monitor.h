@@ -33,7 +33,7 @@ public:
 // Tracks the sounds started through it. Only the members used by decompiled code are declared.
 class cMonitor : public cSndPlayOpts {
 public:
-    cMonitor(int MaxBanks, eSOUNDDEF_MODE audioMode);
+    cMonitor(eSOUNDDEF_MODE audioMode);
     ~cMonitor();
     virtual void MONITOR_Update(); // the vtable's one new slot
     // Starts a callback that runs after time (ms) and each time it asks for (SSX 3's name and argument layout).
