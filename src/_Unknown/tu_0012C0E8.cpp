@@ -29,6 +29,24 @@ static inline t4Vector throwVelocity(const t4Vector& flat, const t4Vector& norma
     }
     return flat + (speed * 0.07f) * normal;
 }
+
+// Descriptive name: moves the colour part of the way to the grey of the same brightness.
+static inline void greyOut(tBoarderRenderVector& colour, float amount)
+{
+    float average = (colour.Values[1] + colour.Values[2] + colour.Values[3]) * (1.0f / 3.0f);
+    colour.Values[1] += (average - colour.Values[1]) * amount;
+    colour.Values[2] += (average - colour.Values[2]) * amount;
+    colour.Values[3] += (average - colour.Values[3]) * amount;
+}
+
+// Descriptive name: keeps every channel of the colour inside the range.
+static inline void clampColour(tBoarderRenderVector& colour, float lo, float hi)
+{
+    colour.Values[1] = bracket(lo, colour.Values[1], hi);
+    colour.Values[2] = bracket(lo, colour.Values[2], hi);
+    colour.Values[3] = bracket(lo, colour.Values[3], hi);
+    colour.Values[0] = bracket(lo, colour.Values[0], hi);
+}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0PartA320);
@@ -329,6 +347,34 @@ void cAIUnknown3E0Part99B0::func_0012E0E8(cBoarder* boarder, float speed)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E330__21cAIUnknown3E0Part99B0RC20tBoarderRenderVectorRC8t4VectorT2T2f);
+#ifdef SKIP_ASM
+// Adds one particle of the light's colour, half greyed, moving along b over the surface with the normal a.
+// Partial, 97.7% (doc/problematic_functions.md).
+void cAIUnknown3E0Part99B0::func_0012E330(const tBoarderRenderVector& colour, const t4Vector& position,
+                                         const t4Vector& a, const t4Vector& b, float amount)
+{
+    if (Unknown0960 == 30) {
+        Unknown0964 = (Unknown0964 + 1) % 30;
+        Unknown0960 = 29;
+    }
+    tBoardSprayParticle99B0& particle = Unknown0000[(Unknown0964 + Unknown0960) % 30];
+    Unknown0960++;
+    int flipX = BXrand() & 1;
+    int flipY = BXrand() & 1;
+    particle.Unknown40 = 0.0f;
+    particle.Unknown00 = position + (b - (b * a) * a) * frand(0.1f, 0.2f);
+    particle.Unknown10 = a;
+    particle.Unknown30[0] = t2Vector(flipX, flipY);
+    particle.Unknown30[1] = t2Vector(flipX == 0 ? 1.0f : 0.0f, flipY == 0 ? 1.0f : 0.0f);
+    particle.Unknown44 = BXrand() & 3;
+    particle.Unknown48 = amount;
+    particle.Unknown20 = colour;
+    greyOut(particle.Unknown20, 0.5f);
+    particle.Unknown20.Values[0] = 0.0f;
+    clampColour(particle.Unknown20, 0.0f, 1.0f);
+    Unknown0968 += 1.0f;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E6E8__21cAIUnknown3E0Part99B0P8cBoarder);
 #ifdef SKIP_ASM
@@ -377,17 +423,17 @@ void cAIUnknown3E0Part99B0::func_0012E918()
         graphics->SetTexture(D_00337C58->Unknown30->Textures[particle.Unknown44 + 24], 0);
         float size;
         if (particle.Unknown40 < 0.2f) {
-            particle.Unknown20.A = particle.Unknown40 * particle.Unknown48 / 0.2f;
+            particle.Unknown20.Values[0] = particle.Unknown40 * particle.Unknown48 / 0.2f;
             size = particle.Unknown40 * 120.0f / 0.2f;
         } else {
             float left = (2.0f - particle.Unknown40) * (1.0f / 1.8f); // the share of its life left after fading in
             size = (particle.Unknown40 - 0.2f) * 130.0f / 1.8f + 120.0f;
-            particle.Unknown20.A = left * (left * 0.4f + 0.6f) * particle.Unknown48;
+            particle.Unknown20.Values[0] = left * (left * 0.4f + 0.6f) * particle.Unknown48;
         }
         // where the particle is drawn; named: the match needs it
         t4Vector position = particle.Unknown00 + (size * 0.9f) * particle.Unknown10;
         graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown30[0], particle.Unknown30[1],
-                             particle.Unknown20);
+                             reinterpret_cast<const tARGB&>(particle.Unknown20));
     }
     graphics->func_001E9478(0, 2, 0.08f);
     graphics->func_001E94E8(0);
@@ -540,15 +586,6 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FEF0__21cAIUnknown3E0Part1C20P8cBoa
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001306B0__21cAIUnknown3E0Part1C20RC8t4VectorT1T1T1ff);
 #ifdef SKIP_ASM
-// Descriptive name: keeps every channel of the colour inside the range.
-static inline void clampColour(tBoarderRenderVector& colour, float lo, float hi)
-{
-    colour.Values[1] = bracket(lo, colour.Values[1], hi);
-    colour.Values[2] = bracket(lo, colour.Values[2], hi);
-    colour.Values[3] = bracket(lo, colour.Values[3], hi);
-    colour.Values[0] = bracket(lo, colour.Values[0], hi);
-}
-
 // 73%, see doc/problematic_functions.md
 void cAIUnknown3E0Part1C20::func_001306B0(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
                                           const t4Vector& velocity, float width, float alpha)
@@ -569,15 +606,6 @@ void cAIUnknown3E0Part1C20::func_001306B0(const t4Vector& position, const t4Vect
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960__21cAIUnknown3E0Part1C20RC20tBoarderRenderVectori);
 #ifdef SKIP_ASM
-// Descriptive name: moves the colour part of the way to the grey of the same brightness.
-static inline void greyOut(tBoarderRenderVector& colour, float amount)
-{
-    float average = (colour.Values[1] + colour.Values[2] + colour.Values[3]) * (1.0f / 3.0f);
-    colour.Values[1] += (average - colour.Values[1]) * amount;
-    colour.Values[2] += (average - colour.Values[2]) * amount;
-    colour.Values[3] += (average - colour.Values[3]) * amount;
-}
-
 // 93%, see doc/problematic_functions.md
 // Adds a particle of about this colour at the start of the trail.
 void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, int arg)

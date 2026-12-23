@@ -214,7 +214,7 @@ public:
 struct tBoardSprayParticle99B0 {
     /* 0x00 */ t4Vector Unknown00; // where it started
     /* 0x10 */ t4Vector Unknown10; // its velocity
-    /* 0x20 */ tARGB Unknown20;
+    /* 0x20 */ tBoarderRenderVector Unknown20; // the colour, alpha first
     /* 0x30 */ t2Vector Unknown30[2]; // the texture corners
     /* 0x40 */ float Unknown40;       // its age
     /* 0x44 */ int Unknown44;         // the texture, from 24 on
