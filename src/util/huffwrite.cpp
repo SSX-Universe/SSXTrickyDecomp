@@ -18,7 +18,7 @@ void func_00241E48(const unsigned char* src, unsigned char* dst, int n)
 
 INCLUDE_ASM("util/huffwrite", func_00241E88__FP12tHuffEncoderP11tHuffBufferUiUi);
 #ifdef SKIP_ASM
-// 77%, see doc/problematic_functions.md
+// 77.1%, see doc/problematic_functions.md
 // Writes the low `bits` bits of `value` to the output buffer, most significant first.
 void func_00241E88(tHuffEncoder* enc, tHuffBuffer* out, unsigned int value, unsigned int bits)
 {

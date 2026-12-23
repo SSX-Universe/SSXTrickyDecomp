@@ -24,6 +24,7 @@ cPS2MemCard::~cPS2MemCard()
 
 INCLUDE_ASM("util/bxps2memcard", Init__11cPS2MemCard);
 #ifdef SKIP_ASM
+// 98.5%, see doc/problematic_functions.md
 void cPS2MemCard::Init()
 {
     Unknown0C = 0x16;
@@ -571,10 +572,10 @@ void cPS2MemCard::DisableFullSlots()
     for (int i = 0; i < MaxFiles; i++) {
         Files[i].Disabled = 0;
         if (!HasFileName(i)) {
-            if (freeSpace < needed) {
-                Files[i].Disabled = 1;
-            } else {
+            if (freeSpace >= needed) {
                 freeSpace -= needed;
+            } else {
+                Files[i].Disabled = 1;
             }
         }
     }

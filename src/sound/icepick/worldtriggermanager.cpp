@@ -168,6 +168,7 @@ cWorldTriggerInstance* cWorldTriggerManager::GetTriggerInstance(int ObjectRef, i
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleTrigger__20cWorldTriggerManageriiiifbG8t3Vector);
 #ifdef SKIP_ASM
+// 98.5%, see doc/problematic_functions.md
 // Keeps the trigger's sound instance up to date, starting one for a new trigger.
 void cWorldTriggerManager::HandleTrigger(int ObjectRef, int VolNum, int ViewPort, int AudioTrigger, float Volume,
                                          bool Positional, t3Vector Position)
@@ -243,7 +244,7 @@ void cWorldTriggerManager::StopTrigger(int audioTrigger)
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleCollision__20cWorldTriggerManageriiPC8cBoarderi);
 #ifdef SKIP_ASM
-// 85.4%, see doc/problematic_functions.md
+// 85.5%, see doc/problematic_functions.md
 int cWorldTriggerManager::HandleCollision(int Inst, int AudioTrigger, const cBoarder* Rider, int Vol)
 {
     if (Inst) {
@@ -810,23 +811,11 @@ void cWorldTriggerManager::ResetStates()
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTrigger__20cWorldTriggerManageri);
 #ifdef SKIP_ASM
-// 79.3%, see doc/problematic_functions.md
 // Whether a trigger swaps a sound bank.
 bool cWorldTriggerManager::SwapTrigger(int trigger)
 {
-    if (trigger >= 0x4F && trigger <= 0x60) {
-        return true;
-    }
-    if (trigger >= 0x67 && trigger <= 0x93) {
-        return true;
-    }
-    if (trigger >= 0x9F && trigger <= 0xB2) {
-        return true;
-    }
-    if (trigger >= 0xB7 && trigger <= 0xB9) {
-        return true;
-    }
-    if (func_0022E3F0(trigger)) {
+    if ((trigger >= 0x4F && trigger <= 0x60) || (trigger >= 0x67 && trigger <= 0x93) ||
+        (trigger >= 0x9F && trigger <= 0xB2) || (trigger >= 0xB7 && trigger <= 0xB9) || func_0022E3F0(trigger)) {
         return true;
     }
     return false;
