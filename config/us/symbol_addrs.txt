@@ -516,6 +516,7 @@ func_00200390__FP17cObjUnknown346488 = 0x00200390; //type:func
 func_002006E8__FP17cObjUnknown346488P14cLensFXObjNode = 0x002006E8; //type:func
 func_002008F8__FP17cObjUnknown346488 = 0x002008F8; //type:func
 func_002010C8__8cBdrLoadP8cBoarderi = 0x002010C8; //type:func
+func_002010C8__8cBdrLoadP8cBoarderi = 0x002010C8; //type:func
 func_00201138__8cBdrLoadP12tBdrLoadSlot = 0x00201138; //type:func
 func_00201790__8cBdrLoadP8cBoarderiG14tUnknown201A98 = 0x00201790; //type:func
 func_00201A38__14tUnknown201A98 = 0x00201A38; //type:func
