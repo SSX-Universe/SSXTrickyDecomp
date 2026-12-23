@@ -36,6 +36,9 @@ static tVec4F D_003D36F0(1.0f, 1.0f, 1.0f, 1.0f); // white
 #endif
 extern float D_00348464; // the width and the height of a cell of the name entry
 extern float D_00348468;
+extern float D_0034846C; // the scale of its last cell's text
+extern unsigned short D_00337E48; // '~': starts a heading of the scrolling text
+extern unsigned short D_00337E50; // '-': starts a line that the scrolling text leaves empty
 
 // Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
 int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale);
@@ -709,6 +712,55 @@ void cFE3DWNameEntry::destroyListNode()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__15cFE3DWNameEntry);
+#ifdef SKIP_ASM
+// 98.0%, see doc/problematic_functions.md
+// Draws the grid of 42 characters, with the cursor widget at the selected one. An 'e' stands for the text of string 0x112
+// and a 'd' for an icon.
+void cFE3DWNameEntry::unknownSlot11()
+{
+    if (!Unknown14) {
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int saved = graphics->func_001E9448();
+    graphics->func_001E9458(saved + Unknown70);
+    t4Vector position = Unknown80;
+    for (int i = 0; i < 42; i++) {
+        float x = (i % Unknown114) * D_00348464 * Unknown118 + position.Vector.X;
+        float y = (i / Unknown114) * D_00348468 * Unknown118 + position.Vector.Y;
+        char text[2];
+        text[0] = D_003B7F58[i];
+        text[1] = 0;
+        if (i == Unknown110 && Unknown0A0) {
+            if (Unknown11C) {
+                tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
+                float cursorY = y + font->Unknown0C * Unknown118 * 0.5f + 2.0f;
+                Unknown11C->func_002ACB20(t4Vector(x + 1.0f, cursorY, 0.0f, 1.0f));
+                Unknown11C->unknownSlot11();
+            }
+            D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown0AC));
+        } else {
+            D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown0BC));
+        }
+        if (text[0] == 'e') {
+            tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
+            float scale = Unknown118 * D_0034846C;
+            float textY = y + font->Unknown0C * (Unknown118 - D_0034846C) * 0.5f;
+            func_0019D770(reinterpret_cast<int>(font),
+                          func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x112),
+                          scale, x, textY);
+        } else if (text[0] == 'd') {
+            tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
+            float height = font->Unknown0C * Unknown118;
+            float iconY = y + height - static_cast<tOverlayRecord*>(func_002AC4B0(this, 0x3B))->ScaleY;
+            func_0014EED0(func_002AC4B0(this, 0x3B), x, iconY, 0x20, 1.0f, 1.0f);
+        } else {
+            func_0019D6E0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60), text, Unknown118, x, y);
+        }
+    }
+    graphics->func_001E9458(saved);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__15cFE3DWNameEntryPCi);
 
@@ -1243,6 +1295,74 @@ void cFE3DScrollingText::unknownSlot38(const t4Vector& value)
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DScrollingText);
+#ifdef SKIP_ASM
+// 96.5%, see doc/problematic_functions.md
+// Draws the lines, fading the first and the last with the scroll position.
+void cFE3DScrollingText::unknownSlot11()
+{
+    if (!Unknown14) {
+        return;
+    }
+    tFE3DFont* font = Unknown188;
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    float y = Unknown80.Vector.Y - Unknown1A4;
+    float step = font->Unknown0C * Unknown18C + Unknown1AC;
+    int saved = graphics->func_001E9448();
+    graphics->func_001E9458(saved + Unknown70);
+    for (int i = 0; i < Unknown1B0; i++) {
+        if (Unknown110[i] != -1 &&
+            *func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), Unknown110[i]) != D_00337E50) {
+            float alpha = 1.0f;
+            if (i == 0) {
+                alpha = 1.0f - __builtin_fabsf(Unknown1A4) / step;
+            } else if (i + 1 == Unknown1B0) {
+                alpha = __builtin_fabsf(Unknown1A4) / font->Unknown0C;
+            }
+            if (alpha < 0.0f) {
+                alpha = 0.0f;
+            } else if (alpha >= 1.0f) {
+                alpha = 1.0f;
+            }
+            if (Unknown1A0 == 1) {
+                alpha = 1.0f - alpha;
+            }
+            int heading = *func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), Unknown110[i]) == D_00337E48;
+            const unsigned short* text = func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), Unknown110[i]);
+            if (heading) {
+                font = Unknown188;
+                text++;
+            }
+            float x = Unknown80.Vector.X;
+            if (Unknown190 == 2) {
+                x += (Unknown100.Vector.X - func_0019DC78(font, text, 0, Unknown18C)) * 0.5f;
+            } else if (Unknown190 == 1) {
+                x += Unknown100.Vector.X - func_0019DC78(font, text, 0, Unknown18C);
+            }
+            if (heading) {
+                tVec4F colour = Unknown0AC;
+                colour.X = alpha;
+                D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(colour));
+                if (Unknown1B8) {
+                    func_0019D568(reinterpret_cast<int>(font), text, Unknown18C, x, y);
+                } else {
+                    func_0019D0C0(font, text, x, y, Unknown18C);
+                }
+            } else {
+                tVec4F colour = Unknown0BC;
+                colour.X = alpha;
+                D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(colour));
+                if (Unknown1B4) {
+                    func_0019D568(reinterpret_cast<int>(font), text, Unknown18C, x, y);
+                } else {
+                    func_0019D0C0(font, text, x, y, Unknown18C);
+                }
+            }
+        }
+        y += step;
+    }
+    graphics->func_001E9458(saved);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot12__18cFE3DScrollingText);
 #ifdef SKIP_ASM
