@@ -1094,7 +1094,7 @@ INCLUDE_ASM("main/gamedata", func_00165558__15tAIUnknownTable);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_00165558()
 {
-    MEM_fill(Unknown3264, 0, sizeof(Unknown3264));
+    MEM_fill(&Unknown3264, 0, sizeof(Unknown3264));
     switch (Roster.Unknown320) {
     case 4:
     case 5:

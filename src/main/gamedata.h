@@ -31,7 +31,7 @@ public:
     /* 0x58 */ int Unknown58; // the character's
     /* 0x5C */ int Unknown5C; // an index into D_00333098 (0x2D0 bytes each)
     /* 0x60 */ float Unknown60;
-    /* 0x64 */ char Unknown64;
+    /* 0x64 */ unsigned char Unknown64;
     /* 0x65 */ signed char Unknown65;
     /* 0x66 */ signed char Unknown66;
     /* 0x67 */ char Unknown67[9];
@@ -266,6 +266,20 @@ int func_00164108(int count);
 int func_001640A8(int count);
 int func_00164110(int count);
 
+// One of the six records in the table's results (unnamed). Size 0xBC.
+struct tAIUnknown3294 {
+    /* 0x00 */ char Unknown00[0x7C];
+    /* 0x7C */ int Unknown7C;
+    /* 0x80 */ char Unknown80[0x3C];
+};
+
+// The results of a race at 0x3264 of the table (unnamed). Size 0x498.
+struct tAIUnknown3264 {
+    /* 0x00 */ int Unknown00[6]; // the riders' numbers by place
+    /* 0x18 */ int Unknown18[6]; // another order of the riders
+    /* 0x30 */ tAIUnknown3294 Unknown30[6];
+};
+
 class tAIUnknownTable {
 public:
     void func_00161840();
@@ -387,7 +401,7 @@ public:
     /* 0x3258 */ int Unknown3258;
     /* 0x325C */ int Unknown325C;
     /* 0x3260 */ int Unknown3260;
-    /* 0x3264 */ char Unknown3264[0x498];
+    /* 0x3264 */ tAIUnknown3264 Unknown3264;
     /* 0x36FC */ void* Unknown36FC;
     /* 0x3700 */ int Unknown3700;
     /* 0x3704 */ char Unknown3704[0x4];
