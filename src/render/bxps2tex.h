@@ -119,30 +119,6 @@ public:
     /* 0x78 */ int Unknown78;
 };
 
-// The state of one GS draw call that the draw state manager compares and caches (0x1C bytes; the vtable pointer
-// is at 0x18, its one virtual resets the state). Only the offsets are known.
-class tPS2DrawState {
-public:
-    virtual void func_001C71B0(); // resets every field to its default, 0xFFFF the two at 8 and 0xA
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ unsigned short Unknown04;
-    /* 0x06 */ short Unknown06;
-    /* 0x08 */ short Unknown08;
-    /* 0x0A */ short Unknown0A;
-    /* 0x0C */ unsigned char Unknown0C;
-    /* 0x0D */ unsigned char Unknown0D;
-    /* 0x0E */ unsigned char Unknown0E;
-    /* 0x0F */ unsigned char Unknown0F;
-    /* 0x10 */ unsigned char Unknown10;
-    /* 0x11 */ unsigned char Unknown11;
-    /* 0x12 */ unsigned char Unknown12;
-    /* 0x13 */ unsigned char Unknown13;
-    /* 0x14 */ unsigned char Unknown14;
-    /* 0x15 */ unsigned char Unknown15;
-    /* 0x16 */ unsigned char Unknown16;
-    /* 0x17 */ unsigned char Unknown17;
-};
-
 // descriptive name: one pair of textures with the draw states used with it (0x10 bytes).
 struct tTexStateNode {
     /* 0x00 */ int TextureA;
@@ -163,14 +139,6 @@ struct tDrawStateNode {
     /* 0x34 */ int Unknown34;
     /* 0x38 */ tDrawStateNode* Unknown38;
     /* 0x3C */ tDrawStateNode* Next; // the next draw state of its texture pair
-};
-
-// descriptive name: a window rectangle, kept in the manager's cache (8 bytes).
-struct tWindowRect {
-    /* 0x0 */ unsigned short X;
-    /* 0x2 */ unsigned short Y;
-    /* 0x4 */ unsigned short W;
-    /* 0x6 */ unsigned short H;
 };
 
 int func_001C7068(tTexStateNode* node, int a, int b); // whether the node holds this texture pair

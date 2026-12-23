@@ -1,9 +1,21 @@
+#ifdef SKIP_ASM
+#pragma implementation "linebuilder.h"
+#endif
 #include "common.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
 #include "eekernel.h"
 #include "realmem.h"
 #include "render/ps2intc.h"
+#include "render/linebuilder.h"
+#include "render/ps2bezierman.h"
+#include "render/ps2lightman.h"
+#include "bx/appman.h"
+#include "string.h"
+#include "eedmac.h"
+#include "libgraph.h"
+#include "libdev.h"
+#include "libdma.h"
 #include <stdio.h>
 
 // Clamps value to low..high.
@@ -18,17 +30,77 @@ static inline float bracket(float low, float value, float high)
     return value;
 }
 
+// The same for whole numbers.
+static inline int bracketInt(int low, int value, int high)
+{
+    if (value < low) {
+        return low;
+    }
+    if (high < value) {
+        return high;
+    }
+    return value;
+}
+
+// Whether the block lies in the pool.
+static inline int isInPool(const tMemPool* pool, const void* block)
+{
+    int offset = reinterpret_cast<int>(block) - pool->Start;
+    return offset > 0 && offset < pool->Size;
+}
+
 INCLUDE_ASM("render/ps2graphicsman", _$_10cBezierMan);
+#ifdef SKIP_ASM
+cBezierMan::~cBezierMan()
+{
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", __tf10cBezierMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DB970);
+INCLUDE_ASM("render/ps2graphicsman", func_001DB970__FPv);
+#ifdef SKIP_ASM
+// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
+void func_001DB970(void* block)
+{
+    if (isInPool(&D_00345E48, block)) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DB9B0);
+INCLUDE_ASM("render/ps2graphicsman", func_001DB9B0__FPv);
+#ifdef SKIP_ASM
+// The same for arrays.
+void func_001DB9B0(void* block)
+{
+    if (isInPool(&D_00345E48, block)) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DB9F0);
+INCLUDE_ASM("render/ps2graphicsman", construct__9cLightMan);
+#ifdef SKIP_ASM
+// The PS2 build always makes the PS2 light manager.
+cLightMan* cLightMan::construct()
+{
+    return new ("PS2LightMan", 0) cPS2LightMan;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", construct__12cGraphicsMan);
+#ifdef SKIP_ASM
+// The PS2 build always makes the PS2 graphics manager.
+cGraphicsMan* cGraphicsMan::construct()
+{
+    return new ("PS2GraphicsMan", 0) cPS2GraphicsMan;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", _$_12cGraphicsMan);
 #ifdef SKIP_ASM
@@ -38,8 +110,144 @@ cGraphicsMan::~cGraphicsMan()
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+// Sets the renderer up: the DMA/VIF/VU/GS reset, the packet buffers, the render thread with its semaphores and the GS
+// and DMA channel 1 interrupt handlers, the display modes, the texture, draw state and patch managers, then the default
+// dither, clear colour, brightness, display format and mode.
+void cPS2GraphicsMan::Init()
+{
+    char* mats = new ("blendedmats", 0) char[0x4010];
+    BlendedMats = reinterpret_cast<t4Matrix*>((reinterpret_cast<int>(mats) + 0xF) & ~0xF);
+    CurrentView = ViewStack;
+    mViewStackIdx = 0;
+    mViewportStackIdx = 0;
+    ViewportStack[0].ZBias = 0.0f;
+    mCurrentDrawState = DrawStateStack;
+    mCurrentDrawState->func_001C71B0();
+    mDrawStateDirty = 1;
+    mDrawStateDirty2 = 1;
+    mDrawStateDepth = 0;
+    CurrentDisplayMode = -1;
+    sceDevVif0Reset();
+    func_002E62C8();
+    func_002E6778();
+    sceGsResetPath();
+    sceDmaReset(1);
+    NetMatrixValid = 0;
+
+    char* vif = new ("VifBuff", 0) char[0x198F80 * 2 + 0x40];
+    VifBuffMem = vif;
+    CurrentVifBuf = 0;
+    VifBuffBase = (reinterpret_cast<unsigned int>(vif) + 0x7F) & ~0x7F;
+    VifBuff = reinterpret_cast<unsigned long*>(VifBuffBase);
+    VifPtr = reinterpret_cast<unsigned long*>(VifBuffBase);
+    ActiveVifHead = reinterpret_cast<unsigned long*>(new ("Lens VifBuff", 0) char[0x8000]);
+    SetLensFXCallBack(0, 0);
+
+    *reinterpret_cast<volatile int*>(0x1000E010) = 0xA006;
+    *reinterpret_cast<volatile int*>(0x10009000) = 0x81;
+    *reinterpret_cast<volatile int*>(0x1000A000) = 0x81;
+    *reinterpret_cast<volatile int*>(0x10003000) = 1;
+    *reinterpret_cast<volatile int*>(0x10003C10) = 9;
+    *reinterpret_cast<volatile int*>(0x10003C20) = 0;
+    for (int i = 0; i < 10000; i++) {
+    }
+    reinterpret_cast<unsigned long*>(0x70000000)[0] = 0;
+    reinterpret_cast<unsigned long*>(0x70000000)[1] = 0;
+    while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) {
+    }
+    *reinterpret_cast<volatile int*>(0x10009010) = 0x80000000;
+    *reinterpret_cast<volatile int*>(0x10009020) = 1;
+    *reinterpret_cast<volatile int*>(0x10009000) = 0x101;
+    while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) {
+    }
+    while (*reinterpret_cast<volatile int*>(0x1000A000) & 0x100) {
+    }
+    while (*reinterpret_cast<volatile int*>(0x10003C00) & 0x1F000003) {
+    }
+    while ((*reinterpret_cast<volatile unsigned long*>(0x12001000) & 0xC000) != 0x4000) {
+    }
+
+    KickState = 0;
+    VifBufState[0] = 0;
+    VifBufState[1] = 0;
+    ActiveVifBuf = -1;
+    ReadyVifBuf = 1;
+    MinFlipWait = 1;
+    FlipWaitCount = 0;
+    SemaParam sema;
+    libc__unoptimized_memset(&sema, 0, sizeof(sema));
+    sema.maxCount = 0x10;
+    sema.initCount = 0;
+    SemaId = CreateSema(&sema);
+    sema.maxCount = 1;
+    sema.initCount = 1;
+    FrameSemaId = CreateSema(&sema);
+    ThreadParam thread;
+    libc__unoptimized_memset(&thread, 0, sizeof(thread));
+    thread.stackSize = 0x1000;
+    thread.status = 0x10;
+    thread.entry = RenderThreadEntry;
+    thread.stack = ThreadStack;
+    thread.gpReg = &_gp;
+    thread.initPriority = 5;
+    thread.currentPriority = 5;
+    thread.attr = 0;
+    thread.option = 0;
+    ThreadId = CreateThread(&thread);
+    DisableIntc(2);
+    IntcHandlerId = AddIntcHandler2(2, GSInterruptHandler, 0, this);
+    EnableIntc(2);
+    DisableDmac(1);
+    DmacHandlerId = AddDmacHandler_00306500(1, DMAInterruptHandler, 0, this);
+    EnableDmac(1);
+    StartThread(ThreadId, this);
+
+    EnumerateDisplayModes();
+    mTexMan = new ("TEX MAN", 0) cPS2TexMan;
+    mTexMan->Init();
+    mDrawStateMan = new ("REND MAN", 0) cPS2DrawStateMan;
+    mDrawStateMan->func_001C4088();
+    mBezierMan = new ("BEZ MAN", 0) cPS2BezierMan;
+    mBezierMan->Init();
+    D_0033D7B0.func_001C0920();
+    func_001E9628();
+    DitherEnable = 1;
+    long dither[16] = {0, 4, 1, 5, 6, 2, 7, 3, 1, 5, 0, 4, 7, 3, 6, 2};
+    SetDitherMatrix(dither);
+    SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
+    FilterEnabled = 1;
+    FilterBrightness = 1.0f;
+    SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
+    SetScreenBrightness(0.0f);
+    SetTVDisplayFormat(GM_FULLSCREEN);
+    Unknown640 = 1;
+    SetDisplayMode(512, 448, 24, 24);
+    mShinyBoarder = 0;
+    func_001DEA88();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", Purge__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::Purge()
+{
+    delete[] BlendedMats;
+    DisableIntc(2); // the GS interrupt
+    RemoveIntcHandler(2, IntcHandlerId);
+    DisableDmac(1); // DMA channel 1 (VIF1)
+    RemoveDmacHandler(0, DmacHandlerId);
+    TerminateThread(ThreadId);
+    DeleteThread(ThreadId);
+    DeleteSema(SemaId);
+    DeleteSema(FrameSemaId);
+    mTexMan->Purge();
+    delete mTexMan;
+    mDrawStateMan->func_001C4158();
+    delete mDrawStateMan;
+    D_0033D7B0.func_001C0958();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GetDisplayMode__15cPS2GraphicsManiiii);
 #ifdef SKIP_ASM
@@ -400,8 +608,138 @@ bool cPS2GraphicsMan::IsZFormatCompatible(int frameFormat, int zFormat)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", ApplyDisplayMode__15cPS2GraphicsManUiUiUiUisss);
+#ifdef SKIP_ASM
+extern unsigned int D_003BBA6C; // the display's width and height
+extern unsigned int D_003BBA70;
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E09E0);
+bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int frameWidth, unsigned int frameHeight, unsigned int frameFormat,
+                                       unsigned int zFormat, short resetMode, short interlace, short fieldMode)
+{
+    if (!IsZFormatCompatible(frameFormat, zFormat)) {
+        return false;
+    }
+    mFramePSM = frameFormat;
+    mZPSM = zFormat;
+    Unknown6C4 = 0;
+    FrameWidth = frameWidth;
+    FrameHeight = frameHeight;
+    D_003BBA70 = frameHeight;
+    D_003BBA6C = frameWidth;
+    Interlace = interlace;
+    FieldMode = fieldMode;
+    OutputMode = 2;
+    DisplayMagV = 0;
+    switch (frameWidth) {
+    case 256:
+        DisplayMagH = 9;
+        break;
+    case 320:
+        DisplayMagH = 7;
+        break;
+    case 384:
+        DisplayMagH = 6;
+        break;
+    case 512:
+        DisplayMagH = 4;
+        break;
+    case 640:
+        DisplayMagH = 3;
+        break;
+    }
+    FrameBufferWidth = (FrameWidth + 0x3F) >> 6;
+    switch (mFramePSM) {
+    case 0x00: // PSMCT32
+    case 0x01: // PSMCT24
+    case 0x30: // PSMZ32
+    case 0x31: // PSMZ24
+        DitherEnable = 0;
+        FrameBufferPages = FrameBufferWidth * ((FrameHeight + 0x1F) >> 5);
+        break;
+    case 0x02: // PSMCT16
+    case 0x0A: // PSMCT16S
+    case 0x32: // PSMZ16
+    case 0x3A: // PSMZ16S
+        DitherEnable = 1;
+        FrameBufferPages = FrameBufferWidth * ((FrameHeight + 0x3F) >> 6);
+        break;
+    }
+    switch (static_cast<unsigned int>(mZPSM)) {
+    case 0x30:
+    case 0x31:
+        ZBufferPages = FrameBufferWidth * ((FrameHeight + 0x1F) >> 5);
+        break;
+    case 0x32:
+    case 0x3A:
+        ZBufferPages = FrameBufferWidth * ((FrameHeight + 0x3F) >> 6);
+        break;
+    }
+    FrameBufferBase = 0;
+    DisplayBufferBase = FrameBufferPages;
+    ZBufferPage = FrameBufferPages * 2;
+    // What is left of the GS memory goes to the textures
+    Unknown1714 = (FrameBufferPages * 2 + ZBufferPages) << 5;
+    Unknown1718 = 0x4000 - Unknown1714;
+    Unknown171C = 0;
+    if (mFramePSM == 1) {
+        if (mZPSM == 0x31) {
+            Unknown1720 = FrameBufferPages * 0x60;
+        } else {
+            Unknown1720 = FrameBufferPages * 0x40;
+        }
+    } else {
+        Unknown1720 = 0;
+    }
+    FlushCache(0);
+    *reinterpret_cast<volatile unsigned long*>(0x12001000) = 8; // GS_CSR: clear the VSync interrupt flag
+    while (!(*reinterpret_cast<volatile unsigned long*>(0x12001000) & 8)) {
+    }
+    *reinterpret_cast<volatile unsigned long*>(0x12001000);
+    sceGsResetGraph(resetMode, Interlace, OutputMode, FieldMode);
+    PageFlip(false);
+    mDrawStateMan->func_001C4638(mZPSM, ZBufferPage);
+    return true;
+}
+#endif
+
+INCLUDE_ASM("render/ps2graphicsman", SetDitherMatrix__15cPS2GraphicsManPCl);
+#ifdef SKIP_ASM
+// Sets each dither matrix entry from fields, then clears each entry's reserved bit.
+void cPS2GraphicsMan::SetDitherMatrix(const long* fields)
+{
+    DitherMatrix.DM00 = fields[0];
+    DitherMatrix.DM01 = fields[1];
+    DitherMatrix.DM02 = fields[2];
+    DitherMatrix.DM03 = fields[3];
+    DitherMatrix.DM10 = fields[4];
+    DitherMatrix.DM11 = fields[5];
+    DitherMatrix.DM12 = fields[6];
+    DitherMatrix.DM13 = fields[7];
+    DitherMatrix.DM20 = fields[8];
+    DitherMatrix.DM21 = fields[9];
+    DitherMatrix.DM22 = fields[10];
+    DitherMatrix.DM23 = fields[11];
+    DitherMatrix.DM30 = fields[12];
+    DitherMatrix.DM31 = fields[13];
+    DitherMatrix.DM32 = fields[14];
+    DitherMatrix.DM33 = fields[15];
+    DitherMatrix.DM00Reserved = 0;
+    DitherMatrix.DM01Reserved = 0;
+    DitherMatrix.DM02Reserved = 0;
+    DitherMatrix.DM03Reserved = 0;
+    DitherMatrix.DM10Reserved = 0;
+    DitherMatrix.DM11Reserved = 0;
+    DitherMatrix.DM12Reserved = 0;
+    DitherMatrix.DM13Reserved = 0;
+    DitherMatrix.DM20Reserved = 0;
+    DitherMatrix.DM21Reserved = 0;
+    DitherMatrix.DM22Reserved = 0;
+    DitherMatrix.DM23Reserved = 0;
+    DitherMatrix.DM30Reserved = 0;
+    DitherMatrix.DM31Reserved = 0;
+    DitherMatrix.DM32Reserved = 0;
+    DitherMatrix.DM33Reserved = 0;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetRGBScale__15cPS2GraphicsManRC4tRGB);
 #ifdef SKIP_ASM
@@ -731,13 +1069,48 @@ void cPS2GraphicsMan::RunDmaKickThread()
 
 INCLUDE_ASM("render/ps2graphicsman", FlipDisplayBuffers__15cPS2GraphicsManbb);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E4E20);
+INCLUDE_ASM("render/ps2graphicsman", UploadImage__15cPS2GraphicsManiiiii);
+#ifdef SKIP_ASM
+bool cPS2GraphicsMan::UploadImage(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5)
+{
+    FlushCache(0);
+    UploadImageRows(unknown5, FrameBufferPage << 5, unknown3, unknown4, FrameWidth, mFramePSM, unknown1, unknown2);
+    return true;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E4EB8);
+INCLUDE_ASM("render/ps2graphicsman", UploadImageRows__15cPS2GraphicsManiiiiiiii);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E50D8);
+INCLUDE_ASM("render/ps2graphicsman", ClipLineSegment__15cPS2GraphicsManP9tBxVertexP8t4VectorPi);
 
 INCLUDE_ASM("render/ps2graphicsman", __12cPS2GridMeshiiP15cPS2GraphicsMani);
+#ifdef SKIP_ASM
+// One block holds both packed vertex buffers and both strip arrays; mbOK says whether it was allocated.
+cPS2GridMesh::cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags)
+{
+    m_pGfxMan = gfxMan;
+    m_iWidth = width;
+    m_iHeight = height;
+    m_iNumStrip = height - 1;
+    m_iStripLen = width * 2;
+    int size = GetPacketSize(m_iNumStrip, m_iStripLen);
+    char* mem = new ("GridMeshMem", flags) char[size * 2 + m_iNumStrip * 32];
+    m_pMem = mem;
+    if (mem == 0) {
+        mbOK = false;
+    } else {
+        Packets[0] = mem;
+        Packets[1] = mem + size;
+        Strips[0] = reinterpret_cast<tGridStrip*>(mem + size + size);
+        Strips[1] = Strips[0] + m_iNumStrip;
+        mbOK = true;
+        BuildPacket(m_iNumStrip, m_iStripLen, Strips[0], Packets[0]);
+        BuildPacket(m_iNumStrip, m_iStripLen, Strips[1], Packets[1]);
+        m_bUpdate = 0;
+        m_ActiveHandle = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", _$_9cGridMesh);
 #ifdef SKIP_ASM
@@ -750,7 +1123,7 @@ INCLUDE_ASM("render/ps2graphicsman", _$_12cPS2GridMesh);
 #ifdef SKIP_ASM
 cPS2GridMesh::~cPS2GridMesh()
 {
-    delete[] Unknown24;
+    delete[] m_pMem;
 }
 #endif
 
@@ -842,7 +1215,57 @@ void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E6AD8);
+INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorT1P8t2Vector);
+#ifdef SKIP_ASM
+// Packs each strip's two rows of vertices, colours and UVs, interleaved, into the buffer not in use, or into both the
+// first time.
+void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs)
+{
+    bool both = false;
+    if (m_ActiveHandle < 0) {
+        both = true;
+        m_ActiveHandle = 0;
+    }
+    int buffer = m_ActiveHandle == 0;
+    for (int strip = 0; strip < m_iNumStrip; strip++) {
+        tGridStrip* pAStrip = &Strips[buffer][strip];
+        int row = strip * m_iWidth;
+        int nextRow = row + m_iWidth;
+        int k = 0;
+        for (int i = 0; i < m_iWidth; i++) {
+            PackUv(pAStrip->Uvs, k, uvs[row]);
+            PackColour(pAStrip->Colours, k, colours[row]);
+            PackVertex(pAStrip->Verts, k, verts[row]);
+            PackUv(pAStrip->Uvs, k + 1, uvs[nextRow]);
+            PackColour(pAStrip->Colours, k + 1, colours[nextRow]);
+            PackVertex(pAStrip->Verts, k + 1, verts[nextRow]);
+            k += 2;
+            row++;
+            nextRow++;
+        }
+    }
+    if (both) {
+        for (int strip = 0; strip < m_iNumStrip; strip++) {
+            tGridStrip* pAStrip = &Strips[1][strip];
+            int row = strip * m_iWidth;
+            int nextRow = row + m_iWidth;
+            int k = 0;
+            for (int i = 0; i < m_iWidth; i++) {
+                PackUv(pAStrip->Uvs, k, uvs[row]);
+                PackColour(pAStrip->Colours, k, colours[row]);
+                PackVertex(pAStrip->Verts, k, verts[row]);
+                PackUv(pAStrip->Uvs, k + 1, uvs[nextRow]);
+                PackColour(pAStrip->Colours, k + 1, colours[nextRow]);
+                PackVertex(pAStrip->Verts, k + 1, verts[nextRow]);
+                k += 2;
+                row++;
+                nextRow++;
+            }
+        }
+    }
+    m_bUpdate = 1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixPC20tMaterialBlockRecordP8t4Matrix);
 #ifdef SKIP_ASM
@@ -854,9 +1277,57 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, const tMaterialBlockRe
 
 INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixiP8t4Matrix);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E7298);
+INCLUDE_ASM("render/ps2graphicsman", GetPacketSize__12cPS2GridMeshii);
+#ifdef SKIP_ASM
+// Splits the strips into chunks of at most 0xDD quadwords, then totals the DMA packet quadwords of one buffer.
+int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
+{
+    NumChunks = 0;
+    Chunks[0].NumStrips = 0;
+    Chunks[0].NumVertices = 0;
+    do {
+        if (NumChunks == 0) {
+            Chunks[NumChunks].Size = 12;
+        } else {
+            Chunks[NumChunks].Size = 1;
+        }
+        Chunks[NumChunks].Size += Chunks[NumChunks].NumStrips;
+        Chunks[NumChunks].Size += Chunks[NumChunks].NumVertices * 3;
+        int size = Chunks[NumChunks].Size + (stripLen * 3 + 1);
+        if (size < 0xDE) {
+            Chunks[NumChunks].Size = size;
+            numStrip--;
+            Chunks[NumChunks].NumStrips++;
+            Chunks[NumChunks].NumVertices += stripLen;
+            if (numStrip == 0) {
+                NumChunks++;
+            }
+        } else {
+            NumChunks++;
+            Chunks[NumChunks].NumStrips = 0;
+            Chunks[NumChunks].NumVertices = 0;
+        }
+    } while (numStrip > 0);
+    BufferQwc = 1;
+    for (int i = 0; i < NumChunks; i++) {
+        // Each array's size in quadwords, rounded up (bytes / 16 plus one for a remainder).
+        int total = 4;
+        total += ((Chunks[i].NumStrips * 2) & 15 ? 1 : 0) + (Chunks[i].NumStrips * 2) / 16;
+        total += 3;
+        total += ((Chunks[i].NumVertices * 4) & 15 ? 1 : 0) + (Chunks[i].NumVertices * 4) / 16;
+        total += 3;
+        total += ((Chunks[i].NumVertices * 6) & 15 ? 1 : 0) + (Chunks[i].NumVertices * 6) / 16;
+        total += 1;
+        total += ((Chunks[i].NumVertices * 6) & 15 ? 1 : 0) + (Chunks[i].NumVertices * 6) / 16;
+        total += 1;
+        BufferQwc += total;
+    }
+    BufferQwc += 2;
+    return BufferQwc << 4;
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E74E8);
+INCLUDE_ASM("render/ps2graphicsman", BuildPacket__12cPS2GridMeshiiP10tGridStripPc);
 
 INCLUDE_ASM("render/ps2graphicsman", SetLensFXCallBack__15cPS2GraphicsManPFPv_vPv);
 #ifdef SKIP_ASM
@@ -900,13 +1371,13 @@ void cPS2GridMesh::PackVertex(short* verts, int index, const t3Vector& pos)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E7E08);
+INCLUDE_ASM("render/ps2graphicsman", BeginStrip__12cLineBuilderRC9tBxVertexRC8t4Vector);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E7FC0);
+INCLUDE_ASM("render/ps2graphicsman", AddVertex__12cLineBuilderRC9tBxVertexRC8t4Vector);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E80A0);
+INCLUDE_ASM("render/ps2graphicsman", _$_12cLineBuilder);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E81F8);
+INCLUDE_ASM("render/ps2graphicsman", __12cLineBuilderRPUl);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E8210);
 
@@ -969,7 +1440,37 @@ tViewportWindow cPS2GraphicsMan::GetViewportWindow()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E89C0);
+INCLUDE_ASM("render/ps2graphicsman", SetViewportWindow__15cPS2GraphicsManffff);
+#ifdef SKIP_ASM
+// Sets the top viewport's window, kept inside the TV's safe area, and its scissor.
+void cPS2GraphicsMan::SetViewportWindow(float x, float y, float w, float h)
+{
+    switch (mTVDisplayFormat.mDisplayFormat) {
+    case GM_FULLSCREEN:
+    case GM_WIDESCREEN:
+    case GM_ANIMORPHIC: {
+        float top = mTVDisplayFormat.mfTVYOffset * GetScreenHeight();
+        if (y < top) {
+            y = top;
+        }
+        float bottom = mTVDisplayFormat.mfTVYScale * GetScreenHeight();
+        if (bottom < h) {
+            h = bottom;
+        }
+        break;
+    }
+    }
+    ViewportStack[mViewportStackIdx].WindowX = x;
+    ViewportStack[mViewportStackIdx].WindowY = y;
+    ViewportStack[mViewportStackIdx].WindowW = w;
+    ViewportStack[mViewportStackIdx].WindowH = h;
+    Scissor.X = bracketInt(0, static_cast<int>(x), GetScreenWidth() - 1);
+    Scissor.Y = bracketInt(0, static_cast<int>(y), GetScreenHeight() - 1);
+    Scissor.W = bracketInt(0, static_cast<int>(w), GetScreenWidth() - Scissor.X);
+    Scissor.H = bracketInt(0, static_cast<int>(h), GetScreenHeight() - Scissor.Y);
+    mDrawStateMan->func_001C4C38(&Scissor);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", PopViewport__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -1113,13 +1614,38 @@ int cPS2GraphicsMan::projOutCode(const t4Vector& point)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E8FD8);
+INCLUDE_ASM("render/ps2graphicsman", func_001E8FD8__15cPS2GraphicsManPC8t4VectorPC8t4MatrixT2fi);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001E8FD8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
+                                    int index)
+{
+    mBezierMan->func_001D9EB8(vector, first, second, value, index);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E9008);
+INCLUDE_ASM("render/ps2graphicsman", func_001E9008__15cPS2GraphicsManP12tPatchRecordPCUcPC14tPatchCacheRefb);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001E9008(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag)
+{
+    mBezierMan->AddPatch(patch, lod, cache, flag);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E9038);
+INCLUDE_ASM("render/ps2graphicsman", func_001E9038__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001E9038()
+{
+    mBezierMan->DrawPatches(this);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E9068);
+INCLUDE_ASM("render/ps2graphicsman", func_001E9068__15cPS2GraphicsMan);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001E9068()
+{
+    mBezierMan->ClearPatches();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetLightMats__15cPS2GraphicsManRC10tLightMats);
 #ifdef SKIP_ASM
@@ -1615,15 +2141,15 @@ INCLUDE_ASM("render/ps2graphicsman", func_001EA068__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void* cPS2GraphicsMan::func_001EA068()
 {
-    return Unknown484;
+    return mBezierMan;
 }
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", cPS2GraphicsMan___rtti_init);
 
-INCLUDE_ASM("render/ps2graphicsman", cPS2GraphicsMan__cPS2GraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", __15cPS2GraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA130);
+INCLUDE_ASM("render/ps2graphicsman", _$_15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001EA138);
 
@@ -1691,7 +2217,7 @@ int func_001EA238()
 
 INCLUDE_ASM("render/ps2graphicsman", __tf12cPS2LightMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA290);
+INCLUDE_ASM("render/ps2graphicsman", _$_12cPS2LightMan);
 
 INCLUDE_ASM("render/ps2graphicsman", __tf9cGridMesh);
 

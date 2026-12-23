@@ -6,6 +6,8 @@
 #include "math/matrix.h"
 
 struct tPatchRecord;
+struct tPatchCacheRef;
+class cPS2GraphicsMan;
 
 // Frees a block from the game's allocator (unnamed; 0x0014A040, what `delete[]` of a plain array calls).
 
@@ -27,7 +29,10 @@ public:
     virtual bool IsLightMapsEnabled() = 0;
     virtual bool IsShadowsEnabled() = 0;
     virtual void ClearPatches() = 0;
-    virtual void DrawPatches() = 0;
+    virtual void DrawPatches(cPS2GraphicsMan* gfxMan) = 0;
+    virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag) = 0;
+    virtual void func_001D9EB8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
+                               int index) = 0;
 };
 
 // What AddPatch reads from its third argument: a cache index and a second one that is negative when unused.
@@ -60,6 +65,7 @@ struct tPatchEntry {
 // The PS2 patch renderer. Only the members used by decompiled code are declared.
 class cPS2BezierMan : public cBezierMan {
 public:
+    cPS2BezierMan();
     virtual ~cPS2BezierMan();
     virtual void Init();
     virtual void Purge();
@@ -75,7 +81,7 @@ public:
     virtual bool IsLightMapsEnabled();
     virtual bool IsShadowsEnabled();
     virtual void ClearPatches();
-    virtual void DrawPatches();
+    virtual void DrawPatches(cPS2GraphicsMan* gfxMan);
     virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag);
     virtual void func_001D9EB8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                int index);

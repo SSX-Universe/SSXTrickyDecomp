@@ -7,6 +7,7 @@
 // is declared.
 class cLightMan {
 public:
+    static cLightMan* construct(); // makes the platform's light manager (SSX 3's name)
     cLightMan();
     virtual ~cLightMan();
 
