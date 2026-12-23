@@ -47,7 +47,10 @@
     lost even though the link is OK. The data worker worked around it by narrowing two pieces (snddrv stops before
     0x358B80; font keeps D_00337FFC in asm). Fixing the pairing in check_func/check_bytes/check_addresses would free
     about 180 more bytes and matter more as data moves. Want me to fix the tools?
-13. **Data with constructors (fogman's sprites, camcontrol's 4,344 bytes, bxutil, worldline)** can't move in the
+13. **Stage B is now the main data blocker.** Everything the compiler makes (strings, floats, jump tables, local array
+    initialisers such as D_003625C8's 7,872 bytes, and vtables), plus data with constructors (fogman's sprites,
+    camcontrol's 4,344 bytes, bxutil, worldline), only moves once units link their compiled objects, as SSX 3's
+    config/linked_cxx.txt does. Start stage B? (Old note:) **Data with constructors (fogman's sprites, camcontrol's 4,344 bytes, bxutil, worldline)** can't move in the
     matching build without adding a second static initialiser. It needs SSX 3's stage B (units link their compiled
     object). Start stage B?
 
@@ -113,3 +116,6 @@ ai/player is unchanged: nothing marks a file end before cPlayer.
 
 **Data round 2:** 52.6% → 61.5% (+57,792 bytes), across 49 units. The biggest are snddrv 23,040, tu_00154688 10,464 and
 smixer 6,208. The split points of tu_0016B9A0, tu_0016E8F0/tu_001722E8 and tu_001731F8 moved to object boundaries.
+
+**Data round 3:** the named const tables are now in C++ (about 14 KB, including tu_00168720's 10,624 bytes of race
+opening tables). Data bar 61.5% → 63.2%. include_asm.h's INCLUDE_ASM/INCLUDE_RODATA now use .pushsection/.popsection.

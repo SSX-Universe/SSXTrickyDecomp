@@ -11,8 +11,8 @@ Snapshot as of 2026-12-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,784 | 89.30% |
-| Partial | 266 | 3.05% |
+| Matching | 7,785 | 89.31% |
+| Partial | 265 | 3.04% |
 | Not started | 667 | 7.65% |
 | **Total** | **8,717** | |
 
@@ -22,11 +22,11 @@ Of the matching functions, 432 are type info: the compiler writes them from the 
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,102 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,103 matching functions written as C++ by hand.
 
 **Byte check:** 1 functions that objdiff's rules accept are counted as Partial (99.99%), because once linked they would not give retail's bytes (`tools/check_bytes.py`): `_Unknown/tu_001D9BA8` _GLOBAL_$I$D_003D0EF0.
 
-Code matched: 1,578,884 of 2,065,800 bytes (76.43%).
+Code matched: 1,579,452 of 2,065,800 bytes (76.46%).
 
 1 of 327 vtables differ from retail (`tools/check_vtables.py`; the slots are in [doc/evidence/vtables_known.tsv](doc/evidence/vtables_known.tsv)).
 
@@ -45,7 +45,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `fe/fe3dwidgets` | descriptive | 254 | 2 | 5 | 261 |
 | `ai/boarder` | descriptive | 216 | 6 | 0 | 222 |
 | `sound/bxaudio` | descriptive | 204 | 3 | 1 | 208 |
-| `util/menu` |  | 201 | 3 | 1 | 205 |
+| `util/menu` |  | 202 | 2 | 1 | 205 |
 | `render/ps2graphicsman` |  | 192 | 9 | 4 | 205 |
 | `replay/replay` |  | 166 | 2 | 0 | 168 |
 | `fe/fe3dstates_title` | descriptive | 153 | 4 | 0 | 157 |
@@ -5754,7 +5754,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_0029E8E0` | Matching | 100.00% | 64 |
 | `cFE3DStateDVDContent::func_00297178` | Partial | 99.88% | 3624 |
 | `cFE3DStateUserName::func_00276460` | Partial | 99.76% | 3936 |
-| `cFE3DStateDVDContent::func_00276460` | Partial | 99.51% | 10848 |
+| `cFE3DStateDVDContent::func_00276460` | Partial | 99.58% | 10848 |
 | `cFE3DStateUserName::func_00274DF0(cFE3DState *)` | Partial | 92.53% | 280 |
 
 ### `fe/fe3dwidgets` (descriptive)
@@ -11512,7 +11512,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `util/menu`
 
-201 matching, 3 partial, 1 not started (205 total)
+202 matching, 2 partial, 1 not started (205 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -11654,6 +11654,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cEnumMenuItem::preRender` | Matching | 100.00% | 280 |
 | `cNullMenuItem::preRender` | Matching | 100.00% | 56 |
 | `cAngleMenuItem::preRender` | Matching | 100.00% | 56 |
+| `cColorMenuItem::preRender` | Matching | 100.00% | 568 |
 | `cFloatMenuItem::preRender` | Matching | 100.00% | 56 |
 | `cSpaceMenuItem::preRender` | Matching | 100.00% | 56 |
 | `cExpandMenuItem::preRender` | Matching | 100.00% | 448 |
@@ -11717,7 +11718,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMenuItem::textPreRender(char const *, char const *, char const *)` | Matching | 100.00% | 576 |
 | `cMenuItem::textRender(tRect, char const *, char const *, char const *)` | Matching | 100.00% | 440 |
 | `cMenuItem::textRender(tRect, char const *, char const *, char const *, tRGB, tRGB)` | Matching | 100.00% | 528 |
-| `cColorMenuItem::preRender` | Partial | 99.85% | 568 |
 | `drawBox(tRect, tRGB, int)` | Partial | 98.72% | 936 |
 | `cStringMenuItem::input` | Partial | 96.22% | 1032 |
 
