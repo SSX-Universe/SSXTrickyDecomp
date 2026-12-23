@@ -259,7 +259,7 @@ with a `this` delta (`0xFFAC` = -0x54). The vtable data names each class's overr
 |---|---|---|---|
 | `tu_0016BCB0` from 0x16D990 | `src/_Unknown/tu_0016D990.cpp` | none yet | initialisers at 0x16D910 and 0x16DBE8; `CamAnimation`'s functions, its type-info function and the second initialiser follow the first one |
 | `tu_001C7E90` from 0x1C8DB8 | `src/visualfx/snowfall.cpp` | SSX 3 path | initialisers at 0x1C8CD0 and 0x1C9A18; everything from 0x1C8DB8 on is `cSnowFallMan` (RTTI name), and SSX 3's `visualfx/snowfall.cpp` holds its falling snow (`cSnowFall`, also an object node) |
-| `tu_0023D160`, 0x23D160-0x23D498 | `src/bx/blockman.cpp` | SSX 3 path | `cBlockMan` with SSX 3's `init` and the "BlockManMem" tag; ends with its own initialiser (0x23D448, constructs the manager at 0x345E48) and the free function that uses it |
+| `tu_0023D160`, 0x23D148-0x23D498 | `src/bx/blockman.cpp` | SSX 3 path | `cBlockMan` with SSX 3's `init` and the "BlockManMem" tag; ends with its own initialiser (0x23D448, constructs the manager at 0x345E48) and the free function that uses it |
 | `tu_0023D160`, 0x23D498-0x23D628 | `src/bx/bxutil.cpp` | SSX 3 path | `BXsrand`, `BXrand`, `AIfrand`, `AIrangernd` in SSX 3's order; the initialiser at 0x23D5F8 constructs `BXrandom` and the AI stream |
 | `tu_0023D160`, 0x23D628-0x23D738 | `src/util/bxmemcard.cpp` | SSX 3 path | `AsciiToShiftJIS`, `ShiftJISToAscii` and `cMemCard::CreateInstance`, SSX 3's first three functions in the same order |
 | `tu_0019C910` | `src/render/font.cpp` (and `font.h`) | SSX 3 path | tags "Glyphs" (0x38C9E8), "FontTemp" (0x38C9F0) and "FontPalTemp" (0x38CA00); `linkFont`, `downloadTexture`, `text`, `centertext` and `righttext` do the jobs of SSX 3's `cFont` methods |

@@ -5,7 +5,6 @@
 #include "math/vu0micro.h"
 #ifdef SKIP_ASM
 #include "main/loadmodules.h"
-#include "bx/blockman.h"
 #include "filesys.h"
 #include "filesys_internal.h"
 #include "realmem.h"
