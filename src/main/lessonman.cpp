@@ -527,7 +527,7 @@ void func_0014D320(cLessonMan* man, cScreenOverlay* overlay)
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     func_001A6D38(name, 320.0f, 180.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     text.func_00196218(0);
-    text.func_001957D8(-1, 0);
+    func_001957D8(&text, -1, 0);
     man->func_0014D5E0(1);
 }
 #endif
@@ -812,9 +812,7 @@ void cLessonWaitHandler::OnUpdate(cLessonMan& man)
         } else if (pressed & 0x800) {
             if (man.Selected == 0) {
                 char path[0x100];
-                int index = man.Unknown510;
-                const char* prefix = (index + D_00331EA8)->Prefix;
-                sprintf(path, D_0031DF38, prefix, man.Unknown4E8 + 1);
+                sprintf(path, D_0031DF38, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
                 D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
                 man.func_0014BAA8(kLessonStatePreview);
             } else if (man.Selected == 1) {

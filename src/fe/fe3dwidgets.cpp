@@ -23,7 +23,6 @@ int func_0026CE08(tFE3DUnknown74* message);
 
 void* func_002AC4B0(void* object, int index);         // the overlay record of an icon
 void func_001FC728(void* record, float a, float b, int arg, float c, float d, float tileWidth, float tileHeight);
-void func_001957D8(cUnknown195FF0* text, int a, int b);
 void func_0017CD30(unsigned short* out, const unsigned short* text, int count);
 
 extern t4Vector D_003D36F0; // white
