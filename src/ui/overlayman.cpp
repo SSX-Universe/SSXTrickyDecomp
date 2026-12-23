@@ -1997,12 +1997,12 @@ void cPauseMenuOverlay::func_001AD198()
 
 INCLUDE_ASM("ui/overlayman", func_001AD628__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
 void cPauseMenuOverlay::func_001AD628()
 {
     tPauseMenuPage* page = &Unknown438[1];
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     D_00337FE8.scaleAlpha(Unknown70);
+    float x = 305.0f; // the column of the values
     float inset = 3.0f;
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     graphics->func_001E9418(3);
@@ -2028,12 +2028,12 @@ void cPauseMenuOverlay::func_001AD628()
         D_00337FE8.scaleAlpha(Unknown70);
         switch (entry->Unknown00) {
         case 9:
-            Unknown04->func_0019D568(0.8f, 305.0f, y, D_00338230[entry->Unknown08]);
+            Unknown04->func_0019D568(0.8f, x, y, D_00338230[entry->Unknown08]);
             width = Unknown04->textExtent(D_00338230[entry->Unknown08], 0, 0.8f);
             break;
         case 13: {
             const char* name = D_00343050->SongNames[D_00343050->CurrentSong];
-            Unknown04->func_0019D3F0(0.8f, 305.0f, y, name);
+            Unknown04->func_0019D3F0(0.8f, x, y, name);
             width = Unknown04->textExtent(name, 0, 0.8f);
             break;
         }
@@ -2052,7 +2052,7 @@ void cPauseMenuOverlay::func_001AD628()
                 func_0017CC80(text, appText(0x14D));
             }
             width = Unknown04->textExtent(text, 0, 0.8f);
-            Unknown04->func_0019D568(0.8f, 305.0f, y, text);
+            Unknown04->func_0019D568(0.8f, x, y, text);
             break;
         }
         }
@@ -2060,10 +2060,10 @@ void cPauseMenuOverlay::func_001AD628()
             float filled = static_cast<float>(entry->Unknown08) / entry->Unknown0C;
             D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             graphics->func_001E9458(0x10);
-            func_001C0068(0x56, 305.0f, y + inset, 0, 135.0f / barWidth, 0.55f);
+            func_001C0068(0x56, x, y + inset, 0, 135.0f / barWidth, 0.55f);
             graphics->func_001E9458(0x11);
             void* bar = func_001C0020(0x57);
-            func_001FC728(bar, 305.0f, y + inset, filled * 135.0f, barHeight * 0.55f, 0, filled, 1.0f);
+            func_001FC728(bar, x, y + inset, filled * 135.0f, barHeight * 0.55f, 0, filled, 1.0f);
         }
         if (i == page->Unknown014) {
             D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -2688,7 +2688,7 @@ void cRaceResultsOverlay::func_001C0048(int arg)
 
 INCLUDE_ASM("ui/overlayman", func_001AF950__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 85.4%, see doc/problematic_functions.md
+// 85.5%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001AF950()
 {
     func_001AAE10(static_cast<tOverlayPicture*>(cBackdropOverlay::func_001C0020(0x37))->Unknown08 + 10.0f + 7.0f + 23.0f + 39.0f, 18.0f);
@@ -2799,7 +2799,7 @@ void cRaceResultsOverlay::func_001AF950()
         func_001BFA30(0, i, text);
         if (roster->Entries[entry].Unknown65 == -1) {
             D_00338510[i] = -1;
-            func_001BFA50(1, i, D_00331EA8[roster->Entries[entry].Unknown38].Unknown04);
+            func_001BFA50(1, i, (D_00331EA8 + roster->Entries[entry].Unknown38)->Unknown04);
             func_001BFA50(2, i, "");
             func_001A6BA0(results->Unknown18[entry], func_001BFA70(3, i));
         } else {
@@ -3437,7 +3437,7 @@ void cRaceResultsOverlay::func_001C0058()
             int entry = D_0032B390.Unknown3264.Unknown00[i];
             cScreenOverlay::Unknown04->func_0019D3F0(0.92f, 40.0f, y, D_0032B390.getRoster()->Entries[entry].Name);
             cScreenOverlay::Unknown04->func_0019D3F0(0.92f, 200.0f, y,
-                                                     D_00331EA8[D_0032B390.getRoster()->Entries[entry].Unknown38].Unknown04);
+                                                     (D_00331EA8 + D_0032B390.getRoster()->Entries[entry].Unknown38)->Unknown04);
             unsigned short text[24];
             int time = D_0032B390.Unknown3264.Unknown18[entry];
             func_001A6C90(time, text);
@@ -3630,7 +3630,7 @@ cViewHiScoresOverlay::cViewHiScoresOverlay()
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__20cViewHiScoresOverlayi);
 #ifdef SKIP_ASM
-// 92.2%, see doc/problematic_functions.md
+// 93.0%, see doc/problematic_functions.md
 void cViewHiScoresOverlay::func_001C0050(int arg)
 {
     cBackdropOverlay::func_001C0050(arg);
@@ -3690,7 +3690,7 @@ void cViewHiScoresOverlay::func_001C0050(int arg)
         D_00338510[i] = -1;
         func_001BFA08(0, i, i + 1);
         func_001BFA50(1, i, entry->Unknown00);
-        func_001BFA50(2, i, D_00331EA8[entry->Unknown0C].Unknown04);
+        func_001BFA50(2, i, (D_00331EA8 + entry->Unknown0C)->Unknown04);
         if (part->Unknown6C) {
             func_001A6BA0(entry->Unknown10, func_001BFA70(3, i));
         } else {
@@ -3983,7 +3983,7 @@ void cNextRaceOverlay::func_001C0060()
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__16cNextRaceOverlay);
 #ifdef SKIP_ASM
-// 95.8%, see doc/problematic_functions.md
+// 96.9%, see doc/problematic_functions.md
 void cNextRaceOverlay::func_001C0058()
 {
     float top = (480.0f - Unknown2C) * 0.5f + static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown08;
@@ -3994,12 +3994,12 @@ void cNextRaceOverlay::func_001C0058()
         cScreenOverlay::Unknown08->func_0019D3F0(0.8f, 117.0f, top + 90.0f,
                                                  reinterpret_cast<const char*>(D_0032B390.func_00164918(D_0032B390.func_00166580(0))));
         cScreenOverlay::Unknown08->func_0019D3F0(0.85f, 117.0f, top + 120.0f,
-                                                 D_00331EA8[D_0032B390.func_00164330(D_0032B390.func_00166580(0))].Unknown04);
+                                                 (D_00331EA8 + D_0032B390.func_00164330(D_0032B390.func_00166580(0)))->Unknown04);
         if (D_0032B390.func_00164288() == 2) {
             cScreenOverlay::Unknown08->func_0019D3F0(0.8f, 330.0f, top + 90.0f,
                                                      reinterpret_cast<const char*>(D_0032B390.func_00164918(D_0032B390.func_00166580(1))));
             cScreenOverlay::Unknown08->func_0019D3F0(0.85f, 330.0f, top + 120.0f,
-                                                     D_00331EA8[D_0032B390.func_00164330(D_0032B390.func_00166580(1))].Unknown04);
+                                                     (D_00331EA8 + D_0032B390.func_00164330(D_0032B390.func_00166580(1)))->Unknown04);
         }
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         D_00337FE8.Colour.A = Unknown70;
@@ -4026,15 +4026,15 @@ void cNextRaceOverlay::func_001C0058()
         if (D_0032B390.func_00164288() == 1) {
             cScreenOverlay::Unknown08->func_0019D568(0.76f, D_00338598[1], D_00338550[0] - 48.0f, appText(0xE5C));
             unsigned short text[16];
-            func_0017CE38(text, appText(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Name);
+            func_0017CE38(text, appText(0xEB7), D_0032B390.getRoster()->Entries[D_0032B390.func_00166598(0)].Name);
             cScreenOverlay::Unknown08->func_0019D568(0.47f, D_00338598[1], D_00338550[0] - 23.0f, text);
         } else {
             cScreenOverlay::Unknown08->func_0019D568(0.76f, D_00338598[1] + 65.0f, D_00338550[0] - 48.0f,
                                                      appText(0xE5C));
             unsigned short text[16];
-            func_0017CE38(text, appText(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Name);
+            func_0017CE38(text, appText(0xEB7), D_0032B390.getRoster()->Entries[D_0032B390.func_00166598(0)].Name);
             cScreenOverlay::Unknown08->func_0019D568(0.47f, D_00338598[1], D_00338550[0] - 23.0f, text);
-            func_0017CE38(text, appText(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(1)].Name);
+            func_0017CE38(text, appText(0xEB7), D_0032B390.getRoster()->Entries[D_0032B390.func_00166598(1)].Name);
             cScreenOverlay::Unknown08->func_0019D568(0.47f, D_00338598[2], D_00338550[0] - 23.0f, text);
         }
     }
@@ -4137,7 +4137,7 @@ cUnlockedOverlay::cUnlockedOverlay()
 
 INCLUDE_ASM("ui/overlayman", func_001B5BF8__16cUnlockedOverlayii);
 #ifdef SKIP_ASM
-// 82.2%, see doc/problematic_functions.md
+// 82.4%, see doc/problematic_functions.md
 void cUnlockedOverlay::func_001B5BF8(int kind, int slot)
 {
     int count = Unknown054[slot][kind];
@@ -4147,7 +4147,7 @@ void cUnlockedOverlay::func_001B5BF8(int kind, int slot)
         Unknown1A4++;
     } else if (count > 0) {
         if (kind == 3) {
-            func_0017CE38(D_003385C0[0][Unknown1A4], D_00338268[kind], Unknown054[slot][kind], D_00331EA8[Unknown0F4[slot][kind]].Unknown04);
+            func_0017CE38(D_003385C0[0][Unknown1A4], D_00338268[kind], Unknown054[slot][kind], (D_00331EA8 + Unknown0F4[slot][kind])->Unknown04);
             Unknown1F8[Unknown1A4] = Unknown1D0[kind];
             Unknown1A4++;
         } else if (kind == 2) {
@@ -4711,7 +4711,7 @@ void cHiScoreRecordOverlay::func_001A88F8()
 
 INCLUDE_ASM("ui/overlayman", func_001B81B8__21cHiScoreRecordOverlay);
 #ifdef SKIP_ASM
-// 89.0%, see doc/problematic_functions.md
+// 90.4%, see doc/problematic_functions.md
 int cHiScoreRecordOverlay::func_001B81B8()
 {
     tHiScoreRecord* record = &D_0032ECA0[Unknown110];
@@ -4743,7 +4743,7 @@ int cHiScoreRecordOverlay::func_001B81B8()
             D_00338510[i] = -1;
             func_001BFA50(1, i, entry->Unknown00);
         }
-        func_001BFA50(2, i, D_00331EA8[entry->Unknown0C].Unknown04);
+        func_001BFA50(2, i, (D_00331EA8 + entry->Unknown0C)->Unknown04);
         if (record->Unknown08->Unknown6C) {
             func_001A6BA0(entry->Unknown10, D_003385C0[3][i]);
         } else {
