@@ -716,70 +716,70 @@ void cAIUnknown5820::func_00156148(int type, float value)
         case 0x27B:
             trick = 4;
             break;
-        case 0x27C:
+        case 0x291:
             trick = 5;
             break;
-        case 0x27D:
+        case 0x27C:
             trick = 6;
             break;
-        case 0x27E:
+        case 0x27D:
             trick = 7;
             break;
-        case 0x27F:
+        case 0x27E:
             trick = 8;
             break;
-        case 0x280:
+        case 0x27F:
             trick = 9;
             break;
-        case 0x281:
+        case 0x280:
             trick = 10;
             break;
-        case 0x282:
+        case 0x281:
             trick = 11;
             break;
-        case 0x283:
+        case 0x282:
             trick = 12;
             break;
-        case 0x284:
+        case 0x283:
             trick = 13;
             break;
-        case 0x285:
+        case 0x284:
             trick = 14;
             break;
-        case 0x286:
+        case 0x285:
             trick = 15;
             break;
-        case 0x287:
+        case 0x286:
             trick = 16;
             break;
-        case 0x288:
+        case 0x287:
             trick = 17;
             break;
-        case 0x289:
+        case 0x288:
             trick = 18;
             break;
-        case 0x28A:
+        case 0x289:
             trick = 19;
             break;
-        case 0x28B:
+        case 0x28A:
             trick = 20;
             break;
-        case 0x28C:
+        case 0x28B:
             trick = 21;
             break;
-        case 0x28D:
+        case 0x28E:
             trick = 22;
             break;
-        case 0x28E:
+        case 0x28C:
             trick = 23;
             break;
-        case 0x28F:
+        case 0x28D:
             trick = 24;
             break;
-        case 0x290:
+        case 0x28F:
             trick = 25;
             break;
-        case 0x291:
+        case 0x290:
             trick = 26;
             break;
         case 0x292:
@@ -794,70 +794,70 @@ void cAIUnknown5820::func_00156148(int type, float value)
         case 0x295:
             trick = 30;
             break;
-        case 0x296:
+        case 0x2AB:
             trick = 31;
             break;
-        case 0x297:
+        case 0x296:
             trick = 32;
             break;
-        case 0x298:
+        case 0x297:
             trick = 33;
             break;
-        case 0x299:
+        case 0x298:
             trick = 34;
             break;
-        case 0x29A:
+        case 0x299:
             trick = 35;
             break;
-        case 0x29B:
+        case 0x29A:
             trick = 36;
             break;
-        case 0x29C:
+        case 0x29B:
             trick = 37;
             break;
-        case 0x29D:
+        case 0x29C:
             trick = 38;
             break;
-        case 0x29E:
+        case 0x29D:
             trick = 39;
             break;
-        case 0x29F:
+        case 0x29E:
             trick = 40;
             break;
-        case 0x2A0:
+        case 0x29F:
             trick = 41;
             break;
-        case 0x2A1:
+        case 0x2A0:
             trick = 42;
             break;
-        case 0x2A2:
+        case 0x2A1:
             trick = 43;
             break;
-        case 0x2A3:
+        case 0x2A2:
             trick = 44;
             break;
-        case 0x2A4:
+        case 0x2A3:
             trick = 45;
             break;
-        case 0x2A5:
+        case 0x2A4:
             trick = 46;
             break;
-        case 0x2A6:
+        case 0x2A5:
             trick = 47;
             break;
-        case 0x2A7:
+        case 0x2A8:
             trick = 48;
             break;
-        case 0x2A8:
+        case 0x2A6:
             trick = 49;
             break;
-        case 0x2A9:
+        case 0x2A7:
             trick = 50;
             break;
-        case 0x2AA:
+        case 0x2A9:
             trick = 51;
             break;
-        case 0x2AB:
+        case 0x2AA:
             trick = 52;
             break;
         case 0x2AC:
