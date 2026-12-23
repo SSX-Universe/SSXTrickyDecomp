@@ -66,7 +66,8 @@ struct tAIUnknown5894 {
     /* 0x40 */ int Unknown40;
     /* 0x44 */ int Unknown44;
     /* 0x48 */ int Unknown48;
-    /* 0x4C */ char Unknown4C[0xC];
+    /* 0x4C */ int Unknown4C;
+    /* 0x50 */ char Unknown50[8];
     /* 0x58 */ float Unknown58;
     /* 0x5C */ char Unknown5C[8];
     /* 0x64 */ float Unknown64;
