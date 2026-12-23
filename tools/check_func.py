@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import match_rules
 import check_strings
 import type_info
+import inline_copies
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OBJDIFF = os.path.join(ROOT, "tools", "objdiff", "objdiff-cli-linux-x86_64")
@@ -78,6 +79,12 @@ def main():
     if left is not None and right is None and proved.get(symbol) == []:
         print(f"{symbol}: MATCH (a copy of a type-info function, see tools/type_info.py)")
         sys.exit(0)
+    if left is not None and right is None:
+        # With a symbol given, objdiff lists the whole unit's functions but compares only that one.
+        own = inline_copies.check_unit(type_info.Retail(), data, unit).get(symbol)
+        if own:
+            print(f"{symbol}: MATCH (a copy of {own}, see tools/inline_copies.py)")
+            sys.exit(0)
     if left is None:
         sys.exit(f"{symbol} not found in the target object (check the INCLUDE_ASM name)")
     if right is None:
@@ -123,12 +130,18 @@ def check_unit(data, unit):
     secs = check_strings.sections(unit["base_path"])
     retail = open(check_strings.ELF, "rb").read()
     proved = type_info.check_unit(type_info.Retail(retail), data, unit["base_path"])
+    copied = inline_copies.check_unit(type_info.Retail(retail), data, unit)
     total = matched_count = 0
     for left in data["left"]["symbols"]:
         if left.get("kind") == "SYMBOL_FUNCTION" and left["name"] not in right and proved.get(left["name"]) == []:
             total += 1
             matched_count += 1
             print(f"MATCH   {left['name']}  (a copy of a type-info function)")
+            continue
+        if left.get("kind") == "SYMBOL_FUNCTION" and left["name"] in copied:
+            total += 1
+            matched_count += 1
+            print(f"MATCH   {left['name']}  (a copy of {copied[left['name']]})")
             continue
         if left.get("kind") != "SYMBOL_FUNCTION" or left["name"] not in right:
             continue

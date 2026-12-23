@@ -6,8 +6,9 @@
 #
 # 1. builds the per-function objects and regenerates MATCHING.md;
 # 2. compares it with the base commit's MATCHING.md (tools/funcs_lost.py): DROP = a file has fewer Matching
-#    functions, not counting those that match in another file now (by address), LOST-MATCH = a function was Matching and isn't now; names that vanished are listed so a rename
-#    can be checked by hand;
+#    functions, not counting those that match in another file now (by address), LOST-MATCH = a function was Matching
+#    and isn't now, LOST-COPY = the same for a copy the compiler wrote (tools/inline_copies.py); names that vanished
+#    are listed so a rename can be checked by hand;
 # 3. checks that every function the compiled objects call exists (tools/check_callees.py), while they are complete,
 #    and that no function that matches has a wrong switch jump table (tools/check_jumptables.py) or a wrong value in its own
 #    data (tools/check_data.py): objdiff doesn't compare those. Differences in partials are only listed. Every
@@ -74,7 +75,7 @@ ASMROWS=0
 python3 tools/check_asm_rows.py || ASMROWS=1
 configure
 LINK=$(ninja -j"${JOBS:-2}" 2>&1 | tail -1); echo "$LINK"
-grep -qE '^(DROP|LOST-MATCH)' "$T/lost.txt" && STATUS=1
+grep -qE '^(DROP|LOST-MATCH|LOST-COPY)' "$T/lost.txt" && STATUS=1
 [ $LOST = 0 ] || { echo "FAIL: the two reports could not be compared (tools/funcs_lost.py)"; STATUS=1; }
 [ $CALLEES = 0 ] || { echo "FAIL: compiled code calls symbols that nothing defines"; STATUS=1; }
 [ $TABLES = 0 ] || { echo "FAIL: a matching function has a wrong jump table, or the tables could not be checked"; STATUS=1; }

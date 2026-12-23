@@ -5,7 +5,8 @@
     python3 tools/funcs_lost.py --self-test
 
 Prints DROP <file> <before> <after> for a file whose Matching count went down, LOST-MATCH <function> for a
-function that was Matching and is now Partial, and the Matching functions whose name no longer appears
+function that was Matching and is now Partial, LOST-COPY for a copy the compiler wrote (tools/inline_copies.py) that isn't
+matched any more, and the Matching functions whose name no longer appears
 (usually a rename or a file move: check them by hand). Units the new report lists as "not built" (EA libraries on a
 machine without Wine, see matching_report.py) are left out of the comparison. Used by tools/verify_change.sh.
 
@@ -104,7 +105,11 @@ def compare(base_report, new_report, base_symbols=None, new_symbols=None):
     for k, v in sorted(fa.items()):
         if v == "Matching" and fb.get(k) == "Partial":
             print("LOST-MATCH", k)
-    gone = [k for k, v in fa.items() if v == "Matching" and k not in fb]
+    copies = set(re.findall(r"^\| `([^`]+)` \| Matching \(inline copy\) ", open(base_report, encoding="utf-8").read(), re.M))
+    for k in sorted(copies):                       # such a function has a placeholder name, so it can only be lost or have got a name
+        if k in fa and fb.get(k) != "Matching":
+            print("LOST-COPY", k)
+    gone = [k for k, v in fa.items() if v == "Matching" and k not in fb and k not in copies]
     print("matching: %d -> %d" % (total_a, total_b))
     if gone:
         print("renamed, moved or gone (were Matching, check by hand): %d" % len(gone))
@@ -156,7 +161,7 @@ def self_test():
             out = subprocess.run([sys.executable, __file__, *paths], capture_output=True, text=True)
         printed = out.stdout.splitlines()
         # verify_change.sh fails on these lines
-        stops = any(line.startswith(("DROP", "LOST-MATCH")) for line in printed)
+        stops = any(line.startswith(("DROP", "LOST-MATCH", "LOST-COPY")) for line in printed)
         good = out.returncode == 0 and set(lines) <= set(printed) and stops == fails
         failed += not good
         print("ok  " if good else "FAIL", what, *([] if good else [out.stdout, out.stderr]))

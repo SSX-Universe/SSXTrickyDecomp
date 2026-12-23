@@ -43,6 +43,8 @@ A function matches when objdiff reports 100%, or when the only differences are:
     only one address, so the others are func_XXXXXXXX. One counts when the C++ unit that holds that address emits the
     class's __tf function and tools/type_info.py proves from retail's bytes that both are the same. claim_copy() stops
     the report if one address is ever claimed twice.
+  - a copy the compiler wrote: the same for the other functions that a header defines inline. tools/inline_copies.py
+    proves each one from the unit's own object and from its place among its neighbours; its docstring has the rule.
 
 Neither this nor objdiff sees a type-info function's table of bases, so those are also proved by tools/type_info.py.
 """
@@ -324,9 +326,9 @@ _claimed_copies = {}
 
 
 def claim_copy(address, unit):
-    """Notes that a unit's compiled code counts for a retail type-info copy. Each address may count only once."""
+    """Notes that a unit's compiled code counts for a further copy in retail. Each address may count only once."""
     if address in _claimed_copies:
-        raise SystemExit(f"type-info copy 0x{address:08X} is claimed twice: by {_claimed_copies[address]} and {unit}")
+        raise SystemExit(f"copy 0x{address:08X} is claimed twice: by {_claimed_copies[address]} and {unit}")
     _claimed_copies[address] = unit
 
 

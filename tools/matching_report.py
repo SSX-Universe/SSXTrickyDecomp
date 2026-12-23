@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_strings
 import match_rules
 import type_info
+import inline_copies
 import check_vtables
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,6 +37,7 @@ YAML = ROOT / "config" / "us" / "ssxdvd.yaml"
 OUTPUT = ROOT / "MATCHING.md"
 GRAPHIC = ROOT / "doc" / "progress.svg"
 PLACEHOLDER_DIR = "_Unknown/"
+COPIES = set()           # (unit, name) of the copies that tools/inline_copies.py proved
 
 
 def diff_unit(unit, tmp):
@@ -71,6 +73,7 @@ def collect(units):
         secs = check_strings.sections(str(ROOT / unit["base_path"])) if has_src else None
         right = {s["name"]: s for s in data.get("right", {}).get("symbols", []) if s.get("kind") == "SYMBOL_FUNCTION"}
         proved = type_info.check_unit(type_infos, data, ROOT / unit["base_path"]) if has_src else {}
+        copied = inline_copies.check_unit(type_infos, data, unit) if has_src else {}
         for left in data.get("left", {}).get("symbols", []):
             name = left.get("name")
             if left.get("kind") != "SYMBOL_FUNCTION" or not name or name.endswith(".NON_MATCHING"):
@@ -80,6 +83,11 @@ def collect(units):
             # check_func.py --unit only looks at functions the C++ defines (they have instructions)
             if name in proved and r is None and not proved[name]:          # a copy of a type-info function
                 match_rules.claim_copy(type_info.placeholder(name), unit["name"])
+                rows.append((unit["name"], name, left.get("demangled_name"), size, "Matching", 100.0))
+                continue
+            if name in copied:                                             # a copy the compiler wrote
+                match_rules.claim_copy(type_info.placeholder(name), unit["name"])
+                COPIES.add((unit["name"], name))
                 rows.append((unit["name"], name, left.get("demangled_name"), size, "Matching", 100.0))
                 continue
             if r is None or not r.get("instructions"):
@@ -147,6 +155,10 @@ def write_markdown(rows, kept, date, desc, output, unbuilt):
     L += [f"Of the matching functions, {len(made)} are type info: the compiler writes them from the class declarations, so "
           f"they aren't decompiled code. {copied} of those are further copies of a class's type-info function, counted by "
           "the rule in `tools/type_info.py`.", ""]
+    made = [r for r in rows if (r[0], r[1]) in COPIES]
+    L += [f"**Copies the compiler wrote:** another {len(made)} of the matching functions ({sum(r[3] for r in made):,} bytes) "
+          "are further copies of inline functions, which GCC writes into every object file that needs one. They come from "
+          "the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.", ""]
     L += [f"Code matched: {mb:,} of {tb:,} bytes ({mb / tb * 100:.2f}%).", ""]
     wrong, tables = check_vtables.summary(json.loads(OBJDIFF_JSON.read_text())["units"])
     if wrong:
@@ -191,7 +203,8 @@ def write_markdown(rows, kept, date, desc, output, unbuilt):
         if att:
             L += ["| Function | Status | Match % | Size |", "|---|---|---|---|"]
             for name, dem, size, status, mp in sorted(att, key=lambda x: (-x[4], x[0])):
-                L.append(f"| `{(dem or name).replace('|', chr(92) + '|')}` | {status} | {mp:.2f}% | {size} |")
+                label = status + (" (inline copy)" if (unit, name) in COPIES else "")
+                L.append(f"| `{(dem or name).replace('|', chr(92) + '|')}` | {label} | {mp:.2f}% | {size} |")
             L.append("")
     output.write_text("\n".join(L) + "\n")
     print(f"Wrote {output.name}: {mat} matching, {par} partial, {nst} not started")
