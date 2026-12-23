@@ -98,6 +98,8 @@ public:
     void func_00139D58(int left, int right);
     int func_00139AB8();
     float func_0013A0F0();
+    void func_00139F60(tComputerInput* input);
+    void func_0013A028(tComputerInput* input);
     void func_0013A220();
     void func_0013A2B0();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
@@ -259,6 +261,28 @@ void cComputer::func_00138628(tComputerInput* input)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001387E8__9cComputerP14tComputerInput);
+#ifdef SKIP_ASM
+void cComputer::func_001387E8(tComputerInput* input)
+{
+    tPathEventNode** events;
+    int mask = 0;
+    int count = Unknown57A4->getEventsInRange(Unknown340, Unknown344 + 50.0f, &events, &mask, 0);
+    for (int i = 0; i < count; i++) {
+        if (events[i]->Type == 25) {
+            if (mask & 0x2000000) {
+                if (~static_cast<t4Vector&>(Unknown150) < Unknown868 - 138.88889f) {
+                    input->Air.Unknown3 = 1;
+                }
+                input->Air.Unknown1 = 1;
+            }
+            break;
+        }
+    }
+    input->Air.Unknown17 = static_cast<int>(func_001372F8(Unknown360) * 31.0f);
+    input->Air.Unknown5 = static_cast<int>(Unknown888 * 31.0f);
+    input->Air.Unknown11 = static_cast<int>(Unknown88C * 31.0f);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001389C0__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
@@ -462,9 +486,30 @@ void cComputer::func_00139D58(int left, int right)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00139F60);
+INCLUDE_ASM("_Unknown/tu_00138210", func_00139F60__9cComputerP14tComputerInput);
+#ifdef SKIP_ASM
+void cComputer::func_00139F60(tComputerInput* input)
+{
+    float scale = Unknown86C == 1.0f ? 1.0f : Unknown86C / 2.211699f;
+    if (~static_cast<t4Vector&>(Unknown150) < 833.3333f) {
+        scale = 1.0f;
+    }
+    input->Air.Unknown11 = static_cast<int>(scale * 31.0f);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A028);
+INCLUDE_ASM("_Unknown/tu_00138210", func_0013A028__9cComputerP14tComputerInput);
+#ifdef SKIP_ASM
+void cComputer::func_0013A028(tComputerInput* input)
+{
+    float scale = Unknown86C == 1.0f ? 1.0f : Unknown86C / 2.211699f;
+    if (~static_cast<t4Vector&>(Unknown150) < 833.3333f) {
+        scale = 1.0f;
+    }
+    input->Air.Unknown11 = static_cast<int>(scale * 31.0f);
+    input->Air.Unknown3 = 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A0F0__9cComputer);
 

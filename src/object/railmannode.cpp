@@ -21,10 +21,10 @@ static inline bool isNodeType(const cBxTypeObjNode* node, int type) { return nod
 
 #ifdef SKIP_ASM
 // The texture a flip starts at: the one the script names, or a random one from first up (descriptive name).
-static inline int startTexture(int id, float first, float count)
+static inline int startTexture(int id, float first)
 {
     if (id < first) {
-        return EA::Math::floatToInt(EA::Math::fCeil(first + frand(count)));
+        return EA::Math::floatToInt(EA::Math::fCeil(frand(first, first + 8.0f)));
     }
     return id;
 }
@@ -240,15 +240,17 @@ void cTimerNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __9cRailNodeiP15tInstanceRecordP13tMakeRailData);
 #ifdef SKIP_ASM
-// 57.4%, see doc/problematic_functions.md
 cRailNode::cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* data) : cControllerNode(bucket, 9, inst)
 {
     StateRail = data->Rail;
     StateTime = EA::Math::floatToInt(data->Time * 60.0f);
-    StateEnable = data->Enable != 0;
-    Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
-    Instance->m_iFlags = (Instance->m_iFlags & ~0x20u) | 0x40;
-    if (StateEnable) {
+    unsigned int flags = Instance->m_iFlags;
+    flags = (flags & ~2u) | 4;
+    flags = (flags & ~0x20u) | 0x40;
+    bool enable = data->Enable != 0;
+    StateEnable = enable;
+    Instance->m_iFlags = flags;
+    if (enable) {
         func_001403C0();
     } else {
         func_00140400();
@@ -694,8 +696,8 @@ cUVScrollNode::cUVScrollNode(const int bucket, const int type, tInstanceRecord* 
     UVOffset.Unknown4 = 0;
     Unknown64 = 0;
     TimeOn = data->TimeOn;
-    TimeOff = data->TimeOff;
     StateUnknown08 = data->Unknown0C;
+    TimeOff = data->TimeOff;
     StateUnknown18 = 0;
     StateUnknown1C = 1;
     StateUnknown20 = 30;
@@ -733,13 +735,15 @@ INCLUDE_ASM("object/railmannode", func_001421A8__13cUVScrollNode);
 #ifdef SKIP_ASM
 void cUVScrollNode::func_001421A8()
 {
-    ScrollU = Unknown50->ScrollU;
-    ScrollV = Unknown50->ScrollV;
-    TimeOn = Unknown50->TimeOn;
-    TimeOff = Unknown50->TimeOff;
+    tMakeUVScrollData* data = Unknown50;
+    ScrollU = data->ScrollU;
+    ScrollV = data->ScrollV;
+    TimeOn = data->TimeOn;
+    TimeOff = data->TimeOff;
+    tModelRecord* model = Instance->m_Model;
+    tModelMesh* mesh = model->m_Meshes;
     Unknown64 = 0;
-    tModelMesh* mesh = Instance->m_Model->m_Meshes;
-    for (int i = 0; i < Instance->m_Model->m_iNumMeshes; i++, mesh++) {
+    for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
         if (mesh->Data) {
             Unknown64 += mesh->Data->Unknown20;
         }
@@ -981,19 +985,18 @@ void cTexFlip::func_00142DA8()
 
 INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData);
 #ifdef SKIP_ASM
-// 70.9%, see doc/problematic_functions.md
 cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data)
     : cControllerNode(bucket, 0xB, inst)
 {
     StateUnknown10 = 0;
     StateUnknown0C = EA::Math::floatToInt(data->Unknown18 * 60.0f);
-    Unknown2D0 = 1;
     StateUnknown14 = data->Unknown14 * (1.0f / 60.0f);
+    Unknown2D0 = 1;
     StateUnknown20 = data->Unknown10;
     StateUnknown08 = data->Unknown1C;
-    StateUnknown24 = 30;
     StateUnknown18 = StateUnknown14;
-    StateUnknown1C = startTexture(data->StartId, StateUnknown10, 8.0f);
+    StateUnknown24 = 30;
+    StateUnknown1C = startTexture(data->StartId, StateUnknown10);
     if (data->StartId == -2.0f) {
         StateUnknown28 = 1;
     } else {
@@ -1550,11 +1553,11 @@ cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, tInstanceRecord* in
 {
     cUVScrollTexFlipNodeState* state = this;
     state->StateUnknown08 = data->Unknown2C;
-    state->StateUnknown0C = data->Unknown30;
     state->StateUnknown1C = data->Unknown28 * (1.0f / 60.0f);
-    state->StateUnknown14 = 0.0f;
     state->StateUnknown18 = state->StateUnknown1C;
-    state->StateUnknown10 = startTexture(data->StartId, state->StateUnknown14, 8.0f);
+    state->StateUnknown14 = 0.0f;
+    state->StateUnknown0C = data->Unknown30;
+    state->StateUnknown10 = startTexture(data->StartId, state->StateUnknown14);
     if (data->StartId == -2.0f) {
         state->StateUnknown20 = 1;
     } else {
@@ -1678,6 +1681,22 @@ void cMeshAnimNode::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("object/railmannode", __17cTrickTriggerNodeiP15tInstanceRecordP21tMakeTrickTriggerDataP8cBoarder);
+#ifdef SKIP_ASM
+cTrickTriggerNode::cTrickTriggerNode(const int bucket, tInstanceRecord* inst, tMakeTrickTriggerData* data,
+                                     cBoarder* rider)
+    : cControllerNode(bucket, 0x15, inst)
+{
+    StateUnknown08 = data->Unknown0C;
+    StateUnknown0C = data->Unknown10;
+    StateUnknown1C = EA::Math::floatToInt(data->Time * 60.0f);
+    Unknown4C = rider;
+    StateUnknown14 = rider->Unknown460;
+    Unknown50.setOwner(this);
+    StateUnknown10 = rider->Unknown5820.UnknownF0;
+    Unknown50.func_00150818(&Instance->m_fvMin, &Instance->m_fvMax);
+    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown50);
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __17cTrickTriggerNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
