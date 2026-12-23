@@ -164,6 +164,10 @@ struct __attribute__((aligned(16))) t4Vector : t4vect {
     }
 };
 
+// The x, y and z of a vector, in place (descriptive name). Retail reads them one by one through a kept address; our
+// compiler does that when an inline function returns the reference, but not with a cast in place.
+inline const t3Vector& asVector3(const t4Vector& v) { return reinterpret_cast<const t3Vector&>(v); }
+
 inline t3Vector& t3Vector::operator=(const t4Vector& v)
 {
     Vector.X = v.Vector.X;

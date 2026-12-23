@@ -51,14 +51,6 @@ void func_002334B0(cBXAudio* audio); // unnamed
 void func_00230D78(cBXAudio* audio); // unnamed
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
 
-#ifdef SKIP_ASM
-// Descriptive name: the x, y and z of a t4Vector.
-static inline const t3Vector& asVector3(const t4Vector& v)
-{
-    return reinterpret_cast<const t3Vector&>(v);
-}
-#endif
-
 INCLUDE_ASM("sound/bxaudio", SSXAUDIO_Init__Fi);
 #ifdef SKIP_ASM
 void SSXAUDIO_Init(int mode)
