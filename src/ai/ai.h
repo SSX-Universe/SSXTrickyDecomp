@@ -16,6 +16,7 @@ class cPS2GraphicsMan;
 #include "bx/appman.h"
 #include "main/gamedata.h"
 #include "ui/overlayman.h"
+#include "_Unknown/tu_00203E98.h"
 #include "ai/boarderstate.h"
 #include "intersect/worldboarder.h"
 
@@ -332,13 +333,6 @@ public:
 
     /* 0x838 */ char Unknown838[0x28]; // cPlayerState follows at 0x860
 };
-// One of the pair of timers at 0x79C of the rider (0x10 bytes or more).
-class cAIUnknown79CTimer {
-public:
-    void func_00203E98(int value);
-
-    /* 0x00 */ char Unknown00[0x10];
-};
 // A pair of timers the rider keeps at 0x79C (the size of the object isn't known beyond them).
 class cAIUnknown79C {
 public:
@@ -348,13 +342,6 @@ public:
 
     /* 0x00 */ cAIUnknown79CTimer First;
     /* 0x10 */ cAIUnknown79CTimer Second;
-};
-// What a rider keeps at 0x4838 (unnamed, 0xF28 bytes up to the matrix at 0x5760).
-class cAIUnknown4838 {
-public:
-    ~cAIUnknown4838();
-
-    /* 0x000 */ char Unknown000[0xF28];
 };
 // What a rider keeps at 0x57B0 (unnamed; its size isn't known, 0x70 bytes reach the next one).
 class cAIUnknown57B0 {
