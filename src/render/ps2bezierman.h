@@ -5,11 +5,11 @@
 #include "math/vector.h"
 #include "math/matrix.h"
 
-struct tPatchRecord;
 struct tPatchCacheRef;
 class cPS2GraphicsMan;
 
-// A patch of the course (SSX 3's name; the member names with a prefix are SSX 3's too). Size 0x1C0.
+// A patch of the course (SSX 3's name; the member names with a prefix are SSX 3's too). ai/airefman.h's tAIUnknownRef1C0
+// is the same record. Size 0x1C0.
 struct tPatchRecord {
     /* 0x000 */ float m_fMapScale[4]; // its part of the light map: the start (0, 1) and the size (2)
     /* 0x010 */ char Unknown010[0x140]; // the VIF data the patch programs run on starts at 0
