@@ -341,12 +341,12 @@ void cBxCamera::func_00173EB8()
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00173F60__9cBxCamerai);
 #ifdef SKIP_ASM
-// 70.8%, see doc/problematic_functions.md
 // The index of a target's rider.
 int cBxCamera::func_00173F60(int target)
 {
+    const tCamTarget& entry = Unknown4E8[target]; // looked up once, before the search: the match needs it
     for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
-        if (Unknown4E8[target].Boarder == D_00337C58->Unknown730->func_001814A8(i)) {
+        if (entry.Boarder == D_00337C58->Unknown730->func_001814A8(i)) {
             return i;
         }
     }
