@@ -34,7 +34,7 @@ extern int D_0032CA4C;
 void func_00174C30();
 // The camera's saved offsets and rider.
 void func_00178968(float* a, float* b, float* c, float* d, int* rider);
-void func_00178A28(int rider, int arg, float a, float b, float c, float d);
+void func_00178A28(float a, float b, float c, float d, int rider, int arg);
 
 INCLUDE_ASM("replay/replay", isPauseAI__C7cReplay);
 #ifdef SKIP_ASM
@@ -341,7 +341,7 @@ void cReplay::func_00190878(int arg)
             float a, b, c, d;
             int unused;
             func_00178968(&a, &b, &c, &d, &unused);
-            func_00178A28(rider->Unknown460, 0, a, b, c, d);
+            func_00178A28(a, b, c, d, rider->Unknown460, 0);
             func_001786D0(7);
         } else {
             Unknown5C[Unknown24].func_001952D8(Unknown34);
@@ -384,7 +384,7 @@ void cReplay::func_00190878(int arg)
                 float a, b, c, d;
                 int index;
                 func_00178968(&a, &b, &c, &d, &index);
-                func_00178A28(rider->Unknown460, 0, a, b, c, d);
+                func_00178A28(a, b, c, d, rider->Unknown460, 0);
             } else {
                 State = 3;
             }
@@ -2953,7 +2953,7 @@ void cUnknown194D18::func_001953C8()
         entry = &Entries[Current];
     }
     func_001786D0(entry->Mode);
-    func_00178A28(entry->Rider, 1, entry->Unknown00, entry->Unknown04, entry->Unknown08, entry->Unknown0C);
+    func_00178A28(entry->Unknown00, entry->Unknown04, entry->Unknown08, entry->Unknown0C, entry->Rider, 1);
 }
 #endif
 

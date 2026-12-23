@@ -164,7 +164,7 @@ void func_001785C0(int on, int player)
         if (player >= ai->Unknown7C + ai->Unknown84) {
             player = 0;
         }
-        func_00178A28(ai->Unknown8C[player]->Unknown0->Unknown460, 0, 0.0f, 0.0f, 10.0f, 1.0f);
+        func_00178A28(0.0f, 0.0f, 10.0f, 1.0f, ai->Unknown8C[player]->Unknown0->Unknown460, 0);
         func_001786D0(7);
     }
 }
@@ -232,9 +232,9 @@ void func_00178968(float* a, float* b, float* c, float* d, int* rider)
 }
 #endif
 
-INCLUDE_ASM("camera/camcontrol", func_00178A28__Fiiffff);
+INCLUDE_ASM("camera/camcontrol", func_00178A28__Fffffii);
 #ifdef SKIP_ASM
-void func_00178A28(int rider, int update, float a, float b, float c, float d)
+void func_00178A28(float a, float b, float c, float d, int rider, int update)
 {
     CamCamera camera("replay cam");
     tCamData* data = camera.func_0016DDA8();
@@ -271,7 +271,6 @@ void func_00178A28(int rider, int update, float a, float b, float c, float d)
 
 INCLUDE_ASM("camera/camcontrol", func_00178BE8__Fif);
 #ifdef SKIP_ASM
-// 96.5%, see doc/problematic_functions.md
 void func_00178BE8(int command, float scale)
 {
     float angle = scale * 0.034906585f;
@@ -326,7 +325,7 @@ void func_00178BE8(int command, float scale)
         break;
     }
     func_001741D0(a, 0.0f);
-    func_00178A28(rider, 0, a, b, c, d);
+    func_00178A28(a, b, c, d, rider, 0);
 }
 #endif
 

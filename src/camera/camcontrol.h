@@ -20,7 +20,7 @@ extern void* D_00336698;
 // The four values and the rider of the replay camera (unnamed): read them, set them, and step one of them.
 void func_00178680(int); // the argument is not read; both calls (in func_001EB6D0) pass 1
 void func_00178968(float* a, float* b, float* c, float* d, int* rider);
-void func_00178A28(int rider, int update, float a, float b, float c, float d);
+void func_00178A28(float a, float b, float c, float d, int rider, int update);
 void func_00178BE8(int command, float scale);
 
 void func_00179068(void** file);
