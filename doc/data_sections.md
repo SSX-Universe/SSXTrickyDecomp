@@ -128,8 +128,8 @@ constructor (`D_0037AB50`).
 
 **What can.** A named `const` table, one the C++ declares `extern` and reads. Define it outside `SKIP_ASM`, in place
 of its `INCLUDE_RODATA` line (GCC emits variables and file-scope asm in source order), with `extern const`, below the
-functions that read it where possible so that GCC doesn't fold its values into them. A table that `.data` or
-`.rodata` disagree on is the sign of a missing `const` (`const char* const x[]` for a pointer table).
+functions that read it where possible so that GCC doesn't fold its values into them. Without the `const` the table lands in
+`.data` and every address after it moves (a pointer table is `const char* const x[]`).
 
 - **The symbol often holds more than the table**: strings nothing labels follow it. Add a label at the table's end
   (rounded to 8) in `config/us/rodata_labels.txt` and `INCLUDE_RODATA` the rest.
