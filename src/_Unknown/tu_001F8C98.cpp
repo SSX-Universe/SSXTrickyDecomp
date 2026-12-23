@@ -20,7 +20,7 @@ struct tUnknown340A20 {
 };
 extern tUnknown33F3B8 D_0033F3B8[];
 extern tUnknown340A20 D_00340A20[30];
-tOverlayRecord D_003D2060; // the picture a negative index gives
+static tOverlayRecord D_003D2060; // the picture a negative index gives
 
 void func_001F9CA0(void* pictures, int file, int async);
 int func_001F9D28(void* pictures);
@@ -709,6 +709,6 @@ void cUnknown1F8C98::func_001F9F38()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001F8C98", _GLOBAL_$I$D_003D2060);
+INCLUDE_ASM("_Unknown/tu_001F8C98", _GLOBAL_$I$func_001F8C98__14cUnknown1F8C98Pv);
 
 INCLUDE_ASM("_Unknown/tu_001F8C98", func_001FA0C8);

@@ -9,8 +9,6 @@ public:
     cCourseResolve() {}
 };
 
-inline void* operator new(unsigned int, void* where) { return where; }
-
 // One course's entry in the table at D_003880C0 (0x30 bytes, ended by an entry whose Count is -1): the ids of
 // the files it loads.
 struct tCourseEntry {
@@ -23,6 +21,17 @@ extern tCourseEntry D_003880C0[];
 // The global at D_00337CE8 (unnamed class): ten resolvers and the slots of the files loaded into them.
 class cCourseResolveUnknown {
 public:
+    // Constructs the ten resolvers, counts the courses and clears the slots.
+    cCourseResolveUnknown()
+    {
+        NumCourses = 0;
+        for (tCourseEntry* entry = D_003880C0; entry->Count != -1; entry++) {
+            NumCourses++;
+        }
+        for (int i = 0; i < 12; i++) {
+            Slots[i] = -1;
+        }
+    }
     ~cCourseResolveUnknown();
     void func_001859C0();
     void func_00185A28();

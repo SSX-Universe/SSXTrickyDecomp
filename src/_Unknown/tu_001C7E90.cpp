@@ -242,21 +242,9 @@ void cPlayerShadow::LockShadowTexture()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8CD0__Fv);
+INCLUDE_ASM("_Unknown/tu_001C7E90", _GLOBAL_$I$CalculateShadowProjection__13cPlayerShadowRC8t3VectorT1T1PC8t4MatrixPC8t4Vector);
 #ifdef SKIP_ASM
-// Sets three vectors (unnamed globals).
-void func_001C8CD0()
-{
-    D_003D0D90.Vector.X = 1.0f;
-    D_003D0D90.Vector.Y = 0.0758f;
-    D_003D0D90.Vector.Z = 0.002f;
-    D_003D0D80.Vector.X = 1.0f;
-    D_003D0D80.Vector.Y = 0.4746f;
-    D_003D0D80.Vector.Z = 0.0f;
-    D_003D0D70.Vector.X = 1.0f;
-    D_003D0D70.Vector.Y = 0.9645f;
-    D_003D0D70.Vector.Z = 0.0f;
-}
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8D50);

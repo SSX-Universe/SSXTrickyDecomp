@@ -754,26 +754,9 @@ int cCrowdSys::func_002213F8(int instance)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", func_00221428__Fv);
+INCLUDE_ASM("sound/crowdsys", _GLOBAL_$I$__14tCrowdFileList);
 #ifdef SKIP_ASM
-// The static initialiser of three t3Vector globals (the same three as banksys's func_0020CDB0), listed in the
-// constructor table.
-extern t3Vector D_003D2A38;
-extern t3Vector D_003D2A48;
-extern t3Vector D_003D2A58;
-
-void func_00221428()
-{
-    D_003D2A58.Vector.X = 1.0f;
-    D_003D2A58.Vector.Y = 0.0758f;
-    D_003D2A58.Vector.Z = 0.002f;
-    D_003D2A48.Vector.X = 1.0f;
-    D_003D2A48.Vector.Y = 0.4746f;
-    D_003D2A48.Vector.Z = 0.0f;
-    D_003D2A38.Vector.X = 1.0f;
-    D_003D2A38.Vector.Y = 0.9645f;
-    D_003D2A38.Vector.Z = 0.0f;
-}
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("sound/crowdsys", BANKMONITOR_DestroyAll__9cCrowdSysPM11cControllerFP11cControllerP20cBankMonitorInstancef_v);

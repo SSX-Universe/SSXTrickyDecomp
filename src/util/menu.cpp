@@ -18,12 +18,6 @@ int func_002FD260(const char* text); // the length of a text
 
 void drawBox(tRect rect, tRGB colour, int);
 
-extern const tRGB D_003CDE38; // the text of a locked item
-extern const tRGB D_003CDE48; // the text of the focused item
-extern const tRGB D_003CDE58; // the text of the other items
-extern const tRGB D_003CDE68; // the box of a locked item
-extern const tRGB D_003CDE78; // the box of the focused item
-extern const tRGB D_003CDE88; // the box of the other items
 extern const char* D_0038A088[3]; // "Red", "Green", "Blue"
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -1744,6 +1738,17 @@ void drawBox(tRect rect, tRGB colour, int)
 }
 #endif
 
+#ifdef SKIP_ASM
+// The menu system instance and the menu's six colours, built by the unit's static initialiser.
+cMenuSys D_00337E08;
+static const tRGB D_003CDE88 = tRGB(0.0f, 0.0f, 0.459f);       // the box of the other items
+static const tRGB D_003CDE78 = tRGB(1.0f, 1.0f, 0.0f);         // the box of the focused item
+static const tRGB D_003CDE68 = tRGB(0.6273f, 0.6258f, 1.0f);   // the box of a locked item
+static const tRGB D_003CDE58 = tRGB(1.0f, 1.0f, 0.0f);         // the text of the other items
+static const tRGB D_003CDE48 = tRGB(0.0f, 0.0f, 1.0f);         // the text of the focused item
+static const tRGB D_003CDE38 = tRGB(0.0f, 0.0f, 0.0199f);      // the text of a locked item
+#endif
+
 INCLUDE_ASM("util/menu", renderUpArrow__5cMenuRC5tRect);
 #ifdef SKIP_ASM
 void cMenu::renderUpArrow(const tRect& rect)
@@ -1965,16 +1970,6 @@ void cRGBTitleMenuItem::render(tRect rect)
 INCLUDE_ASM("util/menu", _GLOBAL_$D$_$_9cMenuItem);
 
 INCLUDE_ASM("util/menu", _GLOBAL_$I$_$_9cMenuItem);
-#ifdef SKIP_ASM
-// The menu system instance and the menu's six colours, built by the static initialiser above.
-cMenuSys D_00337E08;
-const tRGB D_003CDE88 = tRGB(0.0f, 0.0f, 0.459f);
-const tRGB D_003CDE78 = tRGB(1.0f, 1.0f, 0.0f);
-const tRGB D_003CDE68 = tRGB(0.6273f, 0.6258f, 1.0f);
-const tRGB D_003CDE58 = tRGB(1.0f, 1.0f, 0.0f);
-const tRGB D_003CDE48 = tRGB(0.0f, 0.0f, 1.0f);
-const tRGB D_003CDE38 = tRGB(0.0f, 0.0f, 0.0199f);
-#endif
 
 INCLUDE_ASM("util/menu", func_0018DF38__14cUnknown337FE8RC5tRect);
 

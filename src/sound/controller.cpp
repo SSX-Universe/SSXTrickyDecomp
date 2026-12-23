@@ -93,25 +93,9 @@ void cController::Update(float time)
 }
 #endif
 
-INCLUDE_ASM("sound/controller", func_0021EBD8__Fv);
+INCLUDE_ASM("sound/controller", _GLOBAL_$I$__11cControllerii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// The static initialiser of three t3Vector globals, with the values of crowdsys's func_00221428.
-extern t3Vector D_003D2A08;
-extern t3Vector D_003D2A18;
-extern t3Vector D_003D2A28;
-
-void func_0021EBD8()
-{
-    D_003D2A28.Vector.X = 1.0f;
-    D_003D2A28.Vector.Y = 0.0758f;
-    D_003D2A28.Vector.Z = 0.002f;
-    D_003D2A18.Vector.X = 1.0f;
-    D_003D2A18.Vector.Y = 0.4746f;
-    D_003D2A18.Vector.Z = 0.0f;
-    D_003D2A08.Vector.X = 1.0f;
-    D_003D2A08.Vector.Y = 0.9645f;
-    D_003D2A08.Vector.Z = 0.0f;
-}
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_RODATA("sound/controller", _vt$11cController);
