@@ -6,6 +6,7 @@
 #include "realmem.h"
 #include "string.h"
 #include "main/gamedata.h"
+#include "math/eamath.h"
 #include "ui/overlayman_callees.h"
 #include <stdio.h>
 #include "bx/bxutil.h"
@@ -985,12 +986,13 @@ int c1PFELoad::unknownSlot10()
 
 INCLUDE_ASM("main/loadmodules", func_0024A188__9c1PFELoad);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
 void c1PFELoad::func_0024A188()
 {
     int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
-    tAIUnknown3294* record = getRecord(0);
-    switch (getMode(&D_0032B390.Roster)) {
+    const tAIUnknownRoster* roster = &D_0032B390.Roster;
+    tAIUnknown3264* results = reinterpret_cast<tAIUnknown3264*>(D_0032B390.Unknown3264);
+    tAIUnknown3294* record = results->getRecord(D_0032B390.func_00166598(0));
+    switch (roster->Unknown320) {
     case 1:
         func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE7D));
         break;
@@ -1046,9 +1048,9 @@ void c1PFELoad::func_0024A188()
     func_0017CE70(Texts[17], "%d", record->Unknown1C);
     func_0017CE70(Texts[18], "%d", record->Unknown10);
     func_0017CE70(Texts[19], "%d", record->Unknown14);
-    func_00243B88(static_cast<int>(record->Unknown5C * 100.0f), Texts[20]);
-    func_00243B88(static_cast<int>(record->Unknown60 * 100.0f), Texts[21]);
-    func_00243B88(static_cast<int>(record->Unknown64 * 100.0f), Texts[22]);
+    func_00243B88(EA::Math::floatToInt(record->Unknown5C * 100.0f), Texts[20]);
+    func_00243B88(EA::Math::floatToInt(record->Unknown60 * 100.0f), Texts[21]);
+    func_00243B88(EA::Math::floatToInt(record->Unknown64 * 100.0f), Texts[22]);
     Unknown40C.func_001F11C0(1, 1, 1, 0, 0, func_0017CC48(Texts[0]));
     Unknown40C.func_001F11C0(2, 2, 1, 0, 0, func_0017CC48(Texts[1]));
     Unknown40C.func_001F11C0(3, 3, 1, 0, 0, func_0017CC48(Texts[2]));
@@ -1184,14 +1186,14 @@ int c2PFELoad::unknownSlot3()
 
 INCLUDE_ASM("main/loadmodules", func_0024BBD0__9c2PFELoad);
 #ifdef SKIP_ASM
-// 93.1%, see doc/problematic_functions.md
 void c2PFELoad::func_0024BBD0()
 {
     int rider0 = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
     int rider1 = D_0032B390.func_00164330(D_0032B390.func_00166580(1));
+    const tAIUnknownRoster* roster = &D_0032B390.Roster;
     tAIUnknown3294* record0 = getRecord(0);
     tAIUnknown3294* record1 = getRecord(1);
-    switch (getMode(&D_0032B390.Roster)) {
+    switch (roster->Unknown320) {
     case 1:
         func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE7D));
         break;
@@ -1243,9 +1245,9 @@ void c2PFELoad::func_0024BBD0()
     func_0017CE70(Texts[17], "%d", record0->Unknown1C);
     func_0017CE70(Texts[18], "%d", record0->Unknown10);
     func_0017CE70(Texts[19], "%d", record0->Unknown14);
-    func_00243B88(static_cast<int>(record0->Unknown5C * 100.0f), Texts[20]);
-    func_00243B88(static_cast<int>(record0->Unknown60 * 100.0f), Texts[21]);
-    func_00243B88(static_cast<int>(record0->Unknown64 * 100.0f), Texts[22]);
+    func_00243B88(EA::Math::floatToInt(record0->Unknown5C * 100.0f), Texts[20]);
+    func_00243B88(EA::Math::floatToInt(record0->Unknown60 * 100.0f), Texts[21]);
+    func_00243B88(EA::Math::floatToInt(record0->Unknown64 * 100.0f), Texts[22]);
     func_0017CCB8(Texts[23], getRiderName(rider1));
     func_0017CC80(Texts[24], D_0032B390.func_00164808(D_0032B390.func_00166580(1)));
     int level1 = getLevel(1);
@@ -1258,9 +1260,9 @@ void c2PFELoad::func_0024BBD0()
     func_0017CE70(Texts[27], "%d", record1->Unknown1C);
     func_0017CE70(Texts[28], "%d", record1->Unknown10);
     func_0017CE70(Texts[29], "%d", record1->Unknown14);
-    func_00243B88(static_cast<int>(record1->Unknown5C * 100.0f), Texts[30]);
-    func_00243B88(static_cast<int>(record1->Unknown60 * 100.0f), Texts[31]);
-    func_00243B88(static_cast<int>(record1->Unknown64 * 100.0f), Texts[32]);
+    func_00243B88(EA::Math::floatToInt(record1->Unknown5C * 100.0f), Texts[30]);
+    func_00243B88(EA::Math::floatToInt(record1->Unknown60 * 100.0f), Texts[31]);
+    func_00243B88(EA::Math::floatToInt(record1->Unknown64 * 100.0f), Texts[32]);
 }
 #endif
 
