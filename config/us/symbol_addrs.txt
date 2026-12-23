@@ -1793,6 +1793,7 @@ OnUpdate__17cPreLessonHandlerR3cAI = 0x0014ED38; // type:func
 OnGainState__17cEndLessonHandlerR3cAI = 0x0014ED40; //type:func
 OnUpdate__17cEndLessonHandlerR3cAI = 0x0014ED68; //type:func
 func_0014ED88__10cLessonMani = 0x0014ED88; //type:func
+_GLOBAL_$I$_$_10cLessonMan = 0x0014EDB0; //type:func
 func_0014EED0__FPvffiff = 0x0014EED0; //type:func
 func_0014F2F0__Fv = 0x0014F2F0; // type:func
 func_0014F348__Fv = 0x0014F348; // type:func

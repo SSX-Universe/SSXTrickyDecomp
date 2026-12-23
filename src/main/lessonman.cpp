@@ -20,6 +20,16 @@
 #include <stdio.h>
 
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+
+// Four more colours the file makes (unused in the code here; descriptive names).
+static tRGB LessonMagenta = tRGB(1.0f, 0.0f, 1.0f);
+static tRGB LessonPurple = tRGB(0.5f, 0.0f, 0.5f);
+static tRGB LessonBlue = tRGB(0.0f, 0.0f, 1.0f);
+static tRGB LessonDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
+
+#include "ui/overlaydefaults.h"
+
 extern const char D_0031DF38[];
 extern cMenuSys D_00337E08;
 extern const char D_0036E3E0[];
@@ -1160,7 +1170,7 @@ const unsigned short* cLessonMan::func_0014ED88(int id)
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014EDB0);
+INCLUDE_ASM("main/lessonman", _GLOBAL_$I$_$_10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", func_0014EED0__FPvffiff);
 #ifdef SKIP_ASM
