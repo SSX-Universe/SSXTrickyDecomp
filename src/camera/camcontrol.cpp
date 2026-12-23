@@ -4,15 +4,26 @@
 #include "ui/overlayman.h"
 #include "util/menu.h"
 #include "stdio.h"
+#ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
+#endif
 
 extern int D_0032DE88;
+extern int D_00337778;
 extern int D_0033777C;
 extern int D_00337780;
 extern cBxCamera* D_00337788[];
 extern int D_00337770;
 extern int D_00337774;
-extern cBxCamera D_003368B0;
 extern cMenuSys D_00337E08;
+
+#ifdef SKIP_ASM
+CamAnimation D_003366A0[8]; // of the riders a camera scene places
+cBxCamera D_003368B0;
+#else
+extern cBxCamera D_003368B0;
+#endif
 
 // A name for each camera mode, ended by mode 13.
 struct tCameraModeName {
@@ -24,6 +35,7 @@ extern tCameraModeName D_00336608[];
 float func_001741D0(float angle, float centre);
 extern int D_003368A0;
 
+void func_001782D0();
 void func_001783E8();
 const char* func_00178330();
 const char* func_00178310();
@@ -31,6 +43,20 @@ const char* func_00178320();
 void func_001786D0(int value);
 
 INCLUDE_ASM("camera/camcontrol", __11cCamControli);
+#ifdef SKIP_ASM
+// 96.2%, see doc/problematic_functions.md
+cCamControl::cCamControl(int bucket) : cBxObjNode(bucket)
+{
+    D_003368B0.func_00173A88();
+    D_00337778 = 1;
+    D_00337780 = 0;
+    D_0033777C = 1;
+    func_001782D0();
+    D_003368A0 = 7;
+    D_00337774 = 0;
+    D_00337770 = 0;
+}
+#endif
 
 INCLUDE_ASM("camera/camcontrol", _$_11cCamControl);
 #ifdef SKIP_ASM
@@ -334,14 +360,32 @@ void cCamControl::func_0017DF00()
 {
 }
 
-INCLUDE_ASM("camera/camcontrol", func_00178DC8);
+INCLUDE_ASM("camera/camcontrol", _GLOBAL_$D$D_003366A0);
 
-INCLUDE_ASM("camera/camcontrol", func_00178E40);
+INCLUDE_ASM("camera/camcontrol", _GLOBAL_$I$D_003366A0);
 
-INCLUDE_ASM("camera/camcontrol", func_00178F20);
+INCLUDE_ASM("camera/camcontrol", func_00178F20__Fv);
+#ifdef SKIP_ASM
+int func_00178F20()
+{
+    return D_00337770;
+}
+#endif
 
-INCLUDE_ASM("camera/camcontrol", func_00178F30);
+INCLUDE_ASM("camera/camcontrol", func_00178F30__Fv);
+#ifdef SKIP_ASM
+cBxCamera* func_00178F30()
+{
+    return &D_003368B0;
+}
+#endif
 
-INCLUDE_ASM("camera/camcontrol", func_00178F40);
+INCLUDE_ASM("camera/camcontrol", func_00178F40__Fv);
+#ifdef SKIP_ASM
+int func_00178F40()
+{
+    return D_00337774;
+}
+#endif
 
 INCLUDE_ASM("camera/camcontrol", __tf11cCamControl);

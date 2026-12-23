@@ -7,6 +7,34 @@ extern int D_00337C08[16];          // the pad's bit for each of cPadDevice's bu
 extern unsigned char D_00337C50[6]; // the order of the motor bytes
 
 INCLUDE_ASM("_Unknown/tu_0017AD10", __10cPS2Deviceiiii);
+#ifdef SKIP_ASM
+// 93.9%, see doc/problematic_functions.md
+cPS2Device::cPS2Device(int port, int slot, int a, int b)
+{
+    Port = port;
+    Slot = slot;
+    Unknown58 = a;
+    Unknown5C = b;
+    MotorsChanged = 1;
+    Unknown18 = 32768.0f;
+    Unknown04 = 0;
+    Unknown44 = 0;
+    Unknown48 = 1;
+    Unknown4C = 0;
+    Unknown50 = 0;
+    Unknown54 = 0;
+    State = 0;
+    Unknown64 = 0;
+    SmallMotorFrames = -1;
+    LargeMotorFrames = -1;
+    Unknown10 = 0;
+    Unknown0C = 0;
+    Unknown14 = 32768.0f;
+    Unknown30 = -1;
+    Unknown2C = 0;
+    Unknown34 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0017AD10", _$_10cPS2Device);
 #ifdef SKIP_ASM

@@ -8,6 +8,12 @@
 // (0x270, GCC 2.x layout; the object is 0x274 bytes). Only the members used by decompiled code are declared.
 class cInput {
 public:
+    // One of the 16 entries at 0x14C (descriptive name).
+    struct tAxis {
+        int Flags;
+        int Inverted;
+    };
+
     // Virtual slots in the order of the retail vtable; each takes an index into the tables.
     virtual int func_00179860(int index);
     virtual int func_00179890(int index);
@@ -24,14 +30,17 @@ public:
     void func_00179818(int index, unsigned int value, int others);
     void func_00179838(int index, int flags, int inverted);
     void func_00179850(int index, int value);
+    void func_0017A290(unsigned int* values, int* masks, tAxis* axes);
+    int func_0017A358(int index);
+    unsigned int func_0017A368(int index);
+    cPadDevice* func_0017A378();
+    void func_0017A380();
+    int func_0017A390();
 
     /* 0x000 */ cPadDevice* Pad;
     /* 0x004 */ unsigned int Values[41]; // -1: unused
     /* 0x0A8 */ int Masks[41];
-    /* 0x14C */ struct {
-        int Flags;
-        int Inverted;
-    } Axes[16];
+    /* 0x14C */ tAxis Axes[16];
     /* 0x1CC */ int Unknown1CC[41];
     /* 0x270 */ // vtable pointer
 };

@@ -3,6 +3,7 @@
 #include "filesys.h"
 #include "realmem.h"
 #include "stdio.h"
+#include "string.h"
 
 // C string functions (unnamed).
 int func_002FD260(const char* text);
@@ -318,20 +319,68 @@ int cInputParserUnknown::func_0017A1A8()
 #endif
 
 INCLUDE_ASM("input/input", func_0017A208__19cInputParserUnknown);
+#ifdef SKIP_ASM
+// Moves to the start of the next line; whether any text is left.
+int cInputParserUnknown::func_0017A208()
+{
+    if (Remaining <= 0) {
+        return 0;
+    }
+    while (*Text != 0 && *Text != '\n' && Remaining > 0) {
+        Remaining--;
+        Text++;
+    }
+    if (*Text != 0) {
+        Remaining--;
+        Text++;
+    }
+    return Remaining > 0;
+}
+#endif
 
 INCLUDE_ASM("input/input", func_0017A290__FP16cLessonRiderLinkP12tLessonBlockT1P17tLessonShortBlock);
 
 INCLUDE_ASM("input/input", func_0017A2F8__FP16cLessonRiderLinkP12tLessonBlockT1P17tLessonShortBlock);
 
-INCLUDE_ASM("input/input", func_0017A358);
+INCLUDE_ASM("input/input", func_0017A358__6cInputi);
+#ifdef SKIP_ASM
+int cInput::func_0017A358(int index)
+{
+    return Unknown1CC[index];
+}
+#endif
 
-INCLUDE_ASM("input/input", func_0017A368);
+INCLUDE_ASM("input/input", func_0017A368__6cInputi);
+#ifdef SKIP_ASM
+unsigned int cInput::func_0017A368(int index)
+{
+    return Values[index];
+}
+#endif
 
-INCLUDE_ASM("input/input", func_0017A378);
+INCLUDE_ASM("input/input", func_0017A378__6cInput);
+#ifdef SKIP_ASM
+cPadDevice* cInput::func_0017A378()
+{
+    return Pad;
+}
+#endif
 
-INCLUDE_ASM("input/input", func_0017A380);
+INCLUDE_ASM("input/input", func_0017A380__6cInput);
+#ifdef SKIP_ASM
+void cInput::func_0017A380()
+{
+    Pad->Unknown2C = 0;
+}
+#endif
 
-INCLUDE_ASM("input/input", func_0017A390);
+INCLUDE_ASM("input/input", func_0017A390__6cInput);
+#ifdef SKIP_ASM
+int cInput::func_0017A390()
+{
+    return Pad->Unknown2C;
+}
+#endif
 
 INCLUDE_ASM("input/input", __tf6cInput);
 
