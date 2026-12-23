@@ -4716,7 +4716,7 @@ void cSaveOverlay::func_001B8658(const tARGB& colour, float x, float y, float wi
 
 INCLUDE_ASM("ui/overlayman", func_001D22C8__12cSaveOverlay);
 #ifdef SKIP_ASM
-// 80.1%, see doc/problematic_functions.md
+// 83.2%, see doc/problematic_functions.md
 void cSaveOverlay::func_001D22C8()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
@@ -4740,10 +4740,7 @@ void cSaveOverlay::func_001D22C8()
     func_001A9F80(1, left, top, 412.0f, height);
     graphics->func_001E9458(0x10);
     graphics->SetTexture(-1, 0);
-    D_00337FE8.Colour.A = 1.0f;
-    D_00337FE8.Colour.R = 0.0f;
-    D_00337FE8.Colour.G = 0.0f;
-    D_00337FE8.Colour.B = 0.0f;
+    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float x = left + step;
     for (int i = 0; i < 14; i++) {
         D_00337FE8.func_0019C1E8(x, top + 0.5f, x, bottom - 1.0f);
@@ -4751,10 +4748,7 @@ void cSaveOverlay::func_001D22C8()
     }
     graphics->func_001E9458(0x11);
     if (mProgress > 0.0f) {
-        D_00337FE8.Colour.A = 0.8f;
-        D_00337FE8.Colour.R = 0.0f;
-        D_00337FE8.Colour.G = 0.9f;
-        D_00337FE8.Colour.B = 0.0f;
+        D_00337FE8.setColour(0.8f, 0.0f, 0.9f, 0.0f);
         func_001A9F80(1, left - 1.0f, top, step * 14.0f * mProgress + step, height);
     }
     graphics->func_001E9458(0x12);
@@ -4818,7 +4812,7 @@ void cSaveOverlay::func_001D3A88()
 
 INCLUDE_ASM("ui/overlayman", func_001D3AA0__12cSaveOverlay);
 #ifdef SKIP_ASM
-// 90.7%, see doc/problematic_functions.md
+// 91.6%, see doc/problematic_functions.md
 void cSaveOverlay::func_001D3AA0()
 {
     func_001A9BB8(420.0f, 5);
@@ -4905,10 +4899,7 @@ void cSaveOverlay::func_001D3AA0()
     if (mState != 7) {
         graphics->func_001E9418(3);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.Colour.A = 0.8f;
-        D_00337FE8.Colour.R = 0.0f;
-        D_00337FE8.Colour.G = 0.0f;
-        D_00337FE8.Colour.B = 0.0f;
+        D_00337FE8.setColour(0.8f, 0.0f, 0.0f, 0.0f);
         D_00337FE8.func_0019B108(0.0f, 0.0f, 640.0f, 480.0f);
     }
 }
