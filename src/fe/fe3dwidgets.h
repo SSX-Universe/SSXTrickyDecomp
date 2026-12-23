@@ -388,7 +388,7 @@ public:
     virtual void func_002B1638(const char* text);
     virtual int func_002B4940() { return 1; }
 
-    /* 0x130 */ unsigned short Unknown130[1];
+    /* 0x130 */ unsigned short Unknown130[0x100];
 };
 
 // A laid-out line of text: a font, the box it is drawn in and a 16-bit string, 0x1470 bytes. The class is named after
