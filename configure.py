@@ -33,7 +33,11 @@ CC_DIR = f"{TOOLS_DIR}/cc/ee-991111-01"
 DRIVER_PATH_FLAG = f"-B{CC_DIR}/lib/gcc-lib/ee/2.9-ee-991111-01/"
 
 # See tools/cc/README.md for how these were gathered
-COMMON_CFLAGS = "-O2 -G0 -fno-edge-lcm -fomit-frame-pointer"
+COMMON_CFLAGS = "-O2 -G0 -fomit-frame-pointer"
+# EA's prebuilt libraries (lib/spch, lib/path, realcore, mem, shape, snd) match with edge LCM off, the game code
+# linked before them with it on. The first library unit is lib/spch/spchrslv.
+LIBRARY_CFLAGS = "-fno-edge-lcm"
+LIBRARY_VRAM_START = 0x2BAC78
 COMMON_CXXFLAGS = "-fno-exceptions -fno-rtti"
 
 COMPILE_C_RULE = f"{CC_DIR}/bin/ee-gcc -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} $in"
@@ -88,6 +92,12 @@ compiler_type = "gcc"
 [decompme.compilers]
 "tools/cc/ee-991111-01/bin/ee-gcc" = "ee-gcc2.9-991111-01"
 """)
+
+def unit_cflags(seg, extra_flags: str = "") -> str:
+    """The flags a C/C++ segment adds to the common ones."""
+    flags = [LIBRARY_CFLAGS] if seg.vram_start >= LIBRARY_VRAM_START else []
+    return " ".join(flags + ([extra_flags] if extra_flags else []))
+
 
 def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_only=False, dual_objects=False):
     """
@@ -281,16 +291,16 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         # cpp segment is built with the `cc` rule and loses COMMON_CXXFLAGS.
         elif isinstance(seg, splat.segtypes.common.cpp.CommonSegCpp):
             if dual_objects:
-                build(entry.object_path, entry.src_paths, "cpp", out_dir="obj/target", collect_objdiff=True, orig_entry=entry)
-                build(entry.object_path, entry.src_paths, "cpp_ee_as", out_dir="obj/current", extra_flags="-DSKIP_ASM")
+                build(entry.object_path, entry.src_paths, "cpp", out_dir="obj/target", extra_flags=unit_cflags(seg), collect_objdiff=True, orig_entry=entry)
+                build(entry.object_path, entry.src_paths, "cpp_ee_as", out_dir="obj/current", extra_flags=unit_cflags(seg, "-DSKIP_ASM"))
             else:
-                build(entry.object_path, entry.src_paths, "cpp")
+                build(entry.object_path, entry.src_paths, "cpp", extra_flags=unit_cflags(seg))
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             if dual_objects:
-                build(entry.object_path, entry.src_paths, "cc", out_dir="obj/target", collect_objdiff=True, orig_entry=entry)
-                build(entry.object_path, entry.src_paths, "cc_ee_as", out_dir="obj/current", extra_flags="-DSKIP_ASM")
+                build(entry.object_path, entry.src_paths, "cc", out_dir="obj/target", extra_flags=unit_cflags(seg), collect_objdiff=True, orig_entry=entry)
+                build(entry.object_path, entry.src_paths, "cc_ee_as", out_dir="obj/current", extra_flags=unit_cflags(seg, "-DSKIP_ASM"))
             else:
-                build(entry.object_path, entry.src_paths, "cc")
+                build(entry.object_path, entry.src_paths, "cc", extra_flags=unit_cflags(seg))
         elif isinstance(seg, splat.segtypes.common.databin.CommonSegDatabin):
             if dual_objects:
                 build(entry.object_path, entry.src_paths, "as", out_dir="obj/target", collect_objdiff=True, orig_entry=entry)

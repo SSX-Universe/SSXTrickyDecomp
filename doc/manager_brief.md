@@ -210,8 +210,8 @@ New tools this project needs and SSX 3 doesn't have:
 - **The compiler differs from SSX 3's.** Tricky uses ee-gcc 2.9-991111-01; SSX 3 uses EE GCC 2.95.3 (SN BUILD
   v1.36). Mangling and vtable layout are the same family, but SSX 3's code-generation tips (cross-jumping,
   store scheduling, delay slots) are leads to test, not rules.
-- **Current flags:** `-O2 -fno-edge-lcm -fomit-frame-pointer` for C and C++, plus `-fno-exceptions -fno-rtti`
-  for C++ (`configure.py`).
+- **Current flags:** `-O2 -fomit-frame-pointer` for C and C++ (EA library units, from 0x2BAC78 on, add
+  `-fno-edge-lcm`), plus `-fno-exceptions -fno-rtti` for C++ (`configure.py`).
 - **`-fno-rtti` is wrong for game code.** The retail executable has a type-info function for every polymorphic
   class and every vtable's first entry points at one. With `-fno-rtti` the compiler emits neither, so no file
   that defines a vtable can match. Turn RTTI on for game code and test it on the first class with virtuals.
