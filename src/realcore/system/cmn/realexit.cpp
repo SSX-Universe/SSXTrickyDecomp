@@ -7,8 +7,6 @@
 extern void (*D_0034F4F8[64])(void);
 #endif
 
-void (*D_0034F4F8[64])(void) = { 0 };
-
 INCLUDE_ASM("realcore/system/cmn/realexit", REAL_restore);
 #ifdef SKIP_ASM
 void REAL_restore(void)
@@ -67,3 +65,7 @@ void REAL_removeexit(void (*func)(void))
     }
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+void (*D_0034F4F8[64])(void) = { 0 };

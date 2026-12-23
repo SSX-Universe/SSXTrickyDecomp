@@ -14,295 +14,28 @@ struct tARGB;
 #include "math/eamath.h"
 
 // The strings of each part of a trick's name.
+extern const char* D_00320970[];
+extern const char* D_00320988[];
+extern const char* D_00320998[];
+extern const char* D_003209C8[];
+extern const char* D_003209D8[];
+extern const char* D_003209F0[];
+extern const char* D_00320AA8[];
+extern const char* D_00320AD8[];
+extern const char* D_00320AE8[];
+extern const char* D_00320B08[];
+extern const char* D_00320B20[];
+extern const char* D_00320B50[];
+extern const char* D_00320B58[];
 
 // The named tricks, by the half turns and the flips.
+extern int D_00320CF0[21][7];
+extern int D_00320F40[21][7];
 
 int func_0019E7A0(int points, tARGB* colour); // the colour for a score and its index
 void func_00233220(cBXAudio* audio, cBoarder* rider, int kind, int value);
 void func_002333E0(cBXAudio* audio, cBoarder* rider);
 #endif
-
-extern const char D_003701B0[];
-extern const char D_003701B8[];
-extern const char D_003701C0[];
-extern const char D_003701D0[];
-extern const char D_003701E0[];
-extern const char D_003701E8[];
-extern const char D_003701F0[];
-extern const char D_003701F8[];
-extern const char D_00370200[];
-extern const char D_00370208[];
-extern const char D_00370210[];
-extern const char D_00370218[];
-extern const char D_00370220[];
-extern const char D_00370228[];
-extern const char D_00370230[];
-extern const char D_00370238[];
-extern const char D_00370240[];
-extern const char D_00370248[];
-extern const char D_00370250[];
-extern const char D_00370258[];
-extern const char D_00370268[];
-extern const char D_00370278[];
-extern const char D_00370280[];
-extern const char D_00370288[];
-extern const char D_00370298[];
-extern const char D_003702A8[];
-extern const char D_003702B8[];
-extern const char D_003702C8[];
-extern const char D_003702D0[];
-extern const char D_003702E0[];
-extern const char D_003702F0[];
-extern const char D_00370300[];
-extern const char D_00370308[];
-extern const char D_00370310[];
-extern const char D_00370320[];
-extern const char D_00370328[];
-extern const char D_00370330[];
-extern const char D_00370340[];
-extern const char D_00370350[];
-extern const char D_00370360[];
-extern const char D_00370370[];
-extern const char D_00370378[];
-extern const char D_00370388[];
-extern const char D_00370398[];
-extern const char D_003703A8[];
-extern const char D_003703B8[];
-extern const char D_003703C8[];
-extern const char D_003703D8[];
-extern const char D_003703E8[];
-extern const char D_00370400[];
-extern const char D_00370410[];
-extern const char D_00370420[];
-extern const char D_00370430[];
-extern const char D_00370448[];
-extern const char D_00370458[];
-extern const char D_00370468[];
-extern const char D_00370478[];
-extern const char D_00370480[];
-extern const char D_00370488[];
-extern const char D_00370498[];
-extern const char D_003704A0[];
-extern const char D_003704A8[];
-extern const char D_003704B8[];
-extern const char D_003704C8[];
-extern const char D_003704D8[];
-extern const char D_003704F0[];
-extern const char D_00370500[];
-extern const char D_00370508[];
-extern const char D_00370510[];
-extern const char D_00370520[];
-extern const char D_00370528[];
-extern const char D_00370538[];
-extern const char D_00370550[];
-extern const char D_00370568[];
-extern const char D_00370580[];
-extern const char D_00370590[];
-extern const char D_003705A0[];
-extern const char D_003705B0[];
-extern const char D_003705C0[];
-extern const char D_003705D8[];
-extern const char D_003705E8[];
-extern const char D_003705F8[];
-extern const char D_00370608[];
-extern const char D_00370618[];
-extern const char D_00370628[];
-extern const char D_00370630[];
-extern const char D_00370638[];
-extern const char D_00370648[];
-extern const char D_00370660[];
-extern const char D_00370668[];
-extern const char D_00370670[];
-extern const char D_00370678[];
-extern const char D_00370680[];
-extern const char D_00370690[];
-extern const char D_00370698[];
-extern const char D_003706A0[];
-extern const char D_003706B0[];
-extern const char D_003706C0[];
-extern const char D_003706D0[];
-extern const char D_003706D8[];
-extern const char D_003706E8[];
-extern const char D_003706F0[];
-extern const char D_003706F8[];
-extern const char D_00370708[];
-extern const char D_00370710[];
-extern const char D_00370720[];
-extern const char D_00370730[];
-extern const char D_00370740[];
-extern const char D_00370750[];
-extern const char D_00370768[];
-extern const char D_00370780[];
-extern const char D_00370790[];
-extern const char D_003707A0[];
-extern const char D_003707B8[];
-extern const char D_003707D8[];
-extern const char D_003707E8[];
-extern const char D_003707F8[];
-extern const char D_00370808[];
-extern const char D_00370818[];
-extern const char D_00370830[];
-extern const char D_00370840[];
-extern const char D_00370850[];
-extern const char D_00370860[];
-extern const char D_00370878[];
-extern const char D_00370890[];
-extern const char D_003708A0[];
-extern const char D_003708B8[];
-extern const char D_003708C8[];
-extern const char D_003708D8[];
-extern const char D_003708F0[];
-extern const char D_00370900[];
-extern const char D_00370918[];
-extern const char D_00370930[];
-extern const char D_00370948[];
-extern const char D_00370958[];
-extern const char D_00370968[];
-extern const char D_00370978[];
-extern const char D_00370988[];
-extern const char D_00370998[];
-extern const char D_003709A8[];
-extern const char D_003709B8[];
-extern const char D_003709C8[];
-extern const char D_003709D8[];
-extern const char D_003709E8[];
-extern const char D_003709F8[];
-extern const char D_00370A10[];
-extern const char D_00370A20[];
-extern const char D_00370A30[];
-extern const char D_00370A38[];
-extern const char D_00370A48[];
-extern const char D_00370A58[];
-extern const char D_00370A68[];
-extern const char D_00370A70[];
-extern const char D_00370A80[];
-extern const char D_00370A90[];
-extern const char D_00370AA0[];
-extern const char D_00370AB0[];
-extern const char D_00370AC0[];
-extern const char D_00370AD0[];
-extern const char D_00370AE0[];
-extern const char D_00370AF0[];
-extern const char D_00370B00[];
-extern const char D_00370B10[];
-extern const char D_00370B20[];
-extern const char D_00370B30[];
-extern const char D_00370B40[];
-extern const char D_00370B50[];
-extern const char D_00370B60[];
-extern const char D_00370B70[];
-extern const char D_00370B80[];
-extern const char D_00370B88[];
-extern const char D_00370BA0[];
-extern const char D_00370BB0[];
-extern const char D_00370BC8[];
-extern const char D_00370BE0[];
-extern const char D_00370BF0[];
-extern const char D_00370C08[];
-extern const char D_00370C20[];
-extern const char D_00370C30[];
-extern const char D_00370C40[];
-extern const char D_00370C58[];
-extern const char D_00370C70[];
-// The words trick names are put together from.
-const char* D_00320970[6] = { D_003701B0, D_003701B8, D_003701C0, D_003701D0, D_003701E0, 0 };
-const char* D_00320988[4] = { D_003701B0, D_003701E8, D_003701F0, 0 };
-const char* D_00320998[12] = {
-    D_003701B0, D_003701F8, D_00370200, D_00370208, D_00370210, D_00370218,
-    D_00370220, D_00370228, D_00370230, D_00370238, D_00370240, 0
-};
-const char* D_003209C8[4] = { D_003701B0, D_003701B0, D_00370248, D_00370250 };
-const char* D_003209D8[6] = { D_003701B0, D_00370258, D_00370268, D_00370278, D_00370280, 0 };
-const char* D_003209F0[46] = {
-    D_003701B0, D_00370288, D_00370298, D_003702A8, D_003702B8, D_003702C8,
-    D_003702D0, D_003702E0, D_003702F0, D_00370300, D_00370308, D_00370310,
-    D_00370320, D_00370328, D_00370330, D_00370340, D_00370350, D_00370360,
-    D_00370370, D_00370378, D_00370388, D_00370398, D_003703A8, D_003703B8,
-    D_003703C8, D_003703D8, D_003703E8, D_00370400, D_00370410, D_00370420,
-    D_00370430, D_00370448, D_00370458, D_00370468, D_00370478, D_00370480,
-    D_00370488, D_00370498, D_003704A0, D_003704A8, D_003704B8, D_003704C8,
-    D_003704D8, D_003704F0, D_00370500, 0
-};
-const char* D_00320AA8[12] = {
-    D_003701B0, D_003701F8, D_00370200, D_00370208, D_00370210, D_00370218,
-    D_00370220, D_00370228, D_00370230, D_00370238, D_00370240, 0
-};
-const char* D_00320AD8[4] = { D_003701B0, D_00370508, D_00370510, D_00370520 };
-const char* D_00320AE8[8] = {
-    D_003701B0, D_00370528, D_00370538, D_00370550, D_00370568, D_00370580,
-    D_00370590, D_003705A0
-};
-const char* D_00320B08[6] = { D_003701B0, D_003705B0, D_003705C0, D_003705D8, D_003705E8, 0 };
-const char* D_00320B20[12] = {
-    D_003701B0, D_003701F8, D_00370200, D_00370208, D_00370210, D_00370218,
-    D_00370220, D_00370228, D_00370230, D_00370238, D_00370240, 0
-};
-const char* D_00320B50[2] = { D_003701B0, D_003705F8 };
-const char* D_00320B58[102] = {
-    D_003701B0, D_00370608, D_00370618, D_00370628, D_00370630, D_00370638,
-    D_00370648, D_00370660, D_00370668, D_00370670, D_00370678, D_00370680,
-    D_00370690, D_00370698, D_003706A0, D_003706B0, D_003706C0, D_003706D0,
-    D_003706D8, D_003706E8, D_003706F0, D_003706F8, D_00370708, D_00370710,
-    D_00370720, D_00370730, D_00370740, D_00370750, D_00370768, D_00370780,
-    D_00370790, D_003707A0, D_003707B8, D_003707D8, D_003707E8, D_003707F8,
-    D_00370808, D_00370818, D_00370830, D_00370840, D_00370850, D_00370860,
-    D_00370878, D_00370890, D_003708A0, D_003708B8, D_003708C8, D_003708D8,
-    D_003708F0, D_00370900, D_00370918, D_00370930, D_00370948, D_00370958,
-    D_00370968, D_00370978, D_00370988, D_00370998, D_003709A8, D_003709B8,
-    D_003709C8, D_003709D8, D_003709E8, D_003709F8, D_00370A10, D_00370A20,
-    D_00370A30, D_00370A38, D_00370A48, D_00370A58, D_00370A68, D_00370A70,
-    D_00370A80, D_00370A90, D_00370AA0, D_00370330, D_00370AB0, D_00370AC0,
-    D_00370AD0, D_00370AE0, D_00370AF0, D_00370B00, D_00370B10, D_00370B20,
-    D_00370B30, D_00370B40, D_00370B50, D_00370B60, D_00370B70, D_00370B80,
-    D_00370B88, D_00370BA0, D_00370BB0, D_00370BC8, D_00370BE0, D_00370BF0,
-    D_00370C08, D_00370C20, D_00370C30, D_00370C40, D_00370C58, D_00370C70
-};
-int D_00320CF0[21][7] = {
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 6, 16, 0, 25, 35 },
-    { 0, 0, 0, 17, 0, 0, 36 },
-    { 0, 0, 7, 18, 0, 26, 37 },
-    { 0, 0, 8, 19, 0, 27, 43 },
-    { 0, 0, 9, 0, 0, 28, 0 },
-    { 0, 0, 10, 0, 0, 29, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 20, 0, 0, 39 },
-    { 0, 0, 11, 21, 0, 30, 40 },
-    { 0, 0, 0, 22, 0, 0, 41 },
-    { 0, 0, 12, 23, 0, 31, 42 },
-    { 0, 0, 13, 24, 0, 32, 43 },
-    { 0, 0, 14, 0, 0, 33, 0 },
-    { 0, 0, 15, 0, 0, 34, 0 }
-};
-int D_00320F40[21][7] = {
-    { 0, 2, 0, 0, 2, 0, 0 },
-    { 0, 0, 0, 0, 1, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 5, 6, 16, 0, 25, 35 },
-    { 0, 0, 0, 17, 0, 0, 36 },
-    { 0, 0, 7, 18, 0, 26, 37 },
-    { 0, 0, 8, 19, 0, 27, 43 },
-    { 0, 0, 9, 0, 0, 28, 0 },
-    { 0, 0, 10, 0, 0, 29, 0 },
-    { 0, 0, 0, 0, 1, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 3, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 20, 0, 0, 39 },
-    { 0, 0, 11, 21, 0, 30, 40 },
-    { 0, 0, 0, 22, 0, 0, 41 },
-    { 0, 0, 12, 23, 0, 31, 42 },
-    { 0, 0, 13, 24, 0, 32, 43 },
-    { 0, 0, 14, 0, 0, 33, 0 },
-    { 0, 0, 15, 0, 0, 34, 0 }
-};
 
 INCLUDE_ASM("_Unknown/tu_001551C0", gGenTrickName__FPcPC13tTrickNameDef);
 #ifdef SKIP_ASM
@@ -2014,3 +1747,287 @@ int cAIUnknown5820::func_00157C50()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001551C0", _GLOBAL_$I$gGenTrickName__FPcPC13tTrickNameDef);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+extern const char D_003701B0[];
+extern const char D_003701B8[];
+extern const char D_003701C0[];
+extern const char D_003701D0[];
+extern const char D_003701E0[];
+extern const char D_003701E8[];
+extern const char D_003701F0[];
+extern const char D_003701F8[];
+extern const char D_00370200[];
+extern const char D_00370208[];
+extern const char D_00370210[];
+extern const char D_00370218[];
+extern const char D_00370220[];
+extern const char D_00370228[];
+extern const char D_00370230[];
+extern const char D_00370238[];
+extern const char D_00370240[];
+extern const char D_00370248[];
+extern const char D_00370250[];
+extern const char D_00370258[];
+extern const char D_00370268[];
+extern const char D_00370278[];
+extern const char D_00370280[];
+extern const char D_00370288[];
+extern const char D_00370298[];
+extern const char D_003702A8[];
+extern const char D_003702B8[];
+extern const char D_003702C8[];
+extern const char D_003702D0[];
+extern const char D_003702E0[];
+extern const char D_003702F0[];
+extern const char D_00370300[];
+extern const char D_00370308[];
+extern const char D_00370310[];
+extern const char D_00370320[];
+extern const char D_00370328[];
+extern const char D_00370330[];
+extern const char D_00370340[];
+extern const char D_00370350[];
+extern const char D_00370360[];
+extern const char D_00370370[];
+extern const char D_00370378[];
+extern const char D_00370388[];
+extern const char D_00370398[];
+extern const char D_003703A8[];
+extern const char D_003703B8[];
+extern const char D_003703C8[];
+extern const char D_003703D8[];
+extern const char D_003703E8[];
+extern const char D_00370400[];
+extern const char D_00370410[];
+extern const char D_00370420[];
+extern const char D_00370430[];
+extern const char D_00370448[];
+extern const char D_00370458[];
+extern const char D_00370468[];
+extern const char D_00370478[];
+extern const char D_00370480[];
+extern const char D_00370488[];
+extern const char D_00370498[];
+extern const char D_003704A0[];
+extern const char D_003704A8[];
+extern const char D_003704B8[];
+extern const char D_003704C8[];
+extern const char D_003704D8[];
+extern const char D_003704F0[];
+extern const char D_00370500[];
+extern const char D_00370508[];
+extern const char D_00370510[];
+extern const char D_00370520[];
+extern const char D_00370528[];
+extern const char D_00370538[];
+extern const char D_00370550[];
+extern const char D_00370568[];
+extern const char D_00370580[];
+extern const char D_00370590[];
+extern const char D_003705A0[];
+extern const char D_003705B0[];
+extern const char D_003705C0[];
+extern const char D_003705D8[];
+extern const char D_003705E8[];
+extern const char D_003705F8[];
+extern const char D_00370608[];
+extern const char D_00370618[];
+extern const char D_00370628[];
+extern const char D_00370630[];
+extern const char D_00370638[];
+extern const char D_00370648[];
+extern const char D_00370660[];
+extern const char D_00370668[];
+extern const char D_00370670[];
+extern const char D_00370678[];
+extern const char D_00370680[];
+extern const char D_00370690[];
+extern const char D_00370698[];
+extern const char D_003706A0[];
+extern const char D_003706B0[];
+extern const char D_003706C0[];
+extern const char D_003706D0[];
+extern const char D_003706D8[];
+extern const char D_003706E8[];
+extern const char D_003706F0[];
+extern const char D_003706F8[];
+extern const char D_00370708[];
+extern const char D_00370710[];
+extern const char D_00370720[];
+extern const char D_00370730[];
+extern const char D_00370740[];
+extern const char D_00370750[];
+extern const char D_00370768[];
+extern const char D_00370780[];
+extern const char D_00370790[];
+extern const char D_003707A0[];
+extern const char D_003707B8[];
+extern const char D_003707D8[];
+extern const char D_003707E8[];
+extern const char D_003707F8[];
+extern const char D_00370808[];
+extern const char D_00370818[];
+extern const char D_00370830[];
+extern const char D_00370840[];
+extern const char D_00370850[];
+extern const char D_00370860[];
+extern const char D_00370878[];
+extern const char D_00370890[];
+extern const char D_003708A0[];
+extern const char D_003708B8[];
+extern const char D_003708C8[];
+extern const char D_003708D8[];
+extern const char D_003708F0[];
+extern const char D_00370900[];
+extern const char D_00370918[];
+extern const char D_00370930[];
+extern const char D_00370948[];
+extern const char D_00370958[];
+extern const char D_00370968[];
+extern const char D_00370978[];
+extern const char D_00370988[];
+extern const char D_00370998[];
+extern const char D_003709A8[];
+extern const char D_003709B8[];
+extern const char D_003709C8[];
+extern const char D_003709D8[];
+extern const char D_003709E8[];
+extern const char D_003709F8[];
+extern const char D_00370A10[];
+extern const char D_00370A20[];
+extern const char D_00370A30[];
+extern const char D_00370A38[];
+extern const char D_00370A48[];
+extern const char D_00370A58[];
+extern const char D_00370A68[];
+extern const char D_00370A70[];
+extern const char D_00370A80[];
+extern const char D_00370A90[];
+extern const char D_00370AA0[];
+extern const char D_00370AB0[];
+extern const char D_00370AC0[];
+extern const char D_00370AD0[];
+extern const char D_00370AE0[];
+extern const char D_00370AF0[];
+extern const char D_00370B00[];
+extern const char D_00370B10[];
+extern const char D_00370B20[];
+extern const char D_00370B30[];
+extern const char D_00370B40[];
+extern const char D_00370B50[];
+extern const char D_00370B60[];
+extern const char D_00370B70[];
+extern const char D_00370B80[];
+extern const char D_00370B88[];
+extern const char D_00370BA0[];
+extern const char D_00370BB0[];
+extern const char D_00370BC8[];
+extern const char D_00370BE0[];
+extern const char D_00370BF0[];
+extern const char D_00370C08[];
+extern const char D_00370C20[];
+extern const char D_00370C30[];
+extern const char D_00370C40[];
+extern const char D_00370C58[];
+extern const char D_00370C70[];
+// The words trick names are put together from.
+const char* D_00320970[6] = { D_003701B0, D_003701B8, D_003701C0, D_003701D0, D_003701E0, 0 };
+const char* D_00320988[4] = { D_003701B0, D_003701E8, D_003701F0, 0 };
+const char* D_00320998[12] = {
+    D_003701B0, D_003701F8, D_00370200, D_00370208, D_00370210, D_00370218,
+    D_00370220, D_00370228, D_00370230, D_00370238, D_00370240, 0
+};
+const char* D_003209C8[4] = { D_003701B0, D_003701B0, D_00370248, D_00370250 };
+const char* D_003209D8[6] = { D_003701B0, D_00370258, D_00370268, D_00370278, D_00370280, 0 };
+const char* D_003209F0[46] = {
+    D_003701B0, D_00370288, D_00370298, D_003702A8, D_003702B8, D_003702C8,
+    D_003702D0, D_003702E0, D_003702F0, D_00370300, D_00370308, D_00370310,
+    D_00370320, D_00370328, D_00370330, D_00370340, D_00370350, D_00370360,
+    D_00370370, D_00370378, D_00370388, D_00370398, D_003703A8, D_003703B8,
+    D_003703C8, D_003703D8, D_003703E8, D_00370400, D_00370410, D_00370420,
+    D_00370430, D_00370448, D_00370458, D_00370468, D_00370478, D_00370480,
+    D_00370488, D_00370498, D_003704A0, D_003704A8, D_003704B8, D_003704C8,
+    D_003704D8, D_003704F0, D_00370500, 0
+};
+const char* D_00320AA8[12] = {
+    D_003701B0, D_003701F8, D_00370200, D_00370208, D_00370210, D_00370218,
+    D_00370220, D_00370228, D_00370230, D_00370238, D_00370240, 0
+};
+const char* D_00320AD8[4] = { D_003701B0, D_00370508, D_00370510, D_00370520 };
+const char* D_00320AE8[8] = {
+    D_003701B0, D_00370528, D_00370538, D_00370550, D_00370568, D_00370580,
+    D_00370590, D_003705A0
+};
+const char* D_00320B08[6] = { D_003701B0, D_003705B0, D_003705C0, D_003705D8, D_003705E8, 0 };
+const char* D_00320B20[12] = {
+    D_003701B0, D_003701F8, D_00370200, D_00370208, D_00370210, D_00370218,
+    D_00370220, D_00370228, D_00370230, D_00370238, D_00370240, 0
+};
+const char* D_00320B50[2] = { D_003701B0, D_003705F8 };
+const char* D_00320B58[102] = {
+    D_003701B0, D_00370608, D_00370618, D_00370628, D_00370630, D_00370638,
+    D_00370648, D_00370660, D_00370668, D_00370670, D_00370678, D_00370680,
+    D_00370690, D_00370698, D_003706A0, D_003706B0, D_003706C0, D_003706D0,
+    D_003706D8, D_003706E8, D_003706F0, D_003706F8, D_00370708, D_00370710,
+    D_00370720, D_00370730, D_00370740, D_00370750, D_00370768, D_00370780,
+    D_00370790, D_003707A0, D_003707B8, D_003707D8, D_003707E8, D_003707F8,
+    D_00370808, D_00370818, D_00370830, D_00370840, D_00370850, D_00370860,
+    D_00370878, D_00370890, D_003708A0, D_003708B8, D_003708C8, D_003708D8,
+    D_003708F0, D_00370900, D_00370918, D_00370930, D_00370948, D_00370958,
+    D_00370968, D_00370978, D_00370988, D_00370998, D_003709A8, D_003709B8,
+    D_003709C8, D_003709D8, D_003709E8, D_003709F8, D_00370A10, D_00370A20,
+    D_00370A30, D_00370A38, D_00370A48, D_00370A58, D_00370A68, D_00370A70,
+    D_00370A80, D_00370A90, D_00370AA0, D_00370330, D_00370AB0, D_00370AC0,
+    D_00370AD0, D_00370AE0, D_00370AF0, D_00370B00, D_00370B10, D_00370B20,
+    D_00370B30, D_00370B40, D_00370B50, D_00370B60, D_00370B70, D_00370B80,
+    D_00370B88, D_00370BA0, D_00370BB0, D_00370BC8, D_00370BE0, D_00370BF0,
+    D_00370C08, D_00370C20, D_00370C30, D_00370C40, D_00370C58, D_00370C70
+};
+int D_00320CF0[21][7] = {
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 6, 16, 0, 25, 35 },
+    { 0, 0, 0, 17, 0, 0, 36 },
+    { 0, 0, 7, 18, 0, 26, 37 },
+    { 0, 0, 8, 19, 0, 27, 43 },
+    { 0, 0, 9, 0, 0, 28, 0 },
+    { 0, 0, 10, 0, 0, 29, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 20, 0, 0, 39 },
+    { 0, 0, 11, 21, 0, 30, 40 },
+    { 0, 0, 0, 22, 0, 0, 41 },
+    { 0, 0, 12, 23, 0, 31, 42 },
+    { 0, 0, 13, 24, 0, 32, 43 },
+    { 0, 0, 14, 0, 0, 33, 0 },
+    { 0, 0, 15, 0, 0, 34, 0 }
+};
+int D_00320F40[21][7] = {
+    { 0, 2, 0, 0, 2, 0, 0 },
+    { 0, 0, 0, 0, 1, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 5, 6, 16, 0, 25, 35 },
+    { 0, 0, 0, 17, 0, 0, 36 },
+    { 0, 0, 7, 18, 0, 26, 37 },
+    { 0, 0, 8, 19, 0, 27, 43 },
+    { 0, 0, 9, 0, 0, 28, 0 },
+    { 0, 0, 10, 0, 0, 29, 0 },
+    { 0, 0, 0, 0, 1, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 3, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 20, 0, 0, 39 },
+    { 0, 0, 11, 21, 0, 30, 40 },
+    { 0, 0, 0, 22, 0, 0, 41 },
+    { 0, 0, 12, 23, 0, 31, 42 },
+    { 0, 0, 13, 24, 0, 32, 43 },
+    { 0, 0, 14, 0, 0, 33, 0 },
+    { 0, 0, 15, 0, 0, 34, 0 }
+};

@@ -4,6 +4,7 @@ struct tSleeper {
     /* 0x0 */ int tick; // when to wake it, or 0 for a free slot
     /* 0x4 */ int thread;
 };
+extern tSleeper D_0034F5F8[256];
 
 #ifdef SKIP_ASM
 #include "realthread.h"
@@ -18,8 +19,6 @@ extern int D_003BBB30;   // the main thread's id
 extern int D_003BBA48;   // the lock of D_0034F5F8
 extern void* D_003BBA4C; // the stack of the last thread that ended, until func_002CEE88 frees it
 #endif
-
-tSleeper D_0034F5F8[256] = { { 0, 0 } };
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CEE88);
 #ifdef SKIP_ASM
@@ -337,3 +336,7 @@ void func_002CF4D0(int sema)
     }
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+tSleeper D_0034F5F8[256] = { { 0, 0 } };

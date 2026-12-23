@@ -9,12 +9,6 @@
 #include "sound/fileparser.h"
 #include "sound/controller.h"
 
-
-class cCrowdSys;
-class cMidiSys;
-cCrowdSys* D_00343120 = 0;
-cMidiSys* D_00343124 = 0;
-
 INCLUDE_ASM("sound/crowdsys", __14tCrowdFileList);
 #ifdef SKIP_ASM
 tCrowdFileList::tCrowdFileList()
@@ -832,3 +826,10 @@ void func_00221628(void* block)
     }
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+class cCrowdSys;
+class cMidiSys;
+cCrowdSys* D_00343120 = 0;
+cMidiSys* D_00343124 = 0;

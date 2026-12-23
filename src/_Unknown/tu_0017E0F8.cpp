@@ -31,6 +31,9 @@
 #include "util/debugmenu.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
+extern int D_00337C70[11];
+extern int D_00337CA0[3];
+extern int D_00337CB0[1];
 
 extern cMenuSys D_00337E08;
 extern int D_0032CA40; // D_0032B390.Options.Unknown16A8
@@ -83,11 +86,6 @@ public:
     /* 0x00C */ char Unknown00C[0xB54];
 };
 #endif
-
-// The draw buckets of each pass, by id.
-int D_00337C70[11] = { 0, 1, 2, 3, 5, 6, 7, 8, 4, 10, 11 };
-int D_00337CA0[3] = { 8, 10, 12 };
-int D_00337CB0[1] = { 3 };
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", __5cGame);
 #ifdef SKIP_ASM
@@ -986,3 +984,10 @@ void func_00181A60()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", __tf21cReplayEndRaceHandler);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+// The draw buckets of each pass, by id.
+int D_00337C70[11] = { 0, 1, 2, 3, 5, 6, 7, 8, 4, 10, 11 };
+int D_00337CA0[3] = { 8, 10, 12 };
+int D_00337CB0[1] = { 3 };

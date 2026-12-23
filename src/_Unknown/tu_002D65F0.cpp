@@ -4,9 +4,6 @@
 #include "snd_internal.h"
 #endif
 
-// Each speaker's volume by azimuth.
-signed char D_00351398[256][6] = { { 0 } };
-
 INCLUDE_ASM("_Unknown/tu_002D65F0", func_002D65F0);
 #ifdef SKIP_ASM
 // Curves a 0 to 127 level: near twice the level when low, 127 at the top.
@@ -76,3 +73,8 @@ void func_002D68A8(int azimuth, short* volumes)
     }
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+// Each speaker's volume by azimuth.
+signed char D_00351398[256][6] = { { 0 } };

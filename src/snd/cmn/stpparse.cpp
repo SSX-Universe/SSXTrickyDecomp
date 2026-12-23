@@ -5,9 +5,6 @@
 #include "snd_internal.h"
 #endif
 
-// The envelope of a patch that has none.
-signed char D_00351388[5] = { -1, -1, -1, 127, 127 };
-
 INCLUDE_ASM("snd/cmn/stpparse", SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER);
 #ifdef SKIP_ASM
 // Unpacks the next timbre's tags into patch; returns whether another one follows.
@@ -177,3 +174,8 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
     return more;
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+// The envelope of a patch that has none.
+signed char D_00351388[5] = { -1, -1, -1, 127, 127 };

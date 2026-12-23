@@ -11,15 +11,6 @@ void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, floa
 void func_00250C10(float angle, float* sine, float* cosine);
 #endif
 
-extern const char D_0039DE28[];
-const char* D_00341F98 = D_0039DE28;
-int D_00341F9C = 0;
-int D_00341FA0 = 0;
-int D_00341FA4 = 0;
-int D_00341FA8 = 0;
-int D_00341FAC = 0;
-int D_00341FB0[4] = { 0 };
-
 INCLUDE_ASM("_Unknown/tu_00202520", func_00202520__FRC8t3VectorT0);
 #ifdef SKIP_ASM
 // The shortest turn from one set of angles to the other: straight, or by way of the same direction written with every angle
@@ -359,3 +350,14 @@ void cAIUnknown7C0::func_00202B00()
     func_002027F0(results, targets, amounts, count);
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+extern const char D_0039DE28[];
+const char* D_00341F98 = D_0039DE28;
+int D_00341F9C = 0;
+int D_00341FA0 = 0;
+int D_00341FA4 = 0;
+int D_00341FA8 = 0;
+int D_00341FAC = 0;
+int D_00341FB0[4] = { 0 };

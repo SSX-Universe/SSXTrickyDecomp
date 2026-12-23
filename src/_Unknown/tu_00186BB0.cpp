@@ -16,6 +16,7 @@
 #include "ui/overlaydefaults.h"
 
 extern cMenuSys D_00337E08;
+extern char D_00337DE8[]; // the caption of the debug menu's second line
 
 void bxLogPrint(char* format, ...);
 void func_00180350(cGame* game);
@@ -46,8 +47,6 @@ static const tCFMEnumTag PresetNames[] = { // descriptive name
     { "No Sound", 5 },
 };
 #endif
-
-char D_00337DE8[] = "0123456789012345678901234567890"; // the caption of the debug menu's second line
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __15cResolutionMenu);
 #ifdef SKIP_ASM
@@ -501,3 +500,7 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", _$_15cResolutionMenu);
 INCLUDE_ASM("_Unknown/tu_00186BB0", __tf18cBezierOptionsMenu);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", _$_18cBezierOptionsMenu);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+char D_00337DE8[] = "0123456789012345678901234567890"; // the caption of the debug menu's second line

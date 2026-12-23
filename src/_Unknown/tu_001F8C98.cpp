@@ -27,8 +27,6 @@ void func_001F9CA0(void* pictures, int file, int async);
 int func_001F9D28(void* pictures);
 #endif
 
-#include "_Unknown/tu_001F8C98_data.inc"
-
 INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F8C98__14cUnknown1F8C98Pv);
 #ifdef SKIP_ASM
 void cUnknown1F8C98::func_001F8C98(void* shapes)
@@ -715,3 +713,7 @@ void cUnknown1F8C98::func_001F9F38()
 INCLUDE_ASM("_Unknown/tu_001F8C98", _GLOBAL_$I$func_001F8C98__14cUnknown1F8C98Pv);
 
 INCLUDE_ASM("_Unknown/tu_001F8C98", func_001FA0C8);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+#include "_Unknown/tu_001F8C98_data.inc"

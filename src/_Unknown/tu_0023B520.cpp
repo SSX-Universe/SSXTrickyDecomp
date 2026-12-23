@@ -18,6 +18,9 @@ struct tBigFileRequest {
     /* 0x24 */ char Path[0x34];
     /* 0x58 */ int RefCount;
 };
+extern int D_00343A50;
+extern int D_00343A54;
+extern tBigFileRequest D_00343A58[100];
 
 #ifdef SKIP_ASM
 #include "main/loadmodules.h"
@@ -27,15 +30,9 @@ struct tBigFileRequest {
 #include "realthread.h"
 #include "string.h"
 
-
-
 void func_0023BEB0(int handle);
 void func_0023BF18(int handle, void* data, int result);
 #endif
-
-int D_00343A50 = 0;
-int D_00343A54 = 0;
-tBigFileRequest D_00343A58[100] = { { 0 } };
 
 INCLUDE_ASM("_Unknown/tu_0023B520", _$_18SphereTreeBufCache);
 #ifdef SKIP_ASM
@@ -769,3 +766,9 @@ void func_0023D108(void* block)
     }
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+int D_00343A50 = 0;
+int D_00343A54 = 0;
+tBigFileRequest D_00343A58[100] = { { 0 } };

@@ -4,8 +4,6 @@
 #include "render/bxps2tex.h"
 #include "ui/hudoverlay.h"
 
-tHUDTable D_0033CA40[3] = { { { { 0 } } } }; // the layouts of the HUD's parts
-
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "_Unknown/tu_00150E38.h"
@@ -27,6 +25,7 @@ extern tHUDScale D_00338008[14];
 extern int D_003381E4;
 extern int D_0032DE98;
 extern int D_0032CA10;
+extern tHUDTable D_0033CA40[];
 extern tHUDLetter D_00338198[6];
 extern tScoreColour D_00338120[6];
 
@@ -1933,3 +1932,7 @@ INCLUDE_RODATA("ui/hudoverlay", _vt$11cHUDOverlay);
 INCLUDE_ASM("ui/hudoverlay", __tf11cHUDOverlay);
 
 INCLUDE_ASM("ui/hudoverlay", func_001A6B88);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+tHUDTable D_0033CA40[3] = { { { { 0 } } } }; // the layouts of the HUD's parts

@@ -4,8 +4,6 @@
 #ifdef SKIP_ASM
 #endif
 
-#include "snd/ps2/dtsencoder_data.inc"
-
 INCLUDE_ASM("snd/ps2/dtsencoder", SNDSYS_linkdtsencoder);
 #ifdef SKIP_ASM
 void SNDSYS_linkdtsencoder()
@@ -2481,3 +2479,7 @@ void DTSENC_decimatelfe(short* in, float* out, float* state, const float* coef)
                        "$f10", "$f11", "$f12", "$f13", "memory");
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+#include "snd/ps2/dtsencoder_data.inc"

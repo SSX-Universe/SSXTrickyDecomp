@@ -15,9 +15,6 @@ t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
 tquat func_00250A48(const tquat& from, const tquat& to, float amount);
 #endif
 
-unsigned int D_0031D310 = 0xFC3; // the spheres to test while he gets up
-int D_0031D314 = 0x273C3;        // the spheres to test while he lies
-
 INCLUDE_ASM("_Unknown/tu_0010C198", gainFocus__14cWipeOutMotioni);
 #ifdef SKIP_ASM
 void cWipeOutMotion::gainFocus(int previous)
@@ -48,6 +45,7 @@ void cWipeOutMotion::gainFocus(int previous)
 
 INCLUDE_ASM("_Unknown/tu_0010C198", resolve__14cWipeOutMotion);
 #ifdef SKIP_ASM
+extern unsigned int D_0031D310; // the spheres to test while he gets up
 
 // Descriptive name: cBoarder::func_00122CE0 in line.
 static inline bool isSafeSurface(int type) { return type != 6 && type != 10; }
@@ -308,6 +306,7 @@ void cWipeOutMotion::func_0010DCA8(float time, tIntersectInfo* info)
 INCLUDE_ASM("_Unknown/tu_0010C198", func_0010E190__14cWipeOutMotionfP14tIntersectInfo);
 #ifdef SKIP_ASM
 // 99.8%, see doc/problematic_functions.md
+extern int D_0031D314; // the spheres to test while he lies
 
 // Moves the body out of the ground and off the instances it hits.
 void cWipeOutMotion::func_0010E190(float time, tIntersectInfo* result)
@@ -752,3 +751,8 @@ INCLUDE_ASM("_Unknown/tu_0010C198", func_001108A0);
 INCLUDE_ASM("_Unknown/tu_0010C198", func_001108D0__FR8t4VectorRC8t4Vector);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_001108D8__FR8t4VectorRC8t4Vector);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+unsigned int D_0031D310 = 0xFC3; // the spheres to test while he gets up
+int D_0031D314 = 0x273C3;        // the spheres to test while he lies

@@ -6,9 +6,6 @@
 #include "string.h"
 #endif
 
-// The predictors: two 16-bit coefficients for each of the types.
-int D_0035A700[4] = { 0x00000000, 0x000000F0, 0xFF3001CC, 0xFF240188 };
-
 INCLUDE_ASM("_Unknown/tu_002E1D80", SFILTER_unpackxaf);
 #ifdef SKIP_ASM
 // Decodes framestoup frames of an EA-XA sample, clearing what lies past its end; -1 once it has ended. Blocks are 28
@@ -380,6 +377,7 @@ int func_002E2848(int have, short* pbuf, int want, short** ppdst)
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("_Unknown/tu_002E1D80", func_002E28C8);
 #ifdef SKIP_ASM
+extern int D_0035A700[]; // the predictors: two 16-bit coefficients for each of the types
 
 // Decodes EA-XA blocks, 28 samples in 15 bytes, until the frames asked for are done: a block's first byte has the
 // predictor and the shift, and each other one two samples. The last two samples and the pointers are kept in pxa.
@@ -570,3 +568,8 @@ void func_002E28C8(XADECODE* pxa)
     pxa->frames = left;
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+// The predictors: two 16-bit coefficients for each of the types.
+int D_0035A700[4] = { 0x00000000, 0x000000F0, 0xFF3001CC, 0xFF240188 };

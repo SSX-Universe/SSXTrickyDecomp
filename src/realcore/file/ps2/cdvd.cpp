@@ -11,12 +11,6 @@ int func_002FD478(const char* a, const char* b, int length);     // strncmp
 extern char D_003BA521[]; // the C library's character classes, from character 0; 2: lower case
 #endif
 
-tCdState D_00349D50 = { 0 };
-int D_00349D98[10] = { 0 }; // nothing refers to these; the gap before the 64-byte aligned sector buffer
-char D_00349DC0[0x800] = { 0 };  // the sector buffer
-char D_0034A5C0[0x800] = { 0 };  // the callback thread's stack
-char D_0034ADC0[0x4000] = { 0 }; // the reader thread's stack
-
 INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_readsector);
 #ifdef SKIP_ASM
 // Reads the sector in the state's sector word into the sector buffer and returns the buffer. Retries until the read
@@ -562,3 +556,11 @@ char* CDVD_findentry(const char* name)
     return 0;
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+tCdState D_00349D50 = { 0 };
+int D_00349D98[10] = { 0 }; // nothing refers to these; the gap before the 64-byte aligned sector buffer
+char D_00349DC0[0x800] = { 0 };  // the sector buffer
+char D_0034A5C0[0x800] = { 0 };  // the callback thread's stack
+char D_0034ADC0[0x4000] = { 0 }; // the reader thread's stack

@@ -8,8 +8,6 @@
 extern int D_0032B38C;
 #endif
 
-#include "_Unknown/tu_0015ADA8_data.inc"
-
 INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015ADA8__FiP8cBoarder);
 #ifdef SKIP_ASM
 int func_0015ADA8(int id, cBoarder* rider)
@@ -2214,3 +2212,7 @@ void cAIUnknown46C0::func_0015F050()
     Layers[1].func_0015A600(10);
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+#include "_Unknown/tu_0015ADA8_data.inc"
