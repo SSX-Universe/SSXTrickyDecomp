@@ -5,8 +5,6 @@
 #include "main/gamedata.h"
 #include "render/bxps2tex.h"
 
-int func_0026CEF8(tFE3DUnknown74* record);
-int CheatMatchHelper(const int* buttons, const int* code);
 
 extern int D_003352B0;
 extern const int D_00347E60[12];

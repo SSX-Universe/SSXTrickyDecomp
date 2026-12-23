@@ -30,7 +30,6 @@ extern tFE3DUnknown347F20 D_00347F20[17];
 
 extern const char D_003AE5C8[]; // an empty string
 int func_0026CE08(tFE3DUnknown74* record);
-int func_0026CEF8(tFE3DUnknown74* record);
 
 INCLUDE_ASM("fe/fe3dstate", __10cFE3DState);
 #ifdef SKIP_ASM
@@ -746,19 +745,18 @@ void cFE3DState::func_002755E8(float y)
 {
     t4Vector size;
     static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(3))->unknownSlot37(&size);
-    float start = 0.0f;
     float top = func_002759C8(5)->ScaleY;
     float scale = func_002759C8(15)->ScaleY;
-    float height = y - top - start;
-    if (height > start) {
+    float height = y - top - 0.0f;
+    if (height > 0.0f) {
         scale = height / scale;
         cFE3DTiledIcon* icon = static_cast<cFE3DTiledIcon*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(0));
         t4Vector old;
         icon->unknownSlot37(&old);
-        icon->func_002AD7E8(320.0f, height, start, start);
+        icon->func_002AD7E8(320.0f, height, 0.0f, 0.0f);
         icon->func_002B3F40(1.0f, scale);
         icon = static_cast<cFE3DTiledIcon*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(1));
-        icon->func_002AD7E8(320.0f, height, start, start);
+        icon->func_002AD7E8(320.0f, height, 0.0f, 0.0f);
         icon->func_002B3F40(1.0f, scale);
     }
 }
