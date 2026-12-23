@@ -31,11 +31,13 @@ public:
     /* 0x74 */ char Unknown74[0x10];
 };
 
-// An entry of the table at 0x331EA8 (0x38 bytes): only the words func_00165660 copies are declared.
+// An entry of the table at 0x331EA8 (0x38 bytes).
 class tAIUnknown331EA8 {
 public:
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ char Unknown04[0x24];
+    /* 0x04 */ char Unknown04[4];
+    /* 0x08 */ const char* Prefix;
+    /* 0x0C */ char Unknown0C[0x1C];
     /* 0x28 */ int Unknown28;
     /* 0x2C */ char Unknown2C[4];
     /* 0x30 */ int Unknown30;
@@ -111,6 +113,8 @@ public:
 class tAIUnknown320C {
 public:
     void func_0016BCA0();
+    void func_0016BCA8();
+    int func_0016C3B0();
     bool func_0016BBD0();
     bool func_0016BC30();
     bool func_0016BC40();
@@ -221,6 +225,7 @@ public:
     void func_001635B8(int a, int b, int c);
     int func_00163E28(int mode, int index);
     int func_00164288();
+    void func_00167010(int id, int index);
     int func_00163E00();
     int func_00163D30(int id, int bit);
     int func_00163D98(int id, int bit);

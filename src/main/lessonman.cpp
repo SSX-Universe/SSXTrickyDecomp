@@ -10,16 +10,11 @@
 #include "replay/replay.h"
 #include "string.h"
 #include "filesys.h"
+#include "main/gamedata.h"
 #include <stdio.h>
 
 #ifdef SKIP_ASM
-struct tLessonInputInfo {
-    /* 0x00 */ char Unknown00[8];
-    /* 0x08 */ const char* Prefix;
-    /* 0x0C */ char Unknown0C[0x2C];
-};
-
-extern tLessonInputInfo D_00331EA8[];
+extern tAIUnknown331EA8 D_00331EA8[];
 extern const char D_0031DF38[];
 #endif
 

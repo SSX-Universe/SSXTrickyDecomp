@@ -1,9 +1,40 @@
 #include "common.h"
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
+#include "main/gamedata.h"
+#include "ui/overlayman.h"
+#include "sound/icepick/worldtriggermanager.h"
 
 
 INCLUDE_ASM("ai/aistate", OnGainState__15cPreRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+// 96.5%, see doc/problematic_functions.md
+void cPreRaceHandler::OnGainState(cAI& ai)
+{
+    D_00337C58->Unknown730->Unknown38->func_001A7758();
+    D_00337C58->Unknown730->func_00181D60();
+    if (ai.UnknownDC) {
+        State = 18;
+    } else if (ai.UnknownE0) {
+        State = 0;
+        gWorldTriggerManager->MonitorTriggers(false, false);
+        gWorldTriggerManager->MonitorTriggers(true, true);
+    } else {
+        State = 2;
+        for (int i = 0; i < D_0032B390.func_00164288(); i++) {
+            tAIUnknownTableSlot* slot = (tAIUnknownTableSlot*)D_0032B390.func_00164318(i);
+            D_0032B390.func_00167010(slot->Unknown1C.Unknown00, D_0032B390.Roster.Unknown31C);
+        }
+        gWorldTriggerManager->MonitorTriggers(false, false);
+    }
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+    D_00337C58->Unknown730->Views[0].Unknown10->func_00175DE0("PreLoad", 1);
+    if (!ai.func_00112848()) {
+        func_0013BAD8("NoCountdown");
+    }
+    ai.func_00112550();
+}
+#endif
 
 INCLUDE_ASM("ai/aistate", func_00112D10);
 

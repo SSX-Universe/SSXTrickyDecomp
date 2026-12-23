@@ -28,7 +28,7 @@ void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries)
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C328);
 
-INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C3B0);
+INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C3B0__14tAIUnknown320C);
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C420);
 

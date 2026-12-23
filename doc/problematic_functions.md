@@ -5,6 +5,7 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `OnGainState__15cPreRaceHandlerR3cAI` | `ai/aistate` | 96.5% | Game singleton address copied between saved registers, replacing a loop branch delay nop. | Tried local table and overlay references, loop variations and a local view name. |
 | `func_00181470__Fi` | `_Unknown/tu_0017E0F8` | 83.6% | Retail copies view index to a1 and uses a0 for game pointer. | Tried local game pointer and direct access. |
 | `func_001776D0__12cAIUnknownA0i` | `_Unknown/tu_00175450` | 74.2% | Mode store scheduled before return delay slot. | Tried all store orders and chained flag assignment. |
 | `func_00113A88__3cAI` | `ai/aistate` | 84.6% | Loop uses fewer saved registers for player and input arrays. | Tried local array pointers and direct indexing. |

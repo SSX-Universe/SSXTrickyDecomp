@@ -27,6 +27,15 @@ void tAIUnknownTable::func_00161838()
 #endif
 
 INCLUDE_ASM("main/gamedata", func_00161840__15tAIUnknownTable);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00161840()
+{
+    Unknown320C.func_0016BCA8();
+    for (int i = 0; i < 4; i++) {
+        func_00165400(func_00166580(i));
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_001618A0__15tAIUnknownTable);
 #ifdef SKIP_ASM
@@ -165,6 +174,20 @@ void tAIUnknownTable::func_00163AA8()
 #endif
 
 INCLUDE_ASM("main/gamedata", func_00163AB0__15tAIUnknownTable);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_00163AB0()
+{
+    if (Roster.Unknown320 == 4 || Roster.Unknown320 == 5) {
+        Unknown3260 = Unknown320C.func_0016C3B0();
+    } else {
+        if (Roster.Unknown320 == 6) {
+            Roster.Unknown320 = 4;
+        }
+        Unknown3260 = 2;
+    }
+    func_00166A58();
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00163B10__18tAIUnknownSlotInfoi);
 #ifdef SKIP_ASM
@@ -465,6 +488,12 @@ char* tAIUnknownTable::func_00164318(int index)
 #endif
 
 INCLUDE_ASM("main/gamedata", func_00164330__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+int tAIUnknownTable::func_00164330(int id)
+{
+    return Slots[func_00166550(id)].Unknown14->Unknown00;
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00164368__15tAIUnknownTablei);
 #ifdef SKIP_ASM
