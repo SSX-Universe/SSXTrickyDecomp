@@ -141,11 +141,11 @@ int cBXAudio::PlayPositional(int stream, const char* name, int offset, t4vect* p
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0020E730);
+INCLUDE_ASM("sound/bxaudio", Calc3DPos__8cBXAudioPC20cBankMonitorInstanceP11SNDPLAYOPTS);
 
-INCLUDE_ASM("sound/bxaudio", func_0020EA38__8cBXAudioi);
+INCLUDE_ASM("sound/bxaudio", GetCrowdTrickLevel__8cBXAudioiPiT2);
 #ifdef SKIP_ASM
-int cBXAudio::func_0020EA38(int viewport)
+int cBXAudio::GetCrowdTrickLevel(int viewport, int* pitch, int* volume)
 {
     int result = 3;
     cBoarder* rider = GetFocusRider(viewport);
@@ -2702,7 +2702,7 @@ void cBXAudio::func_0021B828()
 }
 #endif
 
-void func_0021BC60()
+void cBXAudio::Unknown_2()
 {
 }
 
@@ -3522,7 +3522,7 @@ void cBXAudio::func_0021E528(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_0021E598);
+INCLUDE_ASM("sound/bxaudio", _GLOBAL_$I$SSXAUDIO_Init__Fi);
 
 INCLUDE_ASM("sound/bxaudio", func_0021E640__8cBXAudio);
 #ifdef SKIP_ASM

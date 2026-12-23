@@ -93,6 +93,7 @@ public:
     void func_002190F0();
     void func_0021C610(cBoarder* rider);
     void func_002337C8(cBoarder* rider);
+    virtual void Unknown_2(); // empty
     int func_0021C370(cMonitorInstance* Inst); // monitor callback
     void func_0021C0A0(cBoarder* rider, int* event, int start); // a rider's music event starts or ends
     void func_0021C348(int* event); // starts func_0021C370 after a second for the event whose number event holds
@@ -202,7 +203,7 @@ public:
     void func_0020F578();
     void func_00215370(int viewport);
     // Which of four levels the focus rider's trick value gives (0-2), or 3.
-    int func_0020EA38(int viewport);
+    virtual int GetCrowdTrickLevel(int viewport, int* pitch, int* volume); // leaves the pitch and the volume alone
     void func_002191C0(cBoarder* rider); // starts the turbo check after 3 s
     void BeginAllRiderSound();
     void StopAllRiderSounds();

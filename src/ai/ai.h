@@ -352,7 +352,7 @@ public:
     void func_00123F30(cBxReplayFrame* frame);
 
     /* 0x00 */ char Unknown00[0x8];
-    /* 0x08 */ float Unknown08; // read by the audio (func_0020EA38)
+    /* 0x08 */ float Unknown08; // read by the audio (cBXAudio::GetCrowdTrickLevel)
     /* 0x0C */ char Unknown0C[0x38];
     /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)
     /* 0x48 */ char Unknown48[0x4];

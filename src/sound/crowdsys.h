@@ -96,7 +96,7 @@ public:
     void CROWD_Update();
     void CROWD_Init(const char* configName, const char* level, int numInstances, int bank); // (SSX 3's name)
     void CROWD_ReadSection(FileParser& file); // (SSX 3's name)
-    // Slot 15: the viewport's crowd level, pitch and volume (unnamed; SSX 3's GetCrowdTrickLevel).
+    // Slot 15: the viewport's crowd level, pitch and volume (SSX 3's name).
     virtual int GetCrowdTrickLevel(int viewport, int* pitch, int* volume) = 0;
     void func_00220BB8();
     void CROWD_SplitHandle(int handle, int* instance, int* slot);
