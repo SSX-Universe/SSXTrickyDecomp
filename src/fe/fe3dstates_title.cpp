@@ -7,6 +7,7 @@
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstates_character.h"
 #include "_Unknown/tu_002AB860.h"
+#include "_Unknown/tu_002B51D8.h"
 #include "ai/ai.h"
 #include "main/gamedata.h"
 #include "main/memcard.h"
@@ -220,11 +221,94 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateDVDContent);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00296870__20cFE3DStateDVDContenti);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00297178);
+INCLUDE_ASM("fe/fe3dstates_title", func_00297178__20cFE3DStateDVDContent);
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00297FA0);
+INCLUDE_ASM("fe/fe3dstates_title", func_00297FA0__20cFE3DStateDVDContent);
+#ifdef SKIP_ASM
+// 90.7%, see doc/problematic_functions.md
+void cFE3DStateDVDContent::func_00297FA0()
+{
+    tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
+    tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
+    tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
+    tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
+    cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 0, 0, 1);
+    list->Unknown15C = D_00348030;
+    int ids[] = { 0, 9, 7, 5, 8, 2, 11, 10, 4, 3, 6, 1 };
+    for (int i = 0; i < 12; i++) {
+        if (D_00348098[ids[i]]) {
+            cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDMnu", 0)
+                cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+            item->ID = ids[i];
+            item->func_002B1638(D_00348098[ids[i]]);
+            item->func_002B4A90(0);
+            item->func_002B4A80(D_003481C8);
+            item->unknownSlot32(colour0);
+            item->unknownSlot33(colour1);
+            item->unknownSlot35(colour2);
+            item->unknownSlot34(colour3);
+            item->func_002AC3B0(2, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 30, 0);
+            item->unknownSlot3(0);
+            item->unknownSlot31(1);
+            list->unknownSlot40(item);
+        }
+    }
+    list->Unknown190 = 1;
+    list->Unknown154 = 2;
+    list->Unknown150 = 1;
+    list->Unknown70 = 2;
+    list->Unknown13C = 0;
+    setPosition(list, -640.0f, 132.0f);
+    setMenuKey(list, 5, -1);
+    setMenuKey(list, 4, -1);
+    list->unknownSlot39();
+    Unknown68 = list;
+    func_002763F0(list);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_00298368);
+INCLUDE_ASM("fe/fe3dstates_title", func_00298368__20cFE3DStateDVDContent);
+#ifdef SKIP_ASM
+// 91.8%, see doc/problematic_functions.md
+void cFE3DStateDVDContent::func_00298368()
+{
+    tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
+    tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
+    tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
+    tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
+    float spacing = D_00348030;
+    cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 0, 0, 1);
+    list->Unknown15C = spacing;
+    int texts[] = { 0xDDB, 0xDDC };
+    for (int i = 0; i < 2; i++) {
+        cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDDmo", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+        item->ID = i;
+        item->func_002B15E8(texts[i]);
+        item->func_002B4A90(0);
+        item->func_002B4A80(D_003481CC);
+        item->unknownSlot32(colour0);
+        item->unknownSlot33(colour1);
+        item->unknownSlot35(colour2);
+        item->unknownSlot34(colour3);
+        item->func_002AC3B0(2, t4Vector(740.0f, 0.0f, 0.0f, 0.0f), 30, 0);
+        item->unknownSlot3(0);
+        item->unknownSlot31(1);
+        list->unknownSlot40(item);
+    }
+    list->Unknown190 = 1;
+    list->Unknown154 = 2;
+    list->Unknown150 = 1;
+    list->Unknown70 = 2;
+    list->Unknown13C = 0;
+    setPosition(list, -640.0f, 200.0f);
+    setMenuKey(list, 5, -1);
+    setMenuKey(list, 4, -1);
+    list->unknownSlot39();
+    Unknown74 = list;
+    func_002763F0(list);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00275148__20cFE3DStateDVDContent);
 
@@ -1295,9 +1379,9 @@ cFE3DState* cFE3DStateUserName::func_002764A0()
 {
     if (Unknown6C) {
         cFE3DState* state = new ("f3stcharaccpt", 0) cFE3DStateCharacterAccept;
-        set2D(state, Unknown2D);
-        set2C(state, Unknown2C);
-        set2E(state, Unknown2E);
+        state->func_00276448(Unknown2D);
+        state->func_00276458(Unknown2C);
+        state->func_00276410(Unknown2E);
         return state;
     }
     return 0;

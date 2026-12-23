@@ -80,19 +80,6 @@ inline void setPosition(cFE3DThing* thing, float x, float y)
 {
     thing->func_002ACB20(t4Vector(x, y, 0.0f, 1.0f));
 }
-// cFE3DState's inline setters of the three player members.
-inline void set2C(cFE3DState* state, char value)
-{
-    state->Unknown2C = value;
-}
-inline void set2D(cFE3DState* state, char value)
-{
-    state->Unknown2D = value;
-}
-inline void set2E(cFE3DState* state, char value)
-{
-    state->Unknown2E = value;
-}
 inline tAIUnknown331EA8* getRider(int id)
 {
     return &D_00331EA8[id];
@@ -116,6 +103,10 @@ struct tFE3DStateDVDText {
     /* 0x8 */ const char* Unknown8;
 };
 extern tFE3DStateDVDText D_003480C8[];
+extern const char* D_00348098[]; // the texts of the riders' entries, or 0
+extern float D_00348030; // the line spacing of the lists
+extern float D_003481C8;
+extern float D_003481CC;
 extern const char* D_00348068[]; // the riders' names on the DVD content screen
 
 // The title screen. Its allocator (slot 10) builds the mode select or the DVD content screen.
@@ -268,6 +259,9 @@ public:
     void func_002763A0() {}
     void func_002763A8() {}
     void func_00296870(int id);
+    void func_00297178();
+    void func_00297FA0();
+    void func_00298368();
     void func_00299338(cFE3DWidget* widget);
     void func_002994C8(int id);
     void func_002995A8(const char* text);
