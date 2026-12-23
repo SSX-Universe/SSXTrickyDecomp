@@ -6,6 +6,11 @@
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001537D0", __10cRigidBody);
+#ifdef SKIP_ASM
+cRigidBody::cRigidBody()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001537D0", setW__10cRigidBodyRC8t4Vector);
 #ifdef SKIP_ASM
@@ -109,7 +114,7 @@ void cRigidBody::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001537D0", _GLOBAL_$I$setW__10cRigidBodyRC8t4Vector);
+INCLUDE_ASM("_Unknown/tu_001537D0", _GLOBAL_$I$__10cRigidBody);
 
 INCLUDE_ASM("_Unknown/tu_001537D0", func_00154540);
 
