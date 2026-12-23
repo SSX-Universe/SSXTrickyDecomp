@@ -1,6 +1,7 @@
 #ifndef TU_00150E38_H
 #define TU_00150E38_H
 
+#include "_Unknown/tu_00150670.h"
 #include "ai/boarderhandler.h"
 #include "replay/recordheader.h"
 
@@ -15,18 +16,6 @@ union tComputerInput;
 class cPlayerState : public cReplayRecordHeader {
 public:
     /* 0x08 */ int Unknown08;
-};
-
-// The pad rumble of a player (unnamed; SSX 3 keeps its two levels in cPlayer itself).
-class cUnknown150A70 {
-public:
-    cUnknown150A70(cPadDevice* pad);
-    void func_00150A80(const t4Vector& a, const t4Vector& b);
-    void func_00150BE8(float amount);
-    void func_00150D18();
-
-    /* 0x0 */ cPadDevice* Pad;
-    /* 0x4 */ float Unknown4; // the rumble's level
 };
 
 class cPlayer : public cBoarderHandler, public cPlayerState {

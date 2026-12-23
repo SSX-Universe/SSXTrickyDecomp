@@ -8,6 +8,7 @@
 #include "bx/appman.h"
 #include "bx/bxobjnode.h"
 #include "math/matrix.h"
+#include "object/broadphasebox.h"
 #include "render/ps2graphicsman.h"
 #include "replay/recordheader.h"
 #include "util/menu.h"
@@ -15,7 +16,6 @@
 class cAI;
 class cAIWorld;
 class cBoarder;
-class cBroadPhaseBox;
 class cBxCamera;
 class cLessonMan;
 class cOverlayMan;
@@ -26,16 +26,6 @@ class cReplay;
 class cFont;
 class cVideoStreamMan;
 
-// What the game keeps at 0x30 (unnamed): a list the AI refreshes after the riders.
-class cAIUnknown30 {
-public:
-    ~cAIUnknown30();
-    int func_0014FA70(cBroadPhaseBox* box); // adds a node's box to the list (returns its index)
-    void func_0014FB38(cBroadPhaseBox* box); // removes it
-    void func_0014FE68(cBroadPhaseBox* box); // sorts a box again after it moved
-    void func_0014FE18();
-    void func_00150428();
-};
 // A near/far pair the sky and terrain nodes read (0x60 and 0x64 of what 0x2C of the 0x730 object points to).
 class cAIUnknown2C {
 public:
