@@ -343,7 +343,7 @@ segments:
       - [0x13a1d0, cpp, _Unknown/tu_002391D0]
       - [0x13a960, cpp, _Unknown/tu_00239960]
       - [0x13c520, cpp, _Unknown/tu_0023B520]
-      - [0x13e160, cpp, bx/blockman]
+      - [0x13e148, cpp, bx/blockman]
       - [0x13e498, cpp, bx/bxutil]
       - [0x13e628, cpp, util/bxmemcard]
       - [0x13e908, cpp, util/bxps2memcard]

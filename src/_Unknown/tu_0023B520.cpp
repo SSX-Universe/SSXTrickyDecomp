@@ -756,16 +756,3 @@ void func_0023D108(void* block)
     }
 }
 #endif
-
-INCLUDE_ASM("_Unknown/tu_0023B520", __9cBlockMan);
-#ifdef SKIP_ASM
-#include "bx/blockman.h"
-
-cBlockMan::cBlockMan()
-{
-    Start = 0;
-    Size = 0;
-    Groups = 0;
-    NumGroups = 0;
-}
-#endif

@@ -258,7 +258,8 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 22BD68-22BE18 | `sound/icepick/worldtrigger` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser | - |
 | 22E4A0-22E4E0 | `sound/icepick/worldtriggermanager` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 235DC8-235F48 | `_Unknown/tu_00235D58` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser, per-file copy of __builtin_delete | - |
-| 23D088-23D160 | `_Unknown/tu_0023B520` (end) | class or vtable | `cAsyncBigFile`'s functions (0x23D088 here) lie on both sides and nowhere else | - |
+| 23D088-23D148 | `_Unknown/tu_0023B520` (end) | class or vtable | `cAsyncBigFile`'s functions (0x23D088 here) lie on both sides and nowhere else | - |
+| 23D148-23D160 | `bx/blockman` (start) | class; per-file copies | `cBlockMan`'s constructor stands right before its `init`; the type info of `cAsyncBigFile` (0x23D088) and two per-file copies of operator delete (0x23D0C8, 0x23D108) end the file before it | - |
 | 23D738-23D908 | `util/bxmemcard` (end) | SSX 3 order | SSX 3's util/bxmemcard order: DeleteInstance, asciiToShiftJIS, shiftJISToAscii | - |
 | 23D908-23D940 | `util/bxps2memcard` (start) | class or vtable | `cPS2MemCard`'s functions (0x23D908 here) lie on both sides and nowhere else | SSX 3's util/bxmemcard ends with shiftJISToAscii (0x23D868); cPS2MemCard's constructor belongs to util/bxps2memcard |
 | 2400A8-2400F8 | `util/bxps2memcard` (end) | class or vtable | `cPS2MemCard`'s functions (0x2400A8 here) lie on both sides and nowhere else | - |

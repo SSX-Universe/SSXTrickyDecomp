@@ -1,6 +1,17 @@
 #include "common.h"
 #include "bx/blockman.h"
 
+INCLUDE_ASM("bx/blockman", __9cBlockMan);
+#ifdef SKIP_ASM
+cBlockMan::cBlockMan()
+{
+    Start = 0;
+    Size = 0;
+    Groups = 0;
+    NumGroups = 0;
+}
+#endif
+
 INCLUDE_ASM("bx/blockman", init__9cBlockManiPC14tBlockPoolDesc);
 #ifdef SKIP_ASM
 // Allocates one buffer holding the group table and every group's blocks (each with its header), and links each
