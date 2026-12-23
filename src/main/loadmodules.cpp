@@ -711,8 +711,6 @@ int c1PTrackLoad::unknownSlot10()
 
 INCLUDE_ASM("main/loadmodules", func_00246700__12c1PTrackLoad);
 
-INCLUDE_ASM("main/loadmodules", func_00246EE8);
-
 INCLUDE_ASM("main/loadmodules", func_00182060__12c1PTrackLoad);
 #ifdef SKIP_ASM
 void c1PTrackLoad::func_00182060()

@@ -142,8 +142,9 @@ More levers that matched partials here:
   `check_strings` rejects them.
 - An out-of-line constructor that passes `a1` straight on to its base constructor is a `(int bucket)`
   pass-through (`cAI(int bucket) : cBxObjNode(bucket)`), not a default constructor.
-- splat cuts a function with a jump table into several symbols at the case bodies, so objdiff undercounts it
-  (`func_00112550__3cAI` is identical to retail but reports 56%); record it and move on.
+- splat ends a function at its last `jr ra` or tail `j` that no branch passes, so case bodies or an epilogue that only
+  the jump table reaches become a `func_XXXXXXXX` of their own (a `jlabel` in its .s file, and in the `jtbl_*`).
+  Give the real function its size in symbol_addrs.txt (`//type:func size:0x818`) and drop the false one's INCLUDE_ASM.
 - GCC 2.9 puts a class's vtable pointer after all of the class's own data members, not where the first
   `virtual` is declared (`cCourseResolve_Common`: vptr at 0x10; the node classes: 8).
 - A `void` function whose last statement is `new (...) T(args);` tail-jumps to the constructor; `return new ...`
