@@ -17,6 +17,22 @@
 void func_001CE140(tLightMats* mats, const t4Vector* a, const t4Vector* b, const t4Vector* c, const t4Vector* d,
                    const t4Vector* e, const t4Vector* f, const t4Vector* g);
 
+// Descriptive helper: a vector against the matrix's rows, one component each (in line in func_00133C20).
+inline t4Vector operator*(const t4Vector& v, const t4Matrix& m)
+{
+    return t4Vector(v.Vector.X * m.Rows[0].Vector.X + v.Vector.Y * m.Rows[0].Vector.Y +
+                        v.Vector.Z * m.Rows[0].Vector.Z + v.Vector.W * m.Rows[0].Vector.W,
+                    v.Vector.X * m.Rows[1].Vector.X + v.Vector.Y * m.Rows[1].Vector.Y +
+                        v.Vector.Z * m.Rows[1].Vector.Z + v.Vector.W * m.Rows[1].Vector.W,
+                    v.Vector.X * m.Rows[2].Vector.X + v.Vector.Y * m.Rows[2].Vector.Y +
+                        v.Vector.Z * m.Rows[2].Vector.Z + v.Vector.W * m.Rows[2].Vector.W,
+                    v.Vector.X * m.Rows[3].Vector.X + v.Vector.Y * m.Rows[3].Vector.Y +
+                        v.Vector.Z * m.Rows[3].Vector.Z + v.Vector.W * m.Rows[3].Vector.W);
+}
+
+// Descriptive name: func_00122E48 in line.
+static inline int getUnknown41C(const cBoarder* boarder) { return boarder->Unknown41C; }
+
 // The parts of the rider's effects object below. Unnamed; each is called after its offset in the object.
 class cAIUnknown3E0Part0 {
 public:
@@ -457,6 +473,31 @@ void cAIUnknown3E0Part8020::func_00132648(cBoarder* boarder)
 #endif
 
 INCLUDE_ASM("ai/boarderrender", func_001331A8__21cAIUnknown3E0Part8020);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part8020::func_001331A8()
+{
+    if (Unknown1944 >= 2) {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        int previous = graphics->func_001E9448();
+        graphics->func_001E9458(2);
+        graphics->SetTexture(D_00337C58->Unknown30->Textures[23], 0);
+        graphics->func_001E9478(0, 0, 0.08f);
+        graphics->func_001E94E8(1);
+        graphics->func_001E93E8(2, 0);
+        graphics->func_001E9338(1, 0);
+        graphics->func_001E9418(4);
+        func_001333C0(0);
+        graphics->func_001E9418(8);
+        func_001333C0(1);
+        graphics->func_001E9478(0, 2, 0.08f);
+        graphics->func_001E94E8(0);
+        graphics->func_001E93E8(0, 0);
+        graphics->func_001E9418(3);
+        graphics->func_001E9338(0, 0);
+        graphics->func_001E9458(previous);
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_001333C0__21cAIUnknown3E0Part8020i);
 #ifdef SKIP_ASM
@@ -617,7 +658,7 @@ void cAIUnknown3E4::func_00133890()
 
 INCLUDE_ASM("ai/boarderrender", func_00133940__13cAIUnknown3E4P8cBoarder);
 #ifdef SKIP_ASM
-// 95.1%, see doc/problematic_functions.md
+// 98.9%, see doc/problematic_functions.md
 // Puts the indicator above the rider's head and pulses its two middle rows.
 void cAIUnknown3E4::func_00133940(cBoarder* boarder)
 {
@@ -691,6 +732,48 @@ void cAIUnknown3E4::func_00133940(cBoarder* boarder)
 #endif
 
 INCLUDE_ASM("ai/boarderrender", func_00133C20__13cAIUnknown3E4);
+#ifdef SKIP_ASM
+// 96.7%, see doc/problematic_functions.md
+// Draws the indicator: a strip through the four points, as wide on the screen at any distance within a range.
+void cAIUnknown3E4::func_00133C20()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->SetTexture(D_00337C58->Unknown30->Textures[33], 0);
+    graphics->func_001E9478(0, 0, 0.08f);
+    graphics->func_001E94E8(1);
+    graphics->func_001E93E8(2, 0);
+    graphics->func_001E9418(3);
+    t4Matrix view = graphics->GetView();
+    t4Vector seen = Unknown020 * view;
+    float size;
+    if (seen.Vector.Z <= 0.0f) {
+        size = 76.48759f;
+    } else if (seen.Vector.Z >= 31128.541f) {
+        size = 139.85631f;
+    } else {
+        size = seen.Vector.Z / 31128.541f * 63.36872f + 76.48759f;
+    }
+    t4Vector right(1.0f, 0.0f, 0.0f, 0.0f);
+    t4Vector side = right * view * size;
+    side.Vector.W = 0.0f;
+    t4Vector above(0.0f, 0.0f, 1.0f, 0.0f);
+    t4Vector up = above * view * Unknown24C;
+    up.Vector.W = 0.0f;
+    Unknown0C0[0].Position = Unknown000 - side + up;
+    Unknown0C0[1].Position = Unknown000 + side + up;
+    Unknown0C0[2].Position = Unknown010 - side + up;
+    Unknown0C0[3].Position = Unknown010 + side + up;
+    Unknown0C0[4].Position = Unknown020 - side + up;
+    Unknown0C0[5].Position = Unknown020 + side + up;
+    Unknown0C0[6].Position = Unknown030 - side + up;
+    Unknown0C0[7].Position = Unknown030 + side + up;
+    graphics->DrawMenuStrip(8, Unknown0C0, 0);
+    graphics->func_001E9418(3);
+    graphics->func_001E9478(0, 2, 0.08f);
+    graphics->func_001E94E8(0);
+    graphics->func_001E93E8(0, 0);
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E8);
 #ifdef SKIP_ASM
@@ -1141,17 +1224,17 @@ void cBoarderHandler::func_001364D0()
         Unknown200.func_001F08D0(&newest);
     }
     Unknown3E0->func_00135170();
-    if (D_00337C58->Unknown730->Unknown298 >= 2 && D_00337C58->Unknown730->Unknown1C->Unknown7C >= 2 && Unknown41C == 1) {
+    if (D_00337C58->Unknown730->Unknown298 >= 2 && D_00337C58->Unknown730->Unknown1C->Unknown7C >= 2 && getUnknown41C(this) == 1) {
         tGameView* view = &D_00337C58->Unknown730->Views[D_00337C58->Unknown730->CurrentView];
         if (view->Unknown10->func_00174008() != static_cast<cBoarder*>(this)) {
             Unknown3E4->func_00133C20();
         }
     }
-    if (Unknown41C != 1) {
+    if (getUnknown41C(this) != 1) {
         Unknown3E8->func_00134830();
     }
 
-    t4Vector position = getRow(Unknown4AA0, 3);
+    t4Vector position = Unknown4AA0.getOffset();
     float radius = 70.0f;
     if (Unknown418 >= 0) {
         radius = 100.0f;
@@ -1206,7 +1289,7 @@ void cBoarderHandler::func_001364D0()
             t3Vector middle;
             t3Vector light;
             {
-                const t4Vector& centre = (getRow(bones[15], 3) + getRow(bones[18], 3)) * 0.5f;
+                const t4Vector& centre = (bones[15].getOffset() + bones[18].getOffset()) * 0.5f;
                 middle.Vector.X = centre.Vector.X;
                 middle.Vector.Y = centre.Vector.Y;
                 middle.Vector.Z = centre.Vector.Z;
@@ -1259,9 +1342,9 @@ void cBoarderRender::func_00136C48(tBoarderRenderMatrix* out)
 {
     t4Matrix* bones = Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
     extend(out->Row0, bones[8], bones[7]);
-    out->Row1 = getRow(bones[6], 3);
+    out->Row1 = bones[6].getOffset();
     extend(out->Row2, bones[12], bones[11]);
-    out->Row3 = getRow(bones[10], 3);
+    out->Row3 = bones[10].getOffset();
 }
 #endif
 
