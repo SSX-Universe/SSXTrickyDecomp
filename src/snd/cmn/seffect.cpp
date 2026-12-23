@@ -25,11 +25,11 @@ int SNDI_fxrestore(int flags, int value, int first, int second, int third)
     bus->Unknown0C = third;
     SNDDRV_resetfx(flags);
     if (D_00350FB8.installed) {
-        func_002D0908();
+        SNDSYS_entercritical();
     }
     result = SNDI_fxbuslevel(flags, value);
     if (D_00350FB8.installed) {
-        func_002D0938();
+        SNDSYS_leavecritical();
     }
     return result;
 }
@@ -62,13 +62,13 @@ int SNDI_fxbuslevel(int flags, int value)
         return result;
     }
     if (D_00350FB8.installed) {
-        func_002D0908();
+        SNDSYS_entercritical();
         for (i = 0; i < D_00350FB8.voicestotal; i++) {
             CHANPUB* chan = &D_00350FB8.chan[i];
 
             SNDfxlevel(chan->handle, bus, chan->progfxlevel[bus]);
         }
-        func_002D0938();
+        SNDSYS_leavecritical();
     }
     return 0;
 }

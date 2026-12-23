@@ -33,7 +33,7 @@ int SNDbankremove(int bank)
     for (i = 0; i < D_00350FB8.voicestotal; i++) {
         CHANPUB* chan = &D_00350FB8.chan[i];
         if (chan->bhandle == bank) {
-            func_002D3260(chan->handle);
+            SNDstop(chan->handle);
         }
     }
     for (i = 0; i < header->numpatches; i++) {

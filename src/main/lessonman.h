@@ -141,14 +141,12 @@ public:
 class cLessonInitHandler : public cLessonStateHandler {
 public:
     virtual void OnGainState(cLessonMan& man);
-    virtual void OnLoseState(cLessonMan& man);
     virtual void OnUpdate(cLessonMan& man);
 };
 
 class cLessonIntroHandler : public cLessonStateHandler {
 public:
     virtual void OnGainState(cLessonMan& man);
-    virtual void OnLoseState(cLessonMan& man);
     virtual void OnUpdate(cLessonMan& man);
 
     /* 0x4 */ int Unknown04;
@@ -157,14 +155,12 @@ public:
 class cLessonStartHandler : public cLessonStateHandler {
 public:
     virtual void OnGainState(cLessonMan& man);
-    virtual void OnLoseState(cLessonMan& man);
     virtual void OnUpdate(cLessonMan& man);
 };
 
 class cLessonWaitHandler : public cLessonStateHandler {
 public:
     virtual void OnGainState(cLessonMan& man);
-    virtual void OnLoseState(cLessonMan& man);
     virtual void OnUpdate(cLessonMan& man);
 };
 
@@ -178,7 +174,6 @@ public:
 class cLessonPreviewEndHandler : public cLessonStateHandler {
 public:
     virtual void OnGainState(cLessonMan& man);
-    virtual void OnLoseState(cLessonMan& man);
     virtual void OnUpdate(cLessonMan& man);
 };
 
@@ -199,14 +194,12 @@ public:
 class cLessonPracticeEndHandler : public cLessonStateHandler {
 public:
     virtual void OnGainState(cLessonMan& man);
-    virtual void OnLoseState(cLessonMan& man);
     virtual void OnUpdate(cLessonMan& man);
 };
 
 class cLessonEndHandler : public cLessonStateHandler {
 public:
     virtual void OnGainState(cLessonMan& man);
-    virtual void OnLoseState(cLessonMan& man);
     virtual void OnUpdate(cLessonMan& man);
 };
 

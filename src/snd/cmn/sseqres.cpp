@@ -10,10 +10,10 @@ int SNDseqresume(int handle)
 {
     int result;
 
-    func_002D0908();
+    SNDSYS_entercritical();
     result = SNDI_midigetseqindex(handle);
     if (result < 0) {
-        func_002D0938();
+        SNDSYS_leavecritical();
         return result;
     }
     // 5 is paused (SNDseqpause), 3 is playing.
@@ -21,7 +21,7 @@ int SNDseqresume(int handle)
         D_003507F0.ssi[result].status = 3;
     }
     result = SNDseqstatus(handle);
-    func_002D0938();
+    SNDSYS_leavecritical();
     return result;
 }
 #endif

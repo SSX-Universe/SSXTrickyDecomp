@@ -76,7 +76,7 @@ void SNDSYSI_100hzserver()
                     }
                 }
                 if (chan->programmedVol < 0) {
-                    func_002D3260(chan->handle);
+                    SNDstop(chan->handle);
                     continue;
                 }
             }
@@ -87,7 +87,7 @@ void SNDSYSI_100hzserver()
             }
             if (chan->envduration == 0) {
                 if (++chan->curenvelope >= chan->numenvelopes) {
-                    func_002D3260(chan->handle);
+                    SNDstop(chan->handle);
                     continue;
                 }
                 ENVELOPE* envelope = &chan->paenvelope[chan->curenvelope];

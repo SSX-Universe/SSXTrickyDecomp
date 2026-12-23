@@ -330,7 +330,7 @@ void SNDSTRMI_service(void)
 {
     int i;
 
-    func_002D0908();
+    SNDSYS_entercritical();
     for (i = 0; i < D_00350FB8.sso.set.maxstreams; i++) {
         SNDSTREAMCHANNEL* stream = D_00350768[i];
         int space;
@@ -370,7 +370,7 @@ void SNDSTRMI_service(void)
             }
         } while (more != 0 && space > 0);
     }
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif
 
@@ -474,7 +474,7 @@ int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int t
     if (offset == 0) {
         return -1;
     }
-    func_002D0908();
+    SNDSYS_entercritical();
     request = &stream->Unknown00[stream->Unknown16];
     request->streamrequestid = offset;
     stream->lastsndrequesthandle += 0x100;
@@ -491,7 +491,7 @@ int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int t
     request->outstandingframes = 0;
     request->Unknown20 = 0;
     request->Unknown24 = 0;
-    func_002D0938();
+    SNDSYS_leavecritical();
     return request->sndrequesthandle;
 }
 #endif
@@ -547,10 +547,10 @@ int SNDSTRM_purge(int handle)
     SNDSTREAMCHANNEL* stream;
     int i;
 
-    func_002D0908();
+    SNDSYS_entercritical();
     stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {
-        func_002D0938();
+        SNDSYS_leavecritical();
         return -8;
     }
     if (stream->shandle >= 0) {
@@ -572,7 +572,7 @@ int SNDSTRM_purge(int handle)
     *reinterpret_cast<int*>(&stream->newsf) = 0;
     memset(&stream->cursa, 0, sizeof(SNDSAMPLEATTR));
     memset(&stream->newsa, 0, sizeof(SNDSAMPLEATTR));
-    func_002D0938();
+    SNDSYS_leavecritical();
     return 0;
 }
 #endif

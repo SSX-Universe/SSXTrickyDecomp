@@ -14,10 +14,10 @@ int SNDseqpause(int handle)
     SNDSEQINSTANCE* seq;
     SNDMIDIPARTIAL* partial;
 
-    func_002D0908();
+    SNDSYS_entercritical();
     index = SNDI_midigetseqindex(handle);
     if (index < 0) {
-        func_002D0938();
+        SNDSYS_leavecritical();
         return index;
     }
     seq = &D_003507F0.ssi[index];
@@ -32,7 +32,7 @@ int SNDseqpause(int handle)
         }
     }
     result = SNDseqstatus(handle);
-    func_002D0938();
+    SNDSYS_leavecritical();
     return result;
 }
 #endif

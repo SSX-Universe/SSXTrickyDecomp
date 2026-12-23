@@ -521,7 +521,6 @@ int SNDSYS_inited(void);
 int SNDMEMI_percentused(void);
 void SNDSYS_service(void);
 void SNDstopall(void);
-int func_002D3548(int, int, int, int, int);
 int SNDfxlevel(int handle, int bus, int value);
 int SNDrelease(int handle);
 int SND_attrsetdef(SNDSAMPLEATTR* attr);

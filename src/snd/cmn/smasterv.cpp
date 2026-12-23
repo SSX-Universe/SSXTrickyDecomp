@@ -10,7 +10,7 @@ int SNDmastervol(int volume)
 {
     int i;
 
-    func_002D0908();
+    SNDSYS_entercritical();
     D_00350FB8.mastervol = volume;
     for (i = 0; i < D_00350FB8.voicestotal; i++) {
         CHANPUB* chan = &D_00350FB8.chan[i];
@@ -20,7 +20,7 @@ int SNDmastervol(int volume)
             SNDPLATFORM_setvol(i);
         }
     }
-    func_002D0938();
+    SNDSYS_leavecritical();
     return 0;
 }
 #endif

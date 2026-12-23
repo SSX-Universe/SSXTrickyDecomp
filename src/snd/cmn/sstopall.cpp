@@ -10,10 +10,10 @@ void SNDstopall(void)
 {
     int i;
 
-    func_002D0908();
+    SNDSYS_entercritical();
     for (i = 0; i < D_00350FB8.voicestotal; i++) {
         SNDstop(D_00350FB8.chan[i].handle);
     }
-    func_002D0938();
+    SNDSYS_leavecritical();
 }
 #endif

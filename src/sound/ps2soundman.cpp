@@ -41,7 +41,6 @@ void cPS2SoundManager::Init(eSOUNDDEF_MODE mode)
 
 INCLUDE_ASM("sound/ps2soundman", SetMode__16cPS2SoundManager14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
 {
     SNDSYSOPTS options;

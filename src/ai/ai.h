@@ -30,6 +30,7 @@ struct tCharModel;
 #include "_Unknown/tu_00203E98.h"
 #include "ai/boarderstate.h"
 #include "ai/trickname.h"
+#include "ai/aistatehandler.h"
 #include "ai/riderscore.h"
 #include "_Unknown/tu_00168720.h"
 #include "intersect/worldboarder.h"
@@ -76,96 +77,6 @@ enum tAIState {
     AIS_SelectLesson = 9,
     AIS_EndLesson = 10,
     AIS_ReplayEndRace = 11
-};
-
-// The AI state handlers (RTTI names). Each is a vtable pointer, apart from the pre-race and end-of-race
-// handlers; they live inside the cAI.
-class cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
-};
-
-class cPreRaceHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
-
-    int func_00112AF0(cAI& ai);
-
-    /* 0x4 */ int State; // the step of the sequence
-};
-
-class cStartRaceHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
-};
-
-class cCountdownHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
-};
-
-class cRaceHandler : public cAIStateHandler {
-public:
-    void func_00115100(cAI& ai);
-    void func_00115A80(cAI& ai);
-    virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
-};
-
-class cEndRaceHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
-
-    void func_00115A30(cAI& ai);
-    void func_00113BF0(cAI& ai);
-    void func_00113C60(cAI& ai);
-    void func_00113CE8(cAI& ai);
-    void func_00113D58(cAI& ai);
-
-    /* 0x4 */ int Unknown04; // the step of the sequence
-    /* 0x8 */ int Unknown08; // the camera animations to play first and second (tRaceLoadList modes, 0x10 for none)
-    /* 0xC */ int Unknown0C;
-};
-
-// The lesson handlers and the replay one are defined in other files.
-class cLoadLessonHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
-};
-class cPreLessonHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
-};
-class cRestartLessonHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
-};
-class cSelectLessonHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-};
-class cEndLessonHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
-    virtual void OnUpdate(cAI& ai);
-};
-class cReplayEndRaceHandler : public cAIStateHandler {
-public:
-    virtual void OnGainState(cAI& ai);
 };
 
 // What the application global holds at 0x730 (unnamed): the running game. Only the pointers the AI follows.

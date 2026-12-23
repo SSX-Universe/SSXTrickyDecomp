@@ -26,7 +26,7 @@ INCLUDE_ASM("_Unknown/tu_00114C00", __tf17cCountdownHandler);
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf15cPreRaceHandler);
 
-void func_00114F28()
+void cAIStateHandler::OnLoseState(cAI& ai)
 {
 }
 
@@ -60,24 +60,24 @@ void operator delete(void* block)
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf8cAIState);
 
-void func_00115038()
+void cReplayEndRaceHandler::OnUpdate(cAI& ai)
 {
 }
 
-void func_00115040()
+void cReplayEndRaceHandler::OnGainState(cAI& ai)
 {
 }
 
 INCLUDE_ASM("_Unknown/tu_00114C00", func_00115048);
 
-void func_00115098()
+void cSelectLessonHandler::OnUpdate(cAI& ai)
 {
 }
 
-void func_001150A0()
+void cSelectLessonHandler::OnLoseState(cAI& ai)
 {
 }
 
-void func_001150A8()
+void cSelectLessonHandler::OnGainState(cAI& ai)
 {
 }

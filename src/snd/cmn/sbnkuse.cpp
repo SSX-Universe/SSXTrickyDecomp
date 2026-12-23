@@ -20,7 +20,7 @@ int SNDbankinuse(int bank)
     SNDSYS_entercritical();
     for (i = 0; i < D_00350FB8.voicestotal; i++) {
         CHANPUB* chan = &D_00350FB8.chan[i];
-        if (chan->bhandle == bank && func_002D3338(chan->handle) == 0) {
+        if (chan->bhandle == bank && SNDover(chan->handle) == 0) {
             inuse = 1;
             break;
         }

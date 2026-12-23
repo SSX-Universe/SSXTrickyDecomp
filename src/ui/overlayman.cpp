@@ -37,7 +37,7 @@ extern float D_00338220;
 
 tARGB D_003381E8(1.0f, 0.0f, 0.0f, 1.0f);
 tARGB D_003381F8(1.0f, 1.0f, 0.0f, 0.0f);
-float D_003CE788 = D_00338220 + 131.0f; // the x of the first column
+static float D_003CE788 = D_00338220 + 131.0f; // the x of the first column
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001A6BA0__FiPUs);

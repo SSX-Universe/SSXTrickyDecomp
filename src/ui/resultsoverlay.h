@@ -189,7 +189,6 @@ extern float D_00338214; // a counter from 0 to 30 for the animation of func_001
 extern float D_00338218; // the width of a character's cell
 extern float D_0033821C; // its height
 extern float D_00338224; // the y of the first row
-extern float D_003CE788; // the x of the first column
 extern char D_003382A0[3][14]; // the characters a name can have; 0x64 deletes one and 0x65 ends
 
 // The entry of a new record. The backdrop is at 0x118.

@@ -22,7 +22,7 @@ int SNDautovol(int handle, int fadetime, int volume)
         while (iSNDpatchkey(voice, &key)) {
             CHANPUB* chan = &D_00350FB8.chan[key];
 
-            chan->Unknown34 = volume;
+            chan->fadeTargetVol = volume;
             chan->fadePer100Hz = (volume - chan->programmedVol) / fadetime;
         }
     }

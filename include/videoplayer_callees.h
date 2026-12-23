@@ -14,8 +14,6 @@ void* func_002CCF50(const char* name, int size, int flags, int d, int e);
 
 // SND stream calls (see snd.h).
 int SNDSTRM_overheadtap(int a, int b); // the memory a stream needs
-int func_002D2DD8(int streamHandle, struct SNDPLAYOPTS* options, int a, int b, void* memory, int size); // create
-int func_002D2DB0(int stream, int a, int request); // queue a request of the tapped stream
 
 // Sony's MPEG library. The object isn't modelled beyond the picture size.
 struct tMpeg {

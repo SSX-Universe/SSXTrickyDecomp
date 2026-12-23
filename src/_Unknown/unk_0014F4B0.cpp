@@ -1,5 +1,6 @@
 #include "common.h"
+#include "ai/ai.h"
 
-void func_0014F4B0()
+void cLoadLessonHandler::OnLoseState(cAI& ai)
 {
 }

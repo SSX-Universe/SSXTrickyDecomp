@@ -1,5 +1,6 @@
 #include "common.h"
+#include "main/lessonman.h"
 
-void func_0014F2F0()
+void cLessonInitHandler::OnUpdate(cLessonMan& man)
 {
 }

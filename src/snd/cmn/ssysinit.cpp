@@ -116,7 +116,7 @@ INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_restore);
 // Shuts the library down. Returns the most of its heap that was in use, in percent.
 int SNDSYS_restore()
 {
-    func_002D3548(0, 0, 0, -1, -1);
+    SNDI_fxrestore(0, 0, 0, -1, -1);
     if (getSndGlobals()->Unknown22C) {
         getSndGlobals()->Unknown22C();
     }

@@ -113,7 +113,7 @@ void SNDI_midiparsenoteon(int seqindex, SNDMIDICHAN* smc, int channel, int key)
             bank = seq->bhandle;
             opts.keynum = key;
         }
-        partial->shandle = func_002D1718(bank, patch, &opts);
+        partial->shandle = SNDBANK_play(bank, patch, &opts);
         partial->velocity = *seq->psongpos++;
         if (partial->shandle >= 0) {
             partial->seqindex = seqindex;
@@ -309,7 +309,7 @@ INCLUDE_ASM("snd/cmn/smidi", SNDmidiinit);
 #ifdef SKIP_ASM
 int SNDmidiinit(void)
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     for (int i = 0; i < 24; i++) {
         SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
         partial->channel = -1;
@@ -324,7 +324,7 @@ int SNDmidiinit(void)
     }
     SNDSYS_add100hzclient(SNDI_midiserver);
     D_00350FB8.midirestore = SNDmidirestore;
-    func_002D0938();
+    SNDSYS_leavecritical();
     return 0;
 }
 #endif
@@ -333,11 +333,11 @@ INCLUDE_ASM("snd/cmn/smidi", SNDmidirestore);
 #ifdef SKIP_ASM
 int SNDmidirestore(void)
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     SNDmidistopall();
-    func_002D09A0(SNDI_midiserver);
+    SNDSYS_remove100hzclient(SNDI_midiserver);
     D_00350FB8.midirestore = 0;
-    func_002D0938();
+    SNDSYS_leavecritical();
     return 0;
 }
 #endif
@@ -346,11 +346,11 @@ INCLUDE_ASM("snd/cmn/smidi", SNDmidistopall);
 #ifdef SKIP_ASM
 int SNDmidistopall(void)
 {
-    func_002D0908();
+    SNDSYS_entercritical();
     for (int i = 0; i < 16; i++) {
         SNDseqstop(D_003507F0.ssi[i].seqhandle);
     }
-    func_002D0938();
+    SNDSYS_leavecritical();
     return 0;
 }
 #endif

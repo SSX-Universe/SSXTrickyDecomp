@@ -1,5 +1,6 @@
 #include "common.h"
+#include "main/lessonman.h"
 
-void func_0014F348()
+void cLessonStateHandler::OnLoseState(cLessonMan& man)
 {
 }
