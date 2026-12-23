@@ -112,8 +112,8 @@ extern int D_003353F8;
 extern tAIUnknown335400 D_00335400[];
 
 void func_0014EED0(void* record, float x, float y, int flags, float scaleX, float scaleY); // draws a picture record
-void func_001FC178(void* record, float x, float y, int flags, float width, float height);
-void func_001FC728(void* record, float x, float y, int flags, float width, float height, float a, float b);
+void func_001FC178(void* record, float x, float y, float width, float height, int flags);
+void func_001FC728(void* record, float x, float y, float width, float height, int flags, float a, float b);
 float func_00250E98(float angle); // a sine or cosine, as func_00250D60 is
 extern int D_0032CA50;
 

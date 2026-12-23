@@ -29,7 +29,7 @@ int func_0016B9C8(int index);
 int func_0016B9F0(int index);
 
 int func_0017F158(cAIUnknown730* game);
-void func_001FC728(void* record, float x, float y, int flags, float width, float height, float u, float v);
+void func_001FC728(void* record, float x, float y, float width, float height, int flags, float u, float v);
 // Draws a text at (x, y) scaled; the font is the application's object at 0x5C (an int in cApplication).
 void func_0019D770(int font, float scale, float x, float y, const unsigned short* text);
 float func_001A82E8(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);

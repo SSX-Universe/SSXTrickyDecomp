@@ -271,7 +271,7 @@ INCLUDE_ASM("_Unknown/tu_00154688", func_00155040__FPvffiff);
 void func_00155040(void* record, float a, float b, int arg, float c, float d)
 {
     tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    func_001FC178(record, a, b, arg, entry->ScaleX * c, entry->ScaleY * d);
+    func_001FC178(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
 }
 #endif
 

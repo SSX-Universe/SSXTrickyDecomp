@@ -1173,7 +1173,7 @@ INCLUDE_ASM("main/lessonman", func_0014EED0__FPvffiff);
 void func_0014EED0(void* record, float a, float b, int arg, float c, float d)
 {
     tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    func_001FC178(record, a, b, arg, entry->ScaleX * c, entry->ScaleY * d);
+    func_001FC178(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
 }
 #endif
 

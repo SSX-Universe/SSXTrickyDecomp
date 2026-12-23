@@ -2046,7 +2046,7 @@ void cPauseMenuOverlay::func_001AD628()
             func_001C0068(0x56, 305.0f, y + inset, 0, 135.0f / barWidth, 0.55f);
             graphics->func_001E9458(0x11);
             void* bar = func_001C0020(0x57);
-            func_001FC728(bar, 305.0f, y + inset, 0, filled * 135.0f, barHeight * 0.55f, filled, 1.0f);
+            func_001FC728(bar, 305.0f, y + inset, filled * 135.0f, barHeight * 0.55f, 0, filled, 1.0f);
         }
         if (i == page->Unknown014) {
             D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));

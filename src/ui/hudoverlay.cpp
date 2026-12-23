@@ -22,7 +22,7 @@ extern tScoreColour D_00338120[6];
 
 int func_0019E7A0(int points, tARGB* colour); // the colour for a score and its index
 char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
-void func_001FC178(void* record, float a, float b, int arg, float c, float d);
+void func_001FC178(void* record, float a, float b, float c, float d, int arg);
 
 inline tHUDEntry* cHUDOverlay::getEntry(int index)
 {
@@ -1063,9 +1063,9 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                 float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                 float endWidth = static_cast<tOverlayRecord*>(func_001C0020(0x38))->ScaleX + boxHeight * 0.37f;
                 y -= scale * 7.0f;
-                func_001FC728(func_001C0020(0x3A), x, y, 0x20, textWidth, boxHeight, textWidth, 1.0f);
-                func_001FC178(func_001C0020(0x38), x - textWidth * 0.5f, y, 8, endWidth, boxHeight);
-                func_001FC178(func_001C0020(0x39), x + textWidth * 0.5f, y, 0, endWidth, boxHeight);
+                func_001FC728(func_001C0020(0x3A), x, y, textWidth, boxHeight, 0x20, textWidth, 1.0f);
+                func_001FC178(func_001C0020(0x38), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
+                func_001FC178(func_001C0020(0x39), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
             } else {
                 D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
                 func_001A82E8(this, rider->Unknown008, entry.Flags, left + entry.X, top + entry.Y, scale, 0.0f);
@@ -1106,9 +1106,9 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
                         float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                         float endWidth = static_cast<tOverlayRecord*>(func_001C0020(0x38))->ScaleX + boxHeight * 0.37f;
                         y -= scale * 7.0f;
-                        func_001FC178(func_001C0020(0x3A), x, y, 0x20, textWidth, boxHeight);
-                        func_001FC178(func_001C0020(0x38), x - textWidth * 0.5f, y, 8, endWidth, boxHeight);
-                        func_001FC178(func_001C0020(0x39), x + textWidth * 0.5f, y, 0, endWidth, boxHeight);
+                        func_001FC178(func_001C0020(0x3A), x, y, textWidth, boxHeight, 0x20);
+                        func_001FC178(func_001C0020(0x38), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
+                        func_001FC178(func_001C0020(0x39), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
                     }
                 } else if (event.getType() == 1) {
                     float time = event.Time / event.Duration;

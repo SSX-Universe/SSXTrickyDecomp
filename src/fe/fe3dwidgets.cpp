@@ -25,10 +25,11 @@ int func_0026CE08(tFE3DUnknown74* message);
 int func_0026CE30(const int* message);
 
 void* func_002AC4B0(void* object, int index);         // the overlay record of an icon
-void func_001FC728(void* record, float a, float b, int arg, float c, float d, float tileWidth, float tileHeight);
+void func_001FC728(void* record, float a, float b, float c, float d, int arg, float tileWidth, float tileHeight);
 // The same with a colour for each corner.
-void func_001FCCC8(void* record, float x, float y, int flags, float width, float height, float tileWidth, float tileHeight,
-                   const tVec4F& corner0, const tVec4F& corner1, const tVec4F& corner2, const tVec4F& corner3);
+void func_001FCCC8(void* record, float x, float y, float width, float height, int flags, float tileWidth,
+                   float tileHeight, const tVec4F& corner0, const tVec4F& corner1, const tVec4F& corner2,
+                   const tVec4F& corner3);
 void func_0017CD30(unsigned short* out, const unsigned short* text, int count);
 
 #ifdef SKIP_ASM
@@ -64,8 +65,8 @@ void cFE3DIcon::unknownSlot11()
     int saved = graphics->func_001E9448();
     graphics->func_001E9458(saved + Unknown70);
     D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
-    func_001FC178(func_002AC4B0(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown114,
-                  Unknown100.Vector.X, Unknown100.Vector.Y);
+    func_001FC178(func_002AC4B0(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+                  Unknown100.Vector.Y, Unknown114);
     graphics->func_001E9458(saved);
 }
 #endif
@@ -141,8 +142,8 @@ void cFE3DTiledIcon::unknownSlot11()
     int saved = graphics->func_001E9448();
     graphics->func_001E9458(saved + Unknown70);
     D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
-    func_001FC728(func_002AC4B0(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown114,
-                  Unknown100.Vector.X, Unknown100.Vector.Y, Unknown120, Unknown124);
+    func_001FC728(func_002AC4B0(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+                  Unknown100.Vector.Y, Unknown114, Unknown120, Unknown124);
     graphics->func_001E9458(saved);
 }
 #endif
@@ -371,21 +372,21 @@ void cFE3DProgressBar::unknownSlot11()
         return;
     }
     D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown130));
-    func_001FC728(func_002AC4B0(this, Unknown16C), Unknown80.Vector.X, Unknown80.Vector.Y, flags, Unknown100.Vector.X,
-                  Unknown100.Vector.Y, Unknown178, Unknown17C);
+    func_001FC728(func_002AC4B0(this, Unknown16C), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+                  Unknown100.Vector.Y, flags, Unknown178, Unknown17C);
     if (Unknown170 >= 0) {
         if (Unknown168 == 0) {
-            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X + Unknown100.Vector.X, Unknown80.Vector.Y, 0,
-                          6.0f, Unknown100.Vector.Y);
+            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X + Unknown100.Vector.X, Unknown80.Vector.Y,
+                          6.0f, Unknown100.Vector.Y, 0);
         } else if (Unknown168 == 1) {
-            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, 8, 6.0f,
-                          Unknown100.Vector.Y);
+            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, 6.0f,
+                          Unknown100.Vector.Y, 8);
         } else if (Unknown168 == 2) {
-            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, 4, Unknown100.Vector.X,
-                          6.0f);
+            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+                          6.0f, 4);
         } else if (Unknown168 == 3) {
-            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y + Unknown100.Vector.Y, 0,
-                          Unknown100.Vector.X, 6.0f);
+            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y + Unknown100.Vector.Y,
+                          Unknown100.Vector.X, 6.0f, 0);
         }
     }
     graphics->func_001E9458(saved + Unknown70 + 1);
@@ -394,30 +395,30 @@ void cFE3DProgressBar::unknownSlot11()
         D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown140));
         switch (Unknown168) {
         case 0:
-            func_001FC728(func_002AC4B0(this, Unknown174), x, y, 0, part * Unknown100.Vector.X, height, part * Unknown180,
-                          Unknown184);
+            func_001FC728(func_002AC4B0(this, Unknown174), x, y, part * Unknown100.Vector.X, height, 0,
+                          part * Unknown180, Unknown184);
             break;
         case 1:
-            func_001FC728(func_002AC4B0(this, Unknown174), x, y, 0, -part * Unknown100.Vector.X, height, part * Unknown180,
-                          Unknown184);
+            func_001FC728(func_002AC4B0(this, Unknown174), x, y, -part * Unknown100.Vector.X, height, 0,
+                          part * Unknown180, Unknown184);
             break;
         case 2:
-            func_001FC728(func_002AC4B0(this, Unknown174), x, y, 0, width, -part * Unknown100.Vector.Y, Unknown180,
+            func_001FC728(func_002AC4B0(this, Unknown174), x, y, width, -part * Unknown100.Vector.Y, 0, Unknown180,
                           part * Unknown184);
             break;
         case 3:
-            func_001FC728(func_002AC4B0(this, Unknown174), x, y, 0, width, part * Unknown100.Vector.Y, Unknown180,
+            func_001FC728(func_002AC4B0(this, Unknown174), x, y, width, part * Unknown100.Vector.Y, 0, Unknown180,
                           part * Unknown184);
             break;
         }
         graphics->func_001E9458(saved + Unknown70 + 2);
     }
     if (Unknown168 == 0 || Unknown168 == 1) {
-        func_001FCCC8(func_002AC4B0(this, Unknown174), x, y, 0, width, height, value / range * Unknown180, Unknown184, corner0,
-                      corner1, corner2, corner3);
+        func_001FCCC8(func_002AC4B0(this, Unknown174), x, y, width, height, 0, value / range * Unknown180, Unknown184,
+                      corner0, corner1, corner2, corner3);
     } else {
-        func_001FCCC8(func_002AC4B0(this, Unknown174), x, y, 0, width, height, Unknown180, value / range * Unknown184, corner0,
-                      corner1, corner2, corner3);
+        func_001FCCC8(func_002AC4B0(this, Unknown174), x, y, width, height, 0, Unknown180, value / range * Unknown184,
+                      corner0, corner1, corner2, corner3);
     }
     if (Unknown0A0) {
         if (Unknown188) {

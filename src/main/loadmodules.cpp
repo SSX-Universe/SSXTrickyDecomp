@@ -241,8 +241,8 @@ void cFlakeSpinnerLoad::func_002449F8(tSpinnerSlot* slots)
     D_00337FE8.func_0014EEE8(white);
     graphics->func_001E9458(5);
     float height = slots[3].ScaleY;
-    func_001FC728(&slots[3], 0.0f, 480.0f - height - 80.0f + 18.0f, 0, 700.0f, height + height, 6.0f, 1.0f);
-    func_001FC728(&slots[3], -57.0f, -76.0f, 2, 700.0f, height + height, 6.0f, 1.0f);
+    func_001FC728(&slots[3], 0.0f, 480.0f - height - 80.0f + 18.0f, 700.0f, height + height, 0, 6.0f, 1.0f);
+    func_001FC728(&slots[3], -57.0f, -76.0f, 700.0f, height + height, 2, 6.0f, 1.0f);
 }
 #endif
 
@@ -261,7 +261,7 @@ void cFlakeSpinnerLoad::func_00244EE8(float x, float value)
     D_00337FE8.Colour.R = 1.0f;
     D_00337FE8.Colour.G = 1.0f;
     D_00337FE8.Colour.B = 1.0f;
-    func_001FC178(&Slot, x, 420.5f, 0, width, 45.0f);
+    func_001FC178(&Slot, x, 420.5f, width, 45.0f, 0);
 }
 #endif
 

@@ -108,7 +108,7 @@ int cStartScreen::unknownSlot6()
     D_00337FE8.func_00181A48(tRGB(0.0f, 0.0f, 0.0f));
     D_00337FE8.func_0019B730(0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     D_00337FE8.func_00181A48(tRGB(0.0f, 0.0f, 0.0f));
-    func_001FC178(func_001F9E50(D_00337C58->Unknown728, 0x28), 0.0f, 0.0f, 0, 1.0f, 1.0f);
+    func_001FC178(func_001F9E50(D_00337C58->Unknown728, 0x28), 0.0f, 0.0f, 1.0f, 1.0f, 0);
     if (!Unknown44) {
         unknownSlot7();
     }
@@ -386,7 +386,7 @@ INCLUDE_ASM("main/loadscreens", func_001843E0__FPvffiff);
 void func_001843E0(void* record, float a, float b, int arg, float c, float d)
 {
     tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    func_001FC178(record, a, b, arg, entry->ScaleX * c, entry->ScaleY * d);
+    func_001FC178(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
 }
 #endif
 
