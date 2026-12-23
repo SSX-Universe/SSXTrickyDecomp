@@ -190,7 +190,7 @@ void cComputer::func_001387E8(tComputerInput* input)
             break;
         }
     }
-    input->Air.Unknown17 = static_cast<int>(func_001372F8(Unknown360) * 31.0f);
+    input->Air.Unknown17 = static_cast<int>(calcTurn(Unknown360) * 31.0f);
     input->Air.Unknown5 = static_cast<int>(Unknown888 * 31.0f);
     input->Air.Unknown11 = static_cast<int>(Unknown88C * 31.0f);
 }
@@ -228,7 +228,7 @@ void cComputer::func_00138AC0(tComputerInput* input)
     Unknown87C = 0;
     Unknown880 = 0;
     if (Unknown57B0.Unknown08 < 0.5f) {
-        input->Sit.Unknown8 = static_cast<int>(-func_001372F8(Unknown360) * 31.0f);
+        input->Sit.Unknown8 = static_cast<int>(-calcTurn(Unknown360) * 31.0f);
         Unknown878 = 26;
     }
 }
@@ -325,9 +325,9 @@ void cComputer::func_00138D60(tComputerInput* input)
     input->Spin.Unknown14 = direction(Unknown88C);
     input->Spin.Unknown0 = Unknown878;
     if (Unknown878 == 26 && Unknown888 == 0.0f && Unknown88C == 0.0f) {
-        input->Spin.Unknown20 = direction(-func_001372F8(Unknown360));
+        input->Spin.Unknown20 = direction(-calcTurn(Unknown360));
         t4Vector vector = Unknown57B0.Unknown30;
-        input->Spin.Unknown22 = direction(-func_001371E0(vector));
+        input->Spin.Unknown22 = direction(-calcTilt(vector));
     }
 }
 #endif

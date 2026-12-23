@@ -72,7 +72,7 @@ public:
     typedef void (cComputer::*Handler)(tComputerInput*);
     cComputer(const int bucket);
     virtual ~cComputer();
-    float func_001372F8(const t4vect& vector);
+    float calcTurn(const t4vect& target);
     void func_001383B0();
     virtual void func_00116AB8();
     virtual void func_00122E50(tComputerInput* input);
@@ -85,17 +85,22 @@ public:
     void func_00138B60(tComputerInput* input);
     void func_00138BB8(tComputerInput* input);
     void func_00138D60(tComputerInput* input);
+    // The handlers of D_0031D318 (SSX 3 names), in _Unknown/tu_001371E0.
+    void followPathCruise(tComputerInput* input);
+    void jumpSetupCruise(tComputerInput* input);
+    void attackTargetCruise(tComputerInput* input);
+    void avoidTargetCruise(tComputerInput* input);
+    float calcTilt(const t4vect& target);
     int func_00139210();
+    bool func_001396C8(int* value); // whether a rider is near enough to attack (value 1) or to avoid (0)
     bool func_001392A8(float* angle, int* passed, int* left, int* right);
     bool func_001393E0(float* angle, int* passed);
     bool func_001394E0(int* value);
     bool func_00139928(int index);
     void func_00139D58(int left, int right);
-    bool func_001396C8(int* value);
     int func_001399A8();
     int func_00139A30();
     bool func_00139AB8();
-    float func_001371E0(const t4vect& vector);
     float func_0013A0F0();
     void func_00139F60(tComputerInput* input);
     void func_0013A028(tComputerInput* input);
