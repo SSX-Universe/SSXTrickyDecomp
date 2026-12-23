@@ -70,7 +70,7 @@ float tAnimBankEntry::func_00158798(int anim, int mark)
     if (last <= 0) {
         last = 1;
     }
-    return (float)record->Marks[mark] / last;
+    return static_cast<float>(record->Marks[mark]) / last;
 }
 #endif
 
@@ -390,7 +390,7 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", unknownSlot2__16cBoarderSequence);
 // 91.7%, see doc/problematic_functions.md
 void cBoarderSequence::unknownSlot2()
 {
-    if ((int)Frame >= Unknown6C) {
+    if (static_cast<int>(Frame) >= Unknown6C) {
         Unknown0C = Unknown70;
     }
     cSkelSequence::unknownSlot2();

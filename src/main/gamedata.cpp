@@ -556,9 +556,9 @@ int tAIUnknownTable::func_00164398(int id, int stat)
         Slots[index].Unknown18->Stats[stat]++;
         int rider = Slots[index].Unknown14->Unknown00;
         Slots[index].Unknown18->ScaledPoints =
-            (int)(((float)AvailablePoints[index] / Unknown3840[index]) * PointScale[index]);
+            static_cast<int>((static_cast<float>(AvailablePoints[index]) / Unknown3840[index]) * PointScale[index]);
         Slots[index].Unknown18->ScaledStats[stat] =
-            (int)(((float)CurrentStats[index][stat] / MaxStats[index][stat]) *
+            static_cast<int>((static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat]) *
                   D_00331EA8[rider].StatScale[stat]);
         return 1;
     }
@@ -578,9 +578,9 @@ int tAIUnknownTable::func_001644E8(int id, int stat)
         Slots[index].Unknown18->Stats[stat]--;
         int rider = Slots[index].Unknown14->Unknown00;
         Slots[index].Unknown18->ScaledPoints =
-            (int)(((float)AvailablePoints[index] / Unknown3840[index]) * PointScale[index]);
+            static_cast<int>((static_cast<float>(AvailablePoints[index]) / Unknown3840[index]) * PointScale[index]);
         Slots[index].Unknown18->ScaledStats[stat] =
-            (int)(((float)CurrentStats[index][stat] / MaxStats[index][stat]) *
+            static_cast<int>((static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat]) *
                   D_00331EA8[rider].StatScale[stat]);
         return 1;
     }

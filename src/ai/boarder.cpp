@@ -988,15 +988,14 @@ void cBoarder::func_0011DA40()
 
 INCLUDE_ASM("ai/boarder", func_0011DB00);
 
-INCLUDE_ASM("ai/boarder", func_0011E608__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011E608__8cBoarderi);
 #ifdef SKIP_ASM
-// 90.5%, see doc/problematic_functions.md
-void cBoarder::func_0011E608()
+void cBoarder::func_0011E608(int points)
 {
     switch (D_0032DE8C) {
     case 3:
     case 5:
-        func_0011B018(Unknown5820.func_00155B10());
+        func_0011B018(Unknown5820.func_00155B10(points));
         break;
     }
 }

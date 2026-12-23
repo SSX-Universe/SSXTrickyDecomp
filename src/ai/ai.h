@@ -319,24 +319,81 @@ public:
     /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)
     /* 0x48 */ char Unknown48[0x28];
 };
-// What a rider keeps at 0x5820 (unnamed; the size isn't known).
+struct tRiderScoreEvent {
+    /* 0x00 */ int Type;
+    /* 0x04 */ char Unknown04[0x10];
+};
+
+// Scoring state at rider offset 0x5820. Replay frames store the first 0x24C bytes.
 class cAIUnknown5820 {
 public:
+    cAIUnknown5820();
     ~cAIUnknown5820() {}
     void func_00156DE0(int arg);
     void func_00155D98();
-    float func_00155410(); // unnamed
-    float func_00155B10();
+    float func_00155410();
+    int func_00155440();
+    int func_001554C0();
+    char* func_00155538(int* flag);
+    void func_00155A20();
+    float func_00155AA8();
+    float func_00155B10(int points);
     void func_00155BB8(float arg);
     void func_00157980(cBxReplayFrame* frame);
     void func_001579A8(cBxReplayFrame* frame);
     void func_00155CD0(float arg);
     void func_00155C60(int flag, float value);
+    void func_00155CA0(int value);
+    void func_00155DC8(float value);
+    void func_00155E00(int angle);
+    void func_00155E68(int angle);
+    void func_00156898();
+    int func_001568B0(int count);
+    void func_00157008();
+    int func_00157198(int angle);
+    void func_00157330(int type, int value, int arg, float duration);
 
-    /* 0x00 */ char Unknown00[0xC];
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ char Unknown10[0x78];
-    /* 0x88 */ int Unknown88;
+    /* 0x000 */ char Unknown00[0xC];
+    /* 0x00C */ int Unknown0C;
+    /* 0x010 */ char Unknown10[0x14];
+    /* 0x024 */ float Score;
+    /* 0x028 */ float Multiplier;
+    /* 0x02C */ float Unknown2C;
+    /* 0x030 */ int Angle30;
+    /* 0x034 */ int Angle34;
+    /* 0x038 */ char Unknown38[8];
+    /* 0x040 */ int Unknown40;
+    /* 0x044 */ char Unknown44[4];
+    /* 0x048 */ int Best48;
+    /* 0x04C */ int Best4C;
+    /* 0x050 */ char Unknown50[0x24];
+    /* 0x074 */ char Unknown74[0x14];
+    /* 0x088 */ int Unknown88;
+    /* 0x08C */ int Unknown8C;
+    /* 0x090 */ char Unknown90[4];
+    /* 0x094 */ int AwardPoints;
+    /* 0x098 */ int Awards500;
+    /* 0x09C */ int Awards2000;
+    /* 0x0A0 */ int Awards5000;
+    /* 0x0A4 */ int UnknownA4;
+    /* 0x0A8 */ int UnknownA8;
+    /* 0x0AC */ int UnknownAC;
+    /* 0x0B0 */ int UnknownB0;
+    /* 0x0B4 */ int UnknownB4;
+    /* 0x0B8 */ int UnknownB8;
+    /* 0x0BC */ int UnknownBC;
+    /* 0x0C0 */ char UnknownC0[0x1C];
+    /* 0x0DC */ float UnknownDC;
+    /* 0x0E0 */ float UnknownE0;
+    /* 0x0E4 */ int UnknownE4;
+    /* 0x0E8 */ char UnknownE8[0xC];
+    /* 0x0F4 */ int UnknownF4;
+    /* 0x0F8 */ char UnknownF8[0x38];
+    /* 0x130 */ char Unknown130[0x28];
+    /* 0x158 */ int Unknown158;
+    /* 0x15C */ tRiderScoreEvent Events[12];
+    /* 0x24C */ int Unknown24C;
+    /* 0x250 */ char Unknown250[0x70];
 };
 // What a rider keeps at 0x700 (unnamed, 0x88 bytes): six pointers of it lead into the pair of vectors at 0x6E0 of
 // the rider (func_001507E8 sets them from two vectors).
@@ -496,7 +553,7 @@ public:
     void func_0011AFA8();
     void func_0011AFE8();
     void func_0011E958(float value);
-    void func_0011E608();
+    void func_0011E608(int points);
     cAIUnknownA0* func_0011CA88();
     int func_0011D998();
     int func_0011D9E0();
@@ -551,7 +608,6 @@ public:
     /* 0x57A8 */ char Unknown57A8[8];
     /* 0x57B0 */ cAIUnknown57B0 Unknown57B0;
     /* 0x5820 */ cAIUnknown5820 Unknown5820;
-    /* 0x58AC */ char Unknown58AC[0x234];
     /* 0x5AE0 */ cBoarderHandler* Unknown5AE0;
     /* 0x5AE4 */ int Unknown5AE4;
     /* 0x5AE8 */ int Unknown5AE8;
