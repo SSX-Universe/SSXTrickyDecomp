@@ -125,8 +125,8 @@ float tAnimTrack::func_00157ED8(float time)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158030__10tAnimTrackPCUcf);
 #ifdef SKIP_ASM
-// Inlined by retail (descriptive names): the tracks aren't aligned, so their numbers are put together from bytes. A
-// float's lowest byte is left out and taken as 0x80.
+// Descriptive names: the tracks aren't aligned, so their numbers are put together from bytes. A float's lowest byte
+// is left out and taken as 0x80. Retail repeats the same code for each of the numbers func_00158030 reads.
 union tTrackFloat {
     float Value;
     struct {
@@ -164,14 +164,6 @@ union tTrackShort {
         unsigned short Byte1 : 8;
     } Bytes;
 };
-
-static inline unsigned short fetchShort(const unsigned char* data)
-{
-    tTrackShort number;
-    number.Bytes.Byte0 = data[0];
-    number.Bytes.Byte1 = data[1];
-    return number.Value;
-}
 
 // The value of a track that is stored one way, at a time: a constant, a line, a parabola or a cubic; a table of
 // bytes, halfwords or floats to interpolate in.
@@ -239,7 +231,10 @@ float tAnimTrack::func_00158030(const unsigned char* data, float time)
         float scale = fetchFloat24(data);
         data += 3;
         data += index * 2;
-        float first = fetchShort(data);
+        tTrackShort number;
+        number.Bytes.Byte0 = data[0];
+        number.Bytes.Byte1 = data[1];
+        float first = number.Value;
         data += 2;
         if (part == 0.0f) {
             value = first * scale + base;
@@ -838,12 +833,9 @@ void cBoarderSequence::unknownSlot0()
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A030__16cBoarderSequencef);
 #ifdef SKIP_ASM
-// Inlined by retail (descriptive name).
-static inline bool hasEnded(const cBoarderSequence* s) { return s->Frames[0] >= s->Animations[0]->Frames->Count - 1; }
-
 void cBoarderSequence::func_0015A030(float delta)
 {
-    if (Unknown20 && hasEnded(this)) {
+    if (Unknown20 && hasEnded()) {
         for (int i = 0; i < Count; i++) {
             Frames[i] = 0.0f;
         }

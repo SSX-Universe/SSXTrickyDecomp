@@ -122,7 +122,7 @@ public:
     tSequenceAnim* func_00158DC0(tAnimKey key);
     void func_00158EA0(int mode, int arg, int* list, int count);
     int func_00158FC0();
-    // Inlined by retail (descriptive names): the calls into the key's entry.
+    // Descriptive names: retail inlines these. It copies the key before each call, as an argument passed by value.
     float getMarkTime(tAnimKey key, int mark) { return Entries[key.Bank].func_00158798(key.Anim, mark); }
     int getMark(tAnimKey key, int index) { return Entries[key.Bank].func_001587E8(key.Anim, index); }
     void setMark(tAnimKey key, int index, int value) { Entries[key.Bank].func_00158818(key.Anim, index, value); }

@@ -23,7 +23,7 @@ public:
 };
 extern cAggressionManager* D_003352B4;
 
-// The locale text with this id.
+// Descriptive name: the locale text with this id.
 static inline const unsigned short* getText(int id)
 {
     return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id);

@@ -40,6 +40,8 @@ public:
     float func_00159E80();
     void func_0015A030(float delta);
     void func_0015A330(int frames);
+    // Descriptive name: inlined by func_0015A030 and in the rider's sequences (tu_0015F060).
+    bool hasEnded() const { return Frames[0] >= Animations[0]->Frames->Count - 1; }
 
     /* 0x78 */ tSequenceAnim* Animations[3];
     /* 0x84 */ tAnimKey Keys[3];

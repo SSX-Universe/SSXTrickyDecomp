@@ -346,7 +346,7 @@ int cAIUnknown46C0::func_0015FF40(int layer)
 {
     cBoarderSequence* sequence = Layers[layer].func_0015A6C8(SequenceIds[layer]);
     if (sequence) {
-        return sequence->Frames[0] >= sequence->Animations[0]->Frames->Count - 1;
+        return sequence->hasEnded();
     }
     return 0;
 }
@@ -522,20 +522,18 @@ int cAIUnknown46C0::func_00161360(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001613A0__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// Inlined by retail (descriptive name).
-static inline void clearVector(t3vect& v)
-{
-    v.Vector.Z = 0.0f;
-    v.Vector.X = 0.0f;
-    v.Vector.Y = 0.0f;
-}
-
 int cAIUnknown46C0::func_001613A0(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
     cBoarder* rider = Unknown24;
-    clearVector(rider->Unknown1FC);
-    clearVector(rider->Unknown208);
+    t3vect& first = rider->Unknown1FC;
+    first.Vector.Z = 0.0f;
+    first.Vector.X = 0.0f;
+    first.Vector.Y = 0.0f;
+    t3vect& second = rider->Unknown208;
+    second.Vector.Z = 0.0f;
+    second.Vector.X = 0.0f;
+    second.Vector.Y = 0.0f;
     return func_0015FCF8(0x1FF, 0, 5);
 }
 #endif
