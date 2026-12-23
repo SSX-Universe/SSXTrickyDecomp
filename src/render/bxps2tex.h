@@ -75,7 +75,7 @@ struct tPS2TexBlock {
     /* 0x04 */ int Texture; // the texture that holds it, or -1
     /* 0x08 */ int Index; // its index in the block table
     /* 0x0C */ tPS2TexBlock* Next; // the next block of the same size
-    /* 0x10 */ int Unknown10;
+    /* 0x10 */ tPS2TexBlock* Previous;
 };
 
 // descriptive name: the blocks of one size (0x18 bytes).
@@ -83,9 +83,19 @@ struct tPS2TexBlockSize {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Size; // in 256 byte units
     /* 0x08 */ int Count;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10;
+    /* 0x0C */ tPS2TexBlock* Unknown0C; // set to the first block too
+    /* 0x10 */ tPS2TexBlock* Unknown10;
     /* 0x14 */ tPS2TexBlock* First;
+};
+
+// Descriptive name: the textures of one size and kind, while the manager divides the GS memory up (the allocation is
+// tagged "Buckets").
+struct tPS2TexBucket {
+    /* 0x00 */ int Size; // in 256 byte units
+    // 1 locked, 2 locked in the high 8 bits, 4 a render target, 8 an 8 bit format, 0x10 in the high 8 bits' area
+    /* 0x04 */ int Flags;
+    /* 0x08 */ int NumTextures;
+    /* 0x0C */ int NumBlocks; // how many of them can be resident at once
 };
 
 // One slot of the manager's slot list (0x10 bytes).

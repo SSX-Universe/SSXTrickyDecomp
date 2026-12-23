@@ -6,6 +6,7 @@
 #include "string.h"
 #include "sort.h"
 #include "eekernel.h"
+#include "memmove.h"
 #include "realmem.h"
 #include "bx/appman.h"
 #include "ai/ai.h"
@@ -405,7 +406,496 @@ void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textu
 }
 #endif
 
+extern char D_003CE820[0x2000];      // room for the block sizes and the blocks
+extern tPS2TexSlot D_003D0820[80]; // the slot list
+
 INCLUDE_ASM("render/bxps2tex", func_001C1F50__10cPS2TexManiiii);
+#ifdef SKIP_ASM
+// 99.8%, see doc/problematic_functions.md
+// Divides the GS memory from a, b blocks long, up among the textures, and uploads the locked ones. c is the start of
+// the 32 bit buffers whose high 8 bits hold 8 bit textures and d their size.
+void cPS2TexMan::func_001C1F50(int a, int b, int c, int d)
+{
+    if (LoadTextures) {
+        NumTextures = NumLoadTextures;
+        Unknown14 = Unknown20;
+        MEM_copy(Textures, LoadTextures, NumLoadTextures * sizeof(tPS2TexEntry));
+        if (LoadTextures) {
+            delete[] LoadTextures;
+        }
+        LoadTextures = 0;
+        NumLoadTextures = 0;
+        Unknown20 = 0;
+    }
+    if (NumTextures == 0) {
+        return;
+    }
+    if (D_00337C58->Unknown730 == 0) {
+        Unknown44 = -1;
+        Unknown48 = -1;
+        Unknown4C = -1;
+        MipAddresses[0] = 0;
+        MipAddresses[1] = 0;
+        MipAddresses[2] = 0;
+    }
+    if (Unknown2C) {
+        Unknown30 = 0;
+        BlockSizes = 0;
+        Blocks = 0;
+        Unknown2C = 0;
+        Unknown38 = 0;
+    }
+    if (Slots) {
+        Slots = 0;
+    }
+    int available;
+    int slotAddress;
+    tPS2TexBucket* buckets = new ("Buckets", 0x10) tPS2TexBucket[NumTextures];
+    int numBuckets = 0;
+    int used = 0;
+    int slotSize;
+    if (Unknown14 < 80) {
+        NumSlots = Unknown14;
+        slotSize = NumSlots * 4;
+    } else {
+        NumSlots = 80;
+        slotSize = NumSlots * 4;
+    }
+    available = b - slotSize;
+    slotAddress = a + available;
+    debug_printf("uploading textures\n");
+
+    // One bucket per texture size and set of flags, smallest size first.
+    for (int i = 0; i < NumTextures; i++) {
+        Textures[i].Block = -1;
+        Textures[i].Slot = -1;
+        Textures[i].Unknown58 = 0.0f;
+        used += Textures[i].Unknown0C;
+        int j = 0;
+        while (1) {
+            if (Textures[i].Unknown0C < buckets[j].Size || j == numBuckets) {
+                MEM_move(&buckets[j + 1], &buckets[j], (numBuckets - j) * sizeof(tPS2TexBucket));
+                buckets[j].Size = Textures[i].Unknown0C;
+                buckets[j].Flags = 0;
+                if (Textures[i].Unknown00 == GM_TEXTYPE_LOCKED) {
+                    buckets[j].Flags = 0x21;
+                } else if (Textures[i].Unknown00 == GM_TEXTYPE_WINDOW) {
+                    buckets[j].Flags = 4;
+                } else if (Textures[i].Unknown00 == GM_TEXTYPE_LOCKED8H) {
+                    buckets[j].Flags = 2;
+                }
+                if (Textures[i].TexelFormat == 0x13) {
+                    buckets[j].Flags |= 8;
+                }
+                if (Textures[i].TexelFormat == 0x1B) {
+                    Textures[i].TexelFormat = 0x13;
+                    buckets[j].Flags |= 8;
+                }
+                if (Textures[i].Unknown48 == GM_TEXTYPE_LOCKED) {
+                    buckets[j].Flags |= 0x20;
+                }
+                buckets[j].NumBlocks = buckets[j].NumTextures = 1;
+                numBuckets++;
+                break;
+            } else {
+                int flags = 0;
+                if (Textures[i].Unknown00 == GM_TEXTYPE_LOCKED) {
+                    flags = 0x21;
+                } else if (Textures[i].Unknown00 == GM_TEXTYPE_WINDOW) {
+                    flags = 4;
+                } else if (Textures[i].Unknown00 == GM_TEXTYPE_LOCKED8H) {
+                    flags = 2;
+                }
+                if (Textures[i].TexelFormat == 0x13) {
+                    flags |= 8;
+                }
+                if (Textures[i].TexelFormat == 0x1B) {
+                    Textures[i].TexelFormat = 0x13;
+                    flags |= 8;
+                }
+                if (Textures[i].Unknown48 == GM_TEXTYPE_LOCKED) {
+                    flags |= 0x20;
+                }
+                if (Textures[i].Unknown0C == buckets[j].Size && flags == buckets[j].Flags) {
+                    buckets[j].NumTextures++;
+                    buckets[j].NumBlocks++;
+                    break;
+                }
+            }
+            j++;
+        }
+    }
+
+    // The high 8 bits of 32 bit buffers hold 8 bit textures: the locked ones first, then whole buckets, then parts.
+    if (d) {
+        int left = static_cast<unsigned int>(d) / 4;
+        int high8 = left;
+        for (int i = 0; i < numBuckets; i++) {
+            if ((buckets[i].Flags & 0x3A) == 0xA) {
+                int size = buckets[i].NumTextures * buckets[i].Size;
+                if (size < left) {
+                    left -= size;
+                    buckets[i].Flags |= 0x10;
+                    debug_printf("Assigning locked high8 to high8 area\n");
+                }
+            }
+        }
+        for (int i = 0; i < numBuckets; i++) {
+            if ((buckets[i].Flags & 0x38) == 8) {
+                int size = buckets[i].NumTextures * buckets[i].Size;
+                if (size < left) {
+                    left -= size;
+                    buckets[i].Flags |= 0x10;
+                }
+            }
+        }
+        for (int i = 0; i < numBuckets && left; i++) {
+            if ((buckets[i].Flags & 0x38) == 8) {
+                int count = left / buckets[i].Size;
+                int size = count * buckets[i].Size;
+                if (count > 0) {
+                    left -= size;
+                    buckets[numBuckets] = buckets[i];
+                    buckets[numBuckets].NumTextures = count;
+                    buckets[numBuckets].NumBlocks = count;
+                    buckets[numBuckets].Flags |= 0x10;
+                    numBuckets++;
+                    buckets[i].NumTextures -= count;
+                    buckets[i].NumBlocks -= count;
+                }
+            }
+        }
+        left = high8 - left;
+        used -= left;
+    }
+
+    // Joins the ordinary buckets of the same size.
+    for (int i = 0; i < numBuckets; i++) {
+        if (!(buckets[i].Flags & 0x17) && buckets[i].NumTextures) {
+            int found;
+            do {
+                found = -1;
+                for (int j = 0; j < numBuckets; j++) {
+                    if (i != j && !(buckets[j].Flags & 0x17) && buckets[j].Size == buckets[i].Size) {
+                        found = j;
+                        buckets[i].NumTextures += buckets[j].NumTextures;
+                        buckets[i].NumBlocks += buckets[j].NumBlocks;
+                        buckets[j].NumTextures = 0;
+                        buckets[j].NumBlocks = 0;
+                        break;
+                    }
+                }
+                if (found >= 0) {
+                    MEM_copy(&buckets[found], &buckets[found + 1], (numBuckets - (found + 1)) * sizeof(tPS2TexBucket));
+                    numBuckets--;
+                }
+            } while (found >= 0);
+        }
+    }
+
+    // Takes blocks away until they fit, each time where the textures that share blocks stay the fewest.
+    while (used > available) {
+        int best = -1;
+        float bestShare = 0.0f;
+        int last = numBuckets - (buckets[numBuckets - 1].NumBlocks == 1);
+        for (int i = 0; i < last; i++) {
+            if (buckets[i].NumBlocks > 1 && !(buckets[i].Flags & 0x17)) {
+                int missing = 0;
+                float share = 0.0f;
+                for (int j = 0; j < numBuckets; j++) {
+                    int blocks = buckets[j].NumBlocks - (i == j);
+                    missing += buckets[j].NumTextures - blocks;
+                    if (blocks) {
+                        share += static_cast<float>(missing) / static_cast<float>(blocks);
+                    }
+                }
+                if (best < 0 || share < bestShare) {
+                    best = i;
+                    bestShare = share;
+                }
+            }
+        }
+        buckets[best].NumBlocks--;
+        used -= buckets[best].Size;
+    }
+
+    // Gives blocks back while there is room.
+    bool done;
+    do {
+        done = true;
+        for (int i = 0; i < numBuckets && buckets[i].Size < available - used; i++) {
+            if (buckets[i].NumBlocks < buckets[i].NumTextures) {
+                buckets[i].NumBlocks++;
+                used += buckets[i].Size;
+                done = false;
+            }
+        }
+    } while (!done);
+
+    // Moves the special buckets to the front.
+    int numSpecial = 0;
+    for (int i = 0; i < numBuckets; i++) {
+        if (buckets[i].Flags & 0x17) {
+            if (i > 0 && numSpecial < i) {
+                tPS2TexBucket bucket = buckets[i];
+                MEM_move(&buckets[1], &buckets[0], i * sizeof(tPS2TexBucket));
+                buckets[0] = bucket;
+            }
+            numSpecial++;
+        }
+    }
+    Unknown40 = numSpecial;
+    Unknown38 = 0;
+    int i;
+    int j;
+    for (i = 0; i < numBuckets; i++) {
+        Unknown38 += buckets[i].NumBlocks;
+    }
+
+    // Lays out the block sizes and, behind them, the blocks.
+    char* memory = D_003CE820;
+    Unknown30 = reinterpret_cast<int>(memory);
+    BlockSizes = reinterpret_cast<tPS2TexBlockSize*>(memory);
+    Unknown2C = numBuckets;
+    memory += numBuckets * sizeof(tPS2TexBlockSize);
+    Blocks = reinterpret_cast<tPS2TexBlock*>(memory);
+    int index = 0;
+    for (i = 0; i < Unknown2C; i++) {
+        BlockSizes[i].Size = buckets[i].Size;
+        BlockSizes[i].Count = buckets[i].NumBlocks;
+        BlockSizes[i].Unknown00 = 0;
+        if (buckets[i].Flags & 0x10) {
+            BlockSizes[i].Unknown00 = 2;
+        }
+        if (buckets[i].Flags & 1) {
+            BlockSizes[i].Unknown00 |= 4;
+        } else if (buckets[i].Flags & 2) {
+            BlockSizes[i].Unknown00 |= 8;
+        } else if (buckets[i].Flags & 4) {
+            BlockSizes[i].Unknown00 |= 0x10;
+        }
+        BlockSizes[i].Unknown10 = BlockSizes[i].Unknown0C = BlockSizes[i].First = &Blocks[index];
+        tPS2TexBlock* first = BlockSizes[i].First;
+        for (j = 0; j < BlockSizes[i].Count; j++) {
+            first[j].Address = -1;
+            first[j].Texture = -1;
+            first[j].Index = index++;
+            if (j == 0) {
+                first[0].Previous = 0;
+            } else {
+                first[j].Previous = &first[j - 1];
+            }
+            if (j == BlockSizes[i].Count - 1) {
+                first[j].Next = 0;
+            } else {
+                first[j].Next = &first[j + 1];
+            }
+        }
+    }
+
+    // Gives the blocks their addresses.
+    int address = c;
+    for (i = 0; i < Unknown2C; i++) {
+        if (BlockSizes[i].Unknown00 & 2) {
+            for (tPS2TexBlock* block = BlockSizes[i].First; block; block = block->Next) {
+                block->Address = address;
+                address += BlockSizes[i].Size * 4;
+            }
+        }
+    }
+    address = a;
+    for (i = 0; i < Unknown2C; i++) {
+        if (BlockSizes[i].Unknown00 & 0x10) {
+            for (tPS2TexBlock* block = BlockSizes[i].First; block; block = block->Next) {
+                block->Address = address;
+                address += BlockSizes[i].Size;
+            }
+        }
+    }
+    for (i = 0; i < Unknown2C; i++) {
+        if (BlockSizes[i].Unknown00 & 4) {
+            for (tPS2TexBlock* block = BlockSizes[i].First; block; block = block->Next) {
+                block->Address = address;
+                address += BlockSizes[i].Size;
+            }
+        }
+    }
+    for (i = 0; i < Unknown2C; i++) {
+        if (!(BlockSizes[i].Unknown00 & 0x1E)) {
+            for (tPS2TexBlock* block = BlockSizes[i].First; block; block = block->Next) {
+                block->Address = address;
+                address += BlockSizes[i].Size;
+            }
+        }
+    }
+
+    while (!D_00337C58->Unknown724->IsRenderIdle()) {
+    }
+
+    // Uploads the locked textures, and as many of the others as fit into the high 8 bits.
+    int numLocked = NumLockedTextures;
+    for (i = 0; i < Unknown2C; i++) {
+        if ((BlockSizes[i].Unknown00 & 0xA) == 0xA) {
+            for (tPS2TexBlock* block = BlockSizes[i].First; block; block = block->Next) {
+                for (j = 0; j < NumTextures; j++) {
+                    if (Textures[j].Block < 0 && Textures[j].Unknown0C == BlockSizes[i].Size &&
+                        Textures[j].TexelFormat == 0x13 && Textures[j].Unknown00 == GM_TEXTYPE_LOCKED8H) {
+                        block->Texture = j;
+                        Textures[j].Block = block->Index;
+                        Textures[j].TexelFormat = 0x1B;
+                        func_001C3BA8(j, block->Address);
+                        numLocked--;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    for (i = 0; i < Unknown2C; i++) {
+        if ((BlockSizes[i].Unknown00 & 0xA) == 2) {
+            for (tPS2TexBlock* block = BlockSizes[i].First; block; block = block->Next) {
+                for (j = 0; j < NumTextures; j++) {
+                    if (Textures[j].Block < 0 && Textures[j].Unknown0C == BlockSizes[i].Size &&
+                        Textures[j].TexelFormat == 0x13 && Textures[j].Unknown00 == GM_TEXTYPE_DYNAMIC &&
+                        Textures[j].Unknown48 != GM_TEXTYPE_LOCKED) {
+                        block->Texture = j;
+                        Textures[j].Block = block->Index;
+                        Textures[j].TexelFormat = 0x1B;
+                        func_001C3BA8(j, block->Address);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    for (i = 0; i < NumTextures && numLocked; i++) {
+        if (Textures[i].Unknown00 == GM_TEXTYPE_WINDOW) {
+            bool found = false;
+            for (j = 0; j < Unknown2C && !found; j++) {
+                if ((BlockSizes[j].Unknown00 & 0x10) && BlockSizes[j].Size == Textures[i].Unknown0C) {
+                    for (tPS2TexBlock* block = BlockSizes[j].First; block; block = block->Next) {
+                        if (block->Texture < 0) {
+                            block->Texture = i;
+                            Textures[i].Block = block->Index;
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            numLocked--;
+        }
+        if (Textures[i].Unknown00 == GM_TEXTYPE_LOCKED) {
+            bool found = false;
+            for (j = 0; j < Unknown2C && !found; j++) {
+                if ((BlockSizes[j].Unknown00 & 4) && BlockSizes[j].Size == Textures[i].Unknown0C) {
+                    for (tPS2TexBlock* block = BlockSizes[j].First; block; block = block->Next) {
+                        if (block->Texture < 0) {
+                            block->Texture = i;
+                            Textures[i].Block = block->Index;
+                            found = true;
+                            func_001C3BA8(i, block->Address);
+                            break;
+                        }
+                    }
+                }
+            }
+            numLocked--;
+        }
+    }
+
+    Slots = D_003D0820;
+    address = slotAddress;
+    for (int i = 0; i < NumSlots; i++) {
+        Slots[i].Unknown00 = address;
+        Slots[i].Unknown04 = 4;
+        Slots[i].Texture = -1;
+        address += 4;
+    }
+    func_001C0DA8();
+    for (int i = 0; i < NumTextures; i++) {
+        switch (Textures[i].Unknown48) {
+        case 0:
+        case 1:
+            Textures[i].Unknown4C = Unknown00;
+            Textures[i].Unknown50 = Unknown04;
+            Textures[i].Unknown54 = Unknown08;
+            break;
+        case 2:
+            Textures[i].Unknown4C = 1;
+            Textures[i].Unknown54 = 0;
+            break;
+        }
+    }
+    if (D_00337C58->Unknown730) {
+        if (Unknown44 >= 0) {
+            tPS2TexEntry* texture = &Textures[Unknown44];
+            tPS2TexBlock* block = &Blocks[texture->Block];
+            int width = texture->Width >> 6;
+            MipAddresses[0] = block->Address | static_cast<long>(width > 0 ? width : 1) << 14;
+        }
+        if (Unknown48 >= 0) {
+            tPS2TexEntry* texture = &Textures[Unknown48];
+            tPS2TexBlock* block = &Blocks[texture->Block];
+            int width = texture->Width >> 6;
+            MipAddresses[1] = block->Address | static_cast<long>(width > 0 ? width : 1) << 14;
+        }
+        if (Unknown4C >= 0) {
+            tPS2TexEntry* texture = &Textures[Unknown4C];
+            tPS2TexBlock* block = &Blocks[texture->Block];
+            int width = texture->Width >> 6;
+            MipAddresses[2] = block->Address | static_cast<long>(width > 0 ? width : 1) << 14;
+        }
+        for (int i = 0; i < NumTextures; i++) {
+            switch (Textures[i].Unknown48) {
+            case 0:
+            case 1:
+                Textures[i].Unknown40 = 1;
+                switch (Textures[i].TexelFormat) {
+                case 0x13:
+                    Textures[i].Unknown44 = GM_TEXTYPE_LOCKED;
+                    break;
+                case 0:
+                    Textures[i].Unknown44 = GM_TEXTYPE_LOCKED8H;
+                    break;
+                case 0x1B:
+                    Textures[i].Unknown44 = GM_TEXTYPE_DYNAMIC;
+                    break;
+                }
+                break;
+            case 2:
+                Textures[i].Unknown40 = 0;
+                break;
+            }
+        }
+    }
+
+    int largest = 0;
+    for (int i = 0; i < NumTextures; i++) {
+        if (Textures[i].TexelFormat == 0x13) {
+            int size = Textures[i].Width * Textures[i].Height;
+            if (largest < size) {
+                largest = size;
+            }
+        }
+    }
+    if (largest) {
+        char* buffer = static_cast<char*>(REAL__MEM_alloc("swizzle buffer", largest, 0x10));
+        for (int i = 0; i < NumTextures; i++) {
+            tPS2TexEntry* texture = &Textures[i];
+            if (texture->TexelFormat == 0x13) {
+                texture->Unknown3C = true;
+                MEM_copy(buffer, texture->Data, texture->Width * texture->Height);
+                Swizzle8(texture->Width, texture->Height, buffer, texture->Data);
+            }
+        }
+        REAL__MEM_free(buffer);
+    }
+    if (buckets) {
+        delete[] buckets;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C3348__10cPS2TexMan);
 #ifdef SKIP_ASM
