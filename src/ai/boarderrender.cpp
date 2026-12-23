@@ -990,7 +990,7 @@ cBoarderRender::cBoarderRender()
 {
     Unknown200.Unknown1C8 = tBoarderRenderVector(0.0f, VisualAngerColour);
     Unknown3E0 = new ("BoardSpray", 0) cAIUnknown3E0;
-    Unknown008 = new ("BoaderShadow", 0) cUnknown1C8C38;
+    Unknown008 = new ("BoaderShadow", 0) cPlayerShadow;
     Unknown3E4 = new ("PlayerIndicator", 0) cAIUnknown3E4;
     Unknown3E8 = new ("VisualAnger", 0) cAIUnknown3E8;
     Unknown00C.clear();
@@ -1213,14 +1213,15 @@ void cBoarderHandler::func_001364D0()
             light.Vector.X = 0.0f;
             light.Vector.Y = 0.0f;
             light.Vector.Z = -1.0f;
-            Unknown008->func_001C7E90(middle, rider->Unknown1A0, light, rider->Unknown4AE0, reinterpret_cast<const t4Matrix*>(&rider->Unknown5760));
+            Unknown008->CalculateShadowProjection(middle, reinterpret_cast<const t3Vector&>(rider->Unknown1A0), light,
+                                                  rider->Unknown4AE0, reinterpret_cast<const t4Vector*>(&rider->Unknown5760));
             unsigned char previous = graphics->func_001E9448();
             graphics->func_001E9458(1);
             graphics->func_001E9478(2, 0, 0.08f);
             graphics->func_001E94E8(1);
             graphics->func_001E9418(0);
-            graphics->LockFrameToTexture(Unknown008->Texture);
-            graphics->ShadowClearLockTexture(Unknown008->Texture, tARGB(0.0f, 0.0f, 0.0f, 0.0f));
+            graphics->LockFrameToTexture(Unknown008->mLockTexture);
+            graphics->ShadowClearLockTexture(Unknown008->mLockTexture, tARGB(0.0f, 0.0f, 0.0f, 0.0f));
             float height = 0.0f;
             if (Unknown424 == 2) {
                 height = Unknown1BC >= 0.0f ? 0.0f : Unknown1BC < -5.0f ? -5.0f : Unknown1BC;
@@ -1234,7 +1235,7 @@ void cBoarderHandler::func_001364D0()
             graphics->func_001E94E8(0);
             graphics->func_001E9458(previous);
         }
-        Unknown008->func_001C8BC8();
+        Unknown008->AddShadow();
     }
     graphics->func_001E9418(3);
 }

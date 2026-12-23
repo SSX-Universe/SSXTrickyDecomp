@@ -7,7 +7,7 @@
 #include "render/ps2graphicsman.h"
 
 class cAIUnknown3E0;
-class cUnknown1C8C38;
+class cPlayerShadow;
 class cAIUnknown3E4;
 class cAIUnknown3E8;
 
@@ -215,7 +215,7 @@ public:
 
     /* 0x000 */ // cBoarder virtual base pointer
     /* 0x004 */ int Unknown004;
-    /* 0x008 */ cUnknown1C8C38* Unknown008; // the shadow (0x180 bytes)
+    /* 0x008 */ cPlayerShadow* Unknown008; // the shadow (0x180 bytes)
     /* 0x00C */ tBoarderValue Unknown00C;
     /* 0x020 */ tBoarderRenderRecord Unknown020;
     /* 0x200 */ tBoarderRenderRecord Unknown200;
