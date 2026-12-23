@@ -202,12 +202,10 @@ int cSpeechInstance::func_002282E0()
     }
     if (state == 1) {
         if (D_00343700->STREAM_Playing(mStream)) {
-            bool soon = static_cast<int>(D_00343700->STREAM_TimeRemaining(mStream)) < 500;
-            int result = 0;
-            if (soon) {
-                result = state;
+            if (static_cast<int>(D_00343700->STREAM_TimeRemaining(mStream)) < 500) {
+                return 1;
             }
-            return result;
+            return 0;
         }
     }
     return 0;

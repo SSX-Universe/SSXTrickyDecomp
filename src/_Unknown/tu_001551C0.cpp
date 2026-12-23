@@ -277,14 +277,13 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00155A20__14cAIUnknown5820);
 void cAIUnknown5820::func_00155A20()
 {
     MEM_fill(&Unknown74, 0, sizeof(Unknown74));
-    tTrickNameDef* values = Unknown130;
     Unknown74.Unknown70 = -1;
     tRiderScoreEvent* event = Events;
     for (int i = 0; i < 12; i++) {
         event->Type = 0;
         event++;
     }
-    MEM_fill(values, 0, sizeof(Unknown130));
+    MEM_fill(Unknown130, 0, sizeof(Unknown130));
     Unknown0C = 0;
     Unknown158 = 0;
     Unknown2C = Multiplier = 1.0f;
@@ -1432,11 +1431,9 @@ int cAIUnknown5820::func_00157198(int angle)
 {
     int rest = angle % 180;
     if (rest < -90) {
-        int turn = angle - 180;
-        angle = turn - rest;
+        angle = angle - (rest + 180);
     } else if (rest > 90) {
-        int turn = angle + 180;
-        angle = turn - rest;
+        angle = angle + (180 - rest);
     } else {
         angle -= rest;
     }
@@ -1465,19 +1462,19 @@ void cAIUnknown5820::func_001571E0(int type)
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00157268__14cAIUnknown5820PC13tTrickNameDef);
 #ifdef SKIP_ASM
+// 82.8%, see doc/problematic_functions.md
 // How many of the last tricks were this one. The trick takes the place of the oldest.
 int cAIUnknown5820::func_00157268(const tTrickNameDef* trick)
 {
     int count = 0;
-    // Compared as two words; retail has both in registers before the loop.
-    const int* key = reinterpret_cast<const int*>(trick);
-    int first = key[0];
-    int second = key[1];
     for (int i = 0; i < 5; i++) {
-        const int* last = reinterpret_cast<const int*>(&Unknown130[i]);
-        int lastFirst = last[0];
-        int lastSecond = last[1];
-        if (lastFirst == first && lastSecond == second && trick->lateGrab != 0x65 && trick->special != 0x2C) {
+        const tTrickNameDef* last = &Unknown130[i];
+        if (last->special == trick->special && last->grab == trick->grab && last->lateGrab == trick->lateGrab &&
+            last->spin == trick->spin && last->postSpin == trick->postSpin && last->monster == trick->monster &&
+            last->railSpin == trick->railSpin && last->flip == trick->flip && last->rail == trick->rail &&
+            last->takeoff == trick->takeoff && last->land == trick->land && last->reps == trick->reps &&
+            last->orient == trick->orient && last->toLate == trick->toLate &&
+            trick->lateGrab != 0x65 && trick->special != 0x2C) {
             count++;
         }
     }
@@ -1703,8 +1700,8 @@ void cAIUnknown5820::func_001579E0(const tTrickNameDef* trick)
     bool found = false;
     tAIUnknownSlotInfo* info = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(id));
     if (D_00337C58->Unknown730->LessonMan) {
-        int index = D_00337C58->Unknown730->LessonMan->Unknown4E8;
-        if (func_00157C18(trick, &func_00154638(info->Unknown00, index)->Name)) {
+        if (func_00157C18(trick,
+                          &func_00154638(info->Unknown00, D_00337C58->Unknown730->LessonMan->Unknown4E8)->Name)) {
             D_00337C58->Unknown730->LessonMan->func_0014C2A8();
         } else {
             D_00337C58->Unknown730->LessonMan->func_0014C2B8();

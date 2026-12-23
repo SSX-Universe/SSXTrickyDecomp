@@ -172,14 +172,13 @@ int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
         while (beat < 0) {
             beat += beats;
         }
-        float volume = level;
         float scale = 1.0f;
         SFX_Begin(bank, phraseStart + beat);
         if (Unknown3708) {
             OPTS_Vol(Unknown6E84);
         }
         OPTS_VolControl(&Unknown389C);
-        OPTS_ScaleVol(volume / 100.0f * scale);
+        OPTS_ScaleVol(level / 100.0f * scale);
         func_00225E40();
         SFX_End();
         (*beatIndex)++;
