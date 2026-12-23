@@ -563,7 +563,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `util/menu` | `setValue__14cFloatMenuItemPf` | 0x8 |
 | `visualfx/snowfall` | `_$_12cSnowFallMan` | 0x8 |
 
-## 3. Partial functions at 95% or more (232)
+## 3. Partial functions at 95% or more (233)
 
 Read the function's row in `doc/problematic_functions.md` first: it says what was already tried.
 
@@ -776,6 +776,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `lib/spch/spchpick` | `iSPCH_SaveChosenSentence` | 96.1% |
 | `_Unknown/tu_0025EDF0` | `func_00260278(cObjUnknown346488*, const cAIUnknownView*, int)` | 96.0% |
 | `realcore/system/ps2/inittmr` | `REAL__inittimer` | 96.0% |
+| `ai/boarder` | `cBoarderHandler type_info function` | 95.9% |
 | `lib/spch/spchrule` | `iSPCH_GetRuleSettings` | 95.9% |
 | `sound/icepick/worldtrigger` | `cWorldSound::CalculateVolume(float, float)` | 95.8% |
 | `ui/overlayman` | `cNextRaceOverlay::func_001C0058` | 95.8% |

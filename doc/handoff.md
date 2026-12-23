@@ -152,7 +152,7 @@ These are 0x30 bytes (12 instructions) or less: getters, setters, wrappers, empt
 - Search `../ssx3/src` for the same class or method, often under the same name.
 - Small constructors and destructors need the class layout. If the header doesn't have it yet, skip them.
 
-### List 3: partial functions at 95% or more (232)
+### List 3: partial functions at 95% or more (233)
 
 These are near-misses. Read the function's row in `doc/problematic_functions.md` first, so you don't repeat forms that were already tried. Rows that name the `mtc1` hazard nop are out of date: the build adds it now (`doc/decomp_workflow.md`, "The assembler step"), so check those functions again first. Spend a bounded amount of time on each one and record what you tried.
 
