@@ -623,7 +623,7 @@ public:
     /* 0x04 */ int StateMarker; // 0xDEADBF13 when written
     /* 0x08 */ int StateRail; // the id of the rail it switches (-1 for none)
     /* 0x0C */ int StateTime; // timer ticks until it expires
-    /* 0x10 */ int StateEnable; // whether it switches the rail on or off
+    /* 0x10 */ bool StateEnable; // whether it switches the rail on or off
 };
 
 // What a script asks for to make a rail node (descriptive name).
@@ -861,7 +861,7 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x58 */ cTexFlip Unknown58;
-    /* 0x2D0 */ int Unknown2D0;
+    /* 0x2D0 */ bool Unknown2D0;
 };
 
 extern unsigned int D_0031D478[8]; // how likely a block pauses, of 256, by the crowd's state
@@ -1110,7 +1110,7 @@ public:
     /* 0x0C */ int StateUnknown0C;
     /* 0x10 */ t2Vector UVOffset; // set by signals 5 and 6 (SSX 3's cUVScrollModifier::UV)
     /* 0x18 */ float StateUnknown18; // seconds since it last started or stopped
-    /* 0x1C */ int StateUnknown1C; // whether it is scrolling
+    /* 0x1C */ bool StateUnknown1C; // whether it is scrolling
     /* 0x20 */ int StateUnknown20;
 };
 

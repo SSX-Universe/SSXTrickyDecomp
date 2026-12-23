@@ -443,7 +443,6 @@ void cTimerNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __9cRailNodeiP15tInstanceRecordP13tMakeRailData);
 #ifdef SKIP_ASM
-// 94.0%, see doc/problematic_functions.md
 cRailNode::cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* data) : cControllerNode(bucket, 9, inst)
 {
     StateRail = data->Rail;
@@ -453,10 +452,9 @@ cRailNode::cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* dat
     flags |= 4;
     flags &= ~0x20u;
     flags |= 0x40;
-    bool enable = data->Enable != 0;
-    StateEnable = enable;
+    StateEnable = data->Enable != 0;
     Instance->m_iFlags = flags;
-    if (enable) {
+    if (StateEnable) {
         func_001403C0();
     } else {
         func_00140400();
@@ -1119,7 +1117,6 @@ void cZBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __13cUVScrollNodeiiP15tInstanceRecordP17tMakeUVScrollData);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
 cUVScrollNode::cUVScrollNode(const int bucket, const int type, tInstanceRecord* inst, tMakeUVScrollData* data)
     : cControllerNode(bucket, type, inst)
 {
@@ -1129,10 +1126,10 @@ cUVScrollNode::cUVScrollNode(const int bucket, const int type, tInstanceRecord* 
     UVOffset.Vector.Y = 0;
     Unknown64 = 0;
     TimeOn = data->TimeOn;
-    StateUnknown08 = data->Unknown0C;
+    StateUnknown1C = true;
     TimeOff = data->TimeOff;
     StateUnknown18 = 0;
-    StateUnknown1C = 1;
+    StateUnknown08 = data->Unknown0C;
     StateUnknown20 = 30;
     func_001421A8();
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
@@ -1232,7 +1229,7 @@ void cUVScrollNode::update()
         if (TimeOn <= StateUnknown18) {
             StateUnknown18 = 0.0f;
             if (TimeOff > 0.0f) {
-                StateUnknown1C = 0;
+                StateUnknown1C = false;
             }
             if (StateUnknown08 == 1 || StateUnknown08 == 2) {
                 UVScroll = -UVScroll;
@@ -1272,7 +1269,7 @@ void cUVScrollNode::update()
     } else if (TimeOff <= StateUnknown18) {
         StateUnknown18 = 0.0f;
         if (TimeOn > 0.0f) {
-            StateUnknown1C = 1;
+            StateUnknown1C = true;
         }
     }
 }
@@ -1485,17 +1482,17 @@ void cTexFlip::func_00142DA8()
 
 INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData);
 #ifdef SKIP_ASM
-// 92.4%, see doc/problematic_functions.md
+// 99.0%, see doc/problematic_functions.md
 cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data)
     : cControllerNode(bucket, 0xB, inst)
 {
-    StateUnknown10 = 0;
     StateUnknown0C = EA::Math::floatToInt(data->Unknown18 * 60.0f);
     StateUnknown14 = data->Unknown14 * (1.0f / 60.0f);
-    Unknown2D0 = 1;
+    Unknown2D0 = true;
     StateUnknown20 = data->Unknown10;
-    StateUnknown08 = data->Unknown1C;
+    StateUnknown10 = 0;
     StateUnknown18 = StateUnknown14;
+    StateUnknown08 = data->Unknown1C;
     StateUnknown24 = 30;
     if (data->StartId < StateUnknown10) {
         StateUnknown1C = EA::Math::floatToInt(EA::Math::fCeil(frand(StateUnknown10, StateUnknown10 + 8.0f)));
