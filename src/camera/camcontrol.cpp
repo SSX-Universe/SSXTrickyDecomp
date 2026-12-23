@@ -45,7 +45,6 @@ void func_001786D0(int value);
 
 INCLUDE_ASM("camera/camcontrol", __11cCamControli);
 #ifdef SKIP_ASM
-// 96.2%, see doc/problematic_functions.md
 cCamControl::cCamControl(int bucket) : cBxObjNode(bucket)
 {
     D_003368B0.func_00173A88();
@@ -53,8 +52,8 @@ cCamControl::cCamControl(int bucket) : cBxObjNode(bucket)
     D_00337780 = 0;
     D_0033777C = 1;
     func_001782D0();
-    D_003368A0 = 7;
     D_00337774 = 0;
+    D_003368A0 = 7;
     D_00337770 = 0;
 }
 #endif
@@ -142,20 +141,20 @@ const char* func_00178330()
 
 INCLUDE_ASM("camera/camcontrol", func_001783E8__Fv);
 #ifdef SKIP_ASM
-// 92.3%, see doc/problematic_functions.md
 // Loads the camera data files for the current track, the common ones and the scripts.
 void func_001783E8()
 {
+    // Retail copies the format to the stack too, but passes the literal to sprintf.
     const char format[] = "data/camera/%s";
     char path[0x80];
     const char* name = func_00178330();
     if (name) {
-        sprintf(path, format, name);
+        sprintf(path, "data/camera/%s", name);
         func_0016E4C0(&D_00336688, path);
     }
-    sprintf(path, format, func_00178310());
+    sprintf(path, "data/camera/%s", func_00178310());
     func_0016E4C0(&D_00336690, path);
-    sprintf(path, format, func_00178320());
+    sprintf(path, "data/camera/%s", func_00178320());
     func_0016E4C0(&D_00336698, path);
 }
 #endif
