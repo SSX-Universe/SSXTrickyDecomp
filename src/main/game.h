@@ -9,6 +9,7 @@
 #include "bx/bxobjnode.h"
 #include "math/matrix.h"
 #include "render/ps2graphicsman.h"
+#include "replay/recordheader.h"
 #include "util/menu.h"
 
 class cAI;
@@ -99,9 +100,7 @@ struct tGameView {
 };
 
 // The game's state, cGame's first base (RTTI; it has no vtable). Size 8.
-class cGameState {
-public:
-    /* 0x0 */ char Unknown0[8];
+class cGameState : public cReplayRecordHeader {
 };
 
 // One of the records of the object the game keeps at 0x24 (unnamed). Size 0x64.

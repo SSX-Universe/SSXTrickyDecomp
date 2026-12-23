@@ -7,6 +7,7 @@
 #include "math/vector.h"
 #include "object/counternode.h"
 #include "object/nodereplay.h"
+#include "replay/recordheader.h"
 
 // Four floats a script gives (unnamed; nothing in this unit reads them).
 struct tUnknown1FA108 {
@@ -50,10 +51,9 @@ struct tSplinePathPose {
 };
 
 // What a spline path node writes to the replay (RTTI name). Size 0x3C.
-class cSplinePathNodeState {
+class cSplinePathNodeState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize; // 0x3C when written
-    /* 0x04 */ int StateMarker; // 0xDEADBF1C when written
+    // StateSize is 0x3C and StateMarker 0xDEADBF1C when written.
     /* 0x08 */ int NumPoses;
     /* 0x0C */ int Unknown34; // at the path's end: 0 is done, 2 turns back, 3 stops, anything else starts again
     /* 0x10 */ int Unknown38; // which angles follow the path: 0 both, 1 the heading, 2 the pitch, 3 none
@@ -83,7 +83,7 @@ struct tSplinePathData {
 };
 
 // Moves an instance, or copies of its model, along a spline path (RTTI name). Size 0xA0.
-class cSplinePathNode : public cBxSortObjNode, public cSplinePathNodeState {
+class cSplinePathNode : public cBxSortObjNode, private cSplinePathNodeState {
 public:
     cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplinePathData* data);
     cSplinePathNode(int bucket, cBxReplayFrame* data);

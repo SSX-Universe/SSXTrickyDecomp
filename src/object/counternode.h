@@ -6,6 +6,7 @@
 #include "math/matrix.h"
 #include "bx/bxobjnode.h"
 #include "object/materialrecord.h"
+#include "replay/recordheader.h"
 
 // Descriptive name: whether a node is of a type (scriptnode.cpp and railmannode.cpp test it the same way).
 inline bool isNodeType(const cBxTypeObjNode* node, int type) { return node->ObjNodeType == type; }
@@ -151,10 +152,9 @@ public:
 void makeDead(tInstanceRecord* inst, const tMakeDeadData* data);
 
 // A counter node's saved state, written to the replay as one block. Size 0x10.
-class cCounterNodeState {
+class cCounterNodeState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize; // 0x10 when written
-    /* 0x04 */ int StateMarker; // 0xDEADBEFE when written
+    // StateSize is 0x10 and StateMarker 0xDEADBEFE when written.
     /* 0x08 */ short Count;
     /* 0x0A */ short Counted; // a bit for each signal argument 1-10 that was counted
     /* 0x0C */ int StateUnknown0C; // remaining timeout in ticks

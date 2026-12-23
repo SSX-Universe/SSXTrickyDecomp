@@ -6,6 +6,7 @@
 #include "common.h"
 #include "math/matrix.h"
 #include "math/vector.h"
+#include "replay/recordheader.h"
 
 // The animation data in a loaded chunk (PSP names). Size 0x18.
 struct tSegmentRecord {
@@ -52,10 +53,22 @@ public:
     cAnimSegment* nextSegment(int& seg, const float time);
 };
 
+// What an animation frame saves to the replay (RTTI name). Size 0x8C.
+class cAnimFrameState : public cReplayRecordHeader {
+public:
+    /* 0x08 */ int Seg[16]; // each active channel's current segment
+    /* 0x48 */ const tAnimRecord* AnimRecord;
+    /* 0x4C */ float Vals[16];
+};
+
 // The current values of one keyframed animation (names from the SSX 3 decomp, which has the PSP names). Size
 // 0x90 with the vtable pointer, which sits after the members (GCC 2.x layout).
-class cAnimFrame {
+class cAnimFrame : private cAnimFrameState {
 public:
+    // The base is private in retail's type info; the derived classes, the camera nodes and the front end read these two.
+    using cAnimFrameState::AnimRecord;
+    using cAnimFrameState::Vals;
+
     cAnimFrame() { init(); }
     cAnimFrame(const tAnimRecord* record, float time);
     virtual ~cAnimFrame();
@@ -63,11 +76,6 @@ public:
     void init();
     // SSX 3 name; Tricky's also updates the animation to time.
     void setAnimRecord(const tAnimRecord* record, float time);
-
-    /* 0x00 */ char Unknown00[8];
-    /* 0x08 */ int Seg[16]; // each active channel's current segment
-    /* 0x48 */ const tAnimRecord* AnimRecord;
-    /* 0x4C */ float Vals[16];
 };
 
 // A keyframed animation that also builds a transform matrix for a mesh.

@@ -5,6 +5,7 @@
 #include "object/counternode.h"
 #include "object/objunknown346488.h"
 #include "object/nodereplay.h"
+#include "replay/recordheader.h"
 
 // A pose's pointer is saved relative to its table (descriptive names).
 inline void makeRelative(tScriptPose& pose)
@@ -64,7 +65,7 @@ void func_0013BB88(const char* name);
 void func_0013D538(int script, void* unknown);
 
 // A script node's saved state (RTTI name), written to the replay as one piece. Size 0xB0.
-class cScriptNodeState {
+class cScriptNodeState : public cReplayRecordHeader {
 public:
     void write(cBxReplayFrame* data)
     {
@@ -80,8 +81,7 @@ public:
         makeAbsolute(End);
     }
 
-    /* 0x00 */ int StateSize; // 0xB0 when written
-    /* 0x04 */ int StateMarker; // 0xDEADBF01 when written
+    // StateSize is 0xB0 and StateMarker 0xDEADBF01 when written.
     /* 0x08 */ int Unknown38;
     /* 0x0C */ int Unknown3C;
     /* 0x10 */ float Unknown40;

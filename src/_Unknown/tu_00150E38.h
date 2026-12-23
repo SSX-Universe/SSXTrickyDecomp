@@ -2,6 +2,7 @@
 #define TU_00150E38_H
 
 #include "ai/boarderhandler.h"
+#include "replay/recordheader.h"
 
 class cBxReplayFrame;
 class cInput;
@@ -11,10 +12,8 @@ class cUnknown193118;
 class cUnknown193A78;
 union tComputerInput;
 
-class cPlayerState {
+class cPlayerState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ int Unknown08;
 };
 

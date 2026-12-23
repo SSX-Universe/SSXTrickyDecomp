@@ -3,6 +3,7 @@
 #define UNKNOWN_TU_00138210_H
 
 #include "ai/boarderhandler.h"
+#include "replay/recordheader.h"
 
 // The input word a computer rider makes each frame, in place of the pad's. Each handler fills it in its own way.
 union tComputerInput {
@@ -47,10 +48,8 @@ union tComputerInput {
 };
 
 // Saved immediately after the boarder handler, starting at 0x860.
-class cComputerState {
+class cComputerState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ float Unknown868;
     /* 0x0C */ float Unknown86C;
     /* 0x10 */ float Unknown870;
