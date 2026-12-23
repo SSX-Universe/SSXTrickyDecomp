@@ -5,6 +5,9 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `__17tOverlapIndexPooli` | `_Unknown/tu_0014F608` | 88.3% | Saved registers swapped for this and allocation result. | Local array pointer, member indexing and allocation by count or capacity. |
+| `func_0014F780__12tOverlapListP8tOverlap` | `_Unknown/tu_0014F608` | 88.3% | Stores to the two node links are reversed. | Set previous first, next first and update the tail between them. |
+| `__12tOverlapPooli` | `_Unknown/tu_0014F608` | 96.2% | Loop limit is formed in a2 instead of v0 with a subsequent move. | Next element by index and pointer, cached capacity and cached last index. |
 | `func_001937D0__14cUnknown193118` | `replay/replay` | 97.4% | Different registers for the player and scaled index, with one extra move. | Nested success path, early returns, local slot array pointer. |
 | `func_00153608__7cPlayerf` | `_Unknown/tu_00150E38` | 92.9% | Missing nop after mtc1 before comparing the float with zero. | Combined conditions and a nested test with a local slot pointer. |
 | `func_001535D0__7cPlayerf` | `_Unknown/tu_00150E38` | 92.9% | Missing nop after mtc1 before comparing the float with zero. | Combined conditions and a nested test with a local slot pointer. |
