@@ -10,14 +10,15 @@
 #    can be checked by hand;
 # 3. checks that every function the compiled objects call exists (tools/check_callees.py), while they are complete,
 #    and that no function that matches has a wrong switch jump table (tools/check_jumptables.py) or a wrong value in its own
-#    data (tools/check_data.py): objdiff doesn't compare those. Differences in partials are only listed. Every vtable
+#    data (tools/check_data.py): objdiff doesn't compare those. Differences in partials are only listed. Every
+#    address in a function that matches must be retail's (tools/check_addresses.py). Every vtable
 #    must be retail's, slot by slot, but for the slots in doc/evidence/vtables_known.tsv, a list that can only shrink
 #    (tools/check_vtables.py);
 # 4. builds and links the full executable, which must end with "out/SLUS_203.26: OK".
 # Where EA's library units can't be built (no Wine or SN compiler, see tools/cc/README.md), it says so and checks the
 # rest: their functions count neither as matching nor as lost, and MATCHING.md and the graphic stay as they are.
 # Exit status 0 only when there is no DROP, no LOST-MATCH, no unknown callee, no wrong jump table,
-# data value or vtable slot, and the link is OK.
+# data value, address or vtable slot, and the link is OK.
 BASE="${1:-HEAD}"
 cd "$(dirname "$0")/.." && . .venv/bin/activate || exit 1
 T=$(mktemp -d)
@@ -51,6 +52,8 @@ TABLES=0
 python3 tools/check_jumptables.py || TABLES=1
 VALUES=0
 python3 tools/check_data.py || VALUES=1
+ADDRESSES=0
+python3 tools/check_addresses.py || ADDRESSES=1
 VTABLES=0
 python3 tools/check_vtables.py --base "$BASE" || VTABLES=1
 configure
@@ -60,6 +63,7 @@ grep -qE '^(DROP|LOST-MATCH)' "$T/lost.txt" && STATUS=1
 [ $CALLEES = 0 ] || { echo "FAIL: compiled code calls symbols that nothing defines"; STATUS=1; }
 [ $TABLES = 0 ] || { echo "FAIL: a matching function has a wrong jump table, or the tables could not be checked"; STATUS=1; }
 [ $VALUES = 0 ] || { echo "FAIL: a matching function has a wrong value in its data, or the data could not be checked"; STATUS=1; }
+[ $ADDRESSES = 0 ] || { echo "FAIL: a matching function uses another address than retail, or they could not be checked"; STATUS=1; }
 [ $VTABLES = 0 ] || { echo "FAIL: a vtable has a wrong slot, or the list of known ones isn't right, or they could not be checked"; STATUS=1; }
 case "$LINK" in *"out/SLUS_203.26: OK"*) ;; *) echo "FAIL: the linked executable is not byte-identical"; STATUS=1;; esac
 [ "$UNBUILT" = 0 ] || NOTE=" (without the $UNBUILT EA library units, which were not built)"

@@ -198,6 +198,7 @@ porting, not copying.
 | `check_strings.py` | Compare string literals with retail (objdiff doesn't) | Early |
 | `check_jumptables.py` | Compare switch jump tables with retail: wrong `case` labels, which objdiff does not show | Early |
 | `check_data.py` | Compare floats, tables and pointers in data with retail, which objdiff does not | Early |
+| `check_addresses.py` | Compare the address of every global, field and call in a matching function with retail's | Early |
 | `tools/decomp_server`, `agent_client.py`, `review_queue.py`, `claim_tasks.py` | Task server, agent client and review queue | When agents start |
 | `psp_class.py`, `psp_disasm.py` and the other `psp_*` | Names and layouts from the SSX On Tour PSP debug build | Later: a name from there is two games removed from Tricky |
 

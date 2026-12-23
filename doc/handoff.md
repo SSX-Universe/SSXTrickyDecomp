@@ -70,6 +70,8 @@ Run everything from the repo root, in WSL:
      argument type or name in a declaration). Give the callee its name with `tools/rename_symbol.py`, or fix the declaration.
    - It runs `tools/check_jumptables.py` and `tools/check_data.py`, which fail when a matching function has a wrong `case`
      label or a wrong value in its own data. objdiff shows neither.
+   - It runs `tools/check_addresses.py`, which fails when a matching function uses another address than retail: the wrong
+     global, field or callee.
    - It links the executable, which must be byte-identical.
    - It prints PASS or FAIL. A FAIL must be fixed before committing.
    - If it lists "renamed, moved or gone" names, check that each one still matches under its new name.

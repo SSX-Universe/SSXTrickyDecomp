@@ -372,11 +372,14 @@ linked from C++ instead of asm, check the vtables they emit against retail: thos
 - `./configure.py -c && ninja` must end in `out/SLUS_203.26: OK` (the matching build is byte-identical).
 - `python3 tools/check_func.py --unit <unit>` for every unit you touched: no MATCH lost, no partial got worse.
 - A MATCH only covers the instructions. With the per-function objects built, these compare what they refer to with
-  retail, and `tools/verify_change.sh` runs both: a wrong matching function fails, a partial is only listed.
+  retail, and `tools/verify_change.sh` runs them all: a wrong matching function fails, a partial is only listed.
   - `python3 tools/check_jumptables.py [unit]`: the `case` labels of switches that use a jump table.
   - `python3 tools/check_data.py [unit]`: floats, tables, structs and pointers in the data the C++ defines. It can't
     see data that is only declared `extern`, vtables, data no compiled function refers to, or extra elements at the
     end of an unnamed retail array.
+  - `python3 tools/check_addresses.py [unit]`: the final address of every global, field and call, against the one in
+    retail's instruction. It lists what it can't resolve; give such a symbol its address in `symbol_addrs.txt`.
+    Differences in partials are only listed.
 - One commit per batch of functions, message naming the unit and the functions matched.
 
 ## Regenerating MATCHING.md and the progress graphic
