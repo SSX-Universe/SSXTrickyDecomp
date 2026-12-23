@@ -560,7 +560,6 @@ int tAIUnknownSlotInfo::func_00164060()
 
 INCLUDE_ASM("main/gamedata", func_001640A8__Fi);
 #ifdef SKIP_ASM
-// 58.5%, see doc/problematic_functions.md
 int func_001640A8(int count)
 {
     if (count < 5) {
@@ -575,7 +574,10 @@ int func_001640A8(int count)
     if (count < 20) {
         return 3;
     }
-    return count > 24 ? 5 : 4;
+    if (count < 25) {
+        return 4;
+    }
+    return 5;
 }
 #endif
 

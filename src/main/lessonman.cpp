@@ -398,7 +398,6 @@ void cLessonMan::func_0017DF00()
 
 INCLUDE_ASM("main/lessonman", func_0014BD98__10cLessonMan);
 #ifdef SKIP_ASM
-// 95.5%, see doc/problematic_functions.md
 void cLessonMan::func_0014BD98()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
@@ -418,25 +417,25 @@ void cLessonMan::func_0014BD98()
     D_00337FE8.Colour.G = 1.0f;
     D_00337FE8.Colour.B = 1.0f;
     tLessonTrick trick = TrickList->Tricks[TrickList->Current - 1];
-    cLessonRiderLink* link = player->Unknown870;
     int buttons = 0;
     int i;
     for (i = 0; i < 14; i++) {
         if ((trick.Unknown04 >> i) & 1) {
-            buttons |= link->Unknown70[i];
+            buttons |= player->Unknown870->Unknown70[i];
         }
     }
     for (i = 0; i < 26; i++) {
         if ((trick.Unknown08 >> i) & 1) {
-            if (link->Unknown4[i] != -1) {
-                buttons |= link->Unknown4[i];
+            int mask = player->Unknown870->Unknown4[i];
+            if (mask != -1) {
+                buttons |= mask;
             }
         }
     }
     buttons |= trick.Pose.Unknown04 & 0xF;
-    int directions = buttons & link->Unknown70[5];
-    int count = 0;
+    int directions = buttons & player->Unknown870->Unknown70[5];
     int first = -1;
+    int count = 0;
     for (int i = 0; i < 32; i++) {
         if ((directions >> i) & 1) {
             count++;

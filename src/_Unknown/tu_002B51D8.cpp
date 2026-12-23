@@ -13,21 +13,20 @@
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot44__10cFE3DWList);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 // Makes the two arrow icons.
 void cFE3DWList::unknownSlot44()
 {
-    Unknown13C = 0;
     Unknown190 = 2;
+    Unknown13C = 0;
     Unknown15C = 15.0f;
     cFE3DIcon* icon = new ("f3icon", 0) cFE3DIcon(Unknown0EC, this);
     icon->func_002ADF18();
+    icon->Unknown70 = 1;
     Unknown148 = icon;
-    Unknown148->Unknown70 = 1;
     icon = new ("f3icon", 0) cFE3DIcon(Unknown0EC, this);
     icon->func_002ADF30();
+    icon->Unknown70 = 1;
     Unknown14C = icon;
-    Unknown14C->Unknown70 = 1;
     Unknown154 = 0;
 }
 #endif
@@ -110,7 +109,6 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B5958__10cFE3DWList);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // How far the widget at Unknown194 is from being centred on the selected entry.
 t4Vector cFE3DWList::func_002B5958()
 {
@@ -121,8 +119,7 @@ t4Vector cFE3DWList::func_002B5958()
     widget->unknownSlot37(&other);
     size -= other;
     size *= 0.5f;
-    t4Vector offset = widget->Unknown80 - Unknown194->Unknown80;
-    t4Vector result = offset - size;
+    t4Vector result = widget->Unknown80 - Unknown194->Unknown80 - size;
     return result;
 }
 #endif

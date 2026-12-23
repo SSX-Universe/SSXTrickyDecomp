@@ -34,6 +34,24 @@ void cFE3DStateVideo::func_00276460()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002AB860", func_002717E8__15cFE3DStateVideo);
+#ifdef SKIP_ASM
+void cFE3DStateVideo::func_002717E8()
+{
+    cFE3D* fe = D_00337C58->Unknown734;
+    bool ended = Unknown154->unknownSlot5() != 0;
+    fe->UnknownF8 = 0;
+    delete Unknown154;
+    Unknown154 = 0;
+    if (ended) {
+        fe->UnknownA4->unknownSlot9(6);
+    }
+    fe->UnknownA8.func_00275B90();
+    if (Unknown15C) {
+        fe->UnknownA8.func_00275B10(reinterpret_cast<cFE3DState*>(Unknown15C));
+    }
+    delete this;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002AB860", func_00274DF0__15cFE3DStateVideoP10cFE3DState);
 #ifdef SKIP_ASM
