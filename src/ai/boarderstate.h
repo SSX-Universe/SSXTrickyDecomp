@@ -178,7 +178,7 @@ public:
     /* 0x290 */ t4Vector Unknown2A0;
     /* 0x2A0 */ char Unknown2B0[0x20];
     /* 0x2C0 */ t4Vector Unknown2D0;
-    /* 0x2D0 */ char Unknown2E0[4];
+    /* 0x2D0 */ int Unknown2E0;
     /* 0x2D4 */ int Unknown2E4;
     /* 0x2D8 */ char Unknown2E8[8];
     /* 0x2E0 */ t4Vector Unknown2F0;

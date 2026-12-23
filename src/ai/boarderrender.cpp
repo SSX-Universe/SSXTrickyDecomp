@@ -2,6 +2,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "math/eamath.h"
 
 #include "bx/appman.h"
 #include "realmem.h"
@@ -50,22 +51,46 @@ public:
 };
 
 // A record of the trail (unnamed): the two edges of the board. Size 0x40.
+// The rider's surface type; retail's stores of it don't alias the ints beside it, so it is an enum.
+enum tAIUnknownSurface { tAIUnknownSurface_0, tAIUnknownSurface_19 = 19 };
+
 struct tAIUnknownTrail {
     /* 0x00 */ t4Vector Left;
     /* 0x10 */ t4Vector Right;
-    /* 0x20 */ char Unknown20[0xC];
+    /* 0x20 */ float Unknown20; // the left edge's share of the light
+    /* 0x24 */ float Unknown24; // the right edge's
+    /* 0x28 */ float Unknown28; // fades the record in and out
     /* 0x2C */ float LeftAlpha;
     /* 0x30 */ float RightAlpha;
-    /* 0x34 */ int Unknown34;
-    /* 0x38 */ int IsEnd; // the strip stops here
+    /* 0x34 */ tAIUnknownSurface Unknown34; // the rider's Unknown290
+    /* 0x38 */ bool IsEnd; // the strip stops here
     /* 0x3C */ float Width; // of the texture
 };
 
 // The trail: a ring of up to 100 records.
 class cAIUnknown3E0Part8020 {
 public:
+    // Descriptive name: fades the oldest records.
+    void fadeEnd(int count)
+    {
+        if (count > 0) {
+            int index = Unknown1940 - Unknown1944 + count;
+            for (int i = 0; i < count; i++, index--) {
+                if (index < 0) {
+                    index += 100;
+                }
+                Records[index].Unknown28 -= 0.1f;
+                if (Records[index].Unknown28 < 0.0f) {
+                    Records[index].Unknown28 = 0.0f;
+                }
+                Records[index].LeftAlpha = Records[index].Unknown20 * Records[index].Unknown28;
+                Records[index].RightAlpha = Records[index].Unknown24 * Records[index].Unknown28;
+            }
+        }
+    }
     cAIUnknown3E0Part8020();
     void func_00132518();
+    float func_001325B8(cBoarderHandler* handler, const t4Vector& direction);
     void func_00132648(cBoarder* boarder);
     void func_001331A8();
     void func_001333C0(int side);
@@ -74,9 +99,14 @@ public:
     /* 0x0040 */ tAIUnknownTrail Records[100];
     /* 0x1940 */ int Unknown1940; // the next record to write
     /* 0x1944 */ int Unknown1944; // the number of records in use
-    /* 0x1948 */ char Unknown1948[8];
-    /* 0x1950 */ int Unknown1950; // whether the current record is drawn
-    /* 0x1954 */ char Unknown1954[0x3C];
+    /* 0x1948 */ float Unknown1948; // goes up to 1 while the trail is made
+    /* 0x194C */ float Unknown194C; // the side the light is on, from -1 to 1
+    /* 0x1950 */ bool Unknown1950; // whether the current record is drawn
+    /* 0x1954 */ char Unknown1954[0xC];
+    /* 0x1960 */ t4Vector Unknown1960; // where the last record was made
+    /* 0x1970 */ t4Vector Unknown1970; // the direction of travel then
+    /* 0x1980 */ float Unknown1980; // the trail's width then
+    /* 0x1984 */ char Unknown1984[0xC];
 };
 
 class cAIUnknown3E0Part99B0 {
@@ -209,6 +239,221 @@ static tRGB VisualAngerColour = tRGB(0.8f, 0.8f, 0.9f); // descriptive name
 #endif
 
 INCLUDE_ASM("ai/boarderrender", func_00132648__21cAIUnknown3E0Part8020P8cBoarder);
+#ifdef SKIP_ASM
+// Descriptive names, from func_00132648. The match needs along, clamp and cAIUnknown3E0Part8020::fadeEnd in line: retail
+// takes the addresses and constants again at each of them, and written in place GCC keeps them in registers.
+// The part of a vector along a unit vector.
+static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
+
+// Half of the trail's width, to one side.
+static inline t4Vector half(float width, const t4Vector& side) { return width * 0.5f * side; }
+
+static inline float clamp(float x, float low, float high)
+{
+    if (x < low) {
+        x = low;
+    } else if (high < x) {
+        x = high;
+    }
+    return x;
+}
+
+// A place 10 units over the ground under the rider.
+static inline t4Vector above(cBoarder* boarder) { return boarder->Unknown2D0 + 10.0f * boarder->Unknown2A0; }
+
+// t4vect::operator-() const in the PSP build.
+static inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; }
+
+// Makes the trail of the board: a new record when the rider has moved or turned far enough.
+void cAIUnknown3E0Part8020::func_00132648(cBoarder* boarder)
+{
+    float textureScale = 0.0f;
+    bool isMade;
+    switch (boarder->Unknown290) {
+    case 1:
+    case 2:
+    case 8:
+    case 15:
+    case 16:
+        textureScale = 0.02855919f;
+        isMade = true;
+        break;
+    case 5:
+        textureScale = 0.19974777f;
+        isMade = true;
+        break;
+    case 3:
+    case 4:
+        textureScale = 0.016661247f;
+        isMade = true;
+        break;
+    case 0:
+    case 6:
+    case 7:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 17:
+    case 18:
+    case 19:
+    default:
+        isMade = false;
+        break;
+    }
+    if (boarder->Unknown424 != 2 && boarder->Unknown424 != 5 && boarder->Unknown424 != 6) {
+        isMade = false;
+    }
+    if (boarder->Unknown2E0 == 2 || boarder->Unknown2E0 == 3) {
+        isMade = false;
+    }
+    if (!isMade) {
+        if (Unknown1948 != 0.0f) {
+            float fade = 0.0f;
+            int index = Unknown1940 - 1;
+            for (int i = 0; i < Unknown1944; i++) {
+                if (index < 0) {
+                    index += 100;
+                }
+                Records[index].Unknown28 *= fade;
+                Records[index].LeftAlpha = Records[index].Unknown20 * Records[index].Unknown28;
+                Records[index].RightAlpha = Records[index].Unknown24 * Records[index].Unknown28;
+                fade += 0.3f;
+                if (fade >= 1.0f) {
+                    break;
+                }
+                index--;
+            }
+        }
+        Unknown1948 = 0.0f;
+        Unknown1950 = false;
+        Records[Unknown1940].Unknown28 = Records[Unknown1940].Unknown20 = Records[Unknown1940].Unknown24 =
+            Records[Unknown1940].LeftAlpha = Records[Unknown1940].RightAlpha = Unknown1948;
+        return;
+    }
+
+    t4Vector rightFront; // the names of the four corners are guesses
+    t4Vector leftFront;
+    t4Vector leftBack;
+    t4Vector rightBack;
+    if (boarder->Unknown424 == 2) {
+        rightFront = boarder->Unknown5760.Rows[0];
+        leftFront = boarder->Unknown5760.Rows[1];
+        leftBack = boarder->Unknown5760.Rows[2];
+        rightBack = boarder->Unknown5760.Rows[3];
+    } else {
+        const t4Matrix* bones = boarder->Unknown79C.Unknown3CF8 ? boarder->Unknown79C.Unknown3CF8->Unknown4 : 0;
+        rightFront = getRow(bones[12], 3);
+        leftFront = getRow(bones[8], 3);
+        leftBack = boarder->Unknown5760.Rows[0];
+        rightBack = boarder->Unknown5760.Rows[3];
+    }
+
+    t4Vector side = !(boarder->Unknown150 % boarder->Unknown2A0);
+    t4Vector across = rightFront - rightBack;
+    t4Vector other = leftFront - leftBack;
+    float acrossWidth = across * side;
+    float otherWidth = other * side;
+    bool isRight = func_001325B8(boarder->Unknown5AE0, side) < func_001325B8(boarder->Unknown5AE0, -side);
+    float ramp = Unknown1948;
+    if (ramp == 0.0f) {
+        Unknown194C = isRight ? 1.0f : -1.0f;
+    } else {
+        Unknown194C = clamp(Unknown194C + (isRight ? 1.0f / 30.0f : -1.0f / 30.0f), -1.0f, 1.0f);
+    }
+    float left = Unknown194C * (2.0f / 3.0f);
+    float right = -Unknown194C * (2.0f / 3.0f);
+    float tilt = boarder->Unknown214.Vector.X;
+    if (tilt > 0.0f) {
+        left *= tilt * 0.5f + 1.0f;
+    } else {
+        right *= 1.0f - tilt * 0.5f;
+    }
+
+    t4Vector move;
+    move = boarder->Unknown2D0 - Unknown1960;
+    float distance = ~move;
+    if (distance != 0.0f) {
+        move /= distance;
+    }
+    float width = EA::Math::fAbs(acrossWidth);
+    float otherAbs = EA::Math::fAbs(otherWidth);
+    if (width < otherAbs) {
+        width = otherAbs;
+    }
+    if (boarder->Unknown1FC.Vector.X == 0.0f) {
+        width *= 1.0f - EA::Math::fAbs(tilt) * 0.85f;
+    }
+    float speed = ~boarder->Unknown150;
+    if (distance > 110.141884f || ramp == 0.0f ||
+        (speed > 138.88889f && (EA::Math::fAbs(width - Unknown1980) > 10.0799465f || move * Unknown1970 < 0.99604887f))) {
+        t4Vector offset = half(width, side);
+        t4Vector centre = above(boarder);
+        Unknown1960 = boarder->Unknown2D0;
+        Unknown1970 = move;
+        Unknown1980 = width;
+        Records[Unknown1940].Left = centre + offset;
+        Records[Unknown1940].Right = centre - offset;
+        Records[Unknown1940].Width = width * textureScale;
+        Records[Unknown1940].Unknown34 = static_cast<tAIUnknownSurface>(boarder->Unknown290);
+        Records[Unknown1940].IsEnd = Unknown1948 == 0.0f;
+        Unknown1940 = (Unknown1940 + 1) % 100;
+        Unknown1948 += 0.3f;
+        if (Unknown1948 > 1.0f) {
+            Unknown1948 = 1.0f;
+        }
+        float fade = Unknown1948;
+        Records[Unknown1940].RightAlpha = right * fade;
+        Records[Unknown1940].LeftAlpha = left * fade;
+        Records[Unknown1940].Unknown28 = fade;
+        Records[Unknown1940].Unknown24 = right;
+        Records[Unknown1940].Unknown20 = left;
+        if (Unknown1944 < 100) {
+            Unknown1944++;
+        }
+        fadeEnd(Unknown1944 - 90);
+    }
+
+    across = rightFront - leftFront;
+    other = rightFront - leftBack;
+    acrossWidth = side * across;
+    otherWidth = side * other;
+    if (EA::Math::fAbs(otherWidth) > EA::Math::fAbs(acrossWidth)) {
+        across = other;
+    }
+    float length = ~across;
+    t4Vector edge = across / length;
+    edge = !(edge - along(edge, boarder->Unknown2A0));
+    if (edge * side < 0.0f) {
+        edge = -edge;
+    }
+    t4Vector offset = half(length, edge);
+    t4Vector centre = above(boarder);
+    Current.Width = length * textureScale;
+    Current.Left = centre + offset;
+    Current.Right = centre - offset;
+    Current.LeftAlpha = left * Unknown1948;
+    Current.RightAlpha = right * Unknown1948;
+    if (Unknown1944 >= 2) {
+        int index = Unknown1940 - 1;
+        if (index < 0) {
+            index += 100;
+        }
+        tAIUnknownTrail& last = Records[index];
+        t4Vector step = Current.Left - last.Left;
+        if (step * boarder->Unknown150 < 0.0f) {
+            Current.Left = last.Left;
+        }
+        step = Current.Right - last.Right;
+        if (step * boarder->Unknown150 < 0.0f) {
+            Current.Right = last.Right;
+        }
+    }
+    Unknown1950 = true;
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_001331A8__21cAIUnknown3E0Part8020);
 
@@ -1055,7 +1300,7 @@ void func_00136EA0(cBoarderHandler* object)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", _GLOBAL_$I$__13cAIUnknown3E4);
+INCLUDE_ASM("ai/boarderrender", _GLOBAL_$I$func_00132648__21cAIUnknown3E0Part8020P8cBoarder);
 
 INCLUDE_ASM("ai/boarderrender", _$_13cAIUnknown3E0);
 
