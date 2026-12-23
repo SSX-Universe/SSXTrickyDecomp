@@ -11,13 +11,18 @@ struct tPatchRecord {
     /* 0x090 */ t4Matrix m_fBm1;
     /* 0x0D0 */ t4Matrix m_fBm2;
     /* 0x110 */ t4Matrix m_fBm3;
+    /* 0x150 */ t3Vector m_fvMin; // the bounding box
+    /* 0x15C */ t3Vector m_fvMax;
+    /* 0x168 */ char Unknown168[0x40];
+    /* 0x1A8 */ int Unknown1A8; // the surface type
+    /* 0x1AC */ int Unknown1AC;
 };
 
 // A line segment test (SSX 3 name and layout, as far as Tricky's code shows it). Size 0xA0.
 class cWorldLine : public cWorldIntersectType {
 public:
     cWorldLine(const t4Vector& start, const t4Vector& end, float ideal, tIntPrecision precision);
-    virtual void Transform(const t4Matrix& matrix, float scale);
+    virtual void Transform(const t4Matrix& matrix);
     virtual void UnTransform();
     virtual float GetIdealParam() const;
     virtual bool IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,

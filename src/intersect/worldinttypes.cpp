@@ -190,21 +190,6 @@ const t4Vector* cWorldIntersectType::func_0025D5B8() const
 #endif
 
 INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t3VectorT1);
-#ifdef SKIP_ASM
-bool cWorldIntersectType::IsInBox(const t3Vector& bMin, const t3Vector& bMax) const
-{
-    const t4Vector& max = boxMax;
-    if (max.Vector.X > bMin.Vector.X) {
-        const t4Vector& min = boxMin;
-        if (min.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y && min.Vector.Y < bMax.Vector.Y &&
-            max.Vector.Z > bMin.Vector.Z && min.Vector.Z < bMax.Vector.Z) {
-            return true;
-        }
-    }
-    return false;
-}
-
-#endif
 
 INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t4VectorT1);
 
@@ -232,9 +217,9 @@ void cWorldIntersectType::IntersectSubPatch(const tPatchRecord* patch, float u, 
 }
 #endif
 
-INCLUDE_ASM("intersect/worldinttypes", func_0025D7A8__19cWorldIntersectTypeRC8t4Vector);
+INCLUDE_ASM("intersect/worldinttypes", func_0025D7A8__19cWorldIntersectTypeRC8t4Vectorf);
 #ifdef SKIP_ASM
-bool cWorldIntersectType::func_0025D7A8(const t4Vector& vector)
+bool cWorldIntersectType::func_0025D7A8(const t4Vector& normal, float t)
 {
     return false;
 }

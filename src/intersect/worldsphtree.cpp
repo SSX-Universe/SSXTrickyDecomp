@@ -3,9 +3,9 @@
 
 INCLUDE_ASM("intersect/worldsphtree", __13cWorldSphTreeP12bxSphereTreeb);
 
-INCLUDE_ASM("intersect/worldsphtree", Transform__13cWorldSphTreeRC8t4Matrixf);
+INCLUDE_ASM("intersect/worldsphtree", Transform__13cWorldSphTreeRC8t4Matrix);
 #ifdef SKIP_ASM
-void cWorldSphTree::Transform(const t4Matrix& matrix, float scale)
+void cWorldSphTree::Transform(const t4Matrix& matrix)
 {
     localTree = *st;
     st = &localTree;

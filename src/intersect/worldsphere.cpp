@@ -5,9 +5,9 @@ bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, 
 bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,
                      t4Vector& inorm, float& param);
 
-INCLUDE_ASM("intersect/worldsphere", Transform__12cWorldSphereRC8t4Matrixf);
+INCLUDE_ASM("intersect/worldsphere", Transform__12cWorldSphereRC8t4Matrix);
 #ifdef SKIP_ASM
-void cWorldSphere::Transform(const t4Matrix& matrix, float scale)
+void cWorldSphere::Transform(const t4Matrix& matrix)
 {
     cen = matrix * origCen;
     IsTransformed = 1;

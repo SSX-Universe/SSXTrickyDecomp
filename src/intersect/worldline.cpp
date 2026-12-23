@@ -3,9 +3,9 @@
 
 bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float tolerance);
 
-INCLUDE_ASM("intersect/worldline", Transform__10cWorldLineRC8t4Matrixf);
+INCLUDE_ASM("intersect/worldline", Transform__10cWorldLineRC8t4Matrix);
 #ifdef SKIP_ASM
-void cWorldLine::Transform(const t4Matrix& matrix, float scale)
+void cWorldLine::Transform(const t4Matrix& matrix)
 {
     p0 = matrix * origP0;
     dp = matrix * origDp;

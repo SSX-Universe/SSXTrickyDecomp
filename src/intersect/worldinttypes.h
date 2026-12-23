@@ -55,11 +55,11 @@ struct tPolyModelMesh {
 class cWorldIntersectType {
 public:
     // The vtable slots follow retail's order (slot 0 first, the type-info entry not counted).
-    virtual void Transform(const t4Matrix& matrix, float scale) = 0;
+    virtual void Transform(const t4Matrix& matrix) = 0;
     virtual void UnTransform() = 0;
     // The hit parameter this test prefers when several hits are found; negative for any hit.
     virtual float GetIdealParam() const = 0;
-    virtual bool func_0025D7A8(const t4Vector& vector);
+    virtual bool func_0025D7A8(const t4Vector& normal, float t);
     virtual bool IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
                           t4Vector& point, t4Vector& hitNormal, float& param) const = 0;
     virtual bool Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
@@ -78,18 +78,31 @@ public:
                                    float& t) const;
 
     // True when the shape's box overlaps the box bMin-bMax.
-    bool IsInBox(const t3Vector& bMin, const t3Vector& bMax) const;
-    bool IsInBox(const t4Vector& bMin, const t4Vector& bMax) const
+    bool IsInBox(const t3Vector& bMin, const t3Vector& bMax) const
     {
+        bool inside = false;
         const t4Vector& max = boxMax;
         if (max.Vector.X > bMin.Vector.X) {
             const t4Vector& min = boxMin;
             if (min.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y && min.Vector.Y < bMax.Vector.Y &&
                 max.Vector.Z > bMin.Vector.Z && min.Vector.Z < bMax.Vector.Z) {
-                return true;
+                inside = true;
             }
         }
-        return false;
+        return inside;
+    }
+    bool IsInBox(const t4Vector& bMin, const t4Vector& bMax) const
+    {
+        bool inside = false;
+        const t4Vector& max = boxMax;
+        if (max.Vector.X > bMin.Vector.X) {
+            const t4Vector& min = boxMin;
+            if (min.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y && min.Vector.Y < bMax.Vector.Y &&
+                max.Vector.Z > bMin.Vector.Z && min.Vector.Z < bMax.Vector.Z) {
+                inside = true;
+            }
+        }
+        return inside;
     }
     // The same test as IsInBox, instruction for instruction (nothing in the split asm refers to it).
     bool func_0025D700(const t4Vector& bMin, const t4Vector& bMax) const;

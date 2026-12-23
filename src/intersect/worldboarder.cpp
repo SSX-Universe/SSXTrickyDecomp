@@ -19,17 +19,17 @@ cWorldBoarder::cWorldBoarder(cBoarderSphereTree* tree, bool isLow)
 }
 #endif
 
-INCLUDE_ASM("intersect/worldboarder", func_0025D7A8__13cWorldBoarderRC8t4Vector);
+INCLUDE_ASM("intersect/worldboarder", func_0025D7A8__13cWorldBoarderRC8t4Vectorf);
 #ifdef SKIP_ASM
-bool cWorldBoarder::func_0025D7A8(const t4Vector& vector)
+bool cWorldBoarder::func_0025D7A8(const t4Vector& normal, float t)
 {
-    return Unknown2D0 != 0 && vector * Unknown2E0 > 0.8f;
+    return Unknown2D0 != 0 && normal * Unknown2E0 > 0.8f;
 }
 #endif
 
-INCLUDE_ASM("intersect/worldboarder", Transform__13cWorldBoarderRC8t4Matrixf);
+INCLUDE_ASM("intersect/worldboarder", Transform__13cWorldBoarderRC8t4Matrix);
 #ifdef SKIP_ASM
-void cWorldBoarder::Transform(const t4Matrix& matrix, float scale)
+void cWorldBoarder::Transform(const t4Matrix& matrix)
 {
     localTree = *st;
     st = &localTree;
@@ -145,7 +145,14 @@ cWorldBoarder::~cWorldBoarder()
 
 INCLUDE_ASM("intersect/worldboarder", __tf13cWorldBoarder);
 
-INCLUDE_ASM("intersect/worldboarder", func_00257D50);
+INCLUDE_ASM("intersect/worldboarder", func_00257D50__FRC8t4Vectorf);
+#ifdef SKIP_ASM
+// This unit's out-of-line copy of the operator.
+t4Vector func_00257D50(const t4Vector& v, float scale)
+{
+    return v * scale;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldboarder", func_00257D80__FPv);
 #ifdef SKIP_ASM

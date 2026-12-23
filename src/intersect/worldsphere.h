@@ -7,7 +7,7 @@
 class cWorldSphere : public cWorldIntersectType {
 public:
     cWorldSphere(const t4Vector& center, float radius);
-    virtual void Transform(const t4Matrix& matrix, float scale);
+    virtual void Transform(const t4Matrix& matrix);
     virtual void UnTransform();
     virtual float GetIdealParam() const;
     virtual bool IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,

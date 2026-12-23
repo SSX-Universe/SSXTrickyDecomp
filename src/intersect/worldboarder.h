@@ -54,10 +54,10 @@ public:
 class cWorldBoarder : public cWorldIntersectType {
 public:
     cWorldBoarder(cBoarderSphereTree* tree, bool isLow); // SSX 3's cWorldRider constructor
-    virtual void Transform(const t4Matrix& matrix, float scale);
+    virtual void Transform(const t4Matrix& matrix);
     virtual void UnTransform();
     virtual float GetIdealParam() const;
-    virtual bool func_0025D7A8(const t4Vector& vector);
+    virtual bool func_0025D7A8(const t4Vector& normal, float t);
     virtual bool IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
                           t4Vector& point, t4Vector& hitNormal, float& param) const;
     virtual bool Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
