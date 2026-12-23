@@ -5,12 +5,19 @@
 #include "math/matrix.h"
 #include "math/eamath.h"
 #include "bx/appman.h"
+#include "ai/boarder.h"
+#include "main/game.h"
 #include "render/ps2graphicsman.h"
 
 // Descriptive name: the larger of the two.
 static inline float maxFloat(float a, float b) { return a < b ? b : a; }
 // Descriptive name: the smaller of the two.
 static inline float minFloat(float a, float b) { return b < a ? b : a; }
+
+// Descriptive name: the age a strip goes at.
+static const float kStripLife = 0.9949894f;
+// Descriptive name: the speed the strips stop growing at.
+static const float kStripMaxSpeed = 608.3426f;
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0PartA320);
@@ -63,12 +70,12 @@ void cAIUnknown3E0PartA320::func_0012C190(tBoardSprayStrip& strip, const t4Vecto
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C4D0__21cAIUnknown3E0PartA320R16tBoardSprayStripRC8t4VectorT2T2T2ffff);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C4D0__21cAIUnknown3E0PartA320R16tBoardSprayStripRC8t4VectorfT2T2T2fff);
 #ifdef SKIP_ASM
 // Shapes a strip as a fan, tapering to its two ends.
 // Partial, 97.7% (doc/problematic_functions.md).
-void cAIUnknown3E0PartA320::func_0012C4D0(tBoardSprayStrip& strip, const t4Vector& velocity, const t4Vector& side,
-                                          const t4Vector& up, const t4Vector& across, float size, float width,
+void cAIUnknown3E0PartA320::func_0012C4D0(tBoardSprayStrip& strip, const t4Vector& lean, float size, const t4Vector& side,
+                                          const t4Vector& up, const t4Vector& across, float width,
                                           float alpha, float along)
 {
     float scale = 1.0f; // the random share of the radius
@@ -89,7 +96,7 @@ void cAIUnknown3E0PartA320::func_0012C4D0(tBoardSprayStrip& strip, const t4Vecto
         t4Vector offset = cosine * side + sine * up;
         float radius = scale * size * taper;
         strip.Left[i] = across * width * place;
-        strip.Right[i] = radius * (offset + along * velocity);
+        strip.Right[i] = radius * (offset + along * lean);
         strip.Alpha[i] = alpha * scale * taper;
     }
 }
@@ -100,6 +107,61 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C7E0__21cAIUnknown3E0PartA320P8cBoa
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012CCC8);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D108__21cAIUnknown3E0PartA320P8cBoarder);
+#ifdef SKIP_ASM
+// Throws up a new strip when the rider digs an edge in, and moves the old ones.
+void cAIUnknown3E0PartA320::func_0012D108(cBoarder* boarder)
+{
+    Unknown0010 *= 0.6666666f;
+    float lean = EA::Math::fAbs(boarder->Unknown1FC.X); // named: the match needs it
+    if (boarder->Unknown2E0 != tUnknown2E0_2 && lean > 0.7f && boarder->Unknown424 == MS_Ground) {
+        const tAIUnknown24* surface = &D_00337C58->Unknown730->Unknown24->Unknown000[boarder->Unknown290];
+        if (Unknown0014 <= 0.0f || surface->Unknown58 < 0.02f) {
+            float speed = ~boarder->Unknown150 * 0.5396713f;
+            if (speed > 71.93751f) {
+                if (speed > kStripMaxSpeed) {
+                    speed = kStripMaxSpeed;
+                }
+                if (Unknown0018 < 5) {
+                    Unknown0018++;
+                }
+                Unknown001C = (Unknown001C + 4) % 5;
+                tBoardSprayStrip& strip = Unknown0020[Unknown001C];
+                const t4Vector& normal = boarder->Unknown2A0;
+                t4Vector flat = boarder->Unknown150 - normal * (boarder->Unknown150 * normal);
+                t4Vector across = getRow(boarder->Unknown4A60, 0);
+                across = !(across - (across * normal) * normal);
+                t4Vector forward = !flat;
+                t4Vector side = forward % normal;
+                if (across * side < 0.0f) {
+                    side = -1.0f * side;
+                }
+                strip.Unknown3B8 = 0.0f;
+                strip.NumPoints = 12;
+                strip.Unknown3BC = (speed * (0.8f / kStripMaxSpeed) + 0.2f) * kStripLife;
+                strip.Colour = boarder->Unknown5AE0->Unknown470;
+                strip.Position = boarder->Unknown2D0;
+                strip.Velocity = flat;
+                func_0012C4D0(strip, normal, speed, forward, side, across, 80.0f, surface->Unknown58 * 0.4f, 0.4f);
+                Unknown0014 += (1.0f - speed * (0.6f / kStripMaxSpeed)) * 0.25f + frand(0.0f, 0.08f);
+            }
+        } else {
+            Unknown0014 -= 1.0f / 60.0f;
+        }
+    } else {
+        Unknown0014 = 0.0f;
+    }
+    for (int i = 0; i < Unknown0018; i++) {
+        tBoardSprayStrip& strip = Unknown0020[(Unknown001C + i) % 5];
+        strip.Unknown3B8 += 1.0f / 60.0f;
+        if (strip.Unknown3B8 > kStripLife) {
+            Unknown0018 = i;
+            break;
+        }
+        strip.Velocity *= 0.98197895f;
+        strip.Position += (1.0f / 60.0f) * strip.Velocity;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D6C0);
 

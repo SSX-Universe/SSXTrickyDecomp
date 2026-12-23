@@ -170,7 +170,7 @@ struct tBoardSprayStrip {
     /* 0x340 */ float Alpha[25];
     /* 0x3A4 */ tBoarderRenderVector Colour;
     /* 0x3B4 */ int NumPoints;
-    /* 0x3B8 */ int Unknown3B8;
+    /* 0x3B8 */ float Unknown3B8; // its age
     /* 0x3BC */ float Unknown3BC;
 };
 
@@ -185,14 +185,14 @@ public:
     void func_0012D108(cBoarder* boarder);
     void func_0012C190(tBoardSprayStrip& strip, const t4Vector& velocity, const t4Vector& side, const t4Vector& up,
                        float size, float jitter, float alpha, float along);
-    void func_0012C4D0(tBoardSprayStrip& strip, const t4Vector& velocity, const t4Vector& side, const t4Vector& up,
-                       const t4Vector& across, float size, float width, float alpha, float along);
+    void func_0012C4D0(tBoardSprayStrip& strip, const t4Vector& lean, float size, const t4Vector& side, const t4Vector& up,
+                       const t4Vector& across, float width, float alpha, float along);
 
     /* 0x0000 */ char Unknown0000[0x10];
-    /* 0x0010 */ int Unknown0010;
-    /* 0x0014 */ int Unknown0014;
-    /* 0x0018 */ int Unknown0018;
-    /* 0x001C */ int Unknown001C;
+    /* 0x0010 */ float Unknown0010;
+    /* 0x0014 */ float Unknown0014; // the time to the next strip
+    /* 0x0018 */ int Unknown0018;   // the strips in use
+    /* 0x001C */ int Unknown001C;   // the newest one
     /* 0x0020 */ tBoardSprayStrip Unknown0020[5];
 };
 
