@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Type-info functions (__tf<class>): which class each retail one builds, and whether a compiled one is the same.
 
-The compiler writes a type-info function for every class with virtual functions and for the bases of such a class.
+The compiler writes a type-info function for every class with virtual functions and, for a class without a key
+function, one copy in every object file that needs it. Retail keeps those copies, but a name can have only one address
+in config/us/symbol_addrs.txt, so the other copies are func_XXXXXXXX. pair_copies() finds the compiled function that
+belongs to such a copy.
 
 Nothing here is a list written by hand: the class comes from retail's bytes, from the class string that the function
 passes to __rtti_user, __rtti_si or __rtti_class. problems() then proves that a compiled function is the same as a
@@ -10,6 +13,7 @@ string, the type_info object of the same class, the type-info function of the sa
 with their offsets, access and virtual flags). objdiff counts such operands as mere data names.
 
     python3 tools/type_info.py                 list retail's type-info functions: address, class, calls
+    python3 tools/type_info.py --copies        the retail copies that a unit of ours emits, and those that it proves
     python3 tools/type_info.py --selftest      plant wrong pairings and check that every one is rejected
 """
 import json, os, re, struct, sys
@@ -199,14 +203,28 @@ def placeholder(name):
     return int(m.group(1), 16) if m else None
 
 
+def pair_copies(retail, left_names, right_names):
+    """{retail func_ name: compiled __tf name} for one unit. A compiled function counts for one retail address only: the
+    one that has its name, if the unit holds it, or else the first copy."""
+    used, out = set(left_names), {}
+    for name in sorted(n for n in left_names if placeholder(n) is not None):
+        cls = retail.functions.get(placeholder(name))
+        ours = f"__tf{cls}"
+        if cls is not None and ours in right_names and ours not in used:
+            out[name] = ours
+            used.add(ours)
+    return out
+
+
 def check_unit(retail, data, base_path):
-    """{retail name: problems} of one unit's type-info functions that our object emits (data: objdiff's JSON of
-    the unit)."""
+    """{retail name: problems} of one unit's type-info functions that our object emits, under their own name or as the
+    copy that a func_ name stands for (data: objdiff's JSON of the unit)."""
     left = {s["name"]: int(s.get("size") or 0) for s in data.get("left", {}).get("symbols", [])
             if s.get("kind") == "SYMBOL_FUNCTION" and s.get("name")}
     right = {s["name"] for s in data.get("right", {}).get("symbols", [])
              if s.get("kind") == "SYMBOL_FUNCTION" and s.get("instructions")}
     pairs = {n: n for n in left if n in right and retail.address(n) in retail.functions}
+    pairs.update(pair_copies(retail, list(left), right))
     if not pairs:
         return {}
     obj = Object(base_path)
@@ -218,6 +236,16 @@ def units():
         if "base_path" in u:
             left = {s[0]: s for s in Object(os.path.join(ROOT, u["target_path"])).symbols if s[3] == 2}
             yield u["name"], left, Object(os.path.join(ROOT, u["base_path"]))
+
+
+def copies(retail):
+    """[(unit, retail name, compiled name, size, problems)] of every copy that the right unit emits."""
+    out = []
+    for unit, left, obj in units():
+        right = {s[0] for s in obj.symbols if s[3] == 2 and s[4]}
+        for name, ours in pair_copies(retail, list(left), right).items():
+            out.append((unit, name, ours, left[name][2], problems(retail, placeholder(name), left[name][2], obj, ours)))
+    return out
 
 
 def selftest(retail):
@@ -269,6 +297,27 @@ def selftest(retail):
                         (where != addr and not problems(retail, where, obj.function(ours)[2], planted, ours)):
                     bad += 1
                     print(f"NOT REJECTED: {unit} {ours} as 0x{where:08X} ({what})")
+    # A copy counts only in the unit that holds its address, only once, and not when that unit has the function's own name.
+    found = copies(retail)
+    everything = {ours for _, _, ours, _, _ in found}
+    for unit, left, _ in units():
+        here = {name for u, name, _, _, _ in found if u == unit}
+        tested += len(everything)
+        kinds["copy in another unit"] = kinds.get("copy in another unit", 0) + len(everything)
+        if set(pair_copies(retail, list(left), everything)) & {name for _, name, _, _, _ in found} - here:
+            bad += 1
+            print(f"NOT REJECTED: a copy counted for {unit}")
+    import match_rules
+    if found:
+        address = placeholder(found[0][1])
+        match_rules.claim_copy(address, found[0][0])
+        try:
+            match_rules.claim_copy(address, "another unit")
+            bad += 1
+            print("NOT REJECTED: two units claimed one address")
+        except SystemExit:
+            tested += 1
+            kinds["second claim"] = 1
     print(f"{tested} wrong pairings planted ({', '.join(f'{k}: {v}' for k, v in kinds.items())}), {bad} not rejected")
     return 1 if bad or not tested else 0
 
@@ -277,6 +326,12 @@ def main():
     retail = Retail()
     if "--selftest" in sys.argv:
         sys.exit(selftest(retail))
+    if "--copies" in sys.argv:
+        rows = copies(retail)
+        for unit, name, ours, _, why in rows:
+            print(f"{'same     ' if not why else 'DIFFERENT'} {name} = {ours}  ({unit}) {'; '.join(why)}")
+        print(f"{sum(not r[4] for r in rows)} of {len(rows)} copies that a unit of ours emits are proved the same")
+        return
     for a, c in sorted(retail.functions.items()):
         print(f"{a:08X}  {c}  {', '.join(f'{h}({n})' for h, n, _ in retail.calls[a])}")
     print(f"{len(retail.functions)} type-info functions of {len(set(retail.functions.values()))} classes")

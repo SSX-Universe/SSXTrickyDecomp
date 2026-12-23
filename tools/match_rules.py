@@ -39,6 +39,10 @@ A function matches when objdiff reports 100%, or when the only differences are:
     (`jal textf__5cFontffPCce`), and docs/proto_linkonce_matches.txt lists X's and Y's addresses among the
     places of one group of byte-identical inline copies. A name can only have one address, so the other copies
     can't share it. Only the listed groups count (no name matching); user approved.
+  - a copy of a type-info function: retail keeps one in every object file that needs the class, but a name can have
+    only one address, so the others are func_XXXXXXXX. One counts when the C++ unit that holds that address emits the
+    class's __tf function and tools/type_info.py proves from retail's bytes that both are the same. claim_copy() stops
+    the report if one address is ever claimed twice.
 
 Neither this nor objdiff sees a type-info function's table of bases, so those are also proved by tools/type_info.py.
 """
@@ -314,6 +318,16 @@ def _same_linkonce_call(a, b):
         return False
     group = _linkonce_group(xa)
     return group is not None and ya in group
+
+
+_claimed_copies = {}
+
+
+def claim_copy(address, unit):
+    """Notes that a unit's compiled code counts for a retail type-info copy. Each address may count only once."""
+    if address in _claimed_copies:
+        raise SystemExit(f"type-info copy 0x{address:08X} is claimed twice: by {_claimed_copies[address]} and {unit}")
+    _claimed_copies[address] = unit
 
 
 def compare(left, right):

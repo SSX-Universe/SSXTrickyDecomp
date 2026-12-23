@@ -75,6 +75,9 @@ def main():
 
     left, right = find("left"), find("right")
     proved = type_info.check_unit(type_info.Retail(), data, unit["base_path"])
+    if left is not None and right is None and proved.get(symbol) == []:
+        print(f"{symbol}: MATCH (a copy of a type-info function, see tools/type_info.py)")
+        sys.exit(0)
     if left is None:
         sys.exit(f"{symbol} not found in the target object (check the INCLUDE_ASM name)")
     if right is None:
@@ -121,6 +124,11 @@ def check_unit(data, unit):
     proved = type_info.check_unit(type_info.Retail(retail), data, unit["base_path"])
     total = matched_count = 0
     for left in data["left"]["symbols"]:
+        if left.get("kind") == "SYMBOL_FUNCTION" and left["name"] not in right and proved.get(left["name"]) == []:
+            total += 1
+            matched_count += 1
+            print(f"MATCH   {left['name']}  (a copy of a type-info function)")
+            continue
         if left.get("kind") != "SYMBOL_FUNCTION" or left["name"] not in right:
             continue
         r = right[left["name"]]

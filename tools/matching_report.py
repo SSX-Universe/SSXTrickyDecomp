@@ -78,6 +78,10 @@ def collect(units):
             size = int(left.get("size") or 0)
             r = right.get(name)
             # check_func.py --unit only looks at functions the C++ defines (they have instructions)
+            if name in proved and r is None and not proved[name]:          # a copy of a type-info function
+                match_rules.claim_copy(type_info.placeholder(name), unit["name"])
+                rows.append((unit["name"], name, left.get("demangled_name"), size, "Matching", 100.0))
+                continue
             if r is None or not r.get("instructions"):
                 rows.append((unit["name"], name, left.get("demangled_name"), size, "Not started", None))
                 continue
@@ -139,8 +143,10 @@ def write_markdown(rows, kept, date, desc, output, unbuilt):
     tb = sum(r[3] for r in rows)
     infos = type_info.Retail()
     made = [r for r in rows if r[4] == "Matching" and infos.address(r[1]) in infos.functions]
+    copied = sum(1 for r in made if type_info.placeholder(r[1]) is not None)
     L += [f"Of the matching functions, {len(made)} are type info: the compiler writes them from the class declarations, so "
-          "they aren't decompiled code (`tools/type_info.py` compares them with retail).", ""]
+          f"they aren't decompiled code. {copied} of those are further copies of a class's type-info function, counted by "
+          "the rule in `tools/type_info.py`.", ""]
     L += [f"Code matched: {mb:,} of {tb:,} bytes ({mb / tb * 100:.2f}%).", ""]
     wrong, tables = check_vtables.summary(json.loads(OBJDIFF_JSON.read_text())["units"])
     if wrong:
