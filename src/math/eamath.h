@@ -3,6 +3,8 @@
 
 // EA's shared float math helpers, as in the SSX 3 decomp's eamath.h. They are inline: retail's callers contain
 // the truncation (cvt.w.s / cvt.s.w) in place.
+float func_002510F8(float x); // the arc tangent
+
 namespace EA {
 namespace Math {
 
@@ -63,6 +65,30 @@ inline int floatToInt(float x)
     int r;
     asm volatile("cvt.w.s $f4, %1\n\tmfc1 %0, $f4" : "=r"(r) : "f"(x) : "$f4");
     return r;
+}
+
+// The angle of (x, y) (SSX 3's inline; it calls the arc tangent, fATan there).
+inline float fATan2(float y, float x)
+{
+    if (x == 0.0f) {
+        if (y == 0.0f) {
+            return y;
+        }
+        if (y >= 0.0f) {
+            return 3.1415927f / 2.0f;
+        }
+        return -(3.1415927f / 2.0f);
+    }
+
+    float angle = func_002510F8(y / x);
+    if (x < 0.0f) {
+        if (y > 0.0f) {
+            angle += 3.1415927f;
+        } else {
+            angle -= 3.1415927f;
+        }
+    }
+    return angle;
 }
 
 } // namespace Math
