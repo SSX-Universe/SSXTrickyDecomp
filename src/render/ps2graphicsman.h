@@ -18,6 +18,8 @@ class cPS2GraphicsMan;
 class cFont;
 class cGridMesh;
 struct tBxVertex;
+struct tParticleEmitter;
+struct tSnowBoxData;
 struct tARGB;
 struct tInstanceRecord;
 struct tModelRecord;
@@ -399,16 +401,16 @@ public:
     virtual void DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unknown); // slot 67
     virtual cGridMesh* CreateGridMesh(int width, int height, int flags); // slot 68
     virtual int DeleteGridMesh(cGridMesh* mesh); // slot 69 (PSP name; retail's returns 1)
-    virtual void func_001E3260(); // slot 70 (signature unknown, declared to keep the vtable order)
+    virtual void RenderLineStrip(int numVertices, const tBxVertex* vertices, int unknown); // slot 70 (SSX 3's name)
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
                             const tARGB& colour); // slot 71
     virtual void DrawString3D(cFont& font, float x, float y, const char* text, float scaleX, float scaleY, float scaleU,
                               float scaleV, const tARGB& colour, float z); // slot 72 (argument order is SSX 3's)
     virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* text, float scaleX, float scaleY,
                               float scaleU, float scaleV, const tARGB& colour, float z); // slot 73
-    virtual void func_001E2A60(); // slot 74 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E2E60(); // slot 75 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E3A98(); // slot 76 (signature unknown, declared to keep the vtable order)
+    virtual void RenderParticleEmitter(const tParticleEmitter& emitter); // slot 74 (SSX 3's name)
+    virtual void RenderSnowBoxFlakes(const tSnowBoxData& data); // slot 75 (SSX 3's name; the snowfall code calls it)
+    virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail); // slot 76 (SSX 3's name)
     virtual int GetOutCode(const t4Vector& pos); // slot 77: the clip outcode of a world position (SSX 3's name)
     virtual t4Vector GetScreenCoord(const t4Vector& pos); // slot 78: pos in screen pixels (SSX 3's name)
     virtual int func_001E1B10(const t4Vector& min, const t4Vector& max); // slot 79: clips a box under the current matrix
@@ -611,6 +613,21 @@ struct tBxVertex {
     /* 0x18 */ unsigned int B;
     /* 0x1C */ unsigned int A;
     /* 0x20 */ t4Vector Position;
+};
+
+// Writes GS line primitives into a packet (SSX 3's class and names; size 0x10 here). RenderLineStrip calls its members
+// and retail emits them at the end of the file, so they are inlines defined after it.
+class cLineBuilder {
+public:
+    cLineBuilder(unsigned long*& packet);
+    ~cLineBuilder(); // closes the packet and queues it with the current draw state
+    void AddVertex(const tBxVertex& vertex, const t4Vector& pos);
+    void BeginStrip(const tBxVertex& vertex, const t4Vector& pos);
+
+    /* 0x0 */ unsigned long** mppPacket;
+    /* 0x4 */ unsigned long* DMATag;      // the packet's header, reserved by the first strip
+    /* 0x8 */ unsigned long* CurrentPrim; // the open strip's tag
+    /* 0xC */ int StripLen;               // the open strip's vertex count
 };
 
 // The GS (cause 2) and DMA channel 1 interrupt handlers; arg is the graphics manager.

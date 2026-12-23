@@ -1,5 +1,4 @@
 #ifdef SKIP_ASM
-#pragma implementation "linebuilder.h"
 #endif
 #include "common.h"
 #include "render/ps2graphicsman.h"
@@ -8,7 +7,6 @@
 #include "realmem.h"
 #include "render/ps2intc.h"
 #include "render/font.h"
-#include "render/linebuilder.h"
 #include "math/eamath.h"
 #include "math/vu0micro.h"
 #include "render/dmautil.h"
@@ -26,6 +24,7 @@
 #include <stdio.h>
 
 // The VU1 programs' entry points (micro memory addresses; the MSCAL immediate is the address / 8).
+extern char D_0[];   // the particles
 extern char D_70[];  // the matrix upload
 extern char D_130[]; // a grid mesh's first chunk
 extern char D_1E0[]; // a grid mesh's other chunks
@@ -51,6 +50,15 @@ static inline void setCommand(tDrawState* state, bool& dirty, int command, unsig
         dirty = true;
         state->Unknown10 = command;
         state->Unknown00 = address;
+    }
+}
+
+// Descriptive name: copies count quadwords into the packet.
+static inline void copyQuadwords(unsigned long*& packet, const unsigned long* source, int count)
+{
+    while (count--) {
+        *packet++ = *source++;
+        *packet++ = *source++;
     }
 }
 
@@ -1887,13 +1895,288 @@ void cPS2GraphicsMan::func_001E2948(const tMeshQuadRecord* mesh, t3Vector* verts
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E2A60);
+INCLUDE_ASM("render/ps2graphicsman", RenderParticleEmitter__15cPS2GraphicsManRC16tParticleEmitter);
+#ifdef SKIP_ASM
+// 99.99%, see doc/problematic_functions.md (only the VU1 address)
+// Sends the emitter to VU1 and runs the particle program on it.
+void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
+{
+    tDrawState* state = mCurrentDrawState;
+    if (state->Unknown10 != 6 || state->Unknown00 != 0) {
+        state->Unknown10 = 6;
+        state->Unknown00 = 0;
+        mDrawStateDirty = true;
+    }
+    func_001E93E8(2, 0);
+    unsigned long* start = VifPtr;
+    *VifPtr++ = 0x10000017;
+    *VifPtr++ = 0;
+    *VifPtr++ = 0;
+    *VifPtr++ = 0x6C14800000000000;
+    copyQuadwords(VifPtr, reinterpret_cast<const unsigned long*>(&emitter), 20);
+    *VifPtr++ = 0;
+    *VifPtr++ = static_cast<unsigned long>((reinterpret_cast<unsigned int>(D_0) >> 3) | 0x14000000) << 32;
+    *VifPtr++ = 0x1300000000000000;
+    *VifPtr++ = 0;
+    unsigned long* end = VifPtr;
+    VifPtr += 2;
+    ComputeNetMatrix();
+    AddDMAToWorld(start, end, false);
+    func_001E93E8(0, 0);
+    setCommand(mCurrentDrawState, mDrawStateDirty, 0, 0);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E2E60);
+INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFlakes__15cPS2GraphicsManRC12tSnowBoxData);
+#ifdef SKIP_ASM
+// 99.99%, see doc/problematic_functions.md (only the VU1 address)
+// Sends the snow box to VU1 and runs the flake program on it.
+void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
+{
+    tDrawState* state = mCurrentDrawState;
+    if (state->Unknown10 != 7 || state->Unknown00 != 0) {
+        state->Unknown10 = 7;
+        state->Unknown00 = 0;
+        mDrawStateDirty = true;
+    }
+    func_001E93E8(2, 0);
+    unsigned long* start = VifPtr;
+    *VifPtr++ = 0x1000000C;
+    *VifPtr++ = 0;
+    *VifPtr++ = 0;
+    *VifPtr++ = 0x6C09800000000000;
+    copyQuadwords(VifPtr, reinterpret_cast<const unsigned long*>(&data), 9);
+    *VifPtr++ = 0;
+    *VifPtr++ = static_cast<unsigned long>((reinterpret_cast<unsigned int>(D_0) >> 3) | 0x14000000) << 32;
+    *VifPtr++ = 0x1300000000000000;
+    *VifPtr++ = 0;
+    unsigned long* end = VifPtr;
+    VifPtr += 2;
+    ComputeNetMatrix();
+    AddDMAToWorld(start, end, false);
+    func_001E93E8(0, 0);
+    setCommand(mCurrentDrawState, mDrawStateDirty, 0, 0);
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E3260);
+INCLUDE_ASM("render/ps2graphicsman", RenderLineStrip__15cPS2GraphicsManiPC9tBxVertexi);
+#ifdef SKIP_ASM
+// Draws a line strip through the vertices' positions, clipped to the bounds ScreenMin to ScreenMax: a segment inside
+// continues the open strip, one entering or leaving is clipped, and one crossing the bounds with both ends outside is
+// drawn as a strip of its own. The last argument is unused.
+void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertices, int unknown)
+{
+    ComputeNetMatrix();
+    t4Vector previous;
+    int previousCode = -1;
+    cLineBuilder builder(VifPtr);
+    for (int i = 0; i < numVertices; i++, vertices++) {
+        t4Vector point = ScreenNetMatrix * vertices->Position;
+        point.w() = 1.0f / point.w();
+        point.x() *= point.w();
+        point.y() *= point.w();
+        int code = projOutCode(point);
+        if (code == 0) {
+            if (previousCode == 0) {
+                builder.AddVertex(*vertices, point);
+            } else if (i != 0) {
+                tBxVertex ends[2];
+                t4Vector points[2];
+                int codes[2];
+                points[0] = previous;
+                ends[0] = vertices[-1];
+                codes[0] = previousCode;
+                points[1] = point;
+                ends[1] = *vertices;
+                codes[1] = code;
+                ClipLineSegment(ends, points, codes);
+                builder.BeginStrip(ends[0], points[0]);
+                builder.AddVertex(*vertices, point);
+            } else {
+                builder.BeginStrip(*vertices, point);
+            }
+        } else if (previousCode == 0) {
+            tBxVertex ends[2];
+            t4Vector points[2];
+            int codes[2];
+            points[0] = previous;
+            ends[0] = vertices[-1];
+            codes[0] = previousCode;
+            points[1] = point;
+            ends[1] = *vertices;
+            codes[1] = code;
+            ClipLineSegment(ends, points, codes);
+            builder.AddVertex(ends[1], points[1]);
+        } else if ((previousCode & code) == 0) {
+            tBxVertex ends[2];
+            t4Vector points[2];
+            int codes[2];
+            points[0] = previous;
+            ends[0] = vertices[-1];
+            codes[0] = previousCode;
+            points[1] = point;
+            ends[1] = *vertices;
+            codes[1] = code;
+            if (ClipLineSegment(ends, points, codes)) {
+                builder.BeginStrip(ends[0], points[0]);
+                builder.AddVertex(ends[1], points[1]);
+            }
+        }
+        previous = point;
+        previousCode = code;
+    }
+}
+#endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E3A98);
+#ifdef SKIP_ASM
+// SSX 3 closes a strip in a member of its own, CloseStrip. Retail emits all of this class's members and has no
+// CloseStrip among them, so the code is written out twice here.
+inline cLineBuilder::cLineBuilder(unsigned long*& packet)
+{
+    mppPacket = &packet;
+    DMATag = 0;
+    CurrentPrim = 0;
+}
+
+// Closes the packet and queues it with the current draw state.
+inline cLineBuilder::~cLineBuilder()
+{
+    if (DMATag != 0) {
+        if (CurrentPrim != 0) {
+            // Pad the packet to a quadword and write the open strip's tags (its vertex count in the GIF tag).
+            if (StripLen & 1) {
+                *(*mppPacket)++ = 0;
+            }
+            *CurrentPrim++ = 0x1400000000000001;
+            *CurrentPrim++ = 0;
+            *CurrentPrim++ = 0x4A;
+            *CurrentPrim++ = 0;
+            *CurrentPrim++ = static_cast<unsigned long>(StripLen | 0x8000) | 0x3400000000000000;
+            *CurrentPrim++ = 0x521;
+        }
+        unsigned long* header = DMATag;
+        unsigned long* end = *mppPacket;
+        *mppPacket += 2;
+        int qwc = (end - header) / 2;
+        header[0] = (qwc - 1) | 0x10000000;
+        header[1] = 0;
+        header[2] = 0;
+        header[3] = static_cast<unsigned long>(static_cast<unsigned int>(qwc - 2) | 0x50000000) << 32;
+        D_00337C58->Unknown724->AddDMAToWorld(DMATag, end, false);
+    }
+}
+
+// RGBAQ, ST and XYZ for one vertex (pos.W is Q).
+inline void cLineBuilder::AddVertex(const tBxVertex& vertex, const t4Vector& pos)
+{
+    union {
+        float f;
+        int i;
+    } q, us, ut;
+    q.f = pos.Vector.W;
+    *(*mppPacket)++ = vertex.R | static_cast<unsigned long>(vertex.G) << 8 |
+                      static_cast<unsigned long>(vertex.B) << 16 | static_cast<unsigned long>(vertex.A) << 24 |
+                      static_cast<unsigned long>(q.i) << 32;
+    us.f = vertex.U * pos.Vector.W;
+    ut.f = vertex.V * pos.Vector.W;
+    *(*mppPacket)++ = static_cast<unsigned long>(us.i) | (static_cast<unsigned long>(ut.i) << 32);
+    *(*mppPacket)++ = static_cast<int>(pos.Vector.X) |
+                      static_cast<unsigned long>(static_cast<int>(pos.Vector.Y)) << 16 |
+                      static_cast<unsigned long>(static_cast<int>(pos.Vector.Z * pos.Vector.W)) << 32;
+    StripLen++;
+}
+
+inline void cLineBuilder::BeginStrip(const tBxVertex& vertex, const t4Vector& pos)
+{
+    if (DMATag == 0) {
+        DMATag = *mppPacket;
+        *mppPacket += 4;
+    } else if (CurrentPrim != 0) {
+        // Pad the packet to a quadword and write the open strip's tags (its vertex count in the GIF tag).
+        if (StripLen & 1) {
+            *(*mppPacket)++ = 0;
+        }
+        *CurrentPrim++ = 0x1400000000000001;
+        *CurrentPrim++ = 0;
+        *CurrentPrim++ = 0x4A;
+        *CurrentPrim++ = 0;
+        *CurrentPrim++ = static_cast<unsigned long>(StripLen | 0x8000) | 0x3400000000000000;
+        *CurrentPrim++ = 0x521;
+    }
+    CurrentPrim = *mppPacket;
+    StripLen = 0;
+    *mppPacket += 6;
+    AddVertex(vertex, pos);
+}
+#endif
+
+INCLUDE_ASM("render/ps2graphicsman", DrawSphere__15cPS2GraphicsManRC8t4VectorfRC5tARGBi);
+#ifdef SKIP_ASM
+// 90.7%, see doc/problematic_functions.md
+// Draws a sphere as a circle facing the camera, 16 points round (fewer with distance, or every detail-th), as an
+// untextured line strip in view space. Nothing beyond 3000 units.
+void cPS2GraphicsMan::DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail)
+{
+    t4Matrix view = GetView();
+    t4Vector viewCenter = view * center;
+    if (3000.0f < viewCenter.z()) {
+        return;
+    }
+    int step;
+    if (detail > 0) {
+        step = detail;
+    } else if (2000.0f < viewCenter.z()) {
+        step = 4;
+    } else if (750.0f < viewCenter.z()) {
+        step = 2;
+    } else {
+        step = 1;
+    }
+    static t4Vector circle[16] = {
+        t4Vector(0.0f, 1.0f, 0.0f, 0.0f),
+        t4Vector(0.38f, 0.92f, 0.0f, 0.0f),
+        t4Vector(0.71f, 0.71f, 0.0f, 0.0f),
+        t4Vector(0.92f, 0.38f, 0.0f, 0.0f),
+        t4Vector(1.0f, 0.0f, 0.0f, 0.0f),
+        t4Vector(0.92f, -0.38f, 0.0f, 0.0f),
+        t4Vector(0.71f, -0.71f, 0.0f, 0.0f),
+        t4Vector(0.38f, -0.92f, 0.0f, 0.0f),
+        t4Vector(0.0f, -1.0f, 0.0f, 0.0f),
+        t4Vector(-0.38f, -0.92f, 0.0f, 0.0f),
+        t4Vector(-0.71f, -0.71f, 0.0f, 0.0f),
+        t4Vector(-0.92f, -0.38f, 0.0f, 0.0f),
+        t4Vector(-1.0f, 0.0f, 0.0f, 0.0f),
+        t4Vector(-0.92f, 0.38f, 0.0f, 0.0f),
+        t4Vector(-0.71f, 0.71f, 0.0f, 0.0f),
+        t4Vector(-0.38f, 0.92f, 0.0f, 0.0f),
+    };
+    SetTexture(-1, 0);
+    func_001E9418(0);
+    PushView();
+    IdentityView();
+    tBxVertex vertices[17];
+    int count = 0;
+    for (int i = 0; i < 16; i += step) {
+        vertices[count].R = static_cast<int>(colour.R * 128.0f);
+        vertices[count].G = static_cast<int>(colour.G * 128.0f);
+        vertices[count].B = static_cast<int>(colour.B * 128.0f);
+        vertices[count].A = static_cast<int>(colour.A * 128.0f);
+        t4Vector point = viewCenter + radius * circle[i];
+        vertices[count].Position = point;
+        count++;
+    }
+    vertices[count].R = static_cast<int>(colour.R * 128.0f);
+    vertices[count].G = static_cast<int>(colour.G * 128.0f);
+    vertices[count].B = static_cast<int>(colour.B * 128.0f);
+    vertices[count].A = static_cast<int>(colour.A * 128.0f);
+    t4Vector point = viewCenter + radius * circle[0];
+    vertices[count].Position = point;
+    count++;
+    RenderLineStrip(count, vertices, 0);
+    func_001E9418(0);
+    PopView();
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", GSInterruptHandler__FiPvT1);
 
