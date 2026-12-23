@@ -78,6 +78,11 @@ COMMON_CXXFLAGS = "-fno-exceptions -fno-rtti"
 COMPILE_C_RULE = f"{CC_DIR}/bin/ee-gcc -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} $in"
 COMPILE_CXX_RULE = f"{CC_DIR}/bin/ee-gcc -xc++ -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} {COMMON_CXXFLAGS} $in"
 
+# EE GCC's own assembler, with the options its driver passes. Compiled code goes through EE_AS_HAZARDS first, which puts
+# back the coprocessor nops of retail's assembler that this one leaves out.
+EE_AS = f"{CC_DIR}/ee/bin/as -G0 -O2 -mabi=eabi"
+EE_AS_HAZARDS = "tools/ee_as_hazards.py"
+
 # Path to decompals binutils.
 DECOMPALS_BINUTILS = "tools/binutils/"
 
@@ -203,6 +208,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                 rule=task,
                 inputs=[str(s) for s in src_paths],
                 variables=build_vars,
+                implicit=[EE_AS_HAZARDS] if task.endswith("_ee_as") else None,
                 implicit_outputs=implicit_outputs,
             )
             # Collect for objdiff.json if requested
@@ -274,16 +280,17 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
 
     # Fully compiled code (the -DSKIP_ASM objects) keeps EE GCC's own assembler: retail was assembled with it,
     # short-loop padding and `move` encoding included, which binutils doesn't reproduce.
+    ee_as = f"python3 {EE_AS_HAZARDS} $out.s $out.hazards.s && {EE_AS} -o $out $out.hazards.s"
     ninja.rule(
         "cc_ee_as",
         description="cc $in",
-        command=f"{COMPILE_C_RULE} $cflags -o $out && {strip}",
+        command=f"{COMPILE_C_RULE} $cflags -S -o $out.s && {ee_as} && {strip}",
     )
 
     ninja.rule(
         "cpp_ee_as",
         description="cpp $in",
-        command=f"{COMPILE_CXX_RULE} $cflags -o $out && {strip}",
+        command=f"{COMPILE_CXX_RULE} $cflags -S -o $out.s && {ee_as} && {strip}",
     )
 
     ninja.rule(

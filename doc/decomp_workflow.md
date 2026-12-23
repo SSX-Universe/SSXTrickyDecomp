@@ -59,15 +59,24 @@ objects (`./configure.py -c --objects && ninja`).
 4. **Check it**: `python3 tools/check_func.py <unit> <symbol>` prints MATCH or the % with a side-by-side diff.
    `--unit <unit>` checks every decompiled function of the unit; run it after editing a shared header.
 
-## Known toolchain gap: the `mtc1` hazard nop
+## The assembler step, and the toolchain gap that is left
 
-Retail has a `nop` after `mtc1`/`mfc1` when the next instruction reads the register just moved (1,360 of 1,617
-such `nop`s; almost never otherwise). GCC's `-S` output has no `nop` there and our EE assembler (`ee-991111-01`)
-doesn't insert one, so a function with such a move tops out around 95% (`GetTime__15cStreamInstance`). The decompals
-assembler inserts it but fills delay slots differently and lost most matches when tried for all units. The same assembler gap shows after `mul.s`: retail can
-put a `div.s` in a branch delay slot with no `nop`s, where ours inserts two (`func_00220788__14tCrowdInstance`).
-Retail's assembler is probably a different EE binutils release; until one is found, record such functions as partials
-with "mtc1 hazard nop" in the row and move on.
+Our `as` (`ee-991111-01`) leaves out nops that retail's assembler put between floating-point instructions, and our
+compiler writes two nops before `div.s` that retail doesn't have. `configure.py` therefore compiles the
+`-DSKIP_ASM` objects to assembly, runs `tools/ee_as_hazards.py` on it and then assembles it with the same `as`. The
+script models retail's assembler with three rules, applied to every unit with no exceptions per function:
+
+- a `nop` after `mtc1`/`mfc1`/`li.s` when the next instruction reads the register just moved;
+- a `nop` between `c.<cond>.s` and `bc1t`/`bc1f`;
+- no compiler nops before `div.s`.
+
+The script's header gives the retail counts for each rule. With it the game units went from 2,999 to 3,081 matching
+functions and lost none (2026-12-23). Never write source that tries to produce these nops, and re-check old partials
+marked "mtc1 hazard nop".
+
+Still out of reach: retail can put a `div.s` in a branch delay slot (`func_00220788__14tCrowdInstance`). Our compiler
+never does, because it treats `div.s` and its two nops as one unit. Record such functions as partials with "div.s in
+the delay slot" in the row and move on.
 
 ## Library calls
 
@@ -279,8 +288,7 @@ More levers that matched partials here:
 - GCC's implicit `operator=` keeps the destination's vptr, so a polymorphic struct copy is just `a = b`.
 - Fields that retail reloads every use (DMA buffer indices) are `volatile` in the original, as in SSX 3; take the
   qualifier from SSX 3's declaration, never add it only to match.
-- Not reproduced from source yet: several uncombined induction pointers in one loop, and the hazard `nop`
-  between `c.lt.s` and `bc1t` (assembler).
+- Not reproduced from source yet: several uncombined induction pointers in one loop.
 - GCC 2.9 spells repeated parameters `T<n>` (`textPreRender__9cMenuItemPCcT1T1`), not the `N<count><n>` form SSX 3's
   2.95 names use (`PCcN21`): translate SSX 3's mangled names before renaming. A struct passed by value is `G<len><name>`
   (`render__13cBoolMenuItemG5tRect`), and the caller passes the address of a stack copy.
