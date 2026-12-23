@@ -1525,7 +1525,14 @@ INCLUDE_RODATA("util/bxps2memcard", _vt$11cPS2MemCard);
 
 INCLUDE_ASM("util/bxps2memcard", __tf11cPS2MemCard);
 
-INCLUDE_RODATA("util/bxps2memcard", D_003A47A0);
+INCLUDE_ASM("util/bxps2memcard", _$_8cMemCard);
+#ifdef SKIP_ASM
+cMemCard::~cMemCard()
+{
+}
+#endif
+
+INCLUDE_ASM("util/bxps2memcard", __tf8cMemCard);
 
 INCLUDE_RODATA("util/bxps2memcard", _vt$8cMemCard);
 
@@ -1533,3 +1540,4 @@ INCLUDE_RODATA("util/bxps2memcard", D_003A49E0);
 
 INCLUDE_RODATA("util/bxps2memcard", D_003A49F0);
 
+INCLUDE_ASM("util/bxps2memcard", func_00240160);

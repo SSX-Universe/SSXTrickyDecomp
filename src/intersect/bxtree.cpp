@@ -10,14 +10,14 @@
 #include "render/ps2graphicsman.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002391D0", _$_12bxSphereTree);
+INCLUDE_ASM("intersect/bxtree", _$_12bxSphereTree);
 #ifdef SKIP_ASM
 bxSphereTree::~bxSphereTree()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002391D0", __as__12bxSphereTreeRC12bxSphereTree);
+INCLUDE_ASM("intersect/bxtree", __as__12bxSphereTreeRC12bxSphereTree);
 #ifdef SKIP_ASM
 // Copies the transform and the info block, which treeInfo is pointed at; the worst case and sort
 // axes aren't copied.
@@ -33,7 +33,7 @@ bxSphereTree& bxSphereTree::operator=(const bxSphereTree& other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002391D0", Load__12bxSphereTreePUci);
+INCLUDE_ASM("intersect/bxtree", Load__12bxSphereTreePUci);
 #ifdef SKIP_ASM
 // Points the tree at its packed data: two sizes, the header fields, then the levels and the compressed tree.
 int bxSphereTree::Load(unsigned char* data, int treeID)
@@ -72,7 +72,7 @@ int bxSphereTree::Load(unsigned char* data, int treeID)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002391D0", IsRiderTreeCollision__12bxSphereTreePC18cBoarderSphereTreeR8t4VectorT2);
+INCLUDE_ASM("intersect/bxtree", IsRiderTreeCollision__12bxSphereTreePC18cBoarderSphereTreeR8t4VectorT2);
 #ifdef SKIP_ASM
 bool bxSphereTree::IsRiderTreeCollision(const cBoarderSphereTree* rider, t4Vector& hitPos, t4Vector& hitNorm)
 {
@@ -92,7 +92,7 @@ bool bxSphereTree::IsRiderTreeCollision(const cBoarderSphereTree* rider, t4Vecto
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002391D0", Is2SidedTriCollision__12bxSphereTreeRC8t4VectorT1T1T1R8t4VectorT5);
+INCLUDE_ASM("intersect/bxtree", Is2SidedTriCollision__12bxSphereTreeRC8t4VectorT1T1T1R8t4VectorT5);
 #ifdef SKIP_ASM
 // IsTriCollision against the side of the triangle the tree's centre is on.
 bool bxSphereTree::Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c,
@@ -109,7 +109,7 @@ bool bxSphereTree::Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, co
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002391D0", Draw__12bxSphereTree);
+INCLUDE_ASM("intersect/bxtree", Draw__12bxSphereTree);
 #ifdef SKIP_ASM
 // Draws the tree's leaf spheres (debug).
 void bxSphereTree::Draw()
@@ -119,7 +119,7 @@ void bxSphereTree::Draw()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002391D0", drawLeaves__12bxSphereTreeiRC8t4Vectorii);
+INCLUDE_ASM("intersect/bxtree", drawLeaves__12bxSphereTreeiRC8t4Vectorii);
 #ifdef SKIP_ASM
 // Debug drawing: walks the tree down to the given depth and draws each leaf's sphere (green) at its centre.
 void bxSphereTree::drawLeaves(int depth, const t4Vector& center, int level, int node)
@@ -138,9 +138,9 @@ void bxSphereTree::drawLeaves(int depth, const t4Vector& center, int level, int 
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002391D0", __tf12bxSphereTree);
+INCLUDE_ASM("intersect/bxtree", __tf12bxSphereTree);
 
-INCLUDE_ASM("_Unknown/tu_002391D0", func_00239930__FRC8t4Vectorf);
+INCLUDE_ASM("intersect/bxtree", func_00239930__FRC8t4Vectorf);
 #ifdef SKIP_ASM
 // The unit's own copy of operator*(const t4Vector&, float), which is at 0x102F50; nothing calls it.
 t4Vector func_00239930(const t4Vector& a, float scale)

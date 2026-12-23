@@ -11,7 +11,7 @@
 #include "bx/bxobjnode.h"
 #include "input/input.h"
 #include "_Unknown/tu_00154688.h"
-#include "_Unknown/tu_0023B520.h"
+#include "bx/asyncbigfile.h"
 #include "ui/overlayman_callees.h"
 
 class cLessonMan;

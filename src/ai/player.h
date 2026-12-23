@@ -1,5 +1,5 @@
-#ifndef TU_00150E38_H
-#define TU_00150E38_H
+#ifndef AI_PLAYER_H
+#define AI_PLAYER_H
 
 #include "_Unknown/tu_00150670.h"
 #include "ai/boarderhandler.h"
@@ -48,4 +48,4 @@ public:
     /* 0x87C */ cUnknown193118* Unknown87C;
 };
 
-#endif /* TU_00150E38_H */
+#endif /* AI_PLAYER_H */

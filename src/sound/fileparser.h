@@ -4,8 +4,8 @@
 #include "common.h"
 
 // A reader for the sound .INF files (SSX 3's PSP name; cMusicSys reads data/config/music.inf with it). Tricky's has a
-// 0x800-byte key buffer where the PSP's has 0x804. Its methods are at 0x2217D8-0x221FD8, between sound/crowdsys and
-// sound/monitor; those after 0x221A00 are defined in sound/midisys.cpp, the rest are still asm.
+// 0x800-byte key buffer where the PSP's has 0x804. Its methods are in sound/fileparser.cpp
+// (SSX 3's file).
 class FileParser {
 public:
     FileParser(const char* Filename, int MemType); // loads the whole file

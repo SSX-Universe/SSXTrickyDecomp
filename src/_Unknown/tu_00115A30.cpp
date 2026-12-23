@@ -1,6 +1,6 @@
 #include "common.h"
 #include "ai/ai.h"
-#include "_Unknown/tu_00138210.h"
+#include "ai/computer.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 static tRGB Magenta = tRGB(1.0f, 0.0f, 1.0f); // descriptive names; nothing in the file uses these four

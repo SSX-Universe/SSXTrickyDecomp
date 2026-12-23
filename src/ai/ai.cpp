@@ -5,8 +5,8 @@
 #include "camera/camera.h"
 #include "sound/bxaudio.h"
 #include "input/input.h"
-#include "_Unknown/tu_00138210.h"
-#include "_Unknown/tu_00150E38.h"
+#include "ai/computer.h"
+#include "ai/player.h"
 #include "realmem.h"
 
 INCLUDE_ASM("ai/ai", func_001108F0__3cAI);

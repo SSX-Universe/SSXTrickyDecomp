@@ -14,7 +14,7 @@
 #include "stdio.h"
 #include "ui/overlayman_callees.h"
 #include "ai/ai.h"
-#include "_Unknown/tu_00150E38.h"
+#include "ai/player.h"
 #include "camera/camera.h"
 #include "replay/replay.h"
 #include "_Unknown/tu_00196128.h"

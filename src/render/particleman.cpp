@@ -9,74 +9,11 @@
 #include "math/vector2.h"
 #include "math/eamath.h"
 #include "render/bxps2tex.h"
-#include "_Unknown/tu_001D8BC8.h"
+#include "render/particleman.h"
 #include "ui/overlaycolours.h"
-
-extern int D_00392CF8[]; // blend modes
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8BC8__11tNodeEffect);
-#ifdef SKIP_ASM
-// Draws the emitter unless its bounds are outside the view (SSX 3's cStaticEmitter::render).
-// 87.6%, see doc/problematic_functions.md
-void tNodeEffect::func_001D8BC8()
-{
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    if (graphics->func_001E1B10(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
-        return;
-    }
-    // Looked up before the calls below, as in retail.
-    int blendMode = D_00392CF8[bracket(0, BlendMode, 10)];
-    graphics->func_001E94E8(1);
-    graphics->func_001E9478(0, 0, 0.08f);
-    graphics->func_001E9418(blendMode);
-    graphics->SetTexture(D_00337C58->Unknown30->Textures[TextureId], 0);
-    graphics->RenderParticleEmitter(Emitter);
-    graphics->func_001E9478(0, 2, 0.08f);
-    graphics->func_001E94E8(0);
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_001D8BC8", writeToReplayFrame__11tNodeEffectP14cBxReplayFrame);
-#ifdef SKIP_ASM
-void tNodeEffect::writeToReplayFrame(cBxReplayFrame* data)
-{
-    float values[2];
-    values[0] = Unknown00;
-    values[1] = Emitter.EndTime;
-    data->write(reinterpret_cast<const char*>(values), sizeof(values));
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_001D8BC8", readFromReplayFrame__11tNodeEffectP14cBxReplayFrame);
-#ifdef SKIP_ASM
-void tNodeEffect::readFromReplayFrame(cBxReplayFrame* data)
-{
-    float values[2];
-    data->read(reinterpret_cast<char*>(values), sizeof(values));
-    Unknown00 = values[0];
-    Emitter.EndTime = values[1];
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8DC0);
-
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8DF0__FPv);
-#ifdef SKIP_ASM
-// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
-void func_001D8DF0(void* block)
-{
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
-
-INCLUDE_RODATA("_Unknown/tu_001D8BC8", D_00392CF8);
-
-INCLUDE_ASM("_Unknown/tu_001D8BC8", __12cParticleMani);
+INCLUDE_ASM("render/particleman", __12cParticleMani);
 #ifdef SKIP_ASM
 cParticleMan::cParticleMan(int bucket) : cBxObjNode(bucket)
 {
@@ -99,7 +36,7 @@ cParticleMan::cParticleMan(int bucket) : cBxObjNode(bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", _$_12cParticleMan);
+INCLUDE_ASM("render/particleman", _$_12cParticleMan);
 #ifdef SKIP_ASM
 cParticleMan::~cParticleMan()
 {
@@ -116,7 +53,7 @@ cParticleMan::~cParticleMan()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8FD8__12cParticleMan);
+INCLUDE_ASM("render/particleman", func_001D8FD8__12cParticleMan);
 #ifdef SKIP_ASM
 tDynamicParticle* cParticleMan::func_001D8FD8()
 {
@@ -135,7 +72,7 @@ tDynamicParticle* cParticleMan::func_001D8FD8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9018__12cParticleManP16tDynamicParticle);
+INCLUDE_ASM("render/particleman", func_001D9018__12cParticleManP16tDynamicParticle);
 #ifdef SKIP_ASM
 int cParticleMan::func_001D9018(tDynamicParticle* particle)
 {
@@ -153,7 +90,7 @@ int cParticleMan::func_001D9018(tDynamicParticle* particle)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9060__12cParticleManPC17tParticleSettings);
+INCLUDE_ASM("render/particleman", func_001D9060__12cParticleManPC17tParticleSettings);
 #ifdef SKIP_ASM
 int cParticleMan::func_001D9060(const tParticleSettings* settings)
 {
@@ -178,7 +115,7 @@ int cParticleMan::func_001D9060(const tParticleSettings* settings)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9108__12cParticleMani);
+INCLUDE_ASM("render/particleman", func_001D9108__12cParticleMani);
 #ifdef SKIP_ASM
 tParticleSettings* cParticleMan::func_001D9108(int index)
 {
@@ -190,7 +127,7 @@ tParticleSettings* cParticleMan::func_001D9108(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9138__12cParticleMani);
+INCLUDE_ASM("render/particleman", func_001D9138__12cParticleMani);
 #ifdef SKIP_ASM
 int cParticleMan::func_001D9138(int index)
 {
@@ -217,7 +154,7 @@ int cParticleMan::func_001D9138(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9208__12cParticleManiRC8t4VectorT2);
+INCLUDE_ASM("render/particleman", func_001D9208__12cParticleManiRC8t4VectorT2);
 #ifdef SKIP_ASM
 // Moves an emitter to position, moves its particles on a tick, removes those whose time is up and makes new ones.
 int cParticleMan::func_001D9208(int index, const t4Vector& position, const t4Vector& velocity)
@@ -299,7 +236,7 @@ int cParticleMan::func_001D9208(int index, const t4Vector& position, const t4Vec
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9700__12cParticleMani);
+INCLUDE_ASM("render/particleman", func_001D9700__12cParticleMani);
 #ifdef SKIP_ASM
 // Draws an emitter: a glow at its position, then its particles.
 int cParticleMan::func_001D9700(int index)
@@ -324,14 +261,14 @@ int cParticleMan::func_001D9700(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", update__12cParticleMan);
+INCLUDE_ASM("render/particleman", update__12cParticleMan);
 #ifdef SKIP_ASM
 void cParticleMan::update()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_0017DF00__12cParticleMan);
+INCLUDE_ASM("render/particleman", func_0017DF00__12cParticleMan);
 #ifdef SKIP_ASM
 void cParticleMan::func_0017DF00()
 {
@@ -354,12 +291,12 @@ void cParticleMan::func_0017DF00()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", _GLOBAL_$I$func_001D8BC8__11tNodeEffect);
+INCLUDE_ASM("render/particleman", _GLOBAL_$I$__12cParticleMani);
 
-INCLUDE_RODATA("_Unknown/tu_001D8BC8", _vt$12cParticleMan);
+INCLUDE_RODATA("render/particleman", _vt$12cParticleMan);
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", __tf12cParticleMan);
+INCLUDE_ASM("render/particleman", __tf12cParticleMan);
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9B38);
+INCLUDE_ASM("render/particleman", func_001D9B38);
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9B68);
+INCLUDE_ASM("render/particleman", func_001D9B68);

@@ -3,7 +3,7 @@
 #pragma implementation "tu_00154688.h"
 #include "_Unknown/tu_00154688.h"
 #include "ai/ai.h"
-#include "_Unknown/tu_00150E38.h"
+#include "ai/player.h"
 #include "input/input.h"
 #include "render/font.h"
 #include "stdio.h"

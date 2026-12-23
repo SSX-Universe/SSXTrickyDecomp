@@ -3,7 +3,7 @@
 #ifdef SKIP_ASM
 #include "ai/ai.h" // before the node's header: retail's name strings have the node after the rider's classes
 #include "object/splinepathnode.h"
-#include "_Unknown/tu_00150E38.h"
+#include "ai/player.h"
 #include "math/matrix.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
