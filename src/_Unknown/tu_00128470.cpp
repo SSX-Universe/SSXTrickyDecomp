@@ -147,11 +147,193 @@ void cBoarder::func_00129500()
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_00129628__8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_0012AE18);
+INCLUDE_ASM("_Unknown/tu_00128470", func_0012AE18__8cBoarder);
+#ifdef SKIP_ASM
+// SSX 3's t4Matrix::setRotation.
+static inline void setRotation(t4Matrix& matrix, const t4Vector& axis, float angle)
+{
+    float s;
+    float c;
+    func_00250C10(angle, &s, &c);
+    float t = 1.0f - c;
+    float tx = t * axis.Vector.X;
+    float ty = t * axis.Vector.Y;
+    float tz = t * axis.Vector.Z;
+    float sx = s * axis.Vector.X;
+    float sy = s * axis.Vector.Y;
+    float sz = s * axis.Vector.Z;
+    matrix.Rows[0].Vector.X = tx * axis.Vector.X + c;
+    matrix.Rows[1].Vector.X = tx * axis.Vector.Y + sz;
+    matrix.Rows[2].Vector.X = tx * axis.Vector.Z - sy;
+    matrix.Rows[3].Vector.X = 0.0f;
+    matrix.Rows[0].Vector.Y = ty * axis.Vector.X - sz;
+    matrix.Rows[1].Vector.Y = ty * axis.Vector.Y + c;
+    matrix.Rows[2].Vector.Y = ty * axis.Vector.Z + sx;
+    matrix.Rows[3].Vector.Y = 0.0f;
+    matrix.Rows[0].Vector.Z = tz * axis.Vector.X + sy;
+    matrix.Rows[1].Vector.Z = tz * axis.Vector.Y - sx;
+    matrix.Rows[2].Vector.Z = tz * axis.Vector.Z + c;
+    matrix.Rows[3].Vector.Z = 0.0f;
+    matrix.Rows[0].Vector.W = 0.0f;
+    matrix.Rows[1].Vector.W = 0.0f;
+    matrix.Rows[2].Vector.W = 0.0f;
+    matrix.Rows[3].Vector.W = 1.0f;
+}
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_0012B340);
+// SSX 3's t4Matrix::preRotate: turns the matrix about its own place.
+static inline void preRotate(t4Matrix& matrix, const t4Vector& axis, float angle)
+{
+    t4Matrix old(matrix);
+    t4Vector offset;
+    offset = old.Rows[3];
+    old.Rows[3] = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    setRotation(matrix, axis, angle);
+    matrix.Rows[3] = offset;
+    matrix *= old;
+}
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_0012BA78);
+// Descriptive name.
+static inline t4Matrix* getMatrices(cAIUnknown3CF8* bones)
+{
+    return bones ? bones->Unknown4 : 0;
+}
+
+// Places the rider's bones, and turns the board to the snow (part of SSX 3's cRider::updateSkeleton).
+// 97.2%, see doc/problematic_functions.md
+void cBoarder::func_0012AE18()
+{
+    Unknown79C.func_002083D8(&Unknown4AA0);
+    t4Matrix* board = getMatrices(Unknown79C.Unknown3CFC);
+    if (Unknown424 == 2) {
+        t4Vector side;
+        side = board->Rows[0];
+        t4Vector axis = Unknown2C0 % side;
+        float sine = ~axis;
+        if (sine > 1e-8f) {
+            axis /= sine;
+            if (sine > 0.99999f) {
+                sine = 0.99999f;
+            }
+            if (Unknown2C0 * side > 0.0f) {
+                preRotate(*board, axis, -EA::Math::fACos(sine));
+            } else {
+                preRotate(*board, axis, EA::Math::fACos(sine));
+            }
+        }
+        if (Unknown1CC > 0.0f) {
+            board->translate(t4Vector(0.0f, 0.0f, 0.0f, 1.0f) + Unknown2A0 * Unknown1CC);
+        }
+    }
+    Unknown4A60 = *board;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00128470", func_0012B340__8cBoarderR8t4VectorT1fi);
+#ifdef SKIP_ASM
+// Descriptive names: a place and a velocity, or how fast the two change.
+struct tFlight {
+    tFlight() {}
+    tFlight(const t4Vector& place, const t4Vector& velocity) : Place(place), Velocity(velocity) {}
+    tFlight operator+(const tFlight& other) const { return tFlight(Place + other.Place, Velocity + other.Velocity); }
+    tFlight operator*(float scale) const { return tFlight(Place * scale, Velocity * scale); }
+    tFlight operator/(float divisor) const { return tFlight(Place / divisor, Velocity / divisor); }
+
+    /* 0x00 */ t4Vector Place;
+    /* 0x10 */ t4Vector Velocity;
+};
+
+// Descriptive name: the change of a rider in the air. Drag on the horizontal velocity, and a weaker gravity while rising
+// (what SSX 3's cAirPredictor::simOneTick does in one step).
+static inline void getChange(const tFlight& flight, tFlight& change)
+{
+    float gravity = -1900.83594f;
+    if (flight.Velocity.Vector.Z > 0.0f) {
+        gravity = -850.241394f;
+    }
+    change.Place = flight.Velocity;
+    t4Vector fall(0.0f, 0.0f, gravity, 0.0f);
+    t4Vector drag(flight.Velocity.Vector.X * -0.200024784f, flight.Velocity.Vector.Y * -0.200024784f, 0.0f, 0.0f);
+    change.Velocity = fall + drag;
+}
+
+// Flies the rider for a time (Runge-Kutta, in steps of 0.2 s if fine). Not fine, each round takes the whole time as its
+// step, as retail does.
+// 97.1%, see doc/problematic_functions.md
+void cBoarder::func_0012B340(t4Vector& position, t4Vector& velocity, float time, int fine)
+{
+    Unknown1C4 = 3347.22217f;
+    float step = time;
+    while (time > 0.0f) {
+        if (fine) {
+            step = time > 0.2f ? 0.2f : time;
+        }
+        tFlight change1;
+        tFlight change2;
+        tFlight change3;
+        tFlight change4;
+        tFlight flight(position, velocity);
+        getChange(flight, change1);
+        change1 = change1 * step;
+        getChange(flight + change1 / 2.0f, change2);
+        change2 = change2 * step;
+        getChange(flight + change2 / 2.0f, change3);
+        change3 = change3 * step;
+        getChange(flight + change3, change4);
+        change4 = change4 * step;
+        flight = flight + (change1 + change4) / 6.0f + (change2 + change3) / 3.0f;
+        position = flight.Place;
+        velocity = flight.Velocity;
+        float speed = ~velocity;
+        if (speed > Unknown1C4) {
+            velocity *= Unknown1C4 / speed;
+        }
+        time -= 0.2f;
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00128470", func_0012BA78__8cBoarderRC8t4VectorRfT2);
+#ifdef SKIP_ASM
+// Descriptive name: whether a rail or a wall isn't what the rider touched.
+static inline bool isLandable(int surface)
+{
+    return surface != 6 && surface != 10;
+}
+
+// Whether the rider lands on his feet; gives how far the board is off the snow's direction and off its way up.
+// 98.6%, see doc/problematic_functions.md
+bool cBoarder::func_0012BA78(const t4Vector& normal, float& angle, float& turn)
+{
+    cAIUnknown46C0* sequences = &Unknown46C0;
+    if (sequences->func_0015EEC0(0) == 0xE || sequences->func_0015EEC0(0) == 0xF || sequences->func_0015EEC0(0) == 0x10) {
+        if (!sequences->func_0015FFB8(4, 0)) {
+            return false;
+        }
+    }
+    if (!isLandable(Unknown290)) {
+        return false;
+    }
+    if (Unknown290 == 0) {
+        return false;
+    }
+    func_0011F608(1);
+    static_cast<t4Vector&>(Unknown320) = !(Unknown180 - (Unknown180 * normal) * normal);
+    reinterpret_cast<t4Vector&>(Unknown330) = normal % static_cast<const t4Vector&>(Unknown320);
+    t4Vector direction = !Unknown150;
+    direction = !(direction - (direction * Unknown1A0) * Unknown1A0);
+    angle = EA::Math::fACos(bracket(-0.9999999f, Unknown180 * direction, 0.9999999f));
+    turn = -EA::Math::fATan2(Unknown180 * normal, Unknown1A0 * normal);
+    float landing = turn;
+    if (EA::Math::fAbs(angle) > 1.5707964f) {
+        landing = -landing;
+    }
+    landing *= static_cast<unsigned char>(Unknown464->Unknown13[3]) * -1.0374061f * 0.003921569f + 2.0408039f;
+    if (landing <= 2.6840878f && landing >= -2.9678249f) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_0012BEE0__8cBoarder);
 #ifdef SKIP_ASM
@@ -173,8 +355,30 @@ void cBoarder::func_0012BEE0()
 
 INCLUDE_ASM("_Unknown/tu_00128470", _GLOBAL_$I$func_00128470__8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_0012C070);
+INCLUDE_ASM("_Unknown/tu_00128470", func_0012C070__FP8t4Vectorffff);
+#ifdef SKIP_ASM
+t4Vector* func_0012C070(t4Vector* vector, float x, float y, float z, float w)
+{
+    vector->Vector.X = x;
+    vector->Vector.Y = y;
+    vector->Vector.Z = z;
+    vector->Vector.W = w;
+    return vector;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_0012C088);
+INCLUDE_ASM("_Unknown/tu_00128470", func_0012C088__FRC8t4Vectorf);
+#ifdef SKIP_ASM
+t4Vector func_0012C088(const t4Vector& vector, float scale)
+{
+    return vector * scale;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_0012C0B8);
+INCLUDE_ASM("_Unknown/tu_00128470", func_0012C0B8__FRC8t3Vectorf);
+#ifdef SKIP_ASM
+t3Vector func_0012C0B8(const t3Vector& vector, float scale)
+{
+    return vector * scale;
+}
+#endif

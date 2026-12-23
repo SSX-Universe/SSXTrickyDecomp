@@ -24,7 +24,7 @@ enum tUnknown2E0 { tUnknown2E0_0, tUnknown2E0_2 = 2, tUnknown2E0_3 };
 // Size 0x20.
 class tAIUnknownSlot {
 public:
-    /* 0x00 */ float Unknown00; // the squared distance to the other rider in the ground plane (function 0x115A80)
+    /* 0x00 */ float Unknown00; // the distance to the other rider in the ground plane (function 0x115A80)
     /* 0x04 */ float Unknown04; // the direction to him
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
@@ -177,7 +177,7 @@ public:
     /* 0x1B0 */ float Unknown1C0;
     /* 0x1B4 */ float Unknown1C4; // the fastest the rider may go now
     /* 0x1B8 */ float Unknown1C8;
-    /* 0x1BC */ int Unknown1CC;
+    /* 0x1BC */ float Unknown1CC; // how far the board is off the snow
     /* 0x1C0 */ float Unknown1D0; // the spin's angle, in radians
     /* 0x1C4 */ float Unknown1D4; // the flip's
     /* 0x1C8 */ int Unknown1D8;
