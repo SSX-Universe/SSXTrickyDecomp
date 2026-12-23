@@ -321,6 +321,7 @@ public:
 // its first function; no name for it is known. Its functions are out of line in the asm of bx/.
 class cUnknown195FF0 {
 public:
+    cUnknown195FF0();
     ~cUnknown195FF0() {}
     void func_00195EE8(); // sets every member to its default
     void func_001957D8(int count, int arg); // draws up to count characters (-1: all of them)
