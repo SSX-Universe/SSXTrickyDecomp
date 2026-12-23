@@ -334,20 +334,16 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
 {
     int id = Unknown46C0.func_0015FDD0(0);
     if (id == 0x203 || id == 0x204) {
-        cBoarder* rider = this;
-        rider->Unknown150 *= 0.99f;
+        Unknown150 *= 0.99f;
     } else if (id == 0x202) {
         float turn = cmd.CruiseCmd.getUnknown5();
         if (Unknown418 >= 0) {
             turn = 1.0f;
         }
         if (EA::Math::fAbs(turn) > 0.5f || Unknown180 * Unknown150 < 0.0f) {
-            int isFakie = Unknown1B4 ^ 1;
-            Unknown1B4 = isFakie;
-            float heading = isFakie ? 3.1415927f : 0.0f;
-            cAIUnknown46C0* animation = &Unknown46C0;
-            animation->setHeadingOffset(heading);
-            animation->Unknown014 = isFakie;
+            Unknown1B4 ^= 1;
+            Unknown46C0.setHeadingOffset(Unknown1B4 ? 3.1415927f : 0.0f);
+            Unknown46C0.setUnknown014(Unknown1B4);
             if (Unknown464->Unknown40) {
                 turn = -turn;
             }
