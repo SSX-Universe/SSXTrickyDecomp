@@ -187,7 +187,8 @@ abs_align.py and split_sdata.py aren't ported: no linked unit needed them.
 output has each of them cut out, retail's asm of its INCLUDE_ASM line is assembled apart, and `ld -r` joins the parts in the
 old order. The function's literals stay the compiler's, and its jump tables get retail's words under their `jtbl_` names. Every
 listed function needs C++ that compiles, with as many jump tables as retail's. `obj/current` isn't touched, so objdiff and the
-report still see the partial. Take a line out when its function matches. Only the game's C++ units can use it.
+report still see the partial. Take a line out when its function matches. The game's and EA's
+library units can both use it.
 
 **Switching a unit:**
 1. Every function of the unit has C++. One that isn't Matching in MATCHING.md gets a line in
@@ -205,12 +206,12 @@ report still see the partial. Take a line out when its function matches. Only th
    `python3 tools/check_bytes.py <unit>` must be clean. If the SHA-1 differs, the first differing byte's object in
    `out/SLUS_203.26.map` names the unit: take it out again and note why below.
 
-**Linked: 170 units**, every one verified by the link:
-- 57 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C), `_Unknown/tu_0020D928`
+**Linked: 186 units**, every one verified by the link:
+- 58 game units, among them `_Unknown/tu_0016B9A0` (0x128 bytes of data), `render/bxps2ds` (0x11C), `_Unknown/tu_0020D928`
   (0x80), `bx/bxutil` (startup-built data), `sound/ps2soundman` (its `__ti` objects assigned), `input/ps2pad` (the 16-byte
   `.rodata` padding) and `path/pathsys` (its `.bss` placed). 14 were waiting for the place of their `.bss` only;
 - two of them keep functions as asm: `_Unknown/tu_0018E850` (1) and `_Unknown/tu_00167208` (2);
-- 113 EA library units (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
+- 128 EA library units, 13 of them with 24 functions kept as asm (realcore, snd, shape, mem, lib/spch, lib/path and unnamed library units), as their own commit: they
   need SN's compiler (Wine) or 990721 in the matching build.
 Taken out again until their yaml rows hold the type names at the end of their `.rodata`: tu_0022E550 (the pilot), tu_0026CDC8,
 tu_0019E7A0, tu_0019C788, tu_00238DD0. tu_001FF6F0 (with `Update__12cVideoStream` as asm) has retail's code; its `.rodata` row is 8
@@ -234,7 +235,7 @@ moves little because stage A's owned pieces already count as C++, INCLUDE_RODATA
   worldinttypes, is in retail as a whole at the new addresses.
 - **Function order.** In about 75 units retail has functions after the static initialiser that our compile writes before it, in
   source order. GCC writes the inline functions of a header there, when it has to write them at all, so they were inline in
-  retail: path/aipath's getIsResetPath and getPathAttributes, intersect/aifwddiff's two 8-byte cBxCache members, most small members
+  retail: intersect/aifwddiff's two 8-byte cBxCache members, most small members
   of cBXAudio, cMusicSys and the riders. A copy of a header's inline non-virtual function in one unit alone points to `#pragma
   implementation` there. A linked unit needs the right order; the match count doesn't see it.
 - `.text` size differences (main/courseresolve_common, object/counternode, ai/aistate, intersect/tree, ...): inline

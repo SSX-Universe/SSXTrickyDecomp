@@ -263,10 +263,9 @@ def linked_build(entry: LinkerEntry, language: str) -> dict:
     funcs = asm_keep_funcs().get(unit)
     if not funcs:
         return out
-    if out["task"] != "cpp_991111b":
-        sys.exit(f"config/linked_asm_funcs.txt: {unit} isn't a C++ unit of the game")
     obj = entry.object_path             # an edge's variables don't see $out
     names = shlex.quote(",".join(funcs))
+    out.setdefault("variables", {})
     out["variables"]["keep_cut"] = ninja_syntax.escape(f"python3 tools/asm_keep.py cut {obj}.s {unit} {names} && ")
     out["variables"]["keep_merge"] = ninja_syntax.escape(f"python3 tools/asm_keep.py merge {obj}.s {obj} && ")
     out["implicit"] = ["tools/asm_keep.py"] + [f"asm/nonmatchings/{unit}/{f}.s" for f in funcs]
@@ -559,14 +558,14 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     ninja.rule(
         "cc_ee_as",
         description="cc $in",
-        command=f"{COMPILE_C_RULE} $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        command=f"{COMPILE_C_RULE} $cflags {write_headers} -S -o $out.s && ${{keep_cut}}{ee_as} && ${{keep_merge}}{strip}",
         **headers,
     )
 
     ninja.rule(
         "cpp_ee_as",
         description="cpp $in",
-        command=f"{COMPILE_CXX_RULE} $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        command=f"{COMPILE_CXX_RULE} $cflags {write_headers} -S -o $out.s && ${{keep_cut}}{ee_as} && ${{keep_merge}}{strip}",
         **headers,
     )
 
@@ -575,14 +574,14 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     ninja.rule(
         "cc_sn_ee_as",
         description="cc (sn) $in",
-        command=no_sn if not sn_gcc else f"{sn_gcc} {SN_FLAGS} $in $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        command=no_sn if not sn_gcc else f"{sn_gcc} {SN_FLAGS} $in $cflags {write_headers} -S -o $out.s && ${{keep_cut}}{ee_as} && ${{keep_merge}}{strip}",
         **headers,
     )
 
     ninja.rule(
         "cpp_sn_ee_as",
         description="cpp (sn) $in",
-        command=no_sn if not sn_gcc else f"{sn_gcc} -xc++ {SN_FLAGS} {COMMON_CXXFLAGS} $in $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        command=no_sn if not sn_gcc else f"{sn_gcc} -xc++ {SN_FLAGS} {COMMON_CXXFLAGS} $in $cflags {write_headers} -S -o $out.s && ${{keep_cut}}{ee_as} && ${{keep_merge}}{strip}",
         **headers,
     )
 
@@ -595,7 +594,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
             description=f"{language} (990721) $in",
             command=no_990721 if not has_990721 else
                     f"{EE_990721_DIR}/bin/ee-gcc {flags}{EE_990721_FLAGS} $in $cflags {write_headers} -S -o $out.s && "
-                    f"{as_990721} && {strip}",
+                    f"${{keep_cut}}{as_990721} && ${{keep_merge}}{strip}",
             **headers,
         )
 
