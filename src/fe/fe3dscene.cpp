@@ -32,7 +32,6 @@ void func_001CE278(tLightMats* mats);
 extern cFE3DStateVideo* D_003471FC;
 
 void func_0026CF60(tFE3DUnknown74* record);
-void func_001FF6A0(cAIUnknown72C* fade);
 void func_0025F498(cObjUnknown346488* object, int flag);
 #endif
 
@@ -321,7 +320,7 @@ INCLUDE_ASM("fe/fe3dscene", _$_5cFE3D);
 cFE3D::~cFE3D()
 {
     Unknown70.func_00261E98();
-    func_001FF6A0(D_00337C58->Unknown72C);
+    D_00337C58->Unknown72C->func_001FF6A0();
     for (int i = 0; i < 12; i++) {
         Unknown20[i]->removeFromList();
         delete Unknown20[i];
