@@ -39,6 +39,10 @@ public:
     // Descriptive name: the point a distance ahead of the rider, the way he moves. In line in functions 0x118610 and 0x118830:
     // written in place, they drop to 83.9% and 97.6%.
     t4Vector getAhead(float distance) const { return Unknown140 + distance * !Unknown150; }
+    // Descriptive name. Inline in func_00118F10: in place it falls from 100% to 46.9%.
+    int getPlace() const { return Unknown110; }
+    // SSX 3's name (cRider::getVelocity). Inline in func_00118F10, with the same numbers.
+    const t4Vector& getVelocity() const { return Unknown150; }
 
     cBoarder();
     virtual ~cBoarder();

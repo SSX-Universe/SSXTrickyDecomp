@@ -164,6 +164,8 @@ public:
     cPS2GraphicsMan* func_0017C338();
     cFE3D* func_0017C340();
     cGame* func_0017C348();
+    // SSX 3's name (cSSXApp::getGame). Inline in cBoarder::func_00118F10: in place it falls from 100% to 46.9%.
+    cGame* getGame() { return Unknown730; }
     void func_0017C350(cGame* value);
     void func_0017C358(cFE3D* value);
     int func_0017C3A0();
