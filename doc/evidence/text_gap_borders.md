@@ -118,7 +118,7 @@ from splat's empty functions and are no evidence of a file.
 | 235FC8-236530 | `_Unknown/tu_00235FC8` | static initialiser 0x235F48 ends the file before it | `_Unknown/tu_00236530` |
 | 236758-238AF0 | `_Unknown/tu_00236758` | none: it starts where the unit before ends | `_Unknown/tu_00236530` |
 | 238DD0-2391C8 | `_Unknown/tu_00238DD0` | none: it starts where the unit before ends | `_Unknown/tu_00238AF0` |
-| 2391C8-239960 | `_Unknown/tu_002391D0` | per-file copy of __builtin_delete 0x239188 ends the file before it | - |
+| 2391C8-239960 | `intersect/bxtree` | per-file copy of __builtin_delete 0x239188 ends the file before it | - |
 | 239960-23B520 | `_Unknown/tu_00239960` | type info 0x2398E0; per-file inline copy 0x239930 end the file before it | `_Unknown/tu_0023B520` |
 | 250420-251390 | `_Unknown/tu_00250428` | static initialiser 0x24FF58; type info 0x250328 (10); per-file copy of __builtin_delete 0x2503C8 end the file before it | - |
 | 251390-251BA0 | `_Unknown/tu_00251390` | static initialiser 0x251238; per-file inline copy 0x2512C0 end the file before it | - |

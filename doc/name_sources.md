@@ -354,6 +354,7 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `tu_001371E0` | `ai/cmpturn` | the six `cComputer` cruise/turn functions of SSX 3 `ai/cmpturn.cpp`, own static initialiser |
 | `tu_00138210` | `ai/computer` | RTTI `cComputer`; SSX 3 `ai/computer.cpp` |
 | `tu_00150E38` | `ai/player` | RTTI `cPlayer`; constructor, control, vibration and replay as SSX 3 `ai/player.cpp` |
+| `tu_002391D0` | `intersect/bxtree` | RTTI `bxSphereTree`; `__as`, `Load`, the two collision tests, `Draw`, `drawLeaves` as SSX 3 `intersect/bxtree.cpp` |
 
 ## `object/railmannode` class mapping
 
