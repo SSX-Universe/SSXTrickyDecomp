@@ -144,7 +144,7 @@ public:
     int func_0026BE38(int value);
     void func_0026C090(char index);
     void func_0026C1A8(char index);
-    void func_0026C2C0();
+    void func_0026C2C0(char index); // doesn't read it, but its caller passes one
     void func_0026C370(int index);
     char func_0026C428() { return Unknown185; }
     void func_0026C430() { Scripted.func_0026AC30(); }

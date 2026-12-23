@@ -806,9 +806,9 @@ void cFE3DCameraCombined::func_0026C1A8(char index)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026C2C0__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", func_0026C2C0__19cFE3DCameraCombinedc);
 #ifdef SKIP_ASM
-void cFE3DCameraCombined::func_0026C2C0()
+void cFE3DCameraCombined::func_0026C2C0(char index)
 {
     switch (Unknown185) {
     case 0:
