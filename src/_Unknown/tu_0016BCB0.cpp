@@ -3,18 +3,19 @@
 #include "bx/bxutil.h"
 #include "main/loadmodules.h"
 
-#ifdef SKIP_ASM
-#include "_Unknown/tu_00167208.h"
-#include "_Unknown/tu_0016B9A0.h"
-#include "render/ps2graphicsman.h"
-#include "ui/overlaycolours.h"
-
 // How the player's rivals are chosen between races: one per rider (descriptive name).
 enum tRivalState { RIVAL_NO, RIVAL_TAKEN, RIVAL_FREE }; // descriptive
 struct tRivalChoice {
     /* 0x0 */ tRivalState Unknown0[3]; // per race of the three
     /* 0xC */ tRivalState UnknownC;
 };
+
+#ifdef SKIP_ASM
+#include "_Unknown/tu_00167208.h"
+#include "_Unknown/tu_0016B9A0.h"
+#include "render/ps2graphicsman.h"
+#include "ui/overlaycolours.h"
+
 extern tRivalChoice D_00335658[12];
 
 extern const int D_0037EE40[4]; // the points for each medal, and none
@@ -611,3 +612,11 @@ extern const int D_0037EE40[4] = {
 
 INCLUDE_RODATA("_Unknown/tu_0016BCB0", D_0037EE50);
 
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "main/loadmodules.h"
+
+bool D_003353F0 = false;
+bool D_003353F4 = false;
+int D_003353F8 = 0;
+tAIUnknown335400 D_00335400[50] = { { 0 } };
+tRivalChoice D_00335658[12] = { { { RIVAL_NO } } };

@@ -4,6 +4,8 @@
 #include "_Unknown/tu_00168720.h"
 #endif
 
+#include "_Unknown/tu_00168360_data.inc"
+
 INCLUDE_ASM("_Unknown/tu_00168360", __16cAIUnknown32ECF0);
 #ifdef SKIP_ASM
 // Fills the table that finds the variants of a record in D_0032F468, and says which riders play its parts.
@@ -153,4 +155,3 @@ INCLUDE_RODATA("_Unknown/tu_00168360", D_0037AB50);
 INCLUDE_RODATA("_Unknown/tu_00168360", D_0037B260);
 
 INCLUDE_RODATA("_Unknown/tu_00168360", D_0037B2D8);
-

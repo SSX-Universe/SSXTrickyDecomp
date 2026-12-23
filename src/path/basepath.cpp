@@ -400,6 +400,8 @@ t4Vector cPath::getStart() const
 }
 #endif
 
+INCLUDE_RODATA("path/basepath", D_0038C1E8);
+
 INCLUDE_ASM("path/basepath", __tf5cPath);
 
 INCLUDE_ASM("path/basepath", func_00197D70__FRC8t4Vectorf);

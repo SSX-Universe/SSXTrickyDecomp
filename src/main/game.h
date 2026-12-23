@@ -60,7 +60,7 @@ public:
     /* 0x78 */ int Unknown78;
     /* 0x7C */ int Unknown7C;
     /* 0x80 */ float Unknown80; // how much of the colour below the riders' light takes
-    /* 0x84 */ t3vect Unknown84;
+    /* 0x84 */ tRGB Unknown84;
     /* 0x90 */ float Unknown90; // scales the riders' light
 };
 // The record getters at 0x181D28 and 0x181D40 use a base of 0x90 and a stride of 0x80.
@@ -224,7 +224,7 @@ public:
     int func_00181DB8();
     float func_00181DC0();
     int func_00181DC8();
-    void func_00181DD0(int value);
+    void func_00181DD0(bool value);
     int func_00181DD8();
 
     /* 0x0C */ bool Unknown0C;
@@ -242,7 +242,7 @@ public:
     /* 0x3C */ void* Unknown3C; // what func_001EA408 makes
     /* 0x40 */ cReplay* Unknown40; // the replay
     /* 0x44 */ cVideoStreamMan* VideoStreamMan; // descriptive name: plays the movies (RTTI of its vtable)
-    /* 0x48 */ int Unknown48;
+    /* 0x48 */ bool Unknown48; // set from the debug menu's AIPaused
     /* 0x4C */ bool Unknown4C;
     /* 0x50 */ int Unknown50;
     /* 0x54 */ bool Unknown54;

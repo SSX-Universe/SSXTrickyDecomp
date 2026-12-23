@@ -1,4 +1,10 @@
 #include "common.h"
+
+// Two files of a board.
+struct tUnknown341CE8 {
+    const char* Unknown0;
+    const char* Unknown4;
+};
 #ifdef SKIP_ASM
 #include "_Unknown/tu_00201B50.h"
 #include "_Unknown/tu_001C7E90.h"
@@ -10,22 +16,15 @@
 #include "render/ps2graphicsman.h"
 #include "string.h"
 
-// Two files of a board.
-struct tUnknown341CE8 {
-    const char* Unknown0;
-    const char* Unknown4;
-};
 extern const char* D_003419C8[];
 extern const char* D_00341A00[];
 extern const char* D_00341F98;
 extern tUnknown341CE8 D_00341CE8[];
 extern tUnknown341CE8 D_00341A38[];
 extern const char* D_00341D50[];
-// The names of a rider's model parts, by level of detail (the fourth is the shadow's).
-extern const char* D_00341318[][4][3];
-extern const char* D_00341588[][4][5];
-extern const char* D_00341998[2][2][3]; // the shadow has its own
 #endif
+
+#include "_Unknown/tu_002010C8_data.inc"
 
 INCLUDE_ASM("_Unknown/tu_002010C8", func_002010C8__8cBdrLoadP8cBoarderi);
 #ifdef SKIP_ASM
@@ -50,7 +49,12 @@ void cBdrLoad::func_00201118(const char* name, tCharModel* model, cMdfArchive* f
 
 INCLUDE_ASM("_Unknown/tu_002010C8", func_00201138__8cBdrLoadP12tBdrLoadSlot);
 #ifdef SKIP_ASM
-// 99.96%, see doc/problematic_functions.md
+// Descriptive name: sets the model the shadow is drawn with (cAIUnknown79C, beside setLoaded).
+static inline void setShadowModel(cAIUnknown79C& models, tCharModel* model)
+{
+    models.Unknown3F20 = model;
+}
+
 // Gives what was loaded for a rider to it: the parts of its models, its head and its board's textures.
 void cBdrLoad::func_00201138(tBdrLoadSlot* slot)
 {
@@ -95,7 +99,7 @@ void cBdrLoad::func_00201138(tBdrLoadSlot* slot)
             tCharModel* model = &rider->Unknown79C.getModels()[i];
             model->func_00206D68(numParts);
             if (lod == 3) {
-                rider->Unknown79C.Unknown3F20 = model;
+                setShadowModel(rider->Unknown79C, model);
             }
             func_00201118(D_00341318[entry->Unknown50][lod][0], model, &character);
             func_00201118(headName, model, &head);
@@ -310,231 +314,3 @@ void tUnknown201A98::func_00201B10()
     Unknown13 = 0;
 }
 #endif
-
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
-extern const char D_0039B0E0[];
-extern const char D_0039B0F0[];
-extern const char D_0039B100[];
-extern const char D_0039B108[];
-extern const char D_0039B118[];
-extern const char D_0039B128[];
-extern const char D_0039B138[];
-extern const char D_0039B148[];
-extern const char D_0039B160[];
-extern const char D_0039B170[];
-extern const char D_0039B180[];
-extern const char D_0039B190[];
-extern const char D_0039B1A0[];
-extern const char D_0039B1B0[];
-extern const char D_0039B1C0[];
-extern const char D_0039B1D0[];
-extern const char D_0039B1E0[];
-extern const char D_0039B1E8[];
-extern const char D_0039B200[];
-extern const char D_0039B210[];
-extern const char D_0039B220[];
-extern const char D_0039B230[];
-extern const char D_0039B240[];
-extern const char D_0039B258[];
-extern const char D_0039B268[];
-extern const char D_0039B278[];
-extern const char D_0039B288[];
-extern const char D_0039B2A0[];
-extern const char D_0039B2B0[];
-extern const char D_0039B2C0[];
-extern const char D_0039B2D0[];
-extern const char D_0039B2E0[];
-extern const char D_0039B2F0[];
-extern const char D_0039B300[];
-extern const char D_0039B310[];
-extern const char D_0039B320[];
-extern const char D_0039B338[];
-extern const char D_0039B348[];
-extern const char D_0039B358[];
-extern const char D_0039B368[];
-extern const char D_0039B380[];
-extern const char D_0039B390[];
-extern const char D_0039B3A0[];
-extern const char D_0039B3B0[];
-extern const char D_0039B3C8[];
-extern const char D_0039B3D0[];
-extern const char D_0039B3D8[];
-extern const char D_0039B3E0[];
-extern const char D_0039B3E8[];
-extern const char D_0039B3F0[];
-extern const char D_0039B3F8[];
-extern const char D_0039B400[];
-extern const char D_0039B408[];
-extern const char D_0039B410[];
-// The names of the riders' model parts, by level of detail.
-const char* D_00341318[13][4][3] = {
-    {
-        { D_0039B0E0, 0, 0 },
-        { D_0039B0F0, 0, 0 },
-        { D_0039B100, 0, 0 },
-        { D_0039B108, 0, 0 }
-    },
-    {
-        { D_0039B0E0, D_0039B118, 0 },
-        { D_0039B0F0, D_0039B128, 0 },
-        { D_0039B100, D_0039B138, 0 },
-        { D_0039B108, D_0039B148, 0 }
-    },
-    {
-        { D_0039B0E0, 0, 0 },
-        { D_0039B0F0, 0, 0 },
-        { D_0039B100, 0, 0 },
-        { D_0039B108, 0, 0 }
-    },
-    {
-        { D_0039B0E0, 0, 0 },
-        { D_0039B0F0, 0, 0 },
-        { D_0039B100, 0, 0 },
-        { D_0039B108, 0, 0 }
-    },
-    {
-        { D_0039B0E0, 0, 0 },
-        { D_0039B0F0, 0, 0 },
-        { D_0039B100, 0, 0 },
-        { D_0039B108, 0, 0 }
-    },
-    {
-        { D_0039B0E0, 0, 0 },
-        { D_0039B0F0, 0, 0 },
-        { D_0039B100, 0, 0 },
-        { D_0039B108, 0, 0 }
-    },
-    {
-        { D_0039B0E0, 0, 0 },
-        { D_0039B0F0, 0, 0 },
-        { D_0039B100, 0, 0 },
-        { D_0039B108, 0, 0 }
-    },
-    {
-        { D_0039B0E0, 0, 0 },
-        { D_0039B0F0, 0, 0 },
-        { D_0039B100, 0, 0 },
-        { D_0039B108, 0, 0 }
-    },
-    {
-        { D_0039B0E0, 0, 0 },
-        { D_0039B0F0, 0, 0 },
-        { D_0039B100, 0, 0 },
-        { D_0039B108, 0, 0 }
-    },
-    {
-        { D_0039B0E0, 0, 0 },
-        { D_0039B0F0, 0, 0 },
-        { D_0039B100, 0, 0 },
-        { D_0039B108, 0, 0 }
-    },
-    {
-        { D_0039B0E0, 0, 0 },
-        { D_0039B0F0, 0, 0 },
-        { D_0039B100, 0, 0 },
-        { D_0039B108, 0, 0 }
-    },
-    {
-        { D_0039B0E0, 0, 0 },
-        { D_0039B0F0, 0, 0 },
-        { D_0039B100, 0, 0 },
-        { D_0039B108, 0, 0 }
-    },
-    {
-        { D_0039B0E0, D_0039B118, 0 },
-        { D_0039B0F0, D_0039B128, 0 },
-        { D_0039B100, D_0039B138, 0 },
-        { D_0039B108, D_0039B148, 0 }
-    }
-};
-const char* D_00341588[13][4][5] = {
-    {
-        { D_0039B160, D_0039B170, D_0039B180, D_0039B190, D_0039B1A0 },
-        { 0, D_0039B1B0, D_0039B1C0, 0, 0 },
-        { 0, D_0039B1D0, D_0039B1E0, 0, 0 },
-        { 0, D_0039B1E8, D_0039B200, 0, 0 }
-    },
-    {
-        { 0, D_0039B210, D_0039B180, D_0039B190, D_0039B1A0 },
-        { 0, D_0039B220, D_0039B1C0, 0, 0 },
-        { 0, D_0039B230, D_0039B1E0, 0, 0 },
-        { 0, D_0039B240, D_0039B200, 0, 0 }
-    },
-    {
-        { D_0039B160, D_0039B258, D_0039B180, D_0039B190, D_0039B1A0 },
-        { 0, D_0039B268, D_0039B1C0, 0, 0 },
-        { 0, D_0039B278, D_0039B1E0, 0, 0 },
-        { 0, D_0039B288, D_0039B200, 0, 0 }
-    },
-    {
-        { D_0039B2A0, 0, D_0039B180, D_0039B190, D_0039B1A0 },
-        { 0, 0, D_0039B1C0, 0, 0 },
-        { 0, 0, D_0039B1E0, 0, 0 },
-        { 0, 0, D_0039B200, 0, 0 }
-    },
-    {
-        { D_0039B160, 0, D_0039B180, D_0039B190, D_0039B1A0 },
-        { 0, 0, D_0039B1C0, 0, 0 },
-        { 0, 0, D_0039B1E0, 0, 0 },
-        { 0, 0, D_0039B200, 0, 0 }
-    },
-    {
-        { D_0039B160, 0, D_0039B180, D_0039B190, D_0039B1A0 },
-        { 0, 0, D_0039B1C0, 0, 0 },
-        { 0, 0, D_0039B1E0, 0, 0 },
-        { 0, 0, D_0039B200, 0, 0 }
-    },
-    {
-        { D_0039B160, D_0039B2B0, 0, D_0039B190, D_0039B1A0 },
-        { 0, D_0039B2C0, D_0039B1C0, 0, 0 },
-        { 0, D_0039B2D0, D_0039B1E0, 0, 0 },
-        { 0, D_0039B2E0, D_0039B200, 0, 0 }
-    },
-    {
-        { D_0039B160, 0, D_0039B180, D_0039B190, D_0039B1A0 },
-        { 0, 0, D_0039B1C0, 0, 0 },
-        { 0, 0, D_0039B1E0, 0, 0 },
-        { 0, 0, D_0039B200, 0, 0 }
-    },
-    {
-        { 0, D_0039B2F0, 0, D_0039B190, D_0039B1A0 },
-        { 0, D_0039B300, D_0039B1C0, 0, 0 },
-        { 0, D_0039B310, D_0039B1E0, 0, 0 },
-        { 0, D_0039B320, D_0039B200, 0, 0 }
-    },
-    {
-        { D_0039B160, 0, 0, D_0039B190, D_0039B1A0 },
-        { 0, 0, D_0039B1C0, 0, 0 },
-        { 0, 0, D_0039B1E0, 0, 0 },
-        { 0, 0, D_0039B200, 0, 0 }
-    },
-    {
-        { D_0039B160, D_0039B338, 0, D_0039B190, D_0039B1A0 },
-        { 0, D_0039B348, D_0039B1C0, 0, 0 },
-        { 0, D_0039B358, D_0039B1E0, 0, 0 },
-        { 0, D_0039B368, D_0039B200, 0, 0 }
-    },
-    {
-        { D_0039B160, D_0039B380, D_0039B180, D_0039B190, D_0039B1A0 },
-        { 0, D_0039B390, D_0039B1C0, 0, 0 },
-        { 0, D_0039B3A0, D_0039B1E0, 0, 0 },
-        { 0, D_0039B3B0, D_0039B200, 0, 0 }
-    },
-    {
-        { 0, 0, 0, D_0039B190, D_0039B1A0 },
-        { 0, 0, D_0039B1C0, 0, 0 },
-        { 0, 0, D_0039B1E0, 0, 0 },
-        { 0, 0, D_0039B200, 0, 0 }
-    }
-};
-const char* D_00341998[2][2][3] = {
-    {
-        { D_0039B3C8, D_0039B3D0, D_0039B3D8 },
-        { D_0039B3E0, D_0039B3E8, D_0039B3F0 }
-    },
-    {
-        { D_0039B3F8, D_0039B400, D_0039B408 },
-        { D_0039B3F8, D_0039B400, D_0039B410 }
-    }
-};

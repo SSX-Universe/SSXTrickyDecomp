@@ -117,4 +117,8 @@ int cFE3DStateVideo::func_00276430()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_002AB860", D_003B5000);
+
+INCLUDE_RODATA("_Unknown/tu_002AB860", D_003B5010);
+
 INCLUDE_ASM("_Unknown/tu_002AB860", __tf15cFE3DStateVideo);

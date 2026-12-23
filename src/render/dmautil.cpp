@@ -327,16 +327,17 @@ INCLUDE_ASM("render/dmautil", func_00240C78__Fiiii);
 // Rewrites a DMA chain in place as cnt blocks (SSX 3's PackChainCntBlocks): copies the cnt payloads, turns the ref
 // tags that point at addrA or addrB into calls of the two VU1 microprograms, and closes the block at the ref to addrC
 // (rebased onto the buffer) to open a new one; at the ret tag it closes the open block and copies the tag with its data.
-// 99.1%, see doc/problematic_functions.md
 void func_00240C78(int chain, int addrA, int addrB, int addrC)
 {
     char* buf = reinterpret_cast<char*>(chain);
     unsigned int programA = reinterpret_cast<unsigned int>(D_130) >> 3;
     unsigned int programB = reinterpret_cast<unsigned int>(D_1E0) >> 3;
-    char* dst = buf + 0x10;
     char* src = buf;
+    char* dst = buf;
     int count = 0;
-    unsigned long* hdr = (unsigned long*)buf;
+    // Opens the first block: its header, then the payload, as the ref to addrC does below for the next one.
+    unsigned long* hdr = (unsigned long*)dst;
+    dst += 0x10;
     int done = 0;
     unsigned long tag;
 
@@ -407,3 +408,6 @@ void func_00240C78(int chain, int addrA, int addrB, int addrC)
     }
 }
 #endif
+
+INCLUDE_RODATA("render/dmautil", D_003A4A90);
+

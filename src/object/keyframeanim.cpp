@@ -223,6 +223,12 @@ cCamAnimFrame::~cCamAnimFrame()
 
 INCLUDE_ASM("object/keyframeanim", __13cCamAnimFrame);
 
+INCLUDE_RODATA("object/keyframeanim", D_00391AE0);
+
+INCLUDE_RODATA("object/keyframeanim", D_00391AF8);
+
+INCLUDE_RODATA("object/keyframeanim", D_00391B10);
+
 INCLUDE_ASM("object/keyframeanim", __tf13cCamAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", getFrameMatrix__C14cMeshAnimFrame);
@@ -277,3 +283,6 @@ void func_001CBAF8(void* block)
 
 INCLUDE_RODATA("object/keyframeanim", D_00391BA0);
 
+INCLUDE_ASM("object/keyframeanim", __tf15cAnimFrameState);
+
+INCLUDE_ASM("object/keyframeanim", func_001CBB88);

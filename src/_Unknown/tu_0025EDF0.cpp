@@ -55,6 +55,10 @@ struct tPackedMesh {
 };
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_0025EDF0", D_003A7B50);
+
+INCLUDE_RODATA("_Unknown/tu_0025EDF0", D_003A7B58);
+
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025EDF0__FP17cObjUnknown346488i);
 #ifdef SKIP_ASM
 // 98.0%, see doc/problematic_functions.md
@@ -450,7 +454,6 @@ void func_0025FD40(cObjUnknown346488* obj)
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FE78__FP17cObjUnknown346488P15tInstanceRecordi);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
 int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index)
 {
     if (!inst->UnknownEC) {
@@ -461,7 +464,7 @@ int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index)
     if (!scripts || row < 0) {
         return -1;
     }
-    return scripts->Indices[row][index];
+    return scripts->Indices[row].Scripts[index];
 }
 #endif
 
@@ -799,9 +802,4 @@ tSpecularMap D_00346F60[24] = {
     { "alase", GM_TEXTYPE_DYNAMIC },
     { "fends", GM_TEXTYPE_DYNAMIC },
     { "fende", GM_TEXTYPE_DYNAMIC },
-};
-// Nothing refers to these.
-const char* D_00347080[14] = {
-    D_003A8708, D_003A8710, D_003A8718, D_003A8720, D_003A8728, D_003A8730, D_003A8738, D_003A8740, D_003A8748,
-    D_003A8750, D_003A8758, D_003A8760, D_003A8768, 0,
 };

@@ -4,10 +4,6 @@
 #include "math/matrix3.h"
 #include "math/vector.h"
 
-#ifdef SKIP_ASM
-#pragma interface
-#endif
-
 class cBoarderSphereTree;
 struct tSphTreeInfo;
 
@@ -49,7 +45,7 @@ class SphereTreeBufCache {
 public:
     void initCache(int numBuffers, int depth, int numBigBuffers, int bigDepth); // in _Unknown/tu_00238AF0
     void purgeCache(); // frees what initCache allocates
-    virtual ~SphereTreeBufCache();
+    virtual ~SphereTreeBufCache() {}
     // The tree's unpacked bits, from the cache or unpacked into it.
     unsigned char* AllocBuf(tSphTreeInfo* info);
 };
