@@ -42,12 +42,6 @@ inline int textWidthOrZero(cMenuItem* item, const char* text)
     return width;
 }
 
-// Descriptive name.
-inline float clampFloat(float value, float min, float max)
-{
-    return value < min ? min : (max < value ? max : value);
-}
-
 INCLUDE_ASM("util/menu", __9cMenuItemi);
 
 INCLUDE_ASM("util/menu", _$_9cMenuItem);
@@ -1060,10 +1054,10 @@ tMIR cIntMenuItem::input()
     }
 
     if (dir != 0) {
-        float f = Fraction + (float)(AccelCount * AccelCount / 288) * 0.1f;
-        int step = (int)f;
+        float f = Fraction + static_cast<float>(AccelCount * AccelCount / 288) * 0.1f;
+        int step = static_cast<int>(f);
         *Value += dir * step;
-        Fraction = f - (float)step;
+        Fraction = f - static_cast<float>(step);
         if (*Value < Min) {
             *Value = Min;
         }
@@ -1281,7 +1275,6 @@ void cStringMenuItem::init(const char* caption, char* text, int size)
 
 INCLUDE_ASM("util/menu", input__15cStringMenuItem);
 #ifdef SKIP_ASM
-// 96.2%, see doc/problematic_functions.md
 // Whether the item accepts the character (the SSX 3 decomp's cTextMenuItem_validChar is this test).
 inline bool isValidChar(char c)
 {
@@ -1297,6 +1290,7 @@ inline char stepChar(char c, int step)
     return c;
 }
 
+// 96.2%, see doc/problematic_functions.md
 // Left and right move the cursor (right also adds a character at the end); four other keys step the character
 // under it, insert one and delete one.
 tMIR cStringMenuItem::input()
@@ -1401,7 +1395,7 @@ tMIR cColorMenuItem::input()
         float step = 0.1f / 256.0f;
         step *= (accel > 0 ? accel : 1);
         float value = (*Color)[Adjust];
-        value += (float)dir * step;
+        value += static_cast<float>(dir) * step;
         if (value < 0.0f) {
             value = 0.0f;
         }
@@ -1720,7 +1714,7 @@ void cMenu::postRender()
 
 INCLUDE_ASM("util/menu", drawBox__FG5tRectG4tRGBi);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
+// 71.0%, see doc/problematic_functions.md
 // Fills the box and draws its edges, lighter at the top and left and darker at the bottom and right.
 void drawBox(tRect rect, tRGB colour, int)
 {
@@ -1731,8 +1725,7 @@ void drawBox(tRect rect, tRGB colour, int)
     graphics->func_001E9418(3);
     D_00337FE8.func_0018DF60(colour, 0.8f);
     D_00337FE8.func_0018DF38(rect);
-    tRGB light(clampFloat(colour.R * 1.4f, 0.0f, 1.0f), clampFloat(colour.G * 1.4f, 0.0f, 1.0f),
-               clampFloat(colour.B * 1.4f, 0.0f, 1.0f));
+    tRGB light(colour.R * 1.4f >? 0.0f <? 1.0f, colour.G * 1.4f >? 0.0f <? 1.0f, colour.B * 1.4f >? 0.0f <? 1.0f);
     D_00337FE8.func_0018DF60(light, 0.8f);
     D_00337FE8.func_0019C1E8(rect.X + 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + 0.5f);
     D_00337FE8.func_0019C1E8(rect.X + 0.5f, rect.Y + 0.5f, rect.X + 0.5f, rect.Y + rect.H - 0.5f);
@@ -1880,10 +1873,10 @@ void cStringMenuItem::render(tRect rect)
     int right = left + 2 >? TEXT_WIDTH(Text);
     Text[Unknown1C + 1] = saved;
     if (focused) {
-        D_00337FE8.func_0019C1E8((float)rect.X + (rect.W - width + left) - 10.0f, rect.Y + 5.0f,
-                                 (float)rect.X + (rect.W - width + right) - 10.0f, rect.Y + 5.0f);
-        D_00337FE8.func_0019C1E8((float)rect.X + (rect.W - width + left) - 10.0f, rect.Y + 6.0f,
-                                 (float)rect.X + (rect.W - width + right) - 10.0f, rect.Y + 6.0f);
+        D_00337FE8.func_0019C1E8(static_cast<float>(rect.X) + (rect.W - width + left) - 10.0f, rect.Y + 5.0f,
+                                 static_cast<float>(rect.X) + (rect.W - width + right) - 10.0f, rect.Y + 5.0f);
+        D_00337FE8.func_0019C1E8(static_cast<float>(rect.X) + (rect.W - width + left) - 10.0f, rect.Y + 6.0f,
+                                 static_cast<float>(rect.X) + (rect.W - width + right) - 10.0f, rect.Y + 6.0f);
     }
 }
 #endif

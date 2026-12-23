@@ -98,7 +98,6 @@ public:
     virtual cGameModule* CreateModule() = 0;
     int Run(int argc, char** argv);
     void RunModule();
-    void runActiveModule(); // descriptive name; inline in RunModule
     void func_0017C6B8(cAppModule* module);
     void func_0017C998();
     void func_0017C908();

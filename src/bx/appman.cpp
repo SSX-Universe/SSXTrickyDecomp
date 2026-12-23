@@ -32,18 +32,10 @@ cLightMan* func_001DB9F0(); // makes the PS2 light manager
 class cUnknown346480 {
 public:
     void func_002575B8();
-    int init(); // descriptive name
 
     /* 0x0 */ void* Channel; // descriptive name: the registers of DMA channel 0 (VIF0)
 };
 extern cUnknown346480 D_00346480;
-
-inline int cUnknown346480::init()
-{
-    Channel = sceDmaGetChan(0);
-    func_002575B8();
-    return 1;
-}
 
 INCLUDE_ASM("bx/appman", __12cApplicationP13cExecutionMan);
 #ifdef SKIP_ASM
@@ -107,12 +99,13 @@ INCLUDE_ASM("bx/appman", func_0017B980__12cApplicationf);
 
 INCLUDE_ASM("bx/appman", Init__12cApplicationiPPc);
 #ifdef SKIP_ASM
-// 97.7%, see doc/problematic_functions.md
+// 92.7%, see doc/problematic_functions.md
 // Makes the managers that live as long as the application, then loads the text, the sound and the triggers.
 void cApplication::Init(int, char**)
 {
     func_0017BDF0();
-    D_00346480.init();
+    D_00346480.Channel = sceDmaGetChan(0);
+    D_00346480.func_002575B8();
     Unknown724 = cGraphicsMan::construct();
     Unknown724->Init();
     Unknown72C = new ("Transition Man", 0) cAIUnknown72C;
@@ -526,59 +519,53 @@ void cAppMan::func_0017C6B8(cAppModule* module)
 
 INCLUDE_ASM("bx/appman", RunModule__7cAppMan);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
 extern int D_00337C5C;
 
+// 26.4%, see doc/problematic_functions.md
 // Runs the modules one after another until Unknown20 is set: each is started, stepped while it runs and deleted
 // when it is done.
-// Runs the active module until it is told to stop and agrees, then makes the next one. Descriptive name.
-inline void cAppMan::runActiveModule()
-{
-    int steps = 0;
-    int done = 0;
-    ActiveModule->unknownSlot1();
-    func_0017C908();
-    ActiveModule->func_00182068();
-    Pads->func_0017A658();
-    for (;;) {
-        func_002CED00(0);
-        if (Unknown20 || (!done && Module && Module->Unknown2())) {
-            done = 1;
-        }
-        if (done && ActiveModule->unknownSlot2()) {
-            delete ActiveModule;
-            ActiveModule = 0;
-            if (!Unknown20) {
-                ActiveModule = CreateModule();
-                func_0017C998();
-            }
-            return;
-        }
-        while (Pads->GetInputs()) {
-            steps++;
-            ActiveModule->unknownSlot5();
-            if (!D_00337C5C) {
-                ActiveModule->unknownSlot6();
-            }
-            if (steps >= Unknown14) {
-                Pads->func_0017A658();
-                break;
-            }
-        }
-        if (D_00337C5C) {
-            if (!steps || !ActiveModule->unknownSlot6()) {
-                ExecutionMan->wait();
-            } else {
-                steps = 0;
-            }
-        }
-    }
-}
-
 void cAppMan::RunModule()
 {
     while (!Unknown20) {
-        runActiveModule();
+        int steps = 0;
+        int done = 0;
+        ActiveModule->unknownSlot1();
+        func_0017C908();
+        ActiveModule->func_00182068();
+        Pads->func_0017A658();
+        for (;;) {
+            func_002CED00(0);
+            if (Unknown20 || (!done && Module && Module->Unknown2())) {
+                done = 1;
+            }
+            if (done && ActiveModule->unknownSlot2()) {
+                delete ActiveModule;
+                ActiveModule = 0;
+                if (!Unknown20) {
+                    ActiveModule = CreateModule();
+                    func_0017C998();
+                }
+                break;
+            }
+            while (Pads->GetInputs()) {
+                steps++;
+                ActiveModule->unknownSlot5();
+                if (!D_00337C5C) {
+                    ActiveModule->unknownSlot6();
+                }
+                if (steps >= Unknown14) {
+                    Pads->func_0017A658();
+                    break;
+                }
+            }
+            if (D_00337C5C) {
+                if (!steps || !ActiveModule->unknownSlot6()) {
+                    ExecutionMan->wait();
+                } else {
+                    steps = 0;
+                }
+            }
+        }
     }
 }
 #endif
