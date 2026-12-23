@@ -548,9 +548,8 @@ inline void addToCellRange(float x, float y, int& minX, int& minY, int& maxX, in
 // course.
 inline int getGroupIndex(cObjUnknown346488* table, int x, int y)
 {
-    int column = clampCell(x, 0, table->Resolver.Table->Unknown2C - 1);
-    int row = clampCell(y, 0, table->Resolver.Table->Unknown30 - 1);
-    return row * table->Resolver.Table->Unknown2C + column;
+    return clampCell(x, 0, table->Resolver.Table->Unknown2C - 1) +
+           clampCell(y, 0, table->Resolver.Table->Unknown30 - 1) * table->Resolver.Table->Unknown2C;
 }
 inline tPS2TGroup* getGroup(cObjUnknown346488* table, int x, int y)
 {
@@ -606,7 +605,7 @@ cAnimObjectNode* func_0017D1C8(cControllerNode* node); // the animation node a c
 
 INCLUDE_ASM("_Unknown/tu_00257DC0", func_00259030__FP17cObjUnknown346488RC8t4VectorPfPiP8t4Vector);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
+// 98.4%, see doc/problematic_functions.md
 int func_00259030(cObjUnknown346488* table, const t4Vector& position, float* height, int* surface, t4Vector* normal)
 {
     t4Vector start = position;
@@ -636,17 +635,15 @@ int func_00259030(cObjUnknown346488* table, const t4Vector& position, float* hei
     tIntersectInfo info;
     cWorldLine line(start, end, (position.Vector.Z - start.Vector.Z) / (end.Vector.Z - start.Vector.Z),
                     kIntPrecision_High);
-    float t = func_0025AFF8(table, &line, &info, 0);
-    int found = 0;
-    if (t >= 0.0f) {
+    if (func_0025AFF8(table, &line, &info, 0) >= 0.0f) {
         *height = info.Ipos.Vector.Z;
         *surface = info.HitType == 0 ? info.Stype : 1;
         if (normal) {
             *normal = info.Inorm;
         }
-        found = 1;
+        return 1;
     }
-    return found;
+    return 0;
 }
 #endif
 
@@ -683,7 +680,6 @@ inline t4Vector splineSlope(const t4Matrix& emat, float w)
     return emat * v;
 }
 
-// 95.6%, see doc/problematic_functions.md
 bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4Vector& direction, tIntersectInfo* info)
 {
     bool found = false;
@@ -903,7 +899,7 @@ inline void addLight(tBoarderRenderVector& colour, const tAIUnknownRef5C* light,
     colour.Values[3] += light->Unknown10.Vector.Z * scale;
 }
 
-// 95.5%, see doc/problematic_functions.md
+// 99.1%, see doc/problematic_functions.md
 // The course's light at a point: the ambient colour, and the colours and directions of the three brightest lights.
 void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRenderVector* ambient,
                    tBoarderRenderVector* colours, tBoarderRenderVector* directions)
@@ -1143,7 +1139,6 @@ float func_0025AFF8(cObjUnknown346488* table, cWorldIntersectType* test, tInters
 
 INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025B878__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfo);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 float func_0025B878(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info)
 {
     int numINodes = D_00346488.Resolver.Table->NumINodes;

@@ -37,9 +37,9 @@ tPS2INode* cObjUnknown346488::func_00260BA8(int x, int y)
     }
     int groupX = x / Resolver.Table->INodeWide;
     int groupY = y / Resolver.Table->INodeWide;
-    int column = clampCell(groupX, 0, Resolver.Table->Unknown2C - 1);
-    int row = clampCell(groupY, 0, Resolver.Table->Unknown30 - 1);
-    tPS2TGroup* group = static_cast<tPS2TGroup*>(Resolver.Table->Objects[row * Resolver.Table->Unknown2C + column]);
+    int index = clampCell(groupX, 0, Resolver.Table->Unknown2C - 1) +
+                clampCell(groupY, 0, Resolver.Table->Unknown30 - 1) * Resolver.Table->Unknown2C;
+    tPS2TGroup* group = static_cast<tPS2TGroup*>(Resolver.Table->Objects[index]);
     if (!group) {
         return 0;
     }

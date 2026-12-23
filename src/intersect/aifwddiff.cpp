@@ -129,9 +129,9 @@ INCLUDE_ASM("intersect/aifwddiff", func_00251EF8__15cAIFwdDiffCachei);
 void cAIFwdDiffCache::func_00251EF8(int count)
 {
     func_00251C20(count, sizeof(tAIFwdDiff));
-    tAIFwdDiff* diffs = reinterpret_cast<tAIFwdDiff*>(Data);
-    for (int i = 0; i < NumSlots; i++) {
-        diffs[i].mPatch = 0;
+    tAIFwdDiff* diff = reinterpret_cast<tAIFwdDiff*>(Data);
+    for (int i = 0; i < NumSlots; i++, diff++) {
+        diff->mPatch = 0;
     }
 }
 #endif
