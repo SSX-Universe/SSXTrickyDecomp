@@ -16,7 +16,6 @@ extern const int D_00347EF0[1][12]; // one code for each character that has one
 
 INCLUDE_ASM("_Unknown/tu_0026CF60", func_0026CF60__FP14tFE3DUnknown74);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 // Reads a pad for the front end, and collects the cheat codes typed with two buttons held.
 void func_0026CF60(tFE3DUnknown74* record)
 {

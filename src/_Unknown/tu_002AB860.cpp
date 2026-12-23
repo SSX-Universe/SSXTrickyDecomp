@@ -26,11 +26,14 @@ void cFE3DStateVideo::func_00275148()
 }
 #endif
 
-void func_002AB910()
+INCLUDE_ASM("_Unknown/tu_002AB860", func_00276460__15cFE3DStateVideo);
+#ifdef SKIP_ASM
+void cFE3DStateVideo::func_00276460()
 {
 }
+#endif
 
-INCLUDE_ASM("_Unknown/tu_002AB860", func_002AB918);
+INCLUDE_ASM("_Unknown/tu_002AB860", func_002717E8__15cFE3DStateVideo);
 
 INCLUDE_ASM("_Unknown/tu_002AB860", func_00274DF0__15cFE3DStateVideoP10cFE3DState);
 #ifdef SKIP_ASM

@@ -555,15 +555,15 @@ void cFE3DStateCharacterAccept::func_002758C0(cFE3DWidget* previous, cFE3DWidget
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__25cFE3DStateCharacterAcceptP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 87.2%, see doc/problematic_functions.md
+// 89.0%, see doc/problematic_functions.md
 void cFE3DStateCharacterAccept::func_002759A0(cFE3DWidget* widget)
 {
     cFE3D* scene = D_00337C58->Unknown734;
     D_0032B390.func_00164318(Unknown2E);
     if (scene->Unknown04 - 1 == Unknown2E) {
         D_0032B390.func_001637F8();
+        D_0032B390.func_00161A98();
     }
-    D_0032B390.func_00161A98();
     cFE3DState::func_002759A0(widget);
 }
 #endif

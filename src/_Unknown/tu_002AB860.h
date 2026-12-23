@@ -16,6 +16,8 @@ public:
     }
     virtual ~cFE3DStateVideo();
     virtual int func_00276430();
+    virtual void func_00276460();
+    virtual void func_002717E8();
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00274EC0(cFE3DState* other);
     virtual void func_00275148();
