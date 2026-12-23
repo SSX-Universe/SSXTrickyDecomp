@@ -19,6 +19,8 @@ struct tScoreColour {
     /* 0x04 */ tARGB Colour;
 };
 
+class cFont;
+
 struct tHUDTable {
     /* 0x000 */ tHUDEntry Entries[53];
 };
@@ -93,13 +95,10 @@ public:
     int func_001A6AE0();
     tHUDEntry* func_001A6AF0(int index);
 
-    // Descriptive names. getEntry is what func_001A6AF0 does; the others mirror how retail repeats these calls.
+    // Descriptive names. getEntry is what func_001A6AF0 does.
     tHUDEntry* getEntry(int index);
+    cFont* getFont();
     const unsigned short* getText(int id);
-    void drawEntry(int shape, const tHUDEntry& entry, float x, float y)
-    {
-        func_001C0068(shape, x + entry.X, y + entry.Y, entry.Flags, entry.ScaleX, entry.ScaleY);
-    }
 
     /* 0x02C */ int NumMarkers;
     /* 0x030 */ float MarkerPositions[25];
