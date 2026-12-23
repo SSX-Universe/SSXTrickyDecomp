@@ -234,15 +234,15 @@ public:
 };
 
 // Handler offset 0x480 (motion state 1). Size 0x30.
-class cAirMotion : public cAirMotionState, virtual public cBoarder {
+class cAirMotion : virtual public cBoarder, private cAirMotionState {
 };
 
 // 0x4B0 (motion state 2). Size 0x10.
-class cGroundMotion : public cGroundMotionState, virtual public cBoarder {
+class cGroundMotion : virtual public cBoarder, private cGroundMotionState {
 };
 
 // 0x4C0 (motion state 3). Size 0x20.
-class cRailSlideMotion : public cRailSlideMotionState, virtual public cBoarder {
+class cRailSlideMotion : virtual public cBoarder, private cRailSlideMotionState {
 };
 
 // 0x4E0 (motion state 4). Size 0x10.
@@ -259,14 +259,16 @@ public:
 };
 
 // 0x4F0 (motion state 5). Size 0x100.
-class cWipeOutMotion : public cWipeoutMotionState, virtual public cBoarder {
+// Retail has cWipeoutMotionState as a private base (its type info), but cBoarder::func_0011D830 and
+// cBXAudio::HandleWipeoutSlide use the state from outside, and how retail lets them isn't known.
+class cWipeOutMotion : virtual public cBoarder, public cWipeoutMotionState {
 public:
     /* 0x64 */ char Unknown64[0xC];
     /* 0x70 */ cAIUnknown560 Unknown70;
 };
 
 // 0x5F0 (motion state 6). Size 0x10.
-class cWipeOutRecoverMotion : public cWipeOutRecoverMotionState, virtual public cBoarder {
+class cWipeOutRecoverMotion : virtual public cBoarder, private cWipeOutRecoverMotionState {
 };
 
 // 0x600 (control state 1). Size 0x10.
@@ -274,11 +276,11 @@ class cVoidControl : virtual public cBoarder {
 };
 
 // 0x610 (control state 2). Size 0x20.
-class cBumpControl : public cBumpControlState, virtual public cBoarder {
+class cBumpControl : virtual public cBoarder, private cBumpControlState {
 };
 
 // 0x630 (control state 3). Size 0x20.
-class cCruiseControl : public cCruiseControlState, virtual public cBoarder {
+class cCruiseControl : virtual public cBoarder, private cCruiseControlState {
 };
 
 // 0x650 (control state 4). Size 0x10.
@@ -290,7 +292,7 @@ class cFakieCruiseControl : virtual public cBoarder {
 };
 
 // 0x670 (control state 6). Size 0x20.
-class cFinishLineControl : public cFinishLineControlState, virtual public cBoarder {
+class cFinishLineControl : virtual public cBoarder, private cFinishLineControlState {
 public:
     int func_001065C8();
     int func_001065F0();
@@ -303,7 +305,7 @@ public:
 };
 
 // 0x6A0 (control state 8). Size 0x20.
-class cGateAnticipateControl : public cGateAnticipateControlState, virtual public cBoarder {
+class cGateAnticipateControl : virtual public cBoarder, private cGateAnticipateControlState {
 };
 
 // 0x6C0 (control state 9). Size 0x10.
@@ -319,27 +321,27 @@ class cLandHardControl : virtual public cBoarder {
 };
 
 // 0x6F0 (control state 12). Size 0x10.
-class cLandNormalControl : public cLandNormalControlState, virtual public cBoarder {
+class cLandNormalControl : virtual public cBoarder, private cLandNormalControlState {
 };
 
 // 0x700 (control state 13). Size 0x10.
-class cNaturalAirControl : public cNaturalAirControlState, virtual public cBoarder {
+class cNaturalAirControl : virtual public cBoarder, private cNaturalAirControlState {
 };
 
 // 0x710 (control state 14). Size 0x10.
-class cPrewindControl : public cPrewindControlState, virtual public cBoarder {
+class cPrewindControl : virtual public cBoarder, private cPrewindControlState {
 public:
     void func_001055F0();
 };
 
 // 0x720 (control state 15). Size 0x20.
-class cRailSlideControl : public cRailSlideControlState, virtual public cBoarder {
+class cRailSlideControl : virtual public cBoarder, private cRailSlideControlState {
 public:
     void func_00107628();
 };
 
 // 0x740 (control state 16). Size 0x80.
-class cSpinControl : public cSpinControlState, virtual public cBoarder {
+class cSpinControl : virtual public cBoarder, public cSpinControlState {
 public:
     void func_00102800();
 };
@@ -365,17 +367,18 @@ class cWipeOutRecoverControl : virtual public cBoarder {
 };
 
 // 0x800 (control state 21). Size 0x10.
-class cLessonWaitControl : public cLessonWaitControlState, virtual public cBoarder {
+class cLessonWaitControl : virtual public cBoarder, private cLessonWaitControlState {
 };
 
 // 0x810 (control state 22). Size 0x20.
-class cResetWaitControl : public cResetWaitControlState, virtual public cBoarder {
+class cResetWaitControl : virtual public cBoarder, public cResetWaitControlState {
 };
 
 // The rider's handler (RTTI name; type-info function 0x11F628, vtable 0x3661F0; cPlayer and cComputer derive from it).
 // Its type-info record at 0x3677D8 lists the bases with their offsets; the last one, the bucket node, is at 0x82C.
 // Its counterpart in SSX 3 is cRiderHandler. Size 0x860 without the rider.
-class cBoarderHandler : public cBoarderRender,
+class cBoarderHandler : virtual public cBoarder,
+                        public cBoarderRender,
                         public cAirMotion,
                         public cGroundMotion,
                         public cRailSlideMotion,

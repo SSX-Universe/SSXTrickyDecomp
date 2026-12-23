@@ -224,7 +224,7 @@ public:
 
 // The lesson manager: a node that runs the lesson's state handlers. The vtable pointer is at 8 (cBxObjNode's);
 // it adds four virtuals to cBxObjNode's nine. Size 0x540 or more.
-class cLessonMan : public cBxObjNode, public cLessonManState {
+class cLessonMan : public cBxObjNode, private cLessonManState {
 public:
     cLessonMan(cAsyncBdrLoad* loader, int bucket);
     virtual ~cLessonMan();
@@ -246,6 +246,8 @@ public:
     void func_0014CF38(float arg0, float arg1);
     void func_0014BB08(int state);
     void func_0014BD98();
+    // A member, as it reads State, which is in a private base.
+    void func_0014C098(cScreenOverlay* overlay);
     void func_0014C2A8();
     void func_0014D928(int arg); // empty
     void func_0014D930();

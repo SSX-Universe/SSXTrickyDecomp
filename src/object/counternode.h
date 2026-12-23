@@ -168,7 +168,7 @@ struct tMakeCounterData {
 
 // An object that counts the signals it receives. RTTI lists cCounterNodeState before cControllerNode, but the
 // retail layout has the controller node first (vtable pointer at 8) and the state at 0x2C.
-class cCounterNode : public cControllerNode, public cCounterNodeState {
+class cCounterNode : public cControllerNode, private cCounterNodeState {
 public:
     virtual ~cCounterNode();
     cCounterNode(const int bucket, tInstanceRecord* inst, tMakeCounterData* data);

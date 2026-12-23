@@ -135,7 +135,7 @@ public:
 class cCamControl;
 class cDebugMenu;
 
-class cGame : public cGameState, public cGameModule {
+class cGame : private cGameState, public cGameModule {
 public:
     cGame();
     virtual ~cGame();

@@ -1,6 +1,7 @@
 #ifndef OBJECT_RAILMANNODE_H
 #define OBJECT_RAILMANNODE_H
 
+#include "replay/recordheader.h"
 #include "math/vector2.h"
 #include "common.h"
 #include "math/matrix3.h"
@@ -512,10 +513,8 @@ public:
 };
 
 // A timer node's saved state. Size 0x10.
-class cTimerNodeState {
+class cTimerNodeState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize; // 0x10 when written
-    /* 0x04 */ int StateMarker; // 0xDEADBF21 when written
     /* 0x08 */ int StateUnknown08;
     /* 0x0C */ int StateUnknown0C;
 };
@@ -527,7 +526,7 @@ struct tMakeTimerData : tMakeNodeData {
 };
 
 // A node that runs two timers (RTTI: cTimerNodeState, cControllerNode).
-class cTimerNode : public cControllerNode, public cTimerNodeState {
+class cTimerNode : public cControllerNode, private cTimerNodeState {
 public:
     virtual ~cTimerNode();
     cTimerNode(const int bucket, tInstanceRecord* inst, tMakeTimerData* data);
@@ -652,10 +651,8 @@ public:
 };
 
 // A random boost node's saved state. Size 0x90.
-class cRandomBoostNodeState {
+class cRandomBoostNodeState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize; // 0x90 when written
-    /* 0x04 */ int StateMarker; // 0xDEADBF16 when written
     /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector StateUnknown10;
     /* 0x20 */ t4Vector StateUnknown20[6]; // a float at the start of each, for each rider
@@ -670,7 +667,7 @@ struct tMakeRandomBoostData : tMakeBoostData {
     /* 0x30 */ float Z;
 };
 
-class cRandomBoostNode : public cBoostNode, public cRandomBoostNodeState {
+class cRandomBoostNode : public cBoostNode, private cRandomBoostNodeState {
 public:
     virtual ~cRandomBoostNode();
     cRandomBoostNode(const int bucket, tInstanceRecord* inst, tMakeRandomBoostData* data);
@@ -685,10 +682,8 @@ public:
 extern int D_0031D338[6];
 
 // A tube-end boost node's saved state. Size 0xC0.
-class cTubeEndBoostNodeState {
+class cTubeEndBoostNodeState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize; // 0xC0 when written
-    /* 0x04 */ int StateMarker; // 0xDEADBF29 when written
     /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector StateUnknown10[3];
     /* 0x40 */ t4Vector StateUnknown40[6]; // a float at the start of each, for each rider
@@ -702,7 +697,7 @@ struct tMakeTubeEndBoostData : tMakeBoostData {
     /* 0x28 */ float Unknown28[12];
 };
 
-class cTubeEndBoostNode : public cBoostNode, public cTubeEndBoostNodeState {
+class cTubeEndBoostNode : public cBoostNode, private cTubeEndBoostNodeState {
 public:
     virtual ~cTubeEndBoostNode();
     cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data);
@@ -776,7 +771,7 @@ struct tMakeTexFlipData {
     /* 0x1C */ int Unknown1C;
 };
 
-class cTexFlipNode : public cControllerNode, public cTexFlipNodeState {
+class cTexFlipNode : public cControllerNode, private cTexFlipNodeState {
 public:
     virtual ~cTexFlipNode();
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
@@ -816,7 +811,7 @@ struct tMakeCrowdBoxData {
     /* 0x14 */ int Unknown14;
 };
 
-class cCrowdBoxNode : public cControllerNode, public cCrowdBoxNodeState {
+class cCrowdBoxNode : public cControllerNode, private cCrowdBoxNodeState {
 public:
     virtual ~cCrowdBoxNode();
     virtual void update();
@@ -1104,7 +1099,7 @@ struct tMakeUVScrollTexFlipData : tMakeUVScrollData {
     /* 0x30 */ int Unknown30;
 };
 
-class cUVScrollTexFlipNode : public cUVScrollTexFlipNodeState, public cUVScrollNode {
+class cUVScrollTexFlipNode : private cUVScrollTexFlipNodeState, public cUVScrollNode {
 public:
     virtual ~cUVScrollTexFlipNode();
     virtual void update();

@@ -10,9 +10,6 @@
 #include "ui/overlayman.h"
 #include "main/loadmodules.h"
 
-class cLessonMan;
-void func_0014C098(cLessonMan* lessons, cScreenOverlay* overlay); // a cLessonMan member (the object the game keeps at 0x34)
-
 // An overlay that slides and fades a picture in and out: the floats step by their speed each frame while the
 // flags of the matching bit are set. It also holds the texts of a small dialogue: two lines and three button prompts.
 // Size 0x348 (the overlays that have it as a virtual base allocate that much for it).

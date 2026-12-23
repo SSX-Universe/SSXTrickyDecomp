@@ -3,12 +3,11 @@
 
 #pragma interface
 
+#include "replay/recordheader.h"
 #include "bx/bxobjnode.h"
 
-class cSkelSequenceState {
+class cSkelSequenceState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ float Unknown08;
     /* 0x0C */ float Unknown0C;
     /* 0x10 */ float Unknown10;

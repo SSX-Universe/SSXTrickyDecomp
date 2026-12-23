@@ -4,6 +4,7 @@
 // Inline functions have out-of-line copies in this unit (#pragma implementation in the .cpp).
 #pragma interface
 
+#include "replay/recordheader.h"
 #include "common.h"
 #include "object/broadphasebox.h"
 #include "object/railmannode.h"
@@ -45,10 +46,8 @@ void func_001CE140(tLightMats* lights, const t4Vector* ambient, const t4Vector* 
 void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 
 // Animating course objects. The state precedes the controller in each replay constructor.
-class cAnimObjectNodeState {
+class cAnimObjectNodeState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ short AnimType; // SSX 3's names from here on: 2 plays back and forth, 1 starts again, 0 plays once
     /* 0x0C */ int AnimActive;
     /* 0x10 */ int AnimComplete;
@@ -126,10 +125,8 @@ public:
     /* 0x68 */ float Delta;
 };
 
-class cAnimComboNodeState {
+class cAnimComboNodeState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int ComboSize;
-    /* 0x04 */ int ComboMarker;
     /* 0x08 */ float AnimSpeed2;
     /* 0x0C */ float CurrTime2;
     /* 0x10 */ float FromTime2;
@@ -140,7 +137,7 @@ public:
     /* 0x1B */ char StopInPlace;
 };
 
-class cAnimComboNode : public cAnimComboNodeState, public cAnimObjectNode {
+class cAnimComboNode : private cAnimComboNodeState, public cAnimObjectNode {
 public:
     cAnimComboNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
     cAnimComboNode(int bucket, cBxReplayFrame* data);
@@ -154,17 +151,15 @@ public:
     /* 0x84 */ t4Matrix* ComboXform;
 };
 
-class cAnimTexFlipNodeState {
+class cAnimTexFlipNodeState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int FlipSize;
-    /* 0x04 */ int FlipMarker;
     /* 0x08 */ float FlipTime; // flips at 1
     /* 0x0C */ float FlipStep;
     /* 0x10 */ int Texture;
     /* 0x14 */ int RandomTexture;
 };
 
-class cAnimTexFlipNode : public cAnimTexFlipNodeState, public cAnimObjectNode {
+class cAnimTexFlipNode : private cAnimTexFlipNodeState, public cAnimObjectNode {
 public:
     cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
     cAnimTexFlipNode(int bucket, cBxReplayFrame* data);

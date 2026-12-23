@@ -4767,7 +4767,7 @@ INCLUDE_ASM("ui/overlayman", func_001C0060__14cLessonOverlay);
 #ifdef SKIP_ASM
 void cLessonOverlay::func_001C0060()
 {
-    func_0014C098(D_00337C58->Unknown730->LessonMan, this);
+    D_00337C58->Unknown730->LessonMan->func_0014C098(this);
 }
 #endif
 

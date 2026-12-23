@@ -4,6 +4,7 @@
 // Inline functions have out-of-line copies in this unit (#pragma implementation in the .cpp).
 #pragma interface
 
+#include "replay/recordheader.h"
 #include "common.h"
 
 // A replay frame (the SSX 3 decomp's cBxReplayFrame): the node state is written to it and read back.
@@ -40,18 +41,14 @@ public:
 };
 
 // The saved state of a node with a type, written to the replay as one block. Size 0xC.
-class cBxTypeObjNodeState {
+class cBxTypeObjNodeState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize; // 0xC when written
-    /* 0x04 */ int StateMarker; // 0xDEADBEFC when written
     /* 0x08 */ int ObjNodeType; // bit 8 is a flag (func_0017DD78)
 };
 
 // The saved state of a node with a render sort index. Size 0x10.
-class cBxSortObjNodeState {
+class cBxSortObjNodeState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize; // 0x10 when written
-    /* 0x04 */ int StateMarker; // 0xDEADBEFB when written
     /* 0x08 */ unsigned int SortIndex;
     /* 0x0C */ unsigned int SectionId;
 };

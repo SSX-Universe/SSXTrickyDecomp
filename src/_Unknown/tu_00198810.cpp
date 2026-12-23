@@ -587,8 +587,8 @@ void cAnimComboNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cAnimObjectNode::writeToReplayFrame(data);
     cAnimComboNodeState* state = this;
-    state->ComboSize = sizeof(cAnimComboNodeState);
-    state->ComboMarker = 0xDEADBEF4;
+    state->StateSize = sizeof(cAnimComboNodeState);
+    state->StateMarker = 0xDEADBEF4;
     data->write(reinterpret_cast<const char*>(state), sizeof(cAnimComboNodeState));
     data->write(reinterpret_cast<const char*>(ComboXform), FrameCount * sizeof(t4Matrix));
 }
@@ -705,8 +705,8 @@ void cAnimTexFlipNode::writeToReplayFrame(cBxReplayFrame* data)
 {
     cAnimObjectNode::writeToReplayFrame(data);
     cAnimTexFlipNodeState* state = this;
-    state->FlipSize = sizeof(cAnimTexFlipNodeState);
-    state->FlipMarker = 0xDEADBEF5;
+    state->StateSize = sizeof(cAnimTexFlipNodeState);
+    state->StateMarker = 0xDEADBEF5;
     data->write(reinterpret_cast<const char*>(state), sizeof(cAnimTexFlipNodeState));
 }
 #endif

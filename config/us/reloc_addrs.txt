@@ -4,7 +4,7 @@
 // OnUpdate__15cEndRaceHandlerR3cAI (ai/aistate)
 rom:0x154A4 reloc:MIPS_HI16 symbol:D_00364620
 rom:0x154C4 reloc:MIPS_HI16 symbol:D_00364620
-// func_0014C098__FP10cLessonManP14cScreenOverlay (main/lessonman)
+// func_0014C098__10cLessonManP14cScreenOverlay (main/lessonman)
 rom:0x4D144 reloc:MIPS_LO16 symbol:D_00337C58
 rom:0x4D158 reloc:MIPS_LO16 symbol:D_00337C58
 rom:0x4D168 reloc:MIPS_LO16 symbol:D_00337C58

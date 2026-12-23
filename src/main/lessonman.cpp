@@ -458,10 +458,10 @@ void cLessonMan::func_0014BD98()
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014C098__FP10cLessonManP14cScreenOverlay);
+INCLUDE_ASM("main/lessonman", func_0014C098__10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
 // Draws the lesson's part of an overlay.
-void func_0014C098(cLessonMan* man, cScreenOverlay* overlay)
+void cLessonMan::func_0014C098(cScreenOverlay* overlay)
 {
     if (reinterpret_cast<cPauseMenuOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7C58())->Flags) {
         return;
@@ -469,28 +469,28 @@ void func_0014C098(cLessonMan* man, cScreenOverlay* overlay)
     if (D_00337E08.isActive()) {
         return;
     }
-    switch (man->State) {
+    switch (State) {
     case kLessonStateIntro:
-        func_0014C2C0(man, overlay);
+        func_0014C2C0(this, overlay);
         break;
     case kLessonStateStart:
-        func_0014C2C8(man, overlay);
+        func_0014C2C8(this, overlay);
         break;
     case kLessonStateWait:
-        func_0014C2D0(man, overlay);
+        func_0014C2D0(this, overlay);
         break;
     case kLessonStatePreview:
     case kLessonStatePerform:
-        man->func_0014BD98();
+        func_0014BD98();
         break;
     case kLessonStateEnd:
-        func_0014D320(man, overlay);
+        func_0014D320(this, overlay);
         break;
     case kLessonStatePreviewEnd:
-        func_0014CFB0(man, overlay);
+        func_0014CFB0(this, overlay);
         break;
     case kLessonStatePracticeEnd:
-        func_0014D138(man, overlay);
+        func_0014D138(this, overlay);
         break;
     case kLessonStatePractice:
     case kLessonStateBase:
