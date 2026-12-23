@@ -733,9 +733,8 @@ void cFE3DStateDVDContent::func_00297FA0()
     tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
     tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
-    float spacing = D_00348030;
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 0, 0, 1);
-    list->Unknown15C = spacing;
+    list->Unknown15C = D_00348030;
     int ids[] = { 0, 9, 7, 5, 8, 2, 11, 10, 4, 3, 6, 1 };
     for (int i = 0; i < 12; i++) {
         if (D_00348098[ids[i]]) {

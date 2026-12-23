@@ -249,7 +249,7 @@ public:
     /* 0xFA48 */ int CurrentTextureB;
     /* 0xFA4C */ bool CurrentTexStateValid;
     /* 0xFA50 */ tTexStateNode* CurrentTexState;
-    /* 0xFA54 */ int CurrentStateValid; // 0 once Current has changed
+    /* 0xFA54 */ bool CurrentStateValid; // 0 once Current has changed
     /* 0xFA58 */ tDrawStateNode* CurrentDrawState;
     /* 0xFA5C */ int CurrentUnknown1C;
     /* 0xFA60 */ int CurrentUnknown20;

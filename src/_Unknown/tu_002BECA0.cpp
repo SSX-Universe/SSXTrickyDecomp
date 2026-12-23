@@ -1080,7 +1080,7 @@ int func_002C1500(int projects, unsigned int* time)
 
 INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_event__Fisi);
 #ifdef SKIP_ASM
-// Partial (99.0%, SN compiler): registers of the loop that moves the queue.
+// Partial (97.2%, SN compiler): retail steps two offsets in the loop that moves the queue, ours one.
 // Queues an event (bits 8-11 of its id: the project) for the tracks a mask selects, ahead of the queued ones with a
 // lower priority. Priority 2 stops everything first if the event is the first in the queue; a negative one takes the
 // tracks back from the event instead.
@@ -1117,17 +1117,15 @@ int PATH_event(int tracks, short eventID, int priority)
         if (priority < 0) {
             func_002BFA78(eventID);
         } else {
-            int k;
-            for (k = 0; k < 16; k++) {
+            for (int k = 0; k < 16; k++) {
                 if (D_003495C8->Events[k].Tracks == 0 || D_003495C8->Events[k].Priority < priority) {
                     slot = k;
                     break;
                 }
             }
             if (slot < 16) {
-                for (k = 15; k > slot; k--) {
-                    int previous = k - 1;
-                    D_003495C8->Events[k] = D_003495C8->Events[previous];
+                for (int j = 15; j > slot; j--) {
+                    D_003495C8->Events[j] = D_003495C8->Events[j - 1];
                 }
                 D_003495C8->Events[slot] = event;
                 if (event.Priority == 2) {
