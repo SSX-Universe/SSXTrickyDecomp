@@ -104,10 +104,10 @@ public:
 
     /* 0x0000 */ int Unknown0000;
     /* 0x0004 */ int Unknown0004;
-    /* 0x0008 */ int Unknown0008;
+    /* 0x0008 */ bool Unknown0008;
     /* 0x000C */ float Unknown000C; // the particles a second thrown in the air
     /* 0x0010 */ t4Vector Unknown0010; // where the last sparks were thrown from
-    /* 0x0020 */ int Unknown0020;      // set while sparks are being thrown
+    /* 0x0020 */ bool Unknown0020;      // set while sparks are being thrown
     /* 0x0024 */ tBoarderRenderVector Unknown0024; // the colour, alpha first
     /* 0x0034 */ char Unknown0034[0xC];
     /* 0x0040 */ tBoardSprayParticle4B60 Unknown0040[40];

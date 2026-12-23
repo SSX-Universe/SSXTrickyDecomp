@@ -651,14 +651,12 @@ void func_001FCCC8(void* object, float x, float y, float width, float height, in
     int columns = static_cast<int>(tilesX);
     float tileX;
     float tileY = drawY;
-    int i;
-    int j;
     if (rows) {
         tVec4F rowLeft = topLeft;
         tVec4F rowRight = topRight;
         tVec4F nextLeft;
         tVec4F nextRight;
-        for (i = 0; i < rows; i++) {
+        for (int i = 0; i < rows; i++) {
             if (i + 1 == rows) {
                 nextLeft = bottomLeft;
                 nextRight = bottomRight;
@@ -675,7 +673,7 @@ void func_001FCCC8(void* object, float x, float y, float width, float height, in
             if (flags & 0x10) {
                 leftTop = rowLeft;
                 leftBottom = nextLeft;
-                for (j = 0; j < columns; j++) {
+                for (int j = 0; j < columns; j++) {
                     if (j + 1 == columns) {
                         rightTop = rowRight;
                         rightBottom = nextRight;
@@ -698,7 +696,7 @@ void func_001FCCC8(void* object, float x, float y, float width, float height, in
             } else {
                 leftTop = rowLeft;
                 leftBottom = nextLeft;
-                for (j = 0; j < columns; j++) {
+                for (int j = 0; j < columns; j++) {
                     if (j + 1 == columns) {
                         rightTop = rowRight;
                         rightBottom = nextRight;
@@ -735,7 +733,7 @@ void func_001FCCC8(void* object, float x, float y, float width, float height, in
         if (flags & 0x10) {
             float lastLeft = left + (right - left) * (1.0f - (tilesY - rows));
             float lastHeight = drawY + height - tileY;
-            for (j = 0; j < columns; j++) {
+            for (int j = 0; j < columns; j++) {
                 if (j + 1 == columns) {
                     rightTop = topRight;
                     rightBottom = bottomRight;
@@ -758,7 +756,7 @@ void func_001FCCC8(void* object, float x, float y, float width, float height, in
         } else {
             float lastBottom = top + (bottom - top) * (tilesY - rows);
             float lastHeight = drawY + height - tileY;
-            for (j = 0; j < columns; j++) {
+            for (int j = 0; j < columns; j++) {
                 if (j + 1 == columns) {
                     rightTop = topRight;
                     rightBottom = bottomRight;

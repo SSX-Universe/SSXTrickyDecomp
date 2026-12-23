@@ -3,6 +3,7 @@
 
 #include "ai/airefman.h"
 #include "intersect/aifwddiff.h"
+#include "math/eamath.h"
 #include "math/vector.h"
 #include "util/courseresolve.h"
 #include "util/menu.h"
@@ -98,6 +99,47 @@ public:
     /* 0xAD0 */ cWorldSound* WorldSound; // descriptive name
 };
 extern cObjUnknown346488 D_00346488;
+
+// The columns and rows of terrain groups a test can touch. Descriptive names; cAIWorld::func_001160F8 and three functions of
+// _Unknown/tu_00257DC0 have them in line.
+inline void resetCellRange(int& minX, int& minY, int& maxX, int& maxY)
+{
+    minX = 0x7FFFFFFF;
+    minY = 0x7FFFFFFF;
+    maxX = 0;
+    maxY = 0;
+}
+// Adds a point's cell, counted from 1, and the two before it in each direction, and keeps the range inside the course.
+inline void addToCellRange(float x, float y, int& minX, int& minY, int& maxX, int& maxY)
+{
+    const cAIUnknownRefTable* table = D_00346488.Resolver.RefMan.Table;
+    int column = EA::Math::floatToInt((x - table->Unknown04 + table->Unknown28) / table->Unknown28);
+    int row = EA::Math::floatToInt((y - table->Unknown08 + table->Unknown28) / table->Unknown28);
+    if (column - 2 < minX) {
+        minX = column - 2;
+    }
+    if (maxX < column) {
+        maxX = column;
+    }
+    if (row - 2 < minY) {
+        minY = row - 2;
+    }
+    if (maxY < row) {
+        maxY = row;
+    }
+    if (minX < 0) {
+        minX = 0;
+    }
+    if (table->Unknown2C - 1 < maxX) {
+        maxX = table->Unknown2C - 1;
+    }
+    if (minY < 0) {
+        minY = 0;
+    }
+    if (table->Unknown30 - 1 < maxY) {
+        maxY = table->Unknown30 - 1;
+    }
+}
 
 // The lights at a position: the ambient colour, and three colours and directions.
 void func_0025A160(cObjUnknown346488* object, const t4vect* position, struct tBoarderRenderVector* ambient,

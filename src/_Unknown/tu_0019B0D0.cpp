@@ -237,7 +237,6 @@ void cUnknown337FE8::func_0019B730(float x, float y, float w, float h, float top
 
 INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019B8C8__14cUnknown337FE8fffff);
 #ifdef SKIP_ASM
-// 99.88%: retail multiplies y by the sine before the cosine.
 void cUnknown337FE8::func_0019B8C8(float angle, float x, float y, float w, float h)
 {
     tBxVertex verts[4];
@@ -253,10 +252,8 @@ void cUnknown337FE8::func_0019B8C8(float angle, float x, float y, float w, float
     float midY = y + h * 0.5f;
     x -= midX;
     y -= midY;
-    float x2 = x + w;
-    float y2 = y + h;
-    float leftSin = x * sine;
     float leftCos = x * cosine;
+    float leftSin = x * sine;
     float drawX = midX + leftCos - y * sine;
     float drawY = midY + leftSin + y * cosine;
     verts[0].U = 0.0f;
@@ -267,6 +264,7 @@ void cUnknown337FE8::func_0019B8C8(float angle, float x, float y, float w, float
     verts[0].B = static_cast<int>(b * 128.0f);
     verts[0].A = static_cast<int>(a * 128.0f);
     verts[0].Position = t4Vector(drawX, drawY, z, 1.0f);
+    float x2 = x + w;
     float rightCos = x2 * cosine;
     float rightSin = x2 * sine;
     drawX = midX + rightCos - y * sine;
@@ -279,6 +277,7 @@ void cUnknown337FE8::func_0019B8C8(float angle, float x, float y, float w, float
     verts[1].B = static_cast<int>(b * 128.0f);
     verts[1].A = static_cast<int>(a * 128.0f);
     verts[1].Position = t4Vector(drawX, drawY, z, 1.0f);
+    float y2 = y + h;
     float bottomSin = y2 * sine;
     float bottomCos = y2 * cosine;
     drawX = midX + leftCos - bottomSin;
@@ -307,7 +306,6 @@ void cUnknown337FE8::func_0019B8C8(float angle, float x, float y, float w, float
 
 INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019BB48__14cUnknown337FE8fffffffff);
 #ifdef SKIP_ASM
-// 99.88%: the same two multiplications as in the function above.
 void cUnknown337FE8::func_0019BB48(float angle, float x, float y, float w, float h, float top, float left, float right,
                                    float bottom)
 {
@@ -324,10 +322,8 @@ void cUnknown337FE8::func_0019BB48(float angle, float x, float y, float w, float
     float midY = y + h * 0.5f;
     x -= midX;
     y -= midY;
-    float x2 = x + w;
-    float y2 = y + h;
-    float leftSin = x * sine;
     float leftCos = x * cosine;
+    float leftSin = x * sine;
     float drawX = midX + leftCos - y * sine;
     float drawY = midY + leftSin + y * cosine;
     verts[0].U = left;
@@ -338,6 +334,7 @@ void cUnknown337FE8::func_0019BB48(float angle, float x, float y, float w, float
     verts[0].B = static_cast<int>(b * 128.0f);
     verts[0].A = static_cast<int>(a * 128.0f);
     verts[0].Position = t4Vector(drawX, drawY, z, 1.0f);
+    float x2 = x + w;
     float rightCos = x2 * cosine;
     float rightSin = x2 * sine;
     drawX = midX + rightCos - y * sine;
@@ -350,6 +347,7 @@ void cUnknown337FE8::func_0019BB48(float angle, float x, float y, float w, float
     verts[1].B = static_cast<int>(b * 128.0f);
     verts[1].A = static_cast<int>(a * 128.0f);
     verts[1].Position = t4Vector(drawX, drawY, z, 1.0f);
+    float y2 = y + h;
     float bottomSin = y2 * sine;
     float bottomCos = y2 * cosine;
     drawX = midX + leftCos - bottomSin;

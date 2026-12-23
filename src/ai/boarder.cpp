@@ -1854,7 +1854,6 @@ void cBoarder::func_0011D438()
 
 INCLUDE_ASM("ai/boarder", func_0011D4E8__8cBoarder);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
 // Every 18 ticks, picks how the rider leans (the third animation layer) from his speed and the direction he moves in.
 void cBoarder::func_0011D4E8()
 {
@@ -1876,14 +1875,14 @@ void cBoarder::func_0011D4E8()
             }
         }
     } else {
-        float forward = Unknown150 * getRow(Unknown4AA0, 1);
+        float forward = Unknown150 * Unknown4AA0.getYAxis();
         if (speed < 833.3333f) {
             id = forward < 0.0f ? 0x2F1 : 0x2F4;
         } else {
-            float side = Unknown150 * getRow(Unknown4AA0, 0);
-            float up = Unknown150 * getRow(Unknown4AA0, 2);
-            float sideSize = fabsf(side);
-            float upSize = fabsf(up);
+            float side = Unknown150 * Unknown4AA0.getXAxis();
+            float up = Unknown150 * Unknown4AA0.getZAxis();
+            float sideSize = EA::Math::fAbs(side);
+            float upSize = EA::Math::fAbs(up);
             if (sideSize < upSize && upSize > 611.1111f) {
                 id = up < 0.0f ? 0x2F8 : 0x2F3;
             } else if (sideSize > 416.66666f) {

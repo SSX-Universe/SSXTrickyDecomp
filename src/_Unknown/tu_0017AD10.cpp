@@ -7,28 +7,27 @@ extern unsigned char D_00337C50[6]; // the order of the motor bytes
 
 INCLUDE_ASM("_Unknown/tu_0017AD10", __10cPS2Deviceiiii);
 #ifdef SKIP_ASM
-// 93.9%, see doc/problematic_functions.md
 cPS2Device::cPS2Device(int port, int slot, int a, int b)
 {
     Port = port;
     Slot = slot;
     Unknown58 = a;
     Unknown5C = b;
-    MotorsChanged = 1;
-    Unknown18 = 32768.0f;
     Unknown04 = 0;
     Unknown44 = 0;
     Unknown48 = 1;
-    Unknown4C = 0;
-    Unknown50 = 0;
+    Unknown4C = false;
+    Unknown50 = false;
     Unknown54 = 0;
     State = 0;
     Unknown64 = 0;
     SmallMotorFrames = -1;
     LargeMotorFrames = -1;
+    MotorsChanged = 1;
     Unknown10 = 0;
     Unknown0C = 0;
     Unknown14 = 32768.0f;
+    Unknown18 = 32768.0f;
     Unknown30 = -1;
     Unknown2C = 0;
     Unknown34 = 0;
@@ -53,7 +52,7 @@ int cPS2Device::GetInputBufferSize()
 
 INCLUDE_ASM("_Unknown/tu_0017AD10", PadReadImpl__10cPS2DevicePv);
 #ifdef SKIP_ASM
-// 93.7%, see doc/problematic_functions.md
+// 99.5%, see doc/problematic_functions.md
 // Steps the pad's set-up once and, when it is ready, reads the pad (if a buffer is given) and runs the motors.
 void cPS2Device::PadReadImpl(void* buffer)
 {
@@ -75,8 +74,8 @@ void cPS2Device::PadReadImpl(void* buffer)
     switch (State) {
     case 1:
         if (state == 6) {
-            Unknown4C = 0;
-            Unknown50 = 0;
+            Unknown4C = false;
+            Unknown50 = false;
             Unknown54 = 0;
             int id = func_002E7A88(Port, Slot, 1, 0);
             if (id != 0) {
@@ -90,7 +89,7 @@ void cPS2Device::PadReadImpl(void* buffer)
                     State = 2;
                     break;
                 case 7:
-                    Unknown50 = 1;
+                    Unknown50 = true;
                     State = 2;
                     break;
                 }
@@ -140,7 +139,7 @@ void cPS2Device::PadReadImpl(void* buffer)
             State = 5;
         } else if (result == 0) {
             if (++Unknown64 >= 5) {
-                Unknown4C = 0;
+                Unknown4C = false;
                 State = 7;
             }
         } else {
@@ -188,7 +187,7 @@ void cPS2Device::PadReadImpl(void* buffer)
 
     if (input) {
         if (read) {
-            input->Connected = 1;
+            input->Connected = true;
             input->Buttons = ~((data[2] << 8) | data[3]);
             input->RightX = data[4];
             input->RightY = data[5];
@@ -218,7 +217,7 @@ void cPS2Device::PadReadImpl(void* buffer)
         } else {
             MEM_fill(input, 0, sizeof(tPS2PadInput));
             if (Unknown44) {
-                input->Connected = 1;
+                input->Connected = true;
             }
         }
     }

@@ -2,7 +2,9 @@
 #define REALTIMER_H
 
 // EA realcore's timer (plain C; names from SSX 3).
+#ifdef __cplusplus
 extern "C" {
+#endif
 // Start and stop timer 1; tmrint is its interrupt handler.
 int REAL__inittimer(int hz);
 void TIMER_restore(void);
@@ -30,6 +32,8 @@ int TIMER_testtimeout(void);
 extern volatile int D_003BBA8C;
 extern volatile int D_003BBA90;
 extern int D_003BBA9C; // the tick rate (TIMERhz)
+#ifdef __cplusplus
 }
+#endif
 
 #endif /* REALTIMER_H */

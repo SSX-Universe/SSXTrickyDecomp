@@ -836,9 +836,18 @@ void cBXAudio::func_00210C38()
 
 INCLUDE_ASM("sound/bxaudio", func_00211098__8cBXAudio);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
+// 98.7%, see doc/problematic_functions.md
 extern const char* D_00343080; // paths of sound .INF files
 extern const char* D_00343084;
+
+// Descriptive name.
+static inline char toUpper(char c)
+{
+    if (c >= 'a' && c <= 'z') {
+        return c - 0x20;
+    }
+    return c;
+}
 
 // Sets a course's sound up: its volume levels, the riders' speech and the announcer, the music, the banks its section
 // of the bank list names and the crowd.
@@ -851,8 +860,7 @@ void cBXAudio::func_00211098()
     libc__strcpy_newlib_(track, func_00186350(&D_00337C58->Unknown64, D_00337C58->Unknown730->Unknown10));
     int i;
     for (i = 0; track[i]; i++) {
-        int c = track[i]; // to upper case
-        track[i] = static_cast<unsigned int>(c - 'a') < 26 ? c - 0x20 : c;
+        track[i] = toUpper(track[i]);
     }
     FileParser levels(D_00343070, 0x10);
     func_0021CA20(&levels, "IGLEVELSCALING", track);
@@ -4030,3 +4038,31 @@ void func_0021E860(void* block)
     }
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "sound/bxaudio.h"
+
+extern const char D_0039E988[];
+extern const char D_0039E9A0[];
+extern const char D_0039E9B8[];
+extern const char D_0039E9D8[];
+extern const char D_0039E9F0[];
+extern const char D_0039EA08[];
+extern const char D_0039EA20[];
+cBXAudio* D_00343050 = 0;
+float D_00343054 = 1.0f;
+float D_00343058 = 1.0f;
+float D_0034305C = 1.0f;
+float D_00343060 = 1.0f;
+float D_00343064 = 1.0f;
+float D_00343068 = 1.0f;
+float D_0034306C = 0.75f;
+const char* D_00343070 = D_0039E988;
+const char* D_00343074 = D_0039E9A0;
+const char* D_00343078 = D_0039E9B8;
+const char* D_0034307C = D_0039E9D8;
+const char* D_00343080 = D_0039E9F0;
+const char* D_00343084 = D_0039EA08;
+const char* D_00343088 = D_0039EA20;
+int D_0034308C = 0;
+int D_00343090 = 0;

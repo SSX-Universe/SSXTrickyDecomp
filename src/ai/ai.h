@@ -263,11 +263,11 @@ class tAIUnknownRecord {
 public:
     /* 0x00 */ int Unknown00; // the id cAIUnknown64 finds the model by
     /* 0x04 */ const char* Unknown04; // the name the venue screen shows
-    /* 0x08 */ char Unknown08[4];
+    /* 0x08 */ const char* Unknown08;
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ const char* Unknown10; // a string read by setTitleString
     /* 0x14 */ const char* Unknown14; // the model's file name
-    /* 0x18 */ char Unknown18[4];
+    /* 0x18 */ int Unknown18;
 };
 extern tAIUnknownRecord D_00332F28[];
 void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);

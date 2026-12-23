@@ -168,7 +168,7 @@ void cFE3DState::func_002718F0(int mask)
 
 INCLUDE_ASM("fe/fe3dstate", func_002719C0__10cFE3DStateiP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 93.5%, see doc/problematic_functions.md
+// 94.0%, see doc/problematic_functions.md
 void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
 {
     if (commands) {
@@ -189,7 +189,7 @@ void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
         Unknown48->unknownSlot39();
         t4Vector size;
         Unknown48->unknownSlot37(&size);
-        Unknown48->func_002ACB20(t4Vector(595.0f, 37.0f, 0.0f, 1.0f));
+        Unknown48->func_002ACB70(595.0f, 37.0f, 0.0f, 1.0f);
     }
 }
 #endif
@@ -777,19 +777,18 @@ int cFE3DState::func_002754D8()
 
 INCLUDE_ASM("fe/fe3dstate", func_002755E8__10cFE3DStatef);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
 void cFE3DState::func_002755E8(float y)
 {
     t4Vector size;
     static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(3))->unknownSlot37(&size);
     float top = func_002759C8(5)->ScaleY;
-    float scale = func_002759C8(15)->ScaleY;
+    float tileHeight = func_002759C8(15)->ScaleY;
     float height = y - top - 0.0f;
     if (height > 0.0f) {
-        scale = height / scale;
         cFE3DTiledIcon* icon = static_cast<cFE3DTiledIcon*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(0));
         t4Vector old;
         icon->unknownSlot37(&old);
+        float scale = height / tileHeight;
         icon->func_002AD7E8(320.0f, height, 0.0f, 0.0f);
         icon->func_002B3F40(1.0f, scale);
         icon = static_cast<cFE3DTiledIcon*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(1));

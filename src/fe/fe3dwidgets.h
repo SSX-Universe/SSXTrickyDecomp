@@ -446,4 +446,8 @@ public:
     /* 0x12C */ cUnknown195FF0 Unknown12C;
 };
 
+// Set the text of a text widget, from a string id and from a string (the empty string is a single zero word in .rodata).
+void func_002B0F68(cFE3DWidget* widget, int id);
+void func_002B0FB8(cFE3DWidget* widget, const char* string);
+
 #endif /* FE_FE3DWIDGETS_H */
