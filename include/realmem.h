@@ -56,7 +56,7 @@ inline void* gameAlloc(unsigned int size, const char* name, int flags, unsigned 
         block = REAL__MEM_alloc(name, size, flags & 0x3FFFFFF);
     }
     if (block) {
-        if (flags < 0) {
+        if (flags & 0x80000000) {
             MEM_fill(block, 0, size);
         } else {
             MEM_fill(block, fill, size);
