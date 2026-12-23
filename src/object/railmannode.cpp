@@ -213,7 +213,7 @@ void cRollerNode::func_0013F330(cControllerNode* node)
             collide.Vel = ~Vel;
             node->func_0013B770(&collide, &hit);
         }
-        func_00153EE8(0.9f, 0.0f, hit.Direct, hit.Reflect);
+        rigidImpact(0.9f, 0.0f, hit.Direct, hit.Reflect);
     }
 }
 #endif
@@ -303,7 +303,7 @@ void cRollerNode::writeToReplayFrame(cBxReplayFrame* data)
     state->StateSize = sizeof(cRollerNodeState);
     state->StateMarker = 0xDEADBF05;
     data->write(reinterpret_cast<const char*>(state), sizeof(cRollerNodeState));
-    func_00154480(data);
+    cRigidBody::writeToReplayFrame(data);
 }
 #endif
 

@@ -474,9 +474,11 @@ public:
 class cRigidBody : public cRigidBodyState {
 public:
     void func_00110830(const t4Vector& offset); // moves the body
-    // The response to a hit at a point with a surface of the given normal; bounce and friction.
-    void func_00153EE8(float bounce, float friction, const t4Vector& point, const t4Vector& normal);
-    void func_00154480(cBxReplayFrame* data); // writes the state
+    void setW(const t4Vector& w); // PSP name
+    // Bounces the body off a surface at a point with the given normal (PSP name).
+    void rigidImpact(float elastic, float friction, const t4Vector& hitP, const t4Vector& hitN);
+    void writeToReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* data);
     void applyImpulse(const t4Vector& pos, const t4Vector& impulse); // PSP name; pos is relative to the centre of mass
 
     void updateImplicit(); // SSX 3's name: the velocities from the momenta

@@ -31,6 +31,34 @@ struct tquat {
         W = q.W;
         return *this;
     }
+    // Its rate of change under an angular velocity (PSP name).
+    tquat deriv(const t4Vector& angVel) const
+    {
+        tquat r;
+        r.W = (-angVel.Vector.X * X - angVel.Vector.Y * Y - angVel.Vector.Z * Z) * 0.5f;
+        r.X = (angVel.Vector.X * W + angVel.Vector.Y * Z - angVel.Vector.Z * Y) * 0.5f;
+        r.Y = (angVel.Vector.Y * W + angVel.Vector.Z * X - angVel.Vector.X * Z) * 0.5f;
+        r.Z = (angVel.Vector.Z * W + angVel.Vector.X * Y - angVel.Vector.Y * X) * 0.5f;
+        return r;
+    }
+    tquat operator*(float scale) const
+    {
+        tquat r;
+        r.W = W * scale;
+        r.X = X * scale;
+        r.Y = Y * scale;
+        r.Z = Z * scale;
+        return r;
+    }
+    // PSP name.
+    tquat& operator+=(const tquat& q)
+    {
+        W += q.W;
+        X += q.X;
+        Y += q.Y;
+        Z += q.Z;
+        return *this;
+    }
     inline tquat& operator*=(const tquat& q); // in line in cSpinControl::loseFocus
     // Scales it to unit length, or makes it no rotation when it is all zero (PSP name).
     inline void normalize();
