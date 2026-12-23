@@ -686,7 +686,7 @@ cUVScrollNode::cUVScrollNode(const int bucket, cBxReplayFrame* data) : cControll
 
 INCLUDE_ASM("object/railmannode", _$_13cUVScrollNode);
 #ifdef SKIP_ASM
-// 87.7%, see doc/problematic_functions.md
+// 67.8%, see doc/problematic_functions.md
 cUVScrollNode::~cUVScrollNode()
 {
     if (Unknown68 >= 0) {
@@ -1843,7 +1843,7 @@ void cParticleNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __11cCameraNodeiP15tMakeCameraData);
 #ifdef SKIP_ASM
-// 47.0%, see doc/problematic_functions.md
+// 75.8%, see doc/problematic_functions.md
 cCameraNode::cCameraNode(const int bucket, tMakeCameraData* data) : cBxTypeObjNode(bucket, 1000)
 {
     Animation = static_cast<tCameraAnimation*>(D_00346488.func_00254B78(data->Animation));
@@ -1853,7 +1853,6 @@ cCameraNode::cCameraNode(const int bucket, tMakeCameraData* data) : cBxTypeObjNo
 
 INCLUDE_ASM("object/railmannode", __11cCameraNodeiPC15tCameraNodeData);
 #ifdef SKIP_ASM
-// 65.3%, see doc/problematic_functions.md
 cCameraNode::cCameraNode(const int bucket, const tCameraNodeData* params) : cBxTypeObjNode(bucket, 1000)
 {
     func_00148350(params);

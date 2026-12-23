@@ -154,9 +154,12 @@ tMIR cBoolMenuItem::input()
     `$f4` (`cvt.w.s $f4` then `mfc1`), both in `src/math/eamath.h`. `floatToInt` is a user-approved
     exception for now (2026-12-23): use it only where retail has `cvt.w.s $f4` followed at once by `mfc1`, call it
     at every such site rather than at some of them, and never write the sequence as asm inside a function. It is
-    marked for review in the final clean-up. `EA::Math::fSqrt` (`sqrt.s` alone, SSX 3's helper) is in the same header.
-  - Also allowed: `src/math/vector.h`'s operators for `t4Vector` (`+`, `-`, `+=`, `-=` and `*=`). EA hand-written VU0 code,
-    user-approved on SSX 3's terms.
+    marked for review in the final clean-up. `EA::Math::fSqrt` (`sqrt.s` alone) and
+    `EA::Math::fAbs` (`abs.s` alone), SSX 3's helpers, are in the same header.
+  - Also allowed: `src/math/vector.h`'s operators for `t4Vector` (`+`, `-`, `*`, `/`, their compound forms, the dot product
+    and `~`, the length). EA hand-written VU0 code, user-approved on SSX 3's terms.
+  - Also allowed: `src/math/matrix.h`'s operators for `t4Matrix` (`*`, `*=`, `translate` and matrix * vector). EA hand-written
+    VU0 code, user-approved on SSX 3's terms.
 - Use C++ casts in new code: `static_cast` between related classes, `reinterpret_cast` for pointer/integer
   reinterpretation. Avoid C-style casts.
 - Keep the statement order needed for a match, but otherwise write the most natural form. Split long

@@ -68,6 +68,7 @@ struct tInstanceRecord {
     /* 0xE8 */ int m_iFlags;
     /* 0xEC */ struct tInstanceScripts* UnknownEC;
     /* 0xF0 */ tMaterialBlockRecord* m_MaterialBlock;
+    /* 0xF4 */ struct tInstanceAudio* Audio; // descriptive name: the sound code's record (sound/icepick/worldsound.h)
 };
 
 // An object driven by the world's scripts. Size 0x2C.

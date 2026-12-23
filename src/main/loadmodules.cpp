@@ -1116,7 +1116,6 @@ INCLUDE_ASM("main/loadmodules", func_0024C428);
 
 INCLUDE_ASM("main/loadmodules", __15cFELoadFromQuiti);
 #ifdef SKIP_ASM
-// 96.1%, see doc/problematic_functions.md
 cFELoadFromQuit::cFELoadFromQuit(int value)
 {
     Unknown94 = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);

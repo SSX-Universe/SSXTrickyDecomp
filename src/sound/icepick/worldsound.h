@@ -57,17 +57,10 @@ struct tInstanceAudioData {
     /* 0x8 */ char Volumes[1]; // the volume records
 };
 
-struct tAudioInstanceRecord;
-
 // An instance's audio. Size 8 (SSX 3's is a node of its octree; Tricky's is in a flat grid).
 struct tInstanceAudio {
-    /* 0x0 */ tAudioInstanceRecord* Instance;
+    /* 0x0 */ tInstanceRecord* Instance;
     /* 0x4 */ tInstanceAudioData* Data;
-};
-
-// The world instance with the member the sound code reads past what counternode.h declares (descriptive name).
-struct tAudioInstanceRecord : public tInstanceRecord {
-    /* 0xF4 */ tInstanceAudio* Audio;
 };
 
 // A link of a grid cell's list. Size 8 (descriptive name; "GRID NODES" is the allocation tag).

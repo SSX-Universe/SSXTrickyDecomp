@@ -7,6 +7,7 @@
 #pragma interface
 
 #include "ai/aiworld.h"
+#include "ai/trickname.h"
 #include "bx/bxobjnode.h"
 #include "_Unknown/tu_00154688.h"
 #include "_Unknown/tu_0023B520.h"
@@ -85,7 +86,7 @@ public:
     /* 0x5A70 */ char Unknown5A70;
 };
 
-// The tricks of the lesson (0x46C of cLessonMan, freed with it) and how far the lesson has got.
+// Descriptive name: the tricks of the lesson (0x46C of cLessonMan, freed with it) and how far the lesson has got.
 struct tLessonTrick {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04; // a bit for each entry of cLessonRiderLink::Unknown70
@@ -311,10 +312,10 @@ int func_002FD260(const char* text);
 
 // A trick of the lessons (an entry of the table D_0031E210). Size 0x1C.
 struct tUnknown31E210 {
-    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x00 */ tTrickNameDef Name;
+    /* 0x08 */ char Unknown08[0x14];
 };
 const tUnknown31E210* func_00154638(int page, int index);
-void func_001551C0(char* text, const tUnknown31E210* trick); // writes the trick's name
 void func_0017A2F8(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonShortBlock* c);
 
 #endif /* MAIN_LESSONMAN_H */

@@ -192,7 +192,6 @@ INCLUDE_ASM("_Unknown/tu_00198810", __14cAnimComboNodeiP15tInstanceRecordP15tAni
 
 INCLUDE_ASM("_Unknown/tu_00198810", __14cAnimComboNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// 70.7%, see doc/problematic_functions.md
 cAnimComboNode::cAnimComboNode(int bucket, cBxReplayFrame* data) : cAnimObjectNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cAnimComboNodeState*>(this)), sizeof(cAnimComboNodeState));

@@ -108,7 +108,6 @@ cLightMan* cLightMan::construct()
 
 INCLUDE_ASM("render/ps2graphicsman", construct__12cGraphicsMan);
 #ifdef SKIP_ASM
-// 23.9%, see doc/problematic_functions.md
 // The PS2 build always makes the PS2 graphics manager.
 cPS2GraphicsMan* cGraphicsMan::construct()
 {
@@ -2042,7 +2041,6 @@ void cPS2GraphicsMan::func_001E9068()
 
 INCLUDE_ASM("render/ps2graphicsman", SetLightMats__15cPS2GraphicsManRC10tLightMats);
 #ifdef SKIP_ASM
-// 78%, see doc/problematic_functions.md
 void cPS2GraphicsMan::SetLightMats(const tLightMats& mats)
 {
     LightMatrix0 = mats.Matrix0;
@@ -2364,7 +2362,6 @@ void cPS2GraphicsMan::PopView()
 
 INCLUDE_ASM("render/ps2graphicsman", PushView__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 60.8%, see doc/problematic_functions.md
 void cPS2GraphicsMan::PushView()
 {
     CurrentView[1] = CurrentView[0];

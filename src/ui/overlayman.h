@@ -34,7 +34,7 @@ public:
     /* 0x20 */ float Unknown20;
 };
 
-// What func_001C0020 returns: a picture of the application's 0x728 member.
+// Descriptive name: what func_001C0020 returns, a picture of the application's 0x728 member.
 struct tOverlayPicture {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ float Unknown04; // its width

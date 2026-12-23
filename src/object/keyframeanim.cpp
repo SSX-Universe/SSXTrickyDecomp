@@ -6,7 +6,7 @@ void func_00250C10(float angle, float* sine, float* cosine); // the sine and cos
 
 INCLUDE_ASM("object/keyframeanim", update__10cAnimFramef);
 #ifdef SKIP_ASM
-// 74%, see doc/problematic_functions.md
+// 92.2%, see doc/problematic_functions.md
 // Evaluates every active channel at time into Vals.
 void cAnimFrame::update(float time)
 {
@@ -153,7 +153,6 @@ const t4Matrix& cMeshAnimFrame::getFrameMatrix() const
 
 INCLUDE_ASM("object/keyframeanim", init__14cMeshAnimFrame);
 #ifdef SKIP_ASM
-// 89%, see doc/problematic_functions.md
 void cMeshAnimFrame::init()
 {
     FrameMatrix = t4Matrix::Identity;

@@ -142,7 +142,6 @@ void cScreenOverlay::func_001A7878(int pad)
 
 INCLUDE_ASM("ui/overlayman", func_0017DF00__11cOverlayMan);
 #ifdef SKIP_ASM
-// 94.2%, see doc/problematic_functions.md
 // Draws the overlays, each in two passes.
 void cOverlayMan::func_0017DF00()
 {
@@ -345,7 +344,6 @@ void cScreenOverlay::func_001A7E70(int arg)
 
 INCLUDE_ASM("ui/overlayman", func_001A7F40__14cScreenOverlay);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
 void cScreenOverlay::func_001A7F40()
 {
     if (Flags != 0) {
@@ -369,7 +367,6 @@ void cScreenOverlay::func_001A7F40()
 
 INCLUDE_ASM("ui/overlayman", func_001A8110__14cScreenOverlay);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
 void cScreenOverlay::func_001A8110()
 {
     if (Flags != 0) {
@@ -787,7 +784,7 @@ INCLUDE_ASM("ui/overlayman", func_001A9BB8__16cBackdropOverlayfi);
 
 INCLUDE_ASM("ui/overlayman", func_001A9F80__16cBackdropOverlayffffi);
 #ifdef SKIP_ASM
-// 87.5%, see doc/problematic_functions.md
+// 93.4%, see doc/problematic_functions.md
 // Draws a box: its filling (bit 0) and its frame, a layer above (bit 1).
 void cBackdropOverlay::func_001A9F80(float x, float y, float width, float height, int flags)
 {
@@ -808,7 +805,7 @@ void cBackdropOverlay::func_001A9F80(float x, float y, float width, float height
 
 INCLUDE_ASM("ui/overlayman", func_001AA090__16cBackdropOverlayPCUsT1T1T1T1);
 #ifdef SKIP_ASM
-// 92.8%, see doc/problematic_functions.md
+// 96.1%, see doc/problematic_functions.md
 // Opens the dialogue and measures it.
 void cBackdropOverlay::func_001AA090(const unsigned short* line0, const unsigned short* line1, const unsigned short* prompt0,
                                      const unsigned short* prompt1, const unsigned short* prompt2)
@@ -1132,7 +1129,6 @@ void cPauseMenuOverlay::func_001C0058()
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cPauseMenuOverlay::func_001A88F8()
 {
     cBackdropOverlay::func_001A88F8();
@@ -1410,7 +1406,6 @@ void cCountdownOverlay::func_001C0050(int arg)
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__17cCountdownOverlay);
 #ifdef SKIP_ASM
-// 91.9%, see doc/problematic_functions.md
 void cCountdownOverlay::func_001A88F8()
 {
     if (D_00337C58->Unknown730->Unknown38->func_001A77F8()) {
@@ -1436,7 +1431,7 @@ void cCountdownOverlay::func_001A88F8()
 
 INCLUDE_ASM("ui/overlayman", func_001C0060__17cCountdownOverlay);
 #ifdef SKIP_ASM
-// 82.4%, see doc/problematic_functions.md
+// 83.7%, see doc/problematic_functions.md
 void cCountdownOverlay::func_001C0060()
 {
     if (D_00337C58->Unknown730->Unknown38->func_001A77F8()) {
@@ -1710,7 +1705,6 @@ INCLUDE_ASM("ui/overlayman", func_001B0188__19cRaceResultsOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001B07F8__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 98.1%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001B07F8()
 {
     func_001AAE10(static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown08 + 50.0f + 7.0f + 23.0f + 39.0f, 3.0f);
@@ -2044,7 +2038,7 @@ void cNextRaceOverlay::func_001B4250()
     int line = 0;
     Unknown04 = roster->Count - D_0032B390.func_00164288();
     for (int i = 0; i < roster->Count; i++) {
-        const char* name = roster->Entries[i].Unknown04;
+        const char* name = roster->Entries[i].Name;
         int pad = roster->Entries[i].Unknown65;
         if (pad == -1) {
             func_001BFA50(0, line, name);
@@ -2057,7 +2051,7 @@ void cNextRaceOverlay::func_001B4250()
 
 INCLUDE_ASM("ui/overlayman", func_001B44C0__16cNextRaceOverlay);
 #ifdef SKIP_ASM
-// 92.2%, see doc/problematic_functions.md
+// 91.4%, see doc/problematic_functions.md
 void cNextRaceOverlay::func_001B44C0()
 {
     const char* points[3];

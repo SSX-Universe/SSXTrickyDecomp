@@ -465,7 +465,7 @@ void func_0014CFB0(cLessonMan* man, cScreenOverlay* overlay)
 {
     static_cast<cBackdropOverlay*>(overlay)->func_001A9BB8(man->Unknown53C, 4);
     char name[0x100];
-    func_001551C0(name, func_00154638(man->Unknown510, man->Unknown4E8));
+    gGenTrickName(name, &func_00154638(man->Unknown510, man->Unknown4E8)->Name);
     unsigned short title[0x10];
     func_0017CE38(title, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEA7), man->Unknown4E8 + 1);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -514,7 +514,7 @@ void func_0014D320(cLessonMan* man, cScreenOverlay* overlay)
     text.func_00196070(130.0f, 235.0f, 360.0f, 150.0f);
     text.func_001961E8(text.Unknown14 + 3.0f);
     char name[0x100];
-    func_001551C0(name, func_00154638(man->Unknown510, man->Unknown4E8));
+    gGenTrickName(name, &func_00154638(man->Unknown510, man->Unknown4E8)->Name);
     if (man->Unknown64) {
         text.func_00196088(func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x22F));
     } else {

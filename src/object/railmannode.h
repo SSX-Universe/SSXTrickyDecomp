@@ -197,7 +197,7 @@ struct tMakeCameraHeader {
 struct tMakeCameraData : tMakeCameraHeader, tCameraNodeData {
 };
 
-// The animation a camera node plays, as the course data keeps it.
+// Descriptive name: the animation a camera node plays, as the course data keeps it.
 struct tCameraAnimation {
     /* 0x00 */ char Unknown00[0x50];
     /* 0x50 */ float Length; // frames

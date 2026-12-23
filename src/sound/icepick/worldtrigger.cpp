@@ -53,13 +53,13 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min,
         }
     }
 
-    tAudioInstanceRecord* instance = audio->Instance;
-    min.Vector.X += instance->Position.Vector.X;
-    min.Vector.Y += instance->Position.Vector.Y;
-    min.Vector.Z += instance->Position.Vector.Z;
-    max.Vector.X += instance->Position.Vector.X;
-    max.Vector.Y += instance->Position.Vector.Y;
-    max.Vector.Z += instance->Position.Vector.Z;
+    tInstanceRecord* instance = audio->Instance;
+    min.Vector.X += instance->m_fmTransform.Rows[3].Vector.X;
+    min.Vector.Y += instance->m_fmTransform.Rows[3].Vector.Y;
+    min.Vector.Z += instance->m_fmTransform.Rows[3].Vector.Z;
+    max.Vector.X += instance->m_fmTransform.Rows[3].Vector.X;
+    max.Vector.Y += instance->m_fmTransform.Rows[3].Vector.Y;
+    max.Vector.Z += instance->m_fmTransform.Rows[3].Vector.Z;
 }
 #endif
 
@@ -189,7 +189,7 @@ INCLUDE_ASM("sound/icepick/worldtrigger", func_0022BAF8__FPviRiT2T2T2);
 // cWorldSound::GetAudioVolumeTriggers; worldtriggermanager.cpp passes the instance as an int).
 void func_0022BAF8(void* worldSound, int instance, int& trigger0, int& trigger1, int& trigger2, int& trigger3)
 {
-    tInstanceAudioData* data = reinterpret_cast<tAudioInstanceRecord*>(instance)->Audio->Data;
+    tInstanceAudioData* data = reinterpret_cast<tInstanceRecord*>(instance)->Audio->Data;
     int numVolumes = data->NumVolumes;
     char* cursor = data->Volumes;
     tAudioVolume* volumes[4];

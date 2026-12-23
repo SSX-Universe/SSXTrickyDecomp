@@ -57,7 +57,7 @@ extern const unsigned short* D_00338230[3];
 
 class cPauseMenuOverlay;
 
-// A line of a pause menu page. Size 0x18.
+// Descriptive name: a line of a pause menu page. Size 0x18.
 struct tPauseMenuEntry {
     void Set(int id, int value, int count, int flag, const unsigned short* text) // only ever inlined: the name isn't known
     {
@@ -76,7 +76,7 @@ struct tPauseMenuEntry {
     /* 0x14 */ const unsigned short* Unknown14;
 };
 
-// A page of the pause menu. Size 0x138: the callbacks are pointers to members of the overlay.
+// Descriptive name: a page of the pause menu. Size 0x138: the callbacks are pointers to members of the overlay.
 struct tPauseMenuPage {
     /* 0x000 */ char Unknown000[0x14];
     /* 0x014 */ int Unknown014;

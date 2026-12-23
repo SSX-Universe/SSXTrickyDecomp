@@ -659,7 +659,6 @@ struct tGameView {
 
 class cAIUnknown730 {
 public:
-    void func_00180A10();
     bool func_0017F078();
     bool func_0017F0F8();
     void func_0017F168(int value);
