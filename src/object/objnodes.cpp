@@ -7,6 +7,9 @@
 #include <stdio.h>
 #include "stricmp.h"
 #ifdef SKIP_ASM
+#include "object/counternode.h"
+#include "render/lightman.h"
+#include "render/ps2graphicsman.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #endif
@@ -61,7 +64,7 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
             break;
         }
     }
-    Data = static_cast<cSkyBoxData*>(D_00337CE8.func_00185D68(index));
+    Data = static_cast<tModelRecord*>(D_00337CE8.func_00185D68(index));
 }
 #endif
 
@@ -73,6 +76,37 @@ cSkyBoxObjNode::~cSkyBoxObjNode()
 #endif
 
 INCLUDE_ASM("object/objnodes", func_0017DF00__14cSkyBoxObjNode);
+#ifdef SKIP_ASM
+// Draws the sky box around the current view, in full ambient light and behind everything else.
+void cSkyBoxObjNode::func_0017DF00()
+{
+    if (Data == 0) {
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    t4Matrix transform = t4Matrix::Identity;
+    transform.Rows[3].Quad = D_00337C58->Unknown730->func_00181D28()->View.Position.Quad;
+    tLightMats lights;
+    t4Vector direction0(0.0f, 0.0f, 0.0f, 0.0f);
+    t4Vector direction1(0.0f, 0.0f, 0.0f, 0.0f);
+    t4Vector direction2(0.0f, 0.0f, 0.0f, 0.0f);
+    t4Vector colour0(0.0f, 0.0f, 0.0f, 0.0f);
+    t4Vector colour1(0.0f, 0.0f, 0.0f, 0.0f);
+    t4Vector colour2(0.0f, 0.0f, 0.0f, 0.0f);
+    t4Vector ambient(1.0f, 1.992f, 1.992f, 1.992f);
+    func_001CE140(&lights, &ambient, &direction0, &colour0, &direction1, &colour1, &direction2, &colour2);
+    int previous = graphics->func_001E9448();
+    graphics->func_001E9458(0);
+    graphics->func_001E9338(1, 0);
+    graphics->func_001E94E8(1);
+    graphics->func_001E9478(2, 0, 0.08f);
+    graphics->RenderModel(Data, Data->UnknownC, transform, &lights.Matrix0, 0, 0);
+    graphics->func_001E9478(0, 2, 0.08f);
+    graphics->func_001E94E8(0);
+    graphics->func_001E9338(0, 0);
+    graphics->func_001E9458(previous);
+}
+#endif
 
 INCLUDE_ASM("object/objnodes", _GLOBAL_$I$func_0017DF00__15cTerrainObjNode);
 

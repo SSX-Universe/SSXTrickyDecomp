@@ -17,12 +17,7 @@ void func_00260458(cObjUnknown346488* obj, const cAIUnknownView* view, float val
 
 class cAIUnknown64;
 
-// What the course resolver hands out for a sky box (unnamed).
-class cSkyBoxData {
-public:
-    /* 0x00 */ char Unknown00[0xC];
-    /* 0x0C */ void* Unknown0C;
-};
+struct tModelRecord;
 
 const char* func_00186350(cAIUnknown64* list, int index);
 // The names of the sky boxes the course data can ask for.
@@ -35,7 +30,7 @@ public:
     virtual ~cSkyBoxObjNode();
     virtual void func_0017DF00();
 
-    /* 0x0C */ cSkyBoxData* Data;
+    /* 0x0C */ tModelRecord* Data;
 };
 
 // A world node for the course's models (RTTI name).

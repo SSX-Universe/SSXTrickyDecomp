@@ -55,7 +55,7 @@ struct tModelRecord {
         /* 0x8 */ int m_iMeshes; // an offset until the course is resolved
         /* 0x8 */ tModelMesh* m_Meshes;
     };
-    /* 0xC */ char UnknownC[4];
+    /* 0xC */ tMaterialBlockRecord* UnknownC; // the material block a sky box is drawn with (0x001C79E8)
     /* 0x10 */ int Unknown10; // flags; bit 0: a crowd
     /* 0x14 */ float Unknown14; // the length of its animation in 30ths of a second
     /* 0x18 */ t3Vector Unknown18; // the scale of the packed vertices
