@@ -7,6 +7,7 @@
 
 INCLUDE_ASM("_Unknown/tu_001537D0", __10cRigidBody);
 #ifdef SKIP_ASM
+// 10.0%, see doc/problematic_functions.md
 cRigidBody::cRigidBody()
 {
 }
