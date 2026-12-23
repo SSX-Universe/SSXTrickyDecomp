@@ -804,6 +804,7 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B2858);
 INCLUDE_ASM("fe/fe3dstates_title", func_00297178__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
 // Builds the jukebox: two columns of tracks, and the title and artist of the one that plays.
+// That y, x and scale are declared first and set afterwards rests on the match alone: no plain order matches (99.6-99.9%).
 void cFE3DStateDVDContent::func_00297178()
 {
     tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
