@@ -22,6 +22,8 @@ public:
     t3Vector getUnknown10() const { return Unknown10; }
     void func_00123AB8();
     void func_00123B10();
+    void func_00123EC8();
+    void func_00123F00();
     void func_00123F08(cBxReplayFrame* frame);
     void func_00123F30(cBxReplayFrame* frame);
 

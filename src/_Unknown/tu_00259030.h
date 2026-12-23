@@ -14,9 +14,13 @@ struct tBoarderRenderVector;
 struct tInstanceRecord;
 struct tIntHint;
 
+// Kinds of what was hit (unnamed): of the terrain or an instance with a surface type (0), an instance without one (1),
+// an animated mesh (2), nothing (3).
+enum tUnknown2E0 { tUnknown2E0_0, tUnknown2E0_1, tUnknown2E0_2, tUnknown2E0_3 };
+
 // What an intersection hit (SSX 3 name; Tricky's is smaller). Size 0x40.
 struct tIntersectInfo {
-    /* 0x00 */ int HitType; // 0 the terrain or an instance with a surface type, 1 one without, 2 an animated mesh
+    /* 0x00 */ tUnknown2E0 HitType;
     /* 0x10 */ t4Vector Ipos;
     /* 0x20 */ t4Vector Inorm;
     /* 0x30 */ bxSphereTree* SphTree;

@@ -5,7 +5,7 @@
 #include "ui/overlaycolours.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00125088", func_00125088);
+INCLUDE_ASM("_Unknown/tu_00125088", func_00125088__8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_00125088", func_001257A0);
 
@@ -22,9 +22,9 @@ void cBoarder::func_00125C48(const t4Vector& vector)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00125088", func_00125CB8);
+INCLUDE_ASM("_Unknown/tu_00125088", func_00125CB8__8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_00125088", func_00126250);
+INCLUDE_ASM("_Unknown/tu_00125088", func_00126250__8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_00125088", func_00126540);
 

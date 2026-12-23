@@ -6,9 +6,9 @@ INCLUDE_ASM("_Unknown/tu_00123A88", func_00123AB8__14cAIUnknown57B0);
 
 INCLUDE_ASM("_Unknown/tu_00123A88", func_00123B10__14cAIUnknown57B0);
 
-INCLUDE_ASM("_Unknown/tu_00123A88", func_00123EC8);
+INCLUDE_ASM("_Unknown/tu_00123A88", func_00123EC8__14cAIUnknown57B0);
 
-INCLUDE_ASM("_Unknown/tu_00123A88", func_00123F00);
+INCLUDE_ASM("_Unknown/tu_00123A88", func_00123F00__14cAIUnknown57B0);
 
 INCLUDE_ASM("_Unknown/tu_00123A88", func_00123F08__14cAIUnknown57B0P14cBxReplayFrame);
 

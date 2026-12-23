@@ -69,6 +69,12 @@ public:
     virtual ~cWorldBoarder();
     void func_00257C80(int value);
     void func_00257C88(const t4Vector& vector);
+    void setUnknown2E0(const t4Vector& vector)
+    {
+        Unknown2D0 = 1;
+        Unknown2E0 = vector;
+    }
+    void setUnknown2F0(int value) { Unknown2F0 = value; }
 
     /* 0x50 */ cBoarderSphereTree* st;
     /* 0x54 */ cBoarderSphereTree* origSt;

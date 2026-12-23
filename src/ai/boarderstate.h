@@ -1,6 +1,7 @@
 #ifndef AI_BOARDERSTATE_H
 #define AI_BOARDERSTATE_H
 
+#include "_Unknown/tu_00259030.h"
 #include "replay/recordheader.h"
 #include "math/eamath.h"
 #include "math/matrix3.h"
@@ -18,7 +19,6 @@ struct tAIUnknown390 {
 
 // The type of cBoarderState's 0x2E0 (unnamed): retail doesn't treat it as an int (func_0012ECA8 loads it before a loop and
 // keeps it across the stores of an int count).
-enum tUnknown2E0 { tUnknown2E0_0, tUnknown2E0_2 = 2, tUnknown2E0_3 };
 
 // What a rider keeps about each of the others: how far away he is and in which direction, and the counts between the two.
 // Size 0x20.
@@ -177,10 +177,10 @@ public:
     /* 0x1B0 */ float Unknown1C0;
     /* 0x1B4 */ float Unknown1C4; // the fastest the rider may go now
     /* 0x1B8 */ float Unknown1C8;
-    /* 0x1BC */ float Unknown1CC; // how far the board is off the snow
+    /* 0x1BC */ float Unknown1CC; // how far the board chatters (SSX 3's ChatterMag)
     /* 0x1C0 */ float Unknown1D0; // the spin's angle, in radians
     /* 0x1C4 */ float Unknown1D4; // the flip's
-    /* 0x1C8 */ int Unknown1D8;
+    /* 0x1C8 */ float Unknown1D8; // how far the rider leans, in radians
     /* 0x1CC */ int Unknown1DC;
     /* 0x1D0 */ float Unknown1E0; // the direction func_00127918 was given
     /* 0x1D4 */ int Unknown1E4;
