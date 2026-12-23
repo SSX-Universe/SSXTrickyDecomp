@@ -532,6 +532,8 @@ public:
     /* 0x46B4 */ char Unknown46B4[0xC];
     /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
     /* 0x4838 */ cAIUnknown4838 Unknown4838;
+    /* 0x4AD0 */ t4vect Unknown4AD0;
+    /* 0x4AE0 */ t4Matrix Unknown4AE0[50];
     /* 0x5760 */ t4Matrix Unknown5760;
     /* 0x57A0 */ cEventPath* Unknown57A0;
     /* 0x57A4 */ cAIPath* Unknown57A4;
