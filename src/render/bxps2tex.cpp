@@ -70,7 +70,6 @@ INCLUDE_ASM("render/bxps2tex", AddTexture__10cPS2TexManPCcUiUiUiiT1T1i14eGMTexLo
 
 INCLUDE_ASM("render/bxps2tex", AddLockedFrameTexture__10cPS2TexManiii);
 #ifdef SKIP_ASM
-// 80%, see doc/problematic_functions.md
 // The power of two a texture size is, or -1 (only sizes up to 512 are valid).
 static inline int sizeLog2(int size)
 {
@@ -84,57 +83,57 @@ static inline int sizeLog2(int size)
 
 int cPS2TexMan::AddLockedFrameTexture(int width, int height, int texelFormat)
 {
-    tPS2TexEntry* nodes;
-    int pages;
     switch (texelFormat) {
-    case 2:
+    case 2: {
         strncpy(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
-        nodes = LoadTextures;
-        nodes[NumLoadTextures].Width = width;
-        nodes[NumLoadTextures].WidthLog2 = sizeLog2(width);
-        nodes[NumLoadTextures].Height = height;
-        nodes[NumLoadTextures].HeightLog2 = sizeLog2(height);
-        pages = (width * height * 2 + 0xFF) / 256;
-        nodes[NumLoadTextures].TexelFormat = 2;
-        nodes[NumLoadTextures].Unknown4C = 1;
-        nodes[NumLoadTextures].Unknown48 = 2;
-        nodes[NumLoadTextures].Unknown50 = 0;
-        nodes[NumLoadTextures].Unknown54 = 0;
-        nodes[NumLoadTextures].Unknown0C = 0;
-        nodes[NumLoadTextures].Unknown40 = 0;
-        nodes[NumLoadTextures].Unknown00 = 3;
-        nodes[NumLoadTextures].Unknown44 = 3;
-        nodes[NumLoadTextures].Unknown3C = 0;
-        nodes[NumLoadTextures].Unknown0C += pages;
-        nodes[NumLoadTextures].Palette = 0;
-        nodes[NumLoadTextures].Unknown28 = 0;
-        nodes[NumLoadTextures].Data = 0;
-        nodes[NumLoadTextures].Unknown34 = 0;
+        LoadTextures[NumLoadTextures].Width = width;
+        LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
+        LoadTextures[NumLoadTextures].Height = height;
+        LoadTextures[NumLoadTextures].HeightLog2 = sizeLog2(height);
+        int size = width * height * 2;
+        int pages = (size + 0xFF) / 256;
+        LoadTextures[NumLoadTextures].TexelFormat = 2;
+        LoadTextures[NumLoadTextures].Unknown48 = GM_TEXTYPE_LOCKED8H;
+        LoadTextures[NumLoadTextures].Unknown4C = 1;
+        LoadTextures[NumLoadTextures].Unknown50 = 0;
+        LoadTextures[NumLoadTextures].Unknown54 = 0;
+        LoadTextures[NumLoadTextures].Unknown0C = 0;
+        LoadTextures[NumLoadTextures].Unknown00 = GM_TEXTYPE_WINDOW;
+        LoadTextures[NumLoadTextures].Unknown40 = 0;
+        LoadTextures[NumLoadTextures].Unknown44 = GM_TEXTYPE_WINDOW;
+        LoadTextures[NumLoadTextures].Unknown3C = false;
+        LoadTextures[NumLoadTextures].Unknown0C += pages;
+        LoadTextures[NumLoadTextures].Unknown28 = 0;
+        LoadTextures[NumLoadTextures].Data = 0;
+        LoadTextures[NumLoadTextures].Unknown34 = 0;
+        LoadTextures[NumLoadTextures].Palette = 0;
         break;
-    case 0:
+    }
+    case 0: {
         strncpy(LoadTextures[NumLoadTextures].Name, "LOCK", 5);
-        nodes = LoadTextures;
-        nodes[NumLoadTextures].Width = width;
-        nodes[NumLoadTextures].WidthLog2 = sizeLog2(width);
-        nodes[NumLoadTextures].Height = height;
-        nodes[NumLoadTextures].HeightLog2 = sizeLog2(height);
-        pages = (width * height * 4 + 0xFF) / 256;
-        nodes[NumLoadTextures].TexelFormat = 0;
-        nodes[NumLoadTextures].Unknown4C = 1;
-        nodes[NumLoadTextures].Unknown48 = 2;
-        nodes[NumLoadTextures].Unknown50 = 0;
-        nodes[NumLoadTextures].Unknown54 = 0;
-        nodes[NumLoadTextures].Unknown0C = 0;
-        nodes[NumLoadTextures].Unknown40 = 0;
-        nodes[NumLoadTextures].Unknown00 = 3;
-        nodes[NumLoadTextures].Unknown44 = 3;
-        nodes[NumLoadTextures].Unknown3C = 0;
-        nodes[NumLoadTextures].Unknown0C += pages;
-        nodes[NumLoadTextures].Palette = 0;
-        nodes[NumLoadTextures].Unknown28 = 0;
-        nodes[NumLoadTextures].Data = 0;
-        nodes[NumLoadTextures].Unknown34 = 0;
+        LoadTextures[NumLoadTextures].Width = width;
+        LoadTextures[NumLoadTextures].WidthLog2 = sizeLog2(width);
+        LoadTextures[NumLoadTextures].Height = height;
+        LoadTextures[NumLoadTextures].HeightLog2 = sizeLog2(height);
+        int size = width * height * 4;
+        int pages = (size + 0xFF) / 256;
+        LoadTextures[NumLoadTextures].TexelFormat = 0;
+        LoadTextures[NumLoadTextures].Unknown48 = GM_TEXTYPE_LOCKED8H;
+        LoadTextures[NumLoadTextures].Unknown4C = 1;
+        LoadTextures[NumLoadTextures].Unknown50 = 0;
+        LoadTextures[NumLoadTextures].Unknown54 = 0;
+        LoadTextures[NumLoadTextures].Unknown0C = 0;
+        LoadTextures[NumLoadTextures].Unknown00 = GM_TEXTYPE_WINDOW;
+        LoadTextures[NumLoadTextures].Unknown40 = 0;
+        LoadTextures[NumLoadTextures].Unknown44 = GM_TEXTYPE_WINDOW;
+        LoadTextures[NumLoadTextures].Unknown3C = false;
+        LoadTextures[NumLoadTextures].Unknown0C += pages;
+        LoadTextures[NumLoadTextures].Unknown28 = 0;
+        LoadTextures[NumLoadTextures].Data = 0;
+        LoadTextures[NumLoadTextures].Unknown34 = 0;
+        LoadTextures[NumLoadTextures].Palette = 0;
         break;
+    }
     }
     int id = NumLoadTextures;
     NumLoadTextures = id + 1;

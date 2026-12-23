@@ -29,7 +29,7 @@ struct tARGB {
 // One texture of the PS2 texture manager (0x5C bytes; SSX 3 has a pointer to a 0x58 byte record per texture
 // instead). Only what decompiled code uses is named.
 struct tPS2TexEntry {
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ eGMTexLockType Unknown00;
     /* 0x04 */ char Name[8];
     /* 0x0C */ int Unknown0C; // its size in 256 byte units
     /* 0x10 */ int Width;
@@ -43,10 +43,10 @@ struct tPS2TexEntry {
     /* 0x30 */ int Slot; // its slot in the manager's slot list, or -1
     /* 0x34 */ char* Unknown34; // freed with the texture
     /* 0x38 */ char* Palette;
-    /* 0x3C */ int Unknown3C;
+    /* 0x3C */ bool Unknown3C; // the data is swizzled
     /* 0x40 */ int Unknown40;
-    /* 0x44 */ int Unknown44;
-    /* 0x48 */ int Unknown48;
+    /* 0x44 */ eGMTexLockType Unknown44;
+    /* 0x48 */ eGMTexLockType Unknown48;
     /* 0x4C */ int Unknown4C;
     /* 0x50 */ int Unknown50;
     /* 0x54 */ int Unknown54;
