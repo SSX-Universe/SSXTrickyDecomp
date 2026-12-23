@@ -10,10 +10,10 @@ Three lists:
   2. Small not-started functions (<= 0x30 bytes) in files that have a real or descriptive name.
   3. Partial functions at 95% or more.
 Sizes come from the `nonmatching <name>, <size>` line splat writes in asm/nonmatchings. Functions that address
-globals through $gp are left out: every unit builds with -G0, so they can't match until configure.py can give
-their unit -G8.
+globals through $gp are left out unless their unit is built with -G8 (LIBRARY_GROUPS in configure.py): they can't match
+without it.
 """
-import os, re, sys, glob
+import ast, os, re, sys, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SSX3 = os.path.join(ROOT, "..", "ssx3")
@@ -35,9 +35,17 @@ def report_rows(path):
     return rows
 
 
+def g8_prefixes():
+    """The unit path prefixes that configure.py builds with -G8. Read without importing it, so no venv is needed."""
+    for node in ast.parse(open(os.path.join(ROOT, "configure.py"), encoding="utf-8").read()).body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", None) == "LIBRARY_GROUPS":
+            return tuple(p for g in ast.literal_eval(node.value) if "-G8" in g["cflags"].split() for p in g["units"])
+    sys.exit("no LIBRARY_GROUPS in configure.py")
+
+
 def not_started():
     """[(unit, name, size)] for every INCLUDE_ASM not followed by a SKIP_ASM body."""
-    out = []
+    out, g8 = [], g8_prefixes()
     for path in glob.glob(os.path.join(ROOT, "src", "**", "*.c*"), recursive=True):
         unit = os.path.splitext(os.path.relpath(path, os.path.join(ROOT, "src")))[0]
         lines = open(path, encoding="utf-8").read().split("\n")
@@ -56,8 +64,8 @@ def not_started():
                 n = re.search(r"nonmatching \S+, (0x[0-9A-Fa-f]+)", text)
                 if n:
                     size = int(n.group(1), 16)
-                if "$gp" in text or "gp_rel" in text:
-                    continue  # gp-relative globals: needs -G8 for its unit, which configure.py can't give yet
+                if ("$gp" in text or "gp_rel" in text) and not unit.startswith(g8):
+                    continue  # gp-relative globals: can't match in a unit built with -G0
             out.append((unit, name, size))
     return out
 
@@ -68,7 +76,7 @@ def main():
     ssx3 = report_rows(os.path.join(SSX3, "MATCHING.md")) if os.path.exists(os.path.join(SSX3, "MATCHING.md")) else {}
     named = set()
     for l in open(os.path.join(ROOT, "config", "us", "ssxdvd.yaml"), encoding="utf-8"):
-        m = re.match(r"\s*- \[0x[0-9a-f]+, cpp, ([^\]]+)\]", l)
+        m = re.match(r"\s*- \[0x[0-9a-f]+, (?:c|cpp), ([^\]]+)\]", l)
         if m and not m.group(1).startswith("_Unknown/"):
             named.add(m.group(1))
 

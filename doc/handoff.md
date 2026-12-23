@@ -126,7 +126,7 @@ These come from the project owner, and breaking them gets the work reverted.
 
 ## The task lists (`doc/handoff_targets.md`)
 
-Regenerate the lists with `python3 tools/easy_targets.py` after merging work. They leave out functions that address globals through `$gp`. Every unit builds with `-G0`, so those can't match until `configure.py` can give a unit `-G8`. That change is the manager's job; skip those functions.
+Regenerate the lists with `python3 tools/easy_targets.py` after merging work. They leave out functions that address globals through `$gp` in units built with `-G0`, which can't match; `realcore`, `mem` and `shape` units are built with `-G8` and are listed.
 
 ### List 1: matching in SSX 3 under the same name (105)
 
