@@ -195,6 +195,7 @@ class cCrackedNode : public cControllerNode, public cCrackedNodeState {
 public:
     cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, const tCollideInfo* collide);
     cCrackedNode(const int bucket, cBxReplayFrame* data);
+    virtual ~cCrackedNode();
     virtual void update();
     virtual void func_0017DF00(); // SSX 3's render
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);

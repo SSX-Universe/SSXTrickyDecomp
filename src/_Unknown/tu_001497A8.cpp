@@ -1,9 +1,15 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "object/railmannode.h"
+#include "string.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001497A8", func_001496F8);
+INCLUDE_ASM("_Unknown/tu_001497A8", _$_12cCrackedNode);
+#ifdef SKIP_ASM
+cCrackedNode::~cCrackedNode()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001497A8", __tf12cCrackedNode);
 
@@ -38,8 +44,22 @@ cTexFlip::~cTexFlip()
 
 INCLUDE_ASM("_Unknown/tu_001497A8", __tf8cTexFlip);
 
-INCLUDE_ASM("_Unknown/tu_001497A8", func_00149A50);
+INCLUDE_ASM("_Unknown/tu_001497A8", func_00149A50__Fv);
+#ifdef SKIP_ASM
+void func_00149A50()
+{
+    for (int i = 0; i < 128; i++) {
+        D_0031D938[i].Unknown8 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001497A8", func_00149A88__Fv);
+#ifdef SKIP_ASM
+void func_00149A88()
+{
+    MEM_fill(D_0031D938, 0, sizeof(D_0031D938));
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001497A8", __tf13cUVScrollNode);
