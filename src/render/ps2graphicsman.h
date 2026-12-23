@@ -19,6 +19,8 @@ class cFont;
 class cGridMesh;
 struct tBxVertex;
 struct tParticleEmitter;
+struct tCharModel;
+class cAIUnknown79C;
 struct tSnowBoxData;
 struct tARGB;
 struct tInstanceRecord;
@@ -394,7 +396,7 @@ public:
     virtual void func_001E93E8(int value, int value2);         // slot 60
     virtual void SetTexture(int textureId, unsigned int context); // slot 61 (SSX 3's: sets one of the two texture ids)
     virtual void func_001E9338(int value, int selector);       // slot 62
-    virtual void func_001E91E8(int mode);                      // slot 63
+    virtual void func_001E91E8(int mode, int selector);        // slot 63 (selector is unused)
     virtual unsigned char func_001EA008();                     // slot 64
     virtual unsigned char func_001E9FF8();                     // slot 65
     virtual void SetLightMats(const tLightMats& mats);         // slot 66
@@ -429,11 +431,12 @@ public:
     virtual void func_001E9038(); // slot 88: draws the patch manager's patches
     virtual void func_001E9008(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag); // slot 89: adds a patch to the patch manager
     virtual void func_001E8FD8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value, int index); // slot 90: queues an entry with the patch manager
-    virtual void func_001DF478(); // slot 91 (signature unknown, declared to keep the vtable order)
+    virtual void func_001DF478(const tCharModel* model); // slot 91: draws a rider's model
     virtual void func_001EA2E8(); // slot 92 (signature unknown, declared to keep the vtable order)
     virtual void func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
                                const unsigned long* vector2); // slot 93: queues a matrix and two vectors for VU1
-    virtual void func_001DFF88(); // slot 94 (signature unknown, declared to keep the vtable order)
+    // slot 94: draws a rider's shadow model in one colour (the part 1 only if flag is set; unknown is unused)
+    virtual void func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour);
     virtual void func_001EA2E0(); // slot 95 (signature unknown, declared to keep the vtable order)
     virtual void* func_001E9FF0();                             // slot 96
     // slot 97 (SSX 3's name): blends each entry of table from the bones' matrices, into out or BlendedMats

@@ -14,6 +14,7 @@
 #include "render/ps2lightman.h"
 #include "bx/appman.h"
 #include "ai/ai.h"
+#include "render/charmodel.h"
 #include "math.h"
 #include "string.h"
 #include "memmove.h"
@@ -28,6 +29,7 @@ extern char D_0[];   // the particles
 extern char D_70[];  // the matrix upload
 extern char D_130[]; // a grid mesh's first chunk
 extern char D_1E0[]; // a grid mesh's other chunks
+extern char D_4B0[]; // a rider's mesh with morph targets
 extern char D_5E0[]; // the menu strip
 
 // The bit pattern of a float (SSX 3's name and body, from fog.cpp).
@@ -1288,7 +1290,169 @@ void cPS2GraphicsMan::func_001DF2D8(int numMatrices, const unsigned long* const*
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DF478);
+INCLUDE_ASM("render/ps2graphicsman", func_001DF478__15cPS2GraphicsManPC10tCharModel);
+#ifdef SKIP_ASM
+void cPS2GraphicsMan::func_001DF478(const tCharModel* model)
+{
+    const unsigned long* matrices[28];
+    unsigned long* start;
+    unsigned long* end;
+    tMpfMatrixBlock block;
+    tMpfMatrixBlock morphBlock;
+    unsigned int program = reinterpret_cast<unsigned int>(D_4B0) >> 3;
+    int i;
+    int m;
+    const tMdfMaterial* material;
+    int numParts = model->NumParts;
+    func_001DF120(model->Parts->Scale);
+    ComputeNetMatrix();
+    for (i = 0; i < numParts; i++) {
+        const tCharModelPart* part = &model->Parts[i];
+        int firstBlock = 0;
+        material = part->Materials;
+        float scale = part->Scale * 2560.0f;
+        for (m = 0; m < part->Header->mNumMaterialGroups; m++) {
+            SetTexture(material->TextureId, 0);
+            int texture;
+            if (!mShinyBoarder) {
+                unsigned char envMap = material->EnvMap < 0 ? -material->EnvMap : material->EnvMap;
+                tDrawState* state = mCurrentDrawState;
+                if (state->Unknown0D != envMap) {
+                    state->Unknown0D = envMap;
+                    mDrawStateDirty = true;
+                }
+                if (material->EnvMap >= 0) {
+                    texture = Unknown644;
+                    func_001E91E8(5, 1);
+                    func_001E9338(1, 1);
+                } else {
+                    texture = Unknown648;
+                    func_001E91E8(5, 1);
+                    func_001E9338(1, 1);
+                }
+            } else {
+                texture = D_00337C58->Unknown30->Textures[36];
+                func_001E9338(0, 1);
+                func_001E91E8(4, 1);
+                tDrawState* state = mCurrentDrawState;
+                if (state->Unknown0D != 0x21) {
+                    state->Unknown0D = 0x21;
+                    mDrawStateDirty = true;
+                }
+            }
+            SetTexture(texture, 1);
+            func_001E9478(1, 2, 0.08f);
+            if (material->Flags & 0x8000) {
+                func_001E93E8(1, 0);
+            } else {
+                func_001E93E8(0, 0);
+            }
+            if (material->Flags & 1) {
+                start = VifPtr;
+                for (int j = 0; j < material->NumTracks; j++) {
+                    block = part->MatrixBlocks[firstBlock + j];
+                    for (int k = 0; k < block.Count; k++) {
+                        int id = part->BlendedMatrices[block.Ids[k]].m_iMatrixId;
+                        matrices[k] = reinterpret_cast<const unsigned long*>(&BlendedMats[id]);
+                    }
+                    func_001DF2D8(block.Count, matrices);
+                    *VifPtr++ = 0x50000000 | static_cast<unsigned long>(material->Tracks[j].Keys[0].Packet) << 32;
+                    *VifPtr++ = 0;
+                }
+                end = VifPtr;
+                VifPtr += 2;
+                AddDMAToWorld(start, end, false);
+            }
+            if (material->Flags & 0x100) {
+                const float* weights = part->Morph->Weights;
+                start = VifPtr;
+                for (int j = 0; j < material->NumTracks; j++) {
+                    morphBlock = part->MatrixBlocks[firstBlock + j];
+                    for (int k = 0; k < morphBlock.Count; k++) {
+                        int id = part->BlendedMatrices[morphBlock.Ids[k]].m_iMatrixId;
+                        matrices[k] = reinterpret_cast<const unsigned long*>(&BlendedMats[id]);
+                    }
+                    func_001DF2D8(morphBlock.Count, matrices);
+                    if (part->Morph->Unknown288) {
+                        int numKeys = material->Tracks[j].NumKeys;
+                        bool even = !(numKeys & 1);
+                        if (!even) {
+                            numKeys++;
+                        }
+                        for (int k = 0; k < numKeys; k += 2) {
+                            unsigned int morph = material->Tracks[j].Keys[k].MorphPacket;
+                            int size = material->Tracks[j].Keys[k].MorphSize;
+                            *VifPtr++ = 0x50000000 | static_cast<unsigned long>(material->Tracks[j].Keys[k].Packet) << 32;
+                            *VifPtr++ = 0;
+                            *VifPtr++ = 0x50000001 | static_cast<unsigned long>(morph) << 32;
+                            *VifPtr++ = 0;
+                            *VifPtr++ = 0x640103FF00000000;
+                            float* values = reinterpret_cast<float*>(VifPtr++);
+                            values[0] = weights[0];
+                            values[1] = scale;
+                            int next = k;
+                            if (even || k != numKeys - 2) {
+                                next = k + 1;
+                            }
+                            unsigned int morph2 = material->Tracks[j].Keys[next].MorphPacket;
+                            int size2 = material->Tracks[j].Keys[next].MorphSize;
+                            *VifPtr++ = 0x50000000 | static_cast<unsigned long>(material->Tracks[j].Keys[next].Packet) << 32;
+                            *VifPtr++ = 0;
+                            *VifPtr++ = 0x50000000 | static_cast<unsigned long>(morph2) << 32;
+                            *VifPtr++ = 0;
+                            *VifPtr++ = 0x10000001;
+                            *VifPtr++ = 0;
+                            *VifPtr++ = 0;
+                            *VifPtr++ = 0;
+                            for (int w = 1; w < part->Header->mNumMorphTargs; w++) {
+                                if (weights[w] > 0.01f) {
+                                    *VifPtr++ = 0x50000001 |
+                                                static_cast<unsigned long>(morph + w * size) << 32;
+                                    *VifPtr++ = 0;
+                                    *VifPtr++ = 0x640103FF00000000;
+                                    float* values = reinterpret_cast<float*>(VifPtr++);
+                                    values[0] = weights[w];
+                                    values[1] = scale;
+                                    *VifPtr++ = 0x50000000 |
+                                                static_cast<unsigned long>(morph2 + w * size2)
+                                                    << 32;
+                                    *VifPtr++ = 0;
+                                    *VifPtr++ = 0x10000001;
+                                    *VifPtr++ = 0;
+                                    *VifPtr++ = 0;
+                                    *VifPtr++ = 0;
+                                }
+                            }
+                            *VifPtr++ = 0x10000001;
+                            *VifPtr++ = 0;
+                            *VifPtr++ = program | 0x14000000;
+                            *VifPtr++ = program | 0x14000000 | 0x1100000000000000;
+                        }
+                    } else {
+                        *VifPtr++ = 0x50000000 | static_cast<unsigned long>(material->Tracks[j].Keys[0].Packet) << 32;
+                        *VifPtr++ = 0;
+                        for (int k = 1; k < material->Tracks[j].NumKeys; k++) {
+                            *VifPtr++ = 0x50000001 | static_cast<unsigned long>(material->Tracks[j].Keys[k].Packet) << 32;
+                            *VifPtr++ = 0;
+                            *VifPtr++ = 0;
+                            *VifPtr++ = static_cast<unsigned long>(program | 0x14000000) << 32;
+                        }
+                        *VifPtr++ = 0x10000001;
+                        *VifPtr++ = 0;
+                        *VifPtr++ = 0;
+                        *VifPtr++ = static_cast<unsigned long>(program | 0x14000000) << 32;
+                    }
+                }
+                end = VifPtr;
+                VifPtr += 2;
+                AddDMAToWorld(start, end, false);
+            }
+            firstBlock += material->NumTracks;
+            material++;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DFE30__15cPS2GraphicsManiiPCUlT3T3);
 #ifdef SKIP_ASM
@@ -1316,7 +1480,73 @@ void cPS2GraphicsMan::func_001DFE30(int unknown, int unknown2, const unsigned lo
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DFF88);
+INCLUDE_ASM("render/ps2graphicsman", func_001DFF88__15cPS2GraphicsManiiPC13cAIUnknown79CRC5tARGB);
+#ifdef SKIP_ASM
+extern t4Matrix D_00341FC0[]; // the bones' matrices of the model being drawn
+
+void cPS2GraphicsMan::func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour)
+{
+    int numBones = 0;
+    int partOffsets[32];
+    memset(partOffsets, 0, sizeof(partOffsets));
+    const tCharModel* charModel = model->Unknown3F18;
+    const t4Matrix* bones = model->Unknown3D80;
+    for (int i = 0; i < charModel->NumParts; i++) {
+        const tCharModelPart* part = &charModel->Parts[i];
+        partOffsets[part->Header->mPartId] = numBones;
+        for (int j = 0; j < part->Header->mNumBones; j++) {
+            D_00341FC0[numBones + j] = part->BoneMatrices[j] * bones[numBones + j];
+        }
+        numBones += part->Header->mNumBones;
+    }
+    const tCharModel* shadow = model->Unknown3F20;
+    GenerateBlendedMatrices(D_00341FC0, partOffsets, shadow->BlendedMatrices, shadow->NumBlendedMatrices, 0);
+    int numParts = shadow->NumParts;
+    for (int i = 0; i < numParts; i++) {
+        const tCharModelPart* part = &shadow->Parts[i];
+        if (part->Header->mPartId == 1 && !flag) {
+            continue;
+        }
+        const tMdfMaterial* material = part->Materials;
+        int firstBlock = 0;
+        for (int m = 0; m < part->Header->mNumMaterialGroups; m++) {
+            SetTexture(-1, 0);
+            SetTexture(-1, 1);
+            if (material->Flags & 1) {
+                for (int j = 0; j < material->NumTracks; j++) {
+                    const unsigned long* matrices[28];
+                    tMpfMatrixBlock block = part->MatrixBlocks[firstBlock + j];
+                    for (int k = 0; k < block.Count; k++) {
+                        int id = part->BlendedMatrices[block.Ids[k]].m_iMatrixId;
+                        matrices[k] = reinterpret_cast<const unsigned long*>(&BlendedMats[id]);
+                    }
+                    unsigned long* start = VifPtr;
+                    func_001DF2D8(block.Count, matrices);
+                    *VifPtr++ = 0x10000003;
+                    *VifPtr++ = 0;
+                    *VifPtr++ = 0;
+                    *VifPtr++ = 0x5000000200000000;
+                    *VifPtr++ = 0x1000000000008001;
+                    *VifPtr++ = 0xE;
+                    *VifPtr++ = static_cast<long>(static_cast<int>(colour.R * 128.0f)) |
+                                static_cast<long>(static_cast<int>(colour.G * 128.0f)) << 8 |
+                                static_cast<long>(static_cast<int>(colour.B * 128.0f)) << 16 |
+                                static_cast<long>(static_cast<int>(colour.A * 128.0f)) << 24 |
+                                static_cast<long>(floatBits(1.0f)) << 32;
+                    *VifPtr++ = 1;
+                    *VifPtr++ = 0x50000000 | static_cast<unsigned long>(material->Tracks[j].Keys[0].Packet) << 32;
+                    *VifPtr++ = 0;
+                    unsigned long* end = VifPtr;
+                    VifPtr += 2;
+                    AddDMAToWorld(start, end, true);
+                }
+            }
+            firstBlock += material->NumTracks;
+            material++;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
@@ -3303,9 +3533,9 @@ void cPS2GraphicsMan::func_001E91A0(unsigned char value, int selector)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001E91E8__15cPS2GraphicsMani);
+INCLUDE_ASM("render/ps2graphicsman", func_001E91E8__15cPS2GraphicsManii);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_001E91E8(int mode)
+void cPS2GraphicsMan::func_001E91E8(int mode, int context)
 {
     tDrawState* state;
     switch (mode) {
