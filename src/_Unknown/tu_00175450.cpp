@@ -922,9 +922,30 @@ int func_001777D0(int which, t4Vector* position, float* angle)
 }
 #endif
 
+#ifdef SKIP_ASM
+// Inverts a matrix whose first three rows are a rotation: the rotation's transpose, and the offset through it (SSX 3's
+// t4Matrix::transposeInverse, a PSP name).
+static inline void transposeInverse(t4Matrix& matrix)
+{
+    float swap = matrix.Rows[0].Vector.Y;
+    matrix.Rows[0].Vector.Y = matrix.Rows[1].Vector.X;
+    matrix.Rows[1].Vector.X = swap;
+    swap = matrix.Rows[0].Vector.Z;
+    matrix.Rows[0].Vector.Z = matrix.Rows[2].Vector.X;
+    matrix.Rows[2].Vector.X = swap;
+    swap = matrix.Rows[1].Vector.Z;
+    matrix.Rows[1].Vector.Z = matrix.Rows[2].Vector.Y;
+    matrix.Rows[2].Vector.Y = swap;
+    t4Vector origin = -1.0f * matrix.getOffset();
+    origin.Vector.W = 0.0f;
+    origin = func_00178078(matrix, origin);
+    origin.Vector.W = 1.0f;
+    matrix.Rows[3] = origin;
+}
+#endif
+
 INCLUDE_ASM("_Unknown/tu_00175450", func_001779B8__FiP8t4VectorPf);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
 // The other way round: takes a position from the course's frame to the model's.
 int func_001779B8(int which, t4Vector* position, float* angle)
 {
@@ -933,21 +954,7 @@ int func_001779B8(int which, t4Vector* position, float* angle)
         const t4Matrix* matrix = reinterpret_cast<const t4Matrix*>(D_00346488.Resolver.func_002550C8(hash));
         if (matrix) {
             t4Matrix inverse = *matrix;
-            // The inverse of a rotation and translation: the rotation's transpose, and the translation through it.
-            float swap = inverse.Rows[0].Vector.Y;
-            inverse.Rows[0].Vector.Y = inverse.Rows[1].Vector.X;
-            inverse.Rows[1].Vector.X = swap;
-            swap = inverse.Rows[0].Vector.Z;
-            inverse.Rows[0].Vector.Z = inverse.Rows[2].Vector.X;
-            inverse.Rows[2].Vector.X = swap;
-            swap = inverse.Rows[1].Vector.Z;
-            inverse.Rows[1].Vector.Z = inverse.Rows[2].Vector.Y;
-            inverse.Rows[2].Vector.Y = swap;
-            t4Vector origin = -1.0f * t4Vector(inverse.Rows[3]);
-            origin.Vector.W = 0.0f;
-            origin = func_00178078(inverse, origin);
-            origin.Vector.W = 1.0f;
-            inverse.Rows[3] = origin;
+            transposeInverse(inverse);
             *position = inverse * *position;
             t4Vector direction = *matrix * t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
             position->Vector.W = 0.0f;
