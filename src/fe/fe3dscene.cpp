@@ -328,7 +328,7 @@ int cFE3D::unknownSlot2()
 
 INCLUDE_ASM("fe/fe3dscene", func_00182068__5cFE3D);
 
-INCLUDE_ASM("fe/fe3dscene", unknownSlot1__5cFE3D);
+INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 
 INCLUDE_ASM("fe/fe3dscene", unknownSlot6__5cFE3D);
 

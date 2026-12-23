@@ -61,7 +61,7 @@ public:
 class cGameModule {
 public:
     virtual ~cGameModule();
-    virtual void unknownSlot1() = 0;
+    virtual void Init() = 0;
     virtual int unknownSlot2() = 0;
     virtual int unknownSlot3() = 0;
     virtual void func_00182068();

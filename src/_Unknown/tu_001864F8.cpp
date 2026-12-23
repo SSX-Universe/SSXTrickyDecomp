@@ -19,9 +19,9 @@ cVideoModule::~cVideoModule()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001864F8", unknownSlot1__12cVideoModule);
+INCLUDE_ASM("_Unknown/tu_001864F8", Init__12cVideoModule);
 #ifdef SKIP_ASM
-void cVideoModule::unknownSlot1()
+void cVideoModule::Init()
 {
     Player = func_002B9FD8();
 }

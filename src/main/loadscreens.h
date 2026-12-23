@@ -13,7 +13,7 @@
 class cStartScreen : public cGameModule {
 public:
     cStartScreen() : Picture(0) {}
-    virtual void unknownSlot1();
+    virtual void Init();
     virtual int unknownSlot2();
     virtual int unknownSlot3();
     virtual void func_00182068();

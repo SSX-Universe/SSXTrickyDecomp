@@ -160,7 +160,7 @@ public:
     cFE3D();
     cFE3D(int flag);
     virtual ~cFE3D();
-    virtual void unknownSlot1();
+    virtual void Init();
     virtual int unknownSlot2();
     virtual int unknownSlot3();
     virtual void func_00182068();

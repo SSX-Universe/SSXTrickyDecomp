@@ -138,9 +138,8 @@ class cDebugMenu;
 class cGame : public cGameState, public cGameModule {
 public:
     cGame();
-    void Init(); // from the name cGame__Init
     virtual ~cGame();
-    virtual void unknownSlot1();
+    virtual void Init(); // from the name cGame__Init
     virtual int unknownSlot2();
     virtual int unknownSlot3();
     virtual void func_00182068();

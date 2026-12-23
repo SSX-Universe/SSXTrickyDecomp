@@ -13,9 +13,9 @@
 #include "input/padcache.h"
 #endif
 
-INCLUDE_ASM("main/loadscreens", unknownSlot1__12cStartScreen);
+INCLUDE_ASM("main/loadscreens", Init__12cStartScreen);
 #ifdef SKIP_ASM
-void cStartScreen::unknownSlot1()
+void cStartScreen::Init()
 {
     D_00337C58->Unknown724->func_001E1088(0);
     cFont* font = &Picture;
@@ -377,7 +377,7 @@ void cStartScreen::func_001843A0()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", _GLOBAL_$I$unknownSlot1__12cStartScreen);
+INCLUDE_ASM("main/loadscreens", _GLOBAL_$I$Init__12cStartScreen);
 
 INCLUDE_ASM("main/loadscreens", func_001843E0__FPvffiff);
 #ifdef SKIP_ASM

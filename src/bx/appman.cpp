@@ -583,7 +583,7 @@ void cAppMan::RunModule()
     while (!Unknown20) {
         int steps = 0;
         int done = 0;
-        ActiveModule->unknownSlot1();
+        ActiveModule->Init();
         func_0017C908();
         ActiveModule->func_00182068();
         Pads->func_0017A658();
