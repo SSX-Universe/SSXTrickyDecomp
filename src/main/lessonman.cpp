@@ -1564,3 +1564,17 @@ tUnknown31DF88 D_0031DF88[14] = {
 };
 float D_0031E068 = 1.0f;
 float D_0031E06C = 0.004f;
+
+void func_0014F508()
+{
+}
+
+INCLUDE_ASM("main/lessonman", func_0014F510);
+
+INCLUDE_ASM("main/lessonman", _$_19cInputParserUnknown);
+
+INCLUDE_ASM("main/lessonman", func_0014F570);
+
+INCLUDE_ASM("main/lessonman", __tf15cLessonManState);
+
+INCLUDE_ASM("main/lessonman", func_0014F5F0__14cUnknown337FE8ffff);

@@ -362,7 +362,7 @@ public:
 // descriptive name
 struct tBoardInfo {
     /* 0x00 */ const char* Unknown00; // the board's name
-    /* 0x04 */ char Unknown04[4];
+    /* 0x04 */ int Unknown04; // its index among the rider's boards
     /* 0x08 */ tBoardKind Unknown08; // which of the three tables of D_00333098 the board uses
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ unsigned char Bonuses[4];
@@ -565,6 +565,9 @@ public:
     void func_00166A58();
     // Used by other classes; tAIUnknownTable's own methods read Options directly.
     tAIUnknownOptions* getOptions() { return &Options; } // descriptive name
+    // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (func_00285230 of
+    // cFE3DStateRiderProfile), as a method that returns them by value does.
+    tRiderBests getRiderBests(int id) const { return Options.Unknown00F8[id].Unknown60; }
 
     /* 0x0004 */ int Unknown0004;
     /* 0x0008 */ tAIUnknownOptions Options;

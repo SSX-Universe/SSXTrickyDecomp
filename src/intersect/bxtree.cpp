@@ -146,6 +146,8 @@ void bxSphereTree::drawLeaves(int depth, const t4Vector& center, int level, int 
 }
 #endif
 
+INCLUDE_RODATA("intersect/bxtree", D_003A4018);
+
 INCLUDE_ASM("intersect/bxtree", __tf12bxSphereTree);
 
 INCLUDE_ASM("intersect/bxtree", func_00239930__FRC8t4Vectorf);

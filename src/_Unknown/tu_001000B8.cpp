@@ -179,7 +179,6 @@ static inline void keepRange(float& low, float& high, float least)
 
 INCLUDE_ASM("_Unknown/tu_001000B8", update__12cSpinControlRC11tControlCmd);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cSpinControl::update(const tControlCmd& cmd)
 {
     float time = Unknown12C * (1.0f / 60.0f);
@@ -210,9 +209,8 @@ void cSpinControl::update(const tControlCmd& cmd)
         if (cSpinControlState::Unknown08 != 2) {
             func_00102800();
             cSpinControlState::Unknown08 = 2;
-            cBoarder* rider = this;
             Unknown5C = 0;
-            rider->Unknown1F0.clear();
+            Unknown1F0.clear();
             if (Unknown14 < 0.0f) {
                 Unknown14 = 0.0f;
             } else {
@@ -225,7 +223,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                 cSpinControlState::Unknown24 = 0.0f;
             }
             cSpinControlState::Unknown28 = 0.0f;
-            int id = rider->Unknown46C0.func_0015FDD0(0);
+            int id = Unknown46C0.func_0015FDD0(0);
             if (id == 0x23C || id == 0x23D) {
                 Unknown0C = 0.0f;
                 Unknown10 = 3.1415927f;
@@ -339,7 +337,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                 if (Unknown1F0.X == 0.0f && Unknown420 != 2) {
                     t4Vector ahead = Unknown57B0.Unknown20;
                     t4Vector up = Unknown57B0.Unknown30;
-                    t4Vector forward = getRow(Unknown4AA0, 1);
+                    t4Vector forward = Unknown4AA0.getYAxis();
                     t4Vector flat = !(forward - forward * up * up);
                     if (flat * ahead < 0.0f && forward * Unknown150 < 277.77777f) {
                         float spinSine;
@@ -359,10 +357,8 @@ void cSpinControl::update(const tControlCmd& cmd)
                         Unknown140 -= Unknown170.xform(pivot - rotation.xform(pivot));
                         Unknown1B4 ^= 1;
                         Unknown46C0.func_0015EEF8(3.1415927f);
-                        float heading = Unknown1B4 ? 3.1415927f : 0.0f;
-                        cAIUnknown46C0* animation = &Unknown46C0;
-                        animation->setHeadingOffset(heading);
-                        animation->Unknown014 = Unknown1B4;
+                        Unknown46C0.setHeadingOffset(Unknown1B4 ? 3.1415927f : 0.0f);
+                        Unknown46C0.setUnknown014(Unknown1B4);
                         Unknown46C0.func_0015FCF8(0x225, 0, 5);
                         Unknown64 ^= 1;
                         if (cSpinControlState::Unknown34 != 0.0f) {
@@ -422,10 +418,9 @@ void cSpinControl::update(const tControlCmd& cmd)
     }
     case 1:
         if (func_001272E8(cmd.SpinCmd.Unknown9, cmd.SpinCmd.Unknown0)) {
-            cBoarder* rider = this;
-            rider->Unknown1F0.RateSlide(0.0f, 3.3333333f);
-            rider->Unknown274 = 0.0f;
-            rider->Unknown278 = 0.0f;
+            Unknown1F0.RateSlide(0.0f, 3.3333333f);
+            Unknown274 = 0.0f;
+            Unknown278 = 0.0f;
         } else {
             func_00127918(cmd.SpinCmd.getUnknown24(), cmd.SpinCmd.getUnknown26());
         }

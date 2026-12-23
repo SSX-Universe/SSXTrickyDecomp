@@ -89,11 +89,11 @@ void cAirPredictor::func_00123B10()
         cWorldLine line(start, end, 0.0f, kIntPrecision_Low);
         float depth = func_0025AFF8(&D_00346488, &line, &info, 0);
         if (depth >= 0.0f) {
+            Unknown08 -= step * (1.0f - depth);
             Unknown10 = info.Ipos;
             Unknown20 = velocity * depth + lastVelocity * (1.0f - depth);
             Unknown30 = info.Inorm;
             Unknown40 = info.Stype;
-            Unknown08 -= step * (1.0f - depth);
             Unknown44 = Unknown08;
             Unknown50 = Unknown48;
             return;

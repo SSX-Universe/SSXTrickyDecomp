@@ -153,6 +153,8 @@ INCLUDE_ASM("_Unknown/tu_002B6AE0", _$_11CCommDriver);
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", __11CCommDriver);
 
+INCLUDE_RODATA("_Unknown/tu_002B6AE0", D_003B89A0);
+
 INCLUDE_ASM("_Unknown/tu_002B6AE0", __tf11CCommDriver);
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", func_002B70C0__14cUnknown2B70C0i);

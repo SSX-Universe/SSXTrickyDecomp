@@ -141,6 +141,10 @@ void CamRegion::func_00171ED8()
 
 INCLUDE_ASM("_Unknown/tu_001714C0", _GLOBAL_$I$__9CamRegionPCc);
 
+INCLUDE_RODATA("_Unknown/tu_001714C0", D_00381B10);
+
+INCLUDE_RODATA("_Unknown/tu_001714C0", D_00381B20);
+
 INCLUDE_ASM("_Unknown/tu_001714C0", __tf9CamRegion);
 
 INCLUDE_ASM("_Unknown/tu_001714C0", _$_9CamRegion);

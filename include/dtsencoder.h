@@ -3,9 +3,15 @@
 
 // The sound library's DTS encoder (snd/ps2/dtsencoder). The function names are SSX 3's.
 
+// One word of the filter history. A struct, not a bare float: DTSENC_init clears it without rereading D_00403B00, which
+// the compiler only does for a store it knows is to a struct. Size 0x4.
+struct tDtsHistory { // descriptive name
+    /* 0x0 */ float Unknown0;
+};
+
 // The encoder's per-channel block. Size 0x1C.
 struct tChannel {
-    /* 0x00 */ float* Unknown00;            // the filter history (tDtsState::Unknown04 words)
+    /* 0x00 */ tDtsHistory* Unknown00;      // the filter history (tDtsState::Unknown04 words)
     /* 0x04 */ unsigned char Unknown04[24]; // a 7-bit scale factor index per band
 };
 

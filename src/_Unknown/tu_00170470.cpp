@@ -269,6 +269,10 @@ void func_00171300()
 
 INCLUDE_ASM("_Unknown/tu_00170470", _GLOBAL_$I$__7CamPathPCc);
 
+INCLUDE_RODATA("_Unknown/tu_00170470", D_003814B0);
+
+INCLUDE_RODATA("_Unknown/tu_00170470", D_003814C0);
+
 INCLUDE_ASM("_Unknown/tu_00170470", __tf7CamPath);
 
 INCLUDE_ASM("_Unknown/tu_00170470", _$_7CamPath);
