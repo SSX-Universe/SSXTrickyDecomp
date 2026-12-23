@@ -162,18 +162,10 @@ void func_001CE278(tLightMats* mats)
 
 INCLUDE_ASM("render/lightman", func_001CE310__FP10tLightMatsPC8t4Matrix);
 
-void func_001CE3E0()
-{
-}
+INCLUDE_ASM("render/lightman", ClearChannel__9cLightMani);
 
-void func_001CE3E8()
-{
-}
+INCLUDE_ASM("render/lightman", SetChannel__9cLightManii);
 
-void func_001CE3F0()
-{
-}
+INCLUDE_ASM("render/lightman", LoadLight__9cLightManii);
 
-void func_001CE3F8()
-{
-}
+INCLUDE_ASM("render/lightman", CreateAmbient__9cLightManiRC5tARGBf);

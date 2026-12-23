@@ -375,7 +375,7 @@ void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& fa
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportPerspective__15cPS2GraphicsManfff);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
+// 99.7%, see doc/problematic_functions.md
 // Sets a perspective projection for the top viewport: the matrices to clip space, guard band and GS coordinates, the
 // scissor and the sort key's range. The near plane is kept away from the camera, further while the race is set up.
 void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
@@ -572,7 +572,7 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportOrthographic__15cPS2GraphicsManffffff);
 #ifdef SKIP_ASM
-// 90%, see doc/problematic_functions.md
+// 97.2%, see doc/problematic_functions.md
 // The same for an orthographic projection of the box at (left, top), right wide and bottom high.
 void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ)
 {
@@ -4439,65 +4439,31 @@ void tPS2DrawState::func_001EA138()
 
 INCLUDE_ASM("render/ps2graphicsman", func_001EA198);
 
-void func_001EA1D8()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", ClearChannel__12cPS2LightMani);
 
-void func_001EA1E0()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", SetChannel__12cPS2LightManii);
 
-void func_001EA1E8()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", LoadLight__12cPS2LightManii);
 
-void func_001EA1F0()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", CreateSpot__12cPS2LightManiRC5tARGBRC8t3VectorT3ffif);
 
-void func_001EA1F8()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", CreatePoint__12cPS2LightManiRC5tARGBRC8t3Vectorfi);
 
-void func_001EA200()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", CreateDirectional__12cPS2LightManiRC5tARGBRC8t3Vectorf);
 
-void func_001EA208()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", SetAmbient__12cPS2LightManRC5tARGB);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA210__Fv);
-#ifdef SKIP_ASM
-int func_001EA210()
-{
-    return 0;
-}
-#endif
+INCLUDE_ASM("render/ps2graphicsman", GetDynamicLight__12cPS2LightMan);
 
-void func_001EA218()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", ResetDynamicLights__12cPS2LightMan);
 
-void func_001EA220()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", CreateLights__12cPS2LightManP12tLightRecordii);
 
-void func_001EA228()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", Purge__12cPS2LightMan);
 
-void func_001EA230()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", Init__12cPS2LightMani);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA238__Fv);
-#ifdef SKIP_ASM
-int func_001EA238()
-{
-    return 0;
-}
-#endif
+INCLUDE_ASM("render/ps2graphicsman", GetLightObj__12cPS2LightMani);
 
 INCLUDE_ASM("render/ps2graphicsman", __tf12cPS2LightMan);
 
