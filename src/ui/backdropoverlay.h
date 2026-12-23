@@ -27,7 +27,7 @@ public:
     virtual void func_001C0050(int arg);
     bool func_001BFF68() const { return Unknown328[0] != 0; }
 
-    void func_001A8FA0(float x, float y, float time);
+    void func_001A8FA0(float x, float y, float time, float unknown);
     void func_001A9928(const unsigned short* text, int value, float y);
     void func_001A9BB8(float value, int bits);
     void func_001A9F80(float x, float y, float width, float height, int flags);
@@ -43,7 +43,7 @@ public:
     int func_001AAC08(int pad);
     void func_001A89B0(float value, int bits);
     void func_001A8AD8(float value, int bits);
-    void func_001A8B70(int bits);
+    void func_001A8B70(float unknown, int bits);
     void func_001A8C50();
     void func_001A8E10();
     void func_001A8F28();

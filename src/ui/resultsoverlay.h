@@ -148,6 +148,7 @@ public:
 
 extern const unsigned short* D_00338290[3];
 extern int D_00390838[3]; // text ids
+extern int D_00390848[3]; // the pictures of the medals
 
 // What the next race needs. The backdrop is at 0x258.
 class cNextRaceOverlay : public cResultsOverlay {
@@ -174,6 +175,19 @@ public:
     /* 0x230 */ unsigned short Unknown230[20];
 };
 
+// A list of records a player got into (0x10 bytes).
+struct tHiScoreRecord {
+    /* 0x00 */ int Unknown00; // the player's pad, -1 ends the list
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ tAIUnknownCoursePart* Unknown08;
+    /* 0x0C */ tAIUnknownCourseEntry* Unknown0C; // the player's entry in it
+};
+extern tHiScoreRecord D_0032ECA0[];
+
+extern float D_00338218; // the width of a character's cell
+extern float D_0033821C; // its height
+extern float D_00338224; // the y of the first row
+extern float D_003CE788; // the x of the first column
 extern char D_003382A0[3][14]; // the characters a name can have; 0x64 deletes one and 0x65 ends
 
 // The entry of a new record. The backdrop is at 0x118.
@@ -207,6 +221,8 @@ struct tResultsRider {
 
 extern const unsigned short* D_003384B0[3];
 extern tResultsRider D_003382D0[4];
+extern float D_00390810[]; // the x of the marker of each place
+extern int D_00390828[3]; // the picture of each medal
 
 // The results of a race: it is a results screen and a memory card screen at once. The backdrop is at 0x10C, the
 // cSaveOverlay part at 0x454, the cResultsOverlay part at 0x88C.
@@ -239,7 +255,8 @@ public:
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10; // the number of lines the menu has once it can be used
-    /* 0x14 */ char Unknown14[8];
+    /* 0x14 */ float Unknown14;
+    /* 0x18 */ float Unknown18;
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ unsigned short Unknown20[0x50];
     /* 0xC0 */ int UnknownC0;

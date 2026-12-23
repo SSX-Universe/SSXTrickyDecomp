@@ -53,7 +53,7 @@ public:
     /* 0x434 */ int Unknown434; // 0x1C2 after construction
 };
 
-extern const unsigned short* D_00338230[3];
+extern const unsigned short* D_00338230[4];
 
 class cPauseMenuOverlay;
 
@@ -167,6 +167,12 @@ public:
     /* 0x474 */ char Unknown474[4];
 };
 
+extern int D_0037ED20; // the numbers of entries of the tables func_0016B9A0, func_0016B9C8 and func_0016B9F0 read
+extern int D_0037ED24;
+extern int D_0037ED28;
+extern unsigned short D_003CE378[][0x28]; // the texts of the venue lines
+extern int D_0033D6B0[4]; // pictures
+
 // The screen that offers the next venue (RTTI name: the string "23cSelectNextVenueOverlay" in the type-info
 // function at 0x1BE088, which calls cSaveOverlay's). The backdrop is at 0x570.
 class cSelectNextVenueOverlay : public cSaveOverlay {
@@ -183,12 +189,16 @@ public:
     /* 0x438 */ int Unknown438; // the number of lines
     /* 0x43C */ int Unknown43C; // the number of venues
     /* 0x440 */ int Unknown440[13]; // the venues
-    /* 0x474 */ char Unknown474[0x3C];
+    /* 0x474 */ unsigned short* Unknown474[15]; // the text of each line, in D_003CE378
     /* 0x4B0 */ int Unknown4B0[13]; // nonzero: the venue can be chosen
-    /* 0x4E4 */ char Unknown4E4[0x74];
+    /* 0x4E4 */ char Unknown4E4[8];
+    /* 0x4EC */ int Unknown4EC[13]; // the picture of each venue
+    /* 0x520 */ char Unknown520[0x38];
     /* 0x558 */ int Unknown558; // the selected line
     /* 0x55C */ int Unknown55C;
-    /* 0x560 */ char Unknown560[0x10];
+    /* 0x560 */ float Unknown560;
+    /* 0x564 */ float Unknown564;
+    /* 0x568 */ char Unknown568[8];
 };
 
 #endif /* UI_SAVEOVERLAY_H */

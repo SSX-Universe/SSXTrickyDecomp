@@ -21,6 +21,9 @@ int func_0016B9C8(int index);
 int func_0016B9F0(int index);
 
 int func_0017F158(cAIUnknown730* game);
+void func_001FC728(void* record, float x, float y, int flags, float width, float height, float u, float v);
+struct tUnknown31E210; // an entry of the table at D_0031E210
+void func_001551C0(char* text, const tUnknown31E210* entry);
 // Draws a text at (x, y) scaled; the font is the application's object at 0x5C (an int in cApplication).
 void func_0019D770(int font, const unsigned short* text, float scale, float x, float y);
 void func_001A82E8(cScreenOverlay* overlay, int a, int b, float x, float y, float z, float w);

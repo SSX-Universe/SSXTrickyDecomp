@@ -96,7 +96,6 @@ public:
     void func_001A8678();
     int func_001A8688(int pad);
     int func_001A87A0(int pad);
-    void func_001A7878(int pad);
     void func_001A7DB8(int arg);
     void func_001A7E70(int arg);
     void func_001A7F40(); // draws the overlay (slot 12) for the current view
@@ -160,8 +159,10 @@ public:
     /* 0x10 */ int Unknown10; // the picture, -1 for none
     /* 0x14 */ char Unknown14[2]; // the place as a character
     /* 0x16 */ unsigned short Unknown16[0x11];
-    /* 0x38 */ int Unknown38;
+    /* 0x38 */ float Unknown38; // its alpha
 };
+
+extern int D_003CE368[]; // per view: a score
 
 // Size 0xA4.
 class cPopFinishOverlay : public cScreenOverlay {
@@ -195,6 +196,7 @@ public:
     bool func_001A77F8();
     void func_001A7848(int index, int arg);
     void func_001A7860(int index, int arg);
+    void func_001A7878(int pad);
     void func_001A7B30();
     void func_001A7B88();
     cReplayOverlay* func_001A7BE0();
