@@ -128,7 +128,12 @@ public:
     void func_001C3BA8(int textureId, int address);
     void func_001C3D88(int textureId, unsigned long*& packet, int value);
     void func_001C3F68(int textureId, unsigned long*& packet, int value);
-    // The 8 bit texture swizzle (SSX 3's name; the code is still asm in bx).
+    // The texture swizzle (SSX 3's names), in _Unknown/tu_001FB4E0.
+    int Swizzle4Block(unsigned char* src, unsigned char* dst);
+    int Swizzle8Block(unsigned char* src, unsigned char* dst);
+    int Swizzle4Tile(int width, int height, unsigned char* src, unsigned char* dst);
+    int Swizzle8Tile(int width, int height, unsigned char* src, unsigned char* dst);
+    int Swizzle4(int width, int height, unsigned char* src, unsigned char* dst);
     int Swizzle8(int width, int height, char* buffer, char* data);
 
     // Adds a texture (SSX 3's takes the arguments in another order). Returns its id.
