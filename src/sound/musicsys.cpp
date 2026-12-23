@@ -867,7 +867,6 @@ void cMusicSys::func_00224CF8(const char* section)
 
 INCLUDE_ASM("sound/musicsys", MUSIC_Play__9cMusicSysPCciPf);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
 // Plays a song under its own play-options level, with the given volume control.
 void cMusicSys::MUSIC_Play(const char* name, int bank, float* volControl)
 {

@@ -59,7 +59,6 @@ INCLUDE_ASM("sound/banksys", func_0020CE30);
 
 INCLUDE_ASM("sound/banksys", SFX_Play2D__8cBankSysii);
 #ifdef SKIP_ASM
-// 81.1%, see doc/problematic_functions.md
 int cBankSys::SFX_Play2D(int Bank, int Patch)
 {
     OPTS_Open();

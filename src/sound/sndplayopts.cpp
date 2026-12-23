@@ -4,7 +4,6 @@
 
 INCLUDE_ASM("sound/sndplayopts", __12cSndPlayOpts14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 cSndPlayOpts::cSndPlayOpts(eSOUNDDEF_MODE mode)
     : cSoundSys(mode)
 {

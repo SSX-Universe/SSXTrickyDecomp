@@ -1447,7 +1447,7 @@ void cBXAudio::func_00234058()
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_002340B8__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 80.8%, see doc/problematic_functions.md
+// 97.1%, see doc/problematic_functions.md
 void func_002340B8(cBXAudio* audio, cBoarder* rider)
 {
     if (!audio->ReplayMode() && rider->Unknown41C == 1) {
@@ -1463,7 +1463,7 @@ void func_002340B8(cBXAudio* audio, cBoarder* rider)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00234308__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 80.1%, see doc/problematic_functions.md
+// 96.4%, see doc/problematic_functions.md
 void func_00234308(cBXAudio* audio, cBoarder* rider)
 {
     if (!audio->ReplayMode() && rider->Unknown41C == 1) {

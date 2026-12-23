@@ -26,7 +26,7 @@ extern const tRGB D_003CDE88; // the box of the other items
 extern const char* D_0038A088[3]; // "Red", "Green", "Blue"
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-// The width of a text in the menu system's font.
+// Descriptive name: the width of a text in the menu system's font.
 #define TEXT_WIDTH(text) func_0019DA30(Menu->MenuSys->Font, text, 0, 1.0f)
 
 // The width of a text, 0 without one (the SSX 3 decomp's helper).
@@ -1280,7 +1280,7 @@ inline bool isValidChar(char c)
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';
 }
 
-// The next valid character in the direction step.
+// Descriptive name: the next valid character in the direction step.
 inline char stepChar(char c, int step)
 {
     do {

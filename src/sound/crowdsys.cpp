@@ -178,7 +178,6 @@ void tCrowdInstance::func_0021FC68(int slot, int value)
 
 INCLUDE_ASM("sound/crowdsys", func_0021FC98__14tCrowdInstanceR12cSndPlayOptsi);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 // Adds a sound at the play options' position; returns its slot, or -1.
 int tCrowdInstance::func_0021FC98(cSndPlayOpts& opts, int sound)
 {
@@ -239,7 +238,6 @@ int tCrowdInstance::func_0021FC98(cSndPlayOpts& opts, int sound)
 
 INCLUDE_ASM("sound/crowdsys", func_002201F8__14tCrowdInstanceif);
 #ifdef SKIP_ASM
-// 96.2%, see doc/problematic_functions.md
 void tCrowdInstance::func_002201F8(int slot, float fadeTime)
 {
     if (slot >= 0 && mCrowdObjectsInfo[slot].pCrowdObjectPos) {
@@ -601,7 +599,6 @@ void cCrowdSys::func_002210C8(int instance)
 
 INCLUDE_ASM("sound/crowdsys", CROWD_Open__9cCrowdSys);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cCrowdSys::CROWD_Open()
 {
     OPTS_Open();
@@ -665,7 +662,6 @@ int cCrowdSys::func_002213F8(int instance)
 
 INCLUDE_ASM("sound/crowdsys", func_00221428__Fv);
 #ifdef SKIP_ASM
-// 93.7%, see doc/problematic_functions.md
 // The static initialiser of three t3Vector globals (the same three as banksys's func_0020CDB0), listed in the
 // constructor table.
 extern t3Vector D_003D2A38;

@@ -15,7 +15,7 @@ class cAIUnknown3E8;
 // control classes have cRider: the pointer to the shared rider comes after the class's own state. The offsets in the
 // comments are the ones in the class; the handler's offset of each is in its type-info record at 0x3677D8.
 
-// A quaternion, real part first (the product is func_001230F0). Size 0x10.
+// Descriptive name: a quaternion, real part first (the product is func_001230F0). Size 0x10.
 struct tBoarderQuaternion {
     tBoarderQuaternion() {}
     tBoarderQuaternion(float w, float x, float y, float z);
@@ -146,13 +146,14 @@ public:
     /* 0x08 */ char Unknown08[0x68];
 };
 
-// A colour of the rider's effects: the static objects at 0x3BC220-0x3BC250.
+// Descriptive name: a colour of the rider's effects, the static objects at 0x3BC220-0x3BC250.
 struct tBoarderColour {
     /* 0x0 */ float R;
     /* 0x4 */ float G;
     /* 0x8 */ float B;
 };
 
+// Descriptive name: four floats, an unaligned vector or a colour with alpha first.
 struct tBoarderRenderVector {
     tBoarderRenderVector() {}
     tBoarderRenderVector(float x, float y, float z, float w)
@@ -182,7 +183,7 @@ struct tBoarderRenderVector {
     /* 0x00 */ float Values[4];
 };
 
-// A matrix kept as four vectors.
+// Descriptive name: a matrix kept as four vectors.
 struct tBoarderRenderMatrix {
     /* 0x00 */ t4Vector Row0;
     /* 0x10 */ t4Vector Row1;

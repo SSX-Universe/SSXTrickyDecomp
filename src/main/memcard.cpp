@@ -1124,7 +1124,6 @@ void cMCOverlayManager::ReadFailed()
 
 INCLUDE_ASM("main/memcard", SettingsWriteStart__17cMCOverlayManager);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cMCOverlayManager::SettingsWriteStart()
 {
     char fileName[0x41];

@@ -109,7 +109,6 @@ int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
 
 INCLUDE_ASM("sound/bxaudio", PlayPositional__8cBXAudioiPCciP6t4vectiPvf);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Queues a file on a stream and plays it at a position; returns its handle, or what the queue gave if it failed.
 int cBXAudio::PlayPositional(int stream, const char* name, int offset, t4vect* position, int priority, void* ptr,
                              float radius)
@@ -162,7 +161,6 @@ int cBXAudio::GetCrowdTrickLevel(int viewport, int* pitch, int* volume)
 
 INCLUDE_ASM("sound/bxaudio", SFX_Play2D__8cBXAudioii);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 int cBXAudio::SFX_Play2D(int Bank, int Patch)
 {
     SFX_Begin(Bank, Patch);
@@ -391,7 +389,6 @@ void cBXAudio::func_0020F578()
 
 INCLUDE_ASM("sound/bxaudio", BeginWind__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 void cBXAudio::BeginWind()
 {
     if (!mWindPlaying) {
@@ -511,6 +508,7 @@ int cBXAudio::InCameraView(const t4Vector& Pos, float Dist)
 
 INCLUDE_ASM("sound/bxaudio", GetClosestCamera__8cBXAudioP6t4vect);
 #ifdef SKIP_ASM
+// Descriptive name.
 static inline const t3Vector& asVector3(const t4Vector& v)
 {
     return reinterpret_cast<const t3Vector&>(v);
@@ -551,7 +549,6 @@ int cBXAudio::GetClosestCamera(const cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", BeginChatter__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cBXAudio::BeginChatter(cBoarder* rider)
 {
     if (rider->Unknown41C == 1) {
@@ -571,7 +568,6 @@ void cBXAudio::BeginChatter(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", BeginGlide__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::BeginGlide(cBoarder* rider, int surface)
 {
     if (rider->Unknown41C == 1) {
@@ -601,7 +597,6 @@ void cBXAudio::BeginGlide(cBoarder* rider, int surface)
 
 INCLUDE_ASM("sound/bxaudio", BeginCarve__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cBXAudio::BeginCarve(cBoarder* rider, int surface)
 {
     if (rider->Unknown41C == 1) {
@@ -1130,7 +1125,6 @@ void cBXAudio::func_002123F8()
 
 INCLUDE_ASM("sound/bxaudio", func_00212428__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_00212428()
 {
     func_002D0908();
@@ -1147,7 +1141,6 @@ void cBXAudio::func_00212428()
 
 INCLUDE_ASM("sound/bxaudio", func_00212680__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_00212680()
 {
     func_002D0908();
@@ -1197,7 +1190,6 @@ void cBXAudio::func_00212960()
 
 INCLUDE_ASM("sound/bxaudio", func_002129F8__8cBXAudioi);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 void cBXAudio::func_002129F8(int value)
 {
     switch (value) {
@@ -1225,7 +1217,6 @@ void cBXAudio::func_002129F8(int value)
 
 INCLUDE_ASM("sound/bxaudio", func_00212E98__8cBXAudioi);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 // Plays the menu's tick, at the volume setting being changed.
 void cBXAudio::func_00212E98(int which)
 {
@@ -1261,7 +1252,6 @@ void cBXAudio::func_00212E98(int which)
 
 INCLUDE_ASM("sound/bxaudio", func_002138F0__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_002138F0()
 {
     SFX_Begin(0, 0x70);
@@ -1273,7 +1263,6 @@ void cBXAudio::func_002138F0()
 
 INCLUDE_ASM("sound/bxaudio", func_00213B38__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_00213B38()
 {
     SFX_Begin(0, 0x7C);
@@ -1284,7 +1273,6 @@ void cBXAudio::func_00213B38()
 
 INCLUDE_ASM("sound/bxaudio", func_00213D60__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_00213D60()
 {
     SFX_Begin(0, 0x70);
@@ -1295,7 +1283,6 @@ void cBXAudio::func_00213D60()
 
 INCLUDE_ASM("sound/bxaudio", func_00213F88__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
 void cBXAudio::func_00213F88()
 {
     SFX_Begin(0, 0x70);
@@ -1307,7 +1294,6 @@ void cBXAudio::func_00213F88()
 
 INCLUDE_ASM("sound/bxaudio", func_002141D0__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_002141D0()
 {
     func_002D0908();
@@ -1324,7 +1310,6 @@ void cBXAudio::func_002141D0()
 
 INCLUDE_ASM("sound/bxaudio", func_00214428__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_00214428()
 {
     SFX_Begin(0, 0x7D);
@@ -1335,7 +1320,6 @@ void cBXAudio::func_00214428()
 
 INCLUDE_ASM("sound/bxaudio", func_00214650__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_00214650()
 {
     SFX_Begin(0, 0x7F);
@@ -1369,7 +1353,6 @@ int cBXAudio::func_002148C8()
 
 INCLUDE_ASM("sound/bxaudio", func_00214910__8cBXAudioi);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_00214910(int flag)
 {
     if (flag) {
@@ -1444,6 +1427,7 @@ INCLUDE_ASM("sound/bxaudio", func_00214E60__8cBXAudioi);
 #ifdef SKIP_ASM
 extern const char* D_00343078; // the track ambience .INF file
 
+// Descriptive name.
 static inline char toLower(char c)
 {
     if (static_cast<unsigned int>(c - 'A') < 26) {
@@ -1611,7 +1595,6 @@ INCLUDE_ASM("sound/bxaudio", func_00215F18);
 
 INCLUDE_ASM("sound/bxaudio", func_002162F0__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_002162F0(cBoarder* rider)
 {
     if (!PlayHistoryExists(reinterpret_cast<int>(rider))) {
@@ -1673,7 +1656,6 @@ void cBXAudio::func_00216930()
 
 INCLUDE_ASM("sound/bxaudio", Punch__8cBXAudioP8cBoarderT1);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cBXAudio::Punch(cBoarder* puncher, cBoarder* victim)
 {
     if (puncher->Unknown41C == 1 || victim->Unknown41C == 1) {
@@ -1696,8 +1678,9 @@ INCLUDE_ASM("sound/bxaudio", func_00216C50);
 INCLUDE_ASM("sound/bxaudio", func_00216D58__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 // 99.6%, see doc/problematic_functions.md
+// Descriptive name.
 #define BXAUDIO_CLAMP(value, low, high) SNDOPTS_FMAX(SNDOPTS_MIN(value, high), low)
-// value of range, on a volume's scale of 0 to 127.
+// Descriptive name: value of range, on a volume's scale of 0 to 127.
 #define BXAUDIO_SCALE(value, range) \
     BXAUDIO_CLAMP(static_cast<int>(static_cast<float>((value) * 127 / (range))), 0, 127)
 
@@ -1755,7 +1738,6 @@ void cBXAudio::func_002174F8(cBoarder* rider, int a2)
 
 INCLUDE_ASM("sound/bxaudio", Land__8cBXAudioP8cBoarderf);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 void cBXAudio::Land(cBoarder* rider, float speed)
 {
     int view = -1;
@@ -1839,7 +1821,6 @@ void cBXAudio::func_00218318(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", WipeoutHit__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 void cBXAudio::WipeoutHit(cBoarder* rider)
 {
     func_00235090(rider);
@@ -1870,7 +1851,6 @@ void cBXAudio::WipeoutHit(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", WipeoutSlideStart__8cBXAudioP14cWipeOutMotion);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 void cBXAudio::WipeoutSlideStart(cWipeOutMotion* wipeout)
 {
     if (wipeout->Unknown5AE8 >= 0) {
@@ -1937,7 +1917,6 @@ void cBXAudio::func_00218B68(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", Tweak__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 void cBXAudio::Tweak(cBoarder* rider)
 {
     if (func_0021E688() && rider->Unknown41C == 1) {
@@ -1971,7 +1950,6 @@ void cBXAudio::func_00218E28(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", func_00218EB0__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_00218EB0(cBoarder* rider)
 {
     func_00233A18(rider);
@@ -2034,7 +2012,6 @@ int cBXAudio::TurboUseCheck(cMonitorInstance* Inst)
 
 INCLUDE_ASM("sound/bxaudio", func_002192A8__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_002192A8(cBoarder* rider, int flag)
 {
     if (!ReplayMode() && rider->Unknown41C == 1) {
@@ -2077,7 +2054,6 @@ void cBXAudio::func_00219760(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", func_002197D8__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 void cBXAudio::func_002197D8(cBoarder* rider)
 {
     if (rider->Unknown41C == 1) {
@@ -2092,7 +2068,6 @@ void cBXAudio::func_002197D8(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", ChangePosition__8cBXAudioP8cBoarderT1T1ii);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::ChangePosition(cBoarder* rider1, cBoarder* rider2, cBoarder* rider3, int from, int to)
 {
     if (rider1->Unknown41C != 1 && GetFocusRider(-1) != rider1) {
@@ -2114,7 +2089,6 @@ void cBXAudio::ChangePosition(cBoarder* rider1, cBoarder* rider2, cBoarder* ride
 
 INCLUDE_ASM("sound/bxaudio", func_00219D70__8cBXAudiof);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_00219D70(float value)
 {
     int patch = 0x74;
@@ -2132,7 +2106,6 @@ void cBXAudio::func_00219D70(float value)
 
 INCLUDE_ASM("sound/bxaudio", func_00219FC0__8cBXAudiof);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_00219FC0(float value)
 {
     int patch = 0x71;
@@ -2150,7 +2123,6 @@ void cBXAudio::func_00219FC0(float value)
 
 INCLUDE_ASM("sound/bxaudio", func_0021A210__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_0021A210()
 {
     func_002D0908();
@@ -2280,7 +2252,7 @@ int func_0021A788(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", func_0021A7C8__FP15tAudioUnknown50P10FileParserPCcT2);
 #ifdef SKIP_ASM
-// Appends an int to a sound program, low byte first.
+// Descriptive name: appends an int to a sound program, low byte first.
 static inline void emitInt(tAudioUnknown50* program, int value)
 {
     for (int i = 0; i < 4; i++) {
@@ -2375,7 +2347,8 @@ tAudioUnknown50* func_0021A7C8(tAudioUnknown50* program, FileParser* file, const
 
 INCLUDE_ASM("sound/bxaudio", func_0021AE90__FP15tAudioUnknown50P8cBoarderPiT2);
 #ifdef SKIP_ASM
-// 84.5%, see doc/problematic_functions.md
+// 87.8%, see doc/problematic_functions.md
+// Descriptive name: reads an int of a sound program, low byte first.
 static inline int readInt(tAudioUnknown50* program)
 {
     int value = 0;
@@ -2385,6 +2358,7 @@ static inline int readInt(tAudioUnknown50* program)
     return value;
 }
 
+// Descriptive name.
 static inline void push(tAudioUnknown50* program, int value)
 {
     program->Unknown04[program->Unknown48++] = value;
@@ -2637,6 +2611,7 @@ void cBXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
 INCLUDE_ASM("sound/bxaudio", func_0021B828__8cBXAudio);
 #ifdef SKIP_ASM
 // 90.4%, see doc/problematic_functions.md
+// Descriptive name.
 static inline signed char fadeLevel(float level, float low, float high)
 {
     return static_cast<signed char>(BXAUDIO_CLAMP(level, low, high));
@@ -3313,7 +3288,6 @@ void cBXAudio::func_0021D0B0(int value)
 
 INCLUDE_ASM("sound/bxaudio", func_0021D0C0__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 // Starts the tunnel or river sound that was asked for, once its bank is there.
 void cBXAudio::func_0021D0C0()
 {
@@ -3373,7 +3347,6 @@ void cBXAudio::func_0021D610(int mode, float value)
 
 INCLUDE_ASM("sound/bxaudio", func_0021D680__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cBXAudio::func_0021D680(cBoarder* rider)
 {
     if (rider->Unknown41C == 1) {
@@ -3389,7 +3362,6 @@ void cBXAudio::func_0021D680(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", func_0021D9B0__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cBXAudio::func_0021D9B0(cBoarder* rider)
 {
     if (rider->Unknown41C == 1) {
@@ -3432,7 +3404,6 @@ void cBXAudio::func_0021DCE0(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", func_0021DDC0__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_0021DDC0()
 {
     SFX_Begin(5, 1);
@@ -3443,7 +3414,6 @@ void cBXAudio::func_0021DDC0()
 
 INCLUDE_ASM("sound/bxaudio", func_0021DFE8__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 void cBXAudio::func_0021DFE8()
 {
     func_002D0908();
@@ -3460,7 +3430,6 @@ void cBXAudio::func_0021DFE8()
 
 INCLUDE_ASM("sound/bxaudio", func_0021E248__8cBXAudio);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cBXAudio::func_0021E248()
 {
     func_002D0908();

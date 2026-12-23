@@ -290,6 +290,7 @@ void cCountdownHandler::OnLoseState(cAI& ai)
 
 INCLUDE_ASM("ai/aistate", OnGainState__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
+// Descriptive name: the roster of the game data.
 static inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
 {
     return &table->Roster;
@@ -475,18 +476,6 @@ void cEndRaceHandler::func_00113D58(cAI& ai)
 int func_0016BAA8(int score, int course);
 extern int D_0032ECA0;
 
-// The number of entries that aren't of kind 7.
-static inline int countEntries(const tAIUnknown335400* entries, int size)
-{
-    int count = 0;
-    for (int i = 0; i < size; i++) {
-        if (entries[i].Unknown04 != 7) {
-            count++;
-        }
-    }
-    return count;
-}
-
 INCLUDE_ASM("ai/aistate", OnGainState__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 // 97.7%, see doc/problematic_functions.md
@@ -598,7 +587,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
 
 INCLUDE_ASM("ai/aistate", OnUpdate__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
+// 95.7%, see doc/problematic_functions.md
 void cEndRaceHandler::OnUpdate(cAI& ai)
 {
     ai.Unknown08 += 1.0f / 60.0f;
@@ -662,7 +651,13 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
             if (D_0032ECA0 >= 0) {
                 D_00337C58->Unknown730->Unknown38->func_001A7848(2, -1);
             } else {
-                if (countEntries(D_00335400, D_003353F8)) {
+                int count = 0;
+                for (int i = 0; i < D_003353F8; i++) {
+                    if (D_00335400[i].Unknown04 != 7) {
+                        count++;
+                    }
+                }
+                if (count) {
                     D_00337C58->Unknown730->Unknown38->func_001A7848(0xD, -1);
                 } else {
                     D_00337C58->Unknown730->Unknown38->func_001A7848(1, -1);

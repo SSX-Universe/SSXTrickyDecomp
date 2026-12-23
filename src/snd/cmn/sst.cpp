@@ -47,7 +47,6 @@ INCLUDE_ASM("snd/cmn/sst", func_002D2270);
 
 INCLUDE_ASM("snd/cmn/sst", func_002D24A8);
 #ifdef SKIP_ASM
-// 88.6%, see doc/problematic_functions.md
 int func_002D24A8(void)
 {
     int count = 0;

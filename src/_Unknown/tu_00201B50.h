@@ -21,7 +21,7 @@ struct tUnknown201A98 {
     unsigned int Unknown14 : 18;
 };
 
-// What is loaded for a rider: three files of the character and five of the board. Size 0x50.
+// Descriptive name: what is loaded for a rider, three files of the character and five of the board. Size 0x50.
 struct tBdrLoadSlot {
     /* 0x00 */ int State; // 0 free, 1 loading, 2 loaded
     /* 0x04 */ cBoarder* Boarder;

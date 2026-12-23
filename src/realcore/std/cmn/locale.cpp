@@ -8,7 +8,6 @@ INCLUDE_ASM("realcore/std/cmn/locale", func_002C4ED8);
 
 INCLUDE_ASM("realcore/std/cmn/locale", func_002C5038);
 #ifdef SKIP_ASM
-// 50.0%, see doc/problematic_functions.md
 void func_002C5038(unsigned short* dest, int flag, unsigned int value)
 {
     if (!flag) {
@@ -24,7 +23,6 @@ void func_002C5038(unsigned short* dest, int flag, unsigned int value)
 
 INCLUDE_ASM("realcore/std/cmn/locale", func_002C5070);
 #ifdef SKIP_ASM
-// 83.8%, see doc/problematic_functions.md
 int func_002C5070(const unsigned short* key, const unsigned char* bytes)
 {
     int shift = 0;

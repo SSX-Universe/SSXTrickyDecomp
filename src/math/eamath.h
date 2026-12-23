@@ -24,6 +24,15 @@ inline float fTrunc(float x)
     return r;
 }
 
+inline float fFloor(float x)
+{
+    float f = fTrunc(x);
+    if (x < f) {
+        f -= 1.0f;
+    }
+    return f;
+}
+
 inline float fCeil(float x)
 {
     float f = fTrunc(x);
@@ -48,5 +57,11 @@ inline int floatToInt(float x)
 
 } // namespace Math
 } // namespace EA
+
+// Wraps an angle in radians into [-pi, pi) (SSX 3's name and body).
+inline float minradian(float angle)
+{
+    return angle - EA::Math::fFloor(angle * 0.15915494f + 0.5f) * 6.2831855f;
+}
 
 #endif /* MATH_EAMATH_H */

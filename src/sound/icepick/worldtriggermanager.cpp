@@ -243,7 +243,6 @@ void cWorldTriggerManager::StopTrigger(int audioTrigger)
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleCollision__20cWorldTriggerManageriiPC8cBoarderi);
 #ifdef SKIP_ASM
-// 85.5%, see doc/problematic_functions.md
 int cWorldTriggerManager::HandleCollision(int Inst, int AudioTrigger, const cBoarder* Rider, int Vol)
 {
     if (Inst) {

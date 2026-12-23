@@ -3,7 +3,7 @@
 
 float func_002510F8(float value); // the arc tangent
 
-// The direction of a vector in the ground plane.
+// Descriptive name: the direction of a vector in the ground plane.
 static inline float getDirection(float x, float y)
 {
     float angle;

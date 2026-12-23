@@ -15,7 +15,7 @@ extern char* D_003242A0[0x584];
 
 int bxStringHash(char* name);
 
-// A track of an animation being read (unnamed).
+// Descriptive name: a track of an animation being read.
 struct tAnimTrack {
     /* 0x0 */ const char* Data;
 
@@ -137,6 +137,7 @@ union tTrackFloat {
     } Bytes;
 };
 
+// Descriptive name: a float kept in three bytes.
 static inline float fetchFloat24(const unsigned char* data)
 {
     tTrackFloat number;
@@ -147,6 +148,7 @@ static inline float fetchFloat24(const unsigned char* data)
     return number.Value;
 }
 
+// Descriptive name: a float at any alignment.
 static inline float fetchFloat(const unsigned char* data)
 {
     tTrackFloat number;

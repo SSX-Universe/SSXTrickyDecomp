@@ -98,7 +98,7 @@ public:
     /* 0xB600 */ cAIUnknown3E0PartB600 UnknownB600;
 };
 
-// A vertex as cPS2GraphicsMan::DrawMenuStrip takes it. Size 0x30.
+// Descriptive name: a vertex as cPS2GraphicsMan::DrawMenuStrip takes it. Size 0x30.
 struct tBoarderVertex {
     tBoarderVertex() {}
 
@@ -337,23 +337,6 @@ void func_0025A160(cObjUnknown346488* table, const t4vect* line, tBoarderRenderV
     tBoarderRenderVector* colours, tBoarderRenderVector* directions);
 t3Vector func_00102F80(const t3Vector& v, float scale);
 
-static inline t3Vector add(const t3vect& a, const t3vect& b)
-{
-    return t3Vector(a.Vector.X + b.Vector.X, a.Vector.Y + b.Vector.Y, a.Vector.Z + b.Vector.Z);
-}
-
-static inline t3Vector subtract(const t3vect& a, const t3vect& b)
-{
-    return t3Vector(a.Vector.X - b.Vector.X, a.Vector.Y - b.Vector.Y, a.Vector.Z - b.Vector.Z);
-}
-
-static inline void scale(t3vect& v, float factor)
-{
-    v.Vector.X *= factor;
-    v.Vector.Y *= factor;
-    v.Vector.Z *= factor;
-}
-
 // Takes the light at the rider from the world: an ambient colour, three lights, and their sum in Unknown470.
 void cBoarderRender::func_00135EB8()
 {
@@ -366,9 +349,11 @@ void cBoarderRender::func_00135EB8()
     t3Vector colour(Unknown400.Values[1], Unknown400.Values[2], Unknown400.Values[3]);
     t3Vector target(world->Unknown84.Vector.X, world->Unknown84.Vector.Y, world->Unknown84.Vector.Z);
     float amount = world->Unknown80;
-    t3Vector mixed = add(colour, func_00102F80(subtract(target, colour), amount));
+    t3Vector mixed = colour + func_00102F80(target - colour, amount);
     float brightness = world->Unknown90;
-    scale(mixed, brightness);
+    mixed.Vector.X *= brightness;
+    mixed.Vector.Y *= brightness;
+    mixed.Vector.Z *= brightness;
     Unknown400.Values[1] = mixed.Vector.X;
     Unknown400.Values[2] = mixed.Vector.Y;
     Unknown400.Values[3] = mixed.Vector.Z;

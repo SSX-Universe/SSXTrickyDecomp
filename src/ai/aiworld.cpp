@@ -7,27 +7,22 @@ extern float D_003BC090[3];
 extern float D_003BC080[3];
 extern float D_003BC070[3];
 
+// Descriptive name.
 static inline int getMin(const int& a, const int& b)
 {
     return a < b ? a : b;
 }
 
+// Descriptive name.
 static inline int getMax(const int& a, const int& b)
 {
     return a < b ? b : a;
 }
 
+// Descriptive name.
 static inline int clamp(int value, int low, int high)
 {
     return value < low ? low : (high < value ? high : value);
-}
-
-// The id of a cell of the grid, with its coordinates kept inside.
-static inline int getCellId(cAIUnknownRefMan& man, int x, int y)
-{
-    x = clamp(x, 0, man.Table->Unknown2C - 1);
-    y = clamp(y, 0, man.Table->Unknown30 - 1);
-    return y * man.Table->Unknown2C + x;
 }
 
 INCLUDE_ASM("ai/aiworld", update__8cAIWorld);
@@ -61,7 +56,7 @@ void func_00115FE8(cAIWorld* world)
 
 INCLUDE_ASM("ai/aiworld", func_001160F8__8cAIWorldRC6t4vect);
 #ifdef SKIP_ASM
-// 47.2%, see doc/problematic_functions.md
+// 41.6%, see doc/problematic_functions.md
 void cAIWorld::func_001160F8(const t4vect& position)
 {
     cAIUnknownRefTable* table = D_00346488.Table;
@@ -81,7 +76,9 @@ void cAIWorld::func_001160F8(const t4vect& position)
     minY = minY > -1 ? minY : 0;
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
-            func_00116420(getCellId(D_00346488, i, j));
+            int cellX = clamp(i, 0, D_00346488.Table->Unknown2C - 1);
+            int cellY = clamp(j, 0, D_00346488.Table->Unknown30 - 1);
+            func_00116420(cellY * D_00346488.Table->Unknown2C + cellX);
         }
     }
 }

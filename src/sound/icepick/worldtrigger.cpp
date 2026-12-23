@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("sound/icepick/worldtrigger", CalcInstAudioBoundingBox__11cWorldSoundP14tInstanceAudioR8t3VectorT2);
 #ifdef SKIP_ASM
-// 98.5%, see doc/problematic_functions.md
 // The box around all of the instance's audio volumes, in the world.
 void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min, t3Vector& max)
 {
@@ -68,7 +67,6 @@ INCLUDE_ASM("sound/icepick/worldtrigger", CalcAudioVolumeBox__11cWorldSoundP12tA
 
 INCLUDE_ASM("sound/icepick/worldtrigger", AddInstanceToGrid__11cWorldSoundP14tInstanceAudio);
 #ifdef SKIP_ASM
-// 94.3%, see doc/problematic_functions.md
 // Links the instance into every cell its bounding box touches, clamped to the grid.
 void cWorldSound::AddInstanceToGrid(tInstanceAudio* audio)
 {
@@ -118,7 +116,6 @@ void cWorldSound::AddInstanceToGrid(tInstanceAudio* audio)
 
 INCLUDE_ASM("sound/icepick/worldtrigger", func_0022B240__Fv);
 #ifdef SKIP_ASM
-// 93.7%, see doc/problematic_functions.md
 // The static initialiser of three t3Vector globals (the same three as banksys's func_0020CDB0), listed in the
 // constructor table.
 extern t3Vector D_003D2B48;
@@ -257,7 +254,7 @@ void func_0022BAF8(void* worldSound, int instance, int& trigger0, int& trigger1,
 
 INCLUDE_ASM("sound/icepick/worldtrigger", CalculateVolume__11cWorldSoundff);
 #ifdef SKIP_ASM
-// 80.1%, see doc/problematic_functions.md
+// 95.8%, see doc/problematic_functions.md
 // The volume at a distance (0 at the centre to 1 at the edge) for a falloff curve.
 float cWorldSound::CalculateVolume(float type, float distance)
 {

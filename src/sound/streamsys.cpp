@@ -96,7 +96,6 @@ void cStreamInstance::SetPitch(int Pitch)
 
 INCLUDE_ASM("sound/streamsys", Update__15cStreamInstance);
 #ifdef SKIP_ASM
-// 95.4%, see doc/problematic_functions.md
 void cStreamInstance::Update()
 {
     if (0x78 < mQueuedTimeout) {

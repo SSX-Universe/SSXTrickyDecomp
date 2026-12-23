@@ -35,6 +35,15 @@ struct t3Vector : t3vect {
         return *this;
     }
     // Dot product (defined out of line in render/lightman).
+    // The two operators below are SSX 3's.
+    t3Vector operator+(const t3Vector& v) const
+    {
+        return t3Vector(Vector.X + v.Vector.X, Vector.Y + v.Vector.Y, Vector.Z + v.Vector.Z);
+    }
+    t3Vector operator-(const t3Vector& v) const
+    {
+        return t3Vector(Vector.X - v.Vector.X, Vector.Y - v.Vector.Y, Vector.Z - v.Vector.Z);
+    }
     float operator*(const t3Vector& v) const;
     // Every component divided by scale, as multiplied by its reciprocal (defined out of line in render/lightman).
     t3Vector operator/(float scale) const;

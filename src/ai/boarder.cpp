@@ -17,7 +17,7 @@ unsigned int func_0023D4D8();
 bool func_00196858(cAIPath* arg, float value);
 float func_002510F8(float value); // the arc tangent
 
-// The direction of a vector in the ground plane.
+// Descriptive name: the direction of a vector in the ground plane.
 static inline float getDirection(float x, float y)
 {
     if (x == 0.0f) {
@@ -495,12 +495,13 @@ void cBoarder::func_0011A020(float first, float second, int index)
 
 INCLUDE_ASM("ai/boarder", func_0011A098);
 
-// Whether an event of a type has begun, or ended, since the previous mask.
+// Descriptive name: whether an event of a type has begun since the previous mask.
 static inline int isEventNew(int previous, int current, int type)
 {
     return ((current & ~previous) >> type) & 1;
 }
 
+// Descriptive name: whether an event of a type has ended since the previous mask.
 static inline int isEventOver(int previous, int current, int type)
 {
     return ((~current & previous) >> type) & 1;
@@ -648,27 +649,8 @@ void cBoarder::func_0011A7D0(int flag)
 
 INCLUDE_ASM("ai/boarder", func_0011A840__8cBoarderi);
 #ifdef SKIP_ASM
-static inline float fFloor(float x)
-{
-    float f = EA::Math::fTrunc(x);
-    if (x < f) {
-        f -= 1.0f;
-    }
-    return f;
-}
-
-// The angle in the range of -pi to pi.
-static inline float normalizeAngle(float angle)
-{
-    return angle - fFloor(angle * 0.15915494f + 0.5f) * 6.2831855f;
-}
-
-static inline void setDirection(cAIUnknown46C0* sequences, int fakie, float angle)
-{
-    sequences->Unknown020 = normalizeAngle(angle);
-    sequences->Unknown014 = fakie;
-}
-
+// 99.8%, see doc/problematic_functions.md
+// Descriptive name.
 static inline t4Matrix* getMatrices(cAIUnknown3CF8* bones)
 {
     return bones ? bones->Unknown4 : 0;
@@ -691,7 +673,8 @@ void cBoarder::func_0011A840(int countdown)
     Unknown3F4 = rotation * as3Matrix(bones[18]);
     Unknown46C0.func_0015EE30();
     Unknown1B4 = Unknown464->Unknown40;
-    setDirection(&Unknown46C0, Unknown1B4, Unknown1B4 ? 3.1415927f : 0.0f);
+    Unknown46C0.Unknown020 = minradian(Unknown1B4 ? 3.1415927f : 0.0f);
+    Unknown46C0.Unknown014 = Unknown1B4;
     if (countdown) {
         Unknown46C0.func_0015FCF8(0x1FC, 0, 5);
         Unknown238.clear();

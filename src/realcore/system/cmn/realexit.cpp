@@ -12,7 +12,6 @@ INCLUDE_ASM("realcore/system/cmn/realexit", REAL_exit);
 
 INCLUDE_ASM("realcore/system/cmn/realexit", REAL_addexit);
 #ifdef SKIP_ASM
-// 82.0%, see doc/problematic_functions.md
 void REAL_addexit(void (*func)(void))
 {
     int i;

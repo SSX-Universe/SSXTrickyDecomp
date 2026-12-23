@@ -2,7 +2,8 @@
 #define CDVD_INTERNAL_H
 
 // EA realcore's PS2 disc file system: an ISO 9660 directory walk into a hashed, sorted file table, and the reads
-// behind the disc file device. Names from SSX 3's realcore/file/ps2/cdvd.c; the layouts are Tricky's.
+// behind the disc file device. Names from SSX 3's realcore/file/ps2/cdvd.c; the layouts are Tricky's,
+// and the tCd* type names are descriptive.
 
 // An ISO 9660 directory record.
 struct tCdRecord {

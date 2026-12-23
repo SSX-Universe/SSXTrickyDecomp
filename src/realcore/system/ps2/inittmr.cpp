@@ -10,7 +10,6 @@ INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF550);
 
 INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF598);
 #ifdef SKIP_ASM
-// 77.3%, see doc/problematic_functions.md
 void func_002CF598(void (*callback)(void))
 {
     int i;
@@ -30,7 +29,6 @@ void func_002CF598(void (*callback)(void))
 
 INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF608);
 #ifdef SKIP_ASM
-// 78.1%, see doc/problematic_functions.md
 void func_002CF608(void (*callback)(void))
 {
     for (int i = 0; i < 8; i++) {

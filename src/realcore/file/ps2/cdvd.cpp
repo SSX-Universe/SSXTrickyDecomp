@@ -201,7 +201,7 @@ void CDVD_issueread(void)
     }
 }
 
-// Plans the next step of a read: whole sectors straight to the destination when it is aligned for DMA, else one
+// Descriptive name: plans the next step of a read: whole sectors straight to the destination when it is aligned for DMA, else one
 // sector through the buffer.
 static inline void NextStep(tCdRead* read, int count)
 {

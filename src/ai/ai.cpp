@@ -154,6 +154,7 @@ INCLUDE_ASM("ai/ai", func_00111108__3cAIii);
 void func_0023D4C8(unsigned int seed);
 int func_002CDFD8();
 
+// Descriptive name: the roster of the game data.
 static inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
 {
     return &table->Roster;

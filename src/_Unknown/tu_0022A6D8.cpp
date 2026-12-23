@@ -5,7 +5,6 @@
 
 INCLUDE_ASM("_Unknown/tu_0022A6D8", CreateAudioGrid__11cWorldSound);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
 // Lays the grid over the course's cells, then links every audio instance into the cells it touches: first in a
 // temporary block with room for four links per instance, then in one of the size that was used.
 int cWorldSound::CreateAudioGrid()
