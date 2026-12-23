@@ -34,9 +34,22 @@ struct tSequenceFrames {
 
 // A joint of a skeleton (descriptive name). Size 0x54.
 struct tAnimJoint {
-    /* 0x00 */ char Unknown00[0x14];
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ short Unknown10; // the part ID of the model part its parent is in (func_00206818)
+    /* 0x12 */ short Unknown12; // its parent's number in that part, -1 for none
     /* 0x14 */ unsigned short Flags; // descriptive name: 1 and 2 each add three tracks
-    /* 0x16 */ char Unknown16[0x3E];
+    /* 0x16 */ char Unknown16[2];
+    /* 0x18 */ t3Vector Unknown18; // the position it starts from
+    /* 0x24 */ t3Vector Unknown24; // the angles it starts from
+    /* 0x30 */ char Unknown30[0x24];
+};
+
+// Descriptive name: a track of an animation being read.
+struct tAnimTrack {
+    /* 0x0 */ const char* Data;
+
+    float func_00157ED8(float time);
+    float func_00158030(const unsigned char* data, float time);
 };
 
 // descriptive name

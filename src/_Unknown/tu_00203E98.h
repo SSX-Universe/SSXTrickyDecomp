@@ -1,9 +1,13 @@
 #ifndef _UNKNOWN_TU_00203E98_H
 #define _UNKNOWN_TU_00203E98_H
 
+#include "ai/animbank.h"
+#include "math/matrix.h"
 #include "math/vector.h"
+#include "render/mdfblendedmatrix.h"
 
 struct SHAPE;
+class cAIUnknown7C0;
 
 // A block of memory handed out from the front in 128-byte pieces ("MdfMemBank" is the name of its allocation; the
 // class itself is unnamed). The rider keeps a pair of them at 0x79C.
@@ -96,11 +100,6 @@ struct tUnknown205080Names {
     /* 0x14 */ float Unknown14;
     /* 0x18 */ char Unknown18[8];
 };
-struct tUnknown205080Unknown18 {
-    /* 0x00 */ char Unknown00[0x18];
-    /* 0x18 */ t3vect Unknown18;
-    /* 0x24 */ char Unknown24[0x30];
-};
 struct tUnknown205080Unknown1C {
     /* 0x0 */ t3vect Unknown0;
     /* 0xC */ int UnknownC;
@@ -109,18 +108,14 @@ struct tUnknown205080Unknown20 {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ int Unknown4; // an offset in the model's data
 };
-struct tUnknown205080Unknown2C {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ char* Unknown4;
-    /* 0x8 */ int Unknown8;
-};
 struct tUnknown205080Unknown30 {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ char* Unknown4;
 };
 // The header of a model in its file (unnamed): offsets in the data that follows, then counts.
 struct tUnknown205080Header {
-    /* 0x00 */ char Unknown00[0x14];
+    /* 0x00 */ char Name[0x10];
+    /* 0x10 */ int Unknown10; // where its data starts in the archive's
     /* 0x14 */ int DataSize;
     /* 0x18 */ int Unknown18;
     /* 0x1C */ int Unknown1C;
@@ -136,7 +131,7 @@ struct tUnknown205080Header {
     /* 0x42 */ short Unknown42;
     /* 0x44 */ short NumNames;
     /* 0x46 */ short Unknown46;
-    /* 0x48 */ char Unknown48[2];
+    /* 0x48 */ short Unknown48;
     /* 0x4A */ char Unknown4A; // 1 when the model goes in the second memory block
     /* 0x4B */ char Unknown4B[5];
 };
@@ -150,16 +145,21 @@ public:
     void func_002054F0(float scale);
     void func_002055C0(cAIUnknown4838* textures);
     void func_00205670(cAIUnknown4838* textures);
+    void func_002057A0(int parent, t4Matrix* matrix);
+    t4Vector func_002059F8(int index, t4Matrix* matrices);
+    void func_00206818(cUnknown205018** parts);
 
-    /* 0x00 */ char Unknown00[0xC];
+    /* 0x00 */ cAIUnknown7C0* Unknown00; // the skeleton it is posed with
+    /* 0x04 */ t4Matrix* Unknown04;      // the joints' matrices
+    /* 0x08 */ t4Matrix* Unknown08;
     /* 0x0C */ tUnknown205080Header* Header;
     /* 0x10 */ char* Data;
     /* 0x14 */ tUnknown205080Names* Names; // at the start of Data
-    /* 0x18 */ tUnknown205080Unknown18* Unknown18;
+    /* 0x18 */ tAnimJoint* Unknown18;
     /* 0x1C */ tUnknown205080Unknown1C* Unknown1C;
     /* 0x20 */ tUnknown205080Unknown20* Unknown20;
     /* 0x24 */ char Unknown24[8];
-    /* 0x2C */ tUnknown205080Unknown2C* Unknown2C;
+    /* 0x2C */ tMdfBlendedMatrix* Unknown2C;
     /* 0x30 */ tUnknown205080Unknown30* Unknown30;
     /* 0x34 */ tUnknown205080Material* Materials;
     /* 0x38 */ float Scale;

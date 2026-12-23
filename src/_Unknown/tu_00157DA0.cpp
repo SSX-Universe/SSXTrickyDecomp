@@ -18,14 +18,6 @@ extern char* D_003242A0[0x584];
 
 int bxStringHash(char* name);
 
-// Descriptive name: a track of an animation being read.
-struct tAnimTrack {
-    /* 0x0 */ const char* Data;
-
-    float func_00157ED8(float time);
-    float func_00158030(const unsigned char* data, float time);
-};
-
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", __12tAnimMemBank);

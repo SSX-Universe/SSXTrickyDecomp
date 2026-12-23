@@ -409,8 +409,14 @@ public:
     void func_00202868();
     void func_00202930(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count);
     void func_00202990();
+    void func_002029D8();
+    void func_00202B00();
+    void func_00267F08();
 
-    /* 0x000 */ char Unknown000[0x28C];
+    /* 0x000 */ t3Vector Unknown000[22]; // the joints' angles
+    /* 0x108 */ t3Vector Unknown108[22]; // the joints' positions
+    /* 0x210 */ float Unknown210[30];    // the morph targets' weights
+    /* 0x288 */ int Unknown288;          // set once the weights are filled
     /* 0x28C */ int Unknown28C; // the count of the animations
     /* 0x290 */ tSequenceAnim* Unknown290[10];
     /* 0x2B8 */ float Unknown2B8[10];
@@ -418,11 +424,11 @@ public:
     /* 0x308 */ float Unknown308[10];
     /* 0x330 */ int Unknown330[10];
     /* 0x358 */ int Unknown358[10];
-    /* 0x380 */ char Unknown380[4];
+    /* 0x380 */ float Unknown380;
     /* 0x384 */ int Unknown384; // which of an animation's children it takes (tSequenceFrames's Unknown08)
-    /* 0x388 */ void* Unknown388;
-    /* 0x38C */ int Unknown38C;
-    /* 0x390 */ char Unknown390[4];
+    /* 0x388 */ tAnimJoint* Unknown388; // the joints; 0 for a skeleton with weights only
+    /* 0x38C */ int Unknown38C;         // how many joints or weights there are
+    /* 0x390 */ int Unknown390;
 };
 
 // What the rider keeps at 0x79C: a pair of timers first (the size of the object isn't known).

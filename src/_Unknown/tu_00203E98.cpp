@@ -594,15 +594,16 @@ void cUnknown205018::func_00205080(const tUnknown205080Header* header, const voi
     }
 
     char* base = Data;
-    Unknown18 = reinterpret_cast<tUnknown205080Unknown18*>(base + header->Unknown18);
+    Unknown18 = reinterpret_cast<tAnimJoint*>(base + header->Unknown18);
     Names = reinterpret_cast<tUnknown205080Names*>(base);
     Unknown30 = reinterpret_cast<tUnknown205080Unknown30*>(base + header->Unknown2C);
     for (int i = 0; i < header->Unknown3E; i++) {
         Unknown30[i].Unknown4 = base + reinterpret_cast<int>(Unknown30[i].Unknown4);
     }
-    Unknown2C = reinterpret_cast<tUnknown205080Unknown2C*>(base + header->Unknown30);
+    Unknown2C = reinterpret_cast<tMdfBlendedMatrix*>(base + header->Unknown30);
     for (int i = 0; i < header->Unknown3C; i++) {
-        Unknown2C[i].Unknown4 = base + reinterpret_cast<int>(Unknown2C[i].Unknown4);
+        Unknown2C[i].m_matrixList =
+            reinterpret_cast<tMdfBlendedMatrixComponent*>(base + reinterpret_cast<int>(Unknown2C[i].m_matrixList));
     }
     Unknown1C = reinterpret_cast<tUnknown205080Unknown1C*>(base + header->Unknown1C);
     Unknown20 = reinterpret_cast<tUnknown205080Unknown20*>(base + header->Unknown28);
