@@ -870,6 +870,7 @@ unknownSlot5__24CDeci2CopydataCommDriveri = 0x002B7390; //type:func
 unknownSlot6__24CDeci2CopydataCommDriver = 0x002B7488; //type:func
 unknownSlot7__24CDeci2CopydataCommDriver = 0x002B7528; //type:func
 func_002B7530__24CDeci2CopydataCommDriverP12tDeci2Headeriiiii = 0x002B7530; //type:func
+func_002B7550__24CDeci2CopydataCommDriverP12tDeci2Packet = 0x002B7550; //type:func
 func_002B7570__24CDeci2CopydataCommDriver = 0x002B7570; //type:func
 CDeci2CopyDataDriver__DeciHandler = 0x002B7590; //type:func
 func_002B7700__Fv = 0x002B7700; //type:func

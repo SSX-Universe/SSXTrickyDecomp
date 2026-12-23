@@ -15,6 +15,11 @@ struct tDeci2Header {
     /* 0x08 */ int Unknown08;
 };
 
+// Descriptive name: what func_002B7550 reads. Only its size is known, from the length retail passes.
+struct tDeci2Packet {
+    /* 0x000 */ char Data[0x4D8];
+};
+
 // descriptive name
 // The link's state, shared with DeciHandler, which Sony's Deci2 code calls while the driver runs. A member is volatile when
 // both sides use it.
@@ -41,6 +46,7 @@ public:
     virtual int unknownSlot7();
     virtual int unknownSlot8();
     void func_002B7530(tDeci2Header* header, int size, int protocol, int source, int dest, int value);
+    int func_002B7550(tDeci2Packet* packet);
     int func_002B7570();
 
     /* 0x1CC */ int Unknown1CC;
@@ -172,7 +178,15 @@ void CDeci2CopydataCommDriver::func_002B7530(tDeci2Header* header, int size, int
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B7550);
+INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B7550__24CDeci2CopydataCommDriverP12tDeci2Packet);
+#ifdef SKIP_ASM
+// See doc/problematic_functions.md: retail also reserves room for a packet on the stack.
+// Reads one packet of a fixed size into the caller's buffer. Nothing in retail calls it.
+int CDeci2CopydataCommDriver::func_002B7550(tDeci2Packet* packet)
+{
+    return func_002B7718(packet, sizeof(tDeci2Packet));
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B7570__24CDeci2CopydataCommDriver);
 #ifdef SKIP_ASM
