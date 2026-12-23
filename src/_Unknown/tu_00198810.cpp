@@ -343,9 +343,17 @@ void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive name: the first three components of a vector. The same helper as in sound/bxaudio; w02 moves it to
+// math/vector.h.
+static inline const t3Vector& asVector3(const t4Vector& v)
+{
+    return reinterpret_cast<const t3Vector&>(v);
+}
+#endif
+
 INCLUDE_ASM("_Unknown/tu_00198810", func_0013B760__15cAnimObjectNode);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
 // Makes the bounds: a cube around the instance that holds it whichever way it is turned.
 void cAnimObjectNode::func_0013B760()
 {
@@ -353,26 +361,26 @@ void cAnimObjectNode::func_0013B760()
     t4Vector min = t4Vector(Instance->m_fvMin, 1.0f) - Instance->getPosition();
     t4Vector max = t4Vector(Instance->m_fvMax, 1.0f) - Instance->getPosition();
     float extent = 1e-10f;
-    if (extent < fabsf(min.Vector.X)) {
-        extent = fabsf(min.Vector.X);
+    if (extent < EA::Math::fAbs(min.Vector.X)) {
+        extent = EA::Math::fAbs(min.Vector.X);
     }
-    if (extent < fabsf(max.Vector.X)) {
-        extent = fabsf(max.Vector.X);
+    if (extent < EA::Math::fAbs(max.Vector.X)) {
+        extent = EA::Math::fAbs(max.Vector.X);
     }
-    if (extent < fabsf(min.Vector.Y)) {
-        extent = fabsf(min.Vector.Y);
+    if (extent < EA::Math::fAbs(min.Vector.Y)) {
+        extent = EA::Math::fAbs(min.Vector.Y);
     }
-    if (extent < fabsf(max.Vector.Y)) {
-        extent = fabsf(max.Vector.Y);
+    if (extent < EA::Math::fAbs(max.Vector.Y)) {
+        extent = EA::Math::fAbs(max.Vector.Y);
     }
-    if (extent < fabsf(min.Vector.Z)) {
-        extent = fabsf(min.Vector.Z);
+    if (extent < EA::Math::fAbs(min.Vector.Z)) {
+        extent = EA::Math::fAbs(min.Vector.Z);
     }
-    if (extent < fabsf(max.Vector.Z)) {
-        extent = fabsf(max.Vector.Z);
+    if (extent < EA::Math::fAbs(max.Vector.Z)) {
+        extent = EA::Math::fAbs(max.Vector.Z);
     }
     Bounds->Center = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-    Bounds->UnknownC8 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+    Bounds->UnknownC8 = asVector3(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
     Bounds->Extent = t4Vector(extent, extent, extent, 0.0f);
     Bounds->Min = Instance->getPosition() + t4Vector(-extent, -extent, -extent, 0.0f);
     Bounds->Max = Instance->getPosition() + t4Vector(extent, extent, extent, 0.0f);
