@@ -12,6 +12,17 @@
 
 ## For you to decide
 
+**Decided 2026-12-25:** the owner accepted items 1-5:
+- keep `tPose`'s named return value and `getPad`;
+- leave cBXAudio::func_00231398 Partial;
+- add the tool rule for initialisers with no public symbol (also item 7);
+- item 5 is done by split pass 8.
+Stage B is started (item 13). Also accepted:
+- item 6: keep func_00173F60's reference before the loop;
+- item 7: the initialiser rule, being added;
+- item 8: data at the end of each file;
+- item 10: keep cCourseResolve's unknownInit/unknownPurge.
+
 1. **`tPose` named return value** (src/_Unknown/tu_00250428.cpp:22). This is g++'s `T f() return x;` extension. It was
    kept because retail fills the returned matrix in place. Every standard form tried gives about 33%. Keep it (a
    real compiler feature), or drop it and leave the function Partial?
@@ -53,6 +64,9 @@
     config/linked_cxx.txt does. Start stage B? (Old note:) **Data with constructors (fogman's sprites, camcontrol's 4,344 bytes, bxutil, worldline)** can't move in the
     matching build without adding a second static initialiser. It needs SSX 3's stage B (units link their compiled
     object). Start stage B?
+14. **`do { } while (0)` in PS2 packet macros.** An empty `do/while(0)` raises both lens-FX functions (the halo to 40.9%,
+    with 99% of retail's instructions). The original PS2 packet-building macros may well have been written that way
+    (a common C macro idiom), but the rules forbid it. Allow it inside real packet macros in a shared header?
 
 ## Split review
 
@@ -119,3 +133,17 @@ smixer 6,208. The split points of tu_0016B9A0, tu_0016E8F0/tu_001722E8 and tu_00
 
 **Data round 3:** the named const tables are now in C++ (about 14 KB, including tu_00168720's 10,624 bytes of race
 opening tables). Data bar 61.5% → 63.2%. include_asm.h's INCLUDE_ASM/INCLUDE_RODATA now use .pushsection/.popsection.
+
+## Where the work is now
+
+Decomp worker 8 found no big Not-started game function left outside what's assigned. The remaining Not-started game
+entries are mostly compiler output (type info, copies, thunks, initialisers). The real decompiling work left is:
+- the big Partials: CharacterSelect func_00276460 at 88%; cRaceResultsOverlay's five at 85-87%; cBxCamera func_00176850
+  at 80%; cPS2GridMesh::BuildPacket at 54%; and the lens-flare pair in tu_001EA408 at 33% and 61%;
+- cFE3DStateTrickBook's func_00276460 (13,984 bytes);
+- the ~431 Sony SDK functions, kept as asm by your decision.
+Split pass 10 found that the 13 one-function initialiser units are each a source file of their own: the unit before
+each one already ends its own file. With no public symbol, GCC names their initialisers after the object file, so
+they can't pair. This is the same tooling rule as item 7 (pair a unit's only `_GLOBAL_$I$`). With it, at least
+tu_0010AFE8 would count at once, and probably most of the 13 plus tu_001D9BA8. Possible later merges, not proved:
+tu_00178FA0 into camcontrol, tu_0016E7F0/tu_0016E830 into CamDirector's file.

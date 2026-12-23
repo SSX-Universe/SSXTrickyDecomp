@@ -298,6 +298,11 @@ More levers that matched partials here:
   So a constant that retail builds in `.bss` in the static initialiser is a file static (`static const tRGB ...`), and
   the initialiser is then named after the unit's first public symbol. A static initialiser is never written by hand:
   define the objects (or include `ui/overlaycolours.h` under `SKIP_ASM`) and let the compiler write it.
+- A unit with no public global gets an initialiser named after the object file plus a random suffix, which can't pair
+  with retail's. List it in `config/static_inits.txt` with retail's name and run `configure.py` again:
+  `tools/rename_static_init.py` then renames the unit's one `_GLOBAL_$I$` (and `_GLOBAL_$D$`) symbol after the
+  `-DSKIP_ASM` compile, and nothing else. It must still pass `check_func.py`, bytes included. Don't list a unit that has a
+  public global, and don't add one just to get the name.
 - Static init/destructor stubs are `_GLOBAL_$I$_$_<first function's mangled class>` / `_GLOBAL_$D$...`, named
   from the unit's first function, not its first global.
 - Two different types must not share a name across headers (ODR): Tricky's menu colour is three floats, so it is
@@ -325,6 +330,12 @@ More levers that matched partials here:
 - A tail group of retail's unit is, per class, its inline members, then `__tf<Class>`, then the implicit destructor:
   the first two address-ordered functions before a `__tf` belong to that class, which settles owner and member offset.
   Implicit destructors of classes whose constructors are decompiled come for free: just rename the symbol.
+
+- Naming a base class on a member (`cResultsOverlay::Entries[i]`) can compile to other code than the plain name
+  (`Entries[i]`): the address is added the other way round. Qualify only where the name is ambiguous
+  (`cRaceResultsOverlay::func_001A88F8` matched this way).
+- In an inline helper, where a local object is declared among the stores moves registers in the caller
+  (`cBoarder::func_0012B340` matched with `fall` declared before the first store).
 
 ## Banned in game source
 

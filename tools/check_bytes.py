@@ -101,6 +101,16 @@ class Obj:
                     off, info = struct.unpack_from("<II", d, p)
                     lst.append((off, info & 0xFF, info >> 8))
                 self.rel[s[7]] = sorted(lst)
+                # %hi/%lo pairs as the linker makes them: in the table's order, each R_MIPS_HI16 belongs to the next
+                # R_MIPS_LO16 against the same symbol (the assembler puts a %hi's relocation right before its %lo's)
+                waiting, pairs = {}, {}
+                for off, t, si in lst:
+                    if t == 5:
+                        waiting.setdefault(si, []).append(off)
+                    elif t == 6:
+                        pairs[off] = waiting.pop(si, [])
+                self.hi_of_lo = getattr(self, "hi_of_lo", {})
+                self.hi_of_lo[s[7]] = pairs
 
     def _str(self, base, off):
         e = self.d.index(b"\0", base + off)
@@ -198,8 +208,9 @@ def audit_function(obj, sym, start, nwords_retail):
             pending_hi.append((i, ours, theirs, si))
             continue
         if t == R_LO16:
-            his = [h for h in pending_hi if h[3] == si]
-            pending_hi = [h for h in pending_hi if h[3] != si]
+            mine = set(obj.hi_of_lo.get(sec, {}).get(off, []))
+            his = [h for h in pending_hi if value + h[0] * 4 in mine]
+            pending_hi = [h for h in pending_hi if value + h[0] * 4 not in mine]
             lo_add = sext16(ours & 0xFFFF)
             pairs = his if his else [None]
             for h in pairs:
