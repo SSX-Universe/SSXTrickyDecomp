@@ -7,6 +7,7 @@
 #include "object/objunknown346488.h"
 #include "object/splinepathnode.h"
 #include "render/ps2graphicsman.h"
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00251390", func_00251390__C15tAIUnknownRef80fP6t4vectT2);
@@ -184,4 +185,4 @@ int tAIUnknownRef80::func_00251A98() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00251390", func_00251B20);
+INCLUDE_ASM("_Unknown/tu_00251390", _GLOBAL_$I$func_00251390__C15tAIUnknownRef80fP6t4vectT2);

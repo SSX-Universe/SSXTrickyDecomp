@@ -8,6 +8,27 @@ struct __attribute__((aligned(16))) t4Matrix {
     /* 0x00 */ t4vect Rows[4];
 
     t4Matrix() {}
+    // The sixteen elements column by column (SSX 3's).
+    t4Matrix(float m00, float m10, float m20, float m30, float m01, float m11, float m21, float m31, float m02,
+             float m12, float m22, float m32, float m03, float m13, float m23, float m33)
+    {
+        Rows[0].Vector.X = m00;
+        Rows[1].Vector.X = m10;
+        Rows[2].Vector.X = m20;
+        Rows[3].Vector.X = m30;
+        Rows[0].Vector.Y = m01;
+        Rows[1].Vector.Y = m11;
+        Rows[2].Vector.Y = m21;
+        Rows[3].Vector.Y = m31;
+        Rows[0].Vector.Z = m02;
+        Rows[1].Vector.Z = m12;
+        Rows[2].Vector.Z = m22;
+        Rows[3].Vector.Z = m32;
+        Rows[0].Vector.W = m03;
+        Rows[1].Vector.W = m13;
+        Rows[2].Vector.W = m23;
+        Rows[3].Vector.W = m33;
+    }
     // Retail copies the four rows with lq/sq, in order, through one base register (PushView): copy a matrix with these
     // two. Where retail loads the source pointer again for every row (func_00136E38 in ai/boarderrender), the original
     // copied the rows one by one: write Rows[i] = m.Rows[i] in the caller there.

@@ -2,9 +2,14 @@
 
 #ifdef SKIP_ASM
 #include "math/eamath.h"
+#include "math/matrix3.h"
 #include "object/railmannode.h"
 
 float func_00250D60(float x);
+
+const t3Matrix t3Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+const t4Matrix t4Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
+                                  0.0f, 1.0f);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00250428", func_00250428__C5tPose);
@@ -306,7 +311,7 @@ INCLUDE_ASM("_Unknown/tu_00250428", fASin__Q22EA4Mathf);
 
 INCLUDE_ASM("_Unknown/tu_00250428", fATan__Q22EA4Mathf);
 
-INCLUDE_ASM("_Unknown/tu_00250428", func_00251238);
+INCLUDE_ASM("_Unknown/tu_00250428", _GLOBAL_$I$_8t3Matrix$Identity);
 
 INCLUDE_ASM("_Unknown/tu_00250428", func_002512C0__FRC5tquatT0);
 #ifdef SKIP_ASM
