@@ -13,12 +13,18 @@
 #include "string.h"
 #include "filesys.h"
 #include "main/gamedata.h"
-#include "path/pathsys.h"
+#include "render/ps2graphicsman.h"
+#include "render/unknown337fe8.h"
+#include "ui/backdropoverlay.h"
+#include "fe/fe3dwidgets.h"
 #include <stdio.h>
 
 #ifdef SKIP_ASM
 extern const char D_0031DF38[];
 extern cMenuSys D_00337E08;
+extern const char D_0036E3E0[];
+struct tARGB;
+void func_001A6D38(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
 
 // The parts of an overlay the lesson states draw.
 void func_0014C2C0(cLessonMan* man, cScreenOverlay* overlay);
@@ -264,10 +270,83 @@ void cLessonMan::func_0014BB08(int state)
 #endif
 
 INCLUDE_ASM("main/lessonman", func_0017DF00__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0017DF00()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int saved = graphics->func_001E9448();
+    graphics->PushViewport();
+    graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
+    graphics->IdentityView();
+    graphics->func_001E9418(0);
+    D_00337FE8.Unknown10 = 0.15f;
+    graphics->func_001E94E8(0);
+    graphics->func_001E9478(2, 2, 0.08f);
+    if (State == kLessonStatePreview || State == kLessonStatePerform) {
+        func_0014BD98();
+    }
+    graphics->PopViewport();
+    graphics->func_001E9478(1, 2, 0.08f);
+    graphics->func_001E94E8(0);
+    graphics->func_001E9458(saved);
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014BD98__10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", func_0014C098__FP10cLessonManP14cScreenOverlay);
+#ifdef SKIP_ASM
+// Draws the lesson's part of an overlay.
+void func_0014C098(cLessonMan* man, cScreenOverlay* overlay)
+{
+    if (reinterpret_cast<cPauseMenuOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7C58())->Flags) {
+        return;
+    }
+    if (D_00337E08.isActive()) {
+        return;
+    }
+    switch (man->State) {
+    case kLessonStateIntro:
+        func_0014C2C0(man, overlay);
+        break;
+    case kLessonStateStart:
+        func_0014C2C8(man, overlay);
+        break;
+    case kLessonStateWait:
+        func_0014C2D0(man, overlay);
+        break;
+    case kLessonStatePreview:
+    case kLessonStatePerform:
+        man->func_0014BD98();
+        break;
+    case kLessonStateEnd:
+        func_0014D320(man, overlay);
+        break;
+    case kLessonStatePreviewEnd:
+        func_0014CFB0(man, overlay);
+        break;
+    case kLessonStatePracticeEnd:
+        func_0014D138(man, overlay);
+        break;
+    case kLessonStatePractice:
+    case kLessonStateBase:
+        break;
+    }
+    if (static_cast<cBackdropOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7C48())->func_001BFF68()) {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        graphics->func_001E9458(8);
+        graphics->func_001E9418(3);
+        graphics->SetTexture(-1, 0);
+        D_00337FE8.Colour.A = 0.8f;
+        D_00337FE8.Colour.R = 0.1f;
+        D_00337FE8.Colour.G = 0.1f;
+        D_00337FE8.Colour.B = 0.1f;
+        D_00337FE8.func_0019B108(0.0f, 0.0f, 640.0f, 480.0f);
+        graphics->func_001E9458(9);
+        static_cast<cBackdropOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7C48())->func_001AA268();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014C2A8__10cLessonMan);
 #ifdef SKIP_ASM
@@ -308,12 +387,91 @@ void cLessonMan::func_0014CF38(float arg0, float arg1)
 #endif
 
 INCLUDE_ASM("main/lessonman", func_0014CFB0__FP10cLessonManP14cScreenOverlay);
+#ifdef SKIP_ASM
+// Draws the end of the preview: the trick's number and name.
+void func_0014CFB0(cLessonMan* man, cScreenOverlay* overlay)
+{
+    static_cast<cBackdropOverlay*>(overlay)->func_001A9BB8(man->Unknown53C, 4);
+    char name[0x100];
+    func_001551C0(name, func_00154638(man->Unknown510, man->Unknown4E8));
+    unsigned short title[0x10];
+    func_0017CE38(title, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEA7), man->Unknown4E8 + 1);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    func_0019D770(overlay->Unknown08, title, 1.0f, 320.0f, 155.0f);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    func_001A6D38(name, 320.0f, 200.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
+    man->func_0014D5E0(1);
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014D138__FP10cLessonManP14cScreenOverlay);
+#ifdef SKIP_ASM
+void func_0014D138(cLessonMan* man, cScreenOverlay* overlay)
+{
+    static_cast<cBackdropOverlay*>(overlay)->func_001A9BB8(man->Unknown53C, 4);
+    cLessonUnknown5820* record = &D_00337C58->Unknown730->Views[0].Unknown14->Unknown5820;
+    char name[0x100];
+    libc__strcpy_newlib_(name, func_00157978(record));
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    func_0019D770(overlay->Unknown08, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEBB), 0.8f, 320.0f, 165.0f);
+    if (libc__strcmp(name, D_0036E3E0)) {
+        func_001A6D38(func_00157978(record), 320.0f, 215.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
+    } else {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        const unsigned short* text = func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), man->UnknownAC);
+        func_0019D770(overlay->Unknown04, text, 0.9f, 320.0f, 215.0f);
+    }
+    man->func_0014D5E0(1);
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014D320__FP10cLessonManP14cScreenOverlay);
+#ifdef SKIP_ASM
+// Draws the end of a lesson: the trick and whether it was passed.
+void func_0014D320(cLessonMan* man, cScreenOverlay* overlay)
+{
+    static_cast<cBackdropOverlay*>(overlay)->func_001A9BB8(man->Unknown53C, 4);
+    cUnknown195FF0 text;
+    text.func_00196028(reinterpret_cast<tFE3DFont*>(overlay->Unknown04));
+    text.func_00195EE8();
+    text.Unknown3C = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    text.func_001961F0(0.82f, 0.82f);
+    text.Unknown20 = 1;
+    text.Unknown24 = 0;
+    text.func_00196070(130.0f, 235.0f, 360.0f, 150.0f);
+    text.func_001961E8(text.Unknown14 + 3.0f);
+    char name[0x100];
+    func_001551C0(name, func_00154638(man->Unknown510, man->Unknown4E8));
+    if (man->Unknown64) {
+        text.func_00196088(func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x22F));
+    } else {
+        text.func_00196088(func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x22E));
+    }
+    unsigned short title[0x10];
+    func_0017CE38(title, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEA7), man->Unknown4E8 + 1);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    func_0019D770(overlay->Unknown08, title, 1.0f, 320.0f, 135.0f);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    func_001A6D38(name, 320.0f, 180.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
+    text.func_00196218(0);
+    text.func_001957D8(-1, 0);
+    man->func_0014D5E0(1);
+}
+#endif
 
-INCLUDE_ASM("main/lessonman", func_0014D5E0);
+INCLUDE_ASM("main/lessonman", func_0014D5E0__10cLessonMani);
+#ifdef SKIP_ASM
+// Draws the menu under the overlay, unless the overlay asks a question of its own.
+void cLessonMan::func_0014D5E0(int arg)
+{
+    if (static_cast<cBackdropOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7C48())->Unknown328[0]) {
+        return;
+    }
+    D_00337C58->Unknown724->func_001E9458(0x10);
+    float y = (Unknown53C + 480.0f) * 0.5f - 40.0f;
+    static_cast<cBackdropOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7C48())->func_001AA630(3, 600.0f, y, 0, 0.73f, Choices, NumChoices, Selected, 0x74, 1, arg, Unknown84);
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014D6E0__10cLessonMan);
 #ifdef SKIP_ASM
@@ -504,7 +662,104 @@ void cLessonWaitHandler::OnGainState(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014DCC0);
+INCLUDE_ASM("main/lessonman", OnUpdate__18cLessonWaitHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+// Moves through the lesson menu: the page, the trick on it, then what to do with the trick.
+void cLessonWaitHandler::OnUpdate(cLessonMan& man)
+{
+    if (static_cast<cBackdropOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7C48())->Unknown328[0]) {
+        if (static_cast<cBackdropOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7C48())->func_001AAC08(-1) == 1) {
+            D_00337C58->Unknown730->LessonMan->func_0014BAA8(kLessonStateBase);
+        }
+        return;
+    }
+    int pressed = man.func_0014D6E0();
+    switch (man.UnknownB0) {
+    case 0:
+        if (pressed & 0x100008) {
+            if (man.Unknown50C > 0) {
+                D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8648();
+                man.Unknown50C--;
+                int first = func_00164110(man.Unknown50C);
+                man.UnknownB4 = 0;
+                man.Unknown4E8 = first;
+                man.UnknownB8 = first;
+            }
+        } else if (pressed & 0x80004) {
+            if (man.Unknown50C < 5) {
+                D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8648();
+                man.Unknown50C++;
+                int first = func_00164110(man.Unknown50C);
+                man.UnknownB4 = 0;
+                man.Unknown4E8 = first;
+                man.UnknownB8 = first;
+            }
+        } else if (pressed & 0x800) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8648();
+            man.UnknownB0 = 1;
+            man.func_0014DAA8();
+        }
+        break;
+    case 1:
+        if (pressed & 0x100008) {
+            if (func_00164110(man.Unknown50C) < man.Unknown4E8) {
+                D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8648();
+                man.Unknown4E8--;
+                if (man.UnknownB4 > 0) {
+                    man.UnknownB4--;
+                } else {
+                    man.UnknownB8--;
+                }
+            }
+        } else if (pressed & 0x80004) {
+            if (man.Unknown4E8 < func_00164110(man.Unknown50C + 1) - 1) {
+                D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8648();
+                man.Unknown4E8++;
+                if (man.UnknownB4 < 4) {
+                    man.UnknownB4++;
+                } else {
+                    man.UnknownB8++;
+                }
+            }
+        } else if (pressed & 0x800) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8648();
+            man.UnknownB0 = 2;
+            man.func_0014DAA8();
+        } else if (pressed & 0x20) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8658();
+            man.UnknownB0 = 0;
+            man.func_0014DAA8();
+        }
+        break;
+    case 2:
+        if (pressed & 0x20) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8658();
+            man.UnknownB0 = 1;
+            man.func_0014DAA8();
+        } else if (pressed & 0x800) {
+            if (man.Selected == 0) {
+                char path[0x100];
+                int index = man.Unknown510;
+                const char* prefix = (index + D_00331EA8)->Prefix;
+                sprintf(path, D_0031DF38, prefix, man.Unknown4E8 + 1);
+                D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+                man.func_0014BAA8(kLessonStatePreview);
+            } else if (man.Selected == 1) {
+                D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+                man.func_0014BAA8(kLessonStatePerform);
+            } else if (man.Selected == 2) {
+                D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+                man.func_0014BAA8(kLessonStatePractice);
+            } else if (man.Selected == 3) {
+                D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+                static_cast<cBackdropOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7C48())->func_001AA090(func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x146), 0, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1D6), 0, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x188));
+            }
+            man.Unknown60 = man.Selected;
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", OnGainState__21cLessonPreviewHandlerR10cLessonMan);
 #ifdef SKIP_ASM

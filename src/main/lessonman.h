@@ -235,6 +235,7 @@ public:
 
     void func_0014B5A8();
     int func_0014D6E0();
+    void func_0014D5E0(int arg);
     void func_0014D7D0();
     void func_0014D898();
     void func_0014DAA8();
@@ -291,6 +292,13 @@ void func_00174C48();
 void func_00136EA0(cBoarderHandler* object);
 const char* func_00157978(cLessonUnknown5820* record);
 int func_002FD260(const char* text);
+
+// A trick of the lessons (an entry of the table D_0031E210). Size 0x1C.
+struct tUnknown31E210 {
+    /* 0x00 */ char Unknown00[0x1C];
+};
+const tUnknown31E210* func_00154638(int page, int index);
+void func_001551C0(char* text, const tUnknown31E210* trick); // writes the trick's name
 void func_0017A2F8(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonShortBlock* c);
 
 #endif /* MAIN_LESSONMAN_H */
