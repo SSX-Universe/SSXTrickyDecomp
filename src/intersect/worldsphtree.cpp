@@ -2,6 +2,26 @@
 #include "realmem.h"
 
 INCLUDE_ASM("intersect/worldsphtree", __13cWorldSphTreeP12bxSphereTreeb);
+#ifdef SKIP_ASM
+// The test's box is the one around the tree's largest sphere. The precision is always low.
+cWorldSphTree::cWorldSphTree(bxSphereTree* tree, bool)
+{
+    Precision = kIntPrecision_Low;
+    st = origSt = tree;
+    IsTransformed = 0;
+    t4Vector center = tree->GetCenter();
+    float radius = tree->GetRadius();
+    boxMax.Vector.X = center.Vector.X + radius;
+    boxMax.Vector.Y = center.Vector.Y + radius;
+    boxMax.Vector.Z = center.Vector.Z + radius;
+    boxMax.Vector.W = 1.0f;
+    boxMin.Vector.X = center.Vector.X - radius;
+    boxMin.Vector.Y = center.Vector.Y - radius;
+    boxMin.Vector.Z = center.Vector.Z - radius;
+    boxMin.Vector.W = 1.0f;
+    boxCenter = center;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldsphtree", Transform__13cWorldSphTreeRC8t4Matrix);
 #ifdef SKIP_ASM
