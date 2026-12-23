@@ -393,7 +393,7 @@ INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F9608__14cUnknown1F8C98Pv);
 #ifdef SKIP_ASM
 void cUnknown1F8C98::func_001F9608(void* shapes)
 {
-    SHAPE* shape = reinterpret_cast<SHAPE*>(SHAPE_pointer(shapes, 0));
+    SHAPE* shape = static_cast<SHAPE*>(SHAPE_pointer(shapes, 0));
     if (shape) {
         D_00337C58->Unknown724->SetNewTextureData(Unknown0008[134].Unknown00, shape);
     }

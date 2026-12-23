@@ -310,7 +310,7 @@ int cFirstLoad::unknownSlot10()
     if (ASYNCFILE_getstatus(Unknown08) == 1) {
         void* data;
         ASYNCFILE_release(Unknown08, &data, 0);
-        Unknown40C = D_00337C58->Unknown724->AddTexture(reinterpret_cast<const SHAPE*>(SHAPE_pointer(data, 0)), "spla", GM_TEXTYPE_DYNAMIC);
+        Unknown40C = D_00337C58->Unknown724->AddTexture(static_cast<SHAPE*>(SHAPE_pointer(data, 0)), "spla", GM_TEXTYPE_DYNAMIC);
         REAL__MEM_free(data);
         return 1;
     }

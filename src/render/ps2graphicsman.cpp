@@ -1602,11 +1602,10 @@ int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLock
     int texelFormat = 0;
     int clutFormat = 0;
     const char* clut = 0;
-    switch (static_cast<unsigned int>(*reinterpret_cast<const unsigned char*>(shape))) {
+    switch (shape->type) {
     case 2: {
         texelFormat = 4;
-        const char* palette = (shape->Unknown00 & 0xFFFFFF00) ? reinterpret_cast<const char*>(shape) + (shape->Unknown00 >> 8) : 0;
-        clut = palette + 0x10;
+        clut = reinterpret_cast<const char*>(nextShape(shape) + 1);
         clutFormat = 1;
         break;
     }
@@ -1618,7 +1617,7 @@ int cPS2GraphicsMan::AddTexture(const SHAPE* shape, const char* name, eGMTexLock
         break;
     }
     return AddTexture(reinterpret_cast<const char*>(shape) + 0x10, name, shape->width, shape->height,
-                      shape->Unknown0C >> 28, texelFormat, clutFormat, clut, lockType);
+                      shape->mipmaps, texelFormat, clutFormat, clut, lockType);
 }
 #endif
 
@@ -1634,7 +1633,7 @@ int cPS2GraphicsMan::AddTexture(const char* data, const char* name, unsigned int
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPC5SHAPE);
 #ifdef SKIP_ASM
-// 87.9%, see doc/problematic_functions.md
+// 93.7%, see doc/problematic_functions.md
 // The size a refpacked block unpacks to (three bytes, high byte first).
 static inline int unpackedSize(const unsigned char* packed)
 {
@@ -1651,9 +1650,9 @@ static inline int unpackedSize(const unsigned char* packed)
 void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
 {
     const char* clut = 0;
-    if (shape->Unknown00 & 0xFFFFFF00) {
-        const SHAPE* palette = reinterpret_cast<const SHAPE*>(reinterpret_cast<const char*>(shape) + (shape->Unknown00 >> 8));
-        clut = palette ? reinterpret_cast<const char*>(palette + 1) : 0;
+    const SHAPE* palette = nextShape(shape);
+    if (palette) {
+        clut = reinterpret_cast<const char*>(palette + 1);
     }
     if (reinterpret_cast<const unsigned char*>(shape + 1)[0] == 0x10 &&
         reinterpret_cast<const unsigned char*>(shape + 1)[1] == 0xFB) {
@@ -1665,7 +1664,7 @@ void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
         }
         MEM_move(buffer, shape, 0x10);
         REF_decode(packed, buffer + 1, 1);
-        *reinterpret_cast<unsigned char*>(buffer) &= 0x7F;
+        buffer->type &= 0x7F;
         mTexMan->SetNewTextureData(reinterpret_cast<const char*>(buffer + 1), clut, textureId);
         REAL__MEM_free(buffer);
     } else {

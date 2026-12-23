@@ -6,6 +6,7 @@
 #include "math/vector.h"
 #include "math/matrix.h"
 #include "math/vector2.h"
+#include "shape.h"
 
 class cPS2TexMan;
 class cPS2DrawStateMan;
@@ -44,15 +45,6 @@ struct tMeshQuadContext {
 struct tMeshQuadRecord {
     /* 0x00 */ char Unknown00[0x28];
     /* 0x28 */ tMeshQuadContext** Contexts;
-};
-
-// An image's header, the pixels following it (EA's SHAPE; SSX 3's stand-in). Only what AddTexture reads is declared.
-struct SHAPE {
-    /* 0x00 */ int Unknown00; // its low byte is the pixel type, the rest the offset of the next image (the palette)
-    /* 0x04 */ short width;
-    /* 0x06 */ short height;
-    /* 0x08 */ char Unknown08[0x4];
-    /* 0x0C */ unsigned int Unknown0C; // the top four bits are the mip level count
 };
 
 // The display format the TV is set to (SSX 3 name, size 0x14).

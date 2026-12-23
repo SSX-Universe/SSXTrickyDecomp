@@ -8,6 +8,7 @@
 #include "_Unknown/tu_0023B520.h"
 #include "bx/appman.h"
 #include "fe/fe3dwidgets.h"
+#include "shape.h"
 #include "_Unknown/tu_001F8C98.h"
 
 class cBXAudio;
@@ -123,7 +124,6 @@ int ASYNCFILE_load(const char* name, int flags);
 int ASYNCFILE_getstatus(int handle);
 int ASYNCFILE_cancel(int handle);
 int ASYNCFILE_release(int handle, void** out, int* size);
-int SHAPE_pointer(void* data, int flags);
 
 // The path of the picture archive the loading screens open (data/textures/ps2load.big).
 extern char D_003463D8[];

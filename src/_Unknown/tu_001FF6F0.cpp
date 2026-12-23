@@ -6,8 +6,6 @@
 #include "realstream.h"
 #include "render/ps2graphicsman.h"
 #include "string.h"
-
-int SHAPE_isclut(int depth);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", __12cVideoStreamii);
@@ -206,14 +204,14 @@ SHAPE* cVideoStream::AllocStreamShape(int width, int height, int format)
     SHAPE* shape = reinterpret_cast<SHAPE*>(data);
     SHAPE* clut = reinterpret_cast<SHAPE*>(data + imageSize);
     MEM_fill(shape, 0, sizeof(SHAPE));
-    *reinterpret_cast<unsigned char*>(&shape->Unknown00) = type;
+    shape->type = type;
     shape->width = width;
     shape->height = height;
     if (format == 2) {
-        int clutType = SHAPE_isclut(32);
-        shape->Unknown00 = (shape->Unknown00 & 0xFF) | ((reinterpret_cast<char*>(clut) - data) << 8);
+        int clutType = SHAPE_cluttype(32);
+        shape->next = reinterpret_cast<char*>(clut) - data;
         MEM_fill(clut, 0, sizeof(SHAPE));
-        *reinterpret_cast<unsigned char*>(&clut->Unknown00) = clutType;
+        clut->type = clutType;
         clut->width = 256;
         clut->height = 1;
         unsigned char* colour = reinterpret_cast<unsigned char*>(clut + 1);

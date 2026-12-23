@@ -11,8 +11,6 @@ extern "C" {
 
 // Unpacks a shape into a block of its own (or returns it as it is); the caller frees the block.
 void* UnpackStreamingShape(void* shape);
-// The shape type of a pixel depth.
-int SHAPE_type(int depth);
 
 #ifdef __cplusplus
 }
