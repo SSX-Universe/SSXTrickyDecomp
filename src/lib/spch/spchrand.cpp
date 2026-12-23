@@ -109,7 +109,6 @@ void func_002BE880(unsigned short value, unsigned short tag)
 
 INCLUDE_ASM("lib/spch/spchrand", func_002BE8C8);
 #ifdef SKIP_ASM
-// 83.8%, see doc/problematic_functions.md
 void func_002BE8C8(unsigned int seed)
 {
     for (int i = 0; i < 32; i++) {

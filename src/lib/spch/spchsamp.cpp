@@ -22,7 +22,7 @@ void iSPCH_InitSampleRequest(SampleRequest* obj)
 
 INCLUDE_ASM("lib/spch/spchsamp", iSPCH_GetSampleSizeData);
 #ifdef SKIP_ASM
-// 93.2%, see doc/problematic_functions.md
+// 94.9%, see doc/problematic_functions.md
 int iSPCH_GetSampleSizeData(VOXBANKHDR* bank, int index, SampleRequest* out)
 {
     int done = 0;

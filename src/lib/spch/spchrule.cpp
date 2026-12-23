@@ -56,7 +56,6 @@ int iSPCH_GetRuleID(RuleTable* table, unsigned int index)
 
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_RuleSet);
 #ifdef SKIP_ASM
-// 97.0%, see doc/problematic_functions.md
 // Reports the values of the rules the chosen sentence uses.
 void iSPCH_RuleSet(EventKey* key, UnkEventRec* rec, int which, int* args)
 {
@@ -100,7 +99,7 @@ void iSPCH_RuleSet(EventKey* key, UnkEventRec* rec, int which, int* args)
 
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_GetRuleSettings);
 #ifdef SKIP_ASM
-// 95.9%, see doc/problematic_functions.md
+// 96.9%, see doc/problematic_functions.md
 // Asks the game for each rule of an event; returns the bits that are set and stores the unanswered ones in missed.
 int iSPCH_GetRuleSettings(EventKey* key, UnkEventRec* rec, int* args, unsigned char* missed)
 {

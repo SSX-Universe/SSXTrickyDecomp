@@ -32,7 +32,6 @@ int SPCH_GetBankPtrMemSize(int count)
 
 INCLUDE_ASM("lib/spch/spchbank", SPCH_InitBankMem);
 #ifdef SKIP_ASM
-// 74.3%, see doc/problematic_functions.md
 void SPCH_InitBankMem(int count, void* bankMem)
 {
     VOXBANKHDR** banks = static_cast<VOXBANKHDR**>(bankMem);
@@ -236,7 +235,7 @@ void iSPCH_SetCycleBits(VOXBANKHDR* bank)
 
 INCLUDE_ASM("lib/spch/spchbank", SPCH_AddBank);
 #ifdef SKIP_ASM
-// 84.2%, see doc/problematic_functions.md
+// 88.4%, see doc/problematic_functions.md
 // Takes a loaded bank, unless its repeat queue has already been used (its position isn't 0 or an entry isn't 0xFF).
 int SPCH_AddBank(void* header)
 {

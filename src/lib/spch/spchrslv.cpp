@@ -6,7 +6,6 @@
 
 INCLUDE_ASM("lib/spch/spchrslv", func_002BAC78);
 #ifdef SKIP_ASM
-// 93.8%, see doc/problematic_functions.md
 int func_002BAC78(VoxDat* bank, int key)
 {
     int b8, b9;

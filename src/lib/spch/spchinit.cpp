@@ -91,7 +91,6 @@ void func_002BAF10(int callback)
 
 INCLUDE_ASM("lib/spch/spchinit", SPCH_Init);
 #ifdef SKIP_ASM
-// 91.8%, see doc/problematic_functions.md
 int SPCH_Init(int (*sampleRequest)(int), int gameSeed, int sampleDataRate)
 {
     func_002BAED0();

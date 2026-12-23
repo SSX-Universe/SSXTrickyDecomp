@@ -23,20 +23,12 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_00164398__15tAIUnknownTableii` | `main/gamedata` | 97.1% | Stat and point registers differ during scaling. | Cached rider index before updating scaled points. Tried local ratios and extra data pointer. |
 | `func_00165468__15tAIUnknownTableP19tAIUnknownTableSlotP10tBoardInfoP10tRiderStat` | `main/gamedata` | 90.1% | Array base registers and float conversion scheduling differ in the four-stat loop. | Tried indexed and incremented output, local array pointers and a local board bonus. |
 | `func_0025FE78__FP17cObjUnknown346488P15tInstanceRecordi` | `_Unknown/tu_0025EDF0` | 97.2% | v0 and v1 swapped for the instance pointer and row stride. | Combined and separate null guards, local row index. |
-| `iSPCH_InitEventDat` | `lib/spch/spchevnt` | 70.0% | short loop, see notes/w16.md | SSX 3 body |
-| `func_002BB098` | `lib/spch/spchbank` | 74.3% | short loop delay slots | SSX 3 body |
-| `SPCH_AddEventV` | `lib/spch/spchevnt` | 76.4% | short loop, see notes/w16.md; retail also stores the float argument registers | SSX 3 body |
-| `func_002BAC78` | `lib/spch/spchrslv` | 93.8% | matches only with a `goto` to the end; `return`: 93.8% | SSX 3 body |
 | `func_001843A8__Fv` | `main/loadscreens` | 61.2% | GCC stores zero directly. Retail moves it into a float register and uses swc1. | Direct assignment of all seven record fields. |
 | `func_002DF878` | `snd/cmn/spktplay` | 89.0% | The final add has its input registers reversed. | Both operand orders for the fields at 0x28 and 0x2C. |
 | `func_002DF8A0` | `snd/cmn/spktplay` | 80.0% | Retail loads the last word before jr. Ours loads it in the delay slot. | Typed packet player pointer table. |
-| `iSPCHBank_GetSampleTimeInQueue` | `lib/spch/spchbank` | 93.3% | retail tests `0 < count` again before the loop, which GCC drops here, see notes/w16.md; `for`, `while`: 55% | SSX 3 body |
-| `iSPCH_InitEventQueue` | `lib/spch/spchevnt` | 79.8% | short loop, see notes/w16.md | SSX 3 body |
-| `iSPCH_FindEventSlot` | `lib/spch/spchevnt` | 92.9% | matches only with a `goto` to the end; `return` and `break`: 92.9% | SSX 3 body |
+| `iSPCHBank_GetSampleTimeInQueue` | `lib/spch/spchbank` | 93.3% | retail tests `0 < count` again before the loop. Written out as `if (i < count)` it stays, but the next instructions come in another order (93.1%); `for`, `while`: 52% | SSX 3 body |
+| `iSPCH_FindEventSlot` | `lib/spch/spchevnt` | 92.9% | matches only with a `goto` to the end; `return` and `break`: 92.9-93.0% | SSX 3 body |
 | `func_002BCF90` | `lib/spch/spchpick` | 68.3% | retail makes the last test (`mode == 0`) a conditional move, in two copies; 27 forms: 32-68.3% | SSX 3 body |
-| `iSPCH_InitSentenceChoice` | `lib/spch/spchpick` | 92.4% | short loop, see notes/w16.md | SSX 3 body |
-| `iSPCH_SaveChosenSentence` | `lib/spch/spchpick` | 96.1% | short loop, see notes/w16.md | SSX 3 body |
-| `func_002BE8C8` | `lib/spch/spchrand` | 83.8% | short loop, see notes/w16.md | SSX 3 body |
 | `input__12cIntMenuItem` | `util/menu` | 98.8% | Retail loads the 0.1f constant into f2 before the first branch (`mul.s f2, f0, f2`), ours into f0; the max clamp ends in `bnezl` with the store in the delay slot in retail, `beqz` + a pointer copy in ours. | One source form, written from the asm (left/right via `func_00188B88(8)` and `(4)`, `AccelCount * AccelCount / 288`, step `(int)f`, `Mirror`). |
 | `input__8cMenuSys` | `util/menu` | 97% | One delay-slot order: retail puts `lw a0, D_00337C58` before `daddu a1, v0, zero` after the pad call; ours the reverse. | `Key = ...->func_0017A840(0)`; a local `int key` holding the result; `Key` used directly instead of a local (same). |
 | `ShareBank__13cBankInstanceP13cBankInstance` | `sound/bankmanager` | 91% | Retail loads `other->mAllocLocation` once for the test and stores that same register into `mAllocLocation`; ours reloads it (it follows the `mMainMemDataSize` store). Everything else, incl. the store order (size, alloc, data, handle), is identical. | Source order alloc/data/size/handle (88%, 4 bytes short); alloc/size/data/handle (88%); size/alloc/data/handle (91%, best); with a local `int location = other->mAllocLocation` (87%); the same local read before the share-ring code (80%); size and data loaded into locals before the stores (87%). Retail loads `0x14` and `0x10` of `other` before the first store and `0xC` after the second. |
@@ -113,17 +105,11 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `__12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData` | `object/railmannode` | 88.9% | Float-to-int stores through `swc1` (twice; known gap); retail keeps `StateUnknown10` (0.0) in `$f20` across the `BXrand` call, ours reloads it; the final `StartId == -2.0f` test is a `bc1t` branch in ours. | One form. |
 | `func_002B99F8__7CStringR7CStringb` | `_Unknown/tu_002B7F58` | 89.2% | our loop keeps `sp+0x20` in a register, retail does not; probably a `goto` retry in the original (lead only) | while, do-while, continue, break, tail recursion |
 | `unknownSlot11__18cFE3DWColouredText` | `fe/fe3dwidgets` | 95.5% | as unknownSlot11 of cFE3DWSingleLineText | - |
-| `func_002BB4F0` | `lib/spch/spchbank` | 84.2% | register use and instruction order | SSX 3 body; the queue check in an inline of its own: 79.9% |
-| `func_002BBA80` | `lib/spch/spchevnt` | 92.1% | SSX 3 leaves through a `goto`; do/while(0) is worse (85%) | SSX 3 body |
-| `func_002BC5E0` | `lib/spch/spchevnt` | 90.4% | SSX 3 leaves through a `goto` | SSX 3 body |
-| `func_002BAF38` | `lib/spch/spchinit` | 90.5% | our assembler does not fill the delay slot of the short copy loop; `lui` register order | SSX 3 body |
-| `iSPCH_SentenceGetChoices` | `lib/spch/spchpick` | 70.3% | matches only with a `goto` to the end when there are no choices; `return`, `break`, a flag, an inline helper: 43-84.6% | SSX 3 body |
-| `iSPCH_ChooseSentenceIteratively` | `lib/spch/spchpick` | 80.9% | short loop, see notes/w16.md; retail also keeps `done` in a register and tests it before `ok`; 15 loop forms tried | SSX 3 body |
-| `iSPCH_SentenceMakeChoice` | `lib/spch/spchpick` | 84.4% | matches only with a `goto` out of the loop at each of two tests; early returns, `break`, an inline helper: 74.9-97.1% | SSX 3 body |
-| `iSPCH_ChooseSentence` | `lib/spch/spchpick` | 93.1% | retail computes `0 < n` before it builds the mask and tests it afterwards; ours knows the answer there. About 25 forms of the loop and that test | SSX 3 body |
-| `iSPCH_RuleSet` | `lib/spch/spchrule` | 97.0% | retail copies two loaded bytes to other registers; 5 forms: 71.7-97.0% | SSX 3 body |
-| `iSPCH_GetRuleSettings` | `lib/spch/spchrule` | 95.9% | register use and instruction order; not narrowed down | SSX 3 body |
-| `iSPCH_GetSampleSizeData` | `lib/spch/spchsamp` | 93.2% | retail tests `done` before the loop, which GCC drops here, see notes/w16.md; orders of the locals: 94.8-95.4% | SSX 3 body |
+| `iSPCH_SentenceGetChoices` | `lib/spch/spchpick` | 70.3% | matches only with a `goto` to the end when there are no choices; `return`, `break`: 70.1-84.3% | SSX 3 body |
+| `iSPCH_SentenceMakeChoice` | `lib/spch/spchpick` | 84.4% | matches only with a `goto` out of the loop at each of two tests; `return` at both: 97.1% | SSX 3 body |
+| `iSPCH_ChooseSentence` | `lib/spch/spchpick` | 94.9% | two pairs of saved registers are swapped, and two instructions come in another order | SSX 3 body |
+| `iSPCH_GetRuleSettings` | `lib/spch/spchrule` | 96.9% | two saved registers are swapped; ours clears `result` in another place | SSX 3 body |
+| `iSPCH_GetSampleSizeData` | `lib/spch/spchsamp` | 94.9% | saved registers are assigned in another order | SSX 3 body |
 | `BIG_locateentryz` | `realcore/file/cmn/locatbig` | 91.4% | register choice for the entry pointer and name | `?:` test, `\|\|` test, entryname outside the loop (89.6%) |
 | `Update__12cVideoStream` | `_Unknown/tu_001FF6F0` | 94.8% | Retail copies the chunk's first word to the stack (`lw v0, 0(s1); sw v0, 0(sp)`) and never reads it, so its frame is 0x10 bigger. | Without the copy. An unused local for it is banned. |
 | `AllocStreamShape__12cVideoStreamiii` | `_Unknown/tu_001FF6F0` | 93.1% | The image and total sizes swap s0/s2, and retail also computes `pixels + 0x10` on the paths that skip every case. | Sizes set per case (91.2%), a separate pixel size local (93.1%), the image size computed once after the switch (74.4%). |
@@ -349,11 +335,9 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_002B5958__10cFE3DWList` | `_Unknown/tu_002B51D8` | 99.9% | register use and instruction order; not narrowed down | - |
 | `func_002BA290__15cPS2VideoPlayerP5tMpegPUc` | `_Unknown/tu_002B9FD8` | 85.1% | register use; the best form (96.8%) needs a dead first load | - |
 | `_$_15cPS2VideoPlayer` | `_Unknown/tu_002B9FD8` | 95.5% | the place of one store | - |
-| `SPCH_Init` | `lib/spch/spchinit` | 91.8% | only a short loop, see notes/w16.md | SSX 3 body |
-| `SPCH_InitBankMem` | `lib/spch/spchbank` | 74.3% | short loop, see notes/w16.md | SSX 3 body |
-| `SPCH_AddBank` | `lib/spch/spchbank` | 84.2% | needs a `goto` to the end; then the order of the first instructions differs (92.1%) | plain early returns (kept); an inline: 79.9% |
-| `iSPCH_AddEvent` | `lib/spch/spchevnt` | 92.1% | short loop, see notes/w16.md; also needs a `goto` to the end, and then two registers are swapped (99.8%) | SSX 3 body; do/while(0) is worse (85%) |
-| `SPCH_Choose` | `lib/spch/spchevnt` | 90.4% | matches only with a `goto` to the end; `return`: 90.4% | SSX 3 body |
+| `SPCH_AddBank` | `lib/spch/spchbank` | 88.4% | the order of the first instructions and the shared return; with a `goto` to the end 92.1% | plain early returns (kept); an inline: 79.9% |
+| `iSPCH_AddEvent` | `lib/spch/spchevnt` | 94.8% | SSX 3 leaves through a `goto`; with it two registers are swapped (99.7%) | SSX 3 body; do/while(0) is worse (85%) |
+| `SPCH_Choose` | `lib/spch/spchevnt` | 99.4% | two registers are swapped; matches with a `goto` to the end. The two locals declared the other way round: 99.5% | SSX 3 body |
 | `CDeci2CopyDataDriver__DeciHandler` | `_Unknown/tu_002B71D0` | 90.3% | Unknown08 is loaded again; it is used only by the callback, so it isn't volatile | each member tested for volatile |
 | `func_002B7550__24CDeci2CopydataCommDriverP12tDeci2Packet` | `_Unknown/tu_002B71D0` | 99.5% | Only the stack frame: retail reserves 0x4E0 bytes that it never uses, ours nothing. | A local packet used only for its `sizeof` gives a match, but nothing shows what the original did with it. |
 | `func_00276460__17cFEStateMCOverlay` | `fe/fe3dstatemcoverlay` | 99.5% | scheduling of a few stores | statement orders, setters |
