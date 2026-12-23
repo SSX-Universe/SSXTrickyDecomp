@@ -68,12 +68,11 @@ void tCamTarget::func_001731F8()
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00173270__10tCamTargeti);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
 // Follows the rider: his position and speed, and the direction he goes in, smoothed unless restart is set.
 void tCamTarget::func_00173270(int restart)
 {
     if (Boarder) {
-        if ((Direction.Vector.X == 0.0f && Direction.Vector.Y == 0.0f) || ~Direction < 0.5f) {
+        if ((Direction.x() == 0.0f && Direction.y() == 0.0f) || ~Direction < 0.5f) {
             restart = 1;
         }
         if (riderUnknown428(Boarder) != 18 && Boarder->getUnknown424() == 5) {
