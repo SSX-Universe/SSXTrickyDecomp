@@ -4,6 +4,7 @@
 #include "ai/ai.h"
 #include "input/input.h"
 #include "main/gamedata.h"
+#include "main/loadmodules.h"
 #include "realmem.h"
 #include "replay/frame.h"
 #include "ui/overlaycolours.h"
@@ -111,7 +112,28 @@ void cPlayer::func_00152770(cInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153130);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_00153130__7cPlayer);
+#ifdef SKIP_ASM
+// Descriptive name: a value kept inside a range, as in tu_0015F060.cpp and tu_00138210.cpp.
+static inline float clamp(float value, float low, float high)
+{
+    return value < low ? low : (value > high ? high : value);
+}
+// Changes the rider's speed by how close the rider of the slot in use is, and in which direction.
+void cPlayer::func_00153130()
+{
+    float scale = 1.0f;
+    if (Unknown100 >= 0) {
+        tAIUnknownSlot& slot = Slots[Unknown100];
+        float amount = slot.Unknown00 * func_00250E98(slot.Unknown04 - Unknown370 + 3.1415927f);
+        if (amount < Unknown104) {
+            scale += (amount - Unknown104) / Unknown104;
+            scale *= 1.0940528f;
+        }
+    }
+    func_0011CFF0(clamp(scale, 1.0f, 1.1657194f));
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00153220__7cPlayerif);
 #ifdef SKIP_ASM

@@ -49,6 +49,7 @@ public:
     // Whether an event of the type lies on the AI path up to this far ahead of the rider.
     bool func_00153220(int type, float distance);
     void func_00152770(cInput* input);
+    void func_00153130();
     cUnknown193A78* func_00153538(int index);
     bool func_00153558(int index);
     cInput* func_00153660();
