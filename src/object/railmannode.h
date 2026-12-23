@@ -155,10 +155,8 @@ struct tCollideInfo {
 };
 
 // A cracked node's saved state, written to the replay as one block. Size 0x14.
-class cCrackedNodeState {
+class cCrackedNodeState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize; // 0x14 when written
-    /* 0x04 */ int StateMarker; // 0xDEADBEFF when written
     /* 0x08 */ int StateUnknown08;
     /* 0x0C */ int StateUnknown0C;
     /* 0x10 */ float StateUnknown10;
@@ -191,7 +189,7 @@ struct tMakeCrackedData : tMakeNodeData {
     /* 0x10 */ float Unknown10;
 };
 
-class cCrackedNode : public cControllerNode, public cCrackedNodeState {
+class cCrackedNode : public cControllerNode, private cCrackedNodeState {
 public:
     cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, const tCollideInfo* collide);
     cCrackedNode(const int bucket, cBxReplayFrame* data);
