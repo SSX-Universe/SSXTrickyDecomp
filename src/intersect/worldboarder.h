@@ -15,7 +15,15 @@ class cBoarderSphereTree {
 public:
     ~cBoarderSphereTree();
     cBoarderSphereTree& operator=(const cBoarderSphereTree& tree);
-    void ApplyTransform(const t4Matrix& matrix, float scale);
+    void ApplyTransform(const t4Matrix& matrix);
+    // Tests against the active spheres; they fill in the overlap and the contact position (SSX 3 names).
+    bool IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
+                        t4Vector& overlap, t4Vector& position);
+    bool func_00237480(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
+                       t4Vector& overlap, t4Vector& position);
+    bool Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
+                              t4Vector& overlap, t4Vector& position);
+    bool IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, t4Vector& overlap, t4Vector& position);
 
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ float boundRad;
@@ -27,13 +35,20 @@ public:
 
 // A boarder's collision spheres as a world intersection shape (RTTI name; SSX 3's cWorldRider in
 // intersect/worldrider.cpp, which Tricky's functions follow). Size 0x320 or more. The vtable pointer is at 0x40, the
-// members start at 0x50. The slot 3 override (0x002578C0), IsTriInt, Is2SidedTriInt, IsSphTreeInt and
-// IsBoxInt use VU0 vector code and stay asm.
+// members start at 0x50.
 class cWorldBoarder : public cWorldIntersectType {
 public:
     virtual void Transform(const t4Matrix& matrix, float scale);
     virtual void UnTransform();
     virtual float GetIdealParam() const;
+    virtual bool func_0025D7A8(const t4Vector& vector);
+    virtual bool IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
+                          t4Vector& point, t4Vector& hitNormal, float& param) const;
+    virtual bool Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
+                                t4Vector& point, t4Vector& hitNormal, float& param) const;
+    virtual bool IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const;
+    virtual bool IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* point, t4Vector* hitNormal,
+                          float* param) const;
     // The last slot: cWorldIntersectType has no virtual destructor.
     virtual ~cWorldBoarder();
     void func_00257C80(int value);

@@ -55,32 +55,34 @@ const t4Vector* cWorldIntersectType::func_0025D5B8() const
 
 INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t3VectorT1);
 #ifdef SKIP_ASM
-// 96.0%, see doc/problematic_functions.md
 bool cWorldIntersectType::IsInBox(const t3Vector& bMin, const t3Vector& bMax) const
 {
     const t4Vector& max = boxMax;
-    bool inside = false;
-    if (max.Vector.X > bMin.Vector.X && boxMin.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y &&
-        boxMin.Vector.Y < bMax.Vector.Y && max.Vector.Z > bMin.Vector.Z && boxMin.Vector.Z < bMax.Vector.Z) {
-        inside = true;
+    if (max.Vector.X > bMin.Vector.X) {
+        const t4Vector& min = boxMin;
+        if (min.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y && min.Vector.Y < bMax.Vector.Y &&
+            max.Vector.Z > bMin.Vector.Z && min.Vector.Z < bMax.Vector.Z) {
+            return true;
+        }
     }
-    return inside;
+    return false;
 }
 
 #endif
 
 INCLUDE_ASM("intersect/worldinttypes", IsInBox__C19cWorldIntersectTypeRC8t4VectorT1);
 #ifdef SKIP_ASM
-// 96.0%, see doc/problematic_functions.md
 bool cWorldIntersectType::IsInBox(const t4Vector& bMin, const t4Vector& bMax) const
 {
     const t4Vector& max = boxMax;
-    bool inside = false;
-    if (max.Vector.X > bMin.Vector.X && boxMin.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y &&
-        boxMin.Vector.Y < bMax.Vector.Y && max.Vector.Z > bMin.Vector.Z && boxMin.Vector.Z < bMax.Vector.Z) {
-        inside = true;
+    if (max.Vector.X > bMin.Vector.X) {
+        const t4Vector& min = boxMin;
+        if (min.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y && min.Vector.Y < bMax.Vector.Y &&
+            max.Vector.Z > bMin.Vector.Z && min.Vector.Z < bMax.Vector.Z) {
+            return true;
+        }
     }
-    return inside;
+    return false;
 }
 #endif
 
@@ -93,10 +95,10 @@ void cWorldIntersectType::func_0025D7A0()
 }
 #endif
 
-INCLUDE_ASM("intersect/worldinttypes", func_0025D7A8__19cWorldIntersectType);
+INCLUDE_ASM("intersect/worldinttypes", func_0025D7A8__19cWorldIntersectTypeRC8t4Vector);
 #ifdef SKIP_ASM
-int cWorldIntersectType::func_0025D7A8()
+bool cWorldIntersectType::func_0025D7A8(const t4Vector& vector)
 {
-    return 0;
+    return false;
 }
 #endif

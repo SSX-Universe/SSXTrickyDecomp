@@ -61,21 +61,21 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B588);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B5B8);
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B5F8__FRC8t3VectorT0T0T0);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B5F8__FRC8t3VectorT0T0T0f);
 #ifdef SKIP_ASM
-bool func_0023B6B0(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& d);
+bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
 
-// Runs func_0023B6B0's VU0 test on four points.
-bool func_0023B5F8(const t3Vector& a, const t3Vector& b, const t3Vector& c, const t3Vector& d)
+// gIsPointInsideTri for t3Vectors.
+bool func_0023B5F8(const t3Vector& a, const t3Vector& b, const t3Vector& c, const t3Vector& d, float epsilon)
 {
-    return func_0023B6B0(t4Vector(a.Vector.X, a.Vector.Y, a.Vector.Z, 1.0f),
+    return gIsPointInsideTri(t4Vector(a.Vector.X, a.Vector.Y, a.Vector.Z, 1.0f),
                          t4Vector(b.Vector.X, b.Vector.Y, b.Vector.Z, 1.0f),
                          t4Vector(c.Vector.X, c.Vector.Y, c.Vector.Z, 1.0f),
-                         t4Vector(d.Vector.X, d.Vector.Y, d.Vector.Z, 1.0f));
+                         t4Vector(d.Vector.X, d.Vector.Y, d.Vector.Z, 1.0f), epsilon);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B6B0__FRC8t4VectorT0T0T0);
+INCLUDE_ASM("_Unknown/tu_0023B520", gIsPointInsideTri__FRC8t4VectorT0T0T0f);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", gIsBoxSphereInt__FRC8t3VectorT0RC8t4VectorfR8t4VectorT4Rf);
 #ifdef SKIP_ASM

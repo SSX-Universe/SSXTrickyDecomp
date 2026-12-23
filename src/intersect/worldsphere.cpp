@@ -1,9 +1,18 @@
 #include "intersect/worldsphere.h"
+#include "intersect/tree.h"
 
+bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float tolerance);
 bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,
                      t4Vector& inorm, float& param);
 
-INCLUDE_ASM("intersect/worldsphere", func_002611B0);
+INCLUDE_ASM("intersect/worldsphere", Transform__12cWorldSphereRC8t4Matrixf);
+#ifdef SKIP_ASM
+void cWorldSphere::Transform(const t4Matrix& matrix, float scale)
+{
+    cen = matrix * origCen;
+    IsTransformed = 1;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldsphere", UnTransform__12cWorldSphere);
 #ifdef SKIP_ASM
@@ -14,11 +23,61 @@ void cWorldSphere::UnTransform()
 }
 #endif
 
-INCLUDE_ASM("intersect/worldsphere", func_00261208);
+INCLUDE_ASM("intersect/worldsphere", IsTriInt__C12cWorldSphereRC8t4VectorT1T1T1R8t4VectorT5Rf);
+#ifdef SKIP_ASM
+bool cWorldSphere::IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2,
+                            const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+{
+    float dist = normal * (cen - p0);
+    if (__builtin_fabsf(dist) < rad) {
+        point = cen - normal * dist;
+        if (gIsPointInsideTri(p0, p1, p2, point, 0.0001f)) {
+            hitNormal = normal;
+            param = rad - dist;
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("intersect/worldsphere", func_00261328);
+INCLUDE_ASM("intersect/worldsphere", Is2SidedTriInt__C12cWorldSphereRC8t4VectorT1T1T1R8t4VectorT5Rf);
+#ifdef SKIP_ASM
+bool cWorldSphere::Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2,
+                                  const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+{
+    t4Vector side = normal;
+    float dist = side * (cen - p0);
+    if (__builtin_fabsf(dist) > rad) {
+        return false;
+    }
+    if (dist < 0.0f) {
+        dist = -dist;
+        side = -1.0f * side;
+    }
+    point = cen - side * dist;
+    if (gIsPointInsideTri(p0, p1, p2, point, 0.0001f)) {
+        hitNormal = side;
+        param = rad - dist;
+        return true;
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("intersect/worldsphere", func_002614A8);
+INCLUDE_ASM("intersect/worldsphere", IsSphTreeInt__C12cWorldSphereP12bxSphereTreeP8t4VectorT2Pf);
+#ifdef SKIP_ASM
+bool cWorldSphere::IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const
+{
+    t4Vector offset;
+    bool hit = tree->IsSphereCollision(cen, rad, offset, *point);
+    if (hit) {
+        *param = ~offset;
+        *hitNormal = offset / *param;
+    }
+    return hit;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldsphere", IsBoxInt__C12cWorldSphereRC8t3VectorT1P8t4VectorT3Pf);
 #ifdef SKIP_ASM

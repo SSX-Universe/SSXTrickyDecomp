@@ -1,6 +1,16 @@
 #include "intersect/worldline.h"
 
-INCLUDE_ASM("intersect/worldline", func_0025D948);
+bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float tolerance);
+
+INCLUDE_ASM("intersect/worldline", Transform__10cWorldLineRC8t4Matrixf);
+#ifdef SKIP_ASM
+void cWorldLine::Transform(const t4Matrix& matrix, float scale)
+{
+    p0 = matrix * origP0;
+    dp = matrix * origDp;
+    IsTransformed = 1;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldline", UnTransform__10cWorldLine);
 #ifdef SKIP_ASM
@@ -12,9 +22,36 @@ void cWorldLine::UnTransform()
 }
 #endif
 
-INCLUDE_ASM("intersect/worldline", func_0025D9E0);
+INCLUDE_ASM("intersect/worldline", IsTriInt__C10cWorldLineRC8t4VectorT1T1T1R8t4VectorT5Rf);
+#ifdef SKIP_ASM
+bool cWorldLine::IsTriInt(const t4Vector& v0, const t4Vector& v1, const t4Vector& v2,
+                          const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+{
+    float approach = dp * normal;
+    if (__builtin_fabsf(approach) < 1.0e-10f) {
+        return false;
+    }
+    param = ((v0 - p0) * normal) / approach;
+    if (param < 0.0f || param > 1.0f) {
+        return false;
+    }
+    point = p0 + dp * param;
+    hitNormal = normal;
+    return gIsPointInsideTri(v0, v1, v2, point, 0.0001f);
+}
+#endif
 
-INCLUDE_ASM("intersect/worldline", func_0025DB18);
+INCLUDE_ASM("intersect/worldline", Is2SidedTriInt__C10cWorldLineRC8t4VectorT1T1T1R8t4VectorT5Rf);
+#ifdef SKIP_ASM
+bool cWorldLine::Is2SidedTriInt(const t4Vector& v0, const t4Vector& v1, const t4Vector& v2,
+                                const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+{
+    if (dp * normal < 0.0f) {
+        return IsTriInt(v0, v1, v2, -1.0f * normal, point, hitNormal, param);
+    }
+    return IsTriInt(v0, v1, v2, normal, point, hitNormal, param);
+}
+#endif
 
 INCLUDE_ASM("intersect/worldline", IsSphTreeInt__C10cWorldLineP12bxSphereTreeP8t4VectorT2Pf);
 #ifdef SKIP_ASM
@@ -24,7 +61,70 @@ bool cWorldLine::IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hit
 }
 #endif
 
-INCLUDE_ASM("intersect/worldline", func_0025DC48);
+INCLUDE_ASM("intersect/worldline", IsBoxInt__C10cWorldLineRC8t3VectorT1P8t4VectorT3Pf);
+#ifdef SKIP_ASM
+// Slab test of the segment against the box, on one axis after another (SSX 3 names).
+bool cWorldLine::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* point, t4Vector* hitNormal,
+                          float* param) const
+{
+    const float* pMin = &bMin.Vector.X;
+    const float* pMax = &bMax.Vector.X;
+    const float* pdp = &dp.Vector.X;
+    const float* pp0 = &p0.Vector.X;
+    int nmin = -1;
+    int nmax = -1;
+    float tmin = -1.0f;
+    float tmax = 2.0f;
+    for (int i = 0; i < 3; i++, pMin++, pMax++, pdp++, pp0++) {
+        if (__builtin_fabsf(*pdp) > 1.0e-10f) {
+            float t0 = (*pMin - *pp0) / *pdp;
+            float t1 = (*pMax - *pp0) / *pdp;
+            int m = i * 2;
+            if (t1 < t0) {
+                float t = t0;
+                m++;
+                t0 = t1;
+                t1 = t;
+            }
+            if (t0 > tmin) {
+                tmin = t0;
+                nmin = m;
+            }
+            if (t1 < tmax) {
+                tmax = t1;
+                nmax = m ^ 1;
+            }
+            if (tmin > tmax) {
+                return false;
+            }
+            if (tmax < 0.0f) {
+                return false;
+            }
+            if (tmin > 1.0f) {
+                return false;
+            }
+        }
+    }
+    static const t4Vector norms[6] = {
+        t4Vector(-1.0f, 0.0f, 0.0f, 0.0f), t4Vector(1.0f, 0.0f, 0.0f, 0.0f), t4Vector(0.0f, -1.0f, 0.0f, 0.0f),
+        t4Vector(0.0f, 1.0f, 0.0f, 0.0f),  t4Vector(0.0f, 0.0f, -1.0f, 0.0f), t4Vector(0.0f, 0.0f, 1.0f, 0.0f),
+    };
+    if (tmin >= 0.0f &&
+        (tmax > 1.0f || __builtin_fabsf(tmax - idealParam) < __builtin_fabsf(tmin - idealParam))) {
+        *hitNormal = norms[nmin];
+        *point = p0 + tmin * dp;
+        *param = tmin;
+        return true;
+    }
+    if (tmax < 1.0f) {
+        *hitNormal = norms[nmax];
+        *point = p0 + tmax * dp;
+        *param = tmax;
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldline", func_0025DF50);
 

@@ -1,8 +1,15 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "intersect/worldboarder.h"
+#include "intersect/tree.h"
 
-INCLUDE_ASM("intersect/worldboarder", func_002578C0);
+INCLUDE_ASM("intersect/worldboarder", func_0025D7A8__13cWorldBoarderRC8t4Vector);
+#ifdef SKIP_ASM
+bool cWorldBoarder::func_0025D7A8(const t4Vector& vector)
+{
+    return Unknown2D0 != 0 && vector * Unknown2E0 > 0.8f;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldboarder", Transform__13cWorldBoarderRC8t4Matrixf);
 #ifdef SKIP_ASM
@@ -11,7 +18,7 @@ void cWorldBoarder::Transform(const t4Matrix& matrix, float scale)
 {
     localTree = *st;
     st = &localTree;
-    localTree.ApplyTransform(matrix, scale);
+    localTree.ApplyTransform(matrix);
     IsTransformed = 1;
 }
 #endif
@@ -25,13 +32,69 @@ void cWorldBoarder::UnTransform()
 }
 #endif
 
-INCLUDE_ASM("intersect/worldboarder", func_00257988);
+INCLUDE_ASM("intersect/worldboarder", IsTriInt__C13cWorldBoarderRC8t4VectorT1T1T1R8t4VectorT5Rf);
+#ifdef SKIP_ASM
+bool cWorldBoarder::IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2,
+                             const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+{
+    t4Vector offset;
+    bool hit;
+    if (Unknown2F0) {
+        hit = st->func_00237480(p0, p1, p2, normal, offset, point);
+    } else {
+        hit = st->IsTriCollision(p0, p1, p2, normal, offset, point);
+    }
+    if (hit) {
+        param = ~offset;
+        hitNormal = offset / param;
+    }
+    return hit;
+}
+#endif
 
-INCLUDE_ASM("intersect/worldboarder", func_00257A50);
+INCLUDE_ASM("intersect/worldboarder", Is2SidedTriInt__C13cWorldBoarderRC8t4VectorT1T1T1R8t4VectorT5Rf);
+#ifdef SKIP_ASM
+bool cWorldBoarder::Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2,
+                                   const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+{
+    t4Vector offset;
+    bool hit = st->Is2SidedTriCollision(p0, p1, p2, normal, offset, point);
+    if (hit) {
+        param = ~offset;
+        hitNormal = offset / param;
+    }
+    return hit;
+}
+#endif
 
-INCLUDE_ASM("intersect/worldboarder", func_00257AF8);
+INCLUDE_ASM("intersect/worldboarder", IsSphTreeInt__C13cWorldBoarderP12bxSphereTreeP8t4VectorT2Pf);
+#ifdef SKIP_ASM
+bool cWorldBoarder::IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const
+{
+    t4Vector offset;
+    bool hit = tree->IsRiderTreeCollision(st, offset, *point);
+    if (hit) {
+        *param = ~offset;
+        *hitNormal = offset / *param;
+    }
+    return hit;
+}
+#endif
 
-INCLUDE_ASM("intersect/worldboarder", func_00257BA8);
+INCLUDE_ASM("intersect/worldboarder", IsBoxInt__C13cWorldBoarderRC8t3VectorT1P8t4VectorT3Pf);
+#ifdef SKIP_ASM
+bool cWorldBoarder::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* point, t4Vector* hitNormal,
+                             float* param) const
+{
+    t4Vector offset;
+    bool hit = st->IsBoxCollision(bMin, bMax, offset, *point);
+    if (hit) {
+        *param = ~offset;
+        *hitNormal = offset / *param;
+    }
+    return hit;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldboarder", GetIdealParam__C13cWorldBoarder);
 #ifdef SKIP_ASM
