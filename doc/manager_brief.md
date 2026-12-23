@@ -26,7 +26,7 @@ carrying names backwards.
 | Other builds | `disc_pal/`, `disc_korea/`, `disc_demo_jampack2001/`, `disc_gc_us/`, `disc_gc_eu/`, `disc_xbox/` (all git-ignored); table in `doc/name_sources.md` |
 | Compiler and binutils | `tools/cc/ee-991111-01` (ee-gcc 2.9-991111-01) and `tools/binutils`, fetched by `./download.sh` |
 | Python | `.venv` (Python 3.14; pipenv and 3.13 aren't installed). Packages pinned from `Pipfile.lock`, except `mapfile-parser` |
-| Name evidence | `doc/name_sources.md`, `doc/evidence/*.tsv`, generators `tools/rtti_*.py` |
+| Name evidence | `doc/name_sources.md`, `doc/evidence/*.tsv`, generators `tools/rtti_*.py`. File ends: `doc/evidence/static_initialisers_ntsc.md` |
 | Ghidra server | Repository `SSX`, folder `/SSXTricky/`: seven programs, one per build. `PS2_US_SLUS-20326/SLUS_203.26` carries the decomp's names. Connection details are in `C:\Ghidra\CLIENT-SETUP.md` on the server PC |
 | SSX 3 reference | Read-only snapshot `C:\Ghidra\decomp\SSX3Decomp-origin-main` (WSL: `/mnt/c/Ghidra/decomp/SSX3Decomp-origin-main`), or GitHub. `~/ssx3` belongs to the SSX 3 manager: read it, never change it |
 | Tricky vs SSX 3 code matches | `C:\Ghidra\analysis\crossgame\` (`README.md`, `tricky_vs_ssx3_matches.tsv`): about 22% of Tricky's functions have an SSX 3 counterpart, a lower bound |
