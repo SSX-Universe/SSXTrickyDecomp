@@ -57,6 +57,7 @@ public:
     /* 0x00 */ float Unknown00;
     /* 0x04 */ char Unknown04[0x14];
     /* 0x18 */ float Unknown18;
+    /* 0x1C */ char Unknown1C[0x154]; // size from the allocations of the three nodes that hold one
 };
 
 // Keeps the rails of the loaded sections. Only what decompiled code uses is declared; the virtuals are not
