@@ -29,7 +29,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_0025FE78__FP17cObjUnknown346488P15tInstanceRecordi` | `_Unknown/tu_0025EDF0` | 97.2% | v0 and v1 swapped for the instance pointer and row stride. | Combined and separate null guards, local row index. |
 | `iSPCH_InitEventDat` | `lib/spch/spchevnt` | 70.0% | short loop delay slots | SSX 3 body |
 | `func_002BB098` | `lib/spch/spchbank` | 74.3% | short loop delay slots | SSX 3 body |
-| `func_002B4CC8__10cFE3DWTextf` | `fe/fe3dwidgets` | 9.8% | was there before; not worked on | - |
 | `SPCH_AddEventV` | `lib/spch/spchevnt` | 76.4% | register use and instruction order; not narrowed down | SSX 3 body |
 | `func_002BAC78` | `lib/spch/spchrslv` | 93.8% | register use and instruction order; not narrowed down | SSX 3 body |
 | `func_001843A8__Fv` | `main/loadscreens` | 61.2% | GCC stores zero directly. Retail moves it into a float register and uses swc1. | Direct assignment of all seven record fields. |
