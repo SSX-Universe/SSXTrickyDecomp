@@ -11,9 +11,9 @@ Snapshot as of 2026-12-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,770 | 89.14% |
-| Partial | 258 | 2.96% |
-| Not started | 689 | 7.90% |
+| Matching | 7,772 | 89.16% |
+| Partial | 261 | 2.99% |
+| Not started | 684 | 7.85% |
 | **Total** | **8,717** | |
 
 Of the matching functions, 432 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 71 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
@@ -22,11 +22,11 @@ Of the matching functions, 432 are type info: the compiler writes them from the 
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,092 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,094 matching functions written as C++ by hand.
 
 **Byte check:** 1 functions that objdiff's rules accept are counted as Partial (99.99%), because once linked they would not give retail's bytes (`tools/check_bytes.py`): `_Unknown/tu_001D9BA8` _GLOBAL_$I$D_003D0EF0.
 
-Code matched: 1,568,812 of 2,065,800 bytes (75.94%).
+Code matched: 1,569,860 of 2,065,800 bytes (75.99%).
 
 1 of 327 vtables differ from retail (`tools/check_vtables.py`; the slots are in [doc/evidence/vtables_known.tsv](doc/evidence/vtables_known.tsv)).
 
@@ -88,7 +88,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `ai/aistate` |  | 42 | 0 | 0 | 42 |
 | `_Unknown/tu_0015F060` | placeholder | 36 | 5 | 0 | 41 |
 | `_Unknown/tu_00261B38` | placeholder | 41 | 0 | 0 | 41 |
-| `ai/boarderrender` | descriptive | 39 | 1 | 7 | 47 |
+| `ai/boarderrender` | descriptive | 39 | 2 | 6 | 47 |
 | `ai/computer` |  | 40 | 0 | 2 | 42 |
 | `_Unknown/tu_002BECA0` | placeholder | 34 | 5 | 0 | 39 |
 | `_Unknown/tu_00181AD0` | placeholder | 38 | 0 | 10 | 48 |
@@ -117,13 +117,13 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_002AD250` | placeholder | 28 | 0 | 1 | 29 |
 | `ai/player` |  | 27 | 1 | 2 | 30 |
 | `object/keyframeanim` |  | 27 | 1 | 0 | 28 |
+| `_Unknown/tu_0012C0E8` | placeholder | 19 | 8 | 12 | 39 |
 | `_Unknown/tu_001731F8` | placeholder | 24 | 3 | 0 | 27 |
 | `_Unknown/tu_002B51D8` | placeholder | 27 | 0 | 1 | 28 |
 | `_Unknown/tu_0010C198` | placeholder | 25 | 1 | 5 | 31 |
 | `_Unknown/tu_001FF6F0` | placeholder | 23 | 1 | 1 | 25 |
 | `render/fogman` | descriptive | 22 | 2 | 0 | 24 |
 | `sound/monitor` |  | 24 | 0 | 0 | 24 |
-| `_Unknown/tu_0012C0E8` | placeholder | 17 | 6 | 16 | 39 |
 | `camera/camcontrol` | descriptive | 22 | 1 | 0 | 23 |
 | `main/loadscreens` |  | 20 | 3 | 2 | 25 |
 | `realcore/file/cmn/hlsfile` |  | 23 | 0 | 0 | 23 |
@@ -939,7 +939,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_0012C0E8` (placeholder)
 
-17 matching, 6 partial, 16 not started (39 total)
+19 matching, 8 partial, 12 not started (39 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -953,8 +953,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAIUnknown3E0PartA320::cAIUnknown3E0PartA320(void)` | Matching | 100.00% | 144 |
 | `cAIUnknown3E0PartB600::cAIUnknown3E0PartB600(void)` | Matching | 100.00% | 112 |
 | `cAIUnknown3E0PartA320::func_0012C178` | Matching | 100.00% | 24 |
+| `cAIUnknown3E0PartA320::func_0012D6C0(tBoardSprayStrip const *, int, float)` | Matching | 100.00% | 464 |
 | `cAIUnknown3E0Part99B0::func_0012DFD0` | Matching | 100.00% | 56 |
 | `cAIUnknown3E0Part99B0::func_0012E008(cBoarder *, t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 224 |
+| `cAIUnknown3E0Part99B0::func_0012E0E8(cBoarder *, float)` | Matching | 100.00% | 584 |
 | `cAIUnknown3E0Part99B0::func_0012E918` | Matching | 100.00% | 752 |
 | `cAIUnknown3E0Part0::func_0012EC98` | Matching | 100.00% | 16 |
 | `cAIUnknown3E0PartB600::func_0012F4B0` | Matching | 100.00% | 16 |
@@ -964,8 +966,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAIUnknown3E0Part99B0::func_0012E6E8(cBoarder *)` | Partial | 99.49% | 560 |
 | `cAIUnknown3E0PartB600::func_0012FB40` | Partial | 99.35% | 776 |
 | `cAIUnknown3E0Part0::func_0012F178` | Partial | 98.66% | 680 |
+| `cAIUnknown3E0Part1C20::func_00130960(tBoarderRenderVector const &, int)` | Partial | 93.06% | 568 |
 | `cAIUnknown3E0Part8020::func_00132518` | Partial | 92.75% | 160 |
 | `cAIUnknown3E0Part8020::func_001325B8(cBoarderHandler *, t4Vector const &)` | Partial | 83.94% | 144 |
+| `cAIUnknown3E0Part1C20::func_001306B0(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float, float)` | Partial | 72.93% | 688 |
 
 ### `_Unknown/tu_0013B880` (placeholder)
 
@@ -4458,7 +4462,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `ai/boarderrender` (descriptive)
 
-39 matching, 1 partial, 7 not started (47 total)
+39 matching, 2 partial, 6 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4502,6 +4506,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_001370B8()` | Matching | 100.00% | 8 |
 | `func_001370C0()` | Matching | 100.00% | 8 |
 | `cBoarderHandler::func_001364D0` | Partial | 99.03% | 1912 |
+| `cBoarderRender::update` | Partial | 81.40% | 1984 |
 
 ### `ai/cmpturn`
 

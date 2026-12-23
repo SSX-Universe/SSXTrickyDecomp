@@ -96,3 +96,10 @@ fixes:
 - intersect/bxtree probably starts at 0x2391C8;
 - ai/player may start before 0x150E38 (cUnknown150A70 is called only by cPlayer);
 - gamesock/string_ should take CString() and CString(char) at 0x2B7EF0.
+
+**Split pass 9:** four of the five borders are fixed.
+- sound/musicsys starts at 0x222F88 (tu_00222F88 merged in).
+- intersect/tree ends at 0x23B5F8, and 0x23B5F8-0x23BB70 is the new intersect/treedef (SSX 3's treedef has gIsBoxSphereInt).
+- intersect/bxtree starts at 0x2391C8. This is probable, not proved, so it has no inline-copy row.
+- gamesock/string_ takes CString() and CString(char), on class membership only.
+ai/player is unchanged: nothing marks a file end before cPlayer.

@@ -9,6 +9,28 @@ int func_002FD260(const char* text);
 #include "gamesock/string_.h"
 #endif
 
+INCLUDE_ASM("gamesock/string_", __7CString);
+#ifdef SKIP_ASM
+CString::CString()
+{
+    Data = 0;
+    Size = 0;
+    Capacity = 0;
+}
+#endif
+
+INCLUDE_ASM("gamesock/string_", __7CStringc);
+#ifdef SKIP_ASM
+CString::CString(char value)
+{
+    Data = 0;
+    Size = 0;
+    Capacity = 0;
+    func_002B8950(1);
+    Data[0] = value;
+}
+#endif
+
 INCLUDE_ASM("gamesock/string_", __7CStringPCc);
 #ifdef SKIP_ASM
 CString::CString(const char* text)
