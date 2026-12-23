@@ -303,7 +303,6 @@ list when its function matches. `python3 tools/check_func.py --unit <unit>` prin
 | `func_001CD040__14cLensFXObjNode` | `render/lightman` | 99.8% | retail's frame has 0x40 unused bytes at its bottom; the first `position` product takes its address directly; two `div.s` stay out of the delay slots | view as reference, pointer or index form; vectors as t2Vector, t3Vector, t4Vector and float arrays; order of the declarations |
 | `func_001DA5C8__13cPS2BezierManP15cPS2GraphicsMan` | `render/ps2bezierman` | 99.9% | the first loop's `second` is spilled to 0x58 in retail, 0x5C in ours | about 110: scopes and order of the declarations, the queued entry in place; getters for the counts and the flag |
 | `unknownSlot3__13cPS2FogVolumeRC8t4Matrixif` | `render/fogman` | 99.5% | `this` and the graphics manager swap s3 and s4 | 16 forms; a getter for the number of spheres |
-| `__tf10SphereTree` | `_Unknown/tu_00239960` | 93.6% | Retail has `SphereTreeBufCache` as a private base, ours as a public one. | - |
 
 ## REVISIT: $f4 float-to-int helper
 

@@ -44,7 +44,7 @@ struct tSphTreeInfo {
 };
 
 // A tree of bounding spheres. Unlike SSX 3's it has no scale. Size 0xD0.
-class SphereTree : private SphereTreeBufCache {
+class SphereTree : protected SphereTreeBufCache {
 public:
     SphereTree();
     virtual ~SphereTree();
