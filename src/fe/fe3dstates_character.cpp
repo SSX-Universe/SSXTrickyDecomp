@@ -964,6 +964,302 @@ void cFE3DStateRiderProfile::func_0027E918()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0027F600__22cFE3DStateRiderProfile);
+#ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
+// Fills the first page: fifteen lines about the rider, each a label and the rider's own text.
+void cFE3DStateRiderProfile::func_0027F600()
+{
+    cFE3DWGroup* group = Unknown4F0[0];
+    char character = *D_0032B390.func_00164318(Unknown2E);
+    cFE3DMenu* menu = new ("f3rdrBioMnu", 0) cFE3DMenu(this, group, 1, 2, 0);
+    float scale = 0.8f;
+    int first = 0;
+    switch (D_0032B390.func_00164330(character)) {
+    case 0:
+        first = 0xBAC;
+        break;
+    case 1:
+        first = 0xBBB;
+        break;
+    case 2:
+        first = 0xBCA;
+        break;
+    case 3:
+        first = 0xBD9;
+        break;
+    case 4:
+        first = 0xBE8;
+        break;
+    case 5:
+        first = 0xBF7;
+        break;
+    case 6:
+        first = 0xC06;
+        break;
+    case 7:
+        first = 0xC15;
+        break;
+    case 8:
+        first = 0xC24;
+        break;
+    case 9:
+        first = 0xC33;
+        break;
+    case 10:
+        first = 0xC42;
+        break;
+    case 11:
+        first = 0xC51;
+        break;
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x24A);
+        text->func_002B15E8(first);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x24B);
+        text->func_002B15E8(first + 1);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x24C);
+        text->func_002B15E8(first + 2);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x24D);
+        text->func_002B15E8(first + 3);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x24E);
+        text->func_002B15E8(first + 4);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x24F);
+        text->func_002B15E8(first + 5);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x250);
+        text->func_002B15E8(first + 6);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x251);
+        text->func_002B15E8(first + 7);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x252);
+        text->func_002B15E8(first + 8);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x253);
+        text->func_002B15E8(first + 9);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x254);
+        text->func_002B15E8(first + 10);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x255);
+        text->func_002B15E8(first + 11);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x256);
+        text->func_002B15E8(first + 12);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x257);
+        text->func_002B15E8(first + 13);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3drdrBioTXTNTRY", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* text = new ("f3drdrBioTxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x258);
+        text->func_002B15E8(first + 14);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(text);
+        entry->Unknown130 = 6;
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        text->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(scale);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        text->func_002B4A90(0);
+        menu->unknownSlot40(entry);
+    }
+    menu->func_0026F7B0(1);
+    menu->func_002ACB20(t4Vector(350.0f, 111.0f, 0.0f, 1.0f));
+    menu->func_0026F780(2);
+    menu->func_0026F6F0(4.0f);
+    group->func_002762E0(menu);
+    group->unknownSlot3(1);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00282D30__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
