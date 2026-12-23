@@ -838,9 +838,18 @@ void cBXAudio::func_00210C38()
 
 INCLUDE_ASM("sound/bxaudio", func_00211098__8cBXAudio);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
+// 98.7%, see doc/problematic_functions.md
 extern const char* D_00343080; // paths of sound .INF files
 extern const char* D_00343084;
+
+// Descriptive name.
+static inline char toUpper(char c)
+{
+    if (c >= 'a' && c <= 'z') {
+        return c - 0x20;
+    }
+    return c;
+}
 
 // Sets a course's sound up: its volume levels, the riders' speech and the announcer, the music, the banks its section
 // of the bank list names and the crowd.
@@ -853,8 +862,7 @@ void cBXAudio::func_00211098()
     libc__strcpy_newlib_(track, func_00186350(&D_00337C58->Unknown64, D_00337C58->Unknown730->Unknown10));
     int i;
     for (i = 0; track[i]; i++) {
-        int c = track[i]; // to upper case
-        track[i] = static_cast<unsigned int>(c - 'a') < 26 ? c - 0x20 : c;
+        track[i] = toUpper(track[i]);
     }
     FileParser levels(D_00343070, 0x10);
     func_0021CA20(&levels, "IGLEVELSCALING", track);
