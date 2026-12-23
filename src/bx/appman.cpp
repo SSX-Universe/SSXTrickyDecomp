@@ -2,7 +2,17 @@
 #include "bx/appman.h"
 #include "realmem.h"
 #include "file_stubs.h"
+#include "bigfile.h"
+#include "dmachan.h"
+#include "filesys.h"
+#include "stdio.h"
+#include "ai/ai.h"
+#include "ai/animbank.h"
+#include "main/gamedata.h"
 #include "main/loadmodules.h"
+#include "render/lightman.h"
+#include "sound/bxaudio.h"
+#include "sound/icepick/worldtriggermanager.h"
 #include "fe/fe3dscene.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
@@ -11,6 +21,27 @@
 
 void func_002CED00(int);
 int func_002FD260(const char* text);
+void func_0017C1D0(void* text);
+void func_0023BE28();
+void func_0017BDF0();
+cLightMan* func_001DB9F0(); // makes the PS2 light manager
+
+// The object at D_00346480 (unnamed class).
+class cUnknown346480 {
+public:
+    void func_002575B8();
+    int init(); // descriptive name
+
+    /* 0x0 */ void* Channel; // descriptive name: the registers of DMA channel 0 (VIF0)
+};
+extern cUnknown346480 D_00346480;
+
+inline int cUnknown346480::init()
+{
+    Channel = sceDmaGetChan(0);
+    func_002575B8();
+    return 1;
+}
 
 INCLUDE_ASM("bx/appman", __12cApplicationP13cExecutionMan);
 #ifdef SKIP_ASM
@@ -72,7 +103,32 @@ float cApplication::func_0017B970()
 
 INCLUDE_ASM("bx/appman", func_0017B980__12cApplicationf);
 
-INCLUDE_ASM("bx/appman", cApplication__Init);
+INCLUDE_ASM("bx/appman", Init__12cApplicationiPPc);
+#ifdef SKIP_ASM
+// 97.7%, see doc/problematic_functions.md
+// Makes the managers that live as long as the application, then loads the text, the sound and the triggers.
+void cApplication::Init(int, char**)
+{
+    func_0017BDF0();
+    D_00346480.init();
+    Unknown724 = cGraphicsMan::construct();
+    Unknown724->Init();
+    Unknown72C = new ("Transition Man", 0) cAIUnknown72C;
+    func_001DB9F0();
+    Unknown728 = new ("shpMngr", 0) cAIUnknown728;
+    debug_printf("Renderer initialised\n");
+    func_002CED00(0);
+    InitLocale();
+    Unknown738 = 0;
+    AlsoInitLocale_(0);
+    D_0032B390.func_001617A0();
+    SSXAUDIO_Init(D_0032B390.Options.Unknown1668);
+    WORLDTRIGGERMANAGER_Init();
+    D_0032B390.func_00161928();
+    D_0032B390.func_00161A98();
+    Unknown73C = 0;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", cApplication__CreateModule);
 
@@ -80,9 +136,66 @@ void func_0017BDF0()
 {
 }
 
-INCLUDE_ASM("bx/appman", cApplication__InitOnce);
+INCLUDE_ASM("bx/appman", InitOnce__12cApplication);
+#ifdef SKIP_ASM
+extern int D_003BB978; // REAL's default memory class
 
-INCLUDE_ASM("bx/appman", cApplication__Purge);
+// Opens the big files that are on the disc and fills the list of models.
+void cApplication::InitOnce()
+{
+    func_0023BE28();
+    int memClass = D_003BB978;
+    D_003BB978 = 0;
+    if (func_002C7E38("data/audio/speech.big")) {
+        func_002C8F50("data/audio/speech.big", 0, 100, &Unknown4C);
+    }
+    if (func_002C7E38("data/audio/audio.big")) {
+        func_002C8F50("data/audio/audio.big", 0, 100, &Unknown44);
+    }
+    func_002C8F50("data/char/mdlps2.big", 0, 100, &Unknown38);
+    func_002C8F50("data/char/brdps2.big", 0, 100, &Unknown3C);
+    func_002C8F50("data/char/anm.big", 0, 100, &Unknown34);
+    func_002C8F50("data/char/texps2.big", 0, 100, &Unknown40);
+    if (func_002C7E38("data/audio/music.big")) {
+        func_002C8F50("data/audio/music.big", 0, 100, &Unknown48);
+    }
+    Unknown730 = 0;
+    D_003BB978 = memClass;
+    Unknown64.func_00186268();
+    sprintf(Unknown740, "ALPHA CDROM %s %s", "Oct  8 2001", "16:14:24");
+}
+#endif
+
+INCLUDE_ASM("bx/appman", Purge__12cApplication);
+#ifdef SKIP_ASM
+void cApplication::Purge()
+{
+    debug_printf("cApplication::Purge\n");
+    delete reinterpret_cast<cUnknown19C788*>(Unknown60);
+    delete reinterpret_cast<cUnknown19C788*>(Unknown5C);
+    func_002C8FC0(Unknown34, 100);
+    func_002C8FC0(Unknown38, 100);
+    func_002C8FC0(Unknown3C, 100);
+    func_002C8FC0(Unknown40, 100);
+    if (Unknown4C) {
+        func_002C8FC0(Unknown4C, 100);
+    }
+    if (Unknown48) {
+        func_002C8FC0(Unknown48, 100);
+    }
+    if (Unknown44) {
+        func_002C8FC0(Unknown44, 100);
+    }
+    func_0017C118();
+    D_003211A8.func_00159070();
+    D_003211A8.func_00158CC8();
+    delete Unknown728;
+    delete Unknown72C;
+    Unknown724->Purge();
+    delete Unknown724;
+    delete cLightMan::TheLightMan;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", InitLocale__12cApplication);
 #ifdef SKIP_ASM
@@ -110,9 +223,27 @@ void cApplication::func_0017C118()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", cApplication__AlsoInitLocale_);
+INCLUDE_ASM("bx/appman", AlsoInitLocale___12cApplicationi);
+#ifdef SKIP_ASM
+// Loads the text of a language (0 American, 1 British) and makes it the current one.
+void cApplication::AlsoInitLocale_(int language)
+{
+    InitLocale();
+    Unknown58 = language;
+    switch (language) {
+    case 1:
+        func_002C82F0("data/lang/british.loc", Unknown50, Unknown54);
+        break;
+    case 0:
+        func_002C82F0("data/lang/american.loc", Unknown50, Unknown54);
+        break;
+    }
+    func_0017C1D0(Unknown50);
+    D_0032B390.Options.Unknown16B8 = language;
+}
+#endif
 
-void func_0017C1D0()
+void func_0017C1D0(void*)
 {
 }
 

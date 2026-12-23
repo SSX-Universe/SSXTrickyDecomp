@@ -4,6 +4,7 @@
 #include "common.h"
 #include "input/padcache.h"
 #include "_Unknown/tu_0023B520.h"
+#include "ui/overlayrecord.h"
 
 class cPS2GraphicsMan;
 class cAIUnknown72C;
@@ -35,22 +36,17 @@ public:
 const char* func_00186350(cAIUnknown64* list, int index);
 
 // What the application keeps at 0x728 (unnamed). Size 0x1614.
-struct tAIUnknown728Entry {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ float Unknown04;
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ float Unknown0C;
-    /* 0x10 */ float Unknown10;
-    /* 0x14 */ float Unknown14;
-    /* 0x18 */ float Unknown18;
-};
 class cAIUnknown728 {
 public:
+    cAIUnknown728() : Unknown0004(0)
+    {
+        Unknown1610 = 0;
+    }
     ~cAIUnknown728() {}
 
     /* 0x0000 */ char Unknown0000[0x4];
     /* 0x0004 */ int Unknown0004;
-    /* 0x0008 */ tAIUnknown728Entry Unknown0008[200];
+    /* 0x0008 */ tOverlayRecord Unknown0008[200];
     /* 0x15E8 */ char Unknown15E8[0x28];
     /* 0x1610 */ int Unknown1610;
 };
