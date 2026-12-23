@@ -812,6 +812,267 @@ void cFE3DStateTrickBook::func_0027A4A8(int count)
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__19cFE3DStateTrickBook);
+#ifdef SKIP_ASM
+// 98.6%, see doc/problematic_functions.md
+void cFE3DStateTrickBook::func_00276460()
+{
+    static const int titles[6] = { 0xDFB, 0xDFC, 0xDFD, 0xDFE, 0xDFF, 0xE00 }; // string ids of the menu's entries
+    func_00274208(105.0f, 0xDB0, 0x800E);
+    setTrickBookKeys(Unknown3C);
+    func_002718F0(0x800A);
+    Unknown18 = 0;
+    int character = *D_0032B390.func_00164318(Unknown2E); // the rider's character number
+    cFE3DMenu* menu = Unknown3C; // the state's menu
+    for (int i = 0; i < 6; i++) {
+        cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
+        item->func_002B4A80(D_003AE520);
+        item->func_002B15E8(titles[i]);
+        item->ID = i;
+        menu->unknownSlot40(item);
+    }
+
+    cFE3DIcon* shade = new ("f3icnblackcirc", 0) cFE3DIcon(this, 0);
+    shade->unknownSlot9(tVec4F(1.0f, 1.1137f, 0.8627f, 0.0f));
+    shade->func_002AD7E8(640.0f, 480.0f, 0.0f, 0.0f);
+    shade->func_002ACB20(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    func_002763F0(shade);
+    cFE3DTiledIcon* tile = new ("f3tileiconTB", 0) cFE3DTiledIcon(this, 0);
+    tile->Unknown70 = 1;
+    tile->unknownSlot9(tVec4F(0.3921f, 1.0f, 1.0f, 1.0f));
+    tile->Unknown110 = 0x3C;
+    tile->func_002B3F40(6.0f, 1.0f);
+    tile->func_002AD7E8(640.0f, 80.0f, 0.0f, 0.0f);
+    tile->func_002ACB20(t4Vector(0.0f, 320.0f, 0.0f, 1.0f));
+    tile->Unknown114 = 4;
+    func_002763F0(tile);
+    cFE3DIcon* portrait = new ("f3icnchar", 0) cFE3DIcon(this, 0);
+    portrait->unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
+    portrait->Unknown70 = 2;
+    portrait->func_002AD7E8(195.0f, 195.0f, 0.0f, 0.0f);
+    portrait->func_002ACB20(t4Vector(0.0f, 150.0f, 0.0f, 1.0f));
+    {
+        t4Vector from(1.0f, 0.5f, 0.5f, 0.8f); // the tween's first value
+        t4Vector to(1.0f, 1.0f, 1.0f, 1.0f);   // and its last
+        portrait->func_002AC348(5, from);
+        portrait->func_002AC3B0(5, to, D_00348020, 2);
+    }
+    portrait->unknownSlot31(1);
+    portrait->unknownSlot3(1);
+    Unknown110 = portrait;
+    portrait->Unknown110 = -5;
+    func_002763F0(portrait);
+
+    cFE3DWSingleLineText* name = new ("f3plrname", 0) cFE3DWSingleLineText(this, 0, D_00337C58->Unknown5C);
+    name->Unknown118 = 1.0f;
+    name->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    name->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    name->Unknown70 = 3;
+    int rider = D_0032B390.func_00164330(character); // the rider's entry in the rider table
+    name->func_002B1638(D_00331EA8[rider].Unknown04);
+    {
+        t4Vector iconSize;
+        t4Vector nameSize;
+        Unknown110->unknownSlot37(&iconSize);
+        name->unknownSlot37(&nameSize);
+        name->func_002ACB20(t4Vector(
+            (iconSize.Vector.X - nameSize.Vector.X) * 0.5f + Unknown110->Unknown80.Vector.X, 105.0f, 0.0f, 1.0f));
+    }
+    func_002763F0(name);
+    float gridWidth = func_002759C8(0x2B)->ScaleX;
+    float gridHeight = func_002759C8(0x2B)->ScaleY;
+    cFE3DIcon* grid = new ("f3icngrd", 0) cFE3DIcon(this, 0);
+    grid->Unknown110 = 0x2B;
+    Unknown100 = grid;
+    Unknown100->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown100->Unknown70 = 2;
+    Unknown100->func_002AD7E8(gridWidth, gridHeight, 0.0f, 0.0f);
+    Unknown100->func_002ACB20(t4Vector(480.0f, 105.0f, 0.0f, 1.0f));
+    func_002763F0(Unknown100);
+
+    cFE3DWText* trickName = new ("f3trickname", 0) cFE3DWText(this, 0, D_00337C58->Unknown60);
+    Unknown10C = trickName;
+    Unknown10C->func_002AD7E8(150.0f, 175.0f, 0.0f, 0.0f);
+    Unknown10C->func_002ACB20(t4Vector(460.0f, 142.0f, 0.0f, 1.0f));
+    Unknown10C->Unknown70 = 2;
+    Unknown10C->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    static_cast<cFE3DWText*>(Unknown10C)->func_002B4CC8(0.85f);
+    static_cast<cFE3DWText*>(Unknown10C)->func_002B4EA8(0);
+    static_cast<cFE3DWText*>(Unknown10C)->func_002B4DE0(1);
+    func_002763F0(Unknown10C);
+    UnknownFC = new ("f3icnTRICK", 0) cFE3DIcon(this, 0);
+    UnknownFC->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    UnknownFC->Unknown70 = 4;
+    UnknownFC->func_002AD7E8(257.0f, 158.0f, 0.0f, 0.0f);
+    UnknownFC->func_002ACB20(t4Vector(320.0f, 205.0f, 0.0f, 1.0f));
+    UnknownFC->Unknown114 = 0x60;
+    func_002763F0(UnknownFC);
+
+    float frameHeight = func_002759C8(0x29)->ScaleY * 0.5f;
+    cFE3DIcon* icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
+    icon->Unknown70 = 5;
+    icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->Unknown110 = 0x29;
+    icon->func_002AD7E8(128.5f, frameHeight, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(191.5f, 126.0f, 0.0f, 1.0f));
+    icon->Unknown114 = 5;
+    func_002763F0(icon);
+    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
+    icon->Unknown70 = 5;
+    icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->Unknown110 = 0x29;
+    icon->func_002AD7E8(128.5f, frameHeight, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(320.0f, 126.0f, 0.0f, 1.0f));
+    icon->Unknown114 = 4;
+    func_002763F0(icon);
+    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
+    icon->Unknown70 = 5;
+    icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->Unknown110 = 0x29;
+    icon->func_002AD7E8(79.0f, frameHeight, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(448.5f, 126.0f, 0.0f, 1.0f));
+    icon->Unknown114 = 0x12;
+    func_002763F0(icon);
+    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
+    icon->Unknown70 = 5;
+    icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->Unknown110 = 0x29;
+    icon->func_002AD7E8(79.0f, frameHeight, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(448.5f, 205.0f, 0.0f, 1.0f));
+    icon->Unknown114 = 0x13;
+    func_002763F0(icon);
+    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
+    icon->Unknown70 = 5;
+    icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->Unknown110 = 0x29;
+    icon->func_002AD7E8(128.5f, frameHeight, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(320.0f, 284.0f, 0.0f, 1.0f));
+    icon->Unknown114 = 2;
+    func_002763F0(icon);
+    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
+    icon->Unknown70 = 5;
+    icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->Unknown110 = 0x29;
+    icon->func_002AD7E8(128.5f, frameHeight, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(191.5f, 284.0f, 0.0f, 1.0f));
+    icon->Unknown114 = 3;
+    func_002763F0(icon);
+    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
+    icon->Unknown70 = 5;
+    icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->Unknown110 = 0x29;
+    icon->func_002AD7E8(79.0f, frameHeight, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(191.5f, 205.0f, 0.0f, 1.0f));
+    icon->Unknown114 = 0x19;
+    func_002763F0(icon);
+    icon = new ("f3dframe", 0) cFE3DIcon(this, 0);
+    icon->Unknown70 = 5;
+    icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->Unknown110 = 0x29;
+    icon->func_002AD7E8(79.0f, frameHeight, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(191.5f, 126.0f, 0.0f, 1.0f));
+    icon->Unknown114 = 0x18;
+    func_002763F0(icon);
+    cFE3DWGroup* group = new ("f3wgrpTricks", 0) cFE3DWGroup(this, 0);
+    group->Unknown70 = 3;
+    float barHeight = func_002759C8(0x29)->ScaleY;
+    icon = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
+    icon->Unknown110 = 0x29;
+    icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->func_002AD7E8(320.0f, barHeight, 0.0f, 0.0f);
+    icon->Unknown114 = 1;
+    icon->func_002ACB20(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    group->func_002762E0(icon);
+    icon = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
+    icon->Unknown110 = 0x29;
+    icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->func_002AD7E8(320.0f, barHeight, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(320.0f, 0.0f, 0.0f, 1.0f));
+    group->func_002762E0(icon);
+    icon = new ("f3icnblackcirc", 0) cFE3DIcon(this, group);
+    icon->Unknown110 = -5;
+    icon->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    icon->func_002AD7E8(640.0f, 165.0f, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(0.0f, barHeight, 0.0f, 1.0f));
+    group->func_002762E0(icon);
+
+    cFE3DWList* list = new ("f3wlstTricks", 0) cFE3DWList(this, group, 2, 0, 0, 1);
+    setTrickBookKeys(list);
+    list->unknownSlot44();
+    list->func_002B6818(3);
+    list->Unknown15C = 9.0f;
+    list->func_002ACB20(t4Vector(68.0f, 10.0f, 0.0f, 1.0f));
+    list->Unknown158 = 0;
+    list->unknownSlot29(0);
+    list->Unknown70 = 1;
+    static_cast<cFE3DWidget*>(list->Unknown148)->func_002AD7E8(30.000002f, 40.0f, 0.0f, 0.0f);
+    static_cast<cFE3DWidget*>(list->Unknown14C)->func_002AD7E8(30.000002f, 40.0f, 0.0f, 0.0f);
+    list->Unknown148->func_002ACB20(t4Vector(29.0f, 15.0f, 0.0f, 1.0f));
+    list->Unknown14C->func_002ACB20(t4Vector(563.0f, 15.0f, 0.0f, 1.0f));
+    list->Unknown144 = 1;
+    for (int i = 0; i < 5; i++) {
+        cFE3DIcon* entry = new ("f3icnTrick", 0) cFE3DIcon(this, list);
+        entry->func_002AD7E8(90.0f, 50.0f, 0.0f, 0.0f);
+        entry->ID = i + 7;
+        entry->unknownSlot32(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->unknownSlot34(tVec4F(1.0f, 1.0f, 0.3f, 0.3f));
+        entry->unknownSlot35(tVec4F(1.0f, 1.0f, 0.3f, 0.3f));
+        {
+            t4Vector from(1.0f, 0.0f, 0.0f, 0.0f); // the tween's first value
+            t4Vector to(1.0f, 0.5f, 0.5f, 0.8f);   // and its last
+            entry->func_002AC348(5, from);
+            entry->func_002AC3B0(5, to, D_00348020, 1);
+        }
+        entry->unknownSlot31(1);
+        list->unknownSlot40(entry);
+    }
+    group->func_002762E0(list);
+    group->unknownSlot3(1);
+    Unknown104 = list;
+    cFE3DIcon* slider = new ("f3tbslider", 0) cFE3DIcon(this, Unknown104);
+    slider->func_002AD7E8(100.0f, 60.0f, 0.0f, 0.0f);
+    slider->Unknown70 = 2;
+    slider->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    slider->Unknown110 = 0x2E;
+    {
+        t4Vector from(1.0f, 1.0f, 1.0f, 1.0f); // the tween's first value
+        t4Vector to(1.0f, 0.953f, 0.729f, 0.106f);   // and its last
+        slider->func_002AC348(5, from);
+        slider->func_002AC3B0(5, to, 30, 2);
+    }
+    slider->unknownSlot3(1);
+    static_cast<cFE3DWList*>(Unknown104)->Unknown194 = slider;
+
+    cFE3DWBufferedSingleLineText* count = new ("f3bufsngltxt", 0)
+        cFE3DWBufferedSingleLineText(this, group, D_00337C58->Unknown5C);
+    Unknown108 = count;
+    count->func_002B1638("3 / 10 Tricks Completed");
+    Unknown108->Unknown118 = 0.7f;
+    Unknown108->unknownSlot33(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    Unknown108->unknownSlot9(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    Unknown108->Unknown70 = 4;
+    {
+        t4Vector size;
+        Unknown108->unknownSlot37(&size);
+        Unknown108->func_002ACB20(t4Vector((640.0f - size.Vector.X) * 0.5f, 65.0f, 0.0f, 1.0f));
+    }
+    static_cast<cFE3DWGroup*>(Unknown44)->func_002762E0(Unknown108);
+    UnknownF8 = group;
+    group->unknownSlot39();
+    group->func_002ACB20(t4Vector(0.0f, 305.0f, 0.0f, 1.0f));
+    func_002763F0(group);
+    Unknown60 = -1;
+    func_002742E8();
+    // the slider starts 5 up and left of the list's first entry
+    {
+        t4Vector position = static_cast<cFE3DWidget*>(Unknown104->func_0026F970(0))->Unknown80;
+        position.Vector.X -= 5.0f;
+        position.Vector.Y -= 5.0f;
+        placeThing(static_cast<cFE3DWList*>(Unknown104)->Unknown194, position);
+    }
+    func_00275468(0);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00275148__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
