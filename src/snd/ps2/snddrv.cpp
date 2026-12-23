@@ -1950,9 +1950,7 @@ int SNDPLATFORM_filterremove(int key, int order)
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "snddrv.h"
-#endif
 
 extern char D_003B9130[]; // in .sdata
 char* D_00353180 = D_003B9130;

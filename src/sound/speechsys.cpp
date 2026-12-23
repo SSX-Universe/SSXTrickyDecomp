@@ -601,9 +601,7 @@ void func_00228F48(void* block)
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "sound/speechsys.h"
-#endif
 
 extern const char D_003A0398[];
 

@@ -1571,9 +1571,7 @@ INCLUDE_ASM("ui/replayoverlay", func_001F0878);
 INCLUDE_ASM("ui/replayoverlay", func_001F08B8);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "ui/replayoverlay.h"
-#endif
 
 tUnknown33F0B0 D_0033F0B0[13] = {
     { 18.0f, 155.0f, 107 },

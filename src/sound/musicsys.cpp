@@ -1489,9 +1489,7 @@ INCLUDE_ASM("sound/musicsys", func_00225F20__FPv);
 INCLUDE_ASM("sound/musicsys", func_00225F60__FPv);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "sound/musicsys.h"
-#endif
 
 extern const char D_0039FF00[];
 extern const char D_0039FF18[];

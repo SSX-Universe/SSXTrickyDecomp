@@ -1354,9 +1354,7 @@ void PATH_fade(int tracks, int volume, int milliseconds)
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "pathi.h"
-#endif
 
 extern char D_003B8E40[];
 

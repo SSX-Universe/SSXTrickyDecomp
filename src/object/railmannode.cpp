@@ -3914,9 +3914,7 @@ INCLUDE_ASM("object/railmannode", __tf15cRigidBodyState);
 INCLUDE_ASM("object/railmannode", func_0014AA60);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "object/railmannode.h"
-#endif
 
 int D_0031D338[6] = { 0 };
 float D_0031D350[8] = { 0.0f, 0.38267f, 0.7071f, 0.92387f, 0.92387f, 0.7071f, 0.38267f, 0.0f };

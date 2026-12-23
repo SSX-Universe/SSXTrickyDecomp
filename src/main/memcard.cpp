@@ -2197,13 +2197,14 @@ void func_001D3B48(void* block)
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "render/lightman.h"
 #include "main/memcard.h"
-#endif
 
 cLightMan* cLightMan::TheLightMan = 0;
+#ifndef SKIP_ASM
+// The C++ build defines it above the functions: the static initialiser is named after it.
 bool cMCOverlayManager::mSaveInProgress = false;
+#endif
 int D_0033EFC0 = 0;
 int D_0033EFC4 = 0;
 int D_0033EFC8 = 0;

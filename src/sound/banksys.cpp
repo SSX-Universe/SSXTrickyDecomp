@@ -154,9 +154,7 @@ void func_0020D8E8(void* block)
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "sound/banksys.h"
-#endif
 
 cBankSys* D_00342C48 = 0;
 // Nothing refers to these: two curves of 128 entries.

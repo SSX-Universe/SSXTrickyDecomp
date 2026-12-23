@@ -4488,9 +4488,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001EA388);
 INCLUDE_ASM("render/ps2graphicsman", func_001EA3C8);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "render/ps2graphicsman.h"
-#endif
 
 tDisplayMode modes[1] = { { "", 512, 448, 1, 0x31, 1 } };
 int D_0033F0AC = 0;

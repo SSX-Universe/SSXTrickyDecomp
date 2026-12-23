@@ -614,9 +614,7 @@ int cBxCamera::func_00174D28(const char* from, const char* to, float amount)
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-#ifndef SKIP_ASM
 #include "camera/camera.h"
-#endif
 
 extern cBxCamera D_00335730;
 cBxCamera* D_003365F0 = &D_00335730;
