@@ -385,13 +385,15 @@ void cFE3DStateDVDContent::func_00297178()
     for (int i = 0; i < 21; i++) {
         cFE3DWSingleLineText* item;
         if (i < 11) {
-            item = new ("f3dtxtTRACK", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(left), D_00337C58->Unknown60);
+            item = new ("f3dtxtTRACK", 0)
+                cFE3DWSingleLineText(this, reinterpret_cast<int>(left), D_00337C58->Unknown60);
             item->func_002AC3B0(2, t4Vector(640.0f, 0.0f, 0.0f, 0.0f), 30, 0);
             item->unknownSlot3(0);
             item->unknownSlot31(1);
             left->unknownSlot40(item);
         } else {
-            item = new ("f3dtxtTRACK", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(right), D_00337C58->Unknown60);
+            item = new ("f3dtxtTRACK", 0)
+                cFE3DWSingleLineText(this, reinterpret_cast<int>(right), D_00337C58->Unknown60);
             item->func_002AC3B0(2, t4Vector(-640.0f, 0.0f, 0.0f, 0.0f), 30, 0);
             item->unknownSlot3(0);
             item->unknownSlot31(1);
@@ -1893,6 +1895,85 @@ cFE3DState* cFE3DStateUserName::func_002764A0()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateUserName);
+#ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
+// Builds the screen for typing a name: the heading, the letters with their highlight, and the name on its background.
+// 99.8%, see doc/problematic_functions.md
+void cFE3DStateUserName::func_00276460()
+{
+    func_00274208(300.0f, 0xDB1, 0x200A);
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
+        cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+    item->func_002B4A80(D_003AE520);
+    item->func_002B15E8(0xE1C);
+    menu->unknownSlot40(item);
+    Unknown70 = new ("f3namEntry", 0) cFE3DWNameEntry(this, 0, 14);
+    Unknown70->unknownSlot32(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown70->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown70->func_002B0428('e');
+    {
+        t4Vector size;
+        Unknown70->unknownSlot37(&size);
+        setPosition(Unknown70, (640.0f - size.Vector.X) * 0.5f, 300.0f - size.Vector.Y - 73.0f);
+    }
+    Unknown70->Unknown70 = 2;
+    Unknown70->func_002B2970(0, 12);
+    Unknown70->func_002B2970(1, 13);
+    Unknown70->func_002B2970(2, 13);
+    {
+        cFE3DIcon* icon = new ("f3namHILIGH", 0) cFE3DIcon(this, Unknown70);
+        icon->func_002AD7E8(func_002759C8(0x2A)->ScaleX * 1.1f, func_002759C8(0x2A)->ScaleY * 1.1f, 0.0f, 0.0f);
+        tVec4F colour(0.88f, 0.1f, 0.1f, 0.1f);
+        icon->func_002AC348(5, reinterpret_cast<const t4Vector&>(colour));
+        colour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        icon->func_002AC3B0(5, reinterpret_cast<const t4Vector&>(colour), 30, 2);
+        icon->unknownSlot3(1);
+        icon->func_002B43F8(0x2A);
+        icon->func_002B43F0(0x60);
+        icon->Unknown70 = -1;
+        Unknown70->func_002B2A08(icon);
+    }
+    cFE3DWGroup* group = static_cast<cFE3DWGroup*>(Unknown38);
+    Unknown74 = new ("f3usrName", 0)
+        cFE3DWSingleLineText(this, reinterpret_cast<int>(group), D_00337C58->Unknown5C);
+    Unknown74->func_002B1638(Unknown54);
+    Unknown74->func_002B4A80(0.7f);
+    Unknown74->unknownSlot9(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    Unknown74->Unknown70 = 2;
+    Unknown74->func_002B4A90(0);
+    setPosition(Unknown74, 320.0f, 100.0f);
+    group->func_002762E0(Unknown74);
+    {
+        cFE3DIcon* icon = new ("f3nameback1", 0) cFE3DIcon(this, group);
+        icon->unknownSlot9(tVec4F(0.7f, 0.4781f, 0.4781f, 0.4781f));
+        icon->func_002AD7E8(245.0f, 30.0f, 0.0f, 0.0f);
+        icon->func_002B43F0(0x20);
+        setPosition(icon, 320.0f, 94.0f);
+        icon->Unknown70 = 1;
+        group->func_002762E0(icon);
+        icon = new ("f3nameback2", 0) cFE3DIcon(this, group);
+        icon->func_002B43F8(0x2C);
+        icon->unknownSlot9(tVec4F(0.7f, 0.3f, 0.3f, 0.3f));
+        icon->func_002AD7E8(func_002759C8(0x2C)->ScaleX, 30.0f, 0.0f, 0.0f);
+        icon->func_002B43F0(8);
+        setPosition(icon, 197.5f, 94.0f);
+        icon->Unknown70 = 1;
+        group->func_002762E0(icon);
+        icon = new ("f3nameback3", 0) cFE3DIcon(this, group);
+        icon->func_002B43F8(0x2C);
+        icon->unknownSlot9(tVec4F(0.7f, 0.3f, 0.3f, 0.3f));
+        icon->func_002AD7E8(func_002759C8(0x2C)->ScaleX, 30.0f, 0.0f, 0.0f);
+        icon->func_002B43F0(1);
+        setPosition(icon, 442.5f, 94.0f);
+        icon->Unknown70 = 1;
+        group->func_002762E0(icon);
+    }
+    static_cast<cFE3DWGroup*>(Unknown38)->func_002762E0(Unknown70);
+    func_002742E8();
+    func_00275468(Unknown70);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__18cFE3DStateUserNameP10cFE3DState);
 #ifdef SKIP_ASM

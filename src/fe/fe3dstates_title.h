@@ -168,7 +168,7 @@ public:
     /* 0x68 */ int Unknown68; // the next key replaces the name
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ cFE3DWNameEntry* Unknown70;
-    /* 0x74 */ cFE3DWidget* Unknown74; // the widget that shows the name
+    /* 0x74 */ cFE3DWSingleLineText* Unknown74; // shows the name
 };
 
 class cFE3DStateVenueSel : public cFE3DState {
