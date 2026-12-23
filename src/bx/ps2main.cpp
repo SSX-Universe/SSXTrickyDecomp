@@ -8,6 +8,8 @@
 #include "eeasm.h"
 #include "filesys_internal.h"
 #include "gamesock_libc.h"
+#include "realthread.h"
+#include "realtimer.h"
 
 extern unsigned int* D_003CDD14;
 extern unsigned int* D_003CDD18;
@@ -18,46 +20,50 @@ void debug_printf(const char* format, ...);
 
 INCLUDE_ASM("bx/ps2main", callWithFpuSaved__FiPvT1);
 #ifdef SKIP_ASM
-// Eight FPU registers to or from save[i] to save[i + 7], through $2.
-#define FPR_SAVE8(i, r0, r1, r2, r3, r4, r5, r6, r7)                                                                \
-    asm volatile("mfc1 $2, $f" #r0 "\n\tsw $2, %0\n\tmfc1 $2, $f" #r1 "\n\tsw $2, %1\n\t"                           \
-                 "mfc1 $2, $f" #r2 "\n\tsw $2, %2\n\tmfc1 $2, $f" #r3 "\n\tsw $2, %3\n\t"                           \
-                 "mfc1 $2, $f" #r4 "\n\tsw $2, %4\n\tmfc1 $2, $f" #r5 "\n\tsw $2, %5\n\t"                           \
-                 "mfc1 $2, $f" #r6 "\n\tsw $2, %6\n\tmfc1 $2, $f" #r7 "\n\tsw $2, %7"                               \
-                 : "=m"(save[i]), "=m"(save[i + 1]), "=m"(save[i + 2]), "=m"(save[i + 3]), "=m"(save[i + 4]),       \
-                   "=m"(save[i + 5]), "=m"(save[i + 6]), "=m"(save[i + 7])                                          \
-                 :                                                                                                  \
-                 : "$2")
-#define FPR_LOAD8(i, r0, r1, r2, r3, r4, r5, r6, r7)                                                                \
-    asm volatile("lw $2, %0\n\tmtc1 $2, $f" #r0 "\n\tlw $2, %1\n\tmtc1 $2, $f" #r1 "\n\t"                           \
-                 "lw $2, %2\n\tmtc1 $2, $f" #r2 "\n\tlw $2, %3\n\tmtc1 $2, $f" #r3 "\n\t"                           \
-                 "lw $2, %4\n\tmtc1 $2, $f" #r4 "\n\tlw $2, %5\n\tmtc1 $2, $f" #r5 "\n\t"                           \
-                 "lw $2, %6\n\tmtc1 $2, $f" #r6 "\n\tlw $2, %7\n\tmtc1 $2, $f" #r7                                  \
-                 :                                                                                                  \
-                 : "m"(save[i]), "m"(save[i + 1]), "m"(save[i + 2]), "m"(save[i + 3]), "m"(save[i + 4]),            \
-                   "m"(save[i + 5]), "m"(save[i + 6]), "m"(save[i + 7])                                             \
-                 : "$2")
+// One FPU register to or from an operand, through $2, and the operands for eight of them.
+#define FPR_SAVE(reg, operand) "mfc1 $2, $f" #reg "\n\tsw $2, %" #operand "\n\t"
+#define FPR_LOAD(reg, operand) "lw $2, %" #operand "\n\tmtc1 $2, $f" #reg "\n\t"
+#define FPR_SLOTS(c, i)                                                                                             \
+    c(save[i]), c(save[i + 1]), c(save[i + 2]), c(save[i + 3]), c(save[i + 4]), c(save[i + 5]), c(save[i + 6]),     \
+        c(save[i + 7])
 
 // The interrupt handler that the execution manager installs: calls arg with the cause, keeping the FPU registers (the
 // form is the SSX 3 decomp's; see doc/evidence/handwritten_asm.tsv for the hand-written part).
 int callWithFpuSaved(int cause, void* arg, void* addr)
 {
     int save[32];
-    FPR_SAVE8(0, 0, 1, 2, 3, 4, 5, 6, 7);
-    FPR_SAVE8(8, 8, 9, 10, 11, 12, 13, 14, 15);
-    FPR_SAVE8(16, 16, 17, 18, 19, 20, 21, 22, 23);
-    FPR_SAVE8(24, 24, 25, 26, 27, 28, 29, 30, 31);
+    asm volatile(FPR_SAVE(0, 0) FPR_SAVE(1, 1) FPR_SAVE(2, 2) FPR_SAVE(3, 3)
+                 FPR_SAVE(4, 4) FPR_SAVE(5, 5) FPR_SAVE(6, 6) FPR_SAVE(7, 7)
+                 : FPR_SLOTS("=m", 0) : : "$2");
+    asm volatile(FPR_SAVE(8, 0) FPR_SAVE(9, 1) FPR_SAVE(10, 2) FPR_SAVE(11, 3)
+                 FPR_SAVE(12, 4) FPR_SAVE(13, 5) FPR_SAVE(14, 6) FPR_SAVE(15, 7)
+                 : FPR_SLOTS("=m", 8) : : "$2");
+    asm volatile(FPR_SAVE(16, 0) FPR_SAVE(17, 1) FPR_SAVE(18, 2) FPR_SAVE(19, 3)
+                 FPR_SAVE(20, 4) FPR_SAVE(21, 5) FPR_SAVE(22, 6) FPR_SAVE(23, 7)
+                 : FPR_SLOTS("=m", 16) : : "$2");
+    asm volatile(FPR_SAVE(24, 0) FPR_SAVE(25, 1) FPR_SAVE(26, 2) FPR_SAVE(27, 3)
+                 FPR_SAVE(28, 4) FPR_SAVE(29, 5) FPR_SAVE(30, 6) FPR_SAVE(31, 7)
+                 : FPR_SLOTS("=m", 24) : : "$2");
     reinterpret_cast<void (*)(int)>(reinterpret_cast<unsigned int>(arg))(cause);
-    FPR_LOAD8(0, 0, 1, 2, 3, 4, 5, 6, 7);
-    FPR_LOAD8(8, 8, 9, 10, 11, 12, 13, 14, 15);
-    FPR_LOAD8(16, 16, 17, 18, 19, 20, 21, 22, 23);
-    FPR_LOAD8(24, 24, 25, 26, 27, 28, 29, 30, 31);
+    asm volatile(FPR_LOAD(0, 0) FPR_LOAD(1, 1) FPR_LOAD(2, 2) FPR_LOAD(3, 3)
+                 FPR_LOAD(4, 4) FPR_LOAD(5, 5) FPR_LOAD(6, 6) FPR_LOAD(7, 7)
+                 : : FPR_SLOTS("m", 0) : "$2");
+    asm volatile(FPR_LOAD(8, 0) FPR_LOAD(9, 1) FPR_LOAD(10, 2) FPR_LOAD(11, 3)
+                 FPR_LOAD(12, 4) FPR_LOAD(13, 5) FPR_LOAD(14, 6) FPR_LOAD(15, 7)
+                 : : FPR_SLOTS("m", 8) : "$2");
+    asm volatile(FPR_LOAD(16, 0) FPR_LOAD(17, 1) FPR_LOAD(18, 2) FPR_LOAD(19, 3)
+                 FPR_LOAD(20, 4) FPR_LOAD(21, 5) FPR_LOAD(22, 6) FPR_LOAD(23, 7)
+                 : : FPR_SLOTS("m", 16) : "$2");
+    asm volatile(FPR_LOAD(24, 0) FPR_LOAD(25, 1) FPR_LOAD(26, 2) FPR_LOAD(27, 3)
+                 FPR_LOAD(28, 4) FPR_LOAD(29, 5) FPR_LOAD(30, 6) FPR_LOAD(31, 7)
+                 : : FPR_SLOTS("m", 24) : "$2");
     EE_SYNC();
     EE_EI();
     return 1;
 }
-#undef FPR_SAVE8
-#undef FPR_LOAD8
+#undef FPR_SAVE
+#undef FPR_LOAD
+#undef FPR_SLOTS
 #endif
 
 INCLUDE_ASM("bx/ps2main", _$_16cPS2ExecutionMan);
@@ -206,7 +212,12 @@ void func_00182728()
 
 INCLUDE_ASM("bx/ps2main", bxInit__Fv);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
+// Descriptive name: a clock field's value.
+static inline int fromBCD(unsigned char value)
+{
+    return (value & 0xF) + (value >> 4) * 10;
+}
+
 void bxInit()
 {
     func_00309088(0);
@@ -245,32 +256,29 @@ void bxInit()
 
     sceCdCLOCK clock;
     sceCdReadClock(&clock);
-    BXsrand(reinterpret_cast<unsigned int*>(&clock)[0] ^ (reinterpret_cast<unsigned int*>(&clock)[1] << 3));
-    debug_printf("Execution time: %02d/%02d/%02d %02d:%02d:%02d\n",
-                 (clock.day & 0xF) + (clock.day >> 4) * 10,
-                 (clock.month & 0xF) + (clock.month >> 4) * 10,
-                 (clock.year & 0xF) + (clock.year >> 4) * 10,
-                 (clock.hour & 0xF) + (clock.hour >> 4) * 10,
-                 (clock.minute & 0xF) + (clock.minute >> 4) * 10,
-                 (clock.second & 0xF) + (clock.second >> 4) * 10);
-    THREAD_init(0);
+    const unsigned int* words = reinterpret_cast<const unsigned int*>(&clock);
+    BXsrand(words[0] ^ (words[1] << 3));
+    debug_printf("Execution time: %02d/%02d/%02d %02d:%02d:%02d\n", fromBCD(clock.day), fromBCD(clock.month),
+                 fromBCD(clock.year), fromBCD(clock.hour), fromBCD(clock.minute), fromBCD(clock.second));
 
-    // The heap starts 0x800 bytes above where malloc's own begins.
-    void* mallocHeap = libc__malloc(0x400);
-    libc__free(mallocHeap);
-    int heapStart = ((reinterpret_cast<int>(mallocHeap) + 0x3F) & -0x40) + 0x800;
-    int heapSize = reinterpret_cast<int>(EndOfHeap()) - heapStart;
-    int heapEnd = heapStart + heapSize;
-    debug_printf("Memory start/size: %p/%d\n", heapStart, heapSize);
-    for (unsigned int* p = reinterpret_cast<unsigned int*>(heapStart); p < reinterpret_cast<unsigned int*>(heapEnd); p++) {
+    THREAD_init(0);
+    // The memory after the C library's heap is the game's.
+    char* heap = static_cast<char*>(libc__malloc(0x400));
+    libc__free(heap);
+    char* memory = reinterpret_cast<char*>((reinterpret_cast<int>(heap) + 0x3F) & ~0x3F) + 0x800;
+    int size = static_cast<char*>(EndOfHeap()) - memory;
+    debug_printf("Memory start/size: %p/%d\n", memory, size);
+    char* end = memory + size;
+    for (unsigned int* p = reinterpret_cast<unsigned int*>(memory); p < reinterpret_cast<unsigned int*>(end); p++) {
         *p = 0xDEAFC0DE;
     }
-    func_002CD798(reinterpret_cast<void*>(heapStart), heapSize);
-    func_00182680(reinterpret_cast<unsigned int*>(heapStart), static_cast<unsigned int*>(mallocHeap),
-                  reinterpret_cast<unsigned int*>(heapEnd));
-    REAL__inittimer(0x3C);
+    func_002CD798(memory, size);
+    func_00182680(reinterpret_cast<unsigned int*>(memory), reinterpret_cast<unsigned int*>(heap),
+                  reinterpret_cast<unsigned int*>(end));
+
+    REAL__inittimer(60);
     D_00349D40.MediaMode = 2;
-    FILESYS_init(0x30, 0x1F4, 0x20);
+    FILESYS_init(0x30, 500, 0x20);
     ASYNCFILE_init(0x10, 0);
     FILESYS_setcurrentpath("cd:");
 }

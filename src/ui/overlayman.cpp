@@ -4340,7 +4340,7 @@ void cUnlockedOverlay::func_001C0058()
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     for (int row = 0; row < cResultsOverlay::Unknown04; row++) {
         if (D_003385C0[0][row]) {
-            typed.func_0019DF90(0, D_003385C0[0][row], 0.85f, D_00338598[0], D_00338550[row], Unknown94.func_001F1448(row + 1), 1, 1);
+            typed.func_0019DF90(0, 0.85f, D_00338598[0], D_00338550[row], D_003385C0[0][row], Unknown94.func_001F1448(row + 1), 1, 1);
         }
     }
     if (Unknown1A8 || Unknown1AC) {

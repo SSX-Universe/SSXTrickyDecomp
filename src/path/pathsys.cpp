@@ -6,17 +6,6 @@
 extern tPathEventNode* D_00337EF0[];
 extern const int D_00337E70[0x20]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
 
-// SSX 3 name: x limited to between low and high.
-inline float bracket(float low, float x, float high)
-{
-    if (x < low) {
-        x = low;
-    } else if (high < x) {
-        x = high;
-    }
-    return x;
-}
-
 INCLUDE_ASM("path/pathsys", initPath__5cPathPc);
 #ifdef SKIP_ASM
 // The data starts with a list of extra blocks (type, size, contents), then the counts, the start point and

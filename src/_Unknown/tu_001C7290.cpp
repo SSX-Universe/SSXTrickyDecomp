@@ -1,4 +1,5 @@
 #include "common.h"
+#include "main/game.h"
 #include "ai/ai.h"
 #include "bx/appman.h"
 #include "bx/bxobjnode.h"
@@ -11,10 +12,10 @@
 extern cMenuSys D_00337E08;
 extern int D_0033D7D8[13]; // the buckets that are drawn, in order
 
-INCLUDE_ASM("_Unknown/tu_001C7290", func_001C7290__FP13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_001C7290", func_001C7290__FP5cGame);
 #ifdef SKIP_ASM
 // Draws the nodes of the buckets, in the order of the table.
-void func_001C7290(cAIUnknown730* game)
+void func_001C7290(cGame* game)
 {
     for (int i = 0; i < 13; i++) {
         gBucketMan.func_0017D9D8(D_0033D7D8[i]);
@@ -32,7 +33,7 @@ static inline float clamp(float value, float low, float high)
 
 // Draws the game: each view, then the menu, the lessons and the overlays over the whole screen.
 // 99.99%: retail keeps the address of the view and we that of its member at 0x20, for the two values of the perspective.
-void func_001C72E8(cAIUnknown730* game)
+void func_001C72E8(cGame* game)
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     if (game->Unknown70 < 0.0f) {
