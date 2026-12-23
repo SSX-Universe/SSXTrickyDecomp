@@ -59,13 +59,6 @@ static inline int calcSortZ(cPS2GraphicsMan* graphics, const t4Vector& point)
     graphics->ComputeNetMatrix();
     return vu0CalcSortZ(point, graphics->CurrentNetMatrix, graphics->SortZScale);
 }
-// Descriptive name: a matrix's position. Retail copies it twice for a view and for a volume's matrix.
-static inline t4Vector matrixPosition(const t4Matrix& m)
-{
-    t4Vector position;
-    position = static_cast<const t4Vector&>(m.Rows[3]);
-    return position;
-}
 #endif
 
 INCLUDE_ASM("render/fogman", __10cFogObjMani);
@@ -126,7 +119,7 @@ static inline tPS2TGroup* groupInView(cObjUnknown346488& course, int i)
 // temporaries are kept for the rest of the function.
 static inline t4Vector viewPosition(const t4Matrix& view)
 {
-    return -1.0f * matrixPosition(view);
+    return -1.0f * view.getOffset();
 }
 // Draws the volumes of the groups and nodes in view. Those 20,000 or more from the camera are left out, and they fade out
 // from 12,500.
@@ -300,7 +293,7 @@ void cPS2FogVolume::unknownSlot3(const t4Matrix& transform, int clip, float alph
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     graphics->ComputeNetMatrix();
-    graphics->func_001E93E8(2, calcSortZ(graphics, matrixPosition(transform)));
+    graphics->func_001E93E8(2, calcSortZ(graphics, transform.getOffset()));
     t4Matrix net = transform * graphics->ScreenNetMatrix;
     int i;
     for (i = 0; i < NumSpheres; i++) {
