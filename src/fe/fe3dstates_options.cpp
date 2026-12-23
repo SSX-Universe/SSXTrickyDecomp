@@ -350,6 +350,201 @@ void cFE3DStateOptions::func_0029FB40()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029FB70__17cFE3DStateOptions);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_0029FB70()
+{
+    cFE3DMenu* menu = Unknown7C[0].Unknown4;
+    {
+        cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+        cFE3DWList* item = new ("f3wlstSpeaker", 0) cFE3DWList(this, menu, 0, 0, 1);
+        setSideItemKeys(item);
+        entry->Unknown11C = 5;
+        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xE2);
+        entry->ID = 0;
+        entry->func_002B32A8(item);
+        item->ID = 0;
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+        cFE3DWList* item = new ("f3wlstPreset", 0) cFE3DWList(this, menu, 0, 0, 1);
+        setSideItemKeys(item);
+        entry->Unknown11C = 5;
+        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xD9);
+        entry->ID = 1;
+        entry->func_002B32A8(item);
+        item->ID = 1;
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+        cFE3DProgressBar* item = new ("f3pbarMaster", 0) cFE3DProgressBar(this, menu);
+        setSideItemKeys(item);
+        entry->Unknown11C = 5;
+        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC8);
+        entry->ID = 2;
+        entry->func_002B32A8(item);
+        item->ID = 2;
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+        cFE3DProgressBar* item = new ("f3pbarMCSpeech", 0) cFE3DProgressBar(this, menu);
+        setSideItemKeys(item);
+        entry->Unknown11C = 5;
+        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xCA);
+        entry->ID = 3;
+        entry->func_002B32A8(item);
+        item->ID = 3;
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+        cFE3DProgressBar* item = new ("f3pbarCharSpeech", 0) cFE3DProgressBar(this, menu);
+        setSideItemKeys(item);
+        entry->Unknown11C = 5;
+        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x82);
+        entry->ID = 4;
+        entry->func_002B32A8(item);
+        item->ID = 4;
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+        cFE3DProgressBar* item = new ("f3pbarMusic", 0) cFE3DProgressBar(this, menu);
+        setSideItemKeys(item);
+        entry->Unknown11C = 5;
+        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xCF);
+        entry->ID = 5;
+        entry->func_002B32A8(item);
+        item->ID = 5;
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+        cFE3DProgressBar* item = new ("f3pbarSFX", 0) cFE3DProgressBar(this, menu);
+        setSideItemKeys(item);
+        entry->Unknown11C = 5;
+        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xDF);
+        entry->ID = 6;
+        entry->func_002B32A8(item);
+        item->ID = 6;
+        menu->unknownSlot40(entry);
+    }
+    {
+        cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+        cFE3DWList* item = new ("f3wlstArcadeSFX", 0) cFE3DWList(this, menu, 0, 0, 1);
+        setSideItemKeys(item);
+        entry->Unknown11C = 5;
+        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0x7B);
+        entry->ID = 7;
+        entry->func_002B32A8(item);
+        item->ID = 7;
+        menu->unknownSlot40(entry);
+    }
+    cFE3DWTextEntry* done = new ("f3optdone", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+    static_cast<cFE3DWSingleLineText*>(done->Unknown110)->func_002B15E8(0xDCD);
+    done->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    done->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    done->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    done->Unknown11C = 5;
+    done->ID = 0xABCD1234;
+    menu->unknownSlot40(done);
+    cFE3DWList* list;
+    cFE3DWSingleLineText* text;
+    list = static_cast<cFE3DWList*>(getItem(&menu->List, 0));
+    list->Unknown154 = 2;
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 8;
+    text->func_002B15E8(0xCE);
+    list->unknownSlot40(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 9;
+    text->func_002B15E8(0xE4);
+    list->unknownSlot40(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 10;
+    text->func_002B15E8(0xE5);
+    list->unknownSlot40(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 11;
+    text->func_002B15E8(0xB8);
+    list->unknownSlot40(text);
+    list = static_cast<cFE3DWList*>(getItem(&menu->List, 1));
+    list->Unknown154 = 2;
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 12;
+    text->func_002B15E8(0xE6);
+    list->unknownSlot40(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 13;
+    text->func_002B15E8(0xD4);
+    list->unknownSlot40(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 14;
+    text->func_002B15E8(0xD1);
+    list->unknownSlot40(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 15;
+    text->func_002B15E8(0xE0);
+    list->unknownSlot40(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 16;
+    text->func_002B15E8(0xD0);
+    list->unknownSlot40(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 17;
+    text->func_002B15E8(0xD3);
+    list->unknownSlot40(text);
+    list = static_cast<cFE3DWList*>(getItem(&menu->List, 7));
+    list->Unknown154 = 2;
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 18;
+    text->func_002B15E8(0xD7);
+    list->unknownSlot40(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text->ID = 19;
+    text->func_002B15E8(0xD5);
+    list->unknownSlot40(text);
+    for (int i = 2; i < 7; i++) {
+        cFE3DWidget* item = getItem(&menu->List, i);
+        if (item->unknownSlot23()) {
+            cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
+            bar->Unknown150 = 1.0f;
+            bar->Unknown164 = 1.0f / 11.0f;
+            bar->unknownSlot30(0);
+            bar->unknownSlot4(1);
+            bar->func_002AD7E8(150.0f, 15.0f, 0.0f, 0.0f);
+        }
+    }
+    func_0029EF50();
+    menu->unknownSlot39();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A36E8__17cFE3DStateOptions);
 #ifdef SKIP_ASM

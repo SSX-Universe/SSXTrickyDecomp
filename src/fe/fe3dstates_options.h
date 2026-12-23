@@ -169,6 +169,24 @@ inline void setItemKeys(cFE3DWidget* item)
         menu->func_0026F9B0(2, -1);
     }
 }
+// Descriptive name: the same, and lets a list move sideways only (the sound page).
+inline void setSideItemKeys(cFE3DWidget* item)
+{
+    if (item->unknownSlot23()) {
+        cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
+        bar->Unknown174 = 0x1A;
+        bar->Unknown16C = 0x19;
+        bar->Unknown130 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->Unknown110 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->Unknown120 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    } else if (item->unknownSlot17()) {
+        cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
+        menu->Unknown154 = 2;
+        menu->func_0026F9B0(4, -1);
+        menu->func_0026F9B0(5, -1);
+        menu->func_0026F9B0(2, -1);
+    }
+}
 // Descriptive name: the widget of the entry with this id.
 inline cFE3DWidget* getItem(cList* items, int id)
 {
