@@ -966,7 +966,6 @@ void cFE3DStateRiderProfile::func_0027E918()
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0027F600__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 // Fills the first page: fifteen lines about the rider, each a label and the rider's own text.
 void cFE3DStateRiderProfile::func_0027F600()
 {
@@ -1264,7 +1263,6 @@ void cFE3DStateRiderProfile::func_0027F600()
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00282D30__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 // Fills the third page: the best times and scores on each track, and the list of ranks.
 void cFE3DStateRiderProfile::func_00282D30()
 {
@@ -1599,7 +1597,7 @@ void cFE3DStateRiderProfile::func_00284F60()
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00285230__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
+// 99.0%, see doc/problematic_functions.md
 // Fills the fourth page: the rider's bests with the track of each, and the favourite track.
 void cFE3DStateRiderProfile::func_00285230()
 {
