@@ -1,6 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "stdio.h"
+#include "render/bxps2tex.h"
+#include "ui/hudoverlay.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "_Unknown/tu_00150E38.h"
@@ -12,7 +14,6 @@
 #include "render/ps2graphicsman.h"
 #include "replay/replay.h"
 #include "sound/bxaudio.h"
-#include "ui/hudoverlay.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlayrecord.h"
 #include "ui/replayoverlay.h"
@@ -23,7 +24,6 @@ extern tHUDScale D_00338008[14];
 extern int D_003381E4;
 extern int D_0032DE98;
 extern int D_0032CA10;
-extern tHUDTable D_0033CA40[];
 extern tHUDLetter D_00338198[6];
 extern tScoreColour D_00338120[6];
 
@@ -43,6 +43,8 @@ inline cFont* cHUDOverlay::getFont()
     return D_00337C58->Unknown5C;
 }
 #endif
+
+tHUDTable D_0033CA40[3] = { { { { 0 } } } }; // the layouts of the HUD's parts
 
 INCLUDE_RODATA("ui/hudoverlay", D_0038D020);
 

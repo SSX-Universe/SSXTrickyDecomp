@@ -1,8 +1,10 @@
 #include "common.h"
+#include "dtsencoder.h"
 
 #ifdef SKIP_ASM
-#include "dtsencoder.h"
 #endif
+
+#include "snd/ps2/dtsencoder_data.inc"
 
 INCLUDE_ASM("snd/ps2/dtsencoder", SNDSYS_linkdtsencoder);
 #ifdef SKIP_ASM
