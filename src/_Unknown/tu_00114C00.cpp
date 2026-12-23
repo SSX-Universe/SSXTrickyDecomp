@@ -64,9 +64,12 @@ void cReplayEndRaceHandler::OnUpdate(cAI& ai)
 {
 }
 
+INCLUDE_ASM("_Unknown/tu_00114C00", OnGainState__21cReplayEndRaceHandlerR3cAI);
+#ifdef SKIP_ASM
 void cReplayEndRaceHandler::OnGainState(cAI& ai)
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00114C00", func_00115048);
 
@@ -78,6 +81,9 @@ void cSelectLessonHandler::OnLoseState(cAI& ai)
 {
 }
 
+INCLUDE_ASM("_Unknown/tu_00114C00", OnGainState__20cSelectLessonHandlerR3cAI);
+#ifdef SKIP_ASM
 void cSelectLessonHandler::OnGainState(cAI& ai)
 {
 }
+#endif
