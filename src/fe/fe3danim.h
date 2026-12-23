@@ -3,10 +3,12 @@
 
 #pragma interface
 
+#include "bx/bxobjnode.h"
 #include "ui/uidef.h"
 #include "math/vector.h"
 
 class cAIUnknownView;
+struct tInstanceRecord;
 
 // The front end's animation, camera and geometry things (unit `fe/fe3danim`). The class names, bases and
 // the 28 or 29 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders.
@@ -17,7 +19,13 @@ class cAIUnknownView;
 // rate is the reciprocal of the length (0xA4) in frames.
 class cFE3DAnim : public cFE3DThing {
 public:
-    cFE3DAnim();
+    cFE3DAnim()
+        : Unknown0A0(0.0f),
+          Unknown0A4(0.0f),
+          Unknown0A8(0.0f),
+          Unknown0AC(0)
+    {
+    }
     virtual ~cFE3DAnim() {}
     virtual void unknownSlot12();
 
@@ -36,8 +44,8 @@ public:
 // Moves its target between two positions. Size 0xD0.
 class cFE3DAnimTranslate : public cFE3DAnim {
 public:
-    cFE3DAnimTranslate();
-    virtual ~cFE3DAnimTranslate();
+    cFE3DAnimTranslate() {}
+    virtual ~cFE3DAnimTranslate() {}
     virtual void unknownSlot10(int value);
 
     void func_0026C668(const t4Vector& from, const t4Vector& to)
@@ -53,8 +61,8 @@ public:
 // Turns its target between two rotations. Size 0xD0.
 class cFE3DAnimRotate : public cFE3DAnim {
 public:
-    cFE3DAnimRotate();
-    virtual ~cFE3DAnimRotate();
+    cFE3DAnimRotate() {}
+    virtual ~cFE3DAnimRotate() {}
     virtual void unknownSlot10(int value);
     virtual void unknownSlot12();
 
@@ -68,12 +76,40 @@ public:
     /* 0xBC */ t3Vector Unknown0BC;
 };
 
-// What a scripted camera plays (unnamed; only the members the camera reads are declared).
-struct tFE3DCameraScript {
+// What a scripted camera asks its node to play. Size 0x14.
+struct tFE3DCameraScriptData {
+    /* 0x00 */ float Unknown00; // start frame (the node divides it by 30)
+    /* 0x04 */ float Unknown04; // end frame (negative for the end of the animation)
+    /* 0x08 */ float Unknown08; // frames per second
+    /* 0x0C */ int Unknown0C; // 1 plays it backwards
+    /* 0x10 */ const char* Name;
+};
+
+// An entry of the table of camera scripts (0x00347208). Size 0x14.
+struct tFE3DCameraScriptEntry {
+    /* 0x00 */ const char* Name;
+    /* 0x04 */ float Unknown04;
+    /* 0x08 */ float Unknown08;
+    /* 0x0C */ float Unknown0C;
+    /* 0x10 */ char Unknown10;
+};
+
+// The player part of the node a scripted camera makes (only the members the camera reads are declared).
+struct tFE3DCameraPlayer {
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ float Unknown10;
     /* 0x14 */ int Unknown14;
     /* 0x18 */ int Unknown18;
+    /* 0x1C */ char Unknown1C[0x90];
+};
+
+// The node a scripted camera plays (retail's tag is "camnode"; its vtable, 0x0036C6B0, is object/railmannode's
+// cCameraNode). Size 0xC8.
+struct tFE3DCameraScript : public tFE3DCameraPlayer, public cBxTypeObjNode {
+    tFE3DCameraScript(const int bucket, const tFE3DCameraScriptData* data);
+    void func_00148350(const tFE3DCameraScriptData* data);
+
+    /* 0xC4 */ int UnknownC4;
 };
 
 // Base of the cameras: the field of view and the near and far planes. Size 0xB0 (29 slots; slot 28 is new).
@@ -147,27 +183,20 @@ public:
     /* 0x185 */ char Unknown185;
 };
 
-// Placeholder for what a geometry thing draws (unnamed): a matrix first, then two more members.
-class tFE3DGeometryModel {
-public:
-    /* 0x00 */ char Unknown00[0xC0];
-    /* 0xC0 */ int UnknownC0;
-};
-
 // A thing that draws a model. Size 0xB0.
 class cFE3DGeometry : public cFE3DThing {
 public:
-    cFE3DGeometry();
+    cFE3DGeometry() : Unknown0A0(0) {}
     virtual ~cFE3DGeometry() {}
     virtual void unknownSlot10(int value);
 
-    /* 0xA0 */ tFE3DGeometryModel* Unknown0A0;
+    /* 0xA0 */ tInstanceRecord* Unknown0A0; // the instance it draws
 };
 
 // A geometry thing that plays a movie; 0xB0 is the stream handle (-1 when closed). Size 0xB0 or more.
 class cFE3DMovieGeometry : public cFE3DGeometry {
 public:
-    cFE3DMovieGeometry();
+    cFE3DMovieGeometry() : Unknown0B0(-1) {}
     virtual ~cFE3DMovieGeometry();
     virtual void unknownSlot10(int value);
 
