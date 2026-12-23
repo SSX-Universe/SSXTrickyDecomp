@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "main/gamedata.h"
 #include "_Unknown/tu_00167208.h"
 #endif
 

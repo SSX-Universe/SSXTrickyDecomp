@@ -1,6 +1,11 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "_Unknown/tu_0015ADA8.h"
+#include "ai/ai.h"
+#include "ai/boardersequence.h"
+#include "bx/bxutil.h"
+
+extern int D_0032B38C;
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015ADA8__FiP8cBoarder);
