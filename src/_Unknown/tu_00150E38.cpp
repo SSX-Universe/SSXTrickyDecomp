@@ -10,11 +10,28 @@ public:
     /* 0x08 */ int Unknown08;
 };
 
+// The pad rumble of a player (unnamed; SSX 3 keeps its two levels in cPlayer itself).
+class cUnknown150A70 {
+public:
+    cUnknown150A70(cPadDevice* pad);
+    void func_00150A80(const t4Vector& a, const t4Vector& b);
+    void func_00150BE8(float amount);
+    void func_00150D18();
+
+    /* 0x0 */ cPadDevice* Pad;
+    /* 0x4 */ float Unknown4; // the rumble's level
+};
+
 class cPlayer : public cBoarderHandler, public cPlayerState {
 public:
     virtual ~cPlayer();
+    virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
+    // Whether an event of the type lies on the AI path up to this far ahead of the rider.
+    bool func_00153220(int type, float distance);
+    void func_0011A798(int arg, const t4Vector& a, const t4Vector& b);
+    void func_0011A7A0(float amount);
     cUnknown193A78* func_00153538(int index);
     bool func_00153558(int index);
     void func_00153590();
@@ -25,7 +42,8 @@ public:
     cLessonRiderLink* func_00153660();
 
     /* 0x870 */ cLessonRiderLink* Unknown870;
-    /* 0x874 */ char Unknown874[8];
+    /* 0x874 */ cUnknown150A70* Unknown874;
+    /* 0x878 */ cReplayCache* ReplayCache; // SSX 3 name
     /* 0x87C */ cUnknown193118* Unknown87C;
 };
 #endif
@@ -40,13 +58,57 @@ INCLUDE_ASM("_Unknown/tu_00150E38", func_00152770);
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00153130);
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153220);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_00153220__7cPlayerif);
+#ifdef SKIP_ASM
+bool cPlayer::func_00153220(int type, float distance)
+{
+    tPathEventNode** events;
+    int typeMask = 0;
+    int count = Boarder->Unknown57A4->getEventsInRange(Boarder->Unknown340, Boarder->Unknown344 + distance, &events,
+                                                       &typeMask, 0);
+    for (int i = 0; i < count; i++) {
+        if (events[i]->Type == type) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001532C0);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_0011A798__7cPlayeriRC8t4VectorT2);
+#ifdef SKIP_ASM
+void cPlayer::func_0011A798(int arg, const t4Vector& a, const t4Vector& b)
+{
+    Boarder->cBoarder::func_0011A798();
+    cReplay* replay = D_00337C58->Unknown730->Unknown40;
+    if (!replay || !replay->isPlayback()) {
+        Unknown874->func_00150A80(a, b);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153350);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_0011A7A0__7cPlayerf);
+#ifdef SKIP_ASM
+void cPlayer::func_0011A7A0(float amount)
+{
+    cReplay* replay = D_00337C58->Unknown730->Unknown40;
+    if (!replay || !replay->isPlayback()) {
+        Unknown874->func_00150BE8(amount);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153390);
+INCLUDE_ASM("_Unknown/tu_00150E38", update__7cPlayer);
+#ifdef SKIP_ASM
+void cPlayer::update()
+{
+    Boarder->cBoarder::func_00117198();
+    cReplay* replay = D_00337C58->Unknown730->Unknown40;
+    if (!replay || !replay->isPlayback()) {
+        Unknown874->func_00150D18();
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00150E38", writeToReplayFrame__7cPlayerP14cBxReplayFrame);
 #ifdef SKIP_ASM
