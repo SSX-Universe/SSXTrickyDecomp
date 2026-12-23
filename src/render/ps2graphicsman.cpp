@@ -48,7 +48,7 @@ extern char D_130[]; // a grid mesh's first chunk
 extern char D_1E0[]; // a grid mesh's other chunks
 extern char D_5E0[]; // the menu strip
 
-// The bit pattern of a float.
+// The bit pattern of a float (SSX 3's, from fog.cpp).
 static inline int floatBits(float value)
 {
     union {
@@ -74,7 +74,7 @@ int REF_decode(const void* packed, void* dest, int flag); // EA's refpack decode
 
 void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 
-// Turns matrix by angle about axis (SSX 3's t4Matrix::rotate).
+// Descriptive name: turns matrix by angle about axis (what SSX 3's t4Matrix::rotate does).
 static inline void rotateMatrix(t4Matrix& matrix, const t4Vector& axis, float angle)
 {
     t4Matrix rotation;
@@ -1785,7 +1785,7 @@ inline void cPS2GraphicsMan::ComputeNetMatrix()
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E1730);
 
-// Clips the box through the matrix on VU0: 1 when it is outside, else 2 or 0 by the micro code's other result.
+// Descriptive name: clips the box through the matrix on VU0: 1 when it is outside, else 2 or 0 by the micro code's other result.
 static inline int clipBox(const t4Vector& min, const t4Vector& max, const t4Matrix& matrix)
 {
     int vi1;

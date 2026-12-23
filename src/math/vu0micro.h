@@ -19,7 +19,8 @@
 
 extern char D_320[]; // clips a box (vu0Micro320)
 
-// Micro subroutine 0x320: clips the box min..max through the matrix. In: vf15 = min, vf16 = max, vf10-vf13 = the rows.
+// Descriptive name. Micro subroutine 0x320 (at 0x0031CE18 in .vutext, in the program 0x0031CAC0 loads): clips the box
+// min..max through the matrix. In: vf15 = min, vf16 = max, vf10-vf13 = the rows.
 // Out: vi1 and vi2 (ClipBoundBox returns 1 when vi2 is set, else 2 when vi1 is set, else 0).
 inline void vu0Micro320(const t4Vector& min, const t4Vector& max, const t4Matrix& m, int& vi1, int& vi2)
 {
@@ -44,7 +45,7 @@ inline void vu0Micro320(const t4Vector& min, const t4Vector& max, const t4Matrix
     vi2 = out2;
 }
 
-// The point through the matrix, before the divide.
+// Descriptive name: the point through the matrix, before the divide.
 inline t4Vector vu0ProjectToClip(const t4Vector& v, const t4Matrix& m)
 {
     t4Vector result;
@@ -63,7 +64,7 @@ inline t4Vector vu0ProjectToClip(const t4Vector& v, const t4Matrix& m)
     return result;
 }
 
-// The point through the matrix, divided by w, then scaled and offset to the screen.
+// Descriptive name: the point through the matrix, divided by w, then scaled and offset to the screen.
 inline t4Vector vu0ProjectToScreen(const t4Vector& v, const t4Matrix& m, const t4Vector& scale, const t4Vector& offset)
 {
     t4Vector result;
@@ -89,7 +90,8 @@ inline t4Vector vu0ProjectToScreen(const t4Vector& v, const t4Matrix& m, const t
     return result;
 }
 
-// The depth sort key of a point: its w after the matrix, times range.w, clamped to 0..range.x and made whole.
+// Descriptive name: the depth sort key of a point: its w after the matrix, times range.w, clamped to 0..range.x and
+// made whole.
 inline int vu0CalcSortZ(const t4Vector& point, const t4Matrix& m, const t4Vector& range)
 {
     int sortZ;

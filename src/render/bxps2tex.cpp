@@ -190,7 +190,8 @@ void cPS2TexMan::AddClearPacket(int textureId, const tARGB& colour, unsigned lon
     int g = EA::Math::floatToInt(colour.G * 128.0f);
     int a = EA::Math::floatToInt(colour.A * 128.0f);
     p[6] = static_cast<unsigned long>(r) | (static_cast<unsigned long>(g) << 8) |
-           (static_cast<unsigned long>(b) << 16) | (static_cast<unsigned long>(a) << 24) | (static_cast<unsigned long>(q.i) << 32);
+           (static_cast<unsigned long>(b) << 16) | (static_cast<unsigned long>(a) << 24) |
+                   (static_cast<unsigned long>(q.i) << 32);
     p[7] = static_cast<unsigned long>((0x800 - (texture->Width >> 1)) << 4) |
            (static_cast<unsigned long>((0x800 - (texture->Height >> 1)) << 4) << 16) | 0x100000000;
     p[8] = static_cast<unsigned long>(((texture->Width >> 1) + 0x801) << 4) |
@@ -217,7 +218,8 @@ void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textu
         break;
     case 19:
         if (Textures[textureId].Unknown3C) {
-            Swizzle8(Textures[textureId].Width, Textures[textureId].Height, const_cast<char*>(data), Textures[textureId].Data);
+            Swizzle8(Textures[textureId].Width, Textures[textureId].Height, const_cast<char*>(data),
+                    Textures[textureId].Data);
         } else {
             MEM_copy(Textures[textureId].Data, data, Textures[textureId].Width * Textures[textureId].Height);
         }
@@ -489,9 +491,16 @@ int cPS2TexMan::func_001C3818(int textureId, int slot, unsigned long*& packet)
         width = 64;
     }
     unsigned long* q = packet;
-    *q++ = texture->Unknown4C | (static_cast<unsigned long>(texture->Unknown40) << 2) | (static_cast<unsigned long>(1) << 5) | (static_cast<unsigned long>(5) << 6) | (static_cast<unsigned long>(texture->Unknown50) << 19) | (static_cast<unsigned long>(texture->Unknown54) << 32);
+    *q++ = texture->Unknown4C | (static_cast<unsigned long>(texture->Unknown40) << 2) |
+            (static_cast<unsigned long>(1) << 5) | (static_cast<unsigned long>(5) << 6) |
+            (static_cast<unsigned long>(texture->Unknown50) << 19) |
+            (static_cast<unsigned long>(texture->Unknown54) << 32);
     q[0] = tex1;
-    q[1] = Blocks[texture->Block].Address | (static_cast<unsigned long>(width / 64) << 14) | (static_cast<unsigned long>(texture->TexelFormat) << 20) | (static_cast<unsigned long>(texture->WidthLog2) << 26) | (static_cast<unsigned long>(texture->HeightLog2) << 30) | (static_cast<unsigned long>(1) << 34) | (static_cast<unsigned long>(palette) << 37) | (static_cast<unsigned long>(1) << 61);
+    q[1] = Blocks[texture->Block].Address | (static_cast<unsigned long>(width / 64) << 14) |
+            (static_cast<unsigned long>(texture->TexelFormat) << 20) |
+            (static_cast<unsigned long>(texture->WidthLog2) << 26) |
+            (static_cast<unsigned long>(texture->HeightLog2) << 30) | (static_cast<unsigned long>(1) << 34) |
+            (static_cast<unsigned long>(palette) << 37) | (static_cast<unsigned long>(1) << 61);
     q[2] = tex0;
     packet = q + 3;
     if (texture->Unknown40) {
@@ -539,8 +548,10 @@ void cPS2TexMan::func_001C3BA8(int textureId, int address)
         rowBlocks = 1;
     }
     int quadwords = (width * bytes * height) >> 4;
-    unsigned long bitblt = (format << 24) | ((format << 56) | ((static_cast<unsigned long>(rowBlocks) << 48) | (static_cast<unsigned long>(address) << 32)));
-    unsigned long ref = (quadwords | 0x30000000) | (static_cast<unsigned long>(reinterpret_cast<int>(texture->Data)) << 32);
+    unsigned long bitblt = (format << 24) | ((format << 56) | ((static_cast<unsigned long>(rowBlocks) << 48) |
+            (static_cast<unsigned long>(address) << 32)));
+    unsigned long ref = (quadwords | 0x30000000) |
+            (static_cast<unsigned long>(reinterpret_cast<int>(texture->Data)) << 32);
     scratchpad(0x0) = 0x10000006;
     scratchpad(0x8) = 0;
     scratchpad(0x10) = 0x1000000000000004;
@@ -609,7 +620,8 @@ void cPS2TexMan::func_001C3D88(int textureId, unsigned long*& packet, int value)
     p[4] = 0;
     p[5] = 0x1000000000000004;
     p[6] = 0xE;
-    p[7] = (static_cast<unsigned long>(format) << 24) | ((static_cast<unsigned long>(format) << 56) | ((static_cast<unsigned long>(rowBlocks) << 48) | (static_cast<unsigned long>(value) << 32)));
+    p[7] = (static_cast<unsigned long>(format) << 24) | ((static_cast<unsigned long>(format) << 56) |
+            ((static_cast<unsigned long>(rowBlocks) << 48) | (static_cast<unsigned long>(value) << 32)));
     p[8] = 0x50;
     p[9] = 0;
     p[10] = 0x51;
@@ -654,7 +666,8 @@ void cPS2TexMan::func_001C3F68(int textureId, unsigned long*& packet, int value)
     p[7] = 0;
     p[11] = 0;
     p[14] = 0;
-    p[15] = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(Textures[textureId].Palette)) << 32) | 0x30000040;
+    p[15] = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(Textures[textureId].Palette)) << 32) |
+            0x30000040;
     p[16] = 0;
     p[17] = 0x10000002;
     p[18] = 0;
@@ -838,6 +851,7 @@ void cPS2DrawStateMan::func_001C4638(int a, int b)
 
 INCLUDE_ASM("render/bxps2tex", func_001C4650__16cPS2DrawStateManPC8t4Matrix);
 #ifdef SKIP_ASM
+// SSX 3's bxps2deferman.cpp has this pair.
 static inline bool isSameVector(const t4Vector& a, const t4Vector& b)
 {
     return a.Vector.X == b.Vector.X && a.Vector.Y == b.Vector.Y && a.Vector.Z == b.Vector.Z && a.Vector.W == b.Vector.W;
@@ -863,7 +877,8 @@ void cPS2DrawStateMan::func_001C4650(const t4Matrix* matrices)
     CurrentUnknown1C = -1;
     for (int i = 0; i < NumViewStates; i++) {
         if (isSameVector(ViewStates[i].ScreenOffset, in->ScreenOffset) &&
-            isSameVector(ViewStates[i].ScreenScale, in->ScreenScale) && isSameMatrix(ViewStates[i].ViewProj, in->ViewProj) &&
+            isSameVector(ViewStates[i].ScreenScale, in->ScreenScale) &&
+            isSameMatrix(ViewStates[i].ViewProj, in->ViewProj) &&
             isSameMatrix(ViewStates[i].WorldClip, in->WorldClip)) {
             CurrentUnknown1C = i;
             break;
@@ -1138,9 +1153,13 @@ void cPS2DrawStateMan::func_001C56A8(int window, unsigned long*& packet)
     p[2] = 0x5000000300000000;
     p[3] = 0x1000000000008002;
     p[4] = 0xE;
-    p[5] = Windows[window].X | (static_cast<unsigned long>(Windows[window].X + (Windows[window].W - 1)) << 16) | (static_cast<unsigned long>(Windows[window].Y) << 32) | (static_cast<unsigned long>(Windows[window].Y + (Windows[window].H - 1)) << 48);
+    p[5] = Windows[window].X | (static_cast<unsigned long>(Windows[window].X + (Windows[window].W - 1)) << 16) |
+            (static_cast<unsigned long>(Windows[window].Y) << 32) |
+            (static_cast<unsigned long>(Windows[window].Y + (Windows[window].H - 1)) << 48);
     p[6] = 0x40;
-    p[7] = Windows[window].X | (static_cast<unsigned long>(Windows[window].X + (Windows[window].W - 1)) << 16) | (static_cast<unsigned long>(Windows[window].Y) << 32) | (static_cast<unsigned long>(Windows[window].Y + (Windows[window].H - 1)) << 48);
+    p[7] = Windows[window].X | (static_cast<unsigned long>(Windows[window].X + (Windows[window].W - 1)) << 16) |
+            (static_cast<unsigned long>(Windows[window].Y) << 32) |
+            (static_cast<unsigned long>(Windows[window].Y + (Windows[window].H - 1)) << 48);
     p[8] = 0x41;
     packet = p + 9;
 }
@@ -1406,7 +1425,9 @@ void cPS2DrawStateMan::func_001C5B78(int depthTest, int alphaTest, int context, 
         depthMethod = 1;
         break;
     }
-    *packet++ = 1 | (static_cast<unsigned long>(alphaMethod) << 1) | (static_cast<unsigned long>(static_cast<int>(reference * 128.0f)) << 4) | (static_cast<unsigned long>(1) << 16) | (static_cast<unsigned long>(depthMethod) << 17);
+    *packet++ = 1 | (static_cast<unsigned long>(alphaMethod) << 1) |
+            (static_cast<unsigned long>(static_cast<int>(reference * 128.0f)) << 4) |
+            (static_cast<unsigned long>(1) << 16) | (static_cast<unsigned long>(depthMethod) << 17);
     *packet++ = reg;
 }
 #endif

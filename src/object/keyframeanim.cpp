@@ -67,7 +67,8 @@ void cMeshAnimFrame::update(float time)
 {
     cAnimFrame::update(time);
     t4Vector position(Vals[0], Vals[1], Vals[2], 1.0f);
-    t3Vector angles(-(Vals[3] * (EA::Math::kPi / 180.0f)), -(Vals[4] * (EA::Math::kPi / 180.0f)), -(Vals[5] * (EA::Math::kPi / 180.0f)));
+    t3Vector angles(-(Vals[3] * (EA::Math::kPi / 180.0f)), -(Vals[4] * (EA::Math::kPi / 180.0f)),
+            -(Vals[5] * (EA::Math::kPi / 180.0f)));
     setFrameMatrix(FrameMatrix, position, angles);
 }
 #endif
