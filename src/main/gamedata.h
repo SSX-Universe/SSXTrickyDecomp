@@ -213,8 +213,18 @@ public:
 class tAIUnknownRoster;
 class tAIUnknownTableSlot;
 
-class tAIUnknown320C {
+// The base class of tAIUnknownTable and tAIUnknown320C (unnamed): the constructors of both call its constructor on
+// themselves first, and their destructors end with its. It has no members; its constructor fills the shared tables.
+class cUnknown169E38 {
 public:
+    cUnknown169E38();
+    ~cUnknown169E38();
+};
+
+class tAIUnknown320C : public cUnknown169E38 {
+public:
+    tAIUnknown320C();
+    ~tAIUnknown320C();
     void func_0016BBA0(tAIUnknownTableSlot* slot);
     void func_0016BCA0();
     void func_0016BCA8();
@@ -229,7 +239,7 @@ public:
     bool func_0016BC40();
     void func_0016BC50();
 
-    /* 0x00 */ char Unknown00[8];
+    /* 0x04 */ int Unknown04;
     /* 0x08 */ tAIUnknownRoster* Roster;
     /* 0x0C */ char Unknown0C[4];
     /* 0x10 */ tAIUnknownTableSlot* Slot;
@@ -378,8 +388,10 @@ struct tAIUnknown3264 {
     /* 0x30 */ tAIUnknown3294 Unknown30[6];
 };
 
-class tAIUnknownTable {
+class tAIUnknownTable : public cUnknown169E38 {
 public:
+    tAIUnknownTable();
+    ~tAIUnknownTable();
     void func_00161840();
     int func_00161928();
     void func_00163980();
@@ -495,7 +507,6 @@ public:
     // Used by other classes; tAIUnknownTable's own methods read Options directly.
     tAIUnknownOptions* getOptions() { return &Options; } // descriptive name
 
-    /* 0x0000 */ char Unknown0000[4];
     /* 0x0004 */ int Unknown0004;
     /* 0x0008 */ tAIUnknownOptions Options;
     /* 0x27DC */ tAIUnknownRoster Roster;
