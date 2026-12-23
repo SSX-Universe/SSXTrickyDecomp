@@ -5,6 +5,15 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_002C5070` | `realcore/std/cmn/locale` | 83.8% | Shift increment outside branch delay slot. | Forward index, signed and sentinel countdown. |
+| `func_002C5038` | `realcore/std/cmn/locale` | 50.0% | Byte loop delay slots differ. | Corrected branch guard and countdown loop. |
+| `func_002CF608` | `realcore/system/ps2/inittmr` | 78.1% | Pointer instead of scaled index. | Break, return, and unequal loop bound. |
+| `func_002CF598` | `realcore/system/ps2/inittmr` | 77.3% | Both searches advance pointers instead of scaling indices. | Break, return, and unequal loop bound. |
+| `REAL_addexit` | `realcore/system/cmn/realexit` | 82.0% | First search increments a pointer instead of scaling the index. | Two loops and reversed equality operands. |
+| `iSPCH_InitEventDat` | `lib/spch/spchevnt` | 70.0% | Pointer increment outside the delay slot. | Forward index and pointer with countdown. |
+| `func_002BB098` | `lib/spch/spchbank` | 74.3% | Pointer increment outside the delay slot. | Array indexing and pointer countdown. |
+| `func_002D24A8` | `snd/cmn/sst` | 88.6% | Conditional increment scheduled before the loop branch. | Index, cached bound and pointer countdown. |
+| `func_002CF408` | `realcore/system/ps2/threads` | 72.5% | Retail saves ra with sq/lq, compiler uses sd/ld. | Direct SignalSema wrapper. |
 | `func_002B4CC8__10cFE3DWTextf` | `fe/fe3dwidgets` | 9.8% | Same three instructions in a different order. Retail adjusts this before the jump and loads the second float in its delay slot. | Inline forwarding to the embedded layout using its field at 0x14. |
 | `SPCH_AddEventV` | `lib/spch/spchevnt` | 76.4% | Retail saves fa0, fa2, fa4 and fa6. The compiler emits the six integer register saves only. | EE EABI stdarg with a 20-word buffer and a counted do-while loop. |
 | `func_002BAC78` | `lib/spch/spchrslv` | 93.8% | First scan differs in branch-likely instructions and the duplicate-bank return register. | Two indexed scans, returning zero or the result variable on a duplicate. Tricky checks format 0x803. |

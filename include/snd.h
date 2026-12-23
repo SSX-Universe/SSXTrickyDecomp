@@ -25,6 +25,8 @@ struct SNDPLAYOPTS {
     /* 0x16 */ unsigned short highpasscutoff;
 };
 
+int func_002D4A60(SNDPLAYOPTS* opts);
+
 // A stream request's state (SSX 3's PSP layout). Only the members used by decompiled code are named.
 struct SNDREQUESTSTATUS {
     /* 0x0 */ int state;

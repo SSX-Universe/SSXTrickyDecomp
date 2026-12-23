@@ -138,6 +138,18 @@ int func_002BB750(EventKey* key, int* out)
 #endif
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitEventDat);
+#ifdef SKIP_ASM
+// 70.0%, see doc/problematic_functions.md
+void iSPCH_InitEventDat(void)
+{
+    EventDat* entry = D_00348E08;
+    for (int i = 7; i >= 0; i--) {
+        entry->bank = 0;
+        entry->value = 0;
+        entry++;
+    }
+}
+#endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BB7D0);
 #ifdef SKIP_ASM

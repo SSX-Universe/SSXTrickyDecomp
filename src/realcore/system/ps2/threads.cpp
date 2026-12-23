@@ -1,5 +1,10 @@
 #include "common.h"
 
+#ifdef SKIP_ASM
+#include "realthread.h"
+#include "eekernel.h"
+#endif
+
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CEE88);
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CEEC0);
@@ -33,6 +38,13 @@ INCLUDE_ASM("realcore/system/ps2/threads", func_002CF3C0);
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CF3E8);
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CF408);
+#ifdef SKIP_ASM
+// 72.5%, see doc/problematic_functions.md
+int func_002CF408(int sema)
+{
+    return SignalSema(sema);
+}
+#endif
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CF428);
 
