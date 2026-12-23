@@ -126,8 +126,8 @@ bool cBoarderSphereTree::IsRiderCollision(const cBoarderSphereTree& other, t4Vec
 
 INCLUDE_ASM("_Unknown/tu_00236758", IsTriCollision__18cBoarderSphereTreeRC8t4VectorT1T1T1R8t4VectorT5);
 #ifdef SKIP_ASM
-// Descriptive name: whether the sphere (squared radius radSq) reaches the segment from p along edge: v is the sphere's centre
-// relative to p and vv its squared length.
+// Descriptive name: whether the sphere (squared radius radSq) reaches the segment from p along edge: v is the sphere's
+// centre relative to p and vv its squared length.
 static inline bool EdgeHitsSphere(const t4Vector& v, float vv, const t4Vector& edge, float radSq)
 {
     float length = ~edge;
@@ -145,8 +145,8 @@ static inline bool EdgeHitsSphere(const t4Vector& v, float vv, const t4Vector& e
     return true;
 }
 
-// Descriptive name: whether the sphere at centre with radius touches the triangle a, b, c: point (the centre dropped onto the plane)
-// is inside it, the corner a is within the radius, or one of the three edges is.
+// Descriptive name: whether the sphere at centre with radius touches the triangle a, b, c: point (the centre dropped
+// onto the plane) is inside it, the corner a is within the radius, or one of the three edges is.
 static inline int SphereTouchesTri(const t4Vector& centre, float radius, const t4Vector& a, const t4Vector& b,
                                    const t4Vector& c, const t4Vector& point)
 {

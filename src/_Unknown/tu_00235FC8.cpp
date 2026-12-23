@@ -82,23 +82,12 @@ cBoarderSphereTree::~cBoarderSphereTree()
 
 INCLUDE_ASM("_Unknown/tu_00235FC8", Update__18cBoarderSphereTree);
 #ifdef SKIP_ASM
-// Descriptive name: where a bone is.
+// Descriptive name: where a bone is. Without this inline the function drops to 91%: retail stores two temporary copies
+// of each position.
 static inline t4Vector bonePosition(const t4Matrix& bone)
 {
     t4Vector position = bone.Rows[3];
     return position;
-}
-
-// Descriptive name: the point halfway between two.
-static inline t4Vector midpoint(const t4Vector& a, const t4Vector& b)
-{
-    return 0.5f * (a + b);
-}
-
-// Descriptive name: the point at a distance from another in a direction.
-static inline t4Vector pointAlong(const t4Vector& start, const t4Vector& direction, float distance)
-{
-    return start + distance * direction;
 }
 
 // Moves the spheres to the bones; the last four lie on the line through spheres 12 and 13.
@@ -118,14 +107,14 @@ void cBoarderSphereTree::Update()
     Spheres[11].Center = bonePosition(Bones[17]);
     Spheres[12].Center = bonePosition(Bones[15]);
     Spheres[13].Center = bonePosition(Bones[18]);
-    boundCen = midpoint(Spheres[8].Center, Spheres[9].Center);
+    boundCen = 0.5f * (Spheres[8].Center + Spheres[9].Center);
     t4Vector direction = !(Spheres[12].Center - Spheres[13].Center);
-    t4Vector middle = midpoint(Spheres[12].Center, Spheres[13].Center);
-    Spheres[14].Center = pointAlong(middle, direction, 70.0f);
-    Spheres[15].Center = pointAlong(middle, direction, -70.0f);
-    Spheres[16].Center = pointAlong(middle, direction, 45.0f);
-    Spheres[17].Center = pointAlong(middle, direction, -45.0f);
-    for (int i = 0; i < Count; i++) {
+    t4Vector middle = 0.5f * (Spheres[12].Center + Spheres[13].Center);
+    Spheres[14].Center = middle + 70.0f * direction;
+    Spheres[15].Center = middle + -70.0f * direction;
+    Spheres[16].Center = middle + 45.0f * direction;
+    Spheres[17].Center = middle + -45.0f * direction;
+    for (int i = 0; i < Count; i++) { // empty in retail too
     }
 }
 #endif
