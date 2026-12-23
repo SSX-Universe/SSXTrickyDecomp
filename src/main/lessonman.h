@@ -80,11 +80,18 @@ public:
     /* 0x5A70 */ char Unknown5A70;
 };
 
-// The tricks of the lesson (0x46C of cLessonMan, freed with it): how far the lesson has got.
+// The tricks of the lesson (0x46C of cLessonMan, freed with it) and how far the lesson has got.
+struct tLessonTrick {
+    /* 0x00 */ tLessonPose Pose;
+    /* 0x20 */ char Unknown20[0xC];
+};
+
 class cLessonTrickList {
 public:
     /* 0x00 */ int Current;
     /* 0x04 */ int Total;
+    /* 0x08 */ char Unknown08[0x1C];
+    /* 0x24 */ tLessonTrick Tricks[1]; // Total of them
 };
 
 // The lesson states (cLessonManState::State), numbered after the handler each one selects (func_0014BB08).

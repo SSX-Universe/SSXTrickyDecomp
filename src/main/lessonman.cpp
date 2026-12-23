@@ -6,6 +6,8 @@
 #include "main/lessonman.h"
 #include "sound/bxaudio.h"
 #include "ui/overlayman.h"
+#include "ui/saveoverlay.h"
+#include "util/menu.h"
 #include "bx/bxutil.h"
 #include "replay/replay.h"
 #include "string.h"
@@ -16,6 +18,15 @@
 
 #ifdef SKIP_ASM
 extern const char D_0031DF38[];
+extern cMenuSys D_00337E08;
+
+// The parts of an overlay the lesson states draw.
+void func_0014C2C0(cLessonMan* man, cScreenOverlay* overlay);
+void func_0014C2C8(cLessonMan* man, cScreenOverlay* overlay);
+void func_0014C2D0(cLessonMan* man, cScreenOverlay* overlay);
+void func_0014CFB0(cLessonMan* man, cScreenOverlay* overlay);
+void func_0014D138(cLessonMan* man, cScreenOverlay* overlay);
+void func_0014D320(cLessonMan* man, cScreenOverlay* overlay);
 #endif
 
 INCLUDE_ASM("main/lessonman", func_0014AAA0);
@@ -60,6 +71,36 @@ void cLessonMan::func_0014B5A8()
 #endif
 
 INCLUDE_ASM("main/lessonman", func_0014B638__10cLessonMan);
+#ifdef SKIP_ASM
+// Starts the current step again.
+void cLessonMan::func_0014B638()
+{
+    func_0014D7D0();
+    TrickList->Current = 0;
+    D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
+    D_00337C58->Unknown730->Unknown38->func_001A7848(14, -1);
+    D_00337C58->Unknown730->Unknown1C->setAIState(AIS_Countdown);
+    switch (State) {
+    case kLessonStatePracticeEnd:
+        func_0014BAA8(kLessonStatePractice);
+        break;
+    case kLessonStatePreviewEnd:
+        func_0014BAA8(kLessonStatePreview);
+        break;
+    case kLessonStateEnd:
+        func_0014BAA8(kLessonStatePerform);
+        break;
+    case kLessonStatePreview:
+    case kLessonStatePerform:
+    case kLessonStatePractice:
+        func_0014B768();
+        break;
+    default:
+        func_0014BAA8(kLessonStatePreview);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014B768__10cLessonMan);
 #ifdef SKIP_ASM
@@ -80,6 +121,17 @@ void cLessonMan::func_0014B768()
 #endif
 
 INCLUDE_ASM("main/lessonman", func_0014B7C8__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014B7C8()
+{
+    if (func_0014EF28()) {
+        cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+        player->Unknown870->Unknown0->unknownSlot6(Pose);
+        tLessonPose pose = TrickList->Tricks[TrickList->Current].Pose;
+        player->Unknown870->Unknown0->unknownSlot7(pose);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014B8A8__10cLessonMan);
 #ifdef SKIP_ASM
@@ -110,6 +162,32 @@ void cLessonMan::func_0014B958()
 #endif
 
 INCLUDE_ASM("main/lessonman", update__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::update()
+{
+    if (reinterpret_cast<cPauseMenuOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7C58())->Flags) {
+        return;
+    }
+    if (D_00337E08.isActive()) {
+        return;
+    }
+    Ticks++;
+    if (NextState != 0) {
+        func_0014BB08(NextState);
+        NextState = 0;
+    }
+    if (PreviousState != State) {
+        if (PreviousHandler != 0) {
+            PreviousHandler->OnLoseState(*this);
+        }
+        Ticks = 0;
+        CurrentHandler->OnGainState(*this);
+        PreviousHandler = 0;
+        PreviousState = State;
+    }
+    CurrentHandler->OnUpdate(*this);
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014BAA8__10cLessonMani);
 #ifdef SKIP_ASM
@@ -187,7 +265,7 @@ void cLessonMan::func_0014BB08(int state)
 
 INCLUDE_ASM("main/lessonman", func_0017DF00__10cLessonMan);
 
-INCLUDE_ASM("main/lessonman", func_0014BD98);
+INCLUDE_ASM("main/lessonman", func_0014BD98__10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", func_0014C098__FP10cLessonManP14cScreenOverlay);
 
@@ -203,15 +281,21 @@ void func_0014C2B8()
 {
 }
 
-void func_0014C2C0()
+INCLUDE_ASM("main/lessonman", func_0014C2C0__FP10cLessonManP14cScreenOverlay);
+#ifdef SKIP_ASM
+void func_0014C2C0(cLessonMan* man, cScreenOverlay* overlay)
 {
 }
+#endif
 
-void func_0014C2C8()
+INCLUDE_ASM("main/lessonman", func_0014C2C8__FP10cLessonManP14cScreenOverlay);
+#ifdef SKIP_ASM
+void func_0014C2C8(cLessonMan* man, cScreenOverlay* overlay)
 {
 }
+#endif
 
-INCLUDE_ASM("main/lessonman", func_0014C2D0);
+INCLUDE_ASM("main/lessonman", func_0014C2D0__FP10cLessonManP14cScreenOverlay);
 
 INCLUDE_ASM("main/lessonman", func_0014CF38__10cLessonManff);
 #ifdef SKIP_ASM
@@ -223,11 +307,11 @@ void cLessonMan::func_0014CF38(float arg0, float arg1)
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014CFB0);
+INCLUDE_ASM("main/lessonman", func_0014CFB0__FP10cLessonManP14cScreenOverlay);
 
-INCLUDE_ASM("main/lessonman", func_0014D138);
+INCLUDE_ASM("main/lessonman", func_0014D138__FP10cLessonManP14cScreenOverlay);
 
-INCLUDE_ASM("main/lessonman", func_0014D320);
+INCLUDE_ASM("main/lessonman", func_0014D320__FP10cLessonManP14cScreenOverlay);
 
 INCLUDE_ASM("main/lessonman", func_0014D5E0);
 
@@ -480,7 +564,34 @@ void cLessonPreviewEndHandler::OnGainState(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014E388);
+INCLUDE_ASM("main/lessonman", OnUpdate__24cLessonPreviewEndHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonPreviewEndHandler::OnUpdate(cLessonMan& man)
+{
+    if (man.func_0014D6E0() & 0x800) {
+        if (man.Selected == 0) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            man.func_0014D7D0();
+            man.UnknownB0 = 1;
+            D_00337C58->Unknown730->Unknown1C->setAIState(AIS_RestartLesson);
+        } else if (man.Selected == 1) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            man.func_0014D7D0();
+            man.TrickList->Current = 0;
+            D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
+            D_00337C58->Unknown730->Unknown38->func_001A7848(14, -1);
+            D_00337C58->Unknown730->Unknown1C->setAIState(AIS_Countdown);
+            D_00337C58->Unknown730->LessonMan->func_0014BAA8(kLessonStatePerform);
+        } else if (man.Selected == 2) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            man.func_0014B638();
+        } else if (man.Selected == 3) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            D_00337C58->Unknown730->LessonMan->func_0014BAA8(kLessonStateBase);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", OnGainState__21cLessonPerformHandlerR10cLessonMan);
 #ifdef SKIP_ASM
