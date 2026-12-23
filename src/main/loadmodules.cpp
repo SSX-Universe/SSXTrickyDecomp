@@ -712,7 +712,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__12c1PTrackLoad);
 void c1PTrackLoad::unknownSlot9()
 {
     D_00343050->func_00214878();
-    func_001F7F28(Unknown04);
+    Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     UnknownE24 = false;
     for (int i = 0; i < 3; i++) {
@@ -1234,7 +1234,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__12c2PTrackLoad);
 void c2PTrackLoad::unknownSlot9()
 {
     D_00343050->func_00214878();
-    func_001F7F28(Unknown04);
+    Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     Unknown40C = false;
     for (int i = 0; i < 2; i++) {
@@ -1528,7 +1528,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__9c1PFELoad);
 void c1PFELoad::unknownSlot9()
 {
     D_00343050->func_00214878();
-    func_001F7F28(Unknown04);
+    Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     UnknownF14 = false;
 }
@@ -1746,7 +1746,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__9c2PFELoad);
 void c2PFELoad::unknownSlot9()
 {
     D_00343050->func_00214878();
-    func_001F7F28(Unknown04);
+    Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     Unknown116C = false;
     for (int i = 0; i < 2; i++) {
@@ -2000,7 +2000,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__15cFELoadFromQuit);
 void cFELoadFromQuit::unknownSlot9()
 {
     D_00343050->func_00214878();
-    func_001F7F28(Unknown04);
+    Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     Unknown1E60 = false;
 }
@@ -2153,7 +2153,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__18cTrickTutorialLoad);
 void cTrickTutorialLoad::unknownSlot9()
 {
     D_00343050->func_00214878();
-    func_001F7F28(Unknown04);
+    Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     Unknown9EC = false;
 }
@@ -2294,7 +2294,7 @@ INCLUDE_ASM("main/loadmodules", unknownSlot9__17cRiderRankingLoad);
 void cRiderRankingLoad::unknownSlot9()
 {
     D_00343050->func_00214878();
-    func_001F7F28(Unknown04);
+    Unknown04->func_001F7F28();
     Unknown04->func_001F9A80(0x2CC, 1);
     UnknownD70 = false;
     for (int i = 0; i < 1; i++) {

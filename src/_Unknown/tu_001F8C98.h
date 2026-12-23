@@ -14,6 +14,12 @@ public:
     }
     ~cUnknown1F8C98() {}
 
+    // Set the pictures of one part of the game: which part of which texture each one shows (in _Unknown/tu_001F1520).
+    void func_001F1520(); // none
+    void func_001F1580(); // the menus'
+    void func_001F4440(); // the race display's
+    void func_001F7F28(); // the loading screens'
+
     // Give the shapes of a loaded file to the pictures; one function per file.
     void func_001F8C98(void* shapes);
     void func_001F9080(void* shapes);

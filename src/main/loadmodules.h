@@ -102,7 +102,6 @@ struct tSpinnerSlot {
     }
 };
 
-void func_001F7F28(void* application);
 int func_001F9D28(void* application); // whether the textures are loaded
 
 // A picture a loading screen takes from the picture archive.

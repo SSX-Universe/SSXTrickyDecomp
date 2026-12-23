@@ -203,6 +203,5 @@ inline cAppMan* cAppMan::getAppMan() { return D_00337C58; }
 // Record `index` (0x1C bytes each, from base + 8) of the application's member at 0x728 (unnamed); a
 // negative index gives a fixed default record.
 void* func_001F9E50(void* base, int index);
-void func_001F1580(void* base);
 
 #endif /* BX_APPMAN_H */

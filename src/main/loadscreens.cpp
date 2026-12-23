@@ -24,7 +24,7 @@ void cStartScreen::Init()
     font->loadFont("data/fonts/menu.sfn", 0);
     font->ScaleX = 1.8f;
     font->ScaleY = 1.4f;
-    func_001F1580(D_00337C58->Unknown728);
+    D_00337C58->Unknown728->func_001F1580();
     D_00337C58->Unknown728->func_001F9970(0x2C9, 0);
     Unknown3CA8 = 0.01667f;
     Unknown3CAC = 1.0f;
