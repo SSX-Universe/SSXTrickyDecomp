@@ -6,8 +6,11 @@
 
 // An event on a path. Size 0x10. The event types have different values from the later games' tPathEventType
 // (the fork type is 0x1F here), so the type stays an int.
+// What happens at a point along a path (SSX 3 name; its values aren't Tricky's).
+enum tPathEventType { tPathEventType_0, tPathEventType_31 = 31 };
+
 struct tPathEventNode {
-    /* 0x0 */ int Type;
+    /* 0x0 */ tPathEventType Type;
     /* 0x4 */ int Arg;
     /* 0x8 */ float ParamStart;
     /* 0xC */ float ParamEnd;

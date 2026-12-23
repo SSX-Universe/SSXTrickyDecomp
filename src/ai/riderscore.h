@@ -122,6 +122,7 @@ public:
     void func_00155A20();
     void func_00156E80();
     float func_00155AA8();
+    void setUnknown24C(cBoarder* rider) { Unknown24C = rider; } // descriptive name
     float func_00155B10(int points);
     void func_00155BB8(float arg);
     void func_00157980(cBxReplayFrame* frame);

@@ -10,10 +10,10 @@
 
 // Two numbers an entry has per rider (4 bytes; the race overlay draws the first as a time).
 struct tAIUnknownEntry20 {
-    /* 0x0 */ int Unknown0 : 8;
-    /* 0x1 */ int Unknown1 : 8;
+    /* 0x0 */ signed char Unknown0;
+    /* 0x1 */ signed char Unknown1;
     /* 0x2 */ unsigned int Unknown2 : 8;
-    /* 0x3 */ int Unknown3 : 8;
+    /* 0x3 */ signed char Unknown3;
 };
 
 // An entry of the roster: 0x84 bytes at 0x27E0.
