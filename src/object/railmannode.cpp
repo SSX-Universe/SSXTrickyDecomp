@@ -1612,16 +1612,16 @@ cCameraNode::cCameraNode(const int bucket, tMakeCameraData* data) : cBxTypeObjNo
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", __11cCameraNodeiP13tCameraParams);
+INCLUDE_ASM("object/railmannode", __11cCameraNodeiPC15tCameraNodeData);
 #ifdef SKIP_ASM
 // 65.3%, see doc/problematic_functions.md
-cCameraNode::cCameraNode(const int bucket, tCameraParams* params) : cBxTypeObjNode(bucket, 1000)
+cCameraNode::cCameraNode(const int bucket, const tCameraNodeData* params) : cBxTypeObjNode(bucket, 1000)
 {
     func_00148350(params);
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00148350__11cCameraNodePC13tCameraParams);
+INCLUDE_ASM("object/railmannode", func_00148350__11cCameraNodePC15tCameraNodeData);
 
 INCLUDE_ASM("object/railmannode", _$_11cCameraNode);
 #ifdef SKIP_ASM

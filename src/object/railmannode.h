@@ -172,7 +172,7 @@ public:
 };
 
 // How a camera node plays an animation (descriptive name). Times are in frames; below zero for the animation's end.
-struct tCameraParams {
+struct tCameraNodeData {
     /* 0x00 */ float Start;
     /* 0x04 */ float End;
     /* 0x08 */ float Speed;
@@ -184,7 +184,7 @@ struct tCameraParams {
 struct tMakeCameraHeader {
     /* 0x00 */ char Unknown00[8];
 };
-struct tMakeCameraData : tMakeCameraHeader, tCameraParams {
+struct tMakeCameraData : tMakeCameraHeader, tCameraNodeData {
 };
 
 // The animation a camera node plays, as the course data keeps it.
@@ -216,14 +216,14 @@ public:
 class cCameraNode : public cCameraNodeState, public cBxTypeObjNode {
 public:
     cCameraNode(const int bucket, tMakeCameraData* data);
-    cCameraNode(const int bucket, tCameraParams* params);
+    cCameraNode(const int bucket, const tCameraNodeData* params);
     virtual ~cCameraNode();
     virtual void update();
     virtual void func_0017DF00();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     virtual void func_00148550(); // updates the frame to Time
-    void func_00148350(const tCameraParams* params); // starts the animation
+    void func_00148350(const tCameraNodeData* params); // starts the animation
 
     /* 0xC4 */ tCameraAnimation* Animation;
 };
