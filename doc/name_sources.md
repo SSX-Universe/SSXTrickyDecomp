@@ -101,6 +101,15 @@ None of them has a symbol table, debug info, a map file on the disc, or game ass
 in the string library `gamesock/string_.cpp` and the MPEG decoder). On the Ghidra server the GameCube builds
 use stock PowerPC, so Gekko paired-single instructions don't disassemble.
 
+## Classes named by a string
+
+These classes have no RTTI. The name comes from the tag passed to the allocator.
+
+| Class | String | Evidence |
+| --- | --- | --- |
+| `cAggressionManager` | "Aggression Manager" (0x379D40) | `func_001617A0` allocates the 0x900-byte object with this tag |
+| `tAnimMemBank` | "AnimMemBank" (0x378FA0) | `func_00157DA0` allocates the bank's buffer with this tag; the class is named after the buffer |
+
 ## Unnamed units identified so far
 
 Workers report which SSX 3 file an `_Unknown/tu_*` unit corresponds to; units are renamed once a name and the

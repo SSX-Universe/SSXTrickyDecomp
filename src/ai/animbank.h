@@ -3,6 +3,7 @@
 
 #include "ai/asyncbigfile.h"
 
+// Named by the allocation tag of its buffer, "AnimMemBank" (0x378FA0, in func_00157DA0).
 class tAnimMemBank {
 public:
     ~tAnimMemBank();

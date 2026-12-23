@@ -3,7 +3,7 @@
 #include "ai/ai.h"
 #include "replay/frame.h"
 
-struct tComputerInput {
+struct tComputerInput { // descriptive name
     unsigned int Unknown0 : 1;
     unsigned int Unknown1 : 6;
     unsigned int Unknown7 : 6;

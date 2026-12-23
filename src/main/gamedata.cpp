@@ -10,6 +10,7 @@
 #include <stdio.h>
 
 #ifdef SKIP_ASM
+// Named by its allocation tag "Aggression Manager" (0x379D40, in func_001617A0).
 class cAggressionManager {
 public:
     void func_00167208();
