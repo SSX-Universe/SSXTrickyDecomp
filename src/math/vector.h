@@ -44,7 +44,10 @@ struct t3Vector : t3vect {
     // Takes x, y and z from a four-component vector (as in SSX 3).
     inline t3Vector& operator=(const t4Vector& v);
     // Dot product (defined out of line in render/lightman).
-    // The two operators below are SSX 3's.
+    float operator*(const t3Vector& v) const;
+    // Every component divided by scale, as multiplied by its reciprocal (defined out of line in render/lightman).
+    t3Vector operator/(float scale) const;
+    // The operators below are SSX 3's.
     t3Vector operator+(const t3Vector& v) const
     {
         return t3Vector(Vector.X + v.Vector.X, Vector.Y + v.Vector.Y, Vector.Z + v.Vector.Z);
@@ -53,9 +56,6 @@ struct t3Vector : t3vect {
     {
         return t3Vector(Vector.X - v.Vector.X, Vector.Y - v.Vector.Y, Vector.Z - v.Vector.Z);
     }
-    float operator*(const t3Vector& v) const;
-    // Every component divided by scale, as multiplied by its reciprocal (defined out of line in render/lightman).
-    t3Vector operator/(float scale) const;
     t3Vector operator*(float scale) const { return t3Vector(Vector.X * scale, Vector.Y * scale, Vector.Z * scale); }
     t3Vector& operator*=(float scale)
     {
