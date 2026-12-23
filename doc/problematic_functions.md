@@ -281,6 +281,7 @@ list when its function matches. `python3 tools/check_func.py --unit <unit>` prin
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `__tf15cAnimFrameState` | `object/keyframeanim` | 19.6% | Retail calls `cReplayRecordHeader`'s type-info function and has its copy (0x1CBB88) behind this one; ours has the base's in line here and no copy of it (29 words against 20). | Compiled in this unit since tu_001CBB38 was folded into it; nothing tried yet. |
 | `__tf14cWipeOutMotion` | `ai/boarder` | 94.4% | Wrong access: `cWipeoutMotionState` is a private base in retail, public here, because `cBoarder::func_0011D830` writes the state and `cBXAudio::HandleWipeoutSlide` reads it. | Private: neither function compiles. Retail has no copy of an accessor for either member. |
 
 ## REVISIT: $f4 float-to-int helper
