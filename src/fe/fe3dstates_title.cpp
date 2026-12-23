@@ -381,6 +381,7 @@ void cFE3DStateDVDContent::func_00299688()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__20cFE3DStateDVDContentP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
+// 99.9%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::func_002758C0(previous, next);
@@ -438,7 +439,7 @@ void cFE3DStateDVDContent::func_002758C0(cFE3DWidget* previous, cFE3DWidget* nex
     }
     if (Unknown30 == Unknown6C) {
         static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->func_002B1638(D_00348068[next->ID]);
-        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->func_002B1638(getRider(next->ID)->Unknown04);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->func_002B1638(D_00331EA8[next->ID].Unknown04);
         Unknown60->unknownSlot39();
     }
     if (Unknown30 == Unknown3C) {
@@ -1201,12 +1202,13 @@ cFE3DState* cFE3DStateVenueSel::func_002764A0()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029BAA0__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
+// 97.0%, see doc/problematic_functions.md
 void cFE3DStateVenueSel::func_0029BAA0()
 {
     for (int i = 0; i < 10; i++) {
-        int unlocked = D_0032B390.func_00163BB8(getRoster(&D_0032B390)->Unknown320, D_003A8AF0[i]);
+        int unlocked = D_0032B390.func_00163BB8(D_0032B390.getRoster()->Unknown320, D_003A8AF0[i]);
         Unknown54[i]->unknownSlot31(unlocked);
-        func_00269BE8(getVenueMarker(D_00337C58->Unknown734, i), 2, unlocked ? 1.0f : 0.0f);
+        func_00269BE8(D_00337C58->Unknown734->UnknownFC[i], 2, unlocked ? 1.0f : 0.0f);
     }
 }
 #endif

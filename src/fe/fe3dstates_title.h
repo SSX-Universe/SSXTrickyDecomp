@@ -56,35 +56,23 @@ class tAIUnknownTable;
 void func_001FF648(cAIUnknown72C* sound, const t3Vector& position, int a, float b, float c, float d);
 int func_002FD260(const char* text); // strlen
 int bxStringHash(char* name);
-// The text table the application keeps at 0x50.
+// Descriptive name of the helper below: the text table the application keeps at 0x50.
 class cUnknownTextTable;
 inline cUnknownTextTable* getTextTable()
 {
     return static_cast<cUnknownTextTable*>(D_00337C58->Unknown50);
 }
-inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
-{
-    return &table->Roster;
-}
-// The scene's marker for a track of the venue screen.
-inline cFE3DThing* getVenueMarker(cFE3D* scene, int index)
-{
-    return scene->UnknownFC[index];
-}
-// Sets one entry of a menu's key table.
+// Descriptive name: sets one entry of a menu's key table.
 inline void setMenuKey(cFE3DMenu* menu, int index, char value)
 {
     menu->Unknown110[index] = value;
 }
+// Descriptive name: moves a thing on the screen's plane.
 inline void setPosition(cFE3DThing* thing, float x, float y)
 {
     thing->func_002ACB20(t4Vector(x, y, 0.0f, 1.0f));
 }
-inline tAIUnknown331EA8* getRider(int id)
-{
-    return &D_00331EA8[id];
-}
-// Moves a thing's running tween to its last frame.
+// Descriptive name: moves a thing's running tween to its last frame.
 inline void skipTween(cFE3DThing* thing)
 {
     if (thing->Unknown14) {

@@ -56,7 +56,7 @@ extern int D_003483F8[];
 extern int D_00348450[];
 extern const unsigned short D_003B42C8[]; // the empty string
 
-// The float the front end's message record keeps at 0x160.
+// Descriptive name: the float the front end's message record keeps at 0x160.
 inline float getMessageFloat(const int* message)
 {
     return reinterpret_cast<const float*>(message)[0x58];
@@ -117,27 +117,29 @@ public:
     /* 0xC0 */ cFE3DWGroup* UnknownC0[3]; // the three groups of the screen (the first two are shown or hidden together)
 };
 
-// The front end's option values of the table.
+// Descriptive name: the front end's option values of the table.
 inline tAIUnknownOptions* getOptions(tAIUnknownTable* table)
 {
     return &table->Options;
 }
+// Descriptive name: stores the TV display format in the options.
 inline void setDisplayFormat(tAIUnknownTable* table, int format)
 {
     table->Options.Unknown167C = format;
 }
-// The arrows shown beside the selected item.
+// Descriptive name: sets the arrows shown beside the selected item.
 inline void setMenuArrows(cFE3DMenu* menu, cFE3DWidget* left, cFE3DWidget* right)
 {
     menu->Unknown148 = left;
     menu->Unknown14C = right;
 }
+// Descriptive name: the same for a bar.
 inline void setBarArrows(cFE3DProgressBar* bar, cFE3DWidget* left, cFE3DWidget* right)
 {
     bar->Unknown188 = left;
     bar->Unknown18C = right;
 }
-// The widget of the entry with this id.
+// Descriptive name: the widget of the entry with this id.
 inline cFE3DWidget* getItem(cList* items, int id)
 {
     return static_cast<cFE3DStateOptionsItem*>(items->getByID(id))->Unknown114;
