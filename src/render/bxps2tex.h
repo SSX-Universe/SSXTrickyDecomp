@@ -11,6 +11,8 @@ void func_002408C8(void* start, int channel);
 
 // A colour with float components, 0 to 1 (SSX 3's name; the order follows the name).
 struct tARGB {
+    void func_0014EEE8(const tARGB& colour); // sets the four components
+
     /* 0x0 */ float A;
     /* 0x4 */ float R;
     /* 0x8 */ float G;

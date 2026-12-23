@@ -102,10 +102,54 @@ struct tLoadPicture {
     }
 };
 
-void func_0017CC80(unsigned short* dest, const unsigned short* src); // copies a string
+int func_0017CC48(const unsigned short* text); // the length of a text
 void func_002459B0(int mode, char* file);  // the picture of a game mode
 void func_00245A48(int track, char* file); // the picture of a track
 void func_00245B68(int rider, char* file); // the picture of a rider
+
+// A record of the array below (0xBC bytes).
+class tAIUnknown3294 {
+public:
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ char Unknown18[4];
+    /* 0x1C */ int Unknown1C;
+    /* 0x20 */ char Unknown20[0x28];
+    /* 0x48 */ int Unknown48;
+    /* 0x4C */ char Unknown4C[0x10];
+    /* 0x5C */ float Unknown5C; // three times in seconds
+    /* 0x60 */ float Unknown60;
+    /* 0x64 */ float Unknown64;
+    /* 0x68 */ char Unknown68[0x54];
+};
+
+// The object at 0x3264 of the game-data table: a record per rider of the race.
+class tAIUnknown3264 {
+public:
+    tAIUnknown3294* getRecord(int index) { return &Unknown30[index]; }
+
+    /* 0x00 */ char Unknown00[0x30];
+    /* 0x30 */ tAIUnknown3294 Unknown30[6];
+};
+
+// One of the prizes a race gave (0xC bytes); D_003353F8 is their number.
+struct tAIUnknown335400 {
+    /* 0x0 */ int Unknown00;
+    /* 0x4 */ int Unknown04; // its kind (4 is a board)
+    /* 0x8 */ int Unknown08; // its index
+};
+extern int D_003353F8;
+extern tAIUnknown335400 D_00335400[];
+
+void func_0014EED0(void* record, float x, float y, int flags, float scaleX, float scaleY); // draws a picture record
+void func_001FC178(void* record, float x, float y, int flags, float width, float height);
+void func_001FC728(void* record, float x, float y, int flags, float width, float height, float a, float b);
+float func_00250E98(float angle); // a sine or cosine, as func_00250D60 is
+extern int D_0032CA50;
+
+// The text ids of the two-player screen (0xE81 to 0xE84, set each time).
+extern int D_003463F8[4];
 
 void ASYNCFILE_setcallback(int handle, void (*callback)(int));
 int ASYNCFILE_load(const char* name, int flags);
@@ -155,6 +199,10 @@ public:
     void func_00244290(tLoadPicture* pictures, int count); // opens the archive to load the pictures
     void func_00244330();
     int func_00245598(); // the track that is loading
+    void func_00244540(tSpinnerSlot* slots, int progress); // draws the ten pictures that show the progress
+    void func_002449F8(tSpinnerSlot* slots); // draws the two bars
+    void func_00244EE8(float x, float value);
+    void func_00244FC8(tSpinnerSlot* slots); // draws the background
 
     /* 0x004 */ cLoadUnknown728* Unknown04;
     /* 0x008 */ int Unknown08;
@@ -206,7 +254,7 @@ public:
     void func_0024A188(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
-    /* 0x6A0 */ unsigned short Unknown6A0[0x564 / 2];
+    /* 0x6A0 */ unsigned short Texts[23][0x1E];
     /* 0xC04 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0xF14 */ bool UnknownF14; // whether the textures of the pictures are there
 };
@@ -227,7 +275,7 @@ public:
     void func_00246700(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
-    /* 0x6A0 */ unsigned short Unknown6A0[0x474 / 2];
+    /* 0x6A0 */ unsigned short Texts[19][0x1E];
     /* 0xB14 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0xE24 */ bool UnknownE24; // whether the textures of the pictures are there
     /* 0xE28 */ tLoadPicture Pictures[3];
@@ -249,7 +297,7 @@ public:
     void func_0024BBD0(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
-    /* 0x6A0 */ unsigned short Unknown6A0[0x7BC / 2];
+    /* 0x6A0 */ unsigned short Texts[33][0x1E];
     /* 0xE5C */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0x116C */ bool Unknown116C; // whether the textures of the pictures are there
     /* 0x1170 */ tLoadPicture Pictures[2];
@@ -272,7 +320,7 @@ public:
 
     /* 0x40C */ bool Unknown40C; // whether the textures of the pictures are there
     /* 0x410 */ cUnknown1F10C0 Unknown410;
-    /* 0x6A4 */ unsigned short Unknown6A4[0x348 / 2];
+    /* 0x6A4 */ unsigned short Texts[14][0x1E];
     /* 0x9EC */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0xCFC */ tLoadPicture Pictures[2];
 };
@@ -292,9 +340,10 @@ public:
     void func_0024D1A0(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
-    /* 0x6A0 */ unsigned short Unknown6A0[0x3C / 2];
+    /* 0x6A0 */ unsigned short Texts[1][0x1E];
     /* 0x6DC */ cUnknown195FF0 Unknown6DC;
-    /* ..... */ char UnknownRest[0x1474 - sizeof(cUnknown195FF0)];
+    /* ..... */ char UnknownRest[0x1470 - sizeof(cUnknown195FF0)]; // the class looks 0x1470 bytes long
+    /* 0x1B4C */ unsigned int Unknown1B4C; // which of the texts from 0xCFF on is shown
     /* 0x1B50 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0x1E60 */ bool Unknown1E60; // whether the textures of the pictures are there
     /* 0x1E64 */ int Unknown1E64;
@@ -315,7 +364,7 @@ public:
     void func_0024E228(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
-    /* 0x6A0 */ unsigned short Unknown6A0[0x3C / 2];
+    /* 0x6A0 */ unsigned short Texts[1][0x1E];
     /* 0x6DC */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0x9EC */ bool Unknown9EC; // whether the textures of the pictures are there
 };
@@ -335,7 +384,14 @@ public:
     void func_0024F520(); // writes the texts and sets their timings
 
     /* 0x40C */ cUnknown1F10C0 Unknown40C;
-    /* 0x6A0 */ unsigned short Unknown6A0[0x3C0 / 2];
+    /* 0x6A0 */ unsigned short Text0[20];
+    /* 0x6C8 */ unsigned short Text1[250];
+    /* 0x8BC */ unsigned short Text2[35];
+    /* 0x902 */ unsigned short Text3[35];
+    /* 0x948 */ unsigned short Text4[35];
+    /* 0x98E */ unsigned short Text5[35];
+    /* 0x9D4 */ unsigned short Text6[35];
+    /* 0xA1A */ unsigned short Text7[35];
     /* 0xA60 */ tSpinnerSlot Slots[28]; // the pictures the screen draws
     /* 0xD70 */ bool UnknownD70; // whether the textures of the pictures are there
     /* 0xD74 */ tLoadPicture Pictures[1];

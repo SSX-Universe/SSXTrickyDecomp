@@ -35,7 +35,7 @@ public:
 class tAIUnknown331EA8 {
 public:
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ char Unknown04[4];
+    /* 0x04 */ const char* Unknown04; // the rider's name
     /* 0x08 */ const char* Prefix;
     /* 0x0C */ char Unknown0C[0x10];
     /* 0x1C */ unsigned char StatScale[4];
@@ -225,7 +225,10 @@ public:
 
 // descriptive name
 struct tBoardInfo {
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ const char* Unknown00; // the board's name
+    /* 0x04 */ char Unknown04[4];
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ char Unknown0C[4];
     /* 0x10 */ unsigned char Bonuses[4];
 };
 
@@ -325,6 +328,7 @@ public:
     void func_001646B0(int id, int board, tRiderStat* stats);
     void func_00165468(tAIUnknownTableSlot* slot, tBoardInfo* board, tRiderStat* stats);
     int func_00164730(int id);
+    int func_0016B650(int track); // the text id of a track
     int func_00164840(int id);
     const unsigned short* func_00164808(int id);
     const unsigned short* func_001634C0(int n);

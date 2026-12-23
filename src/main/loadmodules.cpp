@@ -8,6 +8,57 @@
 #include "main/gamedata.h"
 #include "ui/overlayman_callees.h"
 #include <stdio.h>
+#include "bx/bxutil.h"
+#include "render/bxps2tex.h"
+
+unsigned short* func_0017CC80(unsigned short* dest, const unsigned short* src); // copies a string
+
+#ifdef SKIP_ASM
+// The table func_002C5160 takes a string id's text from.
+inline cUnknownTextTable* getTexts()
+{
+    return static_cast<cUnknownTextTable*>(D_00337C58->Unknown50);
+}
+
+inline const char* getRiderName(int rider)
+{
+    const tAIUnknown331EA8* entry = &D_00331EA8[rider];
+    return entry->Unknown04;
+}
+
+// The level of the rider on a pad.
+inline int getLevel(int pad)
+{
+    return reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(D_0032B390.func_00166580(pad)))->func_00164060();
+}
+
+// What a rider did in the race.
+inline tAIUnknown3294* getRecord(int pad)
+{
+    return reinterpret_cast<tAIUnknown3264*>(D_0032B390.Unknown3264)->getRecord(D_0032B390.func_00166598(pad));
+}
+
+// The rider of the first pad and the board among the prizes of the race (0 if there is none).
+inline void getPrizeBoard(int& rider, int& board)
+{
+    board = 0;
+    rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
+    int count = D_003353F8;
+    const tAIUnknown335400* prizes = D_00335400;
+    for (int i = 0; i < count; i++) {
+        if (prizes[i].Unknown04 == 4) {
+            board = prizes[i].Unknown08;
+            break;
+        }
+    }
+}
+
+// The roster's mode.
+inline int getMode(const tAIUnknownRoster* roster)
+{
+    return roster->Unknown320;
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_00243B88__FiPUs);
 #ifdef SKIP_ASM
@@ -15,9 +66,9 @@ INCLUDE_ASM("main/loadmodules", func_00243B88__FiPUs);
 void func_00243B88(int time, unsigned short* out)
 {
     if (time == 50000) {
-        func_0017CE38(out, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x15D));
+        func_0017CE38(out, func_002C5160(getTexts(), 0x15D));
     } else if (time < 0) {
-        func_0017CE38(out, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x18C));
+        func_0017CE38(out, func_002C5160(getTexts(), 0x18C));
     } else if (time > 359999) {
         func_0017CCB8(out, "59:59.99");
     } else {
@@ -157,17 +208,75 @@ void cFlakeSpinnerLoad::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00244540);
+INCLUDE_ASM("main/loadmodules", func_00244540__17cFlakeSpinnerLoadP12tSpinnerSloti);
+#ifdef SKIP_ASM
+void cFlakeSpinnerLoad::func_00244540(tSpinnerSlot* slots, int progress)
+{
+    float steps[10] = {0.0f, 50.0f, 45.0f, 50.0f, 54.0f, 43.0f, 43.0f, 52.0f, 52.0f, 57.0f};
+    float heights[10] = {430.0f, 422.0f, 419.0f, 415.0f, 406.0f, 410.0f, 413.0f, 418.0f, 426.0f, 430.0f};
+    float scales[10] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
+    if (progress > 10) {
+        progress = 10;
+    }
+    float x = 120.0f;
+    for (int i = D_0032CA50 == 3; i < 10; i++) {
+        x += steps[i];
+        if (i >= progress) {
+            D_00337FE8.A = 0.38f;
+            D_00337FE8.R = 1.0f;
+            D_00337FE8.G = 1.0f;
+            D_00337FE8.B = 1.0f;
+        } else {
+            D_00337FE8.A = 1.0f;
+            D_00337FE8.R = 243.0f / 255.0f;
+            D_00337FE8.G = 216.0f / 255.0f;
+            D_00337FE8.B = 142.0f / 255.0f;
+        }
+        func_0014EED0(&slots[6 + i], x, heights[i], 0, 1.0f, scales[i]);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_002447A8);
 
-INCLUDE_ASM("main/loadmodules", func_002449F8);
+INCLUDE_ASM("main/loadmodules", func_002449F8__17cFlakeSpinnerLoadP12tSpinnerSlot);
+#ifdef SKIP_ASM
+void cFlakeSpinnerLoad::func_002449F8(tSpinnerSlot* slots)
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    tARGB white;
+    white.A = 1.0f;
+    white.R = 1.0f;
+    white.G = 1.0f;
+    white.B = 1.0f;
+    D_00337FE8.func_0014EEE8(white);
+    graphics->func_001E9458(5);
+    float height = slots[3].ScaleY;
+    func_001FC728(&slots[3], 0.0f, 480.0f - height - 80.0f + 18.0f, 0, 700.0f, height + height, 6.0f, 1.0f);
+    func_001FC728(&slots[3], -57.0f, -76.0f, 2, 700.0f, height + height, 6.0f, 1.0f);
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot6__17cFlakeSpinnerLoad);
 
-INCLUDE_ASM("main/loadmodules", func_00244EE8);
+INCLUDE_ASM("main/loadmodules", func_00244EE8__17cFlakeSpinnerLoadff);
+#ifdef SKIP_ASM
+void cFlakeSpinnerLoad::func_00244EE8(float x, float value)
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    float width = func_00250E98(value) * 45.0f;
+    x -= 30.0f;
+    x -= width * 0.5f;
+    graphics->func_001E9458(10);
+    D_00337FE8.A = 1.0f;
+    D_00337FE8.R = 1.0f;
+    D_00337FE8.G = 1.0f;
+    D_00337FE8.B = 1.0f;
+    func_001FC178(&Slot, x, 420.5f, 0, width, 45.0f);
+}
+#endif
 
-INCLUDE_ASM("main/loadmodules", func_00244FC8);
+INCLUDE_ASM("main/loadmodules", func_00244FC8__17cFlakeSpinnerLoadP12tSpinnerSlot);
 
 INCLUDE_ASM("main/loadmodules", func_00245598__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
@@ -366,23 +475,24 @@ void c1PTrackLoad::unknownSlot9()
     func_001F9A80(Unknown04, 0x2CC, 1);
     UnknownE24 = false;
     for (int i = 0; i < 3; i++) {
-        Pictures[i].init();
+        tLoadPicture* picture = &Pictures[i];
+        picture->init();
         switch (i) {
         case 0:
             if (D_0032B390.Unknown3708 == 1) {
-                func_002459B0(D_0032B390.Unknown3818, Pictures[i].File);
+                func_002459B0(D_0032B390.Unknown3818, picture->File);
             } else {
-                func_002459B0(D_0032B390.Roster.Unknown320, Pictures[i].File);
+                func_002459B0(getMode(&D_0032B390.Roster), picture->File);
             }
-            strcpy(Pictures[i].Name, "ldmo");
+            strcpy(picture->Name, "ldmo");
             break;
         case 1:
-            func_00245A48(func_00245598(), Pictures[i].File);
-            strcpy(Pictures[i].Name, "ldtr");
+            func_00245A48(func_00245598(), picture->File);
+            strcpy(picture->Name, "ldtr");
             break;
         case 2:
-            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(0)), Pictures[i].File);
-            strcpy(Pictures[i].Name, "ldri");
+            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(0)), picture->File);
+            strcpy(picture->Name, "ldri");
             break;
         }
     }
@@ -446,7 +556,7 @@ int c1PTrackLoad::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_00246700);
+INCLUDE_ASM("main/loadmodules", func_00246700__12c1PTrackLoad);
 
 INCLUDE_ASM("main/loadmodules", func_00246EE8);
 
@@ -517,15 +627,16 @@ void c2PTrackLoad::unknownSlot9()
     func_001F9A80(Unknown04, 0x2CC, 1);
     Unknown40C = false;
     for (int i = 0; i < 2; i++) {
-        Pictures[i].init();
+        tLoadPicture* picture = &Pictures[i];
+        picture->init();
         switch (i) {
         case 0:
-            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(0)), Pictures[i].File);
-            strcpy(Pictures[i].Name, "ldr1");
+            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(0)), picture->File);
+            strcpy(picture->Name, "ldr1");
             break;
         case 1:
-            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(1)), Pictures[i].File);
-            strcpy(Pictures[i].Name, "ldr2");
+            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(1)), picture->File);
+            strcpy(picture->Name, "ldr2");
             break;
         }
     }
@@ -551,7 +662,80 @@ int c2PTrackLoad::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_002485F8);
+INCLUDE_ASM("main/loadmodules", func_002485F8__12c2PTrackLoad);
+#ifdef SKIP_ASM
+void c2PTrackLoad::func_002485F8()
+{
+    int mode = D_0032B390.Roster.Unknown320;
+    if (D_0032B390.Unknown3708 == 1) {
+        mode = D_0032B390.Unknown3818;
+    }
+    D_003463F8[0] = 0xE81;
+    D_003463F8[1] = 0xE82;
+    D_003463F8[2] = 0xE83;
+    D_003463F8[3] = 0xE84;
+    switch (mode) {
+    case 1:
+    case 6:
+        func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE2B));
+        break;
+    case 2:
+    case 3:
+    case 7:
+        func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE71));
+        break;
+    case 8:
+    case 9:
+        return;
+    default:
+        func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE2F));
+        break;
+    }
+    switch (mode) {
+    case 6:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2E));
+        break;
+    case 2:
+    case 4:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2C));
+        break;
+    case 7:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE72));
+        break;
+    case 3:
+    case 5:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2D));
+        break;
+    default:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2A));
+        break;
+    }
+    int rider0 = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
+    int rider1 = D_0032B390.func_00164330(D_0032B390.func_00166580(1));
+    func_0017CCB8(Texts[8], getRiderName(rider0));
+    func_0017CCB8(Texts[9], getRiderName(rider1));
+    func_0017CC80(Texts[2], func_002C5160(getTexts(), 0x120));
+    func_0017CC80(Texts[7], func_002C5160(getTexts(), 0x123));
+    func_0017CC80(Texts[3], func_002C5160(getTexts(), D_003463F8[0]));
+    func_0017CC80(Texts[4], func_002C5160(getTexts(), D_003463F8[1]));
+    func_0017CC80(Texts[5], func_002C5160(getTexts(), D_003463F8[2]));
+    func_0017CC80(Texts[6], func_002C5160(getTexts(), D_003463F8[3]));
+    func_0017CC80(Texts[10], D_0032B390.func_00164808(D_0032B390.func_00166580(0)));
+    func_0017CC80(Texts[11], D_0032B390.func_00164808(D_0032B390.func_00166580(1)));
+    int level0 = getLevel(0);
+    int level1 = getLevel(1);
+    if (level0 == 6) {
+        func_0017CE38(Texts[12], func_002C5160(getTexts(), 0xC9E));
+    } else {
+        func_0017CE70(Texts[12], "%d", level0 + 1);
+    }
+    if (level1 == 6) {
+        func_0017CE38(Texts[13], func_002C5160(getTexts(), 0xC9E));
+    } else {
+        func_0017CE70(Texts[13], "%d", level1 + 1);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_00182060__12c2PTrackLoad);
 #ifdef SKIP_ASM
@@ -644,7 +828,87 @@ int c1PFELoad::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024A188);
+INCLUDE_ASM("main/loadmodules", func_0024A188__9c1PFELoad);
+#ifdef SKIP_ASM
+void c1PFELoad::func_0024A188()
+{
+    int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
+    tAIUnknown3294* record = getRecord(0);
+    switch (getMode(&D_0032B390.Roster)) {
+    case 1:
+        func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE7D));
+        break;
+    case 2:
+    case 3:
+    case 7:
+        func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE7E));
+        break;
+    case 4:
+    case 5:
+        func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE7F));
+        break;
+    }
+    switch (D_0032B390.Roster.Unknown320) {
+    case 6:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2E));
+        break;
+    case 2:
+    case 4:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2C));
+        break;
+    case 7:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE72));
+        break;
+    case 3:
+    case 5:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2D));
+        break;
+    default:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2A));
+        break;
+    }
+    func_0017CC80(Texts[2], func_002C5160(getTexts(), D_0032B390.func_0016B650(D_0032B390.Roster.Unknown31C)));
+    func_0017CC80(Texts[3], func_002C5160(getTexts(), 0x121));
+    func_0017CC80(Texts[5], func_002C5160(getTexts(), 0x123));
+    func_0017CC80(Texts[4], func_002C5160(getTexts(), 0x120));
+    func_0017CC80(Texts[6], func_002C5160(getTexts(), 0x125));
+    func_0017CC80(Texts[7], func_002C5160(getTexts(), 0x126));
+    func_0017CC80(Texts[8], func_002C5160(getTexts(), 0x127));
+    func_0017CC80(Texts[9], func_002C5160(getTexts(), 0x128));
+    func_0017CC80(Texts[10], func_002C5160(getTexts(), 0x129));
+    func_0017CC80(Texts[11], func_002C5160(getTexts(), 0x12A));
+    func_0017CC80(Texts[12], func_002C5160(getTexts(), 0x12B));
+    func_0017CCB8(Texts[13], getRiderName(rider));
+    func_0017CC80(Texts[14], D_0032B390.func_00164808(D_0032B390.func_00166580(0)));
+    int level0 = getLevel(0);
+    if (level0 == 6) {
+        func_0017CE38(Texts[15], func_002C5160(getTexts(), 0xC9E));
+    } else {
+        func_0017CE70(Texts[15], "%d", level0 + 1);
+    }
+    func_0017CE70(Texts[16], "%d", record->Unknown48);
+    func_0017CE70(Texts[17], "%d", record->Unknown1C);
+    func_0017CE70(Texts[18], "%d", record->Unknown10);
+    func_0017CE70(Texts[19], "%d", record->Unknown14);
+    func_00243B88(static_cast<int>(record->Unknown5C * 100.0f), Texts[20]);
+    func_00243B88(static_cast<int>(record->Unknown60 * 100.0f), Texts[21]);
+    func_00243B88(static_cast<int>(record->Unknown64 * 100.0f), Texts[22]);
+    Unknown40C.func_001F11C0(1, 1, 1, 0, 0, func_0017CC48(Texts[0]));
+    Unknown40C.func_001F11C0(2, 2, 1, 0, 0, func_0017CC48(Texts[1]));
+    Unknown40C.func_001F11C0(3, 3, 1, 0, 0, func_0017CC48(Texts[2]));
+    Unknown40C.func_001F11C0(4, 4, 70, 3, 0, 1000);
+    Unknown40C.func_001F11C0(5, 4, 1, 0, 0, func_0017CC48(Texts[13]) + 8);
+    Unknown40C.func_001F11C0(6, 5, 1, 0, 0, func_0017CC48(Texts[15]) + 8);
+    Unknown40C.func_001F11C0(7, 6, 1, 0, 0, func_0017CC48(Texts[14]) + 8);
+    Unknown40C.func_001F11C0(8, 7, 1, 0, 0, func_0017CC48(Texts[16]) + 8);
+    Unknown40C.func_001F11C0(9, 8, 1, 0, 0, func_0017CC48(Texts[17]) + 8);
+    Unknown40C.func_001F11C0(10, 9, 1, 0, 0, func_0017CC48(Texts[18]) + 8);
+    Unknown40C.func_001F11C0(11, 10, 1, 0, 0, func_0017CC48(Texts[19]) + 8);
+    Unknown40C.func_001F11C0(12, 11, 1, 0, 0, func_0017CC48(Texts[20]) + 8);
+    Unknown40C.func_001F11C0(13, 12, 1, 0, 0, func_0017CC48(Texts[21]) + 8);
+    Unknown40C.func_001F11C0(14, 13, 1, 0, 0, func_0017CC48(Texts[22]) + 60);
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot5__9c1PFELoad);
 #ifdef SKIP_ASM
@@ -658,7 +922,26 @@ void c1PFELoad::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024A988);
+INCLUDE_ASM("main/loadmodules", unknownSlot7__9c1PFELoad);
+#ifdef SKIP_ASM
+void c1PFELoad::unknownSlot7()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    if (UnknownF14) {
+        func_00244FC8(Slots);
+        func_002449F8(Slots);
+        graphics->func_001E9458(7);
+        tARGB white;
+        white.A = 1.0f;
+        white.R = 1.0f;
+        white.G = 1.0f;
+        white.B = 1.0f;
+        D_00337FE8.func_0014EEE8(white);
+        func_0014EED0(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
+        func_00244540(Slots, D_00337C58->Unknown08);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_0024AA70);
 
@@ -692,15 +975,16 @@ void c2PFELoad::unknownSlot9()
     func_001F9A80(Unknown04, 0x2CC, 1);
     Unknown116C = false;
     for (int i = 0; i < 2; i++) {
-        Pictures[i].init();
+        tLoadPicture* picture = &Pictures[i];
+        picture->init();
         switch (i) {
         case 0:
-            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(0)), Pictures[i].File);
-            strcpy(Pictures[i].Name, "ldr1");
+            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(0)), picture->File);
+            strcpy(picture->Name, "ldr1");
             break;
         case 1:
-            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(1)), Pictures[i].File);
-            strcpy(Pictures[i].Name, "ldr2");
+            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(1)), picture->File);
+            strcpy(picture->Name, "ldr2");
             break;
         }
     }
@@ -741,7 +1025,86 @@ int c2PFELoad::unknownSlot3()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024BBD0);
+INCLUDE_ASM("main/loadmodules", func_0024BBD0__9c2PFELoad);
+#ifdef SKIP_ASM
+void c2PFELoad::func_0024BBD0()
+{
+    int rider0 = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
+    int rider1 = D_0032B390.func_00164330(D_0032B390.func_00166580(1));
+    tAIUnknown3294* record0 = getRecord(0);
+    tAIUnknown3294* record1 = getRecord(1);
+    switch (getMode(&D_0032B390.Roster)) {
+    case 1:
+        func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE7D));
+        break;
+    case 2:
+    case 3:
+    case 7:
+        func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE7E));
+        break;
+    }
+    switch (D_0032B390.Roster.Unknown320) {
+    case 6:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2E));
+        break;
+    case 2:
+    case 4:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2C));
+        break;
+    case 7:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2C));
+        break;
+    case 3:
+    case 5:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2D));
+        break;
+    default:
+        func_0017CC80(Texts[1], func_002C5160(getTexts(), 0xE2A));
+        break;
+    }
+    func_0017CC80(Texts[2], func_002C5160(getTexts(), D_0032B390.func_0016B650(D_0032B390.Roster.Unknown31C)));
+    func_0017CC80(Texts[3], func_002C5160(getTexts(), 0x121));
+    func_0017CC80(Texts[4], func_002C5160(getTexts(), 0x120));
+    func_0017CC80(Texts[5], func_002C5160(getTexts(), 0x123));
+    func_0017CC80(Texts[6], func_002C5160(getTexts(), 0x125));
+    func_0017CC80(Texts[7], func_002C5160(getTexts(), 0x126));
+    func_0017CC80(Texts[8], func_002C5160(getTexts(), 0x127));
+    func_0017CC80(Texts[9], func_002C5160(getTexts(), 0x128));
+    func_0017CC80(Texts[10], func_002C5160(getTexts(), 0x129));
+    func_0017CC80(Texts[11], func_002C5160(getTexts(), 0x12A));
+    func_0017CC80(Texts[12], func_002C5160(getTexts(), 0x12B));
+    func_0017CCB8(Texts[13], getRiderName(rider0));
+    func_0017CC80(Texts[14], D_0032B390.func_00164808(D_0032B390.func_00166580(0)));
+    int level0 = getLevel(0);
+    if (level0 == 6) {
+        func_0017CE38(Texts[15], func_002C5160(getTexts(), 0xC9E));
+    } else {
+        func_0017CE70(Texts[15], "%d", level0 + 1);
+    }
+    func_0017CE70(Texts[16], "%d", record0->Unknown48);
+    func_0017CE70(Texts[17], "%d", record0->Unknown1C);
+    func_0017CE70(Texts[18], "%d", record0->Unknown10);
+    func_0017CE70(Texts[19], "%d", record0->Unknown14);
+    func_00243B88(static_cast<int>(record0->Unknown5C * 100.0f), Texts[20]);
+    func_00243B88(static_cast<int>(record0->Unknown60 * 100.0f), Texts[21]);
+    func_00243B88(static_cast<int>(record0->Unknown64 * 100.0f), Texts[22]);
+    func_0017CCB8(Texts[23], getRiderName(rider1));
+    func_0017CC80(Texts[24], D_0032B390.func_00164808(D_0032B390.func_00166580(1)));
+    int level1 = getLevel(1);
+    if (level1 == 6) {
+        func_0017CE38(Texts[25], func_002C5160(getTexts(), 0xC9E));
+    } else {
+        func_0017CE70(Texts[25], "%d", level1 + 1);
+    }
+    func_0017CE70(Texts[26], "%d", record1->Unknown48);
+    func_0017CE70(Texts[27], "%d", record1->Unknown1C);
+    func_0017CE70(Texts[28], "%d", record1->Unknown10);
+    func_0017CE70(Texts[29], "%d", record1->Unknown14);
+    func_00243B88(static_cast<int>(record1->Unknown5C * 100.0f), Texts[30]);
+    func_00243B88(static_cast<int>(record1->Unknown60 * 100.0f), Texts[31]);
+    func_00243B88(static_cast<int>(record1->Unknown64 * 100.0f), Texts[32]);
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot5__9c2PFELoad);
 #ifdef SKIP_ASM
@@ -813,7 +1176,32 @@ void cFELoadFromQuit::func_00182060()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024D1A0);
+INCLUDE_ASM("main/loadmodules", func_0024D1A0__15cFELoadFromQuit);
+#ifdef SKIP_ASM
+void cFELoadFromQuit::func_0024D1A0()
+{
+    func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE30));
+    if (Unknown1E64) {
+        do {
+            Unknown1B4C = BXrand() % 19;
+        } while (Unknown1B4C == 17);
+    } else {
+        int track = D_0032B390.func_00164730(D_0032B390.func_00166580(0));
+        if (track == 31 || track == 32) {
+            do {
+                Unknown1B4C = BXrand() % 19;
+            } while (Unknown1B4C != 3 && Unknown1B4C != 4 && Unknown1B4C != 6 && Unknown1B4C != 15);
+        } else {
+            do {
+                Unknown1B4C = BXrand() % 19;
+            } while (Unknown1B4C == 17);
+        }
+    }
+    Unknown40C.func_001F11C0(1, 1, 2, 0, 0, func_0017CC48(Texts[0]));
+    Unknown40C.func_001F11C0(2, 2, 1, 0, 0, func_0017CC48(func_002C5160(getTexts(), Unknown1B4C * 2 + 0xCFF)));
+    Unknown40C.func_001F11C0(3, 3, 1, 0, 0, func_0017CC48(func_002C5160(getTexts(), Unknown1B4C * 2 + 0xD00)));
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot5__15cFELoadFromQuit);
 #ifdef SKIP_ASM
@@ -827,7 +1215,26 @@ void cFELoadFromQuit::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024D3E8);
+INCLUDE_ASM("main/loadmodules", unknownSlot7__15cFELoadFromQuit);
+#ifdef SKIP_ASM
+void cFELoadFromQuit::unknownSlot7()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    if (Unknown1E60) {
+        func_00244FC8(Slots);
+        func_002449F8(Slots);
+        graphics->func_001E9458(7);
+        tARGB white;
+        white.A = 1.0f;
+        white.R = 1.0f;
+        white.G = 1.0f;
+        white.B = 1.0f;
+        D_00337FE8.func_0014EEE8(white);
+        func_0014EED0(&Slots[16], 28.0f, 235.0f, 0x40, 1.15f, 1.15f);
+        func_00244540(Slots, D_00337C58->Unknown08);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_0024D4D0);
 
@@ -888,7 +1295,7 @@ INCLUDE_ASM("main/loadmodules", func_0024E228__18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 void cTrickTutorialLoad::func_0024E228()
 {
-    func_0017CC80(Unknown6A0, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xE80));
+    func_0017CC80(Texts[0], func_002C5160(getTexts(), 0xE80));
 }
 #endif
 
@@ -904,7 +1311,26 @@ void cTrickTutorialLoad::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024E2C0);
+INCLUDE_ASM("main/loadmodules", unknownSlot7__18cTrickTutorialLoad);
+#ifdef SKIP_ASM
+void cTrickTutorialLoad::unknownSlot7()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    if (Unknown9EC) {
+        func_00244FC8(Slots);
+        func_002449F8(Slots);
+        graphics->func_001E9458(7);
+        tARGB white;
+        white.A = 1.0f;
+        white.R = 1.0f;
+        white.G = 1.0f;
+        white.B = 1.0f;
+        D_00337FE8.func_0014EEE8(white);
+        func_0014EED0(&Slots[20], 320.0f, 240.0f, 0x60, 1.1f, 1.1f);
+        func_00244540(Slots, D_00337C58->Unknown08);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_0024E3A8);
 
@@ -938,11 +1364,12 @@ void cRiderRankingLoad::unknownSlot9()
     func_001F9A80(Unknown04, 0x2CC, 1);
     UnknownD70 = false;
     for (int i = 0; i < 1; i++) {
-        Pictures[i].init();
+        tLoadPicture* picture = &Pictures[i];
+        picture->init();
         switch (i) {
         case 0:
-            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(0)), Pictures[i].File);
-            strcpy(Pictures[i].Name, "ldr1");
+            func_00245B68(D_0032B390.func_00164330(D_0032B390.func_00166580(0)), picture->File);
+            strcpy(picture->Name, "ldr1");
             break;
         }
     }
@@ -971,7 +1398,35 @@ void cRiderRankingLoad::func_00182060()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024F520);
+INCLUDE_ASM("main/loadmodules", func_0024F520__17cRiderRankingLoad);
+#ifdef SKIP_ASM
+void cRiderRankingLoad::func_0024F520()
+{
+    int rider;
+    int board;
+    getPrizeBoard(rider, board);
+    func_0017CC80(Text0, func_002C5160(getTexts(), 0xD2A));
+    func_0017CC80(Text1, func_002C5160(getTexts(), 0xD2B));
+    func_0017CC80(Text2, func_002C5160(getTexts(), 0xD2C));
+    func_0017CC80(Text3, D_0032B390.func_00164808(D_0032B390.func_00166580(0)));
+    func_0017CC80(Text4, func_002C5160(getTexts(), 0xD2D));
+    const tBoardInfo* info = &D_00332148[rider][board];
+    func_0017CCB8(Text5, info->Unknown00);
+    func_0017CC80(Text6, func_002C5160(getTexts(), 0xD2E));
+    if (info->Unknown08 == 0) {
+        func_0017CC80(Text7, func_002C5160(getTexts(), 0x81));
+    } else if (info->Unknown08 == 1) {
+        func_0017CC80(Text7, func_002C5160(getTexts(), 0xB9));
+    } else if (info->Unknown08 == 2) {
+        func_0017CC80(Text7, func_002C5160(getTexts(), 0x79));
+    }
+    Unknown40C.func_001F11C0(1, 1, 2, 0, 0, func_0017CC48(Text0));
+    Unknown40C.func_001F11C0(2, 2, 1, 0, 0, func_0017CC48(Text1));
+    Unknown40C.func_001F11C0(3, 3, 2, 0, 0, func_0017CC48(Text3) + 4);
+    Unknown40C.func_001F11C0(4, 4, 2, 0, 0, func_0017CC48(Text5) + 4);
+    Unknown40C.func_001F11C0(5, 5, 2, 0, 0, func_0017CC48(Text7) + 4);
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot5__17cRiderRankingLoad);
 #ifdef SKIP_ASM
