@@ -150,7 +150,7 @@ void cFEStateMCOverlay::func_00276460()
     widget = new ("cFE3DWText", 0x10)
         cFE3DWText(this, 0, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
     strcpy(text, "  ");
-    func_002B0FB8(widget, reinterpret_cast<const unsigned short*>(text));
+    func_002B0FB8(widget, text);
     widget->ID = 22;
     static_cast<cFE3DWGroup*>(func_002763E0())->func_002762E0(widget);
 
@@ -168,7 +168,7 @@ void cFEStateMCOverlay::func_00276460()
         widget->unknownSlot13(offset);
     }
     widget->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
-    func_002B0FB8(widget, reinterpret_cast<const unsigned short*>("  "));
+    func_002B0FB8(widget, "  ");
     Unknown2C78->func_002762E0(widget);
     Unknown2C78->Unknown70 = 6;
     Unknown2C78->unknownSlot4(0);
@@ -192,7 +192,7 @@ void cFEStateMCOverlay::func_00276460()
 
     Unknown2C7C = new ("cFE3DWText", 0x10)
         cFE3DWText(this, 0, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
-    func_002B0FB8(Unknown2C7C, reinterpret_cast<const unsigned short*>("Status message"));
+    func_002B0FB8(Unknown2C7C, "Status message");
     Unknown2C7C->ID = 17;
     Unknown2C7C->unknownSlot4(0);
     Unknown2C7C->Unknown70 = 1;

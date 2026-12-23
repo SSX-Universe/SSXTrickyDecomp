@@ -95,6 +95,6 @@ inline cFE3DWidget* getWidget(cFE3DState* state, int id)
 
 extern int D_00348028;
 extern int D_003AE51C;
-void func_002B0FB8(cFE3DWidget* text, const unsigned short* string);
+void func_002B0FB8(cFE3DWidget* text, const char* string);
 
 #endif
