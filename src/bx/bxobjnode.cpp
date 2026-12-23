@@ -18,8 +18,20 @@ unsigned int cBxSortObjNode::ObjNodeNoSortIndex;
 #endif
 
 INCLUDE_ASM("bx/bxobjnode", __10cBxObjNodei);
+#ifdef SKIP_ASM
+cBxObjNode::cBxObjNode(const int bucket)
+{
+    gBucketMan.add(this, bucket);
+}
+#endif
 
 INCLUDE_ASM("bx/bxobjnode", __10cBxObjNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cBxObjNode::cBxObjNode(const int bucket, cBxReplayFrame* data)
+{
+    gBucketMan.add(this, bucket);
+}
+#endif
 
 INCLUDE_ASM("bx/bxobjnode", _$_10cBxObjNode);
 #ifdef SKIP_ASM
