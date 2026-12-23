@@ -438,8 +438,8 @@ public:
     void func_001601D0(cBoarderSequence* sequence);
     void func_00160B20(cBoarderSequence* sequence);
     void func_00160AF0(cBoarderSequence* sequence);
-    void func_00161360(cBoarderSequence* sequence);
-    void func_001613A0(cBoarderSequence* sequence);
+    int func_00161360(cBoarderSequence* sequence);
+    int func_001613A0(cBoarderSequence* sequence);
     int func_00161400(cBoarderSequence* sequence);
     int func_00161528(cBoarderSequence* sequence);
     int func_00161568(cBoarderSequence* sequence);

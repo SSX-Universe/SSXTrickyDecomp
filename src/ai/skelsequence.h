@@ -48,6 +48,8 @@ public:
     void func_0015A658(float delta);
     void func_0015A690(int value);
     cBoarderSequence* func_0015A6C8(int id);
+    cBoarderSequence* func_0015A700();
+    void func_0015A760();
     void func_0015A798(cBxReplayFrame* data);
     void func_0015A818(cBxReplayFrame* data);
     void func_00203AE0(cSkelSequence* node);

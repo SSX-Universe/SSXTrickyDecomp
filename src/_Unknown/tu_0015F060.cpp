@@ -8,26 +8,107 @@
 struct tRiderSequenceInfo {
     /* 0x00 */ char Unknown00[8];
     /* 0x08 */ int UpdateType;
-    /* 0x0C */ char Unknown0C[4];
+    /* 0x0C */ int EndType; // descriptive name: what follows when it has ended
     /* 0x10 */ int Layer;
-    /* 0x14 */ char Unknown14[8];
+    /* 0x14 */ int Unknown14; // frames to fade in over
+    /* 0x18 */ int Unknown18;
 };
 extern tRiderSequenceInfo D_00325FA8[];
+int func_0015ADA8(int id, cBoarder* rider);
+float func_002510F8(float value); // an arc tangent
+
+// The animations of a rider's ride style: what each number is for is unknown.
+extern int D_00379190[][5];
+extern int D_003794B8[][6][5];
 extern int D_00379180[];
 extern int D_003791D0[][2];
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F060);
+INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F060__14cAIUnknown46C0P16cBoarderSequenceP17tSkelSequenceListiii);
+#ifdef SKIP_ASM
+int cAIUnknown46C0::func_0015F060(cBoarderSequence* sequence, tSkelSequenceList* list, int id, int offset, int start)
+{
+    int animation = func_0015ADA8(id, Unknown24);
+    if (animation == 0x585) {
+        sequence->unknownSlot0();
+        return 0x300;
+    }
+    tRiderSequenceInfo* info = &D_00325FA8[id];
+    sequence->Unknown68 = 1;
+    sequence->Id = id;
+    sequence->Unknown28 = 1;
+    sequence->func_00159BB8(0, animation);
+    sequence->Unknown64 = Unknown014;
+    sequence->Unknown14 = Unknown020;
+    sequence->Count = 1;
+    sequence->Unknown18 = Unknown01C;
+    int frame = 0;
+    switch (start) {
+    case 1:
+        if (sequence->Animations[0]->Frames->Marks[0] != 0xFFFF) {
+            frame = sequence->Animations[0]->Frames->Marks[0];
+        }
+        break;
+    case 2:
+        if (sequence->Animations[0]->Frames->Marks[1] != 0xFFFF) {
+            frame = sequence->Animations[0]->Frames->Marks[1];
+        }
+        break;
+    case 3:
+        if (sequence->Animations[0]->Frames->Marks[2] != 0xFFFF) {
+            frame = sequence->Animations[0]->Frames->Marks[2];
+        }
+        break;
+    case 4:
+        if (sequence->Animations[0]->Frames->Marks[3] != 0xFFFF) {
+            frame = sequence->Animations[0]->Frames->Marks[3];
+        }
+        break;
+    case 6:
+        frame = sequence->Animations[0]->Frames->Count - 1;
+        break;
+    case 5:
+        break;
+    }
+    frame += offset;
+    float time = frame;
+    sequence->Frames[0] = time < 0.0f ? 0.0f : time;
+    sequence->Unknown10 = Unknown018;
+    switch (info->UpdateType) {
+    case 1:
+        sequence->Unknown60 = sequence->Animations[0]->Frames->Marks[1];
+        break;
+    case 2:
+        sequence->Unknown60 = sequence->Animations[0]->Frames->Count - 1;
+        break;
+    case 3:
+        sequence->Unknown20 = 1;
+        break;
+    }
+    sequence->Unknown08 = 1.0f;
+    sequence->func_0015A330(info->Unknown18);
+    int frames = info->Unknown14;
+    if (frames == 0) {
+        list->func_00203C20();
+        func_0015F020();
+    } else if (list == &Layers[1] || list->Head.Next != &list->Tail) {
+        list->func_0015A760();
+        list->func_0015A600(frames);
+        sequence->Unknown08 = 0.0f;
+        sequence->func_00159E38(frames);
+    }
+    list->func_00203AE0(sequence);
+    return id;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F300__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 88.1%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_0015F300(cBoarderSequence* sequence)
 {
     for (int i = 0; i < 4; i++) {
-        tSequenceAnim* anim = sequence->Animations[0];
         if ((sequence->SoundFlags >> i) & 1) {
-            D_00343050->func_00235780(Unknown24, anim->Frames->Unknown1C[i]);
+            D_00343050->func_00235780(Unknown24, sequence->Animations[0]->Frames->Unknown1C[i]);
         }
     }
 }
@@ -35,12 +116,11 @@ void cAIUnknown46C0::func_0015F300(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F390__14cAIUnknown46C0f);
 #ifdef SKIP_ASM
-// 87.9%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_0015F390(float value)
 {
     for (int i = 0; i < 3; i++) {
-        tSkelSequenceList& layer = Layers[i];
-        for (cSkelSequence* node = layer.Head.Next; node != &layer.Tail; node = node->Next) {
+        cSkelSequence* end = &(Layers + i)->Tail;
+        for (cSkelSequence* node = (Layers + i)->Head.Next; node != end; node = node->Next) {
             func_0015F440(static_cast<cBoarderSequence*>(node), value);
         }
     }
@@ -95,19 +175,128 @@ void cAIUnknown46C0::func_0015F440(cBoarderSequence* sequence, float delta)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F5B8);
+INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F5B8__14cAIUnknown46C0P16cBoarderSequence);
+#ifdef SKIP_ASM
+void cAIUnknown46C0::func_0015F5B8(cBoarderSequence* sequence)
+{
+    int id = sequence->Id;
+    int layer = D_00325FA8[id].Layer;
+    if (sequence->Unknown68) {
+        switch (D_00325FA8[id].EndType) {
+        case 0:
+            SequenceIds[layer] = func_00161640(sequence, id);
+            break;
+        case 1:
+            SequenceIds[layer] = func_001613A0(sequence);
+            break;
+        case 2:
+            SequenceIds[layer] = func_00161528(sequence);
+            break;
+        case 3:
+            SequenceIds[layer] = func_00161360(sequence);
+            break;
+        case 4:
+            SequenceIds[layer] = func_00161400(sequence);
+            break;
+        case 5:
+            SequenceIds[layer] = func_00161568(sequence);
+            break;
+        case 6:
+            SequenceIds[layer] = func_001615A8(sequence);
+            break;
+        case 7:
+            SequenceIds[layer] = func_001615E8(sequence);
+            break;
+        }
+    } else {
+        Layers[layer].func_00203BD8(sequence);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F700__14cAIUnknown46C0);
+#ifdef SKIP_ASM
+void cAIUnknown46C0::func_0015F700()
+{
+    cBoarderSequence* ended[12];
+    int count = 0;
+    for (int i = 0; i < 3; i++) {
+        cSkelSequence* end = &(Layers + i)->Tail;
+        for (cSkelSequence* node = (Layers + i)->Head.Next; node != end; node = node->Next) {
+            if (node->Unknown24) {
+                ended[count++] = static_cast<cBoarderSequence*>(node);
+            }
+        }
+    }
+    for (int j = 0; j < count; j++) {
+        func_0015F5B8(ended[j]);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F7C8__14cAIUnknown46C0);
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FA40);
+INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FA40__14cAIUnknown46C0i);
+#ifdef SKIP_ASM
+t4Vector cAIUnknown46C0::func_0015FA40(int layer)
+{
+    int sequence = func_0015ADA8(SequenceIds[layer], Unknown24);
+    tAnimKey key = D_003211A8.func_00158D68(sequence);
+    t4Vector position;
+    D_003211A8.getPosition(key, position);
+    position *= Unknown24->Unknown464->Unknown60;
+    return position;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FB08__14cAIUnknown46C0i);
+#ifdef SKIP_ASM
+int cAIUnknown46C0::func_0015FB08(int id)
+{
+    int sequence = func_0015ADA8(id, Unknown24);
+    tAnimKey key = D_003211A8.func_00158D68(sequence);
+    for (int i = 0; i < 4; i++) {
+        int mark = D_003211A8.getMark(key, i);
+        if (mark >= 0) {
+            return mark;
+        }
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FBB8);
+INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FBB8__14cAIUnknown46C0ii);
+#ifdef SKIP_ASM
+// Sets the first mark an animation has; -1 clears them all.
+void cAIUnknown46C0::func_0015FBB8(int id, int mark)
+{
+    int sequence = func_0015ADA8(id, Unknown24);
+    tAnimKey key = D_003211A8.func_00158D68(sequence);
+    for (int i = 0; i < 4; i++) {
+        if (D_003211A8.getMark(key, i) >= 0) {
+            D_003211A8.setMark(key, i, mark);
+            break;
+        }
+    }
+    if (mark == -1) {
+        for (int i = 0; i < 4; i++) {
+            D_003211A8.setMark(key, i, -1);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FCF8__14cAIUnknown46C0iii);
+#ifdef SKIP_ASM
+int cAIUnknown46C0::func_0015FCF8(int id, int arg, int frames)
+{
+    int layer = D_00325FA8[id].Layer;
+    tSkelSequenceList* list = &Layers[layer];
+    SequenceIds[layer] = func_0015F060(list->func_0015A700(), list, id, arg, frames);
+    D_00343050->func_00235778(func_0015EEC0(layer));
+    return SequenceIds[layer];
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FDD0__14cAIUnknown46C0i);
 #ifdef SKIP_ASM
@@ -117,7 +306,15 @@ int cAIUnknown46C0::func_0015FDD0(int layer)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FDE0);
+INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FDE0__14cAIUnknown46C0ii);
+#ifdef SKIP_ASM
+float cAIUnknown46C0::func_0015FDE0(int mark, int layer)
+{
+    int sequence = func_0015ADA8(SequenceIds[layer], Unknown24);
+    tAnimKey key = D_003211A8.func_00158D68(sequence);
+    return D_003211A8.getMarkTime(key, mark - 1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015FE70__14cAIUnknown46C0i);
 #ifdef SKIP_ASM
@@ -149,7 +346,7 @@ int cAIUnknown46C0::func_0015FF40(int layer)
 {
     cBoarderSequence* sequence = Layers[layer].func_0015A6C8(SequenceIds[layer]);
     if (sequence) {
-        return sequence->Frame >= sequence->Animations[0]->Frames->Count - 1;
+        return sequence->Frames[0] >= sequence->Animations[0]->Frames->Count - 1;
     }
     return 0;
 }
@@ -206,7 +403,7 @@ void cAIUnknown46C0::func_00160140(cBoarderSequence* sequence)
     sequence->func_00159BB8(0, D_00379180[Unknown24->Unknown420]);
     sequence->Weights[0] = 1.0f;
     sequence->Count = 1;
-    sequence->Frame = progress * (sequence->Animations[0]->Frames->Count - 1);
+    sequence->Frames[0] = progress * (sequence->Animations[0]->Frames->Count - 1);
 }
 #endif
 
@@ -226,7 +423,7 @@ void cAIUnknown46C0::func_001605A0(cBoarderSequence* sequence, float delta)
     sequence->Weights[1] = weight;
     float progress = sequence->func_00159E80();
     sequence->Count = 2;
-    sequence->Frame1 = progress * (sequence->Animations[1]->Frames->Count - 1);
+    sequence->Frames[1] = progress * (sequence->Animations[1]->Frames->Count - 1);
 }
 #endif
 
@@ -236,19 +433,49 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_00160AF0__14cAIUnknown46C0P16cBoarderSe
 #ifdef SKIP_ASM
 void cAIUnknown46C0::func_00160AF0(cBoarderSequence* sequence)
 {
-    sequence->Frame = Unknown24->Unknown238.Vector.X * (sequence->Animations[0]->Frames->Count - 1);
+    sequence->Frames[0] = Unknown24->Unknown238.Vector.X * (sequence->Animations[0]->Frames->Count - 1);
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00160B20__14cAIUnknown46C0P16cBoarderSequence);
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161118__14cAIUnknown46C0P16cBoarderSequencef);
+#ifdef SKIP_ASM
+void cAIUnknown46C0::func_00161118(cBoarderSequence* sequence, float delta)
+{
+    cBoarder* rider = Unknown24;
+    float weight = rider->Unknown208.Vector.X;
+    float speed = rider->Unknown214.Vector.X;
+    float amount = fabsf(speed);
+    sequence->Count = 2;
+    sequence->Weights[0] = 1.0f - weight;
+    sequence->Weights[1] = weight;
+    int style = rider->Unknown420;
+    int kind = rider->Unknown1DC;
+    if (amount == 0.0f || kind == 1 || kind == 2) {
+        sequence->func_00159BB8(0, D_003794B8[style][4][kind]);
+        sequence->func_00159BB8(1, D_003794B8[style][5][kind]);
+        sequence->Unknown20 = 1;
+        sequence->func_0015A030(delta);
+        return;
+    }
+    if (speed > 0.0f) {
+        sequence->func_00159BB8(0, D_003794B8[style][0][kind]);
+        sequence->func_00159BB8(1, D_003794B8[style][1][kind]);
+    } else {
+        sequence->func_00159BB8(0, D_003794B8[style][2][kind]);
+        sequence->func_00159BB8(1, D_003794B8[style][3][kind]);
+    }
+    sequence->Frames[0] = amount * (sequence->Animations[0]->Frames->Count - 1);
+    sequence->Frames[1] = amount * (sequence->Animations[1]->Frames->Count - 1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161300__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
 void cAIUnknown46C0::func_00161300(cBoarderSequence* sequence)
 {
-    sequence->Frame = (1.0f - Unknown24->Unknown208.Vector.X) * (sequence->Animations[0]->Frames->Count - 1);
+    sequence->Frames[0] = (1.0f - Unknown24->Unknown208.Vector.X) * (sequence->Animations[0]->Frames->Count - 1);
 }
 #endif
 
@@ -287,28 +514,85 @@ void cAIUnknown46C0::func_00161358(cBoarderSequence* sequence, float delta)
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161360__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
 // 58.8%, see doc/problematic_functions.md
-void cAIUnknown46C0::func_00161360(cBoarderSequence* sequence)
+int cAIUnknown46C0::func_00161360(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
-    func_0015FCF8(0x202, 0, 5);
+    return func_0015FCF8(0x202, 0, 5);
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001613A0__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 67.3%, see doc/problematic_functions.md
-void cAIUnknown46C0::func_001613A0(cBoarderSequence* sequence)
+// Inlined by retail (descriptive name).
+static inline void clearVector(t3vect& v)
+{
+    v.Vector.Z = 0.0f;
+    v.Vector.X = 0.0f;
+    v.Vector.Y = 0.0f;
+}
+
+int cAIUnknown46C0::func_001613A0(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
     cBoarder* rider = Unknown24;
-    rider->Unknown1FC.Vector.X = 0.0f;
-    rider->Unknown1FC.Vector.Y = 0.0f;
-    rider->Unknown1FC.Vector.Z = 0.0f;
-    rider->Unknown208.Vector.X = 0.0f;
-    rider->Unknown208.Vector.Y = 0.0f;
-    rider->Unknown208.Vector.Z = 0.0f;
-    func_0015FCF8(0x1FF, 0, 5);
+    clearVector(rider->Unknown1FC);
+    clearVector(rider->Unknown208);
+    return func_0015FCF8(0x1FF, 0, 5);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0015F060", func_00161400);
+INCLUDE_ASM("_Unknown/tu_0015F060", func_00161400__14cAIUnknown46C0P16cBoarderSequence);
+#ifdef SKIP_ASM
+int cAIUnknown46C0::func_00161400(cBoarderSequence* sequence)
+{
+    int id = sequence->Id;
+    Layers[0].func_00203BD8(sequence);
+    switch (id) {
+    case 0x226:
+        id = func_0015FCF8(0x22E, 0, 5);
+        break;
+    case 0x228:
+        id = func_0015FCF8(0x230, 0, 5);
+        break;
+    case 0x229:
+        id = func_0015FCF8(0x231, 0, 5);
+        break;
+    case 0x22A:
+        id = func_0015FCF8(0x232, 0, 5);
+        break;
+    case 0x22B:
+        id = func_0015FCF8(0x233, 0, 5);
+        break;
+    case 0x22C:
+        id = func_0015FCF8(0x234, 0, 5);
+        break;
+    case 0x22D:
+        id = func_0015FCF8(0x235, 0, 5);
+        break;
+    case 0x271:
+        id = func_0015FCF8(0x234, 0, 5);
+        break;
+    case 0x270:
+        id = func_0015FCF8(0x235, 0, 5);
+        break;
+    case 0x273:
+        id = func_0015FCF8(0x22E, 0, 5);
+        break;
+    case 0x275:
+        id = func_0015FCF8(0x234, 0, 5);
+        break;
+    case 0x274:
+        id = func_0015FCF8(0x235, 0, 5);
+        break;
+    case 0x227:
+    case 0x272:
+    case 0x276:
+        id = func_0015FCF8(0x22F, 0, 5);
+        break;
+    case 0x277:
+        id = func_0015FCF8(0x22F, 0, 5);
+        break;
+    }
+    return id;
+}
+#endif

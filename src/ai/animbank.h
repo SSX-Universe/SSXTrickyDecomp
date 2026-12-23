@@ -2,12 +2,15 @@
 #define AI_ANIMBANK_H
 
 #include "ai/asyncbigfile.h"
+#include "math/vector.h"
 
 // Named by the allocation tag of its buffer, "AnimMemBank" (0x378FA0, in func_00157DA0).
 class tAnimMemBank {
 public:
+    tAnimMemBank();
     ~tAnimMemBank();
     void func_00157DA0(int size);
+    void func_00157D68();
     char* func_00157E68(int size);
     void func_00157EA8();
 
@@ -20,7 +23,8 @@ public:
 // descriptive name
 struct tSequenceFrames {
     /* 0x00 */ int NameHash;
-    /* 0x04 */ char Unknown04[5];
+    /* 0x04 */ int Unknown04; // an index into the bank's table of offsets
+    /* 0x08 */ char Unknown08;
     /* 0x09 */ unsigned char ChildCount;
     /* 0x0A */ unsigned short Count;
     /* 0x0C */ unsigned short Marks[4];
@@ -28,19 +32,27 @@ struct tSequenceFrames {
     /* 0x1C */ unsigned short Unknown1C[4];
 };
 
+// A joint of a skeleton (descriptive name). Size 0x54.
+struct tAnimJoint {
+    /* 0x00 */ char Unknown00[0x14];
+    /* 0x14 */ unsigned short Flags; // descriptive name: 1 and 2 each add three tracks
+    /* 0x16 */ char Unknown16[0x3E];
+};
+
 // descriptive name
 class tSequenceAnim {
 public:
     tSequenceAnim();
     void func_001598E8(tSequenceFrames* frames, char* first, char* second);
+    void func_00159910(const tAnimJoint* joints, int count);
     void func_00159A80();
 
     /* 0x000 */ int AnimIndex;
     /* 0x004 */ int BankIndex;
     /* 0x008 */ tSequenceFrames* Frames;
     /* 0x00C */ tSequenceAnim* Children[8];
-    /* 0x02C */ char Unknown02C[0x78];
-    /* 0x0A4 */ int Unknown0A4[128];
+    /* 0x02C */ int Unknown02C[30]; // where each joint's tracks start in Unknown0A4
+    /* 0x0A4 */ char* Unknown0A4[128];
     /* 0x2A4 */ char* First;
     /* 0x2A8 */ char* Second;
 };
@@ -55,6 +67,15 @@ struct tAnimFileHeader {
 
 // descriptive name
 struct tAnimKey {
+    // Retail inlines both; each takes its argument by value.
+    void operator=(tAnimKey other)
+    {
+        Bank = other.Bank;
+        Anim = other.Anim;
+    }
+    bool operator==(tAnimKey other) const { return Bank == other.Bank && Anim == other.Anim; }
+    bool operator!=(tAnimKey other) const { return Bank != other.Bank || Anim != other.Anim; }
+
     /* 0x00 */ unsigned short Bank;
     /* 0x02 */ unsigned short Anim;
 };
@@ -62,6 +83,16 @@ struct tAnimKey {
 // descriptive name
 class tAnimBankEntry {
 public:
+    tAnimBankEntry()
+    {
+        Bank = 0;
+        Header = 0;
+        Records = 0;
+        First = 0;
+        Second = 0;
+        Request = -1;
+    }
+    void func_001586C0(int anim, t4Vector& position);
     float func_00158798(int anim, int mark);
     int func_001587E8(int anim, int index);
     void func_00158818(int anim, int index, int value);
@@ -84,16 +115,25 @@ public:
 // The animation manager at D_003211A8. Each entry points back to the shared bank.
 class cAIUnknown3211A8 {
 public:
+    cAIUnknown3211A8();
+    void func_00158CC8();
     void func_00158D18(int size);
     tAnimKey func_00158D68(int index);
     tSequenceAnim* func_00158DC0(tAnimKey key);
     void func_00158EA0(int mode, int arg, int* list, int count);
+    int func_00158FC0();
+    // Inlined by retail (descriptive names): the calls into the key's entry.
+    float getMarkTime(tAnimKey key, int mark) { return Entries[key.Bank].func_00158798(key.Anim, mark); }
+    int getMark(tAnimKey key, int index) { return Entries[key.Bank].func_001587E8(key.Anim, index); }
+    void setMark(tAnimKey key, int index, int value) { Entries[key.Bank].func_00158818(key.Anim, index, value); }
+    void getPosition(tAnimKey key, t4Vector& position) { Entries[key.Bank].func_001586C0(key.Anim, position); }
     void func_00159070();
     void func_00159140(int immediate);
     void func_00159150(int immediate);
     void func_00159730(int immediate);
     void func_00159738(int index, int immediate);
     void func_001597D0();
+    void InitAnimationNameHash();
 
     /* 0x000 */ tAnimMemBank Bank;
     /* 0x010 */ int Unknown010;

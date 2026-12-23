@@ -11,13 +11,11 @@ public:
     /* 0x3C */ int Marker;
     /* 0x40 */ int Id;
     /* 0x44 */ int Count;
-    /* 0x48 */ float Frame;
-    /* 0x4C */ float Frame1;
-    /* 0x50 */ float Frame2;
+    /* 0x48 */ float Frames[3];
     /* 0x54 */ float Weights[3];
     /* 0x60 */ int Unknown60;
     /* 0x64 */ int Unknown64;
-    /* 0x68 */ char Unknown68[4];
+    /* 0x68 */ int Unknown68;
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ float Unknown70;
     /* 0x74 */ unsigned char Flags74;
@@ -44,7 +42,7 @@ public:
     void func_0015A330(int frames);
 
     /* 0x78 */ tSequenceAnim* Animations[3];
-    /* 0x84 */ int Unknown84[3];
+    /* 0x84 */ tAnimKey Keys[3];
 };
 
 #endif
