@@ -124,6 +124,43 @@ int cPathSys::func_00197F28(const t4vect& position, cAIPath** paths, int maxPath
 #endif
 
 INCLUDE_ASM("path/pathsys", func_00198110__8cPathSysRC6t4vectPP10cEventPathi);
+#ifdef SKIP_ASM
+// The event paths' version of func_00197F28 (SSX 3's getNearTrackPaths).
+int cPathSys::func_00198110(const t4vect& position, cEventPath** paths, int maxPaths)
+{
+    int wanted = maxPaths;
+    if (NumTrackPaths < maxPaths) {
+        wanted = NumTrackPaths;
+    }
+    float distances[50];
+    int count = 0;
+    int i;
+    for (i = 0; i < NumTrackPaths; i++) {
+        distances[i] = TrackPaths[i].getProximity(position);
+        if (distances[i] == 0.0f) {
+            distances[i] = 1e37f; // taken
+            paths[count] = &TrackPaths[i];
+            count++;
+            if (count == wanted) {
+                break;
+            }
+        }
+    }
+    for (; count < wanted; count++) {
+        float nearestDistance = distances[0];
+        int nearest = 0;
+        for (i = 1; i < NumTrackPaths; i++) {
+            if (distances[i] < nearestDistance) {
+                nearestDistance = distances[i];
+                nearest = i;
+            }
+        }
+        distances[nearest] = 1e37f;
+        paths[count] = &TrackPaths[nearest];
+    }
+    return count;
+}
+#endif
 
 INCLUDE_ASM("path/pathsys", func_001982D0__8cPathSysP6t4vectf);
 #ifdef SKIP_ASM
