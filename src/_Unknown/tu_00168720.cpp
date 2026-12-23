@@ -169,8 +169,8 @@ void cAIUnknown32ECF0::func_00168A18(int slot, int count, const tAIUnknown37B390
     if (foundCount > 0) {
         const tAIUnknown37B390* rule = &rules[found[BXrand() % foundCount]];
         func_001689E0(rule);
-        Records[slot] = rule->Record;
-        Views[slot] = rule->View;
+        Records[slot] = static_cast<tRaceRecord>(rule->Record);
+        Views[slot] = static_cast<tRaceView>(rule->View);
     }
 }
 #endif
@@ -185,7 +185,7 @@ tRaceRivals* cAIUnknown32ECF0::func_00168B80()
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00168B88__16cAIUnknown32ECF0P16tAIUnknownRoster);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
+// 98.4%, see doc/problematic_functions.md
 void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
 {
     int riders = roster->Count;
@@ -204,8 +204,8 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
     }
     int entry = -1;
     int special = -1;
-    int otherCount = 0;
     int same = 0;
+    int otherCount = 0;
     int players = 0;
     for (int i = 0; i < riders; i++) {
         if (roster->Entries[i].Unknown80 == 2 && special < 0) {
@@ -216,11 +216,11 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
         } else {
             others[otherCount++] = roster->Entries[i].Unknown38;
         }
-        if (roster->Entries[i].Unknown38 == Rider) {
-            same++;
-        }
         if (roster->Entries[i].Unknown65 >= 0) {
             players++;
+        }
+        if (roster->Entries[i].Unknown38 == Rider) {
+            same++;
         }
     }
     if (special >= 0) {
@@ -272,11 +272,10 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
             func_001691F0(10, 133, D_0037C720, Rider, roster->Unknown31C, roster->Unknown320, arg, &others[0],
                           1);
         }
-        roster->Unknown918 = entry;
     } else {
         for (int i = 0; i < 15; i++) {
-            Records[i] = 0x1AD;
-            Views[i] = 0x39;
+            Records[i] = RACERECORD_NONE;
+            Views[i] = RACEVIEW_NONE;
         }
         func_001691F0(0, 9, D_0037B390, 12, roster->Unknown31C, roster->Unknown320, arg, others,
                       roster->Count - 1);
@@ -284,8 +283,8 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
                       roster->Count - 1);
         func_001691F0(2, 159, D_0037BA40, 12, roster->Unknown31C, roster->Unknown320, arg, others,
                       roster->Count - 1);
-        roster->Unknown918 = entry;
     }
+    roster->Unknown918 = entry;
     roster->Unknown91C = 0;
     func_00169378(roster, -1);
 }
@@ -293,7 +292,6 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_001691F0__16cAIUnknown32ECF0iiPC16tAIUnknown37B390iiiiPCii);
 #ifdef SKIP_ASM
-// 83.1%, see doc/problematic_functions.md
 // As func_00168A18, with the other riders of the race among the conditions.
 void cAIUnknown32ECF0::func_001691F0(int slot, int count, const tAIUnknown37B390* rules, int rider, int course,
                                      int mode, int arg, const int* others, int otherCount)
@@ -301,8 +299,8 @@ void cAIUnknown32ECF0::func_001691F0(int slot, int count, const tAIUnknown37B390
     int found[20];
     int best = 0;
     int foundCount = 0;
-    Records[slot] = 0x1AD;
-    Views[slot] = 0x39;
+    Records[slot] = RACERECORD_NONE;
+    Views[slot] = RACEVIEW_NONE;
     for (int i = 0; i < count; i++) {
         int score = func_001688F0(rider, course, mode, arg, others, otherCount, &rules[i]);
         if (score >= 0 && score >= best) {
@@ -315,31 +313,30 @@ void cAIUnknown32ECF0::func_001691F0(int slot, int count, const tAIUnknown37B390
     }
     if (foundCount > 0) {
         const tAIUnknown37B390* rule = &rules[found[BXrand() % foundCount]];
-        Records[slot] = rule->Record;
-        Views[slot] = rule->View;
+        Records[slot] = static_cast<tRaceRecord>(rule->Record);
+        Views[slot] = static_cast<tRaceView>(rule->View);
     }
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169378__16cAIUnknown32ECF0P16tAIUnknownRosteri);
 #ifdef SKIP_ASM
-// 93.2%, see doc/problematic_functions.md
+// 99.4%, see doc/problematic_functions.md
 void cAIUnknown32ECF0::func_00169378(tAIUnknownRoster* roster, int variant)
 {
     for (int i = 0; i < 15; i++) {
-        int id = Records[i];
         roster->Modes[i].View = Views[i];
-        if (id == 0x1AD) {
+        if (Records[i] == RACERECORD_NONE) {
             for (int j = 0; j < 6; j++) {
-                roster->Modes[i].Parts[j].Unknown0 = 13;
-                roster->Modes[i].Parts[j].Unknown4 = 0x300;
-                roster->Modes[i].Parts[j].Unknown8 = 0x1BF;
+                roster->Modes[i].Parts[j].Unknown0 = RACEPERFORMER_NONE;
+                roster->Modes[i].Parts[j].Unknown4 = RACESEQUENCE_NONE;
+                roster->Modes[i].Parts[j].Unknown8 = RACEANIMATION_NONE;
                 for (int k = 0; k < 1; k++) {
                     roster->Modes[i].Parts[j].UnknownC[k] = -1;
                 }
             }
         } else {
-            tAIUnknown3CC028* record = &D_003CC028[id];
+            tAIUnknown3CC028* record = &D_003CC028[Records[i]];
             int choice = BXrand() % record->Count;
             int index = record->First + choice;
             if (variant >= 0) {
@@ -348,12 +345,12 @@ void cAIUnknown32ECF0::func_00169378(tAIUnknownRoster* roster, int variant)
             }
             Variants[i] = choice;
             for (int j = 0; j < 6; j++) {
-                roster->Modes[i].Parts[j].Unknown0 = record->Riders[j];
-                int unknown4 = D_0032F468[index][j];
-                roster->Modes[i].Parts[j].Unknown4 = unknown4;
+                roster->Modes[i].Parts[j].Unknown0 = static_cast<tRacePerformer>(record->Riders[j]);
+                tRaceSequence sequence = static_cast<tRaceSequence>(D_0032F468[index][j]);
+                roster->Modes[i].Parts[j].Unknown4 = sequence;
                 for (int k = 0; k < 500; k++) {
-                    if (D_0037CD70[k].Id == unknown4) {
-                        roster->Modes[i].Parts[j].Unknown8 = D_0037CD70[k].Animation;
+                    if (D_0037CD70[k].Id == sequence) {
+                        roster->Modes[i].Parts[j].Unknown8 = static_cast<tRaceAnimation>(D_0037CD70[k].Animation);
                         for (int n = 0; n < 1; n++) {
                             roster->Modes[i].Parts[j].UnknownC[n] = D_0037CD70[k].Others[n];
                         }
@@ -390,25 +387,25 @@ INCLUDE_ASM("_Unknown/tu_00168720", func_00169688__13tRaceLoadList);
 void tRaceLoadList::func_00169688()
 {
     Modes = 0;
-    Mode = 16;
+    Mode = RACEMODE_NONE;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169698__13tRaceLoadListP16tAIUnknownRoster);
 #ifdef SKIP_ASM
-// 77.1%, see doc/problematic_functions.md
+// 99.9%, see doc/problematic_functions.md
 // Takes the parts from the roster and lists the animations they need, each once.
 void tRaceLoadList::func_00169698(tAIUnknownRoster* roster)
 {
-    int i;
-    int j;
-    for (i = 0; i < 15; i++) {
-        for (j = 0; j < 6; j++) {
+    for (int i = 0; i < 15; i++) {
+        for (int j = 0; j < 6; j++) {
             Choices[i][j].Unknown0 = roster->Modes[i].Parts[j].Unknown0;
             Choices[i][j].Unknown4 = roster->Modes[i].Parts[j].Unknown4;
             int count = 0;
-            while (count < 1 && roster->Modes[i].Parts[j].UnknownC[count] >= 0) {
-                count++;
+            for (; count < 1; count++) {
+                if (roster->Modes[i].Parts[j].UnknownC[count] < 0) {
+                    break;
+                }
             }
             if (count == 0) {
                 Choices[i][j].Unknown8 = -1;
@@ -418,10 +415,10 @@ void tRaceLoadList::func_00169698(tAIUnknownRoster* roster)
         }
     }
     int count = 0;
-    for (i = 0; i < 15; i++) {
-        for (j = 0; j < 6; j++) {
-            int animation = roster->Modes[i].Parts[j].Unknown8;
-            if (animation != 0x1BF) {
+    for (int i = 0; i < 15; i++) {
+        for (int j = 0; j < 6; j++) {
+            tRaceAnimation animation = roster->Modes[i].Parts[j].Unknown8;
+            if (animation != RACEANIMATION_NONE) {
                 bool isNew = true;
                 for (int k = 0; k < count && isNew; k++) {
                     isNew = Animations[k] != animation;
@@ -433,7 +430,7 @@ void tRaceLoadList::func_00169698(tAIUnknownRoster* roster)
         }
     }
     if (count < 90) {
-        Animations[count] = 0x1BF;
+        Animations[count] = RACEANIMATION_NONE;
     }
     Modes = roster->Modes;
 }
@@ -441,15 +438,14 @@ void tRaceLoadList::func_00169698(tAIUnknownRoster* roster)
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169948__13tRaceLoadListPi);
 #ifdef SKIP_ASM
-// 82.7%, see doc/problematic_functions.md
 int* tRaceLoadList::func_00169948(int* count)
 {
     for (*count = 0; *count < 90; (*count)++) {
-        if (Animations[*count] == 0x1BF) {
+        if (Animations[*count] == RACEANIMATION_NONE) {
             break;
         }
     }
-    return Animations;
+    return reinterpret_cast<int*>(Animations);
 }
 #endif
 
@@ -461,7 +457,7 @@ void tRaceLoadList::func_001699A0(int mode)
     int animations[6];
     int lengths[6];
     int count = 0;
-    Mode = mode;
+    Mode = static_cast<tRaceModeId>(mode);
     for (int i = 0; i < 6; i++) {
         if (Choices[mode][i].Unknown8 >= 0) {
             cBoarder* rider = D_00337C58->Unknown730->func_001814A8(0);
@@ -515,7 +511,15 @@ const char* tRaceLoadList::func_00169BB8()
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169BE8__13tRaceLoadListP8cBoarderi);
 #ifdef SKIP_ASM
-// 68.5%, see doc/problematic_functions.md
+// Descriptive name: puts the rider's sequences back to their starting values. Inlined in retail: written in place,
+// func_00169BE8 drops to 92.1%, because the constants and the sequences' address leave their registers.
+static inline void resetSequences(cAIUnknown46C0* sequences)
+{
+    sequences->Unknown014 = 0;
+    sequences->Unknown020 = minradian(0.0f);
+    sequences->Unknown018 = 1.0f;
+}
+
 // Starts the sequence of the mode's part with this animation on the rider.
 void tRaceLoadList::func_00169BE8(cBoarder* rider, int animation)
 {
@@ -524,9 +528,7 @@ void tRaceLoadList::func_00169BE8(cBoarder* rider, int animation)
             if (Choices[Mode][i].Unknown8 >= 0) {
                 rider->Unknown46C0.func_0015FBB8(Choices[Mode][i].Unknown4, Choices[Mode][i].Unknown8);
             }
-            rider->Unknown46C0.Unknown014 = 0;
-            rider->Unknown46C0.Unknown018 = 1.0f;
-            rider->Unknown46C0.Unknown020 = minradian(0.0f);
+            resetSequences(&rider->Unknown46C0);
             rider->Unknown46C0.func_0015FCF8(Choices[Mode][i].Unknown4, 0, 5);
             break;
         }

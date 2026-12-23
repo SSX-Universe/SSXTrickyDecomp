@@ -9,25 +9,35 @@ class tAIUnknownRoster;
 // alias. The constants aren't known; those here only give the range of the values that occur.
 enum tRiderId { RIDER_NONE = -1, RIDER_LAST = 11, RIDER_COUNT = 12 }; // a rider's number, an index into D_00331EA8; RIDER_COUNT also stands for none
 enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
+// Descriptive names: a record of a race's opening (an index into D_003CC028), and how the opening is shown. Enums rather
+// than ints: retail keeps the roster's ints in registers across the stores of these.
+enum tRaceRecord { RACERECORD_NONE = 0x1AD };
+enum tRaceView { RACEVIEW_NONE = 0x39 };
+// Descriptive names: which opening is shown, who a part of an opening is played by, a key into D_0037CD70, and the
+// animation it gives.
+enum tRaceModeId { RACEMODE_NONE = 16 };
+enum tRacePerformer { RACEPERFORMER_NONE = 13 };
+enum tRaceSequence { RACESEQUENCE_NONE = 0x300 };
+enum tRaceAnimation { RACEANIMATION_NONE = 0x1BF };
 
 // One of the six parts of a race's opening (descriptive name). Size 0x10.
 struct tRaceLoadPart {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ int Unknown4;
-    /* 0x8 */ int Unknown8; // an animation, 0x1BF when there is none
+    /* 0x0 */ tRacePerformer Unknown0;
+    /* 0x4 */ tRaceSequence Unknown4;
+    /* 0x8 */ tRaceAnimation Unknown8;
     /* 0xC */ int UnknownC[1]; // others, -1 when there is none
 };
 
 // descriptive name
 struct tRaceLoadMode {
-    /* 0x00 */ int View;
+    /* 0x00 */ tRaceView View;
     /* 0x04 */ tRaceLoadPart Parts[6];
 };
 
 // What tRaceLoadList keeps of a part (descriptive name). Size 0xC.
 struct tRaceLoadChoice {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ int Unknown4;
+    /* 0x0 */ tRacePerformer Unknown0;
+    /* 0x4 */ tRaceSequence Unknown4;
     /* 0x8 */ int Unknown8; // one of the part's UnknownC, -1 when there is none
 };
 
@@ -44,11 +54,11 @@ public:
     const char* func_00169BB8();
     void func_00169BE8(cBoarder* rider, int animation);
 
-    /* 0x000 */ int Mode;
+    /* 0x000 */ tRaceModeId Mode;
     /* 0x004 */ tRaceLoadChoice Choices[15][6]; // descriptive name
     /* 0x43C */ tRaceLoadMode* Modes;
     /* 0x440 */ int Sounds[6];
-    /* 0x458 */ int Animations[90];
+    /* 0x458 */ tRaceAnimation Animations[90];
 };
 
 // An entry of the tables at 0x37B390-0x37CD6C (unnamed): what the race must be for its record to be picked. Size 0xC.
@@ -94,8 +104,8 @@ public:
     void func_00169378(tAIUnknownRoster* roster, int variant);
 
     /* 0x00 */ tRaceRivals Others;
-    /* 0x14 */ int Records[15];
-    /* 0x50 */ int Views[15];
+    /* 0x14 */ tRaceRecord Records[15];
+    /* 0x50 */ tRaceView Views[15];
     /* 0x8C */ int Variants[15];
     /* 0xC8 */ int Rider;
     /* 0xCC */ char UnknownCC[4];
