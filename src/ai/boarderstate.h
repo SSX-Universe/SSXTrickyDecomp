@@ -158,7 +158,7 @@ public:
     /* 0x41C */ int Unknown42C;
     /* 0x420 */ tAIUnknownCell Unknown430;
     /* 0x438 */ float Unknown448;
-    /* 0x43C */ int Unknown44C;
+    /* 0x43C */ float Unknown44C; // the alpha cBlackFadeOverlay draws with
     /* 0x440 */ char Unknown450[0x10];
     /* 0x450 */ int Unknown460;
     /* 0x454 */ tAIUnknownEntry* Unknown464;
