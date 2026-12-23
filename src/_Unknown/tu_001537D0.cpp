@@ -6,12 +6,6 @@
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001537D0", __10cRigidBody);
-#ifdef SKIP_ASM
-// 10.0%, see doc/problematic_functions.md
-cRigidBody::cRigidBody()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_001537D0", setW__10cRigidBodyRC8t4Vector);
 #ifdef SKIP_ASM
