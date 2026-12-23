@@ -312,6 +312,14 @@ struct tViewportEntry {
     /* 0x30 */ float Bottom;
 };
 
+// The state of a packet buffer (descriptive names; an enum because DrawFrame's store doesn't alias the manager's ints).
+enum eVifBufState {
+    VIFBUF_FREE = 0,
+    VIFBUF_FILLING = 1,
+    VIFBUF_READY = 2,  // queued for the render thread
+    VIFBUF_SENDING = 3 // its DMA is running
+};
+
 // The PS2 graphics manager (0x1DA0 bytes, tag "PS2GraphicsMan"). Only the members used by decompiled code are
 // declared. Names are SSX 3's (PSP names) for the members and methods that do the same job there; the virtuals are
 // in the order of the retail vtable (the slot is in the comment, the type-info entry not counted).
@@ -550,10 +558,10 @@ public:
     /* 0x6D0 */ unsigned int FrameBufferPage; // the frame buffer's base (SSX 3's name)
     /* 0x6D4 */ int Unknown6D4;
     /* 0x6D8 */ volatile int KickState;
-    /* 0x6DC */ volatile int VifBufState[2];
+    /* 0x6DC */ volatile eVifBufState VifBufState[2];
     /* 0x6E4 */ volatile int ActiveVifBuf; // the packet buffer being sent (RunDmaKickThread)
     /* 0x6E8 */ volatile int ReadyVifBuf; // the packet buffer queued next
-    /* 0x6EC */ unsigned long* ReadyVifChain; // its packet chain start
+    /* 0x6EC */ unsigned long* volatile ReadyVifChain; // its packet chain start
     /* 0x6F0 */ int MinFlipWait; // GS interrupts to wait for while KickState is 4
     /* 0x6F4 */ int FlipWaitCount; // GS interrupts counted so far
     /* 0x6F8 */ int IntcHandlerId; // the GS interrupt handler

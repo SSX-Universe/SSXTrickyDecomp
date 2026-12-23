@@ -228,8 +228,8 @@ void cPS2GraphicsMan::Init()
     }
 
     KickState = 0;
-    VifBufState[0] = 0;
-    VifBufState[1] = 0;
+    VifBufState[0] = VIFBUF_FREE;
+    VifBufState[1] = VIFBUF_FREE;
     ActiveVifBuf = -1;
     ReadyVifBuf = 1;
     MinFlipWait = 1;
@@ -360,9 +360,8 @@ bool cPS2GraphicsMan::SetDisplayMode(int mode)
     if (CurrentDisplayMode == mode) {
         return true;
     }
-    tDisplayMode* displayMode = &DisplayModes[mode];
-    ApplyDisplayMode(displayMode->FrameWidth, displayMode->FrameHeight, displayMode->FramePSM, displayMode->ZPSM, 0,
-                     displayMode->Unknown90 != 0, 0);
+    ApplyDisplayMode(DisplayModes[mode].FrameWidth, DisplayModes[mode].FrameHeight, DisplayModes[mode].FramePSM,
+                     DisplayModes[mode].ZPSM, 0, DisplayModes[mode].Unknown90 != 0, 0);
     CurrentDisplayMode = mode;
     func_001E1090();
     return true;
@@ -750,7 +749,7 @@ void cPS2GraphicsMan::DrawFrame()
     WaitSema(FrameSemaId);
     ReadyVifBuf = CurrentVifBuf;
     ReadyVifChain = chain;
-    VifBufState[ReadyVifBuf] = 2;
+    VifBufState[ReadyVifBuf] = VIFBUF_READY;
     SignalSema(FrameSemaId);
     SignalSema(SemaId);
     CurrentVifBuf = !CurrentVifBuf;
@@ -1267,8 +1266,9 @@ void cPS2GraphicsMan::func_001DF2D8(int numMatrices, const unsigned long* const*
         *VifPtr++ = *matrix++;
         *VifPtr++ = *matrix++;
     }
+    unsigned int program = reinterpret_cast<unsigned int>(D_70) >> 3;
     *VifPtr++ = static_cast<unsigned long>(numMatrices) << 32 | 0x600103FF;
-    *VifPtr++ = static_cast<unsigned long>((reinterpret_cast<unsigned int>(D_70) >> 3) | 0x14000000) << 32 | 0x11000000;
+    *VifPtr++ = static_cast<unsigned long>(program | 0x14000000) << 32 | 0x11000000;
 }
 #endif
 
@@ -1410,8 +1410,8 @@ bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int frameWidth, unsigned int fra
     Unknown6C4 = 0;
     FrameWidth = frameWidth;
     FrameHeight = frameHeight;
-    D_003BBA70 = frameHeight;
     D_003BBA6C = frameWidth;
+    D_003BBA70 = frameHeight;
     Interlace = interlace;
     FieldMode = fieldMode;
     OutputMode = 2;
@@ -1918,11 +1918,11 @@ INCLUDE_ASM("render/ps2graphicsman", IsFrameReady__15cPS2GraphicsMan);
 // 68%, see doc/problematic_functions.md
 bool cPS2GraphicsMan::IsFrameReady()
 {
-    volatile int* state = VifBufState;
+    volatile eVifBufState* state = VifBufState;
     state += CurrentVifBuf;
-    if (*state == 0 || *state == 1) {
-        if (*state == 0) {
-            *state = 1;
+    if (*state == VIFBUF_FREE || *state == VIFBUF_FILLING) {
+        if (*state == VIFBUF_FREE) {
+            *state = VIFBUF_FILLING;
         }
         return 1;
     }
@@ -1960,13 +1960,13 @@ void cPS2GraphicsMan::RunDmaKickThread()
         WaitSema(SemaId);
         WaitSema(FrameSemaId);
         if (KickState == 5) {
-            VifBufState[ActiveVifBuf] = 0;
+            VifBufState[ActiveVifBuf] = VIFBUF_FREE;
             KickState = 0;
             FlipDisplayBuffers(true, false);
         }
-        if (KickState == 0 && VifBufState[ReadyVifBuf] == 2) {
+        if (KickState == 0 && VifBufState[ReadyVifBuf] == VIFBUF_READY) {
             ActiveVifBuf = ReadyVifBuf;
-            VifBufState[ActiveVifBuf] = 3;
+            VifBufState[ActiveVifBuf] = VIFBUF_SENDING;
             KickState = 1;
             FlushCache(0);
             *reinterpret_cast<volatile int*>(0x10009030) = reinterpret_cast<int>(ReadyVifChain); // D1_TADR
@@ -2275,6 +2275,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetPacketSize__12cPS2GridMeshii);
 // Splits the strips into chunks of at most 0xDD quadwords, then totals the DMA packet quadwords of one buffer.
 int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
 {
+    int step = stripLen * 3 + 1;
     NumChunks = 0;
     Chunks[0].NumStrips = 0;
     Chunks[0].NumVertices = 0;
@@ -2286,7 +2287,7 @@ int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
         }
         Chunks[NumChunks].Size += Chunks[NumChunks].NumStrips;
         Chunks[NumChunks].Size += Chunks[NumChunks].NumVertices * 3;
-        int size = Chunks[NumChunks].Size + (stripLen * 3 + 1);
+        int size = Chunks[NumChunks].Size + step;
         if (size < 0xDE) {
             Chunks[NumChunks].Size = size;
             numStrip--;
@@ -3136,14 +3137,7 @@ INCLUDE_ASM("render/ps2graphicsman", SetFilterBrightness__15cPS2GraphicsManf);
 // 98.1%, see doc/problematic_functions.md
 void cPS2GraphicsMan::SetFilterBrightness(float brightness)
 {
-    float low = 0.0f;
-    float high = 2.0f;
-    if (brightness < low) {
-        brightness = low;
-    } else if (high < brightness) {
-        brightness = high;
-    }
-    FilterBrightness = brightness;
+    FilterBrightness = bracket(0.0f, brightness, 2.0f);
 }
 #endif
 
