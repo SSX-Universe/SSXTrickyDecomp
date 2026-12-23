@@ -29,16 +29,15 @@ extern tUnknown33F150 D_0033F150[18];
 
 INCLUDE_ASM("ui/replayoverlay", __21cReplayControlOverlay);
 #ifdef SKIP_ASM
-// 87.1%, see doc/problematic_functions.md
 cReplayControlOverlay::cReplayControlOverlay()
 {
     Unknown430.func_00195690();
     func_0017CC80(Unknown3F0, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEB8));
-    Unknown348 = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
-    Unknown34C = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown5C);
-    t4Vector extent;
-    func_0019DC78(Unknown348, Unknown3F0, &extent, 1.0f);
-    Unknown370 = extent.z();
+    Unknown348 = D_00337C58->Unknown60;
+    Unknown34C = D_00337C58->Unknown5C;
+    tRect extent;
+    Unknown348->textExtent(Unknown3F0, &extent, 1.0f);
+    Unknown370 = extent.W;
     Unknown374 = Unknown348->MaxCharHeight;
     Unknown464 = 0;
     Unknown484 = -1;

@@ -68,7 +68,7 @@ public:
     /* 0x364 */ float Unknown364;
     /* 0x368 */ char Unknown368[4];
     /* 0x36C */ float Unknown36C;
-    /* 0x370 */ float Unknown370; // from the title's extent
+    /* 0x370 */ int Unknown370; // the width of the title
     /* 0x374 */ int Unknown374; // the height of the title's font
     /* 0x378 */ cUnknown1956B0 Unknown378; // what the replay holds
     /* 0x3F0 */ unsigned short Unknown3F0[0x20]; // the title

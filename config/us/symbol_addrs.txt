@@ -1,4 +1,3 @@
-D_0 = 0x0; // VU1 program address 0, where the particle program is
 entry = 0x00100008; //type:func
 func_001000B8__FPvi = 0x001000B8; //type:func
 func_001000E0__FPv = 0x001000E0; //type:func
@@ -4339,6 +4338,7 @@ __tf15cAnimFrameState = 0x001CBB38; //type:func
 __14cLensFXObjNodei = 0x001CBBC8; //type:func
 _$_14cLensFXObjNode = 0x001CBDB8; //type:func
 func_0017DF00__14cLensFXObjNode = 0x001CBE20; //type:func
+func_001CC088__14cLensFXObjNodeP12tLightRecordf = 0x001CC088; //type:func
 func_001CC190__14cLensFXObjNode = 0x001CC190; //type:func
 func_001CD040__14cLensFXObjNode = 0x001CD040; //type:func
 _drawFrameCallBack__14cLensFXObjNodePv = 0x001CDC78; //type:func

@@ -20,7 +20,6 @@ struct tLensRect {
     int Y;
     int W;
     int H;
-
 };
 
 // A rectangle and the texture area it shows, in pixels (descriptive name).
