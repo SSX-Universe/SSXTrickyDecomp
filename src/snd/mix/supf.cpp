@@ -8,6 +8,7 @@ INCLUDE_ASM("snd/mix/supf", func_002E19E8);
 
 INCLUDE_ASM("snd/mix/supf", func_002E1AB0);
 #ifdef SKIP_ASM
+// 47.5%, see doc/problematic_functions.md
 void func_002E1AB0(void* state, UNPACKINITPARAMS* params)
 {
     UNPACKFSTATE* unpack = static_cast<UNPACKFSTATE*>(state);

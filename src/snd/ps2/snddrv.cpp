@@ -49,11 +49,11 @@ void func_002DC338()
 {
 }
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DC340);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_stop__Fi);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DC4E8);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_setpitch__Fi);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DC6F0);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_setfxlevel__Fii);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DC8E8);
 
@@ -123,6 +123,7 @@ INCLUDE_ASM("snd/ps2/snddrv", func_002DE418);
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DE4A8);
 #ifdef SKIP_ASM
+// 54.4%, see doc/problematic_functions.md
 int func_002DE4A8(void)
 {
     return 28 - (signed char)D_003531C0.Unknown164;

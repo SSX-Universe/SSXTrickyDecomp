@@ -15,6 +15,7 @@ void iSNDserveraddclient(void (*callback)(void))
 
 INCLUDE_ASM("snd/cmn/ssysserv", iSNDserverremoveclient__FPFv_v);
 #ifdef SKIP_ASM
+// 93.5%, see doc/problematic_functions.md
 void iSNDserverremoveclient(void (*client)())
 {
     for (int i = 0; i < D_00350FB8.numserverclients; i++) {
@@ -29,4 +30,15 @@ void iSNDserverremoveclient(void (*client)())
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/ssysserv", func_002DEE88);
+INCLUDE_ASM("snd/cmn/ssysserv", SNDSYS_service);
+#ifdef SKIP_ASM
+// 78.7%, see doc/problematic_functions.md
+void SNDSYS_service()
+{
+    if (D_00350FB8.installed) {
+        for (int i = 0; i < D_00350FB8.numserverclients; i++) {
+            D_00350FB8.serverclient[i]();
+        }
+    }
+}
+#endif

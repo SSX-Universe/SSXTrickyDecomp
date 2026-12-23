@@ -41,28 +41,28 @@ int SNDDRV_getsamplechan(int voice)
 }
 #endif
 
-INCLUDE_ASM("snd/ps2/snddrv_tail", func_002E52D0);
+INCLUDE_ASM("snd/ps2/snddrv_tail", SNDPLATFORM_packetoverhead__Fv);
 #ifdef SKIP_ASM
-int func_002E52D0(void)
+int SNDPLATFORM_packetoverhead()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("snd/ps2/snddrv_tail", func_002E52D8);
+INCLUDE_ASM("snd/ps2/snddrv_tail", SNDPLATFORM_packetplaycreate__FiPv);
 #ifdef SKIP_ASM
-int func_002E52D8(void)
+int SNDPLATFORM_packetplaycreate(int handle, void* mem)
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("snd/ps2/snddrv_tail", func_002E52E0);
+INCLUDE_ASM("snd/ps2/snddrv_tail", SNDPLATFORM_packetplaydestroy__Fi);
 #ifdef SKIP_ASM
-int func_002E52E0(void)
+int SNDPLATFORM_packetplaydestroy(int handle)
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("snd/ps2/snddrv_tail", func_002E52E8);
+INCLUDE_ASM("snd/ps2/snddrv_tail", SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFORMATPPv);
