@@ -152,7 +152,7 @@ public:
     /* 0x36FC */ int mFadeTarget;
     /* 0x3700 */ int Unknown3700;
     /* 0x3704 */ int Unknown3704;
-    /* 0x3708 */ int Unknown3708;
+    /* 0x3708 */ bool Unknown3708;
     /* 0x370C */ cBoarder* Unknown370C; // the rider func_00225C40 was called for
     /* 0x3710 */ int Unknown3710;
     /* 0x3714 */ int Unknown3714;

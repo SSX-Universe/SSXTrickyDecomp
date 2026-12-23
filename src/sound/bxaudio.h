@@ -20,6 +20,13 @@ struct tSoundVolume {
     /* 0x8 */ float appliedVolume;
 };
 
+// The setting at 0x3844 of cBXAudio, 0 or 1. An enum, not an int: retail's constructor reads mPlayHistory's size before
+// it stores this. It isn't a bool, as func_00212278 stores its int unchanged. The names are descriptive.
+enum eAudioUnknown3844 {
+    AUDIO_UNKNOWN3844_0,
+    AUDIO_UNKNOWN3844_1
+};
+
 // An entry of the tables at 0x745C and 0x777C of cBXAudio (0x50 bytes, unnamed): read by func_0021AE90, which sets
 // a rider's sound volume and pitch from it.
 struct tAudioUnknown50 {
@@ -225,6 +232,7 @@ public:
     int func_00235710();
     void func_002355C8();
     void func_002356F0(int value);
+    void func_00230A00(const char* name); // reads the narrator's lines, _Unknown/tu_002307F0
     void func_00231318();
     void func_00231398(int value);
     void func_00235778(int id);
@@ -294,18 +302,18 @@ public:
     void func_002174F8(cBoarder* rider, int a2);
     void func_00233E78(cBoarder* rider);
 
-    /* 0x3830 */ int Unknown3830;
+    /* 0x3830 */ bool Unknown3830;
     /* 0x3834 */ int mPreset; // SSX 3's name
     /* 0x3838 */ int Unknown3838;
     /* 0x383C */ float Unknown383C;
-    /* 0x3840 */ int Unknown3840;
-    /* 0x3844 */ int Unknown3844;
+    /* 0x3840 */ bool Unknown3840;
+    /* 0x3844 */ eAudioUnknown3844 Unknown3844;
     /* 0x3848 */ tSoundVolume mSoundVolume[7];
     /* 0x389C */ float Unknown389C; // the volume control of the music's beats
     /* 0x38A0 */ float mWindVolume; // zeroed by EndWind
-    /* 0x38A4 */ int mWindPlaying;
+    /* 0x38A4 */ bool mWindPlaying;
     /* 0x38A8 */ float mDuckLevel[7];
-    /* 0x38C4 */ int mDucking; // SSX 3's names
+    /* 0x38C4 */ bool mDucking; // SSX 3's names
     /* 0x38C8 */ unsigned int mCurDuck;
     /* 0x38CC */ float mDuckStep;
     /* 0x38D0 */ float mDuckFinalValue;
@@ -338,7 +346,7 @@ public:
     /* 0x6E80 */ cBoarder* Unknown6E80;
     /* 0x6E84 */ int Unknown6E84;
     /* 0x6E88 */ int Unknown6E88;
-    /* 0x6E8C */ int Unknown6E8C;
+    /* 0x6E8C */ bool Unknown6E8C;
     /* 0x6E90 */ int Unknown6E90;
     /* 0x6E94 */ int Unknown6E94;
     /* 0x6E98 */ int Unknown6E98; // how many names Unknown6E9C holds

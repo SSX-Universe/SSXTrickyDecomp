@@ -1008,7 +1008,6 @@ bool cWorldTriggerManager::PlayingTriggerInstance(int ObjectRef, int VolNum, cWo
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", LoadChantBanks__20cWorldTriggerManagerPCc);
 #ifdef SKIP_ASM
-// 97.6%, see doc/problematic_functions.md
 // Reads the chant bank file: the numbers of banks (COUNT) and, in GLOBAL, the names of each character's banks, which
 // the file gives as MAC1, MAC2, ..., MOBY1, ... (descriptive name).
 void cWorldTriggerManager::LoadChantBanks(const char* path)
@@ -1026,90 +1025,87 @@ void cWorldTriggerManager::LoadChantBanks(const char* path)
     if (parser.FindSection("GLOBAL")) {
         while (!parser.IsEOF()) {
             char* name = parser.GetName();
-            int i = 0;
-            while (i < 20) {
+            for (int i = 0; i < 20; i++) {
                 char key[16];
                 char value[0x40];
-                int number = i + 1;
-                sprintf(key, "MAC%d", number);
+                sprintf(key, "MAC%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[3][i], "%s", value);
                     break;
                 }
-                sprintf(key, "MOBY%d", number);
+                sprintf(key, "MOBY%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[4][i], value);
                     break;
                 }
-                sprintf(key, "ELISE%d", number);
+                sprintf(key, "ELISE%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[7][i], value);
                     break;
                 }
-                sprintf(key, "KAORI%d", number);
+                sprintf(key, "KAORI%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[1][i], value);
                     break;
                 }
-                sprintf(key, "JP%d", number);
+                sprintf(key, "JP%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[6][i], value);
                     break;
                 }
-                sprintf(key, "ZOE%d", number);
+                sprintf(key, "ZOE%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[5][i], value);
                     break;
                 }
-                sprintf(key, "LUTHER%d", number);
+                sprintf(key, "LUTHER%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[2][i], value);
                     break;
                 }
-                sprintf(key, "EDDIE%d", number);
+                sprintf(key, "EDDIE%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[0][i], value);
                     break;
                 }
-                sprintf(key, "BRODI%d", number);
+                sprintf(key, "BRODI%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[10][i], value);
                     break;
                 }
-                sprintf(key, "PSYMON%d", number);
+                sprintf(key, "PSYMON%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[8][i], value);
                     break;
                 }
-                sprintf(key, "MARISOL%d", number);
+                sprintf(key, "MARISOL%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[11][i], value);
                     break;
                 }
-                sprintf(key, "SEEIAH%d", number);
+                sprintf(key, "SEEIAH%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[9][i], value);
                     break;
                 }
-                sprintf(key, "GENERAL%d", number);
+                sprintf(key, "GENERAL%d", i + 1);
                 if (stricmp_(name, key) == 0) {
                     parser.AssignString(name, value);
                     sprintf(ChantBank[12][i], value);
                     break;
                 }
-                i = number;
             }
         }
     }

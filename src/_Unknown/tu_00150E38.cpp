@@ -698,9 +698,22 @@ cInput* cPlayer::func_00153660()
 
 INCLUDE_ASM("_Unknown/tu_00150E38", __tf7cPlayer);
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001536C8);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_001536C8__Fv);
+#ifdef SKIP_ASM
+// No reference to this function or to the next one is known.
+int func_001536C8()
+{
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001536D0);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_001536D0__Fv);
+#ifdef SKIP_ASM
+int func_001536D0()
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_001536D8__Fv);
 #ifdef SKIP_ASM

@@ -48,7 +48,6 @@ cListNode* func_0026FE50(cList* list, unsigned int hash); // unnamed: finds a no
 int func_0021A6A8(cBoarder* rider); // unnamed: defined below
 int func_0020D928(int, int); // unnamed
 void func_002334B0(cBXAudio* audio); // unnamed
-void func_00230A00(cBXAudio* audio, const char* name); // unnamed
 void func_00230D78(cBXAudio* audio); // unnamed
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
 
@@ -81,14 +80,13 @@ void SSXAUDIO_DeInit()
 
 INCLUDE_ASM("sound/bxaudio", __8cBXAudioii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// 90.6%, see doc/problematic_functions.md
 extern const char* D_00343088; // the volume scale factors' .INF file
 
 cBXAudio::cBXAudio(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
     : cController(MaxBanks, numStreams, audioMode),
       Unknown3830(0),
       Unknown3840(1),
-      Unknown3844(1),
+      Unknown3844(AUDIO_UNKNOWN3844_1),
       mWindPlaying(0),
       mDucking(0),
       mDuckCurValue(1.0f),
@@ -149,7 +147,6 @@ cBXAudio::~cBXAudio()
 
 INCLUDE_ASM("sound/bxaudio", MusicBeatCallback__8cBXAudioP16cMonitorInstance);
 #ifdef SKIP_ASM
-// 90.9%, see doc/problematic_functions.md
 // Plays the next beat of the current phrase from the song's loop bank.
 int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
 {
@@ -158,8 +155,8 @@ int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
     int beatLength = cue->mData3;
     cMusicStream* song = static_cast<cMusicStream*>(cue->mPtr);
     int beats = song->Unknown114;
-    int level = song->Unknown130;
     int bank = song->mBank;
+    int level = song->Unknown130;
     if (*beatIndex >= beats) {
         if (Unknown3708 == 0) {
             *beatIndex = 0;
@@ -176,12 +173,13 @@ int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
             beat += beats;
         }
         float volume = level;
+        float scale = 1.0f;
         SFX_Begin(bank, phraseStart + beat);
         if (Unknown3708) {
             OPTS_Vol(Unknown6E84);
         }
         OPTS_VolControl(&Unknown389C);
-        OPTS_ScaleVol(volume / 100.0f * 1.0f);
+        OPTS_ScaleVol(volume / 100.0f * scale);
         func_00225E40();
         SFX_End();
         (*beatIndex)++;
@@ -920,7 +918,7 @@ void cBXAudio::func_00211098()
     BANK_ShareBank(11, 8);
     CROWD_Init(D_00343080, track, GetNumViews(), 3);
     func_0021C510(D_00343084);
-    func_00230A00(this, track);
+    func_00230A00(track);
 }
 #endif
 
@@ -1247,7 +1245,7 @@ INCLUDE_ASM("sound/bxaudio", func_00212278__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::func_00212278(int value)
 {
-    Unknown3844 = value;
+    Unknown3844 = static_cast<eAudioUnknown3844>(value);
 }
 #endif
 
@@ -2945,7 +2943,7 @@ void cBXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
 
 INCLUDE_ASM("sound/bxaudio", func_0021B828__8cBXAudio);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
+// 98.1%, see doc/problematic_functions.md
 extern int D_00343090; // D_0034308C as it was in the last update
 
 // Fades the music out, and the wind in, while the focused rider is on a long jump.
@@ -2967,7 +2965,8 @@ void cBXAudio::func_0021B828()
         }
         cAIUnknown57B0* jump = &rider->Unknown57B0;
         float time = jump->Unknown4C;
-        float fadeEnd = jump->Unknown50 * 0.5f + time;
+        float fadeEnd = jump->Unknown50 * 0.5f;
+        fadeEnd += time;
         D_0034308C = 1;
         float level = (1.0f - (1.0f - lowest / 127.0f) * airTime * 0.5f) * 127.0f;
         level = BXAUDIO_CLAMP(level, lowest, 127.0f);
@@ -3355,7 +3354,6 @@ void cBXAudio::func_0021C6C0()
 
 INCLUDE_ASM("sound/bxaudio", func_0021C6D0__8cBXAudio);
 #ifdef SKIP_ASM
-// 98.6%, see doc/problematic_functions.md
 void cBXAudio::func_0021C6D0()
 {
     if (Unknown3708 != 0) {
@@ -3705,7 +3703,6 @@ void cBXAudio::func_0021D9B0(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", func_0021DCE0__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 void cBXAudio::func_0021DCE0(cBoarder* rider)
 {
     if (ReplayMode() == 0) {

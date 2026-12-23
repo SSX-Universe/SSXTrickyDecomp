@@ -157,16 +157,16 @@ int func_002309A8(cBXAudio* audio)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00230A00__FP8cBXAudioPCc);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00230A00__8cBXAudioPCc);
 #ifdef SKIP_ASM
 // Reads the narrator's lines from its script: the section `name`, then the one of the language.
-// 96.2%, see doc/problematic_functions.md
-void func_00230A00(cBXAudio* audio, const char* name)
+// 99.2%, see doc/problematic_functions.md
+void cBXAudio::func_00230A00(const char* name)
 {
-    audio->Unknown7DBC = new ("NarrSpeechBreakpoints", 0) cCircBuffer(10);
-    audio->Unknown7DC0 = new ("NarrSpeechSamples", 0) tAudioUnknown7C[15];
-    audio->Unknown7DC4 = 0;
-    MEM_clear(audio->Unknown7DC0, 15 * sizeof(tAudioUnknown7C));
+    Unknown7DBC = new ("NarrSpeechBreakpoints", 0) cCircBuffer(10);
+    Unknown7DC0 = new ("NarrSpeechSamples", 0) tAudioUnknown7C[15];
+    Unknown7DC4 = 0;
+    MEM_clear(Unknown7DC0, 15 * sizeof(tAudioUnknown7C));
     FileParser parser(D_0034399C, 0x10);
     for (int pass = 0; pass < 2; pass++) {
         const char* suffixes[5] = {"_ENG", "_ENG", "_GER", "_FRE", "_JAP"};
@@ -184,7 +184,7 @@ void func_00230A00(cBXAudio* audio, const char* name)
         }
         if (parser.FindSection(section)) {
             while (!parser.IsEOF()) {
-                tAudioUnknown7C* line = &audio->Unknown7DC0[audio->Unknown7DC4++];
+                tAudioUnknown7C* line = &Unknown7DC0[Unknown7DC4++];
                 int count = 0;
                 char* id = parser.GetName();
                 sscanf(id, "%d", &line->Unknown00);
@@ -194,11 +194,10 @@ void func_00230A00(cBXAudio* audio, const char* name)
                 char token[0x40];
                 int used = 0;
                 for (int i = 0; i < length; i++) {
-                    char c = value[i];
-                    if (c == ' ' || c == '\t') {
+                    if (value[i] == ' ' || value[i] == '\t') {
                         continue;
                     }
-                    if (c == ',' || c == 0) {
+                    if (value[i] == ',' || value[i] == 0) {
                         if (used == 1 && (token[0] == 'b' || token[0] == 'B')) {
                             line->Unknown04[count] = -1;
                         } else {
@@ -208,7 +207,7 @@ void func_00230A00(cBXAudio* audio, const char* name)
                         count++;
                         used = 0;
                     } else {
-                        token[used++] = c;
+                        token[used++] = value[i];
                     }
                 }
                 line->Unknown04[count] = 0;
