@@ -6,14 +6,21 @@
 #include "ui/uidef.h"
 
 class cBoarder;
+class tAIUnknownEntry;
 
 // The front end's character thing (unit `fe/fe3dcharacter`): a rider shown in a menu. The class name, base and
 // 28 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders. Inline
 // functions have out-of-line copies in the unit (`#pragma implementation` in its .cpp).
 
-// What the character keeps at 0xA8 (unnamed): a 0x84-byte record the constructor allocates, freed with the thing.
-struct tFE3DCharacterData {
-    /* 0x00 */ char Unknown00[0x84];
+// A menu light rig: an ambient colour and three coloured directional lights, whose directions are worked out from
+// the angles in degrees. func_002673F8 and func_00267508 fill in two rigs and func_00267670 blends them. The member
+// names are descriptive.
+struct tFE3DCharacterLights {
+    /* 0x00 */ tVec4F Ambient;
+    /* 0x10 */ float Pitch[3];
+    /* 0x1C */ float Yaw[3];
+    /* 0x28 */ tVec4F Colors[3];
+    /* 0x60 */ t4Vector Directions[3];
 };
 
 // A rider and board in a menu. The two bytes at 0x158 and 0x159 are the rider's looks (the screens set them one
@@ -27,6 +34,16 @@ public:
 
     void func_00266190(int value);
     void func_002661E8(char value);
+    void func_002661F0();
+    int func_002663E8();
+    void func_002673F8(tFE3DCharacterLights* lights);
+    void func_00267508(tFE3DCharacterLights* lights);
+    void func_00267670(tFE3DCharacterLights* out, const tFE3DCharacterLights* a, const tFE3DCharacterLights* b, float amount);
+    int func_00267858(char first, char id, char bit);
+    int func_00267910(char first, char id, char bit);
+    int func_002679A0(char player, char bit, char step);
+    int func_00267C70(int player, char bit);
+    int func_00267CC0(int player, char bit);
     void func_00267B18(char value);
     void func_002670E0(int value) { Unknown154 = value; }
     void func_00267C20(char value);
@@ -40,12 +57,12 @@ public:
     /* 0xA0 */ char Unknown0A0;
     /* 0xA1 */ char Unknown0A1;
     /* 0xA4 */ int Unknown0A4;
-    /* 0xA8 */ tFE3DCharacterData* Unknown0A8;
+    /* 0xA8 */ tAIUnknownEntry* Unknown0A8; // what the boarder is loaded with
     /* 0xAC */ cBoarder* Unknown0AC;
     /* 0xB0 */ int Unknown0B0;
     /* 0xB4 */ int Unknown0B4; // a handle, -1 when none
     /* 0xB8 */ int Unknown0B8;
-    /* 0xBC */ char UnknownBC[0x94];
+    /* 0xC0 */ tFE3DCharacterLights Lights;
     /* 0x150 */ float Unknown150;
     /* 0x154 */ int Unknown154;
     /* 0x158 */ char Unknown158;

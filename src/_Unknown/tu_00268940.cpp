@@ -14,7 +14,10 @@ struct tDialogData {
 class cFE3DDialog : public cFE3DWGroup {
 public:
     virtual ~cFE3DDialog();
+    virtual void unknownSlot10(int value);
+    virtual void unknownSlot11();
     virtual void unknownSlot12();
+    void func_00268308();
     void func_00268CE0(const t4Vector& value);
     virtual int unknownSlot16();
     void func_00268D00(float value);
@@ -32,11 +35,61 @@ public:
     /* 0x154 */ float Unknown154;
     /* 0x158 */ tDialogData Unknown158;
 };
+
+// Inline in the group's header: retail has them inside cFE3DDialog's as well.
+inline void cFE3DWGroup::unknownSlot10(int value)
+{
+    if (Unknown14) {
+        int saved = D_00337C58->Unknown724->func_001E9448();
+        D_00337C58->Unknown724->func_001E9458(saved + Unknown70);
+        cListFE3DRenderOp op;
+        op.Unknown4 = value;
+        List.traverseFlat(&op);
+        D_00337C58->Unknown724->func_001E9458(saved);
+    }
+}
+
+inline void cFE3DWGroup::unknownSlot11()
+{
+    if (Unknown14) {
+        int saved = D_00337C58->Unknown724->func_001E9448();
+        D_00337C58->Unknown724->func_001E9458(saved + Unknown70);
+        cListFE3DRenderTextOp op;
+        List.traverseFlat(&op);
+        D_00337C58->Unknown724->func_001E9458(saved);
+    }
+}
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268940);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot10__11cFE3DDialogi);
+#ifdef SKIP_ASM
+void cFE3DDialog::unknownSlot10(int value)
+{
+    if (Unknown14) {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        int saved = graphics->func_001E9448();
+        graphics->func_001E9458(saved + 1);
+        cFE3DWGroup::unknownSlot10(value);
+        graphics->func_001E9458(saved);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268A80);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot11__11cFE3DDialog);
+#ifdef SKIP_ASM
+void cFE3DDialog::unknownSlot11()
+{
+    if (Unknown14) {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        int saved = graphics->func_001E9448();
+        graphics->func_001E9458(saved + Unknown70);
+        func_00268308();
+        graphics->func_001E9458(saved + 1);
+        cFE3DWGroup::unknownSlot11();
+        graphics->func_001E9458(saved);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot12__11cFE3DDialog);
 #ifdef SKIP_ASM
@@ -225,31 +278,12 @@ void cFE3DWGroup::unknownSlot12()
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot11__11cFE3DWGroup);
 #ifdef SKIP_ASM
-void cFE3DWGroup::unknownSlot11()
-{
-    if (Unknown14) {
-        int saved = D_00337C58->Unknown724->func_001E9448();
-        D_00337C58->Unknown724->func_001E9458(saved + Unknown70);
-        cListFE3DRenderTextOp op;
-        List.traverseFlat(&op);
-        D_00337C58->Unknown724->func_001E9458(saved);
-    }
-}
+// Defined inline above.
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot10__11cFE3DWGroupi);
 #ifdef SKIP_ASM
-void cFE3DWGroup::unknownSlot10(int value)
-{
-    if (Unknown14) {
-        int saved = D_00337C58->Unknown724->func_001E9448();
-        D_00337C58->Unknown724->func_001E9458(saved + Unknown70);
-        cListFE3DRenderOp op;
-        op.Unknown4 = value;
-        List.traverseFlat(&op);
-        D_00337C58->Unknown724->func_001E9458(saved);
-    }
-}
+// Defined inline above.
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot39__11cFE3DWGroup);
