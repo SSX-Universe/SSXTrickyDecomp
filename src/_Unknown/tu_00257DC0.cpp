@@ -503,47 +503,6 @@ inline int clampCell(int value, int low, int high)
     return value < low ? low : high < value ? high : value;
 }
 
-// The columns and rows of terrain groups a test can touch. Descriptive names; three functions have the three steps
-// inline.
-inline void resetCellRange(int& minX, int& minY, int& maxX, int& maxY)
-{
-    minX = 0x7FFFFFFF;
-    minY = 0x7FFFFFFF;
-    maxX = 0;
-    maxY = 0;
-}
-// Adds a point's cell, counted from 1, and the two before it in each direction, and keeps the range inside the course.
-inline void addToCellRange(float x, float y, int& minX, int& minY, int& maxX, int& maxY)
-{
-    const cAIUnknownRefTable* table = D_00346488.Resolver.RefMan.Table;
-    int column = EA::Math::floatToInt((x - table->Unknown04 + table->Unknown28) / table->Unknown28);
-    int row = EA::Math::floatToInt((y - table->Unknown08 + table->Unknown28) / table->Unknown28);
-    if (column - 2 < minX) {
-        minX = column - 2;
-    }
-    if (maxX < column) {
-        maxX = column;
-    }
-    if (row - 2 < minY) {
-        minY = row - 2;
-    }
-    if (maxY < row) {
-        maxY = row;
-    }
-    if (minX < 0) {
-        minX = 0;
-    }
-    if (table->Unknown2C - 1 < maxX) {
-        maxX = table->Unknown2C - 1;
-    }
-    if (minY < 0) {
-        minY = 0;
-    }
-    if (table->Unknown30 - 1 < maxY) {
-        maxY = table->Unknown30 - 1;
-    }
-}
-
 // Descriptive names: a group's place in the table, and the group at a column and row. x and y are kept inside the
 // course.
 inline int getGroupIndex(cObjUnknown346488* table, int x, int y)

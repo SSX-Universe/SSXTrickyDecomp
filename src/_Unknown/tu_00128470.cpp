@@ -287,20 +287,11 @@ static inline void set3Matrix(t4Matrix& matrix, const t3Matrix& rotation)
     matrix.Rows[2].Vector.Z = rotation.M[2][2];
 }
 
-// Descriptive name: sets one row of a matrix.
-static inline void setRow(t4Matrix& matrix, int row, t4Vector value)
-{
-    t4Vector v = value;
-    matrix.Rows[row] = v;
-}
-
 // Makes the rider's matrix from his rotation and place, places the board and the feet with it, and finds the four
 // corners of the board.
-// 99.9%, see doc/problematic_functions.md
 void cBoarder::func_00129628()
 {
     setRotation(Unknown4AA0, reinterpret_cast<const tquat&>(Unknown170));
-    t4Matrix& matrix = Unknown4AA0;
     if (Unknown214.X != 0.0f && Unknown424 != 3) {
         if (Unknown420 == 2) {
             rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.X * 1.13446403f);
@@ -310,12 +301,12 @@ void cBoarder::func_00129628()
             rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.X * 0.87266463f);
         }
     }
-    setRow(matrix, 3, Unknown140 + Unknown308 * Unknown2C0 + Unknown464->Unknown60 * Unknown244.X * Unknown330);
+    Unknown4AA0.setOffset(Unknown140 + Unknown308 * Unknown2C0 + Unknown464->Unknown60 * Unknown244.X * Unknown330);
     if (Unknown1D0 != 0.0f || Unknown1D4 != 0.0f) {
         float height = Unknown79C.getSkeleton(Unknown79C.Unknown3D3C[0])->getMiddle().Vector.Z;
-        matrix.translate(t4Vector(0.0f, 0.0f, height, 1.0f));
+        Unknown4AA0.translate(t4Vector(0.0f, 0.0f, height, 1.0f));
         rotate(Unknown4AA0, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), Unknown1D0);
-        rotate(matrix, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Unknown1D4);
+        rotate(Unknown4AA0, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Unknown1D4);
         Unknown4AA0.translate(t4Vector(0.0f, 0.0f, -height, 1.0f));
     }
     t4Vector center(Unknown79C.getSkeleton(Unknown79C.Unknown3D3C[0])->getMiddle(), 1.0f);
@@ -324,7 +315,7 @@ void cBoarder::func_00129628()
         t4Vector before = Unknown4AA0 * center;
         rotate(Unknown4AA0, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -Unknown168);
         t4Vector after = Unknown4AA0 * center;
-        setRow(matrix, 3, getRow(matrix, 3) + before - after);
+        Unknown4AA0.setOffset(Unknown4AA0.getOffset() + before - after);
     }
     int sequence = Unknown46C0.func_0015FDD0(0);
     if ((Unknown428 != 1 || sequence == 0x1FC) && sequence != 0x291 && sequence != 0x2AB && Unknown46C0.func_0015EEC0(0) != 0x10) {
@@ -339,8 +330,8 @@ void cBoarder::func_00129628()
                 float sine;
                 float cosine;
                 func_00250C10(Unknown164 * (-0.00785398204f / Unknown464->Unknown60), &sine, &cosine);
-                t4Vector base = Unknown140 - getRow(Unknown4AA0, 3);
-                base = getRow(matrix, 3) + base * Unknown1A0 * Unknown1A0;
+                t4Vector base = Unknown140 - Unknown4AA0.getOffset();
+                base = Unknown4AA0.getOffset() + base * Unknown1A0 * Unknown1A0;
                 float width = Unknown464->Unknown60 * 15.0f;
                 float reach = Unknown464->Unknown60 * 60.0f;
                 float lift = Unknown464->Unknown60 * 25.0f;
@@ -357,7 +348,7 @@ void cBoarder::func_00129628()
             t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8[0]);
             rotate(bones[4], t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Unknown168);
             t4Matrix* board = getMatrices(Unknown79C.Unknown3CF8[1]);
-            setRow(*board, 3, getRow(*board, 3) - 15.0f * getRow(*board, 1) + 30.0f * getRow(*board, 0));
+            board->setOffset(board->getOffset() - 15.0f * board->getYAxis() + 30.0f * board->getXAxis());
         } else {
             Unknown4AA0.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
             first = Unknown79C.func_00208398(1, 1, &Unknown4A60);
@@ -373,7 +364,7 @@ void cBoarder::func_00129628()
     }
     Unknown4AA0.translate(center);
     const t4Matrix& board = Unknown4A60;
-    t4Vector middle = getRow(Unknown4A60, 3);
+    t4Vector middle = Unknown4A60.getOffset();
     float front;
     float back;
     float half;
@@ -395,9 +386,9 @@ void cBoarder::func_00129628()
         front = back;
         back = swap;
     }
-    t4Vector tip = middle + front * Unknown464->Unknown60 * getRow(Unknown4A60, 0);
-    t4Vector tail = middle - back * Unknown464->Unknown60 * getRow(Unknown4A60, 0);
-    t4Vector side = half * Unknown464->Unknown60 * getRow(board, 2);
+    t4Vector tip = middle + front * Unknown464->Unknown60 * Unknown4A60.getXAxis();
+    t4Vector tail = middle - back * Unknown464->Unknown60 * Unknown4A60.getXAxis();
+    t4Vector side = half * Unknown464->Unknown60 * board.getZAxis();
     Unknown5760.Rows[0] = tip + side;
     Unknown5760.Rows[1] = tip - side;
     Unknown5760.Rows[2] = tail + side;
