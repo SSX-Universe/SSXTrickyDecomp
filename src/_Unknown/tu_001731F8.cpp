@@ -217,6 +217,20 @@ INCLUDE_ASM("_Unknown/tu_001731F8", func_00173C48__9cBxCamera);
 const tCamShot* cBxCamera::func_00173C48() { return &Unknown42C; }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive name: the target of a rider's character, from 14 on, is that rider. Inlined in retail: with the loop written
+// in place in func_00173C50 and a break, the function falls to 67.8%.
+inline void cBxCamera::setCharacterTarget(int index)
+{
+    for (int i = 14; i < 26; i++) {
+        if (D_00337C58->Unknown730->func_001814A8(index)->Unknown464->Unknown38 == i - 14) {
+            Unknown4E8[i].Boarder = D_00337C58->Unknown730->func_001814A8(index);
+            return;
+        }
+    }
+}
+#endif
+
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00173C50__9cBxCameraP8cBoarder);
 #ifdef SKIP_ASM
 // Sets the targets up for a rider: himself first, the others after him, then the ones before and after him in the
@@ -244,14 +258,7 @@ void cBxCamera::func_00173C50(cBoarder* rider)
                 Unknown4E8[12].Boarder = D_00337C58->Unknown730->func_001814A8(i + 1);
             }
         }
-        int j = 14;
-        do {
-            if (D_00337C58->Unknown730->func_001814A8(i)->Unknown464->Unknown38 == j - 14) {
-                Unknown4E8[j].Boarder = D_00337C58->Unknown730->func_001814A8(i);
-                break;
-            }
-            j++;
-        } while (j < 26);
+        setCharacterTarget(i);
     }
 }
 #endif
@@ -340,12 +347,13 @@ void cBxCamera::func_00173EB8()
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00173F60__9cBxCamerai);
 #ifdef SKIP_ASM
-// 70.8%, see doc/problematic_functions.md
 // The index of a target's rider.
 int cBxCamera::func_00173F60(int target)
 {
+    // Retail works the target's address out in front of the loop (70.8% without the name).
+    const tCamTarget& followed = Unknown4E8[target];
     for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
-        if (Unknown4E8[target].Boarder == D_00337C58->Unknown730->func_001814A8(i)) {
+        if (followed.Boarder == D_00337C58->Unknown730->func_001814A8(i)) {
             return i;
         }
     }
@@ -393,7 +401,6 @@ float func_001741D0(float angle, float centre) { return minradian(angle - centre
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00174238__9cBxCamera);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
 // Moves the view (Unknown42C) towards where the camera wants it (Unknown484), or puts it there.
 void cBxCamera::func_00174238()
 {
@@ -409,12 +416,13 @@ void cBxCamera::func_00174238()
         } else {
             Unknown4DC = Unknown484.Unknown00;
         }
+        float positionFrames = 1.0f; // retail does divide by it (97.5% with the constant in place)
         float frames = Unknown484.Unknown48;
         if (frames < 50.0f && Unknown020 > 0.0f) {
             frames = Unknown020 * 20.0f + 10.0f;
         }
         if (Unknown00C < 3) {
-            Unknown42C.Unknown00 += divided(target - Unknown42C.Unknown00, 1.0f);
+            Unknown42C.Unknown00 += divided(target - Unknown42C.Unknown00, positionFrames);
         }
         if (Unknown484.Unknown30) {
             if (Unknown020 > 0.0f) {

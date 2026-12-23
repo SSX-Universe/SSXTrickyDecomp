@@ -491,9 +491,22 @@ void func_00176720(int* first, int* second, int* before, int* after)
 }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive name: the index of the rider who is this character, or -1.
+static inline int riderOfCharacter(int character)
+{
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
+        if (D_00337C58->Unknown730->func_001814A8(i)->Unknown464->Unknown38 == character) {
+            return i;
+        }
+    }
+    return -1;
+}
+#endif
+
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176850__9cBxCameraP15tCamDirectorCue);
 #ifdef SKIP_ASM
-// 76.7%, see doc/problematic_functions.md
+// 79.7%, see doc/problematic_functions.md
 // Starts the scene a cue names: finds the riders for its actors and gives each its animation and its place.
 void cBxCamera::func_00176850(tCamDirectorCue* cue)
 {
@@ -510,12 +523,11 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
 
     int others[8];
     int used[8];
-    int i;
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         others[i] = -1;
         used[i] = 0;
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (scene.Data->Actors[i].Unknown10) {
             int who = scene.Data->Actors[i].Who;
             if (who == 0) {
@@ -528,11 +540,9 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
                 used[after] = 1;
             } else if (who < 26) {
                 if (who >= 14) {
-                    for (int j = 0; j < D_00337C58->Unknown730->Unknown1C->getNumRiders(); j++) {
-                        if (D_00337C58->Unknown730->func_001814A8(j)->Unknown464->Unknown38 == who - 14) {
-                            used[j] = 1;
-                            break;
-                        }
+                    int found = riderOfCharacter(who - 14);
+                    if (found != -1) {
+                        used[found] = 1;
                     }
                 }
             }
@@ -540,14 +550,14 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
     }
     int count = 0;
     cAI* ai = D_00337C58->Unknown730->Unknown1C;
-    for (i = 0; i < ai->getNumRiders(); i++) {
+    for (int i = 0; i < ai->getNumRiders(); i++) {
         if (!used[i]) {
             others[count++] = i;
         }
     }
 
     int next = 0;
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (scene.Data->Actors[i].Unknown10) {
             int rider = -1;
             int who = scene.Data->Actors[i].Who;
@@ -588,15 +598,9 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
             case 22:
             case 23:
             case 24:
-            case 25: {
-                for (int j = 0; j < D_00337C58->Unknown730->Unknown1C->getNumRiders(); j++) {
-                    if (D_00337C58->Unknown730->func_001814A8(j)->Unknown464->Unknown38 == who - 14) {
-                        rider = j;
-                        break;
-                    }
-                }
+            case 25:
+                rider = riderOfCharacter(who - 14);
                 break;
-            }
             }
             if (rider != -1) {
                 const char* suffix =
@@ -638,13 +642,14 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176F38__9cBxCamera);
 #ifdef SKIP_ASM
-// 87.2%, see doc/problematic_functions.md
 void cBxCamera::func_00176F38()
 {
     if (Unknown210) {
         for (int i = 0; i < 8; i++) {
             if ((Resources + i)->Unknown10) {
-                for (int j = 0; j < D_0032B390.getRoster()->Count; j++) {
+                // Retail has the roster's address in front of the loop (87.2% without the name).
+                const tAIUnknownRoster* roster = D_0032B390.getRoster();
+                for (int j = 0; j < roster->Count; j++) {
                     D_00337C58->Unknown730->func_001814A8(j)->Unknown46C0.func_0015EE30();
                 }
                 (Resources + i)->Unknown10 = 0;

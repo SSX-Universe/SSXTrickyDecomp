@@ -261,6 +261,7 @@ public:
     virtual ~cBxCamera();
     virtual void func_00177078();
     void func_00173C50(cBoarder* rider);
+    void setCharacterTarget(int index); // descriptive name; inline in _Unknown/tu_001731F8
     cBoarder* func_00174008(); // the rider func_00173C50 set
     void func_00175C70();
     void func_00175E88(const char* name);
