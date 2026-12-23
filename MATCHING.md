@@ -3171,7 +3171,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_002609B0(cAIUnknownRefMan*, int)` | Matching | 100.00% | 32 |
 | `func_002609D0(cAIUnknownRefMan*, const char*, int**)` | Matching | 100.00% | 328 |
 | `func_0025F598(cObjUnknown346488*, const char*)` | Partial | 99.88% | 1960 |
-| `func_0025EDF0(cObjUnknown346488*, int)` | Partial | 97.99% | 1704 |
+| `func_0025EDF0(cObjUnknown346488*, int)` | Partial | 98.01% | 1704 |
 | `func_0025FE78(cObjUnknown346488*, tInstanceRecord*, int)` | Partial | 97.19% | 64 |
 | `func_00260060(cAIUnknownRefMan*, void*)` | Partial | 56.26% | 168 |
 
@@ -9709,7 +9709,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_002E0C10` | Matching | 100.00% | 48 |
 | `func_002E0C40` | Matching | 100.00% | 80 |
 | `func_002E1000` | Matching | 100.00% | 48 |
-| `func_002E0C90` | Partial | 92.30% | 864 |
+| `func_002E0C90` | Partial | 92.50% | 864 |
 
 ### `snd/mix/smixfilt`
 
@@ -9893,7 +9893,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_002DD3F0` | Matching | 100.00% | 24 |
 | `func_002DE4A8` | Matching | 100.00% | 32 |
 | `iSNDserve()` | Matching | 100.00% | 8 |
-| `SNDPLATFORM_init()` | Partial | 98.26% | 1504 |
+| `SNDPLATFORM_init()` | Partial | 98.31% | 1504 |
 | `SNDPLATFORM_outputcaps()` | Partial | 96.92% | 400 |
 | `SNDDRV_queuetransfer` | Partial | 87.86% | 336 |
 | `SNDDRV_transferdone` | Partial | 82.62% | 96 |

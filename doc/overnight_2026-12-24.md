@@ -43,6 +43,13 @@
     compiler-written copies (handled by border proofs), and what's left is big: cBoarderRender::update (1,984 bytes),
     cAI func_00111820 (3,376), the tu_0012C0E8 particle functions, and cFE3DStateTrickBook's func_00276460 (13,984).
     I'm pointing the next workers at those big ones, one per worker.
+12. **The checking tools mispair %hi/%lo when a function takes two addresses in its own file's .data.** Matches show as
+    lost even though the link is OK. The data worker worked around it by narrowing two pieces (snddrv stops before
+    0x358B80; font keeps D_00337FFC in asm). Fixing the pairing in check_func/check_bytes/check_addresses would free
+    about 180 more bytes and matter more as data moves. Want me to fix the tools?
+13. **Data with constructors (fogman's sprites, camcontrol's 4,344 bytes, bxutil, worldline)** can't move in the
+    matching build without adding a second static initialiser. It needs SSX 3's stage B (units link their compiled
+    object). Start stage B?
 
 ## Split review
 
@@ -103,3 +110,6 @@ fixes:
 - intersect/bxtree starts at 0x2391C8. This is probable, not proved, so it has no inline-copy row.
 - gamesock/string_ takes CString() and CString(char), on class membership only.
 ai/player is unchanged: nothing marks a file end before cPlayer.
+
+**Data round 2:** 52.6% → 61.5% (+57,792 bytes), across 49 units. The biggest are snddrv 23,040, tu_00154688 10,464 and
+smixer 6,208. The split points of tu_0016B9A0, tu_0016E8F0/tu_001722E8 and tu_001731F8 moved to object boundaries.

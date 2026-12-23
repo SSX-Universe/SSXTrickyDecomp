@@ -27,11 +27,11 @@
   <rect x="552.1" y="146" width="17.7" height="18" class="partial"/>
   <text x="24" y="178" class="detail">7,776 of 8,717 functions matched · 261 partial</text>
   <text x="24" y="196" class="label">Data</text>
-  <text x="616" y="196" class="pct" text-anchor="end">57.10%</text>
+  <text x="616" y="196" class="pct" text-anchor="end">61.55%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="206" width="338.0" height="18" rx="4" class="done"/>
-  <rect x="362.0" y="206" width="0.0" height="18" class="partial"/>
-  <text x="24" y="238" class="detail">370,444 of 648,745 bytes of initialised data (.data, .rodata, .sdata) in C++ source files</text>
+  <rect x="24" y="206" width="364.4" height="18" rx="4" class="done"/>
+  <rect x="388.4" y="206" width="0.0" height="18" class="partial"/>
+  <text x="24" y="238" class="detail">399,284 of 648,745 bytes of initialised data (.data, .rodata, .sdata) in C++ source files</text>
   <text x="24" y="256" class="label">Files</text>
   <text x="616" y="256" class="pct" text-anchor="end">52.04%</text>
   <rect x="24" y="266" width="592" height="18" rx="4" class="track"/>
