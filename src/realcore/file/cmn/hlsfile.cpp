@@ -298,6 +298,7 @@ int FILE_scatterloadz(int count, const char** names, void** results, int memFlag
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadbigheaderatom);
 #ifdef SKIP_ASM
+// Partial (95.5%, SN compiler): only four padding nops before a branch differ.
 // FILE_loadbigheader's atom: loads a big file's header into a buffer from the allocation hook, reading 0xA90 bytes
 // first and the rest when the header is larger.
 int loadbigheaderatom(int priority, void* data)

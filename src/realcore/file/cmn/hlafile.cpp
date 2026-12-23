@@ -150,7 +150,6 @@ void finishrequest(REQUESTSTRUCTtag* req)
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", loadfileclosecallback__FiiPv);
 #ifdef SKIP_ASM
-// Partial, see doc/problematic_functions.md.
 void loadfileclosecallback(int op, int result, void* data)
 {
     REQUESTSTRUCTtag* req = (REQUESTSTRUCTtag*)data;
@@ -161,7 +160,6 @@ void loadfileclosecallback(int op, int result, void* data)
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", loadfilereadcallback__FiiPv);
 #ifdef SKIP_ASM
-// Partial, see doc/problematic_functions.md.
 // One block of a load has been read: queues the next block of at most 0x8000 bytes, or closes the file after a
 // short block or a cancel.
 void loadfilereadcallback(int op, int result, void* data)
@@ -216,7 +214,6 @@ void loadfilesizecallback(int op, int result, void* data)
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", loadfileopencallback__FiiPv);
 #ifdef SKIP_ASM
-// Partial, see doc/problematic_functions.md.
 // The file is open: a load into a new buffer asks for the size first, a load at an address starts reading.
 void loadfileopencallback(int op, int result, void* data)
 {
@@ -247,7 +244,6 @@ void loadfileopencallback(int op, int result, void* data)
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", readfilereadcallback__FiiPv);
 #ifdef SKIP_ASM
-// Partial, see doc/problematic_functions.md.
 // loadfilereadcallback for a read from a file that stays open (ASYNCFILE_read): finishes instead of closing.
 void readfilereadcallback(int op, int result, void* data)
 {
