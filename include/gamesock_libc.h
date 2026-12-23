@@ -5,6 +5,7 @@
 extern "C" {
 #endif
 
+void* memcpy(void* dest, const void* src, unsigned int size);
 int memcmp(const void* a, const void* b, unsigned int size);
 void* libc__realloc(void* data, unsigned int size);
 void libc__free(void* data);

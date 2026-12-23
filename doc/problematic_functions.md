@@ -5,6 +5,9 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `__as__7CStringPCc` | `_Unknown/tu_002B7F58` | 78.8% | The compiler advances a destination pointer where retail indexes the 16-bit data. Loop registers and scheduling differ. | Signed and unsigned for loops and a while loop. |
+| `__7CStringPCcUi` | `_Unknown/tu_002B7F58` | 78.8% | The compiler advances a destination pointer where retail indexes the 16-bit data. Loop registers and scheduling differ. | Signed and unsigned for loops and a while loop. |
+| `__7CStringPCc` | `_Unknown/tu_002B7F58` | 82.0% | The compiler advances a destination pointer where retail indexes the 16-bit data. Loop registers and scheduling differ. | Signed and unsigned for loops and a while loop. |
 | `__eq__7CStringPCc` | `_Unknown/tu_002B7F58` | 86.7% | Compiler increments pointers where retail indexes both inputs. Saved registers differ. | Both operand orders, signed and unsigned index. |
 | `func_002B8418__7CStringPcUi` | `_Unknown/tu_002B7F58` | 88.5% | Different saved registers and terminator address calculation on the empty path. | Loop count and final index for terminator, local destination, explicit nonzero guard. |
 | `unknownSlot2__13cSkelSequence` | `_Unknown/tu_00203A40` | 91.7% | Missing nop before the lower bound comparison and trailing padding nop. | Else-if and early return, both orders of the lower bound float stores. |

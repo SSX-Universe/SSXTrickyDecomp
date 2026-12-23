@@ -1,12 +1,21 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamesock_libc.h"
+#include "stdio.h"
 
 int func_002FD260(const char* text);
 
 class CString {
 public:
-    CString& func_002B8260(char value);
+    CString(const char* text);
+    CString(CString& other);
+    CString(const char* text, unsigned int size);
+    CString(const unsigned short* text, unsigned int size);
+    CString(int value);
+    ~CString();
+    CString& operator=(const char* text);
+    CString& operator=(CString& other);
+    CString& operator=(char value);
     unsigned short* func_002B83D0();
     void func_002B8418(char* out, unsigned int size);
     bool operator==(char value);
@@ -39,21 +48,100 @@ public:
 };
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B7F58);
-
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8020);
-
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8098);
-
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8140);
-
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B81C0);
-
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8210);
-
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8260__7CStringc);
+INCLUDE_ASM("_Unknown/tu_002B7F58", __7CStringPCc);
 #ifdef SKIP_ASM
-CString& CString::func_002B8260(char value)
+// 82.0%, see doc/problematic_functions.md
+CString::CString(const char* text)
+{
+    if (!text) {
+        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 67, "psz != NULL");
+    }
+    if (!text) {
+        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 69, "0");
+    }
+    Data = 0;
+    Size = 0;
+    Capacity = 0;
+    unsigned int size = func_002FD260(text);
+    func_002B8950(size);
+    for (unsigned int i = 0; i < size; i++) {
+        Data[i] = text[i];
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002B7F58", __7CStringR7CString);
+#ifdef SKIP_ASM
+CString::CString(CString& other)
+{
+    Data = 0;
+    Size = 0;
+    Capacity = 0;
+    unsigned int size = other.Length();
+    func_002B8950(size);
+    if (Valid()) {
+        memcpy(Data, other.Data, size * sizeof(unsigned short));
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002B7F58", __7CStringPCcUi);
+#ifdef SKIP_ASM
+// 78.8%, see doc/problematic_functions.md
+CString::CString(const char* text, unsigned int size)
+{
+    if (!text) {
+        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 98, "psz != NULL");
+    }
+    Data = 0;
+    Size = 0;
+    Capacity = 0;
+    func_002B8950(size);
+    for (unsigned int i = 0; i < size; i++) {
+        Data[i] = text[i];
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002B7F58", __7CStringPCUsUi);
+#ifdef SKIP_ASM
+CString::CString(const unsigned short* text, unsigned int size)
+{
+    if (!text) {
+        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 112, "pwsz != NULL");
+    }
+    Data = 0;
+    Size = 0;
+    Capacity = 0;
+    func_002B8950(size);
+    memcpy(Data, text, size * sizeof(unsigned short));
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002B7F58", __7CStringi);
+#ifdef SKIP_ASM
+CString::CString(int value)
+{
+    char text[32];
+    Data = 0;
+    Size = 0;
+    Capacity = 0;
+    sprintf(text, "%d", value);
+    *this = text;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002B7F58", _$_7CString);
+#ifdef SKIP_ASM
+CString::~CString()
+{
+    func_002B89D0();
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002B7F58", __as__7CStringc);
+#ifdef SKIP_ASM
+CString& CString::operator=(char value)
 {
     func_002B8950(1);
     Data[0] = value;
@@ -61,9 +149,37 @@ CString& CString::func_002B8260(char value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B82A8);
+INCLUDE_ASM("_Unknown/tu_002B7F58", __as__7CStringPCc);
+#ifdef SKIP_ASM
+// 78.8%, see doc/problematic_functions.md
+CString& CString::operator=(const char* text)
+{
+    if (!text) {
+        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 160, "psz != NULL");
+    }
+    unsigned int size = func_002FD260(text);
+    func_002B8950(size);
+    for (unsigned int i = 0; i < size; i++) {
+        Data[i] = text[i];
+    }
+    return *this;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8350);
+INCLUDE_ASM("_Unknown/tu_002B7F58", __as__7CStringR7CString);
+#ifdef SKIP_ASM
+CString& CString::operator=(CString& other)
+{
+    if (this != &other) {
+        unsigned int size = other.Length();
+        func_002B8950(size);
+        if (Valid() && other.Valid()) {
+            memcpy(Data, other.Data, size * sizeof(unsigned short));
+        }
+    }
+    return *this;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B83D0__7CString);
 #ifdef SKIP_ASM
