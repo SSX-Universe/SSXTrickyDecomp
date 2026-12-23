@@ -46,7 +46,10 @@ inline int iSPCH_AddSampleToValidPicks(SentencePickInfo* q, int value)
 // The bit a sample parameter stands for; 0xFF = none.
 inline int parmMask(unsigned char parm)
 {
-    return parm == 0xFF ? 0 : 1 << parm;
+    if (parm == 0xFF) {
+        return 0;
+    }
+    return 1 << parm;
 }
 
 // The context data after an event's sentence offsets and rules.
@@ -59,7 +62,7 @@ inline char* contextData(UnkEventRec* rec)
 inline int validParmsMask(UnkEventRec* rec, int* data)
 {
     unsigned int word = *reinterpret_cast<unsigned int*>(contextData(rec));
-    int bits = 0;
+    unsigned short bits = 0;
     unsigned short bit = 1;
 
     for (int i = 0; i < 20; i++) {
@@ -203,11 +206,8 @@ int iSPCH_SampleExists(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample)
     } else {
         if (pick->row != -1) {
             result = iSPCH_CheckTemplateSample(pick, bank, sample);
-            if (!result) {
-                return result;
-            }
         }
-        if (bank->flags & 0x80) {
+        if (result && (bank->flags & 0x80)) {
             result = iSPCH_TestBit(slotData(bank) + 1, sample);
         }
     }
@@ -524,9 +524,11 @@ int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInf
 
         if (phrase->ids[i] == 0xFE) {
             bound = 1;
-            pick->sel = pick->start + func_002BE908(pick->count, pick->id);
+            unsigned char sel = pick->start + func_002BE908(pick->count, pick->id);
+            pick->sel = sel;
+            int picked = q->buf[sel];
             int parm = func_002BCFD8(pick->id, i);
-            if (iSPCH_GetSampleSizeData(bank, q->buf[pick->sel], &sample)) {
+            if (iSPCH_GetSampleSizeData(bank, picked, &sample)) {
                 func_002BC750(parm, parmMask(sample.ids[i]));
             }
             ok = 1;
@@ -627,45 +629,48 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_MakeSampleRequests);
 int iSPCH_MakeSampleRequests(VoxSentence* sentence, EventKey* key, int first)
 {
     int total = 0;
+    int result = 0;
     int value = 0;
     int dat;
 
-    if (D_00348DE0.sample == 0) {
-        return 0;
-    }
-    func_002BB750(key, &dat);
-    func_002BB700(key, &value);
-    int n = sentence->b3 >> 2;
-    for (int i = 0; i < n; i++) {
-        SampleRequest sample;
-        SamplePlayInfo info;
-        int id = D_00348950.entries[first + i].a;
-        int picked = static_cast<unsigned short>(D_00348950.entries[first + i].c);
-        VOXBANKHDR* bank = D_00348DCC[id];
+    if (D_00348DE0.sample != 0) {
+        func_002BB750(key, &dat);
+        func_002BB700(key, &value);
+        int n = sentence->b3 >> 2;
+        ChoiceEntry* entry = &D_00348950.entries[first];
+        for (int i = 0; i < n; i++) {
+            SampleRequest sample;
+            SamplePlayInfo info;
+            int id = entry->a;
+            int picked = static_cast<unsigned short>(entry->c);
+            VOXBANKHDR* bank = D_00348DCC[id];
 
-        if ((bank->flags & 0x80) && D_00348DD8 != 0) {
-            iSPCH_ClearCycleBit(bank, picked);
-        }
-        if (iSPCH_GetSampleSizeData(bank, picked, &sample)) {
-            int size = bank->end * ((bank->scale + 1) << 8);
-            int pos = sample.start;
-
-            if (D_00348950.entries[first + i].b != -1) {
-                pos = D_00348950.entries[first + i].b * size + pos;
+            if ((bank->flags & 0x80) && D_00348DD8 != 0) {
+                iSPCH_ClearCycleBit(bank, picked);
             }
-            info.pos = pos;
-            info.id = id;
-            total += sample.length;
-            info.length = sample.length;
-            info.key = *key;
-            info.dat = dat;
-            info.value = value;
-            info.subId = bank->subId;
-            D_00348DE0.sample(&info);
-            iSPCHBank_AddToQueue(bank, picked);
+            if (iSPCH_GetSampleSizeData(bank, picked, &sample)) {
+                int size = bank->end * ((bank->scale + 1) << 8);
+                int pos = sample.start;
+
+                if (entry->b != -1) {
+                    pos = entry->b * size + pos;
+                }
+                info.pos = pos;
+                info.id = id;
+                total += sample.length;
+                info.length = sample.length;
+                info.key = *key;
+                info.dat = dat;
+                info.value = value;
+                info.subId = bank->subId;
+                D_00348DE0.sample(&info);
+                iSPCHBank_AddToQueue(bank, picked);
+            }
+            entry++;
         }
+        result = func_002BCCD0(total);
     }
-    return func_002BCCD0(total);
+    return result;
 }
 #endif
 
@@ -825,54 +830,57 @@ int iSPCH_ChooseSentence(int* data)
 
     key = *reinterpret_cast<EventKey*>(data);
     rec = reinterpret_cast<UnkEventRec*>(func_002BB6B0(&key));
-    if (rec == 0 || !func_002BB700(&key, &channel) || !iSPCH_RepeatEvent(rec, channel)) {
-        return result;
-    }
-    mode = D_003494F8[channel];
-    if (D_00348E48.stolen == 1) {
-        mode++;
-        if (mode > 2) {
-            mode = 2;
+    if (rec != 0 && func_002BB700(&key, &channel) && iSPCH_RepeatEvent(rec, channel)) {
+        mode = D_003494F8[channel];
+        if (D_00348E48.stolen == 1) {
+            mode++;
+            if (mode > 2) {
+                mode = 2;
+            }
         }
-    }
-    if (!(rec->flags & 1) && mode == 1) {
-        mode = 0;
-    }
-    if (mode != 0) {
-        filterLength = func_002BB7D0(&key);
-    }
-    settings = iSPCH_GetRuleSettings(&key, rec, data, &missed);
-    iSPCH_OrderSentences(rec, order);
-    n = rec->count;
-    if (n <= 0) {
-        return -1;
-    }
-    hasContext = (rec->flags >> 3) & 1;
-    if (hasContext) {
-        mask = validParmsMask(rec, data);
-    }
-    while (result == 0 && i < n) {
-        int index = order[i];
-        int fits = 1;
-        VoxSentence* sentence;
+        if (!(rec->flags & 1) && mode == 1) {
+            mode = 0;
+        }
+        if (mode != 0) {
+            filterLength = func_002BB7D0(&key);
+        }
+        settings = iSPCH_GetRuleSettings(&key, rec, data, &missed);
+        iSPCH_OrderSentences(rec, order);
+        n = rec->count;
+        if (n <= 0) {
+            result = -1;
+        } else {
+            hasContext = (rec->flags >> 3) & 1;
+            if (hasContext) {
+                mask = validParmsMask(rec, data);
+            }
+            while (i < n) {
+                int index = order[i];
+                int fits = 1;
+                VoxSentence* sentence;
 
-        if (index < 0 || index >= n) {
-            break;
-        }
-        sentence = reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[index] * 4);
-        if (hasContext && reinterpret_cast<unsigned short*>(contextData(rec) + 4)[index] != mask) {
-            fits = 0;
-        }
-        if (fits) {
-            func_002BDAD0(&q);
-            if (iSPCH_SentenceGetChoices(&q, sentence, data, settings, missed, mode) > 0) {
-                result = iSPCH_SentenceMakeChoice(&q, sentence, mode, filterLength);
+                if (index < 0 || index >= n) {
+                    break;
+                }
+                sentence = reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[index] * 4);
+                if (hasContext && reinterpret_cast<unsigned short*>(contextData(rec) + 4)[index] != mask) {
+                    fits = 0;
+                }
+                if (fits) {
+                    func_002BDAD0(&q);
+                    if (iSPCH_SentenceGetChoices(&q, sentence, data, settings, missed, mode) > 0) {
+                        result = iSPCH_SentenceMakeChoice(&q, sentence, mode, filterLength);
+                        if (result != 0) {
+                            iSPCH_SaveChosenSentence(&q, channel, reinterpret_cast<int>(rec), sentence, index, data);
+                        }
+                    }
+                }
+                i++;
                 if (result != 0) {
-                    iSPCH_SaveChosenSentence(&q, channel, reinterpret_cast<int>(rec), sentence, index, data);
+                    break;
                 }
             }
         }
-        i++;
     }
     return result;
 }
