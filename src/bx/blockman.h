@@ -33,7 +33,7 @@ struct tBlockPoolDesc {
 // declares its first two members as tMemPool for the C callers. Size 0x10.
 class cBlockMan : public tMemPool {
 public:
-    cBlockMan();
+    cBlockMan(); // 0x23D148
     // Rounds a size up to a multiple of 16 (SSX 3's name and spelling; the alignment is a member there).
     static int allignSize(int size) { return (size + 15) / 16 * 16; }
     void init(int numPools, const tBlockPoolDesc* descs);
