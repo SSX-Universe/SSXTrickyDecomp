@@ -62,9 +62,9 @@ public:
     virtual void unknownSlot25();
     virtual void unknownSlot26();
     virtual void unknownSlot27();
-    virtual void unknownSlot28();
+    virtual void unknownSlot28(int id);
     virtual void unknownSlot29();
-    virtual void unknownSlot30();
+    virtual int unknownSlot30();
     virtual void unknownSlot31();
     virtual void unknownSlot32();
     virtual void unknownSlot33();
