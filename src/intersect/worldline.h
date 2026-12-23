@@ -16,6 +16,8 @@ public:
     virtual bool IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const;
     virtual bool IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* point, t4Vector* hitNormal,
                           float* param) const;
+    virtual void IntersectSubPatch(const tPatchRecord* patch, float u, float v, t4Vector& point, t4Vector& normal,
+                                   float& t) const;
 
     /* 0x50 */ t4Vector p0;
     /* 0x60 */ t4Vector dp;

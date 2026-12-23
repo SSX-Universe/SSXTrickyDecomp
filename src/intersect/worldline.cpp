@@ -126,7 +126,7 @@ bool cWorldLine::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* 
 }
 #endif
 
-INCLUDE_ASM("intersect/worldline", func_0025DF50);
+INCLUDE_ASM("intersect/worldline", IntersectSubPatch__C10cWorldLinePC12tPatchRecordffR8t4VectorT4Rf);
 
 INCLUDE_ASM("intersect/worldline", GetIdealParam__C10cWorldLine);
 #ifdef SKIP_ASM

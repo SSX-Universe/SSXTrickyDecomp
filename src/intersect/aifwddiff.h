@@ -2,8 +2,24 @@
 #define INTERSECT_AIFWDDIFF_H
 
 #include "common.h"
+#include "math/vector.h"
 
-// Frees a block from the game's allocator (unnamed; 0x0014A040, what `delete[]` of a plain array calls).
+// One cell of the AI's forward-difference cache (SSX 3 name and layout). Size 0x40.
+struct tAIFwdInfo {
+    /* 0x00 */ t4Vector mNorm0;
+    /* 0x10 */ t4Vector mNorm1;
+    /* 0x20 */ t4Vector mMin;
+    /* 0x30 */ t4Vector mMax;
+};
+
+// A patch's cached forward differences (SSX 3 name; cWorldIntersectType::IsPatchInt shows the three tables). Size
+// 0x1CD0.
+struct tAIFwdDiff {
+    /* 0x0000 */ char Unknown0000[0x10];
+    /* 0x0010 */ t4Vector mVertex[10][10];
+    /* 0x0650 */ tAIFwdInfo mInfo[9][9];
+    /* 0x1A90 */ tAIFwdInfo mLowInfo[3][3];
+};
 
 // One slot of a cBxCache (the cache's bookkeeping; the data it describes is in the cache's buffer). Size 0x8.
 struct tBxCacheSlot {
