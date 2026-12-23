@@ -1,35 +1,8 @@
 #include "common.h"
 #include "ai/ai.h"
-#include "math/eamath.h"
-
-// Descriptive name: the direction of a vector in the ground plane.
-static inline float getDirection(float x, float y)
-{
-    float angle;
-    if (x == 0.0f) {
-        if (y == 0.0f) {
-            angle = y;
-        } else if (y >= 0.0f) {
-            angle = 1.5707964f;
-        } else {
-            angle = -1.5707964f;
-        }
-    } else {
-        angle = EA::Math::fATan(y / x);
-        if (x < 0.0f) {
-            if (y > 0.0f) {
-                angle += 3.1415927f;
-            } else {
-                angle -= 3.1415927f;
-            }
-        }
-    }
-    return angle;
-}
 
 INCLUDE_ASM("_Unknown/tu_001055F0", func_001055F0__15cPrewindControl);
 #ifdef SKIP_ASM
-// 96.9%, see doc/problematic_functions.md
 // Starts the animation for the direction of the prewind, one column for each value of Unknown1DC.
 void cPrewindControl::func_001055F0()
 {
@@ -46,13 +19,13 @@ void cPrewindControl::func_001055F0()
     };
     float angle;
     if (Unknown1B4) {
-        angle = getDirection(-Unknown220.Vector.X, -Unknown22C.Vector.X);
+        angle = EA::Math::fATan2(-Unknown22C.X, -Unknown220.X);
     } else {
-        angle = getDirection(Unknown220.Vector.X, Unknown22C.Vector.X);
+        angle = EA::Math::fATan2(Unknown22C.X, Unknown220.X);
     }
-    if (Unknown22C.Vector.X == 0.0f && Unknown220.Vector.X == 0.0f) {
+    if (Unknown22C.X == 0.0f && Unknown220.X == 0.0f) {
         Unknown46C0.func_0015FCF8(animations[0][Unknown1DC], 0, 5);
-    } else if (fabsf(angle) > 2.7488935f) {
+    } else if (EA::Math::fAbs(angle) > 2.7488935f) {
         Unknown46C0.func_0015FCF8(animations[1][Unknown1DC], 0, 5);
     } else if (angle > 1.9634954f) {
         Unknown46C0.func_0015FCF8(animations[2][Unknown1DC], 0, 5);

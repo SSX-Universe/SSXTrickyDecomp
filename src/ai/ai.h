@@ -99,6 +99,9 @@ enum tAnimMirror {
 // One of the skeletons the rider's sequences move (unnamed): it takes up to ten animations at a time.
 class cAIUnknown7C0 {
 public:
+    // Descriptive name. By value: cSpinControl::loseFocus makes a copy before it takes the height.
+    t3Vector getUnknown108() const { return Unknown108; }
+
     void func_00267F08();
     cAIUnknown7C0() : Unknown380(1.0f), Unknown384(-1), Unknown390(0) {}
     void func_00202868();
@@ -189,6 +192,8 @@ public:
     cAIUnknown46C0();
     void setGraftingMask(unsigned int mask) { Unknown01C = mask; } // descriptive name
     void setHeadingOffset(float angle) { Unknown020 = minradian(angle); } // SSX 3's name
+    // Descriptive name. In line in cRailSlideControl::gainFocus and function 0x107730, which take the address first.
+    void setUnknown014(int value) { Unknown014 = value; }
     void clearGraftingMask() { Unknown01C = 0xFFFFFFFF; } // SSX 3's name
     void func_0015F7C8();
     void func_0015EE30();
@@ -322,6 +327,7 @@ public:
     void func_00126E30();
     void func_00126FC0();
     void func_00127298();
+    int func_001272E8(bool arg1, int arg2);
     void func_00127918(float x, float y);
     void func_00127D08();
     void func_00127E80();
@@ -364,7 +370,7 @@ public:
     void func_0011DA40();
     void func_0011E6F8(int amount);
     void func_0011D438();
-    void func_0011D038(int first, int second);
+    void func_0011D038(bool first, bool second);
     int func_0011F118();
     bool func_0011F350();
     void func_0011F3F8(int flag);
@@ -420,9 +426,6 @@ public:
     void func_0011A020(float first, float second, int index);
     void func_0011B1F8();
     void func_00117170();
-    void func_00127918(float first, float second);
-    void func_00127E80();
-    void func_00128150();
     /* 0x000 */ // vtable pointer (cBoarderCache's)
     /* 0x010 */ // cBoarderState (0x460 bytes; 16-byte aligned)
     /* 0x470 */ cBoarderSphereTree Unknown470;

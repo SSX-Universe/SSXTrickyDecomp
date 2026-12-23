@@ -442,7 +442,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_00160140__14cAIUnknown46C0P16cBoarderSe
 #ifdef SKIP_ASM
 void cAIUnknown46C0::func_00160140(cBoarderSequence* sequence)
 {
-    float progress = Unknown24->Unknown1F0.Vector.X;
+    float progress = Unknown24->Unknown1F0.X;
     sequence->func_00159BB8(0, D_00379180[Unknown24->Unknown420]);
     sequence->Weights[0] = 1.0f;
     sequence->Count = 1;
@@ -500,7 +500,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_001605A0__14cAIUnknown46C0P16cBoarderSe
 void cAIUnknown46C0::func_001605A0(cBoarderSequence* sequence, float delta)
 {
     int index = Unknown24->Unknown420;
-    float weight = Unknown24->Unknown208.Vector.X;
+    float weight = Unknown24->Unknown208.X;
     sequence->func_00159BB8(0, D_003791D0[index][0]);
     sequence->Count = 1;
     sequence->Weights[0] = 1.0f - weight;
@@ -599,7 +599,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_00160AF0__14cAIUnknown46C0P16cBoarderSe
 #ifdef SKIP_ASM
 void cAIUnknown46C0::func_00160AF0(cBoarderSequence* sequence)
 {
-    sequence->Frames[0] = Unknown24->Unknown238.Vector.X * (sequence->Animations[0]->Frames->Count - 1);
+    sequence->Frames[0] = Unknown24->Unknown238.X * (sequence->Animations[0]->Frames->Count - 1);
 }
 #endif
 
@@ -608,10 +608,10 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_00160B20__14cAIUnknown46C0P16cBoarderSe
 // 98.9%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
 {
-    float x = Unknown24->Unknown220.Vector.X;
+    float x = Unknown24->Unknown220.X;
     int index = Unknown24->Unknown1DC;
-    float blend = Unknown24->Unknown208.Vector.X;
-    float y = Unknown24->Unknown22C.Vector.X;
+    float blend = Unknown24->Unknown208.X;
+    float y = Unknown24->Unknown22C.X;
     int style = Unknown24->Unknown420;
     if (x == 0.0f && y == 0.0f) {
         sequence->func_00159BB8(0, D_00379260[style][0][index]);
@@ -708,7 +708,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_00161300__14cAIUnknown46C0P16cBoarderSe
 #ifdef SKIP_ASM
 void cAIUnknown46C0::func_00161300(cBoarderSequence* sequence)
 {
-    sequence->Frames[0] = (1.0f - Unknown24->Unknown208.Vector.X) * (sequence->Animations[0]->Frames->Count - 1);
+    sequence->Frames[0] = (1.0f - Unknown24->Unknown208.X) * (sequence->Animations[0]->Frames->Count - 1);
 }
 #endif
 
@@ -759,14 +759,8 @@ int cAIUnknown46C0::func_001613A0(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
     cBoarder* rider = Unknown24;
-    t3vect& first = rider->Unknown1FC;
-    first.Vector.Z = 0.0f;
-    first.Vector.X = 0.0f;
-    first.Vector.Y = 0.0f;
-    t3vect& second = rider->Unknown208;
-    second.Vector.Z = 0.0f;
-    second.Vector.X = 0.0f;
-    second.Vector.Y = 0.0f;
+    rider->Unknown1FC.clear();
+    rider->Unknown208.clear();
     return func_0015FCF8(0x1FF, 0, 5);
 }
 #endif

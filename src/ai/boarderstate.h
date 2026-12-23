@@ -5,6 +5,7 @@
 #include "math/eamath.h"
 #include "math/matrix3.h"
 #include "main/gamedata.h"
+#include "math/quat.h"
 #include "math/vector.h"
 
 // Where a search along a path ended (cPath::func_00197478), unnamed. Size 0x20.
@@ -68,30 +69,34 @@ public:
 // Each of these rider values starts with equal X and Z and a zero Y.
 // descriptive name
 // X goes towards Z by Y in a second.
-struct tBoarderValue : t3vect {
+struct tBoarderValue {
     // Descriptive name. In line eleven times in update__8cBoarder.
-    void update() { Vector.X = rateslide(Vector.X, Vector.Z, Vector.Y * (1.0f / 60.0f)); }
+    void update() { X = rateslide(X, Z, Y * (1.0f / 60.0f)); }
     tBoarderValue() { func_001230E0(0.0f); }
     void func_001230E0(float value);
     void clear()
     {
-        Vector.Z = 0.0f;
-        Vector.X = 0.0f;
-        Vector.Y = 0.0f;
+        Z = 0.0f;
+        X = 0.0f;
+        Y = 0.0f;
     }
     // Lets it go to target at rate (SSX 3's name).
     void RateSlide(float target, float rate)
     {
-        Vector.Z = target;
-        Vector.Y = rate;
+        Z = target;
+        Y = rate;
     }
     // Descriptive name: func_001230E0 in line, as in function 0x116AB8.
     void set(float value)
     {
-        Vector.Z = value;
-        Vector.X = value;
-        Vector.Y = 0.0f;
+        Z = value;
+        X = value;
+        Y = 0.0f;
     }
+
+    /* 0x0 */ float X;
+    /* 0x4 */ float Y;
+    /* 0x8 */ float Z;
 };
 
 // The rider's second base (RTTI name "13cBoarderState", type-info function 0x123278), the object at 0x10 of the
@@ -148,7 +153,7 @@ public:
     /* 0x154 */ float Unknown164;
     /* 0x158 */ float Unknown168;
     /* 0x15C */ int Unknown16C;
-    /* 0x160 */ char Unknown170[0x10]; // the rotation, a tquat
+    /* 0x160 */ tquat Unknown170; // the rotation
     /* 0x170 */ t4Vector Unknown180;
     /* 0x180 */ t4Vector Unknown190;
     /* 0x190 */ t4Vector Unknown1A0;
@@ -160,8 +165,8 @@ public:
     /* 0x1B4 */ float Unknown1C4; // the fastest the rider may go now
     /* 0x1B8 */ float Unknown1C8;
     /* 0x1BC */ int Unknown1CC;
-    /* 0x1C0 */ float Unknown1D0; // an angle, in radians
-    /* 0x1C4 */ float Unknown1D4; // another
+    /* 0x1C0 */ float Unknown1D0; // the spin's angle, in radians
+    /* 0x1C4 */ float Unknown1D4; // the flip's
     /* 0x1C8 */ int Unknown1D8;
     /* 0x1CC */ int Unknown1DC;
     /* 0x1D0 */ float Unknown1E0; // the direction func_00127918 was given

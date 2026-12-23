@@ -41,6 +41,29 @@ union tControlCmd {
         float getUnknown28() const { return Unknown28 == -1 ? -1.0f : Unknown28 == 1 ? 1.0f : 0.0f; }
     } NaturalAirCmd;
     struct {
+        unsigned int Unknown0 : 8;
+        unsigned int Reset : 1;
+        unsigned int Unknown9 : 1;
+        unsigned int Unknown10 : 1; // takes Unknown12 and 14 for the spin and the flip, not Unknown16 and 18
+        unsigned int Unknown11 : 1;
+        int Unknown12 : 2;
+        int Unknown14 : 2;
+        int Unknown16 : 2;
+        int Unknown18 : 2;
+        int Unknown20 : 2;
+        int Unknown22 : 2;
+        int Unknown24 : 2;
+        int Unknown26 : 2;
+        float getUnknown12() const { return Unknown12 == -1 ? -1.0f : Unknown12 == 1 ? 1.0f : 0.0f; }
+        float getUnknown14() const { return Unknown14 == -1 ? -1.0f : Unknown14 == 1 ? 1.0f : 0.0f; }
+        float getUnknown16() const { return Unknown16 == -1 ? -1.0f : Unknown16 == 1 ? 1.0f : 0.0f; }
+        float getUnknown18() const { return Unknown18 == -1 ? -1.0f : Unknown18 == 1 ? 1.0f : 0.0f; }
+        float getUnknown20() const { return Unknown20 == -1 ? -1.0f : Unknown20 == 1 ? 1.0f : 0.0f; }
+        float getUnknown22() const { return Unknown22 == -1 ? -1.0f : Unknown22 == 1 ? 1.0f : 0.0f; }
+        float getUnknown24() const { return Unknown24 == -1 ? -1.0f : Unknown24 == 1 ? 1.0f : 0.0f; }
+        float getUnknown26() const { return Unknown26 == -1 ? -1.0f : Unknown26 == 1 ? 1.0f : 0.0f; }
+    } SpinCmd;
+    struct {
         int Unknown0 : 6;
         float getUnknown0() const { return Unknown0 / 31.0f; }
     } GateCmd;

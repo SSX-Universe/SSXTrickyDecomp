@@ -18,7 +18,7 @@ void cBoarder::func_00128470()
         func_001284E0(0.0f);
         func_00126E30();
     } else {
-        Unknown1C8 = Unknown208.Vector.X;
+        Unknown1C8 = Unknown208.X;
         func_001284E0(0.0f);
         func_0011F608(0xD);
     }
@@ -31,7 +31,7 @@ INCLUDE_ASM("_Unknown/tu_00128470", func_001284E0__8cBoarderf);
 void cBoarder::func_001284E0(float minimum)
 {
     float strength = Unknown464->Unknown0E[9] * 0.78700274f * 0.003921569f + 0.09851468f;
-    float held = Unknown1C8 - Unknown208.Vector.X;
+    float held = Unknown1C8 - Unknown208.X;
     float pop = held < 0.0f ? 0.0f : held;
     float speed = ~Unknown150;
     pop *= pop * strength;
@@ -130,7 +130,7 @@ INCLUDE_ASM("_Unknown/tu_00128470", func_00129500__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_00129500()
 {
-    float lean = Unknown214.Vector.X;
+    float lean = Unknown214.X;
     if (Unknown424 == 3) {
         Unknown244.RateSlide(0.0f, 66.666664f);
     } else {

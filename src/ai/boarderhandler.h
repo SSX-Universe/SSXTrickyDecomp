@@ -410,6 +410,7 @@ public:
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     void func_00102800();
+    int func_00102158(const tControlCmd& cmd);
 };
 
 // 0x7C0 (control state 17). Size 0x10.
@@ -506,5 +507,7 @@ public:
     tBoarderRenderVector* func_00137018();
     void func_00137020();
 };
+
+void func_00106DC0(cBoarder* rider); // empty
 
 #endif /* AI_BOARDERHANDLER_H */

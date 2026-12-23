@@ -58,6 +58,7 @@ inline float Dot(const t3vect& a, const t4vect& b)
 }
 
 int func_0016BAA8(int a, int b);
+void func_00234F68(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 void func_00250C10(float angle, float* sine, float* cosine);
 
 extern int D_0032DE88; // the current track number

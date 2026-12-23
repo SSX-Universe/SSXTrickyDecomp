@@ -366,7 +366,7 @@ void cAIUnknown3E0Part8020::func_00132648(cBoarder* boarder)
     }
     float left = Unknown194C * (2.0f / 3.0f);
     float right = -Unknown194C * (2.0f / 3.0f);
-    float tilt = boarder->Unknown214.Vector.X;
+    float tilt = boarder->Unknown214.X;
     if (tilt > 0.0f) {
         left *= tilt * 0.5f + 1.0f;
     } else {
@@ -384,7 +384,7 @@ void cAIUnknown3E0Part8020::func_00132648(cBoarder* boarder)
     if (width < otherAbs) {
         width = otherAbs;
     }
-    if (boarder->Unknown1FC.Vector.X == 0.0f) {
+    if (boarder->Unknown1FC.X == 0.0f) {
         width *= 1.0f - EA::Math::fAbs(tilt) * 0.85f;
     }
     float speed = ~boarder->Unknown150;
@@ -662,24 +662,24 @@ void cAIUnknown3E4::func_00133940(cBoarder* boarder)
     }
 
     tBoarderValue* alpha = &Unknown254;
-    if (Unknown254.Vector.X <= 20.0f) {
-        alpha->Vector.Z = 40.0f;
-        alpha->Vector.Y = 45.192516f;
-    } else if (Unknown254.Vector.X >= 40.0f) {
-        alpha->Vector.Z = 20.0f;
-        alpha->Vector.Y = 45.192516f;
+    if (Unknown254.X <= 20.0f) {
+        alpha->Z = 40.0f;
+        alpha->Y = 45.192516f;
+    } else if (Unknown254.X >= 40.0f) {
+        alpha->Z = 20.0f;
+        alpha->Y = 45.192516f;
     }
-    float step = alpha->Vector.Y * 0.016666668f;
+    float step = alpha->Y * 0.016666668f;
     float next;
-    if (Unknown254.Vector.X > alpha->Vector.Z + step) {
-        next = Unknown254.Vector.X - step;
-    } else if (Unknown254.Vector.X < alpha->Vector.Z - step) {
-        next = Unknown254.Vector.X + step;
+    if (Unknown254.X > alpha->Z + step) {
+        next = Unknown254.X - step;
+    } else if (Unknown254.X < alpha->Z - step) {
+        next = Unknown254.X + step;
     } else {
-        next = alpha->Vector.Z;
+        next = alpha->Z;
     }
-    alpha->Vector.X = next;
-    int amount = static_cast<int>(Unknown254.Vector.X);
+    alpha->X = next;
+    int amount = static_cast<int>(Unknown254.X);
     for (int i = 2; i < 6; i++) {
         Unknown0C0[i].A = amount;
     }

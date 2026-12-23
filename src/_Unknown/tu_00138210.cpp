@@ -161,8 +161,8 @@ void cComputer::func_00138628(tComputerInput* input)
         input->Rail.Unknown0 = -31;
         return;
     }
-    if (Unknown238.Vector.X == Unknown238.Vector.Z || Unknown868 == 0.0f) {
-        if (Unknown238.Vector.X > 0.0f) {
+    if (Unknown238.X == Unknown238.Z || Unknown868 == 0.0f) {
+        if (Unknown238.X > 0.0f) {
             Unknown868 = -1.0f;
         } else {
             Unknown868 = 1.0f;
