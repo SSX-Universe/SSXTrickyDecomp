@@ -155,10 +155,10 @@ void cSplinePathNode::func_001FA838(t4Vector* direction)
 
 INCLUDE_ASM("object/splinepathnode", func_001FA8D8__15cSplinePathNodeiP8t4Vectorf);
 #ifdef SKIP_ASM
-// 97.2%: hazard nops, and retail keeps the starting pitch in a register of its own
 void cSplinePathNode::func_001FA8D8(int index, t4Vector* direction, float distance)
 {
     float pitch = 0.0f;
+    float roll = 0.0f; // stays 0; retail works the pitch out from this second variable, not from pitch itself
 
     Path.func_002515C8(&Poses[index].Position, direction, distance);
     float heading = Unknown44 + EA::Math::kPi / 2.0f;
@@ -170,12 +170,12 @@ void cSplinePathNode::func_001FA8D8(int index, t4Vector* direction, float distan
     }
     if (Unknown38 != 1 && Unknown38 != 3) {
         if (Speed < 0.0f) {
-            pitch += direction->Vector.Z;
+            pitch = roll + direction->Vector.Z;
         } else {
-            pitch -= direction->Vector.Z;
+            pitch = roll - direction->Vector.Z;
         }
     }
-    Poses[index].Rotation = t3Vector(pitch, 0.0f, heading);
+    Poses[index].Rotation = t3Vector(pitch, roll, heading);
 }
 #endif
 
