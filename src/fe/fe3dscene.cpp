@@ -188,7 +188,6 @@ void func_00262D48()
 
 INCLUDE_ASM("fe/fe3dscene", func_00262D80__14tFE3DUnknown70i);
 #ifdef SKIP_ASM
-// 91.7%, see doc/problematic_functions.md
 void tFE3DUnknown70::func_00262D80(int flag)
 {
     int i = 0;
@@ -197,7 +196,7 @@ void tFE3DUnknown70::func_00262D80(int flag)
             func_0026FE50(&D_00337C58->Unknown734->Scene, bxStringHash(D_00347158[i])));
         if (thing) {
             if (D_00337C58->Unknown734->UnknownF0 == 2 && flag) {
-                switch (D_0032B390.func_00163E28(D_0032B390.Roster.Unknown320, D_003A8AF0[i])) {
+                switch (D_0032B390.func_00163E28(D_0032B390.getRoster()->Unknown320, D_003A8AF0[i])) {
                 case 0:
                     func_00269BE8(thing, 2, 2.0f);
                     func_00269BE8(thing, 4, 1.0f);
