@@ -10,6 +10,20 @@ void func_00250C10(float angle, float* sine, float* cosine); // the sine and cos
 struct t3Matrix {
     static const t3Matrix Identity; // PSP name
 
+    t3Matrix() {}
+    // The nine elements column by column (SSX 3's constructor).
+    t3Matrix(float m00, float m10, float m20, float m01, float m11, float m21, float m02, float m12, float m22)
+    {
+        M[0][0] = m00;
+        M[1][0] = m10;
+        M[2][0] = m20;
+        M[0][1] = m01;
+        M[1][1] = m11;
+        M[2][1] = m21;
+        M[0][2] = m02;
+        M[1][2] = m12;
+        M[2][2] = m22;
+    }
     // The product in the order (a * b) * v = b * (a * v).
     t3Matrix operator*(const t3Matrix& o) const
     {
@@ -90,6 +104,49 @@ struct t3Matrix {
         t = M[1][2];
         M[1][2] = M[2][1];
         M[2][1] = t;
+    }
+
+    // The matrix times v (SSX 3's).
+    t3Vector operator*(const t3Vector& v) const
+    {
+        t3Vector r;
+        r.Vector.X = M[0][0] * v.Vector.X + M[1][0] * v.Vector.Y + M[2][0] * v.Vector.Z;
+        r.Vector.Y = M[0][1] * v.Vector.X + M[1][1] * v.Vector.Y + M[2][1] * v.Vector.Z;
+        r.Vector.Z = M[0][2] * v.Vector.X + M[1][2] * v.Vector.Y + M[2][2] * v.Vector.Z;
+        return r;
+    }
+    t3Matrix operator*(float scale) const
+    {
+        t3Matrix r;
+        r.M[0][0] = M[0][0] * scale;
+        r.M[0][1] = M[0][1] * scale;
+        r.M[0][2] = M[0][2] * scale;
+        r.M[1][0] = M[1][0] * scale;
+        r.M[1][1] = M[1][1] * scale;
+        r.M[1][2] = M[1][2] * scale;
+        r.M[2][0] = M[2][0] * scale;
+        r.M[2][1] = M[2][1] * scale;
+        r.M[2][2] = M[2][2] * scale;
+        return r;
+    }
+    // Replaces the matrix with its inverse: the adjugate over the determinant (SSX 3's). Returns the matrix:
+    // cWorldLine::IntersectSubPatch multiplies with the result.
+    t3Matrix& invert()
+    {
+        t3Matrix adj;
+        adj.M[0][0] = M[1][1] * M[2][2] - M[1][2] * M[2][1];
+        adj.M[0][1] = M[2][1] * M[0][2] - M[2][2] * M[0][1];
+        adj.M[0][2] = M[0][1] * M[1][2] - M[0][2] * M[1][1];
+        adj.M[1][0] = M[2][0] * M[1][2] - M[2][2] * M[1][0];
+        adj.M[1][1] = M[0][0] * M[2][2] - M[0][2] * M[2][0];
+        adj.M[1][2] = M[1][0] * M[0][2] - M[1][2] * M[0][0];
+        adj.M[2][0] = M[1][0] * M[2][1] - M[1][1] * M[2][0];
+        adj.M[2][1] = M[2][0] * M[0][1] - M[2][1] * M[0][0];
+        adj.M[2][2] = M[0][0] * M[1][1] - M[0][1] * M[1][0];
+        float det = M[0][0] * adj.M[0][0] + M[1][0] * adj.M[0][1] + M[2][0] * adj.M[0][2];
+        det = 1.0f / det;
+        *this = adj * det;
+        return *this;
     }
 
     /* 0x00 */ float M[3][3];
