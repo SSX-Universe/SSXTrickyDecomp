@@ -1214,7 +1214,7 @@ void cBoarderHandler::func_001364D0()
             light.Vector.Y = 0.0f;
             light.Vector.Z = -1.0f;
             Unknown008->CalculateShadowProjection(middle, reinterpret_cast<const t3Vector&>(rider->Unknown1A0), light,
-                                                  rider->Unknown4AE0, reinterpret_cast<const t4Vector*>(&rider->Unknown5760));
+                                                  rider->Unknown4AE0, rider->Unknown5760.Rows);
             unsigned char previous = graphics->func_001E9448();
             graphics->func_001E9458(1);
             graphics->func_001E9478(2, 0, 0.08f);
