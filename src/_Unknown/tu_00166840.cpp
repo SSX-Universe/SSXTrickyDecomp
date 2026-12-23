@@ -47,9 +47,9 @@ void tAIUnknownTable::func_001668A0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00166840", func_001668F0__20tAIUnknownCoursePartiii);
+INCLUDE_ASM("_Unknown/tu_00166840", func_001668F0__20tAIUnknownCoursePartibi);
 #ifdef SKIP_ASM
-void tAIUnknownCoursePart::func_001668F0(int a, int b, int count)
+void tAIUnknownCoursePart::func_001668F0(int a, bool b, int count)
 {
     Unknown68 = a;
     Unknown6C = b;

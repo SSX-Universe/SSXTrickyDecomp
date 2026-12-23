@@ -1223,7 +1223,7 @@ INCLUDE_ASM("ui/hudoverlay", func_001A4F70__11cHUDOverlayiffff);
 #ifdef SKIP_ASM
 void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, float height)
 {
-    cBoarder* boarder = D_00337C58->Unknown730->Views[index].Unknown14;
+    cBoarder* boarder = (&D_00337C58->Unknown730->Views[index])->Unknown14;
     cFont* font = getFont();
     float lineHeight = font->MaxCharHeight;
     int layout = D_003381E4;

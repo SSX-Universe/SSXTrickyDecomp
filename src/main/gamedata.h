@@ -90,7 +90,7 @@ public:
 // A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
 class tAIUnknownCoursePart {
 public:
-    void func_001668F0(int a, int b, int count); // empties the entries, with random riders
+    void func_001668F0(int a, bool b, int count); // empties the entries, with random riders
 
     /* 0x00 */ tAIUnknownCourseEntry Entries[5];
     /* 0x64 */ int Count;

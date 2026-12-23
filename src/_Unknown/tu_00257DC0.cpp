@@ -600,7 +600,7 @@ inline const tPolyModelMesh* getMeshPolyModel(cObjUnknown346488* table, const tI
     return &table->PolyModelMeshes[inst->UnknownEC->Unknown12].Meshes[mesh];
 }
 
-cAnimObjectNode* func_0017D1C8(cControllerNode* node); // the animation node a controller node is part of
+cAnimObjectNode& func_0017D1C8(cControllerNode& node); // the animation node a controller node is part of
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00257DC0", func_00259030__FP17cObjUnknown346488RC8t4VectorPfPiP8t4Vector);
@@ -1236,9 +1236,9 @@ float func_0025BF48(cObjUnknown346488* table, cWorldIntersectType* test, tInters
         if (mesh->Unknown10 && animated) {
             int parentMesh = mesh->Unknown00;
             if (parentMesh != -1) {
-                matrices[i] = *func_0017D1C8(inst->m_pActiveNode)->func_001998D0(frame++) * matrices[parentMesh];
+                matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).func_001998D0(frame++) * matrices[parentMesh];
             } else {
-                matrices[i] = *func_0017D1C8(inst->m_pActiveNode)->func_001998D0(frame++);
+                matrices[i] = *func_0017D1C8(*inst->m_pActiveNode).func_001998D0(frame++);
             }
         } else {
             if (mesh->Unknown14) {
