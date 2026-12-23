@@ -94,7 +94,7 @@ extern char D_0034EEF8[];      // the current directory
 extern const char* D_003BB94C; // the disc prefix, "cd:"
 extern int D_003BB954;         // the next operation's count, 1 to 0xFFFFF
 extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
-extern void (*D_003BB95C)(void* block);                             // and its free
+extern int (*D_003BB95C)(void* block);                              // and its free
 extern int D_003BB978;         // the memory flags of big file headers
 extern const char* D_003BBA58; // the host prefix
 extern int D_003BBA60;         // the file system in use: 1 the disc, 2 the host

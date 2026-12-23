@@ -49,7 +49,7 @@ int FILESYS_init(int handles, int names, int ops);
 int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, int* length);
 // Sets the priority limit of the operations that may start.
 void FILESYS_setminpriority(int priority);
-void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), void (*release)(void* block));
+void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), int (*release)(void* block));
 void FILESYS_setcurrentpath(const char* path);
 void FILESYS_getcurrentpath(char* dest);
 // Finishes the running operation with this success flag and starts the next.

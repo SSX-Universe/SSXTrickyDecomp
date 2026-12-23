@@ -35,7 +35,7 @@ void releaserequest(REQUESTSTRUCTtag* req);
 int ASYNCFILE_cancel(int handle);
 void loadfilesizecallback(int op, int result, void* data);
 extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
-extern void (*D_003BB95C)(void* block);                             // and its free
+extern int (*D_003BB95C)(void* block);                              // and its free
 extern REQUESTSTRUCTtag* D_003BB92C;                                // the request array
 extern int D_003BBB18;                                              // the number of requests in it
 extern REQUESTQUEUE D_003BBB20;                                     // the free requests

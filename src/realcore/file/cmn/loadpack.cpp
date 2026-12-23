@@ -5,7 +5,7 @@
 
 #ifdef SKIP_ASM
 extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
-extern void (*D_003BB95C)(void* block);                             // and its free
+extern int (*D_003BB95C)(void* block);                              // and its free
 
 // Writes back and invalidates the whole data cache: 64 sets of two 0x40-byte lines (cache operation 0x14).
 // Descriptive name: both loaders below have this loop.

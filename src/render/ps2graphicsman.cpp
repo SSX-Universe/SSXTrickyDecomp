@@ -48,11 +48,10 @@ static inline int floatBits(float value)
 // next.
 static inline void setCommand(tDrawState* state, bool& dirty, int command, unsigned long* packet)
 {
-    int address = reinterpret_cast<int>(packet);
-    if (state->Unknown10 != command || state->Unknown00 != address) {
+    if (state->Unknown10 != command || state->Unknown00 != packet) {
         dirty = true;
         state->Unknown10 = command;
-        state->Unknown00 = address;
+        state->Unknown00 = packet;
     }
 }
 
@@ -4033,10 +4032,11 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E93B8__15cPS2GraphicsManii);
 void cPS2GraphicsMan::func_001E93B8(int value, int value2)
 {
     tDrawState* state = mCurrentDrawState;
-    if (state->Unknown10 != value || state->Unknown00 != value2) {
+    unsigned long* packet = reinterpret_cast<unsigned long*>(value2);
+    if (state->Unknown10 != value || state->Unknown00 != packet) {
         mDrawStateDirty = true;
         state->Unknown10 = value;
-        state->Unknown00 = value2;
+        state->Unknown00 = packet;
     }
 }
 #endif

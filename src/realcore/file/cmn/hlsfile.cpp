@@ -21,7 +21,7 @@ struct FILELISTREQUEST {
 };
 extern int D_003BB930; // the priority the synchronous calls queue their operations with (SSX 3's sync_priority)
 extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
-extern void (*D_003BB95C)(void* block);                             // and its free
+extern int (*D_003BB95C)(void* block);                              // and its free
 extern const char* D_003BBA58; // the device FILE_save puts before a name (SSX 3's REAL_filedevice)
 
 int func_002FD260(const char* text);                         // strlen

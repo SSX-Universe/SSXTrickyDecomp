@@ -141,7 +141,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_00267B18__14cFE3DCharacterc` | `fe/fe3dcharacter` | 94.8% | retail shares s2 between `second` and func_002679A0's result | char, int, cast, declaration orders, conditional argument |
 | `func_00276460__20cFE3DStateCustomBody` | `fe/fe3dstates_character` | 91.3% | retail adds the entry's offset before the character's | an inline that returned a reference to the entry: matched, but it had no other use |
 | `CDVD_readstep` | `realcore/file/ps2/cdvd` | 97.5% | see the comment above the body | |
-| `FILESYS_delbig` | `realcore/file/ps2/filesys` | 99.9% | the register of the first free call | if/else swapped (95.4%), big->next in the else (97.3%), pointer to the list (99.3%), for loop, separate close result (99.9%) |
 | `func_001055F0__15cPrewindControl` | `_Unknown/tu_001055F0` | 96.9% | retail keeps the angle in $f12 throughout; ours copies it | single and early return, ternary, by reference; writing the helper out twice scored higher but isn't natural code |
 | `func_00107628__17cRailSlideControl` | `_Unknown/tu_00107628` | 91.4% | branch layout around the two stores of Unknown1B4; 97.4% before the hazard-nop step | see the difference column only; no further forms since the step |
 | `func_00110AB8__3cAI` | `ai/ai` | 95.2% | the store to the pad's Unknown2C sits in the branch delay slot in retail; one register | store before the mask, unsigned mask |
@@ -206,7 +205,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001B44C0__16cNextRaceOverlay` | `ui/overlayman` | 91.4% | saved registers | - |
 | `func_001B5BF8__16cUnlockedOverlayii` | `ui/overlayman` | 82.2% | order of the address arithmetic for the call to func_0017CE38 | - |
 | `func_001C0050__16cUnlockedOverlayi` | `ui/overlayman` | 91.2% | saved registers | - |
-| `func_001C5368__16cPS2DrawStateManP14tDrawStateNodeiiRPUl` | `render/bxps2tex` | 96.6% | the current view state is stored before the program address is loaded; after the third test retail reuses the loaded address | every store order per block, locals, arguments from the node or from Current |
 | `SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAYOPTS` | `snd/cmn/stagpat` | 98.7% | See forms. | Needs a jump from the loop to the clean-up (SSX 3's `goto`). |
 | `func_002D6618` | `_Unknown/tu_002D65F0` | 80.9% | See forms. | Loop direction, shifts or masks, unsigned locals. |
 | `DTSENC_filterblock` | `snd/ps2/dtsencoder` | 99.2% | See forms. | Statement order, pointer or index, int or pointer locals: 99.2% is the best. |

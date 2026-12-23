@@ -486,7 +486,6 @@ void iFILE_delbigclosecallback(int op, int result, void* userdata)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_delbig);
 #ifdef SKIP_ASM
-// Partial (99.9%, SN compiler): only the register of the first free call differs.
 // Removes an added big file: queues the close of its handle, and when the close finishes runs the delbig operation
 // (iFILE_delbigclosecallback). Fails with error 1 when a file inside it is open (status -2 too), when
 // handle is itself a member of a big file, and when it is not an added big file. Returns the delbig operation.
@@ -915,7 +914,7 @@ void freehandle(HANDLE_def* handle)
 INCLUDE_ASM("realcore/file/ps2/filesys", func_002CBC78);
 #ifdef SKIP_ASM
 // Sets the file library's allocator and its free.
-void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), void (*release)(void* block))
+void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), int (*release)(void* block))
 {
     D_003BB958 = allocate;
     D_003BB95C = release;

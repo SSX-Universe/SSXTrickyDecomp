@@ -226,7 +226,7 @@ class tPS2DrawState {
 public:
     void func_001EA138();
     virtual void func_001C71B0(); // resets every field to its default, 0xFFFF the two at 8 and 0xA
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ unsigned long* Unknown00; // the packet that sets the shader up, 0 for none
     /* 0x04 */ unsigned short Unknown04;
     /* 0x06 */ int Unknown06 : 16;
     /* 0x08 */ short Unknown08;

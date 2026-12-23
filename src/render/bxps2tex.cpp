@@ -1725,7 +1725,7 @@ void cPS2DrawStateMan::func_001C51F0(unsigned long*& packet)
     p[1] = 0;
     p[2] = 0x1000000000000000;
     packet = p + 3;
-    func_001C5C88(state.Unknown10, 0, state.Unknown00, packet);
+    func_001C5C88(state.Unknown10, 0, reinterpret_cast<int>(state.Unknown00), packet);
     cGSPacket list;
     list.NumEntries = 0;
     list.Start = packet;
@@ -1744,7 +1744,6 @@ void cPS2DrawStateMan::func_001C51F0(unsigned long*& packet)
 
 INCLUDE_ASM("render/bxps2tex", func_001C5368__16cPS2DrawStateManP14tDrawStateNodeiiRPUl);
 #ifdef SKIP_ASM
-// 96.6%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C5368(tDrawStateNode* node, int viewState, int window, unsigned long*& packet)
 {
     unsigned long* p = packet;
@@ -1758,18 +1757,18 @@ void cPS2DrawStateMan::func_001C5368(tDrawStateNode* node, int viewState, int wi
             Current.Unknown10 = node->State.Unknown10;
             CurrentUnknown1C = viewState;
             Current.Unknown00 = node->State.Unknown00;
-            func_001C5C88(Current.Unknown10, 0, Current.Unknown00, packet);
+            func_001C5C88(Current.Unknown10, 0, reinterpret_cast<int>(Current.Unknown00), packet);
         } else if (viewState != CurrentUnknown1C) {
             Current.Unknown10 = node->State.Unknown10;
             CurrentUnknown1C = viewState;
             Current.Unknown00 = node->State.Unknown00;
-            func_001C5C88(Current.Unknown10, 1, Current.Unknown00, packet);
+            func_001C5C88(Current.Unknown10, 1, reinterpret_cast<int>(Current.Unknown00), packet);
         }
         if (Current.Unknown00 != node->State.Unknown00) {
             Current.Unknown10 = node->State.Unknown10;
             Current.Unknown00 = node->State.Unknown00;
             CurrentUnknown1C = viewState;
-            func_001C5C88(Current.Unknown10, 2, Current.Unknown00, packet);
+            func_001C5C88(Current.Unknown10, 2, reinterpret_cast<int>(Current.Unknown00), packet);
         }
     }
     cGSPacket list;
