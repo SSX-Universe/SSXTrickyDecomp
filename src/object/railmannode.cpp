@@ -1122,7 +1122,7 @@ void cUVScrollNode::func_0017DF00()
         }
     }
     graphics->RenderModel(model, Instance->m_MaterialBlock,
-                          Instance->m_fmTransform, &Instance->Unknown40, 0, reinterpret_cast<int>(scroll));
+                          Instance->m_fmTransform, &Instance->Unknown40, 0, scroll);
 }
 #endif
 
@@ -1148,7 +1148,7 @@ void cUVScrollNode::func_001427B8(tTexFlipMaterialBlockRecord* materials, int fl
     if (graphics->func_001E1B10(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
         graphics->RenderModel(model,
                               reinterpret_cast<const tMaterialBlockRecord*>(materials), Instance->m_fmTransform,
-                              &Instance->Unknown40, 0, reinterpret_cast<int>(scroll));
+                              &Instance->Unknown40, 0, scroll);
     }
 }
 #endif

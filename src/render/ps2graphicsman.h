@@ -25,6 +25,7 @@ struct tSnowBoxData;
 struct tARGB;
 struct tInstanceRecord;
 struct tModelRecord;
+struct tMeshQuadRecord;
 
 // How the picture is fitted to the TV (SSX 3's, from the PSP names).
 enum GMDisplayFormat {
@@ -44,12 +45,15 @@ enum eGMTexLockType {
 
 // What func_001E2948 reads a quad's packed corners through (unnamed).
 struct tMeshQuadContext {
-    /* 0x0 */ char Unknown00[0xC];
-    /* 0xC */ char* Data; // UVs at 0x90, normals at 0xD0, vertices at 0x100
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Material; // its index in the model's material block
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ char* Data; // its DMA packet: UVs at 0x90, normals at 0xD0, vertices at 0x100
+    /* 0x10 */ unsigned long* UVOffsetPacket; // descriptive name: RenderModel writes the UV offset here
 };
 struct tMeshQuadRecord {
     /* 0x00 */ char Unknown00[0x20];
-    /* 0x20 */ int Unknown20; // summed over a model's meshes by cUVScrollNode
+    /* 0x20 */ int Unknown20; // how many contexts it has, summed over a model's meshes by cUVScrollNode
     /* 0x24 */ char Unknown24[4];
     /* 0x28 */ tMeshQuadContext** Contexts;
 };
@@ -400,8 +404,8 @@ public:
     virtual cGridMesh* CreateGridMesh(int width, int height, int flags) = 0;
     virtual int DeleteGridMesh(cGridMesh* mesh) = 0;
     virtual void RenderLineStrip(int numVertices, const tBxVertex* vertices, int unknown) = 0;
-    virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector&
-                            uv1, const tARGB& colour) = 0;
+    virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
+                            const t2Vector& uv1, const tARGB& colour) = 0;
     virtual void DrawString3D(cFont& font, float x, float y, const char* text, float scaleX, float scaleY, float
                               scaleU, float scaleV, const tARGB& colour, float z) = 0;
     virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* text, float scaleX, float scaleY,
@@ -416,8 +420,9 @@ public:
     virtual int func_001E1E68(const t4Vector& min, const t4Vector& max) = 0;
     virtual int func_001EA300() { return 0; }
     virtual int func_001EA2F8() { return 0; }
-    virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials, const t4Matrix&
-                             transform, const t4Matrix* animMats, const t4Matrix* animMats2, int flags) = 0;
+    virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
+                             const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
+                             const t2Vector* uvOffset) = 0;
     virtual void func_001E2948(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs) = 0;
     virtual void SetShinyBoarder(bool) {}
     virtual void func_001E9068() = 0;
@@ -528,13 +533,13 @@ public:
     virtual int func_001E1B10(const t4Vector& min, const t4Vector& max); // slot 79: clips a box under the current matrix
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 80 (PSP name; 1 = outside the view)
     virtual int func_001E1E68(const t4Vector& min, const t4Vector& max); // slot 81: clips a box under the guard band matrix
-    // slot 82 is the base class\'s
-    // slot 83 is the base class\'s
-    // slot 84 (SSX 3's, same job: builds the net matrix when stale, clips the instance, queues its meshes; Tricky's has no
-    // alpha argument. It takes the instance's model: the caller in object/railmannode passes (m_Model, materials, node,
-    // node + 0x40, 0, 0)).
+    // slot 82 is the base class's
+    // slot 83 is the base class's
+    // slot 84 (SSX 3's name, its job without the clipping, the deformation and the reflections): draws the model's meshes.
+    // texMats are the two texture matrices, animMats the meshes' own if they're animated; uvOffset scrolls the UVs.
     virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
-                             const t4Matrix& transform, const t4Matrix* animMats, const t4Matrix* animMats2, int flags);
+                             const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
+                             const t2Vector* uvOffset);
     virtual void func_001E2948(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs); // slot 85: unpacks a mesh quad
     virtual void SetShinyBoarder(bool shiny);                  // slot 86
     virtual void func_001E9068(); // slot 87: clears the patch manager's patches
@@ -542,12 +547,12 @@ public:
     virtual void func_001E9008(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag); // slot 89: adds a patch to the patch manager
     virtual void func_001E8FD8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value, int index); // slot 90: queues an entry with the patch manager
     virtual void func_001DF478(const tCharModel* model); // slot 91: draws a rider's model
-    // slot 92 is the base class\'s
+    // slot 92 is the base class's
     virtual void func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
                                const unsigned long* vector2); // slot 93: queues a matrix and two vectors for VU1
     // slot 94: draws a rider's shadow model in one colour (the part 1 only if flag is set; unknown is unused)
     virtual void func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour);
-    // slot 95 is the base class\'s
+    // slot 95 is the base class's
     virtual void* func_001E9FF0();                             // slot 96
     // slot 97 (SSX 3's name): blends each entry of table from the bones' matrices, into out or BlendedMats
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,

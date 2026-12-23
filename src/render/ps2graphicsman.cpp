@@ -15,6 +15,7 @@
 #include "bx/appman.h"
 #include "ai/ai.h"
 #include "render/charmodel.h"
+#include "object/counternode.h"
 #include "math.h"
 #include "string.h"
 #include "memmove.h"
@@ -2031,8 +2032,8 @@ unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 #endif
 
 #ifdef SKIP_ASM
-// Before ComputeNetMatrix, which retail calls here rather than inlining it.
-int cPS2GraphicsMan::CalcSortZ(const t4Vector& point)
+// Before ComputeNetMatrix, which retail calls here rather than inlining it. An inline too: RenderModel has it in line.
+inline int cPS2GraphicsMan::CalcSortZ(const t4Vector& point)
 {
     ComputeNetMatrix();
     return vu0CalcSortZ(point, CurrentNetMatrix, SortZScale);
@@ -2123,7 +2124,120 @@ t4Vector cPS2GraphicsMan::ProjectToClip(const t4Vector& v)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC12tModelRecordPC20tMaterialBlockRecordRC8t4MatrixPC8t4MatrixT4i);
+INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC12tModelRecordPC20tMaterialBlockRecordRC8t4MatrixPC8t4MatrixT4PC8t2Vector);
+#ifdef SKIP_ASM
+// The translation row (SSX 3's t4Matrix::getOffset, a member of math/matrix.h there). Inlined in retail: written in
+// place, RenderModel drops to 98.90%.
+static inline t4Vector getOffset(const t4Matrix& matrix)
+{
+    t4Vector offset;
+    offset.Quad = matrix.Rows[3].Quad;
+    return offset;
+}
+
+// A model that isn't animated gets its meshes' matrices from their parents', unless it's a single mesh with the identity matrix.
+// The packet per context: the mesh matrix and the texture matrices for VU1, then a call to the context's own packet.
+void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
+                                  const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
+                                  const t2Vector* uvOffset)
+{
+    int i;
+    t4Matrix matrix;
+    t4Vector scale;
+    ComputeNetMatrix();
+    tDrawState* state = mCurrentDrawState;
+    if (state->Unknown10 != 5 || state->Unknown00 != 0) {
+        state->Unknown10 = 5;
+        state->Unknown00 = 0;
+        mDrawStateDirty = true;
+    }
+    tMaterialRecord* const* materialList = materials->Materials;
+    const t4Matrix* meshMats = animMats;
+    func_001E9418(3);
+    scale = t4Vector(model->Unknown18.Vector.X, model->Unknown18.Vector.Y, model->Unknown18.Vector.Z, 1.0f);
+    t4Matrix bones[24];
+    if (!animMats) {
+        const tModelMesh* mesh = model->m_Meshes;
+        matrix = transform.scale(scale);
+        if (model->m_iNumMeshes >= 2 || mesh->Unknown14 != &t4Matrix::Identity) {
+            meshMats = bones;
+            for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+                if (mesh->Unknown00 != -1) {
+                    bones[i] = *mesh->Unknown14 * meshMats[mesh->Unknown00];
+                } else {
+                    bones[i] = *mesh->Unknown14;
+                }
+            }
+        }
+    }
+    const tModelMesh* mesh = model->m_Meshes;
+    for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        const tMeshQuadRecord* data = mesh->Data;
+        if (!data || !data->Unknown20) {
+            continue;
+        }
+        if (meshMats) {
+            matrix = meshMats[i].scale(scale) * transform;
+        }
+        for (int j = 0; j < data->Unknown20; j++) {
+            const tMeshQuadContext* context = data->Contexts[j];
+            const tMaterialRecord* material = materialList[context->Material];
+            SetTexture(material->Texture, 0);
+            if (material->Unknown40 & 0x40000) {
+                if (Unknown640) {
+                    func_001E93E8(2, CalcSortZ(getOffset(transform)));
+                } else {
+                    func_001E93E8(2, 1);
+                }
+            } else if (material->Unknown40 & 0x20000) {
+                func_001E93E8(1, 0);
+            } else {
+                func_001E93E8(0, 0);
+            }
+            if (uvOffset) {
+                unsigned long* uvPacket = context->UVOffsetPacket;
+                uvPacket[0] = 0x3000000005000001;
+                uvPacket[1] = static_cast<long>(static_cast<int>(uvOffset->Vector.X * 4096.0f)) |
+                              static_cast<long>(static_cast<int>(uvOffset->Vector.Y * 4096.0f)) << 32;
+            }
+            unsigned long* start = VifPtr;
+            const unsigned long* longs = reinterpret_cast<const unsigned long*>(&matrix);
+            const unsigned long* texLongs = reinterpret_cast<const unsigned long*>(&texMats[0]);
+            const unsigned long* texLongs2 = reinterpret_cast<const unsigned long*>(&texMats[1]);
+            start[0] = 0x1000000C;
+            start[1] = 0;
+            start[2] = 0;
+            start[3] = 0x6C0B800000000000;
+            start[4] = longs[0];
+            start[5] = longs[1];
+            start[6] = longs[2];
+            start[7] = longs[3];
+            start[8] = longs[4];
+            start[9] = longs[5];
+            start[10] = longs[6];
+            start[11] = longs[7];
+            start[12] = texLongs[0];
+            start[13] = texLongs[1];
+            start[14] = texLongs[2];
+            start[15] = texLongs[3];
+            start[16] = texLongs[4];
+            start[17] = texLongs[5];
+            start[18] = texLongs2[0];
+            start[19] = texLongs2[1];
+            start[20] = texLongs2[2];
+            start[21] = texLongs2[3];
+            start[22] = texLongs2[4];
+            start[23] = texLongs2[5];
+            start[24] = texLongs2[6];
+            start[25] = texLongs2[7];
+            start[26] = 0x50000000 | static_cast<unsigned long>(reinterpret_cast<unsigned int>(context->Data)) << 32;
+            start[27] = 0;
+            AddDMAToWorld(start, start + 28, false);
+            VifPtr += 30;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E2948__15cPS2GraphicsManPC15tMeshQuadRecordP8t3VectorT2P8t2Vector);
 #ifdef SKIP_ASM

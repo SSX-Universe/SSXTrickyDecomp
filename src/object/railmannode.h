@@ -1,6 +1,7 @@
 #ifndef OBJECT_RAILMANNODE_H
 #define OBJECT_RAILMANNODE_H
 
+#include "math/vector2.h"
 #include "common.h"
 #include "object/counternode.h"
 #include "object/keyframeanim.h"
