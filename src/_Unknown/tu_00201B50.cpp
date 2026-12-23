@@ -132,26 +132,26 @@ int cAsyncBdrLoad::func_00201E68(cBoarder* rider, int arg, tUnknown201A98 flags)
             for (int j = 0; j < 5; j++) {
                 slot->BoardFiles[j] = -1;
             }
-            if (flags.getUnknown8()) {
+            if (flags.Unknown8) {
                 slot->CharacterFiles[0] = Unknown08->func_0023C210(D_003419C8[entry->Unknown50], 0x10, 0, 0);
                 slot->CharacterFiles[1] = Unknown08->func_0023C210(D_00341A00[entry->Unknown58], 0x10, 0, 0);
             }
-            if (flags.getUnknown9()) {
+            if (flags.Unknown9) {
                 if (Unknown0C) {
                     slot->CharacterFiles[2] = Unknown0C->func_0023C210(D_00341F98, 0x10, 0, 0);
                 } else {
                     slot->CharacterFiles[2] = Unknown08->func_0023C210(D_00341F98, 0x10, 0, 0);
                 }
             }
-            if (flags.getUnknown12()) {
+            if (flags.Unknown12) {
                 slot->BoardFiles[0] = Unknown10->func_0023C210(D_00341CE8[entry->Unknown54].Unknown0, 0x10, 0, 0);
                 slot->BoardFiles[1] = Unknown10->func_0023C210(D_00341CE8[entry->Unknown54].Unknown4, 0x10, 0, 0);
             }
-            if (flags.getUnknown11()) {
+            if (flags.Unknown11) {
                 slot->BoardFiles[2] = Unknown10->func_0023C210(D_00341A38[entry->Unknown4C].Unknown0, 0x10, 0, 0);
                 slot->BoardFiles[3] = Unknown10->func_0023C210(D_00341A38[entry->Unknown4C].Unknown4, 0x10, 0, 0);
             }
-            if (flags.getUnknown10()) {
+            if (flags.Unknown10) {
                 slot->BoardFiles[4] = Unknown10->func_0023C210(D_00341D50[entry->Unknown48], 0x10, 0, 0);
             }
             return i;

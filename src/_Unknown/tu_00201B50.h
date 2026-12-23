@@ -10,11 +10,6 @@ class cBoarder;
 // Which of a rider's files to load. Unnamed: called after the function that sets all but Unknown13.
 struct tUnknown201A98 {
     void func_00201A98();
-    unsigned int getUnknown8() const { return Unknown8; }
-    unsigned int getUnknown9() const { return Unknown9; }
-    unsigned int getUnknown10() const { return Unknown10; }
-    unsigned int getUnknown11() const { return Unknown11; }
-    unsigned int getUnknown12() const { return Unknown12; }
 
     unsigned int Unknown0 : 8; // 0xF
     unsigned int Unknown8 : 1; // the character's first two files
