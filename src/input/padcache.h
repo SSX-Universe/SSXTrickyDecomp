@@ -134,7 +134,6 @@ public:
     int func_0017A840(int* pad);
     int func_0017A898(int pad);
     void func_0017A8B0();
-    int numPads() const { return NumPads; } // the name from the PSP map
 
     /* 0x00 */ char* Buffer;
     /* 0x04 */ int InputSize; // bytes of one frame, summed over the pads

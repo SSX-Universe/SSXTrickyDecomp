@@ -1434,31 +1434,15 @@ void cReplayOverlay::func_001EFEF0()
 
 INCLUDE_ASM("ui/replayoverlay", func_001F00C8__14cReplayOverlay);
 #ifdef SKIP_ASM
-// Descriptive names for the next three. Retail's search loop has the shape of a longer one than its code shows: the
-// compiler leaves a break inside the loop only when more than 30 instructions come before it, and inlined calls count.
-// Written in place, the function drops to 53.6%.
-inline cApplication* getApplication()
-{
-    return D_00337C58;
-}
-
-inline cPadCache* getPadCache()
-{
-    return getApplication()->Pads;
-}
-
-inline bool isInputPad(cPadDevice* pad)
-{
-    return pad == D_003381E0;
-}
-
+// 89.1%, see doc/problematic_functions.md
 void cReplayOverlay::func_001F00C8()
 {
     int pad = 0;
-    for (int i = 0; i < getPadCache()->numPads(); i++) {
-        if (isInputPad(getPadCache()->GetPad(i))) {
+    bool found = false;
+    for (int i = 0; i < D_00337C58->Pads->NumPads && !found; i++) {
+        if (D_00337C58->Pads->GetPad(i) == D_003381E0) {
             pad = i;
-            break;
+            found = true;
         }
     }
     int answer = func_001AAC08(pad);
