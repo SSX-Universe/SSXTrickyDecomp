@@ -920,16 +920,16 @@ void cBackdropOverlay::func_001A8FA0(float x, float y, float time, float unknown
     int layer = D_00337C58->Unknown724->func_001E9448();
     if (time <= 20.0f) {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.1f, 1.0f, 0.1f));
-        func_0019D568(Unknown04, 0.9f, x, y, func_002C5160(4));
+        func_0019D568(Unknown04, 0.9f, x, y, appText(4));
     } else if (time <= 60.0f) {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        func_0019D568(Unknown04, 0.9f, x, y, func_002C5160(0xDDF));
+        func_0019D568(Unknown04, 0.9f, x, y, appText(0xDDF));
     } else if (time <= 80.0f) {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
-        func_0019D568(Unknown04, 0.9f, x, y, func_002C5160(0xDDF));
+        func_0019D568(Unknown04, 0.9f, x, y, appText(0xDDF));
     } else {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.9f, 0.1f, 0.1f));
-        func_0019D568(Unknown04, 0.9f, x, y, func_002C5160(8));
+        func_0019D568(Unknown04, 0.9f, x, y, appText(8));
     }
     D_00337C58->Unknown724->func_001E9458(layer);
 }
@@ -989,16 +989,16 @@ void cBackdropOverlay::func_001A91C8(float x, float y, float from, float to, flo
     }
     if (to <= 20.0f) {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.1f, 1.0f, 0.1f));
-        func_0019D770(Unknown04, 0.65f, x + 35.0f, y - 13.0f, func_002C5160(4));
+        func_0019D770(Unknown04, 0.65f, x + 35.0f, y - 13.0f, appText(4));
     } else if (to <= 60.0f) {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-        func_0019D770(Unknown04, 0.65f, x + 35.0f, y - 13.0f, func_002C5160(0xDDF));
+        func_0019D770(Unknown04, 0.65f, x + 35.0f, y - 13.0f, appText(0xDDF));
     } else if (to <= 80.0f) {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
-        func_0019D770(Unknown04, 0.65f, x + 35.0f, y - 13.0f, func_002C5160(0xDDF));
+        func_0019D770(Unknown04, 0.65f, x + 35.0f, y - 13.0f, appText(0xDDF));
     } else {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.9f, 0.1f, 0.1f));
-        func_0019D770(Unknown04, 0.65f, x + 35.0f, y - 13.0f, func_002C5160(8));
+        func_0019D770(Unknown04, 0.65f, x + 35.0f, y - 13.0f, appText(8));
     }
     if (D_0032B390.func_00164288() == 1) {
         if (difference < 0.0f) {
@@ -1309,9 +1309,9 @@ INCLUDE_ASM("ui/overlayman", __15cResultsOverlayi);
 #ifdef SKIP_ASM
 cResultsOverlay::cResultsOverlay()
 {
-    D_003384C0[0] = func_002C5160(0xE1E);
-    D_003384C0[1] = func_002C5160(0xE1F);
-    D_003384C0[2] = func_002C5160(0xE1E);
+    D_003384C0[0] = appText(0xE1E);
+    D_003384C0[1] = appText(0xE1F);
+    D_003384C0[2] = appText(0xE1E);
     Unknown3C = 0;
     Unknown40 = 0;
     Unknown44 = 0;
@@ -1510,9 +1510,9 @@ INCLUDE_ASM("ui/overlayman", __17cPauseMenuOverlayi);
 // 95.3%, see doc/problematic_functions.md
 cPauseMenuOverlay::cPauseMenuOverlay()
 {
-    D_00338230[0] = func_002C5160(0x1D8);
-    D_00338230[1] = func_002C5160(0x1DA);
-    D_00338230[2] = func_002C5160(0x1D9);
+    D_00338230[0] = appText(0x1D8);
+    D_00338230[1] = appText(0x1DA);
+    D_00338230[2] = appText(0x1D9);
     MEM_fill(Unknown438, 0, sizeof Unknown438);
     func_001AC678();
     func_001AD198();
@@ -1614,7 +1614,7 @@ void cPauseMenuOverlay::func_001C0060()
         (this->*page->Unknown118)();
     }
     float y = (height + 480.0f) * 0.5f - 40.0f;
-    const unsigned short* prompt = func_002C5160(0x1D7);
+    const unsigned short* prompt = appText(0x1D7);
     int enabled = 1;
     if (cBackdropOverlay::Unknown34 == Unknown2C) {
         func_001AA630(3, 600.0f, y, 0, 0.73f, &prompt, 1, -1, 0x73, 1, 0, &enabled);
@@ -1760,12 +1760,12 @@ INCLUDE_ASM("ui/overlayman", func_001AC678__17cPauseMenuOverlay);
 void cPauseMenuOverlay::func_001AC678()
 {
     tPauseMenuPage* page = &Unknown438[0];
-    page->Unknown10C = func_002C5160(0xE63);
-    page->Entries[0].Set(1, 0, 0, 0, func_002C5160(0x1DB));
-    page->Entries[1].Set(4, 0, 0, 0, func_002C5160(0x1E0));
-    page->Entries[2].Set(5, 0, 0, 0, func_002C5160(0x1DD));
-    page->Entries[3].Set(7, 0, 0, 0, func_002C5160(0x1DE));
-    page->Entries[4].Set(6, 0, 0, 0, func_002C5160(0x1EF));
+    page->Unknown10C = appText(0xE63);
+    page->Entries[0].Set(1, 0, 0, 0, appText(0x1DB));
+    page->Entries[1].Set(4, 0, 0, 0, appText(0x1E0));
+    page->Entries[2].Set(5, 0, 0, 0, appText(0x1DD));
+    page->Entries[3].Set(7, 0, 0, 0, appText(0x1DE));
+    page->Entries[4].Set(6, 0, 0, 0, appText(0x1EF));
     page->Unknown018 = 5;
     page->Unknown110 = &cPauseMenuOverlay::func_001ACE00;
     page->Unknown118 = &cPauseMenuOverlay::func_001AC7E0;
@@ -1799,11 +1799,11 @@ void cPauseMenuOverlay::func_001AC7E0()
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         reinterpret_cast<tFE3DFont*>(Unknown08)->func_0019D3F0(0.9f, 40.0f, 242.0f, D_00331EA8[rider].Unknown04);
         unsigned short title[16];
-        func_0017CE38(title, func_002C5160(0xE64), level + 1);
+        func_0017CE38(title, appText(0xE64), level + 1);
         func_0019D770(Unknown08, 0.9f, 320.0f, 242.0f, title);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         unsigned short number[32];
-        func_0017CE38(number, func_002C5160(0xEA7), Unknown7F4 + 1);
+        func_0017CE38(number, appText(0xEA7), Unknown7F4 + 1);
         func_0019D770(Unknown08, 0.76f, 550.0f, 245.0f, number);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         char name[0x100];
@@ -1825,7 +1825,7 @@ void cPauseMenuOverlay::func_001AC7E0()
         }
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.9804f, 0.7843f, 0.1686f));
         if (info->func_00164258(Unknown7F4)) {
-            func_0019D770(Unknown04, 0.8f, 320.0f, 330.0f, func_002C5160(0xC93));
+            func_0019D770(Unknown04, 0.8f, 320.0f, 330.0f, appText(0xC93));
         }
     } else {
         func_001AA630(8, 233.0f, 240.0f, 0, 0.92f, texts, page->Unknown018, page->Unknown014, 0x74, 1, 1, enabled);
@@ -1886,7 +1886,7 @@ void cPauseMenuOverlay::func_001ACE00()
         case 4:
             Unknown7EC = 0;
             Unknown430 = 0;
-            func_001AA090(func_002C5160(0x146), 0, func_002C5160(0x1D6), 0, func_002C5160(0x188));
+            func_001AA090(appText(0x146), 0, appText(0x1D6), 0, appText(0x188));
             break;
         case 5:
             func_001AC410(1);
@@ -1898,10 +1898,10 @@ void cPauseMenuOverlay::func_001ACE00()
             Unknown7EC = 1;
             if (D_0032B390.func_00161928()) {
                 Unknown430 = 1;
-                func_001AA090(func_002C5160(0x1BC), 0, func_002C5160(0x1D6), func_002C5160(0x188), func_002C5160(0x154));
+                func_001AA090(appText(0x1BC), 0, appText(0x1D6), appText(0x188), appText(0x154));
             } else {
                 Unknown430 = 0;
-                func_001AA090(func_002C5160(0x146), 0, func_002C5160(0x1D6), 0, func_002C5160(0x188));
+                func_001AA090(appText(0x146), 0, appText(0x1D6), 0, appText(0x188));
             }
             break;
         }
@@ -1915,27 +1915,27 @@ INCLUDE_ASM("ui/overlayman", func_001AD198__17cPauseMenuOverlay);
 void cPauseMenuOverlay::func_001AD198()
 {
     tPauseMenuPage* page = &Unknown438[1];
-    const unsigned short* title = func_002C5160(0xEB9);
-    const unsigned short* text8 = func_002C5160(0x1E3);
-    func_002C5160(0x1E5);
-    const unsigned short* text9 = func_002C5160(0x1E4);
-    const unsigned short* textB = func_002C5160(0x1E1);
-    const unsigned short* textC = func_002C5160(0x1E2);
-    const unsigned short* textD = func_002C5160(0x1E9);
-    const unsigned short* textE = func_002C5160(0x1E6);
-    const unsigned short* text10 = func_002C5160(0x1EA);
-    const unsigned short* text13 = func_002C5160(0x1E8);
-    const unsigned short* textF = func_002C5160(0x1E7);
-    const unsigned short* text15 = func_002C5160(0xC99);
+    const unsigned short* title = appText(0xEB9);
+    const unsigned short* text8 = appText(0x1E3);
+    appText(0x1E5);
+    const unsigned short* text9 = appText(0x1E4);
+    const unsigned short* textB = appText(0x1E1);
+    const unsigned short* textC = appText(0x1E2);
+    const unsigned short* textD = appText(0x1E9);
+    const unsigned short* textE = appText(0x1E6);
+    const unsigned short* text10 = appText(0x1EA);
+    const unsigned short* text13 = appText(0x1E8);
+    const unsigned short* textF = appText(0x1E7);
+    const unsigned short* text15 = appText(0xC99);
     page->Unknown10C = title;
     int line = 0;
     page->Entries[line++].Set(8, 0, 0x32, 0, text8);
     page->Entries[line++].Set(9, 0, 3, 1, text9);
     if (D_00337C58->Unknown730->Unknown298 > 0) {
-        func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), func_002C5160(0x14C), 0, 0.8f);
-        func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), func_002C5160(0x14E), 0, 0.8f);
-        func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), func_002C5160(0x14A), 0, 0.8f);
-        func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), func_002C5160(0x14D), 0, 0.8f);
+        func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), appText(0x14C), 0, 0.8f);
+        func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), appText(0x14E), 0, 0.8f);
+        func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), appText(0x14A), 0, 0.8f);
+        func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), appText(0x14D), 0, 0.8f);
         page->Entries[line++].Set(0xB, 0, 0, 1, textB);
         if (D_00337C58->Unknown730->Unknown298 >= 2) {
             page->Entries[line++].Set(0xC, 0, 0, 1, textC);
@@ -2006,15 +2006,15 @@ void cPauseMenuOverlay::func_001AD628()
         case 12: {
             unsigned short text[32];
             if (entry->Unknown08 == 2) {
-                func_0017CC80(text, func_002C5160(0x14C));
+                func_0017CC80(text, appText(0x14C));
             } else if (entry->Unknown08 == 3) {
-                func_0017CC80(text, func_002C5160(0x14E));
+                func_0017CC80(text, appText(0x14E));
             } else if (entry->Unknown08 == 1) {
-                func_0017CC80(text, func_002C5160(0x14D));
+                func_0017CC80(text, appText(0x14D));
             } else if (entry->Unknown08 == 0) {
-                func_0017CC80(text, func_002C5160(0x14A));
+                func_0017CC80(text, appText(0x14A));
             } else {
-                func_0017CC80(text, func_002C5160(0x14D));
+                func_0017CC80(text, appText(0x14D));
             }
             width = func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), text, 0, 0.8f);
             func_0019D568(Unknown04, 0.8f, 305.0f, y, text);
@@ -2271,7 +2271,7 @@ void cCountdownOverlay::func_001C0060()
         D_00337FE8.Colour.B = 0.2f;
         float y = 215.0f - (Unknown34 - 1.0f) * 13.0f;
         float scale = Unknown34 * 3.5f;
-        func_0019D770(Unknown08, scale, 320.0f, y, func_002C5160(0xEAF));
+        func_0019D770(Unknown08, scale, 320.0f, y, appText(0xEAF));
     } else {
         D_00337FE8.Colour.A = 1.0f;
         D_00337FE8.Colour.R = 0.2f;
@@ -2481,7 +2481,7 @@ void cPopFinishOverlay::func_001C0058()
         if (Entries[view].Unknown38 != 0.0f) {
             D_00337C58->Unknown724->func_001E9458(7);
         }
-        func_0019D770(Unknown08, 2.1f, 320.0f, 158.0f, func_002C5160(0xE43));
+        func_0019D770(Unknown08, 2.1f, 320.0f, 158.0f, appText(0xE43));
         D_003CE368[view] = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[view].Unknown14)->func_0011EA28();
         unsigned short score[24];
         func_001A6C90(D_003CE368[view], score);
@@ -2510,7 +2510,7 @@ void cPopFinishOverlay::func_001C0058()
         D_00337FE8.Colour.A *= Entries[view].Unknown38;
         cAIUnknown730* game = D_00337C58->Unknown730;
         cBoarder* boarder = reinterpret_cast<cBoarder*>(game->Views[game->CurrentView].Unknown14);
-        func_0019D770(Unknown08, 2.1f, 320.0f, 225.0f, func_002C5160(boarder->Unknown418 > 0 ? 0xE43 : 0xE5B));
+        func_0019D770(Unknown08, 2.1f, 320.0f, 225.0f, appText(boarder->Unknown418 > 0 ? 0xE43 : 0xE5B));
     } else if (Entries[view].Unknown14[0]) {
         unsigned short text[24];
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -2527,7 +2527,7 @@ void cPopFinishOverlay::func_001C0058()
             suffix = 0xE58;
             break;
         }
-        func_0017CE70(text, "%c%s %s", Entries[view].Unknown14[0], func_002C5160(suffix), func_002C5160(0xE4F));
+        func_0017CE70(text, "%c%s %s", Entries[view].Unknown14[0], appText(suffix), appText(0xE4F));
         float scale = 2.0f;
         if (D_0032B390.Options.Unknown16B8 == 3) {
             scale = 1.76f;
@@ -2573,9 +2573,9 @@ INCLUDE_ASM("ui/overlayman", __19cRaceResultsOverlayi);
 #ifdef SKIP_ASM
 cRaceResultsOverlay::cRaceResultsOverlay()
 {
-    D_003384B0[0] = func_002C5160(0xE52);
-    D_003384B0[1] = func_002C5160(0xE55);
-    D_003384B0[2] = func_002C5160(0xE42);
+    D_003384B0[0] = appText(0xE52);
+    D_003384B0[1] = appText(0xE55);
+    D_003384B0[2] = appText(0xE42);
     for (int i = 0; i < 4; i++) {
         MEM_fill(D_003382D0[i].Unknown08, 0, sizeof D_003382D0[i].Unknown08);
         D_003382D0[i].Unknown00 = i;
@@ -2670,28 +2670,28 @@ void cRaceResultsOverlay::func_001AF950()
     func_001BFBE0(3, 492.0f);
     func_001BFBE0(4, 582.0f);
     cResultsOverlay::Unknown50 = 1;
-    func_001BFAB0(0, func_002C5160(0xE75));
-    func_001BFAB0(1, func_002C5160(0xE5D));
-    func_001BFAB0(2, func_002C5160(0xE5C));
-    func_001BFAB0(3, func_002C5160(0xE61));
+    func_001BFAB0(0, appText(0xE75));
+    func_001BFAB0(1, appText(0xE5D));
+    func_001BFAB0(2, appText(0xE5C));
+    func_001BFAB0(3, appText(0xE61));
     cResultsOverlay::Unknown08 = 4;
     cResultsOverlay::Unknown04 = D_0032B390.Roster.Count;
     int i;
     int type = D_0032B390.func_001635B0();
     func_001BFB10(D_003384B0[type]);
     if (type == 2) {
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, func_002C5160(0x18D));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, appText(0x18D));
         cResultsOverlay::Unknown34++;
         if (!D_0032B390.func_00164368(D_0032B390.func_00166580(0))) {
-            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, func_002C5160(0x191));
+            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, appText(0x191));
             cResultsOverlay::Unknown34++;
         }
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, func_002C5160(0x190));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, appText(0x190));
         cResultsOverlay::Unknown34++;
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, func_002C5160(0x193));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, appText(0x193));
         cResultsOverlay::Unknown34++;
         if (!D_0032B390.func_00164368(D_0032B390.func_00166580(0))) {
-            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, func_002C5160(0x18E));
+            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, appText(0x18E));
             cResultsOverlay::Unknown34++;
         }
         UnknownC4 = 1;
@@ -2712,12 +2712,12 @@ void cRaceResultsOverlay::func_001AF950()
         }
         const unsigned short* message;
         if (type == 0) {
-            message = func_002C5160(0x19F);
+            message = appText(0x19F);
         } else {
-            message = func_002C5160(0x19E);
+            message = appText(0x19E);
         }
         if (lost) {
-            func_0017CC80(Unknown20, func_002C5160(0x19C));
+            func_0017CC80(Unknown20, appText(0x19C));
         } else {
             int next;
             if (D_0032B390.func_001635B0() == 2) {
@@ -2729,17 +2729,17 @@ void cRaceResultsOverlay::func_001AF950()
             } else {
                 next = 0xDB7;
             }
-            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, func_002C5160(next));
+            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, appText(next));
             cResultsOverlay::Unknown34++;
             func_0017CC80(Unknown20, message);
         }
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, func_002C5160(0x191));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, appText(0x191));
         cResultsOverlay::Unknown34++;
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, func_002C5160(0x190));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, appText(0x190));
         cResultsOverlay::Unknown34++;
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, func_002C5160(0x193));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, appText(0x193));
         cResultsOverlay::Unknown34++;
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, func_002C5160(0x18E));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, appText(0x18E));
         cResultsOverlay::Unknown34++;
     }
     for (i = 0; i < D_0032B390.Roster.Count; i++) {
@@ -2763,7 +2763,7 @@ void cRaceResultsOverlay::func_001AF950()
             break;
         }
         unsigned short text[24];
-        func_0017CE70(text, "%d%s", place, func_002C5160(suffix));
+        func_0017CE70(text, "%d%s", place, appText(suffix));
         func_001BFA30(0, i, text);
         if (roster->Entries[entry].Unknown65 == -1) {
             D_00338510[i] = -1;
@@ -2808,10 +2808,10 @@ void cRaceResultsOverlay::func_001B0188()
         func_001BFBE0(3, 492.0f);
         func_001BFBE0(4, 582.0f);
         cResultsOverlay::Unknown50 = 1;
-        func_001BFAB0(0, func_002C5160(0xE75));
-        func_001BFAB0(1, func_002C5160(0xE5D));
-        func_001BFAB0(2, func_002C5160(0xE5C));
-        func_001BFAB0(3, func_002C5160(0xE61));
+        func_001BFAB0(0, appText(0xE75));
+        func_001BFAB0(1, appText(0xE5D));
+        func_001BFAB0(2, appText(0xE5C));
+        func_001BFAB0(3, appText(0xE61));
     } else {
         columns = 5;
         func_001BFB50(0, 0);
@@ -2826,23 +2826,23 @@ void cRaceResultsOverlay::func_001B0188()
         func_001BFBE0(4, 491.0f);
         func_001BFBE0(5, 581.0f);
         cResultsOverlay::Unknown50 = 1;
-        func_001BFAB0(0, func_002C5160(0xE75));
-        func_001BFAB0(1, func_002C5160(0xE5D));
-        func_001BFAB0(4, func_002C5160(0xE61));
+        func_001BFAB0(0, appText(0xE75));
+        func_001BFAB0(1, appText(0xE5D));
+        func_001BFAB0(4, appText(0xE61));
     }
     cResultsOverlay::Unknown08 = columns;
     cResultsOverlay::Unknown04 = D_0032B390.Roster.Count;
-    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, func_002C5160(0xDB5));
+    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, appText(0xDB5));
     cResultsOverlay::Unknown34++;
-    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, func_002C5160(0x191));
+    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, appText(0x191));
     cResultsOverlay::Unknown34++;
-    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, func_002C5160(0x190));
+    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, appText(0x190));
     cResultsOverlay::Unknown34++;
-    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, func_002C5160(0x193));
+    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, appText(0x193));
     cResultsOverlay::Unknown34++;
-    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, func_002C5160(0x18E));
+    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, appText(0x18E));
     cResultsOverlay::Unknown34++;
-    func_001BFB10(func_002C5160(0xE57));
+    func_001BFB10(appText(0xE57));
     int i;
     for (i = 0; i < D_0032B390.Roster.Count; i++) {
         tAIUnknownRoster* roster = &D_0032B390.Roster;
@@ -2865,7 +2865,7 @@ void cRaceResultsOverlay::func_001B0188()
             break;
         }
         unsigned short text[24];
-        func_0017CE70(text, "%d%s", place, func_002C5160(suffix));
+        func_0017CE70(text, "%d%s", place, appText(suffix));
         func_001BFA30(0, i, text);
         if (roster->Entries[entry].Unknown65 == -1) {
             D_00338510[i] = -1;
@@ -2893,15 +2893,15 @@ void cRaceResultsOverlay::func_001B07F8()
     func_001AAE10(static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown08 + 50.0f + 7.0f + 23.0f + 39.0f, 3.0f);
     cResultsOverlay::Unknown08 = 0;
     cResultsOverlay::Unknown04 = 0;
-    Entries[cResultsOverlay::Unknown34].Set(0, func_002C5160(0xDB5));
+    Entries[cResultsOverlay::Unknown34].Set(0, appText(0xDB5));
     cResultsOverlay::Unknown34++;
-    Entries[cResultsOverlay::Unknown34].Set(2, func_002C5160(0x191));
+    Entries[cResultsOverlay::Unknown34].Set(2, appText(0x191));
     cResultsOverlay::Unknown34++;
-    Entries[cResultsOverlay::Unknown34].Set(1, func_002C5160(0x190));
+    Entries[cResultsOverlay::Unknown34].Set(1, appText(0x190));
     cResultsOverlay::Unknown34++;
-    Entries[cResultsOverlay::Unknown34].Set(3, func_002C5160(0x18E));
+    Entries[cResultsOverlay::Unknown34].Set(3, appText(0x18E));
     cResultsOverlay::Unknown34++;
-    func_001BFB10(func_002C5160(0xE9C));
+    func_001BFB10(appText(0xE9C));
 }
 #endif
 
@@ -2915,12 +2915,12 @@ int cRaceResultsOverlay::func_001B0998(tResultsRider* rider)
     int entry = table->func_00166598(rider->Unknown00);
     int index = table->Roster.Entries[entry].Index;
     tAIUnknown3294* stats = &table->Unknown3264.Unknown30[index];
-    func_001BFA30(group, 0, func_002C5160(0xDC4));
-    func_001BFA30(group, 1, func_002C5160(0x1F6));
-    func_001BFA30(group, 2, func_002C5160(0x1FB));
-    func_001BFA30(group, 3, func_002C5160(0x1FC));
-    func_001BFA30(group, 4, func_002C5160(0x1FE));
-    func_001BFA30(group, 5, func_002C5160(0x1FA));
+    func_001BFA30(group, 0, appText(0xDC4));
+    func_001BFA30(group, 1, appText(0x1F6));
+    func_001BFA30(group, 2, appText(0x1FB));
+    func_001BFA30(group, 3, appText(0x1FC));
+    func_001BFA30(group, 4, appText(0x1FE));
+    func_001BFA30(group, 5, appText(0x1FA));
     group++;
     func_001BFA08(group, 0, stats->Unknown7C);
     func_001BFA08(group, 1, stats->Unknown00 / 180);
@@ -2950,36 +2950,36 @@ void cRaceResultsOverlay::func_001B0BB8()
         D_003384F0[i] = -1;
     }
     if (Unknown0C) {
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, func_002C5160(0x18D));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, appText(0x18D));
         cResultsOverlay::Unknown34++;
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, func_002C5160(0x190));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, appText(0x190));
         cResultsOverlay::Unknown34++;
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, func_002C5160(0x193));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, appText(0x193));
         cResultsOverlay::Unknown34++;
     } else if (roster->Unknown320 == 3) {
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, func_002C5160(0xDB5));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, appText(0xDB5));
         cResultsOverlay::Unknown34++;
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, func_002C5160(0x191));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, appText(0x191));
         cResultsOverlay::Unknown34++;
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, func_002C5160(0x190));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, appText(0x190));
         cResultsOverlay::Unknown34++;
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, func_002C5160(0x193));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, appText(0x193));
         cResultsOverlay::Unknown34++;
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, func_002C5160(0x18E));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, appText(0x18E));
         cResultsOverlay::Unknown34++;
     } else {
         if (D_0032B390.func_00164368(D_0032B390.func_00166580(0)) > 0) {
-            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, func_002C5160(0x18D));
+            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, appText(0x18D));
             cResultsOverlay::Unknown34++;
         } else {
-            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, func_002C5160(0xDB5));
+            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, appText(0xDB5));
             cResultsOverlay::Unknown34++;
-            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, func_002C5160(0x191));
+            cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, appText(0x191));
             cResultsOverlay::Unknown34++;
         }
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, func_002C5160(0x190));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, appText(0x190));
         cResultsOverlay::Unknown34++;
-        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, func_002C5160(0x193));
+        cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(4, appText(0x193));
         cResultsOverlay::Unknown34++;
     }
     for (i = 0; i < roster->Count; i++) {
@@ -2987,7 +2987,7 @@ void cRaceResultsOverlay::func_001B0BB8()
         gGenTrickName(reinterpret_cast<char*>(D_003382D0[i].Unknown08), &stats.Unknown74);
     }
     cResultsOverlay::Unknown08 = roster->Count * 3;
-    func_001BFB10(func_002C5160(0xE56));
+    func_001BFB10(appText(0xE56));
     if (roster->Count == 1) {
         Unknown1C = func_0016BAA8(D_0032B390.Unknown3264.Unknown30[0].Unknown7C, roster->Unknown31C);
         if (roster->Unknown320 == 5) {
@@ -3073,16 +3073,16 @@ int cRaceResultsOverlay::func_001B1278(tResultsRider* rider, int line)
     int index = D_0032B390.Roster.Entries[entry].Index;
     tAIUnknown3264* results = &D_0032B390.Unknown3264;
     tAIUnknown3294* stats = &results->Unknown30[index];
-    func_001BFA30(group, line++, func_002C5160(0xDE6));
-    func_001BFA30(group, line++, func_002C5160(0x1F8));
-    func_001BFA30(group, line++, func_002C5160(0x202));
-    func_001BFA30(group, line++, func_002C5160(0x203));
-    func_001BFA30(group, line++, func_002C5160(0x1FA));
-    func_001BFA30(group, line++, func_002C5160(0x1F7));
-    func_001BFA30(group, line++, func_002C5160(0x1FD));
-    func_001BFA30(group, line++, func_002C5160(0x1FF));
+    func_001BFA30(group, line++, appText(0xDE6));
+    func_001BFA30(group, line++, appText(0x1F8));
+    func_001BFA30(group, line++, appText(0x202));
+    func_001BFA30(group, line++, appText(0x203));
+    func_001BFA30(group, line++, appText(0x1FA));
+    func_001BFA30(group, line++, appText(0x1F7));
+    func_001BFA30(group, line++, appText(0x1FD));
+    func_001BFA30(group, line++, appText(0x1FF));
     func_001BFA50(group, line++, "");
-    func_001BFA30(group, line++, func_002C5160(0x201));
+    func_001BFA30(group, line++, appText(0x201));
     line = first;
     group++;
     func_001BFA08(group, line++, stats->Unknown7C);
@@ -3122,15 +3122,15 @@ void cRaceResultsOverlay::func_001B16F0()
     for (i = 0; i < 8; i++) {
         D_003384F0[i] = -1;
     }
-    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, func_002C5160(0xDB6));
+    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, appText(0xDB6));
     cResultsOverlay::Unknown34++;
-    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, func_002C5160(0x191));
+    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(2, appText(0x191));
     cResultsOverlay::Unknown34++;
-    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, func_002C5160(0x190));
+    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(1, appText(0x190));
     cResultsOverlay::Unknown34++;
-    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, func_002C5160(0x18E));
+    cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(3, appText(0x18E));
     cResultsOverlay::Unknown34++;
-    func_001BFB10(func_002C5160(0xE46));
+    func_001BFB10(appText(0xE46));
     if (roster->Count == 1) {
         func_001BFBE0(0, 192.0f);
         cResultsOverlay::Unknown08 = 2;
@@ -3172,13 +3172,13 @@ void cRaceResultsOverlay::func_001B1AA8()
     func_001AAE10(142.0f, 3.0f);
     func_001BFBE0(0, 131.0f);
     func_001BFBE0(1, 400.0f);
-    func_001BFB10(func_002C5160(0xE47));
+    func_001BFB10(appText(0xE47));
     cResultsOverlay::Unknown08 = 1;
     cResultsOverlay::Unknown04 = 0;
     cResultsOverlay::Unknown34 = 0;
-    Entries[0].Set(2, func_002C5160(0x191));
+    Entries[0].Set(2, appText(0x191));
     cResultsOverlay::Unknown34++;
-    Entries[cResultsOverlay::Unknown34].Set(3, func_002C5160(0x18E));
+    Entries[cResultsOverlay::Unknown34].Set(3, appText(0x18E));
     cResultsOverlay::Unknown34++;
 }
 #endif
@@ -3188,10 +3188,10 @@ INCLUDE_ASM("ui/overlayman", func_001B1BA8__19cRaceResultsOverlay);
 // Sets the text for the medal the rider has now against the one before the race (Unknown1C).
 void cRaceResultsOverlay::func_001B1BA8()
 {
-    const unsigned short* better = func_002C5160(0x248);
-    const unsigned short* worse = func_002C5160(0x246);
-    const unsigned short* best = func_002C5160(0x247);
-    const unsigned short* none = func_002C5160(0x249);
+    const unsigned short* better = appText(0x248);
+    const unsigned short* worse = appText(0x246);
+    const unsigned short* best = appText(0x247);
+    const unsigned short* none = appText(0x249);
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     int place = D_0032B390.func_00163E28(roster->Unknown320, roster->Unknown31C);
     if (place == 3) {
@@ -3282,7 +3282,7 @@ INCLUDE_ASM("ui/overlayman", func_001B2158__19cRaceResultsOverlayP13tResultsRide
 void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, int align, float x, float y, float width, float height)
 {
     cUnknown195FF0 text;
-    const unsigned short* title = func_002C5160(0x1F9);
+    const unsigned short* title = appText(0x1F9);
     text.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04));
     text.func_00195EE8();
     text.func_001961F0(0.83f, 0.83f);
@@ -3361,11 +3361,11 @@ void cRaceResultsOverlay::func_001C0058()
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         D_00337FE8.Colour.A *= cBackdropOverlay::Unknown70;
         if (D_0032B390.func_00164288() == 2) {
-            func_0019D568(cScreenOverlay::Unknown08, 0.65f, D_00338598[2] + 35.0f, D_00338550[0] - 45.0f, func_002C5160(0xE5C));
+            func_0019D568(cScreenOverlay::Unknown08, 0.65f, D_00338598[2] + 35.0f, D_00338550[0] - 45.0f, appText(0xE5C));
             unsigned short text[16];
-            func_0017CE38(text, func_002C5160(0xDDE), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Name);
+            func_0017CE38(text, appText(0xDDE), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Name);
             func_0019D568(cScreenOverlay::Unknown04, 0.6f, D_00338598[2], D_00338550[0] - 23.0f, text);
-            func_0017CE38(text, func_002C5160(0xDDE), D_0032B390.Roster.Entries[D_0032B390.func_00166598(1)].Name);
+            func_0017CE38(text, appText(0xDDE), D_0032B390.Roster.Entries[D_0032B390.func_00166598(1)].Name);
             func_0019D568(cScreenOverlay::Unknown04, 0.6f, D_00338598[3], D_00338550[0] - 23.0f, text);
         }
         D_00338214 += 1.0f;
@@ -3391,10 +3391,10 @@ void cRaceResultsOverlay::func_001C0058()
         int i = 0;
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         D_00337FE8.Colour.A *= cBackdropOverlay::Unknown70;
-        func_0019D568(cScreenOverlay::Unknown08, 0.76f, 40.0f, 175.0f, func_002C5160(0xE5D));
-        func_0019D568(cScreenOverlay::Unknown08, 0.76f, 200.0f, 175.0f, func_002C5160(0xEAE));
-        func_0019D568(cScreenOverlay::Unknown08, 0.76f, 320.0f, 175.0f, func_002C5160(0xE61));
-        func_0019D568(cScreenOverlay::Unknown08, 0.76f, 430.0f, 175.0f, func_002C5160(0xE9B));
+        func_0019D568(cScreenOverlay::Unknown08, 0.76f, 40.0f, 175.0f, appText(0xE5D));
+        func_0019D568(cScreenOverlay::Unknown08, 0.76f, 200.0f, 175.0f, appText(0xEAE));
+        func_0019D568(cScreenOverlay::Unknown08, 0.76f, 320.0f, 175.0f, appText(0xE61));
+        func_0019D568(cScreenOverlay::Unknown08, 0.76f, 430.0f, 175.0f, appText(0xE9B));
         int differences[2] = { -1, -1 };
         for (; i < D_0032B390.func_00164288(); i++) {
             D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -3426,11 +3426,11 @@ void cRaceResultsOverlay::func_001C0058()
         message.Unknown38 = cBackdropOverlay::Unknown70;
         message.func_00196070(115.0f, 300.0f, 340.0f, 60.0f);
         if (differences[0] < 0 || (D_0032B390.func_00164288() == 2 && differences[1] < 0)) {
-            message.func_00196088(func_002C5160(0xC76));
+            message.func_00196088(appText(0xC76));
             message.func_00196218(0);
             message.func_001957D8(-1, 0);
         } else {
-            message.func_00196088(func_002C5160(0xC77));
+            message.func_00196088(appText(0xC77));
             message.func_00196218(0);
             message.func_001957D8(-1, 0);
         }
@@ -3560,10 +3560,10 @@ void cRaceResultsOverlay::func_001A88F8()
             case 3:
                 if (D_0032B390.func_00161928()) {
                     Unknown430 = 1;
-                    cSaveOverlay::func_001AA090(func_002C5160(0x1BC), 0, func_002C5160(0x1D6), func_002C5160(0x188), func_002C5160(0x154));
+                    cSaveOverlay::func_001AA090(appText(0x1BC), 0, appText(0x1D6), appText(0x188), appText(0x154));
                 } else {
                     Unknown430 = 0;
-                    cSaveOverlay::func_001AA090(func_002C5160(0x146), 0, func_002C5160(0x1D6), 0, func_002C5160(0x188));
+                    cSaveOverlay::func_001AA090(appText(0x146), 0, appText(0x1D6), 0, appText(0x188));
                 }
                 break;
             case 4:
@@ -3620,10 +3620,10 @@ void cViewHiScoresOverlay::func_001C0050(int arg)
     }
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 != 7) {
-        func_001BFAB0(0, func_002C5160(0xE5F));
-        func_001BFAB0(1, func_002C5160(0xE5D));
-        func_001BFAB0(2, func_002C5160(0x1CD));
-        func_001BFAB0(3, func_002C5160(0xE61));
+        func_001BFAB0(0, appText(0xE5F));
+        func_001BFAB0(1, appText(0xE5D));
+        func_001BFAB0(2, appText(0x1CD));
+        func_001BFAB0(3, appText(0xE61));
     }
     int mode = roster->Unknown320;
     cResultsOverlay::Unknown08 = 4;
@@ -3643,9 +3643,9 @@ void cViewHiScoresOverlay::func_001C0050(int arg)
     }
     cResultsOverlay::Unknown04 = part->Count;
     if (part->Unknown6C) {
-        func_001BFAB0(3, func_002C5160(0xE61));
+        func_001BFAB0(3, appText(0xE61));
     } else {
-        func_001BFAB0(3, func_002C5160(0xE5E));
+        func_001BFAB0(3, appText(0xE5E));
     }
     for (int i = 0; i < 8; i++) {
         D_003384F0[i] = -1;
@@ -3670,7 +3670,7 @@ INCLUDE_ASM("ui/overlayman", func_001C0060__20cViewHiScoresOverlay);
 void cViewHiScoresOverlay::func_001C0060()
 {
     func_001AAEC0(460.0f);
-    const unsigned short* text = func_002C5160(0x1D7);
+    const unsigned short* text = appText(0x1D7);
     int flag = 1;
     func_001AA630(3, 600.0f, 430.0f, 0, 0.73f, &text, 1, -1, 0x73, 1, 1, &flag);
 }
@@ -3694,9 +3694,9 @@ INCLUDE_ASM("ui/overlayman", __16cNextRaceOverlayi);
 #ifdef SKIP_ASM
 cNextRaceOverlay::cNextRaceOverlay()
 {
-    D_00338290[0] = func_002C5160(0xE4B);
-    D_00338290[1] = func_002C5160(0xE4C);
-    D_00338290[2] = func_002C5160(0xE4A);
+    D_00338290[0] = appText(0xE4B);
+    D_00338290[1] = appText(0xE4C);
+    D_00338290[2] = appText(0xE4A);
     Unknown1D8 = 0;
     for (int i = 0; i < 3; i++) {
         func_0017CCB8(Unknown118[i], "No points");
@@ -3713,7 +3713,7 @@ void cNextRaceOverlay::func_001C0050(int arg)
     func_001AAE88();
     cResultsOverlay::Unknown38 = 0;
     cResultsOverlay::Unknown34 = 0;
-    Entries[0].Set(0, func_002C5160(0x18D));
+    Entries[0].Set(0, appText(0x18D));
     for (int i = 0; i < 16; i++) {
         D_00338510[i] = -1;
     }
@@ -3774,12 +3774,12 @@ void cNextRaceOverlay::func_001B4250()
     Unknown054[0] = 0;
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 == 2 || roster->Unknown320 == 9) {
-        func_001BFB10(func_002C5160(0x207));
-        Unknown114 = func_002C5160(0x1C5);
+        func_001BFB10(appText(0x207));
+        Unknown114 = appText(0x1C5);
     } else {
         int index = D_0032B390.func_001635B0();
         func_001BFB10(D_00338290[index]);
-        Unknown114 = func_002C5160(D_00390838[index]);
+        Unknown114 = appText(D_00390838[index]);
     }
     int line = 0;
     Unknown04 = roster->Count - D_0032B390.func_00164288();
@@ -3808,25 +3808,25 @@ void cNextRaceOverlay::func_001B44C0()
     Unknown08 = 1;
     Unknown04 = 0;
     tAIUnknownCourseEntry* entry = D_0032B390.func_00163468(1, roster->Unknown31C)->Entries;
-    func_0017CE38(Unknown054, func_002C5160(0xE3F), entry->Unknown10);
+    func_0017CE38(Unknown054, appText(0xE3F), entry->Unknown10);
     Unknown1D8 = 1;
     Unknown1DC = 50.0f;
     if (roster->Unknown320 == 3) {
-        func_001BFB10(func_002C5160(0xE67));
+        func_001BFB10(appText(0xE67));
         if (D_0032B390.Roster.Count == 1) {
-            Unknown114 = func_002C5160(0x1C6);
+            Unknown114 = appText(0x1C6);
         } else {
-            Unknown114 = func_002C5160(0x1C7);
+            Unknown114 = appText(0x1C7);
             Unknown1D8 = 0;
             Unknown1DC = 148.0f;
         }
     } else {
-        func_001BFB10(func_002C5160(0xE6E));
-        Unknown114 = func_002C5160(0x1D4);
+        func_001BFB10(appText(0xE6E));
+        Unknown114 = appText(0x1D4);
     }
     tAIUnknownRoster* roster2 = D_0032B390.getRoster();
     int course = roster2->Unknown31C;
-    const unsigned short* format = func_002C5160(0x185);
+    const unsigned short* format = appText(0x185);
     if (roster2->Unknown320 == 3 && roster2->Unknown31C == 6) {
         sprintf(text, "%d", 800000);
         func_0017CE38(Unknown118[0], format, text);
@@ -3891,8 +3891,8 @@ void cNextRaceOverlay::func_001B4890()
     func_0017CCB8(Unknown208, entry->Unknown00);
     tAIUnknown331EA8* rider = &D_00331EA8[entry->Unknown0C];
     func_0017CCB8(Unknown230, rider->Unknown04);
-    func_001BFB10(func_002C5160(0xE96));
-    Unknown114 = func_002C5160(0xC75);
+    func_001BFB10(appText(0xE96));
+    Unknown114 = appText(0xC75);
 }
 #endif
 
@@ -3968,12 +3968,12 @@ void cNextRaceOverlay::func_001C0058()
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         D_00337FE8.Colour.A = Unknown70;
         if (D_00337C58->Unknown58 == 2) {
-            func_0019D568(cScreenOverlay::Unknown08, 0.75f, 47.0f, top + 170.0f, func_002C5160(0xEA2));
+            func_0019D568(cScreenOverlay::Unknown08, 0.75f, 47.0f, top + 170.0f, appText(0xEA2));
         } else {
-            func_0019D568(cScreenOverlay::Unknown08, 0.75f, 117.0f, top + 170.0f, func_002C5160(0xEA2));
+            func_0019D568(cScreenOverlay::Unknown08, 0.75f, 117.0f, top + 170.0f, appText(0xEA2));
         }
-        func_0019D568(cScreenOverlay::Unknown08, 0.75f, 345.0f, top + 170.0f, func_002C5160(0xEA3));
-        func_0019D568(cScreenOverlay::Unknown08, 0.75f, 480.0f, top + 170.0f, func_002C5160(0xEA4));
+        func_0019D568(cScreenOverlay::Unknown08, 0.75f, 345.0f, top + 170.0f, appText(0xEA3));
+        func_0019D568(cScreenOverlay::Unknown08, 0.75f, 480.0f, top + 170.0f, appText(0xEA4));
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         D_00337FE8.Colour.A = Unknown70;
         func_0019D568(cScreenOverlay::Unknown04, 0.92f, 117.0f, top + 200.0f, Unknown1E0);
@@ -3986,18 +3986,18 @@ void cNextRaceOverlay::func_001C0058()
     if (mode == 4 || mode == 2) {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         D_00337FE8.Colour.A *= Unknown70;
-        func_0019D568(cScreenOverlay::Unknown08, 0.76f, D_00338598[0], D_00338550[0] - 48.0f, func_002C5160(0xE60));
+        func_0019D568(cScreenOverlay::Unknown08, 0.76f, D_00338598[0], D_00338550[0] - 48.0f, appText(0xE60));
         if (D_0032B390.func_00164288() == 1) {
-            func_0019D568(cScreenOverlay::Unknown08, 0.76f, D_00338598[1], D_00338550[0] - 48.0f, func_002C5160(0xE5C));
+            func_0019D568(cScreenOverlay::Unknown08, 0.76f, D_00338598[1], D_00338550[0] - 48.0f, appText(0xE5C));
             unsigned short text[16];
-            func_0017CE38(text, func_002C5160(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Name);
+            func_0017CE38(text, appText(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Name);
             func_0019D568(cScreenOverlay::Unknown08, 0.47f, D_00338598[1], D_00338550[0] - 23.0f, text);
         } else {
-            func_0019D568(cScreenOverlay::Unknown08, 0.76f, D_00338598[1] + 65.0f, D_00338550[0] - 48.0f, func_002C5160(0xE5C));
+            func_0019D568(cScreenOverlay::Unknown08, 0.76f, D_00338598[1] + 65.0f, D_00338550[0] - 48.0f, appText(0xE5C));
             unsigned short text[16];
-            func_0017CE38(text, func_002C5160(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Name);
+            func_0017CE38(text, appText(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Name);
             func_0019D568(cScreenOverlay::Unknown08, 0.47f, D_00338598[1], D_00338550[0] - 23.0f, text);
-            func_0017CE38(text, func_002C5160(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(1)].Name);
+            func_0017CE38(text, appText(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(1)].Name);
             func_0019D568(cScreenOverlay::Unknown08, 0.47f, D_00338598[2], D_00338550[0] - 23.0f, text);
         }
     }
@@ -4025,9 +4025,9 @@ void cNextRaceOverlay::func_001C0058()
     text.func_001957D8(-1, 0);
     if (mode == 5 || mode == 3) {
         float scale = 0.92f;
-        const unsigned short* line0 = func_002C5160(0x204);
-        const unsigned short* line1 = func_002C5160(0x205);
-        const unsigned short* line2 = func_002C5160(0x206);
+        const unsigned short* line0 = appText(0x204);
+        const unsigned short* line1 = appText(0x205);
+        const unsigned short* line2 = appText(0x206);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         D_00337FE8.Colour.A *= Unknown70;
         float x = Unknown1DC + 60.0f;
@@ -4065,26 +4065,26 @@ INCLUDE_ASM("ui/overlayman", __16cUnlockedOverlayi);
 #ifdef SKIP_ASM
 cUnlockedOverlay::cUnlockedOverlay()
 {
-    D_00338268[0] = func_002C5160(0x23B);
-    D_00338268[1] = func_002C5160(0x23D);
-    D_00338268[2] = func_002C5160(0x237);
-    D_00338268[3] = func_002C5160(0x235);
-    D_00338268[4] = func_002C5160(0x233);
-    D_00338268[5] = func_002C5160(0x239);
-    D_00338268[6] = func_002C5160(0xDB3);
-    D_00338268[7] = func_002C5160(0xE1E);
-    D_00338268[8] = func_002C5160(0x22A);
-    D_00338268[9] = func_002C5160(0x23F);
-    D_00338240[0] = func_002C5160(0x23A);
-    D_00338240[1] = func_002C5160(0x23C);
-    D_00338240[2] = func_002C5160(0x236);
-    D_00338240[3] = func_002C5160(0x234);
-    D_00338240[4] = func_002C5160(0x232);
-    D_00338240[5] = func_002C5160(0x238);
-    D_00338240[6] = func_002C5160(0xDB4);
-    D_00338240[7] = func_002C5160(0xE1F);
-    D_00338240[8] = func_002C5160(0x22A);
-    D_00338240[9] = func_002C5160(0x23E);
+    D_00338268[0] = appText(0x23B);
+    D_00338268[1] = appText(0x23D);
+    D_00338268[2] = appText(0x237);
+    D_00338268[3] = appText(0x235);
+    D_00338268[4] = appText(0x233);
+    D_00338268[5] = appText(0x239);
+    D_00338268[6] = appText(0xDB3);
+    D_00338268[7] = appText(0xE1E);
+    D_00338268[8] = appText(0x22A);
+    D_00338268[9] = appText(0x23F);
+    D_00338240[0] = appText(0x23A);
+    D_00338240[1] = appText(0x23C);
+    D_00338240[2] = appText(0x236);
+    D_00338240[3] = appText(0x234);
+    D_00338240[4] = appText(0x232);
+    D_00338240[5] = appText(0x238);
+    D_00338240[6] = appText(0xDB4);
+    D_00338240[7] = appText(0xE1F);
+    D_00338240[8] = appText(0x22A);
+    D_00338240[9] = appText(0x23E);
     Unknown1D0[0] = 0x58;
     Unknown1D0[1] = 0x59;
     Unknown1D0[2] = -1;
@@ -4149,7 +4149,7 @@ void cUnlockedOverlay::func_001C0050(int arg)
     func_001AAE88();
     cResultsOverlay::Unknown38 = 0;
     cResultsOverlay::Unknown34 = 0;
-    Entries[0].Set(0, func_002C5160(0x18D));
+    Entries[0].Set(0, appText(0x18D));
     for (int i = 0; i < 16; i++) {
         D_00338510[i] = 2;
     }
@@ -4356,15 +4356,15 @@ void cHiScoreRecordOverlay::func_001C0050(int arg)
         break;
     case 7:
         part = D_0032B390.func_00163468(2, D_0032B390.Roster.Unknown31C);
-        func_0017CC80(D_0033C9C0, func_002C5160(0xEA1));
+        func_0017CC80(D_0033C9C0, appText(0xEA1));
         break;
     }
     cResultsOverlay::Unknown04 = part->Count;
     if (D_0032B390.Roster.Unknown320 != 7) {
-        func_001BFAB0(0, func_002C5160(0xE5F));
-        func_001BFAB0(1, func_002C5160(0xE5D));
-        func_001BFAB0(2, func_002C5160(0x1CD));
-        func_001BFAB0(3, func_002C5160(0xE5E));
+        func_001BFAB0(0, appText(0xE5F));
+        func_001BFAB0(1, appText(0xE5D));
+        func_001BFAB0(2, appText(0x1CD));
+        func_001BFAB0(3, appText(0xE5E));
     }
     Unknown110 = 0;
     func_001B81B8();
@@ -4445,8 +4445,8 @@ void cHiScoreRecordOverlay::func_001C0058()
                 break;
             }
             if (text[0] == 'e') {
-                float width = func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), func_002C5160(0x112), 0, 0.55f);
-                reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->text(x - width * 0.5f, y + 4.0f, 0.55f, func_002C5160(0x112));
+                float width = func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), appText(0x112), 0, 0.55f);
+                reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->text(x - width * 0.5f, y + 4.0f, 0.55f, appText(0x112));
             } else if (text[0] == 'd') {
                 func_001C0068(0x32, x - 5.0f, y + 3.0f, 1, 1.23f, 1.23f);
             } else {
@@ -4471,15 +4471,15 @@ void cHiScoreRecordOverlay::func_001C0058()
         title.func_001961F0(0.7f, 0.7f);
         title.func_00196070(132.0f, 135.0f, 370.0f, 100.0f);
         unsigned short message[0x100];
-        func_0017CE38(message, func_002C5160(0xEA0));
+        func_0017CE38(message, appText(0xEA0));
         title.func_00196088(message);
         title.func_00196218(0);
         title.func_001957D8(-1, 0);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
         D_00337FE8.Colour.A = Unknown70;
-        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08)->func_0019D868(0.65f, 300.0f, 190.0f, func_002C5160(0xE9E));
-        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08)->func_0019D868(0.65f, 300.0f, 210.0f, func_002C5160(0xE9D));
-        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08)->func_0019D868(0.65f, 300.0f, 230.0f, func_002C5160(0xE9F));
+        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08)->func_0019D868(0.65f, 300.0f, 190.0f, appText(0xE9E));
+        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08)->func_0019D868(0.65f, 300.0f, 210.0f, appText(0xE9D));
+        reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08)->func_0019D868(0.65f, 300.0f, 230.0f, appText(0xE9F));
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         D_00337FE8.Colour.A = Unknown70;
         unsigned short time[24];
@@ -4495,7 +4495,7 @@ void cHiScoreRecordOverlay::func_001C0058()
         reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04)->func_0019D868(0.9f, 400.0f, 230.0f, difference);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         D_00337FE8.Colour.A = Unknown70;
-        func_0019D770(cScreenOverlay::Unknown08, 0.7f, 320.0f, 260.0f, func_002C5160(0xE21));
+        func_0019D770(cScreenOverlay::Unknown08, 0.7f, 320.0f, 260.0f, appText(0xE21));
         if (Unknown064[0]) {
             D_00337C58->Unknown724->func_001E9458(0x13);
             D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -4510,9 +4510,9 @@ void cHiScoreRecordOverlay::func_001C0058()
     if (D_00337C58->Unknown730->Unknown1C->Unknown4F8 == 0) {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         D_00337FE8.Colour.A *= Unknown70;
-        const unsigned short* prompt = func_002C5160(0x113);
+        const unsigned short* prompt = appText(0x113);
         if (Unknown058 == 2 && Unknown05C == 13) {
-            prompt = func_002C5160(0x18D);
+            prompt = appText(0x18D);
         }
         int enabled = 1;
         func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), prompt, 0, 0.73f);
@@ -4521,8 +4521,8 @@ void cHiScoreRecordOverlay::func_001C0058()
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     D_00337FE8.Colour.A *= Unknown70;
     if (mode != 7) {
-        func_0019D770(cScreenOverlay::Unknown08, 0.7f, 320.0f, 256.0f, func_002C5160(0xE20));
-        func_0019D770(cScreenOverlay::Unknown08, 0.7f, 320.0f, 280.0f, func_002C5160(0xE21));
+        func_0019D770(cScreenOverlay::Unknown08, 0.7f, 320.0f, 256.0f, appText(0xE20));
+        func_0019D770(cScreenOverlay::Unknown08, 0.7f, 320.0f, 280.0f, appText(0xE21));
     }
 }
 #endif
@@ -4645,7 +4645,7 @@ int cHiScoreRecordOverlay::func_001B81B8()
             func_00232240(D_00343050, i);
             if (Unknown114) {
                 libc__strcpy_newlib_(Unknown064, entry->Unknown00);
-                func_0017CE38(Unknown070, func_002C5160(0x114), Unknown064);
+                func_0017CE38(Unknown070, appText(0x114), Unknown064);
             }
         } else {
             D_00338510[i] = -1;
@@ -4665,9 +4665,9 @@ int cHiScoreRecordOverlay::func_001B81B8()
         }
     }
     if (record->Unknown08->Unknown6C) {
-        func_001BFAB0(3, func_002C5160(0xE61));
+        func_001BFAB0(3, appText(0xE61));
     } else {
-        func_001BFAB0(3, func_002C5160(0xE5E));
+        func_001BFAB0(3, appText(0xE5E));
     }
     if (mode == 7) {
         func_001BFAC8(3, "");
@@ -4758,7 +4758,7 @@ void cSaveOverlay::func_001D22C8()
     tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
     unsigned short message[0x100];
     cUnknown195FF0 text;
-    func_0017CE38(message, func_002C5160(0x1C3), mActiveTitleString);
+    func_0017CE38(message, appText(0x1C3), mActiveTitleString);
     float width = func_0019DC78(font, message, 0, 1.0f);
     if (width < 200.0f) {
         width = 200.0f;
@@ -4792,9 +4792,9 @@ void cSaveOverlay::func_001D3A88()
 {
     const unsigned short* message;
     if (mpMemCard->IsRemovable()) {
-        message = func_002C5160(0x15E);
+        message = appText(0x15E);
     } else {
-        message = func_002C5160(0xDEB);
+        message = appText(0xDEB);
     }
     D_00337C58->Unknown724->func_001E9458(0x13);
     cUnknown195FF0 text;
@@ -4814,7 +4814,7 @@ INCLUDE_ASM("ui/overlayman", func_001D3AA0__12cSaveOverlay);
 void cSaveOverlay::func_001D3AA0()
 {
     func_001A9BB8(420.0f, 5);
-    func_001A9928(func_002C5160(Unknown434), 0xE, 25.0f);
+    func_001A9928(appText(Unknown434), 0xE, 25.0f);
     tARGB on(1.0f, 1.0f, 1.0f, 1.0f);
     tARGB off(0.5f, 1.0f, 1.0f, 1.0f);
     tARGB selected(1.0f, 1.0f, 0.8203125f, 0.0f);
@@ -4871,9 +4871,9 @@ void cSaveOverlay::func_001D3AA0()
         }
         y += 36.0f;
     }
-    const unsigned short* choose = func_002C5160(0x1BB);
-    const unsigned short* back = func_002C5160(0x154);
-    const unsigned short* erase = func_002C5160(0x157);
+    const unsigned short* choose = appText(0x1BB);
+    const unsigned short* back = appText(0x154);
+    const unsigned short* erase = appText(0x157);
     graphics->SetTexture(-1, 0);
     height = reinterpret_cast<tOverlayTarget*>(font)->Unknown0C + 10.0f;
     float chooseY = height + height + 288.0f;
@@ -5044,7 +5044,7 @@ void cSaveOverlay::func_001D3A90()
     graphics->func_001E9418(3);
     graphics->func_001E9338(1, 0);
     graphics->SetTexture(-1, 0);
-    font->text(640.0f * 0.06f, 480.0f * 0.04f, 1.3f, func_002C5160(Unknown434));
+    font->text(640.0f * 0.06f, 480.0f * 0.04f, 1.3f, appText(Unknown434));
     for (int i = 0; i < mpMemCard->GetMaxDevices(); i++) {
         if (i == Unknown21C) {
             graphics->func_001E9458(0xA);
@@ -5066,8 +5066,8 @@ void cSaveOverlay::func_001D3A90()
     }
     tARGB on(1.0f, 1.0f, 1.0f, 1.0f);
     tARGB off(0.5f, 1.0f, 1.0f, 1.0f);
-    const unsigned short* choose = func_002C5160(0x155);
-    const unsigned short* back = func_002C5160(0x154);
+    const unsigned short* choose = appText(0x155);
+    const unsigned short* back = appText(0x154);
     float x = 512.0f;
     float height = reinterpret_cast<tOverlayTarget*>(font)->Unknown0C + 4.0f;
     float backY = height * 3.0f + 288.0f;
@@ -5285,7 +5285,7 @@ void cPointDistributionOverlay::func_001A88F8()
             }
             if ((buttons & 0x800) && !D_0032B390.func_00164368(D_0032B390.func_00166580(0))) {
                 Unknown430 = 1;
-                func_001AA090(func_002C5160(0x1C1), 0, func_002C5160(0x1D6), func_002C5160(0x188), func_002C5160(0x154));
+                func_001AA090(appText(0x1C1), 0, appText(0x1D6), appText(0x188), appText(0x154));
             }
         }
     }
@@ -5408,7 +5408,7 @@ void cSelectNextVenueOverlay::func_001C0050(int arg)
         }
     }
     func_0017CCB8(Unknown474[Unknown438 - 2], "");
-    func_0017CC80(Unknown474[Unknown438 - 1], func_002C5160(0x18F));
+    func_0017CC80(Unknown474[Unknown438 - 1], appText(0x18F));
     Unknown564 -= width * 0.5f;
 }
 #endif
@@ -5470,9 +5470,9 @@ void cSelectNextVenueOverlay::func_001A88F8()
         if ((buttons & 0x800) && Unknown558 == Unknown438 - 1) {
             if (D_0032B390.func_00161928()) {
                 Unknown430 = 1;
-                func_001AA090(func_002C5160(0x1BC), 0, func_002C5160(0x1D6), func_002C5160(0x188), func_002C5160(0x154));
+                func_001AA090(appText(0x1BC), 0, appText(0x1D6), appText(0x188), appText(0x154));
             } else {
-                func_001AA090(func_002C5160(0x146), 0, func_002C5160(0x1D6), 0, func_002C5160(0x188));
+                func_001AA090(appText(0x146), 0, appText(0x1D6), 0, appText(0x188));
             }
         } else if ((buttons & 0x800) && Unknown558 < Unknown438 - 2 && Unknown4B0[Unknown558]) {
             D_0032B390.Unknown3814 = Unknown440[Unknown558];
@@ -5518,7 +5518,7 @@ void cSelectNextVenueOverlay::func_001C0058()
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     D_00337FE8.Colour.A *= Unknown70;
     top += 7.0f;
-    func_0019D568(Unknown08, 1.0f, 116.0f, top, func_002C5160(0xE4E));
+    func_0019D568(Unknown08, 1.0f, 116.0f, top, appText(0xE4E));
     cUnknown195FF0 text;
     text.func_00196028(reinterpret_cast<tFE3DFont*>(Unknown08));
     text.func_00195EE8();
@@ -5529,17 +5529,17 @@ void cSelectNextVenueOverlay::func_001C0058()
     int mode = D_0032B390.Unknown3818;
     unsigned short message[200];
     if (mode == 4) {
-        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xEA9), func_002C5160(0xE77));
+        func_0017CE70(message, "%s %s %s", appText(0xE76), appText(0xEA9), appText(0xE77));
     } else if (mode == 5) {
-        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xEAA), func_002C5160(0xE77));
+        func_0017CE70(message, "%s %s %s", appText(0xE76), appText(0xEAA), appText(0xE77));
     } else if (mode == 1) {
-        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xE7B), func_002C5160(0xE77));
+        func_0017CE70(message, "%s %s %s", appText(0xE76), appText(0xE7B), appText(0xE77));
     } else if (mode == 2) {
-        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xEAB), func_002C5160(0xE77));
+        func_0017CE70(message, "%s %s %s", appText(0xE76), appText(0xEAB), appText(0xE77));
     } else if (mode == 3) {
-        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xEAC), func_002C5160(0xE77));
+        func_0017CE70(message, "%s %s %s", appText(0xE76), appText(0xEAC), appText(0xE77));
     } else {
-        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xEAD), func_002C5160(0xE77));
+        func_0017CE70(message, "%s %s %s", appText(0xE76), appText(0xEAD), appText(0xE77));
     }
     text.func_00196088(message);
     text.func_001957D8(-1, 0);
@@ -5549,26 +5549,26 @@ void cSelectNextVenueOverlay::func_001C0058()
     if (Unknown558 < Unknown43C && unlocked[Unknown558]) {
         func_001C0068(Unknown4EC[Unknown558], 116.0f, y, 0, 1.0f, 1.0f);
     }
-    const unsigned short* prompt = func_002C5160(0x1D7);
+    const unsigned short* prompt = appText(0x1D7);
     int enabled = 1;
-    func_001AA630(2, 600.0f - func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), func_002C5160(0x1D7), 0, 0.73f), 430.0f, 0, 0.73f, &prompt, 1, -1, 0x73, 1, 0, &enabled);
+    func_001AA630(2, 600.0f - func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), appText(0x1D7), 0, 0.73f), 430.0f, 0, 0.73f, &prompt, 1, -1, 0x73, 1, 0, &enabled);
     if (mode == 4 || mode == 5) {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        func_0019D568(Unknown04, 0.9f, 450.0f, 148.0f, func_002C5160(0x156));
+        func_0019D568(Unknown04, 0.9f, 450.0f, 148.0f, appText(0x156));
         for (int i = 0; i < Unknown43C; i++) {
             unsigned short medal[16];
             switch (D_0032B390.func_00163E28(D_0032B390.Unknown3818, Unknown440[i])) {
             case 0:
-                func_0017CC80(medal, func_002C5160(0x12F));
+                func_0017CC80(medal, appText(0x12F));
                 break;
             case 1:
-                func_0017CC80(medal, func_002C5160(0x135));
+                func_0017CC80(medal, appText(0x135));
                 break;
             case 2:
-                func_0017CC80(medal, func_002C5160(0x12C));
+                func_0017CC80(medal, appText(0x12C));
                 break;
             default:
-                func_0017CC80(medal, func_002C5160(0x132));
+                func_0017CC80(medal, appText(0x132));
                 break;
             }
             D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -5594,11 +5594,11 @@ INCLUDE_ASM("ui/overlayman", func_001C0050__23cSelectNextEventOverlayi);
 void cSelectNextEventOverlay::func_001C0050(int arg)
 {
     cBackdropOverlay::func_001C0050(arg);
-    Unknown438[0] = func_002C5160(0x19B);
-    Unknown438[1] = func_002C5160(0x1C9);
-    Unknown438[2] = func_002C5160(0xC7A);
-    Unknown438[3] = func_002C5160(0x1C8);
-    Unknown438[4] = func_002C5160(0x18F);
+    Unknown438[0] = appText(0x19B);
+    Unknown438[1] = appText(0x1C9);
+    Unknown438[2] = appText(0xC7A);
+    Unknown438[3] = appText(0x1C8);
+    Unknown438[4] = appText(0x18F);
     int mode = D_0032B390.Roster.Unknown320;
     Unknown44C[0] = 1;
     Unknown44C[1] = 1;
@@ -5711,15 +5711,15 @@ void cSelectNextEventOverlay::func_001A88F8()
                 break;
             case 3:
                 func_001A8668();
-                func_001AA090(func_002C5160(0x169), 0, func_002C5160(0x1D6), 0, func_002C5160(0x188));
+                func_001AA090(appText(0x169), 0, appText(0x1D6), 0, appText(0x188));
                 break;
             case 4:
                 func_001A8668();
                 if (D_0032B390.func_00161928()) {
                     Unknown430 = 1;
-                    func_001AA090(func_002C5160(0x1BC), 0, func_002C5160(0x1D6), func_002C5160(0x188), func_002C5160(0x154));
+                    func_001AA090(appText(0x1BC), 0, appText(0x1D6), appText(0x188), appText(0x154));
                 } else {
-                    func_001AA090(func_002C5160(0x146), 0, func_002C5160(0x1D6), 0, func_002C5160(0x188));
+                    func_001AA090(appText(0x146), 0, appText(0x1D6), 0, appText(0x188));
                 }
                 break;
             }
@@ -5766,7 +5766,7 @@ void cSelectNextEventOverlay::func_001C0058()
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     D_00337FE8.Colour.A *= Unknown70;
     top += 7.0f;
-    func_0019D568(Unknown08, 1.0f, 116.0f, top, func_002C5160(0xE49));
+    func_0019D568(Unknown08, 1.0f, 116.0f, top, appText(0xE49));
     cUnknown195FF0 text;
     text.func_00196028(reinterpret_cast<tFE3DFont*>(Unknown08));
     text.func_00195EE8();
@@ -5777,17 +5777,17 @@ void cSelectNextEventOverlay::func_001C0058()
     unsigned short message[200];
     int mode = D_0032B390.Roster.Unknown320;
     if (mode == 4 || mode == 5) {
-        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xE79), func_002C5160(0xE78));
+        func_0017CE70(message, "%s %s %s", appText(0xE76), appText(0xE79), appText(0xE78));
     } else if (mode == 1) {
-        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xE7B), func_002C5160(0xE78));
+        func_0017CE70(message, "%s %s %s", appText(0xE76), appText(0xE7B), appText(0xE78));
     } else {
-        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xE7A), func_002C5160(0xE78));
+        func_0017CE70(message, "%s %s %s", appText(0xE76), appText(0xE7A), appText(0xE78));
     }
     text.func_00196088(message);
     text.func_001957D8(-1, 0);
-    const unsigned short* prompt = func_002C5160(0x1D7);
+    const unsigned short* prompt = appText(0x1D7);
     int enabled = 1;
-    float x = 600.0f - func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), func_002C5160(0x1D7), 0, 0.73f);
+    float x = 600.0f - func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), appText(0x1D7), 0, 0.73f);
     if (Unknown464) {
         func_001AA630(2, x, 350.0f, 0, 0.73f, &prompt, 1, -1, 0x73, 1, 0, &enabled);
     }
@@ -5862,23 +5862,23 @@ void cHelpRaceOverlay::func_001C0058()
     }
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     D_00337FE8.Colour.A = Unknown70;
-    func_0019D770(cScreenOverlay::Unknown08, 0.91f, 320.0f, 105.0f, func_002C5160(0xEBD));
+    func_0019D770(cScreenOverlay::Unknown08, 0.91f, 320.0f, 105.0f, appText(0xEBD));
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     D_00337FE8.Colour.A = Unknown70;
-    func_0019D568(cScreenOverlay::Unknown04, 0.9f, left, 170.0f, func_002C5160(0xDED));
-    func_0019D568(cScreenOverlay::Unknown04, 0.9f, left, 220.0f, func_002C5160(0xDEE));
-    func_0019D568(cScreenOverlay::Unknown04, 0.9f, left, 270.0f, func_002C5160(0xDEF));
-    float width = func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), func_002C5160(0xDEF), 0, 0.9f);
-    func_0019D568(cScreenOverlay::Unknown04, 0.9f, left + width + 44.0f, 270.0f, func_002C5160(0xDF0));
-    func_0019D568(cScreenOverlay::Unknown04, 0.9f, left, 320.0f, func_002C5160(0xDF1));
-    float lastWidth = func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), func_002C5160(0xDF1), 0, 0.9f);
+    func_0019D568(cScreenOverlay::Unknown04, 0.9f, left, 170.0f, appText(0xDED));
+    func_0019D568(cScreenOverlay::Unknown04, 0.9f, left, 220.0f, appText(0xDEE));
+    func_0019D568(cScreenOverlay::Unknown04, 0.9f, left, 270.0f, appText(0xDEF));
+    float width = func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), appText(0xDEF), 0, 0.9f);
+    func_0019D568(cScreenOverlay::Unknown04, 0.9f, left + width + 44.0f, 270.0f, appText(0xDF0));
+    func_0019D568(cScreenOverlay::Unknown04, 0.9f, left, 320.0f, appText(0xDF1));
+    float lastWidth = func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), appText(0xDF1), 0, 0.9f);
     D_00337C58->Unknown724->SetTexture(-1, 0);
     D_00337FE8.func_0019B108(left - 18.0f, 175.0f, 7.0f, 7.0f);
     D_00337FE8.func_0019B108(left - 18.0f, 225.0f, 7.0f, 7.0f);
     D_00337FE8.func_0019B108(left - 18.0f, 275.0f, 7.0f, 7.0f);
     D_00337FE8.func_0019B108(left - 18.0f, 325.0f, 7.0f, 7.0f);
     float bottom = (Unknown2C + 480.0f) * 0.5f - 40.0f;
-    const unsigned short* prompt = func_002C5160(0x155);
+    const unsigned short* prompt = appText(0x155);
     int enabled = 1;
     func_001AA630(3, 600.0f, bottom, 0, 0.73f, &prompt, 1, 0, 0x74, 1, 1, &enabled);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));

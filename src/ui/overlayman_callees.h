@@ -43,8 +43,8 @@ float func_00250D60(float angle); // a sine or cosine (range reduction by 1/pi)
 
 const unsigned short* func_002C5160(cUnknownTextTable* table, int id); // the text of a string id
 unsigned short* func_0017CC80(unsigned short* dest, const unsigned short* src); // copies a 16-bit string, returns dest
-// Descriptive helper (an overload of ours): the same from the application's table.
-inline const unsigned short* func_002C5160(int id)
+// Descriptive name: appText. The text of a string id from the application's table.
+inline const unsigned short* appText(int id)
 {
     return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id);
 }
