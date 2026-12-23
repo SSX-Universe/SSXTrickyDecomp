@@ -433,7 +433,8 @@ public:
     unsigned short func_001635B0();
     // Descriptive name: the roster. Retail forms the address of the object first and adds 0x27DC to it.
     tAIUnknownRoster* getRoster() { return &Roster; }
-    // Descriptive name: the results. Retail forms this address first and indexes from it (func_001B0998 of cRaceResultsOverlay).
+    // Descriptive name: the results. Retail forms this address first and indexes from it (func_001B0998 of cRaceResultsOverlay:
+    // 96.9% when it is written in place).
     tAIUnknown3264* getResults() { return &Unknown3264; }
     void func_00163358();
     void func_00164FC0();
