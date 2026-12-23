@@ -34,8 +34,9 @@ struct THREAD {
     /* 0x14 */ int Unknown14;
     /* 0x18 */ int Unknown18;
 };
-// Records the calling thread as the main thread, at priority 100.
-void THREAD_init(void);
+// Records the calling thread as the main thread, at priority 100. The argument is unused; it's known from bxInit,
+// which passes 0.
+void THREAD_init(int);
 // Descriptive name: THREAD_create (SSX 3 leaves it unnamed).
 // Creates and starts a thread running entry, with a null argument or with arg. A stackSize of 0 means 0x2000 bytes.
 // Returns the kernel's thread id, or 0 if it wasn't created.

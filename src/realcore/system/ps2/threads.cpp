@@ -33,7 +33,7 @@ int func_002CEE88(void)
 
 INCLUDE_ASM("realcore/system/ps2/threads", THREAD_init);
 #ifdef SKIP_ASM
-void THREAD_init(void)
+void THREAD_init(int)
 {
     D_003BBB30 = GetThreadId();
     ChangeThreadPriority(D_003BBB30, 100);
