@@ -116,10 +116,36 @@ Not moved yet, and why:
 - The Sony SDK's and the C++ runtime's units, whose code stays asm.
 - The unnamed pieces that more than one unit could own.
 
+## .rodata in C++ (stage A, 2026-12-24)
+
+**What can't move in stage A.** The matching build compiles a unit's `INCLUDE_ASM` lines, not the C++ under
+`SKIP_ASM`, so the constants the compiler makes itself (string literals, float constants, jump tables, the initial
+values of local arrays and structs, vtables) only exist in `obj/current`. SSX 3 is the same: `INCLUDE_RODATA` supplies
+them until the unit links its compiled object (stage B, `config/linked_cxx.txt`). So a unit whose functions all match
+still keeps them in asm. Several of the biggest `INCLUDE_RODATA` symbols are of this kind: the local arrays of
+`cPrewindControl::func_001055F0` (`D_0035FED0`), `cAirMotion::resolve` (`D_003625C8`) and `cAIUnknown32ECF0`'s
+constructor (`D_0037AB50`).
+
+**What can.** A named `const` table, one the C++ declares `extern` and reads. Define it outside `SKIP_ASM`, in place
+of its `INCLUDE_RODATA` line (GCC emits variables and file-scope asm in source order), with `extern const`, below the
+functions that read it where possible so that GCC doesn't fold its values into them. A table that `.data` or
+`.rodata` disagree on is the sign of a missing `const` (`const char* const x[]` for a pointer table).
+
+- **The symbol often holds more than the table**: strings nothing labels follow it. Add a label at the table's end
+  (rounded to 8) in `config/us/rodata_labels.txt` and `INCLUDE_RODATA` the rest.
+- **A table used by one function** is moved by splat into that function's asm file. To define it in C++, give it
+  `force_not_migration:True` in `symbol_addrs.txt` (tu_00168720's eight tables).
+- `INCLUDE_ASM` and `INCLUDE_RODATA` now use `.pushsection`/`.popsection`. GCC writes no section directive between
+  two variables, so a definition after an asm block that left `.text` current landed in `.text`.
+
+`_Unknown/tu_00168720` took 10,624 bytes of an unnamed piece this way (the race opening tables, in
+`tu_00168720_data.inc`), which is what moved the Data bar. The other tables defined were already in owned pieces.
+
 ## Next
 
 - **The remaining pieces** above.
 - **`.sbss`/`.bss`** stay unsplit. Every variable is defined in C++ in the end.
+- **More tables in unnamed `.rodata` pieces** (`D_0037ED20`-`D_0037ED28`, `D_0039E468`): find the owner first.
 - **Stage B**: a unit whose functions all match links its compiled object instead of the asm. This is SSX 3's
   `config/linked_cxx.txt` and `place_linked_cxx_sections()`. It's where compiler-made strings, floats and jump
   tables, the vtables and the type info are checked in the real link.
