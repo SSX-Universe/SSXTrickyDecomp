@@ -176,7 +176,6 @@ void cFirstLoad::unknownSlot9()
 
 INCLUDE_ASM("main/loadmodules", unknownSlot10__10cFirstLoad);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 int cFirstLoad::unknownSlot10()
 {
     if (ASYNCFILE_getstatus(Unknown08) == 1) {

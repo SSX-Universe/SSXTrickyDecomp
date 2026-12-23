@@ -569,16 +569,37 @@ public:
 
 // Two RTTI classes a cAI holds (their code is in other units): an asynchronous big-file loader (0x14 bytes,
 // vtable pointer last) and the wipe-out recovery control (0x3D4 bytes: a vtable pointer at 4 and twelve slots).
+struct tBigFileRequest;
 class cAsyncBigFile {
 public:
     cAsyncBigFile();
     virtual ~cAsyncBigFile();
-    virtual void func_0023BE90();
+    virtual void func_0023BE90(const char* path, int flags);
     virtual void func_0023BEA0();
     virtual void func_0023BE98();
     virtual void func_0023BEA8();
+    virtual int func_0023D080();
+    virtual void func_0023C088();
+    virtual void func_0023C190(char* dest, const char* path);
+    virtual int func_0023C010(const char* path, int flags);
+    virtual void func_0023C050(tBigFileRequest* request);
+    virtual void func_0023C8D0();
+    virtual bool func_0023C370(int index);
+    virtual void func_0023C398();
+    virtual void func_0023C5C0();
+    virtual int func_0023C1D0();
+    int func_0023C7C8(int index);
+    void func_0023D040();
+    void func_0023D050();
+    int func_0023D058();
+    void func_0023D060();
+    void func_0023D070();
+    int func_0023D078();
 
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
 };
 class cWipeOutRecoverControl {
 public:

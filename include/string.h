@@ -9,6 +9,7 @@ extern "C" {
 int stricmp_(const char* a, const char* b);
 char* func_002FD7F0(const char* haystack, const char* needle); // strstr
 int libc__strcmp(const char* a, const char* b);
+char* libc__strcat(char* dest, const char* src);
 char* libc__strcpy_newlib_(char* dest, const char* src);
 void MEM_copy(void* dest, const void* src, unsigned int size); // EA realcore (memcopy), used as memcpy
 char* strncpy(char* dest, const char* src, unsigned int size);
