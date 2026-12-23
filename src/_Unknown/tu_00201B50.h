@@ -38,7 +38,11 @@ class cBdrLoad {
 public:
     cBdrLoad() { Unknown00 = 0; }
     virtual ~cBdrLoad();
+    void func_002010C8(cBoarder* rider, int arg);
     void func_00201138(tBdrLoadSlot* slot); // gives the loaded data to the rider
+    // Loads the files that flags asks for now, gives them to the rider and frees them. It is among this class's functions,
+    // before cAsyncBdrLoad's, and uses its object only to call func_00201138.
+    void func_00201790(cBoarder* rider, int arg, tUnknown201A98 flags);
 
     /* 0x00 */ int Unknown00;
     /* 0x04 */ // vtable pointer
