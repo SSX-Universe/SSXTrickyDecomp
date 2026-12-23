@@ -19,8 +19,8 @@ Fetching rather than committing keeps this repository from redistributing GPL
 binaries with no source and no notice, which is what it did before.
 
 This compiler builds the matching build: every C and C++ unit, whose functions are still retail asm there
-(`INCLUDE_ASM`), assembled with binutils. It also compiles the decompiled code of `lib/spch`. The game's decompiled code has
-a compiler of its own:
+(`INCLUDE_ASM`), assembled with binutils. The decompiled code of the game and of EA's
+libraries has compilers of its own:
 
 ## The compiler of the game's code
 
@@ -72,7 +72,35 @@ Without them or a working Wine, `./configure.py --objects` warns and says why, a
 ./configure.py -c && ninja      # ends with "out/SLUS_203.26: OK"
 ```
 
-## The compiler of EA's libraries
+## The compiler of EA's speech library
+
+`ee-990721/` is ee-gcc 2.9-ee-990721, a native Linux package that needs no Wine. It fits `lib/spch`; the
+evidence is in `doc/evidence/spch_990721.md`. Only the decompiled code of those units uses it (the `--objects` build),
+with the `as` of the same package and without `tools/ee_as_hazards.py`. The matching build and its link never do.
+
+It isn't in the repository and must not be committed; the licence is the game compiler's. Nothing downloads it for you.
+It comes from the same compiler store of decomp.me:
+
+- <https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-990721.tar.xz>, 2,171,180 bytes
+- sha256 `ad2ea68afff2be25d21a1d51a75e8a0eea8f259018e6580622355cd01b95676b`
+
+Check the sum, then unpack it in the main checkout with
+`mkdir tools/cc/ee-990721 && tar -C tools/cc/ee-990721 -xf ee-gcc2.9-990721.tar.xz`, so that
+`tools/cc/ee-990721/bin/ee-gcc` exists, and link that folder into each worktree. The files the match counts were measured
+with:
+
+| File | sha256 |
+|---|---|
+| `bin/ee-gcc` | `b0ab3ba80dfb799248a4eaa0f582ed113e826978a63fddc7648fb678ac7f59fc` |
+| `ee/bin/as` | `5340c5a48e25d929bdad744d852832ced68055e7546bbe38eedc0e3c754ab0ce` |
+| `lib/gcc-lib/ee/2.9-ee-990721/cc1` | `eb286f7b3d4e4baf214555e191d3a1d912e1005c6e84d3f3f8cdddb6907636c4` |
+| `lib/gcc-lib/ee/2.9-ee-990721/cc1plus` | `eb695a2c6b5b0849e0512b050d9371da4c3644044ab8d3de5ccde4f062846c03` |
+| `lib/gcc-lib/ee/2.9-ee-990721/cpp` | `6d7fd611a9d5eb1104559f7b5372b2f79b714a729bb8db3b0f433899ec6760de` |
+
+Without it `./configure.py --objects` warns, and in that build the `lib/spch` units fail with "ee-gcc 2.9-ee-990721 not
+found". `ninja -k 0` builds the rest, and the matching build still works.
+
+## The compiler of EA's other libraries
 
 `eegcc-2.95.3-V1.14/` is SN Systems' ee-gcc 2.95.3, build 1.14 (ProDG), a Windows program. EA's `realcore`, `mem`, `shape`
 and `snd` libraries were built with it: their functions save `$31` with `sq`, which no native compiler here does. Only the
@@ -114,8 +142,8 @@ We have been able to recover important compiler flags (for at least C) from a ma
 | Test                    | `-g -O2 -fno-edge-lcm`                   | Close to release flags but with -g (debug info) and no fp-omission |
 | Release (and ReleaseCD) | `-O2 -fno-edge-lcm -fomit-frame-pointer` | Adds fp-omission.                                                  |
 
-These are SSX OG's flags. `-fno-edge-lcm` doesn't fit Tricky's game code (measured: +119/-2 matches without it). Of the
-decompiled code only EA's speech library (`lib/spch`) is compiled with that flag, by 2.9-991111-01. See "Compiler flags" in `doc/decomp_workflow.md`.
+These are SSX OG's flags. `-fno-edge-lcm` doesn't fit Tricky's game code (measured: +119/-2 matches without it), nor the
+decompiled code of EA's libraries. See "Compiler flags" in `doc/decomp_workflow.md`.
 
 `-fno-exceptions` is no longer a guess: without it, gcc 2.9 emits a
 `_GLOBAL_$F$<translation unit>` frame-registration entry into `.data` for every

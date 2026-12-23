@@ -82,12 +82,13 @@ COMMON_CXXFLAGS = "-fno-exceptions -fno-rtti"
 RTTI_CXXFLAGS = "-frtti"
 
 # How the decompiled code (the -DSKIP_ASM objects) of EA's libraries is built, by unit path: the first group with a
-# prefix of the unit's path wins. compiler "sn" is SN Systems' ee-gcc 2.95.3 (Wine), "ee" the game's own. The flags
-# replace LIBRARY_CFLAGS. Everything else is built like the game. Measured per group: doc/decomp_workflow.md.
+# prefix of the unit's path wins. compiler "sn" is SN Systems' ee-gcc 2.95.3 (Wine), "ee990721" ee-gcc 2.9-ee-990721
+# with its own `as`, which needs no EE_AS_HAZARDS. The flags replace LIBRARY_CFLAGS. Everything else is built like the
+# game. Measured per group: doc/decomp_workflow.md.
 LIBRARY_GROUPS = [
-    {   # speech
+    {   # speech: the evidence for this compiler is in doc/evidence/spch_990721.md
         "units": ("lib/spch/",),
-        "compiler": "ee", "cflags": "-fno-edge-lcm", "loop_padding": False,
+        "compiler": "ee990721", "cflags": "",
     },
     {   # files, memory, system and shapes
         "units": ("realcore/", "mem/", "shape/", "_Unknown/tu_002C2088", "_Unknown/tu_002C34D8", "_Unknown/tu_002C3730",
@@ -127,6 +128,11 @@ WINE_ENV = {"WINEPREFIX": WINE_PREFIX, "WINEDEBUG": "-all", "WINEDLLOVERRIDES": 
 WINE_DIRS = ["/usr/lib/wine", "/usr/lib/x86_64-linux-gnu/wine", "/usr/lib/i386-linux-gnu/wine", "/usr/lib64/wine",
              "/usr/local/bin", "/opt/wine-stable/bin", "/opt/wine-staging/bin", "/opt/wine-devel/bin"]
 SN_FLAGS = f"-c {COMMON_INCLUDES} -B{SN_DIR}/lib/gcc-lib/ee/2.95.3/ {COMMON_CFLAGS}"
+
+# The speech library's compiler, a native Linux package that needs no Wine. See tools/cc/README.md for how to install it.
+EE_990721_DIR = f"{TOOLS_DIR}/cc/ee-990721"
+EE_990721_MISSING = "ee-gcc 2.9-ee-990721 not found: needed only for lib/spch, see tools/cc/README.md"
+EE_990721_FLAGS = f"-c {COMMON_INCLUDES} -B{EE_990721_DIR}/lib/gcc-lib/ee/2.9-ee-990721/ {COMMON_CFLAGS}"
 
 COMPILE_C_RULE = f"{CC_DIR}/bin/ee-gcc -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} $in"
 COMPILE_CXX_RULE = f"{CC_DIR}/bin/ee-gcc -xc++ -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} {COMMON_CXXFLAGS} $in"
@@ -206,11 +212,13 @@ def current_build(entry: LinkerEntry, language: str) -> dict:
                 "variables": {"unitflags": unit_cflags(entry, "" if library else RTTI_CXXFLAGS)}}
     if group is None:
         return {"task": f"{language}_ee_as", "extra_flags": unit_cflags(entry, "-DSKIP_ASM")}
+    if group["compiler"] == "ee990721":
+        return {"task": f"{language}_990721", "extra_flags": f"{group['cflags']} -DSKIP_ASM".strip()}
     variables = {} if group["loop_padding"] else {"hazardflags": "--no-loop-padding"}
     if "asflags" in group:
         variables["asflags"] = group["asflags"]
     return {
-        "task": f"{language}_{'sn_' if group['compiler'] == 'sn' else ''}ee_as",
+        "task": f"{language}_sn_ee_as",
         "extra_flags": f"{group['cflags']} -DSKIP_ASM".strip(),
         "variables": variables,
     }
@@ -317,6 +325,11 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         unbuildable |= {"cc_sn_ee_as", "cpp_sn_ee_as"}
     if not game_cc1plus:
         unbuildable.add("cpp_991111b")
+    has_990721 = os.path.isfile(f"{EE_990721_DIR}/bin/ee-gcc")
+    if not has_990721:
+        unbuildable |= {"cc_990721", "cpp_990721"}
+        if dual_objects:
+            print(f"warning: {EE_990721_MISSING}")
 
     def build(
         object_paths: Union[Path, List[Path]],
@@ -499,6 +512,19 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         command=no_sn if not sn_gcc else f"{sn_gcc} -xc++ {SN_FLAGS} {COMMON_CXXFLAGS} $in $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
         **headers,
     )
+
+    # And with ee-gcc 2.9-ee-990721 and the assembler of the same package, for the speech library.
+    no_990721 = f"echo '{EE_990721_MISSING}' && false"
+    as_990721 = f"{EE_990721_DIR}/ee/bin/as -G0 -O2 -mabi=eabi -o $out $out.s"
+    for language, flags in (("cc", ""), ("cpp", f"-xc++ {COMMON_CXXFLAGS} ")):
+        ninja.rule(
+            f"{language}_990721",
+            description=f"{language} (990721) $in",
+            command=no_990721 if not has_990721 else
+                    f"{EE_990721_DIR}/bin/ee-gcc {flags}{EE_990721_FLAGS} $in $cflags {write_headers} -S -o $out.s && "
+                    f"{as_990721} && {strip}",
+            **headers,
+        )
 
     ninja.rule(
         "ld",

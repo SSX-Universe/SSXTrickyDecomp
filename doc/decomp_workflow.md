@@ -65,7 +65,8 @@ Game code (`.cpp` units outside `LIBRARY_GROUPS`) needs no emulation. `configure
 `cpp`, compiles it with 991111b's `cc1plus` under Wine and assembles it with 991111's native `as`, which writes the same nops
 between coprocessor instructions as retail's (`doc/evidence/game_compiler.md`).
 
-The rest, EA's libraries, is assembled with the `as` of `ee-991111-01`. That one leaves out those nops, and its compiler writes
+`lib/spch` needs none either: its compiler, 990721, comes with an `as` that fits. The rest of EA's libraries is assembled
+with the `as` of `ee-991111-01`. That one leaves out those nops, and its compiler writes
 two nops before `div.s` that retail doesn't have. `configure.py` compiles these units to assembly, runs
 `tools/ee_as_hazards.py` on it and then assembles it. The script applies three rules, with no exceptions per function:
 
@@ -75,7 +76,7 @@ two nops before `div.s` that retail doesn't have. `configure.py` compiles these 
 
 Retail follows them everywhere except in three EA library functions, which leave out 35 of the nops after `mtc1`/`mfc1`:
 `func_002CF7E0` (32), `func_002E3A5C` (2) and `DTSENC_decimatelfe` (1). No game function breaks a rule. A fourth step, for
-the sound and speech libraries only, keeps `as` from padding short loops; see "Compiler flags". It is chosen per library,
+the sound library only, keeps `as` from padding short loops; see "Compiler flags". It is chosen per library,
 from the counts in retail, never per function. These rules reproduce retail's instructions, not how its assembler worked.
 
 The script's header gives the retail counts for each rule. In any unit: never write source that tries to produce these nops,
@@ -329,7 +330,7 @@ table: every C and C++ unit goes through ee-gcc 2.9-991111-01 and binutils, and 
 |---|---|---|---|
 | the game's decompiled C++ (the `-DSKIP_ASM` objects) | ee-gcc 2.9-ee-991111b, assembled with 991111's `as` | `-frtti` | padded |
 | the game in the matching build and in `obj/target` | ee-gcc 2.9-ee-991111-01 | `-fno-rtti` | as in the asm |
-| `lib/spch` | ee-gcc 2.9-ee-991111-01 | `-fno-edge-lcm` | not padded |
+| `lib/spch` | ee-gcc 2.9-ee-990721, with its own `as` | none | not padded |
 | `realcore`, `mem`, `shape` | SN ee-gcc 2.95.3 v1.14 | `-G8 -fno-strength-reduce -funsigned-char` | padded |
 | `snd` | SN ee-gcc 2.95.3 v1.14 | none | not padded |
 
@@ -339,6 +340,8 @@ A `.c` unit of the game (there is none) would still be built with 991111-01. The
 
 `_Unknown` units inside the library range are in the group of the code around them. How each was measured (2026-12-23):
 
+- **`lib/spch`**: ee-gcc 2.9-ee-990721 matches 92 of its 103 decompiled functions; 991111-01 matches 81, all among the
+  92. Of the builds tried only 990721 agrees with retail in the other traits too: `doc/evidence/spch_990721.md`.
 - **Compiler**: a function that saves `$31` with `sq` comes from SN's compiler, one that uses `sd` from ee-gcc 2.9. No
   other compiler tried gives `sq` and does better: SN 2.95.3 v1.36 saves with `sd`, SN 2.95.2 v2.73a ties v1.14 or is one
   function behind.
@@ -350,11 +353,11 @@ A `.c` unit of the game (there is none) would still be built with 991111-01. The
   functions written as a test match with `-G4`, `-G8` and `-G16` and none with `-G0` or `-G2`; retail keeps those libraries'
   strings of 7 and 8 bytes in `.sdata` and those of 9 and more in `.rodata`, which leaves 8.
 - **Short loops** (fewer than six instructions), padded with nops / not padded in retail: `snd` 1 / 52, `lib/spch` 0 / 12, the
-  other EA libraries 72 / 5. Our `as` always pads, so for `snd` and `lib/spch` `tools/ee_as_hazards.py --no-loop-padding`
+  other EA libraries 72 / 5. The `as` of 991111-01 always pads, so for `snd` `tools/ee_as_hazards.py --no-loop-padding`
   hides from it that the branches go backward. That reproduces retail's instructions, but it isn't how retail's assembler
-  worked. The setting belongs to the group in the table, never to a function. The assembler of the library units is always
-  the one in `ee-991111-01`.
-- **`-fno-edge-lcm`**: `lib/spch` matches 74 of 103 decompiled functions with it, 62 without. In the game it loses 119.
+  worked. The setting belongs to the group in the table, never to a function. The assembler of the library units is
+  the one in `ee-991111-01`, except for `lib/spch`.
+- **`-fno-edge-lcm`**: no group uses it. In the game it loses 119 matches, and 990721 doesn't have it.
   `util/huffread` and `util/huffwrite` are EA code but match with the game's compiler and flags (9 of 12; 1 with SN's).
 
 SN's compiler orders the arms of some `if`s differently, so a library function written for ee-gcc 2.9 may need its
