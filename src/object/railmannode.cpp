@@ -13,6 +13,7 @@
 #include "render/ps2graphicsman.h"
 #include "object/scriptnode.h"
 #include "_Unknown/tu_00198810.h"
+#include "_Unknown/tu_00257DC0.h"
 #include "intersect/worldsphtree.h"
 #include "sound/bxaudio.h"
 #include "main/loadmodules.h"
@@ -30,9 +31,6 @@ void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRen
 void func_001CE140(tLightMats* lights, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
                    const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2,
                    const t4Vector* colour2);
-// How deep a shape is in the terrain and in the instances, and where it touches.
-float func_0025AFF8(cObjUnknown346488* table, cWorldSphTree* shape, tCollideInfo* hit, int arg);
-float func_0025B878(cObjUnknown346488* table, cWorldSphTree* shape, tCollideInfo* hit);
 void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 #endif
 
@@ -159,22 +157,22 @@ INCLUDE_ASM("object/railmannode", func_0013EDA8__11cRollerNode);
 // cRollerModifier::collide).
 void cRollerNode::func_0013EDA8()
 {
-    tCollideInfo hit;
+    tIntersectInfo hit;
     cWorldSphTree shape(&Unknown150, true);
     float overlap = func_0025AFF8(&D_00346488, &shape, &hit, 0);
     if (overlap > 0.0f) {
-        t4Vector offset = pushOffset(overlap, hit.Reflect);
+        t4Vector offset = pushOffset(overlap, hit.Inorm);
         func_0013ED30(offset);
         setL((29.0f / 30.0f) * getL());
         setV((29.0f / 30.0f) * getV());
-        if (pointVelocity(hit.Direct) * hit.Reflect < 0.0f) {
+        if (pointVelocity(hit.Ipos) * hit.Inorm < 0.0f) {
             float speed = ~Vel;
             float elastic = ContactElastic;
             float friction = ContactFriction;
             if (speed < StopContactSpeed) {
                 elastic = 0.0f;
             }
-            func_00153EE8(elastic, friction, hit.Direct, hit.Reflect);
+            func_00153EE8(elastic, friction, hit.Ipos, hit.Inorm);
             HitFrequency += 1.0f / 60.0f;
             if (Life > 5.0f) {
                 Life = 10.0f;
@@ -182,16 +180,16 @@ void cRollerNode::func_0013EDA8()
         }
     }
     {
-        tCollideInfo hit;
+        tIntersectInfo hit;
         cWorldSphTree shape(&Unknown150, true);
         float overlap = func_0025B878(&D_00346488, &shape, &hit);
         if (overlap > 0.0f) {
-            t4Vector offset = pushOffset(overlap, hit.Reflect);
+            t4Vector offset = pushOffset(overlap, hit.Inorm);
             func_0013ED30(offset);
             setL((29.0f / 30.0f) * getL());
             setV((29.0f / 30.0f) * getV());
-            if (pointVelocity(hit.Direct) * hit.Reflect < 0.0f) {
-                func_00153EE8(ContactElastic, ContactFriction, hit.Direct, hit.Reflect);
+            if (pointVelocity(hit.Ipos) * hit.Inorm < 0.0f) {
+                func_00153EE8(ContactElastic, ContactFriction, hit.Ipos, hit.Inorm);
                 HitFrequency += 1.0f / 60.0f;
             }
         }

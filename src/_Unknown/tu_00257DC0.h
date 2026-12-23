@@ -1,0 +1,47 @@
+#ifndef UNKNOWN_TU_00257DC0_H
+#define UNKNOWN_TU_00257DC0_H
+
+#include "common.h"
+#include "math/vector.h"
+
+// Tricky's versions of SSX 3's intersect/intersect.cpp: intersection tests against the whole course.
+
+class cAIUnknownRefItem;
+class cObjUnknown346488;
+class cWorldIntersectType;
+struct bxSphereTree;
+struct tBoarderRenderVector;
+struct tInstanceRecord;
+struct tIntHint;
+
+// What an intersection hit (SSX 3 name; Tricky's is smaller). Size 0x40.
+struct tIntersectInfo {
+    /* 0x00 */ int HitType; // 0 the terrain or an instance with a surface type, 1 one without, 2 an animated mesh
+    /* 0x10 */ t4Vector Ipos;
+    /* 0x20 */ t4Vector Inorm;
+    /* 0x30 */ bxSphereTree* SphTree;
+    /* 0x34 */ int Stype; // the surface type
+    /* 0x38 */ tInstanceRecord* Inst;
+};
+
+// The height, surface type and normal of the terrain at a point, which is looked for over the groups' whole height.
+int func_00259030(cObjUnknown346488* table, const t4Vector& position, float* height, int* surface, t4Vector* normal);
+// The nearest point on a rail of the inodes within 300 of a point: its position, direction and surface type. The third
+// argument isn't read.
+bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4Vector& direction, tIntersectInfo* info);
+// The nearest hit on the terrain and on the instances with a surface type, or -1. hint is filled with the terrain
+// patch that was hit.
+float func_0025AFF8(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info, tIntHint* hint);
+// The first hit on an instance without a surface type, or -1.
+float func_0025B878(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info);
+// The nearest hit on one instance, or -1.
+float func_0025BF48(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info, tInstanceRecord* inst);
+// Whether anything solid is hit.
+bool func_0025C690(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info);
+// Keeps the three brightest lights: values, colours and directions are in rising order of brightness.
+void func_0025A028(float* values, tBoarderRenderVector* colours, t4Vector* directions, const t4Vector* direction,
+                   const tBoarderRenderVector* colour);
+// Puts a light's brightness in place of the lowest of four if it is higher: the index of it, or -1.
+int func_0025AF70(float* values, const tBoarderRenderVector* colour);
+
+#endif /* UNKNOWN_TU_00257DC0_H */

@@ -1,6 +1,8 @@
 #include "common.h"
 #include "object/counternode.h"
 #ifdef SKIP_ASM
+#include "_Unknown/tu_00257DC0.h"
+#include "intersect/worldinttypes.h"
 #include "object/scriptnode.h"
 #include "realmem.h"
 #include "ui/overlaycolours.h"
@@ -114,7 +116,8 @@ INCLUDE_ASM("object/counternode", func_0013AAD0__15cControllerNodePvT1);
 #ifdef SKIP_ASM
 float cControllerNode::func_0013AAD0(void* input, void* output)
 {
-    return func_0025BF48(&D_00346488, input, output, Instance);
+    return func_0025BF48(&D_00346488, static_cast<cWorldIntersectType*>(input), static_cast<tIntersectInfo*>(output),
+                         Instance);
 }
 #endif
 
