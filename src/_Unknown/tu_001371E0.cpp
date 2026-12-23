@@ -17,8 +17,8 @@ INCLUDE_ASM("_Unknown/tu_001371E0", calcTilt__9cComputerRC6t4vect);
 float cComputer::calcTilt(const t4vect& target)
 {
     const t4Vector& direction = static_cast<const t4Vector&>(target);
-    t4Vector side = getRow(Unknown4AA0, 0);
-    t4Vector up = getRow(Unknown4AA0, 1);
+    t4Vector side = Unknown4AA0.getXAxis();
+    t4Vector up = Unknown4AA0.getYAxis();
     t4Vector planar = direction - (direction * side) * side;
     float slope = !planar * up;
     if (Unknown86C != 1.0f) {
@@ -30,14 +30,13 @@ float cComputer::calcTilt(const t4vect& target)
 
 INCLUDE_ASM("_Unknown/tu_001371E0", calcTurn__9cComputerRC6t4vect);
 #ifdef SKIP_ASM
-// 98.2%, see doc/problematic_functions.md
 // The stick value that turns towards the target: the target's angle from the rider's direction, in the plane across
 // the up axis, scaled, with a dead zone and a limit.
 float cComputer::calcTurn(const t4vect& target)
 {
-    t4Vector side = getRow(Unknown4AA0, 0);
-    t4Vector forward = getRow(Unknown4AA0, 1);
-    t4Vector up = getRow(Unknown4AA0, 2);
+    t4Vector side = Unknown4AA0.getXAxis();
+    t4Vector forward = Unknown4AA0.getYAxis();
+    t4Vector up = Unknown4AA0.getZAxis();
     t4Vector dir = !(static_cast<const t4Vector&>(target) - static_cast<t4Vector&>(Unknown140));
     dir = !(dir - (dir * up) * up);
     float angle = -EA::Math::fATan2(dir * side, dir * forward);
@@ -94,7 +93,7 @@ void cComputer::followPathCruise(tComputerInput* input)
             }
         }
     } else {
-        float level = Unknown1C;
+        float level = cBoarderState::Unknown1C;
         if (Unknown86C != 1.0f ? level * (Unknown86C / 1.4103198f) >= 1.0f : level >= 1.0f) {
             input->Air.Unknown3 = 1;
         }
@@ -198,7 +197,6 @@ void cComputer::attackTargetCruise(tComputerInput* input)
 
 INCLUDE_ASM("_Unknown/tu_001371E0", avoidTargetCruise__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
-// 98.5%, see doc/problematic_functions.md
 // Keeps out of the target rider's way. More than 90 degrees off, or when the target isn't in the way or is faster, it
 // follows the path; otherwise it steers past him, at the path's point turned by the angle that misses him by 150.
 void cComputer::avoidTargetCruise(tComputerInput* input)

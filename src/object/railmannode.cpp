@@ -231,7 +231,6 @@ void cRollerNode::func_0013F448(cBoarder* rider)
 
 INCLUDE_ASM("object/railmannode", func_0013F5C8__11cRollerNodeP11cRollerNode);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 // Bounces off another roller node with half of both nodes' elasticity, and sets the other one off.
 void cRollerNode::func_0013F5C8(cRollerNode* other)
 {
