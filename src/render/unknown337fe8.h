@@ -12,7 +12,8 @@ public:
     cUnknown337FE8(); // white
     // Descriptive name: sets the colour, with an alpha of 1.
     void setColour(float r, float g, float b); // the colour, with an alpha of 1
-    void func_00181A48(const tRGB& colour) { setColour(colour.R, colour.G, colour.B); }
+    // Descriptive name: sets the colour from red, green and blue.
+    void setColour(const tRGB& colour) { setColour(colour.R, colour.G, colour.B); }
     void func_0014F5F0(float a, float r, float g, float b);
     // Descriptive name: sets the colour from its channels. Retail stores a 0.0f channel from a float register
     // (drawSaving__12cSaveOverlay); a plain assignment of 0.0f stores $zero.
@@ -28,7 +29,7 @@ public:
     void scaleAlpha(float alpha) { Colour.A *= alpha; }
     void func_0018DF60(tRGB colour, float alpha) { func_0014F5F0(alpha, colour.R, colour.G, colour.B); }
     void func_001966E8(float a, float r, float g, float b); // a copy of func_0014F5F0
-    // Copies of the two above and of func_00181A48 that other files hold; nothing calls them.
+    // Copies of the two above and of setColour that other files hold; nothing calls them.
     void func_0018E818(float a, float r, float g, float b);
     void func_001C0328(float a, float r, float g, float b);
     void func_001D5098(float a, float r, float g, float b);

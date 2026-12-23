@@ -211,7 +211,7 @@ void cRailSlideMotion::readFromReplayFrame(cBxReplayFrame* frame)
 
 INCLUDE_ASM("_Unknown/tu_0010B068", _GLOBAL_$I$gainFocus__16cRailSlideMotioni);
 
-INCLUDE_ASM("_Unknown/tu_0010B068", func_0010C120__5tquatffff);
+INCLUDE_ASM("_Unknown/tu_0010B068", set__5tquatffff);
 
 INCLUDE_ASM("_Unknown/tu_0010B068", func_0010C138);
 
