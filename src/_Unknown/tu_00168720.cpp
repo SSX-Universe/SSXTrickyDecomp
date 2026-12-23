@@ -1,4 +1,13 @@
 #include "common.h"
+#include "_Unknown/tu_00168720.h"
+
+// The animations of a part (unnamed). Size 0x8.
+struct tAIUnknown37CD70 {
+    /* 0x0 */ unsigned short Id;
+    /* 0x2 */ unsigned short Animation;
+    /* 0x4 */ int Others[1];
+};
+
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "math/eamath.h"
@@ -9,12 +18,6 @@
 
 extern short D_0032F468[][6];
 
-// The animations of a part (unnamed). Size 0x8.
-struct tAIUnknown37CD70 {
-    /* 0x0 */ unsigned short Id;
-    /* 0x2 */ unsigned short Animation;
-    /* 0x4 */ int Others[1];
-};
 extern const tAIUnknown37CD70 D_0037CD70[500];
 
 extern const tAIUnknown37B390 D_0037B390[9];
@@ -532,3 +535,5 @@ void func_00169DF8(void* block)
     }
 }
 #endif
+
+#include "_Unknown/tu_00168720_data.inc"

@@ -52,7 +52,7 @@ extern unsigned short D_00337E50; // '-': starts a line that the scrolling text 
 // Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
 
 // The characters a name can hold, in the order the name entry cycles through them.
-extern char D_003B7F58[];
+extern const char D_003B7F58[];
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__9cFE3DIcon);
 #ifdef SKIP_ASM
@@ -2429,5 +2429,8 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B5180);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B51C0);
 
-INCLUDE_RODATA("fe/fe3dwidgets", D_003B7F58);
+// The characters of the on-screen keyboard.
+extern const char D_003B7F58[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 !()de";
+
+INCLUDE_RODATA("fe/fe3dwidgets", D_003B7F88);
 

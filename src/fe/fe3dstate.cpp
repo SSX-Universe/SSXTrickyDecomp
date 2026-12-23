@@ -40,15 +40,24 @@ INCLUDE_RODATA("fe/fe3dstate", D_003AE4E0);
 
 INCLUDE_RODATA("fe/fe3dstate", D_003AE510);
 
-INCLUDE_RODATA("fe/fe3dstate", D_003AE51C);
+// A duration in frames.
+extern const int D_003AE51C = 0x1E;
 
-INCLUDE_RODATA("fe/fe3dstate", D_003AE520);
+// The scale of a menu entry's text.
+extern const float D_003AE520 = 1.0f;
 
-INCLUDE_RODATA("fe/fe3dstate", D_003AE524);
+// The scale of the title.
+extern const float D_003AE524 = 1.0f;
 
-INCLUDE_RODATA("fe/fe3dstate", D_003AE538);
+INCLUDE_RODATA("fe/fe3dstate", D_003AE528);
 
-INCLUDE_RODATA("fe/fe3dstate", D_003AE540);
+// The x of a menu position.
+extern const float D_003AE538 = 20.0f;
+// Nothing refers to the float after it.
+extern const float D_003AE53C = 37.0f;
+
+// A text scale.
+extern const float D_003AE540 = 0.8f;
 
 INCLUDE_ASM("fe/fe3dstate", __10cFE3DState);
 #ifdef SKIP_ASM

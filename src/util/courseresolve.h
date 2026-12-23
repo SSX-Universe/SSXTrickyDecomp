@@ -21,7 +21,7 @@ struct tCourseEntry {
     /* 0x04 */ int Count;
     /* 0x08 */ int Files[10];
 };
-extern tCourseEntry D_003880C0[];
+extern const tCourseEntry D_003880C0[];
 
 // The global at D_00337CE8 (unnamed class): ten resolvers and the slots of the files loaded into them.
 class cCourseResolveUnknown {
@@ -30,7 +30,7 @@ public:
     cCourseResolveUnknown()
     {
         NumCourses = 0;
-        for (tCourseEntry* entry = D_003880C0; entry->Count != -1; entry++) {
+        for (const tCourseEntry* entry = D_003880C0; entry->Count != -1; entry++) {
             NumCourses++;
         }
         for (int i = 0; i < 12; i++) {

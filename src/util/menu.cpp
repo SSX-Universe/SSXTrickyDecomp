@@ -18,7 +18,7 @@ int func_002FD260(const char* text); // the length of a text
 
 void drawBox(tRect rect, tRGB colour, int);
 
-extern const char* D_0038A088[3]; // "Red", "Green", "Blue"
+extern const char* const D_0038A088[3]; // "Red", "Green", "Blue"
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 // Descriptive name: the width of a text in the menu system's font.
@@ -2189,5 +2189,12 @@ INCLUDE_RODATA("util/menu", D_0038A078);
 
 INCLUDE_RODATA("util/menu", D_0038A080);
 
-INCLUDE_RODATA("util/menu", D_0038A088);
+extern const char D_0038A070[];
+extern const char D_0038A078[];
+extern const char D_0038A080[];
+
+// "Red", "Green", "Blue".
+extern const char* const D_0038A088[3] = { D_0038A070, D_0038A078, D_0038A080 };
+
+INCLUDE_RODATA("util/menu", D_0038A098);
 

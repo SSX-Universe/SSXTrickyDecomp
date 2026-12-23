@@ -604,5 +604,10 @@ void tAIUnknown320C::func_0016D300()
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", _GLOBAL_$I$func_0016BCB0__14tAIUnknown320C);
 
-INCLUDE_RODATA("_Unknown/tu_0016BCB0", D_0037EE40);
+// The points for each medal, and none; the rest of the piece is zero padding.
+extern const int D_0037EE40[4] = {
+    0xF, 0xA, 5, 0,
+};
+
+INCLUDE_RODATA("_Unknown/tu_0016BCB0", D_0037EE50);
 

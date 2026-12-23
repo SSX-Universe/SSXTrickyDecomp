@@ -14,7 +14,7 @@ INCLUDE_ASM("util/courseresolve", func_00185B18__21cCourseResolveUnknowni);
 // Loads the files of the course with this id into the slots.
 void cCourseResolveUnknown::func_00185B18(int id)
 {
-    tCourseEntry* course = 0;
+    const tCourseEntry* course = 0;
     for (int i = 0; D_003880C0[i].Id >= 0; i++) {
         if (D_003880C0[i].Id == id) {
             course = &D_003880C0[i];
@@ -29,7 +29,22 @@ void cCourseResolveUnknown::func_00185B18(int id)
 }
 #endif
 
-INCLUDE_RODATA("util/courseresolve", D_003880C0);
+// The files of each course (see the header).
+extern const tCourseEntry D_003880C0[13] = {
+    { 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 1, 1, { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 2, 1, { 2, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 3, 1, { 3, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 4, 1, { 4, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 5, 1, { 5, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 6, 1, { 6, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 7, 1, { 7, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 8, 1, { 8, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 9, 1, { 9, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 10, 1, { 0xA, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 11, 1, { 0xB, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { -1, -1, { -1, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+};
 
 INCLUDE_ASM("util/courseresolve", func_00185C28__21cCourseResolveUnknownPCc);
 #ifdef SKIP_ASM

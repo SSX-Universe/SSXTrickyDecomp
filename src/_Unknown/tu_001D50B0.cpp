@@ -13,7 +13,7 @@
 #include "bx/appman.h"
 #include "render/bxps2tex.h"
 
-extern int D_00392CF8[]; // blend modes
+extern const int D_00392CF8[]; // blend modes
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001D50B0", init__16tParticleEmitteriiffRC8t4Vectorf);
@@ -460,4 +460,7 @@ INCLUDE_ASM("_Unknown/tu_001D50B0", func_001D8DC0);
 
 INCLUDE_ASM("_Unknown/tu_001D50B0", func_001D8DF0__FPv);
 
-INCLUDE_RODATA("_Unknown/tu_001D50B0", D_00392CF8);
+// Blend modes.
+extern const int D_00392CF8[8] = {
+    5, 3, 2, 1, 4, 0, 6, 7,
+};

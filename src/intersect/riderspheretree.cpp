@@ -179,7 +179,13 @@ void func_00236530(const cBoarderSphereTree* spheres, float& mass, t4Vector& cen
 }
 #endif
 
-INCLUDE_RODATA("intersect/riderspheretree", D_003A3F68);
+// The masses of a boarder's collision spheres.
+extern const float D_003A3F68[18] = {
+    4.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 4.0f, 4.0f, 2.0f, 2.0f, 2.0f, 2.0f, 3.0f, 3.0f, 3.0f,
+    3.0f,
+};
+
+INCLUDE_RODATA("intersect/riderspheretree", D_003A3FB0);
 
 INCLUDE_ASM("intersect/riderspheretree", GetBoundBox__C18cBoarderSphereTreeR9tBoundBox);
 #ifdef SKIP_ASM

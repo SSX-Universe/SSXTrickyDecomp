@@ -1,10 +1,10 @@
 #include "common.h"
+#include "main/gamedata.h"
 #ifdef SKIP_ASM
 #include "_Unknown/tu_0016B9A0.h"
-#include "main/gamedata.h"
 #include "ui/overlayman_callees.h"
 
-extern tVenue D_0037EE18[10];
+extern const tVenue D_0037EE18[10];
 extern bool D_003353F0; // whether the prize of number 6 was given
 extern bool D_003353F4; // the same for 7
 #endif
@@ -200,7 +200,11 @@ void tAIUnknown320C::func_0016BCA8()
 }
 #endif
 
-INCLUDE_RODATA("_Unknown/tu_0016B9A0", D_0037EE18);
+// The venue of each index.
+extern const tVenue D_0037EE18[10] = {
+    kVenueGaribaldi, kVenueSnowdream, kVenueElysiumAlps, kVenueMesablanca, kVenueMerquryCity,
+    kVenueTokyoMegaplex, kVenueAlohaIceJam, kVenueAlaska, kVenueUntracked, kVenuePipedream,
+};
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "_Unknown/tu_0016B9A0.h"

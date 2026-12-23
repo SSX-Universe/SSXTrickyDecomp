@@ -3250,5 +3250,10 @@ void func_00195770(void* block)
 
 INCLUDE_RODATA("replay/replay", D_0038A3F8);
 
-INCLUDE_RODATA("replay/replay", D_0038AAC0);
+// The buckets the replay saves and restores.
+extern const int D_0038AAC0[4] = {
+    2, 5, 7, 8,
+};
+
+INCLUDE_RODATA("replay/replay", D_0038AAD0);
 
