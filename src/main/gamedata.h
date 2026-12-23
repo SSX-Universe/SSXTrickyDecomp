@@ -37,7 +37,9 @@ public:
     /* 0x00 */ int Unknown00;
     /* 0x04 */ char Unknown04[4];
     /* 0x08 */ const char* Prefix;
-    /* 0x0C */ char Unknown0C[0x1C];
+    /* 0x0C */ char Unknown0C[0x10];
+    /* 0x1C */ unsigned char StatScale[4];
+    /* 0x20 */ char Unknown20[8];
     /* 0x28 */ int Unknown28;
     /* 0x2C */ char Unknown2C[4];
     /* 0x30 */ int Unknown30;
@@ -82,7 +84,8 @@ class tAIUnknownOptions {
 public:
     /* 0x0000 */ char Unknown0000[8];
     /* 0x0008 */ tAIUnknownRecord14 Records[12]; // at 0x10 of the table
-    /* 0x00F8 */ char Unknown00F8[0x1558];
+    /* 0x00F8 */ char Unknown00F8[0x1530];
+    /* 0x1628 */ char PlayerNames[4][10];
     /* 0x1650 */ float Unknown1650;
     /* 0x1654 */ float Unknown1654;
     /* 0x1658 */ float Unknown1658;
@@ -168,10 +171,10 @@ public:
 // What a slot's pointer at 0x18 leads to.
 class tAIUnknownSlotExtra {
 public:
-    /* 0x00 */ char Unknown00[4];
+    /* 0x00 */ int ScaledPoints;
     /* 0x04 */ int Unknown04;
     /* 0x08 */ int Unknown08;
-    /* 0x0C */ char Unknown0C[4];
+    /* 0x0C */ unsigned char ScaledStats[4];
     /* 0x10 */ unsigned char Stats[4];
     /* 0x14 */ int Unknown14;
     /* 0x18 */ char Unknown18[4];
@@ -209,6 +212,7 @@ struct tRiderStat {
     /* 0x0C */ int Total;
 };
 
+extern tAIUnknown331EA8 D_00331EA8[];
 extern tBoardInfo D_00332148[][12];
 extern int D_003352AC;
 extern int D_003352A0;
@@ -226,12 +230,15 @@ public:
     void func_00163AB0();
     int func_00166550(int id);
     void func_00114F70();
+    void func_001617A0();
+    void func_00161B40();
     void func_00161838();
     int func_001618A0();
     int func_001618C0();
     int func_001618E0();
     int func_00161900(int index);
     unsigned short func_001635B0();
+    void func_00163358();
     void func_00163AA8();
     char* func_00164318(int index);
     void func_00164950(int index, char id);
@@ -287,6 +294,8 @@ public:
     bool func_0016B248(int a, int b);
     bool func_0016B270(int a, int b);
     char func_00166580(int index);
+    int func_00164398(int id, int stat);
+    int func_001644E8(int id, int stat);
     void func_00164638(int id, tRiderStat* stats);
     void func_001646B0(int id, int board, tRiderStat* stats);
     void func_00165468(tAIUnknownTableSlot* slot, tBoardInfo* board, tRiderStat* stats);
@@ -318,11 +327,13 @@ public:
     /* 0x3700 */ int Unknown3700;
     /* 0x3704 */ char Unknown3704[0xC];
     /* 0x3710 */ int Unknown3710;
-    /* 0x3714 */ char Unknown3714[0x11C];
-    /* 0x3830 */ int Unknown3830[4];
-    /* 0x3840 */ char Unknown3840[0x50];
-    /* 0x3890 */ int Unknown3890[4][4];
-    /* 0x38D0 */ int Unknown38D0[4][4];
+    /* 0x3714 */ char Unknown3714[0x10C];
+    /* 0x3820 */ int PointScale[4];
+    /* 0x3830 */ int AvailablePoints[4];
+    /* 0x3840 */ int Unknown3840[4];
+    /* 0x3850 */ int CurrentStats[4][4];
+    /* 0x3890 */ int MaxStats[4][4];
+    /* 0x38D0 */ int MinStats[4][4];
 };
 extern tAIUnknownTable D_0032B390;
 

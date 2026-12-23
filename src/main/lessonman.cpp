@@ -14,7 +14,6 @@
 #include <stdio.h>
 
 #ifdef SKIP_ASM
-extern tAIUnknown331EA8 D_00331EA8[];
 extern const char D_0031DF38[];
 #endif
 

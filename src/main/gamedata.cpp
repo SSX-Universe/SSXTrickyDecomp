@@ -7,8 +7,17 @@
 #include "sound/bxaudio.h"
 #include "ui/overlayman_callees.h"
 #include "string.h"
+#include <stdio.h>
 
 #ifdef SKIP_ASM
+class cAggressionManager {
+public:
+    void func_00167208();
+
+    /* 0x000 */ char Unknown000[0x900];
+};
+extern cAggressionManager* D_003352B4;
+
 // The locale text with this id.
 static inline const unsigned short* getText(int id)
 {
@@ -16,7 +25,20 @@ static inline const unsigned short* getText(int id)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_001617A0);
+INCLUDE_ASM("main/gamedata", func_001617A0__15tAIUnknownTable);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_001617A0()
+{
+    if (!D_003352B4) {
+        D_003352B4 = new ("Aggression Manager", 0) cAggressionManager;
+        D_003352B4->func_00167208();
+    }
+    func_00161B40();
+    func_00166A58();
+    Unknown325C = 0;
+    Unknown3260 = 1;
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00161838__15tAIUnknownTable);
 #ifdef SKIP_ASM
@@ -91,9 +113,30 @@ void tAIUnknownTable::func_00161A98()
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00161B40);
+INCLUDE_ASM("main/gamedata", func_00161B40__15tAIUnknownTable);
 
-INCLUDE_ASM("main/gamedata", func_00163358);
+INCLUDE_ASM("main/gamedata", func_00163358__15tAIUnknownTable);
+#ifdef SKIP_ASM
+// 67.5%, see doc/problematic_functions.md
+void tAIUnknownTable::func_00163358()
+{
+    for (int i = 0; i < 4; i++) {
+        switch (D_00337C58->Unknown58) {
+        case 0:
+        case 1:
+        case 4:
+            sprintf(Options.PlayerNames[i], "PLAYER%d", i + 1);
+            break;
+        case 3:
+            sprintf(Options.PlayerNames[i], "JOUEUR%d", i + 1);
+            break;
+        case 2:
+            sprintf(Options.PlayerNames[i], "SPIELER%d", i + 1);
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/gamedata", func_00163468__15tAIUnknownTableii);
 #ifdef SKIP_ASM
@@ -264,7 +307,6 @@ int tAIUnknownTable::func_00163E00()
 
 INCLUDE_ASM("main/gamedata", func_00163E28__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-// 88.6%, see doc/problematic_functions.md
 int tAIUnknownTable::func_00163E28(int mode, int index)
 {
     if (Slots[0].Id < 0) {
@@ -273,10 +315,10 @@ int tAIUnknownTable::func_00163E28(int mode, int index)
     if (mode == 4) {
         return Slots[0].Unknown18->Unknown24[index].B;
     }
-    if (mode == 5) {
-        return Slots[0].Unknown18->Unknown24[index].A;
+    if (mode != 5) {
+        return 3;
     }
-    return 3;
+    return Slots[0].Unknown18->Unknown24[index].A;
 }
 #endif
 
@@ -498,13 +540,53 @@ INCLUDE_ASM("main/gamedata", func_00164368__15tAIUnknownTablei);
 #ifdef SKIP_ASM
 int tAIUnknownTable::func_00164368(int id)
 {
-    return Unknown3830[func_00166550(id)];
+    return AvailablePoints[func_00166550(id)];
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164398);
+INCLUDE_ASM("main/gamedata", func_00164398__15tAIUnknownTableii);
+#ifdef SKIP_ASM
+// 90.1%, see doc/problematic_functions.md
+int tAIUnknownTable::func_00164398(int id, int stat)
+{
+    int index = func_00166550(id);
+    if (AvailablePoints[index] > 0 && CurrentStats[index][stat] < MaxStats[index][stat]) {
+        AvailablePoints[index]--;
+        CurrentStats[index][stat]++;
+        Slots[index].Unknown18->Stats[stat]++;
+        int rider = Slots[index].Unknown14->Unknown00;
+        Slots[index].Unknown18->ScaledPoints =
+            (int)(((float)AvailablePoints[index] / Unknown3840[index]) * PointScale[index]);
+        Slots[index].Unknown18->ScaledStats[stat] =
+            (int)(((float)CurrentStats[index][stat] / MaxStats[index][stat]) *
+                  D_00331EA8[rider].StatScale[stat]);
+        return 1;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("main/gamedata", func_001644E8);
+INCLUDE_ASM("main/gamedata", func_001644E8__15tAIUnknownTableii);
+#ifdef SKIP_ASM
+// 90.2%, see doc/problematic_functions.md
+int tAIUnknownTable::func_001644E8(int id, int stat)
+{
+    int index = func_00166550(id);
+    if (CurrentStats[index][stat] > MinStats[index][stat]) {
+        AvailablePoints[index]++;
+        CurrentStats[index][stat]--;
+        Slots[index].Unknown18->Stats[stat]--;
+        int rider = Slots[index].Unknown14->Unknown00;
+        Slots[index].Unknown18->ScaledPoints =
+            (int)(((float)AvailablePoints[index] / Unknown3840[index]) * PointScale[index]);
+        Slots[index].Unknown18->ScaledStats[stat] =
+            (int)(((float)CurrentStats[index][stat] / MaxStats[index][stat]) *
+                  D_00331EA8[rider].StatScale[stat]);
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 void func_00164630()
 {
@@ -810,10 +892,10 @@ void tAIUnknownTable::func_00165468(tAIUnknownTableSlot* slot, tBoardInfo* board
 {
     int index = func_00166550(slot->Id);
     tAIUnknownSlotExtra* extra = slot->Unknown18;
-    int* base = Unknown3890[index];
+    int* base = MaxStats[index];
     for (int i = 0; i < 4; i++) {
         int bonus = (int)(board->Bonuses[i] * 0.1f);
-        stats[i].Unknown00 = Unknown38D0[index][i];
+        stats[i].Unknown00 = MinStats[index][i];
         stats[i].Unknown04 = extra->Stats[i];
         stats[i].BoardBonus = bonus;
         stats[i].Total = base[i] + stats[i].BoardBonus;
