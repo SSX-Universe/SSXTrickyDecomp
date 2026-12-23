@@ -1636,7 +1636,6 @@ int SNDDRV_waittransfer(int id)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_transferdone);
 #ifdef SKIP_ASM
-// 82.6%, see doc/problematic_functions.md
 // Frees the queue slot of a finished transfer and starts the next one.
 void SNDDRV_transferdone(int id)
 {
