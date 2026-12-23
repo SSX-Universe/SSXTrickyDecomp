@@ -28,7 +28,7 @@ public:
 #else
     cCircBuffer(int Size);
 #endif
-    ~cCircBuffer();
+    ~cCircBuffer() { delete[] Array; }
     bool Empty() const { return Head == Tail; }
     bool Full() const { return (Head + 1) % ArraySize == Tail; }
     int Used() const { return (Head - Tail + ArraySize) % ArraySize; }
@@ -40,6 +40,13 @@ public:
                 Head = 0;
             }
         }
+    }
+    int Peek() const
+    {
+        if (Empty()) {
+            return -1;
+        }
+        return Array[Tail];
     }
     int Peek(int index) const
     {
@@ -85,8 +92,19 @@ public:
     void ASYNCSYS_Cancel(int bankID);
     void DoCancel(bool bAll);
     void ASYNCSYS_StartLoad();
-    void func_00209A98(); // unnamed
-    void func_00208C48();
+    void ASYNCSYS_CancelCurrent() { DoCancel(false); }
+    void ASYNCSYS_CancelAll() { DoCancel(true); }
+    void ASYNCSYS_DeInit();
+    void ASYNCSYS_Update();
+    // The user handle of the load in progress, or -1.
+    int ASYNCSYS_GetCurrOperationUserHandle()
+    {
+        if (mBusy) {
+            return mUserHandle.Peek();
+        }
+        return -1;
+    }
+    int ASYNCSYS_Busy() { return mBusy; }
     void ASYNCSYS_Init(unsigned int bufferSize, int memType); // allocates the load buffer
 
     /* 0x8E4 */ int mHandle; // the load's file handle (SSX 3's name)

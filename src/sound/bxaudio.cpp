@@ -464,7 +464,7 @@ INCLUDE_ASM("sound/bxaudio", func_0020F530__8cBXAudio);
 void cBXAudio::func_0020F530()
 {
     func_00225240();
-    func_00209A98();
+    ASYNCSYS_CancelAll();
     func_00228D10(0);
     Unknown7DCC = 0;
     Unknown7DD0 = 1;
@@ -479,8 +479,8 @@ void cBXAudio::func_0020F578()
     func_002288D8();
     MUSIC_Stop();
     SetAudioUpdateState(0);
-    func_00209A98();
-    func_00208C48();
+    ASYNCSYS_CancelAll();
+    ASYNCSYS_DeInit();
     MONITOR_DestroyAll();
     BANKMONITOR_DestroyAll();
     do {
@@ -982,10 +982,10 @@ void cBXAudio::func_00211960()
     MONITOR_DestroyAll();
     BANKMONITOR_DestroyAll();
     STREAM_Destroy(2);
-    func_00209A98();
+    ASYNCSYS_CancelAll();
     if (mBusy != 0) {
         TIMER_waitticks(2);
-        func_00209A98();
+        ASYNCSYS_CancelAll();
     }
     if (Unknown6E48 >= 0) {
         while (BANKMONITOR_GetHandle(Unknown6E48, MONITOR_BANK) != 0) {
@@ -1008,7 +1008,7 @@ void cBXAudio::func_00211960()
     } while (bank < 4);
     BANK_DeallocMem(8);
     BANK_UnLoad(0);
-    func_00208C48();
+    ASYNCSYS_DeInit();
     func_002288D8();
     ResumeAudio();
     StopAllRiderSounds();

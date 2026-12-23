@@ -1,17 +1,129 @@
 #include "common.h"
+#include "filesys_internal.h"
+#include "memclass.h"
 #include "realmem.h"
 #include "string.h"
 #include "sound/bankmanager.h"
 
 INCLUDE_ASM("sound/bankmanager", __13cBankInstance);
+#ifdef SKIP_ASM
+cBankInstance::cBankInstance()
+{
+    mBankStatus = EMPTY;
+    mBankHandle = -1;
+    mAllocLocation = keSoundMemLocation_Dynamic;
+    mSoundMemHandle = -1;
+    mpMainMemData = 0;
+    mMainMemDataSize = 0;
+    mpNext = 0;
+    mpPrev = 0;
+    mBankFilename[0] = 0;
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", _$_13cBankInstance);
+#ifdef SKIP_ASM
+cBankInstance::~cBankInstance()
+{
+    Unload();
+    UnshareBank();
+    DeallocMem();
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", SharedUnload__13cBankInstance);
+#ifdef SKIP_ASM
+// Unloads every other instance in this bank's share ring.
+void cBankInstance::SharedUnload()
+{
+    if (mpNext != 0) {
+        for (cBankInstance* instance = mpNext; instance != this; instance = instance->mpNext) {
+            instance->Unload();
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", SyncLoad__13cBankInstancePci);
+#ifdef SKIP_ASM
+// Loads the bank file into the bank's memory and adds it to the sound library.
+void cBankInstance::SyncLoad(char* pFilename, int memflags)
+{
+    Unload();
+    SharedUnload();
+    char* data = 0;
+    switch (mAllocLocation) {
+    case keSoundMemLocation_Dynamic:
+        data = static_cast<char*>(FILE_loadz(pFilename, memflags));
+        if (!data) {
+            return;
+        }
+        break;
+    case keSoundMemLocation_Sound:
+        data = static_cast<char*>(FILE_loadz(pFilename, 0x10));
+        if (!data) {
+            return;
+        }
+        break;
+    case keSoundMemLocation_Main:
+        if (!FILE_loadatz(pFilename, mpMainMemData, mMainMemDataSize)) {
+            return;
+        }
+        data = mpMainMemData;
+        break;
+    }
+    if (mAllocLocation == keSoundMemLocation_Sound) {
+        D_00342C44->pManager->SetSoundMemLoadLimits(mSoundMemHandle);
+    }
+    switch (func_002D0F98(&mBankHandle, data)) {
+    case 7: {
+        int size = SNDbankheadersize(mBankHandle);
+        if (mAllocLocation == keSoundMemLocation_Sound) {
+            func_002D1448(mpMainMemData, mBankHandle);
+        } else {
+            mpMainMemData = data;
+            _MEM_resize(data, size);
+            mMainMemDataSize = size;
+        }
+        mBankStatus = USED;
+        break;
+    }
+    case 8:
+        if (mAllocLocation == keSoundMemLocation_Dynamic) {
+            mpMainMemData = data;
+            mMainMemDataSize = func_002CD9B0(data);
+        }
+        mBankStatus = USED;
+        break;
+    default:
+        if (mAllocLocation != keSoundMemLocation_Main) {
+            REAL__MEM_free(data);
+        }
+        mBankStatus = EMPTY;
+        break;
+    }
+    D_00342C44->pManager->RestoreSoundMemLoadLimits();
+    libc__strcpy_newlib_(mBankFilename, pFilename);
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", Unload__13cBankInstance);
+#ifdef SKIP_ASM
+// Removes a loaded bank and frees its main memory if the bank owns it there.
+void cBankInstance::Unload()
+{
+    if (mBankStatus == USED) {
+        mBankStatus = EMPTY;
+        func_002D1200(mBankHandle);
+        mBankHandle = -1;
+        if (mAllocLocation == keSoundMemLocation_Dynamic) {
+            REAL__MEM_free(mpMainMemData);
+            mpMainMemData = 0;
+            mMainMemDataSize = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bankmanager", AllocMem__13cBankInstanceiii);
 #ifdef SKIP_ASM
@@ -276,13 +388,13 @@ void cBankManager::ASYNCSYS_OnEndAsyncLoad(int userHandle, int soundHandle, eAsy
 
 INCLUDE_ASM("sound/bankmanager", BANK_Handle__12cBankManageri);
 
-INCLUDE_ASM("sound/bankmanager", func_0020A6E0);
+INCLUDE_ASM("sound/bankmanager", BANK_InUse__12cBankManageri);
 
-INCLUDE_ASM("sound/bankmanager", func_0020A760);
+INCLUDE_ASM("sound/bankmanager", BANK_Loading__12cBankManageri);
 
-INCLUDE_ASM("sound/bankmanager", func_0020A780);
+INCLUDE_ASM("sound/bankmanager", BANK_Used__12cBankManageri);
 
-INCLUDE_ASM("sound/bankmanager", func_0020A7A0);
+INCLUDE_ASM("sound/bankmanager", BANK_Status__12cBankManageri);
 
 INCLUDE_ASM("sound/bankmanager", __tf12cBankManager);
 
