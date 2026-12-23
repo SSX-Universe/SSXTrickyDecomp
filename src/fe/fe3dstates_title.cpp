@@ -771,16 +771,15 @@ void cFE3DStateDVDContent::func_00297FA0()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00298368__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 92.3%, see doc/problematic_functions.md
+// 89.7%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00298368()
 {
     tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour1(1.0f, 0.0f, 0.0f, 0.0f);
     tVec4F colour2(1.0f, 0.5f, 0.5f, 0.5f);
     tVec4F colour3(1.0f, 0.5f, 0.5f, 0.5f);
-    float spacing = D_00348030;
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, 0, 0, 1);
-    list->Unknown15C = spacing;
+    list->Unknown15C = D_00348030;
     int texts[] = { 0xDDB, 0xDDC };
     for (int i = 0; i < 2; i++) {
         cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDDmo", 0)
@@ -814,7 +813,6 @@ void cFE3DStateDVDContent::func_00298368()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00275148__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00275148()
 {
     if (UnknownA8) {
@@ -1170,6 +1168,7 @@ void cFE3DStateDVDContent::func_002758C0(cFE3DWidget* previous, cFE3DWidget* nex
     }
     if (Unknown30 == Unknown6C) {
         static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->func_002B1638(D_00348068[next->ID]);
+        // A sum rather than an index: retail's addition has the scaled number first and the table's address second.
         static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->func_002B1638((D_00331EA8 + next->ID)->Unknown04);
         Unknown60->unknownSlot39();
     }
@@ -1932,13 +1931,13 @@ cFE3DState* cFE3DStateVenueSel::func_002764A0()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029BAA0__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
+// 97.0%, see doc/problematic_functions.md
 void cFE3DStateVenueSel::func_0029BAA0()
 {
     for (int i = 0; i < 10; i++) {
         int unlocked = D_0032B390.func_00163BB8(D_0032B390.getRoster()->Unknown320, D_003A8AF0[i]);
         Unknown54[i]->unknownSlot31(unlocked);
-        cFE3DThing* thing = D_00337C58->Unknown734->UnknownFC[i];
-        func_00269BE8(thing, 2, unlocked ? 1.0f : 0.0f);
+        func_00269BE8(D_00337C58->Unknown734->UnknownFC[i], 2, unlocked ? 1.0f : 0.0f);
     }
 }
 #endif

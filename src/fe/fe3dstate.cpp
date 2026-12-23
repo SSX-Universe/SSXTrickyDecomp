@@ -652,7 +652,7 @@ void cFE3DState::func_00274F18()
 
 INCLUDE_ASM("fe/fe3dstate", func_00275148__10cFE3DState);
 #ifdef SKIP_ASM
-// 97.1%, see doc/problematic_functions.md
+// 99.3%, see doc/problematic_functions.md
 void cFE3DState::func_00275148()
 {
     cFE3D* scene = D_00337C58->Unknown734;

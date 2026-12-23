@@ -162,7 +162,7 @@ cGraphicsMan::~cGraphicsMan()
 
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
+// 97.3%, see doc/problematic_functions.md
 // Sets the renderer up: the DMA/VIF/VU/GS reset, the packet buffers, the render thread with its semaphores and the GS
 // and DMA channel 1 interrupt handlers, the display modes, the texture, draw state and patch managers, then the default
 // dither, clear colour, brightness, display format and mode.
@@ -206,10 +206,9 @@ void cPS2GraphicsMan::Init()
     }
     reinterpret_cast<unsigned long*>(0x70000000)[0] = 0;
     reinterpret_cast<unsigned long*>(0x70000000)[1] = 0;
-    unsigned long* tag = reinterpret_cast<unsigned long*>(0x70000000); // the empty tag above, sent from the scratchpad
     while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) {
     }
-    *reinterpret_cast<volatile int*>(0x10009010) = (reinterpret_cast<unsigned int>(tag) & 0x3FFF) | 0x80000000; // D1_MADR
+    *reinterpret_cast<volatile int*>(0x10009010) = 0x80000000; // D1_MADR: the empty tag above, sent from the scratchpad
     *reinterpret_cast<volatile int*>(0x10009020) = 1;
     *reinterpret_cast<volatile int*>(0x10009000) = 0x101;
     while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) {
@@ -1550,7 +1549,7 @@ void cPS2GraphicsMan::func_001DFF88(int flag, int unknown, const cAIUnknown79C* 
 
 INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 97.1%, see doc/problematic_functions.md
+// 91.3%, see doc/problematic_functions.md
 // The display mode table (Tricky has one mode; SSX 3's has eight).
 extern tDisplayMode modes[];
 
@@ -1560,11 +1559,10 @@ void cPS2GraphicsMan::EnumerateDisplayModes()
     NumDisplayModes = 1;
     DisplayModes = modes;
     tDisplayMode* mode = modes;
-    const char* format = "%dx%dx%d (%.2fk)";
     for (int i = 0; i < NumDisplayModes; i++, mode++) {
         int bpp = mode->FramePSM == 2 ? 16 : (mode->FramePSM == 1 ? 24 : 32);
         float size = (GetBufferBlocks(mode->FrameWidth, mode->FrameHeight, mode->FramePSM, mode->ZPSM) << 8) / 1024.0f;
-        sprintf(mode->Name, format, modes[i].FrameWidth, modes[i].FrameHeight, bpp, size);
+        sprintf(mode->Name, "%dx%dx%d (%.2fk)", modes[i].FrameWidth, modes[i].FrameHeight, bpp, size);
     }
 }
 #endif

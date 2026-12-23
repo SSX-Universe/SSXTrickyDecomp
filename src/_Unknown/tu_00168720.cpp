@@ -321,7 +321,6 @@ void cAIUnknown32ECF0::func_001691F0(int slot, int count, const tAIUnknown37B390
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169378__16cAIUnknown32ECF0P16tAIUnknownRosteri);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cAIUnknown32ECF0::func_00169378(tAIUnknownRoster* roster, int variant)
 {
     for (int i = 0; i < 15; i++) {
@@ -393,7 +392,6 @@ void tRaceLoadList::func_00169688()
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169698__13tRaceLoadListP16tAIUnknownRoster);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Takes the parts from the roster and lists the animations they need, each once.
 void tRaceLoadList::func_00169698(tAIUnknownRoster* roster)
 {
