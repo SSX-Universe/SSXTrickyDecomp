@@ -513,7 +513,6 @@ void cAIUnknown46C0::func_00161358(cBoarderSequence* sequence, float delta)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161360__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 58.8%, see doc/problematic_functions.md
 int cAIUnknown46C0::func_00161360(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);

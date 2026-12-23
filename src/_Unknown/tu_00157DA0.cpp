@@ -393,7 +393,6 @@ void tAnimBankEntry::func_00158AF0()
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158B10__14tAnimBankEntryP8tAnimKey);
 #ifdef SKIP_ASM
-// 48.1%, see doc/problematic_functions.md
 void tAnimBankEntry::func_00158B10(tAnimKey* key)
 {
     tAnimFileHeader* header = Header;
