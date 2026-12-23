@@ -68,6 +68,18 @@ struct tPadDeviceState {
     /* 0x1C */ float Unknown1C;
 };
 
+// Descriptive name: one frame of a PS2 pad's input as the pad cache stores it. Size 0x2C (GetInputBufferSize).
+struct tPS2PadInput {
+    /* 0x00 */ unsigned char Pressures[0x10]; // one byte per button, in the order of cPadDevice's button bits
+    /* 0x10 */ int Connected;
+    /* 0x14 */ int HasSticks;
+    /* 0x18 */ unsigned short Buttons; // the pad's own button bits, set when pressed
+    /* 0x1C */ int LeftX;
+    /* 0x20 */ int LeftY;
+    /* 0x24 */ int RightX;
+    /* 0x28 */ int RightY;
+};
+
 // The PS2 pad (size 0x1C0). Declared for the pad cache's constructor and the slots decompiled so far. Slots 1-7
 // override unnamed cPadDevice virtuals (0x17AA68-0x17AA90, whose real signatures take the arguments these slots
 // read), so they are declared here as plain members of their own names.
@@ -92,13 +104,13 @@ public:
     /* 0x40 */ int Slot;
     /* 0x44 */ int Unknown44;
     /* 0x48 */ int Unknown48; // 1 after construction; the motor setters do nothing while it is 0
-    /* 0x4C */ int Unknown4C;
-    /* 0x50 */ int Unknown50;
-    /* 0x54 */ int Unknown54;
+    /* 0x4C */ int Unknown4C; // the buttons report pressure
+    /* 0x50 */ int Unknown50; // a DualShock 2
+    /* 0x54 */ int Unknown54; // the motors are set up
     /* 0x58 */ int Unknown58;
     /* 0x5C */ int Unknown5C;
     /* 0x60 */ int State; // descriptive name: the setup state machine's state (0 = port closed)
-    /* 0x64 */ int Unknown64;
+    /* 0x64 */ int Unknown64; // reads since the last request was done
     /* 0x68 */ unsigned char Buttons[0x10]; // descriptive name: one byte per button
     /* 0x78 */ unsigned char SmallMotor; // descriptive name
     /* 0x79 */ unsigned char LargeMotor; // descriptive name
@@ -106,7 +118,8 @@ public:
     /* 0x80 */ int MotorsChanged; // descriptive name: the motor bytes need sending to the pad
     /* 0x84 */ int SmallMotorFrames; // descriptive name: frames the small motor runs for (-1 forever)
     /* 0x88 */ int LargeMotorFrames; // descriptive name
-    /* 0x8C */ char Unknown8C[0x1C0 - 0x8C];
+    /* 0x8C */ char Unknown8C[0xC0 - 0x8C];
+    /* 0xC0 */ char PadDMABuf[0x100]; // SSX 3 name: libpad's buffer for the port
 };
 
 // Buffers pad input between frames. Only the members used by decompiled code are declared.

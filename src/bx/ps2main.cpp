@@ -3,6 +3,10 @@
 #include "eekernel.h"
 #include <string.h>
 #include "realmem.h"
+#include "bx/bxutil.h"
+#include "cdvd_internal.h"
+#include "filesys_internal.h"
+#include "gamesock_libc.h"
 
 extern unsigned int* D_003CDD14;
 extern unsigned int* D_003CDD18;
@@ -157,6 +161,76 @@ void func_00182728()
 #endif
 
 INCLUDE_ASM("bx/ps2main", bxInit__Fv);
+#ifdef SKIP_ASM
+// 98.9%, see doc/problematic_functions.md
+void bxInit()
+{
+    func_00309088(0);
+    sceCdInit(0);
+    func_002E9660(2);
+    debug_printf("Rebooting IOP: IOPRP224.IMG\n");
+    while (!ps2sdk__sceSifRebootIop("cdrom0:\\DATA\\MODULES\\IOPRP224.IMG;1")) {
+    }
+    while (!ps2sdk__sceSifSyncIop()) {
+    }
+    debug_printf("Done rebooting IOP.\n");
+    func_00309088(0);
+    sceCdInit(0);
+    func_002E9660(2);
+    sceFsReset();
+    debug_printf("Loading SIO2MAN.IRX\n");
+    while (ps2sdk__sceSifLoadModule("cdrom0:\\DATA\\MODULES\\SIO2MAN.IRX;1", 0, 0) < 0) {
+    }
+    debug_printf("Loading PADMAN.IRX\n");
+    while (ps2sdk__sceSifLoadModule("cdrom0:\\DATA\\MODULES\\PADMAN.IRX;1", 0, 0) < 0) {
+    }
+    debug_printf("Loading LIBSD.IRX\n");
+    while (ps2sdk__sceSifLoadModule("cdrom0:\\DATA\\MODULES\\LIBSD.IRX;1", 0, 0) < 0) {
+    }
+    debug_printf("Loading SNDDRV.IRX\n");
+    while (ps2sdk__sceSifLoadModule("cdrom0:\\DATA\\MODULES\\SNDDRV.IRX;1", 0, 0) < 0) {
+    }
+    debug_printf("Loading MCMAN.IRX\n");
+    while (ps2sdk__sceSifLoadModule("cdrom0:\\DATA\\MODULES\\MCMAN.IRX;1", 0, 0) < 0) {
+    }
+    debug_printf("Loading MCSERV.IRX\n");
+    while (ps2sdk__sceSifLoadModule("cdrom0:\\DATA\\MODULES\\MCSERV.IRX;1", 0, 0) < 0) {
+    }
+    func_002F10C8();
+    func_002E7078(0);
+
+    sceCdCLOCK clock;
+    sceCdReadClock(&clock);
+    BXsrand(reinterpret_cast<unsigned int*>(&clock)[0] ^ (reinterpret_cast<unsigned int*>(&clock)[1] << 3));
+    debug_printf("Execution time: %02d/%02d/%02d %02d:%02d:%02d\n",
+                 (clock.day & 0xF) + (clock.day >> 4) * 10,
+                 (clock.month & 0xF) + (clock.month >> 4) * 10,
+                 (clock.year & 0xF) + (clock.year >> 4) * 10,
+                 (clock.hour & 0xF) + (clock.hour >> 4) * 10,
+                 (clock.minute & 0xF) + (clock.minute >> 4) * 10,
+                 (clock.second & 0xF) + (clock.second >> 4) * 10);
+    func_002CEEC0(0);
+
+    // The heap starts 0x800 bytes above where malloc's own begins.
+    void* mallocHeap = libc__malloc(0x400);
+    libc__free(mallocHeap);
+    int heapStart = ((reinterpret_cast<int>(mallocHeap) + 0x3F) & -0x40) + 0x800;
+    int heapSize = reinterpret_cast<int>(EndOfHeap()) - heapStart;
+    int heapEnd = heapStart + heapSize;
+    debug_printf("Memory start/size: %p/%d\n", heapStart, heapSize);
+    for (unsigned int* p = reinterpret_cast<unsigned int*>(heapStart); p < reinterpret_cast<unsigned int*>(heapEnd); p++) {
+        *p = 0xDEAFC0DE;
+    }
+    func_002CD798(reinterpret_cast<void*>(heapStart), heapSize);
+    func_00182680(reinterpret_cast<unsigned int*>(heapStart), static_cast<unsigned int*>(mallocHeap),
+                  reinterpret_cast<unsigned int*>(heapEnd));
+    REAL__inittimer(0x3C);
+    D_00349D40.MediaMode = 2;
+    FILESYS_init(0x30, 0x1F4, 0x20);
+    ASYNCFILE_init(0x10, 0);
+    FILESYS_setcurrentpath("cd:");
+}
+#endif
 
 INCLUDE_ASM("bx/ps2main", bxInitExecution__Fv);
 #ifdef SKIP_ASM
