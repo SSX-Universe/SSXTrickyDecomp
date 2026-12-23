@@ -28,7 +28,7 @@ cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
         ReplayCache = D_00337C58->Unknown730->Unknown40->addCache();
         Unknown87C = D_00337C58->Unknown730->Unknown40->func_00191A18(D_00337C58->Unknown730->Unknown1C->Unknown7C);
     }
-    Unknown41C = 1;
+    Unknown41C = tUnknown41C_1;
 }
 #endif
 

@@ -51,7 +51,7 @@ void cComputer::func_001383B0()
     Unknown87C = 0;
     Unknown880 = 0;
     Unknown884 = 0;
-    Unknown41C = 0;
+    Unknown41C = tUnknown41C_0;
     Unknown888 = 0.0f;
     Unknown88C = 0.0f;
     Unknown878 = 26;

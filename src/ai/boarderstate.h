@@ -17,6 +17,10 @@ struct tAIUnknown390 {
     /* 0x18 */ char Unknown18[8];
 };
 
+// Who steers a rider (unnamed): the computer (cComputer sets 0) or a player (cPlayer sets 1). That it's an enum is
+// inferred from cComputer::func_001383B0, whose stores come in another order with an int (96.3%).
+enum tUnknown41C { tUnknown41C_0, tUnknown41C_1 };
+
 // What a rider keeps about each of the others: how far away he is and in which direction, and the counts between the two.
 // Size 0x20.
 class tAIUnknownSlot {
@@ -238,7 +242,7 @@ public:
     /* 0x3C0 */ t3Matrix Unknown3D0; // two bones of the rider relative to the first one of 0x4498
     /* 0x3E4 */ t3Matrix Unknown3F4;
     /* 0x408 */ int Unknown418;
-    /* 0x40C */ int Unknown41C;
+    /* 0x40C */ tUnknown41C Unknown41C; // who steers the rider
     /* 0x410 */ int Unknown420;
     /* 0x414 */ eMotionState Unknown424; // the evidence for the enum is cComputer::func_00139AB8 (0x139C20-0x139C30)
     /* 0x418 */ int Unknown428;
