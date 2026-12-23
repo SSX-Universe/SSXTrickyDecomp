@@ -186,8 +186,8 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
     }
     int entry = -1;
     int special = -1;
-    int same = 0;
     int otherCount = 0;
+    int same = 0;
     int players = 0;
     for (int i = 0; i < riders; i++) {
         if (roster->Entries[i].Unknown80 == 2 && special < 0) {
@@ -304,12 +304,12 @@ void cAIUnknown32ECF0::func_001691F0(int slot, int count, const tAIUnknown37B390
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169378__16cAIUnknown32ECF0P16tAIUnknownRosteri);
 #ifdef SKIP_ASM
-// Writes the parts of the records picked into the roster, with the given variant or a random one.
 void cAIUnknown32ECF0::func_00169378(tAIUnknownRoster* roster, int variant)
 {
     for (int i = 0; i < 15; i++) {
+        int id = Records[i];
         roster->Modes[i].View = Views[i];
-        if (Records[i] == 0x1AD) {
+        if (id == 0x1AD) {
             for (int j = 0; j < 6; j++) {
                 roster->Modes[i].Parts[j].Unknown0 = 13;
                 roster->Modes[i].Parts[j].Unknown4 = 0x300;
@@ -319,7 +319,7 @@ void cAIUnknown32ECF0::func_00169378(tAIUnknownRoster* roster, int variant)
                 }
             }
         } else {
-            tAIUnknown3CC028* record = &D_003CC028[Records[i]];
+            tAIUnknown3CC028* record = &D_003CC028[id];
             int choice = BXrand() % record->Count;
             int index = record->First + choice;
             if (variant >= 0) {
@@ -329,10 +329,10 @@ void cAIUnknown32ECF0::func_00169378(tAIUnknownRoster* roster, int variant)
             Variants[i] = choice;
             for (int j = 0; j < 6; j++) {
                 roster->Modes[i].Parts[j].Unknown0 = record->Riders[j];
-                int id = D_0032F468[index][j];
-                roster->Modes[i].Parts[j].Unknown4 = id;
+                int unknown4 = D_0032F468[index][j];
+                roster->Modes[i].Parts[j].Unknown4 = unknown4;
                 for (int k = 0; k < 500; k++) {
-                    if (D_0037CD70[k].Id == id) {
+                    if (D_0037CD70[k].Id == unknown4) {
                         roster->Modes[i].Parts[j].Unknown8 = D_0037CD70[k].Animation;
                         for (int n = 0; n < 1; n++) {
                             roster->Modes[i].Parts[j].UnknownC[n] = D_0037CD70[k].Others[n];
