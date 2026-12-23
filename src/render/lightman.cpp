@@ -195,11 +195,11 @@ void cLensFXObjNode::func_001CD040()
 }
 #endif
 
-INCLUDE_ASM("render/lightman", func_001CDC78__14cLensFXObjNode);
+INCLUDE_ASM("render/lightman", _drawFrameCallBack__14cLensFXObjNodePv);
 #ifdef SKIP_ASM
-void cLensFXObjNode::func_001CDC78()
+void cLensFXObjNode::_drawFrameCallBack(void* data)
 {
-    func_001CDC80();
+    static_cast<cLensFXObjNode*>(data)->func_001CDC80();
 }
 #endif
 

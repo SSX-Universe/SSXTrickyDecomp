@@ -11,6 +11,8 @@
 #include "math/vector2.h"
 #include "render/ps2graphicsman.h"
 
+struct tLightRecord;
+
 // A rectangle in pixels: util/menu.h's tRect, whose header can't be included with render/ps2graphicsman.h (both define
 // tRGB; descriptive name).
 struct tLensRect {
@@ -36,7 +38,8 @@ struct tLensQuad {
 // A light's halo on the screen: two upright rectangles and a turned one (descriptive name). Size 0xD0.
 struct tLensHalo {
     /* 0x00 */ int Active; // nothing is drawn while this is 0
-    /* 0x04 */ char Unknown04[0x1C];
+    /* 0x04 */ char Unknown04[0xC];
+    /* 0x10 */ t4Vector Centre; // on the screen
     /* 0x20 */ float Unknown20; // the depth
     /* 0x24 */ tLensRect Unknown24;
     /* 0x34 */ tLensRect Unknown34; // the part of the z buffer the depth test reads
@@ -51,7 +54,8 @@ struct tLensHalo {
     /* 0xBC */ int V;
     /* 0xC0 */ int UW;
     /* 0xC4 */ int VH;
-    /* 0xC8 */ char UnknownC8[8];
+    /* 0xC8 */ float Distance; // from the camera
+    /* 0xCC */ tLightRecord* Light;
 };
 
 // The alpha of a point of the sun's rays, at the centre and at the edge (descriptive name).
@@ -106,10 +110,13 @@ struct tLensSettings {
     /* 0x28 */ float SunHeading; // in degrees, as the pitch
     /* 0x2C */ float SunPitch;
     /* 0x30 */ float SunDistance;
-    /* 0x34 */ char Unknown34[8];
+    /* 0x34 */ float Unknown34; // the least sizes of a halo's second and turned rectangles, as factors of its radius
+    /* 0x38 */ float Unknown38;
     /* 0x3C */ float Unknown3C; // the alphas of a halo's three rectangles
     /* 0x40 */ float Unknown40;
     /* 0x44 */ float Unknown44;
+    /* 0x48 */ char Unknown48[0x14];
+    /* 0x5C */ float HaloDistance; // a halo fades out from half of it
 };
 
 // The camera a view's halos are projected with (SSX 3's name and members). Size 0x60.
@@ -136,9 +143,10 @@ public:
     virtual void func_001EAB88() = 0;
     virtual void func_001EAA40() = 0; // ends the packet
 
+    void func_001CC088(tLightRecord* light, float distance); // adds a halo, or replaces the farthest when all are used
     void func_001CC190();
     void func_001CD040();
-    void func_001CDC78();
+    static void _drawFrameCallBack(void* data); // SSX 3's name
     void func_001CDC80();
     void func_001CDFC0(float intensity);
     float func_001CE000();

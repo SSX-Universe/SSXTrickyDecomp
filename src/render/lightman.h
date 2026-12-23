@@ -2,13 +2,23 @@
 #define RENDER_LIGHTMAN_H
 
 #include "common.h"
+#include "math/vector.h"
 
 struct tARGB;
-struct t3Vector;
-struct t4Vector;
 struct tLightMats; // render/ps2graphicsman.h
-struct tLightRecord;
 class cLightInst;
+
+// A light of the course data (SSX 3's name). Only the members decompiled code uses are named. Size 0x5C.
+struct tLightRecord {
+    /* 0x00 */ char Unknown00[4];
+    /* 0x04 */ unsigned int Unknown04; // flags; one with any of 0x70 set has a halo, and they pick its size
+    /* 0x08 */ float Unknown08; // a factor of the colour
+    /* 0x0C */ char Unknown0C[4];
+    /* 0x10 */ t3Vector Colour;
+    /* 0x1C */ char Unknown1C[0xC];
+    /* 0x28 */ t3Vector m_fvWorldPos;
+    /* 0x34 */ char Unknown34[0x28];
+};
 
 // The light manager's interface (SSX 3 name). The vtable pointer is its only member. The number of virtual functions
 // and which of them are pure come from retail's vtable (0x00391E20). Their names, arguments and return types are SSX 3's
