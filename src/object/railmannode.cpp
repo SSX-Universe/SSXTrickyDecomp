@@ -789,8 +789,8 @@ void cLapBoostNode::update()
                 static_cast<t4Vector&>(rider->Unknown140) += offset;
             }
             StateUnknown34[rider->Unknown460] = 1;
-            rider->Unknown150.Vector.X *= 0.92f;
-            rider->Unknown150.Vector.Y *= 0.92f;
+            rider->Unknown150[0] *= 0.92f;
+            rider->Unknown150[1] *= 0.92f;
             t4Vector& velocity = static_cast<t4Vector&>(rider->Unknown150);
             float speed = StateMaxSpeed - velocity * StateUnknown10;
             if (speed > 0.0f) {
