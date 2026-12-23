@@ -119,7 +119,7 @@ public:
 
 // A widget that holds a list of widgets (the retail class has 40 slots; the overrides below are the retail vtable's,
 // at slots 0, 1, 6-8, 10-13, 21, 28, 36 and 39, out-of-line in _Unknown/tu_00268940 and copied in every unit that
-// uses the class). Size 0x134.
+// uses the class). Members end at 0x134, rounded to 0x140 for alignment.
 class cFE3DWGroup : public cFE3DWidget {
 public:
     virtual ~cFE3DWGroup();

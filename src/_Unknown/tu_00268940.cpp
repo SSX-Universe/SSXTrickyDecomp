@@ -1,48 +1,188 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "fe/fe3dstate.h"
+#include "ui/overlayman_callees.h"
+
+struct tDialogData {
+    /* 0x00 */ char Unknown00[16];
+};
+
+// The type information at 0x268DE8 identifies the widget group base.
+class cFE3DDialog : public cFE3DWGroup {
+public:
+    virtual ~cFE3DDialog();
+    virtual void unknownSlot12();
+    void func_00268CE0(const t4Vector& value);
+    virtual int unknownSlot16();
+    void func_00268D00(float value);
+    float func_00268D08();
+    void func_00268D10(const tDialogData& value);
+    tDialogData func_00268D38();
+    void func_00268D60(int index, int value);
+    int func_00268D70(int index);
+    void func_00268D80(int value);
+    int func_00268D88();
+    bool func_00268D90();
+    bool func_00268DB0();
+
+    /* 0x140 */ int Unknown140[5];
+    /* 0x154 */ float Unknown154;
+    /* 0x158 */ tDialogData Unknown158;
+};
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268940);
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268A80);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268BD0);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot12__11cFE3DDialog);
+#ifdef SKIP_ASM
+void cFE3DDialog::unknownSlot12()
+{
+    cListFE3DUpdateOp op;
+    List.traverseFlat(&op);
+    if (Unknown10) {
+        unknownSlot8();
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268C38);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268CE0);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268CE0__11cFE3DDialogRC8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DDialog::func_00268CE0(const t4Vector& value)
+{
+    func_0014F5F0(value.Vector.X, value.Vector.Y, value.Vector.Z, value.Vector.W);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268CF8);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot16__11cFE3DDialog);
+#ifdef SKIP_ASM
+int cFE3DDialog::unknownSlot16()
+{
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268D00);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D00__11cFE3DDialogf);
+#ifdef SKIP_ASM
+void cFE3DDialog::func_00268D00(float value)
+{
+    Unknown154 = value;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268D08);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D08__11cFE3DDialog);
+#ifdef SKIP_ASM
+float cFE3DDialog::func_00268D08()
+{
+    return Unknown154;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268D10);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D10__11cFE3DDialogRC11tDialogData);
+#ifdef SKIP_ASM
+void cFE3DDialog::func_00268D10(const tDialogData& value)
+{
+    Unknown158 = value;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268D38);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D38__11cFE3DDialog);
+#ifdef SKIP_ASM
+tDialogData cFE3DDialog::func_00268D38()
+{
+    return Unknown158;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268D60);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D60__11cFE3DDialogii);
+#ifdef SKIP_ASM
+void cFE3DDialog::func_00268D60(int index, int value)
+{
+    Unknown140[index] = value;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268D70);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D70__11cFE3DDialogi);
+#ifdef SKIP_ASM
+int cFE3DDialog::func_00268D70(int index)
+{
+    return Unknown140[index];
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268D80);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D80__11cFE3DDialogi);
+#ifdef SKIP_ASM
+void cFE3DDialog::func_00268D80(int value)
+{
+    Unknown140[0] = value;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268D88);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D88__11cFE3DDialog);
+#ifdef SKIP_ASM
+int cFE3DDialog::func_00268D88()
+{
+    return Unknown140[0];
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268D90);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268D90__11cFE3DDialog);
+#ifdef SKIP_ASM
+bool cFE3DDialog::func_00268D90()
+{
+    return Unknown140[4] >= 0 && Unknown140[3] >= 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268DB0);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268DB0__11cFE3DDialog);
+#ifdef SKIP_ASM
+bool cFE3DDialog::func_00268DB0()
+{
+    return Unknown140[1] >= 0 && Unknown140[2] >= 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268DD0);
+INCLUDE_ASM("_Unknown/tu_00268940", _$_11cFE3DDialog);
+#ifdef SKIP_ASM
+cFE3DDialog::~cFE3DDialog()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", __tf11cFE3DDialog);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268E38);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot21__11cFE3DWGroup);
+#ifdef SKIP_ASM
+int cFE3DWGroup::unknownSlot21()
+{
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268E40);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268E90);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot7__11cFE3DWGroup);
+#ifdef SKIP_ASM
+void cFE3DWGroup::unknownSlot7()
+{
+    cListFE3DResetActivityOp op;
+    List.traverseFlat(&op);
+    cFE3DWidget::unknownSlot7();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268EE0);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot6__11cFE3DWGroup);
+#ifdef SKIP_ASM
+void cFE3DWGroup::unknownSlot6()
+{
+    cListFE3DSkipActivityOp op;
+    List.traverseFlat(&op);
+    cFE3DThing::unknownSlot6();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268F30);
 
@@ -54,10 +194,23 @@ INCLUDE_ASM("_Unknown/tu_00268940", func_002690B8);
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00269190);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_002691C8);
+INCLUDE_ASM("_Unknown/tu_00268940", destroyListNode__11cFE3DWGroup);
+#ifdef SKIP_ASM
+void cFE3DWGroup::destroyListNode()
+{
+    List.destroyList();
+    cListNode::destroyListNode();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_002691F8);
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00269270);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_002692E8);
+INCLUDE_ASM("_Unknown/tu_00268940", _$_11cFE3DWGroup);
+#ifdef SKIP_ASM
+cFE3DWGroup::~cFE3DWGroup()
+{
+    destroyListNode();
+}
+#endif
