@@ -1,0 +1,110 @@
+#ifndef SOUND_ICEPICK_WORLDSOUND_H
+#define SOUND_ICEPICK_WORLDSOUND_H
+
+#include "common.h"
+#include "math/vector.h"
+#include "math/vector2.h"
+#include "object/counternode.h"
+
+// The volume types (SSX 3's eAudioVolumeType, PSP names).
+enum eAudioVolumeType {
+    kAUDIO_VOLUME_SPHERE = 0,
+    kAUDIO_VOLUME_ELLIPSE = 1,
+    kAUDIO_VOLUME_CONE = 2,
+    kAUDIO_VOLUME_AMBIENT = 3,
+};
+
+// One audio volume record. The records vary in size by type; names and layouts are SSX 3's (PSP names), and the sizes
+// (0x1C, 0x30, 0x30, 0x18) are the same here.
+struct tAudioVolume {
+    /* 0x0 */ eAudioVolumeType m_eType;
+    /* 0x4 */ int m_eTrigger;
+};
+
+struct tAudioVolumeSphere : public tAudioVolume {
+    /* 0x08 */ float m_f3pos[3];
+    /* 0x14 */ float m_fRadius;
+    /* 0x18 */ float m_fDecayRate;
+};
+
+// Radii along m_f3dir and two axes at right angles to it.
+struct tAudioVolumeEllipse : public tAudioVolume {
+    /* 0x08 */ float m_f3pos[3];
+    /* 0x14 */ float m_f3radius[3];
+    /* 0x20 */ float m_f3dir[3];
+    /* 0x2C */ float m_fDecayRate;
+};
+
+// Inside it when nearer than m_fRadius and within the cone around m_f3dir whose cosine is m_fcoscone.
+struct tAudioVolumeCone : public tAudioVolume {
+    /* 0x08 */ float m_f3pos[3];
+    /* 0x14 */ float m_fRadius;
+    /* 0x18 */ float m_f3dir[3];
+    /* 0x24 */ float m_fDecayRate;
+    /* 0x28 */ float m_fcoscone;
+    /* 0x2C */ float m_fDropOff;
+};
+
+struct tAudioVolumeAmbient : public tAudioVolume {
+    /* 0x08 */ float m_f3pos[3];
+    /* 0x14 */ float m_fRadius;
+};
+
+// What tInstanceAudio points to (SSX 3 has a word more in front; the name is the SSX 3 decomp's).
+struct tInstanceAudioData {
+    /* 0x0 */ char Unknown00[4];
+    /* 0x4 */ int NumVolumes;
+    /* 0x8 */ char Volumes[1]; // the volume records
+};
+
+struct tAudioInstanceRecord;
+
+// An instance's audio. Size 8 (SSX 3's is a node of its octree; Tricky's is in a flat grid).
+struct tInstanceAudio {
+    /* 0x0 */ tAudioInstanceRecord* Instance;
+    /* 0x4 */ tInstanceAudioData* Data;
+};
+
+// The world instance with the member the sound code reads past what counternode.h declares (descriptive name).
+struct tAudioInstanceRecord : public tInstanceRecord {
+    /* 0xF4 */ tInstanceAudio* Audio;
+};
+
+// A link of a grid cell's list. Size 8 (descriptive name; "GRID NODES" is the allocation tag).
+struct tAudioGridNode {
+    /* 0x0 */ tInstanceAudio* Audio;
+    /* 0x4 */ tAudioGridNode* Next;
+};
+
+// A cell of the audio grid. Size 0x14 (descriptive name; the allocation tag is "AudioTGroups").
+struct tAudioGridCell {
+    /* 0x00 */ t2Vector Min;
+    /* 0x08 */ t2Vector Max;
+    /* 0x10 */ tAudioGridNode* Head;
+};
+
+// The world's audio emitters, SSX 3's cWorldSound with a grid over the course instead of an octree. Size 0x34.
+class cWorldSound {
+public:
+    int CreateAudioGrid();
+    void CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min, t3Vector& max);
+    void CalcAudioVolumeBox(tAudioVolume* volume, t3Vector& min, t3Vector& max);
+    void AddInstanceToGrid(tInstanceAudio* audio);
+    void TriggerWorldAudio(const t4Vector& position, int view);
+    float CalculateVolume(float type, float distance);
+
+    /* 0x00 */ char* File;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int NumInstances;
+    /* 0x0C */ tInstanceAudio* Instances;
+    /* 0x10 */ int Width; // in cells
+    /* 0x14 */ int Height;
+    /* 0x18 */ tAudioGridCell* Cells;
+    /* 0x1C */ t2Vector Origin;
+    /* 0x24 */ float CellSize;
+    /* 0x28 */ int MaxNodes;
+    /* 0x2C */ tAudioGridNode* Nodes;
+    /* 0x30 */ int NumNodes;
+};
+
+#endif /* SOUND_ICEPICK_WORLDSOUND_H */

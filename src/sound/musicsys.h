@@ -68,7 +68,8 @@ public:
     /* 0x124 */ int mDelayTime;
     /* 0x128 */ int Unknown128;
     /* 0x12C */ int mPathLevel;
-    /* 0x130 */ char Unknown130[0x7134 - 0x130];
+    /* 0x130 */ int Unknown130; // the beats' level, in percent
+    /* 0x134 */ char Unknown134[0x7134 - 0x134];
 };
 
 // The music system. Only the members used by decompiled code are declared.
@@ -112,6 +113,7 @@ public:
     void MUSIC_StartBeatMonitor(int force);
     void MUSIC_StopBeatMonitor(int force);
     void MUSIC_Stop();
+    void func_00225E40(); // unnamed
     void MUSIC_LoadLoopBank();
     void MUSIC_QueueBeat(cMusicStream* stream);
     void func_00224CF8(const char* section); // marks the songs the section of music.inf lists as played

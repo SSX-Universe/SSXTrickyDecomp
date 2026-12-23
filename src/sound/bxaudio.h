@@ -9,6 +9,16 @@
 
 class cBoarder;
 struct tAudioUnknown7C;
+struct tInstanceRecord;
+
+// A rider's wipeout controller (RTTI name). Only the members the sounds read are declared.
+class cWipeOutControl {
+public:
+    /* 0x00 */ char Unknown00[8];
+    /* 0x08 */ float Unknown08;
+    /* 0x0C */ char Unknown0C[0x54];
+    /* 0x60 */ cBoarder* Rider;
+};
 
 // One volume control's levels. Tricky's layout, not SSX 3's (tSoundVolume has no ducked level here). Size 0xC.
 struct tSoundVolume {
@@ -37,6 +47,8 @@ public:
     virtual unsigned int SndRand();
     virtual int SFX_Play2D(int Bank, int Patch); // slot 12: plays it under volume control 4
     virtual int MusicBeatCallback(cMonitorInstance* cue); // slot 13
+    virtual int PlayPositional(int stream, const char* name, int offset, t4vect* position, int priority, void* ptr,
+                               float radius); // slot 14 (SSX 3's name)
 
     // Volume controls (SSX 3's names); Tricky has seven controls and no character channels.
     float GetCurrSetVolume(int control);
@@ -236,6 +248,13 @@ public:
     void Punch(cBoarder* puncher, cBoarder* victim);
     void Wipeout(cBoarder* rider, float boost);
     void WipeoutHit(cBoarder* rider);
+    void WipeoutSlideStart(cWipeOutControl* wipeout);
+    void func_0021D680(cBoarder* rider);
+    void func_0021D9B0(cBoarder* rider);
+    // Sounds of a world instance (WorldSound is SSX 3's name).
+    void WorldSound(tInstanceRecord* inst, int sound);
+    void func_002168F8(tInstanceRecord* inst);
+    void func_0021CA20(FileParser* parser, const char* section, const char* name); // unnamed
     void Land(cBoarder* rider, float speed);
     void func_00235090(cBoarder* rider);
     void Tweak(cBoarder* rider);
@@ -255,7 +274,7 @@ public:
     /* 0x3840 */ int Unknown3840;
     /* 0x3844 */ int Unknown3844;
     /* 0x3848 */ tSoundVolume mSoundVolume[7];
-    /* 0x389C */ char Unknown389C[0x4];
+    /* 0x389C */ float Unknown389C; // the volume control of the music's beats
     /* 0x38A0 */ float mWindVolume; // zeroed by EndWind
     /* 0x38A4 */ int mWindPlaying;
     /* 0x38A8 */ float mDuckLevel[7];
