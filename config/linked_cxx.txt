@@ -11,7 +11,6 @@ _Unknown/tu_00179238
 _Unknown/tu_001C08A8
 render/bxps2ds
 _Unknown/tu_002401A0
-_Unknown/tu_0019C788
 _Unknown/tu_001F1520
 _Unknown/tu_00250368
 _Unknown/tu_00161720
