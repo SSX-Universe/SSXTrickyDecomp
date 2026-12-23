@@ -587,6 +587,8 @@ void SNDDRV_thread(void* arg)
 }
 #endif
 
+INCLUDE_RODATA("snd/ps2/snddrv", D_003B9130);
+
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_init__Fv);
 #ifdef SKIP_ASM
 // 98.3%, see doc/problematic_functions.md
@@ -1964,3 +1966,6 @@ char D_00353D50[0x210] __attribute__((aligned(16))) = { 0 };
 char D_00353F60[0x2000] __attribute__((aligned(16))) = { 0 };
 int D_00355F60 = 0;
 char D_00355F80[0x2C00] __attribute__((aligned(64))) = { 0 };
+
+INCLUDE_RODATA("snd/ps2/snddrv", D_003B91A0);
+
