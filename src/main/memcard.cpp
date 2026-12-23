@@ -176,7 +176,7 @@ void cMCOverlayManager::setTitleString(int file)
     unsigned short title[0x80];
     char name[8];
     if (mFileType == 0) {
-        tAIUnknownRecord* record = &D_00332F28[D_0032DE88];
+        tAIUnknownRecord* record = &gVenueRecords[D_0032DE88];
         strncpy(name, record->Unknown10, 4);
         name[4] = 0;
         copyText(title, getText(0x1CC));
@@ -1883,7 +1883,7 @@ void cMCOverlayManager::GetDeviceDisplayString(int device, unsigned short* pStri
         } else if (!mDevices[device].bFormatted) {
             copyText(pString, getText(0x180));
         } else if (mDevices[device].bCorrectEncoding) {
-            if (func_0017CC48(mDevices[device].szName) == 0) {
+            if (textLength(mDevices[device].szName) == 0) {
                 usprintf(pString, "%s %d %s", getText(0x186), mDevices[device].iFreeSpace, getText(0x17A));
             } else {
                 usprintf(pString, "%s %d %s", mDevices[device].szName, mDevices[device].iFreeSpace, getText(0x17A));

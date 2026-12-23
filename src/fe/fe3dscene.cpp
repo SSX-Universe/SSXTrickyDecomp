@@ -70,24 +70,24 @@ void tFE3DUnknown70::func_00262960(char value)
     if (Unknown00 != value) {
         switch (Unknown00) {
         case 0:
-            func_0013BAD8("onPRClose");
+            restartScript("onPRClose");
             break;
         case 1:
-            func_0013BAD8("onSEClose");
+            restartScript("onSEClose");
             break;
         case 2:
-            func_0013BAD8("onWCClose");
+            restartScript("onWCClose");
             break;
         }
         switch (value) {
         case 0:
-            func_0013BAD8("onPROpen");
+            restartScript("onPROpen");
             break;
         case 1:
-            func_0013BAD8("onSEOpen");
+            restartScript("onSEOpen");
             break;
         case 2:
-            func_0013BAD8("onWCOpen");
+            restartScript("onWCOpen");
             break;
         }
         Unknown00 = value;
@@ -100,7 +100,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262A68__14tFE3DUnknown70);
 void tFE3DUnknown70::func_00262A68()
 {
     cAppMan::TheAppMan->Unknown734->Unknown50->func_0026BE38(2);
-    func_0013BAD8("onTitleOpen");
+    restartScript("onTitleOpen");
     cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271458(1);
 }
 #endif
@@ -164,7 +164,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262CD8__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262CD8()
 {
-    func_0013BAD8("onTitleStop");
+    restartScript("onTitleStop");
     cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271428();
     cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(3);
 }
@@ -259,7 +259,7 @@ INCLUDE_ASM("fe/fe3dscene", openEntry__14tFE3DUnknown70c);
 void tFE3DUnknown70::openEntry(char value)
 {
     Unknown01 = value;
-    func_0013BAD8(D_00347180[value].Name);
+    restartScript(D_00347180[value].Name);
     cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714A8(0);
 }
 #endif
@@ -466,7 +466,7 @@ void cFE3D::Init()
     Unknown1C->close();
     delete Unknown1C;
     Unknown1C = 0;
-    func_0013BAD8("FEStartScript");
+    restartScript("FEStartScript");
     cAppMan::TheAppMan->Unknown08 = 5;
     new ("FogMan", 0) cFogObjMan(4);
     cAppMan::TheAppMan->Unknown728->func_001F1580();
@@ -665,8 +665,8 @@ void cFE3D::unknownSlot5()
             }
             Unknown06 = 2;
         }
-        D_00343050->func_0020EE58(0, 0.02f);
-        D_00343050->func_0020EE58(0, 0.02f);
+        gpBXAudio->func_0020EE58(0, 0.02f);
+        gpBXAudio->func_0020EE58(0, 0.02f);
         return;
     }
     for (int i = 0; i < 2; i++) {
@@ -693,7 +693,7 @@ void cFE3D::unknownSlot5()
         }
     }
     UnknownA8.update();
-    D_00343050->func_0020EE58(0, 0.02f);
+    gpBXAudio->func_0020EE58(0, 0.02f);
 }
 #endif
 

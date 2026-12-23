@@ -42,7 +42,8 @@ public:
     /* 0x000 */ int Unknown000; // how many entries are filled in
     /* 0x004 */ tAIUnknown64Entry Unknown004[12];
 };
-const char* func_00186350(cAIUnknown64* list, int index);
+// Descriptive name: the name of a model in the list.
+const char* getModelEntryName(cAIUnknown64* list, int index);
 
 // The base of the execution managers (the object that runs the game's timer and load threads). Its vtable
 // pointer is at 0 and it has no data. Slots 1-4 are pure virtual.
@@ -166,7 +167,7 @@ public:
 
     // Inline: retail writes them out of line only in _Unknown/tu_0017B748, after its static initialiser and in the reverse order.
     // Descriptive name: the name of a model by its index.
-    const char* getModelName(int index) { return func_00186350(&Unknown64, index); }
+    const char* getModelName(int index) { return getModelEntryName(&Unknown64, index); }
     int func_0017C3A0() { return Unknown64.Unknown000; }
     int func_0017C380(int value) { return Unknown64.findId(value); }
     int func_0017C360(int index) { return Unknown64.getId(index); }

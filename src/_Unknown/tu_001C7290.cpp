@@ -93,8 +93,8 @@ void func_001C72E8(cGame* game)
     }
     graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
-    if (D_00337E08.isActive()) {
-        D_00337E08.render();
+    if (gMenuSystem.isActive()) {
+        gMenuSystem.render();
     }
     if (game->LessonMan != 0) {
         game->LessonMan->render();

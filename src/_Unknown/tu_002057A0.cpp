@@ -64,7 +64,7 @@ static inline void poseJoint(t4Matrix& joint, const t4Matrix& parent, const t3Ve
 static t3Vector D_003D2978 = t3Vector(1.0f, 0.0758f, 0.002f);
 static t3Vector D_003D2968 = t3Vector(1.0f, 0.4746f, 0.0f);
 static t3Vector D_003D2958 = t3Vector(1.0f, 0.9645f, 0.0f);
-t4Matrix D_00341FC0[50];
+t4Matrix gBoneMatrices[50];
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002057A0", poseChildren__14cUnknown205018iP8t4Matrix);
@@ -569,12 +569,12 @@ void cAIUnknown79C::render(int index)
         cUnknown205018& part = getPartAt(model, i);
         partOffsets[part.Header->mPartId] = offset;
         for (int j = 0; j < part.Header->mNumBones; j++) {
-            D_00341FC0[offset + j] = part.Unknown08[j] * getBoneMatrices()[offset + j];
+            gBoneMatrices[offset + j] = part.Unknown08[j] * getBoneMatrices()[offset + j];
         }
         offset += part.Header->mNumBones;
     }
     model = &Unknown3F18[index];
-    cAppMan::TheAppMan->Unknown724->GenerateBlendedMatrices(D_00341FC0, partOffsets, model->BlendedMatrices,
+    cAppMan::TheAppMan->Unknown724->GenerateBlendedMatrices(gBoneMatrices, partOffsets, model->BlendedMatrices,
                                                     model->NumBlendedMatrices, 0);
     cAppMan::TheAppMan->Unknown724->func_001DF478(&Unknown3F18[index], Unknown3D80);
 }
@@ -629,11 +629,11 @@ void cAIUnknown79C::func_00208010(int index)
             cUnknown205018& part = getPartAt(model, i);
             partOffsets[part.Header->mPartId] = offset;
             for (int j = 0; j < part.Header->mNumBones; j++) {
-                D_00341FC0[offset + j] = part.Unknown08[j] * getBoneMatrices()[offset + j];
+                gBoneMatrices[offset + j] = part.Unknown08[j] * getBoneMatrices()[offset + j];
             }
             offset += part.Header->mNumBones;
         }
-        cAppMan::TheAppMan->Unknown724->GenerateBlendedMatrices(D_00341FC0, partOffsets, model->BlendedMatrices,
+        cAppMan::TheAppMan->Unknown724->GenerateBlendedMatrices(gBoneMatrices, partOffsets, model->BlendedMatrices,
                                                         model->NumBlendedMatrices, 0);
         cAppMan::TheAppMan->Unknown724->func_001DF478(Unknown3F18, Unknown3D80);
     }
@@ -744,7 +744,7 @@ void cMdfArchive::addModelPart(const char* name, tCharModel* model)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", _GLOBAL_$I$D_00341FC0);
+INCLUDE_ASM("_Unknown/tu_002057A0", _GLOBAL_$I$gBoneMatrices);
 
 INCLUDE_ASM("_Unknown/tu_002057A0", func_002085E8);
 

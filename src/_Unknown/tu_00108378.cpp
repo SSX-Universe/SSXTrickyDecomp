@@ -142,14 +142,14 @@ void cAirMotion::resolve()
                 func_00122D88(2.0f);
                 scheduleGoodReaction(1, 100.0f);
                 if (func_0011F430() && tricks < 6) {
-                    func_00233448(D_00343050, this);
+                    func_00233448(gpBXAudio, this);
                 }
                 Unknown28 = (Unknown28 + 1) % 4;
             } else if (points > levels[Unknown464->Unknown74]) {
                 scheduleGoodReaction(1, points);
             }
             Unknown5AE0->addLanding(closing);
-            D_00343050->Land(this, points);
+            gpBXAudio->Land(this, points);
         } else {
             Unknown798 = -closing;
             tAIUnknownWipeOut wipeOut;

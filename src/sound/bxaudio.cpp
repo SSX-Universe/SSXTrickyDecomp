@@ -72,8 +72,8 @@ INCLUDE_ASM("sound/bxaudio", SSXAUDIO_Init__Fi);
 #ifdef SKIP_ASM
 void SSXAUDIO_Init(int mode)
 {
-    if (D_00343050 == 0) {
-        D_00343050 = new ("BXAudioSystem", 0x80000040) cBXAudio(14, 4, static_cast<eSOUNDDEF_MODE>(mode));
+    if (gpBXAudio == 0) {
+        gpBXAudio = new ("BXAudioSystem", 0x80000040) cBXAudio(14, 4, static_cast<eSOUNDDEF_MODE>(mode));
     }
 }
 #endif
@@ -82,8 +82,8 @@ INCLUDE_ASM("sound/bxaudio", SSXAUDIO_DeInit__Fv);
 #ifdef SKIP_ASM
 void SSXAUDIO_DeInit()
 {
-    delete D_00343050;
-    D_00343050 = 0;
+    delete gpBXAudio;
+    gpBXAudio = 0;
 }
 #endif
 
@@ -860,7 +860,7 @@ void cBXAudio::func_00211098()
         PurgeScriptSpeech();
     }
     char track[0x40];
-    libc__strcpy_newlib_(track, func_00186350(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Unknown730->Unknown10));
+    libc__strcpy_newlib_(track, getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Unknown730->Unknown10));
     int i;
     for (i = 0; track[i]; i++) {
         track[i] = toUpper(track[i]);
@@ -1081,12 +1081,12 @@ void cBXAudio::func_00211B58()
     MONITOR_DestroyAll(static_cast<tMonitorCallback>(&cBankSys::Play2DCallback));
     BANKMONITOR_DestroyAll();
     func_002151C8();
-    D_00343050->STREAM_Purge(2);
-    D_00343050->ClearAndPurge(0);
-    D_00343050->ClearAndPurge(1);
-    D_00343050->STREAM_SetBaseVolume(2, 0x7F);
-    D_00343050->STREAM_SetBaseVolume(0, 0x7F);
-    D_00343050->STREAM_SetBaseVolume(3, 0x7F);
+    gpBXAudio->STREAM_Purge(2);
+    gpBXAudio->ClearAndPurge(0);
+    gpBXAudio->ClearAndPurge(1);
+    gpBXAudio->STREAM_SetBaseVolume(2, 0x7F);
+    gpBXAudio->STREAM_SetBaseVolume(0, 0x7F);
+    gpBXAudio->STREAM_SetBaseVolume(3, 0x7F);
     func_0021C4D0();
     StopTunnelAmbience();
     gWorldTriggerManager->ResetStates();
@@ -1716,7 +1716,7 @@ void cBXAudio::func_00214E60(int flag)
 {
     int i;
     char trackName[0x40];
-    libc__strcpy_newlib_(trackName, func_00186350(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Unknown730->Unknown10));
+    libc__strcpy_newlib_(trackName, getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Unknown730->Unknown10));
     for (i = 0; trackName[i]; i++) {
         trackName[i] = toLower(trackName[i]);
     }
@@ -2290,7 +2290,7 @@ INCLUDE_ASM("sound/bxaudio", WipeoutSlideEnd__8cBXAudioP8cBoarder);
 void cBXAudio::WipeoutSlideEnd(cBoarder* rider)
 {
     if (rider->Unknown5AE8 >= 0) {
-        D_00343050->BANKMONITOR_StopHandle(rider->Unknown5AE8, 0.75f, MONITOR_BANK);
+        gpBXAudio->BANKMONITOR_StopHandle(rider->Unknown5AE8, 0.75f, MONITOR_BANK);
         rider->Unknown5AE8 = -1;
     }
 }
@@ -3709,7 +3709,7 @@ INCLUDE_ASM("sound/bxaudio", StopTunnelAmbience__8cBXAudio);
 void cBXAudio::StopTunnelAmbience()
 {
     if (Unknown7424 >= 0) {
-        D_00343050->BANKMONITOR_StopHandle(Unknown7424, 2.0f, MONITOR_BANK);
+        gpBXAudio->BANKMONITOR_StopHandle(Unknown7424, 2.0f, MONITOR_BANK);
     }
     Unknown7424 = -1;
 }
@@ -3868,7 +3868,7 @@ INCLUDE_ASM("sound/bxaudio", func_0021E528__8cBXAudioP8cBoarder);
 void cBXAudio::func_0021E528(cBoarder* rider)
 {
     if (rider == GetFocusRider(rider->Unknown38)) {
-        D_00343050->CROWD_PlayTrick(2, ReplayMode() ? 0 : rider->Unknown38);
+        gpBXAudio->CROWD_PlayTrick(2, ReplayMode() ? 0 : rider->Unknown38);
     }
 }
 #endif
@@ -4053,7 +4053,7 @@ extern const char D_0039E9D8[];
 extern const char D_0039E9F0[];
 extern const char D_0039EA08[];
 extern const char D_0039EA20[];
-cBXAudio* D_00343050 = 0;
+cBXAudio* gpBXAudio = 0;
 float gSFXScaling = 1.0f;
 float gMusicScaling = 1.0f;
 float gCharSpchScaling = 1.0f;

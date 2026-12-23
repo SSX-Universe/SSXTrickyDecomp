@@ -302,7 +302,7 @@ tMIR cDebugMenu::onCommand(cMenuItem* item, int command)
         cAppMan::TheAppMan->Unknown730->restart();
         return MIR_PopMenu;
     case 2:
-        D_00337E08.activate(0);
+        gMenuSystem.activate(0);
         cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(9, -1);
         cAppMan::TheAppMan->Unknown730->Unknown38->getReplayOverlay()->setState(1);
         return MIR_Null;
@@ -315,8 +315,8 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", onGainFocus__10cDebugMenuP8cMenuSys);
 #ifdef SKIP_ASM
 void cDebugMenu::onGainFocus(cMenuSys* menuSys)
 {
-    D_00343050->PauseAudio();
-    D_00343050->func_00215458();
+    gpBXAudio->PauseAudio();
+    gpBXAudio->func_00215458();
     cMenu::onGainFocus(menuSys);
 }
 #endif
@@ -327,7 +327,7 @@ void cDebugMenu::onLoseFocus()
 {
     if (!MenuSys->MenuDepth && !cAppMan::TheAppMan->Unknown730->Unknown54) {
         bxLogPrint("Resume\n");
-        D_00343050->ResumeAudio();
+        gpBXAudio->ResumeAudio();
     }
     if (cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->Loaded) {
         cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(9, -1);
@@ -381,11 +381,11 @@ cSoundVolumeMenu::cSoundVolumeMenu()
       PresetItem(9, &Preset, "Presets", 6, PresetNames), LanguageItem(10, &Language, "Language", 5, LanguageNames),
       SongItem(11)
 {
-    Preset = D_00343050->mPreset;
-    MasterVolume = static_cast<int>(D_00343050->GetCurrSetVolume(0));
-    MusicVolume = static_cast<int>(D_00343050->GetCurrSetVolume(1));
-    SFXVolume = static_cast<int>(D_00343050->GetCurrSetVolume(4));
-    PAVolume = static_cast<int>(D_00343050->GetCurrSetVolume(2));
+    Preset = gpBXAudio->mPreset;
+    MasterVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(0));
+    MusicVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(1));
+    SFXVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(4));
+    PAVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(2));
     setupSongs();
     addItem(&MasterVolumeItem, -1);
     addItem(&MusicVolumeItem, -1);
@@ -400,14 +400,14 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", setupSongs__16cSoundVolumeMenu);
 #ifdef SKIP_ASM
 void cSoundVolumeMenu::setupSongs()
 {
-    int count = D_00343050->getNumActiveSongs();
+    int count = gpBXAudio->getNumActiveSongs();
     for (int i = 0; i < count; i++) {
-        Songs[i].Text = D_00343050->SongNames[D_00343050->CurrentSong];
+        Songs[i].Text = gpBXAudio->SongNames[gpBXAudio->CurrentSong];
         Songs[i].Value = i;
-        D_00343050->MUSIC_NextSong();
+        gpBXAudio->MUSIC_NextSong();
     }
     Song = 0;
-    D_00343050->MUSIC_SelectSong(0);
+    gpBXAudio->MUSIC_SelectSong(0);
     SongItem.setEnumTags(count, Songs);
     SongItem.setEnum(&Song);
     SongItem.setCaption("Music Selection");
@@ -429,27 +429,27 @@ void cSoundVolumeMenu::onChange(cMenuItem* item)
 {
     switch (item->ID) {
     case 7:
-        D_00343050->SetCurrVolume(0, bracket(0.0f, MasterVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(0, bracket(0.0f, MasterVolume * (1.0f / 11.0f), 1.0f));
         break;
     case 0:
-        D_00343050->SetCurrVolume(1, bracket(0.0f, MusicVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(1, bracket(0.0f, MusicVolume * (1.0f / 11.0f), 1.0f));
         break;
     case 1:
-        D_00343050->SetCurrVolume(4, bracket(0.0f, SFXVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(4, bracket(0.0f, SFXVolume * (1.0f / 11.0f), 1.0f));
         break;
     case 2:
-        D_00343050->SetCurrVolume(2, bracket(0.0f, PAVolume * (1.0f / 11.0f), 1.0f));
+        gpBXAudio->SetCurrVolume(2, bracket(0.0f, PAVolume * (1.0f / 11.0f), 1.0f));
         break;
     case 9:
-        D_00343050->SetPreset(Preset);
-        MasterVolume = static_cast<int>(D_00343050->GetCurrSetVolume(0));
-        MusicVolume = static_cast<int>(D_00343050->GetCurrSetVolume(1));
-        SFXVolume = static_cast<int>(D_00343050->GetCurrSetVolume(4));
-        PAVolume = static_cast<int>(D_00343050->GetCurrSetVolume(2));
+        gpBXAudio->SetPreset(Preset);
+        MasterVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(0));
+        MusicVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(1));
+        SFXVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(4));
+        PAVolume = static_cast<int>(gpBXAudio->GetCurrSetVolume(2));
         break;
     case 11:
-        D_00343050->MUSIC_SelectSong(Song);
-        D_00343050->PlayReplayMusic();
+        gpBXAudio->MUSIC_SelectSong(Song);
+        gpBXAudio->PlayReplayMusic();
         break;
     }
 }

@@ -34,9 +34,9 @@ int cAIUnknown64::fill()
     Unknown000 = 0;
     for (int i = 0; i < 13; i++) {
         if (i != 12) {
-            libc__strcpy_newlib_(Unknown004[Unknown000].Name, D_00332F28[i].Unknown10);
-            sprintf(Unknown004[Unknown000].Path, "data/models/%s.big", D_00332F28[i].Unknown14);
-            Unknown004[Unknown000].Unknown80 = D_00332F28[i].Unknown00;
+            libc__strcpy_newlib_(Unknown004[Unknown000].Name, gVenueRecords[i].Unknown10);
+            sprintf(Unknown004[Unknown000].Path, "data/models/%s.big", gVenueRecords[i].Unknown14);
+            Unknown004[Unknown000].Unknown80 = gVenueRecords[i].Unknown00;
             Unknown000++;
         }
     }
@@ -53,9 +53,9 @@ void cAIUnknown64::clear()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00186268", func_00186350__FP12cAIUnknown64i);
+INCLUDE_ASM("_Unknown/tu_00186268", getModelEntryName__FP12cAIUnknown64i);
 #ifdef SKIP_ASM
-const char* func_00186350(cAIUnknown64* list, int index)
+const char* getModelEntryName(cAIUnknown64* list, int index)
 {
     return list->Unknown004[index].Name;
 }

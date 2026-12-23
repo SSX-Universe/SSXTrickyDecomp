@@ -67,9 +67,9 @@ tCourseOrder* findShowoffOrder(int course, int* index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016BAA8__Fii);
+INCLUDE_ASM("_Unknown/tu_0016B9A0", getShowoffMedal__Fii);
 #ifdef SKIP_ASM
-int func_0016BAA8(int score, int course)
+int getShowoffMedal(int score, int course)
 {
     if (course == 6) {
         if (score >= 800000) {

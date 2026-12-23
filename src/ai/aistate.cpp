@@ -38,7 +38,7 @@ void cPreRaceHandler::OnGainState(cAI& ai)
     cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
     cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript("PreLoad", 1);
     if (!ai.func_00112848()) {
-        func_0013BAD8("NoCountdown");
+        restartScript("NoCountdown");
     }
     ai.startModeScripts();
 }
@@ -180,7 +180,7 @@ void cPreRaceHandler::OnUpdate(cAI& ai)
         State = 0x12;
     }
     if (State == 0x12) {
-        D_00343050->func_00214E08();
+        gpBXAudio->func_00214E08();
         gWorldTriggerManager->MonitorTriggers(true, false);
         if (ai.Unknown4F8) {
             State = 0x13;
@@ -236,7 +236,7 @@ INCLUDE_ASM("ai/aistate", OnLoseState__17cStartRaceHandlerR3cAI);
 void cStartRaceHandler::OnLoseState(cAI& ai)
 {
     if (!ai.func_00112848()) {
-        func_0013BAD8("NoCountdown");
+        restartScript("NoCountdown");
         ai.startModeScripts();
     }
 }
@@ -252,7 +252,7 @@ void cCountdownHandler::OnGainState(cAI& ai)
 {
     int skip = ai.func_00112848();
     if (skip) {
-        func_0013BAD8("StartCountdown");
+        restartScript("StartCountdown");
         ai.startModeScripts();
         if (!ai.isLessonMode()) {
             ai.Unknown08 = -300.0f;
@@ -274,18 +274,18 @@ void cCountdownHandler::OnUpdate(cAI& ai)
     if (ai.Unknown08 >= 0.0f) {
         ai.setAIState(AIS_Race);
         if (ai.func_00112848()) {
-            func_0013BAD8("EndCountdown");
+            restartScript("EndCountdown");
             ai.startModeScripts();
         }
         cReplay* net = cAppMan::TheAppMan->Unknown730->Unknown40;
         if (!net || !net->isPlayback()) {
-            D_00343050->func_00215288();
+            gpBXAudio->func_00215288();
         }
     } else {
         cReplay* net = cAppMan::TheAppMan->Unknown730->Unknown40;
         if (!net || !net->isPlayback()) {
             if (EA::Math::floatToInt(ai.Unknown08) % 60 == 0) {
-                D_00343050->func_00216930();
+                gpBXAudio->func_00216930();
             }
         }
     }
@@ -310,7 +310,7 @@ void cRaceHandler::OnGainState(cAI& ai)
     }
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 == 3 || roster->Unknown320 == 5) {
-        ai.Unknown08 = (D_00332F28 + roster->Unknown31C)->Unknown0C / 100.0f;
+        ai.Unknown08 = (gVenueRecords + roster->Unknown31C)->Unknown0C / 100.0f;
     } else {
         ai.Unknown08 = 0.0f;
     }
@@ -345,7 +345,7 @@ void cRaceHandler::OnUpdate(cAI& ai)
             }
         }
         if (racing) {
-            D_00343050->SayTimeUp();
+            gpBXAudio->SayTimeUp();
         }
     } else {
         ai.Unknown08 += 1.0f / 60.0f;
@@ -362,7 +362,7 @@ void cRaceHandler::OnUpdate(cAI& ai)
             }
         }
         if (finished) {
-            D_00343050->func_0021D610(0, 0.65f);
+            gpBXAudio->func_0021D610(0, 0.65f);
             ai.finishRace(-1);
         }
     }
@@ -549,7 +549,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     switch (D_0032B390.getRoster()->Unknown320) {
     case 3:
     case 5:
-        if (func_0016BAA8(rider->Unknown5820.Unknown74.Unknown7C, D_0032B390.Roster.Unknown31C) == 3) {
+        if (getShowoffMedal(rider->Unknown5820.Unknown74.Unknown7C, D_0032B390.Roster.Unknown31C) == 3) {
             Unknown0C = kRaceLoadMode4;
         } else {
             Unknown0C = kRaceLoadMode3;

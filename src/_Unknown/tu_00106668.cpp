@@ -36,7 +36,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
             tAIUnknownTable& data = D_0032B390;
             tAIUnknownRoster& roster = data.Roster;
             if (roster.Unknown320 == 5 || roster.Unknown320 == 3) {
-                if (func_0016BAA8(Unknown5820.Unknown74.Unknown7C, roster.Unknown31C) == 3) {
+                if (getShowoffMedal(Unknown5820.Unknown74.Unknown7C, roster.Unknown31C) == 3) {
                     scheduleBadReaction(1);
                 } else {
                     scheduleGoodReaction(1, 0.0f);
