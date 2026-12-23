@@ -153,11 +153,33 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "memory");
     }
 
-    // The translation (SSX 3's name). Retail copies the row twice where it is passed on (0x001C7E90 and
-    // cPS2GraphicsMan::RenderModel).
+    // The first row, by value (SSX 3's name and form).
+    t4Vector getXAxis() const
+    {
+        t4Vector axis;
+        axis.Quad = Rows[0].Quad;
+        return axis;
+    }
+
+    t4Vector getYAxis() const
+    {
+        t4Vector axis;
+        axis.Quad = Rows[1].Quad;
+        return axis;
+    }
+
+    t4Vector getZAxis() const
+    {
+        t4Vector axis;
+        axis.Quad = Rows[2].Quad;
+        return axis;
+    }
+
+    // The translation, by value (SSX 3's; in line in cPS2GraphicsMan::RenderModel).
     t4Vector getOffset() const
     {
-        t4Vector offset(Rows[3]);
+        t4Vector offset;
+        offset.Quad = Rows[3].Quad;
         return offset;
     }
 
