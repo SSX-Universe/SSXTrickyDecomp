@@ -685,18 +685,7 @@ void cBxCamera::func_00177020()
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00177078__9cBxCamera);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
-// Descriptive names: whether the replay has played back to the end of its recording, and whether it is still going.
-// They are inlines, as retail makes a value of each result before it tests it.
-static inline bool isAtEnd(cReplay* replay)
-{
-    return replay->isPlayback() && replay->Unknown34 == replay->Unknown30;
-}
-static inline bool isMoving(cReplay* replay)
-{
-    return replay->State != 3 && !isAtEnd(replay);
-}
-
+// 94.3%, see doc/problematic_functions.md
 // A camera for a mode of the camera.
 struct tCamModeName {
     int Mode;
@@ -727,12 +716,12 @@ void cBxCamera::func_00177078()
             tCamRegionData* data = static_cast<tCamRegionData*>(func_0016E408(file, 4));
             while (data) {
                 CamRegion region(data);
-                if ((!single && region.forOne() == true) ||
-                    (single == 1 && Mode == 7 && region.forTwo() == single)) {
+                if ((!single && region.Data->Unknown164 != 0) ||
+                    (single == 1 && Mode == 7 && region.Data->Unknown168 != 0)) {
                     int skip = 0;
                     cBoarder* boarder = Unknown4E8[region.Data->Unknown154].Boarder;
                     if (boarder) {
-                        if (region.Data->Unknown16C && !boarder->hasUnknown418()) {
+                        if (region.Data->Unknown16C && boarder->Unknown418 < 0) {
                             skip = 1;
                         }
                         if (region.Data->Unknown170 && !boarder->Unknown114) {
@@ -769,7 +758,8 @@ void cBxCamera::func_00177078()
     int running = Unknown034;
     cReplay* replay = D_00337C58->Unknown730->Unknown40;
     Unknown01C = 0;
-    if (!replay || isMoving(replay) || Unknown004) {
+    if (!replay || (replay->State != 3 && !(replay->isPlayback() && replay->Unknown34 == replay->Unknown30)) ||
+        Unknown004) {
         func_00175F50();
         func_00175CB0();
         func_00177020();

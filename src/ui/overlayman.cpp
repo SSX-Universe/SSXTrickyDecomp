@@ -1517,7 +1517,7 @@ cPauseMenuOverlay::cPauseMenuOverlay()
     func_001AC678();
     func_001AD198();
     Unknown7E8 = -1;
-    Unknown7F8.Unknown00 = D_00337C58->Unknown60;
+    Unknown7F8.Font = reinterpret_cast<cFont*>(D_00337C58->Unknown60);
     D_0032B390.Unknown3704 = 0;
     D_0032B390.Unknown3708 = 0;
     D_0032B390.Unknown370C = 0;

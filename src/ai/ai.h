@@ -36,7 +36,7 @@ class cLessonMan;
 class cAIWorld;
 class cAIUnknownPlayer;
 class cLessonRiderLink;
-struct tComputerInput; // defined in _Unknown/tu_00138210.cpp
+union tComputerInput; // defined in ai/boarderstate.h or tu_00138210.cpp
 class cUnknownTextTable;
 class tSequenceAnim;
 
@@ -308,6 +308,12 @@ public:
     /* 0x4 */ int Unknown4;
     /* 0x8 */ tCamSceneActor* Actors; // eight of them
 };
+
+// A camera file's record of kind 1 (unnamed): the numbers of the animations, below zero after the last one.
+struct tCamAnimationList {
+    int Ids[1];
+};
+
 // CamAnimation derives from cOfflineObject (RTTI at 0x16DC68). Its vtable is at 0x37EE70.
 class CamAnimation : public cOfflineObject {
 public:
@@ -318,7 +324,7 @@ public:
     void func_0016DAA8();
     bool func_0016DB88();
 
-    /* 0x04 */ int* Animations;
+    /* 0x04 */ tCamAnimationList* Animations;
     /* 0x08 */ int Index;
     /* 0x0C */ int Rider;
     /* 0x10 */ int Unknown10;
@@ -384,10 +390,6 @@ public:
     CamRegion(tCamRegionData* data) { Data = data; }
     virtual ~CamRegion();
     int func_00171E28(tCamTarget* targets, tCamTarget* others, int kind);
-    // Descriptive names: whether the region counts in a race of one, and in one of two in mode 7. Inlines, as retail
-    // compares their results with 1 and with the number at 0x00337774.
-    bool forOne() const { return Data->Unknown164 != 0; }
-    bool forTwo() const { return Data->Unknown168 != 0; }
 
     /* 0x4 */ tCamRegionData* Data;
 };

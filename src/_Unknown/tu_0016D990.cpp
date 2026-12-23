@@ -5,7 +5,7 @@ INCLUDE_ASM("_Unknown/tu_0016D990", __12CamAnimationPCc);
 #ifdef SKIP_ASM
 CamAnimation::CamAnimation(const char* name)
 {
-    Animations = static_cast<int*>(func_0016E518(name, 1));
+    Animations = static_cast<tCamAnimationList*>(func_0016E518(name, 1));
 }
 #endif
 
@@ -13,24 +13,24 @@ INCLUDE_ASM("_Unknown/tu_0016D990", __12CamAnimationPCcT1);
 #ifdef SKIP_ASM
 CamAnimation::CamAnimation(const char* name, const char* suffix)
 {
-    Animations = static_cast<int*>(func_0016E588(name, suffix, 1));
+    Animations = static_cast<tCamAnimationList*>(func_0016E588(name, suffix, 1));
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DA10__12CamAnimationibRC8t4Vectorf);
 #ifdef SKIP_ASM
-// 90.4%, see doc/problematic_functions.md
 void CamAnimation::func_0016DA10(int rider, bool flag, const t4Vector& position, float value)
 {
-    Index = 0;
+    Unknown14 = flag;
     Position = position;
     Unknown30 = value;
     Rider = rider;
-    Unknown14 = flag;
+    Index = 0;
     cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(rider);
-    if (Animations && Animations[Index] >= 0) {
+    int animation;
+    if (Animations && (animation = Animations->Ids[Index]) >= 0) {
         Unknown10 = 1;
-        D_0032EDC0.func_00169BE8(boarder, Animations[Index]);
+        D_0032EDC0.func_00169BE8(boarder, animation);
     } else {
         Unknown10 = 0;
     }
@@ -49,10 +49,10 @@ void CamAnimation::func_0016DAA8()
     }
     if (boarder->Unknown46C0.func_0015FE70(0) >= 1.0f) {
         Index++;
-        if (Animations[Index] < 0) {
+        if (Animations->Ids[Index] < 0) {
             Index = 0;
         }
-        D_0032EDC0.func_00169BE8(boarder, Animations[Index]);
+        D_0032EDC0.func_00169BE8(boarder, Animations->Ids[Index]);
     }
 }
 #endif

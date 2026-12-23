@@ -160,9 +160,9 @@ public:
     /* 0x410 */ int Unknown420;
     /* 0x414 */ int Unknown424;
     /* 0x418 */ int Unknown428;
-    // Descriptive names: retail compares Unknown424 twice, and tests Unknown418's sign as a value of its own.
+    // Descriptive name. An inline, as retail compares Unknown424 with two numbers one after the other
+    // (func_00177078), which GCC makes a range test for the member itself.
     int getUnknown424() const { return Unknown424; }
-    bool hasUnknown418() const { return Unknown418 >= 0; }
     /* 0x41C */ int Unknown42C;
     /* 0x420 */ tAIUnknownCell Unknown430;
     /* 0x438 */ float Unknown448;
