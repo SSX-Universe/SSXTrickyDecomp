@@ -733,13 +733,17 @@ def pad_owned_data():
             continue
         m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.(?:data|sdata|rodata)), ([^\]]+)\]", line)
         if m:
-            owned[(m.group(2).strip(), m.group(1))] = 8
+            # A linked unit's .rodata goes to 16 when the next entry starts on 16: retail's jump tables are
+            # 16-aligned, and a unit's compiled object only carries that alignment within itself (SSX 3's rule).
+            linked16 = m.group(1) == ".rodata" and m.group(2).strip() in LINKED_CXX_UNITS and entries[i + 1][0] % 16 == 0
+            owned[(m.group(2).strip(), m.group(1))] = 16 if linked16 else 8
             continue
         # A config/linked_cxx.txt unit's compiled object replaces splat's file for its undotted entries too, and its
         # code is padded to 8 as well (the INCLUDE_ASM object holds that padding as a nop).
         m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (s?data|rodata|cpp|c), ([^\]]+)\]", line)
         if m and m.group(2).strip() in LINKED_CXX_UNITS:
-            owned[(m.group(2).strip(), ".text" if m.group(1) in ("cpp", "c") else "." + m.group(1))] = 8
+            align = 16 if m.group(1) == "rodata" and entries[i + 1][0] % 16 == 0 else 8
+            owned[(m.group(2).strip(), ".text" if m.group(1) in ("cpp", "c") else "." + m.group(1))] = align
     lines = path.read_text(encoding="utf-8").split("\n")
     out = []
     for line in lines:
