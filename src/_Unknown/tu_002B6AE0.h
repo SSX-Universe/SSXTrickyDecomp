@@ -5,7 +5,7 @@
 #pragma interface
 
 #include "gamesock_libc.h"
-#include "_Unknown/tu_002B7F58.h"
+#include "gamesock/string_.h"
 
 // A stack of truth values that is resized for every value. Its name isn't known: it has that of its first function.
 class cUnknown2B70C0 {

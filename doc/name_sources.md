@@ -346,6 +346,12 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `tu_002BEBE8`, 0x2BEBE8-0x2BECA0 | `src/lib/path/pathdebug.cpp` | SSX 3 path | `PATHI_error`, `PATHI_printf` and `PATHI_debugprintf`, functions of SSX 3's `pathdebug` |
 | `tu_002BEBE8` from 0x2BECA0 + `tu_002C0AF8` | `src/_Unknown/tu_002BECA0.cpp` | none yet | functions of several of SSX 3's later `lib/path` files, mixed; the file orders of GoldenEye and NFL Street 2 don't fit either |
 
+### Split pass 8 (2026-12-24)
+
+| Old unit or range | New file | Evidence |
+|---|---|---|
+| `tu_002B7F58` | `gamesock/string_` | retail path `D:/ssxdvd/ps2/source/gamesock/string_.cpp` (0x3B8B58), asserted throughout; `CString` |
+
 ## `object/railmannode` class mapping
 
 The unit is not one SSX 3 file: it holds the node classes SSX 3 spreads over `object/boostnode`, `fencenode`,

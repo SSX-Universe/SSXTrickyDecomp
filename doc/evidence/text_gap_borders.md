@@ -135,7 +135,7 @@ from splat's empty functions and are no evidence of a file.
 | 26FE50-270038 | `_Unknown/tu_0026FE50` | type info 0x26FE00 (8); per-file copy of __builtin_delete 0x26FD88 end the file before it | `_Unknown/tu_00270038` |
 | 2714C0-2715C8 | `_Unknown/tu_002714C0` | none: it starts where the unit before ends | `_Unknown/tu_00271238;`; `fe/fe3dstate` |
 | 2B7118-2B71D0 | `_Unknown/tu_002B7118` | type info 0x2B7080; per-file inline copy 0x2B70C0 end the file before it | `_Unknown/tu_002B71D0` |
-| 2B79F8-2B7F58 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `_Unknown/tu_002B7F58` (0x2B7EF0 shares class CString with it) |
+| 2B79F8-2B7F58 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `gamesock/string_` (0x2B7EF0 shares class CString with it) |
 
 ## `bx/appman` divided at 0x17C530
 
@@ -296,7 +296,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 2B6A70-2B6AE0 | `_Unknown/tu_002B69B0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
 | 2B70C0-2B7118 | `_Unknown/tu_002B6AE0` (end) | inline copies | inline copy (the same code at 0x2B79A0) behind the type info of CCommDriver | - |
 | 2B79A0-2B79F8 | `_Unknown/tu_002B71D0` (end) | inline copies | inline copy (the same code at 0x2B70C0) behind the type info of CDeci2CopydataCommDriver | - |
-| 2B9F90-2B9FD8 | `_Unknown/tu_002B7F58` (end) | class or vtable | `C8bitBuffer`'s functions (0x2B9F98 here) lie on both sides and nowhere else | - |
+| 2B9F90-2B9FD8 | `gamesock/string_` (end) | class or vtable | `C8bitBuffer`'s functions (0x2B9F98 here) lie on both sides and nowhere else | - |
 | 2BAB08-2BAB58 | `_Unknown/tu_002B9FD8` (end) | class or vtable | `cPS2VideoPlayer`'s functions (0x2BAB08 here) lie on both sides and nowhere else | - |
 
 ## Parts still separate
