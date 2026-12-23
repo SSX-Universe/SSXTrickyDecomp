@@ -612,9 +612,12 @@ void cBoarder::func_0011A798(int arg, const t4Vector& a, const t4Vector& b)
 }
 #endif
 
-void func_0011A7A0()
+INCLUDE_ASM("ai/boarder", func_0011A7A0__8cBoarderf);
+#ifdef SKIP_ASM
+void cBoarder::func_0011A7A0(float)
 {
 }
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011A7A8__8cBoarder);
 #ifdef SKIP_ASM
@@ -1964,17 +1967,23 @@ void func_00122D78()
 {
 }
 
-void func_00122D80()
+INCLUDE_ASM("ai/boarder", func_00122D80__8cBoarderf);
+#ifdef SKIP_ASM
+void cBoarder::func_00122D80(float)
 {
 }
+#endif
 
 void func_00122D88()
 {
 }
 
-void func_00122D90()
+INCLUDE_ASM("ai/boarder", func_00122D90__8cBoarderi);
+#ifdef SKIP_ASM
+void cBoarder::func_00122D90(int)
 {
 }
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00122D98);
 

@@ -602,11 +602,11 @@ public:
     virtual void func_00122E50();
     virtual void func_0011A348(tPathEventNode* event);
     virtual void func_0011A798(int arg, const t4Vector& a, const t4Vector& b);
-    virtual void func_0011A7A0();
+    virtual void func_0011A7A0(float value);
     virtual float func_00122E20();
-    virtual void func_00122D90();
+    virtual void func_00122D90(int value);
     virtual void func_00122D88(float value);
-    virtual void func_00122D80();
+    virtual void func_00122D80(float value);
     virtual void func_00122D78();
     virtual void func_00122D70();
     virtual void func_00122D68();
