@@ -129,8 +129,8 @@ float cUnknown1F0E58::func_001F0F48()
         float end = static_cast<float>(End) / 1000.0f;
         float base = static_cast<float>(Base) / 1000.0f;
         float wave = func_00250D60(static_cast<float>(Count) / Rate * 6.28318f); // the sine, from -1 to 1
-        float level = (end + base) * 0.5f; // the middle, then moved by the wave
-        level += wave * (end - level);
+        float middle = (end + base) * 0.5f;
+        float level = middle + wave * (end - middle); // worked out before the test of Count, as in retail
         if (Count == 0) {
             return 0.0f;
         }
