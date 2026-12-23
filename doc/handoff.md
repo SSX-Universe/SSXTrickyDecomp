@@ -65,6 +65,8 @@ Run everything from the repo root, in WSL:
 
    - It rebuilds and regenerates `MATCHING.md`.
    - It fails on any DROP (a file lost matches) or LOST-MATCH (a function that matched stopped matching).
+   - It runs `tools/check_callees.py`, which fails when compiled code calls a symbol that nothing defines (a wrong class,
+     argument type or name in a declaration). Give the callee its name with `tools/rename_symbol.py`, or fix the declaration.
    - It links the executable, which must be byte-identical.
    - It prints PASS or FAIL. A FAIL must be fixed before committing.
    - If it lists "renamed, moved or gone" names, check that each one still matches under its new name.

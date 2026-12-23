@@ -7,8 +7,9 @@
 # 2. compares it with the base commit's MATCHING.md (tools/funcs_lost.py): DROP = a file has fewer Matching
 #    functions, LOST-MATCH = a function was Matching and isn't now; names that vanished are listed so a rename
 #    can be checked by hand;
-# 3. builds and links the full executable, which must end with "out/SLUS_203.26: OK".
-# Exit status 0 only when there is no DROP, no LOST-MATCH and the link is OK.
+# 3. checks that every function the compiled objects call exists (tools/check_callees.py), while they are complete;
+# 4. builds and links the full executable, which must end with "out/SLUS_203.26: OK".
+# Exit status 0 only when there is no DROP, no LOST-MATCH, no unknown callee and the link is OK.
 BASE="${1:-HEAD}"
 cd "$(dirname "$0")/.." && . .venv/bin/activate || exit 1
 T=$(mktemp -d)
@@ -17,10 +18,13 @@ git show "$BASE:MATCHING.md" > "$T/base.md" || exit 1
 ninja -j3 2>&1 | grep -E "error|FAILED" -A2 | head -20
 python3 tools/matching_report.py | head -1
 python3 tools/funcs_lost.py "$T/base.md" MATCHING.md | tee "$T/lost.txt"
+CALLEES=0
+python3 tools/check_callees.py || CALLEES=1
 ./configure.py -c >/dev/null 2>&1
 LINK=$(ninja -j3 2>&1 | tail -1); echo "$LINK"
 STATUS=0
 grep -qE '^(DROP|LOST-MATCH)' "$T/lost.txt" && STATUS=1
+[ $CALLEES = 0 ] || { echo "FAIL: compiled code calls symbols that nothing defines"; STATUS=1; }
 case "$LINK" in *"out/SLUS_203.26: OK"*) ;; *) echo "FAIL: the linked executable is not byte-identical"; STATUS=1;; esac
 rm -rf "$T"
 [ $STATUS = 0 ] && echo "PASS" || echo "FAIL"
