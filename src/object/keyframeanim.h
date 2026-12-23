@@ -59,6 +59,8 @@ public:
     virtual ~cAnimFrame();
     virtual void update(float time);
     void init();
+    // SSX 3 name; Tricky's also updates the animation to time.
+    void setAnimRecord(const tAnimRecord* record, float time);
 
     /* 0x00 */ char Unknown00[8];
     /* 0x08 */ int Seg[16]; // each active channel's current segment
@@ -72,6 +74,7 @@ public:
     cMeshAnimFrame();
     void func_001CB658(const t4Matrix& matrix);
     void writeToReplayFrame(class cBxReplayFrame* data);
+    void readFromReplayFrame(class cBxReplayFrame* data);
     virtual ~cMeshAnimFrame();
     virtual void update(float time);
     void init();
