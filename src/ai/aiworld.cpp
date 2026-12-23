@@ -148,40 +148,14 @@ void func_00115FE8(cAIWorld* world)
 
 INCLUDE_ASM("ai/aiworld", func_001160F8__8cAIWorldRC6t4vect);
 #ifdef SKIP_ASM
-// 79.9%, see doc/problematic_functions.md
 void cAIWorld::func_001160F8(const t4vect& position)
 {
-    int maxX = 0;
-    int maxY = 0;
-    int minX = 0x7FFFFFFF;
-    int minY = 0x7FFFFFFF;
-    cAIUnknownRefTable* table = D_00346488.Resolver.RefMan.Table;
-    int x = EA::Math::floatToInt((position.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28);
-    int y = EA::Math::floatToInt((position.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28);
-    if (maxX < x) {
-        maxX = x;
-    }
-    if (x - 2 < minX) {
-        minX = x - 2;
-    }
-    if (maxY < y) {
-        maxY = y;
-    }
-    if (y - 2 < minY) {
-        minY = y - 2;
-    }
-    if (table->Unknown2C - 1 < maxX) {
-        maxX = table->Unknown2C - 1;
-    }
-    if (minX < 0) {
-        minX = 0;
-    }
-    if (table->Unknown30 - 1 < maxY) {
-        maxY = table->Unknown30 - 1;
-    }
-    if (minY < 0) {
-        minY = 0;
-    }
+    int minX;
+    int minY;
+    int maxX;
+    int maxY;
+    resetCellRange(minX, minY, maxX, maxY);
+    addToCellRange(position.Vector.X, position.Vector.Y, minX, minY, maxX, maxY);
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
             func_00116420(getCell(D_00346488.Resolver.RefMan, i, j));
