@@ -10,7 +10,7 @@ void func_00250C10(float angle, float* sine, float* cosine);
 static const float SpeedTolerance = 138.88889f; // 5 km/h in cm/s (descriptive name)
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001371E0", calcTilt__9cComputerRC6t4vect);
+INCLUDE_ASM("ai/cmpturn", calcTilt__9cComputerRC6t4vect);
 #ifdef SKIP_ASM
 // How steeply a direction runs along the rider's slope: removes the direction's component along the side axis,
 // normalises the rest and scales its part along the second axis by the rider's setting.
@@ -28,7 +28,7 @@ float cComputer::calcTilt(const t4vect& target)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001371E0", calcTurn__9cComputerRC6t4vect);
+INCLUDE_ASM("ai/cmpturn", calcTurn__9cComputerRC6t4vect);
 #ifdef SKIP_ASM
 // The stick value that turns towards the target: the target's angle from the rider's direction, in the plane across
 // the up axis, scaled, with a dead zone and a limit.
@@ -70,7 +70,7 @@ static inline float scaleSetting(float setting, float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001371E0", followPathCruise__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/cmpturn", followPathCruise__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 // Follows the path: steers along it, keeps to a speed zone's speed and boosts when it can. A jump event ahead
 // switches to the jump setup; a rider near by switches to attacking or avoiding him.
@@ -117,7 +117,7 @@ void cComputer::followPathCruise(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001371E0", jumpSetupCruise__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/cmpturn", jumpSetupCruise__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 // Heads for the jump: with no jump event ahead it goes back to following the path. When the jump is close and
 // straight ahead it prewinds; otherwise it crouches or brakes to reach the jump's speed.
@@ -146,7 +146,7 @@ void cComputer::jumpSetupCruise(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001371E0", attackTargetCruise__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/cmpturn", attackTargetCruise__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 // Chases the target rider. More than 90 degrees off, it follows the path and brakes when the target is over 200 away
 // and slower; otherwise it steers at a point 300 ahead of the target along its velocity.
@@ -195,7 +195,7 @@ void cComputer::attackTargetCruise(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001371E0", avoidTargetCruise__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/cmpturn", avoidTargetCruise__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 // Keeps out of the target rider's way. More than 90 degrees off, or when the target isn't in the way or is faster, it
 // follows the path; otherwise it steers past him, at the path's point turned by the angle that misses him by 150.
@@ -251,6 +251,6 @@ void cComputer::avoidTargetCruise(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001371E0", _GLOBAL_$I$calcTilt__9cComputerRC6t4vect);
+INCLUDE_ASM("ai/cmpturn", _GLOBAL_$I$calcTilt__9cComputerRC6t4vect);
 
-INCLUDE_ASM("_Unknown/tu_001371E0", func_001381E0);
+INCLUDE_ASM("ai/cmpturn", func_001381E0);

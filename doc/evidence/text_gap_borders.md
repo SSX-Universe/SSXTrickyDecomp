@@ -47,7 +47,7 @@ from splat's empty functions and are no evidence of a file.
 | 127298-128470 | `_Unknown/tu_00127298` | none: it starts where the unit before ends | `_Unknown/tu_00126FC0` |
 | 128470-12C0E8 | `_Unknown/tu_00128470` | static initialiser 0x1283F0 ends the file before it | - |
 | 12C0E8-132648 | `_Unknown/tu_0012C0E8` | static initialiser 0x12BFF0; per-file inline copy 0x12C0B8 end the file before it | `ai/boarderrender` (0x1324C8 shares class cAIUnknown3E0Part8020 with it) |
-| 1371E0-138210 | `_Unknown/tu_001371E0` | type info 0x137040; per-file copy of __builtin_delete 0x1371A0 end the file before it | - |
+| 1371E0-138210 | `ai/cmpturn` | type info 0x137040; per-file copy of __builtin_delete 0x1371A0 end the file before it | - |
 | 13D6C0-13E0B8 | `_Unknown/tu_0013D6C0` | type info 0x13D680 (3) ends the file before it | `object/railmannode` |
 | 14FA00-150670 | `_Unknown/tu_0014FA00` | none: it starts where the unit before ends | `_Unknown/tu_0014F608` |
 | 150670-150E38 | `_Unknown/tu_00150670` | per-file copy of __builtin_delete 0x150630 ends the file before it | `_Unknown/tu_00150E38` |

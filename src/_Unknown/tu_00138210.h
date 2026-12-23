@@ -89,7 +89,7 @@ public:
     void func_00138B60(tComputerInput* input);
     void func_00138BB8(tComputerInput* input);
     void func_00138D60(tComputerInput* input);
-    // The handlers of D_0031D318 (SSX 3 names), in _Unknown/tu_001371E0.
+    // The handlers of D_0031D318 (SSX 3 names), in ai/cmpturn.
     void followPathCruise(tComputerInput* input);
     void jumpSetupCruise(tComputerInput* input);
     void attackTargetCruise(tComputerInput* input);

@@ -351,6 +351,7 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | Old unit or range | New file | Evidence |
 |---|---|---|
 | `tu_002B7F58` | `gamesock/string_` | retail path `D:/ssxdvd/ps2/source/gamesock/string_.cpp` (0x3B8B58), asserted throughout; `CString` |
+| `tu_001371E0` | `ai/cmpturn` | the six `cComputer` cruise/turn functions of SSX 3 `ai/cmpturn.cpp`, own static initialiser |
 
 ## `object/railmannode` class mapping
 

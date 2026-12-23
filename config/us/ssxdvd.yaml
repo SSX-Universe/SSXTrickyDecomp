@@ -147,7 +147,7 @@ segments:
       - [0x29470, cpp, _Unknown/tu_00128470]
       - [0x2d0e8, cpp, _Unknown/tu_0012C0E8]
       - [0x33648, cpp, ai/boarderrender]  # descriptive
-      - [0x381e0, cpp, _Unknown/tu_001371E0]
+      - [0x381e0, cpp, ai/cmpturn]
       - [0x39210, cpp, _Unknown/tu_00138210]
       - [0x3b840, cpp, object/counternode]
       - [0x3c880, cpp, _Unknown/tu_0013B880]
