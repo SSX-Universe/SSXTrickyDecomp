@@ -261,8 +261,27 @@ public:
     /* 0x1C */ int Values[12];
 };
 
-// Descriptive names: the game's modes (func_00163BB8 has a mask of venues for each). An enum, as retail's stores of one
-// move past stores of ints; the constants are only numbered, as nothing names the modes.
+// Descriptive names: the venues, named after the records of D_00332F28 they index. An enum, as retail's stores of one
+// move past stores of ints (func_001C0050__23cSelectNextVenueOverlayi).
+enum tVenue {
+    kVenueNone = -1,
+    kVenueGaribaldi = 0,
+    kVenueSnowdream = 1,
+    kVenueElysiumAlps = 2,
+    kVenueMesablanca = 3,
+    kVenueMerquryCity = 4,
+    kVenueAlohaIceJam = 5,
+    kVenuePipedream = 6,
+    kVenueUntracked = 7,
+    kVenueTokyoMegaplex = 8,
+    kVenueBigAirDome = 9,
+    kVenueTrickTutorial = 10,
+    kVenueAlaska = 11,
+    kVenueFe = 12
+};
+
+// Descriptive names: the game's modes (func_00163BB8 has a mask of venues for each). An enum for the same reason; the
+// constants are only numbered, as nothing names the modes.
 enum tGameMode {
     kGameMode0 = 0,
     kGameMode1 = 1,
@@ -547,7 +566,7 @@ public:
     /* 0x3264 */ tAIUnknown3264 Unknown3264;
     /* 0x36FC */ void* Unknown36FC;
     /* 0x3700 */ int Unknown3700;
-    /* 0x3704 */ int Unknown3704;
+    /* 0x3704 */ bool Unknown3704;
     /* 0x3708 */ bool Unknown3708;
     /* 0x370C */ bool Unknown370C;
     /* 0x3710 */ int Unknown3710;

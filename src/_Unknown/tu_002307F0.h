@@ -72,5 +72,7 @@ int func_00235D58(cBXAudio* audio, int kind);
 // Tell the sound system about a rider (unnamed; the script commands 17 and 18 call them).
 void func_002340B8(cBXAudio* audio, cBoarder* rider);
 void func_00234308(cBXAudio* audio, cBoarder* rider);
+void func_00235530(int handle); // called when a line ends
+void func_00235BA8(cBXAudio* audio, cBoarder* rider, int line, int queue);
 
 #endif /* UNKNOWN_TU_002307F0_H */

@@ -76,8 +76,8 @@ public:
     {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(pNode);
         if (widget->Unknown14) {
-            t3Vector low;
-            t3Vector high;
+            t4Vector low;
+            t4Vector high;
             widget->unknownSlot36(&low, &high);
             lowerTo(Unknown4->Vector.X, low.Vector.X);
             lowerTo(Unknown4->Vector.Y, low.Vector.Y);
@@ -89,8 +89,8 @@ public:
         return 0;
     }
 
-    /* 0x4 */ t3Vector* Unknown4; // lower corner of the extent so far
-    /* 0x8 */ t3Vector* Unknown8; // upper corner
+    /* 0x4 */ t4Vector* Unknown4; // lower corner of the extent so far
+    /* 0x8 */ t4Vector* Unknown8; // upper corner
 };
 
 // A widget that holds a list of widgets (the retail class has 40 slots; the overrides are the retail vtable's, at slots 0, 1,
@@ -111,7 +111,7 @@ public:
         offset.Vector.W = 0.0f;
         Unknown80 += offset;
     }
-    virtual void unknownSlot36(t3Vector* min, t3Vector* max)
+    virtual void unknownSlot36(t4Vector* min, t4Vector* max)
     {
         min->Vector.X = min->Vector.Y = min->Vector.Z = 9999.0f;
         max->Vector.X = max->Vector.Y = max->Vector.Z = -9999.0f;

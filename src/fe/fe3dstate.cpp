@@ -444,13 +444,13 @@ void cFE3DState::func_00274878()
     case 1:
     {
         tRGB colour(1.0f, 1.0f, 1.0f);
-        func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.5f, 0.0f, 0.5f);
+        func_001FF648(D_00337C58->Unknown72C, colour, 0.5f, 0.0f, 0.5f, 3);
         break;
     }
     case 2:
     {
         tRGB colour(1.0f, 1.0f, 1.0f);
-        func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.0f, 0.0f, 1.5f);
+        func_001FF648(D_00337C58->Unknown72C, colour, 0.0f, 0.0f, 1.5f, 3);
         break;
     }
     }
@@ -480,13 +480,13 @@ void cFE3DState::func_002749F0()
     case 1:
     {
         tRGB colour(0.0f, 0.0f, 0.0f);
-        func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.5f, 0.0f, 0.5f);
+        func_001FF648(D_00337C58->Unknown72C, colour, 0.5f, 0.0f, 0.5f, 3);
         break;
     }
     case 2:
     {
         tRGB colour(0.0f, 0.0f, 0.0f);
-        func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.0f, 0.0f, 1.5f);
+        func_001FF648(D_00337C58->Unknown72C, colour, 0.0f, 0.0f, 1.5f, 3);
         break;
     }
     }
@@ -668,9 +668,9 @@ void cFE3DState::func_00275148()
         for (int i = 0; i < 2; i++) {
             if (func_0026CE08(scene->Unknown74[i])) {
                 scene->Unknown50->func_0026C430();
-                scene->UnknownA4->unknownSlot17();
+                scene->UnknownA4->func_00271438();
                 tRGB colour(0.0f, 0.0f, 0.0f);
-                func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.0f, 0.0f, 0.5f);
+                func_001FF648(D_00337C58->Unknown72C, colour, 0.0f, 0.0f, 0.5f, 3);
             }
         }
     }

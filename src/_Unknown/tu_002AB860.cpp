@@ -43,7 +43,7 @@ void cFE3DStateVideo::func_002717E8()
     delete Unknown154;
     Unknown154 = 0;
     if (ended) {
-        fe->UnknownA4->unknownSlot9(6);
+        fe->UnknownA4->func_00271478(6);
     }
     fe->UnknownA8.func_00275B90();
     if (Unknown15C) {

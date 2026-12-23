@@ -58,8 +58,8 @@ public:
     /* 0x14 */ float Unknown14;
     /* 0x18 */ float Unknown18;
     /* 0x1C */ int Unknown1C;
-    /* 0x20 */ int Unknown20;
-    /* 0x24 */ int Unknown24;
+    /* 0x20 */ bool Unknown20;
+    /* 0x24 */ bool Unknown24;
     /* 0x28 */ float Unknown28; // how far every line but the first starts to the right
     /* 0x2C */ int Unknown2C; // where the first line was drawn
     /* 0x30 */ int Unknown30;

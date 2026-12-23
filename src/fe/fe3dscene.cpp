@@ -570,7 +570,7 @@ void cFE3D::Init()
     D_00337C58->Unknown08 = 9;
     switch (D_0032B390.Unknown3260) {
     case 16:
-        func_001FF648(D_00337C58->Unknown72C, t3Vector(0.0f, 0.0f, 0.0f), 3, 0.0f, 1.0f, 0.5f);
+        func_001FF648(D_00337C58->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, 3);
         // falls through
     case 1:
     case 2:

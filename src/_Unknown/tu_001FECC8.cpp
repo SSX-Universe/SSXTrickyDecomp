@@ -237,7 +237,24 @@ void cAIUnknown72C::func_001FF608()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF648__FP13cAIUnknown72CRC4tRGBifff);
+INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF648__FP13cAIUnknown72CRC4tRGBfffi);
+#ifdef SKIP_ASM
+// Starts a fade to a colour, unless something runs.
+void func_001FF648(cAIUnknown72C* obj, const tRGB& colour, float inTime, float holdTime, float outTime, int value)
+{
+    if (!obj->Active) {
+        obj->Type = 2;
+        obj->Active = 1;
+        obj->InTime = inTime;
+        obj->HoldTime = holdTime;
+        obj->OutTime = outTime;
+        obj->Time = 0.0f;
+        obj->Phase = 0;
+        obj->Colour = colour;
+        obj->Unknown78 = value;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001FECC8", func_001FF698__Fv);
 #ifdef SKIP_ASM

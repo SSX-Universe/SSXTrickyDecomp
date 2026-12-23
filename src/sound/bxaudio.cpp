@@ -1933,8 +1933,7 @@ void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
         int handle = SFX_Play2D(2, 0x7A);
         PlayHistoryAdd(reinterpret_cast<int>(inst), handle, mCounter + 50, 0);
     } else {
-        t4Vector pos;
-        pos = t4Vector(static_cast<const t4Vector&>(inst->m_fmTransform.Rows[3]));
+        t4Vector pos = inst->m_fmTransform.getOffset();
         SFX_Begin(2, sound);
         OPTS_VolControl(GetCurrAppliedVolumePtr(4));
         OPTS_Position(&pos);

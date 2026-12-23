@@ -97,10 +97,12 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
 
-    /* 0x00 */ float Unknown00;
-    /* 0x04 */ char Unknown04[0x14];
-    /* 0x18 */ float Unknown18;
-    /* 0x1C */ char Unknown1C[0x154]; // size from the allocations of the three nodes that hold one
+    /* 0x000 */ float Unknown00;
+    /* 0x004 */ int TextureId; // this and BlendMode are SSX 3's names (cStaticEmitter)
+    /* 0x008 */ int BlendMode;
+    /* 0x00C */ char Unknown0C[4];
+    /* 0x010 */ tParticleEmitter Emitter;
+    /* 0x150 */ tBoundBox BoundBox;
 };
 
 // Keeps the rails of the loaded sections. Only what decompiled code uses is declared; the virtuals are not

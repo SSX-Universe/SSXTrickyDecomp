@@ -979,9 +979,6 @@ int func_001640A8(int count)
     } else if (count <= 24) {
         return 4;
     }
-    if (count < 25) {
-        return 4;
-    }
     return 5;
 }
 #endif

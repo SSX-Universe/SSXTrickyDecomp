@@ -1632,13 +1632,13 @@ cFE3DState* cFE3DStateEventSel::func_002764A0()
     cFE3DState* state = 0;
     switch (getUnknown3C(this)->Unknown140->ID) {
     case 1:
-        scene->UnknownA4->unknownSlot1(10);
+        scene->UnknownA4->func_002714B8(10);
         D_0032DE8C = kGameMode1;
         scene->UnknownF0 = 4;
         state = scene->func_00265A58(this);
         break;
     case 0:
-        scene->UnknownA4->unknownSlot1(12);
+        scene->UnknownA4->func_002714B8(12);
         D_0032DE8C = kGameMode7;
         scene->UnknownF0 = 0;
         break;
@@ -1670,7 +1670,7 @@ cFE3DState* cFE3DStateEventSel::func_002764A0()
         }
         break;
     case 4:
-        scene->UnknownA4->unknownSlot1(11);
+        scene->UnknownA4->func_002714B8(11);
         D_0032DE8C = kGameMode6;
         scene->UnknownF0 = 3;
         scene->func_00263670(1);
@@ -2115,7 +2115,7 @@ void cFE3DStateVenueSel::func_002759A0(cFE3DWidget* widget)
 {
     D_00337C58->Unknown734->Unknown50->func_0026C2C0(widget->ID);
     D_00337C58->Unknown734->Unknown70.func_00263150(widget->ID);
-    func_001FF648(D_00337C58->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 3, 1.0f, 10.0f, 0.0f);
+    func_001FF648(D_00337C58->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 1.0f, 10.0f, 0.0f, 3);
     cFE3DState::func_002759A0(widget);
 }
 #endif

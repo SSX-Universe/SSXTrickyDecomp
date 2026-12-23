@@ -55,7 +55,7 @@ public:
     virtual void unknownSlot33(const tVec4F& value);
     virtual void unknownSlot34(const tVec4F& value);
     virtual void unknownSlot35(const tVec4F& value);
-    virtual void unknownSlot36(t3Vector* min, t3Vector* max);
+    virtual void unknownSlot36(t4Vector* min, t4Vector* max);
     virtual void unknownSlot37(t4Vector* out);
     virtual void unknownSlot38(const t4Vector& value);
     virtual void unknownSlot39();

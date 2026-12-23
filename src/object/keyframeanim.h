@@ -65,7 +65,10 @@ public:
 // 0x90 with the vtable pointer, which sits after the members (GCC 2.x layout).
 class cAnimFrame : private cAnimFrameState {
 public:
-    // The base is private in retail's type info; the derived classes, the camera nodes and the front end read these two.
+    // The base is private in retail's type info; the derived classes, the camera nodes and the front end read the last
+    // two, and cMeshAnimFrame writes the header.
+    using cAnimFrameState::StateSize;
+    using cAnimFrameState::StateMarker;
     using cAnimFrameState::AnimRecord;
     using cAnimFrameState::Vals;
 

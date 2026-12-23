@@ -20,7 +20,7 @@
 # rest: their functions count neither as matching nor as lost, and MATCHING.md and the graphic stay as they are.
 # Where game code can't be compiled (no Wine or 991111b) or lib/spch can't (no 990721), it fails at once. The matching
 # build needs none of them: `./configure.py -c && ninja` must still end with "out/SLUS_203.26: OK".
-# Exit status 0 only when there is no DROP, no LOST-MATCH, no unknown callee, no wrong jump table,
+# Exit status 0 only when there is no DROP, no LOST-MATCH, no LOST-COPY, no unknown callee, no wrong jump table,
 # data value, address or vtable slot, no inline asm without evidence, and the link is OK.
 BASE="${1:-HEAD}"
 cd "$(dirname "$0")/.." && . .venv/bin/activate || exit 1

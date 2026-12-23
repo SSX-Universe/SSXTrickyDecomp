@@ -303,7 +303,7 @@ void cPS2SoundManager::FreeBlock(tSoundBlock* block)
     block->highAddr = -1;
     block->size = 0;
     block->mNext = mUnusedHead;
-    block->state = 0;
+    block->state = kePS2SoundMemAllocState_Unused;
     mUnusedHead = block->mId;
     if (!mLoadLimited) {
         SNDmemlimits(-1, mMainMemHighAddr);

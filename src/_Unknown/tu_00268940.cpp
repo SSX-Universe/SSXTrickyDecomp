@@ -230,17 +230,6 @@ INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot39__11cFE3DWGroup);
 INCLUDE_ASM("_Unknown/tu_00268940", destroyListNode__11cFE3DWGroup);
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot36__11cFE3DWGroupP8t4VectorT1);
-#ifdef SKIP_ASM
-void cFE3DWGroup::unknownSlot36(t4Vector* min, t4Vector* max)
-{
-    min->Vector.X = min->Vector.Y = min->Vector.Z = 9999.0f;
-    max->Vector.X = max->Vector.Y = max->Vector.Z = -9999.0f;
-    cListFE3DGetExtentOp op;
-    op.Unknown4 = min;
-    op.Unknown8 = max;
-    List.traverseFlat(&op);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot13__11cFE3DWGroupRC8t4Vector);
 

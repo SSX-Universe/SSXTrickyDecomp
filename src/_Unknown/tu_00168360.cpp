@@ -140,8 +140,8 @@ void cAIUnknown32ECF0::func_001686A8()
         Others.Riders[i] = RIDER_COUNT;
     }
     for (int i = 0; i < 15; i++) {
-        Records[i] = 0x1AD;
-        Views[i] = 57;
+        Records[i] = RACERECORD_NONE;
+        Views[i] = RACEVIEW_NONE;
         Variants[i] = 0;
     }
     Rider = 12;

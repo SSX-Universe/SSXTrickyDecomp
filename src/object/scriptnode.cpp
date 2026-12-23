@@ -9,6 +9,7 @@
 #include "sound/bxaudio.h"
 #include "bx/appman.h"
 #include "ai/ai.h"
+#include "camera/camera.h"
 #include "realmem.h"
 #include "string.h"
 #ifdef SKIP_ASM
@@ -25,7 +26,7 @@ cScriptNode::cScriptNode(const int bucket, const int script, void* unknown, tScr
     : cBxSortObjNode(bucket, 0x3E9)
 {
     func_0013BA30(rider, start, end);
-    Unknown0E4 = static_cast<cAIUnknownRefItem*>(unknown);
+    Unknown0E4 = static_cast<tInstanceRecord*>(unknown);
     Script = func_0025FEB8(&D_00346488, script);
     Unknown3C = 0;
     Unknown40 = 0.0f;

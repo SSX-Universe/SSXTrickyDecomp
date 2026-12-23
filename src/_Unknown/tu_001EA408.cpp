@@ -9,7 +9,6 @@
 #include "libgraph.h"
 #include "realmem.h"
 
-
 static inline int floatBits(float value)
 {
     return *reinterpret_cast<int*>(&value);
@@ -259,14 +258,14 @@ void cPS2LensFXObjNode::func_001EAB90(tLensHalo* halo)
         v0 = halo->V << 4;
         u1 = ((halo->U + halo->UW) << 4) - 16;
         v1 = ((halo->V + halo->VH) << 4) - 16;
-        x0 = (offsetX + static_cast<int>(halo->Corners[0].X)) << 4;
-        y0 = (offsetY + static_cast<int>(halo->Corners[0].Y)) << 4;
-        x1 = (offsetX + static_cast<int>(halo->Corners[1].X)) << 4;
-        y1 = (offsetY + static_cast<int>(halo->Corners[1].Y)) << 4;
-        int x2 = (offsetX + static_cast<int>(halo->Corners[3].X)) << 4;
-        int y2 = (offsetY + static_cast<int>(halo->Corners[3].Y)) << 4;
-        int x3 = (offsetX + static_cast<int>(halo->Corners[2].X)) << 4;
-        int y3 = (offsetY + static_cast<int>(halo->Corners[2].Y)) << 4;
+        x0 = (offsetX + static_cast<int>(halo->Corners[0].x())) << 4;
+        y0 = (offsetY + static_cast<int>(halo->Corners[0].y())) << 4;
+        x1 = (offsetX + static_cast<int>(halo->Corners[1].x())) << 4;
+        y1 = (offsetY + static_cast<int>(halo->Corners[1].y())) << 4;
+        int x2 = (offsetX + static_cast<int>(halo->Corners[3].x())) << 4;
+        int y2 = (offsetY + static_cast<int>(halo->Corners[3].y())) << 4;
+        int x3 = (offsetX + static_cast<int>(halo->Corners[2].x())) << 4;
+        int y3 = (offsetY + static_cast<int>(halo->Corners[2].y())) << 4;
         packet[20] = 0xA400000000008001;
         packet[21] = 0x5353535310;
         packet[22] = 0x154;
@@ -330,16 +329,16 @@ void cPS2LensFXObjNode::func_001EB0A8(tLensSun* sun)
         packet[9] = 0x515151;
         PacketSize += 10;
         float level = sun->Visibility * Unknown2FC4[4] * 128.0f;
-        int centreX = (offsetX + static_cast<int>(sun->Centre.X)) << 4;
-        int centreY = (offsetY + static_cast<int>(sun->Centre.Y)) << 4;
+        int centreX = (offsetX + static_cast<int>(sun->Centre.Vector.X)) << 4;
+        int centreY = (offsetY + static_cast<int>(sun->Centre.Vector.Y)) << 4;
         red = static_cast<int>(sun->RayRed * 128.0f);
         green = static_cast<int>(sun->RayGreen * 128.0f);
         blue = static_cast<int>(sun->RayBlue * 128.0f);
         for (int i = 0; i < sun->NumPoints - 1; i++) {
-            x0 = (offsetX + static_cast<int>((sun->Points + i)->X)) << 4;
-            y0 = (offsetY + static_cast<int>((sun->Points + i)->Y)) << 4;
-            x1 = (offsetX + static_cast<int>((sun->Points + i + 1)->X)) << 4;
-            y1 = (offsetY + static_cast<int>((sun->Points + i + 1)->Y)) << 4;
+            x0 = (offsetX + static_cast<int>((sun->Points + i)->x())) << 4;
+            y0 = (offsetY + static_cast<int>((sun->Points + i)->y())) << 4;
+            x1 = (offsetX + static_cast<int>((sun->Points + i + 1)->x())) << 4;
+            y1 = (offsetY + static_cast<int>((sun->Points + i + 1)->y())) << 4;
             alpha = static_cast<int>(level * sun->Alphas[i].Centre);
             packet = &Packet[PacketSize];
             packet[0] = packRGBAQ(red, green, blue, alpha, 1.0f);
