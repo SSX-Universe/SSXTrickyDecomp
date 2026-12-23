@@ -3,6 +3,7 @@
 
 #include "replay/recordheader.h"
 #include "math/vector2.h"
+#include "render/particle.h"
 #include "common.h"
 #include "math/matrix3.h"
 #include "object/counternode.h"
