@@ -1,6 +1,9 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "ai/aiworld.h"
+#include "math/eamath.h"
+#include "math/matrix.h"
 #include "sound/bxaudio.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"
@@ -9,6 +12,9 @@
 #include "ui/overlaycolours.h"
 
 extern int D_00337774;
+
+int bxStringHash(char* name);
+t4Vector func_00178078(const t4Matrix& matrix, const t4Vector& vector); // the product
 
 float func_001704B0(float from, float to, float fromSlope, float toSlope, float amount);
 void func_00176720(int* first, int* second, int* before, int* after);
@@ -304,9 +310,83 @@ void cBxCamera::func_00177758(float first, float second)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00175450", func_001777D0);
+INCLUDE_ASM("_Unknown/tu_00175450", func_001777D0__FiP8t4VectorPf);
+#ifdef SKIP_ASM
+// 97.4%, see doc/problematic_functions.md
+// Descriptive name: the hash of the name of the start area's model (which: 1) or the finish area's (2).
+static inline unsigned int getStageAreaModel(int which)
+{
+    switch (which) {
+    case 0:
+        return 0;
+    case 1:
+        return bxStringHash("Mdl_StageArea_Start_0");
+    case 2:
+        return bxStringHash("Mdl_StageArea_Finish_0");
+    }
+}
 
-INCLUDE_ASM("_Unknown/tu_00175450", func_001779B8);
+// Takes a position from the frame of the start area's model (which: 1) or the finish area's (2) to the course's, and
+// gives the direction the model faces. Whether there is such a model.
+int func_001777D0(int which, t4Vector* position, float* angle)
+{
+    unsigned int hash = getStageAreaModel(which);
+    if (hash != 0) {
+        const t4Matrix* matrix = reinterpret_cast<const t4Matrix*>(D_00346488.func_002550C8(hash));
+        if (matrix) {
+            position->Vector.W = 1.0f;
+            *position = *matrix * *position;
+            t4Vector direction = *matrix * t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
+            *angle = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00175450", func_001779B8__FiP8t4VectorPf);
+#ifdef SKIP_ASM
+// 96.9%, see doc/problematic_functions.md
+// Descriptive name: turns a rotation and translation into its inverse. A function of its own because retail uses the
+// stack slot of its vector again for the vector that comes after it.
+static inline void invert(t4Matrix* matrix)
+{
+    float swap = matrix->Rows[0].Vector.Y;
+    matrix->Rows[0].Vector.Y = matrix->Rows[1].Vector.X;
+    matrix->Rows[1].Vector.X = swap;
+    swap = matrix->Rows[0].Vector.Z;
+    matrix->Rows[0].Vector.Z = matrix->Rows[2].Vector.X;
+    matrix->Rows[2].Vector.X = swap;
+    swap = matrix->Rows[1].Vector.Z;
+    matrix->Rows[1].Vector.Z = matrix->Rows[2].Vector.Y;
+    matrix->Rows[2].Vector.Y = swap;
+    t4Vector origin = -1.0f * t4Vector(matrix->Rows[3]);
+    origin.Vector.W = 0.0f;
+    origin = func_00178078(*matrix, origin);
+    origin.Vector.W = 1.0f;
+    matrix->Rows[3] = origin;
+}
+
+// The other way round: takes a position from the course's frame to the model's.
+int func_001779B8(int which, t4Vector* position, float* angle)
+{
+    unsigned int hash = getStageAreaModel(which);
+    if (hash != 0) {
+        const t4Matrix* matrix = reinterpret_cast<const t4Matrix*>(D_00346488.func_002550C8(hash));
+        if (matrix) {
+            t4Matrix inverse = *matrix;
+            invert(&inverse);
+            *position = inverse * *position;
+            t4Vector direction = *matrix * t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
+            position->Vector.W = 0.0f;
+            *angle = -EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00175450", _GLOBAL_$D$D_00335730);
 
