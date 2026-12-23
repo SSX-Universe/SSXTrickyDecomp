@@ -478,8 +478,7 @@ void func_00176720(int* first, int* second, int* before, int* after)
         if (D_00337C58->Unknown730->func_001814A8(i)->Unknown38 == 0) {
             *first = i;
         }
-        cBoarder* rider = D_00337C58->Unknown730->func_001814A8(i);
-        if (rider->Unknown38 == 1) {
+        if (D_00337C58->Unknown730->func_001814A8(i)->Unknown38 == 1) {
             *second = i;
         }
         i++;
@@ -649,14 +648,13 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176F38__9cBxCamera);
 #ifdef SKIP_ASM
-// 95.4%, see doc/problematic_functions.md
+// 87.2%, see doc/problematic_functions.md
 void cBxCamera::func_00176F38()
 {
     if (Unknown210) {
         for (int i = 0; i < 8; i++) {
             if ((Resources + i)->Unknown10) {
-                tAIUnknownTable* table = &D_0032B390;
-                for (int j = 0; j < table->Roster.Count; j++) {
+                for (int j = 0; j < D_0032B390.getRoster()->Count; j++) {
                     D_00337C58->Unknown730->func_001814A8(j)->Unknown46C0.func_0015EE30();
                 }
                 (Resources + i)->Unknown10 = 0;
@@ -931,27 +929,7 @@ int func_001777D0(int which, t4Vector* position, float* angle)
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_001779B8__FiP8t4VectorPf);
 #ifdef SKIP_ASM
-// 96.9%, see doc/problematic_functions.md
-// Descriptive name: turns a rotation and translation into its inverse. A function of its own because retail uses the
-// stack slot of its vector again for the vector that comes after it.
-static inline void invert(t4Matrix* matrix)
-{
-    float swap = matrix->Rows[0].Vector.Y;
-    matrix->Rows[0].Vector.Y = matrix->Rows[1].Vector.X;
-    matrix->Rows[1].Vector.X = swap;
-    swap = matrix->Rows[0].Vector.Z;
-    matrix->Rows[0].Vector.Z = matrix->Rows[2].Vector.X;
-    matrix->Rows[2].Vector.X = swap;
-    swap = matrix->Rows[1].Vector.Z;
-    matrix->Rows[1].Vector.Z = matrix->Rows[2].Vector.Y;
-    matrix->Rows[2].Vector.Y = swap;
-    t4Vector origin = -1.0f * t4Vector(matrix->Rows[3]);
-    origin.Vector.W = 0.0f;
-    origin = func_00178078(*matrix, origin);
-    origin.Vector.W = 1.0f;
-    matrix->Rows[3] = origin;
-}
-
+// 90.0%, see doc/problematic_functions.md
 // The other way round: takes a position from the course's frame to the model's.
 int func_001779B8(int which, t4Vector* position, float* angle)
 {
@@ -960,7 +938,21 @@ int func_001779B8(int which, t4Vector* position, float* angle)
         const t4Matrix* matrix = reinterpret_cast<const t4Matrix*>(D_00346488.func_002550C8(hash));
         if (matrix) {
             t4Matrix inverse = *matrix;
-            invert(&inverse);
+            // The inverse of a rotation and translation: the rotation's transpose, and the translation through it.
+            float swap = inverse.Rows[0].Vector.Y;
+            inverse.Rows[0].Vector.Y = inverse.Rows[1].Vector.X;
+            inverse.Rows[1].Vector.X = swap;
+            swap = inverse.Rows[0].Vector.Z;
+            inverse.Rows[0].Vector.Z = inverse.Rows[2].Vector.X;
+            inverse.Rows[2].Vector.X = swap;
+            swap = inverse.Rows[1].Vector.Z;
+            inverse.Rows[1].Vector.Z = inverse.Rows[2].Vector.Y;
+            inverse.Rows[2].Vector.Y = swap;
+            t4Vector origin = -1.0f * t4Vector(inverse.Rows[3]);
+            origin.Vector.W = 0.0f;
+            origin = func_00178078(inverse, origin);
+            origin.Vector.W = 1.0f;
+            inverse.Rows[3] = origin;
             *position = inverse * *position;
             t4Vector direction = *matrix * t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
             position->Vector.W = 0.0f;

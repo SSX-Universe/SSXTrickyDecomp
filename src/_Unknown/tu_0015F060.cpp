@@ -262,8 +262,7 @@ void cAIUnknown46C0::func_0015F7C8()
         }
     }
     for (int i = 0; i < Unknown24->Unknown79C.Unknown20; i++) {
-        cBoarder* rider = Unknown24;
-        cAIUnknown7C0* skeleton = &rider->Unknown79C.Unknown24[i];
+        cAIUnknown7C0* skeleton = &Unknown24->Unknown79C.Unknown24[i];
         int id = skeleton->Unknown384;
         skeleton->func_00202868();
         for (int j = 0; j < count; j++) {
@@ -459,7 +458,7 @@ void cAIUnknown46C0::func_00160140(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001601D0__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
+// 96.8%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_001601D0(cBoarderSequence* sequence)
 {
     float x = Unknown24->Unknown27C;
@@ -473,7 +472,7 @@ void cAIUnknown46C0::func_001601D0(cBoarderSequence* sequence)
         return;
     }
     float angle = Unknown24->Unknown1B4 ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
-    float rest = 0.0f;
+    float rest;
     if (angle >= 1.5707964f) {
         rest = angle - 1.5707964f;
         sequence->func_00159BB8(0, D_00379190[style][0]);
@@ -613,7 +612,7 @@ void cAIUnknown46C0::func_00160AF0(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00160B20__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
+// 97.6%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
 {
     float x = Unknown24->Unknown220.Vector.X;
@@ -632,7 +631,7 @@ void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
         return;
     }
     float angle = Unknown24->Unknown1B4 ? EA::Math::fATan2(-y, -x) : EA::Math::fATan2(y, x);
-    float rest = 0.0f;
+    float rest;
     if (angle >= 2.3561945f) {
         rest = angle - 2.3561945f;
         sequence->func_00159BB8(0, D_00379260[style][2][index]);

@@ -62,7 +62,6 @@ extern int D_00333098[][3][15][4];
 
 INCLUDE_ASM("_Unknown/tu_00150E38", __7cPlayerii);
 #ifdef SKIP_ASM
-// 89.6%, see doc/problematic_functions.md
 cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
 {
     ReplayCache = 0;
@@ -77,7 +76,6 @@ cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
 
 INCLUDE_ASM("_Unknown/tu_00150E38", _$_7cPlayer);
 #ifdef SKIP_ASM
-// 86.8%, see doc/problematic_functions.md
 cPlayer::~cPlayer()
 {
     if (ReplayCache) {
