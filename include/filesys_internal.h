@@ -42,6 +42,12 @@ int func_002C9070(int arg0, int arg1);
 // Does nothing and returns 0; the two calls above pass it their arguments.
 int func_002CEBB0(...);
 
+int FILESYS_init(int handles, int names, int ops);
+// Finds a file without queueing an operation and stores its size in length. Returns 1 if it was found.
+int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, int* length);
+// Sets the priority limit of the operations that may start.
+void FILESYS_setminpriority(int priority);
+void func_002CBC78(void* (*allocate)(const char* name, int size, int flags), void (*release)(void* block));
 void FILESYS_setcurrentpath(const char* path);
 void FILESYS_getcurrentpath(char* dest);
 // Finishes the running operation with this success flag and starts the next.
@@ -106,6 +112,7 @@ int sceWrite(int fd, const void* data, int size);
 }
 
 // The file device layer (filedev.cpp): the disc and the host.
+void FILEDEV_init(int handles, int names);
 void FILEDEV_resolvename(const char* path, char* out, int* kind);
 int FILEDEV_open(const char* path, unsigned int mode, int* handle);
 int FILEDEV_close(int handle);
