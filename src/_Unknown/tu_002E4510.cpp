@@ -9,6 +9,7 @@ INCLUDE_ASM("_Unknown/tu_002E4510", func_002E4510);
 
 INCLUDE_ASM("_Unknown/tu_002E4510", func_002E45A0);
 #ifdef SKIP_ASM
+// 0.0%, see doc/problematic_functions.md
 // Resamples with linear interpolation, four frames a pass.
 void func_002E45A0(RSFSTATE* prss, int frames, short* psrc, short* pdst)
 {
@@ -69,6 +70,7 @@ void SFILTER_rsfsetpitch(RSFSTATE* prss, int incrementor)
 
 INCLUDE_ASM("_Unknown/tu_002E4510", SFILTER_rsf);
 #ifdef SKIP_ASM
+// 88.7%, see doc/problematic_functions.md
 // Produces frames samples into pdst, resampling the source when the step is not 1.0; psrc is scratch for the input.
 // Returns frames, or what the source returned when it had nothing.
 int SFILTER_rsf(void* pstate, int frames, short* psrc, short* pdst, int requester)
@@ -150,6 +152,7 @@ int SFILTER_rsf(void* pstate, int frames, short* psrc, short* pdst, int requeste
 
 INCLUDE_ASM("_Unknown/tu_002E4510", SFILTER_rsfinit);
 #ifdef SKIP_ASM
+// 95.0%, see doc/problematic_functions.md
 // Sets up a resampler: method 1 interpolates, any other takes the nearest sample. cpu is unused.
 void SFILTER_rsfinit(RSFSTATE* prss, int cpu, int method)
 {

@@ -7,6 +7,7 @@
 
 INCLUDE_ASM("_Unknown/tu_002E12A0", MIX_setlowpass);
 #ifdef SKIP_ASM
+// 69.0%, see doc/problematic_functions.md
 // Sets a mixer voice's low pass ratio (1.0 or more removes the filter).
 void MIX_setlowpass(int voice, float ratio)
 {

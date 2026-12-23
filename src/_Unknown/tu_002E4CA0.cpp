@@ -8,6 +8,7 @@
 
 INCLUDE_ASM("_Unknown/tu_002E4CA0", func_002E4CA0);
 #ifdef SKIP_ASM
+// 77.4%, see doc/problematic_functions.md
 // Sets the effect up from its settings: works out each delay line's gains and allocates its buffer.
 void func_002E4CA0(int rate, SNDFXCONFIG* config)
 {
@@ -44,6 +45,7 @@ void func_002E4CA0(int rate, SNDFXCONFIG* config)
 
 INCLUDE_ASM("_Unknown/tu_002E4CA0", func_002E4EC0);
 #ifdef SKIP_ASM
+// 79.1%, see doc/problematic_functions.md
 // Frees the delay lines' buffers.
 void func_002E4EC0(void)
 {

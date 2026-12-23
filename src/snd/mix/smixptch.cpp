@@ -7,6 +7,7 @@
 
 INCLUDE_ASM("snd/mix/smixptch", MIX_setpitch);
 #ifdef SKIP_ASM
+// 60.2%, see doc/problematic_functions.md
 // Sets a mixer voice's pitch (capped at 0x40000), creating its resampler on first use.
 void MIX_setpitch(int voice, int pitch)
 {

@@ -19,6 +19,7 @@ void func_002E00E0(SNDMIXVOICE* psmv)
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", SNDMIXI_volramp);
 #ifdef SKIP_ASM
+// 77.6%, see doc/problematic_functions.md
 // Plays the first frames (32 at most) of a mixer voice while ramping its gains to their new values: pulls them through
 // the voice's filters; if none come the gains snap to their targets and 0 is returned.
 int SNDMIXI_volramp(SNDMIXVOICE* psmv, int frames)
@@ -64,6 +65,7 @@ int SNDMIXI_volramp(SNDMIXVOICE* psmv, int frames)
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_create);
 #ifdef SKIP_ASM
+// 86.0%, see doc/problematic_functions.md
 // Allocates the mixing buffers, aligned to 64 bytes, and the voices.
 void MIX_create(MIXCONFIG* pmc)
 {
@@ -102,6 +104,7 @@ void MIX_create(MIXCONFIG* pmc)
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_destroy);
 #ifdef SKIP_ASM
+// 84.4%, see doc/problematic_functions.md
 void MIX_destroy(void)
 {
     int i;
@@ -147,6 +150,7 @@ void MIX_setresamplequality(int quality)
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_playinit);
 #ifdef SKIP_ASM
+// 80.1%, see doc/problematic_functions.md
 // Sets up a mixer voice for playback: clears the voice's filters, picks the decoder from the sample format and the play
 // type, allocates and initialises it and links it into the filter chain.
 void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* ptsdata, int numchan, int totalframes,
@@ -212,6 +216,7 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* p
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_play);
 #ifdef SKIP_ASM
+// 87.5%, see doc/problematic_functions.md
 // Starts a voice at its target levels.
 void MIX_play(int voice)
 {
@@ -230,6 +235,7 @@ void MIX_play(int voice)
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", MIXI_stop);
 #ifdef SKIP_ASM
+// 75.7%, see doc/problematic_functions.md
 void MIXI_stop(int voice)
 {
     MIX_stop(voice);
@@ -239,6 +245,7 @@ void MIXI_stop(int voice)
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_stop);
 #ifdef SKIP_ASM
+// 91.0%, see doc/problematic_functions.md
 // Ramps a voice down to silence, then frees its filters (running each one's restore function first) and marks the voice
 // unused.
 void MIX_stop(int voice)
@@ -281,6 +288,7 @@ void func_002E0980(int voice, int level, short* gains)
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_audioslice);
 #ifdef SKIP_ASM
+// 89.7%, see doc/problematic_functions.md
 // Mixes one slice of the software mixer into the output buffers: mixes every playing voice into the outputs and the
 // effect send, runs the effect and converts each output to 16 bits, clearing its mix buffer for the next slice.
 void MIX_audioslice(short** poutput, int frames)
@@ -334,6 +342,7 @@ void MIX_audioslice(short** poutput, int frames)
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0C10);
 #ifdef SKIP_ASM
+// 50.2%, see doc/problematic_functions.md
 // Clears the effect send.
 void func_002E0C10(void)
 {
@@ -344,6 +353,7 @@ void func_002E0C10(void)
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0C40);
 #ifdef SKIP_ASM
+// 83.0%, see doc/problematic_functions.md
 // Adds a voice's frames to the effect send.
 void func_002E0C40(SNDMIXVOICE* psmv, int frames, short* psrc, int offset)
 {
@@ -356,6 +366,7 @@ void func_002E0C40(SNDMIXVOICE* psmv, int frames, short* psrc, int offset)
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E0C90);
 #ifdef SKIP_ASM
+// 38.2%, see doc/problematic_functions.md
 // Runs the effect send through the delay lines and adds the result to the outputs; after 2000 slices without input it
 // does nothing.
 void func_002E0C90(int frames)
@@ -458,6 +469,7 @@ void MIX_setfxdest(int* pbuf)
 
 INCLUDE_ASM("_Unknown/tu_002E00E0", func_002E1000);
 #ifdef SKIP_ASM
+// 53.3%, see doc/problematic_functions.md
 // Sets the effect send's level of a voice.
 void func_002E1000(int voice, int level)
 {

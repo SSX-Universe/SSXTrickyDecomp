@@ -222,15 +222,15 @@ int SNDPKTPLAY_submitspace(int chan)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_framesoutstanding);
 #ifdef SKIP_ASM
-int func_002DF878(int index)
+int SNDPKTPLAY_framesoutstanding(int index)
 {
-    return D_00358C38[index]->outstandingframes + D_00358C38[index]->totalframes;
+    return D_00358C38[index]->totalframes + D_00358C38[index]->outstandingframes;
 }
 #endif
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_hardwareframesoutstanding);
 #ifdef SKIP_ASM
-int func_002DF8A0(int index)
+int SNDPKTPLAY_hardwareframesoutstanding(int index)
 {
     return D_00358C38[index]->outstandingframes;
 }

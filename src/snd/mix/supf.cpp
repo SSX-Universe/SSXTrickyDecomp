@@ -8,6 +8,7 @@
 
 INCLUDE_ASM("snd/mix/supf", SFILTER_unpackf);
 #ifdef SKIP_ASM
+// 88.4%, see doc/problematic_functions.md
 // Reads 16-bit PCM, clearing what lies past the end of the sample; -1 once it has ended.
 int SFILTER_unpackf(void* pstate, int framestoup, short* psrc, short* pdst, int requester)
 {
@@ -36,6 +37,7 @@ int SFILTER_unpackf(void* pstate, int framestoup, short* psrc, short* pdst, int 
 
 INCLUDE_ASM("snd/mix/supf", SFILTER_unpackfinit);
 #ifdef SKIP_ASM
+// 47.5%, see doc/problematic_functions.md
 void SFILTER_unpackfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
     UNPACKFSTATE* pups = (UNPACKFSTATE*)pstate;

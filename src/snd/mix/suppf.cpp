@@ -8,6 +8,7 @@
 
 INCLUDE_ASM("snd/mix/suppf", SFILTER_unpackpf);
 #ifdef SKIP_ASM
+// 91.7%, see doc/problematic_functions.md
 // Reads 16-bit PCM from the packet player. First reports the frames played since the last call, then fills the output a
 // packet at a time. Without a packet the rest is cleared once anything played. Returns the frames produced since the
 // report.
@@ -53,6 +54,7 @@ int SFILTER_unpackpf(void* pstate, int framestoup, short* psrc, short* pdst, int
 
 INCLUDE_ASM("snd/mix/suppf", SFILTER_unpackpfinit);
 #ifdef SKIP_ASM
+// 68.7%, see doc/problematic_functions.md
 void SFILTER_unpackpfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
     UNPACKPFSTATE* pups = (UNPACKPFSTATE*)pstate;

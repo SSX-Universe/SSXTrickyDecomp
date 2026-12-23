@@ -7,6 +7,7 @@
 
 INCLUDE_ASM("snd/mix/smixclip", MIX_setclip);
 #ifdef SKIP_ASM
+// 65.7%, see doc/problematic_functions.md
 // Adds, updates or removes a mixer voice's clipping filter: a positive level creates the node on first use and sets the
 // level; zero or less unlinks and frees it.
 void MIX_setclip(int voice, int level)

@@ -7,6 +7,7 @@
 
 INCLUDE_ASM("snd/mix/smixfilt", MIX_filteradd);
 #ifdef SKIP_ASM
+// 57.8%, see doc/problematic_functions.md
 // Builds a custom filter for a mixer voice from a descriptor and links it into the voice's chain.
 void MIX_filteradd(int voice, int channel, SNDFILTERDEF* desc)
 {
