@@ -23,7 +23,7 @@ struct tBoardSprayParticle0 {
     /* 0x30 */ t4Vector Unknown30; // its velocity
     /* 0x40 */ int Unknown40; // the texture, from 24 on
     /* 0x44 */ float Unknown44; // the most opaque it gets
-    /* 0x48 */ tARGB Unknown48;
+    /* 0x48 */ tBoarderRenderVector Unknown48; // the colour, alpha first
     /* 0x58 */ float Unknown58; // the age it has faded in at
     /* 0x5C */ float Unknown5C; // the age it ends at
     /* 0x60 */ float Unknown60; // its smallest size
@@ -39,7 +39,7 @@ public:
     void func_0012ECA8(cBoarder* boarder);
     void func_0012F178();
 
-    /* 0x0000 */ char Unknown0000[0x10];
+    /* 0x0000 */ t4Vector Unknown0000; // where the last particle was made
     /* 0x0010 */ tBoardSprayParticle0 Unknown0010[64];
     /* 0x1C10 */ int Unknown1C10; // the particles in use
     /* 0x1C14 */ int Unknown1C14; // the oldest one
