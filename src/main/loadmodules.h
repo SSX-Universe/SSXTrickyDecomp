@@ -228,7 +228,7 @@ public:
     /* 0x0D4 */ cUnknown23BB70 Unknown0D4;
     /* 0x160 */ int Unknown160;
     /* 0x164 */ int Unknown164;
-    /* 0x168 */ int Unknown168;
+    /* 0x168 */ tLoadPicture* Unknown168; // the one that is loading
     /* 0x16C */ char* Unknown16C;
     /* 0x170 */ tLoadPicture* Unknown170;
     /* 0x174 */ unsigned char Unknown174; // how many pictures

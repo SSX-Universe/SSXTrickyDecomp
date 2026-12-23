@@ -4,6 +4,9 @@
 #include "sound/bxaudio.h"
 #include "render/ps2graphicsman.h"
 #include "realmem.h"
+#include "shape.h"
+#include "filesys_internal.h"
+#include "filesys.h"
 #include "string.h"
 #include "main/gamedata.h"
 #include "math/eamath.h"
@@ -113,6 +116,110 @@ void cFlakeSpinnerLoad::unknownSlot1()
 #endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot2__17cFlakeSpinnerLoad);
+#ifdef SKIP_ASM
+int cFlakeSpinnerLoad::unknownSlot2()
+{
+    switch (UnknownB4) {
+    case 0: {
+        if (ASYNCFILE_getstatus(Unknown08) != 1) {
+            return 0;
+        }
+        void* data;
+        ASYNCFILE_release(Unknown08, &data, 0);
+        Slot.Id = D_00337C58->Unknown724->AddTexture(SHAPE_locate(data, "map4"), "map4", GM_TEXTYPE_DYNAMIC);
+        REAL__MEM_free(data);
+        Unknown08 = ASYNCFILE_load("data/fonts/title.sfn", 0);
+        UnknownB4 = 1;
+        break;
+    }
+    case 1: {
+        if (ASYNCFILE_getstatus(Unknown08) != 1) {
+            return 0;
+        }
+        void* data;
+        cFont& font = Font1;
+        ASYNCFILE_release(Unknown08, &data, 0);
+        font.linkFont(reinterpret_cast<const char*>(data), 0, 0);
+        font.ScaleX = 1.25f;
+        font.ScaleY = 1.0f;
+        REAL__MEM_free(data);
+        Unknown08 = ASYNCFILE_load("data/fonts/menu.sfn", 0);
+        UnknownB4 = 2;
+        break;
+    }
+    case 2: {
+        if (ASYNCFILE_getstatus(Unknown08) != 1) {
+            return 0;
+        }
+        void* data;
+        cFont& font = Font0;
+        ASYNCFILE_release(Unknown08, &data, 0);
+        font.linkFont(reinterpret_cast<const char*>(data), 0, 0);
+        font.ScaleX = 1.25f;
+        font.ScaleY = 1.0f;
+        REAL__MEM_free(data);
+        unknownSlot9();
+        UnknownB4 = 3;
+        break;
+    }
+    case 3:
+        if (Unknown160 == 0) {
+            if (Unknown164) {
+                if (ASYNCFILE_getstatus(Unknown164) != 1) {
+                    return 0;
+                }
+                void* data = 0;
+                int size = 0;
+                bool owned = true;
+                ASYNCFILE_release(Unknown164, &data, &size);
+                if (REAL__unpacksize(data)) {
+                    owned = false;
+                    REAL__unpack_wrapper_(data, Unknown16C);
+                    REAL__MEM_free(data);
+                    data = Unknown16C;
+                }
+                Unknown168->Texture =
+                    D_00337C58->Unknown724->AddTexture(reinterpret_cast<const SHAPE*>(SHAPE_pointer(data, 0)), Unknown168->Name, GM_TEXTYPE_DYNAMIC);
+                Unknown168->Unknown00 = 1;
+                if (owned) {
+                    REAL__MEM_free(data);
+                }
+                Unknown168 = 0;
+                Unknown164 = 0;
+            } else {
+                for (int i = 0; i < static_cast<signed char>(Unknown174); i++) {
+                    tLoadPicture* picture = &Unknown170[i];
+                    if (picture->Unknown00 != 1) {
+                        Unknown164 = ASYNCFILE_load(picture->File, 0);
+                        if (Unknown164) {
+                            Unknown168 = picture;
+                            break;
+                        }
+                    }
+                }
+                if (Unknown164) {
+                    return 0;
+                }
+                if (Unknown16C) {
+                    delete[] Unknown16C;
+                }
+                Unknown16C = 0;
+                Unknown160 = 1;
+                UnknownB4 = 4;
+            }
+        } else {
+            UnknownB4 = 4;
+        }
+        break;
+    case 4:
+        if (unknownSlot10()) {
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_00244290__17cFlakeSpinnerLoadP12tLoadPicturei);
 #ifdef SKIP_ASM
@@ -276,6 +383,42 @@ void cFlakeSpinnerLoad::func_002449F8(tSpinnerSlot* slots)
 #endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot6__17cFlakeSpinnerLoad);
+#ifdef SKIP_ASM
+void cFlakeSpinnerLoad::unknownSlot6()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    if (graphics->IsRenderReady()) {
+        graphics->func_001E9698();
+        graphics->PushViewport();
+        graphics->PushView();
+        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+        graphics->func_001E9418(3);
+        graphics->func_001E94E8(1);
+        graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
+        graphics->IdentityView();
+        graphics->func_001E9458(4);
+        D_00337C58->Unknown724->SetScreenBrightness(0.0f);
+        unknownSlot7();
+        unknownSlot8();
+        graphics->func_001E9458(9);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        if (UnknownB4 == 4) {
+            Font0.func_0019D568(1.0f, 28.0f, 430.0f, func_002C5160(getTexts(), 0x175));
+        }
+        if (Unknown8C > 0.0f) {
+            graphics->func_001E9458(19);
+            graphics->SetTexture(-1, 0);
+            const tFloat4& colour = Unknown90 ? UnknownA4 : Unknown94;
+            D_00337FE8.setColour(Unknown8C, colour.Y, colour.Z, colour.W);
+            D_00337FE8.func_0019B108(0.0f, 0.0f, 640.0f, 480.0f);
+        }
+        graphics->PopView();
+        graphics->PopViewport();
+        graphics->func_001E9670();
+        graphics->DrawFrame();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_00244EE8__17cFlakeSpinnerLoadff);
 #ifdef SKIP_ASM
@@ -295,6 +438,63 @@ void cFlakeSpinnerLoad::func_00244EE8(float x, float value)
 #endif
 
 INCLUDE_ASM("main/loadmodules", func_00244FC8__17cFlakeSpinnerLoadP12tSpinnerSlot);
+#ifdef SKIP_ASM
+void cFlakeSpinnerLoad::func_00244FC8(tSpinnerSlot* slots)
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    float width = slots[24].ScaleX;
+    float height = slots[24].ScaleY;
+    float right = 640.0f - width;
+    graphics->SetTexture(-1, 0);
+    graphics->func_001E9458(4);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.519f, 1.162f, 0.169f));
+    D_00337FE8.func_0019B108(0.0f, 0.0f, 640.0f, 480.0f);
+    graphics->func_001E9458(6);
+    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    float x = 0.0f;
+    float y = 0.0f;
+    for (int i = 0; i < 2; i++) {
+        graphics->SetTexture(-1, 0);
+        D_00337FE8.func_0019B108(x, y, 640.0f, 80.0f - height);
+        D_00337FE8.func_0019B108(x, y + 80.0f - height, 120.0f, height);
+        func_0014EED0(&slots[24], x + 120.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
+        graphics->SetTexture(-1, 0);
+        D_00337FE8.func_0019B108(x + 120.0f + width, y + 80.0f - height, 400.0f - width, height);
+        func_0014EED0(&slots[24], x + 520.0f, y + 80.0f - height, 2, 1.0f, 1.0f);
+        graphics->SetTexture(-1, 0);
+        D_00337FE8.func_0019B108(x + 520.0f + width, y + 80.0f - height, right - 520.0f - width, height);
+        func_0014EED0(&slots[23], x + right, y + 80.0f - height, 2, 1.0f, 1.0f);
+        x += 8.0f;
+        y += 8.0f;
+        D_00337FE8.setColour(0.4f, 0.0f, 0.0f, 0.0f);
+    }
+    x = 0.0f;
+    y = 0.0f;
+    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    for (int i = 0; i < 2; i++) {
+        graphics->SetTexture(-1, 0);
+        D_00337FE8.func_0019B108(x, y + 400.0f, 120.0f, height);
+        func_0014EED0(&slots[24], x + 120.0f, y + 400.0f, 0, 1.0f, 1.0f);
+        graphics->SetTexture(-1, 0);
+        D_00337FE8.func_0019B108(x + 120.0f + width, y + 400.0f, 400.0f - width, height);
+        func_0014EED0(&slots[24], x + 520.0f, y + 400.0f, 0, 1.0f, 1.0f);
+        graphics->SetTexture(-1, 0);
+        D_00337FE8.func_0019B108(x + 520.0f + width, y + 400.0f, right - 520.0f - width, height);
+        func_0014EED0(&slots[23], x + right, y + 400.0f, 0, 1.0f, 1.0f);
+        graphics->SetTexture(-1, 0);
+        D_00337FE8.func_0019B108(x, y + 400.0f + height, 640.0f, 80.0f - height);
+        x += 8.0f;
+        y -= 8.0f;
+        D_00337FE8.setColour(0.4f, 0.0f, 0.0f, 0.0f);
+    }
+    D_00337FE8.setColour(0.3f, 1.0f, 1.0f, 1.0f);
+    graphics->SetTexture(-1, 0);
+    graphics->func_001E9458(7);
+    for (int i = 1; i < 4; i++) {
+        D_00337FE8.func_0019B108(0.0f, Unknown178.func_001F1488(i), 640.0f, 1.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_00245598__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
@@ -792,6 +992,57 @@ void c1PTrackLoad::unknownSlot5()
 #endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot7__12c1PTrackLoad);
+#ifdef SKIP_ASM
+void c1PTrackLoad::unknownSlot7()
+{
+    int mode = D_0032B390.Roster.Unknown320;
+    if (D_0032B390.Unknown3708 == 1) {
+        mode = D_0032B390.Unknown3818;
+    }
+    float scale = 80.0f / Slots[1].ScaleY;
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    if (UnknownE24) {
+        func_00244FC8(Slots);
+        func_002449F8(Slots);
+        for (int i = 0; i < 3; i++) {
+            tLoadPicture* picture = &Pictures[i];
+            if (picture->Unknown00 == 1) {
+                switch (i) {
+                case 0:
+                    func_002447A8(Slots, picture->Texture, 23.0f, 100.0f, Texts[1], Unknown40C.func_001F1488(4), 208.0f, 7);
+                    break;
+                case 1:
+                    func_002447A8(Slots, picture->Texture, 23.0f, 199.0f, 0, Unknown40C.func_001F1488(8), 162.0f, 7);
+                    break;
+                case 2:
+                    func_002447A8(Slots, picture->Texture, 23.0f, 300.0f, 0, Unknown40C.func_001F1488(13), 192.0f, 7);
+                    break;
+                }
+            }
+        }
+        graphics->func_001E9458(8);
+        D_00337FE8.setColour(1.0f, 0.45f, 0.45f, 0.45f);
+        D_00337FE8.Colour.A *= Unknown40C.func_001F1488(6);
+        func_0014EED0(&Slots[1], 320.0f, 0.0f, 0, 1.8f, scale);
+        float width = Slots[1].ScaleX * 1.8f;
+        float height = Slots[1].ScaleY * scale;
+        graphics->func_001E9458(9);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        float size = Unknown40C.func_001F1488(7);
+        if (func_00245598() != 7) {
+            func_0014EED0(&Slots[2], width * D_0032B390.func_0016B6D8(func_00245598()) + 320.0f,
+                          height * D_0032B390.func_0016B7B0(func_00245598()) + 0.0f, 0x60, size, size);
+        }
+        graphics->func_001E9458(8);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00337FE8.Colour.A *= Unknown40C.func_001F1488(2);
+        if (mode == 4 || mode == 5) {
+            func_0014EED0(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
+        }
+        func_00244540(Slots, D_00337C58->Unknown08);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot8__12c1PTrackLoad);
 
