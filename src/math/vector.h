@@ -20,6 +20,14 @@ struct t3vect {
         } Array;
     };
 
+    // The components through a float reference, as t4vect has them (PSP names).
+    float& x() { return Vector.X; }
+    float& y() { return Vector.Y; }
+    float& z() { return Vector.Z; }
+    const float& x() const { return Vector.X; }
+    const float& y() const { return Vector.Y; }
+    const float& z() const { return Vector.Z; }
+
     float operator*(const t3vect& v) const; // the dot product, a real call in retail (0x00137140)
     t3vect operator/(float scale) const;    // also a real call (0x00137108)
     inline float operator~() const;         // the length (t3vect::operator~ in the PSP build)

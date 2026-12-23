@@ -228,4 +228,6 @@ bool cWorldIntersectType::func_0025D7A8(const t4Vector& normal, float t)
 }
 #endif
 
+INCLUDE_RODATA("intersect/worldinttypes", D_003A79F8);
+
 INCLUDE_ASM("intersect/worldinttypes", __tf19cWorldIntersectType);

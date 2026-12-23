@@ -45,5 +45,7 @@ void cPrewindControl::func_001055F0()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_001055F0", D_0035FEC0);
+
 INCLUDE_RODATA("_Unknown/tu_001055F0", D_0035FED0);
 

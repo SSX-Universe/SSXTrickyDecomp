@@ -353,3 +353,20 @@ INCLUDE_ASM("_Unknown/tu_00268940", __tf23cListFE3DSkipActivityOp);
 INCLUDE_ASM("_Unknown/tu_00268940", func_002699E8);
 
 INCLUDE_ASM("_Unknown/tu_00268940", __tf17cListFE3DOffsetOp);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA660);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA678);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA690);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA6A8);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA6C0);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", _vt$23cListFE3DSkipActivityOp);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", _vt$17cListFE3DOffsetOp);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", _vt$13cListOperator);
+

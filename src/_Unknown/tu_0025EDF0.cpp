@@ -31,7 +31,6 @@ void func_00260898(cAIUnknownRefMan* man, const char* name);
 int func_002609A8();
 void func_0025F598(cObjUnknown346488* obj, const char* name);
 void func_0025FD40(cObjUnknown346488* obj);
-int func_002FD260(const char* text); // its length
 
 #endif
 
@@ -55,6 +54,10 @@ struct tPackedMesh {
     /* 0x8 */ int Padding; // bytes between the faces and the vertices
 };
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_0025EDF0", D_003A7B50);
+
+INCLUDE_RODATA("_Unknown/tu_0025EDF0", D_003A7B58);
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025EDF0__FP17cObjUnknown346488i);
 #ifdef SKIP_ASM
@@ -266,7 +269,19 @@ void func_0025F498(cObjUnknown346488* obj, int keepPaths)
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025F598__FP17cObjUnknown346488PCc);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
+// The packed sphere trees and collision meshes of one list of the course's script file.
+// Descriptive names: getSphereTreeList and getPolyModelList. Retail has them inlined: with the element indexed in place,
+// func_0025F598 falls to 99.9% (the first counting loop adds the index first).
+inline tPackedModels* getSphereTreeList(const tCourseScripts* scripts, int index)
+{
+    return &scripts->SphereTreeLists[index];
+}
+
+inline tPackedModels* getPolyModelList(const tCourseScripts* scripts, int index)
+{
+    return &scripts->PolyModelLists[index];
+}
+
 // Loads the course's script file: the instances' and rails' flags, the scripts, the sphere trees and collision meshes.
 void func_0025F598(cObjUnknown346488* obj, const char* name)
 {
@@ -348,12 +363,12 @@ void func_0025F598(cObjUnknown346488* obj, const char* name)
         int id = 0;
         int count = 0;
         for (i = 0; i < obj->Scripts->NumSphereTreeLists; i++) {
-            count += obj->Scripts->SphereTreeLists[i].Count;
+            count += getSphereTreeList(obj->Scripts, i)->Count;
         }
         obj->AllSphereTrees = new ("SphereTrees", 0) bxSphereTree[count];
         int first = 0;
         for (i = 0; i < obj->Scripts->NumSphereTreeLists; i++) {
-            tPackedModels* packed = &obj->Scripts->SphereTreeLists[i];
+            tPackedModels* packed = getSphereTreeList(obj->Scripts, i);
             tSphereTreeList* list = &obj->SphereTrees[i];
             list->Trees = &obj->AllSphereTrees[first];
             list->Count = packed->Count;
@@ -372,13 +387,12 @@ void func_0025F598(cObjUnknown346488* obj, const char* name)
         int k;
         int count = 0;
         for (k = 0; k < obj->Scripts->NumPolyModelLists; k++) {
-            tPackedModels* packed = &obj->Scripts->PolyModelLists[k];
-            count += packed->Count;
+            count += getPolyModelList(obj->Scripts, k)->Count;
         }
         obj->AllPolyModelMeshes = new ("Poly Models", 0) tPolyModelMesh[count];
         int first = 0;
         for (k = 0; k < obj->Scripts->NumPolyModelLists; k++) {
-            tPackedModels* packed = &obj->Scripts->PolyModelLists[k];
+            tPackedModels* packed = getPolyModelList(obj->Scripts, k);
             tPolyModelMeshList* list = &obj->PolyModelMeshes[k];
             list->Meshes = &obj->AllPolyModelMeshes[first];
             list->Count = packed->Count;
@@ -440,7 +454,6 @@ void func_0025FD40(cObjUnknown346488* obj)
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FE78__FP17cObjUnknown346488P15tInstanceRecordi);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
 int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index)
 {
     if (!inst->UnknownEC) {
@@ -451,7 +464,7 @@ int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index)
     if (!scripts || row < 0) {
         return -1;
     }
-    return scripts->Indices[row][index];
+    return scripts->Indices[row].Scripts[index];
 }
 #endif
 
@@ -789,9 +802,4 @@ tSpecularMap D_00346F60[24] = {
     { "alase", GM_TEXTYPE_DYNAMIC },
     { "fends", GM_TEXTYPE_DYNAMIC },
     { "fende", GM_TEXTYPE_DYNAMIC },
-};
-// Nothing refers to these.
-const char* D_00347080[14] = {
-    D_003A8708, D_003A8710, D_003A8718, D_003A8720, D_003A8728, D_003A8730, D_003A8738, D_003A8740, D_003A8748,
-    D_003A8750, D_003A8758, D_003A8760, D_003A8768, 0,
 };

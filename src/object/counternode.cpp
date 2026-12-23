@@ -559,3 +559,5 @@ INCLUDE_ASM("object/counternode", __tf15cControllerNode);
 INCLUDE_RODATA("object/counternode", D_0036B4D8);
 
 INCLUDE_ASM("object/counternode", __tf17cCounterNodeState);
+
+INCLUDE_ASM("object/counternode", func_0013B880);

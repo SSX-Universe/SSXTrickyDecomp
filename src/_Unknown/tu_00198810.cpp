@@ -625,18 +625,14 @@ void cAnimComboNode::func_00199258()
 
 INCLUDE_ASM("_Unknown/tu_00198810", __16cAnimTexFlipNodeiP15tInstanceRecordP15tAnimObjectDatai);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 cAnimTexFlipNode::cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start)
     : cAnimObjectNode(bucket, 0x103, instance, data, start, 1)
 {
     tAnimTexFlipData* flipData = static_cast<tAnimTexFlipData*>(data);
-    float step = flipData->FlipSpeed * (1.0f / 60.0f);
-    float texture = flipData->StartTexture;
+    FlipStep = flipData->FlipSpeed * (1.0f / 60.0f);
     FlipTime = 0.0f;
-    FlipStep = step;
-    float first = FlipTime;
-    if (texture < first) {
-        Texture = EA::Math::floatToInt(EA::Math::fCeil(frand(8.0f) + first));
+    if (flipData->StartTexture < 0.0f) {
+        Texture = EA::Math::floatToInt(EA::Math::fCeil(frand(0.0f, 8.0f)));
     } else {
         Texture = flipData->StartTexture;
     }
@@ -830,3 +826,5 @@ INCLUDE_ASM("_Unknown/tu_00198810", __tf19cAnimComboNodeState);
 INCLUDE_ASM("_Unknown/tu_00198810", __tf21cAnimTexFlipNodeState);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019B050);
+
+INCLUDE_ASM("_Unknown/tu_00198810", func_0019B090);

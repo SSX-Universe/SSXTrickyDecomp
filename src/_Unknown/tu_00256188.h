@@ -1,6 +1,7 @@
 #ifndef UNKNOWN_TU_00256188_H
 #define UNKNOWN_TU_00256188_H
 
+#include "dmachan.h"
 #include "math/matrix.h"
 #include "math/vector.h"
 
@@ -10,6 +11,9 @@ class cUnknown346480 {
 public:
     cUnknown346480() : Channel(0) {}
     ~cUnknown346480();
+    // Descriptive name: looks up the channel the patches are sent through. Inlined in retail: written in place in
+    // cApplication::Init, the only caller, that function drops to 93%.
+    void open() { Channel = sceDmaGetChan(0); }
     void func_002575B8(); // uploads the VU0 microprogram chain D_0031CAC0
     void func_00257630(); // uploads the VU0 microprogram chain D_0031D1D0
     // Loads a patch's four matrices into vf1-vf16 and starts the microprogram at VU0 address 0.

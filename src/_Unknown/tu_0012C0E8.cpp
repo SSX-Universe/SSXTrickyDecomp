@@ -34,9 +34,9 @@ static inline t4Vector throwVelocity(const t4Vector& flat, const t4Vector& norma
 static inline void greyOut(tBoarderRenderVector& colour, float amount)
 {
     float average = (colour.Values[1] + colour.Values[2] + colour.Values[3]) * (1.0f / 3.0f);
-    colour.Values[1] += (average - colour.Values[1]) * amount;
-    colour.Values[2] += (average - colour.Values[2]) * amount;
-    colour.Values[3] += (average - colour.Values[3]) * amount;
+    colour.Values[1] += amount * (average - colour.Values[1]);
+    colour.Values[2] += amount * (average - colour.Values[2]);
+    colour.Values[3] += amount * (average - colour.Values[3]);
 }
 
 // Descriptive name: keeps every channel of the colour inside the range.
@@ -281,8 +281,14 @@ t4Vector cAIUnknown3E0PartA320::func_0012D6C0(const tBoardSprayStrip* strip, int
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D890__21cAIUnknown3E0PartA320);
 #ifdef SKIP_ASM
+// Descriptive name: a colour channel of a strip, brightened, as the GS takes it. Written in place three times, two of
+// the draw function's stack slots swap (99.99%).
+static inline int brightChannel(float value)
+{
+    return static_cast<int>(bracket(0.0f, value + 0.5286169f, 1.9941003f) * 128.0f);
+}
+
 // Draws every strip that is still alive and in view, as four bands reaching back along its flight.
-// Partial, 99.99% (doc/problematic_functions.md).
 void cAIUnknown3E0PartA320::func_0012D890()
 {
     if (Unknown0018 != 0) {
@@ -305,9 +311,9 @@ void cAIUnknown3E0PartA320::func_0012D890()
             }
             tBoarderRenderVector colour = strip.Unknown3A4;
             greyOut(colour, 0.75041556f);
-            int red = static_cast<int>(bracket(0.0f, colour.Values[1] + 0.5286169f, 1.9941003f) * 128.0f);
-            int green = static_cast<int>(bracket(0.0f, colour.Values[2] + 0.5286169f, 1.9941003f) * 128.0f);
-            int blue = static_cast<int>(bracket(0.0f, colour.Values[3] + 0.5286169f, 1.9941003f) * 128.0f);
+            int red = brightChannel(colour.Values[1]);
+            int green = brightChannel(colour.Values[2]);
+            int blue = brightChannel(colour.Values[3]);
             float lastV = 0.0f; // the texture row of the band's near edge
             t4Vector previous[25]; // where each point of the far edge of the last band was
             for (int k = 0; k < strip.Unknown3B4; k++) {
@@ -781,7 +787,6 @@ static inline t4Vector flipped(const t4Vector& v, int flip)
 }
 
 // Moves the trail's particles and adds to it while the rider carves through the snow.
-// Partial, 93.7% (doc/problematic_functions.md).
 void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
 {
     for (int i = 0; i < Unknown0050; i++) {
@@ -799,22 +804,22 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
             particle.Unknown40[j] += acceleration * (1.0f / 60.0f);
         }
     }
-    float lean = boarder->Unknown214.X * (1.0f - fabsf(boarder->Unknown1FC.X));
+    float lean = boarder->Unknown214.X;
+    lean *= 1.0f - EA::Math::fAbs(boarder->Unknown1FC.X);
     if (boarder->Unknown1B4) {
         lean = -lean;
     }
-    t4Vector axis = getRow(boarder->Unknown4A60, 0);
-    t4Vector position = boarder->Unknown2D0;
     const tAIUnknown24* surface = &D_00337C58->Unknown730->Unknown24->Unknown000[boarder->Unknown290];
+    const t4Vector& axis = boarder->Unknown4A60.getXAxis();
     t4Vector edge = !((axis % boarder->Unknown2A0) + (lean > 0.0f ? surface->Unknown5C : -surface->Unknown5C) * boarder->Unknown2A0);
-    float speed = ~boarder->Unknown150; // the rider's speed; named: the match needs it
-    float push = surface->Unknown60 * speed * lean;
-    float amount = maxFloat(surface->Unknown58 * (fabsf(lean) - 0.2f), 0.0f);
+    t4Vector position = boarder->Unknown2D0;
+    float push = surface->Unknown60 * ~boarder->Unknown150 * lean;
+    float amount = surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f) < 0.0f ? 0.0f : surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f);
     if (Unknown0000) {
         if (Unknown0034 != 0.0f && (push < 0.0f) != (Unknown0034 < 0.0f)) {
             Unknown0000 = 0;
             func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150,
-                          Unknown0034 * Unknown0030 + Unknown0034, 0.0f);
+                          Unknown0030 * Unknown0034 + Unknown0034, 0.0f);
         } else {
             Unknown0034 = push * (1.0f / 30.0f) + Unknown0034 * (29.0f / 30.0f);
             Unknown0040 = !(edge * (1.0f / 6.0f) + (5.0f / 6.0f) * Unknown0040);
@@ -824,7 +829,7 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
             Unknown0038 = amount * (1.0f / 3.0f) + Unknown0038 * 0.6666666f;
             if (Unknown0038 > 0.02f) {
                 if (~(position - Unknown0010) > 25.0f) {
-                    func_00130960(boarder->Unknown5AE0->Unknown470, 0);
+                    func_00130960(boarder->Unknown5AE0->Unknown470, false);
                     Unknown0010 = position;
                 }
                 func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, Unknown0038);
@@ -833,15 +838,15 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
                 func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, 0.0f);
             }
         }
-    } else if (boarder->Unknown424 == MS_Ground && fabsf(lean) > 0.3f && boarder->Unknown2E0 != tUnknown2E0_2) {
+    } else if (boarder->Unknown424 == MS_Ground && EA::Math::fAbs(lean) > 0.3f && boarder->Unknown2E0 != tUnknown2E0_2) {
         Unknown0040 = edge;
         Unknown0034 = 0.0f;
         Unknown0038 = amount;
         Unknown0004 = 0;
-        func_00130960(boarder->Unknown5AE0->Unknown470, 1);
+        func_00130960(boarder->Unknown5AE0->Unknown470, true);
         func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, 0.0f);
         Unknown0010 = position;
-        func_00130960(boarder->Unknown5AE0->Unknown470, 0);
+        func_00130960(boarder->Unknown5AE0->Unknown470, false);
         func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, Unknown0038);
         Unknown0000 = 1;
     }
@@ -867,11 +872,10 @@ void cAIUnknown3E0Part1C20::func_001306B0(const t4Vector& position, const t4Vect
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960__21cAIUnknown3E0Part1C20RC20tBoarderRenderVectori);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960__21cAIUnknown3E0Part1C20RC20tBoarderRenderVectorb);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
 // Adds a particle of about this colour at the start of the trail.
-void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, int arg)
+void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, bool isEnd)
 {
     Unknown0030 += frand(-0.13333334f, 0.13333334f);
     if (Unknown0030 > 0.3f) {
@@ -890,14 +894,13 @@ void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, in
     float scroll = Unknown0004 * 0.25f;
     Unknown0004++;
     particle.Unknown90 = scroll - (static_cast<int>(scroll * (1.0f / 64.0f)) * 64.0f + 32.0f);
-    particle.Unknown9C = arg;
+    particle.Unknown9C = isEnd;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130B98__21cAIUnknown3E0Part1C20);
 #ifdef SKIP_ASM
 // Draws the trail: a fan from the board to the newest particle, then three bands along the older ones.
-// Partial, 97.1% (doc/problematic_functions.md).
 void cAIUnknown3E0Part1C20::func_00130B98()
 {
     if (Unknown0050 != 0) {
@@ -1008,7 +1011,7 @@ void cAIUnknown3E0Part4B60::func_00131160()
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001311B0__21cAIUnknown3E0Part4B60P8cBoarder);
 #ifdef SKIP_ASM
-// Partial, 94.0% (doc/problematic_functions.md).
+// Partial, 99.4% (doc/problematic_functions.md).
 // Steps the emitters, then throws a new one behind the board: powder on snow, a trail in the air, chips on a rail, and
 // sparks on the hard surfaces.
 void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
@@ -1017,6 +1020,11 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
         Unknown0040[(Unknown0004 + i) % 40].Unknown000.step(1.0f / 60.0f);
     }
 
+    const t4Matrix& matrix = boarder->Unknown4A60; // the board's frame
+    t4Vector forward = matrix.getYAxis();
+    t4Vector up = matrix.getZAxis();
+    t4Vector side = matrix.getXAxis();
+    t4Vector throwing(0.0f, 0.0f, 0.0f, 0.0f); // the emitter's velocity
     int blend = 5;
     float upSpeed = 400.0f;   // the spread of the velocities along the board's up,
     int texture = 0;
@@ -1029,11 +1037,6 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
     float opacity = 0.25f;
     float grey = 0.7f;  // how far the colour goes to grey
     float lighten = 0.2f; // and how much is added to it
-    const t4Matrix& matrix = boarder->Unknown4A60; // the board's frame
-    t4Vector forward = getRow(matrix, 1);
-    t4Vector up = getRow(matrix, 2);
-    t4Vector side = getRow(matrix, 0);
-    t4Vector throwing(0.0f, 0.0f, 0.0f, 0.0f); // the emitter's velocity
     float speed = ~boarder->Unknown150;
     float rate = 0.0f; // particles a second
 
@@ -1055,30 +1058,31 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
             throwing += up * (lean * 1.1f * speed);
             rate += lean * lean * 149.0f * rate;
             float across = throwing * up; // how much of it goes along the board's up
-            if (fabsf(across) < 450.0f) {
+            if (EA::Math::fAbs(across) < 450.0f) {
                 upSpeed = 300.0f;
             } else {
-                upSpeed = fabsf(across) - 150.0f;
+                upSpeed = EA::Math::fAbs(across) - 150.0f;
                 if (across < 0.0f) {
                     throwing -= ((across + 450.0f) * 0.5f) * up;
                 } else {
                     throwing += ((450.0f - across) * 0.5f) * up;
                 }
             }
-            sideSpeed = throwing * side;
+            float along = throwing * side; // and how much goes across it
+            throwing -= (along * 0.5f) * side;
+            sideSpeed = along;
             forwardSpeed = 0.0f;
-            throwing -= (sideSpeed * 0.5f) * side;
             const tAIUnknown24* surface = &D_00337C58->Unknown730->Unknown24->Unknown000[boarder->Unknown290];
-            blend = surface->Unknown54;
+            rate *= surface->Unknown34;
             minSize = surface->Unknown38 * 0.8f;
             maxSize = surface->Unknown38 * 1.2f;
-            rate *= surface->Unknown34;
             texture = surface->Unknown44;
             minLife = surface->Unknown3C;
             maxLife = surface->Unknown40;
             opacity = surface->Unknown50;
             grey = surface->Unknown48;
             lighten = surface->Unknown4C;
+            blend = surface->Unknown54;
         }
     } else if (boarder->Unknown424 == MS_Air) {
         if (Unknown0008 == 0) {
@@ -1113,7 +1117,7 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
         int index = (Unknown0004 + Unknown0000++) % 40;
         t4Vector position;
         if (boarder->Unknown424 != MS_Ground) {
-            position = getRow(matrix, 3);
+            position = matrix.Rows[3];
         } else {
             position = boarder->Unknown2D0;
         }
@@ -1123,7 +1127,7 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
         colour.Values[2] += lighten;
         colour.Values[3] += lighten;
         clampColour(colour, 0.0f, 1.0f);
-        t4Vector start(colour.Values[1] * 128.0f, colour.Values[2] * 128.0f, colour.Values[3] * 128.0f,
+        const t4Vector& start = t4Vector(colour.Values[1] * 128.0f, colour.Values[2] * 128.0f, colour.Values[3] * 128.0f,
                        opacity * 128.0f);
         t4Vector end(colour.Values[1] * 128.0f, colour.Values[2] * 128.0f, colour.Values[3] * 128.0f, 0.0f);
         Unknown0040[index].Unknown000.init(count, 1, 0.025f, 0.005f, t4Vector(0.0f, 0.0f, -100.0f, 0.0f), 5.0f);
@@ -1176,12 +1180,12 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
         int count = static_cast<int>(sparkRate * (1.0f / 60.0f) + frand(0.0f, 1.0f));
         if (count != 0) {
             if (Unknown0000 == 40) {
-                Unknown0000--;
                 Unknown0004 = (Unknown0004 + 1) % 40;
+                Unknown0000--;
             }
             int index = (Unknown0004 + Unknown0000++) % 40;
             float spread = widening * (speed < 1666.6666f ? speed : 1666.6666f);
-            float upSpread = minFloat(spread * 0.35f, 1111.1111f);
+            float upSpread = spread * 0.35f < 1111.1111f ? spread * 0.35f : 1111.1111f;
                 Unknown0040[index].Unknown000.init(count, 7, 0.025f, 0.007f, t4Vector(0.0f, 0.0f, -2000.0f, 0.0f), 12.0f);
             Unknown0040[index].Unknown000.randomize();
             Unknown0040[index].Unknown000.setSize(0.75f, 1.25f);
@@ -1252,27 +1256,44 @@ void cAIUnknown3E0Part8020::func_00132518()
     Unknown1948 = 0.0f;
     for (int i = 0; i < 100; i++) {
         Records[i].Unknown28 = Records[i].Unknown20 = Records[i].Unknown24 = Records[i].LeftAlpha =
-            Records[i].RightAlpha = Unknown194C;
+            Records[i].RightAlpha = 0.0f;
     }
     Unknown1960 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     Unknown1950 = false;
     Unknown1970 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     Unknown1980 = 0.0f;
-    Current.Unknown20 = Current.Unknown24 = Current.LeftAlpha = Current.RightAlpha = Current.Unknown28 = 0.0f;
+    Current.Unknown28 = Current.Unknown20 = Current.Unknown24 = Current.LeftAlpha = Current.RightAlpha = 0.0f;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001325B8__21cAIUnknown3E0Part8020P15cBoarderHandlerRC8t4Vector);
 #ifdef SKIP_ASM
+// The three below have descriptive names. They are inferred: with the members read in place the loop runs over the
+// directions instead of the colours (83.9%).
+// The sum of a colour's red, green and blue.
+static inline float brightness(const tBoarderRenderVector& colour)
+{
+    return colour.Values[1] + colour.Values[2] + colour.Values[3];
+}
+// The colour of one of the rider's three lights,
+static inline const tBoarderRenderVector& lightColour(const cBoarderHandler* handler, int light)
+{
+    return handler->Unknown410[light];
+}
+// and where it comes from.
+static inline const t4Vector& lightDirection(const cBoarderHandler* handler, int light)
+{
+    return reinterpret_cast<const t4Vector&>(handler->Unknown440[light]);
+}
+
 // How much light the rider gets from a direction: the ambient colour, and each light that shines from that side.
 float cAIUnknown3E0Part8020::func_001325B8(cBoarderHandler* handler, const t4Vector& direction)
 {
-    float total = handler->Unknown400.Values[1] + handler->Unknown400.Values[2] + handler->Unknown400.Values[3];
+    float total = brightness(handler->Unknown400);
     for (int i = 0; i < 3; i++) {
-        float facing = direction * reinterpret_cast<const t4Vector&>(handler->Unknown440[i]); // the light's direction
+        float facing = direction * lightDirection(handler, i);
         if (facing > 0.0f) {
-            total += facing * (handler->Unknown410[i].Values[1] + handler->Unknown410[i].Values[2] +
-                               handler->Unknown410[i].Values[3]);
+            total += facing * brightness(lightColour(handler, i));
         }
     }
     return total;

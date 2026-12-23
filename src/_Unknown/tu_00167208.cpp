@@ -690,7 +690,6 @@ void cAggressionManager::func_00167EA0(int count, tAIUnknownEntry* entries, tAIU
 
 INCLUDE_ASM("_Unknown/tu_00167208", func_00168028__18cAggressionManageriP15tAIUnknownEntry);
 #ifdef SKIP_ASM
-// 96.6%, see doc/problematic_functions.md
 void cAggressionManager::func_00168028(int count, tAIUnknownEntry* entries)
 {
     for (int i = 0; i < count; i++) {
@@ -709,7 +708,7 @@ void cAggressionManager::func_00168028(int count, tAIUnknownEntry* entries)
             if (entries[i].Unknown20[j].Unknown0 < 0) {
                 entries[i].Unknown20[j].Unknown0 = 0;
             }
-            int start = func_00167DA0(entries[i].Unknown38, entries[j].Unknown38);
+            int start = func_00167DA0(entries[i].getRider(), entries[j].getRider());
             if (entries[i].Unknown20[j].Unknown0 < start) {
                 entries[i].Unknown20[j].Unknown0 = start;
             }
@@ -720,7 +719,6 @@ void cAggressionManager::func_00168028(int count, tAIUnknownEntry* entries)
 
 INCLUDE_ASM("_Unknown/tu_00167208", func_00168180__18cAggressionManageriP15tAIUnknownEntry);
 #ifdef SKIP_ASM
-// 96.6%, see doc/problematic_functions.md
 void cAggressionManager::func_00168180(int count, tAIUnknownEntry* entries)
 {
     for (int i = 0; i < count; i++) {
@@ -739,7 +737,7 @@ void cAggressionManager::func_00168180(int count, tAIUnknownEntry* entries)
             if (entries[i].Unknown20[j].Unknown0 < 0) {
                 entries[i].Unknown20[j].Unknown0 = 0;
             }
-            int start = func_00167DA0(entries[i].Unknown38, entries[j].Unknown38);
+            int start = func_00167DA0(entries[i].getRider(), entries[j].getRider());
             if (entries[i].Unknown20[j].Unknown0 < start) {
                 entries[i].Unknown20[j].Unknown0 = start;
             }

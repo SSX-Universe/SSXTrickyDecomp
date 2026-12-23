@@ -73,8 +73,8 @@ struct tPadDeviceState {
 // Descriptive name: one frame of a PS2 pad's input as the pad cache stores it. Size 0x2C (GetInputBufferSize).
 struct tPS2PadInput {
     /* 0x00 */ unsigned char Pressures[0x10]; // one byte per button, in the order of cPadDevice's button bits
-    /* 0x10 */ int Connected;
-    /* 0x14 */ int HasSticks;
+    /* 0x10 */ bool Connected;
+    /* 0x14 */ bool HasSticks;
     /* 0x18 */ unsigned short Buttons; // the pad's own button bits, set when pressed
     /* 0x1C */ int LeftX;
     /* 0x20 */ int LeftY;
@@ -104,8 +104,8 @@ public:
     /* 0x40 */ int Slot;
     /* 0x44 */ int Unknown44;
     /* 0x48 */ int Unknown48; // 1 after construction; the motor setters do nothing while it is 0
-    /* 0x4C */ int Unknown4C; // the buttons report pressure
-    /* 0x50 */ int Unknown50; // a DualShock 2
+    /* 0x4C */ bool Unknown4C; // the buttons report pressure
+    /* 0x50 */ bool Unknown50; // a DualShock 2
     /* 0x54 */ int Unknown54; // the motors are set up
     /* 0x58 */ int Unknown58;
     /* 0x5C */ int Unknown5C;

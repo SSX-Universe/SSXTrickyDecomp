@@ -306,13 +306,11 @@ borders. They become one unit only when it is certain which file the small unit 
 
 | Placeholder | Range | Belongs to the range |
 |---|---|---|
-| `_Unknown/tu_0014F550` | 14F550-14F608 | 14F020-14F608 |
 | `_Unknown/tu_0016DF40` | 16DF40-16DF80 | 16DD68-16DF80 |
 | `_Unknown/tu_0016E830` | 16E830-16E870 | 16E6B0-16E870 |
 | `_Unknown/tu_00171450` | 171450-1714C0 | 170470-1714C0 |
 | `_Unknown/tu_00172020` | 172020-1720C0 | 1714C0-1720C0 |
 | `_Unknown/tu_001722A8` | 1722A8-1722E8 | 1720C0-1722E8 |
-| `_Unknown/tu_00250368` | 250368-250420 | 24FF58-250420 |
 | `_Unknown/tu_00261030` | 261030-261120 | 260B18-261120 |
 | `_Unknown/tu_00265E90` | 265E90-265ED0 | 265DD8-265ED0 |
 
@@ -380,17 +378,30 @@ code, so the file ends where the small unit ended.
 - 0x293390 is `cFE3DStateTitle`'s constructor, an ordinary function. The object of `fe/fe3dstates_title` writes it
   first.
 
+### Ends of files that the name strings prove
+
+GCC writes the name string of each type-info function into the .rodata of the same object, all of them in one run at its
+end, each name once. So a part belongs to the file before it when the strings of both stand in one run with no other data
+than base tables (pairs of a type-info object and an offset) between them and no name twice. The part itself holds
+only what GCC writes at the end of a file.
+
+| Part | Now in | Sign that it is one file | Sign for the end |
+|---|---|---|---|
+| 13B880-13B8C0 | `object/counternode` | the name string of its type info (cReplayRecordHeader, 0x36B5E0) follows cCounterNodeState's (0x36B5C8, used by 0x13B830 of the unit) directly | cScriptNode's constructor 0x13B8C0 starts the next file |
+| 13D680-13D6C0 | `object/scriptnode` | the name string of its type info (cReplayRecordHeader, 0x36C1B0) follows cScriptNodeState's (0x36C198, used by 0x13D630 of the unit) directly | the file's last type info; ordinary functions follow from 0x13D6C0 |
+| 14F508-14F608 | `main/lessonman` | the name strings of its type info (cAIStateHandler 0x36EDD0, cLessonManState 0x36F010) stand in one run with cLoadLessonHandler's (0x36EDB8, used by 0x14F4B8 of the unit), 25 strings without a repeat or other data | type info 0x14F5B0 and the copies 0x14F570 (operator delete) and 0x14F5F0 end the file |
+| 15AD18-15ADA8 | `_Unknown/tu_0015A760` | the name strings of its type info (cBoarderSequenceState 0x3790C8, cReplayRecordHeader 0x3790E0) follow cBoarderSequence's (0x3790A0, used by 0x15ABE8 of the unit) with only that class's base table (0x3790B8) between | type info 0x15AD68 ends the file, after the copies of operator delete 0x15AC98 and 0x15ACD8 |
+| 182060-1820B0 | `_Unknown/tu_00181AD0` | the name string of its type info (cReplayRecordHeader, 0x386FD0) follows cGameState's (0x386FC0, used by 0x181FF0 of the unit) directly; the vtable of cLoadModule at 0x386F40 holds 0x182060 | type info 0x182070 ends the file; ordinary functions follow from 0x1820B0 |
+| 19B090-19B0D0 | `_Unknown/tu_00198810` | the name string of its type info (cReplayRecordHeader, 0x38C910) follows cAnimObjectNodeState's (0x38C8F8, used by 0x19AF10 of the unit) directly, and the unit's own 0x19AF60 and 0x19AFD8 use the same string | the file's last type info; ordinary functions follow from 0x19B0D0 |
+| 1CBB38-1CBBC8 | `object/keyframeanim` | the name strings of its type info (cAnimFrameState 0x391BA8, cReplayRecordHeader 0x391BC0) follow cAnimFrame's (0x391B90, used by 0x1CBAA0 of the unit) with only that class's base table between | type info 0x1CBB88 ends the file, after the copy of operator delete 0x1CBAF8 |
+| 250328-250420 | `main/loadmodules` | the name string of its type info (cLoadModule, 0x3A5A98) follows cFlakeSpinnerLoad's (0x3A5A70, used by 0x250298 of the unit) in one run; after it come only inline copies | the copies of operator delete 0x250388 and 0x2503C8 end the file |
+
 ## Small units kept
 
 | Unit | Address | Why it stays |
 |---|---|---|
 | `_Unknown/unk_00106DC0` | 106DC0 | a border sign at its start |
 | `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
-| `_Unknown/tu_0013B880` | 13B880 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
-| `_Unknown/tu_0013D680` | 13D680 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
-| `_Unknown/unk_0014F508` | 14F508 | no unit on both sides of it |
-| `_Unknown/tu_0014F510` | 14F510 | type info of `cAIStateHandler`, and no function of that class in the unit before it |
-| `_Unknown/tu_0015AD18` | 15AD18 | type info of `cBoarderSequenceState` and `cReplayRecordHeader`, and no function of those classes in the unit before it |
 | `_Unknown/tu_0016DF00` | 16DF00 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/tu_0016E7F0` | 16E7F0 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/tu_00171410` | 171410 | type info of `cOfflineObject`, and no function of that class in the unit before it |
@@ -398,11 +409,7 @@ code, so the file ends where the small unit ended.
 | `_Unknown/tu_00172268` | 172268 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/unk_001790B0` | 1790B0 | a border sign at its start |
 | `_Unknown/unk_00181AB8` | 181AB8 | another unit begins right after it |
-| `_Unknown/tu_00182060` | 182060 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
 | `_Unknown/unk_00186BA8` | 186BA8 | a border sign at its start |
-| `_Unknown/tu_0019B090` | 19B090 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
-| `_Unknown/tu_001CBB38` | 1CBB38 | type info of `cAnimFrameState` and `cReplayRecordHeader`, and no function of those classes in the unit before it |
-| `_Unknown/tu_00250328` | 250328 | type info of `cLoadModule`, and no function of that class in the unit before it |
 | `_Unknown/unk_00250420` | 250420 | a border sign at its start |
 | `_Unknown/tu_00260FE0` | 260FE0 | type info of `cCourseResolve`, and no function of that class in the unit before it |
 | `_Unknown/tu_00265E50` | 265E50 | type info of `cGameModule`, and no function of that class in the unit before it |

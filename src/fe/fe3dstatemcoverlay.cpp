@@ -63,6 +63,8 @@ cFEStateMCOverlay::~cFEStateMCOverlay()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstatemcoverlay", D_003B10C0);
+
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00276460__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::func_00276460()

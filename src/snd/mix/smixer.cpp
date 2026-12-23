@@ -356,7 +356,6 @@ void func_002E0C40(SNDMIXVOICE* psmv, int frames, short* psrc, int offset)
 
 INCLUDE_ASM("snd/mix/smixer", func_002E0C90);
 #ifdef SKIP_ASM
-// 92.3%, see doc/problematic_functions.md
 // Runs the effect send through the delay lines and adds the result to the outputs; after 2000 slices without input it
 // does nothing.
 void func_002E0C90(int frames)
@@ -376,13 +375,14 @@ void func_002E0C90(int frames)
         return;
     }
     line = 0;
+    D_00358EC0.idle++;
     pdst = D_00358EC0.bus[0];
     psrc = D_00358EC0.bus[0];
-    if (++D_00358EC0.idle >= 2000) {
+    if (D_00358EC0.idle >= 2000) {
         return;
     }
     for (stage = 0; stage < 3; stage++) {
-        for (i = 0; i < D_0035AD28[stage]; i++, line++) {
+        for (i = 0; i < D_0035AD28[stage]; line++, i++) {
             if (stage == 1) {
                 if (i == 0) {
                     pdst = D_00358EC0.bus[1];
@@ -406,9 +406,9 @@ void func_002E0C90(int frames)
                 if (pdelay->Unknown04 <= 0) {
                     pdelay->Unknown04 = pdelay->size;
                 }
-                n = pdelay->Unknown00;
-                if (n >= left) {
-                    n = left;
+                n = left;
+                if (pdelay->Unknown00 < n) {
+                    n = pdelay->Unknown00;
                 }
                 if (pdelay->Unknown04 < n) {
                     n = pdelay->Unknown04;

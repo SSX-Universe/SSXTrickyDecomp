@@ -139,8 +139,7 @@ void cStartScreen::func_00183538(const unsigned short* text, int buttons, int ce
     box->func_00196070(112.0f, 96.0f, 416.0f, Picture.MaxCharHeight * 4.0f);
     box->func_00196088(text);
     box->func_001961E8(box->Unknown14 + 4.0f);
-    box->Unknown20 = 1;
-    box->Unknown24 = 0;
+    box->setCentred(true);
     box->func_001964A0();
     D_00337C58->Unknown724->func_001E9418(3);
     D_00337FE8.func_00181A48(tRGB(1.0f, 1.0f, 1.0f));
@@ -160,8 +159,7 @@ void cStartScreen::func_00183660()
     box->func_00195FF0();
     box->func_00196088(appText(0x15E));
     box->func_001961E8(box->Unknown14 + 4.0f);
-    box->Unknown20 = 1;
-    box->Unknown24 = 0;
+    box->setCentred(true);
     D_00337C58->Unknown724->func_001E9418(3);
     box->Unknown3C = tVec4F(Unknown3CA8, 1.0f, 1.0f, 1.0f);
     box->func_001957D8(-1, 0);
@@ -463,18 +461,4 @@ void func_00184580(tARGB* colour, float r, float g, float b)
     colour->B = b;
 }
 #endif
-
-INCLUDE_RODATA("main/loadscreens", jtbl_003877D0);
-
-INCLUDE_RODATA("main/loadscreens", D_00387840);
-
-INCLUDE_RODATA("main/loadscreens", jtbl_00387850);
-
-INCLUDE_RODATA("main/loadscreens", D_003878C0);
-
-INCLUDE_RODATA("main/loadscreens", D_003878C8);
-
-INCLUDE_RODATA("main/loadscreens", jtbl_003878E0);
-
-INCLUDE_RODATA("main/loadscreens", _vt$18cStartScreenSingle);
 

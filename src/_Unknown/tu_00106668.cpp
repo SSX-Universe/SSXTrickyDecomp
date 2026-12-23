@@ -3,6 +3,8 @@
 #include "main/lessonman.h"
 #include "ui/overlayman_callees.h"
 
+INCLUDE_RODATA("_Unknown/tu_00106668", D_00361350);
+
 INCLUDE_ASM("_Unknown/tu_00106668", update__18cFinishLineControlRC11tControlCmd);
 #ifdef SKIP_ASM
 void cFinishLineControl::update(const tControlCmd& cmd)
@@ -77,3 +79,6 @@ void cFinishLineControl::update(const tControlCmd& cmd)
     }
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00106668", D_00361378);
+

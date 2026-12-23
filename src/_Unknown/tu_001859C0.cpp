@@ -1,6 +1,13 @@
 #include "common.h"
 #include "util/courseresolve.h"
 
+// The sky models' file names, by file id. No initialiser is named after this table (retail's in util/courseresolve is
+// named after its first function), so it belongs to this unit.
+const char* D_00337CB8[12] = {
+    "gari_sky", "snow_sky", "elysium_sky", "mesa_sky", "merquer_sky", "aloha_sky",
+    "pipe_sky", "untrack_sky", "megaple_sky", "bigair_sky", "trick_sky", "alaska_sky",
+};
+
 INCLUDE_ASM("_Unknown/tu_001859C0", func_001859C0__21cCourseResolveUnknown);
 #ifdef SKIP_ASM
 // Empties every resolver (slot 1) and forgets the loaded courses.
@@ -38,3 +45,4 @@ void cCourseResolveUnknown::func_00185A78(int index)
     }
 }
 #endif
+

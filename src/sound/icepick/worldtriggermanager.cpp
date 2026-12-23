@@ -18,6 +18,8 @@ extern void* D_00346F58;
 #include "ui/overlaycolours.h"
 #endif
 
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0A00);
+
 INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init__Fv);
 #ifdef SKIP_ASM
 void WORLDTRIGGERMANAGER_Init()

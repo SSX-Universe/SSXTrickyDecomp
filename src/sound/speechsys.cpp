@@ -9,7 +9,10 @@
 #include "string.h"
 #include "sound/controller.h"
 
-int func_002FD260(const char* text); // strlen
+
+INCLUDE_RODATA("sound/speechsys", D_003A0388);
+
+INCLUDE_RODATA("sound/speechsys", D_003A0398);
 
 INCLUDE_ASM("sound/speechsys", LoadSpeechBank__FPCcPv);
 #ifdef SKIP_ASM

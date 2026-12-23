@@ -5,7 +5,7 @@
 // member names from EA's PSP debug info (SNDSYSOPTS), lined up by offset and use; the rest stays Unknown.
 
 // The settings.
-struct SNDSYSSET {
+typedef struct SNDSYSSET {
     /* 0x00 */ char Unknown00[4];
     /* 0x04 */ unsigned short maxbanks;
     /* 0x06 */ unsigned short outputrate;
@@ -34,10 +34,10 @@ struct SNDSYSSET {
     /* 0x3C */ char* iopmodulepath;
     /* 0x40 */ unsigned short virtualspkrcfg3d[6][6]; // speaker azimuths, by output channel count - 1
     /* 0x88 */ char Unknown88[0x48];
-};
+} SNDSYSSET;
 
 // The output capabilities.
-struct SNDSYSCAP {
+typedef struct SNDSYSCAP {
     /* 0x00 */ unsigned short outputratemin;
     /* 0x02 */ unsigned short outputratemax;
     /* 0x04 */ unsigned char outputchannelsmin;
@@ -50,20 +50,20 @@ struct SNDSYSCAP {
     /* 0x0D */ char Unknown0D[6];
     /* 0x13 */ unsigned char numrendermodes;
     /* 0x14 */ unsigned short rendermode[6];
-};
+} SNDSYSCAP;
 
 // The callbacks.
-struct SNDSYSVEC {
+typedef struct SNDSYSVEC {
     /* 0x00 */ char Unknown00[8];
     /* 0x08 */ int (*Unknown08)(void); // the game sets it to a function that returns 0
     /* 0x0C */ void (*abortmsg)(char* msg); // where SNDSYS_vectortoreal puts SNDREAL_abortmsg; 0x08 in the PSP's struct
     /* 0x10 */ char Unknown10[8];
-};
+} SNDSYSVEC;
 
-struct SNDSYSOPTS {
+typedef struct SNDSYSOPTS {
     /* 0x00 */ struct SNDSYSCAP cap;
     /* 0x20 */ struct SNDSYSSET set;
     /* 0xF0 */ struct SNDSYSVEC vec;
-};
+} SNDSYSOPTS;
 
 #endif /* SNDSYSOPTS_H */

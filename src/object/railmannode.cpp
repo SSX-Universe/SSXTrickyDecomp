@@ -1486,7 +1486,6 @@ void cTexFlip::func_00142DA8()
 
 INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
 cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data)
     : cControllerNode(bucket, 0xB, inst)
 {
@@ -1499,7 +1498,7 @@ cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlip
     StateUnknown08 = data->Unknown1C;
     StateUnknown24 = 30;
     if (data->StartId < StateUnknown10) {
-        StateUnknown1C = EA::Math::floatToInt(EA::Math::fCeil(frand(StateUnknown10, StateUnknown10 + 8.0f)));
+        StateUnknown1C = EA::Math::floatToInt(EA::Math::fCeil(frand(0.0f, 8.0f)));
     } else {
         StateUnknown1C = data->StartId;
     }
@@ -2410,7 +2409,6 @@ void cCrowdBoxNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __20cUVScrollTexFlipNodeiP15tInstanceRecordP24tMakeUVScrollTexFlipData);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
 cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeUVScrollTexFlipData* data)
     : cUVScrollNode(bucket, 0x13, inst, data)
 {
@@ -2421,7 +2419,7 @@ cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, tInstanceRecord* in
     state->StateUnknown14 = 0.0f;
     state->StateUnknown0C = data->Unknown30;
     if (data->StartId < state->StateUnknown14) {
-        state->StateUnknown10 = EA::Math::floatToInt(EA::Math::fCeil(frand(state->StateUnknown14, state->StateUnknown14 + 8.0f)));
+        state->StateUnknown10 = EA::Math::floatToInt(EA::Math::fCeil(frand(0.0f, 8.0f)));
     } else {
         state->StateUnknown10 = data->StartId;
     }
@@ -3929,3 +3927,5 @@ unsigned int D_0031D478[8] = { 256, 0, 50, 100, 200, 100, 50, 0 };
 int D_0031D498[6] = { 0 };
 cRailManNode* cRailManNode::ActiveNode = 0;
 tMaterialRecord D_0031D4B8[16] = { { 0 } };
+
+tUVScrollModelUse D_0031D938[128] = { { 0 } };

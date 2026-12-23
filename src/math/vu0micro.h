@@ -9,8 +9,9 @@
 // sequence, the code around it stays C++. Plain vector and matrix operators are in math/vector.h and math/matrix.h.
 //
 // The matrix goes in by address, as in SSX 3's helpers, so the compiler isn't told that the asm reads its contents.
-// vu0ProjectToScreen and vu0CalcSortZ also take it as an "m" input, which says so. The other two can't: retail reuses
-// the register the address came from, and with the extra input ProjectToClip and func_001E1E68 don't. All four are
+// vu0ProjectToScreen also takes it as an "m" input, which says so. The other three can't: retail reuses the register
+// the address came from, and with the extra input ProjectToClip and func_001E1E68 don't; in vu0CalcSortZ it's one more
+// use of the graphics manager, which swaps two registers in cPS2FogVolume::unknownSlot3. All four are
 // volatile, and their callers pass a member or their own reference parameter, never a local that was just written.
 //
 // A microprogram call loads its arguments into fixed vf registers, puts the subroutine's address / 8 in vi27, starts it
@@ -135,7 +136,7 @@ inline int vu0CalcSortZ(const t4Vector& point, const t4Matrix& m, const t4Vector
                  "vmtir $vi1, $vf11w\n"
                  "cfc2.ni %0, $vi1"
                  : "=&r"(sortZ)
-                 : "m"(point), "r"(&m), "m"(range), "m"(m));
+                 : "m"(point), "r"(&m), "m"(range));
     return sortZ;
 }
 
