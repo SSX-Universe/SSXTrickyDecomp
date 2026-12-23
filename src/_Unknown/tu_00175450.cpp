@@ -1,4 +1,10 @@
 #include "common.h"
+// The name of a camera mode.
+struct tCamModeName {
+    int Mode;
+    const char* Name;
+};
+
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "ai/aiworld.h"
@@ -720,10 +726,6 @@ INCLUDE_ASM("_Unknown/tu_00175450", func_00177078__9cBxCamera);
 #ifdef SKIP_ASM
 // 95.1%, see doc/problematic_functions.md
 // A camera for a mode of the camera.
-struct tCamModeName {
-    int Mode;
-    const char* Name;
-};
 extern tCamModeName D_00336608[]; // ends with mode 13
 extern cBxCamera* D_003365F0;
 
@@ -1054,3 +1056,46 @@ cBxCamera::~cBxCamera()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00175450", __tf9cBxCamera);
+
+extern const char D_00382E08[];
+extern const char D_00382E18[];
+extern const char D_00382E28[];
+extern const char D_00382E38[];
+extern const char D_00382E48[];
+extern const char D_00382E58[];
+extern const char D_00382E68[];
+extern const char D_00382DE0[];
+extern const char D_00382F58[];
+extern const char D_00382F60[];
+extern const char D_00382F68[];
+extern const char D_00382F70[];
+extern const char D_00382F78[];
+extern const char D_00382F80[];
+extern const char D_00382F88[];
+extern const char D_00382F90[];
+extern const char D_00382F98[];
+extern const char D_00382FA0[];
+extern const char D_00382FA8[];
+extern const char D_00382FB0[];
+tCamModeName D_00336608[8] = {
+    { 1, D_00382E08 },
+    { 2, D_00382E18 },
+    { 3, D_00382E28 },
+    { 4, D_00382E38 },
+    { 5, D_00382E48 },
+    { 6, D_00382E58 },
+    { 8, D_00382E68 },
+    { 13, D_00382DE0 },
+};
+int D_00336648 = 0;
+int D_0033664C = 0;
+const char* D_00336650[14] = {
+    D_00382F58, D_00382F60, D_00382F68, D_00382F70, D_00382F78, D_00382F80, D_00382F88, D_00382F90, D_00382F98,
+    D_00382FA0, D_00382FA8, D_00382FB0, 0, 0,
+};
+void* D_00336688 = 0;
+int D_0033668C = 0; // nothing refers to it, as 0x336694 and 0x33669C
+void* D_00336690 = 0;
+int D_00336694 = 0;
+void* D_00336698 = 0;
+int D_0033669C = 0;

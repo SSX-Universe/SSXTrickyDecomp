@@ -79,6 +79,13 @@ section to 8 bytes, as retail's objects are, so no filler variable is needed for
    each piece lands in `out/SLUS_203.26.map` with its yaml address. Then build the objects
    (`./configure.py -c --objects && ninja`) and run `tools/check_bytes.py <unit>`.
 
+**Tables of strings go above the functions, with literals** (2026-12-24). In retail the strings of a unit's tables
+come first in its `.rodata`, in the tables' order, before the functions' constants. That is what GCC gives for tables
+defined above the functions with string literals (`{ "Eddie", "Eddi", ... }`), so such a table owns its strings too and
+needs no `INCLUDE_RODATA`. The static initialiser keeps its name if the table is `static`; asm functions of the same
+unit still reach it by its `D_` label. A table that another unit reads must stay global, so it can only go in a unit
+without a static initialiser. Examples: `tu_001F8C98`, `tu_001551C0` (static), `tu_00169E38`, `tu_002010C8` (global).
+
 `tools/undefined_data.py --data` (SSX 3's) lists the variables the C++ uses but nothing defines yet. SSX 3's
 `data_reloc_check.py` isn't ported: `tools/check_bytes.py` and `tools/check_addresses.py` already resolve every
 relocation of the compiled objects against retail.

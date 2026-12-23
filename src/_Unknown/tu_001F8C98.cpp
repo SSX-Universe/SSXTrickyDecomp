@@ -26,13 +26,13 @@ struct tUnknown340A20 {
 };
 
 #ifdef SKIP_ASM
-extern tUnknown33F3B8 D_0033F3B8[];
-extern tUnknown340A20 D_00340A20[30];
 static tOverlayRecord D_003D2060; // the picture a negative index gives
 
 void func_001F9CA0(void* pictures, int file, int async);
 int func_001F9D28(void* pictures);
 #endif
+
+#include "_Unknown/tu_001F8C98_data.inc"
 
 INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F8C98__14cUnknown1F8C98Pv);
 #ifdef SKIP_ASM
@@ -720,72 +720,3 @@ void cUnknown1F8C98::func_001F9F38()
 INCLUDE_ASM("_Unknown/tu_001F8C98", _GLOBAL_$I$func_001F8C98__14cUnknown1F8C98Pv);
 
 INCLUDE_ASM("_Unknown/tu_001F8C98", func_001FA0C8);
-
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
-#include "_Unknown/tu_001F8C98_data.inc"
-
-// The unit's .data, at the end of the file (doc/data_sections.md).
-extern const char D_0039A3D8[];
-extern const char D_0039A3E0[];
-extern const char D_0039A3E8[];
-extern const char D_0039A3F0[];
-extern const char D_0039A3F8[];
-extern const char D_0039A400[];
-extern const char D_0039A408[];
-extern const char D_0039A410[];
-extern const char D_0039A418[];
-extern const char D_0039A420[];
-extern const char D_0039A428[];
-extern const char D_0039A430[];
-extern const char D_0039A438[];
-extern const char D_0039A440[];
-extern const char D_0039A448[];
-extern const char D_0039A450[];
-extern const char D_0039A458[];
-extern const char D_0039A460[];
-extern const char D_0039A468[];
-extern const char D_0039A470[];
-extern const char D_0039A478[];
-extern const char D_0039A480[];
-extern const char D_0039A488[];
-extern const char D_0039A490[];
-extern const char D_0039A498[];
-extern const char D_0039A4A0[];
-extern const char D_0039A4A8[];
-extern const char D_0039A4B0[];
-extern const char D_0039A4B8[];
-extern const char D_0039A4C0[];
-
-tUnknown340A20 D_00340A20[30] = {
-    { 0, D_0039A3D8 },
-    { 1, D_0039A3E0 },
-    { 2, D_0039A3E8 },
-    { 3, D_0039A3F0 },
-    { 4, D_0039A3F8 },
-    { 0, D_0039A400 },
-    { 1, D_0039A408 },
-    { 2, D_0039A410 },
-    { 3, D_0039A418 },
-    { 4, D_0039A420 },
-    { 0, D_0039A428 },
-    { 1, D_0039A430 },
-    { 2, D_0039A438 },
-    { 3, D_0039A440 },
-    { 4, D_0039A448 },
-    { 0, D_0039A450 },
-    { 1, D_0039A458 },
-    { 2, D_0039A460 },
-    { 3, D_0039A468 },
-    { 4, D_0039A470 },
-    { 0, D_0039A478 },
-    { 1, D_0039A480 },
-    { 2, D_0039A488 },
-    { 3, D_0039A490 },
-    { 4, D_0039A498 },
-    { 0, D_0039A4A0 },
-    { 1, D_0039A4A8 },
-    { 2, D_0039A4B0 },
-    { 3, D_0039A4B8 },
-    { 4, D_0039A4C0 },
-};

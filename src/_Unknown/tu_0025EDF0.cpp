@@ -803,8 +803,3 @@ tSpecularMap D_00346F60[24] = {
     { "fends", GM_TEXTYPE_DYNAMIC },
     { "fende", GM_TEXTYPE_DYNAMIC },
 };
-// Nothing refers to these.
-const char* D_00347080[14] = {
-    D_003A8708, D_003A8710, D_003A8718, D_003A8720, D_003A8728, D_003A8730, D_003A8738, D_003A8740, D_003A8748,
-    D_003A8750, D_003A8758, D_003A8760, D_003A8768, 0,
-};
