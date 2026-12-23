@@ -155,7 +155,7 @@ cBoarder::cBoarder()
     t4Vector velocity(0.0f, 0.0f, 0.0f, 0.0f);
     Unknown140 = position;
     Unknown150 = velocity;
-    Unknown57B0.Unknown60 = this;
+    Unknown57B0.setRider(this);
     Unknown1C8 = 0;
     Unknown470.func_00236128(Unknown4AE0);
     Unknown448 = 1.0f;

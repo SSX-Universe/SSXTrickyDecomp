@@ -394,6 +394,9 @@ class cAIUnknown57B0 {
 public:
     cAIUnknown57B0();
     ~cAIUnknown57B0() {}
+    // Descriptive name. In line in the rider's constructor (__8cBoarder), which stores through a pointer to this
+    // object kept in a register: a direct store to the rider's member doesn't give that.
+    void setRider(cBoarder* rider) { Unknown60 = rider; }
     void func_00123F08(cBxReplayFrame* frame);
     void func_00123F30(cBxReplayFrame* frame);
 
