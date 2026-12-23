@@ -1,0 +1,6 @@
+// Stage B (doc/data_sections.md): C++ names of retail symbols that only compiled code uses, so neither the symbol files
+// nor the asm name them. configure.py PROVIDEs them when config/linked_cxx.txt has units; tools/unit_link_place.py
+// prints the lines it can learn from retail's code.
+__pure_virtual = 0x002F54E0; // libgcc's, cxxabi____pure_virtual in symbol_addrs.txt
+__ti8cMonitor = 0x0040BBD8;
+__ti9cAsyncSys = 0x0040BB58;
