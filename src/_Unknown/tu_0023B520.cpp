@@ -1,5 +1,7 @@
 #include "common.h"
 #include "ai/ai.h"
+#include "_Unknown/tu_0023B520.h"
+#include "math/vector.h"
 #ifdef SKIP_ASM
 #include "main/loadmodules.h"
 #include "filesys.h"
@@ -10,14 +12,16 @@
 // descriptive name
 struct tBigFileRequest {
     /* 0x00 */ cAsyncBigFile* Owner;
-    /* 0x04 */ char Unknown04[8];
+    /* 0x04 */ void (*Callback)(int, void*);
+    /* 0x08 */ int CallbackData;
     /* 0x0C */ int Status;
     /* 0x10 */ int Flags;
-    /* 0x14 */ char Unknown14[4];
+    /* 0x14 */ int Size;
     /* 0x18 */ int Handle;
     /* 0x1C */ void* Data;
-    /* 0x20 */ int Unknown20;
-    /* 0x24 */ char Path[0x5C - 0x24];
+    /* 0x20 */ char* Buffer; // the unpacked data
+    /* 0x24 */ char Path[0x34];
+    /* 0x58 */ int RefCount;
 };
 
 extern int D_00343A50;
@@ -31,7 +35,10 @@ public:
     virtual void func_0023BE90(const char* path, int flags);
     virtual void func_0023BEA0();
     virtual void func_0023C190(char* dest, const char* path);
+    virtual void func_0023C8D0(int index);
     virtual bool func_0023C370(int index);
+    virtual char* func_0023C398(int index, int flags);
+    virtual char* func_0023C5C0(int index, int flags, const char* name);
 
     /* 0x14 */ void* Data;
 };
@@ -40,7 +47,12 @@ void func_0023BEB0(int handle);
 void func_0023BF18(int handle, void* data, int result);
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B520);
+INCLUDE_ASM("_Unknown/tu_0023B520", _$_18SphereTreeBufCache);
+#ifdef SKIP_ASM
+SphereTreeBufCache::~SphereTreeBufCache()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B548);
 
@@ -48,23 +60,91 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B588);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B5B8);
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B5F8);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B5F8__FRC8t3VectorT0T0T0);
+#ifdef SKIP_ASM
+bool func_0023B6B0(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& d);
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B6B0);
+// Runs func_0023B6B0's VU0 test on four points.
+bool func_0023B5F8(const t3Vector& a, const t3Vector& b, const t3Vector& c, const t3Vector& d)
+{
+    return func_0023B6B0(t4Vector(a.Vector.X, a.Vector.Y, a.Vector.Z, 1.0f),
+                         t4Vector(b.Vector.X, b.Vector.Y, b.Vector.Z, 1.0f),
+                         t4Vector(c.Vector.X, c.Vector.Y, c.Vector.Z, 1.0f),
+                         t4Vector(d.Vector.X, d.Vector.Y, d.Vector.Z, 1.0f));
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B6B0__FRC8t4VectorT0T0T0);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B6E8__FRC8t3VectorT0RC8t4Vectorf);
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BAB0);
+INCLUDE_ASM("_Unknown/tu_0023B520", _GLOBAL_$I$_$_18SphereTreeBufCache);
+#ifdef SKIP_ASM
+// The eight corners of a cube.
+// 95.8%, see doc/problematic_functions.md
+t4Vector D_003439D0[8] = {
+    t4Vector(-1.0f, -1.0f, -1.0f, 0.0f), t4Vector(-1.0f, -1.0f, 1.0f, 0.0f),
+    t4Vector(-1.0f, 1.0f, -1.0f, 0.0f), t4Vector(-1.0f, 1.0f, 1.0f, 0.0f),
+    t4Vector(1.0f, -1.0f, -1.0f, 0.0f), t4Vector(1.0f, -1.0f, 1.0f, 0.0f),
+    t4Vector(1.0f, 1.0f, -1.0f, 0.0f), t4Vector(1.0f, 1.0f, 1.0f, 0.0f),
+};
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", __14cUnknown23BB70);
+#ifdef SKIP_ASM
+cUnknown23BB70::cUnknown23BB70()
+{
+    func_0023BBE8();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", _$_14cUnknown23BB70);
+#ifdef SKIP_ASM
+cUnknown23BB70::~cUnknown23BB70()
+{
+    func_0023BCC0();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BBE8);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BBE8__14cUnknown23BB70);
+#ifdef SKIP_ASM
+void cUnknown23BB70::func_0023BBE8()
+{
+    Handle = -1;
+    MEM_fill(Name, 0, sizeof(Name));
+    Mounted = false;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BC28__14cUnknown23BB70PCci);
+#ifdef SKIP_ASM
+// Mounts the archive if it exists, with the file library's memory flags set for the call.
+bool cUnknown23BB70::func_0023BC28(const char* path, int flags)
+{
+    libc__strcpy_newlib_(Name, path);
+    int oldFlags = D_003BB978;
+    D_003BB978 = flags;
+    Mounted = func_002C9018(Name, 100) != 0;
+    if (Mounted) {
+        Mounted = func_002C8F50(Name, flags, 100, &Handle) != 0;
+    }
+    D_003BB978 = oldFlags;
+    return Mounted;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BCC0__14cUnknown23BB70);
+#ifdef SKIP_ASM
+bool cUnknown23BB70::func_0023BCC0()
+{
+    bool closed = false;
+    if (Mounted) {
+        closed = func_002C8FC0(Handle, 100) != 0;
+    }
+    func_0023BBE8();
+    return closed;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", __13cAsyncBigFile);
 #ifdef SKIP_ASM
@@ -151,6 +231,30 @@ void func_0023BEB0(int handle)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BF18__FiPvi);
+#ifdef SKIP_ASM
+// Finishes the request that was loading through handle.
+// 72.7%, see doc/problematic_functions.md
+void func_0023BF18(int handle, void* data, int size)
+{
+    for (int i = 0; i < 100; i++) {
+        tBigFileRequest& request = D_00343A58[i];
+        if (request.Status == 2 && request.Handle == handle) {
+            request.Handle = 0;
+            request.Data = data;
+            request.Size = size;
+            request.Status = 3;
+            if (request.Callback) {
+                request.Callback(request.CallbackData, data);
+            }
+            cAsyncBigFile* owner = request.Owner;
+            if (owner->Unknown0C) {
+                owner->Unknown08 = 0;
+                owner->func_0023C088();
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C010__13cAsyncBigFilePCci);
 #ifdef SKIP_ASM
@@ -226,6 +330,40 @@ int cAsyncBigFile::func_0023C1D0()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C210__13cAsyncBigFilePCciii);
+#ifdef SKIP_ASM
+// Queues a file, or adds a reference to the request already holding it. Returns the request's index.
+// 99.9%, see doc/problematic_functions.md
+int cAsyncBigFile::func_0023C210(const char* path, int flags, int callback, int callbackData)
+{
+    char name[0x80];
+    func_0023C190(name, path);
+    for (int i = 0; i < 100; i++) {
+        if (D_00343A58[i].Status != 0 && libc__strcmp(name, D_00343A58[i].Path) == 0) {
+            D_00343A58[i].RefCount++;
+            return i;
+        }
+    }
+    int index = -1;
+    for (int i = 0; i < 100; i++) {
+        if (D_00343A58[i].Status == 0) {
+            index = i;
+            D_00343A58[i].Callback = reinterpret_cast<void (*)(int, void*)>(callback);
+            D_00343A58[i].Owner = this;
+            D_00343A58[i].Size = 0;
+            D_00343A58[i].Flags = flags;
+            D_00343A58[i].CallbackData = callbackData;
+            D_00343A58[i].Status = 1;
+            D_00343A58[i].Handle = 0;
+            D_00343A58[i].Buffer = 0;
+            D_00343A58[i].RefCount = 1;
+            libc__strcpy_newlib_(D_00343A58[i].Path, name);
+            break;
+        }
+    }
+    func_0023C088();
+    return index;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C370__13cAsyncBigFilei);
 #ifdef SKIP_ASM
@@ -235,9 +373,51 @@ bool cAsyncBigFile::func_0023C370(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C398);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C398__13cAsyncBigFileii);
+#ifdef SKIP_ASM
+// The request's data, unpacked into a new buffer the first time.
+char* cAsyncBigFile::func_0023C398(int index, int flags)
+{
+    if (!D_00343A58[index].Buffer) {
+        char* data;
+        int size = REAL__unpacksize_wrapper_(D_00343A58[index].Data);
+        if (size) {
+            data = new ("ABigFileUnpack", flags) char[size];
+            REAL__unpack_wrapper_(D_00343A58[index].Data, data);
+        } else {
+            size = func_002CD9B0(D_00343A58[index].Data);
+            data = new ("ABigFileUnpack", flags) char[size];
+            MEM_copy(data, D_00343A58[index].Data, size);
+        }
+        REAL__MEM_free(D_00343A58[index].Data);
+        D_00343A58[index].Data = 0;
+        D_00343A58[index].Buffer = data;
+    }
+    return D_00343A58[index].Buffer;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C5C0);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C5C0__13cAsyncBigFileiiPCc);
+#ifdef SKIP_ASM
+// The same, handing the buffer over to the caller.
+char* cAsyncBigFile::func_0023C5C0(int index, int flags, const char* name)
+{
+    char* data;
+    int size = REAL__unpacksize_wrapper_(D_00343A58[index].Data);
+    if (size) {
+        data = new (name, flags) char[size];
+        REAL__unpack_wrapper_(D_00343A58[index].Data, data);
+    } else {
+        size = func_002CD9B0(D_00343A58[index].Data);
+        data = new (name, flags) char[size];
+        MEM_copy(data, D_00343A58[index].Data, size);
+    }
+    REAL__MEM_free(D_00343A58[index].Data);
+    D_00343A58[index].Data = 0;
+    D_00343A58[index].Buffer = 0;
+    return data;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C7C8__13cAsyncBigFilei);
 #ifdef SKIP_ASM
@@ -252,8 +432,44 @@ int cAsyncBigFile::func_0023C7C8(int index)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C818__13cAsyncBigFileiPv);
+#ifdef SKIP_ASM
+// Unpacks or copies the request's data into dest and frees it.
+void cAsyncBigFile::func_0023C818(int index, void* dest)
+{
+    if (REAL__unpacksize_wrapper_(D_00343A58[index].Data)) {
+        REAL__unpack_wrapper_(D_00343A58[index].Data, dest);
+    } else {
+        MEM_copy(dest, D_00343A58[index].Data, func_002CD9B0(D_00343A58[index].Data));
+    }
+    REAL__MEM_free(D_00343A58[index].Data);
+    D_00343A58[index].Data = 0;
+    D_00343A58[index].Buffer = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C8D0__13cAsyncBigFilei);
+#ifdef SKIP_ASM
+// Drops a reference; the last one cancels the request and frees its data.
+// 96.3%, see doc/problematic_functions.md
+void cAsyncBigFile::func_0023C8D0(int index)
+{
+    if (--D_00343A58[index].RefCount <= 0) {
+        func_002CF4D0(D_00343A50);
+        if (D_00343A58[index].Status == 2) {
+            func_0023C050(&D_00343A58[index]);
+        }
+        if (D_00343A58[index].Data) {
+            REAL__MEM_free(D_00343A58[index].Data);
+        }
+        if (D_00343A58[index].Buffer) {
+            delete[] D_00343A58[index].Buffer;
+        }
+        MEM_fill(&D_00343A58[index], 0, sizeof(tBigFileRequest));
+        Unknown08 = 0;
+        func_002CF550(D_00343A50);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", __14cMemoryBigFile);
 #ifdef SKIP_ASM
@@ -303,7 +519,19 @@ void cMemoryBigFile::func_0023BEA0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023CAD8);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C8D0__14cMemoryBigFilei);
+#ifdef SKIP_ASM
+void cMemoryBigFile::func_0023C8D0(int index)
+{
+    if (--D_00343A58[index].RefCount <= 0) {
+        if (D_00343A58[index].Buffer) {
+            delete[] D_00343A58[index].Buffer;
+            D_00343A58[index].Buffer = 0;
+        }
+        MEM_fill(&D_00343A58[index], 0, sizeof(tBigFileRequest));
+    }
+}
+#endif
 
 void func_0023CB70()
 {
@@ -317,9 +545,57 @@ bool cMemoryBigFile::func_0023C370(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023CB80);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C398__14cMemoryBigFileii);
+#ifdef SKIP_ASM
+// 99.0%, see doc/problematic_functions.md
+char* cMemoryBigFile::func_0023C398(int index, int flags)
+{
+    if (!D_00343A58[index].Buffer) {
+        char* data;
+        int size = 0;
+        int offset = 0;
+        func_002CC010(Data, D_00343A58[index].Path, 0, &offset, reinterpret_cast<int>(&size));
+        D_00343A58[index].Data = offset + static_cast<char*>(Data);
+        int unpackedSize = REAL__unpacksize_wrapper_(D_00343A58[index].Data);
+        if (unpackedSize) {
+            data = new ("ABigFileUnpack", flags) char[unpackedSize];
+            REAL__unpack_wrapper_(D_00343A58[index].Data, data);
+        } else {
+            data = new ("ABigFileUnpack", flags) char[size];
+            MEM_copy(data, D_00343A58[index].Data, size);
+        }
+        D_00343A58[index].Buffer = data;
+        D_00343A58[index].Data = 0;
+    }
+    return D_00343A58[index].Buffer;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023CDB8);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C5C0__14cMemoryBigFileiiPCc);
+#ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
+char* cMemoryBigFile::func_0023C5C0(int index, int flags, const char* name)
+{
+    char* data = 0;
+    if (!D_00343A58[index].Buffer) {
+        int size = 0;
+        int offset = 0;
+        func_002CC010(Data, D_00343A58[index].Path, 0, &offset, reinterpret_cast<int>(&size));
+        D_00343A58[index].Data = offset + static_cast<char*>(Data);
+        int unpackedSize = REAL__unpacksize_wrapper_(D_00343A58[index].Data);
+        if (unpackedSize) {
+            data = new ("ABigFileUnpack", flags) char[unpackedSize];
+            REAL__unpack_wrapper_(D_00343A58[index].Data, data);
+        } else {
+            data = new ("ABigFileUnpack", flags) char[size];
+            MEM_copy(data, D_00343A58[index].Data, size);
+        }
+        D_00343A58[index].Buffer = 0;
+        D_00343A58[index].Data = 0;
+    }
+    return data;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", __tf14cMemoryBigFile);
 

@@ -18,8 +18,8 @@ public:
     virtual void func_0023C050(tBigFileRequest* request);
     virtual void func_0023C8D0(int index);
     virtual bool func_0023C370(int index);
-    virtual void func_0023C398();
-    virtual void func_0023C5C0();
+    virtual char* func_0023C398(int index, int flags);
+    virtual char* func_0023C5C0(int index, int flags, const char* name);
     virtual int func_0023C1D0();
     virtual int func_0023C210(const char* path, int flags, int arg3, int arg4);
     void func_0023C818(int index, void* dest);

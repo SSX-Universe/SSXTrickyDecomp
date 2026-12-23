@@ -178,7 +178,7 @@ void debug_printf(const char* format, ...)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0023D160", _GLOBAL_$I$BXrandom);
+INCLUDE_ASM("_Unknown/tu_0023D160", _GLOBAL_$I$init__9cBlockManiPC14tBlockPoolDesc);
 #ifdef SKIP_ASM
 cRandom BXrandom;
 cRandom D_00345E70;
