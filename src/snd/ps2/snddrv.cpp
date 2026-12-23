@@ -1097,7 +1097,7 @@ void SNDDRV_setupiopfx(int type)
         if (type == 1) {
             config = (SNDFXCONFIG*)bus->Unknown08;
         } else {
-            config = &D_00358B80;
+            config = reinterpret_cast<SNDFXCONFIG*>(D_00358B80);
         }
         func_002DECAC(&D_003531C0.UnknownB1C[1], config,
                       (config->numdelays[0] + config->numdelays[1] + config->numdelays[2]) * 4 + 8);
@@ -1166,7 +1166,7 @@ void SNDDRV_initfx(int flags, int type)
             if (type == 1) {
                 config = (SNDFXCONFIG*)bus->Unknown08;
             } else {
-                config = &D_00358B80;
+                config = reinterpret_cast<SNDFXCONFIG*>(D_00358B80);
             }
             func_002E4CA0(D_00350FB8.sso.set.outputrate, config);
             sndmix.Unknown10 = func_002E0C10;
@@ -1962,3 +1962,47 @@ int (*D_00353D44)(int, int, char*) = 0;
 int (*D_00353D48)(int*, int, char*) = 0;
 char D_00353D50[0x210] __attribute__((aligned(16))) = { 0 };
 char D_00353F60[0x2000] __attribute__((aligned(16))) = { 0 };
+int D_00355F60 = 0;
+char D_00355F80[0x2C00] __attribute__((aligned(64))) = { 0 };
+unsigned char D_00358B80[24] = {
+    70, 88, 0, 0, 4, 0, 0, 250, 0, 100, 64, 0, 0, 70, 64, 95, 0, 49, 76, 0, 0, 34, 76, 95,
+};
+int D_00358B98[10] = { 16, 0x226C0, 0x21F40, 0x24840, 0x26FE0, 0x2ADE0, 0x2F6C0, 0x38040, 0x38040, 0x23C00 };
+int D_00358BC0 = 0;
+SNDDRVSOURCE D_00358BC8[6] = {
+    { 0, 32767 },
+    { 0, 32767 },
+    { 0, 32767 },
+    { 0, 32767 },
+    { 0, 32767 },
+    { 0, 32767 },
+};
+SNDDRVSOURCE D_00358BE0[6] = {
+    { -8192, 32767 },
+    { 0, 32767 },
+    { 8192, 32767 },
+    { 8192, 32767 },
+    { -8192, 32767 },
+    { 0, 0 },
+};
+SNDDRVSOURCE D_00358BF8[6] = {
+    { -8192, 32767 },
+    { 0, 32767 },
+    { 8192, 32767 },
+    { -8192, 32767 },
+    { 8192, 32767 },
+    { 0, 0 },
+};
+SNDDRVSOURCE D_00358C10[4] = {
+    { -8192, 32767 },
+    { 8192, 32767 },
+    { 8192, 32767 },
+    { -8192, 32767 },
+};
+SNDDRVSOURCE D_00358C20[4] = {
+    { -8192, 32767 },
+    { 8192, 32767 },
+    { -8192, 32767 },
+    { 8192, 32767 },
+};
+int D_00358C30 = 0;

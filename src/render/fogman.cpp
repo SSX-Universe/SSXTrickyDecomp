@@ -411,3 +411,6 @@ INCLUDE_ASM("render/fogman", func_001CAE48);
 INCLUDE_ASM("render/fogman", func_001CAE78);
 
 INCLUDE_ASM("render/fogman", func_001CAEB8);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+tFogSortKey D_0033EAD0[100] = { { 0 } };

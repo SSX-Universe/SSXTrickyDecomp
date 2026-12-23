@@ -186,7 +186,7 @@ extern char D_003B9188[];
 extern char* D_00353180; // the IOP module path prefix
 extern char D_00353D50[];            // where the sound thread saves VU0
 extern char D_00355F80[];            // the packet buffer
-extern SNDFXCONFIG D_00358B80;       // the settings of any effect type but 1
+extern unsigned char D_00358B80[24];  // the settings (SNDFXCONFIG, four delays) of any effect type but 1
 extern int D_00358B98[10];           // the memory each reverb mode takes
 extern int D_00358BC0;               // counts the effect changes
 extern SNDDRVSOURCE D_00358BC8[6];   // the usual layout
