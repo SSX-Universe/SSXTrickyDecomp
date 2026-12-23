@@ -971,54 +971,50 @@ static inline t3vect normalized(const t3vect& v)
     return v;
 }
 
-// 81%, see doc/problematic_functions.md
+// 99.99%, see doc/problematic_functions.md
 // Updates the rider's lighting and effects, and runs the two particle systems at his feet.
 void cBoarderRender::update()
 {
     func_00135EB8();
-    cUnknown205018* part = this->Unknown79C.Unknown3CF8[0];
-    t4Matrix* bones = 0;
-    if (part) {
-        bones = part->Unknown04;
-    }
+    t4Matrix* bones = Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
     Unknown004 = 0;
     if (Unknown13C) {
         if (!Unknown3EC) {
             tParticleSettings settings;
+            Unknown3EC = 1;
             settings.LastPosition = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
             settings.Velocity = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+            settings.Damp = 0.9903558f;
             settings.Count = 0.4455377f;
             settings.CountR = 0.0f;
             settings.CountRest = 0.0f;
-            settings.Life = 60;
-            settings.LifeR = 0;
             settings.StartColour = t4Vector(1.0f, 1.3134012f, 1.2891573f, 1.0417476f);
             settings.StartColourR = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
             settings.EndColour = t4Vector(0.0f, 0.0f, 0.0f, 1.2399222f);
-            Unknown3EC = 1;
             settings.EndColourR = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+            settings.Force = t4Vector(0.0f, 0.0f, -52.315754f, 60.0f) / 60.0f;
+            settings.Life = 60;
+            settings.LifeR = 0;
             settings.StartSize = 22.386444f;
             settings.StartSizeR = 0.0f;
             settings.EndSize = 2.5005205f;
             settings.EndSizeR = 0.0f;
-            settings.Damp = 0.9903558f;
-            settings.Force = t4Vector(0.0f, 0.0f, -52.315754f, 60.0f) / 60.0f;
             settings.TextureId = D_00337C58->Unknown30->Textures[20];
 
             t3Vector toe0;
             t3Vector foot0;
-            foot0 = getRow(bones[12], 3);
-            toe0 = getRow(bones[11], 3);
             t3Vector direction0;
+            foot0 = asVector3(bones[12].getOffset());
+            toe0 = asVector3(bones[11].getOffset());
             direction0 = normalized(foot0 - toe0);
             settings.Position = t4Vector(foot0 + func_00102F80(direction0, 3.0679526f), 1.0f);
             Unknown3F0[0] = D_00337C58->Unknown730->ParticleMan->func_001D9060(&settings);
 
             t3Vector toe1;
             t3Vector foot1;
-            foot1 = getRow(bones[8], 3);
-            toe1 = getRow(bones[7], 3);
             t3Vector direction1;
+            foot1 = asVector3(bones[8].getOffset());
+            toe1 = asVector3(bones[7].getOffset());
             direction1 = normalized(foot1 - toe1);
             settings.Position = t4Vector(foot1 + func_00102F80(direction1, 3.0679526f), 1.0f);
             Unknown3F0[1] = D_00337C58->Unknown730->ParticleMan->func_001D9060(&settings);
@@ -1041,18 +1037,18 @@ void cBoarderRender::update()
             }
             t4Vector back0;
             t4Vector front0;
-            front0 = getRow(bones[12], 3);
-            back0 = getRow(bones[11], 3);
             t4Vector heading0;
+            front0 = bones[12].getOffset();
+            back0 = bones[11].getOffset();
             heading0 = !(front0 - back0);
             D_00337C58->Unknown730->ParticleMan->func_001D9208(
                 Unknown3F0[0], front0 + 3.0679526f * heading0, Unknown150 * (1.0f / 60.0f));
 
             t4Vector back1;
             t4Vector front1;
-            front1 = getRow(bones[8], 3);
-            back1 = getRow(bones[7], 3);
             t4Vector heading1;
+            front1 = bones[8].getOffset();
+            back1 = bones[7].getOffset();
             heading1 = !(front1 - back1);
             D_00337C58->Unknown730->ParticleMan->func_001D9208(
                 Unknown3F0[1], front1 + 3.0679526f * heading1, Unknown150 * (1.0f / 60.0f));
