@@ -8,6 +8,7 @@
 #include "snd.h"
 #include "snd2.h"
 #include "path.h"
+#include "pathxsnd.h"
 #include "stdio.h"
 #include "string.h"
 #include "sound/musicsys.h"
@@ -95,7 +96,7 @@ int func_00223128()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223158__Fv);
+INCLUDE_ASM("sound/musicsys", func_00223158);
 #ifdef SKIP_ASM
 int func_00223158()
 {
@@ -103,7 +104,7 @@ int func_00223158()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002231A8__Fii);
+INCLUDE_ASM("sound/musicsys", func_002231A8);
 #ifdef SKIP_ASM
 int func_002231A8(int requests, int priority)
 {
@@ -115,7 +116,7 @@ int func_002231A8(int requests, int priority)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002231D8__FPCcP11SNDPLAYOPTSiiPvi);
+INCLUDE_ASM("sound/musicsys", func_002231D8);
 #ifdef SKIP_ASM
 // Opens a player slot on a stream, or (with no priority) on a bank file; returns the slot, or an error.
 int func_002231D8(const char* name, SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size)
@@ -171,7 +172,7 @@ int func_00223420(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223450__Fi);
+INCLUDE_ASM("sound/musicsys", func_00223450);
 #ifdef SKIP_ASM
 void func_00223450(int index)
 {
@@ -195,7 +196,7 @@ void func_00223450(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002234E0__Fi);
+INCLUDE_ASM("sound/musicsys", func_002234E0);
 #ifdef SKIP_ASM
 int func_002234E0(int index)
 {
@@ -227,7 +228,7 @@ int func_002234E0(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002235A0__Fi);
+INCLUDE_ASM("sound/musicsys", func_002235A0);
 #ifdef SKIP_ASM
 int func_002235A0(int index)
 {
@@ -248,7 +249,7 @@ int func_002235A0(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223648__FPFv_iPFv_vT1);
+INCLUDE_ASM("sound/musicsys", func_00223648);
 #ifdef SKIP_ASM
 extern const char* D_003BB9B4; // the PATH library's source file name and line (its assert information)
 extern int D_003BB9B8;
@@ -282,7 +283,7 @@ void func_00223648(int (*timerCallback)(), void (*callback)(), void (*shutdown)(
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223710__Fv);
+INCLUDE_ASM("sound/musicsys", func_00223710);
 #ifdef SKIP_ASM
 void func_00223710()
 {
@@ -299,7 +300,7 @@ void func_00223710()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223780__FiPiT1);
+INCLUDE_ASM("sound/musicsys", func_00223780);
 #ifdef SKIP_ASM
 // Descriptive name: what SNDBANK_patchinfo fills in after the format. Size 0x20 (from the stack frame).
 struct tPatchInfo {
@@ -357,7 +358,6 @@ int func_00223780(int index, int* currentTime, int* timeToEnd)
 
 INCLUDE_ASM("sound/musicsys", pathxSND_play);
 #ifdef SKIP_ASM
-int func_00223B70(int index, int value);
 
 // Queues a file on a PATH slot, or plays a bank sound on it.
 int pathxSND_play(int index, int priority, const char* name, unsigned int key, signed char volume, signed char patch,
@@ -385,7 +385,7 @@ int pathxSND_play(int index, int priority, const char* name, unsigned int key, s
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223A90__Fii);
+INCLUDE_ASM("sound/musicsys", func_00223A90);
 #ifdef SKIP_ASM
 void func_00223A90(int index, int hold)
 {
@@ -395,7 +395,7 @@ void func_00223A90(int index, int hold)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223AC0__Fiii);
+INCLUDE_ASM("sound/musicsys", func_00223AC0);
 #ifdef SKIP_ASM
 int func_00223AC0(int index, int value, int time)
 {
@@ -412,7 +412,7 @@ int func_00223AC0(int index, int value, int time)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223B70__Fii);
+INCLUDE_ASM("sound/musicsys", func_00223B70);
 #ifdef SKIP_ASM
 int func_00223B70(int index, int value)
 {
@@ -420,7 +420,7 @@ int func_00223B70(int index, int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223B78__FiSc);
+INCLUDE_ASM("sound/musicsys", func_00223B78);
 #ifdef SKIP_ASM
 int func_00223B78(int index, signed char pause)
 {
@@ -442,7 +442,7 @@ int func_00223B78(int index, signed char pause)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223C40__Fi);
+INCLUDE_ASM("sound/musicsys", func_00223C40);
 #ifdef SKIP_ASM
 int func_00223C40(int index)
 {

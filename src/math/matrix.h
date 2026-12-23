@@ -166,6 +166,9 @@ struct __attribute__((aligned(16))) t4Matrix {
         return offset;
     }
 
+    // Replaces the translation (t4mat::setOffset in the PSP build). In line in cBoarder::func_00129628.
+    void setOffset(const t4Vector& offset) { Rows[3].Quad = offset.Quad; }
+
     // The first row, by value (SSX 3's name and form).
     t4Vector getXAxis() const
     {

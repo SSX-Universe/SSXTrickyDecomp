@@ -170,7 +170,7 @@ INCLUDE_ASM("_Unknown/tu_00175450", func_00175CB0__9cBxCamera);
 void cBxCamera::func_00175CB0()
 {
     if (Unknown1E4 == 1) {
-        int ended = 0;
+        bool ended = false;
         Unknown004 = 1;
         Unknown484 = Unknown1E8.func_00170CA8(Unknown4E8, &ended);
         func_00174238();

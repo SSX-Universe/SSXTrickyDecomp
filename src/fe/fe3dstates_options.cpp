@@ -978,13 +978,12 @@ void cFE3DStateOptions::func_002A8520()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_00276460__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_00276460()
 {
     func_00274278(450.0f, 0xDA5, 0xA);
-    Unknown38->unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
+    func_002763E0()->unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
     func_002A8520();
-    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(func_002763D8());
     Unknown7C[0].Unknown0 = 0xE18;
     Unknown7C[1].Unknown0 = 0xB0;
     Unknown7C[2].Unknown0 = 0xBA;
@@ -1024,7 +1023,7 @@ void cFE3DStateOptions::func_00276460()
         Unknown7C[i].Unknown4->Unknown158 = 1;
         group->func_002762E0(Unknown7C[i].Unknown4);
         group->unknownSlot3(1);
-        static_cast<cFE3DWGroup*>(Unknown38)->func_002762E0(group);
+        static_cast<cFE3DWGroup*>(func_002763E0())->func_002762E0(group);
     }
     func_0029FB70();
     func_002A36E8();
@@ -1037,12 +1036,12 @@ void cFE3DStateOptions::func_00276460()
         t4Vector size;
         t4Vector boxSize;
         Unknown7C[i].Unknown4->unknownSlot37(&size);
-        Unknown40->unknownSlot36(&low, &high);
+        func_002763D0()->unknownSlot36(&low, &high);
         float y = high.Vector.Y;
         y -= low.Vector.Y;
-        Unknown38->unknownSlot37(&boxSize);
+        func_002763E0()->unknownSlot37(&boxSize);
         y -= 70.0f;
-        float height = 450.0f - static_cast<cFE3DDialog*>(Unknown38)->Unknown154;
+        float height = 450.0f - static_cast<cFE3DDialog*>(func_002763E0())->Unknown154;
         if (Unknown7C[i].Unknown4) {
             float x = 320.0f;
             y += (height - size.Vector.Y) * 0.5f;

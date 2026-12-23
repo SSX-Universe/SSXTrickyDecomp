@@ -137,7 +137,7 @@ public:
     /* 0x30 */ void* LoadBuffer;
     /* 0x34 */ int Unknown34;
     /* 0x38 */ int Unknown38;
-    /* 0x3C */ int Unknown3C;
+    /* 0x3C */ bool Unknown3C; // a card info request is running
     /* 0x40 */ int ReadFailed;
     /* 0x44 */ int WriteFailed;
     /* 0x48 */ int Unknown48;

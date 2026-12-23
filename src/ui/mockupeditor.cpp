@@ -82,6 +82,9 @@ public:
     void func_001D47C0();                 // the previous item
     void func_001D47F0();                 // reads the pad
     void func_001D4CE0(float x, float y); // sets Unknown109C and Unknown10A0
+    // Descriptive names: inline getters. Retail's hash order in func_001D47F0 shows two more pseudos than plain reads.
+    float getX() { return Unknown109C; }
+    float getY() { return Unknown10A0; }
     void func_001D4CF0();                 // shows it
     void func_001D4D00();                 // hides it
     void func_001D4D08();                 // calls func_001D41C8 of every item
@@ -470,7 +473,6 @@ void cUnknown1D42F0::func_001D47C0()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D47F0__14cUnknown1D42F0);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 void cUnknown1D42F0::func_001D47F0()
 {
     cPadDevice* pad = D_00337C58->Pads->GetPad(0);
@@ -553,7 +555,7 @@ void cUnknown1D42F0::func_001D47F0()
         func_001D4D08();
     }
     if (pressed & 0x40) {
-        Items[Current].func_001D41C8(Unknown109C, Unknown10A0);
+        Items[Current].func_001D41C8(getX(), getY());
     }
     if (pressed & 0x20) {
         func_001D4D78();
@@ -594,7 +596,7 @@ INCLUDE_ASM("ui/mockupeditor", func_001D4D08__14cUnknown1D42F0);
 void cUnknown1D42F0::func_001D4D08()
 {
     for (int i = 0; i < Count; i++) {
-        Items[i].func_001D41C8(Unknown109C, Unknown10A0);
+        Items[i].func_001D41C8(getX(), getY());
     }
 }
 #endif
@@ -604,7 +606,7 @@ INCLUDE_ASM("ui/mockupeditor", func_001D4D78__14cUnknown1D42F0);
 void cUnknown1D42F0::func_001D4D78()
 {
     for (int i = 0; i < Count; i++) {
-        Items[i].func_001D41D0(Unknown109C, Unknown10A0);
+        Items[i].func_001D41D0(getX(), getY());
     }
 }
 #endif

@@ -799,33 +799,13 @@ INCLUDE_ASM("ai/computer", func_0013A758);
 
 INCLUDE_ASM("ai/computer", func_0013A760);
 
-INCLUDE_ASM("ai/computer", func_0013A768__Fv);
-#ifdef SKIP_ASM
-void func_0013A768()
-{
-}
-#endif
+INCLUDE_ASM("ai/computer", func_0013A768);
 
-INCLUDE_ASM("ai/computer", func_0013A770__Fv);
-#ifdef SKIP_ASM
-void func_0013A770()
-{
-}
-#endif
+INCLUDE_ASM("ai/computer", func_0013A770);
 
-INCLUDE_ASM("ai/computer", func_0013A778__Fv);
-#ifdef SKIP_ASM
-void func_0013A778()
-{
-}
-#endif
+INCLUDE_ASM("ai/computer", func_0013A778);
 
-INCLUDE_ASM("ai/computer", func_0013A780__Fv);
-#ifdef SKIP_ASM
-void func_0013A780()
-{
-}
-#endif
+INCLUDE_ASM("ai/computer", func_0013A780);
 
 INCLUDE_ASM("ai/computer", func_0013A788);
 

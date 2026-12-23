@@ -454,7 +454,6 @@ void func_0025FD40(cObjUnknown346488* obj)
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FE78__FP17cObjUnknown346488P15tInstanceRecordi);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
 int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index)
 {
     if (!inst->UnknownEC) {
@@ -465,7 +464,7 @@ int func_0025FE78(cObjUnknown346488* table, tInstanceRecord* inst, int index)
     if (!scripts || row < 0) {
         return -1;
     }
-    return scripts->Indices[row][index];
+    return scripts->Indices[row].Scripts[index];
 }
 #endif
 

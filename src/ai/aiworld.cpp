@@ -148,40 +148,14 @@ void func_00115FE8(cAIWorld* world)
 
 INCLUDE_ASM("ai/aiworld", func_001160F8__8cAIWorldRC6t4vect);
 #ifdef SKIP_ASM
-// 79.9%, see doc/problematic_functions.md
 void cAIWorld::func_001160F8(const t4vect& position)
 {
-    int maxX = 0;
-    int maxY = 0;
-    int minX = 0x7FFFFFFF;
-    int minY = 0x7FFFFFFF;
-    cAIUnknownRefTable* table = D_00346488.Resolver.RefMan.Table;
-    int x = EA::Math::floatToInt((position.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28);
-    int y = EA::Math::floatToInt((position.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28);
-    if (maxX < x) {
-        maxX = x;
-    }
-    if (x - 2 < minX) {
-        minX = x - 2;
-    }
-    if (maxY < y) {
-        maxY = y;
-    }
-    if (y - 2 < minY) {
-        minY = y - 2;
-    }
-    if (table->Unknown2C - 1 < maxX) {
-        maxX = table->Unknown2C - 1;
-    }
-    if (minX < 0) {
-        minX = 0;
-    }
-    if (table->Unknown30 - 1 < maxY) {
-        maxY = table->Unknown30 - 1;
-    }
-    if (minY < 0) {
-        minY = 0;
-    }
+    int minX;
+    int minY;
+    int maxX;
+    int maxY;
+    resetCellRange(minX, minY, maxX, maxY);
+    addToCellRange(position.Vector.X, position.Vector.Y, minX, minY, maxX, maxY);
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
             func_00116420(getCell(D_00346488.Resolver.RefMan, i, j));
@@ -289,7 +263,6 @@ void cAIWorld::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("ai/aiworld", readFromReplayFrame__8cAIWorldP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
 void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
 {
     func_001163A0();
@@ -297,20 +270,20 @@ void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
     data->read(reinterpret_cast<char*>(Slots), sizeof(Slots));
     int* slot = Slots;
     tAIWorldEntry* entry = Entries;
-    for (int i = 0; i < 0x6C; i++) {
-        if (*slot != -1) {
-            void* object = getObject(D_00346488.Resolver.RefMan, *slot);
+    for (int i = 0; i < 0x6C; i++, entry++) {
+        int id = *slot++;
+        if (id != -1) {
+            cAIUnknownRefMan& man = D_00346488.Resolver.RefMan;
+            void* object = getObject(man, id);
             entry->Object = object;
             entry->Count = 1;
-            func_00260060(&D_00346488.Resolver.RefMan, object);
+            func_00260060(&man, object);
             entry->Flag = 0;
         } else {
             entry->Object = 0;
             entry->Count = 0;
             entry->Flag = 0;
         }
-        slot++;
-        entry++;
     }
 }
 #endif

@@ -635,7 +635,6 @@ int DTSENC_getbuffersize(int type, int rate, int* size0, int* size1)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_init);
 #ifdef SKIP_ASM
-// 90.8%, see doc/problematic_functions.md
 // Sets up the encoder state in a buffer for a mode and quality; returns -1 for a bad mode and -2 for a bad quality.
 int DTSENC_init(int mode, int rate, char* buf)
 {
@@ -672,10 +671,10 @@ int DTSENC_init(int mode, int rate, char* buf)
         blk = (tChannel*)buf;
         D_00403B00->Unknown84[i] = blk;
         buf = (char *)((((int)buf + 0x1C - 1) | 0xF) + 1);
-        blk->Unknown00 = (float*)buf;
+        blk->Unknown00 = (tDtsHistory*)buf;
         buf += D_00403B00->Unknown04 * 4;
         for (j = 0; j < D_00403B00->Unknown04; j++) {
-            D_00403B00->Unknown84[i]->Unknown00[j] = 0.0f;
+            D_00403B00->Unknown84[i]->Unknown00[j].Unknown0 = 0.0f;
         }
     }
     for (i = 0; i < 6; i++) {

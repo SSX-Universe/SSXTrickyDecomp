@@ -1,8 +1,7 @@
 #ifndef UTIL_MENU_H
 #define UTIL_MENU_H
 
-// Inline methods have out-of-line copies in util/menu.cpp (#pragma implementation).
-#pragma interface
+// No #pragma interface here: in retail the units that include this header end with cErrorMenu's type name.
 
 #include "common.h"
 #include "render/ps2graphicsman.h"

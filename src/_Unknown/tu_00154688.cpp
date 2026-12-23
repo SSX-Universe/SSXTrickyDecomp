@@ -73,18 +73,15 @@ void cTrickInfo::func_00154688(cInput* input, int arg0, int arg1)
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_001546C8__FP6cInputPcPC10tTrickKeys);
 #ifdef SKIP_ASM
-// 91.6%, see doc/problematic_functions.md
 // Writes how a trick is done, with a character for each button.
 void func_001546C8(cInput* input, char* text, const tTrickKeys* trick)
 {
     int length = 0;
     MEM_fill(text, 0, 0x30);
     int flips = trick->Flips;
-    cAI* ai = D_00337C58->Unknown730->Unknown1C;
-    for (int i = 0; i < ai->Unknown7C; i++) {
-        cPlayer* player = ai->Unknown8C[i];
-        if (player->Unknown870 == input) {
-            if (player->Unknown464->Unknown40) {
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown7C; i++) {
+        if (D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown870 == input) {
+            if (D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown464->Unknown40) {
                 flips = -flips;
             }
             break;

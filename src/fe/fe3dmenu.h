@@ -3,18 +3,10 @@
 
 #pragma interface
 
+#include "_Unknown/tu_0026CDC8.h"
 #include "fe/fe3dstate.h"
 #include "math/vector.h"
 #include "ui/uilistops.h"
-
-// Tests of a message's type (word 0).
-int func_0026CE30(const tFE3DUnknown74* message);
-int func_0026CE58(const tFE3DUnknown74* message);
-int func_0026CE68(const int* message);
-int func_0026CE78(const int* message);
-int func_0026CE88(const int* message);
-int func_0026CE98(const int* message);
-int func_0026CEA8(const int* message);
 
 // Descriptive name: places a thing at pos. A cFE3DThing method in all but name: it would sit beside func_002ACB20 in ui/uidef.h.
 inline void placeThing(cFE3DThing* thing, const t4Vector& pos)

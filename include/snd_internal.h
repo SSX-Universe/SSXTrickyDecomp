@@ -6,7 +6,7 @@
 #include "snd2.h"
 #include "sndsysopts.h"
 
-struct BANKVER5 {
+typedef struct BANKVER5 {
     /* 0x00 */ int id;
     /* 0x04 */ unsigned char ver;
     /* 0x05 */ char resolved;
@@ -15,47 +15,47 @@ struct BANKVER5 {
     /* 0x0C */ int spusize;
     /* 0x10 */ int iopcpusize; // from version 5 on
     /* 0x14 */ int patch[1];
-};
+} BANKVER5;
 
-struct BANKLIST {
+typedef struct BANKLIST {
     /* 0x00 */ BANKVER5* phdr;
     /* 0x04 */ char* Unknown04; // the bank's part in IOP memory
     /* 0x08 */ char* Unknown08; // the bank's part in SPU memory
     /* 0x0C */ signed char locked;
     /* 0x0D */ char Unknown0D[3];
-};
+} BANKLIST;
 
-struct SNDMEMREC {
+typedef struct SNDMEMREC {
     /* 0x00 */ unsigned int addr;
     /* 0x04 */ int size;
-};
+} SNDMEMREC;
 
-struct SNDMEMSTATE {
+typedef struct SNDMEMSTATE {
     /* 0x00 */ char* pheap;
     /* 0x04 */ SNDMEMREC* r;
     /* 0x08 */ int heapsize;
     /* 0x0C */ unsigned int endaddr;
     /* 0x10 */ int lowmark;
     /* 0x14 */ int nummallocs; // counts down from 0
-};
+} SNDMEMSTATE;
 
 // A user data block of a patch, as the user-data clients get it (the PSP debug info's type).
-struct SNDUSERDATACBINFO {
+typedef struct SNDUSERDATACBINFO {
     /* 0x00 */ int type;
     /* 0x04 */ void* pdata;
     /* 0x08 */ int size;
     /* 0x0C */ int shandle;
     /* 0x10 */ int sndstrmrequest;
-};
+} SNDUSERDATACBINFO;
 
 // One step of a volume envelope.
-struct ENVELOPE {
+typedef struct ENVELOPE {
     /* 0x0 */ int duration; // 100 Hz ticks
     /* 0x4 */ int targetvol;
-};
+} ENVELOPE;
 
 // One effect bus record.
-struct SNDFXBUS {
+typedef struct SNDFXBUS {
     /* 0x0 */ int Unknown00;
     /* 0x4 */ signed char Unknown04; // three levels
     /* 0x5 */ signed char Unknown05;
@@ -63,9 +63,9 @@ struct SNDFXBUS {
     /* 0x7 */ char Unknown07;
     /* 0x8 */ int Unknown08; // the settings of effect type 1, or the reverb delay
     /* 0xC */ int Unknown0C; // the reverb feedback
-};
+} SNDFXBUS;
 
-struct CHANPUB {
+typedef struct CHANPUB {
     /* 0x00 */ int handle;
     /* 0x04 */ short voices[6];
     /* 0x10 */ short patnum;
@@ -120,11 +120,11 @@ struct CHANPUB {
     /* 0x82 */ unsigned short detunepitch; // iSNDcalcpitch caches the linear detune here
     /* 0x84 */ unsigned short progpitch;
     /* 0x86 */ unsigned short finalpitch; // detunepitch * progpitch >> 12
-};
+} CHANPUB;
 
 // The library's globals. Names from the PSP debug info, lined up by offset and use; the volatile members are volatile
 // there too.
-struct SNDGLOBALSTATE {
+typedef struct SNDGLOBALSTATE {
     /* 0x000 */ SNDSYSOPTS sso;
     /* 0x108 */ SNDSYSSET prevset; // the settings before the last change
     /* 0x1D8 */ signed char installed;
@@ -157,10 +157,10 @@ struct SNDGLOBALSTATE {
     /* 0x2AC */ volatile unsigned int servertick; // counts the timer service's runs
     /* 0x2B0 */ volatile short currenttimerhz; // the rate servertick counts at
     /* 0x2B2 */ short Unknown2B2; // how often the timer service found the library in its critical section
-};
+} SNDGLOBALSTATE;
 
 // One timbre of a patch, as SNDI_parsetimbre unpacks its tags.
-struct SNDIPATCHHEADER {
+typedef struct SNDIPATCHHEADER {
     /* 0x00 */ short masterranddetune;
     /* 0x02 */ unsigned char platformver;
     /* 0x03 */ signed char numchan;
@@ -205,36 +205,36 @@ struct SNDIPATCHHEADER {
     /* 0x68 */ int sampleoffset[6];
     /* 0x80 */ unsigned short azimuth[6];
     /* 0x8C */ void* ptimbre;
-};
+} SNDIPATCHHEADER;
 
 // The start of a tagged patch in a bank; its timbres' tags follow.
-struct TAGGEDPATCH {
+typedef struct TAGGEDPATCH {
     /* 0x0 */ short id;
     /* 0x2 */ unsigned char platform;
     /* 0x3 */ unsigned char flags;
-};
+} TAGGEDPATCH;
 
-struct SNDSAMPLEFORMAT {
+typedef struct SNDSAMPLEFORMAT {
     /* 0x0 */ unsigned short samplerate;
     /* 0x2 */ unsigned char channels;
     /* 0x3 */ unsigned char samplerep; // the codec
-};
+} SNDSAMPLEFORMAT;
 
-struct SNDSAMPLEDESC {
+typedef struct SNDSAMPLEDESC {
     /* 0x0 */ unsigned int totalframes;
     /* 0x4 */ void* psamples[6];
-};
+} SNDSAMPLEDESC;
 
-struct SNDPACKET {
+typedef struct SNDPACKET {
     /* 0x00 */ SNDSAMPLEFORMAT ssf;
     /* 0x04 */ unsigned int numframes : 31;
     /* 0x04 */ unsigned int continuation : 1;
     /* 0x08 */ int sizeofsamples;
     /* 0x0C */ void* psamples[6];
-};
+} SNDPACKET;
 
 // Sample attributes.
-struct SNDSAMPLEATTR {
+typedef struct SNDSAMPLEATTR {
     /* 0x00 */ short detune;
     /* 0x02 */ signed char priority;
     /* 0x03 */ signed char vol;
@@ -249,27 +249,27 @@ struct SNDSAMPLEATTR {
     /* 0x30 */ int tsdatasize[6];
     /* 0x48 */ void* puserdata[4];
     /* 0x58 */ int userdatasize[4];
-};
+} SNDSAMPLEATTR;
 
 // One tag of a tagged patch header; SNDI_gettag steps through them.
-struct SNDTAGINFO {
+typedef struct SNDTAGINFO {
     /* 0x00 */ unsigned char* ptag;
     /* 0x04 */ int tagtype;
     /* 0x08 */ int tagval; // the value, for a tag of 4 bytes or less
     /* 0x0C */ void* tagptr;
     /* 0x10 */ unsigned int tagsize;
-};
+} SNDTAGINFO;
 
 // A queued packet.
-struct SNDPACKETENTRY {
+typedef struct SNDPACKETENTRY {
     /* 0x00 */ int handle;
     /* 0x04 */ int numframes : 31;
     /* 0x04 */ int continuation : 1;
     /* 0x08 */ void* psamples[6];
-};
+} SNDPACKETENTRY;
 
 // A packet player's channel. Names from the PSP debug info; the volatile members are volatile there too.
-struct SNDPACKETCHAN {
+typedef struct SNDPACKETCHAN {
     /* 0x00 */ volatile int shandle; // the bank sound playing the channel
     /* 0x04 */ volatile int lastpackethandle;
     /* 0x08 */ volatile short playpacket[6];
@@ -288,17 +288,17 @@ struct SNDPACKETCHAN {
     /* 0x40 */ SNDSAMPLEFORMAT sampleformat;
     /* 0x44 */ void* ptsdata[6]; // SNDPKTPLAY_stop frees these
     /* 0x5C */ SNDPACKETENTRY pe[1];
-};
+} SNDPACKETCHAN;
 
 // A custom filter for MIX_filteradd.
-struct SNDFILTERDEF {
+typedef struct SNDFILTERDEF {
     /* 0x00 */ int id;
     /* 0x04 */ int statesize;
     /* 0x08 */ unsigned short priority;
     /* 0x0C */ void (*filterinit)(void* pstate, int id, int channel);
     /* 0x10 */ int (*filter)(void* pstate, int frames, short* psrc, short* pdst, int requester);
     /* 0x14 */ void (*filterrestore)(void* pstate);
-};
+} SNDFILTERDEF;
 
 // A queued stream request. Names from the PSP debug info where it has the member; those are volatile there too.
 // Unknown0C isn't in it. It's volatile because retail stores it (0x002D2060) and loads it back (0x002D2078) in
@@ -306,7 +306,7 @@ struct SNDFILTERDEF {
 // Unknown08, 20 and 24 aren't in it either. They're volatile because two threads use them: SNDSTRMI_queue sets them
 // for the game, and SNDSTRMI_service's functions use them on the sound thread. Retail also leaves the delay slot after
 // queue's last store (0x002D2850) empty, as our compiler does only then.
-struct SNDSTREAMREQUEST {
+typedef struct SNDSTREAMREQUEST {
     /* 0x00 */ volatile int streamrequestid;  // the file stream's request
     /* 0x04 */ volatile int sndrequesthandle; // the low byte is the stream
     // game: SNDSTRMI_queue writes, SNDSTRM_requeststatus reads; sound thread: SNDSTRMI_parsedata reads and writes
@@ -322,12 +322,12 @@ struct SNDSTREAMREQUEST {
     /* 0x24 */ volatile int Unknown24;  // the value of the request's SCCl chunk
     /* 0x28 */ volatile short holdtime; // plays once this many milliseconds are buffered; negative: held
     /* 0x2A */ unsigned char continuation;
-};
+} SNDSTREAMREQUEST;
 
 // A stream. Names from the PSP debug info where it has the member; those are volatile there where they are here.
 // It has no counterpart of Unknown15, Unknown16 and Unknown17, so each has its evidence from retail's code: a signed
 // char loaded with lbu and a shift instead of lb is volatile.
-struct SNDSTREAMCHANNEL {
+typedef struct SNDSTREAMCHANNEL {
     /* 0x000 */ SNDSTREAMREQUEST* Unknown00;       // the requests, in the order they play
     /* 0x004 */ int streamhandle;                  // the file stream, or its tap
     /* 0x008 */ volatile int shandle;              // the sound, -1 before it starts
@@ -348,18 +348,18 @@ struct SNDSTREAMCHANNEL {
     /* 0x08C */ SNDSAMPLEATTR newsa;
     /* 0x0F4 */ SNDPLAYOPTS po;
     /* 0x10C */ SNDFILTERDEF filter[1];
-};
+} SNDSTREAMCHANNEL;
 
 // One MIDI channel of a sequence (PSP debug info, like the three structs after it).
-struct SNDMIDICHAN {
+typedef struct SNDMIDICHAN {
     unsigned int azimuth10 : 10;
     unsigned int vol : 7;
     unsigned int bend : 7;
     int patch : 8;
-};
+} SNDMIDICHAN;
 
 // A MIDI sequence.
-struct SNDSEQINSTANCE {
+typedef struct SNDSEQINSTANCE {
     /* 0x00 */ unsigned int servertick;
     /* 0x04 */ unsigned int miditick;
     /* 0x08 */ unsigned char* psongpos;
@@ -378,23 +378,23 @@ struct SNDSEQINSTANCE {
     /* 0x2C */ short bhandle;
     /* 0x2E */ short drumbhandle; // negative: channel 9 uses bhandle too
     /* 0x30 */ SNDMIDICHAN smc[16];
-};
+} SNDSEQINSTANCE;
 
 // A note a sequence is playing.
-struct SNDMIDIPARTIAL {
+typedef struct SNDMIDIPARTIAL {
     /* 0x0 */ int shandle; // negative when free
     /* 0x4 */ signed char seqindex;
     /* 0x5 */ signed char channel;
     /* 0x6 */ signed char key;
     /* 0x7 */ signed char velocity;
-};
+} SNDMIDIPARTIAL;
 
 // The MIDI player's state.
-struct SNDMIDISTATE {
+typedef struct SNDMIDISTATE {
     /* 0x000 */ SNDSEQINSTANCE ssi[16];
     /* 0x700 */ SNDMIDIPARTIAL smp[24];
     /* 0x7C0 */ int lasthandle;
-};
+} SNDMIDISTATE;
 
 extern SNDSTREAMCHANNEL* D_00350768[]; // the streams
 extern SNDMIDISTATE D_003507F0;
@@ -485,7 +485,9 @@ int SNDPLATFORM_setfxlevel(int voice, int bus);
 int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patch, void* bank, int voice, int timemult, int pad2, int lowpasscutoff,
                            int highpasscutoff);
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int SNDSTRMI_numcreated(void);
 int SNDCTRL_filteradd(int handle, SNDFILTERDEF* filter);
 int SNDCTRL_filterremove(int handle, int order);
@@ -533,6 +535,8 @@ int SNDrelease(int handle);
 int SND_attrsetdef(SNDSAMPLEATTR* attr);
 void SNDI_calcfxlevel(int bus, int voice);
 int SNDBANKI_valid(int bank);
+#ifdef __cplusplus
 }
+#endif
 
 #endif
