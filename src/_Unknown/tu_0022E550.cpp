@@ -9,14 +9,14 @@ INCLUDE_ASM("_Unknown/tu_0022E550", func_0022E550__Fv);
 int func_0022E550()
 {
     switch (D_00337C58->Unknown58) {
-    case 2:
+    case kLanguageGerman:
         return 2;
-    case 0:
-    case 1:
+    case kLanguageAmerican:
+    case kLanguageBritish:
         return 1;
-    case 3:
+    case kLanguageFrench:
         return 8;
-    case 4:
+    case kLanguageJapanese:
         return 4;
     default:
         return 1;

@@ -1429,7 +1429,7 @@ void cResultsOverlay::func_001C0058()
         titleScale = 0.8f;
     }
     float titleLeft = 116.0f;
-    if (D_00337C58->Unknown58 == 2 && Unknown48) {
+    if (D_00337C58->Unknown58 == kLanguageGerman && Unknown48) {
         titleLeft = 76.0f;
     }
     cScreenOverlay::Unknown08->func_0019D568(titleScale, titleLeft, top + 7.0f + 23.0f, D_0033C9C0);
@@ -3307,7 +3307,7 @@ void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, int align, float x
     text.func_00196028(cScreenOverlay::Unknown04);
     text.func_00195EE8();
     text.func_001961F0(0.83f, 0.83f);
-    if (D_00337C58->Unknown58 == 2 && cResultsOverlay::Unknown48) {
+    if (D_00337C58->Unknown58 == kLanguageGerman && cResultsOverlay::Unknown48) {
         text.func_001961F0(0.747f, 0.747f);
     }
     float left;
@@ -3998,7 +3998,7 @@ void cNextRaceOverlay::func_001C0058()
         }
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         D_00337FE8.Colour.A = Unknown70;
-        if (D_00337C58->Unknown58 == 2) {
+        if (D_00337C58->Unknown58 == kLanguageGerman) {
             cScreenOverlay::Unknown08->func_0019D568(0.75f, 47.0f, top + 170.0f, appText(0xEA2));
         } else {
             cScreenOverlay::Unknown08->func_0019D568(0.75f, 117.0f, top + 170.0f, appText(0xEA2));
@@ -4063,7 +4063,7 @@ void cNextRaceOverlay::func_001C0058()
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         D_00337FE8.Colour.A *= Unknown70;
         float x = Unknown1DC + 60.0f;
-        if (D_00337C58->Unknown58 == 2) {
+        if (D_00337C58->Unknown58 == kLanguageGerman) {
             scale = 0.828f;
         }
         cScreenOverlay::Unknown04->func_0019D568(scale, x, 170.0f, line0);
@@ -6051,9 +6051,9 @@ void cHelpRaceOverlay::func_001C0058()
     float left = 160.0f;
     func_001C0020(0x37);
     D_00337C58->Unknown724->func_001E9458(0x11);
-    if (D_00337C58->Unknown58 == 2) {
+    if (D_00337C58->Unknown58 == kLanguageGerman) {
         left = 115.0f;
-    } else if (D_00337C58->Unknown58 == 3) {
+    } else if (D_00337C58->Unknown58 == kLanguageFrench) {
         left = 115.0f;
     }
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));

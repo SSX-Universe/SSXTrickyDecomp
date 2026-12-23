@@ -879,21 +879,21 @@ int cFE3DCameraCombined::func_0026BE38(int value)
         case 1:
         case 3:
         case 4:
-            if (D_00337C58->Unknown58 == 4) {
+            if (D_00337C58->Unknown58 == kLanguageJapanese) {
                 func_0026C370(0xE);
             } else {
                 func_0026C370(0xB);
             }
             break;
         case 0:
-            if (D_00337C58->Unknown58 == 4) {
+            if (D_00337C58->Unknown58 == kLanguageJapanese) {
                 func_0026C370(0xD);
             } else {
                 func_0026C370(0xA);
             }
             break;
         case 2:
-            if (D_00337C58->Unknown58 == 4) {
+            if (D_00337C58->Unknown58 == kLanguageJapanese) {
                 func_0026C370(0xC);
             } else {
                 func_0026C370(9);

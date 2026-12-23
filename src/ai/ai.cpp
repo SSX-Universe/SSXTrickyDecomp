@@ -68,7 +68,6 @@ void cAI::func_00110A40()
 
 INCLUDE_ASM("ai/ai", func_00110AB8__3cAI);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
 int cAI::func_00110AB8()
 {
     int pressed = 0;
@@ -77,7 +76,7 @@ int cAI::func_00110AB8()
             cPadDevice* pad = D_00337C58->Pads->GetPad(i);
             int buttons = pad->Unknown10 & ~pad->Unknown0C;
             pad->Unknown2C = 0;
-            if (D_00337C58->Unknown58 == 4) {
+            if (D_00337C58->Unknown58 == kLanguageJapanese) {
                 if (buttons & 0xC0) {
                     pressed = 1;
                     pad->Unknown0C |= pad->Unknown10 & 0xC0;

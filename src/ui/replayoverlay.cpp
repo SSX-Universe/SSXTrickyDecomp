@@ -981,7 +981,7 @@ void cReplayControlOverlay::func_001EE720()
     graphics->func_001E9418(3);
     D_00337FE8.func_0014EEE8(white);
     float shift = Unknown348->MaxCharHeight * 0.5f;
-    if (D_00337C58->Unknown58 == 4) {
+    if (D_00337C58->Unknown58 == kLanguageJapanese) {
         shift -= 1.0f;
         textX1 = 190.0f;
         textX2 = 450.0f;
@@ -1057,9 +1057,9 @@ void cReplayControlOverlay::func_001EEE00()
     graphics->func_001E9418(3);
     D_00337FE8.func_0014EEE8(pictureColour);
     float top = Unknown350 + 70.0f;
-    if (D_00337C58->Unknown58 == 2) {
+    if (D_00337C58->Unknown58 == kLanguageGerman) {
         scale = 0.7605f;
-    } else if (D_00337C58->Unknown58 == 3) {
+    } else if (D_00337C58->Unknown58 == kLanguageFrench) {
         scale = 0.7605f;
     }
     int i;

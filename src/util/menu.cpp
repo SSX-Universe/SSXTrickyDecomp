@@ -469,7 +469,7 @@ void cMenuSys::input()
 {
     int key = D_00337C58->Pads->func_0017A840(0);
     Key = static_cast<tMenuKeys>(key);
-    if (D_00337C58->Unknown58 == 4) {
+    if (D_00337C58->Unknown58 == kLanguageJapanese) {
         if (key == kMenuKeySelect || key == 100) {
             Key = kMenuKeyBack;
         }

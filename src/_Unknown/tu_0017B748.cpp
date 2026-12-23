@@ -278,7 +278,7 @@ INCLUDE_ASM("_Unknown/tu_0017B748", AlsoInitLocale___12cApplicationi);
 void cApplication::AlsoInitLocale_(int language)
 {
     InitLocale();
-    Unknown58 = language;
+    Unknown58 = static_cast<tLanguage>(language);
     switch (language) {
     case 1:
         FILE_loadat("data/lang/british.loc", Unknown50, Unknown54);

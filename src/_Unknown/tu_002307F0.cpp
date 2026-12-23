@@ -142,14 +142,14 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_002309A8__FP8cBXAudio);
 int func_002309A8(cBXAudio* audio)
 {
     switch (D_00337C58->Unknown58) {
-    case 0:
-    case 1:
+    case kLanguageAmerican:
+    case kLanguageBritish:
         return 1;
-    case 4:
+    case kLanguageJapanese:
         return 4;
-    case 2:
+    case kLanguageGerman:
         return 2;
-    case 3:
+    case kLanguageFrench:
         return 8;
     default:
         return 1;

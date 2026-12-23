@@ -161,15 +161,15 @@ void tAIUnknownTable::func_00163358()
 {
     for (int i = 0; i < 4; i++) {
         switch (D_00337C58->Unknown58) {
-        case 0:
-        case 1:
-        case 4:
+        case kLanguageAmerican:
+        case kLanguageBritish:
+        case kLanguageJapanese:
             sprintf(Options.PlayerNames[i], "PLAYER%d", i + 1);
             break;
-        case 3:
+        case kLanguageFrench:
             sprintf(Options.PlayerNames[i], "JOUEUR%d", i + 1);
             break;
-        case 2:
+        case kLanguageGerman:
             sprintf(Options.PlayerNames[i], "SPIELER%d", i + 1);
             break;
         }

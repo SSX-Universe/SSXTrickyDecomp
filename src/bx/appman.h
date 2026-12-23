@@ -101,6 +101,16 @@ public:
     // vtable pointer at 0x2C
 };
 
+// Descriptive name: the game's language. The names and values are the ones of the debug menu's language list (_Unknown/
+// tu_00186BB0); 0 loads data/lang/american.loc and 1 british.loc (cApplication::AlsoInitLocale_).
+enum tLanguage {
+    kLanguageAmerican = 0,
+    kLanguageBritish = 1,
+    kLanguageGerman = 2,
+    kLanguageFrench = 3,
+    kLanguageJapanese = 4
+};
+
 // The application (the object D_00337C58 points to): cAppMan plus the game's systems. Size 0x7CC; only the
 // members used by decompiled code are declared. Its data members start after cAppMan's vtable pointer.
 class cApplication : public cAppMan {
@@ -154,7 +164,7 @@ public:
     /* 0x050 */ void* Unknown50; // a buffer the locale file is read into (the text table, a cUnknownTextTable)
     // 0x054: its size, below
     /* 0x054 */ int Unknown54;
-    /* 0x058 */ int Unknown58;
+    /* 0x058 */ tLanguage Unknown58; // the language
     /* 0x05C */ cFont* Unknown5C; // the title font
     /* 0x060 */ cFont* Unknown60; // the menu font
     /* 0x064 */ cAIUnknown64 Unknown64;
