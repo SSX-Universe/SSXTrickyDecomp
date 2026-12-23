@@ -112,7 +112,7 @@ public:
 // Buffers pad input between frames. Only the members used by decompiled code are declared.
 class cPadCache {
 public:
-    cPadCache();
+    void init(); // SSX 3 name
     void purge();
     void func_0017A658();
     void ReadPads();

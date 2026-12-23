@@ -28,10 +28,10 @@ static const tPadKey D_003857C0[14] = {
 
 // Frees a block from the memory pool (unnamed).
 
-INCLUDE_ASM("input/ps2pad", __9cPadCache);
+INCLUDE_ASM("input/ps2pad", init__9cPadCache);
 #ifdef SKIP_ASM
-// 90.6%, see doc/problematic_functions.md
-cPadCache::cPadCache()
+// 83.8%, see doc/problematic_functions.md
+void cPadCache::init()
 {
     NumPads = 0;
     Pads[NumPads++] = new ("PS2joypad0", 0x40) cPS2Device(0, 0, 1, 1);

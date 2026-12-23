@@ -2,14 +2,61 @@
 #include "bx/appman.h"
 #include "realmem.h"
 #include "file_stubs.h"
+#include "main/loadmodules.h"
+#include "fe/fe3dscene.h"
+#include "render/ps2graphicsman.h"
+#include "render/bxps2tex.h"
 
-INCLUDE_ASM("bx/appman", cApplication__cApplication);
+void func_002CED00(int);
+int func_002FD260(const char* text);
 
-INCLUDE_ASM("bx/appman", func_0017B848);
+INCLUDE_ASM("bx/appman", __12cApplicationP13cExecutionMan);
+#ifdef SKIP_ASM
+cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan), Unknown34(0), Unknown38(0), Unknown3C(0), Unknown40(0), Unknown44(0), Unknown48(0),
+      Unknown4C(0)
+{
+    Unknown50 = 0;
+    Unknown54 = 0;
+    Unknown7C8 = 0;
+    Unknown7C0 = 1;
+    Unknown7C4 = 1;
+    Unknown5C = reinterpret_cast<int>(new ("Title Font", 0) cUnknown19C788(0));
+    Unknown60 = reinterpret_cast<int>(new ("Menu Font", 0) cUnknown19C788(0));
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017B8A8);
+INCLUDE_ASM("bx/appman", func_0017B848__12cApplicationi);
+#ifdef SKIP_ASM
+void cApplication::func_0017B848(int index)
+{
+    char* path = Unknown64.func_00186368(index);
+    if (func_002FD260(path)) {
+        Unknown698.func_0023BC28(path, 0x10);
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017B938);
+INCLUDE_ASM("bx/appman", func_0017B8A8__12cApplication);
+#ifdef SKIP_ASM
+void cApplication::func_0017B8A8()
+{
+    Unknown30 = new ("EffectsLoader", 0) cUnknown1CAEF8;
+    cPS2TexMan* texMan = Unknown724->mTexMan;
+    cUnknown1CAEF8* effects = D_00337C58->Unknown30;
+    texMan->Unknown44 = effects->Unknown78;
+    texMan->Unknown48 = effects->Unknown7C;
+    texMan->Unknown4C = effects->Unknown80;
+}
+#endif
+
+INCLUDE_ASM("bx/appman", func_0017B938__12cApplication);
+#ifdef SKIP_ASM
+void cApplication::func_0017B938()
+{
+    delete Unknown30;
+    Unknown30 = 0;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_0017B970__12cApplication);
 #ifdef SKIP_ASM
@@ -69,13 +116,13 @@ void func_0017C1D0()
 
 INCLUDE_ASM("bx/appman", func_0017C1D8);
 
-INCLUDE_ASM("bx/appman", func_0017C280);
+INCLUDE_ASM("bx/appman", _$_13cAIUnknown728);
 
 INCLUDE_ASM("bx/appman", func_0017C2A0__12cApplication);
 #ifdef SKIP_ASM
-int* cApplication::func_0017C2A0()
+char* cApplication::func_0017C2A0()
 {
-    return &Unknown740;
+    return Unknown740;
 }
 #endif
 
@@ -119,7 +166,13 @@ int cApplication::func_0017C2D8()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017C2E0);
+INCLUDE_ASM("bx/appman", func_0017C2E0__12cApplication);
+#ifdef SKIP_ASM
+void cApplication::func_0017C2E0()
+{
+    Unknown698.func_0023BCC0();
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_0017C2E8__12cApplication);
 #ifdef SKIP_ASM
@@ -225,9 +278,21 @@ void cApplication::func_0017C358(cFE3D* value)
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017C360);
+INCLUDE_ASM("bx/appman", func_0017C360__12cApplicationi);
+#ifdef SKIP_ASM
+int cApplication::func_0017C360(int index)
+{
+    return Unknown64.func_00186440(index);
+}
+#endif
 
-INCLUDE_ASM("bx/appman", func_0017C380);
+INCLUDE_ASM("bx/appman", func_0017C380__12cApplicationi);
+#ifdef SKIP_ASM
+int cApplication::func_0017C380(int value)
+{
+    return Unknown64.func_001863F8(value);
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_0017C3A0__12cApplication);
 #ifdef SKIP_ASM
@@ -237,13 +302,19 @@ int cApplication::func_0017C3A0()
 }
 #endif
 
-INCLUDE_ASM("bx/appman", func_0017C3A8);
+INCLUDE_ASM("bx/appman", func_0017C3A8__12cApplicationi);
+#ifdef SKIP_ASM
+const char* cApplication::func_0017C3A8(int index)
+{
+    return func_00186350(&Unknown64, index);
+}
+#endif
 
 INCLUDE_ASM("bx/appman", cApplication___rtti_init);
 
-INCLUDE_ASM("bx/appman", cApplication___cApplication);
+INCLUDE_ASM("bx/appman", _$_12cApplication);
 
-INCLUDE_ASM("bx/appman", func_0017C468);
+INCLUDE_ASM("bx/appman", _$_14cUnknown1CAEF8);
 
 INCLUDE_ASM("bx/appman", _$_7cAppMan);
 #ifdef SKIP_ASM
@@ -283,7 +354,31 @@ cAppMan::cAppMan(cExecutionMan* executionMan)
 }
 #endif
 
-INCLUDE_ASM("bx/appman", cAppMan__Run);
+INCLUDE_ASM("bx/appman", Run__7cAppManiPPc);
+#ifdef SKIP_ASM
+int cAppMan::Run(int argc, char** argv)
+{
+    Module = 0;
+    LoadState = 0;
+    Unknown20 = 0;
+    ExecutionMan->init();
+    Init(argc, argv);
+    cPadCache* newPads = new ("PadCache", 0) cPadCache;
+    newPads->init();
+    Pads = newPads;
+    ActiveModule = CreateModule();
+    RunModule();
+    Purge();
+    cPadCache* pads = Pads;
+    Pads = 0;
+    pads->purge();
+    delete pads;
+    ExecutionMan->purge();
+    delete ExecutionMan;
+    D_00337C58 = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_0017C6B8__7cAppManP10cAppModule);
 #ifdef SKIP_ASM
@@ -294,7 +389,7 @@ void cAppMan::func_0017C6B8(cAppModule* module)
 }
 #endif
 
-INCLUDE_ASM("bx/appman", cAppMan__RunModule);
+INCLUDE_ASM("bx/appman", RunModule__7cAppMan);
 
 INCLUDE_ASM("bx/appman", func_0017C908__7cAppMan);
 #ifdef SKIP_ASM
@@ -321,6 +416,42 @@ void cAppMan::func_0017C998()
 #endif
 
 INCLUDE_ASM("bx/appman", OnVBlankEnd__7cAppMan);
+#ifdef SKIP_ASM
+// Advances the game time, reads the pads for each frame that passed and steps the loading screen.
+void cAppMan::OnVBlankEnd()
+{
+    Unknown10++;
+    int before = static_cast<int>(Unknown1C);
+    Unknown1C += Unknown18;
+    int frames = static_cast<int>(Unknown1C) - before;
+    Unknown1C = Unknown1C - static_cast<float>(frames);
+    if (Pads) {
+        while (frames--) {
+            Pads->ReadPads();
+        }
+    }
+    switch (LoadState) {
+    case 0:
+        break;
+    case 1:
+        Module->Unknown4();
+        LoadState = 2;
+        func_0017CB40();
+        break;
+    case 2:
+        func_0017CB40();
+        break;
+    case 3:
+        if (Module->Unknown3()) {
+            LoadState = 0;
+        } else {
+            func_0017CB40();
+        }
+        break;
+    }
+    ExecutionMan->wakeup();
+}
+#endif
 
 INCLUDE_ASM("bx/appman", func_0017CB40__7cAppMan);
 #ifdef SKIP_ASM
