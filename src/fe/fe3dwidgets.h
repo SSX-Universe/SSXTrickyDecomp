@@ -346,7 +346,8 @@ public:
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ int Unknown20;
     /* 0x24 */ int Unknown24;
-    /* 0x28 */ char Unknown28[0x14];
+    /* 0x28 */ char Unknown28[0x10];
+    /* 0x38 */ float Unknown38; // multiplies the alpha
     /* 0x3C */ tVec4F Unknown3C; // the colour (cFE3DWText slot 9 sets it)
     /* 0x4C */ char Unknown4C[0x20];
     /* 0x6C */ int Unknown6C;
