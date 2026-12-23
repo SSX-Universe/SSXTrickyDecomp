@@ -297,7 +297,24 @@ inline float operator*(const t4Vector& a, const t4Vector& b)
     return result;
 }
 
-// The length. The nop after cfc2 is in all of Tricky's copies; SSX 3's have none.
+// The cross product of x, y and z, with w set to 0 (SSX 3's; t4vect::operator% in the PSP build). All 69 of Tricky's copies
+// have these six instructions.
+inline t4Vector operator%(const t4Vector& a, const t4Vector& b)
+{
+    t4Vector result;
+    asm("lqc2 $vf4, %1\n"
+        "lqc2 $vf5, %2\n"
+        "vopmula.xyz ACC, $vf4, $vf5\n"
+        "vopmsub.xyz $vf6, $vf5, $vf4\n"
+        "vsub.w $vf6, $vf6, $vf6\n"
+        "sqc2 $vf6, %0"
+        : "=m"(result)
+        : "o"(a), "o"(b));
+    return result;
+}
+
+// The length, not a bitwise complement (t4vect::operator~ in the PSP build). The nop after cfc2 is in all of Tricky's
+// copies; SSX 3's have none.
 inline float operator~(const t4Vector& a)
 {
     float result;
