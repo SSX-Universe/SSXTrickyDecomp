@@ -63,6 +63,8 @@ public:
     void func_0019D800(float scale, float x, float y, const char* str);
     void func_0019D868(float scale, float x, float y, const unsigned short* str); // right-aligned, with a shadow
     void textf(float scale, float x, float y, const char* format, ...);
+    // Descriptive name. An inline, as retail reads the scale before the call it is multiplied with (func_00154E20).
+    float getScaleX() const { return ScaleX; }
     int charAdvance(char ch) const;
     int charAdvance(unsigned short ch) const;
 
