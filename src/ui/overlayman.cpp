@@ -1089,7 +1089,7 @@ void cBackdropOverlay::func_001A9BB8(float height, int layer)
     float width = static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown04;
     float corner = static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown08;
     float scale = 340.0f / width;
-    float scaled = scale * width;
+    float scaledWidth = scale * width;
     float half = Unknown2C * 0.5f;
     float left = Unknown38 - 20.0f;
     float middle = Unknown38 + 320.0f;
@@ -1097,14 +1097,14 @@ void cBackdropOverlay::func_001A9BB8(float height, int layer)
     float bottom = half + 240.0f - corner;
     float edgeY = corner * 0.21f;
     float insetY = corner * 0.26f;
-    float edgeX = scaled * 0.455f;
+    float edgeX = scaledWidth * 0.455f;
     D_00337FE8.func_0014EEE8(tARGB(Unknown50, 0.1f, 0.1f, 0.1f));
     D_00337FE8.Colour.A = Unknown50;
     graphics->func_001E9458(layer);
     D_00337C58->Unknown724->SetTexture(-1, 0);
     D_00337FE8.func_0019B108(left, Unknown48 + top + corner - edgeY, 680.0f, Unknown2C - corner - corner + edgeY + edgeY);
     float innerX = left + edgeX;
-    float innerWidth = (scaled - edgeX) * 2.0f;
+    float innerWidth = (scaledWidth - edgeX) * 2.0f;
     float innerHeight = corner - edgeY - insetY;
     D_00337FE8.func_0019B108(innerX, Unknown48 + top + insetY, innerWidth, innerHeight);
     D_00337FE8.func_0019B108(innerX, Unknown48 + bottom + edgeY, innerWidth, innerHeight);
@@ -2002,7 +2002,7 @@ void cPauseMenuOverlay::func_001AD628()
     tPauseMenuPage* page = &Unknown438[1];
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     D_00337FE8.scaleAlpha(Unknown70);
-    float x = 305.0f; // the column of the values
+    float x = 305.0f; // the column of the values; retail loads it again for each use (95.7% with 305.0f in every call)
     float inset = 3.0f;
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     graphics->func_001E9418(3);
@@ -5151,13 +5151,13 @@ void cSaveOverlay::func_001D3A90()
     }
     tARGB on(1.0f, 1.0f, 1.0f, 1.0f);
     tARGB off(0.5f, 1.0f, 1.0f, 1.0f);
-    float top = 288.0f;
+    y = 288.0f;
     float x = 512.0f;
     const unsigned short* choose = appText(0x155);
     const unsigned short* back = appText(0x154);
     float height = font->MaxCharHeight + 4.0f;
-    float backY = height * 3.0f + top;
-    float chooseY = height + height + top;
+    float backY = height * 3.0f + y;
+    float chooseY = height + height + y;
     if (mDevices[Unknown21C].bPluggedIn && mDevices[Unknown21C].bValid) {
         D_00337FE8.func_0014EEE8(on);
     } else {
