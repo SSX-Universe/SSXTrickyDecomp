@@ -19,7 +19,7 @@
 
 // Sets the string of a text widget (the empty string is a single zero word in .rodata).
 void func_002B0F68(cFE3DWidget* widget, int id);
-void func_002B0FB8(cFE3DWidget* text, const unsigned short* string);
+void func_002B0FB8(cFE3DWidget* text, const char* string);
 void func_00262300(tFE3DUnknown70* manager);
 void func_00262228(tFE3DUnknown70* manager);
 void func_00262260(tFE3DUnknown70* manager);
@@ -31,7 +31,7 @@ void func_00261F60(tFE3DUnknown70* manager);
 void func_00261FA0(tFE3DUnknown70* manager);
 void func_00261FE0(tFE3DUnknown70* manager);
 void func_00262020(tFE3DUnknown70* manager);
-extern const unsigned short D_003AF5C8[];
+extern const char D_003AF5C8[];
 extern int D_003352C0[12]; // the characters in the order of the front end
 void func_001545B8();
 void func_002621A0(tFE3DUnknown70* manager);

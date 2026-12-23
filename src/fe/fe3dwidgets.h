@@ -421,11 +421,11 @@ public:
     void func_00195FF0();
     void func_00196028(tFE3DFont* font);
     void func_00196070(float x, float y, float width, float height);
-    void func_00196088(const unsigned short* text);
-    void func_00196128(const unsigned short* text);
+    int func_00196088(const unsigned short* text);
+    int func_00196128(const char* text); // widens the string first
     void func_001961E8(float value);
     void func_001961F0(float a, float b);
-    void func_00196218(int value);
+    int func_00196218(int value);
     int func_001964D8();
     int func_00196530();
 
@@ -469,7 +469,7 @@ public:
     void func_002B0F18(const unsigned short* text);
     void func_002B1008(const unsigned short* text);
     void func_002B1070(int id);
-    void func_002B10C8(const unsigned short* text);
+    void func_002B10C8(const char* text);
     void func_002B4CC0(float value) { Unknown12C.func_001961E8(value); }
     void func_002B4CC8(float value) { Unknown12C.func_001961F0(value, Unknown12C.Unknown14); }
     int func_002B4CD8() { return Unknown12C.UnknownA70[0] == 0; }

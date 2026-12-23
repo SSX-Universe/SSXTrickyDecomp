@@ -53,7 +53,7 @@ void func_002626F0(tFE3DUnknown70* manager);
 void func_00262770(tFE3DUnknown70* manager);
 void func_002627B0(tFE3DUnknown70* manager);
 void func_002B0F68(cFE3DWidget* widget, int id);
-void func_002B0FB8(cFE3DWidget* text, const unsigned short* string);
+void func_002B0FB8(cFE3DWidget* text, const char* string);
 
 // Tables of text ids, one per page of the screen, indexed by the selected row.
 extern const float D_003AE520; // the scale of the menu text
@@ -62,7 +62,7 @@ extern int D_003481E8[];
 extern int D_00348238[];
 extern int D_003483F8[];
 extern int D_00348450[];
-extern const unsigned short D_003B42C8[]; // the empty string
+extern const char D_003B42C8[]; // the empty string
 
 // Descriptive name: the float the front end's message record keeps at 0x160.
 inline float getMessageFloat(const int* message)

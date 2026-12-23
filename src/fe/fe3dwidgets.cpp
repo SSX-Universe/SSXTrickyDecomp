@@ -1164,10 +1164,10 @@ void func_002B0F68(cFE3DWidget* widget, int id)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0FB8__FP11cFE3DWidgetPCUs);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B0FB8__FP11cFE3DWidgetPCc);
 #ifdef SKIP_ASM
 // Sets a text widget's text from a string.
-void func_002B0FB8(cFE3DWidget* widget, const unsigned short* string)
+void func_002B0FB8(cFE3DWidget* widget, const char* string)
 {
     cFE3DWText* text = static_cast<cFE3DWText*>(widget);
     text->Unknown12C.func_00195FF0();
@@ -1197,9 +1197,9 @@ void cFE3DWText::func_002B1070(int id)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B10C8__10cFE3DWTextPCUs);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B10C8__10cFE3DWTextPCc);
 #ifdef SKIP_ASM
-void cFE3DWText::func_002B10C8(const unsigned short* text)
+void cFE3DWText::func_002B10C8(const char* text)
 {
     Unknown12C.func_00196028(Unknown110);
     Unknown12C.func_00196070(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
