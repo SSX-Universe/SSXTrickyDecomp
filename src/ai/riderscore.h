@@ -28,7 +28,8 @@ public:
     /* 0x08 */ float Unknown08; // read by the audio (cBXAudio::GetCrowdTrickLevel)
     /* 0x0C */ char Unknown0C[4];
     /* 0x10 */ t3Vector Unknown10;
-    /* 0x1C */ char Unknown1C[0x14];
+    /* 0x1C */ char Unknown1C[4];
+    /* 0x20 */ t4Vector Unknown20; // a direction, compared with where the rider faces
     /* 0x30 */ t4Vector Unknown30; // a direction: the rider's normal is this, tipped up (func_0011DB00)
     /* 0x40 */ int Unknown40;      // a type
     /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)

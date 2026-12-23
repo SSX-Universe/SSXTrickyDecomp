@@ -74,10 +74,21 @@ struct tCamTarget {
 // The second part of a camera's data, at 0x120 of it (unnamed).
 // Descriptive name: what a camera's look half holds; func_00175450 copies the whole of it.
 struct tCamLookValues {
-    /* 0x00 */ char Unknown00[0x20];
-    /* 0x20 */ float Unknown20;
-    /* 0x24 */ char Unknown24[0x1C];
-    /* 0x40 */ int Unknown40;
+    /* 0x00 */ int Unknown00; // whether it looks at a target; the three angles below are the camera's own if not
+    /* 0x04 */ int Target; // descriptive name: an index into the targets
+    /* 0x08 */ t3vect Unknown08; // added to the point it looks at
+    /* 0x14 */ float Unknown14; // added to the shot's three angles
+    /* 0x18 */ float Unknown18;
+    /* 0x1C */ float Unknown1C;
+    /* 0x20 */ float Unknown20; // the shot's Unknown18
+    /* 0x24 */ float Unknown24; // the shot's Unknown48, at least 1
+    /* 0x28 */ float Unknown28; // divides the angle the camera leans by
+    /* 0x2C */ int Unknown2C; // whether the camera leans with the rider
+    /* 0x30 */ int Unknown30;
+    /* 0x34 */ int Bone; // descriptive name: the rider's bone it looks at, or -1 for his root, or -2 for his position
+    /* 0x38 */ int Unknown38; // whether Unknown20 depends on the distance
+    /* 0x3C */ float Unknown3C;
+    /* 0x40 */ int Unknown40; // whether it looks the other way
 };
 
 // The second part of a camera's data, at 0x120 of it (unnamed).
