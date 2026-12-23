@@ -91,15 +91,15 @@ void func_002BAF10(int callback)
 
 INCLUDE_ASM("lib/spch/spchinit", SPCH_Init);
 #ifdef SKIP_ASM
-// 90.5%, see doc/problematic_functions.md
+// 91.8%, see doc/problematic_functions.md
 int SPCH_Init(int (*sampleRequest)(int), int gameSeed, int sampleDataRate)
 {
     func_002BAED0();
     func_002BAEB8();
     D_00348DE0.sample = reinterpret_cast<int (*)(SamplePlayInfo*)>(sampleRequest);
+    D_003494F0 = gameSeed;
     D_003494F4 = sampleDataRate;
     D_00348DD4 = SPCH_AddEventV;
-    D_003494F0 = gameSeed;
     func_002BE8C8(gameSeed);
     iSPCH_InitSentenceChoice();
     func_002BE208(0);
