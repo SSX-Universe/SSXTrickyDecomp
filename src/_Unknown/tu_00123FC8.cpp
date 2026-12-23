@@ -14,11 +14,15 @@ extern tAIUnknownRoster D_0032DB6C;
 #ifdef SKIP_ASM
 // Descriptive name: the AI's frame counter (SSX 3's AITick).
 static inline int getTick() { return D_00337C58->Unknown730->Unknown1C->Tick; }
+
+// Descriptive name: a value between two by a byte of the roster entry. Inlined in retail: written in place,
+// func_00123FC8 drops from a match with 991111b to 98.2%.
+static inline float lerpByte(float from, float to, unsigned char amount)
+{
+    return from + (to - from) * amount * (1.0f / 255.0f);
+}
 #endif
 
-#ifdef SKIP_ASM
-static inline float lerpByte(float from, float to, unsigned char amount) { return from + (to - from) * amount * (1.0f / 255.0f); }
-#endif
 INCLUDE_ASM("_Unknown/tu_00123FC8", func_00123FC8__8cBoarder);
 #ifdef SKIP_ASM
 // The hits between the riders: those who overlap are pushed apart and get each other's impulse, and a punch hits the

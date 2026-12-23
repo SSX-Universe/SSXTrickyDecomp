@@ -12,19 +12,16 @@
 #endif
 
 #ifdef SKIP_ASM
-// The larger and the smaller of two (descriptive names). In line in func_00125CB8, which copies each result.
-static inline float larger(float a, float b) { return a < b ? b : a; }
-static inline float smaller(float a, float b) { return b < a ? b : a; }
-
-// cWorldBoarder::func_00257C88, which retail has in line in func_00126250 (its members are set through the object's
-// address there); intersect/worldboarder has the out-of-line copy as a body of its own.
+// Descriptive name: cWorldBoarder::func_00257C88, inlined in retail in func_00126250 (written in place, the function
+// drops from a match to 98.4%); intersect/worldboarder has the out-of-line copy as a body of its own.
 static inline void setGround(cWorldBoarder& test, const t4Vector& normal)
 {
     test.Unknown2D0 = 1;
     test.Unknown2E0 = normal;
 }
 
-// The same for cWorldBoarder::func_00257C80, in line in func_00125088.
+// Descriptive name: the same for cWorldBoarder::func_00257C80, inlined in retail in func_00125088 (written in place, the
+// function drops from a match with 991111b to 99.8%).
 static inline void setKind(cWorldBoarder& test, int value) { test.Unknown2F0 = value; }
 #endif
 
@@ -238,8 +235,10 @@ void cBoarder::func_00125CB8()
     float maxY = amount * 50.0f + (1.0f - amount) * 50.0f;
     float maxZ = amount * 50.0f + (1.0f - amount) * 30.0f;
     if (EA::Math::fAbs(x) < maxX * 0.9f && EA::Math::fAbs(y) < maxY * 0.9f && EA::Math::fAbs(z) < maxZ * 0.9f) {
-        float limit = larger(555.55554f, Unknown150 * info.Inorm);
-        float speed = smaller(~Unknown150, limit);
+        float along = Unknown150 * info.Inorm;
+        float limit = 555.55554f < along ? along : 555.55554f;
+        float length = ~Unknown150;
+        float speed = limit < length ? limit : length;
         Unknown150 = speed * info.Inorm;
         Unknown150.Vector.Z *= 0.1f;
         float across = side * info.Inorm;
