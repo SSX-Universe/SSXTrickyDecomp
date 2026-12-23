@@ -17,6 +17,21 @@ char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
 
 extern int D_0033F010; // counts the frames of the selected item's blinking, 0 to 40
 
+// What an item shows (descriptive names; Type is an enum because its store doesn't alias the editor's int fields).
+enum eMockupItemType {
+    MOCKUPITEM_NONE = 0,
+    MOCKUPITEM_STRINGID = 1,
+    MOCKUPITEM_TEXT = 2,
+    MOCKUPITEM_TEXTURE = 3,
+};
+
+// How an item's text is aligned (descriptive names, an enum for the same reason).
+enum eMockupItemAlign {
+    MOCKUPALIGN_LEFT = 0,
+    MOCKUPALIGN_RIGHT = 1,
+    MOCKUPALIGN_CENTRE = 2,
+};
+
 // One item of the mockup editor: a string id's text, a text or a texture at a position. Size 0xD4.
 class cUnknown1D3BB0 {
 public:
@@ -33,12 +48,12 @@ public:
     void func_001D41D0(float x, float y); // empty
 
     /* 0x00 */ char Name[0x14];
-    /* 0x14 */ int Type; // 1 is a string id, 2 a text, 3 a texture
+    /* 0x14 */ eMockupItemType Type;
     /* 0x18 */ float X;
     /* 0x1C */ float Y;
     /* 0x20 */ float Scale;
-    /* 0x24 */ int Font;
-    /* 0x28 */ int Align; // 1 is right, 2 centred
+    /* 0x24 */ tFE3DFont* Font;
+    /* 0x28 */ eMockupItemAlign Align;
     /* 0x2C */ tARGB Colour;
     /* 0x3C */ int TextId;
     /* 0x40 */ char Text[0x80];
@@ -84,12 +99,12 @@ INCLUDE_ASM("ui/mockupeditor", func_001D3BB0__14cUnknown1D3BB0);
 void cUnknown1D3BB0::func_001D3BB0()
 {
     strcpy(Name, "");
-    Type = 0;
+    Type = MOCKUPITEM_NONE;
     X = 0.0f;
     Y = 0.0f;
     Scale = 1.0f;
     Font = 0;
-    Align = 0;
+    Align = MOCKUPALIGN_LEFT;
     TextId = -1;
     strcpy(Text, "");
     Record = -1;
@@ -114,7 +129,7 @@ void cUnknown1D3BB0::func_001D3C00(int selected)
         alpha = 0.4f;
     }
     D_00337FE8.A *= alpha;
-    if (Type == 3) {
+    if (Type == MOCKUPITEM_TEXTURE) {
         if (ScaleX == -1.0f || ScaleY == -1.0f) {
             func_0014EED0(func_001F9E50(D_00337C58->Unknown728, Record), X, Y, UnknownC0, 1.0f, 1.0f);
         } else {
@@ -123,24 +138,24 @@ void cUnknown1D3BB0::func_001D3C00(int selected)
     } else {
         char text[0x80];
         strcpy(text, "");
-        if (Type == 1) {
+        if (Type == MOCKUPITEM_STRINGID) {
             func_0017CCF8(text, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), TextId));
-        } else if (Type == 2) {
+        } else if (Type == MOCKUPITEM_TEXT) {
             libc__strcpy_newlib_(text, Text);
         }
         float offset = 0.0f;
-        float width = func_0019DA30(reinterpret_cast<tFE3DFont*>(Font), text, 0, Scale);
+        float width = func_0019DA30(Font, text, 0, Scale);
         switch (Align) {
-        case 0:
+        case MOCKUPALIGN_LEFT:
             break;
-        case 1:
+        case MOCKUPALIGN_RIGHT:
             offset = -width;
             break;
-        case 2:
+        case MOCKUPALIGN_CENTRE:
             offset = -(width * 0.5f);
             break;
         }
-        func_0019D3F0(reinterpret_cast<tFE3DFont*>(Font), text, Scale, X + offset, Y);
+        func_0019D3F0(Font, text, Scale, X + offset, Y);
     }
 }
 #endif
@@ -212,7 +227,7 @@ INCLUDE_ASM("ui/mockupeditor", func_001D4020__14cUnknown1D3BB0);
 // 95%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D4020()
 {
-    if (Type == 3) {
+    if (Type == MOCKUPITEM_TEXTURE) {
         switch (Field) {
         case 0:
             func_001D41C0(1);
@@ -253,7 +268,7 @@ INCLUDE_ASM("ui/mockupeditor", func_001D40F0__14cUnknown1D3BB0);
 // 95%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D40F0()
 {
-    if (Type == 3) {
+    if (Type == MOCKUPITEM_TEXTURE) {
         switch (Field) {
         case 0:
             func_001D41C0(4);
@@ -358,13 +373,13 @@ void cUnknown1D42F0::func_001D4338()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4410__14cUnknown1D42F0PCciffff5tARGBi);
+INCLUDE_ASM("ui/mockupeditor", func_001D4410__14cUnknown1D42F0PCciffffG5tARGBi);
 #ifdef SKIP_ASM
 // Adds a texture.
 void cUnknown1D42F0::func_001D4410(const char* name, int record, float x, float y, float scaleX, float scaleY,
                                    tARGB colour, int arg)
 {
-    Items[Count].Type = 3;
+    Items[Count].Type = MOCKUPITEM_TEXTURE;
     libc__strcpy_newlib_(Items[Count].Name, name);
     Items[Count].Record = record;
     Items[Count].X = x;
@@ -377,40 +392,40 @@ void cUnknown1D42F0::func_001D4410(const char* name, int record, float x, float 
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4538__14cUnknown1D42F0PCciifff5tARGBi);
+INCLUDE_ASM("ui/mockupeditor", func_001D4538__14cUnknown1D42F0PCciifffG5tARGBi);
 #ifdef SKIP_ASM
 // Adds a string id's text.
 void cUnknown1D42F0::func_001D4538(const char* name, int textId, int font, float x, float y, float scale, tARGB colour,
                                    int align)
 {
-    Items[Count].Type = 1;
+    Items[Count].Type = MOCKUPITEM_STRINGID;
     libc__strcpy_newlib_(Items[Count].Name, name);
     Items[Count].TextId = textId;
     Items[Count].X = x;
     Items[Count].Y = y;
     Items[Count].Scale = scale;
     Items[Count].Colour = colour;
-    Items[Count].Font = font;
-    Items[Count].Align = align;
+    Items[Count].Align = static_cast<eMockupItemAlign>(align);
+    Items[Count].Font = reinterpret_cast<tFE3DFont*>(font);
     Count++;
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4660__14cUnknown1D42F0PCcT1ifff5tARGBi);
+INCLUDE_ASM("ui/mockupeditor", func_001D4660__14cUnknown1D42F0PCcT1ifffG5tARGBi);
 #ifdef SKIP_ASM
 // Adds a text.
 void cUnknown1D42F0::func_001D4660(const char* name, const char* text, int font, float x, float y, float scale,
                                    tARGB colour, int align)
 {
-    Items[Count].Type = 2;
+    Items[Count].Type = MOCKUPITEM_TEXT;
     libc__strcpy_newlib_(Items[Count].Name, name);
     libc__strcpy_newlib_(Items[Count].Text, text);
     Items[Count].X = x;
     Items[Count].Y = y;
     Items[Count].Scale = scale;
     Items[Count].Colour = colour;
-    Items[Count].Font = font;
-    Items[Count].Align = align;
+    Items[Count].Align = static_cast<eMockupItemAlign>(align);
+    Items[Count].Font = reinterpret_cast<tFE3DFont*>(font);
     Count++;
 }
 #endif
@@ -584,7 +599,7 @@ void cUnknown1D42F0::func_001D4D78()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D4DE8__14cUnknown1D42F0i);
 #ifdef SKIP_ASM
-// 96%, see doc/problematic_functions.md
+// 97%, see doc/problematic_functions.md
 void cUnknown1D42F0::func_001D4DE8(int page)
 {
     if (page == 0) {
