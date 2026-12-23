@@ -465,7 +465,7 @@ void cReplayControlOverlay::func_001A88F8()
 // 93.1%; with these they match.
 inline int numPlayers()
 {
-    return D_00337C58->Unknown730->Unknown1C->Unknown7C;
+    return D_00337C58->Unknown730->Unknown1C->getNumPlayers();
 }
 
 inline void findPadPlayer(cReplayControlOverlay* overlay)

@@ -171,7 +171,7 @@ void cGame::Init()
     VideoStreamMan->CreateVideoStream(0x80, 0x40);
     PostAI = new ("PostAI", 0) cPostAI(11);
     ParticleMan = new ("PowerFX Particles", 0) cParticleMan(2);
-    if (roster->Unknown320 == 2 || roster->Unknown320 == 4 || Unknown1C->Unknown7C >= 2 || Unknown1C->Unknown88 >= 3) {
+    if (roster->Unknown320 == 2 || roster->Unknown320 == 4 || Unknown1C->getNumPlayers() >= 2 || Unknown1C->Unknown88 >= 3) {
         Unknown74 = false;
     } else {
         Unknown74 = frand(0.0f, 1.0f) < Unknown2C->Unknown54;
@@ -558,7 +558,7 @@ void cGame::func_00180518()
     }
     for (int i = 0; i < Unknown298; i++) {
         cBoarder* rider = Unknown1C->Boarders[0];
-        if (i < Unknown1C->Unknown7C) {
+        if (i < Unknown1C->getNumPlayers()) {
             rider = Unknown1C->Unknown8C[i] ? Unknown1C->Unknown8C[i]->Unknown0 : 0;
         } else if (i < Unknown1C->Unknown88) {
             rider = Unknown1C->Boarders[Unknown1C->Unknown88 - i - 1];
@@ -852,7 +852,7 @@ bool cGame::func_001815A0()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181638__5cGame);
 #ifdef SKIP_ASM
-// 85.9%, see doc/problematic_functions.md
+// 98.9%, see doc/problematic_functions.md
 void cGame::func_00181638()
 {
     if (Unknown40) {
@@ -865,10 +865,9 @@ void cGame::func_00181638()
         bool found = false;
         int pad = 0;
         if (!Unknown40 || !Unknown40->Loaded) {
-            for (int i = 0; i < Unknown1C->Unknown7C; i++) {
-                cAIUnknownPlayer* player = Unknown1C->Unknown8C[i];
-                if (!player->Unknown870->Unknown0->Unknown04) {
-                    pad = player->Unknown0->Unknown464->Unknown65;
+            for (int i = 0; i < Unknown1C->getNumPlayers(); i++) {
+                if (!Unknown1C->Unknown8C[i]->Unknown870->Unknown0->Unknown04) {
+                    pad = Unknown1C->Unknown8C[i]->Unknown0->Unknown464->Unknown65;
                     found = true;
                     break;
                 }
