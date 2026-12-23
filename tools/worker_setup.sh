@@ -19,6 +19,7 @@ link disc
 link .venv
 link tools/binutils
 link tools/cc/ee-991111-01
+link tools/cc/eegcc-2.95.3-V1.14     # EA library units only; run with Wine
 link tools/objdiff
 
 . .venv/bin/activate

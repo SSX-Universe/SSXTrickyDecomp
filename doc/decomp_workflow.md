@@ -311,14 +311,36 @@ steer code generation, empty or fake `__asm__`, invented symbol names, `extern "
 
 ## Compiler flags
 
-Game code is built with `-O2 -G0 -fomit-frame-pointer -fno-exceptions -fno-rtti`. EA's library units also get
-`-fno-edge-lcm`; `configure.py` picks them by path (`lib/`, `realcore/`, `mem/`, `shape/`, `snd/`, `sce/`, `libgcc/`, and
-a list of `_Unknown` units inside the library range). Measured over the whole project on 2026-12-23: without the flag,
-game units gained 119 matches and lost 2 (since rewritten), library units gained none and lost 12. `util/huffread` and
-`util/huffwrite` are EA code but match better with the game flags (9 of 12 decompiled functions against 8).
+Game code is built with `-O2 -G0 -fomit-frame-pointer -fno-exceptions -fno-rtti`. EA's libraries were built apart from the
+game, with other compilers and flags; `LIBRARY_GROUPS` in `configure.py` picks them by path for the decompiled code (the
+`-DSKIP_ASM` objects). The matching build, which is all retail asm, doesn't use the table and needs no Wine.
 
-Units are compiled with `-G0`: retail addresses its globals with `lui`/`%lo`, not gp-relative (only the EA
-library units split out of the old `tu_002BAB58`, such as `realcore/file/*`, `mem/*` and `snd/*`, use `$gp`; they may need `-G8` when decompiled). They also use `-fno-rtti`, which is enough for objdiff matching: virtual calls match. Retail was built
+| Units | Compiler | Flags besides the common ones | Short loops |
+|---|---|---|---|
+| the game, `util/huffread`, `util/huffwrite` | ee-gcc 2.9-ee-991111-01 | none | padded |
+| `lib/spch` | ee-gcc 2.9-ee-991111-01 | `-fno-edge-lcm` | not padded |
+| `realcore`, `mem`, `shape` | SN ee-gcc 2.95.3 v1.14 | `-fno-strength-reduce -funsigned-char` | padded |
+| `snd` | SN ee-gcc 2.95.3 v1.14 | none | not padded |
+
+`_Unknown` units inside the library range are in the group of the code around them. How each was measured (2026-12-23):
+
+- **Compiler**: a function that saves `$31` with `sq` comes from SN's compiler, one that uses `sd` from ee-gcc 2.9. No
+  other compiler tried gives `sq` and does better: SN 2.95.3 v1.36 saves with `sd`, SN 2.95.2 v2.73a ties v1.14 or is one
+  function behind.
+- **`-fno-strength-reduce`**: `realcore/std/cmn/ustrcore` goes from 5 to 10 of 10 matches, and no realcore, mem or
+  shape unit loses any. In `snd` it only loses.
+- **`-funsigned-char`**: retail's realcore, mem and shape asm has 141 `lbu` and no `lb`
+  (their unnamed units have 3 `lb`); `snd` has 138 `lb`.
+- **Short loops**: see `loops` in `tools/ee_as_hazards.py`. The assembler is always the one in `ee-991111-01`.
+- **`-fno-edge-lcm`**: `lib/spch` matches 74 of 103 decompiled functions with it, 62 without. In the game it loses 119.
+  `util/huffread` and `util/huffwrite` are EA code but match with the game's compiler and flags (9 of 12; 1 with SN's).
+
+SN's compiler orders the arms of some `if`s differently, so a library function written for ee-gcc 2.9 may need its
+conditions turned around. If a library function doesn't match as C++, try it as C: `iSNDmulu64` (`snd/cmn/smath64`)
+matches only as C. `volatile` fields need nothing special: their loads stay out of delay slots, as in retail.
+
+Units are compiled with `-G0`: retail addresses its globals with `lui`/`%lo`, not gp-relative (only realcore, mem and shape
+code uses `$gp`). They also use `-fno-rtti`, which is enough for objdiff matching: virtual calls match. Retail was built
 with RTTI on, though (it has `__tf` type-info functions and a type-info entry in every vtable), so before units are
 linked from C++ instead of asm, check the vtables they emit against retail: those units will probably need `-frtti`.
 

@@ -2,6 +2,7 @@
 import argparse
 import os
 import shutil
+import subprocess
 import sys
 import json
 import re
@@ -34,8 +35,8 @@ DRIVER_PATH_FLAG = f"-B{CC_DIR}/lib/gcc-lib/ee/2.9-ee-991111-01/"
 
 # See tools/cc/README.md for how these were gathered
 COMMON_CFLAGS = "-O2 -G0 -fomit-frame-pointer"
-# EA's prebuilt libraries match with edge LCM off, the game code with it on. Chosen by path, plus the units of the
-# library range (0x2BAC78 on) that have no name yet.
+# Library units, by path plus the units of the library range (0x2BAC78 on) that have no name yet. The matching build
+# compiles them with this flag; the decompiled code of EA's own ones follows LIBRARY_GROUPS below instead.
 LIBRARY_CFLAGS = "-fno-edge-lcm"
 LIBRARY_PREFIXES = ("lib/", "realcore/", "mem/", "shape/", "snd/", "sce/", "libgcc/")
 LIBRARY_UNKNOWN_UNITS = {
@@ -75,12 +76,40 @@ LIBRARY_UNKNOWN_UNITS = {
 }
 COMMON_CXXFLAGS = "-fno-exceptions -fno-rtti"
 
+# How the decompiled code (the -DSKIP_ASM objects) of EA's libraries is built, by unit path: the first group with a
+# prefix of the unit's path wins. compiler "sn" is SN Systems' ee-gcc 2.95.3 (Wine), "ee" the game's own. The flags
+# replace LIBRARY_CFLAGS. Everything else is built like the game. Measured per group: doc/decomp_workflow.md.
+LIBRARY_GROUPS = [
+    {   # speech
+        "units": ("lib/spch/",),
+        "compiler": "ee", "cflags": "-fno-edge-lcm", "loop_padding": False,
+    },
+    {   # files, memory, system and shapes
+        "units": ("realcore/", "mem/", "shape/", "_Unknown/tu_002C2088", "_Unknown/tu_002C34D8", "_Unknown/tu_002C3730",
+                  "_Unknown/tu_002CD798"),
+        "compiler": "sn", "cflags": "-fno-strength-reduce -funsigned-char", "loop_padding": True,
+    },
+    {   # sound
+        "units": ("snd/", "_Unknown/tu_002BEBE8", "_Unknown/tu_002C0AF8", "_Unknown/tu_002D", "_Unknown/tu_002E0",
+                  "_Unknown/tu_002E1", "_Unknown/tu_002E3", "_Unknown/tu_002E4"),
+        "compiler": "sn", "cflags": "", "loop_padding": False,
+    },
+]
+
+# SN's compiler is a Windows program. Only it runs under Wine: preprocessing and compiling, not assembling. Each checkout
+# has a Wine prefix of its own, because one wineserver would serialize the compiles of every worktree.
+SN_DIR = f"{TOOLS_DIR}/cc/eegcc-2.95.3-V1.14"
+WINE_PREFIX = os.environ.get("WINEPREFIX") or os.path.expanduser(f"~/.wine-pool/{ROOT.name}")
+WINE_ENV = {"WINEPREFIX": WINE_PREFIX, "WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml=", "DISPLAY": ""}
+SN_GCC = " ".join(f"{k}='{v}'" for k, v in WINE_ENV.items()) + f" wine {SN_DIR}/bin/ee-gcc.exe"
+SN_FLAGS = f"-c {COMMON_INCLUDES} -B{SN_DIR}/lib/gcc-lib/ee/2.95.3/ {COMMON_CFLAGS}"
+
 COMPILE_C_RULE = f"{CC_DIR}/bin/ee-gcc -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} $in"
 COMPILE_CXX_RULE = f"{CC_DIR}/bin/ee-gcc -xc++ -c {COMMON_INCLUDES} {DRIVER_PATH_FLAG} {COMMON_CFLAGS} {COMMON_CXXFLAGS} $in"
 
 # EE GCC's own assembler, with the options its driver passes. Compiled code goes through EE_AS_HAZARDS first, which puts
 # back the coprocessor nops of retail's assembler that this one leaves out.
-EE_AS = f"{CC_DIR}/ee/bin/as -G0 -O2 -mabi=eabi"
+EE_AS = f"{CC_DIR}/ee/bin/as -G0 $asflags -O2 -mabi=eabi"
 EE_AS_HAZARDS = "tools/ee_as_hazards.py"
 
 # Path to decompals binutils.
@@ -138,6 +167,30 @@ def unit_cflags(entry: LinkerEntry, extra_flags: str = "") -> str:
     unit = str(Path(entry.src_paths[0]).with_suffix("")).removeprefix("src/")
     library = unit.startswith(LIBRARY_PREFIXES) or unit in LIBRARY_UNKNOWN_UNITS
     return " ".join(([LIBRARY_CFLAGS] if library else []) + ([extra_flags] if extra_flags else []))
+
+
+def current_build(entry: LinkerEntry, language: str) -> dict:
+    """The rule, flags and variables that compile a C/C++ unit's decompiled code (language: "cc" or "cpp")."""
+    unit = str(Path(entry.src_paths[0]).with_suffix("")).removeprefix("src/")
+    group = next((g for g in LIBRARY_GROUPS if unit.startswith(g["units"])), None)
+    if group is None:
+        return {"task": f"{language}_ee_as", "extra_flags": unit_cflags(entry, "-DSKIP_ASM")}
+    return {
+        "task": f"{language}_{'sn_' if group['compiler'] == 'sn' else ''}ee_as",
+        "extra_flags": f"{group['cflags']} -DSKIP_ASM".strip(),
+        "variables": {} if group["loop_padding"] else {"hazardflags": "--no-loop-padding"},
+    }
+
+
+def check_sn_compiler():
+    """Create this checkout's Wine prefix before ninja runs 'wine' in parallel; say what is missing if it can't run."""
+    missing = [name for name, there in ((SN_DIR, os.path.isdir(SN_DIR)), ("wine", shutil.which("wine"))) if not there]
+    if missing:
+        print(f"warning: {' and '.join(missing)} not found: the decompiled code of EA's library units (realcore/, mem/, "
+              "shape/, snd/) won't build. Game units don't need it. See tools/cc/README.md.")
+    elif not os.path.isdir(WINE_PREFIX):
+        os.makedirs(os.path.dirname(WINE_PREFIX), exist_ok=True)
+        subprocess.run(["wineboot", "-i"], env={**os.environ, **WINE_ENV}, check=True, capture_output=True)
 
 
 def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_only=False, dual_objects=False):
@@ -280,7 +333,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
 
     # Fully compiled code (the -DSKIP_ASM objects) keeps EE GCC's own assembler: retail was assembled with it,
     # short-loop padding and `move` encoding included, which binutils doesn't reproduce.
-    ee_as = f"python3 {EE_AS_HAZARDS} $out.s $out.hazards.s && {EE_AS} -o $out $out.hazards.s"
+    ee_as = f"python3 {EE_AS_HAZARDS} $hazardflags $out.s $out.hazards.s && {EE_AS} -o $out $out.hazards.s"
     ninja.rule(
         "cc_ee_as",
         description="cc $in",
@@ -291,6 +344,19 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         "cpp_ee_as",
         description="cpp $in",
         command=f"{COMPILE_CXX_RULE} $cflags -S -o $out.s && {ee_as} && {strip}",
+    )
+
+    # The same with SN's compiler, for EA's libraries.
+    ninja.rule(
+        "cc_sn_ee_as",
+        description="cc (sn) $in",
+        command=f"{SN_GCC} {SN_FLAGS} $in $cflags -S -o $out.s && {ee_as} && {strip}",
+    )
+
+    ninja.rule(
+        "cpp_sn_ee_as",
+        description="cpp (sn) $in",
+        command=f"{SN_GCC} -xc++ {SN_FLAGS} {COMMON_CXXFLAGS} $in $cflags -S -o $out.s && {ee_as} && {strip}",
     )
 
     ninja.rule(
@@ -335,13 +401,13 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         elif isinstance(seg, splat.segtypes.common.cpp.CommonSegCpp):
             if dual_objects:
                 build(entry.object_path, entry.src_paths, "cpp", out_dir="obj/target", extra_flags=unit_cflags(entry), collect_objdiff=True, orig_entry=entry)
-                build(entry.object_path, entry.src_paths, "cpp_ee_as", out_dir="obj/current", extra_flags=unit_cflags(entry, "-DSKIP_ASM"))
+                build(entry.object_path, entry.src_paths, out_dir="obj/current", **current_build(entry, "cpp"))
             else:
                 build(entry.object_path, entry.src_paths, "cpp", extra_flags=unit_cflags(entry))
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             if dual_objects:
                 build(entry.object_path, entry.src_paths, "cc", out_dir="obj/target", extra_flags=unit_cflags(entry), collect_objdiff=True, orig_entry=entry)
-                build(entry.object_path, entry.src_paths, "cc_ee_as", out_dir="obj/current", extra_flags=unit_cflags(entry, "-DSKIP_ASM"))
+                build(entry.object_path, entry.src_paths, out_dir="obj/current", **current_build(entry, "cc"))
             else:
                 build(entry.object_path, entry.src_paths, "cc", extra_flags=unit_cflags(entry))
         elif isinstance(seg, splat.segtypes.common.databin.CommonSegDatabin):
@@ -496,6 +562,7 @@ def main():
     linker_entries = split.linker_writer.entries
 
     if do_objects:
+        check_sn_compiler()
         build_stuff(linker_entries, skip_checksum=True, objects_only=True, dual_objects=True)
     else:
         build_stuff(linker_entries, do_skip_checksum)

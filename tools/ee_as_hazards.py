@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Rewrites EE GCC's assembly so that our `as` gives what retail's assembler gave.
 
-usage: tools/ee_as_hazards.py in.s out.s        (configure.py runs it between cc1 and `as` for the -DSKIP_ASM objects)
+usage: tools/ee_as_hazards.py [--no-loop-padding] in.s out.s
+(configure.py runs it between cc1 and `as` for the -DSKIP_ASM objects)
 
 The `as` in tools/cc/ee-991111-01 leaves out nops that retail's assembler put between coprocessor 1 instructions, and
 our compiler writes two nops of its own that retail doesn't have. No option of any assembler available to the project
@@ -20,6 +21,14 @@ div   Drops the two nops cc1 writes before every `div.s`.
       Retail: 0 of 370 `div.s` have two. 34 have one, all of them right after an `mtc1`: the move rule.
       cc1 does the same for `sqrt.s` and `rsqrt.s`; retail has none outside the SDK, so those are left alone.
 
+With --no-loop-padding, for the units of EA's sound and speech libraries (LIBRARY_GROUPS in configure.py):
+
+loops Points every backward branch at a second name for its label, defined at the end of the file. Our `as` fills loops
+      of fewer than six instructions up with nops, and has no option against it that still accepts EE instructions; it
+      doesn't do it when it can't tell yet that the branch goes backward. The branch itself assembles the same.
+      Retail loops of that size, padded / not padded: sound library 1 / 52 (the one is SFILTER_remove), speech library
+      0 / 12. The rest of EA's libraries were built with the padding (72 / 5) and so was the game.
+
 An instruction in a `.set noreorder` block doesn't start a move or cmp hazard: assemblers leave such code alone.
 """
 import re
@@ -36,6 +45,8 @@ READS_FIRST = re.compile(r"(s[bhwdq]|sw[lr]|sd[lr]|swc1|s\.s|sqc2|b\w+|j|jr|jal|
                          r"multu?1?|divu?1?|madd\w*|t(?:eq|ne|ge|lt)\w*)$")
 TWO_OPERAND = re.compile(r"(d?addu?|d?subu?|and|or|xor|nor|d?sll|d?sr[la]|slt\w*)$")     # `addu $2,$3` is `addu $2,$2,$3`
 SYMBOL_ADDRESS = re.compile(r"(?!-?(?:0x)?[0-9a-fA-F]+(?:\(|$))[^%(]+(?:\(\$\w+\))?$")
+
+BRANCH = re.compile(r"(\tb\w*\s[^#\n]*?)(\$L\w+)(\s*(?:#.*)?)$")
 
 
 def canon(reg):
@@ -96,10 +107,28 @@ def fix(text):
     return "\n".join(out)
 
 
+def unpad_loops(text):
+    seen, used, out = set(), [], []
+    for line in text.split("\n"):
+        label = re.match(r"(\$L\w+):", line)
+        if label:
+            seen.add(label[1])
+        m = BRANCH.match(line)
+        if m and m[2] in seen:
+            if m[2] not in used:
+                used.append(m[2])
+            line = f"{m[1]}$LB{m[2][2:]}{m[3]}"
+        out.append(line)
+    return "\n".join(out + [f"$LB{label[2:]}={label}" for label in used] + [""])
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    args = [a for a in sys.argv[1:] if a != "--no-loop-padding"]
+    if len(args) != 2:
         sys.exit(__doc__)
-    with open(sys.argv[1], encoding="latin-1", newline="") as f:
-        source = f.read()
-    with open(sys.argv[2], "w", encoding="latin-1", newline="") as f:
-        f.write(fix(source))
+    with open(args[0], encoding="latin-1", newline="") as f:
+        fixed = fix(f.read())
+    if "--no-loop-padding" in sys.argv:
+        fixed = unpad_loops(fixed)
+    with open(args[1], "w", encoding="latin-1", newline="") as f:
+        f.write(fixed)

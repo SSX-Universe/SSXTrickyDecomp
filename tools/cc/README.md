@@ -18,6 +18,21 @@ Source for the GPL parts, patched to build on a modern gcc:
 Fetching rather than committing keeps this repository from redistributing GPL
 binaries with no source and no notice, which is what it did before.
 
+## The compiler of EA's libraries
+
+`eegcc-2.95.3-V1.14/` is SN Systems' ee-gcc 2.95.3, build 1.14 (ProDG), a Windows program. EA's `realcore`, `mem`, `shape`
+and `snd` libraries were built with it: their functions save `$31` with `sq`, which no native compiler here does. Only the
+decompiled code of those units uses it (the `--objects` build); game code and the matching build never do.
+
+It isn't in the repository either. SSX 3's decomp uses the same one, from decomp.me's compiler store:
+<https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.95.3-114.tar.gz>. Unpack it so that
+`tools/cc/eegcc-2.95.3-V1.14/bin/ee-gcc.exe` exists (or copy the directory from an SSX 3 checkout);
+`tools/worker_setup.sh` links it into worktrees. Nothing downloads it for you, and there is no pinned checksum yet.
+
+It needs `wine`. `./configure.py --objects` creates a Wine prefix per checkout, `~/.wine-pool/<directory name>` (about
+580 MB; set `WINEPREFIX` to use another one), so that builds in several worktrees don't wait for one wineserver. Without
+Wine or the compiler, configure prints a warning and only those library units fail to build.
+
 ## Which compiler the game used
 
 The following compilers were known to be used for SSX OG:
@@ -36,7 +51,7 @@ We have been able to recover important compiler flags (for at least C) from a ma
 | Release (and ReleaseCD) | `-O2 -fno-edge-lcm -fomit-frame-pointer` | Adds fp-omission.                                                  |
 
 These are SSX OG's flags. `-fno-edge-lcm` doesn't fit Tricky's game code (measured: +119/-2 matches without it), so only
-EA's library units are built with it (+0/-12 without it). See "Compiler flags" in `doc/decomp_workflow.md`.
+EA's speech library (`lib/spch`) is built with it. See "Compiler flags" in `doc/decomp_workflow.md`.
 
 `-fno-exceptions` is no longer a guess: without it, gcc 2.9 emits a
 `_GLOBAL_$F$<translation unit>` frame-registration entry into `.data` for every

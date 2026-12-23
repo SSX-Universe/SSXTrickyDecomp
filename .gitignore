@@ -50,3 +50,4 @@ tools/objdiff
 
 # the compiler, fetched by download.sh and pinned by sha256 there
 tools/cc/ee-991111-01
+tools/cc/eegcc-2.95.3-V1.14
