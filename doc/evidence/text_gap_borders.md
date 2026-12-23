@@ -402,7 +402,6 @@ code, so the file ends where the small unit ended.
 | `_Unknown/unk_00186BA8` | 186BA8 | a border sign at its start |
 | `_Unknown/tu_0019B090` | 19B090 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
 | `_Unknown/tu_001CBB38` | 1CBB38 | type info of `cAnimFrameState` and `cReplayRecordHeader`, and no function of those classes in the unit before it |
-| `_Unknown/unk_002391C8` | 2391C8 | a border sign at its start |
 | `_Unknown/tu_00250328` | 250328 | type info of `cLoadModule`, and no function of that class in the unit before it |
 | `_Unknown/unk_00250420` | 250420 | a border sign at its start |
 | `_Unknown/tu_00260FE0` | 260FE0 | type info of `cCourseResolve`, and no function of that class in the unit before it |
