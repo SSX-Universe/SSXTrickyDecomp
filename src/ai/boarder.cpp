@@ -3041,9 +3041,9 @@ void tBoarderValue::setValue(float value)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", multiplyQuat__FRC5tquatT0);
+INCLUDE_ASM("ai/boarder", func_001230F0__FRC5tquatT0);
 #ifdef SKIP_ASM
-tquat multiplyQuat(const tquat& a, const tquat& b)
+tquat func_001230F0(const tquat& a, const tquat& b)
 {
     tquat result;
     result.W = a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z;
@@ -3054,9 +3054,9 @@ tquat multiplyQuat(const tquat& a, const tquat& b)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", set__5tquatffff);
+INCLUDE_ASM("ai/boarder", func_001231C0__5tquatffff);
 #ifdef SKIP_ASM
-tquat& tquat::set(float w, float x, float y, float z)
+tquat& tquat::func_001231C0(float w, float x, float y, float z)
 {
     W = w;
     X = x;
@@ -3075,9 +3075,9 @@ t4Vector func_001231D8(const t4Vector& vector, float scale)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", scaled__FRC6t3vectf);
+INCLUDE_ASM("ai/boarder", func_00123208__FRC6t3vectf);
 #ifdef SKIP_ASM
-t3Vector scaled(const t3vect& v, float scale)
+t3Vector func_00123208(const t3vect& v, float scale)
 {
     return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
 }
