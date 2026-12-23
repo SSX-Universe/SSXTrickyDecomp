@@ -14,6 +14,14 @@ struct tInstanceRecord; // object/counternode.h
 struct tLightMats;      // render/ps2graphicsman.h
 struct tPS2INode;
 struct tPS2TGroup;
+class bxSphereTree;
+struct tInstanceRecord;
+
+// The collision trees of one model (unnamed). Size 0x8.
+struct tModelTrees {
+    /* 0x0 */ bxSphereTree* Trees;
+    /* 0x4 */ int Count;
+};
 
 // An entry of the table at 0x18 (unnamed): an array of sphere trees.
 class bxSphereTree;

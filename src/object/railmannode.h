@@ -523,15 +523,15 @@ public:
     /* 0x00 */ int StateSize; // 0x90 when written
     /* 0x04 */ int StateMarker; // 0xDEADBF05 when written
     /* 0x08 */ float StateUnknown08;
-    /* 0x0C */ float StateUnknown0C;
-    /* 0x10 */ float StateUnknown10;
-    /* 0x14 */ char StateUnknown14[4];
+    /* 0x0C */ float StateUnknown0C;   // the mass (PSP name mMass)
+    /* 0x10 */ float StateUnknown10;   // the elasticity (PSP name mElast)
+    /* 0x14 */ float ViscousDrag;      // PSP name
     /* 0x18 */ float ContactElastic;   // PSP name
     /* 0x1C */ float ContactFriction;  // PSP name
     /* 0x20 */ float StopContactSpeed; // PSP name
     /* 0x24 */ float Life;             // PSP name
     /* 0x28 */ float HitFrequency;     // PSP name
-    /* 0x2C */ char StateUnknown2C[0x14];
+    /* 0x30 */ t4Vector StateUnknown30;
     /* 0x40 */ t3Matrix InvBodyMOI; // PSP name
     /* 0x64 */ char StateUnknown64[0xC];
     /* 0x70 */ t4Vector StateUnknown70; // the instance's origin from the body's centre
@@ -540,6 +540,17 @@ public:
 };
 
 struct tMakeRollerData;
+
+// What a roller starts with (SSX 3's tAddRollerData has the mass and the elasticity). Size 0x24 or more.
+struct tMakeRollerData {
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ float Mass;
+    /* 0x10 */ float Elast;
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ float VelocityX; // with no velocity the hit sets it off
+    /* 0x1C */ float VelocityY;
+    /* 0x20 */ float VelocityZ;
+};
 
 // A node that rolls an instance (RTTI: cRollerNodeState, cControllerNode; SSX 3's cRollerModifier is the nearest
 // class). Only what decompiled code uses is declared.
@@ -557,6 +568,10 @@ public:
     virtual void func_0013B7C0();
     void expire(const bool runscript);
     virtual void loseFocus();
+    // Sends it off with a velocity (nothing in SSX 3 is like it).
+    void func_0013DBE8(t4Vector& velocity);
+    // SSX 3's name: the hit of a rider that sets it off.
+    void Collision(const tCollideInfo* info, const tScriptPose* intersect);
     tPose func_0013E6A0();                      // where the instance is
     void updateMOI();                           // SSX 3's name: turns the inverse inertia with the body
     void func_0013ED30(const t4Vector& offset); // moves the body, its spheres and its box
