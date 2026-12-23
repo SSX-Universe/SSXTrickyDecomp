@@ -13,15 +13,6 @@ class cAIUnknown72C;
 // Starts a fade of the screen to a colour (0x001FF648; the three floats are its times).
 void func_001FF648(cAIUnknown72C* obj, const t3Vector& colour, int value, float a, float b, float c);
 
-// A record of the front end's texture table, 0x1C bytes (func_002759C8 returns one). The two floats are used as the
-// size of the picture.
-struct tFE3DTextureRecord {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ float Width;
-    /* 0x08 */ float Height;
-    /* 0x0C */ char Unknown0C[0x10];
-};
-
 // The message record the front end builds and hands to slot 28 of a widget (word 0 is the type, 0x3C a flag, 0x40 a value).
 extern int D_00347E10[];
 

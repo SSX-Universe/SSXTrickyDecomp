@@ -374,7 +374,7 @@ void cFE3DState::func_00275760(int id)
         text->unknownSlot37(&size);
         cFE3DWidget* bar = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown40)->List.getByIndex(1));
         float width = size.Vector.X + 20.0f;
-        float height = static_cast<tFE3DTextureRecord*>(func_002759C8(0x21))->Height;
+        float height = func_002759C8(0x21)->ScaleY;
         bar->func_002AD7E8(width, height, 0.0f, 0.0f);
         cFE3DWidget* end = static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown40)->List.getByIndex(2));
         end->func_002ACB20(t4Vector(size.Vector.X + 20.0f, end->Unknown80.Vector.Y, 0.0f, 1.0f));
@@ -417,9 +417,9 @@ void cFE3DState::func_002759A0(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstate", func_002759C8__10cFE3DStatei);
 #ifdef SKIP_ASM
-tUnknown1F9E50* cFE3DState::func_002759C8(int index)
+tOverlayRecord* cFE3DState::func_002759C8(int index)
 {
-    return static_cast<tUnknown1F9E50*>(func_001F9E50(D_00337C58->Unknown728, index));
+    return static_cast<tOverlayRecord*>(func_001F9E50(D_00337C58->Unknown728, index));
 }
 #endif
 

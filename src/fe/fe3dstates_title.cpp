@@ -237,7 +237,7 @@ void cFE3DStateDVDContent::func_00297FA0()
     for (int i = 0; i < 12; i++) {
         if (D_00348098[ids[i]]) {
             cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDMnu", 0)
-                cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+                cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
             item->ID = ids[i];
             item->func_002B1638(D_00348098[ids[i]]);
             item->func_002B4A90(0);
@@ -281,7 +281,7 @@ void cFE3DStateDVDContent::func_00298368()
     int texts[] = { 0xDDB, 0xDDC };
     for (int i = 0; i < 2; i++) {
         cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDDmo", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+            cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
         item->ID = i;
         item->func_002B15E8(texts[i]);
         item->func_002B4A90(0);
@@ -657,7 +657,7 @@ void cFE3DStateModeSelect::func_00276460()
     int ids[] = { 0xE0A, 0xE0B, 0xE0C };
     for (unsigned int i = 0; i < sizeof(ids) / sizeof(ids[0]); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
         item->func_002B4A80(D_003AE520);
         item->func_002B15E8(ids[i]);
         item->ID = i;
@@ -817,7 +817,7 @@ void cFE3DStateNumPlayers::func_00276460()
     int ids[] = { 0xE0D, 0xE1B };
     for (int i = 0; i < 2; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
         item->func_002B4A80(D_003AE520);
         item->func_002B15E8(ids[i]);
         item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
@@ -1000,7 +1000,7 @@ void cFE3DStateEventSel::func_00276460()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     for (unsigned int i = 0; i < count; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
         item->func_002B4A80(D_003AE520);
         item->func_002B15E8(ids[events[i]]);
         item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
@@ -1141,7 +1141,7 @@ void cFE3DStateDifficultSel::func_00276460()
     int ids[] = { 0xE03, 0xE09, 0xE08 };
     for (unsigned int i = 0; i < sizeof(ids) / sizeof(ids[0]); i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
         item->func_002B4A80(D_003AE520);
         item->func_002B15E8(ids[i]);
         item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
@@ -1252,7 +1252,7 @@ void cFE3DStateVenueSel::func_00276460()
         tAIUnknownRecord* record = &D_00332F28[D_003A8AF0[i]];
         const char* name = record->Unknown04;
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
         Unknown54[i] = item;
         item->func_002B4A80(D_003AE520);
         item->func_002B1638(name);

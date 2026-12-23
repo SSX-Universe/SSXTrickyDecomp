@@ -4,6 +4,7 @@
 #pragma implementation "fe3dstates_options.h"
 #endif
 #include "fe/fe3dstates_options.h"
+#include "fe/fe3dtextentry.h"
 #include "realmem.h"
 #include "_Unknown/tu_00268940.h"
 #include "_Unknown/tu_002B51D8.h"
@@ -16,17 +17,10 @@
 #endif
 
 #ifdef SKIP_ASM
-// Always inlined in retail; the same as fe/fe3dstate's.
-inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, int font)
-    : cFE3DWEntry(state, parent, 2, 6)
-{
-    func_002B3300(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, reinterpret_cast<int>(parent), font));
-}
-
 // Descriptive name: adds a line of text to a list.
 inline void addListText(cFE3DState* state, cFE3DWList* list, int id, int textId)
 {
-    cFE3DWSingleLineText* text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    cFE3DWSingleLineText* text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, D_00337C58->Unknown60);
     text->ID = id;
     text->func_002B15E8(textId);
     list->unknownSlot40(text);
@@ -163,7 +157,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029F178__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F178()
 {
-    tAIUnknownOptions* options = getOptions(&D_0032B390);
+    tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[0].Unknown4->List;
     tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, 0));
@@ -217,7 +211,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029F430__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F430()
 {
-    tAIUnknownOptions* options = getOptions(&D_0032B390);
+    tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[1].Unknown4->List;
     static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(options->Unknown1670);
     static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(options->Unknown1674);
@@ -230,7 +224,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029F508__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F508()
 {
-    tAIUnknownOptions* options = getOptions(&D_0032B390);
+    tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[1].Unknown4->List;
     cFE3DMenu* menu;
     menu = static_cast<cFE3DMenu*>(getItem(items, 0));
@@ -265,7 +259,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029F5F0__17cFE3DStateOptions);
 // 94.4%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_0029F5F0()
 {
-    tAIUnknownOptions* options = getOptions(&D_0032B390);
+    tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[2].Unknown4->List;
     static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(options->Unknown1678);
     static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(options->Unknown167C);
@@ -280,7 +274,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_0029F720__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F720()
 {
-    tAIUnknownOptions* options = getOptions(&D_0032B390);
+    tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[2].Unknown4->List;
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     cFE3DMenu* menu;
@@ -487,55 +481,55 @@ void cFE3DStateOptions::func_0029FB70()
     cFE3DWSingleLineText* text;
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 0));
     list->Unknown154 = 2;
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 8;
     text->func_002B15E8(0xCE);
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 9;
     text->func_002B15E8(0xE4);
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 10;
     text->func_002B15E8(0xE5);
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 11;
     text->func_002B15E8(0xB8);
     list->unknownSlot40(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 1));
     list->Unknown154 = 2;
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 12;
     text->func_002B15E8(0xE6);
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 13;
     text->func_002B15E8(0xD4);
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 14;
     text->func_002B15E8(0xD1);
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 15;
     text->func_002B15E8(0xE0);
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 16;
     text->func_002B15E8(0xD0);
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 17;
     text->func_002B15E8(0xD3);
     list->unknownSlot40(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 7));
     list->Unknown154 = 2;
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 18;
     text->func_002B15E8(0xD7);
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 19;
     text->func_002B15E8(0xD5);
     list->unknownSlot40(text);
@@ -563,14 +557,14 @@ void cFE3DStateOptions::func_002A36E8()
     cFE3DWGroup* page = Unknown7C[1].Unknown8;
     cFE3DMenu* menu = Unknown7C[1].Unknown4;
     if (!D_00348460) {
-        D_003D35A8 = (640.0f - func_002759C8(0x3D)->Width * 0.8f) * 0.5f;
+        D_003D35A8 = (640.0f - func_002759C8(0x3D)->ScaleX * 0.8f) * 0.5f;
         D_00348460 = 1;
     }
     for (int i = 0; i < 3; i++) {
         cFE3DIcon* icon = new ("f3CtrlIcon", 0) cFE3DIcon(this, 0);
         int picture = D_003483C8[i].Unknown0C;
-        float width = func_002759C8(picture)->Width * 0.8f;
-        float height = func_002759C8(picture)->Height * 0.8f;
+        float width = func_002759C8(picture)->ScaleX * 0.8f;
+        float height = func_002759C8(picture)->ScaleY * 0.8f;
         icon->Unknown110 = picture;
         icon->func_002AD7E8(width, height, 0.0f, 0.0f);
         icon->func_002ACB20(t4Vector(D_003D35A8 + D_003483C8[i].X, D_0034845C + D_003483C8[i].Y, 0.0f, 1.0f));
@@ -597,7 +591,7 @@ void cFE3DStateOptions::func_002A36E8()
         UnknownC0[group] = new ("f3ctrlcfggrp", 0) cFE3DWGroup(this, page);
         for (int i = 0; i < count; i++) {
             cFE3DWSingleLineText* text = new ("f3ctrlcfgtxt", 0)
-                cFE3DWSingleLineText(this, reinterpret_cast<int>(UnknownC0[group]), D_00337C58->Unknown60);
+                cFE3DWSingleLineText(this, UnknownC0[group], D_00337C58->Unknown60);
             text->Unknown70 = 0;
             text->func_002B15E8(table[i].Unknown0C);
             text->func_002ACB20(t4Vector(table[i].X, table[i].Y, 0.0f, 1.0f));
@@ -806,77 +800,77 @@ void cFE3DStateOptions::func_002A53D0()
     cFE3DWSingleLineText* text;
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 0));
     list->Unknown154 = 2;
-    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 7;
     text->func_002B15E8(0xBC);
     list->unknownSlot40(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 0));
     list->Unknown154 = 2;
-    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 8;
     text->func_002B15E8(0xCD);
     list->unknownSlot40(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 1));
     list->Unknown154 = 2;
-    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 9;
     text->func_002B15E8(0xD5);
     list->unknownSlot40(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 1));
     list->Unknown154 = 2;
-    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 10;
     text->func_002B15E8(0xDE0);
     list->unknownSlot40(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 1));
     list->Unknown154 = 2;
-    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 11;
     text->func_002B15E8(0xDE1);
     list->unknownSlot40(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 3));
     list->Unknown154 = 2;
-    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 14;
     text->func_002B15E8(0xD2);
     list->unknownSlot40(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 3));
     list->Unknown154 = 2;
-    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 15;
     text->func_002B15E8(0x78);
     list->unknownSlot40(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 2));
     list->Unknown154 = 2;
-    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 12;
     text->func_002B15E8(0xD7);
     list->unknownSlot40(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 2));
     list->Unknown154 = 2;
-    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 13;
     text->func_002B15E8(0xD5);
     list->unknownSlot40(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 4));
     list->Unknown154 = 2;
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 16;
     text->func_002B1638("2");
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 17;
     text->func_002B1638("3");
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 18;
     text->func_002B1638("4");
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 19;
     text->func_002B1638("5");
     list->unknownSlot40(text);
-    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
     text->ID = 20;
     text->func_002B1638("6");
     list->unknownSlot40(text);
@@ -903,21 +897,21 @@ void cFE3DStateOptions::func_002A7FD8()
 {
     cFE3DMenu* menu = Unknown7C[3].Unknown4;
     menu->Unknown154 = 0;
-    cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown60);
+    cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, D_00337C58->Unknown60);
     item->ID = 0;
     item->func_002B15E8(0xDE);
     item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     menu->unknownSlot40(item);
-    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown60);
+    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, D_00337C58->Unknown60);
     item->ID = 1;
     item->func_002B15E8(0xC6);
     item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     menu->unknownSlot40(item);
-    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown60);
+    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, D_00337C58->Unknown60);
     item->ID = 2;
     item->func_002B15E8(0xC7);
     item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -986,7 +980,7 @@ void cFE3DStateOptions::func_00276460()
     menu->Unknown110[5] = -1;
     for (int i = 0; i < 5; i++) {
         cFE3DWSingleLineText* item = new ("f3stopname", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
         item->func_002B4A80(D_003AE520);
         item->func_002B15E8(Unknown7C[i].Unknown0);
         item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
@@ -997,7 +991,7 @@ void cFE3DStateOptions::func_00276460()
 
         cFE3DWGroup* group = new ("f3stopwgrp", 0) cFE3DWGroup(this, 0);
         cFE3DWSingleLineText* title = new ("controller options title", 0x10)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(group), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, group, D_00337C58->Unknown5C);
         title->func_002B15E8(Unknown7C[i].Unknown0);
         t4Vector size;
         title->unknownSlot37(&size);

@@ -9,7 +9,7 @@
 
 class cFE3DWidget;
 class cFE3DMenu;
-struct tUnknown1F9E50;
+struct tOverlayRecord;
 
 // Base of the menu screens (27 slots; cListNode's two are 1 and 2). Size 0x54. Allocated children are
 // cFE3DWidget-derived and the group at 0x34 holds the 3D things the screen shows.
@@ -47,10 +47,15 @@ public:
     void func_00274278(float y, int titleId, int mask);
     void func_002742E8();
     void func_002718F0(int mask); // enables the menu entries whose ID bits are in the mask
+    void func_002719C0(int mask, cFE3DWidget* parent);
+    void func_002720F8(int titleId, int mask, int duration);
+    void func_00273F18(float y, int duration);
+    void func_00274108(cFE3DWidget* parent);
+    void func_002763F0(cFE3DWidget* widget);
     void func_00275468(cFE3DWidget* widget);
     int func_002754D8();
     void func_00275760(int id);
-    tUnknown1F9E50* func_002759C8(int index); // a picture
+    tOverlayRecord* func_002759C8(int index); // a picture
     cListNode* func_00271848(int id);
     int func_00271868(char bit);
     void func_00271888(char bit);

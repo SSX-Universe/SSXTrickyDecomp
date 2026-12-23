@@ -215,7 +215,8 @@ public:
     /* 0x328 */ int Unknown328; // another
     /* 0x32C */ int Unknown32C;
     /* 0x330 */ int Unknown330;
-    /* 0x334 */ char Unknown334[8];
+    /* 0x334 */ int Unknown334; // the checksum of the 0x920 bytes, taken with this word zero
+    /* 0x338 */ char Unknown338[4];
     /* 0x33C */ tRaceLoadMode Modes[15];
     /* 0x918 */ int Unknown918; // an index into Entries, -1 for none
     /* 0x91C */ int Unknown91C;
@@ -351,9 +352,6 @@ public:
     void func_001637F8();
     void func_00163AB0();
     int func_00166550(int id);
-    char* func_00164968(int id, const char* name);
-    int func_0016B860(int track);
-    int func_0016B8E0(int track);
     void func_00114F70();
     void func_001617A0();
     void func_00161B40();

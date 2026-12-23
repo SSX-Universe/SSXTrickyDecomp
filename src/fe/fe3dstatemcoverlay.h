@@ -108,7 +108,7 @@ public:
     cFE3DIconText(cFE3DState* state, cFE3DWidget* parent, int font)
         : cFE3DIconEntry(state, parent)
     {
-        func_002B32A8(new ("f3icnTXTntry", 0) cFE3DWSingleLineText(state, reinterpret_cast<int>(parent), font));
+        func_002B32A8(new ("f3icnTXTntry", 0) cFE3DWSingleLineText(state, parent, font));
         Unknown110->func_002AD7E8(15.0f, 15.0f, 0.0f, 0.0f);
         func_002AD7E8(18.0f, 15.0f, 0.0f, 0.0f);
     }

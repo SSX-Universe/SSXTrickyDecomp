@@ -5,6 +5,7 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dwidgets.h"
 #include "fe/fe3dstate.h"
+#include "fe/fe3dstatemcoverlay.h"
 #include "main/memcard.h"
 #include "main/gamedata.h"
 
@@ -130,11 +131,6 @@ public:
     /* 0xC0 */ cFE3DWGroup* UnknownC0[3]; // the three groups of the screen (the first two are shown or hidden together)
 };
 
-// Descriptive name: the front end's option values of the table.
-inline tAIUnknownOptions* getOptions(tAIUnknownTable* table)
-{
-    return &table->Options;
-}
 // Descriptive name: stores the TV display format in the options.
 inline void setDisplayFormat(tAIUnknownTable* table, int format)
 {

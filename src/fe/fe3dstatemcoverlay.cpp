@@ -717,7 +717,7 @@ void cFEStateMCOverlay::func_00291E00(const unsigned short* text, int visible, i
     cFE3DWText* line = static_cast<cFE3DWText*>(Unknown2C78->List.getByIndex(0));
     line->func_002B0F18(text);
     line->func_002B4E60(0);
-    line->func_002B4CC0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->Unknown0C + 4.0f);
+    line->func_002B4CC0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->MaxCharHeight + 4.0f);
     line->unknownSlot37(&lineSize);
     Unknown2C78->unknownSlot37(&boxSize);
     boxPosition = Unknown2C78->Unknown80;
@@ -858,7 +858,7 @@ void cFEStateMCOverlay::func_00292638()
     t4Vector position(Unknown2C80->Unknown80);
     t4Vector size;
     Unknown2C80->unknownSlot37(&size);
-    Unknown2C80->func_002B4CC0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->Unknown0C + 4.0f);
+    Unknown2C80->func_002B4CC0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->MaxCharHeight + 4.0f);
     position.Vector.X = 320.0f - size.Vector.X * 0.5f;
     position.Vector.Y = textPosition.Vector.Y + height + 5.0f;
     cFE3DWText* prompt = Unknown2C80;
@@ -894,7 +894,7 @@ void cFEStateMCOverlay::func_00292810(const unsigned short* text)
     Unknown2C7C->func_002B4E60(0);
     Unknown2C7C->unknownSlot39();
     Unknown2C7C->unknownSlot4(1);
-    Unknown2C7C->func_002B4CC0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->Unknown0C + 4.0f);
+    Unknown2C7C->func_002B4CC0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->MaxCharHeight + 4.0f);
     if (mAction == 0) {
         func_002924D0(0);
     }
