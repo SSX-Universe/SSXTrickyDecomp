@@ -382,7 +382,9 @@ public:
     /* 0x000 */ int StateSize;
     /* 0x004 */ int StateMarker;
     /* 0x008 */ int SequenceIds[3];
-    /* 0x014 */ char Unknown014[0x10];
+    /* 0x014 */ int Unknown014;
+    /* 0x018 */ float Unknown018;
+    /* 0x01C */ char Unknown01C[8];
     /* 0x024 */ cBoarder* Unknown24; // the rider
     /* 0x028 */ tSkelSequenceList Layers[3];
 };
