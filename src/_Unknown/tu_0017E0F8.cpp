@@ -135,12 +135,12 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001811A0);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181470__Fi);
 #ifdef SKIP_ASM
+// 83.6%, see doc/problematic_functions.md
 cBxCamera* func_00181470(int id)
 {
     cAIUnknown730* game = D_00337C58->Unknown730;
     if (id < game->Unknown294) {
-        tGameView* view = &game->Views[id];
-        return view->Unknown10;
+        return game->Views[id].Unknown10;
     }
     return 0;
 }
