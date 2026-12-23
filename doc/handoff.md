@@ -65,7 +65,7 @@ Run everything from the repo root, in WSL:
    ```
 
    - It rebuilds and regenerates `MATCHING.md`.
-   - It fails on any DROP (a file lost matches) or LOST-MATCH (a function that matched stopped matching).
+   - It fails on any DROP (a file lost matches; those that moved to another file are listed as `moved` and don't count) or LOST-MATCH (a function that matched stopped matching).
    - It runs `tools/check_callees.py`, which fails when compiled code calls a symbol that nothing defines (a wrong class,
      argument type or name in a declaration). Give the callee its name with `tools/rename_symbol.py`, or fix the declaration.
    - It runs `tools/check_jumptables.py` and `tools/check_data.py`, which fail when a matching function has a wrong `case`

@@ -6,7 +6,7 @@
 #
 # 1. builds the per-function objects and regenerates MATCHING.md;
 # 2. compares it with the base commit's MATCHING.md (tools/funcs_lost.py): DROP = a file has fewer Matching
-#    functions, LOST-MATCH = a function was Matching and isn't now; names that vanished are listed so a rename
+#    functions, not counting those that match in another file now (by address), LOST-MATCH = a function was Matching and isn't now; names that vanished are listed so a rename
 #    can be checked by hand;
 # 3. checks that every function the compiled objects call exists (tools/check_callees.py), while they are complete,
 #    and that no function that matches has a wrong switch jump table (tools/check_jumptables.py) or a wrong value in its own
@@ -27,7 +27,7 @@ T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
 STATUS=0
 NOTE=
-git show "$BASE:MATCHING.md" > "$T/base.md" || exit 1
+git show "$BASE:MATCHING.md" > "$T/base.md" && git show "$BASE:config/us/symbol_addrs.txt" > "$T/base_symbols.txt" || exit 1
 configure() { ./configure.py -c "$@" >"$T/configure.log" 2>&1 || { tail -5 "$T/configure.log"; echo "FAIL: configure.py stopped"; exit 1; }; }
 configure --objects
 if grep -q "^warning: ee-gcc 2.9-991111b" "$T/configure.log"; then
@@ -57,7 +57,8 @@ head -1 "$T/report.log"
 sed -n '/without a row/,$p' "$T/report.log"        # listed only: the rows are written with the reports
 [ $STATUS = 0 ] || echo "FAIL: no matching report"
 LOST=0
-python3 tools/funcs_lost.py "$T/base.md" "$REPORT" > "$T/lost.txt" || LOST=1       # no pipe: it would hide a crash
+python3 tools/funcs_lost.py "$T/base.md" "$REPORT" "$T/base_symbols.txt" config/us/symbol_addrs.txt \
+    > "$T/lost.txt" || LOST=1       # no pipe: it would hide a crash
 cat "$T/lost.txt"
 CALLEES=0
 python3 tools/check_callees.py || CALLEES=1
