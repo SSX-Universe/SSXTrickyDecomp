@@ -361,8 +361,7 @@ public:
     }
 
     void func_002B1A68();
-    // 49%, see doc/problematic_functions.md
-    void func_002B4858(const tVec4F& value) { Unknown130 = value; }
+    void func_002B4858(tVec4F value) { Unknown130 = value; }
     tVec4F* func_002B48A8() { return &Unknown130; }
 
     /* 0x130 */ tVec4F Unknown130;

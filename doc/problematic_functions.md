@@ -115,7 +115,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_0021C6D0__8cBXAudio` | `sound/bxaudio` | 98.7% | Retail loads `Unknown6E80` into `v0`, stores `Unknown6E8C = 0` and then reads `0x58A8(v0)` before the other three stores; ours hoists `Unknown6E80 = 0` ahead of the `0x58A8` read (the load is `lw v1` and kept in a register). | The four stores in three different orders; all give the same instructions. |
 | `func_0021DCE0__8cBXAudioP8cBoarder` | `sound/bxaudio` | 99.6% | Retail loads `Unknown3844` into `v1` after `MONITOR_Create` (ours `v0`). Otherwise identical (the `D_0039ECF0` diff is the callback pointer-to-member in `.rodata`). | `Unknown6E88`/`Unknown6E8C` store order (fixed), `if (Unknown3844)`. |
 | `func_00149348__C14cCamAnimPlayerR8t3Vector`, `func_00149380__C14cCamAnimPlayerR8t4Vector` | `object/railmannode` | 71.2%, 49.3% | Retail adds 0x1C to `this` first and then runs `cCamAnimFrame::getAngles`/`getPosition`'s inline body on that pointer (reads at 0x58, 0x4C): they are inlined accessors of `cCamAnimFrame`, which `keyframeanim.cpp` defines out of line. `getFocalLength` matches because it is a single load. Ours folds 0x1C into the displacement. | Writing the body on `Frame.Vals[...]`; a `const cCamAnimFrame* frame = &Frame` local matched both but is a temporary only to steer codegen (banned). Fix: make the three accessors inline in `keyframeanim.h` (with `#pragma interface`/`implementation`) and call them from the player. |
-| `func_002B4858__18cFE3DWColouredTextRC6tVec4F`, `unknownSlot9__10cFE3DWTextRC6tVec4F` | `fe/fe3dwidgets` | 49%, 62% | Retail copies the `tVec4F` through a 16-byte stack temporary (`ldl/ldr/sdl/sdr` to sp, then to the member) before the final store; the plain `member = value` copies directly. In slot 9 the first copy (`Unknown60 = value`) is direct and the second (`Unknown168 = <Unknown60>`) goes through the temporary, which looks like a by-value getter inlined from a base class. | `Unknown130 = value;`, `Unknown168 = Unknown60;`. Lead (not tried, needs a by-value `tVec4F` getter in `cFE3DThing`, which this worker may not edit). |
 | `func_0011DA40__8cBoarder` | `ai/boarder` | 94.3% | retail builds the replay test as a value (slti into v1), ours branches with beqzl | negated and, bool local (79.4%), early return (70.2%), one bool expression (89.5%), nested ternary |
 | `func_0011F118__8cBoarder` | `ai/boarder` | 97.3% | position of one div.s against a nop | - |
 | `func_0011D038__8cBoarderii` | `ai/boarder` | 88.5% | not analysed | - |
@@ -136,9 +135,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `__13cUVScrollNodeiiP15tInstanceRecordP17tMakeUVScrollData` | `object/railmannode` | 97.5% | The order of three member stores and which registers hold the constants 1 and 30. | One form. |
 | `__12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData` | `object/railmannode` | 88.9% | Float-to-int stores through `swc1` (twice; known gap); retail keeps `StateUnknown10` (0.0) in `$f20` across the `BXrand` call, ours reloads it; the final `StartId == -2.0f` test is a `bc1t` branch in ours. | One form. |
 | `func_002B99F8__7CStringR7CStringb` | `_Unknown/tu_002B7F58` | 89.2% | our loop keeps `sp+0x20` in a register, retail does not; probably a `goto` retry in the original (lead only) | while, do-while, continue, break, tail recursion |
-| `unknownSlot37__10cFE3DWListP8t4Vector` | `_Unknown/tu_002B51D8` | 97.5% | callee name `func_0026EFD8`; Unknown150 in v0 instead of v1 | reference to Unknown170 in five places, five orders for the zeroing |
 | `unknownSlot11__18cFE3DWColouredText` | `fe/fe3dwidgets` | 95.5% | as unknownSlot11 of cFE3DWSingleLineText | - |
-| `unknownSlot9__10cFE3DWTextRC6tVec4F` | `fe/fe3dwidgets` | 62.0% | was there before; not worked on | - |
 | `func_002BB4F0` | `lib/spch/spchbank` | 84.2% | register use and instruction order | SSX 3 body; the queue check in an inline of its own: 79.9% |
 | `func_002BBA80` | `lib/spch/spchevnt` | 92.1% | SSX 3 leaves through a `goto`; do/while(0) is worse (85%) | SSX 3 body |
 | `func_002BC5E0` | `lib/spch/spchevnt` | 90.4% | SSX 3 leaves through a `goto` | SSX 3 body |
@@ -166,7 +163,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_002049B0__FP14tUnknown204638fi` | `_Unknown/tu_00203E98` | 89.4% | As `func_00204810__FP14tUnknown204638f`, and the tag pointer and the run total swap a3 and a4. Three instructions short. | One form. |
 | `func_00204B80__FP14tUnknown204638f` | `_Unknown/tu_00203E98` | 95.6% | Retail reloads the skipped count (`lw 8(a2)`) inside the loop; ours loads it once before. The run count and it swap t4 and t5. | The empty loop is real (retail has it too). |
 | `unknownSlot11__9cFE3DIcon` | `fe/fe3dwidgets` | 99.5% | Only the load order of the four float arguments of `func_001FC178`: retail loads f12, f13, f14, f15, ours f15 first. | One form. |
-| `unknownSlot37__15cFE3DWNameEntryP8t4Vector` | `fe/fe3dwidgets` | 92.7% | Same instructions; ours loads `D_00348468` early into a register of its own, retail loads it just before `Unknown118`. | One form. |
 | `unknownSlot11__20cFE3DWSingleLineText` | `fe/fe3dwidgets` | 92.9% | Same calls; retail loads the text before the font and the y coordinate last, ours the y coordinate first. | One form. |
 | `func_00240C78__Fiiii` | `_Unknown/tu_002400F8` | 99.1% | One operand: retail computes `dst` as `src + 0x10`, ours as `buf + 0x10` (the same value in another register). | SSX 3's PackChainCntBlocks; `src` or `dst` declared first, `dst`/`hdr` taken from `src` (88%), `hdr` first (95%), all orders of the cnt case's four updates. |
 | `func_0023BF18__FiPvi` | `_Unknown/tu_0023B520` | 72.7% | Loop form: retail keeps a 99..0 counter and two pointers (+0x8, +0x18); ours one pointer against an end address. Retail also stores Handle = 0 twice. | indexed (71.7%), reference, pointer with up and down counters (69.3%), Handle cleared twice, four store orders |
@@ -411,23 +407,24 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `unknownSlot8__11cFE3DWidget` | `_Unknown/tu_002AD250` | 78.8% | retail tests Unknown30 once and assigns from/to in both arms; its frame is 0xA0 | clamp in a helper or in place |
 | `func_002AE098__11cFE3DWEntryii` | `fe/fe3dwidgets` | 98.0% | not narrowed down | - |
 | `func_002AE230__11cFE3DWEntryii` | `fe/fe3dwidgets` | 98.0% | not narrowed down | - |
-| `unknownSlot11__16cFE3DProgressBar` | `fe/fe3dwidgets` | 95.5% | on the old base only the text's place in the font calls: check again | - |
+| `unknownSlot11__16cFE3DProgressBar` | `fe/fe3dwidgets` | 95.4% | div.s in delay slot (three); retail also shares the tail of the case 2 call with 0 and 1 | 12 orders of position and size |
 | `unknownSlot36__11cFE3DWEntryP8t3VectorT1` | `fe/fe3dwidgets` | 98.9% | float register choice only | 16 forms (min and max helpers, order of the starting corners) |
 | `unknownSlot28__15cFE3DWNameEntryPCi` | `fe/fe3dwidgets` | 97.3% | s0/s1 swapped; v1/a0 in the up and down branches | 7 forms (local or member for the new selection) |
-| `unknownSlot11__18cFE3DScrollingText` | `fe/fe3dwidgets` | 99.1% | as above | - |
+| `unknownSlot11__18cFE3DScrollingText` | `fe/fe3dwidgets` | 98.2% | order of two float loads; the text argument is set one instruction early | - |
 | `unknownSlot37__11cFE3DWEntryP8t4Vector` | `fe/fe3dwidgets` | 91.7% | the saves in the prologue, and which local is loaded back | - |
 | `unknownSlot39__11cFE3DWEntry` | `fe/fe3dwidgets` | 96.3% | retail builds the second size in a temporary of its own (the frame is 0x10 larger) and doesn't keep an address in $s1 | - |
+| `unknownSlot11__15cFE3DWNameEntry` | `fe/fe3dwidgets` | 98.0% | the text argument of `func_0019D770` is set before the scale | - |
 | `unknownSlot44__10cFE3DWList` | `_Unknown/tu_002B51D8` | 99.5% | order of the 0x148 and 0x70 stores; v0/v1 swapped | - |
 | `func_002B5668__10cFE3DWListP11cFE3DWidgetT1i` | `_Unknown/tu_002B51D8` | 98.3% | retail has `xori v0,v0,1; bnez`, ours tests directly | - |
 | `func_002B5958__10cFE3DWList` | `_Unknown/tu_002B51D8` | 95.8% | register use and instruction order; not narrowed down | - |
-| `func_002BA290__15cPS2VideoPlayerP5tMpegPUc` | `_Unknown/tu_002B9FD8` | 85.1% | register use; the best form (96.8%) needs a dead first load | - |
-| `_$_15cPS2VideoPlayer` | `_Unknown/tu_002B9FD8` | 95.5% | the place of one store | - |
+| `func_002BA290__15cPS2VideoPlayerP5tMpegPUc` | `_Unknown/tu_002B9FD8` | 85.1% | register use and instruction order | a form with a dead first load gives 96.8, not kept |
+| `_$_15cPS2VideoPlayer` | `_Unknown/tu_002B9FD8` | 95.5% | register use; not narrowed down | - |
 | `SPCH_Init` | `lib/spch/spchinit` | 90.5% | the delay slot of the short copy loop is not filled; `lui` register order | SSX 3 body |
 | `SPCH_InitBankMem` | `lib/spch/spchbank` | 74.3% | short loop delay slots | SSX 3 body |
 | `SPCH_AddBank` | `lib/spch/spchbank` | 84.2% | register use and instruction order; not narrowed down | plain early returns (kept); an inline: 79.9% |
 | `iSPCH_AddEvent` | `lib/spch/spchevnt` | 92.1% | SSX 3 leaves through a `goto` | SSX 3 body; do/while(0) is worse (85%) |
 | `SPCH_Choose` | `lib/spch/spchevnt` | 90.4% | SSX 3 leaves through a `goto` | SSX 3 body |
-| `CDeci2CopyDataDriver__DeciHandler` | `_Unknown/tu_002B71D0` | 90.3% | Unknown08 is loaded again; it is used only by the callback, so it isn't volatile | each member tested for volatile |
+| `CDeci2CopyDataDriver__DeciHandler` | `_Unknown/tu_002B71D0` | 90.3% | retail loads Unknown08 again before the call; only the handler uses it, so it is not volatile | each member tested for volatile |
 | `func_00276460__17cFEStateMCOverlay` | `fe/fe3dstatemcoverlay` | 99.5% | scheduling of a few stores | statement orders, setters |
 | `func_001D3AD0__17cFEStateMCOverlay` | `fe/fe3dstatemcoverlay` | 89.5% | retail loads D_0032EA8C to a4 and copies it to a2 | 13 forms of the block pointer; int member gave +3 (92.4) |
 | `func_00291E00__17cFEStateMCOverlayPCUsii` | `fe/fe3dstatemcoverlay` | 97.3% | see the diff | - |

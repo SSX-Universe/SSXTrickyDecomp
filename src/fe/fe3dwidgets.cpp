@@ -208,6 +208,17 @@ void cFE3DWEntry::func_002AE230(int icon, int text)
 }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive name: moves a widget to a place, through its slot 13. Retail has it in line here and in cFE3DWEntry's slot 39;
+// cFE3DThing::func_002ACB20 does the same but is called.
+inline void moveWidget(cFE3DWidget* widget, const t4Vector& place)
+{
+    t4Vector offset = place - widget->Unknown80;
+    offset.w() = 1.0f;
+    widget->unknownSlot13(offset);
+}
+#endif
+
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE3C0__16cFE3DProgressBar);
 #ifdef SKIP_ASM
 // Shows the two arrow widgets at the ends of the bar, each only while the value can still move that way.
@@ -239,9 +250,7 @@ void cFE3DProgressBar::func_002AE3C0()
                 place.Vector.X = x - size.Vector.X * 0.5f;
                 place.Vector.Y -= size.Vector.Y + 5.0f;
             }
-            t4Vector offset = place - Unknown188->Unknown80;
-            offset.Vector.W = 1.0f;
-            Unknown188->unknownSlot13(offset);
+            moveWidget(Unknown188, place);
         }
     }
     if (Unknown18C) {
@@ -265,9 +274,7 @@ void cFE3DProgressBar::func_002AE3C0()
                 place.Vector.X = x - size.Vector.X * 0.5f;
                 place.Vector.Y += Unknown100.Vector.Y + 5.0f;
             }
-            t4Vector offset = place - Unknown18C->Unknown80;
-            offset.Vector.W = 1.0f;
-            Unknown18C->unknownSlot13(offset);
+            moveWidget(Unknown18C, place);
         }
     }
 }
@@ -642,59 +649,58 @@ void cFE3DWEntry::unknownSlot36(t3Vector* min, t3Vector* max)
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__11cFE3DWEntryP8t4Vector);
 #ifdef SKIP_ASM
-// 91.7%, see doc/problematic_functions.md
 // The size of the entry: its first widget (or the size given for it), the gap and the second widget.
 void cFE3DWEntry::unknownSlot37(t4Vector* out)
 {
     t4Vector size;
-    out->Vector.X = out->Vector.Y = out->Vector.Z = 0;
+    out->x() = out->y() = out->z() = 0;
     Unknown110->unknownSlot37(&size);
-    if (size.Vector.X < Unknown120.Vector.X) {
+    if (Unknown120.Vector.X > size.Vector.X) {
         size.Vector.X = Unknown120.Vector.X;
     }
-    if (size.Vector.Y < Unknown120.Vector.Y) {
+    if (Unknown120.Vector.Y > size.Vector.Y) {
         size.Vector.Y = Unknown120.Vector.Y;
     }
     if (Unknown120.Vector.X == 0) {
         if ((Unknown11C >> 1) & 1) {
-            out->Vector.X = size.Vector.X;
+            out->x() = size.Vector.X;
         } else if (!(Unknown11C & 3)) {
-            out->Vector.X = size.Vector.X * 0.5f;
+            out->x() = size.Vector.X * 0.5f;
         }
     } else {
-        out->Vector.X = Unknown120.Vector.X;
+        out->x() = Unknown120.Vector.X;
     }
     if (Unknown120.Vector.Y == 0) {
         if ((Unknown11C >> 2) & 1) {
-            out->Vector.Y = size.Vector.Y;
+            out->y() = size.Vector.Y;
         } else if (!(Unknown11C & 0xC)) {
-            out->Vector.Y = size.Vector.Y * 0.5f;
+            out->y() = size.Vector.Y * 0.5f;
         }
     } else {
-        out->Vector.Y = Unknown120.Vector.Y;
+        out->y() = Unknown120.Vector.Y;
     }
-    out->Vector.X += Unknown118;
+    out->x() += Unknown118;
     if (Unknown114) {
         t4Vector other;
         Unknown114->unknownSlot37(&other);
         if (Unknown140.Vector.X == 0) {
             if ((Unknown130 >> 1) & 1) {
-                out->Vector.X += other.Vector.X;
+                out->x() += other.Vector.X;
             } else if (!(Unknown130 & 3)) {
-                out->Vector.X += other.Vector.X * 0.5f;
+                out->x() += other.Vector.X * 0.5f;
             }
         } else {
-            out->Vector.X += Unknown140.Vector.X;
+            out->x() += Unknown140.Vector.X;
         }
         if (Unknown140.Vector.Y == 0) {
             if ((Unknown130 >> 2) & 1) {
-                out->Vector.Y = other.Vector.Y < out->Vector.Y ? out->Vector.Y : other.Vector.Y;
+                out->y() = other.Vector.Y < out->y() ? out->y() : other.Vector.Y;
             } else if (!(Unknown130 & 0xC)) {
                 float half = other.Vector.Y * 0.5f;
-                out->Vector.Y = half < out->Vector.Y ? out->Vector.Y : half;
+                out->y() = half < out->y() ? out->y() : half;
             }
         } else {
-            out->Vector.Y = Unknown140.Vector.Y < out->Vector.Y ? out->Vector.Y : Unknown140.Vector.Y;
+            out->y() = Unknown140.Vector.Y < out->y() ? out->y() : Unknown140.Vector.Y;
         }
     }
 }
@@ -702,7 +708,6 @@ void cFE3DWEntry::unknownSlot37(t4Vector* out)
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__11cFE3DWEntry);
 #ifdef SKIP_ASM
-// 96.3%, see doc/problematic_functions.md
 // Lays out the two widgets: each goes to the left, right or middle and the top, bottom or middle of its box.
 void cFE3DWEntry::unknownSlot39()
 {
@@ -712,59 +717,51 @@ void cFE3DWEntry::unknownSlot39()
     Unknown110->unknownSlot39();
     Unknown110->unknownSlot37(&size);
     if ((Unknown11C >> 1) & 1) {
-        target.Vector.X = position.Vector.X;
+        target.x() = position.Vector.X;
     } else if (Unknown11C & 1) {
-        target.Vector.X = position.Vector.X + Unknown120.Vector.X - size.Vector.X;
+        target.x() = position.Vector.X + Unknown120.Vector.X - size.Vector.X;
     } else {
-        target.Vector.X = position.Vector.X + (Unknown120.Vector.X - size.Vector.X) * 0.5f;
+        target.x() = position.Vector.X + (Unknown120.Vector.X - size.Vector.X) * 0.5f;
     }
     if ((Unknown11C >> 2) & 1) {
-        target.Vector.Y = position.Vector.Y;
+        target.y() = position.Vector.Y;
     } else if ((Unknown11C >> 3) & 1) {
-        target.Vector.Y = position.Vector.Y + Unknown120.Vector.Y - size.Vector.Y;
+        target.y() = position.Vector.Y + Unknown120.Vector.Y - size.Vector.Y;
     } else {
-        target.Vector.Y = position.Vector.Y + (Unknown120.Vector.Y - size.Vector.Y) * 0.5f;
+        target.y() = position.Vector.Y + (Unknown120.Vector.Y - size.Vector.Y) * 0.5f;
     }
-    target.Vector.Z = position.Vector.Z;
-    {
-        t4Vector offset = target - Unknown110->Unknown80;
-        offset.Vector.W = 1.0f;
-        Unknown110->unknownSlot13(offset);
-    }
+    target.z() = position.Vector.Z;
+    moveWidget(Unknown110, target);
     if (Unknown114) {
         Unknown114->unknownSlot39();
         if (Unknown120.Vector.X == 0) {
             if ((Unknown11C >> 1) & 1) {
-                position.Vector.X += size.Vector.X;
+                position.x() += size.Vector.X;
             } else if ((Unknown11C & 3) == 0) {
-                position.Vector.X += size.Vector.X * 0.5f;
+                position.x() += size.Vector.X * 0.5f;
             }
         } else {
-            position.Vector.X += Unknown120.Vector.X;
+            position.x() += Unknown120.Vector.X;
         }
-        position.Vector.X += Unknown118;
+        position.x() += Unknown118;
         t4Vector other;
         Unknown114->unknownSlot37(&other);
         if ((Unknown130 >> 1) & 1) {
-            target.Vector.X = position.Vector.X;
+            target.x() = position.Vector.X;
         } else if (Unknown130 & 1) {
-            target.Vector.X = position.Vector.X + Unknown140.Vector.X - other.Vector.X;
+            target.x() = position.Vector.X + Unknown140.Vector.X - other.Vector.X;
         } else {
-            target.Vector.X = position.Vector.X + (Unknown140.Vector.X - other.Vector.X) * 0.5f;
+            target.x() = position.Vector.X + (Unknown140.Vector.X - other.Vector.X) * 0.5f;
         }
         if ((Unknown130 >> 2) & 1) {
-            target.Vector.Y = position.Vector.Y;
+            target.y() = position.Vector.Y;
         } else if ((Unknown130 >> 3) & 1) {
-            target.Vector.Y = position.Vector.Y + Unknown140.Vector.Y - other.Vector.Y;
+            target.y() = position.Vector.Y + Unknown140.Vector.Y - other.Vector.Y;
         } else {
-            target.Vector.Y = position.Vector.Y + (Unknown140.Vector.Y - other.Vector.Y) * 0.5f;
+            target.y() = position.Vector.Y + (Unknown140.Vector.Y - other.Vector.Y) * 0.5f;
         }
-        target.Vector.Z = position.Vector.Z;
-        {
-            t4Vector offset = target - Unknown114->Unknown80;
-            offset.Vector.W = 1.0f;
-            Unknown114->unknownSlot13(offset);
-        }
+        target.z() = position.Vector.Z;
+        moveWidget(Unknown114, target);
     }
 }
 #endif
@@ -923,14 +920,13 @@ void cFE3DWNameEntry::func_002B0428(char value)
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__15cFE3DWNameEntryP8t4Vector);
 #ifdef SKIP_ASM
-// 92.7%, see doc/problematic_functions.md
 // The size of the grid of 42 characters.
 void cFE3DWNameEntry::unknownSlot37(t4Vector* out)
 {
     int columns = Unknown114;
     int rows = (columns + 41) / columns;
-    out->Vector.X = columns * D_00348464 * Unknown118 - D_00348464 * 0.5f * Unknown118;
-    out->Vector.Y = rows * D_00348468 * Unknown118;
+    out->x() = columns * D_00348464 * Unknown118 - D_00348464 * 0.5f * Unknown118;
+    out->y() = rows * D_00348468 * Unknown118;
 }
 #endif
 
@@ -2286,7 +2282,7 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot25__18cFE3DWColouredText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__18cFE3DWColouredText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4858__18cFE3DWColouredTextRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B4858__18cFE3DWColouredTextG6tVec4F);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B48A8__18cFE3DWColouredText);
 
@@ -2341,6 +2337,15 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4CC8__10cFE3DWTextf);
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4CD8__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot13__10cFE3DWTextRC8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DWText::unknownSlot13(const t4Vector& value)
+{
+    t4Vector offset = value;
+    offset.Vector.W = 0;
+    Unknown80 += offset;
+    Unknown12C.func_00196070(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot38__10cFE3DWTextRC8t4Vector);
 #ifdef SKIP_ASM
@@ -2367,11 +2372,10 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE8__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__10cFE3DWTextRC6tVec4F);
 #ifdef SKIP_ASM
-// 62.0%, see doc/problematic_functions.md
 void cFE3DWText::unknownSlot9(const tVec4F& value)
 {
     Unknown60 = value;
-    Unknown12C.Unknown3C = Unknown60;
+    Unknown12C.Unknown3C = tVec4F(Unknown60);
 }
 #endif
 

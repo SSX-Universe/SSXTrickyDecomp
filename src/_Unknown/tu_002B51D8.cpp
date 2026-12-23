@@ -337,12 +337,11 @@ void cFE3DWList::unknownSlot36(t3Vector* min, t3Vector* max)
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot37__10cFE3DWListP8t4Vector);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
 void cFE3DWList::unknownSlot37(t4Vector* out)
 {
-    out->Vector.X = 0;
-    out->Vector.Y = 0;
-    out->Vector.Z = 0;
+    out->x() = 0;
+    out->y() = 0;
+    out->z() = 0;
     switch (Unknown190) {
     case 2: {
         cFE3DWidget* widget = Unknown140;
@@ -371,9 +370,9 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
         break;
     case 4: {
         if (Unknown150 == 0) {
-            out->Vector.Y = Unknown170.Vector.Y;
+            out->y() = Unknown170.Vector.Y;
         } else {
-            out->Vector.X = Unknown170.Vector.X;
+            out->x() = Unknown170.Vector.X;
         }
         cListNode* node = Unknown198;
         for (int i = 0; i < Unknown1A0; i++) {
@@ -383,22 +382,22 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
                 widget->unknownSlot37(&size);
                 if (Unknown150 == 0) {
                     if (Unknown170.Vector.X != 0) {
-                        out->Vector.X += Unknown170.Vector.X + Unknown15C;
+                        out->x() += Unknown170.Vector.X + Unknown15C;
                     } else {
-                        out->Vector.X += size.Vector.X + Unknown15C;
+                        out->x() += size.Vector.X + Unknown15C;
                     }
-                    if (size.Vector.Y > out->Vector.Y) {
-                        out->Vector.Y = size.Vector.Y;
+                    if (size.Vector.Y > out->y()) {
+                        out->y() = size.Vector.Y;
                     }
                 } else {
-                    if (size.Vector.X > out->Vector.X) {
-                        out->Vector.X = size.Vector.X;
+                    if (size.Vector.X > out->x()) {
+                        out->x() = size.Vector.X;
                     }
                     const t4Vector& limit = Unknown170;
                     if (limit.Vector.Y != 0) {
-                        out->Vector.Y += limit.Vector.Y + Unknown15C;
+                        out->y() += limit.Vector.Y + Unknown15C;
                     } else {
-                        out->Vector.Y += size.Vector.Y + Unknown15C;
+                        out->y() += size.Vector.Y + Unknown15C;
                     }
                 }
             } else {
@@ -410,9 +409,9 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
             }
         }
         if (Unknown150 == 0) {
-            out->Vector.X -= Unknown15C;
+            out->x() -= Unknown15C;
         } else {
-            out->Vector.Y -= Unknown15C;
+            out->y() -= Unknown15C;
         }
         break;
     }
