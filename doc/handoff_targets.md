@@ -9,16 +9,30 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | Tricky unit | Function | Size | SSX 3 unit |
 |---|---|---|---|
 
-## 2. Small not-started functions in named files (546)
+## 2. Small not-started functions in named files (753)
 
 0x30 bytes or less (12 instructions). Mostly getters, setters, wrappers, empty virtuals and inline copies.
 
 | Unit | Function | Size |
 |---|---|---|
+| `ai/aistate` | `func_00114BA8` | 0x10 |
+| `ai/aistate` | `func_00114BB8` | 0x10 |
+| `ai/aistate` | `func_00114BC8` | 0x18 |
+| `ai/aistate` | `func_00114BE0` | 0x8 |
+| `ai/aistate` | `func_00114BE8` | 0x8 |
+| `ai/aistate` | `func_00114BF0` | 0x8 |
+| `ai/aistate` | `func_00114BF8` | 0x8 |
+| `ai/aiworld` | `func_00115DB8__FP8cAIWorld` | 0x8 |
+| `ai/aiworld` | `func_00115DC0__FP8cAIWorld` | 0x28 |
+| `ai/aiworld` | `func_00115DE8__FP8cAIWorld` | 0x8 |
 | `ai/boarder` | `_$_14cAIUnknown57B0` | 0x1c |
 | `ai/boarder` | `_$_14cAIUnknown5820` | 0x1c |
-| `_Unknown/tu_0017B748` | `_$_14cUnknown1CAEF8` | 0x1c |
-| `_Unknown/tu_0017B748` | `_$_14cUnknown1F8C98` | 0x1c |
+| `ai/boarderrender` | `__ml__C6t3vectRC6t3vect` | 0x30 |
+| `ai/boarderrender` | `func_00137098` | 0x8 |
+| `ai/boarderrender` | `func_001370A0` | 0x8 |
+| `ai/boarderrender` | `func_001370C8` | 0x10 |
+| `ai/boarderrender` | `func_001370D8` | 0x2c |
+| `ai/boarderrender` | `func_00137170` | 0x2c |
 | `bx/appman` | `func_0017CBA0` | 0x24 |
 | `bx/blockman` | `func_0023D448` | 0xc |
 | `bx/bxobjnode` | `_GLOBAL_$I$gBucketMan` | 0xc |
@@ -45,6 +59,9 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `bx/bxobjnode` | `update__14cBxSortObjNode` | 0x8 |
 | `bx/bxobjnode` | `update__14cBxTypeObjNode` | 0x8 |
 | `bx/bxobjnode` | `writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame` | 0x8 |
+| `camera/camcontrol` | `func_00178F20` | 0xc |
+| `camera/camcontrol` | `func_00178F30` | 0xc |
+| `camera/camcontrol` | `func_00178F40` | 0xc |
 | `fe/fe3danim` | `_$_13cFE3DGeometry` | 0x14 |
 | `fe/fe3danim` | `_$_15cFE3DAnimRotate` | 0x14 |
 | `fe/fe3danim` | `_$_18cFE3DAnimTranslate` | 0x14 |
@@ -64,6 +81,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3danim` | `func_0026C988__9cFE3DAnimf` | 0x8 |
 | `fe/fe3danim` | `func_0026C990__9cFE3DAnim` | 0x8 |
 | `fe/fe3danim` | `func_0026C998__9cFE3DAnimf` | 0x8 |
+| `fe/fe3danim` | `func_0026CD98` | 0x2c |
 | `fe/fe3danim` | `unknownSlot28__11cFE3DCamera` | 0x8 |
 | `fe/fe3danim` | `unknownSlot28__19cFE3DCameraScripted` | 0x8 |
 | `fe/fe3dcharacter` | `func_002670E0__14cFE3DCharacteri` | 0x8 |
@@ -72,6 +90,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dcharacter` | `func_00267E40__14cFE3DCharacteri` | 0x8 |
 | `fe/fe3dcharacter` | `func_00267E48__14cFE3DCharacter` | 0x8 |
 | `fe/fe3dcharacter` | `func_00267EA0` | 0x24 |
+| `fe/fe3dcharacter` | `func_00267F08` | 0xc |
 | `fe/fe3dmenu` | `_$_22cListFE3DWMenuFormatOp` | 0x8 |
 | `fe/fe3dmenu` | `func_0026F678__9cFE3DMenui` | 0x8 |
 | `fe/fe3dmenu` | `func_0026F680__9cFE3DMenu` | 0x8 |
@@ -109,10 +128,12 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dmenu` | `func_0026F990__9cFE3DMenui` | 0x1c |
 | `fe/fe3dmenu` | `func_0026F9B0__9cFE3DMenuic` | 0xc |
 | `fe/fe3dmenu` | `func_0026F9C0__9cFE3DMenui` | 0xc |
+| `fe/fe3dmenu` | `func_0026FA70` | 0x2c |
 | `fe/fe3dmenu` | `unknownSlot18__9cFE3DMenu` | 0x8 |
 | `fe/fe3dscene` | `_$_10cFE3DScene` | 0x14 |
 | `fe/fe3dscene` | `func_00265C10__5cFE3Dic` | 0x10 |
 | `fe/fe3dscene` | `func_00265C28__5cFE3D` | 0x24 |
+| `fe/fe3dscene` | `func_00265E28` | 0x24 |
 | `fe/fe3dstate` | `func_00275E30` | 0x8 |
 | `fe/fe3dstate` | `func_002761C0` | 0x2c |
 | `fe/fe3dstate` | `func_002762E0__11cFE3DWGroupP9cListNode` | 0x8 |
@@ -151,6 +172,17 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dstate` | `func_00276498__10cFE3DStatei` | 0x8 |
 | `fe/fe3dstate` | `func_002764A0__10cFE3DState` | 0x8 |
 | `fe/fe3dstate` | `func_002764A8__10cFE3DState` | 0xc |
+| `fe/fe3dstate` | `func_002764B8` | 0x10 |
+| `fe/fe3dstate` | `func_002764C8` | 0x10 |
+| `fe/fe3dstate` | `func_002764D8` | 0x8 |
+| `fe/fe3dstate` | `func_00276530` | 0x8 |
+| `fe/fe3dstate` | `func_00276538` | 0x8 |
+| `fe/fe3dstate` | `func_00276540` | 0x8 |
+| `fe/fe3dstate` | `func_00276548` | 0x8 |
+| `fe/fe3dstate` | `func_00276550` | 0x8 |
+| `fe/fe3dstate` | `func_00276558` | 0x8 |
+| `fe/fe3dstate` | `func_00276560` | 0x8 |
+| `fe/fe3dstate` | `func_00276568` | 0x24 |
 | `fe/fe3dstates_character` | `func_0028E000` | 0x8 |
 | `fe/fe3dstates_character` | `func_0028E008` | 0x8 |
 | `fe/fe3dstates_character` | `func_0028E010` | 0x8 |
@@ -159,6 +191,9 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dstates_character` | `func_0028E090` | 0x8 |
 | `fe/fe3dstates_character` | `func_0028E098` | 0x8 |
 | `fe/fe3dstates_character` | `func_0028E0A0` | 0x14 |
+| `fe/fe3dstates_character` | `func_0028E638` | 0x8 |
+| `fe/fe3dstates_character` | `func_0028E9C8` | 0x2c |
+| `fe/fe3dstates_character` | `func_0028EAE8` | 0x8 |
 | `fe/fe3dstates_options` | `_$_17cFE3DStateOptions` | 0x14 |
 | `fe/fe3dstates_options` | `func_002AABC0` | 0x8 |
 | `fe/fe3dstates_options` | `func_002AABC8` | 0x8 |
@@ -204,6 +239,9 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dstates_title` | `func_0029D730` | 0x8 |
 | `fe/fe3dstates_title` | `func_0029D738` | 0x8 |
 | `fe/fe3dstates_title` | `func_0029D740` | 0x14 |
+| `fe/fe3dstates_title` | `func_0029DCF8` | 0x8 |
+| `fe/fe3dstates_title` | `func_0029E088` | 0x2c |
+| `fe/fe3dstates_title` | `func_0029E1A8` | 0x8 |
 | `fe/fe3dwidgets` | `_$_28cFE3DWBufferedSingleLineText` | 0x14 |
 | `fe/fe3dwidgets` | `func_002B26B0__18cFE3DScrollingTexti` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B26B8__18cFE3DScrollingTexti` | 0x8 |
@@ -278,19 +316,36 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `fe/fe3dwidgets` | `func_002B4CC0__10cFE3DWTextf` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4CC8__10cFE3DWTextf` | 0xc |
 | `fe/fe3dwidgets` | `func_002B4CD8__10cFE3DWText` | 0xc |
-| `fe/fe3dwidgets` | `func_002B4DE0__10cFE3DWTexti` | 0x8 |
+| `fe/fe3dwidgets` | `func_002B4DE0__10cFE3DWTextb` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4DE8__10cFE3DWText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4EA0__10cFE3DWText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4EA8__10cFE3DWTexti` | 0xc |
 | `fe/fe3dwidgets` | `func_002B4EB8__10cFE3DWText` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4EC0__10cFE3DWTextP5cFont` | 0x8 |
 | `fe/fe3dwidgets` | `func_002B4EC8__10cFE3DWText` | 0x8 |
+| `fe/fe3dwidgets` | `func_002B5130` | 0x1c |
+| `fe/fe3dwidgets` | `func_002B5150` | 0x18 |
+| `fe/fe3dwidgets` | `func_002B5168` | 0x14 |
+| `fe/fe3dwidgets` | `func_002B51C0` | 0x14 |
 | `fe/fe3dwidgets` | `unknownSlot19__9cFE3DIcon` | 0x8 |
 | `fe/fe3dwidgets` | `unknownSlot20__14cFE3DTiledIcon` | 0x8 |
 | `fe/fe3dwidgets` | `unknownSlot24__10cFE3DWText` | 0x8 |
 | `fe/fe3dwidgets` | `unknownSlot25__18cFE3DWColouredText` | 0x8 |
 | `fe/fe3dwidgets` | `unknownSlot26__15cFE3DWNameEntry` | 0x8 |
 | `fe/fe3dwidgets` | `unknownSlot39__18cFE3DWColouredText` | 0x28 |
+| `input/input` | `func_0017A358` | 0x10 |
+| `input/input` | `func_0017A368` | 0x10 |
+| `input/input` | `func_0017A378` | 0x8 |
+| `input/input` | `func_0017A380` | 0xc |
+| `input/input` | `func_0017A390` | 0xc |
+| `intersect/aifwddiff` | `__8cBxCache` | 0x24 |
+| `intersect/aifwddiff` | `func_002520A0` | 0x1c |
+| `intersect/aifwddiff` | `func_002520C0` | 0x8 |
+| `intersect/aifwddiff` | `func_00252118` | 0x8 |
+| `intersect/aifwddiff` | `func_00252120` | 0x8 |
+| `intersect/worldboarder` | `func_00257D50` | 0x2c |
+| `intersect/worldline` | `func_0025EC30` | 0x2c |
+| `intersect/worldsphere` | `func_00261608` | 0x2c |
 | `libgcc/_main` | `__main` | 0x20 |
 | `libgcc/_pure` | `cxxabi____pure_virtual` | 0x8 |
 | `libgcc/dp-bit` | `__make_dp` | 0x2c |
@@ -333,6 +388,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `main/courseresolve_common` | `func_00255548__16cAIUnknownRefMan` | 0xc |
 | `main/courseresolve_common` | `func_00255558__16cAIUnknownRefMan` | 0x8 |
 | `main/courseresolve_common` | `func_00255560__16cAIUnknownRefMan` | 0x8 |
+| `main/lessonman` | `_$_14cUnknown195FF0` | 0x1c |
 | `main/lessonman` | `func_0014EF00__10cLessonMan` | 0x10 |
 | `main/lessonman` | `func_0014EF10__10cLessonMan` | 0x8 |
 | `main/lessonman` | `func_0014EF18__10cLessonMan` | 0x10 |
@@ -340,16 +396,44 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `main/lessonman` | `func_0014EF38__10cLessonMan` | 0x28 |
 | `main/lessonman` | `func_0014EF60__10cLessonMan` | 0x8 |
 | `main/lessonman` | `func_0014EF68__10cLessonMan` | 0x8 |
+| `main/loadmodules` | `func_00250000` | 0x14 |
+| `main/loadmodules` | `func_002502E8` | 0x18 |
+| `main/loadmodules` | `func_00250300` | 0x24 |
 | `main/loadscreens` | `func_001844A0` | 0x24 |
+| `main/loadscreens` | `func_00184508` | 0x1c |
+| `main/loadscreens` | `func_00184528` | 0x10 |
+| `main/loadscreens` | `func_00184580` | 0x1c |
+| `object/counternode` | `func_0013B748` | 0x8 |
+| `object/counternode` | `func_0013B770` | 0x28 |
+| `object/counternode` | `func_0013B7B0` | 0x8 |
+| `object/counternode` | `func_0013B7B8` | 0x8 |
+| `object/counternode` | `func_0013B7D0` | 0x8 |
+| `object/counternode` | `func_0017DD98__15cControllerNode` | 0x8 |
 | `object/keyframeanim` | `getAngles__C13cCamAnimFrameR8t3Vector` | 0x30 |
 | `object/keyframeanim` | `getFrameMatrix__C14cMeshAnimFrame` | 0x8 |
-| `realcore/system/cmn/abortmsg` | `func_002CE3A8` | 0x10 |
-| `realcore/system/cmn/abortmsg` | `func_002CE3B8` | 0x8 |
+| `object/scriptnode` | `func_0013D5C8` | 0x8 |
+| `object/splinepathnode` | `_$_14cUnknown2514C0` | 0x1c |
+| `object/splinepathnode` | `func_001FB350` | 0x18 |
+| `path/aipath` | `func_00196930` | 0x8 |
+| `path/aipath` | `func_00196938` | 0x8 |
+| `path/pathsys` | `func_00197CF0` | 0x8 |
+| `path/pathsys` | `func_00197CF8` | 0x8 |
+| `path/pathsys` | `func_00197D00` | 0x30 |
+| `path/pathsys` | `func_00197D70` | 0x2c |
+| `render/bxps2ds` | `func_001C03B8` | 0x30 |
+| `render/fogman` | `func_001CAD28` | 0x10 |
+| `render/fogman` | `func_001CAD38` | 0x2c |
+| `render/fogman` | `func_001CAE48` | 0x2c |
 | `render/lightman` | `ClearChannel__9cLightMani` | 0x8 |
 | `render/lightman` | `CreateAmbient__9cLightManiRC5tARGBf` | 0x8 |
 | `render/lightman` | `LoadLight__9cLightManii` | 0x8 |
 | `render/lightman` | `SetChannel__9cLightManii` | 0x8 |
 | `render/lightman` | `func_001CE058` | 0x2c |
+| `render/lightman` | `func_001CE400` | 0xc |
+| `render/ps2bezierman` | `func_001DB898` | 0x8 |
+| `render/ps2bezierman` | `func_001DB8A0` | 0x8 |
+| `render/ps2bezierman` | `func_001DB8A8` | 0x8 |
+| `render/ps2bezierman` | `func_001DB8B0` | 0x8 |
 | `render/ps2graphicsman` | `ClearChannel__12cPS2LightMani` | 0x8 |
 | `render/ps2graphicsman` | `CreateDirectional__12cPS2LightManiRC5tARGBRC8t3Vectorf` | 0x8 |
 | `render/ps2graphicsman` | `CreateLights__12cPS2LightManP12tLightRecordii` | 0x8 |
@@ -374,6 +458,26 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `render/ps2graphicsman` | `func_001EA2E8__12cGraphicsMan` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA2F8__12cGraphicsMan` | 0x8 |
 | `render/ps2graphicsman` | `func_001EA300__12cGraphicsMan` | 0x8 |
+| `render/ps2graphicsman` | `func_001EA358` | 0x2c |
+| `replay/replay` | `func_00194400__7cReplay` | 0x18 |
+| `replay/replay` | `func_001946B8__7cReplay` | 0x18 |
+| `replay/replay` | `func_00194808__7cReplay` | 0x18 |
+| `replay/replay` | `func_00194D10` | 0x8 |
+| `replay/replay` | `func_001951D0__14cUnknown194D18` | 0x24 |
+| `replay/replay` | `func_001953A0__14cUnknown194D18i` | 0x28 |
+| `replay/replay` | `func_00195428__14cUnknown195440` | 0x14 |
+| `replay/replay` | `func_00195440__14cUnknown195440` | 0x1c |
+| `replay/replay` | `func_00195460__14cUnknown195440` | 0x24 |
+| `replay/replay` | `func_00195488__14cUnknown195440` | 0x2c |
+| `replay/replay` | `func_001955A0__14cUnknown195440` | 0x18 |
+| `replay/replay` | `func_001955B8__14cUnknown195440P14cUnknown193A78` | 0x28 |
+| `replay/replay` | `func_001955E0__14cUnknown195440i` | 0x8 |
+| `replay/replay` | `func_00195690__14cUnknown195440` | 0x1c |
+| `replay/replay` | `func_001956B0__14cUnknown1956B0` | 0xc |
+| `replay/replay` | `func_001956C0__14cUnknown193A78` | 0x8 |
+| `replay/replay` | `func_001956C8` | 0x28 |
+| `replay/replay` | `func_001956F0` | 0x1c |
+| `replay/replay` | `func_00195710` | 0x1c |
 | `sce/libdev/devvif0` | `func_002E6CE8` | 0x20 |
 | `sce/libdev/devvif0` | `func_002E6D08` | 0x10 |
 | `sce/libdev/devvif0` | `sceDevVif0Reset` | 0x24 |
@@ -403,6 +507,92 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `sce/libmpeg/init` | `_RefImageInit` | 0x20 |
 | `sce/libmpeg/init` | `func_002EAA40` | 0x10 |
 | `sce/libmpeg/init` | `func_002EAC00` | 0x2c |
+| `sound/asyncsys` | `func_00209A98__9cAsyncSys` | 0x8 |
+| `sound/asyncsys` | `func_00209AA0` | 0x8 |
+| `sound/asyncsys` | `func_00209AE8` | 0x8 |
+| `sound/bankmanager` | `BANK_Handle__12cBankManageri` | 0x30 |
+| `sound/bankmanager` | `__13cBankInstance` | 0x30 |
+| `sound/bankmanager` | `func_0020A760` | 0x20 |
+| `sound/bankmanager` | `func_0020A780` | 0x20 |
+| `sound/bankmanager` | `func_0020A7A0` | 0x18 |
+| `sound/bankmonitor` | `SetBank__20cBankMonitorInstanceii` | 0xc |
+| `sound/bankmonitor` | `SetMIDI__20cBankMonitorInstancePci` | 0xc |
+| `sound/bankmonitor` | `_$_20cBankMonitorInstance` | 0x1c |
+| `sound/bankmonitor` | `func_0020AB28` | 0x1c |
+| `sound/bankmonitor` | `func_0020C428` | 0x8 |
+| `sound/bankmonitor` | `func_0020C430` | 0x8 |
+| `sound/bankmonitor` | `func_0020C438` | 0x8 |
+| `sound/bankmonitor` | `func_0020C440` | 0x8 |
+| `sound/bankmonitor` | `func_0020C448` | 0x8 |
+| `sound/bankmonitor` | `func_0020C450` | 0x14 |
+| `sound/banksys` | `func_0020D868` | 0x18 |
+| `sound/banksys` | `func_0020D880` | 0x18 |
+| `sound/bxaudio` | `func_0021E6E0` | 0x8 |
+| `sound/crowdsys` | `func_002214D0` | 0x14 |
+| `sound/icepick/worldtrigger` | `func_0022BDE8` | 0x30 |
+| `sound/midisys` | `GetChar__10FileParser` | 0x14 |
+| `sound/monitor` | `func_00222D98` | 0x14 |
+| `sound/monitor` | `func_00222E98` | 0x2c |
+| `sound/monitor` | `func_00222EC8` | 0xc |
+| `sound/monitor` | `func_00222ED8` | 0x8 |
+| `sound/monitor` | `func_00222EE0` | 0x8 |
+| `sound/monitor` | `func_00222EE8` | 0xc |
+| `sound/ps2soundman` | `__16cPS2SoundManager` | 0x30 |
+| `sound/ps2soundman` | `func_00225FA0` | 0x8 |
+| `sound/sndplayopts` | `OPTS_LibDefault__12cSndPlayOpts` | 0x18 |
+| `sound/sndplayopts` | `func_00226E28` | 0x18 |
+| `sound/sndplayopts` | `func_00226E40` | 0x18 |
+| `sound/sndplayopts` | `func_00226E58` | 0x2c |
+| `sound/sndplayopts` | `func_00226E88` | 0x18 |
+| `sound/sndplayopts` | `func_00226EA0` | 0x18 |
+| `sound/sndplayopts` | `func_00226EB8` | 0x18 |
+| `sound/sndplayopts` | `func_00226ED0` | 0x1c |
+| `sound/sndplayopts` | `func_00226EF0` | 0x14 |
+| `sound/sndplayopts` | `func_00226F08` | 0x1c |
+| `sound/sndplayopts` | `func_00226F28` | 0x1c |
+| `sound/sndplayopts` | `func_00226F48` | 0x18 |
+| `sound/sndplayopts` | `func_00226F60` | 0x18 |
+| `sound/sndplayopts` | `func_00226F78` | 0x18 |
+| `sound/sndplayopts` | `func_00226F90` | 0x18 |
+| `sound/sndplayopts` | `func_00226FA8` | 0x1c |
+| `sound/sndplayopts` | `func_002272F8` | 0x1c |
+| `sound/sndplayopts` | `func_00227318` | 0x1c |
+| `sound/sndplayopts` | `func_00227338` | 0x14 |
+| `sound/sndplayopts` | `func_00227720` | 0x18 |
+| `sound/sndplayopts` | `func_00227738` | 0x18 |
+| `sound/sndplayopts` | `func_00227750` | 0x18 |
+| `sound/sndplayopts` | `func_00227768` | 0x18 |
+| `sound/sndplayopts` | `func_00227780` | 0x18 |
+| `sound/sndplayopts` | `func_00227798` | 0x18 |
+| `sound/sndplayopts` | `func_002277B0` | 0x14 |
+| `sound/sndplayopts` | `func_002277C8` | 0x1c |
+| `sound/sndplayopts` | `func_002277E8` | 0x1c |
+| `sound/sndplayopts` | `func_00227848` | 0x18 |
+| `sound/sndplayopts` | `func_00227860` | 0x18 |
+| `sound/sndplayopts` | `func_00227878` | 0x18 |
+| `sound/sndplayopts` | `func_00227890` | 0x14 |
+| `sound/sndplayopts` | `func_002278A8` | 0x18 |
+| `sound/sndplayopts` | `func_002278C0` | 0xc |
+| `sound/soundsys` | `func_00227A78` | 0x8 |
+| `sound/speechsys` | `func_00228AC0__10cSpeechSysiPCc` | 0x28 |
+| `sound/speechsys` | `func_00228B88__10cSpeechSysii` | 0x28 |
+| `sound/speechsys` | `func_00228BB0` | 0x28 |
+| `sound/speechsys` | `func_00228E10` | 0x28 |
+| `sound/streamsys` | `STREAM_Purge__10cStreamSysi` | 0x28 |
+| `sound/streamsys` | `STREAM_SetBigFile__10cStreamSysiPCc` | 0x28 |
+| `sound/streamsys` | `func_0022A1B8` | 0x28 |
+| `sound/streamsys` | `func_0022A1E0` | 0x28 |
+| `sound/streamsys` | `func_0022A208` | 0x20 |
+| `sound/streamsys` | `func_0022A228__10cStreamSysii` | 0x28 |
+| `sound/streamsys` | `func_0022A250` | 0x24 |
+| `sound/streamsys` | `func_0022A2B8__FP10cStreamSysi` | 0x14 |
+| `sound/streamsys` | `func_0022A2D0__10cStreamSysP16cMonitorInstance` | 0x24 |
+| `ui/hudoverlay` | `func_001A6B88` | 0x14 |
+| `ui/mockupeditor` | `_$_14cUnknown1D3BB0` | 0x1c |
+| `ui/mockupeditor` | `__14cUnknown1D3BB0` | 0x8 |
+| `ui/mockupeditor` | `func_001D5028` | 0x14 |
+| `ui/mockupeditor` | `func_001D5040` | 0x18 |
+| `ui/mockupeditor` | `func_001D5098` | 0x14 |
 | `ui/overlayman` | `_$_14cLessonOverlay` | 0x14 |
 | `ui/overlayman` | `_$_14cScreenOverlay` | 0x24 |
 | `ui/overlayman` | `_$_17cBlackFadeOverlay` | 0x14 |
@@ -474,6 +664,11 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `ui/overlayman` | `func_001C01D8__14cScreenOverlay` | 0x8 |
 | `ui/overlayman` | `func_001C01D8__17cPauseMenuOverlay` | 0x8 |
 | `ui/overlayman` | `func_001C01E0__14cScreenOverlay` | 0x8 |
+| `ui/overlayman` | `func_001C0250` | 0x8 |
+| `ui/overlayman` | `func_001C0258` | 0x8 |
+| `ui/overlayman` | `func_001C02B0` | 0x18 |
+| `ui/overlayman` | `func_001C02C8` | 0x1c |
+| `ui/overlayman` | `func_001C0328` | 0x14 |
 | `ui/overlayman` | `func_001D3AE0__17cPauseMenuOverlay` | 0x8 |
 | `ui/overlayman` | `func_001D3AE0__19cRaceResultsOverlay` | 0x8 |
 | `ui/overlayman` | `func_001D3AF8__17cPauseMenuOverlay` | 0x8 |
@@ -489,7 +684,11 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `ui/replayoverlay` | `func_001F07E0__21cReplayControlOverlay` | 0x8 |
 | `ui/replayoverlay` | `func_001F07E8__21cReplayControlOverlay` | 0xc |
 | `ui/replayoverlay` | `func_001F07F8__21cReplayControlOverlay` | 0xc |
+| `ui/replayoverlay` | `func_001F0858` | 0x1c |
+| `ui/replayoverlay` | `func_001F08B8` | 0x14 |
 | `ui/uidef` | `__9cListNode` | 0x24 |
+| `ui/uidef` | `func_002ABC60__10cFE3DGroupP9cListNode` | 0x8 |
+| `ui/uidef` | `func_002ABC68__10cFE3DGroupP9cListNode` | 0x8 |
 | `ui/uidef` | `func_002ACAA8__10cFE3DThingfff` | 0x28 |
 | `ui/uidef` | `func_002ACAD0__10cFE3DThingP8t3Vector` | 0x20 |
 | `ui/uidef` | `func_002ACAF0__10cFE3DThing` | 0x8 |
@@ -537,6 +736,13 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `util/menu` | `func_0018DF38__14cUnknown337FE8RC5tRect` | 0x28 |
 | `util/menu` | `func_0018DF60__14cUnknown337FE8G4tRGBf` | 0x10 |
 | `util/menu` | `func_0018DF70` | 0x10 |
+| `util/menu` | `func_0018E720` | 0x10 |
+| `util/menu` | `func_0018E730` | 0xc |
+| `util/menu` | `func_0018E740` | 0x8 |
+| `util/menu` | `func_0018E788` | 0x8 |
+| `util/menu` | `func_0018E790` | 0x8 |
+| `util/menu` | `func_0018E818` | 0x14 |
+| `util/menu` | `func_0018E830` | 0x1c |
 | `util/menu` | `setCaption__12cIntMenuItemPCc` | 0x8 |
 | `util/menu` | `setCaption__12cPopMenuItemPCc` | 0x8 |
 | `util/menu` | `setCaption__12cRGBMenuItemPCc` | 0x8 |
@@ -561,8 +767,9 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `util/menu` | `setValue__14cAngleMenuItemPf` | 0x8 |
 | `util/menu` | `setValue__14cFloatMenuItemPf` | 0x8 |
 | `visualfx/snowfall` | `_$_12cSnowFallMan` | 0x8 |
+| `visualfx/snowfall` | `func_001C9AF0` | 0x2c |
 
-## 3. Partial functions at 95% or more (184)
+## 3. Partial functions at 95% or more (167)
 
 Read the function's row in `doc/problematic_functions.md` first: it says what was already tried.
 
@@ -570,15 +777,10 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 |---|---|---|
 | `ui/overlayman` | `cBackdropOverlay::func_001A9BB8(float, int)` | 100.0% |
 | `main/lessonman` | `func_0014C2D0(cLessonMan*, cScreenOverlay*)` | 99.9% |
-| `render/ps2graphicsman` | `cPS2GridMesh::Update(t3Vector *, t3Vector *, t2Vector *)` | 99.9% |
-| `render/ps2graphicsman` | `cPS2GridMesh::Update(t3Vector *, t3Vector *)` | 99.9% |
-| `_Unknown/tu_002B51D8` | `cFE3DWList::func_002B5958` | 99.9% |
-| `realcore/file/ps2/filesys` | `FILESYS_delbig` | 99.9% |
 | `_Unknown/tu_0023B520` | `cAsyncBigFile::func_0023C210(char const *, int, int, int)` | 99.9% |
 | `fe/fe3dstates_title` | `cFE3DStateDVDContent::func_00297178` | 99.9% |
 | `_Unknown/tu_00150E38` | `cPlayer::func_00122E50(tComputerInput *)` | 99.8% |
 | `ui/overlayman` | `cRaceResultsOverlay::func_001B16F0` | 99.8% |
-| `render/bxps2tex` | `cPS2TexMan::func_001C1F50(int, int, int, int)` | 99.8% |
 | `util/bxps2memcard` | `cPS2MemCard::Update` | 99.8% |
 | `_Unknown/tu_00198810` | `cAnimTexFlipNode::cAnimTexFlipNode(int, tInstanceRecord *, tAnimObjectData *, int)` | 99.8% |
 | `object/railmannode` | `cTexFlip::func_00142AF0(tInstanceRecord *, int)` | 99.8% |
@@ -589,7 +791,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `fe/fe3dstates_title` | `cFE3DStateDVDContent::func_00296870(int)` | 99.7% |
 | `fe/fe3dstates_options` | `cFE3DStateOptions::func_00276460` | 99.7% |
 | `fe/fe3dstate` | `cFE3DState::func_00274000(cFE3DWidget *)` | 99.7% |
-| `fe/fe3dmenu` | `cFE3DMenu::unknownSlot36(t3Vector *, t3Vector *)` | 99.7% |
+| `fe/fe3dmenu` | `cFE3DMenu::unknownSlot36(t4Vector *, t4Vector *)` | 99.7% |
 | `ui/replayoverlay` | `cReplayControlOverlay::func_001A88F8` | 99.7% |
 | `sound/bxaudio` | `cBXAudio::func_0021DCE0(cBoarder *)` | 99.6% |
 | `ai/boarder` | `cBoarder::update` | 99.6% |
@@ -598,25 +800,20 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `ui/overlayman` | `cRaceResultsOverlay::func_001A88F8` | 99.6% |
 | `snd/ps2/snddrv` | `SNDPLATFORM_set3dpos(int)` | 99.5% |
 | `main/loadmodules` | `c2PFELoad::func_0024BBD0` | 99.5% |
+| `lib/spch/spchevnt` | `SPCH_Choose` | 99.5% |
 | `_Unknown/tu_002B71D0` | `CDeci2CopydataCommDriver::func_002B7550(tDeci2Packet *)` | 99.5% |
 | `fe/fe3dstates_title` | `cFE3DStateDVDContent::func_00276460` | 99.5% |
-| `_Unknown/tu_002B51D8` | `cFE3DWList::unknownSlot44` | 99.5% |
-| `fe/fe3dstatemcoverlay` | `cFEStateMCOverlay::func_00276460` | 99.5% |
-| `realcore/system/ps2/threads` | `THREAD_createparam` | 99.5% |
 | `ai/ai` | `cAI::func_001108F0` | 99.5% |
 | `ui/overlayman` | `cRaceResultsOverlay::func_001B2158(tResultsRider *, int, float, float, float, float)` | 99.5% |
-| `lib/spch/spchevnt` | `SPCH_Choose` | 99.4% |
-| `_Unknown/tu_002E1D80` | `func_002E1FF0` | 99.3% |
 | `fe/fe3dstate` | `cFE3DState::func_00275148` | 99.3% |
 | `sound/bxaudio` | `func_0021AE90(tAudioUnknown50 *, cBoarder *, int *, int *)` | 99.3% |
+| `_Unknown/tu_002C2088` | `func_002C2088` | 99.3% |
 | `object/scriptnode` | `cScriptNode::func_0013BE78` | 99.3% |
 | `fe/fe3dstates_character` | `cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget *)` | 99.3% |
 | `snd/cmn/spktplay` | `SNDPKTPLAYI_get(int, int, int *, int *)` | 99.3% |
 | `ai/boarder` | `cBoarder::func_00118F10(float)` | 99.3% |
-| `ui/overlayman` | `cHiScoreRecordOverlay::func_001C0058` | 99.3% |
 | `ui/overlayman` | `cBackdropOverlay::func_001AA630(int, float, float, unsigned short const *, float, unsigned short const **, int, int, int, int, int, int *)` | 99.3% |
 | `sound/midisys` | `cMidiSys::MIDI_Play` | 99.2% |
-| `snd/ps2/dtsencoder` | `DTSENC_filterblock` | 99.2% |
 | `ui/replayoverlay` | `cReplayControlOverlay::func_001EDEF0` | 99.2% |
 | `_Unknown/tu_002307F0` | `cBXAudio::func_002347C8(cBoarder *, cBoarder *)` | 99.1% |
 | `_Unknown/tu_002400F8` | `func_00240C78(int, int, int, int)` | 99.1% |
@@ -630,7 +827,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `ui/overlayman` | `cSaveOverlay::func_001D3AB0(unsigned short const *, unsigned short const *, unsigned short const *, int)` | 98.9% |
 | `bx/ps2main` | `bxInit()` | 98.9% |
 | `_Unknown/tu_00168720` | `cUnknown169E38::func_0016A9D8(tAIUnknownTableSlot *, tAIUnknownEntry *)` | 98.8% |
-| `fe/fe3dwidgets` | `cFE3DWEntry::unknownSlot36(t3Vector *, t3Vector *)` | 98.8% |
+| `fe/fe3dwidgets` | `cFE3DWEntry::unknownSlot36(t4Vector *, t4Vector *)` | 98.8% |
 | `_Unknown/tu_00168720` | `cUnknown169E38::cUnknown169E38(void)` | 98.8% |
 | `_Unknown/tu_0015F060` | `cAIUnknown46C0::func_001601D0(cBoarderSequence *)` | 98.8% |
 | `intersect/worldinttypes` | `cWorldIntersectType::IsPatchInt(tPatchRecord const *, tAIFwdDiff *, t4Vector &, t4Vector &, float &, tIntHint *)` | 98.8% |
@@ -640,6 +837,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `util/menu` | `drawBox(tRect, tRGB, int)` | 98.7% |
 | `util/bxps2memcard` | `cPS2MemCard::Init` | 98.7% |
 | `sound/bxaudio` | `cBXAudio::func_0021C6D0` | 98.7% |
+| `ui/overlayman` | `cHiScoreRecordOverlay::func_001C0058` | 98.6% |
 | `util/huffread` | `HUFF_decompress(unsigned char *, unsigned char *)` | 98.6% |
 | `ai/boarderrender` | `cBoarderRender::cBoarderRender(int)` | 98.6% |
 | `snd/cmn/spktplay` | `SNDPKTPLAY_start` | 98.6% |
@@ -652,7 +850,6 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_00157DA0` | `tAnimTrack::func_00157ED8(float)` | 98.4% |
 | `ui/overlayman` | `cPauseMenuOverlay::func_001AC678` | 98.3% |
 | `snd/ps2/snddrv` | `SNDDRV_initpacketbuffer` | 98.3% |
-| `main/gamedata` | `tAIUnknownTable::func_001644E8(int, int)` | 98.3% |
 | `_Unknown/tu_002B51D8` | `cFE3DWList::func_002B5668(cFE3DWidget *, cFE3DWidget *, int)` | 98.3% |
 | `_Unknown/tu_002307F0` | `cBXAudio::func_00231C50` | 98.3% |
 | `snd/ps2/snddrv` | `SNDPLATFORM_init()` | 98.3% |
@@ -668,6 +865,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `fe/fe3dwidgets` | `cFE3DWEntry::func_002AE098(int, int)` | 98.0% |
 | `ai/boarderrender` | `cBoarderHandler::func_001364D0` | 98.0% |
 | `fe/fe3dwidgets` | `cFE3DWEntry::func_002AE230(int, int)` | 98.0% |
+| `realcore/file/ps2/cdvd` | `CDVD_readstep` | 98.0% |
 | `ui/hudoverlay` | `cHUDOverlay::func_001A88F8` | 97.9% |
 | `sound/bxaudio` | `cBXAudio::func_00211098` | 97.9% |
 | `snd/cmn/sst` | `SNDSTRMI_framescallback` | 97.8% |
@@ -678,7 +876,6 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `ui/overlayman` | `cPauseMenuOverlay::cPauseMenuOverlay(int)` | 97.6% |
 | `sound/bxaudio` | `cBXAudio::func_0021B828` | 97.5% |
 | `_Unknown/tu_00203E98` | `cAIUnknown4838::func_002042E8(void *)` | 97.5% |
-| `realcore/file/ps2/cdvd` | `CDVD_readstep` | 97.5% |
 | `_Unknown/tu_001F8C98` | `func_001F9D28(void*)` | 97.5% |
 | `object/railmannode` | `cUVScrollNode::cUVScrollNode(int, int, tInstanceRecord *, tMakeUVScrollData *)` | 97.5% |
 | `object/railmannode` | `cLapBoostNode::update` | 97.5% |
@@ -697,24 +894,21 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_0025EDF0` | `func_0025FE78(cObjUnknown346488*, tInstanceRecord*, int)` | 97.2% |
 | `_Unknown/tu_002BECA0` | `PATH_destroy(int)` | 97.2% |
 | `_Unknown/tu_002BECA0` | `PATH_event(int, short, int)` | 97.2% |
-| `fe/fe3dstatemcoverlay` | `cFEStateMCOverlay::func_00291E00(unsigned short const *, int, int)` | 97.2% |
 | `snd/cmn/srender` | `SNDI_validrendermode(int*, SNDIPATCHHEADER*)` | 97.2% |
-| `main/gamedata` | `tAIUnknownTable::func_00164398(int, int)` | 97.1% |
 | `main/loadscreens` | `cStartScreen::func_001842A8(int)` | 97.1% |
+| `lib/spch/spchpick` | `iSPCH_SentenceMakeChoice` | 97.1% |
 | `_Unknown/tu_00175450` | `cBxCamera::func_00175F50` | 97.1% |
 | `_Unknown/tu_002BECA0` | `PATHI_servicetask()` | 97.1% |
 | `mem/memclass` | `func_002CD6B0` | 97.1% |
 | `ui/mockupeditor` | `cUnknown1D42F0::func_001D4DE8(int)` | 97.1% |
 | `_Unknown/tu_00157DA0` | `cBoarderSequence::func_00159D88(int)` | 97.0% |
-| `fe/fe3dstates_title` | `cFE3DStateVenueSel::func_0029BAA0` | 97.0% |
-| `lib/spch/spchrule` | `iSPCH_GetRuleSettings` | 96.9% |
 | `render/ps2graphicsman` | `cPS2GraphicsMan::func_001DFF88(int, int, cAIUnknown79C const *, tARGB const &)` | 96.9% |
 | `ui/overlayman` | `cRaceResultsOverlay::func_001B0998(tResultsRider *)` | 96.9% |
 | `_Unknown/tu_001055F0` | `cPrewindControl::func_001055F0` | 96.9% |
 | `fe/fe3dstates_character` | `cFE3DStateCharacterSelect::func_00274DF0(cFE3DState *)` | 96.8% |
 | `snd/cmn/seffect` | `SNDI_fxrestore` | 96.8% |
 | `ui/overlayman` | `cPopFinishOverlay::func_001C0050(int)` | 96.6% |
-| `render/bxps2tex` | `cPS2DrawStateMan::func_001C5368(tDrawStateNode *, int, int, unsigned long *&)` | 96.6% |
+| `lib/spch/spchbank` | `iSPCHBank_GetSampleTimeInQueue` | 96.6% |
 | `camera/camcontrol` | `func_00178BE8(int, float)` | 96.5% |
 | `ai/boarderrender` | `cAIUnknown3E8::func_001343D0(cBoarder *)` | 96.5% |
 | `_Unknown/tu_002C3730` | `HUFF_decompress(const void*, void*, int)` | 96.4% |
@@ -731,23 +925,19 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_0025EDF0` | `func_00260278(cObjUnknown346488*, const cAIUnknownView*, int)` | 96.0% |
 | `realcore/system/ps2/inittmr` | `REAL__inittimer` | 96.0% |
 | `ui/overlayman` | `cNextRaceOverlay::func_001C0058` | 95.8% |
-| `fe/fe3dstatemcoverlay` | `cFEStateMCOverlay::func_00292E70` | 95.8% |
 | `ai/aistate` | `cEndRaceHandler::OnUpdate(cAI &)` | 95.7% |
 | `ui/overlayman` | `cPauseMenuOverlay::func_001AD628` | 95.7% |
 | `ui/overlayman` | `cNextRaceOverlay::func_001C0050(int)` | 95.7% |
+| `_Unknown/tu_002BECA0` | `PATH_addmapfile(char*)` | 95.7% |
 | `_Unknown/tu_00203E98` | `func_00204B80(tUnknown204638*, float)` | 95.6% |
 | `main/loadmodules` | `cFlakeSpinnerLoad::cFlakeSpinnerLoad(void)` | 95.6% |
 | `ui/overlayman` | `cPointDistributionOverlay::func_001C0058` | 95.6% |
 | `fe/fe3dwidgets` | `cFE3DWColouredText::unknownSlot11` | 95.5% |
 | `object/splinepathnode` | `cSplinePathNode::func_001FAAD0(t4Vector *)` | 95.5% |
-| `main/lessonman` | `cLessonMan::func_0014BD98` | 95.5% |
-| `_Unknown/tu_002B9FD8` | `cPS2VideoPlayer::~cPS2VideoPlayer(void)` | 95.5% |
 | `mem/memclass` | `MEM_totalunused` | 95.5% |
 | `snd/cmn/sst` | `SNDSTRMI_parsedata` | 95.3% |
 | `render/ps2graphicsman` | `cPS2GraphicsMan::UploadImageRows(int, int, int, int, int, int, int, int)` | 95.3% |
-| `ai/ai` | `cAI::func_00110AB8` | 95.2% |
 | `ai/boarder` | `cBoarder::func_0011E6F8(int)` | 95.2% |
-| `fe/fe3dstatemcoverlay` | `cFEStateMCOverlay::callbackReadUpdate(int)` | 95.2% |
 | `ui/overlayman` | `cBackdropOverlay::func_001A9F80(int, float, float, float, float)` | 95.2% |
 | `ai/boarderrender` | `cAIUnknown3E8::func_00134830` | 95.2% |
 | `_Unknown/tu_00175450` | `cBxCamera::func_00177078` | 95.1% |
