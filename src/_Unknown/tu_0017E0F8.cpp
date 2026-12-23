@@ -770,7 +770,7 @@ int cGame::unknownSlot6()
         D_00337FE8.Unknown10 = 0.01f;
         graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
-        D_00337FE8.func_00181A48(tRGB(0.0f, 0.0f, 0.0f));
+        D_00337FE8.setColour(tRGB(0.0f, 0.0f, 0.0f));
         D_00337FE8.drawRect(0.0f, 0.0f, 1.0f, 1.0f);
         graphics->DrawFrame();
         gpBXAudio->func_0020EE58(1, Unknown50 / 60.0f);
@@ -967,7 +967,7 @@ INCLUDE_RODATA("_Unknown/tu_0017E0F8", _vt$5cGame);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", __tf16cVideoLoadModule);
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181A48__14cUnknown337FE8RC4tRGB);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", setColour__14cUnknown337FE8RC4tRGB);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181A58__Fv);
 #ifdef SKIP_ASM

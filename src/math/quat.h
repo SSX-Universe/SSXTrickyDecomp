@@ -101,10 +101,10 @@ inline void tquat::matrix(t4Matrix& m) const
 tquat multiplyQuats(const tquat& a, const tquat& b); // the product a * b
 
 // Descriptive name: makes it no rotation. An inline of the original, inferred: retail makes the zeros and the address
-// again after the call, as after an inline function (97% with func_0010C120 called directly).
+// again after the call, as after an inline function (97% with set called directly).
 inline tquat& identity(tquat& q)
 {
-    q.func_0010C120(1.0f, 0.0f, 0.0f, 0.0f);
+    q.set(1.0f, 0.0f, 0.0f, 0.0f);
     return q;
 }
 
