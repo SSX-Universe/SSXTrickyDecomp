@@ -6524,6 +6524,7 @@ __tf20cSplinePathNodeState = 0x001FB468; // type:func
 Swizzle8__10cPS2TexManiiPcT3 = 0x001FBE98; //type:func
 func_001FC178__FPvffiff = 0x001FC178; //type:func
 func_001FC728__FPvffiffff = 0x001FC728; //type:func
+func_001FCCC8__FPvffiffffRC6tVec4FT8T8T8 = 0x001FCCC8; //type:func
 __13cAIUnknown72C = 0x001FECC8; //type:func
 func_001FECE8__13cAIUnknown72C = 0x001FECE8; //type:func
 func_001FF000__13cAIUnknown72C = 0x001FF000; //type:func

@@ -26,6 +26,9 @@ int func_0026CE30(const int* message);
 
 void* func_002AC4B0(void* object, int index);         // the overlay record of an icon
 void func_001FC728(void* record, float a, float b, int arg, float c, float d, float tileWidth, float tileHeight);
+// The same with a colour for each corner.
+void func_001FCCC8(void* record, float x, float y, int flags, float width, float height, float tileWidth, float tileHeight,
+                   const tVec4F& corner0, const tVec4F& corner1, const tVec4F& corner2, const tVec4F& corner3);
 void func_0017CD30(unsigned short* out, const unsigned short* text, int count);
 
 #ifdef SKIP_ASM
@@ -301,6 +304,125 @@ float cFE3DProgressBar::func_002AE7F0()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__16cFE3DProgressBar);
+#ifdef SKIP_ASM
+// 95.5%, see doc/problematic_functions.md
+// Draws the bar: the empty part, the end mark, the part up to Unknown158 when that is above the value, the filled part in
+// a colour between the two of the ends, and the arrows when the widget is active.
+void cFE3DProgressBar::unknownSlot11()
+{
+    if (!Unknown14) {
+        return;
+    }
+    int flags = 0;
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int saved = graphics->func_001E9448();
+    graphics->func_001E9458(saved + Unknown70);
+    tVec4F corner0;
+    tVec4F corner1;
+    tVec4F corner2;
+    tVec4F corner3;
+    float range = Unknown150 - Unknown154;
+    float value = Unknown160 - Unknown154;
+    tVec4F colour = Unknown110;
+    colour.Y += (Unknown120.Y - Unknown110.Y) * value / range;
+    colour.Z += (Unknown120.Z - Unknown110.Z) * value / range;
+    colour.W += (Unknown120.W - Unknown110.W) * value / range;
+    float x;
+    float y;
+    float width;
+    float height;
+    switch (Unknown168) {
+    case 0:
+    case 1:
+        corner0 = corner2 = Unknown110;
+        corner1 = corner3 = colour;
+        height = Unknown100.Vector.Y;
+        x = Unknown80.Vector.X;
+        y = Unknown80.Vector.Y;
+        width = value * Unknown100.Vector.X / range;
+        if (Unknown168 == 1) {
+            x += Unknown100.Vector.X;
+            flags = 1;
+            width = -width;
+        }
+        break;
+    case 2:
+    case 3:
+        corner2 = corner3 = Unknown110;
+        corner0 = corner1 = colour;
+        width = Unknown100.Vector.X;
+        x = Unknown80.Vector.X;
+        y = Unknown80.Vector.Y;
+        height = value * Unknown100.Vector.Y / range;
+        if (Unknown168 == 2) {
+            y += Unknown100.Vector.Y;
+            flags = 2;
+            height = -height;
+        }
+        break;
+    default:
+        return;
+    }
+    D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown130));
+    func_001FC728(func_002AC4B0(this, Unknown16C), Unknown80.Vector.X, Unknown80.Vector.Y, flags, Unknown100.Vector.X,
+                  Unknown100.Vector.Y, Unknown178, Unknown17C);
+    if (Unknown170 >= 0) {
+        if (Unknown168 == 0) {
+            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X + Unknown100.Vector.X, Unknown80.Vector.Y, 0,
+                          6.0f, Unknown100.Vector.Y);
+        } else if (Unknown168 == 1) {
+            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, 8, 6.0f,
+                          Unknown100.Vector.Y);
+        } else if (Unknown168 == 2) {
+            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, 4, Unknown100.Vector.X,
+                          6.0f);
+        } else if (Unknown168 == 3) {
+            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y + Unknown100.Vector.Y, 0,
+                          Unknown100.Vector.X, 6.0f);
+        }
+    }
+    graphics->func_001E9458(saved + Unknown70 + 1);
+    if (Unknown160 < Unknown158 && Unknown158 != -9999.0f) {
+        float part = (Unknown158 - Unknown154) / range;
+        D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown140));
+        switch (Unknown168) {
+        case 0:
+            func_001FC728(func_002AC4B0(this, Unknown174), x, y, 0, part * Unknown100.Vector.X, height, part * Unknown180,
+                          Unknown184);
+            break;
+        case 1:
+            func_001FC728(func_002AC4B0(this, Unknown174), x, y, 0, -part * Unknown100.Vector.X, height, part * Unknown180,
+                          Unknown184);
+            break;
+        case 2:
+            func_001FC728(func_002AC4B0(this, Unknown174), x, y, 0, width, -part * Unknown100.Vector.Y, Unknown180,
+                          part * Unknown184);
+            break;
+        case 3:
+            func_001FC728(func_002AC4B0(this, Unknown174), x, y, 0, width, part * Unknown100.Vector.Y, Unknown180,
+                          part * Unknown184);
+            break;
+        }
+        graphics->func_001E9458(saved + Unknown70 + 2);
+    }
+    if (Unknown168 == 0 || Unknown168 == 1) {
+        func_001FCCC8(func_002AC4B0(this, Unknown174), x, y, 0, width, height, value / range * Unknown180, Unknown184, corner0,
+                      corner1, corner2, corner3);
+    } else {
+        func_001FCCC8(func_002AC4B0(this, Unknown174), x, y, 0, width, height, Unknown180, value / range * Unknown184, corner0,
+                      corner1, corner2, corner3);
+    }
+    if (Unknown0A0) {
+        if (Unknown188) {
+            Unknown188->unknownSlot11();
+        }
+        if (Unknown18C) {
+            Unknown18C->unknownSlot11();
+        }
+    }
+    graphics->func_001E9458(saved);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__16cFE3DProgressBarPCi);
 #ifdef SKIP_ASM
@@ -473,11 +595,11 @@ void cFE3DWEntry::destroyListNode()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot36__11cFE3DWEntryP8t3VectorT1);
 #ifdef SKIP_ASM
+// 98.9%, see doc/problematic_functions.md
 // Descriptive names: they move one coordinate of a box's corner so that the box takes in a value.
 inline void lower(float& corner, const float& value) { corner = value < corner ? value : corner; }
 inline void raise(float& corner, const float& value) { corner = corner < value ? value : corner; }
 
-// 98.8%, see doc/problematic_functions.md
 // The corners of the entry: its box and both widgets.
 void cFE3DWEntry::unknownSlot36(t3Vector* min, t3Vector* max)
 {
@@ -874,7 +996,7 @@ void cFE3DWNameEntry::unknownSlot11()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__15cFE3DWNameEntryPCi);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
+// 97.3%, see doc/problematic_functions.md
 // Moves the selection through the grid, wrapping round, or tells the screen of the other two buttons. Each has its own
 // sound number in Unknown120.
 int cFE3DWNameEntry::unknownSlot28(const int* message)
