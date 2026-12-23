@@ -154,7 +154,7 @@ public:
     /* 0x16AC */ char Unknown16AC[4];
     /* 0x16B0 */ int Unknown16B0;
     /* 0x16B4 */ int Unknown16B4;
-    /* 0x16B8 */ char Unknown16B8[4];
+    /* 0x16B8 */ int Unknown16B8; // the language
     /* 0x16BC */ tAIUnknownRecord150 Unknown16BC[13]; // table + 0x16C4
     /* 0x27CC */ int Unknown27CC; // set to the result of func_002CE04C over the block (a checksum); table + 0x27D4
     /* 0x27D0 */ int Unknown27D0; // 0x12300003 when saved

@@ -756,10 +756,12 @@ extern int D_0032E5EC;
 // A record of the table at 0x332F28 (0x1C bytes).
 class tAIUnknownRecord {
 public:
-    /* 0x00 */ char Unknown00[0xC];
+    /* 0x00 */ int Unknown00; // the id cAIUnknown64 finds the model by
+    /* 0x04 */ char Unknown04[8];
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ const char* Unknown10; // a string read by setTitleString
-    /* 0x14 */ char Unknown14[8];
+    /* 0x14 */ const char* Unknown14; // the model's file name
+    /* 0x18 */ char Unknown18[4];
 };
 extern tAIUnknownRecord D_00332F28[];
 extern int D_0032DE8C; // the current mode number (0-9)
