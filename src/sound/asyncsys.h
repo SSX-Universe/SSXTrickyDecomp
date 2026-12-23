@@ -15,6 +15,9 @@ enum eAsyncSysEndState {
 // A circular FIFO of ints (SSX 3's cCircBuffer). Size 0x10.
 class cCircBuffer {
 public:
+    // Retail has this string once for every file that includes the header. In the build made of retail's asm those copies
+    // are in the data already, so the body is left out there.
+#ifdef SKIP_ASM
     cCircBuffer(int Size)
     {
         ArraySize = Size;
@@ -22,6 +25,9 @@ public:
         Tail = 0;
         Array = new ("CircFIFOBuff", 0) int[ArraySize];
     }
+#else
+    cCircBuffer(int Size);
+#endif
     ~cCircBuffer();
     bool Empty() const { return Head == Tail; }
     bool Full() const { return (Head + 1) % ArraySize == Tail; }
