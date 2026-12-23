@@ -27,7 +27,7 @@ cSpeechBank* LoadSpeechBank(const char* name, void* data)
     cSpeechBank* bank = new ("SpeechBank", 0) cSpeechBank;
     bank->mOwnsData = ownsData;
     bank->mData = data;
-    bank->mBank = func_002BB4F0(data);
+    bank->mBank = SPCH_AddBank(data);
     libc__strcpy_newlib_(bank->mName, name);
     return bank;
 }
@@ -220,7 +220,7 @@ INCLUDE_ASM("sound/speechsys", func_00228370__15cSpeechInstancei);
 void cSpeechInstance::func_00228370(int value)
 {
     if (func_002282E0()) {
-        func_002BC548(value);
+        SPCH_Play(value);
     }
 }
 #endif
@@ -367,10 +367,10 @@ void cSpeechSys::SPEECH_Init()
     int sampleDataRate = SPCH_GetSampleDataRate(0x5622, 0x10, 1);
     int random = SndRand();
     bxLogPrint("SPCH_Init: rNum=%d\n", random);
-    func_002BAF38(findSpeechBank, random, sampleDataRate);
-    int size = func_002BB090(300);
+    SPCH_Init(findSpeechBank, random, sampleDataRate);
+    int size = SPCH_GetBankPtrMemSize(300);
     mBankMem = REAL__MEM_alloc("bank mem", size, 0);
-    func_002BB098(300, mBankMem);
+    SPCH_InitBankMem(300, mBankMem);
 }
 #endif
 
@@ -384,7 +384,7 @@ void cSpeechSys::func_002288D8()
         }
         mSpeechInstance[i] = 0;
     }
-    func_002BB018();
+    SPCH_Deinit();
     REAL__MEM_free(mBankMem);
     mBankMem = 0;
 }

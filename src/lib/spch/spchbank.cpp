@@ -22,18 +22,18 @@ void func_002BB078(void)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB090);
+INCLUDE_ASM("lib/spch/spchbank", SPCH_GetBankPtrMemSize);
 #ifdef SKIP_ASM
-int func_002BB090(int count)
+int SPCH_GetBankPtrMemSize(int count)
 {
     return count * sizeof(VOXBANKHDR*);
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB098);
+INCLUDE_ASM("lib/spch/spchbank", SPCH_InitBankMem);
 #ifdef SKIP_ASM
 // 74.3%, see doc/problematic_functions.md
-void func_002BB098(int count, void* bankMem)
+void SPCH_InitBankMem(int count, void* bankMem)
 {
     VOXBANKHDR** banks = static_cast<VOXBANKHDR**>(bankMem);
     D_00348DD0 = count;
@@ -234,20 +234,19 @@ void iSPCH_SetCycleBits(VOXBANKHDR* bank)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchbank", func_002BB4F0);
+INCLUDE_ASM("lib/spch/spchbank", SPCH_AddBank);
 #ifdef SKIP_ASM
 // 84.2%, see doc/problematic_functions.md
-int func_002BB4F0(void* header)
+// Takes a loaded bank, unless its repeat queue has already been used (its position isn't 0 or an entry isn't 0xFF).
+int SPCH_AddBank(void* header)
 {
     VOXBANKHDR* bank = static_cast<VOXBANKHDR*>(header);
     int result = -1;
 
     if (D_00348DCC != 0) {
         if (bank->count != 0) {
-            // The bank's repeat queue has to be as it was loaded: position 0, every entry 0xFF.
             unsigned char* data = slotData(bank);
             int skip = 0;
-
             if (bank->flags & 0x80) {
                 skip = (bank->width + 7) / 8 + 1;
             }

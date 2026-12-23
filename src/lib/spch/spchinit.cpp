@@ -89,10 +89,10 @@ void func_002BAF10(int callback)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchinit", func_002BAF38);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_Init);
 #ifdef SKIP_ASM
 // 90.5%, see doc/problematic_functions.md
-int func_002BAF38(int (*sampleRequest)(int), int gameSeed, int sampleDataRate)
+int SPCH_Init(int (*sampleRequest)(int), int gameSeed, int sampleDataRate)
 {
     func_002BAED0();
     func_002BAEB8();
@@ -115,9 +115,9 @@ int func_002BAF38(int (*sampleRequest)(int), int gameSeed, int sampleDataRate)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchinit", func_002BB018);
+INCLUDE_ASM("lib/spch/spchinit", SPCH_Deinit);
 #ifdef SKIP_ASM
-void func_002BB018(void)
+void SPCH_Deinit(void)
 {
     if (D_00348DC8 == SN114LIB_INIT_MAGIC) {
         D_00348DC8 = 0;

@@ -770,9 +770,9 @@ int iSPCH_OneChosen(int a)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BDC98);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_PlayChosen);
 #ifdef SKIP_ASM
-int func_002BDC98(int channel)
+int iSPCH_PlayChosen(int channel)
 {
     int total = 0;
 
@@ -846,7 +846,7 @@ int iSPCH_ChooseSentence(int* data)
     UnkEventRec* rec;
 
     key = *reinterpret_cast<EventKey*>(data);
-    rec = reinterpret_cast<UnkEventRec*>(func_002BB6B0(&key));
+    rec = reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(&key));
     if (rec != 0 && func_002BB700(&key, &channel) && iSPCH_RepeatEvent(rec, channel)) {
         mode = D_003494F8[channel];
         if (D_00348E48.stolen == 1) {
@@ -903,9 +903,9 @@ int iSPCH_ChooseSentence(int* data)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchpick", func_002BE140);
+INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSingleSentence);
 #ifdef SKIP_ASM
-int func_002BE140(int index)
+int iSPCH_ChooseSingleSentence(int index)
 {
     int* data = D_00348E48.voices[index].data;
     int result = iSPCH_ChooseSentence(data);

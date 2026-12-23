@@ -6,24 +6,23 @@
 extern "C" {
 #endif
 
-// The speech library's start-up calls (unnamed; SSX 3 calls them SPCH_GetSampleDataRate, SPCH_Init,
-// SPCH_GetBankPtrMemSize and SPCH_InitBankMem).
+// The speech library's start-up calls (names from SSX 3).
 int SPCH_GetSampleDataRate(int sampleRate, int sampleBits, unsigned int type);
-int func_002BAF38(int (*sampleRequest)(int), int gameSeed, int sampleDataRate);
-int func_002BB090(int numBanks);
-void func_002BB098(int numBanks, void* bankMem);
+int SPCH_Init(int (*sampleRequest)(int), int gameSeed, int sampleDataRate);
+int SPCH_GetBankPtrMemSize(int numBanks);
+void SPCH_InitBankMem(int numBanks, void* bankMem);
 
-// Adds a loaded bank header to the library and returns its bank handle (unnamed; 0x002BB4F0).
-int func_002BB4F0(void* header);
+// Adds a loaded bank header to the library and returns its bank handle.
+int SPCH_AddBank(void* header);
 
 // Frees a bank the library was given (unnamed; 0x002BB2B0).
 void SPCH_FreeBank(int bank);
 
-// Takes a speech channel index or sample handle (unnamed; 0x002BC548).
-int func_002BC548(int value);
+// Takes a speech channel index or sample handle.
+int SPCH_Play(int value);
 
-// Shuts the speech library down (unnamed; 0x002BB018).
-void func_002BB018(void);
+// Shuts the speech library down.
+void SPCH_Deinit(void);
 
 #ifdef __cplusplus
 }

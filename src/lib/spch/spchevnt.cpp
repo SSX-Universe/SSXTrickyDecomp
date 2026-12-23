@@ -59,9 +59,9 @@ int iSPCH_FindEventDatInfo(EventKey* key, EventDat** out)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BB6B0);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEvent);
 #ifdef SKIP_ASM
-unsigned short* func_002BB6B0(EventKey* key)
+unsigned short* iSPCH_FindEvent(EventKey* key)
 {
     EventDat* entry;
     unsigned short* result = 0;
@@ -220,10 +220,10 @@ int iSPCH_CheckLastEventIndex(int index)
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BBA80);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_AddEvent);
 #ifdef SKIP_ASM
 // 92.1%, see doc/problematic_functions.md
-int func_002BBA80(int* data)
+int iSPCH_AddEvent(int* data)
 {
     EventKey key;
     int slot;
@@ -236,7 +236,7 @@ int func_002BBA80(int* data)
 
         D_003488FC = 1;
         key = *reinterpret_cast<EventKey*>(data);
-        rec = reinterpret_cast<UnkEventRec*>(func_002BB6B0(&key));
+        rec = reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(&key));
         if (rec != 0 && func_002BB700(&key, &slot)) {
             int linked = (rec->flags >> 5) & 1;
             int level;
@@ -321,16 +321,16 @@ void SPCH_AddEventV(int first, int count, ...)
         } while (count != 0);
     }
     va_end(ap);
-    func_002BBA80(args);
+    iSPCH_AddEvent(args);
 }
 #endif
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BBD68);
 #ifdef SKIP_ASM
-void func_002BBD68(EventDat* entry)
+void func_002BBD68(UnkIdList* list)
 {
-    entry->bank = 0;
-    entry->value = 0;
+    list->count = 0;
+    list->ids = 0;
 }
 #endif
 
@@ -427,10 +427,10 @@ int iSPCH_ChooseEvent(int slot)
     int listed = 0;
     int event;
 
-    func_002BBD68(reinterpret_cast<EventDat*>(&follow));
+    func_002BBD68(&follow);
     if (D_003494B0[slot].id != 0xFFFF) {
         UnkEventRec* rec =
-            reinterpret_cast<UnkEventRec*>(func_002BB6B0(reinterpret_cast<EventKey*>(&D_003494B0[slot])));
+            reinterpret_cast<UnkEventRec*>(iSPCH_FindEvent(reinterpret_cast<EventKey*>(&D_003494B0[slot])));
 
         if (rec != 0) {
             int found = 0;
@@ -588,27 +588,27 @@ void func_002BC4C0(int index)
     if (iSPCH_CheckLastEventIndex(index)) {
         int last = D_00348E48.b[index];
         iSPCH_InitSentenceChoice();
-        int chosen = func_002BE140(last);
+        int chosen = iSPCH_ChooseSingleSentence(last);
         iSPCH_ClearEvent(last);
         if (chosen) {
-            func_002BDC98(index);
+            iSPCH_PlayChosen(index);
         }
     }
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC548);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_Play);
 #ifdef SKIP_ASM
-int func_002BC548(int key)
+int SPCH_Play(int key)
 {
     int result = 0;
 
     if (!D_00348900) {
         D_00348900 = 1;
         if (iSPCH_OneChosen(key)) {
-            result = func_002BDC98(key);
-        } else if (func_002BC5E0(key)) {
-            result = func_002BDC98(key);
+            result = iSPCH_PlayChosen(key);
+        } else if (SPCH_Choose(key)) {
+            result = iSPCH_PlayChosen(key);
         }
     }
     D_00348900 = 0;
@@ -620,14 +620,14 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BC5D8);
 #ifdef SKIP_ASM
 void func_002BC5D8(void)
 {
-    func_002BC548(0);
+    SPCH_Play(0);
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_002BC5E0);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_Choose);
 #ifdef SKIP_ASM
 // 90.4%, see doc/problematic_functions.md
-int func_002BC5E0(int slot)
+int SPCH_Choose(int slot)
 {
     int result = 0;
     int done = 0;
@@ -654,7 +654,7 @@ int func_002BC5E0(int slot)
         next = event;
         iSPCH_InitSentenceChoice();
         do {
-            result = func_002BE140(next);
+            result = iSPCH_ChooseSingleSentence(next);
             next = D_00348E48.voices[next].next;
         } while (next != -1 && result != 0);
         iSPCH_ClearEvent(event);
@@ -667,7 +667,7 @@ INCLUDE_ASM("lib/spch/spchevnt", func_002BC700);
 #ifdef SKIP_ASM
 int func_002BC700(void)
 {
-    return func_002BC5E0(0);
+    return SPCH_Choose(0);
 }
 #endif
 
