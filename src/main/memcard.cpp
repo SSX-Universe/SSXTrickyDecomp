@@ -2195,3 +2195,32 @@ void func_001D3B48(void* block)
     }
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#ifndef SKIP_ASM
+#include "render/lightman.h"
+#include "main/memcard.h"
+#endif
+
+cLightMan* cLightMan::TheLightMan = 0;
+bool cMCOverlayManager::mSaveInProgress = false;
+int D_0033EFC0 = 0;
+int D_0033EFC4 = 0;
+int D_0033EFC8 = 0;
+int D_0033EFCC = 0;
+int D_0033EFD0 = 0;
+int D_0033EFD4 = 0;
+int D_0033EFD8 = 0;
+int D_0033EFDC = 0;
+int D_0033EFE0 = 0;
+int D_0033EFE4 = 0;
+int D_0033EFE8 = 0;
+int D_0033EFEC = 0;
+int D_0033EFF0 = 0;
+int D_0033EFF4 = 0;
+int D_0033EFF8 = 0;
+int D_0033EFFC = 0;
+int D_0033F000 = 0;
+int D_0033F004 = 0;
+int D_0033F008 = 0;
+int D_0033F00C = 0;

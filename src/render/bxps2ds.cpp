@@ -231,3 +231,6 @@ void cGSPacket::closeList(unsigned long*& chain, int type)
     }
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+unsigned long D_0033D6C0[30] = { 0 };

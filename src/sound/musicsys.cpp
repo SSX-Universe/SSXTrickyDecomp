@@ -1487,3 +1487,23 @@ INCLUDE_ASM("sound/musicsys", __tf9cMusicSys);
 INCLUDE_ASM("sound/musicsys", func_00225F20__FPv);
 
 INCLUDE_ASM("sound/musicsys", func_00225F60__FPv);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#ifndef SKIP_ASM
+#include "sound/musicsys.h"
+#endif
+
+extern const char D_0039FF00[];
+extern const char D_0039FF18[];
+
+void (*D_00343130)() = 0;
+void (*D_00343134)() = 0;
+// Nothing refers to this.
+int D_00343138 = 0;
+int (*D_0034313C)() = 0;
+void (*D_00343140)() = 0;
+void (*D_00343144)() = 0;
+const char* D_00343148 = D_0039FF00;
+const char* D_0034314C = D_0039FF18;
+cMusicSys* D_00343150 = 0;
+tPathSlot D_00343158[24] = { { 0 } };
