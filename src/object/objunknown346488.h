@@ -6,6 +6,10 @@
 // The course data the world nodes read (unnamed global D_00346488): the sky box, models, terrain, script and fog nodes
 // all go through it. Only what decompiled code uses is declared.
 
+struct t4Matrix;
+struct tInstanceRecord; // object/counternode.h
+struct tLightMats;      // render/ps2graphicsman.h
+
 struct tPS2TGroup;
 
 // A list of up to 0xA2 terrain groups (unnamed; the functions at 0x0025EC60-0x0025ECC8). A null entry ends it.
@@ -36,5 +40,8 @@ extern cObjUnknown346488 D_00346488;
 // The lights at a position: the ambient colour, and three colours and directions.
 void func_0025A160(cObjUnknown346488* object, const t4vect* position, struct tBoarderRenderVector* ambient,
                    struct tBoarderRenderVector* colours, struct tBoarderRenderVector* directions);
+
+// Draws an instance with a transform and lights of the caller's.
+void func_00200680(cObjUnknown346488* data, tInstanceRecord* instance, const t4Matrix* transform, tLightMats* lights);
 
 #endif /* OBJECT_OBJUNKNOWN346488_H */

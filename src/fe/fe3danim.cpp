@@ -10,6 +10,8 @@
 #include "realmem.h"
 #include "object/counternode.h"
 #include "object/objnodes.h"
+#include "object/objunknown346488.h"
+#include "render/lightman.h"
 #include "render/ps2graphicsman.h"
 #include "video/videostreamman.h"
 #ifdef SKIP_ASM
@@ -22,6 +24,22 @@
 extern tFE3DCameraScriptEntry D_00347208[];
 
 INCLUDE_ASM("fe/fe3danim", unknownSlot10__13cFE3DGeometryi);
+#ifdef SKIP_ASM
+// Draws the instance with full ambient light. Unknown70 is added to the draw state's 0x0F meanwhile.
+void cFE3DGeometry::unknownSlot10(int value)
+{
+    if (Unknown0A0 && Unknown14) {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        int previous = graphics->func_001E9448();
+        graphics->func_001E9458(previous + Unknown70);
+        tLightMats lights;
+        func_001CE278(&lights);
+        t4Matrix transform = Unknown0A0->m_fmTransform;
+        func_00200680(&D_00346488, Unknown0A0, &transform, &lights);
+        graphics->func_001E9458(previous);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3danim", func_00269BE8__FP10cFE3DThingif);
 #ifdef SKIP_ASM
@@ -65,6 +83,31 @@ void cFE3DMovieGeometry::func_00269CC8()
 #endif
 
 INCLUDE_ASM("fe/fe3danim", unknownSlot10__18cFE3DMovieGeometryi);
+#ifdef SKIP_ASM
+// Draws the instance with the movie's current picture as its material; without a movie, as a plain geometry.
+void cFE3DMovieGeometry::unknownSlot10(int value)
+{
+    if (Unknown0A0 && Unknown14) {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        int previous = graphics->func_001E9448();
+        graphics->func_001E9458(previous + Unknown70);
+        if (Unknown0B0 >= 0) {
+            int material = static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124)->func_002001C8(Unknown0B0);
+            graphics->func_001E9418(3);
+            tLightMats lights;
+            t4Vector ambient(1.0f, 0.5f, 0.5f, 0.5f);
+            t4Vector direction(0.0f, 0.0f, 0.0f, 1.0f);
+            t4Vector colour(0.0f, 0.0f, 0.0f, 0.0f);
+            func_001CE140(&lights, &ambient, &direction, &colour, &direction, &colour, &direction, &colour);
+            graphics->RenderModel(Unknown0A0->m_Model, reinterpret_cast<const tMaterialBlockRecord*>(material),
+                                  Unknown0A0->m_fmTransform, &lights.Matrix0, 0, 0);
+        } else {
+            cFE3DGeometry::unknownSlot10(value);
+        }
+        graphics->func_001E9458(previous);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3danim", func_00269EA0__9cFE3DAnim);
 #ifdef SKIP_ASM
