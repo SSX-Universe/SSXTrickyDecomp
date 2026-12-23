@@ -26,6 +26,13 @@ struct tParticleData {
     /* 0x54 */ char Unknown54[0x78];
 };
 
+// Two floats with an empty constructor (probably a texture coordinate; SSX 3's t2Vector is not in vector.h yet).
+struct tUnknownVec2 {
+    tUnknownVec2() {}
+    /* 0x0 */ float Unknown0;
+    /* 0x4 */ float Unknown4;
+};
+
 // The words every script's node data starts with (descriptive name).
 struct tMakeNodeData {
     /* 0x00 */ char Unknown00[0xC];
@@ -606,6 +613,7 @@ public:
     cCrowdBoxNode(const int bucket, cBxReplayFrame* data);
     void func_00145C00();
     void func_00145E08();
+    void func_0017DF00();
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x40 */ tCrowdBoxMaterialBlock Materials;
@@ -712,13 +720,6 @@ public:
     /* 0x18 */ int PrevPropTime;
 };
 
-// Two floats with an empty constructor (probably a texture coordinate; SSX 3's t2Vector is not in vector.h yet).
-struct tUnknownVec2 {
-    tUnknownVec2() {}
-    /* 0x0 */ float Unknown0;
-    /* 0x4 */ float Unknown4;
-};
-
 // What a script asks for to make a fence node (SSX 3's tMakeFenceData).
 struct tMakeFenceData : tMakeNodeData {
     /* 0x0C */ int Type;
@@ -787,8 +788,7 @@ public:
     /* 0x04 */ int StateMarker; // 0xDEADBF22 when written
     /* 0x08 */ int StateUnknown08;
     /* 0x0C */ int StateUnknown0C;
-    /* 0x10 */ float UVOffsetU; // set by signal 5 (SSX 3's cUVScrollModifier::UV)
-    /* 0x14 */ float UVOffsetV; // signal 6
+    /* 0x10 */ tUnknownVec2 UVOffset; // set by signals 5 and 6 (SSX 3's cUVScrollModifier::UV)
     /* 0x18 */ int StateUnknown18;
     /* 0x1C */ int StateUnknown1C;
     /* 0x20 */ int StateUnknown20;
@@ -823,6 +823,7 @@ public:
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     void func_001421A8();
     void func_00142220();
+    void func_0017DF00();
     void func_001427B8(tTexFlipMaterialBlockRecord* materials, int flag);
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);

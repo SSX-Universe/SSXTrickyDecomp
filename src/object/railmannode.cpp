@@ -30,6 +30,20 @@ static inline int startTexture(int id, float first, float count)
 }
 #endif
 
+#ifdef SKIP_ASM
+// A vector made from a point and a fourth component (descriptive name). Retail's t4Vector has this constructor
+// itself; this goes when math/vector.h does too.
+struct tPointVector : t4Vector {
+    tPointVector(const t3vect& point, float w)
+    {
+        Vector.X = point.Vector.X;
+        Vector.Y = point.Vector.Y;
+        Vector.Z = point.Vector.Z;
+        Vector.W = w;
+    }
+};
+#endif
+
 INCLUDE_ASM("object/railmannode", _$_11cRollerNode);
 #ifdef SKIP_ASM
 // 99.9%, see doc/problematic_functions.md
@@ -659,8 +673,8 @@ cUVScrollNode::cUVScrollNode(const int bucket, const int type, tInstanceRecord* 
     Unknown50 = data;
     StateUnknown08 = data->Unknown0C;
     StateUnknown0C = static_cast<int>(data->Unknown20 * 60.0f);
-    UVOffsetU = 0;
-    UVOffsetV = 0;
+    UVOffset.Unknown0 = 0;
+    UVOffset.Unknown4 = 0;
     StateUnknown18 = 0;
     StateUnknown1C = 1;
     StateUnknown20 = 30;
@@ -757,9 +771,56 @@ void cUVScrollNode::func_0013B798(tScriptRider* rider, const tScriptPose* start,
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001426D0);
+INCLUDE_ASM("object/railmannode", func_0017DF00__13cUVScrollNode);
+#ifdef SKIP_ASM
+// Draws the instance with its scrolled UVs; only the first node of a model scrolls it each frame.
+void cUVScrollNode::func_0017DF00()
+{
+    const tModelRecord* model = Instance->m_Model;
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    tUnknownVec2 offsets[24];
+    const tUnknownVec2* scroll = offsets;
+    for (int i = 0; i < Unknown64; i++) {
+        offsets[i] = UVOffset;
+    }
+    if (Unknown68 >= 0) {
+        int drawn = D_0031D938[Unknown68].Unknown8;
+        D_0031D938[Unknown68].Unknown8 = 1;
+        if (drawn) {
+            scroll = 0;
+        }
+    }
+    graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model), Instance->m_MaterialBlock,
+                          Instance->m_fmTransform, &Instance->Unknown40, 0, reinterpret_cast<int>(scroll));
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_001427B8__13cUVScrollNodeP27tTexFlipMaterialBlockRecordi);
+#ifdef SKIP_ASM
+// The same with a texture flip's materials, and only when the instance is in view.
+void cUVScrollNode::func_001427B8(tTexFlipMaterialBlockRecord* materials, int flag)
+{
+    const tModelRecord* model = Instance->m_Model;
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    tUnknownVec2 offsets[24];
+    const tUnknownVec2* scroll = offsets;
+    for (int i = 0; i < Unknown64; i++) {
+        offsets[i] = UVOffset;
+    }
+    if (Unknown68 >= 0) {
+        int drawn = D_0031D938[Unknown68].Unknown8;
+        D_0031D938[Unknown68].Unknown8 = 1;
+        if (drawn) {
+            scroll = 0;
+        }
+    }
+    if (graphics->func_001E1B10(tPointVector(Instance->m_fvMin, 1.0f), tPointVector(Instance->m_fvMax, 1.0f)) != 1) {
+        graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model),
+                              reinterpret_cast<const tMaterialBlockRecord*>(materials), Instance->m_fmTransform,
+                              &Instance->Unknown40, 0, reinterpret_cast<int>(scroll));
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", signal__13cUVScrollNodeif);
 #ifdef SKIP_ASM
@@ -787,9 +848,9 @@ void cUVScrollNode::signal(int signal, float arg)
     } else if (signal == 5 || signal == 6) {
         if (arg >= -4.0f && arg <= 4.0f) {
             if (signal == 5) {
-                UVOffsetU = arg;
+                UVOffset.Unknown0 = arg;
             } else {
-                UVOffsetV = arg;
+                UVOffset.Unknown4 = arg;
             }
         }
     }
@@ -897,17 +958,7 @@ INCLUDE_ASM("object/railmannode", func_00142DA8__8cTexFlip);
 void cTexFlip::func_00142DA8()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    t4Vector min;
-    t4Vector max;
-    min.Vector.X = Instance->m_fvMin.Vector.X;
-    min.Vector.Y = Instance->m_fvMin.Vector.Y;
-    min.Vector.Z = Instance->m_fvMin.Vector.Z;
-    min.Vector.W = 1.0f;
-    max.Vector.X = Instance->m_fvMax.Vector.X;
-    max.Vector.Y = Instance->m_fvMax.Vector.Y;
-    max.Vector.Z = Instance->m_fvMax.Vector.Z;
-    max.Vector.W = 1.0f;
-    if (graphics->func_001E1B10(min, max) != 1) {
+    if (graphics->func_001E1B10(tPointVector(Instance->m_fvMin, 1.0f), tPointVector(Instance->m_fvMax, 1.0f)) != 1) {
         setupMaterialRecords();
         graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(Instance->m_Model),
                               reinterpret_cast<const tMaterialBlockRecord*>(&MaterialBlock),
@@ -1431,7 +1482,19 @@ void cCrowdBoxNode::func_00145E08()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00145FC0);
+INCLUDE_ASM("object/railmannode", func_0017DF00__13cCrowdBoxNode);
+#ifdef SKIP_ASM
+// Draws the crowd when it is in view.
+void cCrowdBoxNode::func_0017DF00()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    if (graphics->func_001E1B10(tPointVector(Instance->m_fvMin, 1.0f), tPointVector(Instance->m_fvMax, 1.0f)) != 1) {
+        graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(Instance->m_Model),
+                              reinterpret_cast<const tMaterialBlockRecord*>(&Materials), Instance->m_fmTransform,
+                              &Instance->Unknown40, 0, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__13cCrowdBoxNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
