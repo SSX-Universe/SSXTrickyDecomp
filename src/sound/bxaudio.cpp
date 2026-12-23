@@ -814,8 +814,8 @@ INCLUDE_ASM("sound/bxaudio", func_00211098__8cBXAudio);
 extern const char* D_00343080; // paths of sound .INF files
 extern const char* D_00343084;
 
-// Sets a course's sound up: its volume levels, the riders' speech and the announcer, the music, the banks its section of
-// the bank list names and the crowd.
+// Sets a course's sound up: its volume levels, the riders' speech and the announcer, the music, the banks its section
+// of the bank list names and the crowd.
 void cBXAudio::func_00211098()
 {
     if (Unknown6E64) {

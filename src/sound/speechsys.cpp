@@ -260,7 +260,9 @@ int cSpeechInstance::func_00228400(tSpeechSample* sample)
                             handle = D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
                                                                 mRadius);
                             if (handle >= 0) {
-                                D_00343700->MONITOR_Create(otherTime, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
+                                D_00343700->MONITOR_Create(otherTime,
+                                                           static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0,
+                                                           handle, 0, 0, 0);
                             }
                             return handle;
                         }
@@ -270,7 +272,9 @@ int cSpeechInstance::func_00228400(tSpeechSample* sample)
                         handle = D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr,
                                                             mRadius);
                         if (handle >= 0) {
-                            D_00343700->MONITOR_Create(otherTime, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
+                            D_00343700->MONITOR_Create(otherTime,
+                                                       static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0,
+                                                       handle, 0, 0, 0);
                         }
                         return handle;
                     }
@@ -282,7 +286,9 @@ int cSpeechInstance::func_00228400(tSpeechSample* sample)
                 }
                 handle = D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr, mRadius);
                 if (handle >= 0) {
-                    D_00343700->MONITOR_Create(otherTime, static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0, handle, 0, 0, 0);
+                    D_00343700->MONITOR_Create(otherTime,
+                                               static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0,
+                                               handle, 0, 0, 0);
                 }
                 return handle;
             }

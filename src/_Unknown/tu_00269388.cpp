@@ -78,9 +78,8 @@ void func_00269608(t4Vector* v, float x, float y, float z, float w)
 
 INCLUDE_ASM("_Unknown/tu_00269388", onListNode__20cListFE3DGetExtentOpP9cListNode);
 #ifdef SKIP_ASM
-// Descriptive name: lowers a limit to a smaller value. Retail keeps the lower corner's address in two registers here
-// ($2 for x and y, a copy in $3 for z), which GCC does for the reference arguments of inline functions; with the
-// comparisons written in place it uses one register.
+// Descriptive name: lowers a limit to a smaller value. Inlined in retail: with this and raiseTo written in place, the
+// function drops to 82.0%.
 static inline void lowerTo(float& limit, float value)
 {
     if (value < limit) {
