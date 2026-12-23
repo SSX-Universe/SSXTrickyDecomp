@@ -6336,7 +6336,7 @@ INCLUDE_ASM("ui/overlayman", func_001C00E8__C14cScreenOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001C0108__C14cScreenOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001C0128__14cScreenOverlayii);
+INCLUDE_ASM("ui/overlayman", func_001C0128__14cScreenOverlaybb);
 
 INCLUDE_ASM("ui/overlayman", func_001C0138__14cScreenOverlayP10cPadDevice);
 

@@ -53,10 +53,10 @@ public:
     void func_001EEE00(); // the full list of the buttons
 
     // Declared in the reverse of the order retail keeps their copies in.
-    void func_001F07F8() { Unknown49C = 1; }
-    void func_001F07E8() { Unknown498 = 1; }
-    void func_001F07E0() { Unknown49C = 0; }
-    void func_001F07D8() { Unknown498 = 0; }
+    void func_001F07F8() { Unknown49C = true; }
+    void func_001F07E8() { Unknown498 = true; }
+    void func_001F07E0() { Unknown49C = false; }
+    void func_001F07D8() { Unknown498 = false; }
 
     /* 0x348 */ cFont* Unknown348;
     /* 0x34C */ cFont* Unknown34C;
@@ -87,11 +87,11 @@ public:
     /* 0x48C */ int Unknown48C;
     /* 0x490 */ int Unknown490; // how many frames a repeating button has been held
     /* 0x494 */ int Unknown494; // that button
-    /* 0x498 */ int Unknown498;
-    /* 0x49C */ int Unknown49C; // the panel is drawn dimmed
-    /* 0x4A0 */ int Unknown4A0; // a part is being marked
-    /* 0x4A4 */ int Unknown4A4; // the panel is sliding
-    /* 0x4A8 */ int Unknown4A8;
+    /* 0x498 */ bool Unknown498;
+    /* 0x49C */ bool Unknown49C; // the panel is drawn dimmed
+    /* 0x4A0 */ bool Unknown4A0; // a part is being marked
+    /* 0x4A4 */ bool Unknown4A4; // the panel is sliding
+    /* 0x4A8 */ bool Unknown4A8;
 };
 
 // The menu over a replay: save it, leave it or go back to it. RTTI at 0x1F0780 identifies the save overlay base. The

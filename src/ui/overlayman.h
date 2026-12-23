@@ -56,7 +56,7 @@ public:
         }
     }
     void func_001C0138(cPadDevice* pad) { D_003381E0 = pad; }
-    void func_001C0128(int a, int b)
+    void func_001C0128(bool a, bool b)
     {
         Unknown10 = a;
         Unknown14 = b;
@@ -95,8 +95,8 @@ public:
     /* 0x04 */ cFont* Unknown04; // the application's menu font
     /* 0x08 */ cFont* Unknown08; // the application's title font
     /* 0x0C */ int Flags;
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Unknown14;
+    /* 0x10 */ bool Unknown10;
+    /* 0x14 */ bool Unknown14;
     /* 0x18 */ int Unknown18;
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ int Unknown20;

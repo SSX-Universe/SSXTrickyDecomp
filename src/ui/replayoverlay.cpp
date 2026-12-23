@@ -23,8 +23,6 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-extern int D_0032CA4C;
-
 extern tUnknown33F0B0 D_0033F0B0[13];
 extern tUnknown33F150 D_0033F150[18];
 #endif
@@ -50,11 +48,11 @@ cReplayControlOverlay::cReplayControlOverlay()
     Unknown494 = 0;
     Unknown46C = 0;
     Unknown470 = 0;
-    Unknown4A4 = 0;
+    Unknown4A4 = false;
     Unknown478 = 0.0f;
     Unknown47C = 0;
     Unknown480 = 0;
-    Unknown4A8 = 0;
+    Unknown4A8 = false;
 }
 #endif
 
@@ -108,7 +106,7 @@ void cReplayControlOverlay::func_001A88F8()
         return;
     }
     if (D_00337C58->Unknown730->Unknown40->isPlaybackInput()) {
-        Unknown4A0 = 0;
+        Unknown4A0 = false;
     }
     if (D_00337C58->Unknown730->Unknown40->isInstantPlayback()) {
         return;
@@ -129,13 +127,13 @@ void cReplayControlOverlay::func_001A88F8()
     if (pressed & 1) {
         if (Unknown488 < Unknown48C) {
             D_00343050->func_00214428();
-            Unknown4A4 = 1;
+            Unknown4A4 = true;
             Unknown488++;
         }
     } else if (pressed & 2) {
         if (Unknown488 > 0) {
             D_00343050->func_00214428();
-            Unknown4A4 = 1;
+            Unknown4A4 = true;
             Unknown488--;
         }
     }
@@ -391,10 +389,11 @@ void cReplayControlOverlay::func_001A88F8()
                     if (D_00337C58->Unknown730->Unknown40->isPlaybackInput()) {
                         Unknown430.func_00195690();
                         for (int i = 0; i < Unknown378.SlotCount; i++) {
-                            int end = Unknown378.Slots[i]->Unknown00->Unknown20 + Unknown378.Slots[i]->Unknown04;
+                            cUnknown193A78* slot = Unknown378.Slots[i];
+                            int end = slot->Unknown00->Unknown20 + slot->Unknown04;
                             int tick = D_00337C58->Unknown730->Unknown40->Unknown34;
                             if (end >= tick) {
-                                Unknown430.func_001955B8(Unknown378.Slots[i]);
+                                Unknown430.func_001955B8(slot);
                             }
                         }
                         if (Unknown430.Count > 0) {
@@ -462,24 +461,45 @@ void cReplayControlOverlay::func_001A88F8()
 }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive names: numPlayers is the number of players, and findPadPlayer sets the overlay's player to the one whose
+// pad the menus read, or leaves it alone when there is none. Written in place, the two func_001C0050 are at 94.5% and
+// 93.1%; with these they match.
+inline int numPlayers()
+{
+    return D_00337C58->Unknown730->Unknown1C->Unknown7C;
+}
+
+inline void findPadPlayer(cReplayControlOverlay* overlay)
+{
+    for (int i = 0; i < numPlayers(); i++) {
+        if (reinterpret_cast<cPadDevice*>(D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown870->Unknown0) ==
+            D_003381E0) {
+            overlay->Unknown484 = i;
+            return;
+        }
+    }
+}
+
+inline void findPadPlayer(cReplayOverlay* overlay)
+{
+    for (int i = 0; i < numPlayers(); i++) {
+        if (reinterpret_cast<cPadDevice*>(D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown870->Unknown0) ==
+            D_003381E0) {
+            overlay->Unknown448 = i;
+            return;
+        }
+    }
+}
+#endif
+
 INCLUDE_ASM("ui/replayoverlay", func_001C0050__21cReplayControlOverlayi);
 #ifdef SKIP_ASM
-// 63.3%, see doc/problematic_functions.md
 void cReplayControlOverlay::func_001C0050(int arg)
 {
     Unknown484 = 0;
-    if (D_0032CA4C == 1) {
-        Unknown4A8 = 1;
-    } else {
-        Unknown4A8 = 0;
-    }
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown7C; i++) {
-        if (reinterpret_cast<cPadDevice*>(D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown870->Unknown0) ==
-            D_003381E0) {
-            Unknown484 = i;
-            break;
-        }
-    }
+    Unknown4A8 = D_0032B390.Options.Unknown16B4 == 1;
+    findPadPlayer(this);
     int player = Unknown484;
     if (!D_00337C58->Unknown730->Unknown40->Loaded) {
         D_00337C58->Unknown730->Unknown40->Unknown24 = player;
@@ -502,8 +522,8 @@ void cReplayControlOverlay::func_001C0050(int arg)
     Unknown35C = 0.0f;
     Unknown364 = 640.0f;
     Unknown36C = 320.0f;
-    Unknown49C = 0;
-    Unknown498 = 0;
+    Unknown49C = false;
+    Unknown498 = false;
     Unknown46C = 0;
     Unknown474 = 0;
     func_001EC6E8();
@@ -529,7 +549,7 @@ INCLUDE_ASM("ui/replayoverlay", func_001EC728__21cReplayControlOverlay);
 void cReplayControlOverlay::func_001EC728()
 {
     float target = Unknown350;
-    Unknown4A4 = 0;
+    Unknown4A4 = false;
     float rest;
     if (Unknown488 == 2) {
         rest = Unknown358;
@@ -553,7 +573,7 @@ void cReplayControlOverlay::func_001EC728()
                 Unknown350 = target;
             }
         }
-        Unknown4A4 = 1;
+        Unknown4A4 = true;
     }
 }
 #endif
@@ -749,18 +769,17 @@ void cReplayControlOverlay::func_001ECEA0()
 
 INCLUDE_ASM("ui/replayoverlay", func_001ED490__21cReplayControlOverlay);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
 void cReplayControlOverlay::func_001ED490()
 {
     if (Unknown4A4 || Unknown488) {
         func_001EE660();
         tARGB white(1.0f, 1.0f, 1.0f, 1.0f);
+        int now = D_00337C58->Unknown730->Unknown40->Unknown34;
         tARGB red(0.7f, 1.0f, 0.0f, 0.0f);
         tARGB cyan(0.7f, 1.0f, 1.0f, 0.0f);
         tARGB yellow(1.0f, 1.0f, 0.8784314f, 0.13725491f);
         tARGB grey(1.0f, 0.2f, 0.2f, 0.2f);
         tARGB marked(0.5f, 1.0f, 0.0f, 0.0f);
-        int now = D_00337C58->Unknown730->Unknown40->Unknown34;
         if (Unknown49C) {
             white = tARGB(1.0f, 0.4f, 0.4f, 0.4f);
             red = tARGB(0.7f, 0.4f, 0.0f, 0.0f);
@@ -792,8 +811,8 @@ void cReplayControlOverlay::func_001ED490()
         bool atSlot = false;
         float height = static_cast<tOverlayPicture*>(func_001C0020(0x2A))->Unknown08 * 0.85f;
         float y = Unknown350 * (448.0f / 480.0f) + 68.92308f;
-        float left = Unknown36C * 0.8f + 15.0f - 179.2f;
         float half = height * 0.5f - 1.0f;
+        float left = Unknown36C * 0.8f + 15.0f - 179.2f;
         D_00337FE8.func_0014EEE8(white);
         func_001A9F80(1, Unknown36C * 0.8f - 179.2f, y - height * 0.5f, 358.4f, height);
         graphics->SetTexture(-1, 0);
@@ -852,8 +871,7 @@ void cReplayControlOverlay::func_001ED490()
             if (tick >= first) {
                 float x = left + static_cast<float>(tick - first) / Unknown460 * 328.4f;
                 D_00337FE8.func_0019C1E8(x, y - half, x, y + half);
-                x += 1.0f;
-                D_00337FE8.func_0019C1E8(x, y - half, x, y + half);
+                D_00337FE8.func_0019C1E8(x + 1.0f, y - half, x + 1.0f, y + half);
             }
         }
         D_00337FE8.func_0014EEE8(white);
@@ -913,7 +931,8 @@ void cReplayControlOverlay::func_001EDEF0()
         func_001A9F80(1, left, y, 409.6f, 9.0f);
         graphics->SetTexture(-1, 0);
         if (Unknown4A8) {
-            for (int i = 1; i < Unknown378.Unknown74->Count; i++) {
+            int i = 1;
+            if (i < Unknown378.Unknown74->Unknown000) do {
                 int tick = Unknown378.Unknown74->func_001953A0(i);
                 if (D_00337C58->Unknown730->Unknown40->isPlaybackInput() && tick == D_00337C58->Unknown730->Unknown40->Unknown34) {
                     D_00337FE8.func_0014EEE8(cyan);
@@ -924,7 +943,8 @@ void cReplayControlOverlay::func_001EDEF0()
                 D_00337FE8.func_0019C1E8(x, y - 6.0f, x, y);
                 x += 1.0f;
                 D_00337FE8.func_0019C1E8(x, y - 6.0f, x, y);
-            }
+                i++;
+            } while (i < Unknown378.Unknown74->Unknown000);
         }
         float progress = now / total;
         D_00337FE8.func_0014EEE8(yellow);
@@ -1210,17 +1230,10 @@ void cReplayOverlay::func_001A88F8()
 
 INCLUDE_ASM("ui/replayoverlay", func_001C0050__14cReplayOverlayi);
 #ifdef SKIP_ASM
-// 71.0%, see doc/problematic_functions.md
 void cReplayOverlay::func_001C0050(int arg)
 {
     Unknown448 = 0;
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown7C; i++) {
-        if (reinterpret_cast<cPadDevice*>(D_00337C58->Unknown730->Unknown1C->Unknown8C[i]->Unknown870->Unknown0) ==
-            D_003381E0) {
-            Unknown448 = i;
-            break;
-        }
-    }
+    findPadPlayer(this);
     int player = Unknown448;
     if (!D_00337C58->Unknown730->Unknown40->Loaded) {
         D_00337C58->Unknown730->Unknown40->Unknown24 = player;
@@ -1252,7 +1265,6 @@ void cReplayOverlay::func_001C0048(int arg)
 
 INCLUDE_ASM("ui/replayoverlay", func_001EF990__14cReplayOverlayi);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 void cReplayOverlay::func_001EF990(int state)
 {
     switch (state) {
@@ -1280,7 +1292,7 @@ void cReplayOverlay::func_001EF990(int state)
             }
             int view = D_0032B390.func_00166550(
                 D_00337C58->Unknown730->Unknown1C->Unknown8C[Unknown448]->Unknown0->Unknown464->Unknown65);
-            cBoarder* rider = D_00337C58->Unknown730->Views[view].Unknown10->func_00174008();
+            cBoarder* rider = (D_00337C58->Unknown730->Views + view)->Unknown10->func_00174008();
             D_00337C58->Unknown730->Views[0].Unknown10->func_00173C50(rider);
             if (!D_00337C58->Unknown730->Unknown40->EndReplay) {
                 D_00337C58->Unknown730->func_00181D60();
@@ -1422,16 +1434,18 @@ void cReplayOverlay::func_001EFEF0()
 
 INCLUDE_ASM("ui/replayoverlay", func_001F00C8__14cReplayOverlay);
 #ifdef SKIP_ASM
-// 89.1%, see doc/problematic_functions.md
 void cReplayOverlay::func_001F00C8()
 {
     int pad = 0;
-    bool found = false;
-    for (int i = 0; i < D_00337C58->Pads->NumPads && !found; i++) {
-        if (D_00337C58->Pads->GetPad(i) == D_003381E0) {
-            pad = i;
-            found = true;
-        }
+    int i = 0;
+    if (i < D_00337C58->Pads->NumPads) {
+        do {
+            if (D_00337C58->Pads->GetPad(i) == D_003381E0) {
+                pad = i;
+                break;
+            }
+            i++;
+        } while (i < D_00337C58->Pads->NumPads);
     }
     int answer = func_001AAC08(pad);
     if (answer == 1) {
