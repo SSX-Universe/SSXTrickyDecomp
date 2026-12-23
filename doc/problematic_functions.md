@@ -210,7 +210,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001A9BB8__16cBackdropOverlayfi` | `ui/overlayman` | 100.0% | operands of one mul.s swapped | none worth recording |
 | `func_001A9F80__16cBackdropOverlayiffff` | `ui/overlayman` | 95.2% | argument order of the flags does not change the body | flags last and first: both 93.4 |
 | `func_001C0058__15cResultsOverlay` | `ui/overlayman` | 97.2% | not narrowed down further | first correct version |
-| `func_001C0050__17cPauseMenuOverlayi` | `ui/overlayman` | 94.1% | v0/v1 of one address | none worth recording |
 | `func_001AD628__17cPauseMenuOverlay` | `ui/overlayman` | 95.7% | not narrowed down further | first correct version |
 | `func_001C0058__17cPopFinishOverlay` | `ui/overlayman` | 91.8% | not narrowed down further | first correct version |
 | `func_001AF950__19cRaceResultsOverlay` | `ui/overlayman` | 83.9% | not narrowed down further | first correct version |
@@ -228,7 +227,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001C0058__21cHiScoreRecordOverlay` | `ui/overlayman` | 98.6% | text last gives 98.6; retail stores 0 then 1 to the text's Unknown20 (an inlined setter), the 0 is left out as a dead store | tested |
 | `func_001B81B8__21cHiScoreRecordOverlay` | `ui/overlayman` | 89.0% | not narrowed down further | first correct version |
 | `func_001D22C8__12cSaveOverlay` | `ui/overlayman` | 85.6% | 0.0f channels stored from a register: 83.2 with setColour; saved registers | tested |
-| `func_001D3A88__12cSaveOverlay` | `ui/overlayman` | 92.7% | the compiler merges the two text arms | none worth recording |
 | `func_001D3AA0__12cSaveOverlay` | `ui/overlayman` | 91.6% | 0.0f channels (90.9 with setColour), text last (91.5) | tested |
 | `func_001D3AB0__12cSaveOverlayPCUsT1T1i` | `ui/overlayman` | 98.9% | text argument last gives 98.8; the body has a width clamp whose result retail does not use | tested |
 | `func_001D3A90__12cSaveOverlay` | `ui/overlayman` | 94.5% | not narrowed down further | first correct version |

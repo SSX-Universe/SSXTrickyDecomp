@@ -647,9 +647,8 @@ int cScreenOverlay::func_001A8688(int pad)
 
 INCLUDE_ASM("ui/overlayman", func_001A87A0__14cScreenOverlayi);
 #ifdef SKIP_ASM
-// 98.1%, see doc/problematic_functions.md
-// Reads the buttons held on a pad (the first one with a player holding what was held last when pad is negative),
-// repeating them after a delay.
+// Reads the buttons held on a pad, repeating them after a delay. When pad is negative it is the first one with a player
+// who holds what was held last, or else the last one with a player who holds anything.
 int cScreenOverlay::func_001A87A0(int pad)
 {
     int buttons;
@@ -659,9 +658,11 @@ int cScreenOverlay::func_001A87A0(int pad)
             do {
                 if (D_00337C58->Unknown730->Unknown1C->func_00110F28(i)) {
                     buttons = D_00337C58->Pads->GetPad(i)->Unknown10;
-                    if (buttons != 0 && buttons == Unknown20) {
+                    if (buttons != 0) {
                         pad = i;
-                        break;
+                        if (buttons == Unknown20) {
+                            break;
+                        }
                     }
                 }
                 i++;
@@ -727,9 +728,9 @@ cBackdropOverlay::cBackdropOverlay()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A89B0__16cBackdropOverlayfi);
+INCLUDE_ASM("ui/overlayman", func_001A89B0__16cBackdropOverlayif);
 #ifdef SKIP_ASM
-void cBackdropOverlay::func_001A89B0(float value, int bits)
+void cBackdropOverlay::func_001A89B0(int bits, float value)
 {
     Unknown60 = Unknown60 | bits;
     if (Unknown60 & 2) {
@@ -764,9 +765,9 @@ void cBackdropOverlay::func_001A89B0(float value, int bits)
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A8AD8__16cBackdropOverlayfi);
+INCLUDE_ASM("ui/overlayman", func_001A8AD8__16cBackdropOverlayif);
 #ifdef SKIP_ASM
-void cBackdropOverlay::func_001A8AD8(float value, int bits)
+void cBackdropOverlay::func_001A8AD8(int bits, float value)
 {
     Unknown78 = value;
     Unknown7C = Unknown7C | bits;
@@ -787,9 +788,9 @@ void cBackdropOverlay::func_001A8AD8(float value, int bits)
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A8B70__16cBackdropOverlayfi);
+INCLUDE_ASM("ui/overlayman", func_001A8B70__16cBackdropOverlayif);
 #ifdef SKIP_ASM
-void cBackdropOverlay::func_001A8B70(float unknown, int bits)
+void cBackdropOverlay::func_001A8B70(int bits, float unknown)
 {
     Unknown90 = Unknown90 | bits;
     if (Unknown90 & 2) {
@@ -884,7 +885,6 @@ void cBackdropOverlay::func_001A8C50()
 
 INCLUDE_ASM("ui/overlayman", func_001A8E10__16cBackdropOverlay);
 #ifdef SKIP_ASM
-// 90.7%, see doc/problematic_functions.md
 void cBackdropOverlay::func_001A8E10()
 {
     if (Unknown78 > 0.0f) {
@@ -905,8 +905,14 @@ void cBackdropOverlay::func_001A8E10()
         }
         Unknown64 = Unknown64 + Unknown68;
         Unknown68 = Unknown68 + Unknown6C;
-        if (((flags & 8) && Unknown64 > 0.0f) || ((flags & 4) && Unknown64 < 0.0f)) {
-            Unknown64 = Unknown68 = Unknown6C = 0.0f;
+        if ((flags & 8) && Unknown64 > 0.0f) {
+            Unknown64 = 0.0f;
+            Unknown68 = 0.0f;
+            Unknown6C = 0.0f;
+        } else if ((flags & 4) && Unknown64 < 0.0f) {
+            Unknown64 = 0.0f;
+            Unknown68 = 0.0f;
+            Unknown6C = 0.0f;
         }
     }
     Unknown04->Unknown20 = Unknown64;
@@ -1552,15 +1558,14 @@ cPauseMenuOverlay::cPauseMenuOverlay()
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__17cPauseMenuOverlayi);
 #ifdef SKIP_ASM
-// 94.1%, see doc/problematic_functions.md
 void cPauseMenuOverlay::func_001C0050(int arg)
 {
     cBackdropOverlay::func_001C0050(arg);
     func_001AC410(0);
-    func_001A89B0(0.0f, 0x40);
-    func_001A89B0(0.88f, 2);
-    func_001A8AD8(0.0f, 2);
-    func_001A8B70(0.0f, 2);
+    func_001A89B0(0x40, 0.0f);
+    func_001A89B0(2, 0.88f);
+    func_001A8AD8(2, 0.0f);
+    func_001A8B70(2, 0.0f);
     Unknown7EC = 1;
     Unknown7F4 = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(D_00337C58->Unknown730->Unknown38->Unknown0C))->func_001641F8();
     if (Unknown7F4 == -1 || Unknown7F4 >= 30) {
@@ -4872,14 +4877,13 @@ void cSaveOverlay::func_001D22C8()
 
 INCLUDE_ASM("ui/overlayman", func_001D3A88__12cSaveOverlay);
 #ifdef SKIP_ASM
-// 92.7%, see doc/problematic_functions.md
 void cSaveOverlay::func_001D3A88()
 {
     const unsigned short* message;
     if (mpMemCard->IsRemovable()) {
-        message = appText(0x15E);
+        message = func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x15E);
     } else {
-        message = appText(0xDEB);
+        message = func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xDEB);
     }
     D_00337C58->Unknown724->func_001E9458(0x13);
     cUnknown195FF0 text;

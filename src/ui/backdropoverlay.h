@@ -39,9 +39,9 @@ public:
                        const unsigned short** texts, int count, int selected, int picture, int arg, int animate,
                        int* flags);
     int func_001AAC08(int pad);
-    void func_001A89B0(float value, int bits);
-    void func_001A8AD8(float value, int bits);
-    void func_001A8B70(float unknown, int bits);
+    void func_001A89B0(int bits, float value);
+    void func_001A8AD8(int bits, float value);
+    void func_001A8B70(int bits, float unknown);
     void func_001A8C50();
     void func_001A8E10();
     void func_001A8F28();
