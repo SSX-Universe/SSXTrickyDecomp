@@ -6,10 +6,21 @@ INCLUDE_ASM("_Unknown/tu_002086D8", DoCancel__9cAsyncSysb);
 #ifdef SKIP_ASM
 // Takes the current request off the queues and cancels its file operation if one is running; with bAll the
 // waiting requests are dropped too. Then the next load is started.
-// 95.7%, see doc/problematic_functions.md
 void cAsyncSys::DoCancel(bool bAll)
 {
-    int userHandle = mUserHandle.Pop();
+    // The first pop is written out, with these names, in SSX 3's source (sound/asyncsys); retail does not lay it out like the
+    // inline Pop of the other three, which gives 95.7% here.
+    int userHandle = -1;
+    {
+        cCircBuffer* queue = &mUserHandle;
+        if (queue->Head != queue->Tail) {
+            int value = queue->Array[queue->Tail];
+            if (++queue->Tail >= queue->ArraySize) {
+                queue->Tail = 0;
+            }
+            userHandle = value;
+        }
+    }
     int filenameIndex = mFilenameIndex.Pop();
     int memType = mMemType.Pop();
     mMainMemFlags.Pop();

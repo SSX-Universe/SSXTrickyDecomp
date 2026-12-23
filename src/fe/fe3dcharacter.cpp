@@ -12,6 +12,7 @@
 #include "fe/fe3dscene.h"
 #include "ui/overlayman_callees.h"
 #include "_Unknown/tu_00201B50.h"
+#include "render/lightman.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -133,6 +134,132 @@ int cFE3DCharacter::func_002663E8()
 #endif
 
 INCLUDE_ASM("fe/fe3dcharacter", unknownSlot10__14cFE3DCharacteri);
+#ifdef SKIP_ASM
+void func_00250C10(float angle, float* sine, float* cosine);
+
+// Turns the matrix into the rotation by the angle about the axis (SSX 3's t4Matrix::setRotation).
+inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
+{
+    float s;
+    float c;
+    func_00250C10(angle, &s, &c);
+    float t = 1.0f - c;
+    float tx = t * axis.Vector.X;
+    float ty = t * axis.Vector.Y;
+    float tz = t * axis.Vector.Z;
+    float sx = s * axis.Vector.X;
+    float sy = s * axis.Vector.Y;
+    float sz = s * axis.Vector.Z;
+    m.Rows[0].Vector.X = tx * axis.Vector.X + c;
+    m.Rows[1].Vector.X = tx * axis.Vector.Y + sz;
+    m.Rows[2].Vector.X = tx * axis.Vector.Z - sy;
+    m.Rows[3].Vector.X = 0.0f;
+    m.Rows[0].Vector.Y = ty * axis.Vector.X - sz;
+    m.Rows[1].Vector.Y = ty * axis.Vector.Y + c;
+    m.Rows[2].Vector.Y = ty * axis.Vector.Z + sx;
+    m.Rows[3].Vector.Y = 0.0f;
+    m.Rows[0].Vector.Z = tz * axis.Vector.X + sy;
+    m.Rows[1].Vector.Z = tz * axis.Vector.Y - sx;
+    m.Rows[2].Vector.Z = tz * axis.Vector.Z + c;
+    m.Rows[3].Vector.Z = 0.0f;
+    m.Rows[0].Vector.W = 0.0f;
+    m.Rows[1].Vector.W = 0.0f;
+    m.Rows[2].Vector.W = 0.0f;
+    m.Rows[3].Vector.W = 1.0f;
+}
+
+// Turns the matrix by the angle about the axis (SSX 3's t4Matrix::rotate).
+inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
+{
+    t4Matrix rotation;
+    setRotation(rotation, axis, angle);
+    m *= rotation;
+}
+
+// Draws the rider unless the box around him is out of view: first with ambient light only as far as its red goes, then
+// lit by the three lights, which are turned into view space.
+void cFE3DCharacter::unknownSlot10(int value)
+{
+    if (Unknown14 && func_002663E8()) {
+        cFE3D* fe = D_00337C58->Unknown734; // read before the calls
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        t4Matrix matrix = *reinterpret_cast<t4Matrix*>(value);
+        if (Unknown0B8 >= 0) {
+            t4Vector axis(0.0f, 0.0f, 1.0f, 0.0f);
+            rotate(matrix, axis, Unknown0B8 * (-1.0f / 6.0f) * 3.1415927f - 1.5707964f);
+            axis = fe->Unknown60;
+            matrix.translate(axis);
+        }
+        t4Matrix copy = matrix;
+        Unknown0AC->Unknown79C.func_002083E8(&copy);
+        t4Matrix shadow = copy;
+        if (Unknown0A4 == 0) {
+            shadow.translate(t4Vector(0.0f, 1000.0f, 0.0f, 1.0f));
+            rotate(shadow, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), 1.5707964f);
+            rotate(shadow, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), 1.5707964f);
+            Unknown0AC->Unknown79C.getSkeleton(Unknown0AC->Unknown79C.Unknown3D3C[1])->func_00267F08();
+        }
+        Unknown0AC->Unknown79C.func_002083D8(&shadow);
+        Unknown0AC->Unknown79C.func_00208400();
+        {
+            t4Vector position = copy.Rows[3];
+            t4Vector min = position;
+            t4Vector max;
+            min.x() = position.Vector.X - 70.0f;
+            min.y() = position.Vector.Y - 70.0f;
+            min.z() = position.Vector.Z + -50.0f;
+            min.w() = 1.0f;
+            max.x() = position.Vector.X + 70.0f;
+            max.y() = position.Vector.Y + 70.0f;
+            max.z() = position.Vector.Z + 150.0f;
+            max.w() = 1.0f;
+            if (graphics->func_001E1B10(min, max) == 1) {
+                return;
+            }
+        }
+        if (Unknown159 == 6) {
+            graphics->SetShinyBoarder(true);
+        }
+        graphics->func_001E9698();
+        graphics->func_001E9478(1, 0, 0.08f);
+        graphics->func_001E94E8(0);
+        t4Vector directions[3];
+        t4Matrix view = graphics->GetView();
+        view.transpose();
+        tLightMats lights;
+        tLightMats full;
+        for (int i = 0; i < 3; i++) {
+            directions[i] = view * Lights.Directions[i];
+        }
+        float red = Lights.Ambient.X;
+        Lights.Ambient.X = 0.0f;
+        func_001CE140(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
+                      reinterpret_cast<t4Vector*>(&Lights.Colors[0]), &directions[1],
+                      reinterpret_cast<t4Vector*>(&Lights.Colors[1]), &directions[2],
+                      reinterpret_cast<t4Vector*>(&Lights.Colors[2]));
+        graphics->SetLightMats(lights);
+        graphics->func_001E94E8(0);
+        graphics->func_001E9418(1);
+        Unknown0AC->Unknown79C.func_00208010(0);
+        graphics->func_001E94E8(1);
+        graphics->func_001E9418(3);
+        Lights.Ambient.X = red;
+        func_001CE140(&lights, reinterpret_cast<t4Vector*>(&Lights.Ambient), &directions[0],
+                      reinterpret_cast<t4Vector*>(&Lights.Colors[0]), &directions[1],
+                      reinterpret_cast<t4Vector*>(&Lights.Colors[1]), &directions[2],
+                      reinterpret_cast<t4Vector*>(&Lights.Colors[2]));
+        graphics->SetLightMats(lights);
+        graphics->func_001E94E8(0);
+        Unknown0AC->Unknown79C.func_00208010(0);
+        graphics->func_001E94E8(1);
+        graphics->func_001E9478(1, 2, 0.08f);
+        graphics->func_001E9670();
+        func_001CE278(&full);
+        graphics->SetLightMats(full);
+        graphics->SetShinyBoarder(false);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dcharacter", unknownSlot12__14cFE3DCharacter);
 #ifdef SKIP_ASM
@@ -463,5 +590,12 @@ INCLUDE_ASM("fe/fe3dcharacter", func_00267EA0);
 INCLUDE_ASM("fe/fe3dcharacter", func_00267EC8);
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267F08__13cAIUnknown7C0);
+#ifdef SKIP_ASM
+// Clears the joints' angles.
+void cAIUnknown7C0::func_00267F08()
+{
+    MEM_fill(Unknown000, 0, sizeof(Unknown000));
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267F18);
