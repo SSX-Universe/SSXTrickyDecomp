@@ -310,7 +310,6 @@ void cPS2GraphicsMan::Purge()
 
 INCLUDE_ASM("render/ps2graphicsman", GetDisplayMode__15cPS2GraphicsManiiii);
 #ifdef SKIP_ASM
-// 73.8%, see doc/problematic_functions.md
 int cPS2GraphicsMan::GetDisplayMode(int width, int height, int colourBits, int zBits)
 {
     tDisplayMode* displayModes = DisplayModes;
@@ -358,7 +357,6 @@ int cPS2GraphicsMan::SetDisplayMode(int width, int height, int colourBits, int z
 
 INCLUDE_ASM("render/ps2graphicsman", SetDisplayMode__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 bool cPS2GraphicsMan::SetDisplayMode(int mode)
 {
     if (CurrentDisplayMode == mode) {
@@ -745,7 +743,6 @@ void cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat format)
 
 INCLUDE_ASM("render/ps2graphicsman", DrawFrame__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 96%, see doc/problematic_functions.md
 void cPS2GraphicsMan::DrawFrame()
 {
     unsigned long* chain = VifPtr;
@@ -1131,7 +1128,6 @@ void cPS2GraphicsMan::func_001DEB40(tGraphicsNode* node, int list)
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DEBD0__15cPS2GraphicsManP13tGraphicsNode);
 #ifdef SKIP_ASM
-// 68%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001DEBD0(tGraphicsNode* node)
 {
     if (node->Prev == 0) {
@@ -1251,7 +1247,6 @@ INCLUDE_ASM("render/ps2graphicsman", func_001DF120);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DF2D8__15cPS2GraphicsManiPCPCUl);
 #ifdef SKIP_ASM
-// 98%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001DF2D8(int numMatrices, const unsigned long* const* matrices)
 {
     *VifPtr++ = (numMatrices * 4 + 2) | 0x10000000;
@@ -1396,7 +1391,6 @@ bool cPS2GraphicsMan::IsZFormatCompatible(int frameFormat, int zFormat)
 
 INCLUDE_ASM("render/ps2graphicsman", ApplyDisplayMode__15cPS2GraphicsManUiUiUiUisss);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
 extern unsigned int D_003BBA6C; // the display's width and height
 extern unsigned int D_003BBA70;
 
@@ -1916,7 +1910,6 @@ void cPS2GraphicsMan::OnDMAInterrupt()
 
 INCLUDE_ASM("render/ps2graphicsman", IsFrameReady__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 68%, see doc/problematic_functions.md
 bool cPS2GraphicsMan::IsFrameReady()
 {
     if (VifBufState[CurrentVifBuf] == VIFBUF_FREE || VifBufState[CurrentVifBuf] == VIFBUF_FILLING) {
@@ -2074,7 +2067,6 @@ INCLUDE_ASM("render/ps2graphicsman", ClipLineSegment__15cPS2GraphicsManP9tBxVert
 
 INCLUDE_ASM("render/ps2graphicsman", __12cPS2GridMeshiiP15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-// 87%, see doc/problematic_functions.md
 // One block holds both packed vertex buffers and both strip arrays; mbOK says whether it was allocated.
 cPS2GridMesh::cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags)
 {
@@ -2278,7 +2270,6 @@ INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixiP8t4Matri
 
 INCLUDE_ASM("render/ps2graphicsman", GetPacketSize__12cPS2GridMeshii);
 #ifdef SKIP_ASM
-// 95%, see doc/problematic_functions.md
 // Splits the strips into chunks of at most 0xDD quadwords, then totals the DMA packet quadwords of one buffer.
 int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
 {
@@ -2535,7 +2526,6 @@ tViewportWindow cPS2GraphicsMan::GetViewportWindow()
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportWindow__15cPS2GraphicsManffff);
 #ifdef SKIP_ASM
-// 78.0%, see doc/problematic_functions.md
 // Sets the top viewport's window, kept inside the TV's safe area, and its scissor.
 void cPS2GraphicsMan::SetViewportWindow(float x, float y, float w, float h)
 {
@@ -3141,7 +3131,6 @@ float cPS2GraphicsMan::GetFilterBrightness()
 
 INCLUDE_ASM("render/ps2graphicsman", SetFilterBrightness__15cPS2GraphicsManf);
 #ifdef SKIP_ASM
-// 98.1%, see doc/problematic_functions.md
 void cPS2GraphicsMan::SetFilterBrightness(float brightness)
 {
     FilterBrightness = bracket(0.0f, brightness, 2.0f);
