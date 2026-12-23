@@ -5,6 +5,8 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `unknownSlot2__13cSkelSequence` | `_Unknown/tu_00203A40` | 91.7% | Missing nop before the lower bound comparison and trailing padding nop. | Else-if and early return, both orders of the lower bound float stores. |
+| `sceMpegGetPictureRAW8` | `_Unknown/tu_002E9E70` | 94.3% | Zero stores to width and output mode are reversed. | Mode first, after the dimensions, and between output and dimensions. |
 | `__13cAsyncBigFile` | `_Unknown/tu_0023B520` | 71.0% | Saved registers and scheduling of the shared semaphore reference count differ. | Member initializer list and body assignments, both orders of final flag updates. |
 | `func_002713B0__10cFE3DSound` | `_Unknown/tu_00270328` | 89.7% | Saved register order and final audio pointer load differ. | Direct options pointer and table local. |
 | `func_00271390__10cFE3DSoundi` | `_Unknown/tu_00270328` | 96.2% | Audio global and final virtual call use different registers. | Inline scene update with render-ready loop and early restart guard. |
