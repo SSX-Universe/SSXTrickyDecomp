@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#pragma implementation "tu_00198810.h"
 #include "_Unknown/tu_00198810.h"
 #include "object/railmannode.h"
 #include "object/scriptnode.h"
@@ -7,18 +8,110 @@
 #include "bx/appman.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
+#include "bx/bxutil.h"
+#include "math/eamath.h"
+#include "ui/overlaycolours.h"
+
+// Here because the constructors have it in line.
+inline void cAnimObjectNode::func_0019AAB0()
+{
+    tModelRecord* model = Instance->m_Model;
+    tModelMesh* mesh = model->m_Meshes;
+    int i;
+    FrameCount = 0;
+    for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        if (mesh->Unknown10) {
+            FrameCount++;
+        }
+    }
+    if (FrameCount) {
+        Frames = new ("MeshAnimFrames", 0x50000000) cMeshAnimFrame[FrameCount];
+    } else {
+        Frames = 0;
+    }
+    mesh = model->m_Meshes;
+    int frame = 0;
+    for (i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        if (mesh->Unknown10) {
+            Frames[frame++].setAnimRecord(mesh->Unknown10, CurrTime);
+        }
+    }
+}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", __15cAnimObjectNodeiiP15tInstanceRecordP15tAnimObjectDataii);
+#ifdef SKIP_ASM
+// 96.9%, see doc/problematic_functions.md
+cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance, tAnimObjectData* data, int start,
+                                 int flag)
+    : cControllerNode(bucket, type, instance)
+{
+    tModelRecord* model = instance->m_Model;
+    Bounds = 0;
+    AnimType = data->Type;
+    FromTime = data->FromTime < 0.0f ? 0.0f : data->FromTime;
+    ToTime = data->ToTime < 0.0f ? model->Unknown14 : data->ToTime;
+    Unknown18 = EA::Math::floatToInt(data->Unknown20 * 60.0f);
+    FromTime /= 30.0f;
+    ToTime /= 30.0f;
+    float time = FromTime;
+    if (data->RandomStart) {
+        time = func_0023D4F8(FromTime, ToTime);
+    }
+    CurrTime = time;
+    if (data->SpeedRange != 0.0f) {
+        AnimSpeed = func_0023D560(data->Speed / 30.0f, data->SpeedRange / 30.0f) * (1.0f / 60.0f);
+    } else {
+        AnimSpeed = data->Speed / 30.0f * (1.0f / 60.0f);
+    }
+    if (data->Dir == 4) {
+        AnimSpeed = -AnimSpeed;
+    }
+    Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+    func_0019AAB0();
+    if (flag) {
+        cAnimObjectNode::func_00199258();
+    }
+    Delay = 0;
+    AnimActive = 1;
+    AnimComplete = 0;
+    if (start) {
+        Unknown1C = Unknown18;
+    } else {
+        Unknown1C = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", __15cAnimObjectNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cAnimObjectNode::cAnimObjectNode(int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+{
+    data->read(reinterpret_cast<char*>(static_cast<cAnimObjectNodeState*>(this)), sizeof(cAnimObjectNodeState));
+    Bounds = 0;
+    int hasBounds;
+    data->read(reinterpret_cast<char*>(&hasBounds), sizeof(hasBounds));
+    if (hasBounds) {
+        func_001999E8();
+        data->read(reinterpret_cast<char*>(&Bounds->Center), sizeof(t4Vector));
+        data->read(reinterpret_cast<char*>(&Bounds->UnknownC8), sizeof(t3Vector));
+    }
+    func_0019AAB0();
+    if (FrameCount) {
+        for (int i = 0; i < FrameCount; i++) {
+            Frames[i].readFromReplayFrame(data);
+        }
+    }
+    cAnimObjectNode::func_00199258();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", _$_15cAnimObjectNode);
 #ifdef SKIP_ASM
 cAnimObjectNode::~cAnimObjectNode()
 {
     if (Bounds) {
-        D_00337C58->Unknown730->Unknown30->func_0014FB38(reinterpret_cast<cBroadPhaseBox*>(Bounds->Box));
+        D_00337C58->Unknown730->Unknown30->func_0014FB38(&Bounds->Box);
         delete Bounds;
     }
     if (Frames) {
@@ -43,6 +136,15 @@ void cAnimObjectNode::func_0013B798(tScriptRider* rider, const tScriptPose* star
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_00198FC0__15cAnimObjectNode);
+#ifdef SKIP_ASM
+// Moves the bounds to where the object is.
+void cAnimObjectNode::func_00198FC0()
+{
+    Bounds->Min = Bounds->Center - Bounds->Extent;
+    Bounds->Max = Bounds->Center + Bounds->Extent;
+    D_00337C58->Unknown730->Unknown30->func_0014FE68(&Bounds->Box);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_00199030__15cAnimObjectNode);
 #ifdef SKIP_ASM
@@ -55,6 +157,56 @@ void cAnimObjectNode::func_00199030()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", update__15cAnimObjectNode);
+#ifdef SKIP_ASM
+void cAnimObjectNode::update()
+{
+    if (Bounds) {
+        func_00198FC0();
+    }
+    func_00199030();
+    if (!AnimComplete) {
+        if (AnimActive) {
+            if (Delay <= 0.0f) {
+                CurrTime += AnimSpeed;
+                if (AnimSpeed >= 0.0f) {
+                    if (CurrTime >= ToTime) {
+                        if (AnimType == 2) {
+                            AnimSpeed = -AnimSpeed;
+                            CurrTime = ToTime - (CurrTime - ToTime);
+                        } else if (AnimType == 1) {
+                            CurrTime = FromTime + (CurrTime - ToTime);
+                        } else {
+                            CurrTime = ToTime;
+                        }
+                        if (AnimType == 0) {
+                            AnimComplete = 1;
+                        }
+                    }
+                } else if (CurrTime <= FromTime) {
+                    if (AnimType == 2) {
+                        AnimSpeed = -AnimSpeed;
+                        CurrTime = FromTime + (FromTime - CurrTime);
+                    } else if (AnimType == 1) {
+                        CurrTime = ToTime - (FromTime - CurrTime);
+                    } else {
+                        CurrTime = FromTime;
+                    }
+                    if (AnimType == 0) {
+                        AnimComplete = 1;
+                    }
+                }
+            }
+            if (Delay > 0.0f) {
+                Delay--;
+            }
+        }
+        func_00199258();
+        if (AnimComplete) {
+            expire(true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", loseFocus__15cAnimObjectNode);
 #ifdef SKIP_ASM
@@ -89,8 +241,76 @@ void cAnimObjectNode::func_0017DF00()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_00199320__15cAnimObjectNodeP15tInstanceRecordi);
+#ifdef SKIP_ASM
+// Draws an instance with the node's frames as its meshes' matrices, when it is in view (or always when flag is 0).
+void cAnimObjectNode::func_00199320(tInstanceRecord* instance, int flag)
+{
+    if (flag && !func_0019AA18()) {
+        return;
+    }
+    tModelRecord* model = Instance->m_Model;
+    tModelMesh* mesh = model->m_Meshes;
+    t4Matrix matrices[24];
+    int frame = 0;
+    for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        if (mesh->Unknown10) {
+            int parent = mesh->Unknown00;
+            if (parent != -1) {
+                matrices[i] = *func_001998D0(frame++) * matrices[parent];
+            } else {
+                matrices[i] = *func_001998D0(frame++);
+            }
+        } else {
+            int parent = mesh->Unknown00;
+            if (parent != -1) {
+                matrices[i] = *mesh->Unknown14 * matrices[parent];
+            } else {
+                matrices[i] = *mesh->Unknown14;
+            }
+        }
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    if (func_0013B7B0() || (model->Unknown10 & 2)) {
+        graphics->func_001E9478(0, 2, 0.01f);
+        graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model), Instance->m_MaterialBlock,
+                              instance->m_fmTransform, &Instance->Unknown40, matrices, 0);
+        graphics->func_001E9478(0, 2, 0.08f);
+    } else {
+        tLightMatrices lights;
+        t4Vector colours[3];
+        t4Vector directions[3];
+        t4Vector ambient;
+        t4Vector position = instance->getPosition();
+        func_0025A160(&D_00346488, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
+                      reinterpret_cast<tBoarderRenderVector*>(colours),
+                      reinterpret_cast<tBoarderRenderVector*>(directions));
+        func_001CE140(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
+                      &colours[2]);
+        func_001CE310(&lights, &instance->m_fmTransform);
+        graphics->func_001E9478(0, 2, 0.01f);
+        graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model), Instance->m_MaterialBlock,
+                              instance->m_fmTransform, &lights.Directions, matrices, 0);
+        graphics->func_001E9478(0, 2, 0.08f);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", signal__15cAnimObjectNodeif);
+#ifdef SKIP_ASM
+void cAnimObjectNode::signal(int signal, float arg)
+{
+    if (signal == 1) {
+        Delay = EA::Math::floatToInt(arg * 60.0f);
+    } else if (signal == 4) {
+        float time = arg / 30.0f;
+        if (time >= FromTime && time <= ToTime) {
+            CurrTime = time;
+        }
+    } else {
+        cControllerNode::signal(signal, arg);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_001998D0__15cAnimObjectNodei);
 #ifdef SKIP_ASM
@@ -127,6 +347,44 @@ void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_001999E8__15cAnimObjectNode);
+#ifdef SKIP_ASM
+// 98.8%, see doc/problematic_functions.md
+// Makes the bounds: a cube around the instance that holds it whichever way it is turned.
+void cAnimObjectNode::func_001999E8()
+{
+    Bounds = new ("AnimOverlapInfo", 0x40000000) tAnimObjectBounds;
+    t4Vector min = t4Vector(Instance->m_fvMin, 1.0f) - Instance->getPosition();
+    t4Vector max = t4Vector(Instance->m_fvMax, 1.0f) - Instance->getPosition();
+    float extent = 1e-10f;
+    if (extent < fabsf(min.Vector.X)) {
+        extent = fabsf(min.Vector.X);
+    }
+    if (extent < fabsf(max.Vector.X)) {
+        extent = fabsf(max.Vector.X);
+    }
+    if (extent < fabsf(min.Vector.Y)) {
+        extent = fabsf(min.Vector.Y);
+    }
+    if (extent < fabsf(max.Vector.Y)) {
+        extent = fabsf(max.Vector.Y);
+    }
+    if (extent < fabsf(min.Vector.Z)) {
+        extent = fabsf(min.Vector.Z);
+    }
+    if (extent < fabsf(max.Vector.Z)) {
+        extent = fabsf(max.Vector.Z);
+    }
+    Bounds->Center = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    Bounds->UnknownC8 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+    Bounds->Extent = t4Vector(extent, extent, extent, 0.0f);
+    Bounds->Min = Instance->getPosition() + t4Vector(-extent, -extent, -extent, 0.0f);
+    Bounds->Max = Instance->getPosition() + t4Vector(extent, extent, extent, 0.0f);
+    Bounds->Box.setOwner(this);
+    func_001507E8(&Bounds->Box, &Bounds->Min, &Bounds->Max);
+    D_00337C58->Unknown730->Unknown30->func_0014FA70(&Bounds->Box);
+    Instance->m_iFlags &= ~0x60u;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_00199CC8__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
 #ifdef SKIP_ASM
@@ -166,6 +424,37 @@ cAnimDeltaNode::cAnimDeltaNode(int bucket, cBxReplayFrame* data) : cAnimObjectNo
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", update__14cAnimDeltaNode);
+#ifdef SKIP_ASM
+void cAnimDeltaNode::update()
+{
+    if (AnimComplete) {
+        func_00199030();
+        return;
+    }
+    if (Delta >= 0.0f) {
+        if (Delta > 0.0f) {
+            Delta -= fabsf(AnimSpeed);
+            if (Delta < 0.0f) {
+                Delta = 0.0f;
+            }
+        }
+        cAnimObjectNode::update();
+        if (Delta > 0.0f) {
+            AnimActive = 1;
+        } else {
+            AnimActive = 0;
+        }
+    } else {
+        func_00199030();
+        if (Delay > 0) {
+            Delay--;
+        }
+        if (AnimComplete) {
+            expire(true);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", signal__14cAnimDeltaNodeif);
 #ifdef SKIP_ASM
@@ -189,6 +478,27 @@ void cAnimDeltaNode::writeToReplayFrame(cBxReplayFrame* data)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", __14cAnimComboNodeiP15tInstanceRecordP15tAnimObjectDatai);
+#ifdef SKIP_ASM
+// 98.5%, see doc/problematic_functions.md
+cAnimComboNode::cAnimComboNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start)
+    : cAnimObjectNode(bucket, 0x102, instance, data, start, 0)
+{
+    tModelRecord* model = instance->m_Model;
+    tAnimComboData* combo = static_cast<tAnimComboData*>(data);
+    FromTime2 = combo->StartTime < 0.0f ? data->ToTime : combo->StartTime;
+    ToTime2 = combo->EndTime < 0.0f ? model->Unknown14 : combo->EndTime;
+    FromTime2 /= 30.0f;
+    ToTime2 /= 30.0f;
+    AnimSpeed2 = combo->ComboSpeed / 30.0f * (1.0f / 60.0f);
+    Stop = combo->StopAtEnd != 0;
+    StopInPlace = combo->StopAtEnd < 0;
+    ComboXform = new ("ComboXform", 0x40000000) t4Matrix[FrameCount];
+    AnimActive2 = 0;
+    AnimComplete2 = 0;
+    CurrTime2 = 0.0f;
+    cAnimComboNode::func_00199258();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", __14cAnimComboNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -237,7 +547,6 @@ void cAnimComboNode::update()
 
 INCLUDE_ASM("_Unknown/tu_00198810", signal__14cAnimComboNodeif);
 #ifdef SKIP_ASM
-// 91.6%, see doc/problematic_functions.md
 void cAnimComboNode::signal(int signal, float arg)
 {
     if (signal == 3) {
@@ -248,7 +557,7 @@ void cAnimComboNode::signal(int signal, float arg)
                 tModelMesh* mesh = model->m_Meshes;
                 for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
                     if (mesh->Unknown10) {
-                        ComboXform[frame] = Frames[frame].FrameMatrix;
+                        ComboXform[frame] = Frames[frame].getFrameMatrix();
                         frame++;
                     }
                 }
@@ -291,31 +600,54 @@ void cAnimComboNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_00199258__14cAnimComboNode);
 #ifdef SKIP_ASM
-// 88.2%, see doc/problematic_functions.md
 void cAnimComboNode::func_00199258()
 {
-    if (Frames) {
-        if (AnimActive2 || (StopInPlace && AnimComplete2)) {
-            for (int i = 0; i < FrameCount; i++) {
-                Frames[i].update(CurrTime2);
-            }
-            int frame = 0;
-            tModelRecord* model = Instance->m_Model;
-            tModelMesh* mesh = model->m_Meshes;
-            for (int j = 0; j < model->m_iNumMeshes; j++, mesh++) {
-                if (mesh->Unknown10) {
-                    Frames[frame].func_001CB658(ComboXform[frame]);
-                    frame++;
-                }
-            }
-        } else {
-            cAnimObjectNode::func_00199258();
+    if (!Frames) {
+        return;
+    }
+    if (AnimActive2 || (StopInPlace && AnimComplete2)) {
+        int i;
+        for (i = 0; i < FrameCount; i++) {
+            Frames[i].update(CurrTime2);
         }
+        tModelRecord* model = Instance->m_Model;
+        tModelMesh* mesh = model->m_Meshes;
+        i = 0;
+        for (int j = 0; j < model->m_iNumMeshes; j++, mesh++) {
+            if (mesh->Unknown10) {
+                Frames[i].func_001CB658(ComboXform[i]);
+                i++;
+            }
+        }
+    } else {
+        cAnimObjectNode::func_00199258();
     }
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", __16cAnimTexFlipNodeiP15tInstanceRecordP15tAnimObjectDatai);
+#ifdef SKIP_ASM
+// 91.1%, see doc/problematic_functions.md
+cAnimTexFlipNode::cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start)
+    : cAnimObjectNode(bucket, 0x103, instance, data, start, 1)
+{
+    tAnimTexFlipData* flipData = static_cast<tAnimTexFlipData*>(data);
+    FlipTime = 0;
+    FlipStep = flipData->FlipSpeed * (1.0f / 60.0f);
+    float first = FlipTime;
+    if (flipData->StartTexture < first) {
+        Texture = EA::Math::floatToInt(EA::Math::fCeil(frand(8.0f) + first));
+    } else {
+        Texture = flipData->StartTexture;
+    }
+    if (flipData->StartTexture == -2.0f) {
+        RandomTexture = 1;
+    } else {
+        RandomTexture = 0;
+    }
+    Flip.func_00142AF0(Instance, Texture);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", __16cAnimTexFlipNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -327,6 +659,30 @@ cAnimTexFlipNode::cAnimTexFlipNode(int bucket, cBxReplayFrame* data) : cAnimObje
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", update__16cAnimTexFlipNode);
+#ifdef SKIP_ASM
+// 96.1%, see doc/problematic_functions.md
+void cAnimTexFlipNode::update()
+{
+    if (FlipStep > 0.0f) {
+        FlipTime += FlipStep;
+        if (FlipTime >= 1.0f) {
+            FlipTime -= 1.0f;
+            cTexFlip& flip = Flip;
+            if (RandomTexture && flip.NumTexFlipMaterials >= 2) {
+                Texture = EA::Math::floatToInt(
+                    EA::Math::fCeil(frand(0.0f, static_cast<float>(flip.NumTexFlipMaterials - 1))));
+            } else {
+                Texture++;
+                if (Texture >= flip.NumTexFlipMaterials) {
+                    Texture = 0;
+                }
+            }
+            flip.func_00142C78(Texture);
+        }
+    }
+    cAnimObjectNode::update();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0017DF00__16cAnimTexFlipNode);
 #ifdef SKIP_ASM
@@ -362,15 +718,6 @@ void cAnimTexFlipNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("_Unknown/tu_00198810", _GLOBAL_$I$__15cAnimObjectNodeiiP15tInstanceRecordP15tAnimObjectDataii);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019AA18__15cAnimObjectNode);
-#ifdef SKIP_ASM
-// 62.6%, see doc/problematic_functions.md
-bool cAnimObjectNode::func_0019AA18()
-{
-    t4Vector min(Instance->m_fvMin.Vector.X, Instance->m_fvMin.Vector.Y, Instance->m_fvMin.Vector.Z, 1.0f);
-    t4Vector max(Instance->m_fvMax.Vector.X, Instance->m_fvMax.Vector.Y, Instance->m_fvMax.Vector.Z, 1.0f);
-    return D_00337C58->Unknown724->func_001E1B10(min, max) != 1;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019AAB0__15cAnimObjectNode);
 
