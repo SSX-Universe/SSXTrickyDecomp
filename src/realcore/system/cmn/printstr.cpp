@@ -28,24 +28,24 @@ void PRINT_movedevice(PRINTDEVICE device, int state)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE3F0);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movechannel__F12PRINTCHANNELi);
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE4C0);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_init);
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE5D0);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_restore__Fv);
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE5E8);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_string);
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicestate);
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE748);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_getdevicestate__F11PRINTDEVICE);
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE798);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicename__F11PRINTDEVICEPCcPF12PRINTCHANNELPCc_v);
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE800);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setchannelstate);
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE848);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_getchannelstate__F12PRINTCHANNEL);
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE890);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setchannelname__F12PRINTCHANNELPCc);
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_002CE8E0);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_todevice__F11PRINTDEVICE12PRINTCHANNELPCc);

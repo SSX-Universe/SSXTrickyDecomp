@@ -86,7 +86,7 @@ INCLUDE_ASM("sound/musicsys", func_00223158__Fv);
 #ifdef SKIP_ASM
 int func_00223158()
 {
-    return static_cast<int>(static_cast<float>(func_002CFAC0()) / static_cast<float>(D_003BBA9C) * 1000.0f);
+    return static_cast<int>(static_cast<float>(TIMER_gettick()) / static_cast<float>(D_003BBA9C) * 1000.0f);
 }
 #endif
 
@@ -261,7 +261,7 @@ void func_00223648(int (*timerCallback)(), void (*callback)(), void (*shutdown)(
     D_00343144 = shutdown;
     D_00343140 = callback;
     SNDSYS_add100hzclient(callback);
-    func_002CEBE8(func_00223128, 5, 100);
+    SYNCTASK_add(func_00223128, 5, 100);
     D_003BB9B4 = "libs/pathxSND.c";
     D_003BB9B8 = 381;
     D_00343130 = D_003BBAAC;

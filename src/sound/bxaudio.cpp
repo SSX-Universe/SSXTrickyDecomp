@@ -6,6 +6,8 @@
 #include "math/eamath.h"
 #include "realmem.h"
 #include "realthread.h"
+#include "realtimer.h"
+#include "synctask.h"
 #include <string.h>
 #include <stdio.h>
 #include "sound/fileparser.h"
@@ -48,7 +50,6 @@ int func_0020D928(int, int); // unnamed
 void func_002334B0(cBXAudio* audio); // unnamed
 void func_00230A00(cBXAudio* audio, const char* name); // unnamed
 void func_00230D78(cBXAudio* audio); // unnamed
-void func_002CFBB0(int); // unnamed
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
 
 #ifdef SKIP_ASM
@@ -987,12 +988,12 @@ void cBXAudio::func_00211960()
     STREAM_Destroy(2);
     func_00209A98();
     if (mBusy != 0) {
-        func_002CFBB0(2);
+        TIMER_waitticks(2);
         func_00209A98();
     }
     if (Unknown6E48 >= 0) {
         while (BANKMONITOR_GetHandle(Unknown6E48, MONITOR_BANK) != 0) {
-            func_002CED00(0);
+            SYNCTASK_run(0);
             func_0020EE58(1, 1.0f / 60.0f);
         }
     }

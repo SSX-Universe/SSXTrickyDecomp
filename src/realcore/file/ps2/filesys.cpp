@@ -192,7 +192,7 @@ int FILESYS_waitop(int op)
     }
     if (fop->status == 0) {
         do {
-            func_002CED00(0);
+            SYNCTASK_run(0);
             if (!OPVALID(op)) {
                 return -3;
             }

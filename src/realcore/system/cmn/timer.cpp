@@ -1,15 +1,15 @@
 #include "common.h"
 
-INCLUDE_ASM("realcore/system/cmn/timer", func_002CFAC0);
+INCLUDE_ASM("realcore/system/cmn/timer", TIMER_gettick);
 
-INCLUDE_ASM("realcore/system/cmn/timer", func_002CFAD0);
+INCLUDE_ASM("realcore/system/cmn/timer", TIMER_elapsedticks);
 
-INCLUDE_ASM("realcore/system/cmn/timer", func_002CFB00);
+INCLUDE_ASM("realcore/system/cmn/timer", TIMER_reset);
 
-INCLUDE_ASM("realcore/system/cmn/timer", func_002CFB18);
+INCLUDE_ASM("realcore/system/cmn/timer", TIMER_settimeout);
 
-INCLUDE_ASM("realcore/system/cmn/timer", func_002CFB48);
+INCLUDE_ASM("realcore/system/cmn/timer", TIMER_waittimeout);
 
-INCLUDE_ASM("realcore/system/cmn/timer", func_002CFB80);
+INCLUDE_ASM("realcore/system/cmn/timer", TIMER_testtimeout);
 
-INCLUDE_ASM("realcore/system/cmn/timer", func_002CFBB0__Fi);
+INCLUDE_ASM("realcore/system/cmn/timer", TIMER_waitticks);

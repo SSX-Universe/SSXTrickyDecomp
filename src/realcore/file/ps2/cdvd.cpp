@@ -420,7 +420,7 @@ int CDVD_init(int count, char* files, void (*callback)(int success))
         func_002E8380(CDVD_readcallback);
         D_00349D50.Callback = callback;
         D_00349D50.Buffer = D_00349DC0;
-        func_002CEBE8(CDVD_checkread, 0, 0);
+        SYNCTASK_add(CDVD_checkread, 0, 0);
         return D_00349D50.Count;
     }
     func_002E9B98();

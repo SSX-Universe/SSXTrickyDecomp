@@ -35,7 +35,7 @@ INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_init__Fii);
 void FILEDEV_init(int handles, int names)
 {
     D_003BBA64 = 0;
-    func_002CEBE8(FILEDEV_readexec, 0, 0);
+    SYNCTASK_add(FILEDEV_readexec, 0, 0);
     D_003BBA64 |= 2;
     if (names != 0) {
         D_003BBA64 |= 1;

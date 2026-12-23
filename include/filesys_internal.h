@@ -1,6 +1,8 @@
 #ifndef FILESYS_INTERNAL_H
 #define FILESYS_INTERNAL_H
 
+#include "synctask.h"
+
 // The file library's own view of its calls (plain C). filesys.h has the few the game uses. Names from SSX 3; the
 // functions other units already call by address keep their func_ names here.
 
@@ -108,7 +110,6 @@ int sceOpen(const char* name, int flags, ...);
 int sceLseek(int fd, int offset, int whence);
 int sceClose(int fd);
 int func_0030AE30(int fd, void* data, int size); // sceRead
-void func_002CEBE8(int (*func)(void), int interval, int delay); // SSX 3's SYNCTASK_add
 int sceWrite(int fd, const void* data, int size);
 }
 

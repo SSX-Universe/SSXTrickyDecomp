@@ -1,6 +1,9 @@
 #ifndef SND2_H
 #define SND2_H
 
+#include "realtimer.h"
+#include "synctask.h"
+
 // More calls into EA's sound library (SND) and its PATH music player, plain C. Unnamed: the library's own symbols
 // are not known (see snd.h).
 #ifdef __cplusplus
@@ -15,10 +18,8 @@ int func_002C1288(int handle, int arg);
 int func_002C15C8(int handle, short value, int flag);
 void func_002C1A38(int handle);      // destroys the player
 
-// PATH library start-up calls (unnamed): registers a callback the library timer calls (arguments 5 and 100 are what
-// the one caller passes), and a 100 Hz callback. The C library's printf (0x002FB578) goes in the library's print-hook
+// PATH library start-up calls (unnamed): a 100 Hz callback. The C library's printf (0x002FB578) goes in the library's print-hook
 // slot.
-void func_002CEBE8(int (*callback)(void), int a, int b);
 void SNDSYS_add100hzclient(void (*callback)(void));
 int printf(const char* format, ...);
 
@@ -26,9 +27,6 @@ int func_002D1718(int handle, int value, void* out); // plays a bank sound (unna
 
 // SND stream calls.
 int func_002D14D0(int bank); // whether the bank is in use
-int func_002CFAC0(void); // the library clock
-extern int D_003BBA9C; // its tick rate
-void SYNCTASK_del(int (*callback)(void)); // unregisters a callback of the library timer
 void* func_002CCF98(const char* name, int size, int flags); // allocates a named block
 int func_002D0F98(int* out, void* data);
 int SNDbankheadersize(int handle);

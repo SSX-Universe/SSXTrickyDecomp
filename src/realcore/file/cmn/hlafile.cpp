@@ -310,7 +310,7 @@ void ASYNCFILE_restore(void)
                 break;
             }
             if (THREAD_iscurrent(0)) {
-                func_002CED00(0);
+                SYNCTASK_run(0);
             }
             THREAD_yield(0);
         }

@@ -48,4 +48,4 @@ INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF7E0);
 
 INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF8E8);
 
-INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF9F0);
+INCLUDE_ASM("realcore/system/ps2/inittmr", tmrint);

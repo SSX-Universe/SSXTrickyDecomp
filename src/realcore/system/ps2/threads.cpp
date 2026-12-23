@@ -7,13 +7,13 @@
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CEE88);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CEEC0);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_init);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CEEF8);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_create);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CEF30);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_createparam);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CF008);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_destroy);
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CF068);
 
@@ -27,11 +27,11 @@ INCLUDE_ASM("realcore/system/ps2/threads", THREAD_getpriority);
 
 INCLUDE_ASM("realcore/system/ps2/threads", THREAD_setpriority);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CF2F8);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_testexit);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CF318);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_waitexit);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_002CF358);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_exit);
 
 INCLUDE_ASM("realcore/system/ps2/threads", func_002CF3C0);
 

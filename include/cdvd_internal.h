@@ -1,6 +1,8 @@
 #ifndef CDVD_INTERNAL_H
 #define CDVD_INTERNAL_H
 
+#include "synctask.h"
+
 // EA realcore's PS2 disc file system: an ISO 9660 directory walk into a hashed, sorted file table, and the reads
 // behind the disc file device. Names from SSX 3's realcore/file/ps2/cdvd.c; the layouts are Tricky's,
 // and the tCd* type names are descriptive.
@@ -99,7 +101,6 @@ int CDVD_readstep(int file, void* data, int offset, int size);
 int CDVD_getentry(int index, char* name, int* size);
 char* CDVD_findentry(const char* name);
 
-void func_002CEBE8(int (*func)(void), int interval, int delay); // SSX 3's SYNCTASK_add
 
 // The disc library calls used here.
 int sceCdInit(int mode);
