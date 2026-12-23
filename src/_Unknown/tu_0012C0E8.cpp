@@ -101,7 +101,6 @@ void cAIUnknown3E0PartA320::func_0012C190(tBoardSprayStrip& strip, float size, c
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C4D0__21cAIUnknown3E0PartA320R16tBoardSprayStripfRC8t4VectorT3T3T3fff);
 #ifdef SKIP_ASM
 // Shapes a strip as a fan, tapering to its two ends.
-// Partial, 97.9% (doc/problematic_functions.md).
 void cAIUnknown3E0PartA320::func_0012C4D0(tBoardSprayStrip& strip, float size, const t4Vector& lean, const t4Vector& side,
                                           const t4Vector& up, const t4Vector& across, float width,
                                           float alpha, float along)
@@ -117,10 +116,11 @@ void cAIUnknown3E0PartA320::func_0012C4D0(tBoardSprayStrip& strip, float size, c
             scale = 2.4f - scale;
         }
         float place = i / (strip.Unknown3B4 - 1.0f) * 2.0f - 1.0f; // from -1 to 1
-        float square = place * place;
+        float edge = place * place; // how near the strip's end this is: goes to the fourth power below
         float sine, cosine;
         func_00250C10(place * spread, &sine, &cosine);
-        float taper = 1.0f - square * square;
+        edge *= edge;
+        float taper = 1.0f - edge;
         t4Vector offset = cosine * side + sine * up;
         float radius = scale * size * taper;
         strip.Unknown000[i] = across * width * place;
