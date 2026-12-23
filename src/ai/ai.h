@@ -16,6 +16,7 @@ class cPS2GraphicsMan;
 #include "bx/appman.h"
 #include "main/gamedata.h"
 #include "ui/overlayman.h"
+#include "_Unknown/tu_00201B50.h"
 #include "_Unknown/tu_00203E98.h"
 #include "ai/boarderstate.h"
 #include "intersect/worldboarder.h"
@@ -764,28 +765,6 @@ public:
     /* 0x0 */ cBoarder* Unknown0;
     /* 0x4 */ char Unknown4[0x86C];
     /* 0x870 */ cLessonRiderLink* Unknown870;
-};
-
-// What the rider loads take by value (0x4 bytes).
-class tAIUnknown201A98 {
-public:
-    tAIUnknown201A98();
-
-    /* 0x0 */ unsigned int Unknown0 : 8;
-    /* 0x1 */ unsigned int Unknown1 : 5;
-    /* 0x1 */ unsigned int Unknown1_5 : 1;
-    /* 0x1 */ unsigned int Unknown1_6 : 18;
-};
-
-// The asynchronous rider loader (RTTI name; 0x3D4 bytes, a vtable pointer at 4 and twelve slots).
-class cAsyncBdrLoad {
-public:
-    cAsyncBdrLoad();
-    ~cAsyncBdrLoad();
-    void func_002010C8(cBoarder* rider, int arg);
-    void func_00201790(cBoarder* rider, int arg, tAIUnknown201A98 options);
-
-    /* 0x00 */ char Unknown00[0x3D4];
 };
 
 // The AI manager. Size 0x504 or more; the virtuals after slot 8 are its own.

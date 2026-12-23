@@ -1,0 +1,69 @@
+#ifndef UNKNOWN_TU_00201B50_H
+#define UNKNOWN_TU_00201B50_H
+
+#pragma interface
+
+#include "ai/asyncbigfile.h"
+
+class cBoarder;
+
+// Which of a rider's files to load. Unnamed: called after the function that sets all but Unknown13.
+struct tUnknown201A98 {
+    void func_00201A98();
+    unsigned int getUnknown8() const { return Unknown8; }
+    unsigned int getUnknown9() const { return Unknown9; }
+    unsigned int getUnknown10() const { return Unknown10; }
+    unsigned int getUnknown11() const { return Unknown11; }
+    unsigned int getUnknown12() const { return Unknown12; }
+
+    unsigned int Unknown0 : 8; // 0xF
+    unsigned int Unknown8 : 1; // the character's first two files
+    unsigned int Unknown9 : 1; // the character's third file
+    unsigned int Unknown10 : 1; // the board's last file
+    unsigned int Unknown11 : 1; // the board's third and fourth files
+    unsigned int Unknown12 : 1; // the board's first two files
+    unsigned int Unknown13 : 1;
+    unsigned int Unknown14 : 18;
+};
+
+// What is loaded for a rider: three files of the character and five of the board. Size 0x50.
+struct tBdrLoadSlot {
+    /* 0x00 */ int State; // 0 free, 1 loading, 2 loaded
+    /* 0x04 */ cBoarder* Boarder;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ tUnknown201A98 Flags;
+    /* 0x10 */ int CharacterFiles[3]; // indices of the requests, -1 for none
+    /* 0x1C */ char* CharacterData[3];
+    /* 0x28 */ int BoardFiles[5];
+    /* 0x3C */ char* BoardData[5];
+};
+
+// Loads the models and textures of a rider (RTTI name). Size 0x8.
+class cBdrLoad {
+public:
+    cBdrLoad() { Unknown00 = 0; }
+    virtual ~cBdrLoad();
+    void func_00201138(tBdrLoadSlot* slot); // gives the loaded data to the rider
+
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ // vtable pointer
+};
+
+// The asynchronous one (RTTI name). Size 0x3D4.
+class cAsyncBdrLoad : public cBdrLoad {
+public:
+    cAsyncBdrLoad();
+    virtual ~cAsyncBdrLoad();
+    void func_00201C10(cAsyncBigFile* characters, cAsyncBigFile* bodies, cAsyncBigFile* boards);
+    void func_00201C20(int index); // frees a slot
+    bool func_00201D30(int index); // whether a slot's files are loaded
+    int func_00201E68(cBoarder* rider, int arg, tUnknown201A98 flags); // starts loading; returns the slot, or -1 when none is free
+    void func_002021F8(int index); // uses what was loaded
+
+    /* 0x08 */ cAsyncBigFile* Unknown08; // the character's files
+    /* 0x0C */ cAsyncBigFile* Unknown0C; // where the third of them comes from, or 0
+    /* 0x10 */ cAsyncBigFile* Unknown10; // the board's files
+    /* 0x14 */ tBdrLoadSlot Slots[12];
+};
+
+#endif /* UNKNOWN_TU_00201B50_H */
