@@ -37,13 +37,14 @@ public:
     void func_001FF6C8(tRGB colour, float alpha);
     void func_001FF6D8(float a, float r, float g, float b);
     void func_0014EEE8(const tARGB& colour); // sets the colour
-    // The copies of func_0014EEE8 that six other files hold; nothing calls them.
+    // The copies of func_0014EEE8 that seven other files hold; nothing calls them.
     void func_00196690(const tARGB& colour);
     void func_001A6AB8(const tARGB& colour);
     void func_001BDA18(const tARGB& colour);
     void func_001F0560(const tARGB& colour);
     void func_00268CE0(const tARGB& colour);
     void func_001D5028(const tARGB& colour);
+    void func_00250000(const tARGB& colour);
     void func_0019C1E8(float x1, float y1, float x2, float y2); // a line
     void func_0019C310(float x1, float y1, float x2, float y2, const tARGB& start, const tARGB& end); // from one colour to another
     void func_0019C458(float x, float y, float w, float h); // a rectangle's outline
