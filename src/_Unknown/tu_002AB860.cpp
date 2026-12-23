@@ -1,6 +1,5 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "tu_002AB860.h"
 #include "_Unknown/tu_002AB860.h"
 #include "fe/fe3dscene.h"
 #include "string.h"
@@ -83,39 +82,16 @@ void cFE3DStateVideo::func_002ABA70(int value)
 INCLUDE_ASM("_Unknown/tu_002AB860", _GLOBAL_$I$onUpdate__15cFE3DStateVideo);
 
 INCLUDE_ASM("_Unknown/tu_002AB860", unknownSlot27__15cFE3DStateVideo);
-#ifdef SKIP_ASM
-void cFE3DStateVideo::unknownSlot27()
-{
-    Unknown154->unknownSlot3(-1);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AB860", func_002ABB50__15cFE3DStateVideoP10cFE3DState);
 
 INCLUDE_ASM("_Unknown/tu_002AB860", setFileName__15cFE3DStateVideoPCc);
-#ifdef SKIP_ASM
-void cFE3DStateVideo::setFileName(const char* value)
-{
-    libc__strcpy_newlib_(Unknown54, value);
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AB860", _$_15cFE3DStateVideo);
-#ifdef SKIP_ASM
-cFE3DStateVideo::~cFE3DStateVideo()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AB860", __15cFE3DStateVideo);
 
 INCLUDE_ASM("_Unknown/tu_002AB860", getStateType__15cFE3DStateVideo);
-#ifdef SKIP_ASM
-int cFE3DStateVideo::getStateType()
-{
-    return 12;
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_002AB860", D_003B5000);
 
