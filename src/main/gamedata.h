@@ -59,11 +59,13 @@ public:
     /* 0x08 */ const char* Prefix;
     /* 0x0C */ unsigned char Unknown0C[0x10]; // averaged into the four stats (func_0016B298)
     /* 0x1C */ unsigned char StatScale[4];
-    /* 0x20 */ char Unknown20[8];
+    /* 0x20 */ char Unknown20[4];
+    /* 0x24 */ float Unknown24;
     /* 0x28 */ int Unknown28;
     /* 0x2C */ char Unknown2C[4];
     /* 0x30 */ int Unknown30;
-    /* 0x34 */ char Unknown34[4];
+    /* 0x34 */ unsigned char Unknown34;
+    /* 0x35 */ char Unknown35[3];
 };
 
 // A record of the array at 0x10 of the table (0x14 bytes each, one per index of D_00332148's rows).
