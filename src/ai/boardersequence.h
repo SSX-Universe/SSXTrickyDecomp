@@ -12,7 +12,10 @@ public:
     /* 0x40 */ int Id;
     /* 0x44 */ int Count;
     /* 0x48 */ float Frame;
-    /* 0x4C */ char Unknown4C[0x18];
+    /* 0x4C */ float Frame1;
+    /* 0x50 */ float Frame2;
+    /* 0x54 */ float Weights[3];
+    /* 0x60 */ int Unknown60;
     /* 0x64 */ int Unknown64;
     /* 0x68 */ char Unknown68[4];
     /* 0x6C */ int Unknown6C;
@@ -33,10 +36,12 @@ public:
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     void func_00159B50();
     void func_00159BA8(int index, tSequenceAnim* anim);
+    void func_00159BB8(int index, int animation);
     void func_00159D88(int frames);
     void func_00159E38(int frames);
     float func_00159E80();
     void func_0015A030(float delta);
+    void func_0015A330(int frames);
 
     /* 0x78 */ tSequenceAnim* Animations[3];
     /* 0x84 */ int Unknown84[3];

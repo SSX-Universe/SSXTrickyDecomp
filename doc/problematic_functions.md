@@ -5,6 +5,12 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_001605A0__14cAIUnknown46C0P16cBoarderSequencef` | `_Unknown/tu_0015F060` | 98.2% | Retail inserts a nop before frame count conversion. | Checked both animation calls and weight stores. |
+| `func_00160140__14cAIUnknown46C0P16cBoarderSequence` | `_Unknown/tu_0015F060` | 94.4% | Retail inserts a nop before frame count conversion. | Compared the generated frame and weight assignments. |
+| `func_0015A330__16cBoarderSequencei` | `_Unknown/tu_00157DA0` | 70.1% | Duration conversion and rate scheduling. | Tried store orders and local duration. |
+| `func_00159E38__16cBoarderSequencei` | `_Unknown/tu_00157DA0` | 54.4% | Float constants and multiplication scheduled differently. | Tried local rate, duration and operand order. |
+| `func_00159D88__16cBoarderSequencei` | `_Unknown/tu_00157DA0` | 81.1% | Float scheduling and remaining frame subtraction. | Used a local speed and explicit integer frame conversion. |
+| `LoadAnim__16cAIUnknown3211A8ii` | `_Unknown/tu_00157DA0` | 88.9% | Retail computes the entry offset twice. | Tried pointer indexing and separate guards. |
 | `func_0016DB88__12CamAnimation` | `_Unknown/tu_0016BCB0` | 95.5% | Retail has a nop before the floating-point comparison. | Tried combined, nested and early null guards. |
 | `func_0016DAA8__12CamAnimation` | `_Unknown/tu_0016BCB0` | 97.9% | Operand order for the animation list address calculation. | Tried indexed access, pointer addition and a local list pointer. |
 | `func_0016DA10__12CamAnimationibRC8t4Vectorf` | `_Unknown/tu_0016BCB0` | 81.3% | Setup store scheduling and animation index addressing. | Tried different initialization orders. |

@@ -1,6 +1,8 @@
 #ifndef AI_ANIMBANK_H
 #define AI_ANIMBANK_H
 
+#include "ai/asyncbigfile.h"
+
 class tAnimMemBank {
 public:
     ~tAnimMemBank();
@@ -47,7 +49,6 @@ struct tAnimFileHeader {
     /* 0x08 */ int SecondOffset;
 };
 
-class cAsyncBigFile;
 struct tAnimKey {
     /* 0x00 */ unsigned short Bank;
     /* 0x02 */ unsigned short Anim;
@@ -81,10 +82,17 @@ public:
     tAnimKey func_00158D68(int index);
     tSequenceAnim* func_00158DC0(tAnimKey key);
     void func_00159070();
+    void func_00159140(int immediate);
+    void func_00159150(int immediate);
+    void func_00159730(int immediate);
+    void LoadAnim(int index, int immediate);
     void func_001597D0();
 
     /* 0x000 */ tAnimMemBank Bank;
-    /* 0x010 */ char Unknown010[0x714];
+    /* 0x010 */ int Unknown010;
+    /* 0x014 */ int Unknown014;
+    /* 0x018 */ int Pending[0x1BE];
+    /* 0x710 */ cAsyncBigFile File;
     /* 0x724 */ tAnimBankEntry Entries[0x1BE];
 };
 extern cAIUnknown3211A8 D_003211A8;

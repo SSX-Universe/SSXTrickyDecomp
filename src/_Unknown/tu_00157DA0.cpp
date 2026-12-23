@@ -8,6 +8,7 @@
 #include <stdio.h>
 
 extern const char* D_003258B0[];
+extern tAnimKey D_0039E468;
 extern tAnimKey D_003BC530[0x584];
 extern int D_003BDB40[0x584];
 
@@ -247,14 +248,59 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158EA0);
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158FC0);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159070__16cAIUnknown3211A8);
+#ifdef SKIP_ASM
+void cAIUnknown3211A8::func_00159070()
+{
+    cAsyncBigFile* file = &File;
+    Bank.func_00157EA8();
+    for (int i = 0; i < 0x1BE; i++) {
+        Entries[i].func_00158AF0();
+        Pending[i] = 0;
+    }
+    Unknown010 = 4;
+    Unknown014 = 0;
+    if (File.Unknown00) {
+        file->cAsyncBigFile::func_0023BEA0();
+    }
+    for (int j = 0; j < 0x584; j++) {
+        tAnimKey key = D_0039E468;
+        D_003BC530[j].Bank = key.Bank;
+        D_003BC530[j].Anim = key.Anim;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159140);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159140__16cAIUnknown3211A8i);
+#ifdef SKIP_ASM
+void cAIUnknown3211A8::func_00159140(int immediate)
+{
+    LoadAnim(4, immediate);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159150);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159150__16cAIUnknown3211A8i);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159730);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159730__16cAIUnknown3211A8i);
+#ifdef SKIP_ASM
+void cAIUnknown3211A8::func_00159730(int immediate)
+{
+    func_00159150(immediate);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", AnimLoader_LoadAnim);
+INCLUDE_ASM("_Unknown/tu_00157DA0", LoadAnim__16cAIUnknown3211A8ii);
+#ifdef SKIP_ASM
+// 88.9%, see doc/problematic_functions.md
+void cAIUnknown3211A8::LoadAnim(int index, int immediate)
+{
+    if (immediate) {
+        Entries[index].func_00158908(index);
+    } else if (!Pending[index] && !(Entries + index)->Header) {
+        Entries[index].func_001589B8(&File, index);
+        Pending[index] = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_001597D0__16cAIUnknown3211A8);
 #ifdef SKIP_ASM
@@ -348,11 +394,39 @@ void cBoarderSequence::func_00159BA8(int index, tSequenceAnim* anim)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159BB8);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159BB8__16cBoarderSequenceii);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159D88__16cBoarderSequencei);
+#ifdef SKIP_ASM
+// 81.1%, see doc/problematic_functions.md
+void cBoarderSequence::func_00159D88(int frames)
+{
+    float speed = fabsf(Unknown10);
+    if (!Unknown20) {
+        if (Unknown10 < 0.0f) {
+            Unknown60 = 0;
+        } else {
+            Unknown60 = Animations[0]->Frames->Count - 1;
+        }
+    }
+    if (frames < 0) {
+        frames = Animations[0]->Frames->Count - (static_cast<int>(Frame) + 1);
+        if (frames <= 0) {
+            frames = 1;
+        }
+    }
+    Unknown0C = speed * -30.0f / (frames * 60);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E38);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E38__16cBoarderSequencei);
+#ifdef SKIP_ASM
+// 54.4%, see doc/problematic_functions.md
+void cBoarderSequence::func_00159E38(int frames)
+{
+    Unknown0C = (1.0f - Unknown08) * (fabsf(Unknown10) * 30.0f / (frames * 60));
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E80__16cBoarderSequence);
 #ifdef SKIP_ASM
@@ -383,7 +457,21 @@ void cBoarderSequence::unknownSlot0()
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A030__16cBoarderSequencef);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A330);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A330__16cBoarderSequencei);
+#ifdef SKIP_ASM
+// 70.1%, see doc/problematic_functions.md
+void cBoarderSequence::func_0015A330(int frames)
+{
+    if (!frames) {
+        Unknown6C = 0xFFFFFFF;
+        Unknown70 = -1.0f;
+    } else {
+        float duration = frames * 60.0f;
+        Unknown6C = Animations[0]->Frames->Count - (frames + 1);
+        Unknown70 = fabsf(Unknown10) * -30.0f / duration;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", unknownSlot2__16cBoarderSequence);
 #ifdef SKIP_ASM

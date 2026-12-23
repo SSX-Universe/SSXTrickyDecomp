@@ -12,6 +12,8 @@ struct tRiderSequenceInfo {
     /* 0x14 */ char Unknown14[8];
 };
 extern tRiderSequenceInfo D_00325FA8[];
+extern int D_00379180[];
+extern int D_003791D0[][2];
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F060);
@@ -198,10 +200,38 @@ void cAIUnknown46C0::func_001600D0(cBxReplayFrame* frame)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00160140__14cAIUnknown46C0P16cBoarderSequence);
+#ifdef SKIP_ASM
+// 94.4%, see doc/problematic_functions.md
+void cAIUnknown46C0::func_00160140(cBoarderSequence* sequence)
+{
+    float progress = Unknown24->Unknown1F0.Vector.X;
+    sequence->func_00159BB8(0, D_00379180[Unknown24->Unknown420]);
+    sequence->Weights[0] = 1.0f;
+    sequence->Count = 1;
+    sequence->Frame = progress * (sequence->Animations[0]->Frames->Count - 1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001601D0__14cAIUnknown46C0P16cBoarderSequence);
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_001605A0__14cAIUnknown46C0P16cBoarderSequencef);
+#ifdef SKIP_ASM
+// 98.2%, see doc/problematic_functions.md
+void cAIUnknown46C0::func_001605A0(cBoarderSequence* sequence, float delta)
+{
+    int index = Unknown24->Unknown420;
+    float weight = Unknown24->Unknown208.Vector.X;
+    sequence->func_00159BB8(0, D_003791D0[index][0]);
+    sequence->Count = 1;
+    sequence->Weights[0] = 1.0f - weight;
+    sequence->func_0015A030(delta);
+    sequence->func_00159BB8(1, D_003791D0[index][1]);
+    sequence->Weights[1] = weight;
+    float progress = sequence->func_00159E80();
+    sequence->Count = 2;
+    sequence->Frame1 = progress * (sequence->Animations[1]->Frames->Count - 1);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00160680__14cAIUnknown46C0P16cBoarderSequencef);
 
