@@ -8329,3 +8329,6 @@ D_E0 = 0xE0; // allow_duplicated:True
 D_180 = 0x180; // allow_duplicated:True
 // Objects that asm also addresses by the labels inside them: their sizes.
 D_00349D50 = 0x00349D50; // size:0x44
+D_00341A38 = 0x00341A38; // size:0x2B0
+D_00341CE8 = 0x00341CE8; // size:0x68
+D_00346010 = 0x00346010; // size:0x3C4
