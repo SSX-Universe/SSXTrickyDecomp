@@ -145,7 +145,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `__7cReplayiii` | `_Unknown/tu_0018E850` | 97.1% | Retail loads the constant 0x8000 one instruction later. | - |
 | `func_0019B8C8__14cUnknown337FE8fffff` | `_Unknown/tu_0019B0D0` | 99.9% | Order of two multiplications. | - |
 | `func_0019BB48__14cUnknown337FE8fffffffff` | `_Unknown/tu_0019B0D0` | 99.9% | Order of two multiplications, as in `func_0019B8C8`. | - |
-| `func_001C72E8__FP5cGame` | `_Unknown/tu_001C7290` | 99.99% | Retail reads two floats at 0x74 and 0x70 of an address that is 0x90 further, ours at 0x54 and 0x50 of one that is 0xB0 further. | - |
 | `func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390` | `path/pathsys` | 98.0% | An addition is done before a vector is stored, and a `nop` is in another place. | - |
 | `setClamp__9cGSPacketii` | `render/bxps2ds` | 91.7% | Retail makes the register's value in `v0` on both paths, ours in the argument's register. | - |
 | `setScissor__9cGSPacketiiii` | `render/bxps2ds` | 94.0% | Order of the shifts and ors that make the register's value. | - |
