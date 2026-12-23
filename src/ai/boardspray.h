@@ -85,13 +85,17 @@ public:
     /* 0x0060 */ tBoardSprayParticle1C20 Unknown0060[75];
 };
 
+// Descriptive name: how a particle is blended (the number goes to func_001E9418). Retail's store of it doesn't alias the
+// ints beside it, so it is an enum.
+enum tBoardSprayBlend { tBoardSprayBlend_0, tBoardSprayBlend_5 = 5 };
+
 // One particle of the third ring (unnamed). Size 0x150.
 struct tBoardSprayParticle4B60 {
     tBoardSprayParticle4B60() {}
 
     /* 0x000 */ tParticleEmitter Unknown000; // drawn while it has particles
     /* 0x140 */ int Unknown140;              // the texture
-    /* 0x144 */ int Unknown144;              // for func_001E9418
+    /* 0x144 */ tBoardSprayBlend Unknown144; // for func_001E9418
     /* 0x148 */ char Unknown148[8];
 };
 

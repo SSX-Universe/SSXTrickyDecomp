@@ -1011,7 +1011,7 @@ void cAIUnknown3E0Part4B60::func_00131160()
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001311B0__21cAIUnknown3E0Part4B60P8cBoarder);
 #ifdef SKIP_ASM
-// Partial, 99.4% (doc/problematic_functions.md).
+// Partial, 99.97% (doc/problematic_functions.md).
 // Steps the emitters, then throws a new one behind the board: powder on snow, a trail in the air, chips on a rail, and
 // sparks on the hard surfaces.
 void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
@@ -1025,7 +1025,7 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
     t4Vector up = matrix.getZAxis();
     t4Vector side = matrix.getXAxis();
     t4Vector throwing(0.0f, 0.0f, 0.0f, 0.0f); // the emitter's velocity
-    int blend = 5;
+    tBoardSprayBlend blend = tBoardSprayBlend_5;
     float upSpeed = 400.0f;   // the spread of the velocities along the board's up,
     int texture = 0;
     float forwardSpeed = 50.0f; // along its heading
@@ -1056,7 +1056,7 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
             }
             Unknown0008 = 0;
             throwing += up * (lean * 1.1f * speed);
-            rate += lean * lean * 149.0f * rate;
+            rate *= lean * lean * 149.0f + 1.0f;
             float across = throwing * up; // how much of it goes along the board's up
             if (EA::Math::fAbs(across) < 450.0f) {
                 upSpeed = 300.0f;
@@ -1076,13 +1076,13 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
             rate *= surface->Unknown34;
             minSize = surface->Unknown38 * 0.8f;
             maxSize = surface->Unknown38 * 1.2f;
-            texture = surface->Unknown44;
             minLife = surface->Unknown3C;
             maxLife = surface->Unknown40;
+            texture = surface->Unknown44;
             opacity = surface->Unknown50;
             grey = surface->Unknown48;
             lighten = surface->Unknown4C;
-            blend = surface->Unknown54;
+            blend = static_cast<tBoardSprayBlend>(surface->Unknown54);
         }
     } else if (boarder->Unknown424 == MS_Air) {
         if (Unknown0008 == 0) {
@@ -1127,8 +1127,11 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
         colour.Values[2] += lighten;
         colour.Values[3] += lighten;
         clampColour(colour, 0.0f, 1.0f);
-        const t4Vector& start = t4Vector(colour.Values[1] * 128.0f, colour.Values[2] * 128.0f, colour.Values[3] * 128.0f,
-                       opacity * 128.0f);
+        t4Vector start;
+        start.x() = colour.Values[1] * 128.0f;
+        start.y() = colour.Values[2] * 128.0f;
+        start.z() = colour.Values[3] * 128.0f;
+        start.w() = opacity * 128.0f;
         t4Vector end(colour.Values[1] * 128.0f, colour.Values[2] * 128.0f, colour.Values[3] * 128.0f, 0.0f);
         Unknown0040[index].Unknown000.init(count, 1, 0.025f, 0.005f, t4Vector(0.0f, 0.0f, -100.0f, 0.0f), 5.0f);
         Unknown0040[index].Unknown000.randomize();
@@ -1186,7 +1189,7 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
             int index = (Unknown0004 + Unknown0000++) % 40;
             float spread = widening * (speed < 1666.6666f ? speed : 1666.6666f);
             float upSpread = spread * 0.35f < 1111.1111f ? spread * 0.35f : 1111.1111f;
-                Unknown0040[index].Unknown000.init(count, 7, 0.025f, 0.007f, t4Vector(0.0f, 0.0f, -2000.0f, 0.0f), 12.0f);
+            Unknown0040[index].Unknown000.init(count, 7, 0.025f, 0.007f, t4Vector(0.0f, 0.0f, -2000.0f, 0.0f), 12.0f);
             Unknown0040[index].Unknown000.randomize();
             Unknown0040[index].Unknown000.setSize(0.75f, 1.25f);
             Unknown0040[index].Unknown000.setLife(0.1f, sparkLife);
@@ -1202,7 +1205,7 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
             Unknown0040[index].Unknown000.setColour(t4Vector(200.0f, 90.0f, 0.0f, 80.0f), t4Vector(200.0f, 90.0f, 90.0f, 0.0f),
                               t4Vector(0.0f, 50.0f, 0.0f, 0.0f), t4Vector(0.0f, 0.0f, 50.0f, 0.0f), sparkLife);
             Unknown0040[index].Unknown000.setTime(0.03f);
-            Unknown0040[index].Unknown144 = 5;
+            Unknown0040[index].Unknown144 = tBoardSprayBlend_5;
             Unknown0040[index].Unknown140 = D_00337C58->Unknown30->Textures[0];
         }
         Unknown0010 = position;
