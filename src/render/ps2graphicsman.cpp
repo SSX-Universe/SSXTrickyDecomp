@@ -64,9 +64,9 @@ static inline void setCommand(tDrawState* state, bool& dirty, int command, unsig
 {
     int address = reinterpret_cast<int>(packet);
     if (state->Unknown10 != command || state->Unknown00 != address) {
-        state->Unknown00 = address;
         dirty = true;
         state->Unknown10 = command;
+        state->Unknown00 = address;
     }
 }
 
@@ -1026,16 +1026,15 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
 
 INCLUDE_ASM("render/ps2graphicsman", DrawMenuStrip__15cPS2GraphicsManiPC9tBxVertexi);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 // Draws a strip of menu vertices in packets of at most 0x49, each overlapping the last by two.
 void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unknown)
 {
     unsigned int program = reinterpret_cast<unsigned int>(D_5E0) >> 3;
     tDrawState* state = mCurrentDrawState;
     if (state->Unknown10 != 5 || state->Unknown00 != 0) {
-        mDrawStateDirty = true;
         state->Unknown10 = 5;
         state->Unknown00 = 0;
+        mDrawStateDirty = true;
     }
     ComputeNetMatrix();
     unsigned long prim;
@@ -2852,9 +2851,9 @@ void cPS2GraphicsMan::func_001E93B8(int value, int value2)
 {
     tDrawState* state = mCurrentDrawState;
     if (state->Unknown10 != value || state->Unknown00 != value2) {
-        state->Unknown00 = value2;
         mDrawStateDirty = true;
         state->Unknown10 = value;
+        state->Unknown00 = value2;
     }
 }
 #endif

@@ -6,6 +6,22 @@
 // The game's debug print (0x0023D5D0).
 void debug_printf(const char* format, ...);
 
+// A list of GS register writes being built: each entry is a 64-bit value followed by its register number. The code is
+// still asm in bx (0x001C0340 to 0x001C08B0); the class and function names are the SSX 3 decomp's stand-ins
+// (render/bxps2ds.h), the members' are descriptive.
+struct cGSPacket {
+    void setScissor(int x, int w, int y, int h); // SCISSOR_1 and SCISSOR_2
+    void setAlpha(int mode, unsigned char fix, int context); // ALPHA_1 or 2 from a blend mode
+    void setClamp(int mode, int context); // CLAMP_1 or 2
+    void setZBuffer(unsigned int page, unsigned int format, int mask, int context); // ZBUF_1 or 2; mask 1 stops depth writes
+    void setTest(int depthTest, int alphaTest, int reference, int context); // TEST_1 or 2
+    void closeList(unsigned long*& chain, int type); // writes the DMA, VIF and GIF tags and adds the list to the chain
+
+    /* 0x0 */ int NumEntries;
+    /* 0x4 */ unsigned long* Next; // where the next entry goes
+    /* 0x8 */ unsigned long* Start; // the room for the tags, before the entries
+};
+
 // Starts a DMA transfer of the packet at start (unnamed; 0x002408C8).
 void func_002408C8(void* start, int channel);
 
@@ -195,9 +211,10 @@ public:
     void func_001C4F28(unsigned long* start, unsigned long* end, int linked); // queues a DMA packet with the current state
     void func_001C4EE8(tPS2DrawState* state);
     unsigned long* func_001C4FE0(unsigned long*& chain); // closes the frame's draw call list and links it into the packet chain at chain
-    void func_001C51F0(tPS2DrawState* state, unsigned long*& packet); // builds the packet that sets every register of the state
-    void func_001C5368(tDrawStateNode* state, int a, int b, unsigned long*& packet); // applies a draw state
+    void func_001C51F0(unsigned long*& packet); // builds the packet that sets every register to the default state
+    void func_001C5368(tDrawStateNode* node, int viewState, int window, unsigned long*& packet); // applies a draw state
     int func_001C7088();
+    void func_001C5C88(int shader, int stage, int microprogram, unsigned long*& packet); // sends a microprogram and its constants
     void func_001C56A8(int window, unsigned long*& packet); // sets both scissors to the window
     void func_001C57B8(int mode, int context, unsigned long*& packet); // sets the alpha blending
     void func_001C5A18(int mode, int context, unsigned long*& packet);

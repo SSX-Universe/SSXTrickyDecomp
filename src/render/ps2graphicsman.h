@@ -234,7 +234,7 @@ public:
     /* 0x0D */ unsigned char Unknown0D;
     /* 0x0E */ unsigned int Unknown0E : 8;
     /* 0x0F */ unsigned int Unknown0F : 8;
-    /* 0x10 */ unsigned char Unknown10;
+    /* 0x10 */ unsigned int Unknown10 : 8; // the shader: which microprogram draws (its stores alias the ints, unlike a byte's)
     /* 0x11 */ unsigned int Unknown11 : 8;
     /* 0x12 */ unsigned int Unknown12 : 8;
     /* 0x13 */ unsigned int Unknown13 : 8;

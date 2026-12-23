@@ -1023,9 +1023,109 @@ void cPS2DrawStateMan::func_001C4F28(unsigned long* start, unsigned long* end, i
 
 INCLUDE_ASM("render/bxps2tex", func_001C4FE0__16cPS2DrawStateManRPUl);
 
-INCLUDE_ASM("render/bxps2tex", func_001C51F0__16cPS2DrawStateManP13tPS2DrawStateRPUl);
+INCLUDE_ASM("render/bxps2tex", func_001C51F0__16cPS2DrawStateManRPUl);
+#ifdef SKIP_ASM
+void cPS2DrawStateMan::func_001C51F0(unsigned long*& packet)
+{
+    tPS2DrawState state;
+    func_001C4220(&state);
+    unsigned long* p = packet;
+    *p++ = 0x10000001;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0x1000000000000000;
+    packet = p + 3;
+    func_001C5C88(state.Unknown10, 0, state.Unknown00, packet);
+    cGSPacket list;
+    list.NumEntries = 0;
+    list.Start = packet;
+    list.Next = packet + 6;
+    list.setClamp(state.Unknown14, 1);
+    list.setAlpha(state.Unknown15, state.Unknown0C, 1);
+    list.setZBuffer(Unknown_FA68, Unknown_FA64, state.Unknown11, 1);
+    list.setTest(state.Unknown12, state.Unknown13, state.Unknown06, 1);
+    list.setClamp(state.Unknown16, 2);
+    list.setAlpha(state.Unknown17, state.Unknown0D, 2);
+    list.setZBuffer(Unknown_FA68, Unknown_FA64, state.Unknown11, 2);
+    list.setTest(state.Unknown12, state.Unknown13, state.Unknown06, 2);
+    list.closeList(packet, 1);
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C5368__16cPS2DrawStateManP14tDrawStateNodeiiRPUl);
+#ifdef SKIP_ASM
+// 95.3%, see doc/problematic_functions.md
+void cPS2DrawStateMan::func_001C5368(tDrawStateNode* node, int viewState, int window, unsigned long*& packet)
+{
+    unsigned long* p = packet;
+    *p++ = 0x10000001;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0x1000000000000000;
+    packet = p + 3;
+    if (node->State.Unknown10) {
+        if (Current.Unknown10 != node->State.Unknown10) {
+            Current.Unknown10 = node->State.Unknown10;
+            CurrentUnknown1C = viewState;
+            Current.Unknown00 = node->State.Unknown00;
+            func_001C5C88(Current.Unknown10, 0, Current.Unknown00, packet);
+        } else if (viewState != CurrentUnknown1C) {
+            Current.Unknown10 = node->State.Unknown10;
+            CurrentUnknown1C = viewState;
+            Current.Unknown00 = node->State.Unknown00;
+            func_001C5C88(Current.Unknown10, 1, Current.Unknown00, packet);
+        }
+        if (Current.Unknown00 != node->State.Unknown00) {
+            Current.Unknown10 = node->State.Unknown10;
+            Current.Unknown00 = node->State.Unknown00;
+            CurrentUnknown1C = viewState;
+            func_001C5C88(Current.Unknown10, 2, Current.Unknown00, packet);
+        }
+    }
+    cGSPacket list;
+    list.NumEntries = 0;
+    list.Start = packet;
+    list.Next = packet + 6;
+    if (window != CurrentUnknown20 && window >= 0) {
+        CurrentUnknown20 = window;
+        list.setScissor(Windows[window].X, Windows[window].W, Windows[window].Y, Windows[window].H);
+    }
+    if (Current.Unknown11 != node->State.Unknown11) {
+        Current.Unknown11 = node->State.Unknown11;
+        list.setZBuffer(Unknown_FA68, Unknown_FA64, Current.Unknown11, 1);
+        list.setZBuffer(Unknown_FA68, Unknown_FA64, Current.Unknown11, 2);
+    }
+    if (Current.Unknown12 != node->State.Unknown12 || Current.Unknown13 != node->State.Unknown13 ||
+        Current.Unknown06 != node->State.Unknown06) {
+        Current.Unknown12 = node->State.Unknown12;
+        Current.Unknown13 = node->State.Unknown13;
+        Current.Unknown06 = node->State.Unknown06;
+        list.setTest(Current.Unknown12, Current.Unknown13, Current.Unknown06, 1);
+        list.setTest(Current.Unknown12, Current.Unknown13, Current.Unknown06, 2);
+    }
+    if (Current.Unknown14 != node->State.Unknown14) {
+        Current.Unknown14 = node->State.Unknown14;
+        list.setClamp(Current.Unknown14, 1);
+    }
+    if (Current.Unknown15 != node->State.Unknown15 || Current.Unknown0C != node->State.Unknown0C) {
+        Current.Unknown15 = node->State.Unknown15;
+        Current.Unknown0C = node->State.Unknown0C;
+        list.setAlpha(Current.Unknown15, Current.Unknown0C, 1);
+    }
+    if (Current.Unknown16 != node->State.Unknown16) {
+        Current.Unknown16 = node->State.Unknown16;
+        if (Current.Unknown16 != 2) {
+            list.setClamp(Current.Unknown16, 2);
+        }
+    }
+    if (Current.Unknown17 != node->State.Unknown17 || Current.Unknown0D != node->State.Unknown0D) {
+        Current.Unknown17 = node->State.Unknown17;
+        Current.Unknown0D = node->State.Unknown0D;
+        list.setAlpha(Current.Unknown17, Current.Unknown0D, 2);
+    }
+    list.closeList(packet, 1);
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C56A8__16cPS2DrawStateManiRPUl);
 #ifdef SKIP_ASM
@@ -1311,7 +1411,7 @@ void cPS2DrawStateMan::func_001C5B78(int depthTest, int alphaTest, int context, 
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_001C5C88);
+INCLUDE_ASM("render/bxps2tex", func_001C5C88__16cPS2DrawStateManiiiRPUl);
 
 INCLUDE_ASM("render/bxps2tex", func_001C6F98__FPC13tPS2DrawStateT0);
 #ifdef SKIP_ASM
