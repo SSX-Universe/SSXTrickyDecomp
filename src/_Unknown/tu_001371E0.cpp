@@ -40,9 +40,7 @@ float cComputer::calcTurn(const t4vect& target)
     t4Vector up = getRow(Unknown4AA0, 2);
     t4Vector dir = !(static_cast<const t4Vector&>(target) - static_cast<t4Vector&>(Unknown140));
     dir = !(dir - (dir * up) * up);
-    float along = dir * forward;
-    float across = dir * side;
-    float angle = -EA::Math::fATan2(across, along);
+    float angle = -EA::Math::fATan2(dir * side, dir * forward);
     float turn = EA::Math::fAbs(angle) * 6.2897024f;
     if (Unknown86C != 1.0f) {
         turn *= Unknown86C / 1.0241041f;
