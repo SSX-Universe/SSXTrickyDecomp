@@ -845,11 +845,11 @@ void cFE3DStateTrickBook::func_002759A0(cFE3DWidget* widget)
         sprintf(path, "data\\video\\tb\\%s_%03d.sss", riderRecord(rider).Prefix, trick);
         if (Unknown64 < 0) {
             Unknown64 = static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124)->OpenFile(path, 128, 128, 1, 15);
-            tUnknown1F9E50 picture = *func_002759C8(0x7B);
-            picture.Texture =
+            tOverlayRecord picture = *func_002759C8(0x7B);
+            picture.Unknown00 =
                 static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124)->GetGsMemoryHandle(Unknown64);
-            picture.Width = 128.0f;
-            picture.Height = 128.0f;
+            picture.ScaleX = 128.0f;
+            picture.ScaleY = 128.0f;
             static_cast<cUnknown1F8C98*>(D_00337C58->Unknown728)->func_001F9EE8(0x7B, picture);
             UnknownFC->Unknown110 = 0x7B;
         }

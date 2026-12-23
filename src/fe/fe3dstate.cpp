@@ -172,9 +172,9 @@ INCLUDE_ASM("fe/fe3dstate", func_002720F8__10cFE3DStateiii);
 // 96.3%, see doc/problematic_functions.md
 void cFE3DState::func_002720F8(int titleId, int commands, int duration)
 {
-    float barHeight = func_002759C8(9)->Height;
-    float cornerHeight = func_002759C8(5)->Height;
-    float sideHeight = func_002759C8(13)->Height;
+    float barHeight = func_002759C8(9)->ScaleY;
+    float cornerHeight = func_002759C8(5)->ScaleY;
+    float sideHeight = func_002759C8(13)->ScaleY;
     func_002759C8(5);
     cFE3DWGroup* group = new ("f3wgrp", 0) cFE3DWGroup(this, 0);
     cFE3DIcon* icon;
@@ -201,7 +201,7 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
         icon->Unknown110 = 0x20;
         icon->Unknown114 = 4;
         icon->func_002ACB20(t4Vector(size.Vector.X + 20.0f, bottom, 0.0f, 1.0f));
-        icon->func_002AD7E8(func_002759C8(0x20)->Width, bottom - 0.0f, 0.0f, 0.0f);
+        icon->func_002AD7E8(func_002759C8(0x20)->ScaleX, bottom - 0.0f, 0.0f, 0.0f);
         icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
         icon->Unknown70 = 2;
         group->func_002762E0(icon);
@@ -398,7 +398,7 @@ void cFE3DState::func_002742E8()
         Unknown40->unknownSlot3(0);
     }
     if (Unknown44) {
-        func_002755E8(func_002759C8(7)->Height + 40.0f + 35.0f);
+        func_002755E8(func_002759C8(7)->ScaleY + 40.0f + 35.0f);
         t4Vector min(0.0f, 480.0f, 0.0f, 1.0f);
         Unknown44->func_002ACB20(min);
         t4Vector max;
@@ -747,8 +747,8 @@ void cFE3DState::func_002755E8(float y)
     t4Vector size;
     static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(Unknown44)->List.getByIndex(3))->unknownSlot37(&size);
     float start = 0.0f;
-    float top = func_002759C8(5)->Height;
-    float scale = func_002759C8(15)->Height;
+    float top = func_002759C8(5)->ScaleY;
+    float scale = func_002759C8(15)->ScaleY;
     float height = y - top - start;
     if (height > start) {
         scale = height / scale;
