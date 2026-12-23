@@ -166,56 +166,7 @@ public:
     /* 0x110 */ cList List;
 };
 
-// A widget that holds one entry of a menu (40 slots). The members and the accessors (defined in
-// fe/fe3dwidgets) are placeholders: two flag words, at 0x11C and 0x130, are tested bit by bit.
-class cFE3DWEntry : public cFE3DWidget {
-public:
-    virtual ~cFE3DWEntry();
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
-    virtual int unknownSlot22();
-    virtual void unknownSlot37(t4Vector* out);
-
-    // Set up an entry with an icon and a line of text: the icon on the left (AE098) or on the right (AE230).
-    void func_002AE098(int icon, int text);
-    void func_002AE230(int icon, int text);
-    int func_002B3158();
-    int func_002B3168();
-    int func_002B3178();
-    int func_002B3188();
-    int func_002B3198();
-    int func_002B31A8();
-    int func_002B31B8();
-    void func_002B31C8(int value);
-    int func_002B31D0();
-    void func_002B31D8(const t4Vector& value);
-    t4Vector func_002B31E8();
-    int func_002B31F8();
-    int func_002B3208();
-    int func_002B3218();
-    int func_002B3228();
-    int func_002B3238();
-    int func_002B3248();
-    int func_002B3258();
-    void func_002B3268(int value);
-    int func_002B3270();
-    void func_002B3278(const t4Vector& value);
-    t4Vector func_002B3288();
-    void func_002B3298(float value);
-    float func_002B32A0();
-    void func_002B32A8(cFE3DWidget* value);
-    cFE3DWidget* func_002B32F8();
-    cFE3DWidget* func_002B3350();
-    void func_002B3300(cFE3DWidget* value);
-
-    /* 0x110 */ cFE3DWidget* Unknown110;
-    /* 0x114 */ cFE3DWidget* Unknown114;
-    /* 0x118 */ float Unknown118;
-    /* 0x11C */ int Unknown11C;
-    /* 0x120 */ t4Vector Unknown120;
-    /* 0x130 */ int Unknown130;
-    /* 0x140 */ t4Vector Unknown140;
-};
+#include "fe/fe3dwentry.h"
 
 // An entry with text (42 slots).
 class cFE3DWTextEntry : public cFE3DWEntry {

@@ -2,6 +2,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "fe3dwidgets.h"
+#pragma implementation "fe3dwentry.h"
 #endif
 #include "fe/fe3dwidgets.h"
 #include "bx/appman.h"
@@ -1538,15 +1539,6 @@ float cFE3DWEntry::func_002B32A0()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B32A8__11cFE3DWEntryP11cFE3DWidget);
-#ifdef SKIP_ASM
-void cFE3DWEntry::func_002B32A8(cFE3DWidget* value)
-{
-    if (Unknown114) {
-        delete Unknown114;
-    }
-    Unknown114 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B32F8__11cFE3DWEntry);
 #ifdef SKIP_ASM
@@ -1557,15 +1549,6 @@ cFE3DWidget* cFE3DWEntry::func_002B32F8()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3300__11cFE3DWEntryP11cFE3DWidget);
-#ifdef SKIP_ASM
-void cFE3DWEntry::func_002B3300(cFE3DWidget* value)
-{
-    if (Unknown110) {
-        delete Unknown110;
-    }
-    Unknown110 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3350__11cFE3DWEntry);
 #ifdef SKIP_ASM
