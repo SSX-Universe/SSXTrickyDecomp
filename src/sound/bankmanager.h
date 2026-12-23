@@ -68,7 +68,7 @@ public:
     void BANK_DeallocMem(int Bank);
     void BANK_AsyncLoad(int Bank, char* pFilename, int memflags);
     int BANK_Status(int Bank) { return mBank[Bank].mBankStatus; } // SSX 3's PSP name; inline
-    int BANK_Used(int Bank) { return mBank[Bank].mBankStatus == USED; } // SSX 3's PSP name; inline
+    int BANK_Used(int Bank) { return mBank[Bank].GetStatus() == USED; } // SSX 3's PSP name; inline
     int BANK_Loading(int Bank) { return mBank[Bank].mBankStatus == LOADING; } // SSX 3's PSP name; inline
     // Whether a sound of the loaded bank is still playing (SSX 3's PSP name; inline). It comes before BANK_Handle, as
     // in SSX 3: retail calls BANK_Handle from it instead of inlining it.
