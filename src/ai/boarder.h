@@ -5,6 +5,8 @@
 #ifndef AI_BOARDER_H
 #define AI_BOARDER_H
 
+#include "object/objunknown346488.h"
+
 // A rider (what the game's rider list holds). RTTI name "8cBoarder" (type-info function 0x122EB0, vtable
 // 0x367640); Tricky's boarder is SSX 3's cRider. Its RTTI bases are cBoarderCache (the vtable pointer at offset
 // 0, vtable 0x3676F0, destructor 0x122FF8) and cBoarderState at 0x10 (a cReplayRecordHeader); the members of
