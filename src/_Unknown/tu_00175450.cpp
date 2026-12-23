@@ -642,14 +642,13 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176F38__9cBxCamera);
 #ifdef SKIP_ASM
+// 87.2%, see doc/problematic_functions.md
 void cBxCamera::func_00176F38()
 {
     if (Unknown210) {
         for (int i = 0; i < 8; i++) {
             if ((Resources + i)->Unknown10) {
-                // Retail has the roster's address in front of the loop (87.2% without the name).
-                const tAIUnknownRoster* roster = D_0032B390.getRoster();
-                for (int j = 0; j < roster->Count; j++) {
+                for (int j = 0; j < D_0032B390.getRoster()->Count; j++) {
                     D_00337C58->Unknown730->func_001814A8(j)->Unknown46C0.func_0015EE30();
                 }
                 (Resources + i)->Unknown10 = 0;
