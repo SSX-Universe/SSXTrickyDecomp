@@ -251,16 +251,32 @@ public:
     /* 0x20 */ int Unknown20;
     /* 0x24 */ void* Unknown24;
 };
+// One of the riders a camera scene places (descriptive name).
+struct tCamSceneActor {
+    /* 0x00 */ char Name[16]; // of its animation
+    /* 0x10 */ int Unknown10; // whether the entry is used
+    /* 0x14 */ int Who; // descriptive name: which rider it is
+    /* 0x18 */ int Unknown18;
+    /* 0x1C */ int Unknown1C; // the stage area its position is relative to (func_001777D0's which), 0 for none
+    /* 0x20 */ t3vect Position;
+    /* 0x2C */ float Angle;
+};
+
 // The camera scene of a name (RTTI name; type-info function 0x1721E8, vtable 0x382180).
 class CamScene : public cOfflineObject {
 public:
+    CamScene(const char* name);
     virtual ~CamScene();
+    int func_00172100(int index, t4Vector* position, float* angle);
 
-    /* 0x4 */ char Unknown4[8];
+    /* 0x4 */ int Unknown4;
+    /* 0x8 */ tCamSceneActor* Actors; // eight of them
 };
 // CamAnimation derives from cOfflineObject (RTTI at 0x16DC68). Its vtable is at 0x37EE70.
 class CamAnimation : public cOfflineObject {
 public:
+    CamAnimation(const char* name);
+    CamAnimation(const char* name, const char* suffix);
     virtual ~CamAnimation();
     void func_0016DA10(int rider, bool flag, const t4Vector& position, float value);
     void func_0016DAA8();
@@ -271,10 +287,8 @@ public:
     /* 0x0C */ int Rider;
     /* 0x10 */ int Unknown10;
     /* 0x14 */ int Unknown14;
-    /* 0x18 */ char Unknown18[8];
     /* 0x20 */ t4Vector Position;
     /* 0x30 */ float Unknown30;
-    /* 0x34 */ char Unknown34[0xC];
 };
 
 // One thing a camera script does at its time (descriptive name): what it is depends on Type.

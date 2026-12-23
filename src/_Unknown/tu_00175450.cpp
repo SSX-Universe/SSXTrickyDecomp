@@ -14,6 +14,7 @@
 #include "ui/overlaycolours.h"
 
 extern int D_00337774;
+extern const char* D_00336650[]; // for each rider number, the suffix of the names of its own animations, or none
 extern int D_003365F8;
 extern int D_003365FC;
 extern float D_00336600;
@@ -26,6 +27,7 @@ int func_002312B0(cBXAudio* audio);
 int bxStringHash(char* name);
 t4Vector func_00178078(const t4Matrix& matrix, const t4Vector& vector); // the product
 
+float func_001741D0(float angle, float centre);
 float func_001704B0(float from, float to, float fromSlope, float toSlope, float amount);
 void func_00176720(int* first, int* second, int* before, int* after);
 
@@ -439,6 +441,158 @@ void func_00176720(int* first, int* second, int* before, int* after)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176850__9cBxCameraP15tCamDirectorCue);
+#ifdef SKIP_ASM
+// 85.9%, see doc/problematic_functions.md
+// Starts the scene a cue names: finds the riders for its actors and gives each its animation and its place.
+void cBxCamera::func_00176850(tCamDirectorCue* cue)
+{
+    func_00176F38();
+    Unknown210 = 1;
+    Unknown214 = CamScene(cue->Name);
+    CamScene& scene = Unknown214;
+
+    int first = -1;
+    int second = -1;
+    int before = -1;
+    int after = -1;
+    func_00176720(&first, &second, &before, &after);
+
+    int others[8];
+    int used[8];
+    int i;
+    for (i = 0; i < 8; i++) {
+        others[i] = -1;
+        used[i] = 0;
+    }
+    for (i = 0; i < 8; i++) {
+        if (scene.Actors[i].Unknown10) {
+            int who = scene.Actors[i].Who;
+            if (who == 0) {
+                used[first] = 1;
+            } else if (who == 10 && second != -1) {
+                used[second] = 1;
+            } else if (who == 11 && before != -1) {
+                used[before] = 1;
+            } else if (who == 12 && after != -1) {
+                used[after] = 1;
+            } else if (who < 26) {
+                if (who >= 14) {
+                    int j = 0;
+                    if (D_00337C58->Unknown730->Unknown1C->getNumRiders() > 0) {
+                        do {
+                            cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(j);
+                            if (boarder->Unknown464->Unknown38 == who - 14) {
+                                used[j] = 1;
+                                break;
+                            }
+                            j++;
+                        } while (j < D_00337C58->Unknown730->Unknown1C->getNumRiders());
+                    }
+                }
+            }
+        }
+    }
+    int count = 0;
+    cAI* ai = D_00337C58->Unknown730->Unknown1C;
+    for (i = 0; i < ai->getNumRiders(); i++) {
+        if (!used[i]) {
+            others[count++] = i;
+        }
+    }
+
+    int next = 0;
+    for (i = 0; i < 8; i++) {
+        if (scene.Actors[i].Unknown10) {
+            int rider = -1;
+            int who = scene.Actors[i].Who;
+            switch (who) {
+            case 0:
+                if (first != -1) {
+                    rider = first;
+                }
+                break;
+            case 10:
+                if (second != -1) {
+                    rider = second;
+                }
+                break;
+            case 11:
+                if (before != -1) {
+                    rider = before;
+                }
+                break;
+            case 12:
+                if (after != -1) {
+                    rider = after;
+                }
+                break;
+            case 13:
+                if (others[next] != -1) {
+                    rider = others[next++];
+                }
+                break;
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+            case 25: {
+                int j = 0;
+                if (D_00337C58->Unknown730->Unknown1C->getNumRiders() > 0) {
+                    do {
+                        cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(j);
+                        if (boarder->Unknown464->Unknown38 == who - 14) {
+                            rider = j;
+                            break;
+                        }
+                        j++;
+                    } while (j < D_00337C58->Unknown730->Unknown1C->getNumRiders());
+                }
+                break;
+            }
+            }
+            if (rider != -1) {
+                const char* suffix =
+                    D_00336650[D_00337C58->Unknown730->func_001814A8(rider)->Unknown464->Unknown38];
+                if (suffix) {
+                    Resources[i] = CamAnimation(scene.Actors[i].Name, suffix);
+                } else {
+                    Resources[i] = CamAnimation(scene.Actors[i].Name);
+                }
+                t4Vector position;
+                float angle = scene.Actors[i].Angle;
+                if (scene.Actors[i].Unknown1C == 0) {
+                    position = t4Vector(t3Vector(scene.Actors[i].Position.Vector.X, scene.Actors[i].Position.Vector.Y,
+                                                 scene.Actors[i].Position.Vector.Z), 1.0f);
+                } else {
+                    float turn = 0.0f;
+                    if (!scene.func_00172100(i, &position, &turn)) {
+                        position = t4Vector(t3Vector(scene.Actors[i].Position.Vector.X,
+                                                     scene.Actors[i].Position.Vector.Y,
+                                                     scene.Actors[i].Position.Vector.Z), 1.0f);
+                    }
+                    angle = func_001741D0(angle + turn, 0.0f);
+                }
+                if (scene.Actors[i].Unknown18) {
+                    t4Vector still(0.0f, 0.0f, 0.0f, 0.0f);
+                    D_00337C58->Unknown730->func_001814A8(rider)->func_0011CAE8(position, still, 1, angle, 0.0f);
+                }
+                Resources[i].func_0016DA10(rider, scene.Actors[i].Unknown18 != 0, position, angle);
+            } else {
+                Resources[i].Unknown10 = 0;
+            }
+        } else {
+            Resources[i].Unknown10 = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176F38__9cBxCamera);
 #ifdef SKIP_ASM
