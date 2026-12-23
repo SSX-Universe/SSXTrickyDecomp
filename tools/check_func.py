@@ -3,7 +3,8 @@
 
 Usage (from the repo root, venv active, after `python3 configure.py -c --objects`):
     python3 tools/check_func.py <unit> <mangled symbol> [--quiet]
-    python3 tools/check_func.py --unit <unit>     every decompiled function of the unit, one line each
+    python3 tools/check_func.py --unit <unit>     every decompiled function of the unit, one line each, then
+                                                    bodies whose name isn't in the retail object
                                                     (use it after a shared-header edit to catch regressions)
 
 <unit> is the objdiff unit name, i.e. the src path without `.cpp` (e.g. `main/gamemode`).
@@ -126,6 +127,13 @@ def check_unit(data, unit):
             print(f"WRONG STRING LITERAL in {left['name']} (see check_strings.py)")
         matched_count += matched
         print(f"{'MATCH ' if matched else f'{pct:5.1f}%'}  {left['name']}")
+    # A body whose mangled name isn't in the retail object is compared with nothing: usually a wrong argument
+    # type, or a wrong name in symbol_addrs.txt. Inline functions retail never emitted show up too.
+    known = {s["name"] for s in data["left"]["symbols"]}
+    unknown = [name for name, r in right.items()
+               if r.get("instructions") and name not in known and not r.get("flags", {}).get("weak")]
+    for name in unknown:
+        print(f"body without a matching symbol: {name}")
     print(f"{matched_count} of {total} decompiled functions match")
     return 0 if matched_count == total else 1
 
