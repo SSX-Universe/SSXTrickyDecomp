@@ -231,9 +231,15 @@ public:
     virtual void unknownSlot12();
     virtual void unknownSlot13(const t4Vector& value);
 
+    void func_002ABC60(cListNode* node);
+    void func_002ABC68(cListNode* node);
     cListNode* func_002AC698();
 
     /* 0xA0 */ cList List;
 };
+
+inline cFE3DGroup::cFE3DGroup()
+{
+}
 
 #endif /* UI_UIDEF_H */

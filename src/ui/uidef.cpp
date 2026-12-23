@@ -396,11 +396,6 @@ cFE3DGroup::~cFE3DGroup()
 #endif
 
 INCLUDE_ASM("ui/uidef", __10cFE3DGroup);
-#ifdef SKIP_ASM
-cFE3DGroup::cFE3DGroup()
-{
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", __tf10cFE3DGroup);
 
