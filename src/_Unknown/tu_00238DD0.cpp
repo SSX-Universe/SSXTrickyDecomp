@@ -95,4 +95,20 @@ unsigned char* SphereTreeBufCache::AllocBuf(tSphTreeInfo* info)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00238DD0", func_00239188);
+INCLUDE_ASM("_Unknown/tu_00238DD0", func_00239188__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete.
+void func_00239188(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif

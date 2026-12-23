@@ -4,6 +4,7 @@
 #include "bx/appman.h"
 #include "intersect/worldboarder.h"
 #include "math/eamath.h"
+#include "realmem.h"
 #include "render/bxps2tex.h"
 #include "render/ps2graphicsman.h"
 
@@ -377,13 +378,29 @@ void cBoarderSphereTree::Draw() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00236758", func_00238A80__FfRC8t4Vector);
+INCLUDE_ASM("_Unknown/tu_00236758", func_00238A80__FRC8t4Vectorf);
 #ifdef SKIP_ASM
-// The unit's own copy of operator*(float, const t4Vector&), which is at 0x102F50; nothing calls it.
-t4Vector func_00238A80(float scale, const t4Vector& a)
+// The unit's own copy of operator*(const t4Vector&, float), which is at 0x102F50; nothing calls it.
+t4Vector func_00238A80(const t4Vector& a, float scale)
 {
     return a * scale;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00236758", func_00238AB0);
+INCLUDE_ASM("_Unknown/tu_00236758", func_00238AB0__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete.
+void func_00238AB0(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
