@@ -413,7 +413,7 @@ segments:
       - [0x1bf678, cpp, lib/spch/spchrand]
       - [0x1bfa20, cpp, lib/spch/spchsamp]
       - [0x1bfbe8, cpp, lib/path/pathdebug]
-      - [0x1bfca0, cpp, _Unknown/tu_002BECA0]
+      - [0x1bfca0, c, _Unknown/tu_002BECA0] # C: matches only as C (measured)
       - [0x1c3040, cpp, shape/cmn/cluttype]
       - [0x1c3088, cpp, _Unknown/tu_002C2088]
       - [0x1c3528, cpp, shape/cmn/locatshp]

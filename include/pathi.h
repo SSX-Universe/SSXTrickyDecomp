@@ -8,14 +8,14 @@
 #include "pathxsnd.h"
 
 // A branch of a node: the controller range that takes it and the node it leads to.
-struct PATHFINDBRANCH {
+typedef struct PATHFINDBRANCH {
     /* 0x0 */ signed char Low;
     /* 0x1 */ signed char High;
     /* 0x2 */ short Node;
-};
+} PATHFINDBRANCH;
 
 // A node of the path map.
-struct PATHFINDNODE {
+typedef struct PATHFINDNODE {
     /* 0x0 */ short Sample; // the stream record, from 1; 0 or less for control nodes
     /* 0x2 */ unsigned char Track;
     /* 0x3 */ unsigned char Section; // the low 7 bits pick the event table's column; bit 7 is a flag
@@ -28,16 +28,16 @@ struct PATHFINDNODE {
     /* 0xA */ unsigned char Route; // the route list, from 1; 0 for none
     /* 0xB */ unsigned char NumBranches;
     /* 0xC */ PATHFINDBRANCH Branches[1]; // NumBranches of them
-};
+} PATHFINDNODE;
 
 // A node's stream record.
-struct PathStreamRecord {
+typedef struct PathStreamRecord {
     /* 0x0 */ int ByteOffset;
     /* 0x4 */ int Duration;
-};
+} PathStreamRecord;
 
 // The head of the path map data; the node offsets follow it.
-struct PathMapHeader {
+typedef struct PathMapHeader {
     /* 0x00 */ int Magic; // 0x50464478
     /* 0x04 */ unsigned short Version; // 0x103
     /* 0x06 */ char Unknown06[6];
@@ -50,17 +50,17 @@ struct PathMapHeader {
     /* 0x12 */ unsigned short NumNodes;
     /* 0x14 */ char Unknown14[0x10];
     /* 0x24 */ short NodeOffsets[1]; // NumNodes of them, in words
-};
+} PathMapHeader;
 
 // What an event does to a track: its level and the node it goes to.
-struct PathLevel {
+typedef struct PathLevel {
     /* 0x0 */ signed char Level; // negative: unchanged
     /* 0x1 */ signed char Flags; // 1 and 2: go to Node (2 stops afterwards), 4, 0x40: fade, 0x80
     /* 0x2 */ short Node;          // negative when none
-};
+} PathLevel;
 
 // A posted event. Size 0x14. Member names descriptive.
-struct PATHEVENT {
+typedef struct PATHEVENT {
     /* 0x00 */ short Id; // the event's number, or ~node for PATH_branchto
     /* 0x02 */ signed char Priority;
     /* 0x03 */ signed char Immediate;
@@ -68,18 +68,18 @@ struct PATHEVENT {
     /* 0x08 */ unsigned int Time;   // when it is due; 0 when not known yet
     /* 0x0C */ unsigned int EndTime;
     /* 0x10 */ int Tracks;          // the tracks that are done with it; 0 when the slot is free, -1 when all are
-};
+} PATHEVENT;
 
 // A track's queued stream request. Size 0xC.
-struct PATHREQUEST {
+typedef struct PATHREQUEST {
     /* 0x0 */ int Node;
     /* 0x4 */ int Part;
     /* 0x8 */ int Request;
-};
+} PATHREQUEST;
 
 // One track of a project. Size 0xD8. A track lives at the start of the memory PATH_createstream is given, followed by
 // its request records and then the stream's own memory.
-struct PATHTRACK {
+typedef struct PATHTRACK {
     /* 0x00 */ unsigned char Track; // its number in the project
     /* 0x01 */ unsigned char Controller;
     /* 0x02 */ signed char Paused;
@@ -103,10 +103,10 @@ struct PATHTRACK {
     /* 0x34 */ char Path[0x80];
     /* 0xB4 */ char Name[0x20];
     /* 0xD4 */ PATHREQUEST* Requests;
-};
+} PATHTRACK;
 
 // One project's state. Size 0x1D4.
-struct PATHPROJECT {
+typedef struct PATHPROJECT {
     /* 0x000 */ int MasterTrack;    // the playing track with the largest latency (-1: none)
     /* 0x004 */ int MasterPosition; // and its latency
     /* 0x008 */ int ServiceStep;    // the service period of the task (PATHI_servicetask), in ms
@@ -123,7 +123,7 @@ struct PATHPROJECT {
     /* 0x030 */ PathStreamRecord* StreamRecords;
     /* 0x034 */ PATHEVENT Events[16];
     /* 0x174 */ PATHTRACK* Tracks[24];
-};
+} PATHPROJECT;
 
 extern PATHPROJECT* D_003495C8;             // the selected project (SSX 3's pfstate)
 extern void (*D_003495CC)(int project, int node); // told each control node a track passes (songprogress)
@@ -134,7 +134,13 @@ extern signed char D_003495D3;              // the selected project's number, -1
 extern PATHPROJECT D_003495E0[4];           // pfstates
 extern char* D_00349D30;                    // the author string, "PATHAUTH: ... v11S" (SSX 3's pathlibauthor)
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void PATHI_error(const char* format, ...);
+void PATHI_printf(char* format, ...); // these two do nothing in this build
+void PATHI_debugprintf(char* format, ...);
 int PATHI_init(void);
 char* PATH_version(void);
 int PATHI_switchproject(int index);
@@ -149,7 +155,6 @@ int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait);
 void PATHI_servicetask(void);
 void PATHI_servicetimer(void);
 
-extern "C" {
 void func_002BEF08(int tracks); // sets the volume of the tracks a mask selects
 short func_002BF320(short event, short track, PathLevel* level); // what an event does to a track
 short func_002BF490(short event, PATHTRACK* track, PathLevel* level);
@@ -160,6 +165,9 @@ void func_002F5450(int status) __attribute__((noreturn)); // the C library's exi
 // The game's side (sound/musicsys) takes the patch as signed: C names don't show it (SSX 3's two sides differ too).
 int pathxSND_play(int index, int priority, const char* name, unsigned int key, signed char volume, unsigned char patch,
                   signed char purge);
+
+#ifdef __cplusplus
 }
+#endif
 
 #endif // PATHI_H

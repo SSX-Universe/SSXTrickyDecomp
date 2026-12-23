@@ -390,10 +390,13 @@ SN's compiler orders the arms of some `if`s differently, so a library function w
 conditions turned around. If a library function doesn't match as C++, try it as C.
 
 Library files are C++ unless a function in them matches only as C, measured with the unit's own compiler and flags. Then
-the file is `.c` and its yaml segment `c`, with the comment `# C: matches only as C (measured)`. So far that is one file:
+the file is `.c` and its yaml segment `c`, with the comment `# C: matches only as C (measured)`. So far that is two files:
 `snd/cmn/smath64.c`, where `func_002DEFE8` (SSX 3's `iSNDmulu64`) matches as C and gets 58.4% as C++ from the same body
-(`iSNDdivu64` matches as both). A C file is compiled with the same flags minus the C++ ones, and its header must be valid
-C (`include/smath64.h`). The other library partials of 2026-12-23 were tried as C too, and none matches.
+(`iSNDdivu64` matches as both), and `_Unknown/tu_002BECA0.c` (EA PathFinder), where `PATH_event` and `PATHI_servicetask`
+match only as C (36 of 39 functions, against 34 as C++). Their loops assign one element of an array of structs to
+another: C adds the offset to the base, C++ the base to the offset. A C file is compiled with the same flags minus the
+C++ ones, and its header must be valid C (`include/smath64.h`, `include/pathi.h`). The other library partials were tried
+as C too, and none matches.
 
 `volatile` fields need nothing special: their loads stay out of delay slots, as in retail.
 
