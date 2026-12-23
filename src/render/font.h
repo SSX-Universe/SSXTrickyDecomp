@@ -94,6 +94,9 @@ public:
     void func_0019DF90(int align, const unsigned short* text, float scale, float x, float y, int count, int shadow,
                        int unknown);
     void func_0019E380(cFont* font);
+    // Descriptive name: whether the characters typed play a sound. func_001C0058__16cUnlockedOverlay has it inlined:
+    // it writes the member through a kept address of the object, where a direct write uses the stack pointer.
+    void setSound(int value) { Unknown04 = value; }
 
     /* 0x0 */ cFont* Unknown00;
     /* 0x4 */ int Unknown04; // set: each character typed plays a sound
