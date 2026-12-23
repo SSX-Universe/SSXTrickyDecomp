@@ -170,15 +170,14 @@ INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot36__11cFE3DWidgetP8t4VectorT1);
 #ifdef SKIP_ASM
 void cFE3DWidget::unknownSlot36(t4Vector* min, t4Vector* max)
 {
-    const t4Vector* pos = &Unknown80;
     t4Vector size;
-    min->x() = pos->Vector.X;
-    min->y() = pos->Vector.Y;
-    min->z() = pos->Vector.Z;
+    min->x() = func_002ACBB0()->Vector.X;
+    min->y() = func_002ACBB0()->Vector.Y;
+    min->z() = func_002ACBB0()->Vector.Z;
     unknownSlot37(&size);
-    max->x() = pos->Vector.X + size.Vector.X;
-    max->y() = pos->Vector.Y + size.Vector.Y;
-    max->z() = pos->Vector.Z + size.Vector.Z;
+    max->x() = func_002ACBB0()->Vector.X + size.Vector.X;
+    max->y() = func_002ACBB0()->Vector.Y + size.Vector.Y;
+    max->z() = func_002ACBB0()->Vector.Z + size.Vector.Z;
 }
 #endif
 
