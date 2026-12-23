@@ -213,7 +213,7 @@ struct __attribute__((aligned(16))) t4Matrix {
     // is SSX 3's, from its include/vector.h).
     void transpose()
     {
-        tQuadWord row0, row1, row2, row3, lo01, hi01, lo23, hi23;
+        int row0, row1, row2, row3, lo01, hi01, lo23, hi23;
         asm volatile("lq %0, 0x0(%8)\n"
                      "lq %1, 0x10(%8)\n"
                      "lq %2, 0x20(%8)\n"
