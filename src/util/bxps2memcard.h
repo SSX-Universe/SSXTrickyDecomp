@@ -30,6 +30,7 @@ struct tMemCardFile {
 // The PS2 memory card device. Only the members used by decompiled code are declared.
 class cPS2MemCard : public cMemCard {
 public:
+    cPS2MemCard();
     virtual ~cPS2MemCard();
     virtual void Init();
     virtual void Update();
@@ -149,6 +150,11 @@ public:
     /* 0x394 */ char Unknown394[0x2C];
     /* 0x3C0 */ char DirEntries[0x100];
     /* 0x4C0 */ char mSourceIconPath[0x20];
+    /* 0x4E0 */ char Unknown4E0[0x20];
 };
+
+// String conversions (SSX 3's util/bxmemcard; the first argument is unused).
+void AsciiToShiftJIS(void*, unsigned short* dest, const char* src);
+void ShiftJISToAscii(void*, char* dest, const short* src);
 
 #endif /* UTIL_BXPS2MEMCARD_H */
