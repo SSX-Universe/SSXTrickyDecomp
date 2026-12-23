@@ -813,7 +813,7 @@ void cFE3DStateTrickBook::func_0027A4A8(int count)
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
-// 98.6%, see doc/problematic_functions.md
+// 99.2%, see doc/problematic_functions.md
 void cFE3DStateTrickBook::func_00276460()
 {
     static const int titles[6] = { 0xDFB, 0xDFC, 0xDFD, 0xDFE, 0xDFF, 0xE00 }; // string ids of the menu's entries
@@ -852,7 +852,7 @@ void cFE3DStateTrickBook::func_00276460()
     portrait->func_002ACB20(t4Vector(0.0f, 150.0f, 0.0f, 1.0f));
     {
         t4Vector from(1.0f, 0.5f, 0.5f, 0.8f); // the tween's first value
-        t4Vector to(1.0f, 1.0f, 1.0f, 1.0f);   // and its last
+        t4Vector to(1.0f, 1.0f, 1.0f, 1.0f); // and its last
         portrait->func_002AC348(5, from);
         portrait->func_002AC3B0(5, to, D_00348020, 2);
     }
@@ -1019,7 +1019,7 @@ void cFE3DStateTrickBook::func_00276460()
         entry->unknownSlot35(tVec4F(1.0f, 1.0f, 0.3f, 0.3f));
         {
             t4Vector from(1.0f, 0.0f, 0.0f, 0.0f); // the tween's first value
-            t4Vector to(1.0f, 0.5f, 0.5f, 0.8f);   // and its last
+            t4Vector to(1.0f, 0.5f, 0.5f, 0.8f); // and its last
             entry->func_002AC348(5, from);
             entry->func_002AC3B0(5, to, D_00348020, 1);
         }
@@ -1035,8 +1035,8 @@ void cFE3DStateTrickBook::func_00276460()
     slider->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     {
         t4Vector from(1.0f, 1.0f, 1.0f, 1.0f); // the tween's first value
-        t4Vector to(1.0f, 0.953f, 0.729f, 0.106f);   // and its last
         slider->Unknown110 = 0x2E;
+        t4Vector to(1.0f, 0.953f, 0.729f, 0.106f); // and its last
         slider->func_002AC348(5, from);
         slider->func_002AC3B0(5, to, 30, 2);
     }
@@ -1066,8 +1066,8 @@ void cFE3DStateTrickBook::func_00276460()
     // the slider starts 5 up and left of the list's first entry
     {
         t4Vector position = static_cast<cFE3DWidget*>(Unknown104->func_0026F970(0))->Unknown80;
-        position.Vector.X -= 5.0f;
-        position.Vector.Y -= 5.0f;
+        position[0] -= 5.0f;
+        position[1] -= 5.0f;
         placeThing(static_cast<cFE3DWList*>(Unknown104)->Unknown194, position);
     }
     func_00275468(0);
