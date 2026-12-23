@@ -241,7 +241,6 @@ public:
 #include "main/game.h"
 
 // Unnamed functions of the game's own code the AI calls.
-void func_0013BAD8(const char* name);
 void func_00180350(cGame* game);
 void func_00181D50(cGame* game);
 void func_00136EA0(cBoarderHandler* object);
@@ -249,8 +248,6 @@ cBxCamera* func_00181470(int id);
 void func_00180B58(cGame* game);
 
 // Unnamed globals the AI code reads.
-class cBXAudio;
-extern cBXAudio* D_00343050; // the sound system object
 void debug_printf(const char* format, ...); // the game's own printf
 extern tRaceLoadList D_0032EDC0;
 extern int D_0032E5EC;

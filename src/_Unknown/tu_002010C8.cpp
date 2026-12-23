@@ -50,6 +50,8 @@ void cBdrLoad::func_00201118(const char* name, tCharModel* model, cMdfArchive* f
 INCLUDE_ASM("_Unknown/tu_002010C8", func_00201138__8cBdrLoadP12tBdrLoadSlot);
 #ifdef SKIP_ASM
 // Descriptive name: sets the model the shadow is drawn with (cAIUnknown79C, beside setLoaded).
+// Retail keeps the address of rider->Unknown79C for it, not the rider's: with the member set in place func_00201138 falls
+// to 99.96%.
 static inline void setShadowModel(cAIUnknown79C& models, tCharModel* model)
 {
     models.Unknown3F20 = model;

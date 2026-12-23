@@ -27,6 +27,7 @@
 #include "ui/overlayman.h"
 #include "ui/replayoverlay.h"
 #include "video/videostreamman.h"
+#include "visualfx/snowfall.h"
 #include "util/menu.h"
 #include "util/debugmenu.h"
 #include "ui/overlaycolours.h"
@@ -35,7 +36,6 @@ extern int D_00337C70[11];
 extern int D_00337CA0[3];
 extern int D_00337CB0[1];
 
-extern cMenuSys D_00337E08;
 extern int D_0032CA40; // D_0032B390.Options.Unknown16A8
 extern int D_0032CA18; // D_0032B390.Options.Unknown1680
 extern float D_00337FF8; // D_00337FE8.Unknown10
@@ -64,16 +64,6 @@ public:
     virtual void func_00182060();
     virtual void unknownSlot5();
     virtual void unknownSlot6();
-};
-
-// The snow (RTTI name, in visualfx/snowfall). Size 0x4D0; only what the game uses is declared.
-class cSnowFallMan : public cBxObjNode {
-public:
-    cSnowFallMan(int bucket);
-    void func_001C90D0(float density);
-    void func_001C91C0(float first, float second);
-
-    /* 0x00C */ char Unknown00C[0x4C4];
 };
 
 // The particle manager (RTTI name, in render/particleman). Size 0xB60; only what the game uses is declared.

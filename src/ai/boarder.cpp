@@ -10,6 +10,7 @@
 #include "camera/camera.h"
 #include "path/pathsys.h"
 #include "main/lessonman.h"
+#include "_Unknown/tu_00169E38.h"
 #include "_Unknown/tu_00257DC0.h"
 #include "intersect/worldline.h"
 #include "object/objunknown346488.h"
@@ -27,7 +28,6 @@ union tComputerInput {
 };
 
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
-extern int D_00333098[][3][60];
 bool func_00196858(cAIPath* arg, float value);
 
 void* func_00260CB8(cAIUnknownRefMan* man, int group, int node, int patch);
@@ -1806,8 +1806,8 @@ INCLUDE_ASM("ai/boarder", func_0011D368__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_0011D368()
 {
-    int* row = D_00333098[Unknown464->Unknown5C][Unknown464->Unknown44];
-    return row[(func_0023D4D8() % 15) * 4];
+    int (*row)[4] = D_00333098[Unknown464->Unknown5C][Unknown464->Unknown44];
+    return row[func_0023D4D8() % 15][0];
 }
 #endif
 
@@ -1815,8 +1815,8 @@ INCLUDE_ASM("ai/boarder", func_0011D3D8__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_0011D3D8()
 {
-    int* row = D_00333098[Unknown464->Unknown5C][Unknown464->Unknown44];
-    return row[(func_0023D4D8() & 3) * 4];
+    int (*row)[4] = D_00333098[Unknown464->Unknown5C][Unknown464->Unknown44];
+    return row[func_0023D4D8() & 3][0];
 }
 #endif
 

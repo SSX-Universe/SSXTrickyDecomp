@@ -9,7 +9,6 @@
 #include "ui/overlayman.h"
 #include "util/menu.h"
 
-extern cMenuSys D_00337E08;
 extern int D_0033D7D8[13]; // the buckets that are drawn, in order
 
 INCLUDE_ASM("_Unknown/tu_001C7290", func_001C7290__FP5cGame);

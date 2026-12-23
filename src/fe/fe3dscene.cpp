@@ -25,6 +25,7 @@
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
 #include "object/objnodes.h"
+#include "object/scriptnode.h"
 #include "synctask.h"
 #include "render/ps2graphicsman.h"
 #include "sound/bxaudio.h"
@@ -61,9 +62,6 @@ int bxStringHash(char* name);
 cListNode* func_0026FE50(cList* list, unsigned int hash);
 int func_0026CEF8(tFE3DUnknown74* record);
 
-
-// Fires a script event by name.
-void func_0013BAD8(const char* name);
 
 INCLUDE_ASM("fe/fe3dscene", func_00262960__14tFE3DUnknown70c);
 #ifdef SKIP_ASM

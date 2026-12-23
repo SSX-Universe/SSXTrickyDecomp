@@ -9,6 +9,7 @@
 #include "main/gamedata.h"
 #include "main/lessonman.h"
 #include "main/loadmodules.h"
+#include "_Unknown/tu_00169E38.h"
 #include "replay/replay.h"
 #include "replay/replaycache.h"
 #include "ui/overlayman.h"
@@ -18,7 +19,6 @@
 #include "ui/overlaydefaults.h"
 
 // The inputs of the tricks: three tables for each value of a roster entry's Unknown5C, with rows of four values.
-extern int D_00333098[][3][15][4];
 #endif
 
 INCLUDE_ASM("ai/player", __7cPlayerii);

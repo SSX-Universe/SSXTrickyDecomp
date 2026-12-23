@@ -4,6 +4,7 @@
 // Unnamed functions of the game's own code that the overlays call (the text helpers work on the 16-bit
 // strings of the locale tables).
 #include "_Unknown/tu_0016B9A0.h"
+#include "_Unknown/tu_0017CC48.h"
 #include "ai/trickname.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"
@@ -20,7 +21,6 @@ class cBXAudio;
 // Speech of the results and selection screens (_Unknown/tu_002307F0).
 
 int func_0017F158(cGame* game);
-void func_001FC728(void* record, float x, float y, float width, float height, int flags, float u, float v);
 float func_001A82E8(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);
 void func_001A6D38(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
 class cFont;
@@ -34,7 +34,6 @@ inline const unsigned short* appText(int id)
 {
     return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id);
 }
-unsigned short* func_0017CCB8(unsigned short* out, const char* text); // widens a string
 // These two return nothing: only then does cHUDOverlay::func_001A4F70 match, and nobody uses a result.
 void func_0017CE38(unsigned short* out, const unsigned short* format, ...); // vsprintf into a 16-bit buffer
 void func_0017CE70(unsigned short* out, const char* format, ...); // the same with a plain-char format

@@ -8,10 +8,10 @@
 #include "bx/asyncbigfile.h"
 #include "bx/appman.h"
 #include "shape.h"
+#include "_Unknown/tu_0017CC48.h"
 #include "_Unknown/tu_00196128.h"
 #include "_Unknown/tu_001F8C98.h"
 
-class cBXAudio;
 class cPS2GraphicsMan;
 
 // Four floats stored as a plain struct (4-byte aligned: retail copies it with ldl/ldr, not lq/sq).
@@ -118,7 +118,6 @@ struct tLoadPicture {
     }
 };
 
-int func_0017CC48(const unsigned short* text); // the length of a text
 void func_002459B0(int mode, char* file);  // the picture of a game mode
 void func_00245A48(int track, char* file); // the picture of a track
 void func_00245B68(int rider, char* file); // the picture of a rider
@@ -159,8 +158,6 @@ inline int getPrizes(const tAIUnknown335400*& prizes)
 }
 
 void func_0014EED0(void* record, float x, float y, int flags, float scaleX, float scaleY); // draws a picture record
-void func_001FC178(void* record, float x, float y, float width, float height, int flags);
-void func_001FC728(void* record, float x, float y, float width, float height, int flags, float a, float b);
 float func_00250E98(float angle); // a sine or cosine, as func_00250D60 is
 extern int D_0032CA50;
 
@@ -175,9 +172,6 @@ int ASYNCFILE_release(int handle, void** out, int* size);
 
 // The path of the picture archive the loading screens open (data/textures/ps2load.big).
 extern char D_003463D8[];
-
-// The sound system object (D_00343050).
-extern cBXAudio* D_00343050;
 
 // The loading screen with the flake spinner and the base of the other eight (RTTI cFlakeSpinnerLoad, vtable
 // 0x3A5338). Size 0x40C.

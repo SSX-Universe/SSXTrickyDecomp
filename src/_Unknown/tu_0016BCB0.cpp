@@ -24,7 +24,6 @@ extern bool D_003353F0; // whether the prize of number 6 was given
 extern bool D_003353F4; // the same for 7
 extern int D_0032E5E8;
 
-int func_0016BAA8(int score, int course);
 int func_0016BB58(int place);
 
 // Descriptive name: adds a prize to the list. A macro: as an inline function it gives other code where the arguments are

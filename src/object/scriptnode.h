@@ -135,7 +135,7 @@ int func_00260DD8(cObjUnknown346488* table, const char* name);
 void func_0013BBC0(int script);
 
 void func_0013BD40(tInstanceRecord* inst, tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
-void func_0013BAD8(const char* name);
+void func_0013BAD8(const char* name); // fires a script event by name
 void func_0013BB88(const char* name);
 void func_0013D538(int script, void* unknown);
 
