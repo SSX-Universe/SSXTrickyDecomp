@@ -1,5 +1,15 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ai/ai.h"
+
+class cBoarderRender : public cBoarder {
+public:
+    virtual ~cBoarderRender();
+    void func_00135200();
+    void func_00135268(cBoarder* boarder);
+};
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00132648);
 
@@ -25,11 +35,11 @@ INCLUDE_ASM("ai/boarderrender", func_001350C0);
 
 INCLUDE_ASM("ai/boarderrender", func_00135170);
 
-INCLUDE_ASM("ai/boarderrender", func_00135200);
+INCLUDE_ASM("ai/boarderrender", func_00135200__14cBoarderRender);
 
 INCLUDE_ASM("ai/boarderrender", func_00135258);
 
-INCLUDE_ASM("ai/boarderrender", func_00135268);
+INCLUDE_ASM("ai/boarderrender", func_00135268__14cBoarderRenderP8cBoarder);
 
 INCLUDE_ASM("ai/boarderrender", func_00135278);
 
@@ -47,26 +57,78 @@ INCLUDE_ASM("ai/boarderrender", func_001364D0__15cBoarderHandler);
 
 INCLUDE_ASM("ai/boarderrender", func_00136C48);
 
-INCLUDE_ASM("ai/boarderrender", func_00136E38);
+INCLUDE_ASM("ai/boarderrender", func_00136E38__15cBoarderHandlerP8t4Matrix);
+#ifdef SKIP_ASM
+// 68.2%, see doc/problematic_functions.md
+void cBoarderHandler::func_00136E38(t4Matrix* out)
+{
+    *out = Boarder->Unknown5760;
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00136E70__FP15cBoarderHandler);
 
-INCLUDE_ASM("ai/boarderrender", func_00136E90);
+INCLUDE_ASM("ai/boarderrender", func_00136E90__15cBoarderHandler);
+#ifdef SKIP_ASM
+void cBoarderHandler::func_00136E90()
+{
+    Unknown3E0->func_00135268(Boarder);
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00136EA0__FP15cBoarderHandler);
+#ifdef SKIP_ASM
+void func_00136EA0(cBoarderHandler* object)
+{
+    object->Unknown3E0->func_00135200();
+    object->Unknown020[0].clear();
+    object->Unknown020[1].clear();
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00136EE0);
 
 INCLUDE_ASM("ai/boarderrender", func_00136F88);
 
-INCLUDE_ASM("ai/boarderrender", func_00136FF0);
+INCLUDE_ASM("ai/boarderrender", func_00136FF0__15cBoarderHandleri);
+#ifdef SKIP_ASM
+tBoarderRenderVector* cBoarderHandler::func_00136FF0(int index)
+{
+    return &Unknown440[index];
+}
+#endif
 
-INCLUDE_ASM("ai/boarderrender", func_00137000);
+INCLUDE_ASM("ai/boarderrender", func_00137000__15cBoarderHandleri);
+#ifdef SKIP_ASM
+tBoarderRenderVector* cBoarderHandler::func_00137000(int index)
+{
+    return &Unknown410[index];
+}
+#endif
 
-INCLUDE_ASM("ai/boarderrender", func_00137010);
+INCLUDE_ASM("ai/boarderrender", func_00137010__15cBoarderHandler);
+#ifdef SKIP_ASM
+tBoarderRenderVector* cBoarderHandler::func_00137010()
+{
+    return &Unknown400;
+}
+#endif
 
-INCLUDE_ASM("ai/boarderrender", func_00137018);
+INCLUDE_ASM("ai/boarderrender", func_00137018__15cBoarderHandler);
+#ifdef SKIP_ASM
+tBoarderRenderVector* cBoarderHandler::func_00137018()
+{
+    return &Unknown470;
+}
+#endif
 
-INCLUDE_ASM("ai/boarderrender", func_00137020);
+INCLUDE_ASM("ai/boarderrender", func_00137020__15cBoarderHandler);
+#ifdef SKIP_ASM
+void cBoarderHandler::func_00137020()
+{
+    Unknown020[0].clear();
+    Unknown020[1].clear();
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", __tf14cBoarderRender);

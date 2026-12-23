@@ -170,6 +170,26 @@ public:
     /* 0x0 */ char Unknown00[4]; // the size isn't known
 };
 class cBoarderHandler;
+class cBoarderRender;
+
+// Paired records at 0x20 and 0x200 of the rider handler. Size 0x1E0.
+struct tBoarderRenderRecord {
+    void clear()
+    {
+        Unknown1C4 = 0;
+        Unknown1C0 = 0;
+    }
+
+    /* 0x000 */ char Unknown000[0x1C0];
+    /* 0x1C0 */ int Unknown1C0;
+    /* 0x1C4 */ int Unknown1C4;
+    /* 0x1C8 */ char Unknown1C8[0x18];
+};
+
+struct tBoarderRenderVector {
+    /* 0x00 */ float Values[4];
+};
+
 class cAIUnknown5AE0Base {
 public:
     void func_0011C648(int state);
@@ -182,7 +202,14 @@ public:
     void func_0011C9A0();
 
     /* 0x000 */ cBoarder* Boarder;
-    /* 0x004 */ char Unknown004[0x47C];
+    /* 0x004 */ char Unknown004[0x1C];
+    /* 0x020 */ tBoarderRenderRecord Unknown020[2];
+    /* 0x3E0 */ cBoarderRender* Unknown3E0;
+    /* 0x3E4 */ char Unknown3E4[0x1C];
+    /* 0x400 */ tBoarderRenderVector Unknown400;
+    /* 0x410 */ tBoarderRenderVector Unknown410[3];
+    /* 0x440 */ tBoarderRenderVector Unknown440[3];
+    /* 0x470 */ tBoarderRenderVector Unknown470;
     /* 0x480 */ char Unknown480[0x30];
     /* 0x4B0 */ char Unknown4B0[0x10];
     /* 0x4C0 */ char Unknown4C0[0x20];
@@ -229,6 +256,13 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     void func_001364D0();
+    void func_00136E38(t4Matrix* out);
+    void func_00136E90();
+    tBoarderRenderVector* func_00136FF0(int index);
+    tBoarderRenderVector* func_00137000(int index);
+    tBoarderRenderVector* func_00137010();
+    tBoarderRenderVector* func_00137018();
+    void func_00137020();
 
     /* 0x838 */ char Unknown838[0x28]; // cPlayerState follows at 0x860
 };
@@ -249,12 +283,12 @@ public:
     /* 0x00 */ cAIUnknown79CTimer First;
     /* 0x10 */ cAIUnknown79CTimer Second;
 };
-// What a rider keeps at 0x4838 (unnamed, 0xF68 bytes up to the rider's 0x57A0).
+// What a rider keeps at 0x4838 (unnamed, 0xF28 bytes up to the matrix at 0x5760).
 class cAIUnknown4838 {
 public:
     ~cAIUnknown4838();
 
-    /* 0x000 */ char Unknown000[0xF68];
+    /* 0x000 */ char Unknown000[0xF28];
 };
 // What a rider keeps at 0x57B0 (unnamed; its size isn't known, 0x70 bytes reach the next one).
 class cAIUnknown57B0 {
@@ -444,6 +478,7 @@ public:
     /* 0x46B4 */ char Unknown46B4[0xC];
     /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
     /* 0x4838 */ cAIUnknown4838 Unknown4838;
+    /* 0x5760 */ t4Matrix Unknown5760;
     /* 0x57A0 */ int Unknown57A0;
     /* 0x57A4 */ int Unknown57A4;
     /* 0x57A8 */ char Unknown57A8[8];
