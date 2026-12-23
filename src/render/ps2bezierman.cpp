@@ -653,135 +653,40 @@ void cPS2BezierMan::FillBasisTable(float*& table)
 INCLUDE_ASM("render/ps2bezierman", _GLOBAL_$I$__13cPS2BezierMan);
 
 INCLUDE_ASM("render/ps2bezierman", IsShadowsEnabled__13cPS2BezierMan);
-#ifdef SKIP_ASM
-bool cPS2BezierMan::IsShadowsEnabled()
-{
-    return mShadowsEnabled;
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", IsLightMapsEnabled__13cPS2BezierMan);
-#ifdef SKIP_ASM
-bool cPS2BezierMan::IsLightMapsEnabled()
-{
-    return mLightMapsEnabled;
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", IsWireModeEnabled__13cPS2BezierMan);
-#ifdef SKIP_ASM
-bool cPS2BezierMan::IsWireModeEnabled()
-{
-    return mWireModeEnabled;
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", EnableShadows__13cPS2BezierManb);
-#ifdef SKIP_ASM
-void cPS2BezierMan::EnableShadows(bool enable)
-{
-    mShadowsEnabled = enable;
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", EnableLightMaps__13cPS2BezierManb);
-#ifdef SKIP_ASM
-void cPS2BezierMan::EnableLightMaps(bool enable)
-{
-    mLightMapsEnabled = enable;
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", EnableWireMode__13cPS2BezierManb);
-#ifdef SKIP_ASM
-void cPS2BezierMan::EnableWireMode(bool enable)
-{
-    mWireModeEnabled = enable;
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", SetLmapStart__13cPS2BezierMani);
-#ifdef SKIP_ASM
-void cPS2BezierMan::SetLmapStart(int start)
-{
-    mLmapStart = start;
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", GetFarLOD__13cPS2BezierMan);
-#ifdef SKIP_ASM
-float cPS2BezierMan::GetFarLOD()
-{
-    return mFarLODcm;
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", GetNearLOD__13cPS2BezierMan);
-#ifdef SKIP_ASM
-float cPS2BezierMan::GetNearLOD()
-{
-    return mNearLODcm;
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", SetFarLOD__13cPS2BezierManf);
-#ifdef SKIP_ASM
-void cPS2BezierMan::SetFarLOD(float lod)
-{
-    mFarLODcm = lod;
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", SetNearLOD__13cPS2BezierManf);
-#ifdef SKIP_ASM
-void cPS2BezierMan::SetNearLOD(float lod)
-{
-    mNearLODcm = lod;
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_001DB898__13cPS2BezierMan);
-#ifdef SKIP_ASM
-unsigned int cPS2BezierMan::func_001DB898()
-{
-    return Unknown534[3];
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_001DB8A0__13cPS2BezierMan);
-#ifdef SKIP_ASM
-unsigned int cPS2BezierMan::func_001DB8A0()
-{
-    return Unknown534[2];
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_001DB8A8__13cPS2BezierMan);
-#ifdef SKIP_ASM
-unsigned int cPS2BezierMan::func_001DB8A8()
-{
-    return Unknown534[1];
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_001DB8B0__13cPS2BezierMan);
-#ifdef SKIP_ASM
-unsigned int cPS2BezierMan::func_001DB8B0()
-{
-    return Unknown534[0];
-}
-#endif
 
 INCLUDE_RODATA("render/ps2bezierman", _vt$13cPS2BezierMan);
 
 INCLUDE_ASM("render/ps2bezierman", __tf13cPS2BezierMan);
 
 INCLUDE_ASM("render/ps2bezierman", _$_10cBezierMan);
-#ifdef SKIP_ASM
-cBezierMan::~cBezierMan()
-{
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", __tf10cBezierMan);
 
