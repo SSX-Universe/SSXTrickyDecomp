@@ -27,6 +27,13 @@ struct __attribute__((aligned(16))) t4Matrix {
         return *this;
     }
 
+    // The translation (SSX 3's name). Retail copies the row twice where it is passed on (0x001C7E90).
+    t4Vector getOffset() const
+    {
+        t4Vector offset(Rows[3]);
+        return offset;
+    }
+
     // The operators below run on VU0 with SSX 3's bodies; Tricky has the same instructions in line in dozens of
     // functions.
 
