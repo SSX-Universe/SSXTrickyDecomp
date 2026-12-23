@@ -1634,6 +1634,7 @@ func_001370A8__Fv = 0x001370A8; // type:func
 func_001370B0__Fv = 0x001370B0; // type:func
 func_001370B8__Fv = 0x001370B8; // type:func
 func_001370C0__Fv = 0x001370C0; // type:func
+__ml__C6t3vectRC6t3vect = 0x00137140; //type:func
 func_001372F8__9cComputerRC6t4vect = 0x001372F8; //type:func
 __9cComputerii = 0x00138210; //type:func
 func_001383B0__9cComputer = 0x001383B0; //type:func
