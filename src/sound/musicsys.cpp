@@ -996,15 +996,13 @@ void cMusicSys::func_00225448(float seconds)
 
 INCLUDE_ASM("sound/musicsys", MUSIC_FadeVolume__9cMusicSysScf);
 #ifdef SKIP_ASM
-// 96.2%, see doc/problematic_functions.md
 void cMusicSys::MUSIC_FadeVolume(signed char value, float seconds)
 {
     if (mSongInstance && value != mSongInstance->mVolume) {
         int current = mSongInstance->mVolume;
-        int delta = (value - current) / 25;
-        mFadeTarget = value;
+        mFadeStep = (value - current) / 25 / seconds;
         mFadeVolume = current;
-        mFadeStep = delta / seconds;
+        mFadeTarget = value;
         MONITOR_Create(40, static_cast<tMonitorCallback>(&cMusicSys::MUSIC_FadeVolumeCallback), 0, 0, 0, 0, 0);
     }
 }

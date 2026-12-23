@@ -2330,14 +2330,11 @@ void cBXAudio::func_002191C0(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", TurboUseCheck__8cBXAudioP16cMonitorInstance);
 #ifdef SKIP_ASM
-// 77.7%, see doc/problematic_functions.md
 int cBXAudio::TurboUseCheck(cMonitorInstance* Inst)
 {
-    if (Unknown6E3C == 0) {
-        cBoarder* rider = static_cast<cBoarder*>(Inst->mPtr);
-        if (0.875f < rider->Unknown1C) {
-            func_00233E10(rider);
-        }
+    cBoarder* rider = static_cast<cBoarder*>(Inst->mPtr);
+    if (Unknown6E3C == 0 && rider->Unknown1C > 0.875f) {
+        func_00233E10(rider);
     }
     return 1;
 }

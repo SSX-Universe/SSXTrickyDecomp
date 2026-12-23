@@ -289,7 +289,7 @@ void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
                 pos = instancePos + t3Vector(sphere->m_f3pos[0], sphere->m_f3pos[1], sphere->m_f3pos[2]);
                 delta = t3Vector(position.Vector.X - pos.Vector.X, position.Vector.Y - pos.Vector.Y,
                                  position.Vector.Z - pos.Vector.Z);
-                distance = __builtin_fabsf(~delta);
+                distance = EA::Math::fAbs(~delta);
                 if (distance < sphere->m_fRadius) {
                     gWorldTriggerManager->HandleTrigger(
                         reinterpret_cast<int>(audio->Instance), i, view, sphere->m_eTrigger,
