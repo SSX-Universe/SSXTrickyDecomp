@@ -1,5 +1,5 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_00108310", func_00108310__FPvi);
+INCLUDE_ASM("_Unknown/tu_00108310", gainFocus__10cAirMotioni);
 
-INCLUDE_ASM("_Unknown/tu_00108310", func_00108368__FPvi);
+INCLUDE_ASM("_Unknown/tu_00108310", loseFocus__10cAirMotioni);

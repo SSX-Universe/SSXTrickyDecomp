@@ -1,19 +1,19 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_00105DC0", func_00105DC0__FPvi);
+INCLUDE_ASM("_Unknown/tu_00105DC0", update__17cGate2BaseControlRC11tControlCmd);
 
-INCLUDE_ASM("_Unknown/tu_00105DC0", func_00105F48__FPvi);
+INCLUDE_ASM("_Unknown/tu_00105DC0", gainFocus__22cGateAnticipateControli);
 
-INCLUDE_ASM("_Unknown/tu_00105DC0", func_00105F58__FPvi);
+INCLUDE_ASM("_Unknown/tu_00105DC0", update__22cGateAnticipateControlRC11tControlCmd);
 
-INCLUDE_ASM("_Unknown/tu_00105DC0", func_00106140__FPvi);
+INCLUDE_ASM("_Unknown/tu_00105DC0", loseFocus__22cGateAnticipateControli);
 
-INCLUDE_ASM("_Unknown/tu_00105DC0", func_001061E8__FPvP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_00105DC0", writeToReplayFrame__22cGateAnticipateControlP14cBxReplayFrame);
 
-INCLUDE_ASM("_Unknown/tu_00105DC0", func_00106210__FPvP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_00105DC0", readFromReplayFrame__22cGateAnticipateControlP14cBxReplayFrame);
 
-INCLUDE_ASM("_Unknown/tu_00105DC0", func_00106228__FPvi);
+INCLUDE_ASM("_Unknown/tu_00105DC0", gainFocus__18cGateLaunchControli);
 
-INCLUDE_ASM("_Unknown/tu_00105DC0", func_001062B0__FPvi);
+INCLUDE_ASM("_Unknown/tu_00105DC0", update__18cGateLaunchControlRC11tControlCmd);
 
 INCLUDE_ASM("_Unknown/tu_00105DC0", func_00106480);

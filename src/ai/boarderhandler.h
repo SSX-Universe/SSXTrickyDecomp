@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "ai/ai.h"
+#include "ai/boardercmd.h"
 #include "render/ps2graphicsman.h"
 #include "math/quat.h"
 
@@ -240,6 +241,8 @@ class cRailSlideMotion : virtual public cBoarder, private cRailSlideMotionState 
 
 // 0x4E0 (motion state 4). Size 0x10.
 class cStaticMotion : virtual public cBoarder {
+public:
+    void resolve();
 };
 
 // The object at 0x70 of cWipeOutMotion (unnamed; its constructor is func_001537D0).
@@ -256,6 +259,11 @@ public:
 // cBXAudio::HandleWipeoutSlide use the state from outside, and how retail lets them isn't known.
 class cWipeOutMotion : virtual public cBoarder, public cWipeoutMotionState {
 public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void resolve();
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
     /* 0x64 */ char Unknown64[0xC];
     /* 0x70 */ cAIUnknown560 Unknown70;
 };
@@ -266,6 +274,8 @@ class cWipeOutRecoverMotion : virtual public cBoarder, private cWipeOutRecoverMo
 
 // 0x600 (control state 1). Size 0x10.
 class cVoidControl : virtual public cBoarder {
+public:
+    void update(const tControlCmd& cmd);
 };
 
 // 0x610 (control state 2). Size 0x20.
@@ -278,15 +288,26 @@ class cCruiseControl : virtual public cBoarder, private cCruiseControlState {
 
 // 0x650 (control state 4). Size 0x10.
 class cChangeFakieControl : virtual public cBoarder {
+public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
 };
 
 // 0x660 (control state 5). Size 0x10.
 class cFakieCruiseControl : virtual public cBoarder {
+public:
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
 };
 
 // 0x670 (control state 6). Size 0x20.
 class cFinishLineControl : virtual public cBoarder, private cFinishLineControlState {
 public:
+    void gainFocus(int previous);
+    void update(const tControlCmd& cmd);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
     int func_001065C8();
     int func_001065F0();
 };
@@ -294,7 +315,8 @@ public:
 // 0x690 (control state 7). Size 0x10.
 class cGate2BaseControl : virtual public cBoarder {
 public:
-    void func_00105D80(int previous);
+    void gainFocus(int previous);
+    void update(const tControlCmd& cmd);
 };
 
 // 0x6A0 (control state 8). Size 0x20.
@@ -303,14 +325,24 @@ class cGateAnticipateControl : virtual public cBoarder, private cGateAnticipateC
 
 // 0x6C0 (control state 9). Size 0x10.
 class cGateLaunchControl : virtual public cBoarder {
+public:
+    void gainFocus(int previous);
+    void update(const tControlCmd& cmd);
 };
 
 // 0x6D0 (control state 10). Size 0x10.
 class cJumpControl : virtual public cBoarder {
+public:
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
 };
 
 // 0x6E0 (control state 11). Size 0x10.
 class cLandHardControl : virtual public cBoarder {
+public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
 };
 
 // 0x6F0 (control state 12). Size 0x10.
@@ -324,39 +356,61 @@ class cNaturalAirControl : virtual public cBoarder, private cNaturalAirControlSt
 // 0x710 (control state 14). Size 0x10.
 class cPrewindControl : virtual public cBoarder, private cPrewindControlState {
 public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
     void func_001055F0();
 };
 
 // 0x720 (control state 15). Size 0x20.
 class cRailSlideControl : virtual public cBoarder, private cRailSlideControlState {
 public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
     void func_00107628();
 };
 
 // 0x740 (control state 16). Size 0x80.
 class cSpinControl : virtual public cBoarder, public cSpinControlState {
 public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
     void func_00102800();
 };
 
 // 0x7C0 (control state 17). Size 0x10.
 class cSitAndWaitControl : virtual public cBoarder {
 public:
-    void func_00105BC0(int arg);
+    void update(const tControlCmd& cmd);
 };
 
 // 0x7D0 (control state 18). Size 0x10.
 class cGetupFromSitControl : virtual public cBoarder {
 public:
-    void func_00105C60(int arg);
+    void update(const tControlCmd& cmd);
 };
 
 // 0x7E0 (control state 19). Size 0x10.
 class cWipeOutControl : virtual public cBoarder {
+public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
 };
 
 // 0x7F0 (control state 20). Size 0x10.
 class cWipeOutRecoverControl : virtual public cBoarder {
+public:
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
 };
 
 // 0x800 (control state 21). Size 0x10.
@@ -416,7 +470,7 @@ public:
     void func_0011C840(int next);
     void func_0011C8E8(int previous);
     void func_0011C770();
-    void func_0011C9A0(int arg);
+    void func_0011C9A0(const tControlCmd& cmd);
     void func_001364D0();
     void func_00136E70(const t4Vector& position, const t4Vector& a, const t4Vector& b);
     void func_00136E90();

@@ -1,27 +1,14 @@
 #ifndef REPLAY_REPLAYCACHE_H
 #define REPLAY_REPLAYCACHE_H
 
+#include "ai/boardercmd.h"
+
 #include "common.h"
 
 // Written before an input cache's data in a saved replay (SSX 3's tReplayCacheSave).
 struct tReplayCacheSave {
     /* 0x0 */ int Type;
     /* 0x4 */ int RecordCursor;
-};
-
-// One recorded control command (SSX 3 name; its fields are not known here).
-struct tControlCmd {
-    bool operator!=(const tControlCmd& cmd) const
-    {
-        for (int i = 0; i < 1; i++) {
-            if (Data[i] != cmd.Data[i]) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /* 0x0 */ unsigned int Data[1];
 };
 
 // The recorded control commands of one player's replay (SSX 3's cReplayCache in an older layout: the commands

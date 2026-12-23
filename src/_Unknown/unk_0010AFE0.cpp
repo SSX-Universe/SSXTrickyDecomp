@@ -1,5 +1,6 @@
 #include "common.h"
+#include "ai/boarderhandler.h"
 
-void func_0010AFE0(void* object)
+void cStaticMotion::resolve()
 {
 }

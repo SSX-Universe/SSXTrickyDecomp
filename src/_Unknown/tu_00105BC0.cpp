@@ -3,9 +3,9 @@
 #include "camera/camera.h"
 #include "sound/soundsys.h" // retail has cSoundManager's type name in this file
 
-INCLUDE_ASM("_Unknown/tu_00105BC0", func_00105BC0__18cSitAndWaitControli);
+INCLUDE_ASM("_Unknown/tu_00105BC0", update__18cSitAndWaitControlRC11tControlCmd);
 #ifdef SKIP_ASM
-void cSitAndWaitControl::func_00105BC0(int arg)
+void cSitAndWaitControl::update(const tControlCmd& cmd)
 {
     cGame* game = D_00337C58->Unknown730;
     if (game->Unknown1C->CurrentAIState == 4) {
@@ -19,9 +19,9 @@ void cSitAndWaitControl::func_00105BC0(int arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00105BC0", func_00105C60__20cGetupFromSitControli);
+INCLUDE_ASM("_Unknown/tu_00105BC0", update__20cGetupFromSitControlRC11tControlCmd);
 #ifdef SKIP_ASM
-void cGetupFromSitControl::func_00105C60(int previous)
+void cGetupFromSitControl::update(const tControlCmd& cmd)
 {
     int id = Unknown46C0.func_0015FDD0(0);
     if (id == 0x1FF || id == 0x221 || Unknown46C0.func_0015FF40(0)) {
@@ -41,9 +41,9 @@ void cGetupFromSitControl::func_00105C60(int previous)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00105BC0", func_00105D80__17cGate2BaseControli);
+INCLUDE_ASM("_Unknown/tu_00105BC0", gainFocus__17cGate2BaseControli);
 #ifdef SKIP_ASM
-void cGate2BaseControl::func_00105D80(int previous)
+void cGate2BaseControl::gainFocus(int previous)
 {
     if (Unknown38 >= 0) {
         (D_00337C58->Unknown730->Views + Unknown38)->Unknown10->func_00175DE0("RaceStarted", 0);

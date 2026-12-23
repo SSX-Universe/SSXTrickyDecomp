@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_001029D0", func_001029D0__FPvi);
+INCLUDE_ASM("_Unknown/tu_001029D0", loseFocus__12cSpinControli);
 
-INCLUDE_ASM("_Unknown/tu_001029D0", func_00102DC0__FPvP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_001029D0", writeToReplayFrame__12cSpinControlP14cBxReplayFrame);
 
-INCLUDE_ASM("_Unknown/tu_001029D0", func_00102DE8__FPvP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_001029D0", readFromReplayFrame__12cSpinControlP14cBxReplayFrame);
 
 INCLUDE_ASM("_Unknown/tu_001029D0", func_00102E00);
 
