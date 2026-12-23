@@ -3,14 +3,7 @@
 #include "_Unknown/tu_0023B520.h"
 #include "math/vector.h"
 #include "math/vu0micro.h"
-#ifdef SKIP_ASM
-#include "main/loadmodules.h"
-#include "filesys.h"
-#include "filesys_internal.h"
-#include "realmem.h"
-#include "realthread.h"
-#include "string.h"
-
+class cAsyncBigFile;
 // descriptive name
 struct tBigFileRequest {
     /* 0x00 */ cAsyncBigFile* Owner;
@@ -26,13 +19,23 @@ struct tBigFileRequest {
     /* 0x58 */ int RefCount;
 };
 
-extern int D_00343A50;
-extern int D_00343A54;
-extern tBigFileRequest D_00343A58[100];
+#ifdef SKIP_ASM
+#include "main/loadmodules.h"
+#include "filesys.h"
+#include "filesys_internal.h"
+#include "realmem.h"
+#include "realthread.h"
+#include "string.h"
+
+
 
 void func_0023BEB0(int handle);
 void func_0023BF18(int handle, void* data, int result);
 #endif
+
+int D_00343A50 = 0;
+int D_00343A54 = 0;
+tBigFileRequest D_00343A58[100] = { { 0 } };
 
 INCLUDE_ASM("_Unknown/tu_0023B520", _$_18SphereTreeBufCache);
 #ifdef SKIP_ASM

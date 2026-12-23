@@ -1,15 +1,25 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_0020D928", func_0020D928__Fii);
-#ifdef SKIP_ASM
 // A curve of four points, in rising order of input.
 struct tSoundCurve {
     /* 0x0 */ short In[4];
     /* 0x8 */ short Out[4];
 };
 
-extern tSoundCurve D_00343098[];
+tSoundCurve D_00343098[8] = {
+    { { 100, 300, 800, 1200 }, { 22, 60, 100, 127 } },
+    { { 100, 300, 800, 2000 }, { 11, 30, 60, 120 } },
+    { { 200, 400, 550, 800 }, { 33, 70, 100, 127 } },
+    { { 100, 1000, 2000, 4000 }, { 20, 70, 100, 127 } },
+    { { 500, 1000, 1500, 2000 }, { 0, 10, 20, 40 } },
+    { { 10, 60, 200, 300 }, { 0, 127, 100, 0 } },
+    { { 10, 30, 500, 900 }, { 0, 30, 80, 127 } },
+    { { 100, 800, 1200, 1600 }, { 80, 90, 105, 127 } }
+};
 
+INCLUDE_ASM("_Unknown/tu_0020D928", func_0020D928__Fii);
+
+#ifdef SKIP_ASM
 // The curve's output for an input, interpolated between its points and held at the ends.
 int func_0020D928(int curve, int input)
 {
