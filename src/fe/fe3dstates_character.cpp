@@ -938,7 +938,6 @@ void cFE3DStateTrickBook::func_002763A8(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0027E918__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
 void cFE3DStateRiderProfile::func_0027E918()
 {
     cFE3DIcon* back = new ("f3drdrprflback", 0) cFE3DIcon(this, 0);
@@ -951,8 +950,8 @@ void cFE3DStateRiderProfile::func_0027E918()
     portrait->func_002AD7E8(180.0f, 364.0f, 0.0f, 0.0f);
     portrait->func_002ACB20(t4Vector(0.0f, 58.0f, 0.0f, 1.0f));
     portrait->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    portrait->Unknown70 = 2;
     portrait->Unknown110 = 0x7C;
+    portrait->Unknown70 = 2;
     func_002763F0(portrait);
     Unknown4EC = portrait;
     cFE3DTiledIcon* edge = new ("f3dtldIconEdge", 0) cFE3DTiledIcon(this, 0);
@@ -1628,10 +1627,10 @@ void cFE3DStateRiderProfile::func_00285230()
             cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
             cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
             cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown118 = 15.0f;
             entry->Unknown11C = 5;
             entry->func_002B32A8(value);
             entry->Unknown130 = 6;
-            entry->Unknown118 = 15.0f;
             value->Unknown11C = 6;
             value->Unknown130 = 6;
             value->Unknown120 = place;
@@ -1651,9 +1650,9 @@ void cFE3DStateRiderProfile::func_00285230()
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
             static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
             static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
             venue->func_002B4A90(0);
-            venue->func_002B4A80(0.8f);
             menu->unknownSlot40(entry);
         }
         {
