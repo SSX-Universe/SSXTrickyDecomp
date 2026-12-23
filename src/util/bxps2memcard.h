@@ -24,7 +24,7 @@ struct tMemCardFile {
     /* 0x04 */ int Unknown04; // a non-zero value also counts as broken
     /* 0x08 */ int Disabled;
     /* 0x0C */ char Name[0x40];
-    /* 0x4C */ char Unknown4C[0x24];
+    /* 0x4C */ char Title[0x24];
 };
 
 // The PS2 memory card device. Only the members used by decompiled code are declared.

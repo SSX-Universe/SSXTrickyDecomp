@@ -2,9 +2,13 @@
 #include "util/bxps2memcard.h"
 #include "realmem.h"
 #include "libmc.h"
+#include "bx/appman.h"
+#include "ui/overlayman_callees.h"
 #include <stdio.h>
 #include <string.h>
 
+void func_0017CC80(unsigned short* dest, const unsigned short* src);
+char* func_0017CCF8(char* dest, const unsigned short* src);
 int func_002FD260(const char* text); // strlen
 
 INCLUDE_ASM("util/bxps2memcard", _$_11cPS2MemCard);
@@ -441,6 +445,31 @@ bool cPS2MemCard::CardChanged(int device)
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", GetStatus__11cPS2MemCardiPUs);
+#ifdef SKIP_ASM
+void cPS2MemCard::GetStatus(int device, unsigned short* text)
+{
+    if (!Devices[device].Formatted) {
+        func_0017CC80(text, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1D0));
+        return;
+    }
+    switch (Devices[device].Result) {
+    case -2:
+        func_0017CC80(text, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1D0));
+        break;
+    case 0: {
+        int space = GetFreeSpace(device);
+        if (space < 0) {
+            space = 0;
+        }
+        func_0017CE38(text, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x138), space);
+        break;
+    }
+    default:
+        *text = 0;
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/bxps2memcard", GetFileSlotName__11cPS2MemCardiPc);
 #ifdef SKIP_ASM
@@ -451,6 +480,12 @@ void cPS2MemCard::GetFileSlotName(int slot, char* name)
 #endif
 
 INCLUDE_ASM("util/bxps2memcard", SetTitleString__11cPS2MemCardPCUs);
+#ifdef SKIP_ASM
+void cPS2MemCard::SetTitleString(const unsigned short* title)
+{
+    func_0017CCF8(TitleString, title);
+}
+#endif
 
 void cPS2MemCard::SetTitleString(int)
 {
@@ -502,6 +537,31 @@ bool cPS2MemCard::IsFileSlotDisabled(int slot)
 INCLUDE_ASM("util/bxps2memcard", Update__11cPS2MemCard);
 
 INCLUDE_ASM("util/bxps2memcard", GetTitleString__11cPS2MemCardiPUs);
+#ifdef SKIP_ASM
+void cPS2MemCard::GetTitleString(int slot, unsigned short* title)
+{
+    unsigned short buffer[64];
+    if (State >= 5 && State <= 16) {
+        func_0017CCB8(buffer, "");
+    } else if (!IsAvailable()) {
+        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x15F));
+    } else if (!IsFormatted()) {
+        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1CF));
+    } else if (Files[slot].Broken) {
+        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x148));
+    } else if (Files[slot].Unknown04) {
+        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x148));
+    } else if (Files[slot].Disabled) {
+        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x18B));
+    } else if (!HasFileName(slot)) {
+        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x15F));
+    } else {
+        func_0017CCB8(buffer, Files[slot].Title);
+    }
+    buffer[32] = 0;
+    func_0017CC80(title, buffer);
+}
+#endif
 
 // 85%, see doc/problematic_functions.md
 INCLUDE_ASM("util/bxps2memcard", DisableFullSlots__11cPS2MemCard);
