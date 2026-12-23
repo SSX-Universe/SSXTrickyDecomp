@@ -1,8 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "ai/aiworld.h"
-
-extern cAIUnknownRefMan D_00346488;
 #include "math/eamath.h"
 #include "intersect/aifwddiff.h"
 
@@ -90,7 +88,6 @@ void func_00115FE8(cAIWorld* world)
     func_00149A88();
 }
 #endif
-
 
 INCLUDE_ASM("ai/aiworld", func_001160F8__8cAIWorldRC6t4vect);
 #ifdef SKIP_ASM

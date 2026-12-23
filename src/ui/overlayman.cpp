@@ -2338,7 +2338,7 @@ void cPopFinishOverlay::func_001C0048(int arg)
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__17cPopFinishOverlay);
 #ifdef SKIP_ASM
-// 92.4%, see doc/problematic_functions.md
+// 93.5%, see doc/problematic_functions.md
 void cPopFinishOverlay::func_001A88F8()
 {
     if (D_00337C58->Unknown730->Unknown38->func_001A77F8()) {

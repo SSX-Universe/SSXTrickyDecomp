@@ -283,7 +283,6 @@ int cBXAudio::SFX_Play2D(int Bank, int Patch)
 
 INCLUDE_ASM("sound/bxaudio", GetFocusRider__8cBXAudioi);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 cBoarder* cBXAudio::GetFocusRider(int viewport)
 {
     int replay = ReplayMode();

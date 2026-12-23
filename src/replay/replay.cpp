@@ -4,8 +4,6 @@
 #include "bx/bxobjnode.h"
 #include "replay/replay.h"
 #include "ai/aiworld.h"
-
-extern cAIUnknownRefMan D_00346488;
 #include "replay/frame.h"
 #include "replay/replaycache.h"
 #include "object/counternode.h"

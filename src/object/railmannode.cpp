@@ -5,7 +5,6 @@
 #include "filesys_internal.h"
 #include "ai/aiworld.h"
 
-extern cAIUnknownRefMan D_00346488;
 #include "bx/appman.h"
 #include "realmem.h"
 #include "bx/bxutil.h"
