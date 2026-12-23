@@ -1536,7 +1536,7 @@ gSphTreeAlignAxis = 0x003439D0;
 BXrandom = 0x00345E58; // size:0x18
 _8t3Matrix$Identity = 0x00346410; // size:0x24
 _8t4Matrix$Identity = 0x00346440; // size:0x40
-D_003531C0 = 0x003531C0;
+D_003531C0 = 0x003531C0; // size:0xB5C
 sndmix = 0x00358CB8; // size:0x1D0
 
 // Empty functions in src/_Unknown; mangled as void(), since nothing calls them with known args.
