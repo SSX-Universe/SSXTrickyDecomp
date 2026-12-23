@@ -8,8 +8,6 @@ class cReplayOverlay : public cSaveOverlay {
 public:
     virtual ~cReplayOverlay();
     void func_001EC6E8();
-    void func_001EF990(int value);
-    void func_001EFDB0(int pad);
     void func_001EDED0(int value);
     void func_001EC7D8();
     void func_001EE660();
@@ -17,6 +15,8 @@ public:
     virtual void func_001D3AE0();
     virtual void callbackWriteEnd();
     virtual int func_001D3B00();
+    void func_001EF990(int value);
+    void func_001EFDB0(int pad);
     void func_001F0578();
     void func_001F0580();
     void func_001F0588();

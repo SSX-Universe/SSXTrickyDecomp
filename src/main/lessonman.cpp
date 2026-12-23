@@ -481,7 +481,7 @@ INCLUDE_ASM("main/lessonman", func_0014D138__FP10cLessonManP14cScreenOverlay);
 void func_0014D138(cLessonMan* man, cScreenOverlay* overlay)
 {
     static_cast<cBackdropOverlay*>(overlay)->func_001A9BB8(man->Unknown53C, 4);
-    cLessonUnknown5820* record = &D_00337C58->Unknown730->Views[0].Unknown14->Unknown5820;
+    cLessonUnknown5820* record = &reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->Views[0].Unknown14)->Unknown5820;
     char name[0x100];
     libc__strcpy_newlib_(name, func_00157978(record));
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));

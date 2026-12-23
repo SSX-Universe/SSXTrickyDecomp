@@ -122,8 +122,6 @@ public:
     void func_0021E248();
     void func_0021DCE0(cBoarder* rider);
     void func_00211960();
-    void func_002116D8();
-    void func_00211B58();
     void func_0020EE58(int a, float b); // unnamed
     void func_0021CE78(const char* path);
     void func_0021C510(const char* path);
@@ -245,6 +243,8 @@ public:
     void func_00213F88();
     void func_002141D0();
     void func_00228D10(int value);
+    void func_00211B58();
+    void func_002116D8();
     void func_00214E60(int flag);
     void func_00210C38();
     void func_0021B828();
