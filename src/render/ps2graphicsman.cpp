@@ -1286,11 +1286,11 @@ void cPS2GraphicsMan::func_001DF2D8(int numMatrices, const unsigned long* const*
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DF478__15cPS2GraphicsManPC10tCharModel);
+INCLUDE_ASM("render/ps2graphicsman", func_001DF478__15cPS2GraphicsManPC10tCharModelPC8t4Matrix);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_001DF478(const tCharModel* model)
+void cPS2GraphicsMan::func_001DF478(const tCharModel* model, const t4Matrix* matrices)
 {
-    const unsigned long* matrices[28];
+    const unsigned long* blendMatrices[28];
     unsigned long* start;
     unsigned long* end;
     tMpfMatrixBlock block;
@@ -1349,9 +1349,9 @@ void cPS2GraphicsMan::func_001DF478(const tCharModel* model)
                     block = part->MatrixBlocks[firstBlock + j];
                     for (int k = 0; k < block.Count; k++) {
                         int id = part->BlendedMatrices[block.Ids[k]].m_iMatrixId;
-                        matrices[k] = reinterpret_cast<const unsigned long*>(&BlendedMats[id]);
+                        blendMatrices[k] = reinterpret_cast<const unsigned long*>(&BlendedMats[id]);
                     }
-                    func_001DF2D8(block.Count, matrices);
+                    func_001DF2D8(block.Count, blendMatrices);
                     *VifPtr++ = 0x50000000 | static_cast<unsigned long>(material->Tracks[j].Keys[0].Packet) << 32;
                     *VifPtr++ = 0;
                 }
@@ -1366,9 +1366,9 @@ void cPS2GraphicsMan::func_001DF478(const tCharModel* model)
                     morphBlock = part->MatrixBlocks[firstBlock + j];
                     for (int k = 0; k < morphBlock.Count; k++) {
                         int id = part->BlendedMatrices[morphBlock.Ids[k]].m_iMatrixId;
-                        matrices[k] = reinterpret_cast<const unsigned long*>(&BlendedMats[id]);
+                        blendMatrices[k] = reinterpret_cast<const unsigned long*>(&BlendedMats[id]);
                     }
-                    func_001DF2D8(morphBlock.Count, matrices);
+                    func_001DF2D8(morphBlock.Count, blendMatrices);
                     if (part->Morph->Unknown288) {
                         int numKeys = material->Tracks[j].NumKeys;
                         bool even = !(numKeys & 1);

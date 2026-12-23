@@ -435,7 +435,7 @@ public:
                                flag) = 0;
     virtual void func_001E8FD8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                int index) = 0;
-    virtual void func_001DF478(const tCharModel* model) = 0;
+    virtual void func_001DF478(const tCharModel* model, const t4Matrix* matrices) = 0;
     virtual void func_001EA2E8() {}
     virtual void func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
                                const unsigned long* vector2) = 0;
@@ -554,7 +554,7 @@ public:
     virtual void func_001E9038(); // slot 88: draws the patch manager's patches
     virtual void func_001E9008(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag); // slot 89: adds a patch to the patch manager
     virtual void func_001E8FD8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value, int index); // slot 90: queues an entry with the patch manager
-    virtual void func_001DF478(const tCharModel* model); // slot 91: draws a rider's model
+    virtual void func_001DF478(const tCharModel* model, const t4Matrix* matrices); // slot 91: draws a rider's model (matrices isn't used)
     // slot 92 is the base class's
     virtual void func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
                                const unsigned long* vector2); // slot 93: queues a matrix and two vectors for VU1
