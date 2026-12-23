@@ -280,6 +280,80 @@ t4Vector cAIUnknown3E0PartA320::func_0012D6C0(const tBoardSprayStrip* strip, int
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D890__21cAIUnknown3E0PartA320);
+#ifdef SKIP_ASM
+// Draws every strip that is still alive and in view, as four bands reaching back along its flight.
+// Partial, 99.99% (doc/problematic_functions.md).
+void cAIUnknown3E0PartA320::func_0012D890()
+{
+    if (Unknown0018 != 0) {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        graphics->func_001E94E8(1);
+        graphics->func_001E9478(0, 0, 0.08f);
+        graphics->func_001E9418(3);
+        graphics->func_001E93E8(2, 0);
+        graphics->SetTexture(D_00337C58->Unknown30->Textures[3], 0);
+        graphics->func_001E9338(0, 0);
+        for (int i = 0; i < Unknown0018; i++) {
+            tBoardSprayStrip& strip = Unknown0020[(Unknown001C + i) % 5];
+            if (strip.Unknown3B8 > strip.Unknown3BC) {
+                continue;
+            }
+            t4Vector min = strip.Unknown320 - t4Vector(1000.0f, 1000.0f, 1000.0f, 0.0f);
+            t4Vector max = strip.Unknown320 + t4Vector(1000.0f, 1000.0f, 1000.0f, 0.0f);
+            if (graphics->func_001E1B10(min, max) == 1) {
+                continue;
+            }
+            tBoarderRenderVector colour = strip.Unknown3A4;
+            greyOut(colour, 0.75041556f);
+            int red = static_cast<int>(bracket(0.0f, colour.Values[1] + 0.5286169f, 1.9941003f) * 128.0f);
+            int green = static_cast<int>(bracket(0.0f, colour.Values[2] + 0.5286169f, 1.9941003f) * 128.0f);
+            int blue = static_cast<int>(bracket(0.0f, colour.Values[3] + 0.5286169f, 1.9941003f) * 128.0f);
+            float lastV = 0.0f; // the texture row of the band's near edge
+            t4Vector previous[25]; // where each point of the far edge of the last band was
+            for (int k = 0; k < strip.Unknown3B4; k++) {
+                previous[k] = func_0012D6C0(&strip, k, 0.0f);
+            }
+            for (int band = 1; band < 5; band++) {
+                float time = band * 0.25f; // how far back the band's far edge is
+                float v = 1.0f - time;
+                int count = 0;
+                tBxVertex vertices[50];
+                for (int k = 0; k < strip.Unknown3B4; k++) {
+                    int alpha = static_cast<int>((strip.Unknown3BC - strip.Unknown3B8) *
+                                                 (strip.Unknown340[k] * 128.0f / kStripLife));
+                    float along = k * 0.25f; // the point's place across the texture
+                    t4Vector point = func_0012D6C0(&strip, k, time);
+                    vertices[count].U = along * 3.0f;
+                    vertices[count].V = lastV;
+                    vertices[count].Unknown08 = 1.0f;
+                    vertices[count].R = red;
+                    vertices[count].G = green;
+                    vertices[count].B = blue;
+                    vertices[count].A = band == 1 ? 0 : alpha;
+                    vertices[count].Position = previous[k];
+                    count++;
+                    vertices[count].U = along * 3.0f;
+                    vertices[count].V = v;
+                    vertices[count].Unknown08 = 1.0f;
+                    vertices[count].R = red;
+                    vertices[count].G = green;
+                    vertices[count].B = blue;
+                    vertices[count].A = alpha;
+                    vertices[count].Position = point;
+                    count++;
+                    previous[k] = point;
+                }
+                lastV = v;
+                graphics->DrawMenuStrip(count, vertices, 0);
+            }
+        }
+        graphics->func_001E94E8(0);
+        graphics->func_001E9478(0, 2, 0.08f);
+        graphics->func_001E93E8(0, 0);
+        graphics->func_001E9418(3);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0Part99B0);
 #ifdef SKIP_ASM
