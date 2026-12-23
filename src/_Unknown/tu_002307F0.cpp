@@ -1232,7 +1232,7 @@ void func_00233858(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233950__FP8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-void func_00233950(cBXAudio* audio, cBoarder* rider, int which)
+void func_00233950__8cBXAudioP8cBoarderi(cBXAudio* audio, cBoarder* rider, int which)
 {
     if (rider->Unknown418 < 0 &&
         !audio->ReplayMode() &&
@@ -1247,7 +1247,7 @@ void func_00233950(cBXAudio* audio, cBoarder* rider, int which)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233A18__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void func_00233A18(cBXAudio* audio, cBoarder* rider)
+void func_00233A18__8cBXAudioP8cBoarder(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
         !audio->ReplayMode() &&
@@ -1361,7 +1361,7 @@ void func_00233CB8(cBXAudio* audio, cBoarder* rider)
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233D38__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
 // 97.9%, see doc/problematic_functions.md
-void func_00233D38(cBXAudio* audio, cBoarder* rider)
+void func_00233D38__8cBXAudioP8cBoarder(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0 && !audio->ReplayMode()) {
         tAIUnknownRoster* roster = &D_0032B390.Roster;
@@ -1392,7 +1392,7 @@ void cBXAudio::func_00233E10(cBoarder* rider)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233E78__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void func_00233E78(cBXAudio* audio, cBoarder* rider)
+void func_00233E78__8cBXAudioP8cBoarder(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
         func_00235D58(audio, 0xA) &&
@@ -1592,7 +1592,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_002347C8__FP8cBXAudioP8cBoarderT1);
 #ifdef SKIP_ASM
 // Two riders near each other meet: one of them talks to the other.
 // 99.1%, see doc/problematic_functions.md
-void func_002347C8(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
+void func_002347C8__8cBXAudioP8cBoarderT1(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 {
     if (D_00337C58->Unknown730->Unknown1C->Tick - audio->Unknown7DDC < 600) {
         return;
@@ -1794,7 +1794,7 @@ void func_00234F68(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00235090__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void func_00235090(cBXAudio* audio, cBoarder* rider)
+void func_00235090__8cBXAudioP8cBoarder(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0) {
         func_00234BB8(audio, static_cast<unsigned char>(rider->Unknown464->Unknown64));
@@ -1815,7 +1815,7 @@ void func_00235090(cBXAudio* audio, cBoarder* rider)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00235170__FP8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-void func_00235170(cBXAudio* audio, cBoarder* rider, int which)
+void func_00235170__8cBXAudioP8cBoarderi(cBXAudio* audio, cBoarder* rider, int which)
 {
     if (rider->Unknown418 < 0 && !(rider->Unknown57B0.Unknown44 < 3.0f) &&
         (rider->Unknown41C == 1 || audio->GetFocusRider(-1) == rider) && rider->Unknown418 < 0 && audio->func_00228958(1)) {

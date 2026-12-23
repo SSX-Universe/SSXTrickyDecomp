@@ -6088,3 +6088,10 @@ func_0017DF00__14cSkyBoxObjNode = 0x001C79E8; //type:func
 _GLOBAL_$I$func_0017DF00__15cTerrainObjNode = 0x001C7C58; //type:func
 _vt$9type_info = 0x003BA2B8;
 // --- end RTTI ---
+func_00233950__8cBXAudioP8cBoarderi = 0x00233950; //type:func
+func_00233A18__8cBXAudioP8cBoarder = 0x00233A18; //type:func
+func_00233D38__8cBXAudioP8cBoarder = 0x00233D38; //type:func
+func_00233E78__8cBXAudioP8cBoarder = 0x00233E78; //type:func
+func_002347C8__8cBXAudioP8cBoarderT1 = 0x002347C8; //type:func
+func_00235090__8cBXAudioP8cBoarder = 0x00235090; //type:func
+func_00235170__8cBXAudioP8cBoarderi = 0x00235170; //type:func
