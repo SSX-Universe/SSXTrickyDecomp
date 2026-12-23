@@ -53,6 +53,9 @@ inline const tFE3DOutfit& characterOutfit(int character, int outfit)
     return D_00332C88[character][outfit];
 }
 extern const float D_003AE520; // the scale of a menu entry's text
+extern const float D_003AE538;
+extern const float D_003AE540;
+extern float D_00348024;
 
 class cFE3DStateCharacterSelect : public cFE3DState {
 public:
@@ -214,10 +217,7 @@ public:
     void func_0028D668(cFE3DWidget* widget);
 
     /* 0x54 */ char Unknown54;
-    /* 0x58 */ int Unknown58;
-    /* 0x5C */ int Unknown5C;
-    /* 0x60 */ int Unknown60;
-    /* 0x64 */ int Unknown64;
+    /* 0x58 */ int Unknown58[4]; // the string id of each stat's name
     /* 0x68 */ cFE3DProgressBar* Unknown68[4]; // one bar for each stat
     /* 0x78 */ cFE3DWSingleLineText* Unknown78[4]; // the stats as text
     /* 0x88 */ cFE3DWSingleLineText* Unknown88;

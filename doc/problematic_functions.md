@@ -282,3 +282,4 @@ list when its function matches. `python3 tools/check_func.py --unit <unit>` prin
 `mfc1` (173 sites in 73 functions), even where the score drops for now: a drop means something else in the function
 is still wrong. Other conversions stay plain casts. The counts by unit and by function are in
 [evidence/float_to_int_f4.md](evidence/float_to_int_f4.md); to find the functions that use it, search `src/` for its name.
+| `func_00276460__21cFE3DStateCustomBoard` | `fe/fe3dstates_character` | 93.4% | Ours steps a pointer over `Unknown58` where retail indexes it; retail hoists 170, 10 and 450 out of the stat loop but not 30 or 250. The register and stack order of the three member addresses differs with it. | One shared `i` (93.2%), the text in a local (91.2%), the stores after the first add (93.0%), the sum for `y` turned around (no change). |
