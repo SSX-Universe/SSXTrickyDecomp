@@ -44,6 +44,17 @@ struct tPointVector : t4Vector {
 };
 #endif
 
+#ifdef SKIP_ASM
+// Frees a slot of the table of scrolled models (descriptive name).
+static inline void freeModelSlot(int slot)
+{
+    D_0031D938[slot].Unknown8 = 1;
+    D_0031D938[slot].Model = 0;
+    D_0031D938[slot].Count = 0;
+}
+
+#endif
+
 INCLUDE_ASM("object/railmannode", _$_11cRollerNode);
 #ifdef SKIP_ASM
 cRollerNode::~cRollerNode()
@@ -521,13 +532,12 @@ void cRandomBoostNode::func_001415A0()
 
 INCLUDE_ASM("object/railmannode", func_001415B0__16cRandomBoostNode);
 #ifdef SKIP_ASM
-// 96.6%, see doc/problematic_functions.md
 void cRandomBoostNode::func_001415B0()
 {
     if (Time <= 0) {
         for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
             if (StateUnknown80[i] == 0) {
-                StateUnknown20[i].Vector.X = 1e10f;
+                (StateUnknown20 + i)->Vector.X = 1e10f;
             }
         }
     }
@@ -591,7 +601,7 @@ void cTubeEndBoostNode::func_00141A08()
     if (Time <= 0) {
         for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
             if (StateUnknownAC[i] == 0) {
-                StateUnknown40[i].Vector.X = 1e10f;
+                (StateUnknown40 + i)->Vector.X = 1e10f;
             }
         }
     }
@@ -696,15 +706,12 @@ cUVScrollNode::cUVScrollNode(const int bucket, cBxReplayFrame* data) : cControll
 
 INCLUDE_ASM("object/railmannode", _$_13cUVScrollNode);
 #ifdef SKIP_ASM
-// 67.8%, see doc/problematic_functions.md
 cUVScrollNode::~cUVScrollNode()
 {
     if (Unknown68 >= 0) {
         D_0031D938[Unknown68].Count--;
         if (D_0031D938[Unknown68].Count <= 0) {
-            D_0031D938[Unknown68].Unknown8 = 1;
-            D_0031D938[Unknown68].Model = 0;
-            D_0031D938[Unknown68].Count = 0;
+            freeModelSlot(Unknown68);
         }
     }
 }
@@ -712,19 +719,17 @@ cUVScrollNode::~cUVScrollNode()
 
 INCLUDE_ASM("object/railmannode", func_001421A8__13cUVScrollNode);
 #ifdef SKIP_ASM
-// 45.2%, see doc/problematic_functions.md
-// Takes the scroll values from the script data and counts the instance's meshes' (unknown) sizes.
 void cUVScrollNode::func_001421A8()
 {
     ScrollU = Unknown50->ScrollU;
     ScrollV = Unknown50->ScrollV;
     TimeOn = Unknown50->TimeOn;
     TimeOff = Unknown50->TimeOff;
-    tModelRecord* model = Instance->m_Model;
     Unknown64 = 0;
-    for (int i = 0; i < model->m_iNumMeshes; i++) {
-        if (model->m_Meshes[i].Data) {
-            Unknown64 += model->m_Meshes[i].Data->Unknown20;
+    tModelMesh* mesh = Instance->m_Model->m_Meshes;
+    for (int i = 0; i < Instance->m_Model->m_iNumMeshes; i++, mesh++) {
+        if (mesh->Data) {
+            Unknown64 += mesh->Data->Unknown20;
         }
     }
 }
@@ -732,19 +737,18 @@ void cUVScrollNode::func_001421A8()
 
 INCLUDE_ASM("object/railmannode", func_00142220__13cUVScrollNode);
 #ifdef SKIP_ASM
-// 40.7%, see doc/problematic_functions.md
-// Finds the entry of the instance's model in the table, or the first free one, and counts this node in it.
 void cUVScrollNode::func_00142220()
 {
     Unknown68 = -1;
     for (int i = 0; i < 128; i++) {
-        if (D_0031D938[i].Model == 0) {
-            if (Unknown68 < 0) {
+        tModelRecord* model = D_0031D938[i].Model;
+        if (model) {
+            if (model == Instance->m_Model) {
                 Unknown68 = i;
+                break;
             }
-        } else if (D_0031D938[i].Model == Instance->m_Model) {
+        } else if (Unknown68 < 0) {
             Unknown68 = i;
-            break;
         }
     }
     if (Unknown68 >= 0) {
