@@ -38,7 +38,7 @@ def report_rows(path):
 def not_started():
     """[(unit, name, size)] for every INCLUDE_ASM not followed by a SKIP_ASM body."""
     out = []
-    for path in glob.glob(os.path.join(ROOT, "src", "**", "*.cpp"), recursive=True):
+    for path in glob.glob(os.path.join(ROOT, "src", "**", "*.c*"), recursive=True):
         unit = os.path.relpath(path, os.path.join(ROOT, "src"))[:-4]
         lines = open(path, encoding="utf-8").read().split("\n")
         for i, l in enumerate(lines):

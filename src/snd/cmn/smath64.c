@@ -1,7 +1,7 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
-#include "snd_internal.h"
+#include "smath64.h"
 #endif
 
 INCLUDE_ASM("snd/cmn/smath64", func_002DEFE8);

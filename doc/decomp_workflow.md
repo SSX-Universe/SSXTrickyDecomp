@@ -348,8 +348,15 @@ game, with other compilers and flags; `LIBRARY_GROUPS` in `configure.py` picks t
   `util/huffread` and `util/huffwrite` are EA code but match with the game's compiler and flags (9 of 12; 1 with SN's).
 
 SN's compiler orders the arms of some `if`s differently, so a library function written for ee-gcc 2.9 may need its
-conditions turned around. If a library function doesn't match as C++, try it as C: `iSNDmulu64` (`snd/cmn/smath64`)
-matches only as C. `volatile` fields need nothing special: their loads stay out of delay slots, as in retail.
+conditions turned around. If a library function doesn't match as C++, try it as C.
+
+Library files are C++ unless a function in them matches only as C, measured with the unit's own compiler and flags. Then
+the file is `.c` and its yaml segment `c`, with the comment `# C: matches only as C (measured)`. So far that is one file:
+`snd/cmn/smath64.c`, where `func_002DEFE8` (SSX 3's `iSNDmulu64`) matches as C and gets 58.4% as C++ from the same body
+(`iSNDdivu64` matches as both). A C file is compiled with the same flags minus the C++ ones, and its header must be valid
+C (`include/smath64.h`). The other library partials of 2026-12-23 were tried as C too, and none matches.
+
+`volatile` fields need nothing special: their loads stay out of delay slots, as in retail.
 
 The game, `lib/spch` and `snd` are `-G0`: they address globals with `lui`/`%lo`. In a `-G8` unit a small global declared
 with its size (`extern int x;`) goes through `$gp`. When retail uses `lui`/`%lo` for one, its variable is part of something

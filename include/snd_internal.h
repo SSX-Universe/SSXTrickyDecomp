@@ -1,6 +1,7 @@
 #ifndef SND_INTERNAL_H
 #define SND_INTERNAL_H
 
+#include "smath64.h"
 #include "snd2.h"
 
 struct BANKVER5 {
@@ -30,11 +31,6 @@ struct SNDMEMSTATE {
     /* 0x0C */ unsigned int endaddr;
     /* 0x10 */ int lowmark;
     /* 0x14 */ int Unknown14;
-};
-
-struct tSndU64 {
-    /* 0x00 */ unsigned int lo;
-    /* 0x04 */ unsigned int hi;
 };
 
 struct SoundChannel {
@@ -90,7 +86,6 @@ int func_002E52E0(void);
 int func_002DF8C0(void);
 int func_002D0510(void);
 int SNDMEMI_percentused(void);
-unsigned int iSNDdivu64(tSndU64 x, unsigned int divisor);
 int SNDBANKI_valid(int bank);
 }
 

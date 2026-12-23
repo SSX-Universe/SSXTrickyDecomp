@@ -620,7 +620,7 @@ segments:
       - [0x1dfcac, cpp, _Unknown/tu_002DECAC]
       - [0x1dfdc0, cpp, snd/cmn/ssysserv]
       - [0x1dff00, cpp, snd/cmn/srender]
-      - [0x1dffe8, cpp, snd/cmn/smath64]
+      - [0x1dffe8, c, snd/cmn/smath64] # C: matches only as C (measured)
       - [0x1e0158, cpp, snd/cmn/sballoc]
       - [0x1e01d8, cpp, snd/cmn/spktplay]
       - [0x1e0cf0, cpp, snd/cmn/sfxlevel]

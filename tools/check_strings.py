@@ -105,7 +105,7 @@ def wrong_literals(left, right, secs, retail):
 
 def decompiled_units():
     units = []
-    for path in glob.glob(os.path.join(ROOT, "src", "**", "*.cpp"), recursive=True):
+    for path in glob.glob(os.path.join(ROOT, "src", "**", "*.c*"), recursive=True):
         if "#ifdef SKIP_ASM" in open(path, encoding="utf-8", errors="replace").read():
             units.append(os.path.relpath(path, os.path.join(ROOT, "src"))[:-4])
     return sorted(units)
