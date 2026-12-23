@@ -31,6 +31,7 @@ public:
     void func_002670E0(int value) { Unknown154 = value; }
     void func_00267C20(char value);
     void func_00267C48(char value);
+    int func_00267CC0(int player, char bit);
     char func_00267E30() { return Unknown159; }
     char func_00267E38() { return Unknown158; }
     void func_00267E40(int value) { Unknown0B8 = value; }

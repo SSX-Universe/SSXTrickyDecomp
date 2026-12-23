@@ -99,7 +99,7 @@ void cFE3DCharacter::func_00267C48(char value)
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267C70);
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00267CC0);
+INCLUDE_ASM("fe/fe3dcharacter", func_00267CC0__14cFE3DCharacteric);
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267D88);
 

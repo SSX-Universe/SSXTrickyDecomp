@@ -44,14 +44,15 @@ void func_00261FA0(tFE3DUnknown70* manager);
 void func_00261FE0(tFE3DUnknown70* manager);
 void func_00262020(tFE3DUnknown70* manager);
 extern const unsigned short D_003AF5C8[];
-extern const float D_003AE520; // the scale of a menu entry's text
+void func_001545B8();
 
-// What the screen's pointer at 0xEC leads to (only the word at 0x14 is known).
-class tFE3DCharacterSelectUnknownEC {
-public:
-    /* 0x00 */ char Unknown00[0x14];
-    /* 0x14 */ int Unknown14;
+// An outfit as the custom body screen lists it, seven for each character.
+struct tFE3DOutfit {
+    /* 0x0 */ const char* Name;
+    /* 0x4 */ int Unknown4;
 };
+extern tFE3DOutfit D_00332C88[][7];
+extern const float D_003AE520; // the scale of a menu entry's text
 
 class cFE3DStateCharacterSelect : public cFE3DState {
 public:
@@ -71,10 +72,15 @@ public:
     void func_00276D78();
 
     /* 0x54 */ char Unknown54[0x70]; // the screen's members, unknown (the object is 0x154 bytes)
-    /* 0xC4 */ int UnknownC4;
-    /* 0xC8 */ char UnknownC8[0x24];
-    /* 0xEC */ tFE3DCharacterSelectUnknownEC* UnknownEC;
-    /* 0xF0 */ char UnknownF0[0x34];
+    /* 0xC4 */ int UnknownC4; // counts down each frame; at 0 the two sets of widgets below swap
+    /* 0xC8 */ cFE3DWidget* UnknownC8[4];
+    /* 0xD8 */ cFE3DWidget* UnknownD8[4];
+    /* 0xE8 */ cFE3DWidget* UnknownE8;
+    /* 0xEC */ cFE3DWidget* UnknownEC;
+    /* 0xF0 */ cFE3DWidget* UnknownF0[10];
+    /* 0x118 */ cFE3DWidget* Unknown118;
+    /* 0x11C */ int Unknown11C;
+    /* 0x120 */ cFE3DWidget* Unknown120;
     /* 0x124 */ cFE3DWidget* Unknown124[12]; // one per character
 };
 

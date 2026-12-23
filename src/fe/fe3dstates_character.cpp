@@ -9,6 +9,7 @@
 #ifdef SKIP_ASM
 // This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"
+#include "video/videostreamman.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
 #endif
@@ -59,6 +60,42 @@ void cFE3DStateCharacterSelect::func_00274F18()
 INCLUDE_ASM("fe/fe3dstates_character", func_00278840__25cFE3DStateCharacterSelectP9cListNode);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00275148__25cFE3DStateCharacterSelect);
+#ifdef SKIP_ASM
+void cFE3DStateCharacterSelect::func_00275148()
+{
+    if (Unknown120->Unknown14) {
+        if (UnknownC4 == 0) {
+            if (UnknownEC->Unknown14) {
+                UnknownEC->unknownSlot4(0);
+                UnknownE8->unknownSlot4(0);
+                for (int i = 0; i < 10; i++) {
+                    UnknownF0[i]->unknownSlot4(0);
+                    Unknown118->unknownSlot4(0);
+                }
+                for (int i = 0; i < 4; i++) {
+                    reinterpret_cast<cFE3DWidget*>(UnknownC8[i]->Unknown0F0)->unknownSlot4(1);
+                    UnknownD8[i]->unknownSlot4(1);
+                }
+                UnknownC4 = 270;
+            } else {
+                UnknownEC->unknownSlot4(1);
+                UnknownE8->unknownSlot4(1);
+                for (int i = 0; i < 10; i++) {
+                    UnknownF0[i]->unknownSlot4(1);
+                    Unknown118->unknownSlot4(1);
+                }
+                for (int i = 0; i < 4; i++) {
+                    reinterpret_cast<cFE3DWidget*>(UnknownC8[i]->Unknown0F0)->unknownSlot4(0);
+                    UnknownD8[i]->unknownSlot4(0);
+                }
+                UnknownC4 = 120;
+            }
+        }
+        UnknownC4--;
+    }
+    cFE3DState::func_00275148();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276428__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
@@ -351,6 +388,20 @@ INCLUDE_ASM("fe/fe3dstates_character", func_00275148__19cFE3DStateTrickBook);
 INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__19cFE3DStateTrickBookP10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274EC0__19cFE3DStateTrickBookP10cFE3DState);
+#ifdef SKIP_ASM
+void cFE3DStateTrickBook::func_00274EC0(cFE3DState* other)
+{
+    func_001545B8();
+    if (Unknown64 >= 0) {
+        static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124)->func_00200098(Unknown64);
+        Unknown64 = -1;
+        UnknownFC->Unknown110 = static_cast<cFE3DWidgetIndexed*>(Unknown104->Unknown140)->Unknown110;
+    }
+    static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124)->func_00200148();
+    Unknown68.func_0023BCC0();
+    cFE3DState::func_00274EC0(other);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00275888__19cFE3DStateTrickBookP11cFE3DWidget);
 #ifdef SKIP_ASM
@@ -565,6 +616,37 @@ void cFE3DStateCustomBoard::func_002759A0(cFE3DWidget* widget)
 INCLUDE_ASM("fe/fe3dstates_character", func_0028D668__21cFE3DStateCustomBoardP11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__20cFE3DStateCustomBody);
+#ifdef SKIP_ASM
+// An inline returning a reference: retail adds the entry's offset before the character's.
+inline tFE3DOutfit& getOutfit(int character, int index)
+{
+    return D_00332C88[character][index];
+}
+
+void cFE3DStateCustomBody::func_00276460()
+{
+    int player = Unknown2E;
+    cFE3D* scene = D_00337C58->Unknown734;
+    D_0032B390.func_00164318(player);
+    cFE3DCharacter* character = scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12];
+    func_00274208(105.0f, 0xB6, 0x200A);
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    for (int i = 0; i < 7; i++) {
+        cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+        item->func_002B4A80(D_003AE520);
+        item->ID = i;
+        menu->unknownSlot40(item);
+        item->func_002B1638(getOutfit(character->func_00267E48(), i).Name);
+        item->unknownSlot31(character->func_00267CC0(player, i));
+    }
+    func_002742E8();
+    Unknown20 = 0;
+    char current = character->Unknown159;
+    Unknown54 = current;
+    static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(current);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__20cFE3DStateCustomBodyP10cFE3DState);
 #ifdef SKIP_ASM
