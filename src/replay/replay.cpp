@@ -144,7 +144,6 @@ void cReplay::func_0018F208()
 
 INCLUDE_ASM("replay/replay", func_0018F328__7cReplayii);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 cReplayFrame* cReplay::func_0018F328(int ticks, int arg)
 {
     cReplayFrame* frame = func_0018EE68();
@@ -180,7 +179,6 @@ cReplayFrame* cReplay::func_0018F328(int ticks, int arg)
 
 INCLUDE_ASM("replay/replay", func_0018F448__7cReplayP12cReplayFrameii);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Writes the game's state into the frame's block (SSX 3's saveFrame, older layout).
 void cReplay::func_0018F448(cReplayFrame* frame, int ticks, int purge)
 {
@@ -310,7 +308,6 @@ void cReplay::restoreDeadBucket(cBxReplayFrame* data)
 
 INCLUDE_ASM("replay/replay", func_00190878__7cReplayi);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 // Plays the replay on by a tick, or with a nonzero argument puts the game back to the current one.
 void cReplay::func_00190878(int arg)
 {
@@ -875,7 +872,6 @@ cReplayFrame* cReplay::func_00191820()
 
 INCLUDE_ASM("replay/replay", func_00191830__7cReplay);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Carries out the command given in Unknown28, or plays the next tick.
 void cReplay::func_00191830()
 {
@@ -1030,7 +1026,6 @@ void cReplay::func_00191B60(cUnknown195440* arg)
 
 INCLUDE_ASM("replay/replay", func_00191BE0__7cReplay);
 #ifdef SKIP_ASM
-// 97.7%, see doc/problematic_functions.md
 void cReplay::func_00191BE0()
 {
     if (AutoReplay) {
@@ -1938,7 +1933,6 @@ int cUnknown193118::func_001934F0(int which)
 
 INCLUDE_ASM("replay/replay", func_001935D8__14cUnknown193118P14cUnknown193A78);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
 // Which of the held slots a new one should replace, or -1 for none.
 int cUnknown193118::func_001935D8(cUnknown193A78* slot)
 {
@@ -2185,7 +2179,6 @@ void cReplay::stopAutoReplay()
 
 INCLUDE_ASM("replay/replay", func_00193CE0__7cReplayP8cBoarder);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 bool cReplay::func_00193CE0(cBoarder* rider)
 {
     if (rider) {

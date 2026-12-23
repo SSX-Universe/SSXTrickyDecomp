@@ -132,7 +132,6 @@ unsigned int func_0023D4D8()
 INCLUDE_ASM("_Unknown/tu_0023D160", AIfrand__Fff);
 #ifdef SKIP_ASM
 // A float in [lo, hi): random mantissa bits with the exponent of 1.0 give a value in [1, 2).
-// 92.3%, see doc/problematic_functions.md
 float AIfrand(float lo, float hi)
 {
     union {

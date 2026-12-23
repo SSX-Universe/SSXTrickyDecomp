@@ -76,7 +76,7 @@ INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C7E90);
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8BC8__14cUnknown1C8C38);
 #ifdef SKIP_ASM
-// 30%, see doc/problematic_functions.md
+// 30.9%, see doc/problematic_functions.md
 // Makes a point of a position.
 static inline void setPoint(t4Vector& point, const t3Vector& position)
 {
@@ -121,7 +121,6 @@ void cUnknown1C8C38::func_001C8C70()
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8CD0__Fv);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
 // Sets three vectors (unnamed globals).
 void func_001C8CD0()
 {
@@ -158,7 +157,6 @@ cSnowFallMan::cSnowFallMan(int bucket) : cBxObjNode(bucket)
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8EC8__12cSnowFallMan);
 #ifdef SKIP_ASM
-// 96%, see doc/problematic_functions.md
 void cSnowFallMan::func_001C8EC8()
 {
     int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / 1000000.0f));
@@ -191,7 +189,6 @@ void cSnowFallMan::func_001C90C8(float alpha)
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C90D0__12cSnowFallManf);
 #ifdef SKIP_ASM
-// 87%, see doc/problematic_functions.md
 void cSnowFallMan::func_001C90D0(float density)
 {
     Density = density;
@@ -243,7 +240,7 @@ void cSnowFallMan::func_001C9208(const t4Vector& velocity)
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C9218__12cSnowFallMan);
 #ifdef SKIP_ASM
-// 57%, see doc/problematic_functions.md
+// 70.3%, see doc/problematic_functions.md
 void cSnowFallMan::func_001C9218()
 {
     float span = CellSize + CellSize;
@@ -277,7 +274,6 @@ INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C9740);
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C9A18__Fv);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
 // Sets three vectors (unnamed globals).
 void func_001C9A18()
 {

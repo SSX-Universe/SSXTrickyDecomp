@@ -16,7 +16,6 @@ void cLensFXObjNode::func_001CDC78()
 
 INCLUDE_ASM("render/lightman", func_001CDC80__14cLensFXObjNode);
 #ifdef SKIP_ASM
-// 98%, see doc/problematic_functions.md
 // Tests the depth of the ready buffer's suns and halos, then draws them if any can be seen.
 void cLensFXObjNode::func_001CDC80()
 {
@@ -88,7 +87,6 @@ INCLUDE_ASM("render/lightman", func_001CE058);
 
 INCLUDE_ASM("render/lightman", __dv__C8t3Vectorf);
 #ifdef SKIP_ASM
-// 85%, see doc/problematic_functions.md
 t3Vector t3Vector::operator/(float scale) const
 {
     float inverse = 1.0f / scale;
@@ -124,7 +122,6 @@ INCLUDE_ASM("render/lightman", func_001CE140__FP14tLightMatricesPC8t4VectorT1T1T
 
 INCLUDE_ASM("render/lightman", func_001CE278__FP10tLightMats);
 #ifdef SKIP_ASM
-// 97%, see doc/problematic_functions.md
 // Clears the light directions and sets the colours to full ambient.
 void func_001CE278(tLightMats* mats)
 {

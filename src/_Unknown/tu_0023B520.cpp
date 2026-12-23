@@ -82,7 +82,6 @@ INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B6E8__FRC8t3VectorT0RC8t4Vectorf);
 INCLUDE_ASM("_Unknown/tu_0023B520", _GLOBAL_$I$_$_18SphereTreeBufCache);
 #ifdef SKIP_ASM
 // The eight corners of a cube.
-// 95.8%, see doc/problematic_functions.md
 t4Vector D_003439D0[8] = {
     t4Vector(-1.0f, -1.0f, -1.0f, 0.0f), t4Vector(-1.0f, -1.0f, 1.0f, 0.0f),
     t4Vector(-1.0f, 1.0f, -1.0f, 0.0f), t4Vector(-1.0f, 1.0f, 1.0f, 0.0f),

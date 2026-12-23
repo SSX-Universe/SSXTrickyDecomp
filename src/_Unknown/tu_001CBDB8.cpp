@@ -32,7 +32,6 @@ cLensFXObjNode::~cLensFXObjNode()
 
 INCLUDE_ASM("_Unknown/tu_001CBDB8", func_0017DF00__14cLensFXObjNode);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Fills the current view's camera and starts its halos; the buffer is ready when its last view is filled.
 void cLensFXObjNode::func_0017DF00()
 {

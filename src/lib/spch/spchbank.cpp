@@ -236,7 +236,7 @@ void iSPCH_SetCycleBits(VOXBANKHDR* bank)
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB4F0);
 #ifdef SKIP_ASM
-// 79.9%, see doc/problematic_functions.md
+// 84.2%, see doc/problematic_functions.md
 int func_002BB4F0(void* header)
 {
     VOXBANKHDR* bank = static_cast<VOXBANKHDR*>(header);

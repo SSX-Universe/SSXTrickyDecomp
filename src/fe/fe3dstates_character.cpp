@@ -135,7 +135,7 @@ void cFE3DStateCharacterSelect::func_002758C0(cFE3DWidget* previous, cFE3DWidget
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__25cFE3DStateCharacterSelectP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 80.9%, see doc/problematic_functions.md
+// 80.2%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
 {
     for (int i = 0; i < 2; i++) {
@@ -616,6 +616,7 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028D668__21cFE3DStateCustomBoardP11
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__20cFE3DStateCustomBody);
 #ifdef SKIP_ASM
+// 91.3%, see doc/problematic_functions.md
 void cFE3DStateCustomBody::func_00276460()
 {
     int player = Unknown2E;

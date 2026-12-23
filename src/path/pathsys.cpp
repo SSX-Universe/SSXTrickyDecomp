@@ -28,7 +28,7 @@ int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeM
 
 INCLUDE_ASM("path/pathsys", getPathPos__C5cPathfPb);
 #ifdef SKIP_ASM
-// 4.2%, see doc/problematic_functions.md
+// 5.8%, see doc/problematic_functions.md
 // The position at a distance along the path; *onPath tells whether the path is that long.
 t4Vector cPath::getPathPos(float distance, bool* onPath) const
 {
@@ -74,7 +74,6 @@ float cPath::getLength() const
 
 INCLUDE_ASM("path/pathsys", isForkInPath__5cPathff);
 #ifdef SKIP_ASM
-// 96.4%, see doc/problematic_functions.md
 bool cPath::isForkInPath(float l, float h)
 {
     for (int i = 0; i < NumEvents; i++) {
@@ -90,7 +89,6 @@ bool cPath::isForkInPath(float l, float h)
 
 INCLUDE_ASM("path/pathsys", isPathInBox__C5cPathRC8t3VectorT1);
 #ifdef SKIP_ASM
-// 93.3%, see doc/problematic_functions.md
 bool cPath::isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const
 {
     const t3Vector& lo = MinBound;

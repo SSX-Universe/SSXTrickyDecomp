@@ -168,7 +168,7 @@ void cPS2TexMan::AddFrameTargetPacket(int textureId, unsigned long*& packet)
 
 INCLUDE_ASM("render/bxps2tex", AddClearPacket__10cPS2TexManiRC5tARGBRPUl);
 #ifdef SKIP_ASM
-// 25%, see doc/problematic_functions.md
+// 20.5%, see doc/problematic_functions.md
 void cPS2TexMan::AddClearPacket(int textureId, const tARGB& colour, unsigned long*& packet)
 {
     unsigned long* p = packet;
@@ -377,7 +377,7 @@ static inline unsigned long& scratchpad(int offset)
 
 INCLUDE_ASM("render/bxps2tex", func_001C3BA8__10cPS2TexManii);
 #ifdef SKIP_ASM
-// 73%, see doc/problematic_functions.md
+// 73.7%, see doc/problematic_functions.md
 void cPS2TexMan::func_001C3BA8(int textureId, int address)
 {
     tPS2TexEntry* texture = &Textures[textureId];
@@ -505,7 +505,7 @@ void cPS2TexMan::func_001C3D88(int textureId, unsigned long*& packet, int value)
 
 INCLUDE_ASM("render/bxps2tex", func_001C3F68__10cPS2TexManiRPUli);
 #ifdef SKIP_ASM
-// 97%, see doc/problematic_functions.md
+// 97.6%, see doc/problematic_functions.md
 void cPS2TexMan::func_001C3F68(int textureId, unsigned long*& packet, int value)
 {
     unsigned long* p = packet;
@@ -911,7 +911,7 @@ INCLUDE_ASM("render/bxps2tex", func_001C6F98__FPC13tPS2DrawStateT0);
 
 INCLUDE_ASM("render/bxps2tex", func_001C7068__FP13tTexStateNodeii);
 #ifdef SKIP_ASM
-// 76%, see doc/problematic_functions.md
+// 76.9%, see doc/problematic_functions.md
 bool func_001C7068(tTexStateNode* node, int a, int b)
 {
     return node->TextureA == a && node->TextureB == b;

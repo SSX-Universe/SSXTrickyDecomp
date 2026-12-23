@@ -10,7 +10,6 @@
 
 INCLUDE_ASM("object/objnodes", func_0017DF00__15cTerrainObjNode);
 #ifdef SKIP_ASM
-// 95%, see doc/problematic_functions.md
 void cTerrainObjNode::func_0017DF00()
 {
     cAIUnknown730* game = D_00337C58->Unknown730;

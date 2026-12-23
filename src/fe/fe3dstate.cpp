@@ -296,6 +296,7 @@ void cFE3DState::func_00274C78()
 
 INCLUDE_ASM("fe/fe3dstate", func_00274DF0__10cFE3DStateP10cFE3DState);
 #ifdef SKIP_ASM
+// 71.3%, see doc/problematic_functions.md
 void cFE3DState::func_00274DF0(cFE3DState* other)
 {
     Unknown24 = 0;

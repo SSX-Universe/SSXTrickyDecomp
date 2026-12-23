@@ -461,7 +461,6 @@ int func_00231548(cBXAudio* audio)
 INCLUDE_ASM("_Unknown/tu_002307F0", func_002315E0__FP8cBXAudioi);
 #ifdef SKIP_ASM
 // What is worth saying about the results of the rider with character id.
-// 98.5%, see doc/problematic_functions.md
 int func_002315E0(cBXAudio* audio, int id)
 {
     int result = 0;
@@ -783,7 +782,7 @@ void func_00231C50(cBXAudio* audio)
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00231FF8__FP8cBXAudio);
 #ifdef SKIP_ASM
 // Tells the crowd's favour before the race: how many of the others like or dislike the first player's rider.
-// 97.0%, see doc/problematic_functions.md
+// 98.3%, see doc/problematic_functions.md
 void func_00231FF8(cBXAudio* audio)
 {
     func_00228BD8(audio, 0, 0, 0, 0, 0.0f);
@@ -1071,7 +1070,7 @@ void func_00233448(cBXAudio* audio, cBoarder* rider)
 INCLUDE_ASM("_Unknown/tu_002307F0", func_002334B0__FP8cBXAudio);
 #ifdef SKIP_ASM
 // Announces the event and the track.
-// 95.9%, see doc/problematic_functions.md
+// 93.8%, see doc/problematic_functions.md
 void func_002334B0(cBXAudio* audio)
 {
     if (!func_00235D58(audio, 5)) {
@@ -1233,7 +1232,6 @@ void func_00233858(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233950__FP8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 void func_00233950(cBXAudio* audio, cBoarder* rider, int which)
 {
     if (rider->Unknown418 < 0 &&
@@ -1362,6 +1360,7 @@ void func_00233CB8(cBXAudio* audio, cBoarder* rider)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233D38__FP8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
+// 97.9%, see doc/problematic_functions.md
 void func_00233D38(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0 && !audio->ReplayMode()) {
@@ -1406,6 +1405,7 @@ void func_00233E78(cBXAudio* audio, cBoarder* rider)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233EE0__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
+// 98.3%, see doc/problematic_functions.md
 void cBXAudio::func_00233EE0(cBoarder* rider)
 {
     if (rider->Unknown418 < 0 && !ReplayMode()) {
@@ -1591,7 +1591,7 @@ int func_00234730(cBoarder* rider)
 INCLUDE_ASM("_Unknown/tu_002307F0", func_002347C8__FP8cBXAudioP8cBoarderT1);
 #ifdef SKIP_ASM
 // Two riders near each other meet: one of them talks to the other.
-// 97.5%, see doc/problematic_functions.md
+// 99.1%, see doc/problematic_functions.md
 void func_002347C8(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 {
     if (D_00337C58->Unknown730->Unknown1C->Tick - audio->Unknown7DDC < 600) {
@@ -1679,7 +1679,6 @@ int func_00234BB8(cBXAudio* audio, int speaker)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00234C38__FP8cBXAudioP8cBoarderT1);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 int func_00234C38(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 {
     int relation = func_00167E00(D_003352B4, rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38);
@@ -1816,7 +1815,6 @@ void func_00235090(cBXAudio* audio, cBoarder* rider)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00235170__FP8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-// 98.6%, see doc/problematic_functions.md
 void func_00235170(cBXAudio* audio, cBoarder* rider, int which)
 {
     if (rider->Unknown418 < 0 && !(rider->Unknown57B0.Unknown44 < 3.0f) &&
@@ -1839,7 +1837,6 @@ void func_00235170(cBXAudio* audio, cBoarder* rider, int which)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00235298__FP8cBXAudioP8cBoarderf);
 #ifdef SKIP_ASM
-// 95.3%, see doc/problematic_functions.md
 void func_00235298(cBXAudio* audio, cBoarder* rider, float amount)
 {
     if (rider->Unknown418 < 0 && (rider->Unknown41C == 1 || audio->GetFocusRider(-1) == rider) && audio->func_00228958(1)) {

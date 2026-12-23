@@ -238,7 +238,7 @@ void cAnimComboNode::update()
 
 INCLUDE_ASM("_Unknown/tu_00198810", signal__14cAnimComboNodeif);
 #ifdef SKIP_ASM
-// 61.9%, see doc/problematic_functions.md
+// 91.6%, see doc/problematic_functions.md
 void cAnimComboNode::signal(int signal, float arg)
 {
     if (signal == 3) {

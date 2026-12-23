@@ -168,7 +168,6 @@ cWorldTriggerInstance* cWorldTriggerManager::GetTriggerInstance(int ObjectRef, i
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleTrigger__20cWorldTriggerManageriiiifbG8t3Vector);
 #ifdef SKIP_ASM
-// 98.5%, see doc/problematic_functions.md
 // Keeps the trigger's sound instance up to date, starting one for a new trigger.
 void cWorldTriggerManager::HandleTrigger(int ObjectRef, int VolNum, int ViewPort, int AudioTrigger, float Volume,
                                          bool Positional, t3Vector Position)

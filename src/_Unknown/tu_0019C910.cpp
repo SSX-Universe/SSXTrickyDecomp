@@ -140,7 +140,6 @@ void cFont::downloadTexture(const SHAPE* shape)
 
 INCLUDE_ASM("_Unknown/tu_0019C910", text__5cFontfffPCc);
 #ifdef SKIP_ASM
-// 94.0%, see doc/problematic_functions.md
 // Draws str at (x, y).
 void cFont::text(float x, float y, float scale, const char* str)
 {
@@ -159,7 +158,6 @@ void cFont::text(float x, float y, float scale, const char* str)
 
 INCLUDE_ASM("_Unknown/tu_0019C910", text__5cFontfffPCUs);
 #ifdef SKIP_ASM
-// 94.0%, see doc/problematic_functions.md
 void cFont::text(float x, float y, float scale, const unsigned short* str)
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
