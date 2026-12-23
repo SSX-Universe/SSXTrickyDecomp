@@ -94,6 +94,7 @@ public:
     char* func_00155538(int* flag);
     int func_00155588();
     void func_00155A20();
+    void func_00156E80();
     float func_00155AA8();
     float func_00155B10(int points);
     void func_00155BB8(float arg);

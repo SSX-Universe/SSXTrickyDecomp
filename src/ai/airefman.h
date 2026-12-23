@@ -18,7 +18,8 @@ public:
     /* 0x00 */ char Unknown00[4];
     /* 0x04 */ float Unknown04; // the origin of a grid of cells the riders are placed in (rider function 0x11D438)
     /* 0x08 */ float Unknown08;
-    /* 0x0C */ char Unknown0C[0x1C];
+    /* 0x0C */ float Unknown0C; // the lowest place of the course: riders 10000 below it are put back
+    /* 0x10 */ char Unknown10[0x18];
     /* 0x28 */ float Unknown28; // the size of a cell
     /* 0x2C */ int Unknown2C; // the cells across
     /* 0x30 */ int Unknown30; // the cells down

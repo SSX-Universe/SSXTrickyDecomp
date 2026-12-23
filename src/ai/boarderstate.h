@@ -62,7 +62,24 @@ public:
 
 // Each of these rider values starts with equal X and Z and a zero Y.
 // descriptive name
+// Moves cur towards target by at most rate (a global helper in the PSP build; SSX 3's body).
+inline float rateslide(float cur, float target, float rate)
+{
+    float result;
+    if (target + rate < cur) {
+        result = cur - rate;
+    } else if (cur < target - rate) {
+        result = cur + rate;
+    } else {
+        result = target;
+    }
+    return result;
+}
+
+// X goes towards Z by Y in a second.
 struct tBoarderValue : t3vect {
+    // Descriptive name. In line eleven times in update__8cBoarder.
+    void update() { Vector.X = rateslide(Vector.X, Vector.Z, Vector.Y * (1.0f / 60.0f)); }
     tBoarderValue() { func_001230E0(0.0f); }
     void func_001230E0(float value);
     void clear()
@@ -131,21 +148,19 @@ public:
     /* 0x130 */ t4Vector Unknown140; // 16-byte aligned: the state starts at 0x10 of the rider, not at 4
     /* 0x140 */ t4Vector Unknown150;
     /* 0x150 */ float Unknown160; // read by the audio (func_0021A6F0)
-    /* 0x154 */ int Unknown164;
-    /* 0x158 */ int Unknown168;
+    /* 0x154 */ float Unknown164;
+    /* 0x158 */ float Unknown168;
     /* 0x15C */ int Unknown16C;
     /* 0x160 */ char Unknown170[0x10];
     /* 0x170 */ t4Vector Unknown180;
-    /* 0x180 */ char Unknown190[8];
-    /* 0x188 */ float Unknown198;
-    /* 0x18C */ char Unknown19C[4];
+    /* 0x180 */ t4Vector Unknown190;
     /* 0x190 */ t4Vector Unknown1A0;
     /* 0x1A0 */ float Unknown1B0; // passed to cBoarder::func_0011CAE8
     /* 0x1A4 */ int Unknown1B4;
     /* 0x1A8 */ int Unknown1B8;
     /* 0x1AC */ float Unknown1BC;
     /* 0x1B0 */ float Unknown1C0;
-    /* 0x1B4 */ char Unknown1C4[4];
+    /* 0x1B4 */ float Unknown1C4; // the fastest the rider may go now
     /* 0x1B8 */ int Unknown1C8;
     /* 0x1BC */ int Unknown1CC;
     /* 0x1C0 */ float Unknown1D0; // an angle, in radians
@@ -167,7 +182,8 @@ public:
     /* 0x240 */ tBoarderValue Unknown250;
     /* 0x24C */ tBoarderValue Unknown25C;
     /* 0x258 */ tBoarderValue Unknown268;
-    /* 0x264 */ char Unknown274[8];
+    /* 0x264 */ float Unknown274; // what Unknown27C goes to
+    /* 0x268 */ float Unknown278; // what Unknown280 goes to
     /* 0x26C */ float Unknown27C;
     /* 0x270 */ float Unknown280;
     /* 0x274 */ tBoarderValue Unknown284;
@@ -179,13 +195,13 @@ public:
     /* 0x2A0 */ char Unknown2B0[0x20];
     /* 0x2C0 */ t4Vector Unknown2D0;
     /* 0x2D0 */ int Unknown2E0;
-    /* 0x2D4 */ int Unknown2E4;
+    /* 0x2D4 */ float Unknown2E4;
     /* 0x2D8 */ char Unknown2E8[8];
     /* 0x2E0 */ t4Vector Unknown2F0;
-    /* 0x2F0 */ int Unknown300;
+    /* 0x2F0 */ float Unknown300;
     /* 0x2F4 */ int Unknown304;
-    /* 0x2F8 */ int Unknown308;
-    /* 0x2FC */ int Unknown30C;
+    /* 0x2F8 */ float Unknown308;
+    /* 0x2FC */ float Unknown30C;
     /* 0x300 */ int Unknown310;
     /* 0x304 */ char Unknown314[0xC];
     /* 0x310 */ t4vect Unknown320; // dotted with Unknown150 by the audio (func_0021A6A8)

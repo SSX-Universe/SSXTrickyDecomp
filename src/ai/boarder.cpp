@@ -20,6 +20,10 @@ static tRGB BoarderNavy = tRGB(0.0f, 0.0f, 0.5f);
 #include "ui/overlaydefaults.h"
 #endif
 
+union tComputerInput {
+    unsigned int Word;
+};
+
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
 extern int D_00333098[][3][60];
 bool func_00196858(cAIPath* arg, float value);
@@ -212,16 +216,16 @@ void cBoarder::func_00116A88(int flag)
 
 INCLUDE_ASM("ai/boarder", func_00116AB8__8cBoarder);
 #ifdef SKIP_ASM
-// 89.8%, see doc/problematic_functions.md
+// 89.79%, see doc/problematic_functions.md
 // Puts the rider at the start of his path and resets him.
 void cBoarder::func_00116AB8()
 {
     Unknown2F0 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
     Unknown448 = 1.0f;
     Unknown104 = 0.0f;
-    Unknown108 = 0;
-    Unknown2E4 = 0;
-    Unknown300 = 0;
+    Unknown108 = 0.0f;
+    Unknown2E4 = 0.0f;
+    Unknown300 = 0.0f;
     Unknown1D8 = 0;
     Unknown284.set(1.0f);
     Unknown304 = 0;
@@ -258,46 +262,46 @@ void cBoarder::func_00116AB8()
         Slots[i].Unknown00 = 1e10f;
         Slots[i].Unknown0C = 0;
         Slots[i].Unknown04 = 0.0f;
-        Slots[i].Unknown14 = Slots[i].Unknown10 = Unknown464->Unknown20[i][0];
-        Slots[i].Unknown11 = Unknown464->Unknown20[i][1];
-        Slots[i].Unknown12 = Unknown464->Unknown20[i][2];
+        Slots[i].Unknown14 = Slots[i].Unknown10 = Unknown464->Unknown20[i].Unknown0;
+        Slots[i].Unknown11 = Unknown464->Unknown20[i].Unknown1;
+        Slots[i].Unknown12 = Unknown464->Unknown20[i].Unknown2;
         Slots[i].Unknown13 = 0;
-        Slots[i].Unknown15 = Unknown464->Unknown20[i][3];
+        Slots[i].Unknown15 = Unknown464->Unknown20[i].Unknown3;
         Slots[i].Unknown16 = 0;
         Slots[i].Unknown18 = 0;
         Slots[i].Unknown1A = 0;
         Slots[i].Unknown1C = 0;
     }
 
-    const tAIUnknown24Part64* part = &D_00337C58->Unknown730->Unknown24->Unknown64;
-    Unknown1CC = 0;
-    Unknown1B4 = Unknown464->Unknown40;
+    const tAIUnknown24* part = &D_00337C58->Unknown730->Unknown24->Unknown000[1];
     Unknown2D0 = Unknown140;
-    Unknown294 = part->Unknown1C;
+    Unknown1CC = 0;
     Unknown298 = part->Unknown20;
+    Unknown294 = part->Unknown1C;
     Unknown290 = 1;
-    Unknown10C = -1;
-    Unknown16C = -1;
-    Unknown12C = 1.0f;
-    Unknown110 = 0;
-    Unknown42C = -1;
+    Unknown1B4 = Unknown464->Unknown40;
     Unknown118 = 0;
-    Unknown13C = 0;
+    Unknown16C = -1;
+    Unknown42C = -1;
+    Unknown10C = -1;
+    Unknown110 = 0;
+    Unknown12C = 1.0f;
+    Unknown130 = 0.0f;
     Unknown100 = -1;
-    Unknown418 = -1;
     Unknown450 = t3Vector(Unknown140.Vector.X, Unknown140.Vector.Y, Unknown140.Vector.Z);
     tAIUnknownRoster* roster = D_0032B390.getRoster();
-    Unknown30C = 0;
-    Unknown37C = 0.0f;
-    Unknown138 = 0.0f;
     Unknown134 = 0.0f;
-    Unknown130 = 0.0f;
-    Unknown168 = 0;
+    Unknown138 = 0.0f;
+    Unknown13C = 0;
+    Unknown308 = 0.0f;
+    Unknown30C = 0.0f;
+    Unknown164 = 0.0f;
+    Unknown168 = 0.0f;
+    Unknown418 = -1;
     Unknown374 = Unknown378 = Unknown57A0->Unknown38;
     Unknown350 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     Unknown360 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-    Unknown164 = 0;
-    Unknown308 = 0;
+    Unknown37C = 0.0f;
     if (roster->Unknown31C == 8) {
         for (int i = 0; i < D_00337FB8.NumTrackPaths; i++) {
             cEventPath* path = &D_00337FB8.TrackPaths[i];
@@ -323,8 +327,8 @@ void cBoarder::func_00116AB8()
     Unknown57B0.func_00123AB8();
     Unknown5820.func_00155AA8();
     Unknown5820.func_00155A20();
-    Unknown5820.Unknown24C = this;
     Unknown1DC = 0;
+    Unknown5820.Unknown24C = this;
 }
 #endif
 
@@ -373,6 +377,138 @@ void cBoarder::func_00117190()
 #endif
 
 INCLUDE_ASM("ai/boarder", update__8cBoarder);
+#ifdef SKIP_ASM
+// 99.41%, see doc/problematic_functions.md
+void cBoarder::update()
+{
+    func_001166F0();
+    if (!Unknown79C.Unknown3F14) {
+        return;
+    }
+    if (!D_00337C58->Unknown730->func_0017F078()) {
+        Unknown164 += Unknown150 * Unknown180 * (Unknown12C / 60.0f);
+        Unknown1F0.update();
+        Unknown1FC.update();
+        Unknown208.update();
+        Unknown214.update();
+        Unknown268.update();
+        Unknown220.update();
+        Unknown22C.update();
+        Unknown244.update();
+        Unknown250.update();
+        Unknown25C.update();
+        Unknown284.update();
+        Unknown280 = rateslide(Unknown280, Unknown278, 1.0f / 12.0f);
+        Unknown27C = rateslide(Unknown27C, Unknown274, 1.0f / 12.0f);
+
+        const tAIUnknown24* surface = &D_00337C58->Unknown730->Unknown24->Unknown000[Unknown290];
+        float target = 0.0f;
+        if (Unknown424 == 2) {
+            target = surface->Unknown28;
+        }
+        Unknown308 = rateslide(Unknown308, target, 100.0f / 60.0f);
+        float angle = 0.0f;
+        if (Unknown420 != 2 && Unknown424 != 4) {
+            const t4Matrix* matrix = &Unknown4A60;
+            t4Vector up = getRow(*matrix, 2);
+            float x = up * Unknown190;
+            t4Vector other = getRow(*matrix, 2);
+            float y = other * Unknown180;
+            angle = getDirection(y, x);
+        }
+        Unknown168 = rateslide(Unknown168, angle, 0.05235988f);
+        Unknown294 = rateslide(Unknown294, surface->Unknown1C, 100.0f / 60.0f);
+        Unknown298 = rateslide(Unknown298, surface->Unknown20, 100.0f / 60.0f);
+        target = 0.0f;
+        if (Unknown424 == 2) {
+            target = 1.0f;
+        }
+        Unknown30C = rateslide(Unknown30C, target, 0.1f / 60.0f);
+
+        Unknown134 -= 1.0f / 60.0f;
+        if (Unknown134 <= 0.0f) {
+            Unknown134 = 0.0f;
+        }
+        Unknown138 -= 1.0f / 60.0f;
+        if (Unknown138 <= 0.0f) {
+            Unknown138 = 0.0f;
+        }
+        Unknown5AE0->func_0011C770();
+
+        float speed = ~Unknown150;
+        float allowed = speed;
+        if (Unknown424 != 1) {
+            float limit = 2788.8394f;
+            if (Unknown134 > 0.0f) {
+                limit = 3347.2222f;
+            } else if (Unknown130 > 0.0f) {
+                if (Unknown1C > 0.66599226f) {
+                    limit = 3347.2222f;
+                } else if (Unknown1C > 0.33362994f) {
+                    limit = 3072.1418f;
+                } else if (Unknown1C > 0.0f) {
+                    limit = 2932.43f;
+                }
+            }
+            float slower = Unknown1C4 - 3.472222f;
+            if (limit < slower) {
+                Unknown1C4 = slower;
+            } else {
+                Unknown1C4 = limit;
+            }
+            if (Unknown1C4 < speed) {
+                Unknown150 *= Unknown1C4 / speed;
+                allowed = Unknown1C4;
+            }
+        }
+        Unknown5820.func_00155DC8(allowed);
+
+        if (D_00337C58->Unknown730->Unknown1C->CurrentAIState == 4) {
+            Unknown384 = Unknown388;
+            Unknown388 = 0;
+            func_00118298();
+            func_00118090();
+        }
+        float time = D_00337C58->Unknown730->Unknown78;
+        if (Unknown388 & 0x4000) {
+            time = 0.0f;
+        }
+        Unknown18 = rateslide(Unknown18, time, 1.0f / 120.0f);
+
+        tComputerInput input;
+        func_00122E50(&input);
+        Unknown5AE0->func_0011C9A0(reinterpret_cast<int>(&input));
+        Unknown2F0 *= 0.98f;
+        Unknown2E4 *= 0.95603746f;
+        if (Unknown2E4 > 4.492007f) {
+            Unknown304 = 1;
+            func_00118F10(101.46069f);
+            Unknown2E4 = 0.0f;
+        }
+        Unknown300 *= 0.9782825f;
+        if (Unknown300 > 12.002146f) {
+            Unknown304 = 1;
+            func_00118F10(101.46069f);
+            Unknown300 = 0.0f;
+        }
+        if (Unknown140.Vector.Z < D_00346488.Table->Unknown0C - 10000.0f) {
+            Unknown304 = 1;
+            func_00118F10(101.46069f);
+        }
+        Unknown5820.func_00156E80();
+        if (Unknown428 != 22) {
+            func_0011D4E8();
+        }
+        int state = D_00337C58->Unknown730->Unknown1C->CurrentAIState;
+        if (state >= 3 && state != 5) {
+            func_00123FC8();
+        }
+        func_0011EFD8();
+        func_00129500();
+    }
+    Unknown5AE0->cBoarderRender::update();
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", writeToReplayFrame__15cBoarderHandlerP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -695,7 +831,60 @@ void cBoarder::func_00118C08(float ahead)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00118F10);
+INCLUDE_ASM("ai/boarder", func_00118F10__8cBoarderf);
+#ifdef SKIP_ASM
+// 99.28%, see doc/problematic_functions.md
+// Puts the rider back on his path, near the others when he is far behind.
+void cBoarder::func_00118F10(float time)
+{
+    if (Unknown418 >= 0 || !func_00196858(Unknown57A4, Unknown344)) {
+        return;
+    }
+    if (Unknown41C == 1) {
+        D_00343050->func_00218EB0(this);
+    }
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    if (roster->Unknown320 == 0) {
+        if (D_0032B390.Roster.Count >= 2) {
+            float sum = -Unknown374;
+            for (int i = 0; i < roster->Count; i++) {
+                sum += D_00337C58->Unknown730->func_001814A8(i)->Unknown374;
+            }
+            func_00119BE0(sum / (roster->Count - 1), time);
+            return;
+        }
+    } else if (D_0032B390.Roster.Count >= 2 && Unknown374 > 10000.0f && roster->Unknown31C != 8 &&
+               (roster->Unknown320 == 2 || roster->Unknown320 == 7 || roster->Unknown320 == 4)) {
+        int place = Unknown110 >= roster->Count - 1 ? Unknown110 - 1 : Unknown110 + 1;
+        float speed = 0.0f;
+        int i = 0;
+        if (roster->Count > 0) {
+            do {
+                cBoarder* other = D_00337C58->Unknown730->func_001814A8(i);
+                if (D_00337C58->Unknown730->func_001814A8(i)->Unknown110 == place) {
+                    speed = ~other->Unknown150;
+                    break;
+                }
+                i++;
+            } while (i < roster->Count);
+        }
+        if (Unknown464->Unknown65 < 0) {
+            speed = 0.0f;
+        }
+        Unknown5AE0->cResetWaitControlState::Unknown0C = time;
+        Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
+        Unknown5AE0->cResetWaitControlState::Unknown10 = speed * 0.8003195f;
+        func_0011F610(4);
+        func_0011F608(22);
+        return;
+    }
+    Unknown5AE0->cResetWaitControlState::Unknown0C = time;
+    Unknown5AE0->cResetWaitControlState::Unknown14 = -1;
+    Unknown5AE0->cResetWaitControlState::Unknown10 = 0.0f;
+    func_0011F610(4);
+    func_0011F608(22);
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00119218__FPv);
 #ifdef SKIP_ASM

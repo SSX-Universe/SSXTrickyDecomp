@@ -20,7 +20,7 @@ public:
     /* 0x0C */ int Size;
 };
 
-// What a rider keeps at 0x4838 (unnamed, 0x268 bytes up to the matrix at 0x4AA0): the four-letter names of its
+// What a rider keeps at 0x4838 (unnamed, 0x228 bytes up to the matrix at 0x4A60): the four-letter names of its
 // textures and the ids the graphics manager gave them.
 class cAIUnknown4838 {
 public:
@@ -39,7 +39,7 @@ public:
     /* 0x000 */ int NumTextures;
     /* 0x004 */ char Names[60][5];
     /* 0x130 */ int TextureIds[60]; // -1 when there is none
-    /* 0x220 */ char Unknown220[0x48];
+    /* 0x220 */ char Unknown220[8];
 };
 
 // A DMA tag of a model's packet (its low 16 bits are the quadwords that follow, bits 28-30 the kind, 6 ending the

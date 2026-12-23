@@ -581,6 +581,10 @@ public:
     float func_00122D00(float from, float to, unsigned char amount);
     void func_00129628();
     void func_00126748();
+    void func_001166F0();
+    void func_00123FC8();
+    void func_00129500();
+    void func_00118F10(float time);
     void func_00126FC0();
     void func_0011A7B0();
     void func_0011A7D0(int flag);
@@ -683,6 +687,7 @@ public:
     /* 0x79C */ cAIUnknown79C Unknown79C;
     /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
     /* 0x4838 */ cAIUnknown4838 Unknown4838;
+    /* 0x4A60 */ t4Matrix Unknown4A60;
     /* 0x4AA0 */ t4Matrix Unknown4AA0;
     /* 0x4AE0 */ t4Matrix Unknown4AE0[50];
     /* 0x5760 */ tAIUnknown5760 Unknown5760;
@@ -807,7 +812,7 @@ public:
     /* 0x68 */ const char* AIStateName;
     /* 0x6C */ void* Unknown6C[4];
     /* 0x7C */ int Unknown7C; // a count (of Unknown8C)
-    /* 0x80 */ char Unknown80[4];
+    /* 0x80 */ int Unknown80; // the number of computer riders (func_00115100)
     /* 0x84 */ int Unknown84; // a count too: Unknown8C holds Unknown7C + Unknown84 (func_001785C0)
     /* 0x88 */ int Unknown88; // a count (the array at 0xC4 and the table D_0032B390 have this many entries)
     /* 0x8C */ cAIUnknownPlayer* Unknown8C[4];
