@@ -13,9 +13,9 @@ int func_002FD478(const char* a, const char* b, int length);
 
 static inline t3vect& operator*=(t3vect& v, float scale)
 {
-    v.Vector.X *= scale;
-    v.Vector.Y *= scale;
-    v.Vector.Z *= scale;
+    v.x() *= scale;
+    v.y() *= scale;
+    v.z() *= scale;
     return v;
 }
 #endif
@@ -390,7 +390,6 @@ tUnknown204638* func_002049B0(tUnknown204638* tag, float scale, int count)
 
 INCLUDE_ASM("_Unknown/tu_00203E98", func_00204B80__FP14tUnknown204638f);
 #ifdef SKIP_ASM
-// 95.6%, see doc/problematic_functions.md: where the skipped count is loaded
 tUnknown204638* func_00204B80(tUnknown204638* packet, float scale)
 {
     tUnknown204638* tag = packet;
@@ -413,12 +412,11 @@ tUnknown204638* func_00204B80(tUnknown204638* packet, float scale)
         vertex = reinterpret_cast<t3vect*>(reinterpret_cast<char*>(run) + (numRuns * 16 + 0x30));
         for (int i = 0; i < numRuns; i++) {
             int count = run->Unknown4;
-            int skip = run->Unknown8;
             for (int j = 0; j < count; j++) {
                 *vertex *= scale;
                 vertex++;
             }
-            vertex += skip;
+            vertex += run->Unknown8;
             run++;
         }
         tag += size;

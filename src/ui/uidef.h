@@ -125,7 +125,7 @@ public:
     int func_002ACCE8() { return Unknown30; }
     int func_002ACD00() { return Unknown14; }
     int func_002ACD08() { return Unknown10; }
-    t3Vector& func_002ACA88(const t3Vector& value);
+    void func_002ACA88(const t3Vector& value);
     void func_002ACAA8(float x, float y, float z) { func_002ACA88(t3Vector(x, y, z)); }
     void func_002ACAD0(t3Vector* out) { *out = Unknown90; }
     t3Vector* func_002ACAF0() { return &Unknown90; }
