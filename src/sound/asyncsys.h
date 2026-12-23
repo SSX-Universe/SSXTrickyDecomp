@@ -92,10 +92,9 @@ public:
     void ASYNCSYS_Cancel(int bankID);
     void DoCancel(bool bAll);
     void ASYNCSYS_StartLoad();
-    void ASYNCSYS_CancelCurrent() { DoCancel(false); }
-    void ASYNCSYS_CancelAll() { DoCancel(true); }
     void ASYNCSYS_DeInit();
     void ASYNCSYS_Update();
+    int ASYNCSYS_Busy() { return mBusy; }
     // The user handle of the load in progress, or -1.
     int ASYNCSYS_GetCurrOperationUserHandle()
     {
@@ -104,7 +103,8 @@ public:
         }
         return -1;
     }
-    int ASYNCSYS_Busy() { return mBusy; }
+    void ASYNCSYS_CancelCurrent() { DoCancel(false); }
+    void ASYNCSYS_CancelAll() { DoCancel(true); }
     void ASYNCSYS_Init(unsigned int bufferSize, int memType); // allocates the load buffer
 
     /* 0x8E4 */ int mHandle; // the load's file handle (SSX 3's name)
