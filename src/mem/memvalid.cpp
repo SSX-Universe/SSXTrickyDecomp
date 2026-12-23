@@ -11,13 +11,12 @@ extern int D_003BB9AC;
 
 INCLUDE_ASM("mem/memvalid", func_00252248);
 #ifdef SKIP_ASM
-// Partial (92.3%, SN compiler): retail also passes 0x18 and 0, but include/realmem.h declares one parameter.
 // Whether a free list link points at a block header.
 int func_00252248(MEMBLOCK* block)
 {
     int valid = 0;
 
-    if (func_002CE2C0(block) && (block->signature == 0x4246 || block->signature == 0x4253)) {
+    if (func_002CE2C0(block, sizeof(FREEBLOCK), 0) && (block->signature == 0x4246 || block->signature == 0x4253)) {
         valid = 1;
     } else {
         D_003BB9AC = 1;

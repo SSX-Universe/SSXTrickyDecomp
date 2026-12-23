@@ -21,7 +21,6 @@ extern int D_003BBA44;          // the tick of the last SYNCTASK_run (lastsystem
 
 INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_init);
 #ifdef SKIP_ASM
-// Partial (99.2%, SN compiler): matches if string.h declares MEM_fill void.
 void SYNCTASK_init(void)
 {
     MEM_fill(D_00403A00, 0, sizeof(D_00403A00));

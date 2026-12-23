@@ -7,9 +7,8 @@
 
 INCLUDE_ASM("mem/memfree", REAL__MEM_free);
 #ifdef SKIP_ASM
-// Partial (99.1%, SN compiler): retail returns 1, but include/realmem.h declares it void.
 // Merges the block with a free block before and after it, then links the result into its class's free list.
-void REAL__MEM_free(void* ptr)
+int REAL__MEM_free(void* ptr)
 {
     if (ptr) {
         MEMCLASS* mem = D_0034EFF8[static_cast<MEMBLOCK*>(ptr)[-1].type & 0xF];
@@ -51,5 +50,6 @@ void REAL__MEM_free(void* ptr)
             func_002CF550(mem->mutex);
         }
     }
+    return 1;
 }
 #endif

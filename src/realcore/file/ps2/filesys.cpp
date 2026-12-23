@@ -27,7 +27,6 @@ int FILESYS_init(int handles, int names, int ops)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
 #ifdef SKIP_ASM
-// Partial (95.1%, SN compiler): matches if string.h declares MEM_fill void.
 // Sets up the file system in buffer (FILESYS_overhead bytes) for the given numbers of open files, file names and
 // operations (0 picks 16, 1000 and 32). Returns 1, or 0 if it was already set up.
 int FILESYS_initadr(int handles, int names, int ops, void* buffer)

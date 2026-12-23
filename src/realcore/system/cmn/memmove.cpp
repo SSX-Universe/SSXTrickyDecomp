@@ -36,7 +36,7 @@ void MEM_bcopy(const void* source, void* dest, int count) {
 
 INCLUDE_ASM("realcore/system/cmn/memmove", func_002CE2C0);
 #ifdef SKIP_ASM
-int func_002CE2C0(const void* data)
+int func_002CE2C0(const void* data, int size, int flags)
 {
     return data != 0;
 }
