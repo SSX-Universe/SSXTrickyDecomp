@@ -261,6 +261,7 @@ More levers that matched partials here:
 - A retail `lui/addiu %lo(G)` followed by a separate `addiu 8` (`D_0032B390 + 8`) is reproduced by holding `&D_0032B390`
   in a local and taking `&table->Options`, but that local exists only to steer codegen, so it's banned;
   `&D_0032B390.Options` folds the 8 into the `%lo`. Still open: the natural form behind it.
+- `Items + i + 1` and `&Items[i + 1]` are both natural forms and can compile differently: use the one that matches.
 - Reading a widget into a local (`cFE3DProgressBar* bar = getByID(2)->Unknown114;`) before `obj->slotN(bar->X)` moves the
   vtable load after the `getByID` call as retail has it; the inline `a->slot(getByID(..)...)` form loads it first.
 - Static init/destructor stubs are `_GLOBAL_$I$_$_<first function's mangled class>` / `_GLOBAL_$D$...`, named
