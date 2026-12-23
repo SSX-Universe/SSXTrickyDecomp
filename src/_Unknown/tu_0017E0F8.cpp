@@ -35,7 +35,6 @@ extern int D_00337C70[11];
 extern int D_00337CA0[3];
 extern int D_00337CB0[1];
 
-extern cMenuSys D_00337E08;
 extern int D_0032CA40; // D_0032B390.Options.Unknown16A8
 extern int D_0032CA18; // D_0032B390.Options.Unknown1680
 extern float D_00337FF8; // D_00337FE8.Unknown10

@@ -39,7 +39,6 @@ static tRGB LessonDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 extern char D_0031DF38[];
 extern char D_0031DF58[];
 extern char D_0031DF70[];
-extern cMenuSys D_00337E08;
 // The inputs of the tricks: three tables for each value of a roster entry's Unknown5C, with rows of four values.
 extern int D_00333098[][3][15][4];
 extern float D_0031E068;

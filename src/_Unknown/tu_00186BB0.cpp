@@ -15,7 +15,6 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-extern cMenuSys D_00337E08;
 extern char D_00337DE8[]; // the caption of the debug menu's second line
 
 void bxLogPrint(char* format, ...);
