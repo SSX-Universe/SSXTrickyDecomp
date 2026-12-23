@@ -147,6 +147,121 @@ void cMCOverlayManager::setTitleString(int file)
 #endif
 
 INCLUDE_ASM("main/memcard", SetState__17cMCOverlayManageri);
+#ifdef SKIP_ASM
+void cMCOverlayManager::SetState(int state)
+{
+    switch (state) {
+    case 1:
+        mpMemCard->CleanUp();
+        mSaveInProgress = false;
+        SetAction(1);
+        break;
+    case 2:
+        mFileCursor = 0;
+        mDisplayWaitTicks = 180;
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        break;
+    case 3:
+        mFileCursor = 0;
+        mpMemCard->CheckDevice(Unknown21C);
+        mCheckCard = true;
+        break;
+    case 6:
+        mFileCursor = 0;
+        mDelete = false;
+        mDisplayWaitTicks = 90;
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        mpMemCard->GetDir(mMatch);
+        break;
+    case 11:
+        mSaveInProgress = true;
+        mpMemCard->Format();
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        mDisplayWaitTicks = 120;
+        break;
+    case 13:
+        mSaveInProgress = true;
+        setTitleString(mFileCursor);
+        mProgress = 0.0f;
+        mSavedSize = 0;
+        break;
+    case 14:
+        mSaveInProgress = true;
+        mpMemCard->DeleteFileSlot(mFileCursor);
+        break;
+    case 15:
+        if (mFileType == 0) {
+            char productCode[16];
+            char fileType[8];
+            getProductCode(productCode, 16);
+            func_001D2FA0(fileType, 8);
+            sprintf(mFileName, "%s-%s%04d", productCode, fileType, mFileCursor + 1);
+            mpMemCard->SetFileSlotInfo("data/icon/replay", 0);
+        } else {
+            char productCode[16];
+            char fileType[8];
+            getProductCode(productCode, 16);
+            func_001D2FC8(fileType, 8);
+            sprintf(mFileName, "%s-%s%04d", productCode, fileType, 1);
+            mpMemCard->SetFileSlotInfo("data/icon/settings", 0);
+        }
+        mSaveInProgress = true;
+        mpMemCard->CreateFileSlot(mFileName);
+        break;
+    case 17:
+        if (mFileType == 1) {
+            mDisplayWaitTicks = 60;
+        } else {
+            mDisplayWaitTicks = 120;
+        }
+        func_001D3AF8();
+        break;
+    case 29:
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        mDisplayWaitTicks = 120;
+        mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
+        mLoadedSize = 131;
+        mProgress = 0.0f;
+        func_001D3AD8();
+        break;
+    case 30:
+        mDisplayWaitTicks = 120;
+        func_001D3AD0();
+        break;
+    case 24:
+        mDisplayWaitTicks = 120;
+        mSaveInProgress = true;
+        mpMemCard->DeleteFileSlot(mFileCursor);
+        break;
+    case 19:
+        mSaveInProgress = false;
+        mSaved = true;
+        break;
+    case 9:
+    case 10:
+    case 23:
+        mFlash = 1.0f;
+        mFlashStep = 0.01667f;
+        break;
+    case 12:
+    case 20:
+        mSaveInProgress = false;
+        break;
+    case 31:
+        mDisplayWaitTicks = 120;
+        break;
+    case 33:
+    case 34:
+        mDisplayWaitTicks = 0;
+        break;
+    }
+    mState = state;
+}
+#endif
 
 INCLUDE_ASM("main/memcard", SetAction__17cMCOverlayManageri);
 #ifdef SKIP_ASM
