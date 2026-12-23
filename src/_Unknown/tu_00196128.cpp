@@ -4,8 +4,8 @@
 #include "_Unknown/tu_00196128.h"
 #include "realmem.h"
 #include "ui/overlayman_callees.h"
+#include "string.h"
 
-int func_002FD260(const char* text); // strlen
 int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
 
 // Adds src to the end of dest (a 16-bit strcat).
