@@ -26,6 +26,10 @@ void func_0017C1D0(void* text);
 void func_0023BE28();
 void func_0017BDF0();
 
+class cApplication;
+cApplication* D_00337C58 = 0;
+int D_00337C5C = 1;
+
 INCLUDE_ASM("bx/appman", __7cAppManP13cExecutionMan);
 #ifdef SKIP_ASM
 cAppMan::cAppMan(cExecutionMan* executionMan)
@@ -77,7 +81,6 @@ void cAppMan::func_0017C6B8(cLoadModule* module)
 
 INCLUDE_ASM("bx/appman", RunModule__7cAppMan);
 #ifdef SKIP_ASM
-extern int D_00337C5C;
 
 // 26.4%, see doc/problematic_functions.md
 // Runs the modules one after another until Unknown20 is set: each is started, stepped while it runs and deleted

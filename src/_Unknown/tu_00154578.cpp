@@ -3,10 +3,11 @@
 #include "ai/trickname.h"
 #include "filesys_internal.h"
 
-extern char D_0031E070[]; // data/tutorial/trickdef.dat
-extern int D_0031E08C;    // whether it is loaded
 extern tUnknown31E210 D_0031E210[12][30];
 #endif
+
+char D_0031E070[] = "data/tutorial/trickdef.dat";
+int D_0031E08C = 0; // whether it is loaded
 
 INCLUDE_ASM("_Unknown/tu_00154578", func_00154578);
 

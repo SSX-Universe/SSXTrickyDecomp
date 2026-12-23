@@ -18,7 +18,6 @@
 void func_0014EED0(void* record, float x, float y, int arg, float scaleX, float scaleY);
 char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
 
-extern int D_0033F010; // counts the frames of the selected item's blinking, 0 to 40
 
 // What an item shows (descriptive names; Type is an enum because its store doesn't alias the editor's int fields).
 enum eMockupItemType {
@@ -97,6 +96,8 @@ public:
     /* 0x10A0 */ float Unknown10A0;
 };
 #endif
+
+int D_0033F010 = 0; // counts the frames of the selected item's blinking, 0 to 40
 
 INCLUDE_ASM("ui/mockupeditor", __14cUnknown1D3BB0);
 #ifdef SKIP_ASM

@@ -32,9 +32,6 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-extern int D_00337C70[11];
-extern int D_00337CA0[3];
-extern int D_00337CB0[1];
 extern cMenuSys D_00337E08;
 extern int D_0032CA40; // D_0032B390.Options.Unknown16A8
 extern int D_0032CA18; // D_0032B390.Options.Unknown1680
@@ -86,6 +83,11 @@ public:
     /* 0x00C */ char Unknown00C[0xB54];
 };
 #endif
+
+// The draw buckets of each pass, by id.
+int D_00337C70[11] = { 0, 1, 2, 3, 5, 6, 7, 8, 4, 10, 11 };
+int D_00337CA0[3] = { 8, 10, 12 };
+int D_00337CB0[1] = { 3 };
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", __5cGame);
 #ifdef SKIP_ASM

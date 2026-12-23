@@ -7,7 +7,6 @@
 
 float func_00250D60(float angle); // a sine or cosine
 
-extern float D_0033F398[8]; // how opaque the trail is, from its newest end
 
 // Descriptive name: a vertex takes its position, and its colour in 0-128 steps from one with the alpha first. An inline
 // function because retail raises the count before it uses the vertex's address (92.6% with the statements in place).
@@ -20,6 +19,9 @@ inline void setVertex(tBxVertex& vertex, const tBoarderRenderVector& colour, con
     vertex.Position = position;
 }
 #endif
+
+// How opaque the trail is, from its newest end.
+float D_0033F398[8] = { 0.65f, 0.45499998f, 0.31849998f, 0.22294998f, 0.15606499f, 0.10924549f, 0.07647184f, 0.0f };
 
 INCLUDE_ASM("_Unknown/tu_001F08D0", func_001F08D0__20tBoarderRenderRecordP20tBoarderRenderMatrix);
 #ifdef SKIP_ASM

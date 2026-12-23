@@ -10,6 +10,11 @@
 #include "sound/controller.h"
 
 
+class cCrowdSys;
+class cMidiSys;
+cCrowdSys* D_00343120 = 0;
+cMidiSys* D_00343124 = 0;
+
 INCLUDE_ASM("sound/crowdsys", __14tCrowdFileList);
 #ifdef SKIP_ASM
 tCrowdFileList::tCrowdFileList()

@@ -11,7 +11,11 @@ int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
 // Adds src to the end of dest (a 16-bit strcat).
 void func_0017CE00(unsigned short* dest, const unsigned short* src);
 // A space.
-extern const unsigned short D_00337E58[];
+
+// Three wide strings. Nothing refers to the last two.
+unsigned short D_00337E58[] = { ' ', 0 };
+unsigned short D_00337E60[] = { '\\', 0 };
+unsigned short D_00337E68[] = { 0 };
 
 INCLUDE_ASM("_Unknown/tu_00196128", __14cUnknown195FF0);
 #ifdef SKIP_ASM

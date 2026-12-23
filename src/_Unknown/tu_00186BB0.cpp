@@ -16,7 +16,6 @@
 #include "ui/overlaydefaults.h"
 
 extern cMenuSys D_00337E08;
-extern char D_00337DE8[]; // the caption of the debug menu's second line
 
 void bxLogPrint(char* format, ...);
 void func_00180350(cGame* game);
@@ -47,6 +46,8 @@ static const tCFMEnumTag PresetNames[] = { // descriptive name
     { "No Sound", 5 },
 };
 #endif
+
+char D_00337DE8[] = "0123456789012345678901234567890"; // the caption of the debug menu's second line
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __15cResolutionMenu);
 #ifdef SKIP_ASM

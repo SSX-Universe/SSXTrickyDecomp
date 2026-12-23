@@ -3,6 +3,8 @@
 #include "_Unknown/tu_002B79F8.h"
 #endif
 
+char* D_00348670 = 0; // the packet being sent or received
+
 INCLUDE_ASM("_Unknown/tu_002B79F8", func_002B79F8);
 
 INCLUDE_ASM("_Unknown/tu_002B79F8", __14cUnknown2B7A08i);

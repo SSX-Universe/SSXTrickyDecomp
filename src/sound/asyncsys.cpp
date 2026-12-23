@@ -6,6 +6,11 @@
 #include "string.h"
 #include "sound/asyncsys.h"
 
+class cAsyncSys;
+class cBankManager;
+cAsyncSys* D_00342C40 = 0;
+cBankManager* D_00342C44 = 0;
+
 INCLUDE_ASM("sound/asyncsys", __9cAsyncSys14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 cAsyncSys::cAsyncSys(eSOUNDDEF_MODE audioMode)

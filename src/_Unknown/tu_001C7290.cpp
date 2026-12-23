@@ -10,7 +10,8 @@
 #include "util/menu.h"
 
 extern cMenuSys D_00337E08;
-extern int D_0033D7D8[13]; // the buckets that are drawn, in order
+
+int D_0033D7D8[13] = { 0, 1, 2, 3, 5, 7, 8, 4, 9, 10, 11, 6, 12 }; // the buckets that are drawn, in order
 
 INCLUDE_ASM("_Unknown/tu_001C7290", func_001C7290__FP5cGame);
 #ifdef SKIP_ASM
