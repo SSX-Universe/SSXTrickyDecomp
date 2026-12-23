@@ -294,7 +294,7 @@ public:
     void func_00166FE0(int id, int course, int value);
     void func_00163AA8();
     char* func_00164318(int index);
-    void func_00164950(int index, char id);
+    void func_00164950(int index, int id);
     int func_00164330(int id);
     void func_001637D0(int index);
     void func_001635B8(int a, int b, int c);

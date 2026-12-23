@@ -860,9 +860,9 @@ char* tAIUnknownTable::func_00164918(int id)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164950__15tAIUnknownTableic);
+INCLUDE_ASM("main/gamedata", func_00164950__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-void tAIUnknownTable::func_00164950(int index, char id)
+void tAIUnknownTable::func_00164950(int index, int id)
 {
     Slots[index].Id = id;
 }
