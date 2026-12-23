@@ -27,6 +27,22 @@ struct tFE3DUnknown347F20 {
 };
 extern tFE3DUnknown347F20 D_00347F20[17];
 
+// An entry of the button help bar: a line of text, and for cFE3DTextIcon a button's icon beside it.
+inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, int font)
+    : cFE3DWEntry(state, parent, 2, 6)
+{
+    func_002B3300(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, parent, font));
+}
+
+inline cFE3DTextIcon::cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, int font)
+    : cFE3DWTextEntry(state, parent, font)
+{
+    cFE3DIcon* icon = new ("f3txtICNntr", 0) cFE3DIcon(state, parent);
+    func_002B32A8(icon);
+    icon->func_002AD7E8(15.0f, 15.0f, 0.0f, 0.0f);
+}
+
+extern const unsigned short D_003AE5C8[]; // an empty string
 int func_0026CE08(tFE3DUnknown74* record);
 int func_0026CEF8(tFE3DUnknown74* record);
 
@@ -138,8 +154,144 @@ void cFE3DState::func_002718F0(int mask)
 #endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002719C0__10cFE3DStateiP11cFE3DWidget);
+#ifdef SKIP_ASM
+// 93.4%, see doc/problematic_functions.md
+void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
+{
+    if (commands) {
+        Unknown48 = new ("f3buttns", 0) cFE3DMenu(this, parent, 1, 2, 0);
+        Unknown48->unknownSlot30(1);
+        for (int i = 0; i < 17; i++) {
+            if (D_00347F20[i].ID && (D_00347F20[i].ID & commands)) {
+                cFE3DTextIcon* entry = new ("f3dBUTTON", 0) cFE3DTextIcon(this, Unknown48, D_00337C58->Unknown60);
+                entry->func_002AE230(D_00347F20[i].Unknown4, D_00347F20[i].Unknown8);
+                entry->ID = D_00347F20[i].ID;
+                entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+                static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->Unknown114 = 1;
+                Unknown48->unknownSlot40(entry);
+                commands &= ~D_00347F20[i].ID;
+            }
+        }
+        Unknown48->Unknown15C = 2.0f;
+        Unknown48->unknownSlot39();
+        t4Vector size;
+        Unknown48->unknownSlot37(&size);
+        Unknown48->func_002ACB20(t4Vector(595.0f, 37.0f, 0.0f, 1.0f));
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002720F8__10cFE3DStateiii);
+#ifdef SKIP_ASM
+void cFE3DState::func_002720F8(float y, int titleId, int commands, int duration)
+{
+    float barHeight = func_002759C8(9)->Height;
+    float cornerHeight = func_002759C8(5)->Height;
+    float sideHeight = func_002759C8(13)->Height;
+    func_002759C8(5);
+    cFE3DWGroup* group = new ("f3wgrp", 0) cFE3DWGroup(this, 0);
+    cFE3DIcon* icon;
+    {
+        cFE3DWSingleLineText* title = new ("f3wtxt", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+        title->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        title->Unknown118 = 1.0f;
+        title->func_002B15E8(titleId);
+        title->func_002ACB20(t4Vector(20.0f, 20.0f, 0.0f, 1.0f));
+        title->Unknown70 = 5;
+        group->func_002762E0(title);
+        t4Vector size;
+        title->unknownSlot37(&size);
+        float bottom = size.Vector.Y + 20.0f + 7.0f;
+        icon = new ("f3icntitle1", 0) cFE3DIcon(this, group);
+        icon->Unknown110 = 0x21;
+        icon->Unknown114 = 4;
+        icon->func_002ACB20(t4Vector(0.0f, bottom, 0.0f, 1.0f));
+        icon->func_002AD7E8(size.Vector.X + 20.0f, bottom - 0.0f, 0.0f, 0.0f);
+        icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
+        icon->Unknown70 = 2;
+        group->func_002762E0(icon);
+        icon = new ("f3icntitle2", 0) cFE3DIcon(this, group);
+        icon->Unknown110 = 0x20;
+        icon->func_002ACB20(t4Vector(size.Vector.X + 20.0f, bottom, 0.0f, 1.0f));
+        icon->Unknown114 = 4;
+        icon->func_002AD7E8(func_002759C8(0x20)->Width, bottom - 0.0f, 0.0f, 0.0f);
+        icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
+        icon->Unknown70 = 2;
+        group->func_002762E0(icon);
+    }
+    icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, group);
+    icon->Unknown110 = 0xD;
+    icon->func_002ACB20(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    icon->func_002AD7E8(320.0f, sideHeight, 0.0f, 0.0f);
+    icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    group->func_002762E0(icon);
+    icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, group);
+    icon->Unknown110 = 0xE;
+    icon->func_002ACB20(t4Vector(320.0f, 0.0f, 0.0f, 1.0f));
+    icon->func_002AD7E8(320.0f, sideHeight, 0.0f, 0.0f);
+    icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    group->func_002762E0(icon);
+    icon = new ("f3icn", 0) cFE3DIcon(this, group);
+    icon->Unknown110 = 5;
+    icon->func_002ACB20(t4Vector(0.0f, sideHeight, 0.0f, 1.0f));
+    icon->func_002AD7E8(320.0f, cornerHeight, 0.0f, 0.0f);
+    icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    group->func_002762E0(icon);
+    icon = new ("f3icn", 0) cFE3DIcon(this, group);
+    icon->Unknown110 = 6;
+    icon->func_002ACB20(t4Vector(320.0f, sideHeight, 0.0f, 1.0f));
+    icon->func_002AD7E8(320.0f, cornerHeight, 0.0f, 0.0f);
+    icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    group->func_002762E0(icon);
+    Unknown40 = group;
+    cFE3DWGroup* panel = new ("f3wgrp", 0) cFE3DWGroup(this, 0);
+    float panelHeight = sideHeight + barHeight;
+    icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, panel);
+    icon->Unknown110 = 0xB;
+    icon->func_002AD7E8(320.0f, panelHeight, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(0.0f, cornerHeight, 0.0f, 1.0f));
+    icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
+    panel->func_002762E0(icon);
+    icon = new ("f3frmtl", 0) cFE3DTiledIcon(this, panel);
+    icon->Unknown110 = 0xC;
+    icon->func_002AD7E8(320.0f, panelHeight, 0.0f, 0.0f);
+    icon->func_002ACB20(t4Vector(320.0f, cornerHeight, 0.0f, 1.0f));
+    icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
+    panel->func_002762E0(icon);
+    icon = new ("f3icn", 0) cFE3DIcon(this, panel);
+    icon->Unknown110 = 7;
+    icon->func_002ACB20(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    icon->func_002AD7E8(320.0f, cornerHeight, 0.0f, 0.0f);
+    icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
+    panel->func_002762E0(icon);
+    icon = new ("f3icn", 0) cFE3DIcon(this, panel);
+    icon->Unknown110 = 8;
+    icon->func_002ACB20(t4Vector(320.0f, 0.0f, 0.0f, 1.0f));
+    icon->func_002AD7E8(320.0f, cornerHeight, 0.0f, 0.0f);
+    icon->unknownSlot9(tVec4F(1.0f, 0.8f, 0.8f, 0.8f));
+    panel->func_002762E0(icon);
+    if (commands) {
+        func_002719C0(commands, panel);
+        Unknown48->Unknown70 = 3;
+        panel->func_002762E0(Unknown48);
+    }
+    Unknown44 = panel;
+    Unknown4C = new ("f3hlptxt", 0) cFE3DWText(this, Unknown44, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
+    Unknown4C->unknownSlot9(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    static_cast<cFE3DWText*>(Unknown4C)->func_002B4EA8(1);
+    Unknown4C->func_002ACB20(t4Vector(20.0f, 37.0f, 0.0f, 1.0f));
+    Unknown4C->Unknown70 = 3;
+    Unknown4C->func_002AD7E8(480.0f, 40.0f, 0.0f, 0.0f);
+    func_002B0FB8(Unknown4C, D_003AE5C8);
+    static_cast<cFE3DWText*>(Unknown4C)->func_002B4CC8(0.8f);
+    static_cast<cFE3DWText*>(Unknown4C)->func_002B4CC0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->MaxCharHeight);
+    static_cast<cFE3DWGroup*>(Unknown44)->func_002762E0(Unknown4C);
+    Unknown40->Unknown70 = 6;
+    Unknown44->Unknown70 = 6;
+    func_002763F0(Unknown40);
+    func_002763F0(Unknown44);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00273F18__10cFE3DStatefi);
 #ifdef SKIP_ASM
