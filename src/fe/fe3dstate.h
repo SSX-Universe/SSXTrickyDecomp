@@ -2,6 +2,7 @@
 #define FE_FE3DSTATE_H
 
 #include "ui/uidef.h"
+#include "ui/uilistops.h"
 
 // Inline functions have out-of-line copies in _Unknown/tu_002AD250 (#pragma implementation in the .cpp).
 #pragma interface

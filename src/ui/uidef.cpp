@@ -1,6 +1,5 @@
 #ifdef SKIP_ASM
 #pragma implementation "uidef.h"
-#pragma implementation "uilistops.h"
 #endif
 #include "ui/uidef.h"
 #include "ui/uilistops.h"

@@ -7,6 +7,7 @@
 #include "ui/overlayman_callees.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#include "realmem.h"
 #include "ui/uilistops.h"
 
 // What slots 10 and 11 of the widget group do; retail has them inside cFE3DDialog's as well.
@@ -329,3 +330,97 @@ cFE3DWGroup::~cFE3DWGroup()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", __tf11cFE3DWGroup);
+
+INCLUDE_ASM("_Unknown/tu_00268940", _$_20cListFE3DGetExtentOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", _$_18cListFE3DOnInputOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", _$_17cListFE3DFormatOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", _$_25cListFE3DUpdateActivityOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", _$_24cListFE3DResetActivityOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", _$_23cListFE3DSkipActivityOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", _$_17cListFE3DOffsetOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_002693C0);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf17cListFE3DUpdateOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", _$_17cListFE3DUpdateOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00269448);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf21cListFE3DRenderTextOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", _$_21cListFE3DRenderTextOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_002694D0);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf17cListFE3DRenderOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", _$_17cListFE3DRenderOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", _$_13cListOperator);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf13cListOperator);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_002695C8__FPv);
+#ifdef SKIP_ASM
+// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
+void func_002695C8(void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00269608__FP8t4Vectorffff);
+#ifdef SKIP_ASM
+// Sets the four components.
+void func_00269608(t4Vector* v, float x, float y, float z, float w)
+{
+    v->Vector.X = x;
+    v->Vector.Y = y;
+    v->Vector.Z = z;
+    v->Vector.W = w;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_00268940", onListNode__20cListFE3DGetExtentOpP9cListNode);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf20cListFE3DGetExtentOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", onListNode__18cListFE3DOnInputOpP9cListNode);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf18cListFE3DOnInputOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", onListNode__17cListFE3DFormatOpP9cListNode);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf17cListFE3DFormatOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", onListNode__25cListFE3DUpdateActivityOpP9cListNode);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf25cListFE3DUpdateActivityOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_002698E8);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf24cListFE3DResetActivityOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00269968);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf23cListFE3DSkipActivityOp);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_002699E8);
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf17cListFE3DOffsetOp);

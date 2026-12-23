@@ -8,13 +8,7 @@
 #pragma interface
 
 class cListNode;
-
-// Visits list nodes (the cListFE3D...Op classes).
-class cListOperator {
-public:
-    virtual ~cListOperator();
-    virtual void* onListNode(cListNode* pNode) = 0;
-};
+class cListOperator;
 
 // A list node. A list's Start and End are sentinels; End links to itself. Size 0x10, the vtable pointer at 0xC.
 class cListNode {
