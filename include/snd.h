@@ -12,11 +12,10 @@ extern "C" {
 struct SNDPLAYOPTS {
     /* 0x00 */ signed char vol;
     /* 0x01 */ signed char bend;
-    /* 0x02 */ signed char keynum;
-    /* 0x03 */ signed char velocity;
-    /* 0x04 */ signed char drylevel;
-    /* 0x05 */ signed char fxlevel0;
-    /* 0x06 */ char pad[2];
+    /* 0x02 */ signed char fxlevel0; // Tricky's order of these bytes isn't the PSP's: see SNDI_midiparsenoteon
+    /* 0x03 */ signed char keynum;
+    /* 0x04 */ signed char velocity;
+    /* 0x05 */ char Unknown05[3];
     /* 0x08 */ unsigned short azimuth;
     /* 0x0A */ short elevation;
     /* 0x0C */ unsigned short pitchmult;
@@ -27,7 +26,7 @@ struct SNDPLAYOPTS {
     /* 0x16 */ unsigned short highpasscutoff;
 };
 
-int func_002D4A60(SNDPLAYOPTS* opts);
+int SNDplaysetdef(SNDPLAYOPTS* opts);
 
 // A stream request's state (SSX 3's PSP layout). Only the members used by decompiled code are named.
 struct SNDREQUESTSTATUS {
@@ -52,8 +51,8 @@ void func_00225FA0(void);                       // the library's callback (game 
 // Unregisters a function the library calls at 100 Hz (unnamed; 0x002D09A0).
 void func_002D09A0(void (*callback)(void));
 
-// Sets the library's master volume (unnamed; 0x002D2F90, SSX 3's SNDmastervol is the likely match).
-void func_002D2F90(int volume);
+// Sets the library's master volume.
+int SNDmastervol(int volume);
 
 // Sound memory calls (unnamed).
 int func_002D0AA0(int* address);          // returns the size of the largest free block and stores its address
@@ -63,22 +62,40 @@ void func_002D0430(void);                  // restores the library's own setting
 void func_002D0548(void);                  // sets up the library's vectors
 int func_002D0260(void* heap, int size, int flags); // starts the library on a heap
 
-void func_002D4228(void); // MIDI setup (unnamed)
-void func_002D42C8(void); // MIDI teardown (unnamed)
+int SNDmidiinit(void);    // MIDI setup
+int SNDmidirestore(void); // MIDI teardown
 
-// Stream calls (unnamed). Every one of them but the first two is made inside a critical section.
+// Stream calls. Every one of them but the first two is made inside a critical section.
 void func_002D0908(void); // enter the critical section
 void func_002D0938(void); // leave it
-int func_002D3338(int handle);                              // whether the sound is over (SSX 3's SNDover)
-int func_002D28A8(int stream);                              // destroy
-int func_002D2948(int stream, int priority, const char* name, int offset); // queue a file
-int func_002D2968(int stream);                              // purge
-int func_002D2B08(int stream, SNDSTREAMSTATUS* status);
-int func_002D2C10(int request, SNDREQUESTSTATUS* status);
-int func_002D2D50(int request, int hold);                   // modify the hold of a request
-int func_002D2E10(int stream, int volume);
+int SNDover(int handle); // whether the sound is over
+int SNDSTRM_destroy(int stream);
+int SNDSTRM_queuefile(int stream, int priority, const char* name, int offset);
+int SNDSTRM_purge(int stream);
+int SNDSTRM_status(int stream, SNDSTREAMSTATUS* status);
+int SNDSTRM_requeststatus(int request, SNDREQUESTSTATUS* status);
+int SNDSTRM_modifyhold(int request, int hold);
+int SNDSTRM_vol(int stream, int volume);
 int SNDSTRM_setazimuth(int stream, int azimuth, int elevation);
-int func_002D2F10(int stream, int pitch);                   // pitch multiplier
+int SNDSTRM_pitchmult(int stream, int pitch);
+int SNDSTRM_setgreedylevel(int stream, int value);
+// Queues a request that the file stream already has.
+int SNDSTRM_queuerequestid(int stream, int holdtime, int id);
+// Creates a stream that takes its data from a file stream's tap.
+int SNDSTRM_createtap(int tap, SNDPLAYOPTS* opts, int requests, int channels, void* buffer, int size);
+int SNDSTRM_overheadtap(int requests, int channels); // what a stream needs without a file stream
+int SNDvol(int handle, int volume);
+int SND3dpos(int handle, int azimuth, int elevation);
+void SNDstopall(void);
+int SNDmidistopall(void);
+int SNDseqstop(int handle);
+int SNDseqpause(int handle);
+int SNDseqresume(int handle);
+int SNDseqstatus(int handle);
+int SNDseqvol(int handle, int volume);
+int SNDseqautovol(int handle, int fadetime, int volume);
+int SNDMIDI_pitchmult(int handle, int pitch);
+int SNDMIDI_azimuth(int handle, int azimuth);
 
 #ifdef __cplusplus
 }

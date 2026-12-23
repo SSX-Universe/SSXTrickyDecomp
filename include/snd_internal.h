@@ -2,6 +2,7 @@
 #define SND_INTERNAL_H
 
 #include "smath64.h"
+#include "snd.h"
 #include "snd2.h"
 #include "sndsysopts.h"
 
@@ -38,20 +39,6 @@ struct SNDMEMSTATE {
 struct ENVELOPE {
     /* 0x0 */ int duration; // 100 Hz ticks
     /* 0x4 */ int targetvol;
-};
-
-// One queued request of a stream.
-struct SNDSTREAMREQUEST {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int sndrequesthandle; // the low byte is the stream
-    /* 0x08 */ char Unknown08[0x24];
-};
-
-// A stream.
-struct SNDSTREAMCHANNEL {
-    /* 0x00 */ SNDSTREAMREQUEST* Unknown00; // the requests
-    /* 0x04 */ char Unknown04[0x12];
-    /* 0x16 */ signed char Unknown16; // how many there are
 };
 
 // One effect bus record.
@@ -141,7 +128,7 @@ struct SNDGLOBALSTATE {
     /* 0x1E8 */ char Unknown1E8[4];
     /* 0x1EC */ void (*serverclient100hz[6])(void);
     /* 0x204 */ void (*serverclient[6])(void);
-    /* 0x21C */ void (*userdataclient[4])(void* info);
+    /* 0x21C */ void (*userdataclient[4])(struct SNDUSERDATACBINFO* info);
     /* 0x22C */ char Unknown22C[4];
     /* 0x230 */ int (*bankremove)(int handle);
     /* 0x234 */ int (*midirestore)(void);
@@ -289,6 +276,124 @@ struct SNDPACKETCHAN {
     /* 0x5C */ SNDPACKETENTRY pe[1];
 };
 
+// A custom filter for MIX_filteradd.
+struct SNDFILTERDEF {
+    /* 0x00 */ int id;
+    /* 0x04 */ int statesize;
+    /* 0x08 */ unsigned short priority;
+    /* 0x0C */ void (*filterinit)(void* pstate, int id, int channel);
+    /* 0x10 */ int (*filter)(void* pstate, int frames, short* psrc, short* pdst, int requester);
+    /* 0x14 */ void (*filterrestore)(void* pstate);
+};
+
+// A queued stream request. Names from the PSP debug info where it has the member; those are volatile there too.
+// Unknown0C isn't in it: the server changes it, and retail reloads it after storing it.
+struct SNDSTREAMREQUEST {
+    /* 0x00 */ volatile int streamrequestid;  // the file stream's request
+    /* 0x04 */ volatile int sndrequesthandle; // the low byte is the stream
+    /* 0x08 */ int Unknown08;                 // the first packet submitted, -1 before that
+    /* 0x0C */ volatile int Unknown0C;        // the last one
+    /* 0x10 */ volatile unsigned int avgdatarate; // bytes a second
+    /* 0x14 */ volatile unsigned int currentframe;
+    /* 0x18 */ volatile unsigned int totalframes;
+    /* 0x1C */ volatile unsigned int outstandingframes;
+    /* 0x20 */ int Unknown20;           // the data chunks parsed
+    /* 0x24 */ int Unknown24;           // the value of the request's SCCl chunk
+    /* 0x28 */ volatile short holdtime; // plays once this many milliseconds are buffered; negative: held
+    /* 0x2A */ unsigned char continuation;
+};
+
+// A stream. Names from the PSP debug info where it has the member; those are volatile there where they are here.
+// Unknown16 and Unknown17 aren't in it: the server changes them, and retail reloads them on every pass of a loop.
+struct SNDSTREAMCHANNEL {
+    /* 0x000 */ SNDSTREAMREQUEST* Unknown00;       // the requests, in the order they play
+    /* 0x004 */ int streamhandle;                  // the file stream, or its tap
+    /* 0x008 */ volatile int shandle;              // the sound, -1 before it starts
+    /* 0x00C */ volatile int packetinstancehandle; // the packet player
+    /* 0x010 */ volatile int lastsndrequesthandle;
+    /* 0x014 */ volatile signed char state;     // 1 playing, 2 waiting to restart with a new format
+    /* 0x015 */ signed char Unknown15;          // how many requests there is room for
+    /* 0x016 */ volatile signed char Unknown16; // how many there are
+    /* 0x017 */ volatile signed char Unknown17; // the index of the one being parsed
+    /* 0x018 */ volatile signed char fromtap;   // the file stream isn't this one's to destroy
+    /* 0x019 */ char Unknown19[3];
+    /* 0x01C */ SNDSAMPLEFORMAT cursf;
+    /* 0x020 */ SNDSAMPLEFORMAT newsf;
+    /* 0x024 */ SNDSAMPLEATTR cursa;
+    /* 0x08C */ SNDSAMPLEATTR newsa;
+    /* 0x0F4 */ SNDPLAYOPTS po;
+    /* 0x10C */ SNDFILTERDEF filter[1];
+};
+
+// What a stream passes the user data clients (PSP debug info).
+struct SNDUSERDATACBINFO {
+    /* 0x00 */ int type;
+    /* 0x04 */ void* pdata;
+    /* 0x08 */ int size;
+    /* 0x0C */ int shandle;
+    /* 0x10 */ int sndstrmrequest;
+};
+
+// One MIDI channel of a sequence (PSP debug info, like the three structs after it).
+struct SNDMIDICHAN {
+    unsigned int azimuth10 : 10;
+    unsigned int vol : 7;
+    unsigned int bend : 7;
+    int patch : 8;
+};
+
+// A MIDI sequence.
+struct SNDSEQINSTANCE {
+    /* 0x00 */ unsigned int servertick;
+    /* 0x04 */ unsigned int miditick;
+    /* 0x08 */ unsigned char* psongpos;
+    /* 0x0C */ unsigned char* prepeatpos;
+    /* 0x10 */ int seqhandle;
+    /* 0x14 */ int progvol; // 16.16 fixed point
+    /* 0x18 */ int fadepertick;
+    /* 0x1C */ int fadetargetvol;
+    /* 0x20 */ unsigned short azimuth;
+    /* 0x22 */ unsigned short pitchmult;
+    /* 0x24 */ unsigned short tempo;
+    /* 0x26 */ unsigned char numrepeats;
+    /* 0x27 */ unsigned char nextevent; // ticks until it
+    /* 0x28 */ signed char status;      // 0 free, 2 stopped, 3 playing, 5 paused
+    /* 0x29 */ char pad[3];
+    /* 0x2C */ short bhandle;
+    /* 0x2E */ short drumbhandle; // negative: channel 9 uses bhandle too
+    /* 0x30 */ SNDMIDICHAN smc[16];
+};
+
+// A note a sequence is playing.
+struct SNDMIDIPARTIAL {
+    /* 0x0 */ int shandle; // negative when free
+    /* 0x4 */ signed char seqindex;
+    /* 0x5 */ signed char channel;
+    /* 0x6 */ signed char key;
+    /* 0x7 */ signed char velocity;
+};
+
+// The MIDI player's state.
+struct SNDMIDISTATE {
+    /* 0x000 */ SNDSEQINSTANCE ssi[16];
+    /* 0x700 */ SNDMIDIPARTIAL smp[24];
+    /* 0x7C0 */ int lasthandle;
+};
+
+extern SNDSTREAMCHANNEL* D_00350768[]; // the streams
+extern SNDMIDISTATE D_003507F0;
+extern int D_003507E8; // the last partial a note was given
+
+int SNDI_midigetseqindex(int handle);
+int SNDI_midiupdatefade(int seqindex); // whether the fade stopped the sequence
+int SNDI_midiseqover(int seqindex);    // whether none of the sequence's notes sounds any more
+void SNDI_midiparsenoteon(int seqindex, SNDMIDICHAN* smc, int channel, int key);
+void SNDI_midiparsenoteoff(int seqindex, int channel, int key);
+void SNDI_midiparsecontrol(int seqindex, SNDMIDICHAN* smc, int channel, int control);
+void SNDI_midiparsepitchbend(int seqindex, SNDMIDICHAN* smc, int channel, int lsb);
+void SNDI_midiprocesstick(int seqindex);
+void SNDI_midiserver(void);
+
 extern SNDGLOBALSTATE D_00350FB8;
 extern SNDPACKETCHAN* D_00358C38[]; // the packet players' channels
 extern int D_00351270;              // the count in the high bytes of the last handle given out
@@ -309,6 +414,8 @@ void iSNDcalcvol(int channel);
 int iSNDdetunetolinear(int detune);
 void iSNDcalcpitch(int key);
 int iSNDpatchkey(int voice, int* key);
+void iSNDserveraddclient(void (*callback)(void));
+void iSNDserverremoveclient(void (*client)(void));
 int SNDpitchbend(int handle, int bend);
 int SNDBANKI_findfreekey(void);
 unsigned int iSNDrandom(void);
@@ -349,7 +456,26 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patch, void* bank, int voice, int ti
                            int highpasscutoff);
 
 extern "C" {
-int func_002D24A8(void);
+int SNDSTRMI_numcreated(void);
+int SNDCTRL_filteradd(int handle, SNDFILTERDEF* filter);
+int SNDCTRL_filterremove(int handle, int order);
+void SNDSTRMI_startstream(SNDSTREAMCHANNEL* stream);
+int SNDSTRMI_calcdatarate(SNDSAMPLEFORMAT* format); // bytes a second
+int SNDSTRMI_destroyall(void);
+void SNDSTRMI_removerequest(int request);
+void SNDSTRMI_releasecallback(void* frames, void* clientdata);
+void SNDSTRMI_framescallback(int chan, int frames, void* clientdata);
+int SNDSTRMI_parseheader(int handle, void* chunk);
+void func_002D1E30(SNDSTREAMCHANNEL* stream, void* chunk); // a request's SCCl chunk
+void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk);
+void func_002D2090(SNDSTREAMCHANNEL* stream, void* chunk); // a request's last chunk
+int SNDSTRMI_parsechunk(int handle, void* chunk);
+int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream);
+void SNDSTRMI_service(void);
+int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int channels, void* buffer, int size, int tap, int fromtap);
+int SNDSTRMI_queue(int handle, int holdtime, const char* name, int offset, int type);
+int SNDI_fxrestore(int flags, int value, int first, int second, int third);
+int SNDI_fxbuslevel(int flags, int value);
 void func_002DECAC(void* dest, const void* src, int size); // copies memory
 int SNDPKTPLAY_overhead(int channels);
 int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),

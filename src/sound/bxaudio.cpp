@@ -1094,7 +1094,7 @@ void cBXAudio::SetCurrVolume(int control, float volume)
     case 0:
         pCurrVolume.setVolume = volume;
         pCurrVolume.curVolume = volume;
-        func_002D2F90(static_cast<char>(pCurrVolume.appliedVolume * 127.0f));
+        SNDmastervol(static_cast<char>(pCurrVolume.appliedVolume * 127.0f));
         break;
     case 1:
         pCurrVolume.setVolume = volume;
@@ -1349,7 +1349,7 @@ INCLUDE_ASM("sound/bxaudio", func_00212428__8cBXAudio);
 void cBXAudio::func_00212428()
 {
     func_002D0908();
-    int over = func_002D3338(Unknown7430) != 0;
+    int over = SNDover(Unknown7430) != 0;
     func_002D0938();
     if (!over) {
         BANKMONITOR_StopHandle(Unknown7430, 0.0f, MONITOR_BANK);
@@ -1365,7 +1365,7 @@ INCLUDE_ASM("sound/bxaudio", func_00212680__8cBXAudio);
 void cBXAudio::func_00212680()
 {
     func_002D0908();
-    int over = func_002D3338(Unknown7434) != 0;
+    int over = SNDover(Unknown7434) != 0;
     func_002D0938();
     if (!over) {
         BANKMONITOR_StopHandle(Unknown7434, 0.0f, MONITOR_BANK);
@@ -1382,7 +1382,7 @@ void cBXAudio::func_002128D8()
 {
     if (Unknown3714) {
         func_002D0908();
-        int over = func_002D3338(Unknown7438) != 0;
+        int over = SNDover(Unknown7438) != 0;
         func_002D0938();
         if (!over) {
             BANKMONITOR_StopHandle(Unknown7438, 0.0f, MONITOR_BANK);
@@ -1398,7 +1398,7 @@ void cBXAudio::func_00212960()
 {
     if (Unknown3714 || Unknown7454) {
         func_002D0908();
-        int over = func_002D3338(Unknown7438) != 0;
+        int over = SNDover(Unknown7438) != 0;
         func_002D0938();
         if (!over) {
             BANKMONITOR_StopHandle(Unknown7438, 0.0f, MONITOR_BANK);
@@ -1518,7 +1518,7 @@ INCLUDE_ASM("sound/bxaudio", func_002141D0__8cBXAudio);
 void cBXAudio::func_002141D0()
 {
     func_002D0908();
-    int over = func_002D3338(Unknown6E48) != 0;
+    int over = SNDover(Unknown6E48) != 0;
     func_002D0938();
     if (!over) {
         BANKMONITOR_StopHandle(Unknown6E48, 0.0f, MONITOR_BANK);
@@ -2463,7 +2463,7 @@ INCLUDE_ASM("sound/bxaudio", func_0021A210__8cBXAudio);
 void cBXAudio::func_0021A210()
 {
     func_002D0908();
-    int over = func_002D3338(Unknown742C) != 0;
+    int over = SNDover(Unknown742C) != 0;
     func_002D0938();
     if (!over) {
         BANKMONITOR_StopHandle(Unknown742C, 0.0f, MONITOR_BANK);
@@ -3460,7 +3460,7 @@ void cBXAudio::func_0021C9A8()
 {
     if (Unknown7450) {
         func_002D0908();
-        int over = func_002D3338(Unknown7450) != 0;
+        int over = SNDover(Unknown7450) != 0;
         func_002D0938();
         if (!over) {
             BANKMONITOR_StopHandle(Unknown7450, 0.5f, MONITOR_BANK);
@@ -3752,7 +3752,7 @@ INCLUDE_ASM("sound/bxaudio", func_0021DFE8__8cBXAudio);
 void cBXAudio::func_0021DFE8()
 {
     func_002D0908();
-    int over = func_002D3338(Unknown7458) != 0;
+    int over = SNDover(Unknown7458) != 0;
     func_002D0938();
     if (!over) {
         BANKMONITOR_StopHandle(Unknown7458, 0.0f, MONITOR_BANK);
@@ -3768,7 +3768,7 @@ INCLUDE_ASM("sound/bxaudio", func_0021E248__8cBXAudio);
 void cBXAudio::func_0021E248()
 {
     func_002D0908();
-    int over = func_002D3338(Unknown7458) != 0;
+    int over = SNDover(Unknown7458) != 0;
     func_002D0938();
     if (!over) {
         BANKMONITOR_StopHandle(Unknown7458, 0.0f, MONITOR_BANK);

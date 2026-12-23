@@ -1,6 +1,7 @@
 #ifndef SNDMIX_H
 #define SNDMIX_H
 
+#include "snd_internal.h"
 #include "sndcoda.h"
 
 /* EA SND's software mixer and its filter chain. Each filter's state starts with its chain node. */
@@ -190,16 +191,6 @@ struct RSFSTATE {
     /* 0x29 */ signed char centersample;
     /* 0x2A */ signed char numhistory;
     /* 0x2C */ short history[4];
-};
-
-// A custom filter for MIX_filteradd.
-struct SNDFILTERDEF {
-    /* 0x00 */ int id;
-    /* 0x04 */ int statesize;
-    /* 0x08 */ unsigned short priority;
-    /* 0x0C */ void (*filterinit)(void* pstate, int id, int channel);
-    /* 0x10 */ int (*filter)(void* pstate, int frames, short* psrc, short* pdst, int requester);
-    /* 0x14 */ void (*filterrestore)(void* pstate);
 };
 
 // A mixer voice.

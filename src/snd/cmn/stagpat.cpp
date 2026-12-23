@@ -37,7 +37,7 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
     int index = 0;
     int vol = options->vol;
     int bend = options->bend;
-    int fxlevel = options->keynum;
+    int fxlevel = options->fxlevel0;
     int i;
     int done = 0; // nothing sets it; the PSP debug build has the same flag and loop
 
@@ -170,8 +170,8 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int bhandle, int patnum, 
         bank = patch;
     }
     patch++; // from here on the cursor over the timbres
-    int keynum = options->velocity;
-    int velocity = options->drylevel;
+    int keynum = options->keynum;
+    int velocity = options->velocity;
     int patchkey = SNDBANKI_findfreekey();
     do {
         more = SNDI_parsetimbre(reinterpret_cast<void**>(&patch), &header);
@@ -195,7 +195,7 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int bhandle, int patnum, 
         int played = count;
         count = 0;
         for (i = 0; i < played; i++) {
-            if (!func_002D3338(handles[i])) {
+            if (!SNDover(handles[i])) {
                 handles[count++] = handles[i];
             }
         }
@@ -222,7 +222,7 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int bhandle, int patnum, 
         }
     }
     for (i = 0; i < count; i++) {
-        func_002D3260(handles[i]);
+        SNDstop(handles[i]);
     }
     return result;
 }

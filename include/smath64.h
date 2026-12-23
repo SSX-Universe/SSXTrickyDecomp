@@ -11,6 +11,7 @@ typedef struct tSndU64 {
 extern "C" {
 #endif
 
+tSndU64 iSNDmulu64(unsigned int a, unsigned int b);
 unsigned int iSNDdivu64(tSndU64 x, unsigned int divisor);
 
 #ifdef __cplusplus

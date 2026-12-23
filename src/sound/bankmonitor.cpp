@@ -73,7 +73,7 @@ cBankMonitorInstance* cBankMonitor::BANKMONITOR_Create(int Handle, int Vol, eMon
         bxLogPrint("************* WARNING: Out of BankMonitor instances\n");
         switch (Type) {
             case MONITOR_BANK:
-                func_002D3260(Handle);
+                SNDstop(Handle);
                 break;
             case MONITOR_MIDI:
                 SNDseqstop(Handle);

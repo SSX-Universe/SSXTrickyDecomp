@@ -141,7 +141,7 @@ int SNDPKTPLAY_start(int channel, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attr, 
             chan->curenvelope = 0;
             chan->releaseenvelope = 0;
             chan->Unknown5C[0] = attr->fxlevel0;
-            chan->progfxlevel[0] = options->keynum;
+            chan->progfxlevel[0] = options->fxlevel0;
             chan->bendrange = attr->bendrange * 100;
             chan->patchkey = 0;
             chan->ismaster = 0;
@@ -251,7 +251,7 @@ int SNDPKTPLAY_stop(int chan)
 {
     SNDPACKETCHAN* pc = D_00358C38[chan];
 
-    func_002D3260(pc->shandle);
+    SNDstop(pc->shandle);
     SNDPKTPLAY_purge(chan, 0, 0x7FFFFFFF);
     pc->shandle = -1;
     for (int i = 0; i < pc->sampleformat.channels; i++) {
@@ -344,7 +344,7 @@ void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDSTRMI_getrequestptr__Fi);
 #ifdef SKIP_ASM
-// 52.0%, see doc/problematic_functions.md
+// 90.6%, see doc/problematic_functions.md
 // The request with this handle, or 0 when there is none; the stream is the handle's low byte.
 SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle)
 {

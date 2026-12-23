@@ -97,7 +97,7 @@ int func_002231A8(int requests, int priority)
 {
     int size = 0;
     if (priority > 0) {
-        size = func_002D2AC0(requests, priority) + 0x20000;
+        size = SNDSTRM_overhead(requests, priority) + 0x20000;
     }
     return size;
 }
@@ -115,7 +115,7 @@ int func_002231D8(const char* name, SNDPLAYOPTS* opts, int requests, int priorit
     if (opts) {
         D_00343158[index].Opts = *opts;
     } else {
-        func_002D4A60(&D_00343158[index].Opts);
+        SNDplaysetdef(&D_00343158[index].Opts);
     }
     char path[0x100];
     libc__strcpy_newlib_(path, name);
@@ -128,7 +128,7 @@ int func_002231D8(const char* name, SNDPLAYOPTS* opts, int requests, int priorit
     }
     sprintf(D_00343158[index].Name, "%-8s", base + 1);
     if (priority > 0) {
-        D_00343158[index].Handle = func_002D2888(&D_00343158[index].Opts, requests, priority, buffer, size);
+        D_00343158[index].Handle = SNDSTRM_create(&D_00343158[index].Opts, requests, priority, buffer, size);
     } else {
         D_00343158[index].IsBank = 1;
         D_00343158[index].Handle = func_00222FE8(index, name);
@@ -170,7 +170,7 @@ void func_00223450(int index)
             REAL__MEM_free(slot->Buffer);
         }
     } else {
-        func_002D28A8(slot->Handle);
+        SNDSTRM_destroy(slot->Handle);
     }
     slot->Handle = -1;
     slot->Stream = -1;
@@ -193,7 +193,7 @@ int func_002234E0(int index)
     }
     SNDSTREAMSTATUS status;
     func_002D0908();
-    int result = func_002D2B08(slot->Handle, &status);
+    int result = SNDSTRM_status(slot->Handle, &status);
     func_002D0938();
     if (result < 0) {
         return 1;
@@ -203,7 +203,7 @@ int func_002234E0(int index)
     }
     SNDREQUESTSTATUS request;
     func_002D0908();
-    result = func_002D2C10(status.currentrequest, &request);
+    result = SNDSTRM_requeststatus(status.currentrequest, &request);
     func_002D0938();
     if (result < 0 || request.state == 3) {
         return 1;
@@ -223,12 +223,12 @@ int func_002235A0(int index)
     int result;
     if (slot->IsBank) {
         func_002D0908();
-        result = func_002D3358(D_00343158[index].Stream) * 10;
+        result = SNDtimeremaining(D_00343158[index].Stream) * 10;
         func_002D0938();
     } else {
         SNDSTREAMSTATUS status;
         func_002D0908();
-        func_002D2B08(slot->Handle, &status);
+        SNDSTRM_status(slot->Handle, &status);
         func_002D0938();
         result = status.timebuffered;
     }
@@ -314,7 +314,7 @@ int func_00223780(int index, int* currentTime, int* timeToEnd)
             return result;
         }
         func_002D0908();
-        *timeToEnd = func_002D3358(D_00343158[index].Stream);
+        *timeToEnd = SNDtimeremaining(D_00343158[index].Stream);
         func_002D0938();
         if (*timeToEnd < 0) {
             return *timeToEnd;
@@ -324,9 +324,9 @@ int func_00223780(int index, int* currentTime, int* timeToEnd)
         return D_00343158[index].Stream;
     }
     func_002D0908();
-    result = func_002D2B08(slot->Handle, &status);
+    result = SNDSTRM_status(slot->Handle, &status);
     if (result >= 0) {
-        result = func_002D2C10(status.currentrequest, &request);
+        result = SNDSTRM_requeststatus(status.currentrequest, &request);
     }
     func_002D0938();
     if (result < 0) {
@@ -359,9 +359,9 @@ int func_00223950(int index, int priority, const char* name, unsigned int key, s
         D_00343158[index].Stream = result;
     } else {
         if (purge) {
-            func_002D2968(D_00343158[index].Handle);
+            SNDSTRM_purge(D_00343158[index].Handle);
         }
-        result = func_002D2948(D_00343158[index].Handle, priority, name, key * 4);
+        result = SNDSTRM_queuefile(D_00343158[index].Handle, priority, name, key * 4);
         D_00343158[index].Request = result;
     }
     return result;
@@ -373,7 +373,7 @@ INCLUDE_ASM("sound/musicsys", func_00223A90__Fii);
 void func_00223A90(int index, int hold)
 {
     if (!D_00343158[index].IsBank) {
-        func_002D2D50(D_00343158[index].Request, hold);
+        SNDSTRM_modifyhold(D_00343158[index].Request, hold);
     }
 }
 #endif
@@ -386,9 +386,9 @@ int func_00223AC0(int index, int value, int time)
     D_00343158[index].Pending = value;
     int result;
     if (D_00343158[index].IsBank) {
-        result = func_002D3048(D_00343158[index].Stream, time / 10, value);
+        result = SNDautovol(D_00343158[index].Stream, time / 10, value);
     } else {
-        result = func_002D2E50(D_00343158[index].Handle, time, value);
+        result = SNDSTRM_autovol(D_00343158[index].Handle, time, value);
     }
     func_002D0938();
     return result;
@@ -418,7 +418,7 @@ int func_00223B78(int index, signed char pause)
     if (D_00343158[index].IsBank) {
         SNDpitchmult(D_00343158[index].Stream, pitch);
     } else {
-        func_002D2F10(D_00343158[index].Handle, pitch);
+        SNDSTRM_pitchmult(D_00343158[index].Handle, pitch);
     }
     func_002D0938();
     return 0;
@@ -431,9 +431,9 @@ int func_00223C40(int index)
 {
     func_002D0908();
     if (D_00343158[index].IsBank) {
-        func_002D3260(D_00343158[index].Stream);
+        SNDstop(D_00343158[index].Stream);
     } else {
-        func_002D2968(D_00343158[index].Handle);
+        SNDSTRM_purge(D_00343158[index].Handle);
     }
     func_002D0938();
     return 0;
@@ -524,7 +524,7 @@ INCLUDE_ASM("sound/musicsys", func_002243E8__12cMusicStream);
 void cMusicStream::func_002243E8()
 {
     func_002D0908();
-    func_002D2F10(GetHandle(), 0);
+    SNDSTRM_pitchmult(GetHandle(), 0);
     func_002D0938();
 }
 #endif
@@ -534,7 +534,7 @@ INCLUDE_ASM("sound/musicsys", func_00224420__12cMusicStream);
 void cMusicStream::func_00224420()
 {
     func_002D0908();
-    func_002D2F10(GetHandle(), 0x1000);
+    SNDSTRM_pitchmult(GetHandle(), 0x1000);
     func_002D0938();
 }
 #endif
@@ -586,7 +586,7 @@ void cMusicStream::func_00224498()
         func_002D0908();
         int handle = GetHandle();
         signed char level = static_cast<signed char>(SNDOPTS_FMAX(SNDOPTS_MIN(volume, 127.0f), 0.0f));
-        func_002D2E10(handle, level);
+        SNDSTRM_vol(handle, level);
         func_002D0938();
     }
 }
@@ -597,7 +597,7 @@ INCLUDE_ASM("sound/musicsys", FadeOut__12cMusicStreamf);
 void cMusicStream::FadeOut(float seconds)
 {
     func_002D0908();
-    func_002D2E50(GetHandle(), static_cast<int>(seconds * 1000.0f), 0);
+    SNDSTRM_autovol(GetHandle(), static_cast<int>(seconds * 1000.0f), 0);
     func_002D0938();
     mFadingOut = 1;
 }
@@ -649,7 +649,7 @@ INCLUDE_ASM("sound/musicsys", GetStatus__12cMusicStreamP15SNDSTREAMSTATUS);
 #ifdef SKIP_ASM
 int cMusicStream::GetStatus(SNDSTREAMSTATUS* overhead)
 {
-    return func_002D2B08(GetHandle(), overhead);
+    return SNDSTRM_status(GetHandle(), overhead);
 }
 #endif
 
@@ -659,7 +659,7 @@ void cMusicStream::GetRequestStatus(SNDREQUESTSTATUS* status)
 {
     SNDSTREAMSTATUS overhead;
     GetStatus(&overhead);
-    func_002D2C10(overhead.currentrequest, status);
+    SNDSTRM_requeststatus(overhead.currentrequest, status);
 }
 #endif
 

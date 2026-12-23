@@ -218,7 +218,7 @@ INCLUDE_ASM("sound/midisys", __8cMidiSysi14eSOUNDDEF_MODE);
 cMidiSys::cMidiSys(int MaxBanks, eSOUNDDEF_MODE audioMode)
     : cBankSys(MaxBanks, audioMode)
 {
-    func_002D4228();
+    SNDmidiinit();
     mMidiBank = new ("MIDIBANKS", 0) tMidiBank[4];
     D_00343124 = this;
 }
@@ -232,7 +232,7 @@ cMidiSys::~cMidiSys()
         delete[] mMidiBank;
     }
     D_00343124 = 0;
-    func_002D42C8();
+    SNDmidirestore();
 }
 #endif
 

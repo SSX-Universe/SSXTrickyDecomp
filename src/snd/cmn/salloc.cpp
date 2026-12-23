@@ -102,7 +102,7 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
                 if (old < 0) {
                     old = D_00350FB8.chan[chan->masterchan].handle;
                 }
-                func_002D3260(old);
+                SNDstop(old);
             }
             chan->status = 1;
             chan->timestamp = D_00350FB8.audiotick;
