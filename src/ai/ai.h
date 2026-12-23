@@ -687,6 +687,16 @@ struct tGameView {
 
 class cAIUnknown730 {
 public:
+    bool func_0017F078();
+    bool func_0017F0F8();
+    void func_0017F168(int value);
+    void func_0017F1A0(int value);
+    bool func_0017F190();
+    void func_0017F328();
+    void func_0017F390();
+    void func_001814C0();
+    bool func_001815A0();
+    void func_00181878();
     cBoarder* func_001814A8(int index);
     int func_00181B68();
     t4Matrix* func_00181B70(int index);
@@ -737,7 +747,7 @@ public:
     /* 0x44 */ cVideoStreamMan* VideoStreamMan; // descriptive name: plays the movies (RTTI of its vtable)
     /* 0x48 */ int Unknown48;
     /* 0x4C */ int Unknown4C;
-    /* 0x50 */ char Unknown50[4];
+    /* 0x50 */ int Unknown50;
     /* 0x54 */ int Unknown54;
     /* 0x58 */ char Unknown58[0x10];
     /* 0x68 */ int Unknown68;

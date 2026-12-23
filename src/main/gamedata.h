@@ -98,12 +98,14 @@ public:
     /* 0x1674 */ int Unknown1674;
     /* 0x1678 */ int Unknown1678;
     /* 0x167C */ int Unknown167C;
-    /* 0x1680 */ char Unknown1680[4];
+    /* 0x1680 */ int Unknown1680;
     /* 0x1684 */ int Unknown1684;
     /* 0x1688 */ int Unknown1688;
     /* 0x168C */ char Unknown168C[0x10];
     /* 0x169C */ int Unknown169C;
-    /* 0x16A0 */ char Unknown16A0[0x10];
+    /* 0x16A0 */ char Unknown16A0[8];
+    /* 0x16A8 */ int Unknown16A8;
+    /* 0x16AC */ char Unknown16AC[4];
     /* 0x16B0 */ int Unknown16B0;
     /* 0x16B4 */ int Unknown16B4;
     /* 0x16B8 */ char Unknown16B8[4];

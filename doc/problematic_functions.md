@@ -5,6 +5,7 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_001814C0__13cAIUnknown730` | `_Unknown/tu_0017E0F8` | 95.4% | Final update reloads the bucket manager address. | Tried an early return and a local manager reference. |
 | `func_00176F38__9cBxCamera` | `_Unknown/tu_00175450` | 82.2% | Register allocation across nested resource and rider loops. | Tried indexed and pointer access. A local roster pointer improved the match. |
 | `func_00175E50__9cBxCamera` | `_Unknown/tu_00175450` | 86.1% | Conditional return instruction selection. | Tried both guard polarities, a combined expression and a result local. |
 | `func_00155CD0__14cAIUnknown5820f` | `_Unknown/tu_001551C0` | 69.5% | Repeated conversions and multiplier comparison scheduling differ. | Explicit cast at each threshold and event call. |
