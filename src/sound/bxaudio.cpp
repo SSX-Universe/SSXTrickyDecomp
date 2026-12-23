@@ -2,6 +2,7 @@
 #include "common.h"
 #include "sound/bxaudio.h"
 #include "bx/bxutil.h"
+#include "math/eamath.h"
 #include "realmem.h"
 #include "realthread.h"
 #include <string.h>
