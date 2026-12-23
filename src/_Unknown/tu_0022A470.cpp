@@ -5,9 +5,9 @@
 #include "ai/aiworld.h"
 #include "sound/icepick/worldsound.h"
 
-INCLUDE_ASM("_Unknown/tu_0022A470", __11cWorldSound);
+INCLUDE_ASM("_Unknown/tu_0022A470", __11cWorldSoundb);
 #ifdef SKIP_ASM
-cWorldSound::cWorldSound()
+cWorldSound::cWorldSound(bool)
 {
     File = 0;
     Unknown04 = 0;

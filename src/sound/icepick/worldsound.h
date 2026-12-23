@@ -87,7 +87,7 @@ struct tAudioGridCell {
 // The world's audio emitters, SSX 3's cWorldSound with a grid over the course instead of an octree. Size 0x34.
 class cWorldSound {
 public:
-    cWorldSound();
+    cWorldSound(bool dynamicMode); // SSX 3's parameter; the constructor doesn't read it, and its one caller passes 0
     ~cWorldSound();
     // SSX 3's names.
     int InitWorldAudioFile(const char* name);
