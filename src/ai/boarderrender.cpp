@@ -1121,7 +1121,7 @@ void cBoarderRender::func_00136370()
 
 INCLUDE_ASM("ai/boarderrender", func_001364D0__15cBoarderHandler);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
+// 98.1%, see doc/problematic_functions.md
 // Draws the rider and what goes with him: the trails, the displays above him and his shadow.
 void cBoarderHandler::func_001364D0()
 {
@@ -1219,7 +1219,7 @@ void cBoarderHandler::func_001364D0()
             graphics->func_001E9478(2, 0, 0.08f);
             graphics->func_001E94E8(1);
             graphics->func_001E9418(0);
-            graphics->LockFrameToTexture(Unknown008->Texture, false);
+            graphics->LockFrameToTexture(Unknown008->Texture);
             graphics->ShadowClearLockTexture(Unknown008->Texture, tARGB(0.0f, 0.0f, 0.0f, 0.0f));
             float height = 0.0f;
             if (Unknown424 == 2) {

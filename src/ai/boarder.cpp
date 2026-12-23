@@ -197,7 +197,7 @@ void cBoarder::func_00116A88(int flag)
 
 INCLUDE_ASM("ai/boarder", func_00116AB8__8cBoarder);
 #ifdef SKIP_ASM
-// 86.8%, see doc/problematic_functions.md
+// 87.4%, see doc/problematic_functions.md
 // Puts the rider at the start of his path and resets him.
 void cBoarder::func_00116AB8()
 {
@@ -222,7 +222,7 @@ void cBoarder::func_00116AB8()
     Unknown470.func_00236128(Unknown79C.Unknown3CF8 ? Unknown79C.Unknown3CF8->Unknown4 : 0);
     Unknown470.func_00236050(Unknown464->Unknown60);
     Unknown430.clear();
-    Unknown424 = 0;
+    Unknown424 = MS_None;
     Unknown428 = 0;
 
     t4Vector direction = Unknown57A4->func_00197738(0.0f);

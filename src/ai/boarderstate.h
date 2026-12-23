@@ -2,6 +2,7 @@
 #define AI_BOARDERSTATE_H
 
 #include "replay/recordheader.h"
+#include "math/eamath.h"
 #include "math/matrix3.h"
 #include "main/gamedata.h"
 #include "math/vector.h"
@@ -66,20 +67,6 @@ public:
 
 // Each of these rider values starts with equal X and Z and a zero Y.
 // descriptive name
-// Moves cur towards target by at most rate (a global helper in the PSP build; SSX 3's body).
-inline float rateslide(float cur, float target, float rate)
-{
-    float result;
-    if (target + rate < cur) {
-        result = cur - rate;
-    } else if (cur < target - rate) {
-        result = cur + rate;
-    } else {
-        result = target;
-    }
-    return result;
-}
-
 // X goes towards Z by Y in a second.
 struct tBoarderValue : t3vect {
     // Descriptive name. In line eleven times in update__8cBoarder.

@@ -104,6 +104,16 @@ public:
     /* 0x0 */ char Unknown0[8];
 };
 
+// One of the records of the object the game keeps at 0x24 (unnamed). Size 0x64.
+struct tAIUnknown24 {
+    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x1C */ float Unknown1C;
+    /* 0x20 */ float Unknown20;
+    /* 0x24 */ char Unknown24[4];
+    /* 0x28 */ float Unknown28;
+    /* 0x2C */ char Unknown2C[0x38];
+};
+
 // The running game (RTTI cGame: cGameState at 0, cGameModule at 8). Size 0x2B0.
 // Two of its objects (unnamed): "SnowCache" at 0x24 and "WorldConf" at 0x28.
 class cAIUnknown24 {
@@ -111,7 +121,7 @@ public:
     void func_00256188();
     void func_002575B0(); // empty
 
-    /* 0x000 */ char Unknown000[0x7D0];
+    /* 0x000 */ tAIUnknown24 Unknown000[20]; // one for each surface type (descriptive)
 };
 
 class cAIUnknown28 {
