@@ -710,11 +710,11 @@ void cHUDOverlay::updateOverlay()
         cBoarder* boarder = (&cAppMan::TheAppMan->Unknown730->Views[i])->Unknown14;
         if (boarder) {
             tHUDRider* rider = &Riders[i];
-            int state = boarder->Unknown428;
+            eControlState state = boarder->Unknown428;
             rider->Unknown09C = (rider->Unknown09C + 1) % 54;
             rider->Unknown0A0 = 0;
             rider->Unknown0A4 = false;
-            if (state == 0x13 || boarder->SurfaceType == 0) {
+            if (state == CS_Wipeout || boarder->SurfaceType == 0) {
                 if (rider->Unknown09C >= 0x13) {
                     rider->Unknown0A0 = 1;
                 }

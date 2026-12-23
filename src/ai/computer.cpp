@@ -95,50 +95,50 @@ void cComputer::getControlCmd(tComputerInput* input)
     MEM_fill(input, 0, sizeof(tComputerInput));
     updateTimeWarp(setupWarp());
     switch (Unknown428) {
-    case 5:
+    case CS_FakieCruise:
         input->Air.Unknown5 = 31;
         break;
-    case 2:
-    case 3:
-    case 4:
-    case 7:
-    case 11:
-    case 12:
-    case 18:
+    case CS_Bump:
+    case CS_Cruise:
+    case CS_ChangeFakie:
+    case CS_Gate2Base:
+    case CS_LandHard:
+    case CS_LandNormal:
+    case CS_GetupFromSit:
         getCruiseCmd(input);
         break;
-    case 14:
+    case CS_Prewind:
         getPrewindCmd(input);
         break;
-    case 13:
+    case CS_NaturalAir:
         getNaturalAirCmd(input);
         break;
-    case 10:
+    case CS_Jump:
         func_001389C0(input);
         break;
-    case 16:
+    case CS_Spin:
         getSpinCmd(input);
         break;
-    case 19:
+    case CS_Wipeout:
         getWipeoutCmd(input);
         break;
-    case 20:
+    case CS_WipeoutRecover:
         input->Ground.Unknown0 = checkForReset();
         break;
-    case 15:
+    case CS_Railslide:
         getRailslideCmd(input);
         break;
-    case 8:
+    case CS_GateAnticipate:
         getGateCmd(input);
         break;
-    case 9:
-    case 17:
+    case CS_GateLaunch:
+    case CS_SitAndWait:
         input->Rail.Unknown0 = 31;
         break;
-    case 1:
-    case 6:
-    case 21:
-    case 22:
+    case CS_Void:
+    case CS_FinishLine:
+    case CS_LessonWait:
+    case CS_ResetWait:
         break;
     }
     updateSkill();
@@ -404,7 +404,7 @@ bool cComputer::checkForPunching(int* value)
             float size = __builtin_fabsf(angle);
             if (size > 0.5235988f && size < 2.6179938f) {
                 bool busy = false;
-                if (Unknown118 != 0 && Unknown120 == i) {
+                if (Unknown118 && Unknown120 == i) {
                     // Retail has the empty case 0: without it the test for values below 1 is gone.
                     switch (Unknown124) {
                     case 0:
@@ -472,7 +472,7 @@ bool cComputer::checkForAttack(int index)
         return true;
     }
     bool ret = false;
-    if (Unknown118 != 0 && Unknown120 == index) {
+    if (Unknown118 && Unknown120 == index) {
         switch (Unknown124) {
         case 0:
             break;
@@ -562,8 +562,8 @@ bool cComputer::checkForReset()
         }
     }
     switch (Unknown428) {
-    case 19:
-    case 20:
+    case CS_Wipeout:
+    case CS_WipeoutRecover:
         stuck = (stuck || isFarBehind()) && !isFarAhead();
         break;
     default:

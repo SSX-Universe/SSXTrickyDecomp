@@ -2,7 +2,7 @@
 #ifndef AI_BOARDERHANDLER_H
 #define AI_BOARDERHANDLER_H
 // No #pragma interface here: in retail the units that include this header keep the name strings of its classes (for
-// _Unknown/tu_00114C00 those before cAIState's at 0x365040). They give the order of the classes: the motions and
+// ai/aistate those before cAIState's at 0x365040). They give the order of the classes: the motions and
 // controls stand in the reverse of their declaration, their states in the order of theirs.
 
 #include "ai/ai.h"
@@ -618,11 +618,11 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     void _setMotionState(int state);
-    void _setControlState(int state);
+    void _setControlState(eControlState state);
     void loseMotionState(int next);
     void gainMotionState(int previous);
-    void loseControlState(int next);
-    void gainControlState(int previous);
+    void loseControlState(eControlState next);
+    void gainControlState(eControlState previous);
     void resolveMotion();
     void updateControl(const tControlCmd& cmd);
     // Descriptive name: draws what goes with the rider: the trails, the displays above him and his shadow.
