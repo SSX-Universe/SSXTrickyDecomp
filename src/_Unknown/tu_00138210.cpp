@@ -57,6 +57,14 @@ public:
 };
 
 extern cComputer::Handler D_0031D318[];
+
+// Inlined into readFromReplayFrame; the compiler also emits the out-of-line copy at 0x13A5A0.
+inline void cComputer::func_0013A5A0(int index)
+{
+    CurrentHandler = D_0031D318[index];
+    HandlerIndex = index;
+}
+
 extern int D_0032DEA4;
 #endif
 
@@ -247,22 +255,13 @@ void cComputer::readFromReplayFrame(cBxReplayFrame* data)
 {
     cBoarderHandler::readFromReplayFrame(data);
     data->read(reinterpret_cast<char*>(static_cast<cComputerState*>(this)), sizeof(cComputerState));
-    int index = HandlerIndex;
-    CurrentHandler = D_0031D318[index];
-    HandlerIndex = index;
+    func_0013A5A0(HandlerIndex);
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A520);
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A5A0__9cComputeri);
-#ifdef SKIP_ASM
-void cComputer::func_0013A5A0(int index)
-{
-    CurrentHandler = D_0031D318[index];
-    HandlerIndex = index;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", __tf9cComputer);
 

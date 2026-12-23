@@ -368,6 +368,8 @@ public:
     /* 0x48 */ char Unknown48[0x28];
 };
 struct tRiderScoreEvent {
+    tRiderScoreEvent() { Type = 0; }
+
     /* 0x00 */ int Type;
     /* 0x04 */ char Unknown04[0x10];
 };
@@ -772,6 +774,7 @@ public:
 
 // Unnamed functions of the game's own code the AI calls.
 void func_0013BAD8(const char* name);
+void func_00180350(cAIUnknown730* game);
 void func_00181D50(cAIUnknown730* game);
 void func_00136E70(cBoarderHandler* object);
 void func_00136EA0(cBoarderHandler* object);

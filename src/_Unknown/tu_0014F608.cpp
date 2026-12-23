@@ -63,18 +63,16 @@ public:
 
 INCLUDE_ASM("_Unknown/tu_0014F608", __12tOverlapPooli);
 #ifdef SKIP_ASM
-// 96.2%, see doc/problematic_functions.md
 tOverlapPool::tOverlapPool(int count)
 {
     Capacity = count;
     Used = 0;
     Items = new ("Overlaps", 0) tOverlap[count];
     Free = Items;
-    int capacity = Capacity;
-    for (int i = 0; i < capacity - 1; i++) {
-        Items[i].NextFree = &Items[i] + 1;
+    for (int i = 0; i < Capacity - 1; i++) {
+        Items[i].NextFree = Items + i + 1;
     }
-    Items[capacity - 1].NextFree = 0;
+    Items[Capacity - 1].NextFree = 0;
 }
 #endif
 

@@ -2,8 +2,6 @@
 
 #ifdef SKIP_ASM
 #include "ai/ai.h"
-
-void func_00180350(cAIUnknown730* game);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181AD0);

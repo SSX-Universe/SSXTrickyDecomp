@@ -10,11 +10,6 @@ INCLUDE_ASM("_Unknown/tu_001551C0", __14cAIUnknown5820);
 #ifdef SKIP_ASM
 cAIUnknown5820::cAIUnknown5820()
 {
-    tRiderScoreEvent* event = Events;
-    for (int i = 11; i != -1; i--) {
-        event->Type = 0;
-        event++;
-    }
     Unknown24C = 0;
     func_00155A20();
     func_00155AA8();
@@ -63,8 +58,9 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00155538__14cAIUnknown5820Pi);
 char* cAIUnknown5820::func_00155538(int* flag)
 {
     *flag = 0;
-    for (int i = 0; i < 12; i++) {
-        int type = Events[i].Type;
+    tRiderScoreEvent* event = Events;
+    for (int i = 0; i < 12; i++, event++) {
+        int type = event->Type;
         *flag = type == 8;
         if (*flag || type == 7) {
             return Unknown250;

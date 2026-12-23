@@ -41,7 +41,6 @@ INCLUDE_ASM("fe/fe3dstates_title", func_00274EC0__15cFE3DStateTitleP10cFE3DState
 #ifdef SKIP_ASM
 void cFE3DStateTitle::func_00274EC0(cFE3DState* other)
 {
-    cFE3DGroup* group = Unknown34;
     tFE3DUnknown74** record = D_00337C58->Unknown734->Unknown74;
     int n = 1;
     do {
@@ -49,7 +48,7 @@ void cFE3DStateTitle::func_00274EC0(cFE3DState* other)
         n--;
         record++;
     } while (n >= 0);
-    group->unknownSlot4(0);
+    Unknown34->unknownSlot4(0);
     cFE3DState::func_00274EC0(other);
 }
 #endif
