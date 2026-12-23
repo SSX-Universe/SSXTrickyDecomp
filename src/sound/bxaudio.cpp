@@ -172,7 +172,7 @@ int cBXAudio::MusicBeatCallback(cMonitorInstance* cue)
         while (beat < 0) {
             beat += beats;
         }
-        float scale = 1.0f;
+        float scale = 1.0f; // retail multiplies by it, and a literal 1.0f would be folded away
         SFX_Begin(bank, phraseStart + beat);
         if (Unknown3708) {
             OPTS_Vol(Unknown6E84);
