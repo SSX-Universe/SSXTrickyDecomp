@@ -425,7 +425,7 @@ void cBoarderRender::func_00136370()
         Unknown3F8 = 2;
         Unknown3FC = 1;
     }
-    int last = Unknown46B8 - 2;
+    int last = Unknown79C.Unknown3F1C - 2;
     if (Unknown3F8 > last) {
         Unknown3F8 = last;
     }

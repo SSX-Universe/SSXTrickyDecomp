@@ -128,7 +128,7 @@ INCLUDE_ASM("fe/fe3dcharacter", func_002663E8__14cFE3DCharacter);
 #ifdef SKIP_ASM
 int cFE3DCharacter::func_002663E8()
 {
-    return Unknown0AC->Unknown46B0;
+    return Unknown0AC->Unknown79C.Unknown3F14;
 }
 #endif
 
@@ -162,7 +162,7 @@ void cFE3DCharacter::unknownSlot12()
             Unknown0B4 = -1;
         }
     }
-    if (Unknown0AC->Unknown46B0) {
+    if (Unknown0AC->Unknown79C.Unknown3F14) {
         if (Unknown0AC->Unknown46C0.func_0015FF40(0) && Unknown0A0 == 1) {
             Unknown0A1 = 2;
         }

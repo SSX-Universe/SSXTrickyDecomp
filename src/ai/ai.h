@@ -16,6 +16,7 @@ class cDebugMenu;
 class cPS2GraphicsMan;
 union tComputerInput;
 struct tAIUnknownWipeOut;
+struct tCharModel;
 
 // The AI manager and its state handlers. Only what decompiled code uses is declared; the members and layouts
 // are Tricky's (older than SSX 3's: states 1-11, the node header of a cBxObjNode in front).
@@ -518,7 +519,7 @@ public:
     /* 0x390 */ char Unknown390[4];
 };
 
-// What the rider keeps at 0x79C: a pair of timers first (the size of the object isn't known).
+// What the rider keeps at 0x79C: a pair of timers first. Size 0x3F24.
 class cAIUnknown79C {
 public:
     cAIUnknown79C();
@@ -535,6 +536,13 @@ public:
     /* 0x03B8 */ char Unknown3B8[0x3940];
     /* 0x3CF8 */ cAIUnknown3CF8* Unknown3CF8;
     /* 0x3CFC */ cAIUnknown3CF8* Unknown3CFC;
+    /* 0x3D00 */ char Unknown3D00[0x80];
+    /* 0x3D80 */ t4Matrix* Unknown3D80; // the bones' matrices
+    /* 0x3D84 */ char Unknown3D84[0x190];
+    /* 0x3F14 */ int Unknown3F14;
+    /* 0x3F18 */ tCharModel* Unknown3F18; // the models, most detailed first
+    /* 0x3F1C */ int Unknown3F1C;         // how many there are
+    /* 0x3F20 */ tCharModel* Unknown3F20; // the shadow's
 };
 void func_001507E8(void* object, t4vect* first, t4vect* second);
 // What a rider holds at 0x46C0 (unnamed); func_0015F7C8 walks its world at 0x24. The rider's constructor builds
@@ -748,11 +756,6 @@ public:
     /* 0x794 */ int Unknown794; // the same
     /* 0x798 */ float Unknown798; // the landing and wipeout sounds take their volume from it
     /* 0x79C */ cAIUnknown79C Unknown79C;
-    /* 0x449C */ char Unknown449C[0x214];
-    /* 0x46B0 */ int Unknown46B0;
-    /* 0x46B4 */ char Unknown46B4[4];
-    /* 0x46B8 */ int Unknown46B8;
-    /* 0x46BC */ char Unknown46BC[4];
     /* 0x46C0 */ cAIUnknown46C0 Unknown46C0;
     /* 0x4838 */ cAIUnknown4838 Unknown4838;
     /* 0x4AA0 */ t4Matrix Unknown4AA0;
