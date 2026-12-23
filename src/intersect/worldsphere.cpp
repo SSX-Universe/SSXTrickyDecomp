@@ -1,7 +1,7 @@
 #include "intersect/worldsphere.h"
 
-// Tricky's box-sphere overlap test (SSX 3's gIsBoxSphereInt has more outputs).
-bool func_0023B6E8(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& center, float radius);
+bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,
+                     t4Vector& inorm, float& param);
 
 INCLUDE_ASM("intersect/worldsphere", func_002611B0);
 
@@ -20,11 +20,12 @@ INCLUDE_ASM("intersect/worldsphere", func_00261328);
 
 INCLUDE_ASM("intersect/worldsphere", func_002614A8);
 
-INCLUDE_ASM("intersect/worldsphere", IsInBoxTransformed__C12cWorldSphereRC8t3VectorT1);
+INCLUDE_ASM("intersect/worldsphere", IsBoxInt__C12cWorldSphereRC8t3VectorT1P8t4VectorT3Pf);
 #ifdef SKIP_ASM
-bool cWorldSphere::IsInBoxTransformed(const t3Vector& bMin, const t3Vector& bMax) const
+bool cWorldSphere::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* point, t4Vector* hitNormal,
+                            float* param) const
 {
-    return func_0023B6E8(bMin, bMax, cen, rad);
+    return gIsBoxSphereInt(bMin, bMax, cen, rad, *point, *hitNormal, *param);
 }
 #endif
 

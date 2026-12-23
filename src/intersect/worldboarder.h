@@ -19,7 +19,7 @@ public:
 // A boarder's collision spheres as a world intersection shape (RTTI name; SSX 3's cWorldRider in
 // intersect/worldrider.cpp, which Tricky's functions follow). Size 0x320 or more. The vtable pointer is at 0x40, the
 // members start at 0x50. The slot 3 override (0x002578C0), IsTriInt, Is2SidedTriInt, IsSphTreeInt and
-// IsInBoxTransformed use VU0 vector code and stay asm.
+// IsBoxInt use VU0 vector code and stay asm.
 class cWorldBoarder : public cWorldIntersectType {
 public:
     virtual void Transform(const t4Matrix& matrix, float scale);

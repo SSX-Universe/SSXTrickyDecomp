@@ -32,7 +32,9 @@ public:
                                 t4Vector& point, t4Vector& hitNormal, float& param) const = 0;
     // Intersects a sphere tree (SSX 3 name; Tricky's takes the hit point, normal and distance as three outputs).
     virtual bool IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const = 0;
-    virtual bool IsInBoxTransformed(const t3Vector& bMin, const t3Vector& bMax) const = 0;
+    // Intersects the box bMin-bMax (SSX 3 name; Tricky's has the same three outputs as IsSphTreeInt).
+    virtual bool IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* point, t4Vector* hitNormal,
+                          float* param) const = 0;
     virtual int func_0025C7C8();
     virtual void func_0025D7A0();
 

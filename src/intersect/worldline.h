@@ -14,7 +14,8 @@ public:
     virtual bool Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
                                 t4Vector& point, t4Vector& hitNormal, float& param) const;
     virtual bool IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const;
-    virtual bool IsInBoxTransformed(const t3Vector& bMin, const t3Vector& bMax) const;
+    virtual bool IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* point, t4Vector* hitNormal,
+                          float* param) const;
 
     /* 0x50 */ t4Vector p0;
     /* 0x60 */ t4Vector dp;
