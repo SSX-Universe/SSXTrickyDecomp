@@ -168,7 +168,6 @@ void cFE3DState::func_002718F0(int mask)
 
 INCLUDE_ASM("fe/fe3dstate", func_002719C0__10cFE3DStateiP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 94.0%, see doc/problematic_functions.md
 void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
 {
     if (commands) {
