@@ -479,7 +479,7 @@ int CDVD_findfile(const char* name, unsigned int, int* index)
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_readstep);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
+// 98.0%, see doc/problematic_functions.md
 // Starts reading from a file (a table index from 1), taking what it can from the sector already in the buffer.
 // Returns the number of bytes the read will give.
 int CDVD_readstep(int file, void* data, int offset, int size)

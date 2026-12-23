@@ -431,7 +431,7 @@ void cFE3D::func_00182068()
 
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 #ifdef SKIP_ASM
-// 98.5%, see doc/problematic_functions.md
+// 99.0%, see doc/problematic_functions.md
 void cFE3D::Init()
 {
     int flags = D_003BB978;

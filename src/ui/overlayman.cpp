@@ -1591,7 +1591,6 @@ void cResultsOverlay::func_001C0058()
 
 INCLUDE_ASM("ui/overlayman", __17cPauseMenuOverlayi);
 #ifdef SKIP_ASM
-// 97.6%, see doc/problematic_functions.md
 cPauseMenuOverlay::cPauseMenuOverlay()
 {
     D_00338230[0] = appText(0x1D8);

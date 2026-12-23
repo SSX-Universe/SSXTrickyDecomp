@@ -37,7 +37,6 @@ cFE3DDialog::cFE3DDialog(cFE3DState* state, cFE3DWidget* parent) : cFE3DWGroup(s
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268308__11cFE3DDialog);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 // Draws the box: its middle and the inner strips along the edges in the dialog's colour, then the edges over them.
 void cFE3DDialog::func_00268308()
 {

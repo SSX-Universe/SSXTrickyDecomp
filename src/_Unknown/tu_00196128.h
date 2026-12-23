@@ -31,7 +31,7 @@ public:
     }
     // Descriptive name. Inlined where the overlays set it (func_001C0058 of cHiScoreRecordOverlay and of
     // cPointDistributionOverlay): retail stores through the address of the object.
-    void setUnknown6C(int value) { Unknown6C = value; }
+    void setUnknown6C(bool value) { Unknown6C = value; }
     void func_00195EE8(); // sets every member to its default
     int func_001964A0(); // how many lines the text has
     void func_001957D8(int count, int cursor); // draws up to count characters (-1: all of them)
@@ -68,7 +68,7 @@ public:
     /* 0x3C */ tVec4F Unknown3C; // the colour (cFE3DWText slot 9 sets it)
     /* 0x4C */ tARGB Unknown4C; // the colour of a line that starts with a tilde
     /* 0x5C */ tARGB Unknown5C; // the shadow's colour
-    /* 0x6C */ int Unknown6C; // whether the text has a shadow
+    /* 0x6C */ bool Unknown6C; // whether the text has a shadow
     /* 0x70 */ unsigned short* Lines[0x80]; // descriptive name: the start of each line in Unknown270
     /* 0x270 */ unsigned short Unknown270[0x400]; // the string, split into lines
     /* 0xA70 */ unsigned short UnknownA70[0x400]; // the string

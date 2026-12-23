@@ -1612,7 +1612,7 @@ void cFE3DStateRiderProfile::func_00284F60()
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00285230__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
+// 98.9%, see doc/problematic_functions.md
 // Fills the fourth page: the rider's bests with the track of each, and the favourite track.
 void cFE3DStateRiderProfile::func_00285230()
 {

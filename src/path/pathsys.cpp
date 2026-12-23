@@ -88,7 +88,6 @@ void cPath::populateEvent(char* data, tPathEventNode* node)
 
 INCLUDE_ASM("path/pathsys", func_00197250__5cPathRC6t4vectP6t4vectPf);
 #ifdef SKIP_ASM
-// 85.4%, see doc/problematic_functions.md
 // SSX 3's intersectPath, always measured in x and y only.
 float cPath::func_00197250(const t4vect& position, t4vect* nearest, float* distance)
 {
@@ -122,7 +121,7 @@ float cPath::func_00197250(const t4vect& position, t4vect* nearest, float* dista
 
 INCLUDE_ASM("path/pathsys", func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390);
 #ifdef SKIP_ASM
-// 87.7%, see doc/problematic_functions.md
+// 98.0%, see doc/problematic_functions.md
 // As func_00197250, but resumes from the last result when it holds a segment, and stores the segment the nearest
 // point is on back into it. A resumed search stops at the first segment whose nearest point is inside it, or once
 // it is more than 3000 units past where it started.

@@ -427,7 +427,7 @@ public:
         Unknown118 = value;
     }
     int func_002B4EA0() { return Unknown118; }
-    void func_002B4EA8(int value)
+    void func_002B4EA8(bool value)
     {
         Unknown114 = value;
         Unknown12C.Unknown6C = value;

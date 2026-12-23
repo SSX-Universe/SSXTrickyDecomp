@@ -610,7 +610,7 @@ void cUnknown1D42F0::func_001D4D78()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D4DE8__14cUnknown1D42F0i);
 #ifdef SKIP_ASM
-// 97%, see doc/problematic_functions.md
+// 97.1%, see doc/problematic_functions.md
 void cUnknown1D42F0::func_001D4DE8(int page)
 {
     if (page == 0) {

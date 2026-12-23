@@ -285,7 +285,7 @@ void cPS2LensFXObjNode::func_001EAB90(tLensHalo* halo)
 
 INCLUDE_ASM("_Unknown/tu_001EA408", func_001EB0A8__17cPS2LensFXObjNodeP8tLensSun);
 #ifdef SKIP_ASM
-// 45.5%, see doc/problematic_functions.md
+// 60.9%, see doc/problematic_functions.md
 void cPS2LensFXObjNode::func_001EB0A8(tLensSun* sun)
 {
     if (sun->Active) {

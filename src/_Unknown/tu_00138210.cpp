@@ -45,7 +45,7 @@ cComputer::cComputer(const int bucket) : cBoarderHandler(bucket)
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001383B0__9cComputer);
 #ifdef SKIP_ASM
-// 96.2%, see doc/problematic_functions.md
+// 96.3%, see doc/problematic_functions.md
 void cComputer::func_001383B0()
 {
     Unknown87C = 0;

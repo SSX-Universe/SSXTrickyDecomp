@@ -3454,7 +3454,7 @@ int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
 
 INCLUDE_ASM("render/ps2graphicsman", BuildPacket__12cPS2GridMeshiiP10tGridStripPc);
 #ifdef SKIP_ASM
-// 53.7%, see doc/problematic_functions.md
+// 53.8%, see doc/problematic_functions.md
 // A VIF UNPACK code: VU address, element count, FLG bit (address relative to TOPS) and the command byte, as the
 // high word (SSX 3's).
 static inline unsigned int VifUnpackCode(int addr, int num, int flg, unsigned int cmd)

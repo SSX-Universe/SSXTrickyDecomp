@@ -741,7 +741,7 @@ cLapBoostNode::~cLapBoostNode()
 
 INCLUDE_ASM("object/railmannode", update__13cLapBoostNode);
 #ifdef SKIP_ASM
-// 97.5%, see doc/problematic_functions.md
+// 97.4%, see doc/problematic_functions.md
 // Carries the riders that touch it over the lap line: pulls each one to its middle once, slows him sideways and pushes
 // him along. Also notes on which side of the node he came in, for the boost at the end of the tube.
 void cLapBoostNode::update()

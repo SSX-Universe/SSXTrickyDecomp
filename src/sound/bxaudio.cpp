@@ -804,7 +804,7 @@ void cBXAudio::func_00210C38()
 
 INCLUDE_ASM("sound/bxaudio", func_00211098__8cBXAudio);
 #ifdef SKIP_ASM
-// 97.8%, see doc/problematic_functions.md
+// 97.9%, see doc/problematic_functions.md
 extern const char* D_00343080; // paths of sound .INF files
 extern const char* D_00343084;
 
