@@ -56,6 +56,14 @@ struct tAIUnknown37B390 {
     /* 0xB */ unsigned int View : 8;
 };
 
+// Where the variants of a record are in D_0032F468, and the riders of its parts (unnamed). Size 0xA.
+struct tAIUnknown3CC028 {
+    /* 0x0 */ signed char Riders[6];
+    /* 0x6 */ short First;
+    /* 0x8 */ short Count;
+};
+extern tAIUnknown3CC028 D_003CC028[];
+
 // The object at 0x32ECF0 that picks the records of a race's opening (unnamed). Size 0xD0.
 class cAIUnknown32ECF0 {
 public:

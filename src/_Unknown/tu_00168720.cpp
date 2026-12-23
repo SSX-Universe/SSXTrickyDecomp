@@ -14,13 +14,6 @@ struct tRiderOption {
     /* 0x0C */ int Unknown0C;
 };
 
-// Where the variants of a record are in D_0032F468, and the riders of its parts (unnamed). Size 0xA.
-struct tAIUnknown3CC028 {
-    /* 0x0 */ signed char Riders[6];
-    /* 0x6 */ short First;
-    /* 0x8 */ short Count;
-};
-extern tAIUnknown3CC028 D_003CC028[];
 extern short D_0032F468[][6];
 
 // The animations of a part (unnamed). Size 0x8.
