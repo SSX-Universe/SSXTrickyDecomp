@@ -774,6 +774,7 @@ public:
     int func_00110F28(int arg);
     void func_001117F0();
     bool func_001148D0();
+    int getNumBoarders() const { return Unknown88; } // descriptive name; inline in the HUD's loop over the riders
 
     // How many riders there are (SSX 3's inline; its NumberOfRidersAllocated).
     int getNumRiders() const { return Unknown88; }

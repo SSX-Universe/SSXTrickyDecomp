@@ -93,6 +93,8 @@ public:
     cAIPath* func_00197EF8(int index);
     int func_00198688(cEventPath* record);
     int func_001986D8(cAIPath* record);
+    // Descriptive name; the HUD's loop over the paths only compiles to the retail code through an inline accessor.
+    int getNumTrackPaths() const { return NumTrackPaths; }
 
     /* 0x00 */ int NumAIPaths;
     /* 0x04 */ cAIPath* AIPaths;

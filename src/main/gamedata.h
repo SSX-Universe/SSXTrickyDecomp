@@ -217,6 +217,10 @@ public:
 // values after them from one base.
 class tAIUnknownRoster {
 public:
+    // Descriptive names; inline in the HUD's constructor.
+    int getCourse() const { return Unknown31C; }
+    int getMode() const { return Unknown320; }
+
     /* 0x000 */ int Count; // the number of entries
     /* 0x004 */ tAIUnknownEntry Entries[6];
     /* 0x31C */ int Unknown31C; // an index into D_00332F28
@@ -351,6 +355,8 @@ struct tAIUnknown3264 {
 
 class tAIUnknownTable {
 public:
+    tAIUnknownRoster& getRoster() { return Roster; } // descriptive name; inline in the HUD's constructor
+
     void func_00161840();
     int func_00161928();
     void func_00163980();
