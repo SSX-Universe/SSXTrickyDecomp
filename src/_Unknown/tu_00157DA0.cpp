@@ -20,6 +20,8 @@ int bxStringHash(char* name);
 
 #endif
 
+#include "_Unknown/tu_00157DA0_data.inc"
+
 INCLUDE_ASM("_Unknown/tu_00157DA0", __12tAnimMemBank);
 #ifdef SKIP_ASM
 tAnimMemBank::tAnimMemBank()

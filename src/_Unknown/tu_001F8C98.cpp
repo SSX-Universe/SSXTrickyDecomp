@@ -1,4 +1,10 @@
 #include "common.h"
+
+// A texture file and the flags it is loaded with.
+struct tUnknown33F3B8 {
+    const char* Path;
+    int Flags;
+};
 #ifdef SKIP_ASM
 #include "_Unknown/tu_001F8C98.h"
 #include "bx/appman.h"
@@ -8,11 +14,6 @@
 #include "realstream.h"
 #include "render/ps2graphicsman.h"
 
-// A texture file and the flags it is loaded with.
-struct tUnknown33F3B8 {
-    const char* Path;
-    int Flags;
-};
 // A picture and the name of its shape.
 struct tUnknown340A20 {
     int Index;
@@ -25,6 +26,8 @@ static tOverlayRecord D_003D2060; // the picture a negative index gives
 void func_001F9CA0(void* pictures, int file, int async);
 int func_001F9D28(void* pictures);
 #endif
+
+#include "_Unknown/tu_001F8C98_data.inc"
 
 INCLUDE_ASM("_Unknown/tu_001F8C98", func_001F8C98__14cUnknown1F8C98Pv);
 #ifdef SKIP_ASM
