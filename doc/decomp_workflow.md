@@ -125,7 +125,9 @@ calls break (one rename cost `sound/musicsys` a match). Keep the symbol and decl
 - `operator delete` was inline in a header of the original: retail has a copy of it among the inline copies of many
   files. A unit that lacks only that copy (`inline_copies.py`: "retail has func_X, ours doesn't write it", with X the
   pool-or-REAL free) includes `include/gamedelete.h` under `SKIP_ASM`, directly after `common.h`, so the copy is written
-  where retail has it. One missing copy keeps every copy of the unit from counting.
+  where retail has it. One missing copy keeps every copy of the unit from counting. `include/gamevecdelete.h` does the
+  same for the array form, `operator delete[]`, which has the same code (a unit with `delete[]` calls and one copy, or with
+  two copies in a row).
 
 ## Budgets and partials
 
