@@ -62,6 +62,18 @@ struct tBoarderValue : t3vect {
 // RTTI base is cReplayRecordHeader, whose members are listed here until that class is declared. 0x460 bytes:
 // the rider's own members start at 0x470. The members keep the names of their offset in the rider (the offset
 // comment is the one in the state), as the units that read them through a cBoarder do.
+// The rider's motion state (SSX 3's name for the type and its values; the numbers are those of cBoarderHandler's motion
+// classes). Retail moves loads of it above stores to int members, which our compiler only does for an enum.
+enum eMotionState {
+    MS_None = 0, // descriptive name
+    MS_Air = 1,
+    MS_Ground = 2,
+    MS_Railslide = 3,
+    MS_Static = 4,
+    MS_Wipeout = 5,
+    MS_WipeoutRecover = 6, // descriptive name, from cWipeOutRecoverMotion
+};
+
 class cBoarderState {
 public:
     cBoarderState();
@@ -162,7 +174,7 @@ public:
     /* 0x408 */ int Unknown418;
     /* 0x40C */ int Unknown41C;
     /* 0x410 */ int Unknown420;
-    /* 0x414 */ int Unknown424;
+    /* 0x414 */ eMotionState Unknown424; // the evidence for the enum is cComputer::func_00139AB8 (0x139C20-0x139C30)
     /* 0x418 */ int Unknown428;
     // Descriptive name. An inline, as retail compares Unknown424 with two numbers one after the other
     // (func_00177078), which GCC makes a range test for the member itself.

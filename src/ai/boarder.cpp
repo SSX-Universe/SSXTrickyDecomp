@@ -931,7 +931,7 @@ void cBoarderHandler::func_0011C648(int state)
     if (state != Unknown424) {
         func_0011C6B0(state);
         int previous = Unknown424;
-        Unknown424 = state;
+        Unknown424 = static_cast<eMotionState>(state);
         func_0011C710(previous);
     }
 }

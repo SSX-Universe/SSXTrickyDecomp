@@ -525,7 +525,6 @@ int cComputer::func_00139A30()
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00139AB8__9cComputer);
 #ifdef SKIP_ASM
-// 98.6%, see doc/problematic_functions.md
 // Whether the rider has been stuck, or going the wrong way, for long enough to be put back on the course.
 bool cComputer::func_00139AB8()
 {
@@ -536,10 +535,10 @@ bool cComputer::func_00139AB8()
         Unknown898 = 0;
     }
     bool wrong = Unknown898 > 60;
-    if (Unknown424 == 5) {
+    if (Unknown424 == MS_Wipeout) {
         wrong = false;
         Unknown894++;
-    } else if (Unknown424 == 3 && Unknown898 > 0) {
+    } else if (Unknown424 == MS_Railslide && Unknown898 > 0) {
         return true;
     } else if (D_0032DE8C == 0) {
         if (Unknown348 < 1500.0f) {
@@ -547,13 +546,12 @@ bool cComputer::func_00139AB8()
         } else {
             Unknown894++;
         }
-    } else if (Unknown424 == 1 || Unknown424 == 6 || Unknown348 < 1000.0f) {
+    } else if (Unknown424 == MS_Air || Unknown424 == MS_WipeoutRecover || Unknown348 < 1000.0f) {
         wrong = false;
-        if (Unknown424 == 1 && Unknown57B0.Unknown4C > 30.0f) {
-            Unknown894 = 0;
+        Unknown894 = 0;
+        if (Unknown424 == MS_Air && Unknown57B0.Unknown4C > 30.0f) {
             return true;
         }
-        Unknown894 = 0;
     } else {
         Unknown894++;
     }
