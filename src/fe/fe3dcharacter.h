@@ -12,6 +12,13 @@ class tAIUnknownEntry;
 // 28 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders. Inline
 // functions have out-of-line copies in the unit (`#pragma implementation` in its .cpp).
 
+// Which rider a character shows: an index into the rider table (0x331EA8, twelve entries). It has to be an enum:
+// func_00266208 keeps it in a register across stores to int members, which the compiler only does for a type of its own.
+// Descriptive name: the real one isn't known.
+enum tFE3DCharacterRider {
+    FE3D_CHARACTER_RIDER_COUNT = 12 // descriptive
+};
+
 // A menu light rig: an ambient colour and three coloured directional lights, whose directions are worked out from
 // the angles in degrees. func_002673F8 and func_00267508 fill in two rigs and func_00267670 blends them. The member
 // names are descriptive.
@@ -33,6 +40,11 @@ public:
     virtual void unknownSlot12();
 
     void func_00266190(int value);
+    void func_00266208();
+    void func_00266320();
+    void func_00266390();
+    void func_002670A0();
+    void func_002670E8();
     void func_002661E8(char value);
     void func_002661F0();
     int func_002663E8();
@@ -58,7 +70,7 @@ public:
     /* 0xA4 */ int Unknown0A4;
     /* 0xA8 */ tAIUnknownEntry* Unknown0A8; // what the boarder is loaded with
     /* 0xAC */ cBoarder* Unknown0AC;
-    /* 0xB0 */ int Unknown0B0;
+    /* 0xB0 */ tFE3DCharacterRider Unknown0B0; // the rider
     /* 0xB4 */ int Unknown0B4; // a handle, -1 when none
     /* 0xB8 */ int Unknown0B8;
     /* 0xC0 */ tFE3DCharacterLights Lights;

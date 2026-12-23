@@ -162,6 +162,8 @@ struct tFE3DUnknown70 {
 
 // The front end's 3D module. Allocated by cApplication::CreateModule (func_00263280 is its constructor, with a
 // flag). Size 0x128 or more.
+class cAsyncBdrLoad;
+
 class cFE3D : public cGameModule {
 public:
     cFE3D();
@@ -174,6 +176,7 @@ public:
     virtual void unknownSlot5();
     virtual int unknownSlot6();
 
+    char func_00265758();
     void func_00263670(char value);
     void func_002657A8();
     int func_00265870();
@@ -203,7 +206,7 @@ public:
     /* 0x0C */ void* Unknown0C;
     /* 0x10 */ void* Unknown10;
     /* 0x14 */ void* Unknown14;
-    /* 0x18 */ void* Unknown18;
+    /* 0x18 */ cAsyncBdrLoad* Unknown18;
     /* 0x1C */ void* Unknown1C;
     /* 0x20 */ cFE3DCharacter* Unknown20[12];
     /* 0x50 */ cFE3DCameraCombined* Unknown50;

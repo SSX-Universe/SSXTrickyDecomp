@@ -9,6 +9,10 @@
 #include "fe/fe3dstates_title.h"
 #include "realmem.h"
 #include "ai/animbank.h"
+#ifdef SKIP_ASM
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
+#endif
 
 extern int D_0032E5F0;
 
@@ -26,19 +30,6 @@ extern char D_003470B8[];
 extern unsigned char D_003471F8;
 extern unsigned char D_00347200;
 int bxStringHash(char* name);
-extern float D_003D2DF8[];
-extern float D_003D2E08[];
-extern float D_003D2E18[];
-struct tFE3DUnknown3D2E28 {
-    int Unknown00;
-    float Unknown04;
-    float Unknown08;
-    float Unknown0C;
-    float Unknown10;
-    float Unknown14;
-    float Unknown18;
-};
-extern tFE3DUnknown3D2E28 D_003D2E28;
 cListNode* func_0026FE50(cList* list, unsigned int hash);
 int func_0026CEF8(tFE3DUnknown74* record);
 
@@ -343,9 +334,9 @@ INCLUDE_ASM("fe/fe3dscene", unknownSlot6__5cFE3D);
 
 INCLUDE_ASM("fe/fe3dscene", unknownSlot5__5cFE3D);
 
-INCLUDE_ASM("fe/fe3dscene", func_00265758__Fv);
+INCLUDE_ASM("fe/fe3dscene", func_00265758__5cFE3D);
 #ifdef SKIP_ASM
-char func_00265758()
+char cFE3D::func_00265758()
 {
     char result = D_00347200 + D_003471F8 * 2;
     D_00347200 ^= 1;
@@ -434,29 +425,7 @@ int cFE3D::func_00265AF8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", func_00265B10__Fv);
-#ifdef SKIP_ASM
-// 62.5%, see doc/problematic_functions.md
-void func_00265B10()
-{
-    D_003D2DF8[0] = 1.0f;
-    D_003D2DF8[1] = 0.9645f;
-    D_003D2DF8[2] = 0.0f;
-    D_003D2E08[0] = 1.0f;
-    D_003D2E08[1] = 0.4746f;
-    D_003D2E08[2] = 0.0f;
-    D_003D2E18[0] = 1.0f;
-    D_003D2E18[1] = 0.0758f;
-    D_003D2E18[2] = 0.002f;
-    D_003D2E28.Unknown00 = -1;
-    D_003D2E28.Unknown04 = 1.0f;
-    D_003D2E28.Unknown08 = 1.0f;
-    D_003D2E28.Unknown0C = 0.0f;
-    D_003D2E28.Unknown10 = 0.0f;
-    D_003D2E28.Unknown14 = 1.0f;
-    D_003D2E28.Unknown18 = 1.0f;
-}
-#endif
+INCLUDE_ASM("fe/fe3dscene", _GLOBAL_$I$_$_10cFE3DScene);
 
 INCLUDE_ASM("fe/fe3dscene", func_00265BB8__14tFE3DUnknown74);
 #ifdef SKIP_ASM
@@ -497,19 +466,17 @@ void cFE3D::func_00265BF8(int value)
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C00__5cFE3Di);
 #ifdef SKIP_ASM
-// 95.0%, see doc/problematic_functions.md
 char cFE3D::func_00265C00(int index)
 {
-    return Unknown7C[index].Unknown0;
+    return (index + Unknown7C)->Unknown0;
 }
 #endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C10__5cFE3Dic);
 #ifdef SKIP_ASM
-// 95.0%, see doc/problematic_functions.md
 void cFE3D::func_00265C10(int index, char value)
 {
-    Unknown7C[index].Unknown0 = value;
+    (index + Unknown7C)->Unknown0 = value;
 }
 #endif
 
