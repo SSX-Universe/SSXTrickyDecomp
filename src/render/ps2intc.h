@@ -22,7 +22,10 @@ public:
     } Unknown0C[3];
 };
 
-int func_001C0C70(int cause); // the VIF1 interrupt handler (hand-written)
+int func_001C0C70(int cause); // the VIF1 interrupt handler (SSX 3's vif1IntcHandler)
+// Save and restore the 32 FPU registers around it (SSX 3's saveRegisters and restoreRegisters).
+void func_001C09D0(unsigned long* registers);
+void func_001C0B60(const unsigned long* registers);
 
 extern cPS2IntC D_0033D7B0;
 

@@ -1,4 +1,8 @@
 address	name	unit	hand-written part	signs	checked by
+00182170	callWithFpuSaved__FiPvT1	bx/ps2main	the two register blocks, sync and ei	$f0 to $f31 saved to the frame and loaded back one after the other through $2 with no scheduling; ei; the prologue, the call and the return are compiled code	w05
+001C09D0	func_001C09D0__FPUl	_Unknown/tu_001C08A8	the whole function but its return	mfc1, nop and sd of $f0 to $f31 one after the other through $2 with no scheduling; starts with daddu $2, $0, $0, whose result nothing reads	w05
+001C0B60	func_001C0B60__FPCUl	_Unknown/tu_001C08A8	the whole function but its return	ld and mtc1 of $f0 to $f31 one after the other through $2 with no scheduling; starts with daddu $2, $0, $0, whose result nothing reads	w05
+001C0C70	func_001C0C70__Fi	_Unknown/tu_001C08A8	sync and ei at the end	ei, which the compiler doesn't generate; the rest is compiled code	w05
 002C2660	func_002C2660	shape/cmn/shplongname	the whole function	still asm; nop in the delay slot of jr after a load the compiler would put there; the next function starts right after it, off the 8-byte boundary every compiled function has	w15
 002C266C	SHAPE_pointer__FPvi	shape/cmn/shpsubs	the whole function	still asm; starts off the 8-byte boundary; the assembler bgeu macro (sltu into $1); $9 and $11 used while $2, $3 and $6-$8 stay free	w15
 002C2694	SHAPE_name	shape/cmn/shpsubs	the whole function	still asm; the assembler bgeu macro (sltu into $1); the unaligned store swr before swl; $9 and $11 used while $2, $3, $7 and $8 stay free	w15

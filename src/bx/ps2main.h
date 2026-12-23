@@ -42,7 +42,7 @@ void bxInit();
 // Sets up the engine and creates the execution manager.
 cExecutionMan* bxInitExecution();
 
-// The interrupt handler that calls its argument with the FPU registers saved (still asm).
+// The interrupt handler that calls its argument with the FPU registers saved.
 int callWithFpuSaved(int cause, void* arg, void* addr);
 
 // The PS2 execution manager. It runs a timer thread, signalled from an interrupt handler on every vblank.  Size 0x4030.
