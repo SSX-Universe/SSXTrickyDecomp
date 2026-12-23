@@ -80,10 +80,10 @@ INCLUDE_ASM("_Unknown/tu_00150E38", func_0011A798__7cPlayeriRC8t4VectorT2);
 void cPlayer::func_0011A798(int arg, const t4Vector& a, const t4Vector& b)
 {
     Boarder->cBoarder::func_0011A798();
-    cReplay* replay = D_00337C58->Unknown730->Unknown40;
-    if (!replay || !replay->isPlayback()) {
-        Unknown874->func_00150A80(a, b);
+    if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->isPlayback()) {
+        return;
     }
+    Unknown874->func_00150A80(a, b);
 }
 #endif
 

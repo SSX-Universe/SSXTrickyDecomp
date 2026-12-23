@@ -15,7 +15,7 @@ extern tRiderOption D_003CD0E0[12][7];
 extern int D_003CD620[12][12];
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00168720);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00168720__18cAIUnknown32ECF0iiii);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_001687F0);
 
@@ -27,7 +27,7 @@ INCLUDE_ASM("_Unknown/tu_00168720", func_00168A18);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00168B80);
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00168B88);
+INCLUDE_ASM("_Unknown/tu_00168720", func_00168B88__18cAIUnknown32ECF0P16tAIUnknownRoster);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_001691F0);
 
@@ -114,9 +114,9 @@ INCLUDE_ASM("_Unknown/tu_00168720", func_0016A978);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016A998);
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016A9D8);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016A9D8__15tAIUnknownTableP19tAIUnknownTableSlotP15tAIUnknownEntry);
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016AE68);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016AE68__15tAIUnknownTableP16tAIUnknown331EA8iP15tAIUnknownEntry);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B1D0__15tAIUnknownTableii);
 #ifdef SKIP_ASM
@@ -158,7 +158,7 @@ int tAIUnknownTable::func_0016B270(int rider, int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016B298);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016B298__15tAIUnknownTablePUcPCUc);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B330);
 

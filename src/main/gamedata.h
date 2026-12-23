@@ -8,7 +8,8 @@
 // An entry of the roster: 0x84 bytes at 0x27E0.
 class tAIUnknownEntry {
 public:
-    /* 0x00 */ char Unknown00[0x12];
+    /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
+    /* 0x04 */ char Name[0xE]; // descriptive name
     /* 0x12 */ unsigned char Unknown12;
     /* 0x13 */ char Unknown13[7];
     /* 0x1A */ unsigned char Unknown1A;
@@ -43,7 +44,7 @@ public:
     /* 0x00 */ int Unknown00;
     /* 0x04 */ const char* Unknown04; // the rider's name
     /* 0x08 */ const char* Prefix;
-    /* 0x0C */ char Unknown0C[0x10];
+    /* 0x0C */ unsigned char Unknown0C[0x10]; // averaged into the four stats (func_0016B298)
     /* 0x1C */ unsigned char StatScale[4];
     /* 0x20 */ char Unknown20[8];
     /* 0x28 */ int Unknown28;
@@ -83,113 +84,6 @@ public:
     /* 0xE0 */ tAIUnknownCoursePart C;
 };
 
-// The front end's option values at 0x8 of the table (the saved block is these 0x27D4 bytes, up to the
-// roster); the offsets are those the retail code uses from the base D_0032B390 + 8. The options screen
-// reads them through widgets.
-class tAIUnknownOptions {
-public:
-    /* 0x0000 */ char Unknown0000[8];
-    /* 0x0008 */ tAIUnknownRecord14 Records[12]; // at 0x10 of the table
-    /* 0x00F8 */ char Unknown00F8[0x1530];
-    /* 0x1628 */ char PlayerNames[4][10];
-    /* 0x1650 */ float Unknown1650;
-    /* 0x1654 */ float Unknown1654;
-    /* 0x1658 */ float Unknown1658;
-    /* 0x165C */ float Unknown165C;
-    /* 0x1660 */ float Unknown1660;
-    /* 0x1664 */ float Unknown1664;
-    /* 0x1668 */ int Unknown1668;
-    /* 0x166C */ int Unknown166C;
-    /* 0x1670 */ int Unknown1670;
-    /* 0x1674 */ int Unknown1674;
-    /* 0x1678 */ int Unknown1678;
-    /* 0x167C */ int Unknown167C;
-    /* 0x1680 */ int Unknown1680;
-    /* 0x1684 */ int Unknown1684;
-    /* 0x1688 */ int Unknown1688;
-    /* 0x168C */ char Unknown168C[0x10];
-    /* 0x169C */ int Unknown169C;
-    /* 0x16A0 */ char Unknown16A0[8];
-    /* 0x16A8 */ int Unknown16A8;
-    /* 0x16AC */ char Unknown16AC[4];
-    /* 0x16B0 */ int Unknown16B0;
-    /* 0x16B4 */ int Unknown16B4;
-    /* 0x16B8 */ char Unknown16B8[4];
-    /* 0x16BC */ tAIUnknownRecord150 Unknown16BC[13]; // table + 0x16C4
-    /* 0x27CC */ int Unknown27CC; // set to the result of func_002CE04C over the block (a checksum); table + 0x27D4
-    /* 0x27D0 */ int Unknown27D0; // 0x12300003 when saved
-};
-
-// The array at 0x320C of the table: the rest of the table is unknown.
-class tAIUnknownRoster;
-class tAIUnknownTableSlot;
-
-class tAIUnknown320C {
-public:
-    void func_0016BCA0();
-    void func_0016BCA8();
-    void func_0016C328();
-    int func_0016C3B0();
-    void func_0016D0A8();
-    bool func_0016D0B0();
-    void func_0016D1F8(int amount);
-    void func_0016D300();
-    bool func_0016BBD0();
-    bool func_0016BC30();
-    bool func_0016BC40();
-    void func_0016BC50();
-
-    /* 0x00 */ char Unknown00[8];
-    /* 0x08 */ tAIUnknownRoster* Roster;
-    /* 0x0C */ char Unknown0C[4];
-    /* 0x10 */ tAIUnknownTableSlot* Slot;
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ float Unknown18;
-    /* 0x1C */ int Values[12];
-};
-
-// The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
-// values after them from one base.
-// An entry of the roster's array at 0x33C (0x64 bytes).
-struct tAIUnknownRosterMode {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ char Unknown04[0x60];
-};
-
-class tAIUnknownRoster {
-public:
-    /* 0x000 */ int Count; // the number of entries
-    /* 0x004 */ tAIUnknownEntry Entries[6];
-    /* 0x31C */ int Unknown31C; // an index into D_00332F28
-    /* 0x320 */ int Unknown320; // a mode (3 and 5 read D_00332F28)
-    /* 0x324 */ int Unknown324; // a random seed (BXrand)
-    /* 0x328 */ char Unknown328[4];
-    /* 0x32C */ int Unknown32C;
-    /* 0x330 */ unsigned short Unknown330;
-    /* 0x332 */ char Unknown332[0xA];
-    /* 0x33C */ tAIUnknownRosterMode Unknown33C[15]; // per animation mode of tRaceLoadList
-    /* 0x918 */ int Unknown918; // the index of a rider
-    /* 0x91C */ char Unknown91C[4];
-};
-
-// What a slot's pointer at 0x14 leads to: five words, the bits of two of them are tested by index.
-class tAIUnknownSlotInfo {
-public:
-    int func_00163F08();
-    int func_00163B10(int bit);
-    int func_00164258(int bit);
-    int func_00164020(int count);
-    int func_00164178(int count);
-    int func_00164060();
-    int func_001641F8();
-
-    /* 0x00 */ int Unknown00; // an index into the array at 0x10 of the table and into D_00332148
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10;
-};
-
 // A byte per index in the table a slot's pointer at 0x18 leads to.
 class tAIUnknownExtraEntry {
 public:
@@ -224,19 +118,129 @@ public:
     /* 0x164 */ tSlotValue Values[12];
 };
 
+// The front end's option values at 0x8 of the table (the saved block is these 0x27D4 bytes, up to the
+// roster); the offsets are those the retail code uses from the base D_0032B390 + 8. The options screen
+// reads them through widgets.
+class tAIUnknownOptions {
+public:
+    /* 0x0000 */ int Unknown0000;
+    /* 0x0004 */ int Unknown0004;
+    /* 0x0008 */ tAIUnknownRecord14 Records[12]; // at 0x10 of the table
+    /* 0x00F8 */ tAIUnknownSlotExtra Unknown00F8[12];
+    /* 0x1628 */ char PlayerNames[4][10];
+    /* 0x1650 */ float Unknown1650;
+    /* 0x1654 */ float Unknown1654;
+    /* 0x1658 */ float Unknown1658;
+    /* 0x165C */ float Unknown165C;
+    /* 0x1660 */ float Unknown1660;
+    /* 0x1664 */ float Unknown1664;
+    /* 0x1668 */ int Unknown1668;
+    /* 0x166C */ int Unknown166C;
+    /* 0x1670 */ int Unknown1670;
+    /* 0x1674 */ int Unknown1674;
+    /* 0x1678 */ int Unknown1678;
+    /* 0x167C */ int Unknown167C;
+    /* 0x1680 */ int Unknown1680;
+    /* 0x1684 */ int Unknown1684; // the first of four, one per player (copied to the player's slot)
+    /* 0x1688 */ int Unknown1688;
+    /* 0x168C */ int Unknown168C[2];
+    /* 0x1694 */ char Unknown1694[8];
+    /* 0x169C */ int Unknown169C;
+    /* 0x16A0 */ char Unknown16A0[8];
+    /* 0x16A8 */ int Unknown16A8;
+    /* 0x16AC */ char Unknown16AC[4];
+    /* 0x16B0 */ int Unknown16B0;
+    /* 0x16B4 */ int Unknown16B4;
+    /* 0x16B8 */ char Unknown16B8[4];
+    /* 0x16BC */ tAIUnknownRecord150 Unknown16BC[13]; // table + 0x16C4
+    /* 0x27CC */ int Unknown27CC; // set to the result of func_002CE04C over the block (a checksum); table + 0x27D4
+    /* 0x27D0 */ int Unknown27D0; // 0x12300003 when saved
+};
+
+// The array at 0x320C of the table: the rest of the table is unknown.
+class tAIUnknownRoster;
+class tAIUnknownTableSlot;
+
+class tAIUnknown320C {
+public:
+    void func_0016BBA0(tAIUnknownTableSlot* slot);
+    void func_0016BCA0();
+    void func_0016BCA8();
+    void func_0016C328();
+    int func_0016C3B0();
+    void func_0016D0A8();
+    bool func_0016D0B0();
+    void func_0016D1F8(int amount);
+    void func_0016D300();
+    bool func_0016BBD0();
+    bool func_0016BC30();
+    bool func_0016BC40();
+    void func_0016BC50();
+
+    /* 0x00 */ char Unknown00[8];
+    /* 0x08 */ tAIUnknownRoster* Roster;
+    /* 0x0C */ char Unknown0C[4];
+    /* 0x10 */ tAIUnknownTableSlot* Slot;
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ float Unknown18;
+    /* 0x1C */ int Values[12];
+};
+
+// An entry of the roster's array at 0x33C (0x64 bytes).
+struct tAIUnknownRosterMode {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ char Unknown04[0x60];
+};
+
+// The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
+// values after them from one base.
+class tAIUnknownRoster {
+public:
+    /* 0x000 */ int Count; // the number of entries
+    /* 0x004 */ tAIUnknownEntry Entries[6];
+    /* 0x31C */ int Unknown31C; // an index into D_00332F28
+    /* 0x320 */ int Unknown320; // a mode (3 and 5 read D_00332F28)
+    /* 0x324 */ int Unknown324; // a random seed (BXrand)
+    /* 0x328 */ int Unknown328; // another
+    /* 0x32C */ int Unknown32C;
+    /* 0x330 */ int Unknown330;
+    /* 0x334 */ char Unknown334[8];
+    /* 0x33C */ tAIUnknownRosterMode Unknown33C[15]; // per animation mode of tRaceLoadList
+    /* 0x918 */ int Unknown918; // the index of a rider
+    /* 0x91C */ char Unknown91C[4];
+};
+
+// What a slot's pointer at 0x14 leads to: five words, the bits of two of them are tested by index.
+class tAIUnknownSlotInfo {
+public:
+    int func_00163F08();
+    int func_00163B10(int bit);
+    int func_00164258(int bit);
+    int func_00164020(int count);
+    int func_00164178(int count);
+    int func_00164060();
+    int func_001641F8();
+
+    /* 0x00 */ int Unknown00; // an index into the array at 0x10 of the table and into D_00332148
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int Unknown10;
+};
+
 // One of the four slots at 0x30FC (0x44 bytes each).
 class tAIUnknownTableSlot {
 public:
     /* 0x00 */ char Id; // -1: the slot is free
-    /* 0x01 */ char Unknown01[7];
+    /* 0x01 */ char Unknown01[3];
+    /* 0x04 */ int Unknown04;
     /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
+    /* 0x0C */ char* Name; // descriptive name
     /* 0x10 */ int Unknown10;
     /* 0x14 */ tAIUnknownSlotInfo* Unknown14;
     /* 0x18 */ tAIUnknownSlotExtra* Unknown18;
     /* 0x1C */ tAIUnknownRecord14 Unknown1C;
-    /* 0x30 */ int Unknown30;
-    /* 0x34 */ char Unknown34[0x10];
+    /* 0x30 */ tAIUnknownRecord14 Unknown30;
 };
 
 // descriptive name
@@ -244,7 +248,7 @@ struct tBoardInfo {
     /* 0x00 */ const char* Unknown00; // the board's name
     /* 0x04 */ char Unknown04[4];
     /* 0x08 */ int Unknown08;
-    /* 0x0C */ char Unknown0C[4];
+    /* 0x0C */ int Unknown0C;
     /* 0x10 */ unsigned char Bonuses[4];
 };
 
@@ -268,8 +272,13 @@ int func_00164110(int count);
 class tAIUnknownTable {
 public:
     void func_00161840();
-    void func_00161928();
+    int func_00161928();
     void func_00163980();
+    char* func_00164968(int id, const char* name);
+    void func_00165688();
+    void func_0016A9D8(tAIUnknownTableSlot* slot, tAIUnknownEntry* entry);
+    void func_0016AE68(tAIUnknown331EA8* record, int arg, tAIUnknownEntry* entry);
+    void func_0016B298(unsigned char* out, const unsigned char* values);
     void func_001637F8();
     void func_00163AB0();
     int func_00166550(int id);
@@ -316,7 +325,7 @@ public:
     int* func_00163F50(int id);
     tAIUnknownSlotExtra* func_00163FE8(int id);
     int func_00164368(int id);
-    int func_00164918(int id);
+    char* func_00164918(int id); // the name in the slot of id
     int func_00164DC0(int id);
     int func_00164E40(int id);
     int func_00164EC0(int id);
@@ -390,5 +399,13 @@ public:
     /* 0x38D0 */ int MinStats[4][4];
 };
 extern tAIUnknownTable D_0032B390;
+
+// The object at 0x32ECF0 the race setup hands the roster to (unnamed).
+class cAIUnknown32ECF0 {
+public:
+    void func_00168720(int course, int event, int mode, int arg);
+    void func_00168B88(tAIUnknownRoster* roster);
+};
+extern cAIUnknown32ECF0 D_0032ECF0;
 
 #endif /* MAIN_GAMEDATA_H */
