@@ -510,11 +510,6 @@ INCLUDE_ASM("_Unknown/tu_0017B748", _$_12cApplication);
 INCLUDE_ASM("_Unknown/tu_0017B748", _$_14cUnknown1CAEF8);
 
 INCLUDE_ASM("_Unknown/tu_0017B748", _$_7cAppMan);
-#ifdef SKIP_ASM
-cAppMan::~cAppMan()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_0017B748", __tf7cAppMan);
 
