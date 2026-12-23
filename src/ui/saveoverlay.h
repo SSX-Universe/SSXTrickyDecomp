@@ -149,10 +149,10 @@ public:
 // The screen that offers the next event. The backdrop is at 0x478.
 class cSelectNextEventOverlay : public cSaveOverlay {
 public:
-    cSelectNextEventOverlay() { Unknown464 = 0; }
+    cSelectNextEventOverlay() { Unknown464 = false; }
     virtual ~cSelectNextEventOverlay() {}
     virtual cSelectNextEventOverlay* func_001C01B8() { return this; }
-    void func_001BDA30(int value) { Unknown464 = value; }
+    void func_001BDA30(bool value) { Unknown464 = value; }
     virtual void func_001C0050(int arg);
     virtual void func_001A88F8();
     virtual void func_001C0058();
@@ -161,7 +161,7 @@ public:
     /* 0x438 */ const unsigned short* Unknown438[5]; // the texts of the lines
     /* 0x44C */ bool Unknown44C[5]; // nonzero: the line can be chosen
     /* 0x460 */ int Unknown460; // the selected line (0-4)
-    /* 0x464 */ int Unknown464;
+    /* 0x464 */ bool Unknown464;
     /* 0x468 */ float Unknown468;
     /* 0x46C */ float Unknown46C;
     /* 0x470 */ float Unknown470;
@@ -178,10 +178,10 @@ extern int D_0033D6B0[4]; // pictures
 // function at 0x1BE088, which calls cSaveOverlay's). The backdrop is at 0x570.
 class cSelectNextVenueOverlay : public cSaveOverlay {
 public:
-    cSelectNextVenueOverlay() { Unknown55C = 0; }
+    cSelectNextVenueOverlay() { Unknown55C = false; }
     virtual ~cSelectNextVenueOverlay() {}
     virtual cSelectNextVenueOverlay* func_001C01B0() { return this; }
-    void func_001BDD88(int value) { Unknown55C = value; }
+    void func_001BDD88(bool value) { Unknown55C = value; }
     virtual void func_001C0050(int arg);
     virtual void func_001A88F8();
     virtual void func_001C0058();
@@ -196,7 +196,7 @@ public:
     /* 0x4EC */ int Unknown4EC[13]; // the picture of each venue
     /* 0x520 */ char Unknown520[0x38];
     /* 0x558 */ int Unknown558; // the selected line
-    /* 0x55C */ int Unknown55C;
+    /* 0x55C */ bool Unknown55C;
     /* 0x560 */ float Unknown560;
     /* 0x564 */ float Unknown564;
     /* 0x568 */ char Unknown568[8];

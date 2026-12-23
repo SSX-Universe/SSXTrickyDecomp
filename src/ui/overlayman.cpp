@@ -20,6 +20,8 @@
 #include "fe/fe3dwidgets.h"
 #include "ui/resultsoverlay.h"
 #include "ui/replayoverlay.h"
+#include "ui/hudoverlay.h"
+#include "_Unknown/tu_001F8C98.h"
 #include "ui/overlayman_callees.h"
 #include "render/font.h"
 #include "util/menu.h"
@@ -167,6 +169,57 @@ void func_001A6D38(const char* text, float x, float y, float width, float scale,
 #endif
 
 INCLUDE_ASM("ui/overlayman", __11cOverlayMani);
+#ifdef SKIP_ASM
+// Makes the 19 overlays and loads the race's textures; mode 6 has a file of its own.
+cOverlayMan::cOverlayMan(int bucket)
+    : cBxObjNode(bucket)
+{
+    Items[0] = new ("Overlays", 0) cHUDOverlay;
+    Items[0]->func_001C0128(false, false);
+    Items[1] = new ("Overlays", 0) cRaceResultsOverlay;
+    Items[1]->func_001C0128(true, false);
+    Items[2] = new ("Overlays", 0) cHiScoreRecordOverlay;
+    Items[2]->func_001C0128(true, false);
+    Items[3] = new ("Overlays", 0) cNextRaceOverlay;
+    Items[3]->func_001C0128(false, false);
+    Items[4] = new ("Overlays", 0) cCountdownOverlay;
+    Items[4]->func_001C0128(false, false);
+    Items[5] = new ("Overlays", 0) cReplayControlOverlay;
+    Items[5]->func_001C0128(false, false);
+    Items[6] = new ("Overlays", 0) cPauseMenuOverlay;
+    Items[6]->func_001C0128(true, true);
+    Items[7] = new ("Overlays", 0) cPopFinishOverlay;
+    Items[7]->func_001C0128(false, false);
+    Items[8] = new ("Overlays", 0) cPopAsyncLoadOverlay;
+    Items[8]->func_001C0128(false, false);
+    Items[9] = new ("Overlays", 0) cReplayOverlay;
+    Items[9]->func_001C0128(false, true);
+    Items[10] = new ("Overlays", 0) cLessonOverlay;
+    Items[10]->func_001C0128(true, false);
+    Items[11] = new ("Overlays", 0) cViewHiScoresOverlay;
+    Items[11]->func_001C0128(true, false);
+    Items[12] = new ("Overlays", 0) cBlackFadeOverlay;
+    Items[12]->func_001C0128(false, false);
+    Items[13] = new ("Overlays", 0) cUnlockedOverlay;
+    Items[13]->func_001C0128(true, false);
+    Items[14] = new ("Overlays", 0) cLessonControllerOverlay;
+    Items[14]->func_001C0128(false, false);
+    Items[15] = new ("Overlays", 0) cPointDistributionOverlay;
+    Items[15]->func_001C0128(true, false);
+    Items[16] = new ("Overlays", 0) cSelectNextVenueOverlay;
+    Items[16]->func_001C0128(true, false);
+    Items[17] = new ("Overlays", 0) cSelectNextEventOverlay;
+    Items[17]->func_001C0128(true, false);
+    Items[18] = new ("Overlays", 0) cHelpRaceOverlay;
+    Items[18]->func_001C0128(false, false);
+    D_00337C58->Unknown728->func_001F4440();
+    if (D_0032B390.Roster.Unknown320 == 6) {
+        D_00337C58->Unknown728->func_001F99F8(0x2CA, 0);
+    } else {
+        D_00337C58->Unknown728->func_001F99F8(0x2CB, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", _$_11cOverlayMan);
 #ifdef SKIP_ASM
@@ -3555,35 +3608,35 @@ void cRaceResultsOverlay::func_001A88F8()
                 if (D_0032B390.Roster.Unknown320 == 1) {
                     D_0032B390.Unknown3818 = kGameMode1;
                     D_0032B390.Unknown381C = D_0032B390.func_00164288();
-                    D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(1);
+                    D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(true);
                     D_00337C58->Unknown730->Unknown38->func_001A7848(0x10, -1);
                 } else if (D_0032B390.Roster.Unknown320 == 5) {
                     if (D_0032B390.func_00164368(D_0032B390.func_00166580(0)) > 0) {
-                        D_00337C58->Unknown730->Unknown38->func_001A7CE8()->func_001BDA30(0);
-                        D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(0);
+                        D_00337C58->Unknown730->Unknown38->func_001A7CE8()->func_001BDA30(false);
+                        D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(false);
                         D_00337C58->Unknown730->Unknown38->func_001A7848(0xF, -1);
                     } else {
-                        D_00337C58->Unknown730->Unknown38->func_001A7CE8()->func_001BDA30(1);
-                        D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(0);
+                        D_00337C58->Unknown730->Unknown38->func_001A7CE8()->func_001BDA30(true);
+                        D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(false);
                         D_00337C58->Unknown730->Unknown38->func_001A7848(0x11, -1);
                     }
                 } else if (D_0032B390.Roster.Unknown320 == 4) {
                     if (D_0032B390.func_001635B0() == 2) {
                         if (D_0032B390.func_00164368(D_0032B390.func_00166580(0)) > 0) {
-                            D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(0);
-                            D_00337C58->Unknown730->Unknown38->func_001A7CE8()->func_001BDA30(0);
+                            D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(false);
+                            D_00337C58->Unknown730->Unknown38->func_001A7CE8()->func_001BDA30(false);
                             D_00337C58->Unknown730->Unknown38->func_001A7848(0xF, -1);
                         } else {
-                            D_00337C58->Unknown730->Unknown38->func_001A7CE8()->func_001BDA30(1);
-                            D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(0);
+                            D_00337C58->Unknown730->Unknown38->func_001A7CE8()->func_001BDA30(true);
+                            D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(false);
                             D_00337C58->Unknown730->Unknown38->func_001A7848(0x11, -1);
                         }
                     } else {
                         D_00337C58->Unknown730->Unknown1C->func_00113BB0();
                     }
                 } else {
-                    D_00337C58->Unknown730->Unknown38->func_001A7CE8()->func_001BDA30(1);
-                    D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(0);
+                    D_00337C58->Unknown730->Unknown38->func_001A7CE8()->func_001BDA30(true);
+                    D_00337C58->Unknown730->Unknown38->func_001A7D48()->func_001BDD88(false);
                     D_00337C58->Unknown730->Unknown38->func_001A7848(0x11, -1);
                 }
                 break;
@@ -6105,7 +6158,7 @@ void cUnknown337FE8::func_001BDA18(const tARGB& colour)
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001BDA30__23cSelectNextEventOverlayi);
+INCLUDE_ASM("ui/overlayman", func_001BDA30__23cSelectNextEventOverlayb);
 
 INCLUDE_ASM("ui/overlayman", func_001C01B8__23cSelectNextEventOverlay);
 
@@ -6115,7 +6168,7 @@ INCLUDE_ASM("ui/overlayman", __23cSelectNextEventOverlayi);
 
 INCLUDE_ASM("ui/overlayman", __tf23cSelectNextEventOverlay);
 
-INCLUDE_ASM("ui/overlayman", func_001BDD88__23cSelectNextVenueOverlayi);
+INCLUDE_ASM("ui/overlayman", func_001BDD88__23cSelectNextVenueOverlayb);
 
 INCLUDE_ASM("ui/overlayman", func_001C01B0__23cSelectNextVenueOverlay);
 
