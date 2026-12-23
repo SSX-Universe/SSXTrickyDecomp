@@ -346,6 +346,7 @@ INCLUDE_ASM("fe/fe3dstates_options", func_002A53D0__17cFE3DStateOptions);
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A7FD8__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// 92.1%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_002A7FD8()
 {
     cFE3DMenu* menu = Unknown7C[3].Unknown4;
@@ -417,6 +418,7 @@ void cFE3DStateOptions::func_002A8520()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_00276460__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_00276460()
 {
     func_00274278(450.0f, 0xDA5, 0xA);
@@ -428,8 +430,8 @@ void cFE3DStateOptions::func_00276460()
     Unknown7C[2].Unknown0 = 0xBA;
     Unknown7C[3].Unknown0 = 0xCC;
     Unknown7C[4].Unknown0 = 0xB4;
-    menu->Unknown110[5] = -1;
     menu->Unknown110[4] = -1;
+    menu->Unknown110[5] = -1;
     for (int i = 0; i < 5; i++) {
         cFE3DWSingleLineText* item = new ("f3stopname", 0)
             cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
@@ -449,8 +451,8 @@ void cFE3DStateOptions::func_00276460()
         title->unknownSlot37(&size);
         title->func_002ACB70(320.0f - size.Vector.X * 0.5f, 60.0f, 0.0f, 1.0f);
         group->func_002762E0(title);
-        group->ID = i;
         group->Unknown70 = 1;
+        group->ID = i;
         Unknown7C[i].Unknown8 = group;
         group->unknownSlot4(0);
         Unknown7C[i].Unknown4 = new ("f3stopmnu", 0) cFE3DMenu(this, group, 1, 2, 0);
@@ -476,21 +478,22 @@ void cFE3DStateOptions::func_00276460()
         t4Vector boxSize;
         Unknown7C[i].Unknown4->unknownSlot37(&size);
         Unknown40->unknownSlot36(&low, &high);
-        float y = high.Vector.Y - low.Vector.Y;
+        float y = high.Vector.Y;
+        y -= low.Vector.Y;
         Unknown38->unknownSlot37(&boxSize);
         y -= 70.0f;
         float height = 450.0f - static_cast<cFE3DDialog*>(Unknown38)->Unknown154;
         if (Unknown7C[i].Unknown4) {
             float x = 320.0f;
             y += (height - size.Vector.Y) * 0.5f;
-            Unknown7C[i].Unknown4->Unknown15C = 6.0f;
+            Unknown7C[i].Unknown4->func_0026F6F0(6.0f);
             if (i == 3) {
                 x -= size.Vector.X * 0.5f;
             } else if (i == 4) {
                 y = 105.0f;
             } else if (i == 1) {
                 y = 290.0f;
-                Unknown7C[1].Unknown4->Unknown15C = 2.0f;
+                Unknown7C[1].Unknown4->func_0026F6F0(2.0f);
             }
             Unknown7C[i].Unknown4->unknownSlot13(t4Vector(x, y, 0.0f, 0.0f));
             Unknown7C[i].Unknown4->unknownSlot39();

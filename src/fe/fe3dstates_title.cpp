@@ -333,6 +333,26 @@ void cFE3DStateDVDContent::func_00274EC0(cFE3DState* other)
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00299338__20cFE3DStateDVDContentP11cFE3DWidget);
+#ifdef SKIP_ASM
+void cFE3DStateDVDContent::func_00299338(cFE3DWidget* widget)
+{
+    D_00337C58->Unknown734->UnknownA4->unknownSlot28(widget->ID);
+    UnknownB4 = widget->ID;
+    t4Vector position(widget->Unknown80);
+    t4Vector size;
+    widget->unknownSlot37(&size);
+    position.Vector.Y += size.Vector.Y * 0.5f;
+    position.Vector.X -= 5.0f;
+    cFE3DWidget* cursor = Unknown9C;
+    t4Vector offset(position - cursor->Unknown80);
+    offset.Vector.W = 1.0f;
+    cursor->unknownSlot13(offset);
+    static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown114)->func_002B1638(D_003480C8[widget->ID].Unknown0);
+    static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown114)->func_002B1638(D_003480C8[widget->ID].Unknown4);
+    UnknownA0->unknownSlot39();
+    UnknownA4->unknownSlot39();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002994C8__20cFE3DStateDVDContenti);
 #ifdef SKIP_ASM
@@ -1373,6 +1393,16 @@ void cFE3DStateVenueSel::func_0029C010(cFE3DWidget* widget)
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__18cFE3DStateVenueSelP11cFE3DWidget);
+#ifdef SKIP_ASM
+// 88.5%, see doc/problematic_functions.md
+void cFE3DStateVenueSel::func_002759A0(cFE3DWidget* widget)
+{
+    D_00337C58->Unknown734->Unknown50->func_0026C2C0(widget->ID);
+    D_00337C58->Unknown734->Unknown70.func_00263150(widget->ID);
+    func_001FF648(D_00337C58->Unknown72C, t3Vector(0.0f, 0.0f, 0.0f), 3, 1.0f, 10.0f, 0.0f);
+    cFE3DState::func_002759A0(widget);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__18cFE3DStateUserName);
 #ifdef SKIP_ASM
