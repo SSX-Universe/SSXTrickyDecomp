@@ -600,7 +600,7 @@ void cFE3DWEntry::destroyListNode()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot36__11cFE3DWEntryP8t4VectorT1);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
+// 99.3%, see doc/problematic_functions.md
 // Descriptive names: they move one coordinate of a box's corner so that the box takes in a value.
 inline void lower(float& corner, const float& value) { corner = value < corner ? value : corner; }
 inline void raise(float& corner, const float& value) { corner = corner < value ? value : corner; }
@@ -612,6 +612,7 @@ void cFE3DWEntry::unknownSlot36(t4Vector* min, t4Vector* max)
     *max = *min + Unknown120;
     t4Vector low = *max;
     t4Vector high;
+    float edge; // the right or the lower edge of the second widget
     Unknown110->unknownSlot36(&low, &high);
     lower(min->Vector.X, low.Vector.X);
     lower(min->Vector.Y, low.Vector.Y);
@@ -621,18 +622,18 @@ void cFE3DWEntry::unknownSlot36(t4Vector* min, t4Vector* max)
     raise(max->Vector.Z, high.Vector.Z);
     if (Unknown114) {
         if (Unknown140.Vector.X != 0) {
-            float right = Unknown140.Vector.X;
+            edge = Unknown140.Vector.X;
             if (Unknown120.Vector.X == 0) {
-                right += max->Vector.X;
+                edge += max->Vector.X;
             } else {
-                right += Unknown80.Vector.X + Unknown120.Vector.X;
+                edge += Unknown80.Vector.X + Unknown120.Vector.X;
             }
-            right += Unknown118;
-            raise(max->Vector.X, right);
+            edge += Unknown118;
+            raise(max->Vector.X, edge);
         }
         if (Unknown140.Vector.Y != 0) {
-            float bottom = Unknown80.Vector.Y + Unknown140.Vector.Y;
-            raise(max->Vector.Y, bottom);
+            edge = Unknown80.Vector.Y + Unknown140.Vector.Y;
+            raise(max->Vector.Y, edge);
         }
         Unknown114->unknownSlot36(&low, &high);
         lower(min->Vector.X, low.Vector.X);
