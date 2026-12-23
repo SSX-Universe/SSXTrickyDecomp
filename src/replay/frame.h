@@ -78,6 +78,10 @@ public:
     void func_001932E8();
     void func_001932F0();
     void func_001932F8();
+    void func_00193370(int value);
+    void func_00193448();
+    int func_001935D8(cUnknown193A78* slot);
+    void func_001937D0();
     int func_001934F0(int which);
     void func_001938C8(char** data);
     int func_00193250(int which);

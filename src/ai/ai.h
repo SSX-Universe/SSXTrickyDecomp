@@ -229,6 +229,8 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     void func_001364D0();
+
+    /* 0x838 */ char Unknown838[0x28]; // cPlayerState follows at 0x860
 };
 // One of the pair of timers at 0x79C of the rider (0x10 bytes or more).
 class cAIUnknown79CTimer {

@@ -603,7 +603,7 @@ void cReplay::removeCache(cReplayCache* cache)
 
 INCLUDE_ASM("replay/replay", func_00191D88);
 
-INCLUDE_ASM("replay/replay", func_00191EB0);
+INCLUDE_ASM("replay/replay", func_00191EB0__7cReplayUii);
 
 INCLUDE_ASM("replay/replay", func_00192058__7cReplayiP14cUnknown193A78);
 
@@ -1202,9 +1202,49 @@ void cUnknown193118::func_001932F8()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00193370);
+INCLUDE_ASM("replay/replay", func_00193370__14cUnknown193118i);
+#ifdef SKIP_ASM
+void cUnknown193118::func_00193370(int value)
+{
+    cReplay* replay = D_00337C58->Unknown730->Unknown40;
+    if (replay->ReplayError || replay->isPlayback() || replay->EndReplay) {
+        return;
+    }
+    func_001932F0();
+    cReplayFrame* frame = D_00337C58->Unknown730->Unknown40->func_00191820();
+    frame->Unknown18++;
+    Unknown18 = frame;
+    Unknown04 = D_00337C58->Unknown730->Unknown40->func_00191EB0(frame->Unknown20, Unknown00);
+    if (!Unknown04) {
+        func_001932F0();
+        return;
+    }
+    Unknown04->Unknown08 = value;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00193448);
+INCLUDE_ASM("replay/replay", func_00193448__14cUnknown193118);
+#ifdef SKIP_ASM
+void cUnknown193118::func_00193448()
+{
+    cReplay* replay = D_00337C58->Unknown730->Unknown40;
+    if (replay->isPlayback()) {
+        return;
+    }
+    if (replay->ReplayError) {
+        func_001932F0();
+        return;
+    }
+    if (Unknown04) {
+        if (!Unknown18) {
+            func_001932F0();
+            return;
+        }
+        Unknown04->func_00193AD8(Unknown18->Unknown20);
+    }
+    func_001937D0();
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001934F0__14cUnknown193118i);
 #ifdef SKIP_ASM
@@ -1226,9 +1266,31 @@ int cUnknown193118::func_001934F0(int which)
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_001935D8);
+INCLUDE_ASM("replay/replay", func_001935D8__14cUnknown193118P14cUnknown193A78);
 
-INCLUDE_ASM("replay/replay", func_001937D0);
+INCLUDE_ASM("replay/replay", func_001937D0__14cUnknown193118);
+#ifdef SKIP_ASM
+// 97.4%, see doc/problematic_functions.md
+void cUnknown193118::func_001937D0()
+{
+    if (Unknown04 && Unknown04->Unknown08) {
+        int player = Unknown04->Unknown18;
+        int index = func_001935D8(Unknown04);
+        if (index >= 0) {
+            cUnknown193A78** slots = Unknown08;
+            if (slots[index]) {
+                D_00337C58->Unknown730->Unknown40->func_00192058(player, slots[index]);
+            }
+            slots[index] = Unknown04;
+            Unknown04->Unknown00 = Unknown18;
+            Unknown04 = 0;
+            Unknown18 = 0;
+            return;
+        }
+    }
+    func_001932F0();
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001938A0__14cUnknown193118P14cUnknown193A78);
 #ifdef SKIP_ASM

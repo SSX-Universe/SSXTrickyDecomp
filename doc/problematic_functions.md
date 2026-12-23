@@ -5,6 +5,9 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_001937D0__14cUnknown193118` | `replay/replay` | 97.4% | Different registers for the player and scaled index, with one extra move. | Nested success path, early returns, local slot array pointer. |
+| `func_00153608__7cPlayerf` | `_Unknown/tu_00150E38` | 92.9% | Missing nop after mtc1 before comparing the float with zero. | Combined conditions and a nested test with a local slot pointer. |
+| `func_001535D0__7cPlayerf` | `_Unknown/tu_00150E38` | 92.9% | Missing nop after mtc1 before comparing the float with zero. | Combined conditions and a nested test with a local slot pointer. |
 | `__as__7CStringPCc` | `_Unknown/tu_002B7F58` | 78.8% | The compiler advances a destination pointer where retail indexes the 16-bit data. Loop registers and scheduling differ. | Signed and unsigned for loops and a while loop. |
 | `__7CStringPCcUi` | `_Unknown/tu_002B7F58` | 78.8% | The compiler advances a destination pointer where retail indexes the 16-bit data. Loop registers and scheduling differ. | Signed and unsigned for loops and a while loop. |
 | `__7CStringPCc` | `_Unknown/tu_002B7F58` | 82.0% | The compiler advances a destination pointer where retail indexes the 16-bit data. Loop registers and scheduling differ. | Signed and unsigned for loops and a while loop. |
