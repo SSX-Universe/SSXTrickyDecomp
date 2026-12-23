@@ -366,6 +366,7 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `tu_00235FC8`, `tu_00236530`, `tu_00236758` | `intersect/riderspheretree` | `cBoarderSphereTree`'s methods are SSX 3 `cRiderSphereTree`'s in `intersect/riderspheretree.cpp`; no static initialiser or `operator delete` copy between them |
 | `tu_00239960` and the front of `tu_0023B520` (to 0x23BB70) | `intersect/tree` | RTTI `SphereTree` methods in the order of SSX 3 `intersect/tree.cpp`; the static initialiser 0x23BAB0 builds `gSphTreeAlignAxis`, which `SphereTree`'s constructor uses |
 | `tu_0023B520` from 0x23BB70 | `bx/asyncbigfile` (descriptive) | `cAsyncBigFile` (RTTI) and `cMemoryBigFile`, with the archive class its callers open; `operator delete` copies at the end |
+| `tu_00168720` from 0x169E38 | `_Unknown/tu_00169E38` | the first half ends in its static destructor, initialiser and `operator delete` copy 0x169DF8; the second half has its own copy, classes (`cUnknown169E38`, `tAIUnknownTable`), jump tables 0x37EB30 and data 0x335258 |
 
 ## `object/railmannode` class mapping
 
