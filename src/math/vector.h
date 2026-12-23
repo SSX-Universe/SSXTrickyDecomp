@@ -82,4 +82,73 @@ struct __attribute__((aligned(16))) t4Vector : t4vect {
     }
 };
 
+// EA's VU0 vector operators, inline asm in the original (the bodies are SSX 3's). Retail writes the result of the
+// compound forms straight back to the left operand and the result of the others to a temporary.
+inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
+{
+    t4Vector result;
+    asm("lqc2 $vf3, %1\n"
+        "lqc2 $vf4, %2\n"
+        "vadd.xyzw $vf5, $vf3, $vf4\n"
+        "sqc2 $vf5, %0"
+        : "=m"(result)
+        : "o"(a), "o"(b)
+        : "memory");
+    return result;
+}
+
+inline t4Vector operator-(const t4Vector& a, const t4Vector& b)
+{
+    t4Vector result;
+    asm("lqc2 $vf3, %1\n"
+        "lqc2 $vf4, %2\n"
+        "vsub.xyzw $vf5, $vf3, $vf4\n"
+        "sqc2 $vf5, %0"
+        : "=m"(result)
+        : "o"(a), "o"(b)
+        : "memory");
+    return result;
+}
+
+inline t4Vector& operator+=(t4Vector& a, const t4Vector& b)
+{
+    asm("lqc2 $vf3, %1\n"
+        "lqc2 $vf4, %2\n"
+        "vadd.xyzw $vf5, $vf3, $vf4\n"
+        "sqc2 $vf5, %0"
+        : "=m"(a)
+        : "o"(a), "o"(b)
+        : "memory");
+    return a;
+}
+
+inline t4Vector& operator-=(t4Vector& a, const t4Vector& b)
+{
+    asm("lqc2 $vf3, %1\n"
+        "lqc2 $vf4, %2\n"
+        "vsub.xyzw $vf5, $vf3, $vf4\n"
+        "sqc2 $vf5, %0"
+        : "=m"(a)
+        : "o"(a), "o"(b)
+        : "memory");
+    return a;
+}
+
+inline t4Vector& operator*=(t4Vector& a, float scale)
+{
+    int bits;
+    asm("mfc1 %1, %3\n"
+        "lqc2 $vf4, %2\n"
+        "qmtc2.ni %1, $vf3\n"
+        "vmulx.xyzw $vf5, $vf4, $vf3x\n"
+        "sqc2 $vf5, %0"
+        : "=m"(a), "=&r"(bits)
+        : "o"(a), "f"(scale)
+        : "memory");
+    return a;
+}
+
+// Every component times scale (0x102F50, a real call in retail).
+t4Vector operator*(float scale, const t4Vector& a);
+
 #endif /* MATH_VECTOR_H */
