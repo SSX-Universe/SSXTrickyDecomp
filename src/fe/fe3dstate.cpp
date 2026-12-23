@@ -27,6 +27,8 @@ struct tFE3DUnknown347F20 {
 };
 extern tFE3DUnknown347F20 D_00347F20[17];
 
+#ifdef SKIP_ASM
+// (Inside SKIP_ASM: the strings of an inline function reach .rodata even when nothing calls it.)
 // An entry of the button help bar: a line of text, and for cFE3DTextIcon a button's icon beside it.
 inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, int font)
     : cFE3DWEntry(state, parent, 2, 6)
@@ -41,6 +43,7 @@ inline cFE3DTextIcon::cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, int 
     func_002B32A8(icon);
     icon->func_002AD7E8(15.0f, 15.0f, 0.0f, 0.0f);
 }
+#endif
 
 extern const unsigned short D_003AE5C8[]; // an empty string
 int func_0026CE08(tFE3DUnknown74* record);
