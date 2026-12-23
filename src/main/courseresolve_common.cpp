@@ -1335,35 +1335,36 @@ int cAIUnknownRefMan::func_002551D8(unsigned int key)
 
 INCLUDE_ASM("main/courseresolve_common", func_00255260__16cAIUnknownRefManUiPi);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
 int cAIUnknownRefMan::func_00255260(unsigned int key, int* type)
 {
-    if (func_00254E20()) {
-        int result = func_00254FB8(key);
-        if (result) {
-            *type = 1;
-            return result;
-        }
-        result = func_002550C8(key);
-        if (result) {
-            *type = 2;
-            return result;
-        }
-        result = func_00254F30(key);
-        if (result) {
-            *type = 4;
-            return result;
-        }
-        result = func_002551D8(key);
-        if (result) {
-            *type = 5;
-            return result;
-        }
-        result = func_00255150(key);
-        if (result) {
-            *type = 6;
-            return result;
-        }
+    if (!func_00254E20()) {
+        *type = -1;
+        return 0;
+    }
+    int result = func_00254FB8(key);
+    if (result) {
+        *type = 1;
+        return result;
+    }
+    result = func_002550C8(key);
+    if (result) {
+        *type = 2;
+        return result;
+    }
+    result = func_00254F30(key);
+    if (result) {
+        *type = 4;
+        return result;
+    }
+    result = func_002551D8(key);
+    if (result) {
+        *type = 5;
+        return result;
+    }
+    result = func_00255150(key);
+    if (result) {
+        *type = 6;
+        return result;
     }
     *type = -1;
     return 0;

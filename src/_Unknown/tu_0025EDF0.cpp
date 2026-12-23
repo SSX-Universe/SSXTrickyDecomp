@@ -147,7 +147,6 @@ void func_00260108(cAIUnknownRefMan* man, void* object)
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_00260278__FP17cObjUnknown346488PC14cAIUnknownViewi);
 #ifdef SKIP_ASM
-// 96.0%, see doc/problematic_functions.md
 // Descriptive name: inlined twice below.
 inline int clampCell(int value, int low, int high)
 {
@@ -179,10 +178,9 @@ void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count
     maxY = maxY <? table->Unknown30 - 1;
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
-            cAIUnknownRefTable* groups = obj->Resolver.Table;
-            int column = clampCell(i, 0, groups->Unknown2C - 1);
-            int row = clampCell(j, 0, groups->Unknown30 - 1);
-            tPS2TGroup* group = static_cast<tPS2TGroup*>(groups->Objects[row * groups->Unknown2C + column]);
+            int column = clampCell(i, 0, obj->Resolver.Table->Unknown2C - 1);
+            int row = clampCell(j, 0, obj->Resolver.Table->Unknown30 - 1);
+            tPS2TGroup* group = static_cast<tPS2TGroup*>(obj->Resolver.Table->Objects[row * obj->Resolver.Table->Unknown2C + column]);
             if (group) {
                 obj->func_00260F98(group);
             }
