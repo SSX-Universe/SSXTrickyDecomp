@@ -940,7 +940,7 @@ int func_001777D0(int which, t4Vector* position, float* angle)
 {
     unsigned int hash = getStageAreaModel(which);
     if (hash != 0) {
-        const t4Matrix* matrix = reinterpret_cast<const t4Matrix*>(D_00346488.Resolver.func_002550C8(hash));
+        const t4Matrix* matrix = reinterpret_cast<const t4Matrix*>(D_00346488.Resolver.RefMan.func_002550C8(hash));
         if (matrix) {
             position->Vector.W = 1.0f;
             *position = *matrix * *position;
@@ -982,7 +982,7 @@ int func_001779B8(int which, t4Vector* position, float* angle)
 {
     unsigned int hash = getStageAreaModel(which);
     if (hash != 0) {
-        const t4Matrix* matrix = reinterpret_cast<const t4Matrix*>(D_00346488.Resolver.func_002550C8(hash));
+        const t4Matrix* matrix = reinterpret_cast<const t4Matrix*>(D_00346488.Resolver.RefMan.func_002550C8(hash));
         if (matrix) {
             t4Matrix inverse = *matrix;
             transposeInverse(inverse);

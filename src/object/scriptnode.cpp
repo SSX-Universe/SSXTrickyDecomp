@@ -300,7 +300,7 @@ int cScriptNode::func_0013BFD0()
         reinterpret_cast<cBoarder*>(Rider)->func_0011E608(command->Args[0].Integer);
         break;
     case 7: {
-        cAIUnknownRefItem* other = D_00346488.Resolver.func_00254A28(command->Args[0].Integer);
+        cAIUnknownRefItem* other = D_00346488.Resolver.RefMan.func_00254A28(command->Args[0].Integer);
         if (other) {
             const tScriptPose* start = Flag0D0 ? &Start : 0;
             const tScriptPose* end = Flag0D4 ? &End : 0;
@@ -346,7 +346,7 @@ int cScriptNode::func_0013BFD0()
         }
         break;
     case 24: {
-        cAIUnknownRefItem* other = D_00346488.Resolver.func_00254A28(command->Args[0].Integer);
+        cAIUnknownRefItem* other = D_00346488.Resolver.RefMan.func_00254A28(command->Args[0].Integer);
         if (other) {
             reinterpret_cast<cBoarder*>(Rider)->func_0011A098(
                 reinterpret_cast<tInstanceRecord*>(other)->m_fmTransform);

@@ -76,13 +76,13 @@ tPS2ParticleModel* func_00252318(cObjUnknown346488* data, int index)
     if (index >= 4000) {
         return 0;
     }
-    if (!data->Resolver.Header) {
+    if (!data->Resolver.RefMan.Header) {
         return 0;
     }
-    if (!data->Resolver.Header->Unknown70) {
+    if (!data->Resolver.RefMan.Header->Unknown70) {
         return 0;
     }
-    return static_cast<tPS2ParticleModel*>(data->Resolver.Header->Unknown70[index]);
+    return static_cast<tPS2ParticleModel*>(data->Resolver.RefMan.Header->Unknown70[index]);
 }
 #endif
 
