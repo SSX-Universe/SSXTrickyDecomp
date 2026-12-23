@@ -12,18 +12,7 @@ extern const unsigned int D_003A4A00[6]; // SSX 3's InitSeed
 extern char D_130[];
 extern char D_1E0[];
 
-INCLUDE_ASM("_Unknown/tu_002400F8", _$_8cMemCard);
-#ifdef SKIP_ASM
-cMemCard::~cMemCard()
-{
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_002400F8", __tf8cMemCard);
-
-INCLUDE_ASM("_Unknown/tu_002400F8", func_00240160);
-
-INCLUDE_ASM("_Unknown/tu_002400F8", init__7cRandom);
+INCLUDE_ASM("_Unknown/tu_002401A0", init__7cRandom);
 #ifdef SKIP_ASM
 void cRandom::init()
 {
@@ -31,7 +20,7 @@ void cRandom::init()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", func_002401B0__7cRandomP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_002401A0", func_002401B0__7cRandomP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cRandom::func_002401B0(cBxReplayFrame* data)
 {
@@ -39,7 +28,7 @@ void cRandom::func_002401B0(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", func_002401C8__7cRandomP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_002401A0", func_002401C8__7cRandomP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cRandom::func_002401C8(cBxReplayFrame* data)
 {
@@ -47,7 +36,7 @@ void cRandom::func_002401C8(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", random__7cRandom);
+INCLUDE_ASM("_Unknown/tu_002401A0", random__7cRandom);
 #ifdef SKIP_ASM
 // Adds the state to itself shifted by one word (carrying from word to word), then increments the
 // state as a 192-bit counter.
@@ -80,7 +69,7 @@ unsigned int cRandom::random()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", seed__7cRandomUi);
+INCLUDE_ASM("_Unknown/tu_002401A0", seed__7cRandomUi);
 #ifdef SKIP_ASM
 void cRandom::seed(unsigned int seed)
 {
@@ -101,7 +90,7 @@ void cRandom::seed(unsigned int seed)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", func_00240370__Fv);
+INCLUDE_ASM("_Unknown/tu_002401A0", func_00240370__Fv);
 #ifdef SKIP_ASM
 void func_00240370()
 {
@@ -111,7 +100,7 @@ void func_00240370()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", sendGifDma__FPvii);
+INCLUDE_ASM("_Unknown/tu_002401A0", sendGifDma__FPvii);
 #ifdef SKIP_ASM
 void sendGifDma(void* data, int qwc, int flags)
 {
@@ -135,7 +124,7 @@ void sendGifDma(void* data, int qwc, int flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", sendVif0Dma__FUiii);
+INCLUDE_ASM("_Unknown/tu_002401A0", sendVif0Dma__FUiii);
 #ifdef SKIP_ASM
 void sendVif0Dma(unsigned int madr, int qwc, int flags)
 {
@@ -157,7 +146,7 @@ void sendVif0Dma(unsigned int madr, int qwc, int flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", dmaSendVif1Normal__FUiii);
+INCLUDE_ASM("_Unknown/tu_002401A0", dmaSendVif1Normal__FUiii);
 #ifdef SKIP_ASM
 void dmaSendVif1Normal(unsigned int madr, int qwc, int flags)
 {
@@ -179,7 +168,7 @@ void dmaSendVif1Normal(unsigned int madr, int qwc, int flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", dmaRecvVif1Normal__FUiii);
+INCLUDE_ASM("_Unknown/tu_002401A0", dmaRecvVif1Normal__FUiii);
 #ifdef SKIP_ASM
 void dmaRecvVif1Normal(unsigned int madr, int qwc, int flags)
 {
@@ -201,7 +190,7 @@ void dmaRecvVif1Normal(unsigned int madr, int qwc, int flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", dmaToScratchpad__FPvT0ii);
+INCLUDE_ASM("_Unknown/tu_002401A0", dmaToScratchpad__FPvT0ii);
 #ifdef SKIP_ASM
 void dmaToScratchpad(void* madr, void* sadr, int qwc, int flags)
 {
@@ -220,7 +209,7 @@ void dmaToScratchpad(void* madr, void* sadr, int qwc, int flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", dmaFromScratchpad__FPvT0ii);
+INCLUDE_ASM("_Unknown/tu_002401A0", dmaFromScratchpad__FPvT0ii);
 #ifdef SKIP_ASM
 void dmaFromScratchpad(void* sadr, void* madr, int qwc, int flags)
 {
@@ -239,7 +228,7 @@ void dmaFromScratchpad(void* sadr, void* madr, int qwc, int flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", sendVif1Chain__FPvi);
+INCLUDE_ASM("_Unknown/tu_002401A0", sendVif1Chain__FPvi);
 #ifdef SKIP_ASM
 void sendVif1Chain(void* data, int flags)
 {
@@ -265,7 +254,7 @@ void sendVif1Chain(void* data, int flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", func_002408C8__FPvi);
+INCLUDE_ASM("_Unknown/tu_002401A0", func_002408C8__FPvi);
 #ifdef SKIP_ASM
 void func_002408C8(void* data, int flags)
 {
@@ -291,7 +280,7 @@ void func_002408C8(void* data, int flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", setDmaEnable__Fi);
+INCLUDE_ASM("_Unknown/tu_002401A0", setDmaEnable__Fi);
 #ifdef SKIP_ASM
 void setDmaEnable(int enable)
 {
@@ -305,7 +294,7 @@ void setDmaEnable(int enable)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", RebaseChainRefs__FPUl);
+INCLUDE_ASM("_Unknown/tu_002401A0", RebaseChainRefs__FPUl);
 #ifdef SKIP_ASM
 // Walks a DMA chain and rebases every REF tag's address onto the chain start, returning the address after the RET
 // tag's data . Tag ids 0, 2, 4, 5 and 7 don't advance, so a chain with one never ends.
@@ -347,7 +336,7 @@ unsigned long* RebaseChainRefs(unsigned long* chain)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", func_00240A98__Fiiii);
+INCLUDE_ASM("_Unknown/tu_002401A0", func_00240A98__Fiiii);
 #ifdef SKIP_ASM
 // Flattens a DMA chain in place into one block (SSX 3's FlattenChain): copies the cnt payloads after the first
 // quadword, turns the ref tags that point at addrA or addrB into calls of the two VU1 microprograms and the one at
@@ -426,7 +415,7 @@ void func_00240A98(int data, int addrA, int addrB, int addrC)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002400F8", func_00240C78__Fiiii);
+INCLUDE_ASM("_Unknown/tu_002401A0", func_00240C78__Fiiii);
 #ifdef SKIP_ASM
 // Rewrites a DMA chain in place as cnt blocks (SSX 3's PackChainCntBlocks): copies the cnt payloads, turns the ref
 // tags that point at addrA or addrB into calls of the two VU1 microprograms, and closes the block at the ref to addrC
@@ -511,4 +500,3 @@ void func_00240C78(int chain, int addrA, int addrB, int addrC)
     }
 }
 #endif
-

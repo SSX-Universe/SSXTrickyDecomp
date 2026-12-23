@@ -782,7 +782,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_002BECA0` | `PATH_event(int, short, int)` | 99.3% |
 | `fe/fe3dwidgets` | `cFE3DWColouredText::unknownSlot11` | 99.2% |
 | `_Unknown/tu_0015ADA8` | `func_0015AEC0()` | 99.2% |
-| `_Unknown/tu_002400F8` | `func_00240C78(int, int, int, int)` | 99.1% |
+| `_Unknown/tu_002401A0` | `func_00240C78(int, int, int, int)` | 99.1% |
 | `_Unknown/tu_00257DC0` | `func_0025A160(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
 | `_Unknown/tu_00157DA0` | `tAnimTrack::func_00158030(unsigned char const *, float)` | 99.1% |
 | `ui/overlayman` | `cNextRaceOverlay::func_001B4250` | 99.1% |

@@ -345,7 +345,7 @@ segments:
       - [0x13e498, cpp, bx/bxutil]
       - [0x13e628, cpp, util/bxmemcard]
       - [0x13e908, cpp, util/bxps2memcard]
-      - [0x1410f8, cpp, _Unknown/tu_002400F8]
+      - [0x1411a0, cpp, _Unknown/tu_002401A0]
       - [0x141e80, cpp, bx/core/hashname]
       - [0x141ef8, cpp, util/huffread]
       - [0x142e48, cpp, util/huffwrite]
