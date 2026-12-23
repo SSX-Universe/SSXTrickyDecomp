@@ -115,7 +115,7 @@ struct tCamDataValues {
     /* 0x010 */ int Unknown010; // whether it turns smoothly
     /* 0x014 */ float Unknown014; // the part of the way it turns each frame, as a divisor
     /* 0x018 */ int Unknown018;
-    /* 0x01C */ int Unknown01C; // the shot's 0x3C, when 0x18 is set
+    /* 0x01C */ tCamShotKind Unknown01C; // the shot's 0x3C, when 0x18 is set
     /* 0x020 */ int Unknown020;
     /* 0x024 */ float Unknown024; // the shot's 0x44, when 0x20 is set
     /* 0x028 */ int Unknown028; // whether it is the place of the bone it follows

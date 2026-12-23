@@ -1,18 +1,303 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "_Unknown/tu_00257DC0.h"
 #include "ai/ai.h"
 #include "camera/camera.h"
+#include "intersect/worldline.h"
+#include "math/eamath.h"
+#include "math/matrix3.h"
+#include "object/objunknown346488.h"
+
+extern int D_00335718;
+extern int D_0033571C;
+extern int D_00335720;
+extern float D_00337798[189]; // how far a shaking camera is off, over the frames
+
+int func_001777D0(int which, t4Vector* position, float* angle);
+float func_001741D0(float angle, float centre); // how far one angle is from another, less than half a turn
+int func_0016FB08(t3Vector* position, const t3Vector* target, float size);
+int func_0016FE60(t3Vector* position, const t3Vector* target, float distance);
+
+// Descriptive name: the x, y and z of a t4Vector.
+static inline const t3Vector& asVector3(const t4Vector& v)
+{
+    return reinterpret_cast<const t3Vector&>(v);
+}
+
+// Descriptive name: the bones of a set, or none without a set. Only here to say it once; it costs no match.
+static inline t4Matrix* getBones(cAIUnknown3CF8* set)
+{
+    return set ? set->Unknown4 : 0;
+}
+
+// Component i (SSX 3's t4Vector has the same operator[], which adds the index to the base; so does retail here).
+static inline float getComponent(const t3Vector& v, int i)
+{
+    return (&v.Vector.X)[i];
+}
+
+// Not equal, component by component (SSX 3's t4Vector has the same operator).
+static inline bool operator!=(const t3Vector& a, const t3Vector& b)
+{
+    return a.Vector.X != b.Vector.X || a.Vector.Y != b.Vector.Y || a.Vector.Z != b.Vector.Z;
+}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016E8F0__8tCamDataff);
+#ifdef SKIP_ASM
+void tCamData::func_0016E8F0(float first, float second)
+{
+    Unknown11C->Unknown0B8 = first;
+    Unknown11C->Unknown0C4 = second;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016E900__8tCamDataP8tCamShotP10tCamTargetiPf);
+#ifdef SKIP_ASM
+// 97.3%, see doc/problematic_functions.md
+// Places the shot's camera: behind the target it follows, or where the file says. snap: at once, not smoothly. Whether the
+// course was in the way.
+int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float* angle)
+{
+    float areaAngle = 0.0f;
+    t3Vector position(Unknown11C->Unknown03C, Unknown11C->Unknown068, Unknown11C->Unknown094);
+    t3Vector offset(0.0f, 0.0f, 0.0f);
+    if (Unknown11C->Unknown030) {
+        t4Vector moved(position, 1.0f);
+        if (func_001777D0(Unknown11C->Unknown030, &moved, &areaAngle)) {
+            position = asVector3(moved);
+        }
+    }
+    if (angle) {
+        *angle = areaAngle;
+    }
+    shot->Unknown30 = CAMSHOTVALUE_0;
+    if (Unknown11C->Unknown0C8) {
+        int follows = 0;
+        float distance = Unknown11C->Unknown0CC;
+        if (Unknown11C->Unknown000 && targets[Unknown11C->Unknown004].Boarder) {
+            distance += Unknown11C->Unknown0D0 * targets[Unknown11C->Unknown004].Boarder->Unknown130;
+        }
+        offset += t3Vector(0.0f, -distance, 0.0f);
+        t3Matrix rotation = t3Matrix::Identity;
+        float pitch = Unknown11C->Unknown100;
+        if (Unknown11C->Unknown0F8 && Unknown11C->Unknown000 && targets[Unknown11C->Unknown004].Boarder) {
+            shot->Unknown30 = CAMSHOTVALUE_1;
+            shot->Unknown24 = targets[Unknown11C->Unknown004].Direction;
+            float x = getComponent(targets[Unknown11C->Unknown004].Direction, 0);
+            float y = getComponent(targets[Unknown11C->Unknown004].Direction, 1);
+            float z = getComponent(targets[Unknown11C->Unknown004].Direction, 2);
+            float slope = 3.1415927f / 2.0f - EA::Math::fATan2(EA::Math::fSqrt(x * x + y * y), z);
+            slope /= z < 0.0f ? Unknown11C->Unknown114 : Unknown11C->Unknown118;
+            pitch += slope;
+            if (Unknown11C->Unknown108) {
+                if (pitch < Unknown11C->Unknown10C) {
+                    pitch = Unknown11C->Unknown10C;
+                } else if (pitch > Unknown11C->Unknown110) {
+                    pitch = Unknown11C->Unknown110;
+                }
+            }
+            follows = 1;
+        }
+        if (Unknown11C->Unknown0FC && Unknown11C->Unknown000 && targets[Unknown11C->Unknown004].Boarder &&
+            Unknown11C->Unknown02C != -1 && Unknown11C->Unknown02C != -2) {
+            t4Vector direction(0.0f, 100.0f, 0.0f, 0.0f);
+            direction =
+                getBones(targets[Unknown11C->Unknown004].Boarder->Unknown79C.Unknown3CF8)[Unknown11C->Unknown02C] *
+                direction;
+            pitch += EA::Math::fATan2(direction.Vector.Z, EA::Math::fSqrt(direction.Vector.X * direction.Vector.X +
+                                                                         direction.Vector.Y * direction.Vector.Y));
+            follows = 1;
+        }
+        if (follows && !snap && Unknown11C->Unknown010 && Unknown11C->Unknown014 != 0.0f) {
+            pitch = shot->Unknown50 + (pitch - shot->Unknown50) / Unknown11C->Unknown014;
+        }
+        shot->Unknown50 = pitch;
+        rotation.rotate(t3Vector(1.0f, 0.0f, 0.0f), -pitch);
+        offset = rotation * offset;
+
+        follows = 0;
+        rotation = t3Matrix::Identity;
+        float yaw = Unknown11C->Unknown0DC;
+        if (Unknown11C->Unknown0E0 && targets[Unknown11C->Unknown004].Boarder->Unknown464->Unknown40) {
+            yaw = func_001741D0(3.1415927f, yaw) + 3.1415927f;
+        }
+        if (Unknown11C->Unknown0D4 && Unknown11C->Unknown000 && targets[Unknown11C->Unknown004].Boarder) {
+            const tCamTarget& target = targets[Unknown11C->Unknown004];
+            float x = target.Direction.Vector.X;
+            float turn;
+            if (x == 0.0f && target.Direction.Vector.Y == 0.0f) {
+                turn = target.Speed;
+            } else {
+                turn = -EA::Math::fATan2(x, target.Direction.Vector.Y);
+            }
+            yaw += turn;
+            if (yaw < 0.0f) {
+                yaw += 6.2831855f;
+            }
+            follows = 1;
+        }
+        if (Unknown11C->Unknown0D8 && Unknown11C->Unknown000 && targets[Unknown11C->Unknown004].Boarder &&
+            Unknown11C->Unknown02C != -1 && Unknown11C->Unknown02C != -2) {
+            t4Vector direction(0.0f, 100.0f, 0.0f, 0.0f);
+            direction =
+                getBones(targets[Unknown11C->Unknown004].Boarder->Unknown79C.Unknown3CF8)[Unknown11C->Unknown02C] *
+                direction;
+            yaw -= EA::Math::fATan2(direction.Vector.X, direction.Vector.Y);
+            follows = 1;
+        }
+        if (Unknown11C->Unknown030 && !Unknown11C->Unknown0D4 && !Unknown11C->Unknown0D8) {
+            yaw = func_001741D0(yaw + areaAngle, 0.0f);
+        }
+        if (follows == 1 && !snap && Unknown11C->Unknown010 && Unknown11C->Unknown014 != 0.0f) {
+            yaw = shot->Unknown4C + func_001741D0(yaw, shot->Unknown4C) / Unknown11C->Unknown014;
+        }
+        shot->Unknown4C = yaw;
+        rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), -yaw);
+        offset = rotation * offset;
+    }
+    offset += position;
+
+    t3Vector centre(0.0f, 0.0f, 0.0f);
+    if (Unknown11C->Unknown000) {
+        if (Unknown11C->Unknown02C != -2) {
+            centre += targets[Unknown11C->Unknown004].Position;
+        } else {
+            centre += asVector3(targets[Unknown11C->Unknown004].Boarder->Unknown2D0);
+        }
+        offset += centre;
+        if (Unknown11C->Unknown028 && targets[Unknown11C->Unknown004].Boarder) {
+            cBoarder* boarder = targets[Unknown11C->Unknown004].Boarder;
+            if (Unknown11C->Unknown02C != -1 && Unknown11C->Unknown02C != -2) {
+                offset += asVector3(getBones(boarder->Unknown79C.Unknown3CF8)[Unknown11C->Unknown02C].getOffset());
+                offset -= targets[Unknown11C->Unknown004].Position;
+            } else if (Unknown11C->Unknown02C == -1) {
+                offset += reinterpret_cast<const t3Vector&>(
+                              static_cast<const t4Vector&>(boarder->Unknown4A60.getOffset())) -
+                          targets[Unknown11C->Unknown004].Position;
+            } else {
+                offset += asVector3(getBones(boarder->Unknown79C.Unknown3CFC)->getOffset());
+                offset -= targets[Unknown11C->Unknown004].Position;
+            }
+        }
+    }
+    if (Unknown11C->Unknown018) {
+        shot->Unknown38 = CAMSHOTVALUE_1;
+        shot->Unknown3C = Unknown11C->Unknown01C;
+    } else {
+        shot->Unknown38 = CAMSHOTVALUE_0;
+    }
+    if (Unknown11C->Unknown020) {
+        shot->Unknown40 = CAMSHOTVALUE_1;
+        shot->Unknown44 = Unknown11C->Unknown024;
+    } else {
+        shot->Unknown40 = CAMSHOTVALUE_0;
+    }
+    int moved = 0;
+    if (Unknown11C->Unknown0C8) {
+        moved = func_0016FE60(&offset, &centre, Unknown11C->Unknown0CC);
+    }
+    shot->Unknown00 = offset;
+    if (Unknown11C->Unknown0B8 > 0.0f) {
+        shot->Unknown00 += t3Vector(D_00337798[D_00335718] * Unknown11C->Unknown0C4, 0.0f,
+                                    D_00337798[D_0033571C] * Unknown11C->Unknown0C4);
+        D_00335718 += 3;
+        if (D_00335718 >= 189) {
+            D_00335718 = 0;
+        }
+        D_0033571C += 3;
+        if (D_0033571C >= 189) {
+            D_0033571C = 0;
+        }
+        Unknown11C->Unknown0B8 -= 1.0f / 60.0f;
+    }
+    return moved;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016FB08__FP8t3VectorPC8t3Vectorf);
+#ifdef SKIP_ASM
+// 98.4%, see doc/problematic_functions.md
+// Puts a camera on the ground or wall that is within size of it, size off the surface: above and below as seen towards the
+// target, then to the sides. Whether there is one.
+int func_0016FB08(t3Vector* position, const t3Vector* target, float size)
+{
+    t4Vector from(*position, 1.0f);
+    t4Vector front = !(t4Vector(*target, 1.0f) - from);
+    tIntersectInfo info;
+    t4Vector up(0.0f, 0.0f, 1.0f, 0.0f);
+    up = !(up - (up * front) * front);
+    up *= size;
+    cWorldLine line(from + up, from - up, 0.5f, kIntPrecision_Med);
+    if (func_0025AFF8(&D_00346488, &line, &info, 0) > 0.0f) {
+        *position = asVector3(info.Ipos + info.Inorm * size);
+        return 1;
+    }
+    up = up % front;
+    line = cWorldLine(from + up, from - up, 0.5f, kIntPrecision_Med);
+    if (func_0025AFF8(&D_00346488, &line, &info, 0) > 0.0f) {
+        *position = asVector3(info.Ipos + info.Inorm * size);
+        return 1;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016FE60);
+INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016FE60__FP8t3VectorPC8t3Vectorf);
+#ifdef SKIP_ASM
+// 97.9%, see doc/problematic_functions.md
+// Keeps a camera out of the course on its way from the target, distance away. Whether something was in the way.
+int func_0016FE60(t3Vector* position, const t3Vector* target, float distance)
+{
+    int moved = 0;
+    t4Vector from(*position, 1.0f);
+    t3Vector centre = *target;
+    tIntersectInfo info;
+    D_00335720++;
+    if (centre != t3Vector(0.0f, 0.0f, 0.0f)) {
+        cWorldLine line(t4Vector(centre, 1.0f), t4Vector(centre, 1.0f) + t4Vector(0.0f, 0.0f, 150.0f, 0.0f), 0.0f,
+                        kIntPrecision_High);
+        if (func_0025AFF8(&D_00346488, &line, &info, 0) > 0.0f && info.Inorm.Vector.Z > 0.0f) {
+            centre = asVector3(info.Ipos + 20.0f * info.Inorm);
+        }
+        line = cWorldLine(t4Vector(centre, 1.0f), from, 0.0f, kIntPrecision_High);
+        if (func_0025C690(&D_00346488, &line, &info)) {
+            *position -= asVector3(((from - info.Ipos) * info.Inorm) * info.Inorm);
+            from = t4Vector(*position, 1.0f);
+            line = cWorldLine(t4Vector(centre, 1.0f), from, 0.0f, kIntPrecision_High);
+            if (func_0025C690(&D_00346488, &line, &info)) {
+                *position = asVector3(info.Ipos);
+                from = t4Vector(*position, 1.0f);
+            }
+            if (distance > 500.0f) {
+                *position += asVector3(info.Inorm * 60.0f);
+            } else {
+                *position += asVector3(info.Inorm * 40.0f);
+            }
+            moved = 1;
+            from = t4Vector(*position, 1.0f);
+        }
+        if (!moved) {
+            if (distance > 500.0f) {
+                func_0016FB08(position, &centre, 100.0f);
+            } else {
+                func_0016FB08(position, &centre, 40.0f);
+            }
+        }
+    }
+    return moved;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_001703A0__8tCamDatafff);
+#ifdef SKIP_ASM
+void tCamData::func_001703A0(float x, float y, float z)
+{
+    Unknown11C->Unknown03C = x;
+    Unknown11C->Unknown068 = y;
+    Unknown11C->Unknown094 = z;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_001703B8__8tCamData);
 #ifdef SKIP_ASM

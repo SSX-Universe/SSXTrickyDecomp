@@ -4341,6 +4341,7 @@ func_0016E830__FPv = 0x0016E830; //type:func
 func_0016E8F0__8tCamDataff = 0x0016E8F0; //type:func
 func_0016E900__8tCamDataP8tCamShotP10tCamTargetiPf = 0x0016E900; //type:func
 func_0016FB08__FP8t3VectorPC8t3Vectorf = 0x0016FB08; //type:func
+func_0016FE60__FP8t3VectorPC8t3Vectorf = 0x0016FE60; //type:func
 func_001703A0__8tCamDatafff = 0x001703A0; //type:func
 _vt$11CamDirector = 0x00380200;
 _vt$9CamRegion = 0x00381B20; //type:func

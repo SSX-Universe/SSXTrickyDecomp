@@ -112,7 +112,6 @@ public:
 
     /* 0x00 */ tIntPrecision Precision;
     /* 0x04 */ int IsTransformed;
-    /* 0x08 */ int Unknown08[2];
     /* 0x10 */ t4Vector boxMax;
     /* 0x20 */ t4Vector boxMin;
     /* 0x30 */ t4Vector boxCenter;
