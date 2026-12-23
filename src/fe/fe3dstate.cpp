@@ -502,7 +502,7 @@ void cFE3DState::func_00274F18()
 
 INCLUDE_ASM("fe/fe3dstate", func_00275148__10cFE3DState);
 #ifdef SKIP_ASM
-// 77.0%, see doc/problematic_functions.md
+// 97.1%, see doc/problematic_functions.md
 void cFE3DState::func_00275148()
 {
     cFE3D* scene = D_00337C58->Unknown734;
@@ -532,14 +532,13 @@ void cFE3DState::func_00275148()
             if (Unknown30 && Unknown1C && func_0026CE30(reinterpret_cast<const int*>(scene->Unknown74[i]))) {
                 handled = Unknown30->unknownSlot28(reinterpret_cast<const int*>(scene->Unknown74[i]));
             }
-            tFE3DUnknown74* record = scene->Unknown74[i];
             bool pressed = false;
-            if (record->Unknown3C) {
-                pressed = func_0026CEF8(record) != 0;
+            if (scene->Unknown74[i]->Unknown3C) {
+                pressed = func_0026CEF8(scene->Unknown74[i]) != 0;
             }
-            if (pressed && record->Unknown00 && handled == 0 && Unknown30) {
+            if (pressed && scene->Unknown74[i]->Unknown00 && handled == 0 && Unknown30) {
                 scene->Unknown05 = i + 1;
-                handled = Unknown30->unknownSlot28(reinterpret_cast<const int*>(record));
+                handled = Unknown30->unknownSlot28(reinterpret_cast<const int*>(scene->Unknown74[i]));
             }
         }
     } else if (isUnknown10(5)) {
