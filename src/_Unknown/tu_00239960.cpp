@@ -407,7 +407,6 @@ static inline bool tree_raySphereIntersect(const t4Vector& v, float vv, const t4
     return true;
 }
 
-// 99.8%, see doc/problematic_functions.md
 void SphereTree::checkTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
                                    const t4Vector& nodeCenter, int level, int node, t4Vector& hitPos, t4Vector& hitNorm)
 {
@@ -437,13 +436,17 @@ void SphereTree::checkTriCollision(const t4Vector& a, const t4Vector& b, const t
         float radiusSq = radius * radius;
         float distSqA = fromA * fromA;
         if (radiusSq < distSqA) {
-            bool miss = !tree_raySphereIntersect(fromA, distSqA, b - a, radiusSq);
+            // The match needs the names of the first two edges (99.8% without).
+            t4Vector edgeAB = b - a;
+            bool miss = !tree_raySphereIntersect(fromA, distSqA, edgeAB, radiusSq);
             if (miss) {
-                miss = !tree_raySphereIntersect(fromA, distSqA, c - a, radiusSq);
+                t4Vector edgeAC = c - a;
+                miss = !tree_raySphereIntersect(fromA, distSqA, edgeAC, radiusSq);
                 if (miss) {
                     t4Vector fromB = nodeCenter - b;
                     float distSqB = fromB * fromB;
-                    miss = !tree_raySphereIntersect(fromB, distSqB, c - b, radiusSq);
+                    t4Vector edgeBC = c - b;
+                    miss = !tree_raySphereIntersect(fromB, distSqB, edgeBC, radiusSq);
                     if (miss) {
                         return;
                     }
