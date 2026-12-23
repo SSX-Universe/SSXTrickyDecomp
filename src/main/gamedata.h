@@ -18,7 +18,7 @@ public:
     /* 0x1E */ unsigned char Unknown1E;
     /* 0x1F */ char Unknown1F[0x19];
     /* 0x38 */ int Unknown38;
-    /* 0x3C */ char Unknown3C[4];
+    /* 0x3C */ int Unknown3C;
     /* 0x40 */ int Unknown40;
     /* 0x44 */ int Unknown44;
     /* 0x48 */ char Unknown48[0x14];
