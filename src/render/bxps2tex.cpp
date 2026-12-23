@@ -1437,7 +1437,7 @@ void cPS2DrawStateMan::func_001C4340()
 
 INCLUDE_ASM("render/bxps2tex", func_001C4468__16cPS2DrawStateMani);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
+// 97.3%, see doc/problematic_functions.md
 // Makes the draw state node of the current state current: one already queued with the current textures, or a new one.
 // A linked node (linked != 0) hangs off the last node instead of being sorted on its own.
 void cPS2DrawStateMan::func_001C4468(int linked)
@@ -1459,12 +1459,12 @@ void cPS2DrawStateMan::func_001C4468(int linked)
     added->Unknown1C = CurrentUnknown1C;
     added->Unknown20 = CurrentUnknown20;
     added->TexState = CurrentTexState;
-    added->Unknown34 = linked;
-    added->Unknown38 = 0;
     added->Unknown2C = 0;
     added->Unknown30 = 0;
-    CurrentStateValid = true;
+    added->Unknown34 = linked;
+    added->Unknown38 = 0;
     CurrentDrawState = added;
+    CurrentStateValid = true;
     if (linked && last) {
         last->Unknown38 = added;
         last->Unknown34 = 1;
