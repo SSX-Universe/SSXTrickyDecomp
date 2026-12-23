@@ -16,7 +16,6 @@
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
-// 97.7%, see doc/problematic_functions.md
 cFE3DState* cFE3DStateCharacterSelect::func_002764A0()
 {
     cFE3DState* next;
