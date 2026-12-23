@@ -250,7 +250,7 @@ void cFlakeSpinnerLoad::func_002447A8(tSpinnerSlot* slots, float x, float y, int
     font.ScaleX = 1.27f;
     font.ScaleY = 1.34f;
     if (text) {
-        font.righttext(x + 240.0f, y + 52.0f + 5.0f, 0.6f, text);
+        font.righttext(x + 240.0f, y + 52.0f + 5.0f, text, 0.6f);
     }
     font.ScaleX = scaleX;
     font.ScaleY = scaleY;
@@ -1156,6 +1156,61 @@ void c1PFELoad::unknownSlot7()
 #endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot8__9c1PFELoad);
+#ifdef SKIP_ASM
+void c1PFELoad::unknownSlot8()
+{
+    D_00337C58->Unknown724->func_001E9458(12);
+    cUnknown19DEC0 title;
+    cUnknown19E388 line;
+    title.func_0019E380(&Font1);
+    title.setSound(1);
+    line.func_0019E380(&Font0);
+    line.setSound(1);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    title.func_0019DF90(0, Texts[0], 1.2f, 30.0f, 30.0f, Unknown40C.func_001F1448(1), 0, 1);
+    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+    float y = 98.0f;
+    Font0.righttext(460.0f, y, Texts[3], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[5], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[4], 1.16f);
+    y += 40.0f;
+    Font0.righttext(460.0f, y, Texts[6], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[7], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[8], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[9], 1.16f);
+    y += 40.0f;
+    Font0.righttext(460.0f, y, Texts[10], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[11], 1.16f);
+    y += 26.0f;
+    Font0.righttext(460.0f, y, Texts[12], 1.16f);
+    y = 98.0f;
+    line.func_0019E460(0, Texts[13], 1.16f, 475.0f, y, Unknown40C.func_001F1448(5), 0, Unknown40C.Unknown000[0] == 4);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[15], 1.16f, 475.0f, y, Unknown40C.func_001F1448(6), 0, Unknown40C.Unknown000[0] == 5);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[14], 1.16f, 475.0f, y, Unknown40C.func_001F1448(7), 0, Unknown40C.Unknown000[0] == 6);
+    y += 40.0f;
+    line.func_0019E460(0, Texts[16], 1.16f, 475.0f, y, Unknown40C.func_001F1448(8), 0, Unknown40C.Unknown000[0] == 7);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[17], 1.16f, 475.0f, y, Unknown40C.func_001F1448(9), 0, Unknown40C.Unknown000[0] == 8);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[18], 1.16f, 475.0f, y, Unknown40C.func_001F1448(10), 0, Unknown40C.Unknown000[0] == 9);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[19], 1.16f, 475.0f, y, Unknown40C.func_001F1448(11), 0, Unknown40C.Unknown000[0] == 10);
+    y += 40.0f;
+    line.func_0019E460(0, Texts[20], 1.16f, 475.0f, y, Unknown40C.func_001F1448(12), 0, Unknown40C.Unknown000[0] == 11);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[21], 1.16f, 475.0f, y, Unknown40C.func_001F1448(13), 0, Unknown40C.Unknown000[0] == 12);
+    y += 26.0f;
+    line.func_0019E460(0, Texts[22], 1.16f, 475.0f, y, Unknown40C.func_001F1448(14), 0, Unknown40C.Unknown000[0] == 13);
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", __9c2PFELoad);
 #ifdef SKIP_ASM
@@ -1369,44 +1424,44 @@ void c2PFELoad::unknownSlot8()
 {
     D_00337C58->Unknown724->func_001E9458(12);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-    func_0019D770(reinterpret_cast<int>(&Font1), Texts[0], 1.2f, 320.0f, 30.0f);
-    D_00337FE8.Colour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    Font1.func_0019D770(1.2f, 320.0f, 30.0f, Texts[0]);
+    D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float y = 202.0f;
-    Font0.centertext(320.0f, y, 1.16f, Texts[4]);
+    Font0.centertext(320.0f, y, Texts[4], 1.16f);
     y += 26.0f;
-    Font0.centertext(320.0f, y, 1.16f, Texts[5]);
+    Font0.centertext(320.0f, y, Texts[5], 1.16f);
     y += 40.0f;
-    Font0.centertext(320.0f, y, 1.16f, Texts[6]);
+    Font0.centertext(320.0f, y, Texts[6], 1.16f);
     y += 26.0f;
-    Font0.centertext(320.0f, y, 1.16f, Texts[7]);
+    Font0.centertext(320.0f, y, Texts[7], 1.16f);
     y += 26.0f;
-    Font0.centertext(320.0f, y, 1.16f, Texts[8]);
+    Font0.centertext(320.0f, y, Texts[8], 1.16f);
     y += 26.0f;
-    Font0.centertext(320.0f, y, 1.16f, Texts[9]);
+    Font0.centertext(320.0f, y, Texts[9], 1.16f);
     y = 202.0f;
-    Font0.righttext(210.0f, y, 1.16f, Texts[14]);
+    Font0.righttext(210.0f, y, Texts[14], 1.16f);
     y += 26.0f;
-    Font0.righttext(210.0f, y, 1.16f, Texts[15]);
+    Font0.righttext(210.0f, y, Texts[15], 1.16f);
     y += 40.0f;
-    Font0.righttext(210.0f, y, 1.16f, Texts[16]);
+    Font0.righttext(210.0f, y, Texts[16], 1.16f);
     y += 26.0f;
-    Font0.righttext(210.0f, y, 1.16f, Texts[17]);
+    Font0.righttext(210.0f, y, Texts[17], 1.16f);
     y += 26.0f;
-    Font0.righttext(210.0f, y, 1.16f, Texts[18]);
+    Font0.righttext(210.0f, y, Texts[18], 1.16f);
     y += 26.0f;
-    Font0.righttext(210.0f, y, 1.16f, Texts[19]);
+    Font0.righttext(210.0f, y, Texts[19], 1.16f);
     y = 202.0f;
-    Font0.text(430.0f, y, 1.16f, Texts[24]);
+    Font0.text(430.0f, y, Texts[24], 1.16f);
     y += 26.0f;
-    Font0.text(430.0f, y, 1.16f, Texts[25]);
+    Font0.text(430.0f, y, Texts[25], 1.16f);
     y += 40.0f;
-    Font0.text(430.0f, y, 1.16f, Texts[26]);
+    Font0.text(430.0f, y, Texts[26], 1.16f);
     y += 26.0f;
-    Font0.text(430.0f, y, 1.16f, Texts[27]);
+    Font0.text(430.0f, y, Texts[27], 1.16f);
     y += 26.0f;
-    Font0.text(430.0f, y, 1.16f, Texts[28]);
+    Font0.text(430.0f, y, Texts[28], 1.16f);
     y += 26.0f;
-    Font0.text(430.0f, y, 1.16f, Texts[29]);
+    Font0.text(430.0f, y, Texts[29], 1.16f);
 }
 #endif
 
@@ -1526,6 +1581,43 @@ void cFELoadFromQuit::unknownSlot7()
 #endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot8__15cFELoadFromQuit);
+#ifdef SKIP_ASM
+void cFELoadFromQuit::unknownSlot8()
+{
+    D_00337C58->Unknown724->func_001E9458(12);
+    cUnknown19DEC0 title;
+    cUnknown19E388 line;
+    title.func_0019E380(&Font1);
+    title.setSound(1);
+    line.func_0019E380(&Font0);
+    if (Unknown40C.Unknown000[3] != 1) {
+        line.setSound(1);
+    }
+    if (UnknownB4 == 4) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        Font1.func_0019D568(1.2f, 30.0f, 27.0f, Texts[0]);
+        float x = 320.0f;
+        float left = 620.0f - textExtent(&Font0, func_002C5160(getTexts(), Unknown1B4C * 2 + 0xCFF), 0, 1.2f);
+        if (left < 320.0f) {
+            x = left;
+        }
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        Font0.text(x, 127.0f, func_002C5160(getTexts(), Unknown1B4C * 2 + 0xCFF), 1.2f);
+        cUnknown195FF0& message = Unknown6DC;
+        message.func_00196028(&Font0);
+        message.func_00195EE8();
+        message.Unknown3C = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
+        message.Unknown6C = 0;
+        message.func_001961F0(1.07f, 1.07f);
+        message.func_00196070(320.0f, 205.0f, 280.0f, 320.0f);
+        message.func_00196088(func_002C5160(getTexts(), Unknown1B4C * 2 + 0xD00));
+        message.func_00196218(0);
+        message.Unknown6C = 0;
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        message.func_001957D8(-1, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", __18cTrickTutorialLoad);
 #ifdef SKIP_ASM
@@ -1623,6 +1715,50 @@ void cTrickTutorialLoad::unknownSlot7()
 #endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot8__18cTrickTutorialLoad);
+#ifdef SKIP_ASM
+void cTrickTutorialLoad::unknownSlot8()
+{
+    D_00337C58->Unknown724->func_001E9458(12);
+    if (Unknown9EC) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        Font1.func_0019D770(1.4f, 320.0f, 25.0f, Texts[0]);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        if (D_0032B390.Options.Unknown1684 == 0) {
+            Font0.centertext(320.0f, 374.0f, func_002C5160(getTexts(), 0xD28), 1.0f);
+        } else {
+            Font0.centertext(320.0f, 374.0f, func_002C5160(getTexts(), 0xD29), 1.0f);
+        }
+        if (D_0032B390.Options.Unknown1684 == 0) {
+            Font0.righttext(160.0f, 153.0f, func_002C5160(getTexts(), 0xC7C), 1.0f);
+            Font0.righttext(160.0f, 167.0f, func_002C5160(getTexts(), 0xC7D), 1.0f);
+            Font0.righttext(160.0f, 200.0f, func_002C5160(getTexts(), 0xC7E), 1.0f);
+            Font0.righttext(160.0f, 214.0f, func_002C5160(getTexts(), 0xC7F), 1.0f);
+            Font0.righttext(130.0f, 245.0f, func_002C5160(getTexts(), 0xC80), 0.85f);
+            Font0.righttext(130.0f, 295.0f, func_002C5160(getTexts(), 0xC82), 1.0f);
+            Font0.text(470.0f, 159.0f, func_002C5160(getTexts(), 0xDE2), 1.0f);
+        } else {
+            Font0.righttext(160.0f, 153.0f, func_002C5160(getTexts(), 0xC84), 1.0f);
+            Font0.righttext(160.0f, 167.0f, func_002C5160(getTexts(), 0xC85), 1.0f);
+            Font0.righttext(160.0f, 200.0f, func_002C5160(getTexts(), 0xC86), 1.0f);
+            Font0.righttext(160.0f, 214.0f, func_002C5160(getTexts(), 0xC87), 1.0f);
+            Font0.righttext(130.0f, 245.0f, func_002C5160(getTexts(), 0xC88), 0.85f);
+            Font0.righttext(130.0f, 259.0f, func_002C5160(getTexts(), 0xC81), 0.85f);
+            Font0.righttext(130.0f, 295.0f, func_002C5160(getTexts(), 0xC89), 1.0f);
+            Font0.righttext(130.0f, 309.0f, func_002C5160(getTexts(), 0xC83), 1.0f);
+            Font0.text(470.0f, 159.0f, func_002C5160(getTexts(), 0xC8E), 1.0f);
+        }
+        func_0014EED0(&Slots[21], 140.0f, 240.0f, 0, 0.72f, 0.72f);
+        func_0014EED0(&Slots[22], 140.0f, 290.0f, 0, 0.72f, 0.72f);
+        Font0.text(190.0f, 125.0f, func_002C5160(getTexts(), 0xC8D), 1.0f);
+        Font0.text(360.0f, 125.0f, func_002C5160(getTexts(), 0xC8D), 1.0f);
+        Font0.righttext(310.0f, 320.0f, func_002C5160(getTexts(), 0xC8B), 1.0f);
+        Font0.text(330.0f, 320.0f, func_002C5160(getTexts(), 0xC8C), 1.0f);
+        Font0.text(470.0f, 228.0f, func_002C5160(getTexts(), 0xC90), 1.0f);
+        Font0.text(470.0f, 253.0f, func_002C5160(getTexts(), 0xC91), 0.85f);
+        Font0.text(470.0f, 290.0f, func_002C5160(getTexts(), 0xC8A), 1.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", __17cRiderRankingLoad);
 #ifdef SKIP_ASM
@@ -1766,6 +1902,51 @@ void cRiderRankingLoad::unknownSlot7()
 #endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot8__17cRiderRankingLoad);
+#ifdef SKIP_ASM
+void cRiderRankingLoad::unknownSlot8()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cUnknown19DEC0 title;
+    cUnknown19E388 line;
+    title.func_0019E380(&Font0);
+    title.setSound(1);
+    line.func_0019E380(&Font0);
+    line.setSound(1);
+    if (UnknownB4 == 4) {
+        graphics->func_001E9458(10);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        Font1.func_0019D568(1.1f, 15.0f, 25.0f, func_002C5160(getTexts(), 0xE73));
+        Font1.func_0019D568(1.1f, 46.0f, 54.0f, func_002C5160(getTexts(), 0xE74));
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        title.func_0019DF90(0, Text0, 1.2f, 320.0f, 110.0f, Unknown40C.func_001F1448(1), 0, 1);
+        cUnknown195FF0 message;
+        message.func_00196028(&Font0);
+        message.func_00195EE8();
+        message.Unknown3C = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
+        message.Unknown6C = 0;
+        message.Unknown24 = 0;
+        message.Unknown20 = 0;
+        message.func_001961F0(1.06f, 1.06f);
+        message.func_00196070(320.0f, 152.0f, 270.0f, 120.0f);
+        message.func_00196088(Text1);
+        message.func_00196218(0);
+        message.Unknown6C = 0;
+        message.func_001957D8(Unknown40C.func_001F1448(2), 0);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        Font0.righttext(380.0f, 290.0f, Text2, 1.2f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        title.func_0019DF90(0, Text3, 1.2f, 410.0f, 290.0f, Unknown40C.func_001F1448(3), 1, 1);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        Font0.righttext(380.0f, 323.0f, Text4, 1.2f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        title.func_0019DF90(0, Text5, 1.2f, 410.0f, 323.0f, Unknown40C.func_001F1448(4), 1, 1);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        Font0.righttext(380.0f, 356.0f, Text6, 1.2f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        title.func_0019DF90(0, Text7, 1.2f, 410.0f, 356.0f, Unknown40C.func_001F1448(5), 1, 1);
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", func_0024FF58);
 
