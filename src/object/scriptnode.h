@@ -69,6 +69,11 @@ struct tRailScript {
     /* 0x0 */ unsigned int Flags; // the high half is what it starts with
     /* 0x4 */ int Unknown4;
 };
+// The scripts of an instance, by the index func_0025FE78's callers pass (0 to 4 are used); -1 for none.
+// Descriptive name. Size 0x1C.
+struct tInstanceScriptRow {
+    /* 0x0 */ int Scripts[7];
+};
 // The course's .ssf file (descriptive name).
 struct tCourseScripts {
     /* 0x00 */ char Unknown00[4];
@@ -79,7 +84,7 @@ struct tCourseScripts {
     /* 0x08 */ char Unknown08[8];
     /* 0x10 */ union {
         int IndicesOffset; // resolved to a pointer
-        int (*Indices)[7];
+        tInstanceScriptRow* Indices; // tInstanceScripts' Index says which row an instance has
     };
     /* 0x14 */ int NumSphereTreeLists;
     /* 0x18 */ union {

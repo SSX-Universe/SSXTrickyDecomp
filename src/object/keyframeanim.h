@@ -32,15 +32,17 @@ struct tAnimRecord {
 // Small methods over the segment and channel records (no data of their own).
 class cAnimSegment : public tSegmentRecord {
 public:
-    // The segment's cubic at time, which is held inside the segment.
-    float getValue(const float time) const
+    // The segment's cubic at time, which is held inside the segment. SSX 3's returns the value; Tricky's stores it in
+    // each branch (returned, cAnimFrame::update drops from a match to 92.2%).
+    void getValue(const float time, float& value) const
     {
         if (time < m_fStart) {
-            return ((m_fvInv[0] * m_fStart + m_fvInv[1]) * m_fStart + m_fvInv[2]) * m_fStart + m_fvInv[3];
+            value = ((m_fvInv[0] * m_fStart + m_fvInv[1]) * m_fStart + m_fvInv[2]) * m_fStart + m_fvInv[3];
         } else if (m_fEnd < time) {
-            return ((m_fvInv[0] * m_fEnd + m_fvInv[1]) * m_fEnd + m_fvInv[2]) * m_fEnd + m_fvInv[3];
+            value = ((m_fvInv[0] * m_fEnd + m_fvInv[1]) * m_fEnd + m_fvInv[2]) * m_fEnd + m_fvInv[3];
+        } else {
+            value = ((m_fvInv[0] * time + m_fvInv[1]) * time + m_fvInv[2]) * time + m_fvInv[3];
         }
-        return ((m_fvInv[0] * time + m_fvInv[1]) * time + m_fvInv[2]) * time + m_fvInv[3];
     }
     bool checkTime(const float time) const { return m_fStart <= time && time < m_fEnd; }
     bool checkEndTime(const float time) const { return time < m_fEnd; }

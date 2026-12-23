@@ -523,6 +523,8 @@ void cBankMonitorInstance::Fade(float time, int volume, bool stopAtEnd)
 }
 #endif
 
+INCLUDE_RODATA("sound/bankmonitor", D_0039E780);
+
 INCLUDE_ASM("sound/bankmonitor", __12cBankMonitor14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 cBankMonitor::cBankMonitor(eSOUNDDEF_MODE audioMode)

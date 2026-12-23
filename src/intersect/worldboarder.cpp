@@ -143,6 +143,8 @@ cWorldBoarder::~cWorldBoarder()
 }
 #endif
 
+INCLUDE_RODATA("intersect/worldboarder", _vt$13cWorldBoarder);
+
 INCLUDE_ASM("intersect/worldboarder", __tf13cWorldBoarder);
 
 INCLUDE_ASM("intersect/worldboarder", func_00257D50__FRC8t4Vectorf);
@@ -166,6 +168,3 @@ void func_00257D80(void* block)
     }
 }
 #endif
-
-INCLUDE_RODATA("intersect/worldboarder", _vt$13cWorldBoarder);
-

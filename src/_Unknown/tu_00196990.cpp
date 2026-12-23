@@ -55,4 +55,6 @@ float cEventPath::getBaseDistanceLeft() const
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00196990", D_0038AC10);
+
 INCLUDE_ASM("_Unknown/tu_00196990", __tf10cEventPath);

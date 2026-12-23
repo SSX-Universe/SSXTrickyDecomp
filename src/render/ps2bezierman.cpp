@@ -312,7 +312,6 @@ void cPS2BezierMan::DrawPatches(cPS2GraphicsMan* gfxMan)
 
 INCLUDE_ASM("render/ps2bezierman", func_001DA5C8__13cPS2BezierManP15cPS2GraphicsMan);
 
-// 99.9%: only the stack slot of the first `second` differs (0x58; ours 0x5C)
 #ifdef SKIP_ASM
 // Draws the patches that the queued entries' boxes fall on, a second pass for each entry over the patch, and takes them
 // off their lists.
@@ -322,8 +321,10 @@ void cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan* gfxMan)
     tPatchEntry* previous;
     int hits[8];
     int numHits;
+    int i;
     int j;
     int program;
+    int second;
     unsigned long* end;
     unsigned long* packet;
     unsigned short texture;
@@ -337,7 +338,7 @@ void cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan* gfxMan)
     gfxMan->func_001E9338(0, 0);
     gfxMan->func_001E9338(2, 1);
     gfxMan->ComputeNetMatrix();
-    for (int i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         tPatchList* list = &mLists[i];
         if (list->NumPatches) {
             setCommand(gfxMan, list->Command);
@@ -371,7 +372,7 @@ void cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan* gfxMan)
                     gfxMan->func_001E91E8(1, 1);
                     gfxMan->AddDMAToWorld(packet, end, false);
                     gfxMan->func_001E91E8(2, 1);
-                    int second = entry->Flag + 2;
+                    second = entry->Flag + 2;
                     for (j = 0; j < numHits; j++) {
                         packet = vifPtr;
                         packet[0] = 0x10000009;
@@ -443,7 +444,7 @@ void cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan* gfxMan)
                 gfxMan->func_001E91E8(1, 1);
                 gfxMan->AddDMAToWorld(packet, end, false);
                 gfxMan->func_001E91E8(2, 1);
-                int second = entry->Flag + 2;
+                second = entry->Flag + 2;
                 for (j = 0; j < numHits; j++) {
                     packet = vifPtr;
                     packet[0] = 0x1000000A;

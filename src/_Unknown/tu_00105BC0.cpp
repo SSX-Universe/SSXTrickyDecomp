@@ -3,6 +3,8 @@
 #include "camera/camera.h"
 #include "sound/soundsys.h" // retail has cSoundManager's type name in this file
 
+INCLUDE_RODATA("_Unknown/tu_00105BC0", D_00360610);
+
 INCLUDE_ASM("_Unknown/tu_00105BC0", update__18cSitAndWaitControlRC11tControlCmd);
 #ifdef SKIP_ASM
 void cSitAndWaitControl::update(const tControlCmd& cmd)

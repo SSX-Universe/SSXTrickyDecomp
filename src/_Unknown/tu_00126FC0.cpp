@@ -1,6 +1,8 @@
 #include "common.h"
 #include "ai/ai.h"
 
+INCLUDE_RODATA("_Unknown/tu_00126FC0", D_00368BE0);
+
 INCLUDE_ASM("_Unknown/tu_00126FC0", func_00126FC0__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_00126FC0()
@@ -69,3 +71,6 @@ void cBoarder::func_00126FC0()
     }
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00126FC0", D_00368D48);
+

@@ -9,16 +9,16 @@
 #include "math/eamath.h"
 #include <stdio.h>
 
-extern const char* D_003258B0[];
 extern tAnimKey D_0039E468;
 extern tAnimKey D_003BC530[0x584];
 extern int D_003BDB40[0x584];
 extern const char D_00321190[]; // "data/char/anm.big"
-extern char* D_003242A0[0x584];
 
 int bxStringHash(char* name);
 
 #endif
+
+#include "_Unknown/tu_00157DA0_data.inc"
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", __12tAnimMemBank);
 #ifdef SKIP_ASM
@@ -82,27 +82,40 @@ void tAnimMemBank::func_00157EA8()
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00157ED8__10tAnimTrackf);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
+// Descriptive names, as below: what a track starts with, and each part of a track of type 5. The tracks aren't aligned, so
+// it is put together from bytes.
 union tTrackHeader {
     unsigned short Value;
     struct {
         unsigned short Type : 4;
         short Length : 12;
     } Bits;
+    struct {
+        unsigned short Byte0 : 8;
+        unsigned short Byte1 : 8;
+    } Bytes;
 };
+
+static inline tTrackHeader fetchHeader(const unsigned char* data)
+{
+    tTrackHeader header;
+    header.Bytes.Byte0 = data[0];
+    header.Bytes.Byte1 = data[1];
+    return header;
+}
 
 float tAnimTrack::func_00157ED8(float time)
 {
     const unsigned char* data = reinterpret_cast<const unsigned char*>(Data);
     tTrackHeader header;
-    header.Value = data[0] | (data[1] << 8);
+    tTrackHeader part;
+    header = fetchHeader(data);
     if (header.Bits.Type != 5) {
         return func_00158030(data, time);
     }
     data += 2;
     for (signed char i = 0; i < header.Bits.Length; i++) {
-        tTrackHeader part;
-        part.Value = data[0] | (data[1] << 8);
+        part = fetchHeader(data);
         int frames = part.Bits.Length;
         if (time <= frames - 1) {
             return func_00158030(data, time);
@@ -187,7 +200,7 @@ union tTrackShort {
 // bytes, halfwords or floats to interpolate in.
 float tAnimTrack::func_00158030(const unsigned char* data, float time)
 {
-    int type = data[0] & 0xF;
+    int type = fetchHeader(data).Bits.Type;
     float value = 0.0f;
     data += 2;
     switch (type) {
@@ -1205,8 +1218,3 @@ cBoarderSequence* tSkelSequenceList::func_0015A700()
 #endif
 
 INCLUDE_RODATA("_Unknown/tu_00157DA0", _vt$16cBoarderSequence);
-
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
-#include "_Unknown/tu_00157DA0_data.inc"
-#include "_Unknown/tu_00157DA0_names.inc"

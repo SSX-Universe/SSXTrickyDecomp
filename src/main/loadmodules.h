@@ -147,6 +147,17 @@ struct tAIUnknown335400 {
 extern int D_003353F8;
 extern tAIUnknown335400 D_00335400[];
 
+// The prizes of the race: returns how many there are, and sets prizes to the first one.
+// Descriptive name: getPrizes. Two functions show it in retail: func_0024F520 (main/loadmodules) and func_001C0050 of
+// cUnlockedOverlay (ui/overlayman) both read the two symbols and end in a plain call, where the reads written in place
+// give a tail call (93.7% and 98.4%). There is no stack slot for the pointer. The other two functions with both reads
+// before a loop (func_001A88F8 in ui/overlayman, func_00232330 in _Unknown/tu_002307F0) match either way.
+inline int getPrizes(const tAIUnknown335400*& prizes)
+{
+    prizes = D_00335400;
+    return D_003353F8;
+}
+
 void func_0014EED0(void* record, float x, float y, int flags, float scaleX, float scaleY); // draws a picture record
 void func_001FC178(void* record, float x, float y, float width, float height, int flags);
 void func_001FC728(void* record, float x, float y, float width, float height, int flags, float a, float b);
@@ -167,21 +178,6 @@ extern char D_003463D8[];
 
 // The sound system object (D_00343050).
 extern cBXAudio* D_00343050;
-
-// The base of the modules that run while something loads (RTTI cLoadModule, vtable 0x386F40, size 4).
-// cVideoLoadModule derives from it too. Slots 1-3, 5 and 6 are pure virtual.
-class cLoadModule {
-public:
-    virtual ~cLoadModule();
-    virtual void unknownSlot1() = 0;
-    virtual int unknownSlot2() = 0;
-    virtual int unknownSlot3() = 0;
-    virtual void func_00182060(); // empty
-    virtual void unknownSlot5() = 0;
-    virtual void unknownSlot6() = 0;
-
-    // vtable pointer at 0x0
-};
 
 // The loading screen with the flake spinner and the base of the other eight (RTTI cFlakeSpinnerLoad, vtable
 // 0x3A5338). Size 0x40C.
