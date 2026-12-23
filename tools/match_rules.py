@@ -38,6 +38,8 @@ A function matches when objdiff reports 100%, or when the only differences are:
     (`jal textf__5cFontffPCce`), and docs/proto_linkonce_matches.txt lists X's and Y's addresses among the
     places of one group of byte-identical inline copies. A name can only have one address, so the other copies
     can't share it. Only the listed groups count (no name matching); user approved.
+
+Neither this nor objdiff sees a type-info function's table of bases, so those are also proved by tools/type_info.py.
 """
 import re
 

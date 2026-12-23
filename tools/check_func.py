@@ -22,6 +22,7 @@ import json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import match_rules
 import check_strings
+import type_info
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OBJDIFF = os.path.join(ROOT, "tools", "objdiff", "objdiff-cli-linux-x86_64")
@@ -73,6 +74,7 @@ def main():
         return None
 
     left, right = find("left"), find("right")
+    proved = type_info.check_unit(type_info.Retail(), data, unit["base_path"])
     if left is None:
         sys.exit(f"{symbol} not found in the target object (check the INCLUDE_ASM name)")
     if right is None:
@@ -94,6 +96,9 @@ def main():
     if wrongf:
         matched = False
         notes = ["WRONG FLOAT CONSTANT: " + "; ".join(wrongf)] + notes
+    if proved.get(symbol):
+        matched = False
+        notes = ["WRONG TYPE INFO: " + "; ".join(proved[symbol])] + notes
     lr, rr = match_rules.rows(left), match_rules.rows(right)
     note = f" ({'; '.join(notes)})" if notes else ""
     print(f"{symbol}: {'MATCH' if matched else f'{pct:.2f}%'}{note}  (target {left.get('size')} bytes, current {right.get('size')} bytes)")
@@ -113,6 +118,7 @@ def check_unit(data, unit):
     right = {s["name"]: s for s in data["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
     secs = check_strings.sections(unit["base_path"])
     retail = open(check_strings.ELF, "rb").read()
+    proved = type_info.check_unit(type_info.Retail(retail), data, unit["base_path"])
     total = matched_count = 0
     for left in data["left"]["symbols"]:
         if left.get("kind") != "SYMBOL_FUNCTION" or left["name"] not in right:
@@ -125,6 +131,9 @@ def check_unit(data, unit):
         if matched and check_strings.wrong_literals(left, r, secs, retail):
             matched = False
             print(f"WRONG STRING LITERAL in {left['name']} (see check_strings.py)")
+        if matched and proved.get(left["name"]):
+            matched = False
+            print(f"WRONG TYPE INFO in {left['name']}: {'; '.join(proved[left['name']])}")
         matched_count += matched
         print(f"{'MATCH ' if matched else f'{pct:5.1f}%'}  {left['name']}")
     # A body whose mangled name isn't in the retail object is compared with nothing: usually a wrong argument

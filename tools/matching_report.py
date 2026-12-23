@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_strings
 import match_rules
+import type_info
 
 ROOT = Path(__file__).resolve().parent.parent
 OBJDIFF = ROOT / "tools" / "objdiff" / "objdiff-cli-linux-x86_64"
@@ -53,6 +54,7 @@ def diff_unit(unit, tmp):
 def collect(units):
     """[(unit, name, demangled, size, status, percent)] over every function of every code unit."""
     retail = Path(check_strings.ELF).read_bytes()
+    type_infos = type_info.Retail(retail)
     tmp = tempfile.mktemp(suffix=".json")
     rows = []
     for unit in units:
@@ -67,6 +69,7 @@ def collect(units):
         data = diff_unit(unit, tmp)
         secs = check_strings.sections(str(ROOT / unit["base_path"])) if has_src else None
         right = {s["name"]: s for s in data.get("right", {}).get("symbols", []) if s.get("kind") == "SYMBOL_FUNCTION"}
+        proved = type_info.check_unit(type_infos, data, ROOT / unit["base_path"]) if has_src else {}
         for left in data.get("left", {}).get("symbols", []):
             name = left.get("name")
             if left.get("kind") != "SYMBOL_FUNCTION" or not name or name.endswith(".NON_MATCHING"):
@@ -79,6 +82,8 @@ def collect(units):
                 continue
             matched, pct, _ = match_rules.compare(left, r)
             if matched and check_strings.wrong_literals(left, r, secs, retail):
+                matched = False
+            if matched and proved.get(name):
                 matched = False
             rows.append((unit["name"], name, left.get("demangled_name"), size,
                          "Matching" if matched else "Partial", 100.0 if matched else pct))
@@ -131,6 +136,10 @@ def write_markdown(rows, kept, date, desc, output, unbuilt):
     L += [f"| **Total** | **{total:,}** | |", ""]
     mb = sum(r[3] for r in rows if r[4] == "Matching")
     tb = sum(r[3] for r in rows)
+    infos = type_info.Retail()
+    made = [r for r in rows if r[4] == "Matching" and infos.address(r[1]) in infos.functions]
+    L += [f"Of the matching functions, {len(made)} are type info: the compiler writes them from the class declarations, so "
+          "they aren't decompiled code (`tools/type_info.py` compares them with retail).", ""]
     L += [f"Code matched: {mb:,} of {tb:,} bytes ({mb / tb * 100:.2f}%).", ""]
     kb = sum(r[3] for r in kept)
     L += [f"Not counted above: {len(kept):,} functions ({kb:,} bytes) in asm segments with no source file: the Sony "

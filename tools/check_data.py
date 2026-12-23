@@ -16,7 +16,8 @@ Run after `python3 configure.py -c --objects && ninja` (it reads obj/current; de
 Exits non-zero if a matching function has a wrong value. Partials are only listed, because their rows may be paired wrongly.
 What can't be decided is listed under "check by hand"; a partial's references with no counterpart are only counted.
 
-It doesn't look at strings (check_strings.py), jump tables (check_jumptables.py) or vtables, and it can't see:
+It doesn't look at strings (check_strings.py), jump tables (check_jumptables.py), vtables or the type-info functions, whose
+strings and tables of bases tools/type_info.py compares with their real length, and it can't see:
   - data the C++ only declares (`extern float D_XXXXXXXX;`): there is no value to compare;
   - data no compiled function refers to, and functions that are still INCLUDE_ASM;
   - the end of an unnamed object when retail's has more elements than ours.
@@ -26,6 +27,7 @@ import functools, json, os, re, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_strings
 import match_rules
+import type_info
 from check_jumptables import Object, R_MIPS_32
 from check_strings import ELF, ROOT, c_string, retail_bytes
 
@@ -229,6 +231,7 @@ def main():
         sys.exit(f"{len(missing)} objects are missing (e.g. {missing[0]}): run ./configure.py -c --objects && ninja")
 
     retail = open(ELF, "rb").read()
+    types = type_info.Retail(retail)
     wrong, partial, by_hand = [], [], []
     functions = references = skipped = 0
     for unit in chosen:
@@ -242,6 +245,8 @@ def main():
         for left in diff["left"]["symbols"]:
             r = right.get(left["name"])
             if left.get("kind") != "SYMBOL_FUNCTION" or r is None or not r.get("instructions"):
+                continue
+            if types.address(left["name"]) in types.functions:
                 continue
             functions += 1
             code = obj.relocations.get(compiled[left["name"]], {})
