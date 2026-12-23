@@ -107,17 +107,35 @@ struct tAIUnknownRefHash {
 struct tAIUnknownRefHashBlock {
     /* 0x00 */ int Length;
     /* 0x04 */ int Count04;
-    /* 0x08 */ tAIUnknownRefHash* Hashes08;
+    /* 0x08 */ union {
+        int Offset08; // resolved to a pointer
+        tAIUnknownRefHash* Hashes08;
+    };
     /* 0x0C */ int Count0C;
-    /* 0x10 */ tAIUnknownRefHash* Hashes10;
+    /* 0x10 */ union {
+        int Offset10; // resolved to a pointer
+        tAIUnknownRefHash* Hashes10;
+    };
     /* 0x14 */ int Count14;
-    /* 0x18 */ tAIUnknownRefHash* Hashes18;
+    /* 0x18 */ union {
+        int Offset18; // resolved to a pointer
+        tAIUnknownRefHash* Hashes18;
+    };
     /* 0x1C */ int Count1C;
-    /* 0x20 */ tAIUnknownRefHash* Hashes20;
+    /* 0x20 */ union {
+        int Offset20; // resolved to a pointer
+        tAIUnknownRefHash* Hashes20;
+    };
     /* 0x24 */ int Count24;
-    /* 0x28 */ tAIUnknownRefHash* Hashes28;
+    /* 0x28 */ union {
+        int Offset28; // resolved to a pointer
+        tAIUnknownRefHash* Hashes28;
+    };
     /* 0x2C */ int Count2C;
-    /* 0x30 */ tAIUnknownRefHash* Hashes30;
+    /* 0x30 */ union {
+        int Offset30; // resolved to a pointer
+        tAIUnknownRefHash* Hashes30;
+    };
 };
 
 class cAIUnknownRefHeader {

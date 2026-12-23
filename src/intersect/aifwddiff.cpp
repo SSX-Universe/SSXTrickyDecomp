@@ -11,7 +11,6 @@ cBxCache::~cBxCache()
 
 INCLUDE_ASM("intersect/aifwddiff", func_00251C20__8cBxCacheii);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 void cBxCache::func_00251C20(int numSlots, int slotSize)
 {
     func_00251D18();
@@ -20,8 +19,8 @@ void cBxCache::func_00251C20(int numSlots, int slotSize)
     Data = new ("CacheBuffer", 0) char[numSlots * slotSize];
     Slots = new ("CacheHits", 0) tBxCacheSlot[numSlots];
     for (int i = 0; i < NumSlots; i++) {
-        Slots[i].Unknown4 = 0;
         Slots[i].Hits = 0;
+        Slots[i].Unknown4 = 0;
     }
 }
 #endif
@@ -57,19 +56,15 @@ void cBxCache::func_00251D70()
 
 INCLUDE_ASM("intersect/aifwddiff", func_00251DB8__8cBxCache);
 #ifdef SKIP_ASM
-// Picks the entry to reuse: the first free one (hits + unknown <= 0), else the one with the smallest sum. Marks it
-// used and returns its data.
-// 64.0%, see doc/problematic_functions.md
 char* cBxCache::func_00251DB8()
 {
-    char* data = Data;
-    int count = NumSlots;
-    tBxCacheSlot* slots = Slots;
     int smallest = 2000000000;
+    tBxCacheSlot* slots = Slots;
     int best = 0;
     int i;
-    for (i = 0; i < count; i++) {
-        int sum = slots[i].Unknown4 + slots[i].Hits;
+    tBxCacheSlot* slot = slots;
+    for (i = 0; i < NumSlots; i++) {
+        int sum = slot->Unknown4 + slot->Hits;
         if (sum <= 0) {
             break;
         }
@@ -77,12 +72,13 @@ char* cBxCache::func_00251DB8()
             smallest = sum;
             best = i;
         }
+        slot++;
     }
-    if (i >= count) {
+    if (i >= NumSlots) {
         i = best;
     }
     slots[i].Hits = 2;
-    return i * SlotSize + data;
+    return i * SlotSize + Data;
 }
 #endif
 

@@ -44,7 +44,6 @@ int cCourseResolve_PS2::ResolveParticleMesh(tPS2ParticleMesh* mesh)
 
 INCLUDE_ASM("main/courseresolve_ps2", func_00255DF0__FP18cCourseResolve_PS2PC14tPS2CourseData);
 #ifdef SKIP_ASM
-// 83%, see doc/problematic_functions.md
 int func_00255DF0(cCourseResolve_PS2* resolve, const tPS2CourseData* data)
 {
     if (data == 0) {
@@ -53,10 +52,7 @@ int func_00255DF0(cCourseResolve_PS2* resolve, const tPS2CourseData* data)
     if (data->NumModels > 4000) {
         return 6;
     }
-    if (data->Models == 0) {
-        return 0;
-    }
-    if (func_00255E48(resolve, data->NumModels, data->Models)) {
+    if (data->Models != 0 && func_00255E48(resolve, data->NumModels, data->Models) != 0) {
         return 0;
     }
     return 0;

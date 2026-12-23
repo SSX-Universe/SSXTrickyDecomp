@@ -161,7 +161,6 @@ int cCourseResolve_Common::ResolveTGroupHeader(tPS2TGroupData* data, tResolveFil
 
 INCLUDE_ASM("main/courseresolve_common", ResolveTGroups__21cCourseResolve_CommonP14tPS2TGroupData);
 #ifdef SKIP_ASM
-// 94%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveTGroups(tPS2TGroupData* data)
 {
     ResolveDebugPrint("RESOLVING TGROUPS");
@@ -216,9 +215,8 @@ int cCourseResolve_Common::ResolveTGroup(tPS2TGroup* group)
     }
     int i;
     tPS2INode* inode = group->INodes;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < 16; i++, inode++) {
         ResolveINode(reinterpret_cast<int>(group), inode);
-        inode++;
     }
     tPatchRef* patch = group->Patches;
     for (i = 0; i < group->NumPatches; i++) {
@@ -496,7 +494,6 @@ int cCourseResolve_Common::ResolveModels(int count, tPS2ModelDMA* models)
 
 INCLUDE_ASM("main/courseresolve_common", ResolveModel__21cCourseResolve_CommonP12tPS2ModelDMA);
 #ifdef SKIP_ASM
-// 91%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveModel(tPS2ModelDMA* model)
 {
     ResolveDebugPrint("### RESOLVING MODEL");
@@ -519,7 +516,6 @@ int cCourseResolve_Common::ResolveModel(tPS2ModelDMA* model)
 
 INCLUDE_ASM("main/courseresolve_common", ResolveModelHierarchies__21cCourseResolve_CommoniP13tPS2Hierarchy);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveModelHierarchies(int count, tPS2Hierarchy* hierarchies)
 {
     ResolveDebugPrint("### RESOLVING MODEL HEIRARCHIES");
@@ -629,7 +625,6 @@ int cCourseResolve_Common::ResolveParticleModels(int count, tPS2ParticleModel* m
 
 INCLUDE_ASM("main/courseresolve_common", ResolveParticleModel__21cCourseResolve_CommonP17tPS2ParticleModel);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveParticleModel(tPS2ParticleModel* model)
 {
     ResolveDebugPrint("### RESOLVING PARTICLE MODEL");
@@ -645,7 +640,6 @@ int cCourseResolve_Common::ResolveParticleModel(tPS2ParticleModel* model)
 
 INCLUDE_ASM("main/courseresolve_common", ResolveParticleModelHierarchies__21cCourseResolve_CommoniP21tPS2ParticleHierarchy);
 #ifdef SKIP_ASM
-// 93.1%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveParticleModelHierarchies(int count, tPS2ParticleHierarchy* hierarchies)
 {
     ResolveDebugPrint("### RESOLVING PARTICLE MODEL HEIRARCHIES");
@@ -699,13 +693,14 @@ INCLUDE_ASM("main/courseresolve_common", ResolveMaterialBlocks__21cCourseResolve
 int cCourseResolve_Common::ResolveMaterialBlocks(int count, int* blocks)
 {
     ResolveDebugPrint("### RESOLVING MATERIAL BLOCKS");
+    int* block = blocks;
     for (int i = 0; i < count; i++) {
-        tMaterialRef* material = reinterpret_cast<tMaterialRef*>(blocks + 1);
-        for (int j = 0; j < *blocks; j++) {
+        tMaterialRef* material = reinterpret_cast<tMaterialRef*>(block + 1);
+        for (int j = 0; j < *block; j++) {
             material->Pointer = RefMan.func_00254AF0(material->Index);
             material++;
         }
-        blocks += *blocks + 1;
+        block += *block + 1;
     }
     return 1;
 }
@@ -713,7 +708,6 @@ int cCourseResolve_Common::ResolveMaterialBlocks(int count, int* blocks)
 
 INCLUDE_ASM("main/courseresolve_common", ResolveAnimation__21cCourseResolve_CommonP13tPS2Animation);
 #ifdef SKIP_ASM
-// 88%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveAnimation(tPS2Animation* animation)
 {
     ResolveDebugPrint("### RESOLVING ANIMATION");
@@ -809,7 +803,6 @@ int cCourseResolve_Common::ResolveCameras(int count, tPS2Camera* cameras)
 
 INCLUDE_ASM("main/courseresolve_common", ResolveCamera__21cCourseResolve_CommonP10tPS2Camera);
 #ifdef SKIP_ASM
-// 97%, see doc/problematic_functions.md
 int cCourseResolve_Common::ResolveCamera(tPS2Camera* camera)
 {
     ResolveDebugPrint("### RESOLVING CAMERA");
@@ -879,27 +872,27 @@ int cCourseResolve_Common::ResolveHashTable(tAIUnknownRefHashBlock* hash)
     ResolveDebugPrint("%-24s  %-6d", "Num Splines", hash->Count24);
     ResolveDebugPrint("%-24s  %-6d", "Num Cameras", hash->Count2C);
     int i;
-    hash->Hashes08 = reinterpret_cast<tAIUnknownRefHash*>(reinterpret_cast<int>(hash->Hashes08) + reinterpret_cast<int>(hash));
+    hash->Offset08 += reinterpret_cast<int>(hash);
     for (i = 0; i < hash->Count04; i++) {
         hash->Hashes08[i].Value = reinterpret_cast<int>(RefMan.func_002549F8(hash->Hashes08[i].Value));
     }
-    hash->Hashes10 = reinterpret_cast<tAIUnknownRefHash*>(reinterpret_cast<int>(hash->Hashes10) + reinterpret_cast<int>(hash));
+    hash->Offset10 += reinterpret_cast<int>(hash);
     for (i = 0; i < hash->Count0C; i++) {
         hash->Hashes10[i].Value = reinterpret_cast<int>(RefMan.func_00254A28(hash->Hashes10[i].Value));
     }
-    hash->Hashes18 = reinterpret_cast<tAIUnknownRefHash*>(reinterpret_cast<int>(hash->Hashes18) + reinterpret_cast<int>(hash));
+    hash->Offset18 += reinterpret_cast<int>(hash);
     for (i = 0; i < hash->Count14; i++) {
         hash->Hashes18[i].Value = reinterpret_cast<int>(func_002522E0(hash->Hashes18[i].Value));
     }
-    hash->Hashes20 = reinterpret_cast<tAIUnknownRefHash*>(reinterpret_cast<int>(hash->Hashes20) + reinterpret_cast<int>(hash));
+    hash->Offset20 += reinterpret_cast<int>(hash);
     for (i = 0; i < hash->Count1C; i++) {
         hash->Hashes20[i].Value = reinterpret_cast<int>(RefMan.func_00254A80(hash->Hashes20[i].Value));
     }
-    hash->Hashes28 = reinterpret_cast<tAIUnknownRefHash*>(reinterpret_cast<int>(hash->Hashes28) + reinterpret_cast<int>(hash));
+    hash->Offset28 += reinterpret_cast<int>(hash);
     for (i = 0; i < hash->Count24; i++) {
         hash->Hashes28[i].Value = reinterpret_cast<int>(RefMan.func_00254B20(hash->Hashes28[i].Value));
     }
-    hash->Hashes30 = reinterpret_cast<tAIUnknownRefHash*>(reinterpret_cast<int>(hash->Hashes30) + reinterpret_cast<int>(hash));
+    hash->Offset30 += reinterpret_cast<int>(hash);
     for (i = 0; i < hash->Count2C; i++) {
         hash->Hashes30[i].Value = reinterpret_cast<int>(RefMan.func_00254B78(hash->Hashes30[i].Value));
     }
@@ -1228,13 +1221,12 @@ int cAIUnknownRefMan::func_00254E98()
 
 INCLUDE_ASM("main/courseresolve_common", func_00254ED8__FiiUiP17tAIUnknownRefHash);
 #ifdef SKIP_ASM
-// 53%, see doc/problematic_functions.md
 int func_00254ED8(int low, int high, unsigned int key, tAIUnknownRefHash* table)
 {
-    for (;;) {
-        if (high - low < 0) {
-            return -1;
-        }
+    if (high - low < 0) {
+        return -1;
+    }
+    do {
         int mid = (high + low) >> 1;
         if (table[mid].Key == key) {
             return mid;
@@ -1244,7 +1236,8 @@ int func_00254ED8(int low, int high, unsigned int key, tAIUnknownRefHash* table)
         } else {
             high = mid - 1;
         }
-    }
+    } while (high - low >= 0);
+    return -1;
 }
 #endif
 
