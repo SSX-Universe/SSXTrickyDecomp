@@ -142,8 +142,8 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `REAL__inittimer` | `realcore/system/ps2/inittmr` | 96.0% | retail loads the 10 for AddIntcHandler last, in the delay slot, and has T1_COMP's address in a0; ours loads it before the store to T1_COMP | the mode, the step, the cause and the id as locals, the three stores in other orders (77-91%), unsigned registers, unsigned cause, pointer as the last argument; compiled as C: the same |
 | `PATH_addmapfile__FPc` | `_Unknown/tu_002BECA0` | 95.7% | Order only: two multiplications of the table size, and 0xC (the branches) added before the count instead of after. | About 25 forms: the factors in five orders, the size inline (84%) or in steps, computed first, the last stores in seven orders, the branches as last + 1. |
 | `__7cReplayiii` | `_Unknown/tu_0018E850` | 97.1% | Retail loads the constant 0x8000 one instruction later. | - |
-| `func_0019B8C8__14cUnknown337FE8fffff` | `_Unknown/tu_0019B0D0` | 99.9% | Order of two multiplications. | - |
-| `func_0019BB48__14cUnknown337FE8fffffffff` | `_Unknown/tu_0019B0D0` | 99.9% | Order of two multiplications, as in `func_0019B8C8`. | - |
+| `func_0019B8C8__14cUnknown337FE8fffff` | `_Unknown/tu_0019B0D0` | 99.88% | Order of two multiplications (`y * sine`, then `y * cosine`). | `y * sine` in place instead of a local (99.88, from 99.84-99.66); a local for `y * cosine` in several places and orders, operands swapped, `drawY` first. |
+| `func_0019BB48__14cUnknown337FE8fffffffff` | `_Unknown/tu_0019B0D0` | 99.88% | Order of two multiplications, as in `func_0019B8C8`. | As `func_0019B8C8`. |
 | `func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390` | `path/pathsys` | 98.0% | An addition is done before a vector is stored, and a `nop` is in another place. | - |
 | `func_00194268__7cReplay` | `replay/replay` | 76.7% | Ours copies `this` to another register first. | - |
 | `load__7cReplayPPc` | `replay/replay` | 99.0% | Order of the stores to 0x28 and 0x20. | - |
