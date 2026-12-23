@@ -3,6 +3,7 @@
 
 #pragma interface
 
+#include "ai/trickname.h"
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstate.h"
@@ -44,7 +45,11 @@ void func_00261FA0(tFE3DUnknown70* manager);
 void func_00261FE0(tFE3DUnknown70* manager);
 void func_00262020(tFE3DUnknown70* manager);
 extern const unsigned short D_003AF5C8[];
+extern int D_003352C0[12]; // the characters in the order of the front end
 void func_001545B8();
+const tTrickNameDef* func_00154638(int page, int index);
+void func_002621A0(tFE3DUnknown70* manager);
+void func_0019E840(int index, tVec4F* colour);
 
 // An outfit as the custom body screen lists it, seven for each character.
 struct tFE3DOutfit {
@@ -73,13 +78,13 @@ public:
 
     /* 0x54 */ char Unknown54[0x70]; // the screen's members, unknown (the object is 0x154 bytes)
     /* 0xC4 */ int UnknownC4; // counts down each frame; at 0 the two sets of widgets below swap
-    /* 0xC8 */ cFE3DWidget* UnknownC8[4];
-    /* 0xD8 */ cFE3DWidget* UnknownD8[4];
+    /* 0xC8 */ cFE3DProgressBar* UnknownC8[4]; // one bar for each stat
+    /* 0xD8 */ cFE3DWSingleLineText* UnknownD8[4]; // the stats as text
     /* 0xE8 */ cFE3DWidget* UnknownE8;
-    /* 0xEC */ cFE3DWidget* UnknownEC;
-    /* 0xF0 */ cFE3DWidget* UnknownF0[10];
+    /* 0xEC */ cFE3DWSingleLineText* UnknownEC;
+    /* 0xF0 */ cFE3DWidgetIndexed* UnknownF0[10];
     /* 0x118 */ cFE3DWidget* Unknown118;
-    /* 0x11C */ int Unknown11C;
+    /* 0x11C */ cFE3DWSingleLineText* Unknown11C;
     /* 0x120 */ cFE3DWidget* Unknown120;
     /* 0x124 */ cFE3DWidget* Unknown124[12]; // one per character
 };
@@ -115,7 +120,17 @@ public:
 // Size 0x110 or more.
 class cFE3DStateTrickBook : public cFE3DState {
 public:
-    cFE3DStateTrickBook();
+    cFE3DStateTrickBook()
+        : Unknown54(0), Unknown58(0), Unknown5C(0), Unknown60(-1), Unknown64(-1)
+    {
+        UnknownF4 = 0;
+        UnknownF8 = 0;
+        UnknownFC = 0;
+        Unknown100 = 0;
+        Unknown104 = 0;
+        Unknown108 = 0;
+        Unknown10C = 0;
+    }
     virtual ~cFE3DStateTrickBook();
     virtual void func_00276460();
     virtual int func_00276430();
@@ -140,10 +155,11 @@ public:
     /* 0xF4 */ int UnknownF4;
     /* 0xF8 */ int UnknownF8;
     /* 0xFC */ cFE3DWidgetIndexed* UnknownFC;
-    /* 0x100 */ int Unknown100;
+    /* 0x100 */ cFE3DWidget* Unknown100; // takes the colour of the page
     /* 0x104 */ cFE3DMenu* Unknown104;
     /* 0x108 */ cFE3DWSingleLineText* Unknown108;
     /* 0x10C */ cFE3DWidget* Unknown10C;
+    /* 0x110 */ cFE3DWidgetIndexed* Unknown110;
 };
 
 class cFE3DStateHintBook : public cFE3DState {
@@ -157,7 +173,11 @@ public:
 // Size 0x4F0 or more.
 class cFE3DStateRiderProfile : public cFE3DState {
 public:
-    cFE3DStateRiderProfile();
+    cFE3DStateRiderProfile()
+    {
+        Unknown54 = 0;
+        Unknown4EC = 0;
+    }
     virtual ~cFE3DStateRiderProfile();
     virtual cFE3DState* func_002764A0();
     virtual void func_00276460();
@@ -167,9 +187,19 @@ public:
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     virtual void func_002759A0(cFE3DWidget* widget);
 
+    void func_0027E918();
+    void func_0027F600();
+    void func_00282D30();
+    void func_00284C70();
+    void func_00284F60();
+    void func_00285230();
+
     /* 0x54 */ int Unknown54;
     /* 0x58 */ char Unknown58[0x494];
-    /* 0x4EC */ int Unknown4EC;
+    /* 0x4EC */ cFE3DWidgetIndexed* Unknown4EC;
+    /* 0x4F0 */ cFE3DWGroup* Unknown4F0[5]; // one for each page
+    /* 0x504 */ cFE3DMenu* Unknown504;
+    /* 0x508 */ cFE3DWidget* Unknown508; // marks the row of the menu
 };
 
 // Size 0x90 or more.
@@ -191,10 +221,10 @@ public:
     /* 0x5C */ int Unknown5C;
     /* 0x60 */ int Unknown60;
     /* 0x64 */ int Unknown64;
-    /* 0x68 */ int Unknown68[4];
-    /* 0x78 */ int Unknown78[4];
-    /* 0x88 */ int Unknown88;
-    /* 0x8C */ int Unknown8C;
+    /* 0x68 */ cFE3DProgressBar* Unknown68[4]; // one bar for each stat
+    /* 0x78 */ cFE3DWSingleLineText* Unknown78[4]; // the stats as text
+    /* 0x88 */ cFE3DWSingleLineText* Unknown88;
+    /* 0x8C */ cFE3DWidget* Unknown8C;
 };
 
 class cFE3DStateCustomBody : public cFE3DState {
