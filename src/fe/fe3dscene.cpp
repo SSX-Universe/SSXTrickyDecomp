@@ -39,7 +39,6 @@ extern cFE3DState* D_003471FC;
 void func_0026CF60(tFE3DUnknown74* record);
 void func_0026CF28(tFE3DUnknown74* record, int value);
 void func_001EA408(int a, int b);
-void func_001F1580(void* shapes);
 void func_0025EDF0(cObjUnknown346488* object, int course);
 extern const tBlockPoolDesc D_003A8D78[4];
 extern char* D_003470C8[];
@@ -468,7 +467,7 @@ void cFE3D::Init()
     func_0013BAD8("FEStartScript");
     D_00337C58->Unknown08 = 5;
     new ("FogMan", 0) cFogObjMan(4);
-    func_001F1580(D_00337C58->Unknown728);
+    D_00337C58->Unknown728->func_001F1580();
     D_00337C58->Unknown728->func_001F9970(0x2C9, 0);
     D_00337C58->Unknown728->func_001F9F38();
     Unknown0C = new ("f3bigmod", 0x10) cMemoryBigFile;
