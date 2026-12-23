@@ -27,7 +27,6 @@ extern int D_0032DE98;
 extern int D_0032CA10;
 extern tHUDTable D_0033CA40[];
 extern tHUDLetter D_00338198[6];
-extern tScoreColour D_00338120[6];
 
 void func_001A6BA0(int time, unsigned short* out);
 void func_001A6C90(int time, unsigned short* out);
