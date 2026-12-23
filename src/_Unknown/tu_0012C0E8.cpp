@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/boardspray.h"
+#include "math/eamath.h"
 #include "bx/appman.h"
 #include "render/ps2graphicsman.h"
 
@@ -37,7 +38,7 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C7E0__21cAIUnknown3E0PartA320P8cBoa
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012CCC8);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D108);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D108__21cAIUnknown3E0PartA320P8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D6C0);
 
@@ -83,6 +84,36 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E0E8__21cAIUnknown3E0Part99B0P8cBoa
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E330__21cAIUnknown3E0Part99B0RC20tBoarderRenderVectorRC8t4VectorT2T2f);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E6E8__21cAIUnknown3E0Part99B0P8cBoarder);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part99B0::func_0012E6E8(cBoarder* boarder)
+{
+    Unknown0970.func_0012D108(boarder);
+    float speed = ~boarder->Unknown150; // the rider's speed; named: the match needs it
+    if (boarder->Unknown2E0 != tUnknown2E0_2 && fabsf(boarder->Unknown1FC.X) > 0.7f &&
+        boarder->Unknown424 == MS_Ground && speed > 277.77777f) {
+        Unknown096C = minFloat(Unknown096C + 0.05f, 1.0f);
+    }
+    if (Unknown096C > 0.0f) {
+        float amount = Unknown096C * 0.1f; // how much is thrown up
+        if (Unknown0968 < amount + 0.5f) {
+            func_0012E330(boarder->Unknown5AE0->Unknown470, boarder->Unknown2D0, boarder->Unknown2A0,
+                          boarder->Unknown150, amount * 0.5f);
+        }
+        Unknown096C -= 1.0f / 60.0f;
+    }
+    Unknown0968 *= 0.6666666f;
+    for (int i = Unknown0960 - 1; i >= 0; i--) {
+        int index = Unknown0964 + i;
+        tBoardSprayParticle99B0& particle = Unknown0000[index % 30];
+        particle.Unknown40 += 1.0f / 60.0f;
+        if (particle.Unknown40 > 2.0f) {
+            Unknown0960 = Unknown0960 - 1 - i;
+            Unknown0964 = (index + 1) % 30;
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E918__21cAIUnknown3E0Part99B0);
 #ifdef SKIP_ASM
@@ -106,7 +137,7 @@ void cAIUnknown3E0Part99B0::func_0012E918()
             size = (particle.Unknown40 - 0.2f) * 130.0f / 1.8f + 120.0f;
             particle.Unknown20.A = left * (left * 0.4f + 0.6f) * particle.Unknown48;
         }
-        // where the particle is drawn
+        // where the particle is drawn; named: the match needs it
         t4Vector position = particle.Unknown00 + (size * 0.9f) * particle.Unknown10;
         graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown30[0], particle.Unknown30[1],
                              particle.Unknown20);
@@ -166,7 +197,7 @@ void cAIUnknown3E0Part0::func_0012F178()
             particle.Unknown48.A = (particle.Unknown5C - particle.Unknown00) * particle.Unknown44 /
                                    (particle.Unknown5C - particle.Unknown58);
         }
-        // where the particle is drawn
+        // where the particle is drawn; named: the match needs it
         t4Vector position = particle.Unknown20 + (size * 0.5f) * particle.Unknown30;
         graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown04[0], particle.Unknown04[1],
                              particle.Unknown48);
@@ -226,7 +257,7 @@ void cAIUnknown3E0PartB600::func_0012FB40()
             Unknown0040.A = (particle.Unknown28 - particle.Unknown00) * particle.Unknown20 /
                             (particle.Unknown28 - particle.Unknown24);
         }
-        // where the particle is drawn
+        // where the particle is drawn; named: the match needs it
         t4Vector position = Unknown0000 + (particle.Unknown14 - particle.Unknown00 * 200.0f) * Unknown0010 +
                             particle.Unknown18 * Unknown0020 + (size * 0.5f) * Unknown0030;
         graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown04[0], particle.Unknown04[1], Unknown0040);
@@ -344,13 +375,12 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001325B8__21cAIUnknown3E0Part8020P15cBo
 // How much light the rider gets from a direction: the ambient colour, and each light that shines from that side.
 float cAIUnknown3E0Part8020::func_001325B8(cBoarderHandler* handler, const t4Vector& direction)
 {
-    const tBoarderRenderVector& ambient = handler->Unknown400;
-    float total = ambient.Values[1] + ambient.Values[2] + ambient.Values[3];
+    float total = handler->Unknown400.Values[1] + handler->Unknown400.Values[2] + handler->Unknown400.Values[3];
     for (int i = 0; i < 3; i++) {
-        const tBoarderRenderVector& colour = handler->Unknown410[i];
         float facing = direction * reinterpret_cast<const t4Vector&>(handler->Unknown440[i]); // the light's direction
         if (facing > 0.0f) {
-            total += facing * (colour.Values[1] + colour.Values[2] + colour.Values[3]);
+            total += facing * (handler->Unknown410[i].Values[1] + handler->Unknown410[i].Values[2] +
+                               handler->Unknown410[i].Values[3]);
         }
     }
     return total;
