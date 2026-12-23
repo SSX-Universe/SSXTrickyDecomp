@@ -27,7 +27,6 @@ extern float D_00337FF8;
 
 void func_001CE278(tLightMats* mats);
 
-void func_001FF000(cAIUnknown72C* fade);
 void func_001FF6A0(cAIUnknown72C* fade);
 void func_0025F498(cObjUnknown346488* object, int flag);
 #endif
@@ -395,7 +394,7 @@ int cFE3D::unknownSlot6()
     }
     if (UnknownF8 == 0 && UnknownA8.Unknown00.last() != 0
         && static_cast<cFE3DState*>(UnknownA8.Unknown00.last())->func_00276430() != 0xC) {
-        func_001FF000(D_00337C58->Unknown72C);
+        D_00337C58->Unknown72C->func_001FF000();
         if (Unknown06 != 0) {
             return 1;
         }
