@@ -260,6 +260,24 @@ struct tRiderStat {
 
 extern tAIUnknown331EA8 D_00331EA8[];
 extern tBoardInfo D_00332148[][12];
+
+// Two inline accessors for the tables above. That the original had them is an inference: retail adds the index before the
+// table's address at all 33 uses of D_00331EA8 that a scan found, 27 of them for a field at a nonzero offset, and at all
+// 10 of D_00332148, 2 of them so. Our compiler puts the address first there when the element is indexed directly, and the
+// index first through a reference, a pointer or an inline. Use them where retail has the index first at a nonzero offset,
+// and plain indexing where it has the address first (StatScale) or where the offset is 0, which says nothing.
+// Descriptive name: a rider's record.
+inline const tAIUnknown331EA8& riderRecord(int rider)
+{
+    return D_00331EA8[rider];
+}
+
+// Descriptive name: the record of one of a rider's boards.
+inline const tBoardInfo& riderBoard(int rider, int board)
+{
+    return D_00332148[rider][board];
+}
+
 extern int D_003352AC;
 extern int D_003352A0;
 int func_002CE04C(const void* data, int size); // a checksum of the bytes
