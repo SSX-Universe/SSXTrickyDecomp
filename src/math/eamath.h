@@ -6,6 +6,8 @@
 namespace EA {
 namespace Math {
 
+static const float kPi = 3.1415927f;
+
 // Truncates towards zero without leaving the FPU.
 inline float fTrunc(float x)
 {

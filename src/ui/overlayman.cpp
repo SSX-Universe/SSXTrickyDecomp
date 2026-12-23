@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "math/eamath.h"
 #include <string.h>
 #ifdef SKIP_ASM
 #pragma implementation "overlayman.h"
@@ -891,7 +892,7 @@ void cPopAsyncLoadOverlay::func_001C0060()
     D_00337FE8.Colour.G = 1.0f;
     D_00337FE8.Colour.B = 1.0f;
     func_0019D568(font, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x175), 1.0f, width, 440.0f);
-    func_00250D60(Unknown2C * (1.0f / 120.0f) * 3.1415927f);
+    func_00250D60(Unknown2C * (1.0f / 120.0f) * EA::Math::kPi);
     D_00337FE8.Colour.A = 1.0f;
     D_00337FE8.Colour.R = 1.0f;
     D_00337FE8.Colour.G = 1.0f;

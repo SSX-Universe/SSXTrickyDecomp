@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "math/eamath.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "ui/hudoverlay.h"
@@ -98,7 +99,7 @@ float cHUDOverlay::func_001A68F8(float time, float scale)
     if (time > 0.25f) {
         return 0.0f;
     }
-    float angle = time * 3.1415927f * 4.0f;
+    float angle = time * EA::Math::kPi * 4.0f;
     float size = (1.0f - time) * 0.5f;
     if (size < 0.05f) {
         return 0.0f;

@@ -150,8 +150,7 @@ void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
     Unknown28 = 1;
     cFE3D* scene = D_00337C58->Unknown734;
     int player = Unknown2E;
-    char id = widget->ID;
-    scene->Unknown7C[player].Unknown0 = id;
+    scene->Unknown7C[player].Unknown0 = widget->ID;
     scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12]->func_002661E8(1);
     scene->Unknown50->func_0026B8A8(widget->ID);
     func_002749F0();
@@ -617,12 +616,6 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028D668__21cFE3DStateCustomBoardP11
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__20cFE3DStateCustomBody);
 #ifdef SKIP_ASM
-// An inline returning a reference: retail adds the entry's offset before the character's.
-inline tFE3DOutfit& getOutfit(int character, int index)
-{
-    return D_00332C88[character][index];
-}
-
 void cFE3DStateCustomBody::func_00276460()
 {
     int player = Unknown2E;
@@ -637,7 +630,7 @@ void cFE3DStateCustomBody::func_00276460()
         item->func_002B4A80(D_003AE520);
         item->ID = i;
         menu->unknownSlot40(item);
-        item->func_002B1638(getOutfit(character->func_00267E48(), i).Name);
+        item->func_002B1638(D_00332C88[character->func_00267E48()][i].Name);
         item->unknownSlot31(character->func_00267CC0(player, i));
     }
     func_002742E8();

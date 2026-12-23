@@ -21,7 +21,7 @@ struct tFE3DEventName {
 extern tFE3DEventName D_00347180[];
 extern char* D_00347158[];
 extern char D_003A8AF0[];
-extern int D_003471D0[];
+extern const char* D_003471D0[];
 extern char D_003470B8[];
 extern unsigned char D_003471F8;
 extern unsigned char D_00347200;

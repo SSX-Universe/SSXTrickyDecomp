@@ -1077,8 +1077,7 @@ void func_002334B0(cBXAudio* audio)
     if (!func_00235D58(audio, 5)) {
         return;
     }
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
+    tAIUnknownRoster* roster = &D_0032B390.Roster;
     if (roster->Unknown320 != 6 && !audio->ReplayMode()) {
         int round;
         int event;
@@ -1366,8 +1365,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00233D38__FP8cBXAudioP8cBoarder);
 void func_00233D38(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0 && !audio->ReplayMode()) {
-        tAIUnknownTable* table = &D_0032B390;
-        tAIUnknownRoster* roster = &table->Roster;
+        tAIUnknownRoster* roster = &D_0032B390.Roster;
         if (roster->Unknown320 != 6 && rider == audio->GetFocusRider(-1)) {
             if (func_00235D58(audio, 8)) {
                 func_0022EBB8(func_00233B70(rider));
@@ -1411,8 +1409,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00233EE0__8cBXAudioP8cBoarder);
 void cBXAudio::func_00233EE0(cBoarder* rider)
 {
     if (rider->Unknown418 < 0 && !ReplayMode()) {
-        tAIUnknownTable* table = &D_0032B390;
-        tAIUnknownRoster* roster = &table->Roster;
+        tAIUnknownRoster* roster = &D_0032B390.Roster;
         if (roster->Unknown320 != 6 && rider->Unknown41C == 1) {
             Unknown6E6C[rider->Unknown38]++;
             if (rider == GetFocusRider(-1) && func_00235D58(this, 0xB) && roster->Unknown320 >= 2 &&
@@ -1728,7 +1725,7 @@ void func_00234D00(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int har
     if (opponentHeard && riderHeard) {
         opponentTalks = BXrand() & 1;
     } else if (riderHeard) {
-        opponentTalks = 0;
+        opponentTalks = 0; // stores the value it has; retail has the move
     }
     cBoarder* focus = audio->GetFocusRider(-1);
     if (rider->Unknown41C != 1 && opponent->Unknown41C != 1 && rider != focus && opponent != focus) {

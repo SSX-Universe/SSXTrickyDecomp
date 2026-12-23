@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "math/eamath.h"
 #ifdef SKIP_ASM
 #pragma implementation "fe3danim.h"
 #endif
@@ -40,13 +41,13 @@ cFE3DMovieGeometry::~cFE3DMovieGeometry()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_00269C70__18cFE3DMovieGeometryi);
+INCLUDE_ASM("fe/fe3danim", func_00269C70__18cFE3DMovieGeometryPCc);
 #ifdef SKIP_ASM
-void cFE3DMovieGeometry::func_00269C70(int file)
+void cFE3DMovieGeometry::func_00269C70(const char* file)
 {
     if (Unknown0B0 < 0) {
         cVideoStreamMan* movies = static_cast<cVideoStreamMan*>(D_00337C58->Unknown734->Unknown124);
-        Unknown0B0 = movies->OpenFile(reinterpret_cast<const char*>(file), 0x80, 0x80, 1, 0xF);
+        Unknown0B0 = movies->OpenFile(file, 0x80, 0x80, 1, 0xF);
     }
 }
 #endif
@@ -118,7 +119,7 @@ INCLUDE_ASM("fe/fe3danim", func_0026A430);
 INCLUDE_ASM("fe/fe3danim", __11cFE3DCamera);
 #ifdef SKIP_ASM
 cFE3DCamera::cFE3DCamera()
-    : Unknown0A0(3.14159265f / 4.0f),
+    : Unknown0A0(EA::Math::kPi / 4.0f),
       Unknown0A4(20.0f),
       Unknown0A8(20000.0f)
 {

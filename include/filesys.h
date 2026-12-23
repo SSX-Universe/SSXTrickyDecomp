@@ -26,7 +26,7 @@ void* REAL__loadfileadr_(const char* path, int flags);
 // Reads the header of a sound file ("big file") into memory allocated with flags (unnamed; 0x002C8668).
 void* func_002C8668(const char* path, int flags);
 // Finds an entry of a big file by name or, with a null name, by index; stores its offset (unnamed; 0x002CC010).
-int func_002CC010(void* header, const char* name, int index, int* offset, int arg5);
+int func_002CC010(void* header, const char* name, int index, int* offset, int* size);
 
 #ifdef __cplusplus
 }

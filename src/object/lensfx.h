@@ -10,7 +10,7 @@
 #include "math/vector.h"
 #include "render/ps2graphicsman.h"
 
-// The part of a halo the depth test uses. Size 0xD0.
+// The part of a halo the depth test uses (descriptive name). Size 0xD0.
 struct tLensHalo {
     /* 0x00 */ int Active;
     /* 0x04 */ char Unknown04[0x1C];
@@ -21,12 +21,12 @@ struct tLensHalo {
     /* 0x48 */ char Unknown48[0x88];
 };
 
-// A view's sun. Size 0x360.
+// A view's sun (descriptive name). Size 0x360.
 struct tLensSun : public tLensHalo {
     /* 0xD0 */ char UnknownD0[0x290];
 };
 
-// The camera a view's halos are projected with (SSX 3's struct). Size 0x60.
+// The camera a view's halos are projected with (SSX 3's struct; descriptive name). Size 0x60.
 struct tLensView {
     /* 0x00 */ tViewportWindow ViewRect;
     /* 0x10 */ t4Matrix ViewMat;

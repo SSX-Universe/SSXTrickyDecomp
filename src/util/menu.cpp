@@ -3,6 +3,7 @@
 #endif
 
 #include "util/menu.h"
+#include "math/eamath.h"
 #include "input/padcache.h"
 #include "bx/appman.h"
 #include "stdio.h"
@@ -1143,7 +1144,7 @@ void cAngleMenuItem::render(tRect rect)
 {
     char text[100];
 
-    sprintf(text, "%3.2f", *Value * (180.0f / 3.14159265f));
+    sprintf(text, "%3.2f", *Value * (180.0f / EA::Math::kPi));
     textRender(rect, Caption, 0, text);
 }
 #endif

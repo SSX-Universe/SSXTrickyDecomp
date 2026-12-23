@@ -201,7 +201,7 @@ public:
     virtual ~cFE3DMovieGeometry();
     virtual void unknownSlot10(int value);
 
-    void func_00269C70(int file);
+    void func_00269C70(const char* file);
     void func_00269CC8();
 
     /* 0xB0 */ int Unknown0B0;

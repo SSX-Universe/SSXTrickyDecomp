@@ -555,7 +555,7 @@ char* cMemoryBigFile::func_0023C398(int index, int flags)
         char* data;
         int size = 0;
         int offset = 0;
-        func_002CC010(Data, D_00343A58[index].Path, 0, &offset, reinterpret_cast<int>(&size));
+        func_002CC010(Data, D_00343A58[index].Path, 0, &offset, &size);
         D_00343A58[index].Data = offset + static_cast<char*>(Data);
         int unpackedSize = REAL__unpacksize_wrapper_(D_00343A58[index].Data);
         if (unpackedSize) {
@@ -581,7 +581,7 @@ char* cMemoryBigFile::func_0023C5C0(int index, int flags, const char* name)
     if (!D_00343A58[index].Buffer) {
         int size = 0;
         int offset = 0;
-        func_002CC010(Data, D_00343A58[index].Path, 0, &offset, reinterpret_cast<int>(&size));
+        func_002CC010(Data, D_00343A58[index].Path, 0, &offset, &size);
         D_00343A58[index].Data = offset + static_cast<char*>(Data);
         int unpackedSize = REAL__unpacksize_wrapper_(D_00343A58[index].Data);
         if (unpackedSize) {

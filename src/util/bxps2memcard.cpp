@@ -7,7 +7,6 @@
 #include <stdio.h>
 #include <string.h>
 
-void func_0017CC80(unsigned short* dest, const unsigned short* src);
 char* func_0017CCF8(char* dest, const unsigned short* src);
 int func_002FD260(const char* text); // strlen
 

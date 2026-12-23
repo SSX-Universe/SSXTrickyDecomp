@@ -8,7 +8,7 @@
 #include "object/objunknown346488.h"
 #include "render/ps2graphicsman.h"
 
-// The course's lighting settings as the lens effects read them (0x2C of the game).
+// The course's lighting settings as the lens effects read them (0x2C of the game; descriptive name).
 struct tLensSettings {
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ float Unknown10;

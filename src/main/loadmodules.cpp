@@ -11,7 +11,6 @@
 #include "bx/bxutil.h"
 #include "render/bxps2tex.h"
 
-unsigned short* func_0017CC80(unsigned short* dest, const unsigned short* src); // copies a string
 
 #ifdef SKIP_ASM
 // The table func_002C5160 takes a string id's text from.

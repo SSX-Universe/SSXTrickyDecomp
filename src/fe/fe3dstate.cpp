@@ -296,12 +296,6 @@ void cFE3DState::func_00274C78()
 
 INCLUDE_ASM("fe/fe3dstate", func_00274DF0__10cFE3DStateP10cFE3DState);
 #ifdef SKIP_ASM
-// Indexes the array through an inline returning a reference; retail adds the array's offset before the index.
-inline tFE3DUnknown74*& getEntry(tFE3DUnknown74** entries, int index)
-{
-    return entries[index];
-}
-
 void cFE3DState::func_00274DF0(cFE3DState* other)
 {
     Unknown24 = 0;
@@ -309,7 +303,7 @@ void cFE3DState::func_00274DF0(cFE3DState* other)
     Unknown34->unknownSlot4(1);
     func_002747B0();
     for (int i = 0; i < 2; i++) {
-        getEntry(D_00337C58->Unknown734->Unknown74, i)->Unknown3C = func_00271868(i);
+        D_00337C58->Unknown734->Unknown74[i]->Unknown3C = func_00271868(i);
     }
 }
 #endif

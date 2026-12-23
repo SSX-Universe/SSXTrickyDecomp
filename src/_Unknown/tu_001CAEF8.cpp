@@ -5,7 +5,7 @@
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
 
-// A particle texture: its shape's name and how it is loaded.
+// A particle texture: its shape's name and how it is loaded (descriptive name).
 struct tParticleTexture {
     /* 0x0 */ char Name[8];
     /* 0x8 */ eGMTexLockType LockType;

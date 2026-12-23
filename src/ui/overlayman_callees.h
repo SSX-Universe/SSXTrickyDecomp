@@ -21,6 +21,7 @@ void func_0019D568(int font, const unsigned short* text, float scale, float x, f
 float func_00250D60(float angle); // a sine or cosine (range reduction by 1/pi)
 
 const unsigned short* func_002C5160(cUnknownTextTable* table, int id); // the text of a string id
+unsigned short* func_0017CC80(unsigned short* dest, const unsigned short* src); // copies a 16-bit string, returns dest
 unsigned short* func_0017CCB8(unsigned short* out, const char* text); // widens a string
 int func_0017CE38(unsigned short* out, const unsigned short* format, ...); // vsprintf into a 16-bit buffer
 int func_0017CE70(unsigned short* out, const char* format, ...); // the same with a plain-char format

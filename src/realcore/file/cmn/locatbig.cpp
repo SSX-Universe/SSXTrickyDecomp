@@ -114,9 +114,9 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
 INCLUDE_ASM("realcore/file/cmn/locatbig", func_002CC010);
 #ifdef SKIP_ASM
 // BIG_locateentryz (SSX 3's BIG_locateentry).
-int func_002CC010(void* header, const char* name, int index, int* offset, int arg5)
+int func_002CC010(void* header, const char* name, int index, int* offset, int* size)
 {
-    return reinterpret_cast<int>(BIG_locateentryz(header, name, index, offset, reinterpret_cast<int*>(arg5)));
+    return reinterpret_cast<int>(BIG_locateentryz(header, name, index, offset, size));
 }
 #endif
 

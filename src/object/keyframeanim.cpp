@@ -1,4 +1,5 @@
 #include "common.h"
+#include "math/eamath.h"
 #include "object/keyframeanim.h"
 
 void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
@@ -69,7 +70,7 @@ void cMeshAnimFrame::update(float time)
 {
     cAnimFrame::update(time);
     t4Vector position(Vals[0], Vals[1], Vals[2], 1.0f);
-    t3Vector angles(-(Vals[3] * 0.017453292f), -(Vals[4] * 0.017453292f), -(Vals[5] * 0.017453292f));
+    t3Vector angles(-(Vals[3] * (EA::Math::kPi / 180.0f)), -(Vals[4] * (EA::Math::kPi / 180.0f)), -(Vals[5] * (EA::Math::kPi / 180.0f)));
     setFrameMatrix(FrameMatrix, position, angles);
 }
 #endif
