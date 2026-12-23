@@ -417,9 +417,9 @@ void func_00184508(void* object, int flags)
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", setColour__14cUnknown337FE8RC4tRGB);
+INCLUDE_ASM("main/loadscreens", func_00184528__14cUnknown337FE8RC4tRGB);
 #ifdef SKIP_ASM
-void cUnknown337FE8::setColour(const tRGB& colour)
+void cUnknown337FE8::func_00184528(const tRGB& colour)
 {
     setColour(colour.R, colour.G, colour.B);
 }
@@ -450,11 +450,10 @@ void func_00184578()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", setOpaque__FP5tARGBfff);
+INCLUDE_ASM("main/loadscreens", func_00184580__FP5tARGBfff);
 #ifdef SKIP_ASM
 // Sets a colour with an alpha of 1.
-// Descriptive name: sets a colour with an alpha of 1.
-void setOpaque(tARGB* colour, float r, float g, float b)
+void func_00184580(tARGB* colour, float r, float g, float b)
 {
     colour->A = 1.0f;
     colour->R = r;

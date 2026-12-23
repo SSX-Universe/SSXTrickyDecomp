@@ -215,32 +215,29 @@ void tCamLook::func_001730D8()
 
 INCLUDE_ASM("_Unknown/tu_001722E8", _GLOBAL_$I$aimShot__8tCamLookP8tCamShotP10tCamTargetiPfiif);
 
-INCLUDE_ASM("_Unknown/tu_001722E8", divided__FRC8t3Vectorf);
+INCLUDE_ASM("_Unknown/tu_001722E8", func_00173160__FRC8t3Vectorf);
 #ifdef SKIP_ASM
 // v divided by scale (the same code as t3Vector's operator/ in render/lightman).
-// Descriptive name: a vector divided by a number.
-t3Vector divided(const t3Vector& v, float scale)
+t3Vector func_00173160(const t3Vector& v, float scale)
 {
     float inverse = 1.0f / scale;
     return t3Vector(v.Vector.X * inverse, v.Vector.Y * inverse, v.Vector.Z * inverse);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001722E8", dotProduct__FRC8t3VectorT0);
+INCLUDE_ASM("_Unknown/tu_001722E8", func_00173198__FRC8t3VectorT0);
 #ifdef SKIP_ASM
 // The dot product (the same code as t3Vector's operator* there).
-// Descriptive name: the dot product of two vectors.
-float dotProduct(const t3Vector& a, const t3Vector& b)
+float func_00173198(const t3Vector& a, const t3Vector& b)
 {
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001722E8", multiplied__FRC8t3Vectorf);
+INCLUDE_ASM("_Unknown/tu_001722E8", func_001731C8__FRC8t3Vectorf);
 #ifdef SKIP_ASM
 // v times scale.
-// Descriptive name: a vector times a number.
-t3Vector multiplied(const t3Vector& v, float scale)
+t3Vector func_001731C8(const t3Vector& v, float scale)
 {
     return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
 }

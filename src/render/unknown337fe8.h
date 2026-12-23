@@ -33,8 +33,7 @@ public:
     void func_001C0328(float a, float r, float g, float b);
     void func_001D5098(float a, float r, float g, float b);
     void func_0018E830(float r, float g, float b);
-    // Descriptive name: sets the colour from red, green and blue.
-    void setColour(const tRGB& colour);
+    void func_00184528(const tRGB& colour);
     // The copies of the two functions above that _Unknown/tu_001FF6A0 holds; nothing calls them.
     void func_001FF6C8(tRGB colour, float alpha);
     void func_001FF6D8(float a, float r, float g, float b);
