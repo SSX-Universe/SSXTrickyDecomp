@@ -1,5 +1,6 @@
 #include "common.h"
 #include "main/memcard.h"
+#include "realmem.h"
 #include <stdio.h>
 #include <string.h>
 #include "bx/appman.h"
@@ -345,6 +346,190 @@ void cMCOverlayManager::managerDeviceSelectUpdate()
 #endif
 
 INCLUDE_ASM("main/memcard", ManagerLoadSaveUpdate__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// 99.6%, see doc/problematic_functions.md
+// Runs the current state: updates the device, notes what the selected slot can be used for, checks the card again when
+// the wait is over, then calls the state's update and draws it (func_001D3A80 and func_001D3A78 are the screen's own).
+void cMCOverlayManager::ManagerLoadSaveUpdate()
+{
+    if (mState != 1) {
+        Unknown10 = 0;
+        Unknown14 = 0;
+        Unknown18 = 0;
+        Unknown1C = 0;
+        if (mpMemCard->IsBusy() || (mState != 0x14 && mState != 0x22 && mState != 0x1B && mState != 0xC)) {
+            mpMemCard->Update();
+            if (mState == 7 || mState == 0x1C) {
+                Unknown1C = 1;
+                Unknown10 = mpMemCard->IsAvailable() && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
+                            !mpMemCard->IsFileSlotDisabled(mFileCursor);
+                Unknown14 = mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged() &&
+                            mpMemCard->HasFileName(mFileCursor) && !mpMemCard->IsFileSlotBroken(mFileCursor) &&
+                            !mpMemCard->IsFileSlotDisabled(mFileCursor);
+                if (mState == 0x1C) {
+                    Unknown18 = 0;
+                } else {
+                    Unknown18 = mpMemCard->HasFileName(mFileCursor);
+                }
+            }
+            if (mpMemCard->CardChanged()) {
+                mDelete = true;
+                mpMemCard->ClearCardChanged();
+            }
+        }
+        if (mCheckCard && !mpMemCard->IsBusy()) {
+            mCheckCard = false;
+            mCheckDeviceTicks = 5;
+        }
+        if (mState == 7 || mState == 0x1C || mState == 4 || mState == 0x16 || mState == 0x17 || mState == 9 ||
+            mState == 0xA || mState == 0x1B) {
+            mCheckDeviceTicks--;
+            if (!mCheckCard && mCheckDeviceTicks <= 0) {
+                mpMemCard->CheckDevice(Unknown21C);
+                mCheckCard = true;
+            }
+        }
+        switch (mState) {
+        case 2:
+            func_001CF8D0();
+            break;
+        case 3:
+            UpdateCheckCards();
+            break;
+        case 4:
+            func_001CFAA8();
+            break;
+        case 5:
+            func_001CFCF8();
+            break;
+        case 6:
+            UpdateReadingCard();
+            break;
+        case 0xA:
+            func_001D0150();
+            break;
+        case 0xB:
+            UpdateFormatProgress();
+            break;
+        case 0xC:
+            func_001D02E8();
+            break;
+        case 0x13:
+            func_001D05F8();
+            break;
+        case 0x14:
+            func_001D0358();
+            break;
+        case 0x15:
+            func_001D0420();
+            break;
+        case 0x16:
+            func_001D04D8();
+            break;
+        case 0xD:
+            UpdatePreSaveFile();
+            break;
+        case 0xE:
+            UpdatePreSaveFileDelete();
+            break;
+        case 0xF:
+            UpdateCreateFile();
+            break;
+        case 0x10:
+            UpdateSaveFile();
+            break;
+        case 0x11:
+            UpdateSaveProgress();
+            break;
+        case 7:
+            func_001D0A38();
+            break;
+        case 0x12:
+            func_001D0F20();
+            break;
+        case 0x20:
+            func_001D10B8();
+            break;
+        case 0x21:
+            func_001D11B0();
+            break;
+        case 0x22:
+            func_001D0FF0();
+            break;
+        case 0x1D:
+            func_001D1268();
+            break;
+        case 0x1E:
+            UpdateLoadProgress();
+            break;
+        case 0x1C:
+            func_001D1498();
+            break;
+        case 0x1F:
+            func_001D1720();
+            break;
+        case 0x17:
+            func_001D17C8();
+            break;
+        case 0x18:
+            UpdateDeleteProgress();
+            break;
+        case 0x19:
+            UpdateDeleteDoneWait();
+            break;
+        case 0x1A:
+            func_001D1BC0();
+            break;
+        case 0x1B:
+            func_001D1A10();
+            break;
+        case 9:
+            func_001D1C30();
+            break;
+        }
+    }
+    switch (mState) {
+    case 0:
+        break;
+    case 1:
+    case 7:
+    case 8:
+    case 0x12:
+    case 0x1C:
+    case 0x1F:
+        func_001D3A80();
+        // fall through
+    case 0xB:
+    case 0x11:
+    case 0x18:
+    case 0x1E:
+        func_001D3A78();
+        break;
+    case 2:
+    case 3:
+    case 6:
+        func_001D3A78();
+        // fall through
+    case 4:
+    case 5:
+    case 9:
+    case 0xA:
+    case 0xC:
+    case 0x13:
+    case 0x14:
+    case 0x15:
+    case 0x16:
+    case 0x17:
+    case 0x19:
+    case 0x1A:
+    case 0x1B:
+    case 0x21:
+    case 0x22:
+        func_001D3A80();
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_001CF628__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -825,7 +1010,83 @@ void cMCOverlayManager::UpdateSaveProgress()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_001D0A38);
+INCLUDE_ASM("main/memcard", func_001D0A38__17cMCOverlayManager);
+#ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
+// The save slot list's update: leaves it when the card can't be used, then acts on the last button press (save to the
+// slot, delete it, go back) and reads the next one.
+void cMCOverlayManager::func_001D0A38()
+{
+    if (!mCheckCard) {
+        if (!mpMemCard->IsAvailable()) {
+            SetState(2);
+            return;
+        }
+        if (mpMemCard->IsInvalid()) {
+            SetState(5);
+            return;
+        }
+        if (mDelete && mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
+            SetState(6);
+            return;
+        }
+        if (mpMemCard->GetNumFiles() == 0 && mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() &&
+            !mpMemCard->IsDamaged() && mpMemCard->SpaceRequired() > mpMemCard->GetFreeSpace()) {
+            SetState(0x16);
+            return;
+        }
+        if (D_0033EFE4) {
+            D_0033EFE4 = 0;
+            mFlash = 1.0f;
+            mFlashStep = 0.01667f;
+            if (Unknown10) {
+                if (mpMemCard->IsFormatted() && mpMemCard->IsEncodingCorrect() && !mpMemCard->IsDamaged()) {
+                    if (!mpMemCard->HasFileName(mFileCursor) &&
+                        mpMemCard->SpaceRequired() > mpMemCard->GetFreeSpace()) {
+                        SetState(0x15);
+                        return;
+                    }
+                    if (mpMemCard->HasFileName(mFileCursor)) {
+                        mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
+                        SetState(9);
+                        return;
+                    }
+                    SetState(0xD);
+                } else {
+                    SetState(0xA);
+                    return;
+                }
+            }
+        } else if (D_0033EFE8) {
+            D_0033EFE8 = 0;
+            if (Unknown18) {
+                mpMemCard->GetTitleString(mFileCursor, mActiveTitleString);
+                SetState(0x17);
+                return;
+            }
+        } else if (D_0033EFEC) {
+            D_0033EFEC = 0;
+            SetState(1);
+            return;
+        }
+    }
+    int buttons = func_001D3B00();
+    if (buttons & 0x20) {
+        func_001D3A48();
+        D_0033EFEC = 1;
+    } else if (buttons & 0x800) {
+        func_001D3A50();
+        D_0033EFE4 = 1;
+    } else if (buttons & 0x40) {
+        func_001D3A50();
+        D_0033EFE8 = 1;
+    } else if (buttons & 0x20001) {
+        OnHighlightPrevFile();
+    } else if (buttons & 0x40002) {
+        OnHighlightNextFile();
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", func_001D0EC8__17cMCOverlayManager);
 #ifdef SKIP_ASM
@@ -1630,6 +1891,102 @@ void func_001D2FC8(char* dest, int size)
 #endif
 
 INCLUDE_ASM("main/memcard", GetMessage__17cMCOverlayManagerPUsi);
+#ifdef SKIP_ASM
+// Writes the current state's message; pString holds iNumberOfChars characters.
+void cMCOverlayManager::GetMessage(unsigned short* pString, int iNumberOfChars)
+{
+    switch (mState) {
+    case 2:
+    case 3:
+        func_0017CC80(pString, getText(0x40));
+        break;
+    case 4:
+        func_0017CE38(pString, getText(0x18A), 1);
+        break;
+    case 5:
+        func_0017CE38(pString, getText(0x18A), 1);
+        break;
+    case 0xA:
+        func_0017CE38(pString, getText(0x163), mpMemCard->GetDevice() + 1);
+        break;
+    case 0xB:
+        MEM_fill(pString, 0, iNumberOfChars * 2);
+        func_0017CE38(pString, getText(0x168), mpMemCard->GetDevice() + 1);
+        break;
+    case 0xC:
+        if (!mpMemCard->IsAvailable()) {
+            if (mpMemCard->IsInvalid()) {
+                func_0017CE38(pString, getText(0x166), mpMemCard->GetDevice() + 1);
+            } else {
+                func_0017CE70(pString, "%s\\%s", getText(0x166), getText(0x19A));
+            }
+        } else if (mpMemCard->IsDamaged()) {
+            func_0017CE70(pString, "%s\\%s", getText(0x166), getText(0xDE3));
+        } else {
+            func_0017CC80(pString, getText(0x166));
+        }
+        break;
+    case 0x14:
+        if (!mpMemCard->IsAvailable() && !mpMemCard->IsInvalid()) {
+            func_0017CE70(pString, "%s\\%s", getText(0x1C0), getText(0x19A));
+        } else {
+            func_0017CC80(pString, getText(0x1C0));
+        }
+        break;
+    case 0x15:
+    case 0x16:
+        func_0017CE38(pString, getText(0x1CE), mpMemCard->GetDevice() + 1, mpMemCard->SpaceRequired());
+        break;
+    case 0xD:
+    case 0xE:
+    case 0xF:
+    case 0x10:
+    case 0x11:
+    case 0x12:
+        func_0017CE38(pString, getText(0x1C3), mActiveTitleString);
+        break;
+    case 0x22:
+        if (!mpMemCard->IsAvailable()) {
+            func_0017CE70(pString, "%s\\%s", getText(0x174), getText(0x19A));
+        } else {
+            func_0017CC80(pString, getText(0x174));
+        }
+        break;
+    case 0x1D:
+    case 0x1E:
+    case 0x1F:
+    case 0x20:
+        MEM_fill(pString, 0, iNumberOfChars * 2);
+        func_0017CE38(pString, getText(0x17C), mActiveTitleString);
+        break;
+    case 6:
+        if (mpMemCard->IsRemovable()) {
+            func_0017CE38(pString, getText(0x1A0), mpMemCard->GetDevice() + 1);
+        } else {
+            func_0017CC80(pString, getText(0x1A1));
+        }
+        break;
+    case 9:
+        func_0017CE38(pString, getText(0x194), mActiveTitleString);
+        break;
+    case 0x17:
+        func_0017CE38(pString, getText(0x15A), mActiveTitleString);
+        break;
+    case 0x18:
+    case 0x19:
+        MEM_fill(pString, 0, iNumberOfChars * 2);
+        func_0017CE38(pString, getText(0x15C), mActiveTitleString);
+        break;
+    case 0x1B:
+        if (!mpMemCard->IsAvailable()) {
+            func_0017CE70(pString, "%s\\%s", getText(0x159), getText(0x19A));
+        } else {
+            func_0017CE38(pString, getText(0x159), mpMemCard->GetDevice() + 1);
+        }
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/memcard", GatherDeviceInfo__17cMCOverlayManager);
 #ifdef SKIP_ASM

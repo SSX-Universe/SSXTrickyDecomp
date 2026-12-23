@@ -5674,6 +5674,7 @@ UpdatePreSaveFileDelete__17cMCOverlayManager = 0x001D0740; //type:func
 UpdateCreateFile__17cMCOverlayManager = 0x001D07D8; //type:func
 UpdateSaveFile__17cMCOverlayManager = 0x001D0870; //type:func
 UpdateSaveProgress__17cMCOverlayManager = 0x001D08B8; //type:func
+func_001D0A38__17cMCOverlayManager = 0x001D0A38; //type:func
 func_001D0EC8__17cMCOverlayManager = 0x001D0EC8; //type:func
 func_001D0F20__17cMCOverlayManager = 0x001D0F20; //type:func
 func_001D0FF0__17cMCOverlayManager = 0x001D0FF0; //type:func

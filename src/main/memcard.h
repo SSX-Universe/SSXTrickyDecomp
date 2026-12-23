@@ -110,6 +110,9 @@ extern int D_0033F00C;
 extern int D_0033EFD0;
 extern int D_0033EFF0;
 extern int D_0033EFE0;
+extern int D_0033EFE4;
+extern int D_0033EFE8;
+extern int D_0033EFEC;
 extern int D_0033EFDC;
 extern int D_0033EFC0;
 extern int D_0033EFC4;
@@ -209,6 +212,7 @@ public:
     void func_001D1C30();
     void func_001D1720();
     void func_001D0150();
+    void func_001D0A38();
     void func_001D0F20();
     void func_001D0FF0();
     void func_001D10B8();
