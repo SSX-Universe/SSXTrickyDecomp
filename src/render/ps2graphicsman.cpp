@@ -3261,11 +3261,13 @@ void cPS2GridMesh::Update(t2Vector* uvs)
 
 INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorT1);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Packs each strip's two rows of vertices and colours, interleaved, into the buffer not in use.
 void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours)
 {
-    int buffer = m_ActiveHandle == 0;
+    int buffer = 0;
+    if (m_ActiveHandle == 0) {
+        buffer = 1;
+    }
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         int width = m_iWidth;
         tGridStrip* pAStrip = &Strips[buffer][strip];
@@ -3292,7 +3294,6 @@ void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours)
 
 INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorT1P8t2Vector);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Packs each strip's two rows of vertices, colours and UVs, interleaved, into the buffer not in use, or into both the
 // first time.
 void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs)
@@ -3302,7 +3303,10 @@ void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs)
         m_ActiveHandle = 0;
         first = 1;
     }
-    int buffer = m_ActiveHandle == 0;
+    int buffer = 0;
+    if (m_ActiveHandle == 0) {
+        buffer = 1;
+    }
     int strip;
     for (strip = 0; strip < m_iNumStrip; strip++) {
         tGridStrip* pAStrip = &Strips[buffer][strip];

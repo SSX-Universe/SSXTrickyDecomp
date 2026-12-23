@@ -411,7 +411,6 @@ extern tPS2TexSlot D_003D0820[80]; // the slot list
 
 INCLUDE_ASM("render/bxps2tex", func_001C1F50__10cPS2TexManiiii);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 // Divides the GS memory from a, b blocks long, up among the textures, and uploads the locked ones. c is the start of
 // the 32 bit buffers whose high 8 bits hold 8 bit textures and d their size.
 void cPS2TexMan::func_001C1F50(int a, int b, int c, int d)
@@ -453,10 +452,9 @@ void cPS2TexMan::func_001C1F50(int a, int b, int c, int d)
     tPS2TexBucket* buckets = new ("Buckets", 0x10) tPS2TexBucket[NumTextures];
     int numBuckets = 0;
     int used = 0;
-    int slotSize;
+    int slotSize = Unknown14 * 4;
     if (Unknown14 < 80) {
         NumSlots = Unknown14;
-        slotSize = NumSlots * 4;
     } else {
         NumSlots = 80;
         slotSize = NumSlots * 4;

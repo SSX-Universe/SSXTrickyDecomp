@@ -51,7 +51,6 @@ int THREAD_create(void (*entry)(void* arg), int stackSize, int priority, int arg
 
 INCLUDE_ASM("realcore/system/ps2/threads", THREAD_createparam);
 #ifdef SKIP_ASM
-// Partial (99.5%, SN compiler): only the order of the three last stores to param differs.
 int THREAD_createparam(void (*entry)(void* arg), void* arg, int stackSize, int priority, int arg5, THREAD* thread)
 {
     struct ThreadParam param;
@@ -60,17 +59,17 @@ int THREAD_createparam(void (*entry)(void* arg), void* arg, int stackSize, int p
         stackSize = 0x2000;
     }
     stack = REAL__MEM_alloc("Thread stack", stackSize, 0x10);
+    param.entry = entry;
+    param.gpReg = &_gp;
+    param.stack = stack;
+    param.stackSize = stackSize;
+    param.initPriority = priority;
     thread->priority = priority;
     thread->stackSize = stackSize;
     thread->Unknown00 = 0;
     thread->Unknown0C = 0;
     thread->Unknown14 = 0;
     thread->Unknown18 = 0;
-    param.entry = entry;
-    param.gpReg = &_gp;
-    param.stack = stack;
-    param.stackSize = stackSize;
-    param.initPriority = priority;
     if ((thread->id = CreateThread(&param)) == 0) {
         REAL__MEM_free(stack);
         return 0;
