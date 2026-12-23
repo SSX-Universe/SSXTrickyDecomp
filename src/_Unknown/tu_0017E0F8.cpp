@@ -13,9 +13,6 @@ extern int D_00337C70[11];
 extern int D_00337CA0[3];
 extern int D_00337CB0[1];
 extern cMenuSys D_00337E08;
-extern int D_0032CA40; // D_0032B390.Options.Unknown16A8
-extern int D_0032CA18; // D_0032B390.Options.Unknown1680
-void func_00180350(cAIUnknown730* game);
 
 class cVideoLoadModule : public cLoadModule {
 public:
@@ -58,19 +55,18 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F158__FP13cAIUnknown730);
 #ifdef SKIP_ASM
 int func_0017F158(cAIUnknown730* game)
 {
-    return D_0032CA40;
+    return D_0032B390.Options.Unknown16A8;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F168__13cAIUnknown730i);
 #ifdef SKIP_ASM
+// 87.8%, see doc/problematic_functions.md
 void cAIUnknown730::func_0017F168(int value)
 {
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownOptions* options = &table->Options;
-    if (value != options->Unknown16A8) {
-        options->Unknown16A8 = value;
-        table->Unknown3258 = 1;
+    if (value != D_0032B390.Options.Unknown16A8) {
+        D_0032B390.Options.Unknown16A8 = value;
+        D_0032B390.Unknown3258 = 1;
     }
 }
 #endif
@@ -79,21 +75,20 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F190__13cAIUnknown730);
 #ifdef SKIP_ASM
 bool cAIUnknown730::func_0017F190()
 {
-    return D_0032CA18 != 0;
+    return D_0032B390.Options.Unknown1680 != 0;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1A0__13cAIUnknown730i);
 #ifdef SKIP_ASM
+// 93.9%, see doc/problematic_functions.md
 void cAIUnknown730::func_0017F1A0(int value)
 {
     Unknown29C = value ^ 1;
     func_00180350(this);
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownOptions* options = &table->Options;
-    if (value != options->Unknown1680) {
-        options->Unknown1680 = value;
-        table->Unknown3258 = 1;
+    if (value != D_0032B390.Options.Unknown1680) {
+        D_0032B390.Options.Unknown1680 = value;
+        D_0032B390.Unknown3258 = 1;
     }
 }
 #endif

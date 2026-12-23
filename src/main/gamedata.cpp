@@ -894,7 +894,7 @@ void tAIUnknownTable::func_00165468(tAIUnknownTableSlot* slot, tBoardInfo* board
     tAIUnknownSlotExtra* extra = slot->Unknown18;
     int* base = MaxStats[index];
     for (int i = 0; i < 4; i++) {
-        int bonus = (int)(board->Bonuses[i] * 0.1f);
+        int bonus = static_cast<int>(board->Bonuses[i] * 0.1f);
         stats[i].Unknown00 = MinStats[index][i];
         stats[i].Unknown04 = extra->Stats[i];
         stats[i].BoardBonus = bonus;
@@ -947,14 +947,12 @@ void tAIUnknownTable::func_00165558()
 
 INCLUDE_ASM("main/gamedata", func_00165660__15tAIUnknownTableP16tAIUnknown331EA8P18tAIUnknownRecord14);
 #ifdef SKIP_ASM
+// 47.0%, see doc/problematic_functions.md
 void tAIUnknownTable::func_00165660(tAIUnknown331EA8* src, tAIUnknownRecord14* out)
 {
-    int value00 = src->Unknown00;
-    int value28 = src->Unknown28;
-    int value30 = src->Unknown30;
-    out->Unknown00 = value00;
-    out->Unknown04 = value28;
-    out->Unknown08 = value30;
+    out->Unknown00 = src->Unknown00;
+    out->Unknown04 = src->Unknown28;
+    out->Unknown08 = src->Unknown30;
     out->Unknown10 = 0;
     out->Unknown0C = 0;
 }

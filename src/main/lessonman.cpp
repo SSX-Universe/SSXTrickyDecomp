@@ -425,6 +425,7 @@ INCLUDE_ASM("main/lessonman", func_0014DCC0);
 
 INCLUDE_ASM("main/lessonman", OnGainState__21cLessonPreviewHandlerR10cLessonMan);
 #ifdef SKIP_ASM
+// 99.6%, see doc/problematic_functions.md
 void cLessonPreviewHandler::OnGainState(cLessonMan& man)
 {
     char path[256];
@@ -434,9 +435,7 @@ void cLessonPreviewHandler::OnGainState(cLessonMan& man)
     D_00343050->func_00228D10(0);
     D_00343050->func_00231398(1);
     D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
-    int index = man.Unknown510;
-    const char* prefix = (index + D_00331EA8)->Prefix;
-    sprintf(path, D_0031DF38, prefix, man.Unknown4E8 + 1);
+    sprintf(path, D_0031DF38, D_00331EA8[man.Unknown510].Prefix, man.Unknown4E8 + 1);
     func_002C8BC8(path, man.TrickList, 0x4D598);
     man.TrickList->Current = 0;
     D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
@@ -486,6 +485,7 @@ INCLUDE_ASM("main/lessonman", func_0014E388);
 
 INCLUDE_ASM("main/lessonman", OnGainState__21cLessonPerformHandlerR10cLessonMan);
 #ifdef SKIP_ASM
+// 99.6%, see doc/problematic_functions.md
 void cLessonPerformHandler::OnGainState(cLessonMan& man)
 {
     char path[256];
@@ -493,9 +493,7 @@ void cLessonPerformHandler::OnGainState(cLessonMan& man)
     D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
     D_00343050->func_00228D10(0);
     D_00343050->func_00231398(2);
-    int index = man.Unknown510;
-    const char* prefix = (index + D_00331EA8)->Prefix;
-    sprintf(path, D_0031DF38, prefix, man.Unknown4E8 + 1);
+    sprintf(path, D_0031DF38, D_00331EA8[man.Unknown510].Prefix, man.Unknown4E8 + 1);
     func_002C8BC8(path, man.TrickList, 0x4D598);
     man.TrickList->Current = 0;
     D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);

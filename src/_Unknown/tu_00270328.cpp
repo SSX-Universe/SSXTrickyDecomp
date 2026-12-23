@@ -461,20 +461,18 @@ void cFE3DSound::func_002713B8()
 
 INCLUDE_ASM("_Unknown/tu_00270328", func_002713B0__10cFE3DSound);
 #ifdef SKIP_ASM
-// 89.7%, see doc/problematic_functions.md
+// 96.0%, see doc/problematic_functions.md
 void cFE3DSound::func_002713B0()
 {
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownOptions* options = &table->Options;
-    if (options->Unknown169C != 0) {
-        D_00343050->SetMode(static_cast<eSOUNDDEF_MODE>(options->Unknown1668));
-        D_00343050->SetCurrVolume(0, options->Unknown1650);
-        D_00343050->SetCurrVolume(1, options->Unknown1654);
-        D_00343050->SetCurrVolume(2, options->Unknown1658);
-        D_00343050->func_00212210(options->Unknown165C);
-        D_00343050->SetCurrVolume(3, options->Unknown1660);
-        D_00343050->SetCurrVolume(4, options->Unknown1664);
-        D_00343050->func_00212270(options->Unknown166C);
+    if (D_0032B390.Options.Unknown169C != 0) {
+        D_00343050->SetMode(static_cast<eSOUNDDEF_MODE>(D_0032B390.Options.Unknown1668));
+        D_00343050->SetCurrVolume(0, D_0032B390.Options.Unknown1650);
+        D_00343050->SetCurrVolume(1, D_0032B390.Options.Unknown1654);
+        D_00343050->SetCurrVolume(2, D_0032B390.Options.Unknown1658);
+        D_00343050->func_00212210(D_0032B390.Options.Unknown165C);
+        D_00343050->SetCurrVolume(3, D_0032B390.Options.Unknown1660);
+        D_00343050->SetCurrVolume(4, D_0032B390.Options.Unknown1664);
+        D_00343050->func_00212270(D_0032B390.Options.Unknown166C);
     }
     D_00343050->func_0020F430();
 }
