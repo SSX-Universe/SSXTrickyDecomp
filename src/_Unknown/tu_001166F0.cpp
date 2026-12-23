@@ -20,8 +20,8 @@ void cBoarder::func_001166F0()
     int count = D_00337C58->Unknown730->Unknown298;
     for (int i = 0; i < count; i++) {
         t4Vector position;
-        const cAIUnknownView* view = &D_00337C58->Unknown730->Views[i].View;
-        reinterpret_cast<t3Vector&>(position) = reinterpret_cast<const t3Vector&>(view->Position);
+        reinterpret_cast<t3Vector&>(position) =
+            reinterpret_cast<const t3Vector&>(D_00337C58->Unknown730->func_00181D40(i)->View.Position);
         sound->TriggerWorldAudio(position, i);
     }
 }
