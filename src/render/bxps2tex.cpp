@@ -1188,7 +1188,7 @@ void cPS2DrawStateMan::func_001C51F0(unsigned long*& packet)
 
 INCLUDE_ASM("render/bxps2tex", func_001C5368__16cPS2DrawStateManP14tDrawStateNodeiiRPUl);
 #ifdef SKIP_ASM
-// 95.3%, see doc/problematic_functions.md
+// 96.6%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C5368(tDrawStateNode* node, int viewState, int window, unsigned long*& packet)
 {
     unsigned long* p = packet;
@@ -1220,9 +1220,11 @@ void cPS2DrawStateMan::func_001C5368(tDrawStateNode* node, int viewState, int wi
     list.NumEntries = 0;
     list.Start = packet;
     list.Next = packet + 6;
-    if (window != CurrentUnknown20 && window >= 0) {
+    if (window != CurrentUnknown20) {
         CurrentUnknown20 = window;
-        list.setScissor(Windows[window].X, Windows[window].W, Windows[window].Y, Windows[window].H);
+        if (window >= 0) {
+            list.setScissor(Windows[window].X, Windows[window].W, Windows[window].Y, Windows[window].H);
+        }
     }
     if (Current.Unknown11 != node->State.Unknown11) {
         Current.Unknown11 = node->State.Unknown11;
@@ -1424,6 +1426,7 @@ void cPS2DrawStateMan::func_001C57B8(int mode, int context, unsigned long*& pack
 
 INCLUDE_ASM("render/bxps2tex", func_001C5A18__16cPS2DrawStateManiiRPUl);
 #ifdef SKIP_ASM
+// 74.3%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C5A18(int mode, int context, unsigned long*& packet)
 {
     int reg;
@@ -1445,18 +1448,13 @@ void cPS2DrawStateMan::func_001C5A18(int mode, int context, unsigned long*& pack
     p[2] = 0x5000000200000000;
     p[3] = 0x1000000000008001;
     p[4] = 0xE;
-    unsigned long base = mode == 1;
-    packet = p + 6;
-    unsigned long* q = p + 5;
-    unsigned long value;
+    unsigned long value = mode == 1;
     if (mode == 1) {
-        value = base | 4;
-    } else {
-        value = base;
+        value |= 4;
     }
-    *q = value;
-    *packet++ = reg;
-
+    p[5] = value;
+    p[6] = reg;
+    packet = p + 7;
 }
 #endif
 
