@@ -48,6 +48,46 @@ public:
     virtual void OnUpdate(cAI& ai);
 };
 
+// The step the end of a race is at (descriptive names; cEndRaceHandler::OnUpdate goes through them). An enum and not an
+// int, because retail reads the riders' count past the stores to it.
+enum tEndRaceStep {
+    kEndRaceStep0 = 0,
+    kEndRaceStep1 = 1,
+    kEndRaceStep2 = 2,
+    kEndRaceStep3 = 3,
+    kEndRaceStep4 = 4,
+    kEndRaceStep5 = 5,
+    kEndRaceStep6 = 6,
+    kEndRaceStep7 = 7,
+    kEndRaceStep8 = 8,
+    kEndRaceStep9 = 9,
+    kEndRaceStep10 = 10,
+    kEndRaceStep11 = 11,
+    kEndRaceStep12 = 12,
+    kEndRaceStep13 = 13,
+    kEndRaceStep14 = 14
+};
+
+// A mode of tRaceLoadList, which says what camera animation and riders to load (descriptive names).
+enum tRaceLoadModeId {
+    kRaceLoadMode0 = 0,
+    kRaceLoadMode1 = 1,
+    kRaceLoadMode2 = 2,
+    kRaceLoadMode3 = 3,
+    kRaceLoadMode4 = 4,
+    kRaceLoadMode5 = 5,
+    kRaceLoadMode6 = 6,
+    kRaceLoadMode7 = 7,
+    kRaceLoadMode8 = 8,
+    kRaceLoadMode9 = 9,
+    kRaceLoadMode10 = 10,
+    kRaceLoadMode11 = 11,
+    kRaceLoadMode12 = 12,
+    kRaceLoadMode13 = 13,
+    kRaceLoadMode14 = 14,
+    kRaceLoadModeNone = 0x10
+};
+
 class cEndRaceHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
@@ -60,9 +100,9 @@ public:
     void func_00113CE8(cAI& ai);
     void func_00113D58(cAI& ai);
 
-    /* 0x4 */ int Unknown04; // the step of the sequence
-    /* 0x8 */ int Unknown08; // the camera animations to play first and second (tRaceLoadList modes, 0x10 for none)
-    /* 0xC */ int Unknown0C;
+    /* 0x4 */ tEndRaceStep Unknown04; // the step of the sequence
+    /* 0x8 */ tRaceLoadModeId Unknown08; // the camera animations to play first and second
+    /* 0xC */ tRaceLoadModeId Unknown0C;
 };
 
 // The lesson handlers and the replay one are defined in other files.

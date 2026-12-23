@@ -70,8 +70,8 @@ union tComputerInput;
 
 class cLessonRiderLink {
 public:
-    int func_00179758(int input);
-    int func_001797A8(int input);
+    bool func_00179758(int input);
+    bool func_001797A8(int input);
     /* 0x00 */ cLessonRiderControl* Unknown0;
     /* 0x04 */ int Unknown4[26]; // the pad's buttons behind each input, -1 for none
     /* 0x6C */ int Unknown6C;

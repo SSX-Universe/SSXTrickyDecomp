@@ -294,7 +294,6 @@ void cCountdownHandler::OnLoseState(cAI& ai)
 
 INCLUDE_ASM("ai/aistate", OnGainState__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-// 92.4%, see doc/problematic_functions.md
 void cRaceHandler::OnGainState(cAI& ai)
 {
     int i;
@@ -303,7 +302,7 @@ void cRaceHandler::OnGainState(cAI& ai)
     }
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 == 3 || roster->Unknown320 == 5) {
-        ai.Unknown08 = D_00332F28[roster->Unknown31C].Unknown0C / 100.0f;
+        ai.Unknown08 = (D_00332F28 + roster->Unknown31C)->Unknown0C / 100.0f;
     } else {
         ai.Unknown08 = 0.0f;
     }
@@ -422,7 +421,7 @@ INCLUDE_ASM("ai/aistate", func_00113BF0__15cEndRaceHandlerR3cAI);
 void cEndRaceHandler::func_00113BF0(cAI& ai)
 {
     D_00337C58->Unknown730->Unknown40->stopAutoReplay();
-    Unknown04 = 0xB;
+    Unknown04 = kEndRaceStep11;
     D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
     D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175DE0("PreLoad", 1);
 }
@@ -446,7 +445,7 @@ INCLUDE_ASM("ai/aistate", func_00113CE8__15cEndRaceHandlerR3cAI);
 void cEndRaceHandler::func_00113CE8(cAI& ai)
 {
     D_00337C58->Unknown730->Unknown40->stopAutoReplay();
-    Unknown04 = 0xC;
+    Unknown04 = kEndRaceStep12;
     D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
     D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175DE0("PreLoad", 1);
 }
@@ -456,7 +455,7 @@ INCLUDE_ASM("ai/aistate", func_00113D58__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 void cEndRaceHandler::func_00113D58(cAI& ai)
 {
-    Unknown04 = 0xE;
+    Unknown04 = kEndRaceStep14;
     D_00337C58->Unknown730->Unknown40->stopAutoReplay();
     D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
     D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175DE0("PreLoad", 1);
@@ -476,7 +475,6 @@ extern int D_0032ECA0;
 
 INCLUDE_ASM("ai/aistate", OnGainState__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-// 97.7%, see doc/problematic_functions.md
 void cEndRaceHandler::OnGainState(cAI& ai)
 {
     func_00115A30(ai);
@@ -484,9 +482,9 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     D_00337C58->Unknown730->func_00181D60();
     D_0032B390.func_00164FC0();
     int player = D_0032B390.Roster.Unknown918;
-    Unknown04 = 0;
-    Unknown08 = 0x10;
-    Unknown0C = 0x10;
+    Unknown04 = kEndRaceStep0;
+    Unknown08 = kRaceLoadModeNone;
+    Unknown0C = kRaceLoadModeNone;
     int by = -1;
     int to = -1;
     int most = 2;
@@ -507,36 +505,36 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     }
     switch (by) {
     case 0:
-        Unknown08 = 0xA;
+        Unknown08 = kRaceLoadMode10;
         break;
     case 1:
-        Unknown08 = 0xB;
+        Unknown08 = kRaceLoadMode11;
         break;
     case 2:
-        Unknown08 = 0xC;
+        Unknown08 = kRaceLoadMode12;
         break;
     case 3:
-        Unknown08 = 0xD;
+        Unknown08 = kRaceLoadMode13;
         break;
     case 4:
-        Unknown08 = 0xE;
+        Unknown08 = kRaceLoadMode14;
         break;
     }
     switch (to) {
     case 0:
-        Unknown08 = 5;
+        Unknown08 = kRaceLoadMode5;
         break;
     case 1:
-        Unknown08 = 6;
+        Unknown08 = kRaceLoadMode6;
         break;
     case 2:
-        Unknown08 = 7;
+        Unknown08 = kRaceLoadMode7;
         break;
     case 3:
-        Unknown08 = 8;
+        Unknown08 = kRaceLoadMode8;
         break;
     case 4:
-        Unknown08 = 9;
+        Unknown08 = kRaceLoadMode9;
         break;
     }
     cBoarder* rider = ai.Boarders[player];
@@ -544,24 +542,24 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     case 3:
     case 5:
         if (func_0016BAA8(rider->Unknown5820.Unknown74.Unknown7C, D_0032B390.Roster.Unknown31C) == 3) {
-            Unknown0C = 4;
+            Unknown0C = kRaceLoadMode4;
         } else {
-            Unknown0C = 3;
+            Unknown0C = kRaceLoadMode3;
         }
         break;
     case 7:
         if (rider->Unknown110 == 0
             && static_cast<float>(rider->Unknown418) < static_cast<float>(D_0032B390.getRoster()->Unknown32C)) {
-            Unknown0C = 3;
+            Unknown0C = kRaceLoadMode3;
         } else {
-            Unknown0C = 4;
+            Unknown0C = kRaceLoadMode4;
         }
         break;
     default:
         if (rider->Unknown110 < (D_0032B390.Roster.Count + 1) / 2) {
-            Unknown0C = 3;
+            Unknown0C = kRaceLoadMode3;
         } else {
-            Unknown0C = 4;
+            Unknown0C = kRaceLoadMode4;
         }
         break;
     }
@@ -585,62 +583,61 @@ void cEndRaceHandler::OnGainState(cAI& ai)
 
 INCLUDE_ASM("ai/aistate", OnUpdate__15cEndRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
 void cEndRaceHandler::OnUpdate(cAI& ai)
 {
     ai.Unknown08 += 1.0f / 60.0f;
     ai.func_00112920();
-    if (Unknown04 == 0) {
-        if (Unknown08 == 0x10 || D_0032B390.Roster.Modes[Unknown08].View == 0x39) {
-            Unknown04 = 4;
+    if (Unknown04 == kEndRaceStep0) {
+        if (Unknown08 == kRaceLoadModeNone || D_0032B390.Roster.Modes[Unknown08].View == 0x39) {
+            Unknown04 = kEndRaceStep4;
         } else {
             D_0032EDC0.func_001699A0(Unknown08);
             if (ai.func_001109B0()) {
-                Unknown04 = 1;
+                Unknown04 = kEndRaceStep1;
             } else {
-                Unknown04 = 2;
+                Unknown04 = kEndRaceStep2;
             }
         }
     }
-    if (Unknown04 == 1 && !ai.Unknown4F8) {
-        Unknown04 = 2;
+    if (Unknown04 == kEndRaceStep1 && !ai.Unknown4F8) {
+        Unknown04 = kEndRaceStep2;
     }
-    if (Unknown04 == 2) {
+    if (Unknown04 == kEndRaceStep2) {
         ai.func_00110A40();
-        Unknown04 = 3;
+        Unknown04 = kEndRaceStep3;
     }
-    if (Unknown04 == 3) {
+    if (Unknown04 == kEndRaceStep3) {
         if (!D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175E50()) {
-            Unknown04 = 4;
+            Unknown04 = kEndRaceStep4;
         } else if (ai.func_00110AB8()) {
-            Unknown04 = 8;
+            Unknown04 = kEndRaceStep8;
         }
     }
-    if (Unknown04 == 4) {
-        if (Unknown0C == 0x10 || D_0032B390.Roster.Modes[Unknown0C].View == 0x39) {
-            Unknown04 = 8;
+    if (Unknown04 == kEndRaceStep4) {
+        if (Unknown0C == kRaceLoadModeNone || D_0032B390.Roster.Modes[Unknown0C].View == 0x39) {
+            Unknown04 = kEndRaceStep8;
         } else {
             D_0032EDC0.func_001699A0(Unknown0C);
             if (ai.func_001109B0()) {
-                Unknown04 = 5;
+                Unknown04 = kEndRaceStep5;
             } else {
-                Unknown04 = 6;
+                Unknown04 = kEndRaceStep6;
             }
         }
     }
-    if (Unknown04 == 5 && !ai.Unknown4F8) {
-        Unknown04 = 6;
+    if (Unknown04 == kEndRaceStep5 && !ai.Unknown4F8) {
+        Unknown04 = kEndRaceStep6;
     }
-    if (Unknown04 == 6) {
+    if (Unknown04 == kEndRaceStep6) {
         ai.func_00110A40();
-        Unknown04 = 7;
+        Unknown04 = kEndRaceStep7;
     }
-    if (Unknown04 == 7) {
+    if (Unknown04 == kEndRaceStep7) {
         if (!D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175E50() || ai.func_00110AB8()) {
-            Unknown04 = 8;
+            Unknown04 = kEndRaceStep8;
         }
     }
-    if (Unknown04 == 8 && !D_00337C58->Unknown730->Unknown40->AutoReplay) {
+    if (Unknown04 == kEndRaceStep8 && !D_00337C58->Unknown730->Unknown40->AutoReplay) {
         cReplayOverlay* overlay
             = reinterpret_cast<cReplayOverlay*>(D_00337C58->Unknown730->Unknown38->func_001A7BE0());
         if (!overlay->cBackdropOverlay::Unknown18) {
@@ -650,8 +647,9 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
                 D_00337C58->Unknown730->Unknown38->func_001A7848(2, -1);
             } else {
                 int count = 0;
+                tAIUnknown335400* prizes = D_00335400;
                 for (int i = 0; i < D_003353F8; i++) {
-                    if (D_00335400[i].Unknown04 != 7) {
+                    if (prizes[i].Unknown04 != 7) {
                         count++;
                     }
                 }
@@ -664,28 +662,31 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
             D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
             D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175DE0("PreLoad", 1);
             if (ai.Unknown4F8) {
-                Unknown04 = 9;
+                Unknown04 = kEndRaceStep9;
             } else {
-                Unknown04 = 0xA;
+                Unknown04 = kEndRaceStep10;
             }
         }
     }
-    if (Unknown04 == 9 && !ai.Unknown4F8) {
-        Unknown04 = 0xA;
+    if (Unknown04 == kEndRaceStep9 && !ai.Unknown4F8) {
+        Unknown04 = kEndRaceStep10;
     }
-    if (Unknown04 == 0xA && !D_00337C58->Unknown730->Unknown40->AutoReplay) {
+    if (Unknown04 == kEndRaceStep10 && !D_00337C58->Unknown730->Unknown40->AutoReplay) {
         D_00337C58->Unknown730->Unknown40->startAutoReplay();
     }
-    if (Unknown04 == 0xC && !ai.Unknown4F8) {
+    if (Unknown04 == kEndRaceStep12 && !ai.Unknown4F8) {
         cOverlayMan* overlays = D_00337C58->Unknown730->Unknown38;
         overlays->func_001A7860(1, -1);
         overlays->func_001A7848(9, -1);
         reinterpret_cast<cReplayOverlay*>(overlays->func_001A7BE0())->Unknown440 = 1;
         reinterpret_cast<cReplayOverlay*>(overlays->func_001A7BE0())->func_001EF990(1);
         D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
-        Unknown04 = 0xA;
+        Unknown04 = kEndRaceStep10;
     }
-    if (Unknown04 == 0xB && !ai.Unknown4F8) {
+    if (Unknown04 == kEndRaceStep11) {
+        if (ai.Unknown4F8) {
+            return;
+        }
         D_00337C58->Unknown730->func_00180A10();
     }
 }
@@ -775,53 +776,16 @@ cAIUnknownPlayer* cAI::func_001148E8(int arg)
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", func_00114948__Fv);
+INCLUDE_ASM("ai/aistate", _GLOBAL_$I$OnGainState__15cPreRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-// Unnamed globals this function initialises (3 floats each, the first three like func_001165C8's).
-extern float D_003BBFF0[3];
-extern float D_003BBFE0[3];
-extern float D_003BBFD0[3];
-extern struct tAIUnknownInit {
-    int Unknown0;
-    float Unknown4[6];
-} D_003BBFB0;
-extern float D_003BBFA0[3];
-extern float D_003BBF90[3];
-extern float D_003BBF80[3];
-extern float D_003BBF70[3];
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
 
-// 40.5%, see doc/problematic_functions.md
-void func_00114948()
-{
-    D_003BBFE0[2] = 0.0f;
-    D_003BBFF0[2] = 0.002f;
-    D_003BBF80[0] = 0.0f;
-    D_003BBF70[2] = 0.5f;
-    D_003BBFF0[0] = 1.0f;
-    D_003BBFF0[1] = 0.0758f;
-    D_003BBFE0[0] = 1.0f;
-    D_003BBFE0[1] = 0.4746f;
-    D_003BBFD0[0] = 1.0f;
-    D_003BBFD0[1] = 0.9645f;
-    D_003BBFD0[2] = 0.0f;
-    D_003BBFA0[0] = 1.0f;
-    D_003BBF90[0] = 0.5f;
-    D_003BBF70[0] = 0.0f;
-    D_003BBFB0.Unknown0 = -1;
-    D_003BBFB0.Unknown4[5] = 1.0f;
-    D_003BBFA0[2] = 1.0f;
-    D_003BBF90[2] = 0.5f;
-    D_003BBF80[2] = 1.0f;
-    D_003BBF70[1] = 0.0f;
-    D_003BBFB0.Unknown4[0] = 1.0f;
-    D_003BBFB0.Unknown4[1] = 1.0f;
-    D_003BBFB0.Unknown4[2] = 0.0f;
-    D_003BBFB0.Unknown4[3] = 0.0f;
-    D_003BBFB0.Unknown4[4] = 1.0f;
-    D_003BBFA0[1] = 0.0f;
-    D_003BBF90[1] = 0.0f;
-    D_003BBF80[1] = 0.0f;
-}
+// Four more colours that only this file's static initialiser uses (descriptive names).
+static tRGB Magenta = tRGB(1.0f, 0.0f, 1.0f);
+static tRGB Purple = tRGB(0.5f, 0.0f, 0.5f);
+static tRGB Blue = tRGB(0.0f, 0.0f, 1.0f);
+static tRGB Navy = tRGB(0.0f, 0.0f, 0.5f);
 #endif
 
 INCLUDE_ASM("ai/aistate", _$_7cPostAI);

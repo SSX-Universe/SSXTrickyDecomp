@@ -572,7 +572,7 @@ public:
     /* 0xC4 */ cBoarder* Boarders[6]; // the riders, Unknown88 of them
     /* 0xDC */ int UnknownDC;
     /* 0xE0 */ int UnknownE0;
-    /* 0xE4 */ int UnknownE4[6];
+    /* 0xE4 */ bool UnknownE4[6];
     /* 0xFC */ cAsyncBigFile AsyncFile0;
     /* 0x110 */ cAsyncBigFile AsyncFile1;
     /* 0x124 */ cAsyncBdrLoad Unknown124;
