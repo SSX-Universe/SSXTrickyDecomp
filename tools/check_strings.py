@@ -97,7 +97,7 @@ def diff_unit(unit):
         os.unlink(out)
 
 
-GP = 0x004A30F0
+GP = 0x003C38F0
 DATA = 0x0031D300, 0x003BBAC9, 0x0040C174       # retail's data: start, end of the stored bytes, end of .bss
 RETAIL_GP = re.compile(r"(-?0x[0-9a-fA-F]+)\(gp\)")
 OWN_LIT4 = re.compile(r"\[\.lit4\](?:\+(0x[0-9a-fA-F]+))?\(gp\)")

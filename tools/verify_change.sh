@@ -42,7 +42,9 @@ fi
 head -1 "$T/report.log"
 sed -n '/without a row/,$p' "$T/report.log"        # listed only: the rows are written with the reports
 [ $STATUS = 0 ] || echo "FAIL: no matching report"
-python3 tools/funcs_lost.py "$T/base.md" "$REPORT" | tee "$T/lost.txt"
+LOST=0
+python3 tools/funcs_lost.py "$T/base.md" "$REPORT" > "$T/lost.txt" || LOST=1       # no pipe: it would hide a crash
+cat "$T/lost.txt"
 CALLEES=0
 python3 tools/check_callees.py || CALLEES=1
 TABLES=0
@@ -54,6 +56,7 @@ python3 tools/check_vtables.py --base "$BASE" || VTABLES=1
 configure
 LINK=$(ninja -j"${JOBS:-2}" 2>&1 | tail -1); echo "$LINK"
 grep -qE '^(DROP|LOST-MATCH)' "$T/lost.txt" && STATUS=1
+[ $LOST = 0 ] || { echo "FAIL: the two reports could not be compared (tools/funcs_lost.py)"; STATUS=1; }
 [ $CALLEES = 0 ] || { echo "FAIL: compiled code calls symbols that nothing defines"; STATUS=1; }
 [ $TABLES = 0 ] || { echo "FAIL: a matching function has a wrong jump table, or the tables could not be checked"; STATUS=1; }
 [ $VALUES = 0 ] || { echo "FAIL: a matching function has a wrong value in its data, or the data could not be checked"; STATUS=1; }

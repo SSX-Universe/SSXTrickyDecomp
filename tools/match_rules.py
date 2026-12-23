@@ -10,7 +10,7 @@ A function matches when objdiff reports 100%, or when the only differences are:
     name a symbol with a known address, the two addresses, addends included, must be equal, or
   - a $gp-relative operand: retail shows a raw offset such as -0x2e2c(gp) (a .lit4 float constant or a
     small global), the C++ a section reference such as [.lit4](gp). The values are not compared, so
-    check them by hand (the retail address is 0x004A30F0 plus the offset). The same goes for a $gp-relative
+    check them by hand (the retail address is 0x003C38F0 plus the offset). The same goes for a $gp-relative
     immediate (`addiu v1, gp, 0x1ce0` vs. `addiu v1, gp, %gp_rel(symbol)`), the address of a small-data object.
   - a vtable reference written the same on both sides (`%hi(_vt$7cCamera)`): retail's is a symbol of the
     asm data, the C++'s its own vtable, which objdiff counts as different symbols.
