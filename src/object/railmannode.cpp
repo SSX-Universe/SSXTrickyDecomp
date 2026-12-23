@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "railmannode.h"
+#endif
 #include "object/railmannode.h"
 #include "string.h"
 #include <stdio.h>
@@ -10,6 +13,9 @@
 #include "bx/bxutil.h"
 #include "math/eamath.h"
 #ifdef SKIP_ASM
+#include "ai/ai.h"
+#include "math/matrix.h"
+#include "math/vector.h"
 #include "render/ps2graphicsman.h"
 #include "object/scriptnode.h"
 #include "_Unknown/tu_00198810.h"
@@ -3450,3 +3456,359 @@ cCameraNodeState::~cCameraNodeState() {}
 INCLUDE_ASM("object/railmannode", __tf13cParticleNode);
 
 INCLUDE_ASM("object/railmannode", __tf12cEmitterNode);
+
+INCLUDE_ASM("object/railmannode", __tf17cTrickTriggerNode);
+
+INCLUDE_ASM("object/railmannode", __tf13cMeshAnimNode);
+
+INCLUDE_ASM("object/railmannode", _$_13cCrowdBoxNode);
+#ifdef SKIP_ASM
+cCrowdBoxNode::~cCrowdBoxNode()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf13cCrowdBoxNode);
+
+INCLUDE_ASM("object/railmannode", _$_13cDebounceNode);
+#ifdef SKIP_ASM
+cDebounceNode::~cDebounceNode()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf13cDebounceNode);
+
+INCLUDE_ASM("object/railmannode", _$_12cCrackedNode);
+#ifdef SKIP_ASM
+cCrackedNode::~cCrackedNode()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf12cCrackedNode);
+
+INCLUDE_ASM("object/railmannode", __tf9cFlagNode);
+
+INCLUDE_ASM("object/railmannode", __tf10cFenceNode);
+
+INCLUDE_ASM("object/railmannode", _$_20cUVScrollTexFlipNode);
+#ifdef SKIP_ASM
+cUVScrollTexFlipNode::~cUVScrollTexFlipNode()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf20cUVScrollTexFlipNode);
+
+INCLUDE_ASM("object/railmannode", _$_12cTexFlipNode);
+#ifdef SKIP_ASM
+cTexFlipNode::~cTexFlipNode()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf12cTexFlipNode);
+
+INCLUDE_ASM("object/railmannode", _$_8cTexFlip);
+#ifdef SKIP_ASM
+cTexFlip::~cTexFlip()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf8cTexFlip);
+
+INCLUDE_ASM("object/railmannode", func_00149A50__Fv);
+#ifdef SKIP_ASM
+void func_00149A50()
+{
+    for (int i = 0; i < 128; i++) {
+        D_0031D938[i].Unknown8 = kUVScrollNotDrawn;
+    }
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_00149A88__Fv);
+#ifdef SKIP_ASM
+void func_00149A88()
+{
+    MEM_fill(D_0031D938, 0, sizeof(D_0031D938));
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf13cUVScrollNode);
+
+#ifdef SKIP_ASM
+
+// The object func_00149EF8 reads; its class is unknown.
+struct tObjectUnknown149EF8 {
+    /* 0x0 */ char Unknown0[4];
+    /* 0x4 */ int Unknown4;
+};
+
+t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // operator+= out of line, as is func_001108D8
+t4Vector& func_001108D8(t4Vector& a, const t4Vector& b);
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf11cZBoostNode);
+
+INCLUDE_ASM("object/railmannode", func_00149B60__Fii);
+#ifdef SKIP_ASM
+void func_00149B60(int index, int value)
+{
+    D_0031D338[index] = value;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", _$_17cTubeEndBoostNode);
+#ifdef SKIP_ASM
+cTubeEndBoostNode::~cTubeEndBoostNode()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf17cTubeEndBoostNode);
+
+INCLUDE_ASM("object/railmannode", _$_16cRandomBoostNode);
+#ifdef SKIP_ASM
+cRandomBoostNode::~cRandomBoostNode()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf16cRandomBoostNode);
+
+INCLUDE_ASM("object/railmannode", __tf13cLapBoostNode);
+
+INCLUDE_ASM("object/railmannode", boostEnd__10cBoostNode);
+#ifdef SKIP_ASM
+void cBoostNode::boostEnd()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", boostStart__10cBoostNode);
+#ifdef SKIP_ASM
+void cBoostNode::boostStart()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf10cBoostNode);
+
+INCLUDE_ASM("object/railmannode", __tf9cRailNode);
+
+INCLUDE_ASM("object/railmannode", _$_10cTimerNode);
+#ifdef SKIP_ASM
+cTimerNode::~cTimerNode()
+{
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf10cTimerNode);
+
+INCLUDE_ASM("object/railmannode", func_0013B7C0__11cRollerNode);
+#ifdef SKIP_ASM
+void cRollerNode::func_0013B7C0()
+{
+    StateUnknown80 = 0;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_0013B7C8__11cRollerNode);
+#ifdef SKIP_ASM
+void cRollerNode::func_0013B7C8()
+{
+    StateUnknown80 = 1;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_0013B7D0__11cRollerNode);
+#ifdef SKIP_ASM
+int cRollerNode::func_0013B7D0()
+{
+    return StateUnknown80;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_00149E30__11cRollerNode);
+#ifdef SKIP_ASM
+float cRollerNode::func_00149E30()
+{
+    return Elast;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_00149E38__11cRollerNode);
+#ifdef SKIP_ASM
+float cRollerNode::func_00149E38()
+{
+    return Mass;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_00149E40__11cRollerNode);
+#ifdef SKIP_ASM
+bxSphereTree* cRollerNode::func_00149E40()
+{
+    return &Unknown150;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", loseFocus__11cRollerNode);
+#ifdef SKIP_ASM
+void cRollerNode::loseFocus()
+{
+    delete this;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf11cRollerNode);
+
+INCLUDE_ASM("object/railmannode", func_00149EE8__FPvP6t4vect);
+#ifdef SKIP_ASM
+void func_00149EE8(void* box, t4vect* bounds)
+{
+    func_001507E8(box, bounds, bounds + 1);
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_00149EF0__FR8t4MatrixRC8t4Vector);
+#ifdef SKIP_ASM
+void func_00149EF0(t4Matrix& matrix, const t4Vector& offset)
+{
+    func_001108D0(static_cast<t4Vector&>(matrix.Rows[3]), offset);
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_00149EF8__FPC20tObjectUnknown149EF8i);
+#ifdef SKIP_ASM
+bool func_00149EF8(const tObjectUnknown149EF8* object, int value)
+{
+    return object->Unknown4 == value;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_00149F08__FRC5tquatT0);
+#ifdef SKIP_ASM
+tquat func_00149F08(const tquat& a, const tquat& b)
+{
+    tquat q(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z, a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
+            a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z, a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X);
+    return q;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_00149FD8__FRC8t4Vectorf);
+#ifdef SKIP_ASM
+t4Vector func_00149FD8(const t4Vector& a, float scale)
+{
+    return a * scale;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_0014A008__FRC8t3Vectorf);
+#ifdef SKIP_ASM
+t3Vector func_0014A008(const t3Vector& a, float scale)
+{
+    return t3Vector(a.Vector.X * scale, a.Vector.Y * scale, a.Vector.Z * scale);
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_0014A038__FR8t4VectorRC8t4Vector);
+#ifdef SKIP_ASM
+void func_0014A038(t4Vector& a, const t4Vector& b)
+{
+    func_001108D8(a, b);
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __builtin_vec_delete);
+#ifdef SKIP_ASM
+void operator delete[](void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", func_0014A080__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete[] again.
+void func_0014A080(void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf10cRigidBody);
+
+INCLUDE_ASM("object/railmannode", __tf16cRollerNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf15cTimerNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf14cRailNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf15cBoostNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf18cLapBoostNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf21cRandomBoostNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf22cTubeEndBoostNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf16cZBoostNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf18cUVScrollNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf17cTexFlipNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf25cUVScrollTexFlipNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf15cFenceNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf14cFlagNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf17cCrackedNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf18cCrowdBoxNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf18cMeshAnimNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf22cTrickTriggerNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf16cCameraNodeState);
+
+INCLUDE_ASM("object/railmannode", __tf24cCollideEmitterNodeState);
+
+INCLUDE_ASM("object/railmannode", func_0014A9F8__FR8t4VectorRC8t4Vector);
+#ifdef SKIP_ASM
+// vector.h's operator+= as a function of its own.
+t4Vector& func_0014A9F8(t4Vector& a, const t4Vector& b)
+{
+    a += b;
+    return a;
+}
+#endif
+
+INCLUDE_ASM("object/railmannode", __tf15cRigidBodyState);
+
+INCLUDE_ASM("object/railmannode", func_0014AA60);

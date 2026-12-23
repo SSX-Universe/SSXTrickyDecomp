@@ -6,15 +6,15 @@
 #include "math/matrix3.h"
 #include "math/quat.h"
 #include "math/vector.h"
+#include "replay/recordheader.h"
 
 class cBxReplayFrame;
 
 // A rigid body's saved state (RTTI name). Size 0x90. Pose is SSX 3's name; Vel and AngVel are
 // descriptive names for SSX 3's V and W.
-class cRigidBodyState {
+// The header's size is 0x90 and its marker 0xDEADBF17 when written.
+class cRigidBodyState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize; // 0x90 when written
-    /* 0x04 */ int StateMarker; // 0xDEADBF17 when written
     /* 0x08 */ float InvM;       // PSP name
     /* 0x0C */ t3Matrix InvMOI; // PSP name
     /* 0x30 */ tPose Pose;

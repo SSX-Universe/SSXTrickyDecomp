@@ -7,12 +7,11 @@
 
 #include "ai/skelsequence.h"
 #include "ai/animbank.h"
+#include "replay/recordheader.h"
 
 // Replay state occupies 0x40 bytes. Offsets below are relative to cBoarderSequence.
-class cBoarderSequenceState {
+class cBoarderSequenceState : public cReplayRecordHeader { // the header is at 0x38
 public:
-    /* 0x38 */ int Size;
-    /* 0x3C */ int Marker;
     /* 0x40 */ int Id;
     /* 0x44 */ int Count;
     /* 0x48 */ float Frames[3];

@@ -154,9 +154,6 @@ segments:
       - [0x3e680, cpp, _Unknown/tu_0013D680]
       - [0x3e6c0, cpp, _Unknown/tu_0013D6C0]
       - [0x3f0b8, cpp, object/railmannode]
-      - [0x4a550, cpp, _Unknown/tu_00149550]
-      - [0x4a6f8, cpp, _Unknown/tu_001497A8]
-      - [0x4ab00, cpp, _Unknown/tu_00149B00]
       - [0x4baa0, cpp, main/lessonman]  # descriptive
       - [0x50508, cpp, _Unknown/unk_0014F508]
       - [0x50510, cpp, _Unknown/tu_0014F510]

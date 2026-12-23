@@ -274,11 +274,10 @@ list when its function matches. `python3 tools/check_func.py --unit <unit>` prin
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
 | `__tf14cWipeOutMotion` | `ai/boarder` | 94.4% | Wrong access: `cWipeoutMotionState` is a private base in retail, public here, because `cBoarder::func_0011D830` writes the state and `cBXAudio::HandleWipeoutSlide` reads it. | Private: neither function compiles. Retail has no copy of an accessor for either member. |
-| `__tf15cTimerNodeState` | `_Unknown/tu_00149B00` | 47.9% | The declaration is right. In each file the compiler has the first class with the base `cReplayRecordHeader` call the base's type-info function, and inlines it in the classes after it. This class is the first in our unit; in retail the base's function is inlined, so another one was probably compiled before it. | - |
-| `__tf14cComputerState` | `_Unknown/tu_00138210` | 47.9% | The same as `cTimerNodeState`. | - |
-| `__tf12cPlayerState` | `_Unknown/tu_00150E38` | 47.9% | The same as `cTimerNodeState`. | - |
-| `__tf20cSplinePathNodeState` | `object/splinepathnode` | 47.9% | The same as `cTimerNodeState`. | - |
-| `__tf8cAIState` | `_Unknown/tu_00114C00` | 47.9% | The same as `cTimerNodeState`. It matched while `cBoarder` stood in `ai/ai.h`, because the unit then also wrote the type info of `cBoarder` and `cBoarderState`, which retail doesn't have there. | 10 headers before and after `ai/ai.h` and `ai/boarder.h` after it, the two pragmas swapped, `cAIState` in `ai/aimanager.h`, `ai/boarder.h` last, the unit joined with `ai/aistate` and `ai/aiworld` |
+| `__tf14cComputerState` | `_Unknown/tu_00138210` | 47.9% | The same as `cAIState`. | - |
+| `__tf12cPlayerState` | `_Unknown/tu_00150E38` | 47.9% | The same as `cAIState`. | - |
+| `__tf20cSplinePathNodeState` | `object/splinepathnode` | 47.9% | The same as `cAIState`. | - |
+| `__tf8cAIState` | `_Unknown/tu_00114C00` | 47.9% | The declaration is right. In each file the compiler has the first class with the base `cReplayRecordHeader` call the base's type-info function, and inlines it in the classes after it. This class is the first in our unit; retail inlines the base's function and has no call and no copy of it in the unit. The compiler does that when code of the unit names the type info of another state class in an expression that leaves no code (tried: `if (0) dynamic_cast<cBoarderState*>(node)` makes this one and the three below match). It isn't used: nothing in retail shows where such an expression stood. | 10 headers before and after `ai/ai.h` and `ai/boarder.h` after it, the two pragmas swapped, `cAIState` in `ai/aimanager.h`, `ai/boarder.h` last, the unit joined with `ai/aistate` and `ai/aiworld`; in small tests casts, copies, `new`, `delete`, templates, virtual and local bases, inline functions with casts |
 
 ## REVISIT: $f4 float-to-int helper
 

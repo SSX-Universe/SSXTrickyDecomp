@@ -160,9 +160,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 13B748-13B8C0 | `object/counternode` (end) | class or vtable | `cControllerNode`'s functions (0x13B7D8 here) lie on both sides and nowhere else | - |
 | 13B8C0-13BAD8 | `object/scriptnode` (start) | class or vtable | `cScriptNode`'s functions (0x13B8C0 here) lie on both sides and nowhere else | static initialiser 0x13B578; type info 0x13B880 (6); per-file inline copy 0x13B750 end the file before it |
 | 13D5C8-13D6C0 | `object/scriptnode` (end) | class or vtable | `cScriptNode`'s functions (0x13D5D0 here) lie on both sides and nowhere else | - |
-| 1494F8-149550 | `object/railmannode` (end) | class or vtable | `cEmitterNode`'s functions (0x1494F8 here) lie on both sides and nowhere else | - |
-| 1496F8-1497A8 | `_Unknown/tu_001497A8` (start) | class or vtable | `cCrackedNode`'s functions (0x1496F8 here) lie on both sides and nowhere else | - |
-| 149A50-149B00 | `_Unknown/tu_001497A8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
+| 1494F8-14AAA0 | `object/railmannode` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: the type info of all 25 classes of `object/railmannode.h`, last declared class first, with their inline copies between (0x149218-0x149EE0), then that of their state classes and the copy of `cReplayRecordHeader`'s (0x14A0C0-0x14AAA0). Compiled as one file, ours writes the same type info | static initialiser 0x149198 ends the functions before it |
 | 14F020-14F608 | `main/lessonman` (end) | class or vtable | `cLoadLessonHandler`'s functions (0x14F4B8 here) lie on both sides and nowhere else | - |
 | 1536C8-1537D0 | `_Unknown/tu_00150E38` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
 | 155120-1551C0 | `_Unknown/tu_00154688` (end) | class or vtable | `cTrickInfo`'s functions (0x155140 here) lie on both sides and nowhere else | - |
