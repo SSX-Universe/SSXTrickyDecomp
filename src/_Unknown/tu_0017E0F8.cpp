@@ -470,10 +470,10 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180030__5cGame);
 #ifdef SKIP_ASM
 void cGame::func_00180030()
 {
-    if (Unknown1C->Unknown7C >= 0) {
-        if (Unknown1C->Unknown7C < 2) {
+    if (Unknown1C->getNumPlayers() >= 0) {
+        if (Unknown1C->getNumPlayers() < 2) {
             Unknown298 = 1;
-        } else if (Unknown1C->Unknown7C < 4) {
+        } else if (Unknown1C->getNumPlayers() < 4) {
             Unknown298 = 2;
         }
     }
@@ -488,9 +488,10 @@ void cGame::func_00180030()
             Views[1].Unknown10->func_00173EB0(D_0032CA3C);
         }
         func_001782A8(CamControl, Views[i].Unknown10);
-        if (i < Unknown1C->Unknown7C) {
+        if (i < Unknown1C->getNumPlayers()) {
             int lowest = 4;
             cBoarder* rider;
+            // getNumPlayers() here would cost the match (98.2%).
             for (int j = 0; j < Unknown1C->Unknown7C; j++) {
                 int place = D_0032B390.func_00166550(Unknown1C->Unknown8C[j]->Unknown0->Unknown464->Unknown65);
                 if (place < lowest && last < place) {
