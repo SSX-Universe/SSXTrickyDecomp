@@ -14,7 +14,7 @@ public:
     virtual int unknownSlot2();
     virtual int unknownSlot3();
     virtual void func_00182068();
-    virtual void unknownSlot6();
+    virtual int unknownSlot6();
     virtual void unknownSlot7() = 0;
 
     /* 0x0004 */ int Unknown04;

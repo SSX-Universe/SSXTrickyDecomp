@@ -26,7 +26,7 @@ public:
     virtual int unknownSlot3() = 0;
     virtual void func_00182068();
     virtual void unknownSlot5() = 0;
-    virtual void unknownSlot6() = 0;
+    virtual int unknownSlot6() = 0; // renders; whether it did
 };
 
 // An unnamed polymorphic object the module keeps at 0xA4 (its vtable pointer is at 0; 55 slots in retail, only the
@@ -171,7 +171,7 @@ public:
     virtual int unknownSlot3();
     virtual void func_00182068();
     virtual void unknownSlot5();
-    virtual void unknownSlot6();
+    virtual int unknownSlot6();
 
     void func_00263670(char value);
     void func_002657A8();

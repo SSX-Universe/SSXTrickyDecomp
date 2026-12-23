@@ -13,7 +13,7 @@ public:
     virtual int unknownSlot3();
     virtual void func_00182068();
     virtual void unknownSlot5();
-    virtual void unknownSlot6();
+    virtual int unknownSlot6();
 
     /* 0x04 */ int Unknown04;
     /* 0x08 */ cVideoPlayer* Player;
