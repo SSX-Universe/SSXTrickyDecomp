@@ -1260,3 +1260,226 @@ INCLUDE_ASM("fe/fe3danim", __13cFE3DGeometry);
 INCLUDE_ASM("fe/fe3danim", __tf13cFE3DGeometry);
 
 INCLUDE_ASM("fe/fe3danim", func_0026CD98);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#include "fe/fe3danim.h"
+
+extern char D_003AA918[];
+extern char D_003AA940[];
+extern char D_003AA960[];
+extern char D_003AA980[];
+extern char D_003AA9A0[];
+extern char D_003AA9C0[];
+extern char D_003AA9E8[];
+extern char D_003AAA10[];
+extern char D_003AAA38[];
+extern char D_003AAA60[];
+extern char D_003AAA88[];
+extern char D_003AAAB0[];
+extern char D_003AAAD8[];
+extern char D_003AAAF8[];
+extern char D_003AAB18[];
+extern char D_003AAB40[];
+extern char D_003AAB68[];
+extern char D_003AAB90[];
+extern char D_003AABB8[];
+extern char D_003AABE0[];
+extern char D_003AAC08[];
+extern char D_003AAC30[];
+extern char D_003AAC58[];
+extern char D_003AAC78[];
+extern char D_003AAC98[];
+extern char D_003AACC0[];
+extern char D_003AACE8[];
+extern char D_003AAD10[];
+extern char D_003AAD38[];
+extern char D_003AAD60[];
+extern char D_003AAD88[];
+extern char D_003AADB0[];
+extern char D_003AADE0[];
+extern char D_003AAE08[];
+extern char D_003AAE30[];
+extern char D_003AAE58[];
+extern char D_003AAE80[];
+extern char D_003AAEA8[];
+extern char D_003AAED0[];
+extern char D_003AAEF8[];
+extern char D_003AAF28[];
+extern char D_003AAF50[];
+extern char D_003AAF78[];
+extern char D_003AAFA0[];
+extern char D_003AAFD0[];
+extern char D_003AB000[];
+extern char D_003AB030[];
+extern char D_003AB058[];
+extern char D_003AB080[];
+extern char D_003AB0A8[];
+extern char D_003AB0C8[];
+extern char D_003AB0F0[];
+extern char D_003AB118[];
+extern char D_003AB140[];
+extern char D_003AB168[];
+extern char D_003AB190[];
+extern char D_003AB1B8[];
+extern char D_003AB1E0[];
+extern char D_003AB208[];
+extern char D_003AB230[];
+extern char D_003AB258[];
+extern char D_003AB280[];
+
+tFE3DCameraScriptEntry D_00347208[154] = {
+    { D_003AA918, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AA918, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AA940, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AA960, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AA980, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AA960, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AA9A0, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AA940, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AA980, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AA9C0, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AA9E8, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAA10, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAA38, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAA60, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAA88, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAAB0, 176.0f, 192.0f, 30.0f, 0 },
+    { D_003AAAB0, 0.0f, 16.0f, 30.0f, 0 },
+    { D_003AAAB0, 16.0f, 32.0f, 30.0f, 0 },
+    { D_003AAAB0, 32.0f, 48.0f, 30.0f, 0 },
+    { D_003AAAB0, 48.0f, 64.0f, 30.0f, 0 },
+    { D_003AAAB0, 64.0f, 80.0f, 30.0f, 0 },
+    { D_003AAAB0, 80.0f, 96.0f, 30.0f, 0 },
+    { D_003AAAB0, 96.0f, 112.0f, 30.0f, 0 },
+    { D_003AAAB0, 112.0f, 128.0f, 30.0f, 0 },
+    { D_003AAAB0, 128.0f, 144.0f, 30.0f, 0 },
+    { D_003AAAB0, 144.0f, 160.0f, 30.0f, 0 },
+    { D_003AAAB0, 160.0f, 176.0f, 30.0f, 0 },
+    { D_003AAAD8, 176.0f, 192.0f, 30.0f, 0 },
+    { D_003AAAD8, 0.0f, 16.0f, 30.0f, 0 },
+    { D_003AAAD8, 16.0f, 32.0f, 30.0f, 0 },
+    { D_003AAAD8, 32.0f, 48.0f, 30.0f, 0 },
+    { D_003AAAD8, 48.0f, 64.0f, 30.0f, 0 },
+    { D_003AAAD8, 64.0f, 80.0f, 30.0f, 0 },
+    { D_003AAAD8, 80.0f, 96.0f, 30.0f, 0 },
+    { D_003AAAD8, 96.0f, 112.0f, 30.0f, 0 },
+    { D_003AAAD8, 112.0f, 128.0f, 30.0f, 0 },
+    { D_003AAAD8, 128.0f, 144.0f, 30.0f, 0 },
+    { D_003AAAD8, 144.0f, 160.0f, 30.0f, 0 },
+    { D_003AAAD8, 160.0f, 176.0f, 30.0f, 0 },
+    { D_003AAAF8, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AAB18, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AAB40, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AAB68, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AAB90, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AABB8, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AABE0, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AAC08, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AAC30, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AAC58, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AAC78, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AAC98, 0.0f, 0.0f, 30.0f, 0 },
+    { D_003AAAF8, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAB18, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAB40, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAB68, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAB90, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AABB8, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AABE0, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAC08, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAC30, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAC58, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAC78, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAC98, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAAF8, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AAB18, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AAB40, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AAB68, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AAB90, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AABB8, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AABE0, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AAC08, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AAC30, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AAC58, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AAC78, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AAC98, -1.0f, -1.0f, 30.0f, 0 },
+    { D_003AACC0, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AACE8, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAD10, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAD38, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAD60, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAD88, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AADB0, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AADE0, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAE08, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAE30, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAE58, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAE80, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AACC0, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AACE8, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAD10, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAD38, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAD60, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAD88, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AADB0, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AADE0, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAE08, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAE30, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAE58, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAE80, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAEA8, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAED0, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAEF8, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAF28, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAF50, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAF78, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAFA0, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAFD0, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB000, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB030, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB058, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB080, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AAEA8, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAED0, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAEF8, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAF28, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAF50, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAF78, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAFA0, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AAFD0, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AB000, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AB030, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AB058, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AB080, 0.0f, -1.0f, 30.0f, 1 },
+    { D_003AB0A8, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB0C8, 216.0f, 240.0f, 30.0f, 0 },
+    { D_003AB0C8, 0.0f, 24.0f, 30.0f, 0 },
+    { D_003AB0C8, 24.0f, 48.0f, 30.0f, 0 },
+    { D_003AB0C8, 48.0f, 72.0f, 30.0f, 0 },
+    { D_003AB0C8, 72.0f, 96.0f, 30.0f, 0 },
+    { D_003AB0C8, 96.0f, 120.0f, 30.0f, 0 },
+    { D_003AB0C8, 120.0f, 144.0f, 30.0f, 0 },
+    { D_003AB0C8, 144.0f, 168.0f, 30.0f, 0 },
+    { D_003AB0C8, 168.0f, 192.0f, 30.0f, 0 },
+    { D_003AB0C8, 192.0f, 216.0f, 30.0f, 0 },
+    { D_003AB0F0, 216.0f, 240.0f, 30.0f, 0 },
+    { D_003AB0F0, 0.0f, 24.0f, 30.0f, 0 },
+    { D_003AB0F0, 24.0f, 48.0f, 30.0f, 0 },
+    { D_003AB0F0, 48.0f, 72.0f, 30.0f, 0 },
+    { D_003AB0F0, 72.0f, 96.0f, 30.0f, 0 },
+    { D_003AB0F0, 96.0f, 120.0f, 30.0f, 0 },
+    { D_003AB0F0, 120.0f, 144.0f, 30.0f, 0 },
+    { D_003AB0F0, 144.0f, 168.0f, 30.0f, 0 },
+    { D_003AB0F0, 168.0f, 192.0f, 30.0f, 0 },
+    { D_003AB0F0, 192.0f, 216.0f, 30.0f, 0 },
+    { D_003AB118, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB140, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB168, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB190, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB1B8, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB1E0, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB208, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB230, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB258, 0.0f, -1.0f, 30.0f, 0 },
+    { D_003AB280, 0.0f, -1.0f, 30.0f, 0 },
+};
