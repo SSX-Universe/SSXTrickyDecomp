@@ -280,7 +280,10 @@ public:
     int func_0014EF10() { return 0; }
     bool func_0014EF18() { return State == kLessonStatePerform; }
     bool func_0014EF28() { return State == kLessonStatePreview; }
-    bool func_0014EF38();
+    bool func_0014EF38()
+    {
+        return State != kLessonStatePreview && State != kLessonStatePerform && State != kLessonStatePractice;
+    }
     int func_0014EF60() { return Unknown4E8; }
     int func_0014EF68() { return Unknown64; }
 

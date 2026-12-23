@@ -1194,12 +1194,6 @@ INCLUDE_ASM("main/lessonman", func_0014EF18__10cLessonMan);
 INCLUDE_ASM("main/lessonman", func_0014EF28__10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", func_0014EF38__10cLessonMan);
-#ifdef SKIP_ASM
-bool cLessonMan::func_0014EF38()
-{
-    return State != kLessonStatePreview && State != kLessonStatePerform && State != kLessonStatePractice;
-}
-#endif
 
 INCLUDE_ASM("main/lessonman", func_0014EF60__10cLessonMan);
 
