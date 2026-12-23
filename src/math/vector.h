@@ -179,9 +179,9 @@ inline t4Vector operator*(const t4Vector& a, float scale);
 inline t4Vector operator*(float scale, const t4Vector& a) { return a * scale; }
 
 // EA's VU0 vector operators, inline asm in the original (the bodies are SSX 3's). Retail writes the result of the
-// compound forms straight back to the left operand and the result of the others to a temporary. SSX 3's +, - and /
-// have a "memory" clobber; in Tricky GCC moves loads and stores across them (cFE3DWidget's slot 8, func_00236530,
-// cPS2GraphicsMan::DrawSprite, func_00257988), so they have none.
+// compound forms straight back to the left operand and the result of the others to a temporary. SSX 3's have a
+// "memory" clobber; in Tricky GCC moves loads and stores across +, -, *, / and +=, -=, *= (cFE3DWidget's slot 8,
+// func_00236530, cPS2GraphicsMan::DrawSprite, func_00257988, cMeshAnimNode::update), so those have none.
 inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;
@@ -213,8 +213,7 @@ inline t4Vector& operator+=(t4Vector& a, const t4Vector& b)
         "vadd.xyzw $vf5, $vf3, $vf4\n"
         "sqc2 $vf5, %0"
         : "=m"(a)
-        : "o"(a), "o"(b)
-        : "memory");
+        : "o"(a), "o"(b));
     return a;
 }
 
@@ -225,8 +224,7 @@ inline t4Vector& operator-=(t4Vector& a, const t4Vector& b)
         "vsub.xyzw $vf5, $vf3, $vf4\n"
         "sqc2 $vf5, %0"
         : "=m"(a)
-        : "o"(a), "o"(b)
-        : "memory");
+        : "o"(a), "o"(b));
     return a;
 }
 
@@ -239,8 +237,7 @@ inline t4Vector& operator*=(t4Vector& a, float scale)
         "vmulx.xyzw $vf5, $vf4, $vf3x\n"
         "sqc2 $vf5, %0"
         : "=m"(a), "=&r"(bits)
-        : "o"(a), "f"(scale)
-        : "memory");
+        : "o"(a), "f"(scale));
     return a;
 }
 
