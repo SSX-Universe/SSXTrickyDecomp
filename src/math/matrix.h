@@ -8,20 +8,20 @@ struct __attribute__((aligned(16))) t4Matrix {
     /* 0x00 */ t4vect Rows[4];
 
     t4Matrix() {}
-    // Retail copies the four rows with lq/sq here too.
+    // Retail copies the four rows with lq/sq, in order, through one base register (PushView).
     t4Matrix(const t4Matrix& m)
     {
-        Rows[0] = m.Rows[0];
-        Rows[1] = m.Rows[1];
-        Rows[2] = m.Rows[2];
-        Rows[3] = m.Rows[3];
+        Rows[0].Quad = m.Rows[0].Quad;
+        Rows[1].Quad = m.Rows[1].Quad;
+        Rows[2].Quad = m.Rows[2].Quad;
+        Rows[3].Quad = m.Rows[3].Quad;
     }
     t4Matrix& operator=(const t4Matrix& m)
     {
-        Rows[0] = m.Rows[0];
-        Rows[1] = m.Rows[1];
-        Rows[2] = m.Rows[2];
-        Rows[3] = m.Rows[3];
+        Rows[0].Quad = m.Rows[0].Quad;
+        Rows[1].Quad = m.Rows[1].Quad;
+        Rows[2].Quad = m.Rows[2].Quad;
+        Rows[3].Quad = m.Rows[3].Quad;
         return *this;
     }
 
