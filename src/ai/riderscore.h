@@ -37,7 +37,10 @@ struct tRiderScoreEvent {
     tRiderScoreEvent() { Type = 0; }
 
     /* 0x00 */ int Type;
-    /* 0x04 */ char Unknown04[0x10];
+    /* 0x04 */ char Unknown04[4];
+    /* 0x08 */ float Duration; // descriptive names: the HUD shakes by Time / Duration
+    /* 0x0C */ float Time;
+    /* 0x10 */ char Unknown10[4];
 };
 
 // The counts of a rider's run (unnamed): the part at 0x74 of cAIUnknown5820, cleared in one go.

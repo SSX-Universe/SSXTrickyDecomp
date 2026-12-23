@@ -171,6 +171,7 @@ public:
     void func_00214DD0();
     void func_00215458();
     void func_00216930();
+    void func_0021A210();
     void func_0021C930();
     void func_0021C868();
     void func_0021C8A8();
@@ -276,7 +277,6 @@ public:
     void func_00233D38(cBoarder* rider);
     void func_002347C8(cBoarder* rider, cBoarder* other);
     void func_00218EB0(cBoarder* rider);
-    void func_0021A210();
     void func_00233A18(cBoarder* rider);
     void func_00233950(cBoarder* rider, int a2);
     void func_00235170(cBoarder* rider, int a2);
