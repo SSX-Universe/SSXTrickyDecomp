@@ -488,6 +488,34 @@ void cUnknown337FE8::func_0019BF90(float x, float y, float w, float h, const tVe
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019C1E8__14cUnknown337FE8ffff);
+#ifdef SKIP_ASM
+void cUnknown337FE8::func_0019C1E8(float x1, float y1, float x2, float y2)
+{
+    float r = Colour.R;
+    float g = Colour.G;
+    float b = Colour.B;
+    float a = Colour.A;
+    float z = Unknown10;
+    tBxVertex verts[2];
+    verts[0].U = 0.0f;
+    verts[0].V = 0.0f;
+    verts[0].Unknown08 = 1.0f;
+    verts[0].R = static_cast<int>(r * 128.0f);
+    verts[0].G = static_cast<int>(g * 128.0f);
+    verts[0].B = static_cast<int>(b * 128.0f);
+    verts[0].A = static_cast<int>(a * 128.0f);
+    verts[0].Position = t4Vector(x1, y1, z, 1.0f);
+    verts[1].U = 1.0f;
+    verts[1].V = 1.0f;
+    verts[1].Unknown08 = 1.0f;
+    verts[1].R = static_cast<int>(r * 128.0f);
+    verts[1].G = static_cast<int>(g * 128.0f);
+    verts[1].B = static_cast<int>(b * 128.0f);
+    verts[1].A = static_cast<int>(a * 128.0f);
+    verts[1].Position = t4Vector(x2, y2, z, 1.0f);
+    D_00337C58->Unknown724->RenderLineStrip(2, verts, 0);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019C310__14cUnknown337FE8ffffRC5tARGBT5);
 #ifdef SKIP_ASM

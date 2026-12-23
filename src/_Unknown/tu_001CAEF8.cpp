@@ -4,8 +4,10 @@
 #include "filesys.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
+#ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#endif
 
 // A particle texture: its shape's name and how it is loaded (descriptive name).
 struct tParticleTexture {
