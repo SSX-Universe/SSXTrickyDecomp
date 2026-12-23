@@ -22,7 +22,6 @@ _Unknown/tu_0019E7A0
 _Unknown/tu_0020D928
 _Unknown/unk_002FB528
 bx/core/hashname
-_Unknown/tu_0016DF40
 _Unknown/tu_0016E830
 _Unknown/tu_00203E88
 _Unknown/tu_0020C538

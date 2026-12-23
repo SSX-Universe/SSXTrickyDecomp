@@ -306,7 +306,6 @@ borders. They become one unit only when it is certain which file the small unit 
 
 | Placeholder | Range | Belongs to the range |
 |---|---|---|
-| `_Unknown/tu_0016DF40` | 16DF40-16DF80 | 16DD68-16DF80 |
 | `_Unknown/tu_0016E830` | 16E830-16E870 | 16E6B0-16E870 |
 | `_Unknown/tu_00171450` | 171450-1714C0 | 170470-1714C0 |
 | `_Unknown/tu_00172020` | 172020-1720C0 | 1714C0-1720C0 |
@@ -396,6 +395,7 @@ only what GCC writes at the end of a file.
 | 250328-250420 | `main/loadmodules` | the name string of its type info (cLoadModule, 0x3A5A98) follows cFlakeSpinnerLoad's (0x3A5A70, used by 0x250298 of the unit) in one run; after it come only inline copies | the copies of operator delete 0x250388 and 0x2503C8 end the file |
 | 265E50-265ED0 | `fe/fe3dscene` | the name string of its type info (cGameModule, 0x3A97A0) stands in one run with cFE3DScene's (0x3A9580, used by 0x265DD8 of the unit), 24 strings without a repeat | the copy of operator delete 0x265E90 ends the file |
 | 2B69B0-2B6AE0 | `_Unknown/tu_002B51D8` | the name strings of its type info (cListFE3DOffsetOp 0x3B86B0, cListOperator 0x3B8760) stand in one run with cFE3DWList's (0x3B81C8, used by 0x2B6928 of the unit), 51 strings and their base tables without a repeat | the copy of operator delete 0x2B6AA0 ends the file |
+| 16DF00-16DF80 | `_Unknown/tu_0016DD68` | the name string of its type info (cOfflineObject, 0x37F988) follows CamCamera's (0x37F978, used by 0x16DE80 of the unit) directly | the copy of operator delete 0x16DF40 ends the file |
 
 ## Small units kept
 
@@ -403,7 +403,6 @@ only what GCC writes at the end of a file.
 |---|---|---|
 | `_Unknown/unk_00106DC0` | 106DC0 | a border sign at its start |
 | `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
-| `_Unknown/tu_0016DF00` | 16DF00 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/tu_0016E7F0` | 16E7F0 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/tu_00171410` | 171410 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/tu_00171FE0` | 171FE0 | type info of `cOfflineObject`, and no function of that class in the unit before it |
