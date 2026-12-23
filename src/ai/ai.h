@@ -412,9 +412,16 @@ public:
     void func_001600D0(cBxReplayFrame* frame);
     float func_0015FE70(int arg);
 
+    void func_0015F020();
+    int func_0015EEC0(int layer);
+    int func_0015F060(cBoarderSequence* sequence, tSkelSequenceList* list, int id, int offset, int start);
+    void func_0015F5B8(cBoarderSequence* sequence);
+    t4Vector func_0015FA40(int layer);
     int func_0015FB08(int id);
+    void func_0015FBB8(int id, int mark);
     int func_0015FCF8(int id, int arg, int frames);
     int func_0015FDD0(int layer);
+    float func_0015FDE0(int mark, int layer);
     float func_0015FEC8(int layer);
     int func_0015FF40(int layer);
     int func_0015FFB8(int bit, int layer);
@@ -433,13 +440,19 @@ public:
     void func_00160AF0(cBoarderSequence* sequence);
     void func_00161360(cBoarderSequence* sequence);
     void func_001613A0(cBoarderSequence* sequence);
+    int func_00161400(cBoarderSequence* sequence);
+    int func_00161528(cBoarderSequence* sequence);
+    int func_00161568(cBoarderSequence* sequence);
+    int func_001615A8(cBoarderSequence* sequence);
+    int func_001615E8(cBoarderSequence* sequence);
+    int func_00161640(cBoarderSequence* sequence, int id);
 
     /* 0x000 */ int StateSize;
     /* 0x004 */ int StateMarker;
     /* 0x008 */ int SequenceIds[3];
     /* 0x014 */ int Unknown014;
     /* 0x018 */ float Unknown018;
-    /* 0x01C */ char Unknown01C[4];
+    /* 0x01C */ int Unknown01C;
     /* 0x020 */ float Unknown020;
     /* 0x024 */ cBoarder* Unknown24; // the rider
     /* 0x028 */ tSkelSequenceList Layers[3];
