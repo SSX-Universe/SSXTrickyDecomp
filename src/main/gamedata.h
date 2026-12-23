@@ -107,8 +107,9 @@ class tAIUnknownExtraEntry {
 public:
     /* 0x0 */ unsigned int A : 8;
     /* 0x1 */ unsigned int B : 8;
-    /* 0x2 */ unsigned int C : 8;
-    /* 0x3 */ unsigned int D : 8;
+    // Flags of a byte each: func_00163BB8 returns them as a bool without comparing them with 0.
+    /* 0x2 */ bool C : 8;
+    /* 0x3 */ bool D : 8;
 };
 
 // descriptive name
