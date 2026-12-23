@@ -1793,7 +1793,6 @@ void cPauseMenuOverlay::func_001AC678()
 
 INCLUDE_ASM("ui/overlayman", func_001AC7E0__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cPauseMenuOverlay::func_001AC7E0()
 {
     tPauseMenuPage* page = &Unknown438[0];
@@ -1816,7 +1815,7 @@ void cPauseMenuOverlay::func_001AC7E0()
         func_001AA630(8, 233.0f, top + 95.0f, 0, 0.92f, texts, page->Unknown018, page->Unknown014, -1, 1, 0, enabled);
         func_001A9928(page->Unknown10C, 0x10, top + -8.0f);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        reinterpret_cast<tFE3DFont*>(Unknown08)->func_0019D3F0(0.9f, 40.0f, 242.0f, D_00331EA8[rider].Unknown04);
+        reinterpret_cast<tFE3DFont*>(Unknown08)->func_0019D3F0(0.9f, 40.0f, 242.0f, (D_00331EA8 + rider)->Unknown04);
         unsigned short title[16];
         func_0017CE38(title, appText(0xE64), level + 1);
         func_0019D770(Unknown08, 0.9f, 320.0f, 242.0f, title);
