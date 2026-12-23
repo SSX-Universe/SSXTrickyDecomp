@@ -391,6 +391,7 @@ only what GCC writes at the end of a file.
 | 13B880-13B8C0 | `object/counternode` | the name string of its type info (cReplayRecordHeader, 0x36B5E0) follows cCounterNodeState's (0x36B5C8, used by 0x13B830 of the unit) directly | cScriptNode's constructor 0x13B8C0 starts the next file |
 | 13D680-13D6C0 | `object/scriptnode` | the name string of its type info (cReplayRecordHeader, 0x36C1B0) follows cScriptNodeState's (0x36C198, used by 0x13D630 of the unit) directly | the file's last type info; ordinary functions follow from 0x13D6C0 |
 | 14F508-14F608 | `main/lessonman` | the name strings of its type info (cAIStateHandler 0x36EDD0, cLessonManState 0x36F010) stand in one run with cLoadLessonHandler's (0x36EDB8, used by 0x14F4B8 of the unit), 25 strings without a repeat or other data | type info 0x14F5B0 and the copies 0x14F570 (operator delete) and 0x14F5F0 end the file |
+| 15AD18-15ADA8 | `_Unknown/tu_0015A760` | the name strings of its type info (cBoarderSequenceState 0x3790C8, cReplayRecordHeader 0x3790E0) follow cBoarderSequence's (0x3790A0, used by 0x15ABE8 of the unit) with only that class's base table (0x3790B8) between | type info 0x15AD68 ends the file, after the copies of operator delete 0x15AC98 and 0x15ACD8 |
 
 ## Small units kept
 
@@ -398,7 +399,6 @@ only what GCC writes at the end of a file.
 |---|---|---|
 | `_Unknown/unk_00106DC0` | 106DC0 | a border sign at its start |
 | `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
-| `_Unknown/tu_0015AD18` | 15AD18 | type info of `cBoarderSequenceState` and `cReplayRecordHeader`, and no function of those classes in the unit before it |
 | `_Unknown/tu_0016DF00` | 16DF00 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/tu_0016E7F0` | 16E7F0 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/tu_00171410` | 171410 | type info of `cOfflineObject`, and no function of that class in the unit before it |
