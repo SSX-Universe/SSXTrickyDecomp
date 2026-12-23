@@ -2358,18 +2358,6 @@ void cRiderRankingLoad::func_00182060()
 
 INCLUDE_ASM("main/loadmodules", func_0024F520__17cRiderRankingLoad);
 #ifdef SKIP_ASM
-// The prizes of the race: returns how many there are, and sets prizes to the first one.
-// Descriptive name: getPrizes. What retail shows: func_0024F520 ends in a plain call where ours, with the two reads in
-// place, makes a tail call (93.7%). func_001C0050 in ui/overlayman reads the same two symbols and has the same plain call
-// at its end; with this helper it goes from 98.4% to 99.4% and to retail's size. The other two readers with both reads
-// before a loop (func_001A88F8 in ui/overlayman, func_00232330 in _Unknown/tu_002307F0) come out the same either way.
-// There is no stack slot for the pointer: the three slots are the rider, the board and the address of a text.
-inline int getPrizes(const tAIUnknown335400*& prizes)
-{
-    prizes = D_00335400;
-    return D_003353F8;
-}
-
 void cRiderRankingLoad::func_0024F520()
 {
     // The rider of the first pad and the board among the prizes of the race (0 if there is none).
