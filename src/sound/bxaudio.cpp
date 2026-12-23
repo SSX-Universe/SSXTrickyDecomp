@@ -2364,6 +2364,7 @@ static inline void push(tAudioUnknown50* program, int value)
     program->Unknown04[program->Unknown48++] = value;
 }
 
+// Descriptive name.
 static inline int pop(tAudioUnknown50* program)
 {
     return program->Unknown04[--program->Unknown48];

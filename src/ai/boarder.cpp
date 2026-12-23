@@ -649,7 +649,14 @@ void cBoarder::func_0011A7D0(int flag)
 
 INCLUDE_ASM("ai/boarder", func_0011A840__8cBoarderi);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
+// Descriptive name: turns the rider's sequences to an angle. Inlined in retail: written in place, func_0011A840 drops to
+// 99.8%, because the two stores no longer go through the saved address of the sequences.
+static inline void setDirection(cAIUnknown46C0* sequences, int fakie, float angle)
+{
+    sequences->Unknown020 = minradian(angle);
+    sequences->Unknown014 = fakie;
+}
+
 // Descriptive name.
 static inline t4Matrix* getMatrices(cAIUnknown3CF8* bones)
 {
@@ -673,8 +680,7 @@ void cBoarder::func_0011A840(int countdown)
     Unknown3F4 = rotation * as3Matrix(bones[18]);
     Unknown46C0.func_0015EE30();
     Unknown1B4 = Unknown464->Unknown40;
-    Unknown46C0.Unknown020 = minradian(Unknown1B4 ? 3.1415927f : 0.0f);
-    Unknown46C0.Unknown014 = Unknown1B4;
+    setDirection(&Unknown46C0, Unknown1B4, Unknown1B4 ? 3.1415927f : 0.0f);
     if (countdown) {
         Unknown46C0.func_0015FCF8(0x1FC, 0, 5);
         Unknown238.clear();
