@@ -178,9 +178,9 @@ void func_00260278(cObjUnknown346488* obj, const cAIUnknownView* view, int count
     maxY = maxY <? table->Unknown30 - 1;
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
-            int column = clampCell(i, 0, obj->Resolver.Table->Unknown2C - 1);
-            int row = clampCell(j, 0, obj->Resolver.Table->Unknown30 - 1);
-            tPS2TGroup* group = static_cast<tPS2TGroup*>(obj->Resolver.Table->Objects[row * obj->Resolver.Table->Unknown2C + column]);
+            tPS2TGroup* group = static_cast<tPS2TGroup*>(
+                obj->Resolver.Table->Objects[clampCell(i, 0, obj->Resolver.Table->Unknown2C - 1)
+                                             + clampCell(j, 0, obj->Resolver.Table->Unknown30 - 1) * obj->Resolver.Table->Unknown2C]);
             if (group) {
                 obj->func_00260F98(group);
             }

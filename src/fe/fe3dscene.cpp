@@ -439,7 +439,7 @@ void cFE3D::func_00182068()
 
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
+// 98.5%, see doc/problematic_functions.md
 void cFE3D::Init()
 {
     int flags = D_003BB978;
@@ -577,10 +577,8 @@ void cFE3D::Init()
     }
     D_00337C58->Unknown08 = 9;
     switch (D_0032B390.Unknown3260) {
-    case 16: {
-        t3Vector colour(0.0f, 0.0f, 0.0f);
-        func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.0f, 1.0f, 0.5f);
-    }
+    case 16:
+        func_001FF648(D_00337C58->Unknown72C, t3Vector(0.0f, 0.0f, 0.0f), 3, 0.0f, 1.0f, 0.5f);
         // falls through
     case 1:
     case 2:

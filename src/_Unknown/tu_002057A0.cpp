@@ -166,9 +166,9 @@ static inline float getBend(float first, float second)
     height = EA::Math::fSqrt(height) * 0.5f;
     float sine = height / first;
     float sine2 = height / second;
-    float limited = clamp(sine, -0.99999f, 0.99999f);
+    sine = clamp(sine, -0.99999f, 0.99999f);
     sine2 = clamp(sine2, -0.99999f, 0.99999f);
-    return EA::Math::fASin(limited) + EA::Math::fASin(sine2);
+    return EA::Math::fASin(sine) + EA::Math::fASin(sine2);
 }
 
 // Descriptive name.
@@ -183,7 +183,6 @@ static inline const t3Vector& asT3(const t4Vector& v)
     return reinterpret_cast<const t3Vector&>(v);
 }
 
-// 99%, see doc/problematic_functions.md
 // Bends a limb of two bones so that its end, joint3, reaches the target: the second bone turns about z, then the first one
 // so that the end lies in the target's direction.
 void cUnknown205018::func_00205E98(int joint, int joint2, int joint3, const t4Vector* target, t4Matrix* matrices)
@@ -192,11 +191,9 @@ void cUnknown205018::func_00205E98(int joint, int joint2, int joint3, const t4Ve
               Unknown00->Unknown000[joint]);
     t4Vector origin = getRow(matrices[joint], 3);
     t4Vector direction = *target - origin;
-    float first = getX(Unknown18[joint2].Unknown18);
-    float second = getX(Unknown18[joint3].Unknown18);
     float inverse = 1.0f / ~direction;
     direction *= inverse;
-    float bend = getBend(first * inverse, second * inverse);
+    float bend = getBend(getX(Unknown18[joint2].Unknown18) * inverse, getX(Unknown18[joint3].Unknown18) * inverse);
     if (bend < 0.2f) {
         bend = 0.2f;
     }
