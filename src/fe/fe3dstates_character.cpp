@@ -178,7 +178,7 @@ void cFE3DStateCharacterSelect::func_00278840(cListNode* cursor)
     }
     Unknown4C->unknownSlot39();
     int kind;
-    switch (D_00332148[character][0].Unknown08) {
+    switch (riderBoard(character, 0).Unknown08) {
     case 0:
     default:
         kind = 0x13;
@@ -938,7 +938,7 @@ cFE3DState* cFE3DStateRiderProfile::func_002764A0()
     cFE3DStateVideo* next = new ("f3rdrRNKVideo", 0) cFE3DStateVideo;
     int rider = D_0032B390.func_00164330(*D_0032B390.func_00164318(Unknown2E));
     char path[0x100];
-    sprintf(path, "data/video/rr_%s.mpc", D_00331EA8[rider].Prefix);
+    sprintf(path, "data/video/rr_%s.mpc", riderRecord(rider).Prefix);
     next->func_002ABB58(path);
     return next;
 }
@@ -1161,7 +1161,7 @@ void cFE3DStateCustomBoard::func_0028D668(cFE3DWidget* widget)
     Unknown4C->unknownSlot39();
     int index = D_0032B390.func_00164330(character);
     int kind;
-    switch (D_00332148[index][board].Unknown08) {
+    switch (riderBoard(index, board).Unknown08) {
     case 0:
     default:
         kind = 0x13;
