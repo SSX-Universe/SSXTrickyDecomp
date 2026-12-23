@@ -1,6 +1,9 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #pragma implementation "fe3dstates_character.h"
 #endif
 #include "ai/ai.h"
@@ -17,7 +20,6 @@
 #include "ui/overlaydefaults.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
-#include "gamedelete.h"
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __25cFE3DStateCharacterSelect);

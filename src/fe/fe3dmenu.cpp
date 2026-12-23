@@ -1,5 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 // The out-of-line copies of the inline functions of fe/fe3dmenu.h are emitted here.
 #pragma implementation "fe3dmenu.h"
 #endif
@@ -11,9 +14,6 @@
 #include "ui/overlaycolours.h"
 #include "ui/uilistops.h"
 #include "realmem.h"
-#endif
-#ifdef SKIP_ASM
-#include "gamedelete.h"
 #endif
 
 INCLUDE_ASM("fe/fe3dmenu", __9cFE3DMenuP10cFE3DStateP11cFE3DWidgetiii);

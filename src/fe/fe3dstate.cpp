@@ -1,6 +1,9 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #pragma implementation "fe3dstatebase.h"
 #endif
 #include "fe/fe3dstate.h"
@@ -20,7 +23,6 @@
 // This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-#include "gamedelete.h"
 #endif
 
 // The menu commands a screen can show, by the ID of their entry. Size 0xC.
