@@ -4,8 +4,55 @@
 #include "sndmix.h"
 #endif
 
-// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("_Unknown/tu_002E4510", func_002E4510);
+#ifdef SKIP_ASM
+// Resamples by taking the nearest earlier sample, four frames a pass.
+void func_002E4510(RSFSTATE* prss, int frames, short* psrc, short* pdst)
+{
+    __asm__ volatile(".set push\n"
+                     ".set noreorder\n"
+                     "sll        %1, %1, 1\n"
+                     "lw         $24, 0x24(%0)\n"
+                     "lw         $8, 0x14(%0)\n"
+                     "add        %1, %1, %3\n"
+                     "lw         $9, 0x18(%0)\n"
+                     "lw         $10, 0x1C(%0)\n"
+                     "lw         $11, 0x20(%0)\n"
+                     "1:\n"
+                     "addu       $13, $24, $8\n"
+                     "addu       $14, $24, $9\n"
+                     "addu       $15, $24, $10\n"
+                     "srl        $12, $24, 16\n"
+                     "srl        $13, $13, 16\n"
+                     "srl        $14, $14, 16\n"
+                     "srl        $15, $15, 16\n"
+                     "sll        $12, $12, 1\n"
+                     "sll        $13, $13, 1\n"
+                     "sll        $14, $14, 1\n"
+                     "sll        $15, $15, 1\n"
+                     "addu       $12, $12, %2\n"
+                     "addu       $13, $13, %2\n"
+                     "addu       $14, $14, %2\n"
+                     "addu       $15, $15, %2\n"
+                     "lhu        $12, 0x0($12)\n"
+                     "addiu      %3, %3, 0x8\n"
+                     "lhu        $13, 0x0($13)\n"
+                     "lhu        $14, 0x0($14)\n"
+                     "lhu        $15, 0x0($15)\n"
+                     "addu       $24, $24, $11\n"
+                     "sh         $12, -0x8(%3)\n"
+                     "sh         $13, -0x6(%3)\n"
+                     "sh         $14, -0x4(%3)\n"
+                     "bne        %3, %1, 1b\n"
+                     "sh         $15, -0x2(%3)\n"
+                     "sw         $24, 0x24(%0)\n"
+                     ".set pop\n"
+                     : "+r"(prss), "+r"(frames), "+r"(psrc), "+r"(pdst)
+                     :
+                     : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "memory");
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002E4510", func_002E45A0);
 #ifdef SKIP_ASM
@@ -175,5 +222,75 @@ void SFILTER_rsfinit(RSFSTATE* prss, int cpu, int method)
 }
 #endif
 
-// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("_Unknown/tu_002E4510", MIXI_mixscaled);
+#ifdef SKIP_ASM
+// Adds a voice's samples, times the gain, to a mix buffer: one at a time until both sides are aligned, then 16 a pass.
+void MIXI_mixscaled(int frames, int gain, short* psrc, int* pdst)
+{
+    __asm__ volatile(".set push\n"
+                     ".set noreorder\n"
+                     "sra        $8, %1, 8\n"
+                     "andi       %0, %0, 0xFFFF\n"
+                     "pextlh     $8, $8, $8\n"
+                     "pextlw     $8, $8, $8\n"
+                     "pcpyld     $8, $8, $8\n"
+                     "1:\n"
+                     "andi       $10, %0, 0xF\n"
+                     "blez       $10, 3f\n"
+                     "nop\n"
+                     "2:\n"
+                     "lh         $9, 0x0(%2)\n"
+                     "lw         $11, 0x0(%3)\n"
+                     "pmtlo      $11\n"
+                     "pmaddh     $10, $9, $8\n"
+                     "sw         $10, 0x0(%3)\n"
+                     "addi       %2, %2, 0x2\n"
+                     "addi       %3, %3, 0x4\n"
+                     "addiu      %0, %0, -0x1\n"
+                     "blez       %0, 5f\n"
+                     "nop\n"
+                     "j          1b\n"
+                     "nop\n"
+                     "3:\n"
+                     "andi       $10, %2, 0xF\n"
+                     "bgtz       $10, 2b\n"
+                     "nop\n"
+                     "andi       $10, %3, 0xF\n"
+                     "bgtz       $10, 2b\n"
+                     "nop\n"
+                     "4:\n"
+                     "lq         $9, 0x0(%2)\n"
+                     "lq         $13, 0x10(%2)\n"
+                     "pexcw      $9, $9\n"
+                     "pexcw      $13, $13\n"
+                     "lq         $11, 0x0(%3)\n"
+                     "lq         $12, 0x10(%3)\n"
+                     "pmtlo      $11\n"
+                     "pmthi      $12\n"
+                     "pmaddh     $10, $9, $8\n"
+                     "lq         $14, 0x20(%3)\n"
+                     "lq         $15, 0x30(%3)\n"
+                     "pmflo      $11\n"
+                     "pmfhi      $12\n"
+                     "pmtlo      $14\n"
+                     "pmthi      $15\n"
+                     "pmaddh     $10, $13, $8\n"
+                     "sq         $11, 0x0(%3)\n"
+                     "sq         $12, 0x10(%3)\n"
+                     "pmflo      $14\n"
+                     "pmfhi      $15\n"
+                     "sq         $14, 0x20(%3)\n"
+                     "sq         $15, 0x30(%3)\n"
+                     "addi       %0, %0, -0x10\n"
+                     "addi       %2, %2, 0x20\n"
+                     "addi       %3, %3, 0x40\n"
+                     "bgtzl      %0, 4b\n"
+                     "nop\n"
+                     "5:\n"
+                     ".set pop\n"
+                     : "+r"(frames), "+r"(gain), "+r"(psrc), "+r"(pdst)
+                     :
+                     : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+}
+#endif

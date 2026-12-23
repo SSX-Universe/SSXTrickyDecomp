@@ -1,32 +1,32 @@
-address	name	unit	signs	checked by
-002D9510	DTSENC_copyblock	snd/ps2/dtsencoder	VU0 macro-mode loop (lqc2/sqc2 on vf registers), its counter and pointer steps interleaved with the vector stores	w16
-002D9570	DTSENC_s16tofloat	snd/ps2/dtsencoder	VU0 and MMI loop (pextlh, psraw, qmtc2, vitof0), its counter and pointer steps interleaved with the vector stores	w16
-002D95F0	DTSENC_window4	snd/ps2/dtsencoder	VU0 macro-mode loop with MMI transposes, four quadword registers live into the stores; counter and pointer steps interleaved with the stores	w16
-002D96D0	DTSENC_window6	snd/ps2/dtsencoder	VU0 macro-mode loop with MMI transposes, four quadword registers live into the stores; counter and pointer steps interleaved with the stores	w16
-002D97E0	DTSENC_window8	snd/ps2/dtsencoder	VU0 macro-mode loop with MMI transposes, four quadword registers live into the stores; counter and pointer steps interleaved with the stores	w16
-002D9930	DTSENC_transform1	snd/ps2/dtsencoder	VU0 macro-mode loop (lqc2/sqc2 on vf registers), its counter and pointer steps interleaved with the vector stores	w16
-002D9A00	DTSENC_transform2	snd/ps2/dtsencoder	VU0 macro-mode loop with vector registers kept live across it (vf1); counter and pointer steps interleaved with the stores	w16
-002D9A90	DTSENC_transform3	snd/ps2/dtsencoder	leaf that is one straight VU0 macro-mode block on the argument registers, no compiler code around it	w16
-002D9BF0	DTSENC_transform4	snd/ps2/dtsencoder	VU0 macro-mode loop (lqc2/sqc2 on vf registers), its counter and pointer steps interleaved with the vector stores	w16
-002D9CC0	DTSENC_transform5	snd/ps2/dtsencoder	VU0 macro-mode loop (lqc2/sqc2 on vf registers), its counter and pointer steps interleaved with the vector stores	w16
-002D9D80	DTSENC_transform6	snd/ps2/dtsencoder	VU0 macro-mode loop with vector registers kept live across it (vf16); counter and pointer steps interleaved with the stores	w16
-002D9E90	DTSENC_transform7	snd/ps2/dtsencoder	VU0 macro-mode loop with vector registers kept live across it (vf16); counter and pointer steps interleaved with the stores	w16
-002D9FB0	DTSENC_transform8	snd/ps2/dtsencoder	VU0 macro-mode loop with vector registers kept live across it (vf16); counter and pointer steps interleaved with the stores	w16
-002DA0D0	DTSENC_transform9	snd/ps2/dtsencoder	leaf that is one straight VU0 macro-mode block on the argument registers, no compiler code around it	w16
-002DA2D0	DTSENC_transform10	snd/ps2/dtsencoder	leaf that is one straight VU0 macro-mode block on the argument registers, no compiler code around it	w16
-002DA510	DTSENC_bandpeaks	snd/ps2/dtsencoder	MMI loop (pand, pmaxw, pcpyld) with the sign mask kept live in a quadword register across it	w16
-002DA620	DTSENC_quantize12bit	snd/ps2/dtsencoder	leaf that is one straight VU0 and MMI block (qmtc2, vmulx, vftoi0, qmfc2, ppach) on the argument registers	w16
-002DA694	DTSENC_quantize10bit	snd/ps2/dtsencoder	leaf that is one straight VU0 and MMI block (qmtc2, vmulx, vftoi0, qmfc2, ppach) on the argument registers	w16
-002DA710	DTSENC_quantize8bit	snd/ps2/dtsencoder	leaf that is one straight VU0 and MMI block (qmtc2, vmulx, vftoi0, qmfc2, ppach) on the argument registers	w16
-002DA770	DTSENC_quantize5bit	snd/ps2/dtsencoder	leaf that is one straight VU0 and MMI block (qmtc2, vmulx, vftoi0, qmfc2, ppach) on the argument registers	w16
-002DA7E0	DTSENC_decimatelfe	snd/ps2/dtsencoder	trapping addi (4)	w16
-002DA980	SNDDRV_vu0save	snd/ps2/snddrv	COP2 control moves (cfc2, ctc2) and the accumulator read in among the saves of all 31 vf registers; no compiler code around it	w16
-002DECAC	func_002DECAC	_Unknown/tu_002DECAC	loop copying four quadword registers (lq/sq); the same bgez test twice in a row; an entry point past the return, reached by a branch and looped with j	w16
-002E28C8	func_002E28C8	_Unknown/tu_002E1D80	trapping add (15) and addi (8); MMI arithmetic	w16
-002E3620	lpcsynthesis__3SndiPCfPfT3	snd/extern/coda/ps2/lpcsynthesis	trapping addi (2)	w16
-002E3A5C	func_002E3A5C	_Unknown/tu_002E3A5C	trapping addi (7)	w16
-002E3B2C	func_002E3B2C	_Unknown/tu_002E3A5C	trapping addi (5); MMI arithmetic	w16
-002E4510	func_002E4510	_Unknown/tu_002E4510	trapping add (1)	w16
-002E4AF8	MIXI_mixscaled	_Unknown/tu_002E4510	trapping addi (5); MMI arithmetic	w16
-002E4F18	func_002E4F18	_Unknown/tu_002E4CA0	trapping addi (3); MMI arithmetic	w16
-002E4F98	func_002E4F98	_Unknown/tu_002E4CA0	trapping add (12)	w16
+address	name	unit	hand-written part	signs	checked by
+002D9510	DTSENC_copyblock	snd/ps2/dtsencoder	the whole function	VU0 macro-mode loop (lqc2/sqc2 on vf registers), its counter and pointer steps interleaved with the vector stores	w16
+002D9570	DTSENC_s16tofloat	snd/ps2/dtsencoder	the whole function	VU0 and MMI loop (pextlh, psraw, qmtc2, vitof0), its counter and pointer steps interleaved with the vector stores	w16
+002D95F0	DTSENC_window4	snd/ps2/dtsencoder	the whole function	VU0 macro-mode loop with MMI transposes, four quadword registers live into the stores; counter and pointer steps interleaved with the stores	w16
+002D96D0	DTSENC_window6	snd/ps2/dtsencoder	the whole function	VU0 macro-mode loop with MMI transposes, four quadword registers live into the stores; counter and pointer steps interleaved with the stores	w16
+002D97E0	DTSENC_window8	snd/ps2/dtsencoder	the whole function	VU0 macro-mode loop with MMI transposes, four quadword registers live into the stores; counter and pointer steps interleaved with the stores	w16
+002D9930	DTSENC_transform1	snd/ps2/dtsencoder	the whole function	VU0 macro-mode loop (lqc2/sqc2 on vf registers), its counter and pointer steps interleaved with the vector stores	w16
+002D9A00	DTSENC_transform2	snd/ps2/dtsencoder	the whole function	VU0 macro-mode loop with vector registers kept live across it (vf1); counter and pointer steps interleaved with the stores	w16
+002D9A90	DTSENC_transform3	snd/ps2/dtsencoder	the whole function	leaf that is one straight VU0 macro-mode block on the argument registers, no compiler code around it	w16
+002D9BF0	DTSENC_transform4	snd/ps2/dtsencoder	the whole function	VU0 macro-mode loop (lqc2/sqc2 on vf registers), its counter and pointer steps interleaved with the vector stores	w16
+002D9CC0	DTSENC_transform5	snd/ps2/dtsencoder	the whole function	VU0 macro-mode loop (lqc2/sqc2 on vf registers), its counter and pointer steps interleaved with the vector stores	w16
+002D9D80	DTSENC_transform6	snd/ps2/dtsencoder	every vector step; the counter and the pointer steps are C	VU0 macro-mode loop with vector registers kept live across it (vf16); counter and pointer steps interleaved with the stores	w16
+002D9E90	DTSENC_transform7	snd/ps2/dtsencoder	every vector step; the counter and the pointer steps are C	VU0 macro-mode loop with vector registers kept live across it (vf16); counter and pointer steps interleaved with the stores	w16
+002D9FB0	DTSENC_transform8	snd/ps2/dtsencoder	every vector step; the counter and the pointer steps are C	VU0 macro-mode loop with vector registers kept live across it (vf16); counter and pointer steps interleaved with the stores	w16
+002DA0D0	DTSENC_transform9	snd/ps2/dtsencoder	the whole function	leaf that is one straight VU0 macro-mode block on the argument registers, no compiler code around it	w16
+002DA2D0	DTSENC_transform10	snd/ps2/dtsencoder	the whole function	leaf that is one straight VU0 macro-mode block on the argument registers, no compiler code around it	w16
+002DA510	DTSENC_bandpeaks	snd/ps2/dtsencoder	the whole function	MMI loop (pand, pmaxw, pcpyld) with the sign mask kept live in a quadword register across it	w16
+002DA620	DTSENC_quantize12bit	snd/ps2/dtsencoder	the whole function	leaf that is one straight VU0 and MMI block (qmtc2, vmulx, vftoi0, qmfc2, ppach) on the argument registers	w16
+002DA694	DTSENC_quantize10bit	snd/ps2/dtsencoder	the whole function	leaf that is one straight VU0 and MMI block (qmtc2, vmulx, vftoi0, qmfc2, ppach) on the argument registers	w16
+002DA710	DTSENC_quantize8bit	snd/ps2/dtsencoder	the whole function	leaf that is one straight VU0 and MMI block (qmtc2, vmulx, vftoi0, qmfc2, ppach) on the argument registers	w16
+002DA770	DTSENC_quantize5bit	snd/ps2/dtsencoder	the whole function	leaf that is one straight VU0 and MMI block (qmtc2, vmulx, vftoi0, qmfc2, ppach) on the argument registers	w16
+002DA7E0	DTSENC_decimatelfe	snd/ps2/dtsencoder	the whole function	trapping addi (4)	w16
+002DA980	SNDDRV_vu0save	snd/ps2/snddrv	the whole function	COP2 control moves (cfc2, ctc2) and the accumulator read in among the saves of all 31 vf registers; no compiler code around it	w16
+002DECAC	func_002DECAC	_Unknown/tu_002DECAC	the whole function	loop copying four quadword registers (lq/sq); the same bgez test twice in a row; an entry point past the return, reached by a branch and looped with j	w16
+002E28C8	func_002E28C8	_Unknown/tu_002E1D80	all but the prologue, the table's address and the store of the returned count	trapping add (15) and addi (8); MMI arithmetic	w16
+002E3620	lpcsynthesis__3SndiPCfPfT3	snd/extern/coda/ps2/lpcsynthesis	the whole function	trapping addi (2)	w16
+002E3A5C	func_002E3A5C	_Unknown/tu_002E3A5C	the whole function	trapping addi (7)	w16
+002E3B2C	func_002E3B2C	_Unknown/tu_002E3A5C	the whole function	trapping addi (5); MMI arithmetic	w16
+002E4510	func_002E4510	_Unknown/tu_002E4510	the whole function	trapping add (1)	w16
+002E4AF8	MIXI_mixscaled	_Unknown/tu_002E4510	the whole function	trapping addi (5); MMI arithmetic	w16
+002E4F18	func_002E4F18	_Unknown/tu_002E4CA0	all but the prologue and epilogue	trapping addi (3); MMI arithmetic	w16
+002E4F98	func_002E4F98	_Unknown/tu_002E4CA0	second loop only	trapping add (12)	w16
