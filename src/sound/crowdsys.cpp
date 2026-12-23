@@ -9,7 +9,6 @@
 
 INCLUDE_ASM("sound/crowdsys", func_0021EFB0__14tCrowdInstance);
 #ifdef SKIP_ASM
-// 95.4%, see doc/problematic_functions.md
 // Finds the crowd's mean position and volume from its slots, keeps its sounds going there, and runs its cheer.
 void tCrowdInstance::func_0021EFB0()
 {
@@ -24,11 +23,11 @@ void tCrowdInstance::func_0021EFB0()
     int entrySum[3];
     int i;
     for (i = 0; i < 3; i++) {
+        entryPos[i].x() = 0.0f;
+        entryPos[i].y() = 0.0f;
+        entryPos[i].z() = 0.0f;
+        entryPos[i].w() = 0.0f;
         entryMax[i] = 0;
-        entryPos[i].Vector.X = 0.0f;
-        entryPos[i].Vector.Y = 0.0f;
-        entryPos[i].Vector.Z = 0.0f;
-        entryPos[i].Vector.W = 0.0f;
         entrySum[i] = 0;
     }
     tCrowdSlot* slot;
@@ -54,29 +53,26 @@ void tCrowdInstance::func_0021EFB0()
                 break;
             }
         } while (k < 15);
-        const t4Vector* position = slot->pCrowdObjectPos;
-        int slotVolume = slot->mVolume;
-        float weight = static_cast<float>(slotVolume) / static_cast<float>(best + slotVolume);
-        mean.Vector.X += (position->Vector.X - mean.Vector.X) * weight;
-        mean.Vector.Y += (position->Vector.Y - mean.Vector.Y) * weight;
-        mean.Vector.Z += (position->Vector.Z - mean.Vector.Z) * weight;
-        if (best < slotVolume) {
+        float weight = static_cast<float>(slot->mVolume) / static_cast<float>(best + slot->mVolume);
+        mean.x() += (slot->pCrowdObjectPos->x() - mean.x()) * weight;
+        mean.y() += (slot->pCrowdObjectPos->y() - mean.y()) * weight;
+        mean.z() += (slot->pCrowdObjectPos->z() - mean.z()) * weight;
+        if (best < slot->mVolume) {
             bonus += best >> 2;
-            best = slotVolume;
+            best = slot->mVolume;
         } else {
-            bonus += slotVolume >> 2;
+            bonus += slot->mVolume >> 2;
         }
         if (mNumCrowdAmbience >= 2) {
-            int index = entry->mIndex;
-            weight = static_cast<float>(slotVolume) / static_cast<float>(entryMax[index] + slotVolume);
-            entryPos[index].Vector.X += (position->Vector.X - entryPos[index].Vector.X) * weight;
-            entryPos[index].Vector.Y += (position->Vector.Y - entryPos[index].Vector.Y) * weight;
-            entryPos[index].Vector.Z += (position->Vector.Z - entryPos[index].Vector.Z) * weight;
-            if (entryMax[index] < slotVolume) {
-                entrySum[index] += entryMax[index] >> 2;
-                entryMax[entry->mIndex] = slotVolume;
+            weight = static_cast<float>(slot->mVolume) / static_cast<float>(entryMax[entry->mIndex] + slot->mVolume);
+            entryPos[entry->mIndex].x() += (slot->pCrowdObjectPos->x() - entryPos[entry->mIndex].x()) * weight;
+            entryPos[entry->mIndex].y() += (slot->pCrowdObjectPos->y() - entryPos[entry->mIndex].y()) * weight;
+            entryPos[entry->mIndex].z() += (slot->pCrowdObjectPos->z() - entryPos[entry->mIndex].z()) * weight;
+            if (entryMax[entry->mIndex] < slot->mVolume) {
+                entrySum[entry->mIndex] += entryMax[entry->mIndex] >> 2;
+                entryMax[entry->mIndex] = slot->mVolume;
             } else {
-                entrySum[index] += slotVolume >> 2;
+                entrySum[entry->mIndex] += slot->mVolume >> 2;
             }
         }
     }
