@@ -34,6 +34,11 @@ class CamRegion : public cOfflineObject {
 public:
     CamRegion(const char* name);
     CamRegion(tCamRegionData* data) { Data = data; }
+    // Descriptive names. Retail's cBxCamera::func_00177078 turns these three into a bool and compares it with 1, which
+    // is an inline that returns bool compared with true.
+    bool isUnknown164() { return Data->Unknown164; }
+    bool isUnknown168() { return Data->Unknown168; }
+    bool isUnknown16C() { return Data->Unknown16C; }
     int func_00171500(tCamTarget* targets);
     int func_00171610(tCamTarget* targets);
     int func_00171E28(tCamTarget* targets, tCamTarget* others, int kind);
