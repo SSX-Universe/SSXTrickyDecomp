@@ -3967,6 +3967,7 @@ _$_8cBankSys = 0x0020C610; //type:func
 Play2DCallback__8cBankSysP16cMonitorInstance = 0x0020C680; //type:func
 SFX_End__8cBankSys = 0x0020C948; //type:func
 func_0020CDB0__Fv = 0x0020CDB0; //type:func
+SFX_Play2DVol__8cBankSysiii = 0x0020CE30; //type:func
 SFX_Play2D__8cBankSysii = 0x0020D0D0; //type:func
 _vt$12cBankMonitor = 0x0039E7E0;
 __tf8cBankSys = 0x0020D898; // type:func

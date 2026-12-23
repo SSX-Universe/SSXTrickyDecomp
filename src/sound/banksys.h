@@ -14,12 +14,13 @@ public:
     // Slot 12, the one new virtual (SSX 3's name; its body is SFX_Begin then SFX_End): opens a level of play options
     // for the bank's patch and plays it, returning the sound's handle.
     virtual int SFX_Play2D(int Bank, int Patch);
+    int SFX_Play2DVol(int Bank, int Patch, int Vol); // SFX_Play2D at a volume (SSX 3's name)
     // Opens a level of play options for a bank's patch (SSX 3's name; an inline, as in retail).
     void SFX_Begin(int Bank, int Patch);
-    // Plays the current play-options level's patch and closes the level (SSX 3's name; not decompiled).
+    // Plays the current play-options level's patch and closes the level (SSX 3's name).
     int SFX_End();
     // The monitor callback of a delayed 2D sound: patch mData2 of bank mData1 at volume mData3 under the volume control
-    // in mPtr (SSX 3's name; not decompiled).
+    // in mPtr (SSX 3's name).
     int Play2DCallback(cMonitorInstance* Inst);
 
     /* 0xA40 */ int* mBank; // the bank of each play-options level ("mBank" is its allocation tag)
