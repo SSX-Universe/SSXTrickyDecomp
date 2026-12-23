@@ -146,7 +146,8 @@ public:
     void func_00208400();
     // Descriptive name. cFE3DCharacter's func_002663F8 needs it for the order of the address (w11).
     cAIUnknown7C0* getSkeleton(int index) { return &Unknown24[index]; }
-    // Descriptive name. In line six times in func_00127D08: the bit of the skeleton in use in a mask.
+    // Descriptive name. In line six times in func_00127D08 and about 50 times in the controls at 0x1000B8-0x108378: the bit of one
+    // of the skeleton's bones in cAIUnknown46C0's Unknown01C.
     int getMask(int index, int bit) const
     {
         if (index < 0) {
@@ -198,6 +199,9 @@ public:
     void func_00160058(cBxReplayFrame* frame);
     void func_001600D0(cBxReplayFrame* frame);
     float func_0015FE70(int arg);
+    void func_0015EEF8(float angle);
+    void func_0015EF48(int arg);
+    void func_0015F050();
 
     void func_0015F020();
     int func_0015EEC0(int layer);
@@ -416,6 +420,9 @@ public:
     void func_0011A020(float first, float second, int index);
     void func_0011B1F8();
     void func_00117170();
+    void func_00127918(float first, float second);
+    void func_00127E80();
+    void func_00128150();
     /* 0x000 */ // vtable pointer (cBoarderCache's)
     /* 0x010 */ // cBoarderState (0x460 bytes; 16-byte aligned)
     /* 0x470 */ cBoarderSphereTree Unknown470;

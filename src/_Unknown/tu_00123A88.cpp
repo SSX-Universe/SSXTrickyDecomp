@@ -4,7 +4,7 @@ INCLUDE_ASM("_Unknown/tu_00123A88", __14cAIUnknown57B0);
 
 INCLUDE_ASM("_Unknown/tu_00123A88", func_00123AB8__14cAIUnknown57B0);
 
-INCLUDE_ASM("_Unknown/tu_00123A88", func_00123B10);
+INCLUDE_ASM("_Unknown/tu_00123A88", func_00123B10__14cAIUnknown57B0);
 
 INCLUDE_ASM("_Unknown/tu_00123A88", func_00123EC8);
 

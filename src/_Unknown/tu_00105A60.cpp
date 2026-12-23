@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_00105A60", func_00105A60);
+INCLUDE_ASM("_Unknown/tu_00105A60", func_00105A60__15cPrewindControlfiP13tBoarderValuef);
 
 INCLUDE_ASM("_Unknown/tu_00105A60", writeToReplayFrame__15cPrewindControlP14cBxReplayFrame);
 

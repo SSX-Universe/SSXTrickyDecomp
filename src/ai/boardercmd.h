@@ -21,6 +21,8 @@ union tControlCmd {
         float getUnknown5() const { return Unknown5 / 31.0f; }
         float getUnknown11() const { return Unknown11 / 31.0f; }
         float getUnknown17() const { return Unknown17 / 31.0f; }
+        float getUnknown23() const { return Unknown23 == -1 ? -1.0f : Unknown23 == 1 ? 1.0f : 0.0f; }
+        float getUnknown25() const { return Unknown25 == -1 ? -1.0f : Unknown25 == 1 ? 1.0f : 0.0f; }
     } CruiseCmd;
     struct {
         unsigned int Unknown0 : 1;
@@ -35,6 +37,8 @@ union tControlCmd {
         float getUnknown8() const { return Unknown8 / 31.0f; }
         float getUnknown14() const { return Unknown14 / 31.0f; }
         float getUnknown20() const { return Unknown20 / 31.0f; }
+        float getUnknown26() const { return Unknown26 == -1 ? -1.0f : Unknown26 == 1 ? 1.0f : 0.0f; }
+        float getUnknown28() const { return Unknown28 == -1 ? -1.0f : Unknown28 == 1 ? 1.0f : 0.0f; }
     } NaturalAirCmd;
     struct {
         int Unknown0 : 6;

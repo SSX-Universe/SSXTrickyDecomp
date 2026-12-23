@@ -59,22 +59,26 @@ public:
 
 class cBumpControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char Unknown08[8];
+    /* 0x08 */ float Unknown08;
+    /* 0x0C */ float Unknown0C; // the angle turned so far
 };
 
 class cCruiseControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char Unknown08[0xC];
+    /* 0x08 */ float Unknown08; // the seconds since func_001033D0 last had something to do
+    /* 0x0C */ float Unknown0C; // the same for func_00103660
+    /* 0x10 */ int Unknown10;
 };
 
 class cFinishLineControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char Unknown08[8];
+    /* 0x08 */ int Unknown08; // the step of the sequence after the finish
+    /* 0x0C */ int Unknown0C; // the frames since
 };
 
 class cResetWaitControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ float Unknown08; // the seconds waited
     /* 0x0C */ float Unknown0C;
     /* 0x10 */ float Unknown10;
     /* 0x14 */ int Unknown14;
@@ -87,17 +91,20 @@ public:
 
 class cGateAnticipateControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char Unknown08[0xC];
+    // SSX 3's names (its cGateControlState).
+    /* 0x08 */ float HeldAtExtremeSec;
+    /* 0x0C */ float CurThrustMin;
+    /* 0x10 */ float CurThrustMax;
 };
 
 class cLandNormalControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ float Unknown08;
 };
 
 class cNaturalAirControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ float Unknown08; // the rider's Unknown214 when the control began
 };
 
 class cPrewindControlState : public cReplayRecordHeader {
@@ -108,17 +115,33 @@ public:
 class cRailSlideControlState : public cReplayRecordHeader {
 public:
     /* 0x08 */ int Unknown08;
-    /* 0x0C */ char Unknown0C[8];
+    /* 0x0C */ int Unknown0C; // the angle turned so far, in degrees
+    /* 0x10 */ int Unknown10;
 };
 
 class cSpinControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char Unknown08[0x24];
-    /* 0x2C */ float Unknown76C; // radians a second; its handler offset, as the rider has an Unknown2C
-    /* 0x30 */ float Unknown770; // the same for the other axis
-    /* 0x34 */ char Unknown34[0x24];
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ float Unknown0C;
+    /* 0x10 */ float Unknown10;
+    /* 0x14 */ float Unknown14;
+    /* 0x18 */ float Unknown18;
+    /* 0x1C */ float Unknown1C;
+    /* 0x20 */ float Unknown20;
+    /* 0x24 */ float Unknown24;
+    /* 0x28 */ float Unknown28;
+    /* 0x2C */ float Unknown76C; // how fast he turns, in radians a second; its handler offset, as the rider has an Unknown2C
+    /* 0x30 */ float Unknown770; // how fast he flips; its handler offset
+    /* 0x34 */ float Unknown34; // the angle about Unknown40 (func_0011DB00)
+    /* 0x38 */ char Unknown38[8];
+    /* 0x40 */ t4Vector Unknown40;
+    /* 0x50 */ float Unknown50;
+    /* 0x54 */ float Unknown54;
     /* 0x58 */ int Unknown58;
-    /* 0x5C */ char Unknown5C[0x14];
+    /* 0x5C */ int Unknown5C;
+    /* 0x60 */ int Unknown60;
+    /* 0x64 */ int Unknown64;
+    /* 0x68 */ char Unknown68[8];
 };
 
 struct tBoarderRenderVector {
@@ -362,6 +385,7 @@ public:
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     void func_001055F0();
+    void func_00105A60(float target, int flip, tBoarderValue* value, float rate);
 };
 
 // 0x720 (control state 15). Size 0x20.
@@ -373,6 +397,8 @@ public:
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     void func_00107628();
+    void func_00107730(int arg);
+    void func_00107FC8();
 };
 
 // 0x740 (control state 16). Size 0x80.

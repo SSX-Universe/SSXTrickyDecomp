@@ -21,6 +21,7 @@ public:
     // Descriptive name: a copy, as cBxCamera::func_00174010 has in line.
     t3Vector getUnknown10() const { return Unknown10; }
     void func_00123AB8();
+    void func_00123B10();
     void func_00123F08(cBxReplayFrame* frame);
     void func_00123F30(cBxReplayFrame* frame);
 
