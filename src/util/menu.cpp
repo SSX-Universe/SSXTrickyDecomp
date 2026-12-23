@@ -59,13 +59,13 @@ INCLUDE_ASM("util/menu", input__9cMenuItem);
 tMIR cMenuItem::input()
 {
     switch (getKey()) {
-    case 8:
+    case kMenuKeyBack:
         return MIR_PopMenu;
-    case 0x1B:
+    case kMenuKeyCancel:
         return MIR_ExitMenu;
-    case 0x4800:
+    case kMenuKeyUp:
         return MIR_PrevItem;
-    case 0x5000:
+    case kMenuKeyDown:
         return MIR_NextItem;
     }
     return MIR_Null;
@@ -440,7 +440,7 @@ INCLUDE_ASM("util/menu", init__8cMenuSys);
 #ifdef SKIP_ASM
 void cMenuSys::init()
 {
-    Key = 0;
+    Key = kMenuKeyNull;
     Font = 0;
     Active = 0;
     MenuDepth = 0;
@@ -465,24 +465,23 @@ void cMenuSys::activate(int active)
 
 INCLUDE_ASM("util/menu", input__8cMenuSys);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
 void cMenuSys::input()
 {
     int key = D_00337C58->Pads->func_0017A840(0);
-    Key = key;
+    Key = static_cast<tMenuKeys>(key);
     if (D_00337C58->Unknown58 == 4) {
-        if (key == 13 || key == 100) {
-            Key = 8;
+        if (key == kMenuKeySelect || key == 100) {
+            Key = kMenuKeyBack;
         }
         if (Key == 99) {
-            Key = 13;
+            Key = kMenuKeySelect;
         }
     } else {
         if (key == 100) {
-            Key = 13;
+            Key = kMenuKeySelect;
         }
         if (Key == 98) {
-            Key = 8;
+            Key = kMenuKeyBack;
         }
     }
     if (MenuDepth != 0) {
@@ -598,7 +597,7 @@ tMIR cBoolMenuItem::input()
         return ret;
     }
 
-    if ((OnText && OffText && (getKey() == 0x4B00 || getKey() == 0x4D00)) || getKey() == 0xD) {
+    if ((OnText && OffText && (getKey() == kMenuKeyLeft || getKey() == kMenuKeyRight)) || getKey() == kMenuKeySelect) {
         *Flag = !*Flag;
         Menu->onChange(this);
     }
@@ -691,25 +690,25 @@ tMIR cEnumMenuItem::input()
         return ret;
     }
 
-    if (getKey() == 0xD) {
+    if (getKey() == kMenuKeySelect) {
         ret = Menu->onCommand(this, 0);
     } else {
         int i = 0;
         while (true) {
             if (i == NumTags) {
-                if (getKey() == 0x4B00 || getKey() == 0x4800) {
+                if (getKey() == kMenuKeyLeft || getKey() == kMenuKeyUp) {
                     *Enum = Tags[0].Value;
                     Menu->onChange(this);
-                } else if (getKey() == 0x4D00 || getKey() == 0x5000) {
+                } else if (getKey() == kMenuKeyRight || getKey() == kMenuKeyDown) {
                     *Enum = Tags[NumTags - 1].Value;
                     Menu->onChange(this);
                 }
                 break;
             } else if (*Enum == Tags[i].Value) {
-                if (getKey() == 0x4B00 || getKey() == 0x4800) {
+                if (getKey() == kMenuKeyLeft || getKey() == kMenuKeyUp) {
                     *Enum = Tags[(i + NumTags - 1) % NumTags].Value;
                     Menu->onChange(this);
-                } else if (getKey() == 0x4D00 || getKey() == 0x5000) {
+                } else if (getKey() == kMenuKeyRight || getKey() == kMenuKeyDown) {
                     *Enum = Tags[(i + 1) % NumTags].Value;
                     Menu->onChange(this);
                 }
@@ -775,7 +774,7 @@ tMIR cSubMenuItem::input()
 {
     tMIR result = cMenuItem::input();
 
-    if (!isLocked() && result == MIR_Null && getKey() == 0xD) {
+    if (!isLocked() && result == MIR_Null && getKey() == kMenuKeySelect) {
         Menu->MenuSys->pushMenu(Sub);
     }
     return result;
@@ -812,7 +811,7 @@ tMIR cPopMenuItem::input()
 {
     tMIR ret = cMenuItem::input();
 
-    if (!isLocked() && ret == MIR_Null && getKey() == 0xD) {
+    if (!isLocked() && ret == MIR_Null && getKey() == kMenuKeySelect) {
         Menu->MenuSys->popMenu();
     }
     return ret;
@@ -879,7 +878,7 @@ tMIR cCommandMenuItem::input()
 {
     tMIR ret = cMenuItem::input();
 
-    if (!isLocked() && ret == MIR_Null && getKey() == 0xD) {
+    if (!isLocked() && ret == MIR_Null && getKey() == kMenuKeySelect) {
         ret = Menu->onCommand(this, Arg);
     }
     return ret;
@@ -1026,7 +1025,6 @@ void cIntMenuItem::setMinMax(int min, int max)
 
 INCLUDE_ASM("util/menu", input__12cIntMenuItem);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
 // Left/right on the d-pad changes the value; holding it accelerates. The fractional part is kept between
 // frames in Fraction.
 tMIR cIntMenuItem::input()
@@ -1053,7 +1051,9 @@ tMIR cIntMenuItem::input()
     }
 
     if (dir != 0) {
-        float f = Fraction + static_cast<float>(AccelCount * AccelCount / 288) * 0.1f;
+        float delta = 0.1f;
+        delta *= AccelCount * AccelCount / 288;
+        float f = Fraction + delta;
         int step = static_cast<int>(f);
         *Value += dir * step;
         Fraction = f - static_cast<float>(step);
@@ -1301,12 +1301,12 @@ tMIR cStringMenuItem::input()
     }
 
     switch (getKey()) {
-    case 0x4B00:
+    case kMenuKeyLeft:
         if (Unknown1C != 0) {
             Unknown1C--;
         }
         break;
-    case 0x4D00: {
+    case kMenuKeyRight: {
         int length = func_002FD260(Text);
         if (Unknown1C < length - 1) {
             Unknown1C++;
@@ -1322,7 +1322,7 @@ tMIR cStringMenuItem::input()
         Text[Unknown1C] = stepChar(Text[Unknown1C], 1);
         Menu->onChange(this);
         break;
-    case 0xD:
+    case kMenuKeySelect:
         Text[Unknown1C] = stepChar(Text[Unknown1C], -1);
         Menu->onChange(this);
         break;
@@ -1713,7 +1713,7 @@ void cMenu::postRender()
 
 INCLUDE_ASM("util/menu", drawBox__FG5tRectG4tRGBi);
 #ifdef SKIP_ASM
-// 71.0%, see doc/problematic_functions.md
+// 98.7%, see doc/problematic_functions.md
 // Fills the box and draws its edges, lighter at the top and left and darker at the bottom and right.
 void drawBox(tRect rect, tRGB colour, int)
 {
@@ -1724,7 +1724,8 @@ void drawBox(tRect rect, tRGB colour, int)
     graphics->func_001E9418(3);
     D_00337FE8.func_0018DF60(colour, 0.8f);
     D_00337FE8.func_0018DF38(rect);
-    tRGB light(colour.R * 1.4f >? 0.0f <? 1.0f, colour.G * 1.4f >? 0.0f <? 1.0f, colour.B * 1.4f >? 0.0f <? 1.0f);
+    tRGB light(bracket(0.0f, colour.R * 1.4f, 1.0f), bracket(0.0f, colour.G * 1.4f, 1.0f),
+               bracket(0.0f, colour.B * 1.4f, 1.0f));
     D_00337FE8.func_0018DF60(light, 0.8f);
     D_00337FE8.func_0019C1E8(rect.X + 0.5f, rect.Y + 0.5f, rect.X + rect.W - 0.5f, rect.Y + 0.5f);
     D_00337FE8.func_0019C1E8(rect.X + 0.5f, rect.Y + 0.5f, rect.X + 0.5f, rect.Y + rect.H - 0.5f);
@@ -1897,7 +1898,6 @@ tRect cColorMenuItem::preRender()
 
 INCLUDE_ASM("util/menu", render__14cColorMenuItemG5tRect);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 // The channel's name and value, then a bar that runs through the channel's range with a marker at the value.
 void cColorMenuItem::render(tRect rect)
 {
@@ -1906,8 +1906,7 @@ void cColorMenuItem::render(tRect rect)
     int valueX = barX - 0x14;
     tRGB textColour = this == Menu->getFocusItem() ? D_003CDE48 : D_003CDE58;
     D_00337FE8.func_00181A48(textColour);
-    const char* name = D_0038A088[Adjust];
-    Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, name, 1.0f);
+    Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, D_0038A088[Adjust], 1.0f);
     char text[16];
     sprintf(text, "%d", static_cast<int>((*Color)[Adjust] * 255.99f));
     cFont* font = Menu->MenuSys->Font;

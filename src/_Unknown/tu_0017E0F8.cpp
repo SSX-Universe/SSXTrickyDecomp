@@ -98,7 +98,7 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", __5cGame);
 #ifdef SKIP_ASM
 cGame::cGame()
 {
-    Unknown0C = 0;
+    Unknown0C = false;
     D_0032B390.Unknown3708 = 0;
 }
 #endif
@@ -697,7 +697,7 @@ void cGame::func_00182068()
         Unknown38->func_001A7BE0()->func_001EF990(1);
     }
     func_00180350(this);
-    Unknown0C = 1;
+    Unknown0C = true;
     Unknown6C = D_00337C58->Unknown10;
 }
 #endif
@@ -706,7 +706,7 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot2__5cGame);
 #ifdef SKIP_ASM
 int cGame::unknownSlot2()
 {
-    Unknown0C = 0;
+    Unknown0C = false;
     return 1;
 }
 #endif
@@ -866,13 +866,17 @@ void cGame::func_00181638()
         bool found = false;
         int pad = 0;
         if (!Unknown40 || !Unknown40->Loaded) {
-            for (int i = 0; i < Unknown1C->Unknown7C; i++) {
-                cAIUnknownPlayer* player = Unknown1C->Unknown8C[i];
-                if (!player->Unknown870->Unknown0->Unknown04) {
-                    pad = player->Unknown0->Unknown464->Unknown65;
-                    found = true;
-                    break;
-                }
+            int i = 0;
+            if (i < Unknown1C->Unknown7C) {
+                do {
+                    cAIUnknownPlayer* player = Unknown1C->Unknown8C[i];
+                    if (!player->Unknown870->Unknown0->Unknown04) {
+                        pad = player->Unknown0->Unknown464->Unknown65;
+                        found = true;
+                        break;
+                    }
+                    i++;
+                } while (i < Unknown1C->Unknown7C);
             }
         }
         if (found || (D_00337C58->Pads->func_0017A840(&pad) == 0xD && Unknown1C->func_00110F28(pad))) {

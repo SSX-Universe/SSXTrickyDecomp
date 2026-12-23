@@ -201,7 +201,7 @@ public:
     void func_00181DD0(int value);
     int func_00181DD8();
 
-    /* 0x0C */ int Unknown0C;
+    /* 0x0C */ bool Unknown0C;
     /* 0x10 */ int Unknown10; // the course's index
     /* 0x14 */ cAIWorld* Unknown14;
     /* 0x18 */ cPreAI* PreAI; // descriptive name

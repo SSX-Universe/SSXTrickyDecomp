@@ -517,7 +517,7 @@ public:
     /* 0x36FC */ void* Unknown36FC;
     /* 0x3700 */ int Unknown3700;
     /* 0x3704 */ int Unknown3704;
-    /* 0x3708 */ int Unknown3708;
+    /* 0x3708 */ bool Unknown3708;
     /* 0x370C */ bool Unknown370C;
     /* 0x3710 */ int Unknown3710;
     /* 0x3714 */ char Unknown3714[0x100];

@@ -22,6 +22,19 @@ enum tMIR {
     MIR_PrevItem = 4,
 };
 
+// The key a menu acts on (type and enumerator names from SSX 3, matched by what each key does; the values are Tricky's, PC
+// key codes). Other codes occur too.
+enum tMenuKeys {
+    kMenuKeyNull = 0,
+    kMenuKeyBack = 8, // backspace: pops the menu
+    kMenuKeySelect = 0xD, // return
+    kMenuKeyCancel = 0x1B, // escape: leaves all menus
+    kMenuKeyUp = 0x4800,
+    kMenuKeyLeft = 0x4B00,
+    kMenuKeyRight = 0x4D00,
+    kMenuKeyDown = 0x5000,
+};
+
 // Where the focus came from when an item gains it.
 enum tMIGainFocus {
     MIGF_FromAbove = 0,
@@ -439,7 +452,7 @@ public:
     /* 0x00 */ int MenuDepth;
     /* 0x04 */ cMenu* MenuStack[10];
     /* 0x2C */ int ActivePad;
-    /* 0x30 */ int Key;
+    /* 0x30 */ tMenuKeys Key; // SSX 3's type
     /* 0x34 */ int Active;
     /* 0x38 */ cFont* Font; // descriptive name
 };
