@@ -120,7 +120,7 @@ void cBoarder::func_00116AB8()
     Unknown29C = 0;
     Unknown384 = 0;
     Unknown388 = 0;
-    func_0011F3B8(0.0f, 0);
+    func_0011F3B8(0, 0.0f);
     func_0011F3F8(0);
     Unknown46C0.func_0015EE30();
     for (int i = 0; i < 50; i++) {
@@ -1648,7 +1648,7 @@ void cBoarder::func_0011CAE8(const t4Vector& position, const t4Vector& velocity,
     Unknown140 = position;
     Unknown150 = velocity;
     Unknown1C4 = 0.0f;
-    func_0011F3B8(0.0f, 0);
+    func_0011F3B8(0, 0.0f);
     func_0011F3F8(0);
     func_00128E20();
     func_00128E90(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), heading);
@@ -2447,9 +2447,9 @@ bool cBoarder::func_0011F350()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F3B8__8cBoarderfi);
+INCLUDE_ASM("ai/boarder", func_0011F3B8__8cBoarderif);
 #ifdef SKIP_ASM
-void cBoarder::func_0011F3B8(float value, int flag)
+void cBoarder::func_0011F3B8(int flag, float value)
 {
     if (flag) {
         Unknown2C = D_00337C58->Unknown730->Unknown1C->Tick;

@@ -12,7 +12,6 @@ void func_00233448(cBXAudio* audio, cBoarder* rider);
 
 INCLUDE_ASM("_Unknown/tu_00108378", resolve__10cAirMotion);
 #ifdef SKIP_ASM
-// 99.77%, see doc/problematic_functions.md
 // Moves the rider one frame through the air, and lets him land, knock against something or fall.
 void cAirMotion::resolve()
 {
@@ -141,13 +140,13 @@ void cAirMotion::resolve()
             float levels[10] = { 0.75f, 0.68f, 0.6f, 0.55f, 0.5f, 0.45f, 0.4f, 0.35f, 0.3f, 0.25f };
             if (Unknown5820.Unknown74.Unknown14 > tricks) {
                 func_00122D88(2.0f);
-                func_0011F3B8(100.0f, 1);
+                func_0011F3B8(1, 100.0f);
                 if (func_0011F430() && tricks < 6) {
                     func_00233448(D_00343050, this);
                 }
                 Unknown28 = (Unknown28 + 1) % 4;
             } else if (points > levels[Unknown464->Unknown74]) {
-                func_0011F3B8(points, 1);
+                func_0011F3B8(1, points);
             }
             Unknown5AE0->func_00136E90(closing);
             D_00343050->Land(this, points);

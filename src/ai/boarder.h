@@ -127,7 +127,7 @@ public:
     void func_0011E910(float value);
     void func_0011E930(float value);
     void func_00118068(cEventPath* first, cAIPath* second);
-    void func_0011F3B8(float value, int flag);
+    void func_0011F3B8(int flag, float value);
     void func_0011DA40();
     void func_0011E6F8(int amount);
     void func_0011D438();

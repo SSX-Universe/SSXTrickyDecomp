@@ -37,23 +37,23 @@ void cFinishLineControl::update(const tControlCmd& cmd)
                 if (func_0016BAA8(Unknown5820.Unknown74.Unknown7C, roster.Unknown31C) == 3) {
                     func_0011F3F8(1);
                 } else {
-                    func_0011F3B8(0.0f, 1);
+                    func_0011F3B8(1, 0.0f);
                 }
             } else if (roster.Unknown320 == 7) {
                 if (Unknown110 == 0 && static_cast<float>(Unknown418) < static_cast<float>(roster.Unknown32C)) {
-                    func_0011F3B8(0.0f, 1);
+                    func_0011F3B8(1, 0.0f);
                 } else {
                     func_0011F3F8(1);
                 }
             } else if (roster.Unknown320 == 6) {
                 if (D_00337C58->Unknown730->LessonMan->Unknown64) {
-                    func_0011F3B8(0.0f, 1);
+                    func_0011F3B8(1, 0.0f);
                 } else {
                     func_0011F3F8(1);
                 }
             } else {
                 if (Unknown110 < (data.Roster.Count + 1) / 2) {
-                    func_0011F3B8(0.0f, 1);
+                    func_0011F3B8(1, 0.0f);
                 } else {
                     func_0011F3F8(1);
                 }
