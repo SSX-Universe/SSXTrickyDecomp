@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #pragma implementation "monitor.h"
 #endif
 #include "realmem.h"
@@ -195,19 +198,3 @@ INCLUDE_ASM("sound/monitor", MONITOR_Pause__8cMonitor);
 INCLUDE_ASM("sound/monitor", __tf8cMonitor);
 
 INCLUDE_ASM("sound/monitor", func_00222F48__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_00222F48(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif

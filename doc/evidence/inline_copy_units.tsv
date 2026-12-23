@@ -7,3 +7,19 @@ fe/fe3dstates_character	00276BE8	0028F260	start: the end of fe/fe3dstate; end: a
 fe/fe3dstatemcoverlay	0028F260	00293390	start: the end of fe/fe3dstates_character; end: after this file's static initialiser 0x293168 come only inline functions and type info, our object writes the copy of cFE3DWGroup's func_002762E0 (0x293388) last, and 0x293390 is cFE3DStateTitle's constructor, the next file's first function
 fe/fe3dstates_title	00293390	0029E920	start: the end of fe/fe3dstatemcoverlay; end: after this file's static initialiser 0x29D688 come only copies, in the order our object writes them, the last one (__tf13cListOperator, 0x29E8E0) ends at 0x29E920
 fe/fe3dstates_options	0029E920	002AB860	start: the end of fe/fe3dstates_title; end: after this file's static initialiser 0x2AAAB0 come only copies, in the order our object writes them, the last one (__tf13cListOperator, 0x2AB820) ends at 0x2AB860
+sound/fileparser	00221668	00222080	split pass 8 borders (doc/name_sources.md)
+sound/midisys	00222080	00222998	split pass 8 borders (doc/name_sources.md)
+sound/monitor	00222998	00222F88	split pass 8 borders (doc/name_sources.md)
+sound/musicsys	00222FE8	00225FA0	split pass 8 borders (doc/name_sources.md)
+sound/icepick/worldsound	0022A470	0022B370	split pass 8 borders (doc/name_sources.md)
+render/particleman	001D8E30	001D9BA8	split pass 8 borders (doc/name_sources.md)
+intersect/riderspheretree	00235FC8	00238AF0	split pass 8 borders (doc/name_sources.md)
+intersect/bxtree	002391D0	00239960	split pass 8 borders (doc/name_sources.md)
+intersect/tree	00239960	0023BB70	split pass 8 borders (doc/name_sources.md)
+bx/asyncbigfile	0023BB70	0023D148	split pass 8 borders (doc/name_sources.md)
+path/basepath	00196F28	00197DA0	split pass 8 borders (doc/name_sources.md)
+path/pathsys	00197DA0	00198810	split pass 8 borders (doc/name_sources.md)
+ai/cmpturn	001371E0	00138210	split pass 8 borders (doc/name_sources.md)
+ai/computer	00138210	0013A840	split pass 8 borders (doc/name_sources.md)
+ai/player	00150E38	001537D0	split pass 8 borders (doc/name_sources.md)
+gamesock/string_	002B7F58	002B9FD8	split pass 8 borders (doc/name_sources.md)

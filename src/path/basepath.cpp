@@ -404,13 +404,6 @@ t4Vector cPath::getStart() const
 INCLUDE_ASM("path/basepath", __tf5cPath);
 
 INCLUDE_ASM("path/basepath", func_00197D70__FRC8t4Vectorf);
-#ifdef SKIP_ASM
-// The same code as the inline operator* in math/vector.h.
-t4Vector func_00197D70(const t4Vector& a, float scale)
-{
-    return a * scale;
-}
-#endif
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.

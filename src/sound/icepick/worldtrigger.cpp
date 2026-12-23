@@ -4,6 +4,10 @@
 #include "math/eamath.h"
 #include "sound/icepick/worldsound.h"
 #include "sound/icepick/worldtriggermanager.h"
+#ifdef SKIP_ASM
+// The static initialiser at the end of the file is for the header's colours.
+#include "ui/overlaycolours.h"
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtrigger", TriggerWorldAudio__11cWorldSoundRC8t4Vectori);
 #ifdef SKIP_ASM
@@ -256,29 +260,7 @@ float cWorldSound::CalculateVolume(float type, float distance)
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtrigger", func_0022BD68__Fv);
-#ifdef SKIP_ASM
-// The static initialiser of the file that ends here: the colours of ui/overlaycolours.h. Still written by hand: this
-// unit holds two initialisers, so it is two original files, and the compiler writes only one per unit. Splitting the
-// unit after the first one (0x0022B240) and its inline copies would let this one be the header's too.
-extern t3Vector D_003D2B78;
-extern t3Vector D_003D2B88;
-extern t3Vector D_003D2B98;
-
-void func_0022BD68()
-{
-    D_003D2B98.Vector.X = 1.0f;
-    D_003D2B98.Vector.Y = 0.0758f;
-    D_003D2B98.Vector.Z = 0.002f;
-    D_003D2B88.Vector.X = 1.0f;
-    D_003D2B88.Vector.Y = 0.4746f;
-    D_003D2B88.Vector.Z = 0.0f;
-    D_003D2B78.Vector.X = 1.0f;
-    D_003D2B78.Vector.Y = 0.9645f;
-    D_003D2B78.Vector.Z = 0.0f;
-}
-#endif
-
+INCLUDE_ASM("sound/icepick/worldtrigger", _GLOBAL_$I$TriggerWorldAudio__11cWorldSoundRC8t4Vectori);
 INCLUDE_ASM("sound/icepick/worldtrigger", func_0022BDE8__FRC8t3VectorT0);
 #ifdef SKIP_ASM
 // The dot product.

@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "filesys_internal.h"
 #include "realmem.h"
 #include "stdio.h"
@@ -298,16 +301,3 @@ bool FileParser::AssignInt(const char* ID, int* Dest)
 #endif
 
 INCLUDE_ASM("sound/fileparser", func_00222040__FPv);
-#ifdef SKIP_ASM
-// Frees a block: back to the game's pool when it lies inside it, otherwise to REAL.
-void func_00222040(void* block)
-{
-    int offset = (int)block - D_00345E48.Start;
-    int inPool = offset > 0 && offset < D_00345E48.Size;
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
