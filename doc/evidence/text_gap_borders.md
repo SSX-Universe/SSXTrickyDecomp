@@ -307,7 +307,6 @@ borders. They become one unit only when it is certain which file the small unit 
 | Placeholder | Range | Belongs to the range |
 |---|---|---|
 | `_Unknown/tu_0016E830` | 16E830-16E870 | 16E6B0-16E870 |
-| `_Unknown/tu_001722A8` | 1722A8-1722E8 | 1720C0-1722E8 |
 | `_Unknown/tu_00261030` | 261030-261120 | 260B18-261120 |
 
 ## Small units folded in
@@ -396,6 +395,7 @@ only what GCC writes at the end of a file.
 | 16DF00-16DF80 | `_Unknown/tu_0016DD68` | the name string of its type info (cOfflineObject, 0x37F988) follows CamCamera's (0x37F978, used by 0x16DE80 of the unit) directly | the copy of operator delete 0x16DF40 ends the file |
 | 171410-1714C0 | `_Unknown/tu_00170470` | the name string of its type info (cOfflineObject, 0x381900) stands in one run with CamPath's (0x3818D0, used by 0x171388 of the unit), 4 strings with nothing between | the copy of operator delete 0x171480 ends the file |
 | 171FE0-1720C0 | `_Unknown/tu_001714C0` | the name string of its type info (cOfflineObject, 0x381F60) stands in one run with CamRegion's (0x381B30, used by 0x171F60 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x172080 ends the file |
+| 172268-1722E8 | `_Unknown/tu_001720C0` | the name string of its type info (cOfflineObject, 0x3825B0) stands in one run with CamScene's (0x382570, used by 0x1721E8 of the unit), 5 strings with nothing between | the copy of operator delete 0x1722A8 ends the file |
 
 ## Small units kept
 
@@ -404,7 +404,6 @@ only what GCC writes at the end of a file.
 | `_Unknown/unk_00106DC0` | 106DC0 | a border sign at its start |
 | `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
 | `_Unknown/tu_0016E7F0` | 16E7F0 | type info of `cOfflineObject`, and no function of that class in the unit before it |
-| `_Unknown/tu_00172268` | 172268 | type info of `cOfflineObject`, and no function of that class in the unit before it |
 | `_Unknown/unk_001790B0` | 1790B0 | a border sign at its start |
 | `_Unknown/unk_00181AB8` | 181AB8 | another unit begins right after it |
 | `_Unknown/unk_00186BA8` | 186BA8 | a border sign at its start |
