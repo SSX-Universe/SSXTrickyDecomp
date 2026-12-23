@@ -34,7 +34,9 @@ struct tModelRecord {
 // A world instance, as far as the controller nodes use it (the SSX 3 decomp's tInstanceRecord; Tricky's is
 // larger and laid out differently).
 struct tInstanceRecord {
-    /* 0x00 */ char Unknown00[0xC0];
+    /* 0x00 */ char Unknown00[0x30];
+    /* 0x30 */ t3vect Position;
+    /* 0x3C */ char Unknown3C[0x84];
     /* 0xC0 */ tModelRecord* m_Model;
     /* 0xC4 */ char UnknownC4[8];
     /* 0xCC */ t3vect m_fvMin; // the bounding box
