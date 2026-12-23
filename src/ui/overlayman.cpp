@@ -1692,7 +1692,7 @@ void cRaceResultsOverlay::func_001C0050(int arg)
     }
     Unknown10 = cResultsOverlay::Unknown34;
     Unknown430 = 0;
-    D_00343050->func_00231C50();
+    func_00231C50(D_00343050);
 }
 #endif
 
@@ -1994,7 +1994,7 @@ void cNextRaceOverlay::func_001C0050(int arg)
         func_001B4890();
         break;
     }
-    D_00343050->func_00231FF8();
+    func_00231FF8(D_00343050);
 }
 #endif
 
@@ -2345,7 +2345,7 @@ void cUnlockedOverlay::func_001C0050(int arg)
         }
         Unknown94.func_001F11C0(line, line, 1, 0, 0, func_0017CC48(text) + extra);
     }
-    D_00343050->func_00232330();
+    func_00232330(D_00343050);
 }
 #endif
 

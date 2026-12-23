@@ -220,11 +220,6 @@ public:
     void func_002355C8();
     void func_002356F0(int value);
     void func_00231318();
-    void func_002314E0(int index);
-    void func_00231C50();
-    void func_00231FF8();
-    void func_00232240(int line);
-    void func_00232330();
     void func_00231398(int value);
     void func_00235778(int id);
     void func_00235780(cBoarder* rider, int id);
@@ -366,6 +361,11 @@ public:
     /* 0x7DD8 */ int Unknown7DD8;
     /* 0x7DDC */ int Unknown7DDC; // the AI's tick when the sound was reset
 };
+void func_002314E0(cBXAudio* audio, int index);
+void func_00231C50(cBXAudio* audio);
+void func_00231FF8(cBXAudio* audio);
+void func_00232240(cBXAudio* audio, int seconds);
+void func_00232330(cBXAudio* audio);
 
 // Creates the audio system object (D_00343050) in a speaker mode, if it doesn't exist (SSX 3's name).
 void SSXAUDIO_Init(int mode);
