@@ -740,16 +740,14 @@ void cBoarder::func_00118F10(float time)
                (roster->Unknown320 == 2 || roster->Unknown320 == 7 || roster->Unknown320 == 4)) {
         int place = Unknown110 >= roster->Count - 1 ? Unknown110 - 1 : Unknown110 + 1;
         float speed = 0.0f;
-        int i = 0;
-        if (roster->Count > 0) {
-            do {
-                cBoarder* other = D_00337C58->Unknown730->func_001814A8(i);
-                if (D_00337C58->Unknown730->func_001814A8(i)->Unknown110 == place) {
-                    speed = ~other->Unknown150;
-                    break;
-                }
-                i++;
-            } while (i < roster->Count);
+        for (int i = 0; i < roster->getCount(); i++) {
+            // Retail looks the rider up twice: it keeps the first result for the speed and tests the place of the second.
+            // With other in the condition this gives 45.6%, with other inside the if 91.3%.
+            cBoarder* other = D_00337C58->getGame()->func_001814A8(i);
+            if (D_00337C58->getGame()->func_001814A8(i)->getPlace() == place) {
+                speed = ~other->getVelocity();
+                break;
+            }
         }
         if (Unknown464->Unknown65 < 0) {
             speed = 0.0f;
