@@ -87,7 +87,7 @@ void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
     Unknown28 = 1;
     cFE3D* scene = D_00337C58->Unknown734;
     scene->Unknown7C[Unknown2E].Unknown0 = widget->ID;
-    scene->Unknown20[scene->Unknown7C[Unknown2E].Unknown1 % 12]->func_002661E8(1);
+    scene->Unknown20[(scene->Unknown7C + Unknown2E)->Unknown1 % 12]->func_002661E8(1);
     scene->Unknown50->func_0026B8A8(widget->ID);
     func_002749F0();
 }
@@ -110,7 +110,7 @@ void cFE3DStateCharacterModify::func_00274DF0(cFE3DState* other)
     cFE3D* scene = D_00337C58->Unknown734;
     func_00262260(&scene->Unknown70);
     char player = Unknown2E;
-    char character = scene->Unknown7C[player].Unknown1;
+    char character = (scene->Unknown7C + player)->Unknown1;
     func_00261B38(D_00337C58->Unknown734, player, scene->Unknown04, character);
     scene->Unknown50->func_0026B9F0(character);
     if (other) {
@@ -229,7 +229,7 @@ void cFE3DStateCharacterAccept::func_00274EC0(cFE3DState* other)
     cFE3D* scene = D_00337C58->Unknown734;
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
-    scene->Unknown20[scene->Unknown7C[index].Unknown1 % 12]->func_00266190(*value);
+    scene->Unknown20[(scene->Unknown7C + index)->Unknown1 % 12]->func_00266190(*value);
     scene->UnknownA4->unknownSlot10(0);
     cFE3DState::func_00274EC0(other);
 }
@@ -441,7 +441,7 @@ void cFE3DStateCustomBoard::func_00275888(cFE3DWidget* widget)
     int player = Unknown2E;
     cFE3D* scene = D_00337C58->Unknown734;
     D_0032B390.func_00164318(player);
-    scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12]->func_00267C20(Unknown54);
+    scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12]->func_00267C20(Unknown54);
     cFE3DState::func_00275888(widget);
 }
 #endif
@@ -465,7 +465,7 @@ void cFE3DStateCustomBoard::func_002759A0(cFE3DWidget* widget)
     cFE3D* scene = D_00337C58->Unknown734;
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
-    scene->Unknown20[scene->Unknown7C[index].Unknown1 % 12]->func_00266190(*value);
+    scene->Unknown20[(scene->Unknown7C + index)->Unknown1 % 12]->func_00266190(*value);
     cFE3DState::func_00275888(widget);
 }
 #endif
@@ -482,7 +482,7 @@ void cFE3DStateCustomBody::func_00274DF0(cFE3DState* other)
     int player = Unknown2E;
     cFE3D* scene = D_00337C58->Unknown734;
     D_0032B390.func_00164318(player);
-    static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12]->func_00267E30());
+    static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12]->func_00267E30());
     func_0028DE90(static_cast<cFE3DMenu*>(Unknown3C)->Unknown140);
     D_00337C58->Unknown734->Unknown50->func_0026BCB8(0);
     func_00262300(&D_00337C58->Unknown734->Unknown70);
@@ -506,7 +506,7 @@ void cFE3DStateCustomBody::func_00275888(cFE3DWidget* widget)
     int player = Unknown2E;
     cFE3D* scene = D_00337C58->Unknown734;
     D_0032B390.func_00164318(player);
-    scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12]->func_00267C48(Unknown54);
+    scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12]->func_00267C48(Unknown54);
     cFE3DState::func_00275888(widget);
 }
 #endif
@@ -521,7 +521,7 @@ void cFE3DStateCustomBody::func_002758C0(cFE3DWidget* previous, cFE3DWidget* nex
         int player = Unknown2E;
         cFE3D* scene = D_00337C58->Unknown734;
         D_0032B390.func_00164318(player);
-        scene->Unknown20[scene->Unknown7C[player].Unknown1 % 12]->func_00267C48(next->ID);
+        scene->Unknown20[(scene->Unknown7C + player)->Unknown1 % 12]->func_00267C48(next->ID);
     }
     func_0028DE90(next);
 }
@@ -535,7 +535,7 @@ void cFE3DStateCustomBody::func_002759A0(cFE3DWidget* widget)
     cFE3D* scene = D_00337C58->Unknown734;
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
-    scene->Unknown20[scene->Unknown7C[index].Unknown1 % 12]->func_00266190(*value);
+    scene->Unknown20[(scene->Unknown7C + index)->Unknown1 % 12]->func_00266190(*value);
     cFE3DState::func_00275888(widget);
 }
 #endif
