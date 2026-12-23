@@ -61,16 +61,15 @@ cPS2MemCard::~cPS2MemCard()
 
 INCLUDE_ASM("util/bxps2memcard", Init__11cPS2MemCard);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
 void cPS2MemCard::Init()
 {
     Unknown0C = 0x16;
     Device = 0;
     D_00345F4C = 0;
-    D_00345F54 = 0;
     D_00345F50 = 0;
+    D_00345F54 = 0;
     State = 0;
-    Unknown3C = 0;
+    Unknown3C = false;
     Unknown4C = 0;
     TransferSize = 0;
     SaveDataSize = 0;
@@ -715,7 +714,7 @@ void cPS2MemCard::SetState(int state)
     case 53:
         break;
     default:
-        if (Unknown3C == 0) {
+        if (!Unknown3C) {
             StartGetInfo();
         }
         break;
@@ -740,7 +739,7 @@ INCLUDE_ASM("util/bxps2memcard", IsBusy__11cPS2MemCard);
 #ifdef SKIP_ASM
 bool cPS2MemCard::IsBusy()
 {
-    if (State != 0 || Unknown3C != 0) {
+    if (State != 0 || Unknown3C) {
         return true;
     }
     return false;
@@ -968,14 +967,13 @@ bool cPS2MemCard::IsFileSlotDisabled(int slot)
 INCLUDE_ASM("util/bxps2memcard", Update__11cPS2MemCard);
 #ifdef SKIP_ASM
 // Runs the card state machine: waits for the libmc call of the state, then enters the next one.
-// 99.8%, see doc/problematic_functions.md
 void cPS2MemCard::Update()
 {
     if (Devices[Device].Formatted == 0) {
         Unknown4C = 0;
         MEM_fill(Files, 0, 0x1C0);
     }
-    if (Unknown3C != 0) {
+    if (Unknown3C) {
         D_00345F54 = 0;
         if (func_002F1AC8(1, 0, &D_00345F54) == 0) {
             return;
@@ -995,7 +993,7 @@ void cPS2MemCard::Update()
             }
         }
         Devices[Device].Result = D_00345F54;
-        Unknown3C = 0;
+        Unknown3C = false;
         Devices[Device].Unknown00 = D_00345F4C;
         Devices[Device].FreeSpace = D_00345F50;
         Devices[Device].Formatted = D_00345F58;
@@ -1315,7 +1313,7 @@ void cPS2MemCard::CleanUp()
             Devices[Device].Changed = 1;
         }
     }
-    Unknown3C = 0;
+    Unknown3C = false;
     Device = 0;
     Devices[0].Unknown00 = 0;
     Devices[0].FreeSpace = 0;
