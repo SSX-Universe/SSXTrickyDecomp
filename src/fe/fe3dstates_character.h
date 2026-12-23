@@ -18,13 +18,9 @@
 // overrides some of its 27 slots, which keep the base's names). SSX 3 has no 3D front end, so the member names
 // are placeholders.
 
-// Sets the string of a text widget (the empty string is a single zero word in .rodata).
-void func_002B0F68(cFE3DWidget* widget, int id);
-void func_002B0FB8(cFE3DWidget* text, const char* string);
 void func_00262300(tFE3DUnknown70* manager);
 void func_00262228(tFE3DUnknown70* manager);
 void func_00262260(tFE3DUnknown70* manager);
-int func_0026CE08(const tFE3DUnknown74* record);
 void func_00261EE0(tFE3DUnknown70* manager, int value);
 void func_00261B38(void* scene, int a, int b, int c);
 void func_00261F20(tFE3DUnknown70* manager);

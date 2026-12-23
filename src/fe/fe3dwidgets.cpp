@@ -9,6 +9,7 @@
 #endif
 #include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
+#include "_Unknown/tu_0026CDC8.h"
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"
 #include "main/lessonman.h"
@@ -18,14 +19,6 @@
 #include "render/ps2graphicsman.h"
 #include "ui/overlayrecord.h"
 #include <string.h>
-
-// Message tests (the message's type word is 0x4800 / 0x5000).
-int func_0026CE78(const int* message);
-int func_0026CE88(const int* message);
-int func_0026CE98(const int* message);
-int func_0026CEA8(const int* message);
-int func_0026CE08(const tFE3DUnknown74* message);
-int func_0026CE30(const tFE3DUnknown74* message);
 
 void* func_002AC4B0(void* object, int index);         // the overlay record of an icon
 void func_001FC728(void* record, float a, float b, float c, float d, int arg, float tileWidth, float tileHeight);

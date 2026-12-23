@@ -52,8 +52,6 @@ void func_002626B0(tFE3DUnknown70* manager);
 void func_002626F0(tFE3DUnknown70* manager);
 void func_00262770(tFE3DUnknown70* manager);
 void func_002627B0(tFE3DUnknown70* manager);
-void func_002B0F68(cFE3DWidget* widget, int id);
-void func_002B0FB8(cFE3DWidget* text, const char* string);
 
 // Tables of text ids, one per page of the screen, indexed by the selected row.
 extern const float D_003AE520; // the scale of the menu text
