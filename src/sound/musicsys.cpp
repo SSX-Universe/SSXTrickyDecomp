@@ -42,8 +42,7 @@ int func_00222FE8(int index, const char* file)
 {
     int handle = -1;
     void* buffer = func_00223098(file);
-    void** slotBuffer = &D_00343158[index].Buffer;
-    *slotBuffer = buffer;
+    D_00343158[index].Buffer = buffer;
     if (!buffer) {
         return -0x27;
     }
@@ -52,7 +51,7 @@ int func_00222FE8(int index, const char* file)
         void* block = func_002CCF98("PATHXbkh", size, 0);
         if (block) {
             func_002D1448(block, handle);
-            *slotBuffer = block;
+            D_00343158[index].Buffer = block;
         }
     }
     return handle;
@@ -587,16 +586,7 @@ void cMusicStream::func_00224498()
         volume *= D_00343058;
         func_002D0908();
         int handle = GetHandle();
-        signed char level;
-        if (volume < 127.0f) {
-            if (volume < 0.0f) {
-                level = 0;
-            } else {
-                level = static_cast<signed char>(static_cast<int>(volume));
-            }
-        } else {
-            level = 127;
-        }
+        signed char level = static_cast<signed char>(SNDOPTS_FMAX(SNDOPTS_MIN(volume, 127.0f), 0.0f));
         func_002D2E10(handle, level);
         func_002D0938();
     }
@@ -833,14 +823,12 @@ void cMusicSys::func_00224CF8(const char* section)
     Unknown36E4 = 0;
     if (file.FindPartialSection(section)) {
         file.SkipSectionNames();
-        const char* key = "SONG";
         while (!file.IsEOF() && func_00225588() < 4) {
-            if (stricmp_(key, file.GetName()) == 0) {
+            if (stricmp_("SONG", file.GetName()) == 0) {
                 char song[0x40];
-                file.AssignString(key, song);
-                char (*name)[0x20] = SongNames;
-                for (int i = 0; i < mNumSongs; i++, name++) {
-                    if (func_002FD7F0(*name, song)) {
+                file.AssignString("SONG", song);
+                for (int i = 0; i < mNumSongs; i++) {
+                    if (func_002FD7F0(SongNames[i], song)) {
                         PlayedSongMask |= 1 << i;
                         Unknown36E4++;
                         break;

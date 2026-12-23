@@ -52,7 +52,7 @@ struct tAudioVolumeAmbient : public tAudioVolume {
 
 // What tInstanceAudio points to (SSX 3 has a word more in front; the name is the SSX 3 decomp's).
 struct tInstanceAudioData {
-    /* 0x0 */ char Unknown00[4];
+    /* 0x0 */ int Unknown00; // the sound a collision with the instance triggers
     /* 0x4 */ int NumVolumes;
     /* 0x8 */ char Volumes[1]; // the volume records
 };

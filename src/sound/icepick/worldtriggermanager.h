@@ -18,6 +18,7 @@ public:
     void Stop();
     int TriggerToPatch(int trigger, int& bank, int& patch, int viewport);
     bool CrowdTrigger(int trigger);
+    bool func_0022C648(int trigger, int& swapBank); // starts loading a swap trigger's bank
     void Reset();
     bool InUse() const { return m_bInUse; }
     void SetInUse(bool value) { m_bInUse = value; }

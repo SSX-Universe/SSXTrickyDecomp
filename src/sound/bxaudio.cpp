@@ -11,10 +11,13 @@
 #include "sound/fileparser.h"
 #include "ai/ai.h"
 #include "sound/sndplayopts.h"
+#include "sound/icepick/worldsound.h"
 #include "sound/icepick/worldtriggermanager.h"
 #include "object/counternode.h"
 #include "object/objnodes.h"
 #include "fe/fe3dscene.h"
+#include "main/gamedata.h"
+#include "util/debugmenu.h"
 
 #ifdef SKIP_ASM
 // The interface defaults this file's static initialiser sets up (0x0021E598); the colours come first in retail.
@@ -46,6 +49,21 @@ void func_002334B0(cBXAudio* audio); // unnamed
 void func_00230D78(cBXAudio* audio); // unnamed
 void func_002CFBB0(int); // unnamed
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
+
+#ifdef SKIP_ASM
+// How many riders the AI manager has: SSX 3's cAI::getNumRiders (ai/ai.h). Retail's loops over the riders only come out
+// with the count read through an inline function (GetFocusRider, func_002116D8).
+static inline int getNumRiders(const cAI* ai)
+{
+    return ai->Unknown88;
+}
+
+// Descriptive name: the x, y and z of a t4Vector.
+static inline const t3Vector& asVector3(const t4Vector& v)
+{
+    return reinterpret_cast<const t3Vector&>(v);
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", SSXAUDIO_Init__Fi);
 #ifdef SKIP_ASM
@@ -209,6 +227,34 @@ int cBXAudio::PlayPositional(int stream, const char* name, int offset, t4vect* p
 #endif
 
 INCLUDE_ASM("sound/bxaudio", Calc3DPos__8cBXAudioPC20cBankMonitorInstanceP11SNDPLAYOPTS);
+#ifdef SKIP_ASM
+// 98.3%, see doc/problematic_functions.md
+extern int D_0032CA00; // whether sounds are placed around the listener
+
+// Gives the sound its direction as its view's camera hears it, and returns the square of its distance in metres.
+float cBXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts)
+{
+    cAIUnknown730* game = D_00337C58->Unknown730;
+    if (game == 0) {
+        return 1.0f;
+    }
+    t3Vector pos = asVector3(game->Views[instance->mViewport].View.Matrix *
+                             t4Vector(asVector3(static_cast<const t4Vector&>(*instance->mPosition)), 1.0f));
+    pos.Vector.Z += -100.0f;
+    pos.Vector.Y += 25.0f;
+    pos *= 0.01f;
+    if (D_0032CA00 == 0) {
+        opts->azimuth = 0;
+        opts->elevation = 0;
+    } else {
+        opts->azimuth = EA::Math::floatToInt(EA::Math::fATan2(pos.Vector.X, pos.Vector.Z) * (32768.0f / 3.1415927f));
+        opts->elevation = static_cast<int>(
+            EA::Math::fATan2(pos.Vector.Y, EA::Math::fSqrt(pos.Vector.X * pos.Vector.X + pos.Vector.Z * pos.Vector.Z)) *
+            (32768.0f / 3.1415927f));
+    }
+    return pos.Vector.X * pos.Vector.X + pos.Vector.Y * pos.Vector.Y + pos.Vector.Z * pos.Vector.Z;
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", GetCrowdTrickLevel__8cBXAudioiPiT2);
 #ifdef SKIP_ASM
@@ -242,12 +288,12 @@ int cBXAudio::SFX_Play2D(int Bank, int Patch)
 
 INCLUDE_ASM("sound/bxaudio", GetFocusRider__8cBXAudioi);
 #ifdef SKIP_ASM
-// 88.0%, see doc/problematic_functions.md
+// 99.8%, see doc/problematic_functions.md
 cBoarder* cBXAudio::GetFocusRider(int viewport)
 {
     int replay = ReplayMode();
     if (replay || viewport == -1) {
-        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+        for (int i = 0; i < getNumRiders(D_00337C58->Unknown730->Unknown1C); i++) {
             if (replay) {
                 cAIUnknown730* game = D_00337C58->Unknown730;
                 if (game->Unknown40->func_00193CE0(game->func_001814A8(i))) {
@@ -258,7 +304,8 @@ cBoarder* cBXAudio::GetFocusRider(int viewport)
             }
         }
     } else {
-        return reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[viewport].Unknown14);
+        tGameView* view = &D_00337C58->Unknown730->Views[viewport];
+        return reinterpret_cast<cBoarder*>(view->Unknown14);
     }
     return D_00337C58->Unknown730->func_001814A8(0);
 }
@@ -315,7 +362,7 @@ void cBXAudio::func_0020EE58(int a, float b)
     case 5:
         break;
     case 6: {
-        int numRiders = D_00337C58->Unknown730->Unknown1C->Unknown88;
+        int numRiders = getNumRiders(D_00337C58->Unknown730->Unknown1C);
         if (numRiders >= 2) {
             int level = 99 - (GetFocusRider(-1)->Unknown110 - 1) * 99 / (numRiders - 1);
             level = SNDOPTS_MAX(SNDOPTS_MIN(level, 99), 0);
@@ -579,12 +626,6 @@ int cBXAudio::InCameraView(const t4Vector& Pos, float Dist)
 
 INCLUDE_ASM("sound/bxaudio", GetClosestCamera__8cBXAudioP6t4vect);
 #ifdef SKIP_ASM
-// Descriptive name: the x, y and z of a t4Vector.
-static inline const t3Vector& asVector3(const t4Vector& v)
-{
-    return reinterpret_cast<const t3Vector&>(v);
-}
-
 int cBXAudio::GetClosestCamera(t4vect* Pos)
 {
     const t4Vector& pos = *static_cast<t4Vector*>(Pos);
@@ -606,15 +647,16 @@ INCLUDE_ASM("sound/bxaudio", GetClosestCamera__8cBXAudioPC8cBoarder);
 // 78.9%, see doc/problematic_functions.md
 int cBXAudio::GetClosestCamera(const cBoarder* rider)
 {
-    if (D_00337C58->Unknown730) {
-        if (rider->Unknown41C == 1) {
-            return rider->Unknown38;
-        }
-        if (GetNumViews() != 1) {
-            return GetClosestCamera(const_cast<t4vect*>(&rider->Unknown140));
-        }
+    if (D_00337C58->Unknown730 == 0) {
+        return 0;
     }
-    return 0;
+    if (rider->Unknown41C == 1) {
+        return rider->Unknown38;
+    }
+    if (GetNumViews() == 1) {
+        return 0;
+    }
+    return GetClosestCamera(const_cast<t4vect*>(&rider->Unknown140));
 }
 #endif
 
@@ -690,7 +732,7 @@ INCLUDE_ASM("sound/bxaudio", BeginAllRiderSound__8cBXAudio);
 void cBXAudio::BeginAllRiderSound()
 {
     StopAllRiderSounds();
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+    for (int i = 0; i < getNumRiders(D_00337C58->Unknown730->Unknown1C); i++) {
         BeginRiderSound(D_00337C58->Unknown730->func_001814A8(i));
     }
     mWindVolume = 0.0f;
@@ -774,7 +816,124 @@ void cBXAudio::func_00210C38()
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00211098);
+INCLUDE_ASM("sound/bxaudio", func_00211098__8cBXAudio);
+#ifdef SKIP_ASM
+// 97.8%, see doc/problematic_functions.md
+extern const char* D_00343080; // paths of sound .INF files
+extern const char* D_00343084;
+
+// Sets a course's sound up: its volume levels, the riders' speech and the announcer, the music, the banks its section of
+// the bank list names and the crowd.
+void cBXAudio::func_00211098()
+{
+    if (Unknown6E64) {
+        func_002356A0();
+    }
+    char track[0x40];
+    libc__strcpy_newlib_(track, func_00186350(&D_00337C58->Unknown64, D_00337C58->Unknown730->Unknown10));
+    int i;
+    for (i = 0; track[i]; i++) {
+        int c = track[i]; // to upper case
+        track[i] = static_cast<unsigned int>(c - 'a') < 26 ? c - 0x20 : c;
+    }
+    FileParser levels(D_00343070, 0x10);
+    func_0021CA20(&levels, "IGLEVELSCALING", track);
+    i = 5; // retail sets it before these calls
+    Unknown6E48 = -1;
+    func_0021A468();
+    while (i >= 0) {
+        Unknown6E0C[i] = -1;
+        i--;
+    }
+    SPEECH_Init();
+    func_00228A00(1, 3, "CHARSPCH", GetCurrAppliedVolumePtr(3), -1);
+    func_00228AC0(1, "ANIM");
+    ASYNCSYS_Init(0, 0);
+    func_00228A00(0, 0, "NARR", GetCurrAppliedVolumePtr(2), 2);
+    switch (D_0032B390.Roster.Unknown31C) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+        func_00228AC0(0, "MC");
+        break;
+    case 7:
+        break;
+    }
+    func_00210C38();
+    func_00224CF8(track);
+    func_00187F58(&D_00337C58->Unknown730->DebugMenu->Unknown1968);
+
+    char path[0x80];
+    Unknown38DC = 0;
+    FileParser banks(D_00343074, 0x10);
+    banks.rewind();
+    if (banks.FindSection("GLOBAL")) {
+        while (!banks.IsEOF()) {
+            banks.GetName();
+            banks.AssignString("BASEPATH", path);
+        }
+    }
+    banks.rewind();
+    char* section;
+    while ((section = banks.FindNextSection()) != 0) {
+        if (func_002FD7F0(section, track)) {
+            char base[0x80];
+            char name[0x60];
+            char file[0x40];
+            libc__strcpy_newlib_(base, path);
+            while (!banks.IsEOF()) {
+                char* id = banks.GetName();
+                banks.AssignString("BASEPATH", base);
+                if (!stricmp_(id, "MAIN")) {
+                    banks.AssignString("MAIN", name);
+                    sprintf(file, "%s%s", base, name);
+                    BANK_SyncLoad(0, file, 0);
+                } else if (!stricmp_(id, "BOARD")) {
+                    banks.AssignString("BOARD", name);
+                    sprintf(file, "%s%s", base, name);
+                    BANK_SyncLoad(1, file, 0);
+                } else if (!stricmp_(id, "BANK")) {
+                    banks.AssignString("BANK", name);
+                    sprintf(file, "%s%s", base, name);
+                    BANK_SyncLoad(2, file, 0);
+                } else if (!stricmp_(id, "CROWD")) {
+                    banks.AssignString("CROWD", name);
+                    sprintf(file, "%s%s", base, name);
+                    BANK_SyncLoad(3, file, 0);
+                } else if (!stricmp_(id, "AUX")) {
+                    banks.AssignString("AUX", name);
+                    sprintf(file, "%s%s", base, name);
+                    BANK_SyncLoad(4, file, 0);
+                } else if (!stricmp_(id, "TRICKY")) {
+                    banks.AssignString("TRICKY", name);
+                    sprintf(file, "%s%s", base, name);
+                    BANK_SyncLoad(5, file, 0);
+                } else if (!stricmp_(id, "SWAP")) {
+                    banks.AssignString("SWAP", name);
+                    sprintf(file, "%s%s", base, name);
+                    libc__strcpy_newlib_(Unknown38E0[Unknown38DC++], file);
+                }
+            }
+        }
+    }
+    BANK_AllocMem(6, 0x19000, 0, 0);
+    BANK_AllocMem(8, 0x89800, 0, 0);
+    BANK_ShareBank(9, 8);
+    BANK_ShareBank(10, 8);
+    BANK_ShareBank(11, 8);
+    CROWD_Init(D_00343080, track, GetNumViews(), 3);
+    func_0021C510(D_00343084);
+    func_00230A00(track);
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", func_002116D8__8cBXAudio);
 #ifdef SKIP_ASM
@@ -805,7 +964,7 @@ void cBXAudio::func_002116D8()
         SetAudioUpdateState(2);
     }
     Unknown6E68 = 10;
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+    for (int i = 0; i < getNumRiders(D_00337C58->Unknown730->Unknown1C); i++) {
         cBoarder* rider = D_00337C58->Unknown730->func_001814A8(i);
         if (rider->Unknown41C == 1) {
             int value = rider->Unknown464->Unknown74;
@@ -1740,7 +1899,28 @@ void cBXAudio::PlayHistoryTimeout(int instance)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00215F18);
+INCLUDE_ASM("sound/bxaudio", func_00215F18__8cBXAudioP8cBoarderT1);
+#ifdef SKIP_ASM
+// 99.9%, see doc/problematic_functions.md
+// Two riders bump into each other: louder the faster they go together.
+void cBXAudio::func_00215F18(cBoarder* rider, cBoarder* other)
+{
+    const t4Vector& pos = static_cast<const t4Vector&>(rider->Unknown140);
+    if (CameraInRange(pos, 40.0f) >= 0 && InCameraView(pos, 40.0f) &&
+        !PlayHistoryExists(reinterpret_cast<int>(rider))) {
+        t4Vector speed = static_cast<t4Vector&>(rider->Unknown150) + static_cast<t4Vector&>(other->Unknown150);
+        int vol = func_0020D928(3, static_cast<int>(~speed));
+        SFX_Begin(0, 0x32);
+        OPTS_Vol(vol);
+        OPTS_VolControl(GetCurrAppliedVolumePtr(4));
+        OPTS_Radius(40.0f, -1.0f);
+        OPTS_Viewport(GetClosestCamera(&rider->Unknown140));
+        OPTS_Position(&rider->Unknown140);
+        int handle = SFX_End();
+        PlayHistoryAdd(reinterpret_cast<int>(rider), handle, mCounter + 50, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", func_002162F0__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
@@ -1822,7 +2002,28 @@ void cBXAudio::Punch(cBoarder* puncher, cBoarder* victim)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", func_00216C50);
+INCLUDE_ASM("sound/bxaudio", func_00216C50__8cBXAudioP8cBoarderP15tInstanceRecord);
+#ifdef SKIP_ASM
+void cBXAudio::func_00216C50(cBoarder* rider, tInstanceRecord* inst)
+{
+    tInstanceAudio* audio = static_cast<tAudioInstanceRecord*>(inst)->Audio;
+    if (audio == 0) {
+        return;
+    }
+    if (CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), 40.0f) < 0) {
+        return;
+    }
+    if (!PlayHistoryExists(reinterpret_cast<int>(inst))) {
+        int vol = func_0020D928(2, static_cast<int>(~static_cast<t4Vector&>(rider->Unknown150)));
+        vol = SNDOPTS_MAX(SNDOPTS_MIN(vol, 127), 0);
+        int handle = gWorldTriggerManager->HandleCollision(
+            reinterpret_cast<int>(inst), static_cast<tAudioInstanceRecord*>(inst)->Audio->Data->Unknown00, rider, vol);
+        if (handle >= 0) {
+            PlayHistoryAdd(reinterpret_cast<int>(inst), handle, mCounter + 50, 0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", func_00216D58__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
@@ -2314,28 +2515,27 @@ INCLUDE_ASM("sound/bxaudio", func_0021A548__8cBXAudioi);
 // 78.8%, see doc/problematic_functions.md
 int cBXAudio::func_0021A548(int index)
 {
+    int bank = 6;
     if (Unknown6AE0[index] == 0) {
-        int status = cBankManager::mBank[6].mBankStatus;
-        if (status >= 0) {
-            if (status < LOADING) {
-                func_0021A468();
-                BANK_UnLoad(6);
-            } else if (status == LOADING) {
-                return -1;
-            }
-        }
-    }
-    int status = BANK_Status(6);
-    if (status == USED) {
-        return 1;
-    }
-    if (status < LOADING) {
-        if (status == EMPTY) {
-            Unknown6AE0[index] = 1;
-            BANK_AsyncLoad(6, Unknown38E0[index], 0x10);
-        } else {
+        switch (BANK_Status(bank)) {
+        case EMPTY:
+        case USED:
+            func_0021A468();
+            BANK_UnLoad(bank);
+            break;
+        case LOADING:
             return -1;
         }
+    }
+    switch (BANK_Status(bank)) {
+    case USED:
+        return 1;
+    case LOADING:
+        return -1;
+    case EMPTY:
+        Unknown6AE0[index] = 1;
+        BANK_AsyncLoad(bank, Unknown38E0[index], 0x10);
+        return -1;
     }
     return -1;
 }
@@ -2356,8 +2556,15 @@ int cBXAudio::func_0021A640(char* name)
 }
 #endif
 
-// VU0: the absolute value of the dot product of two of the rider's vectors (not decompiled).
 INCLUDE_ASM("sound/bxaudio", func_0021A6A8__FP8cBoarder);
+#ifdef SKIP_ASM
+int func_0021A6A8(cBoarder* rider)
+{
+    int value = EA::Math::floatToInt(static_cast<t4Vector&>(rider->Unknown320) *
+                                     static_cast<t4Vector&>(rider->Unknown150));
+    return value < 0 ? -value : value;
+}
+#endif
 
 INCLUDE_ASM("sound/bxaudio", func_0021A6F0__FP8cBoarder);
 #ifdef SKIP_ASM
@@ -2789,12 +2996,12 @@ void cBXAudio::func_0021B828()
         if (time < fadeEnd) {
             float part = time / fadeEnd;
             float fade = 127.0f - (127 - lowest) * part;
-            signed char vol = BXAUDIO_CLAMP(fade, lowest, 127.0f);
+            signed char vol = static_cast<signed char>(BXAUDIO_CLAMP(fade, lowest, 127.0f));
             if (Unknown3708 == 0) {
                 Unknown389C = (127 - (vol - lowest)) / 127.0f * *GetCurrAppliedVolumePtr(1);
             }
             fade = 127.0f - (127.0f - level) * part;
-            vol = BXAUDIO_CLAMP(fade, level, 127.0f);
+            vol = static_cast<signed char>(BXAUDIO_CLAMP(fade, level, 127.0f));
             mWindVolume = (127 - vol) / 127.0f;
             func_00225428(vol);
         } else {
@@ -3170,7 +3377,7 @@ void cBXAudio::func_0021C6C0()
 
 INCLUDE_ASM("sound/bxaudio", func_0021C6D0__8cBXAudio);
 #ifdef SKIP_ASM
-// 95.7%, see doc/problematic_functions.md
+// 98.6%, see doc/problematic_functions.md
 void cBXAudio::func_0021C6D0()
 {
     if (Unknown3708 != 0) {
@@ -3185,10 +3392,10 @@ void cBXAudio::func_0021C6D0()
     if (Unknown6E90 != 0 && Unknown6E94 < Unknown6E80->Unknown5820.Unknown88) {
         func_0021C6C0();
         func_0021E248();
-        Unknown6E8C = 0;
         Unknown6E94 = Unknown6E80->Unknown5820.Unknown88;
         Unknown6E88 = 0;
         Unknown6E90 = 0;
+        Unknown6E8C = 0;
         Unknown6E80 = 0;
     }
     if (Unknown6E88 != 0 && Unknown6E80->Unknown24 <= 0.0f) {

@@ -192,6 +192,8 @@ public:
     void func_00215220();
     void func_00215288();
     void func_0020F160(int value);
+    void func_00211098(); // the same for a course
+    void func_00230A00(const char* track);
     void func_0020F430();
     void func_0020F578();
     void func_00215370(int viewport);
@@ -255,7 +257,9 @@ public:
     void PlayHistoryAdd(int instance, int handle, int time, int stop);
     void PlayHistoryTimeout(int instance);
     // Sounds of riders (SSX 3's names).
+    void func_00215F18(cBoarder* rider, cBoarder* other);
     void func_002162F0(cBoarder* rider);
+    void func_00216C50(cBoarder* rider, tInstanceRecord* inst); // a rider hits an instance with a collision sound
     void Punch(cBoarder* puncher, cBoarder* victim);
     void Wipeout(cBoarder* rider, float boost);
     void WipeoutHit(cBoarder* rider);

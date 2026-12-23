@@ -9,7 +9,7 @@
 
 INCLUDE_ASM("sound/crowdsys", func_0021EFB0__14tCrowdInstance);
 #ifdef SKIP_ASM
-// 95.3%, see doc/problematic_functions.md
+// 95.4%, see doc/problematic_functions.md
 // Finds the crowd's mean position and volume from its slots, keeps its sounds going there, and runs its cheer.
 void tCrowdInstance::func_0021EFB0()
 {

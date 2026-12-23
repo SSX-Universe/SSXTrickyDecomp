@@ -42,6 +42,7 @@ public:
                                float radius) = 0;
     void SPEECH_Init(); // starts the speech library and gives it its bank memory
     void func_002288D8();
+    void func_00228AC0(int index, const char* section); // loads another section into the channel's instance
     void func_00228B88(int index, int value); // calls func_002286D8 of the channel's instance
     int func_00228958(int index);
     void func_00228998();

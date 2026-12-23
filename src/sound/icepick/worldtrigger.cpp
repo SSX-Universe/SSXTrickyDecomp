@@ -65,6 +65,61 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min,
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtrigger", CalcAudioVolumeBox__11cWorldSoundP12tAudioVolumeR8t3VectorT2);
+#ifdef SKIP_ASM
+// The box around one audio volume, relative to the instance.
+void cWorldSound::CalcAudioVolumeBox(tAudioVolume* volume, t3Vector& min, t3Vector& max)
+{
+    switch (volume->m_eType) {
+    case kAUDIO_VOLUME_SPHERE: {
+        tAudioVolumeSphere* sphere = static_cast<tAudioVolumeSphere*>(volume);
+        min.Vector.X = sphere->m_f3pos[0] - sphere->m_fRadius;
+        min.Vector.Y = sphere->m_f3pos[1] - sphere->m_fRadius;
+        min.Vector.Z = sphere->m_f3pos[2] - sphere->m_fRadius;
+        max.Vector.X = sphere->m_f3pos[0] + sphere->m_fRadius;
+        max.Vector.Y = sphere->m_f3pos[1] + sphere->m_fRadius;
+        max.Vector.Z = sphere->m_f3pos[2] + sphere->m_fRadius;
+        break;
+    }
+    case kAUDIO_VOLUME_ELLIPSE: {
+        tAudioVolumeEllipse* ellipse = static_cast<tAudioVolumeEllipse*>(volume);
+        t3Vector dir;
+        t3Vector side;
+        t3Vector up;
+        t3Vector zAxis;
+        dir = t3Vector(ellipse->m_f3dir[0], ellipse->m_f3dir[1], ellipse->m_f3dir[2]);
+        zAxis = t3Vector(0.0f, 0.0f, 1.0f);
+        side = zAxis % dir;
+        side = side * (1.0f / ~side);
+        up = dir % side;
+        min = t3Vector(ellipse->m_f3pos[0], ellipse->m_f3pos[1], ellipse->m_f3pos[2]);
+        max = t3Vector(ellipse->m_f3pos[0], ellipse->m_f3pos[1], ellipse->m_f3pos[2]);
+        min -= dir * ellipse->m_f3radius[0] + side * ellipse->m_f3radius[1] + up * ellipse->m_f3radius[2];
+        max += dir * ellipse->m_f3radius[0] + side * ellipse->m_f3radius[1] + up * ellipse->m_f3radius[2];
+        break;
+    }
+    case kAUDIO_VOLUME_CONE: {
+        tAudioVolumeCone* cone = static_cast<tAudioVolumeCone*>(volume);
+        min.Vector.X = cone->m_f3pos[0] - cone->m_fRadius;
+        min.Vector.Y = cone->m_f3pos[1] - cone->m_fRadius;
+        min.Vector.Z = cone->m_f3pos[2] - cone->m_fRadius;
+        max.Vector.X = cone->m_f3pos[0] + cone->m_fRadius;
+        max.Vector.Y = cone->m_f3pos[1] + cone->m_fRadius;
+        max.Vector.Z = cone->m_f3pos[2] + cone->m_fRadius;
+        break;
+    }
+    case kAUDIO_VOLUME_AMBIENT: {
+        tAudioVolumeAmbient* ambient = static_cast<tAudioVolumeAmbient*>(volume);
+        min.Vector.X = ambient->m_f3pos[0] - ambient->m_fRadius;
+        min.Vector.Y = ambient->m_f3pos[1] - ambient->m_fRadius;
+        min.Vector.Z = ambient->m_f3pos[2] - ambient->m_fRadius;
+        max.Vector.X = ambient->m_f3pos[0] + ambient->m_fRadius;
+        max.Vector.Y = ambient->m_f3pos[1] + ambient->m_fRadius;
+        max.Vector.Z = ambient->m_f3pos[2] + ambient->m_fRadius;
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("sound/icepick/worldtrigger", AddInstanceToGrid__11cWorldSoundP14tInstanceAudio);
 #ifdef SKIP_ASM
@@ -184,7 +239,7 @@ void func_0022B330(void* block)
 
 INCLUDE_ASM("sound/icepick/worldtrigger", TriggerWorldAudio__11cWorldSoundRC8t4Vectori);
 #ifdef SKIP_ASM
-// 96.1%, see doc/problematic_functions.md
+// 96.0%, see doc/problematic_functions.md
 // Triggers every audio volume near the view's position: those of the instances in its grid cell.
 void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
 {
@@ -278,8 +333,9 @@ void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
                         : 0.0f;
                 distance = alongTerm + acrossTerm + aboveTerm;
                 if (distance < 1.0f) {
-                    gWorldTriggerManager->HandleTrigger(reinterpret_cast<int>(audio->Instance), i, view,
-                                                        ellipse->m_eTrigger, CalculateVolume(ellipse->m_fDecayRate, distance), true, pos);
+                    gWorldTriggerManager->HandleTrigger(
+                        reinterpret_cast<int>(audio->Instance), i, view, ellipse->m_eTrigger,
+                        CalculateVolume(ellipse->m_fDecayRate, distance), true, pos);
                 }
                 break;
             }

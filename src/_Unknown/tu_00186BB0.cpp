@@ -34,7 +34,7 @@ INCLUDE_ASM("_Unknown/tu_00186BB0", cDebugMenu__onLoseFocus);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187CB8);
 
-INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187F58);
+INCLUDE_ASM("_Unknown/tu_00186BB0", func_00187F58__FP21tDebugMenuUnknown1968);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", func_00188060);
 
