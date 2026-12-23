@@ -3,6 +3,7 @@
 
 #include "math/vector.h"
 #include "ai/animbank.h"
+#include "ai/skelsequence.h"
 #include "math/matrix.h"
 
 class cPS2GraphicsMan;
@@ -353,14 +354,40 @@ public:
     void func_0015F7C8();
     void func_0015EE30();
     void func_0015F700();
+    void func_0015F300(cBoarderSequence* sequence);
     void func_0015F390(float value);
+    void func_0015F440(cBoarderSequence* sequence, float delta);
     void func_00160058(cBxReplayFrame* frame);
     void func_001600D0(cBxReplayFrame* frame);
     float func_0015FE70(int arg);
 
-    /* 0x000 */ char Unknown000[0x24];
+    int func_0015FCF8(int id, int arg, int frames);
+    int func_0015FDD0(int layer);
+    float func_0015FEC8(int layer);
+    int func_0015FF40(int layer);
+    int func_0015FFB8(int bit, int layer);
+    int func_00160008(int bit, int layer);
+    void func_00161340(cBoarderSequence* sequence, float delta);
+    void func_00161348(cBoarderSequence* sequence, float delta);
+    void func_00161350(cBoarderSequence* sequence, float delta);
+    void func_00161358(cBoarderSequence* sequence, float delta);
+    void func_00160680(cBoarderSequence* sequence, float delta);
+    void func_001605A0(cBoarderSequence* sequence, float delta);
+    void func_00161300(cBoarderSequence* sequence);
+    void func_00161118(cBoarderSequence* sequence, float delta);
+    void func_00160140(cBoarderSequence* sequence);
+    void func_001601D0(cBoarderSequence* sequence);
+    void func_00160B20(cBoarderSequence* sequence);
+    void func_00160AF0(cBoarderSequence* sequence);
+    void func_00161360(cBoarderSequence* sequence);
+    void func_001613A0(cBoarderSequence* sequence);
+
+    /* 0x000 */ int StateSize;
+    /* 0x004 */ int StateMarker;
+    /* 0x008 */ int SequenceIds[3];
+    /* 0x014 */ char Unknown014[0x10];
     /* 0x024 */ cBoarder* Unknown24; // the rider
-    /* 0x028 */ char Unknown028[0x150];
+    /* 0x028 */ tSkelSequenceList Layers[3];
 };
 // A rider (what the game's rider list holds). RTTI name "8cBoarder" (type-info function 0x122EB0, vtable
 // 0x367640); Tricky's boarder is SSX 3's cRider. Its RTTI bases are cBoarderCache (the vtable pointer at offset

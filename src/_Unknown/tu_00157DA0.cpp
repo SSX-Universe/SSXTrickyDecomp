@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "ai/skelsequence.h"
+#include "ai/boardersequence.h"
 #include "realmem.h"
 
 #include "ai/ai.h"
@@ -11,38 +11,6 @@ extern const char* D_003258B0[];
 extern tAnimKey D_003BC530[0x584];
 extern int D_003BDB40[0x584];
 
-class cBoarderSequenceState {
-public:
-    /* 0x38 */ int Size;
-    /* 0x3C */ int Marker;
-    /* 0x40 */ int Id;
-    /* 0x44 */ int Count;
-    /* 0x48 */ float Frame;
-    /* 0x4C */ char Unknown4C[0x18];
-    /* 0x64 */ int Unknown64;
-    /* 0x68 */ char Unknown68[4];
-    /* 0x6C */ int Unknown6C;
-    /* 0x70 */ float Unknown70;
-    /* 0x74 */ char Unknown74[4];
-};
-
-class cBoarderSequence : public cSkelSequence, public cBoarderSequenceState {
-public:
-    cBoarderSequence();
-    virtual void unknownSlot0();
-    virtual void unknownSlot1();
-    virtual void unknownSlot2();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
-    void func_00159B50();
-    void func_00159BA8(int index, tSequenceAnim* anim);
-    void func_00159D88(int frames);
-    void func_00159E38(int frames);
-    float func_00159E80();
-
-    /* 0x78 */ tSequenceAnim* Animations[3];
-    /* 0x84 */ int Unknown84[3];
-};
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00157DA0__12tAnimMemBanki);
@@ -386,7 +354,21 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159D88__16cBoarderSequencei);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E38);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E80);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E80__16cBoarderSequence);
+#ifdef SKIP_ASM
+// 67.1%, see doc/problematic_functions.md
+float cBoarderSequence::func_00159E80()
+{
+    float last = Animations[0]->Frames->Count - 1;
+    if (last == 0.0f) {
+        last = 1.0f;
+    }
+    if (Unknown10 < 0.0f) {
+        return (last - Frame) / last;
+    }
+    return Frame / last;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", unknownSlot1__16cBoarderSequence);
 
@@ -399,7 +381,7 @@ void cBoarderSequence::unknownSlot0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A030);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A030__16cBoarderSequencef);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A330);
 

@@ -5,6 +5,15 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_001613A0__14cAIUnknown46C0P16cBoarderSequence` | `_Unknown/tu_0015F060` | 67.3% | Tail call and scheduling of the six zero stores differ. | Tried value initialization calls and component writes with a local rider. |
+| `func_00161360__14cAIUnknown46C0P16cBoarderSequence` | `_Unknown/tu_0015F060` | 58.8% | Compiler tail calls sequence change where retail uses jal. | Direct call after unlink. |
+| `func_00161300__14cAIUnknown46C0P16cBoarderSequence` | `_Unknown/tu_0015F060` | 87.5% | Floating point conversion scheduling differs. | Used inverse of rider X component. |
+| `func_00160AF0__14cAIUnknown46C0P16cBoarderSequence` | `_Unknown/tu_0015F060` | 91.7% | Frame conversion hazard nop. | Direct rider X component times last frame. |
+| `func_0015FF40__14cAIUnknown46C0i` | `_Unknown/tu_0015F060` | 93.3% | Comparison hazard nop and trailing alignment. | Tried early return and conditional result. |
+| `func_0015FEC8__14cAIUnknown46C0i` | `_Unknown/tu_0015F060` | 86.7% | Float conversion and division hazard nops differ. | Explicit early return for absent sequence. |
+| `func_0015F390__14cAIUnknown46C0f` | `_Unknown/tu_0015F060` | 69.2% | Outer layer index and end sentinel use different registers. | Tried layer reference, direct indexing and local sentinel. |
+| `func_0015F300__14cAIUnknown46C0P16cBoarderSequence` | `_Unknown/tu_0015F060` | 81.1% | Retail hoists animation and flag loads out of the sound event loop. | Tried direct access and local animation and flags. |
+| `func_00159E80__16cBoarderSequence` | `_Unknown/tu_00157DA0` | 67.1% | Frame and speed loads use different float registers, with extra division stalls. | Guarded zero duration and handled negative speed. |
 | `readFromReplayFrame__16cBoarderSequenceP14cBxReplayFrame` | `_Unknown/tu_00157DA0` | 43.7% | Loop strength reduction and key packing change saved register count and stack layout. | Tried paired and separate IDs, shared loop index and explicit state pointer. |
 | `func_00158DC0__16cAIUnknown3211A8G8tAnimKey` | `_Unknown/tu_00157DA0` | 71.8% | The compiler saves one extra register while populating child animations. | Tried child pointer local, indexed stores and do loop. |
 | `func_00158B10__14tAnimBankEntryP8tAnimKey` | `_Unknown/tu_00157DA0` | 46.5% | Retail copies the key through the stack and peels the first hash comparison. | Tried header and key locals and direct assignment. |
