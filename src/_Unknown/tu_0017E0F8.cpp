@@ -75,14 +75,6 @@ public:
     /* 0x00C */ char Unknown00C[0x4C4];
 };
 
-// The list at 0x30 of the game, as its constructor's file has it (descriptive name, _Unknown/tu_0014F608). Size 0x44.
-class tOverlapManager {
-public:
-    tOverlapManager();
-
-    /* 0x00 */ char Unknown00[0x44];
-};
-
 // The particle manager (RTTI name, in _Unknown/tu_001D8BC8). Size 0xB60; only what the game uses is declared.
 class cParticleMan : public cBxObjNode {
 public:
@@ -153,7 +145,7 @@ void cGame::Init()
     }
     Unknown24 = new ("SnowCache", 0x80000000) cAIUnknown24;
     Unknown24->func_00256188();
-    Unknown30 = reinterpret_cast<cAIUnknown30*>(new ("OverlapMan", 0x80000000) tOverlapManager);
+    Unknown30 = new ("OverlapMan", 0x80000000) cAIUnknown30;
     Unknown10 = D_00337C58->Unknown64.func_001863F8(roster->Unknown31C);
     D_00337C58->Unknown08 = 3;
     Unknown28 = new ("WorldConf", 0x80000000) cAIUnknown28;
