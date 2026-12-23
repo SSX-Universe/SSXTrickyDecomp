@@ -47,10 +47,10 @@ from splat's empty functions and are no evidence of a file.
 | 127298-128470 | `_Unknown/tu_00127298` | none: it starts where the unit before ends | `_Unknown/tu_00126FC0` |
 | 128470-12C0E8 | `_Unknown/tu_00128470` | static initialiser 0x1283F0 ends the file before it | - |
 | 12C0E8-132648 | `_Unknown/tu_0012C0E8` | static initialiser 0x12BFF0; per-file inline copy 0x12C0B8 end the file before it | `ai/boarderrender` (0x1324C8 shares class cAIUnknown3E0Part8020 with it) |
-| 1371E0-138210 | `_Unknown/tu_001371E0` | type info 0x137040; per-file copy of __builtin_delete 0x1371A0 end the file before it | - |
+| 1371E0-138210 | `ai/cmpturn` | type info 0x137040; per-file copy of __builtin_delete 0x1371A0 end the file before it | - |
 | 13D6C0-13E0B8 | `_Unknown/tu_0013D6C0` | type info 0x13D680 (3) ends the file before it | `object/railmannode` |
 | 14FA00-150670 | `_Unknown/tu_0014FA00` | none: it starts where the unit before ends | `_Unknown/tu_0014F608` |
-| 150670-150E38 | `_Unknown/tu_00150670` | per-file copy of __builtin_delete 0x150630 ends the file before it | `_Unknown/tu_00150E38` |
+| 150670-150E38 | `_Unknown/tu_00150670` | per-file copy of __builtin_delete 0x150630 ends the file before it | `ai/player` |
 | 1537D0-154578 | `_Unknown/tu_001537D0` | type info 0x153758 (2); per-file copy of __builtin_delete 0x153718 end the file before it | - |
 | 154578-154688 | `_Unknown/tu_00154578` | static initialiser 0x1544C0; per-file inline copy 0x154548 end the file before it | `_Unknown/tu_00154688` |
 | 15A760-15ADA8 | `_Unknown/tu_0015A760` | none: it starts where the unit before ends | `_Unknown/tu_00157DA0` |
@@ -89,7 +89,7 @@ from splat's empty functions and are no evidence of a file.
 | 19E7A0-19E888 | `_Unknown/tu_0019E7A0` | static initialiser 0x19E6A0; per-file copy of __builtin_delete 0x19E760 end the file before it | `ui/hudoverlay` |
 | 1C08A8-1C0CD8 | `_Unknown/tu_001C08A8` | SSX 3's order: render/bxps2ds (cGSPacket) ends, render/bxps2intc (cPS2IntC, saveRegisters 0x1C09D0, restoreRegisters, vif1IntcHandler) follows | - |
 | 1C7290-1C7810 | `_Unknown/tu_001C7290` | type info 0x1C7210; per-file copy of __builtin_delete 0x1C7250 end the file before it | `object/objnodes` |
-| 1D50B0-1D8BC8 | `_Unknown/tu_001D50B0` | static initialiser 0x1D4F80; per-file copy of __builtin_delete 0x1D5058 end the file before it | `_Unknown/tu_001D8BC8` (0x1D8488 shares class tNodeEffect with it) |
+| 1D50B0-1D8BC8 | `_Unknown/tu_001D50B0` | static initialiser 0x1D4F80; per-file copy of __builtin_delete 0x1D5058 end the file before it | `render/particleman` (0x1D8488 shares class tNodeEffect with it) |
 | 1D9BA8-1D9BE0 | `_Unknown/tu_001D9BA8` | static initialiser 0x1D9A68; type info 0x1D9AE8; per-file copy of __builtin_delete 0x1D9B68 end the file before it | - |
 | 1F08D0-1F1520 | `_Unknown/tu_001F08D0` | type info 0x1F0808 (2); per-file copy of __builtin_delete 0x1F0878 end the file before it | - |
 | 1F1520-1F8C98 | `_Unknown/tu_001F1520` | per-file copy of __builtin_delete 0x1F14E0 ends the file before it | `_Unknown/tu_001F8C98` |
@@ -118,7 +118,7 @@ from splat's empty functions and are no evidence of a file.
 | 235FC8-236530 | `_Unknown/tu_00235FC8` | static initialiser 0x235F48 ends the file before it | `_Unknown/tu_00236530` |
 | 236758-238AF0 | `_Unknown/tu_00236758` | none: it starts where the unit before ends | `_Unknown/tu_00236530` |
 | 238DD0-2391C8 | `_Unknown/tu_00238DD0` | none: it starts where the unit before ends | `_Unknown/tu_00238AF0` |
-| 2391C8-239960 | `_Unknown/tu_002391D0` | per-file copy of __builtin_delete 0x239188 ends the file before it | - |
+| 2391C8-239960 | `intersect/bxtree` | per-file copy of __builtin_delete 0x239188 ends the file before it | - |
 | 239960-23B520 | `_Unknown/tu_00239960` | type info 0x2398E0; per-file inline copy 0x239930 end the file before it | `_Unknown/tu_0023B520` |
 | 250420-251390 | `_Unknown/tu_00250428` | static initialiser 0x24FF58; type info 0x250328 (10); per-file copy of __builtin_delete 0x2503C8 end the file before it | - |
 | 251390-251BA0 | `_Unknown/tu_00251390` | static initialiser 0x251238; per-file inline copy 0x2512C0 end the file before it | - |
@@ -135,7 +135,7 @@ from splat's empty functions and are no evidence of a file.
 | 26FE50-270038 | `_Unknown/tu_0026FE50` | type info 0x26FE00 (8); per-file copy of __builtin_delete 0x26FD88 end the file before it | `_Unknown/tu_00270038` |
 | 2714C0-2715C8 | `_Unknown/tu_002714C0` | none: it starts where the unit before ends | `_Unknown/tu_00271238;`; `fe/fe3dstate` |
 | 2B7118-2B71D0 | `_Unknown/tu_002B7118` | type info 0x2B7080; per-file inline copy 0x2B70C0 end the file before it | `_Unknown/tu_002B71D0` |
-| 2B79F8-2B7F58 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `_Unknown/tu_002B7F58` (0x2B7EF0 shares class CString with it) |
+| 2B79F8-2B7F58 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `gamesock/string_` (0x2B7EF0 shares class CString with it) |
 
 ## `bx/appman` divided at 0x17C530
 
@@ -155,14 +155,14 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 115DB8-115E28 | `ai/aiworld` (start) | class or vtable | `cAIWorld`'s functions (0x115DF0 here) lie on both sides and nowhere else | static initialiser 0x115CE8 ends the file before it |
 | 116668-1166F0 | `ai/aiworld` (end) | class or vtable | `cAIWorld`'s functions (0x1166A0 here) lie on both sides and nowhere else | - |
 | 137098-1371E0 | `ai/boarderrender` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
-| 13A758-13A840 | `_Unknown/tu_00138210` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 13A758-13A840 | `ai/computer` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
 | 13A840-13A8E0 | `object/counternode` (start) | class or vtable | `cControllerNode`'s functions (0x13A840 here) lie on both sides and nowhere else | per-file copy of __builtin_delete 0x13A788 and type info of cComputerState 0x13A7C8 end the file before it |
 | 13B748-13B8C0 | `object/counternode` (end) | class or vtable | `cControllerNode`'s functions (0x13B7D8 here) lie on both sides and nowhere else | - |
 | 13B8C0-13BAD8 | `object/scriptnode` (start) | class or vtable | `cScriptNode`'s functions (0x13B8C0 here) lie on both sides and nowhere else | static initialiser 0x13B578; type info 0x13B880 (6); per-file inline copy 0x13B750 end the file before it |
 | 13D5C8-13D6C0 | `object/scriptnode` (end) | class or vtable | `cScriptNode`'s functions (0x13D5D0 here) lie on both sides and nowhere else | - |
 | 1494F8-14AAA0 | `object/railmannode` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: the type info of all 25 classes of `object/railmannode.h`, last declared class first, with their inline copies between (0x149218-0x149EE0), then that of their state classes and the copy of `cReplayRecordHeader`'s (0x14A0C0-0x14AAA0). Compiled as one file, ours writes the same type info | static initialiser 0x149198 ends the functions before it |
 | 14F020-14F608 | `main/lessonman` (end) | class or vtable | `cLoadLessonHandler`'s functions (0x14F4B8 here) lie on both sides and nowhere else | - |
-| 1536C8-1537D0 | `_Unknown/tu_00150E38` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 1536C8-1537D0 | `ai/player` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
 | 155120-1551C0 | `_Unknown/tu_00154688` (end) | class or vtable | `cTrickInfo`'s functions (0x155140 here) lie on both sides and nowhere else | - |
 | 156900-157D58 | `_Unknown/tu_001551C0` (end) | class or vtable | `cAIUnknown5820`'s functions (0x157C50 here) lie on both sides and nowhere else | - |
 | 157D58-157DA0 | `_Unknown/tu_00157DA0` (start) | class or vtable | `tAnimMemBank`'s functions (0x157D58 here) lie on both sides and nowhere else | the initialiser at 0x157CB0 ends the file before it |
@@ -219,7 +219,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 1D3B08-1D3B88 | `main/memcard` (end) | class or vtable | `cMCOverlayManager`'s functions (0x1D3B08 here) lie on both sides and nowhere else | - |
 | 1D3B88-1D3BB0 | `ui/mockupeditor` (start) | class or vtable | `cUnknown1D3BB0`'s functions (0x1D3B88 here) lie on both sides and nowhere else | static initialiser 0x1D39A0; type info 0x1D3B08; per-file copy of __builtin_delete 0x1D3B48 end the file before it |
 | 1D4F80-1D50B0 | `ui/mockupeditor` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser, per-file copy of __builtin_delete | - |
-| 1D9A68-1D9BA8 | `_Unknown/tu_001D8BC8` (end) | class or vtable | `cParticleMan`'s functions (0x1D9AE8 here) lie on both sides and nowhere else | - |
+| 1D9A68-1D9BA8 | `render/particleman` (end) | class or vtable | `cParticleMan`'s functions (0x1D9AE8 here) lie on both sides and nowhere else | - |
 | 1D9BE0-1D9C40 | `render/ps2bezierman` (start) | class or vtable | `cPS2BezierMan`'s functions (0x1D9BE0 here) lie on both sides and nowhere else | static initialiser 0x1D9BA8 ends the file before it |
 | 1DB898-1DB908 | `render/ps2bezierman` (end) | class or vtable | `cPS2BezierMan`'s functions (0x1DB8B8 here) lie on both sides and nowhere else | - |
 | 1EA318-1EA408 | `render/ps2graphicsman` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
@@ -296,7 +296,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 2B6A70-2B6AE0 | `_Unknown/tu_002B69B0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
 | 2B70C0-2B7118 | `_Unknown/tu_002B6AE0` (end) | inline copies | inline copy (the same code at 0x2B79A0) behind the type info of CCommDriver | - |
 | 2B79A0-2B79F8 | `_Unknown/tu_002B71D0` (end) | inline copies | inline copy (the same code at 0x2B70C0) behind the type info of CDeci2CopydataCommDriver | - |
-| 2B9F90-2B9FD8 | `_Unknown/tu_002B7F58` (end) | class or vtable | `C8bitBuffer`'s functions (0x2B9F98 here) lie on both sides and nowhere else | - |
+| 2B9F90-2B9FD8 | `gamesock/string_` (end) | class or vtable | `C8bitBuffer`'s functions (0x2B9F98 here) lie on both sides and nowhere else | - |
 | 2BAB08-2BAB58 | `_Unknown/tu_002B9FD8` (end) | class or vtable | `cPS2VideoPlayer`'s functions (0x2BAB08 here) lie on both sides and nowhere else | - |
 
 ## Parts still separate
@@ -330,7 +330,7 @@ has the class's vtable functions or methods.
 | `_Unknown/unk_00108190` | 108190 | `_Unknown/tu_00108110` |
 | `_Unknown/unk_0010EBC8` | 10EBC8 | `_Unknown/tu_0010C198` |
 | `_Unknown/unk_001370A8` | 1370A8 | `ai/boarderrender` |
-| `_Unknown/unk_0013A768` | 13A768 | `_Unknown/tu_00138210` |
+| `_Unknown/unk_0013A768` | 13A768 | `ai/computer` |
 | `_Unknown/unk_0013B750` | 13B750 | `object/counternode` |
 | `_Unknown/unk_0013B798` | 13B798 | `object/counternode` |
 | `_Unknown/unk_0013B7C0` | 13B7C0 | `object/counternode` |
@@ -339,7 +339,7 @@ has the class's vtable functions or methods.
 | `_Unknown/unk_0014F400` | 14F400 | `main/lessonman` |
 | `_Unknown/unk_0014F458` | 14F458 | `main/lessonman` |
 | `_Unknown/unk_0014F4B0` | 14F4B0 | `main/lessonman` |
-| `_Unknown/unk_001536D8` | 1536D8 | `_Unknown/tu_00150E38` |
+| `_Unknown/unk_001536D8` | 1536D8 | `ai/player` |
 | `_Unknown/unk_00167D98` | 167D98 | `_Unknown/tu_00167208` |
 | `_Unknown/unk_001682D8` | 1682D8 | `_Unknown/tu_00167208` |
 | `_Unknown/unk_001703B8` | 1703B8 | `_Unknown/tu_0016E8F0` |

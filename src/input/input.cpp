@@ -19,7 +19,7 @@ int func_002FD478(const char* a, const char* b, int length);
 INCLUDE_ASM("input/input", func_00179860__6cInputi);
 #ifdef SKIP_ASM
 // Whether the buttons held match the entry exactly.
-int cInput::func_00179860(int index)
+bool cInput::func_00179860(int index)
 {
     return (Pad->Unknown10 & Masks[index]) == Values[index];
 }
@@ -28,7 +28,7 @@ int cInput::func_00179860(int index)
 INCLUDE_ASM("input/input", func_00179890__6cInputi);
 #ifdef SKIP_ASM
 // Whether any of the entry's buttons is held.
-int cInput::func_00179890(int index)
+bool cInput::func_00179890(int index)
 {
     if (Values[index] == -1) {
         return 0;
@@ -40,7 +40,7 @@ int cInput::func_00179890(int index)
 INCLUDE_ASM("input/input", func_001798C8__6cInputi);
 #ifdef SKIP_ASM
 // Like func_00179860, for the buttons that went down since last time.
-int cInput::func_001798C8(int index)
+bool cInput::func_001798C8(int index)
 {
     return (Pad->Unknown10 & ~Pad->Unknown0C & Masks[index]) == Values[index];
 }
@@ -49,7 +49,7 @@ int cInput::func_001798C8(int index)
 INCLUDE_ASM("input/input", func_00179900__6cInputi);
 #ifdef SKIP_ASM
 // Like func_00179890, for the buttons that went down since last time.
-int cInput::func_00179900(int index)
+bool cInput::func_00179900(int index)
 {
     if (Values[index] == -1) {
         return 0;
@@ -433,8 +433,24 @@ int cInputParserUnknown::func_0017A208()
 #endif
 
 INCLUDE_ASM("input/input", func_0017A290__6cInputPUiPiPQ26cInput5tAxis);
+#ifdef SKIP_ASM
+void cInput::func_0017A290(unsigned int* values, int* masks, tAxis* axes)
+{
+    MEM_copy(values, Values, sizeof(Values));
+    MEM_copy(masks, Masks, sizeof(Masks));
+    MEM_copy(axes, Axes, sizeof(Axes));
+}
+#endif
 
 INCLUDE_ASM("input/input", func_0017A2F8__6cInputPUiPiPQ26cInput5tAxis);
+#ifdef SKIP_ASM
+void cInput::func_0017A2F8(unsigned int* values, int* masks, tAxis* axes)
+{
+    MEM_copy(Values, values, sizeof(Values));
+    MEM_copy(Masks, masks, sizeof(Masks));
+    MEM_copy(Axes, axes, sizeof(Axes));
+}
+#endif
 
 INCLUDE_ASM("input/input", func_0017A358__6cInputi);
 #ifdef SKIP_ASM

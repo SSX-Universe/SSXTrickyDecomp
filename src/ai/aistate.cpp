@@ -4,7 +4,7 @@
 #pragma implementation "aimanager.h"
 #endif
 #include "ai/ai.h"
-#include "_Unknown/tu_00150E38.h"
+#include "ai/player.h"
 #include "input/input.h"
 #include "camera/camera.h"
 #include "sound/bxaudio.h"

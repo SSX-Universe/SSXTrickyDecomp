@@ -1,6 +1,7 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
 #include "ai/ai.h"
 #include "ai/airefman.h"
 #include "bx/appman.h"
@@ -147,7 +148,7 @@ void func_002008F8(cObjUnknown346488* obj)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002008F8", func_00201018);
+INCLUDE_ASM("_Unknown/tu_002008F8", _GLOBAL_$I$func_002008F8__FP17cObjUnknown346488);
 
 INCLUDE_ASM("_Unknown/tu_002008F8", func_00201098);
 

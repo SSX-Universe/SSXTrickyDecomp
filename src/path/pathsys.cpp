@@ -1,423 +1,279 @@
 #include "common.h"
+#include "filesys_internal.h"
 #include "path/pathsys.h"
-#include "ai/boarderstate.h"
-#include "math/eamath.h"
-extern tPathEventNode* D_00337EF0[];
-extern int D_00337E70[0x20]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
-
-INCLUDE_ASM("path/pathsys", initPath__5cPathPc);
 #ifdef SKIP_ASM
-// The data starts with a list of extra blocks (type, size, contents), then the counts, the start point and
-// bounds, and the nodes and events.
-int cPath::initPath(char* data)
+#include "realmem.h"
+#endif
+
+INCLUDE_ASM("path/pathsys", loadPaths__8cPathSysPCc);
+#ifdef SKIP_ASM
+// Loads the path file: a version, then blocks of a type (0 the riders' paths, 1 the event paths), a size and the
+// contents.
+void cPathSys::loadPaths(const char* fileName)
 {
-    char* start = data;
-    populateDataWithDefaults();
-    int numBlocks;
-    pathREAD_tInt32(&numBlocks, data);
-    data += 4;
-    for (int i = 0; i < numBlocks; i++) {
-        int type;
-        int size;
-        pathREAD_tInt32(&type, data);
-        data += 4;
-        pathREAD_tInt32(&size, data);
-        data += 4;
-        populateData(data, type, size);
-        data += size;
-    }
+    NumAIPaths = 0;
+    NumTrackPaths = 0;
+    char* data = static_cast<char*>(FILE_loadpack(fileName, 0));
+    Data = data;
     int value;
     pathREAD_tInt32(&value, data);
     data += 4;
-    NumNodes = value;
     pathREAD_tInt32(&value, data);
     data += 4;
-    NumEvents = value;
-    pathREAD_t3Vector(&Start, data);
-    data += sizeof(t3Vector);
-    pathREAD_t3Vector(&MinBound, data);
-    data += sizeof(t3Vector);
-    pathREAD_t3Vector(&MaxBound, data);
-    data += sizeof(t3Vector);
-    Nodes = reinterpret_cast<tPathNode*>(data);
-    for (int i = 0; i < NumNodes; i++) {
-        populateNode(data, &Nodes[i]);
-        data += sizeof(tPathNode);
+    int numBlocks = value;
+    for (int i = 0; i < numBlocks; i++) {
+        pathREAD_tInt32(&value, data);
+        data += 4;
+        int type = value;
+        pathREAD_tInt32(&value, data);
+        data += 4;
+        int size = value;
+        if (type == 0) {
+            loadAIPaths(data);
+        }
+        if (type == 1) {
+            loadTrackPaths(data);
+        }
+        data += size;
     }
-    Events = reinterpret_cast<tPathEventNode*>(data);
-    for (int i = 0; i < NumEvents; i++) {
-        populateEvent(data, &Events[i]);
-        data += sizeof(tPathEventNode);
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", purgePaths__8cPathSys);
+#ifdef SKIP_ASM
+void cPathSys::purgePaths()
+{
+    delete[] AIPaths;
+    AIPaths = 0;
+    delete[] TrackPaths;
+    TrackPaths = 0;
+    delete[] Data;
+    Data = 0;
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", func_00197EF0__8cPathSys);
+#ifdef SKIP_ASM
+cEventPath* cPathSys::func_00197EF0()
+{
+    return Unknown10;
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", func_00197EF8__8cPathSysi);
+#ifdef SKIP_ASM
+cAIPath* cPathSys::func_00197EF8(int index)
+{
+    return StartPaths[index];
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", func_00197F08__8cPathSysRC6t4vectPP7cAIPathi);
+#ifdef SKIP_ASM
+// SSX 3's getNearResetPaths.
+int cPathSys::func_00197F08(const t4vect& position, cAIPath** paths, int count)
+{
+    return func_00197F28(position, paths, count, 1);
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", func_00197F28__8cPathSysRC6t4vectPP7cAIPathii);
+#ifdef SKIP_ASM
+// Fills paths with up to maxPaths AI paths: first those position is within, then the nearest others. With
+// resetOnly, paths that aren't reset paths are left out of the first pass and ranked as taken (SSX 3's
+// getNearAIPaths).
+int cPathSys::func_00197F28(const t4vect& position, cAIPath** paths, int maxPaths, int resetOnly)
+{
+    if (NumAIPaths < maxPaths) {
+        maxPaths = NumAIPaths;
+    }
+    float distances[200];
+    int count = 0;
+    int i;
+    for (i = 0; i < NumAIPaths; i++) {
+        distances[i] = AIPaths[i].getProximity(position);
+        if (resetOnly && !AIPaths[i].IsResetPath) {
+            distances[i] = 1e37f; // taken
+        }
+        if (distances[i] == 0.0f) {
+            distances[i] = 1e37f;
+            paths[count] = &AIPaths[i];
+            count++;
+            if (count == maxPaths) {
+                break;
+            }
+        }
+    }
+    for (; count < maxPaths; count++) {
+        float nearestDistance = distances[0];
+        int nearest = 0;
+        for (i = 1; i < NumAIPaths; i++) {
+            if (distances[i] < nearestDistance) {
+                nearestDistance = distances[i];
+                nearest = i;
+            }
+        }
+        distances[nearest] = 1e37f;
+        paths[count] = &AIPaths[nearest];
+    }
+    return count;
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", func_00198110__8cPathSysRC6t4vectPP10cEventPathi);
+
+INCLUDE_ASM("path/pathsys", func_001982D0__8cPathSysP6t4vectf);
+#ifdef SKIP_ASM
+// The first event path that reaches a distance from the end of the course, with its position there, or 0.
+cEventPath* cPathSys::func_001982D0(t4vect* position, float distance)
+{
+    float left = Unknown10->Unknown38;
+    if (distance > left) {
+        distance = left;
+    }
+    for (int i = 0; i < NumTrackPaths; i++) {
+        left = TrackPaths[i].Unknown38 - distance;
+        if (left < 0.0f || TrackPaths[i].getLength() < left) {
+            continue;
+        }
+        *position = TrackPaths[i].getPathPos(left, 0);
+        return &TrackPaths[i];
+    }
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", loadTrackPaths__8cPathSysPc);
+#ifdef SKIP_ASM
+// Reads the event paths, a count and then each path; returns the bytes used.
+int cPathSys::loadTrackPaths(char* data)
+{
+    char* start = data;
+    int count;
+    pathREAD_tInt32(&count, data);
+    data += 4;
+    NumTrackPaths = count;
+    TrackPaths = new ("EventPaths", 0) cEventPath[count];
+    pathREAD_tInt32(&count, data);
+    data += 4;
+    Unknown10 = &TrackPaths[count];
+    for (int i = 0; i < NumTrackPaths; i++) {
+        data += TrackPaths[i].initPath(data);
     }
     return data - start;
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", populateNode__5cPathPcPQ25cPath9tPathNode);
+INCLUDE_ASM("path/pathsys", loadAIPaths__8cPathSysPc);
 #ifdef SKIP_ASM
-void cPath::populateNode(char* data, tPathNode* node)
+// Reads the riders' paths: a count, the paths the starts use, then each path; returns the bytes used.
+int cPathSys::loadAIPaths(char* data)
 {
-    pathREAD_t3Vector(&node->Dir, data);
-    func_00198750(&node->Len, data + 0xC);
+    char* start = data;
+    int count;
+    pathREAD_tInt32(&count, data);
+    data += 4;
+    NumAIPaths = count;
+    pathREAD_tInt32(&count, data);
+    data += 4;
+    int starts = count;
+    AIPaths = new ("AIPaths", 0) cAIPath[NumAIPaths];
+    for (int i = 0; i < starts; i++) {
+        pathREAD_tInt32(&count, data);
+        data += 4;
+        StartPaths[i] = &AIPaths[count];
+    }
+    for (int i = 0; i < NumAIPaths; i++) {
+        data += AIPaths[i].initPath(data);
+    }
+    return data - start;
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", populateEvent__5cPathPcP14tPathEventNode);
+INCLUDE_ASM("path/pathsys", func_00198688__8cPathSysP10cEventPath);
 #ifdef SKIP_ASM
-// Reads an event: its type's ID, argument, and the stretch of the path it covers.
-void cPath::populateEvent(char* data, tPathEventNode* node)
+// The index of an event path, or -1 (SSX 3's getTrackPathIndex).
+int cPathSys::func_00198688(cEventPath* path)
 {
-    int uid;
-    pathREAD_tInt32(&uid, data);
-    data += 4;
-    node->Type = tPathEventType_0;
-    for (int i = 0; i < 0x20; i++) {
-        if (D_00337E70[i] == uid) {
-            node->Type = static_cast<tPathEventType>(i);
-            break;
+    if (path) {
+        for (int i = 0; i < NumTrackPaths; i++) {
+            if (&TrackPaths[i] == path) {
+                return i;
+            }
         }
     }
-    pathREAD_tInt32(&node->Arg, data);
-    data += 4;
-    func_00198750(&node->ParamStart, data);
-    data += 4;
-    func_00198750(&node->ParamEnd, data);
+    return -1;
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00197250__5cPathRC6t4vectP6t4vectPf);
+INCLUDE_ASM("path/pathsys", func_001986D8__8cPathSysP7cAIPath);
 #ifdef SKIP_ASM
-// SSX 3's intersectPath, always measured in x and y only.
-float cPath::func_00197250(const t4vect& position, t4vect* nearest, float* distance)
+// The index of an AI path, or -1 (SSX 3's getAIPathIndex).
+int cPathSys::func_001986D8(cAIPath* path)
 {
-    t4Vector cur(Start, 1.0f);
-    float bestDistSq = 1e37f;
-    float param = 0.0f;
-    float distSq = 0.0f;
-    float total = 0.0f;
-    for (int i = 0; i < NumNodes; i++) {
-        t4Vector dir(Nodes[i].Dir, 0.0f);
-        float len = Nodes[i].Len;
-        t4Vector diff = static_cast<const t4Vector&>(position) - cur;
-        float along = diff.Vector.X * dir.Vector.X + diff.Vector.Y * dir.Vector.Y;
-        float t = bracket(0.0f, along, len);
-        t4Vector point = cur + t * dir;
-        diff = static_cast<const t4Vector&>(position) - point;
-        float sq = diff.Vector.X * diff.Vector.X + diff.Vector.Y * diff.Vector.Y;
-        if (sq < bestDistSq) {
-            bestDistSq = sq;
-            distSq = sq;
-            param = total + t;
-            *nearest = point;
+    if (path) {
+        for (int i = 0; i < NumAIPaths; i++) {
+            if (&AIPaths[i] == path) {
+                return i;
+            }
         }
-        total += len;
-        cur += len * dir;
     }
-    *distance = EA::Math::fSqrt(distSq);
-    return param;
+    return -1;
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390);
+INCLUDE_ASM("path/pathsys", pathREAD_t3Vector__FP8t3VectorPCc);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
-// As func_00197250, but resumes from the last result when it holds a segment, and stores the segment the nearest
-// point is on back into it. A resumed search stops at the first segment whose nearest point is inside it, or once
-// it is more than 3000 units past where it started.
-float cPath::func_00197478(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last)
+void pathREAD_t3Vector(t3Vector* dest, const char* src)
 {
-    float bestDistSq = 1e37f;
-    float param = 0.0f;
-    float distSq = 0.0f;
-    bool resume = last->Unknown14 >= 0;
-    t4Vector cur;
-    float total;
-    float limit;
-    int i;
-    if (resume) {
-        total = last->Unknown10;
-        i = last->Unknown14;
-        cur = last->Unknown00;
-        limit = total + 3000.0f;
+    if (reinterpret_cast<const char*>(dest) != src) {
+        MEM_copy(dest, src, sizeof(t3Vector));
+    }
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", pathREAD_tInt32__FPiPCc);
+#ifdef SKIP_ASM
+void pathREAD_tInt32(int* dest, const char* src)
+{
+    if (reinterpret_cast<const char*>(dest) != src) {
+        MEM_copy(dest, src, sizeof(int));
+    }
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", func_00198750__FPfPCc);
+#ifdef SKIP_ASM
+void func_00198750(float* dest, const char* src)
+{
+    if (reinterpret_cast<const char*>(dest) != src) {
+        MEM_copy(dest, src, sizeof(float));
+    }
+}
+#endif
+
+INCLUDE_ASM("path/pathsys", _GLOBAL_$I$loadPaths__8cPathSysPCc);
+#ifdef SKIP_ASM
+static const t3Vector D_003CE268 = t3Vector(1.0f, 0.0f, 1.0f);
+static const t3Vector D_003CE258 = t3Vector(0.5f, 0.0f, 0.5f);
+static const t3Vector D_003CE248 = t3Vector(0.0f, 0.0f, 1.0f);
+static const t3Vector D_003CE238 = t3Vector(0.0f, 0.0f, 0.5f);
+#endif
+
+INCLUDE_ASM("path/pathsys", func_001987D0__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete.
+void func_001987D0(void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
     } else {
-        i = 0;
-        total = 0.0f;
-        limit = 1e37f;
-        cur = t4Vector(Start, 1.0f);
-    }
-    for (; i < NumNodes; i++) {
-        t4Vector dir(Nodes[i].Dir, 0.0f);
-        float len = Nodes[i].Len;
-        t4Vector diff = static_cast<const t4Vector&>(position) - cur;
-        float along = diff.Vector.X * dir.Vector.X + diff.Vector.Y * dir.Vector.Y;
-        float t = bracket(0.0f, along, len);
-        t4Vector point = cur + t * dir;
-        diff = static_cast<const t4Vector&>(position) - point;
-        float sq = diff.Vector.X * diff.Vector.X + diff.Vector.Y * diff.Vector.Y;
-        if (sq < bestDistSq) {
-            bestDistSq = sq;
-            distSq = sq;
-            param = total + t;
-            *nearest = point;
-            last->Unknown00 = cur;
-            last->Unknown10 = total;
-            last->Unknown14 = i;
-            if (resume && t == along) {
-                break;
-            }
-        }
-        if (total > limit) {
-            break;
-        }
-        total += len;
-        cur += len * dir;
-    }
-    *distance = EA::Math::fSqrt(distSq);
-    return param;
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", func_00197738__5cPathf);
-#ifdef SKIP_ASM
-// The direction of the segment that holds the distance (SSX 3's getPathHeading).
-t4Vector cPath::func_00197738(float distance)
-{
-    for (int i = 0;; i++) {
-        tPathNode* node = &Nodes[i];
-        if (i == NumNodes - 1 || distance <= node->Len) {
-            return t4Vector(node->Dir, 0.0f);
-        }
-        distance -= node->Len;
+        REAL__MEM_free(block);
     }
 }
 #endif
-
-INCLUDE_ASM("path/pathsys", func_001977A0__5cPathii);
-#ifdef SKIP_ASM
-// The first event of a type with an argument, or 0.
-tPathEventNode* cPath::func_001977A0(int type, int arg)
-{
-    tPathEventNode* event = Events;
-    for (int i = 0; i < NumEvents; i++, event++) {
-        if (event->Type == type && event->Arg == arg) {
-            return event;
-        }
-    }
-    return 0;
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", func_001977F0__5cPathi);
-#ifdef SKIP_ASM
-// The first event of a type, or 0.
-tPathEventNode* cPath::func_001977F0(int type)
-{
-    tPathEventNode* event = Events;
-    for (int i = 0; i < NumEvents; i++, event++) {
-        if (event->Type == type) {
-            return event;
-        }
-    }
-    return 0;
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", getProximity__C5cPathRC6t4vect);
-#ifdef SKIP_ASM
-float cPath::getProximity(const t4vect& position) const
-{
-    float dx = 0.0f;
-    float dy = 0.0f;
-    float dz = 0.0f;
-    if (position.Vector.X < MinBound.Vector.X) {
-        dx = MinBound.Vector.X - position.Vector.X;
-    } else if (position.Vector.X > MaxBound.Vector.X) {
-        dx = position.Vector.X - MaxBound.Vector.X;
-    }
-    const t3Vector& lo = MinBound;
-    if (position.Vector.Y < lo.Vector.Y) {
-        dy = lo.Vector.Y - position.Vector.Y;
-    } else if (position.Vector.Y > MaxBound.Vector.Y) {
-        dy = position.Vector.Y - MaxBound.Vector.Y;
-    }
-    if (position.Vector.Z < lo.Vector.Z) {
-        dz = lo.Vector.Z - position.Vector.Z;
-    } else if (position.Vector.Z > MaxBound.Vector.Z) {
-        dz = position.Vector.Z - MaxBound.Vector.Z;
-    }
-    if (dx > dy) {
-        if (dx < dz) {
-            return dz;
-        }
-        return dx;
-    }
-    if (dy < dz) {
-        return dz;
-    }
-    return dy;
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", getEventsInRange__5cPathffPPP14tPathEventNodePii);
-#ifdef SKIP_ASM
-int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeMask, int index)
-{
-    if (h < l) {
-        return 0;
-    }
-    *list = &D_00337EF0[index];
-    int n = 0;
-    for (int i = 0; i < NumEvents; i++) {
-        if (h < Events[i].ParamStart || Events[i].ParamEnd < l) {
-            continue;
-        }
-        if (l < Events[i].ParamStart || h < Events[i].ParamEnd) {
-            *typeMask |= 1 << Events[i].Type;
-        }
-        (*list)[n++] = &Events[i];
-    }
-    *list = D_00337EF0;
-    return n;
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", getPathPos__C5cPathfPb);
-#ifdef SKIP_ASM
-t4Vector cPath::getPathPos(float distance, bool* onPath) const
-{
-    t4Vector pos(Start, 1.0f);
-    if (onPath) {
-        *onPath = true;
-    }
-    for (int i = 0;; i++) {
-        const tPathNode* node = &Nodes[i];
-        if (i == NumNodes) {
-            if (onPath) {
-                *onPath = false;
-            }
-            return pos;
-        }
-        float len = node->Len;
-        if (distance < len) {
-            return pos + distance * t4Vector(node->Dir, 0.0f);
-        }
-        distance -= len;
-        pos += len * t4Vector(node->Dir, 0.0f);
-    }
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", getLength__C5cPath);
-#ifdef SKIP_ASM
-float cPath::getLength() const
-{
-    float len = 0.0f;
-    int i = 0;
-    if (NumNodes > 0) {
-        do {
-            len += Nodes[i].Len;
-            i++;
-        } while (i < NumNodes);
-    }
-    return len;
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", isForkInPath__5cPathff);
-#ifdef SKIP_ASM
-bool cPath::isForkInPath(float l, float h)
-{
-    for (int i = 0; i < NumEvents; i++) {
-        if (!(h < Events[i].ParamStart) && !(Events[i].ParamEnd < l)) {
-            if (Events[i].Type == 0x1F) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", isPathInBox__C5cPathRC8t3VectorT1);
-#ifdef SKIP_ASM
-bool cPath::isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const
-{
-    const t3Vector& lo = MinBound;
-    if (boxMax.Vector.X < lo.Vector.X) {
-        return false;
-    }
-    if (boxMax.Vector.Y < lo.Vector.Y) {
-        return false;
-    }
-    const t3Vector& hi = MaxBound;
-    if (hi.Vector.X < boxMin.Vector.X) {
-        return false;
-    }
-    if (boxMin.Vector.Y > hi.Vector.Y) {
-        return false;
-    }
-    return true;
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", _GLOBAL_$I$initPath__5cPathPc);
-#ifdef SKIP_ASM
-static const t3Vector D_003CE228 = t3Vector(1.0f, 0.0f, 1.0f);
-static const t3Vector D_003CE218 = t3Vector(0.5f, 0.0f, 0.5f);
-static const t3Vector D_003CE208 = t3Vector(0.0f, 0.0f, 1.0f);
-static const t3Vector D_003CE1F8 = t3Vector(0.0f, 0.0f, 0.5f);
-#endif
-
-void cPath::populateData(char* p, int id, int size)
-{
-}
-
-void cPath::populateDataWithDefaults()
-{
-}
-
-INCLUDE_ASM("path/pathsys", getNumEvents__C5cPath);
-#ifdef SKIP_ASM
-int cPath::getNumEvents() const
-{
-    return NumEvents;
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", getAllEvents__5cPath);
-#ifdef SKIP_ASM
-tPathEventNode* cPath::getAllEvents()
-{
-    return Events;
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", getStart__C5cPath);
-#ifdef SKIP_ASM
-t4Vector cPath::getStart() const
-{
-    return t4Vector(Start, 1.0f);
-}
-#endif
-
-INCLUDE_ASM("path/pathsys", __tf5cPath);
-
-INCLUDE_ASM("path/pathsys", func_00197D70__FRC8t4Vectorf);
-#ifdef SKIP_ASM
-// The same code as the inline operator* in math/vector.h.
-t4Vector func_00197D70(const t4Vector& a, float scale)
-{
-    return a * scale;
-}
-#endif
-
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
-// The ID of each event type in the path data (SSX 3's kEventTypeToUID).
-int D_00337E70[0x20] = {
-    -1, 0, 1, 2, 3, 4, 5, 6,
-    7, 8, 9, 10, 11, 12, 13, 14,
-    15, 16, 17, 18, 19, 20, 21, 22,
-    23, 100, 101, 102, 103, 104, 105, 300
-};
-tPathEventNode* D_00337EF0[50] = { 0 };

@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
 #include "_Unknown/tu_00257DC0.h"
 #include "ai/ai.h"
 #include "camera/camera.h"
@@ -297,6 +298,6 @@ void tCamData::func_001703B8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016E8F0", func_001703C0);
+INCLUDE_ASM("_Unknown/tu_0016E8F0", _GLOBAL_$I$func_0016E8F0__8tCamDataff);
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_00170440);

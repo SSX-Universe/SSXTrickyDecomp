@@ -1,5 +1,5 @@
-#ifndef UNKNOWN_TU_002B7F58_H
-#define UNKNOWN_TU_002B7F58_H
+#ifndef GAMESOCK_STRING__H
+#define GAMESOCK_STRING__H
 
 // The gamesock library's strings (its string_.cpp).
 class C8bitBuffer;
@@ -92,4 +92,4 @@ public:
     /* 0x00 */ char* Data;
 };
 
-#endif /* UNKNOWN_TU_002B7F58_H */
+#endif /* GAMESOCK_STRING__H */

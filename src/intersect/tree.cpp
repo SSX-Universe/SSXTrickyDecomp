@@ -4,6 +4,8 @@
 #pragma implementation "tree.h"
 #include "intersect/tree.h"
 #include "math/eamath.h"
+#include "math/vector.h"
+#include "math/vu0micro.h"
 #include "realmem.h"
 #include "ssort.h"
 
@@ -15,7 +17,7 @@ bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector&
 extern const t4Vector gSphTreeAlignAxis[8];
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", func_00239960__FPUcT0ii);
+INCLUDE_ASM("intersect/tree", func_00239960__FPUcT0ii);
 #ifdef SKIP_ASM
 // Run-length encodes len bytes of in into out: sphTreeUnRLE's counterpart, which nothing calls. Literal blocks are a
 // count byte -n and n bytes, runs of at least max(2, minRun) bytes are n - 1 and the byte, both at most 0x7F long; a 0
@@ -78,7 +80,7 @@ int func_00239960(unsigned char* start, unsigned char* in, int len, int minRun)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", sphTreeUnRLE__FPUcT0);
+INCLUDE_ASM("intersect/tree", sphTreeUnRLE__FPUcT0);
 #ifdef SKIP_ASM
 int sphTreeUnRLE(unsigned char* dest, unsigned char* src)
 {
@@ -107,7 +109,7 @@ int sphTreeUnRLE(unsigned char* dest, unsigned char* src)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", __10SphereTree);
+INCLUDE_ASM("intersect/tree", __10SphereTree);
 #ifdef SKIP_ASM
 SphereTree::SphereTree()
 {
@@ -119,14 +121,14 @@ SphereTree::SphereTree()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", _$_10SphereTree);
+INCLUDE_ASM("intersect/tree", _$_10SphereTree);
 #ifdef SKIP_ASM
 SphereTree::~SphereTree()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", GetRadius__C10SphereTree);
+INCLUDE_ASM("intersect/tree", GetRadius__C10SphereTree);
 #ifdef SKIP_ASM
 // The root sphere's radius.
 float SphereTree::GetRadius() const
@@ -137,7 +139,7 @@ float SphereTree::GetRadius() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", AddOffset__10SphereTreeRC8t4Vector);
+INCLUDE_ASM("intersect/tree", AddOffset__10SphereTreeRC8t4Vector);
 #ifdef SKIP_ASM
 // Puts the centre at the root centre plus the offset.
 void SphereTree::AddOffset(const t4Vector& offset)
@@ -147,7 +149,7 @@ void SphereTree::AddOffset(const t4Vector& offset)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", func_00239D18__10SphereTreeRC8t4Vector);
+INCLUDE_ASM("intersect/tree", func_00239D18__10SphereTreeRC8t4Vector);
 #ifdef SKIP_ASM
 void SphereTree::func_00239D18(const t4Vector& offset)
 {
@@ -156,7 +158,7 @@ void SphereTree::func_00239D18(const t4Vector& offset)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", func_00239D60__10SphereTreeRC8t4Matrix);
+INCLUDE_ASM("intersect/tree", func_00239D60__10SphereTreeRC8t4Matrix);
 #ifdef SKIP_ASM
 // Like TransformRel, but from the starting axes and the root centre.
 void SphereTree::func_00239D60(const t4Matrix& matrix)
@@ -173,7 +175,7 @@ void SphereTree::func_00239D60(const t4Matrix& matrix)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", TransformRel__10SphereTreeRC8t4Matrix);
+INCLUDE_ASM("intersect/tree", TransformRel__10SphereTreeRC8t4Matrix);
 #ifdef SKIP_ASM
 // Rotates the first four axes by the matrix, mirrors them into the other four, then moves the centre.
 void SphereTree::TransformRel(const t4Matrix& matrix)
@@ -190,7 +192,7 @@ void SphereTree::TransformRel(const t4Matrix& matrix)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", IsSphereCollision__10SphereTreeRC8t4VectorfR8t4VectorT3);
+INCLUDE_ASM("intersect/tree", IsSphereCollision__10SphereTreeRC8t4VectorfR8t4VectorT3);
 #ifdef SKIP_ASM
 bool SphereTree::IsSphereCollision(const t4Vector& center, float radius, t4Vector& hitPos, t4Vector& hitNorm)
 {
@@ -201,7 +203,7 @@ bool SphereTree::IsSphereCollision(const t4Vector& center, float radius, t4Vecto
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", IsBoxCollision__10SphereTreeRC8t3VectorT1R8t4VectorT3);
+INCLUDE_ASM("intersect/tree", IsBoxCollision__10SphereTreeRC8t3VectorT1R8t4VectorT3);
 #ifdef SKIP_ASM
 bool SphereTree::IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, t4Vector& hitPos, t4Vector& hitNorm)
 {
@@ -212,7 +214,7 @@ bool SphereTree::IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, 
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", IsPlaneCollision__10SphereTreeRC8t4VectorR8t4VectorT2);
+INCLUDE_ASM("intersect/tree", IsPlaneCollision__10SphereTreeRC8t4VectorR8t4VectorT2);
 #ifdef SKIP_ASM
 bool SphereTree::IsPlaneCollision(const t4Vector& plane, t4Vector& hitPos, t4Vector& hitNorm)
 {
@@ -226,7 +228,7 @@ bool SphereTree::IsPlaneCollision(const t4Vector& plane, t4Vector& hitPos, t4Vec
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", IsTriCollision__10SphereTreeRC8t4VectorT1T1T1R8t4VectorT5);
+INCLUDE_ASM("intersect/tree", IsTriCollision__10SphereTreeRC8t4VectorT1T1T1R8t4VectorT5);
 #ifdef SKIP_ASM
 bool SphereTree::IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
                                 t4Vector& hitPos, t4Vector& hitNorm)
@@ -241,7 +243,7 @@ bool SphereTree::IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Ve
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", IsTreeCollision__10SphereTreeR10SphereTreeR8t4VectorT2);
+INCLUDE_ASM("intersect/tree", IsTreeCollision__10SphereTreeR10SphereTreeR8t4VectorT2);
 #ifdef SKIP_ASM
 bool SphereTree::IsTreeCollision(SphereTree& other, t4Vector& hitPos, t4Vector& hitNorm)
 {
@@ -257,7 +259,7 @@ bool SphereTree::IsTreeCollision(SphereTree& other, t4Vector& hitPos, t4Vector& 
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", isTreeCollision__C10SphereTreeRC10SphereTreeRC8t4VectoriiR8t4VectorT5);
+INCLUDE_ASM("intersect/tree", isTreeCollision__C10SphereTreeRC10SphereTreeRC8t4VectoriiR8t4VectorT5);
 #ifdef SKIP_ASM
 // Walks this tree's nodes, testing each child sphere against the other tree.
 bool SphereTree::isTreeCollision(const SphereTree& other, const t4Vector& nodeCenter, int level, int node,
@@ -285,7 +287,7 @@ bool SphereTree::isTreeCollision(const SphereTree& other, const t4Vector& nodeCe
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", isSphereCollision__C10SphereTreeRC8t4VectorfT1iiR8t4VectorT6);
+INCLUDE_ASM("intersect/tree", isSphereCollision__C10SphereTreeRC8t4VectorfT1iiR8t4VectorT6);
 #ifdef SKIP_ASM
 // Tests the sphere against this node. A leaf in contact sets hitPos to the overlap vector and hitNorm to the
 // contact point (PSP names overlap and loc).
@@ -321,7 +323,7 @@ bool SphereTree::isSphereCollision(const t4Vector& center, float radius, const t
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", isBoxCollision__C10SphereTreeRC8t3VectorT1RC8t4VectoriiR8t4VectorT6);
+INCLUDE_ASM("intersect/tree", isBoxCollision__C10SphereTreeRC8t3VectorT1RC8t4VectoriiR8t4VectorT6);
 #ifdef SKIP_ASM
 bool SphereTree::isBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& nodeCenter, int level,
                                 int node, t4Vector& hitPos, t4Vector& hitNorm) const
@@ -352,7 +354,7 @@ bool SphereTree::isBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, 
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", checkPlaneCollision__10SphereTreeRC8t4VectorT1iiR8t4VectorT5);
+INCLUDE_ASM("intersect/tree", checkPlaneCollision__10SphereTreeRC8t4VectorT1iiR8t4VectorT5);
 #ifdef SKIP_ASM
 void SphereTree::checkPlaneCollision(const t4Vector& plane, const t4Vector& nodeCenter, int level, int node,
                                      t4Vector& hitPos, t4Vector& hitNorm)
@@ -386,7 +388,7 @@ void SphereTree::checkPlaneCollision(const t4Vector& plane, const t4Vector& node
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", checkTriCollision__10SphereTreeRC8t4VectorT1T1T1T1iiR8t4VectorT8);
+INCLUDE_ASM("intersect/tree", checkTriCollision__10SphereTreeRC8t4VectorT1T1T1T1iiR8t4VectorT8);
 #ifdef SKIP_ASM
 // Does the ray from the sphere's offset v (squared length vv) along dir pass within sqrt(rr) of the sphere's centre,
 // inside the segment's length? An out-of-line function in the PSP build; inlined here.
@@ -475,7 +477,7 @@ void SphereTree::checkTriCollision(const t4Vector& a, const t4Vector& b, const t
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", populateSortAxis__10SphereTreeRC8t4Vector);
+INCLUDE_ASM("intersect/tree", populateSortAxis__10SphereTreeRC8t4Vector);
 #ifdef SKIP_ASM
 // Orders the eight axes by how far they point against the direction.
 void SphereTree::populateSortAxis(const t4Vector& direction)
@@ -493,19 +495,140 @@ void SphereTree::populateSortAxis(const t4Vector& direction)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00239960", isSphereInsideTri__C10SphereTreeRC8t4VectorT1T1T1f);
+INCLUDE_ASM("intersect/tree", isSphereInsideTri__C10SphereTreeRC8t4VectorT1T1T1f);
 
-INCLUDE_ASM("_Unknown/tu_00239960", GetCenter__C10SphereTree);
+INCLUDE_ASM("intersect/tree", GetCenter__C10SphereTree);
 
-INCLUDE_ASM("_Unknown/tu_00239960", GetInvMomentOfInertia__C10SphereTree);
+INCLUDE_ASM("intersect/tree", GetInvMomentOfInertia__C10SphereTree);
 
-INCLUDE_ASM("_Unknown/tu_00239960", GetMomentOfInertia__C10SphereTree);
+INCLUDE_ASM("intersect/tree", GetMomentOfInertia__C10SphereTree);
 
-INCLUDE_ASM("_Unknown/tu_00239960", GetCenterOfMass__C10SphereTree);
+INCLUDE_ASM("intersect/tree", GetCenterOfMass__C10SphereTree);
 
-INCLUDE_RODATA("_Unknown/tu_00239960", _vt$10SphereTree);
+INCLUDE_RODATA("intersect/tree", _vt$10SphereTree);
 
-INCLUDE_ASM("_Unknown/tu_00239960", __tf10SphereTree);
+INCLUDE_ASM("intersect/tree", __tf10SphereTree);
 
-INCLUDE_RODATA("_Unknown/tu_00239960", D_003A40D8);
+INCLUDE_RODATA("intersect/tree", D_003A40D8);
 
+INCLUDE_ASM("intersect/tree", _$_18SphereTreeBufCache);
+#ifdef SKIP_ASM
+SphereTreeBufCache::~SphereTreeBufCache()
+{
+}
+#endif
+
+INCLUDE_ASM("intersect/tree", __tf18SphereTreeBufCache);
+
+INCLUDE_RODATA("intersect/tree", D_003A40F8);
+
+INCLUDE_ASM("intersect/tree", func_0023B588);
+
+INCLUDE_ASM("intersect/tree", func_0023B5B8);
+
+INCLUDE_ASM("intersect/tree", func_0023B5F8__FRC8t3VectorT0T0T0f);
+#ifdef SKIP_ASM
+bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
+
+// gIsPointInsideTri for t3Vectors.
+bool func_0023B5F8(const t3Vector& a, const t3Vector& b, const t3Vector& c, const t3Vector& d, float epsilon)
+{
+    return gIsPointInsideTri(t4Vector(a.Vector.X, a.Vector.Y, a.Vector.Z, 1.0f),
+                         t4Vector(b.Vector.X, b.Vector.Y, b.Vector.Z, 1.0f),
+                         t4Vector(c.Vector.X, c.Vector.Y, c.Vector.Z, 1.0f),
+                         t4Vector(d.Vector.X, d.Vector.Y, d.Vector.Z, 1.0f), epsilon);
+}
+#endif
+
+INCLUDE_ASM("intersect/tree", gIsPointInsideTri__FRC8t4VectorT0T0T0f);
+#ifdef SKIP_ASM
+// Whether point lies inside the triangle a, b, c. epsilon isn't passed on to the micro code.
+bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon)
+{
+    return vu0Micro570(a, b, c, point) != 0;
+}
+#endif
+
+INCLUDE_ASM("intersect/tree", gIsBoxSphereInt__FRC8t3VectorT0RC8t4VectorfR8t4VectorT4Rf);
+#ifdef SKIP_ASM
+// Whether a sphere touches a box from the inside of one of its slabs: for each axis on which the centre lies within the
+// box's other two extents, takes the nearer face the sphere reaches. Returns the point on that face, its outward normal
+// and the depth (SSX 3 name and parameters).
+bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,
+                     t4Vector& inorm, float& param)
+{
+    const float kBoxSphereInfinity = 1e30f;
+    float minP;
+    float maxP;
+    param = kBoxSphereInfinity;
+    if (cen.Vector.Y >= bMin.Vector.Y && cen.Vector.Y <= bMax.Vector.Y &&
+        cen.Vector.Z >= bMin.Vector.Z && cen.Vector.Z <= bMax.Vector.Z) {
+        minP = cen.Vector.X - bMin.Vector.X + rad;
+        maxP = bMax.Vector.X - cen.Vector.X + rad;
+        if (minP >= 0.0f && maxP >= 0.0f) {
+            if (minP < param) {
+                ipos = cen;
+                ipos.Vector.X = bMin.Vector.X;
+                param = minP;
+                inorm = t4Vector(-1.0f, 0.0f, 0.0f, 0.0f);
+            }
+            if (maxP < param) {
+                ipos = cen;
+                ipos.Vector.X = bMax.Vector.X;
+                param = maxP;
+                inorm = t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
+            }
+        }
+    }
+    if (cen.Vector.X >= bMin.Vector.X && cen.Vector.X <= bMax.Vector.X &&
+        cen.Vector.Z >= bMin.Vector.Z && cen.Vector.Z <= bMax.Vector.Z) {
+        minP = cen.Vector.Y - bMin.Vector.Y + rad;
+        maxP = bMax.Vector.Y - cen.Vector.Y + rad;
+        if (minP >= 0.0f && maxP >= 0.0f) {
+            if (minP < param) {
+                ipos = cen;
+                ipos.Vector.Y = bMin.Vector.Y;
+                param = minP;
+                inorm = t4Vector(0.0f, -1.0f, 0.0f, 0.0f);
+            }
+            if (maxP < param) {
+                ipos = cen;
+                ipos.Vector.Y = bMax.Vector.Y;
+                param = maxP;
+                inorm = t4Vector(0.0f, 1.0f, 0.0f, 0.0f);
+            }
+        }
+    }
+    if (cen.Vector.Y >= bMin.Vector.Y && cen.Vector.Y <= bMax.Vector.Y &&
+        cen.Vector.X >= bMin.Vector.X && cen.Vector.X <= bMax.Vector.X) {
+        minP = cen.Vector.Z - bMin.Vector.Z + rad;
+        maxP = bMax.Vector.Z - cen.Vector.Z + rad;
+        if (minP >= 0.0f && maxP >= 0.0f) {
+            if (minP < param) {
+                ipos = cen;
+                ipos.Vector.Z = bMin.Vector.Z;
+                param = minP;
+                inorm = t4Vector(0.0f, 0.0f, -1.0f, 0.0f);
+            }
+            if (maxP < param) {
+                ipos = cen;
+                ipos.Vector.Z = bMax.Vector.Z;
+                param = maxP;
+                inorm = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
+            }
+        }
+    }
+    return param != kBoxSphereInfinity;
+}
+#endif
+
+INCLUDE_ASM("intersect/tree", _GLOBAL_$I$func_00239960__FPUcT0ii);
+#ifdef SKIP_ASM
+// The eight corners of a cube.
+const t4Vector gSphTreeAlignAxis[8] = {
+    t4Vector(-1.0f, -1.0f, -1.0f, 0.0f), t4Vector(-1.0f, -1.0f, 1.0f, 0.0f),
+    t4Vector(-1.0f, 1.0f, -1.0f, 0.0f), t4Vector(-1.0f, 1.0f, 1.0f, 0.0f),
+    t4Vector(1.0f, -1.0f, -1.0f, 0.0f), t4Vector(1.0f, -1.0f, 1.0f, 0.0f),
+    t4Vector(1.0f, 1.0f, -1.0f, 0.0f), t4Vector(1.0f, 1.0f, 1.0f, 0.0f),
+};
+#endif

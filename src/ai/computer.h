@@ -1,6 +1,6 @@
 // Descriptive file name (the real one isn't known).
-#ifndef UNKNOWN_TU_00138210_H
-#define UNKNOWN_TU_00138210_H
+#ifndef AI_COMPUTER_H
+#define AI_COMPUTER_H
 
 #include "ai/boarderhandler.h"
 #include "replay/recordheader.h"
@@ -89,7 +89,7 @@ public:
     void func_00138B60(tComputerInput* input);
     void func_00138BB8(tComputerInput* input);
     void func_00138D60(tComputerInput* input);
-    // The handlers of D_0031D318 (SSX 3 names), in _Unknown/tu_001371E0.
+    // The handlers of D_0031D318 (SSX 3 names), in ai/cmpturn.
     void followPathCruise(tComputerInput* input);
     void jumpSetupCruise(tComputerInput* input);
     void attackTargetCruise(tComputerInput* input);
@@ -126,4 +126,4 @@ inline void cComputer::func_0013A5A0(int index)
     HandlerIndex = index;
 }
 
-#endif /* UNKNOWN_TU_00138210_H */
+#endif /* AI_COMPUTER_H */

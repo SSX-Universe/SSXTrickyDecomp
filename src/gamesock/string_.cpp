@@ -6,10 +6,10 @@
 
 int func_002FD260(const char* text);
 
-#include "_Unknown/tu_002B7F58.h"
+#include "gamesock/string_.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __7CStringPCc);
+INCLUDE_ASM("gamesock/string_", __7CStringPCc);
 #ifdef SKIP_ASM
 CString::CString(const char* text)
 {
@@ -30,7 +30,7 @@ CString::CString(const char* text)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", __7CStringRC7CString);
 #ifdef SKIP_ASM
 CString::CString(const CString& other)
 {
@@ -45,7 +45,7 @@ CString::CString(const CString& other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __7CStringPCcUi);
+INCLUDE_ASM("gamesock/string_", __7CStringPCcUi);
 #ifdef SKIP_ASM
 CString::CString(const char* text, unsigned int size)
 {
@@ -62,13 +62,13 @@ CString::CString(const char* text, unsigned int size)
 }
 #endif
 
-INCLUDE_RODATA("_Unknown/tu_002B7F58", D_003B8B58);
+INCLUDE_RODATA("gamesock/string_", D_003B8B58);
 
-INCLUDE_RODATA("_Unknown/tu_002B7F58", D_003B8B88);
+INCLUDE_RODATA("gamesock/string_", D_003B8B88);
 
-INCLUDE_RODATA("_Unknown/tu_002B7F58", D_003B8B98);
+INCLUDE_RODATA("gamesock/string_", D_003B8B98);
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __7CStringPCUsUi);
+INCLUDE_ASM("gamesock/string_", __7CStringPCUsUi);
 #ifdef SKIP_ASM
 CString::CString(const unsigned short* text, unsigned int size)
 {
@@ -83,7 +83,7 @@ CString::CString(const unsigned short* text, unsigned int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __7CStringi);
+INCLUDE_ASM("gamesock/string_", __7CStringi);
 #ifdef SKIP_ASM
 CString::CString(int value)
 {
@@ -96,7 +96,7 @@ CString::CString(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", _$_7CString);
+INCLUDE_ASM("gamesock/string_", _$_7CString);
 #ifdef SKIP_ASM
 CString::~CString()
 {
@@ -104,7 +104,7 @@ CString::~CString()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __as__7CStringc);
+INCLUDE_ASM("gamesock/string_", __as__7CStringc);
 #ifdef SKIP_ASM
 CString& CString::operator=(char value)
 {
@@ -114,7 +114,7 @@ CString& CString::operator=(char value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __as__7CStringPCc);
+INCLUDE_ASM("gamesock/string_", __as__7CStringPCc);
 #ifdef SKIP_ASM
 CString& CString::operator=(const char* text)
 {
@@ -130,7 +130,7 @@ CString& CString::operator=(const char* text)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __as__7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", __as__7CStringRC7CString);
 #ifdef SKIP_ASM
 CString& CString::operator=(const CString& other)
 {
@@ -145,7 +145,7 @@ CString& CString::operator=(const CString& other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B83D0__C7CString);
+INCLUDE_ASM("gamesock/string_", func_002B83D0__C7CString);
 #ifdef SKIP_ASM
 unsigned short* CString::func_002B83D0() const
 {
@@ -156,7 +156,7 @@ unsigned short* CString::func_002B83D0() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8418__C7CStringPcUi);
+INCLUDE_ASM("gamesock/string_", func_002B8418__C7CStringPcUi);
 #ifdef SKIP_ASM
 void CString::func_002B8418(char* out, unsigned int size) const
 {
@@ -168,7 +168,7 @@ void CString::func_002B8418(char* out, unsigned int size) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B84B0__C7CString);
+INCLUDE_ASM("gamesock/string_", func_002B84B0__C7CString);
 #ifdef SKIP_ASM
 // Returns the text in a new 8-bit buffer.
 C8bitBuffer* CString::func_002B84B0() const
@@ -184,7 +184,7 @@ C8bitBuffer* CString::func_002B84B0() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8578__7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", func_002B8578__7CStringRC7CString);
 #ifdef SKIP_ASM
 // Appends another string.
 CString& CString::func_002B8578(const CString& other)
@@ -199,7 +199,7 @@ CString& CString::func_002B8578(const CString& other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B85F8__7CStringc);
+INCLUDE_ASM("gamesock/string_", func_002B85F8__7CStringc);
 #ifdef SKIP_ASM
 // Appends one character.
 CString& CString::func_002B85F8(char value)
@@ -211,7 +211,7 @@ CString& CString::func_002B85F8(char value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8658__7CStringPCc);
+INCLUDE_ASM("gamesock/string_", func_002B8658__7CStringPCc);
 #ifdef SKIP_ASM
 // Appends 8-bit text.
 CString& CString::func_002B8658(const char* text)
@@ -228,7 +228,7 @@ CString& CString::func_002B8658(const char* text)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __eq__C7CStringc);
+INCLUDE_ASM("gamesock/string_", __eq__C7CStringc);
 #ifdef SKIP_ASM
 bool CString::operator==(char value) const
 {
@@ -239,7 +239,7 @@ bool CString::operator==(char value) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __eq__C7CStringPCc);
+INCLUDE_ASM("gamesock/string_", __eq__C7CStringPCc);
 #ifdef SKIP_ASM
 bool CString::operator==(const char* text) const
 {
@@ -262,7 +262,7 @@ bool CString::operator==(const char* text) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __ne__C7CStringc);
+INCLUDE_ASM("gamesock/string_", __ne__C7CStringc);
 #ifdef SKIP_ASM
 bool CString::operator!=(char value) const
 {
@@ -270,7 +270,7 @@ bool CString::operator!=(char value) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __ne__C7CStringPCc);
+INCLUDE_ASM("gamesock/string_", __ne__C7CStringPCc);
 #ifdef SKIP_ASM
 bool CString::operator!=(const char* value) const
 {
@@ -278,7 +278,7 @@ bool CString::operator!=(const char* value) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __ne__C7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", __ne__C7CStringRC7CString);
 #ifdef SKIP_ASM
 bool CString::operator!=(const CString& value) const
 {
@@ -286,7 +286,7 @@ bool CString::operator!=(const CString& value) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __eq__C7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", __eq__C7CStringRC7CString);
 #ifdef SKIP_ASM
 bool CString::operator==(const CString& other) const
 {
@@ -301,7 +301,7 @@ bool CString::operator==(const CString& other) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8948__C7CString);
+INCLUDE_ASM("gamesock/string_", func_002B8948__C7CString);
 #ifdef SKIP_ASM
 unsigned int CString::func_002B8948() const
 {
@@ -309,7 +309,7 @@ unsigned int CString::func_002B8948() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8950__7CStringUi);
+INCLUDE_ASM("gamesock/string_", func_002B8950__7CStringUi);
 #ifdef SKIP_ASM
 void CString::func_002B8950(unsigned int size)
 {
@@ -324,7 +324,7 @@ void CString::func_002B8950(unsigned int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", Valid__C7CString);
+INCLUDE_ASM("gamesock/string_", Valid__C7CString);
 #ifdef SKIP_ASM
 bool CString::Valid() const
 {
@@ -332,7 +332,7 @@ bool CString::Valid() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B89D0__7CString);
+INCLUDE_ASM("gamesock/string_", func_002B89D0__7CString);
 #ifdef SKIP_ASM
 void CString::func_002B89D0()
 {
@@ -344,7 +344,7 @@ void CString::func_002B89D0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", Length__C7CString);
+INCLUDE_ASM("gamesock/string_", Length__C7CString);
 #ifdef SKIP_ASM
 unsigned int CString::Length() const
 {
@@ -352,7 +352,7 @@ unsigned int CString::Length() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8A18__C7CStringRC7CStringPUi);
+INCLUDE_ASM("gamesock/string_", func_002B8A18__C7CStringRC7CStringPUi);
 #ifdef SKIP_ASM
 // Finds the first place the other string appears.
 bool CString::func_002B8A18(const CString& other, unsigned int* position) const
@@ -381,7 +381,7 @@ bool CString::func_002B8A18(const CString& other, unsigned int* position) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8B20__C7CStringRC7CStringPUi);
+INCLUDE_ASM("gamesock/string_", func_002B8B20__C7CStringRC7CStringPUi);
 #ifdef SKIP_ASM
 // Looks for the other string from the end; the position runs on below zero when it isn't there.
 bool CString::func_002B8B20(const CString& other, unsigned int* position) const
@@ -409,7 +409,7 @@ bool CString::func_002B8B20(const CString& other, unsigned int* position) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8C00__7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", func_002B8C00__7CStringRC7CString);
 #ifdef SKIP_ASM
 // Finds the other string and remembers where it is.
 bool CString::func_002B8C00(const CString& other)
@@ -419,7 +419,7 @@ bool CString::func_002B8C00(const CString& other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8C48__C7CString);
+INCLUDE_ASM("gamesock/string_", func_002B8C48__C7CString);
 #ifdef SKIP_ASM
 // The text before the last match.
 CString CString::func_002B8C48() const
@@ -428,7 +428,7 @@ CString CString::func_002B8C48() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8C78__C7CString);
+INCLUDE_ASM("gamesock/string_", func_002B8C78__C7CString);
 #ifdef SKIP_ASM
 // The text after the last match.
 CString CString::func_002B8C78() const
@@ -437,7 +437,7 @@ CString CString::func_002B8C78() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8CB0__C7CStringUi);
+INCLUDE_ASM("gamesock/string_", func_002B8CB0__C7CStringUi);
 #ifdef SKIP_ASM
 // The first count characters.
 CString CString::func_002B8CB0(unsigned int count) const
@@ -452,7 +452,7 @@ CString CString::func_002B8CB0(unsigned int count) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8D50__C7CStringUi);
+INCLUDE_ASM("gamesock/string_", func_002B8D50__C7CStringUi);
 #ifdef SKIP_ASM
 // The last count characters.
 CString CString::func_002B8D50(unsigned int count) const
@@ -468,7 +468,7 @@ CString CString::func_002B8D50(unsigned int count) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8E10__C7CStringUi);
+INCLUDE_ASM("gamesock/string_", func_002B8E10__C7CStringUi);
 #ifdef SKIP_ASM
 // The text from start on.
 CString CString::func_002B8E10(unsigned int start) const
@@ -477,7 +477,7 @@ CString CString::func_002B8E10(unsigned int start) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8E68__C7CStringUiUi);
+INCLUDE_ASM("gamesock/string_", func_002B8E68__C7CStringUiUi);
 #ifdef SKIP_ASM
 // Up to count characters from start on.
 CString CString::func_002B8E68(unsigned int start, unsigned int count) const
@@ -501,7 +501,7 @@ CString CString::func_002B8E68(unsigned int start, unsigned int count) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B8F88__7CString);
+INCLUDE_ASM("gamesock/string_", func_002B8F88__7CString);
 #ifdef SKIP_ASM
 // Gives back the memory past the end of the text.
 void CString::func_002B8F88()
@@ -517,7 +517,7 @@ void CString::func_002B8F88()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9000__7CString);
+INCLUDE_ASM("gamesock/string_", func_002B9000__7CString);
 #ifdef SKIP_ASM
 void CString::func_002B9000()
 {
@@ -526,7 +526,7 @@ void CString::func_002B9000()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9028__7CString);
+INCLUDE_ASM("gamesock/string_", func_002B9028__7CString);
 #ifdef SKIP_ASM
 // Removes the spaces and control characters at the start.
 void CString::func_002B9028()
@@ -545,7 +545,7 @@ void CString::func_002B9028()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B90E0__7CString);
+INCLUDE_ASM("gamesock/string_", func_002B90E0__7CString);
 #ifdef SKIP_ASM
 // Removes the spaces and control characters at the end.
 void CString::func_002B90E0()
@@ -563,7 +563,7 @@ void CString::func_002B90E0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B91A8__7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", func_002B91A8__7CStringRC7CString);
 #ifdef SKIP_ASM
 // Puts another string in front.
 void CString::func_002B91A8(const CString& other)
@@ -578,9 +578,9 @@ void CString::func_002B91A8(const CString& other)
 }
 #endif
 
-INCLUDE_RODATA("_Unknown/tu_002B7F58", D_003B8BB8);
+INCLUDE_RODATA("gamesock/string_", D_003B8BB8);
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9258__7CStringRC7CStringT1);
+INCLUDE_ASM("gamesock/string_", func_002B9258__7CStringRC7CStringT1);
 #ifdef SKIP_ASM
 // Replaces every str1 with str2 and returns how many there were.
 int CString::func_002B9258(const CString& str1, const CString& str2)
@@ -608,7 +608,7 @@ int CString::func_002B9258(const CString& str1, const CString& str2)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B93B0__C7CString);
+INCLUDE_ASM("gamesock/string_", func_002B93B0__C7CString);
 #ifdef SKIP_ASM
 int CString::func_002B93B0() const
 {
@@ -617,7 +617,7 @@ int CString::func_002B93B0() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9400__C7CString);
+INCLUDE_ASM("gamesock/string_", func_002B9400__C7CString);
 #ifdef SKIP_ASM
 float CString::func_002B9400() const
 {
@@ -626,7 +626,7 @@ float CString::func_002B9400() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9458__7CStringPCce);
+INCLUDE_ASM("gamesock/string_", func_002B9458__7CStringPCce);
 #ifdef SKIP_ASM
 // Sets the string from a printf format.
 void CString::func_002B9458(const char* format, ...)
@@ -647,7 +647,7 @@ void CString::func_002B9458(const char* format, ...)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9520__C7CStringPv);
+INCLUDE_ASM("gamesock/string_", func_002B9520__C7CStringPv);
 #ifdef SKIP_ASM
 // Copies out the bytes Set stored.
 void CString::func_002B9520(void* p) const
@@ -662,7 +662,7 @@ void CString::func_002B9520(void* p) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9598__C7CString);
+INCLUDE_ASM("gamesock/string_", func_002B9598__C7CString);
 #ifdef SKIP_ASM
 // The number of bytes Set stored.
 unsigned int CString::func_002B9598() const
@@ -674,9 +674,9 @@ unsigned int CString::func_002B9598() const
 }
 #endif
 
-INCLUDE_RODATA("_Unknown/tu_002B7F58", D_003B8BF0);
+INCLUDE_RODATA("gamesock/string_", D_003B8BF0);
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", Set__7CStringPvUi);
+INCLUDE_ASM("gamesock/string_", Set__7CStringPvUi);
 #ifdef SKIP_ASM
 // Keeps size bytes of any data, after their count.
 void CString::Set(void* p, unsigned int size)
@@ -696,7 +696,7 @@ void CString::Set(void* p, unsigned int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9688__C7CStringi);
+INCLUDE_ASM("gamesock/string_", func_002B9688__C7CStringi);
 #ifdef SKIP_ASM
 // The size of the string packed with 8-bit (0) or 16-bit (1) characters.
 int CString::func_002B9688(int type) const
@@ -717,7 +717,7 @@ int CString::func_002B9688(int type) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B96F8__7CStringP13tPackedString);
+INCLUDE_ASM("gamesock/string_", func_002B96F8__7CStringP13tPackedString);
 #ifdef SKIP_ASM
 // The size of a packed string.
 int CString::func_002B96F8(tPackedString* packed)
@@ -738,7 +738,7 @@ int CString::func_002B96F8(tPackedString* packed)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9770__C7CStringi);
+INCLUDE_ASM("gamesock/string_", func_002B9770__C7CStringi);
 #ifdef SKIP_ASM
 tPackedString* CString::func_002B9770(int type) const
 {
@@ -750,7 +750,7 @@ tPackedString* CString::func_002B9770(int type) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B97C8__7CStringP13tPackedString);
+INCLUDE_ASM("gamesock/string_", func_002B97C8__7CStringP13tPackedString);
 #ifdef SKIP_ASM
 void CString::func_002B97C8(tPackedString* packed)
 {
@@ -760,7 +760,7 @@ void CString::func_002B97C8(tPackedString* packed)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B97E0__C7CStringiP13tPackedString);
+INCLUDE_ASM("gamesock/string_", func_002B97E0__C7CStringiP13tPackedString);
 #ifdef SKIP_ASM
 // Packs the string, into new memory when none is given.
 tPackedString* CString::func_002B97E0(int type, tPackedString* packed) const
@@ -787,7 +787,7 @@ tPackedString* CString::func_002B97E0(int type, tPackedString* packed) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B98D0__7CStringP13tPackedString);
+INCLUDE_ASM("gamesock/string_", func_002B98D0__7CStringP13tPackedString);
 #ifdef SKIP_ASM
 // Sets the string from a packed one.
 void CString::func_002B98D0(tPackedString* packed)
@@ -810,7 +810,7 @@ void CString::func_002B98D0(tPackedString* packed)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9990__7CStringRC7CString);
+INCLUDE_ASM("gamesock/string_", func_002B9990__7CStringRC7CString);
 #ifdef SKIP_ASM
 // Whether the string starts with the other one.
 bool CString::func_002B9990(const CString& other)
@@ -824,7 +824,7 @@ bool CString::func_002B9990(const CString& other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B99F8__7CStringR7CStringb);
+INCLUDE_ASM("gamesock/string_", func_002B99F8__7CStringR7CStringb);
 #ifdef SKIP_ASM
 // 89.2%, see doc/problematic_functions.md
 // Moves the first line into line; with skipBlank it trims lines and passes over empty ones.
@@ -853,7 +853,7 @@ bool CString::func_002B99F8(CString& line, bool skipBlank)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9B08__7CString);
+INCLUDE_ASM("gamesock/string_", func_002B9B08__7CString);
 #ifdef SKIP_ASM
 // Tidies a decimal number: no plus sign, no spare zeros, a digit before the point.
 void CString::func_002B9B08()
@@ -896,14 +896,14 @@ void CString::func_002B9B08()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __11C8bitBuffer);
+INCLUDE_ASM("gamesock/string_", __11C8bitBuffer);
 #ifdef SKIP_ASM
 C8bitBuffer::C8bitBuffer() : Data(0)
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __11C8bitBufferRC7CString);
+INCLUDE_ASM("gamesock/string_", __11C8bitBufferRC7CString);
 #ifdef SKIP_ASM
 C8bitBuffer::C8bitBuffer(const CString& value) : Data(0)
 {
@@ -911,7 +911,7 @@ C8bitBuffer::C8bitBuffer(const CString& value) : Data(0)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", unknownSlot1__11C8bitBufferUi);
+INCLUDE_ASM("gamesock/string_", unknownSlot1__11C8bitBufferUi);
 #ifdef SKIP_ASM
 void C8bitBuffer::unknownSlot1(unsigned int size)
 {
@@ -919,7 +919,7 @@ void C8bitBuffer::unknownSlot1(unsigned int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", unknownSlot2__11C8bitBuffer);
+INCLUDE_ASM("gamesock/string_", unknownSlot2__11C8bitBuffer);
 #ifdef SKIP_ASM
 char* C8bitBuffer::unknownSlot2()
 {
@@ -927,7 +927,7 @@ char* C8bitBuffer::unknownSlot2()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", _$_11C8bitBuffer);
+INCLUDE_ASM("gamesock/string_", _$_11C8bitBuffer);
 #ifdef SKIP_ASM
 C8bitBuffer::~C8bitBuffer()
 {
@@ -937,7 +937,7 @@ C8bitBuffer::~C8bitBuffer()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", unknownSlot3__11C8bitBufferRC7CString);
+INCLUDE_ASM("gamesock/string_", unknownSlot3__11C8bitBufferRC7CString);
 #ifdef SKIP_ASM
 char* C8bitBuffer::unknownSlot3(const CString& value)
 {
@@ -953,8 +953,8 @@ char* C8bitBuffer::unknownSlot3(const CString& value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9F90);
+INCLUDE_ASM("gamesock/string_", func_002B9F90);
 
-INCLUDE_RODATA("_Unknown/tu_002B7F58", _vt$11C8bitBuffer);
+INCLUDE_RODATA("gamesock/string_", _vt$11C8bitBuffer);
 
-INCLUDE_ASM("_Unknown/tu_002B7F58", __tf11C8bitBuffer);
+INCLUDE_ASM("gamesock/string_", __tf11C8bitBuffer);

@@ -18,16 +18,6 @@ public:
           Unknown1A0(0)
     {
     }
-    // The same with kind 2, for the screens that don't pass it yet: they should pass 2 to the one above.
-    cFE3DWList(cFE3DState* state, cFE3DWidget* parent, int unknown150, int unknown154, int unknown158)
-        : cFE3DMenu(state, parent, unknown150, unknown154, unknown158),
-          Unknown190(2),
-          Unknown194(0),
-          Unknown198(0),
-          Unknown19C(0),
-          Unknown1A0(0)
-    {
-    }
     cFE3DWList()
         : cFE3DMenu(0, 0, 1, 2, 0)
     {

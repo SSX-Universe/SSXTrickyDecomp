@@ -50,12 +50,12 @@ Overlay colours says whether the function builds the overlay colour constants (`
 | 0012BFF0 | 0012C06C | `func_0012BFF0` | `bx/text_00127298` | gap | yes |
 | 00136EE0 | 00136F88 | `func_00136EE0` | `ai/boarderrender` | open (7) | yes |
 | 00138160 | 001381DC | `func_00138160` | `bx/text_001370C8` | gap | yes |
-| 0013A520 | 0013A59C | `func_0013A520` | `_Unknown/tu_00138210` | open (3) | yes |
+| 0013A520 | 0013A59C | `func_0013A520` | `ai/computer` | open (3) | yes |
 | 0013B578 | 0013B5F4 | `func_0013B578` | `object/counternode` | open (4) | yes |
 | 0013D4B8 | 0013D534 | `func_0013D4B8` | `object/scriptnode` | open (1) | yes |
 | 00149198 | 00149214 | `func_00149198__Fv` | `object/railmannode` | open (9) | yes |
 | 0014EDB0 | 0014EECC | `func_0014EDB0` | `main/lessonman` | open (11) | yes |
-| 00153490 | 00153534 | `func_00153490` | `_Unknown/tu_00150E38` | open (9) | yes |
+| 00153490 | 00153534 | `func_00153490` | `ai/player` | open (9) | yes |
 | 001544C0 | 0015453C | `func_001544C0` | `bx/text_001536F8` | gap | yes |
 | 00154F98 | 0015503C | `func_00154F98` | `_Unknown/tu_00154688` | open (7) | yes |
 | 00157CB0 | 00157D54 | `func_00157CB0` | `bx/text_00156900` | gap | yes |

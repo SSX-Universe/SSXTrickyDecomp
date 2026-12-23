@@ -1,0 +1,34 @@
+rank	unit	kind	address	new_name	descriptive	confidence	evidence
+1	sound/midisys	split	0x222080	sound/fileparser (0x221668-0x222080); midisys keeps 0x222080-0x222998	n	high	delete copy 0x222040 ends FileParser's file; SSX3 sound/fileparser.cpp (same methods); name_sources already asks. rodata: midisys from 0x39FD70
+2	sound/icepick/worldtrigger + _Unknown/tu_0022A470 + tu_0022A6D8	split	0x22B370	sound/icepick/worldsound = 0x22A470-0x22B370; worldtrigger = 0x22B370-0x22BE18	n	high	static init 0x22B240 + delete copies 0x22B2F0/0x22B330; SSX3 worldsound.cpp function order (Init,Purge,Resolve,CreateGrid,CalcInstBox,CalcVolumeBox,AddInstance); TriggerWorldAudio/CalculateVolume are in SSX3 worldtrigger.cpp
+3	render/ps2graphicsman	split	0x1DB9F0	move 0x1DB908-0x1DB9F0 to render/ps2bezierman	n	high	cBezierMan dtor/__tf + delete copies 0x1DB970/0x1DB9B0; ps2bezierman static init 0x1DB640 before. graphicsman rodata starts 0x393170
+4	_Unknown/tu_002400F8	split	0x2401A0	move 0x2400F8-0x2401A0 to util/bxps2memcard	n	high	cMemCard dtor, __tf8cMemCard (vtable/type info) then delete copy 0x240160
+5	_Unknown/tu_002400F8	split	0x2403A8	render/dmautil = 0x2403A8-0x240E80	n	high	sendGifDma..RebaseChainRefs match SSX3 render/dmautil.cpp names and order; repo already has render/dmautil.h. (boundary at 0x2403A8 rests on SSX3 order)
+6	_Unknown/tu_001D8BC8	split	0x1D8E30	move 0x1D8BC8-0x1D8E30 to tu_001D50B0; rest = render/particleman	y	high	tNodeEffect tail + delete copy 0x1D8DF0 before __12cParticleMani (RTTI cParticleMan); tNodeEffect shared with tu_001D50B0; second delete at end 0x1D9B68
+7	path/pathsys	rename	0x196F28	path/basepath	n	high	initPath__5cPathPc, populateNode, populateEvent, intersectPath = SSX3 path/basepath.cpp; own static init 0x197C78 ends the file
+8	_Unknown/tu_00197DA0 + tu_001983D0	merge	0x197DA0	path/pathsys (0x197DA0-0x198810)	n	high	cPathSys loadPaths, purgePaths, getNear*, loadTrackPaths, loadAIPaths, pathREAD_* = SSX3 path/pathsys.cpp order; no init/delete between, one of each at end (0x198768, 0x1987D0)
+9	_Unknown/tu_00235FC8 + tu_00236530 + tu_00236758	merge	0x235FC8	intersect/riderspheretree (0x235FC8-0x238AF0)	n	high	cBoarderSphereTree method list = SSX3 cRiderSphereTree in intersect/riderspheretree.cpp; no init/delete inside, delete at 0x238AB0
+10	_Unknown/tu_002391D0	rename	0x2391D0	intersect/bxtree	n	high	RTTI bxSphereTree; __as,Load,IsRiderTreeCollision,Is2SidedTriCollision,Draw,drawLeaves = SSX3 intersect/bxtree.cpp
+11	_Unknown/tu_00239960 + front of tu_0023B520	split	0x23BB70	intersect/tree = 0x239960-0x23BB70	n	high	RTTI SphereTree methods = SSX3 intersect/tree.cpp order; static init 0x23BAB0 builds gSphTreeAlignAxis (0x3439D0), used by SphereTree ctor, so it ends this file. rodata boundary 0x3A4108
+12	_Unknown/tu_0023B520 (rest)	rename	0x23BB70	bx/asyncbigfile	y	high	cAsyncBigFile (RTTI) / cMemoryBigFile after the previous file's static init; delete copies 0x23D0C8/0x23D108 at end
+13	_Unknown/tu_00168720	split	0x169E38	first 0x168720-0x169E38 stays placeholder; new unit tu_00169E38	y	high	static dtor 0x169D28 + static init 0x169D58 + delete copy 0x169DF8, second delete at 0x16B960; separate classes/data (cUnknown169E38, tAIUnknownTable; .rodata piece at 0x37EB30 and .data 0x335258 are all the second half's)
+14	sound/musicsys + _Unknown/tu_00222F88	split	0x223CA8	lib/path/pathxsnd = 0x222F88-0x223CA8	n	high	retail __FILE__ 'libs/pathxSND.c' (0x39FEF0) used by 0x2231D8/0x223648; pathx data 0x343158 cluster incl. tu_00222F88; SSX3 musicsys.cpp begins with NewSongInstance (=0x223CA8, 'SongInstance'). musicsys rodata from 0x39FF38
+15	_Unknown/tu_00225A90	merge	0x225A90	into sound/musicsys (to 0x225FA0)	n	high	cMusicSys methods continue; one static init 0x225D80, __tf9cMusicSys and delete copies only at the end
+16	_Unknown/tu_00222998	merge	0x222998	into sound/monitor (0x222998-0x222F88)	n	high	cMonitorInstance, MONITOR_Callback, cMonitor ctor then cMonitor rest = SSX3 sound/monitor.cpp order; only delete copy is 0x222F48
+17	_Unknown/tu_002B7F58	rename	0x2B7F58	gamesock/string_	n	high	retail path D:/ssxdvd/ps2/source/gamesock/string_.cpp (0x3B8B58) asserted throughout; CString
+18	_Unknown/tu_001371E0	rename	0x1371E0	ai/cmpturn	n	high	calcTilt,calcTurn,followPathCruise,jumpSetupCruise,attackTargetCruise,avoidTargetCruise = SSX3 ai/cmpturn.cpp exactly; own static init 0x138160
+19	_Unknown/tu_00138210	rename	0x138210	ai/computer	n	high	RTTI cComputer; SSX3 ai/computer.cpp
+20	_Unknown/tu_00150E38	rename	0x150E38	ai/player	n	high	RTTI cPlayer; ctor/dtor/control/vibration/replay = SSX3 ai/player.cpp
+21	_Unknown/tu_002E00E0	rename	0x2E00E0	snd/mix/smixer	n	high	SNDMIXI_volramp, MIX_create..MIX_audioslice = SSX3 snd/mix/smixer.cpp order
+22	_Unknown/tu_001D50B0	rename	0x1D50B0	render/particle	n	medium	tParticleEmitter init,randomize,setSize..setVelocity = SSX3 render/particle.cpp order
+23	_Unknown/tu_002B79F8	split	0x2B7EF0	move 0x2B7EF0-0x2B7F58 (CString(), CString(char)) into gamesock/string_	n	medium	CString ctors in the string class's order, ahead of CString(const char*); no end-of-file marker between
+24	_Unknown/tu_00123A88	rename	0x123A88	ai/airpredictor	n	medium	all 8 functions cAirPredictor (no RTTI; class name is the project's); SSX3 ai/airpredictor.cpp
+25	_Unknown/tu_002E1D80	split	0x2E2280	snd/mix/supxaf | supxalf (0x2E2280) | supxapf (0x2E2510)	n	medium	SFILTER_unpackxaf/xalf/xapf groups; SSX3 has these three files; second split at 0x2E2510
+26	_Unknown/tu_002E4510	split	0x2E46C8	snd/mix/sfrsf = 0x2E46C8-0x2E4AF8	n	medium	SFILTER_rsfsetpitch,rsf,rsfinit = SSX3 snd/mix/sfrsf.cpp
+27	_Unknown/tu_0017E0F8 + tu_00181AD0	merge	0x181AD0	main/game (0x17E0F8-0x182060)	n	medium	cGame in both; 181AD0 has no init, only continues type info/inline block after static init 0x181908; single delete 0x181FB0; SSX3 main/game.cpp
+28	_Unknown/tu_001C08A8	rename	0x1C08A8	render/bxps2intc	n	medium	SSX3 order after bxps2ds; cPS2IntC save/restoreRegisters
+29	_Unknown/tu_001C7E90	rename	0x1C7E90	render/bxshadow	n	medium	cPlayerShadow CalculateShadowProjection,AddShadow,ctor,LockShadowTexture = SSX3 render/bxshadow.cpp order
+30	_Unknown/tu_002307F0 + tu_002356A0 + tu_00235D58	merge	0x2307F0	sound/bxspeech (0x2307F0-0x235F48)	y	medium	cBXAudio speech functions; one static init 0x235DC8 and delete copies 0x235EC8 at end
+31	_Unknown/tu_002F8D68 ; tu_002F9AF0	rename	0x2F8D68	libgcc/tinfo ; libgcc/tinfo2 (0x2F9AF0)	n	medium	RTTI __class_type_info,type_info ; __pointer/__builtin_type_info = GCC tinfo.cc / tinfo2.cc
+32	_Unknown/tu_002F44E0 ; bx/text_002F6EB0..002FB538	rename	0x2F44E0	libgcc/... and libc (mark toolchain)	y	medium	__terminate, __pack_f, __builtin_new, stdio (review_2026-12-24)
+33	_Unknown/tu_002400F8	split	0x2401A0	bx/random = 0x2401A0-0x2403A8 (cRandom)	y	low	cRandom is separate from dmautil in SSX3 (bx/bxutil.cpp); no marker in Tricky

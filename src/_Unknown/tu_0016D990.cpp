@@ -6,6 +6,7 @@
 
 INCLUDE_ASM("_Unknown/tu_0016D990", __12CamAnimationPCc);
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
 CamAnimation::CamAnimation(const char* name)
 {
     Animations = static_cast<tCamAnimationList*>(func_0016E518(name, 1));
@@ -75,7 +76,7 @@ void func_0016DBE0()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DBE8);
+INCLUDE_ASM("_Unknown/tu_0016D990", _GLOBAL_$I$__12CamAnimationPCc);
 
 INCLUDE_ASM("_Unknown/tu_0016D990", __tf12CamAnimation);
 

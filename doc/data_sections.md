@@ -86,11 +86,11 @@ relocation of the compiled objects against retail.
 Not moved yet, and why:
 
 - `.sdata`: the matching build compiles with `-G0`, so a definition lands in `.data`.
-- `render/font`, `_Unknown/tu_0016B9A0` and `tu_00168720`, `tu_0016E8F0`: the piece cuts through an object or
+- `render/font`, `_Unknown/tu_0016B9A0`, `tu_00169E38`, `tu_0016E8F0`: the piece cuts through an object or
   holds another unit's variable. The split point has to move first.
 - `render/fogman`, `bx/bxutil`, `camera/camcontrol`: types with constructors.
 - Pieces with bytes of unknown type: `snd/cmn/smemman`, `snd/cmn/srandom`, `realcore/system/ps2/inittmr`,
-  `_Unknown/tu_002E00E0`.
+  `snd/mix/smixer`.
 
 ## Next
 

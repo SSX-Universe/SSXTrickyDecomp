@@ -5,7 +5,7 @@
 #include "ui/overlayman.h"
 #include "util/menu.h"
 #include "stdio.h"
-#include "_Unknown/tu_00150E38.h"
+#include "ai/player.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"

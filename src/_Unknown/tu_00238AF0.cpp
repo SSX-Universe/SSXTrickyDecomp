@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "_Unknown/tu_0023B520.h"
+#include "intersect/tree.h"
 #include "realmem.h"
 
 // The buffers and big buffers of the cache, the tree each holds, how many there are and the next to use (SSX 3's

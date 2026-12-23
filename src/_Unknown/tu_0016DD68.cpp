@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
 #include "ai/ai.h"
 #include "camera/camera.h"
 #endif
@@ -40,7 +41,7 @@ void CamCamera::func_0016DDD0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016DD68", func_0016DE00);
+INCLUDE_ASM("_Unknown/tu_0016DD68", _GLOBAL_$I$__9CamCameraPCc);
 
 INCLUDE_RODATA("_Unknown/tu_0016DD68", _vt$9CamCamera);
 

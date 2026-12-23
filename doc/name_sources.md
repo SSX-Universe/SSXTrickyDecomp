@@ -136,11 +136,10 @@ link-order position agree.
 | `tu_002555E8` | cCourseResolve_PS2 | none in SSX 3 | RTTI: Common <- PS2 <- cCourseResolve |
 | `tu_0013BAD8` | cScriptNode | none in SSX 3 | camera/object script node |
 | `tu_001C9B60` | cFogObjMan, cFogVolume, cPS2FogVolume | unconfirmed (SSX 3 has only `cGame::renderFogVolumes`) | |
-| FileParser, 0x2217D8-0x221FD8 (split across `bx/text_002214D0` and `sound/midisys`) | FileParser | SSX 3 `FileParser`; likely its own `sound/fileparser` unit | same layout and methods; the yaml split should be moved |
 | `tu_0014AAA0` | cLessonMan and its lesson state handlers | none in SSX 3 (no lesson code) | RTTI |
 | `tu_00241BB8` | EA Huffman encoder (0x241BB8-0x243A60, writes "HUFF"), then cLoadModule's cFlakeSpinnerLoad and the eight loading screens | none in SSX 3 (its `main/loadscreens` is a different design) | RTTI; Huffman code is EA library, so its names follow the EA naming rule |
 | `tu_002715C8` | cFE3DState, cFE3DWTextEntry, cFE3DTextIcon | none in SSX 3 (2D front end only) | RTTI; classes in `src/fe/fe3dstate.h` |
-| `tu_0023B520` | cUnknown23BB70 (0x8C bytes; constructor 0x23BB70) | unknown | used by cLessonMan and the loading screens |
+| `tu_0023B520` (now `bx/asyncbigfile`) | cUnknown23BB70 (0x8C bytes; constructor 0x23BB70) | unknown | used by cLessonMan and the loading screens |
 | `tu_0020DA50` | cBXAudio (derives cController) | SSX 3 `cSSXAudio` (`sound/ssxaudio.h`, `ssxAudio.cpp`, `ssxSFX.cpp`) | same base and slot layout (SetMode, SndRand). Member names taken from SSX 3 where the Tricky code does the same job with the same members and constants: the volume controls (`GetCurrSetVolume`, `IncCurrVolume`, ...: 7 controls of 3 floats, not SSX 3's 11 of 4), `PauseAudio`/`ResumeAudio`, `EndWind`, `HandleWind`, `StopAllRiderSounds`, `BeginAllRiderSound`, `BeginRiderSound`, `Surface`, `ReplayMode`, `GetNumViews`, `CameraInRange`, `InCameraView`, `WipeoutSlideEnd`, `SSXAUDIO_Init`/`SSXAUDIO_DeInit`. The bank monitor callbacks are named by their position in `StopAllRiderSounds`. The stream calls it uses are SSX 3's `STREAM_Pause`/`Resume`/`Destroy`/`SetBigFile`/`Queue` |
 | `tu_002933D0` | FE3D title, mode, players, user name, venue, event, difficulty, DVD screens | none in SSX 3 | RTTI; classes in `src/fe/fe3dstates_title.h` |
 | `tu_00276C70` | FE3D character, board, body, hint book, rider profile, trick book screens | none in SSX 3 | RTTI; classes in `src/fe/fe3dstates_character.h` |
@@ -203,7 +202,7 @@ probably its members, not a second class.
 
 Left in `_Unknown/` for now, because the evidence doesn't settle the file: `tu_00114C00` (cAI constructor and
 destructor, apart from `ai/ai`), `tu_0017AD10` (cPS2Device, beside `input/ps2pad`), `tu_00241BB8` (EA Huffman
-code and the loading screens in one unit; needs a boundary split), `tu_0023B520` (unknown class),
+code and the loading screens in one unit; needs a boundary split), `tu_0023B520` (unknown class, now `bx/asyncbigfile`),
 `tu_002AD250`/`tu_00269388`/`tu_0026FAA0` (cFE3DWidget's own code and the list operators in three units).
 
 `cBoarderHandler` (was `cAIUnknown5AE0`, the object at rider+0x5AE0) comes from its type-info function at 0x11F628 (string "15cBoarderHandler"), which `tools/rtti_verify.py` had left out; its `cBxObjNode` sits at 0x82C.
@@ -345,6 +344,37 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 |---|---|---|---|
 | `tu_002BEBE8`, 0x2BEBE8-0x2BECA0 | `src/lib/path/pathdebug.cpp` | SSX 3 path | `PATHI_error`, `PATHI_printf` and `PATHI_debugprintf`, functions of SSX 3's `pathdebug` |
 | `tu_002BEBE8` from 0x2BECA0 + `tu_002C0AF8` | `src/_Unknown/tu_002BECA0.cpp` | none yet | functions of several of SSX 3's later `lib/path` files, mixed; the file orders of GoldenEye and NFL Street 2 don't fit either |
+
+### Split pass 8 (2026-12-24)
+
+| Old unit or range | New file | Evidence |
+|---|---|---|
+| `tu_002B7F58` | `gamesock/string_` | retail path `D:/ssxdvd/ps2/source/gamesock/string_.cpp` (0x3B8B58), asserted throughout; `CString` |
+| `tu_001371E0` | `ai/cmpturn` | the six `cComputer` cruise/turn functions of SSX 3 `ai/cmpturn.cpp`, own static initialiser |
+| `tu_00138210` | `ai/computer` | RTTI `cComputer`; SSX 3 `ai/computer.cpp` |
+| `tu_00150E38` | `ai/player` | RTTI `cPlayer`; constructor, control, vibration and replay as SSX 3 `ai/player.cpp` |
+| `tu_002391D0` | `intersect/bxtree` | RTTI `bxSphereTree`; `__as`, `Load`, the two collision tests, `Draw`, `drawLeaves` as SSX 3 `intersect/bxtree.cpp` |
+| `tu_002E00E0` | `snd/mix/smixer` | `SNDMIXI_volramp`, `MIX_create` to `MIX_audioslice` in the order of SSX 3 `snd/mix/smixer.cpp` |
+| 0x221668-0x222080 of `sound/midisys` | `sound/fileparser` | `FileParser`, ending in its `operator delete` copy 0x222040; SSX 3 `sound/fileparser.cpp` |
+| `tu_0022A470`, `tu_0022A6D8`, 0x22AAA0-0x22B370 of `worldtrigger` | `sound/icepick/worldsound` | SSX 3 `sound/icepick/worldsound.cpp` in its function order; a static initialiser and two `operator delete` copies end it at 0x22B370 (`TriggerWorldAudio` and `CalculateVolume` are in SSX 3 `worldtrigger.cpp`) |
+| 0x1DB908-0x1DB9F0 of `render/ps2graphicsman` | `render/ps2bezierman` | `cBezierMan` destructor, type info, vtable and the file's `operator delete` copies, after `ps2bezierman`'s static initialiser |
+| 0x2400F8-0x2401A0 of `tu_002400F8` (the rest becomes `_Unknown/tu_002401A0`) | `util/bxps2memcard` | `cMemCard` destructor, type info and the file's `operator delete` copy |
+| 0x2403A8-0x240E80 of `tu_002401A0` | `render/dmautil` | `sendGifDma` to `RebaseChainRefs` with the names and order of SSX 3 `render/dmautil.cpp` (the start rests on that order; `func_00240370`, which also touches the GIF channel, stays in the placeholder) |
+| `tu_001D8BC8`: 0x1D8BC8-0x1D8E30 to `_Unknown/tu_001D50B0`, the rest renamed | `render/particleman` (descriptive) | the `tNodeEffect` tail ends in the file's inline helper and `operator delete` copy 0x1D8DF0, before `cParticleMan` (RTTI) starts |
+| `path/pathsys` (renamed) | `path/basepath` | `cPath::initPath`, `populateNode`, `populateEvent`, `intersectPath` of SSX 3 `path/basepath.cpp`; its own static initialiser ends it |
+| `tu_00197DA0`, `tu_001983D0` | `path/pathsys` | `cPathSys` load, purge, near-path and reader functions in the order of SSX 3 `path/pathsys.cpp`; one static initialiser and one `operator delete` copy, at the end |
+| `tu_00235FC8`, `tu_00236530`, `tu_00236758` | `intersect/riderspheretree` | `cBoarderSphereTree`'s methods are SSX 3 `cRiderSphereTree`'s in `intersect/riderspheretree.cpp`; no static initialiser or `operator delete` copy between them |
+| `tu_00239960` and the front of `tu_0023B520` (to 0x23BB70) | `intersect/tree` | RTTI `SphereTree` methods in the order of SSX 3 `intersect/tree.cpp`; the static initialiser 0x23BAB0 builds `gSphTreeAlignAxis`, which `SphereTree`'s constructor uses |
+| `tu_0023B520` from 0x23BB70 | `bx/asyncbigfile` (descriptive) | `cAsyncBigFile` (RTTI) and `cMemoryBigFile`, with the archive class its callers open; `operator delete` copies at the end |
+| `tu_00168720` from 0x169E38 | `_Unknown/tu_00169E38` | the first half ends in its static destructor, initialiser and `operator delete` copy 0x169DF8; the second half has its own copy, classes (`cUnknown169E38`, `tAIUnknownTable`), jump tables 0x37EB30 and data 0x335258 |
+| `tu_00222998` | `sound/monitor` | `cMonitorInstance`, `MONITOR_Callback`, the `cMonitor` constructor, then the rest of `cMonitor`, the order of SSX 3 `sound/monitor.cpp` |
+| `tu_00225A90` | `sound/musicsys` | more `cMusicSys` methods; the file's one static initialiser, `__tf9cMusicSys` and `operator delete` copies are only at its end |
+
+Not split: EA's `libs/pathxSND.c` code (0x222FE8-0x223CA8) stays in `sound/musicsys`. Its `__FILE__` string names another
+source file, but `.data` rules out a separate object: `cMusicSys`'s variables (0x343148-0x343157) sit between the
+PATH hooks (0x343130-0x343147) and the PATH slot array (0x343158), so the file was probably included into
+`musicsys`. `_Unknown/tu_00222F88` uses the same slot array and follows `monitor`'s `operator delete` copy, so it
+is probably the start of this file too.
 
 ## `object/railmannode` class mapping
 

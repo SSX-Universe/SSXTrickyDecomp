@@ -3199,7 +3199,7 @@ cMovieNode::cMovieNode(const int bucket, cBxReplayFrame* data) : cControllerNode
 
 INCLUDE_ASM("object/railmannode", func_00148B28__10cMovieNode);
 #ifdef SKIP_ASM
-// Descriptive name: a value kept inside a range, as clamp in _Unknown/tu_00138210.cpp does for floats.
+// Descriptive name: a value kept inside a range, as clamp in ai/computer.cpp does for floats.
 static inline int clampTrack(int track, int low, int high) { return track < low ? low : (track > high ? high : track); }
 // Opens the movie of the current track.
 void cMovieNode::func_00148B28()

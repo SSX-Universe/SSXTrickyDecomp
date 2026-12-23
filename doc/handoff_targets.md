@@ -742,7 +742,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `fe/fe3dstates_title` | `cFE3DStateDVDContent::func_00297178` | 99.9% |
 | `render/ps2bezierman` | `cPS2BezierMan::func_001DA5C8(cPS2GraphicsMan *)` | 99.9% |
 | `_Unknown/tu_0010C198` | `cWipeOutMotion::func_0010E190(float, tIntersectInfo *)` | 99.8% |
-| `_Unknown/tu_00150E38` | `cPlayer::func_00122E50(tComputerInput *)` | 99.8% |
+| `ai/player` | `cPlayer::func_00122E50(tComputerInput *)` | 99.8% |
 | `util/bxps2memcard` | `cPS2MemCard::Update` | 99.8% |
 | `render/lightman` | `cLensFXObjNode::func_001CD040` | 99.8% |
 | `_Unknown/tu_00198810` | `cAnimTexFlipNode::cAnimTexFlipNode(int, tInstanceRecord *, tAnimObjectData *, int)` | 99.8% |
@@ -782,7 +782,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_002BECA0` | `PATH_event(int, short, int)` | 99.3% |
 | `fe/fe3dwidgets` | `cFE3DWColouredText::unknownSlot11` | 99.2% |
 | `_Unknown/tu_0015ADA8` | `func_0015AEC0()` | 99.2% |
-| `_Unknown/tu_002400F8` | `func_00240C78(int, int, int, int)` | 99.1% |
+| `_Unknown/tu_002401A0` | `func_00240C78(int, int, int, int)` | 99.1% |
 | `_Unknown/tu_00257DC0` | `func_0025A160(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
 | `_Unknown/tu_00157DA0` | `tAnimTrack::func_00158030(unsigned char const *, float)` | 99.1% |
 | `ui/overlayman` | `cNextRaceOverlay::func_001B4250` | 99.1% |

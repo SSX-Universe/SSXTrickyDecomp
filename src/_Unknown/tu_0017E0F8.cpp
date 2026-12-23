@@ -2,7 +2,7 @@
 #ifdef SKIP_ASM
 #include "main/loadmodules.h"
 #include "ai/ai.h"
-#include "_Unknown/tu_00150E38.h"
+#include "ai/player.h"
 #include "camera/camera.h"
 #include "ai/aiworld.h"
 #include "ai/animbank.h"
@@ -76,7 +76,7 @@ public:
     /* 0x00C */ char Unknown00C[0x4C4];
 };
 
-// The particle manager (RTTI name, in _Unknown/tu_001D8BC8). Size 0xB60; only what the game uses is declared.
+// The particle manager (RTTI name, in render/particleman). Size 0xB60; only what the game uses is declared.
 class cParticleMan : public cBxObjNode {
 public:
     cParticleMan(int bucket);
