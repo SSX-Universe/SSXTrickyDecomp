@@ -3,6 +3,12 @@
 
 #include "intersect/worldinttypes.h"
 
+// One of a boarder's collision spheres. Size 0x20.
+struct tBoarderSphere {
+    /* 0x00 */ t4Vector Center;
+    /* 0x10 */ float Unknown10[4];
+};
+
 // The collision spheres of a boarder (SSX 3's cRiderSphereTree under Tricky's rename; the class has no RTTI, so the
 // name is a guess). Size 0x270. Only what decompiled code uses is declared.
 class cBoarderSphereTree {
@@ -13,7 +19,10 @@ public:
 
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ float boundRad;
-    /* 0x24 */ char Unknown24[0x24C];
+    /* 0x24 */ int Unknown24;
+    /* 0x28 */ int Count;
+    /* 0x2C */ int Unknown2C;
+    /* 0x30 */ tBoarderSphere Spheres[18];
 };
 
 // A boarder's collision spheres as a world intersection shape (RTTI name; SSX 3's cWorldRider in
