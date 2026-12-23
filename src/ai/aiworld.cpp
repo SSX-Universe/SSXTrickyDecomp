@@ -289,7 +289,6 @@ void cAIWorld::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("ai/aiworld", readFromReplayFrame__8cAIWorldP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
 void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
 {
     func_001163A0();
@@ -297,20 +296,20 @@ void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
     data->read(reinterpret_cast<char*>(Slots), sizeof(Slots));
     int* slot = Slots;
     tAIWorldEntry* entry = Entries;
-    for (int i = 0; i < 0x6C; i++) {
-        if (*slot != -1) {
-            void* object = getObject(D_00346488.Resolver.RefMan, *slot);
+    for (int i = 0; i < 0x6C; i++, entry++) {
+        int id = *slot++;
+        if (id != -1) {
+            cAIUnknownRefMan& man = D_00346488.Resolver.RefMan;
+            void* object = getObject(man, id);
             entry->Object = object;
             entry->Count = 1;
-            func_00260060(&D_00346488.Resolver.RefMan, object);
+            func_00260060(&man, object);
             entry->Flag = 0;
         } else {
             entry->Object = 0;
             entry->Count = 0;
             entry->Flag = 0;
         }
-        slot++;
-        entry++;
     }
 }
 #endif
