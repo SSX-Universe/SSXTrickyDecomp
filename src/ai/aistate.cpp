@@ -151,7 +151,6 @@ void cRaceHandler::OnGainState(cAI& ai)
 
 
 void func_00115A80(cRaceHandler* handler, cAI& ai);
-void func_00234058(cBXAudio* audio);
 
 INCLUDE_ASM("ai/aistate", OnUpdate__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
@@ -177,7 +176,7 @@ void cRaceHandler::OnUpdate(cAI& ai)
             }
         }
         if (racing) {
-            func_00234058(D_00343050);
+            D_00343050->func_00234058();
         }
     } else {
         ai.Unknown08 += 1.0f / 60.0f;

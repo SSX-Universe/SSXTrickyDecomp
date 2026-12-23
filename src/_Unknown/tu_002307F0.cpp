@@ -1172,15 +1172,15 @@ void cBXAudio::func_002336B8(cBoarder* rider, cBoarder* opponent)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00233740__FP8cBXAudioP8cBoarder);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00233740__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-void func_00233740(cBXAudio* audio, cBoarder* rider)
+void cBXAudio::func_00233740(cBoarder* rider)
 {
     if (rider->Unknown418 < 0 &&
-        !audio->ReplayMode() &&
+        !ReplayMode() &&
         D_0032DE8C != 6 &&
-        func_00235D58(audio, 0x12) &&
-        rider == audio->GetFocusRider(-1)) {
+        func_00235D58(this, 0x12) &&
+        rider == GetFocusRider(-1)) {
         func_0022F2F8();
     }
 }
@@ -1318,17 +1318,17 @@ int func_00233B70(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00233BA0__FP8cBXAudioP8cBoarderii);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00233BA0__8cBXAudioP8cBoarderii);
 #ifdef SKIP_ASM
 // 96.3%, see doc/problematic_functions.md
-void func_00233BA0(cBXAudio* audio, cBoarder* rider, int count, int kind)
+void cBXAudio::func_00233BA0(cBoarder* rider, int count, int kind)
 {
     if (rider->Unknown418 < 0 &&
-        func_00235D58(audio, 6) &&
+        func_00235D58(this, 6) &&
         D_0032DE8C != 6 &&
-        !audio->ReplayMode() &&
+        !ReplayMode() &&
         D_00337C58->Unknown730->Unknown1C->Unknown88 >= 2 &&
-        rider == audio->GetFocusRider(-1)) {
+        rider == GetFocusRider(-1)) {
         int player = 0;
         if (reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[0].Unknown14) == rider) {
             player = 1;
@@ -1433,13 +1433,13 @@ void func_00233FF0(cBXAudio* audio, cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00234058__FP8cBXAudio);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00234058__8cBXAudio);
 #ifdef SKIP_ASM
-void func_00234058(cBXAudio* audio)
+void cBXAudio::func_00234058()
 {
-    if (func_00235D58(audio, 0xD) &&
+    if (func_00235D58(this, 0xD) &&
         D_0032DE8C != 6 &&
-        !audio->ReplayMode()) {
+        !ReplayMode()) {
         func_0022EE00();
     }
 }
@@ -1477,15 +1477,15 @@ void func_00234308(cBXAudio* audio, cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00234558__FP8cBXAudioP8cBoarderi);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00234558__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-void func_00234558(cBXAudio* audio, cBoarder* rider, int which)
+void cBXAudio::func_00234558(cBoarder* rider, int which)
 {
-    if (!audio->ReplayMode() &&
+    if (!ReplayMode() &&
         rider->Unknown418 < 0 &&
         rider->Unknown41C == 1 &&
         D_0032DE8C != 6 &&
-        func_00235D58(audio, 0xE)) {
+        func_00235D58(this, 0xE)) {
         int parameter = 0;
         switch (which) {
         case 1:
@@ -1501,15 +1501,15 @@ void func_00234558(cBXAudio* audio, cBoarder* rider, int which)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00234610__FP8cBXAudioP8cBoarder);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00234610__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-void func_00234610(cBXAudio* audio, cBoarder* rider)
+void cBXAudio::func_00234610(cBoarder* rider, int)
 {
-    if (!audio->ReplayMode() &&
+    if (!ReplayMode() &&
         rider->Unknown418 < 0 &&
         rider->Unknown41C == 1 &&
         D_0032DE8C != 6 &&
-        func_00235D58(audio, 0xF)) {
+        func_00235D58(this, 0xF)) {
         func_0022F238();
     }
 }

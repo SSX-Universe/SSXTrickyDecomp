@@ -234,6 +234,11 @@ public:
     void func_002192A8(cBoarder* rider, int flag);
     void func_002197D8(cBoarder* rider);
     void func_00233EE0(cBoarder* rider);
+    void func_00233740(cBoarder* rider);
+    void func_00233BA0(cBoarder* rider, int previous, int current);
+    void func_00234058();
+    void func_00234558(cBoarder* rider, int value);
+    void func_00234610(cBoarder* rider, int value);
     // Called by the in-game overlays with the sound system object.
     void func_002138F0();
     void func_00213B38();

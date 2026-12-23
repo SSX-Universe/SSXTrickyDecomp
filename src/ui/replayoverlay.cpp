@@ -91,7 +91,7 @@ INCLUDE_ASM("ui/replayoverlay", func_001EF7F0);
 
 INCLUDE_ASM("ui/replayoverlay", func_001EF918);
 
-INCLUDE_ASM("ui/replayoverlay", func_001EF990);
+INCLUDE_ASM("ui/replayoverlay", func_001EF990__14cReplayOverlayi);
 
 INCLUDE_ASM("ui/replayoverlay", func_001EFDB0);
 

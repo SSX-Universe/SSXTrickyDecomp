@@ -146,6 +146,12 @@ public:
 
 // The part of the table that starts at 0x27DC: the retail code addresses the count, the entries and the
 // values after them from one base.
+// An entry of the roster's array at 0x33C (0x64 bytes).
+struct tAIUnknownRosterMode {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ char Unknown04[0x60];
+};
+
 class tAIUnknownRoster {
 public:
     /* 0x000 */ int Count; // the number of entries
@@ -153,9 +159,13 @@ public:
     /* 0x31C */ int Unknown31C; // an index into D_00332F28
     /* 0x320 */ int Unknown320; // a mode (3 and 5 read D_00332F28)
     /* 0x324 */ int Unknown324; // a random seed (BXrand)
-    /* 0x328 */ char Unknown328[8];
+    /* 0x328 */ char Unknown328[4];
+    /* 0x32C */ int Unknown32C;
     /* 0x330 */ unsigned short Unknown330;
-    /* 0x332 */ char Unknown332[0x5EE];
+    /* 0x332 */ char Unknown332[0xA];
+    /* 0x33C */ tAIUnknownRosterMode Unknown33C[15]; // per animation mode of tRaceLoadList
+    /* 0x918 */ int Unknown918; // the index of a rider
+    /* 0x91C */ char Unknown91C[4];
 };
 
 // What a slot's pointer at 0x14 leads to: five words, the bits of two of them are tested by index.
@@ -269,6 +279,9 @@ public:
     int func_00161900(int index);
     unsigned short func_001635B0();
     void func_00163358();
+    void func_00164FC0();
+    void func_00166FA0(int id, int course, int value);
+    void func_00166FE0(int id, int course, int value);
     void func_00163AA8();
     char* func_00164318(int index);
     void func_00164950(int index, char id);

@@ -15,7 +15,6 @@ unsigned int func_0023D4D8();
 bool func_00196858(cAIPath* arg, float value);
 float func_00197250(cPath* path, const t4vect& position, t4vect* nearest, float* distance);
 float func_00197478(cPath* path, const t4vect& position, t4vect* nearest, float* distance, int* node);
-t4Vector func_001979F8(cPath* path, float distance, int arg);
 float func_002510F8(float value); // the arc tangent
 
 // The direction of a vector in the ground plane.
@@ -325,7 +324,7 @@ void cBoarder::func_00118090()
 {
     Unknown340 = Unknown344;
     Unknown344 = func_00197478(Unknown57A4, Unknown140, &Unknown350, &Unknown348, &Unknown390);
-    Unknown360 = func_001979F8(Unknown57A4, Unknown344 + 800.0f, 0);
+    Unknown360 = Unknown57A4->getPathPos(Unknown344 + 800.0f, 0);
     if (Unknown418 < 0) {
         if (Unknown348 > 500.0f && D_00337C58->Unknown730->Unknown1C->Tick % 60 == 0) {
             func_00118830(0);
@@ -465,7 +464,7 @@ void cBoarder::func_00119D30(float first, float second, int third)
             Unknown3A4 = -1;
         }
     }
-    Unknown360 = func_001979F8(Unknown57A4, Unknown344 + 800.0f, 0);
+    Unknown360 = Unknown57A4->getPathPos(Unknown344 + 800.0f, 0);
     Unknown370 = getDirection(Unknown360.Vector.X - Unknown350.Vector.X, Unknown360.Vector.Y - Unknown350.Vector.Y);
     Unknown3C4 = -1;
     Unknown3A4 = -1;

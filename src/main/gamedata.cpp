@@ -868,7 +868,7 @@ void tAIUnknownTable::func_00164F78(int id, int value)
 }
 #endif
 
-INCLUDE_ASM("main/gamedata", func_00164FC0);
+INCLUDE_ASM("main/gamedata", func_00164FC0__15tAIUnknownTable);
 
 INCLUDE_ASM("main/gamedata", func_00165400__15tAIUnknownTablei);
 #ifdef SKIP_ASM

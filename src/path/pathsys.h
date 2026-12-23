@@ -15,6 +15,8 @@ struct tPathEventNode {
 
 // A path through the track. Only the members used by decompiled code are declared. Size 0x38 with the vtable
 // pointer (it sits after the members, GCC 2.x layout).
+struct tAIUnknown390;
+
 class cPath {
 public:
     // One segment of the path: its direction and length. Size 0x10.
@@ -45,6 +47,10 @@ public:
     // The position at a distance along the path (SSX 3 name; the flag is cleared past the end).
     t4Vector getPathPos(float distance, bool* onPath) const;
 
+    // The distance along the path of the point nearest to a position, which is stored with its distance from it.
+    // The rider's version starts at the segment of the last call.
+    float func_00197250(const t4vect& position, t4vect* nearest, float* distance);
+    float func_00197478(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last);
     // The sum of the segments' lengths.
     float getLength() const;
 
@@ -76,6 +82,8 @@ public:
 // The course's paths (SSX 3's cPathSys, an older layout).
 class cPathSys {
 public:
+    cEventPath* func_001982D0(t4vect* position, float distance);
+    int func_00197F08(const t4vect& position, cAIPath** paths, int count);
     int loadTrackPaths(char* data); // SSX 3 names
     int loadAIPaths(char* data);
     // Replay frames identify the rider's event and AI paths by index.
