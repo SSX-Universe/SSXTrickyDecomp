@@ -591,12 +591,22 @@ inline void invertRigid(t4Matrix& m)
     m.Rows[3] = position;
 }
 
+// Descriptive names: an instance's sphere tree and collision mesh for one of its model's meshes.
+inline bxSphereTree* getMeshTree(cObjUnknown346488* table, const tInstanceRecord* inst, int mesh)
+{
+    return &table->SphereTrees[inst->UnknownEC->Unknown12].Trees[mesh];
+}
+inline const tPolyModelMesh* getMeshPolyModel(cObjUnknown346488* table, const tInstanceRecord* inst, int mesh)
+{
+    return &table->PolyModelMeshes[inst->UnknownEC->Unknown12].Meshes[mesh];
+}
+
 cAnimObjectNode* func_0017D1C8(cControllerNode* node); // the animation node a controller node is part of
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00257DC0", func_00259030__FP17cObjUnknown346488RC8t4VectorPfPiP8t4Vector);
 #ifdef SKIP_ASM
-// 96.4%, see doc/problematic_functions.md
+// 97.9%, see doc/problematic_functions.md
 int func_00259030(cObjUnknown346488* table, const t4Vector& position, float* height, int* surface, t4Vector* normal)
 {
     t4Vector start = position;
@@ -626,15 +636,17 @@ int func_00259030(cObjUnknown346488* table, const t4Vector& position, float* hei
     tIntersectInfo info;
     cWorldLine line(start, end, (position.Vector.Z - start.Vector.Z) / (end.Vector.Z - start.Vector.Z),
                     kIntPrecision_High);
-    if (func_0025AFF8(table, &line, &info, 0) >= 0.0f) {
+    float t = func_0025AFF8(table, &line, &info, 0);
+    int found = 0;
+    if (t >= 0.0f) {
         *height = info.Ipos.Vector.Z;
         *surface = info.HitType == 0 ? info.Stype : 1;
         if (normal) {
             *normal = info.Inorm;
         }
-        return 1;
+        found = 1;
     }
-    return 0;
+    return found;
 }
 #endif
 
@@ -1205,7 +1217,6 @@ float func_0025B878(cObjUnknown346488* table, cWorldIntersectType* test, tInters
 
 INCLUDE_ASM("_Unknown/tu_00257DC0", func_0025BF48__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfoP15tInstanceRecord);
 #ifdef SKIP_ASM
-// 95.3%, see doc/problematic_functions.md
 float func_0025BF48(cObjUnknown346488* table, cWorldIntersectType* test, tIntersectInfo* info, tInstanceRecord* inst)
 {
     float best = 1.0e20f;
@@ -1258,13 +1269,10 @@ float func_0025BF48(cObjUnknown346488* table, cWorldIntersectType* test, tInters
             if (method == 2) {
                 hit = test->IsBoxInt(mesh->Data->BBoxMin, mesh->Data->BBoxMax, &point, &normal, &t);
             } else if (method == 3) {
-                tree = &table->SphereTrees[inst->UnknownEC->Unknown12].Trees[collideMesh];
-                collideMesh++;
+                tree = getMeshTree(table, inst, collideMesh++);
                 hit = test->IsSphTreeInt(tree, &point, &normal, &t);
             } else {
-                const tPolyModelMesh* polyMesh =
-                    &table->PolyModelMeshes[inst->UnknownEC->Unknown12].Meshes[collideMesh];
-                collideMesh++;
+                const tPolyModelMesh* polyMesh = getMeshPolyModel(table, inst, collideMesh++);
                 hit = test->IsMeshInt(polyMesh, mesh->Data->Flags & 1, &point, &normal, &t);
             }
             if (hit && EA::Math::fAbs(t - ideal) < EA::Math::fAbs(best - ideal)) {
