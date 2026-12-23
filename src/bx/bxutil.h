@@ -55,4 +55,7 @@ inline float frand(float lo, float hi)
     return lo + (hi - lo) * (value.f - 1.0f);
 }
 
+float func_0023D4F8(float lo, float hi); // a random float in [lo, hi)
+float func_0023D560(float middle, float range); // a random float up to range either side of middle
+
 #endif /* BX_BXUTIL_H */

@@ -33,4 +33,8 @@ public:
 };
 extern cObjUnknown346488 D_00346488;
 
+// The lights at a position: the ambient colour, and three colours and directions.
+void func_0025A160(cObjUnknown346488* object, const t4vect* position, struct tBoarderRenderVector* ambient,
+                   struct tBoarderRenderVector* colours, struct tBoarderRenderVector* directions);
+
 #endif /* OBJECT_OBJUNKNOWN346488_H */

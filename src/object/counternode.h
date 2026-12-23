@@ -41,8 +41,8 @@ struct tModelMesh {
     /* 0x00 */ int Unknown00; // the parent mesh, -1 for none
     /* 0x04 */ tMeshQuadRecord* Data; // 0 for none
     /* 0x08 */ char Unknown08[8];
-    /* 0x10 */ int Unknown10; // nonzero when the mesh has an animation frame
-    /* 0x14 */ const t4Matrix* Unknown14; // its matrix under its parent, 0 for none
+    /* 0x10 */ struct tAnimRecord* Unknown10; // its animation, 0 for none
+    /* 0x14 */ const t4Matrix* Unknown14; // its place when it has no animation, 0 for none
 };
 
 // A model, as far as the controller nodes use it (the SSX 3 decomp's tModelRecord has a resource ID, then the
@@ -56,7 +56,7 @@ struct tModelRecord {
     };
     /* 0xC */ char UnknownC[4];
     /* 0x10 */ int Unknown10; // flags; bit 0: a crowd
-    /* 0x14 */ char Unknown14[4];
+    /* 0x14 */ float Unknown14; // the length of its animation in 30ths of a second
     /* 0x18 */ t3Vector Unknown18; // the scale of the packed vertices
 };
 
@@ -83,6 +83,13 @@ struct tInstanceRecord {
         /* 0xF0 */ tMaterialBlockRecord* m_MaterialBlock;
     };
     /* 0xF4 */ struct tInstanceAudio* Audio; // descriptive name: the sound code's record (sound/icepick/worldsound.h)
+
+    // Descriptive name: where the transform puts the origin.
+    t4Vector getPosition() const
+    {
+        t4Vector position = m_fmTransform.Rows[3];
+        return position;
+    }
 };
 
 // An object driven by the world's scripts. Size 0x2C.
@@ -99,7 +106,7 @@ public:
     virtual void func_0013B7C8();
     virtual void func_0013B7C0();
     virtual int func_0013B7B8();
-    virtual void func_0013B7B0();
+    virtual int func_0013B7B0();
     virtual void func_0013B7A0();
     virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     virtual void func_0013B770(const tCollideInfo* collide, const tCollideInfo* hit); // something rolled into it

@@ -1,5 +1,7 @@
 #ifndef OBJECT_KEYFRAMEANIM_H
 #define OBJECT_KEYFRAMEANIM_H
+// Inline functions have out-of-line copies in object/keyframeanim (#pragma implementation in the .cpp).
+#pragma interface
 
 #include "common.h"
 #include "math/matrix.h"
@@ -71,14 +73,14 @@ public:
 // A keyframed animation that also builds a transform matrix for a mesh.
 class cMeshAnimFrame : public cAnimFrame {
 public:
-    cMeshAnimFrame();
+    cMeshAnimFrame() { init(); }
     void func_001CB658(const t4Matrix& matrix);
     void writeToReplayFrame(class cBxReplayFrame* data);
     void readFromReplayFrame(class cBxReplayFrame* data);
     virtual ~cMeshAnimFrame();
     virtual void update(float time);
     void init();
-    const t4Matrix& getFrameMatrix() const; // PSP name
+    const t4Matrix& getFrameMatrix() const { return FrameMatrix; } // PSP name
 
     /* 0x90 */ t4Matrix FrameMatrix;
 };

@@ -1,8 +1,11 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "keyframeanim.h"
 #include "math/eamath.h"
 #include "object/keyframeanim.h"
 
 void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
+#endif
 
 INCLUDE_ASM("object/keyframeanim", update__10cAnimFramef);
 #ifdef SKIP_ASM
@@ -145,12 +148,6 @@ INCLUDE_ASM("object/keyframeanim", __13cCamAnimFrame);
 INCLUDE_ASM("object/keyframeanim", __tf13cCamAnimFrame);
 
 INCLUDE_ASM("object/keyframeanim", getFrameMatrix__C14cMeshAnimFrame);
-#ifdef SKIP_ASM
-const t4Matrix& cMeshAnimFrame::getFrameMatrix() const
-{
-    return FrameMatrix;
-}
-#endif
 
 INCLUDE_ASM("object/keyframeanim", init__14cMeshAnimFrame);
 #ifdef SKIP_ASM
@@ -168,12 +165,6 @@ cMeshAnimFrame::~cMeshAnimFrame()
 #endif
 
 INCLUDE_ASM("object/keyframeanim", __14cMeshAnimFrame);
-#ifdef SKIP_ASM
-cMeshAnimFrame::cMeshAnimFrame()
-{
-    init();
-}
-#endif
 
 INCLUDE_ASM("object/keyframeanim", __tf14cMeshAnimFrame);
 
