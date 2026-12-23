@@ -188,7 +188,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 1861F0-186268 | `_Unknown/tu_00186268` (start) | class or vtable | `cAIUnknown64`'s functions (0x1861F0 here) lie on both sides and nowhere else | type info 0x186118; per-file copy of __builtin_delete 0x1861B0 end the file before it |
 | 186348-1864A0 | `_Unknown/tu_00186268` (end) | class or vtable | `cAIUnknown64`'s functions (0x186440 here) lie on both sides and nowhere else | - |
 | 1864A0-1864F8 | `_Unknown/tu_001864F8` (start) | class or vtable | `cVideoModule`'s functions (0x1864A0 here) lie on both sides and nowhere else | per-file copy of __builtin_delete 0x186460 ends the file before it |
-| 186B68-186BA8 | `_Unknown/tu_00186AB0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 186B68-186BA8 | `_Unknown/tu_001864F8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
 | 18E720-18E850 | `util/menu` (end) | class or vtable | `cMenuItem`'s functions (0x18E798 here) lie on both sides and nowhere else | - |
 | 194138-1957B0 | `replay/replay` (end) | class or vtable | `cUnknown193A78`'s functions (0x1956C0 here) lie on both sides and nowhere else | - |
 | 1957B0-196128 | `_Unknown/tu_00196128` (start) | class or vtable | `cUnknown195FF0`'s functions (0x1957B0 here) lie on both sides and nowhere else | static initialiser 0x1955E8; per-file copy of __builtin_delete 0x195770 end the file before it |
@@ -398,6 +398,7 @@ only what GCC writes at the end of a file.
 | 177F00-1781C0 | `_Unknown/tu_00175450` | the name strings of its type info (CamScene 0x3835A8, CamPath 0x3835B8, CamAnimation 0x3835C8, cOfflineObject 0x3835E8) stand in one run with cBxCamera's (0x3831B8, used by 0x177EC0 of the unit), 39 strings and their base tables without a repeat | the copy of operator delete 0x178180 ends the file |
 | 270038-2702E0 | `_Unknown/tu_0026FE50` | it holds the type info, destructors and inline functions of the list operators that this file's own functions create (0x26FE50, 0x26FEB8, 0x26FF40, 0x26FF88), behind the static initialiser; the object compiled from this file writes those same operators | the copy of operator delete 0x2702A0 ends the file; cFE3DSound's constructor 0x2702E0 is an ordinary function |
 | 238DD0-2391C8 | `_Unknown/tu_00238AF0` | both hold functions of SphereTreeBufCache (initCache 0x238AF0; purgeCache 0x238DD0 and AllocBuf 0x238F50) one after the other, with nothing between that GCC writes at the end of a file | the copy of operator delete 0x239188 ends the file; an ordinary function follows at 0x2391C8 |
+| 186AB0-186BA8 | `_Unknown/tu_001864F8` | it holds only cVideoModule's and cGameModule's type info, cGameModule's destructor and a copy of operator delete, behind this file's static initialiser (0x186A00); the object compiled from this file writes both type infos there since cVideoModule's slot 3 is inline in the header (936c79f3) | the copy of operator delete 0x186B68 ends the file |
 
 ## Small units kept
 

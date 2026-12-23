@@ -216,7 +216,6 @@ segments:
       - [0x86b18, cpp, util/courseresolve]  # descriptive
       - [0x871f0, cpp, _Unknown/tu_00186268]
       - [0x874a0, cpp, _Unknown/tu_001864F8]
-      - [0x87ab0, cpp, _Unknown/tu_00186AB0]
       - [0x87ba8, cpp, _Unknown/unk_00186BA8]
       - [0x87bb0, cpp, _Unknown/tu_00186BB0]
       - [0x89990, cpp, bx/core/logprint]
@@ -790,7 +789,6 @@ segments:
       - [0x2890c0, .rodata, util/courseresolve]
       - [0x2894f0, .rodata, _Unknown/tu_00186268]
       - [0x289558, .rodata, _Unknown/tu_001864F8]
-      - [0x2899b8, .rodata, _Unknown/tu_00186AB0]
       - [0x289c60, .rodata, _Unknown/tu_00186BB0]
       - [0x28a978, .rodata, util/menu]
       - [0x28b0a0, .rodata, replay/replay]
