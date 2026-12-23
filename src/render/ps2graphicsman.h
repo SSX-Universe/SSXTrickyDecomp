@@ -213,6 +213,7 @@ public:
 // bit-fields shows in the order the compiler stores them against the bool flags (they do not alias, plain bytes do).
 class tPS2DrawState {
 public:
+    void func_001EA138();
     virtual void func_001C71B0(); // resets every field to its default, 0xFFFF the two at 8 and 0xA
     /* 0x00 */ int Unknown00;
     /* 0x04 */ unsigned short Unknown04;

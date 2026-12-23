@@ -515,6 +515,7 @@ IsOk__12cPS2GridMesh = 0x001E8DC8; //type:func
 __tf15cPS2GraphicsMan = 0x001EA070; //type:func
 __15cPS2GraphicsMan = 0x001EA0C0; //type:func
 _$_15cPS2GraphicsMan = 0x001EA130; //type:func
+func_001EA138__13tPS2DrawState = 0x001EA138; //type:func
 __tf12cGraphicsMan = 0x001EA318; //type:func
 func_001EA408__Fii = 0x001EA408; //type:func
 func_001F1258__14cUnknown1F10C0 = 0x001F1258; //type:func

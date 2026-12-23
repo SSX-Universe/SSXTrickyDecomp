@@ -1882,7 +1882,7 @@ int cPS2GraphicsMan::AddTexture(const char* data, const char* name, unsigned int
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPC5SHAPE);
 #ifdef SKIP_ASM
-// 86.0%, see doc/problematic_functions.md
+// 94.6%, see doc/problematic_functions.md
 // Replaces a texture's pixels with a shape's. A refpacked shape is unpacked into a temporary copy first.
 void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
 {
@@ -1893,9 +1893,8 @@ void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
     }
     if (reinterpret_cast<const unsigned char*>(shape + 1)[0] == 0x10 &&
         reinterpret_cast<const unsigned char*>(shape + 1)[1] == 0xFB) {
-        const unsigned char* packed = reinterpret_cast<const unsigned char*>(shape + 1);
         // The size the block unpacks to: three bytes, high byte first.
-        const unsigned char* sizeBytes = packed + 2;
+        const unsigned char* sizeBytes = reinterpret_cast<const unsigned char*>(shape + 1) + 2;
         int unpackedSize = 0;
         int n = 3;
         while (n--) {
@@ -1907,7 +1906,7 @@ void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
             MEM_fill(buffer, 0, size);
         }
         MEM_move(buffer, shape, 0x10);
-        REF_decode(packed, buffer + 1, 1);
+        REF_decode(shape + 1, buffer + 1, 1);
         buffer->type &= 0x7F;
         mTexMan->SetNewTextureData(reinterpret_cast<const char*>(buffer + 1), clut, textureId);
         REAL__MEM_free(buffer);
@@ -1918,6 +1917,35 @@ void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPCcT2);
+#ifdef SKIP_ASM
+// Replaces a texture's pixels with those of an image in memory (its header, then the pixels), with a separate palette.
+void cPS2GraphicsMan::SetNewTextureData(int textureId, const char* data, const char* clut)
+{
+    const SHAPE* shape = reinterpret_cast<const SHAPE*>(data);
+    if (reinterpret_cast<const unsigned char*>(shape + 1)[0] == 0x10 &&
+        reinterpret_cast<const unsigned char*>(shape + 1)[1] == 0xFB) {
+        // The size the block unpacks to: three bytes, high byte first.
+        const unsigned char* sizeBytes = reinterpret_cast<const unsigned char*>(shape + 1) + 2;
+        int unpackedSize = 0;
+        int n = 3;
+        while (n--) {
+            unpackedSize = (unpackedSize << 8) + *sizeBytes++;
+        }
+        int size = unpackedSize + 0x10;
+        SHAPE* buffer = static_cast<SHAPE*>(REAL__MEM_alloc("unpack", size, 0x10));
+        if (buffer) {
+            MEM_fill(buffer, 0, size);
+        }
+        MEM_move(buffer, shape, 0x10);
+        REF_decode(shape + 1, buffer + 1, 1);
+        buffer->type &= 0x7F;
+        mTexMan->SetNewTextureData(reinterpret_cast<const char*>(buffer + 1), clut, textureId);
+        REAL__MEM_free(buffer);
+    } else {
+        mTexMan->SetNewTextureData(reinterpret_cast<const char*>(shape + 1), clut, textureId);
+    }
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", LockFrameToTexture__15cPS2GraphicsManib);
 #ifdef SKIP_ASM
@@ -4097,7 +4125,30 @@ INCLUDE_ASM("render/ps2graphicsman", __15cPS2GraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", _$_15cPS2GraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA138);
+INCLUDE_ASM("render/ps2graphicsman", func_001EA138__13tPS2DrawState);
+#ifdef SKIP_ASM
+// The same code as func_001C71B0 (nothing calls it).
+void tPS2DrawState::func_001EA138()
+{
+    Unknown0F = 3;
+    Unknown12 = 1;
+    Unknown13 = 2;
+    Unknown06 = 12;
+    Unknown0E = 0;
+    Unknown04 = 0;
+    Unknown10 = 0;
+    Unknown00 = 0;
+    Unknown11 = 0;
+    Unknown14 = 0;
+    Unknown15 = 0;
+    Unknown0C = 0;
+    Unknown16 = 0;
+    Unknown17 = 0;
+    Unknown0D = 0;
+    Unknown08 = -1;
+    Unknown0A = -1;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001EA198);
 
