@@ -1153,7 +1153,7 @@ static inline void setDirection(cAIUnknown46C0* sequences, int fakie, float angl
 }
 
 // Descriptive name.
-static inline t4Matrix* getMatrices(cAIUnknown3CF8* bones)
+static inline t4Matrix* getMatrices(cUnknown205018* bones)
 {
     return bones ? bones->Unknown4 : 0;
 }
@@ -1167,8 +1167,8 @@ void cBoarder::func_0011A840(int countdown)
     matrix = t4Matrix::Identity;
     Unknown79C.func_002083D8(&matrix);
     Unknown79C.func_002083E8(&matrix);
-    t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8);
-    t4Matrix* base = getMatrices(Unknown79C.Unknown3CFC);
+    t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8[0]);
+    t4Matrix* base = getMatrices(Unknown79C.Unknown3CF8[1]);
     t3Matrix rotation = as3Matrix(base[0]);
     rotation.transpose();
     Unknown3D0 = rotation * as3Matrix(bones[15]);

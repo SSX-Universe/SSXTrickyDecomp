@@ -4,6 +4,7 @@
 
 #include "math/matrix.h"
 #include "render/mdfblendedmatrix.h"
+#include "_Unknown/tu_00203E98.h"
 
 // A rider's model as the graphics manager draws it. The tMdf types are SSX 3's (its archive's layouts are a little
 // different); the others and the members without an SSX 3 name are descriptive.
@@ -46,7 +47,6 @@ struct tMdfModelHeader {
 };
 
 struct tCharModel;
-class cAIUnknown79CTimer;
 
 // The start of a rider's model file (SSX 3's names and layout, from the PSP build).
 struct tMdfArchive {
@@ -90,11 +90,21 @@ struct tCharModelPart {
 // Size 0x5900: the code at 0x00207238 steps through cAIUnknown79C::Unknown3F18 with it. Only what decompiled code uses is
 // declared.
 struct tCharModel {
+    tCharModel() : NumParts(0), Parts(0), Unknown4C(0), NumBlendedMatrices(0), Unknown4C60(1) {}
+    ~tCharModel();
+    void func_00206AC0(const tUnknown205080Header* header, const void* data);
+    void func_00206C10();
     void func_00206D68(int numParts); // makes the parts, which are empty
+    void func_00206E30(float scale);
+    void func_00206EA0(cAIUnknown4838* textures);
+    void func_00206F10(cAIUnknown4838* textures);
+    // Descriptive name: the part with an ID, 0 if the model has none.
+    cUnknown205018* getPart(int id) { return Unknown08[id] < 0 ? 0 : &Parts[Unknown08[id]]; }
 
     /* 0x00 */ int NumParts;
-    /* 0x04 */ tCharModelPart* Parts;
-    /* 0x08 */ char Unknown08[0x48];
+    /* 0x04 */ cUnknown205018* Parts;
+    /* 0x08 */ int Unknown08[17]; // the parts' numbers by their ID, -1 for none
+    /* 0x4C */ int Unknown4C;
     /* 0x50 */ int NumBlendedMatrices;
     /* 0x0054 */ tMdfBlendedMatrix BlendedMatrices[256];
     /* 0x0C60 */ t4Matrix Unknown0C60[256];

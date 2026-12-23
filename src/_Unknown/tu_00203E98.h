@@ -13,6 +13,7 @@ class cAIUnknown7C0;
 // class itself is unnamed). The rider keeps a pair of them at 0x79C.
 class cAIUnknown79CTimer {
 public:
+    cAIUnknown79CTimer();
     ~cAIUnknown79CTimer();
     void func_00203E98(int size);
     char* func_00203F60(int size);
@@ -147,6 +148,8 @@ public:
     void func_00205670(cAIUnknown4838* textures);
     void func_002057A0(int parent, t4Matrix* matrix);
     t4Vector func_002059F8(int index, t4Matrix* matrices);
+    void func_00205A78(t4Matrix* matrix, void* first, void* second);
+    void func_00205E98(int joint, int joint2, int joint3, void* unknown, t4Matrix* matrices);
     void func_00206818(cUnknown205018** parts);
 
     /* 0x00 */ cAIUnknown7C0* Unknown00; // the skeleton it is posed with
