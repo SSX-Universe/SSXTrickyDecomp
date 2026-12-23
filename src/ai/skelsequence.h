@@ -55,7 +55,7 @@ public:
     // Descriptive name: turns every sequence of the list by an angle.
     void changeHeadingOffset(float delta);
     // Descriptive name: sets the mirror flag of every sequence of the list.
-    void setIsFlipped(int value);
+    void setIsFlipped(bool value);
     // Descriptive name: the list's sequence with this id.
     cBoarderSequence* getSequence(int id);
     // Descriptive name: makes a sequence.

@@ -9,7 +9,6 @@
 #include "ui/overlayman.h"
 #include "util/menu.h"
 
-extern cMenuSys D_00337E08;
 extern int gRenderBuckets[13]; // the buckets that are drawn, in order
 
 INCLUDE_ASM("_Unknown/tu_001C7290", renderBuckets__FP5cGame);

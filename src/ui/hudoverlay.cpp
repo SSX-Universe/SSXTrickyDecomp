@@ -29,13 +29,11 @@ extern int D_0032CA10;
 // Descriptive name: The places of the HUD's parts, one table for each layout.
 extern tHUDTable gHUDLayouts[];
 extern tHUDLetter D_00338198[6];
-extern tScoreColour D_00338120[6];
 
 void formatRaceTime(int time, unsigned short* out);
 void func_001A6C90(int time, unsigned short* out);
 int func_0019E7A0(int points, tARGB* colour); // the colour for a score and its index
 char* narrowText(char* dest, const unsigned short* src); // narrows a string
-void func_001FC178(void* record, float a, float b, float c, float d, int arg);
 
 inline tHUDEntry* cHUDOverlay::getEntry(int index)
 {

@@ -710,17 +710,17 @@ void cFEStateMCOverlay::SetState(int state)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291DA8__17cFEStateMCOverlayiii);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291DA8__17cFEStateMCOverlayibi);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_00291DA8(int id, int arg, int flags)
+void cFEStateMCOverlay::func_00291DA8(int id, bool visible, int flags)
 {
-    func_00291E00(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id), arg, flags);
+    func_00291E00(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id), visible, flags);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291E00__17cFEStateMCOverlayPCUsii);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291E00__17cFEStateMCOverlayPCUsbi);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_00291E00(const unsigned short* text, int visible, int flags)
+void cFEStateMCOverlay::func_00291E00(const unsigned short* text, bool visible, int flags)
 {
     t4Vector lineSize;
     t4Vector boxSize;
@@ -812,9 +812,9 @@ void cFEStateMCOverlay::func_002923B8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292428__17cFEStateMCOverlayi);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292428__17cFEStateMCOverlayb);
 #ifdef SKIP_ASM
-void cFEStateMCOverlay::func_00292428(int visible)
+void cFEStateMCOverlay::func_00292428(bool visible)
 {
     getWidget(this, 0xB)->setVisible(visible);
     getWidget(this, 0x15)->setVisible(visible);

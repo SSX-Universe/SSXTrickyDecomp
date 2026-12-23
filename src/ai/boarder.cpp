@@ -10,6 +10,7 @@
 #include "camera/camera.h"
 #include "path/pathsys.h"
 #include "main/lessonman.h"
+#include "_Unknown/tu_00169E38.h"
 #include "_Unknown/tu_00257DC0.h"
 #include "intersect/worldline.h"
 #include "object/objunknown346488.h"
@@ -27,7 +28,6 @@ union tComputerInput {
 };
 
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
-extern int kTrickInputs[][3][60];
 bool isResetPermitted(cAIPath* arg, float value);
 
 void* getGroupPatch(cAIUnknownRefMan* man, int group, int node, int patch);
@@ -110,12 +110,12 @@ void cBoarder::initAlways()
     Unknown108 = 0.0f;
     Unknown2E4 = 0.0f;
     Unknown300 = 0.0f;
-    LeanAngle = 0;
-    Unknown284.set(1.0f);
     Unknown304 = 0;
+    LeanAngle = 0;
     Unknown29C = 0;
     Unknown384 = 0;
     Unknown388 = 0;
+    Unknown284.set(1.0f);
     scheduleGoodReaction(0, 0.0f);
     scheduleBadReaction(0);
     Unknown46C0.reset();
@@ -124,9 +124,9 @@ void cBoarder::initAlways()
     }
     Unknown470.setBones(Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0);
     Unknown470.init(Unknown464->Unknown60);
+    Unknown428 = 0;
     Unknown430.clear();
     Unknown424 = MS_None;
-    Unknown428 = 0;
 
     t4Vector direction = AIPath->func_00197738(0.0f);
     float angle = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
@@ -158,22 +158,22 @@ void cBoarder::initAlways()
     }
 
     const tAIUnknown24* part = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[1];
+    SurfaceType = 1;
     Unknown1CC = 0;
+    Unknown118 = 0;
     PowderDepth1G = part->PowderDepth1G;
     PowderDepth3G = part->PowderDepth3G;
-    Unknown1B4 = Unknown464->Unknown40;
     Unknown2D0 = Position;
-    SurfaceType = 1;
-    Unknown118 = 0;
+    Unknown1B4 = Unknown464->Unknown40;
     Unknown16C = -1;
     Unknown42C = -1;
     Unknown10C = -1;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     Unknown110 = 0;
     Unknown12C = 1.0f;
     Unknown130 = 0.0f;
     Unknown100 = -1;
     Unknown450 = t3Vector(Position.Vector.X, Position.Vector.Y, Position.Vector.Z);
-    tAIUnknownRoster* roster = D_0032B390.getRoster();
     SpeedBoostSec = 0.0f;
     Unknown138 = 0.0f;
     Unknown13C = 0;
@@ -181,11 +181,11 @@ void cBoarder::initAlways()
     Unknown30C = 0.0f;
     Unknown164 = 0.0f;
     Unknown168 = 0.0f;
-    Unknown418 = -1;
     DistanceLeft = MinDistanceLeft = TrackPath->BaseDistanceLeft;
     PathPos = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-    IntersectPos = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     Unknown37C = 0.0f;
+    IntersectPos = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    Unknown418 = -1;
     if (roster->Unknown31C == 8) {
         for (int i = 0; i < gPaths.NumTrackPaths; i++) {
             cEventPath* path = &gPaths.TrackPaths[i];
@@ -211,7 +211,7 @@ void cBoarder::initAlways()
     AirPredictor.reset();
     Unknown5820.evReset();
     Unknown5820.reset();
-    Unknown1DC = 0;
+    Unknown1DC = tUnknown1DC_0;
     Unknown5820.setUnknown24C(this);
 }
 #endif
@@ -1191,7 +1191,7 @@ INCLUDE_ASM("ai/boarder", putAtGate__8cBoarderi);
 #ifdef SKIP_ASM
 // Descriptive name: turns the rider's sequences to an angle. Inlined in retail: written in place, putAtGate drops to
 // 99.8%, because the two stores no longer go through the saved address of the sequences.
-static inline void setDirection(cAIUnknown46C0* sequences, int fakie, float angle)
+static inline void setDirection(cAIUnknown46C0* sequences, bool fakie, float angle)
 {
     sequences->Unknown020 = minradian(angle);
     sequences->Unknown014 = fakie;
@@ -1662,7 +1662,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     Unknown238.clear();
     Unknown250.clear();
     Unknown25C.clear();
-    Unknown1DC = 0;
+    Unknown1DC = tUnknown1DC_0;
     Unknown268.clear();
     GroundNormal = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
     Unknown274 = 0.0f;
@@ -1808,8 +1808,8 @@ INCLUDE_ASM("ai/boarder", chooseRandomGrab__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::chooseRandomGrab()
 {
-    int* row = kTrickInputs[Unknown464->Unknown5C][Unknown464->Unknown44];
-    return row[(func_0023D4D8() % 15) * 4];
+    int (*row)[4] = kTrickInputs[Unknown464->Unknown5C][Unknown464->Unknown44];
+    return row[func_0023D4D8() % 15][0];
 }
 #endif
 
@@ -1817,8 +1817,8 @@ INCLUDE_ASM("ai/boarder", func_0011D3D8__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::func_0011D3D8()
 {
-    int* row = kTrickInputs[Unknown464->Unknown5C][Unknown464->Unknown44];
-    return row[(func_0023D4D8() & 3) * 4];
+    int (*row)[4] = kTrickInputs[Unknown464->Unknown5C][Unknown464->Unknown44];
+    return row[func_0023D4D8() & 3][0];
 }
 #endif
 

@@ -10,6 +10,7 @@
 #include "sound/bxaudio.h"
 #include "main/gamedata.h"
 #include "math/eamath.h"
+#include "object/scriptnode.h"
 #include "ui/overlayman.h"
 #include "sound/icepick/worldtriggermanager.h"
 
@@ -476,8 +477,8 @@ void cEndRaceHandler::goOn(cAI& ai)
 #endif
 
 #include "ui/replayoverlay.h"
+#include "_Unknown/tu_0016B9A0.h"
 
-int func_0016BAA8(int score, int course);
 extern int D_0032ECA0;
 
 INCLUDE_ASM("ai/aistate", OnGainState__15cEndRaceHandlerR3cAI);

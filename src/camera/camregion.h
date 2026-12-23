@@ -34,6 +34,11 @@ class CamRegion : public cOfflineObject {
 public:
     CamRegion(const char* name);
     CamRegion(tCamRegionData* data) { Data = data; }
+    // Descriptive names. Retail's cBxCamera::update turns these three into a bool and compares it with 1, which
+    // is an inline that returns bool compared with true.
+    bool isUnknown164() { return Data->Unknown164; }
+    bool isUnknown168() { return Data->Unknown168; }
+    bool isUnknown16C() { return Data->Unknown16C; }
     // Descriptive name: whether the region's target is in the state the region is for.
     int isInState(tCamTarget* targets);
     // Descriptive name: whether the region's target is inside it, and in the state it is for.

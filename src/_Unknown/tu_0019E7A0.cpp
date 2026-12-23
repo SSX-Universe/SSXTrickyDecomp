@@ -3,8 +3,6 @@
 #include "ui/hudoverlay.h"
 #include "ui/uidef.h"
 
-extern tScoreColour D_00338120[6];
-
 INCLUDE_ASM("_Unknown/tu_0019E7A0", func_0019E7A0__FiP5tARGB);
 #ifdef SKIP_ASM
 // The colour for a score and its index: the last one whose points it reaches.

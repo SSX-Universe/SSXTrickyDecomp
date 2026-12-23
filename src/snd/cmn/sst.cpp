@@ -208,7 +208,7 @@ void func_002D1E30(SNDSTREAMCHANNEL* stream, void* chunk)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsedata);
 #ifdef SKIP_ASM
-// 95.3%, see doc/problematic_functions.md
+// 98.0%, see doc/problematic_functions.md
 // Submits a data chunk to the packet player. The chunk has its length in frames, each channel's offset, then the
 // samples.
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
@@ -229,7 +229,7 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
         packet.psamples[i] = samples + *offsets++;
     }
     request = &stream->Unknown00[stream->Unknown17];
-    if (packet.numframes == 0) {
+    if (static_cast<int>(packet.numframes) == 0) {
         request->Unknown20++;
         STREAM_release(stream->streamhandle, chunk);
         return;

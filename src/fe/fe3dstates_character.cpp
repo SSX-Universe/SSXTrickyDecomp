@@ -77,7 +77,7 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AF520);
 
 INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
-// 98.3%, see doc/problematic_functions.md
+// 98.7%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::onCreateScreen()
 {
     func_00274208(105.0f, Unknown2E == 0 ? 0xDA7 : 0xDA8, 0x200A);
@@ -2827,7 +2827,7 @@ INCLUDE_RODATA("fe/fe3dstates_character", D_003AFB58);
 
 INCLUDE_ASM("fe/fe3dstates_character", onCreateScreen__21cFE3DStateCustomBoard);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
+// 99.8%, see doc/problematic_functions.md
 void cFE3DStateCustomBoard::onCreateScreen()
 {
     int player = Unknown2E;

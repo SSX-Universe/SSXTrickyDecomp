@@ -243,6 +243,35 @@ def static_init_step(unit: str) -> str:
     return "true"
 
 
+def asm_keep_funcs() -> Dict[str, List[str]]:
+    """{unit: [function...]} of config/linked_asm_funcs.txt: the functions of linked units that don't match yet. The unit's
+    linked object keeps retail's asm for them (tools/asm_keep.py; "Stage B" in doc/data_sections.md)."""
+    out: Dict[str, List[str]] = {}
+    table = ROOT / "config" / "linked_asm_funcs.txt"
+    if table.exists():
+        for line in table.read_text().splitlines():
+            fields = line.split("#", 1)[0].split()
+            if len(fields) == 2 and fields[0] in LINKED_CXX_UNITS:
+                out.setdefault(fields[0], []).append(fields[1])
+    return out
+
+
+def linked_build(entry: LinkerEntry, language: str) -> dict:
+    """current_build for the matching build: a linked unit's object, with retail's asm for the functions it keeps."""
+    out = current_build(entry, language)
+    unit = linked_unit(entry)
+    funcs = asm_keep_funcs().get(unit)
+    if not funcs:
+        return out
+    obj = entry.object_path             # an edge's variables don't see $out
+    names = shlex.quote(",".join(funcs))
+    out.setdefault("variables", {})
+    out["variables"]["keep_cut"] = ninja_syntax.escape(f"python3 tools/asm_keep.py cut {obj}.s {unit} {names} && ")
+    out["variables"]["keep_merge"] = ninja_syntax.escape(f"python3 tools/asm_keep.py merge {obj}.s {obj} && ")
+    out["implicit"] = ["tools/asm_keep.py"] + [f"asm/nonmatchings/{unit}/{f}.s" for f in funcs]
+    return out
+
+
 def current_build(entry: LinkerEntry, language: str) -> dict:
     """The rule, flags and variables that compile a C/C++ unit's decompiled code (language: "cc" or "cpp")."""
     unit = str(Path(entry.src_paths[0]).with_suffix("")).removeprefix("src/")
@@ -383,6 +412,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         extra_flags: str = "",
         collect_objdiff: bool = False,
         orig_entry=None,
+        implicit: List[str] = None,
     ):
         """
         Helper function to build objects.
@@ -432,7 +462,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                 rule=task,
                 inputs=[str(s) for s in src_paths],
                 variables=build_vars,
-                implicit=implicit_inputs.get(task),
+                implicit=(implicit_inputs.get(task) or []) + (implicit or []),
                 implicit_outputs=implicit_outputs,
             )
             # Collect for objdiff.json if requested
@@ -519,7 +549,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                 f"{GAME_DIR}/bin/ee-gcc -xc++ -E -include {GAME_PRAGMA_FIX} {COMMON_INCLUDES} {GAME_PATH_FLAG} {COMMON_CFLAGS} "
                 f"{COMMON_CXXFLAGS} $in $cflags {write_headers} -o $out.ii && "
                 f"{game_cc1plus} $out.ii -quiet -dumpbase $in {COMMON_CFLAGS} {COMMON_CXXFLAGS} $unitflags -o $out.s && "
-                f"{GAME_AS} -o $out $out.s && {strip} && $sti_step $out",
+                f"${{keep_cut}}{GAME_AS} -o $out $out.s && ${{keep_merge}}{strip} && $sti_step $out",
         **headers,
     )
 
@@ -528,14 +558,14 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     ninja.rule(
         "cc_ee_as",
         description="cc $in",
-        command=f"{COMPILE_C_RULE} $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        command=f"{COMPILE_C_RULE} $cflags {write_headers} -S -o $out.s && ${{keep_cut}}{ee_as} && ${{keep_merge}}{strip}",
         **headers,
     )
 
     ninja.rule(
         "cpp_ee_as",
         description="cpp $in",
-        command=f"{COMPILE_CXX_RULE} $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        command=f"{COMPILE_CXX_RULE} $cflags {write_headers} -S -o $out.s && ${{keep_cut}}{ee_as} && ${{keep_merge}}{strip}",
         **headers,
     )
 
@@ -544,14 +574,14 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     ninja.rule(
         "cc_sn_ee_as",
         description="cc (sn) $in",
-        command=no_sn if not sn_gcc else f"{sn_gcc} {SN_FLAGS} $in $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        command=no_sn if not sn_gcc else f"{sn_gcc} {SN_FLAGS} $in $cflags {write_headers} -S -o $out.s && ${{keep_cut}}{ee_as} && ${{keep_merge}}{strip}",
         **headers,
     )
 
     ninja.rule(
         "cpp_sn_ee_as",
         description="cpp (sn) $in",
-        command=no_sn if not sn_gcc else f"{sn_gcc} -xc++ {SN_FLAGS} {COMMON_CXXFLAGS} $in $cflags {write_headers} -S -o $out.s && {ee_as} && {strip}",
+        command=no_sn if not sn_gcc else f"{sn_gcc} -xc++ {SN_FLAGS} {COMMON_CXXFLAGS} $in $cflags {write_headers} -S -o $out.s && ${{keep_cut}}{ee_as} && ${{keep_merge}}{strip}",
         **headers,
     )
 
@@ -564,7 +594,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
             description=f"{language} (990721) $in",
             command=no_990721 if not has_990721 else
                     f"{EE_990721_DIR}/bin/ee-gcc {flags}{EE_990721_FLAGS} $in $cflags {write_headers} -S -o $out.s && "
-                    f"{as_990721} && {strip}",
+                    f"${{keep_cut}}{as_990721} && ${{keep_merge}}{strip}",
             **headers,
         )
 
@@ -610,7 +640,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         elif isinstance(seg, splat.segtypes.common.cpp.CommonSegCpp):
             if not dual_objects and linked_unit(entry) in LINKED_CXX_UNITS:
                 # stage B: the link takes the unit's compiled object (the obj/current compile) at splat's path
-                build(entry.object_path, entry.src_paths, **current_build(entry, "cpp"))
+                build(entry.object_path, entry.src_paths, **linked_build(entry, "cpp"))
             elif dual_objects:
                 build(entry.object_path, entry.src_paths, "cpp", out_dir="obj/target", extra_flags=unit_cflags(entry), collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, out_dir="obj/current", **current_build(entry, "cpp"))
@@ -618,7 +648,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                 build(entry.object_path, entry.src_paths, "cpp", extra_flags=unit_cflags(entry))
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             if not dual_objects and linked_unit(entry) in LINKED_CXX_UNITS:
-                build(entry.object_path, entry.src_paths, **current_build(entry, "cc"))
+                build(entry.object_path, entry.src_paths, **linked_build(entry, "cc"))
             elif dual_objects:
                 build(entry.object_path, entry.src_paths, "cc", out_dir="obj/target", extra_flags=unit_cflags(entry), collect_objdiff=True, orig_entry=entry)
                 build(entry.object_path, entry.src_paths, out_dir="obj/current", **current_build(entry, "cc"))

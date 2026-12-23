@@ -25,6 +25,7 @@
 #include "main/gamedata.h"
 #include "main/loadmodules.h"
 #include "object/objnodes.h"
+#include "object/scriptnode.h"
 #include "synctask.h"
 #include "render/ps2graphicsman.h"
 #include "sound/bxaudio.h"
@@ -61,9 +62,6 @@ int bxStringHash(char* name);
 cListNode* findByHashName(cList* list, unsigned int hash);
 int isPadConnected(tFE3DUnknown74* record);
 
-
-// Fires a script event by name.
-void func_0013BAD8(const char* name);
 
 INCLUDE_ASM("fe/fe3dscene", func_00262960__14tFE3DUnknown70c);
 #ifdef SKIP_ASM
@@ -435,7 +433,7 @@ void cFE3D::func_00182068()
 
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
+// 99.4%, see doc/problematic_functions.md
 void cFE3D::Init()
 {
     int flags = mb_default;

@@ -77,7 +77,7 @@ public:
     void placeNewest(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
                        const t4Vector& velocity, float width, float alpha);
 
-    /* 0x0000 */ int Unknown0000; // whether the trail is being made
+    /* 0x0000 */ bool Unknown0000; // whether the trail is being made
     /* 0x0004 */ int Unknown0004;
     /* 0x0008 */ char Unknown0008[8];
     /* 0x0010 */ t4Vector Unknown0010; // where the last particle was added
@@ -93,13 +93,17 @@ public:
     /* 0x0060 */ tBoardSprayParticle1C20 Unknown0060[75];
 };
 
+// Descriptive name: how a particle is blended (the number goes to SetBlendMode). Retail's store of it doesn't alias the
+// ints beside it, so it is an enum.
+enum tBoardSprayBlend { tBoardSprayBlend_0, tBoardSprayBlend_5 = 5 };
+
 // One particle of the third ring (unnamed). Size 0x150.
 struct tBoardSprayParticle4B60 {
     tBoardSprayParticle4B60() {}
 
     /* 0x000 */ tParticleEmitter Unknown000; // drawn while it has particles
     /* 0x140 */ int Unknown140;              // the texture
-    /* 0x144 */ int Unknown144;              // for SetBlendMode
+    /* 0x144 */ tBoardSprayBlend Unknown144; // for SetBlendMode
     /* 0x148 */ char Unknown148[8];
 };
 

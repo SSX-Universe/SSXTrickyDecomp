@@ -4791,7 +4791,7 @@ void cHiScoreRecordOverlay::updateOverlay()
 
 INCLUDE_ASM("ui/overlayman", func_001B81B8__21cHiScoreRecordOverlay);
 #ifdef SKIP_ASM
-// 90.5%, see doc/problematic_functions.md
+// 96.5%, see doc/problematic_functions.md
 int cHiScoreRecordOverlay::func_001B81B8()
 {
     tHiScoreRecord* record = &D_0032ECA0[Unknown110];
@@ -4816,7 +4816,8 @@ int cHiScoreRecordOverlay::func_001B81B8()
             D_00343050->SayNewRecord(i);
             if (ReplaceName) {
                 libc__strcpy_newlib_(Name, entry->Unknown00);
-                formatText(Unknown070, appText(0x114), Name);
+                const unsigned short* format = appText(0x114);
+                formatText(Unknown070, format, Name);
             }
         } else {
             gResultsRowColours[i] = kResultsColourNone;
@@ -4977,6 +4978,9 @@ void cSaveOverlay::func_001D3A88()
 
 INCLUDE_ASM("ui/overlayman", drawSaveScreen__12cSaveOverlay);
 #ifdef SKIP_ASM
+// y, step and x are each set again for the second part of the screen, as retail shows: 86.4 (the first line) and 288.0
+// are both in f24, 36.0 and -2.0 in f26, 448.0 and 420.0 in f25, each kept across calls, and 420.0 is loaded only before
+// the last text that uses 448.0. With a variable for each value: 99.5% (step), 99.6% (y), 96.8% (x, one more saved register).
 void cSaveOverlay::drawSaveScreen()
 {
     drawBackdrop(420.0f, 5);
@@ -5476,7 +5480,6 @@ void cPointDistributionOverlay::updateOverlay()
 
 INCLUDE_ASM("ui/overlayman", renderFront__25cPointDistributionOverlay);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 void cPointDistributionOverlay::renderFront()
 {
     if (Unknown328[0]) {

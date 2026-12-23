@@ -9,6 +9,7 @@
 #include "main/gamedata.h"
 #include "main/lessonman.h"
 #include "main/loadmodules.h"
+#include "_Unknown/tu_00169E38.h"
 #include "replay/replay.h"
 #include "replay/replaycache.h"
 #include "ui/overlayman.h"
@@ -18,7 +19,6 @@
 #include "ui/overlaydefaults.h"
 
 // The inputs of the tricks: three tables for each value of a roster entry's Unknown5C, with rows of four values.
-extern int kTrickInputs[][3][15][4];
 #endif
 
 INCLUDE_ASM("ai/player", __7cPlayerii);
@@ -109,7 +109,7 @@ union tComputerInput {
 // Descriptive name: the control state and input of one frame, for whoever asks the rider for them. Size 0xC.
 struct tBoarderInputRecord {
     /* 0x0 */ int Unknown0; // the rider's Unknown428, its control state
-    /* 0x4 */ int Unknown4; // the rider's Unknown424
+    /* 0x4 */ eMotionState Unknown4; // the rider's Unknown424
     /* 0x8 */ tComputerInput Unknown8;
 };
 
@@ -119,7 +119,6 @@ static inline int axisDirection(float value)
     return value < -0.5f ? -1 : (0.5f < value ? 1 : 0);
 }
 
-// 99.8%: the order and registers of the loads and stores that fill the record.
 // Reads the pad into the frame's input word, for the control state the rider is in (SSX 3's getControlCmd).
 void cPlayer::getControlCmd(tComputerInput* input)
 {
@@ -127,8 +126,8 @@ void cPlayer::getControlCmd(tComputerInput* input)
     tBoarderInputRecord* record = reinterpret_cast<tBoarderInputRecord*>(func_00122FC8());
     if (record) {
         MEM_fill(record, 0, sizeof(tBoarderInputRecord));
-        record->Unknown4 = Unknown424;
         record->Unknown0 = Unknown428;
+        record->Unknown4 = Unknown424;
     } else if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77A8() &&
                (!cAppMan::TheAppMan->Unknown730->Unknown40 || !cAppMan::TheAppMan->Unknown730->Unknown40->AutoReplay)) {
         if (Unknown428 == 0x10) {

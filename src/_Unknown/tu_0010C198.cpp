@@ -30,7 +30,7 @@ void cWipeOutMotion::gainFocus(int previous)
     cWipeoutMotionState::Unknown10 = 0.0f;
     Unknown310 = SurfaceType;
     SurfaceType = 10;
-    Unknown1DC = 0;
+    Unknown1DC = tUnknown1DC_0;
     playFallAnim();
     cBoarder* rider = this;
     rider->Unknown208.RateSlide(0.0f, 2.0f);
