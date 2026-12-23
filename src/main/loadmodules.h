@@ -34,6 +34,32 @@ struct tFloat4 {
 // Embedded objects the loading screens construct with out-of-line constructors (no RTTI, no other evidence of
 // their names; named after the address of their constructor).
 // Size 0x3C: a picture loaded from a file.
+// How a record of the object below turns its count into a value (descriptive names).
+enum eUnknown1F0E58Type {
+    RECORDTYPE_UP = 0,
+    RECORDTYPE_DOWN = 1,
+    RECORDTYPE_WAVE = 2, // a sine wave
+    RECORDTYPE_LINE = 3, // from one value to the other, then stays
+};
+
+// One value that changes over time (named after the address of its constructor). Size 0x20.
+class cUnknown1F0E58 {
+public:
+    cUnknown1F0E58();
+    ~cUnknown1F0E58();
+    bool func_001F0E80(); // steps it; true once its count has reached the end
+    float func_001F0F48(); // its value
+
+    /* 0x00 */ int Id; // -1 when free
+    /* 0x04 */ int Start; // the step it starts in
+    /* 0x08 */ int Frames; // how often it has been stepped
+    /* 0x0C */ int End; // the count it ends at; in thousandths, the second value of the wave and the line
+    /* 0x10 */ float Rate; // the frames for one count when above 1, otherwise the counts for a frame are 1 / Rate
+    /* 0x14 */ int Count;
+    /* 0x18 */ int Base; // the first value, in thousandths for the wave and the line
+    /* 0x1C */ eUnknown1F0E58Type Type;
+};
+
 // Size 0x294: an object that takes its parameters in six ints (func_001F11C0) and is stepped each frame.
 class cUnknown1F10C0 {
 public:
@@ -42,9 +68,16 @@ public:
     void func_001F11C0(int a, int b, int c, int d, int e, int f);
     void func_001F12D0(); // update
     void func_001F1258(); // removes every record
+    void func_001F13B0(); // goes to the next step once every record of this one is over
     int func_001F1448(int id); // the word at 0x14 of the record with that id, 0 if there is none
+    float func_001F1488(int id); // the value of the record with that id, 0 if there is none
 
-    /* 0x000 */ int Unknown000[0x294 / 4];
+    /* 0x000 */ int Step;
+    /* 0x004 */ int NumActive; // the records of this step that are not over
+    /* 0x008 */ int NumRecords;
+    /* 0x00C */ int Finished;
+    /* 0x010 */ int LastStep;
+    /* 0x014 */ cUnknown1F0E58 Records[20];
 };
 
 

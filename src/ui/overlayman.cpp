@@ -4290,7 +4290,7 @@ void cUnlockedOverlay::func_001C0060()
         int last = 1;
         int i;
         for (i = 0; i < cResultsOverlay::Unknown04; i++) {
-            if (Unknown94.Unknown000[0] == i + 1) {
+            if (Unknown94.Step == i + 1) {
                 if (Unknown1F8[i] > 0) {
                     tARGB colour;
                     colour.A = 1.0f;
@@ -4303,7 +4303,7 @@ void cUnlockedOverlay::func_001C0060()
                 }
             }
         }
-        if (Unknown94.Unknown000[0] && last && Unknown1F8[i - 1] > 0) {
+        if (Unknown94.Step && last && Unknown1F8[i - 1] > 0) {
             tARGB colour;
             colour.A = 1.0f;
             colour.R = 1.0f;
