@@ -189,7 +189,8 @@ public:
     int func_00265BF0();
     void func_00265BF8(int value);
     char func_00265C00(int index);
-    void func_00265C10(int index, char value);
+    // Inlined in cFE3DStateCharacterSelect::func_002759A0; the copy at 0x00265C10 comes from the .cpp.
+    void func_00265C10(int index, char value) { (index + Unknown7C)->Unknown0 = value; }
     t4Vector* func_00265C50();
     void func_00265C58(const t4Vector& value);
     char func_00265C70();

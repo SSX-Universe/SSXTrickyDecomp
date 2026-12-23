@@ -473,12 +473,6 @@ char cFE3D::func_00265C00(int index)
 #endif
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C10__5cFE3Dic);
-#ifdef SKIP_ASM
-void cFE3D::func_00265C10(int index, char value)
-{
-    (index + Unknown7C)->Unknown0 = value;
-}
-#endif
 
 void func_00265C20()
 {
