@@ -137,7 +137,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `__21cHiScoreRecordOverlayi` | `ui/overlayman` | 71.8% | retail copies the string into a local array that nothing reads | not reproduced: it would be a dead store |
 | `func_001C0050__21cHiScoreRecordOverlayi` | `ui/overlayman` | 99.6% | not narrowed down further | first correct version |
 | `func_001B81B8__21cHiScoreRecordOverlay` | `ui/overlayman` | 90.4% | not narrowed down further | first correct version |
-| `func_001D22C8__12cSaveOverlay` | `ui/overlayman` | 85.6% | 0.0f channels stored from a register: 83.2 with setColour; saved registers | tested |
 | `func_001D3AA0__12cSaveOverlay` | `ui/overlayman` | 92.0% | 0.0f channels (90.9 with setColour), text last (91.5) | tested |
 | `func_001D3AB0__12cSaveOverlayPCUsT1T1i` | `ui/overlayman` | 98.9% | Float registers of the constants and of the two products. | Order of left and right, the two differences in locals: same. y declared first: 93.1%. |
 | `func_001C0050__23cSelectNextVenueOverlayi` | `ui/overlayman` | 92.9% | The loop that points Unknown474 at the texts: retail steps two pointers and counts down, ours multiplies the index by 0x50. | A size for D_003CE378, a struct for a text, an inline for it, the counter outside the loop, getters for the loops' limits. A local pointer that walks the array matches, but would be there only for that. |

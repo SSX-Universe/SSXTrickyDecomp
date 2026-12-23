@@ -4885,7 +4885,6 @@ void cSaveOverlay::func_001B8658(const tARGB& colour, float x, float y, float wi
 
 INCLUDE_ASM("ui/overlayman", func_001D22C8__12cSaveOverlay);
 #ifdef SKIP_ASM
-// 85.6%, see doc/problematic_functions.md
 void cSaveOverlay::func_001D22C8()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
@@ -4897,28 +4896,28 @@ void cSaveOverlay::func_001D22C8()
     D_00337FE8.Colour.B = 1.0f;
     func_001A9BB8(290.0f, 0xE);
     float height = static_cast<tOverlayPicture*>(func_001C0020(0x2A))->Unknown08 * 0.8f;
-    graphics->func_001E9458(0xF);
     float top = 240.0f - height * 0.5f;
+    graphics->func_001E9458(0xF);
     D_00337FE8.Colour.A = 1.0f;
     D_00337FE8.Colour.R = 1.0f;
     D_00337FE8.Colour.G = 1.0f;
     D_00337FE8.Colour.B = 1.0f;
     float bottom = top + height;
-    float step = 412.0f / 15.0f;
     float left = 104.0f;
+    float step = 412.0f / 15.0f;
     func_001A9F80(1, left, top, 412.0f, height);
     graphics->func_001E9458(0x10);
     graphics->SetTexture(-1, 0);
     D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     float x = left + step;
-    for (int i = 0; i < 14; i++) {
+    for (int i = 0; i < 14; i++, x += step) {
         D_00337FE8.func_0019C1E8(x, top + 0.5f, x, bottom - 1.0f);
-        x += step;
     }
     graphics->func_001E9458(0x11);
     if (mProgress > 0.0f) {
+        float filled = step * 14.0f * mProgress + step; // named: the match needs it
         D_00337FE8.setColour(0.8f, 0.0f, 0.9f, 0.0f);
-        func_001A9F80(1, left - 1.0f, top, step * 14.0f * mProgress + step, height);
+        func_001A9F80(1, left - 1.0f, top, filled, height);
     }
     graphics->func_001E9458(0x12);
     D_00337FE8.Colour.A = 1.0f;
