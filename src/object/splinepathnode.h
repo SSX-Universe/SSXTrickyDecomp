@@ -28,21 +28,27 @@ struct tUnknown1FA108 {
 
 // A position on one of the course's spline paths (unnamed; its functions are at 0x2514C0). The first three members are
 // what is written to the replay.
+struct tAIUnknownRef80;
 class cUnknown2514C0 {
 public:
-    cUnknown2514C0() { Unknown0C = 0; }
+    cUnknown2514C0() { Segment = 0; }
     ~cUnknown2514C0();
     void func_002514C0(int index);
+    tAIUnknownRef80* func_00251508(float distance);
+    tAIUnknownRef80* func_00251568(float distance);
     void func_002515C8(t4vect* position, t4vect* direction, float distance);
+    int func_002516A8(); // is its box in view?
     void func_00251748(const tUnknown1FA108* colour); // draws the path
+    float func_00251968(); // the length of the whole path
     void func_002519B0(cBxReplayFrame* data);
     void func_00251A28(cBxReplayFrame* data);
     float getLength() const { return Length; }
+    int getIndex() const { return Index; }
 
     /* 0x00 */ int StateSize; // 0xC when written
     /* 0x04 */ int StateMarker; // 0xDEADBF1A when written
     /* 0x08 */ int Index;
-    /* 0x0C */ void* Unknown0C; // the path's segment
+    /* 0x0C */ tAIUnknownRef80* Segment; // the one last used
     /* 0x10 */ float Length;
 };
 

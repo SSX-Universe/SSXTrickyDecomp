@@ -1,6 +1,7 @@
 #ifndef AI_AIREFMAN_H
 #define AI_AIREFMAN_H
 
+#include "math/matrix.h"
 #include "bx/bxobjnode.h"
 #include "math/matrix.h"
 
@@ -95,16 +96,25 @@ struct tAIUnknownRef48 {
     };
 };
 struct tAIUnknownRef80;
+// A spline of the course (unnamed).
 struct tAIUnknownRef28 {
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ t3Vector BoundMin; // descriptive names; the box around the spline
+    /* 0x0C */ t3Vector BoundMax;
+    /* 0x18 */ char Unknown18[4];
+    /* 0x1C */ int NumSegments;
     /* 0x20 */ union {
         int SegmentIndex; // resolved to a pointer
         tAIUnknownRef80* Segment;
     };
     /* 0x24 */ char Unknown24[4];
 };
+// One segment of a spline (unnamed).
 struct tAIUnknownRef80 {
-    /* 0x00 */ char Unknown00[0x50];
+    void func_00251390(float distance, t4vect* position, t4vect* direction) const; // the point at a distance
+    int func_00251A98() const; // is its box in view?
+
+    /* 0x00 */ t4Matrix Curve; // descriptive name: gives the point from the parameter's powers
+    /* 0x40 */ t4vect Unknown40; // a cubic from the distance / 100 to the curve's parameter
     /* 0x50 */ union {
         int Unknown50; // the index of another segment or -1, resolved to a pointer or 0
         tAIUnknownRef80* Unknown50Segment;
@@ -117,7 +127,11 @@ struct tAIUnknownRef80 {
         int SplineIndex; // resolved to a pointer
         tAIUnknownRef28* Spline;
     };
-    /* 0x5C */ char Unknown5C[0x24];
+    /* 0x5C */ t3Vector BoundMin; // descriptive names, from here on; the box around the segment
+    /* 0x68 */ t3Vector BoundMax;
+    /* 0x74 */ float Length;
+    /* 0x78 */ float Start; // the distance along the spline where the segment starts
+    /* 0x7C */ char Unknown7C[4];
 };
 
 // A sorted table of hash and value pairs (unnamed).

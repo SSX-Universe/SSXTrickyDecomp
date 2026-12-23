@@ -1853,7 +1853,7 @@ void cBoarder::func_0011DA40()
 }
 #endif
 
-// A quaternion, real part first (PSP name). Its product, setter and rotateto are real functions in retail.
+// A quaternion, real part first (PSP name). Its product, setter and prerotateto are real functions in retail.
 // Local until the class has a header of its own.
 struct tquat {
     tquat() {}
@@ -1871,7 +1871,7 @@ struct tquat {
         W = q.W;
         return *this;
     }
-    void rotateto(const t4Vector& from, const t4Vector& to); // makes it the turn from one vector to the other (PSP name)
+    void prerotateto(const t4Vector& from, const t4Vector& to); // applies that turn on the left (PSP name)
     inline void prerotate(const t4Vector& axis, float angle); // PSP name
     inline t4Vector xform(const t4Vector& v) const; // PSP name
     inline tquat invert() const; // PSP name
@@ -1952,7 +1952,7 @@ void cBoarder::func_0011DB00(t4Vector& axis, float& angle)
     tquat rotation;
     tquat other;
     identity(rotation);
-    rotation.rotateto(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), up);
+    rotation.prerotateto(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), up);
     t4Vector forward = rotation.xform(t4Vector(0.0f, 1.0f, 0.0f, 0.0f));
     other = rotation;
     t4Vector direction = !(Unknown180 - along(Unknown180, up));
