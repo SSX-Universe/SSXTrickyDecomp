@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "_Unknown/tu_00138210.h"
+#include "ai/computer.h"
 #include "ai/ai.h"
 #include "string.h"
 #include "main/gamedata.h"
@@ -32,7 +32,7 @@ static inline float clamp(float value, float low, float high)
 extern int D_0032DEA4;
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", __9cComputerii);
+INCLUDE_ASM("ai/computer", __9cComputerii);
 #ifdef SKIP_ASM
 cComputer::cComputer(const int bucket) : cBoarderHandler(bucket)
 {
@@ -40,7 +40,7 @@ cComputer::cComputer(const int bucket) : cBoarderHandler(bucket)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001383B0__9cComputer);
+INCLUDE_ASM("ai/computer", func_001383B0__9cComputer);
 #ifdef SKIP_ASM
 void cComputer::func_001383B0()
 {
@@ -62,7 +62,7 @@ void cComputer::func_001383B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00116AB8__9cComputer);
+INCLUDE_ASM("ai/computer", func_00116AB8__9cComputer);
 #ifdef SKIP_ASM
 void cComputer::func_00116AB8()
 {
@@ -71,7 +71,7 @@ void cComputer::func_00116AB8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00122E20__9cComputer);
+INCLUDE_ASM("ai/computer", func_00122E20__9cComputer);
 #ifdef SKIP_ASM
 float cComputer::func_00122E20()
 {
@@ -85,7 +85,7 @@ float cComputer::func_00122E20()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00122E50__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/computer", func_00122E50__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 void cComputer::func_00122E50(tComputerInput* input)
 {
@@ -142,7 +142,7 @@ void cComputer::func_00122E50(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138628__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/computer", func_00138628__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 // Leans one way before the start, the other for the second half of the countdown, then away from the last side.
 void cComputer::func_00138628(tComputerInput* input)
@@ -167,7 +167,7 @@ void cComputer::func_00138628(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001387E8__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/computer", func_001387E8__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 void cComputer::func_001387E8(tComputerInput* input)
 {
@@ -191,14 +191,14 @@ void cComputer::func_001387E8(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001389C0__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/computer", func_001389C0__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 void cComputer::func_001389C0(tComputerInput* input)
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001389C8__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/computer", func_001389C8__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 void cComputer::func_001389C8(tComputerInput* input)
 {
@@ -215,7 +215,7 @@ void cComputer::func_001389C8(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138AC0__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/computer", func_00138AC0__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 void cComputer::func_00138AC0(tComputerInput* input)
 {
@@ -229,7 +229,7 @@ void cComputer::func_00138AC0(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138B60__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/computer", func_00138B60__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 void cComputer::func_00138B60(tComputerInput* input)
 {
@@ -239,7 +239,7 @@ void cComputer::func_00138B60(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138BB8__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/computer", func_00138BB8__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 void cComputer::func_00138BB8(tComputerInput* input)
 {
@@ -266,7 +266,7 @@ void cComputer::func_00138BB8(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138D60__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/computer", func_00138D60__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 // Holds the spin and flip until there is only time left to land them, picks the trick, and steers when neither is on.
 void cComputer::func_00138D60(tComputerInput* input)
@@ -327,7 +327,7 @@ void cComputer::func_00138D60(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00139210__9cComputer);
+INCLUDE_ASM("ai/computer", func_00139210__9cComputer);
 #ifdef SKIP_ASM
 int cComputer::func_00139210()
 {
@@ -344,7 +344,7 @@ int cComputer::func_00139210()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001392A8__9cComputerPfPiT2T2);
+INCLUDE_ASM("ai/computer", func_001392A8__9cComputerPfPiT2T2);
 #ifdef SKIP_ASM
 bool cComputer::func_001392A8(float* angle, int* passed, int* left, int* right)
 {
@@ -365,7 +365,7 @@ bool cComputer::func_001392A8(float* angle, int* passed, int* left, int* right)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001393E0__9cComputerPfPi);
+INCLUDE_ASM("ai/computer", func_001393E0__9cComputerPfPi);
 #ifdef SKIP_ASM
 bool cComputer::func_001393E0(float* angle, int* passed)
 {
@@ -383,7 +383,7 @@ bool cComputer::func_001393E0(float* angle, int* passed)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001394E0__9cComputerPi);
+INCLUDE_ASM("ai/computer", func_001394E0__9cComputerPi);
 #ifdef SKIP_ASM
 // Whether another rider is close enough beside this one, and on which side.
 bool cComputer::func_001394E0(int* value)
@@ -425,7 +425,7 @@ bool cComputer::func_001394E0(int* value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001396C8__9cComputerPi);
+INCLUDE_ASM("ai/computer", func_001396C8__9cComputerPi);
 #ifdef SKIP_ASM
 // Keeps or picks the rider to go for: the nearest one, with those behind counted as further away.
 bool cComputer::func_001396C8(int* value)
@@ -461,7 +461,7 @@ bool cComputer::func_001396C8(int* value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00139928__9cComputeri);
+INCLUDE_ASM("ai/computer", func_00139928__9cComputeri);
 #ifdef SKIP_ASM
 bool cComputer::func_00139928(int index)
 {
@@ -487,7 +487,7 @@ bool cComputer::func_00139928(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001399A8__9cComputer);
+INCLUDE_ASM("ai/computer", func_001399A8__9cComputer);
 #ifdef SKIP_ASM
 int cComputer::func_001399A8()
 {
@@ -502,7 +502,7 @@ int cComputer::func_001399A8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00139A30__9cComputer);
+INCLUDE_ASM("ai/computer", func_00139A30__9cComputer);
 #ifdef SKIP_ASM
 int cComputer::func_00139A30()
 {
@@ -517,7 +517,7 @@ int cComputer::func_00139A30()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00139AB8__9cComputer);
+INCLUDE_ASM("ai/computer", func_00139AB8__9cComputer);
 #ifdef SKIP_ASM
 // Whether the rider has been stuck, or going the wrong way, for long enough to be put back on the course.
 bool cComputer::func_00139AB8()
@@ -571,7 +571,7 @@ bool cComputer::func_00139AB8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00139D58__9cComputerii);
+INCLUDE_ASM("ai/computer", func_00139D58__9cComputerii);
 #ifdef SKIP_ASM
 // Picks what the rider does in the next jump: a trick for the better riders, and which ways it spins.
 void cComputer::func_00139D58(int left, int right)
@@ -602,7 +602,7 @@ void cComputer::func_00139D58(int left, int right)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00139F60__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/computer", func_00139F60__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 void cComputer::func_00139F60(tComputerInput* input)
 {
@@ -619,7 +619,7 @@ void cComputer::func_00139F60(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A028__9cComputerP14tComputerInput);
+INCLUDE_ASM("ai/computer", func_0013A028__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 void cComputer::func_0013A028(tComputerInput* input)
 {
@@ -637,7 +637,7 @@ void cComputer::func_0013A028(tComputerInput* input)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A0F0__9cComputer);
+INCLUDE_ASM("ai/computer", func_0013A0F0__9cComputer);
 #ifdef SKIP_ASM
 // How fast the rider should go for how far ahead the rider he follows is.
 float cComputer::func_0013A0F0()
@@ -661,7 +661,7 @@ float cComputer::func_0013A0F0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A220__9cComputer);
+INCLUDE_ASM("ai/computer", func_0013A220__9cComputer);
 #ifdef SKIP_ASM
 void cComputer::func_0013A220()
 {
@@ -679,7 +679,7 @@ void cComputer::func_0013A220()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A2B0__9cComputer);
+INCLUDE_ASM("ai/computer", func_0013A2B0__9cComputer);
 #ifdef SKIP_ASM
 // The rider's two skill factors for the mode, the round and the difficulty.
 void cComputer::func_0013A2B0()
@@ -753,7 +753,7 @@ void cComputer::func_0013A2B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", writeToReplayFrame__9cComputerP14cBxReplayFrame);
+INCLUDE_ASM("ai/computer", writeToReplayFrame__9cComputerP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cComputer::writeToReplayFrame(cBxReplayFrame* data)
 {
@@ -765,7 +765,7 @@ void cComputer::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", readFromReplayFrame__9cComputerP14cBxReplayFrame);
+INCLUDE_ASM("ai/computer", readFromReplayFrame__9cComputerP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cComputer::readFromReplayFrame(cBxReplayFrame* data)
 {
@@ -775,57 +775,57 @@ void cComputer::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", _GLOBAL_$I$__9cComputerii);
+INCLUDE_ASM("ai/computer", _GLOBAL_$I$__9cComputerii);
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A5A0__9cComputeri);
+INCLUDE_ASM("ai/computer", func_0013A5A0__9cComputeri);
 
-INCLUDE_RODATA("_Unknown/tu_00138210", D_0036A910);
+INCLUDE_RODATA("ai/computer", D_0036A910);
 
-INCLUDE_RODATA("_Unknown/tu_00138210", D_0036A9C0);
+INCLUDE_RODATA("ai/computer", D_0036A9C0);
 
-INCLUDE_ASM("_Unknown/tu_00138210", __tf9cComputer);
+INCLUDE_ASM("ai/computer", __tf9cComputer);
 
-INCLUDE_ASM("_Unknown/tu_00138210", _$_9cComputer);
+INCLUDE_ASM("ai/computer", _$_9cComputer);
 #ifdef SKIP_ASM
 cComputer::~cComputer()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A758);
+INCLUDE_ASM("ai/computer", func_0013A758);
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A760);
+INCLUDE_ASM("ai/computer", func_0013A760);
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A768__Fv);
+INCLUDE_ASM("ai/computer", func_0013A768__Fv);
 #ifdef SKIP_ASM
 void func_0013A768()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A770__Fv);
+INCLUDE_ASM("ai/computer", func_0013A770__Fv);
 #ifdef SKIP_ASM
 void func_0013A770()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A778__Fv);
+INCLUDE_ASM("ai/computer", func_0013A778__Fv);
 #ifdef SKIP_ASM
 void func_0013A778()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A780__Fv);
+INCLUDE_ASM("ai/computer", func_0013A780__Fv);
 #ifdef SKIP_ASM
 void func_0013A780()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A788);
+INCLUDE_ASM("ai/computer", func_0013A788);
 
-INCLUDE_RODATA("_Unknown/tu_00138210", D_0036AA88);
+INCLUDE_RODATA("ai/computer", D_0036AA88);
 
-INCLUDE_ASM("_Unknown/tu_00138210", __tf14cComputerState);
+INCLUDE_ASM("ai/computer", __tf14cComputerState);

@@ -1,6 +1,6 @@
 // Descriptive file name (the real one isn't known).
-#ifndef UNKNOWN_TU_00138210_H
-#define UNKNOWN_TU_00138210_H
+#ifndef AI_COMPUTER_H
+#define AI_COMPUTER_H
 
 #include "ai/boarderhandler.h"
 #include "replay/recordheader.h"
@@ -126,4 +126,4 @@ inline void cComputer::func_0013A5A0(int index)
     HandlerIndex = index;
 }
 
-#endif /* UNKNOWN_TU_00138210_H */
+#endif /* AI_COMPUTER_H */

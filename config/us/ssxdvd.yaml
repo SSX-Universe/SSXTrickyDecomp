@@ -148,7 +148,7 @@ segments:
       - [0x2d0e8, cpp, _Unknown/tu_0012C0E8]
       - [0x33648, cpp, ai/boarderrender]  # descriptive
       - [0x381e0, cpp, ai/cmpturn]
-      - [0x39210, cpp, _Unknown/tu_00138210]
+      - [0x39210, cpp, ai/computer]
       - [0x3b840, cpp, object/counternode]
       - [0x3c880, cpp, _Unknown/tu_0013B880]
       - [0x3c8c0, cpp, object/scriptnode]  # descriptive
@@ -787,7 +787,7 @@ segments:
       - [0x269bf0, .rodata, _Unknown/tu_00126FC0]
       - [0x269d48, rodata]
       - [0x26aa60, .rodata, ai/boarderrender]
-      - [0x26b890, .rodata, _Unknown/tu_00138210]
+      - [0x26b890, .rodata, ai/computer]
       - [0x26c0a0, .rodata, object/counternode]
       - [0x26c5e0, .rodata, _Unknown/tu_0013B880]
       - [0x26c600, .rodata, object/scriptnode]

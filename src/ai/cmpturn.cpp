@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "_Unknown/tu_00138210.h"
+#include "ai/computer.h"
 #include "ai/ai.h"
 #include "math/eamath.h"
 #include "ui/overlaycolours.h"

@@ -155,7 +155,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 115DB8-115E28 | `ai/aiworld` (start) | class or vtable | `cAIWorld`'s functions (0x115DF0 here) lie on both sides and nowhere else | static initialiser 0x115CE8 ends the file before it |
 | 116668-1166F0 | `ai/aiworld` (end) | class or vtable | `cAIWorld`'s functions (0x1166A0 here) lie on both sides and nowhere else | - |
 | 137098-1371E0 | `ai/boarderrender` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
-| 13A758-13A840 | `_Unknown/tu_00138210` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 13A758-13A840 | `ai/computer` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
 | 13A840-13A8E0 | `object/counternode` (start) | class or vtable | `cControllerNode`'s functions (0x13A840 here) lie on both sides and nowhere else | per-file copy of __builtin_delete 0x13A788 and type info of cComputerState 0x13A7C8 end the file before it |
 | 13B748-13B8C0 | `object/counternode` (end) | class or vtable | `cControllerNode`'s functions (0x13B7D8 here) lie on both sides and nowhere else | - |
 | 13B8C0-13BAD8 | `object/scriptnode` (start) | class or vtable | `cScriptNode`'s functions (0x13B8C0 here) lie on both sides and nowhere else | static initialiser 0x13B578; type info 0x13B880 (6); per-file inline copy 0x13B750 end the file before it |
@@ -330,7 +330,7 @@ has the class's vtable functions or methods.
 | `_Unknown/unk_00108190` | 108190 | `_Unknown/tu_00108110` |
 | `_Unknown/unk_0010EBC8` | 10EBC8 | `_Unknown/tu_0010C198` |
 | `_Unknown/unk_001370A8` | 1370A8 | `ai/boarderrender` |
-| `_Unknown/unk_0013A768` | 13A768 | `_Unknown/tu_00138210` |
+| `_Unknown/unk_0013A768` | 13A768 | `ai/computer` |
 | `_Unknown/unk_0013B750` | 13B750 | `object/counternode` |
 | `_Unknown/unk_0013B798` | 13B798 | `object/counternode` |
 | `_Unknown/unk_0013B7C0` | 13B7C0 | `object/counternode` |

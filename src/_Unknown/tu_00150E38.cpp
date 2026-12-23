@@ -48,7 +48,7 @@ cPlayer::~cPlayer()
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00122E50__7cPlayerP14tComputerInput);
 #ifdef SKIP_ASM
-// The input word of a frame, as each of the rider's control states packs it. _Unknown/tu_00138210.cpp has the
+// The input word of a frame, as each of the rider's control states packs it. ai/computer.cpp has the
 // computer riders' view of the same word.
 union tComputerInput {
     struct {
@@ -515,7 +515,7 @@ void cPlayer::func_00152770(cInput* input)
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00153130__7cPlayer);
 #ifdef SKIP_ASM
-// Descriptive name: a value kept inside a range, as in tu_0015F060.cpp and tu_00138210.cpp.
+// Descriptive name: a value kept inside a range, as in tu_0015F060.cpp and ai/computer.cpp.
 static inline float clamp(float value, float low, float high)
 {
     return value < low ? low : (value > high ? high : value);

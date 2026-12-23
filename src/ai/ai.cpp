@@ -5,7 +5,7 @@
 #include "camera/camera.h"
 #include "sound/bxaudio.h"
 #include "input/input.h"
-#include "_Unknown/tu_00138210.h"
+#include "ai/computer.h"
 #include "_Unknown/tu_00150E38.h"
 #include "realmem.h"
 

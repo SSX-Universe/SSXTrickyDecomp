@@ -50,7 +50,7 @@ Overlay colours says whether the function builds the overlay colour constants (`
 | 0012BFF0 | 0012C06C | `func_0012BFF0` | `bx/text_00127298` | gap | yes |
 | 00136EE0 | 00136F88 | `func_00136EE0` | `ai/boarderrender` | open (7) | yes |
 | 00138160 | 001381DC | `func_00138160` | `bx/text_001370C8` | gap | yes |
-| 0013A520 | 0013A59C | `func_0013A520` | `_Unknown/tu_00138210` | open (3) | yes |
+| 0013A520 | 0013A59C | `func_0013A520` | `ai/computer` | open (3) | yes |
 | 0013B578 | 0013B5F4 | `func_0013B578` | `object/counternode` | open (4) | yes |
 | 0013D4B8 | 0013D534 | `func_0013D4B8` | `object/scriptnode` | open (1) | yes |
 | 00149198 | 00149214 | `func_00149198__Fv` | `object/railmannode` | open (9) | yes |
