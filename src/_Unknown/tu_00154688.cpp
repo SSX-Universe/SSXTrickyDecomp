@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#pragma implementation "tu_00154688.h"
 #include "_Unknown/tu_00154688.h"
 #include "ai/ai.h"
 #include "input/input.h"
@@ -216,8 +217,6 @@ cGameTrickInfo::cGameTrickInfo()
     Unknown14 = 240.0f;
     Unknown18 = 20.0f;
     Unknown20 = 1.0f;
-    Font = 0;
-    Unknown04 = 0;
 }
 #endif
 
@@ -327,7 +326,7 @@ cTrickInfo::~cTrickInfo()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00154688", func_00155120);
+INCLUDE_ASM("_Unknown/tu_00154688", __10cTrickInfo);
 
 INCLUDE_ASM("_Unknown/tu_00154688", __tf10cTrickInfo);
 

@@ -1,6 +1,8 @@
 #ifndef UNKNOWN_TU_00154688_H
 #define UNKNOWN_TU_00154688_H
 
+#pragma interface
+
 // The trick information at 0x514 in cLessonMan. Both classes have size 0x28.
 class cFont;
 class cLessonRiderLink;
@@ -9,6 +11,11 @@ class cFont;
 
 class cTrickInfo {
 public:
+    cTrickInfo()
+    {
+        Font = 0;
+        Unknown04 = 0;
+    }
     virtual ~cTrickInfo();
     virtual void func_001550E8();
     virtual void func_00154688(cLessonRiderLink* link, int arg0, int arg1);

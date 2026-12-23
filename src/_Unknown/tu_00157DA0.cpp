@@ -21,8 +21,23 @@ int bxStringHash(char* name);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", __12tAnimMemBank);
+#ifdef SKIP_ASM
+tAnimMemBank::tAnimMemBank()
+{
+    Buffer = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00157D68__12tAnimMemBank);
+#ifdef SKIP_ASM
+void tAnimMemBank::func_00157D68()
+{
+    if (Buffer) {
+        delete[] Buffer;
+        Buffer = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00157DA0__12tAnimMemBanki);
 #ifdef SKIP_ASM
