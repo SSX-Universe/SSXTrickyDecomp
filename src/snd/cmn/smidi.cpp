@@ -23,13 +23,13 @@ int SNDI_midigetseqindex(int handle)
         return -8;
     }
     index = handle & 0x1F;
-    if (index < 16) {
-        if (D_003507F0[index].seqhandle != handle) {
-            return -8;
-        }
-        return index;
+    if (index >= 16) {
+        return -8;
     }
-    return -8;
+    if (D_003507F0[index].seqhandle != handle) {
+        return -8;
+    }
+    return index;
 }
 #endif
 

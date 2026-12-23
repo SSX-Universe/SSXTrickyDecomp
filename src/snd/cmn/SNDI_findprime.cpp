@@ -13,11 +13,12 @@ int SNDI_cheapsqrt(int value)
     for (;;) {
         square = root * root;
         root++;
-        if (square == value) {
+        if (square != value) {
+            if (value < square) {
+                return root - 2;
+            }
+        } else {
             return root - 1;
-        }
-        if (value < square) {
-            return root - 2;
         }
     }
 }
