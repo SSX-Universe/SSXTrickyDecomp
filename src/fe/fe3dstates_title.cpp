@@ -13,6 +13,10 @@
 #include "ui/overlayman_callees.h"
 #include "realmem.h"
 #include "stdio.h"
+#ifdef SKIP_ASM
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__15cFE3DStateTitle);
 #ifdef SKIP_ASM
@@ -1254,7 +1258,7 @@ void cFE3DStateUserName::func_002759A0(cFE3DWidget* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_title", func_0029D688);
+INCLUDE_ASM("fe/fe3dstates_title", _GLOBAL_$I$_$_15cFE3DStateTitle);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029D730);
 

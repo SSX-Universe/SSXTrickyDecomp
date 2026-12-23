@@ -6,6 +6,10 @@
 #include "fe/fe3dstates_options.h"
 #include "realmem.h"
 #include "main/gamedata.h"
+#ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", __17cFE3DStateOptions);
 
@@ -508,7 +512,7 @@ void cFE3DStateOptions::func_002AA998(cListNode* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002AAAB0);
+INCLUDE_ASM("fe/fe3dstates_options", _GLOBAL_$I$func_0029E988__17cFE3DStateOptions);
 
 INCLUDE_ASM("fe/fe3dstates_options", _$_17cFE3DStateOptions);
 

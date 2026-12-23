@@ -4,6 +4,8 @@
 #include "_Unknown/tu_002AB860.h"
 #include "fe/fe3dscene.h"
 #include "string.h"
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002AB860", func_00275148__15cFE3DStateVideo);
@@ -57,7 +59,7 @@ void cFE3DStateVideo::func_002ABA70(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AB860", func_002ABA78);
+INCLUDE_ASM("_Unknown/tu_002AB860", _GLOBAL_$I$func_00275148__15cFE3DStateVideo);
 
 INCLUDE_ASM("_Unknown/tu_002AB860", unknownSlot27__15cFE3DStateVideo);
 #ifdef SKIP_ASM
