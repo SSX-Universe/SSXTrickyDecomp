@@ -164,7 +164,7 @@ cGameModule* cApplication::CreateModule()
             return new ("FrontEnd", 0x80000000) cFE3D(0);
         }
         D_0032B390.Roster.Unknown31C = D_0032B390.Unknown3814;
-        D_0032B390.Roster.Unknown320 = D_0032B390.Unknown3818;
+        D_0032B390.Roster.Unknown320 = static_cast<tRosterMode>(D_0032B390.Unknown3818);
         D_0032B390.Roster.Count = D_0032B390.Unknown381C;
         if (D_0032B390.Roster.Unknown320 == 7) {
             D_0032B390.Roster.Unknown32C = D_0032B390.func_00163468(2, D_0032B390.Roster.Unknown31C)->Entries[0].Unknown10;

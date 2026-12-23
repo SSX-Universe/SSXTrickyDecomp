@@ -723,10 +723,9 @@ int cFE3D::func_00265788(char index)
 
 INCLUDE_ASM("fe/fe3dscene", func_002657A8__5cFE3D);
 #ifdef SKIP_ASM
-// 96.0%, see doc/problematic_functions.md
 void cFE3D::func_002657A8()
 {
-    D_0032B390.getRoster()->Unknown32C = 0;
+    D_0032B390.Roster.Unknown32C = 0;
     switch (D_0032B390.getRoster()->Unknown320) {
     case 1:
         D_0032B390.Roster.Count = Unknown04;
