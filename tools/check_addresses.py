@@ -82,9 +82,12 @@ class Code:
         self.functions = [(s, v, size, n) for n, v, size, kind, s in obj.symbols
                           if kind == 2 and size and 0 < s < 0xFF00]
         self.places = {}                    # (section, offset) -> (type, symbol index, addend)
+        self.high_of = {}                   # (section, offset) of a %lo -> offset of its %hi
         for _, kind, _, _, off, size, _, target, _, _ in obj.headers:
             if kind == 9 and obj.headers[target][2] & 4:            # SHT_REL of an executable section
                 self._read(target, off, size)
+        for section, start, size, _ in self.functions:
+            self._pair_halves(section, start, size)
 
     def _read(self, target, off, size):
         waiting, high = defaultdict(list), {}
@@ -105,6 +108,29 @@ class Code:
                 self.places[target, offset] = kind, symbol, (word & 0x3FFFFFF) << 2
             else:
                 self.places[target, offset] = kind, symbol, signed(word & 0xFFFF)
+
+    def _pair_halves(self, section, start, size):
+        """Give each %lo of a function its %hi. All of a unit's own data has one symbol, so a function that takes the addresses of
+        two of its variables has several %hi for it, in any order. The %hi is one of the same address (the assembler puts every
+        %hi's relocation before a %lo of its address, so _read knows a %hi's whole address). If there is none, because the code
+        adds a field's offset to the %hi of another, it's the one the base register got last, or else the last one before."""
+        highs = [i for i in range(start, start + size, 4) if self.places.get((section, i), (None,))[0] == R_HI16]
+        holds = {}                                  # register -> offset of the last `lui` with a %hi into it
+        for offset in range(start, start + size, 4):
+            kind, symbol, _ = self.places.get((section, offset), (None, None, None))
+            word = self.obj.word(section, offset)
+            if kind == R_HI16:
+                holds[word >> 16 & 31] = offset
+            if kind != R_LO16:
+                continue
+            low = signed(word & 0xFFFF)
+            mine = [i for i in highs if self.places[section, i][1] == symbol]
+            same = [i for i in mine if (self.places[section, i][2] - low) & 0xFFFF == 0] or mine
+            if same:
+                held = holds.get(word >> 21 & 31)
+                place = held if held in same else ([i for i in same if i < offset] or same)[-1]
+                self.high_of[section, offset] = place
+                self.places[section, offset] = kind, symbol, ((self.obj.word(section, place) & 0xFFFF) << 16) + low
 
     def resolve(self, symbol, addend):
         """(address or None, text, (section, offset) when it is the unit's own unnamed data)"""
@@ -164,8 +190,8 @@ def check_function(code, place, base, retail, rows=None):
     """[(kind of finding, offset, text, detail)] for one function: place is (section, start, size), base its address, rows a
     partial's paired_rows: only the relocated instructions that are the same as retail's but for the address are compared"""
     section, start, size = place
-    found, high = [], {}
-    for offset, there in rows or ((i, i) for i in range(0, size, 4)):
+    found, theirs_at = [], dict(rows or ((i, i) for i in range(0, size, 4)))
+    for offset, there in theirs_at.items():
         theirs, = struct.unpack_from("<I", retail, base + there - FILE_DELTA)
         if rows and ((section, start + offset) not in code.places
                      or code.obj.word(section, start + offset) >> 26 != theirs >> 26
@@ -180,10 +206,14 @@ def check_function(code, place, base, retail, rows=None):
         if kind not in NAMES:
             found.append(("unresolved", offset, f"relocation type {kind}", None))
             continue
-        if kind == R_HI16:
-            high[symbol] = theirs & 0xFFFF
+        high = 0
+        if kind == R_LO16:                                          # retail's half is where our %hi of this %lo is
+            place = code.high_of.get((section, start + offset), -1)
+            if theirs_at.get(place - start) is not None:
+                half, = struct.unpack_from("<I", retail, base + theirs_at[place - start] - FILE_DELTA)
+                high = half & 0xFFFF if half >> 16 == code.obj.word(section, place) >> 16 else 0
         address, text, own = code.resolve(symbol, addend)
-        goal = retail_address(kind, theirs, high.get(symbol, 0))
+        goal = retail_address(kind, theirs, high)
         if own:
             found.append(("own", offset, text, (own, goal, kind)))
         elif address is None:
