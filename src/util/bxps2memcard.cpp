@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "util/bxps2memcard.h"
 #include "realmem.h"
 #include "libmc.h"

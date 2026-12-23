@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "_Unknown/tu_00256188.h"
 #include "ai/ai.h"
 #include "eekernel.h"
@@ -608,14 +611,3 @@ cUnknown346480::~cUnknown346480()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00256188", func_002577D0__FPv);
-#ifdef SKIP_ASM
-// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
-void func_002577D0(void* block)
-{
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif

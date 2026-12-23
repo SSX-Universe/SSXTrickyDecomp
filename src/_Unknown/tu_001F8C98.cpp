@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "_Unknown/tu_001F8C98.h"
 #include "bx/appman.h"
 #include "main/loadmodules.h"

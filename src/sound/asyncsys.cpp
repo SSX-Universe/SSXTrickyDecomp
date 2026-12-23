@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "realmem.h"
 #include "filesys_internal.h"
 #include "main/loadmodules.h"

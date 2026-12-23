@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "ai/ai.h"
 #include "bx/appman.h"
 #include "math/eamath.h"

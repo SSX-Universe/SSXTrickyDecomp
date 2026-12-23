@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "_Unknown/tu_00201B50.h"
 #include "ai/ai.h"
 #include "main/gamedata.h"

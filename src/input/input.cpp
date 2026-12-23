@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "input/input.h"
 #include "math/eamath.h"
 #include "filesys.h"

@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "bx/bxobjnode.h"
 #include "object/broadphasebox.h"
 #endif

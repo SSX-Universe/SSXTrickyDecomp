@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #pragma implementation "tu_00154688.h"
 #include "_Unknown/tu_00154688.h"
 #include "ai/ai.h"

@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "render/ps2bezierman.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
@@ -782,29 +785,7 @@ cBezierMan::~cBezierMan()
 INCLUDE_ASM("render/ps2bezierman", __tf10cBezierMan);
 
 INCLUDE_ASM("render/ps2bezierman", func_001DB970__FPv);
-#ifdef SKIP_ASM
-// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
-void func_001DB970(void* block)
-{
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("render/ps2bezierman", func_001DB9B0__FPv);
-#ifdef SKIP_ASM
-// The same for arrays.
-void func_001DB9B0(void* block)
-{
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("render/ps2bezierman", _vt$10cBezierMan);
