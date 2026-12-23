@@ -6,6 +6,7 @@
 
 #include "common.h"
 #include "_Unknown/tu_00167208.h"
+#include "_Unknown/tu_0022E6A8.h"
 #include "sound/bxaudio.h"
 #include "main/gamedata.h"
 
@@ -71,70 +72,6 @@ int func_0022A278(cBXAudio* audio, int handle);
 int func_0022A048(cBXAudio* audio, int handle, int time);
 void func_0022A1E0(cBXAudio* audio, int handle, int request);
 
-// The generated sentence functions (0x0022E5A8 to 0x002307F0): each fills in a request from its parameters, bit masks
-// of the choices for a word, and returns what the speech library makes of it.
-int func_0022E6A8(const int& a, const int& b, const int& c, const int& d, const int& e, int lineA, int lineB,
-                  const int& f);
-int func_0022E778(int line);
-int func_0022E8C0();
-int func_0022E8F8(const int& a, const int& b, const int& c, const int& d);
-int func_0022E9B8(const int& a, const int& b, const int& c);
-int func_0022EA30(const int& a, const int& b, const int& c);
-int func_0022EB30();
-int func_0022EBB8(const int& a);
-int func_0022EC40(const int& a);
-int func_0022EC90(const int& a);
-int func_0022ECE0(const int& a);
-int func_0022ED30(const int& a, const int& b);
-int func_0022EDC8();
-int func_0022EE00();
-int func_0022EE38(const int& a);
-int func_0022EE88(const int& a);
-int func_0022EED8(const int& a);
-int func_0022EF28(const int& a, const int& b, const int& c);
-int func_0022EFA0(const int& a, const int& b, const int& c);
-int func_0022F068();
-int func_0022F0A0();
-int func_0022F0D8(const int& a);
-int func_0022F128();
-int func_0022F160(const int& a);
-int func_0022F1B0(const int& a);
-int func_0022F200();
-int func_0022F238();
-int func_0022F270(const int& a);
-int func_0022F2F8();
-int func_0022F330(const int& a, const int& b);
-int func_0022F390(const int& a, const int& b);
-int func_0022F3F0(const int& a, const int& b);
-int func_0022F450(const int& a, const int& b);
-int func_0022F4B0(const int& a, const int& b);
-int func_0022F5D0(const int& a);
-int func_0022F620(const int& a, const int& b);
-int func_0022F680(const int& a, const int& b);
-int func_0022F6E0(const int& a);
-int func_0022F730(const int& a);
-int func_0022F780(const int& a);
-int func_0022F7D0(const int& a);
-int func_0022F820(const int& a);
-int func_0022FA30(const int& a, const int& b);
-int func_0022FDA8(int line, const int& a);
-int func_0022FE08(int line, const int& a);
-int func_0022FE68(int line, const int& a);
-int func_0022FEC8(int line, const int& a);
-int func_0022FF28(const int& a, const int& b, const int& c, const int& d);
-int func_0022FFB0(const int& a, const int& b, const int& c, const int& d, const int& e);
-int func_002300C8(const int& a, const int& b, const int& c, const int& d, const int& e);
-int func_00230168(const int& a, const int& b);
-int func_002301C8(const int& a, const int& b, const int& c);
-int func_00230240(const int& a, const int& b, const int& c, const int& d);
-int func_002302C8(const int& a, const int& b);
-int func_00230388(const int& a, const int& b, const int& c);
-int func_00230400(const int& a, const int& b);
-int func_00230500(const int& a, const int& b, const int& c, const int& d, const int& e, const int& f);
-int func_00230610(const int& a);
-int func_00230660(int line, const int& a);
-
-int func_002306C0(const int& a, const int& b);
 }
 
 int func_0016BAA8(int a, int b);
