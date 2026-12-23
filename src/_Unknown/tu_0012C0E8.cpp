@@ -1007,6 +1007,209 @@ void cAIUnknown3E0Part4B60::func_00131160()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001311B0__21cAIUnknown3E0Part4B60P8cBoarder);
+#ifdef SKIP_ASM
+// Partial, 94.0% (doc/problematic_functions.md).
+// Steps the emitters, then throws a new one behind the board: powder on snow, a trail in the air, chips on a rail, and
+// sparks on the hard surfaces.
+void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
+{
+    for (int i = 0; i < Unknown0000; i++) {
+        Unknown0040[(Unknown0004 + i) % 40].Unknown000.step(1.0f / 60.0f);
+    }
+
+    int blend = 5;
+    float upSpeed = 400.0f;   // the spread of the velocities along the board's up,
+    int texture = 0;
+    float forwardSpeed = 50.0f; // along its heading
+    float sideSpeed = 400.0f;   // and across it
+    float minSize = 2.0f;
+    float maxSize = 4.0f;
+    float minLife = 0.4f;
+    float maxLife = 0.6f;
+    float opacity = 0.25f;
+    float grey = 0.7f;  // how far the colour goes to grey
+    float lighten = 0.2f; // and how much is added to it
+    const t4Matrix& matrix = boarder->Unknown4A60; // the board's frame
+    t4Vector forward = getRow(matrix, 1);
+    t4Vector up = getRow(matrix, 2);
+    t4Vector side = getRow(matrix, 0);
+    t4Vector throwing(0.0f, 0.0f, 0.0f, 0.0f); // the emitter's velocity
+    float speed = ~boarder->Unknown150;
+    float rate = 0.0f; // particles a second
+
+    if (boarder->Unknown424 == MS_Ground && boarder->Unknown2E0 != tUnknown2E0_2) {
+        if (boarder->Unknown290 == 9 || boarder->Unknown290 == 13 || boarder->Unknown290 == 18 ||
+            boarder->Unknown290 == 19) {
+            throwing = boarder->Unknown150;
+            texture = 13;
+            rate = 0.0f;
+            Unknown0008 = 0;
+        } else {
+            throwing = boarder->Unknown150;
+            rate = speed * 0.006f;
+            float lean = boarder->Unknown214.X; // which way and how far the board is leaning
+            if (boarder->Unknown1B4) {
+                lean = -lean;
+            }
+            Unknown0008 = 0;
+            throwing += up * (lean * 1.1f * speed);
+            rate += lean * lean * 149.0f * rate;
+            float across = throwing * up; // how much of it goes along the board's up
+            if (fabsf(across) < 450.0f) {
+                upSpeed = 300.0f;
+            } else {
+                upSpeed = fabsf(across) - 150.0f;
+                if (across < 0.0f) {
+                    throwing -= ((across + 450.0f) * 0.5f) * up;
+                } else {
+                    throwing += ((450.0f - across) * 0.5f) * up;
+                }
+            }
+            sideSpeed = throwing * side;
+            forwardSpeed = 0.0f;
+            throwing -= (sideSpeed * 0.5f) * side;
+            const tAIUnknown24* surface = &D_00337C58->Unknown730->Unknown24->Unknown000[boarder->Unknown290];
+            blend = surface->Unknown54;
+            minSize = surface->Unknown38 * 0.8f;
+            maxSize = surface->Unknown38 * 1.2f;
+            rate *= surface->Unknown34;
+            texture = surface->Unknown44;
+            minLife = surface->Unknown3C;
+            maxLife = surface->Unknown40;
+            opacity = surface->Unknown50;
+            grey = surface->Unknown48;
+            lighten = surface->Unknown4C;
+        }
+    } else if (boarder->Unknown424 == MS_Air) {
+        if (Unknown0008 == 0) {
+            Unknown000C = 70.0f;
+        } else if (Unknown000C > 10.0f) {
+            Unknown000C *= 0.94666666f;
+        }
+        Unknown0008 = 1;
+        float share = speed / 277.77777f;
+        rate = Unknown000C * (share > 1.0f ? 1.0f : share);
+        throwing = boarder->Unknown150;
+        texture = 13;
+    } else if (boarder->Unknown424 == MS_Railslide) {
+        Unknown0008 = 0;
+        if (boarder->Unknown290 == 13 || boarder->Unknown290 == 18 || boarder->Unknown290 == 19) {
+            rate = 0.0f;
+        } else {
+            rate = 30.0f;
+        }
+        texture = 13;
+        throwing = boarder->Unknown150;
+    } else {
+        Unknown0008 = 0;
+    }
+
+    int count = static_cast<int>(rate * (1.0f / 60.0f) + frand(0.0f, 1.0f));
+    if (count != 0) {
+        if (Unknown0000 == 40) {
+            Unknown0004 = (Unknown0004 + 1) % 40;
+            Unknown0000--;
+        }
+        int index = (Unknown0004 + Unknown0000++) % 40;
+        t4Vector position;
+        if (boarder->Unknown424 != MS_Ground) {
+            position = getRow(matrix, 3);
+        } else {
+            position = boarder->Unknown2D0;
+        }
+        tBoarderRenderVector colour = boarder->Unknown5AE0->Unknown470;
+        greyOut(colour, grey);
+        colour.Values[1] += lighten;
+        colour.Values[2] += lighten;
+        colour.Values[3] += lighten;
+        clampColour(colour, 0.0f, 1.0f);
+        t4Vector start(colour.Values[1] * 128.0f, colour.Values[2] * 128.0f, colour.Values[3] * 128.0f,
+                       opacity * 128.0f);
+        t4Vector end(colour.Values[1] * 128.0f, colour.Values[2] * 128.0f, colour.Values[3] * 128.0f, 0.0f);
+        Unknown0040[index].Unknown000.init(count, 1, 0.025f, 0.005f, t4Vector(0.0f, 0.0f, -100.0f, 0.0f), 5.0f);
+        Unknown0040[index].Unknown000.randomize();
+        Unknown0040[index].Unknown000.setSize(minSize, maxSize);
+        Unknown0040[index].Unknown000.setLife(minLife, maxLife);
+        Unknown0040[index].Unknown000.setPlane(position, up * 15.0f, side * 90.0f);
+        Unknown0040[index].Unknown000.setVelocity(throwing, upSpeed * up, forwardSpeed * forward, sideSpeed * side);
+        Unknown0040[index].Unknown000.stopMotion();
+        Unknown0040[index].Unknown000.setColour(start, end, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), t4Vector(0.0f, 0.0f, 0.0f, 0.0f), maxLife);
+        Unknown0040[index].Unknown000.setTime(0.0f);
+        Unknown0040[index].Unknown140 = D_00337C58->Unknown30->Textures[texture];
+        Unknown0040[index].Unknown144 = blend;
+    }
+
+    if (boarder->Unknown13C) {
+        if (boarder->Unknown5AE0->Unknown00C.X <= 0.0f) {
+            boarder->Unknown5AE0->Unknown00C.RateSlide(1.0f, 0.0f);
+        } else if (boarder->Unknown5AE0->Unknown00C.X >= 1.0f) {
+            boarder->Unknown5AE0->Unknown00C.RateSlide(0.0f, 0.0f);
+        }
+        boarder->Unknown5AE0->Unknown00C.update();
+        float glow = boarder->Unknown5AE0->Unknown00C.X; // how brightly the sparks glow
+        Unknown0024 = tBoarderRenderVector(0.0f, glow, glow, glow);
+    } else {
+        boarder->Unknown5AE0->Unknown00C.clear();
+    }
+
+    int onRail = boarder->Unknown424 == MS_Railslide; // whether the sparks come off a rail
+    if ((boarder->Unknown424 == MS_Ground || onRail) &&
+        (boarder->Unknown290 == 13 || boarder->Unknown290 == 18 || boarder->Unknown290 == 19 ||
+         boarder->Unknown290 == 9)) {
+        t4Vector position = boarder->Unknown2D0 + 0.02f * boarder->Unknown150;
+        if (onRail) {
+            position += 0.02f * boarder->Unknown150;
+        }
+        if (Unknown0020 == 0) {
+            Unknown0010 = position;
+        }
+        Unknown0020 = 1;
+        float sparkRate = 50.0f;
+        float sparkLife = 0.25f;
+        float widening = 2.0f; // how much the sparks' speed counts
+        if (frand(0.0f, 1.0f) < 1.0f / 60.0f) {
+            Unknown0024 = tBoarderRenderVector(0.0f, 0.8f, 0.6f, 0.2f);
+            sparkRate = 1050.0f;
+            sparkLife = 0.65f;
+            widening = 3.0f;
+        }
+        int count = static_cast<int>(sparkRate * (1.0f / 60.0f) + frand(0.0f, 1.0f));
+        if (count != 0) {
+            if (Unknown0000 == 40) {
+                Unknown0000--;
+                Unknown0004 = (Unknown0004 + 1) % 40;
+            }
+            int index = (Unknown0004 + Unknown0000++) % 40;
+            float spread = widening * (speed < 1666.6666f ? speed : 1666.6666f);
+            float upSpread = minFloat(spread * 0.35f, 1111.1111f);
+                Unknown0040[index].Unknown000.init(count, 7, 0.025f, 0.007f, t4Vector(0.0f, 0.0f, -2000.0f, 0.0f), 12.0f);
+            Unknown0040[index].Unknown000.randomize();
+            Unknown0040[index].Unknown000.setSize(0.75f, 1.25f);
+            Unknown0040[index].Unknown000.setLife(0.1f, sparkLife);
+            if (boarder->Unknown424 == MS_Railslide) {
+                Unknown0040[index].Unknown000.setLine(position, Unknown0010);
+            } else {
+                Unknown0040[index].Unknown000.setPlane(position, up * 15.0f, side * 90.0f);
+            }
+            Unknown0040[index].Unknown000.setVelocity((spread * 0.05f) * boarder->Unknown1A0 + (spread * -0.1f) * boarder->Unknown180,
+                                upSpread * boarder->Unknown190, (spread * 0.2f) * boarder->Unknown180,
+                                (spread * 0.2f) * boarder->Unknown1A0);
+            Unknown0040[index].Unknown000.stopMotion();
+            Unknown0040[index].Unknown000.setColour(t4Vector(200.0f, 90.0f, 0.0f, 80.0f), t4Vector(200.0f, 90.0f, 90.0f, 0.0f),
+                              t4Vector(0.0f, 50.0f, 0.0f, 0.0f), t4Vector(0.0f, 0.0f, 50.0f, 0.0f), sparkLife);
+            Unknown0040[index].Unknown000.setTime(0.03f);
+            Unknown0040[index].Unknown144 = 5;
+            Unknown0040[index].Unknown140 = D_00337C58->Unknown30->Textures[0];
+        }
+        Unknown0010 = position;
+    } else {
+        Unknown0020 = 0;
+    }
+
+    Unknown0024 += tBoarderRenderVector(0.0f, -0.083333336f, -0.083333336f, -0.083333336f);
+    clampColour(Unknown0024, 0.0f, 1.0f);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00132308__21cAIUnknown3E0Part4B60);
 #ifdef SKIP_ASM
