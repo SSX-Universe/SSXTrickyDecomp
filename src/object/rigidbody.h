@@ -51,6 +51,8 @@ public:
     void stepMotion(float dt, const t4Vector& force, const t4Vector& torque);
 
     // SSX 3's inline functions (PSP names).
+    void setPose(const tPose& pose) { Pose = pose; }
+    void setM(float m) { InvM = 1.0f / m; }
     float getInvM() const { return InvM; }
     float getM() const { return InvM == 0.0f ? -1.0f : 1.0f / InvM; }
     float getKineticEnergy() const { return Vel * BodyUnknown50 + AngVel * BodyUnknown60; }

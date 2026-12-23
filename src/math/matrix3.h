@@ -130,6 +130,20 @@ struct t3Matrix {
         r.M[2][2] = M[2][2] * scale;
         return r;
     }
+    // PSP name.
+    t3Matrix& operator*=(float scale)
+    {
+        M[0][0] *= scale;
+        M[0][1] *= scale;
+        M[0][2] *= scale;
+        M[1][0] *= scale;
+        M[1][1] *= scale;
+        M[1][2] *= scale;
+        M[2][0] *= scale;
+        M[2][1] *= scale;
+        M[2][2] *= scale;
+        return *this;
+    }
     // Replaces the matrix with its inverse: the adjugate over the determinant (SSX 3's). Returns the matrix:
     // cWorldLine::IntersectSubPatch multiplies with the result.
     t3Matrix& invert()
