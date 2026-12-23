@@ -1,23 +1,82 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#pragma implementation "tu_002B6AE0.h"
 #include "_Unknown/tu_002B6AE0.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", func_002B6AE0);
-
-INCLUDE_ASM("_Unknown/tu_002B6AE0", func_002B6B70);
-
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot3__11CCommDriverPii);
+INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot4__11CCommDriverPii);
 #ifdef SKIP_ASM
-void CCommDriver::unknownSlot3(int* data, int size)
+// Takes an answer for the newest slot 6 call.
+void CCommDriver::unknownSlot4(int* value, int size)
 {
-    Unknown18(data[0], data + 1, size - 4, Unknown1C);
+    if (Unknown00.Count) {
+        Unknown00.func_002B7118();
+        Unknown00.push(true);
+        Unknown0C.func_002B7118();
+        Unknown0C.push(*value != 0);
+    }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", func_002B6C90);
+INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot6__11CCommDriver);
+#ifdef SKIP_ASM
+// Waits for an answer. Retail goes on waiting only while the time since the start (slot 7 is the clock) is over the limit
+// (slot 8), which looks like a reversed test.
+bool CCommDriver::unknownSlot6()
+{
+    int start = unknownSlot7();
+    Unknown00.push(false);
+    Unknown0C.push(false);
+    while (!Unknown00.top() && unknownSlot7() - start > unknownSlot8()) {
+    }
+    Unknown00.func_002B7118();
+    bool answer = Unknown0C.top();
+    Unknown0C.func_002B7118();
+    return answer;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", func_002B6D50);
+INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot3__11CCommDriverPii);
+#ifdef SKIP_ASM
+int CCommDriver::unknownSlot3(int* data, int size)
+{
+    return Unknown18(data[0], data + 1, size - 4, Unknown1C);
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot14__11CCommDriverRC7CStringT1);
+#ifdef SKIP_ASM
+// Sets a named value, in the first free place if the name is new.
+void CCommDriver::unknownSlot14(const CString& name, const CString& value)
+{
+    int i;
+    for (i = 0; i < 10; i++) {
+        if (Unknown38[i] == name) {
+            Unknown100[i] = value;
+            return;
+        }
+    }
+    for (i = 0; i < 10; i++) {
+        if (!Unknown38[i].Length()) {
+            Unknown38[i] = name;
+            Unknown100[i] = value;
+            return;
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot15__11CCommDriverRC7CString);
+#ifdef SKIP_ASM
+// Looks like a search for the value of a name, but retail ignores the comparisons and returns the first value.
+CString* CCommDriver::unknownSlot15(const CString& name)
+{
+    for (int i = 0; i < 10; i++) {
+        Unknown38[i] == name;
+    }
+    return &Unknown100[0];
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot13__11CCommDriveri);
 #ifdef SKIP_ASM
@@ -40,17 +99,17 @@ int CCommDriver::unknownSlot13(int value)
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", func_002B6E60__11CCommDriver);
 #ifdef SKIP_ASM
-int* CCommDriver::func_002B6E60()
+cUnknown2B70C0* CCommDriver::func_002B6E60()
 {
-    return Unknown0C;
+    return &Unknown0C;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", func_002B6E68__11CCommDriver);
 #ifdef SKIP_ASM
-int* CCommDriver::func_002B6E68()
+cUnknown2B70C0* CCommDriver::func_002B6E68()
 {
-    return Unknown00;
+    return &Unknown00;
 }
 #endif
 
@@ -84,7 +143,7 @@ tCommHandler CCommDriver::unknownSlot10()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot9__11CCommDriverPFiPviPv_vPv);
+INCLUDE_ASM("_Unknown/tu_002B6AE0", unknownSlot9__11CCommDriverPFiPviPv_iPv);
 #ifdef SKIP_ASM
 void CCommDriver::unknownSlot9(tCommHandler handler, void* context)
 {
@@ -107,6 +166,6 @@ void func_002B6EC0()
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", _$_11CCommDriver);
 
-INCLUDE_ASM("_Unknown/tu_002B6AE0", CCommDriver__CCommDriver);
+INCLUDE_ASM("_Unknown/tu_002B6AE0", __11CCommDriver);
 
 INCLUDE_ASM("_Unknown/tu_002B6AE0", CCommDriver___rtti_init);
