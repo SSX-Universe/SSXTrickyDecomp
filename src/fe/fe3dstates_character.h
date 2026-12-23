@@ -238,4 +238,8 @@ public:
 void func_002622C8(void* object);
 int func_001F9D28(void* application);
 
+// The text of func_00285230's lines, one row each.
+extern unsigned short D_003D3098[20][20];
+extern char D_003D33B8[0x100];
+
 #endif /* FE_FE3DSTATES_CHARACTER_H */

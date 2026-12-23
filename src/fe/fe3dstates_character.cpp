@@ -3,6 +3,7 @@
 #ifdef SKIP_ASM
 #pragma implementation "fe3dstates_character.h"
 #endif
+#include "ai/ai.h"
 #include "fe/fe3dstates_character.h"
 #include "fe/fe3dstates_title.h"
 #include "fe/fe3dtextentry.h"
@@ -1597,6 +1598,485 @@ void cFE3DStateRiderProfile::func_00284F60()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00285230__22cFE3DStateRiderProfile);
+#ifdef SKIP_ASM
+// 97.5%, see doc/problematic_functions.md
+// Fills the fourth page: the rider's bests with the track of each, and the favourite track.
+void cFE3DStateRiderProfile::func_00285230()
+{
+    char character = *D_0032B390.func_00164318(Unknown2E);
+    cFE3DWGroup* group = Unknown4F0[3];
+    tRiderBests bests = D_0032B390.Options.Unknown00F8[D_0032B390.func_00164330(character)].Unknown60;
+    {
+        t4Vector place(80.0f, 0.0f, 0.0f, 0.0f);
+        int line = 0;
+        cFE3DMenu* menu = new ("f3rdrShortBioMnu", 0) cFE3DMenu(this, group, 1, 2, 0);
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC60);
+            if (bests.Unknown00[0].Value <= 0) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_0017CE70(D_003D3098[line], "%d", bests.Unknown00[0].Value);
+                venue->func_002B1638(D_00332F28[bests.Unknown00[0].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC61);
+            if (bests.Unknown00[1].Value <= 0) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_0017CE70(D_003D3098[line], "%d", bests.Unknown00[1].Value);
+                venue->func_002B1638(D_00332F28[bests.Unknown00[1].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC62);
+            if (bests.Unknown00[2].Value <= 0) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_0017CE70(D_003D3098[line], "%d", bests.Unknown00[2].Value);
+                venue->func_002B1638(D_00332F28[bests.Unknown00[2].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC68);
+            if (bests.Unknown6C[0].Value <= 0) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[0].Value);
+                venue->func_002B1638(D_00332F28[bests.Unknown6C[0].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC69);
+            if (bests.Unknown6C[1].Value <= 0) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[1].Value);
+                venue->func_002B1638(D_00332F28[bests.Unknown6C[1].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC6A);
+            if (bests.Unknown6C[2].Value <= 0) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[2].Value);
+                venue->func_002B1638(D_00332F28[bests.Unknown6C[2].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC6B);
+            if (bests.Unknown6C[3].Value <= 0) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[3].Value);
+                venue->func_002B1638(D_00332F28[bests.Unknown6C[3].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC6C);
+            if (bests.Unknown6C[4].Value <= 0) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[4].Value);
+                venue->func_002B1638(D_00332F28[bests.Unknown6C[4].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xDB2);
+            if (bests.Unknown6C[5].Value <= 0) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_0017CE70(D_003D3098[line], "%d", bests.Unknown6C[5].Value);
+                venue->func_002B1638(D_00332F28[bests.Unknown6C[5].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC63);
+            if (bests.Unknown00[3].Value <= 0) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_0017CE70(D_003D3098[line], "%d", bests.Unknown00[3].Value);
+                venue->func_002B1638(D_00332F28[bests.Unknown00[3].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC64);
+            if (bests.Unknown20[0].Value <= 0.0f) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_001A6BA0(static_cast<int>(bests.Unknown20[0].Value * 100.0f), D_003D3098[line]);
+                venue->func_002B1638(D_00332F28[bests.Unknown20[0].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC65);
+            if (bests.Unknown20[1].Value <= 0.0f) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_001A6BA0(static_cast<int>(bests.Unknown20[1].Value * 100.0f), D_003D3098[line]);
+                venue->func_002B1638(D_00332F28[bests.Unknown20[1].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        {
+            cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+            cFE3DWTextEntry* value = new ("f3drdrBstvalues", 0) cFE3DWTextEntry(this, entry, D_00337C58->Unknown60);
+            cFE3DWSingleLineText* venue = new ("f3drdrBstvenue", 0) cFE3DWSingleLineText(this, value, D_00337C58->Unknown60);
+            entry->Unknown11C = 5;
+            entry->func_002B32A8(value);
+            entry->Unknown130 = 6;
+            entry->Unknown118 = 15.0f;
+            value->Unknown11C = 6;
+            value->Unknown130 = 6;
+            value->Unknown120 = place;
+            value->func_002B32A8(venue);
+            entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            value->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC66);
+            if (bests.Unknown20[2].Value <= 0.0f) {
+                func_0017CCB8(D_003D3098[line], "-");
+                venue->func_002B1638("---");
+            } else {
+                func_001A6BA0(static_cast<int>(bests.Unknown20[2].Value * 100.0f), D_003D3098[line]);
+                venue->func_002B1638(D_00332F28[bests.Unknown20[2].Track].Unknown04);
+            }
+            value->setText(D_003D3098[line++]);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A90(0);
+            static_cast<cFE3DWSingleLineText*>(value->Unknown110)->func_002B4A80(0.8f);
+            venue->func_002B4A90(0);
+            venue->func_002B4A80(0.8f);
+            menu->unknownSlot40(entry);
+        }
+        cFE3DWTextEntry* entry = new ("f3drdrBstTXTNTRY", 0) cFE3DWTextEntry(this, menu, D_00337C58->Unknown60);
+        cFE3DWSingleLineText* venue = new ("f3drdrBstfavvenue", 0) cFE3DWSingleLineText(this, entry, D_00337C58->Unknown60);
+        entry->Unknown11C = 5;
+        entry->func_002B32A8(venue);
+        entry->Unknown118 = 15.0f;
+        entry->Unknown130 = 6;
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(0xC67);
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(0);
+        entry->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.8f);
+        venue->func_002B4A90(0);
+        venue->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+        venue->func_002B4A80(0.8f);
+        unsigned int most = 0;
+        int favourite = 13;
+        for (int i = 0; i < 13; i++) {
+            if (bests.Unknown38[i] > most) {
+                most = bests.Unknown38[i];
+                favourite = i;
+            }
+        }
+        if (favourite != 13) {
+            sprintf(D_003D33B8, "%s (%d)", D_00332F28[favourite].Unknown04, most);
+            venue->func_002B1638(D_003D33B8);
+        } else {
+            venue->func_002B1638("---");
+        }
+        menu->unknownSlot40(entry);
+        menu->func_0026F7B0(1);
+        menu->func_002ACB20(t4Vector(390.0f, 135.0f, 0.0f, 1.0f));
+        menu->func_0026F780(2);
+        menu->func_0026F6F0(3.0f);
+        group->func_002762E0(menu);
+    }
+    cFE3DWSingleLineText* title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+    title->func_002B15E8(0xC6D);
+    title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    title->func_002B4A90(0);
+    title->func_002ACB20(t4Vector(375.0f, 110.0f, 0.0f, 1.0f));
+    title->func_002B4A80(0.8f);
+    group->func_002762E0(title);
+    title = new ("f3colmntitle", 0) cFE3DWSingleLineText(this, group, D_00337C58->Unknown60);
+    title->func_002B15E8(0xC6E);
+    title->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
+    title->func_002B4A90(0);
+    title->func_002ACB20(t4Vector(500.0f, 110.0f, 0.0f, 1.0f));
+    title->func_002B4A80(0.8f);
+    group->func_002762E0(title);
+    group->unknownSlot3(1);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
