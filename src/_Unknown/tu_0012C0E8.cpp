@@ -3,6 +3,7 @@
 #include "ai/boardspray.h"
 #include "math/eamath.h"
 #include "bx/appman.h"
+#include "bx/bxutil.h"
 #include "render/ps2graphicsman.h"
 
 // Descriptive name: the larger of the two.
@@ -36,11 +37,32 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C4D0);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C7E0__21cAIUnknown3E0PartA320P8cBoarderRC8t4VectorT2T2);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012CCC8);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012CCC8__21cAIUnknown3E0PartA320P8cBoarderf);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D108__21cAIUnknown3E0PartA320P8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D6C0);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D6C0__21cAIUnknown3E0PartA320PC16tBoardSprayStripif);
+#ifdef SKIP_ASM
+// Descriptive name: e to the power of -x, as the reciprocal of the fourth power of a polynomial for e to the x/4.
+static inline float expNeg(float x)
+{
+    float quarter =
+        x * (x * (x * (x * (x * (x * 6.906e-07f + 5.4302e-06f) + 0.000171562f) + 0.0025913713f) + 0.031257585f) +
+             0.24999869f) + 1.0f;
+    quarter *= quarter;
+    quarter *= quarter;
+    return 1.0f / quarter;
+}
+
+t4Vector cAIUnknown3E0PartA320::func_0012D6C0(const tBoardSprayStrip* strip, int index, float time)
+{
+    float age = strip->Unknown3B8;
+    t4Vector gravity(0.0f, 0.0f, -55.555553f, 0.0f);
+    t4Vector drift = strip->Unknown190[index] * time;
+    t4Vector fall = gravity * time * (time * 0.2f + 0.8f);
+    return strip->Unknown320 + strip->Unknown000[index] + drift * (1.0f - expNeg(age * 1.25f)) + fall * age;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D890__21cAIUnknown3E0PartA320);
 
@@ -80,6 +102,34 @@ void cAIUnknown3E0Part99B0::func_0012E008(cBoarder* boarder, const t4Vector& pos
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E0E8__21cAIUnknown3E0Part99B0P8cBoarderf);
+#ifdef SKIP_ASM
+// Descriptive name: the value kept inside the range.
+static inline int clampInt(int x, int lo, int hi)
+{
+    return x < lo ? lo : (x > hi ? hi : x);
+}
+
+// Throws up spray around the board, more of it the faster the rider goes.
+void cAIUnknown3E0Part99B0::func_0012E0E8(cBoarder* boarder, float speed)
+{
+    Unknown0970.func_0012CCC8(boarder, speed);
+    if (boarder->Unknown2E0 == tUnknown2E0_2) {
+        return;
+    }
+    const tBoarderRenderVector& light = boarder->Unknown5AE0->Unknown470;
+    int count = static_cast<int>(speed * -0.00090000004f);
+    count = clampInt(count, 2, 8);
+    float spread = (0.2f - speed * 0.00051428576f) * 1.5f;
+    for (int i = 0; i < count; i++) {
+        t4Vector position = boarder->Unknown140;
+        position += frand(-40.0f, 40.0f) * boarder->Unknown320;
+        position += frand(-40.0f, 40.0f) * boarder->Unknown330;
+        func_0012E330(light, position, boarder->Unknown2A0, boarder->Unknown150, 0.1f);
+    }
+    Unknown096C = minFloat(Unknown096C + spread, 1.5f);
+    Unknown0968 = 1.0f;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E330__21cAIUnknown3E0Part99B0RC20tBoarderRenderVectorRC8t4VectorT2T2f);
 
@@ -291,9 +341,70 @@ void cAIUnknown3E0Part1C20::func_0012FED8()
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FEF0__21cAIUnknown3E0Part1C20P8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001306B0);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001306B0__21cAIUnknown3E0Part1C20RC8t4VectorT1T1T1ff);
+#ifdef SKIP_ASM
+// Descriptive name: keeps every channel of the colour inside the range.
+static inline void clampColour(tBoarderRenderVector& colour, float lo, float hi)
+{
+    colour.Values[1] = bracket(lo, colour.Values[1], hi);
+    colour.Values[2] = bracket(lo, colour.Values[2], hi);
+    colour.Values[3] = bracket(lo, colour.Values[3], hi);
+    colour.Values[0] = bracket(lo, colour.Values[0], hi);
+}
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960);
+// 73%, see doc/problematic_functions.md
+void cAIUnknown3E0Part1C20::func_001306B0(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
+                                          const t4Vector& velocity, float width, float alpha)
+{
+    tBoardSprayParticle1C20& particle = Unknown0060[Unknown0054];
+    particle.Unknown94 = 0.0f;
+    particle.Unknown80.Values[0] = alpha * (Unknown0030 * 1.2f + 1.0f);
+    float size = width * (Unknown0030 + 1.0f);
+    clampColour(particle.Unknown80, 0.0f, 1.0f);
+    float scale = 100.0f / ~velocity;
+    for (int i = 0; i < 4; i++) {
+        particle.Unknown40[i] = i * 0.25f * size * direction;
+        particle.Unknown00[i] = position - 50.0f * across + particle.Unknown40[i] * scale;
+    }
+    Unknown0020 = position + 50.0f * across;
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960__21cAIUnknown3E0Part1C20RC20tBoarderRenderVectori);
+#ifdef SKIP_ASM
+// Descriptive name: moves the colour part of the way to the grey of the same brightness.
+static inline void greyOut(tBoarderRenderVector& colour, float amount)
+{
+    float average = (colour.Values[1] + colour.Values[2] + colour.Values[3]) * (1.0f / 3.0f);
+    colour.Values[1] += (average - colour.Values[1]) * amount;
+    colour.Values[2] += (average - colour.Values[2]) * amount;
+    colour.Values[3] += (average - colour.Values[3]) * amount;
+}
+
+// 93%, see doc/problematic_functions.md
+// Adds a particle of about this colour at the start of the trail.
+void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, int arg)
+{
+    Unknown0030 += frand(-0.13333334f, 0.13333334f);
+    if (Unknown0030 > 0.3f) {
+        Unknown0030 = 0.6f - Unknown0030;
+    }
+    if (Unknown0030 < -0.3f) {
+        Unknown0030 = -0.6f - Unknown0030;
+    }
+    if (Unknown0050 < 75) {
+        Unknown0050++;
+    }
+    Unknown0054 = (Unknown0054 + 74) % 75;
+    tBoardSprayParticle1C20& particle = Unknown0060[Unknown0054];
+    particle.Unknown80 = colour;
+    particle.Unknown9C = arg;
+    float scroll = Unknown0004 * 0.25f;
+    greyOut(particle.Unknown80, 0.8f);
+    Unknown0004++;
+    particle.Unknown90 = scroll - (static_cast<int>(scroll * (1.0f / 64.0f)) * 64.0f + 32.0f);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130B98__21cAIUnknown3E0Part1C20);
 
