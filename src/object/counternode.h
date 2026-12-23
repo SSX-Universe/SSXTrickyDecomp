@@ -101,7 +101,7 @@ public:
     virtual ~cControllerNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     // Slot 10, 0x0013B7A8. It returns the instance; the base declares an int.
-    virtual int func_0017DD98() { return reinterpret_cast<int>(Instance); }
+    virtual int func_0017DD98();
     // Slots 11-26 are new.
     virtual int func_0013B7D0();
     virtual void func_0013B7C8();

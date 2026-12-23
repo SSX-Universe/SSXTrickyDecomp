@@ -5,12 +5,27 @@
 #include "realmem.h"
 #include "ui/overlaycolours.h"
 
+cAIUnknownRefItem* func_00192E40(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data);
 float func_0025BF48(cObjUnknown346488* table, void* input, void* output, tInstanceRecord* inst);
 #endif
 
 INCLUDE_ASM("object/counternode", __15cControllerNodeiiP15tInstanceRecord);
+#ifdef SKIP_ASM
+cControllerNode::cControllerNode(const int bucket, const int type, tInstanceRecord* inst)
+    : cBxSortObjNode(bucket, type)
+{
+    Instance = inst;
+    inst->m_pActiveNode = this;
+}
+#endif
 
 INCLUDE_ASM("object/counternode", __15cControllerNodeiP14cBxReplayFrame);
+#ifdef SKIP_ASM
+cControllerNode::cControllerNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNode(bucket, data)
+{
+    Instance = reinterpret_cast<tInstanceRecord*>(func_00192E40(data, this, data));
+}
+#endif
 
 INCLUDE_ASM("object/counternode", _$_15cControllerNode);
 #ifdef SKIP_ASM
@@ -368,7 +383,7 @@ void cCounterNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/counternode", _GLOBAL_$I$_$_15cControllerNode);
+INCLUDE_ASM("object/counternode", _GLOBAL_$I$__15cControllerNodeiiP15tInstanceRecord);
 
 INCLUDE_ASM("object/counternode", _$_12cCounterNode);
 #ifdef SKIP_ASM
@@ -418,7 +433,13 @@ void cDeadNode::expire(const bool runscript)
 
 INCLUDE_ASM("object/counternode", __tf9cDeadNode);
 
-INCLUDE_ASM("object/counternode", func_0013B748);
+INCLUDE_ASM("object/counternode", func_0013B748__15cControllerNode);
+#ifdef SKIP_ASM
+tAnimObjectBounds* cControllerNode::func_0013B748()
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("object/counternode", func_0013B750__Fv);
 #ifdef SKIP_ASM
@@ -449,7 +470,13 @@ void func_0013B768()
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013B770);
+INCLUDE_ASM("object/counternode", func_0013B770__15cControllerNodePC12tCollideInfoT1);
+#ifdef SKIP_ASM
+void cControllerNode::func_0013B770(const tCollideInfo* collide, const tCollideInfo* hit)
+{
+    func_0013B7C0();
+}
+#endif
 
 INCLUDE_ASM("object/counternode", func_0013B798__Fv);
 #ifdef SKIP_ASM
@@ -466,10 +493,28 @@ void func_0013B7A0()
 #endif
 
 INCLUDE_ASM("object/counternode", func_0017DD98__15cControllerNode);
+#ifdef SKIP_ASM
+int cControllerNode::func_0017DD98()
+{
+    return reinterpret_cast<int>(Instance);
+}
+#endif
 
-INCLUDE_ASM("object/counternode", func_0013B7B0);
+INCLUDE_ASM("object/counternode", func_0013B7B0__15cControllerNode);
+#ifdef SKIP_ASM
+int cControllerNode::func_0013B7B0()
+{
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("object/counternode", func_0013B7B8);
+INCLUDE_ASM("object/counternode", func_0013B7B8__15cControllerNode);
+#ifdef SKIP_ASM
+int cControllerNode::func_0013B7B8()
+{
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("object/counternode", func_0013B7C0__Fv);
 #ifdef SKIP_ASM
@@ -485,7 +530,13 @@ void func_0013B7C8()
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013B7D0);
+INCLUDE_ASM("object/counternode", func_0013B7D0__15cControllerNode);
+#ifdef SKIP_ASM
+int cControllerNode::func_0013B7D0()
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("object/counternode", __tf15cControllerNode);
 

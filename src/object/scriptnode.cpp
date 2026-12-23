@@ -10,6 +10,7 @@
 #include "bx/appman.h"
 #include "ai/ai.h"
 #include "realmem.h"
+#include "string.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
@@ -18,10 +19,58 @@
 inline void* operator new(unsigned int, void* place) throw() { return place; }
 
 INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiPvP12tScriptRiderPC11tScriptPoseT5);
+#ifdef SKIP_ASM
+cScriptNode::cScriptNode(const int bucket, const int script, void* unknown, tScriptRider* rider,
+                         const tScriptPose* start, const tScriptPose* end)
+    : cBxSortObjNode(bucket, 0x3E9)
+{
+    func_0013BA30(rider, start, end);
+    Unknown0E4 = static_cast<tInstanceRecord*>(unknown);
+    Script = func_0025FEB8(&D_00346488, script);
+    Unknown3C = 0;
+    Unknown40 = 0.0f;
+    Unknown38 = 0;
+    func_0013BE78();
+}
+#endif
 
 INCLUDE_ASM("object/scriptnode", __11cScriptNodeiPCcP12tScriptRiderPC11tScriptPoseT4);
+#ifdef SKIP_ASM
+cScriptNode::cScriptNode(const int bucket, const char* name, tScriptRider* rider, const tScriptPose* start,
+                         const tScriptPose* end)
+    : cBxSortObjNode(bucket, 0x3E9)
+{
+    func_0013BA30(rider, start, end);
+    Script = func_00260E68(&D_00346488, func_00260DD8(&D_00346488, name));
+    Unknown3C = 0;
+    Unknown40 = 0.0f;
+    Unknown38 = 0;
+    func_0013BE78();
+}
+#endif
 
 INCLUDE_ASM("object/scriptnode", func_0013BA30__11cScriptNodeP12tScriptRiderPC11tScriptPoseT2);
+#ifdef SKIP_ASM
+// Keeps the rider and copies of the poses the script starts from and ends at; a missing pose is cleared.
+void cScriptNode::func_0013BA30(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+{
+    Rider = rider;
+    Flag0D0 = 0;
+    Flag0D4 = 0;
+    if (start) {
+        MEM_copy(&Start, start, sizeof(Start));
+        Flag0D0 = 1;
+    } else {
+        MEM_fill(&Start, 0, sizeof(Start));
+    }
+    if (end) {
+        MEM_copy(&End, end, sizeof(End));
+        Flag0D4 = 1;
+    } else {
+        MEM_fill(&End, 0, sizeof(End));
+    }
+}
+#endif
 
 INCLUDE_ASM("object/scriptnode", func_0013BAD8__FPCc);
 #ifdef SKIP_ASM
@@ -514,7 +563,7 @@ void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/scriptnode", _GLOBAL_$I$func_0013BAD8__FPCc);
+INCLUDE_ASM("object/scriptnode", _GLOBAL_$I$__11cScriptNodeiiPvP12tScriptRiderPC11tScriptPoseT5);
 
 INCLUDE_ASM("object/scriptnode", func_0013D538__FiPv);
 #ifdef SKIP_ASM
@@ -524,7 +573,13 @@ void func_0013D538(int script, void* unknown)
 }
 #endif
 
-INCLUDE_ASM("object/scriptnode", func_0013D5C8);
+INCLUDE_ASM("object/scriptnode", func_0013D5C8__11cScriptNode);
+#ifdef SKIP_ASM
+tScriptRider* cScriptNode::func_0013D5C8()
+{
+    return Rider;
+}
+#endif
 
 INCLUDE_ASM("object/scriptnode", __tf11cScriptNode);
 

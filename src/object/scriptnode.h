@@ -111,6 +111,7 @@ public:
     void func_0013C5D0(tScriptArgCommand* command);
     void func_0013D130(tScriptArgCommand* command);
     void func_0013D0B8(struct tMakeCameraData* data);
+    tScriptRider* func_0013D5C8();
 
     /* 0xE0 */ tScriptData* Script; // from the script table
     /* 0xE4 */ tInstanceRecord* Unknown0E4; // the instance the script runs on, 0 for none
