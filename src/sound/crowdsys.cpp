@@ -69,7 +69,6 @@ void tCrowdInstance::func_00220338(float fadeTime)
 
 INCLUDE_ASM("sound/crowdsys", func_002203A8__14tCrowdInstancei);
 #ifdef SKIP_ASM
-// 89.1%, see doc/problematic_functions.md
 void tCrowdInstance::func_002203A8(int intensity)
 {
     func_00220720();
@@ -94,7 +93,6 @@ void tCrowdInstance::func_002203A8(int intensity)
 
 INCLUDE_ASM("sound/crowdsys", func_00220538__14tCrowdInstancei);
 #ifdef SKIP_ASM
-// 89.1%, see doc/problematic_functions.md
 void tCrowdInstance::func_00220538(int intensity)
 {
     func_00220720();
