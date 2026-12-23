@@ -17,26 +17,28 @@ struct tquat {
     tquat(float w, float x, float y, float z)
     {
         W = w;
-        V.Vector.X = x;
-        V.Vector.Y = y;
-        V.Vector.Z = z;
+        X = x;
+        Y = y;
+        Z = z;
     }
     tquat& func_0010C120(float w, float x, float y, float z); // sets the four, out of line
     tquat& func_001231C0(float w, float x, float y, float z); // the same (ai/boarder)
     tquat& operator=(const tquat& q)
     {
-        V.Vector.X = q.V.Vector.X;
-        V.Vector.Y = q.V.Vector.Y;
-        V.Vector.Z = q.V.Vector.Z;
+        X = q.X;
+        Y = q.Y;
+        Z = q.Z;
         W = q.W;
         return *this;
     }
+    inline tquat& operator*=(const tquat& q); // in line in cSpinControl::loseFocus
     // Scales it to unit length, or makes it no rotation when it is all zero (PSP name).
     inline void normalize();
     inline void rotate(const t4Vector& axis, float angle); // turns it by an angle about a unit axis (PSP name)
     void prerotateto(const t4Vector& from, const t4Vector& to); // turns it by the turn from one vector to the other (PSP name)
     inline void prerotate(const t4Vector& axis, float angle); // PSP name
     inline t4Vector xform(const t4Vector& v) const; // PSP name
+    inline t4Vector invxform(const t4Vector& v) const; // PSP name; the inverse rotation
     inline tquat invert() const; // PSP name
     inline void getAngleAxis(float& angle, t4Vector& axis) const; // PSP name
     // The rotation as a matrix, moved to offset (SSX 3's tquat::matrix and tPose::matrix).
@@ -47,15 +49,15 @@ struct tquat {
         m.Rows[3].Vector.Z = 0.0f;
         m.Rows[3].Vector.W = 1.0f;
         m.Rows[3] = offset;
-        float x2 = V.Vector.X + V.Vector.X;
-        float y2 = V.Vector.Y + V.Vector.Y;
-        float z2 = V.Vector.Z + V.Vector.Z;
-        float xx = V.Vector.X * x2;
-        float xy = V.Vector.X * y2;
-        float xz = V.Vector.X * z2;
-        float yy = V.Vector.Y * y2;
-        float yz = V.Vector.Y * z2;
-        float zz = V.Vector.Z * z2;
+        float x2 = X + X;
+        float y2 = Y + Y;
+        float z2 = Z + Z;
+        float xx = X * x2;
+        float xy = X * y2;
+        float xz = X * z2;
+        float yy = Y * y2;
+        float yz = Y * z2;
+        float zz = Z * z2;
         float wx = W * x2;
         float wy = W * y2;
         float wz = W * z2;
@@ -74,15 +76,15 @@ struct tquat {
     }
     void matrix(t4Matrix& m) const
     {
-        float x2 = V.Vector.X + V.Vector.X;
-        float y2 = V.Vector.Y + V.Vector.Y;
-        float z2 = V.Vector.Z + V.Vector.Z;
-        float xx = V.Vector.X * x2;
-        float xy = V.Vector.X * y2;
-        float xz = V.Vector.X * z2;
-        float yy = V.Vector.Y * y2;
-        float yz = V.Vector.Y * z2;
-        float zz = V.Vector.Z * z2;
+        float x2 = X + X;
+        float y2 = Y + Y;
+        float z2 = Z + Z;
+        float xx = X * x2;
+        float xy = X * y2;
+        float xz = X * z2;
+        float yy = Y * y2;
+        float yz = Y * z2;
+        float zz = Z * z2;
         float wx = W * x2;
         float wy = W * y2;
         float wz = W * z2;
@@ -104,8 +106,14 @@ struct tquat {
         m.Rows[2].Vector.W = 0.0f;
     }
 
+    // Descriptive name: the three imaginary parts as a vector. The members are plain floats, not a t3Vector: stores through
+    // that one's union keep later loads below them, and retail has them above (cSpinControl::loseFocus).
+    const t3Vector& imaginary() const { return reinterpret_cast<const t3Vector&>(X); }
+
     /* 0x0 */ float W;
-    /* 0x4 */ t3Vector V;
+    /* 0x4 */ float X;
+    /* 0x8 */ float Y;
+    /* 0xC */ float Z;
 };
 tquat func_00102E80(const tquat& a, const tquat& b); // the product a * b
 
@@ -121,23 +129,28 @@ inline tquat& identity(tquat& q)
 inline tquat multiply(const tquat& a, const tquat& b)
 {
     tquat result;
-    result.W = a.W * b.W - a.V.Vector.X * b.V.Vector.X - a.V.Vector.Y * b.V.Vector.Y - a.V.Vector.Z * b.V.Vector.Z;
-    result.V.Vector.X = a.W * b.V.Vector.X + a.V.Vector.X * b.W + a.V.Vector.Y * b.V.Vector.Z - a.V.Vector.Z * b.V.Vector.Y;
-    result.V.Vector.Y = a.W * b.V.Vector.Y + a.V.Vector.Y * b.W + a.V.Vector.Z * b.V.Vector.X - a.V.Vector.X * b.V.Vector.Z;
-    result.V.Vector.Z = a.W * b.V.Vector.Z + a.V.Vector.Z * b.W + a.V.Vector.X * b.V.Vector.Y - a.V.Vector.Y * b.V.Vector.X;
+    result.W = a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z;
+    result.X = a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y;
+    result.Y = a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z;
+    result.Z = a.W * b.Z + a.Z * b.W + a.X * b.Y - a.Y * b.X;
     return result;
 }
 
-// The six below are tquat's, with SSX 3's names.
+inline tquat& tquat::operator*=(const tquat& q)
+{
+    return *this = func_00102E80(*this, q);
+}
+
+// Those below are tquat's, with SSX 3's names.
 inline void tquat::normalize()
 {
-    float length = EA::Math::fSqrt(V.Vector.X * V.Vector.X + V.Vector.Y * V.Vector.Y + V.Vector.Z * V.Vector.Z + W * W);
+    float length = EA::Math::fSqrt(X * X + Y * Y + Z * Z + W * W);
     if (length != 0.0f) {
         float scale = 1.0f / length;
         W *= scale;
-        V.Vector.X *= scale;
-        V.Vector.Y *= scale;
-        V.Vector.Z *= scale;
+        X *= scale;
+        Y *= scale;
+        Z *= scale;
     } else {
         W = 1.0f;
     }
@@ -159,28 +172,36 @@ inline void tquat::prerotate(const t4Vector& axis, float angle)
 }
 inline t4Vector tquat::xform(const t4Vector& v) const
 {
-    const t3Vector& axis = V;
+    const t3Vector& axis = imaginary();
     const t3Vector& p = reinterpret_cast<const t3Vector&>(v);
     t3Vector cross = axis % p;
     t3Vector cross2 = axis % cross;
     return t4Vector(p + func_00102F80(cross, W + W) + func_00102F80(cross2, 2.0f), 0.0f);
 }
+inline t4Vector tquat::invxform(const t4Vector& v) const
+{
+    const t3Vector& axis = imaginary();
+    const t3Vector& p = reinterpret_cast<const t3Vector&>(v);
+    t3Vector cross = axis % p;
+    t3Vector cross2 = axis % cross;
+    return t4Vector(p - func_00102F80(cross, W + W) + func_00102F80(cross2, 2.0f), 0.0f);
+}
 inline tquat tquat::invert() const
 {
     tquat result = *this;
-    result.V.Vector.X = -result.V.Vector.X;
-    result.V.Vector.Y = -result.V.Vector.Y;
-    result.V.Vector.Z = -result.V.Vector.Z;
+    result.X = -result.X;
+    result.Y = -result.Y;
+    result.Z = -result.Z;
     return result;
 }
 inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
 {
     if (W > 0.0f) {
         angle = 2.0f * EA::Math::fACos(1.0f < W ? 1.0f : W);
-        axis = t4Vector(V.Vector.X, V.Vector.Y, V.Vector.Z, 0.0f) / func_00250D60(angle * 0.5f);
+        axis = t4Vector(X, Y, Z, 0.0f) / func_00250D60(angle * 0.5f);
     } else {
         angle = 2.0f * EA::Math::fACos(-(W < -1.0f ? -1.0f : W));
-        axis = t4Vector(V.Vector.X, V.Vector.Y, V.Vector.Z, 0.0f) / func_00250D60(angle * -0.5f);
+        axis = t4Vector(X, Y, Z, 0.0f) / func_00250D60(angle * -0.5f);
     }
 }
 
