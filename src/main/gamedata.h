@@ -44,7 +44,8 @@ public:
     /* 0x64 */ unsigned char Unknown64;
     /* 0x65 */ signed char Unknown65;
     /* 0x66 */ signed char Unknown66;
-    /* 0x67 */ char Unknown67[9];
+    /* 0x67 */ char Unknown67[5];
+    /* 0x6C */ int Unknown6C; // the number of the button map file the player's pad is set up from
     /* 0x70 */ float Unknown70;
     /* 0x74 */ int Unknown74; // 0-9; func_00155588 picks its thresholds by it
     /* 0x78 */ char Unknown78[8];
@@ -257,7 +258,7 @@ public:
 struct tBoardInfo {
     /* 0x00 */ const char* Unknown00; // the board's name
     /* 0x04 */ char Unknown04[4];
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ int Unknown08; // which of the three tables of D_00333098 the board uses
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ unsigned char Bonuses[4];
 };
