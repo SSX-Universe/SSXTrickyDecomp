@@ -86,7 +86,8 @@ It comes from the same compiler store of decomp.me:
 
 Check the sum, then unpack it in the main checkout with
 `mkdir tools/cc/ee-990721 && tar -C tools/cc/ee-990721 -xf ee-gcc2.9-990721.tar.xz`, so that
-`tools/cc/ee-990721/bin/ee-gcc` exists, and link that folder into each worktree. The files the match counts were measured
+`tools/cc/ee-990721/bin/ee-gcc` exists, and link that folder into each worktree
+(`tools/worker_setup.sh` does it). The files the match counts were measured
 with:
 
 | File | sha256 |
@@ -98,7 +99,8 @@ with:
 | `lib/gcc-lib/ee/2.9-ee-990721/cpp` | `6d7fd611a9d5eb1104559f7b5372b2f79b714a729bb8db3b0f433899ec6760de` |
 
 Without it `./configure.py --objects` warns, and in that build the `lib/spch` units fail with "ee-gcc 2.9-ee-990721 not
-found". `ninja -k 0` builds the rest, and the matching build still works.
+found". `ninja -k 0` builds the rest, and the matching build still works. `tools/verify_change.sh` stops at once and
+says what is missing.
 
 ## The compiler of EA's other libraries
 

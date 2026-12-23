@@ -17,8 +17,8 @@
 # 4. builds and links the full executable, which must end with "out/SLUS_203.26: OK".
 # Where EA's library units can't be built (no SN compiler, see tools/cc/README.md), it says so and checks the
 # rest: their functions count neither as matching nor as lost, and MATCHING.md and the graphic stay as they are.
-# Where game code can't be compiled (no Wine or 991111b), no function can be checked and it fails at once. The matching
-# build needs neither: `./configure.py -c && ninja` must still end with "out/SLUS_203.26: OK".
+# Where game code can't be compiled (no Wine or 991111b) or lib/spch can't (no 990721), it fails at once. The matching
+# build needs none of them: `./configure.py -c && ninja` must still end with "out/SLUS_203.26: OK".
 # Exit status 0 only when there is no DROP, no LOST-MATCH, no unknown callee, no wrong jump table,
 # data value, address or vtable slot, no inline asm without evidence, and the link is OK.
 BASE="${1:-HEAD}"
@@ -34,6 +34,11 @@ if grep -q "^warning: ee-gcc 2.9-991111b" "$T/configure.log"; then
     grep -A4 "^warning: ee-gcc 2.9-991111b" "$T/configure.log"
     echo "FAIL: game code can't be compiled here, so no function was checked. The matching build doesn't need that compiler:"
     echo "      ./configure.py -c && ninja"
+    exit 1
+fi
+if grep "^warning: ee-gcc 2.9-ee-990721" "$T/configure.log"; then
+    echo "FAIL: tools/cc/ee-990721 is missing, so lib/spch can't be compiled here and no function was checked. How to install it:"
+    echo "      tools/cc/README.md. The matching build doesn't need that compiler: ./configure.py -c && ninja"
     exit 1
 fi
 UNBUILT=$(grep -c '"not_built": true' objdiff.json)
