@@ -55,7 +55,17 @@ inline const tFE3DOutfit& characterOutfit(int character, int outfit)
 extern const float D_003AE520; // the scale of a menu entry's text
 extern const float D_003AE538;
 extern const float D_003AE540;
+extern int D_00348020; // the frames of the trick book's tweens
 extern float D_00348024;
+
+// Descriptive name: the keys of the trick book's two menus. Retail reads the menu once for the three stores; this order
+// of the calls gives retail's order of the stores (2, 6, 4).
+inline void setTrickBookKeys(cFE3DMenu* menu)
+{
+    menu->func_0026F9B0(6, 4);
+    menu->func_0026F9B0(4, 4);
+    menu->func_0026F9B0(2, 4);
+}
 
 class cFE3DStateCharacterSelect : public cFE3DState {
 public:
@@ -153,7 +163,7 @@ public:
     /* 0x64 */ int Unknown64;
     /* 0x68 */ cUnknown23BB70 Unknown68;
     /* 0xF4 */ int UnknownF4;
-    /* 0xF8 */ int UnknownF8;
+    /* 0xF8 */ cFE3DWGroup* UnknownF8; // the list of tricks and its panel
     /* 0xFC */ cFE3DIcon* UnknownFC;
     /* 0x100 */ cFE3DWidget* Unknown100; // takes the colour of the page
     /* 0x104 */ cFE3DMenu* Unknown104;
