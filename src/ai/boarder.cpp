@@ -333,11 +333,11 @@ float cBoarder::func_001170D0()
 
 INCLUDE_ASM("ai/boarder", func_00117170__8cBoarder);
 #ifdef SKIP_ASM
-// 0.0%, see doc/problematic_functions.md
 void cBoarder::func_00117170()
 {
-    Unknown46C0.Unknown24 = this;
-    Unknown46C0.func_0015EE30();
+    cAIUnknown46C0* object = &Unknown46C0;
+    object->Unknown24 = this;
+    object->func_0015EE30();
 }
 #endif
 
@@ -472,7 +472,7 @@ void cBoarder::update()
             func_00118F10(101.46069f);
             Unknown300 = 0.0f;
         }
-        if (Unknown140.Vector.Z < D_00346488.Table->Unknown0C - 10000.0f) {
+        if (Unknown140.Vector.Z < D_00346488.Resolver.Table->Unknown0C - 10000.0f) {
             Unknown304 = 1;
             func_00118F10(101.46069f);
         }
@@ -564,16 +564,15 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("ai/boarder", func_00118068__8cBoarderP10cEventPathP7cAIPath);
 #ifdef SKIP_ASM
-// 88.6%, see doc/problematic_functions.md
 void cBoarder::func_00118068(cEventPath* first, cAIPath* second)
 {
-    Unknown390.Unknown14 = -1;
     Unknown57A0 = first;
-    Unknown3B0.Unknown14 = -1;
     Unknown57A4 = second;
     Unknown344 = 0;
     Unknown340 = 0;
     Unknown348 = 0;
+    Unknown390.Unknown14 = -1;
+    Unknown3B0.Unknown14 = -1;
 }
 #endif
 
@@ -1707,17 +1706,29 @@ int cBoarder::func_0011D3D8()
 }
 #endif
 
+// Descriptive name.
+static inline int clamp(int x, int low, int high)
+{
+    return x < low ? low : (x < high ? x : high);
+}
+
+// Descriptive name: the cell of the course at a place.
+static inline int getCell(const cAIUnknownRefMan& man, float x, float y)
+{
+    cAIUnknownRefTable* table = man.Table;
+    int column = EA::Math::floatToInt((x - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
+    int row = EA::Math::floatToInt((y - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1;
+    column = clamp(column, 0, table->Unknown2C - 1);
+    row = clamp(row, 0, man.Table->Unknown30 - 1);
+    return row * man.Table->Unknown2C + column;
+}
+
 INCLUDE_ASM("ai/boarder", func_0011D438__8cBoarder);
 #ifdef SKIP_ASM
-// 65.5%, see doc/problematic_functions.md
+// 88.5%, see doc/problematic_functions.md
 void cBoarder::func_0011D438()
 {
-    cAIUnknownRefTable* table = D_00346488.Resolver.Table;
-    int x = EA::Math::floatToInt((Unknown140.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
-    int y = EA::Math::floatToInt((Unknown140.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1;
-    x = x < 0 ? 0 : x <? table->Unknown2C - 1;
-    y = y < 0 ? 0 : y <? D_00346488.Resolver.Table->Unknown30 - 1;
-    Unknown16C = y * D_00346488.Resolver.Table->Unknown2C + x;
+    Unknown16C = getCell(D_00346488.Resolver, Unknown140.Vector.X, Unknown140.Vector.Y);
 }
 #endif
 
@@ -2253,7 +2264,6 @@ void cBoarder::func_0011ECF8(cBoarder* other)
 
 INCLUDE_ASM("ai/boarder", func_0011EF00__8cBoarderi);
 #ifdef SKIP_ASM
-// 79.8%, see doc/problematic_functions.md
 void cBoarder::func_0011EF00(int which)
 {
     if (Unknown118 != 0) {
@@ -2268,7 +2278,11 @@ void cBoarder::func_0011EF00(int which)
         case 2: {
             int value = Slots[Unknown120].Unknown13;
             int half = value / 2;
-            Slots[Unknown120].Unknown13 = half < 0x2E ? value - 0x2D : value - half;
+            int lower = value - 0x2D;
+            if (half > 0x2D) {
+                lower = value - half;
+            }
+            Slots[Unknown120].Unknown13 = lower;
             break;
         }
         }

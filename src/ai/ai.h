@@ -415,6 +415,7 @@ public:
 // One of the skeletons the rider's sequences move (unnamed): it takes up to ten animations at a time.
 class cAIUnknown7C0 {
 public:
+    void func_00267F08();
     void func_00202868();
     void func_00202930(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count);
     void func_00202990();
@@ -447,6 +448,9 @@ public:
     void func_002083D8(t4Matrix* matrix);
     void func_002083E8(t4Matrix* matrix);
     void func_00208400();
+    void func_00208010(int arg);
+    // Descriptive name. cFE3DCharacter's func_002663F8 needs it for the order of the address (w11).
+    cAIUnknown7C0* getSkeleton(int index) { return &Unknown24[index]; }
     // Descriptive name. In line in functions 0x116AB8 and 0x2021F8, which read it through a pointer to this object.
     int isLoaded() const { return Unknown3F14; }
 
@@ -457,7 +461,10 @@ public:
     /* 0x03B8 */ char Unknown3B8[0x3940];
     /* 0x3CF8 */ cAIUnknown3CF8* Unknown3CF8;
     /* 0x3CFC */ cAIUnknown3CF8* Unknown3CFC;
-    /* 0x3D00 */ char Unknown3D00[0x80];
+    /* 0x3D00 */ char Unknown3D00[0x3C];
+    /* 0x3D3C */ int Unknown3D3C; // the entry in use, negative for none
+    /* 0x3D40 */ int Unknown3D40; // the skeleton cFE3DCharacter's func_002663F8 takes (getSkeleton)
+    /* 0x3D44 */ char Unknown3D44[0x3C];
     /* 0x3D80 */ t4Matrix* Unknown3D80; // the bones' matrices
     /* 0x3D84 */ char Unknown3D84[0x190];
     /* 0x3F14 */ int Unknown3F14;
