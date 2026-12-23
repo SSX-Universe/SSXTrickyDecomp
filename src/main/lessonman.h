@@ -78,19 +78,6 @@ public:
     /* 0x70 */ int Unknown70[14]; // the pad's buttons behind each direction or grab
 };
 
-// What 0xA4 of the game object points to (unnamed): a large record; the lesson reads a name at 0x5820.
-class cLessonUnknown5820 {
-public:
-    /* 0x0 */ char Unknown0[4];
-};
-class cLessonUnknownA4 {
-public:
-    /* 0x0000 */ char Unknown0000[0x5820];
-    /* 0x5820 */ cLessonUnknown5820 Unknown5820;
-    /* 0x5824 */ char Unknown5824[0x24C];
-    /* 0x5A70 */ char Unknown5A70;
-};
-
 // Descriptive name: the tricks of the lesson (0x46C of cLessonMan, freed with it) and how far the lesson has got.
 struct tLessonTrick {
     /* 0x00 */ int Unknown00;
@@ -249,6 +236,7 @@ public:
     // A member, as it reads State, which is in a private base.
     void func_0014C098(cScreenOverlay* overlay);
     void func_0014C2A8();
+    void func_0014C2B8();
     void func_0014D928(int arg); // empty
     void func_0014D930();
     void func_0014D948();
@@ -314,7 +302,6 @@ public:
 // Unnamed functions of the game's own code the lesson system calls.
 void func_00174C48();
 void func_00136EA0(cBoarderHandler* object);
-const char* func_00157978(cLessonUnknown5820* record);
 int func_002FD260(const char* text);
 
 void func_0017A290(cLessonRiderLink* link, tLessonBlock* a, tLessonBlock* b, tLessonShortBlock* c);

@@ -520,7 +520,7 @@ void cLessonMan::func_0014C2A8()
 }
 #endif
 
-void func_0014C2B8()
+void cLessonMan::func_0014C2B8()
 {
 }
 
@@ -703,14 +703,14 @@ INCLUDE_ASM("main/lessonman", func_0014D138__FP10cLessonManP14cScreenOverlay);
 void func_0014D138(cLessonMan* man, cScreenOverlay* overlay)
 {
     static_cast<cBackdropOverlay*>(overlay)->func_001A9BB8(man->Unknown53C, 4);
-    cLessonUnknown5820* record = &reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->func_00181D40(0)->Unknown14)->Unknown5820;
+    cAIUnknown5820* score = &D_00337C58->Unknown730->func_00181D40(0)->Unknown14->Unknown5820;
     char name[0x100];
-    libc__strcpy_newlib_(name, func_00157978(record));
+    libc__strcpy_newlib_(name, score->func_00157978());
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     overlay->Unknown08->func_0019D770(0.8f, 320.0f, 165.0f,
                                       func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEBB));
     if (libc__strcmp(name, D_0036E3E0)) {
-        func_001A6D38(func_00157978(record), 320.0f, 215.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
+        func_001A6D38(score->func_00157978(), 320.0f, 215.0f, 480.0f, 0.85f, tARGB(1.0f, 1.0f, 1.0f, 1.0f), 1);
     } else {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         const unsigned short* text = func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), man->UnknownAC);
@@ -1191,7 +1191,7 @@ void cLessonPracticeHandler::OnGainState(cLessonMan& man)
     man.func_0014B768();
     int choices[] = {0x241, 0x243, 0x132};
     man.UnknownAC = choices[BXrand() % 3];
-    reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->func_00181D40(0)->Unknown14)->Unknown5A70 = 0;
+    D_00337C58->Unknown730->func_00181D40(0)->Unknown14->Unknown5820.Unknown250[0] = 0;
     D_00343050->func_00228D10(0);
     D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
     D_00337C58->Unknown730->Unknown38->func_001A7848(14, -1);
@@ -1207,7 +1207,7 @@ void cLessonPracticeHandler::OnUpdate(cLessonMan& man)
         man.func_0014BAA8(kLessonStatePracticeEnd);
         return;
     }
-    if (func_002FD260(func_00157978(&reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->func_00181D40(0)->Unknown14)->Unknown5820))) {
+    if (func_002FD260(D_00337C58->Unknown730->func_00181D40(0)->Unknown14->Unknown5820.func_00157978())) {
         man.Unknown64 = 1;
     }
 }

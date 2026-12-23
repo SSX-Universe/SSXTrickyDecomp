@@ -1200,7 +1200,13 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00157330__14cAIUnknown5820iiif);
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00157490__14cAIUnknown5820P13tTrickNameDefiii);
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_00157978__FP18cLessonUnknown5820);
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157978__14cAIUnknown5820);
+#ifdef SKIP_ASM
+const char* cAIUnknown5820::func_00157978()
+{
+    return Unknown250;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00157980__14cAIUnknown5820P14cBxReplayFrame);
 

@@ -122,6 +122,7 @@ public:
     int func_00157268(const tTrickNameDef* trick);
     int func_00157490(tTrickNameDef* trick, int arg2, int type, int arg4);
     int func_00157C50();
+    const char* func_00157978();
     void func_001579E0(const tTrickNameDef* trick);
     void func_001571E0(int type);
     void func_00157330(int type, int value, int arg, float duration);
@@ -155,7 +156,7 @@ public:
     /* 0x158 */ int Unknown158;
     /* 0x15C */ tRiderScoreEvent Events[12];
     /* 0x24C */ cBoarder* Unknown24C; // the rider
-    /* 0x250 */ char Unknown250[0x70];
+    /* 0x250 */ char Unknown250[0x70]; // the name of the last trick
 };
 
 #endif /* AI_RIDERSCORE_H */
