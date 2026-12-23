@@ -11,12 +11,12 @@ Snapshot as of 2026-12-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 4,531 | 65.73% |
-| Partial | 380 | 5.51% |
-| Not started | 1,982 | 28.75% |
+| Matching | 4,761 | 69.07% |
+| Partial | 395 | 5.73% |
+| Not started | 1,737 | 25.20% |
 | **Total** | **6,893** | |
 
-Code matched: 562,232 of 1,614,880 bytes (34.82%).
+Code matched: 623,644 of 1,614,880 bytes (38.62%).
 
 Not counted above: 2,311 functions (541,808 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -28,22 +28,22 @@ Only files with at least one Matching or Partial function are listed; the full b
 
 | File | Name | Matching | Partial | Not started | Total |
 |---|---|---|---|---|---|
-| `ui/overlayman` | descriptive | 198 | 27 | 72 | 297 |
-| `fe/fe3dwidgets` | descriptive | 201 | 10 | 43 | 254 |
-| `sound/bxaudio` | descriptive | 171 | 18 | 12 | 201 |
+| `ui/overlayman` | descriptive | 223 | 51 | 23 | 297 |
+| `fe/fe3dwidgets` | descriptive | 202 | 10 | 42 | 254 |
+| `sound/bxaudio` | descriptive | 187 | 14 | 0 | 201 |
 | `render/ps2graphicsman` |  | 167 | 13 | 25 | 205 |
 | `util/menu` |  | 170 | 7 | 18 | 195 |
 | `object/railmannode` |  | 155 | 13 | 38 | 206 |
 | `ai/boarder` | descriptive | 139 | 16 | 67 | 222 |
 | `main/memcard` |  | 127 | 1 | 3 | 131 |
-| `replay/replay` |  | 116 | 2 | 1 | 119 |
+| `replay/replay` |  | 117 | 1 | 1 | 119 |
 | `main/courseresolve_common` | descriptive | 110 | 1 | 2 | 113 |
 | `main/gamedata` | descriptive | 79 | 12 | 3 | 94 |
 | `ui/uidef` |  | 84 | 4 | 29 | 117 |
 | `util/bxps2memcard` |  | 76 | 1 | 6 | 83 |
-| `main/loadmodules` | descriptive | 66 | 9 | 19 | 94 |
-| `sound/musicsys` |  | 70 | 5 | 0 | 75 |
-| `main/lessonman` | descriptive | 71 | 3 | 4 | 78 |
+| `main/loadmodules` | descriptive | 67 | 8 | 19 | 94 |
+| `sound/musicsys` |  | 73 | 2 | 0 | 75 |
+| `main/lessonman` | descriptive | 72 | 2 | 4 | 78 |
 | `fe/fe3dstate` | descriptive | 68 | 2 | 34 | 104 |
 | `fe/fe3dstates_title` | descriptive | 60 | 5 | 42 | 107 |
 | `_Unknown/tu_002307F0` | placeholder | 49 | 14 | 1 | 64 |
@@ -55,17 +55,18 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_00270328` | placeholder | 55 | 0 | 0 | 55 |
 | `_Unknown/tu_00271238` | placeholder | 55 | 0 | 2 | 57 |
 | `fe/fe3dmenu` | descriptive | 54 | 0 | 12 | 66 |
-| `_Unknown/tu_00157DA0` | placeholder | 39 | 13 | 3 | 55 |
+| `_Unknown/tu_00157DA0` | placeholder | 40 | 12 | 3 | 55 |
 | `bx/appman` |  | 49 | 2 | 6 | 57 |
-| `fe/fe3dscene` | descriptive | 47 | 4 | 7 | 58 |
-| `_Unknown/tu_0023B520` | placeholder | 42 | 6 | 6 | 54 |
+| `fe/fe3dscene` | descriptive | 50 | 1 | 7 | 58 |
+| `_Unknown/tu_0023B520` | placeholder | 43 | 6 | 5 | 54 |
 | `render/bxps2tex` |  | 39 | 3 | 4 | 46 |
-| `realcore/file/ps2/filesys` |  | 34 | 3 | 0 | 37 |
+| `realcore/file/ps2/filesys` |  | 35 | 2 | 0 | 37 |
 | `_Unknown/tu_00168720` | placeholder | 30 | 6 | 6 | 42 |
 | `realcore/file/cmn/stream` |  | 36 | 0 | 0 | 36 |
 | `input/ps2pad` |  | 35 | 0 | 1 | 36 |
 | `snd/ps2/dtsencoder` |  | 32 | 3 | 0 | 35 |
 | `_Unknown/tu_00181AD0` | placeholder | 34 | 0 | 8 | 42 |
+| `sound/icepick/worldtriggermanager` |  | 31 | 3 | 0 | 34 |
 | `ai/aistate` |  | 28 | 4 | 1 | 33 |
 | `lib/spch/spchpick` |  | 18 | 14 | 0 | 32 |
 | `object/counternode` |  | 32 | 0 | 3 | 35 |
@@ -73,21 +74,21 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_0015F060` | placeholder | 28 | 3 | 4 | 35 |
 | `_Unknown/tu_00198810` | placeholder | 28 | 3 | 24 | 55 |
 | `lib/spch/spchevnt` |  | 25 | 6 | 0 | 31 |
-| `sound/icepick/worldtriggermanager` |  | 30 | 1 | 3 | 34 |
+| `_Unknown/tu_00268940` | placeholder | 30 | 0 | 1 | 31 |
 | `_Unknown/tu_00203E98` | placeholder | 24 | 5 | 0 | 29 |
-| `_Unknown/tu_00268940` | placeholder | 28 | 0 | 3 | 31 |
+| `fe/fe3dcharacter` | descriptive | 28 | 1 | 4 | 33 |
 | `fe/fe3dstatemcoverlay` | descriptive | 28 | 0 | 29 | 57 |
 | `sound/streamsys` |  | 28 | 0 | 0 | 28 |
-| `_Unknown/tu_001551C0` | placeholder | 20 | 6 | 0 | 26 |
+| `_Unknown/tu_001551C0` | placeholder | 21 | 5 | 0 | 26 |
 | `_Unknown/tu_00138210` | placeholder | 17 | 8 | 9 | 34 |
 | `ui/mockupeditor` | descriptive | 23 | 2 | 0 | 25 |
-| `_Unknown/tu_001FF6F0` | placeholder | 20 | 3 | 1 | 24 |
+| `_Unknown/tu_001FF6F0` | placeholder | 21 | 2 | 1 | 24 |
 | `_Unknown/tu_002AD250` | placeholder | 21 | 2 | 3 | 26 |
 | `fe/fe3dstates_options` | descriptive | 15 | 8 | 68 | 91 |
 | `realcore/file/cmn/hlsfile` |  | 23 | 0 | 0 | 23 |
 | `ai/boarderrender` | descriptive | 20 | 2 | 13 | 35 |
+| `realcore/system/ps2/threads` |  | 21 | 1 | 0 | 22 |
 | `sound/speechsys` |  | 20 | 2 | 0 | 22 |
-| `fe/fe3dcharacter` | descriptive | 20 | 1 | 12 | 33 |
 | `render/ps2bezierman` |  | 21 | 0 | 4 | 25 |
 | `_Unknown/tu_001F8C98` | placeholder | 18 | 2 | 0 | 20 |
 | `realcore/file/cmn/hlafile` |  | 20 | 0 | 0 | 20 |
@@ -96,6 +97,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_00203A40` | placeholder | 19 | 0 | 4 | 23 |
 | `_Unknown/tu_002400F8` | placeholder | 18 | 1 | 2 | 21 |
 | `_Unknown/tu_002B51D8` | placeholder | 18 | 1 | 5 | 24 |
+| `_Unknown/tu_002C0AF8` | placeholder | 16 | 3 | 0 | 19 |
 | `ai/ai` |  | 13 | 6 | 4 | 23 |
 | `render/font` |  | 18 | 1 | 11 | 30 |
 | `input/input` |  | 17 | 1 | 2 | 20 |
@@ -110,55 +112,72 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_0014F608` | placeholder | 14 | 0 | 0 | 14 |
 | `lib/spch/spchbank` |  | 11 | 3 | 0 | 14 |
 | `_Unknown/tu_00154688` | placeholder | 13 | 0 | 4 | 17 |
+| `_Unknown/tu_0025EDF0` | placeholder | 10 | 3 | 4 | 17 |
 | `object/scriptnode` | descriptive | 12 | 1 | 3 | 16 |
 | `render/lightman` |  | 12 | 1 | 5 | 18 |
 | `_Unknown/tu_00175450` | placeholder | 9 | 3 | 18 | 30 |
 | `_Unknown/tu_001D8BC8` | placeholder | 12 | 0 | 4 | 16 |
-| `realcore/file/cmn/syncfile` |  | 10 | 2 | 0 | 12 |
+| `realcore/file/cmn/syncfile` |  | 12 | 0 | 0 | 12 |
+| `realcore/system/cmn/printstr` |  | 12 | 0 | 0 | 12 |
 | `render/fogman` | descriptive | 11 | 1 | 3 | 15 |
+| `_Unknown/tu_00269388` | placeholder | 11 | 0 | 22 | 33 |
 | `_Unknown/tu_002AB860` | placeholder | 11 | 0 | 2 | 13 |
 | `_Unknown/tu_002E1D80` | placeholder | 10 | 1 | 1 | 12 |
 | `ai/aiworld` | descriptive | 6 | 5 | 1 | 12 |
+| `intersect/worldboarder` | descriptive | 11 | 0 | 0 | 11 |
 | `main/courseresolve_ps2` | descriptive | 11 | 0 | 2 | 13 |
 | `realcore/file/cmn/locatbig` |  | 10 | 1 | 0 | 11 |
 | `ui/hudoverlay` | descriptive | 10 | 1 | 8 | 19 |
 | `visualfx/snowfall` |  | 8 | 3 | 4 | 15 |
 | `_Unknown/tu_00114C00` | placeholder | 10 | 0 | 9 | 19 |
 | `_Unknown/tu_0017AD10` | placeholder | 9 | 1 | 3 | 13 |
-| `_Unknown/tu_00269388` | placeholder | 9 | 1 | 23 | 33 |
 | `_Unknown/tu_002B6AE0` | placeholder | 10 | 0 | 7 | 17 |
 | `bx/bxutil` |  | 10 | 0 | 0 | 10 |
 | `camera/camcontrol` | descriptive | 9 | 1 | 6 | 16 |
-| `realcore/file/ps2/filedev` |  | 9 | 1 | 0 | 10 |
+| `realcore/file/ps2/filedev` |  | 10 | 0 | 0 | 10 |
 | `realcore/std/cmn/ustrcore` |  | 10 | 0 | 0 | 10 |
+| `sound/bankmonitor` |  | 10 | 0 | 0 | 10 |
+| `sound/icepick/worldtrigger` |  | 8 | 2 | 0 | 10 |
 | `util/courseresolve` | descriptive | 10 | 0 | 3 | 13 |
-| `_Unknown/tu_0025EDF0` | placeholder | 7 | 2 | 8 | 17 |
 | `bx/ps2main` |  | 9 | 0 | 5 | 14 |
 | `lib/spch/spchinit` |  | 8 | 1 | 0 | 9 |
+| `mem/memclass` |  | 6 | 3 | 0 | 9 |
 | `sound/ps2soundman` |  | 7 | 2 | 0 | 9 |
 | `_Unknown/tu_002E3A5C` | placeholder | 8 | 0 | 1 | 9 |
 | `intersect/aifwddiff` |  | 8 | 0 | 0 | 8 |
+| `intersect/worldinttypes` |  | 7 | 1 | 0 | 8 |
+| `intersect/worldsphtree` |  | 8 | 0 | 0 | 8 |
 | `object/objnodes` | descriptive | 8 | 0 | 3 | 11 |
 | `path/pathsys` |  | 7 | 1 | 0 | 8 |
 | `snd/extern/coda/cmn/mtdecf` |  | 8 | 0 | 0 | 8 |
-| `sound/bankmonitor` |  | 8 | 0 | 2 | 10 |
-| `sound/icepick/worldtrigger` |  | 7 | 1 | 2 | 10 |
 | `util/huffwrite` |  | 5 | 3 | 5 | 13 |
 | `_Unknown/tu_001864F8` | placeholder | 7 | 0 | 1 | 8 |
 | `_Unknown/tu_002B71D0` | placeholder | 6 | 1 | 9 | 16 |
+| `intersect/worldline` |  | 7 | 0 | 1 | 8 |
+| `intersect/worldsphere` |  | 7 | 0 | 0 | 7 |
+| `realcore/system/cmn/timer` |  | 7 | 0 | 0 | 7 |
+| `sound/banksys` |  | 6 | 1 | 0 | 7 |
 | `_Unknown/tu_00201B50` | placeholder | 5 | 1 | 3 | 9 |
 | `_Unknown/tu_002E4510` | placeholder | 5 | 1 | 1 | 7 |
-| `intersect/worldboarder` | descriptive | 5 | 1 | 5 | 11 |
-| `intersect/worldinttypes` |  | 3 | 3 | 2 | 8 |
 | `lib/spch/spchrand` |  | 5 | 1 | 0 | 6 |
+| `mem/memvalid` |  | 6 | 0 | 1 | 7 |
+| `realcore/std/cmn/ustrspf` |  | 5 | 1 | 0 | 6 |
+| `realcore/system/ps2/inittmr` |  | 5 | 1 | 2 | 8 |
 | `snd/ps2/snddrv_tail` |  | 6 | 0 | 0 | 6 |
 | `_Unknown/tu_0016BCB0` | placeholder | 4 | 1 | 8 | 13 |
 | `lib/spch/spchrule` |  | 3 | 2 | 0 | 5 |
 | `main/loadscreens` |  | 5 | 0 | 15 | 20 |
+| `mem/memalloc` |  | 5 | 0 | 0 | 5 |
+| `mem/resize` |  | 5 | 0 | 0 | 5 |
+| `realcore/std/cmn/locale` |  | 4 | 1 | 0 | 5 |
+| `realcore/system/cmn/mutex2` |  | 5 | 0 | 0 | 5 |
+| `realcore/system/cmn/systask` |  | 5 | 0 | 0 | 5 |
+| `shape/cmn/unpackf` |  | 5 | 0 | 0 | 5 |
 | `sound/controller` |  | 5 | 0 | 0 | 5 |
 | `_Unknown/tu_0016D990` | placeholder | 2 | 2 | 5 | 9 |
 | `_Unknown/tu_00196990` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/tu_001C7E90` | placeholder | 2 | 2 | 3 | 7 |
+| `_Unknown/tu_002CD798` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/tu_002E3FE0` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/tu_002E4CA0` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/unk_001370A8` | placeholder | 4 | 0 | 0 | 4 |
@@ -166,32 +185,35 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/unk_0013B750` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/unk_001536D8` | placeholder | 4 | 0 | 0 | 4 |
 | `bx/blockman` |  | 4 | 0 | 2 | 6 |
+| `realcore/codec/cmn/unpack` |  | 4 | 0 | 0 | 4 |
+| `realcore/file/cmn/loadpack` |  | 2 | 2 | 0 | 4 |
+| `realcore/system/cmn/memfill` |  | 4 | 0 | 0 | 4 |
+| `realcore/system/cmn/realexit` |  | 4 | 0 | 0 | 4 |
 | `snd/cmn/salloc` |  | 4 | 0 | 0 | 4 |
-| `sound/banksys` |  | 4 | 0 | 3 | 7 |
 | `util/huffread` |  | 4 | 0 | 2 | 6 |
 | `_Unknown/tu_001497A8` | placeholder | 3 | 0 | 5 | 8 |
 | `_Unknown/tu_0026FAA0` | placeholder | 3 | 0 | 17 | 20 |
+| `_Unknown/tu_00270038` | placeholder | 3 | 0 | 11 | 14 |
 | `_Unknown/tu_002D65F0` | placeholder | 2 | 1 | 0 | 3 |
 | `_Unknown/tu_002E13F8` | placeholder | 3 | 0 | 0 | 3 |
 | `_Unknown/unk_00181AB8` | placeholder | 3 | 0 | 0 | 3 |
-| `intersect/worldline` |  | 3 | 0 | 5 | 8 |
-| `intersect/worldsphere` |  | 3 | 0 | 4 | 7 |
 | `lib/spch/spchrslv` |  | 2 | 1 | 0 | 3 |
 | `lib/spch/spchsamp` |  | 2 | 1 | 0 | 3 |
-| `mem/resize` |  | 3 | 0 | 2 | 5 |
+| `realcore/system/cmn/memmove` |  | 3 | 0 | 0 | 3 |
+| `realcore/system/cmn/ssort` |  | 3 | 0 | 0 | 3 |
 | `snd/cmn/smemman` |  | 3 | 0 | 2 | 5 |
 | `snd/cmn/ssysserv` |  | 3 | 0 | 0 | 3 |
 | `snd/cmn/stagpat` |  | 2 | 1 | 0 | 3 |
 | `snd/mix/sfclip` |  | 3 | 0 | 0 | 3 |
 | `snd/mix/supf` |  | 3 | 0 | 0 | 3 |
 | `snd/mix/supmutlf` |  | 3 | 0 | 0 | 3 |
+| `sound/asyncsys` |  | 3 | 0 | 0 | 3 |
 | `util/bxmemcard` |  | 3 | 0 | 0 | 3 |
 | `_Unknown/tu_00105BC0` | placeholder | 2 | 0 | 1 | 3 |
 | `_Unknown/tu_00149550` | placeholder | 2 | 0 | 4 | 6 |
 | `_Unknown/tu_00182060` | placeholder | 2 | 0 | 1 | 3 |
 | `_Unknown/tu_001983D0` | placeholder | 0 | 2 | 0 | 2 |
 | `_Unknown/tu_001CBDB8` | placeholder | 2 | 0 | 0 | 2 |
-| `_Unknown/tu_00270038` | placeholder | 2 | 0 | 12 | 14 |
 | `_Unknown/tu_002E39D0` | placeholder | 2 | 0 | 0 | 2 |
 | `_Unknown/tu_002F44E0` | placeholder | 2 | 0 | 26 | 28 |
 | `_Unknown/unk_00104780` | placeholder | 2 | 0 | 0 | 2 |
@@ -201,11 +223,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/unk_002FB528` | placeholder | 2 | 0 | 0 | 2 |
 | `bx/core/hashname` |  | 2 | 0 | 0 | 2 |
 | `path/aipath` |  | 2 | 0 | 0 | 2 |
-| `realcore/file/cmn/loadpack` |  | 2 | 0 | 2 | 4 |
-| `realcore/std/cmn/locale` |  | 2 | 0 | 3 | 5 |
-| `realcore/system/cmn/realexit` |  | 2 | 0 | 2 | 4 |
-| `realcore/system/ps2/inittmr` |  | 2 | 0 | 6 | 8 |
-| `shape/cmn/unpackf` |  | 0 | 2 | 3 | 5 |
+| `shape/cmn/locatshp` |  | 2 | 0 | 0 | 2 |
 | `snd/cmn/SNDI_findprime` |  | 2 | 0 | 0 | 2 |
 | `snd/cmn/sattrdef` |  | 2 | 0 | 0 | 2 |
 | `snd/cmn/sballoc` |  | 2 | 0 | 0 | 2 |
@@ -219,7 +237,6 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `snd/mix/suplf` |  | 2 | 0 | 0 | 2 |
 | `snd/mix/supmutf` |  | 2 | 0 | 0 | 2 |
 | `snd/mix/suppf` |  | 2 | 0 | 0 | 2 |
-| `sound/asyncsys` |  | 2 | 0 | 1 | 3 |
 | `sound/monitor` |  | 2 | 0 | 0 | 2 |
 | `sound/sndplayopts` |  | 2 | 0 | 0 | 2 |
 | `sound/soundsys` |  | 2 | 0 | 0 | 2 |
@@ -234,6 +251,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_0022A6D8` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00235D58` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_002BAB58` | placeholder | 1 | 0 | 4 | 5 |
+| `_Unknown/tu_002C3730` | placeholder | 0 | 1 | 0 | 1 |
 | `_Unknown/tu_002DECAC` | placeholder | 1 | 0 | 1 | 2 |
 | `_Unknown/tu_002E12A0` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/unk_00106540` | placeholder | 1 | 0 | 0 | 1 |
@@ -267,13 +285,12 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/unk_00265ED0` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/unk_002B7BF8` | placeholder | 1 | 0 | 0 | 1 |
 | `bx/core/logprint` |  | 1 | 0 | 0 | 1 |
-| `intersect/worldsphtree` |  | 1 | 0 | 7 | 8 |
-| `mem/memclass` |  | 1 | 0 | 8 | 9 |
-| `realcore/std/cmn/ustrspf` |  | 1 | 0 | 5 | 6 |
-| `realcore/system/cmn/memmove` |  | 1 | 0 | 2 | 3 |
-| `realcore/system/cmn/printstr` |  | 1 | 0 | 11 | 12 |
-| `realcore/system/ps2/threads` |  | 1 | 0 | 21 | 22 |
-| `shape/cmn/shplongname` |  | 0 | 1 | 1 | 2 |
+| `mem/memblock` |  | 1 | 0 | 0 | 1 |
+| `mem/memfree` |  | 1 | 0 | 0 | 1 |
+| `realcore/codec/cmn/refdecode` |  | 1 | 0 | 0 | 1 |
+| `shape/cmn/cluttype` |  | 1 | 0 | 0 | 1 |
+| `shape/cmn/shplongname` |  | 1 | 0 | 1 | 2 |
+| `shape/cmn/shptype` |  | 1 | 0 | 0 | 1 |
 | `snd/cmn/SNDI_cos` |  | 1 | 0 | 0 | 1 |
 | `snd/cmn/SNDI_sin` |  | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbend` |  | 1 | 0 | 0 | 1 |
@@ -533,7 +550,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_001551C0` (placeholder)
 
-20 matching, 6 partial, 0 not started (26 total)
+21 matching, 5 partial, 0 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -554,10 +571,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAIUnknown5820::func_00156050(int)` | Matching | 100.00% | 248 |
 | `cAIUnknown5820::func_00156148(int, float)` | Matching | 100.00% | 1056 |
 | `cAIUnknown5820::func_00156568(int)` | Matching | 100.00% | 176 |
+| `cAIUnknown5820::func_00156618(int, int, int, int)` | Matching | 100.00% | 640 |
 | `cAIUnknown5820::func_00156898` | Matching | 100.00% | 24 |
 | `cAIUnknown5820::func_001568B0(int)` | Matching | 100.00% | 80 |
 | `gGenTrickName(char*, const tTrickNameDef*)` | Matching | 100.00% | 488 |
-| `cAIUnknown5820::func_00156618(int, int, int, int)` | Partial | 98.38% | 640 |
 | `cAIUnknown5820::func_00155440` | Partial | 84.22% | 128 |
 | `cAIUnknown5820::func_001554C0` | Partial | 79.83% | 120 |
 | `cAIUnknown5820::func_00155CD0(float)` | Partial | 69.50% | 200 |
@@ -566,7 +583,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_00157DA0` (placeholder)
 
-39 matching, 13 partial, 3 not started (55 total)
+40 matching, 12 partial, 3 not started (55 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -597,6 +614,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAIUnknown3211A8::func_00159730(int)` | Matching | 100.00% | 8 |
 | `cAIUnknown3211A8::func_001597D0` | Matching | 100.00% | 80 |
 | `tSequenceAnim::func_001598E8(tSequenceFrames *, char *, char *)` | Matching | 100.00% | 40 |
+| `cBoarderSequence::func_00159B50` | Matching | 100.00% | 88 |
 | `cBoarderSequence::func_00159BA8(int, tSequenceAnim *)` | Matching | 100.00% | 16 |
 | `cBoarderSequence::func_00159BB8(int, int)` | Matching | 100.00% | 464 |
 | `tSkelSequenceList::func_0015A600(int)` | Matching | 100.00% | 88 |
@@ -611,7 +629,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderSequence::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 216 |
 | `cAIUnknown3211A8::func_00158DC0(tAnimKey)` | Partial | 99.57% | 224 |
 | `tAnimTrack::func_00158030(unsigned char const *, float)` | Partial | 99.11% | 1680 |
-| `cBoarderSequence::func_00159B50` | Partial | 98.86% | 88 |
 | `tAnimTrack::func_00157ED8(float)` | Partial | 98.37% | 344 |
 | `cBoarderSequence::func_0015A030(float)` | Partial | 98.20% | 768 |
 | `tAnimBankEntry::func_00158798(int, int)` | Partial | 92.00% | 80 |
@@ -1083,11 +1100,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_001FF6F0` (placeholder)
 
-20 matching, 3 partial, 1 not started (24 total)
+21 matching, 2 partial, 1 not started (24 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cVideoStreamMan::CreateVideoStream(int, int)` | Matching | 100.00% | 192 |
+| `cVideoStream::DecompressStreamChunk(unsigned char *)` | Matching | 100.00% | 96 |
 | `cVideoStreamMan::GetGsMemoryHandle(int)` | Matching | 100.00% | 40 |
 | `cVideoStream::Init` | Matching | 100.00% | 152 |
 | `cVideoStream::OpenFile(char const *, int, int)` | Matching | 100.00% | 128 |
@@ -1107,7 +1125,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cVideoStreamMan::func_002001C8(int)` | Matching | 100.00% | 48 |
 | `cVideoStreamMan::func_002002E8(int)` | Matching | 100.00% | 24 |
 | `cVideoStreamMan::update` | Matching | 100.00% | 120 |
-| `cVideoStream::DecompressStreamChunk(unsigned char *)` | Partial | 99.58% | 96 |
 | `cVideoStream::Update` | Partial | 94.79% | 248 |
 | `cVideoStream::AllocStreamShape(int, int, int)` | Partial | 93.07% | 424 |
 
@@ -1258,9 +1275,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_00235530(int)` | Matching | 100.00% | 152 |
 | `cBXAudio::func_002355C8` | Matching | 100.00% | 216 |
 | `cBXAudio::func_002347C8(cBoarder *, cBoarder *)` | Partial | 99.12% | 1008 |
-| `func_00231FF8(cBXAudio*)` | Partial | 98.35% | 584 |
 | `cBXAudio::func_00233EE0(cBoarder *)` | Partial | 98.31% | 272 |
 | `cBXAudio::func_00233D38(cBoarder *)` | Partial | 97.87% | 216 |
+| `func_00231FF8(cBXAudio*)` | Partial | 97.25% | 584 |
 | `func_00231800(cBXAudio*)` | Partial | 97.11% | 760 |
 | `func_002340B8(cBXAudio*, cBoarder*)` | Partial | 97.06% | 592 |
 | `func_00234308(cBXAudio*, cBoarder*)` | Partial | 96.39% | 592 |
@@ -1290,7 +1307,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_0023B520` (placeholder)
 
-42 matching, 6 partial, 6 not started (54 total)
+43 matching, 6 partial, 5 not started (54 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1301,7 +1318,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `global constructors keyed to SphereTreeBufCache::~SphereTreeBufCache(void)` | Matching | 100.00% | 192 |
 | `cMemoryBigFile::cMemoryBigFile(void)` | Matching | 100.00% | 56 |
 | `cUnknown23BB70::cUnknown23BB70(void)` | Matching | 100.00% | 40 |
-| `func_0023B5F8(t3Vector const &, t3Vector const &, t3Vector const &, t3Vector const &)` | Matching | 100.00% | 184 |
+| `func_0023B5F8(t3Vector const &, t3Vector const &, t3Vector const &, t3Vector const &, float)` | Matching | 100.00% | 184 |
 | `cUnknown23BB70::func_0023BBE8` | Matching | 100.00% | 64 |
 | `cUnknown23BB70::func_0023BC28(char const *, int)` | Matching | 100.00% | 152 |
 | `cUnknown23BB70::func_0023BCC0` | Matching | 100.00% | 80 |
@@ -1327,6 +1344,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAsyncBigFile::func_0023C5C0(int, int, char const *)` | Matching | 100.00% | 520 |
 | `cAsyncBigFile::func_0023C7C8(int)` | Matching | 100.00% | 80 |
 | `cAsyncBigFile::func_0023C818(int, void *)` | Matching | 100.00% | 184 |
+| `cAsyncBigFile::func_0023C8D0(int)` | Matching | 100.00% | 256 |
 | `cMemoryBigFile::func_0023C8D0(int)` | Matching | 100.00% | 152 |
 | `func_0023CB70()` | Matching | 100.00% | 8 |
 | `cAsyncBigFile::func_0023D040` | Matching | 100.00% | 16 |
@@ -1339,7 +1357,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAsyncBigFile::func_0023C210(char const *, int, int, int)` | Partial | 99.86% | 352 |
 | `cMemoryBigFile::func_0023C5C0(int, int, char const *)` | Partial | 99.74% | 568 |
 | `cMemoryBigFile::func_0023C398(int, int)` | Partial | 99.04% | 568 |
-| `cAsyncBigFile::func_0023C8D0(int)` | Partial | 96.33% | 256 |
+| `gIsBoxSphereInt(t3Vector const &, t3Vector const &, t4Vector const &, float, t4Vector &, t4Vector &, float &)` | Partial | 93.62% | 968 |
 | `cAsyncBigFile::cAsyncBigFile(void)` | Partial | 92.78% | 128 |
 | `func_0023BF18(int, void*, int)` | Partial | 72.66% | 248 |
 
@@ -1375,18 +1393,22 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_0025EDF0` (placeholder)
 
-7 matching, 2 partial, 8 not started (17 total)
+10 matching, 3 partial, 4 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0025FEB8(cObjUnknown346488*, int)` | Matching | 100.00% | 24 |
+| `func_0025FED0(cAIUnknownRefMan*, void*)` | Matching | 100.00% | 400 |
 | `func_00260108(cAIUnknownRefMan*, void*)` | Matching | 100.00% | 368 |
+| `func_00260458(cObjUnknown346488*, const cAIUnknownView*, float)` | Matching | 100.00% | 672 |
 | `func_002606F8(cAIUnknownRefMan*, const char*)` | Matching | 100.00% | 416 |
 | `func_00260898(cAIUnknownRefMan*, const char*)` | Matching | 100.00% | 264 |
 | `func_002609A0()` | Matching | 100.00% | 8 |
 | `func_002609A8()` | Matching | 100.00% | 8 |
 | `func_002609B0(cAIUnknownRefMan*, int)` | Matching | 100.00% | 32 |
+| `func_002609D0(cAIUnknownRefMan*, const char*, int**)` | Matching | 100.00% | 328 |
 | `func_0025FE78(cObjUnknown346488*, tInstanceRecord*, int)` | Partial | 97.19% | 64 |
+| `func_00260278(cObjUnknown346488*, const cAIUnknownView*, int)` | Partial | 96.00% | 480 |
 | `func_00260060(cAIUnknownRefMan*, void*)` | Partial | 56.26% | 168 |
 
 ### `_Unknown/tu_00260FE0` (placeholder)
@@ -1399,12 +1421,13 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_00268940` (placeholder)
 
-28 matching, 0 partial, 3 not started (31 total)
+30 matching, 0 partial, 1 not started (31 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFE3DDialog::~cFE3DDialog(void)` | Matching | 100.00% | 24 |
 | `cFE3DWGroup::~cFE3DWGroup(void)` | Matching | 100.00% | 80 |
+| `global constructors keyed to cFE3DDialog::unknownSlot10(int)` | Matching | 100.00% | 168 |
 | `cFE3DWGroup::destroyListNode` | Matching | 100.00% | 48 |
 | `cUnknown337FE8::func_00268CE0(tARGB const &)` | Matching | 100.00% | 24 |
 | `cFE3DDialog::func_00268D00(float)` | Matching | 100.00% | 8 |
@@ -1423,6 +1446,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DWGroup::unknownSlot11` | Matching | 100.00% | 200 |
 | `cFE3DDialog::unknownSlot12` | Matching | 100.00% | 104 |
 | `cFE3DWGroup::unknownSlot12` | Matching | 100.00% | 96 |
+| `cFE3DWGroup::unknownSlot13(t4Vector const &)` | Matching | 100.00% | 120 |
 | `cFE3DDialog::unknownSlot16` | Matching | 100.00% | 8 |
 | `cFE3DWGroup::unknownSlot21` | Matching | 100.00% | 8 |
 | `cFE3DWGroup::unknownSlot28(int const *)` | Matching | 100.00% | 96 |
@@ -1434,7 +1458,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_00269388` (placeholder)
 
-9 matching, 1 partial, 23 not started (33 total)
+11 matching, 0 partial, 22 not started (33 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1444,10 +1468,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cListFE3DGetExtentOp::~cListFE3DGetExtentOp(void)` | Matching | 100.00% | 8 |
 | `cListFE3DUpdateActivityOp::~cListFE3DUpdateActivityOp(void)` | Matching | 100.00% | 8 |
 | `func_002695C8(void*)` | Matching | 100.00% | 64 |
+| `func_00269608(t4Vector*, float, float, float, float)` | Matching | 100.00% | 24 |
 | `cListFE3DFormatOp::onListNode(cListNode *)` | Matching | 100.00% | 48 |
 | `cListFE3DOnInputOp::onListNode(cListNode *)` | Matching | 100.00% | 64 |
+| `cListFE3DGetExtentOp::onListNode(cListNode *)` | Matching | 100.00% | 232 |
 | `cListFE3DUpdateActivityOp::onListNode(cListNode *)` | Matching | 100.00% | 48 |
-| `cListFE3DGetExtentOp::onListNode(cListNode *)` | Partial | 96.31% | 232 |
 
 ### `_Unknown/tu_0026CF60` (placeholder)
 
@@ -1465,10 +1490,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_00270038` (placeholder)
 
-2 matching, 0 partial, 12 not started (14 total)
+3 matching, 0 partial, 11 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cUnknown270218::~cUnknown270218(void)` | Matching | 100.00% | 32 |
 | `cListFE3DFindHashNameOp::~cListFE3DFindHashNameOp(void)` | Matching | 100.00% | 8 |
 | `cListFE3DFindHashNameOp::onListNode(cListNode *)` | Matching | 100.00% | 24 |
 
@@ -1804,7 +1830,29 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_002C0AF8` (placeholder)
 
-0 matching, 0 partial, 19 not started (19 total)
+16 matching, 3 partial, 0 not started (19 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PATH_branchto(int, int, signed char)` | Matching | 100.00% | 424 |
+| `PATH_clearallevents(int)` | Matching | 100.00% | 176 |
+| `PATH_control(int, unsigned int)` | Matching | 100.00% | 248 |
+| `PATH_createstream(int, int, char *, int, void *, int, int, char *, int)` | Matching | 100.00% | 872 |
+| `PATH_fade(int, int, int)` | Matching | 100.00% | 304 |
+| `PATH_getplayer(int)` | Matching | 100.00% | 40 |
+| `PATH_latency(int, int)` | Matching | 100.00% | 56 |
+| `PATH_numevents(unsigned int)` | Matching | 100.00% | 208 |
+| `PATH_pause(int, signed char)` | Matching | 100.00% | 296 |
+| `PATH_setprojectparms(unsigned int, int, int)` | Matching | 100.00% | 200 |
+| `PATH_status(int, PATHSTATUS*)` | Matching | 100.00% | 248 |
+| `PATH_stop(int)` | Matching | 100.00% | 248 |
+| `PATH_streammemsize(int, int)` | Matching | 100.00% | 80 |
+| `PATH_volume(int, signed char)` | Matching | 100.00% | 344 |
+| `func_002C0AF8` | Matching | 100.00% | 16 |
+| `func_002C1500` | Matching | 100.00% | 200 |
+| `PATH_destroy(int)` | Partial | 97.19% | 352 |
+| `PATH_event(int, short, int)` | Partial | 97.19% | 712 |
+| `PATH_addmapfile(char*)` | Partial | 92.75% | 424 |
 
 ### `_Unknown/tu_002C2088` (placeholder)
 
@@ -1816,11 +1864,22 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_002C3730` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `HUFF_decompress(const void*, void*, int)` | Partial | 96.44% | 3400 |
 
 ### `_Unknown/tu_002CD798` (placeholder)
 
-0 matching, 0 partial, 4 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002CD798` | Matching | 100.00% | 136 |
+| `func_002CD820` | Matching | 100.00% | 112 |
+| `func_002CD890` | Matching | 100.00% | 32 |
+| `func_002CD8B0` | Matching | 100.00% | 224 |
 
 ### `_Unknown/tu_002D0A80` (placeholder)
 
@@ -2906,16 +2965,23 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dcharacter` (descriptive)
 
-20 matching, 1 partial, 12 not started (33 total)
+28 matching, 1 partial, 4 not started (33 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFE3DCharacter::~cFE3DCharacter(void)` | Matching | 100.00% | 128 |
+| `global constructors keyed to cFE3DCharacter::cFE3DCharacter(int)` | Matching | 100.00% | 168 |
+| `cFE3DCharacter::cFE3DCharacter(int)` | Matching | 100.00% | 568 |
 | `cFE3DCharacter::func_00266190(int)` | Matching | 100.00% | 88 |
 | `cFE3DCharacter::func_002661E8(char)` | Matching | 100.00% | 8 |
 | `cFE3DCharacter::func_002661F0` | Matching | 100.00% | 24 |
+| `cFE3DCharacter::func_00266208` | Matching | 100.00% | 280 |
+| `cFE3DCharacter::func_00266320` | Matching | 100.00% | 112 |
+| `cFE3DCharacter::func_00266390` | Matching | 100.00% | 88 |
 | `cFE3DCharacter::func_002663E8` | Matching | 100.00% | 16 |
+| `cFE3DCharacter::func_002670A0` | Matching | 100.00% | 64 |
 | `cFE3DCharacter::func_002670E0(int)` | Matching | 100.00% | 8 |
+| `cFE3DCharacter::func_002670E8` | Matching | 100.00% | 784 |
 | `cFE3DCharacter::func_002673F8(tFE3DCharacterLights *)` | Matching | 100.00% | 272 |
 | `cFE3DCharacter::func_00267508(tFE3DCharacterLights *)` | Matching | 100.00% | 360 |
 | `cFE3DCharacter::func_00267670(tFE3DCharacterLights *, tFE3DCharacterLights const *, tFE3DCharacterLights const *, float)` | Matching | 100.00% | 488 |
@@ -2930,6 +2996,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DCharacter::func_00267E38` | Matching | 100.00% | 8 |
 | `cFE3DCharacter::func_00267E40(int)` | Matching | 100.00% | 8 |
 | `cFE3DCharacter::func_00267E48` | Matching | 100.00% | 8 |
+| `cFE3DCharacter::unknownSlot12` | Matching | 100.00% | 680 |
 | `cFE3DCharacter::func_00267B18(char)` | Partial | 94.82% | 264 |
 
 ### `fe/fe3dmenu` (descriptive)
@@ -2995,13 +3062,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dscene` (descriptive)
 
-47 matching, 4 partial, 7 not started (58 total)
+50 matching, 1 partial, 7 not started (58 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFE3DScene::~cFE3DScene(void)` | Matching | 100.00% | 24 |
 | `tFE3DUnknown70::~tFE3DUnknown70(void)` | Matching | 100.00% | 32 |
 | `tFE3DUnknown74::~tFE3DUnknown74(void)` | Matching | 100.00% | 32 |
+| `global constructors keyed to cFE3DScene::~cFE3DScene(void)` | Matching | 100.00% | 168 |
 | `cFE3D::cFE3D(void)` | Matching | 100.00% | 176 |
 | `cFE3D::cFE3D(int)` | Matching | 100.00% | 336 |
 | `tFE3DUnknown70::func_00262960(char)` | Matching | 100.00% | 264 |
@@ -3024,7 +3092,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tFE3DUnknown70::func_00263230` | Matching | 100.00% | 64 |
 | `tFE3DSceneEntry::func_00263270` | Matching | 100.00% | 16 |
 | `cFE3D::func_00263670(char)` | Matching | 100.00% | 224 |
-| `func_00265758()` | Matching | 100.00% | 48 |
+| `cFE3D::func_00265758` | Matching | 100.00% | 48 |
 | `cFE3D::func_00265788(char)` | Matching | 100.00% | 32 |
 | `cFE3D::func_00265870` | Matching | 100.00% | 120 |
 | `cFE3D::func_002658E8(char)` | Matching | 100.00% | 136 |
@@ -3035,6 +3103,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3D::func_00265BE8` | Matching | 100.00% | 8 |
 | `cFE3D::func_00265BF0` | Matching | 100.00% | 8 |
 | `cFE3D::func_00265BF8(int)` | Matching | 100.00% | 8 |
+| `cFE3D::func_00265C00(int)` | Matching | 100.00% | 16 |
+| `cFE3D::func_00265C10(int, char)` | Matching | 100.00% | 16 |
 | `func_00265C20()` | Matching | 100.00% | 8 |
 | `cFE3D::func_00265C28` | Matching | 100.00% | 40 |
 | `cFE3D::func_00265C50` | Matching | 100.00% | 8 |
@@ -3046,10 +3116,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3D::func_00265C98` | Matching | 100.00% | 8 |
 | `cFE3D::unknownSlot2` | Matching | 100.00% | 80 |
 | `cFE3D::unknownSlot3` | Matching | 100.00% | 8 |
-| `cFE3D::func_00265C00(int)` | Partial | 95.00% | 16 |
-| `cFE3D::func_00265C10(int, char)` | Partial | 95.00% | 16 |
 | `tFE3DUnknown70::func_00262D80(int)` | Partial | 91.74% | 456 |
-| `func_00265B10()` | Partial | 62.50% | 168 |
 
 ### `fe/fe3dstate` (descriptive)
 
@@ -3334,7 +3401,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `fe/fe3dwidgets` (descriptive)
 
-201 matching, 10 partial, 43 not started (254 total)
+202 matching, 10 partial, 42 not started (254 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3348,6 +3415,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DWSingleLineText::~cFE3DWSingleLineText(void)` | Matching | 100.00% | 24 |
 | `cFE3DWBufferedSingleLineText::~cFE3DWBufferedSingleLineText(void)` | Matching | 100.00% | 24 |
 | `cFE3DIcon::~cFE3DIcon(void)` | Matching | 100.00% | 24 |
+| `cFE3DWNameEntry::cFE3DWNameEntry(cFE3DState *, cFE3DWidget *, int)` | Matching | 100.00% | 480 |
 | `cFE3DWColouredText::cFE3DWColouredText(void)` | Matching | 100.00% | 64 |
 | `cFE3DWColouredText::cFE3DWColouredText(cFE3DState *, int, int)` | Matching | 100.00% | 120 |
 | `cFE3DWBufferedSingleLineText::cFE3DWBufferedSingleLineText(void)` | Matching | 100.00% | 64 |
@@ -3540,10 +3608,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DWTextEntry::unknownSlot4(int)` | Matching | 100.00% | 104 |
 | `cFE3DWTextEntry::unknownSlot9(tVec4F const &)` | Matching | 100.00% | 136 |
 | `cFE3DIcon::unknownSlot11` | Partial | 99.52% | 200 |
+| `cFE3DWColouredText::unknownSlot11` | Partial | 95.49% | 648 |
 | `cFE3DScrollingText::unknownSlot12` | Partial | 94.75% | 240 |
-| `cFE3DWColouredText::unknownSlot11` | Partial | 93.02% | 648 |
+| `cFE3DWSingleLineText::unknownSlot11` | Partial | 92.89% | 304 |
 | `cFE3DWNameEntry::unknownSlot37(t4Vector *)` | Partial | 92.67% | 120 |
-| `cFE3DWSingleLineText::unknownSlot11` | Partial | 90.01% | 304 |
 | `cFE3DWSingleLineText::unknownSlot37(t4Vector *)` | Partial | 85.88% | 240 |
 | `cFE3DWText::unknownSlot9(tVec4F const &)` | Partial | 62.00% | 112 |
 | `cFE3DWText::func_002B4E60(int)` | Partial | 61.56% | 64 |
@@ -3634,57 +3702,79 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `intersect/worldboarder` (descriptive)
 
-5 matching, 1 partial, 5 not started (11 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldBoarder::GetIdealParam(void) const` | Matching | 100.00% | 48 |
+| `cWorldBoarder::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 168 |
+| `cWorldBoarder::IsBoxInt(t3Vector const &, t3Vector const &, t4Vector *, t4Vector *, float *) const` | Matching | 100.00% | 168 |
+| `cWorldBoarder::IsSphTreeInt(bxSphereTree *, t4Vector *, t4Vector *, float *) const` | Matching | 100.00% | 176 |
+| `cWorldBoarder::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 200 |
+| `cWorldBoarder::Transform(t4Matrix const &, float)` | Matching | 100.00% | 96 |
 | `cWorldBoarder::UnTransform` | Matching | 100.00% | 16 |
 | `cWorldBoarder::~cWorldBoarder(void)` | Matching | 100.00% | 96 |
 | `cWorldBoarder::func_00257C80(int)` | Matching | 100.00% | 8 |
 | `cWorldBoarder::func_00257C88(t4Vector const &)` | Matching | 100.00% | 24 |
-| `cWorldBoarder::Transform(t4Matrix const &, float)` | Partial | 74.08% | 96 |
+| `cWorldBoarder::func_0025D7A8(t4Vector const &)` | Matching | 100.00% | 88 |
 
 ### `intersect/worldinttypes`
 
-3 matching, 3 partial, 2 not started (8 total)
+7 matching, 1 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWorldIntersectType::IntersectSubPatch(tPatchRecord const *, float, float, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 8 |
+| `cWorldIntersectType::IsInBox(t3Vector const &, t3Vector const &) const` | Matching | 100.00% | 160 |
+| `cWorldIntersectType::IsInBox(t4Vector const &, t4Vector const &) const` | Matching | 100.00% | 160 |
+| `cWorldIntersectType::IsMeshInt(tPolyModelMesh const *, bool, t4Vector *, t4Vector *, float *)` | Matching | 100.00% | 480 |
 | `cWorldIntersectType::func_0025D5B8(void) const` | Matching | 100.00% | 8 |
-| `cWorldIntersectType::func_0025D7A0` | Matching | 100.00% | 8 |
-| `cWorldIntersectType::func_0025D7A8` | Matching | 100.00% | 8 |
-| `cWorldIntersectType::func_0025D3D8(tPolyModelMesh const *, bool, t4Vector *, t4Vector *, float *)` | Partial | 96.44% | 480 |
-| `cWorldIntersectType::IsInBox(t3Vector const &, t3Vector const &) const` | Partial | 95.95% | 160 |
-| `cWorldIntersectType::IsInBox(t4Vector const &, t4Vector const &) const` | Partial | 95.95% | 160 |
+| `cWorldIntersectType::func_0025D700(t4Vector const &, t4Vector const &) const` | Matching | 100.00% | 160 |
+| `cWorldIntersectType::func_0025D7A8(t4Vector const &)` | Matching | 100.00% | 8 |
+| `cWorldIntersectType::IsPatchInt(tPatchRecord const *, tAIFwdDiff *, t4Vector &, t4Vector &, float &, tIntHint *)` | Partial | 98.81% | 3088 |
 
 ### `intersect/worldline`
 
-3 matching, 0 partial, 5 not started (8 total)
+7 matching, 0 partial, 1 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldLine::GetIdealParam(void) const` | Matching | 100.00% | 8 |
+| `cWorldLine::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 296 |
+| `cWorldLine::IsBoxInt(t3Vector const &, t3Vector const &, t4Vector *, t4Vector *, float *) const` | Matching | 100.00% | 776 |
 | `cWorldLine::IsSphTreeInt(bxSphereTree *, t4Vector *, t4Vector *, float *) const` | Matching | 100.00% | 8 |
+| `cWorldLine::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 312 |
+| `cWorldLine::Transform(t4Matrix const &, float)` | Matching | 100.00% | 128 |
 | `cWorldLine::UnTransform` | Matching | 100.00% | 24 |
 
 ### `intersect/worldsphere`
 
-3 matching, 0 partial, 4 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldSphere::GetIdealParam(void) const` | Matching | 100.00% | 40 |
-| `cWorldSphere::IsInBoxTransformed(t3Vector const &, t3Vector const &) const` | Matching | 100.00% | 48 |
+| `cWorldSphere::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 384 |
+| `cWorldSphere::IsBoxInt(t3Vector const &, t3Vector const &, t4Vector *, t4Vector *, float *) const` | Matching | 100.00% | 48 |
+| `cWorldSphere::IsSphTreeInt(bxSphereTree *, t4Vector *, t4Vector *, float *) const` | Matching | 100.00% | 184 |
+| `cWorldSphere::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 288 |
+| `cWorldSphere::Transform(t4Matrix const &, float)` | Matching | 100.00% | 72 |
 | `cWorldSphere::UnTransform` | Matching | 100.00% | 16 |
 
 ### `intersect/worldsphtree`
 
-1 matching, 0 partial, 7 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWorldSphTree::GetIdealParam(void) const` | Matching | 100.00% | 56 |
+| `cWorldSphTree::Is2SidedTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 168 |
+| `cWorldSphTree::IsBoxInt(t3Vector const &, t3Vector const &, t4Vector *, t4Vector *, float *) const` | Matching | 100.00% | 168 |
+| `cWorldSphTree::IsSphTreeInt(bxSphereTree *, t4Vector *, t4Vector *, float *) const` | Matching | 100.00% | 168 |
+| `cWorldSphTree::IsTriInt(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 168 |
+| `cWorldSphTree::Transform(t4Matrix const &, float)` | Matching | 100.00% | 96 |
 | `cWorldSphTree::UnTransform` | Matching | 100.00% | 16 |
+| `cWorldSphTree::~cWorldSphTree(void)` | Matching | 100.00% | 96 |
 
 ### `lib/spch/spchbank`
 
@@ -4101,7 +4191,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `main/lessonman` (descriptive)
 
-71 matching, 3 partial, 4 not started (78 total)
+72 matching, 2 partial, 4 not started (78 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4151,6 +4241,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_0014C2C8(cLessonMan*, cScreenOverlay*)` | Matching | 100.00% | 8 |
 | `cLessonMan::func_0014CF38(float, float)` | Matching | 100.00% | 120 |
 | `func_0014CFB0(cLessonMan*, cScreenOverlay*)` | Matching | 100.00% | 392 |
+| `func_0014D138(cLessonMan*, cScreenOverlay*)` | Matching | 100.00% | 488 |
 | `func_0014D320(cLessonMan*, cScreenOverlay*)` | Matching | 100.00% | 704 |
 | `cLessonMan::func_0014D5E0(int)` | Matching | 100.00% | 256 |
 | `cLessonMan::func_0014D6E0` | Matching | 100.00% | 240 |
@@ -4177,12 +4268,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cLessonMan::func_0017DF00` | Matching | 100.00% | 432 |
 | `cLessonMan::update` | Matching | 100.00% | 240 |
 | `func_0014C098(cLessonMan*, cScreenOverlay*)` | Partial | 99.89% | 528 |
-| `func_0014D138(cLessonMan*, cScreenOverlay*)` | Partial | 98.20% | 488 |
 | `cLessonMan::func_0014BD98` | Partial | 95.47% | 768 |
 
 ### `main/loadmodules` (descriptive)
 
-66 matching, 9 partial, 19 not started (94 total)
+67 matching, 8 partial, 19 not started (94 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4212,6 +4302,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `c1PFELoad::func_00182060` | Matching | 100.00% | 56 |
 | `c2PFELoad::func_00182060` | Matching | 100.00% | 56 |
 | `cFlakeSpinnerLoad::func_00244290(tLoadPicture *, int)` | Matching | 100.00% | 160 |
+| `cFlakeSpinnerLoad::func_00244330` | Matching | 100.00% | 128 |
 | `cFlakeSpinnerLoad::func_00244540(tSpinnerSlot *, int)` | Matching | 100.00% | 616 |
 | `cFlakeSpinnerLoad::func_002449F8(tSpinnerSlot *)` | Matching | 100.00% | 296 |
 | `cFlakeSpinnerLoad::func_00244EE8(float, float)` | Matching | 100.00% | 224 |
@@ -4253,10 +4344,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `c1PFELoad::unknownSlot9` | Matching | 100.00% | 72 |
 | `c2PFELoad::unknownSlot9` | Matching | 100.00% | 392 |
 | `c2PTrackLoad::func_002485F8` | Partial | 99.85% | 1128 |
-| `cFlakeSpinnerLoad::func_00244330` | Partial | 96.56% | 128 |
+| `c2PFELoad::func_0024BBD0` | Partial | 99.52% | 1704 |
+| `c1PFELoad::func_0024A188` | Partial | 98.42% | 1960 |
 | `cFlakeSpinnerLoad::cFlakeSpinnerLoad(void)` | Partial | 95.64% | 368 |
-| `c1PFELoad::func_0024A188` | Partial | 94.38% | 1960 |
-| `c2PFELoad::func_0024BBD0` | Partial | 93.06% | 1704 |
 | `func_00243B88(int, unsigned short*)` | Partial | 92.83% | 240 |
 | `cRiderRankingLoad::func_0024F520` | Partial | 85.46% | 928 |
 | `cFlakeSpinnerLoad::unknownSlot5` | Partial | 63.59% | 128 |
@@ -4411,36 +4501,71 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `mem/memalloc`
 
-0 matching, 0 partial, 5 not started (5 total)
-
-### `mem/memblock`
-
-0 matching, 0 partial, 1 not started (1 total)
-
-### `mem/memclass`
-
-1 matching, 0 partial, 8 not started (9 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `REAL__MEM_alloc` | Matching | 100.00% | 40 |
+| `_MEM_allocaligna` | Matching | 100.00% | 1360 |
+| `func_002CC9A0` | Matching | 100.00% | 96 |
+| `func_002CCF50` | Matching | 100.00% | 32 |
+| `func_002CCF98` | Matching | 100.00% | 40 |
+
+### `mem/memblock`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_initblock` | Matching | 100.00% | 232 |
+
+### `mem/memclass`
+
+6 matching, 3 partial, 0 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEMCLASS_remove` | Matching | 100.00% | 112 |
+| `func_002CD250` | Matching | 100.00% | 40 |
+| `func_002CD278` | Matching | 100.00% | 648 |
+| `func_002CD570` | Matching | 100.00% | 104 |
+| `func_002CD5D8` | Matching | 100.00% | 72 |
 | `func_002CD790` | Matching | 100.00% | 8 |
+| `func_002CD620` | Partial | 97.22% | 144 |
+| `func_002CD6B0` | Partial | 97.06% | 136 |
+| `MEM_totalunused` | Partial | 95.45% | 88 |
 
 ### `mem/memfree`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `REAL__MEM_free` | Matching | 100.00% | 424 |
 
 ### `mem/memvalid`
 
-0 matching, 0 partial, 7 not started (7 total)
+6 matching, 0 partial, 1 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00252248` | Matching | 100.00% | 104 |
+| `func_002CDCC8` | Matching | 100.00% | 248 |
+| `func_002CDDC0` | Matching | 100.00% | 176 |
+| `func_002CDE70` | Matching | 100.00% | 152 |
+| `func_002CDF08` | Matching | 100.00% | 208 |
+| `func_002CDFD8()` | Matching | 100.00% | 116 |
 
 ### `mem/resize`
 
-3 matching, 0 partial, 2 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `MEM_tailsize` | Matching | 100.00% | 32 |
+| `_MEM_resize` | Matching | 100.00% | 584 |
 | `func_002CD9B0` | Matching | 100.00% | 8 |
+| `func_002CD9B8` | Matching | 100.00% | 88 |
 | `func_002CDA10` | Matching | 100.00% | 8 |
 
 ### `object/counternode`
@@ -4745,11 +4870,22 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `realcore/codec/cmn/refdecode`
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `REF_decode(const void*, void*, int)` | Matching | 100.00% | 808 |
 
 ### `realcore/codec/cmn/unpack`
 
-0 matching, 0 partial, 4 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `REAL__unpack` | Matching | 100.00% | 432 |
+| `REAL__unpack_wrapper_` | Matching | 100.00% | 32 |
+| `REAL__unpacksize` | Matching | 100.00% | 480 |
+| `REAL__unpacksize_wrapper_` | Matching | 100.00% | 32 |
 
 ### `realcore/file/cmn/hlafile`
 
@@ -4810,12 +4946,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `realcore/file/cmn/loadpack`
 
-2 matching, 0 partial, 2 not started (4 total)
+2 matching, 2 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILE_loadpack` | Matching | 100.00% | 32 |
 | `FILE_loadpackat` | Matching | 100.00% | 32 |
+| `FILE_loadpackz` | Partial | 96.22% | 312 |
+| `FILE_loadpackatz` | Partial | 94.94% | 312 |
 
 ### `realcore/file/cmn/locatbig`
 
@@ -4880,7 +5018,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `realcore/file/cmn/syncfile`
 
-10 matching, 2 partial, 0 not started (12 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4894,8 +5032,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `FILESYS_writesync` | Matching | 100.00% | 32 |
 | `func_002C8EF8` | Matching | 100.00% | 88 |
 | `func_002C9070` | Matching | 100.00% | 88 |
-| `synccallback(int, int, void*)` | Partial | 79.42% | 264 |
-| `syncblockio(int, int, void*, int, int, int (*)(int, int, void*, int, int, void*))` | Partial | 67.12% | 168 |
+| `syncblockio(int, int, void*, int, int, int (*)(int, int, void*, int, int, void*))` | Matching | 100.00% | 168 |
+| `synccallback(int, int, void*)` | Matching | 100.00% | 264 |
 
 ### `realcore/file/ps2/cdvd`
 
@@ -4923,7 +5061,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `realcore/file/ps2/filedev`
 
-9 matching, 1 partial, 0 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4932,15 +5070,15 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `FILEDEV_init(int, int)` | Matching | 100.00% | 104 |
 | `FILEDEV_open(const char*, unsigned int, int*)` | Matching | 100.00% | 240 |
 | `FILEDEV_readexec()` | Matching | 100.00% | 176 |
+| `FILEDEV_readreq(int, void*, int, int)` | Matching | 100.00% | 128 |
 | `FILEDEV_resolvename(const char*, char*, int*)` | Matching | 100.00% | 336 |
 | `FILEDEV_write(int, void*, int, int)` | Matching | 100.00% | 112 |
 | `func_002CC328` | Matching | 100.00% | 32 |
 | `func_002CC348` | Matching | 100.00% | 32 |
-| `FILEDEV_readreq(int, void*, int, int)` | Partial | 83.66% | 128 |
 
 ### `realcore/file/ps2/filesys`
 
-34 matching, 3 partial, 0 not started (37 total)
+35 matching, 2 partial, 0 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4954,6 +5092,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `FILESYS_exists` | Matching | 100.00% | 176 |
 | `FILESYS_getcurrentpath` | Matching | 100.00% | 40 |
 | `FILESYS_init` | Matching | 100.00% | 152 |
+| `FILESYS_initadr` | Matching | 100.00% | 280 |
 | `FILESYS_null` | Matching | 100.00% | 112 |
 | `FILESYS_open` | Matching | 100.00% | 184 |
 | `FILESYS_operror` | Matching | 100.00% | 48 |
@@ -4980,16 +5119,18 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `reserveop()` | Matching | 100.00% | 328 |
 | `iFILESYS_ExecCommand` | Partial | 99.92% | 1112 |
 | `FILESYS_delbig` | Partial | 99.91% | 440 |
-| `FILESYS_initadr` | Partial | 95.14% | 280 |
 
 ### `realcore/std/cmn/locale`
 
-2 matching, 0 partial, 3 not started (5 total)
+4 matching, 1 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002C5038` | Matching | 100.00% | 56 |
+| `LOCALE_getstate` | Matching | 100.00% | 352 |
+| `LOCALE_setstate` | Matching | 100.00% | 56 |
 | `func_002C5070` | Matching | 100.00% | 64 |
+| `getstringidbyindex` | Matching | 100.00% | 176 |
+| `func_002C5160(cUnknownTextTable*, int)` | Partial | 96.08% | 408 |
 
 ### `realcore/std/cmn/ustrcore`
 
@@ -5010,11 +5151,16 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `realcore/std/cmn/ustrspf`
 
-1 matching, 0 partial, 5 not started (6 total)
+5 matching, 1 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `USTR_sprintf` | Matching | 100.00% | 72 |
+| `USTR_vsprintf` | Matching | 100.00% | 1448 |
+| `format_double` | Matching | 100.00% | 216 |
+| `format_int` | Matching | 100.00% | 48 |
 | `format_uint` | Matching | 100.00% | 96 |
+| `output_number(unsigned short**, double, int, int, int, int, const unsigned short*)` | Partial | 97.73% | 776 |
 
 ### `realcore/system/cmn/abortmsg`
 
@@ -5026,65 +5172,144 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `realcore/system/cmn/memfill`
 
-0 matching, 0 partial, 4 not started (4 total)
-
-### `realcore/system/cmn/memmove`
-
-1 matching, 0 partial, 2 not started (3 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `MEM_clear` | Matching | 100.00% | 32 |
+| `MEM_fill` | Matching | 100.00% | 304 |
+| `func_002CC958` | Matching | 100.00% | 40 |
+| `func_002CC980` | Matching | 100.00% | 32 |
+
+### `realcore/system/cmn/memmove`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MEM_bcopy` | Matching | 100.00% | 40 |
+| `MEM_move` | Matching | 100.00% | 112 |
 | `func_002CE2C0` | Matching | 100.00% | 8 |
 
 ### `realcore/system/cmn/mutex2`
 
-0 matching, 0 partial, 5 not started (5 total)
-
-### `realcore/system/cmn/printstr`
-
-1 matching, 0 partial, 11 not started (12 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `MUTEX_create` | Matching | 100.00% | 72 |
+| `MUTEX_destroy` | Matching | 100.00% | 32 |
+| `MUTEX_lock` | Matching | 100.00% | 96 |
+| `MUTEX_unlock` | Matching | 100.00% | 80 |
+| `func_002CEBB0` | Matching | 100.00% | 8 |
+
+### `realcore/system/cmn/printstr`
+
+12 matching, 0 partial, 0 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PRINT_getchannelstate(PRINTCHANNEL)` | Matching | 100.00% | 72 |
+| `PRINT_getdevicestate(PRINTDEVICE)` | Matching | 100.00% | 80 |
+| `PRINT_init` | Matching | 100.00% | 272 |
+| `PRINT_movechannel(PRINTCHANNEL, int)` | Matching | 100.00% | 208 |
 | `PRINT_movedevice(PRINTDEVICE, int)` | Matching | 100.00% | 48 |
+| `PRINT_restore()` | Matching | 100.00% | 24 |
+| `PRINT_setchannelname(PRINTCHANNEL, const char*)` | Matching | 100.00% | 80 |
+| `PRINT_setchannelstate` | Matching | 100.00% | 72 |
+| `PRINT_setdevicename(PRINTDEVICE, const char*, void (*)(PRINTCHANNEL, const char*))` | Matching | 100.00% | 104 |
+| `PRINT_setdevicestate` | Matching | 100.00% | 104 |
+| `PRINT_string` | Matching | 100.00% | 248 |
+| `PRINT_todevice(PRINTDEVICE, PRINTCHANNEL, const char*)` | Matching | 100.00% | 112 |
 
 ### `realcore/system/cmn/realexit`
 
-2 matching, 0 partial, 2 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `REAL_addexit` | Matching | 100.00% | 120 |
+| `REAL_exit` | Matching | 100.00% | 32 |
 | `REAL_removeexit` | Matching | 100.00% | 80 |
+| `REAL_restore` | Matching | 100.00% | 96 |
 
 ### `realcore/system/cmn/ssort`
 
-0 matching, 0 partial, 3 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PRINT_debuggerfunc(PRINTCHANNEL, const char*)` | Matching | 100.00% | 32 |
+| `SORT_shell` | Matching | 100.00% | 256 |
+| `func_002CFC00` | Matching | 100.00% | 400 |
 
 ### `realcore/system/cmn/systask`
 
-0 matching, 0 partial, 5 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SYNCTASK_add` | Matching | 100.00% | 176 |
+| `SYNCTASK_del` | Matching | 100.00% | 104 |
+| `SYNCTASK_init` | Matching | 100.00% | 48 |
+| `SYNCTASK_run` | Matching | 100.00% | 288 |
+| `SYNCTASK_runticks` | Matching | 100.00% | 104 |
 
 ### `realcore/system/cmn/timer`
 
-0 matching, 0 partial, 7 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `TIMER_elapsedticks` | Matching | 100.00% | 48 |
+| `TIMER_gettick` | Matching | 100.00% | 16 |
+| `TIMER_reset` | Matching | 100.00% | 24 |
+| `TIMER_settimeout` | Matching | 100.00% | 48 |
+| `TIMER_testtimeout` | Matching | 100.00% | 48 |
+| `TIMER_waitticks` | Matching | 100.00% | 80 |
+| `TIMER_waittimeout` | Matching | 100.00% | 56 |
 
 ### `realcore/system/ps2/inittmr`
 
-2 matching, 0 partial, 6 not started (8 total)
+5 matching, 1 partial, 2 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `TIMER_restore` | Matching | 100.00% | 72 |
+| `func_002CF550` | Matching | 100.00% | 72 |
 | `func_002CF598` | Matching | 100.00% | 112 |
 | `func_002CF608` | Matching | 100.00% | 64 |
+| `tmrint` | Matching | 100.00% | 208 |
+| `REAL__inittimer` | Partial | 95.95% | 336 |
 
 ### `realcore/system/ps2/threads`
 
-1 matching, 0 partial, 21 not started (22 total)
+21 matching, 1 partial, 0 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `THREAD_create` | Matching | 100.00% | 56 |
+| `THREAD_destroy` | Matching | 100.00% | 96 |
+| `THREAD_exit` | Matching | 100.00% | 104 |
+| `THREAD_getpriority` | Matching | 100.00% | 80 |
+| `THREAD_init` | Matching | 100.00% | 56 |
+| `THREAD_iscurrent` | Matching | 100.00% | 80 |
+| `THREAD_setpriority` | Matching | 100.00% | 88 |
+| `THREAD_testexit` | Matching | 100.00% | 32 |
+| `THREAD_waitexit` | Matching | 100.00% | 64 |
+| `THREAD_yield` | Matching | 100.00% | 88 |
+| `THREAD_yieldticks` | Matching | 100.00% | 176 |
+| `func_002CEE88` | Matching | 100.00% | 56 |
+| `func_002CF068` | Matching | 100.00% | 144 |
+| `func_002CF3C0` | Matching | 100.00% | 40 |
+| `func_002CF3E8` | Matching | 100.00% | 32 |
 | `func_002CF408` | Matching | 100.00% | 32 |
+| `func_002CF428` | Matching | 100.00% | 32 |
+| `func_002CF448` | Matching | 100.00% | 32 |
+| `func_002CF468` | Matching | 100.00% | 72 |
+| `func_002CF4B0` | Matching | 100.00% | 32 |
+| `func_002CF4D0` | Matching | 100.00% | 128 |
+| `THREAD_createparam` | Partial | 99.48% | 216 |
 
 ### `render/bxps2tex`
 
@@ -5178,7 +5403,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFont::text(float, float, float, unsigned short const *)` | Matching | 100.00% | 336 |
 | `cFont::text(float, float, float, char const *)` | Matching | 100.00% | 336 |
 | `cFont::textf(float, float, float, char const *, ...)` | Matching | 100.00% | 128 |
-| `cFont::downloadTexture(SHAPE const *)` | Partial | 91.12% | 712 |
+| `cFont::downloadTexture(SHAPE const *)` | Partial | 91.18% | 712 |
 
 ### `render/lightman`
 
@@ -5408,16 +5633,16 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2GraphicsMan::Init` | Partial | 97.18% | 1680 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Partial | 96.83% | 504 |
 | `cPS2GraphicsMan::UploadImageRows(int, int, int, int, int, int, int, int)` | Partial | 94.63% | 544 |
+| `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *)` | Partial | 93.74% | 392 |
 | `cPS2GraphicsMan::SetViewportPerspective(float, float, float)` | Partial | 92.67% | 2096 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 90.84% | 280 |
 | `cPS2GraphicsMan::SetViewportOrthographic(float, float, float, float, float, float)` | Partial | 89.55% | 1608 |
-| `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *)` | Partial | 87.90% | 392 |
-| `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Partial | 53.68% | 1480 |
+| `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Partial | 53.79% | 1480 |
 | `cPS2GraphicsMan::RenderThreadEntry(void *)` | Partial | 17.50% | 32 |
 
 ### `replay/replay`
 
-116 matching, 2 partial, 1 not started (119 total)
+117 matching, 1 partial, 1 not started (119 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5508,6 +5733,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cUnknown193A78::func_00193BD0(char **)` | Matching | 100.00% | 152 |
 | `cReplay::func_00193CE0(cBoarder *)` | Matching | 100.00% | 80 |
 | `cReplay::func_00193D30` | Matching | 100.00% | 104 |
+| `cReplayCache::getControlCmd(tControlCmd &)` | Matching | 100.00% | 168 |
 | `cBxReplayFrame::getFrameBlock(bool)` | Matching | 100.00% | 8 |
 | `cReplay::getSaveData(char **, int &)` | Matching | 100.00% | 456 |
 | `cBxReplayFrame::initBlock(int)` | Matching | 100.00% | 112 |
@@ -5538,7 +5764,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cReplay::writeSetup(char *, int)` | Matching | 100.00% | 96 |
 | `cBxReplayFrame::write(char const *, int)` | Matching | 100.00% | 144 |
 | `cReplay::func_00191298` | Partial | 99.95% | 1168 |
-| `cReplayCache::getControlCmd(tControlCmd &)` | Partial | 97.38% | 168 |
 
 ### `sce/libcdvd/cdvd005`
 
@@ -5606,19 +5831,28 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `shape/cmn/cluttype`
 
-0 matching, 0 partial, 1 not started (1 total)
-
-### `shape/cmn/locatshp`
-
-0 matching, 0 partial, 2 not started (2 total)
-
-### `shape/cmn/shplongname`
-
-0 matching, 1 partial, 1 not started (2 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002C2660` | Partial | 46.67% | 12 |
+| `SHAPE_cluttype` | Matching | 100.00% | 72 |
+
+### `shape/cmn/locatshp`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SHAPE_locate` | Matching | 100.00% | 32 |
+| `SHAPE_locatez` | Matching | 100.00% | 200 |
+
+### `shape/cmn/shplongname`
+
+1 matching, 0 partial, 1 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SHAPE_longname` | Matching | 100.00% | 80 |
 
 ### `shape/cmn/shpsubs`
 
@@ -5626,16 +5860,23 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `shape/cmn/shptype`
 
-0 matching, 0 partial, 1 not started (1 total)
-
-### `shape/cmn/unpackf`
-
-0 matching, 2 partial, 3 not started (5 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002C2B80` | Partial | 84.29% | 56 |
-| `func_002C2BB8` | Partial | 77.50% | 64 |
+| `SHAPE_type` | Matching | 100.00% | 240 |
+
+### `shape/cmn/unpackf`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `ShapeUnpack` | Matching | 100.00% | 288 |
+| `func_002C2B80` | Matching | 100.00% | 56 |
+| `func_002C2BB8` | Matching | 100.00% | 64 |
+| `func_002C2D18` | Matching | 100.00% | 200 |
+| `s3DecodeRow` | Matching | 100.00% | 952 |
 
 ### `snd/cmn/SNDI_cos`
 
@@ -6349,12 +6590,13 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `sound/asyncsys`
 
-2 matching, 0 partial, 1 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAsyncSys::ASYNCSYS_Init(unsigned int, int)` | Matching | 100.00% | 208 |
 | `cAsyncSys::~cAsyncSys(void)` | Matching | 100.00% | 128 |
+| `cAsyncSys::cAsyncSys(eSOUNDDEF_MODE)` | Matching | 100.00% | 424 |
 
 ### `sound/bankmanager`
 
@@ -6385,10 +6627,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `sound/bankmonitor`
 
-8 matching, 0 partial, 2 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBankMonitor::BANKMONITOR_Create(int, int, eMonitorType)` | Matching | 100.00% | 640 |
 | `cBankMonitor::BANKMONITOR_DestroyAll` | Matching | 100.00% | 80 |
 | `cBankMonitor::BANKMONITOR_DestroyAll(void (cController::*)(cBankMonitorInstance *, float))` | Matching | 100.00% | 184 |
 | `cBankMonitor::BANKMONITOR_Destroy(int)` | Matching | 100.00% | 24 |
@@ -6396,22 +6639,26 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBankMonitor::BANKMONITOR_Pause` | Matching | 100.00% | 88 |
 | `cBankMonitor::BANKMONITOR_Resume` | Matching | 100.00% | 88 |
 | `cBankMonitor::FindFreeInstance(int)` | Matching | 100.00% | 128 |
-| `cBankMonitor::cBankMonitor(int, eSOUNDDEF_MODE)` | Matching | 100.00% | 200 |
+| `cBankMonitor::~cBankMonitor(void)` | Matching | 100.00% | 136 |
+| `cBankMonitor::cBankMonitor(eSOUNDDEF_MODE)` | Matching | 100.00% | 200 |
 
 ### `sound/banksys`
 
-4 matching, 0 partial, 3 not started (7 total)
+6 matching, 1 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBankSys::Play2DCallback(cMonitorInstance *)` | Matching | 100.00% | 712 |
+| `cBankSys::SFX_Play2DVol(int, int, int)` | Matching | 100.00% | 672 |
 | `cBankSys::SFX_Play2D(int, int)` | Matching | 100.00% | 520 |
 | `cBankSys::~cBankSys(void)` | Matching | 100.00% | 112 |
 | `cBankSys::cBankSys(int, eSOUNDDEF_MODE)` | Matching | 100.00% | 176 |
 | `func_0020CDB0()` | Matching | 100.00% | 128 |
+| `cBankSys::SFX_End` | Partial | 98.12% | 1128 |
 
 ### `sound/bxaudio` (descriptive)
 
-171 matching, 18 partial, 12 not started (201 total)
+187 matching, 14 partial, 0 not started (201 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6431,6 +6678,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::GetAudioUpdateState` | Matching | 100.00% | 8 |
 | `cBXAudio::GetCameraPos(int)` | Matching | 100.00% | 104 |
 | `cBXAudio::GetClosestCamera(t4vect *)` | Matching | 100.00% | 248 |
+| `cBXAudio::GetClosestCamera(cBoarder const *)` | Matching | 100.00% | 128 |
 | `cBXAudio::GetCrowdTrickLevel(int, int *, int *)` | Matching | 100.00% | 184 |
 | `cBXAudio::GetCurrAppliedVolumePtr(int)` | Matching | 100.00% | 24 |
 | `cBXAudio::GetCurrSetVolumePtr(int)` | Matching | 100.00% | 24 |
@@ -6447,12 +6695,17 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::IncCurrVolume(int)` | Matching | 100.00% | 40 |
 | `cBXAudio::Land(cBoarder *, float)` | Matching | 100.00% | 1176 |
 | `cBXAudio::PauseAudio` | Matching | 100.00% | 96 |
+| `cBXAudio::PlayHistoryAdd(int, int, int, int)` | Matching | 100.00% | 656 |
+| `cBXAudio::PlayHistoryExists(int)` | Matching | 100.00% | 376 |
+| `cBXAudio::PlayHistoryTimeout(int)` | Matching | 100.00% | 752 |
+| `cBXAudio::PlayHistoryUpdate` | Matching | 100.00% | 832 |
 | `cBXAudio::PlayPositional(int, char const *, int, t4vect *, int, void *, float)` | Matching | 100.00% | 768 |
 | `cBXAudio::Punch(cBoarder *, cBoarder *)` | Matching | 100.00% | 752 |
 | `cBXAudio::ReplayMode` | Matching | 100.00% | 64 |
 | `cBXAudio::ResumeAudio` | Matching | 100.00% | 88 |
 | `cBXAudio::SFX_Play2D(int, int)` | Matching | 100.00% | 560 |
 | `SSXAUDIO_DeInit()` | Matching | 100.00% | 72 |
+| `SSXAUDIO_Init(int)` | Matching | 100.00% | 128 |
 | `cBXAudio::SetAudioUpdateState(int)` | Matching | 100.00% | 24 |
 | `cBXAudio::SetCurrVolume(int, float)` | Matching | 100.00% | 368 |
 | `cBXAudio::SetMode(eSOUNDDEF_MODE)` | Matching | 100.00% | 72 |
@@ -6469,12 +6722,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::WipeoutSlideStart(cWipeOutMotion *)` | Matching | 100.00% | 976 |
 | `cBXAudio::Wipeout(cBoarder *, float)` | Matching | 100.00% | 304 |
 | `cBXAudio::~cBXAudio(void)` | Matching | 100.00% | 344 |
+| `global constructors keyed to SSXAUDIO_Init(int)` | Matching | 100.00% | 168 |
 | `cBXAudio::func_0020F160(int)` | Matching | 100.00% | 720 |
 | `cBXAudio::func_0020F430` | Matching | 100.00% | 208 |
 | `cBXAudio::func_0020F500` | Matching | 100.00% | 16 |
 | `cBXAudio::func_0020F510` | Matching | 100.00% | 32 |
 | `cBXAudio::func_0020F530` | Matching | 100.00% | 72 |
 | `cBXAudio::func_0020F578` | Matching | 100.00% | 184 |
+| `cBXAudio::func_002116D8` | Matching | 100.00% | 648 |
 | `cBXAudio::func_00211960` | Matching | 100.00% | 440 |
 | `cBXAudio::func_00211B18` | Matching | 100.00% | 64 |
 | `cBXAudio::func_00211B58` | Matching | 100.00% | 600 |
@@ -6519,8 +6774,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::func_00215288` | Matching | 100.00% | 232 |
 | `cBXAudio::func_00215370(int)` | Matching | 100.00% | 136 |
 | `cBXAudio::func_00215458` | Matching | 100.00% | 48 |
+| `cBXAudio::func_00215F18(cBoarder *, cBoarder *)` | Matching | 100.00% | 984 |
 | `cBXAudio::func_002162F0(cBoarder *)` | Matching | 100.00% | 728 |
 | `cBXAudio::func_00216930` | Matching | 100.00% | 48 |
+| `cBXAudio::func_00216C50(cBoarder *, tInstanceRecord *)` | Matching | 100.00% | 264 |
+| `cBXAudio::func_00216D58(cBoarder *)` | Matching | 100.00% | 1952 |
+| `cBXAudio::func_002174F8(cBoarder *, int)` | Matching | 100.00% | 2136 |
 | `cBXAudio::func_00218318(cBoarder *)` | Matching | 100.00% | 16 |
 | `cBXAudio::func_00218B68(cBoarder *)` | Matching | 100.00% | 16 |
 | `func_00218E20()` | Matching | 100.00% | 8 |
@@ -6537,7 +6796,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::func_0021A210` | Matching | 100.00% | 600 |
 | `cBXAudio::func_0021A468` | Matching | 100.00% | 48 |
 | `cBXAudio::func_0021A498(char *)` | Matching | 100.00% | 176 |
+| `cBXAudio::func_0021A548(int)` | Matching | 100.00% | 248 |
 | `cBXAudio::func_0021A640(char *)` | Matching | 100.00% | 104 |
+| `func_0021A6A8(cBoarder*)` | Matching | 100.00% | 72 |
+| `func_0021A6F0(cBoarder*)` | Matching | 100.00% | 32 |
+| `func_0021A710(cBoarder*)` | Matching | 100.00% | 48 |
 | `func_0021A740(cBoarder*)` | Matching | 100.00% | 72 |
 | `func_0021A788(cBoarder*)` | Matching | 100.00% | 64 |
 | `func_0021A7C8(tAudioUnknown50 *, FileParser *, char const *, char const *)` | Matching | 100.00% | 1736 |
@@ -6586,23 +6849,19 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBXAudio::func_0021E690` | Matching | 100.00% | 32 |
 | `cBXAudio::func_0021E6B0` | Matching | 100.00% | 8 |
 | `cBXAudio::func_0021E6B8` | Matching | 100.00% | 8 |
-| `cBXAudio::func_0020EE58(int, float)` | Partial | 99.89% | 776 |
-| `cBXAudio::func_00216D58(cBoarder *)` | Partial | 99.67% | 1952 |
+| `cBXAudio::func_0020EE58(int, float)` | Partial | 99.94% | 776 |
+| `cBXAudio::GetFocusRider(int)` | Partial | 99.68% | 312 |
 | `cBXAudio::func_0021DCE0(cBoarder *)` | Partial | 99.64% | 224 |
-| `cBXAudio::func_002174F8(cBoarder *, int)` | Partial | 99.51% | 2136 |
 | `cBXAudio::WorldSound(tInstanceRecord *, int)` | Partial | 99.41% | 816 |
+| `func_0021AE90(tAudioUnknown50 *, cBoarder *, int *, int *)` | Partial | 99.32% | 1448 |
 | `cBXAudio::func_00210C38` | Partial | 99.14% | 1120 |
-| `func_0021A6F0(cBoarder*)` | Partial | 98.75% | 32 |
-| `cBXAudio::func_0021C6D0` | Partial | 95.79% | 312 |
-| `cBXAudio::func_002116D8` | Partial | 95.68% | 648 |
+| `cBXAudio::func_0021C6D0` | Partial | 98.69% | 312 |
+| `cBXAudio::Calc3DPos(cBankMonitorInstance const *, SNDPLAYOPTS *)` | Partial | 98.35% | 776 |
+| `cBXAudio::func_00211098` | Partial | 97.89% | 1600 |
+| `cBXAudio::func_0021B828` | Partial | 97.53% | 1080 |
 | `cBXAudio::func_002168F8(tInstanceRecord *)` | Partial | 91.07% | 56 |
 | `cBXAudio::MusicBeatCallback(cMonitorInstance *)` | Partial | 90.92% | 1320 |
-| `cBXAudio::func_0021B828` | Partial | 90.49% | 1080 |
-| `cBXAudio::GetFocusRider(int)` | Partial | 88.17% | 312 |
-| `func_0021AE90(tAudioUnknown50 *, cBoarder *, int *, int *)` | Partial | 87.79% | 1448 |
-| `func_0021A710(cBoarder*)` | Partial | 85.83% | 48 |
-| `cBXAudio::GetClosestCamera(cBoarder const *)` | Partial | 78.91% | 128 |
-| `cBXAudio::func_0021A548(int)` | Partial | 78.81% | 248 |
+| `cBXAudio::cBXAudio(int, int, eSOUNDDEF_MODE)` | Partial | 90.69% | 664 |
 | `cBXAudio::TurboUseCheck(cMonitorInstance *)` | Partial | 77.75% | 80 |
 
 ### `sound/controller`
@@ -6658,22 +6917,24 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `sound/icepick/worldtrigger`
 
-7 matching, 1 partial, 2 not started (10 total)
+8 matching, 2 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cWorldSound::AddInstanceToGrid(tInstanceAudio *)` | Matching | 100.00% | 568 |
+| `cWorldSound::CalcAudioVolumeBox(tAudioVolume *, t3Vector &, t3Vector &)` | Matching | 100.00% | 840 |
 | `cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio *, t3Vector &, t3Vector &)` | Matching | 100.00% | 544 |
 | `func_0022B240()` | Matching | 100.00% | 128 |
 | `func_0022B2C0(t3Vector const &, t3Vector const &)` | Matching | 100.00% | 48 |
 | `func_0022B2F0(void*)` | Matching | 100.00% | 64 |
 | `func_0022B330(void*)` | Matching | 100.00% | 64 |
 | `func_0022BAF8(void *, int, int &, int &, int &, int &)` | Matching | 100.00% | 328 |
+| `cWorldSound::TriggerWorldAudio(t4Vector const &, int)` | Partial | 96.08% | 1928 |
 | `cWorldSound::CalculateVolume(float, float)` | Partial | 95.81% | 296 |
 
 ### `sound/icepick/worldtriggermanager`
 
-30 matching, 1 partial, 3 not started (34 total)
+31 matching, 3 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6704,10 +6965,13 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `WORLDTRIGGERMANAGER_Init()` | Matching | 100.00% | 112 |
 | `cWorldTriggerManager::~cWorldTriggerManager(void)` | Matching | 100.00% | 32 |
 | `cWorldTriggerInstance::~cWorldTriggerInstance(void)` | Matching | 100.00% | 32 |
+| `global constructors keyed to WORLDTRIGGERMANAGER_Init(void)` | Matching | 100.00% | 128 |
 | `cWorldTriggerManager::cWorldTriggerManager(void)` | Matching | 100.00% | 208 |
 | `cWorldTriggerInstance::cWorldTriggerInstance(void)` | Matching | 100.00% | 80 |
 | `cWorldTriggerManager::func_0022E3F0(int)` | Matching | 100.00% | 16 |
+| `cWorldTriggerInstance::Update` | Partial | 99.92% | 1600 |
 | `cWorldTriggerManager::LoadChantBanks(char const *)` | Partial | 97.60% | 1240 |
+| `cWorldTriggerInstance::func_0022C648(int, int &)` | Partial | 97.35% | 2616 |
 
 ### `sound/midisys`
 
@@ -6745,7 +7009,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `sound/musicsys`
 
-70 matching, 5 partial, 0 not started (75 total)
+73 matching, 2 partial, 0 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6779,6 +7043,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMusicSys::~cMusicSys(void)` | Matching | 100.00% | 104 |
 | `cMusicStream::cMusicStream(char const *, char const *, cMonitor *, signed char, float *, int)` | Matching | 100.00% | 1544 |
 | `cMusicSys::cMusicSys(int, int, eSOUNDDEF_MODE)` | Matching | 100.00% | 504 |
+| `func_00222FE8(int, const char*)` | Matching | 100.00% | 176 |
 | `func_00223098(const char*)` | Matching | 100.00% | 144 |
 | `func_00223128()` | Matching | 100.00% | 48 |
 | `func_00223158()` | Matching | 100.00% | 80 |
@@ -6803,15 +7068,17 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMusicStream::func_00224458(int)` | Matching | 100.00% | 24 |
 | `cMusicStream::func_00224470(int)` | Matching | 100.00% | 24 |
 | `cMusicStream::func_00224488(int)` | Matching | 100.00% | 8 |
-| `cMusicStream::func_00224490` | Matching | 100.00% | 8 |
+| `cMusicStream::func_00224490(int)` | Matching | 100.00% | 8 |
+| `cMusicStream::func_00224498` | Matching | 100.00% | 288 |
 | `cMusicStream::func_002246A8(int, int)` | Matching | 100.00% | 192 |
 | `cMusicStream::func_00224768` | Matching | 100.00% | 40 |
+| `cMusicSys::func_00224CF8(char const *)` | Matching | 100.00% | 368 |
 | `cMusicSys::func_00225240` | Matching | 100.00% | 32 |
 | `cMusicSys::func_00225260` | Matching | 100.00% | 32 |
 | `cMusicSys::func_00225318(int)` | Matching | 100.00% | 104 |
 | `cMusicSys::func_00225380(int)` | Matching | 100.00% | 104 |
 | `cMusicSys::func_002253E8(int)` | Matching | 100.00% | 32 |
-| `cMusicSys::func_00225408` | Matching | 100.00% | 32 |
+| `cMusicSys::func_00225408(int)` | Matching | 100.00% | 32 |
 | `cMusicSys::func_00225428(signed char)` | Matching | 100.00% | 32 |
 | `cMusicSys::func_00225448(float)` | Matching | 100.00% | 32 |
 | `cMusicSys::func_00225588` | Matching | 100.00% | 56 |
@@ -6820,10 +7087,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMusicSys::func_00225660` | Matching | 100.00% | 64 |
 | `cMusicSys::func_002256A0` | Matching | 100.00% | 32 |
 | `func_00223780(int, int *, int *)` | Partial | 99.28% | 464 |
-| `func_00222FE8(int, const char*)` | Partial | 97.27% | 176 |
 | `cMusicSys::MUSIC_FadeVolume(signed char, float)` | Partial | 96.25% | 144 |
-| `cMusicStream::func_00224498` | Partial | 91.46% | 288 |
-| `cMusicSys::func_00224CF8(char const *)` | Partial | 89.59% | 368 |
 
 ### `sound/ps2soundman`
 
@@ -6876,7 +7140,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cSpeechInstance::~cSpeechInstance(void)` | Matching | 100.00% | 376 |
 | `cSpeechSys::cSpeechSys(int, int, eSOUNDDEF_MODE)` | Matching | 100.00% | 176 |
 | `cSpeechBank::cSpeechBank(void)` | Matching | 100.00% | 32 |
-| `cSpeechInstance::cSpeechInstance(int, int, int, int, int)` | Matching | 100.00% | 184 |
+| `cSpeechInstance::cSpeechInstance(int, int, char const *, float *, int)` | Matching | 100.00% | 184 |
 | `cSpeechInstance::func_002282E0` | Matching | 100.00% | 144 |
 | `cSpeechInstance::func_00228370(int)` | Matching | 100.00% | 56 |
 | `cSpeechInstance::func_002286D8(int)` | Matching | 100.00% | 8 |
@@ -6884,9 +7148,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cSpeechSys::func_002288D8` | Matching | 100.00% | 128 |
 | `cSpeechSys::func_00228958(int)` | Matching | 100.00% | 64 |
 | `cSpeechSys::func_00228998` | Matching | 100.00% | 104 |
-| `cSpeechSys::func_00228A00(int, int, int, int, int)` | Matching | 100.00% | 192 |
-| `cSpeechInstance::func_00228400(tSpeechSample *)` | Partial | 96.62% | 728 |
-| `cSpeechInstance::LoadConfig(int, int)` | Partial | 87.50% | 1016 |
+| `cSpeechSys::func_00228A00(int, int, char const *, float *, int)` | Matching | 100.00% | 192 |
+| `cSpeechInstance::func_00228400(tSpeechSample *)` | Partial | 98.80% | 728 |
+| `cSpeechInstance::LoadConfig(int, char const *)` | Partial | 94.70% | 1016 |
 
 ### `sound/streamsys`
 
@@ -6975,7 +7239,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `ui/overlayman` (descriptive)
 
-198 matching, 27 partial, 72 not started (297 total)
+223 matching, 51 partial, 23 not started (297 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7026,11 +7290,14 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPauseMenuOverlay::callbackWriteUpdate(int)` | Matching | 100.00% | 8 |
 | `cRaceResultsOverlay::callbackWriteUpdate(int)` | Matching | 100.00% | 8 |
 | `cOverlayMan::func_0017DF00` | Matching | 100.00% | 528 |
+| `func_001A6BA0(int, unsigned short*)` | Matching | 100.00% | 240 |
+| `func_001A6C90(int, unsigned short*)` | Matching | 100.00% | 168 |
 | `cOverlayMan::func_001A7758` | Matching | 100.00% | 80 |
 | `cOverlayMan::func_001A77A8` | Matching | 100.00% | 80 |
 | `cOverlayMan::func_001A77F8` | Matching | 100.00% | 80 |
 | `cOverlayMan::func_001A7848(int, int)` | Matching | 100.00% | 24 |
 | `cOverlayMan::func_001A7860(int, int)` | Matching | 100.00% | 24 |
+| `cOverlayMan::func_001A7878(int)` | Matching | 100.00% | 72 |
 | `cOverlayMan::func_001A7B30` | Matching | 100.00% | 88 |
 | `cOverlayMan::func_001A7B88` | Matching | 100.00% | 88 |
 | `cOverlayMan::func_001A7BE0` | Matching | 100.00% | 48 |
@@ -7044,9 +7311,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cOverlayMan::func_001A7CE8` | Matching | 100.00% | 48 |
 | `cOverlayMan::func_001A7D18` | Matching | 100.00% | 48 |
 | `cOverlayMan::func_001A7D48` | Matching | 100.00% | 48 |
+| `cScreenOverlay::func_001A7DB8(int)` | Matching | 100.00% | 184 |
+| `cScreenOverlay::func_001A7E70(int)` | Matching | 100.00% | 208 |
 | `cScreenOverlay::func_001A7F40` | Matching | 100.00% | 464 |
 | `cScreenOverlay::func_001A8110` | Matching | 100.00% | 464 |
 | `func_001A82E0()` | Matching | 100.00% | 8 |
+| `func_001A82E8(cScreenOverlay*, int, int, float, float, float, float)` | Matching | 100.00% | 832 |
 | `cScreenOverlay::func_001A8628` | Matching | 100.00% | 16 |
 | `cScreenOverlay::func_001A8638` | Matching | 100.00% | 16 |
 | `cScreenOverlay::func_001A8648` | Matching | 100.00% | 16 |
@@ -7065,11 +7335,17 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPopAsyncLoadOverlay::func_001A88F8` | Matching | 100.00% | 16 |
 | `cViewHiScoresOverlay::func_001A88F8` | Matching | 100.00% | 136 |
 | `cHiScoreRecordOverlay::func_001A88F8` | Matching | 100.00% | 1056 |
+| `cSelectNextVenueOverlay::func_001A88F8` | Matching | 100.00% | 1008 |
+| `cBackdropOverlay::func_001A89B0(float, int)` | Matching | 100.00% | 296 |
 | `cBackdropOverlay::func_001A8AD8(float, int)` | Matching | 100.00% | 152 |
-| `cBackdropOverlay::func_001A8B70(int)` | Matching | 100.00% | 104 |
+| `cBackdropOverlay::func_001A8B70(float, int)` | Matching | 100.00% | 104 |
+| `cBackdropOverlay::func_001A8C50` | Matching | 100.00% | 448 |
 | `cBackdropOverlay::func_001A8F28` | Matching | 100.00% | 120 |
+| `cBackdropOverlay::func_001A8FA0(float, float, float, float)` | Matching | 100.00% | 552 |
 | `func_001A9920()` | Matching | 100.00% | 8 |
+| `cBackdropOverlay::func_001A9928(unsigned short const *, int, float)` | Matching | 100.00% | 656 |
 | `cBackdropOverlay::func_001AAC08(int)` | Matching | 100.00% | 168 |
+| `cResultsOverlay::func_001AAE10(float, float)` | Matching | 100.00% | 120 |
 | `cResultsOverlay::func_001AAE88` | Matching | 100.00% | 56 |
 | `cResultsOverlay::func_001AAEC0(float)` | Matching | 100.00% | 360 |
 | `cResultsOverlay::func_001AB028` | Matching | 100.00% | 288 |
@@ -7080,6 +7356,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cRaceResultsOverlay::func_001B1AA8` | Matching | 100.00% | 256 |
 | `cRaceResultsOverlay::func_001B1BA8` | Matching | 100.00% | 328 |
 | `cNextRaceOverlay::func_001B4890` | Matching | 100.00% | 192 |
+| `cSaveOverlay::func_001B8658(tARGB const &, float, float, float, float)` | Matching | 100.00% | 192 |
 | `cPointDistributionOverlay::func_001BA300` | Matching | 100.00% | 48 |
 | `cUnknown337FE8::func_001BDA18(tARGB const &)` | Matching | 100.00% | 24 |
 | `cSelectNextEventOverlay::func_001BDA30(int)` | Matching | 100.00% | 8 |
@@ -7128,16 +7405,27 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBackdropOverlay::func_001C0050(int)` | Matching | 100.00% | 8 |
 | `cHelpRaceOverlay::func_001C0050(int)` | Matching | 100.00% | 88 |
 | `cCountdownOverlay::func_001C0050(int)` | Matching | 100.00% | 104 |
+| `cRaceResultsOverlay::func_001C0050(int)` | Matching | 100.00% | 544 |
 | `cPopAsyncLoadOverlay::func_001C0050(int)` | Matching | 100.00% | 8 |
+| `cSelectNextEventOverlay::func_001C0050(int)` | Matching | 100.00% | 504 |
+| `cPointDistributionOverlay::func_001C0050(int)` | Matching | 100.00% | 232 |
 | `cScreenOverlay::func_001C0058` | Matching | 100.00% | 8 |
 | `cPauseMenuOverlay::func_001C0058` | Matching | 100.00% | 176 |
 | `cPopAsyncLoadOverlay::func_001C0058` | Matching | 100.00% | 8 |
+| `cSelectNextEventOverlay::func_001C0058` | Matching | 100.00% | 1120 |
 | `cLessonOverlay::func_001C0060` | Matching | 100.00% | 24 |
 | `cScreenOverlay::func_001C0060` | Matching | 100.00% | 8 |
 | `cHelpRaceOverlay::func_001C0060` | Matching | 100.00% | 96 |
+| `cNextRaceOverlay::func_001C0060` | Matching | 100.00% | 1096 |
 | `cUnlockedOverlay::func_001C0060` | Matching | 100.00% | 392 |
+| `cBlackFadeOverlay::func_001C0060` | Matching | 100.00% | 336 |
+| `cCountdownOverlay::func_001C0060` | Matching | 100.00% | 416 |
+| `cPauseMenuOverlay::func_001C0060` | Matching | 100.00% | 528 |
+| `cPopFinishOverlay::func_001C0060` | Matching | 100.00% | 456 |
+| `cRaceResultsOverlay::func_001C0060` | Matching | 100.00% | 1128 |
 | `cPopAsyncLoadOverlay::func_001C0060` | Matching | 100.00% | 320 |
 | `cViewHiScoresOverlay::func_001C0060` | Matching | 100.00% | 152 |
+| `cHiScoreRecordOverlay::func_001C0060` | Matching | 100.00% | 872 |
 | `cLessonControllerOverlay::func_001C0060` | Matching | 100.00% | 8 |
 | `cScreenOverlay::func_001C0068(int, float, float, int, float, float)` | Matching | 100.00% | 112 |
 | `cScreenOverlay::func_001C00D8(void) const` | Matching | 100.00% | 16 |
@@ -7168,6 +7456,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cSaveOverlay::func_001D3A48` | Matching | 100.00% | 8 |
 | `cSaveOverlay::func_001D3A50` | Matching | 100.00% | 8 |
 | `cSaveOverlay::func_001D3A58` | Matching | 100.00% | 8 |
+| `cSaveOverlay::func_001D3AA8(unsigned short const *)` | Matching | 100.00% | 536 |
 | `cPauseMenuOverlay::func_001D3AE0` | Matching | 100.00% | 8 |
 | `cRaceResultsOverlay::func_001D3AE0` | Matching | 100.00% | 8 |
 | `cPauseMenuOverlay::func_001D3AF8` | Matching | 100.00% | 8 |
@@ -7177,33 +7466,57 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPointDistributionOverlay::func_001D3AF8` | Matching | 100.00% | 8 |
 | `cSaveOverlay::func_001D3B00` | Matching | 100.00% | 32 |
 | `cOverlayMan::update` | Matching | 100.00% | 96 |
+| `cBackdropOverlay::func_001A9BB8(float, int)` | Partial | 99.96% | 968 |
+| `cRaceResultsOverlay::func_001B16F0` | Partial | 99.82% | 952 |
+| `cPauseMenuOverlay::func_001AC7E0` | Partial | 99.65% | 1568 |
+| `cPointDistributionOverlay::func_001A88F8` | Partial | 99.50% | 1112 |
+| `cRaceResultsOverlay::func_001B2158(tResultsRider *, int, float, float, float, float)` | Partial | 99.45% | 720 |
+| `cBackdropOverlay::func_001A91C8(float, float, float, float, float)` | Partial | 99.01% | 1880 |
 | `cRaceResultsOverlay::func_001A88F8` | Partial | 98.97% | 1584 |
+| `cSaveOverlay::func_001D3AB0(unsigned short const *, unsigned short const *, unsigned short const *, int)` | Partial | 98.89% | 1080 |
+| `cHelpRaceOverlay::func_001C0058` | Partial | 98.70% | 1248 |
+| `cPauseMenuOverlay::func_001ADD28` | Partial | 98.65% | 1576 |
+| `cHiScoreRecordOverlay::func_001C0058` | Partial | 98.60% | 2488 |
 | `cPauseMenuOverlay::func_001AC678` | Partial | 98.33% | 360 |
-| `cScreenOverlay::func_001A7E70(int)` | Partial | 97.88% | 208 |
-| `cBackdropOverlay::func_001A8C50` | Partial | 97.68% | 448 |
-| `cScreenOverlay::func_001A7DB8(int)` | Partial | 97.61% | 184 |
+| `cSelectNextVenueOverlay::func_001C0058` | Partial | 98.23% | 1920 |
+| `cScreenOverlay::func_001A87A0(int)` | Partial | 98.14% | 344 |
+| `cBackdropOverlay::func_001AA090(unsigned short const *, unsigned short const *, unsigned short const *, unsigned short const *, unsigned short const *)` | Partial | 98.09% | 472 |
+| `cBackdropOverlay::func_001AA268` | Partial | 97.40% | 960 |
+| `cResultsOverlay::func_001C0058` | Partial | 97.24% | 2136 |
 | `cBackdropOverlay::func_001AA630(int, float, float, unsigned short const *, float, unsigned short const **, int, int, int, int, int, int *)` | Partial | 97.06% | 1496 |
-| `cRaceResultsOverlay::func_001C0050(int)` | Partial | 96.25% | 544 |
-| `cBackdropOverlay::func_001AA090(unsigned short const *, unsigned short const *, unsigned short const *, unsigned short const *, unsigned short const *)` | Partial | 96.14% | 472 |
-| `cBackdropOverlay::func_001A89B0(float, int)` | Partial | 96.11% | 296 |
+| `cRaceResultsOverlay::func_001B0998(tResultsRider *)` | Partial | 96.91% | 544 |
+| `cPopFinishOverlay::func_001C0050(int)` | Partial | 96.57% | 56 |
+| `cNextRaceOverlay::func_001C0058` | Partial | 95.78% | 2784 |
+| `cPauseMenuOverlay::func_001AD628` | Partial | 95.71% | 1792 |
 | `cNextRaceOverlay::func_001C0050(int)` | Partial | 95.69% | 288 |
-| `cPauseMenuOverlay::cPauseMenuOverlay(int)` | Partial | 95.18% | 520 |
-| `func_001A6C90(int, unsigned short*)` | Partial | 93.81% | 168 |
-| `cBackdropOverlay::func_001A9F80(float, float, float, float, int)` | Partial | 93.43% | 272 |
-| `func_001A6BA0(int, unsigned short*)` | Partial | 92.83% | 240 |
+| `cPauseMenuOverlay::cPauseMenuOverlay(int)` | Partial | 95.30% | 520 |
+| `cSaveOverlay::func_001D3A90` | Partial | 94.52% | 1392 |
+| `cPauseMenuOverlay::func_001C0050(int)` | Partial | 94.15% | 624 |
+| `cSelectNextEventOverlay::func_001A88F8` | Partial | 93.79% | 1160 |
+| `cBackdropOverlay::func_001A9F80(int, float, float, float, float)` | Partial | 93.43% | 272 |
+| `cSaveOverlay::func_001D3A88` | Partial | 92.73% | 336 |
+| `cBackdropOverlay::cBackdropOverlay(void)` | Partial | 92.61% | 176 |
 | `cPopFinishOverlay::func_001A88F8` | Partial | 92.44% | 920 |
-| `cBackdropOverlay::cBackdropOverlay(void)` | Partial | 92.36% | 176 |
+| `cViewHiScoresOverlay::func_001C0050(int)` | Partial | 92.16% | 1072 |
+| `cPopFinishOverlay::func_001C0058` | Partial | 91.76% | 1488 |
+| `cSaveOverlay::func_001D3AA0` | Partial | 91.57% | 2088 |
 | `cNextRaceOverlay::func_001B44C0` | Partial | 91.39% | 976 |
-| `cBackdropOverlay::func_001A8E10` | Partial | 90.14% | 280 |
-| `cScreenOverlay::func_001A87A0(int)` | Partial | 90.14% | 344 |
+| `cHiScoreRecordOverlay::func_001C0050(int)` | Partial | 91.36% | 776 |
+| `cBackdropOverlay::func_001A8E10` | Partial | 90.69% | 280 |
 | `cUnlockedOverlay::func_001C0050(int)` | Partial | 89.93% | 1376 |
+| `cSelectNextVenueOverlay::func_001C0050(int)` | Partial | 89.43% | 1208 |
+| `cHiScoreRecordOverlay::func_001B81B8` | Partial | 89.01% | 912 |
 | `cNextRaceOverlay::func_001B4250` | Partial | 88.62% | 624 |
 | `cPauseMenuOverlay::func_001AD198` | Partial | 87.97% | 1168 |
-| `cPopFinishOverlay::func_001C0050(int)` | Partial | 84.29% | 56 |
-| `cCountdownOverlay::func_001C0060` | Partial | 83.70% | 416 |
+| `func_001A6D38(const char*, float, float, float, float, const tARGB&, int)` | Partial | 87.81% | 640 |
+| `cRaceResultsOverlay::func_001B1278(tResultsRider *, int)` | Partial | 84.87% | 1144 |
+| `cRaceResultsOverlay::func_001AF950` | Partial | 83.86% | 2104 |
+| `cSaveOverlay::func_001D22C8` | Partial | 83.15% | 1184 |
 | `cUnlockedOverlay::func_001B5BF8(int, int)` | Partial | 82.21% | 768 |
-| `cScreenOverlay::func_001A7878(int)` | Partial | 77.78% | 72 |
-| `cResultsOverlay::func_001AAE10(float, float)` | Partial | 66.40% | 120 |
+| `cRaceResultsOverlay::func_001B0188` | Partial | 81.92% | 1648 |
+| `cRaceResultsOverlay::func_001C0058` | Partial | 81.75% | 3736 |
+| `cRaceResultsOverlay::func_001B0BB8` | Partial | 80.61% | 1728 |
+| `cHiScoreRecordOverlay::cHiScoreRecordOverlay(int)` | Partial | 71.77% | 464 |
 
 ### `ui/replayoverlay` (descriptive)
 
