@@ -69,7 +69,7 @@ cPS2VideoPlayer::cPS2VideoPlayer()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
-    graphics->FilterEnabled = 0;
+    graphics->FilterEnabled = false;
     Unknown04 = graphics->GetDisplayMode();
     Unknown18 = 512;
     Unknown1C = 448;
@@ -82,13 +82,12 @@ cPS2VideoPlayer::cPS2VideoPlayer()
 
 INCLUDE_ASM("_Unknown/tu_002B9FD8", _$_15cPS2VideoPlayer);
 #ifdef SKIP_ASM
-// 95.5%, see doc/problematic_functions.md
 cPS2VideoPlayer::~cPS2VideoPlayer()
 {
     REAL__MEM_free(Unknown20);
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
-    graphics->FilterEnabled = 1;
+    graphics->FilterEnabled = true;
     graphics->SetDisplayMode(Unknown04);
     graphics->MinFlipWait = 1;
 }

@@ -289,7 +289,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_002B5668__10cFE3DWListP11cFE3DWidgetT1i` | `_Unknown/tu_002B51D8` | 98.3% | retail has `xori v0,v0,1; bnez`, ours tests directly | - |
 | `func_002B5958__10cFE3DWList` | `_Unknown/tu_002B51D8` | 99.9% | register use and instruction order; not narrowed down | - |
 | `func_002BA290__15cPS2VideoPlayerP5tMpegPUc` | `_Unknown/tu_002B9FD8` | 85.1% | register use; the best form (96.8%) needs a dead first load | - |
-| `_$_15cPS2VideoPlayer` | `_Unknown/tu_002B9FD8` | 95.5% | the place of one store | - |
 | `SPCH_AddBank` | `lib/spch/spchbank` | 88.4% | the order of the first instructions and the shared return; with a `goto` to the end 92.1% | plain early returns (kept); an inline: 79.9% |
 | `iSPCH_AddEvent` | `lib/spch/spchevnt` | 94.8% | SSX 3 leaves through a `goto`; with it two registers are swapped (99.7%) | SSX 3 body; do/while(0) is worse (85%) |
 | `SPCH_Choose` | `lib/spch/spchevnt` | 99.4% | two registers are swapped; matches with a `goto` to the end. The two locals declared the other way round: 99.5% | SSX 3 body |

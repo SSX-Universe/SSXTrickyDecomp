@@ -267,7 +267,7 @@ void cPS2GraphicsMan::Init()
     long dither[16] = {0, 4, 1, 5, 6, 2, 7, 3, 1, 5, 0, 4, 7, 3, 6, 2};
     SetDitherMatrix(dither);
     SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
-    FilterEnabled = 1;
+    FilterEnabled = true;
     FilterBrightness = 1.0f;
     SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
     SetScreenBrightness(0.0f);
@@ -2685,7 +2685,7 @@ extern unsigned long D_003D1070[]; // the flip's GS packet (gFlipPacket in SSX 3
 void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
 {
     Unknown6C4++;
-    if (FilterEnabled == 0 && (Unknown6C4 & 1)) {
+    if (!FilterEnabled && (Unknown6C4 & 1)) {
         FrameBufferPage = FrameBufferBase;
         Unknown6D4 = DisplayBufferBase;
     } else {
@@ -2733,7 +2733,7 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
 
     unsigned long* start = D_003D1070;
     unsigned long* p = start;
-    if (FilterEnabled != 0) {
+    if (FilterEnabled) {
         // Copy the drawn frame into the display buffer: GIF tag, 9 A+D
         p[0] = 0x1000000000000009;
         p[1] = 0xE;
@@ -4323,7 +4323,7 @@ INCLUDE_ASM("render/ps2graphicsman", DisableFilter__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::DisableFilter()
 {
-    FilterEnabled = 0;
+    FilterEnabled = false;
 }
 #endif
 
@@ -4331,7 +4331,7 @@ INCLUDE_ASM("render/ps2graphicsman", EnableFilter__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::EnableFilter()
 {
-    FilterEnabled = 1;
+    FilterEnabled = true;
 }
 #endif
 

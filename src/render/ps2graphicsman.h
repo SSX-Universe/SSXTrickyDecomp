@@ -663,7 +663,7 @@ public:
     /* 0x654 */ tDisplayMode* DisplayModes;
     /* 0x658 */ int DitherEnable; // set with a 16 bit frame buffer (SSX 3's name)
     /* 0x660 */ tGS_DIMX DitherMatrix; // SSX 3's name
-    /* 0x668 */ int FilterEnabled;
+    /* 0x668 */ bool FilterEnabled;
     /* 0x66C */ unsigned int RGBScale[3]; // 128 is 1.0
     /* 0x678 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
     /* 0x67C */ float FilterBrightness;  // clamped to 0..2
