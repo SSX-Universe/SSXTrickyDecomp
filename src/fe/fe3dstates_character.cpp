@@ -835,7 +835,7 @@ void cFE3DStateRiderProfile::func_00276460()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     for (int i = 0; i < 5; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
         item->func_002B4A80(D_003AE520);
         item->func_002B15E8(ids[i]);
         item->ID = i;
@@ -882,9 +882,8 @@ cFE3DState* cFE3DStateRiderProfile::func_002764A0()
     func_00271848(4);
     cFE3DStateVideo* next = new ("f3rdrRNKVideo", 0) cFE3DStateVideo;
     int rider = D_0032B390.func_00164330(*D_0032B390.func_00164318(Unknown2E));
-    const char* name = D_00331EA8[rider].Prefix;
     char path[0x100];
-    sprintf(path, "data/video/rr_%s.mpc", name);
+    sprintf(path, "data/video/rr_%s.mpc", D_00331EA8[rider].Prefix);
     next->func_002ABB58(path);
     return next;
 }
