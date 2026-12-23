@@ -1283,17 +1283,15 @@ void cFE3DWSingleLineText::unknownSlot37(t4Vector* out)
     if (func_002B4A50()) {
         return;
     }
-    int width;
     if (Unknown11C) {
-        width = Unknown110->textExtent(static_cast<const unsigned short*>(Unknown124), 0, Unknown118);
+        out->x() = Unknown110->textExtent(static_cast<const unsigned short*>(func_002B4A30()), 0, Unknown118);
     } else {
-        width = Unknown110->textExtent(static_cast<const char*>(Unknown124), 0, Unknown118);
+        out->x() = Unknown110->textExtent(static_cast<const char*>(func_002B4A30()), 0, Unknown118);
     }
-    out->Vector.X = width;
-    out->Vector.Y = Unknown110->MaxCharHeight * Unknown118;
+    out->y() = Unknown110->MaxCharHeight * Unknown118;
     if (Unknown114) {
-        out->Vector.Y += 2.0f;
-        out->Vector.X += 2.0f;
+        out->x() += 2.0f;
+        out->y() += 2.0f;
     }
 }
 #endif
@@ -1639,9 +1637,9 @@ void cFE3DScrollingText::unknownSlot11()
             *func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), Unknown110[i]) != D_00337E50) {
             float alpha = 1.0f;
             if (i == 0) {
-                alpha = 1.0f - __builtin_fabsf(Unknown1A4) / step;
+                alpha = 1.0f - EA::Math::fAbs(Unknown1A4) / step;
             } else if (i + 1 == Unknown1B0) {
-                alpha = __builtin_fabsf(Unknown1A4) / font->MaxCharHeight;
+                alpha = EA::Math::fAbs(Unknown1A4) / font->MaxCharHeight;
             }
             if (alpha < 0.0f) {
                 alpha = 0.0f;
@@ -1701,7 +1699,7 @@ void cFE3DScrollingText::unknownSlot12()
             Unknown1A4 = Unknown1A4 - Unknown1A8;
         }
         float step = Unknown188->MaxCharHeight * Unknown18C + Unknown1AC;
-        if (step < __builtin_fabsf(Unknown1A4)) {
+        if (step < EA::Math::fAbs(Unknown1A4)) {
             if (Unknown1A0 == 0) {
                 func_002B1DE8();
             } else {
