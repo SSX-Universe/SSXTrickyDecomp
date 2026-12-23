@@ -9,7 +9,8 @@ obj/current emits, this finds retail's table of that class and compares:
   - the number of slots.
 Retail's table is the one that a matching constructor or destructor of the same unit stores, or else the one whose first entry
 is the class's type info (tools/type_info.py reads the class from retail's bytes). Retail has a table in every object file
-that needs one when the class has no key function: then the closest of them counts.
+that needs one when the class has no key function: then the closest of them counts. If neither gives a table, a matching
+constructor or destructor of any other unit does: the class can have a name of our own.
 
     python3 tools/check_vtables.py                 every unit
     python3 tools/check_vtables.py <unit> [...]    only these units (e.g. sound/bxaudio)
@@ -130,6 +131,18 @@ def stores(unit):
     return out
 
 
+def stores_elsewhere(name, unit, units, cache):
+    """The addresses that retail has in the place of a vtable in the matching functions of the other units"""
+    found = set()
+    for other, u in units.items():
+        if other == unit or not os.path.exists(u["base_path"]) or all(s[0] != name for s in Object(u["base_path"]).symbols):
+            continue
+        if other not in cache:
+            cache[other] = stores(other)
+        found.update(cache[other].get(name, ()))
+    return sorted(found)
+
+
 def compare(table, address, retail):
     """({"slot:address of ours": what is wrong}, listed) for one compiled table against retail's at an address"""
     wrong, listed = {}, []
@@ -227,7 +240,7 @@ def main():
     retail = Retail(every)
     known, lost, owners = read_known()
     problems, names, absent = {}, {}, {}        # {table: {slot: text}}, {(table, lines): units}, {table: units}
-    where, emitted = {}, set()
+    where, emitted, cache = {}, set(), {}
     count = slots = 0
     for unit in chosen or units:
         tables = compiled_tables(unit, Object(units[unit]["base_path"]))
@@ -240,6 +253,8 @@ def main():
             exact = list(stored.get(table.name, ()))
             named = [a for a in [retail.syms.get(table.name)] if a]
             places = exact or named or [a for a in retail.tables.get(cls, []) if half(retail.word(a) & 0xFFFF) == table.start[0]]
+            if not places:
+                places = exact = stores_elsewhere(table.name, unit, units, cache)
             if not places:
                 absent.setdefault(table.name, []).append(unit)
                 continue
