@@ -48,12 +48,12 @@ public:
 
 // One particle of the second ring (unnamed). Size 0xA0.
 struct tBoardSprayParticle1C20 {
-    /* 0x00 */ t2Vector Unknown00[4];
-    /* 0x20 */ t2Vector Unknown20[4];
-    /* 0x40 */ char Unknown40[0x40];
+    /* 0x00 */ t4Vector Unknown00[4]; // the points across the trail
+    /* 0x40 */ t4Vector Unknown40[4]; // their velocities
     /* 0x80 */ tBoarderRenderVector Unknown80; // the colour, alpha first
     /* 0x90 */ float Unknown90; // where its texture is along the trail
-    /* 0x94 */ char Unknown94[8];
+    /* 0x94 */ float Unknown94;
+    /* 0x98 */ char Unknown98[4];
     /* 0x9C */ int Unknown9C;
 };
 
@@ -65,12 +65,17 @@ public:
     void func_00130B98();
     // Adds a particle of about this colour.
     void func_00130960(const tBoarderRenderVector& colour, int arg);
+    // Lays out the points and velocities of the next particle.
+    void func_001306B0(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
+                       const t4Vector& velocity, float width, float alpha);
 
     /* 0x0000 */ int Unknown0000;
     /* 0x0004 */ int Unknown0004;
-    /* 0x0008 */ char Unknown0008[0x28];
+    /* 0x0008 */ char Unknown0008[0x18];
+    /* 0x0020 */ t4Vector Unknown0020;
     /* 0x0030 */ float Unknown0030; // wanders between -0.3 and 0.3
-    /* 0x0034 */ char Unknown0034[0x1C];
+    /* 0x0034 */ char Unknown0034[0xC];
+    /* 0x0040 */ t4Vector Unknown0040;
     /* 0x0050 */ int Unknown0050;
     /* 0x0054 */ int Unknown0054;
     /* 0x0058 */ char Unknown0058[8];

@@ -341,7 +341,34 @@ void cAIUnknown3E0Part1C20::func_0012FED8()
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FEF0__21cAIUnknown3E0Part1C20P8cBoarder);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001306B0);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001306B0__21cAIUnknown3E0Part1C20RC8t4VectorT1T1T1ff);
+#ifdef SKIP_ASM
+// Descriptive name: keeps every channel of the colour inside the range.
+static inline void clampColour(tBoarderRenderVector& colour, float lo, float hi)
+{
+    colour.Values[1] = bracket(lo, colour.Values[1], hi);
+    colour.Values[2] = bracket(lo, colour.Values[2], hi);
+    colour.Values[3] = bracket(lo, colour.Values[3], hi);
+    colour.Values[0] = bracket(lo, colour.Values[0], hi);
+}
+
+// 73%, see doc/problematic_functions.md
+void cAIUnknown3E0Part1C20::func_001306B0(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
+                                          const t4Vector& velocity, float width, float alpha)
+{
+    tBoardSprayParticle1C20& particle = Unknown0060[Unknown0054];
+    particle.Unknown94 = 0.0f;
+    particle.Unknown80.Values[0] = alpha * (Unknown0030 * 1.2f + 1.0f);
+    float size = width * (Unknown0030 + 1.0f);
+    clampColour(particle.Unknown80, 0.0f, 1.0f);
+    float scale = 100.0f / ~velocity;
+    for (int i = 0; i < 4; i++) {
+        particle.Unknown40[i] = i * 0.25f * size * direction;
+        particle.Unknown00[i] = position - 50.0f * across + particle.Unknown40[i] * scale;
+    }
+    Unknown0020 = position + 50.0f * across;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960__21cAIUnknown3E0Part1C20RC20tBoarderRenderVectori);
 #ifdef SKIP_ASM
