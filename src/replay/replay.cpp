@@ -1203,8 +1203,7 @@ void cReplay::func_00191D88(cUnknown1956B0* info)
     int i = 0;
     for (cReplayFrame* p = Unknown00; p; p = p->Next) {
         if (!p->Unknown18 || p == Unknown1C) {
-            unsigned int tick = p->Unknown20;
-            info->FrameTicks[i] = tick;
+            info->FrameTicks[i] = p->getFrameStartTick();
         }
         i++;
     }

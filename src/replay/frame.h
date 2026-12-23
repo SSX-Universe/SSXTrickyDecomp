@@ -24,6 +24,8 @@ public:
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ unsigned int Unknown20; // the tick the frame starts at
 
+    unsigned int getFrameStartTick() const { return Unknown20; } // SSX 3 has the same accessor
+
     // Empties the frame's block and fields (SSX 3's cReplayFrame::clearFrame, older layout).
     void clearFrame();
 };

@@ -373,4 +373,12 @@ inline void t4Matrix::preRotate(const t4Vector& axis, float angle)
     *this *= old;
 }
 
+// Descriptive name: a transform's position. An inline of the original, inferred: by value through a local, which is why
+// func_00199320 and cBoarderSphereTree::Update store the copy twice (Update is at 91% with the row copied directly).
+inline t4Vector getMatrixPosition(const t4Matrix& m)
+{
+    t4Vector position = m.Rows[3];
+    return position;
+}
+
 #endif /* MATH_MATRIX_H */

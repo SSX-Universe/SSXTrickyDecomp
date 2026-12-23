@@ -609,8 +609,9 @@ void cFE3DState::func_00274C78()
 
 INCLUDE_ASM("fe/fe3dstate", func_00274DF0__10cFE3DStateP10cFE3DState);
 #ifdef SKIP_ASM
-// Descriptive name: one of the pad records. Inlined in retail, which works out the entry's address before the call of
-// func_00271868: written in place, cFE3DState::func_00274DF0 drops to 71.3%.
+// Descriptive name: one of the pad records. An accessor inferred from the code alone: retail works out the element's
+// address before the call of func_00271868 and reads the pointer after it, as when an inline returns a reference.
+// Indexing the array in cFE3DState::func_00274DF0 gives 71.3%.
 inline tFE3DUnknown74*& getPad(tFE3DUnknown74** pads, int index)
 {
     return pads[index];

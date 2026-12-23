@@ -70,13 +70,6 @@ struct tAnimObjectBounds {
     /* 0xC8 */ t3Vector UnknownC8;
 };
 
-// Descriptive name: a transform's position. By value through a local: func_00199320 stores the copy twice.
-inline t4Vector getMatrixPosition(const t4Matrix& m)
-{
-    t4Vector position = m.Rows[3];
-    return position;
-}
-
 class cAnimObjectNode : public cAnimObjectNodeState, public cControllerNode {
 public:
     cAnimObjectNode(int bucket, int type, tInstanceRecord* instance, tAnimObjectData* data, int start, int flag);

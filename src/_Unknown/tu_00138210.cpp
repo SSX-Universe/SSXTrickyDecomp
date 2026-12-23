@@ -23,9 +23,6 @@ static inline int direction(float value)
     return value < -0.5f ? -1 : (value > 0.5f ? 1 : 0);
 }
 
-// Descriptive name: which side to hit a rider on. Inlined in retail: written in place, func_001389C8 drops to 95.65%.
-static inline void setAttack(tComputerInput* input, unsigned int side) { input->Ground.Unknown23 = side; }
-
 // Descriptive name: a value kept inside a range, as clampTrack in object/railmannode.cpp does for integers.
 static inline float clamp(float value, float low, float high)
 {
@@ -209,9 +206,9 @@ void cComputer::func_001389C8(tComputerInput* input)
     int value;
     if (func_001394E0(&value)) {
         if (value) {
-            setAttack(input, 3);
+            input->setAttack(3);
         } else {
-            setAttack(input, 1);
+            input->setAttack(1);
         }
     }
     (this->*CurrentHandler)(input);

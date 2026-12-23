@@ -7,6 +7,10 @@
 
 // The input word a computer rider makes each frame, in place of the pad's. Each handler fills it in its own way.
 union tComputerInput {
+    // Descriptive name: which side to hit a rider on. An inline setter, inferred: func_001389C8 has it in line, and
+    // with the field assigned there directly it drops to 95.65%.
+    void setAttack(unsigned int side) { Ground.Unknown23 = side; }
+
     struct {
         unsigned int Unknown0 : 1;
         unsigned int Unknown1 : 6;

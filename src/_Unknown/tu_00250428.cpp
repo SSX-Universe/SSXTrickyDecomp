@@ -18,7 +18,9 @@ float D_003BB900[4] __attribute__((section(".sdata"))) = { 0.167702273f, 0.06765
 
 INCLUDE_ASM("_Unknown/tu_00250428", func_00250428__C5tPose);
 #ifdef SKIP_ASM
-// The rotation as a matrix, moved to the position.
+// The rotation as a matrix, moved to the position. It uses g++'s named return value (`return m` in the header): retail
+// fills the returned matrix in place. A local returned by value is copied, and the sixteen-element constructor orders
+// the code differently (33.7%).
 t4Matrix tPose::func_00250428() const return m
 {
     float x2 = Q.X + Q.X;
