@@ -431,9 +431,9 @@ INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__19cFE3DStateTrickBookP11cF
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002758C0__19cFE3DStateTrickBookP11cFE3DWidgetT1);
 
-INCLUDE_ASM("fe/fe3dstates_character", func_002763A8__19cFE3DStateTrickBook);
+INCLUDE_ASM("fe/fe3dstates_character", func_002763A8__19cFE3DStateTrickBookP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DStateTrickBook::func_002763A8()
+void cFE3DStateTrickBook::func_002763A8(cFE3DWidget* widget)
 {
     if (Unknown2E == 1) {
         char index = *D_0032B390.func_00164318(1);

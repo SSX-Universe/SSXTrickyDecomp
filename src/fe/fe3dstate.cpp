@@ -605,17 +605,11 @@ INCLUDE_ASM("fe/fe3dstate", func_00276390);
 
 INCLUDE_ASM("fe/fe3dstate", func_00276398);
 
-void func_002763A0()
-{
-}
+INCLUDE_ASM("fe/fe3dstate", func_002763A0__10cFE3DStateP11cFE3DWidget);
 
-void func_002763A8()
-{
-}
+INCLUDE_ASM("fe/fe3dstate", func_002763A8__10cFE3DStateP11cFE3DWidget);
 
-void func_002763B0()
-{
-}
+INCLUDE_ASM("fe/fe3dstate", func_002763B0__10cFE3DStatePCi);
 
 INCLUDE_ASM("fe/fe3dstate", func_002763B8__10cFE3DStatei);
 

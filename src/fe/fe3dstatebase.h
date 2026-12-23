@@ -36,9 +36,9 @@ public:
     virtual void func_00276418();
     virtual void func_00275888(cFE3DWidget* widget); // slots 21 and 26 take the widget that caused the event
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002763B0(const int* message);
-    virtual void func_002763A8();
-    virtual void func_002763A0();
+    virtual void func_002763B0(const int* message) {}
+    virtual void func_002763A8(cFE3DWidget* widget) {}
+    virtual void func_002763A0(cFE3DWidget* widget) {}
     virtual void func_002759A0(cFE3DWidget* widget);
 
     // Build the screen's title and menu; the mask picks the menu entries that are enabled.

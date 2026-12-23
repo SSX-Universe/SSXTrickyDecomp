@@ -124,7 +124,7 @@ public:
     virtual void func_00275148();
     virtual void func_00275888(cFE3DWidget* widget);
     virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002763A8();
+    virtual void func_002763A8(cFE3DWidget* widget);
     virtual void func_002759A0(cFE3DWidget* widget);
 
     int func_0028E358();
