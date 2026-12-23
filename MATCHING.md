@@ -5556,7 +5556,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DStateRiderProfile::func_00285230` | Partial | 98.91% | 26424 |
 | `cFE3DStateRiderProfile::func_00274DF0(cFE3DState *)` | Partial | 97.43% | 544 |
 | `cFE3DStateCustomBoard::func_00276460` | Partial | 93.44% | 3392 |
-| `cFE3DStateCharacterSelect::func_00276460` | Partial | 88.36% | 6000 |
+| `cFE3DStateCharacterSelect::func_00276460` | Partial | 92.53% | 6000 |
 | `cFE3DStateCharacterAccept::func_002764A0` | Partial | 88.06% | 144 |
 
 ### `fe/fe3dstates_options` (descriptive)
