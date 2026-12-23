@@ -1,15 +1,92 @@
 #ifndef VIDEO_VIDEOSTREAMMAN_H
 #define VIDEO_VIDEOSTREAMMAN_H
 
-// The movie manager (retail's RTTI name), in _Unknown/tu_001FF6F0. Only what decompiled code uses is declared.
-class cVideoStreamMan {
+#include "common.h"
+#include "bx/bxobjnode.h"
+#include "object/materialrecord.h"
+
+struct SHAPE;
+
+// The material a movie is drawn with: a tMaterialRecord with the members the movie sets. Size 0x48.
+struct tVideoStreamMaterial { // descriptive name
+    /* 0x00 */ short Texture;
+    /* 0x02 */ short Unknown02;
+    /* 0x04 */ short Unknown04;
+    /* 0x06 */ short Unknown06;
+    /* 0x08 */ char Unknown08[0x38];
+    /* 0x40 */ int Unknown40;
+    /* 0x44 */ int Unknown44;
+};
+
+// The material block of a movie, handed out as a tMaterialBlockRecord. Size 0x5C.
+struct tVideoStreamMaterialBlock { // descriptive name
+    /* 0x00 */ int NumMaterials;
+    /* 0x04 */ tVideoStreamMaterial* Materials[4]; // all of them the one below
+    /* 0x14 */ tVideoStreamMaterial Material;
+};
+
+// A movie decoded into a texture (the class name comes from the symbol table). Size 0x118.
+class cVideoStream {
 public:
-    // Opens a movie file; returns its slot (the meaning of the four numbers is not known).
-    int OpenFile(const char* path, int Unknown1, int Unknown2, int Unknown3, int Unknown4);
+    cVideoStream(int width, int height);
+    ~cVideoStream();
+    void Init();
+    void DecompressStreamChunk(unsigned char* data);
+    void func_001FF988(); // frees what Init allocated
+    void OpenFile(const char* path, int loop, int framesPerSecond);
+    void Stop();
+    void func_001FFA38(); // stops the movie and makes the stream anew
+    void Update();
+    void UploadShape();
+    SHAPE* AllocStreamShape(int width, int height, int format);
+
+    /* 0x000 */ char Path[0x80];
+    /* 0x080 */ int Unknown80; // the stream handle
+    /* 0x084 */ int Unknown84; // the stream request
+    /* 0x088 */ void* Unknown88; // the stream's buffer
+    /* 0x08C */ int Unknown8C; // the texture id
+    /* 0x090 */ int Unknown90; // 1 when a new frame waits for its upload
+    /* 0x094 */ SHAPE* Unknown94; // the current frame
+    /* 0x098 */ int Unknown98; // size of its pixels
+    /* 0x09C */ int Width;
+    /* 0x0A0 */ int Height;
+    /* 0x0A4 */ tVideoStreamMaterialBlock UnknownA4;
+    /* 0x100 */ int Unknown100; // Unknown104 at the last new frame
+    /* 0x104 */ int Unknown104; // updates since the file was opened
+    /* 0x108 */ int Unknown108; // frames per second
+    /* 0x10C */ int Unknown10C; // starts over at the end of the file
+    /* 0x110 */ int Unknown110; // the movie is over
+    /* 0x114 */ int Unknown114; // a file is open
+};
+
+// The movie manager (retail's RTTI name). Size 0x28.
+class cVideoStreamMan : public cBxObjNode {
+public:
+    cVideoStreamMan(int bucket);
+    virtual ~cVideoStreamMan();
+    virtual void update();
+    virtual void func_0017DF00(); // uploads the new frames
+
+    // Makes a movie slot for files of the given size.
+    bool CreateVideoStream(int width, int height);
+    // Opens a movie file; returns its slot, or -1 when none of its size is free.
+    int OpenFile(const char* path, int width, int height, int loop, int framesPerSecond);
     // Gives a slot's movie up; stops it when nothing else holds it. Returns the count left (unnamed).
     int func_00200098(int slot);
-    // The graphics memory a slot's movie draws from (unnamed; 0 when the slot is not in use).
+    // The same, but makes the slot's stream anew (unnamed).
+    int func_002000F0(int slot);
+    // func_002000F0 for every slot (unnamed).
+    void func_00200148();
+    // The texture of a slot's movie, or -1 when the slot is not in use.
+    int GetGsMemoryHandle(int slot);
+    // The material block a slot's movie is drawn with (unnamed; 0 when the slot is not in use).
     int func_002001C8(int slot);
+    // Whether a slot's movie is over (unnamed).
+    int func_002002E8(int slot);
+
+    /* 0x0C */ int NumStreams;
+    /* 0x10 */ cVideoStream* Streams[3];
+    /* 0x1C */ int Unknown1C[3]; // how many hold each slot
 };
 
 #endif /* VIDEO_VIDEOSTREAMMAN_H */
