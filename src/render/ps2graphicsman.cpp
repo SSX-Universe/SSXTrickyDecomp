@@ -1908,6 +1908,7 @@ void cPS2GraphicsMan::OnDMAInterrupt()
 
 INCLUDE_ASM("render/ps2graphicsman", IsFrameReady__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
+// 68.0%, see doc/problematic_functions.md
 bool cPS2GraphicsMan::IsFrameReady()
 {
     if (VifBufState[CurrentVifBuf] == VIFBUF_FREE || VifBufState[CurrentVifBuf] == VIFBUF_FILLING) {

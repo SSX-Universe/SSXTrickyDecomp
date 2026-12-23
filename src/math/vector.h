@@ -107,8 +107,7 @@ struct __attribute__((aligned(16))) t4vect {
     };
 
     // A store through this float reference can't alias a pointer, so GCC keeps the vector's address in a register
-    // across
-    // it, as retail does in cPS2GraphicsMan::SetView(float, float, float, const t4Vector&).
+    // across it, as retail does in cPS2GraphicsMan::SetView(float, float, float, const t4Vector&).
     float& operator[](int index) { return Array.M[index]; }
 
     // The components (PSP names), with the same effect.
