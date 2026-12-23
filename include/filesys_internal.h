@@ -75,7 +75,7 @@ void func_002CC348(char* dest);
 void func_002CC368(const char* path, char* out, int* device);
 int func_002CC600(int fd, void* data, int offset, int size);
 int func_002CC7A0(int handle);
-int func_002C9CC0(const char* name, unsigned int mode, int* index); // SSX 3's CDVD_findfile
+int CDVD_findfile(const char* name, unsigned int mode, int* index);
 int CDVD_getentry(int index, char* name, int* first);
 int CDVD_readstep(int fd, void* data, int offset, int size);
 

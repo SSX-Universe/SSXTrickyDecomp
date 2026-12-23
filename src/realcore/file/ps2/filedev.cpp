@@ -45,7 +45,7 @@ int FILEDEV_open(const char* path, unsigned int mode, int* handle)
 
     func_002CC368(path, name, &device);
     if (device == 1) {
-        if (func_002C9CC0(name, mode, handle) == 0) {
+        if (CDVD_findfile(name, mode, handle) == 0) {
             return 0;
         }
         *handle |= 0x1000000;
