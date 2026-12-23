@@ -11,6 +11,7 @@
 #include "string.h"
 #include "filesys.h"
 #include "main/gamedata.h"
+#include "path/pathsys.h"
 #include <stdio.h>
 
 #ifdef SKIP_ASM

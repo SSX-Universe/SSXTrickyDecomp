@@ -4,6 +4,7 @@
 #include "sound/bxaudio.h"
 #include "realmem.h"
 #include "ai/aiworld.h"
+#include "path/pathsys.h"
 
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
 extern int D_00333098[][3][60];
@@ -271,8 +272,8 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
     func_00106D00(Unknown810, data);
     short index[2];
     data->read(reinterpret_cast<char*>(index), 4);
-    Boarder->Unknown57A0 = &D_00337FB8.Unknown0C[index[0]];
-    Boarder->Unknown57A4 = &D_00337FB8.Unknown04[index[1]];
+    Boarder->Unknown57A0 = &D_00337FB8.TrackPaths[index[0]];
+    Boarder->Unknown57A4 = &D_00337FB8.AIPaths[index[1]];
 }
 #endif
 

@@ -502,21 +502,6 @@ public:
     virtual int func_00122FC8();
 };
 
-// Replay frames identify the rider's event and AI paths by index.
-class cAIUnknown337FB8 {
-public:
-    cEventPath* func_00197EF0();
-    cAIPath* func_00197EF8(int index);
-    int func_00198688(cEventPath* record);
-    int func_001986D8(cAIPath* record);
-
-    /* 0x00 */ char Unknown00[4];
-    /* 0x04 */ cAIPath* Unknown04;
-    /* 0x08 */ char Unknown08[4];
-    /* 0x0C */ cEventPath* Unknown0C;
-};
-extern cAIUnknown337FB8 D_00337FB8;
-
 class cBoarder : public cBoarderCache, public cBoarderState {
 public:
     cBoarder();

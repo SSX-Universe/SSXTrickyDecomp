@@ -73,11 +73,16 @@ public:
     /* 0x38 */ float Unknown38;
 };
 
-// The course's paths (SSX 3's cPathSys, an older layout). ai/ai.h declares the same object as cAIUnknown337FB8.
+// The course's paths (SSX 3's cPathSys, an older layout).
 class cPathSys {
 public:
     int loadTrackPaths(char* data); // SSX 3 names
     int loadAIPaths(char* data);
+    // Replay frames identify the rider's event and AI paths by index.
+    cEventPath* func_00197EF0();
+    cAIPath* func_00197EF8(int index);
+    int func_00198688(cEventPath* record);
+    int func_001986D8(cAIPath* record);
 
     /* 0x00 */ int NumAIPaths;
     /* 0x04 */ cAIPath* AIPaths;
@@ -87,6 +92,7 @@ public:
     /* 0x14 */ cAIPath* StartPaths[6]; // by an index in the data
     /* 0x2C */ char* Data;
 };
+extern cPathSys D_00337FB8;
 
 // Copy a value out of path data (SSX 3 names).
 void func_00198750(float* dest, const char* src);
