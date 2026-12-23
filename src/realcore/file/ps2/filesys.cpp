@@ -128,7 +128,8 @@ void func_002CB828()
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_bypassqueuefileinfo);
 
-void func_002CB9C8()
+struct FILEOPERATION_def;
+void iFILE_perror(FILEOPERATION_def*)
 {
 }
 
