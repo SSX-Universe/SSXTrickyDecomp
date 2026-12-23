@@ -11,6 +11,7 @@ extern const char* D_003258B0[];
 extern tAnimKey D_0039E468;
 extern tAnimKey D_003BC530[0x584];
 extern int D_003BDB40[0x584];
+extern const char D_00321190[]; // "data/char/anm.big"
 extern char* D_003242A0[0x584];
 
 int bxStringHash(char* name);
@@ -484,6 +485,37 @@ tSequenceAnim* cAIUnknown3211A8::func_00158DC0(tAnimKey key)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158EA0__16cAIUnknown3211A8iiPii);
+#ifdef SKIP_ASM
+void cAIUnknown3211A8::func_00158EA0(int mode, int immediate, int* list, int count)
+{
+    if (Unknown010 == mode) {
+        return;
+    }
+    func_00159070();
+    Unknown010 = mode;
+    if (!immediate) {
+        File.cAsyncBigFile::func_0023BE98(D_00321190, 0x10);
+        Unknown014 = 1;
+    }
+    switch (mode) {
+    case 0:
+        func_00159140(immediate);
+        break;
+    case 1:
+        func_00159150(immediate);
+        break;
+    case 2:
+        func_00159730(immediate);
+        break;
+    }
+    for (int i = 0; i < count; i++) {
+        LoadAnim(list[i], immediate);
+    }
+    if (immediate) {
+        func_001597D0();
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158FC0__16cAIUnknown3211A8);
 #ifdef SKIP_ASM
