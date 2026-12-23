@@ -27,6 +27,12 @@ struct tInstanceRecord;
 struct tModelRecord;
 struct tMeshQuadRecord;
 
+// What cPS2GraphicsMan::Unknown640 holds (unnamed): 1 with one view, 0 with two or more.
+enum tUnknown640 {
+    kUnknown640_0 = 0,
+    kUnknown640_1 = 1,
+};
+
 // How the picture is fitted to the TV (SSX 3's, from the PSP names).
 enum GMDisplayFormat {
     GM_FULLSCREEN = 0,
@@ -389,7 +395,7 @@ public:
     virtual void func_001E94E8(int value) = 0;
     virtual void func_001E9478(int value, int value2, float f) = 0;
     virtual void func_001E9458(int value) = 0;
-    virtual unsigned char func_001E9448() = 0;
+    virtual int func_001E9448() = 0;
     virtual void func_001E9418(int value) = 0;
     virtual void func_001E93E8(int value, int value2) = 0;
     virtual void SetTexture(int textureId, unsigned int context) = 0;
@@ -508,7 +514,7 @@ public:
     virtual void func_001E94E8(int value);                     // slot 55
     virtual void func_001E9478(int value, int value2, float f); // slot 56
     virtual void func_001E9458(int value);                     // slot 57
-    virtual unsigned char func_001E9448();                     // slot 58
+    virtual int func_001E9448();                               // slot 58
     virtual void func_001E9418(int value);                     // slot 59
     virtual void func_001E93E8(int value, int value2);         // slot 60
     virtual void SetTexture(int textureId, unsigned int context); // slot 61 (SSX 3's: sets one of the two texture ids)
@@ -649,7 +655,7 @@ public:
     /* 0x61C */ float CurrentFarZ;
     /* 0x620 */ float SortZRange;
     /* 0x630 */ t4Vector SortZScale; // what CalcSortZ scales (w) and limits (x) its key with
-    /* 0x640 */ int Unknown640;
+    /* 0x640 */ tUnknown640 Unknown640; // an enum or another type than int: func_001C72E8 keeps an int over a store to it
     /* 0x644 */ int Unknown644;
     /* 0x648 */ int Unknown648;
     /* 0x64C */ int NumDisplayModes;

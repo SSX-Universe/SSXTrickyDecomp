@@ -272,7 +272,7 @@ void cPS2GraphicsMan::Init()
     SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
     SetScreenBrightness(0.0f);
     SetTVDisplayFormat(GM_FULLSCREEN);
-    Unknown640 = 1;
+    Unknown640 = kUnknown640_1;
     SetDisplayMode(512, 448, 24, 24);
     mShinyBoarder = 0;
     func_001DEA88();
@@ -4040,7 +4040,7 @@ void cPS2GraphicsMan::func_001E9418(int value)
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E9448__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-unsigned char cPS2GraphicsMan::func_001E9448()
+int cPS2GraphicsMan::func_001E9448()
 {
     return mCurrentDrawState->Unknown0F;
 }
@@ -4254,7 +4254,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E9F48__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::func_001E9F48(int value)
 {
-    Unknown640 = value;
+    Unknown640 = static_cast<tUnknown640>(value);
 }
 #endif
 
