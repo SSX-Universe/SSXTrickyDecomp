@@ -1,7 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "realthread.h"
-#include "math/eamath.h"
 #include "sound/bxaudio.h"
 #include "bx/bxutil.h"
 #include "math/eamath.h"
@@ -47,6 +46,7 @@ int func_0022A2B8(cStreamSys* streams, int stream); // unnamed: the stream's ins
 int func_0021A6A8(cBoarder* rider); // unnamed: defined below
 int func_0020D928(int, int); // unnamed
 void func_002334B0(cBXAudio* audio); // unnamed
+void func_00230A00(cBXAudio* audio, const char* name); // unnamed
 void func_00230D78(cBXAudio* audio); // unnamed
 void func_002CFBB0(int); // unnamed
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
@@ -923,7 +923,7 @@ void cBXAudio::func_00211098()
     BANK_ShareBank(11, 8);
     CROWD_Init(D_00343080, track, GetNumViews(), 3);
     func_0021C510(D_00343084);
-    func_00230A00(track);
+    func_00230A00(this, track);
 }
 #endif
 

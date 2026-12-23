@@ -160,12 +160,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00230A00__FP8cBXAudioPCc);
 // 96.2%, see doc/problematic_functions.md
 void func_00230A00(cBXAudio* audio, const char* name)
 {
-    cCircBuffer* buffer = new ("NarrSpeechBreakpoints", 0) cCircBuffer;
-    buffer->ArraySize = 10;
-    buffer->Head = 0;
-    buffer->Tail = 0;
-    buffer->Array = new ("CircFIFOBuff", 0) int[10];
-    audio->Unknown7DBC = buffer;
+    audio->Unknown7DBC = new ("NarrSpeechBreakpoints", 0) cCircBuffer(10);
     audio->Unknown7DC0 = new ("NarrSpeechSamples", 0) tAudioUnknown7C[15];
     audio->Unknown7DC4 = 0;
     func_002CC938(audio->Unknown7DC0, 15 * sizeof(tAudioUnknown7C));
@@ -1905,12 +1900,7 @@ void cBXAudio::func_002355C8()
 {
     if (!Unknown6E64) {
         Unknown6E64 = 1;
-        cCircBuffer* buffer = new ("CharScriptSampleHandles", 0x10) cCircBuffer;
-        buffer->ArraySize = 20;
-        buffer->Head = 0;
-        buffer->Tail = 0;
-        buffer->Array = new ("CircFIFOBuff", 0) int[20];
-        Unknown7DD4 = buffer;
+        Unknown7DD4 = new ("CharScriptSampleHandles", 0x10) cCircBuffer(20);
         func_00228D10(1);
     }
 }

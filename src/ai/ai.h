@@ -666,7 +666,6 @@ public:
     void func_0017F168(int value);
     void func_0017F1A0(int value);
     bool func_0017F190();
-    int func_0017F1F0(int index);
     void func_0017F328();
     void func_0017F390();
     void func_001814C0();

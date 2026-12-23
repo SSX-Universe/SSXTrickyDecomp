@@ -193,7 +193,6 @@ public:
     void func_00215288();
     void func_0020F160(int value);
     void func_00211098(); // the same for a course
-    void func_00230A00(const char* track);
     void func_0020F430();
     void func_0020F578();
     void func_00215370(int viewport);

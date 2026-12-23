@@ -85,15 +85,6 @@ INCLUDE_ASM("fe/fe3danim", func_00269EE8);
 
 INCLUDE_ASM("fe/fe3danim", unknownSlot12__15cFE3DAnimRotate);
 #ifdef SKIP_ASM
-// An inline of retail with no symbol of its own.
-inline t3Vector& operator+=(t3Vector& a, const t3Vector& b)
-{
-    a.Vector.X += b.Vector.X;
-    a.Vector.Y += b.Vector.Y;
-    a.Vector.Z += b.Vector.Z;
-    return a;
-}
-
 // Descriptive name: the part of the way from one vector to another. Inlined in retail: written in place, the function
 // below drops to 86%.
 inline t3Vector unknownDelta(const t3Vector& from, const t3Vector& to, float fraction)

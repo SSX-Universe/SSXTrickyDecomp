@@ -37,7 +37,6 @@ int func_002FD260(const char* text); // strlen
 
 INCLUDE_ASM("sound/musicsys", func_00222FE8__FiPCc);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
 int func_00222FE8(int index, const char* file)
 {
     int handle = -1;

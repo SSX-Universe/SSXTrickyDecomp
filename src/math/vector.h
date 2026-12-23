@@ -56,14 +56,6 @@ struct t3Vector : t3vect {
     float operator*(const t3Vector& v) const;
     // Every component divided by scale, as multiplied by its reciprocal (defined out of line in render/lightman).
     t3Vector operator/(float scale) const;
-    t3Vector operator+(const t3Vector& v) const
-    {
-        return t3Vector(Vector.X + v.Vector.X, Vector.Y + v.Vector.Y, Vector.Z + v.Vector.Z);
-    }
-    t3Vector operator-(const t3Vector& v) const
-    {
-        return t3Vector(Vector.X - v.Vector.X, Vector.Y - v.Vector.Y, Vector.Z - v.Vector.Z);
-    }
     t3Vector operator*(float scale) const { return t3Vector(Vector.X * scale, Vector.Y * scale, Vector.Z * scale); }
     t3Vector& operator*=(float scale)
     {
