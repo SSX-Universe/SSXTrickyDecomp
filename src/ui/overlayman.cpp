@@ -2004,7 +2004,9 @@ void cPauseMenuOverlay::func_001AD628()
     tPauseMenuPage* page = &Unknown438[1];
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     D_00337FE8.scaleAlpha(Unknown70);
-    float x = 305.0f; // the column of the values; retail loads it again for each use (95.7% with 305.0f in every call)
+    // The column of the values, for five draws. Retail loads it again for each of two calls in one block, where it shares
+    // 135.0f and 0.55f: that points to a variable. 95.7% with 305.0f in every call.
+    float x = 305.0f;
     float inset = 3.0f;
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     graphics->func_001E9418(3);
