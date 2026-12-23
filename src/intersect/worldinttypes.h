@@ -41,6 +41,8 @@ public:
     // True when the shape's box overlaps the box bMin-bMax.
     bool IsInBox(const t3Vector& bMin, const t3Vector& bMax) const;
     bool IsInBox(const t4Vector& bMin, const t4Vector& bMax) const;
+    // The same test as IsInBox, instruction for instruction (nothing in the split asm refers to it).
+    bool func_0025D700(const t4Vector& bMin, const t4Vector& bMax) const;
     const t4Vector* func_0025D5B8() const;
     // Tests the faces of a mesh and keeps the hit closest to the ideal parameter.
     bool func_0025D3D8(const tPolyModelMesh* mesh, bool is2Sided, t4Vector* point, t4Vector* hitNormal, float* param);

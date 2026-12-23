@@ -86,7 +86,21 @@ bool cWorldIntersectType::IsInBox(const t4Vector& bMin, const t4Vector& bMax) co
 }
 #endif
 
-INCLUDE_ASM("intersect/worldinttypes", func_0025D700);
+INCLUDE_ASM("intersect/worldinttypes", func_0025D700__C19cWorldIntersectTypeRC8t4VectorT1);
+#ifdef SKIP_ASM
+bool cWorldIntersectType::func_0025D700(const t4Vector& bMin, const t4Vector& bMax) const
+{
+    const t4Vector& max = boxMax;
+    if (max.Vector.X > bMin.Vector.X) {
+        const t4Vector& min = boxMin;
+        if (min.Vector.X < bMax.Vector.X && max.Vector.Y > bMin.Vector.Y && min.Vector.Y < bMax.Vector.Y &&
+            max.Vector.Z > bMin.Vector.Z && min.Vector.Z < bMax.Vector.Z) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("intersect/worldinttypes", func_0025D7A0__19cWorldIntersectType);
 #ifdef SKIP_ASM

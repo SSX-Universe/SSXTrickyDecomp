@@ -34,6 +34,13 @@ struct tPS2INode {
     /* 0x40 */ int LightsInsideOffset;
     /* 0x44 */ int LightsCrossingOffset;
     /* 0x48 */ int ParticleModelsOffset;
+
+    // Descriptive name.
+    bool isEmpty() const
+    {
+        return !NumPatchesInside && !NumModelsInside && !NumModelsAndGemsInside && !NumSplinesInside && !NumLightsInside &&
+               !ParticleModelsOffset;
+    }
 };
 
 // The entries of a texture group's lists: an index, resolved to a pointer.
@@ -73,9 +80,10 @@ struct tPS2TGroup {
     /* 0x2A */ short NumLightsInside;
     /* 0x2C */ short NumLightsCrossing;
     /* 0x2E */ short NumParticleInstances;
-    /* 0x30 */ char Unknown30[4];
+    /* 0x30 */ char Unknown30[2];
+    /* 0x32 */ short NodesWhollyInView; // a bit for each node, set by func_00260458 (descriptive name)
     /* 0x34 */ short NumElements;
-    /* 0x36 */ char Unknown36[2];
+    /* 0x36 */ short NodesInView; // the same, with the nodes partly in view (descriptive name)
     /* 0x38 */ union {
         int Unknown38; // the offset of INodes, resolved to a pointer
         tPS2INode* Unknown38INodes;
