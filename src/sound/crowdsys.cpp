@@ -764,20 +764,8 @@ INCLUDE_ASM("sound/crowdsys", _GLOBAL_$I$__14tCrowdFileList);
 #endif
 
 INCLUDE_ASM("sound/crowdsys", BANKMONITOR_DestroyAll__9cCrowdSysPM11cControllerFP11cControllerP20cBankMonitorInstancef_v);
-#ifdef SKIP_ASM
-void cCrowdSys::BANKMONITOR_DestroyAll(tSndPlayCallback Callback)
-{
-    cBankMonitor::BANKMONITOR_DestroyAll(Callback);
-}
-#endif
 
 INCLUDE_ASM("sound/crowdsys", CROWD_GetData__9cCrowdSysi);
-#ifdef SKIP_ASM
-tCrowdLevelData* cCrowdSys::CROWD_GetData(int intensity)
-{
-    return &CrowdData[intensity];
-}
-#endif
 
 INCLUDE_RODATA("sound/crowdsys", _vt$9cCrowdSys);
 
