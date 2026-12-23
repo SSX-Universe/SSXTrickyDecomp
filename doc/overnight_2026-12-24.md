@@ -12,6 +12,17 @@
 
 ## For you to decide
 
+**Decided 2026-12-25:** the owner accepted items 1-5:
+- keep `tPose`'s named return value and `getPad`;
+- leave cBXAudio::func_00231398 Partial;
+- add the tool rule for initialisers with no public symbol (also item 7);
+- item 5 is done by split pass 8.
+Stage B is started (item 13). Also accepted:
+- item 6: keep func_00173F60's reference before the loop;
+- item 7: the initialiser rule, being added;
+- item 8: data at the end of each file;
+- item 10: keep cCourseResolve's unknownInit/unknownPurge.
+
 1. **`tPose` named return value** (src/_Unknown/tu_00250428.cpp:22). This is g++'s `T f() return x;` extension. It was
    kept because retail fills the returned matrix in place. Every standard form tried gives about 33%. Keep it (a
    real compiler feature), or drop it and leave the function Partial?
