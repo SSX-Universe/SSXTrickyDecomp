@@ -171,6 +171,39 @@ def write_markdown(rows, kept, date, desc):
     print(f"Wrote {OUTPUT.name}: {mat} matching, {par} partial, {nst} not started")
 
 
+# Initialised data sections of the retail ELF (file offset, size), from its section headers.
+DATA_FIGURE_SECTIONS = ((0x21E300, 0x423D0),   # .data
+                        (0x260700, 0x5C090),   # .rodata
+                        (0x2BC900, 0x1C9))     # .sdata
+# Segment types whose bytes come from C/C++: a source file, or a data subsegment linked to one (`.data` etc.).
+C_DATA_TYPES = {"c", "cpp", ".data", ".rodata", ".sdata", ".lit4", ".lit8"}
+
+
+def data_progress():
+    """(initialised data bytes owned by C/C++ segments, total initialised data bytes), as SSX 3's report counts it.
+
+    Counts .data, .rodata and .sdata from the yaml: a byte is done when the segment that holds it is a C/C++ unit
+    or a data subsegment linked to one. Until the data sections are split into files this is 0."""
+    entries = []
+    for line in (ROOT / "config" / "us" / "ssxdvd.yaml").read_text().splitlines():
+        m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+),\s*([\w.]+)", line)
+        if not m:
+            m = re.match(r"\s*- \{\s*type:\s*([\w.]+),.*?start:\s*(0x[0-9A-Fa-f]+)", line)
+            if m:
+                entries.append((int(m.group(2), 16), m.group(1)))
+            continue
+        entries.append((int(m.group(1), 16), m.group(2)))
+    entries.sort(key=lambda e: e[0])  # stable: a subsegment at its section's start offset wins over the section line
+    end = max(start + size for start, size in DATA_FIGURE_SECTIONS)
+    done = 0
+    for (off, typ), (next_off, _) in zip(entries, entries[1:] + [(end, None)]):
+        if typ not in C_DATA_TYPES:
+            continue
+        for start, size in DATA_FIGURE_SECTIONS:
+            done += max(0, min(next_off, start + size) - max(off, start))
+    return done, sum(size for _, size in DATA_FIGURE_SECTIONS)
+
+
 def write_graphic(rows, date, desc):
     total = len(rows)
     mat = sum(1 for r in rows if r[4] == "Matching")
@@ -195,7 +228,8 @@ def write_graphic(rows, date, desc):
   <rect x="{bx + dw:.1f}" y="{y + 10}" width="{pw:.1f}" height="18" class="{cls}"/>
   <text x="{bx}" y="{y + 42}" class="detail">{detail}</text>"""
 
-    height = 240
+    dd, dt = data_progress()
+    height = 300
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
   <style>
     .bg {{ fill: #0d1117; }}
@@ -211,7 +245,7 @@ def write_graphic(rows, date, desc):
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
-  <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · updated {date}</text>{bar(76, "Total matching", mb, pb, tb, f"{mb:,} of {tb:,} bytes of code matched (functions in split source files)")}{bar(136, "Functions", mat, par, total, f"{mat:,} of {total:,} functions matched · {par:,} partial")}{bar(196, "Files", real, de, len(units), f"{len(units)} source files · {real} real names (green) · {de} descriptive (blue) · {ph} placeholders", "created", True)}
+  <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · updated {date}</text>{bar(76, "Total matching", mb, pb, tb, f"{mb:,} of {tb:,} bytes of code matched (functions in split source files)")}{bar(136, "Functions", mat, par, total, f"{mat:,} of {total:,} functions matched · {par:,} partial")}{bar(196, "Data", dd, 0, dt, f"{dd:,} of {dt:,} bytes of initialised data (.data, .rodata, .sdata) in C++ source files · data not split yet" if dd == 0 else f"{dd:,} of {dt:,} bytes of initialised data (.data, .rodata, .sdata) in C++ source files")}{bar(256, "Files", real, de, len(units), f"{len(units)} source files · {real} real names (green) · {de} descriptive (blue) · {ph} placeholders", "created", True)}
 </svg>
 """
     GRAPHIC.parent.mkdir(exist_ok=True)

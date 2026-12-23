@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
   <style>
     .bg { fill: #0d1117; }
     .title { font: 600 18px sans-serif; fill: #e6edf3; }
@@ -11,7 +11,7 @@
     .partial { fill: #d29922; }
     .created { fill: #388bfd; }
   </style>
-  <rect width="640" height="240" rx="10" class="bg"/>
+  <rect width="640" height="300" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · updated 2026-12-23</text>
   <text x="24" y="76" class="label">Total matching</text>
@@ -26,10 +26,16 @@
   <rect x="24" y="146" width="273.1" height="18" rx="4" class="done"/>
   <rect x="297.1" y="146" width="35.8" height="18" class="partial"/>
   <text x="24" y="178" class="detail">3,181 of 6,895 functions matched · 417 partial</text>
-  <text x="24" y="196" class="label">Files</text>
-  <text x="616" y="196" class="pct" text-anchor="end">57.82%</text>
+  <text x="24" y="196" class="label">Data</text>
+  <text x="616" y="196" class="pct" text-anchor="end">0.00%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="206" width="290.9" height="18" rx="4" class="done"/>
-  <rect x="314.9" y="206" width="51.4" height="18" class="created"/>
-  <text x="24" y="238" class="detail">403 source files · 198 real names (green) · 35 descriptive (blue) · 170 placeholders</text>
+  <rect x="24" y="206" width="0.0" height="18" rx="4" class="done"/>
+  <rect x="24.0" y="206" width="0.0" height="18" class="partial"/>
+  <text x="24" y="238" class="detail">0 of 648,745 bytes of initialised data (.data, .rodata, .sdata) in C++ source files · data not split yet</text>
+  <text x="24" y="256" class="label">Files</text>
+  <text x="616" y="256" class="pct" text-anchor="end">57.82%</text>
+  <rect x="24" y="266" width="592" height="18" rx="4" class="track"/>
+  <rect x="24" y="266" width="290.9" height="18" rx="4" class="done"/>
+  <rect x="314.9" y="266" width="51.4" height="18" class="created"/>
+  <text x="24" y="298" class="detail">403 source files · 198 real names (green) · 35 descriptive (blue) · 170 placeholders</text>
 </svg>
