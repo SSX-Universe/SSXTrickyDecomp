@@ -27,7 +27,6 @@
 
 void func_0017C1D0(void* text);
 void func_0023BE28();
-void func_0017BDF0();
 
 INCLUDE_ASM("bx/appman", __7cAppManP13cExecutionMan);
 #ifdef SKIP_ASM
@@ -82,51 +81,57 @@ INCLUDE_ASM("bx/appman", RunModule__7cAppMan);
 #ifdef SKIP_ASM
 extern int D_00337C5C;
 
-// 26.4%, see doc/problematic_functions.md
-// Runs the modules one after another until Unknown20 is set: each is started, stepped while it runs and deleted
-// when it is done.
+// Descriptive name: runs one module: starts it, steps it while it runs, then deletes it and makes the next one.
+// Inlined in retail: written in place in RunModule, the function drops to 26%, because retail leaves the inner loop
+// from its middle as a return does (as SSX 3's cAppMan::mainLoop does), not as a break does.
+inline void cAppMan::runOneModule()
+{
+    int steps = 0;
+    int done = 0;
+    ActiveModule->Init();
+    func_0017C908();
+    ActiveModule->func_00182068();
+    Pads->func_0017A658();
+    for (;;) {
+        SYNCTASK_run(0);
+        if (Unknown20 || (!done && Module && Module->unknownSlot2())) {
+            done = 1;
+        }
+        if (done && ActiveModule->unknownSlot2()) {
+            delete ActiveModule;
+            ActiveModule = 0;
+            if (!Unknown20) {
+                ActiveModule = CreateModule();
+                func_0017C998();
+            }
+            return;
+        }
+        while (Pads->GetInputs()) {
+            steps++;
+            ActiveModule->unknownSlot5();
+            if (!D_00337C5C) {
+                ActiveModule->unknownSlot6();
+            }
+            if (steps >= Unknown14) {
+                Pads->func_0017A658();
+                break;
+            }
+        }
+        if (D_00337C5C) {
+            if (!steps || !ActiveModule->unknownSlot6()) {
+                ExecutionMan->wait();
+            } else {
+                steps = 0;
+            }
+        }
+    }
+}
+
+// Runs the modules one after another until Unknown20 is set.
 void cAppMan::RunModule()
 {
     while (!Unknown20) {
-        int steps = 0;
-        int done = 0;
-        ActiveModule->Init();
-        func_0017C908();
-        ActiveModule->func_00182068();
-        Pads->func_0017A658();
-        for (;;) {
-            SYNCTASK_run(0);
-            if (Unknown20 || (!done && Module && Module->unknownSlot2())) {
-                done = 1;
-            }
-            if (done && ActiveModule->unknownSlot2()) {
-                delete ActiveModule;
-                ActiveModule = 0;
-                if (!Unknown20) {
-                    ActiveModule = CreateModule();
-                    func_0017C998();
-                }
-                break;
-            }
-            while (Pads->GetInputs()) {
-                steps++;
-                ActiveModule->unknownSlot5();
-                if (!D_00337C5C) {
-                    ActiveModule->unknownSlot6();
-                }
-                if (steps >= Unknown14) {
-                    Pads->func_0017A658();
-                    break;
-                }
-            }
-            if (D_00337C5C) {
-                if (!steps || !ActiveModule->unknownSlot6()) {
-                    ExecutionMan->wait();
-                } else {
-                    steps = 0;
-                }
-            }
-        }
+        runOneModule();
     }
 }
 #endif

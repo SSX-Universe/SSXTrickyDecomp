@@ -31,7 +31,6 @@
 
 void func_0017C1D0(void* text);
 void func_0023BE28();
-void func_0017BDF0();
 
 INCLUDE_ASM("_Unknown/tu_0017B748", __12cApplicationP13cExecutionMan);
 #ifdef SKIP_ASM
@@ -119,12 +118,11 @@ void cApplication::func_0017B980(float value)
 
 INCLUDE_ASM("_Unknown/tu_0017B748", Init__12cApplicationiPPc);
 #ifdef SKIP_ASM
-// 92.7%, see doc/problematic_functions.md
 // Makes the managers that live as long as the application, then loads the text, the sound and the triggers.
 void cApplication::Init(int, char**)
 {
     func_0017BDF0();
-    D_00346480.Channel = sceDmaGetChan(0);
+    D_00346480.open();
     D_00346480.func_002575B8();
     Unknown724 = cGraphicsMan::construct();
     Unknown724->Init();
@@ -184,7 +182,7 @@ cGameModule* cApplication::CreateModule()
 }
 #endif
 
-void func_0017BDF0()
+void cApplication::func_0017BDF0()
 {
 }
 

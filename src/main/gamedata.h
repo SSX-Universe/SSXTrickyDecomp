@@ -22,6 +22,10 @@ enum tBoardKind { tBoardKind_0, tBoardKind_1, tBoardKind_2 };
 // An entry of the roster: 0x84 bytes at 0x27E0.
 class tAIUnknownEntry {
 public:
+    // Descriptive name: the rider the entry is for. Weak evidence: only func_00168028 and func_00168180, the same loop
+    // twice, match with it and not with the member; func_00167EA0 reads the member directly and doesn't match with this.
+    tRiderId getRider() const { return Unknown38; }
+
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
     /* 0x04 */ char Name[0xA]; // descriptive name
     /* 0x0E */ unsigned char Unknown0E[0x10]; // the rider's sixteen values (percent of 255)
