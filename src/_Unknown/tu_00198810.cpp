@@ -235,15 +235,15 @@ INCLUDE_ASM("_Unknown/tu_00198810", func_0017DF00__15cAnimObjectNode);
 void cAnimObjectNode::func_0017DF00()
 {
     if (Instance->m_iFlags & 4) {
-        func_00199320(Instance, 1);
+        func_00199320(&Instance->m_fmTransform, 1);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00199320__15cAnimObjectNodeP15tInstanceRecordi);
+INCLUDE_ASM("_Unknown/tu_00198810", func_00199320__15cAnimObjectNodePC8t4Matrixi);
 #ifdef SKIP_ASM
 // Draws an instance with the node's frames as its meshes' matrices, when it is in view (or always when flag is 0).
-void cAnimObjectNode::func_00199320(tInstanceRecord* instance, int flag)
+void cAnimObjectNode::func_00199320(const t4Matrix* transform, int flag)
 {
     if (flag && !func_0019AA18()) {
         return;
@@ -273,23 +273,23 @@ void cAnimObjectNode::func_00199320(tInstanceRecord* instance, int flag)
     if (func_0013B7B0() || (model->Unknown10 & 2)) {
         graphics->func_001E9478(0, 2, 0.01f);
         graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model), Instance->m_MaterialBlock,
-                              instance->m_fmTransform, &Instance->Unknown40, matrices, 0);
+                              *transform, &Instance->Unknown40, matrices, 0);
         graphics->func_001E9478(0, 2, 0.08f);
     } else {
         tLightMatrices lights;
         t4Vector colours[3];
         t4Vector directions[3];
         t4Vector ambient;
-        t4Vector position = instance->getPosition();
+        t4Vector position = getMatrixPosition(*transform);
         func_0025A160(&D_00346488, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
                       reinterpret_cast<tBoarderRenderVector*>(colours),
                       reinterpret_cast<tBoarderRenderVector*>(directions));
         func_001CE140(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
                       &colours[2]);
-        func_001CE310(&lights, &instance->m_fmTransform);
+        func_001CE310(&lights, transform);
         graphics->func_001E9478(0, 2, 0.01f);
         graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model), Instance->m_MaterialBlock,
-                              instance->m_fmTransform, &lights.Directions, matrices, 0);
+                              *transform, &lights.Directions, matrices, 0);
         graphics->func_001E9478(0, 2, 0.08f);
     }
 }
@@ -689,17 +689,17 @@ INCLUDE_ASM("_Unknown/tu_00198810", func_0017DF00__16cAnimTexFlipNode);
 void cAnimTexFlipNode::func_0017DF00()
 {
     if (Instance->m_iFlags & 4) {
-        func_00199320(Instance, 1);
+        func_00199320(&Instance->m_fmTransform, 1);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00199320__16cAnimTexFlipNodeP15tInstanceRecordi);
+INCLUDE_ASM("_Unknown/tu_00198810", func_00199320__16cAnimTexFlipNodePC8t4Matrixi);
 #ifdef SKIP_ASM
-void cAnimTexFlipNode::func_00199320(tInstanceRecord* instance, int flag)
+void cAnimTexFlipNode::func_00199320(const t4Matrix* transform, int flag)
 {
     Flip.setupMaterialRecords();
-    cAnimObjectNode::func_00199320(instance, flag);
+    cAnimObjectNode::func_00199320(transform, flag);
 }
 #endif
 

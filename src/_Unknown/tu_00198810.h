@@ -75,6 +75,13 @@ struct tAnimObjectBounds {
     /* 0xC8 */ t3Vector UnknownC8;
 };
 
+// Descriptive name: a transform's position. By value through a local: func_00199320 stores the copy twice.
+inline t4Vector getMatrixPosition(const t4Matrix& m)
+{
+    t4Vector position = m.Rows[3];
+    return position;
+}
+
 class cAnimObjectNode : public cAnimObjectNodeState, public cControllerNode {
 public:
     cAnimObjectNode(int bucket, int type, tInstanceRecord* instance, tAnimObjectData* data, int start, int flag);
@@ -89,7 +96,7 @@ public:
     void func_00199030();
     virtual void loseFocus();
     virtual void func_00199258();
-    virtual void func_00199320(tInstanceRecord* instance, int flag);
+    virtual void func_00199320(const t4Matrix* transform, int flag);
     virtual int func_0019ADE8();
     t4Matrix* func_001998D0(int index);
     void func_00199CC8(const t4Vector& center, const t3Vector& value);
@@ -168,7 +175,7 @@ public:
     virtual ~cAnimTexFlipNode();
     virtual void update();
     virtual void func_0017DF00();
-    virtual void func_00199320(tInstanceRecord* instance, int flag);
+    virtual void func_00199320(const t4Matrix* transform, int flag);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x80 */ cTexFlip Flip;
