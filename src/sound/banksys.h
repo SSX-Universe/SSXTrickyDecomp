@@ -1,9 +1,6 @@
 #ifndef SOUND_BANKSYS_H
 #define SOUND_BANKSYS_H
 
-// The inline functions have out-of-line copies in sound/banksys (#pragma implementation in the .cpp).
-#pragma interface
-
 #include "common.h"
 #include "sound/bankmanager.h"
 

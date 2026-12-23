@@ -1,7 +1,4 @@
 #include "common.h"
-#ifdef SKIP_ASM
-#pragma implementation "banksys.h"
-#endif
 #include "math/vector.h"
 #include "realmem.h"
 #include "sound/banksys.h"
