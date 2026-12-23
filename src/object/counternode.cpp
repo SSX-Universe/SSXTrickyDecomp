@@ -3,6 +3,7 @@
 #ifdef SKIP_ASM
 #include "object/scriptnode.h"
 #include "realmem.h"
+#include "ui/overlaycolours.h"
 
 float func_0025BF48(cObjUnknown346488* table, void* input, void* output, tInstanceRecord* inst);
 #endif
@@ -363,7 +364,7 @@ void cCounterNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013B578);
+INCLUDE_ASM("object/counternode", _GLOBAL_$I$_$_15cControllerNode);
 
 INCLUDE_ASM("object/counternode", _$_12cCounterNode);
 #ifdef SKIP_ASM

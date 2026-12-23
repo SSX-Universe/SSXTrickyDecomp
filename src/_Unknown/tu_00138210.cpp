@@ -3,6 +3,7 @@
 #include "ai/ai.h"
 #include "string.h"
 #include "replay/frame.h"
+#include "ui/overlaycolours.h"
 
 unsigned int func_0023D4D8(); // a random number
 
@@ -509,7 +510,7 @@ void cComputer::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A520);
+INCLUDE_ASM("_Unknown/tu_00138210", _GLOBAL_$I$__9cComputerii);
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A5A0__9cComputeri);
 

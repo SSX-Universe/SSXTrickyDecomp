@@ -71,15 +71,6 @@ struct tRailResource {
 };
 tRailResource* func_002609B0(cAIUnknownRefMan* man, int id);
 
-// Three floats set together by func_00149198 (the globals D_003BC320, D_003BC330 and D_003BC340; unnamed).
-struct tUnknownFloat3 {
-    /* 0x0 */ float Unknown0;
-    /* 0x4 */ float Unknown4;
-    /* 0x8 */ float Unknown8;
-};
-extern tUnknownFloat3 D_003BC320;
-extern tUnknownFloat3 D_003BC330;
-extern tUnknownFloat3 D_003BC340;
 void func_00149198();
 
 // An entry of the table D_0031D4B8 (unnamed). Size 0x48.

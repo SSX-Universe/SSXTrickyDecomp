@@ -5,6 +5,9 @@
 #include "bx/appman.h"
 #include "ai/ai.h"
 #include "realmem.h"
+#ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+#endif
 
 INCLUDE_ASM("object/scriptnode", func_0013BAD8__FPCc);
 #ifdef SKIP_ASM
@@ -188,7 +191,7 @@ void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/scriptnode", func_0013D4B8);
+INCLUDE_ASM("object/scriptnode", _GLOBAL_$I$func_0013BAD8__FPCc);
 
 INCLUDE_ASM("object/scriptnode", func_0013D538__FiPv);
 #ifdef SKIP_ASM

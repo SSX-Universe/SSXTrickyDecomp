@@ -8,6 +8,7 @@
 #include "math/eamath.h"
 #ifdef SKIP_ASM
 #include "render/ps2graphicsman.h"
+#include "ui/overlaycolours.h"
 
 extern int D_0032DE88; // the current track number
 extern int D_0031D498[];
@@ -2042,23 +2043,7 @@ void cRailManNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00149198__Fv);
-#ifdef SKIP_ASM
-// 93.8%, see doc/problematic_functions.md
-// Sets three tables of three floats (unnamed globals).
-void func_00149198()
-{
-    D_003BC340.Unknown0 = 1.0f;
-    D_003BC340.Unknown4 = 0.0758f;
-    D_003BC340.Unknown8 = 0.002f;
-    D_003BC330.Unknown0 = 1.0f;
-    D_003BC330.Unknown4 = 0.4746f;
-    D_003BC330.Unknown8 = 0;
-    D_003BC320.Unknown0 = 1.0f;
-    D_003BC320.Unknown4 = 0.9645f;
-    D_003BC320.Unknown8 = 0;
-}
-#endif
+INCLUDE_ASM("object/railmannode", _GLOBAL_$I$_$_11cRollerNode);
 
 INCLUDE_ASM("object/railmannode", __tf12cRailManNode);
 
