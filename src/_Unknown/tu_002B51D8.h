@@ -5,6 +5,15 @@
 
 class cFE3DWList : public cFE3DMenu {
 public:
+    cFE3DWList(cFE3DState* state, cFE3DWidget* parent, int unknown150, int unknown154, int unknown158)
+        : cFE3DMenu(state, parent, unknown150, unknown154, unknown158),
+          Unknown190(2),
+          Unknown194(0),
+          Unknown198(0),
+          Unknown19C(0),
+          Unknown1A0(0)
+    {
+    }
     virtual ~cFE3DWList();
     virtual void destroyListNode();
     virtual void unknownSlot5();

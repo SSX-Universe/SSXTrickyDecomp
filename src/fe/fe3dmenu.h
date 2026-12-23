@@ -28,6 +28,7 @@ public:
 // the RTTI. Size 0x184 or more.
 class cFE3DMenu : public cFE3DWidget {
 public:
+    cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int unknown150, int unknown154, int unknown158);
     virtual ~cFE3DMenu();
     virtual void destroyListNode();
     virtual void unknownSlot5();
