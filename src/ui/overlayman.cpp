@@ -4790,7 +4790,7 @@ void cHiScoreRecordOverlay::func_001A88F8()
 
 INCLUDE_ASM("ui/overlayman", func_001B81B8__21cHiScoreRecordOverlay);
 #ifdef SKIP_ASM
-// 90.5%, see doc/problematic_functions.md
+// 96.5%, see doc/problematic_functions.md
 int cHiScoreRecordOverlay::func_001B81B8()
 {
     tHiScoreRecord* record = &D_0032ECA0[Unknown110];
@@ -4815,7 +4815,8 @@ int cHiScoreRecordOverlay::func_001B81B8()
             D_00343050->func_00232240(i);
             if (Unknown114) {
                 libc__strcpy_newlib_(Unknown064, entry->Unknown00);
-                func_0017CE38(Unknown070, appText(0x114), Unknown064);
+                const unsigned short* format = appText(0x114);
+                func_0017CE38(Unknown070, format, Unknown064);
             }
         } else {
             D_00338510[i] = kResultsColourNone;
