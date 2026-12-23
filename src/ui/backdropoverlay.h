@@ -16,6 +16,9 @@ void func_0014C098(cLessonMan* lessons, cScreenOverlay* overlay); // a cLessonMa
 // An overlay that slides and fades a picture in and out: the floats step by their speed each frame while the
 // flags of the matching bit are set. It also holds the texts of a small dialogue: two lines and three button prompts.
 // Size 0x348 (the overlays that have it as a virtual base allocate that much for it).
+extern float D_00338208; // the scale of the selected text of a list
+extern float D_0033820C; // its change per draw
+
 class cBackdropOverlay : public cScreenOverlay {
 public:
     cBackdropOverlay();
@@ -31,10 +34,12 @@ public:
     void func_001AA090(const unsigned short* line0, const unsigned short* line1, const unsigned short* prompt0,
                        const unsigned short* prompt1, const unsigned short* prompt2);
     void func_001AA268();
-    // Draws a column of texts: the pictures, the position, the scale, the texts and how many, the selected one (-1:
-    // none), a picture for it, and a flag per text.
-    void func_001AA630(int first, float x, float y, int arg, float scale, const unsigned short** texts, int count,
-                       int selected, int picture, int spacing, int centred, int* flags);
+    // Draws a column of texts under a title (either may be missing). align: 1 right, 4 centred, 2 above y, 8 centred
+    // on y. The selected text (-1: none) is drawn in yellow, with the picture (-1: none) beside it; a text whose flag
+    // is 0 is grey. With animate set the selected text grows and shrinks.
+    void func_001AA630(int align, float x, float y, const unsigned short* title, float scale,
+                       const unsigned short** texts, int count, int selected, int picture, int arg, int animate,
+                       int* flags);
     int func_001AAC08(int pad);
     void func_001A89B0(float value, int bits);
     void func_001A8AD8(float value, int bits);

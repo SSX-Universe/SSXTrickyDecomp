@@ -15,6 +15,8 @@
 #include "input/padcache.h"
 #include "math/vector.h"
 #include "ui/overlayman_callees.h"
+#include "fe/fe3dwidgets.h"
+#include "render/bxps2tex.h"
 #include "_Unknown/tu_00154688.h"
 
 // Size 0x438 without the backdrop. Overrides of cMCOverlayManager slots 2, 13, 15, 16, 17, 23, 26 and 47-53.
@@ -42,6 +44,7 @@ public:
     virtual void OnHighlightPrevFile();
     virtual void func_001D3A50();
     virtual void func_001D3A48();
+    void func_001B8658(const tARGB& colour, float x, float y, float width, float height); // draws a rectangle
     bool func_001BFDE8() { return Unknown430 == 2; }
     void func_001BFDF8(int value) { Unknown434 = value; }
 

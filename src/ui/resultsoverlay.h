@@ -131,7 +131,7 @@ public:
     /* 0x1A8 */ int Unknown1A8;
     /* 0x1AC */ int Unknown1AC;
     /* 0x1B0 */ int Unknown1B0[4];
-    /* 0x1C0 */ int Unknown1C0[4];
+    /* 0x1C0 */ const char* Unknown1C0[4]; // the name to show for the slot
     /* 0x1D0 */ int Unknown1D0[10]; // the picture of each kind
     /* 0x1F8 */ int Unknown1F8[28]; // the picture of each line, -1 for none
 };
@@ -236,9 +236,20 @@ public:
     void func_001B1BA8();
 
     /* 0x00 */ // pointers to the virtual bases cResultsOverlay and cSaveOverlay
-    /* 0x08 */ char Unknown08[0x14];
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int Unknown10; // the number of lines the menu has once it can be used
+    /* 0x14 */ char Unknown14[8];
     /* 0x1C */ int Unknown1C;
-    /* 0x20 */ unsigned short Unknown20[0x76];
+    /* 0x20 */ unsigned short Unknown20[0x50];
+    /* 0xC0 */ int UnknownC0;
+    /* 0xC4 */ int UnknownC4;
+    /* 0xC8 */ int UnknownC8;
+    /* 0xCC */ int UnknownCC;
+    /* 0xD0 */ int UnknownD0[4];
+    /* 0xE0 */ char UnknownE0[8];
+    /* 0xE8 */ int UnknownE8;
+    /* 0xEC */ char UnknownEC[0x20];
 };
 
 #endif /* UI_RESULTSOVERLAY_H */

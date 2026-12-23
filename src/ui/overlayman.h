@@ -154,9 +154,12 @@ public:
 class tPopFinishEntry {
 public:
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ char Unknown0C[0x2C];
+    /* 0x04 */ int Unknown04; // frames until the entry fills in its text
+    /* 0x08 */ int Unknown08; // it is waiting to
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int Unknown10; // the picture, -1 for none
+    /* 0x14 */ char Unknown14[2]; // the place as a character
+    /* 0x16 */ unsigned short Unknown16[0x11];
     /* 0x38 */ int Unknown38;
 };
 

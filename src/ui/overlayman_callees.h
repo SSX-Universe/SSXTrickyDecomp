@@ -16,8 +16,11 @@ class cAIUnknown730;
 
 extern float D_00337FF8;
 
-int func_0016B650(tAIUnknownTable* table, int course); // the text id of a course
-void func_00180A10(cAIUnknown730* game);
+int func_0016BB58(int value); // at most 3
+int func_0016BAA8(int score, int course); // 0 to 2: gold, silver or bronze for a score; 3: none
+int func_0016B9A0(int index); // entries of three tables, -1 when out of range
+int func_0016B9C8(int index);
+int func_0016B9F0(int index);
 
 int func_0017F158(cAIUnknown730* game);
 // Draws a text at (x, y) scaled; the font is the application's object at 0x5C (an int in cApplication).
@@ -28,6 +31,14 @@ class t4Vector;
 int func_0019DC78(tFE3DFont* font, const unsigned short* text, t4Vector* extent, float scale); // the width of a text
 int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale); // the same for a plain string
 void func_0019D568(int font, const unsigned short* text, float scale, float x, float y);
+// Text drawing at (x, y) in one of three alignments; the wide versions take 16-bit strings.
+void func_0019D868(tFE3DFont* font, const unsigned short* text, float scale, float x, float y);
+void func_0019D800(tFE3DFont* font, const char* text, float scale, float x, float y);
+void func_0019D6E0(tFE3DFont* font, const char* text, float scale, float x, float y);
+void func_0019D3F0(tFE3DFont* font, const char* format, float scale, float x, float y, ...);
+void func_0019D0C0(tFE3DFont* font, const unsigned short* text, float x, float y, float scale);
+void func_0019CF70(tFE3DFont* font, const char* text, float x, float y, float scale);
+void func_0019B108(const tARGB* colour, float x, float y, float width, float height); // fills a rectangle; reads a depth after the colour
 float func_00250D60(float angle); // a sine or cosine (range reduction by 1/pi)
 
 const unsigned short* func_002C5160(cUnknownTextTable* table, int id); // the text of a string id
