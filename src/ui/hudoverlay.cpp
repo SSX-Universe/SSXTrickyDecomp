@@ -448,15 +448,15 @@ template <class T> inline T approach(T target, T value, T step)
 }
 
 // Descriptive name.
-inline float clampToUnit(float value)
+inline float clamp(float value, float low, float high)
 {
-    return value < 0.0f ? 0.0f : value > 1.0f ? 1.0f : value;
+    return value < low ? low : value > high ? high : value;
 }
 #endif
 
 INCLUDE_ASM("ui/hudoverlay", func_001A88F8__11cHUDOverlay);
 #ifdef SKIP_ASM
-// 88.9%, see doc/problematic_functions.md
+// 97.6%, see doc/problematic_functions.md
 void cHUDOverlay::func_001A88F8()
 {
     func_001A1EB0();
@@ -476,7 +476,8 @@ void cHUDOverlay::func_001A88F8()
         int last = EA::Math::floatToInt(Unknown614);
         int time = EA::Math::floatToInt(D_00337C58->Unknown730->Unknown1C->Unknown08);
         if (time >= 1 && time <= 10 && time == last - 1) {
-            for (int i = 0; i < 4; i++) {
+            int i = 0;
+            do {
                 cBoarder* boarder = reinterpret_cast<cBoarder*>((&D_00337C58->Unknown730->Views[i])->Unknown14);
                 if (boarder && boarder->Unknown418 < 0) {
                     if (time == 10) {
@@ -485,7 +486,8 @@ void cHUDOverlay::func_001A88F8()
                     D_00343050->func_00216930();
                     break;
                 }
-            }
+                i++;
+            } while (i < 4);
         }
         break;
     }
@@ -495,10 +497,11 @@ void cHUDOverlay::func_001A88F8()
         cBoarder* boarder = reinterpret_cast<cBoarder*>((&D_00337C58->Unknown730->Views[i])->Unknown14);
         if (boarder) {
             tHUDRider* rider = &Riders[i];
+            int state = boarder->Unknown428;
+            rider->Unknown09C = (rider->Unknown09C + 1) % 54;
             rider->Unknown0A0 = 0;
             rider->Unknown0A4 = false;
-            rider->Unknown09C = (rider->Unknown09C + 1) % 54;
-            if (boarder->Unknown428 == 0x13 || boarder->Unknown290 == 0) {
+            if (state == 0x13 || boarder->Unknown290 == 0) {
                 if (rider->Unknown09C >= 0x13) {
                     rider->Unknown0A0 = 1;
                 }
@@ -542,7 +545,7 @@ void cHUDOverlay::func_001A88F8()
                     rider->Unknown00C[j].Unknown4 = 0;
                     part = (second + first) / (1.0f / 14.0f);
                 }
-                part = clampToUnit(part);
+                part = clamp(part, 0.0f, 1.0f);
                 rider->Unknown00C[j].Unknown0 = part * D_00338008[j].Unknown04 + (1.0f - part) * D_00338008[j].Unknown00;
                 first -= 1.0f / 14.0f;
             }
@@ -550,12 +553,9 @@ void cHUDOverlay::func_001A88F8()
             rider->Unknown088 = 0.0f;
             for (int j = 0; j < 12; j++) {
                 const tRiderScoreEvent& event = score.Events[j];
-                switch (event.Type) {
-                case 2:
-                case 3:
+                if (event.getType() == 2 || event.getType() == 3) {
                     rider->Unknown084 = func_001A68F8(event.Time / event.Duration, 1.4f) + 1.0f;
                     rider->Unknown088 = event.Time / event.Duration;
-                    break;
                 }
             }
             if (rider->Unknown090 > 0.0f) {

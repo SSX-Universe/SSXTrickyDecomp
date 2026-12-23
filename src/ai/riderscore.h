@@ -35,6 +35,7 @@ public:
 // descriptive name
 struct tRiderScoreEvent {
     tRiderScoreEvent() { Type = 0; }
+    int getType() const { return Type; } // descriptive name; as a plain member the HUD's two tests of it are merged
 
     /* 0x00 */ int Type;
     /* 0x04 */ char Unknown04[4];
