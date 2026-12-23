@@ -33,6 +33,13 @@ void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the 
 #endif
 
 #ifdef SKIP_ASM
+// The translation of a transform. Descriptive name.
+static inline t4Vector getMatrixPosition(const t4Matrix& m)
+{
+    t4Vector position = m.Rows[3];
+    return position;
+}
+
 // Descriptive name: the texture a flip starts at, the one the script names or a random one from first up.
 static inline int startTexture(int id, float first)
 {
@@ -59,10 +66,12 @@ INCLUDE_ASM("object/railmannode", func_0013E140);
 
 INCLUDE_ASM("object/railmannode", func_0013E6A0__11cRollerNode);
 #ifdef SKIP_ASM
+// 94.1%, see doc/problematic_functions.md
+// The pose of the instance: the body's, moved back by the offset of its centre (SSX 3's getBodyPose).
 tPose cRollerNode::func_0013E6A0()
 {
-    tPose pose(Pos, Q);
-    func_001108D0(pose.P, -1.0f * t4Vector(pose.Q.xform(*reinterpret_cast<const t3Vector*>(&StateUnknown70)), 0.0f));
+    tPose pose = Pose;
+    func_001108D0(pose.P, -pose.Q.xform(StateUnknown70));
     return pose;
 }
 #endif
@@ -148,16 +157,12 @@ void cRollerNode::func_0017DF00()
         if (D_00337C58->Unknown724->func_001E1B10(Unknown2A0, Unknown2B0) == 1) {
             return;
         }
-        t4Matrix matrix;
-        {
-            tPose pose = func_0013E6A0();
-            matrix = pose.func_00250428();
-        }
         tLightMats lights;
+        t4Matrix matrix = func_0013E6A0().func_00250428();
         t4Vector ambient;
-        t4Vector position = getMatrixPosition(matrix);
         t4Vector colours[3];
         t4Vector directions[3];
+        t4Vector position = getMatrixPosition(matrix);
         func_0025A160(&D_00346488, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
                       reinterpret_cast<tBoarderRenderVector*>(colours),
                       reinterpret_cast<tBoarderRenderVector*>(directions));
@@ -495,8 +500,8 @@ cBoostNode::~cBoostNode()
 
 INCLUDE_ASM("object/railmannode", update__10cBoostNode);
 #ifdef SKIP_ASM
-// Type 1 stays for good; the others work while their time runs out, then once more, and expire when no rider
-// touches them.
+// Type 0 stays for good. The others work while their time runs out (type 1 from the start) and expire on a tick
+// when it has run out and no rider touches them.
 void cBoostNode::update()
 {
     bool alive;
@@ -2465,6 +2470,7 @@ void cMeshAnimNode::init()
 
 INCLUDE_ASM("object/railmannode", update__13cMeshAnimNode);
 #ifdef SKIP_ASM
+// 98.1%, see doc/problematic_functions.md
 // Counts the life down (expiring at zero), then spins each mesh about its axis and lets it fall.
 void cMeshAnimNode::update()
 {
@@ -2506,6 +2512,7 @@ void cMeshAnimNode::loseFocus()
 
 INCLUDE_ASM("object/railmannode", func_0017DF00__13cMeshAnimNode);
 #ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
 // Draws each mesh at its own place and rotation, lit by the course's lights unless the model has its own.
 void cMeshAnimNode::func_0017DF00()
 {

@@ -96,7 +96,6 @@ public:
     static cRailManNode* ActiveNode;
 };
 
-// A cracked node's saved state, written to the replay as one block. Size 0x14.
 // What hits a node (SSX 3's, with the PSP names).
 struct tCollideInfo {
     /* 0x00 */ t4Vector Pos;
@@ -105,6 +104,7 @@ struct tCollideInfo {
     /* 0x30 */ float Vel;
 };
 
+// A cracked node's saved state, written to the replay as one block. Size 0x14.
 class cCrackedNodeState {
 public:
     /* 0x00 */ int StateSize; // 0x14 when written
@@ -257,10 +257,10 @@ public:
 // vtables name (cZBoostNode and the others derive from cControllerNode, the tube-end and random boost nodes from
 // cBoostNode, cUVScrollTexFlipNode from cUVScrollNode). Only what decompiled code uses is declared.
 
-// A node that rolls an instance (RTTI: cRollerNodeState, cControllerNode; SSX 3's cRollerModifier is the nearest
-// class). Only what decompiled code uses is declared.
 t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // a += b, out of line
 t3Vector func_00102F80(const t3Vector& v, float scale);
+
+inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; } // SSX 3's
 
 // A quaternion, real part first (PSP name; tBoarderQuaternion in ai/boarderhandler.h is the same thing).
 struct tquat {
@@ -274,7 +274,9 @@ struct tquat {
     }
     tquat& operator=(const tquat& q)
     {
-        V = q.V;
+        V.Vector.X = q.V.Vector.X;
+        V.Vector.Y = q.V.Vector.Y;
+        V.Vector.Z = q.V.Vector.Z;
         W = q.W;
         return *this;
     }
@@ -301,6 +303,8 @@ struct tquat {
         t3Vector cross2 = V % cross;
         return v + func_00102F80(cross, W + W) + func_00102F80(cross2, 2.0f);
     }
+    // The same with w = 0 (SSX 3's).
+    t4Vector xform(const t4Vector& v) const { return t4Vector(xform(reinterpret_cast<const t3Vector&>(v)), 0.0f); }
     // The rotation as a matrix, moved to offset (SSX 3's tquat::matrix and tPose::matrix).
     void matrix(t4Matrix& m, const t4Vector& offset) const
     {
@@ -361,14 +365,14 @@ struct tPose {
     /* 0x10 */ tquat Q;
 };
 
-// A rigid body's saved state (RTTI name). Size 0x90.
+// A rigid body's saved state (RTTI name). Size 0x90. Pose is SSX 3's name; Vel and AngVel are
+// descriptive names for SSX 3's V and W.
 class cRigidBodyState {
 public:
     /* 0x00 */ int StateSize; // 0x90 when written
     /* 0x04 */ int StateMarker; // 0xDEADBF17 when written
     /* 0x08 */ char BodyUnknown08[0x28];
-    /* 0x30 */ t4Vector Pos;
-    /* 0x40 */ tquat Q;
+    /* 0x30 */ tPose Pose;
     /* 0x50 */ t4Vector BodyUnknown50; // the velocity times the mass
     /* 0x60 */ t4Vector BodyUnknown60; // the angular velocity times the inertia
     /* 0x70 */ t4Vector Vel;
@@ -399,6 +403,8 @@ public:
     /* 0x84 */ char StateUnknown84[0xC];
 };
 
+// A node that rolls an instance (RTTI: cRollerNodeState, cControllerNode; SSX 3's cRollerModifier is the nearest
+// class). Only what decompiled code uses is declared.
 class cRollerNode : public cControllerNode, public cRigidBody, public cRollerNodeState {
 public:
     cRollerNode(const int bucket, cBxReplayFrame* data);
@@ -536,7 +542,7 @@ public:
     /* 0x04 */ int StateMarker; // 0xDEADBF0D when written
     /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector StateUnknown10;
-    /* 0x20 */ float StateMaxSpeed;
+    /* 0x20 */ float StateMaxSpeed; // SSX 3's MaxSpeed and Drag (cBoostNode)
     /* 0x24 */ float StateDrag;
     /* 0x28 */ short StateUnknown28[6]; // Unknown114 of each rider when the node was made
     /* 0x34 */ short StateUnknown34[6]; // one for each rider
@@ -633,7 +639,7 @@ public:
     /* 0x04 */ int StateMarker; // 0xDEADBF26 when written
     /* 0x08 */ char StateUnknown08[8];
     /* 0x10 */ t4Vector StateUnknown10;
-    /* 0x20 */ float StateMaxSpeed;
+    /* 0x20 */ float StateMaxSpeed; // SSX 3's MaxSpeed and Drag (cBoostNode)
     /* 0x24 */ float StateDrag;
     /* 0x28 */ char StateUnknown28[4];
     /* 0x2C */ float StateUnknown2C;
