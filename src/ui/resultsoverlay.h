@@ -184,6 +184,7 @@ struct tHiScoreRecord {
 };
 extern tHiScoreRecord D_0032ECA0[];
 
+extern float D_00338214; // a counter from 0 to 30 for the animation of func_001A91C8
 extern float D_00338218; // the width of a character's cell
 extern float D_0033821C; // its height
 extern float D_00338224; // the y of the first row

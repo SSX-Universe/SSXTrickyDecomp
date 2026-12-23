@@ -28,6 +28,7 @@ public:
     bool func_001BFF68() const { return Unknown328[0] != 0; }
 
     void func_001A8FA0(float x, float y, float time, float unknown);
+    void func_001A91C8(float x, float y, float a, float b, float time);
     void func_001A9928(const unsigned short* text, int value, float y);
     void func_001A9BB8(float value, int bits);
     void func_001A9F80(float x, float y, float width, float height, int flags);

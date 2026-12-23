@@ -69,6 +69,77 @@ void func_001A6C90(int time, unsigned short* out)
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001A6D38__FPCcffffRC5tARGBi);
+#ifdef SKIP_ASM
+// Draws a text in lines of at most width, broken at the spaces and centred on x. Flag 1: a text that fits in one
+// line is centred too; flag 2: y is the bottom of the text.
+void func_001A6D38(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags)
+{
+    tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
+    D_00337FE8.func_0014EEE8(colour);
+    float textWidth = func_0019DA30(font, text, 0, scale);
+    if (textWidth <= width) {
+        if (flags & 1) {
+            x -= textWidth * 0.5f;
+        }
+        func_0019D3F0(font, text, scale, x, y);
+        return;
+    }
+    char* ends[12];
+    char buffer[112];
+    libc__strcpy_newlib_(buffer, text);
+    char* current = buffer;
+    char* line = buffer;
+    char* space = buffer;
+    char** end = ends;
+    float height = 0.0f;
+    float lineHeight = reinterpret_cast<tOverlayTarget*>(font)->Unknown0C * scale + 4.0f;
+    while (true) {
+        while (true) {
+            if (*current == ' ' || *current == 0) {
+                break;
+            }
+            current++;
+        }
+        float lineWidth;
+        if (*current == 0) {
+            lineWidth = func_0019DA30(font, line, 0, scale);
+        } else {
+            *current = 0;
+            lineWidth = func_0019DA30(font, line, 0, scale);
+            *current = ' ';
+        }
+        if (lineWidth > width) {
+            height += lineHeight;
+            *end = space;
+            line = space + 1;
+            end++;
+        }
+        if (*current == 0) {
+            *end = current;
+            if (flags & 2) {
+                y -= height;
+            }
+            break;
+        }
+        space = current;
+        current++;
+    }
+    line = buffer;
+    end = ends;
+    while (true) {
+        **end = 0;
+        float lineWidth = func_0019DA30(font, line, 0, scale);
+        func_0019D3F0(font, line, scale, x - lineWidth * 0.5f, y);
+        if (*end == current) {
+            break;
+        }
+        **end = ' ';
+        y += lineHeight;
+        line = *end + 1;
+        end++;
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", __11cOverlayMani);
 
@@ -401,6 +472,78 @@ void func_001A82E0()
 }
 
 INCLUDE_ASM("ui/overlayman", func_001A82E8__FP14cScreenOverlayiiffff);
+#ifdef SKIP_ASM
+// Draws a number and returns its width. Flags: 8 right-aligned, 4 above y, 0x20 centred on x, 0x40 centred on y;
+// 0x80 draws the digits one by one in cells of the same width, each falling from its own height (drop 0: in place).
+float func_001A82E8(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop)
+{
+    float width = 0.0f;
+    float height = 0.0f;
+    float digitWidth = 0.0f;
+    int count = 0;
+    int digits[12];
+    int extent[4]; // func_0019DA30 writes ints: the width and the height are the third and the fourth
+    char text[16];
+    char number[16];
+    extent[2] = 0;
+    extent[3] = 0;
+    if (flags & 0x80) {
+        do {
+            int digit = value % 10;
+            value /= 10;
+            sprintf(text, "%d", digit);
+            func_0019DA30(reinterpret_cast<tFE3DFont*>(overlay->Unknown08), text, reinterpret_cast<t4Vector*>(extent), scale);
+            if (digitWidth < extent[2]) {
+                digitWidth = extent[2];
+            }
+            if (height < extent[3]) {
+                height = extent[3];
+            }
+            digits[count] = digit;
+            count++;
+        } while (value > 0);
+        width = count * digitWidth;
+    } else {
+        sprintf(number, "%d", value);
+        func_0019DA30(reinterpret_cast<tFE3DFont*>(overlay->Unknown08), number, reinterpret_cast<t4Vector*>(extent), scale);
+        width = extent[2];
+        height = extent[3];
+    }
+    if (flags & 0x60) {
+        if (flags & 0x20) {
+            x -= width * 0.5f;
+        }
+        if (flags & 0x40) {
+            y -= height * 0.5f;
+        }
+    } else {
+        if (flags & 8) {
+            x -= width;
+        }
+        if (flags & 4) {
+            y -= height;
+        }
+    }
+    if (flags & 0x80) {
+        for (int i = 0; i < count; i++) {
+            int digit = digits[count - i - 1];
+            float distance = (i ^ digit) + 2.0f;
+            if (distance > 4.0f) {
+                distance *= 0.5f;
+            }
+            float top = y + distance * 200.0f * drop;
+            sprintf(text, "%d", digit);
+            float textWidth = func_0019DA30(reinterpret_cast<tFE3DFont*>(overlay->Unknown08), text, 0, scale);
+            func_0019D3F0(reinterpret_cast<tFE3DFont*>(overlay->Unknown08), text, scale, x + (digitWidth - textWidth) * 0.5f, top);
+            x += digitWidth;
+        }
+    } else {
+        sprintf(text, "%d", value);
+        func_0019D3F0(reinterpret_cast<tFE3DFont*>(overlay->Unknown08), text, scale, x, y);
+    }
+    return width;
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001A8628__14cScreenOverlay);
 #ifdef SKIP_ASM
@@ -798,7 +941,82 @@ void cBackdropOverlay::func_001A8FA0(float x, float y, float time, float unknown
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", func_001A91C8);
+INCLUDE_ASM("ui/overlayman", func_001A91C8__16cBackdropOverlayfffff);
+#ifdef SKIP_ASM
+// Draws a percentage bar for a change from one value to another, with the new value and a word for it.
+void cBackdropOverlay::func_001A91C8(float x, float y, float from, float to, float time)
+{
+    float difference = to - from;
+    tARGB base(1.0f, 0.0f, 0.0f, 0.8f);
+    tARGB more(1.0f, 0.7f, 0.1f, 0.1f);
+    tARGB less(1.0f, 0.1f, 0.7f, 0.1f);
+    int layer = D_00337C58->Unknown724->func_001E9448();
+    D_00337C58->Unknown724->SetTexture(-1, 0);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+    D_00337C58->Unknown724->func_001E9458(0x10);
+    D_00337FE8.func_0019B108(x, y, 70.0f, 13.0f);
+    D_00337FE8.func_0014EEE8(base);
+    float width;
+    if (difference >= 0.0f) {
+        width = from * 70.0f / 100.0f;
+    } else {
+        width = to * 70.0f / 100.0f;
+    }
+    D_00337C58->Unknown724->func_001E9458(0x11);
+    D_00337FE8.func_0019B108(x, y, width, 13.0f);
+    if (difference >= 0.0f) {
+        D_00337FE8.func_0014EEE8(more);
+    } else {
+        D_00337FE8.func_0014EEE8(less);
+    }
+    D_00337FE8.func_0019B108(x + width, y, difference * 70.0f / 100.0f, 13.0f);
+    if (D_0032B390.func_00164288() == 1) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        char text[16];
+        if (difference > 0.0f) {
+            sprintf(text, "+%2.f", difference);
+        } else if (difference < 0.0f) {
+            sprintf(text, "-%2.f", difference);
+        } else {
+            sprintf(text, "", difference);
+        }
+        libc__strcat(text, " =");
+        func_0019D800(reinterpret_cast<tFE3DFont*>(Unknown04), text, 0.65f, x + 70.0f + 80.0f, y);
+    }
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    char text[16];
+    sprintf(text, "%2.f", to);
+    libc__strcat(text, "%%");
+    if (D_0032B390.func_00164288() == 1) {
+        func_0019D3F0(reinterpret_cast<tFE3DFont*>(Unknown04), text, 0.65f, x + 70.0f + 85.0f, y);
+    } else {
+        func_0019D3F0(reinterpret_cast<tFE3DFont*>(Unknown04), text, 0.65f, x + 70.0f + 7.0f, y);
+    }
+    if (to <= 20.0f) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.1f, 1.0f, 0.1f));
+        func_0019D770(Unknown04, func_002C5160(4), 0.65f, x + 35.0f, y - 13.0f);
+    } else if (to <= 60.0f) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        func_0019D770(Unknown04, func_002C5160(0xDDF), 0.65f, x + 35.0f, y - 13.0f);
+    } else if (to <= 80.0f) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
+        func_0019D770(Unknown04, func_002C5160(0xDDF), 0.65f, x + 35.0f, y - 13.0f);
+    } else {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.9f, 0.1f, 0.1f));
+        func_0019D770(Unknown04, func_002C5160(8), 0.65f, x + 35.0f, y - 13.0f);
+    }
+    if (D_0032B390.func_00164288() == 1) {
+        if (difference < 0.0f) {
+            D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 1.0f, 0.0f));
+            func_001C0068(0x2B, x - 20.0f - time, y, 0, 0.6f, 0.6f);
+        } else if (difference > 0.0f) {
+            D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+            func_001C0068(0x2C, x + 70.0f + 6.0f + time, y, 0, 0.6f, 0.6f);
+        }
+    }
+    D_00337C58->Unknown724->func_001E9458(layer);
+}
+#endif
 
 void func_001A9920()
 {
@@ -1556,6 +1774,66 @@ void cPauseMenuOverlay::func_001AC678()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001AC7E0__17cPauseMenuOverlay);
+#ifdef SKIP_ASM
+void cPauseMenuOverlay::func_001AC7E0()
+{
+    tPauseMenuPage* page = &Unknown438[0];
+    const unsigned short* texts[12];
+    int enabled[12];
+    for (int i = 0; i < page->Unknown018; i++) {
+        enabled[i] = 1;
+        texts[i] = page->Entries[i].Unknown14;
+    }
+    D_00337C58->Unknown724->func_001E9458(0x10);
+    float top = (480.0f - Unknown2C) * 0.5f;
+    if (Unknown7F0) {
+        int id = D_00337C58->Unknown730->Unknown38->Unknown0C;
+        tAIUnknownSlotInfo* info = reinterpret_cast<tAIUnknownSlotInfo*>(D_0032B390.func_00163F18(id));
+        int level = info->func_00164060();
+        if (level == 6) {
+            level = 5;
+        }
+        int rider = D_0032B390.func_00164330(id);
+        func_001AA630(8, 233.0f, top + 95.0f, 0, 0.92f, texts, page->Unknown018, page->Unknown014, -1, 1, 0, enabled);
+        func_001A9928(page->Unknown10C, 0x10, top + -8.0f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        func_0019D3F0(reinterpret_cast<tFE3DFont*>(Unknown08), D_00331EA8[rider].Unknown04, 0.9f, 40.0f, 242.0f);
+        unsigned short title[16];
+        func_0017CE38(title, func_002C5160(0xE64), level + 1);
+        func_0019D770(Unknown08, title, 0.9f, 320.0f, 242.0f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        unsigned short number[32];
+        func_0017CE38(number, func_002C5160(0xEA7), Unknown7F4 + 1);
+        func_0019D770(Unknown08, number, 0.76f, 550.0f, 245.0f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        char name[0x100];
+        func_001551C0(name, func_00154638(rider, Unknown7F4));
+        if (static_cast<unsigned int>(func_002FD260(name)) < 50) {
+            func_0019D6E0(reinterpret_cast<tFE3DFont*>(Unknown04), name, 0.8f, 320.0f, 273.0f);
+        } else {
+            func_0019D6E0(reinterpret_cast<tFE3DFont*>(Unknown04), name, 0.696f, 320.0f, 275.0f);
+        }
+        cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->func_001148E8(id);
+        cGameTrickInfo* trick = &Unknown7F8;
+        trick->func_00154688(player->Unknown870, rider, Unknown7F4);
+        trick->func_00154B18(player->Unknown870, 320.0f, 303.0f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        if (func_00164110(level) < Unknown7F4) {
+            func_001C0068(0x2B, 30.0f, 282.0f, 0, 1.0f, 1.0f);
+        }
+        if (Unknown7F4 < func_00164110(level + 1) - 1) {
+            func_001C0068(0x2C, 598.0f, 282.0f, 0, 1.0f, 1.0f);
+        }
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.9804f, 0.7843f, 0.1686f));
+        if (info->func_00164258(Unknown7F4)) {
+            func_0019D770(Unknown04, func_002C5160(0xC93), 0.8f, 320.0f, 330.0f);
+        }
+    } else {
+        func_001AA630(8, 233.0f, 240.0f, 0, 0.92f, texts, page->Unknown018, page->Unknown014, 0x74, 1, 1, enabled);
+        func_001A9928(page->Unknown10C, 0x10, top + -8.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001ACE00__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
@@ -1912,8 +2190,7 @@ void cPopFinishOverlay::func_001A88F8()
                     int score = boarder->Unknown5820.UnknownF0;
                     if (!(static_cast<float>(boarder->Unknown418) <= 0.0f)) {
                         func_0017CE70(Entries[i].Unknown16, "%d", score);
-                        tAIUnknownTable* table = &D_0032B390;
-                        const tAIUnknownRoster* roster = &table->Roster;
+                        const tAIUnknownRoster* roster = D_0032B390.getRoster();
                         if (roster->Count < 2) {
                             switch (func_0016BAA8(score, roster->Unknown31C)) {
                             case 0:
@@ -2461,8 +2738,7 @@ INCLUDE_ASM("ui/overlayman", func_001B0BB8__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
 void cRaceResultsOverlay::func_001B0BB8()
 {
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     cResultsOverlay::Unknown44 = 0;
     UnknownC8 = 1;
     Unknown14 = 363.0f;
@@ -2715,9 +2991,8 @@ void cRaceResultsOverlay::func_001B1BA8()
     const unsigned short* worse = func_002C5160(0x246);
     const unsigned short* best = func_002C5160(0x247);
     const unsigned short* none = func_002C5160(0x249);
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
-    int place = table->func_00163E28(roster->Unknown320, roster->Unknown31C);
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    int place = D_0032B390.func_00163E28(roster->Unknown320, roster->Unknown31C);
     if (place == 3) {
         func_0017CC80(Unknown20, none);
     } else if (place < Unknown1C) {
@@ -2843,6 +3118,138 @@ void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, int align, float x
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__19cRaceResultsOverlay);
+#ifdef SKIP_ASM
+void cRaceResultsOverlay::func_001C0058()
+{
+    if (cBackdropOverlay::Unknown328[0]) {
+        return;
+    }
+    if (Unknown430 == 2) {
+        func_001CF628();
+        return;
+    }
+    cResultsOverlay::func_001C0058();
+    tAIUnknownTable* table = &D_0032B390;
+    tAIUnknownStats* results = &table->Unknown3264[0];
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    D_00337FE8.Colour.A *= cBackdropOverlay::Unknown70;
+    if (UnknownC8) {
+        if (table->Roster.Count == 1) {
+            func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), D_0032B390.Roster.Entries[table->func_00166598(0)].Unknown04, 0.7f, 226.0f, 122.0f);
+            func_001B2158(&D_003382D0[0], 0, 191.0f, 293.0f, 322.0f, 90.0f);
+        } else {
+            func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), D_0032B390.Roster.Entries[table->func_00166598(0)].Unknown04, 0.64f, 78.0f, 122.0f);
+            func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), D_0032B390.Roster.Entries[table->func_00166598(1)].Unknown04, 0.64f, 363.0f, 122.0f);
+            func_001B2158(&D_003382D0[0], 2, 108.0f, 273.0f, 165.0f, 90.0f);
+            func_001B2158(&D_003382D0[1], 0, 303.0f, 273.0f, 165.0f, 90.0f);
+        }
+    }
+    if (D_0032B390.Roster.Unknown320 == 1) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        D_00337FE8.Colour.A *= cBackdropOverlay::Unknown70;
+        if (D_0032B390.Roster.Count == 1) {
+            func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Unknown04, 0.7f, 192.0f, 122.0f);
+        } else {
+            func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Unknown04, 0.7f, 70.0f, 122.0f);
+            func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), D_0032B390.Roster.Entries[D_0032B390.func_00166598(1)].Unknown04, 0.7f, 330.0f, 122.0f);
+        }
+    }
+    if (D_0032B390.Roster.Unknown320 == 4 || D_0032B390.Roster.Unknown320 == 2) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        D_00337FE8.Colour.A *= cBackdropOverlay::Unknown70;
+        if (D_0032B390.func_00164288() == 2) {
+            func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xE5C), 0.65f, D_00338598[2] + 35.0f, D_00338550[0] - 45.0f);
+            unsigned short text[16];
+            func_0017CE38(text, func_002C5160(0xDDE), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Unknown04);
+            func_0019D568(cScreenOverlay::Unknown04, text, 0.6f, D_00338598[2], D_00338550[0] - 23.0f);
+            func_0017CE38(text, func_002C5160(0xDDE), D_0032B390.Roster.Entries[D_0032B390.func_00166598(1)].Unknown04);
+            func_0019D568(cScreenOverlay::Unknown04, text, 0.6f, D_00338598[3], D_00338550[0] - 23.0f);
+        }
+        D_00338214 += 1.0f;
+        if (D_00338214 > 30.0f) {
+            D_00338214 = 0.0f;
+        }
+        float time = D_00338214 / 2.5f;
+        for (int i = 0; i < cResultsOverlay::Unknown04; i++) {
+            int entry = results->Unknown00[i];
+            if (D_0032B390.Roster.Entries[entry].Unknown65 == -1) {
+                func_001A91C8(D_00338598[2], D_00338550[i] + 3.0f, results->Unknown30[entry].UnknownA4[0], results->Unknown30[entry].UnknownAC[0], time);
+                if (D_0032B390.func_00164288() == 2) {
+                    func_001A91C8(D_00338598[3], D_00338550[i] + 3.0f, results->Unknown30[entry].UnknownA4[1], results->Unknown30[entry].UnknownAC[1], time);
+                }
+                D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            } else {
+                D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+            }
+            D_00337FE8.Colour.A *= cBackdropOverlay::Unknown70;
+        }
+    }
+    if (D_0032B390.Roster.Unknown320 == 7) {
+        int i = 0;
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        D_00337FE8.Colour.A *= cBackdropOverlay::Unknown70;
+        func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xE5D), 0.76f, 40.0f, 175.0f);
+        func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xEAE), 0.76f, 200.0f, 175.0f);
+        func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xE61), 0.76f, 320.0f, 175.0f);
+        func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xE9B), 0.76f, 430.0f, 175.0f);
+        int differences[2] = { -1, -1 };
+        for (; i < D_0032B390.func_00164288(); i++) {
+            D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            D_00337FE8.Colour.A *= cBackdropOverlay::Unknown70;
+            float y = i * 25.0f + 200.0f;
+            int entry = D_0032B390.Unknown3264[0].Unknown00[i];
+            func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), D_0032B390.Roster.Entries[entry].Unknown04, 0.92f, 40.0f, y);
+            func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), D_00331EA8[D_0032B390.Roster.Entries[entry].Unknown38].Unknown04, 0.92f, 200.0f, y);
+            unsigned short text[24];
+            int time = D_0032B390.Unknown3264[0].Unknown18[entry];
+            func_001A6C90(time, text);
+            func_0019D568(cScreenOverlay::Unknown04, text, 0.92f, 320.0f, y);
+            differences[i] = time - D_0032B390.Roster.Unknown32C;
+            if (differences[i] < 0) {
+                D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 1.0f, 0.0f));
+            } else {
+                D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+            }
+            D_00337FE8.Colour.A *= cBackdropOverlay::Unknown70;
+            unsigned short difference[16];
+            func_001A6C90(differences[i], difference);
+            func_0019D568(cScreenOverlay::Unknown04, difference, 0.92f, 430.0f, i * 25.0f + 200.0f);
+        }
+        cUnknown195FF0 message;
+        message.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04));
+        message.func_00195EE8();
+        message.func_001961F0(0.8f, 0.8f);
+        message.Unknown3C = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
+        message.Unknown38 = cBackdropOverlay::Unknown70;
+        message.func_00196070(115.0f, 300.0f, 340.0f, 60.0f);
+        if (differences[0] < 0 || (D_0032B390.func_00164288() == 2 && differences[1] < 0)) {
+            message.func_00196088(func_002C5160(0xC76));
+            message.func_00196218(0);
+            message.func_001957D8(-1, 0);
+        } else {
+            message.func_00196088(func_002C5160(0xC77));
+            message.func_00196218(0);
+            message.func_001957D8(-1, 0);
+        }
+    }
+    if (Unknown20[0]) {
+        cUnknown195FF0 message;
+        message.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04));
+        message.func_00195EE8();
+        message.Unknown3C = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
+        message.Unknown38 = cBackdropOverlay::Unknown70;
+        message.func_001961F0(0.8f, 0.8f);
+        if (UnknownC4 || UnknownC8) {
+            message.func_00196070(70.0f, 375.0f, 340.0f, 60.0f);
+        } else {
+            message.func_00196070(70.0f, 360.0f, 340.0f, 60.0f);
+        }
+        message.func_00196088(Unknown20);
+        message.func_00196218(0);
+        message.func_001957D8(-1, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
@@ -3006,8 +3413,7 @@ void cViewHiScoresOverlay::func_001C0050(int arg)
     for (int i = 0; i < 8; i++) {
         D_003384F0[i] = -1;
     }
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 != 7) {
         func_001BFAB0(0, func_002C5160(0xE5F));
         func_001BFAB0(1, func_002C5160(0xE5D));
@@ -3160,8 +3566,7 @@ void cNextRaceOverlay::func_001B4250()
         Unknown08 = 3;
     }
     Unknown054[0] = 0;
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 == 2 || roster->Unknown320 == 9) {
         func_001BFB10(func_002C5160(0x207));
         Unknown114 = func_002C5160(0x1C5);
@@ -3191,8 +3596,7 @@ void cNextRaceOverlay::func_001B44C0()
 {
     const char* points[3];
     char text[0x10];
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     func_001BFBE0(1, 410.0f);
     func_001BFBE0(0, 131.0f);
     Unknown08 = 1;
@@ -3214,8 +3618,7 @@ void cNextRaceOverlay::func_001B44C0()
         func_001BFB10(func_002C5160(0xE6E));
         Unknown114 = func_002C5160(0x1D4);
     }
-    tAIUnknownTable* table2 = &D_0032B390;
-    tAIUnknownRoster* roster2 = &table2->Roster;
+    tAIUnknownRoster* roster2 = D_0032B390.getRoster();
     int course = roster2->Unknown31C;
     const unsigned short* format = func_002C5160(0x185);
     if (roster2->Unknown320 == 3 && roster2->Unknown31C == 6) {
@@ -3310,8 +3713,7 @@ void cNextRaceOverlay::func_001C0060()
     } else {
         func_001AAEC0(460.0f);
     }
-    tAIUnknownTable* table = &D_0032B390;
-    tAIUnknownRoster* roster = &table->Roster;
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (mode == 4 || mode == 2) {
         int line = 0;
         for (int i = 0; i < roster->Count; i++) {
@@ -3342,6 +3744,104 @@ void cNextRaceOverlay::func_001C0060()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__16cNextRaceOverlay);
+#ifdef SKIP_ASM
+void cNextRaceOverlay::func_001C0058()
+{
+    float top = (480.0f - Unknown2C) * 0.5f + static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown08;
+    int mode = D_0032B390.Roster.Unknown320;
+    if (mode == 7) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00337FE8.Colour.A = Unknown70;
+        func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), reinterpret_cast<const char*>(D_0032B390.func_00164918(D_0032B390.func_00166580(0))), 0.8f, 117.0f, top + 90.0f);
+        func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), D_00331EA8[D_0032B390.func_00164330(D_0032B390.func_00166580(0))].Unknown04, 0.85f, 117.0f, top + 120.0f);
+        if (D_0032B390.func_00164288() == 2) {
+            func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), reinterpret_cast<const char*>(D_0032B390.func_00164918(D_0032B390.func_00166580(1))), 0.8f, 330.0f, top + 90.0f);
+            func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), D_00331EA8[D_0032B390.func_00164330(D_0032B390.func_00166580(1))].Unknown04, 0.85f, 330.0f, top + 120.0f);
+        }
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        D_00337FE8.Colour.A = Unknown70;
+        if (D_00337C58->Unknown58 == 2) {
+            func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xEA2), 0.75f, 47.0f, top + 170.0f);
+        } else {
+            func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xEA2), 0.75f, 117.0f, top + 170.0f);
+        }
+        func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xEA3), 0.75f, 345.0f, top + 170.0f);
+        func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xEA4), 0.75f, 480.0f, top + 170.0f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00337FE8.Colour.A = Unknown70;
+        func_0019D568(cScreenOverlay::Unknown04, Unknown1E0, 0.92f, 117.0f, top + 200.0f);
+        func_0019D568(cScreenOverlay::Unknown04, Unknown208, 0.92f, 345.0f, top + 200.0f);
+        func_0019D568(cScreenOverlay::Unknown04, Unknown230, 0.92f, 480.0f, top + 200.0f);
+    }
+    if (mode == 4 || mode == 5) {
+        cResultsOverlay::Unknown48 = 1;
+    }
+    if (mode == 4 || mode == 2) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        D_00337FE8.Colour.A *= Unknown70;
+        func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xE60), 0.76f, D_00338598[0], D_00338550[0] - 48.0f);
+        if (D_0032B390.func_00164288() == 1) {
+            func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xE5C), 0.76f, D_00338598[1], D_00338550[0] - 48.0f);
+            unsigned short text[16];
+            func_0017CE38(text, func_002C5160(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Unknown04);
+            func_0019D568(cScreenOverlay::Unknown08, text, 0.47f, D_00338598[1], D_00338550[0] - 23.0f);
+        } else {
+            func_0019D568(cScreenOverlay::Unknown08, func_002C5160(0xE5C), 0.76f, D_00338598[1] + 65.0f, D_00338550[0] - 48.0f);
+            unsigned short text[16];
+            func_0017CE38(text, func_002C5160(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(0)].Unknown04);
+            func_0019D568(cScreenOverlay::Unknown08, text, 0.47f, D_00338598[1], D_00338550[0] - 23.0f);
+            func_0017CE38(text, func_002C5160(0xEB7), D_0032B390.Roster.Entries[D_0032B390.func_00166598(1)].Unknown04);
+            func_0019D568(cScreenOverlay::Unknown08, text, 0.47f, D_00338598[2], D_00338550[0] - 23.0f);
+        }
+    }
+    cResultsOverlay::func_001C0058();
+    if (Unknown054[0] && mode != 7) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        D_00337FE8.Colour.A *= Unknown70;
+        func_0019D568(cScreenOverlay::Unknown08, Unknown054, 0.7f, 116.0f, 118.0f);
+    }
+    cUnknown195FF0 text;
+    text.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04));
+    text.func_00195EE8();
+    text.func_001961F0(0.88f, 0.88f);
+    text.Unknown3C = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
+    text.Unknown38 = Unknown70;
+    if (mode == 5 || mode == 3) {
+        text.func_00196070(116.0f, 346.0f, 380.0f, 100.0f);
+    } else if (mode == 7) {
+        text.func_00196070(116.0f, 320.0f, 380.0f, 100.0f);
+    } else {
+        text.func_00196070(116.0f, 352.0f, 380.0f, 100.0f);
+    }
+    text.func_00196088(Unknown114);
+    text.func_00196218(0);
+    text.func_001957D8(-1, 0);
+    if (mode == 5 || mode == 3) {
+        float scale = 0.92f;
+        const unsigned short* line0 = func_002C5160(0x204);
+        const unsigned short* line1 = func_002C5160(0x205);
+        const unsigned short* line2 = func_002C5160(0x206);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00337FE8.Colour.A *= Unknown70;
+        float x = Unknown1DC + 60.0f;
+        if (D_00337C58->Unknown58 == 2) {
+            scale = 0.828f;
+        }
+        func_0019D568(cScreenOverlay::Unknown04, line0, scale, x, 170.0f);
+        func_0019D568(cScreenOverlay::Unknown04, line1, scale, x, 235.0f);
+        func_0019D568(cScreenOverlay::Unknown04, line2, scale, x, 300.0f);
+    }
+    if (Unknown1D8) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00337FE8.Colour.A *= Unknown70;
+        float y = 194.0f;
+        for (int i = 0; i < 3; i++) {
+            func_0019D568(cScreenOverlay::Unknown04, Unknown118[i], 0.92f, 486.0f, y);
+            y += 40.0f;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__16cNextRaceOverlay);
 #ifdef SKIP_ASM
@@ -3716,6 +4216,105 @@ void cHiScoreRecordOverlay::func_001C0060()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__21cHiScoreRecordOverlay);
+#ifdef SKIP_ASM
+void cHiScoreRecordOverlay::func_001C0058()
+{
+    int mode = D_0032B390.Roster.Unknown320;
+    cResultsOverlay::func_001C0058();
+    char text[2];
+    libc__unoptimized_memset(text, 0, 2);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00337FE8.Colour.A *= Unknown70;
+    float y = D_00338224;
+    for (int row = 0; row < 3; row++) {
+        float x = D_003CE788;
+        for (int column = 0; column < 14; column++) {
+            text[0] = D_003382A0[row][column];
+            if (text[0] == 0) {
+                break;
+            }
+            if (text[0] == 'e') {
+                float width = func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), func_002C5160(0x112), 0, 0.55f);
+                func_0019D0C0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), func_002C5160(0x112), x - width * 0.5f, y + 4.0f, 0.55f);
+            } else if (text[0] == 'd') {
+                func_001C0068(0x32, x - 5.0f, y + 3.0f, 1, 1.23f, 1.23f);
+            } else {
+                float width = func_0019DA30(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), text, 0, 1.0f);
+                func_0019CF70(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), text, x - width * 0.5f, y, 1.0f);
+            }
+            x += D_00338218;
+        }
+        y += D_0033821C;
+    }
+    if (mode == 7) {
+        tAIUnknownRoster* roster = D_0032B390.getRoster();
+        tAIUnknownCoursePart* part = D_0032B390.func_00163468(2, roster->Unknown31C);
+        cUnknown195FF0 title;
+        title.func_00196028(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08));
+        title.func_00195EE8();
+        title.Unknown3C = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
+        title.Unknown38 = Unknown70;
+        title.Unknown6C = 1;
+        title.Unknown24 = 0;
+        title.Unknown20 = 1;
+        title.func_001961F0(0.7f, 0.7f);
+        title.func_00196070(132.0f, 135.0f, 370.0f, 100.0f);
+        unsigned short message[0x100];
+        func_0017CE38(message, func_002C5160(0xEA0));
+        title.func_00196088(message);
+        title.func_00196218(0);
+        title.func_001957D8(-1, 0);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 0.471f, 0.039f));
+        D_00337FE8.Colour.A = Unknown70;
+        func_0019D868(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), func_002C5160(0xE9E), 0.65f, 300.0f, 190.0f);
+        func_0019D868(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), func_002C5160(0xE9D), 0.65f, 300.0f, 210.0f);
+        func_0019D868(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown08), func_002C5160(0xE9F), 0.65f, 300.0f, 230.0f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00337FE8.Colour.A = Unknown70;
+        unsigned short time[24];
+        func_001A6BA0(part->Entries[0].Unknown10, time);
+        func_0019D868(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), time, 0.9f, 400.0f, 190.0f);
+        unsigned short best[24];
+        func_001A6BA0(roster->Unknown32C, best);
+        func_0019D868(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), best, 0.9f, 400.0f, 210.0f);
+        unsigned short difference[24];
+        func_001A6C90(part->Entries[0].Unknown10 - roster->Unknown32C, difference);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 1.0f, 0.0f));
+        D_00337FE8.Colour.A = Unknown70;
+        func_0019D868(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), difference, 0.9f, 400.0f, 230.0f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        D_00337FE8.Colour.A = Unknown70;
+        func_0019D770(cScreenOverlay::Unknown08, func_002C5160(0xE21), 0.7f, 320.0f, 260.0f);
+        if (Unknown064[0]) {
+            D_00337C58->Unknown724->func_001E9458(0x13);
+            D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+            D_00337FE8.Colour.A *= Unknown70;
+            func_0019D6E0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), Unknown064, 1.0f, 320.0f, 290.0f);
+        }
+    } else if (Unknown064[0]) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        D_00337FE8.Colour.A *= Unknown70;
+        func_0019D3F0(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), Unknown064, 0.85f, D_00338598[1], Unknown054);
+    }
+    if (D_00337C58->Unknown730->Unknown1C->Unknown4F8 == 0) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00337FE8.Colour.A *= Unknown70;
+        const unsigned short* prompt = func_002C5160(0x113);
+        if (Unknown058 == 2 && Unknown05C == 13) {
+            prompt = func_002C5160(0x18D);
+        }
+        int enabled = 1;
+        func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), prompt, 0, 0.73f);
+        func_001AA630(3, 600.0f, mode == 7 ? 405.0f : 430.0f, 0, 0.73f, &prompt, 1, -1, 0x74, 1, 0, &enabled);
+    }
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    D_00337FE8.Colour.A *= Unknown70;
+    if (mode != 7) {
+        func_0019D770(cScreenOverlay::Unknown08, func_002C5160(0xE20), 0.7f, 320.0f, 256.0f);
+        func_0019D770(cScreenOverlay::Unknown08, func_002C5160(0xE21), 0.7f, 320.0f, 280.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__21cHiScoreRecordOverlay);
 #ifdef SKIP_ASM
@@ -3902,6 +4501,82 @@ void cSaveOverlay::func_001B8658(const tARGB& colour, float x, float y, float wi
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001D22C8__12cSaveOverlay);
+#ifdef SKIP_ASM
+void cSaveOverlay::func_001D22C8()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E9418(3);
+    graphics->SetTexture(-1, 0);
+    D_00337FE8.Colour.A = 1.0f;
+    D_00337FE8.Colour.R = 1.0f;
+    D_00337FE8.Colour.G = 1.0f;
+    D_00337FE8.Colour.B = 1.0f;
+    func_001A9BB8(290.0f, 0xE);
+    float height = static_cast<tOverlayPicture*>(func_001C0020(0x2A))->Unknown08 * 0.8f;
+    graphics->func_001E9458(0xF);
+    float top = 240.0f - height * 0.5f;
+    D_00337FE8.Colour.A = 1.0f;
+    D_00337FE8.Colour.R = 1.0f;
+    D_00337FE8.Colour.G = 1.0f;
+    D_00337FE8.Colour.B = 1.0f;
+    float bottom = top + height;
+    float step = 412.0f / 15.0f;
+    float left = 104.0f;
+    func_001A9F80(left, top, 412.0f, height, 1);
+    graphics->func_001E9458(0x10);
+    graphics->SetTexture(-1, 0);
+    D_00337FE8.Colour.A = 1.0f;
+    D_00337FE8.Colour.R = 0.0f;
+    D_00337FE8.Colour.G = 0.0f;
+    D_00337FE8.Colour.B = 0.0f;
+    float x = left + step;
+    for (int i = 0; i < 14; i++) {
+        D_00337FE8.func_0019C1E8(x, top + 0.5f, x, bottom - 1.0f);
+        x += step;
+    }
+    graphics->func_001E9458(0x11);
+    if (mProgress > 0.0f) {
+        D_00337FE8.Colour.A = 0.8f;
+        D_00337FE8.Colour.R = 0.0f;
+        D_00337FE8.Colour.G = 0.9f;
+        D_00337FE8.Colour.B = 0.0f;
+        func_001A9F80(left - 1.0f, top, step * 14.0f * mProgress + step, height, 1);
+    }
+    graphics->func_001E9458(0x12);
+    D_00337FE8.Colour.A = 1.0f;
+    D_00337FE8.Colour.R = 1.0f;
+    D_00337FE8.Colour.G = 1.0f;
+    D_00337FE8.Colour.B = 1.0f;
+    func_001A9F80(104.0f, top - 0.5f, 412.0f, height, 2);
+    tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
+    unsigned short message[0x100];
+    cUnknown195FF0 text;
+    func_0017CE38(message, func_002C5160(0x1C3), mActiveTitleString);
+    float width = func_0019DC78(font, message, 0, 1.0f);
+    if (width < 200.0f) {
+        width = 200.0f;
+    } else if (width > 384.0f) {
+        if (width > 512.0f) {
+            width = 384.0f;
+        } else {
+            width = 320.0f;
+        }
+    }
+    D_00337FE8.Colour.A = 1.0f;
+    D_00337FE8.Colour.R = 1.0f;
+    D_00337FE8.Colour.G = 1.0f;
+    D_00337FE8.Colour.B = 1.0f;
+    float boxWidth = width + 10.0f;
+    left = 320.0f - boxWidth * 0.5f;
+    text.func_00196028(font);
+    text.func_00196070(left, 144.0f, boxWidth, reinterpret_cast<tOverlayTarget*>(font)->Unknown0C);
+    text.func_00196088(message);
+    text.Unknown24 = 0;
+    text.Unknown20 = 1;
+    text.func_001957D8(-1, 0);
+    func_001D3A88();
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001D3A88__12cSaveOverlay);
 #ifdef SKIP_ASM
@@ -3926,6 +4601,101 @@ void cSaveOverlay::func_001D3A88()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001D3AA0__12cSaveOverlay);
+#ifdef SKIP_ASM
+void cSaveOverlay::func_001D3AA0()
+{
+    func_001A9BB8(420.0f, 5);
+    func_001A9928(func_002C5160(Unknown434), 0xE, 25.0f);
+    tARGB on(1.0f, 1.0f, 1.0f, 1.0f);
+    tARGB off(0.5f, 1.0f, 1.0f, 1.0f);
+    tARGB selected(1.0f, 1.0f, 0.8203125f, 0.0f);
+    tARGB bar(0.7f, 0.15625f, 0.29296875f, 0.78125f);
+    if (mState != 7) {
+        on = tARGB(1.0f, 0.4f, 0.4f, 0.4f);
+        selected = tARGB(0.4f, 1.0f, 0.8203125f, 0.0f);
+        bar = tARGB(0.4f, 0.15625f, 0.29296875f, 0.78125f);
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
+    float y = 86.4f;
+    graphics->func_001E9458(0xB);
+    graphics->func_001E9418(3);
+    graphics->func_001E9338(1, 0);
+    graphics->SetTexture(-1, 0);
+    graphics->func_001E9458(0xD);
+    D_00337FE8.func_0014EEE8(on);
+    unsigned short line[0x80];
+    mpMemCard->GetDeviceName(Unknown21C, line, 0x80);
+    float width = func_0019DC78(font, line, 0, 1.0f);
+    func_0019D568(reinterpret_cast<int>(font), line, 1.0f, 320.0f - width * 0.5f, y);
+    cUnknown195FF0 text;
+    text.func_00196028(font);
+    mpMemCard->GetStatus(line);
+    width = func_0019DC78(font, line, 0, 1.0f);
+    float height = reinterpret_cast<tOverlayTarget*>(font)->Unknown0C;
+    y = height + y;
+    text.func_00196070(320.0f - width * 0.5f, y + 7.0f, width, height * 3.0f);
+    text.func_00196088(line);
+    text.Unknown24 = 0;
+    text.Unknown20 = 1;
+    text.func_001957D8(-1, 0);
+    graphics->func_001E9458(0xE);
+    y = 168.0f;
+    for (int i = 0; i < mpMemCard->GetMaxFiles();) {
+        unsigned short title[0x100];
+        mpMemCard->GetTitleString(i, title);
+        if (i == mFileCursor && func_0017CC48(title)) {
+            graphics->func_001E9458(0xA);
+            graphics->SetTexture(-1, 0);
+            D_00337FE8.func_0014EEE8(bar);
+            D_00337FE8.func_0019B108(192.0f, y - 10.56f, 371.2f, 36.0f);
+            graphics->func_001E9458(0xE);
+            D_00337FE8.func_0014EEE8(selected);
+        }
+        D_00337FE8.func_0014EEE8(on);
+        func_0017CE70(line, "%d", i + 1);
+        func_0019D568(reinterpret_cast<int>(font), line, 1.0f, 204.8f, y);
+        func_0019D568(reinterpret_cast<int>(font), title, 1.0f, 236.8f, y);
+        i++;
+        if (mFileType == 1) {
+            break;
+        }
+        y += 36.0f;
+    }
+    const unsigned short* choose = func_002C5160(0x1BB);
+    const unsigned short* back = func_002C5160(0x154);
+    const unsigned short* erase = func_002C5160(0x157);
+    graphics->SetTexture(-1, 0);
+    height = reinterpret_cast<tOverlayTarget*>(font)->Unknown0C + 10.0f;
+    float chooseY = height + height + 288.0f;
+    float eraseY = height * 4.0f + 288.0f;
+    float backY = height * 3.0f + 288.0f;
+    D_00337FE8.func_0014EEE8(cMCOverlayManager::Unknown10 ? on : off);
+    func_0019D568(reinterpret_cast<int>(font), choose, 1.0f, 448.0f, chooseY);
+    chooseY += -2.0f;
+    D_00337FE8.func_0014EEE8(cMCOverlayManager::Unknown1C ? on : off);
+    func_0019D568(reinterpret_cast<int>(font), back, 1.0f, 448.0f, backY);
+    backY += -2.0f;
+    D_00337FE8.func_0014EEE8(cMCOverlayManager::Unknown18 ? on : off);
+    func_0019D568(reinterpret_cast<int>(font), erase, 1.0f, 448.0f, eraseY);
+    eraseY += -2.0f;
+    D_00337FE8.func_0014EEE8(cMCOverlayManager::Unknown10 ? on : off);
+    func_001C0068(0x74, 420.0f, chooseY, 0, 1.0f, 1.0f);
+    D_00337FE8.func_0014EEE8(on);
+    func_001C0068(0x73, 420.0f, backY, 0, 1.0f, 1.0f);
+    D_00337FE8.func_0014EEE8(cMCOverlayManager::Unknown18 ? on : off);
+    func_001C0068(0x72, 420.0f, eraseY, 0, 1.0f, 1.0f);
+    if (mState != 7) {
+        graphics->func_001E9418(3);
+        graphics->SetTexture(-1, 0);
+        D_00337FE8.Colour.A = 0.8f;
+        D_00337FE8.Colour.R = 0.0f;
+        D_00337FE8.Colour.G = 0.0f;
+        D_00337FE8.Colour.B = 0.0f;
+        D_00337FE8.func_0019B108(0.0f, 0.0f, 640.0f, 480.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001D3AB0__12cSaveOverlayPCUsT1T1i);
 #ifdef SKIP_ASM
@@ -4053,6 +4823,67 @@ void cSaveOverlay::func_001D3AA8(const unsigned short* message)
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001D3A90__12cSaveOverlay);
+#ifdef SKIP_ASM
+void cSaveOverlay::func_001D3A90()
+{
+    unsigned short name[0x100];
+    tARGB bar(0.7f, 0.15625f, 0.29296875f, 0.78125f);
+    func_001A9BB8(380.0f, 5);
+    float y = 96.0f;
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
+    graphics->func_001E9458(0xB);
+    graphics->func_001E9418(3);
+    graphics->func_001E9338(1, 0);
+    graphics->SetTexture(-1, 0);
+    func_0019D0C0(font, func_002C5160(Unknown434), 38.4f, 19.2f, 1.3f);
+    for (int i = 0; i < mpMemCard->GetMaxDevices(); i++) {
+        if (i == Unknown21C) {
+            graphics->func_001E9458(0xA);
+            graphics->SetTexture(-1, 0);
+            D_00337FE8.func_0014EEE8(bar);
+            D_00337FE8.func_0019B108(57.6f, y - 3.0f, 524.8f, 28.8f);
+            graphics->func_001E9458(0xE);
+            D_00337FE8.func_0014EEE8(tARGB(0.7f, 0.15625f, 0.29296875f, 0.78125f));
+        }
+        GetDeviceDisplayString(i, name); // retail also passes 0x100, the size
+        if (mDevices[i].bPluggedIn && mDevices[i].bValid) {
+            D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        } else {
+            D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
+        }
+        func_0019D568(reinterpret_cast<int>(font), name, 1.1f, 96.0f, y);
+        y += 26.4f;
+    }
+    tARGB on(1.0f, 1.0f, 1.0f, 1.0f);
+    tARGB off(0.5f, 1.0f, 1.0f, 1.0f);
+    const unsigned short* choose = func_002C5160(0x155);
+    const unsigned short* back = func_002C5160(0x154);
+    float x = 512.0f;
+    float height = reinterpret_cast<tOverlayTarget*>(font)->Unknown0C + 4.0f;
+    float backY = height * 3.0f + 288.0f;
+    float chooseY = height + height + 288.0f;
+    if (mDevices[Unknown21C].bPluggedIn && mDevices[Unknown21C].bValid) {
+        D_00337FE8.func_0014EEE8(on);
+    } else {
+        D_00337FE8.func_0014EEE8(off);
+    }
+    func_0019D568(reinterpret_cast<int>(font), choose, 1.0f, 512.0f, chooseY);
+    D_00337FE8.func_0014EEE8(on);
+    func_0019D568(reinterpret_cast<int>(font), back, 1.0f, 512.0f, backY);
+    backY += -2.0f;
+    x -= 28.0f;
+    chooseY += -2.0f;
+    if (mDevices[Unknown21C].bPluggedIn && mDevices[Unknown21C].bValid) {
+        D_00337FE8.func_0014EEE8(on);
+    } else {
+        D_00337FE8.func_0014EEE8(off);
+    }
+    func_001C0068(0x74, x, chooseY, 0, 1.0f, 1.0f);
+    D_00337FE8.func_0014EEE8(on);
+    func_001C0068(0x73, x, backY, 0, 1.0f, 1.0f);
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", OnHighlightNextDevice__12cSaveOverlay);
 #ifdef SKIP_ASM
@@ -4458,6 +5289,85 @@ void cSelectNextVenueOverlay::func_001A88F8()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__23cSelectNextVenueOverlay);
+#ifdef SKIP_ASM
+void cSelectNextVenueOverlay::func_001C0058()
+{
+    if (Unknown328[0]) {
+        func_001AA268();
+        return;
+    }
+    if (Unknown430 == 2) {
+        func_001CF628();
+        return;
+    }
+    D_00337C58->Unknown724->func_001E9458(0x10);
+    func_001A9BB8(460.0f, 0xE);
+    float top = static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown08 + 10.0f;
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00337FE8.Colour.A *= Unknown70;
+    top += 7.0f;
+    func_0019D568(Unknown08, func_002C5160(0xE4E), 1.0f, 116.0f, top);
+    cUnknown195FF0 text;
+    text.func_00196028(reinterpret_cast<tFE3DFont*>(Unknown08));
+    text.func_00195EE8();
+    text.Unknown3C = tVec4F(1.0f, 0.953f, 0.729f, 0.106f);
+    text.Unknown38 = Unknown70;
+    text.func_001961F0(0.62f, 0.62f);
+    text.func_00196070(134.0f, top + 40.0f, 390.0f, 150.0f);
+    int mode = D_0032B390.Unknown3818;
+    unsigned short message[200];
+    if (mode == 4) {
+        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xEA9), func_002C5160(0xE77));
+    } else if (mode == 5) {
+        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xEAA), func_002C5160(0xE77));
+    } else if (mode == 1) {
+        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xE7B), func_002C5160(0xE77));
+    } else if (mode == 2) {
+        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xEAB), func_002C5160(0xE77));
+    } else if (mode == 3) {
+        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xEAC), func_002C5160(0xE77));
+    } else {
+        func_0017CE70(message, "%s %s %s", func_002C5160(0xE76), func_002C5160(0xEAD), func_002C5160(0xE77));
+    }
+    text.func_00196088(message);
+    text.func_001957D8(-1, 0);
+    float y = 170.0f;
+    int* unlocked = Unknown4B0;
+    func_001AA630(4, 320.0f, y, 0, 0.92f, const_cast<const unsigned short**>(Unknown474), Unknown438, Unknown558, 0x74, 1, 1, unlocked);
+    if (Unknown558 < Unknown43C && unlocked[Unknown558]) {
+        func_001C0068(Unknown4EC[Unknown558], 116.0f, y, 0, 1.0f, 1.0f);
+    }
+    const unsigned short* prompt = func_002C5160(0x1D7);
+    int enabled = 1;
+    func_001AA630(2, 600.0f - func_0019DC78(reinterpret_cast<tFE3DFont*>(Unknown04), func_002C5160(0x1D7), 0, 0.73f), 430.0f, 0, 0.73f, &prompt, 1, -1, 0x73, 1, 0, &enabled);
+    if (mode == 4 || mode == 5) {
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        func_0019D568(Unknown04, func_002C5160(0x156), 0.9f, 450.0f, 148.0f);
+        for (int i = 0; i < Unknown43C; i++) {
+            unsigned short medal[16];
+            switch (D_0032B390.func_00163E28(D_0032B390.Unknown3818, Unknown440[i])) {
+            case 0:
+                func_0017CC80(medal, func_002C5160(0x12F));
+                break;
+            case 1:
+                func_0017CC80(medal, func_002C5160(0x135));
+                break;
+            case 2:
+                func_0017CC80(medal, func_002C5160(0x12C));
+                break;
+            default:
+                func_0017CC80(medal, func_002C5160(0x132));
+                break;
+            }
+            D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+            if (!unlocked[i]) {
+                D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.4f, 0.4f, 0.4f));
+            }
+            func_0019D568(Unknown04, medal, 0.92f, 450.0f, (reinterpret_cast<tOverlayTarget*>(Unknown04)->Unknown0C * 0.92f + 4.0f) * i + 170.0f);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001D3AF8__23cSelectNextVenueOverlay);
 #ifdef SKIP_ASM
@@ -4727,6 +5637,42 @@ void cHelpRaceOverlay::func_001C0060()
 #endif
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__16cHelpRaceOverlay);
+#ifdef SKIP_ASM
+void cHelpRaceOverlay::func_001C0058()
+{
+    float left = 160.0f;
+    func_001C0020(0x37);
+    D_00337C58->Unknown724->func_001E9458(0x11);
+    if (D_00337C58->Unknown58 == 2 || D_00337C58->Unknown58 == 3) {
+        left = 115.0f;
+    }
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+    D_00337FE8.Colour.A = Unknown70;
+    func_0019D770(cScreenOverlay::Unknown08, func_002C5160(0xEBD), 0.91f, 320.0f, 105.0f);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00337FE8.Colour.A = Unknown70;
+    func_0019D568(cScreenOverlay::Unknown04, func_002C5160(0xDED), 0.9f, left, 170.0f);
+    func_0019D568(cScreenOverlay::Unknown04, func_002C5160(0xDEE), 0.9f, left, 220.0f);
+    func_0019D568(cScreenOverlay::Unknown04, func_002C5160(0xDEF), 0.9f, left, 270.0f);
+    float width = func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), func_002C5160(0xDEF), 0, 0.9f);
+    func_0019D568(cScreenOverlay::Unknown04, func_002C5160(0xDF0), 0.9f, left + width + 44.0f, 270.0f);
+    func_0019D568(cScreenOverlay::Unknown04, func_002C5160(0xDF1), 0.9f, left, 320.0f);
+    float lastWidth = func_0019DC78(reinterpret_cast<tFE3DFont*>(cScreenOverlay::Unknown04), func_002C5160(0xDF1), 0, 0.9f);
+    D_00337C58->Unknown724->SetTexture(-1, 0);
+    D_00337FE8.func_0019B108(left - 18.0f, 175.0f, 7.0f, 7.0f);
+    D_00337FE8.func_0019B108(left - 18.0f, 225.0f, 7.0f, 7.0f);
+    D_00337FE8.func_0019B108(left - 18.0f, 275.0f, 7.0f, 7.0f);
+    D_00337FE8.func_0019B108(left - 18.0f, 325.0f, 7.0f, 7.0f);
+    float bottom = (Unknown2C + 480.0f) * 0.5f - 40.0f;
+    const unsigned short* prompt = func_002C5160(0x155);
+    int enabled = 1;
+    func_001AA630(3, 600.0f, bottom, 0, 0.73f, &prompt, 1, 0, 0x74, 1, 1, &enabled);
+    D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00337FE8.Colour.A = Unknown70;
+    func_001C0068(0x71, left + 8.0f + width, 262.0f, 0, 1.0f, 1.0f);
+    func_001C0068(0x75, left + 10.0f + lastWidth, 320.0f, 0, 1.0f, 1.0f);
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001BD898);
 

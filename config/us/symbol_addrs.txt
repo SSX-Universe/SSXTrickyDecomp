@@ -2424,6 +2424,7 @@ func_001A8C50__16cBackdropOverlay = 0x001A8C50; //type:func
 func_001A8E10__16cBackdropOverlay = 0x001A8E10; //type:func
 func_001A8F28__16cBackdropOverlay = 0x001A8F28; //type:func
 func_001A8FA0__16cBackdropOverlayffff = 0x001A8FA0; //type:func
+func_001A91C8__16cBackdropOverlayfffff = 0x001A91C8; //type:func
 func_001A9920__Fv = 0x001A9920; // type:func
 func_001A9928__16cBackdropOverlayPCUsif = 0x001A9928; //type:func
 func_001A9BB8__16cBackdropOverlayfi = 0x001A9BB8; //type:func
