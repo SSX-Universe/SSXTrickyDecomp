@@ -207,11 +207,6 @@ INCLUDE_RODATA("_Unknown/tu_00201B50", _vt$13cAsyncBdrLoad);
 INCLUDE_ASM("_Unknown/tu_00201B50", __tf13cAsyncBdrLoad);
 
 INCLUDE_ASM("_Unknown/tu_00201B50", _$_8cBdrLoad);
-#ifdef SKIP_ASM
-cBdrLoad::~cBdrLoad()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00201B50", __tf8cBdrLoad);
 
@@ -450,3 +445,6 @@ tUnknown341CE8 D_00341CE8[13] = {
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "_Unknown/tu_00201B50_data.inc"
+
+INCLUDE_RODATA("_Unknown/tu_00201B50", D_0039E280);
+

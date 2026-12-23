@@ -1,9 +1,9 @@
 // Descriptive file name (the real one isn't known).
 // Included by ai/ai.h, after the types that the rider's members need. The rider's type info and inline functions are in ai/boarder
-// in the original, so that unit implements this header.
+// in the original. No #pragma interface here: in retail the units that include this header have cBoarderCache's type name,
+// and those with a class derived from cBoarder have copies of its functions.
 #ifndef AI_BOARDER_H
 #define AI_BOARDER_H
-#pragma interface
 
 // A rider (what the game's rider list holds). RTTI name "8cBoarder" (type-info function 0x122EB0, vtable
 // 0x367640); Tricky's boarder is SSX 3's cRider. Its RTTI bases are cBoarderCache (the vtable pointer at offset
@@ -11,13 +11,13 @@
 // both are listed here as the rider's own for now.
 class cBoarderCache {
 public:
-    virtual ~cBoarderCache();
-    virtual void func_00122FF0();
-    virtual void func_00122FE8();
-    virtual void func_00122FE0();
-    virtual void func_00122FD8();
-    virtual int func_00122FD0();
-    virtual int func_00122FC8();
+    virtual ~cBoarderCache() {}
+    virtual void func_00122FF0() {}
+    virtual void func_00122FE8() {}
+    virtual void func_00122FE0() {}
+    virtual void func_00122FD8() {}
+    virtual int func_00122FD0() { return 0; }
+    virtual int func_00122FC8() { return 0; }
 };
 
 // Descriptive name: a row of a matrix by value. Retail has the copy in line in functions 0x11A098, 0x11D4E8 and 0x136C48.
