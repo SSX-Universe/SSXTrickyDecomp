@@ -104,6 +104,14 @@ public:
 };
 
 // A cracked node's saved state, written to the replay as one block. Size 0x14.
+// What hits a node (descriptive names). Only what the nodes read is known.
+struct tNodeImpact {
+    /* 0x00 */ t4Vector Position;
+    /* 0x10 */ t4Vector Normal;
+    /* 0x20 */ t4Vector Direction;
+    /* 0x30 */ float Speed;
+};
+
 class cCrackedNodeState {
 public:
     /* 0x00 */ int StateSize; // 0x14 when written
@@ -142,11 +150,11 @@ struct tMakeCrackedData : tMakeNodeData {
 
 class cCrackedNode : public cControllerNode, public cCrackedNodeState {
 public:
-    cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, void* arg);
+    cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, const tNodeImpact* impact);
     cCrackedNode(const int bucket, cBxReplayFrame* data);
     void func_001457A0();
-    void func_001457E8(int unused, void* arg);
-    void func_00145808(void* arg);
+    void func_001457E8(int unused, const tNodeImpact* impact);
+    void func_00145808(const tNodeImpact* impact);
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
     void expire(const bool runscript);
@@ -410,6 +418,7 @@ public:
     ~cBoostNode();
     void signal(int signal, float arg);
     void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void func_00140838(cBoarder* rider); // slot 27
 
     /* 0x70 */ cBroadPhaseBox Unknown70;
 };
@@ -696,6 +705,8 @@ public:
 // RTTI but after the node in the layout).
 class cCollideEmitterNode : public cBxTypeObjNode, public cCollideEmitterNodeState {
 public:
+    cCollideEmitterNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tScriptPose* pose,
+                        tMakeParticleData* data);
     cCollideEmitterNode(const int bucket, cBxReplayFrame* data);
     virtual ~cCollideEmitterNode();
     void update();
@@ -737,6 +748,7 @@ public:
     void makeNeighbour(tInstanceRecord* pInst, bool bNext);
     void neighbourCollide(bool bNext, float force);
     void updateGrid();
+    void func_00144428(int unused, const tNodeImpact* impact);
     void setForce(float force);
     void writeToReplayFrame(cBxReplayFrame* data);
 

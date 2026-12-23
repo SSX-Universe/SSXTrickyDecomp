@@ -403,7 +403,19 @@ cBoostNode::~cBoostNode()
 
 INCLUDE_ASM("object/railmannode", func_00140688);
 
-INCLUDE_ASM("object/railmannode", func_00140838);
+INCLUDE_ASM("object/railmannode", func_00140838__10cBoostNodeP8cBoarder);
+#ifdef SKIP_ASM
+// Pushes a rider until it moves at the node's top speed along the push.
+void cBoostNode::func_00140838(cBoarder* rider)
+{
+    t4Vector& velocity = static_cast<t4Vector&>(rider->Unknown150);
+    float speed = MaxSpeed - velocity * Boost;
+    if (speed > 0.0f) {
+        t4Vector push = Boost * (speed * Drag * (1.0f / 60.0f));
+        velocity += push;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", signal__10cBoostNodeif);
 #ifdef SKIP_ASM
@@ -677,16 +689,16 @@ cUVScrollNode::cUVScrollNode(const int bucket, const int type, tInstanceRecord* 
     : cControllerNode(bucket, type, inst)
 {
     Unknown50 = data;
-    StateUnknown08 = data->Unknown0C;
     StateUnknown0C = EA::Math::floatToInt(data->Unknown20 * 60.0f);
     UVOffset.Unknown0 = 0;
     UVOffset.Unknown4 = 0;
+    Unknown64 = 0;
+    TimeOn = data->TimeOn;
+    TimeOff = data->TimeOff;
+    StateUnknown08 = data->Unknown0C;
     StateUnknown18 = 0;
     StateUnknown1C = 1;
     StateUnknown20 = 30;
-    TimeOn = data->TimeOn;
-    TimeOff = data->TimeOff;
-    Unknown64 = 0;
     func_001421A8();
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
     func_00142220();
@@ -925,10 +937,10 @@ INCLUDE_ASM("object/railmannode", func_00142C78__8cTexFlipi);
 void cTexFlip::func_00142C78(int index)
 {
     if (index < 0) {
-        if (NumTexFlipMaterials < 3) {
-            index = 1;
-        } else {
+        if (NumTexFlipMaterials >= 3) {
             index = EA::Math::floatToInt(EA::Math::fCeil(frand(1.0f, static_cast<float>(NumTexFlipMaterials))));
+        } else {
+            index = 1;
         }
     }
     if (index >= NumTexFlipMaterials) {
@@ -973,13 +985,13 @@ INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP15tInstanceRecordP16tMakeTex
 cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data)
     : cControllerNode(bucket, 0xB, inst)
 {
-    StateUnknown0C = EA::Math::floatToInt(data->Unknown18 * 60.0f);
-    StateUnknown20 = data->Unknown10;
     StateUnknown10 = 0;
-    StateUnknown24 = 30;
-    StateUnknown08 = data->Unknown1C;
+    StateUnknown0C = EA::Math::floatToInt(data->Unknown18 * 60.0f);
     Unknown2D0 = 1;
     StateUnknown14 = data->Unknown14 * (1.0f / 60.0f);
+    StateUnknown20 = data->Unknown10;
+    StateUnknown08 = data->Unknown1C;
+    StateUnknown24 = 30;
     StateUnknown18 = StateUnknown14;
     StateUnknown1C = startTexture(data->StartId, StateUnknown10, 8.0f);
     if (data->StartId == -2.0f) {
@@ -1188,7 +1200,23 @@ INCLUDE_ASM("object/railmannode", updateGrid__10cFenceNode);
 
 INCLUDE_ASM("object/railmannode", func_00143FF8__10cFenceNode);
 
-INCLUDE_ASM("object/railmannode", func_00144428);
+INCLUDE_ASM("object/railmannode", func_00144428__10cFenceNodeiPC11tNodeImpact);
+#ifdef SKIP_ASM
+// Something hit the fence: it takes the force and passes it to both neighbours.
+void cFenceNode::func_00144428(int unused, const tNodeImpact* impact)
+{
+    if (ForceMax >= 1.0f) {
+        return;
+    }
+    setForce(impact->Direction * impact->Normal * (impact->Speed * 0.001f));
+    if (NextPropTime == 0) {
+        NextPropTime = 4;
+    }
+    if (PrevPropTime == 0) {
+        PrevPropTime = 4;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", setForce__10cFenceNodef);
 #ifdef SKIP_ASM
@@ -1293,16 +1321,16 @@ void cFlagNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", __12cCrackedNodeiP15tInstanceRecordP16tMakeCrackedDataPv);
+INCLUDE_ASM("object/railmannode", __12cCrackedNodeiP15tInstanceRecordP16tMakeCrackedDataPC11tNodeImpact);
 #ifdef SKIP_ASM
 // 71.8%, see doc/problematic_functions.md
-cCrackedNode::cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, void* arg)
+cCrackedNode::cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, const tNodeImpact* impact)
     : cControllerNode(bucket, 14, inst)
 {
     StateUnknown08 = EA::Math::floatToInt(data->Time * 60.0f);
     StateUnknown10 = data->Unknown10;
     StateUnknown0C = 30;
-    func_00145808(arg);
+    func_00145808(impact);
     Instance->m_iFlags &= ~2u;
     Instance->m_iFlags |= 4;
     Unknown40.func_00142AF0(Instance, -1);
@@ -1370,17 +1398,27 @@ void cCrackedNode::signal(int signal, float arg)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_001457E8__12cCrackedNodeiPv);
+INCLUDE_ASM("object/railmannode", func_001457E8__12cCrackedNodeiPC11tNodeImpact);
 #ifdef SKIP_ASM
-void cCrackedNode::func_001457E8(int unused, void* arg)
+void cCrackedNode::func_001457E8(int unused, const tNodeImpact* impact)
 {
     if (StateUnknown0C == 0) {
-        func_00145808(arg);
+        func_00145808(impact);
     }
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00145808__12cCrackedNodePv);
+INCLUDE_ASM("object/railmannode", func_00145808__12cCrackedNodePC11tNodeImpact);
+#ifdef SKIP_ASM
+// A hit wears the ice out by its force along the surface normal.
+void cCrackedNode::func_00145808(const tNodeImpact* impact)
+{
+    if (impact != 0 && StateUnknown10 > 0.0f) {
+        StateUnknown10 -= __builtin_fabsf(impact->Normal * impact->Direction * impact->Speed) * (36.0f * 0.001f);
+        StateUnknown0C = 30;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cCrackedNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -1512,9 +1550,9 @@ cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, tInstanceRecord* in
 {
     cUVScrollTexFlipNodeState* state = this;
     state->StateUnknown08 = data->Unknown2C;
-    state->StateUnknown14 = 0.0f;
     state->StateUnknown0C = data->Unknown30;
     state->StateUnknown1C = data->Unknown28 * (1.0f / 60.0f);
+    state->StateUnknown14 = 0.0f;
     state->StateUnknown18 = state->StateUnknown1C;
     state->StateUnknown10 = startTexture(data->StartId, state->StateUnknown14, 8.0f);
     if (data->StartId == -2.0f) {
@@ -1896,7 +1934,23 @@ void cCameraNode::func_00148550()
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", func_00148560);
+INCLUDE_ASM("object/railmannode", __19cCollideEmitterNodeiP15tInstanceRecordP8cBoarderPC11tScriptPoseP17tMakeParticleData);
+#ifdef SKIP_ASM
+cCollideEmitterNode::cCollideEmitterNode(const int bucket, tInstanceRecord* inst, cBoarder* rider,
+                                         const tScriptPose* pose, tMakeParticleData* data)
+    : cBxTypeObjNode(bucket, 0x3EC)
+{
+    Unknown60 = inst;
+    StateUnknown30 = rider->Unknown460;
+    StateUnknown10 = pose->Unknown00;
+    Unknown64 = data;
+    float speed = ~t4Vector(data->VelX, data->VelY, data->VelZ, 0.0f);
+    t4Vector velocity = pose->Unknown20 * speed;
+    StateUnknown20 = velocity;
+    func_00148748();
+    D_0031D498[StateUnknown30]++;
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", __19cCollideEmitterNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM

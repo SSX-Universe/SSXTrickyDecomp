@@ -9,7 +9,20 @@
 
 class cControllerNode;
 struct tScriptRider;
-struct tScriptPose;
+
+// A rider the script follows (unnamed; the game's rider list holds them).
+struct tScriptRider {
+    /* 0x000 */ char Unknown000[0x460];
+    /* 0x460 */ int Index; // written to the replay in place of the pointer
+};
+// The pose a script starts from or ends at (unnamed, 0x40 bytes); one pointer in it is made relative when saved.
+struct tScriptPose {
+    /* 0x00 */ t4Vector Unknown00; // where a collide emitter starts
+    /* 0x10 */ t4Vector Unknown10;
+    /* 0x20 */ t4Vector Unknown20; // its direction
+    /* 0x30 */ void* Unknown30; // into the table at PoseBase
+    /* 0x34 */ char Unknown34[0xC];
+};
 
 // What a script asks for to take an instance out of the world or put it back (SSX 3 name).
 struct tMakeDeadData {

@@ -6,23 +6,15 @@
 #include "object/objunknown346488.h"
 #include "object/nodereplay.h"
 
-// A rider the script follows (unnamed; the game's rider list holds them).
-struct tScriptRider {
-    /* 0x000 */ char Unknown000[0x460];
-    /* 0x460 */ int Index; // written to the replay in place of the pointer
-};
-// The pose a script starts from or ends at (unnamed, 0x40 bytes); one pointer in it is made relative when saved.
-struct tScriptPose {
-    // The pointer is saved relative to its table (descriptive names).
-    void makeRelative() { Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(Unknown30) - D_00346488.PoseBase); }
-    void makeAbsolute() { Unknown30 = reinterpret_cast<void*>(D_00346488.PoseBase + reinterpret_cast<int>(Unknown30)); }
-
-    /* 0x00 */ t4Vector Unknown00; // where a collide emitter starts
-    /* 0x10 */ t4Vector Unknown10;
-    /* 0x20 */ t4Vector Unknown20; // its direction
-    /* 0x30 */ void* Unknown30; // into the table at PoseBase
-    /* 0x34 */ char Unknown34[0xC];
-};
+// A pose's pointer is saved relative to its table (descriptive names).
+inline void makeRelative(tScriptPose& pose)
+{
+    pose.Unknown30 = reinterpret_cast<void*>(reinterpret_cast<int>(pose.Unknown30) - D_00346488.PoseBase);
+}
+inline void makeAbsolute(tScriptPose& pose)
+{
+    pose.Unknown30 = reinterpret_cast<void*>(D_00346488.PoseBase + reinterpret_cast<int>(pose.Unknown30));
+}
 
 // A script of the script table (unnamed): a run of commands, each starting with its type and its size.
 struct tScriptCommand {
@@ -68,16 +60,16 @@ class cScriptNodeState {
 public:
     void write(cBxReplayFrame* data)
     {
-        End.makeRelative();
+        makeRelative(End);
         StateSize = sizeof(cScriptNodeState);
         StateMarker = 0xDEADBF01;
         data->write(reinterpret_cast<const char*>(this), sizeof(cScriptNodeState));
-        End.makeAbsolute();
+        makeAbsolute(End);
     }
     void read(cBxReplayFrame* data)
     {
         data->read(reinterpret_cast<char*>(this), sizeof(cScriptNodeState));
-        End.makeAbsolute();
+        makeAbsolute(End);
     }
 
     /* 0x00 */ int StateSize; // 0xB0 when written
