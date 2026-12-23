@@ -2,7 +2,7 @@
 #define _UNKNOWN_TU_0019C910_H
 
 #include "common.h"
-#include "render/bxps2tex.h"
+#include "render/unknown337fe8.h"
 
 struct SHAPE;
 
@@ -105,13 +105,6 @@ public:
     void func_0019E460(int align, const unsigned short* text, float scale, float x, float y, int count, int shadow,
                        int cursor);
 };
-
-// What the fonts draw with: the colour and the depth (descriptive name).
-struct tFontDrawState {
-    /* 0x00 */ tARGB Colour;
-    /* 0x10 */ float Z;
-};
-extern tFontDrawState D_00337FE8;
 
 unsigned short* func_0017CCB8(unsigned short* out, const char* text); // widens a string
 

@@ -18,7 +18,6 @@ public:
     virtual void unknownSlot11();
     virtual void unknownSlot12();
     void func_00268308();
-    void func_00268CE0(const t4Vector& value);
     virtual int unknownSlot16();
     void func_00268D00(float value);
     float func_00268D08();
@@ -105,11 +104,11 @@ void cFE3DDialog::unknownSlot12()
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268C38);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268CE0__11cFE3DDialogRC8t4Vector);
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268CE0__14cUnknown337FE8RC5tARGB);
 #ifdef SKIP_ASM
-void cFE3DDialog::func_00268CE0(const t4Vector& value)
+void cUnknown337FE8::func_00268CE0(const tARGB& colour)
 {
-    func_0014F5F0(value.Vector.X, value.Vector.Y, value.Vector.Z, value.Vector.W);
+    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
 }
 #endif
 

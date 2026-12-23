@@ -221,15 +221,15 @@ void cFlakeSpinnerLoad::func_00244540(tSpinnerSlot* slots, int progress)
     for (int i = D_0032CA50 == 3; i < 10; i++) {
         x += steps[i];
         if (i >= count) {
-            D_00337FE8.A = 0.38f;
-            D_00337FE8.R = 1.0f;
-            D_00337FE8.G = 1.0f;
-            D_00337FE8.B = 1.0f;
+            D_00337FE8.Colour.A = 0.38f;
+            D_00337FE8.Colour.R = 1.0f;
+            D_00337FE8.Colour.G = 1.0f;
+            D_00337FE8.Colour.B = 1.0f;
         } else {
-            D_00337FE8.A = 1.0f;
-            D_00337FE8.R = 243.0f / 255.0f;
-            D_00337FE8.G = 216.0f / 255.0f;
-            D_00337FE8.B = 142.0f / 255.0f;
+            D_00337FE8.Colour.A = 1.0f;
+            D_00337FE8.Colour.R = 243.0f / 255.0f;
+            D_00337FE8.Colour.G = 216.0f / 255.0f;
+            D_00337FE8.Colour.B = 142.0f / 255.0f;
         }
         func_0014EED0(&slots[6 + i], x, heights[i], 0, 1.0f, scales[i]);
     }
@@ -267,10 +267,10 @@ void cFlakeSpinnerLoad::func_00244EE8(float x, float value)
     x -= 30.0f;
     x -= width * 0.5f;
     graphics->func_001E9458(10);
-    D_00337FE8.A = 1.0f;
-    D_00337FE8.R = 1.0f;
-    D_00337FE8.G = 1.0f;
-    D_00337FE8.B = 1.0f;
+    D_00337FE8.Colour.A = 1.0f;
+    D_00337FE8.Colour.R = 1.0f;
+    D_00337FE8.Colour.G = 1.0f;
+    D_00337FE8.Colour.B = 1.0f;
     func_001FC178(&Slot, x, 420.5f, 0, width, 45.0f);
 }
 #endif

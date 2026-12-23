@@ -133,11 +133,11 @@ int cReplayOverlay::func_001D3B00()
 
 INCLUDE_ASM("ui/replayoverlay", func_001F04B8);
 
-INCLUDE_ASM("ui/replayoverlay", func_001F0560__14cReplayOverlayRC8t4Vector);
+INCLUDE_ASM("ui/replayoverlay", func_001F0560__14cUnknown337FE8RC5tARGB);
 #ifdef SKIP_ASM
-void cReplayOverlay::func_001F0560(const t4Vector& v)
+void cUnknown337FE8::func_001F0560(const tARGB& colour)
 {
-    func_0014F5F0(v.Vector.X, v.Vector.Y, v.Vector.Z, v.Vector.W);
+    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
 }
 #endif
 

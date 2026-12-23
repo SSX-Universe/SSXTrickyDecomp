@@ -72,7 +72,6 @@ class cSelectNextEventOverlay : public cSaveOverlay {
 public:
     virtual ~cSelectNextEventOverlay();
     virtual void func_001D3AF8() { SettingsWriteStart(); }
-    void func_001BDA18(const t4Vector& v) { func_0014F5F0(v.Vector.X, v.Vector.Y, v.Vector.Z, v.Vector.W); }
     void func_001BDA30(int value) { Unknown464 = value; }
     cSelectNextEventOverlay* func_001BDA38() { return this; }
 

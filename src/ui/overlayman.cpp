@@ -853,17 +853,17 @@ void cCountdownOverlay::func_001C0060()
         if (Unknown34 > 0.5f) {
             alpha = 2.0f - (Unknown34 + Unknown34);
         }
-        D_00337FE8.A = alpha;
-        D_00337FE8.R = 0.2f;
-        D_00337FE8.G = 1.0f;
-        D_00337FE8.B = 0.2f;
+        D_00337FE8.Colour.A = alpha;
+        D_00337FE8.Colour.R = 0.2f;
+        D_00337FE8.Colour.G = 1.0f;
+        D_00337FE8.Colour.B = 0.2f;
         func_0019D770(Unknown08, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEAF),
                       Unknown34 * 3.5f, 320.0f, 215.0f - (Unknown34 - 1.0f) * 13.0f);
     } else {
-        D_00337FE8.A = 1.0f;
-        D_00337FE8.R = 0.2f;
-        D_00337FE8.G = 1.0f;
-        D_00337FE8.B = 0.2f;
+        D_00337FE8.Colour.A = 1.0f;
+        D_00337FE8.Colour.R = 0.2f;
+        D_00337FE8.Colour.G = 1.0f;
+        D_00337FE8.Colour.B = 0.2f;
         func_001A82E8(this, Unknown30, 0x60, 320.0f, 215.0f, Unknown34, 0.0f);
     }
 }
@@ -886,16 +886,16 @@ void cPopAsyncLoadOverlay::func_001C0060()
     float width = 600.0f - func_0019DC78(reinterpret_cast<tFE3DFont*>(font),
                                          func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x175), 0,
                                          1.0f);
-    D_00337FE8.A = 1.0f;
-    D_00337FE8.R = 1.0f;
-    D_00337FE8.G = 1.0f;
-    D_00337FE8.B = 1.0f;
+    D_00337FE8.Colour.A = 1.0f;
+    D_00337FE8.Colour.R = 1.0f;
+    D_00337FE8.Colour.G = 1.0f;
+    D_00337FE8.Colour.B = 1.0f;
     func_0019D568(font, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x175), 1.0f, width, 440.0f);
     func_00250D60(Unknown2C * (1.0f / 120.0f) * 3.1415927f);
-    D_00337FE8.A = 1.0f;
-    D_00337FE8.R = 1.0f;
-    D_00337FE8.G = 1.0f;
-    D_00337FE8.B = 1.0f;
+    D_00337FE8.Colour.A = 1.0f;
+    D_00337FE8.Colour.R = 1.0f;
+    D_00337FE8.Colour.G = 1.0f;
+    D_00337FE8.Colour.B = 1.0f;
 }
 #endif
 
@@ -1260,7 +1260,13 @@ INCLUDE_ASM("ui/overlayman", func_001BD3B8);
 
 INCLUDE_ASM("ui/overlayman", func_001BD898);
 
-INCLUDE_ASM("ui/overlayman", func_001BDA18__23cSelectNextEventOverlayRC8t4Vector);
+INCLUDE_ASM("ui/overlayman", func_001BDA18__14cUnknown337FE8RC5tARGB);
+#ifdef SKIP_ASM
+void cUnknown337FE8::func_001BDA18(const tARGB& colour)
+{
+    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
+}
+#endif
 
 INCLUDE_ASM("ui/overlayman", func_001BDA30__23cSelectNextEventOverlayi);
 

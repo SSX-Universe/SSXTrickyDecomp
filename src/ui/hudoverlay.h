@@ -27,7 +27,6 @@ public:
     void func_001A1EB0();
     void func_001A6860(int index); // picks the layout for one of the views
     float func_001A68F8(float time, float scale); // a bounce that dies out
-    void func_001A6AB8(const t4Vector& v);
     void func_001A6AD0(int index);
     int func_001A6AE0();
     tHUDEntry* func_001A6AF0(int index);

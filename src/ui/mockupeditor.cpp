@@ -128,7 +128,7 @@ void cUnknown1D3BB0::func_001D3C00(int selected)
     if (selected && D_0033F010 > 30) {
         alpha = 0.4f;
     }
-    D_00337FE8.A *= alpha;
+    D_00337FE8.Colour.A *= alpha;
     if (Type == MOCKUPITEM_TEXTURE) {
         if (ScaleX == -1.0f || ScaleY == -1.0f) {
             func_0014EED0(func_001F9E50(D_00337C58->Unknown728, Record), X, Y, UnknownC0, 1.0f, 1.0f);
@@ -360,7 +360,7 @@ INCLUDE_ASM("ui/mockupeditor", func_001D4338__14cUnknown1D42F0);
 void cUnknown1D42F0::func_001D4338()
 {
     if (Count > 0 && Visible) {
-        D_00337FE8.A = 1.0f;
+        D_00337FE8.Colour.A = 1.0f;
         func_0019D3F0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60), "PRESS START TO EXIT MOCKUP EDITOR", 0.82f, 18.0f, 445.0f);
         for (int i = 0; i < Count; i++) {
             if (Current == i) {

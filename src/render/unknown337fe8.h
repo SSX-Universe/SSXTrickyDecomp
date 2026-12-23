@@ -11,6 +11,12 @@ public:
     void func_00181A48(const tRGB& colour) { func_00182040(colour.R, colour.G, colour.B); }
     void func_0014F5F0(float a, float r, float g, float b);
     void func_0018DF60(tRGB colour, float alpha) { func_0014F5F0(alpha, colour.R, colour.G, colour.B); }
+    void func_0014EEE8(const tARGB& colour); // sets the colour
+    // The copies of func_0014EEE8 that four other files hold; nothing calls them.
+    void func_001A6AB8(const tARGB& colour);
+    void func_001BDA18(const tARGB& colour);
+    void func_001F0560(const tARGB& colour);
+    void func_00268CE0(const tARGB& colour);
     void func_0019C1E8(float x1, float y1, float x2, float y2); // a line
     void func_0019B108(float x, float y, float w, float h); // a filled rectangle
     void func_0018DF38(const tRect& rect) { func_0019B108(rect.X, rect.Y, rect.W, rect.H); }

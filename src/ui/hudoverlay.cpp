@@ -109,11 +109,11 @@ float cHUDOverlay::func_001A68F8(float time, float scale)
 
 INCLUDE_ASM("ui/hudoverlay", func_001A6998);
 
-INCLUDE_ASM("ui/hudoverlay", func_001A6AB8__11cHUDOverlayRC8t4Vector);
+INCLUDE_ASM("ui/hudoverlay", func_001A6AB8__14cUnknown337FE8RC5tARGB);
 #ifdef SKIP_ASM
-void cHUDOverlay::func_001A6AB8(const t4Vector& v)
+void cUnknown337FE8::func_001A6AB8(const tARGB& colour)
 {
-    func_0014F5F0(v.Vector.X, v.Vector.Y, v.Vector.Z, v.Vector.W);
+    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
 }
 #endif
 

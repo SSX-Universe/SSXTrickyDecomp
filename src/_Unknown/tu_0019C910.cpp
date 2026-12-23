@@ -152,7 +152,7 @@ void cFont::text(float x, float y, float scale, const char* str)
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
     graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / Unknown30,
-                           1.0f / Unknown34, D_00337FE8.Colour, D_00337FE8.Z);
+                           1.0f / Unknown34, D_00337FE8.Colour, D_00337FE8.Unknown10);
 }
 #endif
 
@@ -170,7 +170,7 @@ void cFont::text(float x, float y, float scale, const unsigned short* str)
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
     graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / Unknown30,
-                           1.0f / Unknown34, D_00337FE8.Colour, D_00337FE8.Z);
+                           1.0f / Unknown34, D_00337FE8.Colour, D_00337FE8.Unknown10);
 }
 #endif
 

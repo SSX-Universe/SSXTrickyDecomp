@@ -19,7 +19,6 @@ struct tARGB {
         G = g;
         B = b;
     }
-    void func_0014EEE8(const tARGB& colour); // sets the four components
 
     /* 0x0 */ float A;
     /* 0x4 */ float R;
