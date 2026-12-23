@@ -266,14 +266,14 @@ void cFE3DCameraScripted::destroyListNode()
 
 INCLUDE_ASM("fe/fe3danim", unknownSlot10__19cFE3DCameraScriptedi);
 #ifdef SKIP_ASM
-// 94.7%, see doc/problematic_functions.md
+// 99.1%, see doc/problematic_functions.md
 float func_002510F8(float x);
 
 // Places the view where the script's current frame has the camera.
 void cFE3DCameraScripted::unknownSlot10(int value)
 {
     if (Unknown14) {
-        const tFE3DCameraFrame& frame = Unknown0B0->Unknown1C;
+        const cCamAnimFrame& frame = Unknown0B0->Frame;
         t4Matrix view = t4Matrix::Identity;
         view.Rows[1].Vector.Y = 0.0f;
         view.Rows[2].Vector.Y = 1.0f;
@@ -282,8 +282,9 @@ void cFE3DCameraScripted::unknownSlot10(int value)
         t4Vector position;
         t4Vector eye;
         t3Vector angles;
-        angles = t3Vector(frame.Unknown58.Vector.X, frame.Unknown58.Vector.Y, frame.Unknown58.Vector.Z);
-        position = t4Vector(frame.Unknown4C.Vector.X, frame.Unknown4C.Vector.Y, frame.Unknown4C.Vector.Z, 1.0f);
+        frame.getAngles(angles);
+        frame.getPosition(position);
+        float focalLength = frame.Vals[11];
         eye = position;
         angles.Vector.X *= 3.14159265f / 180.0f;
         angles.Vector.Y *= 3.14159265f / 180.0f;
@@ -291,8 +292,8 @@ void cFE3DCameraScripted::unknownSlot10(int value)
         position = -1.0f * position;
         position.Vector.W = 1.0f;
         float fov = 3.14159265f / 4.0f;
-        if (frame.Unknown78 > 0.0f) {
-            fov = func_002510F8(8.9979506f / frame.Unknown78) * 2.0f;
+        if (focalLength > 0.0f) {
+            fov = func_002510F8(8.9979506f / focalLength) * 2.0f;
         }
         t4Vector axis(1.0f, 0.0f, 0.0f, 0.0f);
         rotate(view, axis, angles.Vector.X - 3.14159265f / 2.0f);
