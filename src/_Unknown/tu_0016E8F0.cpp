@@ -24,12 +24,6 @@ static inline const t3Vector& asVector3(const t4Vector& v)
     return reinterpret_cast<const t3Vector&>(v);
 }
 
-// Descriptive name: the bones of a set, or none without a set. Only here to say it once; it costs no match.
-static inline t4Matrix* getBones(cAIUnknown3CF8* set)
-{
-    return set ? set->Unknown4 : 0;
-}
-
 // Component i (SSX 3's t4Vector has the same operator[], which adds the index to the base; so does retail here).
 static inline float getComponent(const t3Vector& v, int i)
 {
@@ -54,9 +48,8 @@ void tCamData::func_0016E8F0(float first, float second)
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016E900__8tCamDataP8tCamShotP10tCamTargetiPf);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
 // Places the shot's camera: behind the target it follows, or where the file says. snap: at once, not smoothly. Whether the
-// course was in the way.
+// course was in the way. The match needs the bones to have their names: 97.3% without.
 int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float* angle)
 {
     float areaAngle = 0.0f;
@@ -101,10 +94,10 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
         }
         if (Unknown11C->Unknown0FC && Unknown11C->Unknown000 && targets[Unknown11C->Unknown004].Boarder &&
             Unknown11C->Unknown02C != -1 && Unknown11C->Unknown02C != -2) {
+            cAIUnknown3CF8* set = targets[Unknown11C->Unknown004].Boarder->Unknown79C.Unknown3CF8;
+            t4Matrix* bones = set ? set->Unknown4 : 0;
             t4Vector direction(0.0f, 100.0f, 0.0f, 0.0f);
-            direction =
-                getBones(targets[Unknown11C->Unknown004].Boarder->Unknown79C.Unknown3CF8)[Unknown11C->Unknown02C] *
-                direction;
+            direction = bones[Unknown11C->Unknown02C] * direction;
             pitch += EA::Math::fATan2(direction.Vector.Z, EA::Math::fSqrt(direction.Vector.X * direction.Vector.X +
                                                                          direction.Vector.Y * direction.Vector.Y));
             follows = 1;
@@ -139,10 +132,10 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
         }
         if (Unknown11C->Unknown0D8 && Unknown11C->Unknown000 && targets[Unknown11C->Unknown004].Boarder &&
             Unknown11C->Unknown02C != -1 && Unknown11C->Unknown02C != -2) {
+            cAIUnknown3CF8* set = targets[Unknown11C->Unknown004].Boarder->Unknown79C.Unknown3CF8;
+            t4Matrix* bones = set ? set->Unknown4 : 0;
             t4Vector direction(0.0f, 100.0f, 0.0f, 0.0f);
-            direction =
-                getBones(targets[Unknown11C->Unknown004].Boarder->Unknown79C.Unknown3CF8)[Unknown11C->Unknown02C] *
-                direction;
+            direction = bones[Unknown11C->Unknown02C] * direction;
             yaw -= EA::Math::fATan2(direction.Vector.X, direction.Vector.Y);
             follows = 1;
         }
@@ -169,14 +162,18 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
         if (Unknown11C->Unknown028 && targets[Unknown11C->Unknown004].Boarder) {
             cBoarder* boarder = targets[Unknown11C->Unknown004].Boarder;
             if (Unknown11C->Unknown02C != -1 && Unknown11C->Unknown02C != -2) {
-                offset += asVector3(getBones(boarder->Unknown79C.Unknown3CF8)[Unknown11C->Unknown02C].getOffset());
+                cAIUnknown3CF8* set = boarder->Unknown79C.Unknown3CF8;
+                t4Matrix* bones = set ? set->Unknown4 : 0;
+                offset += asVector3(bones[Unknown11C->Unknown02C].getOffset());
                 offset -= targets[Unknown11C->Unknown004].Position;
             } else if (Unknown11C->Unknown02C == -1) {
                 offset += reinterpret_cast<const t3Vector&>(
                               static_cast<const t4Vector&>(boarder->Unknown4A60.getOffset())) -
                           targets[Unknown11C->Unknown004].Position;
             } else {
-                offset += asVector3(getBones(boarder->Unknown79C.Unknown3CFC)->getOffset());
+                cAIUnknown3CF8* set = boarder->Unknown79C.Unknown3CFC;
+                t4Matrix* bones = set ? set->Unknown4 : 0;
+                offset += asVector3(bones->getOffset());
                 offset -= targets[Unknown11C->Unknown004].Position;
             }
         }
@@ -217,14 +214,14 @@ int tCamData::func_0016E900(tCamShot* shot, tCamTarget* targets, int snap, float
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016FB08__FP8t3VectorPC8t3Vectorf);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
 // Puts a camera on the ground or wall that is within size of it, size off the surface: above and below as seen towards the
 // target, then to the sides. Whether there is one.
 int func_0016FB08(t3Vector* position, const t3Vector* target, float size)
 {
     t4Vector from(*position, 1.0f);
-    t4Vector front = !(t4Vector(*target, 1.0f) - from);
     tIntersectInfo info;
+    t4Vector toTarget = t4Vector(*target, 1.0f) - from; // the match needs the name: 98.4% without
+    t4Vector front = !toTarget;
     t4Vector up(0.0f, 0.0f, 1.0f, 0.0f);
     up = !(up - (up * front) * front);
     up *= size;
@@ -245,7 +242,6 @@ int func_0016FB08(t3Vector* position, const t3Vector* target, float size)
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_0016FE60__FP8t3VectorPC8t3Vectorf);
 #ifdef SKIP_ASM
-// 97.9%, see doc/problematic_functions.md
 // Keeps a camera out of the course on its way from the target, distance away. Whether something was in the way.
 int func_0016FE60(t3Vector* position, const t3Vector* target, float distance)
 {
@@ -262,7 +258,8 @@ int func_0016FE60(t3Vector* position, const t3Vector* target, float distance)
         }
         line = cWorldLine(t4Vector(centre, 1.0f), from, 0.0f, kIntPrecision_High);
         if (func_0025C690(&D_00346488, &line, &info)) {
-            *position -= asVector3(((from - info.Ipos) * info.Inorm) * info.Inorm);
+            t4Vector pastHit = from - info.Ipos; // the match needs the name: 97.9% without
+            *position -= asVector3((pastHit * info.Inorm) * info.Inorm);
             from = t4Vector(*position, 1.0f);
             line = cWorldLine(t4Vector(centre, 1.0f), from, 0.0f, kIntPrecision_High);
             if (func_0025C690(&D_00346488, &line, &info)) {
