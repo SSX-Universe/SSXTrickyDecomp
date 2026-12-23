@@ -296,7 +296,6 @@ void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterModify);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 cFE3DState* cFE3DStateCharacterModify::func_002764A0()
 {
     cFE3DState* next = 0;
@@ -882,7 +881,7 @@ void cFE3DStateTrickBook::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next
         int trick = Unknown60 * 5 + entry;
         char text[0x70];
         tVec4F colour;
-        gGenTrickName(text, func_00154638(D_0032B390.func_00164330(character), trick));
+        gGenTrickName(text, &func_00154638(D_0032B390.func_00164330(character), trick)->Name);
         func_0019E840(trick / 5, &colour);
         Unknown100->unknownSlot9(colour);
         func_002B0FB8(Unknown10C, reinterpret_cast<unsigned short*>(text));

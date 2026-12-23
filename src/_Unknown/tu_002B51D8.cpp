@@ -83,13 +83,13 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
             first = func_0026E538(Unknown198);
             last = func_0026E538(Unknown19C);
             if (last != Unknown19C) {
-                func_0026DF58(Unknown19C, last);
+                func_0026DF58(static_cast<cFE3DWidget*>(Unknown19C), static_cast<cFE3DWidget*>(last));
             }
         } else {
             first = func_0026E5C8(Unknown198);
             last = func_0026E5C8(Unknown19C);
             if (first != Unknown198) {
-                func_0026DD60(Unknown198, first);
+                func_0026DD60(static_cast<cFE3DWidget*>(Unknown198), static_cast<cFE3DWidget*>(first));
             }
         }
         Unknown198 = first;

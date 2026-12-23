@@ -34,7 +34,6 @@ void func_00262020(tFE3DUnknown70* manager);
 extern const unsigned short D_003AF5C8[];
 extern int D_003352C0[12]; // the characters in the order of the front end
 void func_001545B8();
-const tTrickNameDef* func_00154638(int page, int index);
 void func_002621A0(tFE3DUnknown70* manager);
 void func_0019E840(int index, tVec4F* colour);
 void func_00154580();
