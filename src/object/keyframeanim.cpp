@@ -30,7 +30,7 @@ void cAnimFrame::update(float time)
 
 INCLUDE_ASM("object/keyframeanim", update__14cMeshAnimFramef);
 
-INCLUDE_ASM("object/keyframeanim", func_001CB658);
+INCLUDE_ASM("object/keyframeanim", func_001CB658__14cMeshAnimFrameRC8t4Matrix);
 
 INCLUDE_ASM("object/keyframeanim", __13cCamAnimFramePC11tAnimRecordf);
 #ifdef SKIP_ASM

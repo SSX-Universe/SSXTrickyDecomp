@@ -70,6 +70,8 @@ public:
 class cMeshAnimFrame : public cAnimFrame {
 public:
     cMeshAnimFrame();
+    void func_001CB658(const t4Matrix& matrix);
+    void writeToReplayFrame(class cBxReplayFrame* data);
     virtual ~cMeshAnimFrame();
     virtual void update(float time);
     void init();

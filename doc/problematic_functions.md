@@ -5,6 +5,13 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_00199258__14cAnimComboNode` | `_Unknown/tu_00198810` | 83.3% | Frame loop and transform call register choices differ. | Compared the two loops and the base fallback. |
+| `signal__14cAnimComboNodeif` | `_Unknown/tu_00198810` | 69.5% | Matrix copy loop and start time load scheduling. | Tried indexed mesh access and a walking pointer. |
+| `update__14cAnimComboNode` | `_Unknown/tu_00198810` | 97.8% | Saved registers for the node and base are swapped. | Tried early return, local base pointer and operand order. |
+| `__14cAnimComboNodeiP14cBxReplayFrame` | `_Unknown/tu_00198810` | 70.7% | Matrix allocation and array construction loop differ. | Used the retail ComboXform allocation name and pool flag with t4Matrix. |
+| `signal__14cAnimDeltaNodeif` | `_Unknown/tu_00198810` | 91.7% | Nop placement at the division. | Checked branch and delta calculation. |
+| `func_00199CC8__15cAnimObjectNodeRC8t4VectorRC8t3Vector` | `_Unknown/tu_00198810` | 73.8% | Retail reloads the bounds pointer after the quadword copy. | Tried local bounds and component copies. |
+| `func_00199258__15cAnimObjectNode` | `_Unknown/tu_00198810` | 87.2% | Frame array reload and loop scheduling. | Compared guard return, do loop and local frame pointer. |
 | `isForkInPath__10cEventPathff` | `_Unknown/tu_00196990` | 96.9% | One extra retail nop before the second comparison. | Checked the negative bounds and base call. |
 | `func_00139210__9cComputer` | `_Unknown/tu_00138210` | 88.4% | Compiler walks a pointer while retail indexes the event list. | Tried local list and event pointers, early return and break. |
 | `func_00138AC0__9cComputerPUi` | `_Unknown/tu_00138210` | 92.6% | Mask construction and float conversion scheduling differ. | Explicit six-bit field insertion after scaling by 31. |

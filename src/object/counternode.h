@@ -18,7 +18,9 @@ struct tMeshData {
 struct tModelMesh {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ tMeshData* Data; // 0 for none
-    /* 0x08 */ char Unknown08[0x10];
+    /* 0x08 */ char Unknown08[8];
+    /* 0x10 */ int Unknown10; // nonzero when the mesh has an animation frame
+    /* 0x14 */ char Unknown14[4];
 };
 
 // A model, as far as the controller nodes use it (the SSX 3 decomp's tModelRecord has a resource ID, then the
