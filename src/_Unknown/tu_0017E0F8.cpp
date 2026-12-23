@@ -60,6 +60,19 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180E00);
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001811A0);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181470__Fi);
+#ifdef SKIP_ASM
+#include "ai/ai.h"
+#include "bx/appman.h"
+
+// 83.6%, see doc/problematic_functions.md
+cAIUnknownA0* func_00181470(int id)
+{
+    if (id < D_00337C58->Unknown730->Unknown294) {
+        return D_00337C58->Unknown730->Views[id].Unknown10;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001814A8__13cAIUnknown730i);
 

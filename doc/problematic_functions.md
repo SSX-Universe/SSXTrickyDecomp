@@ -5,6 +5,9 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_00181470__Fi` | `_Unknown/tu_0017E0F8` | 83.6% | Retail copies view index to a1 and uses a0 for game pointer. | Tried local game pointer and direct access. |
+| `func_001776D0__12cAIUnknownA0i` | `_Unknown/tu_00175450` | 74.2% | Mode store scheduled before return delay slot. | Tried all store orders and chained flag assignment. |
+| `func_00113A88__3cAI` | `ai/aistate` | 84.6% | Loop uses fewer saved registers for player and input arrays. | Tried local array pointers and direct indexing. |
 | `func_002B7700__Fv` | `_Unknown/tu_002B71D0` | 65.7% | Retail forms the state address before loading offset 0x14. The compiler folds the offset into the relocation. | Direct member access and a local state pointer. |
 | `func_00136E38__15cBoarderHandlerP8t4Matrix` | `ai/boarderrender` | 68.2% | Retail reloads the rider pointer between row copies. The compiler keeps it in a2. | Four row assignments and whole matrix assignment. |
 | `__17tOverlapIndexPooli` | `_Unknown/tu_0014F608` | 88.3% | Saved registers swapped for this and allocation result. | Local array pointer, member indexing and allocation by count or capacity. |

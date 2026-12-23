@@ -154,6 +154,20 @@ public:
     int func_00175E50();
     void func_00173A98();
     void func_00177DB0();
+    void func_001776D0(int mode);
+    void func_001776F0(int value);
+
+    /* 0x000 */ char Unknown000[4];
+    /* 0x004 */ int Unknown004;
+    /* 0x008 */ int Unknown008;
+    /* 0x00C */ char Unknown00C[8];
+    /* 0x014 */ int PreviousMode;
+    /* 0x018 */ char Unknown018[8];
+    /* 0x020 */ int Unknown020;
+    /* 0x024 */ char Unknown024[0x10];
+    /* 0x034 */ int Unknown034;
+    /* 0x038 */ char Unknown038[0x3F0];
+    /* 0x428 */ int Mode;
 };
 // What the application keeps at 0x72C (unnamed).
 class cAIUnknown72C {
@@ -430,7 +444,7 @@ public:
     void func_0011AFE8();
     void func_0011E958(float value);
     void func_0011E608();
-    int func_0011CA88();
+    cAIUnknownA0* func_0011CA88();
     int func_0011D998();
     int func_0011D9E0();
     bool func_0011F488();
@@ -609,7 +623,7 @@ void func_0013BAD8(const char* name);
 void func_00181D50(cAIUnknown730* game);
 void func_00136E70(cBoarderHandler* object);
 void func_00136EA0(cBoarderHandler* object);
-int func_00181470(int id);
+cAIUnknownA0* func_00181470(int id);
 void func_00180B58(cAIUnknown730* game);
 void func_001FF2B0(cAIUnknown72C* obj, float value);
 int* func_00169B60(void* list, int* count);

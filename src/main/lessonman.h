@@ -47,6 +47,8 @@ public:
 
 class cLessonRiderLink {
 public:
+    int func_00179758(int input);
+    int func_001797A8(int input);
     /* 0x0 */ cLessonRiderControl* Unknown0;
 };
 

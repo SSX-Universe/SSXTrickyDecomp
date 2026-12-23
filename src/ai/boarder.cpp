@@ -808,7 +808,7 @@ void cAIUnknown5AE0Base::func_0011C9A0()
 
 INCLUDE_ASM("ai/boarder", func_0011CA88__8cBoarder);
 #ifdef SKIP_ASM
-int cBoarder::func_0011CA88()
+cAIUnknownA0* cBoarder::func_0011CA88()
 {
     if (Unknown38 != -1) {
         return func_00181470(Unknown38);

@@ -1,4 +1,9 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ai/ai.h"
+
+extern int D_00337774;
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00175450);
 
@@ -32,9 +37,34 @@ INCLUDE_ASM("_Unknown/tu_00175450", func_00177078);
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00177640);
 
-INCLUDE_ASM("_Unknown/tu_00175450", func_001776D0);
+INCLUDE_ASM("_Unknown/tu_00175450", func_001776D0__12cAIUnknownA0i);
+#ifdef SKIP_ASM
+// 74.2%, see doc/problematic_functions.md
+void cAIUnknownA0::func_001776D0(int mode)
+{
+    if (mode != Mode) {
+        Unknown008 = 1;
+        Unknown004 = 1;
+        Mode = mode;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00175450", func_001776F0);
+INCLUDE_ASM("_Unknown/tu_00175450", func_001776F0__12cAIUnknownA0i);
+#ifdef SKIP_ASM
+void cAIUnknownA0::func_001776F0(int value)
+{
+    if (!Unknown034 && !D_00337774) {
+        if (value == 1 && Mode != 3) {
+            PreviousMode = Mode;
+            Unknown020 = 0;
+            func_001776D0(3);
+        } else if (value == 0 && Mode == 3) {
+            func_001776D0(PreviousMode);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00177758);
 

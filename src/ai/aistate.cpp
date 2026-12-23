@@ -124,6 +124,28 @@ void cRaceHandler::OnGainState(cAI& ai)
 INCLUDE_ASM("ai/aistate", OnUpdate__12cRaceHandlerR3cAI);
 
 INCLUDE_ASM("ai/aistate", func_00113A88__3cAI);
+#ifdef SKIP_ASM
+#include "main/lessonman.h"
+#include "replay/replay.h"
+
+// 84.6%, see doc/problematic_functions.md
+void cAI::func_00113A88()
+{
+    cAIUnknown730* game = D_00337C58->Unknown730;
+    if (game->Unknown1C->CurrentAIState != AIS_Race || (game->Unknown40 && game->Unknown40->isPlayback())) {
+        return;
+    }
+    for (int i = 0; i < Unknown7C; i++) {
+        cAIUnknownPlayer* player = Unknown8C[i];
+        if (UnknownE4[i] && player->Unknown870->func_00179758(31)) {
+            player->Unknown0->func_0011CA88()->func_001776F0(1);
+        } else {
+            UnknownE4[i] = player->Unknown870->func_001797A8(31);
+            player->Unknown0->func_0011CA88()->func_001776F0(0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/aistate", func_00113BB0__3cAI);
 #ifdef SKIP_ASM
