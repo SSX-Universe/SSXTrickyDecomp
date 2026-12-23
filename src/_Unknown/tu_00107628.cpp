@@ -5,7 +5,7 @@ void func_00106DC0(cBoarder* rider); // empty (_Unknown/unk_00106DC0)
 
 INCLUDE_ASM("_Unknown/tu_00107628", func_00107628__17cRailSlideControl);
 #ifdef SKIP_ASM
-// 90.5%, see doc/problematic_functions.md
+// 91.4%, see doc/problematic_functions.md
 void cRailSlideControl::func_00107628()
 {
     switch (cRailSlideControlState::Unknown08) {
