@@ -21,7 +21,7 @@ cMidiSys::cMidiSys(int MaxBanks, eSOUNDDEF_MODE audioMode)
 {
     SNDmidiinit();
     mMidiBank = new ("MIDIBANKS", 0) tMidiBank[4];
-    D_00343124 = this;
+    gpMidiSys = this;
 }
 #endif
 
@@ -32,7 +32,7 @@ cMidiSys::~cMidiSys()
     if (mMidiBank) {
         delete[] mMidiBank;
     }
-    D_00343124 = 0;
+    gpMidiSys = 0;
     SNDmidirestore();
 }
 #endif
@@ -88,7 +88,7 @@ int cMidiSys::MIDI_Play()
             if (vol == 0) {
                 break;
             }
-            MONITOR_Create(delayTime, static_cast<tMonitorCallback>(&cMidiSys::func_00222798), OPTS_GetVolControl(),
+            MONITOR_Create(delayTime, static_cast<tMonitorCallback>(&cMidiSys::EchoCallback), OPTS_GetVolControl(),
                            mMidiBank[inst].mBank, reinterpret_cast<int>(mMidiBank[inst].mData), vol, 0);
         }
     }
@@ -97,14 +97,14 @@ int cMidiSys::MIDI_Play()
 }
 #endif
 
-INCLUDE_ASM("sound/midisys", func_00222798__8cMidiSysP16cMonitorInstance);
+INCLUDE_ASM("sound/midisys", EchoCallback__8cMidiSysP16cMonitorInstance);
 #ifdef SKIP_ASM
-int cMidiSys::func_00222798(cMonitorInstance* instance)
+int cMidiSys::EchoCallback(cMonitorInstance* instance)
 {
-    D_00343124->MIDI_Open(instance->mData1, reinterpret_cast<char*>(instance->mData2));
-    D_00343124->OPTS_VolControl(static_cast<float*>(instance->mPtr));
-    D_00343124->OPTS_Vol(instance->mData3);
-    D_00343124->MIDI_Play();
+    gpMidiSys->MIDI_Open(instance->mData1, reinterpret_cast<char*>(instance->mData2));
+    gpMidiSys->OPTS_VolControl(static_cast<float*>(instance->mPtr));
+    gpMidiSys->OPTS_Vol(instance->mData3);
+    gpMidiSys->MIDI_Play();
     return 1;
 }
 #endif

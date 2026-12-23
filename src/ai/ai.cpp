@@ -14,9 +14,9 @@
 #endif
 #include "realmem.h"
 
-INCLUDE_ASM("ai/ai", func_001108F0__3cAI);
+INCLUDE_ASM("ai/ai", init__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_001108F0()
+void cAI::init()
 {
     cBxSortObjNode::ObjNodeSortIndex = 1;
     cBxSortObjNode::ObjNodeNoSortIndex = 1;
@@ -33,7 +33,7 @@ void cAI::func_001108F0()
     for (int i = 3; i >= 0; i--) {
         Unknown6C[i] = 0;
     }
-    func_00110BF8();
+    InitPlayers();
 }
 #endif
 
@@ -41,51 +41,51 @@ INCLUDE_ASM("ai/ai", func_00110980__3cAI);
 #ifdef SKIP_ASM
 void cAI::func_00110980()
 {
-    D_00343050->func_00235B70();
-    D_00343050->func_002356A0();
+    D_00343050->StopAISpeech();
+    D_00343050->PurgeScriptSpeech();
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_001109B0__3cAI);
+INCLUDE_ASM("ai/ai", loadRaceSounds__3cAI);
 #ifdef SKIP_ASM
-int cAI::func_001109B0()
+int cAI::loadRaceSounds()
 {
     int count;
-    int* list = D_0032EDC0.func_00169B60(&count);
+    int* list = D_0032EDC0.getSounds(&count);
     if (count == 0) {
         return 0;
     }
-    D_00343050->func_002355C8();
+    D_00343050->InitScriptSpeech();
     for (int i = 0; i < count; i++) {
-        D_00343050->func_002356F0(list[i]);
+        D_00343050->QueueScriptLine(list[i]);
     }
     return 0;
 }
 
 #endif
 
-INCLUDE_ASM("ai/ai", func_00110A40__3cAI);
+INCLUDE_ASM("ai/ai", startRaceView__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_00110A40()
+void cAI::startRaceView()
 {
-    const char* list = D_0032EDC0.func_00169BB8();
-    D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
-    D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175DE0(list, 1);
-    func_001FF2B0(D_00337C58->Unknown72C, 1.0f);
+    const char* list = D_0032EDC0.getViewName();
+    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
+    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript(list, 1);
+    startSqueeze(cAppMan::TheAppMan->Unknown72C, 1.0f);
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00110AB8__3cAI);
+INCLUDE_ASM("ai/ai", checkSkip__3cAI);
 #ifdef SKIP_ASM
-int cAI::func_00110AB8()
+int cAI::checkSkip()
 {
     int pressed = 0;
-    for (int i = 0; i < D_00337C58->Pads->NumPads; i++) {
-        if (func_00110F28(i) && D_00337C58->Pads->func_0017A898(i)) {
-            cPadDevice* pad = D_00337C58->Pads->GetPad(i);
+    for (int i = 0; i < cAppMan::TheAppMan->Pads->NumPads; i++) {
+        if (isPadInUse(i) && cAppMan::TheAppMan->Pads->getKey(i)) {
+            cPadDevice* pad = cAppMan::TheAppMan->Pads->GetPad(i);
             int buttons = pad->Unknown10 & ~pad->Unknown0C;
             pad->Unknown2C = 0;
-            if (D_00337C58->Unknown58 == kLanguageJapanese) {
+            if (cAppMan::TheAppMan->Unknown58 == kLanguageJapanese) {
                 if (buttons & 0xC0) {
                     pressed = 1;
                     pad->Unknown0C |= pad->Unknown10 & 0xC0;
@@ -101,16 +101,16 @@ int cAI::func_00110AB8()
     }
     if (pressed) {
         func_00110980();
-        D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
+        cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
     }
     return pressed;
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00110BF8__3cAI);
+INCLUDE_ASM("ai/ai", InitPlayers__3cAI);
 #ifdef SKIP_ASM
 // Creates the pads' inputs, a player or a computer rider for each entry of the roster, and starts the models' loading.
-void cAI::func_00110BF8()
+void cAI::InitPlayers()
 {
     Unknown7C = Unknown80 = Unknown84 = Unknown88 = 0;
     for (int i = 0; i < 4; i++) {
@@ -122,14 +122,14 @@ void cAI::func_00110BF8()
         if (entry->Unknown65 < 0) {
             Unknown9C[Unknown80] = new ("Computer", 0x80000000) cComputer(8);
             Unknown9C[Unknown80]->func_00116A88(0);
-            Unknown9C[Unknown80]->func_00116A68(Unknown88, entry);
+            Unknown9C[Unknown80]->setEntry(Unknown88, entry);
             Boarders[Unknown88++] = Unknown9C[Unknown80++];
         } else {
-            Unknown6C[Unknown7C]->func_00179238(D_00337C58->Pads->GetPad(entry->Unknown65));
+            Unknown6C[Unknown7C]->setDefaults(cAppMan::TheAppMan->Pads->GetPad(entry->Unknown65));
             Unknown8C[Unknown7C] = new ("Player", 0x80000000) cPlayer(8);
             Unknown8C[Unknown7C]->func_00116A88(0);
-            Unknown8C[Unknown7C]->func_00116A68(Unknown88, entry);
-            Unknown8C[Unknown7C]->func_00152770(Unknown6C[Unknown7C]);
+            Unknown8C[Unknown7C]->setEntry(Unknown88, entry);
+            Unknown8C[Unknown7C]->setInput(Unknown6C[Unknown7C]);
             Boarders[Unknown88++] = Unknown8C[Unknown7C++];
         }
     }
@@ -139,11 +139,11 @@ void cAI::func_00110BF8()
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00110F28__3cAIi);
+INCLUDE_ASM("ai/ai", isPadInUse__3cAIi);
 #ifdef SKIP_ASM
-int cAI::func_00110F28(int arg)
+int cAI::isPadInUse(int arg)
 {
-    if (D_00337C58->Unknown730->Unknown40 && D_00337C58->Unknown730->Unknown40->Loaded) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown40 && cAppMan::TheAppMan->Unknown730->Unknown40->Loaded) {
         return arg == D_0032E5EC;
     }
     tAIUnknownTable* table = &D_0032B390;
@@ -161,9 +161,9 @@ int cAI::func_00110F28(int arg)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00110FA0__3cAI);
+INCLUDE_ASM("ai/ai", shutdown__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_00110FA0()
+void cAI::shutdown()
 {
     if (CurrentAIStateHandler) {
         CurrentAIStateHandler->OnLoseState(*this);
@@ -183,7 +183,7 @@ void cAI::func_00110FA0()
     }
     AsyncFile1.func_0023BEA0();
     AsyncFile0.func_0023BEA0();
-    D_003211A8.func_00159070();
+    D_003211A8.reset();
 }
 #endif
 
@@ -191,11 +191,11 @@ void cAI::func_00110FA0()
 INCLUDE_ASM("ai/ai", func_00111108__3cAIii);
 #ifdef SKIP_ASM
 void func_0023D4C8(unsigned int seed);
-int func_002CDFD8();
+int checkAllClasses();
 
 void cAI::func_00111108(int load, int restart)
 {
-    D_00337C58->Unknown730->Unknown38->func_001A7758();
+    cAppMan::TheAppMan->Unknown730->Unknown38->hideAll();
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     Unknown4F8 = 0;
     Tick = 0;
@@ -215,7 +215,7 @@ void cAI::func_00111108(int load, int restart)
             Unknown4F8 = 1;
             if (!UnknownE0 && !UnknownDC) {
                 for (int i = 0; i < roster->Count; i++) {
-                    Unknown124.func_002010C8(Boarders[i], 1);
+                    Unknown124.createTextures(Boarders[i], 1);
                 }
             }
         } else {
@@ -223,41 +223,41 @@ void cAI::func_00111108(int load, int restart)
                 tUnknown201A98 options;
                 options.func_00201A98();
                 if (UnknownE0 || UnknownDC) {
-                    Unknown124.func_00201790(Boarders[i], 1, options);
+                    Unknown124.loadBoarder(Boarders[i], 1, options);
                 } else {
-                    Unknown124.func_00201790(Boarders[i], 0, options);
+                    Unknown124.loadBoarder(Boarders[i], 0, options);
                 }
             }
         }
     }
     func_0023D4C8(roster->Unknown324);
-    cEventPath* path = D_00337FB8.func_00197EF0();
+    cEventPath* path = gPaths.getMainPath();
     int offset = (6 - Unknown88) / 2;
     for (int i = 0; i < Unknown88; i++) {
         Boarders[i]->func_00122D68();
-        Boarders[i]->func_00118068(path, D_00337FB8.func_00197EF8(i + offset));
-        Boarders[i]->func_00116AB8();
-        cBxCamera* camera = Boarders[i]->func_0011CA88();
+        Boarders[i]->setPaths(path, gPaths.getStartPath(i + offset));
+        Boarders[i]->initAlways();
+        cBxCamera* camera = Boarders[i]->getViewCamera();
         if (camera) {
-            camera->func_00173C50(Boarders[i]);
+            camera->setRider(Boarders[i]);
         }
     }
     for (int j = 5; j >= 0; j--) {
         UnknownE4[j] = 0;
     }
-    if (func_001148D0()) {
+    if (isLessonMode()) {
         if (load && !restart) {
-            D_003211A8.func_00158EA0(2, 1, 0, 0);
+            D_003211A8.loadMode(2, 1, 0, 0);
         }
         setAIState(AIS_LoadLesson);
     } else {
-        func_002CDFD8();
+        checkAllClasses();
         if (load) {
-            D_003211A8.func_00159070();
-            D_0032EDC0.func_00169698(D_0032B390.getRoster());
+            D_003211A8.reset();
+            D_0032EDC0.setup(D_0032B390.getRoster());
             int count;
-            int* list = D_0032EDC0.func_00169948(&count);
-            D_003211A8.func_00158EA0(1, restart ^ 1, list, count);
+            int* list = D_0032EDC0.getAnimations(&count);
+            D_003211A8.loadMode(1, restart ^ 1, list, count);
         }
         setAIState(AIS_PreRace);
     }
@@ -265,9 +265,9 @@ void cAI::func_00111108(int load, int restart)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_001114D0__3cAI);
+INCLUDE_ASM("ai/ai", restart__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_001114D0()
+void cAI::restart()
 {
     gBucketMan.purgeBucket(3);
     gBucketMan.purgeBucket(0xD);
@@ -300,10 +300,10 @@ void cAI::func_00111560()
     for (int i = 0; i < roster->Count; i++) {
         tAIUnknownEntry* entry = &roster->Entries[i];
         if (entry->Unknown65 < 0) {
-            Unknown9C[numComputer]->func_00116A68(i, entry);
+            Unknown9C[numComputer]->setEntry(i, entry);
             Boarders[i] = Unknown9C[numComputer++];
         } else {
-            Unknown8C[numHuman]->func_00116A68(i, entry);
+            Unknown8C[numHuman]->setEntry(i, entry);
             Boarders[i] = Unknown8C[numHuman++];
         }
         gBucketMan.add(Boarders[i]->Unknown5AE0, 8);
@@ -313,43 +313,43 @@ void cAI::func_00111560()
 #endif
 
 
-INCLUDE_ASM("ai/ai", func_00111708__3cAI);
+INCLUDE_ASM("ai/ai", startRace__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_00111708()
+void cAI::startRace()
 {
     setAIState(AIS_StartRace);
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00111738__3cAIi);
+INCLUDE_ASM("ai/ai", finishRace__3cAIi);
 #ifdef SKIP_ASM
-void cAI::func_00111738(int arg)
+void cAI::finishRace(int arg)
 {
-    if (D_00337C58->Unknown730->Unknown40) {
-        D_00337C58->Unknown730->Unknown40->endReplay();
-        if (D_00337C58->Unknown730->Unknown40->Loaded) {
+    if (cAppMan::TheAppMan->Unknown730->Unknown40) {
+        cAppMan::TheAppMan->Unknown730->Unknown40->endReplay();
+        if (cAppMan::TheAppMan->Unknown730->Unknown40->Loaded) {
             setAIState(AIS_ReplayEndRace);
             return;
         }
     }
-    func_00111820(arg);
+    rankRiders(arg);
     setAIState(AIS_EndRace);
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_001117F0__3cAI);
+INCLUDE_ASM("ai/ai", endLesson__3cAI);
 #ifdef SKIP_ASM
-void cAI::func_001117F0()
+void cAI::endLesson()
 {
     setAIState(AIS_EndLesson);
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00111820__3cAIi);
+INCLUDE_ASM("ai/ai", rankRiders__3cAIi);
 #ifdef SKIP_ASM
 // Ranks the riders at the end of a race: gives each a time or a score, keeps what each did for the results screen, sorts
 // them and records the places. place is the place the player took, or below zero to work the places out.
-void cAI::func_00111820(int place)
+void cAI::rankRiders(int place)
 {
     tAIUnknown3264& results = *D_0032B390.getResults();
     int i;
@@ -363,7 +363,7 @@ void cAI::func_00111820(int place)
         for (i = 0; i < Unknown88; i++) {
             for (int j = 0; j < Unknown88; j++) {
                 if (i != j) {
-                    Boarders[i]->func_0011F050(Boarders[j]);
+                    Boarders[i]->updateRelation(Boarders[j]);
                 }
             }
         }
@@ -372,15 +372,15 @@ void cAI::func_00111820(int place)
                 players[count++] = i;
             }
         }
-        if (count == 2 && D_0032B390.func_00166598(0) != players[0]) {
+        if (count == 2 && D_0032B390.findEntry(0) != players[0]) {
             int other = players[0];
             players[0] = players[1];
             players[1] = other;
         }
     } else if (roster->Unknown320 == kGameMode5 || roster->Unknown320 == kGameMode3 ||
                roster->Unknown320 == kGameMode7) {
-        for (int j = 0; j < D_0032B390.func_00164288(); j++) {
-            players[j] = D_0032B390.func_00166598(j);
+        for (int j = 0; j < D_0032B390.countPlayers(); j++) {
+            players[j] = D_0032B390.findEntry(j);
         }
     }
 
@@ -500,7 +500,7 @@ void cAI::func_00111820(int place)
                 }
                 score = times[next++];
             } else if (roster->Unknown320 == kGameMode7) {
-                score = rider->func_0011EA28();
+                score = rider->getRaceTime();
             } else {
                 score = times[place];
             }
@@ -552,11 +552,11 @@ void cAI::func_00111820(int place)
         }
         if (D_0032B390.Roster.Unknown320 != kGameMode1) {
             if (i == players[0]) {
-                D_0032B390.func_00166CB0(D_0032B390.func_00164330(D_0032B390.func_00166580(0)), stats,
+                D_0032B390.updateRiderRecords(D_0032B390.getRiderId(D_0032B390.getSlotId(0)), stats,
                                          D_0032B390.Roster.Unknown31C);
             }
-            if (D_0032B390.func_00164288() == 2 && i == players[1]) {
-                D_0032B390.func_00166CB0(D_0032B390.func_00164330(D_0032B390.func_00166580(1)), stats,
+            if (D_0032B390.countPlayers() == 2 && i == players[1]) {
+                D_0032B390.updateRiderRecords(D_0032B390.getRiderId(D_0032B390.getSlotId(1)), stats,
                                          D_0032B390.Roster.Unknown31C);
             }
         }
@@ -575,7 +575,7 @@ void cAI::func_00111820(int place)
         }
     }
     if (roster->Unknown320 == kGameMode4) {
-        D_0032B390.func_00114F70();
+        D_0032B390.keepRiderRelations();
     }
     SORT_shell(Unknown88, scores, order);
     for (i = 0; i < Unknown88; i++) {
@@ -587,10 +587,10 @@ void cAI::func_00111820(int place)
 }
 #endif
 
-INCLUDE_ASM("ai/ai", func_00112550__3cAI);
+INCLUDE_ASM("ai/ai", startModeScripts__3cAI);
 #ifdef SKIP_ASM
 // Passes the name of the game mode the current mode number (D_0032DE8C) belongs to.
-void cAI::func_00112550()
+void cAI::startModeScripts()
 {
     switch (D_0032DE8C) {
     case 1:
@@ -720,7 +720,7 @@ void cAI::writeToReplayFrame(cBxReplayFrame* data)
     state->StateSize = 0x18;
     state->StateMarker = 0xDEADBEF1;
     data->write(reinterpret_cast<const char*>(state), 0x18);
-    data->func_0017D260();
+    data->writeSortIndices();
 }
 #endif
 
@@ -729,7 +729,7 @@ INCLUDE_ASM("ai/ai", readFromReplayFrame__3cAIP14cBxReplayFrame);
 void cAI::readFromReplayFrame(cBxReplayFrame* data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cAIState*>(this)), 0x18);
-    data->func_0017D2A0();
+    data->readSortIndices();
     tAIState state = CurrentAIState;
     forceAIState(PreviousAIState);
     PreviousAIStateHandler = CurrentAIStateHandler;

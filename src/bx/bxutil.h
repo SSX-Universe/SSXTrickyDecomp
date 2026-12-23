@@ -21,7 +21,7 @@ public:
 };
 
 extern cRandom BXrandom; // 0x00345E58
-extern cRandom D_00345E70; // SSX 3's AIrandom
+extern cRandom AIrandom; // SSX 3's AIrandom
 
 void BXsrand(unsigned int seed);
 unsigned int BXrand();

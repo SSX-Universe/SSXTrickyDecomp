@@ -213,7 +213,7 @@ INCLUDE_ASM("_Unknown/tu_001C7E90", AddShadow__13cPlayerShadow);
 #ifdef SKIP_ASM
 void cPlayerShadow::AddShadow()
 {
-    D_00337C58->Unknown724->func_001E8FD8(&t4Vector(mProjPos, 1.0f), &mCProjMat, &mUVProjMat, 1.0f, mLockTexture);
+    cAppMan::TheAppMan->Unknown724->AddProjectiveTexture(&t4Vector(mProjPos, 1.0f), &mCProjMat, &mUVProjMat, 1.0f, mLockTexture);
 }
 #endif
 
@@ -237,7 +237,7 @@ INCLUDE_ASM("_Unknown/tu_001C7E90", LockShadowTexture__13cPlayerShadow);
 void cPlayerShadow::LockShadowTexture()
 {
     if (mLockTexture < 0) {
-        mLockTexture = D_00337C58->Unknown724->AddLockedFrameTexture(mShadowTexWidth, mShadowTexHeight, 2);
+        mLockTexture = cAppMan::TheAppMan->Unknown724->AddLockedFrameTexture(mShadowTexWidth, mShadowTexHeight, 2);
     }
 }
 #endif

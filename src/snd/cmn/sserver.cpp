@@ -12,23 +12,23 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_timerservice__Fi);
 // Runs the 100 Hz server as often as needed to keep up with a timer calling this at hz.
 void SNDSYSI_timerservice(int hz)
 {
-    if (D_00350FB8.installed && !D_00350FB8.Unknown1DA) {
-        if (hz != D_00350FB8.currenttimerhz) {
-            D_00350FB8.currenttimerhz = hz;
-            D_00350FB8.audiotick = 0;
-            D_00350FB8.servertick = 0;
+    if (sndgs.installed && !sndgs.Unknown1DA) {
+        if (hz != sndgs.currenttimerhz) {
+            sndgs.currenttimerhz = hz;
+            sndgs.audiotick = 0;
+            sndgs.servertick = 0;
         }
-        if (D_00350FB8.incritical) {
-            D_00350FB8.Unknown2B2++;
+        if (sndgs.incritical) {
+            sndgs.Unknown2B2++;
             return;
         }
-        D_00350FB8.Unknown1DA = 1;
-        D_00350FB8.servertick++;
-        unsigned int target = D_00350FB8.servertick * 100 / hz;
-        while (target >= D_00350FB8.audiotick) {
-            D_00350FB8.Unknown1E8();
+        sndgs.Unknown1DA = 1;
+        sndgs.servertick++;
+        unsigned int target = sndgs.servertick * 100 / hz;
+        while (target >= sndgs.audiotick) {
+            sndgs.Unknown1E8();
         }
-        D_00350FB8.Unknown1DA = 0;
+        sndgs.Unknown1DA = 0;
     }
 }
 #endif
@@ -38,13 +38,13 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_100hzserver__Fv);
 // Runs the 100 Hz clients, then steps every playing channel's LFOs, fade and envelope.
 void SNDSYSI_100hzserver()
 {
-    D_00350FB8.audiotick++;
+    sndgs.audiotick++;
     iSNDserve();
-    for (int client = 0; client < D_00350FB8.numserverclients100hz; client++) {
-        D_00350FB8.serverclient100hz[client]();
+    for (int client = 0; client < sndgs.numserverclients100hz; client++) {
+        sndgs.serverclient100hz[client]();
     }
-    for (int i = 0; i < D_00350FB8.voicestotal; i++) {
-        CHANPUB* chan = &D_00350FB8.chan[i];
+    for (int i = 0; i < sndgs.voicestotal; i++) {
+        CHANPUB* chan = &sndgs.chan[i];
         if (chan->status == 1 && chan->handle >= 0) {
             if (chan->ppitchlfo) {
                 if (++chan->curpitchlfoentry >= chan->pitchlfolength) {
@@ -113,7 +113,7 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYS_entercritical);
 void SNDSYS_entercritical()
 {
     SNDI_mutexlock();
-    D_00350FB8.incritical++;
+    sndgs.incritical++;
 }
 #endif
 
@@ -121,7 +121,7 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYS_leavecritical);
 #ifdef SKIP_ASM
 void SNDSYS_leavecritical()
 {
-    D_00350FB8.incritical--;
+    sndgs.incritical--;
     SNDI_mutexunlock();
 }
 #endif

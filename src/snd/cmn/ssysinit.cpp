@@ -6,8 +6,8 @@
 #include "snd_internal.h"
 #include "snddrv.h"
 
-extern int D_00350760;   // whether SNDSYS_getopts has set the defaults yet
-extern char* D_00358C34; // the library's author string (SSX 3's sndlibauthor)
+extern int gotcaps;   // whether SNDSYS_getopts has set the defaults yet
+extern char* sndlibauthor; // the library's author string (SSX 3's sndlibauthor)
 #endif
 
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_getopts);
@@ -16,9 +16,9 @@ INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_getopts);
 int SNDSYS_getopts(SNDSYSOPTS* options)
 {
     int result = 0;
-    if (D_00350760 == 0) {
+    if (gotcaps == 0) {
         result = SNDPLATFORM_outputcaps();
-        D_00350760 = 1;
+        gotcaps = 1;
         getSndGlobals()->sso.set.maxbanks = 16;
         getSndGlobals()->prevset = getSndGlobals()->sso.set;
     }
@@ -47,7 +47,7 @@ int SNDSYSI_init(void* heap, int size, int)
 {
     int result;
 
-    D_00358C34[0] = 'S';
+    sndlibauthor[0] = 'S';
     if (getSndGlobals()->installed) {
         return 0;
     }
@@ -145,5 +145,5 @@ int SNDSYS_restore()
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-int D_00350760 = 0;
-int D_00350764 = 0;
+int gotcaps = 0;
+int systaskadded = 0;

@@ -82,7 +82,7 @@ Overlay colours says whether the function builds the overlay colour constants (`
 | 001791B8 | 00179234 | `func_001791B8` | `bx/text_001790B8` | gap | yes |
 | 0017C1D8 | 0017C27C | `_GLOBAL_$I$__12cApplicationP13cExecutionMan` | `bx/appman` | open (41) | yes |
 | 0017DC08 | 0017DC14 | `_GLOBAL_$I$gBucketMan` | `bx/bxobjnode` | open (28) | no |
-| 00181908 | 001819AC | `_GLOBAL_$I$func_0017F078__5cGame` | `_Unknown/tu_0017E0F8` | open (3) | yes |
+| 00181908 | 001819AC | `_GLOBAL_$I$isPaused__5cGame` | `_Unknown/tu_0017E0F8` | open (3) | yes |
 | 001843A8 | 001843E0 | `_GLOBAL_$I$func_001843A0__Fv` | `main/loadscreens` | open (6) | no |
 | 001858C0 | 00185964 | `func_001858C0` | `_Unknown/tu_001845A0` | open (2) | yes |
 | 00185F90 | 00186078 | `func_00185F90__Fv` | `util/courseresolve` | open (3) | no |

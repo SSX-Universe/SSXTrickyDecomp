@@ -20,7 +20,8 @@ public:
     virtual void OnLoseState(cAI& ai);
     virtual void OnUpdate(cAI& ai);
 
-    int func_00112AF0(cAI& ai);
+    // Descriptive name: whether one of the players has one of the two lowest ranks.
+    int isBeginner(cAI& ai);
 
     /* 0x4 */ int State; // the step of the sequence
 };
@@ -93,11 +94,14 @@ public:
     virtual void OnLoseState(cAI& ai);
     virtual void OnUpdate(cAI& ai);
 
-    void func_00115A30(cAI& ai);
+    // Descriptive name: clears which rider each computer rider is paired with.
+    void clearTargets(cAI& ai);
     void func_00113BF0(cAI& ai);
-    void func_00113C60(cAI& ai);
+    // Descriptive name: stops the replay behind the results and starts the event again from its first heat.
+    void restart(cAI& ai);
     void func_00113CE8(cAI& ai);
-    void func_00113D58(cAI& ai);
+    // Descriptive name: stops the replay behind the results and goes to the next heat, or ends the event.
+    void goOn(cAI& ai);
 
     /* 0x4 */ tEndRaceStep Unknown04; // the step of the sequence
     /* 0x8 */ tRaceLoadModeId Unknown08; // the camera animations to play first and second

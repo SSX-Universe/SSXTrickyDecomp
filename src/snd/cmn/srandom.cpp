@@ -12,28 +12,28 @@ unsigned int iSNDrandom()
     unsigned int result;
     unsigned int carry = 0;
 
-    result = D_00351A98[5] + D_00351A98[4];
-    if (result < D_00351A98[5] || result < D_00351A98[4]) {
+    result = SNDIrandseed[5] + SNDIrandseed[4];
+    if (result < SNDIrandseed[5] || result < SNDIrandseed[4]) {
         carry = 1;
     }
-    D_00351A98[4] = result;
-    result = result + D_00351A98[3] + carry;
-    carry = result < D_00351A98[3];
-    D_00351A98[3] = result;
-    result = result + D_00351A98[2] + carry;
-    carry = result < D_00351A98[2];
-    D_00351A98[2] = result;
-    result = result + D_00351A98[1] + carry;
-    carry = result < D_00351A98[1];
-    D_00351A98[1] = result;
-    result = result + D_00351A98[0] + carry;
-    D_00351A98[0] = result;
-    if (++D_00351A98[5] == 0) {
-        if (++D_00351A98[4] == 0) {
-            if (++D_00351A98[3] == 0) {
-                if (++D_00351A98[2] == 0) {
-                    if (++D_00351A98[1] == 0) {
-                        result = ++D_00351A98[0];
+    SNDIrandseed[4] = result;
+    result = result + SNDIrandseed[3] + carry;
+    carry = result < SNDIrandseed[3];
+    SNDIrandseed[3] = result;
+    result = result + SNDIrandseed[2] + carry;
+    carry = result < SNDIrandseed[2];
+    SNDIrandseed[2] = result;
+    result = result + SNDIrandseed[1] + carry;
+    carry = result < SNDIrandseed[1];
+    SNDIrandseed[1] = result;
+    result = result + SNDIrandseed[0] + carry;
+    SNDIrandseed[0] = result;
+    if (++SNDIrandseed[5] == 0) {
+        if (++SNDIrandseed[4] == 0) {
+            if (++SNDIrandseed[3] == 0) {
+                if (++SNDIrandseed[2] == 0) {
+                    if (++SNDIrandseed[1] == 0) {
+                        result = ++SNDIrandseed[0];
                     }
                 }
             }
@@ -44,6 +44,6 @@ unsigned int iSNDrandom()
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-unsigned int D_00351A98[6] = { 0xF22D0E56, 0x883126E9, 0xC624DD2F, 0x702C49C, 0x9E353F7D, 0x6FDF3B64 };
+unsigned int SNDIrandseed[6] = { 0xF22D0E56, 0x883126E9, 0xC624DD2F, 0x702C49C, 0x9E353F7D, 0x6FDF3B64 };
 // Nothing refers to these.
 int D_00351AB0[20] = { 0 };

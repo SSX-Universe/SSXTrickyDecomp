@@ -7,7 +7,7 @@ class cBoarder;
 
 // How a rider sequence is played; the numbers of the sequences are the index. Descriptive name.
 struct tRiderSequenceInfo {
-    /* 0x00 */ int Unknown00; // what kind of sequence it is (func_0015EEC0)
+    /* 0x00 */ int Unknown00; // what kind of sequence it is (getCurrentAnimCategory)
     /* 0x04 */ int Kind; // descriptive name: which table below has its animation (0 to 3)
     /* 0x08 */ int UpdateType;
     /* 0x0C */ int EndType; // descriptive name: what follows when it has ended
@@ -17,20 +17,23 @@ struct tRiderSequenceInfo {
 };
 extern tRiderSequenceInfo D_00325FA8[];
 
-// The variants of a sequence of kind 3, one of which is picked at random. Descriptive name. func_0015ADA8 loads both halves with one
-// lw, which takes an int's alignment; func_0015AEC0 counts as with a short.
+// The variants of a sequence of kind 3, one of which is picked at random. Descriptive name. mapAIDToGAD loads both halves with one
+// lw, which takes an int's alignment; initAnimMap counts as with a short.
 struct tRiderSequenceVariants {
     /* 0x0 */ int First : 16;
     /* 0x2 */ short Count;
 };
 
 extern int D_003C0BD0[767][3];                  // kind 0: the animation for each value of cBoarder's 0x420
-extern int D_003C2FC8[767][12];                 // kind 1: the animation for each rider
-extern int D_003BFFD0[767];                     // kind 2: the animation
+// Descriptive name: The animation of each rider, by sequence.
+extern int gRiderSequenceAnims[767][12];                 // kind 1: the animation for each rider
+// Descriptive name: The animation of each sequence that has only one.
+extern int gSequenceAnims[767];                     // kind 2: the animation
 extern tRiderSequenceVariants D_003BF180[767];  // kind 3: its variants in D_003BFD80
 extern int D_003BFD80[49][3];                   // like D_003C0BD0, for each variant
 
-int func_0015ADA8(int id, cBoarder* rider); // the animation of a sequence for a rider
-void func_0015AEC0();                       // fills the tables
+int mapAIDToGAD(int id, cBoarder* rider); // the animation of a sequence for a rider
+// Descriptive name: fills the tables that say which animation plays for each animation id.
+void initAnimMap();                       // fills the tables
 
 #endif /* UNKNOWN_TU_0015ADA8_H */

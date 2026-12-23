@@ -54,6 +54,6 @@ inline void cBankSys::SFX_Begin(int Bank, int Patch)
 }
 
 // The one cBankSys, set by its constructor.
-extern cBankSys* D_00342C48;
+extern cBankSys* gBankSys;
 
 #endif /* SOUND_BANKSYS_H */

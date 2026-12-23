@@ -15,7 +15,7 @@ int SNDrelease(int handle)
     if (voice >= 0) {
         key = -1;
         while (iSNDpatchkey(voice, &key) != 0) {
-            CHANPUB* channel = &D_00350FB8.chan[key];
+            CHANPUB* channel = &sndgs.chan[key];
             signed char next = channel->releaseenvelope;
             if (next < 0) {
                 SNDPLATFORM_stop(key);

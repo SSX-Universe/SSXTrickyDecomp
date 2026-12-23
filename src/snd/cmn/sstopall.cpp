@@ -11,8 +11,8 @@ void SNDstopall(void)
     int i;
 
     SNDSYS_entercritical();
-    for (i = 0; i < D_00350FB8.voicestotal; i++) {
-        SNDstop(D_00350FB8.chan[i].handle);
+    for (i = 0; i < sndgs.voicestotal; i++) {
+        SNDstop(sndgs.chan[i].handle);
     }
     SNDSYS_leavecritical();
 }

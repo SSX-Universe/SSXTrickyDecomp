@@ -2,7 +2,7 @@
 #define LIB_SPCH_SPCHPRIV_H
 
 const int SN114LIB_INIT_MAGIC = 0x1789A34;
-extern int D_00348DC8;
+extern int gSPCH_Initialized;
 
 struct VoxDat {
     /* 0x00 */ unsigned short Format;
@@ -127,7 +127,7 @@ struct VoxEvents {
     /* 0x64 */ Voice voices[16];
 };
 
-extern VoxEvents D_00348E48;
+extern VoxEvents gVoxEvents;
 
 // What the sample callback gets.
 struct SamplePlayInfo {
@@ -148,27 +148,27 @@ struct SpchCallbacks {
     /* 0x10 */ int (*reparm)(int attempt, int* data);
 };
 
-extern SpchCallbacks D_00348DE0;
+extern SpchCallbacks gCallbacks;
 
 struct EventDat {
     /* 0x00 */ VoxDat* bank;
     /* 0x04 */ int value;
 };
 
-extern EventDat D_00348E08[];
+extern EventDat gEventDats[];
 
 struct VoxInGame {
     /* 0x00 */ unsigned short id;
     /* 0x04 */ int value;
 };
 
-extern VoxInGame D_003494B0[8];
+extern VoxInGame gVoxInGame[8];
 
-extern int D_00348DD8;
-extern int D_003494F0;   // seed
-extern int D_003494F4;   // sample data rate
-extern int D_003494F8[]; // filter setting per channel
-extern int D_00349518;   // preload ticks
+extern int gClearCycle;
+extern int gGameNum;   // seed
+extern int gDataRate;   // sample data rate
+extern int gFilterSetting[]; // filter setting per channel
+extern int gPreLoadTicks;   // preload ticks
 
 struct VOXBANKHDR {
     /* 0x00 */ unsigned short id;
@@ -182,8 +182,8 @@ struct VOXBANKHDR {
     /* 0x0C */ unsigned char rows[1]; // per sample: big-endian offset (0x80 = the same data as sample [1]), parameters
 };
 
-extern VOXBANKHDR** D_00348DCC;
-extern int D_00348DD0;
+extern VOXBANKHDR** gVoxBanks;
+extern int gNumBanks;
 
 inline unsigned char* slotData(VOXBANKHDR* slot)
 {

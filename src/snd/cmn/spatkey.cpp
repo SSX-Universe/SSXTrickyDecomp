@@ -10,13 +10,13 @@ INCLUDE_ASM("snd/cmn/spatkey", iSNDpatchkey__FiPi);
 // A voice with no patch key is its own only key: the first call (with *key negative) sets *key to voice.
 int iSNDpatchkey(int voice, int* key)
 {
-    CHANPUB* chan = &D_00350FB8.chan[voice];
+    CHANPUB* chan = &sndgs.chan[voice];
     int patchkey = chan->patchkey;
 
     if (patchkey != 0) {
         (*key)++;
-        while (*key < D_00350FB8.voicestotal) {
-            chan = &D_00350FB8.chan[*key];
+        while (*key < sndgs.voicestotal) {
+            chan = &sndgs.chan[*key];
             if (chan->patchkey == patchkey && chan->status == 1 && chan->handle >= 0) {
                 return 1;
             }

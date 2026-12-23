@@ -8,7 +8,8 @@
 #include "render/bxps2tex.h"
 
 struct tPS2ParticleModel; // the fog's spheres are the course data's particle models (main/courseresolve_ps2.h)
-tPS2ParticleModel* func_00252318(cObjUnknown346488* data, int index);
+// Descriptive name: Returns the particle model with the index, 0 if there is none.
+tPS2ParticleModel* getParticleModel(cObjUnknown346488* data, int index);
 
 // A volume of fog (RTTI name). Only the vtable pointer is known; its virtuals are slots 1-3 (slot 3 draws it).
 class cFogVolume {
@@ -57,12 +58,14 @@ public:
     cFogObjMan(int bucket);
     virtual ~cFogObjMan();
     virtual void update();
-    virtual void func_0017DF00();
-    void func_001C9BA8(); // makes a volume for each record of the course data
-    void func_001C9CD0(); // deletes the volumes
+    virtual void render();
+    // Descriptive name: Creates the fog volumes.
+    void createVolumes(); // makes a volume for each record of the course data
+    // Descriptive name: Deletes the fog volumes.
+    void deleteVolumes(); // deletes the volumes
 
     /* 0x0C */ int NumVolumes;
-    /* 0x10 */ cPS2FogVolume* Volumes[64]; // one for each volume (the PS2 class: func_001C9BA8 stores and calls it as such)
+    /* 0x10 */ cPS2FogVolume* Volumes[64]; // one for each volume (the PS2 class: createVolumes stores and calls it as such)
 };
 
 #endif /* RENDER_FOGMAN_H */

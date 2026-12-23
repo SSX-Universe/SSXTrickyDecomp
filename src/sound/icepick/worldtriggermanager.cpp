@@ -9,7 +9,7 @@
 
 // The world sound object's lookup of an instance's four volume triggers (SSX 3's cWorldSound::GetAudioVolumeTriggers;
 // the class isn't known here) and the object (D_00346F58), both unnamed.
-void func_0022BAF8(void* worldSound, int pInst, int& trigger0, int& trigger1, int& trigger2, int& trigger3);
+void GetAudioVolumeTriggers(void* worldSound, int pInst, int& trigger0, int& trigger1, int& trigger2, int& trigger3);
 extern void* D_00346F58;
 #include "sound/icepick/worldtriggermanager.h"
 
@@ -117,7 +117,7 @@ void cWorldTriggerInstance::Update()
             int status = -1;
             m_bCrowdTrigger = false;
             if (bank == 6) {
-                cBoarder* rider = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(m_iViewPort)->Unknown14);
+                cBoarder* rider = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(m_iViewPort)->Unknown14);
                 if (rider != D_00343050->GetFocusRider(-1)) {
                     Reset();
                     return;
@@ -150,7 +150,7 @@ void cWorldTriggerInstance::Update()
             }
         }
     } else if (m_bCrowdTrigger) {
-        D_00343050->func_00221000(m_iAudioHandle, static_cast<int>(m_fVolume * 127.0f));
+        D_00343050->CROWD_SetVolume(m_iAudioHandle, static_cast<int>(m_fVolume * 127.0f));
     } else {
         cBankMonitorInstance* instance = D_00343050->BANKMONITOR_GetHandle(m_iAudioHandle, MONITOR_BANK);
         if (instance) {
@@ -258,7 +258,7 @@ bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
         __builtin_strcpy(path, "|data\\audio\\Truckidle.bnk");
         break;
     case 0x66: {
-        cBoarder* rider = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(m_iViewPort)->Unknown14);
+        cBoarder* rider = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(m_iViewPort)->Unknown14);
         int index;
         if (rider == D_00343050->GetFocusRider(-1)) {
             if (rider->Unknown110 < 2) {
@@ -501,7 +501,7 @@ bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
         swapBank = -1;
         return false;
     }
-    swapBank = D_00343050->func_0021A640(path);
+    swapBank = D_00343050->FindBank(path);
     return true;
 }
 #endif
@@ -810,7 +810,7 @@ int cWorldTriggerManager::HandleCollision(int Inst, int AudioTrigger, const cBoa
         D_00343050->OPTS_Vol(Vol);
         D_00343050->OPTS_VolControl(D_00343050->GetCurrAppliedVolumePtr(4));
         if (Rider) {
-            D_00343050->OPTS_Position(&Rider->Unknown140);
+            D_00343050->OPTS_Position(&Rider->Position);
             D_00343050->OPTS_Viewport(D_00343050->GetClosestCamera(Rider));
             D_00343050->mPosStatic[D_00343050->mInst] = 1;
         }
@@ -1270,7 +1270,7 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", HasAfterCollisionTrigger__20cWo
 bool cWorldTriggerManager::HasAfterCollisionTrigger(int pInst)
 {
     int triggers[4];
-    func_0022BAF8(D_00346F58, pInst, triggers[0], triggers[1], triggers[2], triggers[3]);
+    GetAudioVolumeTriggers(D_00346F58, pInst, triggers[0], triggers[1], triggers[2], triggers[3]);
     if (AfterCollisionTrigger(triggers[0])) {
         return true;
     }
@@ -1393,13 +1393,13 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E4A0__FPv);
 // Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
 void func_0022E4A0(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

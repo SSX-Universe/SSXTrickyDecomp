@@ -21,10 +21,11 @@ class cSelectNextEventOverlay;
 class cSelectNextVenueOverlay;
 class cNextRaceOverlay;
 class cHelpRaceOverlay;
-extern cPadDevice* D_003381E0; // the pad of the overlay that read the input last
+// Descriptive name: The pad of the overlay that read the input last.
+extern cPadDevice* gOverlayInputPad; // the pad of the overlay that read the input last
 void func_0014EED0(void* record, float a, float b, int arg, float c, float d);
 
-// Descriptive name: what func_001C0020 returns, a picture of the application's 0x728 member.
+// Descriptive name: what getOverlayPicture returns, a picture of the application's 0x728 member.
 struct tOverlayPicture {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ float Unknown04; // its width
@@ -32,30 +33,41 @@ struct tOverlayPicture {
 };
 
 // The base of the overlays. Size 0x2C: the data, then a vtable pointer at 0x28. Flags has a bit per kind of
-// request (func_001A7DB8 sets the bit of its argument and func_001A7E70 clears it; -1 is every bit).
+// request (show sets the bit of its argument and hide clears it; -1 is every bit).
 class cScreenOverlay {
 public:
     cScreenOverlay();
     virtual ~cScreenOverlay() {}
     // Each of these is overridden by one class only, which returns itself.
-    virtual cReplayOverlay* func_001C01E0() { return 0; }
-    virtual cPauseMenuOverlay* func_001C01D8() { return 0; }
-    virtual cRaceResultsOverlay* func_001C01D0() { return 0; }
-    virtual cPopFinishOverlay* func_001C01C8() { return 0; }
-    virtual cPointDistributionOverlay* func_001C01C0() { return 0; }
-    virtual cSelectNextEventOverlay* func_001C01B8() { return 0; }
-    virtual cSelectNextVenueOverlay* func_001C01B0() { return 0; }
-    virtual cNextRaceOverlay* func_001C01A8() { return 0; }
-    virtual cHelpRaceOverlay* func_001C01A0() { return 0; }
-    virtual void func_001C0190() { Unknown24 = Flags; }
-    virtual void func_001C0180() { Flags = Unknown24; }
+    // Descriptive name: Returns the overlay itself if it's the replay overlay, else 0.
+    virtual cReplayOverlay* getReplayOverlay() { return 0; }
+    // Descriptive name: Returns the overlay itself if it's the pause menu, else 0.
+    virtual cPauseMenuOverlay* getPauseMenuOverlay() { return 0; }
+    // Descriptive name: Returns the overlay itself if it's the race results overlay, else 0.
+    virtual cRaceResultsOverlay* getRaceResultsOverlay() { return 0; }
+    // Descriptive name: Returns the overlay itself if it's the finish overlay, else 0.
+    virtual cPopFinishOverlay* getPopFinishOverlay() { return 0; }
+    // Descriptive name: Returns the overlay itself if it's the point distribution overlay, else 0.
+    virtual cPointDistributionOverlay* getPointDistributionOverlay() { return 0; }
+    // Descriptive name: Returns the overlay itself if it selects the next event, else 0.
+    virtual cSelectNextEventOverlay* getSelectNextEventOverlay() { return 0; }
+    // Descriptive name: Returns the overlay itself if it selects the next venue, else 0.
+    virtual cSelectNextVenueOverlay* getSelectNextVenueOverlay() { return 0; }
+    // Descriptive name: Returns the overlay itself if it's the next race overlay, else 0.
+    virtual cNextRaceOverlay* getNextRaceOverlay() { return 0; }
+    // Descriptive name: Returns the overlay itself if it's the race help overlay, else 0.
+    virtual cHelpRaceOverlay* getHelpRaceOverlay() { return 0; }
+    // Descriptive name: Remembers the overlay's flags.
+    virtual void saveFlags() { Unknown24 = Flags; }
+    // Descriptive name: Sets the overlay's flags back to the remembered ones.
+    virtual void restoreFlags() { Flags = Unknown24; }
     void func_001C0148() // calls the update of an overlay with Flags set
     {
         if (Flags) {
-            func_001A88F8();
+            updateOverlay();
         }
     }
-    void func_001C0138(cPadDevice* pad) { D_003381E0 = pad; }
+    void func_001C0138(cPadDevice* pad) { gOverlayInputPad = pad; }
     void func_001C0128(bool a, bool b)
     {
         Unknown10 = a;
@@ -63,31 +75,46 @@ public:
     }
     bool func_001C0108() const { return Flags && Unknown10; }
     bool func_001C00E8() const { return Flags && Unknown14; }
-    bool func_001C00D8() const { return Flags != 0; }
+    // Descriptive name: Tells whether the overlay is shown.
+    bool isShown() const { return Flags != 0; }
     // Runs func_0014EED0 on a record of the application's 0x728 member.
-    void func_001C0068(int index, float a, float b, int arg, float c, float d)
+    // Descriptive name: Draws the overlay picture with this index at a position and scale.
+    void drawPicture(int index, float a, float b, int arg, float c, float d)
     {
-        func_0014EED0(func_001C0020(index), a, b, arg, c, d);
+        func_0014EED0(getOverlayPicture(index), a, b, arg, c, d);
     }
-    virtual void func_001C0060() {}
-    virtual void func_001C0058() {}
-    virtual void func_001A88F8();
-    virtual void func_001C0050(int arg) {}
-    virtual void func_001C0048(int arg) {}
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack() {}
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront() {}
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg) {}
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg) {}
     virtual bool func_001C0040() { return false; }
-    void* func_001C0020(int index) { return func_001F9E50(Unknown00, index); }
+    // Descriptive name: Returns the overlay picture with this index.
+    void* getOverlayPicture(int index) { return getPicture(Unknown00, index); }
     int func_001C0018() const { return Unknown18; }
 
-    void func_001A8628();
+    // Descriptive name: Plays the menu's select sound.
+    void playSelectSound();
     void func_001A8638();
-    void func_001A8648();
-    void func_001A8658();
+    // Descriptive name: Plays the menu's move sound.
+    void playMoveSound();
+    // Descriptive name: Plays the menu's back sound.
+    void playBackSound();
     void func_001A8668();
     void func_001A8678();
-    int func_001A8688(int pad);
-    int func_001A87A0(int pad);
-    void func_001A7DB8(int arg);
-    void func_001A7E70(int arg);
+    // Descriptive name: Returns the buttons that were just pressed on a pad.
+    int getPressed(int pad);
+    // Descriptive name: Returns the buttons that were just pressed on a pad, repeated while held.
+    int getPressedRepeat(int pad);
+    // Descriptive name: Shows the overlay for a player.
+    void show(int arg);
+    // Descriptive name: Hides the overlay for a player.
+    void hide(int arg);
     void func_001A7F40(); // draws the overlay (slot 12) for the current view
     void func_001A8110(); // the same for slot 13
 
@@ -100,7 +127,7 @@ public:
     /* 0x18 */ int Unknown18;
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ int Unknown20;
-    /* 0x24 */ int Unknown24; // Flags saved by func_001C0190
+    /* 0x24 */ int Unknown24; // Flags saved by saveFlags
     /* 0x28 */ // vtable pointer
 };
 
@@ -109,7 +136,8 @@ class cBlackFadeOverlay : public cScreenOverlay {
 public:
     cBlackFadeOverlay() {}
     virtual ~cBlackFadeOverlay() {}
-    virtual void func_001C0060();
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
 };
 
 // The countdown before a race. Size 0x38.
@@ -117,9 +145,12 @@ class cCountdownOverlay : public cScreenOverlay {
 public:
     cCountdownOverlay() {}
     virtual ~cCountdownOverlay() {}
-    virtual void func_001C0060();
-    virtual void func_001A88F8();
-    virtual void func_001C0050(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
 
     /* 0x2C */ int Unknown2C;
     /* 0x30 */ int Unknown30;
@@ -131,10 +162,14 @@ class cPopAsyncLoadOverlay : public cScreenOverlay {
 public:
     cPopAsyncLoadOverlay() {}
     virtual ~cPopAsyncLoadOverlay() {}
-    virtual void func_001C0060();
-    virtual void func_001C0058() {}
-    virtual void func_001A88F8();
-    virtual void func_001C0050(int arg) { Unknown2C = 0; }
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront() {}
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg) { Unknown2C = 0; }
 
     /* 0x2C */ int Unknown2C;
 };
@@ -159,12 +194,18 @@ class cPopFinishOverlay : public cScreenOverlay {
 public:
     cPopFinishOverlay() {}
     virtual ~cPopFinishOverlay() {}
-    virtual cPopFinishOverlay* func_001C01C8() { return this; }
-    virtual void func_001C0060();
-    virtual void func_001C0058();
-    virtual void func_001A88F8();
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0048(int arg);
+    // Descriptive name: Returns the overlay itself if it's the finish overlay, else 0.
+    virtual cPopFinishOverlay* getPopFinishOverlay() { return this; }
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Draws the overlay's front layer.
+    virtual void renderFront();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
     virtual bool func_001C0040() { return true; }
 
     /* 0x2C */ tPopFinishEntry Entries[2];
@@ -179,29 +220,41 @@ public:
     cOverlayMan(int bucket);
     virtual ~cOverlayMan();
     virtual void update();
-    virtual void func_0017DF00();
+    virtual void render();
 
     void func_001C0250(int value);
     int func_001C0258();
-    void func_001A7758();
+    // Descriptive name: Hides every overlay.
+    void hideAll();
     bool func_001A77A8();
     bool func_001A77F8();
-    void func_001A7848(int index, int arg);
-    void func_001A7860(int index, int arg);
-    void func_001A7878(int pad);
+    // Descriptive name: Shows the overlay with this index for a player.
+    void showOverlay(int index, int arg);
+    // Descriptive name: Hides the overlay with this index for a player.
+    void hideOverlay(int index, int arg);
+    // Descriptive name: Gives the overlays the pad to read.
+    void setPad(int pad);
     void func_001A7B30();
     void func_001A7B88();
-    cReplayOverlay* func_001A7BE0();
-    cPopFinishOverlay* func_001A7C10();
+    // Descriptive name: Returns the replay overlay.
+    cReplayOverlay* getReplayOverlay();
+    // Descriptive name: Returns the finish overlay.
+    cPopFinishOverlay* getPopFinishOverlay();
     cScreenOverlay* func_001A7C40();
     cScreenOverlay* func_001A7C48();
     cScreenOverlay* func_001A7C50();
-    cPauseMenuOverlay* func_001A7C58();
-    cRaceResultsOverlay* func_001A7C88();
-    cPointDistributionOverlay* func_001A7CB8();
-    cSelectNextEventOverlay* func_001A7CE8();
-    cNextRaceOverlay* func_001A7D18();
-    cSelectNextVenueOverlay* func_001A7D48();
+    // Descriptive name: Returns the pause menu.
+    cPauseMenuOverlay* getPauseMenuOverlay();
+    // Descriptive name: Returns the race results overlay.
+    cRaceResultsOverlay* getRaceResultsOverlay();
+    // Descriptive name: Returns the point distribution overlay.
+    cPointDistributionOverlay* getPointDistributionOverlay();
+    // Descriptive name: Returns the overlay that selects the next event.
+    cSelectNextEventOverlay* getSelectNextEventOverlay();
+    // Descriptive name: Returns the next race overlay.
+    cNextRaceOverlay* getNextRaceOverlay();
+    // Descriptive name: Returns the overlay that selects the next venue.
+    cSelectNextVenueOverlay* getSelectNextVenueOverlay();
 
     /* 0x08 */ // vtable pointer
     /* 0x0C */ int Unknown0C;

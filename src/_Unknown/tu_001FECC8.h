@@ -15,12 +15,16 @@ struct tTransitionValue {
 class cAIUnknown72C {
 public:
     cAIUnknown72C();
-    void func_001FECE8(); // the step of a frame
-    void func_001FF000(); // draws the fade
+    // Descriptive name: Advances the screen fade and the squeeze.
+    void update(); // the step of a frame
+    // Descriptive name: Draws the screen fade.
+    void renderFade(); // draws the fade
     void func_001FF4C8(float value); // starts the way back to the player's picture, which takes this long
     void func_001FF590();
-    void func_001FF608();
-    void func_001FF6A0(); // stops a fade
+    // Descriptive name: Sets the squeezed display format while the squeeze is on.
+    void applyDisplayFormat();
+    // Descriptive name: Stops the screen fade.
+    void stop(); // stops a fade
 
     /* 0x00 */ int Active;
     /* 0x04 */ int Type;  // 0 squeezes the picture, 1 restores it, 2 is a fade, 4 none
@@ -42,6 +46,7 @@ public:
 };
 
 // Squeezes the picture; it takes this long.
-void func_001FF2B0(cAIUnknown72C* obj, float value);
+// Descriptive name: Starts to squeeze the picture on the screen.
+void startSqueeze(cAIUnknown72C* obj, float value);
 
 #endif /* UNKNOWN_TU_001FECC8_H */

@@ -8,7 +8,8 @@ struct tSemaLock {
     /* 0x0 */ int owner; // the thread that has it
     /* 0x4 */ int count;
 };
-extern tSemaLock D_0034FDF8[]; // by semaphore id
+// Descriptive name: The owner thread and lock count of each semaphore.
+extern tSemaLock gSemaOwners[]; // by semaphore id
 
 extern "C" {
 int func_002CF468(void);

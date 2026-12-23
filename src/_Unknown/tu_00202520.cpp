@@ -5,10 +5,10 @@
 #include "math/matrix3.h"
 
 #ifdef SKIP_ASM
-t3Vector func_00102F80(const t3Vector& vector, float scale);
+t3Vector scaled(const t3Vector& vector, float scale);
 t3Vector func_00202520(const t3Vector& from, const t3Vector& to);
 void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount);
-void func_00250C10(float angle, float* sine, float* cosine);
+void fSinCos(float angle, float* sine, float* cosine);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00202520", func_00202520__FRC8t3VectorT0);
@@ -40,13 +40,14 @@ void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, floa
 {
     // The match needs the name (74.8% without).
     t3Vector turn = func_00202520(from, to);
-    out = from + func_00102F80(turn, amount);
+    out = from + scaled(turn, amount);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_002027F0__FPP8t3VectorT0Pfi);
+INCLUDE_ASM("_Unknown/tu_00202520", blendArrays__FPP8t3VectorT0Pfi);
 #ifdef SKIP_ASM
-void func_002027F0(t3Vector** angles, t3Vector** targets, float* amounts, int count)
+// Descriptive name: Blends two arrays of values.
+void blendArrays(t3Vector** angles, t3Vector** targets, float* amounts, int count)
 {
     for (int i = 0; i < count; i++) {
         func_00202758(*angles[i], *targets[i], *angles[i], amounts[i]);
@@ -54,10 +55,10 @@ void func_002027F0(t3Vector** angles, t3Vector** targets, float* amounts, int co
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_00202868__13cAIUnknown7C0);
+INCLUDE_ASM("_Unknown/tu_00202520", reset__13cAIUnknown7C0);
 #ifdef SKIP_ASM
 // Starts over: no animations, and the joints as the model has them.
-void cAIUnknown7C0::func_00202868()
+void cAIUnknown7C0::reset()
 {
     Unknown28C = 0;
     Unknown288 = 0;
@@ -74,10 +75,10 @@ void cAIUnknown7C0::func_00202868()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_00202930__13cAIUnknown7C0P13tSequenceAnimffifi);
+INCLUDE_ASM("_Unknown/tu_00202520", addAnim__13cAIUnknown7C0P13tSequenceAnimffifi);
 #ifdef SKIP_ASM
 // Adds an animation to the ones that are mixed.
-void cAIUnknown7C0::func_00202930(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count)
+void cAIUnknown7C0::addAnim(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count)
 {
     if (Unknown28C < 10) {
         Unknown2B8[Unknown28C] = frame;
@@ -111,11 +112,11 @@ INCLUDE_ASM("_Unknown/tu_00202520", func_002029D8__13cAIUnknown7C0);
 void cAIUnknown7C0::func_002029D8()
 {
     for (int i = 0; i < Unknown28C; i++) {
-        Unknown290[i]->func_00159910(Unknown388, Unknown38C);
+        Unknown290[i]->setupTracks(Unknown388, Unknown38C);
         for (int j = 0; j < Unknown38C; j++) {
             tSequenceAnim* anim = Unknown290[i];
             tAnimTrack* track = reinterpret_cast<tAnimTrack*>(&anim->Unknown0A4[anim->Unknown02C[j]]);
-            Unknown210[j] += Unknown2E0[i] * track->func_00157ED8(Unknown2B8[i]);
+            Unknown210[j] += Unknown2E0[i] * track->getValue(Unknown2B8[i]);
         }
     }
     Unknown288 = 1;
@@ -129,7 +130,7 @@ static inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
 {
     float s;
     float c;
-    func_00250C10(angle, &s, &c);
+    fSinCos(angle, &s, &c);
     float t = 1.0f - c;
     float tx = t * axis.Vector.X;
     float ty = t * axis.Vector.Y;
@@ -203,7 +204,7 @@ static inline float getZ(const t3Vector& v)
 // Descriptive name.
 static inline t3Vector scale(const t3Vector& v, float factor)
 {
-    return func_00102F80(v, factor);
+    return scaled(v, factor);
 }
 
 // Mixes the animations into the joints' angles and positions: first the ones that only move some of the joints, then the
@@ -240,7 +241,7 @@ void cAIUnknown7C0::func_00202B00()
                 continue;
             }
             count = 0;
-            Unknown290[i]->func_00159910(Unknown388, Unknown38C);
+            Unknown290[i]->setupTracks(Unknown388, Unknown38C);
             for (int j = 0; j < Unknown38C; j++) {
                 if (!((mask >> (j + Unknown390)) & 1)) {
                     continue;
@@ -252,9 +253,9 @@ void cAIUnknown7C0::func_00202B00()
                 int track = Unknown290[i]->Unknown02C[joint];
                 if (Unknown388[j].Flags & 5) {
                     if (Unknown388[j].Flags & 1) {
-                        refX(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
-                        refY(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
-                        refZ(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
+                        refX(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
+                        refY(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
+                        refZ(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
                         position[j] *= Unknown380;
                     } else {
                         position[j] = Unknown388[joint].Unknown18;
@@ -272,9 +273,9 @@ void cAIUnknown7C0::func_00202B00()
                 }
                 if (Unknown388[j].Flags & 0xA) {
                     if (Unknown388[j].Flags & 2) {
-                        refX(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
-                        refY(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
-                        refZ(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
+                        refX(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
+                        refY(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
+                        refZ(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->getValue(Unknown2B8[i]);
                     } else {
                         angle[j] = Unknown388[joint].Unknown24;
                     }
@@ -312,7 +313,7 @@ void cAIUnknown7C0::func_00202B00()
                     }
                 }
             }
-            func_002027F0(results, targets, amounts, count);
+            blendArrays(results, targets, amounts, count);
         }
         sums = weights2;
         sumAngles = angles2;
@@ -347,6 +348,6 @@ void cAIUnknown7C0::func_00202B00()
             }
         }
     }
-    func_002027F0(results, targets, amounts, count);
+    blendArrays(results, targets, amounts, count);
 }
 #endif

@@ -36,17 +36,20 @@ class cBoarder : public cBoarderCache, public cBoarderState {
 public:
     // Descriptive name: the point a distance ahead of the rider, the way he moves. In line in functions 0x118610 and 0x118830:
     // written in place, they drop to 83.9% and 97.6%.
-    t4Vector getAhead(float distance) const { return Unknown140 + distance * !Unknown150; }
+    t4Vector getAhead(float distance) const { return Position + distance * !Velocity; }
 
     cBoarder();
     virtual ~cBoarder();
     virtual void update();
-    virtual void func_00116AB8();
-    virtual void func_00122E50(tComputerInput* input);
-    virtual void func_0011A348(tPathEventNode* event);
-    virtual void func_0011A798(const t4Vector& position, const t4Vector& a, const t4Vector& b);
-    virtual void func_0011A7A0(float value);
-    virtual float func_00122E20();
+    virtual void initAlways();
+    virtual void getControlCmd(tComputerInput* input);
+    virtual void flagEventPathEvent(tPathEventNode* event);
+    // Descriptive name: shakes the player's pad when he hits a surface, by the speed into it.
+    virtual void rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b);
+    // Descriptive name: shakes the player's pad by an amount.
+    virtual void rumble(float value);
+    // Descriptive name: how skilled the rider is, 1 being the most.
+    virtual float getSkill();
     virtual void func_00122D90(int value);
     virtual void func_00122D88(float value);
     virtual void func_00122D80(float value);
@@ -54,139 +57,196 @@ public:
     virtual void func_00122D70();
     virtual void func_00122D68();
     virtual void func_00122D60();
-    void func_00117180();
-    void func_00117190();
+    // Descriptive name: moves the rider's animations on by a frame.
+    void updateAnimation();
+    // Descriptive name: ends the rider's finished animations.
+    void expireAnimation();
     bool func_00122CE0(int type);
-    float func_00122D00(float from, float to, unsigned char amount);
+    // Descriptive name: the value between two others, by an amount out of 255.
+    float mixByte(float from, float to, unsigned char amount);
     void func_00129628();
-    void func_00126748();
-    void func_001166F0();
-    void func_00123FC8();
+    void updateCollideInfo();
+    // Descriptive name: starts the sounds of the world near each view, once for all riders.
+    void updateWorldSounds();
+    void checkOpponentCollisions();
     void func_00129500();
-    void func_00118F10(float time);
-    void func_0011DB00(t4Vector& axis, float& angle);
-    bool func_00124920(cBoarder* other, tAIUnknownSlot* slot, const t4Vector& direction, float impulse);
-    void func_00124DD0(const t4Vector& normal, int arg);
-    void func_001257A0(const t4Vector& normal);
-    void func_00125088();
-    void func_00125A00(struct tInstanceRecord* inst, const tAIUnknownWipeOut& hit, const struct tIntersectInfo& info,
+    // Descriptive name: puts the rider back on his path, near the others when he is far behind.
+    void resetToPath(float time);
+    // Descriptive name: the turn that makes the rider stand on the predicted landing and look along his way.
+    void getAirTurn(t4Vector& axis, float& angle);
+    bool doOpponentCollision(cBoarder* other, tAIUnknownSlot* slot, const t4Vector& direction, float impulse);
+    void doBump(const t4Vector& normal, int arg);
+    void turnFromCollision(const t4Vector& normal);
+    void checkObjectCollisions();
+    void doObjectCollision(struct tInstanceRecord* inst, const tAIUnknownWipeOut& hit, const struct tIntersectInfo& info,
                        float depth);
-    void func_00125CB8();
-    bool func_00126250();
+    void checkRailBoardCollisions();
+    // Descriptive name: pushes the rider's spheres out of the terrain, and whether they hit it.
+    bool checkTerrainCollision();
     void func_00126540(const tAIUnknownWipeOut& hit, const t4Vector& normal, float speed);
-    void func_00125C48(const t4Vector& vector);
-    void func_0012B340(t4Vector& position, t4Vector& velocity, float time, int fine);
-    void func_001267A0(const t4Vector& offset);
-    bool func_00128AE8(); // whether there is ground under the board
-    void func_00126948(float value);
-    bool func_001272E8(bool start, int tweak);
-    void func_00126AC8(float value);
-    void func_00126B38(float first, float second);
-    void func_00126C00(float value);
-    void func_00126C78(float value);
-    void func_00126E30();
-    void func_00126FC0();
-    void func_00127298();
+    // Descriptive name: adds how far a hit's normal turned from the last one, and keeps it.
+    void addNormalDivergence(const t4Vector& vector);
+    // Descriptive name: flies a place and a velocity on for a time, as a rider in the air.
+    void predictFlight(t4Vector& position, t4Vector& velocity, float time, int fine);
+    void moveFromCollision(const t4Vector& offset);
+    // Descriptive name: finds the surface under the board, with its type and normal.
+    bool updateGround(); // whether there is ground under the board
+    void setupLean(float value);
+    // Descriptive name: updates how far the grab is tweaked.
+    bool updateTweak(bool start, int tweak);
+    void setupRailBalance(float value);
+    void setupCrouchBrake(float first, float second);
+    // Descriptive name: moves the crouch towards a value, unless the rider brakes.
+    void moveCrouch(float value);
+    // Descriptive name: moves the brake towards a value, unless the rider crouches; mirrors it when the lean changes
+    // side.
+    void moveBrake(float value);
+    // Descriptive name: starts the spin that was wound up as he jumps.
+    void leavePrewind();
+    // Descriptive name: plays the animation for the flip or spin that's being wound up.
+    void playPrewindAnim();
+    // Descriptive name: plays the jump animation, by the stance on a rail.
+    void playJumpAnim();
     void func_00127918(float x, float y);
     void func_00127D08();
-    void func_00127E80();
-    void func_00128150();
+    // Descriptive name: plays the bad reaction animation once its time has come.
+    void playBadReaction();
+    // Descriptive name: plays the good reaction animation once its time has come.
+    void playGoodReaction();
     void func_00128470();
-    void func_001284E0(float value);
-    void func_00128E20();
-    void func_00128E90(const t4Vector& axis, float angle);
-    void func_00129008();
+    void applyJumpPop(float value);
+    // Descriptive name: turns the rider to the direction of the start.
+    void resetOrientation();
+    void rotateOrientation(const t4Vector& axis, float angle);
+    void updateOrientationImplicit();
     void func_0012AE18(float value);
-    bool func_0012BA78(const t4Vector& normal, float& angle, float& turn);
+    // Descriptive name: whether the rider lands on his feet; gives the board's angles off the direction and the
+    // surface.
+    bool checkLanding(const t4Vector& normal, float& angle, float& turn);
     void func_0012BEE0();
     void func_0011A7B0();
     void func_0011A7D0(int flag);
-    void func_0011F608(int arg);
-    void func_00116A68(int count, tAIUnknownEntry* entry);
+    void setControlState(int arg);
+    // Descriptive name: gives the rider his number and his roster entry.
+    void setEntry(int count, tAIUnknownEntry* entry);
     int func_00122D38();
     void func_00122D40(int value);
     int func_00122D48();
     void func_00122D50(int value);
     int func_00122D58();
-    int func_00122E10();
-    void func_00122E18(int value);
-    int func_00122E30();
-    int func_00122E38();
+    int getViewIndex();
+    void setViewIndex(int value);
+    int getControlState();
+    int getMotionState();
     int func_00122E40();
     int func_00122E48();
-    int func_00122E90();
+    // Descriptive name: his finish time in hundredths of a second, below 0 until he finishes.
+    int getFinishTime();
     void func_00122EA8();
-    void func_00122E58();
-    void func_00122E68();
-    bool func_00122E78();
-    bool func_00122E98();
-    float func_0011EA20();
+    // Descriptive name: forgets the grid cell he was in on the tick before.
+    void clearPrevGridCell();
+    // Descriptive name: keeps the grid cell he is in as the one of the tick before.
+    void savePrevGridCell();
+    // Descriptive name: whether he is in another grid cell than on the tick before.
+    bool hasChangedGridCell();
+    bool isPastFinishLine();
+    float getTotalPathDistance();
     bool func_0011F430();
     void func_0011F440(int value);
     int func_0011F468();
     void func_0011E910(float value);
     void func_0011E930(float value);
-    void func_00118068(cEventPath* first, cAIPath* second);
-    void func_0011F3B8(int flag, float value);
-    void func_0011DA40();
-    void func_0011E6F8(int amount);
-    void func_0011D438();
+    // Descriptive name: sets the event path and the AI path he follows and forgets the place on them.
+    void setPaths(cEventPath* first, cAIPath* second);
+    // Descriptive name: asks for the good reaction animation, or calls it off.
+    void scheduleGoodReaction(int flag, float value);
+    void doFinishEvent();
+    void flagEventPathCheckpoint(int amount);
+    // Descriptive name: works out which cell of the course's grid he is in.
+    void updateGridCell();
     void func_0011D038(bool first, bool second);
-    int func_0011F118();
-    bool func_0011F350();
-    void func_0011F3F8(int flag);
-    void func_0011A7A8();
-    void func_0011F610(int arg);
+    // Descriptive name: how many ticks the rider is ahead of the next one, or behind the first.
+    int getLead();
+    // Descriptive name: whether the rider's time is good enough for the course's table of bests.
+    bool isRecord();
+    // Descriptive name: asks for the bad reaction animation, or calls it off.
+    void scheduleBadReaction(int flag);
+    // Descriptive name: forgets the rider's sprays, trails and streamers.
+    void resetEffects();
+    void setMotionState(int arg);
     void func_00116A88(int flag);
     void func_0011E988();
-    void func_0011E9A0();
+    // Descriptive name: counts a rider he knocked down and fills his boost bar.
+    void awardKnockdown();
     void func_0011AFA8();
     void func_0011AFE8();
     void func_0011E958(float value);
-    void func_0011E608(int points);
-    cBxCamera* func_0011CA88();
-    void func_0011CAE8(const t4Vector& position, const t4Vector& vector, int flag, float value, float arg);
+    void flagEventAddPoints(int points);
+    // Descriptive name: the camera of his view, or none without a view.
+    cBxCamera* getViewCamera();
+    void putAt(const t4Vector& position, const t4Vector& vector, int flag, float value, float arg);
     int func_0011D998();
     int func_0011D9E0();
     bool func_0011F488();
-    void func_0011CFF0(float value);
-    void func_0011B018(float value);
-    void func_0011A840(int arg);
-    void func_0011E660(float value);
-    void func_0011E8A0(float value);
+    void updateTimeWarp(float value);
+    void flagEventBoostPowerUp(float value);
+    // Descriptive name: puts the rider at his place at the start gate.
+    void putAtGate(int arg);
+    void flagEventTrickMultiplier(float value);
+    // Descriptive name: gives the rider more time in a showoff, with its sound.
+    void flagEventTimeBonus(float value);
     bool func_0011CAC0();
     int func_0011D3D8();
-    int func_0011D368();
-    float func_0011D7B0();
-    float func_0011EA00();
-    float func_0011E9D8();
-    int func_0011EA28();
-    void func_0011EA70(cBoarder* other);
-    void func_0011EAF8(cBoarder* other);
-    void func_0011EBF8(cBoarder* other);
-    void func_0011ECF8(cBoarder* other);
-    void func_0011EF00(int which);
-    void func_0011EFD8();
-    float func_001170D0();
-    void func_0011F050(cBoarder* other);
+    // Descriptive name: picks one of the rider's fifteen grabs at random.
+    int chooseRandomGrab();
+    float getMass();
+    float getStartGateHorizOffset();
+    float getStartGateKneeOffset();
+    // Descriptive name: his finish time, or the race clock so far, in hundredths of a second.
+    int getRaceTime();
+    // Descriptive name: another rider bumped this one: counts it and raises the anger at a player by 9.
+    void flagEventBump(cBoarder* other);
+    // Descriptive name: another rider hit this one hard: counts it and raises the anger at a player by 15.
+    void flagEventHardBump(cBoarder* other);
+    // Descriptive name: another rider knocked this one down: counts it and raises the anger at a player by 30.
+    void flagEventKnockdown(cBoarder* other);
+    // Descriptive name: makes the rider go after another one, from a player who has bumped him too often.
+    void startAnger(cBoarder* other);
+    // Descriptive name: lowers the anger at the rider he goes after, by what has happened.
+    void coolAnger(int which);
+    // Descriptive name: ends going after another rider when it has lasted six seconds without contact.
+    void updateAnger();
+    float getDistanceLeft();
+    // Descriptive name: works out anew how the rider feels about another one from their contacts in the race.
+    void updateRelation(cBoarder* other);
     t4Vector func_00122D98(const t4Vector& vector);
-    void func_0011D4E8();
-    void func_0011D830(const tAIUnknownWipeOut& wipeOut);
+    // Descriptive name: picks now and then how the rider leans, from his speed and direction.
+    void updateLeanAnim();
+    void flagEventWipeout(const tAIUnknownWipeOut& wipeOut);
     int func_0011F2A0();
     void func_00116A18(int flag);
-    void func_00119BE0(float first, float second);
-    void func_00119C90(float first, float second, int third);
-    void func_00118090();
-    void func_00118298();
-    void func_00118610(int leave);
+    // Descriptive name: starts to put the rider back at a distance of the course.
+    void startReset(float first, float second);
+    // Descriptive name: sends the rider into the reset control and the static motion, with the three values the reset
+    // uses.
+    void startReset(float first, float second, int third);
+    void updateAIPath();
+    void updateTrackPath();
+    void checkTrackPathSwitch(int leave);
     void func_00118C08(float ahead);
-    void func_0011A098(const t4Matrix& start);
-    void func_00118830(int arg);
-    void func_00119220(float value, int arg);
-    void func_00119D30(float first, float second, int third);
-    void func_0011A020(float first, float second, int index);
-    void func_0011B1F8();
-    void func_00117170();
+    // Descriptive name: puts the rider at his place by a start position.
+    void putAtStart(const t4Matrix& start);
+    void checkAIPathSwitch(int arg);
+    // Descriptive name: puts the rider at his place on the AI path, at a height above the ground and in the path's
+    // direction.
+    void putAtPath(float value, int arg);
+    // Descriptive name: puts the rider on the path at a distance of the course.
+    void putAtDistance(float first, float second, int third);
+    // Descriptive name: puts the rider on the path at a distance from another rider.
+    void putNearRider(float first, float second, int index);
+    void updateBoost();
+    // Descriptive name: empties the rider's animations.
+    void initAnimation();
     /* 0x000 */ // vtable pointer (cBoarderCache's)
     /* 0x010 */ // cBoarderState (0x460 bytes; 16-byte aligned)
     /* 0x470 */ cBoarderSphereTree Unknown470;
@@ -204,10 +264,10 @@ public:
     /* 0x4AA0 */ t4Matrix Unknown4AA0;
     /* 0x4AE0 */ t4Matrix Unknown4AE0[50];
     /* 0x5760 */ tAIUnknown5760 Unknown5760;
-    /* 0x57A0 */ cEventPath* Unknown57A0;
-    /* 0x57A4 */ cAIPath* Unknown57A4;
+    /* 0x57A0 */ cEventPath* TrackPath;
+    /* 0x57A4 */ cAIPath* AIPath;
     /* 0x57A8 */ char Unknown57A8[8];
-    /* 0x57B0 */ cAirPredictor Unknown57B0;
+    /* 0x57B0 */ cAirPredictor AirPredictor;
     /* 0x5820 */ cAIUnknown5820 Unknown5820;
     /* 0x5AE0 */ cBoarderHandler* Unknown5AE0;
     /* 0x5AE4 */ int Unknown5AE4;

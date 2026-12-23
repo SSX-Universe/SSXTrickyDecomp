@@ -22,9 +22,12 @@ struct tBigFileRequest {
     /* 0x58 */ int RefCount;
 };
 
-extern int D_00343A50;
-extern int D_00343A54;
-extern tBigFileRequest D_00343A58[100];
+// Descriptive name: The mutex around the asynchronous big file requests.
+extern int gBigFileMutex;
+// Descriptive name: How many asynchronous big file objects share the mutex.
+extern int gBigFileUsers;
+// Descriptive name: The 100 asynchronous big file requests.
+extern tBigFileRequest gBigFileRequests[100];
 
 #ifdef SKIP_ASM
 #include "main/loadmodules.h"
@@ -35,14 +38,15 @@ extern tBigFileRequest D_00343A58[100];
 #include "string.h"
 
 void func_0023BEB0(int handle);
-void func_0023BF18(int handle, void* data, int result);
+// Descriptive name: Marks the request with this handle as loaded, stores its data and calls its callback.
+void finishBigFileRequest(int handle, void* data, int result);
 #endif
 
 INCLUDE_ASM("bx/asyncbigfile", __14cUnknown23BB70);
 #ifdef SKIP_ASM
 cUnknown23BB70::cUnknown23BB70()
 {
-    func_0023BBE8();
+    reset();
 }
 #endif
 
@@ -50,13 +54,13 @@ INCLUDE_ASM("bx/asyncbigfile", _$_14cUnknown23BB70);
 #ifdef SKIP_ASM
 cUnknown23BB70::~cUnknown23BB70()
 {
-    func_0023BCC0();
+    close();
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023BBE8__14cUnknown23BB70);
+INCLUDE_ASM("bx/asyncbigfile", reset__14cUnknown23BB70);
 #ifdef SKIP_ASM
-void cUnknown23BB70::func_0023BBE8()
+void cUnknown23BB70::reset()
 {
     Handle = -1;
     MEM_fill(Name, 0, sizeof(Name));
@@ -64,32 +68,32 @@ void cUnknown23BB70::func_0023BBE8()
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023BC28__14cUnknown23BB70PCci);
+INCLUDE_ASM("bx/asyncbigfile", open__14cUnknown23BB70PCci);
 #ifdef SKIP_ASM
 // Mounts the archive if it exists, with the file library's memory flags set for the call.
-bool cUnknown23BB70::func_0023BC28(const char* path, int flags)
+bool cUnknown23BB70::open(const char* path, int flags)
 {
     libc__strcpy_newlib_(Name, path);
-    int oldFlags = D_003BB978;
-    D_003BB978 = flags;
+    int oldFlags = mb_default;
+    mb_default = flags;
     Mounted = FILESYS_existssync(Name, 100) != 0;
     if (Mounted) {
         Mounted = FILESYS_addbigsync(Name, flags, 100, &Handle) != 0;
     }
-    D_003BB978 = oldFlags;
+    mb_default = oldFlags;
     return Mounted;
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023BCC0__14cUnknown23BB70);
+INCLUDE_ASM("bx/asyncbigfile", close__14cUnknown23BB70);
 #ifdef SKIP_ASM
-bool cUnknown23BB70::func_0023BCC0()
+bool cUnknown23BB70::close()
 {
     bool closed = false;
     if (Mounted) {
         closed = FILESYS_delbigsync(Handle, 100) != 0;
     }
-    func_0023BBE8();
+    reset();
     return closed;
 }
 #endif
@@ -98,10 +102,10 @@ INCLUDE_ASM("bx/asyncbigfile", __13cAsyncBigFile);
 #ifdef SKIP_ASM
 cAsyncBigFile::cAsyncBigFile() : Unknown00(1), Unknown04(0), Unknown0C(false)
 {
-    if (D_00343A54 == 0) {
-        D_00343A50 = func_002CF468();
+    if (gBigFileUsers == 0) {
+        gBigFileMutex = func_002CF468();
     }
-    D_00343A54++;
+    gBigFileUsers++;
     Unknown08 = 0;
     Unknown0C = true;
 }
@@ -114,18 +118,19 @@ cAsyncBigFile::~cAsyncBigFile()
     if (Unknown00) {
         func_0023BEA0();
     }
-    if (--D_00343A54 == 0) {
-        func_002CF4B0(D_00343A50);
-        D_00343A50 = 0;
+    if (--gBigFileUsers == 0) {
+        func_002CF4B0(gBigFileMutex);
+        gBigFileMutex = 0;
     }
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023BE28__Fv);
+INCLUDE_ASM("bx/asyncbigfile", clearAsyncBigFileRequests__Fv);
 #ifdef SKIP_ASM
-void func_0023BE28()
+// Descriptive name: Clears the table of 100 big-file requests.
+void clearAsyncBigFileRequests()
 {
-    memset(D_00343A58, 0, sizeof(D_00343A58));
+    memset(gBigFileRequests, 0, sizeof(gBigFileRequests));
 }
 #endif
 
@@ -135,7 +140,7 @@ void func_0023BE40(int operation, int status, cAsyncBigFile* file)
 {
     file->Unknown00 = 1;
     file->Unknown04 = FILESYS_completeop(operation);
-    file->func_0023C088();
+    file->startPendingLoads();
 }
 #endif
 
@@ -168,45 +173,45 @@ INCLUDE_ASM("bx/asyncbigfile", func_0023BEB0__Fi);
 #ifdef SKIP_ASM
 void func_0023BEB0(int handle)
 {
-    func_002CF4D0(D_00343A50);
+    func_002CF4D0(gBigFileMutex);
     void* data = 0;
     int size = 0;
     ASYNCFILE_release(handle, &data, &size);
-    func_0023BF18(handle, data, size);
-    func_002CF550(D_00343A50);
+    finishBigFileRequest(handle, data, size);
+    func_002CF550(gBigFileMutex);
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023BF18__FiPvi);
+INCLUDE_ASM("bx/asyncbigfile", finishBigFileRequest__FiPvi);
 #ifdef SKIP_ASM
 // Finishes the request that was loading through handle.
 // Retail clears Handle twice too, before and after the other members.
-void func_0023BF18(int handle, void* data, int size)
+void finishBigFileRequest(int handle, void* data, int size)
 {
     for (int i = 0; i < 100; i++) {
-        if (D_00343A58[i].Status == 2 && D_00343A58[i].Handle == handle) {
-            D_00343A58[i].Handle = 0;
-            D_00343A58[i].Status = 3;
-            D_00343A58[i].Size = size;
-            D_00343A58[i].Data = static_cast<char*>(data);
-            D_00343A58[i].Handle = 0;
-            void (*callback)(int, void*) = D_00343A58[i].Callback;
+        if (gBigFileRequests[i].Status == 2 && gBigFileRequests[i].Handle == handle) {
+            gBigFileRequests[i].Handle = 0;
+            gBigFileRequests[i].Status = 3;
+            gBigFileRequests[i].Size = size;
+            gBigFileRequests[i].Data = static_cast<char*>(data);
+            gBigFileRequests[i].Handle = 0;
+            void (*callback)(int, void*) = gBigFileRequests[i].Callback;
             if (callback) {
-                callback(D_00343A58[i].CallbackData, data);
+                callback(gBigFileRequests[i].CallbackData, data);
             }
-            cAsyncBigFile* owner = D_00343A58[i].Owner;
+            cAsyncBigFile* owner = gBigFileRequests[i].Owner;
             if (owner->Unknown0C) {
                 owner->Unknown08 = 0;
-                owner->func_0023C088();
+                owner->startPendingLoads();
             }
         }
     }
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C010__13cAsyncBigFilePCci);
+INCLUDE_ASM("bx/asyncbigfile", startLoad__13cAsyncBigFilePCci);
 #ifdef SKIP_ASM
-int cAsyncBigFile::func_0023C010(const char* path, int flags)
+int cAsyncBigFile::startLoad(const char* path, int flags)
 {
     int handle = ASYNCFILE_load(path, flags);
     ASYNCFILE_setcallback(handle, func_0023BEB0);
@@ -214,18 +219,18 @@ int cAsyncBigFile::func_0023C010(const char* path, int flags)
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C050__13cAsyncBigFileP15tBigFileRequest);
+INCLUDE_ASM("bx/asyncbigfile", cancelLoad__13cAsyncBigFileP15tBigFileRequest);
 #ifdef SKIP_ASM
-void cAsyncBigFile::func_0023C050(tBigFileRequest* request)
+void cAsyncBigFile::cancelLoad(tBigFileRequest* request)
 {
     ASYNCFILE_cancel(request->Handle);
     ASYNCFILE_release(request->Handle, 0, 0);
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C088__13cAsyncBigFile);
+INCLUDE_ASM("bx/asyncbigfile", startPendingLoads__13cAsyncBigFile);
 #ifdef SKIP_ASM
-void cAsyncBigFile::func_0023C088()
+void cAsyncBigFile::startPendingLoads()
 {
     if (Unknown0C && Unknown08) {
         return;
@@ -234,11 +239,11 @@ void cAsyncBigFile::func_0023C088()
         return;
     }
     for (int i = 0; i < 100; i++) {
-        if (D_00343A58[i].Status == 1 && D_00343A58[i].Owner == this) {
-            D_00343A58[i].Handle = 0;
-            D_00343A58[i].Status = 2;
-            D_00343A58[i].Handle = func_0023C010(D_00343A58[i].Path, D_00343A58[i].Flags);
-            if (D_00343A58[i].Status == 3) {
+        if (gBigFileRequests[i].Status == 1 && gBigFileRequests[i].Owner == this) {
+            gBigFileRequests[i].Handle = 0;
+            gBigFileRequests[i].Status = 2;
+            gBigFileRequests[i].Handle = startLoad(gBigFileRequests[i].Path, gBigFileRequests[i].Flags);
+            if (gBigFileRequests[i].Status == 3) {
                 return;
             }
             if (Unknown0C) {
@@ -250,9 +255,9 @@ void cAsyncBigFile::func_0023C088()
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C190__13cAsyncBigFilePcPCc);
+INCLUDE_ASM("bx/asyncbigfile", getArchivePath__13cAsyncBigFilePcPCc);
 #ifdef SKIP_ASM
-void cAsyncBigFile::func_0023C190(char* dest, const char* path)
+void cAsyncBigFile::getArchivePath(char* dest, const char* path)
 {
     if (*path != '|') {
         __builtin_strcpy(dest, "|");
@@ -263,13 +268,13 @@ void cAsyncBigFile::func_0023C190(char* dest, const char* path)
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C1D0__13cAsyncBigFile);
+INCLUDE_ASM("bx/asyncbigfile", getNumPending__13cAsyncBigFile);
 #ifdef SKIP_ASM
-int cAsyncBigFile::func_0023C1D0()
+int cAsyncBigFile::getNumPending()
 {
     int count = 0;
     for (int i = 0; i < 100; i++) {
-        if (D_00343A58[i].Status != 0 && D_00343A58[i].Status != 3) {
+        if (gBigFileRequests[i].Status != 0 && gBigFileRequests[i].Status != 3) {
             count++;
         }
     }
@@ -277,143 +282,143 @@ int cAsyncBigFile::func_0023C1D0()
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C210__13cAsyncBigFilePCciii);
+INCLUDE_ASM("bx/asyncbigfile", requestFile__13cAsyncBigFilePCciii);
 #ifdef SKIP_ASM
 // Queues a file, or adds a reference to the request already holding it. Returns the request's index.
 // 99.9%, see doc/problematic_functions.md
-int cAsyncBigFile::func_0023C210(const char* path, int flags, int callback, int callbackData)
+int cAsyncBigFile::requestFile(const char* path, int flags, int callback, int callbackData)
 {
     char name[0x80];
-    func_0023C190(name, path);
+    getArchivePath(name, path);
     for (int i = 0; i < 100; i++) {
-        if (D_00343A58[i].Status != 0 && libc__strcmp(name, D_00343A58[i].Path) == 0) {
-            D_00343A58[i].RefCount++;
+        if (gBigFileRequests[i].Status != 0 && libc__strcmp(name, gBigFileRequests[i].Path) == 0) {
+            gBigFileRequests[i].RefCount++;
             return i;
         }
     }
     int index = -1;
     for (int i = 0; i < 100; i++) {
-        if (D_00343A58[i].Status == 0) {
+        if (gBigFileRequests[i].Status == 0) {
             index = i;
-            D_00343A58[i].Callback = reinterpret_cast<void (*)(int, void*)>(callback);
-            D_00343A58[i].Owner = this;
-            D_00343A58[i].Size = 0;
-            D_00343A58[i].Flags = flags;
-            D_00343A58[i].CallbackData = callbackData;
-            D_00343A58[i].Status = 1;
-            D_00343A58[i].Handle = 0;
-            D_00343A58[i].Buffer = 0;
-            D_00343A58[i].RefCount = 1;
-            libc__strcpy_newlib_(D_00343A58[i].Path, name);
+            gBigFileRequests[i].Callback = reinterpret_cast<void (*)(int, void*)>(callback);
+            gBigFileRequests[i].Owner = this;
+            gBigFileRequests[i].Size = 0;
+            gBigFileRequests[i].Flags = flags;
+            gBigFileRequests[i].CallbackData = callbackData;
+            gBigFileRequests[i].Status = 1;
+            gBigFileRequests[i].Handle = 0;
+            gBigFileRequests[i].Buffer = 0;
+            gBigFileRequests[i].RefCount = 1;
+            libc__strcpy_newlib_(gBigFileRequests[i].Path, name);
             break;
         }
     }
-    func_0023C088();
+    startPendingLoads();
     return index;
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C370__13cAsyncBigFilei);
+INCLUDE_ASM("bx/asyncbigfile", isLoaded__13cAsyncBigFilei);
 #ifdef SKIP_ASM
-bool cAsyncBigFile::func_0023C370(int index)
+bool cAsyncBigFile::isLoaded(int index)
 {
-    return D_00343A58[index].Status == 3;
+    return gBigFileRequests[index].Status == 3;
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C398__13cAsyncBigFileii);
+INCLUDE_ASM("bx/asyncbigfile", getFile__13cAsyncBigFileii);
 #ifdef SKIP_ASM
 // The request's data, unpacked into a new buffer the first time.
-char* cAsyncBigFile::func_0023C398(int index, int flags)
+char* cAsyncBigFile::getFile(int index, int flags)
 {
-    if (!D_00343A58[index].Buffer) {
+    if (!gBigFileRequests[index].Buffer) {
         char* data;
-        int size = REAL__unpacksize_wrapper_(D_00343A58[index].Data);
+        int size = REAL__unpacksize_wrapper_(gBigFileRequests[index].Data);
         if (size) {
             data = new ("ABigFileUnpack", flags) char[size];
-            REAL__unpack_wrapper_(D_00343A58[index].Data, data);
+            REAL__unpack_wrapper_(gBigFileRequests[index].Data, data);
         } else {
-            size = func_002CD9B0(D_00343A58[index].Data);
+            size = func_002CD9B0(gBigFileRequests[index].Data);
             data = new ("ABigFileUnpack", flags) char[size];
-            MEM_copy(data, D_00343A58[index].Data, size);
+            MEM_copy(data, gBigFileRequests[index].Data, size);
         }
-        REAL__MEM_free(D_00343A58[index].Data);
-        D_00343A58[index].Data = 0;
-        D_00343A58[index].Buffer = data;
+        REAL__MEM_free(gBigFileRequests[index].Data);
+        gBigFileRequests[index].Data = 0;
+        gBigFileRequests[index].Buffer = data;
     }
-    return D_00343A58[index].Buffer;
+    return gBigFileRequests[index].Buffer;
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C5C0__13cAsyncBigFileiiPCc);
+INCLUDE_ASM("bx/asyncbigfile", takeFile__13cAsyncBigFileiiPCc);
 #ifdef SKIP_ASM
 // The same, handing the buffer over to the caller.
-char* cAsyncBigFile::func_0023C5C0(int index, int flags, const char* name)
+char* cAsyncBigFile::takeFile(int index, int flags, const char* name)
 {
     char* data;
-    int size = REAL__unpacksize_wrapper_(D_00343A58[index].Data);
+    int size = REAL__unpacksize_wrapper_(gBigFileRequests[index].Data);
     if (size) {
         data = new (name, flags) char[size];
-        REAL__unpack_wrapper_(D_00343A58[index].Data, data);
+        REAL__unpack_wrapper_(gBigFileRequests[index].Data, data);
     } else {
-        size = func_002CD9B0(D_00343A58[index].Data);
+        size = func_002CD9B0(gBigFileRequests[index].Data);
         data = new (name, flags) char[size];
-        MEM_copy(data, D_00343A58[index].Data, size);
+        MEM_copy(data, gBigFileRequests[index].Data, size);
     }
-    REAL__MEM_free(D_00343A58[index].Data);
-    D_00343A58[index].Data = 0;
-    D_00343A58[index].Buffer = 0;
+    REAL__MEM_free(gBigFileRequests[index].Data);
+    gBigFileRequests[index].Data = 0;
+    gBigFileRequests[index].Buffer = 0;
     return data;
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C7C8__13cAsyncBigFilei);
+INCLUDE_ASM("bx/asyncbigfile", getFileSize__13cAsyncBigFilei);
 #ifdef SKIP_ASM
-int cAsyncBigFile::func_0023C7C8(int index)
+int cAsyncBigFile::getFileSize(int index)
 {
-    int size = REAL__unpacksize_wrapper_(D_00343A58[index].Data);
+    int size = REAL__unpacksize_wrapper_(gBigFileRequests[index].Data);
     if (size == 0) {
-        size = func_002CD9B0(D_00343A58[index].Data);
+        size = func_002CD9B0(gBigFileRequests[index].Data);
     }
     return size;
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C818__13cAsyncBigFileiPv);
+INCLUDE_ASM("bx/asyncbigfile", readFile__13cAsyncBigFileiPv);
 #ifdef SKIP_ASM
 // Unpacks or copies the request's data into dest and frees it.
-void cAsyncBigFile::func_0023C818(int index, void* dest)
+void cAsyncBigFile::readFile(int index, void* dest)
 {
-    if (REAL__unpacksize_wrapper_(D_00343A58[index].Data)) {
-        REAL__unpack_wrapper_(D_00343A58[index].Data, dest);
+    if (REAL__unpacksize_wrapper_(gBigFileRequests[index].Data)) {
+        REAL__unpack_wrapper_(gBigFileRequests[index].Data, dest);
     } else {
-        MEM_copy(dest, D_00343A58[index].Data, func_002CD9B0(D_00343A58[index].Data));
+        MEM_copy(dest, gBigFileRequests[index].Data, func_002CD9B0(gBigFileRequests[index].Data));
     }
-    REAL__MEM_free(D_00343A58[index].Data);
-    D_00343A58[index].Data = 0;
-    D_00343A58[index].Buffer = 0;
+    REAL__MEM_free(gBigFileRequests[index].Data);
+    gBigFileRequests[index].Data = 0;
+    gBigFileRequests[index].Buffer = 0;
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C8D0__13cAsyncBigFilei);
+INCLUDE_ASM("bx/asyncbigfile", releaseFile__13cAsyncBigFilei);
 #ifdef SKIP_ASM
 // Drops a reference; the last one cancels the request and frees its data.
-void cAsyncBigFile::func_0023C8D0(int index)
+void cAsyncBigFile::releaseFile(int index)
 {
-    if (--D_00343A58[index].RefCount <= 0) {
-        func_002CF4D0(D_00343A50);
-        if (D_00343A58[index].Status == 2) {
-            func_0023C050(&D_00343A58[index]);
+    if (--gBigFileRequests[index].RefCount <= 0) {
+        func_002CF4D0(gBigFileMutex);
+        if (gBigFileRequests[index].Status == 2) {
+            cancelLoad(&gBigFileRequests[index]);
         }
-        if (D_00343A58[index].Data) {
-            REAL__MEM_free(D_00343A58[index].Data);
+        if (gBigFileRequests[index].Data) {
+            REAL__MEM_free(gBigFileRequests[index].Data);
         }
-        if (D_00343A58[index].Buffer) {
-            delete[] D_00343A58[index].Buffer;
+        if (gBigFileRequests[index].Buffer) {
+            delete[] gBigFileRequests[index].Buffer;
         }
-        MEM_fill(&D_00343A58[index], 0, sizeof(tBigFileRequest));
+        MEM_fill(&gBigFileRequests[index], 0, sizeof(tBigFileRequest));
         Unknown08 = 0;
-        func_002CF550(D_00343A50);
+        func_002CF550(gBigFileMutex);
     }
 }
 #endif
@@ -435,9 +440,9 @@ cMemoryBigFile::~cMemoryBigFile()
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C190__14cMemoryBigFilePcPCc);
+INCLUDE_ASM("bx/asyncbigfile", getArchivePath__14cMemoryBigFilePcPCc);
 #ifdef SKIP_ASM
-void cMemoryBigFile::func_0023C190(char* dest, const char* path)
+void cMemoryBigFile::getArchivePath(char* dest, const char* path)
 {
     if (*path == '|') {
         libc__strcpy_newlib_(dest, path + 1);
@@ -466,80 +471,80 @@ void cMemoryBigFile::func_0023BEA0()
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C8D0__14cMemoryBigFilei);
+INCLUDE_ASM("bx/asyncbigfile", releaseFile__14cMemoryBigFilei);
 #ifdef SKIP_ASM
-void cMemoryBigFile::func_0023C8D0(int index)
+void cMemoryBigFile::releaseFile(int index)
 {
-    if (--D_00343A58[index].RefCount <= 0) {
-        if (D_00343A58[index].Buffer) {
-            delete[] D_00343A58[index].Buffer;
-            D_00343A58[index].Buffer = 0;
+    if (--gBigFileRequests[index].RefCount <= 0) {
+        if (gBigFileRequests[index].Buffer) {
+            delete[] gBigFileRequests[index].Buffer;
+            gBigFileRequests[index].Buffer = 0;
         }
-        MEM_fill(&D_00343A58[index], 0, sizeof(tBigFileRequest));
+        MEM_fill(&gBigFileRequests[index], 0, sizeof(tBigFileRequest));
     }
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C088__14cMemoryBigFile);
+INCLUDE_ASM("bx/asyncbigfile", startPendingLoads__14cMemoryBigFile);
 #ifdef SKIP_ASM
-void cMemoryBigFile::func_0023C088()
+void cMemoryBigFile::startPendingLoads()
 {
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C370__14cMemoryBigFilei);
+INCLUDE_ASM("bx/asyncbigfile", isLoaded__14cMemoryBigFilei);
 #ifdef SKIP_ASM
-bool cMemoryBigFile::func_0023C370(int index)
+bool cMemoryBigFile::isLoaded(int index)
 {
     return true;
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C398__14cMemoryBigFileii);
+INCLUDE_ASM("bx/asyncbigfile", getFile__14cMemoryBigFileii);
 #ifdef SKIP_ASM
-char* cMemoryBigFile::func_0023C398(int index, int flags)
+char* cMemoryBigFile::getFile(int index, int flags)
 {
-    if (!D_00343A58[index].Buffer) {
+    if (!gBigFileRequests[index].Buffer) {
         char* data;
         int size = 0;
         int offset = 0;
-        BIG_locateentry(Data, D_00343A58[index].Path, 0, &offset, &size);
-        D_00343A58[index].Data = offset + static_cast<char*>(Data);
-        int unpackedSize = REAL__unpacksize_wrapper_(D_00343A58[index].Data);
+        BIG_locateentry(Data, gBigFileRequests[index].Path, 0, &offset, &size);
+        gBigFileRequests[index].Data = offset + static_cast<char*>(Data);
+        int unpackedSize = REAL__unpacksize_wrapper_(gBigFileRequests[index].Data);
         if (unpackedSize) {
             data = new ("ABigFileUnpack", flags) char[unpackedSize];
-            REAL__unpack_wrapper_(D_00343A58[index].Data, data);
+            REAL__unpack_wrapper_(gBigFileRequests[index].Data, data);
         } else {
             data = new ("ABigFileUnpack", flags) char[size];
-            MEM_copy(data, D_00343A58[index].Data, size);
+            MEM_copy(data, gBigFileRequests[index].Data, size);
         }
-        D_00343A58[index].Data = 0;
-        D_00343A58[index].Buffer = data;
+        gBigFileRequests[index].Data = 0;
+        gBigFileRequests[index].Buffer = data;
     }
-    return D_00343A58[index].Buffer;
+    return gBigFileRequests[index].Buffer;
 }
 #endif
 
-INCLUDE_ASM("bx/asyncbigfile", func_0023C5C0__14cMemoryBigFileiiPCc);
+INCLUDE_ASM("bx/asyncbigfile", takeFile__14cMemoryBigFileiiPCc);
 #ifdef SKIP_ASM
-char* cMemoryBigFile::func_0023C5C0(int index, int flags, const char* name)
+char* cMemoryBigFile::takeFile(int index, int flags, const char* name)
 {
     char* data = 0;
-    if (!D_00343A58[index].Buffer) {
+    if (!gBigFileRequests[index].Buffer) {
         int size = 0;
         int offset = 0;
-        BIG_locateentry(Data, D_00343A58[index].Path, 0, &offset, &size);
-        D_00343A58[index].Data = offset + static_cast<char*>(Data);
-        int unpackedSize = REAL__unpacksize_wrapper_(D_00343A58[index].Data);
+        BIG_locateentry(Data, gBigFileRequests[index].Path, 0, &offset, &size);
+        gBigFileRequests[index].Data = offset + static_cast<char*>(Data);
+        int unpackedSize = REAL__unpacksize_wrapper_(gBigFileRequests[index].Data);
         if (unpackedSize) {
             data = new ("ABigFileUnpack", flags) char[unpackedSize];
-            REAL__unpack_wrapper_(D_00343A58[index].Data, data);
+            REAL__unpack_wrapper_(gBigFileRequests[index].Data, data);
         } else {
             data = new ("ABigFileUnpack", flags) char[size];
-            MEM_copy(data, D_00343A58[index].Data, size);
+            MEM_copy(data, gBigFileRequests[index].Data, size);
         }
-        D_00343A58[index].Data = 0;
-        D_00343A58[index].Buffer = 0;
+        gBigFileRequests[index].Data = 0;
+        gBigFileRequests[index].Buffer = 0;
     }
     return data;
 }
@@ -619,6 +624,6 @@ INCLUDE_ASM("bx/asyncbigfile", func_0023D108__FPv);
 
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
-int D_00343A50 = 0;
-int D_00343A54 = 0;
-tBigFileRequest D_00343A58[100] = { { 0 } };
+int gBigFileMutex = 0;
+int gBigFileUsers = 0;
+tBigFileRequest gBigFileRequests[100] = { { 0 } };

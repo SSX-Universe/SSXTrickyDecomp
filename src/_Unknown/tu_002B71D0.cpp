@@ -20,9 +20,11 @@ struct tDeci2Header {
 // The link's state, shared with DeciHandler, which Sony's Deci2 code calls while the driver runs. A member is volatile when
 // both sides use it.
 struct tDeci2State {
-    /* 0x00 */ int Unknown00; // the socket
+    // Descriptive name: The socket that sceDeci2 calls take.
+    /* 0x00 */ int Socket; // the socket
     /* 0x04 */ volatile int Unknown04; // bytes left to send: the driver sets it, the handler counts it down
-    /* 0x08 */ int Unknown08; // bytes received so far (only the handler uses it)
+    // Descriptive name: The bytes received so far.
+    /* 0x08 */ int BytesReceived; // bytes received so far (only the handler uses it)
     /* 0x0C */ char* Unknown0C; // what to send next
     /* 0x10 */ char* Unknown10; // where a whole packet is put
     /* 0x14 */ volatile int Unknown14; // size of the packet that is waiting, or 0: the handler sets it, the driver clears it
@@ -31,13 +33,18 @@ struct tDeci2State {
     /* 0x20 */ volatile int Unknown20; // whether the send has ended: the driver clears it and waits until the handler sets it
 };
 
-extern tDeci2State D_003D37C0;
-extern char D_003D3800[0x10000]; // sent from here
-extern char D_003E3800[0x10000]; // the last whole packet
-extern char D_003F3800[0x10000]; // received into here
+// Descriptive name: The state of the debug link to the host.
+extern tDeci2State gDeci2State;
+// Descriptive name: The debug link packet that is sent.
+extern char gDeci2SendBuffer[0x10000]; // sent from here
+// Descriptive name: The last whole packet the debug link received.
+extern char gDeci2PacketBuffer[0x10000]; // the last whole packet
+// Descriptive name: Where the debug link receives into.
+extern char gDeci2ReceiveBuffer[0x10000]; // received into here
 extern CDeci2CopydataCommDriver* D_00403800;
 
-int func_002B7718(void* buffer, int size);
+// Descriptive name: Copies received data out, as much as fits.
+int readData(void* buffer, int size);
 int func_002B7848();
 
 // Descriptive name: the uncached address of the same memory.
@@ -52,12 +59,12 @@ INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot1__24CDeci2CopydataCommDriver);
 // Opens the link.
 void CDeci2CopydataCommDriver::unknownSlot1()
 {
-    memset(&D_003D37C0, 0, sizeof(D_003D37C0));
-    D_003D37C0.Unknown0C = uncached(D_003D3800);
-    D_003D37C0.Unknown10 = uncached(D_003E3800);
-    D_003D37C0.Unknown14 = 0;
-    D_003D37C0.Unknown00 = ps2sdk__sceDeci2Open(0xE001, &D_003D37C0, CDeci2CopyDataDriver__DeciHandler);
-    if (D_003D37C0.Unknown00 >= 0) {
+    memset(&gDeci2State, 0, sizeof(gDeci2State));
+    gDeci2State.Unknown0C = uncached(gDeci2SendBuffer);
+    gDeci2State.Unknown10 = uncached(gDeci2PacketBuffer);
+    gDeci2State.Unknown14 = 0;
+    gDeci2State.Socket = ps2sdk__sceDeci2Open(0xE001, &gDeci2State, CDeci2CopyDataDriver__DeciHandler);
+    if (gDeci2State.Socket >= 0) {
         D_00403800 = this;
         SYNCTASK_add(func_002B7848, 0, 0);
     }
@@ -69,23 +76,23 @@ INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot2__24CDeci2CopydataCommDriverPCvi
 // Sends a data packet and waits for the answer.
 bool CDeci2CopydataCommDriver::unknownSlot2(const void* data, int size)
 {
-    char* packet = uncached(D_003D3800);
-    D_003D37C0.Unknown20 = 0;
-    D_003D37C0.Unknown0C = packet;
-    D_003D37C0.Unknown1C = 0;
+    char* packet = uncached(gDeci2SendBuffer);
+    gDeci2State.Unknown20 = 0;
+    gDeci2State.Unknown0C = packet;
+    gDeci2State.Unknown1C = 0;
     memcpy(packet + sizeof(tDeci2Header), data, size);
     int total = size + sizeof(tDeci2Header);
-    D_003D37C0.Unknown04 = total;
-    func_002B7530(reinterpret_cast<tDeci2Header*>(packet), static_cast<unsigned short>(D_003D37C0.Unknown04), 0xE001, 'E', 'H', 0);
-    if (sceDeci2ReqSend(D_003D37C0.Unknown00, 'H') < 0) {
+    gDeci2State.Unknown04 = total;
+    fillHeader(reinterpret_cast<tDeci2Header*>(packet), static_cast<unsigned short>(gDeci2State.Unknown04), 0xE001, 'E', 'H', 0);
+    if (sceDeci2ReqSend(gDeci2State.Socket, 'H') < 0) {
         return false;
     }
-    while (!D_003D37C0.Unknown20) {
+    while (!gDeci2State.Unknown20) {
     }
-    if (D_003D37C0.Unknown1C) {
+    if (gDeci2State.Unknown1C) {
         return false;
     }
-    D_003D37C0.Unknown0C -= total;
+    gDeci2State.Unknown0C -= total;
     return unknownSlot6();
 }
 #endif
@@ -95,23 +102,23 @@ INCLUDE_ASM("_Unknown/tu_002B71D0", unknownSlot5__24CDeci2CopydataCommDriveri);
 // Sends a status packet.
 void CDeci2CopydataCommDriver::unknownSlot5(int value)
 {
-    char* packet = uncached(D_003D3800);
-    D_003D37C0.Unknown20 = 0;
-    D_003D37C0.Unknown1C = 0;
-    D_003D37C0.Unknown0C = packet;
-    D_003D37C0.Unknown04 = sizeof(tDeci2Header) + sizeof(int);
-    func_002B7530(reinterpret_cast<tDeci2Header*>(packet), static_cast<unsigned short>(D_003D37C0.Unknown04), 0xE001, 'E', 'H', 1);
+    char* packet = uncached(gDeci2SendBuffer);
+    gDeci2State.Unknown20 = 0;
+    gDeci2State.Unknown1C = 0;
+    gDeci2State.Unknown0C = packet;
+    gDeci2State.Unknown04 = sizeof(tDeci2Header) + sizeof(int);
+    fillHeader(reinterpret_cast<tDeci2Header*>(packet), static_cast<unsigned short>(gDeci2State.Unknown04), 0xE001, 'E', 'H', 1);
     *reinterpret_cast<int*>(packet + sizeof(tDeci2Header)) = value;
-    if (sceDeci2ReqSend(D_003D37C0.Unknown00, 'H') < 0) {
+    if (sceDeci2ReqSend(gDeci2State.Socket, 'H') < 0) {
         return;
     }
-    while (!D_003D37C0.Unknown20) {
+    while (!gDeci2State.Unknown20) {
     }
-    if (D_003D37C0.Unknown1C) {
+    if (gDeci2State.Unknown1C) {
         return;
     }
     DIntr();
-    D_003D37C0.Unknown0C -= sizeof(tDeci2Header) + sizeof(int);
+    gDeci2State.Unknown0C -= sizeof(tDeci2Header) + sizeof(int);
     EIntr();
 }
 #endif
@@ -124,11 +131,11 @@ bool CDeci2CopydataCommDriver::unknownSlot6()
     Unknown00.push(false);
     Unknown0C.push(false);
     while (!Unknown00.top()) {
-        func_002B7570();
+        readPacket();
     }
-    Unknown00.func_002B7118();
+    Unknown00.pop();
     bool answer = Unknown0C.top();
-    Unknown0C.func_002B7118();
+    Unknown0C.pop();
     return answer;
 }
 #endif
@@ -141,9 +148,9 @@ int CDeci2CopydataCommDriver::unknownSlot7()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B7530__24CDeci2CopydataCommDriverP12tDeci2Headeriiiii);
+INCLUDE_ASM("_Unknown/tu_002B71D0", fillHeader__24CDeci2CopydataCommDriverP12tDeci2Headeriiiii);
 #ifdef SKIP_ASM
-void CDeci2CopydataCommDriver::func_002B7530(tDeci2Header* header, int size, int protocol, int source, int dest, int value)
+void CDeci2CopydataCommDriver::fillHeader(tDeci2Header* header, int size, int protocol, int source, int dest, int value)
 {
     header->Size = size;
     header->Unknown02 = 0;
@@ -154,23 +161,23 @@ void CDeci2CopydataCommDriver::func_002B7530(tDeci2Header* header, int size, int
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B7550__24CDeci2CopydataCommDriverP12tDeci2Packet);
+INCLUDE_ASM("_Unknown/tu_002B71D0", receivePacket__24CDeci2CopydataCommDriverP12tDeci2Packet);
 #ifdef SKIP_ASM
 // See doc/problematic_functions.md: retail also reserves room for a packet on the stack.
-// Reads one packet of a fixed size into the caller's buffer. func_002B7D30 calls it.
-int CDeci2CopydataCommDriver::func_002B7550(tDeci2Packet* packet)
+// Reads one packet of a fixed size into the caller's buffer. receivePacket calls it.
+int CDeci2CopydataCommDriver::receivePacket(tDeci2Packet* packet)
 {
-    return func_002B7718(packet, sizeof(tDeci2Packet));
+    return readData(packet, sizeof(tDeci2Packet));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B7570__24CDeci2CopydataCommDriver);
+INCLUDE_ASM("_Unknown/tu_002B71D0", readPacket__24CDeci2CopydataCommDriver);
 #ifdef SKIP_ASM
 // Reads one packet.
-int CDeci2CopydataCommDriver::func_002B7570()
+int CDeci2CopydataCommDriver::readPacket()
 {
     char buffer[0x2800];
-    return func_002B7718(buffer, sizeof(buffer));
+    return readData(buffer, sizeof(buffer));
 }
 #endif
 
@@ -184,28 +191,28 @@ void CDeci2CopyDataDriver__DeciHandler(int event, int parameter, void* context)
     int count;
     switch (event) {
     case 1: // data has arrived
-        if (state->Unknown08 + parameter > sizeof(D_003F3800)) {
+        if (state->BytesReceived + parameter > sizeof(gDeci2ReceiveBuffer)) {
             state->Unknown1C = -100;
             break;
         }
-        count = sceDeci2ExRecv(state->Unknown00, D_003F3800 + state->Unknown08, parameter);
+        count = sceDeci2ExRecv(state->Socket, gDeci2ReceiveBuffer + state->BytesReceived, parameter);
         if (count < 0) {
             state->Unknown1C = count;
             break;
         }
-        state->Unknown08 += count;
+        state->BytesReceived += count;
         break;
     case 2: { // the packet is complete
-        tDeci2Header* header = reinterpret_cast<tDeci2Header*>(uncached(D_003F3800));
+        tDeci2Header* header = reinterpret_cast<tDeci2Header*>(uncached(gDeci2ReceiveBuffer));
         int size = header->Size - sizeof(tDeci2Header);
-        memcpy(state->Unknown10, uncached(D_003F3800 + sizeof(tDeci2Header)), size);
+        memcpy(state->Unknown10, uncached(gDeci2ReceiveBuffer + sizeof(tDeci2Header)), size);
         state->Unknown14 = size;
         state->Unknown18 = header->Unknown08;
-        state->Unknown08 = 0;
+        state->BytesReceived = 0;
         break;
     }
     case 3: // ready to send
-        count = sceDeci2ExSend(state->Unknown00, state->Unknown0C, state->Unknown04);
+        count = sceDeci2ExSend(state->Socket, state->Unknown0C, state->Unknown04);
         if (count < 0) {
             state->Unknown1C = count;
             break;
@@ -229,37 +236,37 @@ void CDeci2CopyDataDriver__DeciHandler(int event, int parameter, void* context)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B7700__Fv);
+INCLUDE_ASM("_Unknown/tu_002B71D0", isDataWaiting__Fv);
 #ifdef SKIP_ASM
-int func_002B7700()
+int isDataWaiting()
 {
-    return D_003D37C0.Unknown14 > 0;
+    return gDeci2State.Unknown14 > 0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B7718__FPvi);
+INCLUDE_ASM("_Unknown/tu_002B71D0", readData__FPvi);
 #ifdef SKIP_ASM
 // Takes the packet that is waiting, if any, and hands it to the driver. Returns its size.
-int func_002B7718(void* buffer, int size)
+int readData(void* buffer, int size)
 {
-    if (D_003D37C0.Unknown14 <= 0) {
+    if (gDeci2State.Unknown14 <= 0) {
         return 0;
     }
-    if (D_003D37C0.Unknown1C) {
+    if (gDeci2State.Unknown1C) {
         return 0;
     }
-    int count = D_003D37C0.Unknown14;
+    int count = gDeci2State.Unknown14;
     if (size < count) {
         count = size;
     }
-    memcpy(buffer, D_003D37C0.Unknown10, count);
+    memcpy(buffer, gDeci2State.Unknown10, count);
     DIntr();
-    D_003D37C0.Unknown14 = 0;
+    gDeci2State.Unknown14 = 0;
     EIntr();
-    if (D_003D37C0.Unknown18 == 0) {
+    if (gDeci2State.Unknown18 == 0) {
         printf("Received a data packet (size = %d bytes)\n", count);
         D_00403800->unknownSlot5(D_00403800->unknownSlot3(static_cast<int*>(buffer), count));
-    } else if (D_003D37C0.Unknown18 == 1) {
+    } else if (gDeci2State.Unknown18 == 1) {
         printf("Received a status packet (value = %d)\n", *static_cast<int*>(buffer));
         D_00403800->unknownSlot4(static_cast<int*>(buffer), count);
     }
@@ -271,7 +278,7 @@ INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B7848__Fv);
 #ifdef SKIP_ASM
 int func_002B7848()
 {
-    return func_002B7700() != 0;
+    return isDataWaiting() != 0;
 }
 #endif
 

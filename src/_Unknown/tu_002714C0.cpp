@@ -1,9 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/tu_002714C0", func_002714C0__Fi);
+INCLUDE_ASM("_Unknown/tu_002714C0", getFlagIndex__Fi);
 #ifdef SKIP_ASM
 // The number of a flag: 0 for no flag, then one more than its bit.
-int func_002714C0(int flag)
+// Descriptive name: Turns a value with one flag set into the flag's number, counted from 1.
+int getFlagIndex(int flag)
 {
     if (flag == 0) {
         return 0;

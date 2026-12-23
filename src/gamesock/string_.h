@@ -25,58 +25,95 @@ public:
     CString& operator=(const char* text);
     CString& operator=(const CString& other);
     CString& operator=(char value);
-    unsigned short* func_002B83D0() const;
-    void func_002B8418(char* out, unsigned int size) const;
+    // Descriptive name: Returns the characters.
+    unsigned short* GetData() const;
+    // Descriptive name: Copies the text into an 8-bit buffer, up to a size.
+    void CopyTo(char* out, unsigned int size) const;
     bool operator==(char value) const;
     bool operator==(const char* text) const;
     bool operator==(const CString& other) const;
     bool operator!=(char value) const;
     bool operator!=(const char* text) const;
     bool operator!=(const CString& other) const;
-    unsigned int func_002B8948() const;
-    void func_002B8950(unsigned int size);
+    // Descriptive name: Returns how many characters fit without a new allocation.
+    unsigned int GetCapacity() const;
+    // Descriptive name: Changes the length and allocates more room if needed.
+    void Resize(unsigned int size);
     bool Valid() const;
-    void func_002B89D0();
+    // Descriptive name: Frees the characters.
+    void Free();
     unsigned int Length() const;
-    C8bitBuffer* func_002B84B0() const;
-    CString& func_002B8578(const CString& other);
-    CString& func_002B85F8(char value);
-    CString& func_002B8658(const char* text);
-    bool func_002B8A18(const CString& other, unsigned int* position) const;
-    bool func_002B8B20(const CString& other, unsigned int* position) const;
-    bool func_002B8C00(const CString& other);
-    CString func_002B8C48() const;
-    CString func_002B8C78() const;
-    CString func_002B8CB0(unsigned int count) const;
-    CString func_002B8D50(unsigned int count) const;
-    CString func_002B8E10(unsigned int start) const;
-    CString func_002B8E68(unsigned int start, unsigned int count) const;
-    void func_002B8F88();
-    void func_002B9000();
-    void func_002B9028();
-    void func_002B90E0();
-    void func_002B91A8(const CString& other);
-    int func_002B9258(const CString& str1, const CString& str2);
-    int func_002B93B0() const;
-    float func_002B9400() const;
-    void func_002B9458(const char* format, ...);
-    void func_002B9520(void* p) const;
-    unsigned int func_002B9598() const;
+    // Descriptive name: Makes a new C8bitBuffer with the text.
+    C8bitBuffer* To8bitBuffer() const;
+    // Descriptive name: Appends another string.
+    CString& Append(const CString& other);
+    // Descriptive name: Appends one character.
+    CString& Append(char value);
+    // Descriptive name: Appends an 8-bit text.
+    CString& Append(const char* text);
+    // Descriptive name: Finds the first place of another string.
+    bool Find(const CString& other, unsigned int* position) const;
+    // Descriptive name: Finds the last place of another string.
+    bool FindLast(const CString& other, unsigned int* position) const;
+    // Descriptive name: Finds another string and remembers where it is.
+    bool Match(const CString& other);
+    // Descriptive name: Returns the text before the last match.
+    CString BeforeMatch() const;
+    // Descriptive name: Returns the text after the last match.
+    CString AfterMatch() const;
+    // Descriptive name: Returns the first characters.
+    CString Left(unsigned int count) const;
+    // Descriptive name: Returns the last characters.
+    CString Right(unsigned int count) const;
+    // Descriptive name: Returns the text from a position on.
+    CString Mid(unsigned int start) const;
+    // Descriptive name: Returns a number of characters from a position on.
+    CString Mid(unsigned int start, unsigned int count) const;
+    // Descriptive name: Gives back the room that the text doesn't use.
+    void Shrink();
+    // Descriptive name: Removes white space at both ends.
+    void Trim();
+    // Descriptive name: Removes white space at the start.
+    void TrimLeft();
+    // Descriptive name: Removes white space at the end.
+    void TrimRight();
+    // Descriptive name: Puts another string in front.
+    void Prepend(const CString& other);
+    // Descriptive name: Replaces every place of one string by another and returns how many there were.
+    int Replace(const CString& str1, const CString& str2);
+    // Descriptive name: Returns the text as an integer.
+    int ToInt() const;
+    // Descriptive name: Returns the text as a float.
+    float ToFloat() const;
+    // Descriptive name: Sets the text from a format string.
+    void Format(const char* format, ...);
+    // Descriptive name: Copies out the bytes that were stored with their count in front.
+    void GetBytes(void* p) const;
+    // Descriptive name: Returns the number of stored bytes.
+    unsigned int GetNumBytes() const;
     void Set(void* p, unsigned int size);
-    int func_002B9688(int type) const;
-    static int func_002B96F8(tPackedString* packed);
-    tPackedString* func_002B9770(int type) const;
-    static void func_002B97C8(tPackedString* packed);
-    tPackedString* func_002B97E0(int type, tPackedString* packed) const;
-    void func_002B98D0(tPackedString* packed);
-    bool func_002B9990(const CString& other);
-    bool func_002B99F8(CString& line, bool skipBlank);
+    // Descriptive name: Returns the size of the packed string that Pack makes.
+    int GetPackedSize(int type) const;
+    // Descriptive name: Returns the size of a packed string.
+    static int GetPackedSize(tPackedString* packed);
+    // Descriptive name: Allocates a packed string that is big enough.
+    tPackedString* AllocatePacked(int type) const;
+    // Descriptive name: Frees a packed string.
+    static void FreePacked(tPackedString* packed);
+    // Descriptive name: Writes the text into a packed string, allocated if none is given.
+    tPackedString* Pack(int type, tPackedString* packed) const;
+    // Descriptive name: Sets the text from a packed string.
+    void Unpack(tPackedString* packed);
+    // Descriptive name: Whether the text starts with another string.
+    bool StartsWith(const CString& other);
+    // Descriptive name: Takes the first line off the text, on request skipping blank ones.
+    bool GetLine(CString& line, bool skipBlank);
     void func_002B9B08();
 
     /* 0x00 */ unsigned int Size;
     /* 0x04 */ unsigned int Capacity;
     /* 0x08 */ unsigned short* Data;
-    /* 0x0C */ unsigned int FoundPosition; // where func_002B8C00 found its text
+    /* 0x0C */ unsigned int FoundPosition; // where Match found its text
     /* 0x10 */ unsigned int FoundLength;
 };
 

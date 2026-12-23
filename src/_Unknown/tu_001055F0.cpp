@@ -1,10 +1,10 @@
 #include "common.h"
 #include "ai/ai.h"
 
-INCLUDE_ASM("_Unknown/tu_001055F0", func_001055F0__15cPrewindControl);
+INCLUDE_ASM("_Unknown/tu_001055F0", playPrewindAnim__15cPrewindControl);
 #ifdef SKIP_ASM
 // Starts the animation for the direction of the prewind, one column for each value of Unknown1DC.
-void cPrewindControl::func_001055F0()
+void cPrewindControl::playPrewindAnim()
 {
     int animations[9][5] = {
         { 0x218, 0x218, 0x218, 0x261, 0x260 },
@@ -24,23 +24,23 @@ void cPrewindControl::func_001055F0()
         angle = EA::Math::fATan2(Unknown22C.X, Unknown220.X);
     }
     if (Unknown22C.X == 0.0f && Unknown220.X == 0.0f) {
-        Unknown46C0.func_0015FCF8(animations[0][Unknown1DC], 0, 5);
+        Unknown46C0.play(animations[0][Unknown1DC], 0, 5);
     } else if (EA::Math::fAbs(angle) > 2.7488935f) {
-        Unknown46C0.func_0015FCF8(animations[1][Unknown1DC], 0, 5);
+        Unknown46C0.play(animations[1][Unknown1DC], 0, 5);
     } else if (angle > 1.9634954f) {
-        Unknown46C0.func_0015FCF8(animations[2][Unknown1DC], 0, 5);
+        Unknown46C0.play(animations[2][Unknown1DC], 0, 5);
     } else if (angle > 1.1780972f) {
-        Unknown46C0.func_0015FCF8(animations[3][Unknown1DC], 0, 5);
+        Unknown46C0.play(animations[3][Unknown1DC], 0, 5);
     } else if (angle > 0.3926991f) {
-        Unknown46C0.func_0015FCF8(animations[4][Unknown1DC], 0, 5);
+        Unknown46C0.play(animations[4][Unknown1DC], 0, 5);
     } else if (angle < -1.9634954f) {
-        Unknown46C0.func_0015FCF8(animations[5][Unknown1DC], 0, 5);
+        Unknown46C0.play(animations[5][Unknown1DC], 0, 5);
     } else if (angle < -1.1780972f) {
-        Unknown46C0.func_0015FCF8(animations[6][Unknown1DC], 0, 5);
+        Unknown46C0.play(animations[6][Unknown1DC], 0, 5);
     } else if (angle < -0.3926991f) {
-        Unknown46C0.func_0015FCF8(animations[7][Unknown1DC], 0, 5);
+        Unknown46C0.play(animations[7][Unknown1DC], 0, 5);
     } else {
-        Unknown46C0.func_0015FCF8(animations[8][Unknown1DC], 0, 5);
+        Unknown46C0.play(animations[8][Unknown1DC], 0, 5);
     }
 }
 #endif

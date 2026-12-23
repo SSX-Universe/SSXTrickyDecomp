@@ -40,9 +40,9 @@ void cSkelSequence::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203A40", func_00203AE0__17tSkelSequenceListP13cSkelSequence);
+INCLUDE_ASM("_Unknown/tu_00203A40", addHead__17tSkelSequenceListP13cSkelSequence);
 #ifdef SKIP_ASM
-void tSkelSequenceList::func_00203AE0(cSkelSequence* node)
+void tSkelSequenceList::addHead(cSkelSequence* node)
 {
     node->Previous = &Head;
     node->Next = Head.Next;
@@ -63,9 +63,9 @@ void tSkelSequenceList::func_00203B00(cSkelSequence* node)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203A40", func_00203B48__17tSkelSequenceList);
+INCLUDE_ASM("_Unknown/tu_00203A40", init__17tSkelSequenceList);
 #ifdef SKIP_ASM
-void tSkelSequenceList::func_00203B48()
+void tSkelSequenceList::init()
 {
     cSkelSequence* tail = &Tail;
     Head.Previous = 0;
@@ -75,9 +75,9 @@ void tSkelSequenceList::func_00203B48()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203A40", func_00203B60__17tSkelSequenceListi);
+INCLUDE_ASM("_Unknown/tu_00203A40", get__17tSkelSequenceListi);
 #ifdef SKIP_ASM
-cSkelSequence* tSkelSequenceList::func_00203B60(int index)
+cSkelSequence* tSkelSequenceList::get(int index)
 {
     int i = 0;
     for (cSkelSequence* node = Head.Next; node != &Tail; node = node->Next) {
@@ -90,9 +90,9 @@ cSkelSequence* tSkelSequenceList::func_00203B60(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203A40", func_00203B98__17tSkelSequenceList);
+INCLUDE_ASM("_Unknown/tu_00203A40", getCount__17tSkelSequenceList);
 #ifdef SKIP_ASM
-int tSkelSequenceList::func_00203B98()
+int tSkelSequenceList::getCount()
 {
     int count = 0;
     for (cSkelSequence* node = Head.Next; node != &Tail; node = node->Next) {
@@ -114,9 +114,9 @@ void tSkelSequenceList::func_00203BD8(cSkelSequence* node)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203A40", func_00203C20__17tSkelSequenceList);
+INCLUDE_ASM("_Unknown/tu_00203A40", clear__17tSkelSequenceList);
 #ifdef SKIP_ASM
-void tSkelSequenceList::func_00203C20()
+void tSkelSequenceList::clear()
 {
     cSkelSequence* tail = &Tail;
     cSkelSequence* node = Head.Next;
@@ -125,45 +125,45 @@ void tSkelSequenceList::func_00203C20()
         node->unknownSlot0();
         node = next;
     }
-    func_00203B48();
+    init();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203A40", func_00203C90__13cSkelSequenceP13cSkelSequence);
+INCLUDE_ASM("_Unknown/tu_00203A40", setNext__13cSkelSequenceP13cSkelSequence);
 #ifdef SKIP_ASM
-void cSkelSequence::func_00203C90(cSkelSequence* node)
+void cSkelSequence::setNext(cSkelSequence* node)
 {
     Next = node;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203A40", func_00203C98__13cSkelSequenceP13cSkelSequence);
+INCLUDE_ASM("_Unknown/tu_00203A40", setPrevious__13cSkelSequenceP13cSkelSequence);
 #ifdef SKIP_ASM
-void cSkelSequence::func_00203C98(cSkelSequence* node)
+void cSkelSequence::setPrevious(cSkelSequence* node)
 {
     Previous = node;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203A40", func_00203CA0__13cSkelSequence);
+INCLUDE_ASM("_Unknown/tu_00203A40", getNext__13cSkelSequence);
 #ifdef SKIP_ASM
-cSkelSequence* cSkelSequence::func_00203CA0()
+cSkelSequence* cSkelSequence::getNext()
 {
     return Next;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203A40", func_00203CA8__13cSkelSequence);
+INCLUDE_ASM("_Unknown/tu_00203A40", getPrevious__13cSkelSequence);
 #ifdef SKIP_ASM
-cSkelSequence* cSkelSequence::func_00203CA8()
+cSkelSequence* cSkelSequence::getPrevious()
 {
     return Previous;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203A40", func_00203CB0__13cSkelSequence);
+INCLUDE_ASM("_Unknown/tu_00203A40", unlink__13cSkelSequence);
 #ifdef SKIP_ASM
-void cSkelSequence::func_00203CB0()
+void cSkelSequence::unlink()
 {
     Previous->Next = Next;
     Next->Previous = Previous;
@@ -172,9 +172,9 @@ void cSkelSequence::func_00203CB0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203A40", func_00203CD8__13cSkelSequenceP13cSkelSequence);
+INCLUDE_ASM("_Unknown/tu_00203A40", insertAfter__13cSkelSequenceP13cSkelSequence);
 #ifdef SKIP_ASM
-void cSkelSequence::func_00203CD8(cSkelSequence* node)
+void cSkelSequence::insertAfter(cSkelSequence* node)
 {
     node->Previous = this;
     node->Next = Next;

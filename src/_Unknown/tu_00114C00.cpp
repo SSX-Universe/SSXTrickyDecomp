@@ -39,11 +39,11 @@ void cAIStateHandler::OnLoseState(cAI& ai)
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf15cAIStateHandler);
 
-INCLUDE_ASM("_Unknown/tu_00114C00", func_00114F70__15tAIUnknownTable);
+INCLUDE_ASM("_Unknown/tu_00114C00", keepRiderRelations__15tAIUnknownTable);
 #ifdef SKIP_ASM
-void tAIUnknownTable::func_00114F70()
+void tAIUnknownTable::keepRiderRelations()
 {
-    func_0016C228(&Unknown320C, Roster.Count, Roster.Entries);
+    keepRelations(&Unknown320C, Roster.Count, Roster.Entries);
 }
 #endif
 
@@ -52,13 +52,13 @@ INCLUDE_ASM("_Unknown/tu_00114C00", __builtin_delete);
 // Gives a block back to the game's pool when it came from there, otherwise to REAL.
 void operator delete(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = (int)block - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

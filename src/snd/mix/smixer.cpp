@@ -198,7 +198,7 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* p
         upip.sustainstart = sustainstart;
         upip.sustainend = sustainend;
         upip.voice = voice;
-        upip.cpu = D_00350FB8.cputypes;
+        upip.cpu = sndgs.cputypes;
         psmv->pups->restorefn = 0;
         psmv->pups->priority = 0xF0;
         psmv->pups->requester = requester;
@@ -382,7 +382,7 @@ void func_002E0C90(int frames)
         return;
     }
     for (stage = 0; stage < 3; stage++) {
-        for (i = 0; i < D_0035AD28[stage]; line++, i++) {
+        for (i = 0; i < sndfxnumdelays[stage]; line++, i++) {
             if (stage == 1) {
                 if (i == 0) {
                     pdst = D_00358EC0.bus[1];
@@ -397,7 +397,7 @@ void func_002E0C90(int frames)
                     psrc = D_00358EC0.bus[2];
                 }
             }
-            pdelay = &D_0035AB98[line];
+            pdelay = &sndfxdelaylines[line];
             left = frames;
             while (left > 0) {
                 if (pdelay->Unknown00 <= 0) {
@@ -424,13 +424,13 @@ void func_002E0C90(int frames)
         if (i == 5) {
             continue;
         }
-        if ((i & 1) && D_0035AD28[1] != 0) {
+        if ((i & 1) && sndfxnumdelays[1] != 0) {
             if (sndmix.mc.Unknown4 != 0) {
                 func_002E4F18(frames, D_00358EC0.bus[2], sndmix.pmixbuf[i]);
             } else {
                 func_002DECAC(sndmix.pmixbuf[i], D_00358EC0.bus[2], frames * 4);
             }
-        } else if (D_0035AD28[2] != 0) {
+        } else if (sndfxnumdelays[2] != 0) {
             if (sndmix.mc.Unknown4 != 0) {
                 func_002E4F18(frames, D_00358EC0.bus[1], sndmix.pmixbuf[i]);
             } else {

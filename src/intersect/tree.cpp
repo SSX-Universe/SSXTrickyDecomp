@@ -18,12 +18,12 @@ bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector&
 extern const t4Vector gSphTreeAlignAxis[8];
 #endif
 
-INCLUDE_ASM("intersect/tree", func_00239960__FPUcT0ii);
+INCLUDE_ASM("intersect/tree", sphTreeRLE__FPUcT0ii);
 #ifdef SKIP_ASM
 // Run-length encodes len bytes of in into out: sphTreeUnRLE's counterpart, which nothing calls. Literal blocks are a
 // count byte -n and n bytes, runs of at least max(2, minRun) bytes are n - 1 and the byte, both at most 0x7F long; a 0
 // ends the data. Returns the bytes written.
-int func_00239960(unsigned char* start, unsigned char* in, int len, int minRun)
+int sphTreeRLE(unsigned char* start, unsigned char* in, int len, int minRun)
 {
     unsigned char* out = start;
     unsigned char* end = in + len;
@@ -150,9 +150,9 @@ void SphereTree::AddOffset(const t4Vector& offset)
 }
 #endif
 
-INCLUDE_ASM("intersect/tree", func_00239D18__10SphereTreeRC8t4Vector);
+INCLUDE_ASM("intersect/tree", addOffset__10SphereTreeRC8t4Vector);
 #ifdef SKIP_ASM
-void SphereTree::func_00239D18(const t4Vector& offset)
+void SphereTree::addOffset(const t4Vector& offset)
 {
     func_002391C8(treeInfo != 0);
     transCenter += offset;

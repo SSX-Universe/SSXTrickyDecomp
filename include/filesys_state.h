@@ -89,16 +89,16 @@ struct FILE_FILEDEVICE {
     /* 0x30 */ FILEBIG_def* bigfilelist;   // the added big files
 };
 
-extern FILE_FILEDEVICE D_0034EEC0;
-extern char D_0034EEF8[];      // the current directory
+extern FILE_FILEDEVICE gFileDevice;
+extern char currentdirectory[];      // the current directory
 extern const char* D_003BB94C; // the disc prefix, "cd:"
-extern int D_003BB954;         // the next operation's count, 1 to 0xFFFFF
+extern int opcount;         // the next operation's count, 1 to 0xFFFFF
 extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
 extern int (*D_003BB95C)(void* block);                              // and its free
-extern int D_003BB978;         // the memory flags of big file headers
-extern const char* D_003BBA58; // the host prefix
-extern int D_003BBA60;         // the file system in use: 1 the disc, 2 the host
-extern int D_003BBA64;         // the ones that can be used: bit 0 the disc, bit 1 the host
+extern int mb_default;         // the memory flags of big file headers
+extern const char* REAL_filedevice; // the host prefix
+extern int currentfilesystem;         // the file system in use: 1 the disc, 2 the host
+extern int availablefilesystems;         // the ones that can be used: bit 0 the disc, bit 1 the host
 
 extern "C" {
 int FILESYS_initadr(int handles, int names, int ops, void* buffer);
@@ -114,6 +114,6 @@ void freehandle(HANDLE_def* handle);
 void iFILE_perror(FILEOPERATION_def* fop);
 
 // Whether op (a variable) is a live operation's handle: its slot's handle has the same count.
-#define OPVALID(op) (((op) & 0xFFFFF) == (D_0034EEC0.oplist[((OP_def*)&(op))->sep.index].op.id & 0xFFFFF))
+#define OPVALID(op) (((op) & 0xFFFFF) == (gFileDevice.oplist[((OP_def*)&(op))->sep.index].op.id & 0xFFFFF))
 
 #endif /* FILESYS_STATE_H */

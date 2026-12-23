@@ -34,10 +34,11 @@ extern tFE3DStateOptionsLayout D_00348338[];
 extern tFE3DStateOptionsLayout D_00348258[];
 extern tFE3DStateOptionsLayout D_003483C8[]; // the three pictures of the controller page
 
-// Where the controller page's picture stands: x is worked out once from the picture's width (D_00348460 is set then).
+// Where the controller page's picture stands: x is worked out once from the picture's width (gControllerPagePlaced is set then).
 extern float D_003D35A8;
 extern float D_0034845C;
-extern int D_00348460;
+// Descriptive name: Set once the controller page's x is worked out.
+extern int gControllerPagePlaced;
 
 // The screen's table of pages (12 bytes each): the text id of the title, the menu and the group that holds both.
 struct tFE3DStateOptionsEntry {
@@ -84,15 +85,24 @@ class cFE3DStateOptions : public cFE3DState {
 public:
     cFE3DStateOptions();
     ~cFE3DStateOptions() {}
-    virtual cFE3DState* func_002764A0();
-    virtual void func_00276460();
-    virtual void func_002717E8();
-    virtual void func_00274DF0(cFE3DState* other);
-    virtual void func_00274F18();
-    virtual void func_00275888(cFE3DWidget* widget);
-    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
-    virtual void func_002759A0(cFE3DWidget* widget);
-    virtual void func_002763B0(const int* message);
+    // Descriptive name: Creates the screen that the selection leads to, 0 for none.
+    virtual cFE3DState* createNextState();
+    // Descriptive name: Called once before the state is pushed; every override builds its widgets here.
+    virtual void onCreateScreen();
+    // Descriptive name: Called when the state is popped; deletes the widgets.
+    virtual void onDestroyScreen();
+    // Descriptive name: Called with the other state when this one becomes the top of the stack.
+    virtual void onGainFocus(cFE3DState* other);
+    // Descriptive name: Lays out all of the screen's widgets.
+    virtual void formatWidgets();
+    // Descriptive name: Called when the player goes back from a widget.
+    virtual void onBack(cFE3DWidget* widget);
+    // Descriptive name: Called with the old and the new entry when the selection changes.
+    virtual void onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next);
+    // Descriptive name: Called when the player selects a widget.
+    virtual void onSelect(cFE3DWidget* widget);
+    // Descriptive name: Called with the progress bar whose value the player changed.
+    virtual void onValueChange(const int* message);
 
     void func_0029E988();
     void func_0029EA90();
@@ -100,7 +110,8 @@ public:
     void func_0029EC70();
     void func_0029ED50();
     void func_0029EE30();
-    void func_002AA998(cListNode* widget);
+    // Descriptive name: Shows the help text of the entry.
+    void showHelpText(cListNode* widget);
     void func_0029FB40();
     void func_0029EF50();
     void func_0029F178();
@@ -149,36 +160,36 @@ inline void setBarArrows(cFE3DProgressBar* bar, cFE3DWidget* left, cFE3DWidget* 
 // Descriptive name: sets the keys and colours of the item an entry opens, a bar or a list.
 inline void setItemKeys(cFE3DWidget* item)
 {
-    if (item->unknownSlot23()) {
+    if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
         bar->Unknown174 = 0x1A;
         bar->Unknown16C = 0x19;
         bar->Unknown130 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
         bar->Unknown110 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
         bar->Unknown120 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-    } else if (item->unknownSlot17()) {
+    } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
-        menu->func_0026F9B0(4, -1);
-        menu->func_0026F9B0(5, -1);
-        menu->func_0026F9B0(2, -1);
+        menu->setSound(4, -1);
+        menu->setSound(5, -1);
+        menu->setSound(2, -1);
     }
 }
 // Descriptive name: the same, and lets a list move sideways only (the sound page).
 inline void setSideItemKeys(cFE3DWidget* item)
 {
-    if (item->unknownSlot23()) {
+    if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
         bar->Unknown174 = 0x1A;
         bar->Unknown16C = 0x19;
         bar->Unknown130 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
         bar->Unknown110 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
         bar->Unknown120 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-    } else if (item->unknownSlot17()) {
+    } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
         menu->Unknown154 = 2;
-        menu->func_0026F9B0(4, -1);
-        menu->func_0026F9B0(5, -1);
-        menu->func_0026F9B0(2, -1);
+        menu->setSound(4, -1);
+        menu->setSound(5, -1);
+        menu->setSound(2, -1);
     }
 }
 // Descriptive name: the widget of the entry with this id.

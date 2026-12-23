@@ -11,19 +11,19 @@
 #include "render/ps2graphicsman.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00200390", func_00200390__FP17cObjUnknown346488);
+INCLUDE_ASM("_Unknown/tu_00200390", renderModels__FP17cObjUnknown346488);
 #ifdef SKIP_ASM
 // Draws the instances of the groups in view.
-void func_00200390(cObjUnknown346488* obj)
+void renderModels(cObjUnknown346488* obj)
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    graphics->func_001E9478(0, 2, 0.01f);
-    graphics->func_001E9418(3);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    graphics->SetPixelTest(0, 2, 0.01f);
+    graphics->SetBlendMode(3);
     for (int i = 0; i < 128; i++) {
-        D_0031D938[i].Unknown8 = kUVScrollNotDrawn;
+        gUVScrollModelUses[i].Unknown8 = kUVScrollNotDrawn;
     }
     for (int i = 0; i < 0xA2; i++) {
-        tPS2TGroup* group = obj->Unknown3C.func_0025ECB8(i);
+        tPS2TGroup* group = obj->Unknown3C.getGroup(i);
         if (!group) {
             break;
         }
@@ -45,7 +45,7 @@ void func_00200390(cObjUnknown346488* obj)
                     tInstanceRecord* inst = instances[k];
                     tModelRecord* model = inst->m_Model;
                     if ((inst->m_iFlags & 3) == 3) {
-                        if (clip && graphics->func_001E1B10(t4Vector(inst->m_fvMin, 1.0f), t4Vector(inst->m_fvMax, 1.0f)) == 1) {
+                        if (clip && graphics->ClipBoxToView(t4Vector(inst->m_fvMin, 1.0f), t4Vector(inst->m_fvMax, 1.0f)) == 1) {
                             continue;
                         }
                         graphics->RenderModel(model, model->UnknownC, inst->m_fmTransform, &inst->Unknown40, 0, 0);
@@ -54,18 +54,18 @@ void func_00200390(cObjUnknown346488* obj)
             }
         }
     }
-    graphics->func_001E9478(0, 2, 0.08f);
+    graphics->SetPixelTest(0, 2, 0.08f);
     cLightMan::TheLightMan->ClearChannel(0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00200390", func_00200680__FP17cObjUnknown346488P15tInstanceRecordPC8t4MatrixP10tLightMats);
+INCLUDE_ASM("_Unknown/tu_00200390", renderInstance__FP17cObjUnknown346488P15tInstanceRecordPC8t4MatrixP10tLightMats);
 #ifdef SKIP_ASM
 // Draws an instance with a transform and lights of the caller's.
-void func_00200680(cObjUnknown346488* obj, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights)
+void renderInstance(cObjUnknown346488* obj, tInstanceRecord* inst, const t4Matrix* transform, tLightMats* lights)
 {
     tModelRecord* model = inst->m_Model;
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     bool hidden = !(inst->m_iFlags & 1);
     if (!hidden) {
         graphics->RenderModel(model, model->UnknownC, *transform, &lights->Matrix0, 0, 0);
@@ -73,15 +73,16 @@ void func_00200680(cObjUnknown346488* obj, tInstanceRecord* inst, const t4Matrix
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00200390", func_002006E8__FP17cObjUnknown346488P14cLensFXObjNode);
+INCLUDE_ASM("_Unknown/tu_00200390", addHalos__FP17cObjUnknown346488P14cLensFXObjNode);
 #ifdef SKIP_ASM
 // Gives the lens effects the lights in view that have a halo.
-void func_002006E8(cObjUnknown346488* obj, cLensFXObjNode* node)
+// Descriptive name: Adds the halos of the lights.
+void addHalos(cObjUnknown346488* obj, cLensFXObjNode* node)
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(D_00337C58->Unknown730->Unknown2C);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(cAppMan::TheAppMan->Unknown730->Unknown2C);
     for (int i = 0; i < 0xA2; i++) {
-        tPS2TGroup* group = obj->Unknown3C.func_0025ECB8(i);
+        tPS2TGroup* group = obj->Unknown3C.getGroup(i);
         if (!group) {
             break;
         }

@@ -10,30 +10,30 @@ struct tUnknown343710 {
 };
 extern tUnknown343710 D_00343710[];
 
-int func_0022E550(); // unnamed: the language's bit
+int GetSpeechLanguageMask(); // unnamed: the language's bit
 
-INCLUDE_ASM("_Unknown/tu_0022E5A8", func_0022E5A8__8cBXAudioi);
+INCLUDE_ASM("_Unknown/tu_0022E5A8", SayFrontEndLine__8cBXAudioi);
 #ifdef SKIP_ASM
 // Descriptive name: sayLine. Retail copies the three values to the stack before the call, as parameters by value do
 // (60.8% with the call written in place).
 static inline void sayLine(int a, int b, int language)
 {
-    func_0022E4E0(a, b, language);
+    AddSpeechEvent0(a, b, language);
 }
 
 // Stops the announcer and says a line of D_00343710, unless line is -1.
-void cBXAudio::func_0022E5A8(int line)
+void cBXAudio::SayFrontEndLine(int line)
 {
-    func_00228D10(0);
+    ClearAndPurge(0);
     if (line != -1) {
         // Pointer arithmetic for retail's address order (93.0% with an index).
-        sayLine((D_00343710 + line)->Unknown0, (D_00343710 + line)->Unknown4, func_0022E550());
-        func_00228998();
+        sayLine((D_00343710 + line)->Unknown0, (D_00343710 + line)->Unknown4, GetSpeechLanguageMask());
+        SPEECH_Update();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0022E5A8", _GLOBAL_$I$func_0022E5A8__8cBXAudioi);
+INCLUDE_ASM("_Unknown/tu_0022E5A8", _GLOBAL_$I$SayFrontEndLine__8cBXAudioi);
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif

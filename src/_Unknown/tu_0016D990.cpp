@@ -12,7 +12,7 @@ INCLUDE_ASM("_Unknown/tu_0016D990", __12CamAnimationPCc);
 #include "ui/overlaycolours.h"
 CamAnimation::CamAnimation(const char* name)
 {
-    Animations = static_cast<tCamAnimationList*>(func_0016E518(name, 1));
+    Animations = static_cast<tCamAnimationList*>(find(name, 1));
 }
 #endif
 
@@ -20,55 +20,55 @@ INCLUDE_ASM("_Unknown/tu_0016D990", __12CamAnimationPCcT1);
 #ifdef SKIP_ASM
 CamAnimation::CamAnimation(const char* name, const char* suffix)
 {
-    Animations = static_cast<tCamAnimationList*>(func_0016E588(name, suffix, 1));
+    Animations = static_cast<tCamAnimationList*>(findOfNode(name, suffix, 1));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DA10__12CamAnimationibRC8t4Vectorf);
+INCLUDE_ASM("_Unknown/tu_0016D990", start__12CamAnimationibRC8t4Vectorf);
 #ifdef SKIP_ASM
-void CamAnimation::func_0016DA10(int rider, bool flag, const t4Vector& position, float value)
+void CamAnimation::start(int rider, bool flag, const t4Vector& position, float value)
 {
     Unknown14 = flag;
     Position = position;
     Unknown30 = value;
     Rider = rider;
     Index = 0;
-    cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(rider);
+    cBoarder* boarder = cAppMan::TheAppMan->Unknown730->getRider(rider);
     int animation;
     if (Animations && (animation = Animations->Ids[Index]) >= 0) {
         Unknown10 = 1;
-        D_0032EDC0.func_00169BE8(boarder, animation);
+        D_0032EDC0.playSequence(boarder, animation);
     } else {
         Unknown10 = 0;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DAA8__12CamAnimation);
+INCLUDE_ASM("_Unknown/tu_0016D990", update__12CamAnimation);
 #ifdef SKIP_ASM
-void CamAnimation::func_0016DAA8()
+void CamAnimation::update()
 {
-    cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(Rider);
+    cBoarder* boarder = cAppMan::TheAppMan->Unknown730->getRider(Rider);
     if (Unknown14) {
         t4Vector zero(0.0f, 0.0f, 0.0f, 0.0f);
-        boarder->func_0011CAE8(Position, zero, 1, Unknown30, 0.0f);
+        boarder->putAt(Position, zero, 1, Unknown30, 0.0f);
     }
-    if (boarder->Unknown46C0.func_0015FE70(0) >= 1.0f) {
+    if (boarder->Unknown46C0.getCurrentAnimFramePercent(0) >= 1.0f) {
         Index++;
         if (Animations->Ids[Index] < 0) {
             Index = 0;
         }
-        D_0032EDC0.func_00169BE8(boarder, Animations->Ids[Index]);
+        D_0032EDC0.playSequence(boarder, Animations->Ids[Index]);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DB88__12CamAnimation);
+INCLUDE_ASM("_Unknown/tu_0016D990", isDone__12CamAnimation);
 #ifdef SKIP_ASM
-bool CamAnimation::func_0016DB88()
+bool CamAnimation::isDone()
 {
-    cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(Rider);
-    if (boarder && boarder->Unknown46C0.func_0015FE70(0) < 1.0f) {
+    cBoarder* boarder = cAppMan::TheAppMan->Unknown730->getRider(Rider);
+    if (boarder && boarder->Unknown46C0.getCurrentAnimFramePercent(0) < 1.0f) {
         return false;
     }
     return true;

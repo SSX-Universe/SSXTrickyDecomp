@@ -20,10 +20,14 @@ class cFE3DState;
 class cFE3DScene : public cList {
 public:
     virtual ~cFE3DScene() {}
-    void func_0026FEB0();
-    void func_0026FEB8(); // draws the things
-    void func_0026FF40(); // draws their text
-    void func_0026FF88(); // updates them
+    // Descriptive name: Destroys everything in the scene.
+    void destroyThings();
+    // Descriptive name: Draws the scene's things, starting from the identity matrix.
+    void render(); // draws the things
+    // Descriptive name: Draws the text of the scene's things.
+    void renderText(); // draws their text
+    // Descriptive name: Updates the scene's things.
+    void update(); // updates them
 };
 
 // A record the module allocates two of (0x74): 0x50 bytes, its index at 0x40. Seen from the code: a flag byte at 0x44
@@ -57,7 +61,8 @@ public:
     /* 0x48 */ int Unknown48;
     /* 0x4C */ int Unknown4C;
 };
-int func_0026CEF8(tFE3DUnknown74* record);
+// Descriptive name: Whether the pad is connected.
+int isPadConnected(tFE3DUnknown74* record);
 int CheatMatchHelper(const int* buttons, const int* code);
 
 // Two bytes of the module's table at 0x7C.
@@ -88,7 +93,8 @@ struct tFE3DUnknown70 {
         Unknown01 = -1;
     }
     ~tFE3DUnknown70();
-    void func_00261E98();
+    // Descriptive name: Fires the closing event of the entry that openEntry opened.
+    void closeEntry();
     void func_00262960(char value);
     void func_00262A68();
     void func_00262AD0();
@@ -101,7 +107,8 @@ struct tFE3DUnknown70 {
     void func_00262D80(int flag);
     void func_00262F48();
     void func_00263000(char value, int flag);
-    void func_00263150(char value);
+    // Descriptive name: Fires the opening event of an entry and remembers it.
+    void openEntry(char value);
     void func_002631B0();
     void func_002631F0();
     void func_00263230();
@@ -130,12 +137,18 @@ class cFE3DStateVideo;
 class cFE3DUnknown2759F0 {
 public:
     ~cFE3DUnknown2759F0();
-    void func_00275A70();
-    void func_00275AC8();
-    void func_00275B10(cFE3DState* state); // opens a screen on top
-    cFE3DState* func_00275B90(); // takes the top screen off
-    void func_00275C10(); // closes the top screen
-    void func_00275C60();
+    // Descriptive name: Lays out the widgets of every open screen.
+    void formatStates();
+    // Descriptive name: Updates the top state, then destroys the closed ones.
+    void update();
+    // Descriptive name: Tells the old top it loses focus, adds the state to the end and gives it focus.
+    void push(cFE3DState* state); // opens a screen on top
+    // Descriptive name: Takes the top state off the stack and gives the focus to the one below.
+    cFE3DState* removeTop(); // takes the top screen off
+    // Descriptive name: Takes off the top state, destroys its screen and queues it for deletion.
+    void pop(); // closes the top screen
+    // Descriptive name: Destroys the open and the closed states.
+    void destroyStates();
 
     /* 0x00 */ cList Unknown00;
     /* 0x24 */ cList Unknown24;
@@ -154,12 +167,16 @@ public:
     virtual int unknownSlot6();
 
     char func_00265758();
-    void func_00263670(char value);
+    // Descriptive name: Sets the number of players in the front end.
+    void setNumPlayers(char value);
     void func_002657A8();
-    int func_00265870();
+    // Descriptive name: Returns how many of the two pads are connected.
+    int getNumPads();
     int func_00265AF8();
-    int func_00265788(char index);
-    int func_002658E8(char value);
+    // Descriptive name: Returns the character at a place in the selection screen.
+    int getCharacterAt(char index);
+    // Descriptive name: Returns the place of a character in the selection screen.
+    int findCharacterPlace(char value);
     cFE3DState* func_00265970(cFE3DState* caller);
     cFE3DState* func_00265A58(cFE3DState* caller);
     void func_00265BE8();
@@ -169,7 +186,7 @@ public:
     // Descriptive name: the character that this player has chosen. An inline, as retail keeps the division's zero check of the
     // "% 12" in two functions that don't use the character (0x00274DF0 and 0x002759A0 of the select and accept screens).
     cFE3DCharacter* getCharacter(int player) { return Unknown20[(Unknown7C + player)->Unknown1 % 12]; }
-    // Inlined in cFE3DStateCharacterSelect::func_002759A0; the copy at 0x00265C10 comes from the .cpp.
+    // Inlined in cFE3DStateCharacterSelect::onSelect; the copy at 0x00265C10 comes from the .cpp.
     void func_00265C10(int index, char value)
     {
         tFE3DSceneEntry& entry = Unknown7C[index];
@@ -179,10 +196,14 @@ public:
     void func_00265C58(const t4Vector& value);
     char func_00265C70();
     void func_00265C78();
-    void func_00265C88(char value);
-    char func_00265C90();
-    char func_00265C98();
-    bool func_00265C28();
+    // Descriptive name: Stores the pad that gave the last input, counted from 1.
+    void setActivePad(char value);
+    // Descriptive name: Returns the pad that gave the last input, counted from 1.
+    char getActivePad();
+    // Descriptive name: Returns the number of players in the front end.
+    char getNumPlayers();
+    // Descriptive name: Whether two pads are connected.
+    bool hasTwoPads();
 
     /* 0x04 */ char Unknown04;
     /* 0x05 */ char Unknown05;
@@ -211,9 +232,9 @@ public:
 };
 
 // The title screens inline this test; retail also has an out-of-line copy in fe/fe3dscene.
-inline bool cFE3D::func_00265C28()
+inline bool cFE3D::hasTwoPads()
 {
-    return func_00265870() >= 2;
+    return getNumPads() >= 2;
 }
 
 #endif /* FE_FE3DSCENE_H */

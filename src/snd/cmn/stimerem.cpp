@@ -16,7 +16,7 @@ int SNDtimeremaining(int handle)
     if (voice >= 0) {
         key = -1;
         while (iSNDpatchkey(voice, &key)) {
-            CHANPUB* chan = &D_00350FB8.chan[key];
+            CHANPUB* chan = &sndgs.chan[key];
             int frame = chan->sustainend > 0 ? -7 : SNDPLATFORM_getcurframe(key);
 
             if (frame >= 0) {

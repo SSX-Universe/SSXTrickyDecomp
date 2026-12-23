@@ -161,8 +161,8 @@ INCLUDE_ASM("intersect/worldboarder", func_00257D80__FPv);
 // Frees a block: back to the game's pool if it came from there, otherwise to REAL.
 void func_00257D80(void* block)
 {
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
+    if (isInPool(&gBlockMan, block)) {
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

@@ -152,11 +152,11 @@ void cWorldSound::TriggerWorldAudio(const t4Vector& position, int view)
 }
 #endif
 
-INCLUDE_ASM("sound/icepick/worldtrigger", func_0022BAF8__FPviRiT2T2T2);
+INCLUDE_ASM("sound/icepick/worldtrigger", GetAudioVolumeTriggers__FPviRiT2T2T2);
 #ifdef SKIP_ASM
 // Gives the triggers of an instance's (up to four) audio volumes, 0 for those it doesn't have (SSX 3's
 // cWorldSound::GetAudioVolumeTriggers; worldtriggermanager.cpp passes the instance as an int).
-void func_0022BAF8(void* worldSound, int instance, int& trigger0, int& trigger1, int& trigger2, int& trigger3)
+void GetAudioVolumeTriggers(void* worldSound, int instance, int& trigger0, int& trigger1, int& trigger2, int& trigger3)
 {
     tInstanceAudioData* data = reinterpret_cast<tInstanceRecord*>(instance)->Audio->Data;
     int numVolumes = data->NumVolumes;

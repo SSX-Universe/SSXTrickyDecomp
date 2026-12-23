@@ -6,7 +6,8 @@
 #include "realthread.h"
 
 // The memory of class 0 (or the first given to func_002CD798).
-extern void* D_003BB97C;
+// Descriptive name: The memory block that the default heap was made from.
+extern void* gDefaultHeap;
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002CD798", func_002CD798);
@@ -15,9 +16,9 @@ INCLUDE_ASM("_Unknown/tu_002CD798", func_002CD798);
 int func_002CD798(void* memory, int size)
 {
     int result = func_002CD278(0, "RAM", memory, size, 0x40, 0x80, 0, 0, 0, 0, 1, func_002CD790);
-    D_0034EFF8[1] = D_0034EFF8[0];
-    if (!D_003BB97C) {
-        D_003BB97C = memory;
+    memclass[1] = memclass[0];
+    if (!gDefaultHeap) {
+        gDefaultHeap = memory;
     }
     return result;
 }
@@ -30,10 +31,10 @@ int func_002CD820(int size)
 {
     int result = 0;
     REAL_addexit(func_002CD8B0);
-    D_003BB97C = libc__malloc(size);
-    if (D_003BB97C) {
-        result = func_002CD798(D_003BB97C, size);
-        D_0034EFF8[0]->freeadr = D_003BB97C;
+    gDefaultHeap = libc__malloc(size);
+    if (gDefaultHeap) {
+        result = func_002CD798(gDefaultHeap, size);
+        memclass[0]->freeadr = gDefaultHeap;
     }
     return result;
 }
@@ -55,20 +56,20 @@ void func_002CD8B0(void)
     int i;
     for (i = 0; i < 16; i++) {
         for (int j = 0; j < 16; j++) {
-            if (i != j && D_0034EFF8[i] == D_0034EFF8[j] && D_0034EFF8[i]) {
-                D_0034EFF8[j] = 0;
+            if (i != j && memclass[i] == memclass[j] && memclass[i]) {
+                memclass[j] = 0;
             }
         }
     }
     for (i = 0; i < 16; i++) {
-        if (D_0034EFF8[i]) {
-            void* memory = D_0034EFF8[i]->freeadr;
+        if (memclass[i]) {
+            void* memory = memclass[i]->freeadr;
             MEMCLASS_remove(i);
             if (memory) {
                 libc__free(memory);
             }
         }
     }
-    D_003BB97C = 0;
+    gDefaultHeap = 0;
 }
 #endif

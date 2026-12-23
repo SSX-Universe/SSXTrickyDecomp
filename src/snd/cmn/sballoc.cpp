@@ -9,8 +9,8 @@ INCLUDE_ASM("snd/cmn/sballoc", SNDBANKI_alloc__Fv);
 int SNDBANKI_alloc(void)
 {
     int i;
-    for (i = 0; i < D_00350FB8.sso.set.maxbanks; i++) {
-        if (D_00350FB8.banklist[i].phdr == 0) {
+    for (i = 0; i < sndgs.sso.set.maxbanks; i++) {
+        if (sndgs.banklist[i].phdr == 0) {
             return i;
         }
     }
