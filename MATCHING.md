@@ -11,12 +11,12 @@ Snapshot as of 2026-12-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 3,739 | 54.23% |
-| Partial | 448 | 6.50% |
-| Not started | 2,708 | 39.27% |
+| Matching | 3,832 | 55.58% |
+| Partial | 356 | 5.16% |
+| Not started | 2,707 | 39.26% |
 | **Total** | **6,895** | |
 
-Code matched: 327,104 of 1,614,880 bytes (20.26%).
+Code matched: 339,288 of 1,614,880 bytes (21.01%).
 
 Not counted above: 2,311 functions (541,808 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
@@ -58,8 +58,8 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_0023B520` | placeholder | 42 | 6 | 6 | 54 |
 | `_Unknown/tu_00157DA0` | placeholder | 31 | 10 | 14 | 55 |
 | `input/ps2pad` |  | 33 | 2 | 1 | 36 |
+| `realcore/file/cmn/stream` |  | 35 | 0 | 1 | 36 |
 | `_Unknown/tu_00181AD0` | placeholder | 34 | 0 | 8 | 42 |
-| `realcore/file/cmn/stream` |  | 0 | 34 | 2 | 36 |
 | `bx/appman` |  | 32 | 0 | 25 | 57 |
 | `lib/spch/spchpick` |  | 18 | 14 | 0 | 32 |
 | `_Unknown/tu_00198810` | placeholder | 27 | 4 | 24 | 55 |
@@ -104,7 +104,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_00168720` | placeholder | 10 | 2 | 30 | 42 |
 | `_Unknown/tu_00175450` | placeholder | 9 | 3 | 18 | 30 |
 | `_Unknown/tu_001D8BC8` | placeholder | 10 | 2 | 4 | 16 |
-| `realcore/file/cmn/syncfile` |  | 0 | 12 | 0 | 12 |
+| `realcore/file/cmn/syncfile` |  | 10 | 2 | 0 | 12 |
 | `render/fogman` | descriptive | 11 | 1 | 3 | 15 |
 | `_Unknown/tu_002AB860` | placeholder | 11 | 0 | 2 | 13 |
 | `main/courseresolve_ps2` | descriptive | 11 | 0 | 2 | 13 |
@@ -116,8 +116,8 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_002B6AE0` | placeholder | 10 | 0 | 7 | 17 |
 | `ai/aiworld` | descriptive | 6 | 4 | 2 | 12 |
 | `camera/camcontrol` | descriptive | 9 | 1 | 6 | 16 |
-| `realcore/file/cmn/hlafile` |  | 0 | 10 | 10 | 20 |
-| `realcore/std/cmn/ustrcore` |  | 0 | 10 | 0 | 10 |
+| `realcore/file/cmn/hlafile` |  | 6 | 4 | 10 | 20 |
+| `realcore/std/cmn/ustrcore` |  | 10 | 0 | 0 | 10 |
 | `util/courseresolve` | descriptive | 9 | 1 | 3 | 13 |
 | `_Unknown/tu_0016BCB0` | placeholder | 6 | 3 | 13 | 22 |
 | `_Unknown/tu_0025EDF0` | placeholder | 7 | 2 | 8 | 17 |
@@ -129,7 +129,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `object/objnodes` | descriptive | 8 | 0 | 3 | 11 |
 | `object/scriptnode` | descriptive | 6 | 2 | 8 | 16 |
 | `path/pathsys` |  | 7 | 1 | 0 | 8 |
-| `realcore/file/cmn/locatbig` |  | 0 | 8 | 3 | 11 |
+| `realcore/file/cmn/locatbig` |  | 7 | 1 | 3 | 11 |
 | `sound/bankmonitor` |  | 8 | 0 | 2 | 10 |
 | `util/huffwrite` |  | 5 | 3 | 5 | 13 |
 | `_Unknown/tu_002B71D0` | placeholder | 6 | 1 | 9 | 16 |
@@ -137,12 +137,12 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `intersect/worldboarder` | descriptive | 5 | 1 | 5 | 11 |
 | `intersect/worldinttypes` |  | 3 | 3 | 2 | 8 |
 | `lib/spch/spchrand` |  | 5 | 1 | 0 | 6 |
-| `realcore/file/ps2/filedev` |  | 0 | 6 | 4 | 10 |
-| `realcore/file/ps2/filesys` |  | 5 | 1 | 31 | 37 |
+| `realcore/file/ps2/filedev` |  | 5 | 1 | 4 | 10 |
+| `realcore/file/ps2/filesys` |  | 6 | 0 | 31 | 37 |
 | `_Unknown/tu_001864F8` | placeholder | 5 | 0 | 3 | 8 |
 | `lib/spch/spchrule` |  | 3 | 2 | 0 | 5 |
 | `main/loadscreens` |  | 4 | 1 | 15 | 20 |
-| `realcore/file/cmn/hlsfile` |  | 0 | 5 | 18 | 23 |
+| `realcore/file/cmn/hlsfile` |  | 5 | 0 | 18 | 23 |
 | `snd/cmn/spktplay` |  | 3 | 2 | 10 | 15 |
 | `snd/ps2/snddrv_tail` |  | 5 | 0 | 1 | 6 |
 | `sound/controller` |  | 5 | 0 | 0 | 5 |
@@ -161,7 +161,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `lib/spch/spchrslv` |  | 2 | 1 | 0 | 3 |
 | `lib/spch/spchsamp` |  | 2 | 1 | 0 | 3 |
 | `mem/resize` |  | 3 | 0 | 2 | 5 |
-| `snd/cmn/smemman` |  | 1 | 2 | 2 | 5 |
+| `snd/cmn/smemman` |  | 3 | 0 | 2 | 5 |
 | `snd/ps2/snddrv` |  | 2 | 1 | 56 | 59 |
 | `_Unknown/tu_00149550` | placeholder | 2 | 0 | 4 | 6 |
 | `_Unknown/tu_00182060` | placeholder | 2 | 0 | 1 | 3 |
@@ -177,19 +177,19 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/unk_002FB528` | placeholder | 2 | 0 | 0 | 2 |
 | `bx/core/hashname` |  | 2 | 0 | 0 | 2 |
 | `path/aipath` |  | 2 | 0 | 0 | 2 |
-| `realcore/file/cmn/loadpack` |  | 0 | 2 | 2 | 4 |
-| `realcore/std/cmn/locale` |  | 0 | 2 | 3 | 5 |
-| `realcore/system/cmn/realexit` |  | 1 | 1 | 2 | 4 |
-| `realcore/system/ps2/inittmr` |  | 0 | 2 | 6 | 8 |
+| `realcore/file/cmn/loadpack` |  | 2 | 0 | 2 | 4 |
+| `realcore/std/cmn/locale` |  | 2 | 0 | 3 | 5 |
+| `realcore/system/cmn/realexit` |  | 2 | 0 | 2 | 4 |
+| `realcore/system/ps2/inittmr` |  | 2 | 0 | 6 | 8 |
 | `shape/cmn/unpackf` |  | 0 | 2 | 3 | 5 |
 | `snd/cmn/salloc` |  | 2 | 0 | 2 | 4 |
 | `snd/cmn/sballoc` |  | 2 | 0 | 0 | 2 |
-| `snd/cmn/sst` |  | 1 | 1 | 19 | 21 |
+| `snd/cmn/sst` |  | 2 | 0 | 19 | 21 |
 | `snd/cmn/ssysreal` |  | 2 | 0 | 2 | 4 |
-| `snd/cmn/ssysserv` |  | 1 | 1 | 1 | 3 |
+| `snd/cmn/ssysserv` |  | 2 | 0 | 1 | 3 |
 | `snd/mix/sfclip` |  | 2 | 0 | 1 | 3 |
 | `snd/mix/sinitut` |  | 2 | 0 | 0 | 2 |
-| `snd/mix/supf` |  | 1 | 1 | 1 | 3 |
+| `snd/mix/supf` |  | 2 | 0 | 1 | 3 |
 | `sound/asyncsys` |  | 2 | 0 | 1 | 3 |
 | `sound/monitor` |  | 2 | 0 | 0 | 2 |
 | `sound/soundsys` |  | 2 | 0 | 0 | 2 |
@@ -235,7 +235,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `realcore/std/cmn/ustrspf` |  | 1 | 0 | 5 | 6 |
 | `realcore/system/cmn/memmove` |  | 1 | 0 | 2 | 3 |
 | `realcore/system/cmn/printstr` |  | 1 | 0 | 11 | 12 |
-| `realcore/system/ps2/threads` |  | 0 | 1 | 21 | 22 |
+| `realcore/system/ps2/threads` |  | 1 | 0 | 21 | 22 |
 | `shape/cmn/shplongname` |  | 0 | 1 | 1 | 2 |
 | `snd/cmn/SNDI_findprime` |  | 1 | 0 | 1 | 2 |
 | `snd/cmn/sbhdrsze` |  | 1 | 0 | 0 | 1 |
@@ -249,7 +249,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `snd/mix/sinit16` |  | 1 | 0 | 0 | 1 |
 | `snd/mix/sinitxa` |  | 1 | 0 | 0 | 1 |
 | `snd/mix/smixptch` |  | 1 | 0 | 1 | 2 |
-| `snd/mix/suplf` |  | 0 | 1 | 1 | 2 |
+| `snd/mix/suplf` |  | 1 | 0 | 1 | 2 |
 | `snd/mix/supmutlf` |  | 1 | 0 | 2 | 3 |
 | `sound/sndplayopts` |  | 1 | 0 | 1 | 2 |
 
@@ -4368,116 +4368,117 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `realcore/file/cmn/hlafile`
 
-0 matching, 10 partial, 10 not started (20 total)
+6 matching, 4 partial, 10 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `ASYNCFILE_cancel(int)` | Partial | 84.29% | 224 |
-| `ASYNCFILE_getstatus(int)` | Partial | 83.64% | 88 |
-| `queuefetch(REQUESTQUEUE*)` | Partial | 77.69% | 104 |
-| `queueadd(REQUESTQUEUE*, REQUESTSTRUCTtag*)` | Partial | 75.38% | 104 |
-| `ASYNCFILE_setcallback(int, void (*)(int))` | Partial | 73.68% | 152 |
-| `readfilereadcallback(int, int, void*)` | Partial | 65.20% | 200 |
-| `finishrequest(REQUESTSTRUCTtag*)` | Partial | 62.78% | 144 |
-| `loadfilereadcallback(int, int, void*)` | Partial | 60.75% | 240 |
-| `loadfileclosecallback(int, int, void*)` | Partial | 42.86% | 56 |
-| `loadfileopencallback(int, int, void*)` | Partial | 41.80% | 256 |
+| `ASYNCFILE_cancel(int)` | Matching | 100.00% | 224 |
+| `ASYNCFILE_getstatus(int)` | Matching | 100.00% | 88 |
+| `ASYNCFILE_setcallback(int, void (*)(int))` | Matching | 100.00% | 152 |
+| `finishrequest(REQUESTSTRUCTtag*)` | Matching | 100.00% | 144 |
+| `queueadd(REQUESTQUEUE*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 104 |
+| `queuefetch(REQUESTQUEUE*)` | Matching | 100.00% | 104 |
+| `readfilereadcallback(int, int, void*)` | Partial | 85.60% | 200 |
+| `loadfilereadcallback(int, int, void*)` | Partial | 84.83% | 240 |
+| `loadfileopencallback(int, int, void*)` | Partial | 82.27% | 256 |
+| `loadfileclosecallback(int, int, void*)` | Partial | 71.07% | 56 |
 
 ### `realcore/file/cmn/hlsfile`
 
-0 matching, 5 partial, 18 not started (23 total)
+5 matching, 0 partial, 18 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `FILE_unpacksize` | Partial | 88.00% | 40 |
-| `FILE_unpacksizez` | Partial | 87.14% | 56 |
-| `scatterloadatom` | Partial | 64.74% | 152 |
-| `loadfileatatom(int, void*)` | Partial | 32.76% | 152 |
-| `filesizeatom` | Partial | 31.07% | 112 |
+| `FILE_unpacksize` | Matching | 100.00% | 40 |
+| `FILE_unpacksizez` | Matching | 100.00% | 56 |
+| `filesizeatom` | Matching | 100.00% | 112 |
+| `loadfileatatom(int, void*)` | Matching | 100.00% | 152 |
+| `scatterloadatom` | Matching | 100.00% | 152 |
 
 ### `realcore/file/cmn/loadpack`
 
-0 matching, 2 partial, 2 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `FILE_loadpack` | Partial | 72.50% | 32 |
-| `func_002C8BC8` | Partial | 72.50% | 32 |
+| `FILE_loadpack` | Matching | 100.00% | 32 |
+| `func_002C8BC8` | Matching | 100.00% | 32 |
 
 ### `realcore/file/cmn/locatbig`
 
-0 matching, 8 partial, 3 not started (11 total)
+7 matching, 1 partial, 3 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `BIG_locate` | Partial | 80.00% | 48 |
-| `BIG_locatemany` | Partial | 80.00% | 144 |
-| `BIG_typeofheader` | Partial | 75.00% | 128 |
-| `func_002CC010` | Partial | 72.50% | 32 |
-| `BIG_locateentryz` | Partial | 71.62% | 592 |
-| `BIG_count` | Partial | 67.83% | 184 |
-| `BIG_sizeofheader` | Partial | 67.83% | 184 |
-| `BIG_name` | Partial | 59.55% | 88 |
+| `BIG_count` | Matching | 100.00% | 184 |
+| `BIG_locate` | Matching | 100.00% | 48 |
+| `BIG_locatemany` | Matching | 100.00% | 144 |
+| `BIG_name` | Matching | 100.00% | 88 |
+| `BIG_sizeofheader` | Matching | 100.00% | 184 |
+| `BIG_typeofheader` | Matching | 100.00% | 128 |
+| `func_002CC010` | Matching | 100.00% | 32 |
+| `BIG_locateentryz` | Partial | 91.44% | 592 |
 
 ### `realcore/file/cmn/stream`
 
-0 matching, 34 partial, 2 not started (36 total)
+35 matching, 0 partial, 1 not started (36 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `STREAM_isendofstream` | Partial | 93.33% | 72 |
-| `restartstream(STREAMHEADERtag*, int)` | Partial | 90.13% | 704 |
-| `STREAM_bufferusage` | Partial | 90.00% | 48 |
-| `STREAM_gettable` | Partial | 90.00% | 48 |
-| `STREAM_state` | Partial | 90.00% | 48 |
-| `STREAM_taphandle` | Partial | 90.00% | 96 |
-| `STREAM_tapnum` | Partial | 90.00% | 48 |
-| `STREAM_queuefile` | Partial | 89.97% | 248 |
-| `locaterequest(STREAMHEADERtag*, int)` | Partial | 88.61% | 72 |
-| `STREAM_release` | Partial | 88.21% | 224 |
-| `parsechunks(STREAMHEADERtag*)` | Partial | 87.86% | 552 |
-| `STREAM_buffersize` | Partial | 87.14% | 56 |
-| `STREAM_taprequestid` | Partial | 85.90% | 200 |
-| `freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Partial | 85.50% | 112 |
-| `validatehandle(int, STREAMHEADERtag**, TAPSTRUCTtag**)` | Partial | 85.36% | 56 |
-| `STREAM_queuemem` | Partial | 84.12% | 272 |
-| `STREAM_destroy` | Partial | 82.38% | 168 |
-| `STREAM_setfilter` | Partial | 81.07% | 224 |
-| `STREAM_cancelrequest` | Partial | 79.72% | 640 |
-| `STREAM_setgreedystate` | Partial | 79.33% | 96 |
-| `queuerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Partial | 79.33% | 120 |
-| `filterchunk(STREAMHEADERtag*, STREAMCHUNKHDR*)` | Partial | 77.95% | 88 |
-| `STREAM_create` | Partial | 77.41% | 552 |
-| `STREAM_get` | Partial | 77.23% | 264 |
-| `STREAM_setpriority` | Partial | 71.15% | 80 |
-| `STREAM_kill` | Partial | 70.78% | 464 |
-| `STREAM_requeststate` | Partial | 70.00% | 80 |
-| `readcallback(int, int, void*)` | Partial | 63.05% | 256 |
-| `closecallback(int, int, void*)` | Partial | 61.59% | 88 |
-| `decbufferusage(STREAMHEADERtag*, int)` | Partial | 57.92% | 144 |
-| `opencallback(int, int, void*)` | Partial | 55.94% | 64 |
-| `startnextrequest(STREAMHEADERtag*, int)` | Partial | 54.55% | 352 |
-| `STREAM_overhead` | Partial | 54.20% | 40 |
-| `STREAM_setgreedylevel` | Partial | 45.32% | 112 |
+| `STREAM_buffersize` | Matching | 100.00% | 56 |
+| `STREAM_bufferusage` | Matching | 100.00% | 48 |
+| `STREAM_cancelrequest` | Matching | 100.00% | 640 |
+| `STREAM_create` | Matching | 100.00% | 552 |
+| `STREAM_destroy` | Matching | 100.00% | 168 |
+| `STREAM_get` | Matching | 100.00% | 264 |
+| `STREAM_gettable` | Matching | 100.00% | 48 |
+| `STREAM_isendofstream` | Matching | 100.00% | 72 |
+| `STREAM_kill` | Matching | 100.00% | 464 |
+| `STREAM_overhead` | Matching | 100.00% | 40 |
+| `STREAM_queuefile` | Matching | 100.00% | 248 |
+| `STREAM_queuemem` | Matching | 100.00% | 272 |
+| `STREAM_release` | Matching | 100.00% | 224 |
+| `STREAM_requeststate` | Matching | 100.00% | 80 |
+| `STREAM_setfilter` | Matching | 100.00% | 224 |
+| `STREAM_setgreedylevel` | Matching | 100.00% | 112 |
+| `STREAM_setgreedystate` | Matching | 100.00% | 96 |
+| `STREAM_setpriority` | Matching | 100.00% | 80 |
+| `STREAM_state` | Matching | 100.00% | 48 |
+| `STREAM_taphandle` | Matching | 100.00% | 96 |
+| `STREAM_tapnum` | Matching | 100.00% | 48 |
+| `STREAM_taprequestid` | Matching | 100.00% | 200 |
+| `closecallback(int, int, void*)` | Matching | 100.00% | 88 |
+| `decbufferusage(STREAMHEADERtag*, int)` | Matching | 100.00% | 144 |
+| `filterchunk(STREAMHEADERtag*, STREAMCHUNKHDR*)` | Matching | 100.00% | 88 |
+| `freerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 112 |
+| `inbetween(char *, char *, char *)` | Matching | 100.00% | 64 |
+| `locaterequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 72 |
+| `opencallback(int, int, void*)` | Matching | 100.00% | 64 |
+| `parsechunks(STREAMHEADERtag*)` | Matching | 100.00% | 552 |
+| `queuerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 120 |
+| `readcallback(int, int, void*)` | Matching | 100.00% | 256 |
+| `restartstream(STREAMHEADERtag*, int)` | Matching | 100.00% | 704 |
+| `startnextrequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 352 |
+| `validatehandle(int, STREAMHEADERtag**, TAPSTRUCTtag**)` | Matching | 100.00% | 56 |
 
 ### `realcore/file/cmn/syncfile`
 
-0 matching, 12 partial, 0 not started (12 total)
+10 matching, 2 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `FILESYS_writesync` | Partial | 85.00% | 32 |
-| `func_002C8E08` | Partial | 85.00% | 32 |
-| `FILESYS_addbigsync` | Partial | 82.86% | 112 |
-| `func_002C8D98` | Partial | 82.86% | 112 |
-| `FILESYS_delbigsync` | Partial | 79.09% | 88 |
-| `FILESYS_existssync` | Partial | 79.09% | 88 |
-| `FILESYS_sizesync` | Partial | 79.09% | 88 |
-| `func_002C8E48` | Partial | 79.09% | 88 |
-| `func_002C8EF8` | Partial | 79.09% | 88 |
-| `func_002C9070` | Partial | 79.09% | 88 |
-| `synccallback(int, int, void*)` | Partial | 61.26% | 264 |
-| `syncblockio(int, int, void*, int, int, int (*)(int, int, void*, int, int, void*))` | Partial | 52.26% | 168 |
+| `FILESYS_addbigsync` | Matching | 100.00% | 112 |
+| `FILESYS_delbigsync` | Matching | 100.00% | 88 |
+| `FILESYS_existssync` | Matching | 100.00% | 88 |
+| `FILESYS_sizesync` | Matching | 100.00% | 88 |
+| `FILESYS_writesync` | Matching | 100.00% | 32 |
+| `func_002C8D98` | Matching | 100.00% | 112 |
+| `func_002C8E08` | Matching | 100.00% | 32 |
+| `func_002C8E48` | Matching | 100.00% | 88 |
+| `func_002C8EF8` | Matching | 100.00% | 88 |
+| `func_002C9070` | Matching | 100.00% | 88 |
+| `synccallback(int, int, void*)` | Partial | 72.47% | 264 |
+| `syncblockio(int, int, void*, int, int, int (*)(int, int, void*, int, int, void*))` | Partial | 55.12% | 168 |
 
 ### `realcore/file/ps2/cdvd`
 
@@ -4489,55 +4490,55 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `realcore/file/ps2/filedev`
 
-0 matching, 6 partial, 4 not started (10 total)
+5 matching, 1 partial, 4 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002CC7A0` | Partial | 89.23% | 104 |
-| `func_002CC600` | Partial | 79.28% | 128 |
-| `FILEDEV_open(const char*, unsigned int, int*)` | Partial | 75.92% | 240 |
-| `FILEDEV_write(int, void*, int, int)` | Partial | 68.21% | 112 |
-| `func_002CC328` | Partial | 17.50% | 32 |
-| `func_002CC348` | Partial | 17.50% | 32 |
+| `FILEDEV_open(const char*, unsigned int, int*)` | Matching | 100.00% | 240 |
+| `FILEDEV_write(int, void*, int, int)` | Matching | 100.00% | 112 |
+| `func_002CC328` | Matching | 100.00% | 32 |
+| `func_002CC348` | Matching | 100.00% | 32 |
+| `func_002CC7A0` | Matching | 100.00% | 104 |
+| `func_002CC600` | Partial | 84.91% | 128 |
 
 ### `realcore/file/ps2/filesys`
 
-5 matching, 1 partial, 31 not started (37 total)
+6 matching, 0 partial, 31 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `FILESYS_operror` | Matching | 100.00% | 48 |
 | `FILESYS_opstatus` | Matching | 100.00% | 72 |
 | `FILESYS_opuserdata` | Matching | 100.00% | 48 |
+| `FILESYS_overhead` | Matching | 100.00% | 72 |
 | `func_002CB828()` | Matching | 100.00% | 8 |
 | `func_002CB9C8()` | Matching | 100.00% | 8 |
-| `FILESYS_overhead` | Partial | 36.11% | 72 |
 
 ### `realcore/std/cmn/locale`
 
-0 matching, 2 partial, 3 not started (5 total)
+2 matching, 0 partial, 3 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002C5070` | Partial | 83.75% | 64 |
-| `func_002C5038` | Partial | 50.00% | 56 |
+| `func_002C5038` | Matching | 100.00% | 56 |
+| `func_002C5070` | Matching | 100.00% | 64 |
 
 ### `realcore/std/cmn/ustrcore`
 
-0 matching, 10 partial, 0 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `USTR_compare` | Partial | 85.00% | 32 |
-| `USTR_format2` | Partial | 81.72% | 232 |
-| `USTR_length` | Partial | 74.29% | 56 |
-| `USTR_copycstr` | Partial | 65.83% | 72 |
-| `USTR_findchar` | Partial | 64.20% | 80 |
-| `USTR_ncompare` | Partial | 54.38% | 96 |
-| `USTR_find` | Partial | 48.32% | 152 |
-| `USTR_ncopy` | Partial | 46.36% | 88 |
-| `USTR_copy` | Partial | 30.00% | 32 |
-| `USTR_format1` | Partial | 17.50% | 32 |
+| `USTR_compare` | Matching | 100.00% | 32 |
+| `USTR_copy` | Matching | 100.00% | 32 |
+| `USTR_copycstr` | Matching | 100.00% | 72 |
+| `USTR_find` | Matching | 100.00% | 152 |
+| `USTR_findchar` | Matching | 100.00% | 80 |
+| `USTR_format1` | Matching | 100.00% | 32 |
+| `USTR_format2` | Matching | 100.00% | 232 |
+| `USTR_length` | Matching | 100.00% | 56 |
+| `USTR_ncompare` | Matching | 100.00% | 96 |
+| `USTR_ncopy` | Matching | 100.00% | 88 |
 
 ### `realcore/std/cmn/ustrspf`
 
@@ -4581,12 +4582,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `realcore/system/cmn/realexit`
 
-1 matching, 1 partial, 2 not started (4 total)
+2 matching, 0 partial, 2 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `REAL_addexit` | Matching | 100.00% | 120 |
 | `REAL_removeexit` | Matching | 100.00% | 80 |
-| `REAL_addexit` | Partial | 82.00% | 120 |
 
 ### `realcore/system/cmn/ssort`
 
@@ -4602,20 +4603,20 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `realcore/system/ps2/inittmr`
 
-0 matching, 2 partial, 6 not started (8 total)
+2 matching, 0 partial, 6 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002CF608` | Partial | 78.12% | 64 |
-| `func_002CF598` | Partial | 77.32% | 112 |
+| `func_002CF598` | Matching | 100.00% | 112 |
+| `func_002CF608` | Matching | 100.00% | 64 |
 
 ### `realcore/system/ps2/threads`
 
-0 matching, 1 partial, 21 not started (22 total)
+1 matching, 0 partial, 21 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002CF408` | Partial | 72.50% | 32 |
+| `func_002CF408` | Matching | 100.00% | 32 |
 
 ### `render/bxps2tex`
 
@@ -5110,8 +5111,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002C2B80` | Partial | 60.00% | 56 |
-| `func_002C2BB8` | Partial | 56.25% | 64 |
+| `func_002C2B80` | Partial | 84.29% | 56 |
+| `func_002C2BB8` | Partial | 77.50% | 64 |
 
 ### `snd/cmn/SNDI_cos`
 
@@ -5257,13 +5258,13 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/cmn/smemman`
 
-1 matching, 2 partial, 2 not started (5 total)
+3 matching, 0 partial, 2 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDMEMI_constrain(unsigned int*, int*)` | Matching | 100.00% | 48 |
-| `SNDMEMI_percentused` | Partial | 83.57% | 56 |
-| `SNDMEMI_init(void*, int)` | Partial | 11.64% | 112 |
+| `SNDMEMI_init(void*, int)` | Matching | 100.00% | 112 |
+| `SNDMEMI_percentused` | Matching | 100.00% | 56 |
 
 ### `snd/cmn/smidaz`
 
@@ -5379,12 +5380,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/cmn/sst`
 
-1 matching, 1 partial, 19 not started (21 total)
+2 matching, 0 partial, 19 not started (21 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDSTRMI_getstreamptr(int)` | Matching | 100.00% | 56 |
-| `func_002D24A8` | Partial | 88.57% | 56 |
+| `func_002D24A8` | Matching | 100.00% | 56 |
 
 ### `snd/cmn/sst3dpos`
 
@@ -5445,12 +5446,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/cmn/ssysserv`
 
-1 matching, 1 partial, 1 not started (3 total)
+2 matching, 0 partial, 1 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `iSNDserveraddclient(void (*)(void))` | Matching | 100.00% | 40 |
-| `iSNDserverremoveclient(void (*)(void))` | Partial | 93.50% | 160 |
+| `iSNDserverremoveclient(void (*)(void))` | Matching | 100.00% | 160 |
 
 ### `snd/cmn/stagpat`
 
@@ -5536,20 +5537,20 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/mix/supf`
 
-1 matching, 1 partial, 1 not started (3 total)
+2 matching, 0 partial, 1 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_002E1AB0` | Matching | 100.00% | 56 |
 | `func_002E1AE8` | Matching | 100.00% | 8 |
-| `func_002E1AB0` | Partial | 47.50% | 56 |
 
 ### `snd/mix/suplf`
 
-0 matching, 1 partial, 1 not started (2 total)
+1 matching, 0 partial, 1 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_002E1BA8` | Partial | 33.81% | 64 |
+| `func_002E1BA8` | Matching | 100.00% | 64 |
 
 ### `snd/mix/supmutf`
 
