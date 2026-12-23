@@ -347,9 +347,9 @@ int cFE3DCharacter::func_00267910(char first, char id, char bit)
 
 INCLUDE_ASM("fe/fe3dcharacter", func_002679A0__14cFE3DCharacterccc);
 #ifdef SKIP_ASM
-int cFE3DCharacter::func_002679A0(char player, char bit, char step)
+char cFE3DCharacter::func_002679A0(char player, char bit, char step)
 {
-    int result = bit;
+    char result = bit;
     char first = *D_0032B390.func_00164318(player);
     if (player > 0) {
         int taken = 0;
@@ -376,7 +376,6 @@ int cFE3DCharacter::func_002679A0(char player, char bit, char step)
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267B18__14cFE3DCharacterc);
 #ifdef SKIP_ASM
-// 94.8%, see doc/problematic_functions.md
 void cFE3DCharacter::func_00267B18(char value)
 {
     char id = *D_0032B390.func_00164318(value);
@@ -389,12 +388,9 @@ void cFE3DCharacter::func_00267B18(char value)
     if (!D_0032B390.func_00163D30(id, first)) {
         first = 0;
     }
-    if (!D_0032B390.func_00163D98(id, second)) {
-        second = 0;
-    }
-    int next = func_002679A0(value, second, 1);
+    second = func_002679A0(value, D_0032B390.func_00163D98(id, second) ? second : 0, 1);
     func_00267C20(first);
-    func_00267C48(next);
+    func_00267C48(second);
 }
 #endif
 

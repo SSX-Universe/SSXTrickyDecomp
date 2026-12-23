@@ -53,7 +53,7 @@ public:
     void func_00267670(tFE3DCharacterLights* out, const tFE3DCharacterLights* a, const tFE3DCharacterLights* b, float amount);
     int func_00267858(char first, char id, char bit);
     int func_00267910(char first, char id, char bit);
-    int func_002679A0(char player, char bit, char step);
+    char func_002679A0(char player, char bit, char step);
     int func_00267C70(int player, char bit);
     int func_00267CC0(int player, char bit);
     void func_00267B18(char value);
