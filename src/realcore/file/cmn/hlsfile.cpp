@@ -1,24 +1,44 @@
 #include "common.h"
 #include "filesys_internal.h"
+#include "string.h"
 
 #ifdef SKIP_ASM
-// The parameters of a synchronous load (SSX 3's name). Only the members the code here uses are known.
+// The parameters of a synchronous load (SSX 3's name). Size 0x10.
 struct FILEREQUEST {
     /* 0x0 */ const char* name;
     /* 0x4 */ void* location;
     /* 0x8 */ int parm;
+    /* 0xC */ int abortflag;
 };
 
 // The parameters of a load of several files (SSX 3's name).
 struct FILELISTREQUEST {
-    /* 0x0 */ int count;
-    /* 0x4 */ const char** names;
-    /* 0x8 */ void** results;
-    /* 0xC */ int memFlags;
+    /* 0x00 */ int count;
+    /* 0x04 */ const char** names;
+    /* 0x08 */ void** results;
+    /* 0x0C */ int memFlags;
+    /* 0x10 */ int abortflag;
 };
+extern int D_003BB930; // the priority the synchronous calls queue their operations with (SSX 3's sync_priority)
+extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
+extern void (*D_003BB95C)(void* block);                             // and its free
+extern const char* D_003BBA58; // the device FILE_save puts before a name (SSX 3's REAL_filedevice)
+
+int func_002FD260(const char* text);                         // strlen
+int func_002FD478(const char* a, const char* b, int length); // strncmp
+
+int loadfileatom(int priority, void* data);
+int loadfilesizeatom(int priority, void* data);
+int loadfileatatom(int priority, void* data);
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_exists);
+#ifdef SKIP_ASM
+int FILE_exists(const char* name)
+{
+    return FILESYS_existssync(name, D_003BB930);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", filesizeatom);
 #ifdef SKIP_ASM
@@ -41,20 +61,139 @@ int filesizeatom(int priority, void* data)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_size);
+#ifdef SKIP_ASM
+int FILE_size(const char* name)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.abortflag = 1;
+    return FILESYS_atomic(filesizeatom, func_002CEBB0(name), D_003BB930, &req);
+}
+#endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C7F18);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_sizez);
+#ifdef SKIP_ASM
+int FILE_sizez(const char* name)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.abortflag = 0;
+    return FILESYS_atomic(filesizeatom, func_002CEBB0(name), D_003BB930, &req);
+}
+#endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C7F60);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfileatom__FiPv);
+#ifdef SKIP_ASM
+// Loads a whole file into a buffer from the allocator.
+int loadfileatom(int priority, void* data)
+{
+    FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
+    int handle;
+    int size;
+    void* buffer;
+    int pri;
+
+    if (!FILESYS_opensync(req->name, 1, priority, &handle)) {
+        return 0;
+    }
+    pri = priority - 1;
+    size = FILESYS_sizesync(handle, pri);
+    buffer = D_003BB958(req->name, size, req->parm);
+    if (buffer == 0) {
+        FILESYS_closesync(handle, pri);
+        return 0;
+    }
+    FILESYS_readsync(handle, 0, buffer, size, pri);
+    FILESYS_closesync(handle, pri);
+    return (int)buffer;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", REAL__loadfileadr_);
+#ifdef SKIP_ASM
+void* REAL__loadfileadr_(const char* name, int memFlags)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.parm = memFlags;
+    req.abortflag = 1;
+    return (void*)FILESYS_atomic(loadfileatom, func_002CEBB0(name), D_003BB930, &req);
+}
+#endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C8068);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadz);
+#ifdef SKIP_ASM
+void* FILE_loadz(const char* name, int memFlags)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.parm = memFlags;
+    req.abortflag = 0;
+    return (void*)FILESYS_atomic(loadfileatom, func_002CEBB0(name), D_003BB930, &req);
+}
+#endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C80B8);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfilesizeatom__FiPv);
+#ifdef SKIP_ASM
+// loadfileatom, also storing the file's size in the request's parm.
+int loadfilesizeatom(int priority, void* data)
+{
+    FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
+    int handle;
+    int size;
+    void* buffer;
+    int pri;
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C8178);
+    if (!FILESYS_opensync(req->name, 1, priority, &handle)) {
+        return 0;
+    }
+    pri = priority - 1;
+    size = FILESYS_sizesync(handle, pri);
+    buffer = D_003BB958(req->name, size, req->parm);
+    if (buffer == 0) {
+        FILESYS_closesync(handle, pri);
+        return 0;
+    }
+    FILESYS_readsync(handle, 0, buffer, size, pri);
+    FILESYS_closesync(handle, pri);
+    req->parm = size;
+    return (int)buffer;
+}
+#endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C81E8);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadsize);
+#ifdef SKIP_ASM
+void* FILE_loadsize(const char* name, int* size, int memFlags)
+{
+    FILEREQUEST req;
+    void* buffer;
+    req.name = name;
+    req.parm = memFlags;
+    req.abortflag = 1;
+    buffer = (void*)FILESYS_atomic(loadfilesizeatom, func_002CEBB0(name), D_003BB930, &req);
+    if (size != 0) {
+        *size = req.parm;
+    }
+    return buffer;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadsizez);
+#ifdef SKIP_ASM
+void* FILE_loadsizez(const char* name, int* size, int memFlags)
+{
+    FILEREQUEST req;
+    void* buffer;
+    req.name = name;
+    req.parm = memFlags;
+    req.abortflag = 0;
+    buffer = (void*)FILESYS_atomic(loadfilesizeatom, func_002CEBB0(name), D_003BB930, &req);
+    if (size != 0) {
+        *size = req.parm;
+    }
+    return buffer;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfileatatom__FiPv);
 #ifdef SKIP_ASM
@@ -79,9 +218,31 @@ int loadfileatatom(int priority, void* data)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C82F0);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadat);
+#ifdef SKIP_ASM
+int FILE_loadat(const char* name, void* address, int maxsize)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.location = address;
+    req.parm = maxsize;
+    req.abortflag = 1;
+    return FILESYS_atomic(loadfileatatom, func_002CEBB0(name), D_003BB930, &req);
+}
+#endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C8348);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadatz);
+#ifdef SKIP_ASM
+int FILE_loadatz(const char* name, void* address, int maxsize)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.location = address;
+    req.parm = maxsize;
+    req.abortflag = 0;
+    return FILESYS_atomic(loadfileatatom, func_002CEBB0(name), D_003BB930, &req);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", scatterloadatom);
 #ifdef SKIP_ASM
@@ -92,7 +253,7 @@ int scatterloadatom(int priority, void* data)
     int ok = 1;
 
     for (int i = 0; i < req->count; i++) {
-        req->results[i] = func_002C8068(req->names[i], req->memFlags);
+        req->results[i] = FILE_loadz(req->names[i], req->memFlags);
         if (req->results[i] == 0) {
             ok = 0;
         }
@@ -101,19 +262,171 @@ int scatterloadatom(int priority, void* data)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C8430);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_scatterload);
+#ifdef SKIP_ASM
+int FILE_scatterload(int count, const char** names, void** results, int memFlags)
+{
+    FILELISTREQUEST req;
+    if (count <= 0) {
+        return 0;
+    }
+    req.count = count;
+    req.names = names;
+    req.results = results;
+    req.memFlags = memFlags;
+    req.abortflag = 1;
+    return FILESYS_atomic(scatterloadatom, func_002CEBB0(names[0]), D_003BB930, &req);
+}
+#endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C84A0);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_scatterloadz);
+#ifdef SKIP_ASM
+int FILE_scatterloadz(int count, const char** names, void** results, int memFlags)
+{
+    FILELISTREQUEST req;
+    if (count <= 0) {
+        return 0;
+    }
+    req.count = count;
+    req.names = names;
+    req.results = results;
+    req.memFlags = memFlags;
+    req.abortflag = 0;
+    return FILESYS_atomic(scatterloadatom, func_002CEBB0(names[0]), D_003BB930, &req);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadbigheaderatom);
+#ifdef SKIP_ASM
+// FILE_loadbigheader's atom: loads a big file's header into a buffer from the allocation hook, reading 0xA90 bytes
+// first and the rest when the header is larger.
+int loadbigheaderatom(int priority, void* data)
+{
+    FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
+    int handle;
+    char* header;
+    unsigned int size;
+    char* full;
+
+    if (FILESYS_opensync(req->name, 1, priority, &handle)) {
+        header = (char*)D_003BB958(req->name, 0xA90, req->parm);
+        if (header != 0) {
+            FILESYS_readsync(handle, 0, header, 0xA90, priority - 1);
+            if (!BIG_typeofheader(header)) {
+                D_003BB95C(header);
+                FILESYS_closesync(handle, priority - 1);
+                return 0;
+            }
+            size = BIG_sizeofheader(header);
+            if (size > 0xA90) {
+                full = (char*)D_003BB958(req->name, size, req->parm);
+                if (full == 0) {
+                    D_003BB95C(header);
+                    FILESYS_closesync(handle, priority - 1);
+                    return 0;
+                }
+                MEM_copy(full, header, 0xA90);
+                D_003BB95C(header);
+                header = full;
+                FILESYS_readsync(handle, 0xA90, header + 0xA90, size - 0xA90, priority - 1);
+            }
+            FILESYS_closesync(handle, priority - 1);
+            return reinterpret_cast<int>(header);
+        }
+        FILESYS_closesync(handle, priority - 1);
+        return 0;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadbigheader);
+#ifdef SKIP_ASM
+void* FILE_loadbigheader(const char* name, int memFlags)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.parm = memFlags;
+    req.abortflag = 1;
+    return (void*)FILESYS_atomic(loadbigheaderatom, func_002CEBB0(name), D_003BB930, &req);
+}
+#endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_002C86B8);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadbigheaderz);
+#ifdef SKIP_ASM
+void* FILE_loadbigheaderz(const char* name, int memFlags)
+{
+    FILEREQUEST req;
+    req.name = name;
+    req.parm = memFlags;
+    req.abortflag = 0;
+    return (void*)FILESYS_atomic(loadbigheaderatom, func_002CEBB0(name), D_003BB930, &req);
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_save);
+#ifdef SKIP_ASM
+int FILE_save(const char* path, const char* data, int size)
+{
+    char name[0x100];
+    int file;
+    name[0] = 0;
+    if (func_002FD478(path, D_003BBA58, func_002FD260(D_003BBA58))) {
+        libc__strcpy_newlib_(name, D_003BBA58);
+    }
+    libc__strcat(name, path);
+    file = sceOpen(name, 0x602);
+    if (file >= 0) {
+        do {
+            if (size > 0x1000) {
+                sceWrite(file, data, 0x1000);
+                size -= 0x1000;
+                data += 0x1000;
+            } else {
+                sceWrite(file, data, size);
+                size = 0;
+            }
+        } while (size > 0);
+        sceClose(file);
+    }
+    return file >= 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_savez);
+#ifdef SKIP_ASM
+int FILE_savez(const char* path, const char* data, int size)
+{
+    char name[0x100];
+    int file;
+    name[0] = 0;
+    if (func_002FD478(path, D_003BBA58, func_002FD260(D_003BBA58))) {
+        libc__strcpy_newlib_(name, D_003BBA58);
+    }
+    libc__strcat(name, path);
+    file = sceOpen(name, 0x602);
+    if (file >= 0) {
+        do {
+            if (size > 0x1000) {
+                if (sceWrite(file, data, 0x1000) < 0) {
+                    return 0;
+                }
+                size -= 0x1000;
+                data += 0x1000;
+            } else {
+                if (sceWrite(file, data, size) < 0) {
+                    return 0;
+                }
+                size = 0;
+            }
+        } while (size > 0);
+        if (sceClose(file) < 0) {
+            return 0;
+        }
+    }
+    return file >= 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_unpacksizez);
 #ifdef SKIP_ASM
@@ -122,7 +435,7 @@ int FILE_unpacksizez(const char* name)
 {
     char header[0x80];
     int size;
-    if (func_002C8348(name, header, sizeof(header))) {
+    if (FILE_loadatz(name, header, sizeof(header))) {
         size = REAL__unpacksize(header);
     } else {
         size = 0;
@@ -137,7 +450,7 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_unpacksize);
 int FILE_unpacksize(const char* name) {
     char header[0x80];
 
-    func_002C8348(name, header, 0x80);
+    FILE_loadatz(name, header, 0x80);
     return REAL__unpacksize(header);
 }
 #endif

@@ -3,13 +3,15 @@
 
 #ifdef SKIP_ASM
 // A transfer syncblockio runs in blocks; the completion callback updates it. Size 0x24.
+// remaining and block are volatile, as in SSX 3: synccallback changes them on the disc reader thread while syncblockio
+// waits, and the asm reads both again straight after storing them.
 struct SYNC_TRANSFER_OP {
     /* 0x00 */ int priority;
     /* 0x04 */ int handle;
     /* 0x08 */ int offset;    // where the next block goes
-    /* 0x0C */ int remaining; // bytes still to move; 0 ends the transfer
+    /* 0x0C */ volatile int remaining; // bytes still to move; 0 ends the transfer
     /* 0x10 */ int total;     // bytes moved so far
-    /* 0x14 */ int block;     // the size of the block in flight
+    /* 0x14 */ volatile int block;     // the size of the block in flight
     /* 0x18 */ char* data;
     /* 0x1C */ int (*func)(int handle, int offset, void* data, int size, int priority, void* userdata);
     /* 0x20 */ int op;        // the operation in flight, or 0

@@ -1,19 +1,49 @@
 #include "common.h"
 #include "filesys_internal.h"
+#include "string.h"
 
 #ifdef SKIP_ASM
-// The host read func_002CC600 queues for FILEDEV_readexec (SSX 3's gReadRequest).
+// The host read FILEDEV_readreq queues for FILEDEV_readexec (SSX 3's gReadRequest).
+// fd, offset and size are volatile, as in SSX 3: a completion callback that starts the next command can queue a request
+// from the disc reader thread, and FILEDEV_readexec's asm reads all three again with no call in between.
 struct FILEDEV_READREQ {
     /* 0x00 */ int Unknown00; // 1 while a read is pending
-    /* 0x04 */ int fd;
+    /* 0x04 */ volatile int fd;
     /* 0x08 */ void* data;
-    /* 0x0C */ int offset;
-    /* 0x10 */ int size;
+    /* 0x0C */ volatile int offset;
+    /* 0x10 */ volatile int size;
 };
 extern FILEDEV_READREQ D_004039E8;
+extern int D_003BBA60;         // the file system in use: 1 the disc, 2 the host (SSX 3's currentfilesystem)
+extern int D_003BBA64;         // the ones that can be used: bit 0 the disc, bit 1 the host (availablefilesystems)
+extern const char* D_003BBA58; // the host prefix (REAL_filedevice)
+extern const char* D_003BB96C; // the disc prefix (CDdevicename)
+extern int D_003BB970;         // the host file FILEDEV_readexec last read (hostreadfd)
+extern int D_003BB974;         // and where its read position is (hostreadpos)
+extern char D_0034EEF8[];      // the current directory (currentdirectory)
+
+int func_002FD260(const char* text);                         // strlen
+int func_002FD478(const char* a, const char* b, int length); // strncmp
+
+int FILEDEV_readexec(void);
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_init__Fii);
+#ifdef SKIP_ASM
+// Starts the read task and picks the device: the host always, the disc too (and first) when names is nonzero.
+void FILEDEV_init(int handles, int names)
+{
+    D_003BBA64 = 0;
+    func_002CEBE8(FILEDEV_readexec, 0, 0);
+    D_003BBA64 |= 2;
+    if (names != 0) {
+        D_003BBA64 |= 1;
+        D_003BBA60 = 1;
+    } else {
+        D_003BBA60 = 2;
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filedev", func_002CC328);
 #ifdef SKIP_ASM
@@ -31,7 +61,52 @@ void func_002CC348(char* dest)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filedev", func_002CC368);
+INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_resolvename__FPCcPcPi);
+#ifdef SKIP_ASM
+// Turns a file name into a device path and says which device it is on, 1 disc or 2 host. A name with a ':' must start
+// with the disc or the host prefix (dropped); any other prefix is refused (empty out) if the disc is the default, or
+// unless its third character is the ':'. Host paths get the host prefix back in front, a name that doesn't start with a
+// slash or '~' gets the current directory in front, and backslashes become slashes. A refused name returns before kind is
+// written.
+void FILEDEV_resolvename(const char* path, char* out, int* kind)
+{
+    int device;
+    out[0] = 0;
+    device = D_003BBA60;
+    if (func_002FCE78(path, ':') != 0) {
+        int length = func_002FD260(D_003BBA58);
+        if (func_002FD478(path, D_003BB96C, 3) == 0) {
+            device = 1;
+            path += 3;
+        } else if (func_002FD478(path, D_003BBA58, length) == 0) {
+            path += length;
+            device = 2;
+        } else {
+            if (D_003BBA60 == 1) {
+                return;
+            }
+            if (path[2] != ':') {
+                return;
+            }
+        }
+    }
+    if (device == 2) {
+        libc__strcat(out, D_003BBA58);
+    }
+    if (path[0] != '\\' && path[0] != '/' && path[0] != '~') {
+        libc__strcat(out, D_0034EEF8);
+    }
+    libc__strcat(out, path);
+    for (; *out != 0; out++) {
+        if (*out == '\\') {
+            *out = '/';
+        }
+    }
+    if (kind != 0) {
+        *kind = device;
+    }
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_open__FPCcUiPi);
 #ifdef SKIP_ASM
@@ -43,7 +118,7 @@ int FILEDEV_open(const char* path, unsigned int mode, int* handle)
     int device;
     int flags;
 
-    func_002CC368(path, name, &device);
+    FILEDEV_resolvename(path, name, &device);
     if (device == 1) {
         if (CDVD_findfile(name, mode, handle) == 0) {
             return 0;
@@ -82,13 +157,29 @@ int FILEDEV_open(const char* path, unsigned int mode, int* handle)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_close__Fi);
+#ifdef SKIP_ASM
+// Closes a device file; the top byte of handle is the device (2 for the host, the only one that needs closing here).
+int FILEDEV_close(int handle)
+{
+    int device = handle >> 24;
+    int fd = handle & 0xFFFFFF;
 
-INCLUDE_ASM("realcore/file/ps2/filedev", func_002CC600);
+    if (device == 2) {
+        sceClose(fd);
+        if (D_003BB970 == fd) {
+            D_003BB970 = -1;
+        }
+    }
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_readreq__FiPvii);
 #ifdef SKIP_ASM
 // Partial, see doc/problematic_functions.md.
 // Starts a read of size bytes at offset (SSX 3's FILEDEV_readreq): at once on the disc (device 1, the fd's top byte),
 // else queued for the sync task. Returns 0 when a host read is already pending.
-int func_002CC600(int fd, void* data, int offset, int size)
+int FILEDEV_readreq(int fd, void* data, int offset, int size)
 {
     int handle = fd & 0xFFFFFF;
     int device = fd >> 24;
@@ -109,6 +200,26 @@ int func_002CC600(int fd, void* data, int offset, int size)
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_readexec__Fv);
+#ifdef SKIP_ASM
+// The synchronous task: does the host read FILEDEV_readreq queued. Seeks unless the file is already there, reads,
+// remembers where the file now is and finishes the running file operation with whether everything was read. Returns 0.
+int FILEDEV_readexec(void)
+{
+    if (D_004039E8.Unknown00 != 0) {
+        if (D_003BB970 != D_004039E8.fd || D_003BB974 != D_004039E8.offset) {
+            sceLseek(D_004039E8.fd, D_004039E8.offset, 0);
+        }
+        {
+            int ok = func_0030AE30(D_004039E8.fd, D_004039E8.data, D_004039E8.size) == D_004039E8.size;
+            D_003BB970 = D_004039E8.fd;
+            D_003BB974 = D_004039E8.offset + D_004039E8.size;
+            D_004039E8.Unknown00 = 0;
+            iFILESYS_CommandCompleteCallback(ok);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_write__FiPvii);
 #ifdef SKIP_ASM
@@ -123,10 +234,10 @@ int FILEDEV_write(int fd, void* data, int offset, int size)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filedev", func_002CC7A0);
+INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_getsize__Fi);
 #ifdef SKIP_ASM
 // The size of a device file (SSX 3's FILEDEV_getsize).
-int func_002CC7A0(int handle)
+int FILEDEV_getsize(int handle)
 {
     int device = handle >> 24;
     int size = 0;

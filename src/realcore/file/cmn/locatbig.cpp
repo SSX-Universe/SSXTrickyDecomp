@@ -121,8 +121,33 @@ int BIG_locateentry(void* header, const char* name, int index, int* offset, int*
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_locateoffset);
+#ifdef SKIP_ASM
+extern int D_003BB960; // takes the sizes the calls below have no use for
 
-INCLUDE_ASM("realcore/file/cmn/locatbig", func_002CC060);
+int BIG_locateoffset(const void* data, const char* name)
+{
+    int offset = 0;
+
+    if (name != 0) {
+        BIG_locateentry(const_cast<void*>(data), name, 0, &offset, &D_003BB960);
+    }
+    return offset;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_pointer);
+#ifdef SKIP_ASM
+// The address of a BIG archive's member number index, or null.
+void* BIG_pointer(const void* data, int index)
+{
+    int offset;
+
+    if (BIG_locateentry(const_cast<void*>(data), 0, index, &offset, &D_003BB960) != 0) {
+        return static_cast<char*>(const_cast<void*>(data)) + offset;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_locate);
 #ifdef SKIP_ASM
@@ -139,7 +164,24 @@ void* BIG_locate(const void* data, const char* name)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/locatbig", func_002CC0D8);
+INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_locatez);
+#ifdef SKIP_ASM
+// BIG_locate through BIG_locateentryz.
+void* BIG_locatez(const void* data, const char* name)
+{
+    int offset = 0;
+    char* entry = 0;
+
+    if (name != 0) {
+        BIG_locateentryz(data, name, 0, &offset, &D_003BB960);
+        entry = static_cast<char*>(const_cast<void*>(data)) + offset;
+        if (offset == 0) {
+            entry = 0;
+        }
+    }
+    return entry;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_locatemany);
 #ifdef SKIP_ASM

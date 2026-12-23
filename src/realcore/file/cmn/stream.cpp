@@ -76,6 +76,28 @@ void decbufferusage(STREAMHEADERtag* stream, int size)
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", getfreerequest__FP15STREAMHEADERtag);
+#ifdef SKIP_ASM
+extern int D_003BBB2C; // counts the ids given out, in steps of 0x100
+
+// Takes a request off the stream's free list and gives it a new id (the index byte is kept).
+REQUESTSTRUCTtag* getfreerequest(STREAMHEADERtag* stream)
+{
+    REQUESTSTRUCTtag* req;
+    MUTEX_lock(&stream->mutex);
+    req = 0;
+    if (stream->freereq != 0) {
+        req = stream->freereq;
+        stream->freereq = req->nextreq;
+        D_003BBB2C += 0x100;
+        if (D_003BBB2C == 0) {
+            D_003BBB2C = 0x100;
+        }
+        req->id = (req->id & 0xFF) | D_003BBB2C;
+    }
+    MUTEX_unlock(&stream->mutex);
+    return req;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", queuerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag);
 #ifdef SKIP_ASM
