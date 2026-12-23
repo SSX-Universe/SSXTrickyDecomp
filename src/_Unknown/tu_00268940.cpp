@@ -1,41 +1,11 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "fe/fe3dstate.h"
+#include "_Unknown/tu_00268940.h"
 #include "bx/appman.h"
 #include "render/ps2graphicsman.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-
-// descriptive name
-struct tDialogData {
-    /* 0x00 */ char Unknown00[16];
-};
-
-// The type information at 0x268DE8 identifies the widget group base.
-class cFE3DDialog : public cFE3DWGroup {
-public:
-    virtual ~cFE3DDialog();
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
-    void func_00268308();
-    virtual int unknownSlot16();
-    void func_00268D00(float value);
-    float func_00268D08();
-    void func_00268D10(const tDialogData& value);
-    tDialogData func_00268D38();
-    void func_00268D60(int index, int value);
-    int func_00268D70(int index);
-    void func_00268D80(int value);
-    int func_00268D88();
-    bool func_00268D90();
-    bool func_00268DB0();
-
-    /* 0x140 */ int Unknown140[5];
-    /* 0x154 */ float Unknown154;
-    /* 0x158 */ tDialogData Unknown158;
-};
 
 // What slots 10 and 11 of the widget group do; retail has them inside cFE3DDialog's as well.
 // Descriptive name: renderGroup.
