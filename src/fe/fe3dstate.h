@@ -8,8 +8,19 @@
 
 class cFE3DState;
 class cFE3DMenu;
+class cAIUnknown72C;
 
-// Returns a pointer into a table of 0x1C-byte records. The caller doesn't pass the index in a1, so the real parameter list is unknown.
+// Starts a fade of the screen to a colour (0x001FF648; the three floats are its times).
+void func_001FF648(cAIUnknown72C* obj, const t3Vector& colour, int value, float a, float b, float c);
+
+// A record of the front end's texture table, 0x1C bytes (func_002759C8 returns one). The two floats are used as the
+// size of the picture.
+struct tFE3DTextureRecord {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ float Width;
+    /* 0x08 */ float Height;
+    /* 0x0C */ char Unknown0C[0x10];
+};
 
 // The message record the front end builds and hands to slot 28 of a widget (word 0 is the type, 0x3C a flag, 0x40 a value).
 extern int D_00347E10[];
@@ -246,7 +257,10 @@ public:
     virtual void func_002763A0();
     virtual void func_002759A0(cFE3DWidget* widget);
 
+    void func_002718F0(int mask); // enables the menu entries whose ID bits are in the mask
     void func_00275468(cFE3DWidget* widget);
+    int func_002754D8();
+    void func_00275760(int id);
     void* func_002759C8(int index);
     cListNode* func_00271848(int id);
     int func_00271868(char bit);
@@ -275,7 +289,9 @@ public:
     void func_00276490(int value);
     void func_00276498(int value);
 
-    /* 0x10 */ int Unknown10;
+    bool isUnknown10(int value) { return Unknown10 == value; }
+
+    /* 0x10 */ int Unknown10; // what the screen is doing: 0 opening, 1 and 3 closing, 2 open, 4 waiting for the camera, 5 done
     /* 0x14 */ cFE3DState* Unknown14;
     /* 0x18 */ int Unknown18;
     /* 0x1C */ int Unknown1C;
@@ -294,6 +310,22 @@ public:
     /* 0x48 */ cFE3DMenu* Unknown48;
     /* 0x4C */ cFE3DWidget* Unknown4C;
     /* 0x50 */ int Unknown50;
+};
+
+// The stack of open screens (unnamed; cFE3D keeps it at 0xA8). A closed screen waits in the second list until the next
+// update destroys it. Size 0x48.
+class cFE3DUnknown2759F0 {
+public:
+    ~cFE3DUnknown2759F0();
+    void func_00275A70();
+    void func_00275AC8();
+    void func_00275B10(cFE3DState* state); // opens a screen on top
+    cFE3DState* func_00275B90(); // takes the top screen off
+    void func_00275C10(); // closes the top screen
+    void func_00275C60();
+
+    /* 0x00 */ cList Unknown00;
+    /* 0x24 */ cList Unknown24;
 };
 
 #endif /* FE_FE3DSTATE_H */

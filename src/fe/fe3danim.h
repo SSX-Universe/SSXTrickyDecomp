@@ -77,7 +77,7 @@ public:
 };
 
 // What a scripted camera asks its node to play. Size 0x14.
-struct tFE3DCameraScriptData {
+struct tCameraNodeData {
     /* 0x00 */ float Unknown00; // start frame (the node divides it by 30)
     /* 0x04 */ float Unknown04; // end frame (negative for the end of the animation)
     /* 0x08 */ float Unknown08; // frames per second
@@ -103,11 +103,12 @@ struct tFE3DCameraPlayer {
     /* 0x1C */ char Unknown1C[0x90];
 };
 
-// The node a scripted camera plays (retail's tag is "camnode"; its vtable, 0x0036C6B0, is object/railmannode's
-// cCameraNode). Size 0xC8.
-struct tFE3DCameraScript : public tFE3DCameraPlayer, public cBxTypeObjNode {
-    tFE3DCameraScript(const int bucket, const tFE3DCameraScriptData* data);
-    void func_00148350(const tFE3DCameraScriptData* data);
+// The node a scripted camera plays (retail's tag is "camnode"; the name comes from its vtable, 0x0036C6B0). Its code is
+// in object/railmannode. Size 0xC8.
+class cCameraNode : public tFE3DCameraPlayer, public cBxTypeObjNode {
+public:
+    cCameraNode(const int bucket, const tCameraNodeData* data);
+    void func_00148350(const tCameraNodeData* data);
 
     /* 0xC4 */ int UnknownC4;
 };
@@ -147,7 +148,7 @@ public:
     void func_0026B2F0(int index);
     int func_0026C4F8() { return Unknown0B4; }
 
-    /* 0xB0 */ tFE3DCameraScript* Unknown0B0;
+    /* 0xB0 */ cCameraNode* Unknown0B0;
     /* 0xB4 */ int Unknown0B4;
     /* 0xB8 */ int Unknown0B8;
 };

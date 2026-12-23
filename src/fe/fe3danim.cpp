@@ -138,13 +138,13 @@ cFE3DCameraScripted::cFE3DCameraScripted()
       Unknown0B4(0x9A),
       Unknown0B8(0)
 {
-    tFE3DCameraScriptData data;
+    tCameraNodeData data;
     data.Name = "fecam_modeSelectIntroShape";
     data.Unknown00 = 0.0f;
     data.Unknown04 = -1.0f;
     data.Unknown08 = 30.0f;
     data.Unknown0C = 0;
-    Unknown0B0 = new ("camnode", 0x40000000) tFE3DCameraScript(3, &data);
+    Unknown0B0 = new ("camnode", 0x40000000) cCameraNode(3, &data);
 }
 #endif
 
@@ -182,7 +182,7 @@ INCLUDE_ASM("fe/fe3danim", func_0026B2F0__19cFE3DCameraScriptedi);
 #ifdef SKIP_ASM
 void cFE3DCameraScripted::func_0026B2F0(int index)
 {
-    tFE3DCameraScriptData data;
+    tCameraNodeData data;
     data.Name = D_00347208[index].Name;
     data.Unknown0C = D_00347208[index].Unknown10;
     data.Unknown08 = D_00347208[index].Unknown0C;
@@ -192,7 +192,7 @@ void cFE3DCameraScripted::func_0026B2F0(int index)
         if (Unknown0B0) {
             delete Unknown0B0;
         }
-        Unknown0B0 = new ("camnode", 0x40000000) tFE3DCameraScript(3, &data);
+        Unknown0B0 = new ("camnode", 0x40000000) cCameraNode(3, &data);
         Unknown0B0->func_00148350(&data);
         Unknown0B4 = index;
     }
