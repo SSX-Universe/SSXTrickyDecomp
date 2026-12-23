@@ -5,6 +5,7 @@
 #include "bx/bxutil.h"
 #include "main/gamedata.h"
 #include "main/lessonman.h"
+#include "memfill.h"
 #include "realmem.h"
 #include "sound/fileparser.h"
 #include "stdio.h"
@@ -163,7 +164,7 @@ void func_00230A00(cBXAudio* audio, const char* name)
     audio->Unknown7DBC = new ("NarrSpeechBreakpoints", 0) cCircBuffer(10);
     audio->Unknown7DC0 = new ("NarrSpeechSamples", 0) tAudioUnknown7C[15];
     audio->Unknown7DC4 = 0;
-    func_002CC938(audio->Unknown7DC0, 15 * sizeof(tAudioUnknown7C));
+    MEM_clear(audio->Unknown7DC0, 15 * sizeof(tAudioUnknown7C));
     FileParser parser(D_0034399C, 0x10);
     for (int pass = 0; pass < 2; pass++) {
         const char* suffixes[5] = {"_ENG", "_ENG", "_GER", "_FRE", "_JAP"};

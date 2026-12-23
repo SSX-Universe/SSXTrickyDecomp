@@ -80,8 +80,9 @@ int func_002CDCC8(MEMBLOCK* block);
 int func_002CDDC0(MEMBLOCK* block);
 int func_002CDE70(FREEBLOCK* block);
 int func_002CDF08(int classID);
-int func_002CDFD8(void);
 }
+
+int func_002CDFD8(void);
 
 // Links a block into its class's free list, which is kept in address order, searching from the nearer end
 // (SSX 3's name; inlined in retail).

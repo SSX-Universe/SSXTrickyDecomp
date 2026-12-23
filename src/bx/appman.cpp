@@ -6,6 +6,7 @@
 #include "dmachan.h"
 #include "filesys.h"
 #include "stdio.h"
+#include "synctask.h"
 #include "ai/ai.h"
 #include "ai/animbank.h"
 #include "main/gamedata.h"
@@ -21,7 +22,6 @@
 #include "ui/overlaycolours.h"
 #endif
 
-void func_002CED00(int);
 int func_002FD260(const char* text);
 void func_0017C1D0(void* text);
 void func_0023BE28();
@@ -111,7 +111,7 @@ void cApplication::Init(int, char**)
     cLightMan::construct();
     Unknown728 = new ("shpMngr", 0) cUnknown1F8C98;
     debug_printf("Renderer initialised\n");
-    func_002CED00(0);
+    SYNCTASK_run(0);
     InitLocale();
     Unknown738 = 0;
     AlsoInitLocale_(0);
@@ -533,7 +533,7 @@ void cAppMan::RunModule()
         ActiveModule->func_00182068();
         Pads->func_0017A658();
         for (;;) {
-            func_002CED00(0);
+            SYNCTASK_run(0);
             if (Unknown20 || (!done && Module && Module->Unknown2())) {
                 done = 1;
             }
