@@ -1193,7 +1193,7 @@ void cBXAudio::func_002337C8(cBoarder* rider)
         D_0032DE8C != 6 &&
         func_00235D58(this, 0x13) &&
         rider == GetFocusRider(-1) &&
-        rider->Unknown5820.Unknown88 < 6) {
+        rider->Unknown5820.Unknown74.Unknown14 < 6) {
         func_0022F068();
     }
 }

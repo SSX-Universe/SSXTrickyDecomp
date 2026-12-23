@@ -3374,10 +3374,10 @@ void cBXAudio::func_0021C6D0()
     if (Unknown6E80 == 0) {
         return;
     }
-    if (Unknown6E90 != 0 && Unknown6E94 < Unknown6E80->Unknown5820.Unknown88) {
+    if (Unknown6E90 != 0 && Unknown6E94 < Unknown6E80->Unknown5820.Unknown74.Unknown14) {
         func_0021C6C0();
         func_0021E248();
-        Unknown6E94 = Unknown6E80->Unknown5820.Unknown88;
+        Unknown6E94 = Unknown6E80->Unknown5820.Unknown74.Unknown14;
         Unknown6E88 = 0;
         Unknown6E90 = 0;
         Unknown6E8C = 0;
@@ -3721,7 +3721,7 @@ void cBXAudio::func_0021DCE0(cBoarder* rider)
             if (focus == rider) {
                 func_0021C6D0();
                 Unknown6E80 = focus;
-                Unknown6E94 = focus->Unknown5820.Unknown88;
+                Unknown6E94 = focus->Unknown5820.Unknown74.Unknown14;
                 MONITOR_Create(500, static_cast<tMonitorCallback>(&cBankSys::Play2DCallback),
                                GetCurrAppliedVolumePtr(4), 0, 0x6B, 0x7F, 0);
                 if (Unknown3844 != 0) {

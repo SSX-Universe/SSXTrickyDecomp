@@ -262,9 +262,9 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00155A20__14cAIUnknown5820);
 #ifdef SKIP_ASM
 void cAIUnknown5820::func_00155A20()
 {
-    MEM_fill(Unknown74, 0, 0xBC);
+    MEM_fill(&Unknown74, 0, sizeof(Unknown74));
     char* values = Unknown130;
-    UnknownE4 = -1;
+    Unknown74.Unknown70 = -1;
     tRiderScoreEvent* event = Events;
     for (int i = 0; i < 12; i++) {
         event->Type = 0;
@@ -286,8 +286,8 @@ float cAIUnknown5820::func_00155AA8()
         func_00157330(1, points, 0, 1.5f);
     }
     func_00157008();
-    UnknownF4 = 0;
-    Unknown8C++;
+    Unknown74.Unknown80 = 0;
+    Unknown74.Unknown18++;
     return -0.11997082f;
 }
 #endif
@@ -296,16 +296,16 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00155B10__14cAIUnknown5820i);
 #ifdef SKIP_ASM
 float cAIUnknown5820::func_00155B10(int points)
 {
-    AwardPoints += points;
+    Unknown74.AwardPoints += points;
     func_00157330(6, points, 0, 2.5f);
     if (points == 500) {
-        Awards500++;
+        Unknown74.Awards500++;
     }
     if (points == 2000) {
-        Awards2000++;
+        Unknown74.Awards2000++;
     }
     if (points == 5000) {
-        Awards5000++;
+        Unknown74.Awards5000++;
     }
     return 0.04001183f;
 }
@@ -318,13 +318,13 @@ void cAIUnknown5820::func_00155BB8(float arg)
 {
     func_00157330(9, static_cast<int>(arg), 0, 2.5f);
     if (static_cast<int>(arg) == 1) {
-        UnknownA4++;
+        Unknown74.Unknown30++;
     }
     if (static_cast<int>(arg) == 5) {
-        UnknownA8++;
+        Unknown74.Unknown34++;
     }
     if (static_cast<int>(arg) == 10) {
-        UnknownAC++;
+        Unknown74.Unknown38++;
     }
 }
 #endif
@@ -362,13 +362,13 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00155CD0__14cAIUnknown5820f);
 void cAIUnknown5820::func_00155CD0(float arg)
 {
     if (static_cast<int>(arg) == 2) {
-        UnknownB0++;
+        Unknown74.Unknown3C++;
     }
     if (static_cast<int>(arg) == 3) {
-        UnknownB4++;
+        Unknown74.Unknown40++;
     }
     if (static_cast<int>(arg) == 5) {
-        UnknownB8++;
+        Unknown74.Unknown44++;
     }
     if (arg > Multiplier) {
         func_00157330(12, static_cast<int>(arg), 0, -1.0f);
@@ -381,7 +381,7 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00155D98__14cAIUnknown5820);
 #ifdef SKIP_ASM
 void cAIUnknown5820::func_00155D98()
 {
-    UnknownBC++;
+    Unknown74.Unknown48++;
     func_00157330(4, 0, 0, 2.1f);
 }
 #endif
@@ -390,8 +390,8 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00155DC8__14cAIUnknown5820f);
 #ifdef SKIP_ASM
 void cAIUnknown5820::func_00155DC8(float value)
 {
-    UnknownDC += value * 0.036000002f;
-    UnknownE0 += 1.0f;
+    Unknown74.Unknown68 += value * 0.036000002f;
+    Unknown74.Unknown6C += 1.0f;
 }
 #endif
 
@@ -1106,13 +1106,13 @@ float cAIUnknown5820::func_00156618(int arg1, int rail, int arg3, int arg4)
         int turns = Angle30 / 180;
         int spins = turns < 0 ? -turns : turns;
         float time = Unknown3C * (1.0f / 60.0f);
-        Unknown80++;
-        UnknownCC += time;
-        if (time > UnknownD8) {
-            UnknownD8 = time;
+        Unknown74.Unknown0C++;
+        Unknown74.Unknown58 += time;
+        if (time > Unknown74.Unknown64) {
+            Unknown74.Unknown64 = time;
         }
         if (time > 1.0f) {
-            UnknownF4++;
+            Unknown74.Unknown80++;
         }
         tTrickNameDef trick;
         MEM_fill(&trick, 0, sizeof(trick));
@@ -1124,10 +1124,10 @@ float cAIUnknown5820::func_00156618(int arg1, int rail, int arg3, int arg4)
         int points = func_00155440();
         if (points > 0) {
             func_00157330(2, points, func_001554C0(), 2.5f);
-            UnknownF0 += points;
-            if (points > UnknownE4) {
-                UnknownE4 = points;
-                UnknownE8 = trick;
+            Unknown74.Unknown7C += points;
+            if (points > Unknown74.Unknown70) {
+                Unknown74.Unknown70 = points;
+                Unknown74.Unknown74 = trick;
             }
         }
         func_00157008();

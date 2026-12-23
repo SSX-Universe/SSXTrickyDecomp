@@ -554,6 +554,38 @@ struct tRiderScoreEvent {
     /* 0x04 */ char Unknown04[0x10];
 };
 
+// The counts of a rider's run (unnamed): the part at 0x74 of cAIUnknown5820, cleared in one go.
+struct tAIUnknown5894 {
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ char Unknown10[4];
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ int Unknown18;
+    /* 0x1C */ char Unknown1C[4];
+    /* 0x20 */ int AwardPoints;
+    /* 0x24 */ int Awards500;
+    /* 0x28 */ int Awards2000;
+    /* 0x2C */ int Awards5000;
+    /* 0x30 */ int Unknown30;
+    /* 0x34 */ int Unknown34;
+    /* 0x38 */ int Unknown38;
+    /* 0x3C */ int Unknown3C;
+    /* 0x40 */ int Unknown40;
+    /* 0x44 */ int Unknown44;
+    /* 0x48 */ int Unknown48;
+    /* 0x4C */ char Unknown4C[0xC];
+    /* 0x58 */ float Unknown58;
+    /* 0x5C */ char Unknown5C[8];
+    /* 0x64 */ float Unknown64;
+    /* 0x68 */ float Unknown68;
+    /* 0x6C */ float Unknown6C;
+    /* 0x70 */ int Unknown70;
+    /* 0x74 */ tTrickNameDef Unknown74; // the trick Unknown70 was scored by
+    /* 0x7C */ int Unknown7C;
+    /* 0x80 */ int Unknown80;
+    /* 0x84 */ char Unknown84[0x38];
+};
+
 // Scoring state at rider offset 0x5820. Replay frames store the first 0x24C bytes.
 class cAIUnknown5820 {
 public:
@@ -619,34 +651,7 @@ public:
     /* 0x05C */ int Unknown5C;
     /* 0x060 */ int Unknown60[3];
     /* 0x06C */ char Unknown6C[8];
-    /* 0x074 */ char Unknown74[0xC];
-    /* 0x080 */ int Unknown80;
-    /* 0x084 */ char Unknown84[4];
-    /* 0x088 */ int Unknown88;
-    /* 0x08C */ int Unknown8C;
-    /* 0x090 */ char Unknown90[4];
-    /* 0x094 */ int AwardPoints;
-    /* 0x098 */ int Awards500;
-    /* 0x09C */ int Awards2000;
-    /* 0x0A0 */ int Awards5000;
-    /* 0x0A4 */ int UnknownA4;
-    /* 0x0A8 */ int UnknownA8;
-    /* 0x0AC */ int UnknownAC;
-    /* 0x0B0 */ int UnknownB0;
-    /* 0x0B4 */ int UnknownB4;
-    /* 0x0B8 */ int UnknownB8;
-    /* 0x0BC */ int UnknownBC;
-    /* 0x0C0 */ char UnknownC0[0xC];
-    /* 0x0CC */ float UnknownCC;
-    /* 0x0D0 */ char UnknownD0[8];
-    /* 0x0D8 */ float UnknownD8;
-    /* 0x0DC */ float UnknownDC;
-    /* 0x0E0 */ float UnknownE0;
-    /* 0x0E4 */ int UnknownE4;
-    /* 0x0E8 */ tTrickNameDef UnknownE8; // the trick UnknownE4 was scored by
-    /* 0x0F0 */ int UnknownF0; // the score shown when the run ends
-    /* 0x0F4 */ int UnknownF4;
-    /* 0x0F8 */ char UnknownF8[0x38];
+    /* 0x074 */ tAIUnknown5894 Unknown74;
     /* 0x130 */ char Unknown130[0x28];
     /* 0x158 */ int Unknown158;
     /* 0x15C */ tRiderScoreEvent Events[12];

@@ -2356,7 +2356,7 @@ void cPopFinishOverlay::func_001A88F8()
                 case 3:
                 case 5: {
                     cBoarder* boarder = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[i].Unknown14);
-                    int score = boarder->Unknown5820.UnknownF0;
+                    int score = boarder->Unknown5820.Unknown74.Unknown7C;
                     if (!(static_cast<float>(boarder->Unknown418) <= 0.0f)) {
                         func_0017CE70(Entries[i].Unknown16, "%d", score);
                         const tAIUnknownRoster* roster = D_0032B390.getRoster();

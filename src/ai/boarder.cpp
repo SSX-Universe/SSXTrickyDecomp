@@ -1897,7 +1897,7 @@ INCLUDE_ASM("ai/boarder", func_0011F430__8cBoarder);
 #ifdef SKIP_ASM
 bool cBoarder::func_0011F430()
 {
-    return Unknown5820.Unknown88 >= 6;
+    return Unknown5820.Unknown74.Unknown14 >= 6;
 }
 #endif
 

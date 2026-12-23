@@ -539,7 +539,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
     switch (D_0032B390.getRoster()->Unknown320) {
     case 3:
     case 5:
-        if (func_0016BAA8(rider->Unknown5820.UnknownF0, D_0032B390.Roster.Unknown31C) == 3) {
+        if (func_0016BAA8(rider->Unknown5820.Unknown74.Unknown7C, D_0032B390.Roster.Unknown31C) == 3) {
             Unknown0C = 4;
         } else {
             Unknown0C = 3;
@@ -567,7 +567,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
             roster->Unknown31C, rider->Unknown418);
     } else if (roster->Unknown320 == 5) {
         D_0032B390.func_00166FE0(D_0032B390.func_00164330(D_0032B390.func_00166580(0)),
-            roster->Unknown31C, rider->Unknown5820.UnknownF0);
+            roster->Unknown31C, rider->Unknown5820.Unknown74.Unknown7C);
     }
     D_00337C58->Unknown730->Unknown38->func_001A7860(0, -1);
     D_00337C58->Unknown730->Unknown38->func_001A7860(7, -1);

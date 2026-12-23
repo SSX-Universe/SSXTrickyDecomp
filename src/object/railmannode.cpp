@@ -1660,7 +1660,7 @@ cTrickTriggerNode::cTrickTriggerNode(const int bucket, tInstanceRecord* inst, tM
     Unknown4C = rider;
     StateUnknown14 = rider->Unknown460;
     Unknown50.setOwner(this);
-    StateUnknown10 = rider->Unknown5820.UnknownF0;
+    StateUnknown10 = rider->Unknown5820.Unknown74.Unknown7C;
     Unknown50.func_00150818(&Instance->m_fvMin, &Instance->m_fvMax);
     D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown50);
 }
