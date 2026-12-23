@@ -520,7 +520,7 @@ INCLUDE_ASM("bx/appman", func_0017C4F0__FPv);
 // Frees a block: back to the game's pool when it lies inside it, otherwise to REAL.
 void func_0017C4F0(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
     int inPool = offset > 0 && offset < D_00345E48.Size;
     if (inPool) {
         func_0023D420(&D_00345E48, block);
