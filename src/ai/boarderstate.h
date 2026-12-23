@@ -5,7 +5,6 @@
 #include "main/gamedata.h"
 #include "math/vector.h"
 
-// A slot of a rider: 0x20 bytes, the byte at 0x0 is read by func_0016C228.
 // Where a search along a path ended (cPath::func_00197478), unnamed. Size 0x20.
 struct tAIUnknown390 {
     /* 0x00 */ t4vect Unknown00;
@@ -14,6 +13,8 @@ struct tAIUnknown390 {
     /* 0x18 */ char Unknown18[8];
 };
 
+// What a rider keeps about each of the others: how far away he is and in which direction, and the counts between the two.
+// Size 0x20.
 class tAIUnknownSlot {
 public:
     /* 0x00 */ float Unknown00; // the squared distance to the other rider in the ground plane (function 0x115A80)
@@ -106,7 +107,9 @@ public:
     /* 0x1A8 */ int Unknown1B8;
     /* 0x1AC */ char Unknown1BC[4];
     /* 0x1B0 */ float Unknown1C0;
-    /* 0x1B4 */ char Unknown1C4[0x18];
+    /* 0x1B4 */ char Unknown1C4[4];
+    /* 0x1B8 */ int Unknown1C8;
+    /* 0x1BC */ char Unknown1CC[0x10];
     /* 0x1CC */ int Unknown1DC;
     /* 0x1D0 */ char Unknown1E0[8];
     /* 0x1D8 */ int Unknown1E8;

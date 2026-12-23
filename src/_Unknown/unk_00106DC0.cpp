@@ -1,5 +1,7 @@
 #include "common.h"
 
-void func_00106DC0()
+class cBoarder;
+
+void func_00106DC0(cBoarder*)
 {
 }

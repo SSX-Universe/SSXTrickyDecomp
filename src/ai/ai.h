@@ -5,6 +5,7 @@
 #include "ai/animbank.h"
 #include "path/pathsys.h"
 #include "ai/skelsequence.h"
+#include "math/eamath.h"
 #include "math/matrix.h"
 
 class cDebugMenu;
@@ -373,6 +374,7 @@ public:
 // What the rider keeps at 0x79C: a pair of timers first (the size of the object isn't known).
 class cAIUnknown79C {
 public:
+    cAIUnknown79C();
     ~cAIUnknown79C();
     void func_00123060(int first, int second);
     void func_002070A8();
@@ -388,7 +390,9 @@ public:
 // What a rider keeps at 0x57B0 (unnamed; its size isn't known, 0x70 bytes reach the next one).
 class cAIUnknown57B0 {
 public:
+    cAIUnknown57B0();
     ~cAIUnknown57B0() {}
+    void setRider(cBoarder* rider) { Unknown60 = rider; } // descriptive name
     void func_00123F08(cBxReplayFrame* frame);
     void func_00123F30(cBxReplayFrame* frame);
 
@@ -399,7 +403,9 @@ public:
     /* 0x48 */ char Unknown48[0x4];
     /* 0x4C */ float Unknown4C; // the audio fades the music over it and Unknown50 (func_0021B828)
     /* 0x50 */ float Unknown50;
-    /* 0x54 */ char Unknown54[0x1C];
+    /* 0x54 */ char Unknown54[0xC];
+    /* 0x60 */ cBoarder* Unknown60; // the rider
+    /* 0x64 */ char Unknown64[0xC];
 };
 // descriptive name
 struct tRiderScoreEvent {
@@ -523,6 +529,14 @@ void func_001507E8(void* object, t4vect* first, t4vect* second);
 // the next object at 0x4838, so it is at most 0x178 bytes.
 class cAIUnknown46C0 {
 public:
+    cAIUnknown46C0();
+    // Descriptive name: which way the rider faces. Retail has it in line in functions 0x103EB8, 0x1043F8, 0x10C198,
+    // 0x11A840 and 0x11CAE8, always through a pointer to this object.
+    void setDirection(int fakie, float angle)
+    {
+        Unknown020 = minradian(angle);
+        Unknown014 = fakie;
+    }
     void func_0015F7C8();
     void func_0015EE30();
     void func_0015F700();
@@ -591,6 +605,11 @@ public:
     virtual void func_00122FD8();
     virtual int func_00122FD0();
     virtual int func_00122FC8();
+};
+
+// A matrix of the rider at 0x5760, unnamed: his constructor runs one for each of its rows. Size 0x40.
+struct tAIUnknown5760 {
+    /* 0x00 */ t4Vector Rows[4];
 };
 
 class cBoarder : public cBoarderCache, public cBoarderState {
@@ -719,7 +738,7 @@ public:
     /* 0x4838 */ cAIUnknown4838 Unknown4838;
     /* 0x4AD0 */ t4vect Unknown4AD0;
     /* 0x4AE0 */ t4Matrix Unknown4AE0[50];
-    /* 0x5760 */ t4Matrix Unknown5760;
+    /* 0x5760 */ tAIUnknown5760 Unknown5760;
     /* 0x57A0 */ cEventPath* Unknown57A0;
     /* 0x57A4 */ cAIPath* Unknown57A4;
     /* 0x57A8 */ char Unknown57A8[8];

@@ -290,12 +290,6 @@ void cCountdownHandler::OnLoseState(cAI& ai)
 
 INCLUDE_ASM("ai/aistate", OnGainState__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
-// Descriptive name: the roster of the game data.
-static inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
-{
-    return &table->Roster;
-}
-
 // 92.4%, see doc/problematic_functions.md
 void cRaceHandler::OnGainState(cAI& ai)
 {
@@ -303,7 +297,7 @@ void cRaceHandler::OnGainState(cAI& ai)
     for (i = 5; i >= 0; i--) {
         ai.UnknownE4[i] = 0;
     }
-    tAIUnknownRoster* roster = getRoster(&D_0032B390);
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 == 3 || roster->Unknown320 == 5) {
         ai.Unknown08 = D_00332F28[roster->Unknown31C].Unknown0C / 100.0f;
     } else {
@@ -542,7 +536,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
         break;
     }
     cBoarder* rider = ai.Boarders[player];
-    switch (getRoster(&D_0032B390)->Unknown320) {
+    switch (D_0032B390.getRoster()->Unknown320) {
     case 3:
     case 5:
         if (func_0016BAA8(rider->Unknown5820.UnknownF0, D_0032B390.Roster.Unknown31C) == 3) {
@@ -553,7 +547,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
         break;
     case 7:
         if (rider->Unknown110 == 0
-            && static_cast<float>(rider->Unknown418) < static_cast<float>(getRoster(&D_0032B390)->Unknown32C)) {
+            && static_cast<float>(rider->Unknown418) < static_cast<float>(D_0032B390.getRoster()->Unknown32C)) {
             Unknown0C = 3;
         } else {
             Unknown0C = 4;
@@ -567,7 +561,7 @@ void cEndRaceHandler::OnGainState(cAI& ai)
         }
         break;
     }
-    tAIUnknownRoster* roster = getRoster(&D_0032B390);
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 == 4) {
         D_0032B390.func_00166FA0(D_0032B390.func_00164330(D_0032B390.func_00166580(0)),
             roster->Unknown31C, rider->Unknown418);

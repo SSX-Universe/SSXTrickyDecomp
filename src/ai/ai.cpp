@@ -154,16 +154,10 @@ INCLUDE_ASM("ai/ai", func_00111108__3cAIii);
 void func_0023D4C8(unsigned int seed);
 int func_002CDFD8();
 
-// Descriptive name: the roster of the game data.
-static inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
-{
-    return &table->Roster;
-}
-
 void cAI::func_00111108(int load, int restart)
 {
     D_00337C58->Unknown730->Unknown38->func_001A7758();
-    tAIUnknownRoster* roster = getRoster(&D_0032B390);
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
     Unknown4F8 = 0;
     Tick = 0;
     Unknown4FC = -1;
@@ -221,7 +215,7 @@ void cAI::func_00111108(int load, int restart)
         func_002CDFD8();
         if (load) {
             D_003211A8.func_00159070();
-            D_0032EDC0.func_00169698(getRoster(&D_0032B390));
+            D_0032EDC0.func_00169698(D_0032B390.getRoster());
             int count;
             int* list = D_0032EDC0.func_00169948(&count);
             D_003211A8.func_00158EA0(1, restart ^ 1, list, count);

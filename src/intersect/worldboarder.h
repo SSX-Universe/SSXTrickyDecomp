@@ -13,7 +13,9 @@ struct tBoarderSphere {
 // name is a guess). Size 0x270. Only what decompiled code uses is declared.
 class cBoarderSphereTree {
 public:
+    cBoarderSphereTree();
     ~cBoarderSphereTree();
+    void func_00236128(t4Matrix* matrices);
     cBoarderSphereTree& operator=(const cBoarderSphereTree& tree);
     void ApplyTransform(const t4Matrix& matrix);
     // Tests against the active spheres; they fill in the overlap and the contact position (SSX 3 names).
@@ -25,7 +27,8 @@ public:
                               t4Vector& overlap, t4Vector& position);
     bool IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, t4Vector& overlap, t4Vector& position);
 
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ t4Matrix* Unknown00; // the matrices the spheres follow
+    /* 0x04 */ char Unknown04[0x1C];
     /* 0x20 */ float boundRad;
     /* 0x24 */ int Unknown24;
     /* 0x28 */ int Count;

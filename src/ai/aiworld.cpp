@@ -2,7 +2,9 @@
 #include "common.h"
 #include "ai/aiworld.h"
 #include "math/eamath.h"
+#include "intersect/aifwddiff.h"
 
+extern cBxCache D_003464B0;
 extern float D_003BC090[3];
 extern float D_003BC080[3];
 extern float D_003BC070[3];
@@ -26,6 +28,40 @@ static inline int clamp(int value, int low, int high)
 }
 
 INCLUDE_ASM("ai/aiworld", update__8cAIWorld);
+#ifdef SKIP_ASM
+// 89.9%, see doc/problematic_functions.md
+void cAIWorld::update()
+{
+    D_003464B0.func_00251D70();
+    int i;
+    for (i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+        D_00337C58->Unknown730->Unknown1C->Boarders[i]->func_0011D438();
+    }
+    cAI* ai = D_00337C58->Unknown730->Unknown1C;
+    int count = ai->Unknown88;
+    int useCamera = 0;
+    for (i = 0; i < count; i++) {
+        cBoarder* boarder = ai->Boarders[i];
+        if (boarder->Unknown42C != boarder->Unknown16C) {
+            break;
+        }
+        useCamera = ai->CurrentAIState < 2;
+        if (useCamera) {
+            break;
+        }
+    }
+    if (i < count) {
+        func_001162C0();
+        for (i = 0; i < count; i++) {
+            func_001160F8(D_00337C58->Unknown730->Unknown1C->Boarders[i]->Unknown140);
+        }
+        if (useCamera) {
+            func_001160F8(t4Vector(static_cast<const t3Vector&>(D_00337C58->Unknown730->Views[0].Unknown10->func_00173C18()), 1.0f));
+        }
+        func_001162F8();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/aiworld", func_00115FE8__FP8cAIWorld);
 #ifdef SKIP_ASM

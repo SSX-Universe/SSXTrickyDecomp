@@ -140,6 +140,26 @@ void func_00102DE8(void* object, cBxReplayFrame* frame);
 void func_00106D00(void* object, cBxReplayFrame* frame);
 
 INCLUDE_ASM("ai/boarder", __8cBoarder);
+#ifdef SKIP_ASM
+// 97.6%, see doc/problematic_functions.md
+cBoarder::cBoarder()
+{
+    t4Vector position(0.0f, 0.0f, 0.0f, 1.0f);
+    t4Vector velocity(0.0f, 0.0f, 0.0f, 0.0f);
+    Unknown140 = position;
+    Unknown150 = velocity;
+    Unknown57B0.setRider(this);
+    Unknown1C8 = 0;
+    Unknown470.func_00236128(Unknown4AE0);
+    Unknown448 = 1.0f;
+    Unknown38 = -1;
+    Unknown5AE8 = -1;
+    Unknown3C = 0;
+    Unknown44C = 0;
+    Unknown5AE4 = 0;
+    Unknown5AF0 = 0;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", _$_8cBoarder);
 #ifdef SKIP_ASM
@@ -1631,7 +1651,7 @@ int cBoarder::func_0011F118()
                 rate = func_0011EA28() / remaining;
             }
             int own = func_0011EA28();
-            return (int)(rate * (otherRemaining - remaining)) + own - other->func_0011EA28();
+            return static_cast<int>(rate * (otherRemaining - remaining)) + own - other->func_0011EA28();
         }
     }
     return 0;
@@ -2215,7 +2235,7 @@ INCLUDE_ASM("ai/boarder", func_00123238__FPv);
 // Frees a block: back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
 void func_00123238(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
     int inPool = offset > 0 && offset < D_00345E48.Size;
     if (inPool) {
         func_0023D420(&D_00345E48, block);
