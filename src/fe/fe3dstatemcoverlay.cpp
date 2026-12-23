@@ -1,6 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "string.h"
+#include <stdio.h>
 #ifdef SKIP_ASM
 #include "fe/fe3dstatemcoverlay.h"
 #include "fe/fe3dmenu.h"
@@ -63,6 +64,182 @@ cFEStateMCOverlay::~cFEStateMCOverlay()
 #endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00276460__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+// 99.5%, see doc/problematic_functions.md
+void cFEStateMCOverlay::func_00276460()
+{
+    char text[0x30];
+    t4Vector position;
+    int i;
+    cFE3DWidget* widget;
+    func_00273F18(450.0f, D_003AE51C);
+    if (mSave == 1) {
+        func_002720F8(0xDD5, 0x1F40, D_003AE51C);
+    } else {
+        if (mFileType == 0) {
+            func_002720F8(0xDD7, 0x1F40, D_003AE51C);
+        } else {
+            func_002720F8(0xDD6, 0x1F40, D_003AE51C);
+        }
+        static_cast<cFE3DWidget*>(func_00271848(0x800))->unknownSlot4(0);
+    }
+    func_002718F0(0);
+
+    cFE3DMenu* devices = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, 1, 2, 0);
+    devices->Unknown158 = mWrapItems;
+    devices->ID = 0;
+    static_cast<cFE3DWGroup*>(func_002763E0())->func_002762E0(devices);
+    int id = 1;
+    for (i = 0; i < mpMemCard->GetMaxDevices(); i++) {
+        widget = new ("cFE3DWBufferedSingleLineText", 0x10)
+            cFE3DWBufferedSingleLineText(this, 0, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(widget)->func_002B1638(" ");
+        widget->ID = id++;
+        widget->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        widget->unknownSlot35(tVec4F(0.7f, 0.953f, 0.729f, 0.106f));
+        devices->unknownSlot40(widget);
+    }
+    devices->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
+    devices->Unknown160 = 0;
+    devices->func_002ACB70(0.0f, 140.0f, 0.0f, 1.0f);
+    devices->Unknown154 = 4;
+    devices->unknownSlot39();
+    devices->Unknown70 = 1;
+    devices->unknownSlot4(1);
+
+    cFE3DMenu* files = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, 1, mWrapItems, 0);
+    files->Unknown158 = mWrapItems;
+    files->ID = 11;
+    static_cast<cFE3DWGroup*>(func_002763E0())->func_002762E0(files);
+    for (i = 0; i < 4; i++) {
+        cFE3DWEntry* entry = new ("cFE3DWEntry", 0x10) cFE3DWEntry(this, 0, 6, 6);
+        entry->Unknown11C = 4;
+        entry->Unknown130 = 6;
+        entry->Unknown120 = t4Vector(30.0f, 0.0f, 0.0f, 0.0f);
+        widget = new ("cFE3DWBufferedSingleLineText", 0x10)
+            cFE3DWBufferedSingleLineText(this, 0, D_00337C58->Unknown60);
+        sprintf(text, "%d", i + 1);
+        static_cast<cFE3DWSingleLineText*>(widget)->func_002B1638(text);
+        widget->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->func_002B3300(widget);
+        widget = new ("cFE3DWBufferedSingleLineText", 0x10)
+            cFE3DWBufferedSingleLineText(this, 0, D_00337C58->Unknown60);
+        static_cast<cFE3DWSingleLineText*>(widget)->func_002B1638(" ");
+        widget->ID = i + 12;
+        widget->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->func_002B32A8(widget);
+        files->unknownSlot40(entry);
+        if (mFileType != 0) {
+            break;
+        }
+    }
+    files->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
+    files->Unknown160 = 0;
+    files->func_002ACB70(185.0f, 190.0f, 0.0f, 1.0f);
+    files->Unknown154 = 6;
+    files->unknownSlot39();
+    files->Unknown70 = 1;
+    files->unknownSlot4(0);
+
+    widget = new ("cFE3DWBufferedSingleLineText", 0x10)
+        cFE3DWBufferedSingleLineText(this, 0, D_00337C58->Unknown5C);
+    strcpy(text, "  ");
+    static_cast<cFE3DWSingleLineText*>(widget)->func_002B1638(text);
+    widget->ID = 21;
+    static_cast<cFE3DWGroup*>(func_002763E0())->func_002762E0(widget);
+    widget = new ("cFE3DWText", 0x10)
+        cFE3DWText(this, 0, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
+    strcpy(text, "  ");
+    func_002B0FB8(widget, reinterpret_cast<const unsigned short*>(text));
+    widget->ID = 22;
+    static_cast<cFE3DWGroup*>(func_002763E0())->func_002762E0(widget);
+
+    cFE3DDialog* dialog = new ("cFE3DDialog", 0x10) cFE3DDialog(this, 0);
+    Unknown2C78 = dialog;
+    func_002763F0(Unknown2C78);
+    widget = new ("cFE3DWText", 0x10)
+        cFE3DWText(this, Unknown2C78, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
+    widget->ID = 16;
+    widget->Unknown70 = 1;
+    {
+        t4Vector target(0.0f, 50.0f, 0.0f, 0.0f);
+        t4Vector offset(target - widget->Unknown80);
+        offset.Vector.W = 1.0f;
+        widget->unknownSlot13(offset);
+    }
+    widget->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
+    func_002B0FB8(widget, reinterpret_cast<const unsigned short*>("  "));
+    Unknown2C78->func_002762E0(widget);
+    Unknown2C78->Unknown70 = 6;
+    Unknown2C78->unknownSlot4(0);
+    static_cast<cFE3DDialog*>(Unknown2C78)->func_002686C0(225.0f);
+    position = Unknown2C78->Unknown80;
+
+    cFE3DIconText* icon = new ("cFE3DIconText", 0x10) cFE3DIconText(this, Unknown2C78, D_00337C58->Unknown60);
+    icon->func_002ACB70(270.0f, position.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
+    static_cast<cFE3DWSingleLineText*>(icon->Unknown114)->func_002B1638("ic1");
+    icon->ID = 19;
+    icon->Unknown70 = 1;
+    icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown2C78->func_002762E0(icon);
+    icon = new ("cFE3DIconText", 0x10) cFE3DIconText(this, Unknown2C78, D_00337C58->Unknown60);
+    icon->func_002ACB70(370.0f, position.Vector.Y + 225.0f - 60.0f, 0.0f, 1.0f);
+    static_cast<cFE3DWSingleLineText*>(icon->Unknown114)->func_002B1638("ic2");
+    icon->ID = 20;
+    icon->Unknown70 = 1;
+    icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown2C78->func_002762E0(icon);
+
+    Unknown2C7C = new ("cFE3DWText", 0x10)
+        cFE3DWText(this, 0, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
+    func_002B0FB8(Unknown2C7C, reinterpret_cast<const unsigned short*>("Status message"));
+    Unknown2C7C->ID = 17;
+    Unknown2C7C->unknownSlot4(0);
+    Unknown2C7C->Unknown70 = 1;
+    cFE3DWText* status = Unknown2C7C;
+    if (mSave) {
+        t4Vector target(20.0f, 255.0f, 0.0f, 0.0f);
+        t4Vector offset(target - status->Unknown80);
+        offset.Vector.W = 1.0f;
+        status->unknownSlot13(offset);
+    } else {
+        t4Vector target(20.0f, 280.0f, 0.0f, 0.0f);
+        t4Vector offset(target - status->Unknown80);
+        offset.Vector.W = 1.0f;
+        status->unknownSlot13(offset);
+    }
+    Unknown2C7C->unknownSlot38(t4Vector(600.0f, 50.0f, 0.0f, 0.0f));
+    static_cast<cFE3DWGroup*>(func_002763E0())->func_002762E0(Unknown2C7C);
+    Unknown2C80 = new ("cFE3DWText", 0x10)
+        cFE3DWText(this, 0, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
+    Unknown2C80->ID = 18;
+    Unknown2C80->unknownSlot4(0);
+    Unknown2C80->Unknown70 = 1;
+    cFE3DWText* prompt = Unknown2C80;
+    {
+        t4Vector target(0.0f, 325.0f, 0.0f, 0.0f);
+        t4Vector offset(target - prompt->Unknown80);
+        offset.Vector.W = 1.0f;
+        prompt->unknownSlot13(offset);
+    }
+    Unknown2C80->unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
+    static_cast<cFE3DWGroup*>(func_002763E0())->func_002762E0(Unknown2C80);
+    func_002742E8();
+    if (mAction != 1) {
+        update();
+    }
+    Unknown494 = 0;
+    func_002763E0()->func_002ACB70(0.0f, 0.0f, 0.0f, 1.0f);
+    func_002763E0()->Unknown20 = 0;
+    func_002763D0()->func_002ACB70(0.0f, 0.0f, 0.0f, 1.0f);
+    func_002763D0()->Unknown20 = 0;
+    t3Vector low;
+    t3Vector high;
+    func_002763C8()->unknownSlot36(&low, &high);
+    func_002763C8()->func_002ACB70(0.0f, 480.0f - (high.Vector.Y - low.Vector.Y), 0.0f, 1.0f);
+    func_002763C8()->Unknown20 = 0;
+}
+#endif
 
 void func_00290DD8()
 {

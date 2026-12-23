@@ -1,8 +1,10 @@
 #ifndef FE_FE3DSTATEMCOVERLAY_H
 #define FE_FE3DSTATEMCOVERLAY_H
 
+#include "realmem.h"
 #include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
+#include "_Unknown/tu_00268940.h"
 #include "main/gamedata.h"
 #include "main/memcard.h"
 #include "replay/replay.h"
@@ -86,9 +88,16 @@ inline cFE3DWidget* getWidget(cFE3DState* state, int id)
 }
 
 extern int D_00348028;
+extern int D_003AE51C;
+void func_002B0FB8(cFE3DWidget* text, const unsigned short* string);
 
 class cFE3DIconEntry : public cFE3DWEntry {
 public:
+    cFE3DIconEntry(cFE3DState* state, cFE3DWidget* parent)
+        : cFE3DWEntry(state, parent, 2, 6)
+    {
+        func_002B3300(new ("f3icnNTRY", 0) cFE3DIcon(state, parent));
+    }
     virtual ~cFE3DIconEntry();
     virtual int unknownSlot19();
     virtual int unknownSlot40();
@@ -96,6 +105,13 @@ public:
 
 class cFE3DIconText : public cFE3DIconEntry {
 public:
+    cFE3DIconText(cFE3DState* state, cFE3DWidget* parent, int font)
+        : cFE3DIconEntry(state, parent)
+    {
+        func_002B32A8(new ("f3icnTXTntry", 0) cFE3DWSingleLineText(state, reinterpret_cast<int>(parent), font));
+        Unknown110->func_002AD7E8(15.0f, 15.0f, 0.0f, 0.0f);
+        func_002AD7E8(18.0f, 15.0f, 0.0f, 0.0f);
+    }
     virtual ~cFE3DIconText();
     virtual int unknownSlot19();
     virtual int unknownSlot22();

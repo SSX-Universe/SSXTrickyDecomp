@@ -105,9 +105,9 @@ void cFE3DState::func_002718F0(int mask)
 
 INCLUDE_ASM("fe/fe3dstate", func_002719C0__10cFE3DStateiP11cFE3DWidget);
 
-INCLUDE_ASM("fe/fe3dstate", func_002720F8);
+INCLUDE_ASM("fe/fe3dstate", func_002720F8__10cFE3DStateiii);
 
-INCLUDE_ASM("fe/fe3dstate", func_00273F18);
+INCLUDE_ASM("fe/fe3dstate", func_00273F18__10cFE3DStatefi);
 
 INCLUDE_ASM("fe/fe3dstate", func_00274000);
 
@@ -593,7 +593,7 @@ INCLUDE_ASM("fe/fe3dstate", func_002761F0);
 
 INCLUDE_ASM("fe/fe3dstate", func_00276268);
 
-INCLUDE_ASM("fe/fe3dstate", func_002762E0);
+INCLUDE_ASM("fe/fe3dstate", func_002762E0__11cFE3DWGroupP9cListNode);
 
 INCLUDE_ASM("fe/fe3dstate", func_002762E8);
 
