@@ -91,6 +91,8 @@ class tFE3DUnknown74 {
 public:
     ~tFE3DUnknown74();
     void func_00265BB8();
+    void func_0026D1C0(int value);
+    void func_0026D1C8();
 
     /* 0x00 */ int Unknown00;
     /* 0x04 */ char Unknown04[0x30];

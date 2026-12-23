@@ -15,7 +15,7 @@
 // An entry of the menu above: a widget that holds a menu at 0x114.
 class cFE3DStateOptionsItem : public cFE3DWidget {
 public:
-    /* 0x110 */ char Unknown110[4];
+    /* 0x110 */ cFE3DWidget* Unknown110;
     /* 0x114 */ cFE3DWidget* Unknown114; // a cFE3DMenu (lists) or a cFE3DProgressBar (sliders)
 };
 
@@ -36,10 +36,15 @@ extern tFE3DStateOptionsLayout D_00348258[];
 struct tFE3DStateOptionsEntry {
     /* 0x0 */ cFE3DMenu* Unknown0;
     /* 0x4 */ cFE3DWGroup* Unknown4;
-    /* 0x8 */ int Unknown8;
+    /* 0x8 */ cFE3DWidget* Unknown8; // the last entry holds the left arrow of the selected item
 };
 
 void func_00262608(tFE3DUnknown70* manager);
+void func_00262670(tFE3DUnknown70* manager);
+void func_002626B0(tFE3DUnknown70* manager);
+void func_002626F0(tFE3DUnknown70* manager);
+void func_00262770(tFE3DUnknown70* manager);
+void func_002627B0(tFE3DUnknown70* manager);
 void func_002B0F68(cFE3DWidget* widget, int id);
 void func_002B0FB8(cFE3DWidget* text, const unsigned short* string);
 
@@ -86,6 +91,8 @@ public:
     virtual void func_00274DF0(cFE3DState* other);
     virtual void func_00274F18();
     virtual void func_00275888(cFE3DWidget* widget);
+    virtual void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
+    virtual void func_002759A0(cFE3DWidget* widget);
     virtual void func_002763B0(const int* message);
 
     void func_0029E988();
@@ -101,6 +108,12 @@ public:
     void func_0029F430();
     void func_0029F508();
     void func_0029F5F0();
+    void func_0029F720();
+    void func_002A8380();
+    void func_002A9720(cFE3DWidget* previous, cFE3DWidget* next);
+    void func_002A9848(cFE3DWidget* previous, cFE3DWidget* next);
+    void func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next);
+    void func_002A9C50(cFE3DWidget* previous, cFE3DWidget* next);
     void func_002A9350(cListNode* selection);
     void func_002A9488();
 
@@ -108,7 +121,7 @@ public:
     /* 0x78 */ int Unknown78;
     /* 0x7C */ int Unknown7C;
     /* 0x80 */ tFE3DStateOptionsEntry Unknown80[5];
-    /* 0xBC */ int UnknownBC;
+    /* 0xBC */ cFE3DWidget* UnknownBC; // the right arrow
     /* 0xC0 */ cFE3DWGroup* UnknownC0[3]; // the three groups of the screen (the first two are shown or hidden together)
 };
 
@@ -116,6 +129,21 @@ public:
 inline tAIUnknownOptions* getOptions(tAIUnknownTable* table)
 {
     return &table->Options;
+}
+inline void setDisplayFormat(tAIUnknownTable* table, int format)
+{
+    table->Options.Unknown167C = format;
+}
+// The arrows shown beside the selected item.
+inline void setMenuArrows(cFE3DMenu* menu, cFE3DWidget* left, cFE3DWidget* right)
+{
+    menu->Unknown148 = left;
+    menu->Unknown14C = right;
+}
+inline void setBarArrows(cFE3DProgressBar* bar, cFE3DWidget* left, cFE3DWidget* right)
+{
+    bar->Unknown188 = left;
+    bar->Unknown18C = right;
 }
 // The widget of the entry with this id.
 inline cFE3DWidget* getItem(cList* items, int id)

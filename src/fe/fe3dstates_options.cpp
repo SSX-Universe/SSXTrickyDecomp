@@ -5,6 +5,7 @@
 #endif
 #include "fe/fe3dstates_options.h"
 #include "realmem.h"
+#include "render/ps2graphicsman.h"
 #include "main/gamedata.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
@@ -243,7 +244,78 @@ void cFE3DStateOptions::func_0029F5F0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_0029F720);
+INCLUDE_ASM("fe/fe3dstates_options", func_0029F720__17cFE3DStateOptions);
+#ifdef SKIP_ASM
+// 96.2%, see doc/problematic_functions.md
+void cFE3DStateOptions::func_0029F720()
+{
+    tAIUnknownOptions* options = getOptions(&D_0032B390);
+    cList* items = &Unknown80[2].Unknown0->List;
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cFE3DMenu* menu;
+    menu = static_cast<cFE3DMenu*>(getItem(items, 0));
+    if (menu->Unknown140->ID == 8) {
+        options->Unknown1678 = 1;
+    } else {
+        options->Unknown1678 = 0;
+    }
+    menu = static_cast<cFE3DMenu*>(getItem(items, 1));
+    switch (menu->Unknown140->ID) {
+    case 9:
+        options->Unknown167C = 0;
+        setDisplayFormat(&D_0032B390, 0);
+        options->Unknown1680 = 0;
+        graphics->SetTVDisplayFormat(GM_FULLSCREEN);
+        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+        break;
+    case 10:
+        options->Unknown167C = 1;
+        setDisplayFormat(&D_0032B390, 1);
+        options->Unknown1680 = 0;
+        graphics->SetTVDisplayFormat(GM_WIDESCREEN);
+        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+        break;
+    case 11:
+        options->Unknown167C = 1;
+        setDisplayFormat(&D_0032B390, 2);
+        options->Unknown1680 = 0;
+        graphics->SetTVDisplayFormat(GM_ANIMORPHIC);
+        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+        break;
+    }
+    menu = static_cast<cFE3DMenu*>(getItem(items, 2));
+    if (menu->Unknown140->ID == 0xC) {
+        options->Unknown169C = 1;
+    } else {
+        options->Unknown169C = 0;
+    }
+    menu = static_cast<cFE3DMenu*>(getItem(items, 3));
+    if (menu->Unknown140->ID == 0xF) {
+        options->Unknown16B4 = 1;
+    } else {
+        options->Unknown16B4 = 0;
+    }
+    menu = static_cast<cFE3DMenu*>(getItem(items, 4));
+    switch (menu->Unknown140->ID) {
+    case 16:
+        options->Unknown16B0 = 2;
+        break;
+    case 17:
+        options->Unknown16B0 = 3;
+        break;
+    case 18:
+        options->Unknown16B0 = 4;
+        break;
+    case 19:
+        options->Unknown16B0 = 5;
+        break;
+    case 20:
+        options->Unknown16B0 = 6;
+        break;
+    }
+    D_00337C58->func_0017B980(static_cast<cFE3DProgressBar*>(getItem(items, 5))->Unknown160);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029FB40__17cFE3DStateOptions);
 #ifdef SKIP_ASM
@@ -263,7 +335,24 @@ INCLUDE_ASM("fe/fe3dstates_options", func_002A53D0);
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A7FD8);
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A8380);
+INCLUDE_ASM("fe/fe3dstates_options", func_002A8380__17cFE3DStateOptions);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_002A8380()
+{
+    cFE3DMenu* menu = Unknown80[4].Unknown0;
+    cFE3DScrollingText* text = new ("f3crdts", 0)
+        cFE3DScrollingText(this, menu, reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60));
+    text->func_002B2710(0x85F);
+    text->func_002B2700(0xBAA);
+    text->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    text->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    text->unknownSlot38(t4Vector(0.0f, 300.0f, 0.0f, 0.0f));
+    menu->unknownSlot40(text);
+    menu->unknownSlot39();
+    menu->Unknown110[2] = -1;
+    Unknown80[4].Unknown4->unknownSlot3(0);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A8520);
 
@@ -379,15 +468,151 @@ void cFE3DStateOptions::func_002A9488()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A9720);
+INCLUDE_ASM("fe/fe3dstates_options", func_002A9720__17cFE3DStateOptionsP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_002A9720(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    tFE3DSceneUnknownA4* object = D_00337C58->Unknown734->UnknownA4;
+    switch (next->ID) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+        break;
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+        object->unknownSlot38(next->func_002ABEC0());
+        object->unknownSlot9(0x10);
+        break;
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+        object->unknownSlot40(next->func_002ABEC0());
+        func_0029EF50();
+        object->unknownSlot9(0x11);
+        break;
+    case 18:
+    case 19:
+        object->unknownSlot54(next->ID == 0x12);
+        object->unknownSlot9(0x17);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A9848);
+INCLUDE_ASM("fe/fe3dstates_options", func_002A9848__17cFE3DStateOptionsP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_002A9848(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    switch (next->ID) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        break;
+    case 5:
+        if (reinterpret_cast<cFE3DWidget*>(next->Unknown0F0)->ID == 0) {
+            D_00337C58->Unknown734->Unknown74[0]->func_0026D1C0(1);
+            D_00337C58->Unknown734->Unknown74[0]->func_0026D1C8();
+            D_00337C58->Unknown734->Unknown74[0]->func_0026D1C0(0);
+        } else {
+            D_00337C58->Unknown734->Unknown74[1]->func_0026D1C0(1);
+            D_00337C58->Unknown734->Unknown74[1]->func_0026D1C8();
+            D_00337C58->Unknown734->Unknown74[1]->func_0026D1C0(0);
+        }
+        break;
+    case 6:
+        UnknownC0[0]->unknownSlot4(1);
+        UnknownC0[1]->unknownSlot4(0);
+        break;
+    case 7:
+        UnknownC0[0]->unknownSlot4(0);
+        UnknownC0[1]->unknownSlot4(1);
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A99A0);
+INCLUDE_ASM("fe/fe3dstates_options", func_002A99A0__17cFE3DStateOptionsP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+// 95.3%, see doc/problematic_functions.md
+void cFE3DStateOptions::func_002A99A0(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    switch (next->ID) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+        break;
+    case 7:
+        D_0032B390.Options.Unknown1678 = 1;
+        break;
+    case 8:
+        D_0032B390.Options.Unknown1678 = 0;
+        break;
+    case 9: {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        D_0032B390.Options.Unknown167C = 0;
+        graphics->SetTVDisplayFormat(GM_FULLSCREEN);
+        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+        break;
+    }
+    case 10: {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        D_0032B390.Options.Unknown167C = 1;
+        graphics->SetTVDisplayFormat(GM_WIDESCREEN);
+        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+        break;
+    }
+    case 11: {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        D_0032B390.Options.Unknown167C = 2;
+        graphics->SetTVDisplayFormat(GM_ANIMORPHIC);
+        graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
+        break;
+    }
+    case 12:
+        D_0032B390.Options.Unknown169C = 1;
+        break;
+    case 13:
+        D_0032B390.Options.Unknown169C = 0;
+        break;
+    case 14:
+        D_0032B390.Options.Unknown16B4 = 0;
+        break;
+    case 15:
+        D_0032B390.Options.Unknown16B4 = 1;
+        break;
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+        D_0032B390.Options.Unknown16B0 = next->ID - 14;
+        break;
+    }
+}
+#endif
 
-void func_002A9C50()
+INCLUDE_ASM("fe/fe3dstates_options", func_002A9C50__17cFE3DStateOptionsP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+void cFE3DStateOptions::func_002A9C50(cFE3DWidget* previous, cFE3DWidget* next)
 {
 }
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002764A0__17cFE3DStateOptions);
 #ifdef SKIP_ASM
@@ -412,7 +637,73 @@ cFE3DState* cFE3DStateOptions::func_002764A0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002A9D38);
+INCLUDE_ASM("fe/fe3dstates_options", func_002758C0__17cFE3DStateOptionsP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+// 98.0%, see doc/problematic_functions.md
+void cFE3DStateOptions::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
+{
+    cFE3DState::func_002758C0(previous, next);
+    if (previous && previous->unknownSlot22() && static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114) {
+        if (static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114->unknownSlot17()) {
+            cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114);
+            setMenuArrows(menu, 0, 0);
+            Unknown80[4].Unknown8->unknownSlot4(0);
+            UnknownBC->unknownSlot4(0);
+        } else if (static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114->unknownSlot23()) {
+            cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114);
+            setBarArrows(bar, 0, 0);
+            Unknown80[4].Unknown8->unknownSlot4(0);
+            UnknownBC->unknownSlot4(0);
+        }
+    }
+    if (next && next->unknownSlot22() && static_cast<cFE3DStateOptionsItem*>(next)->Unknown114) {
+        if (static_cast<cFE3DStateOptionsItem*>(next)->Unknown114->unknownSlot17()) {
+            cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(next)->Unknown114);
+            setMenuArrows(menu, Unknown80[4].Unknown8, UnknownBC);
+            menu->func_0026D8C8();
+        } else if (static_cast<cFE3DStateOptionsItem*>(next)->Unknown114->unknownSlot23()) {
+            cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(next)->Unknown114);
+            setBarArrows(bar, Unknown80[4].Unknown8, UnknownBC);
+            bar->func_002AE3C0();
+        }
+    }
+    func_002AA998(next);
+    if (next->ID == 0xABCD1234) {
+        static_cast<cFE3DWidget*>(func_00271848(2))->unknownSlot31(1);
+    } else {
+        if (Unknown78 == -1 || Unknown78 == 3) {
+            static_cast<cFE3DWidget*>(func_00271848(2))->unknownSlot31(1);
+        } else {
+            static_cast<cFE3DWidget*>(func_00271848(2))->unknownSlot31(0);
+        }
+        if (Unknown78 == -1) {
+            return;
+        }
+        if (!previous || next->unknownSlot22()) {
+            if (Unknown78 == 1) {
+                func_002A9350(next);
+            }
+            return;
+        }
+        switch (Unknown78) {
+        case 0:
+            func_002A9720(previous, next);
+            break;
+        case 1:
+            func_002A9848(previous, next);
+            break;
+        case 2:
+            func_002A99A0(previous, next);
+            break;
+        case 3:
+            func_002A9C50(previous, next);
+            break;
+        case 4:
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002763B0__17cFE3DStateOptionsPCi);
 #ifdef SKIP_ASM
@@ -453,9 +744,139 @@ void cFE3DStateOptions::func_002763B0(const int* message)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_options", func_002AA1F8);
+INCLUDE_ASM("fe/fe3dstates_options", func_002759A0__17cFE3DStateOptionsP11cFE3DWidget);
+#ifdef SKIP_ASM
+// 96.9%, see doc/problematic_functions.md
+void cFE3DStateOptions::func_002759A0(cFE3DWidget* widget)
+{
+    if (Unknown78 == -1) {
+        Unknown78 = widget->ID;
+        cFE3DMenu* menu = Unknown80[Unknown78].Unknown0;
+        func_00275468(menu);
+        switch (Unknown78) {
+        case 0:
+            func_002627B0(&D_00337C58->Unknown734->Unknown70);
+            func_0029E988();
+            break;
+        case 1: {
+            func_00262670(&D_00337C58->Unknown734->Unknown70);
+            func_0029EBC0();
+            cListNode* selection = menu->Unknown140;
+            if (selection->ID == 0xABCD1234) {
+                selection = menu->List.getByID(2);
+            }
+            func_002A9350(selection);
+            break;
+        }
+        case 2:
+            func_002626F0(&D_00337C58->Unknown734->Unknown70);
+            func_0029ED50();
+            break;
+        case 4:
+            Unknown80[4].Unknown4->unknownSlot3(1);
+            func_002626B0(&D_00337C58->Unknown734->Unknown70);
+            static_cast<cFE3DWidget*>(func_00271848(2))->unknownSlot31(0);
+            break;
+        case 3:
+            func_00262770(&D_00337C58->Unknown734->Unknown70);
+            break;
+        }
+        Unknown3C->unknownSlot4(0);
+        Unknown80[Unknown78].Unknown4->unknownSlot4(1);
+    } else if (Unknown78 == 3) {
+        func_002749F0();
+        func_00274BE0();
+    } else if (widget->ID == 0xABCD1234) {
+        switch (Unknown78) {
+        case 0:
+            func_0029F178();
+            break;
+        case 1:
+            func_0029F508();
+            break;
+        case 2:
+            func_0029F720();
+            break;
+        case 4:
+            return;
+        }
+        if (widget != func_002763D8()) {
+            if (reinterpret_cast<cFE3DWidget*>(widget->Unknown0F0) && reinterpret_cast<cFE3DWidget*>(widget->Unknown0F0)->unknownSlot17()) {
+                cFE3DMenu* menu = reinterpret_cast<cFE3DMenu*>(widget->Unknown0F0);
+                menu->Unknown148 = 0;
+                menu->Unknown14C = 0;
+                Unknown80[4].Unknown8->unknownSlot4(0);
+                UnknownBC->unknownSlot4(0);
+            } else if (widget->unknownSlot22() && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown110->unknownSlot23()) {
+                cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(widget)->Unknown110);
+                bar->Unknown188 = 0;
+                bar->Unknown18C = 0;
+                Unknown80[4].Unknown8->unknownSlot4(0);
+                UnknownBC->unknownSlot4(0);
+            }
+        }
+        if (Unknown78 != -1) {
+            func_002763D8()->unknownSlot4(1);
+            Unknown80[Unknown78].Unknown4->unknownSlot4(0);
+        }
+        Unknown78 = -1;
+        func_00275468(func_002763D8());
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_00275888__17cFE3DStateOptionsP11cFE3DWidget);
+#ifdef SKIP_ASM
+// 95.7%, see doc/problematic_functions.md
+void cFE3DStateOptions::func_00275888(cFE3DWidget* widget)
+{
+    switch (Unknown78) {
+    case -1:
+        cFE3DState::func_00275888(widget);
+        return;
+    case 0:
+        func_0029EA90();
+        func_0029F178();
+        break;
+    case 1:
+        func_0029EC70();
+        func_0029F508();
+        break;
+    case 2:
+        func_0029EE30();
+        func_0029F720();
+        break;
+    case 4:
+        Unknown80[4].Unknown4->unknownSlot3(0);
+        static_cast<cFE3DWidget*>(func_00271848(2))->unknownSlot31(0);
+        break;
+    case 3:
+        break;
+    }
+    if (widget != func_002763D8()) {
+        if (reinterpret_cast<cFE3DWidget*>(widget->Unknown0F0) && reinterpret_cast<cFE3DWidget*>(widget->Unknown0F0)->unknownSlot17()) {
+            cFE3DMenu* menu = reinterpret_cast<cFE3DMenu*>(widget->Unknown0F0);
+            menu->Unknown148 = 0;
+            menu->Unknown14C = 0;
+            Unknown80[4].Unknown8->unknownSlot4(0);
+            UnknownBC->unknownSlot4(0);
+        } else if (widget->unknownSlot22() && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown114 && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown114->unknownSlot23()) {
+            cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(widget)->Unknown114);
+            bar->Unknown188 = 0;
+            bar->Unknown18C = 0;
+            Unknown80[4].Unknown8->unknownSlot4(0);
+            UnknownBC->unknownSlot4(0);
+        }
+    }
+    if (Unknown78 != -1) {
+        func_002763D8()->unknownSlot4(1);
+        Unknown80[Unknown78].Unknown4->unknownSlot4(0);
+        D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x24);
+    }
+    Unknown78 = -1;
+    func_00275468(func_002763D8());
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_00274F18__17cFE3DStateOptions);
 #ifdef SKIP_ASM
