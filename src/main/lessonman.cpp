@@ -275,6 +275,17 @@ void cLessonMan::func_0014D7D0()
 #endif
 
 INCLUDE_ASM("main/lessonman", func_0014D898__10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonMan::func_0014D898()
+{
+    cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->Unknown8C[0];
+    tRiderRecord3C* first = D_00337FB8.func_00197EF0();
+    tRiderRecord40* second = D_00337FB8.func_00197EF8(0);
+    player->Unknown0->func_00118068(first, second);
+    player->Unknown0->func_00116AB8();
+    player->Unknown0->func_0011AFE8();
+}
+#endif
 
 void func_0014D928()
 {

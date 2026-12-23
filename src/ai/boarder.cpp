@@ -8,7 +8,7 @@
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
 extern int D_00333098[][3][60];
 unsigned int func_0023D4D8();
-bool func_00196858(int arg, float value);
+bool func_00196858(tRiderRecord40* arg, float value);
 void* func_00260CB8(cAIUnknownRefMan* man, unsigned short first, unsigned short second, unsigned short third);
 // Unnamed functions of the rider's controls and handlers: they write and read what they keep at the address
 // they are given to a replay frame.
@@ -111,25 +111,6 @@ void func_00105AF8(void* object, cBxReplayFrame* frame);
 void func_00108078(void* object, cBxReplayFrame* frame);
 void func_00102DE8(void* object, cBxReplayFrame* frame);
 void func_00106D00(void* object, cBxReplayFrame* frame);
-
-// The record the unnamed global D_00337FB8 hands out (unnamed).
-class tAIUnknown337FB8Record {
-public:
-    /* 0x00 */ char Unknown00[0x38];
-    /* 0x38 */ float Unknown38;
-};
-class cAIUnknown337FB8 {
-public:
-    tAIUnknown337FB8Record* func_00197EF0();
-    int func_00198688(int record);
-    int func_001986D8(int record);
-
-    /* 0x00 */ char Unknown00[4];
-    /* 0x04 */ int Unknown04; // the address of the table of 0x40-byte records
-    /* 0x08 */ char Unknown08[4];
-    /* 0x0C */ int Unknown0C; // the address of the table of 0x3C-byte records
-};
-extern cAIUnknown337FB8 D_00337FB8;
 
 INCLUDE_ASM("ai/boarder", __8cBoarder);
 
@@ -263,7 +244,6 @@ void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("ai/boarder", readFromReplayFrame__15cBoarderHandlerP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// 96.3%, see doc/problematic_functions.md
 void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
 {
     cBoarderState& state = *Boarder;
@@ -292,15 +272,15 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
     func_00106D00(Unknown810, data);
     short index[2];
     data->read(reinterpret_cast<char*>(index), 4);
-    Boarder->Unknown57A0 = D_00337FB8.Unknown0C + index[0] * 0x3C;
-    Boarder->Unknown57A4 = D_00337FB8.Unknown04 + (index[1] << 6);
+    Boarder->Unknown57A0 = &D_00337FB8.Unknown0C[index[0]];
+    Boarder->Unknown57A4 = &D_00337FB8.Unknown04[index[1]];
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00118068__8cBoarderii);
+INCLUDE_ASM("ai/boarder", func_00118068__8cBoarderP14tRiderRecord3CP14tRiderRecord40);
 #ifdef SKIP_ASM
 // 88.6%, see doc/problematic_functions.md
-void cBoarder::func_00118068(int first, int second)
+void cBoarder::func_00118068(tRiderRecord3C* first, tRiderRecord40* second)
 {
     Unknown3A4 = -1;
     Unknown57A0 = first;
