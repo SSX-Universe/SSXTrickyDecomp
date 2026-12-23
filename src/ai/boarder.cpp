@@ -10,6 +10,14 @@
 #include "ai/aiworld.h"
 #include "path/pathsys.h"
 #include "main/lessonman.h"
+#ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+static tRGB BoarderMagenta = tRGB(1.0f, 0.0f, 1.0f); // descriptive names; nothing in the file uses these four
+static tRGB BoarderPurple = tRGB(0.5f, 0.0f, 0.5f);
+static tRGB BoarderBlue = tRGB(0.0f, 0.0f, 1.0f);
+static tRGB BoarderNavy = tRGB(0.0f, 0.0f, 0.5f);
+#include "ui/overlaydefaults.h"
+#endif
 
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
 extern int D_00333098[][3][60];
@@ -1261,7 +1269,26 @@ float cBoarder::func_0011D7B0()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011D830);
+INCLUDE_ASM("ai/boarder", func_0011D830__8cBoarderRC17tAIUnknownWipeOut);
+#ifdef SKIP_ASM
+// Starts a wipe-out: the unbanked trick points are lost.
+void cBoarder::func_0011D830(const tAIUnknownWipeOut& wipeOut)
+{
+    cAIUnknown5820* tricks = &Unknown5820;
+    float value = tricks->func_00155410();
+    if (value > 0.0f && Unknown24 > 0.0f && !func_0011F430()) {
+        Unknown1C = Unknown1C < 0.66599226f ? Unknown1C : 0.66599226f;
+        Unknown24 = 0.0f;
+    }
+    D_00343050->Wipeout(this, value);
+    Unknown5AE0->cWipeoutMotionState::WipeOut = wipeOut;
+    func_0011F608(0x13);
+    func_0011F610(5);
+    func_00122D90(2);
+    func_00122D80(~wipeOut.Velocity);
+    tricks->Unknown44 = -1;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011D998__8cBoarder);
 #ifdef SKIP_ASM
@@ -1762,7 +1789,7 @@ bool cBoarder::func_0011F488()
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011F4E8);
+INCLUDE_ASM("ai/boarder", _GLOBAL_$I$__8cBoarder);
 
 INCLUDE_ASM("ai/boarder", func_0011F608__8cBoarderi);
 #ifdef SKIP_ASM

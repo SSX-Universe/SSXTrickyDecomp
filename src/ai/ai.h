@@ -12,6 +12,7 @@
 class cDebugMenu;
 class cPS2GraphicsMan;
 union tComputerInput;
+struct tAIUnknownWipeOut;
 
 // The AI manager and its state handlers. Only what decompiled code uses is declared; the members and layouts
 // are Tricky's (older than SSX 3's: states 1-11, the node header of a cBxObjNode in front).
@@ -699,6 +700,7 @@ public:
     float func_001170D0();
     void func_0011F050(cBoarder* other);
     t4Vector func_00122D98(const t4Vector& vector);
+    void func_0011D830(const tAIUnknownWipeOut& wipeOut);
     int func_0011F2A0();
     void func_00116A18(int flag);
     void func_00119BE0(float first, float second);

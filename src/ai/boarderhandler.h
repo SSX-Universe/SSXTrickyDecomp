@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "ai/ai.h"
+struct tRGB;
 
 class cAIUnknown3E0;
 class cUnknown1C8C38;
@@ -50,12 +51,21 @@ public:
     /* 0x08 */ char Unknown08[8];
 };
 
+// How a wipe-out starts (unnamed).
+struct tAIUnknownWipeOut {
+    /* 0x00 */ t4Vector Unknown00;
+    /* 0x10 */ t4Vector Unknown10;
+    /* 0x20 */ t4Vector Velocity;
+    /* 0x30 */ float Unknown30;
+};
+
 class cWipeoutMotionState {
 public:
     /* 0x00 */ int StateSize;
     /* 0x04 */ int StateMarker;
     /* 0x08 */ float Unknown08; // over 0.1 the slide sound is silent
-    /* 0x0C */ char Unknown0C[0x54];
+    /* 0x0C */ char Unknown0C[0x14];
+    /* 0x20 */ tAIUnknownWipeOut WipeOut;
 };
 
 class cWipeOutRecoverMotionState {
@@ -146,14 +156,6 @@ public:
     /* 0x08 */ char Unknown08[0x68];
 };
 
-// Descriptive name: a colour of the rider's effects, the static objects at 0x3BC220-0x3BC250.
-struct tBoarderColour {
-    /* 0x0 */ float R;
-    /* 0x4 */ float G;
-    /* 0x8 */ float B;
-};
-
-// Descriptive name: four floats, an unaligned vector or a colour with alpha first.
 struct tBoarderRenderVector {
     tBoarderRenderVector() {}
     tBoarderRenderVector(float x, float y, float z, float w)
@@ -164,13 +166,7 @@ struct tBoarderRenderVector {
         Values[3] = w;
     }
     // A colour, alpha first.
-    tBoarderRenderVector(float alpha, const tBoarderColour& colour)
-    {
-        Values[0] = alpha;
-        Values[1] = colour.R;
-        Values[2] = colour.G;
-        Values[3] = colour.B;
-    }
+    inline tBoarderRenderVector(float alpha, const tRGB& colour);
     tBoarderRenderVector& operator+=(const tBoarderRenderVector& v)
     {
         Values[0] += v.Values[0];

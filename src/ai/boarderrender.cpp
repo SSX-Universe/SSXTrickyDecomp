@@ -163,10 +163,17 @@ public:
     /* 0x050 */ tAIUnknown3E8Entry Unknown050[2];
 };
 
-extern const tBoarderColour D_003BC220;
-extern const tBoarderColour D_003BC230;
-extern const tBoarderColour D_003BC240;
-extern const tBoarderColour D_003BC250;
+#include "ui/overlaycolours.h"
+static tRGB VisualAngerColour = tRGB(0.8f, 0.8f, 0.9f); // descriptive name
+
+// Here because ai.h's includers can't all see tRGB: util/menu.h has a struct of the same name.
+inline tBoarderRenderVector::tBoarderRenderVector(float alpha, const tRGB& colour)
+{
+    Values[0] = alpha;
+    Values[1] = colour.R;
+    Values[2] = colour.G;
+    Values[3] = colour.B;
+}
 #endif
 
 INCLUDE_ASM("ai/boarderrender", func_00132648__21cAIUnknown3E0Part8020P8cBoarder);
@@ -305,7 +312,7 @@ INCLUDE_ASM("ai/boarderrender", __14cBoarderRenderi);
 // 98.6%, see doc/problematic_functions.md
 cBoarderRender::cBoarderRender()
 {
-    Unknown200.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC220);
+    Unknown200.Unknown1C8 = tBoarderRenderVector(0.0f, VisualAngerColour);
     Unknown3E0 = new ("BoardSpray", 0) cAIUnknown3E0;
     Unknown008 = new ("BoaderShadow", 0) cUnknown1C8C38;
     Unknown3E4 = new ("PlayerIndicator", 0) cAIUnknown3E4;
@@ -378,13 +385,13 @@ void cBoarderRender::func_00136148()
     if (D_00337C58->Unknown730->Unknown1C->Tick % 3 == 0) {
         if (Unknown130 > 0.0f || Unknown134 > 0.0f) {
             if (Unknown134 > 0.0f) {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC250);
+                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayRed);
             } else if (Unknown130 > 0.66599226f) {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC250);
+                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayRed);
             } else if (Unknown130 > 0.333629936f) {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC240);
+                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayOrange);
             } else {
-                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC230);
+                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, OverlayYellow);
             }
             func_00136C48(Unknown020.next());
             Unknown020.add();
@@ -503,7 +510,7 @@ void func_00136EA0(cBoarderHandler* object)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", func_00136EE0);
+INCLUDE_ASM("ai/boarderrender", _GLOBAL_$I$__13cAIUnknown3E4);
 
 INCLUDE_ASM("ai/boarderrender", _$_13cAIUnknown3E0);
 
