@@ -281,3 +281,9 @@ INCLUDE_ASM("_Unknown/tu_00170470", _$_7CamPath);
 INCLUDE_ASM("_Unknown/tu_00170470", func_001713E0);
 
 INCLUDE_ASM("_Unknown/tu_00170470", func_001713E8);
+
+INCLUDE_ASM("_Unknown/tu_00170470", func_00171410);
+
+INCLUDE_ASM("_Unknown/tu_00170470", func_00171450);
+
+INCLUDE_ASM("_Unknown/tu_00170470", func_00171480);
