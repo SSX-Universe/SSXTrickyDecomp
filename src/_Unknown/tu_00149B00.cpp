@@ -102,7 +102,7 @@ INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E30__11cRollerNode);
 #ifdef SKIP_ASM
 float cRollerNode::func_00149E30()
 {
-    return StateUnknown10;
+    return Elast;
 }
 #endif
 
@@ -110,7 +110,7 @@ INCLUDE_ASM("_Unknown/tu_00149B00", func_00149E38__11cRollerNode);
 #ifdef SKIP_ASM
 float cRollerNode::func_00149E38()
 {
-    return StateUnknown0C;
+    return Mass;
 }
 #endif
 

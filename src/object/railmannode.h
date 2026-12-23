@@ -524,8 +524,8 @@ public:
     /* 0x00 */ int StateSize; // 0x90 when written
     /* 0x04 */ int StateMarker; // 0xDEADBF05 when written
     /* 0x08 */ float StateUnknown08;
-    /* 0x0C */ float StateUnknown0C;   // the mass (PSP name mMass)
-    /* 0x10 */ float StateUnknown10;   // the elasticity (PSP name mElast)
+    /* 0x0C */ float Mass;             // PSP name
+    /* 0x10 */ float Elast;            // PSP name
     /* 0x14 */ float ViscousDrag;      // PSP name
     /* 0x18 */ float ContactElastic;   // PSP name
     /* 0x1C */ float ContactFriction;  // PSP name

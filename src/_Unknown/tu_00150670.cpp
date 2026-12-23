@@ -5,12 +5,6 @@
 #include "input/padcache.h"
 #include "object/broadphasebox.h"
 #include "replay/replay.h"
-
-// SSX 3's name: clamps x to [lo, hi].
-static inline float bracket(float lo, float x, float hi)
-{
-    return x < lo ? lo : hi < x ? hi : x;
-}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00150670", __14cBroadPhaseBox);

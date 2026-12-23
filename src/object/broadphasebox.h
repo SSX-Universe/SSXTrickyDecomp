@@ -28,7 +28,7 @@ public:
     int func_00110838(cBroadPhaseBox* box); // 1 if the box is the second one
     int getIndex(cBroadPhaseBox* box) { return Boxes[1] == box; }
     // The box that isn't this one.
-    cBroadPhaseBox* getOther(cBroadPhaseBox* box) { return Boxes[Boxes[1] != box ? 1 : 0]; }
+    cBroadPhaseBox* getOther(cBroadPhaseBox* box) { return Boxes[!getIndex(box)]; }
 
     /* 0x00 */ cBroadPhaseBox* Boxes[2];
     /* 0x08 */ cBroadPhasePair* Next[2]; // the next pair in each box's list
@@ -45,6 +45,7 @@ public:
     void func_00150740(cBroadPhasePair* pair); // takes a pair out of its list
     // Points the six edges at the instance's bounding box min and max.
     void func_00150818(const t3vect* min, const t3vect* max);
+    void func_00123098(t4vect* box); // in ai/boarder
     void func_00150848(); // sorts its pairs by the sort index of the other box's node
 
     void setOwner(cBxSortObjNode* node) { Owner = node; }

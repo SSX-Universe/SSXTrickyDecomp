@@ -63,12 +63,11 @@ void cRollerNode::updateMOI()
 
 INCLUDE_ASM("object/railmannode", func_0013E6A0__11cRollerNode);
 #ifdef SKIP_ASM
-// 94.2%, see doc/problematic_functions.md
 // The pose of the instance: the body's, moved back by the offset of its centre (SSX 3's getBodyPose).
 tPose cRollerNode::func_0013E6A0()
 {
     tPose pose = Pose;
-    func_001108D0(pose.P, -pose.Q.xform(StateUnknown70));
+    func_001108D0(pose.P, -Pose.Q.xform(StateUnknown70));
     return pose;
 }
 #endif
@@ -232,7 +231,7 @@ void cRollerNode::func_0013F448(cBoarder* rider)
 
 INCLUDE_ASM("object/railmannode", func_0013F5C8__11cRollerNodeP11cRollerNode);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
+// 98.9%, see doc/problematic_functions.md
 // Bounces off another roller node with half of both nodes' elasticity, and sets the other one off.
 void cRollerNode::func_0013F5C8(cRollerNode* other)
 {
@@ -1154,7 +1153,6 @@ cUVScrollNode::cUVScrollNode(const int bucket, cBxReplayFrame* data) : cControll
 
 INCLUDE_ASM("object/railmannode", _$_13cUVScrollNode);
 #ifdef SKIP_ASM
-// 67.8%, see doc/problematic_functions.md
 cUVScrollNode::~cUVScrollNode()
 {
     if (Unknown68 >= 0) {

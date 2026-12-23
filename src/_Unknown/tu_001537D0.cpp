@@ -37,7 +37,7 @@ void cRigidBody::updateImplicit()
 
 INCLUDE_ASM("_Unknown/tu_001537D0", stepMotion__10cRigidBodyfRC8t4VectorT2);
 #ifdef SKIP_ASM
-// 96.2%, see doc/problematic_functions.md
+// 99.3%, see doc/problematic_functions.md
 // Moves the body on by dt: position and rotation by the velocities, the momenta by the force and torque (SSX 3's).
 void cRigidBody::stepMotion(float dt, const t4Vector& force, const t4Vector& torque)
 {

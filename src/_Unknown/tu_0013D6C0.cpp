@@ -11,7 +11,7 @@ INCLUDE_ASM("_Unknown/tu_0013D6C0", __11cRollerNodeiP15tInstanceRecordP8cBoarder
 // Turns an instance into a loose roller: takes a copy of its collision tree, sets up the rigid body about the tree's
 // centre of mass, and sends it off with the velocity asked for or, without one, with the rider's hit (SSX 3's
 // cRollerModifier constructor).
-// 98%, see doc/problematic_functions.md
+// 97.8%, see doc/problematic_functions.md
 cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* collide,
                          const tScriptPose* end, tMakeRollerData* data)
     : cControllerNode(bucket, 0, inst)
@@ -25,9 +25,9 @@ cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* ride
         hasVelocity = 1;
         Unknown150 = *D_00346488.func_00260CA0(inst)->Trees;
     }
-    StateUnknown0C = data->Mass;
-    StateUnknown10 = data->Elast;
-    setM(StateUnknown0C);
+    Mass = data->Mass;
+    Elast = data->Elast;
+    setM(Mass);
     StateUnknown70 = t4Vector(Unknown150.GetCenterOfMass(), 0.0f);
     InvBodyMOI = Unknown150.GetInvMomentOfInertia();
     InvBodyMOI *= 0.075f;
@@ -54,7 +54,7 @@ cRollerNode::cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* ride
         Collision(collide, end);
     }
     Unknown2C0.setOwner(this);
-    reinterpret_cast<cAIUnknown700&>(Unknown2C0).func_00123098(reinterpret_cast<t4vect*>(&Unknown2A0));
+    Unknown2C0.func_00123098(reinterpret_cast<t4vect*>(&Unknown2A0));
     D_00337C58->Unknown730->Unknown30->func_0014FA70(&Unknown2C0);
 }
 #endif
@@ -82,7 +82,7 @@ void cRollerNode::Collision(const tCollideInfo* info, const tScriptPose* interse
 {
     HitFrequency = 0.0f;
     StateUnknown30 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
-    float addZ = 5000.0f / StateUnknown0C + 100.0f;
+    float addZ = 5000.0f / Mass + 100.0f;
     if (addZ > 600.0f) {
         addZ = 600.0f;
     }

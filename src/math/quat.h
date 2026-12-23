@@ -35,7 +35,7 @@ struct tquat {
     tquat deriv(const t4Vector& angVel) const
     {
         tquat r;
-        r.W = (-angVel.Vector.X * X - angVel.Vector.Y * Y - angVel.Vector.Z * Z) * 0.5f;
+        r.W = (X * -angVel.Vector.X - angVel.Vector.Y * Y - angVel.Vector.Z * Z) * 0.5f;
         r.X = (angVel.Vector.X * W + angVel.Vector.Y * Z - angVel.Vector.Z * Y) * 0.5f;
         r.Y = (angVel.Vector.Y * W + angVel.Vector.Z * X - angVel.Vector.X * Z) * 0.5f;
         r.Z = (angVel.Vector.Z * W + angVel.Vector.X * Y - angVel.Vector.Y * X) * 0.5f;
