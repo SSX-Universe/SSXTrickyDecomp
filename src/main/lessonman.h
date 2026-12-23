@@ -39,7 +39,10 @@ public:
     virtual void unknownSlot6(const tLessonPose& pose);
     virtual void unknownSlot7(const tLessonPose& pose);
 
-    /* 0x00 */ char Unknown00[0x2C];
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int ConsumedButtons;
+    /* 0x10 */ int Buttons;
+    /* 0x14 */ char Unknown14[0x18];
     /* 0x2C */ int Unknown2C;
     /* 0x30 */ char Unknown30[8];
     /* 0x38 */ // vtable pointer
@@ -212,6 +215,7 @@ public:
     virtual void func_0014EBF0();
 
     void func_0014B5A8();
+    int func_0014D6E0();
     void func_0014D7D0();
     void func_0014D898();
     void func_0014DAA8();

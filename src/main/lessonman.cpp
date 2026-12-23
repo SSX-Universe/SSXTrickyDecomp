@@ -225,7 +225,30 @@ INCLUDE_ASM("main/lessonman", func_0014D320);
 
 INCLUDE_ASM("main/lessonman", func_0014D5E0);
 
-INCLUDE_ASM("main/lessonman", func_0014D6E0);
+INCLUDE_ASM("main/lessonman", func_0014D6E0__10cLessonMan);
+#ifdef SKIP_ASM
+int cLessonMan::func_0014D6E0()
+{
+    int state = UnknownB0;
+    cLessonRiderControl* control = D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->Unknown0;
+    int pressed = control->Buttons & ~control->ConsumedButtons;
+    control->ConsumedButtons |= control->Buttons & pressed;
+    if (state == 2) {
+        if (pressed & 0x20001) {
+            if (Selected > 0) {
+                D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8648();
+                Selected--;
+            }
+        } else if (pressed & 0x40002) {
+            if (Selected < NumChoices - 1) {
+                D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8648();
+                Selected++;
+            }
+        }
+    }
+    return pressed;
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014D7D0__10cLessonMan);
 #ifdef SKIP_ASM
@@ -502,7 +525,26 @@ void cLessonPracticeEndHandler::OnGainState(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014E900);
+INCLUDE_ASM("main/lessonman", OnUpdate__25cLessonPracticeEndHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonPracticeEndHandler::OnUpdate(cLessonMan& man)
+{
+    if (man.func_0014D6E0() & 0x800) {
+        if (man.Selected == 0) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            man.func_0014D7D0();
+            man.UnknownB0 = 1;
+            D_00337C58->Unknown730->Unknown1C->setAIState(AIS_RestartLesson);
+        } else if (man.Selected == 1) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            man.func_0014B638();
+        } else if (man.Selected == 2) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            D_00337C58->Unknown730->LessonMan->func_0014BAA8(kLessonStateBase);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", OnGainState__17cLessonEndHandlerR10cLessonMan);
 #ifdef SKIP_ASM
@@ -519,7 +561,26 @@ void cLessonEndHandler::OnGainState(cLessonMan& man)
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014EAC8);
+INCLUDE_ASM("main/lessonman", OnUpdate__17cLessonEndHandlerR10cLessonMan);
+#ifdef SKIP_ASM
+void cLessonEndHandler::OnUpdate(cLessonMan& man)
+{
+    if (man.func_0014D6E0() & 0x800) {
+        if (man.Selected == 0) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            man.func_0014D7D0();
+            man.UnknownB0 = 1;
+            D_00337C58->Unknown730->Unknown1C->setAIState(AIS_RestartLesson);
+        } else if (man.Selected == 1) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            man.func_0014B638();
+        } else if (man.Selected == 2) {
+            D_00337C58->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
+            D_00337C58->Unknown730->LessonMan->func_0014BAA8(kLessonStateBase);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("main/lessonman", func_0014EBE8__10cLessonMan);
 #ifdef SKIP_ASM
