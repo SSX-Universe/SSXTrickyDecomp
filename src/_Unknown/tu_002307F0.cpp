@@ -921,12 +921,12 @@ void cBXAudio::func_00232330()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002307F0", func_00232498__8cBXAudioP8cBoarderPC19tAudioUnknown232498i);
+INCLUDE_ASM("_Unknown/tu_002307F0", func_00232498__8cBXAudioP8cBoarderPC13tTrickNameDefi);
 #ifdef SKIP_ASM
 // Announces a trick, and describes it when Unknown6E00 is still 0. The original assigns lineB again at the end without
 // using it: the second name is never spoken, but its jump table is in the game.
 // 98.4%, see doc/problematic_functions.md
-void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, int points)
+void cBXAudio::func_00232498(cBoarder* rider, const tTrickNameDef* trick, int points)
 {
     if (!ReplayMode() && Unknown6E04 && rider->Unknown418 < 0) {
         int kind = 2;
@@ -944,7 +944,7 @@ void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, 
                 int mask20 = 0;
                 int lineA = -1;
                 int lineB = -1;
-                switch (trick->Unknown04_16) {
+                switch (trick->takeoff) {
                 case 0:
                     mask14 = 2;
                     break;
@@ -958,9 +958,9 @@ void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, 
                     mask14 = 1;
                     break;
                 }
-                if (trick->Unknown04_4 || trick->Unknown04_12 || trick->Unknown03_0 || trick->Unknown04_8 ||
-                    trick->Unknown00 || trick->Unknown01) {
-                    switch (trick->Unknown04_27) {
+                if (trick->railSpin || trick->rail || trick->spin || trick->flip ||
+                    trick->special || trick->grab) {
+                    switch (trick->orient) {
                     case 0:
                         break;
                     case 1:
@@ -970,7 +970,7 @@ void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, 
                         mask24 = 2;
                         break;
                     }
-                    switch (trick->Unknown04_12) {
+                    switch (trick->rail) {
                     case 0:
                         mask14 = 2;
                         break;
@@ -991,7 +991,7 @@ void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, 
                         mask24 |= 4;
                         break;
                     }
-                    switch (trick->Unknown03_0) {
+                    switch (trick->spin) {
                     case 0:
                         mask10 = 0x1;
                         break;
@@ -1026,7 +1026,7 @@ void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, 
                         mask10 = 0x400;
                         break;
                     }
-                    switch (trick->Unknown04_24) {
+                    switch (trick->reps) {
                     case 0:
                         mask20 = 1;
                         break;
@@ -1040,7 +1040,7 @@ void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, 
                         mask20 = 8;
                         break;
                     }
-                    switch (trick->Unknown04_8) {
+                    switch (trick->flip) {
                     case 0:
                         break;
                     case 1:
@@ -1056,7 +1056,7 @@ void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, 
                         mask1C = 2;
                         break;
                     }
-                    switch (trick->Unknown01) {
+                    switch (trick->grab) {
                     case 0:
                         break;
                     case 101:
@@ -1363,7 +1363,7 @@ void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, 
                         lineA = 0xB7;
                         break;
                     }
-                    switch (trick->Unknown00) {
+                    switch (trick->special) {
                     case 1:
                         lineB = 0x67;
                         break;
@@ -1498,11 +1498,11 @@ void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, 
                         lineB = -1;
                         break;
                     }
-                    if (trick->Unknown00 == 44) {
+                    if (trick->special == 44) {
                         lineB = 0x3D;
                     }
-                    if (trick->Unknown03_4) {
-                        switch (trick->Unknown03_4) {
+                    if (trick->postSpin) {
+                        switch (trick->postSpin) {
                         case 0:
                             mask10 = 0x1;
                             break;
@@ -1541,9 +1541,9 @@ void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, 
                     Unknown6E04 = func_0022E6A8(mask10, mask14, mask18, mask1C, mask20, lineA, lineB, mask24);
                     if (Unknown6E04) {
                         Unknown6E00++;
-                        if (trick->Unknown02) {
+                        if (trick->lateGrab) {
                             lineA = -1;
-                            switch (trick->Unknown02) {
+                            switch (trick->lateGrab) {
                             case 0:
                                 break;
                             case 101:
@@ -1851,7 +1851,7 @@ void cBXAudio::func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, 
                                 break;
                             }
                             if (lineA == -1) {
-                                switch (trick->Unknown02) {
+                                switch (trick->lateGrab) {
                                 case 1:
                                     lineB = 0x67;
                                     break;

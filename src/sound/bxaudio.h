@@ -1,6 +1,7 @@
 #ifndef SOUND_BXAUDIO_H
 #define SOUND_BXAUDIO_H
 
+#include "ai/trickname.h"
 #include "common.h"
 #include "sound/controller.h"
 #include "sound/bankmonitor.h"
@@ -31,24 +32,6 @@ struct tAudioUnknown50 {
     /* 0x44 */ int Unknown44; // the place in the program: its length once compiled
     /* 0x48 */ int Unknown48; // the stack's depth
     /* 0x4C */ int Unknown4C; // the value being worked on
-};
-
-// A trick, packed into two words.
-struct tAudioUnknown232498 {
-    /* 0x00 */ unsigned int Unknown00 : 8;
-    /* 0x01 */ unsigned int Unknown01 : 8;
-    /* 0x02 */ unsigned int Unknown02 : 8;
-    /* 0x03 */ unsigned int Unknown03_0 : 4;
-    unsigned int Unknown03_4 : 4;
-    /* 0x04 */ unsigned int Unknown04_0 : 4;
-    unsigned int Unknown04_4 : 4;
-    unsigned int Unknown04_8 : 4;
-    unsigned int Unknown04_12 : 4;
-    unsigned int Unknown04_16 : 4;
-    unsigned int Unknown04_20 : 4;
-    unsigned int Unknown04_24 : 3;
-    unsigned int Unknown04_27 : 3;
-    unsigned int Unknown04_30 : 2;
 };
 
 // The game's audio front end (RTTI: cBXAudio : cController). SSX 3's counterpart is cSSXAudio (src/sound/ssxAudio.cpp,
@@ -255,7 +238,7 @@ public:
     void func_00231FF8();
     void func_00232240(int seconds);
     void func_00232330();
-    void func_00232498(cBoarder* rider, const tAudioUnknown232498* trick, int points);
+    void func_00232498(cBoarder* rider, const tTrickNameDef* trick, int points);
     void func_00233740(cBoarder* rider);
     void func_00233BA0(cBoarder* rider, int previous, int current);
     void func_00234058();
