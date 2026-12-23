@@ -74,16 +74,6 @@ struct tDisplayMode {
     /* 0x90 */ int Unknown90;
 };
 
-// The graphics manager's interface. Tricky's has only 0x14 bytes before the derived class's members, the vtable
-// pointer sits at 0x10. Only what decompiled code uses is declared.
-class cGraphicsMan {
-public:
-    /* 0x00 */ char Unknown00[0x10];
-    // vtable pointer at 0x10
-    virtual ~cGraphicsMan();
-    static cPS2GraphicsMan* construct(); // makes the PS2 graphics manager
-};
-
 // The window of the current viewport in whole pixels.
 struct tViewportWindow {
     tViewportWindow(int x, int y, int w, int h)
@@ -330,6 +320,125 @@ enum eVifBufState {
 // The PS2 graphics manager (0x1DA0 bytes, tag "PS2GraphicsMan"). Only the members used by decompiled code are
 // declared. Names are SSX 3's (PSP names) for the members and methods that do the same job there; the virtuals are
 // in the order of the retail vtable (the slot is in the comment, the type-info entry not counted).
+// The graphics manager's interface, abstract but for a few functions (slots 1 to 98; the derived class describes them).
+// Tricky's has only 0x14 bytes before the derived class's members, the vtable pointer sits at 0x10.
+class cGraphicsMan {
+public:
+    /* 0x00 */ char Unknown00[0x10];
+    // vtable pointer at 0x10
+    virtual ~cGraphicsMan();
+    virtual void Init() = 0;
+    virtual void Purge() = 0;
+    virtual cBezierMan* func_001EA068() = 0;
+    virtual bool SetDisplayMode(int mode) = 0;
+    virtual int SetDisplayMode(int width, int height, int colourBits, int zBits) = 0;
+    virtual int GetDisplayMode(int width, int height, int colourBits, int zBits) = 0;
+    virtual int GetDisplayMode() = 0;
+    virtual const char* GetDisplayModeName(int mode) = 0;
+    virtual int GetNumDisplayModes() = 0;
+    virtual unsigned int GetScreenWidth() = 0;
+    virtual unsigned int GetScreenHeight() = 0;
+    virtual void SetScreenClearColour(const tRGB& colour) = 0;
+    virtual bool IsRenderReady() { return true; }
+    virtual bool IsRenderIdle() { return true; }
+    virtual void DrawFrame() = 0;
+    virtual void PushViewport() = 0;
+    virtual void PopViewport() = 0;
+    virtual void SetViewportWindow(float x, float y, float w, float h) = 0;
+    virtual void SetViewportWindow(const tViewportWindow& window) = 0;
+    virtual void SetViewportPerspective(float fov, float nearZ, float farZ) = 0;
+    virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ) = 0;
+    virtual void SetViewportZBias(float bias, const t4Vector& pos) = 0;
+    virtual tViewportWindow GetViewportWindow() = 0;
+    virtual float GetViewportFOV() = 0;
+    virtual void GetViewportPerspective(float& fov, float& nearZ, float& farZ) = 0;
+    virtual void PushView() = 0;
+    virtual void PopView() = 0;
+    virtual void SetView(float xAngle, float zAngle, float yAngle, const t4Vector& position) = 0;
+    virtual void SetView(const t4Matrix& view) = 0;
+    virtual const t4Matrix& GetView() = 0;
+    virtual void AppendView(const t4Matrix& view) = 0;
+    virtual void IdentityView() = 0;
+    virtual void TranslateView(const t4Vector& translation) = 0;
+    virtual void RotateView(float angle, const t4Vector& axis) = 0;
+    virtual void SetTVDisplayFormat(GMDisplayFormat format) = 0;
+    virtual void SetTVDisplayFormat(const tTVDisplayFormat& format) = 0;
+    virtual const tTVDisplayFormat& GetTVDisplayFormat() = 0;
+    virtual void func_001E1088(int value) = 0;
+    virtual void func_001E1090() = 0;
+    virtual void func_001E10B0() = 0;
+    virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType) = 0;
+    virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height, unsigned int
+                           mipLevels, int texelFormat, int clutFormat, const char* clut, eGMTexLockType lockType) =
+                           0;
+    virtual void SetNewTextureData(int textureId, const SHAPE* shape) = 0;
+    virtual void SetNewTextureData(int textureId, const char* data, const char* clut) = 0;
+    virtual int AddLockedFrameTexture(int width, int height, int texelFormat) = 0;
+    virtual bool LockFrameToTexture(int textureId, bool flag) = 0;
+    virtual bool RestoreFrameLock() = 0;
+    virtual void ShadowClearLockTexture(int textureId, const tARGB& colour) = 0;
+    virtual unsigned int GetTextureWidth(int textureId) = 0;
+    virtual unsigned int GetTextureHeight(int textureId) = 0;
+    virtual void func_001E9698() = 0;
+    virtual void func_001E9670() = 0;
+    virtual void func_001E9628() = 0;
+    virtual void func_001E9508(const tDrawStateSettings& settings) = 0;
+    virtual void func_001E94E8(int value) = 0;
+    virtual void func_001E9478(int value, int value2, float f) = 0;
+    virtual void func_001E9458(int value) = 0;
+    virtual unsigned char func_001E9448() = 0;
+    virtual void func_001E9418(int value) = 0;
+    virtual void func_001E93E8(int value, int value2) = 0;
+    virtual void SetTexture(int textureId, unsigned int context) = 0;
+    virtual void func_001E9338(int value, int selector) = 0;
+    virtual void func_001E91E8(int mode, int selector) = 0;
+    virtual unsigned char func_001EA008() = 0;
+    virtual unsigned char func_001E9FF8() = 0;
+    virtual void SetLightMats(const tLightMats& mats) = 0;
+    virtual void DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unknown) = 0;
+    virtual cGridMesh* CreateGridMesh(int width, int height, int flags) = 0;
+    virtual int DeleteGridMesh(cGridMesh* mesh) = 0;
+    virtual void RenderLineStrip(int numVertices, const tBxVertex* vertices, int unknown) = 0;
+    virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector&
+                            uv1, const tARGB& colour) = 0;
+    virtual void DrawString3D(cFont& font, float x, float y, const char* text, float scaleX, float scaleY, float
+                              scaleU, float scaleV, const tARGB& colour, float z) = 0;
+    virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* text, float scaleX, float scaleY,
+                              float scaleU, float scaleV, const tARGB& colour, float z) = 0;
+    virtual void RenderParticleEmitter(const tParticleEmitter& emitter) = 0;
+    virtual void RenderSnowBoxFlakes(const tSnowBoxData& data) = 0;
+    virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail) = 0;
+    virtual int GetOutCode(const t4Vector& pos) = 0;
+    virtual t4Vector GetScreenCoord(const t4Vector& pos) = 0;
+    virtual int func_001E1B10(const t4Vector& min, const t4Vector& max) = 0;
+    virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform) = 0;
+    virtual int func_001E1E68(const t4Vector& min, const t4Vector& max) = 0;
+    virtual int func_001EA300() { return 0; }
+    virtual int func_001EA2F8() { return 0; }
+    virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials, const t4Matrix&
+                             transform, const t4Matrix* animMats, const t4Matrix* animMats2, int flags) = 0;
+    virtual void func_001E2948(const tMeshQuadRecord* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs) = 0;
+    virtual void SetShinyBoarder(bool) {}
+    virtual void func_001E9068() = 0;
+    virtual void func_001E9038() = 0;
+    virtual void func_001E9008(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool
+                               flag) = 0;
+    virtual void func_001E8FD8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
+                               int index) = 0;
+    virtual void func_001DF478(const tCharModel* model) = 0;
+    virtual void func_001EA2E8() {}
+    virtual void func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
+                               const unsigned long* vector2) = 0;
+    virtual void func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour) = 0;
+    virtual void func_001EA2E0() {}
+    virtual void* func_001E9FF0() { return 0; }
+    virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,
+                                        int count, t4Matrix* out) = 0;
+    virtual void SetLensFXCallBack(void (*callback)(void* data), void* data) = 0;
+
+    static cPS2GraphicsMan* construct(); // makes the PS2 graphics manager
+};
+
 class cPS2GraphicsMan : public cGraphicsMan {
 public:
     virtual void Init();                                       // slot 1
@@ -418,8 +527,8 @@ public:
     virtual int func_001E1B10(const t4Vector& min, const t4Vector& max); // slot 79: clips a box under the current matrix
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 80 (PSP name; 1 = outside the view)
     virtual int func_001E1E68(const t4Vector& min, const t4Vector& max); // slot 81: clips a box under the guard band matrix
-    virtual void func_001EA300(); // slot 82 (signature unknown, declared to keep the vtable order)
-    virtual void func_001EA2F8(); // slot 83 (signature unknown, declared to keep the vtable order)
+    // slot 82 is the base class\'s
+    // slot 83 is the base class\'s
     // slot 84 (SSX 3's, same job: builds the net matrix when stale, clips the instance, queues its meshes; Tricky's has no
     // alpha argument. It takes the instance's model: the caller in object/railmannode passes (m_Model, materials, node,
     // node + 0x40, 0, 0)).
@@ -432,12 +541,12 @@ public:
     virtual void func_001E9008(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag); // slot 89: adds a patch to the patch manager
     virtual void func_001E8FD8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value, int index); // slot 90: queues an entry with the patch manager
     virtual void func_001DF478(const tCharModel* model); // slot 91: draws a rider's model
-    virtual void func_001EA2E8(); // slot 92 (signature unknown, declared to keep the vtable order)
+    // slot 92 is the base class\'s
     virtual void func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
                                const unsigned long* vector2); // slot 93: queues a matrix and two vectors for VU1
     // slot 94: draws a rider's shadow model in one colour (the part 1 only if flag is set; unknown is unused)
     virtual void func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour);
-    virtual void func_001EA2E0(); // slot 95 (signature unknown, declared to keep the vtable order)
+    // slot 95 is the base class\'s
     virtual void* func_001E9FF0();                             // slot 96
     // slot 97 (SSX 3's name): blends each entry of table from the bones' matrices, into out or BlendedMats
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,

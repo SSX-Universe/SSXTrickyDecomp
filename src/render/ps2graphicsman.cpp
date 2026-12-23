@@ -4111,54 +4111,18 @@ INCLUDE_ASM("render/ps2graphicsman", _$_12cPS2LightMan);
 
 INCLUDE_ASM("render/ps2graphicsman", __tf9cGridMesh);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA2D8__Fv);
-#ifdef SKIP_ASM
-int func_001EA2D8()
-{
-    return 0;
-}
-#endif
+INCLUDE_ASM("render/ps2graphicsman", func_001E9FF0__12cGraphicsMan);
 
-void func_001EA2E0()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", func_001EA2E0__12cGraphicsMan);
 
-void func_001EA2E8()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", func_001EA2E8__12cGraphicsMan);
 
-void func_001EA2F0()
-{
-}
+INCLUDE_ASM("render/ps2graphicsman", SetShinyBoarder__12cGraphicsManb);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA2F8__Fv);
-#ifdef SKIP_ASM
-int func_001EA2F8()
-{
-    return 0;
-}
-#endif
+INCLUDE_ASM("render/ps2graphicsman", func_001EA2F8__12cGraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA300__Fv);
-#ifdef SKIP_ASM
-int func_001EA300()
-{
-    return 0;
-}
-#endif
+INCLUDE_ASM("render/ps2graphicsman", func_001EA300__12cGraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA308__Fv);
-#ifdef SKIP_ASM
-int func_001EA308()
-{
-    return 1;
-}
-#endif
+INCLUDE_ASM("render/ps2graphicsman", IsRenderIdle__12cGraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA310__Fv);
-#ifdef SKIP_ASM
-int func_001EA310()
-{
-    return 1;
-}
-#endif
+INCLUDE_ASM("render/ps2graphicsman", IsRenderReady__12cGraphicsMan);
