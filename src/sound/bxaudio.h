@@ -8,6 +8,7 @@
 #include "math/vector.h"
 
 class cBoarder;
+struct tAudioUnknown7C;
 
 // One volume control's levels. Tricky's layout, not SSX 3's (tSoundVolume has no ducked level here). Size 0xC.
 struct tSoundVolume {
@@ -259,7 +260,7 @@ public:
     /* 0x6E60 */ int Unknown6E60;
     /* 0x6E64 */ int Unknown6E64;
     /* 0x6E68 */ int Unknown6E68;
-    /* 0x6E6C */ char Unknown6E6C[0x6E7C - 0x6E6C];
+    /* 0x6E6C */ int Unknown6E6C[4]; // a count per rider
     /* 0x6E7C */ cBoarder* Unknown6E7C;
     /* 0x6E80 */ cBoarder* Unknown6E80;
     /* 0x6E84 */ int Unknown6E84;
@@ -285,10 +286,14 @@ public:
     /* 0x7454 */ int Unknown7454;
     /* 0x7458 */ char Unknown7458[0x4];
     /* 0x745C */ tAudioUnknown50 Unknown745C[3][10]; // for HandleGlide, HandleAIGlide and HandleCarve, one per surface type
-    /* 0x7DBC */ char Unknown7DBC[0x10];
+    /* 0x7DBC */ cCircBuffer* Unknown7DBC; // speech handles waiting to be played
+    /* 0x7DC0 */ tAudioUnknown7C* Unknown7DC0; // an array of Unknown7DC4 entries
+    /* 0x7DC4 */ int Unknown7DC4;
+    /* 0x7DC8 */ int Unknown7DC8; // the last handle queued
     /* 0x7DCC */ int Unknown7DCC;
     /* 0x7DD0 */ int Unknown7DD0;
-    /* 0x7DD4 */ char Unknown7DD4[0x7DDC - 0x7DD4];
+    /* 0x7DD4 */ cCircBuffer* Unknown7DD4;
+    /* 0x7DD8 */ int Unknown7DD8;
     /* 0x7DDC */ int Unknown7DDC; // the AI's tick when the sound was reset
 };
 

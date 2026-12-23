@@ -28,7 +28,8 @@ public:
     /* 0x66 */ signed char Unknown66;
     /* 0x67 */ char Unknown67[9];
     /* 0x70 */ float Unknown70;
-    /* 0x74 */ char Unknown74[0x10];
+    /* 0x74 */ int Unknown74;
+    /* 0x78 */ char Unknown78[0xC];
 };
 
 // An entry of the table at 0x331EA8 (0x38 bytes).
