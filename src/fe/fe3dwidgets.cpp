@@ -609,8 +609,8 @@ void cFE3DWSingleLineText::unknownSlot11()
     D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
     if (Unknown11C) {
         if (Unknown114) {
-            func_0019D568(reinterpret_cast<int>(Unknown110), static_cast<const unsigned short*>(Unknown124), Unknown118,
-                          Unknown80.Vector.X, Unknown80.Vector.Y);
+            func_0019D568(reinterpret_cast<int>(Unknown110), Unknown118, Unknown80.Vector.X, Unknown80.Vector.Y,
+                          static_cast<const unsigned short*>(Unknown124));
         } else {
             Unknown110->text(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown118,
                              static_cast<const unsigned short*>(Unknown124));
@@ -752,7 +752,7 @@ void cFE3DWColouredText::unknownSlot11()
             func_0017CD30(buffer, static_cast<const unsigned short*>(Unknown124), Unknown140);
             buffer[Unknown140] = 0;
             if (Unknown114) {
-                func_0019D568(reinterpret_cast<int>(Unknown110), buffer, Unknown118, x, Unknown80.Vector.Y);
+                func_0019D568(reinterpret_cast<int>(Unknown110), Unknown118, x, Unknown80.Vector.Y, buffer);
             } else {
                 Unknown110->text(x, Unknown80.Vector.Y, Unknown118, buffer);
             }
@@ -776,7 +776,7 @@ void cFE3DWColouredText::unknownSlot11()
     if (Unknown11C) {
         const unsigned short* text = static_cast<const unsigned short*>(Unknown124) + Unknown140 + 1;
         if (Unknown114) {
-            func_0019D568(reinterpret_cast<int>(Unknown110), text, Unknown118, x, Unknown80.Vector.Y);
+            func_0019D568(reinterpret_cast<int>(Unknown110), Unknown118, x, Unknown80.Vector.Y, text);
         } else {
             Unknown110->text(x, Unknown80.Vector.Y, Unknown118, text);
         }
