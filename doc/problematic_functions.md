@@ -103,7 +103,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001114D0__3cAI` | `ai/ai` | 87.7% | not analysed | - |
 | `func_00111560__3cAI` | `ai/ai` | 69.4% | not analysed | - |
 | `func_00110FA0__3cAI` | `ai/ai` | 85.2% | not analysed | - |
-| `func_00274DF0__10cFE3DStateP10cFE3DState` | `fe/fe3dstate` | 71.3% | Retail computes the record's address (`this->0x734 + 0x74 + i*4`) before the `func_00271868` call and reloads the record after it; keeps `D_00337C58`'s `lui` in s3 (4 saved registers, frame 0x50). Ours uses a 0x60 frame. | `do { ... } while (i < 2)` with `D_00337C58->Unknown734->Unknown74[i]->Unknown3C = f(i)` (71%); a `tFE3DUnknown74** record = &...Unknown74[i]` pointer local, as do-while and as `for` (80%).. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed. |
+| `func_00274DF0__10cFE3DStateP10cFE3DState` | `fe/fe3dstate` | 71.3% | Retail computes the record's address (`this->0x734 + 0x74 + i*4`) before the `func_00271868` call and reloads the record after it; keeps `D_00337C58`'s `lui` in s3 (4 saved registers, frame 0x50). Ours uses a 0x60 frame. | `do { ... } while (i < 2)` with `D_00337C58->Unknown734->Unknown74[i]->Unknown3C = f(i)` (71%); a `tFE3DUnknown74** record = &...Unknown74[i]` pointer local, as do-while and as `for` (80%).. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed.. An inline that returned a reference to the array entry matched, but had no other use, so it was removed. |
 | `func_0014B638`, `func_0014B9B8`, `func_0014B7C8`, `func_0014D6E0`, `func_0014D5E0`, `func_0014E138`, `func_0014E2E0`, `func_0014E558`, `func_0014E6D0`, `func_0014E838`, `func_0014EA20`, `func_0014EC60`, `func_0014ECB0` | `main/lessonman` | not attempted | Blocked on types: the object `0x730->0x1C` is really the `cAI` (its `0x88` count and `0x8C` player array are cAI's `Unknown88`/`Unknown8C`; the calls `func_001117F0__3cAI` and `forceAIState`/`setAIState` (vtable slot 9) take it as `this`), but `ai.h` types it as `cAIUnknown1C`, so `Unknown1C->setAIState(...)` / `->func_001117F0()` can't be written; `cAIUnknownPlayerData` (the player's `0`) has a vtable at 0 (virtual slot 8, `func_0014D898`); `func_001A7C58`'s result has a pointer at 0x42C (`ai.h` has an int). | Needs the AI worker's types first (change `Unknown1C` to `cAI*` and rename `func_00113A88__12cAIUnknown1C`). |
 | `func_00241E88__FP12tHuffEncoderP11tHuffBufferUiUi` | `util/huffwrite` | 77.1% | Bit writer of the Huffman encoder. Retail hoists `enc + 0x2D64` (the mask table) into s3 before the recursion loop and keeps a 0x50 frame; ours folds the offset into the load (0x40 frame). | `while (bits > 16)` loop (best). `for (;;) { if (bits <= 16) { ...; return; } ... }` hoists the table but changes the layout (60%). A local pointer to the table was not tried (it would be a steering temporary). |
 | `func_00241F78__FP12tHuffEncoderUii` | `util/huffwrite` | 68.2% | Leaf-depth walk. Retail hoists `enc + 0x2564` (the length table) and folds the left/right table offsets into the loads; ours hoists the left/right tables instead and folds the length store. | `while (node >= 0x100)` with the store after the loop (55%); `for (;;)` with the store and `return` inside (best). |
@@ -362,6 +362,63 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `MIX_setpitch` | `snd/mix/smixptch` | 92.3% | How the 0 or 1 method flag is built (retail uses movz). | About 25 forms: nested or joined tests, early return, order of the filter calls. |
 | `func_002E1FF0` | `_Unknown/tu_002E1D80` | 99.3% | One register (a2 for a0) for the address of block + 2. | 10 forms: index or pointer, statement order, the pointer kept in a local. |
 | `func_002E45A0` | `_Unknown/tu_002E4510` | 84.8% | Registers and scheduling of the fraction masks. | About 35 forms: unsigned or int position, shifts or masks, loop counters, statement order. |
+| `__8cBXAudioii14eSOUNDDEF_MODE` | `sound/bxaudio` | 90.7% | 23 rows in the virtual base set-up | - |
+| `Calc3DPos__8cBXAudioPC20cBankMonitorInstanceP11SNDPLAYOPTS` | `sound/bxaudio` | 98.4% | div.s in delay slot (twice) | - |
+| `func_00211098__8cBXAudio` | `sound/bxaudio` | 97.9% | the upper-casing uses one register more; retail sets the loop count 5 in the first constructor call's delay slot | range test, ?:, if/else, int and char locals |
+| `LoadConfig__15cSpeechInstanceiPCc` | `sound/speechsys` | 94.7% | register allocation around the path loop | - |
+| `TriggerWorldAudio__11cWorldSoundRC8t4Vectori` | `sound/icepick/worldtrigger` | 96.1% | div.s in delay slot | - |
+| `func_0022C648__21cWorldTriggerInstanceiRi` | `sound/icepick/worldtriggermanager` | 97.4% | one branch around the chant bank copy | both polarities of each test, roll >= 50 first |
+| `func_001A6D38__FPCcffffRC5tARGBi` | `ui/overlayman` | 87.8% | saved float registers of y and scale swapped; retail does not rotate the outer loop | break in an endless loop (87.8), && condition (85.1) |
+| `func_001A91C8__16cBackdropOverlayfffff` | `ui/overlayman` | 99.0% | text argument must be last in func_0019D770 (99.0 with it) | tested; text buffer declared in the two scopes that use it (94.1 -> 94.9) |
+| `func_001A9BB8__16cBackdropOverlayfi` | `ui/overlayman` | 100.0% | operands of one mul.s swapped | none worth recording |
+| `func_001A9F80__16cBackdropOverlayiffff` | `ui/overlayman` | 93.4% | argument order of the flags does not change the body | flags last and first: both 93.4 |
+| `func_001AA268__16cBackdropOverlay` | `ui/overlayman` | 97.4% | not narrowed down further | first correct version |
+| `func_001C0058__15cResultsOverlay` | `ui/overlayman` | 97.2% | not narrowed down further | first correct version |
+| `func_001C0050__17cPauseMenuOverlayi` | `ui/overlayman` | 94.1% | v0/v1 of one address | none worth recording |
+| `func_001AC7E0__17cPauseMenuOverlay` | `ui/overlayman` | 99.6% | not narrowed down further | first correct version |
+| `func_001AD628__17cPauseMenuOverlay` | `ui/overlayman` | 95.7% | not narrowed down further | first correct version |
+| `func_001ADD28__17cPauseMenuOverlay` | `ui/overlayman` | 98.7% | div.s in delay slot | 98.7 is where bulletin item 34 says to stop |
+| `func_001C0058__17cPopFinishOverlay` | `ui/overlayman` | 91.8% | not narrowed down further | first correct version |
+| `func_001AF950__19cRaceResultsOverlay` | `ui/overlayman` | 83.9% | not narrowed down further | first correct version |
+| `func_001B0188__19cRaceResultsOverlay` | `ui/overlayman` | 81.9% | not narrowed down further | first correct version |
+| `func_001B0998__19cRaceResultsOverlayP13tResultsRider` | `ui/overlayman` | 96.9% | rider and stats in s2/s3 swapped; one address add the other way round | floatToInt at its one site |
+| `func_001B0BB8__19cRaceResultsOverlay` | `ui/overlayman` | 80.6% | not narrowed down further | first correct version |
+| `func_001B1278__19cRaceResultsOverlayP13tResultsRideri` | `ui/overlayman` | 84.9% | register allocation | results declared before entry: 88.6 before the rebase, not kept; floatToInt at its four sites |
+| `func_001B16F0__19cRaceResultsOverlay` | `ui/overlayman` | 99.8% | v0/a0 of the first load | none worth recording |
+| `func_001B2158__19cRaceResultsOverlayP13tResultsRideriffff` | `ui/overlayman` | 99.5% | text argument must be last (99.4 with it) | tested |
+| `func_001C0058__19cRaceResultsOverlay` | `ui/overlayman` | 81.7% | not narrowed down further | first correct version |
+| `func_001C0050__20cViewHiScoresOverlayi` | `ui/overlayman` | 92.2% | not narrowed down further | first correct version |
+| `func_001C0058__16cNextRaceOverlay` | `ui/overlayman` | 95.8% | text argument must be last (95.6 with it) | tested |
+| `__21cHiScoreRecordOverlayi` | `ui/overlayman` | 71.8% | retail copies the string into a local array that nothing reads | not reproduced: it would be a dead store |
+| `func_001C0050__21cHiScoreRecordOverlayi` | `ui/overlayman` | 91.4% | not narrowed down further | first correct version |
+| `func_001C0058__21cHiScoreRecordOverlay` | `ui/overlayman` | 98.6% | text last gives 98.6; retail stores 0 then 1 to the text's Unknown20 (an inlined setter), the 0 is left out as a dead store | tested |
+| `func_001B81B8__21cHiScoreRecordOverlay` | `ui/overlayman` | 89.0% | not narrowed down further | first correct version |
+| `func_001D22C8__12cSaveOverlay` | `ui/overlayman` | 83.2% | 0.0f channels stored from a register: 83.2 with setColour; saved registers | tested |
+| `func_001D3A88__12cSaveOverlay` | `ui/overlayman` | 92.7% | the compiler merges the two text arms | none worth recording |
+| `func_001D3AA0__12cSaveOverlay` | `ui/overlayman` | 91.6% | 0.0f channels (90.9 with setColour), text last (91.5) | tested |
+| `func_001D3AB0__12cSaveOverlayPCUsT1T1i` | `ui/overlayman` | 98.9% | text argument last gives 98.8; the body has a width clamp whose result retail does not use | tested |
+| `func_001D3A90__12cSaveOverlay` | `ui/overlayman` | 94.5% | not narrowed down further | first correct version |
+| `func_001A88F8__25cPointDistributionOverlay` | `ui/overlayman` | 99.5% | order of the pair Unknown3260 = / Unknown54 = | none worth recording |
+| `func_001C0050__23cSelectNextVenueOverlayi` | `ui/overlayman` | 89.4% | not narrowed down further | first correct version |
+| `func_001C0058__23cSelectNextVenueOverlay` | `ui/overlayman` | 98.2% | index register of one array read; order of three argument loads | pointer local for Unknown4B0: same |
+| `func_001A88F8__23cSelectNextEventOverlay` | `ui/overlayman` | 93.8% | not narrowed down further | first correct version |
+| `func_001C0058__16cHelpRaceOverlay` | `ui/overlayman` | 98.7% | text argument must be last (98.6 with it) | tested |
+| `output_number__FPPUsdiiiiPCUs` | `realcore/std/cmn/ustrspf` | 97.7% | registers of s and flags swapped | s declared later, set later, no zero local (95.6%), left as 0/1 (96.1%), length after the copy (94.4%) |
+| `FILE_loadpackz` | `realcore/file/cmn/loadpack` | 96.2% | only the hand-written cache loop: `$8`/`$9`, `addiu $8, $0, 0` and two nops at the end | C++ loop with EE_SYNC and EE_CACHE |
+| `FILE_loadpackatz` | `realcore/file/cmn/loadpack` | 94.9% | the same loop | the same |
+| `func_002CD620` | `mem/memclass` | 97.2% | one nop missing before the final `jr ra` | if/else returns (94.4%), size local, inline helper, return inside the loop (54.9%) |
+| `func_002CD6B0` | `mem/memclass` | 97.1% | the same | the same |
+| `MEM_totalunused` | `mem/memclass` | 95.5% | the same; SSX 3 gets the nop with an empty `do {} while (0)`, which the brief forbids | while, for with break, if and do-while (all 95.5%) |
+| `THREAD_createparam` | `realcore/system/ps2/threads` | 99.5% | order of the stores | many store orders (best 99.6%) |
+| `REAL__inittimer` | `realcore/system/ps2/inittmr` | 96.0% | order the AddIntcHandler arguments are loaded | - |
+| `PATH_addmapfile__FPc` | `_Unknown/tu_002C0AF8` | 92.8% | the order of the table size's multiplications and of the last stores | - |
+| `PATH_event__Fisi` | `_Unknown/tu_002C0AF8` | 97.2% | retail steps two offsets in the loop that moves the queue, ours one | - |
+| `PATH_destroy__Fi` | `_Unknown/tu_002C0AF8` | 97.2% | two saved registers are swapped, and ours sets i on the way out of the loops | - |
+| `HUFF_decompress__FPCvPvi` | `_Unknown/tu_002C3730` | 96.4% | EA enters the decode loop in the middle (a goto in its source), which moves the 16-bit fetch above the quick decode | - |
+| `func_002C5160__FP17cUnknownTextTablei` | `realcore/std/cmn/locale` | 96.1% | only the registers of id and language differ | - |
+| `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint` | `intersect/worldinttypes` | 98.8% | a register pair swapped in the first cell's min/max; address of cell->mMin/mMax in the loop | min/max helpers, operand orders, pointers |
+| `gIsBoxSphereInt__FRC8t3VectorT0RC8t4VectorfR8t4VectorT4Rf` | `_Unknown/tu_0023B520` | 93.6% | float registers, and which of the bounds tests are branch-likely | - |
+| `func_00260278__FP17cObjUnknown346488PC14cAIUnknownViewi` | `_Unknown/tu_0025EDF0` | 96.0% | register reuse in the inlined groupAt | several forms of groupAt and clampCell |
 
 ## REVISIT: $f4 float-to-int helper
 
