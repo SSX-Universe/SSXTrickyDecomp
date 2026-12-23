@@ -130,7 +130,7 @@ def hint(ours, theirs):
 class Data:
     """The data sections of a compiled object, and where the objects in them end."""
 
-    def __init__(self, obj, classes):
+    def __init__(self, obj, classes=frozenset()):
         self.obj = obj
         self.starts = {}                        # section -> offsets something refers to or a symbol starts at
         for section, found in obj.relocations.items():
