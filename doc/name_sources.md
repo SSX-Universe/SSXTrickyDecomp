@@ -383,6 +383,7 @@ Fixes to borders of pass 8 that a border-proof pass found wrong.
 | Old unit or range | New file | Evidence |
 |---|---|---|
 | `_Unknown/tu_00222F88` | `sound/musicsys` | `monitor` ends with its type info and `operator delete` copy at 0x222F88; `func_00222FB0` searches `musicsys`' slot array and only `musicsys` calls it; no file ends between the two units. The file's static initialiser is now named after its first function (`_GLOBAL_$I$func_00222F88__FPce`). The 8-byte `func_00225FA0` after `musicsys`' copies is not one of them: it is the sound library callback whose address only `cPS2SoundManager::SetMode` takes, so it stays in `ps2soundman` |
+| 0x23B5F8-0x23BB70 of `intersect/tree` | `intersect/treedef` | `tree` ends at 0x23B5F8 with a whole end-of-file block (the two type-info functions, the base destructor, the `vector * float` and `operator delete` copies). What follows is ordinary functions and a static initialiser, and `gIsPointInsideTri` and `gIsBoxSphereInt` can't be inline copies (`riderspheretree` calls them and has no copy). SSX 3 `intersect/treedef.cpp` holds `gIsBoxSphereInt`, so the file takes that name; SSX 3 keeps `gIsPointInsideTri` in `worldinttypes` and the axis table `gSphTreeAlignAxis`, which this file's initialiser builds, in `intersect_init`. The initialiser is now `_GLOBAL_$I$func_0023B5F8__FRC8t3VectorT0T0T0f` |
 
 ## `object/railmannode` class mapping
 

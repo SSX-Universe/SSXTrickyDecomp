@@ -335,6 +335,7 @@ segments:
       - [0x13a1c8, cpp, _Unknown/unk_002391C8]
       - [0x13a1d0, cpp, intersect/bxtree]
       - [0x13a960, cpp, intersect/tree]
+      - [0x13c5f8, cpp, intersect/treedef]
       - [0x13cb70, cpp, bx/asyncbigfile]  # descriptive
       - [0x13e148, cpp, bx/blockman]
       - [0x13e498, cpp, bx/bxutil]
