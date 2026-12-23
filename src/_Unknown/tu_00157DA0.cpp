@@ -274,7 +274,7 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159140__16cAIUnknown3211A8i);
 #ifdef SKIP_ASM
 void cAIUnknown3211A8::func_00159140(int immediate)
 {
-    LoadAnim(4, immediate);
+    func_00159738(4, immediate);
 }
 #endif
 
@@ -288,14 +288,14 @@ void cAIUnknown3211A8::func_00159730(int immediate)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", LoadAnim__16cAIUnknown3211A8ii);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159738__16cAIUnknown3211A8ii);
 #ifdef SKIP_ASM
-// 88.9%, see doc/problematic_functions.md
-void cAIUnknown3211A8::LoadAnim(int index, int immediate)
+// 88.8%, see doc/problematic_functions.md
+void cAIUnknown3211A8::func_00159738(int index, int immediate)
 {
     if (immediate) {
         Entries[index].func_00158908(index);
-    } else if (!Pending[index] && !(Entries + index)->Header) {
+    } else if (!Pending[index] && !Entries[index].Header) {
         Entries[index].func_001589B8(&File, index);
         Pending[index] = 1;
     }

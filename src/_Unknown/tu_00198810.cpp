@@ -68,14 +68,14 @@ class cAnimComboNodeState {
 public:
     /* 0x00 */ int ComboSize;
     /* 0x04 */ int ComboMarker;
-    /* 0x08 */ float Step;
-    /* 0x0C */ float Elapsed;
-    /* 0x10 */ float StartTime;
-    /* 0x14 */ float Duration;
-    /* 0x18 */ char Playing;
-    /* 0x19 */ char Finished;
-    /* 0x1A */ char StopAtEnd;
-    /* 0x1B */ char Unknown1B;
+    /* 0x08 */ float AnimSpeed2;
+    /* 0x0C */ float CurrTime2;
+    /* 0x10 */ float FromTime2;
+    /* 0x14 */ float ToTime2;
+    /* 0x18 */ char AnimActive2;
+    /* 0x19 */ char AnimComplete2;
+    /* 0x1A */ char Stop;
+    /* 0x1B */ char StopInPlace;
 };
 
 class cAnimComboNode : public cAnimComboNodeState, public cAnimObjectNode {
@@ -88,7 +88,7 @@ public:
     virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
-    /* 0x84 */ t4Matrix* Matrices;
+    /* 0x84 */ t4Matrix* ComboXform;
 };
 
 class cAnimTexFlipNodeState {
@@ -277,8 +277,8 @@ INCLUDE_ASM("_Unknown/tu_00198810", __14cAnimComboNodeiP14cBxReplayFrame);
 cAnimComboNode::cAnimComboNode(int bucket, cBxReplayFrame* data) : cAnimObjectNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cAnimComboNodeState*>(this)), sizeof(cAnimComboNodeState));
-    Matrices = new ("ComboXform", 0x40000000) t4Matrix[FrameCount];
-    data->read(reinterpret_cast<char*>(Matrices), FrameCount * sizeof(t4Matrix));
+    ComboXform = new ("ComboXform", 0x40000000) t4Matrix[FrameCount];
+    data->read(reinterpret_cast<char*>(ComboXform), FrameCount * sizeof(t4Matrix));
 }
 #endif
 
@@ -286,8 +286,8 @@ INCLUDE_ASM("_Unknown/tu_00198810", _$_14cAnimComboNode);
 #ifdef SKIP_ASM
 cAnimComboNode::~cAnimComboNode()
 {
-    if (Matrices) {
-        delete[] Matrices;
+    if (ComboXform) {
+        delete[] ComboXform;
     }
 }
 #endif
@@ -297,19 +297,19 @@ INCLUDE_ASM("_Unknown/tu_00198810", update__14cAnimComboNode);
 // 97.8%, see doc/problematic_functions.md
 void cAnimComboNode::update()
 {
-    if (Finished) {
+    if (AnimComplete2) {
         func_00199030();
         return;
     }
-    if (Playing) {
+    if (AnimActive2) {
         func_00199030();
-        Elapsed += Step;
-        if (Elapsed >= Duration) {
-            Elapsed = Duration;
-            if (StopAtEnd) {
-                Finished = 1;
+        CurrTime2 += AnimSpeed2;
+        if (CurrTime2 >= ToTime2) {
+            CurrTime2 = ToTime2;
+            if (Stop) {
+                AnimComplete2 = 1;
             }
-            Playing = 0;
+            AnimActive2 = 0;
         }
         func_00199258();
     } else {
@@ -324,20 +324,20 @@ INCLUDE_ASM("_Unknown/tu_00198810", signal__14cAnimComboNodeif);
 void cAnimComboNode::signal(int signal, float arg)
 {
     if (signal == 3) {
-        if (!Playing && !Finished) {
+        if (!AnimActive2 && !AnimComplete2) {
             if (FrameCount > 0) {
                 int frame = 0;
                 tModelRecord* model = Instance->m_Model;
                 tModelMesh* mesh = model->m_Meshes;
                 for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
                     if (mesh->Unknown10) {
-                        Matrices[frame] = Frames[frame].FrameMatrix;
+                        ComboXform[frame] = Frames[frame].FrameMatrix;
                         frame++;
                     }
                 }
             }
-            Playing = 1;
-            Elapsed = StartTime;
+            AnimActive2 = 1;
+            CurrTime2 = FromTime2;
         }
     } else {
         cAnimObjectNode::signal(signal, arg);
@@ -349,7 +349,7 @@ INCLUDE_ASM("_Unknown/tu_00198810", loseFocus__14cAnimComboNode);
 #ifdef SKIP_ASM
 void cAnimComboNode::loseFocus()
 {
-    if (Finished) {
+    if (AnimComplete2) {
         func_0013B7C8();
     } else {
         int flags = Instance->m_iFlags & 0xFFFF0000;
@@ -368,7 +368,7 @@ void cAnimComboNode::writeToReplayFrame(cBxReplayFrame* data)
     state->ComboSize = sizeof(cAnimComboNodeState);
     state->ComboMarker = 0xDEADBEF4;
     data->write(reinterpret_cast<const char*>(state), sizeof(cAnimComboNodeState));
-    data->write(reinterpret_cast<const char*>(Matrices), FrameCount * sizeof(t4Matrix));
+    data->write(reinterpret_cast<const char*>(ComboXform), FrameCount * sizeof(t4Matrix));
 }
 #endif
 
@@ -378,16 +378,16 @@ INCLUDE_ASM("_Unknown/tu_00198810", func_00199258__14cAnimComboNode);
 void cAnimComboNode::func_00199258()
 {
     if (Frames) {
-        if (Playing || (Unknown1B && Finished)) {
+        if (AnimActive2 || (StopInPlace && AnimComplete2)) {
             for (int i = 0; i < FrameCount; i++) {
-                Frames[i].update(Elapsed);
+                Frames[i].update(CurrTime2);
             }
             int frame = 0;
             tModelRecord* model = Instance->m_Model;
             tModelMesh* mesh = model->m_Meshes;
             for (int j = 0; j < model->m_iNumMeshes; j++, mesh++) {
                 if (mesh->Unknown10) {
-                    Frames[frame].func_001CB658(Matrices[frame]);
+                    Frames[frame].func_001CB658(ComboXform[frame]);
                     frame++;
                 }
             }

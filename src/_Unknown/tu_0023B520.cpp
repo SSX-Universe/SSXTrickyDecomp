@@ -143,7 +143,7 @@ void func_0023BEB0(int handle)
     func_002CF4D0(D_00343A50);
     void* data = 0;
     int size = 0;
-    ASYNCFILE_release(handle, &data, (int)&size);
+    ASYNCFILE_release(handle, &data, &size);
     func_0023BF18(handle, data, size);
     func_002CF550(D_00343A50);
 }

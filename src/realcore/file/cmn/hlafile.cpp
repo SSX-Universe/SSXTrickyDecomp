@@ -36,6 +36,6 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_setcallback__FiPFi_v);
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_getstatus__Fi);
 
-INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_release__FiPPvi);
+INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_release__FiPPvPi);
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_cancel__Fi);

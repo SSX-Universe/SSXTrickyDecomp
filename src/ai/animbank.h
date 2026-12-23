@@ -85,7 +85,7 @@ public:
     void func_00159140(int immediate);
     void func_00159150(int immediate);
     void func_00159730(int immediate);
-    void LoadAnim(int index, int immediate);
+    void func_00159738(int index, int immediate);
     void func_001597D0();
 
     /* 0x000 */ tAnimMemBank Bank;
