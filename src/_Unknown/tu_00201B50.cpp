@@ -42,7 +42,7 @@ cAsyncBdrLoad::~cAsyncBdrLoad()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00201B50", func_00201C10__13cAsyncBdrLoadP13cAsyncBigFileN21);
+INCLUDE_ASM("_Unknown/tu_00201B50", func_00201C10__13cAsyncBdrLoadP13cAsyncBigFileT1T1);
 #ifdef SKIP_ASM
 void cAsyncBdrLoad::func_00201C10(cAsyncBigFile* characters, cAsyncBigFile* bodies, cAsyncBigFile* boards)
 {
