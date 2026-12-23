@@ -1774,7 +1774,7 @@ void cPauseMenuOverlay::func_001AC678()
 
 INCLUDE_ASM("ui/overlayman", func_001AC7E0__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
-// 96.0%, see doc/problematic_functions.md
+// 99.6%, see doc/problematic_functions.md
 void cPauseMenuOverlay::func_001AC7E0()
 {
     tPauseMenuPage* page = &Unknown438[0];
@@ -1811,12 +1811,11 @@ void cPauseMenuOverlay::func_001AC7E0()
         if (static_cast<unsigned int>(func_002FD260(name)) < 50) {
             reinterpret_cast<tFE3DFont*>(Unknown04)->func_0019D6E0(0.8f, 320.0f, 273.0f, name);
         } else {
-            reinterpret_cast<tFE3DFont*>(Unknown04)->func_0019D6E0(0.696f, 320.0f, 275.0f, name);
+            reinterpret_cast<tFE3DFont*>(Unknown04)->func_0019D6E0(0.8f * 0.87f, 320.0f, 275.0f, name);
         }
         cAIUnknownPlayer* player = D_00337C58->Unknown730->Unknown1C->func_001148E8(id);
-        cGameTrickInfo* trick = &Unknown7F8;
-        trick->func_00154688(player->Unknown870, rider, Unknown7F4);
-        trick->func_00154B18(player->Unknown870, 320.0f, 303.0f);
+        Unknown7F8.func_00154688(player->Unknown870, rider, Unknown7F4);
+        Unknown7F8.func_00154B18(player->Unknown870, 320.0f, 303.0f);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         if (func_00164110(level) < Unknown7F4) {
             func_001C0068(0x2B, 30.0f, 282.0f, 0, 1.0f, 1.0f);
@@ -4828,7 +4827,7 @@ void cSaveOverlay::func_001D3AA0()
     }
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     tFE3DFont* font = reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60);
-    float y = 86.4f;
+    float y = 480.0f * 0.18f;
     graphics->func_001E9458(0xB);
     graphics->func_001E9418(3);
     graphics->func_001E9338(1, 0);
@@ -4859,14 +4858,14 @@ void cSaveOverlay::func_001D3AA0()
             graphics->func_001E9458(0xA);
             graphics->SetTexture(-1, 0);
             D_00337FE8.func_0014EEE8(bar);
-            D_00337FE8.func_0019B108(192.0f, y - 10.56f, 371.2f, 36.0f);
+            D_00337FE8.func_0019B108(192.0f, y - 480.0f * 0.022f, 640.0f * 0.58f, 36.0f);
             graphics->func_001E9458(0xE);
             D_00337FE8.func_0014EEE8(selected);
         }
         D_00337FE8.func_0014EEE8(on);
         func_0017CE70(line, "%d", i + 1);
-        func_0019D568(reinterpret_cast<int>(font), 1.0f, 204.8f, y, line);
-        func_0019D568(reinterpret_cast<int>(font), 1.0f, 236.8f, y, title);
+        func_0019D568(reinterpret_cast<int>(font), 1.0f, 640.0f * 0.32f, y, line);
+        func_0019D568(reinterpret_cast<int>(font), 1.0f, 640.0f * 0.37f, y, title);
         i++;
         if (mFileType == 1) {
             break;
@@ -5046,13 +5045,14 @@ void cSaveOverlay::func_001D3A90()
     graphics->func_001E9418(3);
     graphics->func_001E9338(1, 0);
     graphics->SetTexture(-1, 0);
-    font->text(38.4f, 19.2f, 1.3f, func_002C5160(Unknown434));
+    font->text(640.0f * 0.06f, 480.0f * 0.04f, 1.3f, func_002C5160(Unknown434));
     for (int i = 0; i < mpMemCard->GetMaxDevices(); i++) {
         if (i == Unknown21C) {
             graphics->func_001E9458(0xA);
             graphics->SetTexture(-1, 0);
             D_00337FE8.func_0014EEE8(bar);
-            D_00337FE8.func_0019B108(57.6f, y - 3.0f, 524.8f, 28.8f);
+            // a bar in the middle of the screen
+            D_00337FE8.func_0019B108((640.0f - 640.0f * 0.82f) * 0.5f, y - 3.0f, 640.0f * 0.82f, 480.0f * 0.06f);
             graphics->func_001E9458(0xE);
             D_00337FE8.func_0014EEE8(tARGB(0.7f, 0.15625f, 0.29296875f, 0.78125f));
         }
@@ -5063,7 +5063,7 @@ void cSaveOverlay::func_001D3A90()
             D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.5f, 0.5f, 0.5f));
         }
         func_0019D568(reinterpret_cast<int>(font), 1.1f, 96.0f, y, name);
-        y += 26.4f;
+        y += 480.0f * 0.055f;
     }
     tARGB on(1.0f, 1.0f, 1.0f, 1.0f);
     tARGB off(0.5f, 1.0f, 1.0f, 1.0f);
