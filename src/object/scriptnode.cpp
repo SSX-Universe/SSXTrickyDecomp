@@ -63,7 +63,7 @@ INCLUDE_ASM("object/scriptnode", func_0013BD40);
 
 INCLUDE_ASM("object/scriptnode", func_0013BE78__11cScriptNode);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
+// 97.0%, see doc/problematic_functions.md
 // Counts the delay down, then runs the script's commands until one has to wait or the script ends; then deletes the node.
 void cScriptNode::func_0013BE78()
 {
@@ -111,7 +111,7 @@ INCLUDE_ASM("object/scriptnode", func_0013D2F8);
 
 INCLUDE_ASM("object/scriptnode", writeToReplayFrame__11cScriptNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// 49%, see doc/problematic_functions.md
+// 49.4%, see doc/problematic_functions.md
 // Writes the state block, with the script and pose pointers made relative to their tables, then the rider's index,
 // the script's offset and whatever func_00192F30 saves for the node.
 void cScriptNode::writeToReplayFrame(cBxReplayFrame* data)

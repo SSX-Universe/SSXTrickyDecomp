@@ -47,6 +47,7 @@ INCLUDE_ASM("object/railmannode", func_0013FB90);
 
 INCLUDE_ASM("object/railmannode", __13cDebounceNodeiP15tInstanceRecordPC17tMakeDebounceData);
 #ifdef SKIP_ASM
+// 66.7%, see doc/problematic_functions.md
 cDebounceNode::cDebounceNode(const int bucket, tInstanceRecord* inst, const tMakeDebounceData* data)
     : cControllerNode(bucket, 2, inst)
 {
@@ -107,6 +108,7 @@ void cDebounceNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __10cTimerNodeiP15tInstanceRecordP14tMakeTimerData);
 #ifdef SKIP_ASM
+// 45.4%, see doc/problematic_functions.md
 cTimerNode::cTimerNode(const int bucket, tInstanceRecord* inst, tMakeTimerData* data)
     : cControllerNode(bucket, 8, inst)
 {
@@ -150,7 +152,7 @@ void cTimerNode::expire(const bool runscript)
 
 INCLUDE_ASM("object/railmannode", signal__10cTimerNodeif);
 #ifdef SKIP_ASM
-// 88.2%, see doc/problematic_functions.md
+// 81.1%, see doc/problematic_functions.md
 void cTimerNode::signal(int signal, float arg)
 {
     if (signal == 1) {
@@ -175,6 +177,7 @@ void cTimerNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __9cRailNodeiP15tInstanceRecordP13tMakeRailData);
 #ifdef SKIP_ASM
+// 57.4%, see doc/problematic_functions.md
 cRailNode::cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* data) : cControllerNode(bucket, 9, inst)
 {
     StateRail = data->Rail;
@@ -300,7 +303,7 @@ void cRailNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __10cBoostNodeiiP15tInstanceRecordP14tMakeBoostData);
 #ifdef SKIP_ASM
-// 33.9%, see doc/problematic_functions.md
+// 35.0%, see doc/problematic_functions.md
 cBoostNode::cBoostNode(const int bucket, const int type, tInstanceRecord* inst, tMakeBoostData* data)
     : cControllerNode(bucket, type, inst)
 {
@@ -366,6 +369,7 @@ void cBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __13cLapBoostNodeiP15tInstanceRecordP17tMakeLapBoostData);
 #ifdef SKIP_ASM
+// 64.3%, see doc/problematic_functions.md
 cLapBoostNode::cLapBoostNode(const int bucket, tInstanceRecord* inst, tMakeLapBoostData* data)
     : cControllerNode(bucket, 15, inst)
 {
@@ -493,6 +497,7 @@ void cRandomBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __17cTubeEndBoostNodeiP15tInstanceRecordP21tMakeTubeEndBoostData);
 #ifdef SKIP_ASM
+// 56.8%, see doc/problematic_functions.md
 cTubeEndBoostNode::cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data)
     : cBoostNode(bucket, 0x18, inst, data)
 {
@@ -558,6 +563,7 @@ void cTubeEndBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __11cZBoostNodeiP15tInstanceRecordP15tMakeZBoostData);
 #ifdef SKIP_ASM
+// 48.1%, see doc/problematic_functions.md
 cZBoostNode::cZBoostNode(const int bucket, tInstanceRecord* inst, tMakeZBoostData* data) : cControllerNode(bucket, 0x12, inst)
 {
     StateUnknown10 = t4Vector(data->BoostX, data->BoostY, data->BoostZ, 0.0f);
@@ -607,7 +613,7 @@ void cZBoostNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __13cUVScrollNodeiiP15tInstanceRecordP17tMakeUVScrollData);
 #ifdef SKIP_ASM
-// 55%, see doc/problematic_functions.md
+// 55.4%, see doc/problematic_functions.md
 cUVScrollNode::cUVScrollNode(const int bucket, const int type, tInstanceRecord* inst, tMakeUVScrollData* data)
     : cControllerNode(bucket, type, inst)
 {
@@ -641,7 +647,7 @@ cUVScrollNode::cUVScrollNode(const int bucket, cBxReplayFrame* data) : cControll
 
 INCLUDE_ASM("object/railmannode", _$_13cUVScrollNode);
 #ifdef SKIP_ASM
-// 68%, see doc/problematic_functions.md
+// 67.8%, see doc/problematic_functions.md
 cUVScrollNode::~cUVScrollNode()
 {
     if (Unknown68 >= 0) {
@@ -657,8 +663,8 @@ cUVScrollNode::~cUVScrollNode()
 
 INCLUDE_ASM("object/railmannode", func_001421A8__13cUVScrollNode);
 #ifdef SKIP_ASM
-// Takes the scroll values from the script data and counts the instance's meshes' (unknown) sizes.
 // 45.2%, see doc/problematic_functions.md
+// Takes the scroll values from the script data and counts the instance's meshes' (unknown) sizes.
 void cUVScrollNode::func_001421A8()
 {
     ScrollU = Unknown50->ScrollU;
@@ -677,8 +683,8 @@ void cUVScrollNode::func_001421A8()
 
 INCLUDE_ASM("object/railmannode", func_00142220__13cUVScrollNode);
 #ifdef SKIP_ASM
+// 40.7%, see doc/problematic_functions.md
 // Finds the entry of the instance's model in the table, or the first free one, and counts this node in it.
-// 41%, see doc/problematic_functions.md
 void cUVScrollNode::func_00142220()
 {
     Unknown68 = -1;
@@ -718,6 +724,7 @@ INCLUDE_ASM("object/railmannode", func_001427B8__13cUVScrollNodeP27tTexFlipMater
 
 INCLUDE_ASM("object/railmannode", signal__13cUVScrollNodeif);
 #ifdef SKIP_ASM
+// 88.6%, see doc/problematic_functions.md
 // The signals set the scroll speed (1, 2), the on and off times (3, 4) and the offset (5, 6); values out of
 // range are ignored.
 void cUVScrollNode::signal(int signal, float arg)
@@ -781,8 +788,8 @@ INCLUDE_ASM("object/railmannode", func_00142AF0__8cTexFlipP15tInstanceRecordi);
 
 INCLUDE_ASM("object/railmannode", func_00142C78__8cTexFlipi);
 #ifdef SKIP_ASM
+// 95.8%, see doc/problematic_functions.md
 // Picks the texture to show: a negative index is a random one, then it is kept inside the flip's textures.
-// 99.8%, see doc/problematic_functions.md
 void cTexFlip::func_00142C78(int index)
 {
     if (index < 0) {
@@ -817,7 +824,7 @@ INCLUDE_ASM("object/railmannode", func_00142DA8__8cTexFlip);
 
 INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP15tInstanceRecordP16tMakeTexFlipData);
 #ifdef SKIP_ASM
-// 65.3%, see doc/problematic_functions.md
+// 61.2%, see doc/problematic_functions.md
 cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data)
     : cControllerNode(bucket, 0xB, inst)
 {
@@ -977,6 +984,7 @@ void cFenceNode::neighbourCollide(bool bNext, float force)
 
 INCLUDE_ASM("object/railmannode", update__10cFenceNode);
 #ifdef SKIP_ASM
+// 95.6%, see doc/problematic_functions.md
 void cFenceNode::update()
 {
     if (NextPropTime > 0 && --NextPropTime == 0) {
@@ -1015,7 +1023,7 @@ INCLUDE_ASM("object/railmannode", func_00144428);
 
 INCLUDE_ASM("object/railmannode", setForce__10cFenceNodef);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
+// 88.1%, see doc/problematic_functions.md
 void cFenceNode::setForce(float force)
 {
     ForceMax += __builtin_fabsf(force);
@@ -1103,6 +1111,7 @@ void cFlagNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __12cCrackedNodeiP15tInstanceRecordP16tMakeCrackedDataPv);
 #ifdef SKIP_ASM
+// 71.8%, see doc/problematic_functions.md
 cCrackedNode::cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, void* arg)
     : cControllerNode(bucket, 14, inst)
 {
@@ -1166,7 +1175,7 @@ void cCrackedNode::func_001457A0()
 
 INCLUDE_ASM("object/railmannode", signal__12cCrackedNodeif);
 #ifdef SKIP_ASM
-// 85.6%, see doc/problematic_functions.md
+// 79.4%, see doc/problematic_functions.md
 void cCrackedNode::signal(int signal, float arg)
 {
     if (signal == 1) {
@@ -1426,6 +1435,7 @@ void cTrickTriggerNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __12cEmitterNodeiP15tInstanceRecordP17tMakeParticleData);
 #ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
 cEmitterNode::cEmitterNode(const int bucket, tInstanceRecord* inst, tMakeParticleData* data)
     : cBxTypeObjNode(bucket, 0x3EB)
 {
@@ -1437,6 +1447,7 @@ cEmitterNode::cEmitterNode(const int bucket, tInstanceRecord* inst, tMakeParticl
 
 INCLUDE_ASM("object/railmannode", __12cEmitterNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
 cEmitterNode::cEmitterNode(const int bucket, cBxReplayFrame* data) : cBxTypeObjNode(bucket, data)
 {
     Unknown18 = reinterpret_cast<tInstanceRecord*>(func_00192DF0(data, data));
@@ -1454,6 +1465,7 @@ cEmitterNode::~cEmitterNode()
 
 INCLUDE_ASM("object/railmannode", update__12cEmitterNode);
 #ifdef SKIP_ASM
+// 81.9%, see doc/problematic_functions.md
 void cEmitterNode::update()
 {
     if ((Unknown18->m_iFlags & 0x900) != 0x100) {
@@ -1490,6 +1502,7 @@ void cEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", __13cParticleNodeiP15tInstanceRecordP17tMakeParticleData);
 #ifdef SKIP_ASM
+// 99.8%, see doc/problematic_functions.md
 cParticleNode::cParticleNode(const int bucket, tInstanceRecord* inst, tMakeParticleData* data)
     : cControllerNode(bucket, 0x16, inst)
 {
@@ -1503,6 +1516,7 @@ cParticleNode::cParticleNode(const int bucket, tInstanceRecord* inst, tMakeParti
 
 INCLUDE_ASM("object/railmannode", __13cParticleNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
 cParticleNode::cParticleNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
 {
     Unknown2C = reinterpret_cast<tMakeParticleData*>(func_00192EF8(data, data));
@@ -1519,6 +1533,7 @@ cParticleNode::~cParticleNode()
 
 INCLUDE_ASM("object/railmannode", update__13cParticleNode);
 #ifdef SKIP_ASM
+// 96.8%, see doc/problematic_functions.md
 void cParticleNode::update()
 {
     if (Effect.Unknown00 < 0.0f) {
@@ -1586,6 +1601,7 @@ INCLUDE_ASM("object/railmannode", func_00148560);
 
 INCLUDE_ASM("object/railmannode", __19cCollideEmitterNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
+// 97.9%, see doc/problematic_functions.md
 cCollideEmitterNode::cCollideEmitterNode(const int bucket, cBxReplayFrame* data) : cBxTypeObjNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cCollideEmitterNodeState*>(this)),
@@ -1600,6 +1616,7 @@ cCollideEmitterNode::cCollideEmitterNode(const int bucket, cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", func_00148748__19cCollideEmitterNode);
 #ifdef SKIP_ASM
+// 99.9%, see doc/problematic_functions.md
 void cCollideEmitterNode::func_00148748()
 {
     tParticleData data = *static_cast<tParticleData*>(Unknown64);
@@ -1634,6 +1651,7 @@ bool func_00148900(cBoarder* rider)
 
 INCLUDE_ASM("object/railmannode", update__19cCollideEmitterNode);
 #ifdef SKIP_ASM
+// 94.9%, see doc/problematic_functions.md
 void cCollideEmitterNode::update()
 {
     if ((Unknown60->m_iFlags & 0x900) != 0x100) {
@@ -1820,6 +1838,7 @@ void cRailManNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", func_00149198__Fv);
 #ifdef SKIP_ASM
+// 93.8%, see doc/problematic_functions.md
 // Sets three tables of three floats (unnamed globals).
 void func_00149198()
 {
@@ -1859,7 +1878,7 @@ void cCamAnimPlayer::func_00149338(float& focalLength) const
 
 INCLUDE_ASM("object/railmannode", func_00149348__C14cCamAnimPlayerR8t3Vector);
 #ifdef SKIP_ASM
-// 71%, see doc/problematic_functions.md
+// 71.2%, see doc/problematic_functions.md
 void cCamAnimPlayer::func_00149348(t3Vector& angles) const
 {
     angles = t3Vector(Frame.Vals[3], Frame.Vals[4], Frame.Vals[5]);
@@ -1868,7 +1887,7 @@ void cCamAnimPlayer::func_00149348(t3Vector& angles) const
 
 INCLUDE_ASM("object/railmannode", func_00149380__C14cCamAnimPlayerR8t4Vector);
 #ifdef SKIP_ASM
-// 49%, see doc/problematic_functions.md
+// 49.3%, see doc/problematic_functions.md
 void cCamAnimPlayer::func_00149380(t4Vector& position) const
 {
     position = t4Vector(Frame.Vals[0], Frame.Vals[1], Frame.Vals[2], 1.0f);

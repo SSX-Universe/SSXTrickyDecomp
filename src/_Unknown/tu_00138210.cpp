@@ -1,15 +1,35 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "string.h"
 #include "replay/frame.h"
 
-struct tComputerInput { // descriptive name
-    unsigned int Unknown0 : 1;
-    unsigned int Unknown1 : 6;
-    unsigned int Unknown7 : 6;
-    unsigned int Unknown13 : 10;
-    unsigned int Unknown23 : 2;
-    unsigned int Unknown25 : 7;
+// The input word a computer rider makes each frame, in place of the pad's. Each handler fills it in its own way.
+union tComputerInput {
+    struct {
+        unsigned int Unknown0 : 1;
+        unsigned int Unknown1 : 6;
+        unsigned int Unknown7 : 6;
+        unsigned int Unknown13 : 10;
+        unsigned int Unknown23 : 2;
+        unsigned int Unknown25 : 7;
+    } Ground;
+    struct {
+        unsigned int Unknown0 : 5;
+        int Unknown5 : 6;
+        int Unknown11 : 6;
+        int Unknown17 : 6;
+        unsigned int Unknown23 : 9;
+    } Air;
+    struct {
+        int Unknown0 : 6;
+        unsigned int Unknown6 : 26;
+    } Rail;
+    struct {
+        unsigned int Unknown0 : 8;
+        int Unknown8 : 6;
+        unsigned int Unknown14 : 18;
+    } Sit;
 };
 
 // Saved immediately after the boarder handler, starting at 0x860.
@@ -37,16 +57,28 @@ public:
 class cComputer : public cBoarderHandler, public cComputerState {
 public:
     typedef void (cComputer::*Handler)(tComputerInput*);
+    cComputer(const int bucket);
+    virtual ~cComputer();
     float func_001372F8(const t4vect& vector);
     void func_001383B0();
-    void func_00138438();
-    float func_00138460();
+    virtual void func_00116AB8();
+    virtual float func_00122E20();
     void func_001389C8(tComputerInput* input);
-    void func_00138AC0(unsigned int* input);
+    void func_001384B8(tComputerInput* input);
+    void func_00138628(tComputerInput* input);
+    void func_001387E8(tComputerInput* input);
+    void func_001389C0(tComputerInput* input);
+    void func_00138AC0(tComputerInput* input);
     void func_00138B60(tComputerInput* input);
+    void func_00138BB8(tComputerInput* input);
+    void func_00138D60(tComputerInput* input);
     int func_00139210();
+    bool func_001392A8(float* angle, int* passed, int* left, int* right);
+    bool func_001393E0(float* angle, int* passed);
     int func_001394E0(int* value);
+    bool func_00139928(int index);
     int func_00139AB8();
+    float func_0013A0F0();
     void func_0013A220();
     void func_0013A2B0();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
@@ -66,9 +98,17 @@ inline void cComputer::func_0013A5A0(int index)
 }
 
 extern int D_0032DEA4;
+extern int D_0032DE8C; // the current mode number (0-9)
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138210);
+INCLUDE_ASM("_Unknown/tu_00138210", __9cComputerii);
+#ifdef SKIP_ASM
+// 93.7%, see doc/problematic_functions.md
+cComputer::cComputer(const int bucket) : cBoarderHandler(bucket)
+{
+    func_001383B0();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001383B0__9cComputer);
 #ifdef SKIP_ASM
@@ -93,19 +133,19 @@ void cComputer::func_001383B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138438__9cComputer);
+INCLUDE_ASM("_Unknown/tu_00138210", func_00116AB8__9cComputer);
 #ifdef SKIP_ASM
-void cComputer::func_00138438()
+void cComputer::func_00116AB8()
 {
     func_001383B0();
     cBoarder::func_00116AB8();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138460__9cComputer);
+INCLUDE_ASM("_Unknown/tu_00138210", func_00122E20__9cComputer);
 #ifdef SKIP_ASM
-// 92.7%, see doc/problematic_functions.md
-float cComputer::func_00138460()
+// 79.1%, see doc/problematic_functions.md
+float cComputer::func_00122E20()
 {
     if (!D_0032DEA4) {
         return 0.0f;
@@ -117,45 +157,102 @@ float cComputer::func_00138460()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001384B8);
+INCLUDE_ASM("_Unknown/tu_00138210", func_001384B8__9cComputerP14tComputerInput);
+#ifdef SKIP_ASM
+void cComputer::func_001384B8(tComputerInput* input)
+{
+    MEM_fill(input, 0, sizeof(tComputerInput));
+    func_0011CFF0(func_0013A0F0());
+    switch (Unknown428) {
+    case 5:
+        input->Air.Unknown5 = 31;
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 7:
+    case 11:
+    case 12:
+    case 18:
+        func_001389C8(input);
+        break;
+    case 14:
+        func_001387E8(input);
+        break;
+    case 13:
+        func_00138AC0(input);
+        break;
+    case 10:
+        func_001389C0(input);
+        break;
+    case 16:
+        func_00138D60(input);
+        break;
+    case 19:
+        func_00138B60(input);
+        break;
+    case 20:
+        input->Ground.Unknown0 = func_00139AB8();
+        break;
+    case 15:
+        func_00138BB8(input);
+        break;
+    case 8:
+        func_00138628(input);
+        break;
+    case 9:
+    case 17:
+        input->Rail.Unknown0 = 31;
+        break;
+    case 1:
+    case 6:
+    case 21:
+    case 22:
+        break;
+    }
+    func_0013A220();
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138628);
+INCLUDE_ASM("_Unknown/tu_00138210", func_00138628__9cComputerP14tComputerInput);
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001387E8);
+INCLUDE_ASM("_Unknown/tu_00138210", func_001387E8__9cComputerP14tComputerInput);
 
-void func_001389C0()
+INCLUDE_ASM("_Unknown/tu_00138210", func_001389C0__9cComputerP14tComputerInput);
+#ifdef SKIP_ASM
+void cComputer::func_001389C0(tComputerInput* input)
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001389C8__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 // 95.6%, see doc/problematic_functions.md
 void cComputer::func_001389C8(tComputerInput* input)
 {
-    input->Unknown0 = func_00139AB8();
+    input->Ground.Unknown0 = func_00139AB8();
     int value;
     if (func_001394E0(&value)) {
         if (value) {
-            input->Unknown23 = 3;
+            input->Ground.Unknown23 = 3;
         } else {
-            input->Unknown23 = 1;
+            input->Ground.Unknown23 = 1;
         }
     }
     (this->*CurrentHandler)(input);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138AC0__9cComputerPUi);
+INCLUDE_ASM("_Unknown/tu_00138210", func_00138AC0__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
-// 95.1%, see doc/problematic_functions.md
-void cComputer::func_00138AC0(unsigned int* input)
+// 97.5%, see doc/problematic_functions.md
+void cComputer::func_00138AC0(tComputerInput* input)
 {
     Unknown884 = 1;
     Unknown87C = 0;
     Unknown880 = 0;
     if (Unknown57B0.Unknown08 < 0.5f) {
-        int value = static_cast<int>(-func_001372F8(Unknown360) * 31.0f);
-        *input = (*input & ~0x3F00) | ((value & 0x3F) << 8);
+        input->Sit.Unknown8 = static_cast<int>(-func_001372F8(Unknown360) * 31.0f);
         Unknown878 = 26;
     }
 }
@@ -165,15 +262,15 @@ INCLUDE_ASM("_Unknown/tu_00138210", func_00138B60__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 void cComputer::func_00138B60(tComputerInput* input)
 {
-    input->Unknown1 = 0;
-    input->Unknown7 = 0;
-    input->Unknown0 = func_00139AB8();
+    input->Ground.Unknown1 = 0;
+    input->Ground.Unknown7 = 0;
+    input->Ground.Unknown0 = func_00139AB8();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138BB8);
+INCLUDE_ASM("_Unknown/tu_00138210", func_00138BB8__9cComputerP14tComputerInput);
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00138D60);
+INCLUDE_ASM("_Unknown/tu_00138210", func_00138D60__9cComputerP14tComputerInput);
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_00139210__9cComputer);
 #ifdef SKIP_ASM
@@ -192,15 +289,75 @@ int cComputer::func_00139210()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001392A8);
+INCLUDE_ASM("_Unknown/tu_00138210", func_001392A8__9cComputerPfPiT2T2);
+#ifdef SKIP_ASM
+// 98.7%, see doc/problematic_functions.md
+bool cComputer::func_001392A8(float* angle, int* passed, int* left, int* right)
+{
+    tPathEventNode** events;
+    int mask = 0;
+    int count = Unknown57A4->getEventsInRange(Unknown340, Unknown344 + 300.0f, &events, &mask, 0);
+    for (int i = 0; i < count; i++) {
+        if (events[i]->Type == 25) {
+            int arg = events[i]->Arg;
+            *angle = (arg >> 2) * 27.777777f;
+            *left = (arg >> 1) & 1;
+            *right = arg & 1;
+            *passed = events[i]->ParamStart <= Unknown344;
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_001393E0);
+INCLUDE_ASM("_Unknown/tu_00138210", func_001393E0__9cComputerPfPi);
+#ifdef SKIP_ASM
+bool cComputer::func_001393E0(float* angle, int* passed)
+{
+    tPathEventNode** events;
+    int mask = 0;
+    int count = Unknown57A4->getEventsInRange(Unknown340, Unknown344 + 600.0f, &events, &mask, 0);
+    for (int i = 0; i < count; i++) {
+        if (events[i]->Type == 26) {
+            *angle = events[i]->Arg * 27.777777f;
+            *passed = Unknown344 >= events[i]->ParamStart;
+            return true;
+        }
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001394E0__9cComputerPi);
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001396C8);
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_00139928);
+INCLUDE_ASM("_Unknown/tu_00138210", func_00139928__9cComputeri);
+#ifdef SKIP_ASM
+bool cComputer::func_00139928(int index)
+{
+    if (D_0032DE8C == 0) {
+        return true;
+    }
+    bool ret = false;
+    if (Unknown118 != 0 && Unknown120 == index) {
+        switch (Unknown124) {
+        case 0:
+            break;
+        case 1:
+            if (Unknown128 == 0) {
+                ret = true;
+            }
+            break;
+        case 2:
+            ret = true;
+            break;
+        }
+    }
+    return ret;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_001399A8);
 
@@ -214,7 +371,7 @@ INCLUDE_ASM("_Unknown/tu_00138210", func_00139F60);
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A028);
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A0F0);
+INCLUDE_ASM("_Unknown/tu_00138210", func_0013A0F0__9cComputer);
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A220__9cComputer);
 #ifdef SKIP_ASM
@@ -264,4 +421,10 @@ INCLUDE_ASM("_Unknown/tu_00138210", func_0013A5A0__9cComputeri);
 
 INCLUDE_ASM("_Unknown/tu_00138210", __tf9cComputer);
 
-INCLUDE_ASM("_Unknown/tu_00138210", func_0013A628);
+INCLUDE_ASM("_Unknown/tu_00138210", _$_9cComputer);
+#ifdef SKIP_ASM
+// 89.8%, see doc/problematic_functions.md
+cComputer::~cComputer()
+{
+}
+#endif
