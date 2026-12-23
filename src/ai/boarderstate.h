@@ -17,9 +17,6 @@ struct tAIUnknown390 {
     /* 0x18 */ char Unknown18[8];
 };
 
-// The type of cBoarderState's 0x2E0 (unnamed): retail doesn't treat it as an int (func_0012ECA8 loads it before a loop and
-// keeps it across the stores of an int count).
-
 // What a rider keeps about each of the others: how far away he is and in which direction, and the counts between the two.
 // Size 0x20.
 class tAIUnknownSlot {

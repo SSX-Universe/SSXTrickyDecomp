@@ -30,12 +30,13 @@ public:
 
 class cGroundMotionState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ float Unknown08; // where the board's chatter is, in radians (SSX 3's ChatterTime)
 };
 
 class cRailSlideMotionState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char Unknown08[8];
+    /* 0x08 */ float Unknown08; // how far the rider leans on the rail, in degrees or radians (SSX 3's RailLeanAngle)
+    /* 0x0C */ float Unknown0C; // the time on the rail in seconds (SSX 3's RailTime)
 };
 
 // How a wipe-out starts (unnamed).
@@ -49,7 +50,10 @@ struct tAIUnknownWipeOut {
 class cWipeoutMotionState : public cReplayRecordHeader {
 public:
     /* 0x08 */ float Unknown08; // over 0.1 the slide sound is silent
-    /* 0x0C */ char Unknown0C[0x14];
+    /* 0x0C */ float Unknown0C;
+    /* 0x10 */ float Unknown10;
+    /* 0x14 */ float Unknown14;
+    /* 0x18 */ float Unknown18;
     /* 0x20 */ tAIUnknownWipeOut WipeOut;
 };
 
@@ -251,6 +255,10 @@ public:
     /* 0x470 */ tBoarderRenderVector Unknown470;
 };
 
+// Descriptive name: a vector times scale. With the product written in place, cGroundMotion::resolve (94.7%) and
+// cRailSlideMotion::resolve keep the addresses of its temporaries in saved registers.
+inline t4Vector scaled(const t4Vector& v, float scale) { return scale * v; }
+
 // Handler offset 0x480 (motion state 1). Size 0x30.
 class cAirMotion : virtual public cBoarder, private cAirMotionState {
 };
@@ -279,6 +287,17 @@ public:
     void resolve();
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
+    t4Vector func_0010D6F8(); // gives the body the rider's mass, and returns the centre of it
+    void func_0010DAD8(); // gives the body the rider's place and motion
+    void func_0010EBC8(cBoarder* rider); // does nothing
+    void func_0010EBD0(cControllerNode* node);
+    void func_0010ED68(cRollerNode* roller);
+    void func_0010F178();
+    void func_0010F9A0(); // starts the animation for the way he falls
+    void func_0010DCA8(float time, tIntersectInfo* info); // moves the body, and the rider with it
+    void func_0010E190(float time, tIntersectInfo* result); // moves the body out of what it hits
+    float func_0010FC88(const tAIUnknown24* surface, float depth, float depthSpeed);
+    bool func_0010FD58(); // looks for the ground under the body
     /* 0x64 */ char Unknown64[0xC];
     /* 0x70 */ cRigidBody Unknown70; // the body that tumbles
 };
