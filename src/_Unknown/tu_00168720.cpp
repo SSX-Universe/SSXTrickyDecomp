@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 
+// descriptive name
 struct tRiderOption {
     /* 0x00 */ int Id;
     /* 0x04 */ int Unknown04;

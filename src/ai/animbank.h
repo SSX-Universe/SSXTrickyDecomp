@@ -16,6 +16,7 @@ public:
     /* 0x0C */ int Size;
 };
 
+// descriptive name
 struct tSequenceFrames {
     /* 0x00 */ int NameHash;
     /* 0x04 */ char Unknown04[5];
@@ -26,6 +27,7 @@ struct tSequenceFrames {
     /* 0x1C */ unsigned short Unknown1C[4];
 };
 
+// descriptive name
 class tSequenceAnim {
 public:
     tSequenceAnim();
@@ -42,6 +44,7 @@ public:
     /* 0x2A8 */ char* Second;
 };
 
+// descriptive name
 struct tAnimFileHeader {
     /* 0x00 */ short Unknown00;
     /* 0x02 */ short Count;
@@ -49,11 +52,13 @@ struct tAnimFileHeader {
     /* 0x08 */ int SecondOffset;
 };
 
+// descriptive name
 struct tAnimKey {
     /* 0x00 */ unsigned short Bank;
     /* 0x02 */ unsigned short Anim;
 };
 
+// descriptive name
 class tAnimBankEntry {
 public:
     float func_00158798(int anim, int mark);

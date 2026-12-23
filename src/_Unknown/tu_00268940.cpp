@@ -5,6 +5,7 @@
 #include "render/ps2graphicsman.h"
 #include "ui/overlayman_callees.h"
 
+// descriptive name
 struct tDialogData {
     /* 0x00 */ char Unknown00[16];
 };

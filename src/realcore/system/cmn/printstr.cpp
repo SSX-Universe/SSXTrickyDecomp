@@ -11,6 +11,7 @@ enum PRINTDEVICE {
     PRINT_USER_DEVICE = 4,
 };
 
+// descriptive name
 struct tPrintDevice {
     /* 0x00 */ char Unknown00[8];
     /* 0x08 */ unsigned int enabled : 1;

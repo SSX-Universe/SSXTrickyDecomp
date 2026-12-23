@@ -3,6 +3,7 @@
 #include "object/railmannode.h"
 #include "realmem.h"
 
+// descriptive name
 struct tAnimObjectData;
 
 // Animating course objects. The state precedes the controller in each replay constructor.
@@ -20,6 +21,7 @@ public:
     /* 0x28 */ char Unknown28[8];
 };
 
+// descriptive name
 struct tAnimObjectBounds {
     /* 0x00 */ t4Vector Center;
     /* 0x10 */ t4Vector Extent;

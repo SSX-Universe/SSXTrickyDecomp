@@ -34,6 +34,7 @@ public:
 };
 
 // Each of these rider values starts with equal X and Z and a zero Y.
+// descriptive name
 struct tBoarderValue : t3vect {
     tBoarderValue() { func_001230E0(0.0f); }
     void func_001230E0(float value);

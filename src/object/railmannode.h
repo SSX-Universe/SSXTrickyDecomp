@@ -13,7 +13,8 @@ class cBoarder;
 class cGridMesh;
 
 // The same effect is embedded at the end of all three emitter types. Only the fields used
-// by signal handling and replay are known. The name is descriptive.
+// by signal handling and replay are known.
+// descriptive name
 class tNodeEffect {
 public:
     ~tNodeEffect();

@@ -7,6 +7,7 @@
 #include "string.h"
 
 // The allocation labelled "dynamic particles" holds 250 linked records of 0x80 bytes.
+// descriptive name
 struct tDynamicParticle {
     /* 0x00 */ tDynamicParticle* Prev;
     /* 0x04 */ tDynamicParticle* Next;
@@ -15,6 +16,7 @@ struct tDynamicParticle {
     /* 0x60 */ char Unknown60[0x20];
 };
 
+// descriptive name
 struct tParticleSettings {
     /* 0x00 */ char Unknown00[0xA0];
     /* 0xA0 */ t4Vector UnknownA0;
@@ -24,6 +26,7 @@ struct tParticleSettings {
     /* 0xD4 */ char UnknownD4[0xC];
 };
 
+// descriptive name
 struct tParticleSlot {
     /* 0x00 */ int Active;
     /* 0x04 */ tDynamicParticle* Head;

@@ -41,6 +41,7 @@ public:
 
 // The two sentinel nodes are 0x38 bytes apart. The list type name is unknown.
 class cBoarderSequence;
+// descriptive name
 class tSkelSequenceList {
 public:
     void func_0015A600(int frames);

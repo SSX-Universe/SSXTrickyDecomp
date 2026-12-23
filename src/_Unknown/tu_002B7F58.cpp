@@ -5,6 +5,7 @@
 
 int func_002FD260(const char* text);
 
+// descriptive name
 class CString {
 public:
     CString(const char* text);

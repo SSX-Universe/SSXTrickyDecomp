@@ -2,6 +2,7 @@
 #define UNKNOWN_TU_002B6AE0_H
 
 class CCommDriver;
+// descriptive names
 typedef void (*tCommHandler)(int, void*, int, void*);
 typedef int (*tCommStart)(CCommDriver*, int, void*);
 typedef int (*tCommCallback)(CCommDriver*, void*);

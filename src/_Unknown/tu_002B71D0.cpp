@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "_Unknown/tu_002B6AE0.h"
 
+// descriptive name
 struct tDeci2Header {
     /* 0x00 */ unsigned short Size;
     /* 0x02 */ unsigned short Unknown02;
@@ -11,6 +12,7 @@ struct tDeci2Header {
     /* 0x08 */ int Unknown08;
 };
 
+// descriptive name
 struct tDeci2State {
     /* 0x00 */ char Unknown00[0x14];
     /* 0x14 */ int Unknown14;

@@ -3,6 +3,7 @@
 #include "_Unknown/tu_00154688.h"
 #include "ui/overlayman.h"
 
+// descriptive name
 struct tTrickInfoEntry {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ float Unknown04;

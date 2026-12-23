@@ -237,6 +237,7 @@ class cBoarderHandler;
 class cBoarderRender;
 
 // Paired records at 0x20 and 0x200 of the rider handler. Size 0x1E0.
+// descriptive name
 struct tBoarderRenderRecord {
     void clear()
     {
@@ -250,6 +251,7 @@ struct tBoarderRenderRecord {
     /* 0x1C8 */ char Unknown1C8[0x18];
 };
 
+// descriptive name
 struct tBoarderRenderVector {
     /* 0x00 */ float Values[4];
 };
@@ -367,6 +369,7 @@ public:
     /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)
     /* 0x48 */ char Unknown48[0x28];
 };
+// descriptive name
 struct tRiderScoreEvent {
     tRiderScoreEvent() { Type = 0; }
 
@@ -684,6 +687,7 @@ public:
     /* 0x5C */ char Unknown5C[4];
 };
 
+// descriptive name
 struct tGameView {
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ cBxCamera* Unknown10;
@@ -781,11 +785,13 @@ void func_00136EA0(cBoarderHandler* object);
 cBxCamera* func_00181470(int id);
 void func_00180B58(cAIUnknown730* game);
 void func_001FF2B0(cAIUnknown72C* obj, float value);
+// descriptive name
 struct tRaceLoadMode {
     /* 0x00 */ int View;
     /* 0x04 */ char Unknown04[0x60];
 };
 
+// descriptive name
 class tRaceLoadList {
 public:
     tRaceLoadList();

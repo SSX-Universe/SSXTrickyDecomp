@@ -27,11 +27,13 @@ struct tScriptData {
     /* 0x00 */ int NumCommands;
     /* 0x04 */ char* Commands;
 };
+// descriptive name
 struct tInstanceScripts {
     /* 0x00 */ char Unknown00[0x14];
     /* 0x14 */ short Index;
 };
 
+// descriptive name
 struct tCourseScripts {
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ int (*Indices)[7];

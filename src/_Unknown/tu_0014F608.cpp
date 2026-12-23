@@ -3,6 +3,7 @@
 #include "realmem.h"
 
 // Placeholder types based on the allocation labels and the three independent link fields.
+// descriptive name
 struct tOverlap {
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ tOverlap* Next;
@@ -12,6 +13,7 @@ struct tOverlap {
     /* 0x1C */ int Unknown1C;
 };
 
+// descriptive name
 class tOverlapPool {
 public:
     tOverlapPool(int count);
@@ -27,6 +29,7 @@ public:
     /* 0x0C */ tOverlap* Free;
 };
 
+// descriptive name
 class tOverlapList {
 public:
     void func_0014F780(tOverlap* item);
@@ -37,6 +40,7 @@ public:
     /* 0x04 */ tOverlap* Last;
 };
 
+// descriptive name
 class tOverlapIndexPool {
 public:
     tOverlapIndexPool(int count);
@@ -49,6 +53,7 @@ public:
     /* 0x08 */ int* Indices;
 };
 
+// descriptive name
 class tOverlapManager {
 public:
     tOverlapManager();

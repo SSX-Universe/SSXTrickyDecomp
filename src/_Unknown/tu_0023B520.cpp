@@ -7,6 +7,7 @@
 #include "realthread.h"
 #include "string.h"
 
+// descriptive name
 struct tBigFileRequest {
     /* 0x00 */ cAsyncBigFile* Owner;
     /* 0x04 */ char Unknown04[8];

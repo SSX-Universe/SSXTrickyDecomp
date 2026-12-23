@@ -4,6 +4,7 @@
 #include "bx/bxutil.h"
 #include "math/vector.h"
 
+// descriptive name
 struct tSnowCell {
     /* 0x00 */ int Count;
     /* 0x04 */ float Unknown04;

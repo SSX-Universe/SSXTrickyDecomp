@@ -26,11 +26,13 @@ public:
     /* 0x00 */ char Unknown00[0xA4];
 };
 
+// descriptive name
 class tLessonShortBlock {
 public:
     /* 0x00 */ char Unknown00[0x80];
 };
 
+// descriptive name
 struct tLessonControls {
     /* 0x000 */ tLessonBlock Blocks[2];
     /* 0x148 */ tLessonShortBlock ShortBlock;

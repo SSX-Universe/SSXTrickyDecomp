@@ -183,6 +183,7 @@ public:
     /* 0x3 */ unsigned char D;
 };
 
+// descriptive name
 struct tSlotValue {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04;
@@ -222,11 +223,13 @@ public:
     /* 0x34 */ char Unknown34[0x10];
 };
 
+// descriptive name
 struct tBoardInfo {
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ unsigned char Bonuses[4];
 };
 
+// descriptive name
 struct tRiderStat {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04;

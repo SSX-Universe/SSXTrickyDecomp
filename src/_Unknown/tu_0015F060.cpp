@@ -4,6 +4,7 @@
 #include "ai/boardersequence.h"
 #include "sound/bxaudio.h"
 
+// descriptive name
 struct tRiderSequenceInfo {
     /* 0x00 */ char Unknown00[8];
     /* 0x08 */ int UpdateType;
