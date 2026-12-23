@@ -79,7 +79,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_callbackop);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_priorityop);
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_002CA5C0);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_cancelop);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_waitop);
 
