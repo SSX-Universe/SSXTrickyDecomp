@@ -39,6 +39,20 @@ struct ENVELOPE {
     /* 0x4 */ int targetvol;
 };
 
+// One queued request of a stream.
+struct SNDSTREAMREQUEST {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int sndrequesthandle; // the low byte is the stream
+    /* 0x08 */ char Unknown08[0x24];
+};
+
+// A stream.
+struct SNDSTREAMCHANNEL {
+    /* 0x00 */ SNDSTREAMREQUEST* Unknown00; // the requests
+    /* 0x04 */ char Unknown04[0x12];
+    /* 0x16 */ signed char Unknown16; // how many there are
+};
+
 // One effect bus record.
 struct SNDFXBUS {
     /* 0x0 */ int Unknown00;
@@ -357,6 +371,8 @@ int SNDBANKI_findfreekey(void);
 unsigned int iSNDrandom(void);
 int randrange(int range);
 int SNDI_validrendermode(int* index, SNDIPATCHHEADER* patch);
+SNDSTREAMCHANNEL* SNDSTRMI_getstreamptr(int handle);
+SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle);
 void* SNDMEMI_allocz(int size);
 void SNDMEMI_free(void* mem);
 int SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int type);

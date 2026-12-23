@@ -3583,6 +3583,7 @@ SNDPKTPLAY_stop = 0x002DF8C8; //type:func
 SNDPKTPLAY_destroy = 0x002DF978; //type:func
 SNDPKTPLAYI_get__FiiPiT2 = 0x002DF9B8; //type:func
 SNDPKTPLAYI_freeframes__Fiii = 0x002DFC08; //type:func
+SNDSTRMI_getrequestptr__Fi = 0x002DFC70; //type:func
 SNDfxlevel = 0x002DFCF0; //type:func
 SNDrelease = 0x002DFDA0; //type:func
 SND_attrsetdef = 0x002DFE78; //type:func

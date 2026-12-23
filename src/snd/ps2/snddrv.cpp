@@ -49,56 +49,6 @@ void SNDDRV_vu0setmacflags(int flags)
 #endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0save);
-#ifdef SKIP_ASM
-// Saves the VU0 registers (vf1 to vf31, the accumulator and the MAC flags) before the sound thread uses VU0.
-void SNDDRV_vu0save(void* buf)
-{
-    __asm__ volatile(".set push\n"
-                     ".set noreorder\n"
-                     "daddu      $8, %0, $0\n"
-                     "cfc2.i     $9, $vi17\n"
-                     "sqc2       $vf1, 0x0($8)\n"
-                     "sqc2       $vf2, 0x10($8)\n"
-                     "sw         $9, 0x200($8)\n"
-                     "sqc2       $vf3, 0x20($8)\n"
-                     "sqc2       $vf4, 0x30($8)\n"
-                     "ctc2.ni    $9, $vi16\n"
-                     "sqc2       $vf5, 0x40($8)\n"
-                     "sqc2       $vf6, 0x50($8)\n"
-                     "sw         $9, 0x204($8)\n"
-                     "sqc2       $vf7, 0x60($8)\n"
-                     "sqc2       $vf8, 0x70($8)\n"
-                     "vmaddx.xyzw $vf1, $vf0, $vf0x\n"
-                     "sqc2       $vf9, 0x80($8)\n"
-                     "sqc2       $vf10, 0x90($8)\n"
-                     "sqc2       $vf11, 0xA0($8)\n"
-                     "sqc2       $vf12, 0xB0($8)\n"
-                     "sqc2       $vf13, 0xC0($8)\n"
-                     "sqc2       $vf14, 0xD0($8)\n"
-                     "sqc2       $vf15, 0xE0($8)\n"
-                     "sqc2       $vf16, 0xF0($8)\n"
-                     "sqc2       $vf17, 0x100($8)\n"
-                     "sqc2       $vf18, 0x110($8)\n"
-                     "sqc2       $vf19, 0x120($8)\n"
-                     "sqc2       $vf20, 0x130($8)\n"
-                     "sqc2       $vf21, 0x140($8)\n"
-                     "sqc2       $vf22, 0x150($8)\n"
-                     "sqc2       $vf23, 0x160($8)\n"
-                     "sqc2       $vf24, 0x170($8)\n"
-                     "sqc2       $vf25, 0x180($8)\n"
-                     "sqc2       $vf26, 0x190($8)\n"
-                     "sqc2       $vf27, 0x1A0($8)\n"
-                     "sqc2       $vf28, 0x1B0($8)\n"
-                     "sqc2       $vf29, 0x1C0($8)\n"
-                     "sqc2       $vf30, 0x1D0($8)\n"
-                     "sqc2       $vf31, 0x1E0($8)\n"
-                     "sqc2       $vf1, 0x1F0($8)\n"
-                     ".set pop\n"
-                     :
-                     : "r"(buf)
-                     : "$8", "$9", "memory");
-}
-#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0restore);
 #ifdef SKIP_ASM
@@ -590,6 +540,158 @@ void SNDDRV_thread(void* arg)
 #endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_init__Fv);
+#ifdef SKIP_ASM
+// 88.4%, see doc/problematic_functions.md
+// Starts the PS2 driver: the packet buffer, the DTS encoder (spdif mode bit 2), the IOP modules, the sound thread, the
+// software mixer, then the driver on the IOP. Returns 0, or -1 when a module doesn't load.
+int SNDPLATFORM_init()
+{
+    char path[0x80];
+    MIXCONFIG mix;
+    int stateSize;
+    int workSize;
+    int size;
+    int status;
+    unsigned char channels;
+    int i;
+
+    D_003531C0.fastramsize = 0;
+    func_002D0908();
+    D_003531C0.psegments = (SNDDRVSEGMENT*)SNDMEMI_allocz(D_00350FB8.maxbanks * 4);
+    if (D_00350FB8.outputrate == 24000) {
+        D_003531C0.framesamples = 0x100;
+    } else if (D_00350FB8.outputrate == 36000) {
+        D_003531C0.framesamples = 0x180;
+    } else {
+        D_003531C0.framesamples = 0x200;
+    }
+    SNDDRV_initpacketbuffer();
+    if (D_00350FB8.outputspdifmode & 2) {
+        if (D_00350FB8.outputchannels == 5) {
+            D_00353D40(2, D_00350FB8.dtsquality, &stateSize, &workSize);
+        } else {
+            D_00353D40(1, D_00350FB8.dtsquality, &stateSize, &workSize);
+        }
+        if (D_00350FB8.fastramaddr != 0 && workSize < D_00350FB8.fastramsize) {
+            D_003531C0.pdtsstate = (char*)SNDMEMI_allocz(stateSize);
+            D_003531C0.pdtswork = (char*)D_00350FB8.fastramaddr;
+            D_003531C0.fastramsize = workSize;
+        } else {
+            D_003531C0.pdtsstate = (char*)SNDMEMI_allocz(stateSize + workSize);
+            D_003531C0.pdtswork = D_003531C0.pdtsstate + stateSize;
+        }
+        if (D_00350FB8.outputchannels == 5) {
+            D_00353D44(2, D_00350FB8.dtsquality, D_003531C0.pdtsstate);
+        } else {
+            D_00353D44(1, D_00350FB8.dtsquality, D_003531C0.pdtsstate);
+        }
+        size = (D_00350FB8.outputchannels + D_00350FB8.outputlfe) << 10;
+        D_003531C0.UnknownAF4 = (char*)SNDMEMI_allocz(size);
+        libc__unoptimized_memset(D_003531C0.UnknownAF4, 0, size);
+        if (D_00350FB8.outputchannels == 4) {
+            D_003531C0.UnknownAF8[1] = D_003531C0.UnknownAF4;
+            D_003531C0.UnknownAF8[0] = D_003531C0.UnknownAF4 + 0xC00;
+            D_003531C0.UnknownAF8[2] = D_003531C0.UnknownAF4 + 0x800;
+            D_003531C0.UnknownAF8[3] = D_003531C0.UnknownAF4 + 0x400;
+        } else {
+            D_003531C0.UnknownAF8[0] = D_003531C0.UnknownAF4;
+            D_003531C0.UnknownAF8[1] = D_003531C0.UnknownAF4 + 0x1000;
+            D_003531C0.UnknownAF8[2] = D_003531C0.UnknownAF4 + 0x400;
+            D_003531C0.UnknownAF8[3] = D_003531C0.UnknownAF4 + 0xC00;
+            D_003531C0.UnknownAF8[4] = D_003531C0.UnknownAF4 + 0x800;
+            D_003531C0.UnknownAF8[5] = D_003531C0.UnknownAF4 + 0x1400;
+        }
+    }
+    D_003531C0.pvoicetable->Unknown00B = D_00350FB8.fxbus[0].Unknown04;
+    D_003531C0.pvoicetable->Unknown00C = D_00350FB8.iopcpuresamplequality;
+    D_003531C0.memlimitlow = 0x141;
+    D_003531C0.memlimithigh = 0x8000;
+    if (D_003531C0.fastramsize != 0) {
+        D_003531C0.pscratchsave = SNDMEMI_allocz(D_003531C0.fastramsize + 0x10);
+    }
+    func_002D0938();
+    if (D_00353184 == 0) {
+        D_00403B40.maxCount = 1;
+        D_00403B40.initCount = 0;
+        D_003531C0.threadsema = CreateSema(&D_00403B40);
+        func_00309088(0);
+        sceSifInitIopHeap();
+    }
+    if (D_00350FB8.loadiopmodules != 0 && D_00353184 == 0) {
+        path[0] = 0;
+        SNDDRV_strcat((unsigned char*)path, (unsigned char*)D_00350FB8.iopmodulepath);
+        SNDDRV_strcat((unsigned char*)path, (unsigned char*)D_003B9138);
+        if (ps2sdk__sceSifLoadModule(path, 0, 0) < 0 && ps2sdk__sceSifLoadModule(D_003B9148, 0, 0) < 0) {
+            return -1;
+        }
+        path[0] = 0;
+        SNDDRV_strcat((unsigned char*)path, (unsigned char*)D_00350FB8.iopmodulepath);
+        SNDDRV_strcat((unsigned char*)path, (unsigned char*)D_003B9178);
+        if (ps2sdk__sceSifLoadModule(path, 0, 0) < 0 && ps2sdk__sceSifLoadModule(D_003B9188, 0, 0) < 0) {
+            return -1;
+        }
+    }
+    if (D_00353184 == 0) {
+        for (i = 0; i < sizeof(D_003531C0.Unknown328) / sizeof(D_003531C0.Unknown328[0]); i++) {
+            D_003531C0.Unknown328[i].Unknown4 = sceSifAllocIopHeap(0x1000);
+            D_003531C0.Unknown328[i].UnknownC = 0;
+        }
+    }
+    if (D_00353184 == 0) {
+        D_00403B10.entry = SNDDRV_thread;
+        D_00403B10.stack = D_00353F60;
+        D_00403B10.stackSize = 0x2000;
+        D_00403B10.initPriority = 6;
+        D_00403B10.gpReg = &_gp;
+        D_00403B10.option = 0;
+        D_00355F60 = CreateThread(&D_00403B10);
+        StartThread(D_00355F60, 0);
+        ChangeThreadPriority(GetThreadId(), 100);
+    }
+    SNDDRV_initfx((signed char)(D_003531C0.UnknownACC[0] | 0x40), D_00350FB8.fxbus[0].Unknown00);
+    for (i = 0; i < D_00350FB8.numrendermodes; i++) {
+        if (D_00350FB8.rendermode[i] & 4) {
+            mix.Unknown5 = D_00350FB8.outputchannels + D_00350FB8.outputlfe;
+            mix.Unknown4 = D_00350FB8.voicesmaincpu;
+            mix.Unknown0 = D_00350FB8.outputrate;
+            mix.Unknown8 = SNDDRV_freegroupvoice;
+            mix.Unknown6 = 0;
+            MIX_create(&mix);
+            break;
+        }
+    }
+    if (D_00353184 == 0) {
+        do {
+            EE_DI();
+            EE_SYNC_P();
+            EE_READ_STATUS(status);
+        } while (status & EE_STATUS_EIE);
+        func_00308C70(D_00403B90, 0x10);
+        sceSifAddCmdHandler(1, SNDDRV_sifcmdhandler, D_00403C10);
+        EE_EI();
+        do {
+            if (func_003096F8(&D_003531C0.sifclient, 0x534E44, 0) < 0) {
+                return -1;
+            }
+        } while (D_003531C0.sifclient.serve == 0);
+    }
+    D_00403B58.version = 0x72300;
+    D_00403B58.reply = D_003531C0.Unknown040;
+    D_00403B58.Unknown08 = D_003531C0.UnknownAF4;
+    channels = 0;
+    if (D_00350FB8.outputchannels >= 4) {
+        channels = D_00350FB8.outputchannels;
+    }
+    D_00403B58.Unknown10 = channels;
+    D_00403B58.outputlfe = D_00350FB8.outputlfe;
+    D_00403B58.voicesiopcpu = D_00350FB8.voicesiopcpu;
+    D_00403B58.outputrate = D_00350FB8.outputrate;
+    D_00403B58.outputrateiopcpu = D_00350FB8.outputrateiopcpu;
+    SNDDRV_iopcall(0, &D_00403B58, sizeof(SNDDRVINITCMD));
+    D_00353184 = 1;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_restore__Fv);
 #ifdef SKIP_ASM
@@ -879,11 +981,13 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexalloc__Fv);
 // Creates the sound library's mutex, unowned.
 void SNDI_mutexalloc()
 {
+    volatile SNDPLATFORMSTATE* state = &D_003531C0; // shared by the sound thread and the game
+
     D_00403B70.maxCount = 20;
-    D_003531C0.mutexowner = -1;
+    state->mutexowner = -1;
     D_00403B70.initCount = 1;
-    D_003531C0.mutexlocks = 0;
-    D_003531C0.mutex = CreateSema(&D_00403B70);
+    state->mutexlocks = 0;
+    state->mutex = CreateSema(&D_00403B70);
 }
 #endif
 
@@ -892,7 +996,9 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexfree__Fv);
 // 44.0%, see doc/problematic_functions.md
 void SNDI_mutexfree()
 {
-    DeleteSema(D_003531C0.mutex);
+    volatile SNDPLATFORMSTATE* state = &D_003531C0; // shared by the sound thread and the game
+
+    DeleteSema(state->mutex);
 }
 #endif
 
@@ -902,13 +1008,14 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexlock__Fv);
 void SNDI_mutexlock()
 {
     int thread = GetThreadId();
+    volatile SNDPLATFORMSTATE* state = &D_003531C0; // shared by the sound thread and the game
 
-    if (D_003531C0.mutexowner == thread) {
-        D_003531C0.mutexlocks++;
+    if (state->mutexowner == thread) {
+        state->mutexlocks++;
     } else {
-        WaitSema(D_003531C0.mutex);
-        D_003531C0.mutexowner = thread;
-        D_003531C0.mutexlocks++;
+        WaitSema(state->mutex);
+        state->mutexowner = thread;
+        state->mutexlocks++;
     }
 }
 #endif
@@ -919,15 +1026,17 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexunlock__Fv);
 void SNDI_mutexunlock()
 {
     int thread = GetThreadId();
+    volatile SNDPLATFORMSTATE* state = &D_003531C0; // shared by the sound thread and the game
 
-    if (D_003531C0.mutexowner == thread) {
-        D_003531C0.mutexlocks--;
-        if (D_003531C0.mutexlocks == 0) {
-            D_003531C0.mutexowner = -1;
+    if (state->mutexowner == thread) {
+        state->mutexlocks--;
+        if (state->mutexlocks == 0) {
+            state->mutexowner = -1;
         }
     }
-    if (D_003531C0.mutexlocks <= 0) {
-        SignalSema(D_003531C0.mutex);
+    volatile SNDPLATFORMSTATE* after = &D_003531C0;
+    if (after->mutexlocks <= 0) {
+        SignalSema(after->mutex);
     }
 }
 #endif
@@ -1310,13 +1419,35 @@ int SNDPLATFORM_getcurframe(int key)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_startnexttransfer);
 #ifdef SKIP_ASM
-// 90.3%, see doc/problematic_functions.md
+// 94.2%, see doc/problematic_functions.md
+// Descriptive name: sends a block to the IOP once the last transfer is done. SSX 3 calls SNDDRV_sendblock in both
+// functions that use this; here retail has it inlined.
+static inline void sendBlockToIop(unsigned int data, unsigned int addr, int size, int inInterrupt)
+{
+    sceSifDmaData transfer;
+
+    transfer.data = data;
+    transfer.size = size;
+    transfer.addr = (unsigned int)addr;
+    transfer.mode = 0;
+    if (inInterrupt) {
+        iFlushCache(0);
+        while (isceSifDmaStat(D_00358C30) >= 0) {
+        }
+        D_00358C30 = isceSifSetDma(&transfer, 1);
+    } else {
+        FlushCache(0);
+        while (sceSifDmaStat(D_00358C30) >= 0) {
+        }
+        D_00358C30 = sceSifSetDma(&transfer, 1);
+    }
+}
+
 // Starts the next queued sound memory transfer: picks the entry with the highest priority, the lowest id among equals,
 // sends its data to the IOP and then a request for it.
 void SNDDRV_startnexttransfer(int inInterrupt)
 {
     SNDDRVREQUEST request;
-    sceSifDmaData transfer;
     SNDDRVTRANSFER* chosen;
     int count = 0;
     unsigned int best = 0xFFFFFFFF;
@@ -1342,21 +1473,7 @@ void SNDDRV_startnexttransfer(int inInterrupt)
         }
     }
     chosen = &D_003531C0.transfers[(signed char)D_003531C0.nexttransfer];
-    transfer.size = chosen->size;
-    transfer.data = chosen->src;
-    transfer.addr = (unsigned int)D_003531C0.Unknown328[0].Unknown4;
-    transfer.mode = 0;
-    if (inInterrupt) {
-        iFlushCache(0);
-        while (isceSifDmaStat(D_00358C30) >= 0) {
-        }
-        D_00358C30 = isceSifSetDma(&transfer, 1);
-    } else {
-        FlushCache(0);
-        while (sceSifDmaStat(D_00358C30) >= 0) {
-        }
-        D_00358C30 = sceSifSetDma(&transfer, 1);
-    }
+    sendBlockToIop(chosen->src, (unsigned int)D_003531C0.Unknown328[0].Unknown4, chosen->size, inInterrupt);
     D_003531C0.transferactive = 1;
     request.size = sizeof(SNDDRVREQUEST);
     request.Unknown10 = 1;
@@ -1373,8 +1490,76 @@ void SNDDRV_startnexttransfer(int inInterrupt)
 #endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_kicktransfers);
+#ifdef SKIP_ASM
+// 81.2%, see doc/problematic_functions.md
+// Starts the next queued transfer when none is running. Interrupts are off meanwhile, unless it is called from one.
+void SNDDRV_kicktransfers(int inInterrupt)
+{
+    if (inInterrupt == 0) {
+        int status;
+
+        do {
+            EE_DI();
+            EE_SYNC_P();
+            EE_READ_STATUS(status);
+        } while (status & EE_STATUS_EIE);
+    }
+    if (D_003531C0.transferactive == 0 && (signed char)D_003531C0.numtransfers > 0) {
+        SNDDRV_startnexttransfer(inInterrupt);
+    }
+    if (inInterrupt == 0) {
+        EE_EI();
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_queuetransfer);
+#ifdef SKIP_ASM
+// 81.2%, see doc/problematic_functions.md
+// Queues one transfer to sound memory, its size rounded up to 64 bytes, and returns its id; type 0x100 copies straight
+// to IOP memory. Returns 0 when all 28 slots are taken.
+int SNDDRV_queuetransfer(int type, int src, int dst, int size, int priority)
+{
+    SNDDRVTRANSFER* entry;
+    int status;
+    int i;
+
+    if (size & 0x3F) {
+        size += 0x40;
+        size &= 0xFFFFFFC0;
+    }
+    do {
+        EE_DI();
+        EE_SYNC_P();
+        EE_READ_STATUS(status);
+    } while (status & EE_STATUS_EIE);
+    D_003531C0.lasttransferid++;
+    if (D_003531C0.lasttransferid == 0) {
+        D_003531C0.lasttransferid = 1;
+    }
+    if (type == 0x100) {
+        sendBlockToIop(src, dst, size, 0);
+        EE_EI();
+        return D_003531C0.lasttransferid;
+    }
+    for (i = 0; i < 28; i++) {
+        entry = &D_003531C0.transfers[i];
+        if (entry->id == 0) {
+            D_003531C0.numtransfers++;
+            entry->id = D_003531C0.lasttransferid;
+            entry->src = src;
+            entry->dst = dst;
+            entry->size = size;
+            entry->priority = priority;
+            EE_EI();
+            SNDDRV_kicktransfers(0);
+            return D_003531C0.lasttransferid;
+        }
+    }
+    EE_EI();
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_queuedownload);
 #ifdef SKIP_ASM
@@ -1448,23 +1633,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sendblock);
 // Sends a block to the IOP once the last transfer is done.
 void SNDDRV_sendblock(void* data, void* addr, int size, int inInterrupt)
 {
-    sceSifDmaData transfer;
-
-    transfer.data = (unsigned int)data;
-    transfer.size = size;
-    transfer.addr = (unsigned int)addr;
-    transfer.mode = 0;
-    if (inInterrupt) {
-        iFlushCache(0);
-        while (isceSifDmaStat(D_00358C30) >= 0) {
-        }
-        D_00358C30 = isceSifSetDma(&transfer, 1);
-    } else {
-        FlushCache(0);
-        while (sceSifDmaStat(D_00358C30) >= 0) {
-        }
-        D_00358C30 = sceSifSetDma(&transfer, 1);
-    }
+    sendBlockToIop((unsigned int)data, (unsigned int)addr, size, inInterrupt);
 }
 #endif
 

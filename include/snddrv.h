@@ -4,6 +4,7 @@
 // The PS2 driver of EA's sound library (snd/ps2/snddrv). Struct and field names are SSX 3's where the use is the
 // same; the offsets are from the asm.
 #include "dtsencoder.h"
+#include "eeasm.h"
 #include "eekernel.h"
 #include "snd_internal.h"
 #include "sndmix.h"
@@ -77,9 +78,9 @@ struct SNDDRVSEGMENT {
     /* 0x2 */ unsigned short size;
 };
 
-// The driver's state. Shared with the interrupt handler and the sound thread: lasttransferid, numtransfers and
-// nexttransfer are the transfer queue's, which SNDDRV_transferdone works on from the SIF interrupt; mutex, mutexowner
-// and mutexlocks are the mutex between the sound thread and the game's.
+// The driver's state. mutex, mutexowner and mutexlocks are shared by the sound thread and the game: the SNDI_mutex
+// functions read them through a volatile pointer. numtransfers and nexttransfer are shared with the SIF interrupt
+// handler, which ends a transfer and picks the next one.
 struct SNDPLATFORMSTATE {
     /* 0x000 */ int Unknown000[5]; // the data SNDDRV_iopcall sends, and the reply
     /* 0x014 */ sceSifClientData sifclient;
@@ -91,7 +92,7 @@ struct SNDPLATFORMSTATE {
     /* 0x154 */ SNDVOICETABLE* pvoicetable;
     /* 0x158 */ unsigned int* ppackethdr;  // the packet buffer's header; [0] gets servertick
     /* 0x15C */ unsigned int* Unknown15C;  // another block that gets servertick
-    /* 0x160 */ volatile int lasttransferid;
+    /* 0x160 */ int lasttransferid;
     /* 0x164 */ volatile unsigned char numtransfers;
     /* 0x165 */ volatile unsigned char nexttransfer; // the transfer SNDDRV_startnexttransfer picked
     /* 0x166 */ unsigned char transferactive;
@@ -125,9 +126,9 @@ struct SNDPLATFORMSTATE {
     /* 0xB18 */ char* pdtswork;
     /* 0xB1C */ int* UnknownB1C;         // the effect block of the packet buffer: a count, then the settings
     /* 0xB20 */ sceSifDmaData transfer;  // the packet buffer's transfer to the IOP
-    /* 0xB30 */ volatile int mutex;      // the sound library's mutex semaphore
-    /* 0xB34 */ volatile int mutexowner; // the thread holding it, -1 when free
-    /* 0xB38 */ volatile int mutexlocks; // how many times that thread has locked it
+    /* 0xB30 */ int mutex;      // the sound library's mutex semaphore
+    /* 0xB34 */ int mutexowner; // the thread holding it, -1 when free
+    /* 0xB38 */ int mutexlocks; // how many times that thread has locked it
     /* 0xB3C */ int UnknownB3C[7];       // the DMA registers SNDDRV_sprsave saves
     /* 0xB58 */ void* pscratchsave;      // where the scratchpad is saved
 };
@@ -157,7 +158,31 @@ struct SNDDRVSOURCE { // descriptive name
     /* 0x2 */ short level;
 };
 
+// The command that starts the IOP driver.
+struct SNDDRVINITCMD { // descriptive name
+    /* 0x00 */ int version;
+    /* 0x04 */ void* reply;  // the block the IOP writes
+    /* 0x08 */ char* Unknown08; // the DTS encoder's input buffers
+    /* 0x0C */ unsigned short outputrate;
+    /* 0x0E */ unsigned short outputrateiopcpu;
+    /* 0x10 */ unsigned char Unknown10; // the number of output channels, 0 below 4
+    /* 0x11 */ unsigned char outputlfe;
+    /* 0x12 */ unsigned char voicesiopcpu;
+};
+
 extern SNDPLATFORMSTATE D_003531C0;
+extern int D_00353184;               // set once the IOP driver is running
+extern char D_00353F60[];            // the sound thread's stack
+extern int D_00355F60;               // the sound thread
+extern struct ThreadParam D_00403B10; // its parameters
+extern struct SemaParam D_00403B40;  // its semaphore's parameters
+extern SNDDRVINITCMD D_00403B58;
+extern char D_00403B90[];            // the SIF command handler table
+extern char D_00403C10[];            // the data passed to our handler
+extern char D_003B9138[];            // the IOP modules' names, for the module path and for the host
+extern char D_003B9148[];
+extern char D_003B9178[];
+extern char D_003B9188[];
 extern char* D_00353180; // the IOP module path prefix
 extern char D_00353D50[];            // where the sound thread saves VU0
 extern char D_00355F80[];            // the packet buffer
@@ -172,6 +197,7 @@ extern SNDDRVSOURCE D_00358C20[4];   // the same with render mode bit 0x40
 extern int D_00358C30;               // the last SIF transfer
 extern struct SemaParam D_00403B70;  // the mutex's parameters
 
+int SNDPLATFORM_init(void);
 int SNDPLATFORM_outputcaps(void);
 int SNDPLATFORM_outputset(void);
 int SNDPLATFORM_restore(void);
@@ -187,6 +213,13 @@ void SNDI_mutexlock(void);
 void SNDI_mutexunlock(void);
 
 extern "C" {
+void func_00308C70(void* buffer, int count);                              // sceSifSetCmdBuffer
+void sceSifAddCmdHandler(int command, void (*handler)(void* packet, void* data), void* data);
+void func_00309088(int mode);                                             // sceSifInitRpc
+int func_003096F8(sceSifClientData* client, unsigned int id, int mode);   // sceSifBindRpc
+void sceSifInitIopHeap(void);
+int ps2sdk__sceSifLoadModule(const char* path, int argc, const char* argv);
+int ChangeThreadPriority(int thread, int priority);
 unsigned int sceSifSetDma(sceSifDmaData* transfer, int count);
 unsigned int isceSifSetDma(sceSifDmaData* transfer, int count);
 int sceSifDmaStat(unsigned int id);

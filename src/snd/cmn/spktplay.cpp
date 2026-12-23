@@ -344,4 +344,29 @@ void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/spktplay", func_002DFC70);
+INCLUDE_ASM("snd/cmn/spktplay", SNDSTRMI_getrequestptr__Fi);
+#ifdef SKIP_ASM
+// 44.5%, see doc/problematic_functions.md
+// The request with this handle, or 0 when there is none; the stream is the handle's low byte.
+SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle)
+{
+    SNDSTREAMCHANNEL* stream;
+    SNDSTREAMREQUEST* request;
+    int i;
+
+    if (handle < 0) {
+        return 0;
+    }
+    stream = SNDSTRMI_getstreamptr(handle & 0xFF);
+    if (stream == 0) {
+        return 0;
+    }
+    request = stream->Unknown00;
+    for (i = 0; i < stream->Unknown16; i++, request++) {
+        if (request->sndrequesthandle == handle) {
+            return request;
+        }
+    }
+    return 0;
+}
+#endif
