@@ -281,8 +281,14 @@ t4Vector cAIUnknown3E0PartA320::func_0012D6C0(const tBoardSprayStrip* strip, int
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D890__21cAIUnknown3E0PartA320);
 #ifdef SKIP_ASM
+// Descriptive name: a colour channel of a strip, brightened, as the GS takes it. Written in place three times, two of
+// the draw function's stack slots swap (99.99%).
+static inline int brightChannel(float value)
+{
+    return static_cast<int>(bracket(0.0f, value + 0.5286169f, 1.9941003f) * 128.0f);
+}
+
 // Draws every strip that is still alive and in view, as four bands reaching back along its flight.
-// Partial, 99.99% (doc/problematic_functions.md).
 void cAIUnknown3E0PartA320::func_0012D890()
 {
     if (Unknown0018 != 0) {
@@ -305,9 +311,9 @@ void cAIUnknown3E0PartA320::func_0012D890()
             }
             tBoarderRenderVector colour = strip.Unknown3A4;
             greyOut(colour, 0.75041556f);
-            int red = static_cast<int>(bracket(0.0f, colour.Values[1] + 0.5286169f, 1.9941003f) * 128.0f);
-            int green = static_cast<int>(bracket(0.0f, colour.Values[2] + 0.5286169f, 1.9941003f) * 128.0f);
-            int blue = static_cast<int>(bracket(0.0f, colour.Values[3] + 0.5286169f, 1.9941003f) * 128.0f);
+            int red = brightChannel(colour.Values[1]);
+            int green = brightChannel(colour.Values[2]);
+            int blue = brightChannel(colour.Values[3]);
             float lastV = 0.0f; // the texture row of the band's near edge
             t4Vector previous[25]; // where each point of the far edge of the last band was
             for (int k = 0; k < strip.Unknown3B4; k++) {
@@ -803,10 +809,10 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
     if (boarder->Unknown1B4) {
         lean = -lean;
     }
-    t4Vector axis = getRow(boarder->Unknown4A60, 0);
-    t4Vector position = boarder->Unknown2D0;
     const tAIUnknown24* surface = &D_00337C58->Unknown730->Unknown24->Unknown000[boarder->Unknown290];
+    t4Vector axis = boarder->Unknown4A60.getXAxis();
     t4Vector edge = !((axis % boarder->Unknown2A0) + (lean > 0.0f ? surface->Unknown5C : -surface->Unknown5C) * boarder->Unknown2A0);
+    t4Vector position = boarder->Unknown2D0;
     float speed = ~boarder->Unknown150; // the rider's speed; named: the match needs it
     float push = surface->Unknown60 * speed * lean;
     float amount = maxFloat(surface->Unknown58 * (fabsf(lean) - 0.2f), 0.0f);
@@ -824,7 +830,7 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
             Unknown0038 = amount * (1.0f / 3.0f) + Unknown0038 * 0.6666666f;
             if (Unknown0038 > 0.02f) {
                 if (~(position - Unknown0010) > 25.0f) {
-                    func_00130960(boarder->Unknown5AE0->Unknown470, 0);
+                    func_00130960(boarder->Unknown5AE0->Unknown470, false);
                     Unknown0010 = position;
                 }
                 func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, Unknown0038);
@@ -838,10 +844,10 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
         Unknown0034 = 0.0f;
         Unknown0038 = amount;
         Unknown0004 = 0;
-        func_00130960(boarder->Unknown5AE0->Unknown470, 1);
+        func_00130960(boarder->Unknown5AE0->Unknown470, true);
         func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, 0.0f);
         Unknown0010 = position;
-        func_00130960(boarder->Unknown5AE0->Unknown470, 0);
+        func_00130960(boarder->Unknown5AE0->Unknown470, false);
         func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, Unknown0038);
         Unknown0000 = 1;
     }
@@ -867,11 +873,10 @@ void cAIUnknown3E0Part1C20::func_001306B0(const t4Vector& position, const t4Vect
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960__21cAIUnknown3E0Part1C20RC20tBoarderRenderVectori);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960__21cAIUnknown3E0Part1C20RC20tBoarderRenderVectorb);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
 // Adds a particle of about this colour at the start of the trail.
-void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, int arg)
+void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, bool isEnd)
 {
     Unknown0030 += frand(-0.13333334f, 0.13333334f);
     if (Unknown0030 > 0.3f) {
@@ -890,14 +895,13 @@ void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, in
     float scroll = Unknown0004 * 0.25f;
     Unknown0004++;
     particle.Unknown90 = scroll - (static_cast<int>(scroll * (1.0f / 64.0f)) * 64.0f + 32.0f);
-    particle.Unknown9C = arg;
+    particle.Unknown9C = isEnd;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130B98__21cAIUnknown3E0Part1C20);
 #ifdef SKIP_ASM
 // Draws the trail: a fan from the board to the newest particle, then three bands along the older ones.
-// Partial, 97.1% (doc/problematic_functions.md).
 void cAIUnknown3E0Part1C20::func_00130B98()
 {
     if (Unknown0050 != 0) {
@@ -1030,9 +1034,9 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
     float grey = 0.7f;  // how far the colour goes to grey
     float lighten = 0.2f; // and how much is added to it
     const t4Matrix& matrix = boarder->Unknown4A60; // the board's frame
-    t4Vector forward = getRow(matrix, 1);
-    t4Vector up = getRow(matrix, 2);
-    t4Vector side = getRow(matrix, 0);
+    t4Vector forward = matrix.getYAxis();
+    t4Vector up = matrix.getZAxis();
+    t4Vector side = matrix.getXAxis();
     t4Vector throwing(0.0f, 0.0f, 0.0f, 0.0f); // the emitter's velocity
     float speed = ~boarder->Unknown150;
     float rate = 0.0f; // particles a second
@@ -1113,7 +1117,7 @@ void cAIUnknown3E0Part4B60::func_001311B0(cBoarder* boarder)
         int index = (Unknown0004 + Unknown0000++) % 40;
         t4Vector position;
         if (boarder->Unknown424 != MS_Ground) {
-            position = getRow(matrix, 3);
+            position = matrix.getOffset();
         } else {
             position = boarder->Unknown2D0;
         }
@@ -1252,13 +1256,13 @@ void cAIUnknown3E0Part8020::func_00132518()
     Unknown1948 = 0.0f;
     for (int i = 0; i < 100; i++) {
         Records[i].Unknown28 = Records[i].Unknown20 = Records[i].Unknown24 = Records[i].LeftAlpha =
-            Records[i].RightAlpha = Unknown194C;
+            Records[i].RightAlpha = 0.0f;
     }
     Unknown1960 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     Unknown1950 = false;
     Unknown1970 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     Unknown1980 = 0.0f;
-    Current.Unknown20 = Current.Unknown24 = Current.LeftAlpha = Current.RightAlpha = Current.Unknown28 = 0.0f;
+    Current.Unknown28 = Current.Unknown20 = Current.Unknown24 = Current.LeftAlpha = Current.RightAlpha = 0.0f;
 }
 #endif
 

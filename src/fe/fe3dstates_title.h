@@ -7,6 +7,7 @@
 #include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
 #include "main/gamedata.h"
+#include "string.h"
 
 // Inline functions have out-of-line copies in fe/fe3dstates_title (#pragma implementation in the .cpp).
 #pragma interface
@@ -49,7 +50,6 @@ extern int D_0032DEA4;
 int func_001F9D28(void* application);
 void func_002B0F68(cFE3DWidget* widget, int id);
 class tAIUnknownTable;
-int func_002FD260(const char* text); // strlen
 int bxStringHash(char* name);
 // Descriptive name of the helper below: the text table the application keeps at 0x50.
 class cUnknownTextTable;
