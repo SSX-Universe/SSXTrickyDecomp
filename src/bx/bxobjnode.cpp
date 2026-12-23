@@ -411,9 +411,13 @@ INCLUDE_ASM("bx/bxobjnode", equal__C14cBxSortObjNodeP10cBxObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", compare__C14cBxSortObjNodeP10cBxObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DF00__14cBxSortObjNode);
+void func_0017DCF0()
+{
+}
 
-INCLUDE_ASM("bx/bxobjnode", update__14cBxSortObjNode);
+void func_0017DCF8()
+{
+}
 
 INCLUDE_ASM("bx/bxobjnode", _$_14cBxSortObjNode);
 #ifdef SKIP_ASM
@@ -432,9 +436,13 @@ INCLUDE_ASM("bx/bxobjnode", func_0017DD98__14cBxTypeObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", func_0017DDA0__14cBxTypeObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DF00__14cBxTypeObjNode);
+void func_0017DDB0()
+{
+}
 
-INCLUDE_ASM("bx/bxobjnode", update__14cBxTypeObjNode);
+void func_0017DDB8()
+{
+}
 
 INCLUDE_ASM("bx/bxobjnode", _$_14cBxTypeObjNode);
 #ifdef SKIP_ASM
@@ -449,9 +457,13 @@ INCLUDE_ASM("bx/bxobjnode", __tf14cBxTypeObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", _$_Q210cBucketMan13tBucketHeader);
 
-INCLUDE_ASM("bx/bxobjnode", readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame);
+void func_0017DED0()
+{
+}
 
-INCLUDE_ASM("bx/bxobjnode", writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame);
+void func_0017DED8()
+{
+}
 
 INCLUDE_ASM("bx/bxobjnode", getSectionId__10cBxObjNode);
 
@@ -461,9 +473,13 @@ INCLUDE_ASM("bx/bxobjnode", equal__C10cBxObjNodeP10cBxObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", compare__C10cBxObjNodeP10cBxObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DF00__10cBxObjNode);
+void func_0017DF00()
+{
+}
 
-INCLUDE_ASM("bx/bxobjnode", update__10cBxObjNode);
+void func_0017DF08()
+{
+}
 
 // The default constructor: defined inline in bxobjnode.h, emitted here by #pragma implementation.
 INCLUDE_ASM("bx/bxobjnode", __10cBxObjNode);

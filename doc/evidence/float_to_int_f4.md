@@ -100,7 +100,7 @@ No C++ body yet (53):
 | render/ps2graphicsman | `func_001DC3E0` | 4 |
 | render/ps2graphicsman | `func_001DCE08` | 4 |
 | render/ps2graphicsman | `func_001DFF88` | 1 |
-| render/ps2graphicsman | `func_001E1730` | 3 |
+| render/ps2graphicsman | `GetScreenCoord` | 3 |
 | render/ps2graphicsman | `func_001E89C0` | 4 |
 | snd/ps2/dtsencoder | `func_002D76D0` | 1 |
 | snd/ps2/dtsencoder | `func_002D7F38` | 1 |

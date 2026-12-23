@@ -64,7 +64,8 @@ struct tCharModelPart {
     /* 0x3C */ char Unknown3C[0xC];
 };
 
-// Size 0x5900. Only what decompiled code uses is declared.
+// Size 0x5900: the code at 0x00207238 steps through cAIUnknown79C::Unknown3F18 with it. Only what decompiled code uses is
+// declared.
 struct tCharModel {
     /* 0x00 */ int NumParts;
     /* 0x04 */ tCharModelPart* Parts;

@@ -132,7 +132,16 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "memory");
     }
 
-    // The sum, element by element. The instructions are Tricky's own (func_001E7AC0 in render/ps2graphicsman).
+    // The translation (SSX 3's name). Retail copies the row twice where it is passed on (0x001C7E90 and
+    // cPS2GraphicsMan::RenderModel).
+    t4Vector getOffset() const
+    {
+        t4Vector offset(Rows[3]);
+        return offset;
+    }
+
+    // The sum, element by element. The instructions are Tricky's own (GenerateBlendedMatrices, 0x1E7AC0, in
+    // render/ps2graphicsman).
     t4Matrix operator+(const t4Matrix& other) const
     {
         t4Matrix result;

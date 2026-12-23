@@ -146,11 +146,11 @@ cBezierOptionsMenu::cBezierOptionsMenu()
       LightMapsItem(1, &LightMaps, "Light Maps", "On", "Off"), ShadowsItem(2, &Shadows, "Shadows", "On", "Off"),
       NearLODItem(3, &NearLOD, 1000.0f, 3000.0f, "Near LOD"), FarLODItem(4, &FarLOD, 5000.0f, 15000.0f, "Far LOD")
 {
-    WireMode = static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->IsWireModeEnabled();
-    LightMaps = static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->IsLightMapsEnabled();
-    Shadows = static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->IsShadowsEnabled();
-    NearLOD = static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->GetNearLOD();
-    FarLOD = static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->GetFarLOD();
+    WireMode = D_00337C58->Unknown724->func_001EA068()->IsWireModeEnabled();
+    LightMaps = D_00337C58->Unknown724->func_001EA068()->IsLightMapsEnabled();
+    Shadows = D_00337C58->Unknown724->func_001EA068()->IsShadowsEnabled();
+    NearLOD = D_00337C58->Unknown724->func_001EA068()->GetNearLOD();
+    FarLOD = D_00337C58->Unknown724->func_001EA068()->GetFarLOD();
     addItem(&Title, -1);
     addItem(&Space, -1);
     addItem(&WireModeItem, -1);
@@ -167,19 +167,19 @@ void cBezierOptionsMenu::onChange(cMenuItem* item)
 {
     switch (item->ID) {
     case 0:
-        static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->EnableWireMode(WireMode);
+        D_00337C58->Unknown724->func_001EA068()->EnableWireMode(WireMode);
         break;
     case 1:
-        static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->EnableLightMaps(LightMaps);
+        D_00337C58->Unknown724->func_001EA068()->EnableLightMaps(LightMaps);
         break;
     case 2:
-        static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->EnableShadows(Shadows);
+        D_00337C58->Unknown724->func_001EA068()->EnableShadows(Shadows);
         break;
     case 3:
-        static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->SetNearLOD(NearLOD);
+        D_00337C58->Unknown724->func_001EA068()->SetNearLOD(NearLOD);
         break;
     case 4:
-        static_cast<cBezierMan*>(D_00337C58->Unknown724->func_001EA068())->SetFarLOD(FarLOD);
+        D_00337C58->Unknown724->func_001EA068()->SetFarLOD(FarLOD);
         break;
     }
 }

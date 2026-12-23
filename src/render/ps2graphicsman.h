@@ -322,9 +322,6 @@ enum eVifBufState {
     VIFBUF_SENDING = 3 // its DMA is running
 };
 
-// The PS2 graphics manager (0x1DA0 bytes, tag "PS2GraphicsMan"). Only the members used by decompiled code are
-// declared. Names are SSX 3's (PSP names) for the members and methods that do the same job there; the virtuals are
-// in the order of the retail vtable (the slot is in the comment, the type-info entry not counted).
 // The graphics manager's interface, abstract but for a few functions (slots 1 to 98; the derived class describes them).
 // Tricky's has only 0x14 bytes before the derived class's members, the vtable pointer sits at 0x10.
 class cGraphicsMan {
@@ -445,6 +442,9 @@ public:
     static cPS2GraphicsMan* construct(); // makes the PS2 graphics manager
 };
 
+// The PS2 graphics manager (0x1DA0 bytes, tag "PS2GraphicsMan"). Only the members used by decompiled code are
+// declared. Names are SSX 3's (PSP names) for the members and methods that do the same job there; the virtuals are
+// in the order of the retail vtable (the slot is in the comment, the type-info entry not counted).
 class cPS2GraphicsMan : public cGraphicsMan {
 public:
     virtual void Init();                                       // slot 1

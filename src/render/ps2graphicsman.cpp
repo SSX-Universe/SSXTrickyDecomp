@@ -1,5 +1,3 @@
-#ifdef SKIP_ASM
-#endif
 #include "common.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
@@ -1485,6 +1483,8 @@ INCLUDE_ASM("render/ps2graphicsman", func_001DFF88__15cPS2GraphicsManiiPC13cAIUn
 #ifdef SKIP_ASM
 extern t4Matrix D_00341FC0[]; // the bones' matrices of the model being drawn
 
+// 96.9%, see doc/problematic_functions.md
+// Draws the rider's shadow model with its bones, in one colour.
 void cPS2GraphicsMan::func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour)
 {
     int numBones = 0;
@@ -2126,15 +2126,6 @@ t4Vector cPS2GraphicsMan::ProjectToClip(const t4Vector& v)
 
 INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC12tModelRecordPC20tMaterialBlockRecordRC8t4MatrixPC8t4MatrixT4PC8t2Vector);
 #ifdef SKIP_ASM
-// The translation row (SSX 3's t4Matrix::getOffset, a member of math/matrix.h there). Inlined in retail: written in
-// place, RenderModel drops to 98.90%.
-static inline t4Vector getOffset(const t4Matrix& matrix)
-{
-    t4Vector offset;
-    offset.Quad = matrix.Rows[3].Quad;
-    return offset;
-}
-
 // A model that isn't animated gets its meshes' matrices from their parents', unless it's a single mesh with the identity matrix.
 // The packet per context: the mesh matrix and the texture matrices for VU1, then a call to the context's own packet.
 void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
@@ -2185,7 +2176,7 @@ void cPS2GraphicsMan::RenderModel(const tModelRecord* model, const tMaterialBloc
             SetTexture(material->Texture, 0);
             if (material->Unknown40 & 0x40000) {
                 if (Unknown640) {
-                    func_001E93E8(2, CalcSortZ(getOffset(transform)));
+                    func_001E93E8(2, CalcSortZ(transform.getOffset()));
                 } else {
                     func_001E93E8(2, 1);
                 }
@@ -2269,7 +2260,6 @@ void cPS2GraphicsMan::func_001E2948(const tMeshQuadRecord* mesh, t3Vector* verts
 
 INCLUDE_ASM("render/ps2graphicsman", RenderParticleEmitter__15cPS2GraphicsManRC16tParticleEmitter);
 #ifdef SKIP_ASM
-// 99.99%, see doc/problematic_functions.md (only the VU1 address)
 // Sends the emitter to VU1 and runs the particle program on it.
 void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
 {
@@ -2301,7 +2291,6 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
 
 INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFlakes__15cPS2GraphicsManRC12tSnowBoxData);
 #ifdef SKIP_ASM
-// 99.99%, see doc/problematic_functions.md (only the VU1 address)
 // Sends the snow box to VU1 and runs the flake program on it.
 void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
 {
