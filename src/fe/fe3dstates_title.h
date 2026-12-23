@@ -89,7 +89,7 @@ struct tFE3DStateDVDText {
 extern tFE3DStateDVDText D_003480C8[];
 extern const char* D_00348098[]; // the texts of the riders' entries, or 0
 extern float D_00348030; // the line spacing of the lists
-extern int D_003AE51C; // a duration in frames
+extern const int D_003AE51C; // a duration in frames
 extern const float D_003AE524; // the scale of the title
 extern float D_003481C4;
 extern float D_003481C8;

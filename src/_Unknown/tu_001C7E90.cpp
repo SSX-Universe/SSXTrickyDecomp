@@ -253,7 +253,13 @@ INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8D88);
 
 INCLUDE_RODATA("_Unknown/tu_001C7E90", D_0039145C);
 
-INCLUDE_RODATA("_Unknown/tu_001C7E90", D_00391590);
+// The bones the shadow projection reads.
+extern const int D_00391590[6] = {
+    4, 8, 0xC, 0xF, 0x12, 0,
+};
 
-INCLUDE_RODATA("_Unknown/tu_001C7E90", D_003915A8);
+// The board corners it uses.
+extern const int D_003915A8[4] = {
+    0, 1, 2, 3,
+};
 

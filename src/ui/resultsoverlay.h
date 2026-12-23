@@ -163,8 +163,8 @@ public:
 };
 
 extern const unsigned short* D_00338290[3];
-extern int D_00390838[3]; // text ids
-extern int D_00390848[3]; // the pictures of the medals
+extern const int D_00390838[3]; // text ids
+extern const int D_00390848[3]; // the pictures of the medals
 
 // What the next race needs. The backdrop is at 0x258.
 class cNextRaceOverlay : public cResultsOverlay {
@@ -237,8 +237,8 @@ struct tResultsRider {
 
 extern const unsigned short* D_003384B0[3];
 extern tResultsRider D_003382D0[4];
-extern float D_00390810[]; // the x of the marker of each place
-extern int D_00390828[3]; // the picture of each medal
+extern const float D_00390810[]; // the x of the marker of each place
+extern const int D_00390828[3]; // the picture of each medal
 
 // The results of a race: it is a results screen and a memory card screen at once. The backdrop is at 0x10C, the
 // cSaveOverlay part at 0x454, the cResultsOverlay part at 0x88C.

@@ -6589,11 +6589,25 @@ void cUnknown337FE8::func_001C0328(float a, float r, float g, float b)
 }
 #endif
 
-INCLUDE_RODATA("ui/overlayman", D_00390810);
+// The x of the marker of each place.
+extern const float D_00390810[6] = {
+    20.0f, 305.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+};
 
-INCLUDE_RODATA("ui/overlayman", D_00390828);
+// The picture of each medal.
+extern const int D_00390828[3] = {
+    0x29, 0x28, 0x27,
+};
 
-INCLUDE_RODATA("ui/overlayman", D_00390838);
+// Text ids.
+extern const int D_00390838[3] = {
+    0x1D2, 0x1D3, 0x1D1,
+};
 
-INCLUDE_RODATA("ui/overlayman", D_00390848);
+// The pictures of the medals.
+extern const int D_00390848[3] = {
+    0x29, 0x28, 0x27,
+};
+
+INCLUDE_RODATA("ui/overlayman", D_00390858);
 

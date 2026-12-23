@@ -1540,7 +1540,10 @@ INCLUDE_ASM("util/bxps2memcard", __tf8cMemCard);
 
 INCLUDE_RODATA("util/bxps2memcard", _vt$8cMemCard);
 
-INCLUDE_RODATA("util/bxps2memcard", D_003A49E0);
+// The icon files' sizes.
+extern const int D_003A49E0[4] = {
+    0x1F788, 0, 0, 0,
+};
 
 INCLUDE_RODATA("util/bxps2memcard", D_003A49F0);
 
