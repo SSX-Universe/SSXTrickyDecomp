@@ -91,6 +91,7 @@ void func_002BAF10(int callback)
 
 INCLUDE_ASM("lib/spch/spchinit", func_002BAF38);
 #ifdef SKIP_ASM
+// 90.5%, see doc/problematic_functions.md
 int func_002BAF38(int (*sampleRequest)(int), int gameSeed, int sampleDataRate)
 {
     func_002BAED0();

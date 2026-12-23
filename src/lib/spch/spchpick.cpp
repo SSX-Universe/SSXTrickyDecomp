@@ -114,6 +114,7 @@ int iSPCH_MatchSample(int bank, SampleRequest* sample, VoxPhrase* phrase, int* v
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_GetPhraseBank);
 #ifdef SKIP_ASM
+// 92.9%, see doc/problematic_functions.md
 int iSPCH_GetPhraseBank(PhraseKey* key, unsigned int* table, UnkSlotRef* out)
 {
     unsigned int sel = key->b2;
@@ -197,6 +198,7 @@ int iSPCH_CheckTemplateSample(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SampleExists);
 #ifdef SKIP_ASM
+// 97.2%, see doc/problematic_functions.md
 int iSPCH_SampleExists(PhrasePickInfo* pick, VOXBANKHDR* bank, int sample)
 {
     int result = 1;
@@ -266,6 +268,7 @@ int func_002BCCD0(int a)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceLength);
 #ifdef SKIP_ASM
+// 95.2%, see doc/problematic_functions.md
 int iSPCH_SentenceLength(VoxSentence* sentence, SentencePickInfo* q)
 {
     int total = 0;
@@ -292,6 +295,7 @@ int iSPCH_DecodeWeight(unsigned char a)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_OrderSentences);
 #ifdef SKIP_ASM
+// 93.6%, see doc/problematic_functions.md
 // A weighted random order of an event's sentences; those without weight come last.
 void iSPCH_OrderSentences(UnkEventRec* rec, unsigned char* order)
 {
@@ -349,6 +353,7 @@ int iSPCH_RepeatEvent(UnkEventRec* rec, int channel)
 
 INCLUDE_ASM("lib/spch/spchpick", func_002BCF90);
 #ifdef SKIP_ASM
+// 68.3%, see doc/problematic_functions.md
 int func_002BCF90(VoxSentence* r, int kind)
 {
     unsigned int mode = r->b3 & 3;
@@ -385,6 +390,7 @@ int func_002BCFD8(int index, int column)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceGetChoices);
 #ifdef SKIP_ASM
+// 70.3%, see doc/problematic_functions.md
 // Lists the candidate samples of every phrase of a sentence; 1 when each phrase has some.
 int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* sentence, int* values, int settings, int missed, int mode)
 {
@@ -457,6 +463,7 @@ void iSPCH_RandomizeSentencePicks(VoxSentence* sentence, SentencePickInfo* q)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_IterateChoice);
 #ifdef SKIP_ASM
+// 94.1%, see doc/problematic_functions.md
 int iSPCH_IterateChoice(VoxSentence* r, PhrasePickInfo* entries)
 {
     int wrapped = 0;
@@ -486,6 +493,7 @@ int iSPCH_IterateChoice(VoxSentence* r, PhrasePickInfo* entries)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentenceIteratively);
 #ifdef SKIP_ASM
+// 80.9%, see doc/problematic_functions.md
 // Steps through the combinations until the sentence is shorter than the limit.
 int iSPCH_ChooseSentenceIteratively(VoxSentence* sentence, SentencePickInfo* q, int limit)
 {
@@ -510,6 +518,7 @@ int iSPCH_ChooseSentenceIteratively(VoxSentence* sentence, SentencePickInfo* q, 
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_PickPhraseSample);
 #ifdef SKIP_ASM
+// 94.9%, see doc/problematic_functions.md
 // Picks one of a phrase's samples: any one, storing a parameter for later phrases (0xFE), or one that matches a
 // stored parameter (0xFF).
 int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInfo* pick)
@@ -562,6 +571,7 @@ int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInf
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceMakeChoice);
 #ifdef SKIP_ASM
+// 84.4%, see doc/problematic_functions.md
 int iSPCH_SentenceMakeChoice(SentencePickInfo* q, VoxSentence* sentence, int mode, int limit)
 {
     int result;
@@ -625,6 +635,7 @@ void iSPCH_ConstantRuleSet(EventKey* key, RuleTable* table, VoxSentence* sentenc
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_MakeSampleRequests);
 #ifdef SKIP_ASM
+// 84.3%, see doc/problematic_functions.md
 // Hands the chosen samples of a sentence to the game; returns their length in percent of the data rate.
 int iSPCH_MakeSampleRequests(VoxSentence* sentence, EventKey* key, int first)
 {
@@ -685,6 +696,7 @@ void func_002BDAD0(SentencePickInfo* q)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_InitSentenceChoice);
 #ifdef SKIP_ASM
+// 92.4%, see doc/problematic_functions.md
 void iSPCH_InitSentenceChoice(void)
 {
     int i;
@@ -710,6 +722,7 @@ void iSPCH_InitSentenceChoice(void)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SaveChosenSentence);
 #ifdef SKIP_ASM
+// 96.1%, see doc/problematic_functions.md
 void iSPCH_SaveChosenSentence(SentencePickInfo* q, int key, int w0, VoxSentence* rec, int b8, int* data)
 {
     int n;
@@ -811,6 +824,7 @@ int func_002BDDF0(unsigned int word, unsigned int v, int j)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 #ifdef SKIP_ASM
+// 83.7%, see doc/problematic_functions.md
 int iSPCH_ChooseSentence(int* data)
 {
     unsigned char order[100];

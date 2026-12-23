@@ -167,6 +167,7 @@ void iSPCHBank_AddToQueue(VOXBANKHDR* slot, int value)
 
 INCLUDE_ASM("lib/spch/spchbank", iSPCHBank_GetSampleTimeInQueue);
 #ifdef SKIP_ASM
+// 93.3%, see doc/problematic_functions.md
 int iSPCHBank_GetSampleTimeInQueue(VOXBANKHDR* slot, int value)
 {
     int count = slot->count;
@@ -235,6 +236,7 @@ void iSPCH_SetCycleBits(VOXBANKHDR* bank)
 
 INCLUDE_ASM("lib/spch/spchbank", func_002BB4F0);
 #ifdef SKIP_ASM
+// 79.9%, see doc/problematic_functions.md
 // Whether a bank's repeat queue is still as it was loaded: position 0, every entry 0xFF.
 inline int isQueueEmpty(VOXBANKHDR* bank)
 {

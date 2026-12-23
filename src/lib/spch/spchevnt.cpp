@@ -149,6 +149,7 @@ int func_002BB7D0(EventKey* key)
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitEventQueue);
 #ifdef SKIP_ASM
+// 79.8%, see doc/problematic_functions.md
 void iSPCH_InitEventQueue(void)
 {
     int i;
@@ -177,6 +178,7 @@ void iSPCH_InitEventQueue(void)
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_FindEventSlot);
 #ifdef SKIP_ASM
+// 92.9%, see doc/problematic_functions.md
 int iSPCH_FindEventSlot(unsigned int level, int slot, int flag)
 {
     int result = -1;
@@ -236,6 +238,7 @@ int iSPCH_CheckLastEventIndex(int index)
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BBA80);
 #ifdef SKIP_ASM
+// 92.1%, see doc/problematic_functions.md
 int func_002BBA80(int* data)
 {
     EventKey key;
@@ -317,6 +320,7 @@ int func_002BBA80(int* data)
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_AddEventV);
 #ifdef SKIP_ASM
+// 76.4%, see doc/problematic_functions.md
 void SPCH_AddEventV(int first, int count, ...)
 {
     int args[20];
@@ -627,6 +631,7 @@ void func_002BC5D8(void)
 
 INCLUDE_ASM("lib/spch/spchevnt", func_002BC5E0);
 #ifdef SKIP_ASM
+// 90.4%, see doc/problematic_functions.md
 int func_002BC5E0(int slot)
 {
     int result = 0;

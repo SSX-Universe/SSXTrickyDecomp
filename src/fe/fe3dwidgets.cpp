@@ -8,11 +8,32 @@
 #include "main/lessonman.h"
 #include "ui/overlayman_callees.h"
 #include "main/memcard.h"
+#include "render/ps2graphicsman.h"
+#include "ui/overlayrecord.h"
 #include <string.h>
 
 // Message tests (the message's type word is 0x4800 / 0x5000).
 int func_0026CE78(const int* message);
 int func_0026CE88(const int* message);
+int func_0026CE98(const int* message);
+int func_0026CEA8(const int* message);
+struct tFE3DUnknown74;
+int func_0026CE08(tFE3DUnknown74* message);
+
+void func_0014EEE8(tARGB* out, const tVec4F* colour); // the asm calls it tARGB::tARGB
+void* func_002AC4B0(void* object, int index);         // the overlay record of an icon
+void func_001FC728(void* record, float a, float b, int arg, float c, float d, float tileWidth, float tileHeight);
+void func_001957D8(cUnknown195FF0* text, int a, int b);
+// Draw a line of text at (x, y): 16-bit and 8-bit characters.
+void func_0019D0C0(tFE3DFont* font, const unsigned short* text, float x, float y, float scale);
+void func_0019CF70(tFE3DFont* font, const char* text, float x, float y, float scale);
+void func_0019D3F0(tFE3DFont* font, const char* text, float scale, float x, float y);
+void func_0017CD30(unsigned short* out, const unsigned short* text, int count);
+
+extern t4Vector D_003D36F0; // white
+extern t4Vector D_003D3700;
+extern float D_00348464; // the width and the height of a cell of the name entry
+extern float D_00348468;
 
 // Width of a string in a font at a scale (the 8-bit and the 16-bit version); the vector, when given, receives the extent.
 int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale);
@@ -22,6 +43,22 @@ int func_0019DC78(tFE3DFont* font, const unsigned short* text, t4Vector* extent,
 extern char D_003B7F58[];
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__9cFE3DIcon);
+#ifdef SKIP_ASM
+// 99.4%, see doc/problematic_functions.md
+void cFE3DIcon::unknownSlot11()
+{
+    if (!Unknown14) {
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int saved = graphics->func_001E9448();
+    graphics->func_001E9458(saved + Unknown70);
+    func_0014EEE8(&D_00337FE8, &Unknown60);
+    func_001FC178(func_002AC4B0(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown114,
+                  Unknown100.Vector.X, Unknown100.Vector.Y);
+    graphics->func_001E9458(saved);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002ADDB0__9cFE3DIconiff);
 #ifdef SKIP_ASM
@@ -35,6 +72,19 @@ void cFE3DIcon::func_002ADDB0(int value, float x, float y)
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002ADE40__9cFE3DIconiiff);
+#ifdef SKIP_ASM
+// Shows an icon at a size and starts its colour pulsing.
+void cFE3DIcon::func_002ADE40(int icon, int duration, float x, float y)
+{
+    unknownSlot38(t4Vector(x, y, 0, 0));
+    Unknown110 = icon;
+    unknownSlot9(reinterpret_cast<const tVec4F&>(D_003D36F0));
+    func_002AC348(5, D_003D3700);
+    func_002AC3B0(5, D_003D36F0, duration, 0);
+    unknownSlot3(0);
+    Unknown114 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002ADF18__9cFE3DIcon);
 #ifdef SKIP_ASM
@@ -71,16 +121,89 @@ void cFE3DIcon::func_002ADF88()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__14cFE3DTiledIcon);
+#ifdef SKIP_ASM
+// 99.8%, see doc/problematic_functions.md
+void cFE3DTiledIcon::unknownSlot11()
+{
+    if (!Unknown14) {
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int saved = graphics->func_001E9448();
+    graphics->func_001E9458(saved + Unknown70);
+    func_0014EEE8(&D_00337FE8, &Unknown60);
+    func_001FC728(func_002AC4B0(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown114,
+                  Unknown100.Vector.X, Unknown100.Vector.Y, Unknown120, Unknown124);
+    graphics->func_001E9458(saved);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AE098);
+INCLUDE_ASM("fe/fe3dwidgets", func_002AE098__11cFE3DWEntryii);
+#ifdef SKIP_ASM
+// 97.1%, see doc/problematic_functions.md
+void cFE3DWEntry::func_002AE098(int icon, int text)
+{
+    cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Unknown110);
+    float width = static_cast<tOverlayRecord*>(func_002AC4B0(this, icon))->ScaleX;
+    float height = static_cast<tOverlayRecord*>(func_002AC4B0(this, icon))->ScaleY;
+    if (width > 17.0f) {
+        width = 17.0f;
+    }
+    if (height > 17.0f) {
+        height = 17.0f;
+    }
+    iconWidget->func_002ADDB0(icon, width, height);
+    iconWidget->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Unknown114);
+    Unknown118 = 5.0f;
+    line->func_002B15E8(text);
+    line->Unknown118 = 0.7f;
+    line->Unknown114 = 0;
+    line->unknownSlot9(tVec4F(1.0f, 0, 0, 0));
+    Unknown120 = t4Vector(0, height, 0, 1.0f);
+    Unknown11C = 1;
+    Unknown140 = t4Vector(0, height, 0, 1.0f);
+    Unknown130 = 2;
+    Unknown118 = 4.0f;
+    unknownSlot39();
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AE230);
+INCLUDE_ASM("fe/fe3dwidgets", func_002AE230__11cFE3DWEntryii);
+#ifdef SKIP_ASM
+// 97.0%, see doc/problematic_functions.md
+void cFE3DWEntry::func_002AE230(int icon, int text)
+{
+    cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Unknown114);
+    float width = static_cast<tOverlayRecord*>(func_002AC4B0(this, icon))->ScaleX;
+    float height = static_cast<tOverlayRecord*>(func_002AC4B0(this, icon))->ScaleY;
+    if (width > 17.0f) {
+        width = 17.0f;
+    }
+    if (height > 17.0f) {
+        height = 17.0f;
+    }
+    iconWidget->func_002ADDB0(icon, width, height);
+    iconWidget->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Unknown110);
+    line->func_002B15E8(text);
+    line->Unknown118 = 0.7f;
+    line->Unknown114 = 0;
+    line->unknownSlot9(tVec4F(1.0f, 0, 0, 0));
+    Unknown120 = t4Vector(0, height + 1.0f, 0, 1.0f);
+    Unknown11C = 1;
+    Unknown140 = t4Vector(0, height + 1.0f, 0, 1.0f);
+    Unknown130 = 2;
+    Unknown118 = 4.0f;
+    unknownSlot39();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE3C0__16cFE3DProgressBar);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE760__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-// 94%, see doc/problematic_functions.md
+// 94.4%, see doc/problematic_functions.md
 float cFE3DProgressBar::func_002AE760()
 {
     Unknown160 = Unknown160 + Unknown164;
@@ -96,7 +219,7 @@ float cFE3DProgressBar::func_002AE760()
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE7F0__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-// 94%, see doc/problematic_functions.md
+// 94.4%, see doc/problematic_functions.md
 float cFE3DProgressBar::func_002AE7F0()
 {
     Unknown160 = Unknown160 - Unknown164;
@@ -113,6 +236,39 @@ float cFE3DProgressBar::func_002AE7F0()
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__16cFE3DProgressBar);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__16cFE3DProgressBarPCi);
+#ifdef SKIP_ASM
+// 98.8%, see doc/problematic_functions.md
+// Moves the bar when the message is the direction it grows or shrinks in, and tells the widget at that end and the state.
+int cFE3DProgressBar::unknownSlot28(const int* message)
+{
+    if (Unknown0A4 || !message[0]) {
+        return 0;
+    }
+    if ((Unknown168 == 0 && func_0026CEA8(message)) || (Unknown168 == 1 && func_0026CE98(message)) ||
+        (Unknown168 == 2 && func_0026CE78(message)) || (Unknown168 == 3 && func_0026CE88(message))) {
+        func_002AE760();
+        if (Unknown18C) {
+            Unknown18C->unknownSlot3(1);
+        }
+        if (Unknown0EC) {
+            Unknown0EC->func_002763B0(reinterpret_cast<const int*>(this));
+        }
+        return 1;
+    }
+    if ((Unknown168 == 0 && func_0026CE98(message)) || (Unknown168 == 1 && func_0026CEA8(message)) ||
+        (Unknown168 == 2 && func_0026CE88(message)) || (Unknown168 == 3 && func_0026CE78(message))) {
+        func_002AE7F0();
+        if (Unknown188) {
+            Unknown188->unknownSlot3(1);
+        }
+        if (Unknown0EC) {
+            Unknown0EC->func_002763B0(reinterpret_cast<const int*>(this));
+        }
+        return 1;
+    }
+    return func_0026CE08(reinterpret_cast<tFE3DUnknown74*>(const_cast<int*>(message))) != 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__15cFE3DWTextEntryRC6tVec4F);
 #ifdef SKIP_ASM
@@ -252,12 +408,86 @@ void cFE3DWTextEntry::destroyListNode()
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot36__11cFE3DWEntryP8t3VectorT1);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__11cFE3DWEntryP8t4Vector);
+#ifdef SKIP_ASM
+// 88.5%, see doc/problematic_functions.md
+// The size of the entry: its first widget (or the size given for it), the gap and the second widget.
+void cFE3DWEntry::unknownSlot37(t4Vector* out)
+{
+    t4Vector size;
+    out->Vector.X = out->Vector.Y = out->Vector.Z = 0;
+    Unknown110->unknownSlot37(&size);
+    if (size.Vector.X < Unknown120.Vector.X) {
+        size.Vector.X = Unknown120.Vector.X;
+    }
+    if (size.Vector.Y < Unknown120.Vector.Y) {
+        size.Vector.Y = Unknown120.Vector.Y;
+    }
+    if (Unknown120.Vector.X == 0) {
+        if ((Unknown11C >> 1) & 1) {
+            out->Vector.X = size.Vector.X;
+        } else if (!(Unknown11C & 3)) {
+            out->Vector.X = size.Vector.X * 0.5f;
+        }
+    } else {
+        out->Vector.X = Unknown120.Vector.X;
+    }
+    if (Unknown120.Vector.Y == 0) {
+        if ((Unknown11C >> 2) & 1) {
+            out->Vector.Y = size.Vector.Y;
+        } else if (!(Unknown11C & 0xC)) {
+            out->Vector.Y = size.Vector.Y * 0.5f;
+        }
+    } else {
+        out->Vector.Y = Unknown120.Vector.Y;
+    }
+    out->Vector.X += Unknown118;
+    if (Unknown114) {
+        t4Vector other;
+        Unknown114->unknownSlot37(&other);
+        if (Unknown140.Vector.X == 0) {
+            if ((Unknown130 >> 1) & 1) {
+                out->Vector.X += other.Vector.X;
+            } else if (!(Unknown130 & 3)) {
+                out->Vector.X += other.Vector.X * 0.5f;
+            }
+        } else {
+            out->Vector.X += Unknown140.Vector.X;
+        }
+        if (Unknown140.Vector.Y == 0) {
+            if ((Unknown130 >> 2) & 1) {
+                out->Vector.Y = other.Vector.Y < out->Vector.Y ? out->Vector.Y : other.Vector.Y;
+            } else if (!(Unknown130 & 0xC)) {
+                float half = other.Vector.Y * 0.5f;
+                out->Vector.Y = half < out->Vector.Y ? out->Vector.Y : half;
+            }
+        } else {
+            out->Vector.Y = Unknown140.Vector.Y < out->Vector.Y ? out->Vector.Y : Unknown140.Vector.Y;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__11cFE3DWEntry);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot13__11cFE3DWEntryRC8t4Vector);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__11cFE3DWEntry);
+#ifdef SKIP_ASM
+void cFE3DWEntry::unknownSlot11()
+{
+    if (!Unknown14) {
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int saved = graphics->func_001E9448();
+    graphics->func_001E9458(saved + Unknown70);
+    Unknown110->unknownSlot11();
+    if (Unknown114) {
+        Unknown114->unknownSlot11();
+    }
+    graphics->func_001E9458(saved);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AFF90__13cFE3DWListBoxP9cListNode);
 #ifdef SKIP_ASM
@@ -280,6 +510,40 @@ int cFE3DWListBox::func_002AFFD0()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__13cFE3DWListBoxPCi);
+#ifdef SKIP_ASM
+// 99.9%, see doc/problematic_functions.md
+// Moves the selection through the list, wrapping round at the ends.
+int cFE3DWListBox::unknownSlot28(const int* message)
+{
+    if (Unknown110) {
+        if (func_0026CE98(message)) {
+            Unknown110->unknownSlot29(0);
+            Unknown110 = static_cast<cFE3DWidget*>(Unknown110->Prev);
+            if (Unknown110->isSentinel()) {
+                Unknown110 = static_cast<cFE3DWidget*>(Unknown114.last());
+            }
+            Unknown110->unknownSlot29(1);
+            if (Unknown0EC) {
+                Unknown0EC->func_002763B0(reinterpret_cast<const int*>(this));
+            }
+            return 1;
+        }
+        if (func_0026CEA8(message)) {
+            Unknown110->unknownSlot29(0);
+            Unknown110 = static_cast<cFE3DWidget*>(Unknown110->Next);
+            if (Unknown110->isSentinel()) {
+                Unknown110 = static_cast<cFE3DWidget*>(Unknown114.first());
+            }
+            Unknown110->unknownSlot29(1);
+            if (Unknown0EC) {
+                Unknown0EC->func_002763B0(reinterpret_cast<const int*>(this));
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", destroyListNode__13cFE3DWListBox);
 #ifdef SKIP_ASM
@@ -326,6 +590,17 @@ void cFE3DWNameEntry::func_002B0428(char value)
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__15cFE3DWNameEntryP8t4Vector);
+#ifdef SKIP_ASM
+// 86.0%, see doc/problematic_functions.md
+// The size of the grid of 42 characters.
+void cFE3DWNameEntry::unknownSlot37(t4Vector* out)
+{
+    int columns = Unknown114;
+    int rows = (columns + 41) / columns;
+    out->Vector.X = columns * D_00348464 * Unknown118 - D_00348464 * 0.5f * Unknown118;
+    out->Vector.Y = rows * D_00348468 * Unknown118;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", destroyListNode__15cFE3DWNameEntry);
 #ifdef SKIP_ASM
@@ -345,6 +620,20 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__15cFE3DWNameEntryPCi);
 INCLUDE_ASM("fe/fe3dwidgets", func_002B0B90);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__10cFE3DWText);
+#ifdef SKIP_ASM
+// 99.9%, see doc/problematic_functions.md
+void cFE3DWText::unknownSlot11()
+{
+    if (!Unknown14) {
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int saved = graphics->func_001E9448();
+    graphics->func_001E9458(saved + Unknown70);
+    func_001957D8(&Unknown12C, -1, 0);
+    graphics->func_001E9458(saved);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot12__10cFE3DWText);
 #ifdef SKIP_ASM
@@ -356,7 +645,7 @@ void cFE3DWText::unknownSlot12()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__10cFE3DWTextP8t4Vector);
 #ifdef SKIP_ASM
-// 90%, see doc/problematic_functions.md
+// 90.0%, see doc/problematic_functions.md
 void cFE3DWText::unknownSlot37(t4Vector* out)
 {
     *out = t4Vector(Unknown12C.func_001964D8(), Unknown12C.func_00196530(), 0.0f, 0.0f);
@@ -450,6 +739,37 @@ void cFE3DWSingleLineText::unknownSlot39()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__20cFE3DWSingleLineText);
+#ifdef SKIP_ASM
+// 85.7%, see doc/problematic_functions.md
+void cFE3DWSingleLineText::unknownSlot11()
+{
+    if (!Unknown14) {
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int saved = graphics->func_001E9448();
+    graphics->func_001E9458(saved + Unknown70);
+    func_0014EEE8(&D_00337FE8, &Unknown60);
+    if (Unknown11C) {
+        if (Unknown114) {
+            func_0019D568(reinterpret_cast<int>(Unknown110), static_cast<const unsigned short*>(Unknown124), Unknown118,
+                          Unknown80.Vector.X, Unknown80.Vector.Y);
+        } else {
+            func_0019D0C0(Unknown110, static_cast<const unsigned short*>(Unknown124), Unknown80.Vector.X,
+                          Unknown80.Vector.Y, Unknown118);
+        }
+    } else {
+        if (Unknown114) {
+            func_0019D3F0(Unknown110, static_cast<const char*>(Unknown124), Unknown118, Unknown80.Vector.X,
+                          Unknown80.Vector.Y);
+        } else {
+            func_0019CF70(Unknown110, static_cast<const char*>(Unknown124), Unknown80.Vector.X, Unknown80.Vector.Y,
+                          Unknown118);
+        }
+    }
+    graphics->func_001E9458(saved);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot12__20cFE3DWSingleLineText);
 #ifdef SKIP_ASM
@@ -461,7 +781,7 @@ void cFE3DWSingleLineText::unknownSlot12()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__20cFE3DWSingleLineTextP8t4Vector);
 #ifdef SKIP_ASM
-// 68%, see doc/problematic_functions.md
+// 68.3%, see doc/problematic_functions.md
 void cFE3DWSingleLineText::unknownSlot37(t4Vector* out)
 {
     *out = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
@@ -556,6 +876,65 @@ cFE3DWColouredText::~cFE3DWColouredText() {}
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DWColouredText);
+#ifdef SKIP_ASM
+// 84.7%, see doc/problematic_functions.md
+// Draws the first Unknown140 characters in the text's own colour and the ones after the next in the widget's.
+void cFE3DWColouredText::unknownSlot11()
+{
+    if (!Unknown14) {
+        return;
+    }
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    int saved = graphics->func_001E9448();
+    float x = Unknown80.Vector.X;
+    graphics->func_001E9458(saved + Unknown70);
+    if (Unknown140 > 0) {
+        int width;
+        func_0014EEE8(&D_00337FE8, &Unknown130);
+        if (Unknown11C) {
+            unsigned short buffer[256];
+            func_0017CD30(buffer, static_cast<const unsigned short*>(Unknown124), Unknown140);
+            buffer[Unknown140] = 0;
+            if (Unknown114) {
+                func_0019D568(reinterpret_cast<int>(Unknown110), buffer, Unknown118, x, Unknown80.Vector.Y);
+            } else {
+                func_0019D0C0(Unknown110, buffer, x, Unknown80.Vector.Y, Unknown118);
+            }
+            width = func_0019DC78(Unknown110, buffer, 0, Unknown118);
+        } else {
+            char buffer[256];
+            strncpy(buffer, static_cast<const char*>(Unknown124), Unknown140);
+            buffer[Unknown140] = 0;
+            if (Unknown114) {
+                func_0019D3F0(Unknown110, buffer, Unknown118, x, Unknown80.Vector.Y);
+            } else {
+                func_0019CF70(Unknown110, buffer, x, Unknown80.Vector.Y, Unknown118);
+            }
+            width = func_0019DA30(Unknown110, buffer, 0, Unknown118);
+        }
+        x += width;
+        func_0014EEE8(&D_00337FE8, &Unknown60);
+    } else {
+        func_0014EEE8(&D_00337FE8, &Unknown130);
+    }
+    if (Unknown11C) {
+        const unsigned short* text = static_cast<const unsigned short*>(Unknown124) + Unknown140 + 1;
+        if (Unknown114) {
+            func_0019D568(reinterpret_cast<int>(Unknown110), text, Unknown118, x, Unknown80.Vector.Y);
+        } else {
+            func_0019D0C0(Unknown110, text, x, Unknown80.Vector.Y, Unknown118);
+        }
+    } else {
+        const char* text = static_cast<const char*>(Unknown124) + Unknown140 + 1;
+        if (Unknown114) {
+            func_0019D3F0(Unknown110, text, Unknown118, x, Unknown80.Vector.Y);
+        } else {
+            func_0019CF70(Unknown110, text, x, Unknown80.Vector.Y, Unknown118);
+        }
+    }
+    graphics->func_001E9458(saved);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot12__18cFE3DWColouredText);
 #ifdef SKIP_ASM
@@ -567,6 +946,7 @@ void cFE3DWColouredText::unknownSlot12()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__18cFE3DWColouredTextP8t4Vector);
 #ifdef SKIP_ASM
+// 95.8%, see doc/problematic_functions.md
 void cFE3DWColouredText::unknownSlot37(t4Vector* out)
 {
     cFE3DWSingleLineText::unknownSlot37(out);
@@ -579,7 +959,6 @@ void cFE3DWColouredText::unknownSlot37(t4Vector* out)
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B1A68__18cFE3DWColouredText);
 #ifdef SKIP_ASM
-// 98%, see doc/problematic_functions.md
 // Sets Unknown140 to the index of the first space in the text, or -1.
 void cFE3DWColouredText::func_002B1A68()
 {
@@ -610,7 +989,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B1B20);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 87%, see doc/problematic_functions.md
+// 87.5%, see doc/problematic_functions.md
 void cFE3DScrollingText::unknownSlot39()
 {
     Unknown1B0 = Unknown100.Vector.Y / (Unknown188->Unknown0C * Unknown18C + Unknown1AC);
@@ -621,7 +1000,6 @@ void cFE3DScrollingText::unknownSlot39()
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B1DA0__18cFE3DScrollingTexti);
 #ifdef SKIP_ASM
-// 64%, see doc/problematic_functions.md
 void cFE3DScrollingText::func_002B1DA0(int value)
 {
     for (int i = Unknown1B0 - 1; i >= 0; i++) {
@@ -635,7 +1013,6 @@ void cFE3DScrollingText::func_002B1DA0(int value)
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B1DE8__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 53%, see doc/problematic_functions.md
 void cFE3DScrollingText::func_002B1DE8()
 {
     for (int i = 1; i < Unknown1B0; i++) {
@@ -647,7 +1024,6 @@ void cFE3DScrollingText::func_002B1DE8()
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B1E58__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 27%, see doc/problematic_functions.md
 void cFE3DScrollingText::func_002B1E58()
 {
     for (int i = Unknown1B0 - 1; i > 0; i--) {
@@ -659,7 +1035,6 @@ void cFE3DScrollingText::func_002B1E58()
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B1EA0__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 46%, see doc/problematic_functions.md
 int cFE3DScrollingText::func_002B1EA0()
 {
     int count = 0;
@@ -695,7 +1070,6 @@ void cFE3DScrollingText::func_002B1EE8()
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B1FA8__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 54%, see doc/problematic_functions.md
 void cFE3DScrollingText::func_002B1FA8()
 {
     int i = 0;
@@ -724,7 +1098,7 @@ void cFE3DScrollingText::func_002B1FF0(float value)
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot38__18cFE3DScrollingTextRC8t4Vector);
 #ifdef SKIP_ASM
-// 58%, see doc/problematic_functions.md
+// 58.6%, see doc/problematic_functions.md
 void cFE3DScrollingText::unknownSlot38(const t4Vector& value)
 {
     Unknown1B0 = value.Vector.Y / (Unknown188->Unknown0C * Unknown18C + Unknown1AC);
@@ -736,7 +1110,7 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DScrollingText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot12__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 93%, see doc/problematic_functions.md
+// 93.1%, see doc/problematic_functions.md
 void cFE3DScrollingText::unknownSlot12()
 {
     if (Unknown14) {
@@ -1008,7 +1382,6 @@ void cFE3DWEntry::func_002B31D8(const t4Vector& value)
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B31E8__11cFE3DWEntry);
 #ifdef SKIP_ASM
-// 20%, see doc/problematic_functions.md
 t4Vector cFE3DWEntry::func_002B31E8()
 {
     return Unknown140;
@@ -1097,7 +1470,6 @@ void cFE3DWEntry::func_002B3278(const t4Vector& value)
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3288__11cFE3DWEntry);
 #ifdef SKIP_ASM
-// 20%, see doc/problematic_functions.md
 t4Vector cFE3DWEntry::func_002B3288()
 {
     return Unknown120;
@@ -1577,7 +1949,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4DE8__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__10cFE3DWTextRC6tVec4F);
 #ifdef SKIP_ASM
-// 62%, see doc/problematic_functions.md
+// 62.0%, see doc/problematic_functions.md
 void cFE3DWText::unknownSlot9(const tVec4F& value)
 {
     Unknown60 = value;
@@ -1587,7 +1959,7 @@ void cFE3DWText::unknownSlot9(const tVec4F& value)
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4E60__10cFE3DWTexti);
 #ifdef SKIP_ASM
-// 62%, see doc/problematic_functions.md
+// 61.6%, see doc/problematic_functions.md
 void cFE3DWText::func_002B4E60(int value)
 {
     if (value == 0) {
