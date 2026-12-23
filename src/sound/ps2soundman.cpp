@@ -46,7 +46,7 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
 {
     SNDSYSOPTS options;
     SNDSYS_getopts(&options);
-    options.vec.abortmsg = func_00225FA0;
+    options.vec.Unknown08 = func_00225FA0;
     options.set.outputrate = 36000;
     options.set.loadiopmodules = 0;
     options.set.resamplequality = 50;

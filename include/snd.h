@@ -46,7 +46,7 @@ struct SNDSTREAMSTATUS {
 int SNDSYS_getopts(struct SNDSYSOPTS* options); // fills options with the library's current settings
 int SNDSYS_setopts(struct SNDSYSOPTS* options); // applies options
 void SNDSYS_linkdtsencoder(void);                       // links in the DTS encoder
-void func_00225FA0(char* msg);                  // the library's abort callback (game code, unnamed)
+int func_00225FA0(void);                        // a callback of the library (game code, unnamed); returns 0
 
 // Unregisters a function the library calls at 100 Hz.
 void SNDSYS_remove100hzclient(void (*callback)(void));

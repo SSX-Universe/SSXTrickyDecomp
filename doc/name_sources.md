@@ -306,7 +306,7 @@ libraries are older than SSX 3's: fewer files, smaller functions, some files in 
 
 Kept in `_Unknown` (no single file supported): `tu_002BAB58` (now 0x2BAB58-0x2BAC78: the `cVideoPlayer` deleting
 destructor, `__tf12cVideoPlayer` and a static-init pair, really the tail of the video player before it), the
-two PATH objects `tu_002BEBE8` (internal `PATHI_*`) and `tu_002C0AF8` (API), `tu_002C2088` (the Tricky-only
+PATH unit `tu_002BECA0` (0x2BECA0-0x2C2040, see below), `tu_002C2088` (the Tricky-only
 `UnpackStreamingShape`), `tu_002C34D8` (a Tricky-only codec with a 0x47FB header), `tu_002C3730` (an older,
 second copy of `HUFF_decompress`: the full Huffman pair is `util/huffread`/`util/huffwrite` at 0x240EF8),
 `tu_002CD798` (mem init/find), and the SND, SDK and runtime stretches whose evidence is only position or size
@@ -329,6 +329,14 @@ Still to do:
 
 SSX 3 mislabels found here (its `libc/ctime` unit is `__deregister_frame`; its two asm blocks commented "SIF RPC" are
 libpad plus libcdvd and libmc) were reported and fixed in SSX 3 (05bfabb6, unit `libgcc/deregister_frame`).
+
+EA PathFinder was two units cut at 0x2C0AF8. That isn't a file boundary: SSX 3's `pathinit` has functions from both sides of
+it, and the data is one run. So the two are joined, and only the file whose boundary fits is split off:
+
+| Old unit | File | Name | Evidence |
+|---|---|---|---|
+| `tu_002BEBE8`, 0x2BEBE8-0x2BECA0 | `src/lib/path/pathdebug.cpp` | SSX 3 path | `PATHI_error`, `PATHI_printf` and `PATHI_debugprintf`, functions of SSX 3's `pathdebug` |
+| `tu_002BEBE8` from 0x2BECA0 + `tu_002C0AF8` | `src/_Unknown/tu_002BECA0.cpp` | none yet | functions of several of SSX 3's later `lib/path` files, mixed; the file orders of GoldenEye and NFL Street 2 don't fit either |
 
 ## `object/railmannode` class mapping
 

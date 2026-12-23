@@ -3,7 +3,6 @@
 #include "render/bxps2tex.h"
 #include "eekernel.h"
 #include "realmem.h"
-#include "refpack.h"
 #include "render/ps2intc.h"
 #include "render/font.h"
 #include "math/eamath.h"
@@ -1882,7 +1881,19 @@ int cPS2GraphicsMan::AddTexture(const char* data, const char* name, unsigned int
 
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPC5SHAPE);
 #ifdef SKIP_ASM
-// 91.8%, see doc/problematic_functions.md
+// 93.7%, see doc/problematic_functions.md
+// The size a refpacked block unpacks to (three bytes, high byte first).
+static inline int unpackedSize(const unsigned char* packed)
+{
+    int size = 0;
+    int n = 3;
+    packed += 2;
+    while (n--) {
+        size = (size << 8) + *packed++;
+    }
+    return size;
+}
+
 // Replaces a texture's pixels with a shape's. A refpacked shape is unpacked into a temporary copy first.
 void cPS2GraphicsMan::SetNewTextureData(int textureId, const SHAPE* shape)
 {

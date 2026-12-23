@@ -55,8 +55,9 @@ struct SNDSYSCAP {
 // The callbacks.
 struct SNDSYSVEC {
     /* 0x00 */ char Unknown00[8];
-    /* 0x08 */ void (*abortmsg)(char* msg);
-    /* 0x0C */ char Unknown0C[0xC];
+    /* 0x08 */ int (*Unknown08)(void); // the game sets it to a function that returns 0
+    /* 0x0C */ void (*abortmsg)(char* msg); // where SNDSYS_vectortoreal puts SNDREAL_abortmsg; 0x08 in the PSP's struct
+    /* 0x10 */ char Unknown10[8];
 };
 
 struct SNDSYSOPTS {

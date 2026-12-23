@@ -41,8 +41,8 @@ int SNDMEMI_percentused(void)
 INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_allocz__Fi);
 #ifdef SKIP_ASM
 // 89.8%, see doc/problematic_functions.md
-// Takes the highest gap between two allocations that is big enough, else the space above the last one. 0 when there is
-// none.
+// Takes the lowest gap that is big enough, below the first allocation or between two, else the space above the last one.
+// 0 when there is none.
 void* SNDMEMI_allocz(int size)
 {
     SNDMEMREC* rec;

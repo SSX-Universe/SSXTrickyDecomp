@@ -297,17 +297,16 @@ int SNDPLATFORM_outputcaps()
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_outputset__Fv);
 #ifdef SKIP_ASM
-// 96.8%, see doc/problematic_functions.md
 // Applies the output settings: clamps them to what the hardware can do, then, once the library is running, takes over
 // only the ones that may still change. Returns 0.
 int SNDPLATFORM_outputset()
 {
-    SNDSYSSET set = D_00350FB8.sso.set;
+    SNDSYSSET set = getSndGlobals()->sso.set;
     int i;
 
-    if (D_00350FB8.installed) {
-        D_00350FB8.sso.set = D_00350FB8.prevset;
-        if (D_00350FB8.prevset.outputspdifmode != set.outputspdifmode) {
+    if (getSndGlobals()->installed) {
+        getSndGlobals()->sso.set = getSndGlobals()->prevset;
+        if (getSndGlobals()->prevset.outputspdifmode != set.outputspdifmode) {
             return 0;
         }
     }
@@ -340,48 +339,48 @@ int SNDPLATFORM_outputset()
     if (set.dtsquality > 100) {
         set.dtsquality = 100;
     }
-    if (set.outputchannels < D_00350FB8.sso.cap.outputchannelsmin) {
-        set.outputchannels = D_00350FB8.sso.cap.outputchannelsmin;
-    } else if (set.outputchannels > D_00350FB8.sso.cap.outputchannelsmax) {
-        set.outputchannels = D_00350FB8.sso.cap.outputchannelsmax;
+    if (set.outputchannels < getSndGlobals()->sso.cap.outputchannelsmin) {
+        set.outputchannels = getSndGlobals()->sso.cap.outputchannelsmin;
+    } else if (set.outputchannels > getSndGlobals()->sso.cap.outputchannelsmax) {
+        set.outputchannels = getSndGlobals()->sso.cap.outputchannelsmax;
     }
     if (set.outputchannels == 5) {
         set.outputlfe = 1;
     } else {
         set.outputlfe = 0;
     }
-    if (set.voicesmaincpu > D_00350FB8.sso.cap.voicesmaincpumax) {
-        set.voicesmaincpu = D_00350FB8.sso.cap.voicesmaincpumax;
+    if (set.voicesmaincpu > getSndGlobals()->sso.cap.voicesmaincpumax) {
+        set.voicesmaincpu = getSndGlobals()->sso.cap.voicesmaincpumax;
     }
-    if (set.voicesiopcpu > D_00350FB8.sso.cap.voicesiopcpumax) {
-        set.voicesiopcpu = D_00350FB8.sso.cap.voicesiopcpumax;
+    if (set.voicesiopcpu > getSndGlobals()->sso.cap.voicesiopcpumax) {
+        set.voicesiopcpu = getSndGlobals()->sso.cap.voicesiopcpumax;
     }
-    if (set.voicesspu > D_00350FB8.sso.cap.voicesspumax) {
-        set.voicesspu = D_00350FB8.sso.cap.voicesspumax;
+    if (set.voicesspu > getSndGlobals()->sso.cap.voicesspumax) {
+        set.voicesspu = getSndGlobals()->sso.cap.voicesspumax;
     }
     if (set.maxstreams > 0x20) {
         set.maxstreams = 0x20;
     }
     MIX_setresamplequality(set.resamplequality);
-    if (D_00350FB8.sso.set.fastramaddr != 0 && (set.fastramaddr & 0xF)) {
+    if (getSndGlobals()->sso.set.fastramaddr != 0 && (set.fastramaddr & 0xF)) {
         set.fastramaddr = ((set.fastramaddr + 0xF) >> 4) << 4;
         set.fastramsize -= 0x10;
     }
-    if (D_00350FB8.installed) {
-        D_00350FB8.sso.set.resamplequality = set.resamplequality;
-        D_00350FB8.sso.set.iopcpuresamplequality = set.iopcpuresamplequality;
+    if (getSndGlobals()->installed) {
+        getSndGlobals()->sso.set.resamplequality = set.resamplequality;
+        getSndGlobals()->sso.set.iopcpuresamplequality = set.iopcpuresamplequality;
         D_003531C0.pvoicetable->Unknown00C = set.iopcpuresamplequality;
-        if (D_00350FB8.prevset.outputchannels != set.outputchannels) {
-            D_00350FB8.sso.set.outputchannels = set.outputchannels;
-            for (i = 0; i < D_00350FB8.voicestotal; i++) {
-                if (D_00350FB8.chan[i].status == 1 && D_00350FB8.chan[i].masterchan < 0) {
+        if (getSndGlobals()->prevset.outputchannels != set.outputchannels) {
+            getSndGlobals()->sso.set.outputchannels = set.outputchannels;
+            for (i = 0; i < getSndGlobals()->voicestotal; i++) {
+                if (getSndGlobals()->chan[i].status == 1 && getSndGlobals()->chan[i].masterchan < 0) {
                     SNDPLATFORM_set3dpos(i);
                 }
             }
         }
     } else {
-        D_00350FB8.voicestotal = set.voicesmaincpu + set.voicesiopcpu + set.voicesspu;
-        D_00350FB8.sso.set = set;
+        getSndGlobals()->voicestotal = set.voicesmaincpu + set.voicesiopcpu + set.voicesspu;
+        getSndGlobals()->sso.set = set;
     }
     return 0;
 }

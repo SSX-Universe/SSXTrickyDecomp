@@ -129,7 +129,7 @@ struct SNDGLOBALSTATE {
     /* 0x108 */ SNDSYSSET prevset; // the settings before the last change
     /* 0x1D8 */ signed char installed;
     /* 0x1D9 */ signed char mastervol;
-    /* 0x1DA */ volatile unsigned char Unknown1DA; // set while the timer service runs
+    /* 0x1DA */ unsigned char Unknown1DA; // set while the timer service runs
     /* 0x1DB */ volatile unsigned char incritical;
     /* 0x1DC */ signed char numserverclients100hz;
     /* 0x1DD */ signed char numserverclients;
@@ -156,7 +156,7 @@ struct SNDGLOBALSTATE {
     /* 0x2A8 */ void (*profileleave)(void);
     /* 0x2AC */ volatile unsigned int servertick; // counts the timer service's runs
     /* 0x2B0 */ volatile short currenttimerhz; // the rate servertick counts at
-    /* 0x2B2 */ volatile short Unknown2B2; // how often the timer service found the library in its critical section
+    /* 0x2B2 */ short Unknown2B2; // how often the timer service found the library in its critical section
 };
 
 // One timbre of a patch, as SNDI_parsetimbre unpacks its tags.
@@ -414,8 +414,8 @@ void SNDI_midiserver(void);
 
 extern SNDGLOBALSTATE D_00350FB8;
 
-// Descriptive name: the library's globals. SNDSYS_setopts and SNDPLATFORM_outputset match only when they reach them
-// through an inline function like this one: retail works the address out again for each statement.
+// Descriptive name: the library's globals. SNDSYS_setopts (87.7%) and SNDPLATFORM_outputset (96.8%) don't match without an
+// inline function like this one: retail works the address out again for each statement.
 static inline SNDGLOBALSTATE* getSndGlobals()
 {
     return &D_00350FB8;

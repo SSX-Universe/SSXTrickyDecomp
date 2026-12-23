@@ -8,6 +8,7 @@
 
 INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_timerservice__Fi);
 #ifdef SKIP_ASM
+// 91.3%, see doc/problematic_functions.md
 // Runs the 100 Hz server as often as needed to keep up with a timer calling this at hz.
 void SNDSYSI_timerservice(int hz)
 {
