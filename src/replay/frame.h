@@ -9,6 +9,12 @@
 // at 0x10).
 class cReplayFrame : public cBxReplayFrame {
 public:
+    cReplayFrame()
+    {
+        Unknown18 = 0;
+        Unknown1C = 0;
+    }
+    ~cReplayFrame();
     // Reads a saved frame: its header, then its block (SSX 3's loadFrame).
     bool loadFrame(char** d);
 
@@ -55,6 +61,9 @@ struct tUnknown193A78Save {
 // frames and two floats, and sits in a free list while unused (owner -1).
 class cUnknown193A78 {
 public:
+    cUnknown193A78() {}
+    ~cUnknown193A78();
+    void func_001956C8();
     void func_00193A78();
     void func_001956C0();
     float func_00193AA0(int which);
@@ -70,8 +79,6 @@ public:
     /* 0x10 */ float Unknown10;
     /* 0x14 */ cUnknown193A78* Unknown14; // the next free slot
     /* 0x18 */ int Unknown18; // the owning player, -1 when free
-    /* 0x1C */ int Unknown1C;
-    /* 0x20 */ int Unknown20;
 };
 
 // What the replay keeps for each of up to four players (unnamed; the replay holds them at 0x3920): the frame

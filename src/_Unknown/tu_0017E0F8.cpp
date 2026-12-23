@@ -625,7 +625,7 @@ void cGame::func_00180A10()
     func_00181D40(0)->Unknown10->func_00175EB8(1);
     func_00174C48();
     if (Unknown40) {
-        Unknown40->func_0018EBD0();
+        Unknown40->reset();
     }
     Unknown1C->func_001114D0();
     func_00116648(Unknown14);
@@ -652,7 +652,7 @@ void func_00180B58(cGame* game)
     game->func_00181D40(0)->Unknown10->func_00175EB8(1);
     func_00174C48();
     if (game->Unknown40) {
-        game->Unknown40->func_0018EBD0();
+        game->Unknown40->reset();
     }
     if (game->LessonMan) {
         game->LessonMan->func_0014B5A8();

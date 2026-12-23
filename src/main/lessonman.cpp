@@ -1157,7 +1157,7 @@ void cLessonPerformHandler::OnGainState(cLessonMan& man)
     D_00337C58->Unknown730->Unknown1C->setAIState(AIS_Countdown);
     cReplay* replay = D_00337C58->Unknown730->Unknown40;
     if (replay) {
-        replay->func_0018EBD0();
+        replay->reset();
     }
 }
 #endif
@@ -1234,7 +1234,7 @@ void cLessonPracticeEndHandler::OnGainState(cLessonMan& man)
     man.Unknown53C = 240.0f;
     cReplay* replay = D_00337C58->Unknown730->Unknown40;
     if (replay) {
-        replay->func_0018EBD0();
+        replay->reset();
     }
 }
 #endif

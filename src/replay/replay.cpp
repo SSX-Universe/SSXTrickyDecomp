@@ -28,6 +28,9 @@ void func_0023D5B0(cBxReplayFrame* data);
 void func_0023D5C0(cBxReplayFrame* data);
 void func_001785C0(int a, int b);
 void func_001786D0(int value);
+int func_001786C0();
+// Set while the replay keeps more than one camera setting per player (unnamed).
+extern int D_0032CA4C;
 void func_00174C30();
 // The camera's saved offsets and rider.
 void func_00178968(float* a, float* b, float* c, float* d, int* rider);
@@ -119,10 +122,10 @@ void cReplay::func_0018F168()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_0018F208__7cReplay);
+INCLUDE_ASM("replay/replay", purge__7cReplay);
 #ifdef SKIP_ASM
 // Empties the replay: the players' slots, then the blocks of its frames.
-void cReplay::func_0018F208()
+void cReplay::purge()
 {
     int i;
     for (i = 0; i < 4; i++) {
@@ -146,7 +149,7 @@ INCLUDE_ASM("replay/replay", func_0018F328__7cReplayii);
 #ifdef SKIP_ASM
 cReplayFrame* cReplay::func_0018F328(int ticks, int arg)
 {
-    cReplayFrame* frame = func_0018EE68();
+    cReplayFrame* frame = allocReplayFrame();
     if (!Unknown10) {
         Unknown00 = frame;
     } else {
@@ -167,7 +170,7 @@ cReplayFrame* cReplay::func_0018F328(int ticks, int arg)
     D_00337C58->Unknown730->Unknown30->func_0014FE18();
     D_00337C58->Unknown730->Unknown30->func_00150428();
     if (Unknown58) {
-        func_0018EFA0(frame);
+        freeReplayFrame(frame);
         return 0;
     }
     if (!frame->Next) {
@@ -439,7 +442,7 @@ INCLUDE_ASM("replay/replay", func_00190CB8__7cReplayi);
 #ifdef SKIP_ASM
 int cReplay::func_00190CB8(int arg)
 {
-    if (Unknown5C[Unknown24].func_001951F8()) {
+    if (Unknown5C[Unknown24].func_001951F8(arg)) {
         if (Unknown5C[Unknown24].func_00195340(arg)) {
             func_00190C28();
         }
@@ -838,7 +841,7 @@ INCLUDE_ASM("replay/replay", func_00191728__7cReplayP12cReplayFrame);
 void cReplay::func_00191728(cReplayFrame* frame)
 {
     if (frame->Prev && frame->Next && frame->Next->Next && !frame->Unknown1C && !frame->Unknown18) {
-        func_0018EFA0(frame);
+        freeReplayFrame(frame);
     }
 }
 #endif
@@ -855,7 +858,7 @@ void cReplay::func_00191778(int all)
     for (cReplayFrame* p = Unknown00->Next; p && (all || p->Next); p = next) {
         next = p->Next;
         if (!p->Unknown1C && !p->Unknown18) {
-            func_0018EFA0(p);
+            freeReplayFrame(p);
         }
     }
 }
@@ -1043,7 +1046,7 @@ void cReplay::func_00191BE0()
             State = 13;
         } else {
             if (Unknown1C) {
-                func_0018EFA0(Unknown1C);
+                freeReplayFrame(Unknown1C);
                 Unknown1C = 0;
             }
             D_00337C58->Unknown730->PostAI->func_001147F8();
@@ -2211,21 +2214,21 @@ void cReplay::initSave()
 {
     WriteBlock = static_cast<char*>(operator new(0x4000, "WriteBlock", 0x10));
     WriteTmp = new ("WriteTmp", 0x10) char[0xC800];
-    Unknown40C4 = 0;
+    WriteState = 0;
     WriteSrc = 0;
     WriteSrcSize = 0;
     WriteSize = 0;
     WriteData = 0;
-    Unknown40CC = 0;
-    Unknown40D0 = 0;
-    Unknown40DC = 0;
-    Unknown40E0 = 0;
-    Unknown40E4 = 0;
-    Unknown40E8 = 0;
+    WriteIndex = 0;
+    WriteIndexMax = 0;
+    WriteFrame = 0;
+    WriteBlockData = 0;
+    WriteBlockDataSize = 0;
+    WriteCmdFrame = 0;
     Unknown40F0 = 0;
-    Unknown40F8 = 0;
+    WriteCacheSave = 0;
     WriteSaveSize = 0;
-    Unknown40D8 = 0;
+    WriteRemaining = 0;
     WriteCheckSum.Size = 0;
     WriteCheckSum.CheckSum = 0xDEADBEEF;
 }
@@ -2266,7 +2269,7 @@ INCLUDE_ASM("replay/replay", getSaveData__7cReplayPPcRi);
 #ifdef SKIP_ASM
 bool cReplay::getSaveData(char** data, int& size)
 {
-    if (Unknown40C4 == 17) {
+    if (WriteState == 17) {
         return false;
     }
     WriteSize = 0;
@@ -2274,12 +2277,12 @@ bool cReplay::getSaveData(char** data, int& size)
     do {
         writeBuffered();
         if (WriteSize < 0x4000) {
-            switch (Unknown40C4) {
+            switch (WriteState) {
             case 0:
-                func_00194138();
+                writeHeaderStart();
                 break;
             case 1:
-                func_001941F8();
+                writeHeader();
                 break;
             case 2:
                 func_00194230();
@@ -2288,10 +2291,10 @@ bool cReplay::getSaveData(char** data, int& size)
                 func_00194268();
                 break;
             case 4:
-                func_001942B0();
+                writeFramesStart();
                 break;
             case 5:
-                func_001942F0();
+                writeFrames();
                 break;
             case 6:
                 func_00194400();
@@ -2300,10 +2303,10 @@ bool cReplay::getSaveData(char** data, int& size)
                 func_00194418();
                 break;
             case 8:
-                func_00194518();
+                writeInputStart();
                 break;
             case 9:
-                func_00194550();
+                writeInput();
                 break;
             case 10:
                 func_001946B8();
@@ -2312,19 +2315,19 @@ bool cReplay::getSaveData(char** data, int& size)
                 func_001946D0();
                 break;
             case 12:
-                func_00194750();
+                writePadStart();
                 break;
             case 13:
-                func_001947A0();
+                writePad();
                 break;
             case 14:
-                func_00194808();
+                writeCheckSumStart();
                 break;
             case 15:
-                func_00194820();
+                writeCheckSum();
                 break;
             case 16:
-                Unknown40C4++;
+                WriteState++;
                 break;
             case 17:
                 break;
@@ -2333,107 +2336,810 @@ bool cReplay::getSaveData(char** data, int& size)
         if (WriteSize >= 0x4000) {
             break;
         }
-    } while (Unknown40C4 != 17);
+    } while (WriteState != 17);
     size = WriteSize;
     *data = WriteBlock;
     return true;
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00194138__7cReplay);
+INCLUDE_ASM("replay/replay", writeHeaderStart__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::writeHeaderStart()
+{
+    tReplayManSaveHeader* header = reinterpret_cast<tReplayManSaveHeader*>(WriteTmp);
+    header->NumSaveFrames = func_00191078();
+    header->SaveFrameTicks = Unknown38;
+    header->ReplayError = ReplayError;
+    header->RecordTick = Unknown2C;
+    header->EndRecordTick = Unknown30;
+    header->Players = D_00337C58->Unknown730->Unknown1C->Unknown7C;
+    header->Version = 0x12300003;
+    header->Player = Unknown24;
+    for (int i = 0; i < 4; i++) {
+        header->SlotCounts[i] = Unknown394C[i];
+    }
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteState++;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_001941F8__7cReplay);
+INCLUDE_ASM("replay/replay", writeHeader__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::writeHeader()
+{
+    writeSetup(WriteTmp, sizeof(tReplayManSaveHeader));
+    WriteState++;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00194230__7cReplay);
+#ifdef SKIP_ASM
+// Gets ready to save the players' camera records.
+void cReplay::func_00194230()
+{
+    WriteIndex = 0;
+    WriteIndexMax = D_00337C58->Unknown730->Unknown1C->Unknown7C;
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteState++;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00194268__7cReplay);
+#ifdef SKIP_ASM
+// Saves the next player's camera record.
+void cReplay::func_00194268()
+{
+    if (WriteIndex < WriteIndexMax) {
+        int index = WriteIndex++;
+        writeSetup(reinterpret_cast<char*>(&Unknown5C[index]), sizeof(cUnknown194D18));
+    } else {
+        WriteSrc = 0;
+        WriteSrcSize = 0;
+        WriteState++;
+    }
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_001942B0__7cReplay);
+INCLUDE_ASM("replay/replay", writeFramesStart__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::writeFramesStart()
+{
+    WriteFrame = Unknown00;
+    if (WriteFrame && WriteFrame == Unknown1C) {
+        WriteFrame = WriteFrame->Next;
+    }
+    WriteBlockData = 0;
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteState++;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_001942F0__7cReplay);
+INCLUDE_ASM("replay/replay", writeFrames__7cReplay);
+#ifdef SKIP_ASM
+// Queues the next piece of the frames: each frame's header, then its block, Huffman-compressed. The frame at
+// Unknown1C is skipped.
+void cReplay::writeFrames()
+{
+    if (WriteBlockData) {
+        int options = 0;
+        int size = HUFF_encode(WriteBlockData, WriteBlockDataSize, WriteTmp + 4, &options);
+        *reinterpret_cast<int*>(WriteTmp) = size;
+        writeSetup(WriteTmp, size + 4);
+        WriteBlockData = 0;
+    } else if (WriteFrame) {
+        WriteFrame->getFrameBlock(true);
+        tReplayFrameSave* save = reinterpret_cast<tReplayFrameSave*>(WriteTmp);
+        save->Marker = 0x11111113;
+        save->Tick = WriteFrame->Unknown20;
+        save->Size = WriteFrame->Size;
+        save->Unknown0C = WriteFrame->Unknown18;
+        save->Unknown10 = WriteFrame->Unknown1C;
+        save->Data.Type = 0x11111111;
+        writeSetup(reinterpret_cast<char*>(save), sizeof(tReplayFrameSave));
+        WriteBlockData = WriteFrame->Block;
+        WriteBlockDataSize = WriteFrame->Size;
+        WriteFrame = WriteFrame->Next;
+        if (WriteFrame && WriteFrame == Unknown1C) {
+            WriteFrame = WriteFrame->Next;
+        }
+    } else {
+        WriteSrc = 0;
+        WriteSrcSize = 0;
+        WriteState++;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00194400__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::func_00194400()
+{
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteState++;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00194418__7cReplay);
+#ifdef SKIP_ASM
+// Saves the slots every player holds.
+void cReplay::func_00194418()
+{
+    char* data = WriteTmp;
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < Unknown394C[i]; j++) {
+            Unknown3DC8[i][j]->func_00193B00(&data);
+        }
+    }
+    writeSetup(WriteTmp, data - WriteTmp);
+    WriteState++;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00194518__7cReplay);
+INCLUDE_ASM("replay/replay", writeInputStart__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::writeInputStart()
+{
+    WriteIndex = 0;
+    WriteIndexMax = 4;
+    WriteCacheSave = 0;
+    Unknown40F0 = 0;
+    WriteCmdFrame = 0;
+    WriteCmdFrameSize = 0;
+    Unknown40F4 = 0;
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteState++;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00194550__7cReplay);
+INCLUDE_ASM("replay/replay", writeInput__7cReplay);
+#ifdef SKIP_ASM
+// Queues the next piece of the input caches: each cache's header, then its commands and their run lengths,
+// Huffman-compressed.
+void cReplay::writeInput()
+{
+    if (WriteCacheSave) {
+        writeSetup(reinterpret_cast<char*>(WriteCacheSave), sizeof(tReplayCacheSave));
+        WriteCacheSave = 0;
+    } else if (WriteCmdFrame) {
+        int options = 0;
+        int size = HUFF_encode(WriteCmdFrame, WriteCmdFrameSize, WriteTmp + 4, &options);
+        *reinterpret_cast<int*>(WriteTmp) = size;
+        writeSetup(WriteTmp, size + 4);
+        WriteCmdFrame = 0;
+    } else if (Unknown40F0) {
+        int options = 0;
+        int size = HUFF_encode(Unknown40F0, Unknown40F4, WriteTmp + 4, &options);
+        *reinterpret_cast<int*>(WriteTmp) = size;
+        writeSetup(WriteTmp, size + 4);
+        Unknown40F0 = 0;
+    } else if (WriteIndex < WriteIndexMax) {
+        WriteCmdFrame = 0;
+        Unknown40F0 = 0;
+        WriteCacheSave = 0;
+        WriteCmdFrameSize = 0;
+        Unknown40F4 = 0;
+        cReplayCache*& slot = Caches[WriteIndex];
+        cReplayCache* cache = slot;
+        if (cache) {
+            WriteCmdFrame = cache->Commands;
+            WriteCmdFrameSize = sizeof(cache->Commands);
+            Unknown40F0 = cache->Counts;
+            Unknown40F4 = 0x1999;
+            WriteCacheSave = reinterpret_cast<tReplayCacheSave*>(WriteTmp);
+            WriteCacheSave->Type = 0x11111112;
+            WriteCacheSave->RecordCursor = cache->RecordCursor;
+            WriteIndex++;
+        } else {
+            WriteSrc = 0;
+            WriteSrcSize = 0;
+            WriteIndex++;
+        }
+    } else {
+        WriteSrc = 0;
+        WriteSrcSize = 0;
+        WriteState++;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001946B8__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::func_001946B8()
+{
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteState++;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001946D0__7cReplay);
+#ifdef SKIP_ASM
+// Saves the players' records.
+void cReplay::func_001946D0()
+{
+    char* data = WriteTmp;
+    for (int i = 0; i < 4; i++) {
+        if (Unknown3920[i]) {
+            Unknown3920[i]->func_001938C8(&data);
+        }
+    }
+    writeSetup(WriteTmp, data - WriteTmp);
+    WriteState++;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00194750__7cReplay);
+INCLUDE_ASM("replay/replay", writePadStart__7cReplay);
+#ifdef SKIP_ASM
+// Clears the temporary buffer and works out how much padding brings the save up to its full size.
+void cReplay::writePadStart()
+{
+    MEM_fill(WriteTmp, 0, 0xC800);
+    WriteRemaining = 0x7F6D8 - WriteSaveSize;
+    WriteState++;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_001947A0__7cReplay);
+INCLUDE_ASM("replay/replay", writePad__7cReplay);
+#ifdef SKIP_ASM
+// Writes the padding at the end of a save, at most 0x4000 bytes at a time.
+void cReplay::writePad()
+{
+    if (WriteRemaining > 0) {
+        int size = WriteRemaining;
+        if (size > 0x4000) {
+            size = 0x4000;
+        }
+        writeSetup(WriteTmp, size);
+        WriteRemaining -= size;
+    } else {
+        WriteState++;
+    }
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00194808__7cReplay);
+INCLUDE_ASM("replay/replay", writeCheckSumStart__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::writeCheckSumStart()
+{
+    WriteSrc = 0;
+    WriteSrcSize = 0;
+    WriteState++;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00194820__7cReplay);
+INCLUDE_ASM("replay/replay", writeCheckSum__7cReplay);
+#ifdef SKIP_ASM
+void cReplay::writeCheckSum()
+{
+    MEM_copy(WriteTmp, &WriteCheckSum, sizeof(WriteCheckSum));
+    writeSetup(WriteTmp, sizeof(WriteCheckSum));
+    WriteState++;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00194870__7cReplay);
+#ifdef SKIP_ASM
+// Frees the save buffers.
+void cReplay::func_00194870()
+{
+    if (WriteBlock) {
+        delete[] WriteBlock;
+    }
+    if (WriteTmp) {
+        delete[] WriteTmp;
+    }
+    WriteBlock = 0;
+    WriteTmp = 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001948C0__7cReplay);
+#ifdef SKIP_ASM
+// The same code as func_00194870 again.
+void cReplay::func_001948C0()
+{
+    if (WriteBlock) {
+        delete[] WriteBlock;
+    }
+    if (WriteTmp) {
+        delete[] WriteTmp;
+    }
+    WriteBlock = 0;
+    WriteTmp = 0;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00194910);
+INCLUDE_ASM("replay/replay", load__7cReplayPPc);
+#ifdef SKIP_ASM
+// Loads a saved replay, moving *data past it, and gets ready to play it back. Fails if it was saved with a
+// different number of players.
+bool cReplay::load(char** data)
+{
+    tReplayManSaveHeader* header = reinterpret_cast<tReplayManSaveHeader*>(*data);
+    if (header->Players != D_00337C58->Unknown730->Unknown1C->Unknown7C) {
+        return false;
+    }
+    Unknown38 = header->SaveFrameTicks;
+    Loaded = true;
+    ReplayError = header->ReplayError != 0;
+    Unknown2C = header->RecordTick;
+    Unknown30 = header->EndRecordTick;
+    for (int i = 0; i < 4; i++) {
+        Unknown394C[i] = 0;
+    }
+    Unknown34 = 0;
+    *data = reinterpret_cast<char*>(header + 1);
+    Unknown24 = header->Player;
+    Unknown10 = 0;
+    Unknown1C = 0;
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown7C; i++) {
+        MEM_copy(&Unknown5C[i], *data, sizeof(cUnknown194D18));
+        *data += sizeof(cUnknown194D18);
+    }
+    for (int i = 0; i < header->NumSaveFrames; i++) {
+        cReplayFrame* frame = allocReplayFrame();
+        if (Unknown10) {
+            Unknown10->Next = frame;
+            frame->Prev = Unknown10;
+            Unknown10 = frame;
+        } else {
+            Unknown00 = frame;
+            Unknown10 = frame;
+        }
+        frame->loadFrame(data);
+    }
+    for (int i = 0; i < 4; i++) {
+        Unknown394C[i] = 0;
+        while (Unknown394C[i] < header->SlotCounts[i]) {
+            Unknown3DC8[i][Unknown394C[i]] = Unknown3964;
+            Unknown3964 = Unknown3964->Unknown14;
+            Unknown3DC8[i][Unknown394C[i]]->func_001956C0();
+            Unknown3DC8[i][Unknown394C[i]]->func_00193BD0(data);
+            Unknown394C[i]++;
+        }
+    }
+    for (int i = 0; i < header->Players; i++) {
+        cReplayCache*& cache = Caches[i];
+        if (cache) {
+            cache->load(data);
+        }
+    }
+    for (int i = 0; i < header->Players; i++) {
+        cUnknown193118*& player = Unknown3920[i];
+        if (player) {
+            player->func_001939A0(data);
+        }
+    }
+    Unknown391C = 0;
+    State = 8;
+    Unknown28 = 1;
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+        D_00337C58->Unknown730->func_001814A8(i)->Unknown5AE0->func_00135EB8();
+    }
+    return true;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00194C88);
+INCLUDE_ASM("replay/replay", func_00194C88__14cUnknown194D18);
+#ifdef SKIP_ASM
+// The tick of the last entry, or 0.
+unsigned int cUnknown194D18::func_00194C88()
+{
+    if (D_0032CA4C && Count > 0) {
+        return Entries[Count - 1].Tick;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00194CC0);
+INCLUDE_ASM("replay/replay", func_00194CC0__14cUnknown194D18);
+#ifdef SKIP_ASM
+void cUnknown194D18::func_00194CC0()
+{
+    MEM_fill(Entries, 0, sizeof(Entries));
+    MEM_fill(&Default, 0, sizeof(Default));
+    Count = 0;
+    Current = -1;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00194D10);
+INCLUDE_ASM("replay/replay", func_00194D10__14cUnknown194D18);
+#ifdef SKIP_ASM
+void cUnknown194D18::func_00194D10()
+{
+    func_00194CC0();
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00194D18__14cUnknown194D18i);
+#ifdef SKIP_ASM
+// Starts the record with the replay camera's first settings for the player.
+void cUnknown194D18::func_00194D18(int player)
+{
+    func_00194D10();
+    func_001785C0(1, player);
+    func_00194D78(0);
+    func_001785C0(0, player);
+    func_001952D8(0);
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00194D78__14cUnknown194D18Ui);
+#ifdef SKIP_ASM
+// Records the camera's settings at the tick, in tick order. Gives whether an entry was added: one that is already
+// there is changed instead.
+int cUnknown194D18::func_00194D78(unsigned int tick)
+{
+    float a, b, c, d;
+    int rider;
+    func_00178968(&a, &b, &c, &d, &rider);
+    if (!tick) {
+        Default.Mode = func_001786C0();
+        Default.Unknown00 = a;
+        Default.Unknown04 = b;
+        Default.Unknown08 = c;
+        Default.Unknown0C = d;
+        Default.Rider = rider;
+    }
+    for (int i = 0; i < Count; i++) {
+        if (Entries[i].Tick == tick) {
+            Entries[i].Mode = func_001786C0();
+            Entries[i].Unknown00 = a;
+            Entries[i].Unknown04 = b;
+            Entries[i].Unknown08 = c;
+            Entries[i].Unknown0C = d;
+            Entries[i].Rider = rider;
+            func_001952D8(tick);
+            return 0;
+        }
+    }
+    if (Count < 0x80) {
+        for (int i = Count - 1; i >= 0; i--) {
+            if (Entries[i].Tick < tick) {
+                for (int j = Count - 1; j > i; j--) {
+                    Entries[j + 1] = Entries[j];
+                }
+                i++;
+                Entries[i].Mode = func_001786C0();
+                Entries[i].Unknown00 = a;
+                Entries[i].Unknown04 = b;
+                Entries[i].Unknown08 = c;
+                Entries[i].Unknown0C = d;
+                Entries[i].Rider = rider;
+                Entries[i].Tick = tick;
+                Count++;
+                func_001952D8(tick);
+                return 1;
+            }
+        }
+        Entries[Count].Mode = func_001786C0();
+        Entries[Count].Unknown00 = a;
+        Entries[Count].Unknown04 = b;
+        Entries[Count].Unknown08 = c;
+        Entries[Count].Unknown0C = d;
+        Entries[Count].Rider = rider;
+        Entries[Count++].Tick = tick;
+        func_001952D8(tick);
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001950B8__14cUnknown194D18Ui);
+#ifdef SKIP_ASM
+// Changes the entry in use at the tick to the camera's settings.
+void cUnknown194D18::func_001950B8(unsigned int tick)
+{
+    float a, b, c, d;
+    int rider;
+    func_00178968(&a, &b, &c, &d, &rider);
+    if (D_0032CA4C) {
+        for (int i = Count - 1; i >= 0; i--) {
+            if (!(tick < Entries[i].Tick)) {
+                Entries[i].Mode = func_001786C0();
+                Entries[i].Unknown00 = a;
+                Entries[i].Unknown04 = b;
+                Entries[i].Unknown08 = c;
+                Entries[i].Unknown0C = d;
+                Entries[i].Rider = rider;
+                break;
+            }
+        }
+    } else {
+        Default.Mode = func_001786C0();
+        Default.Unknown00 = a;
+        Default.Unknown04 = b;
+        Default.Unknown08 = c;
+        Default.Unknown0C = d;
+        Default.Rider = rider;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001951D0__14cUnknown194D18);
+#ifdef SKIP_ASM
+// Whether there is room for another entry.
+int cUnknown194D18::func_001951D0()
+{
+    if (D_0032CA4C) {
+        return Count < 0x80;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_001951F8__14cUnknown194D18);
+INCLUDE_ASM("replay/replay", func_001951F8__14cUnknown194D18Ui);
+#ifdef SKIP_ASM
+// Removes the first entry at the tick or after it, except entry 0.
+int cUnknown194D18::func_001951F8(unsigned int tick)
+{
+    if (D_0032CA4C) {
+        for (int i = 1; i < Count; i++) {
+            if (!(Entries[i].Tick < tick)) {
+                for (int j = i; j < Count - 1; j++) {
+                    Entries[j] = Entries[j + 1];
+                }
+                Count--;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001952D8__14cUnknown194D18Ui);
+#ifdef SKIP_ASM
+// Makes the last entry that is not after the tick the current one.
+void cUnknown194D18::func_001952D8(unsigned int tick)
+{
+    if (D_0032CA4C) {
+        for (int i = Count - 1; i >= 0; i--) {
+            if (!(tick < Entries[i].Tick)) {
+                Current = i;
+                return;
+            }
+        }
+        Current = Count - 1;
+    } else {
+        Current = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00195340__14cUnknown194D18i);
+INCLUDE_ASM("replay/replay", func_00195340__14cUnknown194D18Ui);
+#ifdef SKIP_ASM
+// Moves to the next entry once its tick is reached.
+int cUnknown194D18::func_00195340(unsigned int tick)
+{
+    if (D_0032CA4C) {
+        if (Count <= 0 || Current + 1 >= Count) {
+            return 0;
+        }
+        if (!(tick < Entries[Current + 1].Tick)) {
+            Current++;
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001953A0__14cUnknown194D18i);
+#ifdef SKIP_ASM
+unsigned int cUnknown194D18::func_001953A0(int index)
+{
+    if (D_0032CA4C) {
+        return Entries[index].Tick;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001953C8__14cUnknown194D18);
+#ifdef SKIP_ASM
+// Gives the current entry's settings to the replay camera.
+void cUnknown194D18::func_001953C8()
+{
+    tUnknown194D18Entry* entry = &Default;
+    if (D_0032CA4C) {
+        entry = &Entries[Current];
+    }
+    func_001786D0(entry->Mode);
+    func_00178A28(entry->Rider, 1, entry->Unknown00, entry->Unknown04, entry->Unknown08, entry->Unknown0C);
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00195428__14cUnknown195440);
+#ifdef SKIP_ASM
+cUnknown193A78* cUnknown195440::func_00195428()
+{
+    return Slots[Current];
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00195440__14cUnknown195440);
+#ifdef SKIP_ASM
+// The tick the current slot's frame starts at.
+unsigned int cUnknown195440::func_00195440()
+{
+    return Slots[Current]->Unknown00->Unknown20;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00195460__14cUnknown195440);
+#ifdef SKIP_ASM
+// The tick the current slot ends at.
+unsigned int cUnknown195440::func_00195460()
+{
+    return Slots[Current]->Unknown00->Unknown20 + Slots[Current]->Unknown04;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00195488__14cUnknown195440);
+#ifdef SKIP_ASM
+int cUnknown195440::func_00195488()
+{
+    if (Current >= Count - 1) {
+        return 0;
+    }
+    Current++;
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001954B8__14cUnknown195440Ui);
+#ifdef SKIP_ASM
+int cUnknown195440::func_001954B8(unsigned int tick)
+{
+    for (int i = 0; i < Count; i++) {
+        if (tick < Slots[i]->Unknown00->Unknown20) {
+            Current = i;
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_00195510__14cUnknown195440Ui);
+#ifdef SKIP_ASM
+int cUnknown195440::func_00195510(unsigned int tick)
+{
+    for (int i = Count - 1; i > 0; i--) {
+        if (Slots[i]->Unknown00->Unknown20 == tick) {
+            Current = i - 1;
+            return 1;
+        }
+        if (Slots[i]->Unknown00->Unknown20 < tick) {
+            Current = i;
+            return 1;
+        }
+    }
+    if (Slots[0]->Unknown00->Unknown20 < tick) {
+        Current = 0;
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001955A0__14cUnknown195440);
+#ifdef SKIP_ASM
+cReplayFrame* cUnknown195440::func_001955A0()
+{
+    return Slots[Current]->Unknown00;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001955B8__14cUnknown195440P14cUnknown193A78);
+#ifdef SKIP_ASM
+void cUnknown195440::func_001955B8(cUnknown193A78* slot)
+{
+    if (Count < 10) {
+        Slots[Count++] = slot;
+    }
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001955E0__14cUnknown195440i);
+#ifdef SKIP_ASM
+void cUnknown195440::func_001955E0(int index)
+{
+    Current = index;
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001955E8);
 
 INCLUDE_ASM("replay/replay", func_00195690__14cUnknown195440);
+#ifdef SKIP_ASM
+void cUnknown195440::func_00195690()
+{
+    Count = 0;
+    Current = 0;
+    MEM_fill(Slots, 0, sizeof(Slots));
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001956B0__14cUnknown1956B0);
+#ifdef SKIP_ASM
+void cUnknown1956B0::func_001956B0()
+{
+    MEM_fill(this, 0, sizeof(cUnknown1956B0));
+}
+#endif
 
 INCLUDE_ASM("replay/replay", func_001956C0__14cUnknown193A78);
+#ifdef SKIP_ASM
+void cUnknown193A78::func_001956C0()
+{
+    func_00193A78();
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_001956C8);
+INCLUDE_ASM("replay/replay", func_001956C8__14cUnknown193A78);
+#ifdef SKIP_ASM
+void cUnknown193A78::func_001956C8()
+{
+    func_00193AD0();
+    func_00193A78();
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_001956F0);
+INCLUDE_ASM("replay/replay", _$_14cUnknown193A78);
+#ifdef SKIP_ASM
+cUnknown193A78::~cUnknown193A78()
+{
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00195710);
+INCLUDE_ASM("replay/replay", _$_12cReplayFrame);
+#ifdef SKIP_ASM
+cReplayFrame::~cReplayFrame()
+{
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00195730);
+INCLUDE_ASM("replay/replay", func_00195730__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete.
+void func_00195730(void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("replay/replay", func_00195770);
+INCLUDE_ASM("replay/replay", func_00195770__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete again.
+void func_00195770(void* block)
+{
+    int offset = (int)block - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
