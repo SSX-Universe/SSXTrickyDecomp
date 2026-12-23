@@ -2,16 +2,26 @@
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "ai/aiworld.h"
+#include "bx/bxutil.h"
 #include "math/eamath.h"
 #include "math/matrix.h"
 #include "sound/bxaudio.h"
 #include "bx/appman.h"
 #include "main/gamedata.h"
+#include "stdio.h"
 #include "string.h"
 
 #include "ui/overlaycolours.h"
 
 extern int D_00337774;
+extern int D_003365F8;
+extern int D_003365FC;
+extern float D_00336600;
+
+void func_00230EE0(cBXAudio* audio, int id);
+int func_00230FF8(cBXAudio* audio);
+void func_002310C8(cBXAudio* audio, cBoarder* rider, int kind);
+int func_002312B0(cBXAudio* audio);
 
 int bxStringHash(char* name);
 t4Vector func_00178078(const t4Matrix& matrix, const t4Vector& vector); // the product
@@ -28,10 +38,10 @@ cBxCamera D_00335730;
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00175450__9cBxCameraPCcT1if);
 
-INCLUDE_ASM("_Unknown/tu_00175450", func_00175A08__9cBxCameraPCcT1ifffii);
+INCLUDE_ASM("_Unknown/tu_00175450", func_00175A08__9cBxCameraPCcT1fffiii);
 #ifdef SKIP_ASM
-int cBxCamera::func_00175A08(const char* from, const char* to, int type, float start, float time, float end, int flag,
-                             int arg)
+int cBxCamera::func_00175A08(const char* from, const char* to, float start, float time, float end, int type,
+                             int flag, int arg)
 {
     if (time < start) {
         time = start;
@@ -70,9 +80,9 @@ int cBxCamera::func_00175A08(const char* from, const char* to, int type, float s
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00175450", func_00175BA0__9cBxCameraPCcif);
+INCLUDE_ASM("_Unknown/tu_00175450", func_00175BA0__9cBxCameraPCcfi);
 #ifdef SKIP_ASM
-void cBxCamera::func_00175BA0(const char* name, int arg, float value)
+void cBxCamera::func_00175BA0(const char* name, float value, int arg)
 {
     Unknown1E4 = 1;
     CamPath path(name);
@@ -175,7 +185,229 @@ void cBxCamera::func_00175EB8(int arg)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00175450", func_00175F50);
+INCLUDE_ASM("_Unknown/tu_00175450", func_00175F50__9cBxCamera);
+#ifdef SKIP_ASM
+// 97.1%, see doc/problematic_functions.md
+// Moves the camera's script on by a frame and does what its cues say. A script that has ended goes back to the one that
+// called it.
+void cBxCamera::func_00175F50()
+{
+    float time = Unknown04C.Time;
+    int& index = Unknown04C.Index;
+    tCamProgress& current = Unknown04C;
+    Unknown03C = 0;
+    if (Unknown034 != 1 || Unknown1E4) {
+        return;
+    }
+    current.Time = time + 1.0f / 60.0f;
+    CamDirector director(Unknown04C.Name);
+    if (!director.Data) {
+        func_00175EB8(1);
+        return;
+    }
+    bool moved = false;
+    while (director.Data->Cues[index].Start < current.Time) {
+        int done = 0;
+        if (Unknown044) {
+            done = func_00230FF8(D_00343050) != 0;
+            if (done) {
+                Unknown044 = 0;
+            }
+        }
+        if (!done) {
+            switch (director.Data->Cues[index].Type) {
+            case 0:
+                if (moved || (index == 0 && time == 0.0f)) {
+                    if (libc__strcmp(Name, director.Data->Cues[index].Name) != 0) {
+                        func_00177DB0();
+                    }
+                }
+                func_00174C98(director.Data->Cues[index].Name);
+                break;
+            case 1:
+            case 0x1C:
+                done = func_00175A08(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start, current.Time,
+                                     director.Data->Cues[index].End, director.Data->Cues[index].Unknown14, 0, 0);
+                break;
+            case 2:
+                done = func_00175A08(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start, current.Time,
+                                     director.Data->Cues[index].End, director.Data->Cues[index].Unknown14, 1, 0);
+                break;
+            case 3:
+                done = func_00175A08(Name, director.Data->Cues[index].Name, director.Data->Cues[index].Start, current.Time,
+                                     director.Data->Cues[index].End, director.Data->Cues[index].Unknown14, 1, 1);
+                break;
+            case 4:
+                if (moved || (index == 0 && time == 0.0f)) {
+                    func_00175BA0(director.Data->Cues[index].Name, director.Data->Cues[index].Unknown18,
+                                  director.Data->Cues[index].Unknown14);
+                    return;
+                }
+                break;
+            case 5:
+                func_001776D0(4);
+                break;
+            case 6:
+                func_001776D0(5);
+                break;
+            case 0xA:
+                if (BXrand() % 100 < fabsf(director.Data->Cues[index].Unknown1C)) {
+                    func_00175E88(director.Data->Cues[index].Name);
+                    func_00175F50();
+                    return;
+                }
+                break;
+            case 0xB:
+                if (Unknown048 < 16) {
+                    Unknown064[Unknown048++] = Unknown04C;
+                    func_00175E88(director.Data->Cues[index].Name);
+                    func_00175F50();
+                    return;
+                }
+                func_00175EB8(1);
+                return;
+            case 7:
+                Unknown03C = 1;
+                Unknown040 = 1;
+                func_00174C98(Name);
+                return;
+            case 8:
+                Unknown038 = 1;
+                break;
+            case 9:
+                Unknown038 = 0;
+                break;
+            case 0xD:
+                func_00177DB0();
+                break;
+            case 0xE:
+                func_00176850(&director.Data->Cues[index]);
+                break;
+            case 0xF:
+                func_00176F38();
+                break;
+            case 0xC:
+                if (!Unknown038) {
+                    func_00174C98(Name);
+                }
+                break;
+            case 0x18:
+                UnknownEAC = 1;
+                break;
+            case 0x19:
+                UnknownEAC = 0;
+                break;
+            case 0x20:
+                Unknown034 = 0;
+                func_00175EB8(1);
+                return;
+            case 0x1E:
+                UnknownEB0 = 1;
+                break;
+            case 0x1F:
+                if (!Resources[0].func_0016DB88()) {
+                    Unknown040 = 0;
+                    Unknown03C = 1;
+                    func_00174C98(Name);
+                    return;
+                }
+                break;
+            case 0x1B:
+                if (Unknown4E8[0].Boarder && !Unknown4E8[0].Boarder->Unknown114) {
+                    func_00175EB8(1);
+                    return;
+                }
+                break;
+            case 0x11:
+                D_00343050->func_00214E08();
+                break;
+            case 0x12:
+                D_00343050->func_00214E00();
+                break;
+            case 0x16:
+                Unknown424 = director.Data->Cues[index].Unknown1C;
+                Unknown420 = 1;
+                break;
+            case 0x17:
+                D_003365F8 = 1;
+                D_00336600 = 0.5f;
+                D_003365FC = 0;
+                break;
+            case 0x21:
+                if (!func_002312B0(D_00343050)) {
+                    func_00230EE0(D_00343050, director.Data->Cues[index].Unknown28);
+                }
+                break;
+            case 0x22:
+                D_00343050->func_00231318();
+                break;
+            case 0x28:
+                Unknown044 = 1;
+                break;
+            case 0x29:
+                func_002310C8(D_00343050, Unknown4E8[0].Boarder, 0);
+                break;
+            case 0x2A:
+                func_002310C8(D_00343050, Unknown4E8[0].Boarder, 2);
+                break;
+            case 0x2B:
+                func_002310C8(D_00343050, Unknown4E8[0].Boarder, 1);
+                break;
+            case 0x25: {
+                char name[32];
+                sprintf(name, "CameraScript_%d", director.Data->Cues[index].Unknown28);
+                func_0013BAD8(name);
+                break;
+            }
+            case 0x26:
+                D_00337C58->Unknown730->Unknown4C = 1;
+                break;
+            case 0x27:
+                D_00337C58->Unknown730->Unknown4C = 0;
+                break;
+            case 0x10:
+            case 0x13:
+            case 0x14:
+            case 0x15:
+            case 0x1A:
+            case 0x1D:
+            case 0x23:
+            case 0x24:
+            case 0x2C:
+                break;
+            }
+        }
+        if (director.Data->Cues[index].End <= current.Time) {
+            done = 1;
+        }
+        if (!done) {
+            break;
+        }
+        if (Unknown00C == 3) {
+            Unknown00C = 0;
+        }
+        if (index < director.Data->Count - 1) {
+            moved = true;
+            index++;
+        } else {
+            for (;;) {
+                if (Unknown048 == 0) {
+                    func_00175EB8(0);
+                    return;
+                }
+                Unknown04C = Unknown064[Unknown048 - 1];
+                Unknown048--;
+                CamDirector caller(Unknown04C.Name);
+                int last = index++;
+                if (last < caller.Data->Count - 1) {
+                    func_00175F50();
+                    return;
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176720__FPiT0T0T0);
 #ifdef SKIP_ASM
@@ -206,7 +438,7 @@ void func_00176720(int* first, int* second, int* before, int* after)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00175450", func_00176850);
+INCLUDE_ASM("_Unknown/tu_00175450", func_00176850__9cBxCameraP15tCamDirectorCue);
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176F38__9cBxCamera);
 #ifdef SKIP_ASM

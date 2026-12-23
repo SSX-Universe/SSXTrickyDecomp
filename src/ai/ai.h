@@ -277,13 +277,40 @@ public:
     /* 0x34 */ char Unknown34[0xC];
 };
 
-// The camera in each player view. Its destructor installs the cBxCamera vtable at 0xEB8.
+// One thing a camera script does at its time (descriptive name): what it is depends on Type.
+struct tCamDirectorCue {
+    /* 0x00 */ char Name[16];
+    /* 0x10 */ int Type;
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ float Unknown18;
+    /* 0x1C */ float Unknown1C;
+    /* 0x20 */ float Start; // in seconds from the start of the script
+    /* 0x24 */ float End;
+    /* 0x28 */ int Unknown28;
+};
+
+// A camera script (descriptive name).
+struct tCamDirectorData {
+    /* 0x000 */ tCamDirectorCue Cues[20];
+    /* 0x370 */ int Count;
+};
+
+// The camera script of a name (RTTI name; vtable 0x380200).
+class CamDirector : public cOfflineObject {
+public:
+    CamDirector(const char* name);
+    virtual ~CamDirector();
+
+    /* 0x4 */ tCamDirectorData* Data;
+};
+
 // How far the camera has got in a director's list (unnamed).
 struct tCamProgress {
     /* 0x00 */ float Time;
     /* 0x04 */ char Name[16];
     /* 0x14 */ int Index;
 };
+// The camera in each player view. Its destructor installs the cBxCamera vtable at 0xEB8.
 class cBxCamera {
 public:
     cBxCamera();
@@ -292,6 +319,9 @@ public:
     void func_00175C70();
     void func_00175E88(const char* name);
     void func_00175EB8(int arg);
+    void func_00174C98(const char* name);
+    void func_00175F50();
+    void func_00176850(tCamDirectorCue* cue);
     void func_00176F38();
     void func_00177020();
     int func_00177DA8();
@@ -312,8 +342,8 @@ public:
     void func_00174B38();
     int func_00174D28(const char* from, const char* to, float amount);
     int func_00175450(const char* from, const char* to, int arg, float amount);
-    int func_00175A08(const char* from, const char* to, int type, float start, float time, float end, int flag, int arg);
-    void func_00175BA0(const char* name, int arg, float value);
+    int func_00175A08(const char* from, const char* to, float start, float time, float end, int type, int flag, int arg);
+    void func_00175BA0(const char* name, float value, int arg);
     void func_00175CB0();
     void func_00177640(int back);
     void func_00177758(float first, float second);
