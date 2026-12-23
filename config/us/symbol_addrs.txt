@@ -5071,6 +5071,7 @@ func_002758C0__20cFE3DStateCustomBodyP11cFE3DWidgetT1 = 0x0028DD50; //type:func
 func_002759A0__20cFE3DStateCustomBodyP11cFE3DWidget = 0x0028DDF8; //type:func
 func_0028DE90__20cFE3DStateCustomBodyP11cFE3DWidget = 0x0028DE90; //type:func
 _GLOBAL_$I$func_00274F18__25cFE3DStateCharacterSelect = 0x0028DF58; //type:func
+func_0028E020__13cFE3DTextIconiff = 0x0028E020; //type:func
 _$_20cFE3DStateCustomBody = 0x0028E108; //type:func
 __20cFE3DStateCustomBody = 0x0028E120; //type:func
 _vt$10cFE3DState = 0x003AEA90;

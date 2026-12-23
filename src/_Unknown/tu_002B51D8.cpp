@@ -538,13 +538,6 @@ cFE3DWidget* cFE3DWList::func_002B6810()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6818__10cFE3DWListi);
-#ifdef SKIP_ASM
-void cFE3DWList::func_002B6818(int value)
-{
-    Unknown190 = value;
-    Unknown13C = value == 4;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6830__10cFE3DWList);
 #ifdef SKIP_ASM

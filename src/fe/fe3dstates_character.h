@@ -9,6 +9,7 @@
 #include "fe/fe3dstate.h"
 #include "fe/fe3danim.h"
 #include "fe/fe3dcharacter.h"
+#include "_Unknown/tu_002B51D8.h"
 #include "_Unknown/tu_0023B520.h"
 #include "main/gamedata.h"
 #include "fe/fe3dwidgets.h"
@@ -35,6 +36,7 @@ extern const char D_003AF5C8[];
 extern int D_003352C0[12]; // the characters in the order of the front end
 void func_001545B8();
 void func_002621A0(tFE3DUnknown70* manager);
+void func_001A6BA0(int time, unsigned short* out); // writes a time as text
 void func_0019E840(int index, tVec4F* colour);
 void func_00154580();
 
@@ -182,10 +184,11 @@ public:
     void func_00285230();
 
     /* 0x54 */ int Unknown54;
-    /* 0x58 */ char Unknown58[0x494];
+    /* 0x58 */ unsigned short Unknown58[13][30]; // texts of the best times, by track
+    /* 0x364 */ char Unknown364[13][30]; // texts of the best scores, by track
     /* 0x4EC */ cFE3DIcon* Unknown4EC;
     /* 0x4F0 */ cFE3DWGroup* Unknown4F0[5]; // one for each page
-    /* 0x504 */ cFE3DMenu* Unknown504;
+    /* 0x504 */ cFE3DWList* Unknown504;
     /* 0x508 */ cFE3DWidget* Unknown508; // marks the row of the menu
 };
 

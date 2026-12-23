@@ -35,6 +35,18 @@ inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, 
     func_002B3300(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, parent, font));
 }
 
+// Descriptive name: no symbol is known for these two. Inlined in cFE3DStateRiderProfile::func_00282D30: with the call written in
+// place, the sum for the text's address has its operands the other way round.
+inline void cFE3DWTextEntry::setText(const unsigned short* text)
+{
+    static_cast<cFE3DWSingleLineText*>(Unknown110)->func_002B15D0(text);
+}
+
+inline void cFE3DWTextEntry::setText(const char* text)
+{
+    static_cast<cFE3DWSingleLineText*>(Unknown110)->func_002B1638(text);
+}
+
 inline cFE3DIconEntry::cFE3DIconEntry(cFE3DState* state, cFE3DWidget* parent)
     : cFE3DWEntry(state, parent, 2, 6)
 {

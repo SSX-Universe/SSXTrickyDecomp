@@ -35,7 +35,11 @@ public:
     void func_002B6800(int value);
     void func_002B6808(cFE3DWidget* value);
     cFE3DWidget* func_002B6810();
-    void func_002B6818(int value);
+    void func_002B6818(int value)
+    {
+        Unknown190 = value;
+        Unknown13C = value == 4;
+    }
     int func_002B6830();
 
     /* 0x190 */ int Unknown190; // the kind of list, 1 to 4
