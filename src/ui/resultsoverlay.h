@@ -217,7 +217,7 @@ public:
     /* 0x064 */ char Unknown064[0xC]; // the name
     /* 0x070 */ unsigned short Unknown070[0x50];
     /* 0x110 */ int Unknown110;
-    /* 0x114 */ int Unknown114; // the next character replaces the name
+    /* 0x114 */ bool Unknown114; // the next character replaces the name
 };
 
 // Descriptive name: a rider's line of the results. Size 0x78.
