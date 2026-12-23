@@ -737,11 +737,11 @@ void cFE3DWText::func_002B10C8(const unsigned short* text)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", __20cFE3DWSingleLineTextP10cFE3DStateii);
+INCLUDE_ASM("fe/fe3dwidgets", __20cFE3DWSingleLineTextP10cFE3DStateP11cFE3DWidgeti);
 #ifdef SKIP_ASM
-cFE3DWSingleLineText::cFE3DWSingleLineText(cFE3DState* state, int a, int b)
-    : cFE3DWidget(state, reinterpret_cast<cFE3DWidget*>(a)),
-      Unknown110(reinterpret_cast<tFE3DFont*>(b)),
+cFE3DWSingleLineText::cFE3DWSingleLineText(cFE3DState* state, cFE3DWidget* parent, int font)
+    : cFE3DWidget(state, parent),
+      Unknown110(reinterpret_cast<tFE3DFont*>(font)),
       Unknown114(1),
       Unknown118(1.0f),
       Unknown11C(0),
@@ -887,10 +887,10 @@ void cFE3DWBufferedSingleLineText::func_002B1638(const char* text)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", __18cFE3DWColouredTextP10cFE3DStateii);
+INCLUDE_ASM("fe/fe3dwidgets", __18cFE3DWColouredTextP10cFE3DStateP11cFE3DWidgeti);
 #ifdef SKIP_ASM
-cFE3DWColouredText::cFE3DWColouredText(cFE3DState* state, int a, int b)
-    : cFE3DWSingleLineText(state, a, b)
+cFE3DWColouredText::cFE3DWColouredText(cFE3DState* state, cFE3DWidget* parent, int font)
+    : cFE3DWSingleLineText(state, parent, font)
     , Unknown130(1.0f, 0.953f, 0.729f, 0.106f)
 {
     Unknown140 = 0;
@@ -1766,7 +1766,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4940__28cFE3DWBufferedSingleLineText);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_28cFE3DWBufferedSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", __28cFE3DWBufferedSingleLineTextP10cFE3DStateii);
+INCLUDE_ASM("fe/fe3dwidgets", __28cFE3DWBufferedSingleLineTextP10cFE3DStateP11cFE3DWidgeti);
 
 INCLUDE_ASM("fe/fe3dwidgets", __28cFE3DWBufferedSingleLineText);
 

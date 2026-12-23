@@ -300,7 +300,7 @@ public:
 // 16-byte alignment of the base).
 class cFE3DWSingleLineText : public cFE3DWidget {
 public:
-    cFE3DWSingleLineText(cFE3DState* state, int a, int b);
+    cFE3DWSingleLineText(cFE3DState* state, cFE3DWidget* parent, int font);
     cFE3DWSingleLineText() {}
     virtual ~cFE3DWSingleLineText();
     virtual void unknownSlot11();
@@ -344,7 +344,7 @@ public:
 // A line of text with a colour at 0x130 and a length limit at 0x140. Size at least 0x144.
 class cFE3DWColouredText : public cFE3DWSingleLineText {
 public:
-    cFE3DWColouredText(cFE3DState* state, int a, int b);
+    cFE3DWColouredText(cFE3DState* state, cFE3DWidget* parent, int font);
     cFE3DWColouredText()
         : cFE3DWSingleLineText(0, 0, 0)
     {
@@ -374,8 +374,8 @@ public:
 class cFE3DWBufferedSingleLineText : public cFE3DWSingleLineText {
 public:
     virtual ~cFE3DWBufferedSingleLineText() {}
-    cFE3DWBufferedSingleLineText(cFE3DState* state, int a, int b)
-        : cFE3DWSingleLineText(state, a, b)
+    cFE3DWBufferedSingleLineText(cFE3DState* state, cFE3DWidget* parent, int font)
+        : cFE3DWSingleLineText(state, parent, font)
     {
         Unknown130[0] = 0;
     }
