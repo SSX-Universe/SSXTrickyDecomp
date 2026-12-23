@@ -2247,6 +2247,7 @@ func_001D2FC8__FPci = 0x001D2FC8; //type:func
 GetMessage__17cMCOverlayManagerPUsi = 0x001D2FE8; //type:func
 GatherDeviceInfo__17cMCOverlayManager = 0x001D3818; //type:func
 isSaveInProgress__17cMCOverlayManager = 0x001D3990; //type:func
+_GLOBAL_$I$_17cMCOverlayManager$mSaveInProgress = 0x001D39A0; //type:func
 func_001D3A48__17cMCOverlayManager = 0x001D3A48; // type:func
 func_001D3A50__17cMCOverlayManager = 0x001D3A50; // type:func
 func_001D3A58__17cMCOverlayManager = 0x001D3A58; // type:func
@@ -5908,5 +5909,6 @@ func_0017DF00__14cModelsObjNode = 0x001C78F0; //type:func
 __14cSkyBoxObjNodei = 0x001C7900; //type:func
 _$_14cSkyBoxObjNode = 0x001C79D0; //type:func
 func_0017DF00__14cSkyBoxObjNode = 0x001C79E8; //type:func
+_GLOBAL_$I$func_0017DF00__15cTerrainObjNode = 0x001C7C58; //type:func
 _vt$9type_info = 0x003BA2B8;
 // --- end RTTI ---

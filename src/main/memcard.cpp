@@ -7,6 +7,10 @@
 #include "main/gamedata.h"
 #include "ai/ai.h"
 #include "fe/fe3dstates_title.h"
+#ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
+#endif
 
 #ifdef SKIP_ASM
 // The locale text with this id.
@@ -1548,7 +1552,7 @@ bool cMCOverlayManager::isSaveInProgress()
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_001D39A0);
+INCLUDE_ASM("main/memcard", _GLOBAL_$I$_17cMCOverlayManager$mSaveInProgress);
 
 void cMCOverlayManager::func_001D3A48()
 {

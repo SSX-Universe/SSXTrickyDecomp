@@ -3,6 +3,10 @@
 #include "object/objnodes.h"
 #include <stdio.h>
 #include "stricmp.h"
+#ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+#include "ui/overlaydefaults.h"
+#endif
 
 INCLUDE_ASM("object/objnodes", func_0017DF00__15cTerrainObjNode);
 #ifdef SKIP_ASM
@@ -68,7 +72,7 @@ cSkyBoxObjNode::~cSkyBoxObjNode()
 
 INCLUDE_ASM("object/objnodes", func_0017DF00__14cSkyBoxObjNode);
 
-INCLUDE_ASM("object/objnodes", func_001C7C58);
+INCLUDE_ASM("object/objnodes", _GLOBAL_$I$func_0017DF00__15cTerrainObjNode);
 
 INCLUDE_ASM("object/objnodes", __tf14cSkyBoxObjNode);
 
