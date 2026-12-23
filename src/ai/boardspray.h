@@ -181,14 +181,14 @@ public:
     cAIUnknown3E0PartA320();
     void func_0012C178(); // empties it
     void func_0012C7E0(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
+    void func_0012CCC8(cBoarder* boarder, float amount);
     void func_0012D890();
     void func_0012D108(cBoarder* boarder);
-    void func_0012C190(tBoardSprayStrip& strip, const t4Vector& velocity, const t4Vector& side, const t4Vector& up,
-                       float size, float jitter, float alpha, float along);
-    void func_0012C4D0(tBoardSprayStrip& strip, const t4Vector& lean, float size, const t4Vector& side, const t4Vector& up,
+    void func_0012C190(tBoardSprayStrip& strip, float size, const t4Vector& velocity, const t4Vector& side, const t4Vector& up, float jitter, float alpha, float along);
+    void func_0012C4D0(tBoardSprayStrip& strip, float size, const t4Vector& lean, const t4Vector& side, const t4Vector& up,
                        const t4Vector& across, float width, float alpha, float along);
 
-    /* 0x0000 */ char Unknown0000[0x10];
+    /* 0x0000 */ t4Vector Unknown0000; // where the last strip was laid
     /* 0x0010 */ float Unknown0010;
     /* 0x0014 */ float Unknown0014; // the time to the next strip
     /* 0x0018 */ int Unknown0018;   // the strips in use
