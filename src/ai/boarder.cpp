@@ -8,6 +8,7 @@
 #include "bx/bxutil.h"
 #include "realmem.h"
 #include "math/eamath.h"
+#include "math/quat.h"
 #include "ai/aiworld.h"
 #include "camera/camera.h"
 #include "path/pathsys.h"
@@ -28,109 +29,11 @@ union tComputerInput {
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
 extern int D_00333098[][3][60];
 bool func_00196858(cAIPath* arg, float value);
-float func_00250D60(float angle); // the sine
-void func_00250C10(float angle, float* sine, float* cosine);
-t3Vector func_00102F80(const t3Vector& v, float scale);
 
 void* func_00260CB8(cAIUnknownRefMan* man, int group, int node, int patch);
 // Unnamed functions of the rider's controls and handlers: they write and read what they keep at the address
 // they are given to a replay frame.
 // The controls' own functions the handler dispatches to by state, with the control object they work on.
-void func_00108378(void* object);
-void func_0010A0D8(void* object);
-void func_0010B0D0(void* object);
-void func_0010AFE0(void* object);
-void func_0010C2F0(void* object);
-void func_001102C8(void* object);
-void func_00104388(void* object, int next);
-void func_001033C0(void* object, int next);
-void func_00104178(void* object, int next);
-void func_00104688(void* object, int next);
-void func_00106140(void* object, int next);
-void func_00104780(void* object);
-void func_00104790(void* object, int next);
-void func_00104E38(void* object, int next);
-void func_001055A8(void* object, int next);
-void func_001075F0(void* object, int next);
-void func_001029D0(void* object, int next);
-void func_00108190(void* object);
-void func_00108280(void* object, int next);
-void func_00106A48(void* object, int next);
-void func_00108368(void* object, int next);
-void func_0010AEC8(void* object, int next);
-void func_0010B090(void* object, int next);
-void func_0010D680(void* object, int next);
-void func_00110290(void* object, int next);
-void func_00108310(void* object, int previous);
-void func_00109858(void* object, int previous);
-void func_0010B068(void* object, int previous);
-void func_0010C198(void* object, int previous);
-void func_00110260(void* object, int previous);
-void func_00104190(void* object, int previous);
-void func_00102FB0(void* object, int previous);
-void func_00103EB8(void* object, int previous);
-void func_00106600(void* object, int previous);
-void func_00105F48(void* object, int previous);
-void func_00106228(void* object, int previous);
-void func_00104788(void* object, int previous);
-void func_001049F8(void* object, int previous);
-void func_001000B8(void* object, int previous);
-void func_00105070(void* object, int previous);
-void func_00106DC8(void* object, int previous);
-void func_00100598(void* object, int previous);
-void func_00108110(void* object, int previous);
-void func_00106500(void* object, int previous);
-void func_00106A88(void* object, int previous);
-void func_00106A40(void* object);
-void func_001041B0(void* object, int arg);
-void func_00102FC8(void* object, int arg);
-void func_00104030(void* object, int arg);
-void func_001043F8(void* object, int arg);
-void func_00106668(void* object, int arg);
-void func_00105DC0(void* object, int arg);
-void func_00105F58(void* object, int arg);
-void func_001062B0(void* object, int arg);
-void func_001046B0(void* object, int arg);
-void func_00104800(void* object, int arg);
-void func_00104E68(void* object, int arg);
-void func_001000E0(void* object);
-void func_001050E8(void* object, int arg);
-void func_001073E0(void* object, int arg);
-void func_00100908(void* object);
-void func_00108140(void* object, int arg);
-void func_00108198(void* object, int arg);
-void func_00106540(void* object);
-void func_00106A90(void* object, int arg);
-void func_00109668(void* object, cBxReplayFrame* frame);
-void func_0010AED8(void* object, cBxReplayFrame* frame);
-void func_0010C060(void* object, cBxReplayFrame* frame);
-void func_001101C0(void* object, cBxReplayFrame* frame);
-void func_00110770(void* object, cBxReplayFrame* frame);
-void func_001043B8(void* object, cBxReplayFrame* frame);
-void func_00103E78(void* object, cBxReplayFrame* frame);
-void func_00106A00(void* object, cBxReplayFrame* frame);
-void func_001061E8(void* object, cBxReplayFrame* frame);
-void func_00105030(void* object, cBxReplayFrame* frame);
-void func_00100558(void* object, cBxReplayFrame* frame);
-void func_00105AD0(void* object, cBxReplayFrame* frame);
-void func_00108050(void* object, cBxReplayFrame* frame);
-void func_00102DC0(void* object, cBxReplayFrame* frame);
-void func_00106CD8(void* object, cBxReplayFrame* frame);
-void func_00109690(void* object, cBxReplayFrame* frame);
-void func_0010AF00(void* object, cBxReplayFrame* frame);
-void func_0010C088(void* object, cBxReplayFrame* frame);
-void func_00110218(void* object, cBxReplayFrame* frame);
-void func_00110798(void* object, cBxReplayFrame* frame);
-void func_001043E0(void* object, cBxReplayFrame* frame);
-void func_00103EA0(void* object, cBxReplayFrame* frame);
-void func_00106A28(void* object, cBxReplayFrame* frame);
-void func_00106210(void* object, cBxReplayFrame* frame);
-void func_00105058(void* object, cBxReplayFrame* frame);
-void func_00100580(void* object, cBxReplayFrame* frame);
-void func_00105AF8(void* object, cBxReplayFrame* frame);
-void func_00108078(void* object, cBxReplayFrame* frame);
-void func_00102DE8(void* object, cBxReplayFrame* frame);
-void func_00106D00(void* object, cBxReplayFrame* frame);
 
 INCLUDE_ASM("ai/boarder", __8cBoarder);
 #ifdef SKIP_ASM
@@ -141,7 +44,7 @@ cBoarder::cBoarder()
     Unknown140 = position;
     Unknown150 = velocity;
     Unknown57B0.setRider(this);
-    Unknown1C8 = 0;
+    Unknown1C8 = 0.0f;
     Unknown470.func_00236128(Unknown4AE0);
     Unknown448 = 1.0f;
     Unknown38 = -1;
@@ -174,13 +77,12 @@ void cBoarder::func_00116A18(int flag)
 
 INCLUDE_ASM("ai/boarder", func_00116A68__8cBoarderiP15tAIUnknownEntry);
 #ifdef SKIP_ASM
-// 59.5%, see doc/problematic_functions.md
 void cBoarder::func_00116A68(int count, tAIUnknownEntry* entry)
 {
-    Unknown1B8 = entry->Unknown40;
     Unknown460 = count;
     Unknown420 = entry->Unknown44;
     Unknown464 = entry;
+    Unknown1B8 = entry->Unknown40;
 }
 #endif
 
@@ -198,7 +100,7 @@ void cBoarder::func_00116A88(int flag)
 
 INCLUDE_ASM("ai/boarder", func_00116AB8__8cBoarder);
 #ifdef SKIP_ASM
-// 88.4%, see doc/problematic_functions.md
+// 96.5%, see doc/problematic_functions.md
 // Puts the rider at the start of his path and resets him.
 void cBoarder::func_00116AB8()
 {
@@ -241,14 +143,14 @@ void cBoarder::func_00116AB8()
     Unknown18 = D_00337C58->Unknown730->Unknown78;
     for (int i = 0; i < 6; i++) {
         Slots[i].Unknown08 = 0;
-        Slots[i].Unknown00 = 1e10f;
         Slots[i].Unknown0C = 0;
+        Slots[i].Unknown00 = 1e10f;
         Slots[i].Unknown04 = 0.0f;
         Slots[i].Unknown14 = Slots[i].Unknown10 = Unknown464->Unknown20[i].Unknown0;
         Slots[i].Unknown11 = Unknown464->Unknown20[i].Unknown1;
         Slots[i].Unknown12 = Unknown464->Unknown20[i].Unknown2;
-        Slots[i].Unknown13 = 0;
         Slots[i].Unknown15 = Unknown464->Unknown20[i].Unknown3;
+        Slots[i].Unknown13 = 0;
         Slots[i].Unknown16 = 0;
         Slots[i].Unknown18 = 0;
         Slots[i].Unknown1A = 0;
@@ -256,12 +158,12 @@ void cBoarder::func_00116AB8()
     }
 
     const tAIUnknown24* part = &D_00337C58->Unknown730->Unknown24->Unknown000[1];
-    Unknown2D0 = Unknown140;
     Unknown1CC = 0;
-    Unknown298 = part->Unknown20;
     Unknown294 = part->Unknown1C;
-    Unknown290 = 1;
+    Unknown298 = part->Unknown20;
     Unknown1B4 = Unknown464->Unknown40;
+    Unknown2D0 = Unknown140;
+    Unknown290 = 1;
     Unknown118 = 0;
     Unknown16C = -1;
     Unknown42C = -1;
@@ -310,7 +212,7 @@ void cBoarder::func_00116AB8()
     Unknown5820.func_00155AA8();
     Unknown5820.func_00155A20();
     Unknown1DC = 0;
-    Unknown5820.Unknown24C = this;
+    Unknown5820.setUnknown24C(this);
 }
 #endif
 
@@ -358,9 +260,16 @@ void cBoarder::func_00117190()
 }
 #endif
 
+// The matrix's third row (a member of t4Matrix in SSX 3).
+static inline t4Vector getZAxis(const t4Matrix& matrix)
+{
+    t4Vector axis;
+    axis.Quad = matrix.Rows[2].Quad;
+    return axis;
+}
+
 INCLUDE_ASM("ai/boarder", update__8cBoarder);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 void cBoarder::update()
 {
     func_001166F0();
@@ -391,12 +300,7 @@ void cBoarder::update()
         Unknown308 = rateslide(Unknown308, target, 100.0f / 60.0f);
         float angle = 0.0f;
         if (Unknown420 != 2 && Unknown424 != 4) {
-            const t4Matrix* matrix = &Unknown4A60;
-            t4Vector up = getRow(*matrix, 2);
-            float x = up * Unknown190;
-            t4Vector other = getRow(*matrix, 2);
-            float y = other * Unknown180;
-            angle = EA::Math::fATan2(x, y);
+            angle = EA::Math::fATan2(getZAxis(Unknown4A60) * Unknown190, getZAxis(Unknown4A60) * Unknown180);
         }
         Unknown168 = rateslide(Unknown168, angle, 0.05235988f);
         Unknown294 = rateslide(Unknown294, surface->Unknown1C, 100.0f / 60.0f);
@@ -459,7 +363,7 @@ void cBoarder::update()
 
         tComputerInput input;
         func_00122E50(&input);
-        Unknown5AE0->func_0011C9A0(reinterpret_cast<int>(&input));
+        Unknown5AE0->func_0011C9A0(reinterpret_cast<const tControlCmd&>(input));
         Unknown2F0 *= 0.98f;
         Unknown2E4 *= 0.95603746f;
         if (Unknown2E4 > 4.492007f) {
@@ -506,21 +410,21 @@ void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
     Unknown46C0.func_00160058(data);
     Unknown57B0.func_00123F08(data);
     Unknown5820.func_00157980(data);
-    func_00109668(static_cast<cAirMotion*>(this), data);
-    func_0010AED8(static_cast<cGroundMotion*>(this), data);
-    func_0010C060(static_cast<cRailSlideMotion*>(this), data);
-    func_001101C0(static_cast<cWipeOutMotion*>(this), data);
-    func_00110770(static_cast<cWipeOutRecoverMotion*>(this), data);
-    func_001043B8(static_cast<cBumpControl*>(this), data);
-    func_00103E78(static_cast<cCruiseControl*>(this), data);
-    func_00106A00(static_cast<cFinishLineControl*>(this), data);
-    func_001061E8(static_cast<cGateAnticipateControl*>(this), data);
-    func_00105030(static_cast<cLandNormalControl*>(this), data);
-    func_00100558(static_cast<cNaturalAirControl*>(this), data);
-    func_00105AD0(static_cast<cPrewindControl*>(this), data);
-    func_00108050(static_cast<cRailSlideControl*>(this), data);
-    func_00102DC0(static_cast<cSpinControl*>(this), data);
-    func_00106CD8(static_cast<cResetWaitControl*>(this), data);
+    cAirMotion::writeToReplayFrame(data);
+    cGroundMotion::writeToReplayFrame(data);
+    cRailSlideMotion::writeToReplayFrame(data);
+    cWipeOutMotion::writeToReplayFrame(data);
+    cWipeOutRecoverMotion::writeToReplayFrame(data);
+    cBumpControl::writeToReplayFrame(data);
+    cCruiseControl::writeToReplayFrame(data);
+    cFinishLineControl::writeToReplayFrame(data);
+    cGateAnticipateControl::writeToReplayFrame(data);
+    cLandNormalControl::writeToReplayFrame(data);
+    cNaturalAirControl::writeToReplayFrame(data);
+    cPrewindControl::writeToReplayFrame(data);
+    cRailSlideControl::writeToReplayFrame(data);
+    cSpinControl::writeToReplayFrame(data);
+    cResetWaitControl::writeToReplayFrame(data);
     short index[2];
     index[0] = D_00337FB8.func_00198688(Unknown57A0);
     index[1] = D_00337FB8.func_001986D8(Unknown57A4);
@@ -541,21 +445,21 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
     Unknown5820.func_001579A8(data);
     tAIUnknownCell& cell = Unknown430;
     cell.Unknown00 = func_00260CB8(&D_00346488.Resolver, cell.Unknown10, cell.Unknown12, cell.Unknown14);
-    func_00109690(static_cast<cAirMotion*>(this), data);
-    func_0010AF00(static_cast<cGroundMotion*>(this), data);
-    func_0010C088(static_cast<cRailSlideMotion*>(this), data);
-    func_00110218(static_cast<cWipeOutMotion*>(this), data);
-    func_00110798(static_cast<cWipeOutRecoverMotion*>(this), data);
-    func_001043E0(static_cast<cBumpControl*>(this), data);
-    func_00103EA0(static_cast<cCruiseControl*>(this), data);
-    func_00106A28(static_cast<cFinishLineControl*>(this), data);
-    func_00106210(static_cast<cGateAnticipateControl*>(this), data);
-    func_00105058(static_cast<cLandNormalControl*>(this), data);
-    func_00100580(static_cast<cNaturalAirControl*>(this), data);
-    func_00105AF8(static_cast<cPrewindControl*>(this), data);
-    func_00108078(static_cast<cRailSlideControl*>(this), data);
-    func_00102DE8(static_cast<cSpinControl*>(this), data);
-    func_00106D00(static_cast<cResetWaitControl*>(this), data);
+    cAirMotion::readFromReplayFrame(data);
+    cGroundMotion::readFromReplayFrame(data);
+    cRailSlideMotion::readFromReplayFrame(data);
+    cWipeOutMotion::readFromReplayFrame(data);
+    cWipeOutRecoverMotion::readFromReplayFrame(data);
+    cBumpControl::readFromReplayFrame(data);
+    cCruiseControl::readFromReplayFrame(data);
+    cFinishLineControl::readFromReplayFrame(data);
+    cGateAnticipateControl::readFromReplayFrame(data);
+    cLandNormalControl::readFromReplayFrame(data);
+    cNaturalAirControl::readFromReplayFrame(data);
+    cPrewindControl::readFromReplayFrame(data);
+    cRailSlideControl::readFromReplayFrame(data);
+    cSpinControl::readFromReplayFrame(data);
+    cResetWaitControl::readFromReplayFrame(data);
     short index[2];
     data->read(reinterpret_cast<char*>(index), 4);
     Unknown57A0 = &D_00337FB8.TrackPaths[index[0]];
@@ -648,7 +552,7 @@ void cBoarder::func_00118298()
     for (i = 0; i < 32; i++) {
         if (((~found & Unknown384) >> i) & 1) {
             tPathEventNode event;
-            event.Type = i;
+            event.Type = static_cast<tPathEventType>(i);
             event.Arg = 0;
             func_0011A348(&event);
         }
@@ -1002,10 +906,9 @@ static inline int isEventOver(int previous, int current, int type)
 
 INCLUDE_ASM("ai/boarder", func_0011A348__8cBoarderP14tPathEventNode);
 #ifdef SKIP_ASM
-// 92.9%, see doc/problematic_functions.md
 void cBoarder::func_0011A348(tPathEventNode* event)
 {
-    if (isEventNew(Unknown384, Unknown388, event->Type)) {
+    if (((Unknown388 & ~Unknown384) >> event->Type) & 1) {
         if (D_00337C58->Unknown730->LessonMan) {
             if (event->Type == 0x10) {
                 D_00337C58->Unknown730->LessonMan->func_0014D928(event->Arg);
@@ -1026,52 +929,52 @@ void cBoarder::func_0011A348(tPathEventNode* event)
             D_00343050->func_00233EE0(this);
             func_0011E6F8(event->Arg);
         }
-    }
-    if (isEventNew(Unknown384, Unknown388, event->Type)) {
-        if (event->Type == 0xC) {
-            D_00343050->func_00233EE0(this);
-            D_00343050->func_00233BA0(this, Unknown10C, Unknown110);
-            Unknown10C = Unknown110;
-        }
-        if (D_00337C58->Unknown730->func_0017F1F0(Unknown460)) {
-            switch (event->Type) {
-            case 1:
-                D_00343050->func_00225318(0);
-                break;
-            case 9:
-                D_00343050->func_00225318(9);
-                break;
-            case 18:
-                if (Unknown114 == 0) {
-                    D_00343050->func_00225318(10);
-                    D_00343050->func_0021E528(this);
+        if (isEventNew(Unknown384, Unknown388, event->Type)) {
+            if (event->Type == 0xC) {
+                D_00343050->func_00233EE0(this);
+                D_00343050->func_00233BA0(this, Unknown10C, Unknown110);
+                Unknown10C = Unknown110;
+            }
+            if (D_00337C58->Unknown730->func_0017F1F0(Unknown460)) {
+                switch (event->Type) {
+                case 1:
+                    D_00343050->func_00225318(0);
+                    break;
+                case 9:
+                    D_00343050->func_00225318(9);
+                    break;
+                case 18:
+                    if (Unknown114 == 0) {
+                        D_00343050->func_00225318(10);
+                        D_00343050->func_0021E528(this);
+                    }
+                    break;
+                case 19:
+                    D_00343050->func_00234558(this, 0);
+                    break;
+                case 20:
+                    D_00343050->func_00234558(this, 1);
+                    break;
+                case 21:
+                    D_00343050->func_00234610(this, 0);
+                    break;
+                case 22:
+                    D_00343050->func_00233740(this);
+                    break;
+                case 10:
+                    if (Unknown114 == 0) {
+                        D_00343050->func_00225318(10);
+                    }
+                    break;
                 }
-                break;
-            case 19:
-                D_00343050->func_00234558(this, 0);
-                break;
-            case 20:
-                D_00343050->func_00234558(this, 1);
-                break;
-            case 21:
-                D_00343050->func_00234610(this, 0);
-                break;
-            case 22:
-                D_00343050->func_00233740(this);
-                break;
-            case 10:
-                if (Unknown114 == 0) {
-                    D_00343050->func_00225318(10);
-                }
-                break;
+            }
+            if (isEventNew(Unknown384, Unknown388, event->Type)) {
+                D_00343050->func_0021C0A0(this, reinterpret_cast<int*>(&event->Type), 1);
             }
         }
     }
-    if (isEventNew(Unknown384, Unknown388, event->Type)) {
-        D_00343050->func_0021C0A0(this, &event->Type, 1);
-    }
     if (isEventOver(Unknown384, Unknown388, event->Type)) {
-        D_00343050->func_0021C0A0(this, &event->Type, 0);
+        D_00343050->func_0021C0A0(this, reinterpret_cast<int*>(&event->Type), 0);
     }
     if (event->Type == 0xE) {
         if (isEventNew(Unknown384, Unknown388, event->Type)) {
@@ -1213,7 +1116,6 @@ void cBoarder::func_0011AFE8()
 #endif
 
 INCLUDE_ASM("ai/boarder", func_0011B018__8cBoarderf);
-// 89.8%, see doc/problematic_functions.md
 #ifdef SKIP_ASM
 void cBoarder::func_0011B018(float value)
 {
@@ -1222,15 +1124,9 @@ void cBoarder::func_0011B018(float value)
     if (Unknown1C < 0.85f && Unknown1C + amount >= 1.0f) {
         D_00343050->func_002191C0(this);
     }
-    float level = Unknown1C + amount;
-    Unknown1C = level;
-    if (level < 0.0f) {
-        level = 0.0f;
-    } else if (level > 1.0f) {
-        level = 1.0f;
-    }
-    Unknown1C = level;
-    if (level == 1.0f && 0.0f < value) {
+    Unknown1C += amount;
+    Unknown1C = bracket(0.0f, Unknown1C, 1.0f);
+    if (Unknown1C == 1.0f && 0.0f < value) {
         float previous = Unknown24;
         Unknown24 = 20.0f;
         if (previous <= 0.0f) {
@@ -1300,21 +1196,21 @@ void cBoarderHandler::func_0011C6B0(int next)
     case 0:
         break;
     case 1:
-        func_00108368(static_cast<cAirMotion*>(this), next);
+        cAirMotion::loseFocus(next);
         break;
     case 2:
-        func_0010AEC8(static_cast<cGroundMotion*>(this), next);
+        cGroundMotion::loseFocus(next);
         break;
     case 3:
-        func_0010B090(static_cast<cRailSlideMotion*>(this), next);
+        cRailSlideMotion::loseFocus(next);
         break;
     case 4:
         break;
     case 5:
-        func_0010D680(static_cast<cWipeOutMotion*>(this), next);
+        cWipeOutMotion::loseFocus(next);
         break;
     case 6:
-        func_00110290(static_cast<cWipeOutRecoverMotion*>(this), next);
+        cWipeOutRecoverMotion::loseFocus(next);
         break;
     }
 }
@@ -1328,21 +1224,21 @@ void cBoarderHandler::func_0011C710(int previous)
     case 0:
         break;
     case 1:
-        func_00108310(static_cast<cAirMotion*>(this), previous);
+        cAirMotion::gainFocus(previous);
         break;
     case 2:
-        func_00109858(static_cast<cGroundMotion*>(this), previous);
+        cGroundMotion::gainFocus(previous);
         break;
     case 3:
-        func_0010B068(static_cast<cRailSlideMotion*>(this), previous);
+        cRailSlideMotion::gainFocus(previous);
         break;
     case 4:
         break;
     case 5:
-        func_0010C198(static_cast<cWipeOutMotion*>(this), previous);
+        cWipeOutMotion::gainFocus(previous);
         break;
     case 6:
-        func_00110260(static_cast<cWipeOutRecoverMotion*>(this), previous);
+        cWipeOutRecoverMotion::gainFocus(previous);
         break;
     }
 }
@@ -1356,22 +1252,22 @@ void cBoarderHandler::func_0011C770()
     case 0:
         break;
     case 1:
-        func_00108378(static_cast<cAirMotion*>(this));
+        cAirMotion::resolve();
         break;
     case 2:
-        func_0010A0D8(static_cast<cGroundMotion*>(this));
+        cGroundMotion::resolve();
         break;
     case 3:
-        func_0010B0D0(static_cast<cRailSlideMotion*>(this));
+        cRailSlideMotion::resolve();
         break;
     case 4:
-        func_0010AFE0(static_cast<cStaticMotion*>(this));
+        cStaticMotion::resolve();
         break;
     case 5:
-        func_0010C2F0(static_cast<cWipeOutMotion*>(this));
+        cWipeOutMotion::resolve();
         break;
     case 6:
-        func_001102C8(static_cast<cWipeOutRecoverMotion*>(this));
+        cWipeOutRecoverMotion::resolve();
         break;
     }
 }
@@ -1398,46 +1294,46 @@ void cBoarderHandler::func_0011C840(int next)
     case 0:
         break;
     case 2:
-        func_00104388(static_cast<cBumpControl*>(this), next);
+        cBumpControl::loseFocus(next);
         break;
     case 3:
-        func_001033C0(static_cast<cCruiseControl*>(this), next);
+        cCruiseControl::loseFocus(next);
         break;
     case 4:
-        func_00104178(static_cast<cChangeFakieControl*>(this), next);
+        cChangeFakieControl::loseFocus(next);
         break;
     case 5:
-        func_00104688(static_cast<cFakieCruiseControl*>(this), next);
+        cFakieCruiseControl::loseFocus(next);
         break;
     case 8:
-        func_00106140(static_cast<cGateAnticipateControl*>(this), next);
+        cGateAnticipateControl::loseFocus(next);
         break;
     case 10:
-        func_00104780(static_cast<cJumpControl*>(this));
+        cJumpControl::loseFocus(next);
         break;
     case 11:
-        func_00104790(static_cast<cLandHardControl*>(this), next);
+        cLandHardControl::loseFocus(next);
         break;
     case 12:
-        func_00104E38(static_cast<cLandNormalControl*>(this), next);
+        cLandNormalControl::loseFocus(next);
         break;
     case 14:
-        func_001055A8(static_cast<cPrewindControl*>(this), next);
+        cPrewindControl::loseFocus(next);
         break;
     case 15:
-        func_001075F0(static_cast<cRailSlideControl*>(this), next);
+        cRailSlideControl::loseFocus(next);
         break;
     case 16:
-        func_001029D0(static_cast<cSpinControl*>(this), next);
+        cSpinControl::loseFocus(next);
         break;
     case 19:
-        func_00108190(static_cast<cWipeOutControl*>(this));
+        cWipeOutControl::loseFocus(next);
         break;
     case 20:
-        func_00108280(static_cast<cWipeOutRecoverControl*>(this), next);
+        cWipeOutRecoverControl::loseFocus(next);
         break;
     case 22:
-        func_00106A48(static_cast<cResetWaitControl*>(this), next);
+        cResetWaitControl::loseFocus(next);
         break;
     }
 }
@@ -1451,129 +1347,129 @@ void cBoarderHandler::func_0011C8E8(int previous)
     case 0:
         break;
     case 2:
-        func_00104190(static_cast<cBumpControl*>(this), previous);
+        cBumpControl::gainFocus(previous);
         break;
     case 3:
-        func_00102FB0(static_cast<cCruiseControl*>(this), previous);
+        cCruiseControl::gainFocus(previous);
         break;
     case 4:
-        func_00103EB8(static_cast<cChangeFakieControl*>(this), previous);
+        cChangeFakieControl::gainFocus(previous);
         break;
     case 6:
-        func_00106600(static_cast<cFinishLineControl*>(this), previous);
+        cFinishLineControl::gainFocus(previous);
         break;
     case 7:
-        cGate2BaseControl::func_00105D80(previous);
+        cGate2BaseControl::gainFocus(previous);
         break;
     case 8:
-        func_00105F48(static_cast<cGateAnticipateControl*>(this), previous);
+        cGateAnticipateControl::gainFocus(previous);
         break;
     case 9:
-        func_00106228(static_cast<cGateLaunchControl*>(this), previous);
+        cGateLaunchControl::gainFocus(previous);
         break;
     case 11:
-        func_00104788(static_cast<cLandHardControl*>(this), previous);
+        cLandHardControl::gainFocus(previous);
         break;
     case 12:
-        func_001049F8(static_cast<cLandNormalControl*>(this), previous);
+        cLandNormalControl::gainFocus(previous);
         break;
     case 13:
-        func_001000B8(static_cast<cNaturalAirControl*>(this), previous);
+        cNaturalAirControl::gainFocus(previous);
         break;
     case 14:
-        func_00105070(static_cast<cPrewindControl*>(this), previous);
+        cPrewindControl::gainFocus(previous);
         break;
     case 15:
-        func_00106DC8(static_cast<cRailSlideControl*>(this), previous);
+        cRailSlideControl::gainFocus(previous);
         break;
     case 16:
-        func_00100598(static_cast<cSpinControl*>(this), previous);
+        cSpinControl::gainFocus(previous);
         break;
     case 19:
-        func_00108110(static_cast<cWipeOutControl*>(this), previous);
+        cWipeOutControl::gainFocus(previous);
         break;
     case 21:
-        func_00106500(static_cast<cLessonWaitControl*>(this), previous);
+        cLessonWaitControl::gainFocus(previous);
         break;
     case 22:
-        func_00106A88(static_cast<cResetWaitControl*>(this), previous);
+        cResetWaitControl::gainFocus(previous);
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011C9A0__15cBoarderHandleri);
+INCLUDE_ASM("ai/boarder", func_0011C9A0__15cBoarderHandlerRC11tControlCmd);
 #ifdef SKIP_ASM
-void cBoarderHandler::func_0011C9A0(int arg)
+void cBoarderHandler::func_0011C9A0(const tControlCmd& cmd)
 {
     switch (Unknown428) {
     case 0:
         break;
     case 1:
-        func_00106A40(static_cast<cVoidControl*>(this));
+        cVoidControl::update(cmd);
         break;
     case 2:
-        func_001041B0(static_cast<cBumpControl*>(this), arg);
+        cBumpControl::update(cmd);
         break;
     case 3:
-        func_00102FC8(static_cast<cCruiseControl*>(this), arg);
+        cCruiseControl::update(cmd);
         break;
     case 4:
-        func_00104030(static_cast<cChangeFakieControl*>(this), arg);
+        cChangeFakieControl::update(cmd);
         break;
     case 5:
-        func_001043F8(static_cast<cFakieCruiseControl*>(this), arg);
+        cFakieCruiseControl::update(cmd);
         break;
     case 6:
-        func_00106668(static_cast<cFinishLineControl*>(this), arg);
+        cFinishLineControl::update(cmd);
         break;
     case 7:
-        func_00105DC0(static_cast<cGate2BaseControl*>(this), arg);
+        cGate2BaseControl::update(cmd);
         break;
     case 8:
-        func_00105F58(static_cast<cGateAnticipateControl*>(this), arg);
+        cGateAnticipateControl::update(cmd);
         break;
     case 9:
-        func_001062B0(static_cast<cGateLaunchControl*>(this), arg);
+        cGateLaunchControl::update(cmd);
         break;
     case 10:
-        func_001046B0(static_cast<cJumpControl*>(this), arg);
+        cJumpControl::update(cmd);
         break;
     case 11:
-        func_00104800(static_cast<cLandHardControl*>(this), arg);
+        cLandHardControl::update(cmd);
         break;
     case 12:
-        func_00104E68(static_cast<cLandNormalControl*>(this), arg);
+        cLandNormalControl::update(cmd);
         break;
     case 13:
-        func_001000E0(static_cast<cNaturalAirControl*>(this));
+        cNaturalAirControl::update(cmd);
         break;
     case 14:
-        func_001050E8(static_cast<cPrewindControl*>(this), arg);
+        cPrewindControl::update(cmd);
         break;
     case 15:
-        func_001073E0(static_cast<cRailSlideControl*>(this), arg);
+        cRailSlideControl::update(cmd);
         break;
     case 16:
-        func_00100908(static_cast<cSpinControl*>(this));
+        cSpinControl::update(cmd);
         break;
     case 17:
-        cSitAndWaitControl::func_00105BC0(arg);
+        cSitAndWaitControl::update(cmd);
         break;
     case 18:
-        cGetupFromSitControl::func_00105C60(arg);
+        cGetupFromSitControl::update(cmd);
         break;
     case 19:
-        func_00108140(static_cast<cWipeOutControl*>(this), arg);
+        cWipeOutControl::update(cmd);
         break;
     case 20:
-        func_00108198(static_cast<cWipeOutRecoverControl*>(this), arg);
+        cWipeOutRecoverControl::update(cmd);
         break;
     case 21:
-        func_00106540(static_cast<cLessonWaitControl*>(this));
+        cLessonWaitControl::update(cmd);
         break;
     case 22:
-        func_00106A90(static_cast<cResetWaitControl*>(this), arg);
+        cResetWaitControl::update(cmd);
         break;
     }
 }
@@ -1617,32 +1513,21 @@ void cBoarder::func_0011CFF0(float value)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011D038__8cBoarderii);
+INCLUDE_ASM("ai/boarder", func_0011D038__8cBoarderbb);
 #ifdef SKIP_ASM
-// 88.5%, see doc/problematic_functions.md
-void cBoarder::func_0011D038(int first, int second)
+void cBoarder::func_0011D038(bool first, bool second)
 {
     float limit;
     if (first && Unknown1C > 0.0f) {
         if (Unknown130 == 0.0f) {
             cReplay* replay = D_00337C58->Unknown730->Unknown40;
-            if (replay == 0 || replay->State == 0 || replay->State >= 10) {
+            if (!replay || !replay->isPlayback()) {
                 D_00343050->func_002192A8(this, second);
             }
             if (second) {
-                if (Unknown1C > 0.66599226f) {
-                    limit = 0.7499248f;
-                } else {
-                    limit = 0.6500709f;
-                    if (Unknown1C > 0.33362994f) {
-                        limit = 0.55031186f;
-                    }
-                }
-                Unknown250.Vector.Y = 2.1442268f;
-                Unknown250.Vector.Z = limit;
-                Unknown25C.Vector.Z = 1.0f;
-                Unknown25C.Vector.X = 1.0f;
-                Unknown25C.Vector.Y = 0.0f;
+                limit = Unknown1C > 0.66599226f ? 0.7499248f : (Unknown1C > 0.33362994f ? 0.55031186f : 0.6500709f);
+                Unknown250.RateSlide(limit, 2.1442268f);
+                Unknown25C.set(1.0f);
             }
         }
         if (Unknown1C > 0.66599226f) {
@@ -1658,18 +1543,16 @@ void cBoarder::func_0011D038(int first, int second)
         if (!func_0011F430()) {
             Unknown1C -= 0.0007501507f;
         }
-        if (limit <= Unknown250.Vector.X) {
-            if (Unknown25C.Vector.X == 1.0f) {
-                Unknown25C.Vector.Z = 0.0f;
-                Unknown25C.Vector.Y = fabsf(0.0f - Unknown25C.Vector.X) / 0.06430332f;
-            } else if (Unknown25C.Vector.X <= 0.0f) {
-                Unknown250.Vector.Z = 0.0f;
-                Unknown250.Vector.Y = 1.5258708f;
+        if (limit <= Unknown250.X) {
+            if (Unknown25C.X == 1.0f) {
+                Unknown25C.TimeSlide(0.0f, 0.06430332f);
+            } else if (Unknown25C.X <= 0.0f) {
+                Unknown250.RateSlide(0.0f, 1.5258708f);
             }
         }
     } else {
         cReplay* replay = D_00337C58->Unknown730->Unknown40;
-        if (replay == 0 || replay->State == 0 || replay->State >= 10) {
+        if (!replay || !replay->isPlayback()) {
             if (first && second) {
                 D_00343050->func_002197D8(this);
             }
@@ -1678,8 +1561,7 @@ void cBoarder::func_0011D038(int first, int second)
             }
         }
         Unknown130 = 0.0f;
-        Unknown250.Vector.Y = 1.5258708f;
-        Unknown250.Vector.Z = 0.0f;
+        Unknown250.RateSlide(0.0f, 1.5258708f);
     }
 }
 #endif
@@ -1705,26 +1587,30 @@ int cBoarder::func_0011D3D8()
 // Descriptive name.
 static inline int clamp(int x, int low, int high)
 {
-    return x < low ? low : (x < high ? x : high);
+    return x < low ? low : (high < x ? high : x);
 }
 
-// Descriptive name: the cell of the course at a place.
-static inline int getCell(const cAIUnknownRefMan& man, float x, float y)
+// Descriptive names: the number of the grid cell at a column and row, both kept inside the grid, and the cell at a place.
+// cAIWorld::func_001160F8 has the first in line too.
+static inline int getCell(const cAIUnknownRefMan& man, int x, int y)
+{
+    x = clamp(x, 0, man.Table->Unknown2C - 1);
+    y = clamp(y, 0, man.Table->Unknown30 - 1);
+    return y * man.Table->Unknown2C + x;
+}
+
+static inline int getCellAt(const cAIUnknownRefMan& man, float x, float y)
 {
     cAIUnknownRefTable* table = man.Table;
-    int column = EA::Math::floatToInt((x - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1;
-    int row = EA::Math::floatToInt((y - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1;
-    column = clamp(column, 0, table->Unknown2C - 1);
-    row = clamp(row, 0, man.Table->Unknown30 - 1);
-    return row * man.Table->Unknown2C + column;
+    return getCell(man, EA::Math::floatToInt((x - table->Unknown04 + table->Unknown28) / table->Unknown28) - 1,
+        EA::Math::floatToInt((y - table->Unknown08 + table->Unknown28) / table->Unknown28) - 1);
 }
 
 INCLUDE_ASM("ai/boarder", func_0011D438__8cBoarder);
 #ifdef SKIP_ASM
-// 88.5%, see doc/problematic_functions.md
 void cBoarder::func_0011D438()
 {
-    Unknown16C = getCell(D_00346488.Resolver, Unknown140.Vector.X, Unknown140.Vector.Y);
+    Unknown16C = getCellAt(D_00346488.Resolver, Unknown140.Vector.X, Unknown140.Vector.Y);
 }
 #endif
 
@@ -1833,7 +1719,6 @@ int cBoarder::func_0011D9E0()
 
 INCLUDE_ASM("ai/boarder", func_0011DA40__8cBoarder);
 #ifdef SKIP_ASM
-// 94.3%, see doc/problematic_functions.md
 void cBoarder::func_0011DA40()
 {
     if (Unknown418 < 0) {
@@ -1845,7 +1730,7 @@ void cBoarder::func_0011DA40()
             cGame* game = D_00337C58->Unknown730;
             if (game->LessonMan == 0) {
                 cReplay* replay = game->Unknown40;
-                if (replay == 0 || replay->State == 0 || replay->State >= 10) {
+                if (!replay || !replay->isPlayback()) {
                     D_00337C58->Unknown730->Unknown38->func_001A7848(7, Unknown38);
                 }
             }
@@ -1887,56 +1772,7 @@ tquat func_00102E80(const tquat& a, const tquat& b); // the product a * b
 // func_00132648 has the same helper.
 static inline t4Vector along(const t4Vector& v, const t4Vector& n) { return v * n * n; }
 
-// The four below are tquat's, with SSX 3's names.
-// Descriptive name: makes it no rotation. With the call written in place the function drops to 97%: retail makes the
-// zeros and the address again after it, as after an inline function.
-static inline tquat& identity(tquat& q)
-{
-    q.func_0010C120(1.0f, 0.0f, 0.0f, 0.0f);
-    return q;
-}
-inline void tquat::prerotate(const t4Vector& axis, float angle)
-{
-    float sine;
-    float cosine;
-    func_00250C10(angle * 0.5f, &sine, &cosine);
-    *this = func_00102E80(tquat(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z), *this);
-}
-inline t4Vector tquat::xform(const t4Vector& v) const
-{
-    const t3Vector& p = reinterpret_cast<const t3Vector&>(v);
-    t3Vector cross = V % p;
-    t3Vector cross2 = V % cross;
-    return t4Vector(p + func_00102F80(cross, W + W) + func_00102F80(cross2, 2.0f), 0.0f);
-}
-inline tquat tquat::invert() const
-{
-    tquat result = *this;
-    result.V.Vector.X = -result.V.Vector.X;
-    result.V.Vector.Y = -result.V.Vector.Y;
-    result.V.Vector.Z = -result.V.Vector.Z;
-    return result;
-}
-inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
-{
-    if (W > 0.0f) {
-        angle = 2.0f * EA::Math::fACos(1.0f < W ? 1.0f : W);
-        axis = t4Vector(V.Vector.X, V.Vector.Y, V.Vector.Z, 0.0f) / func_00250D60(angle * 0.5f);
-    } else {
-        angle = 2.0f * EA::Math::fACos(-(W < -1.0f ? -1.0f : W));
-        axis = t4Vector(V.Vector.X, V.Vector.Y, V.Vector.Z, 0.0f) / func_00250D60(angle * -0.5f);
-    }
-}
 // Descriptive name: the product in line, where func_00102E80 is the real function.
-static inline tquat multiply(const tquat& a, const tquat& b)
-{
-    tquat result;
-    result.W = a.W * b.W - a.V.Vector.X * b.V.Vector.X - a.V.Vector.Y * b.V.Vector.Y - a.V.Vector.Z * b.V.Vector.Z;
-    result.V.Vector.X = a.W * b.V.Vector.X + a.V.Vector.X * b.W + a.V.Vector.Y * b.V.Vector.Z - a.V.Vector.Z * b.V.Vector.Y;
-    result.V.Vector.Y = a.W * b.V.Vector.Y + a.V.Vector.Y * b.W + a.V.Vector.Z * b.V.Vector.X - a.V.Vector.X * b.V.Vector.Z;
-    result.V.Vector.Z = a.W * b.V.Vector.Z + a.V.Vector.Z * b.W + a.V.Vector.X * b.V.Vector.Y - a.V.Vector.Y * b.V.Vector.X;
-    return result;
-}
 
 INCLUDE_ASM("ai/boarder", func_0011DB00__8cBoarderR8t4VectorRf);
 #ifdef SKIP_ASM
@@ -1974,7 +1810,7 @@ void cBoarder::func_0011DB00(t4Vector& axis, float& angle)
     } else if (forward * direction < 0.0f) {
         rotation.prerotate(up, 3.1415927f);
     }
-    rotation = multiply(reinterpret_cast<const tquat&>(Unknown170).invert(), rotation);
+    rotation = multiply(Unknown170.invert(), rotation);
     rotation.getAngleAxis(angle, axis);
     if (Unknown420 != 2) {
         float otherAngle;
@@ -1985,7 +1821,7 @@ void cBoarder::func_0011DB00(t4Vector& axis, float& angle)
         } else if (forward * direction > 0.0f) {
             other.prerotate(up, 3.1415927f);
         }
-        other = multiply(reinterpret_cast<const tquat&>(Unknown170).invert(), other);
+        other = multiply(Unknown170.invert(), other);
         other.getAngleAxis(otherAngle, otherAxis);
         if (EA::Math::fAbs(minradian(otherAngle)) < EA::Math::fAbs(minradian(angle))) {
             angle = otherAngle;
@@ -2025,7 +1861,6 @@ void cBoarder::func_0011E660(float value)
 
 INCLUDE_ASM("ai/boarder", func_0011E6F8__8cBoarderi);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
 void cBoarder::func_0011E6F8(int amount)
 {
     if (D_0032DE8C == 3 || D_0032DE8C == 5) {
@@ -2034,7 +1869,7 @@ void cBoarder::func_0011E6F8(int amount)
             return;
         }
         Unknown20++;
-        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
             cBoarder* other = D_00337C58->Unknown730->func_001814A8(i);
             if (other != this && other->Unknown20 >= Unknown20) {
                 return;
@@ -2044,7 +1879,8 @@ void cBoarder::func_0011E6F8(int amount)
         Unknown5820.func_00155C60(1, value);
         D_00337C58->Unknown730->Unknown1C->Unknown08 += value;
     } else if (D_0032DE8C == 2 || D_0032DE8C == 4) {
-        Unknown5820.func_00155C60(0, func_0011F118());
+        int points = func_0011F118();
+        Unknown5820.func_00155C60(0, points);
     }
     D_00343050->func_00233EE0(this);
 }
@@ -2218,40 +2054,39 @@ void cBoarder::func_0011EBF8(cBoarder* other)
 
 INCLUDE_ASM("ai/boarder", func_0011ECF8__8cBoarderP8cBoarder);
 #ifdef SKIP_ASM
-// 92.8%, see doc/problematic_functions.md
 void cBoarder::func_0011ECF8(cBoarder* other)
 {
     if (Unknown118 == 0) {
         Unknown118 = 1;
-        Unknown128 = 0;
+        Unknown128 = false;
         Unknown11C = D_00337C58->Unknown730->Unknown1C->Tick;
         Unknown120 = other->Unknown460;
     } else if (Unknown120 == other->Unknown460) {
-        Unknown128 = 0;
         Unknown11C = D_00337C58->Unknown730->Unknown1C->Tick;
+        Unknown128 = false;
     } else {
         func_0011EF00(0);
         Unknown118 = 1;
-        Unknown128 = 0;
+        Unknown128 = false;
         Unknown11C = D_00337C58->Unknown730->Unknown1C->Tick;
         Unknown120 = other->Unknown460;
     }
     if (Slots[Unknown120].Unknown10 >= 80.98926f) {
-        Unknown124 = 2;
+        Unknown124 = kContactHard;
         D_00343050->func_002336B8(this, other);
         Slots[Unknown120].Unknown1C += 3;
     } else if (Slots[Unknown120].Unknown10 >= 60.0f) {
-        Unknown124 = 1;
+        Unknown124 = kContactMedium;
         Slots[Unknown120].Unknown1C += 2;
     } else {
-        Unknown124 = 0;
+        Unknown124 = kContactLight;
         Slots[Unknown120].Unknown1C += 1;
     }
     if (Slots[Unknown120].Unknown15 == 1) {
-        Unknown124 = 0;
+        Unknown124 = kContactLight;
     }
     Slots[Unknown120].Unknown10 += 0xF;
-    if (Slots[Unknown120].Unknown11 < Slots[Unknown120].Unknown10) {
+    if (Slots[Unknown120].Unknown10 > Slots[Unknown120].Unknown11) {
         Slots[Unknown120].Unknown10 = Slots[Unknown120].Unknown11;
     }
     Slots[Unknown120].Unknown13 = 0;
@@ -2265,7 +2100,7 @@ void cBoarder::func_0011EF00(int which)
     if (Unknown118 != 0) {
         switch (which) {
         case 0:
-            Unknown128 = 1;
+            Unknown128 = true;
             Slots[Unknown120].Unknown13 -= 0xF;
             break;
         case 1:
@@ -2293,7 +2128,7 @@ INCLUDE_ASM("ai/boarder", func_0011EFD8__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011EFD8()
 {
-    if (Unknown118 != 0 && Unknown124 == 1 && Unknown128 == 0
+    if (Unknown118 != 0 && Unknown124 == kContactMedium && !Unknown128
         && Unknown11C + 360.44952f < D_00337C58->Unknown730->Unknown1C->Tick) {
         func_0011EF00(0);
     }
@@ -2916,17 +2751,17 @@ INCLUDE_ASM("ai/boarder", func_001230E0__13tBoarderValuef);
 #ifdef SKIP_ASM
 void tBoarderValue::func_001230E0(float value)
 {
-    Vector.Y = 0.0f;
-    Vector.Z = value;
-    Vector.X = value;
+    Y = 0.0f;
+    Z = value;
+    X = value;
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_001230F0__FRC18tBoarderQuaternionT0);
+INCLUDE_ASM("ai/boarder", func_001230F0__FRC5tquatT0);
 #ifdef SKIP_ASM
-tBoarderQuaternion func_001230F0(const tBoarderQuaternion& a, const tBoarderQuaternion& b)
+tquat func_001230F0(const tquat& a, const tquat& b)
 {
-    tBoarderQuaternion result;
+    tquat result;
     result.W = a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z;
     result.X = a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y;
     result.Y = a.W * b.Y + a.Y * b.W + a.Z * b.X - a.X * b.Z;
@@ -2935,14 +2770,15 @@ tBoarderQuaternion func_001230F0(const tBoarderQuaternion& a, const tBoarderQuat
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", __18tBoarderQuaternionffff);
+INCLUDE_ASM("ai/boarder", func_001231C0__5tquatffff);
 #ifdef SKIP_ASM
-tBoarderQuaternion::tBoarderQuaternion(float w, float x, float y, float z)
+tquat& tquat::func_001231C0(float w, float x, float y, float z)
 {
     W = w;
     X = x;
     Y = y;
     Z = z;
+    return *this;
 }
 #endif
 
