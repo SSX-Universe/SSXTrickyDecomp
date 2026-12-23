@@ -889,26 +889,26 @@ void cFE3DStateOptions::func_002A53D0()
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A7FD8__17cFE3DStateOptions);
 #ifdef SKIP_ASM
+// 92.1%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_002A7FD8()
 {
     cFE3DMenu* menu = Unknown7C[3].Unknown4;
-    cApplication*& app = D_00337C58;
     menu->Unknown154 = 0;
-    cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, app->Unknown60);
+    cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, D_00337C58->Unknown60);
     item->ID = 0;
     item->func_002B15E8(0xDE);
     item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     menu->unknownSlot40(item);
-    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, app->Unknown60);
+    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, D_00337C58->Unknown60);
     item->ID = 1;
     item->func_002B15E8(0xC6);
     item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     menu->unknownSlot40(item);
-    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, app->Unknown60);
+    item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, D_00337C58->Unknown60);
     item->ID = 2;
     item->func_002B15E8(0xC7);
     item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
