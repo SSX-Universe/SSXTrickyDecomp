@@ -25,10 +25,21 @@ public:
     {
     }
     virtual ~cFE3DWEntry();
+    virtual void destroyListNode();
+    virtual void unknownSlot3(int value);
+    virtual void unknownSlot4(int value);
+    virtual void unknownSlot9(const tVec4F& value);
     virtual void unknownSlot11();
     virtual void unknownSlot12();
     virtual void unknownSlot13(const t4Vector& value);
     virtual int unknownSlot22();
+    virtual int unknownSlot28(const int* message);
+    virtual void unknownSlot29(int value);
+    virtual void unknownSlot31(int value);
+    virtual void unknownSlot32(const tVec4F& value);
+    virtual void unknownSlot33(const tVec4F& value);
+    virtual void unknownSlot34(const tVec4F& value);
+    virtual void unknownSlot35(const tVec4F& value);
     virtual void unknownSlot37(t4Vector* out);
     virtual void unknownSlot39();
 

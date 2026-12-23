@@ -268,9 +268,9 @@ int cFE3DProgressBar::unknownSlot28(const int* message)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__15cFE3DWTextEntryRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot9__11cFE3DWEntryRC6tVec4F);
 #ifdef SKIP_ASM
-void cFE3DWTextEntry::unknownSlot9(const tVec4F& value)
+void cFE3DWEntry::unknownSlot9(const tVec4F& value)
 {
     Unknown60 = value;
     Unknown110->unknownSlot9(value);
@@ -280,9 +280,9 @@ void cFE3DWTextEntry::unknownSlot9(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot32__15cFE3DWTextEntryRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot32__11cFE3DWEntryRC6tVec4F);
 #ifdef SKIP_ASM
-void cFE3DWTextEntry::unknownSlot32(const tVec4F& value)
+void cFE3DWEntry::unknownSlot32(const tVec4F& value)
 {
     Unknown0AC = value;
     Unknown110->unknownSlot32(value);
@@ -292,9 +292,9 @@ void cFE3DWTextEntry::unknownSlot32(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot33__15cFE3DWTextEntryRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot33__11cFE3DWEntryRC6tVec4F);
 #ifdef SKIP_ASM
-void cFE3DWTextEntry::unknownSlot33(const tVec4F& value)
+void cFE3DWEntry::unknownSlot33(const tVec4F& value)
 {
     Unknown0BC = value;
     Unknown110->unknownSlot33(value);
@@ -304,9 +304,9 @@ void cFE3DWTextEntry::unknownSlot33(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot34__15cFE3DWTextEntryRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot34__11cFE3DWEntryRC6tVec4F);
 #ifdef SKIP_ASM
-void cFE3DWTextEntry::unknownSlot34(const tVec4F& value)
+void cFE3DWEntry::unknownSlot34(const tVec4F& value)
 {
     Unknown0CC = value;
     Unknown110->unknownSlot34(value);
@@ -316,9 +316,9 @@ void cFE3DWTextEntry::unknownSlot34(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot35__15cFE3DWTextEntryRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot35__11cFE3DWEntryRC6tVec4F);
 #ifdef SKIP_ASM
-void cFE3DWTextEntry::unknownSlot35(const tVec4F& value)
+void cFE3DWEntry::unknownSlot35(const tVec4F& value)
 {
     Unknown0DC = value;
     Unknown110->unknownSlot35(value);
@@ -328,9 +328,9 @@ void cFE3DWTextEntry::unknownSlot35(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot4__15cFE3DWTextEntryi);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot4__11cFE3DWEntryi);
 #ifdef SKIP_ASM
-void cFE3DWTextEntry::unknownSlot4(int value)
+void cFE3DWEntry::unknownSlot4(int value)
 {
     Unknown14 = value;
     Unknown110->unknownSlot4(value);
@@ -340,9 +340,9 @@ void cFE3DWTextEntry::unknownSlot4(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot29__15cFE3DWTextEntryi);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot29__11cFE3DWEntryi);
 #ifdef SKIP_ASM
-void cFE3DWTextEntry::unknownSlot29(int value)
+void cFE3DWEntry::unknownSlot29(int value)
 {
     cFE3DWidget::unknownSlot29(value);
     Unknown110->unknownSlot29(value);
@@ -352,9 +352,9 @@ void cFE3DWTextEntry::unknownSlot29(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot3__15cFE3DWTextEntryi);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot3__11cFE3DWEntryi);
 #ifdef SKIP_ASM
-void cFE3DWTextEntry::unknownSlot3(int value)
+void cFE3DWEntry::unknownSlot3(int value)
 {
     Unknown10 = value;
     Unknown110->unknownSlot3(value);
@@ -364,9 +364,9 @@ void cFE3DWTextEntry::unknownSlot3(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot31__15cFE3DWTextEntryi);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot31__11cFE3DWEntryi);
 #ifdef SKIP_ASM
-void cFE3DWTextEntry::unknownSlot31(int value)
+void cFE3DWEntry::unknownSlot31(int value)
 {
     cFE3DWidget::unknownSlot31(value);
     Unknown110->unknownSlot31(value);
@@ -376,9 +376,9 @@ void cFE3DWTextEntry::unknownSlot31(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__15cFE3DWTextEntryPCi);
+INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__11cFE3DWEntryPCi);
 #ifdef SKIP_ASM
-int cFE3DWTextEntry::unknownSlot28(const int* message)
+int cFE3DWEntry::unknownSlot28(const int* message)
 {
     if (Unknown114) {
         return Unknown114->unknownSlot28(message);
@@ -387,9 +387,9 @@ int cFE3DWTextEntry::unknownSlot28(const int* message)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", destroyListNode__15cFE3DWTextEntry);
+INCLUDE_ASM("fe/fe3dwidgets", destroyListNode__11cFE3DWEntry);
 #ifdef SKIP_ASM
-void cFE3DWTextEntry::destroyListNode()
+void cFE3DWEntry::destroyListNode()
 {
     if (Unknown110) {
         delete Unknown110;

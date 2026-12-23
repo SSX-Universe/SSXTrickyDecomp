@@ -172,17 +172,6 @@ public:
 class cFE3DWTextEntry : public cFE3DWEntry {
 public:
     virtual ~cFE3DWTextEntry();
-    virtual void destroyListNode();
-    virtual void unknownSlot3(int value);
-    virtual void unknownSlot4(int value);
-    virtual void unknownSlot9(const tVec4F& value);
-    virtual int unknownSlot28(const int* message);
-    virtual void unknownSlot29(int value);
-    virtual void unknownSlot31(int value);
-    virtual void unknownSlot32(const tVec4F& value);
-    virtual void unknownSlot33(const tVec4F& value);
-    virtual void unknownSlot34(const tVec4F& value);
-    virtual void unknownSlot35(const tVec4F& value);
     virtual int func_00275DC0();
     virtual int func_00275DB8();
 };
