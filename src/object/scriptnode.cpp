@@ -35,7 +35,6 @@ void func_0013BB88(const char* name)
 
 INCLUDE_ASM("object/scriptnode", func_0013BBC0__Fi);
 #ifdef SKIP_ASM
-static inline bool isScript(const cBxTypeObjNode* node) { return node->ObjNodeType == 0x3E9; }
 void func_0013BBC0(int script)
 {
     tScriptData* data = func_00260E68(&D_00346488, script);
@@ -43,7 +42,7 @@ void func_0013BBC0(int script)
         cBxObjNode* node = gBucketMan.first(3);
         while (node) {
             cBxTypeObjNode* typed = static_cast<cBxTypeObjNode*>(node);
-            if (isScript(typed)) {
+            if (isNodeType(typed, 0x3E9)) {
                 cScriptNode* scriptNode = static_cast<cScriptNode*>(typed);
                 if (scriptNode->Script == data) {
                     delete scriptNode;

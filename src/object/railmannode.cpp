@@ -16,43 +16,13 @@ int bxStringHash(char* name);
 #endif
 
 #ifdef SKIP_ASM
-static inline bool isNodeType(const cBxTypeObjNode* node, int type) { return node->ObjNodeType == type; }
-#endif
-
-#ifdef SKIP_ASM
-// The texture a flip starts at: the one the script names, or a random one from first up (descriptive name).
+// Descriptive name: the texture a flip starts at, the one the script names or a random one from first up.
 static inline int startTexture(int id, float first)
 {
     if (id < first) {
         return EA::Math::floatToInt(EA::Math::fCeil(frand(first, first + 8.0f)));
     }
     return id;
-}
-#endif
-
-#ifdef SKIP_ASM
-// Frees a slot of the table of scrolled models (descriptive name).
-static inline void freeModelSlot(int slot)
-{
-    D_0031D938[slot].Unknown8 = 1;
-    D_0031D938[slot].Model = 0;
-    D_0031D938[slot].Count = 0;
-}
-
-#endif
-
-#ifdef SKIP_ASM
-// How many riders the race has (descriptive name).
-static inline int numRiders() { return D_00337C58->Unknown730->Unknown1C->Unknown88; }
-
-// The position and the angles a camera animation's frame holds (descriptive names).
-static inline t4Vector framePosition(const cCamAnimFrame& frame)
-{
-    return t4Vector(frame.Vals[0], frame.Vals[1], frame.Vals[2], 1.0f);
-}
-static inline t3Vector frameAngles(const cCamAnimFrame& frame)
-{
-    return t3Vector(frame.Vals[3], frame.Vals[4], frame.Vals[5]);
 }
 #endif
 
@@ -449,7 +419,7 @@ cLapBoostNode::cLapBoostNode(const int bucket, tInstanceRecord* inst, tMakeLapBo
     StateUnknown10 = t4Vector(data->X, data->Y, data->Z, 0.0f);
     StateUnknown20 = data->Unknown10 * 100.0f;
     StateUnknown24 = data->Unknown0C;
-    for (int i = 0; i < numRiders(); i++) {
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
         StateUnknown28[i] = D_00337C58->Unknown730->func_001814A8(i)->Unknown114;
         StateUnknown34[i] = 0;
     }
@@ -546,7 +516,7 @@ INCLUDE_ASM("object/railmannode", func_001415B0__16cRandomBoostNode);
 void cRandomBoostNode::func_001415B0()
 {
     if (Time <= 0) {
-        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
             if (StateUnknown80[i] == 0) {
                 (StateUnknown20 + i)->Vector.X = 1e10f;
             }
@@ -609,7 +579,7 @@ INCLUDE_ASM("object/railmannode", func_00141A08__17cTubeEndBoostNode);
 void cTubeEndBoostNode::func_00141A08()
 {
     if (Time <= 0) {
-        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
+        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
             if (StateUnknownAC[i] == 0) {
                 (StateUnknown40 + i)->Vector.X = 1e10f;
             }
@@ -722,7 +692,9 @@ cUVScrollNode::~cUVScrollNode()
     if (Unknown68 >= 0) {
         D_0031D938[Unknown68].Count--;
         if (D_0031D938[Unknown68].Count <= 0) {
-            freeModelSlot(Unknown68);
+            D_0031D938[Unknown68].Unknown8 = 1;
+            D_0031D938[Unknown68].Model = 0;
+            D_0031D938[Unknown68].Count = 0;
         }
     }
 }
@@ -804,7 +776,7 @@ void cUVScrollNode::func_0017DF00()
             scroll = 0;
         }
     }
-    graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model), Instance->m_MaterialBlock,
+    graphics->RenderModel(model, Instance->m_MaterialBlock,
                           Instance->m_fmTransform, &Instance->Unknown40, 0, reinterpret_cast<int>(scroll));
 }
 #endif
@@ -829,7 +801,7 @@ void cUVScrollNode::func_001427B8(tTexFlipMaterialBlockRecord* materials, int fl
         }
     }
     if (graphics->func_001E1B10(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
-        graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model),
+        graphics->RenderModel(model,
                               reinterpret_cast<const tMaterialBlockRecord*>(materials), Instance->m_fmTransform,
                               &Instance->Unknown40, 0, reinterpret_cast<int>(scroll));
     }
@@ -973,7 +945,7 @@ void cTexFlip::func_00142DA8()
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     if (graphics->func_001E1B10(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
         setupMaterialRecords();
-        graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(Instance->m_Model),
+        graphics->RenderModel(Instance->m_Model,
                               reinterpret_cast<const tMaterialBlockRecord*>(&MaterialBlock),
                               Instance->m_fmTransform, &Instance->Unknown40, 0, 0);
     }
@@ -1523,7 +1495,7 @@ void cCrowdBoxNode::func_0017DF00()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     if (graphics->func_001E1B10(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f)) != 1) {
-        graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(Instance->m_Model),
+        graphics->RenderModel(Instance->m_Model,
                               reinterpret_cast<const tMaterialBlockRecord*>(&Materials), Instance->m_fmTransform,
                               &Instance->Unknown40, 0, 0);
     }
@@ -2074,6 +2046,7 @@ cMovieNode::cMovieNode(const int bucket, cBxReplayFrame* data) : cControllerNode
 
 INCLUDE_ASM("object/railmannode", func_00148B28__10cMovieNode);
 #ifdef SKIP_ASM
+// Descriptive name: a value kept inside a range, as clamp in _Unknown/tu_00138210.cpp does for floats.
 static inline int clampTrack(int track, int low, int high) { return track < low ? low : (track > high ? high : track); }
 // Opens the movie of the current track.
 void cMovieNode::func_00148B28()
@@ -2142,7 +2115,7 @@ void cMovieNode::func_0017DF00()
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     int material = D_00337C58->Unknown730->VideoStreamMan->func_002001C8(Unknown2C);
     graphics->func_001E9418(3);
-    graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(Instance->m_Model),
+    graphics->RenderModel(Instance->m_Model,
                           reinterpret_cast<const tMaterialBlockRecord*>(material), Instance->m_fmTransform,
                           &Instance->Unknown40, 0, 0);
 }
@@ -2284,7 +2257,7 @@ INCLUDE_ASM("object/railmannode", func_00149348__C16cCameraNodeStateR8t3Vector);
 #ifdef SKIP_ASM
 void cCameraNodeState::func_00149348(t3Vector& angles) const
 {
-    angles = frameAngles(Frame);
+    Frame.getAngles(angles);
 }
 #endif
 
@@ -2292,7 +2265,7 @@ INCLUDE_ASM("object/railmannode", func_00149380__C16cCameraNodeStateR8t4Vector);
 #ifdef SKIP_ASM
 void cCameraNodeState::func_00149380(t4Vector& position) const
 {
-    position = framePosition(Frame);
+    Frame.getPosition(position);
 }
 #endif
 

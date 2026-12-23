@@ -431,7 +431,7 @@ public:
     /* 0x10 */ t4Vector StateUnknown10;
     /* 0x20 */ float StateUnknown20;
     /* 0x24 */ float StateUnknown24;
-    /* 0x28 */ short StateUnknown28[6]; // Unknown124 of each rider when the node was made
+    /* 0x28 */ short StateUnknown28[6]; // Unknown114 of each rider when the node was made
     /* 0x34 */ short StateUnknown34[6]; // one for each rider
 };
 

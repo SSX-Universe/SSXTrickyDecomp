@@ -7,6 +7,9 @@
 #include "bx/bxobjnode.h"
 #include "object/materialrecord.h"
 
+// Descriptive name: whether a node is of a type (scriptnode.cpp and railmannode.cpp test it the same way).
+inline bool isNodeType(const cBxTypeObjNode* node, int type) { return node->ObjNodeType == type; }
+
 class cControllerNode;
 struct tScriptRider;
 

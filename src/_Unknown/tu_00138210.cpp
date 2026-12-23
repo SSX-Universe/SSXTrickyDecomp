@@ -7,12 +7,13 @@
 
 unsigned int func_0023D4D8(); // a random number
 
-// Whether a roll of 0 to 99, less 16, comes out below a rider's skill (descriptive name).
+// Descriptive name: whether a roll of 0 to 99, less 16, comes out below a rider's skill.
 static inline bool rollSkill(int skill)
 {
     return static_cast<int>(func_0023D4D8() % 100 - 16) < skill;
 }
 
+// Descriptive name: a value kept inside a range, as clampTrack in object/railmannode.cpp does for integers.
 static inline float clamp(float value, float low, float high)
 {
     return value < low ? low : (value > high ? high : value);
