@@ -206,9 +206,10 @@ void cPS2GraphicsMan::Init()
     }
     reinterpret_cast<unsigned long*>(0x70000000)[0] = 0;
     reinterpret_cast<unsigned long*>(0x70000000)[1] = 0;
+    unsigned long* tag = reinterpret_cast<unsigned long*>(0x70000000); // the empty tag above, sent from the scratchpad
     while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) {
     }
-    *reinterpret_cast<volatile int*>(0x10009010) = 0x80000000;
+    *reinterpret_cast<volatile int*>(0x10009010) = (reinterpret_cast<unsigned int>(tag) & 0x3FFF) | 0x80000000; // D1_MADR
     *reinterpret_cast<volatile int*>(0x10009020) = 1;
     *reinterpret_cast<volatile int*>(0x10009000) = 0x101;
     while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) {
@@ -241,9 +242,9 @@ void cPS2GraphicsMan::Init()
     thread.entry = RenderThreadEntry;
     thread.stack = ThreadStack;
     thread.stackSize = 0x1000;
-    thread.gpReg = &_gp;
     thread.initPriority = 5;
     thread.currentPriority = 5;
+    thread.gpReg = &_gp;
     thread.attr = 0;
     thread.option = 0;
     ThreadId = CreateThread(&thread);
