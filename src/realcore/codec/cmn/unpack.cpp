@@ -42,7 +42,7 @@ int REAL__unpack(const void* data, void* dest)
         case 0xB0:
         case 0xB2:
         case 0xB4:
-            size = func_002C3730(data, dest, 1);
+            size = HUFF_decompress(data, dest, 1);
             break;
         case 0x46:
         case 0xC6:
