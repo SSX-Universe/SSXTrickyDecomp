@@ -70,7 +70,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00261EE0__FP14tFE3DUnknown70i);
 #ifdef SKIP_ASM
 void func_00261EE0(tFE3DUnknown70* manager, int value)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot2(value);
+    D_00337C58->Unknown734->UnknownA4->func_002714B0(value);
 }
 #endif
 
@@ -78,7 +78,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00261F20__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00261F20(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x1E);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x1E);
 }
 #endif
 
@@ -86,7 +86,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00261F60__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00261F60(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x1F);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x1F);
 }
 #endif
 
@@ -94,7 +94,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00261FA0__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00261FA0(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x20);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x20);
 }
 #endif
 
@@ -102,7 +102,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00261FE0__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00261FE0(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x22);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x22);
 }
 #endif
 
@@ -110,7 +110,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262020__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262020(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x23);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x23);
 }
 #endif
 
@@ -118,7 +118,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262060__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262060(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(8);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(8);
 }
 #endif
 
@@ -126,7 +126,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002620A0__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_002620A0(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(9);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(9);
 }
 #endif
 
@@ -134,7 +134,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002620E0__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_002620E0(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0xA);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0xA);
 }
 #endif
 
@@ -142,7 +142,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262120__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262120(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0xB);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0xB);
 }
 #endif
 
@@ -150,7 +150,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262160__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262160(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0xC);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0xC);
 }
 #endif
 
@@ -158,9 +158,9 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002621A0__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_002621A0(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x10);
-    D_00337C58->Unknown734->UnknownA4->unknownSlot11();
-    D_00337C58->Unknown734->UnknownA4->unknownSlot20();
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x10);
+    D_00337C58->Unknown734->UnknownA4->func_00271468();
+    D_00337C58->Unknown734->UnknownA4->func_00271420();
 }
 #endif
 
@@ -168,7 +168,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262228__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262228(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot20();
+    D_00337C58->Unknown734->UnknownA4->func_00271420();
 }
 #endif
 
@@ -176,8 +176,8 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262260__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262260(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x1D);
-    D_00337C58->Unknown734->UnknownA4->unknownSlot20();
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x1D);
+    D_00337C58->Unknown734->UnknownA4->func_00271420();
 }
 #endif
 
@@ -185,7 +185,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002622C8__FPv);
 #ifdef SKIP_ASM
 void func_002622C8(void* object)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot20();
+    D_00337C58->Unknown734->UnknownA4->func_00271420();
 }
 #endif
 
@@ -193,7 +193,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262300__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262300(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot20();
+    D_00337C58->Unknown734->UnknownA4->func_00271420();
 }
 #endif
 
@@ -201,7 +201,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262338__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262338(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x2B);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x2B);
     manager->func_00262F48();
 }
 #endif
@@ -210,7 +210,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262388__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262388(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(7);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(7);
     manager->func_00262F48();
 }
 #endif
@@ -228,7 +228,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002623F0__FP14tFE3DUnknown70);
 void func_002623F0(tFE3DUnknown70* manager)
 {
     manager->func_00262CD8();
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0xD);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0xD);
 }
 #endif
 
@@ -245,7 +245,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262478__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262478(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0);
 }
 #endif
 
@@ -253,7 +253,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002624B8__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_002624B8(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x2F);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x2F);
     manager->func_00262F48();
 }
 #endif
@@ -262,7 +262,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262508__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262508(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(2);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(2);
 }
 #endif
 
@@ -270,7 +270,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262548__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262548(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x3E);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x3E);
 }
 #endif
 
@@ -278,7 +278,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262588__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262588(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x41);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x41);
 }
 #endif
 
@@ -286,7 +286,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002625C8__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_002625C8(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x42);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x42);
 }
 #endif
 
@@ -294,8 +294,8 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262608__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262608(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x24);
-    D_00337C58->Unknown734->UnknownA4->unknownSlot22();
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x24);
+    D_00337C58->Unknown734->UnknownA4->func_00271410();
 }
 #endif
 
@@ -303,7 +303,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262670__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262670(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x27);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x27);
 }
 #endif
 
@@ -311,7 +311,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002626B0__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_002626B0(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x29);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x29);
 }
 #endif
 
@@ -319,7 +319,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002626F0__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_002626F0(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x25);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x25);
 }
 #endif
 
@@ -327,7 +327,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262730__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262730(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x2A);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x2A);
 }
 #endif
 
@@ -335,7 +335,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262770__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262770(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(-1);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(-1);
 }
 #endif
 
@@ -343,7 +343,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002627B0__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_002627B0(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0x26);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x26);
 }
 #endif
 
@@ -351,7 +351,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002627F0__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_002627F0(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(6);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(6);
     manager->func_00262960(0);
 }
 #endif
@@ -360,7 +360,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262840__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262840(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(4);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(4);
     manager->func_00262960(1);
 }
 #endif
@@ -369,7 +369,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262890__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262890(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(5);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(5);
     manager->func_00262960(2);
 }
 #endif
@@ -378,7 +378,7 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_002628E0__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_002628E0(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0xE);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0xE);
 }
 #endif
 
@@ -386,6 +386,6 @@ INCLUDE_ASM("_Unknown/tu_00261B38", func_00262920__FP14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void func_00262920(tFE3DUnknown70* manager)
 {
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(0xF);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(0xF);
 }
 #endif

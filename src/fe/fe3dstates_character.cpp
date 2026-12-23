@@ -555,7 +555,7 @@ void cFE3DStateCharacterAccept::func_00274EC0(cFE3DState* other)
     char index = Unknown2E;
     char* value = D_0032B390.func_00164318(index);
     scene->getCharacter(index)->func_00266190(*value);
-    scene->UnknownA4->unknownSlot10(0);
+    scene->UnknownA4->func_00271470(0);
     cFE3DState::func_00274EC0(other);
 }
 #endif
@@ -929,7 +929,7 @@ void cFE3DStateTrickBook::func_002763A8(cFE3DWidget* widget)
         D_0032B390.func_001637D0(1);
     }
     D_0032B390.Roster.Unknown320 = kGameMode6;
-    D_00337C58->Unknown734->UnknownA4->unknownSlot1(-1);
+    D_00337C58->Unknown734->UnknownA4->func_002714B8(-1);
     D_00337C58->Unknown734->UnknownF0 = 3;
     func_00274878();
     func_00274BE0();

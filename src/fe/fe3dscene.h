@@ -16,68 +16,6 @@
 // virtual names are placeholders; the class names, bases and slot counts come from the RTTI.
 
 class cFE3DState;
-
-// An unnamed polymorphic object the module keeps at 0xA4 (its vtable pointer is at 0; 55 slots in retail, only the
-// ones the code calls are typed). Its slot 1 starts a sound or state by number (-1 stops it).
-class tFE3DSceneUnknownA4 {
-public:
-    virtual ~tFE3DSceneUnknownA4();
-    virtual void unknownSlot1(int value);
-    virtual void unknownSlot2(char value);
-    virtual void unknownSlot3(int value);
-    virtual void unknownSlot4(int value);
-    virtual void unknownSlot5();
-    virtual void unknownSlot6();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual void unknownSlot9(int value);
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot11();
-    virtual void unknownSlot12(int value);
-    virtual void unknownSlot13(int value);
-    virtual void unknownSlot14(int value);
-    virtual void unknownSlot15(int value);
-    virtual void unknownSlot16();
-    virtual void unknownSlot17();
-    virtual void unknownSlot18();
-    virtual void unknownSlot19();
-    virtual void unknownSlot20();
-    virtual void unknownSlot21();
-    virtual void unknownSlot22();
-    virtual void unknownSlot23();
-    virtual void unknownSlot24();
-    virtual void unknownSlot25();
-    virtual void unknownSlot26();
-    virtual void unknownSlot27();
-    virtual void unknownSlot28(int id);
-    virtual void unknownSlot29();
-    virtual int unknownSlot30();
-    virtual void unknownSlot31();
-    virtual void unknownSlot32();
-    virtual void unknownSlot33();
-    virtual void unknownSlot34();
-    virtual void unknownSlot35();
-    virtual int unknownSlot36();
-    virtual int unknownSlot37();
-    virtual void unknownSlot38(int value);
-    virtual int unknownSlot39();
-    virtual void unknownSlot40(int value);
-    virtual float unknownSlot41();
-    virtual void unknownSlot42(float value);
-    virtual float unknownSlot43();
-    virtual void unknownSlot44(float value);
-    virtual float unknownSlot45();
-    virtual void unknownSlot46(float value);
-    virtual void unknownSlot47();
-    virtual void unknownSlot48();
-    virtual float unknownSlot49();
-    virtual void unknownSlot50(float value);
-    virtual float unknownSlot51();
-    virtual void unknownSlot52(float value);
-    virtual int unknownSlot53();
-    virtual void unknownSlot54(int value);
-};
-
 // The list of the module's 3D things (at 0x80 of cFE3D). Size 0x24; its two slots are cList's.
 class cFE3DScene : public cList {
 public:
