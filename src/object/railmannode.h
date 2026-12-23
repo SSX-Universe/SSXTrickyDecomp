@@ -14,6 +14,7 @@
 #include "intersect/tree.h"
 #include "math/vector2.h"
 #include "object/materialrecord.h"
+#include "math/quat.h"
 #include "video/videostreamman.h"
 
 class cBoarder;
@@ -307,7 +308,6 @@ public:
 // cBoostNode, cUVScrollTexFlipNode from cUVScrollNode). Only what decompiled code uses is declared.
 
 t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // a += b, out of line
-t3Vector func_00102F80(const t3Vector& v, float scale);
 
 inline t4Vector operator-(const t4Vector& a) { return -1.0f * a; } // SSX 3's
 

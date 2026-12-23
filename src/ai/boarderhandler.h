@@ -5,6 +5,7 @@
 
 #include "ai/ai.h"
 #include "render/ps2graphicsman.h"
+#include "math/quat.h"
 
 class cAIUnknown3E0;
 class cPlayerShadow;
@@ -16,17 +17,7 @@ class cAIUnknown3E8;
 // control classes have cRider: the pointer to the shared rider comes after the class's own state. The offsets in the
 // comments are the ones in the class; the handler's offset of each is in its type-info record at 0x3677D8.
 
-// Descriptive name: a quaternion, real part first (the product is func_001230F0). Size 0x10.
-struct tBoarderQuaternion {
-    tBoarderQuaternion() {}
-    tBoarderQuaternion(float w, float x, float y, float z);
-
-    /* 0x0 */ float W;
-    /* 0x4 */ float X;
-    /* 0x8 */ float Y;
-    /* 0xC */ float Z;
-};
-tBoarderQuaternion func_001230F0(const tBoarderQuaternion& a, const tBoarderQuaternion& b);
+tquat func_001230F0(const tquat& a, const tquat& b); // the product a * b, as func_00102E80
 t3Vector func_00123208(const t3vect& v, float scale);
 
 // The saved states. Each derives from cReplayRecordHeader (their type info).
