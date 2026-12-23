@@ -102,7 +102,7 @@ struct tUnknown205080Names {
     /* 0x18 */ char Unknown18[8];
 };
 struct tUnknown205080Unknown1C {
-    /* 0x0 */ t3vect Unknown0;
+    /* 0x0 */ t3Vector Unknown0;
     /* 0xC */ int UnknownC;
 };
 struct tUnknown205080Unknown20 {
@@ -152,8 +152,8 @@ public:
     void func_00205670(cAIUnknown4838* textures);
     void func_002057A0(int parent, t4Matrix* matrix);
     t4Vector func_002059F8(int index, t4Matrix* matrices);
-    void func_00205A78(t4Matrix* matrix, void* first, void* second);
-    void func_00205E98(int joint, int joint2, int joint3, void* unknown, t4Matrix* matrices);
+    void func_00205A78(t4Matrix* matrix, const t4Vector* first, const t4Vector* second);
+    void func_00205E98(int joint, int joint2, int joint3, const t4Vector* target, t4Matrix* matrices);
     void func_00206818(cUnknown205018** parts);
 
     /* 0x00 */ cAIUnknown7C0* Unknown00; // the skeleton it is posed with

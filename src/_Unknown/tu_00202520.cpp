@@ -2,11 +2,13 @@
 
 #include "ai/ai.h"
 #include "math/eamath.h"
+#include "math/matrix3.h"
 
 #ifdef SKIP_ASM
 t3Vector func_00102F80(const t3Vector& vector, float scale);
 t3Vector func_00202520(const t3Vector& from, const t3Vector& to);
 void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount);
+void func_00250C10(float angle, float* sine, float* cosine);
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00202520", func_00202520__FRC8t3VectorT0);
@@ -122,3 +124,231 @@ void cAIUnknown7C0::func_002029D8()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00202520", func_00202B00__13cAIUnknown7C0);
+#ifdef SKIP_ASM
+// Descriptive name: SSX 3's t4Matrix::setRotation, the rotation by an angle about an axis.
+static inline void setRotation(t4Matrix& m, const t4Vector& axis, float angle)
+{
+    float s;
+    float c;
+    func_00250C10(angle, &s, &c);
+    float t = 1.0f - c;
+    float tx = t * axis.Vector.X;
+    float ty = t * axis.Vector.Y;
+    float tz = t * axis.Vector.Z;
+    float sx = s * axis.Vector.X;
+    float sy = s * axis.Vector.Y;
+    float sz = s * axis.Vector.Z;
+    m.Rows[0].Vector.X = tx * axis.Vector.X + c;
+    m.Rows[1].Vector.X = tx * axis.Vector.Y + sz;
+    m.Rows[2].Vector.X = tx * axis.Vector.Z - sy;
+    m.Rows[3].Vector.X = 0.0f;
+    m.Rows[0].Vector.Y = ty * axis.Vector.X - sz;
+    m.Rows[1].Vector.Y = ty * axis.Vector.Y + c;
+    m.Rows[2].Vector.Y = ty * axis.Vector.Z + sx;
+    m.Rows[3].Vector.Y = 0.0f;
+    m.Rows[0].Vector.Z = tz * axis.Vector.X + sy;
+    m.Rows[1].Vector.Z = tz * axis.Vector.Y - sx;
+    m.Rows[2].Vector.Z = tz * axis.Vector.Z + c;
+    m.Rows[3].Vector.Z = 0.0f;
+    m.Rows[0].Vector.W = 0.0f;
+    m.Rows[1].Vector.W = 0.0f;
+    m.Rows[2].Vector.W = 0.0f;
+    m.Rows[3].Vector.W = 1.0f;
+}
+
+// Descriptive name: SSX 3's t4Matrix::rotate.
+static inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
+{
+    t4Matrix rotation;
+    setRotation(rotation, axis, angle);
+    m *= rotation;
+}
+
+// Descriptive name.
+static inline t3Vector operator*(const t3Matrix& m, const t3Vector& v)
+{
+    t3Vector r;
+    r.Vector.X = m.M[0][0] * v.Vector.X + m.M[1][0] * v.Vector.Y + m.M[2][0] * v.Vector.Z;
+    r.Vector.Y = m.M[0][1] * v.Vector.X + m.M[1][1] * v.Vector.Y + m.M[2][1] * v.Vector.Z;
+    r.Vector.Z = m.M[0][2] * v.Vector.X + m.M[1][2] * v.Vector.Y + m.M[2][2] * v.Vector.Z;
+    return r;
+}
+
+// Descriptive names: the components, for writing and for reading. func_00202B00 matches only with them: retail keeps the
+// address of every component it writes.
+static inline float& refX(t3Vector& v)
+{
+    return v.Vector.X;
+}
+static inline float& refY(t3Vector& v)
+{
+    return v.Vector.Y;
+}
+static inline float& refZ(t3Vector& v)
+{
+    return v.Vector.Z;
+}
+static inline float getX(const t3Vector& v)
+{
+    return v.Vector.X;
+}
+static inline float getY(const t3Vector& v)
+{
+    return v.Vector.Y;
+}
+static inline float getZ(const t3Vector& v)
+{
+    return v.Vector.Z;
+}
+
+// Descriptive name.
+static inline t3Vector scale(const t3Vector& v, float factor)
+{
+    return func_00102F80(v, factor);
+}
+
+// 99.6%, see doc/problematic_functions.md
+// Mixes the animations into the joints' angles and positions: first the ones that only move some of the joints, then the
+// ones for the whole skeleton, which show where the first ones' weight is less than 1.
+void cAIUnknown7C0::func_00202B00()
+{
+    static float weights[22];
+    static t3Vector angles[22];
+    static t3Vector positions[22];
+    static float weights2[22];
+    static t3Vector angles2[22];
+    static t3Vector positions2[22];
+    static t3Vector position[22];
+    static t3Vector angle[22];
+    static t3Vector* targets[22];
+    static t3Vector* results[22];
+    static float amounts[22];
+
+    int count;
+    for (int i = 0; i < Unknown38C; i++) {
+        weights[i] = 0.0f;
+        weights2[i] = 0.0f;
+    }
+    float* sums = weights;
+    t3Vector* sumAngles = angles;
+    t3Vector* sumPositions = positions;
+    for (int pass = 0; pass < 2; pass++) {
+        for (int i = 0; i < Unknown28C; i++) {
+            int mask = Unknown358[i];
+            if (pass == 0 && mask == 0xFFFFFFFF) {
+                continue;
+            }
+            if (pass == 1 && mask != 0xFFFFFFFF) {
+                continue;
+            }
+            count = 0;
+            Unknown290[i]->func_00159910(Unknown388, Unknown38C);
+            for (int j = 0; j < Unknown38C; j++) {
+                if (!((mask >> (j + Unknown390)) & 1)) {
+                    continue;
+                }
+                if (weights[j] == 1.0f) {
+                    continue;
+                }
+                int joint = Unknown330[i] ? Unknown388[j].Unknown16 : j;
+                int track = Unknown290[i]->Unknown02C[joint];
+                if (Unknown388[j].Flags & 5) {
+                    if (Unknown388[j].Flags & 1) {
+                        refX(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
+                        refY(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
+                        refZ(position[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
+                        position[j] *= Unknown380;
+                    } else {
+                        position[j] = Unknown388[joint].Unknown18;
+                    }
+                    if (Unknown388[j].Unknown10 == -1) {
+                        t4Matrix matrix = t4Matrix::Identity;
+                        rotate(matrix, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), Unknown308[i]);
+                        position[j] = as3Matrix(matrix) * position[j];
+                    }
+                    if (Unknown330[i]) {
+                        refX(position[j]) = refX(position[j]) * getX(Unknown388[j].Unknown48);
+                        refY(position[j]) = refY(position[j]) * getY(Unknown388[j].Unknown48);
+                        refZ(position[j]) = refZ(position[j]) * getZ(Unknown388[j].Unknown48);
+                    }
+                }
+                if (Unknown388[j].Flags & 0xA) {
+                    if (Unknown388[j].Flags & 2) {
+                        refX(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
+                        refY(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
+                        refZ(angle[j]) = reinterpret_cast<tAnimTrack*>(&Unknown290[i]->Unknown0A4[track++])->func_00157ED8(Unknown2B8[i]);
+                    } else {
+                        angle[j] = Unknown388[joint].Unknown24;
+                    }
+                    if (Unknown388[j].Unknown10 == -1) {
+                        refZ(angle[j]) += Unknown308[i];
+                    }
+                    if (Unknown330[i]) {
+                        refX(angle[j]) = getX(Unknown388[j].Unknown30) + refX(angle[j]) * getX(Unknown388[j].Unknown3C);
+                        refY(angle[j]) = getY(Unknown388[j].Unknown30) + refY(angle[j]) * getY(Unknown388[j].Unknown3C);
+                        refZ(angle[j]) = getZ(Unknown388[j].Unknown30) + refZ(angle[j]) * getZ(Unknown388[j].Unknown3C);
+                    }
+                }
+                if (sums[j] == 0.0f) {
+                    sums[j] = Unknown2E0[i];
+                    if (Unknown388[j].Flags & 5) {
+                        sumPositions[j] = position[j];
+                    }
+                    if (Unknown388[j].Flags & 0xA) {
+                        sumAngles[j] = angle[j];
+                    }
+                } else {
+                    float sum = Unknown2E0[i] + sums[j];
+                    float inverse = 1.0f / sum;
+                    float amount = Unknown2E0[i] * inverse;
+                    float rest = sums[j] * inverse;
+                    sums[j] = sum;
+                    if (Unknown388[j].Flags & 5) {
+                        sumPositions[j] = scale(position[j], amount) + scale(sumPositions[j], rest);
+                    }
+                    if (Unknown388[j].Flags & 0xA) {
+                        targets[count] = &angle[j];
+                        results[count] = &sumAngles[j];
+                        amounts[count] = amount;
+                        count++;
+                    }
+                }
+            }
+            func_002027F0(results, targets, amounts, count);
+        }
+        sums = weights2;
+        sumAngles = angles2;
+        sumPositions = positions2;
+    }
+    count = 0;
+    for (int i = 0; i < Unknown38C; i++) {
+        if (weights[i] == 1.0f) {
+            if (Unknown388[i].Flags & 5) {
+                Unknown108[i] = positions[i];
+            }
+            if (Unknown388[i].Flags & 0xA) {
+                Unknown000[i] = angles[i];
+            }
+        } else if (weights[i] == 0.0f) {
+            if (Unknown388[i].Flags & 5) {
+                Unknown108[i] = positions2[i];
+            }
+            if (Unknown388[i].Flags & 0xA) {
+                Unknown000[i] = angles2[i];
+            }
+        } else {
+            if (Unknown388[i].Flags & 5) {
+                Unknown108[i] = scale(positions[i], weights[i]) + scale(positions2[i], 1.0f - weights[i]);
+            }
+            if (Unknown388[i].Flags & 0xA) {
+                Unknown000[i] = angles2[i];
+                targets[count] = &angles[i];
+                results[count] = &Unknown000[i];
+                amounts[count] = weights[i];
+                count++;
+            }
+        }
+    }
+    func_002027F0(results, targets, amounts, count);
+}
+#endif

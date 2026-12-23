@@ -406,6 +406,8 @@ public:
     void func_002029D8();
     void func_00202B00();
     void func_00267F08();
+    // Descriptive name.
+    int getNumJoints() { return Unknown388 ? Unknown38C : 0; }
 
     /* 0x000 */ t3Vector Unknown000[22]; // the joints' angles
     /* 0x108 */ t3Vector Unknown108[22]; // the joints' positions
@@ -437,7 +439,7 @@ public:
     void func_00207F18(cPlayerShadow* shadow, const tARGB& colour, const tARGB& colour2);
     void func_002083D8(t4Matrix* matrix);
     void func_002083E8(t4Matrix* matrix);
-    void func_002083F8(t4Matrix* matrix, void* first, void* second); // what the two point to isn't known
+    void func_002083F8(t4Matrix* matrix, const t4Vector* first, const t4Vector* second);
     t4Vector func_00208398(int part, int index, t4Matrix* matrices);
     void func_00207C30(int index);
     void func_00207E50(int index);
@@ -455,15 +457,17 @@ public:
     // Descriptive names: the rider loader has both inlined (without them its code differs).
     tCharModel* getModels() { return Unknown3F18; }
     void setLoaded(int loaded) { Unknown3F14 = loaded; }
+    t4Matrix* getBoneMatrices() { return Unknown3D80; }
+    cAIUnknown7C0* getSkeletons() { return Unknown24; }
+    // Descriptive name: w01's, for cFE3DCharacter.
+    cAIUnknown7C0* getSkeleton(int index) { return &Unknown24[index]; }
 
     /* 0x00 */ cAIUnknown79CTimer First;
     /* 0x10 */ cAIUnknown79CTimer Second;
     /* 0x0020 */ int Unknown20; // the count of Unknown24
     /* 0x0024 */ cAIUnknown7C0 Unknown24[17];
     /* 0x3CF8 */ cUnknown205018* Unknown3CF8[17]; // the parts by their ID, 0 for the ones he doesn't have
-    /* 0x3D3C */ int Unknown3D3C; // the entry in use, negative for none
-    /* 0x3D40 */ int Unknown3D40; // the body's skeleton, which cFE3DCharacter's func_002663F8 takes (getSkeleton)
-    /* 0x3D44 */ char Unknown3D44[0x3C];
+    /* 0x3D3C */ int Unknown3D3C[17]; // which of Unknown24 each part is posed with, by its ID, -1 for none
     /* 0x3D80 */ t4Matrix* Unknown3D80; // the bones' matrices
     /* 0x3D84 */ char Unknown3D84[0x190];
     /* 0x3F14 */ int Unknown3F14;

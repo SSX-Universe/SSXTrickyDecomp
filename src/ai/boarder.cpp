@@ -1155,7 +1155,7 @@ static inline void setDirection(cAIUnknown46C0* sequences, int fakie, float angl
 // Descriptive name.
 static inline t4Matrix* getMatrices(cUnknown205018* bones)
 {
-    return bones ? bones->Unknown4 : 0;
+    return bones ? bones->Unknown04 : 0;
 }
 
 void cBoarder::func_0011A840(int countdown)

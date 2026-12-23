@@ -38,10 +38,12 @@ struct tAnimJoint {
     /* 0x10 */ short Unknown10; // the part ID of the model part its parent is in (func_00206818)
     /* 0x12 */ short Unknown12; // its parent's number in that part, -1 for none
     /* 0x14 */ unsigned short Flags; // descriptive name: 1 and 2 each add three tracks
-    /* 0x16 */ char Unknown16[2];
+    /* 0x16 */ short Unknown16; // the joint it takes the tracks of when the animation is played mirrored
     /* 0x18 */ t3Vector Unknown18; // the position it starts from
     /* 0x24 */ t3Vector Unknown24; // the angles it starts from
-    /* 0x30 */ char Unknown30[0x24];
+    /* 0x30 */ t3Vector Unknown30; // for a mirrored animation: added to the angles after Unknown3C
+    /* 0x3C */ t3Vector Unknown3C; // the angles' factors in a mirrored animation
+    /* 0x48 */ t3Vector Unknown48; // the position's factors in a mirrored animation
 };
 
 // Descriptive name: a track of an animation being read.
