@@ -60,9 +60,11 @@ section to 8 bytes, as retail's objects are, so no filler variable is needed for
      `D_00337FE8.Unknown10`);
    - a type in it has a constructor (`t4Vector`, `cRandom`, `cBxCamera`: an initialiser would need code);
    - it holds function-local statics of a function that is still asm.
-2. **Define it.** Put the definitions above the first `INCLUDE_ASM`/`INCLUDE_RODATA`, and above any `SKIP_ASM`
-   block that already uses them. A type they need moves out of `SKIP_ASM` too. Initialise everything: `int x = 0;`
-   stays in `.data`, `int x;` goes to `.bss`. Drop a `const` that an `extern` guessed: `const` data is in `.rodata`.
+2. **Define it** at the end of the file, after the last function. GCC names a file's static initialiser
+   (`_GLOBAL_$I$...`) after the first global it defines, and retail's are named after functions, so data defined
+   above the functions loses those matches. The functions above keep their `extern` declarations, outside `SKIP_ASM`
+   or inside it; a type the definitions need is outside it. Initialise everything: `int x = 0;` stays in `.data`,
+   `int x;` goes to `.bss`. Drop a `const` that an `extern` guessed: `const` data is in `.rodata`.
 3. **Gaps.** GCC aligns every array and struct to 8. Bytes that the declared objects don't cover and nothing refers
    to get their own `D_` object with a comment saying so.
 4. **Pointers.** Strings that are in an `INCLUDE_RODATA` piece are referred to by name
