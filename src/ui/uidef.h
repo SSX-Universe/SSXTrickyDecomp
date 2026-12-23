@@ -4,6 +4,9 @@
 #include "common.h"
 #include "math/vector.h"
 
+// Inline functions have out-of-line copies in ui/uidef (#pragma implementation in the .cpp).
+#pragma interface
+
 class cListNode;
 
 // Visits list nodes (the cListFE3D...Op classes).
@@ -112,22 +115,22 @@ public:
     virtual int unknownSlot26();
     virtual int unknownSlot27();
 
-    void func_002ACBF8(int value);
-    int func_002ACBF0();
-    void func_002ACC00(int value);
-    int func_002ACC08();
+    void func_002ACBF8(int value) { Unknown74 = value; }
+    int func_002ACBF0() { return Unknown74; }
+    void func_002ACC00(int value) { Unknown70 = value; }
+    int func_002ACC08() { return Unknown70; }
     void func_002ACC10(tVec4F* out);
     tVec4F* func_002ACC38();
-    void func_002ACCB0(int value);
-    int func_002ACCB8();
-    void func_002ACCC0(int value);
-    int func_002ACCC8();
-    void func_002ACCD0(int value);
-    int func_002ACCD8();
-    void func_002ACCE0(int value);
-    int func_002ACCE8();
-    int func_002ACD00();
-    int func_002ACD08();
+    void func_002ACCB0(int value) { Unknown28 = value; }
+    int func_002ACCB8() { return Unknown28; }
+    void func_002ACCC0(int value) { Unknown24 = value; }
+    int func_002ACCC8() { return Unknown24; }
+    void func_002ACCD0(int value) { Unknown20 = value; }
+    int func_002ACCD8() { return Unknown20; }
+    void func_002ACCE0(int value) { Unknown30 = value; }
+    int func_002ACCE8() { return Unknown30; }
+    int func_002ACD00() { return Unknown14; }
+    int func_002ACD08() { return Unknown10; }
     t3Vector& func_002ACA88(const t3Vector& value);
     void func_002ACAA8(float x, float y, float z);
     void func_002ACAD0(t3Vector* out);

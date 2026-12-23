@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#pragma implementation "uidef.h"
+#endif
 #include "ui/uidef.h"
 #include "bx/appman.h"
 #include "fe3d_callees.h"
@@ -649,36 +652,12 @@ void cFE3DThing::unknownSlot10(int value)
 }
 
 INCLUDE_ASM("ui/uidef", func_002ACBF0__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::func_002ACBF0()
-{
-    return Unknown74;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACBF8__10cFE3DThingi);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACBF8(int value)
-{
-    Unknown74 = value;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACC00__10cFE3DThingi);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACC00(int value)
-{
-    Unknown70 = value;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACC08__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::func_002ACC08()
-{
-    return Unknown70;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACC10__10cFE3DThingP6tVec4F);
 #ifdef SKIP_ASM
@@ -717,68 +696,20 @@ void cFE3DThing::unknownSlot8()
 }
 
 INCLUDE_ASM("ui/uidef", func_002ACCB0__10cFE3DThingi);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACCB0(int value)
-{
-    Unknown28 = value;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACCB8__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::func_002ACCB8()
-{
-    return Unknown28;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACCC0__10cFE3DThingi);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACCC0(int value)
-{
-    Unknown24 = value;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACCC8__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::func_002ACCC8()
-{
-    return Unknown24;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACCD0__10cFE3DThingi);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACCD0(int value)
-{
-    Unknown20 = value;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACCD8__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::func_002ACCD8()
-{
-    return Unknown20;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACCE0__10cFE3DThingi);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACCE0(int value)
-{
-    Unknown30 = value;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACCE8__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::func_002ACCE8()
-{
-    return Unknown30;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot4__10cFE3DThingi);
 #ifdef SKIP_ASM
@@ -797,20 +728,8 @@ void cFE3DThing::unknownSlot3(int value)
 #endif
 
 INCLUDE_ASM("ui/uidef", func_002ACD00__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::func_002ACD00()
-{
-    return Unknown14;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACD08__10cFE3DThing);
-#ifdef SKIP_ASM
-int cFE3DThing::func_002ACD08()
-{
-    return Unknown10;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", _$_10cFE3DThing);
 #ifdef SKIP_ASM
