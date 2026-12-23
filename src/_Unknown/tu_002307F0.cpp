@@ -2260,8 +2260,8 @@ void cBXAudio::func_00233740(cBoarder* rider)
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_002337C8__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// Descriptive name: sayEvent4C. The return value it passes on is why retail doesn't end with a tail call (82.5% with the
-// call in place).
+// Descriptive name: sayEvent4C. The return value it passes on is why retail doesn't end with a tail call (82.5% with
+// the call in place).
 static inline int sayEvent4C()
 {
     return func_0022F068();

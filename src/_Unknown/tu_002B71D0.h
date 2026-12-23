@@ -33,8 +33,8 @@ public:
     void func_002B7530(tDeci2Header* header, int size, int protocol, int source, int dest, int value);
     int func_002B7570();
 
-    // Nothing reads these. The first and last are bools (or pointers): retail's inlined constructor moves the middle store
-    // past them, which the compiler doesn't do when all three are ints.
+    // Nothing reads these. The first and last are bools (or pointers): retail's inlined constructor moves the middle
+    // store past them, which the compiler doesn't do when all three are ints.
     /* 0x1CC */ bool Unknown1CC;
     /* 0x1D0 */ int Unknown1D0;
     /* 0x1D4 */ bool Unknown1D4;
