@@ -1,10 +1,11 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#ifdef SKIP_ASM
 #include "_Unknown/tu_00201B50.h"
 #include "ai/ai.h"
 #include "main/gamedata.h"
 #include "string.h"
+// The interface colours this file's static initialiser sets up (0x002023A8).
+#include "ui/overlaycolours.h"
 
 struct tUnknown341CE8 {
     const char* Unknown0;
@@ -17,7 +18,6 @@ extern tUnknown341CE8 D_00341CE8[];
 extern tUnknown341CE8 D_00341A38[];
 extern const char* D_00341D50[];
 void func_002070E8(cAIUnknown79C* model);
-#endif
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00201B50", __13cAsyncBdrLoad);
@@ -115,6 +115,7 @@ bool cAsyncBdrLoad::func_00201D30(int index)
 
 INCLUDE_ASM("_Unknown/tu_00201B50", func_00201E68__13cAsyncBdrLoadP8cBoarderiG14tUnknown201A98);
 #ifdef SKIP_ASM
+// 91.9%, see doc/problematic_functions.md
 int cAsyncBdrLoad::func_00201E68(cBoarder* rider, int arg, tUnknown201A98 flags)
 {
     tAIUnknownEntry* entry = rider->Unknown464;
@@ -132,11 +133,11 @@ int cAsyncBdrLoad::func_00201E68(cBoarder* rider, int arg, tUnknown201A98 flags)
             for (int j = 0; j < 5; j++) {
                 slot->BoardFiles[j] = -1;
             }
-            if (flags.Unknown8) {
+            if (flags.has8()) {
                 slot->CharacterFiles[0] = Unknown08->func_0023C210(D_003419C8[entry->Unknown50], 0x10, 0, 0);
                 slot->CharacterFiles[1] = Unknown08->func_0023C210(D_00341A00[entry->Unknown58], 0x10, 0, 0);
             }
-            if (flags.Unknown9) {
+            if (flags.has9()) {
                 if (Unknown0C) {
                     slot->CharacterFiles[2] = Unknown0C->func_0023C210(D_00341F98, 0x10, 0, 0);
                 } else {
@@ -162,7 +163,41 @@ int cAsyncBdrLoad::func_00201E68(cBoarder* rider, int arg, tUnknown201A98 flags)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00201B50", func_002021F8__13cAsyncBdrLoadi);
+#ifdef SKIP_ASM
+// 93.9%, see doc/problematic_functions.md
+void cAsyncBdrLoad::func_002021F8(int index)
+{
+    tBdrLoadSlot* slot = &Slots[index];
+    cBoarder* rider = slot->Boarder;
+    for (int i = 0; i < 3; i++) {
+        if (slot->CharacterFiles[i] >= 0) {
+            if (Unknown0C && i == 2) {
+                slot->CharacterData[2] = Unknown0C->func_0023C398(slot->CharacterFiles[2], 0x10);
+            } else {
+                slot->CharacterData[i] = Unknown08->func_0023C398(slot->CharacterFiles[i], 0x10);
+            }
+        } else {
+            slot->CharacterData[i] = 0;
+        }
+    }
+    for (int i = 0; i < 5; i++) {
+        if (slot->BoardFiles[i] >= 0) {
+            slot->BoardData[i] = Unknown10->func_0023C398(slot->BoardFiles[i], 0x10);
+        } else {
+            slot->BoardData[i] = 0;
+        }
+    }
+    if (rider->Unknown46B0) {
+        if (slot->Flags.has8()) {
+            rider->func_00116A18(!slot->Flags.Unknown13);
+        } else if (slot->Flags.has9()) {
+            func_002070E8(&rider->Unknown79C);
+        }
+    }
+    func_00201138(slot);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00201B50", func_002023A8);
+INCLUDE_ASM("_Unknown/tu_00201B50", _GLOBAL_$I$__13cAsyncBdrLoad);
 
 INCLUDE_ASM("_Unknown/tu_00201B50", __tf13cAsyncBdrLoad);

@@ -13,6 +13,11 @@ struct tUnknown201A98 {
     void func_00201A98();
     void func_00201AD8(); // the preset of cFE3DCharacter's slot 12
 
+    // Descriptive names, after the bits: retail shifts and masks each bit before it tests it, in func_00201E68 and
+    // func_002021F8, as inline accessors do.
+    unsigned int has8() const { return Unknown8; }
+    unsigned int has9() const { return Unknown9; }
+
     unsigned int Unknown0 : 8; // 0xF
     unsigned int Unknown8 : 1; // the character's first two files
     unsigned int Unknown9 : 1; // the character's third file
@@ -23,7 +28,7 @@ struct tUnknown201A98 {
     unsigned int Unknown14 : 18;
 };
 
-// Descriptive name: what is loaded for a rider, three files of the character and five of the board. Size 0x50.
+// Descriptive name: what is loaded for a rider: three files of the character and five of the board. Size 0x50.
 struct tBdrLoadSlot {
     /* 0x00 */ int State; // 0 free, 1 loading, 2 loaded
     /* 0x04 */ cBoarder* Boarder;
