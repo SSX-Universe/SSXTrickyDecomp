@@ -5,6 +5,9 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `readFromReplayFrame__16cBoarderSequenceP14cBxReplayFrame` | `_Unknown/tu_00157DA0` | 43.7% | Loop strength reduction and key packing change saved register count and stack layout. | Tried paired and separate IDs, shared loop index and explicit state pointer. |
+| `func_00158DC0__16cAIUnknown3211A8G8tAnimKey` | `_Unknown/tu_00157DA0` | 71.8% | The compiler saves one extra register while populating child animations. | Tried child pointer local, indexed stores and do loop. |
+| `func_00158B10__14tAnimBankEntryP8tAnimKey` | `_Unknown/tu_00157DA0` | 46.5% | Retail copies the key through the stack and peels the first hash comparison. | Tried header and key locals and direct assignment. |
 | `func_00159A80__13tSequenceAnim` | `_Unknown/tu_00157DA0` | 78.4% | Recursive child traversal uses a different saved register for the object and child array. | Tried indexed for loop, child array local and do loop. |
 | `__13tSequenceAnim` | `_Unknown/tu_00157DA0` | 77.6% | Array clearing and child pointer initialization scheduled differently. | Compared indexed and pointer loops, counter directions and store order. |
 | `func_00158798__14tAnimBankEntryii` | `_Unknown/tu_00157DA0` | 72.0% | Record address registers and float conversion scheduling differ. | Tried direct indexing and local record and frame values. |

@@ -224,7 +224,7 @@ int cAsyncBigFile::func_0023C1D0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C210);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C210__13cAsyncBigFilePCciii);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C370__13cAsyncBigFilei);
 #ifdef SKIP_ASM
@@ -250,9 +250,9 @@ int cAsyncBigFile::func_0023C7C8(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C818);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C818__13cAsyncBigFileiPv);
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C8D0);
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C8D0__13cAsyncBigFilei);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", __14cMemoryBigFile);
 #ifdef SKIP_ASM

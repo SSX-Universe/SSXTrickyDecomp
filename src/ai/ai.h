@@ -706,11 +706,13 @@ public:
     virtual void func_0023C190(char* dest, const char* path);
     virtual int func_0023C010(const char* path, int flags);
     virtual void func_0023C050(tBigFileRequest* request);
-    virtual void func_0023C8D0();
+    virtual void func_0023C8D0(int index);
     virtual bool func_0023C370(int index);
     virtual void func_0023C398();
     virtual void func_0023C5C0();
     virtual int func_0023C1D0();
+    virtual int func_0023C210(const char* path, int flags, int arg3, int arg4);
+    void func_0023C818(int index, void* dest);
     int func_0023C7C8(int index);
     void func_0023D040();
     void func_0023D050();

@@ -3,11 +3,13 @@
 #include "ai/skelsequence.h"
 #include "realmem.h"
 
-#include "ai/animbank.h"
+#include "ai/ai.h"
 #include "filesys.h"
 #include <stdio.h>
 
 extern const char* D_003258B0[];
+extern tAnimKey D_003BC530[0x584];
+extern int D_003BDB40[0x584];
 
 class cBoarderSequenceState {
 public:
@@ -153,9 +155,34 @@ void tAnimBankEntry::func_00158908(int index)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_001589B0);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_001589B8);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_001589B8__14tAnimBankEntryP13cAsyncBigFilei);
+#ifdef SKIP_ASM
+void tAnimBankEntry::func_001589B8(cAsyncBigFile* file, int index)
+{
+    char path[128];
+    sprintf(path, "|data/char/%s.afl", D_003258B0[index]);
+    Request = file->func_0023C210(path, 0x10, 0, 0);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158A30);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158A30__14tAnimBankEntryP13cAsyncBigFile);
+#ifdef SKIP_ASM
+int tAnimBankEntry::func_00158A30(cAsyncBigFile* file)
+{
+    if (Header) {
+        return 1;
+    }
+    if (file->func_0023C370(Request)) {
+        char* data = Bank->func_00157E68(file->func_0023C7C8(Request));
+        file->func_0023C818(Request, data);
+        func_00158C10(data);
+        file->func_0023C8D0(Request);
+        Request = -1;
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158AF0__14tAnimBankEntry);
 #ifdef SKIP_ASM
@@ -169,7 +196,28 @@ void tAnimBankEntry::func_00158AF0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158B10);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158B10__14tAnimBankEntryP8tAnimKey);
+#ifdef SKIP_ASM
+// 46.5%, see doc/problematic_functions.md
+void tAnimBankEntry::func_00158B10(tAnimKey* key)
+{
+    tAnimFileHeader* header = Header;
+    if (header) {
+        for (short i = 0; i < header->Count; i++) {
+            key->Anim = i;
+            int hash = Records[i].NameHash;
+            if (hash) {
+                for (int j = 0; j < 0x584; j++) {
+                    if (hash == D_003BDB40[j]) {
+                        D_003BC530[j] = *key;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158C10__14tAnimBankEntryPc);
 #ifdef SKIP_ASM
@@ -199,9 +247,32 @@ void cAIUnknown3211A8::func_00158D18(int size)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158D68);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158D68__16cAIUnknown3211A8i);
+#ifdef SKIP_ASM
+tAnimKey cAIUnknown3211A8::func_00158D68(int index)
+{
+    return D_003BC530[index];
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158DC0);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158DC0__16cAIUnknown3211A8G8tAnimKey);
+#ifdef SKIP_ASM
+// 71.8%, see doc/problematic_functions.md
+tSequenceAnim* cAIUnknown3211A8::func_00158DC0(tAnimKey key)
+{
+    tSequenceAnim* anim = Entries[key.Bank].func_00158868(key.Anim);
+    anim->AnimIndex = key.Anim;
+    anim->BankIndex = key.Bank;
+    int count = anim->Frames->ChildCount;
+    for (int i = 0; i < count; i++) {
+        tSequenceAnim* child = Entries[key.Bank].func_00158868(key.Anim + i + 1);
+        anim->Children[i] = child;
+        child->AnimIndex = key.Anim + i + 1;
+        child->BankIndex = key.Bank;
+    }
+    return anim;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158EA0);
 
@@ -217,7 +288,17 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159730);
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", AnimLoader_LoadAnim);
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_001597D0);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_001597D0__16cAIUnknown3211A8);
+#ifdef SKIP_ASM
+void cAIUnknown3211A8::func_001597D0()
+{
+    tAnimKey key;
+    for (int i = 0; i < 0x1BE; i++) {
+        key.Bank = i;
+        Entries[i].func_00158B10(&key);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", InitAnimationNameHash);
 
@@ -231,8 +312,8 @@ tSequenceAnim::tSequenceAnim()
         *value++ = 0;
     }
     Frames = 0;
-    Unknown04 = 0;
-    Unknown00 = 0;
+    BankIndex = 0;
+    AnimIndex = 0;
     MEM_fill(Children, 0, sizeof(Children));
 }
 #endif
@@ -340,22 +421,43 @@ INCLUDE_ASM("_Unknown/tu_00157DA0", writeToReplayFrame__16cBoarderSequenceP14cBx
 void cBoarderSequence::writeToReplayFrame(cBxReplayFrame* data)
 {
     int i = 0;
-    int first, second;
+    int anim, bank;
     cSkelSequence::writeToReplayFrame(data);
     cBoarderSequenceState* state = this;
     state->Size = sizeof(cBoarderSequenceState);
     state->Marker = 0xDEADBEF7;
     data->write(reinterpret_cast<const char*>(state), sizeof(cBoarderSequenceState));
     for (; i < Count; i++) {
-        first = Animations[i]->Unknown00;
-        second = Animations[i]->Unknown04;
-        data->write(reinterpret_cast<const char*>(&first), sizeof(first));
-        data->write(reinterpret_cast<const char*>(&second), sizeof(second));
+        anim = Animations[i]->AnimIndex;
+        bank = Animations[i]->BankIndex;
+        data->write(reinterpret_cast<const char*>(&anim), sizeof(anim));
+        data->write(reinterpret_cast<const char*>(&bank), sizeof(bank));
     }
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", readFromReplayFrame__16cBoarderSequenceP14cBxReplayFrame);
+#ifdef SKIP_ASM
+// 43.7%, see doc/problematic_functions.md
+void cBoarderSequence::readFromReplayFrame(cBxReplayFrame* data)
+{
+    for (int i = 0; i < Count; i++) {
+        Animations[i]->func_00159A80();
+    }
+    cSkelSequence::readFromReplayFrame(data);
+    cBoarderSequenceState* state = this;
+    data->read(reinterpret_cast<char*>(state), sizeof(cBoarderSequenceState));
+    for (int j = 0; j < Count; j++) {
+        int anim, bank;
+        data->read(reinterpret_cast<char*>(&anim), sizeof(anim));
+        data->read(reinterpret_cast<char*>(&bank), sizeof(bank));
+        tAnimKey key;
+        key.Anim = anim;
+        key.Bank = bank;
+        Animations[j] = D_003211A8.func_00158DC0(key);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A600__17tSkelSequenceListi);
 #ifdef SKIP_ASM

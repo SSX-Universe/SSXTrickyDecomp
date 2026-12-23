@@ -30,8 +30,8 @@ public:
     void func_001598E8(tSequenceFrames* frames, char* first, char* second);
     void func_00159A80();
 
-    /* 0x000 */ int Unknown00;
-    /* 0x004 */ int Unknown04;
+    /* 0x000 */ int AnimIndex;
+    /* 0x004 */ int BankIndex;
     /* 0x008 */ tSequenceFrames* Frames;
     /* 0x00C */ tSequenceAnim* Children[8];
     /* 0x02C */ char Unknown02C[0x78];
@@ -47,6 +47,12 @@ struct tAnimFileHeader {
     /* 0x08 */ int SecondOffset;
 };
 
+class cAsyncBigFile;
+struct tAnimKey {
+    /* 0x00 */ unsigned short Bank;
+    /* 0x02 */ unsigned short Anim;
+};
+
 class tAnimBankEntry {
 public:
     float func_00158798(int anim, int mark);
@@ -54,7 +60,10 @@ public:
     void func_00158818(int anim, int index, int value);
     tSequenceAnim* func_00158868(int anim);
     void func_00158908(int index);
+    void func_001589B8(cAsyncBigFile* file, int index);
+    int func_00158A30(cAsyncBigFile* file);
     void func_00158AF0();
+    void func_00158B10(tAnimKey* key);
     void func_00158C10(char* data);
 
     /* 0x00 */ tAnimMemBank* Bank;
@@ -69,7 +78,10 @@ public:
 class cAIUnknown3211A8 {
 public:
     void func_00158D18(int size);
+    tAnimKey func_00158D68(int index);
+    tSequenceAnim* func_00158DC0(tAnimKey key);
     void func_00159070();
+    void func_001597D0();
 
     /* 0x000 */ tAnimMemBank Bank;
     /* 0x010 */ char Unknown010[0x714];
