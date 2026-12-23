@@ -2329,7 +2329,6 @@ void cCrowdBoxNode::func_00145C00()
 
 INCLUDE_ASM("object/railmannode", update__13cCrowdBoxNode);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 // Every fifth tick, sets how lively the crowd is by the riders near it, and changes its pictures.
 void cCrowdBoxNode::update()
 {
@@ -2340,9 +2339,7 @@ void cCrowdBoxNode::update()
             for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
                 cBoarder* rider = D_00337C58->Unknown730->Unknown1C->Boarders[i];
                 if (rider->Unknown41C == 1) {
-                    t4Vector position;
-                    position = Instance->m_fmTransform.Rows[3];
-                    if (~(static_cast<t4Vector&>(rider->Unknown140) - position) <= 20000.0f) {
+                    if (~(static_cast<t4Vector&>(rider->Unknown140) - getMatrixPosition(Instance->m_fmTransform)) <= 20000.0f) {
                         StateUnknown10 = (D_00343050->func_002213F8(rider->Unknown38) + 4) & 7;
                     }
                 }
