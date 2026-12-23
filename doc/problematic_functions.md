@@ -5,6 +5,9 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `writeToReplayFrame__16cBoarderSequenceP14cBxReplayFrame` | `_Unknown/tu_00157DA0` | 73.4% | Compiler walks animation pointers directly instead of using the retail scaled index. | Tried paired IDs, separate locals, explicit state pointer and loop variants. |
+| `unknownSlot2__16cBoarderSequence` | `_Unknown/tu_00157DA0` | 91.7% | One missing hazard nop at the frame conversion. | Direct threshold comparison and base update. |
+| `func_00159B50__16cBoarderSequence` | `_Unknown/tu_00157DA0` | 91.6% | Retail constructs the all-ones fill with lui/ori and swaps the virtual call registers. | Tried -1 and 0xFFFFFFFF. |
 | `func_001644E8__15tAIUnknownTableii` | `main/gamedata` | 90.2% | Register allocation and floating point scheduling differ on the refund path. | Tried local ratios, extra data pointer and caching the rider index. |
 | `func_00164398__15tAIUnknownTableii` | `main/gamedata` | 90.1% | Stat and point registers differ during scaling. | Cached rider index before updating scaled points. Tried local ratios and extra data pointer. |
 | `func_00163358__15tAIUnknownTable` | `main/gamedata` | 67.5% | Retail hoists jump table and format string addresses outside the player loop. | Tried for, while and do loops and a local language value. |
