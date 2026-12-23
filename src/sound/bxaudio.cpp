@@ -1927,7 +1927,6 @@ void cBXAudio::func_002162F0(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", WorldSound__8cBXAudioP15tInstanceRecordi);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
 {
     if (PlayHistoryExists(reinterpret_cast<int>(inst))) {
@@ -1937,7 +1936,8 @@ void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
         int handle = SFX_Play2D(2, 0x7A);
         PlayHistoryAdd(reinterpret_cast<int>(inst), handle, mCounter + 50, 0);
     } else {
-        t4Vector pos = t4Vector(static_cast<const t4Vector&>(inst->m_fmTransform.Rows[3]));
+        t4Vector pos;
+        pos = t4Vector(static_cast<const t4Vector&>(inst->m_fmTransform.Rows[3]));
         SFX_Begin(2, sound);
         OPTS_VolControl(GetCurrAppliedVolumePtr(4));
         OPTS_Position(&pos);

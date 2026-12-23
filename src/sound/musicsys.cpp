@@ -289,7 +289,13 @@ void func_00223710()
 
 INCLUDE_ASM("sound/musicsys", func_00223780__FiPiT1);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
+// 99.4%, see doc/problematic_functions.md
+// Descriptive name: what SNDBANK_patchinfo fills in after the format. Size 0x20 (from the stack frame).
+struct tPatchInfo {
+    unsigned int Samples;
+    int Unknown04[7];
+};
+
 // Gives the slot's current time and time to its end, in ms; returns its request, or an error.
 int func_00223780(int index, int* currentTime, int* timeToEnd)
 {
@@ -308,8 +314,8 @@ int func_00223780(int index, int* currentTime, int* timeToEnd)
         }
         unsigned short format[8]; // the sample rate first
         char info[0x70];
-        unsigned int samples;
-        result = SNDBANK_patchinfo(slot->Handle, D_00343158[index].Unknown0C, format, info, &samples);
+        tPatchInfo patch;
+        result = SNDBANK_patchinfo(slot->Handle, D_00343158[index].Unknown0C, format, info, &patch.Samples);
         if (result < 0) {
             return result;
         }
@@ -320,7 +326,7 @@ int func_00223780(int index, int* currentTime, int* timeToEnd)
             return *timeToEnd;
         }
         *timeToEnd *= 10;
-        *currentTime = static_cast<int>(static_cast<float>(samples) / format[0] * 1000.0f) - *timeToEnd;
+        *currentTime = static_cast<int>(static_cast<float>(patch.Samples) / format[0] * 1000.0f) - *timeToEnd;
         return D_00343158[index].Stream;
     }
     SNDSYS_entercritical();

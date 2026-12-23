@@ -29,7 +29,7 @@ void cPS2SoundManager::Init(eSOUNDDEF_MODE mode)
         mBlocks[i].lowAddr = -1;
         mBlocks[i].highAddr = -1;
         mBlocks[i].size = 0;
-        mBlocks[i].state = 0;
+        mBlocks[i].state = kePS2SoundMemAllocState_Unused;
         mBlocks[i].mNext = i - 1;
     }
     mLoadLimited = 0;
@@ -143,7 +143,7 @@ int cPS2SoundManager::AllocSoundMem(int size)
         block = &mBlocks[mFreedHead];
         for (;;) {
             if (block->size == size) {
-                block->state = 2;
+                block->state = kePS2SoundMemAllocState_Used;
                 if (prev) {
                     prev->mNext = block->mNext;
                 }
@@ -159,7 +159,7 @@ int cPS2SoundManager::AllocSoundMem(int size)
                 split->lowAddr = end - size;
                 block->highAddr = end - size;
                 block->size -= size;
-                split->state = 2;
+                split->state = kePS2SoundMemAllocState_Used;
                 return split->mId;
             }
             if (block->mNext < 0) {
@@ -183,7 +183,7 @@ int cPS2SoundManager::AllocSoundMem(int size)
     block->mNext = -1;
     block->highAddr = end;
     block->lowAddr = end - size;
-    block->state = 2;
+    block->state = kePS2SoundMemAllocState_Used;
     mMainMemHighAddr -= size;
     SNDmemlimits(-1, mMainMemHighAddr);
     return block->mId;
@@ -196,7 +196,7 @@ void cPS2SoundManager::DeallocSoundMem(int memHandle)
 {
     tSoundBlock* block = &mBlocks[memHandle];
     int atTop = block->lowAddr == mMainMemHighAddr;
-    block->state = 1;
+    block->state = kePS2SoundMemAllocState_Free;
     if (atTop) {
         FreeBlock(block);
         int head = mFreedHead;

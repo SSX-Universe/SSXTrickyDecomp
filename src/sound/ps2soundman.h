@@ -4,13 +4,21 @@
 #include "common.h"
 #include "sound/soundsys.h"
 
+// The state of a block. The values are July 17's (an assert there has "pCurrNode->state ==
+// kePS2SoundMemAllocState_Used"); the enum's own name is made from theirs.
+enum ePS2SoundMemAllocState {
+    kePS2SoundMemAllocState_Unused,
+    kePS2SoundMemAllocState_Free,
+    kePS2SoundMemAllocState_Used
+};
+
 // One block of the sound heap (no source name). Size 0x18. Layout and field names from SSX 3's decomp.
 struct tSoundBlock {
     /* 0x00 */ int mId; // its index in mBlocks
     /* 0x04 */ int lowAddr; // the block's lowest address
     /* 0x08 */ int highAddr; // one past its highest
     /* 0x0C */ int size;
-    /* 0x10 */ int state; // 0 unused, 1 freed, 2 allocated
+    /* 0x10 */ ePS2SoundMemAllocState state;
     /* 0x14 */ int mNext; // the next block in the free or used list, or -1
 };
 
