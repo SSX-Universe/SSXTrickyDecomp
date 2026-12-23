@@ -2,10 +2,31 @@
 #ifdef SKIP_ASM
 #include "_Unknown/tu_002B51D8.h"
 #include "bx/appman.h"
+#include "fe/fe3dwidgets.h"
+#include "realmem.h"
 #include "render/ps2graphicsman.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B51D8);
+INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot44__10cFE3DWList);
+#ifdef SKIP_ASM
+// 99.5%, see doc/problematic_functions.md
+// Makes the two arrow icons.
+void cFE3DWList::unknownSlot44()
+{
+    Unknown13C = 0;
+    Unknown190 = 2;
+    Unknown15C = 15.0f;
+    cFE3DIcon* icon = new ("f3icon", 0) cFE3DIcon(Unknown0EC, this);
+    icon->func_002ADF18();
+    Unknown148 = icon;
+    Unknown148->Unknown70 = 1;
+    icon = new ("f3icon", 0) cFE3DIcon(Unknown0EC, this);
+    icon->func_002ADF30();
+    Unknown14C = icon;
+    Unknown14C->Unknown70 = 1;
+    Unknown154 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B5668__10cFE3DWListP11cFE3DWidgetT1i);
 #ifdef SKIP_ASM

@@ -19,6 +19,7 @@ class tFE3DFont : public cFont {
 // number of slots in use at 0x1B0. Size at least 0x1BC.
 class cFE3DScrollingText : public cFE3DWidget {
 public:
+    cFE3DScrollingText(cFE3DState* state, cFE3DWidget* parent, tFE3DFont* font);
     cFE3DScrollingText() {}
     virtual ~cFE3DScrollingText();
     virtual void unknownSlot11();
@@ -74,6 +75,12 @@ public:
 // A widget that holds one child widget at 0x110 and a list at 0x114 (the list is destroyed with it). Size 0x138.
 class cFE3DWListBox : public cFE3DWidget {
 public:
+    cFE3DWListBox(cFE3DState* state, cFE3DWidget* parent)
+        : cFE3DWidget(state, parent),
+          Unknown110(0)
+    {
+    }
+    cFE3DWListBox() {}
     virtual ~cFE3DWListBox();
     virtual void destroyListNode();
     virtual void unknownSlot11();
@@ -91,6 +98,7 @@ public:
 // A widget with an owned child widget at 0x11C and a name buffer at 0x120. Size at least 0x121.
 class cFE3DWNameEntry : public cFE3DWidget {
 public:
+    cFE3DWNameEntry();
     cFE3DWNameEntry(cFE3DState* state, cFE3DWidget* parent, int b)
         : cFE3DWidget(state, parent),
           Unknown110(0),
@@ -121,13 +129,39 @@ public:
     /* 0x114 */ int Unknown114;
     /* 0x118 */ float Unknown118;
     /* 0x11C */ cFE3DWidget* Unknown11C;
-    /* 0x120 */ char Unknown120[1];
+    /* 0x120 */ char Unknown120[3];
 };
 
 // A widget that draws a bar; four colours sit at 0x110-0x14F and the rest is a run of placeholder settings. Size at
 // least 0x190. Its accessors are defined out of line in fe/fe3dwidgets.
 class cFE3DProgressBar : public cFE3DWidget {
 public:
+    cFE3DProgressBar(cFE3DState* state, cFE3DWidget* parent)
+        : cFE3DWidget(state, parent),
+          Unknown110(1.0f, 1.0f, 1.0f, 0.0f),
+          Unknown120(1.0f, 1.0f, 1.0f, 0.0f),
+          Unknown130(1.0f, 0.2f, 0.2f, 0.2f),
+          Unknown140(1.0f, 1.0f, 0.0f, 0.0f),
+          Unknown150(100.0f),
+          Unknown154(0.0f),
+          Unknown158(-9999.0f),
+          Unknown15C(-9999.0f),
+          Unknown160(0.0f),
+          Unknown164(1.0f),
+          Unknown168(0),
+          Unknown16C(-1),
+          Unknown170(-1),
+          Unknown174(-1),
+          Unknown178(1.0f),
+          Unknown17C(1.0f),
+          Unknown180(1.0f),
+          Unknown184(1.0f),
+          Unknown188(0),
+          Unknown18C(0)
+    {
+        func_002AD7E8(100.0f, 30.0f, 0.0f, 0.0f);
+    }
+    cFE3DProgressBar() {}
     virtual ~cFE3DProgressBar();
     virtual void destroyListNode();
     virtual void unknownSlot11();
@@ -165,9 +199,9 @@ public:
     float func_002B39A8();
     float func_002B39B0();
     void func_002B3EC8(cFE3DWidget* value);
-    cFE3DWidget* func_002B3ED0();
+    cFE3DThing* func_002B3ED0();
     void func_002B3ED8(cFE3DWidget* value);
-    cFE3DWidget* func_002B3EE0();
+    cFE3DThing* func_002B3EE0();
 
     /* 0x110 */ tVec4F Unknown110;
     /* 0x120 */ tVec4F Unknown120;
@@ -187,13 +221,21 @@ public:
     /* 0x17C */ float Unknown17C;
     /* 0x180 */ float Unknown180;
     /* 0x184 */ float Unknown184;
-    /* 0x188 */ cFE3DWidget* Unknown188;
-    /* 0x18C */ cFE3DWidget* Unknown18C;
+    /* 0x188 */ cFE3DThing* Unknown188;
+    /* 0x18C */ cFE3DThing* Unknown18C;
 };
 
 // A widget that draws one icon. Size 0x118, padded to 0x120 by the 16-byte alignment of the base.
 class cFE3DIcon : public cFE3DWidget {
 public:
+    cFE3DIcon(cFE3DState* state, cFE3DWidget* parent)
+        : cFE3DWidget(state, parent),
+          Unknown110(-1),
+          Unknown114(0)
+    {
+        func_002AD7E8(10.0f, 10.0f, 0.0f, 0.0f);
+    }
+    cFE3DIcon() {}
     virtual ~cFE3DIcon();
     virtual void unknownSlot11();
     virtual int unknownSlot19() { return 1; }
@@ -215,6 +257,16 @@ public:
 // An icon repeated over an area; the two floats at 0x120 are the tile size. Size at least 0x128.
 class cFE3DTiledIcon : public cFE3DIcon {
 public:
+    cFE3DTiledIcon(cFE3DState* state, cFE3DWidget* parent)
+        : cFE3DIcon(state, parent),
+          Unknown120(1.0f),
+          Unknown124(1.0f)
+    {
+    }
+    cFE3DTiledIcon()
+        : cFE3DIcon(0, 0)
+    {
+    }
     virtual ~cFE3DTiledIcon();
     virtual void unknownSlot11();
     virtual int unknownSlot20() { return 1; }
@@ -237,6 +289,7 @@ public:
 class cFE3DWSingleLineText : public cFE3DWidget {
 public:
     cFE3DWSingleLineText(cFE3DState* state, int a, int b);
+    cFE3DWSingleLineText() {}
     virtual ~cFE3DWSingleLineText();
     virtual void unknownSlot11();
     virtual void unknownSlot12();
@@ -331,6 +384,12 @@ public:
 class cUnknown195FF0 {
 public:
     cUnknown195FF0();
+    // Descriptive name: no symbol is known for it (inlined in cFE3DWText::func_002B4E60).
+    void setLineFlags(int first, int second)
+    {
+        Unknown20 = first;
+        Unknown24 = second;
+    }
     ~cUnknown195FF0() {}
     void func_00195EE8(); // sets every member to its default
     int func_001964A0(); // how many lines the text has
@@ -373,6 +432,7 @@ public:
 // Size at least 0x159C.
 class cFE3DWText : public cFE3DWidget {
 public:
+    cFE3DWText(cFE3DState* state, cFE3DWidget* parent, tFE3DFont* font);
     virtual ~cFE3DWText();
     virtual void unknownSlot9(const tVec4F& value);
     virtual void unknownSlot11();
@@ -392,7 +452,17 @@ public:
     int func_002B4CD8() { return Unknown12C.UnknownA70 == 0; }
     void func_002B4DE0(int value) { Unknown11C = value; }
     int func_002B4DE8() { return Unknown11C; }
-    void func_002B4E60(int value);
+    void func_002B4E60(int value)
+    {
+        if (value == 0) {
+            Unknown12C.setLineFlags(1, 0);
+        } else if (value == 1) {
+            Unknown12C.setLineFlags(0, 0);
+        } else {
+            Unknown12C.setLineFlags(0, 1);
+        }
+        Unknown118 = value;
+    }
     int func_002B4EA0() { return Unknown118; }
     void func_002B4EA8(int value)
     {
