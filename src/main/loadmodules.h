@@ -76,7 +76,7 @@ struct tSpinnerSlot {
 void ASYNCFILE_setcallback(int handle, void (*callback)(int));
 int ASYNCFILE_load(const char* name, int flags);
 int ASYNCFILE_getstatus(int handle);
-void ASYNCFILE_cancel(int handle);
+int ASYNCFILE_cancel(int handle);
 int ASYNCFILE_release(int handle, void** out, int* size);
 int SHAPE_pointer(void* data, int flags);
 

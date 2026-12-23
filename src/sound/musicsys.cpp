@@ -1,4 +1,6 @@
 #include "common.h"
+#include "file_stubs.h"
+#include "filesys_internal.h"
 #include "realmem.h"
 #include "snd.h"
 #include "snd2.h"
@@ -26,7 +28,7 @@ struct tPathSlot {
     /* 0x32 */ char Unknown32[0xA];
 };
 extern tPathSlot D_00343158[24];
-void* func_00223098(int file); // reads a file into a new block
+void* func_00223098(const char* file); // reads a file into a new block
 int func_00223128(); // the library timer callback
 extern int (*D_0034313C)();
 extern void (*D_00343140)(); // the callback the library calls at 100 Hz
@@ -35,10 +37,10 @@ extern float D_00343058; // the music volume scale
 extern cMusicSys* D_00343150;
 
 
-INCLUDE_ASM("sound/musicsys", func_00222FE8__Fii);
+INCLUDE_ASM("sound/musicsys", func_00222FE8__FiPCc);
 #ifdef SKIP_ASM
 // 97.3%, see doc/problematic_functions.md
-int func_00222FE8(int index, int file)
+int func_00222FE8(int index, const char* file)
 {
     int handle = -1;
     void* buffer = func_00223098(file);
@@ -59,9 +61,9 @@ int func_00222FE8(int index, int file)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223098__Fi);
+INCLUDE_ASM("sound/musicsys", func_00223098__FPCc);
 #ifdef SKIP_ASM
-void* func_00223098(int file)
+void* func_00223098(const char* file)
 {
     int size = func_002C7EC8(file);
     void* buffer = func_002CCF98("PATHXbnk", size, 0);

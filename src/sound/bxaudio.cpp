@@ -3,6 +3,7 @@
 #include "sound/bxaudio.h"
 #include "bx/bxutil.h"
 #include "realmem.h"
+#include "realthread.h"
 #include <string.h>
 #include <stdio.h>
 #include "sound/fileparser.h"
@@ -23,7 +24,6 @@ int func_0020D928(int, int); // unnamed
 void func_002334B0(cBXAudio* audio); // unnamed
 void func_00230D78(cBXAudio* audio); // unnamed
 void func_002CFBB0(int); // unnamed
-void func_002CED00(int); // unnamed
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
 
 INCLUDE_ASM("sound/bxaudio", SSXAUDIO_Init__Fi);

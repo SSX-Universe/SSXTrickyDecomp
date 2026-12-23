@@ -29,10 +29,6 @@ int func_002CFAC0(void); // the library clock
 extern int D_003BBA9C; // its tick rate
 void SYNCTASK_del(int (*callback)(void)); // unregisters a callback of the library timer
 void* func_002CCF98(const char* name, int size, int flags); // allocates a named block
-int func_002C7EC8(int file);
-int func_002C8D98(int file, int a, int b, int* out);
-int func_002C8E08(int handle, int a, void* buffer, int size, int b);
-int func_002C8E48(int handle, int a);
 int func_002D0F98(int* out, void* data);
 int SNDbankheadersize(int handle);
 void func_002D1448(void* block, int handle);
