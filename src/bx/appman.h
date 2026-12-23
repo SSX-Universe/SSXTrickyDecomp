@@ -83,6 +83,7 @@ public:
     virtual void Purge() = 0;
     virtual cGameModule* CreateModule() = 0;
     int Run(int argc, char** argv);
+    inline void runOneModule(); // descriptive name (see appman.cpp)
     void RunModule();
     static cAppMan* getAppMan();
     void func_0017C6B8(cLoadModule* module);
@@ -122,6 +123,7 @@ public:
     virtual void Init(int argc, char** argv);
     virtual void Purge();
     virtual cGameModule* CreateModule();
+    void func_0017BDF0(); // empty; Init calls it with this still in a0
     void InitOnce();
     void AlsoInitLocale_(int language);
     void func_0017B848(int index);
