@@ -1,8 +1,6 @@
 #ifndef UI_OVERLAYMAN_CALLEES_H
 #define UI_OVERLAYMAN_CALLEES_H
 
-#include "render/unknown337fe8.h"
-
 // Unnamed functions of the game's own code that the overlays call (the text helpers work on the 16-bit
 // strings of the locale tables).
 #include "bx/appman.h"
@@ -14,6 +12,15 @@ class cScreenOverlay;
 class tAIUnknownTable;
 class cLessonMan;
 class cAIUnknown730;
+class cBXAudio;
+
+// Speech of the results and selection screens (_Unknown/tu_002307F0).
+void func_002314E0(cBXAudio* audio, int index);
+void func_00231C50(cBXAudio* audio);
+void func_00231FF8(cBXAudio* audio);
+void func_00232240(cBXAudio* audio, int line);
+void func_00232330(cBXAudio* audio);
+
 int func_0016BB58(int value); // at most 3
 int func_0016BAA8(int score, int course); // 0 to 2: gold, silver or bronze for a score; 3: none
 int func_0016B9A0(int index); // entries of three tables, -1 when out of range
@@ -34,13 +41,6 @@ class t4Vector;
 int func_0019DC78(tFE3DFont* font, const unsigned short* text, t4Vector* extent, float scale); // the width of a text
 int func_0019DA30(tFE3DFont* font, const char* text, t4Vector* extent, float scale); // the same for a plain string
 void func_0019D568(int font, const unsigned short* text, float scale, float x, float y);
-// Text drawing at (x, y) in one of three alignments; the wide versions take 16-bit strings.
-void func_0019D868(tFE3DFont* font, const unsigned short* text, float scale, float x, float y);
-void func_0019D800(tFE3DFont* font, const char* text, float scale, float x, float y);
-void func_0019D6E0(tFE3DFont* font, const char* text, float scale, float x, float y);
-void func_0019D3F0(tFE3DFont* font, const char* format, float scale, float x, float y, ...);
-void func_0019D0C0(tFE3DFont* font, const unsigned short* text, float x, float y, float scale);
-void func_0019CF70(tFE3DFont* font, const char* text, float x, float y, float scale);
 float func_00250D60(float angle); // a sine or cosine (range reduction by 1/pi)
 
 const unsigned short* func_002C5160(cUnknownTextTable* table, int id); // the text of a string id

@@ -488,7 +488,7 @@ void cFE3DWText::unknownSlot11()
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     int saved = graphics->func_001E9448();
     graphics->func_001E9458(saved + Unknown70);
-    func_001957D8(&Unknown12C, -1, 0);
+    Unknown12C.func_001957D8(-1, 0);
     graphics->func_001E9458(saved);
 }
 #endif

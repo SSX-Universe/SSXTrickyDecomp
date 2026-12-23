@@ -800,7 +800,8 @@ void func_00231FF8(cBXAudio* audio)
         int enemies = 0;
         for (int i = 0; i < roster->Count; i++) {
             if (roster->Entries[i].Unknown65 == -1) {
-                float feeling = static_cast<signed char>(roster->Entries[i].Unknown1F[1 + entry * 4]);
+                const tAIUnknownEntry20& opinion = roster->Entries[i].Unknown20[entry];
+                float feeling = opinion.Unknown0;
                 if (feeling > 80.0f) {
                     friends++;
                 } else if (feeling <= 20.0f) {

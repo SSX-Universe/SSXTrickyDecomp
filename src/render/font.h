@@ -59,6 +59,7 @@ public:
     void righttext(float x, float y, float scale, const char* str);
     void righttext(float x, float y, float scale, const unsigned short* str);
     void func_0019D3F0(float scale, float x, float y, const char* format, ...); // textf with a black shadow
+    void func_0019D6E0(float scale, float x, float y, const char* str); // centred, with a shadow
     void func_0019D800(float scale, float x, float y, const char* str);
     void func_0019D868(float scale, float x, float y, const unsigned short* str); // right-aligned, with a shadow
     void textf(float scale, float x, float y, const char* format, ...);
