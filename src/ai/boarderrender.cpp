@@ -118,8 +118,12 @@ class cAIUnknown3E4 {
 public:
     cAIUnknown3E4();
     void func_00133890();
+    void func_00133940(cBoarder* boarder);
 
-    /* 0x000 */ t4Matrix Unknown000; // four corners
+    /* 0x000 */ t4Vector Unknown000; // the four corners
+    /* 0x010 */ t4Vector Unknown010;
+    /* 0x020 */ t4Vector Unknown020;
+    /* 0x030 */ t4Vector Unknown030;
     /* 0x040 */ t4Vector Unknown040[8];
     /* 0x0C0 */ tBoarderVertex Unknown0C0[8];
     /* 0x240 */ float Unknown240;
@@ -199,7 +203,80 @@ void cAIUnknown3E4::func_00133890()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", func_00133940);
+INCLUDE_ASM("ai/boarderrender", func_00133940__13cAIUnknown3E4P8cBoarder);
+#ifdef SKIP_ASM
+// 95.1%, see doc/problematic_functions.md
+// Puts the indicator above the rider's head and pulses its two middle rows.
+void cAIUnknown3E4::func_00133940(cBoarder* boarder)
+{
+    t4Matrix* bones = boarder->Unknown79C.Unknown3CF8 ? boarder->Unknown79C.Unknown3CF8->Unknown4 : 0;
+    Unknown010 = getRow(bones[4], 3) + t4Vector(0.0f, 0.0f, -Unknown244, 0.0f);
+    Unknown000 = Unknown010 + t4Vector(0.0f, 0.0f, -Unknown248, 0.0f);
+    float top = 0.0f;
+    Unknown020 = Unknown010 + t4Vector(0.0f, 0.0f, Unknown240 * 0.5f, 0.0f);
+    Unknown030 = Unknown010 + t4Vector(0.0f, 0.0f, Unknown240, 0.0f);
+
+    float bottom = (Unknown240 + Unknown248) / Unknown250;
+    float lower = bottom - Unknown248 / Unknown250;
+    float upper = lower - Unknown240 * 0.5f / Unknown250;
+    Unknown0C0[0].U = 0.0f;
+    Unknown0C0[0].V = bottom;
+    Unknown0C0[1].U = 1.0f;
+    Unknown0C0[1].V = bottom;
+    Unknown0C0[2].U = 0.0f;
+    Unknown0C0[2].V = lower;
+    Unknown0C0[3].U = 1.0f;
+    Unknown0C0[3].V = lower;
+    Unknown0C0[4].U = 0.0f;
+    Unknown0C0[4].V = upper;
+    Unknown0C0[5].U = 1.0f;
+    Unknown0C0[5].V = upper;
+    Unknown0C0[6].U = 0.0f;
+    Unknown0C0[6].V = top;
+    Unknown0C0[7].U = 1.0f;
+    Unknown0C0[7].V = top;
+    if (!boarder->Unknown464->Unknown65) {
+        for (int i = 0; i < 8; i++) {
+            Unknown0C0[i].R = 0x80;
+            Unknown0C0[i].G = 0;
+            Unknown0C0[i].B = 0;
+        }
+    } else {
+        for (int i = 0; i < 8; i++) {
+            Unknown0C0[i].R = 0x80;
+            Unknown0C0[i].G = 0x6E;
+            Unknown0C0[i].B = 0;
+        }
+    }
+
+    tBoarderValue* alpha = &Unknown254;
+    if (Unknown254.Vector.X <= 20.0f) {
+        alpha->Vector.Z = 40.0f;
+        alpha->Vector.Y = 45.192516f;
+    } else if (Unknown254.Vector.X >= 40.0f) {
+        alpha->Vector.Z = 20.0f;
+        alpha->Vector.Y = 45.192516f;
+    }
+    float step = alpha->Vector.Y * 0.016666668f;
+    float next;
+    if (Unknown254.Vector.X > alpha->Vector.Z + step) {
+        next = Unknown254.Vector.X - step;
+    } else if (Unknown254.Vector.X < alpha->Vector.Z - step) {
+        next = Unknown254.Vector.X + step;
+    } else {
+        next = alpha->Vector.Z;
+    }
+    alpha->Vector.X = next;
+    int amount = static_cast<int>(Unknown254.Vector.X);
+    for (int i = 2; i < 6; i++) {
+        Unknown0C0[i].A = amount;
+    }
+    Unknown0C0[0].A = 0;
+    Unknown0C0[1].A = 0;
+    Unknown0C0[6].A = 0;
+    Unknown0C0[7].A = 0;
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00133C20);
 

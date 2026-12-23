@@ -230,6 +230,9 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `__13cAIUnknown3E8` | `ai/boarderrender` | 99.0% | ours addresses the array through base + 0x50, retail from the object | - |
 | `__14cBoarderRenderi` | `ai/boarderrender` | 98.6% | not analysed | - |
 | `func_00136C48__14cBoarderRenderP20tBoarderRenderMatrix` | `ai/boarderrender` | 88.9% | retail interleaves the loads and stores of the final point through two pointers (s0, s1) | about 25 |
+| `func_00133940__13cAIUnknown3E4P8cBoarder` | `ai/boarderrender` | 95.1% | retail loads the pulse's value and forms its address at the start of both colour branches, ours after them; registers follow | an early local (88.8%), through a pointer (87.5%), read in each branch (94.0%), the rest of the function in each branch (62.5%) |
+| `_$_7cPlayer` | `_Unknown/tu_00150E38` | 71.2% | retail copies more of the vtable-thunk deltas | - |
+| `func_00156618__14cAIUnknown5820iiii` | `_Unknown/tu_001551C0` | 98.4% | v0 and v1 swapped in the bitfield masks | - |
 | `func_00157ED8__10tAnimTrackf` | `_Unknown/tu_00157DA0` | 98.4% | retail has one more, unused copy of the part's header, so later registers shift by one | bitfield union, bitfield struct, inline getters, size in an inline function |
 | `func_00158030__10tAnimTrackPCUcf` | `_Unknown/tu_00157DA0` | 99.1% | retail saves s6 too (never used); otherwise only the frame offsets differ | inline reader by reference, by pointer, without the increment; bitfield unions for float and short |
 | `func_00159910__13tSequenceAnimPC10tAnimJointi` | `_Unknown/tu_00157DA0` | 71.2% | retail adds 0xA4 at each store, ours keeps the array's address in a register | index and pointer increments apart and together, in both orders |
