@@ -14,6 +14,9 @@ public:
     virtual int func_001798C8(int index);
     virtual int func_00179900(int index);
 
+    int func_00179780(int index);
+    int func_001797D0(int index);
+    float func_001797F8(int index);
     float func_00179940(int index);
     void func_00179818(int index, int value, int others);
     void func_00179838(int index, int flags, int inverted);
