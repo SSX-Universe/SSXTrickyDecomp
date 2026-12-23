@@ -227,7 +227,7 @@ void cFont::func_0019D3F0(float scale, float x, float y, const char* format, ...
 
 INCLUDE_ASM("render/font", func_0019D568__FiPCUsfff);
 
-INCLUDE_ASM("render/font", func_0019D6E0);
+INCLUDE_ASM("render/font", func_0019D6E0__FP9tFE3DFontPCcfff);
 
 INCLUDE_ASM("render/font", func_0019D770__FiPCUsfff);
 
