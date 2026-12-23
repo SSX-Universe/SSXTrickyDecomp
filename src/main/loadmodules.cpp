@@ -2358,15 +2358,6 @@ void cRiderRankingLoad::func_00182060()
 
 INCLUDE_ASM("main/loadmodules", func_0024F520__17cRiderRankingLoad);
 #ifdef SKIP_ASM
-// The prizes of the race: returns how many there are, and sets prizes to the first one.
-// Descriptive name: getPrizes. Retail has it inlined: its address-taken argument is what keeps func_0024F520's last call
-// from being a tail call. Written in place, the function falls to 93.7%.
-inline int getPrizes(const tAIUnknown335400*& prizes)
-{
-    prizes = D_00335400;
-    return D_003353F8;
-}
-
 void cRiderRankingLoad::func_0024F520()
 {
     // The rider of the first pad and the board among the prizes of the race (0 if there is none).
