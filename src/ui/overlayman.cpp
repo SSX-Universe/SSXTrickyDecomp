@@ -4177,7 +4177,7 @@ void cUnlockedOverlay::func_001B5BF8(int kind, int slot)
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__16cUnlockedOverlayi);
 #ifdef SKIP_ASM
-// 89.9%, see doc/problematic_functions.md
+// 91.2%, see doc/problematic_functions.md
 void cUnlockedOverlay::func_001C0050(int arg)
 {
     func_001AAE88();

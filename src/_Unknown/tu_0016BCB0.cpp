@@ -159,7 +159,6 @@ void tAIUnknown320C::func_0016C008(int count, tAIUnknownEntry* entries, tAIUnkno
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", func_0016C228__FP14tAIUnknown320CiP15tAIUnknownEntry);
 #ifdef SKIP_ASM
-// 94.3%, see doc/problematic_functions.md
 void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries)
 {
     int found = -1;

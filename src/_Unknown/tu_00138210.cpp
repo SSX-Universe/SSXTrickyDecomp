@@ -308,7 +308,7 @@ void cComputer::func_00138D60(tComputerInput* input)
     }
     if (Unknown878 == 26) {
         if (Unknown884) {
-            float limit = 0.8f / (Unknown464->Unknown14 * 0.8057834f * 0.003921569f + 0.78212035f);
+            float limit = 0.8f / (Unknown464->Unknown0E[6] * 0.8057834f * 0.003921569f + 0.78212035f);
             if (Unknown57B0.Unknown4C > limit && time > limit) {
                 Unknown878 = func_0011D368();
                 Unknown884 = 0;
@@ -319,7 +319,7 @@ void cComputer::func_00138D60(tComputerInput* input)
             Unknown878 = 26;
         }
     } else {
-        if (time < 0.8f / (Unknown464->Unknown14 * 0.8057834f * 0.003921569f + 0.78212035f)) {
+        if (time < 0.8f / (Unknown464->Unknown0E[6] * 0.8057834f * 0.003921569f + 0.78212035f)) {
             Unknown878 = 26;
         }
     }

@@ -115,7 +115,7 @@ bool cAsyncBdrLoad::func_00201D30(int index)
 
 INCLUDE_ASM("_Unknown/tu_00201B50", func_00201E68__13cAsyncBdrLoadP8cBoarderiG14tUnknown201A98);
 #ifdef SKIP_ASM
-// 91.9%, see doc/problematic_functions.md
+// 98.3%, see doc/problematic_functions.md
 int cAsyncBdrLoad::func_00201E68(cBoarder* rider, int arg, tUnknown201A98 flags)
 {
     tAIUnknownEntry* entry = rider->Unknown464;
