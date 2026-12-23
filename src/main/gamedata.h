@@ -235,6 +235,7 @@ public:
     void func_00165CF0();
     int func_00163F88(int id);
     void func_00166800();
+    void func_00166840();
     int func_001664E8(int id);
     void func_00163F10(const char* name);
     int* func_00163F18(int id);

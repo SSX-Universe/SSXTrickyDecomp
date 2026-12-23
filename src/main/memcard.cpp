@@ -1572,7 +1572,7 @@ void cMCOverlayManager::func_001D3A68()
 {
 }
 
-void cMCOverlayManager::func_001D3A70()
+void cMCOverlayManager::func_001D3A70(int)
 {
 }
 

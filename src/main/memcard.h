@@ -164,7 +164,7 @@ public:
     virtual void func_001D2C78();
     virtual void func_001D3A80();
     virtual void func_001D3A78();
-    virtual void func_001D3A70();
+    virtual void func_001D3A70(int device);
     virtual void func_001D3A68();
     virtual void func_001D3A60();
     virtual void OnHighlightNextDevice();
