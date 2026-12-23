@@ -1,6 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/boardspray.h"
+#include "bx/bxutil.h"
+#include "math/matrix.h"
 #include "math/eamath.h"
 #include "bx/appman.h"
 #include "render/ps2graphicsman.h"
@@ -30,7 +32,36 @@ void cAIUnknown3E0PartA320::func_0012C178()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C190);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C190__21cAIUnknown3E0PartA320R16tBoardSprayStripRC8t4VectorT2T2ffff);
+#ifdef SKIP_ASM
+// Shapes a strip as an arch of a jittered radius, leaning along the velocity.
+void cAIUnknown3E0PartA320::func_0012C190(tBoardSprayStrip& strip, const t4Vector& velocity, const t4Vector& side,
+                                          const t4Vector& up, float size, float jitter, float alpha, float along)
+{
+    float scale = 1.0f; // the random share of the radius
+    for (int i = 0; i < strip.NumPoints - 1; i++) {
+        scale += frand(-0.3f, 0.3f);
+        if (scale < 0.8f) {
+            scale = 1.6f - scale;
+        }
+        if (scale > 1.2f) {
+            scale = 2.4f - scale;
+        }
+        float angle = (i * 2) * EA::Math::kPi / (strip.NumPoints - 1.0f);
+        float wave = fabsf(minradian(angle) / EA::Math::kPi) * 2.0f - 1.0f;
+        float sine, cosine;
+        func_00250C10(angle, &sine, &cosine);
+        t4Vector offset = cosine * side + sine * up;
+        float radius = (1.0f - jitter * wave) * scale * size;
+        strip.Left[i] = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+        strip.Right[i] = radius * (offset + along * velocity);
+        strip.Alpha[i] = alpha * scale;
+    }
+    strip.Left[strip.NumPoints - 1] = strip.Left[0];
+    strip.Right[strip.NumPoints - 1] = strip.Right[0];
+    strip.Alpha[strip.NumPoints - 1] = strip.Alpha[0];
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C4D0);
 
