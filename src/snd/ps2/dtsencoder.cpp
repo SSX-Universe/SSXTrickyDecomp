@@ -194,7 +194,6 @@ void DTSENC_encodelfe(int lfeInput, signed char* out, signed char* out8)
 
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_filterblock);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
 // Runs the four parts of a block through the transform passes, using scratchpad DMA when both buffers are in main
 // memory.
 void DTSENC_filterblock(char* source, char* output, char* line)
@@ -203,10 +202,7 @@ void DTSENC_filterblock(char* source, char* output, char* line)
     int i;
 
     if (D_00403B04->UnknownA3C) {
-        useDma = 0;
-        if (((unsigned int)source & 0x70000000) != 0x70000000) {
-            useDma = ((unsigned int)line & 0x70000000) != 0x70000000;
-        }
+        useDma = ((unsigned int)source & 0x70000000) != 0x70000000 && ((unsigned int)line & 0x70000000) != 0x70000000;
     } else {
         useDma = 0;
     }
