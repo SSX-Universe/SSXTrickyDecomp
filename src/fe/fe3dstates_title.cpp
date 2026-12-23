@@ -21,6 +21,15 @@
 #include "ui/overlaycolours.h"
 #endif
 
+INCLUDE_ASM("fe/fe3dstates_title", __15cFE3DStateTitle);
+#ifdef SKIP_ASM
+cFE3DStateTitle::cFE3DStateTitle()
+{
+    Unknown1C = 0;
+    Unknown18 = 0;
+}
+#endif
+
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__15cFE3DStateTitle);
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateTitle::func_002764A0()

@@ -134,7 +134,6 @@ from splat's empty functions and are no evidence of a file.
 | 26D1C0-26D3B8 | `_Unknown/tu_0026D1C0` | none: it starts where the unit before ends | `_Unknown/tu_0026CF60` |
 | 26FE50-270038 | `_Unknown/tu_0026FE50` | type info 0x26FE00 (8); per-file copy of __builtin_delete 0x26FD88 end the file before it | `_Unknown/tu_00270038` |
 | 2714C0-2715C8 | `_Unknown/tu_002714C0` | none: it starts where the unit before ends | `_Unknown/tu_00271238;`; `fe/fe3dstate` |
-| 293388-2933D0 | `_Unknown/tu_00293388` | static initialiser 0x293168; type info 0x293338 (3) end the file before it | `fe/fe3dstates_title` |
 | 2B7118-2B71D0 | `_Unknown/tu_002B7118` | type info 0x2B7080; per-file inline copy 0x2B70C0 end the file before it | `_Unknown/tu_002B71D0` |
 | 2B79F8-2B7F58 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `_Unknown/tu_002B7F58` (0x2B7EF0 shares class CString with it) |
 
@@ -375,6 +374,13 @@ code, so the file ends where the small unit ended.
 | `_Unknown/tu_002766B8` | 2766B8-276BE8 | `fe/fe3dstate` | 275C88 | the operators' type info, used by `cFE3DWGroup`'s copies before it; its end, `__tf13cListOperator`, is the last function of our object |
 | `_Unknown/tu_0028EB40` | 28EB40-28F260 | `fe/fe3dstates_character` | 28DF58 | as above |
 | `_Unknown/tu_0029E200` | 29E200-29E920 | `fe/fe3dstates_title` | 29D688 | as above |
+
+`_Unknown/tu_00293388` (293388-2933D0) held one function of each neighbour, so the border is 0x293390:
+
+- 0x293388 is a copy of `cFE3DWGroup`'s inline `func_002762E0`. The object of `fe/fe3dstatemcoverlay` writes that copy
+  as its last function, after `__tf14cFE3DIconEntry` (0x293338), as in retail.
+- 0x293390 is `cFE3DStateTitle`'s constructor, an ordinary function. The object of `fe/fe3dstates_title` writes it
+  first.
 
 ## Small units kept
 
