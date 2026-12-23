@@ -34,7 +34,10 @@ void cFE3DWList::unknownSlot44()
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B5668__10cFE3DWListP11cFE3DWidgetT1i);
 #ifdef SKIP_ASM
-// 98.3%, see doc/problematic_functions.md
+// Descriptive name: whether Unknown150 is 1. In line: retail's code has the form of cFE3DMenu's method at 0x0026F790 (the
+// same test of its own member at 0x150) where that one is in line in func_0026E150.
+static inline bool isColumn(const cFE3DWList& list) { return list.Unknown150 == 1; }
+
 // Moves the list to a new selection.
 void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int direction)
 {
@@ -55,7 +58,7 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
             }
         }
         if (Unknown170.Vector.Y != 0) {
-            if (Unknown150 == 1) {
+            if (isColumn(*this)) {
                 if ((Unknown154 >> 3) & 1) {
                     position.Vector.Y += Unknown170.Vector.Y - size.Vector.Y;
                 } else if (!(Unknown154 & 0xC)) {

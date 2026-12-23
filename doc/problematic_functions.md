@@ -258,7 +258,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_00184318__Fv` | `main/loadscreens` | 84.4% | retail copies `this` to a0 for the last store (0x3CA4), after the store of the vtable; ours stores it first | without the store 93.7; the store in an inline setter of either class, after the `new`, or through a local (all 84.4) |
 | `unknownSlot7__18cStartScreenSingle` | `_Unknown/tu_001845A0` | 94.4% | order of the stores to Unknown20/Unknown24 | a pointer, a reference, no pointer, both orders |
 | `func_00185C28__21cCourseResolveUnknownPCc` | `util/courseresolve` | 90.9% | retail tests the status a second time after the two calls | nested, two ifs, two early returns, bool, three ifs |
-| `unknownSlot8__11cFE3DWidget` | `_Unknown/tu_002AD250` | 83.3% | retail tests Unknown30 once and assigns from/to in both arms; its frame is 0xA0 | clamp in a helper or in place |
+| `unknownSlot8__11cFE3DWidget` | `_Unknown/tu_002AD250` | 98.2% | Instruction order only: the division sits in a branch's delay slot in retail. MATCHES with compiler 991111b. | The two pointers as conditional expressions (94.0%), the test the other way round in four orders (99.1%, but then the arms are swapped), clamps in place (81.5%) |
 | `func_002AE098__11cFE3DWEntryii` | `fe/fe3dwidgets` | 98.0% | not narrowed down | - |
 | `func_002AE230__11cFE3DWEntryii` | `fe/fe3dwidgets` | 98.0% | not narrowed down | - |
 | `unknownSlot28__15cFE3DWNameEntryPCi` | `fe/fe3dwidgets` | 97.3% | s0/s1 swapped; v1/a0 in the up and down branches | 7 forms (local or member for the new selection) |

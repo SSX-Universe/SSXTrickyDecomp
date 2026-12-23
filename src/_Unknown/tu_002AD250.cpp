@@ -60,7 +60,18 @@ void cFE3DWidget::unknownSlot7()
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot8__11cFE3DWidget);
 #ifdef SKIP_ASM
-// 83.3%, see doc/problematic_functions.md
+// Descriptive names, as in _Unknown/tu_0012C0E8.
+static inline float clamp(float x, float low, float high) { return x < low ? low : high < x ? high : x; }
+
+static inline void clampColour(tVec4F& colour, float low, float high)
+{
+    colour.Y = clamp(colour.Y, low, high);
+    colour.Z = clamp(colour.Z, low, high);
+    colour.W = clamp(colour.W, low, high);
+    colour.X = clamp(colour.X, low, high);
+}
+
+// 98.2%, see doc/problematic_functions.md
 // Steps the tween: 1 moves the widget, 3 sets its size and 5 its colour.
 void cFE3DWidget::unknownSlot8()
 {
@@ -104,10 +115,7 @@ void cFE3DWidget::unknownSlot8()
         colour.Y = from->Vector.Y + (to->Vector.Y - from->Vector.Y) * t;
         colour.Z = from->Vector.Z + (to->Vector.Z - from->Vector.Z) * t;
         colour.W = from->Vector.W + (to->Vector.W - from->Vector.W) * t;
-        colour.Y = colour.Y < 0.0f ? 0.0f : colour.Y > 1.0f ? 1.0f : colour.Y;
-        colour.Z = colour.Z < 0.0f ? 0.0f : colour.Z > 1.0f ? 1.0f : colour.Z;
-        colour.W = colour.W < 0.0f ? 0.0f : colour.W > 1.0f ? 1.0f : colour.W;
-        colour.X = colour.X < 0.0f ? 0.0f : colour.X > 1.0f ? 1.0f : colour.X;
+        clampColour(colour, 0.0f, 1.0f);
         unknownSlot9(colour);
         break;
     }
