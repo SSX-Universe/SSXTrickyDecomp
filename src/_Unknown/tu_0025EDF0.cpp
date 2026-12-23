@@ -329,7 +329,7 @@ INCLUDE_ASM("_Unknown/tu_0025EDF0", func_002609D0__FP16cAIUnknownRefManPCcPPi);
 // Loads every image of a shape file as a texture, and hands back the table from its index to the texture.
 int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures)
 {
-    if (!func_002C7E38(name)) {
+    if (!FILE_exists(name)) {
         return 0;
     }
     SHAPEFILE* file = static_cast<SHAPEFILE*>(FILE_loadpack(name, 0x10));

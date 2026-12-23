@@ -991,7 +991,7 @@ void c1PFELoad::func_0024A188()
 {
     int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
     const tAIUnknownRoster* roster = &D_0032B390.Roster;
-    tAIUnknown3264* results = reinterpret_cast<tAIUnknown3264*>(D_0032B390.Unknown3264);
+    tAIUnknown3264* results = &D_0032B390.Unknown3264;
     tAIUnknown3294* record = results->getRecord(D_0032B390.func_00166598(0));
     switch (roster->Unknown320) {
     case 1:

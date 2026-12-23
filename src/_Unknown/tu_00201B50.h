@@ -9,7 +9,9 @@ class cBoarder;
 
 // Which of a rider's files to load. Unnamed: called after the function that sets all but Unknown13.
 struct tUnknown201A98 {
+    void func_00201A38(); // the preset cFE3DCharacter::func_00266320 loads with
     void func_00201A98();
+    void func_00201AD8(); // the preset of cFE3DCharacter's slot 12
 
     unsigned int Unknown0 : 8; // 0xF
     unsigned int Unknown8 : 1; // the character's first two files

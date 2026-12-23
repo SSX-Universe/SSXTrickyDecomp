@@ -161,7 +161,7 @@ int cAsyncBdrLoad::func_00201E68(cBoarder* rider, int arg, tUnknown201A98 flags)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00201B50", func_002021F8);
+INCLUDE_ASM("_Unknown/tu_00201B50", func_002021F8__13cAsyncBdrLoadi);
 
 INCLUDE_ASM("_Unknown/tu_00201B50", func_002023A8);
 
