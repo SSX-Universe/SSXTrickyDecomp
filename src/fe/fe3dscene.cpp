@@ -732,7 +732,7 @@ void cFE3D::func_002657A8()
         D_0032B390.Roster.Count = Unknown04;
         break;
     default:
-        D_0032B390.Roster.Count = D_0032B390.Options.Unknown16B0;
+        roster->Count = D_0032B390.Options.Unknown16B0;
         break;
     }
     D_0032B390.func_00163980();

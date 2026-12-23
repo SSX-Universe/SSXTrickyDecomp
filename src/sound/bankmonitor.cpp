@@ -131,7 +131,6 @@ int cBankMonitorInstance::Dist2Vol(int Vol, float Dist, float Vanish)
 
 INCLUDE_ASM("sound/bankmonitor", Doppler__20cBankMonitorInstanceff);
 #ifdef SKIP_ASM
-// 91.7%, see doc/problematic_functions.md
 // Pitch multiplier for a sound moving at delta / time, clamped to +-20 mph (894.08 cm/s).
 float cBankMonitorInstance::Doppler(float delta, float time)
 {

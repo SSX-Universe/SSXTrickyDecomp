@@ -160,7 +160,6 @@ int func_002309A8(cBXAudio* audio)
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00230A00__8cBXAudioPCc);
 #ifdef SKIP_ASM
 // Reads the narrator's lines from its script: the section `name`, then the one of the language.
-// 99.2%, see doc/problematic_functions.md
 void cBXAudio::func_00230A00(const char* name)
 {
     Unknown7DBC = new ("NarrSpeechBreakpoints", 0) cCircBuffer(10);
