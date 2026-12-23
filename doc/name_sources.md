@@ -139,7 +139,7 @@ link-order position agree.
 | `tu_0014AAA0` | cLessonMan and its lesson state handlers | none in SSX 3 (no lesson code) | RTTI |
 | `tu_00241BB8` | EA Huffman encoder (0x241BB8-0x243A60, writes "HUFF"), then cLoadModule's cFlakeSpinnerLoad and the eight loading screens | none in SSX 3 (its `main/loadscreens` is a different design) | RTTI; Huffman code is EA library, so its names follow the EA naming rule |
 | `tu_002715C8` | cFE3DState, cFE3DWTextEntry, cFE3DTextIcon | none in SSX 3 (2D front end only) | RTTI; classes in `src/fe/fe3dstate.h` |
-| `tu_0023B520` | cUnknown23BB70 (0x8C bytes; constructor 0x23BB70) | unknown | used by cLessonMan and the loading screens |
+| `tu_0023B520` (now `bx/asyncbigfile`) | cUnknown23BB70 (0x8C bytes; constructor 0x23BB70) | unknown | used by cLessonMan and the loading screens |
 | `tu_0020DA50` | cBXAudio (derives cController) | SSX 3 `cSSXAudio` (`sound/ssxaudio.h`, `ssxAudio.cpp`, `ssxSFX.cpp`) | same base and slot layout (SetMode, SndRand). Member names taken from SSX 3 where the Tricky code does the same job with the same members and constants: the volume controls (`GetCurrSetVolume`, `IncCurrVolume`, ...: 7 controls of 3 floats, not SSX 3's 11 of 4), `PauseAudio`/`ResumeAudio`, `EndWind`, `HandleWind`, `StopAllRiderSounds`, `BeginAllRiderSound`, `BeginRiderSound`, `Surface`, `ReplayMode`, `GetNumViews`, `CameraInRange`, `InCameraView`, `WipeoutSlideEnd`, `SSXAUDIO_Init`/`SSXAUDIO_DeInit`. The bank monitor callbacks are named by their position in `StopAllRiderSounds`. The stream calls it uses are SSX 3's `STREAM_Pause`/`Resume`/`Destroy`/`SetBigFile`/`Queue` |
 | `tu_002933D0` | FE3D title, mode, players, user name, venue, event, difficulty, DVD screens | none in SSX 3 | RTTI; classes in `src/fe/fe3dstates_title.h` |
 | `tu_00276C70` | FE3D character, board, body, hint book, rider profile, trick book screens | none in SSX 3 | RTTI; classes in `src/fe/fe3dstates_character.h` |
@@ -202,7 +202,7 @@ probably its members, not a second class.
 
 Left in `_Unknown/` for now, because the evidence doesn't settle the file: `tu_00114C00` (cAI constructor and
 destructor, apart from `ai/ai`), `tu_0017AD10` (cPS2Device, beside `input/ps2pad`), `tu_00241BB8` (EA Huffman
-code and the loading screens in one unit; needs a boundary split), `tu_0023B520` (unknown class),
+code and the loading screens in one unit; needs a boundary split), `tu_0023B520` (unknown class, now `bx/asyncbigfile`),
 `tu_002AD250`/`tu_00269388`/`tu_0026FAA0` (cFE3DWidget's own code and the list operators in three units).
 
 `cBoarderHandler` (was `cAIUnknown5AE0`, the object at rider+0x5AE0) comes from its type-info function at 0x11F628 (string "15cBoarderHandler"), which `tools/rtti_verify.py` had left out; its `cBxObjNode` sits at 0x82C.
@@ -364,6 +364,8 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `path/pathsys` (renamed) | `path/basepath` | `cPath::initPath`, `populateNode`, `populateEvent`, `intersectPath` of SSX 3 `path/basepath.cpp`; its own static initialiser ends it |
 | `tu_00197DA0`, `tu_001983D0` | `path/pathsys` | `cPathSys` load, purge, near-path and reader functions in the order of SSX 3 `path/pathsys.cpp`; one static initialiser and one `operator delete` copy, at the end |
 | `tu_00235FC8`, `tu_00236530`, `tu_00236758` | `intersect/riderspheretree` | `cBoarderSphereTree`'s methods are SSX 3 `cRiderSphereTree`'s in `intersect/riderspheretree.cpp`; no static initialiser or `operator delete` copy between them |
+| `tu_00239960` and the front of `tu_0023B520` (to 0x23BB70) | `intersect/tree` | RTTI `SphereTree` methods in the order of SSX 3 `intersect/tree.cpp`; the static initialiser 0x23BAB0 builds `gSphTreeAlignAxis`, which `SphereTree`'s constructor uses |
+| `tu_0023B520` from 0x23BB70 | `bx/asyncbigfile` (descriptive) | `cAsyncBigFile` (RTTI) and `cMemoryBigFile`, with the archive class its callers open; `operator delete` copies at the end |
 
 ## `object/railmannode` class mapping
 

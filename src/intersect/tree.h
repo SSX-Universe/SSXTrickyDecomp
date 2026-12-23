@@ -1,7 +1,6 @@
 #ifndef INTERSECT_TREE_H
 #define INTERSECT_TREE_H
 
-#include "_Unknown/tu_0023B520.h"
 #include "math/matrix3.h"
 #include "math/vector.h"
 
@@ -10,6 +9,7 @@
 #endif
 
 class cBoarderSphereTree;
+struct tSphTreeInfo;
 
 // The names in this file are SSX 3's and its PSP build's; SphereTree and bxSphereTree are RTTI names as well.
 
@@ -41,6 +41,17 @@ struct tSphTreeInfo {
     /* 0x2C */ t3Vector centerOfMass;
     /* 0x38 */ t3Matrix momentOfInertia;
     /* 0x5C */ t3Matrix invMomentOfInertia;
+};
+
+// The buffers SphereTree unpacks its trees into, SphereTree's base class. Named by its type info; its vtable has only
+// the destructor. The method names are SSX 3's, which has them in SphereTree.
+class SphereTreeBufCache {
+public:
+    void initCache(int numBuffers, int depth, int numBigBuffers, int bigDepth); // in _Unknown/tu_00238AF0
+    void purgeCache(); // frees what initCache allocates
+    virtual ~SphereTreeBufCache();
+    // The tree's unpacked bits, from the cache or unpacked into it.
+    unsigned char* AllocBuf(tSphTreeInfo* info);
 };
 
 // A tree of bounding spheres. Unlike SSX 3's it has no scale. Size 0xD0.

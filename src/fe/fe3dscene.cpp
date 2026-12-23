@@ -19,7 +19,7 @@
 #include "math/eamath.h"
 #include "render/fogman.h"
 #include "fe/fe3dsound.h"
-#include "_Unknown/tu_0023B520.h"
+#include "bx/asyncbigfile.h"
 #include "_Unknown/tu_001F8C98.h"
 #include "bx/bxobjnode.h"
 #include "main/gamedata.h"
