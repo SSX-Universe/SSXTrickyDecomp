@@ -23,8 +23,8 @@
 #include "fe/fe3dscene.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
+#include "string.h"
 
-int func_002FD260(const char* text);
 void func_0017C1D0(void* text);
 void func_0023BE28();
 

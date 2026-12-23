@@ -783,7 +783,7 @@ void cBxCamera::func_00177078()
     int running = Unknown034;
     cReplay* replay = D_00337C58->Unknown730->Unknown40;
     Unknown01C = 0;
-    if (!replay || (replay->State != 3 && !replay->isEndOfPlayback()) || Unknown004) {
+    if (!replay || (replay->State != kPlaybackInput && !replay->isEndOfPlayback()) || Unknown004) {
         func_00175F50();
         func_00175CB0();
         func_00177020();

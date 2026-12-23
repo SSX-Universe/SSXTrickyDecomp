@@ -403,6 +403,10 @@ int func_00164108(int count);
 int func_001640A8(int count);
 int func_00164110(int count);
 
+// What a rider's record says of him and one of the players (unnamed); 3 is the player's own record. That it's an enum is
+// inferred from cAI::func_00111820, whose stores come in another order with an int (99.7%).
+enum tUnknown9C { tUnknown9C_0, tUnknown9C_1, tUnknown9C_2, tUnknown9C_3 };
+
 // One of the six records in the table's results (unnamed). Size 0xBC.
 struct tAIUnknown3294 {
     /* 0x00 */ int Unknown00; // shown divided by 180
@@ -429,7 +433,7 @@ struct tAIUnknown3294 {
     /* 0x7C */ int Unknown7C; // the score
     /* 0x80 */ char Unknown80[4];
     /* 0x84 */ int Unknown84[6];
-    /* 0x9C */ int Unknown9C[2]; // one per player
+    /* 0x9C */ tUnknown9C Unknown9C[2]; // one per player
     /* 0xA4 */ int UnknownA4[2]; // per player
     /* 0xAC */ int UnknownAC[2];
     /* 0xB4 */ int UnknownB4[2]; // one per player

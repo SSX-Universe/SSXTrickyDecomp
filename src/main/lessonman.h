@@ -13,6 +13,7 @@
 #include "_Unknown/tu_00154688.h"
 #include "bx/asyncbigfile.h"
 #include "ui/overlayman_callees.h"
+#include "string.h"
 
 class cLessonMan;
 class cAsyncBdrLoad;
@@ -250,6 +251,5 @@ public:
 // Unnamed functions of the game's own code the lesson system calls.
 void func_00174C48();
 void func_00136EA0(cBoarderHandler* object);
-int func_002FD260(const char* text);
 
 #endif /* MAIN_LESSONMAN_H */

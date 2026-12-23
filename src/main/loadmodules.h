@@ -168,21 +168,6 @@ extern char D_003463D8[];
 // The sound system object (D_00343050).
 extern cBXAudio* D_00343050;
 
-// The base of the modules that run while something loads (RTTI cLoadModule, vtable 0x386F40, size 4).
-// cVideoLoadModule derives from it too. Slots 1-3, 5 and 6 are pure virtual.
-class cLoadModule {
-public:
-    virtual ~cLoadModule();
-    virtual void unknownSlot1() = 0;
-    virtual int unknownSlot2() = 0;
-    virtual int unknownSlot3() = 0;
-    virtual void func_00182060(); // empty
-    virtual void unknownSlot5() = 0;
-    virtual void unknownSlot6() = 0;
-
-    // vtable pointer at 0x0
-};
-
 // The loading screen with the flake spinner and the base of the other eight (RTTI cFlakeSpinnerLoad, vtable
 // 0x3A5338). Size 0x40C.
 class cFlakeSpinnerLoad : public cLoadModule {
