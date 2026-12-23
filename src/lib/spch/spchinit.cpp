@@ -134,4 +134,3 @@ int D_00348DD0 = 0;
 void (*D_00348DD4)(int first, int count, ...) = 0;
 int D_00348DD8 = 1;
 SpchCallbacks D_00348DE0 = { 0 };
-int D_00348DF8[3] = { 0 };

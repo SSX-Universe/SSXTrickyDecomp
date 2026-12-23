@@ -93,13 +93,15 @@ Things the second round (2026-12-24) added to the steps:
 - **Alignment.** Some pieces need `__attribute__((aligned(N)))` (`snd/ps2/snddrv`'s state and buffers). It raises
   the alignment of the whole section, so the piece's start must be aligned as much; where it isn't, define the gap
   instead. A gap that is an array is itself aligned to 8, so use scalars up to the next 8-byte boundary.
-- **A file's .data need not start at 8 bytes** when it holds only scalars: `render/font`'s starts at 0x337FFC.
 - **Split points** can move past the first or last constant the splitting tool saw: the tables right after a
   unit's piece that only that unit uses are its own (`tu_00154688`'s trick keys, `tu_00157DA0`'s name table).
-- **`check_func.py` pairs `%hi`/`%lo` wrongly** when a function takes the addresses of two of its own file's
-  variables with both `lui`s first: once both are defined in the unit, the relocations are against `.data` and a
-  match is reported as lost. The link is right. `snd/ps2/snddrv`'s piece stops before its effect settings
-  (0x358B80) for this; the tool needs fixing first.
+- **The checks pair `%hi`/`%lo` wrongly** (`tools/check_bytes.py`, `check_addresses.py`) when a function takes the
+  addresses of two of its own file's variables with both `lui`s first: once both are defined in the unit, the
+  relocations are against `.data`, and a match is reported as lost or an address as wrong. The link is right. Two
+  pieces stop short for this until the tools are fixed: `snd/ps2/snddrv`'s before its effect settings (0x358B80),
+  and `render/font`'s starts at `D_00338000`, leaving `D_00337FFC` (also font's) in asm.
+- **A variable that another unit's C++ names** must stay a symbol: `lib/spch/spchinit`'s piece stops before
+  `D_00348DF8`, whose third element `lib/spch/spchsamp` calls as `D_00348E00`.
 
 Not moved yet, and why:
 
