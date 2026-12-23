@@ -209,7 +209,7 @@ void bxInit()
                  (clock.hour & 0xF) + (clock.hour >> 4) * 10,
                  (clock.minute & 0xF) + (clock.minute >> 4) * 10,
                  (clock.second & 0xF) + (clock.second >> 4) * 10);
-    func_002CEEC0(0);
+    THREAD_init(0);
 
     // The heap starts 0x800 bytes above where malloc's own begins.
     void* mallocHeap = libc__malloc(0x400);

@@ -10,6 +10,7 @@ public:
     cCamControl(int bucket);
     virtual ~cCamControl();
     virtual void update();
+    virtual void func_0017DF00();
 };
 
 // The camera data files cCamControl loads (the three globals D_00336688/90/98 each hold a loaded file).

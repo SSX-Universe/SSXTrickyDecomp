@@ -329,6 +329,7 @@ void func_00178BE8(int command, float scale)
 }
 #endif
 
-void func_00178DC0()
+// Empty, but retail's vtable has it in place of the base's.
+void cCamControl::func_0017DF00()
 {
 }
