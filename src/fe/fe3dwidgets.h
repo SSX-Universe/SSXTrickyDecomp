@@ -326,13 +326,13 @@ public:
     }
     void func_002B4A80(float value) { Unknown118 = value; }
     float func_002B4A88() { return Unknown118; }
-    void func_002B4A90(int value) { Unknown114 = value; }
-    int func_002B4A98() { return Unknown114; }
+    void func_002B4A90(bool value) { Unknown114 = value; }
+    bool func_002B4A98() { return Unknown114; }
     void func_002B4AA0(cFont* value) { Unknown110 = value; }
     cFont* func_002B4AA8() { return Unknown110; }
 
     /* 0x110 */ cFont* Unknown110;
-    /* 0x114 */ int Unknown114;
+    /* 0x114 */ bool Unknown114;
     /* 0x118 */ float Unknown118;
     /* 0x11C */ int Unknown11C; // the text is 16-bit characters
     /* 0x120 */ int Unknown120; // the string id, or -1

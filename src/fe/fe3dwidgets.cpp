@@ -2328,7 +2328,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4A80__20cFE3DWSingleLineTextf);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4A88__20cFE3DWSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4A90__20cFE3DWSingleLineTexti);
+INCLUDE_ASM("fe/fe3dwidgets", func_002B4A90__20cFE3DWSingleLineTextb);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4A98__20cFE3DWSingleLineText);
 
