@@ -14,12 +14,14 @@
 #include "ui/overlaycolours.h"
 
 int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
-unsigned short* func_0017CD30(unsigned short* out, const unsigned short* text, int count); // copies count characters
-void func_0017CDB8(char* out, const unsigned short* text, int count); // the same, narrowing them
+unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, int count); // copies count characters
+void narrowTextPart(char* out, const unsigned short* text, int count); // the same, narrowing them
 
 extern cBXAudio* D_00343050;
-extern int D_00337FFC; // whether the cursor shows
-extern int D_00338000; // counts down to the cursor's next change
+// Descriptive name: Whether the blinking text cursor shows.
+extern int gTextCursorVisible; // whether the cursor shows
+// Descriptive name: Counts down the frames to the text cursor's next change.
+extern int gTextCursorTimer; // counts down to the cursor's next change
 #endif
 
 INCLUDE_ASM("render/font", linkFont__5cFontPCcii);
@@ -144,7 +146,7 @@ void cFont::downloadTexture(const SHAPE* shape)
         palette[i * 4 + 3] = (i << 7) / 15;
     }
 
-    TextureID = D_00337C58->Unknown724->AddTexture(pixels, "font", Unknown30, Unknown34, 0, 4, 1, palette,
+    TextureID = cAppMan::TheAppMan->Unknown724->AddTexture(pixels, "font", Unknown30, Unknown34, 0, 4, 1, palette,
                                                    GM_TEXTYPE_DYNAMIC);
     delete[] pixels;
     delete[] palette;
@@ -156,11 +158,11 @@ INCLUDE_ASM("render/font", text__5cFontffPCcf);
 // Draws str at (x, y).
 void cFont::text(float x, float y, const char* str, float scale)
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     float scaleX = scale * ScaleX;
     float scaleY = scale * ScaleY;
-    graphics->func_001E9418(3);
-    graphics->func_001E9338(1, 0);
+    graphics->SetBlendMode(3);
+    graphics->SetTextureClamp(1, 0);
     graphics->SetTexture(TextureID, 0);
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
@@ -173,11 +175,11 @@ INCLUDE_ASM("render/font", text__5cFontffPCUsf);
 #ifdef SKIP_ASM
 void cFont::text(float x, float y, const unsigned short* str, float scale)
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     float scaleX = scale * ScaleX;
     float scaleY = scale * ScaleY;
-    graphics->func_001E9418(3);
-    graphics->func_001E9338(1, 0);
+    graphics->SetBlendMode(3);
+    graphics->SetTextureClamp(1, 0);
     graphics->SetTexture(TextureID, 0);
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
@@ -224,17 +226,17 @@ void cFont::righttext(float x, float y, const unsigned short* str, float scale)
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019D3F0__5cFontfffPCce);
+INCLUDE_ASM("render/font", textShadowed__5cFontfffPCce);
 #ifdef SKIP_ASM
 // Draws the formatted text over a black copy of itself two units down and to the right, one draw layer below.
-void cFont::func_0019D3F0(float scale, float x, float y, const char* format, ...)
+void cFont::textShadowed(float scale, float x, float y, const char* format, ...)
 {
     char buffer[0x800];
     va_list args;
     va_start(args, format);
     vsprintf(buffer, format, args);
 
-    int layer = D_00337C58->Unknown724->func_001E9448() - 1;
+    int layer = cAppMan::TheAppMan->Unknown724->GetDrawLayer() - 1;
     tARGB colour = D_00337FE8.Colour;
     D_00337FE8.Colour.R = 0.0f;
     D_00337FE8.Colour.G = 0.0f;
@@ -242,26 +244,26 @@ void cFont::func_0019D3F0(float scale, float x, float y, const char* format, ...
     if (layer < 0) {
         layer = 0;
     }
-    D_00337C58->Unknown724->func_001E9458(layer);
+    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer);
     text(x + 2.0f, y + 2.0f, buffer, scale);
     D_00337FE8.Colour.R = colour.R;
     D_00337FE8.Colour.G = colour.G;
     D_00337FE8.Colour.B = colour.B;
-    D_00337C58->Unknown724->func_001E9458(layer + 1);
+    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer + 1);
     text(x, y, buffer, scale);
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019D568__5cFontfffPCUse);
+INCLUDE_ASM("render/font", textShadowed__5cFontfffPCUse);
 #ifdef SKIP_ASM
-void cFont::func_0019D568(float scale, float x, float y, const unsigned short* format, ...)
+void cFont::textShadowed(float scale, float x, float y, const unsigned short* format, ...)
 {
     unsigned short buffer[0x800];
     va_list args;
     va_start(args, format);
     USTR_vsprintf(buffer, format, args);
 
-    int layer = D_00337C58->Unknown724->func_001E9448() - 1;
+    int layer = cAppMan::TheAppMan->Unknown724->GetDrawLayer() - 1;
     tARGB colour = D_00337FE8.Colour;
     D_00337FE8.Colour.R = 0.0f;
     D_00337FE8.Colour.G = 0.0f;
@@ -269,51 +271,51 @@ void cFont::func_0019D568(float scale, float x, float y, const unsigned short* f
     if (layer < 0) {
         layer = 0;
     }
-    D_00337C58->Unknown724->func_001E9458(layer);
+    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer);
     text(x + 2.0f, y + 2.0f, buffer, scale);
     D_00337FE8.Colour.R = colour.R;
     D_00337FE8.Colour.G = colour.G;
     D_00337FE8.Colour.B = colour.B;
-    D_00337C58->Unknown724->func_001E9458(layer + 1);
+    cAppMan::TheAppMan->Unknown724->SetDrawLayer(layer + 1);
     text(x, y, buffer, scale);
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019D6E0__5cFontfffPCc);
+INCLUDE_ASM("render/font", textCentred__5cFontfffPCc);
 #ifdef SKIP_ASM
-void cFont::func_0019D6E0(float scale, float x, float y, const char* str)
+void cFont::textCentred(float scale, float x, float y, const char* str)
 {
     tRect bounds;
     textExtent(str, &bounds, scale);
-    func_0019D3F0(scale, x - bounds.W * 0.5f, y, str);
+    textShadowed(scale, x - bounds.W * 0.5f, y, str);
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019D770__5cFontfffPCUs);
+INCLUDE_ASM("render/font", textCentred__5cFontfffPCUs);
 #ifdef SKIP_ASM
-void cFont::func_0019D770(float scale, float x, float y, const unsigned short* str)
+void cFont::textCentred(float scale, float x, float y, const unsigned short* str)
 {
     tRect bounds;
     textExtent(str, &bounds, scale);
-    func_0019D568(scale, x - bounds.W * 0.5f, y, str);
+    textShadowed(scale, x - bounds.W * 0.5f, y, str);
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019D800__5cFontfffPCc);
+INCLUDE_ASM("render/font", textRight__5cFontfffPCc);
 #ifdef SKIP_ASM
-void cFont::func_0019D800(float scale, float x, float y, const char* str)
+void cFont::textRight(float scale, float x, float y, const char* str)
 {
     unsigned short buffer[200];
     func_0017CCB8(buffer, str);
-    func_0019D868(scale, x, y, buffer);
+    textRight(scale, x, y, buffer);
 }
 #endif
 
-INCLUDE_ASM("render/font", func_0019D868__5cFontfffPCUs);
+INCLUDE_ASM("render/font", textRight__5cFontfffPCUs);
 #ifdef SKIP_ASM
-void cFont::func_0019D868(float scale, float x, float y, const unsigned short* str)
+void cFont::textRight(float scale, float x, float y, const unsigned short* str)
 {
-    func_0019D568(scale, x - textExtent(str, 0, scale), y, str);
+    textShadowed(scale, x - textExtent(str, 0, scale), y, str);
 }
 #endif
 
@@ -474,21 +476,21 @@ void cUnknown19DEC0::func_0019DF90(int align, float scale, float x, float y, con
         switch (align) {
         case 0:
             if (shadow) {
-                Unknown00->func_0019D568(scale, x, y, text);
+                Unknown00->textShadowed(scale, x, y, text);
             } else {
                 Unknown00->text(x, y, text, scale);
             }
             break;
         case 1:
             if (shadow) {
-                Unknown00->func_0019D770(scale, x, y, text);
+                Unknown00->textCentred(scale, x, y, text);
             } else {
                 Unknown00->text(x, y, text, scale);
             }
             break;
         case 2:
             if (shadow) {
-                Unknown00->func_0019D868(scale, x, y, text);
+                Unknown00->textRight(scale, x, y, text);
             } else {
                 Unknown00->righttext(x, y, text, scale);
             }
@@ -500,7 +502,7 @@ void cUnknown19DEC0::func_0019DF90(int align, float scale, float x, float y, con
     unsigned short typed[176];
     unsigned short next[2];
     next[0] = 0;
-    func_0017CD30(typed, text, count);
+    copyTextPart(typed, text, count);
     if (count > 0 && count < length) {
         next[1] = 0;
         next[0] = text[count];
@@ -508,21 +510,21 @@ void cUnknown19DEC0::func_0019DF90(int align, float scale, float x, float y, con
     switch (align) {
     case 0:
         if (shadow) {
-            Unknown00->func_0019D568(scale, x, y, typed);
+            Unknown00->textShadowed(scale, x, y, typed);
         } else {
             Unknown00->text(x, y, typed, scale);
         }
         break;
     case 1:
         if (shadow) {
-            Unknown00->func_0019D770(scale, x, y, typed);
+            Unknown00->textCentred(scale, x, y, typed);
         } else {
             Unknown00->text(x, y, typed, scale);
         }
         break;
     case 2:
         if (shadow) {
-            Unknown00->func_0019D868(scale, x, y, typed);
+            Unknown00->textRight(scale, x, y, typed);
         } else {
             Unknown00->righttext(x, y, typed, scale);
         }
@@ -537,21 +539,21 @@ void cUnknown19DEC0::func_0019DF90(int align, float scale, float x, float y, con
     switch (align) {
     case 0:
         if (shadow) {
-            Unknown00->func_0019D568(scale, x + width, y, text);
+            Unknown00->textShadowed(scale, x + width, y, text);
         } else {
             Unknown00->text(x + width, y, text, scale);
         }
         break;
     case 1:
         if (shadow) {
-            Unknown00->func_0019D770(scale, x + width, y, text);
+            Unknown00->textCentred(scale, x + width, y, text);
         } else {
             Unknown00->text(x + width, y, text, scale);
         }
         break;
     case 2:
         if (shadow) {
-            Unknown00->func_0019D868(scale, x + width, y, text);
+            Unknown00->textRight(scale, x + width, y, text);
         } else {
             Unknown00->righttext(x + width, y, text, scale);
         }
@@ -602,7 +604,7 @@ void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, con
 {
     if (count == -1) {
         if (shadow) {
-            Unknown00->func_0019D568(scale, x, y, text);
+            Unknown00->textShadowed(scale, x, y, text);
         } else {
             Unknown00->text(x, y, text, scale);
         }
@@ -611,20 +613,20 @@ void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, con
     int length = func_0017CC48(text);
     char typed[176];
     strcpy(typed, "");
-    func_0017CDB8(typed, text, count);
+    narrowTextPart(typed, text, count);
     func_0019DF90(align, scale, x, y, text, count, shadow, 0);
-    if (--D_00338000 < 0) {
-        D_00338000 = 70;
-        D_00337FFC ^= 1;
+    if (--gTextCursorTimer < 0) {
+        gTextCursorTimer = 70;
+        gTextCursorVisible ^= 1;
     }
     float width = Unknown00->textExtent(typed, 0, scale);
     if (count > 0 && count < length && typed[count - 1] == ' ') {
         width += scale * 6.0f;
     }
     float height = Unknown00->MaxCharHeight * scale;
-    D_00337C58->Unknown724->SetTexture(-1, 0);
-    if (D_00337FFC && cursor) {
-        D_00337FE8.func_0019B108(x + width + 3.0f, y, 10.0f, height);
+    cAppMan::TheAppMan->Unknown724->SetTexture(-1, 0);
+    if (gTextCursorVisible && cursor) {
+        D_00337FE8.drawRect(x + width + 3.0f, y, 10.0f, height);
     }
     if (count > 0 && length >= count && Unknown04) {
         D_00343050->func_00214DD0();
@@ -640,13 +642,13 @@ INCLUDE_ASM("render/font", func_0019E720__FPv);
 // The same code as operator delete.
 void func_0019E720(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }
@@ -658,13 +660,13 @@ INCLUDE_ASM("render/font", func_0019E760__FPv);
 // And again.
 void func_0019E760(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }
@@ -674,4 +676,4 @@ void func_0019E760(void* block)
 INCLUDE_RODATA("render/font", D_0038CA18);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-int D_00338000 = 70;
+int gTextCursorTimer = 70;

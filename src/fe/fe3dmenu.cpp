@@ -61,7 +61,7 @@ void cFE3DMenu::unknownSlot39()
     if (Unknown140 == 0 || Unknown140->Unknown0A4 || Unknown140->Unknown14 == 0) {
         cFE3DWidget* first = static_cast<cFE3DWidget*>(List.first());
         if (first->Unknown0A4 || first->Unknown14 == 0) {
-            first = static_cast<cFE3DWidget*>(func_0026E538(first));
+            first = static_cast<cFE3DWidget*>(getNext(first));
         }
         Unknown140 = first;
     }
@@ -71,7 +71,7 @@ void cFE3DMenu::unknownSlot39()
     if (Unknown180) {
         cListFE3DFormatOp op;
         List.traverseFlat(&op);
-        func_0026D8C8();
+        placeArrows();
         return;
     }
     if (Unknown160) {
@@ -93,13 +93,13 @@ void cFE3DMenu::unknownSlot39()
     }
     cListFE3DWMenuFormatOp op(Unknown80, Unknown150, Unknown154, Unknown15C, Unknown170);
     List.traverseFlat(&op);
-    func_0026D8C8();
+    placeArrows();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026D8C8__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", placeArrows__9cFE3DMenu);
 #ifdef SKIP_ASM
-void cFE3DMenu::func_0026D8C8()
+void cFE3DMenu::placeArrows()
 {
     if (Unknown148 == 0 && Unknown14C == 0) {
         return;
@@ -111,7 +111,7 @@ void cFE3DMenu::func_0026D8C8()
     float left = min.Vector.X;
     if (Unknown150 == 0) {
         if (Unknown148) {
-            if (Unknown158 == 0 && func_0026F958() == func_0026E5C8(func_0026F958())) {
+            if (Unknown158 == 0 && getSelected() == getPrev(getSelected())) {
                 Unknown148->unknownSlot4(0);
             } else {
                 Unknown148->unknownSlot4(1);
@@ -126,7 +126,7 @@ void cFE3DMenu::func_0026D8C8()
             }
         }
         if (Unknown14C) {
-            if (Unknown158 == 0 && func_0026F958() == func_0026E538(func_0026F958())) {
+            if (Unknown158 == 0 && getSelected() == getNext(getSelected())) {
                 Unknown14C->unknownSlot4(0);
             } else {
                 Unknown14C->unknownSlot4(1);
@@ -143,7 +143,7 @@ void cFE3DMenu::func_0026D8C8()
     } else {
         float x = left;
         if (Unknown148) {
-            if (Unknown158 == 0 && func_0026F958() == func_0026E5C8(func_0026F958())) {
+            if (Unknown158 == 0 && getSelected() == getPrev(getSelected())) {
                 Unknown148->unknownSlot4(0);
             } else {
                 Unknown148->unknownSlot4(1);
@@ -157,7 +157,7 @@ void cFE3DMenu::func_0026D8C8()
             }
         }
         if (Unknown14C) {
-            if (Unknown158 == 0 && func_0026F958() == func_0026E538(func_0026F958())) {
+            if (Unknown158 == 0 && getSelected() == getNext(getSelected())) {
                 Unknown14C->unknownSlot4(0);
             } else {
                 Unknown14C->unknownSlot4(1);
@@ -246,7 +246,7 @@ int cFE3DMenu::unknownSlot28(const tFE3DUnknown74* message)
         return 0;
     }
     if (Unknown10 && Unknown0EC) {
-        Unknown0EC->func_00274BE0();
+        Unknown0EC->skipTransition();
         if (!Unknown0EC->isUnknown10(2)) {
             return 0;
         }
@@ -257,16 +257,16 @@ int cFE3DMenu::unknownSlot28(const tFE3DUnknown74* message)
     if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0 && Unknown140->unknownSlot28(message)) {
         return 1;
     }
-    if ((func_0026CE98(&message->Unknown00) && func_0026F7A0()) || (func_0026CE78(&message->Unknown00) && func_0026F790())) {
+    if ((isLeftKey(&message->Unknown00) && isHorizontal()) || (isUpKey(&message->Unknown00) && isVertical())) {
         unknownSlot42();
         return 1;
     }
-    if ((func_0026CEA8(&message->Unknown00) && func_0026F7A0()) || (func_0026CE88(&message->Unknown00) && func_0026F790())) {
+    if ((isRightKey(&message->Unknown00) && isHorizontal()) || (isDownKey(&message->Unknown00) && isVertical())) {
         unknownSlot41();
         return 1;
     }
-    if (func_0026CE08(message)) {
-        cFE3D* scene = D_00337C58->Unknown734;
+    if (isSelectKey(message)) {
+        cFE3D* scene = cAppMan::TheAppMan->Unknown734;
         if (scene) {
             if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
                 scene->UnknownA4->func_00271478(Unknown110[2]);
@@ -275,12 +275,12 @@ int cFE3DMenu::unknownSlot28(const tFE3DUnknown74* message)
             }
         }
         if (Unknown0EC && Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
-            Unknown0EC->func_002759A0(Unknown140);
+            Unknown0EC->onSelect(Unknown140);
         }
         return 1;
     }
-    if (func_0026CE30(message)) {
-        cFE3D* scene = D_00337C58->Unknown734;
+    if (isBackKey(message)) {
+        cFE3D* scene = cAppMan::TheAppMan->Unknown734;
         if (scene) {
             if (Unknown0EC == 0) {
                 return 1;
@@ -290,12 +290,12 @@ int cFE3DMenu::unknownSlot28(const tFE3DUnknown74* message)
             }
         }
         if (Unknown0EC) {
-            Unknown0EC->func_00275888(Unknown140);
+            Unknown0EC->onBack(Unknown140);
         }
         return 1;
     }
-    if (func_0026CE68(&message->Unknown00)) {
-        cFE3D* scene = D_00337C58->Unknown734;
+    if (isKeyC(&message->Unknown00)) {
+        cFE3D* scene = cAppMan::TheAppMan->Unknown734;
         if (scene) {
             if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
                 scene->UnknownA4->func_00271478(Unknown110[4]);
@@ -304,10 +304,10 @@ int cFE3DMenu::unknownSlot28(const tFE3DUnknown74* message)
             }
         }
         if (Unknown0EC && Unknown140->Unknown0A4 == 0) {
-            Unknown0EC->func_002763A8(Unknown140);
+            Unknown0EC->onKeyC(Unknown140);
         }
-    } else if (func_0026CE58(message)) {
-        cFE3D* scene = D_00337C58->Unknown734;
+    } else if (isKeyA(message)) {
+        cFE3D* scene = cAppMan::TheAppMan->Unknown734;
         if (scene) {
             if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
                 scene->UnknownA4->func_00271478(Unknown110[5]);
@@ -316,16 +316,16 @@ int cFE3DMenu::unknownSlot28(const tFE3DUnknown74* message)
             }
         }
         if (Unknown0EC && Unknown140->Unknown0A4 == 0) {
-            Unknown0EC->func_002763A0(Unknown140);
+            Unknown0EC->onKeyA(Unknown140);
         }
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026E538__9cFE3DMenuP9cListNode);
+INCLUDE_ASM("fe/fe3dmenu", getNext__9cFE3DMenuP9cListNode);
 #ifdef SKIP_ASM
-cListNode* cFE3DMenu::func_0026E538(cListNode* pNode)
+cListNode* cFE3DMenu::getNext(cListNode* pNode)
 {
     cListNode* node = pNode->Next;
     while (node->isSentinel() || static_cast<cFE3DWidget*>(node)->Unknown14 == 0 ||
@@ -343,9 +343,9 @@ cListNode* cFE3DMenu::func_0026E538(cListNode* pNode)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026E5C8__9cFE3DMenuP9cListNode);
+INCLUDE_ASM("fe/fe3dmenu", getPrev__9cFE3DMenuP9cListNode);
 #ifdef SKIP_ASM
-cListNode* cFE3DMenu::func_0026E5C8(cListNode* pNode)
+cListNode* cFE3DMenu::getPrev(cListNode* pNode)
 {
     cListNode* node = pNode->Prev;
     while (node->isSentinel() || static_cast<cFE3DWidget*>(node)->Unknown14 == 0 ||
@@ -369,22 +369,22 @@ void cFE3DMenu::unknownSlot41()
 {
     cListNode* node;
     if (Unknown13C) {
-        node = func_0026E5C8(Unknown140);
+        node = getPrev(Unknown140);
     } else {
-        node = func_0026E538(Unknown140);
+        node = getNext(Unknown140);
     }
     if (node == Unknown140) {
-        if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown110[0]);
+        if (cAppMan::TheAppMan->Unknown734) {
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown110[0]);
         }
         return;
     }
-    if (D_00337C58->Unknown734) {
-        D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown110[1]);
+    if (cAppMan::TheAppMan->Unknown734) {
+        cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown110[1]);
     }
     Unknown140->unknownSlot29(0);
     if (Unknown0EC) {
-        Unknown0EC->func_002758C0(Unknown140, static_cast<cFE3DWidget*>(node));
+        Unknown0EC->onSelectionChange(Unknown140, static_cast<cFE3DWidget*>(node));
     }
     cFE3DThing* thing = Unknown14C;
     Unknown140 = static_cast<cFE3DWidget*>(node);
@@ -392,7 +392,7 @@ void cFE3DMenu::unknownSlot41()
         thing->unknownSlot7();
         thing->unknownSlot3(1);
     }
-    func_0026D8C8();
+    placeArrows();
     Unknown140->unknownSlot29(1);
 }
 #endif
@@ -403,22 +403,22 @@ void cFE3DMenu::unknownSlot42()
 {
     cListNode* node;
     if (Unknown13C) {
-        node = func_0026E538(Unknown140);
+        node = getNext(Unknown140);
     } else {
-        node = func_0026E5C8(Unknown140);
+        node = getPrev(Unknown140);
     }
     if (node == Unknown140) {
-        if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown110[0]);
+        if (cAppMan::TheAppMan->Unknown734) {
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown110[0]);
         }
         return;
     }
-    if (D_00337C58->Unknown734) {
-        D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown110[1]);
+    if (cAppMan::TheAppMan->Unknown734) {
+        cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown110[1]);
     }
     Unknown140->unknownSlot29(0);
     if (Unknown0EC) {
-        Unknown0EC->func_002758C0(Unknown140, static_cast<cFE3DWidget*>(node));
+        Unknown0EC->onSelectionChange(Unknown140, static_cast<cFE3DWidget*>(node));
     }
     cFE3DThing* thing = Unknown148;
     Unknown140 = static_cast<cFE3DWidget*>(node);
@@ -426,7 +426,7 @@ void cFE3DMenu::unknownSlot42()
         thing->unknownSlot7();
         thing->unknownSlot3(1);
     }
-    func_0026D8C8();
+    placeArrows();
     Unknown140->unknownSlot29(1);
 }
 #endif
@@ -483,9 +483,9 @@ INCLUDE_ASM("fe/fe3dmenu", unknownSlot11__9cFE3DMenu);
 void cFE3DMenu::unknownSlot11()
 {
     if (Unknown14) {
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-        int layer = graphics->func_001E9448();
-        graphics->func_001E9458(layer + Unknown70);
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        int layer = graphics->GetDrawLayer();
+        graphics->SetDrawLayer(layer + Unknown70);
         cListFE3DRenderTextOp op;
         List.traverseFlat(&op);
         if (Unknown0A0) {
@@ -496,7 +496,7 @@ void cFE3DMenu::unknownSlot11()
                 Unknown14C->unknownSlot11();
             }
         }
-        graphics->func_001E9458(layer);
+        graphics->SetDrawLayer(layer);
     }
 }
 #endif
@@ -675,51 +675,51 @@ INCLUDE_ASM("fe/fe3dmenu", func_0026F6E0__9cFE3DMenui);
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F6E8__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F6F0__9cFE3DMenuf);
+INCLUDE_ASM("fe/fe3dmenu", setSpacing__9cFE3DMenuf);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F6F8__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", getSpacing__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F700__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", setWrap__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F708__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isWrap__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F710__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isCentredVertically__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F720__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isAlignedBottom__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F730__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isAlignedTop__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F740__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isCentred__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F750__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isCentredHorizontally__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F760__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isAlignedLeft__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F770__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isAlignedRight__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F780__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", setAlignment__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F788__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", getAlignment__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F790__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isVertical__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F7A0__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isHorizontal__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F7B0__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", setOrientation__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F7B8__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", getOrientation__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F7C0__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", renderArrowText__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F830__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", renderArrows__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F8A8__9cFE3DMenuP10cFE3DThing);
+INCLUDE_ASM("fe/fe3dmenu", setNextArrow__9cFE3DMenuP10cFE3DThing);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F8B0__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", getNextArrow__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F8B8__9cFE3DMenuP10cFE3DThing);
+INCLUDE_ASM("fe/fe3dmenu", setPreviousArrow__9cFE3DMenuP10cFE3DThing);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F8C0__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", getPreviousArrow__9cFE3DMenu);
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F8C8__9cFE3DMenui);
 
@@ -727,19 +727,19 @@ INCLUDE_ASM("fe/fe3dmenu", func_0026F8D0__9cFE3DMenu);
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot43__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F958__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", getSelected__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F960__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", setFlipInput__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F968__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isFlipInput__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F970__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", getByIndex__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F990__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", getEntryByID__9cFE3DMenui);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F9B0__9cFE3DMenuic);
+INCLUDE_ASM("fe/fe3dmenu", setSound__9cFE3DMenuic);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F9C0__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", getSound__9cFE3DMenui);
 
 INCLUDE_ASM("fe/fe3dmenu", _$_9cFE3DMenu);
 

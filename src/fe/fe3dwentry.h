@@ -47,40 +47,68 @@ public:
     // Set up an entry with an icon and a line of text: the icon on the left (AE098) or on the right (AE230).
     void func_002AE098(int icon, int text);
     void func_002AE230(int icon, int text);
-    int func_002B3158();
-    int func_002B3168();
-    int func_002B3178();
-    int func_002B3188();
-    int func_002B3198();
-    int func_002B31A8();
-    int func_002B31B8();
-    void func_002B31C8(int value);
-    int func_002B31D0();
-    void func_002B31D8(const t4Vector& value);
-    t4Vector func_002B31E8();
-    int func_002B31F8();
-    int func_002B3208();
-    int func_002B3218();
-    int func_002B3228();
-    int func_002B3238();
-    int func_002B3248();
-    int func_002B3258();
-    void func_002B3268(int value);
-    int func_002B3270();
-    void func_002B3278(const t4Vector& value);
-    t4Vector func_002B3288();
-    void func_002B3298(float value);
-    float func_002B32A0();
-    void func_002B32A8(cFE3DWidget* value)
+    // Descriptive name: Whether the second widget is centred between top and bottom.
+    int isWidgetCentredVertically();
+    // Descriptive name: Whether the second widget is aligned at the bottom.
+    int isWidgetAlignedBottom();
+    // Descriptive name: Whether the second widget is aligned at the top.
+    int isWidgetAlignedTop();
+    // Descriptive name: Whether the second widget is centred in both directions.
+    int isWidgetCentred();
+    // Descriptive name: Whether the second widget is centred between left and right.
+    int isWidgetCentredHorizontally();
+    // Descriptive name: Whether the second widget is aligned at the left.
+    int isWidgetAlignedLeft();
+    // Descriptive name: Whether the second widget is aligned at the right.
+    int isWidgetAlignedRight();
+    // Descriptive name: Stores the second widget's alignment flags.
+    void setWidgetAlignment(int value);
+    // Descriptive name: Returns the second widget's alignment flags.
+    int getWidgetAlignment();
+    // Descriptive name: Stores the size of the box that the second widget is aligned in.
+    void setWidgetBox(const t4Vector& value);
+    // Descriptive name: Returns the size of the box that the second widget is aligned in.
+    t4Vector getWidgetBox();
+    // Descriptive name: Whether the first widget is centred between top and bottom.
+    int isEntryCentredVertically();
+    // Descriptive name: Whether the first widget is aligned at the bottom.
+    int isEntryAlignedBottom();
+    // Descriptive name: Whether the first widget is aligned at the top.
+    int isEntryAlignedTop();
+    // Descriptive name: Whether the first widget is centred in both directions.
+    int isEntryCentred();
+    // Descriptive name: Whether the first widget is centred between left and right.
+    int isEntryCentredHorizontally();
+    // Descriptive name: Whether the first widget is aligned at the left.
+    int isEntryAlignedLeft();
+    // Descriptive name: Whether the first widget is aligned at the right.
+    int isEntryAlignedRight();
+    // Descriptive name: Stores the first widget's alignment flags.
+    void setEntryAlignment(int value);
+    // Descriptive name: Returns the first widget's alignment flags.
+    int getEntryAlignment();
+    // Descriptive name: Stores the size of the box that the first widget is aligned in.
+    void setEntryBox(const t4Vector& value);
+    // Descriptive name: Returns the size of the box that the first widget is aligned in.
+    t4Vector getEntryBox();
+    // Descriptive name: Stores the space between the two widgets.
+    void setSpacing(float value);
+    // Descriptive name: Returns the space between the two widgets.
+    float getSpacing();
+    // Descriptive name: Deletes the pair's old second widget and stores the new one.
+    void setWidget(cFE3DWidget* value)
     {
         if (Unknown114) {
             delete Unknown114;
         }
         Unknown114 = value;
     }
-    cFE3DWidget* func_002B32F8();
-    cFE3DWidget* func_002B3350();
-    void func_002B3300(cFE3DWidget* value)
+    // Descriptive name: Returns the pair's second widget.
+    cFE3DWidget* getWidget();
+    // Descriptive name: Returns the pair's first widget.
+    cFE3DWidget* getEntry();
+    // Descriptive name: Deletes the pair's old first widget and stores the new one.
+    void setEntry(cFE3DWidget* value)
     {
         if (Unknown110) {
             delete Unknown110;

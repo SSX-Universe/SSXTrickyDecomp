@@ -22,23 +22,24 @@ public:
     // Descriptive name. In line in the rider's constructor (__8cBoarder), which stores through a pointer to this
     // object kept in a register: a direct store to the rider's member doesn't give that.
     void setRider(cBoarder* rider) { Unknown60 = rider; }
-    // Descriptive name: a copy, as cBxCamera::func_00174010 has in line.
+    // Descriptive name: a copy, as cBxCamera::updateTargets has in line.
     t3Vector getUnknown10() const { return asVector3(Unknown10); }
     // In line in resolve__14cWipeOutMotion, which reaches the two through a pointer to this object, and the members
     // after them directly.
     float getUnknown08() const { return Unknown08; }
     int getUnknown40() const { return Unknown40; }
-    void func_00123AB8();
+    void reset();
     void func_00123B10();
-    void func_00123EC8();
-    void func_00123F00();
-    void func_00123F08(cBxReplayFrame* frame);
-    void func_00123F30(cBxReplayFrame* frame);
+    // Descriptive name: moves the prediction's times on by a frame.
+    void updateTimes();
+    void land();
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
 
     /* 0x08 */ float Unknown08; // the time until he lands; read by the audio (cBXAudio::GetCrowdTrickLevel)
     /* 0x10 */ t4Vector Unknown10; // where he lands
     /* 0x20 */ t4Vector Unknown20; // his velocity then; compared with where he faces
-    /* 0x30 */ t4Vector Unknown30; // a direction: the rider's normal is this, tipped up (func_0011DB00)
+    /* 0x30 */ t4Vector Unknown30; // a direction: the rider's normal is this, tipped up (getAirTurn)
     /* 0x40 */ int Unknown40;      // a type
     /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)
     /* 0x48 */ float Unknown48;
@@ -53,7 +54,7 @@ struct tRiderScoreEvent {
     tRiderScoreEvent() { Type = 0; }
     int getType() const { return Type; } // descriptive name; as a plain member the HUD's two tests of it are merged
     int getValue() const { return Value; } // descriptive name
-    // Descriptive names. In line in func_00157330, which computes the event's address as for a member's call.
+    // Descriptive names. In line in addHUDfx, which computes the event's address as for a member's call.
     float getProgress() const { return Time / Duration; }
     void set(int type, int value, int arg, float duration)
     {
@@ -114,52 +115,65 @@ class cAIUnknown5820 {
 public:
     cAIUnknown5820();
     ~cAIUnknown5820() {}
-    float func_00156DE0(int arg);
+    float evWipeout(int arg);
     void func_00155CC8();
-    int func_00156968(float seconds);
-    float func_001569B0(int rail, int arg2, int arg3);
-    void func_00157308(int type);
-    bool func_00157C18(const tTrickNameDef* a, const tTrickNameDef* b);
-    void func_00155D98();
-    float func_00155410();
-    int func_00155440();
-    int func_001554C0();
-    char* func_00155538(int* flag);
-    int func_00155588();
-    void func_00155A20();
-    void func_00156E80();
-    float func_00155AA8();
+    // Descriptive name: the bonus for a time in the air, 1000 points for each second from the fourth.
+    int getAirTimeBonus(float seconds);
+    float evLand(int rail, int arg2, int arg3);
+    void removeHUDfx(int type);
+    // Descriptive name: whether two tricks are the same for a lesson.
+    bool isSameTrick(const tTrickNameDef* a, const tTrickNameDef* b);
+    void evFrag();
+    float getCurTrickPower();
+    int getCurTrickPointsWithMult();
+    int getCurTrickPoints();
+    // Descriptive name: the name of the trick on show, if there is one, and whether it is a repeat.
+    char* getShownTrickName(int* flag);
+    // Descriptive name: grades the points of the trick being made from 0, the best, to 5.
+    int getTrickGrade();
+    void reset();
+    void update();
+    float evReset();
     void setUnknown24C(cBoarder* rider) { Unknown24C = rider; } // descriptive name
-    float func_00155B10(int points);
-    void func_00155BB8(float arg);
-    void func_00157980(cBxReplayFrame* frame);
-    void func_001579A8(cBxReplayFrame* frame);
-    void func_00155CD0(float arg);
+    float evAddPoints(int points);
+    // Descriptive name: shows the seconds a time icon gives and counts the icon.
+    void addTimeBonus(float arg);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
+    void evCollectMultiplier(float arg);
     void func_00155C60(int flag, float value);
-    void func_00155CA0(int value);
-    void func_00155DC8(float value);
-    void func_00155E00(int angle);
-    void func_00155E68(int angle);
-    void func_00155EE8(int type);
-    void func_00156050(int type);
-    void func_00156148(int type, float value);
-    float func_00156568(int type);
-    float func_00156618(int arg1, int rail, int arg3, int arg4);
+    // Descriptive name: shows how many laps are left when it is at least two.
+    void showLapsLeft(int value);
+    // Descriptive name: adds a speed to the sum and count the average speed comes from.
+    void addSpeed(float value);
+    void evSpin(int angle);
+    void evFlip(int angle);
+    void evGrabHold(int type);
+    // Descriptive name: picks the power a held grab earns each tick, by its animation.
+    void setGrabPower(int type);
+    void evReleaseGrab(int type, float value);
+    float evLateSpin(int type);
+    float evTakeoff(int arg1, int rail, int arg3, int arg4);
     void func_00156898();
-    int func_00156900(int points);
+    // Descriptive name: how many tricks in a row these points stand for.
+    int getComboCount(int points);
     // Descriptive name: the HUD's loops keep the address of the scoring state, as an inline accessor makes them do.
     const tRiderScoreEvent& getEvent(int index) const { return Events[index]; }
-    int func_001568B0(int count);
-    void func_00157008();
-    int func_00157198(int angle);
-    void func_00157088(const tTrickNameDef* trick, int arg);
-    int func_00157268(const tTrickNameDef* trick);
-    int func_00157490(tTrickNameDef* trick, int arg2, int type, int arg4);
+    // Descriptive name: the points for this many tricks in a row.
+    int getComboPoints(int count);
+    void resetCurTrick();
+    // Descriptive name: the angle rounded to the nearest half turn.
+    int roundToHalfTurn(int angle);
+    void addTrick(const tTrickNameDef* trick, int arg);
+    int addToHistory(const tTrickNameDef* trick);
+    int buildTrickName(tTrickNameDef* trick, int arg2, int type, int arg4);
     int func_00157C50();
-    const char* func_00157978();
-    void func_001579E0(const tTrickNameDef* trick);
-    void func_001571E0(int type);
-    void func_00157330(int type, int value, int arg, float duration);
+    // Descriptive name: the name of the last trick.
+    const char* getTrickName();
+    // Descriptive name: checks the trick against the lesson's, or against the rider's list of tricks to do.
+    void checkTrickGoals(const tTrickNameDef* trick);
+    void addGrab(int type);
+    void addHUDfx(int type, int value, int arg, float duration);
 
     /* 0x000 */ int StateSize;
     /* 0x004 */ int StateMarker;

@@ -16,7 +16,7 @@ INCLUDE_ASM("sound/banksys", __8cBankSysi14eSOUNDDEF_MODE);
 cBankSys::cBankSys(int MaxBanks, eSOUNDDEF_MODE audioMode)
     : cBankManager(MaxBanks, audioMode)
 {
-    D_00342C48 = this;
+    gBankSys = this;
     mBank = new ("mBank", 0) int[4];
     mPatch = new ("mPath", 0) int[4];
 }
@@ -32,7 +32,7 @@ cBankSys::~cBankSys()
     if (mPatch) {
         delete[] mPatch;
     }
-    D_00342C48 = 0;
+    gBankSys = 0;
 }
 #endif
 
@@ -40,10 +40,10 @@ INCLUDE_ASM("sound/banksys", Play2DCallback__8cBankSysP16cMonitorInstance);
 #ifdef SKIP_ASM
 int cBankSys::Play2DCallback(cMonitorInstance* Inst)
 {
-    D_00342C48->SFX_Begin(Inst->mData1, Inst->mData2);
-    D_00342C48->OPTS_VolControl(static_cast<float*>(Inst->mPtr));
-    D_00342C48->OPTS_Vol(Inst->mData3);
-    D_00342C48->SFX_End();
+    gBankSys->SFX_Begin(Inst->mData1, Inst->mData2);
+    gBankSys->OPTS_VolControl(static_cast<float*>(Inst->mPtr));
+    gBankSys->OPTS_Vol(Inst->mData3);
+    gBankSys->SFX_End();
     return 1;
 }
 #endif
@@ -142,13 +142,13 @@ INCLUDE_ASM("sound/banksys", func_0020D8E8__FPv);
 // Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
 void func_0020D8E8(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }
@@ -158,7 +158,7 @@ void func_0020D8E8(void* block)
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "sound/banksys.h"
 
-cBankSys* D_00342C48 = 0;
+cBankSys* gBankSys = 0;
 // Nothing refers to these: two curves of 128 entries.
 int D_00342C50[2][128] = {
     {

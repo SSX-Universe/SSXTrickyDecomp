@@ -7,20 +7,20 @@
 
 INCLUDE_ASM("snd/cmn/stagpat", SNDBANKI_findfreekey__Fv);
 #ifdef SKIP_ASM
-// Steps D_00351390 to a nonzero patch key that no playing channel has and returns it.
+// Steps freekey to a nonzero patch key that no playing channel has and returns it.
 int SNDBANKI_findfreekey()
 {
-    D_00351390++;
-    if (D_00351390 == 0) {
-        D_00351390++;
+    freekey++;
+    if (freekey == 0) {
+        freekey++;
     }
-    for (int i = 0; i < D_00350FB8.voicestotal; i++) {
-        CHANPUB* chan = &D_00350FB8.chan[i];
-        if (chan->status != 0 && chan->patchkey == D_00351390) {
+    for (int i = 0; i < sndgs.voicestotal; i++) {
+        CHANPUB* chan = &sndgs.chan[i];
+        if (chan->status != 0 && chan->patchkey == freekey) {
             return SNDBANKI_findfreekey();
         }
     }
-    return D_00351390;
+    return freekey;
 }
 #endif
 
@@ -49,7 +49,7 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
         SNDPLATFORM_getvoicerange(rendermode, &first, &end);
         int voice = SNDVOICEI_alloc(patch->numchan, patch->priority, &handle, first, end);
         if (voice >= 0) {
-            CHANPUB* chan = &D_00350FB8.chan[voice];
+            CHANPUB* chan = &sndgs.chan[voice];
             int pan = patch->pan;
             if (patch->randpan != 0) {
                 pan += randrange(patch->randpan);
@@ -136,7 +136,7 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
                 return handle;
             }
             for (i = 0; i < patch->numchan; i++) {
-                SNDVOICEI_free(D_00350FB8.chan[voice].voices[i]);
+                SNDVOICEI_free(sndgs.chan[voice].voices[i]);
             }
             handle = -9;
         }
@@ -203,7 +203,7 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int bhandle, int patnum, 
             if (count == 1) {
                 voice = SNDVOICEI_get(handles[0]);
                 if (voice >= 0) {
-                    chan = &D_00350FB8.chan[voice];
+                    chan = &sndgs.chan[voice];
                     chan->patchkey = 0;
                     chan->ismaster = 0;
                 }
@@ -211,7 +211,7 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int bhandle, int patnum, 
                 for (i = 0; i < count; i++) {
                     voice = SNDVOICEI_get(handles[i]);
                     if (voice >= 0) {
-                        chan = &D_00350FB8.chan[voice];
+                        chan = &sndgs.chan[voice];
                         chan->patchkey = patchkey;
                         chan->ismaster = 0;
                     }
@@ -229,4 +229,4 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int bhandle, int patnum, 
 #endif
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-unsigned char D_00351390 = 0;
+unsigned char freekey = 0;

@@ -4,10 +4,14 @@
 #include "main/memcard.h"
 
 // cPS2MemCard's libmc results (the SSX 3 decomp's descriptive names; no source names).
-extern int D_00345F4C; // gMcInfoType: the card type from the last sceMcGetInfo
-extern int D_00345F50; // gMcInfoFree: its free space
-extern int D_00345F54; // gLastMcSyncResult: the result of the last libmc call
-extern int D_00345F58; // gMcInfoFormat: its format flag
+// Descriptive name: SSX 3 (descriptive): gMcInfoType at 0x004A3938.
+extern int gMcInfoType; // gMcInfoType: the card type from the last sceMcGetInfo
+// Descriptive name: SSX 3 (descriptive): gMcInfoFree at 0x004A393C.
+extern int gMcInfoFree; // gMcInfoFree: its free space
+// Descriptive name: SSX 3 (descriptive): gLastMcSyncResult at 0x004A3940.
+extern int gLastMcSyncResult; // gLastMcSyncResult: the result of the last libmc call
+// Descriptive name: SSX 3 (descriptive): gMcInfoFormat at 0x004A3944.
+extern int gMcInfoFormat; // gMcInfoFormat: its format flag
 
 // A device's slot in cPS2MemCard. Size 0x14; no source name (the SSX 3 decomp's field names).
 struct tMemCardDevice {

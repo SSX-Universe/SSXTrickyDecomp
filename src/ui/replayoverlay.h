@@ -36,21 +36,31 @@ class cReplayControlOverlay : public cBackdropOverlay {
 public:
     cReplayControlOverlay();
     virtual ~cReplayControlOverlay();
-    virtual void func_001C0060();
-    virtual void func_001A88F8();
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0048(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
 
-    void func_001EC6E8();
-    void func_001EC728();
-    void func_001ECEA0(); // the panel's texts
+    // Descriptive name: Puts the replay panel at the resting place for its state.
+    void snapPanel();
+    // Descriptive name: Moves the replay panel a step towards the resting place for its state.
+    void slidePanel();
+    // Descriptive name: Draws the text of the replay's state.
+    void drawStateText(); // the panel's texts
     void func_001EDED0(int value);
     void func_001EE660();
     void func_001EE6E8();
-    void func_001ED490();
-    void func_001EDEF0();
+    // Descriptive name: Draws the marks on the replay timeline.
+    void drawTimelineMarks();
+    // Descriptive name: Draws the replay timeline.
+    void drawTimeline();
     void func_001EE720(); // the short list of the buttons, without the replay controls
-    void func_001EEE00(); // the full list of the buttons
+    // Descriptive name: Draws the help for the replay controls.
+    void drawHelp(); // the full list of the buttons
 
     // Declared in the reverse of the order retail keeps their copies in.
     void func_001F07F8() { Unknown49C = true; }
@@ -100,26 +110,37 @@ class cReplayOverlay : public cSaveOverlay {
 public:
     cReplayOverlay();
     virtual ~cReplayOverlay() {}
-    virtual cReplayOverlay* func_001C01E0() { return this; }
+    // Descriptive name: Returns the overlay itself if it's the replay overlay, else 0.
+    virtual cReplayOverlay* getReplayOverlay() { return this; }
     void func_001F0590(int value) { Unknown440 = value; }
     void func_001F0588() { func_001A8668(); }
-    void func_001F0580() { func_001A8658(); }
-    void func_001F0578() { func_001A8648(); }
-    virtual int func_001D3B00() { return func_001A8688(-1); }
+    void func_001F0580() { playBackSound(); }
+    void func_001F0578() { playMoveSound(); }
+    // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
+    virtual int getInput() { return getPressed(-1); }
     virtual void callbackWriteEnd();
     virtual void func_001D3AE0();
     virtual int callbackWriteUpdate(int remaining);
-    virtual void func_001D3AF8();
-    virtual void func_001A88F8();
-    virtual void func_001C0050(int arg);
-    virtual void func_001C0048(int arg);
-    virtual void func_001C0060();
+    // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
+    virtual void callbackWriteStart();
+    // Descriptive name: Updates the overlay each frame.
+    virtual void updateOverlay();
+    // Descriptive name: Sets the overlay up when it's shown for a player.
+    virtual void onShow(int arg);
+    // Descriptive name: Cleans up when the overlay is hidden for a player.
+    virtual void onHide(int arg);
+    // Descriptive name: Draws the overlay's back layer.
+    virtual void renderBack();
 
-    void func_001EF990(int state); // changes Unknown438 and does what goes with it
+    // Descriptive name: Sets the state of the replay overlay.
+    void setState(int state); // changes Unknown438 and does what goes with it
     void func_001EFDB0(int pad);
-    void func_001EFEF0();
-    void func_001F00C8();
-    void func_001F01E8();
+    // Descriptive name: Handles the input in the replay menu.
+    void updateMenu();
+    // Descriptive name: Handles the answer to the question whether to quit the replay.
+    void updateQuitMessage();
+    // Descriptive name: Draws the replay menu.
+    void drawReplayMenu();
 
     /* 0x438 */ int Unknown438; // 0 saving, 1 playing, 2 the menu, 4 asking whether to leave, 5 leaving
     /* 0x43C */ int Unknown43C; // the selected line of the menu

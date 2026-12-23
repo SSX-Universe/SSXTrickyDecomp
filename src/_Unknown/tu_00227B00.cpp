@@ -6,9 +6,9 @@ INCLUDE_ASM("_Unknown/tu_00227B00", findSpeechBank__Fi);
 // The library's request is the address of the sample's record. Nothing plays while a channel is being played out.
 int findSpeechBank(int request)
 {
-    if (D_00343708) {
+    if (gPlayingOutSpeech) {
         return -1;
     }
-    return D_00343700->func_00228AE8(reinterpret_cast<tSpeechSample*>(request));
+    return gpSpeechSys->SPEECH_FindBank(reinterpret_cast<tSpeechSample*>(request));
 }
 #endif

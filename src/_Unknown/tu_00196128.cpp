@@ -9,7 +9,7 @@
 int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
 
 // Adds src to the end of dest (a 16-bit strcat).
-void func_0017CE00(unsigned short* dest, const unsigned short* src);
+void appendText(unsigned short* dest, const unsigned short* src);
 extern unsigned short D_00337E58[];
 
 INCLUDE_ASM("_Unknown/tu_00196128", __14cUnknown195FF0);
@@ -18,15 +18,15 @@ INCLUDE_ASM("_Unknown/tu_00196128", __14cUnknown195FF0);
 #include "ui/overlaydefaults.h"
 cUnknown195FF0::cUnknown195FF0()
 {
-    func_00195EE8();
+    init();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_001957D8__14cUnknown195FF0ii);
+INCLUDE_ASM("_Unknown/tu_00196128", draw__14cUnknown195FF0ii);
 #ifdef SKIP_ASM
 // Draws the lines from Unknown1C on, up to count characters in all (-1: every one), with a blinking cursor after
 // each line if asked.
-void cUnknown195FF0::func_001957D8(int count, int cursor)
+void cUnknown195FF0::draw(int count, int cursor)
 {
     int drawn = 0;
     float y = Unknown08;
@@ -55,7 +55,7 @@ void cUnknown195FF0::func_001957D8(int count, int cursor)
                     drawn += n;
                 }
             }
-            D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown3C));
+            D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown3C));
             D_00337FE8.scaleAlpha(Unknown38);
             if (cursor) {
                 cUnknown19E388 text;
@@ -76,10 +76,10 @@ void cUnknown195FF0::func_001957D8(int count, int cursor)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_00195A48__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", draw__14cUnknown195FF0);
 #ifdef SKIP_ASM
 // Draws the lines from Unknown1C on through the font itself; one that starts with a tilde is drawn in red.
-void cUnknown195FF0::func_00195A48()
+void cUnknown195FF0::draw()
 {
     float y = Unknown08;
     for (int i = Unknown1C; i < 0x80 && Lines[i]; i++) {
@@ -96,14 +96,14 @@ void cUnknown195FF0::func_00195A48()
             bool marked = *line == '~';
             const unsigned short* text = marked ? line + 1 : line;
             if (Unknown6C) {
-                D_00337FE8.func_0014EEE8(Unknown5C);
+                D_00337FE8.setColour(Unknown5C);
                 Unknown00->text(x + 2.0f, y + 2.0f, text, Unknown18);
             }
             if (marked) {
                 Unknown4C = tARGB(1.0f, 0.0f, 0.0f, 1.0f);
-                D_00337FE8.func_0014EEE8(Unknown4C);
+                D_00337FE8.setColour(Unknown4C);
             } else {
-                D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown3C));
+                D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown3C));
             }
             Unknown00->text(x, y, text, Unknown18);
             if (i == Unknown1C) {
@@ -116,59 +116,59 @@ void cUnknown195FF0::func_00195A48()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_00195C88__14cUnknown195FF0ii);
+INCLUDE_ASM("_Unknown/tu_00196128", drawCentred__14cUnknown195FF0ii);
 #ifdef SKIP_ASM
 // Draws the text in the middle of its box.
-void cUnknown195FF0::func_00195C88(int count, int cursor)
+void cUnknown195FF0::drawCentred(int count, int cursor)
 {
-    if (func_001964A0()) {
+    if (getNumLines()) {
         float y = Unknown08;
         float x = Unknown04;
-        float height = Unknown14 * (func_001964A0() - 1) + Unknown00->MaxCharHeight;
+        float height = Unknown14 * (getNumLines() - 1) + Unknown00->MaxCharHeight;
         if (height < Unknown10) {
             Unknown08 += (Unknown10 - height) * 0.5f;
         }
-        float width = func_001964D8();
+        float width = getWidth();
         if (!Unknown20 && !Unknown24 && width < Unknown0C) {
             Unknown04 += (Unknown0C - width) * 0.5f;
         }
-        func_001957D8(count, cursor);
+        draw(count, cursor);
         Unknown08 = y;
         Unknown04 = x;
     } else {
-        func_001957D8(count, cursor);
+        draw(count, cursor);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_00195DE0__14cUnknown195FF0ii);
+INCLUDE_ASM("_Unknown/tu_00196128", drawVCentred__14cUnknown195FF0ii);
 #ifdef SKIP_ASM
 // Draws the text Unknown34 to the right, in the middle of its box from top to bottom.
-void cUnknown195FF0::func_00195DE0(int count, int cursor)
+void cUnknown195FF0::drawVCentred(int count, int cursor)
 {
-    if (func_001964A0()) {
+    if (getNumLines()) {
         float y = Unknown08;
         float x = Unknown04;
-        float height = Unknown14 * (func_001964A0() - 1) + Unknown00->MaxCharHeight;
+        float height = Unknown14 * (getNumLines() - 1) + Unknown00->MaxCharHeight;
         if (height < Unknown10) {
             Unknown08 += (Unknown10 - height) * 0.5f;
         }
         Unknown04 += Unknown34;
-        func_001957D8(count, cursor);
+        draw(count, cursor);
         Unknown08 = y;
         Unknown04 = x;
     } else {
         float x = Unknown04;
         Unknown04 += Unknown34;
-        func_001957D8(count, cursor);
+        draw(count, cursor);
         Unknown04 = x;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_00195EE8__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", init__14cUnknown195FF0);
 #ifdef SKIP_ASM
-void cUnknown195FF0::func_00195EE8()
+void cUnknown195FF0::init()
 {
     Unknown270[0] = 0;
     UnknownA70[0] = 0;
@@ -181,7 +181,7 @@ void cUnknown195FF0::func_00195EE8()
     Unknown08 = 0.0f;
     Unknown0C = 100.0f;
     Unknown10 = 100.0f;
-    func_001961E8(9.0f);
+    setLineHeight(9.0f);
     Unknown1C = 0;
     Unknown18 = 1.0f;
     Unknown38 = 1.0f;
@@ -193,10 +193,10 @@ void cUnknown195FF0::func_00195EE8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_00195FF0__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", clearText__14cUnknown195FF0);
 #ifdef SKIP_ASM
 // Empties the text.
-void cUnknown195FF0::func_00195FF0()
+void cUnknown195FF0::clearText()
 {
     Unknown270[0] = 0;
     UnknownA70[0] = 0;
@@ -206,20 +206,20 @@ void cUnknown195FF0::func_00195FF0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_00196028__14cUnknown195FF0P5cFont);
+INCLUDE_ASM("_Unknown/tu_00196128", setFont__14cUnknown195FF0P5cFont);
 #ifdef SKIP_ASM
 // Sets the font, with lines three units higher than its characters.
-void cUnknown195FF0::func_00196028(cFont* font)
+void cUnknown195FF0::setFont(cFont* font)
 {
     Unknown00 = font;
-    func_001961E8(font->MaxCharHeight + 3.0f);
-    func_00196218(0);
+    setLineHeight(font->MaxCharHeight + 3.0f);
+    wrapText(0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_00196070__14cUnknown195FF0ffff);
+INCLUDE_ASM("_Unknown/tu_00196128", setRect__14cUnknown195FF0ffff);
 #ifdef SKIP_ASM
-void cUnknown195FF0::func_00196070(float x, float y, float width, float height)
+void cUnknown195FF0::setRect(float x, float y, float width, float height)
 {
     Unknown04 = x;
     Unknown08 = y;
@@ -228,70 +228,70 @@ void cUnknown195FF0::func_00196070(float x, float y, float width, float height)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_00196088__14cUnknown195FF0PCUs);
+INCLUDE_ASM("_Unknown/tu_00196128", addText__14cUnknown195FF0PCUs);
 #ifdef SKIP_ASM
 // Adds to the text, after a space unless it ends with a backslash (which starts a new line).
-int cUnknown195FF0::func_00196088(const unsigned short* text)
+int cUnknown195FF0::addText(const unsigned short* text)
 {
     if (UnknownA70[0]) {
         if (UnknownA70[func_0017CC48(UnknownA70) - 1] != '\\') {
-            func_0017CE00(UnknownA70, D_00337E58);
+            appendText(UnknownA70, D_00337E58);
         }
-        func_0017CE00(UnknownA70, text);
+        appendText(UnknownA70, text);
     } else {
-        func_0017CC80(UnknownA70, text);
+        copyText(UnknownA70, text);
     }
     Unknown1C = 0;
-    return func_00196218(0);
+    return wrapText(0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_00196128__14cUnknown195FF0PCc);
+INCLUDE_ASM("_Unknown/tu_00196128", addText__14cUnknown195FF0PCc);
 #ifdef SKIP_ASM
 // Sets the text from a string of bytes; the copy has no room for the terminator.
-int cUnknown195FF0::func_00196128(const char* text)
+int cUnknown195FF0::addText(const char* text)
 {
     int length = func_002FD260(text);
     if (length <= 0) {
-        return func_00196218(0);
+        return wrapText(0);
     }
     unsigned short* wide = new ("temp", 0x10) unsigned short[length];
     func_0017CCB8(wide, text);
-    int result = func_00196088(wide);
+    int result = addText(wide);
     delete[] wide;
     return result;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_001961E8__14cUnknown195FF0f);
+INCLUDE_ASM("_Unknown/tu_00196128", setLineHeight__14cUnknown195FF0f);
 #ifdef SKIP_ASM
 // Sets the height of a line.
-void cUnknown195FF0::func_001961E8(float value)
+void cUnknown195FF0::setLineHeight(float value)
 {
     Unknown14 = value;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_001961F0__14cUnknown195FF0ff);
+INCLUDE_ASM("_Unknown/tu_00196128", setScale__14cUnknown195FF0ff);
 #ifdef SKIP_ASM
 // Sets the text's scale, and the height of a line as a part of the font's.
-void cUnknown195FF0::func_001961F0(float scale, float height)
+void cUnknown195FF0::setScale(float scale, float height)
 {
     Unknown18 = scale;
-    func_001961E8((Unknown00->MaxCharHeight + 3.0f) * height);
+    setLineHeight((Unknown00->MaxCharHeight + 3.0f) * height);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_00196218__14cUnknown195FF0i);
+INCLUDE_ASM("_Unknown/tu_00196128", wrapText__14cUnknown195FF0i);
 #ifdef SKIP_ASM
 // Splits the text into lines that fit the box and gives how many there are.
-int cUnknown195FF0::func_00196218(int value)
+int cUnknown195FF0::wrapText(int value)
 {
     Unknown1C = 0;
     for (int j = 0; j < 0x80; j++) {
         Lines[j] = 0;
     }
-    func_0017CC80(Unknown270, UnknownA70);
+    copyText(Unknown270, UnknownA70);
     if (Unknown270[0]) {
         unsigned short* p = Unknown270;
         unsigned short* start = p;
@@ -343,13 +343,13 @@ int cUnknown195FF0::func_00196218(int value)
             }
         }
     }
-    return func_001964A0();
+    return getNumLines();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_001964A0__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", getNumLines__14cUnknown195FF0);
 #ifdef SKIP_ASM
-int cUnknown195FF0::func_001964A0()
+int cUnknown195FF0::getNumLines()
 {
     int i;
     for (i = 0; i < 0x80 && Lines[i]; i++) {
@@ -358,10 +358,10 @@ int cUnknown195FF0::func_001964A0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_001964D8__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", getWidth__14cUnknown195FF0);
 #ifdef SKIP_ASM
 // The width of the longest line.
-int cUnknown195FF0::func_001964D8()
+int cUnknown195FF0::getWidth()
 {
     int longest = 0;
     for (int i = 0; i < 0x80 && Lines[i]; i++) {
@@ -373,12 +373,12 @@ int cUnknown195FF0::func_001964D8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_00196530__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", getHeight__14cUnknown195FF0);
 #ifdef SKIP_ASM
 // The height of all the lines.
-int cUnknown195FF0::func_00196530()
+int cUnknown195FF0::getHeight()
 {
-    int lines = func_001964A0();
+    int lines = getNumLines();
     if (lines) {
         int height = Unknown14 * (lines - 1);
         return height + Unknown00->MaxCharHeight * Unknown18;
@@ -387,10 +387,10 @@ int cUnknown195FF0::func_00196530()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00196128", func_001965B8__14cUnknown195FF0);
+INCLUDE_ASM("_Unknown/tu_00196128", scrollUp__14cUnknown195FF0);
 #ifdef SKIP_ASM
 // Drops the first line.
-void cUnknown195FF0::func_001965B8()
+void cUnknown195FF0::scrollUp()
 {
     for (int i = 1; i < 0x80; i++) {
         Lines[i - 1] = Lines[i];
@@ -402,7 +402,7 @@ INCLUDE_ASM("_Unknown/tu_00196128", _GLOBAL_$I$__14cUnknown195FF0);
 
 INCLUDE_ASM("_Unknown/tu_00196128", func_00196690__14cUnknown337FE8RC5tARGB);
 #ifdef SKIP_ASM
-// The same code as func_0014EEE8.
+// The same code as setColour.
 void cUnknown337FE8::func_00196690(const tARGB& colour)
 {
     func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
@@ -414,13 +414,13 @@ INCLUDE_ASM("_Unknown/tu_00196128", func_001966A8__FPv);
 // The same code as operator delete.
 void func_001966A8(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = (int)block - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

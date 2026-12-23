@@ -23,10 +23,13 @@ public:
     virtual int unknownSlot4();
     virtual int unknownSlot5();
 
-    void func_002BA240(int stream);
+    // Descriptive name: Throws away what a stream still holds.
+    void drainStream(int stream);
     void func_002BA290(tMpeg* mpeg, unsigned char* picture);
-    int func_002BA438(tMpeg* mpeg, void* data);
-    void func_002BA998();
+    // Descriptive name: Gives the decoder the next chunk of the stream.
+    int supplyData(tMpeg* mpeg, void* data);
+    // Descriptive name: Destroys the streams and the decoder and frees the buffers.
+    void shutDown();
 
     /* 0x04 */ int Unknown04; // the display mode to go back to
     /* 0x08 */ int Unknown08; // the player pressed a button to skip the film
@@ -52,14 +55,15 @@ public:
     /* 0xBC */ char* UnknownBC; // the same without the cache
 };
 
-int func_002BA408(tMpeg* mpeg, void* data, void* player);
+// Descriptive name: Passes the MPEG library's request for data on to the player.
+int supplyDataCallback(tMpeg* mpeg, void* data, void* player);
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002B9FD8__Fv);
+INCLUDE_ASM("_Unknown/tu_002B9FD8", createVideoPlayer__Fv);
 #ifdef SKIP_ASM
-cVideoPlayer* func_002B9FD8()
+cVideoPlayer* createVideoPlayer()
 {
-    return new ("PS2VideoPlayer", D_003BB978) cPS2VideoPlayer();
+    return new ("PS2VideoPlayer", mb_default) cPS2VideoPlayer();
 }
 #endif
 
@@ -67,7 +71,7 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", __15cPS2VideoPlayer);
 #ifdef SKIP_ASM
 cPS2VideoPlayer::cPS2VideoPlayer()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     graphics->FilterEnabled = false;
     Unknown04 = graphics->GetDisplayMode();
@@ -85,7 +89,7 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", _$_15cPS2VideoPlayer);
 cPS2VideoPlayer::~cPS2VideoPlayer()
 {
     REAL__MEM_free(Unknown20);
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetScreenClearColour(tRGB(0.0f, 0.0f, 0.0f));
     graphics->FilterEnabled = true;
     graphics->SetDisplayMode(Unknown04);
@@ -93,10 +97,10 @@ cPS2VideoPlayer::~cPS2VideoPlayer()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA240__15cPS2VideoPlayeri);
+INCLUDE_ASM("_Unknown/tu_002B9FD8", drainStream__15cPS2VideoPlayeri);
 #ifdef SKIP_ASM
 // Throws away what a stream has buffered.
-void cPS2VideoPlayer::func_002BA240(int stream)
+void cPS2VideoPlayer::drainStream(int stream)
 {
     unsigned char* chunk = STREAM_get(stream);
     while (chunk) {
@@ -112,7 +116,7 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA290__15cPS2VideoPlayerP5tMpegPUc);
 // Draws a decoded picture in columns of 16 pixels, leaving out the fourth byte of each pixel.
 void cPS2VideoPlayer::func_002BA290(tMpeg* mpeg, unsigned char* picture)
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int width = mpeg->Width;
     int height = mpeg->Height;
     int pictureWidth = width;
@@ -150,19 +154,19 @@ void cPS2VideoPlayer::func_002BA290(tMpeg* mpeg, unsigned char* picture)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA408__FP5tMpegPvT1);
+INCLUDE_ASM("_Unknown/tu_002B9FD8", supplyDataCallback__FP5tMpegPvT1);
 #ifdef SKIP_ASM
 // The MPEG library asks for more data through this.
-int func_002BA408(tMpeg* mpeg, void* data, void* player)
+int supplyDataCallback(tMpeg* mpeg, void* data, void* player)
 {
-    return static_cast<cPS2VideoPlayer*>(player)->func_002BA438(mpeg, data);
+    return static_cast<cPS2VideoPlayer*>(player)->supplyData(mpeg, data);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA438__15cPS2VideoPlayerP5tMpegPv);
+INCLUDE_ASM("_Unknown/tu_002B9FD8", supplyData__15cPS2VideoPlayerP5tMpegPv);
 #ifdef SKIP_ASM
 // Hands the next chunk of the film to the MPEG library, or its end code once the stream is over.
-int cPS2VideoPlayer::func_002BA438(tMpeg* mpeg, void* data)
+int cPS2VideoPlayer::supplyData(tMpeg* mpeg, void* data)
 {
     unsigned char* chunk;
     while ((chunk = STREAM_get(Unknown38)) == 0 && !STREAM_isendofstream(Unknown38)) {
@@ -214,13 +218,13 @@ void cPS2VideoPlayer::unknownSlot1(const char* name, int value)
     Unknown3C = STREAM_queuefile(Unknown38, name, 0, 0);
     func_002E9E70();
     sceMpegCreate(&Unknown68, Unknown28, 0x168800);
-    func_002EA370(&Unknown68, 1, func_002BA408, this);
+    func_002EA370(&Unknown68, 1, supplyDataCallback, this);
     while (STREAM_gettable(Unknown38) < 0x64000 && STREAM_state(Unknown38) == 1) {
         SYNCTASK_run(0);
     }
     SNDplaysetdef(&Unknown40);
     int size = SNDSTRM_overheadtap(1, 30);
-    Unknown30 = REAL__MEM_alloc("audiobuff", size, D_003BB978);
+    Unknown30 = REAL__MEM_alloc("audiobuff", size, mb_default);
     UnknownB0 = SNDSTRM_createtap(Unknown34, &Unknown40, 1, 30, Unknown30, size);
     if (!STREAM_gettable(Unknown34)) {
         UnknownB4 = -1;
@@ -254,31 +258,31 @@ void cPS2VideoPlayer::unknownSlot3(int value)
                 if (Unknown58.state == 3) {
                     Unknown10 = 1;
                 } else if (UnknownB4 < 0) {
-                    func_002BA240(Unknown34);
+                    drainStream(Unknown34);
                 }
             }
             if (Unknown10) {
-                func_002BA998();
+                shutDown();
             }
         }
         return;
     }
     sceMpegGetPicture(&Unknown68, Unknown24, 0x500);
     if (UnknownB4 < 0) {
-        func_002BA240(Unknown34);
+        drainStream(Unknown34);
     }
     func_002BA290(&Unknown68, Unknown24);
     while (*reinterpret_cast<volatile unsigned long*>(0x12001000) & 0x2000) { // GS_CSR's field bit
         SYNCTASK_run(0);
     }
-    D_00337C58->Unknown724->PageFlip(true);
+    cAppMan::TheAppMan->Unknown724->PageFlip(true);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA998__15cPS2VideoPlayer);
+INCLUDE_ASM("_Unknown/tu_002B9FD8", shutDown__15cPS2VideoPlayer);
 #ifdef SKIP_ASM
 // Frees everything the film used.
-void cPS2VideoPlayer::func_002BA998()
+void cPS2VideoPlayer::shutDown()
 {
     SNDSTRM_destroy(UnknownB0);
     STREAM_destroy(Unknown38);
@@ -297,16 +301,16 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", unknownSlot2__15cPS2VideoPlayer);
 void cPS2VideoPlayer::unknownSlot2()
 {
     int count = 0;
-    while (D_00337C58->Pads->GetInputs()) {
+    while (cAppMan::TheAppMan->Pads->GetInputs()) {
         if (Unknown0C) {
-            if (D_00337C58->Pads->GetPad(0)->Unknown2C == 13 || D_00337C58->Pads->GetPad(0)->Unknown2C == 100
-                || D_00337C58->Pads->GetPad(1)->Unknown2C == 13 || D_00337C58->Pads->GetPad(1)->Unknown2C == 100) {
+            if (cAppMan::TheAppMan->Pads->GetPad(0)->Unknown2C == 13 || cAppMan::TheAppMan->Pads->GetPad(0)->Unknown2C == 100
+                || cAppMan::TheAppMan->Pads->GetPad(1)->Unknown2C == 13 || cAppMan::TheAppMan->Pads->GetPad(1)->Unknown2C == 100) {
                 Unknown08 = 1;
             }
         }
         count++;
         if (count >= 10) {
-            D_00337C58->Pads->func_0017A658();
+            cAppMan::TheAppMan->Pads->func_0017A658();
             break;
         }
     }

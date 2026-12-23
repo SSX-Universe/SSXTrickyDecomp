@@ -7,40 +7,40 @@
 #include "_Unknown/tu_0016DF80.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016E518", func_0016E518__14cOfflineObjectPCci);
+INCLUDE_ASM("_Unknown/tu_0016E518", find__14cOfflineObjectPCci);
 #ifdef SKIP_ASM
-void* cOfflineObject::func_0016E518(const char* name, int kind)
+void* cOfflineObject::find(const char* name, int kind)
 {
-    void* data = func_0016E248(&D_00336688, name, kind);
+    void* data = findRecord(&D_00336688, name, kind);
     if (data) {
         return data;
     }
-    data = func_0016E248(&D_00336690, name, kind);
+    data = findRecord(&D_00336690, name, kind);
     if (data) {
         return data;
     }
-    return func_0016E248(&D_00336698, name, kind);
+    return findRecord(&D_00336698, name, kind);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016E518", func_0016E588__14cOfflineObjectPCcT1i);
+INCLUDE_ASM("_Unknown/tu_0016E518", findOfNode__14cOfflineObjectPCcT1i);
 #ifdef SKIP_ASM
-void* cOfflineObject::func_0016E588(const char* name, const char* suffix, int kind)
+void* cOfflineObject::findOfNode(const char* name, const char* suffix, int kind)
 {
-    void* data = func_0016E318(&D_00336688, name, suffix, kind);
+    void* data = findRecordOfNode(&D_00336688, name, suffix, kind);
     if (data) {
         return data;
     }
-    data = func_0016E318(&D_00336690, name, suffix, kind);
+    data = findRecordOfNode(&D_00336690, name, suffix, kind);
     if (data) {
         return data;
     }
-    data = func_0016E318(&D_00336698, name, suffix, kind);
+    data = findRecordOfNode(&D_00336698, name, suffix, kind);
     if (data) {
         return data;
     }
-    return func_0016E518(name, kind);
+    return find(name, kind);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0016E518", _GLOBAL_$I$func_0016E518__14cOfflineObjectPCci);
+INCLUDE_ASM("_Unknown/tu_0016E518", _GLOBAL_$I$find__14cOfflineObjectPCci);

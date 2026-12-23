@@ -15,13 +15,13 @@ int SNDMIDI_azimuth(int handle, int azimuth)
     if (index < 0) {
         return index;
     }
-    SNDSEQINSTANCE* seq = &D_003507F0.ssi[index];
+    SNDSEQINSTANCE* seq = &sndms.ssi[index];
     if (azimuth == seq->azimuth) {
         result = 0;
     } else if (seq->status == 3) {
         seq->azimuth = azimuth;
         for (int i = 0; i < 24; i++) {
-            SNDMIDIPARTIAL* partial = &D_003507F0.smp[i];
+            SNDMIDIPARTIAL* partial = &sndms.smp[i];
             if (partial->seqindex == index && partial->shandle >= 0) {
                 azimuth = seq->azimuth + (seq->smc[partial->channel].azimuth10 << 6);
                 SND3dpos(partial->shandle, static_cast<unsigned short>(azimuth), 0);

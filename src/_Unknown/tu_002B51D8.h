@@ -43,12 +43,14 @@ public:
     void func_002B6800(int value);
     void func_002B6808(cFE3DWidget* value);
     cFE3DWidget* func_002B6810();
-    void func_002B6818(int value)
+    // Descriptive name: Stores the list's style.
+    void setStyle(int value)
     {
         Unknown190 = value;
         Unknown13C = value == 4;
     }
-    int func_002B6830();
+    // Descriptive name: Returns the list's style.
+    int getStyle();
 
     /* 0x190 */ int Unknown190; // the kind of list, 1 to 4
     /* 0x194 */ cFE3DWidget* Unknown194;

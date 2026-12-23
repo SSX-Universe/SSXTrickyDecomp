@@ -498,9 +498,9 @@ extern char D_0031CAC0[];
 extern char D_0031D1D0[];
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", func_002575B8__14cUnknown346480);
+INCLUDE_ASM("_Unknown/tu_00256188", UploadProgramChainA__14cUnknown346480);
 #ifdef SKIP_ASM
-void cUnknown346480::func_002575B8()
+void cUnknown346480::UploadProgramChainA()
 {
     while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
     }
@@ -513,9 +513,9 @@ void cUnknown346480::func_002575B8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", func_00257630__14cUnknown346480);
+INCLUDE_ASM("_Unknown/tu_00256188", UploadProgramChainB__14cUnknown346480);
 #ifdef SKIP_ASM
-void cUnknown346480::func_00257630()
+void cUnknown346480::UploadProgramChainB()
 {
     while (*reinterpret_cast<volatile unsigned int*>(0x10008000) & 0x100) {
     }
@@ -528,10 +528,10 @@ void cUnknown346480::func_00257630()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", func_002576A8__14cUnknown346480PC8t4Matrix);
+INCLUDE_ASM("_Unknown/tu_00256188", LoadBasis__14cUnknown346480PC8t4Matrix);
 #ifdef SKIP_ASM
 // EA hand-written VU0 code (SSX 3 has the same function).
-void cUnknown346480::func_002576A8(const t4Matrix* basis)
+void cUnknown346480::LoadBasis(const t4Matrix* basis)
 {
     asm volatile("lqc2 $vf1, 0x0(%0)\n"
                  "lqc2 $vf2, 0x10(%0)\n"
@@ -562,9 +562,9 @@ void cUnknown346480::func_002576A8(const t4Matrix* basis)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", func_00257708__14cUnknown346480P8t4Vector);
+INCLUDE_ASM("_Unknown/tu_00256188", ReadResults__14cUnknown346480P8t4Vector);
 #ifdef SKIP_ASM
-void cUnknown346480::func_00257708(t4Vector* dest)
+void cUnknown346480::ReadResults(t4Vector* dest)
 {
     const t4Vector* src = reinterpret_cast<const t4Vector*>(0x11004200);
     for (int i = 9; i >= 0; i--) {
@@ -584,10 +584,10 @@ void cUnknown346480::func_00257708(t4Vector* dest)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", func_00257780__14cUnknown346480);
+INCLUDE_ASM("_Unknown/tu_00256188", GetVi1__14cUnknown346480);
 #ifdef SKIP_ASM
 // EA hand-written VU0 code: cfc2.i waits for the microprogram.
-int cUnknown346480::func_00257780()
+int cUnknown346480::GetVi1()
 {
     int vi1;
     asm volatile("cfc2.i %0, $vi1" : "=r"(vi1));
@@ -599,9 +599,9 @@ int cUnknown346480::func_00257780()
 cUnknown346480 D_00346480;
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$D$func_002575B8__14cUnknown346480);
+INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$D$UploadProgramChainA__14cUnknown346480);
 
-INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$I$func_002575B8__14cUnknown346480);
+INCLUDE_ASM("_Unknown/tu_00256188", _GLOBAL_$I$UploadProgramChainA__14cUnknown346480);
 
 INCLUDE_ASM("_Unknown/tu_00256188", _$_14cUnknown346480);
 #ifdef SKIP_ASM

@@ -84,14 +84,14 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
         cListNode* first;
         cListNode* last;
         if ((direction == 1 && !Unknown13C) || (direction == -1 && Unknown13C)) {
-            first = func_0026E538(Unknown198);
-            last = func_0026E538(Unknown19C);
+            first = getNext(Unknown198);
+            last = getNext(Unknown19C);
             if (last != Unknown19C) {
                 func_0026DF58(static_cast<cFE3DWidget*>(Unknown19C), static_cast<cFE3DWidget*>(last));
             }
         } else {
-            first = func_0026E5C8(Unknown198);
-            last = func_0026E5C8(Unknown19C);
+            first = getPrev(Unknown198);
+            last = getPrev(Unknown19C);
             if (first != Unknown198) {
                 func_0026DD60(static_cast<cFE3DWidget*>(Unknown198), static_cast<cFE3DWidget*>(first));
             }
@@ -107,7 +107,7 @@ void cFE3DWList::func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int 
     default:
         return;
     }
-    func_0026D8C8();
+    placeArrows();
 }
 #endif
 
@@ -146,9 +146,9 @@ void cFE3DWList::unknownSlot10(int value)
     if (Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
     switch (Unknown190) {
     case 1:
         break;
@@ -169,7 +169,7 @@ void cFE3DWList::unknownSlot10(int value)
         cListNode* node = Unknown198;
         for (int i = 0; i < Unknown1A0; i++) {
             static_cast<cFE3DThing*>(node)->unknownSlot10(value);
-            node = func_0026E538(node);
+            node = getNext(node);
         }
         if (Unknown0A0) {
             if (Unknown148) {
@@ -182,8 +182,8 @@ void cFE3DWList::unknownSlot10(int value)
         break;
     }
     default:
-        graphics->func_001E9458(saved);
-        graphics->func_001E9458(saved + Unknown70);
+        graphics->SetDrawLayer(saved);
+        graphics->SetDrawLayer(saved + Unknown70);
         break;
     }
     if (Unknown0A0) {
@@ -191,7 +191,7 @@ void cFE3DWList::unknownSlot10(int value)
             Unknown194->unknownSlot10(value);
         }
     }
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
@@ -202,9 +202,9 @@ void cFE3DWList::unknownSlot11()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
     if (Unknown190 == 2) {
         if (Unknown140) {
             Unknown140->unknownSlot11();
@@ -221,7 +221,7 @@ void cFE3DWList::unknownSlot11()
         cListNode* node = Unknown198;
         for (int i = 0; i < Unknown1A0; i++) {
             static_cast<cFE3DThing*>(node)->unknownSlot11();
-            node = func_0026E538(node);
+            node = getNext(node);
         }
         if (Unknown0A0) {
             if (Unknown148) {
@@ -232,7 +232,7 @@ void cFE3DWList::unknownSlot11()
             }
         }
     } else {
-        graphics->func_001E9458(saved);
+        graphics->SetDrawLayer(saved);
         cFE3DMenu::unknownSlot11();
     }
     if (Unknown0A0) {
@@ -240,7 +240,7 @@ void cFE3DWList::unknownSlot11()
             Unknown194->unknownSlot11();
         }
     }
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
@@ -297,14 +297,14 @@ void cFE3DWList::unknownSlot39()
             node->removeFromList();
             List.addToEnd(node);
         }
-        func_0026D8C8();
+        placeArrows();
         break;
     }
     case 2: {
         cFE3DWidget* widget = Unknown140;
         cFE3DMenu::unknownSlot39();
         if (widget) {
-            unknownSlot43(widget->func_002ABEC0());
+            unknownSlot43(widget->getIndex());
         }
         break;
     }
@@ -405,7 +405,7 @@ void cFE3DWList::unknownSlot37(t4Vector* out)
             } else {
                 i--;
             }
-            node = func_0026E538(node);
+            node = getNext(node);
             if (node == Unknown198) {
                 break;
             }
@@ -538,11 +538,11 @@ cFE3DWidget* cFE3DWList::func_002B6810()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6818__10cFE3DWListi);
+INCLUDE_ASM("_Unknown/tu_002B51D8", setStyle__10cFE3DWListi);
 
-INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6830__10cFE3DWList);
+INCLUDE_ASM("_Unknown/tu_002B51D8", getStyle__10cFE3DWList);
 #ifdef SKIP_ASM
-int cFE3DWList::func_002B6830()
+int cFE3DWList::getStyle()
 {
     return Unknown190;
 }

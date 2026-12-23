@@ -28,16 +28,23 @@ struct tMemCardIconSys {
     /* 0x184 */ char DeleteIcon[0x40];
     /* 0x1C4 */ char Unknown1C4[0x200];
 };
-extern tMemCardIconSys D_00346010;
-extern char* D_00345F40[3]; // the icon file names: list, copy and delete
-extern int D_00345F60[4][4]; // the icon's background colours
-extern float D_00345FA0[3][4]; // light directions
-extern float D_00345FD0[3][4]; // light colours
-extern float D_00346000[4]; // ambient light
+// Descriptive name: SSX 3 (descriptive): gMemCardIconSys at 0x005376F8.
+extern tMemCardIconSys gMemCardIconSys;
+// Descriptive name: SSX 3 (descriptive): kMemCardIconFiles at 0x004459F0.
+extern char* kMemCardIconFiles[3]; // the icon file names: list, copy and delete
+// Descriptive name: SSX 3 (descriptive): kMemCardIconBgColour at 0x00445A00.
+extern int kMemCardIconBgColour[4][4]; // the icon's background colours
+// Descriptive name: SSX 3 (descriptive): kMemCardIconLightDir at 0x00445A40.
+extern float kMemCardIconLightDir[3][4]; // light directions
+// Descriptive name: SSX 3 (descriptive): kMemCardIconLightColour at 0x00445A70.
+extern float kMemCardIconLightColour[3][4]; // light colours
+// Descriptive name: SSX 3 (descriptive): kMemCardIconAmbient at 0x00445AA0.
+extern float kMemCardIconAmbient[4]; // ambient light
 
-char* func_0017CCF8(char* dest, const unsigned short* src);
+char* narrowText(char* dest, const unsigned short* src);
 
-extern const int D_003A49E0[]; // the icon files' sizes
+// Descriptive name: SSX 3 (descriptive): kSaveFileSizes at 0x00487450.
+extern const int kSaveFileSizes[]; // the icon files' sizes
 
 INCLUDE_ASM("util/bxps2memcard", __11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -64,9 +71,9 @@ void cPS2MemCard::Init()
 {
     Unknown0C = 0x16;
     Device = 0;
-    D_00345F4C = 0;
-    D_00345F50 = 0;
-    D_00345F54 = 0;
+    gMcInfoType = 0;
+    gMcInfoFree = 0;
+    gLastMcSyncResult = 0;
     State = 0;
     Unknown3C = false;
     Unknown4C = 0;
@@ -117,8 +124,8 @@ INCLUDE_ASM("util/bxps2memcard", StartGetSaveDir__11cPS2MemCard);
 void cPS2MemCard::StartGetSaveDir()
 {
     MEM_fill(DirEntries, 0, 0x100);
-    D_00345F54 = func_002F1D88(Device, 0, DirName, 0, 4, DirEntries);
-    if (D_00345F54 < 0) {
+    gLastMcSyncResult = func_002F1D88(Device, 0, DirName, 0, 4, DirEntries);
+    if (gLastMcSyncResult < 0) {
         SetState(1);
     } else {
         SetState(6);
@@ -155,8 +162,8 @@ void cPS2MemCard::StartDeleteLookup()
 {
     libc__strcpy_newlib_(FileName, Files[DeleteSlot].Name);
     sprintf(FilePath, "/%s/%s", FileName, FileName);
-    D_00345F54 = func_002F1D88(Device, 0, FilePath, 0, 1, Unknown380);
-    if (D_00345F54 < 0) {
+    gLastMcSyncResult = func_002F1D88(Device, 0, FilePath, 0, 1, Unknown380);
+    if (gLastMcSyncResult < 0) {
         SetState(1);
     } else {
         SetState(0x23);
@@ -176,8 +183,8 @@ INCLUDE_ASM("util/bxps2memcard", StartFormat__11cPS2MemCard);
 #ifdef SKIP_ASM
 void cPS2MemCard::StartFormat()
 {
-    D_00345F54 = func_002F20B8(Device, 0);
-    if (D_00345F54 < 0) {
+    gLastMcSyncResult = func_002F20B8(Device, 0);
+    if (gLastMcSyncResult < 0) {
         SetState(1);
     } else {
         SetState(0x12);
@@ -383,14 +390,14 @@ void cPS2MemCard::SetState(int state)
     State = state;
     switch (state) {
     case 1: {
-        Devices[Device].Result = D_00345F54;
+        Devices[Device].Result = gLastMcSyncResult;
         if (LoadBuffer) {
             REAL__MEM_free(LoadBuffer);
             LoadBuffer = 0;
         }
         if (Unknown18 >= 0) {
             int result = func_002F1598(Unknown18);
-            D_00345F54 = result;
+            gLastMcSyncResult = result;
             if (result >= 0) {
                 SetState(2);
             }
@@ -407,7 +414,7 @@ void cPS2MemCard::SetState(int state)
     case 36: {
         WriteFailed = 0;
         int result = func_002F1560(Device, 0, FilePath);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             SetState(1);
         }
@@ -417,7 +424,7 @@ void cPS2MemCard::SetState(int state)
         char* path = IconPath;
         sprintf(path, "%s/%s", FilePath, "icon.sys");
         int result = func_002F1428(Device, 0, path, 0x203);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         Unknown18 = -1;
         if (result < 0) {
             SetState(1);
@@ -426,24 +433,24 @@ void cPS2MemCard::SetState(int state)
     }
     case 38: {
         char* title = TitleString;
-        MEM_fill(&D_00346010, 0, 0x3C4);
-        strcpy(D_00346010.Head, "PS2D");
-        AsciiToShiftJIS(this, D_00346010.Title, title);
+        MEM_fill(&gMemCardIconSys, 0, 0x3C4);
+        strcpy(gMemCardIconSys.Head, "PS2D");
+        AsciiToShiftJIS(this, gMemCardIconSys.Title, title);
         if (Unknown0C > 0) {
-            D_00346010.LineFeed = Unknown0C;
+            gMemCardIconSys.LineFeed = Unknown0C;
         } else {
-            D_00346010.LineFeed = func_002FD260(title) * 2;
+            gMemCardIconSys.LineFeed = func_002FD260(title) * 2;
         }
-        D_00346010.Transparency = 0x60;
-        MEM_copy(D_00346010.Background, D_00345F60, 0x40);
-        MEM_copy(D_00346010.LightDirection, D_00345FA0, 0x30);
-        MEM_copy(D_00346010.LightColor, D_00345FD0, 0x30);
-        MEM_copy(D_00346010.Ambient, D_00346000, 0x10);
-        libc__strcpy_newlib_(D_00346010.ListIcon, D_00345F40[0]);
-        libc__strcpy_newlib_(D_00346010.CopyIcon, D_00345F40[1]);
-        libc__strcpy_newlib_(D_00346010.DeleteIcon, D_00345F40[2]);
-        int result = func_002F18D8(Unknown18, &D_00346010, 0x3C4);
-        D_00345F54 = result;
+        gMemCardIconSys.Transparency = 0x60;
+        MEM_copy(gMemCardIconSys.Background, kMemCardIconBgColour, 0x40);
+        MEM_copy(gMemCardIconSys.LightDirection, kMemCardIconLightDir, 0x30);
+        MEM_copy(gMemCardIconSys.LightColor, kMemCardIconLightColour, 0x30);
+        MEM_copy(gMemCardIconSys.Ambient, kMemCardIconAmbient, 0x10);
+        libc__strcpy_newlib_(gMemCardIconSys.ListIcon, kMemCardIconFiles[0]);
+        libc__strcpy_newlib_(gMemCardIconSys.CopyIcon, kMemCardIconFiles[1]);
+        libc__strcpy_newlib_(gMemCardIconSys.DeleteIcon, kMemCardIconFiles[2]);
+        int result = func_002F18D8(Unknown18, &gMemCardIconSys, 0x3C4);
+        gLastMcSyncResult = result;
         if (result < 0) {
             SetState(1);
         }
@@ -451,7 +458,7 @@ void cPS2MemCard::SetState(int state)
     }
     case 39: {
         int result = func_002F1598(Unknown18);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             Unknown18 = -1;
             SetState(1);
@@ -469,7 +476,7 @@ void cPS2MemCard::SetState(int state)
             LoadBuffer = 0;
         }
         int icon = State == 44 ? 1 : (State == 48 ? 2 : 0);
-        sprintf(path, "%s/%s", mSourceIconPath, D_00345F40[icon]);
+        sprintf(path, "%s/%s", mSourceIconPath, kMemCardIconFiles[icon]);
         Unknown38 = ASYNCFILE_load(path, 0x10);
         break;
     }
@@ -478,9 +485,9 @@ void cPS2MemCard::SetState(int state)
     case 49: {
         int icon = State == 45 ? 1 : (State == 49 ? 2 : 0);
         char* path = IconPath;
-        sprintf(path, "/%s/%s", FileName, D_00345F40[icon]);
+        sprintf(path, "/%s/%s", FileName, kMemCardIconFiles[icon]);
         int result = func_002F1428(Device, 0, path, 0x203);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             Unknown18 = -1;
             SetState(1);
@@ -493,7 +500,7 @@ void cPS2MemCard::SetState(int state)
     case 46:
     case 50: {
         int result = func_002F18D8(Unknown18, LoadBuffer, Unknown34);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             SetState(1);
         }
@@ -507,7 +514,7 @@ void cPS2MemCard::SetState(int state)
             LoadBuffer = 0;
         }
         int result = func_002F1598(Unknown18);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             Unknown18 = -1;
             SetState(1);
@@ -518,7 +525,7 @@ void cPS2MemCard::SetState(int state)
     }
     case 22: {
         int result = func_002F1428(Device, 0, FilePath, 0x203);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             Unknown18 = -1;
             SetState(1);
@@ -528,10 +535,10 @@ void cPS2MemCard::SetState(int state)
         break;
     }
     case 23: {
-        D_00345F54 = func_002F18D8(Unknown18, TransferData, TransferSize);
+        gLastMcSyncResult = func_002F18D8(Unknown18, TransferData, TransferSize);
         TransferData = 0;
         TransferSize = 0;
-        if (D_00345F54 < 0) {
+        if (gLastMcSyncResult < 0) {
             SetState(1);
         }
         break;
@@ -539,7 +546,7 @@ void cPS2MemCard::SetState(int state)
     case 24:
         if (Unknown18 >= 0) {
             int result = func_002F1598(Unknown18);
-            D_00345F54 = result;
+            gLastMcSyncResult = result;
             if (result < 0) {
                 Unknown18 = -1;
                 SetState(1);
@@ -553,7 +560,7 @@ void cPS2MemCard::SetState(int state)
     case 28: {
         ReadFailed = 0;
         int result = func_002F1428(Device, 0, FilePath, 1);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         Unknown18 = -1;
         if (result != 0) {
             SetState(1);
@@ -562,7 +569,7 @@ void cPS2MemCard::SetState(int state)
     }
     case 29: {
         int result = func_002F17B8(Unknown18, TransferData, TransferSize);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result != 0) {
             SetState(1);
         }
@@ -571,7 +578,7 @@ void cPS2MemCard::SetState(int state)
     case 30:
         if (Unknown18 >= 0) {
             int result = func_002F1598(Unknown18);
-            D_00345F54 = result;
+            gLastMcSyncResult = result;
             if (result < 0) {
                 Unknown18 = -1;
                 SetState(1);
@@ -585,7 +592,7 @@ void cPS2MemCard::SetState(int state)
     case 54: {
         Devices[Device].Result = 0;
         int result = func_002F2180(Device, 0, FilePath);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             SetState(1);
         }
@@ -596,9 +603,9 @@ void cPS2MemCard::SetState(int state)
     case 57: {
         int icon = State == 56 ? 1 : (State == 57 ? 2 : 0);
         char* path = IconPath;
-        sprintf(path, "/%s/%s", FileName, D_00345F40[icon]);
+        sprintf(path, "/%s/%s", FileName, kMemCardIconFiles[icon]);
         int result = func_002F2180(Device, 0, path);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             SetState(1);
         }
@@ -608,7 +615,7 @@ void cPS2MemCard::SetState(int state)
         char* path = IconPath;
         sprintf(path, "/%s/%s", FileName, "icon.sys");
         int result = func_002F2180(Device, 0, path);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             SetState(1);
         }
@@ -616,7 +623,7 @@ void cPS2MemCard::SetState(int state)
     }
     case 59: {
         int result = func_002F2180(Device, 0, FileName);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             SetState(1);
         }
@@ -633,7 +640,7 @@ void cPS2MemCard::SetState(int state)
         break;
     case 8: {
         int result = func_002F1428(Device, 0, IconPath, 1);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             Unknown18 = -1;
             SetBadFile(Unknown28);
@@ -644,8 +651,8 @@ void cPS2MemCard::SetState(int state)
         break;
     }
     case 10: {
-        int result = func_002F17B8(Unknown18, &D_00346010, 0x3C4);
-        D_00345F54 = result;
+        int result = func_002F17B8(Unknown18, &gMemCardIconSys, 0x3C4);
+        gLastMcSyncResult = result;
         if (result < 0) {
             SetBadFile(Unknown28);
             SetState(15);
@@ -654,7 +661,7 @@ void cPS2MemCard::SetState(int state)
     }
     case 9: {
         int result = func_002F1598(Unknown18);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             SetState(16);
         } else {
@@ -669,7 +676,7 @@ void cPS2MemCard::SetState(int state)
         sprintf(path, "/%s/%s", name, name);
         MEM_fill(entry, 0, 0x40);
         int result = func_002F1D88(Device, 0, path, 0, 1, entry);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             SetState(16);
         }
@@ -681,10 +688,10 @@ void cPS2MemCard::SetState(int state)
         int icon = State == 13 ? 1 : (State == 14 ? 2 : 0);
         char* path = IconPath;
         char* entry = Unknown380;
-        sprintf(path, "/%s/%s", Files[Unknown28].Name, D_00345F40[icon]);
+        sprintf(path, "/%s/%s", Files[Unknown28].Name, kMemCardIconFiles[icon]);
         MEM_fill(entry, 0, 0x40);
         int result = func_002F1D88(Device, 0, path, 0, 1, entry);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             SetState(16);
         }
@@ -692,7 +699,7 @@ void cPS2MemCard::SetState(int state)
     }
     case 15: {
         int result = func_002F1598(Unknown18);
-        D_00345F54 = result;
+        gLastMcSyncResult = result;
         if (result < 0) {
             Unknown18 = -1;
             SetState(16);
@@ -727,11 +734,11 @@ INCLUDE_ASM("util/bxps2memcard", StartGetInfo__11cPS2MemCard);
 #ifdef SKIP_ASM
 int cPS2MemCard::StartGetInfo()
 {
-    D_00345F4C = 0;
+    gMcInfoType = 0;
     TransferSize = 0;
-    D_00345F58 = 0;
-    D_00345F50 = 0;
-    Unknown3C = func_002F1C00(Device, 0, &D_00345F4C, &D_00345F50, &D_00345F58) == 0;
+    gMcInfoFormat = 0;
+    gMcInfoFree = 0;
+    Unknown3C = func_002F1C00(Device, 0, &gMcInfoType, &gMcInfoFree, &gMcInfoFormat) == 0;
     return Unknown3C;
 }
 #endif
@@ -877,19 +884,19 @@ INCLUDE_ASM("util/bxps2memcard", GetStatus__11cPS2MemCardiPUs);
 void cPS2MemCard::GetStatus(int device, unsigned short* text)
 {
     if (!Devices[device].Formatted) {
-        func_0017CC80(text, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1D0));
+        copyText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1D0));
         return;
     }
     switch (Devices[device].Result) {
     case -2:
-        func_0017CC80(text, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1D0));
+        copyText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1D0));
         break;
     case 0: {
         int space = GetFreeSpace(device);
         if (space < 0) {
             space = 0;
         }
-        func_0017CE38(text, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x138), space);
+        formatText(text, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x138), space);
         break;
     }
     default:
@@ -911,7 +918,7 @@ INCLUDE_ASM("util/bxps2memcard", SetTitleString__11cPS2MemCardPCUs);
 #ifdef SKIP_ASM
 void cPS2MemCard::SetTitleString(const unsigned short* title)
 {
-    func_0017CCF8(TitleString, title);
+    narrowText(TitleString, title);
 }
 #endif
 
@@ -975,29 +982,29 @@ void cPS2MemCard::Update()
         MEM_fill(Files, 0, 0x1C0);
     }
     if (Unknown3C) {
-        D_00345F54 = 0;
-        if (func_002F1AC8(1, 0, &D_00345F54) == 0) {
+        gLastMcSyncResult = 0;
+        if (func_002F1AC8(1, 0, &gLastMcSyncResult) == 0) {
             return;
         }
-        if (D_00345F54 == -1) {
+        if (gLastMcSyncResult == -1) {
             Devices[Device].Changed = 1;
         }
-        if ((D_00345F54 >= -19 && D_00345F54 <= -11) || (D_00345F54 >= -49 && D_00345F54 <= -40) ||
-            (D_00345F54 >= -59 && D_00345F54 <= -50) || (D_00345F54 >= -79 && D_00345F54 <= -70)) {
-            D_00345F54 = -10;
+        if ((gLastMcSyncResult >= -19 && gLastMcSyncResult <= -11) || (gLastMcSyncResult >= -49 && gLastMcSyncResult <= -40) ||
+            (gLastMcSyncResult >= -59 && gLastMcSyncResult <= -50) || (gLastMcSyncResult >= -79 && gLastMcSyncResult <= -70)) {
+            gLastMcSyncResult = -10;
         }
-        if (!IsSystemError(D_00345F54)) {
-            if (D_00345F4C != 2) {
-                D_00345F54 = -10002;
-            } else if (D_00345F58 == 0) {
-                D_00345F54 = -2;
+        if (!IsSystemError(gLastMcSyncResult)) {
+            if (gMcInfoType != 2) {
+                gLastMcSyncResult = -10002;
+            } else if (gMcInfoFormat == 0) {
+                gLastMcSyncResult = -2;
             }
         }
-        Devices[Device].Result = D_00345F54;
+        Devices[Device].Result = gLastMcSyncResult;
         Unknown3C = false;
-        Devices[Device].Unknown00 = D_00345F4C;
-        Devices[Device].FreeSpace = D_00345F50;
-        Devices[Device].Formatted = D_00345F58;
+        Devices[Device].Unknown00 = gMcInfoType;
+        Devices[Device].FreeSpace = gMcInfoFree;
+        Devices[Device].Formatted = gMcInfoFormat;
     }
     switch (State) {
     case 2:
@@ -1011,24 +1018,24 @@ void cPS2MemCard::Update()
     case 45 ... 47:
     case 49 ... 51:
     case 54 ... 59:
-        D_00345F54 = 0;
-        if (func_002F1AC8(1, 0, &D_00345F54) == 0) {
+        gLastMcSyncResult = 0;
+        if (func_002F1AC8(1, 0, &gLastMcSyncResult) == 0) {
             return;
         }
-        if (D_00345F54 == -1) {
+        if (gLastMcSyncResult == -1) {
             Devices[Device].Changed = 1;
         }
-        if (D_00345F54 < 0) {
+        if (gLastMcSyncResult < 0) {
             if (State == 36 || (State >= 54 && State <= 59)) {
-                if (D_00345F54 == -4) {
-                    D_00345F54 = 0;
+                if (gLastMcSyncResult == -4) {
+                    gLastMcSyncResult = 0;
                 }
-            } else if (State >= 8 && State <= 15 && D_00345F54 != -1 && !IsSystemError(D_00345F54)) {
+            } else if (State >= 8 && State <= 15 && gLastMcSyncResult != -1 && !IsSystemError(gLastMcSyncResult)) {
                 SetBrokenFile(Unknown28);
                 SetState(16);
                 return;
             }
-            if (D_00345F54 < 0) {
+            if (gLastMcSyncResult < 0) {
                 if (State == 35 || State == 7) {
                     ClearDirEntry();
                 }
@@ -1060,11 +1067,11 @@ void cPS2MemCard::Update()
     case 1:
         break;
     case 2:
-        D_00345F54 = 0;
-        if (func_002F1AC8(1, 0, &D_00345F54) == 0) {
+        gLastMcSyncResult = 0;
+        if (func_002F1AC8(1, 0, &gLastMcSyncResult) == 0) {
             return;
         }
-        if (D_00345F54 == -1) {
+        if (gLastMcSyncResult == -1) {
             Devices[Device].Changed = 1;
         }
         break;
@@ -1084,7 +1091,7 @@ void cPS2MemCard::Update()
         }
         break;
     case 6:
-        Unknown4C = D_00345F54;
+        Unknown4C = gLastMcSyncResult;
         if (Unknown4C > MaxFiles) {
             Unknown4C = MaxFiles;
         }
@@ -1099,15 +1106,15 @@ void cPS2MemCard::Update()
                 }
             }
         }
-        D_00345F54 = 0;
+        gLastMcSyncResult = 0;
         SetState(7);
         return;
     case 8:
-        Unknown18 = D_00345F54;
+        Unknown18 = gLastMcSyncResult;
         SetState(10);
         return;
     case 10:
-        ShiftJISToAscii(this, Files[Unknown28].Title, reinterpret_cast<const short*>(D_00346010.Title));
+        ShiftJISToAscii(this, Files[Unknown28].Title, reinterpret_cast<const short*>(gMemCardIconSys.Title));
         SetState(9);
         return;
     case 9:
@@ -1124,7 +1131,7 @@ void cPS2MemCard::Update()
     case 13:
     case 14: {
         int icon = State == 13 ? 1 : (State == 14 ? 2 : 0);
-        if (FileSize != D_003A49E0[icon]) {
+        if (FileSize != kSaveFileSizes[icon]) {
             SetBadFile(Unknown28);
             SetState(16);
             return;
@@ -1145,10 +1152,10 @@ void cPS2MemCard::Update()
         DisableFullSlots();
         break;
     case 35:
-        if (D_00345F54 != 1) {
+        if (gLastMcSyncResult != 1) {
             ClearDirEntry();
         }
-        D_00345F54 = 0;
+        gLastMcSyncResult = 0;
         break;
     case 17:
         if (Devices[Device].Formatted == 0) {
@@ -1179,7 +1186,7 @@ void cPS2MemCard::Update()
     case 41:
     case 45:
     case 49:
-        Unknown18 = D_00345F54;
+        Unknown18 = gLastMcSyncResult;
         SetState(State + 1);
         return;
     case 20:
@@ -1225,8 +1232,8 @@ void cPS2MemCard::Update()
         SetState(52);
         return;
     case 29:
-        if (D_00345F54 != TransferSize) {
-            D_00345F54 = -10001;
+        if (gLastMcSyncResult != TransferSize) {
+            gLastMcSyncResult = -10001;
             SetState(1);
             return;
         }
@@ -1265,22 +1272,22 @@ void cPS2MemCard::GetTitleString(int slot, unsigned short* title)
     if (State >= 5 && State <= 16) {
         func_0017CCB8(buffer, "");
     } else if (!IsAvailable()) {
-        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x15F));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F));
     } else if (!IsFormatted()) {
-        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1CF));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x1CF));
     } else if (Files[slot].Broken) {
-        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x148));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x148));
     } else if (Files[slot].Unknown04) {
-        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x148));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x148));
     } else if (Files[slot].Disabled) {
-        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x18B));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x18B));
     } else if (!HasFileName(slot)) {
-        func_0017CC80(buffer, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x15F));
+        copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F));
     } else {
         func_0017CCB8(buffer, Files[slot].Title);
     }
     buffer[32] = 0;
-    func_0017CC80(title, buffer);
+    copyText(title, buffer);
 }
 #endif
 
@@ -1308,9 +1315,9 @@ INCLUDE_ASM("util/bxps2memcard", CleanUp__11cPS2MemCard);
 void cPS2MemCard::CleanUp()
 {
     if (Unknown3C) {
-        D_00345F54 = 0;
-        func_002F1AC8(0, 0, &D_00345F54);
-        if (D_00345F54 == -1) {
+        gLastMcSyncResult = 0;
+        func_002F1AC8(0, 0, &gLastMcSyncResult);
+        if (gLastMcSyncResult == -1) {
             Devices[Device].Changed = 1;
         }
     }
@@ -1338,7 +1345,7 @@ void cPS2MemCard::GetDeviceName(int device, unsigned short* name, int size)
 {
     if (device < 2) {
         if (device >= 0) {
-            func_0017CC80(name, func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEB1));
+            copyText(name, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0xEB1));
         }
     }
 }
@@ -1540,7 +1547,7 @@ INCLUDE_ASM("util/bxps2memcard", __tf8cMemCard);
 INCLUDE_RODATA("util/bxps2memcard", _vt$8cMemCard);
 
 // The icon files' sizes.
-extern const int D_003A49E0[4] = {
+extern const int kSaveFileSizes[4] = {
     0x1F788, 0, 0, 0,
 };
 
@@ -1552,27 +1559,27 @@ INCLUDE_ASM("util/bxps2memcard", func_00240160);
 // that a file defines, and retail's is named after a function.
 extern char D_003A4290[];
 // The icon file names: list, copy and delete.
-char* D_00345F40[3] = { D_003A4290, D_003A4290, D_003A4290 };
-int D_00345F4C = 0;
-int D_00345F50 = 0;
-int D_00345F54 = 0;
-int D_00345F58 = 0;
+char* kMemCardIconFiles[3] = { D_003A4290, D_003A4290, D_003A4290 };
+int gMcInfoType = 0;
+int gMcInfoFree = 0;
+int gLastMcSyncResult = 0;
+int gMcInfoFormat = 0;
 // The icon's background colours, light directions, light colours and ambient light.
-int D_00345F60[4][4] = {
+int kMemCardIconBgColour[4][4] = {
     { 128, 0, 0, 0 },
     { 0, 128, 0, 0 },
     { 0, 0, 128, 0 },
     { 128, 128, 128, 0 }
 };
-float D_00345FA0[3][4] = {
+float kMemCardIconLightDir[3][4] = {
     { 0.5f, 0.5f, 0.5f, 0.0f },
     { 0.0f, -0.4f, -0.1f, 0.0f },
     { -0.5f, -0.5f, 0.5f, 0.0f }
 };
-float D_00345FD0[3][4] = {
+float kMemCardIconLightColour[3][4] = {
     { 0.48f, 0.48f, 0.03f, 0.0f },
     { 0.5f, 0.33f, 0.2f, 0.0f },
     { 0.14f, 0.14f, 0.38f, 0.0f }
 };
-float D_00346000[4] = { 0.5f, 0.5f, 0.5f, 0.0f };
-tMemCardIconSys D_00346010 = { { 0 } };
+float kMemCardIconAmbient[4] = { 0.5f, 0.5f, 0.5f, 0.0f };
+tMemCardIconSys gMemCardIconSys = { { 0 } };

@@ -8,8 +8,8 @@ INCLUDE_ASM("snd/cmn/ssysserv", iSNDserveraddclient__FPFv_v);
 #ifdef SKIP_ASM
 void iSNDserveraddclient(void (*callback)(void))
 {
-    D_00350FB8.serverclient[D_00350FB8.numserverclients] = callback;
-    D_00350FB8.numserverclients++;
+    sndgs.serverclient[sndgs.numserverclients] = callback;
+    sndgs.numserverclients++;
 }
 #endif
 
@@ -17,11 +17,11 @@ INCLUDE_ASM("snd/cmn/ssysserv", iSNDserverremoveclient__FPFv_v);
 #ifdef SKIP_ASM
 void iSNDserverremoveclient(void (*client)())
 {
-    for (int i = 0; i < D_00350FB8.numserverclients; i++) {
-        if (D_00350FB8.serverclient[i] == client) {
-            D_00350FB8.numserverclients--;
-            for (; i < D_00350FB8.numserverclients; i++) {
-                D_00350FB8.serverclient[i] = D_00350FB8.serverclient[i + 1];
+    for (int i = 0; i < sndgs.numserverclients; i++) {
+        if (sndgs.serverclient[i] == client) {
+            sndgs.numserverclients--;
+            for (; i < sndgs.numserverclients; i++) {
+                sndgs.serverclient[i] = sndgs.serverclient[i + 1];
             }
             break;
         }
@@ -33,9 +33,9 @@ INCLUDE_ASM("snd/cmn/ssysserv", SNDSYS_service);
 #ifdef SKIP_ASM
 void SNDSYS_service()
 {
-    if (D_00350FB8.installed) {
-        for (int i = 0; i < D_00350FB8.numserverclients; i++) {
-            D_00350FB8.serverclient[i]();
+    if (sndgs.installed) {
+        for (int i = 0; i < sndgs.numserverclients; i++) {
+            sndgs.serverclient[i]();
         }
     }
 }

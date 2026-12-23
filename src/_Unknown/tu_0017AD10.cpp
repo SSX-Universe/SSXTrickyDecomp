@@ -2,8 +2,10 @@
 #include "input/padcache.h"
 #include "libpad.h"
 #include "string.h"
-extern int D_00337C08[16];          // the pad's bit for each of cPadDevice's button bits, -1 for none
-extern unsigned char D_00337C50[6]; // the order of the motor bytes
+// Descriptive name: The pad's bit for each of cPadDevice's button bits, -1 for none.
+extern int kPadButtonMasks[16];          // the pad's bit for each of cPadDevice's button bits, -1 for none
+// Descriptive name: The order of the motor bytes handed to the pad library.
+extern unsigned char kPadMotorOrder[6]; // the order of the motor bytes
 
 INCLUDE_ASM("_Unknown/tu_0017AD10", __10cPS2Deviceiiii);
 #ifdef SKIP_ASM
@@ -155,7 +157,7 @@ void cPS2Device::PadReadImpl(void* buffer)
         }
         break;
     case 8:
-        if (func_002E7D30(Port, Slot, D_00337C50) == 1) {
+        if (func_002E7D30(Port, Slot, kPadMotorOrder) == 1) {
             Unknown64 = 0;
             State = 9;
         }
@@ -269,7 +271,7 @@ void cPS2Device::ConvertToBxFormat(void* buffer)
         Unknown0C = Unknown10;
         Unknown10 = 0;
         for (int i = 0; i < 16; i++) {
-            if (D_00337C08[i] >= 0 && (input->Buttons & D_00337C08[i])) {
+            if (kPadButtonMasks[i] >= 0 && (input->Buttons & kPadButtonMasks[i])) {
                 Unknown10 |= 1 << i;
             }
         }
@@ -313,14 +315,14 @@ void cPS2Device::ConvertToBxFormat(void* buffer)
             Unknown14 = (Unknown10 & 8) ? -1.0f : (Unknown10 & 4) ? 1.0f : 0.0f;
             Unknown18 = (Unknown10 & 1) ? -1.0f : (Unknown10 & 2) ? 1.0f : 0.0f;
         }
-        func_0017A958();
+        updateKey();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA58__10cPS2Deviceii);
+INCLUDE_ASM("_Unknown/tu_0017AD10", setSmallMotor__10cPS2Deviceii);
 #ifdef SKIP_ASM
-void cPS2Device::func_0017AA58(int on, int frames)
+void cPS2Device::setSmallMotor(int on, int frames)
 {
     if (Unknown48) {
         MotorsChanged = 1;
@@ -330,9 +332,9 @@ void cPS2Device::func_0017AA58(int on, int frames)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA60__10cPS2Deviceif);
+INCLUDE_ASM("_Unknown/tu_0017AD10", setLargeMotor__10cPS2Deviceif);
 #ifdef SKIP_ASM
-void cPS2Device::func_0017AA60(int frames, float strength)
+void cPS2Device::setLargeMotor(int frames, float strength)
 {
     if (Unknown48) {
         MotorsChanged = 1;
@@ -342,9 +344,9 @@ void cPS2Device::func_0017AA60(int frames, float strength)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA90__10cPS2Devicei);
+INCLUDE_ASM("_Unknown/tu_0017AD10", setMotorsOn__10cPS2Devicei);
 #ifdef SKIP_ASM
-void cPS2Device::func_0017AA90(int on)
+void cPS2Device::setMotorsOn(int on)
 {
     if (Unknown48 != on) {
         Unknown48 = on;
@@ -355,9 +357,9 @@ void cPS2Device::func_0017AA90(int on)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA68__10cPS2Devicei);
+INCLUDE_ASM("_Unknown/tu_0017AD10", hasPressure__10cPS2Devicei);
 #ifdef SKIP_ASM
-int cPS2Device::func_0017AA68(int button)
+int cPS2Device::hasPressure(int button)
 {
     int ok = 0;
     if (Unknown4C && (unsigned int)button < 14 && button != 7) {
@@ -367,17 +369,17 @@ int cPS2Device::func_0017AA68(int button)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA70__10cPS2Devicei);
+INCLUDE_ASM("_Unknown/tu_0017AD10", getPressure__10cPS2Devicei);
 #ifdef SKIP_ASM
-float cPS2Device::func_0017AA70(int button)
+float cPS2Device::getPressure(int button)
 {
     return Buttons[button] / 255.0f;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA88__10cPS2DeviceP15tPadDeviceState);
+INCLUDE_ASM("_Unknown/tu_0017AD10", getState__10cPS2DeviceP15tPadDeviceState);
 #ifdef SKIP_ASM
-void cPS2Device::func_0017AA88(tPadDeviceState* out)
+void cPS2Device::getState(tPadDeviceState* out)
 {
     out->Unknown00 = Unknown0C;
     out->Unknown04 = Unknown10;
@@ -390,9 +392,9 @@ void cPS2Device::func_0017AA88(tPadDeviceState* out)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA80__10cPS2DeviceP15tPadDeviceState);
+INCLUDE_ASM("_Unknown/tu_0017AD10", setState__10cPS2DeviceP15tPadDeviceState);
 #ifdef SKIP_ASM
-void cPS2Device::func_0017AA80(tPadDeviceState* in)
+void cPS2Device::setState(tPadDeviceState* in)
 {
     Unknown0C = in->Unknown00;
     Unknown10 = in->Unknown04;
@@ -412,10 +414,10 @@ INCLUDE_ASM("_Unknown/tu_0017AD10", __tf10cPS2Device);
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 // The pad's bit for each of cPadDevice's button bits.
-int D_00337C08[16] = {
+int kPadButtonMasks[16] = {
     0x1000, 0x4000, 0x2000, 0x8000, 0x80, 0x10, 0x20, 0x800,
     0x100, 0x4, 0x8, 0x40, 0x1, 0x2, 0x200, 0x400
 };
 int D_00337C48[2] = { 0 }; // nothing refers to these
 // The order of the motor bytes.
-unsigned char D_00337C50[6] = { 0x00, 0x01, 0xFF, 0xFF, 0xFF, 0xFF };
+unsigned char kPadMotorOrder[6] = { 0x00, 0x01, 0xFF, 0xFF, 0xFF, 0xFF };

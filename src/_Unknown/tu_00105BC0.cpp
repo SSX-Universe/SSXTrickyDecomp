@@ -9,14 +9,14 @@ INCLUDE_ASM("_Unknown/tu_00105BC0", update__18cSitAndWaitControlRC11tControlCmd)
 #ifdef SKIP_ASM
 void cSitAndWaitControl::update(const tControlCmd& cmd)
 {
-    cGame* game = D_00337C58->Unknown730;
+    cGame* game = cAppMan::TheAppMan->Unknown730;
     if (game->Unknown1C->CurrentAIState == 4) {
         if (Unknown38 >= 0) {
-            (game->Views + Unknown38)->Unknown10->func_00175DE0("RaceStarted2", 0);
+            (game->Views + Unknown38)->Unknown10->startScript("RaceStarted2", 0);
         }
-        Unknown46C0.func_0015FCF8(0x1FE, 0, 5);
-        func_0011F610(6);
-        func_0011F608(0x12);
+        Unknown46C0.play(0x1FE, 0, 5);
+        setMotionState(6);
+        setControlState(0x12);
     }
 }
 #endif
@@ -25,13 +25,13 @@ INCLUDE_ASM("_Unknown/tu_00105BC0", update__20cGetupFromSitControlRC11tControlCm
 #ifdef SKIP_ASM
 void cGetupFromSitControl::update(const tControlCmd& cmd)
 {
-    int id = Unknown46C0.func_0015FDD0(0);
-    if (id == 0x1FF || id == 0x221 || Unknown46C0.func_0015FF40(0)) {
+    int id = Unknown46C0.getCurrentAnimID(0);
+    if (id == 0x1FF || id == 0x221 || Unknown46C0.isCurrentAnimEndFlag(0)) {
         if (id != 0x221) {
-            Unknown46C0.func_0015FCF8(0x221, 0, 5);
+            Unknown46C0.play(0x221, 0, 5);
         }
-        func_0011F608(3);
-        func_0011F610(2);
+        setControlState(3);
+        setMotionState(2);
         cBoarder* rider = this;
         rider->Unknown150 += rider->Unknown180 * 416.66666f;
     } else {
@@ -48,7 +48,7 @@ INCLUDE_ASM("_Unknown/tu_00105BC0", gainFocus__17cGate2BaseControli);
 void cGate2BaseControl::gainFocus(int previous)
 {
     if (Unknown38 >= 0) {
-        (D_00337C58->Unknown730->Views + Unknown38)->Unknown10->func_00175DE0("RaceStarted", 0);
+        (cAppMan::TheAppMan->Unknown730->Views + Unknown38)->Unknown10->startScript("RaceStarted", 0);
     }
 }
 #endif

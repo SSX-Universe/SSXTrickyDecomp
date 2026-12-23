@@ -17,9 +17,9 @@ cUnknown337FE8::cUnknown337FE8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019B108__14cUnknown337FE8ffff);
+INCLUDE_ASM("_Unknown/tu_0019B0D0", drawRect__14cUnknown337FE8ffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019B108(float x, float y, float w, float h)
+void cUnknown337FE8::drawRect(float x, float y, float w, float h)
 {
     float x2 = x + w;
     float y2 = y + h;
@@ -61,13 +61,13 @@ void cUnknown337FE8::func_0019B108(float x, float y, float w, float h)
     verts[3].B = static_cast<int>(b * 128.0f);
     verts[3].A = static_cast<int>(a * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    D_00337C58->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019B2A0__14cUnknown337FE8ffffRC5tARGBT5T5T5);
+INCLUDE_ASM("_Unknown/tu_0019B0D0", drawRect__14cUnknown337FE8ffffRC5tARGBT5T5T5);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019B2A0(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
+void cUnknown337FE8::drawRect(float x, float y, float w, float h, const tARGB& topLeft, const tARGB& topRight,
                                    const tARGB& bottomLeft, const tARGB& bottomRight)
 {
     float x2 = x + w;
@@ -122,13 +122,13 @@ void cUnknown337FE8::func_0019B2A0(float x, float y, float w, float h, const tAR
     verts[3].B = static_cast<int>(b3 * 128.0f);
     verts[3].A = static_cast<int>(a3 * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    D_00337C58->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019B4D8__14cUnknown337FE8ffffRC6tVec4FT5T5T5ffff);
+INCLUDE_ASM("_Unknown/tu_0019B0D0", drawTexturedRect__14cUnknown337FE8ffffRC6tVec4FT5T5T5ffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019B4D8(float x, float y, float w, float h, const tVec4F& topLeft, const tVec4F& topRight,
+void cUnknown337FE8::drawTexturedRect(float x, float y, float w, float h, const tVec4F& topLeft, const tVec4F& topRight,
                                    const tVec4F& bottomLeft, const tVec4F& bottomRight, float top, float left, float right, float bottom)
 {
     float x2 = x + w;
@@ -183,13 +183,13 @@ void cUnknown337FE8::func_0019B4D8(float x, float y, float w, float h, const tVe
     verts[3].B = static_cast<int>(b3 * 128.0f);
     verts[3].A = static_cast<int>(a3 * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    D_00337C58->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019B730__14cUnknown337FE8ffffffff);
+INCLUDE_ASM("_Unknown/tu_0019B0D0", drawTexturedRect__14cUnknown337FE8ffffffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019B730(float x, float y, float w, float h, float top, float left, float right, float bottom)
+void cUnknown337FE8::drawTexturedRect(float x, float y, float w, float h, float top, float left, float right, float bottom)
 {
     float x2 = x + w;
     float y2 = y + h;
@@ -231,18 +231,18 @@ void cUnknown337FE8::func_0019B730(float x, float y, float w, float h, float top
     verts[3].B = static_cast<int>(b * 128.0f);
     verts[3].A = static_cast<int>(a * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    D_00337C58->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019B8C8__14cUnknown337FE8fffff);
+INCLUDE_ASM("_Unknown/tu_0019B0D0", drawRotatedRect__14cUnknown337FE8fffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019B8C8(float angle, float x, float y, float w, float h)
+void cUnknown337FE8::drawRotatedRect(float angle, float x, float y, float w, float h)
 {
     tBxVertex verts[4];
     float radians = angle * 0.017453292f;
-    float sine = func_00250D60(radians);
-    float cosine = func_00250E98(radians);
+    float sine = fSin(radians);
+    float cosine = fCos(radians);
     float r = Colour.R;
     float g = Colour.G;
     float b = Colour.B;
@@ -300,19 +300,19 @@ void cUnknown337FE8::func_0019B8C8(float angle, float x, float y, float w, float
     verts[3].B = static_cast<int>(b * 128.0f);
     verts[3].A = static_cast<int>(a * 128.0f);
     verts[3].Position = t4Vector(drawX, drawY, z, 1.0f);
-    D_00337C58->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019BB48__14cUnknown337FE8fffffffff);
+INCLUDE_ASM("_Unknown/tu_0019B0D0", drawRotatedTexturedRect__14cUnknown337FE8fffffffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019BB48(float angle, float x, float y, float w, float h, float top, float left, float right,
+void cUnknown337FE8::drawRotatedTexturedRect(float angle, float x, float y, float w, float h, float top, float left, float right,
                                    float bottom)
 {
     tBxVertex verts[4];
     float radians = angle * 0.017453292f;
-    float sine = func_00250D60(radians);
-    float cosine = func_00250E98(radians);
+    float sine = fSin(radians);
+    float cosine = fCos(radians);
     float r = Colour.R;
     float g = Colour.G;
     float b = Colour.B;
@@ -370,7 +370,7 @@ void cUnknown337FE8::func_0019BB48(float angle, float x, float y, float w, float
     verts[3].B = static_cast<int>(b * 128.0f);
     verts[3].A = static_cast<int>(a * 128.0f);
     verts[3].Position = t4Vector(drawX, drawY, z, 1.0f);
-    D_00337C58->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
@@ -418,7 +418,7 @@ void cUnknown337FE8::func_0019BDF8(float x, float y, float w, float h, float top
     verts[3].B = static_cast<int>(b * 128.0f);
     verts[3].A = static_cast<int>(a * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    D_00337C58->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
@@ -479,13 +479,13 @@ void cUnknown337FE8::func_0019BF90(float x, float y, float w, float h, const tVe
     verts[3].B = static_cast<int>(b2 * 128.0f);
     verts[3].A = static_cast<int>(a2 * 128.0f);
     verts[3].Position = t4Vector(x2, y2, z, 1.0f);
-    D_00337C58->Unknown724->DrawMenuStrip(4, verts, 0);
+    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019C1E8__14cUnknown337FE8ffff);
+INCLUDE_ASM("_Unknown/tu_0019B0D0", drawLine__14cUnknown337FE8ffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019C1E8(float x1, float y1, float x2, float y2)
+void cUnknown337FE8::drawLine(float x1, float y1, float x2, float y2)
 {
     float r = Colour.R;
     float g = Colour.G;
@@ -509,13 +509,13 @@ void cUnknown337FE8::func_0019C1E8(float x1, float y1, float x2, float y2)
     verts[1].B = static_cast<int>(b * 128.0f);
     verts[1].A = static_cast<int>(a * 128.0f);
     verts[1].Position = t4Vector(x2, y2, z, 1.0f);
-    D_00337C58->Unknown724->RenderLineStrip(2, verts, 0);
+    cAppMan::TheAppMan->Unknown724->RenderLineStrip(2, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019C310__14cUnknown337FE8ffffRC5tARGBT5);
+INCLUDE_ASM("_Unknown/tu_0019B0D0", drawLine__14cUnknown337FE8ffffRC5tARGBT5);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019C310(float x1, float y1, float x2, float y2, const tARGB& start, const tARGB& end)
+void cUnknown337FE8::drawLine(float x1, float y1, float x2, float y2, const tARGB& start, const tARGB& end)
 {
     float z = Unknown10;
     float r0 = start.R;
@@ -543,13 +543,13 @@ void cUnknown337FE8::func_0019C310(float x1, float y1, float x2, float y2, const
     verts[1].B = static_cast<int>(b1 * 128.0f);
     verts[1].A = static_cast<int>(a1 * 128.0f);
     verts[1].Position = t4Vector(x2, y2, z, 1.0f);
-    D_00337C58->Unknown724->RenderLineStrip(2, verts, 0);
+    cAppMan::TheAppMan->Unknown724->RenderLineStrip(2, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019C458__14cUnknown337FE8ffff);
+INCLUDE_ASM("_Unknown/tu_0019B0D0", drawRectOutline__14cUnknown337FE8ffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019C458(float x, float y, float w, float h)
+void cUnknown337FE8::drawRectOutline(float x, float y, float w, float h)
 {
     float x2 = x + w;
     float y2 = y + h;
@@ -599,13 +599,13 @@ void cUnknown337FE8::func_0019C458(float x, float y, float w, float h)
     verts[4].B = static_cast<int>(b * 128.0f);
     verts[4].A = static_cast<int>(a * 128.0f);
     verts[4].Position = t4Vector(x, y, z, 1.0f);
-    D_00337C58->Unknown724->RenderLineStrip(5, verts, 0);
+    cAppMan::TheAppMan->Unknown724->RenderLineStrip(5, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019B0D0", func_0019C620__14cUnknown337FE8ffffff);
+INCLUDE_ASM("_Unknown/tu_0019B0D0", drawTriangle__14cUnknown337FE8ffffff);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_0019C620(float x1, float y1, float x2, float y2, float x3, float y3)
+void cUnknown337FE8::drawTriangle(float x1, float y1, float x2, float y2, float x3, float y3)
 {
     float r = Colour.R;
     float g = Colour.G;
@@ -637,7 +637,7 @@ void cUnknown337FE8::func_0019C620(float x1, float y1, float x2, float y2, float
     verts[2].B = static_cast<int>(b * 128.0f);
     verts[2].A = static_cast<int>(a * 128.0f);
     verts[2].Position = t4Vector(x3, y3, z, 1.0f);
-    D_00337C58->Unknown724->DrawMenuStrip(3, verts, 0);
+    cAppMan::TheAppMan->Unknown724->DrawMenuStrip(3, verts, 0);
 }
 #endif
 

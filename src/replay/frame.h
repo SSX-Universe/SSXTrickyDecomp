@@ -69,7 +69,8 @@ public:
     void func_00193A78();
     void func_001956C0();
     float func_00193AA0(int which);
-    void func_00193AD0();
+    // Descriptive name: Clears the highlight's frame pointer.
+    void clearFrame();
     void func_00193AD8(int frames);
     void func_00193B00(char** data);
     bool func_00193BD0(char** data);

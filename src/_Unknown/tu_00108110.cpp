@@ -18,7 +18,7 @@ void cWipeOutControl::update(const tControlCmd& cmd)
 {
     if (cmd.CruiseCmd.Reset || !Unknown290) {
         Unknown304 = !cmd.CruiseCmd.Reset;
-        func_00118F10(101.46069f);
+        resetToPath(101.46069f);
     }
 }
 #endif
@@ -34,17 +34,17 @@ INCLUDE_ASM("_Unknown/tu_00108110", update__22cWipeOutRecoverControlRC11tControl
 #ifdef SKIP_ASM
 void cWipeOutRecoverControl::update(const tControlCmd& cmd)
 {
-    int id = Unknown46C0.func_0015FDD0(0);
+    int id = Unknown46C0.getCurrentAnimID(0);
     if (id == 0x1FF || id == 0x221) {
-        func_0011F608(3);
-        func_0011F610(2);
+        setControlState(3);
+        setMotionState(2);
     } else if (id == 0x202) {
-        func_0011F608(5);
-        func_0011F610(2);
+        setControlState(5);
+        setMotionState(2);
     }
     if (cmd.CruiseCmd.Reset || !Unknown290) {
         Unknown304 = !cmd.CruiseCmd.Reset;
-        func_00118F10(101.46069f);
+        resetToPath(101.46069f);
     }
 }
 #endif
@@ -53,7 +53,7 @@ INCLUDE_ASM("_Unknown/tu_00108110", loseFocus__22cWipeOutRecoverControli);
 #ifdef SKIP_ASM
 void cWipeOutRecoverControl::loseFocus(int next)
 {
-    func_0011F3F8(1);
+    scheduleBadReaction(1);
 }
 #endif
 

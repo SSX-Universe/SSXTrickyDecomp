@@ -88,10 +88,13 @@ public:
     // Descriptive name. By value: cSpinControl::loseFocus makes a copy before it takes the height.
     t3Vector getUnknown108() const { return Unknown108[0]; }
 
-    void func_00267F08();
+    // Descriptive name: Clears the joints' angles.
+    void clearJointAngles();
     cAIUnknown7C0() : Unknown380(1.0f), Unknown384(-1), Unknown390(0) {}
-    void func_00202868();
-    void func_00202930(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count);
+    // Descriptive name: Removes all animations from the blend.
+    void reset();
+    // Descriptive name: Adds an animation with its weight to the blend.
+    void addAnim(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count);
     void func_00202990();
     void func_002029D8();
     void func_00202B00();
@@ -108,7 +111,7 @@ public:
     /* 0x2B8 */ float Unknown2B8[10];
     /* 0x2E0 */ float Unknown2E0[10];
     /* 0x308 */ float Unknown308[10];
-    /* 0x330 */ tAnimMirror Unknown330[10]; // an enum: func_00202930 stores one without reading the count again
+    /* 0x330 */ tAnimMirror Unknown330[10]; // an enum: addAnim stores one without reading the count again
     /* 0x358 */ int Unknown358[10];
     /* 0x380 */ float Unknown380;
     /* 0x384 */ int Unknown384; // which of an animation's children it takes (tSequenceFrames's Unknown08)
@@ -124,15 +127,22 @@ public:
     ~cAIUnknown79C();
     void func_00123060(int first, int second);
     void func_002070A8();
-    void func_00207F18(cPlayerShadow* shadow, const tARGB& colour, const tARGB& colour2);
-    void func_002083D8(t4Matrix* matrix);
-    void func_002083E8(t4Matrix* matrix);
-    void func_002083F8(t4Matrix* matrix, const t4Vector* first, const t4Vector* second);
-    t4Vector func_00208398(int part, int index, t4Matrix* matrices);
-    void func_00207C30(int index);
+    // Descriptive name: Draws the model's shadow with the player's shadow projection.
+    void renderShadow(cPlayerShadow* shadow, const tARGB& colour, const tARGB& colour2);
+    // Descriptive name: Poses the bones of the board part.
+    void poseBoard(t4Matrix* matrix);
+    // Descriptive name: Poses the bones of the body part.
+    void poseBody(t4Matrix* matrix);
+    // Descriptive name: Poses the bones of the body part with two limbs solved to reach two points.
+    void poseBodyWithIK(t4Matrix* matrix, const t4Vector* first, const t4Vector* second);
+    // Descriptive name: Works out the matrix of a hot spot on a part.
+    t4Vector transformHotSpot(int part, int index, t4Matrix* matrices);
+    // Descriptive name: Blends the bone matrices of a model and draws it.
+    void render(int index);
     void func_00207E50(int index);
     void func_00208010(int index);
-    void func_00208400();
+    // Descriptive name: Gives the other parts the bone matrices of the parts they hang on.
+    void copyBones();
     // Descriptive name. cFE3DCharacter's func_002663F8 needs it for the order of the address (w11).
     cAIUnknown7C0* getSkeleton(int index) { return &Unknown24[index]; }
     // Descriptive name. In line six times in func_00127D08 and about 50 times in the controls at 0x1000B8-0x108378: the bit of one
@@ -147,10 +157,14 @@ public:
     // Descriptive name. In line in functions 0x116AB8 and 0x2021F8, which read it through a pointer to this object.
     int isLoaded() const { return Unknown3F14; }
     void func_00207198(t4Matrix* matrices, float value);
-    void func_00207B58(int count); // makes that many models
-    void func_00208220(float value);
-    void func_002082B8(cAIUnknown4838* textures);
-    void func_00208328(cAIUnknown4838* textures);
+    // Descriptive name: Allocates this many character models from the first pool.
+    void allocModels(int count); // makes that many models
+    // Descriptive name: Sets the scale of the skeleton and of every model.
+    void setScale(float value);
+    // Descriptive name: Adds the texture names of every model to the texture list.
+    void addTextureNames(cAIUnknown4838* textures);
+    // Descriptive name: Finds the texture ids of every model.
+    void resolveTextures(cAIUnknown4838* textures);
     // Descriptive names: the rider loader has both inlined (without them its code differs).
     tCharModel* getModels() { return Unknown3F18; }
     void setLoaded(int loaded) { Unknown3F14 = loaded; }
@@ -170,7 +184,7 @@ public:
     /* 0x3F1C */ int Unknown3F1C;         // how many there are
     /* 0x3F20 */ tCharModel* Unknown3F20; // the shadow's
 };
-// What a rider holds at 0x46C0 (unnamed); func_0015F7C8 walks its world at 0x24. The rider's constructor builds
+// What a rider holds at 0x46C0 (unnamed); setupAnimation walks its world at 0x24. The rider's constructor builds
 // the next object at 0x4838, so it is at most 0x178 bytes.
 class cAIUnknown46C0 {
 public:
@@ -181,38 +195,48 @@ public:
     // Descriptive name. In line in cRailSlideControl::gainFocus and function 0x107730, which take the address first.
     void setUnknown014(int value) { Unknown014 = value; }
     void clearGraftingMask() { Unknown01C = 0xFFFFFFFF; } // SSX 3's name
-    void func_0015F7C8();
-    void func_0015EE30();
-    void func_0015F700();
-    void func_0015F300(cBoarderSequence* sequence);
-    void func_0015F390(float value);
-    void func_0015F440(cBoarderSequence* sequence, float delta);
-    void func_00160058(cBxReplayFrame* frame);
-    void func_001600D0(cBxReplayFrame* frame);
-    float func_0015FE70(int arg);
+    void setupAnimation();
+    void reset();
+    void expireAnimation();
+    void checkForSoundEvents(cBoarderSequence* sequence);
+    void updateAnimation(float value);
+    void updateRule(cBoarderSequence* sequence, float delta);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
+    float getCurrentAnimFramePercent(int arg);
 
     void func_0015F020();
-    int func_0015EEC0(int layer);
-    void func_0015EEF8(float delta);
-    void func_0015EF48(int value);
-    void func_0015EF98(int kind);
+    int getCurrentAnimCategory(int layer);
+    void changeHeadingOffset(float delta);
+    void changeIsFlipped(int value);
+    // Descriptive name: ends every sequence whose animation is of this kind.
+    void stopKind(int kind);
     void func_0015F050();
-    int func_0015F060(cBoarderSequence* sequence, tSkelSequenceList* list, int id, int offset, int start);
-    void func_0015F5B8(cBoarderSequence* sequence);
-    t4Vector func_0015FA40(int layer);
-    int func_0015FB08(int id);
-    void func_0015FBB8(int id, int mark);
-    int func_0015FCF8(int id, int arg, int frames);
-    int func_0015FDD0(int layer);
-    float func_0015FDE0(int mark, int layer);
-    float func_0015FEC8(int layer);
-    int func_0015FF40(int layer);
-    int func_0015FFB8(int bit, int layer);
-    int func_00160008(int bit, int layer);
-    void func_00161340(cBoarderSequence* sequence, float delta);
-    void func_00161348(cBoarderSequence* sequence, float delta);
-    void func_00161350(cBoarderSequence* sequence, float delta);
-    void func_00161358(cBoarderSequence* sequence, float delta);
+    // Descriptive name: sets a sequence up for an animation id and adds it to its layer.
+    int startSequence(cBoarderSequence* sequence, tSkelSequenceList* list, int id, int offset, int start);
+    void expireRule(cBoarderSequence* sequence);
+    // Descriptive name: where the current animation of a layer starts, scaled to the rider.
+    t4Vector getCurrentAnimPosition(int layer);
+    // Descriptive name: the first mark of an animation, -1 if it has none.
+    int getAnimMark(int id);
+    // Descriptive name: sets the first mark of an animation.
+    void setAnimMark(int id, int mark);
+    int play(int id, int arg, int frames);
+    int getCurrentAnimID(int layer);
+    // Descriptive name: when a mark of the layer's current animation comes, as a share of its length.
+    float getCurrentAnimMarkTime(int mark, int layer);
+    // Descriptive name: how many seconds the layer's current animation lasts.
+    float getCurrentAnimDuration(int layer);
+    int isCurrentAnimEndFlag(int layer);
+    // Descriptive name: whether the layer's current animation has passed a mark.
+    int isCurrentAnimEventSet(int bit, int layer);
+    // Descriptive name: whether the layer's current animation passed a mark in this frame.
+    int isCurrentAnimEventJustSet(int bit, int layer);
+    void onUpdateFWD(cBoarderSequence* sequence, float delta);
+    // Descriptive name: moves the animation on by the time.
+    void updatePlain(cBoarderSequence* sequence, float delta);
+    void onUpdateHOLD_LAST(cBoarderSequence* sequence, float delta);
+    void onUpdateCYCLE(cBoarderSequence* sequence, float delta);
     void func_00160680(cBoarderSequence* sequence, float delta);
     void func_001605A0(cBoarderSequence* sequence, float delta);
     void func_00161300(cBoarderSequence* sequence);
@@ -220,7 +244,7 @@ public:
     void func_00160140(cBoarderSequence* sequence);
     void func_001601D0(cBoarderSequence* sequence);
     void func_00160B20(cBoarderSequence* sequence);
-    void func_00160AF0(cBoarderSequence* sequence);
+    void onUpdateASYNC_GATEROCK(cBoarderSequence* sequence);
     int func_00161360(cBoarderSequence* sequence);
     int func_001613A0(cBoarderSequence* sequence);
     int func_00161400(cBoarderSequence* sequence);
@@ -228,7 +252,7 @@ public:
     int func_00161568(cBoarderSequence* sequence);
     int func_001615A8(cBoarderSequence* sequence);
     int func_001615E8(cBoarderSequence* sequence);
-    int func_00161640(cBoarderSequence* sequence, int id);
+    int onExpireNOP(cBoarderSequence* sequence, int id);
 
     /* 0x000 */ int StateSize;
     /* 0x004 */ int StateMarker;
@@ -247,10 +271,13 @@ public:
 
 // Unnamed functions of the game's own code the AI calls.
 void func_0013BAD8(const char* name);
-void func_00180350(cGame* game);
-void func_00181D50(cGame* game);
+// Descriptive name: divides the screen between the views.
+void divideScreen(cGame* game);
+// Descriptive name: goes back to the usual number of views and divides the screen again.
+void restoreViews(cGame* game);
 void func_00136EA0(cBoarderHandler* object);
-cBxCamera* func_00181470(int id);
+// Descriptive name: the camera of a view, 0 if there is no such view.
+cBxCamera* getCamera(int id);
 void func_00180B58(cGame* game);
 
 // Unnamed globals the AI code reads.
@@ -271,7 +298,8 @@ public:
     /* 0x18 */ int Unknown18;
 };
 extern tAIUnknownRecord D_00332F28[];
-void func_0016C228(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
+// Descriptive name: keeps how each rider feels about the player at the end of a race.
+void keepRelations(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
 
 // The state block the replay saves (RTTI base of cAI): 0x18 bytes, 0x0C into the cAI (size 0x18 and
 // marker 0xDEADBEF1 when written).

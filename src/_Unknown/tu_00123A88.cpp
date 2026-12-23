@@ -13,14 +13,14 @@ INCLUDE_ASM("_Unknown/tu_00123A88", __13cAirPredictor);
 cAirPredictor::cAirPredictor()
 {
     Unknown60 = 0;
-    func_00123AB8();
+    reset();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00123A88", func_00123AB8__13cAirPredictor);
+INCLUDE_ASM("_Unknown/tu_00123A88", reset__13cAirPredictor);
 #ifdef SKIP_ASM
 // Clears the prediction (SSX 3's cAirPredictor::reset).
-void cAirPredictor::func_00123AB8()
+void cAirPredictor::reset()
 {
     Unknown4C = 0.0f;
     Unknown44 = 0.0f;
@@ -40,7 +40,7 @@ void cAirPredictor::func_00123B10()
 {
     t4Vector position;
     t4Vector velocity;
-    func_00123AB8();
+    reset();
     float time = 0.0f;
     if (Unknown60->Unknown150.Vector.Z > 0.0f) {
         float low = 0.0f;
@@ -51,7 +51,7 @@ void cAirPredictor::func_00123B10()
         do {
             position = Unknown60->Unknown140;
             velocity = Unknown60->Unknown150;
-            Unknown60->func_0012B340(position, velocity, time, 0);
+            Unknown60->predictFlight(position, velocity, time, 0);
             if (velocity.Vector.Z >= 0.0f) {
                 low = time;
             } else {
@@ -71,14 +71,14 @@ void cAirPredictor::func_00123B10()
     position = Unknown60->Unknown140;
     velocity = Unknown60->Unknown150;
     Unknown08 = step;
-    Unknown60->func_0012B340(position, velocity, step, 1);
+    Unknown60->predictFlight(position, velocity, step, 1);
     t4Vector lastPosition = position;
     t4Vector lastVelocity = velocity;
     float scale = 1.0f;
     for (int i = 0; i < 25; i++) {
         step = scale * (1.0f / 60.0f);
         Unknown08 += step;
-        Unknown60->func_0012B340(position, velocity, step, 1);
+        Unknown60->predictFlight(position, velocity, step, 1);
         t4Vector start = lastPosition;
         t4Vector end = position;
         t4Vector extension = end - start;
@@ -87,7 +87,7 @@ void cAirPredictor::func_00123B10()
         end += extension;
         tIntersectInfo info;
         cWorldLine line(start, end, 0.0f, kIntPrecision_Low);
-        float depth = func_0025AFF8(&D_00346488, &line, &info, 0);
+        float depth = terrainIntersect(&gCourseData, &line, &info, 0);
         if (depth >= 0.0f) {
             Unknown08 -= step * (1.0f - depth);
             Unknown10 = info.Ipos;
@@ -112,10 +112,10 @@ void cAirPredictor::func_00123B10()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00123A88", func_00123EC8__13cAirPredictor);
+INCLUDE_ASM("_Unknown/tu_00123A88", updateTimes__13cAirPredictor);
 #ifdef SKIP_ASM
 // Moves the prediction's times on by a frame.
-void cAirPredictor::func_00123EC8()
+void cAirPredictor::updateTimes()
 {
     Unknown4C += 1.0f / 60.0f;
     Unknown08 = Unknown44 - Unknown4C;
@@ -123,17 +123,17 @@ void cAirPredictor::func_00123EC8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00123A88", func_00123F00__13cAirPredictor);
+INCLUDE_ASM("_Unknown/tu_00123A88", land__13cAirPredictor);
 #ifdef SKIP_ASM
-void cAirPredictor::func_00123F00()
+void cAirPredictor::land()
 {
     Unknown44 = 0.0f;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00123A88", func_00123F08__13cAirPredictorP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_00123A88", writeToReplayFrame__13cAirPredictorP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAirPredictor::func_00123F08(cBxReplayFrame* frame)
+void cAirPredictor::writeToReplayFrame(cBxReplayFrame* frame)
 {
     StateSize = 0x60;
     StateMarker = 0xDEADBEF9;
@@ -141,9 +141,9 @@ void cAirPredictor::func_00123F08(cBxReplayFrame* frame)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00123A88", func_00123F30__13cAirPredictorP14cBxReplayFrame);
+INCLUDE_ASM("_Unknown/tu_00123A88", readFromReplayFrame__13cAirPredictorP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAirPredictor::func_00123F30(cBxReplayFrame* frame)
+void cAirPredictor::readFromReplayFrame(cBxReplayFrame* frame)
 {
     frame->read(reinterpret_cast<char*>(this), 0x60);
 }

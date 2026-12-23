@@ -3,7 +3,7 @@
 
 // The sound library's DTS encoder (snd/ps2/dtsencoder). The function names are SSX 3's.
 
-// One word of the filter history. A struct, not a bare float: DTSENC_init clears it without rereading D_00403B00, which
+// One word of the filter history. A struct, not a bare float: DTSENC_init clears it without rereading snddtsbitpos, which
 // the compiler only does for a store it knows is to a struct. Size 0x4.
 struct tDtsHistory { // descriptive name
     /* 0x0 */ float Unknown0;
@@ -15,7 +15,7 @@ struct tChannel {
     /* 0x04 */ unsigned char Unknown04[24]; // a 7-bit scale factor index per band
 };
 
-// The encoder state (D_00403B00 points at it). Size 0x98.
+// The encoder state (snddtsbitpos points at it). Size 0x98.
 struct tDtsState { // descriptive name
     /* 0x00 */ unsigned char Unknown00; // the mode (1: 4 channels, 2: 5.1)
     /* 0x01 */ unsigned char Unknown01; // the number of channels
@@ -28,7 +28,7 @@ struct tDtsState { // descriptive name
     /* 0x84 */ tChannel* Unknown84[5];   // per channel
 };
 
-// The work area (D_00403B04 points at it; in the scratchpad when it can be).
+// The work area (snddtsstate points at it; in the scratchpad when it can be).
 struct tDtsWork { // descriptive name
     /* 0x000 */ float Unknown000[24][16]; // 16 samples of each band
     /* 0x600 */ char Unknown600[0x200]; // two work blocks the transform passes bounce between
@@ -50,8 +50,10 @@ extern int (*D_00353D40)(int mode, int quality, int* stateSize, int* workSize);
 extern int (*D_00353D44)(int mode, int quality, char* state);
 extern int (*D_00353D48)(int* data, int output, char* work);
 
-extern tDtsState* D_00403B00;
-extern tDtsWork* D_00403B04;
+// Descriptive name: SSX 3 (descriptive): snddtsbitpos at 0x0050AC68.
+extern tDtsState* snddtsbitpos;
+// Descriptive name: SSX 3 (descriptive): snddtsstate at 0x0050AC6C.
+extern tDtsWork* snddtsstate;
 extern float D_00351B00[24];       // a cosine per band
 extern int D_00351B60[136];        // the scale factors
 extern float D_00351D80[4];        // the transform tables

@@ -101,7 +101,8 @@ public:
     // Always inlined in retail, like the base's.
     cFE3DWGroup(cFE3DState* state = 0, cFE3DWidget* parent = 0) : cFE3DWidget(state, parent) {}
     virtual ~cFE3DWGroup() { destroyListNode(); }
-    void func_002762E0(cListNode* node) { List.addToEnd(node); }
+    // Descriptive name: Adds the node to the end of the group's list.
+    void addToEnd(cListNode* node) { List.addToEnd(node); }
     virtual void unknownSlot13(const t4Vector& value)
     {
         cListFE3DOffsetOp op;
@@ -133,22 +134,22 @@ public:
     virtual void unknownSlot10(int value)
     {
         if (Unknown14) {
-            int saved = D_00337C58->Unknown724->func_001E9448();
-            D_00337C58->Unknown724->func_001E9458(saved + Unknown70);
+            int saved = cAppMan::TheAppMan->Unknown724->GetDrawLayer();
+            cAppMan::TheAppMan->Unknown724->SetDrawLayer(saved + Unknown70);
             cListFE3DRenderOp op;
             op.Unknown4 = value;
             List.traverseFlat(&op);
-            D_00337C58->Unknown724->func_001E9458(saved);
+            cAppMan::TheAppMan->Unknown724->SetDrawLayer(saved);
         }
     }
     virtual void unknownSlot11()
     {
         if (Unknown14) {
-            int saved = D_00337C58->Unknown724->func_001E9448();
-            D_00337C58->Unknown724->func_001E9458(saved + Unknown70);
+            int saved = cAppMan::TheAppMan->Unknown724->GetDrawLayer();
+            cAppMan::TheAppMan->Unknown724->SetDrawLayer(saved + Unknown70);
             cListFE3DRenderTextOp op;
             List.traverseFlat(&op);
-            D_00337C58->Unknown724->func_001E9458(saved);
+            cAppMan::TheAppMan->Unknown724->SetDrawLayer(saved);
         }
     }
     virtual void unknownSlot12()

@@ -18,7 +18,7 @@ struct tAIUnknown390 {
 };
 
 // Who steers a rider (unnamed): the computer (cComputer sets 0) or a player (cPlayer sets 1). That it's an enum is
-// inferred from cComputer::func_001383B0, whose stores come in another order with an int (96.3%).
+// inferred from cComputer::Init, whose stores come in another order with an int (96.3%).
 enum tUnknown41C { tUnknown41C_0, tUnknown41C_1 };
 
 // What a rider keeps about each of the others: how far away he is and in which direction, and the counts between the two.
@@ -42,7 +42,7 @@ public:
 };
 
 // What the rider keeps at 0x430 (unnamed, 0x18 bytes): three halfwords and the object the game finds from them
-// (func_00260CB8, in the table D_00346488), which the replay reader looks up again when it restores the rider.
+// (getGroupPatch, in the table gCourseData), which the replay reader looks up again when it restores the rider.
 class tAIUnknownCell {
 public:
     // Descriptive name. In line in function 0x116AB8, which stores through a pointer to this object.
@@ -80,8 +80,9 @@ enum tContactStrength {
 struct tBoarderValue {
     // Descriptive name. In line eleven times in update__8cBoarder.
     void update() { X = rateslide(X, Z, Y * (1.0f / 60.0f)); }
-    tBoarderValue() { func_001230E0(0.0f); }
-    void func_001230E0(float value);
+    tBoarderValue() { setValue(0.0f); }
+    // Descriptive name: puts the value at a number at once, without a speed.
+    void setValue(float value);
     void clear()
     {
         Z = 0.0f;
@@ -100,7 +101,7 @@ struct tBoarderValue {
         Z = target;
         Y = fabsf(target - X) / time;
     }
-    // Descriptive name: func_001230E0 in line, as in function 0x116AB8.
+    // Descriptive name: setValue in line, as in function 0x116AB8.
     void set(float value)
     {
         Z = value;
@@ -171,7 +172,7 @@ public:
     /* 0x170 */ t4Vector Unknown180;
     /* 0x180 */ t4Vector Unknown190;
     /* 0x190 */ t4Vector Unknown1A0;
-    /* 0x1A0 */ float Unknown1B0; // the angle of Unknown180 in the ground plane; passed to cBoarder::func_0011CAE8
+    /* 0x1A0 */ float Unknown1B0; // the angle of Unknown180 in the ground plane; passed to cBoarder::putAt
     /* 0x1A4 */ int Unknown1B4;
     /* 0x1A8 */ int Unknown1B8;
     /* 0x1AC */ float Unknown1BC;
@@ -244,10 +245,10 @@ public:
     /* 0x408 */ int Unknown418;
     /* 0x40C */ tUnknown41C Unknown41C; // who steers the rider
     /* 0x410 */ int Unknown420;
-    /* 0x414 */ eMotionState Unknown424; // the evidence for the enum is cComputer::func_00139AB8 (0x139C20-0x139C30)
+    /* 0x414 */ eMotionState Unknown424; // the evidence for the enum is cComputer::checkForReset (0x139C20-0x139C30)
     /* 0x418 */ int Unknown428;
     // Descriptive name. An inline, as retail compares Unknown424 with two numbers one after the other
-    // (func_00177078), which GCC makes a range test for the member itself.
+    // (update), which GCC makes a range test for the member itself.
     int getUnknown424() const { return Unknown424; }
     /* 0x41C */ int Unknown42C;
     /* 0x420 */ tAIUnknownCell Unknown430;

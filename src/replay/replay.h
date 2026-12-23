@@ -29,18 +29,25 @@ enum tReplayState {
 // The thing the replay follows through the frames, set with func_00191B18 (unnamed; no name evidence).
 class cUnknown195440 {
 public:
-    cUnknown195440() { func_00195690(); }
-    unsigned int func_00195440();
-    unsigned int func_00195460();
+    cUnknown195440() { clear(); }
+    // Descriptive name: Returns the start tick of the current highlight.
+    unsigned int getStartTick();
+    // Descriptive name: Returns the end tick of the current highlight.
+    unsigned int getEndTick();
     cReplayFrame* func_001955A0();
-    void func_00195690(); // empties the list
+    // Descriptive name: Empties the playlist.
+    void clear(); // empties the list
     void func_001955B8(cUnknown193A78* slot); // adds a slot
-    cUnknown193A78* func_00195428(); // the current slot
-    int func_00195488(); // moves to the next slot, or returns 0 at the last one
-    int func_001954B8(unsigned int tick); // moves to the first slot after the tick, or returns 0
-    int func_00195510(unsigned int tick); // moves to the last slot before the tick, or returns 0
+    // Descriptive name: Returns the current highlight of the playlist.
+    cUnknown193A78* getCurrent(); // the current slot
+    // Descriptive name: Goes to the next highlight.
+    int next(); // moves to the next slot, or returns 0 at the last one
+    // Descriptive name: Goes to the next highlight after a tick.
+    int seekNext(unsigned int tick); // moves to the first slot after the tick, or returns 0
+    // Descriptive name: Goes to the last highlight before a tick.
+    int seekPrev(unsigned int tick); // moves to the last slot before the tick, or returns 0
     void func_001955E0(int index); // makes a slot the current one
-    // Descriptive name: the number of slots. Written in place, cReplayControlOverlay::func_001A88F8 is 99.7%.
+    // Descriptive name: the number of slots. Written in place, cReplayControlOverlay::updateOverlay is 99.7%.
     int count() const { return Count; }
 
     /* 0x00 */ int Count;
@@ -49,34 +56,41 @@ public:
 };
 // The camera settings from a tick on, one entry of a cUnknown194D18 (unnamed; no name evidence).
 struct tUnknown194D18Entry {
-    // The values func_00178968 gives and func_00178A28 takes.
+    // The values getReplayCamera gives and setReplayCamera takes.
     /* 0x00 */ float Unknown00;
     /* 0x04 */ float Unknown04;
     /* 0x08 */ float Unknown08;
     /* 0x0C */ float Unknown0C;
     /* 0x10 */ int Rider;
-    /* 0x14 */ int Mode; // the camera (func_001786C0)
+    /* 0x14 */ int Mode; // the camera (getReplayCameraMode)
     /* 0x18 */ unsigned int Tick;
 };
 // One of the four camera records the replay keeps from 0x5C, one per player (unnamed): the camera settings chosen
 // during the recording, in tick order. Size 0xE24.
 class cUnknown194D18 {
 public:
-    cUnknown194D18() { func_00194CC0(); }
+    cUnknown194D18() { clear(); }
     unsigned int func_00194C88();
-    void func_00194CC0(); // empties the record
+    // Descriptive name: Empties the camera track.
+    void clear(); // empties the record
     void func_00194D10();
-    void func_00194D18(int player);
-    int func_00194D78(unsigned int tick);
-    void func_001950B8(unsigned int tick);
+    // Descriptive name: Empties the track and adds the player's camera at tick 0.
+    void init(int player);
+    // Descriptive name: Adds the current camera to the track at a tick.
+    int addCut(unsigned int tick);
+    // Descriptive name: Stores the current camera in the entry that covers a tick.
+    void updateCut(unsigned int tick);
     unsigned int func_001953A0(int index); // an entry's tick
-    int func_001951D0();
+    // Descriptive name: Tells whether the track has room for another entry.
+    int hasRoom();
     int func_001951F8(unsigned int tick);
-    // Descriptive name: the number of entries. Written in place, cReplayControlOverlay::func_001EDEF0 is 99.2%.
+    // Descriptive name: the number of entries. Written in place, cReplayControlOverlay::drawTimeline is 99.2%.
     int count() const { return Count; }
-    int func_00195340(unsigned int tick);
+    // Descriptive name: Goes to the next entry when its tick has come, and tells if it did.
+    int advance(unsigned int tick);
     void func_001953C8();
-    void func_001952D8(unsigned int tick);
+    // Descriptive name: Moves the track's position to a tick.
+    void seek(unsigned int tick);
     // Descriptive name: the record as the bytes a save writes. Written in place, cReplay::func_00194268 is 76.7%.
     char* getSaveData() { return reinterpret_cast<char*>(this); }
 
@@ -115,7 +129,7 @@ struct tReplayManSaveHeader {
     /* 0x2C */ int Player;
     /* 0x30 */ char Unknown30[0x14];
 };
-// What func_00191D88 fills in about the replay (unnamed). Size 0x78.
+// What fillSaveInfo fills in about the replay (unnamed). Size 0x78.
 class cUnknown1956B0 {
 public:
     void func_001956B0(); // zeroes it
@@ -134,16 +148,19 @@ public:
     void frameSync();
     void purge();
     cReplayFrame* allocReplayFrame();
-    void func_0018F448(cReplayFrame* frame, int ticks, int purge);
-    void func_00191298();
-    void func_00191778(int all);
-    void func_00191830();
-    cUnknown193118* func_00191A18(int player);
-    void func_00191D88(cUnknown1956B0* info);
+    void saveFrame(cReplayFrame* frame, int ticks, int purge);
+    void update();
+    void purgeIdleFrames(int all);
+    void processInput();
+    // Descriptive name: makes the record of a player in the first free place.
+    cUnknown193118* addSnapShot(int player);
+    // Descriptive name: notes the ticks of the frames and the marks of the player for saving.
+    void fillSaveInfo(cUnknown1956B0* info);
     int func_001921E0();
     int func_001922A8();
     int func_001925F8();
-    bool func_00193CE0(cBoarder* rider);
+    // Descriptive name: Tells whether a replay camera follows the boarder.
+    bool isCameraTarget(cBoarder* rider);
     // Fills the write block with the next part of the saved replay; false once all of it has been given (SSX 3
     // name).
     bool getSaveData(char** data, int& size);
@@ -168,13 +185,18 @@ public:
     void reset();
     void func_00194870();
     void func_001948C0();
-    cReplayFrame* func_00190D88(int index);
-    int func_00190FC0(cReplayFrame* frame);
-    int func_00190FF0();
+    // Descriptive name: the frame with this number, counted from the first.
+    cReplayFrame* getFrame(int index);
+    // Descriptive name: the number of a frame, counted from the first.
+    int getFrameIndex(cReplayFrame* frame);
+    // Descriptive name: how many frames there are.
+    int getNumFrames();
     int func_00191038(cReplayFrame* frame);
     int func_00191078();
-    int func_001910C0();
-    cReplayFrame* func_00191820();
+    // Descriptive name: the number of the last frame.
+    int getLastFrameIndex();
+    // Descriptive name: the frame before the last one, or the last if it's alone.
+    cReplayFrame* getFrameBeforeLast();
     void func_00192458();
     void func_00191BE0();
     void func_00190C28();
@@ -187,16 +209,18 @@ public:
     cReplayFrame* func_0018EEC0(cReplayFrame* frame);
     void freeOneReplayFrame();
     bool load(char** data);
-    void func_00191728(cReplayFrame* frame);
+    // Descriptive name: frees a frame that nothing holds, but not the first or the last two.
+    void freeIfIdle(cReplayFrame* frame);
     cUnknown193A78* func_00191EB0(unsigned int tick, int player);
     void func_00192058(int player, cUnknown193A78* slot);
-    void func_00191AC0(cUnknown193118* player);
+    // Descriptive name: deletes the record of a player and frees its place.
+    void removeSnapShot(cUnknown193118* player);
     // Gives the first free input cache a new cache, or 0 when all four are taken (SSX 3's addCache).
     cReplayCache* addCache();
     // Deletes the cache (SSX 3's removeCache).
     void removeCache(cReplayCache* cache);
     void func_001924A0();
-    cReplayFrame* func_0018F328(int ticks, int arg);
+    cReplayFrame* saveReplayFrame(int ticks, int arg);
     void func_00191B60(cUnknown195440* arg);
     void func_00193D30();
     // Adds the block to the running count and checksum of what is saved, and makes it the next to write.
@@ -220,17 +244,18 @@ public:
     // Copies as much of the data queued with writeSetup into the write block as still fits.
     void writeBuffered();
     void func_00191B18(cUnknown195440* arg);
-    void func_00191190();
-    void func_001911E0();
-    void func_0018F0D8();
-    void func_0018F168();
-    cReplayFrame* func_00190DB0(unsigned int ticks);
-    void func_00190878(int arg);
-    cReplayFrame* func_00190E78(unsigned int ticks);
-    cReplayFrame* func_00190EE8(unsigned int ticks);
-    void func_00191100();
+    void nextFrame();
+    void prevFrame();
+    void rewind();
+    void lastFrame();
+    cReplayFrame* findFrame(unsigned int ticks);
+    void stepFrame(int arg);
+    cReplayFrame* findNextFrame(unsigned int ticks);
+    cReplayFrame* findPrevFrame(unsigned int ticks);
+    void rewindFrame();
     int func_00190F58(int player, cReplayFrame* frame);
-    cUnknown193A78* func_00192178(int player, unsigned int ticks);
+    // Descriptive name: Finds the player's highlight that starts at a tick.
+    cUnknown193A78* findHighlight(int player, unsigned int ticks);
     // Starts playing the auto replay (the one after a race), unless one is running.
     void startAutoReplay();
     // Ends the auto replay, if one is running, and the replay.

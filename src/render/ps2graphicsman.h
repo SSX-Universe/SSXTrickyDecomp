@@ -97,7 +97,7 @@ struct tViewportWindow {
     /* 0x0C */ int H;
 };
 
-// What func_001E9508 applies to the draw state through the setters of slots 55-62 (no names yet).
+// What SetDrawState applies to the draw state through the setters of slots 55-62 (no names yet).
 struct tDrawStateSettings {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04;
@@ -312,7 +312,7 @@ public:
     virtual ~cGraphicsMan();
     virtual void Init() = 0;
     virtual void Purge() = 0;
-    virtual cBezierMan* func_001EA068() = 0;
+    virtual cBezierMan* GetBezierMan() = 0;
     virtual bool SetDisplayMode(int mode) = 0;
     virtual int SetDisplayMode(int width, int height, int colourBits, int zBits) = 0;
     virtual int GetDisplayMode(int width, int height, int colourBits, int zBits) = 0;
@@ -362,21 +362,21 @@ public:
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour) = 0;
     virtual unsigned int GetTextureWidth(int textureId) = 0;
     virtual unsigned int GetTextureHeight(int textureId) = 0;
-    virtual void func_001E9698() = 0;
-    virtual void func_001E9670() = 0;
-    virtual void func_001E9628() = 0;
-    virtual void func_001E9508(const tDrawStateSettings& settings) = 0;
-    virtual void func_001E94E8(int value) = 0;
-    virtual void func_001E9478(int value, int value2, float f) = 0;
-    virtual void func_001E9458(int value) = 0;
-    virtual int func_001E9448() = 0;
-    virtual void func_001E9418(int value) = 0;
-    virtual void func_001E93E8(int value, int value2) = 0;
+    virtual void PushDrawState() = 0;
+    virtual void PopDrawState() = 0;
+    virtual void SetDefaultDrawState() = 0;
+    virtual void SetDrawState(const tDrawStateSettings& settings) = 0;
+    virtual void SetDepthMask(int value) = 0;
+    virtual void SetPixelTest(int value, int value2, float f) = 0;
+    virtual void SetDrawLayer(int value) = 0;
+    virtual int GetDrawLayer() = 0;
+    virtual void SetBlendMode(int value) = 0;
+    virtual void SetAlphaSort(int value, int value2) = 0;
     virtual void SetTexture(int textureId, unsigned int context) = 0;
-    virtual void func_001E9338(int value, int selector) = 0;
+    virtual void SetTextureClamp(int value, int selector) = 0;
     virtual void func_001E91E8(int mode, int selector) = 0;
-    virtual unsigned char func_001EA008() = 0;
-    virtual unsigned char func_001E9FF8() = 0;
+    virtual unsigned char GetBlendMode() = 0;
+    virtual unsigned char GetAlphaSort() = 0;
     virtual void SetLightMats(const tLightMats& mats) = 0;
     virtual void DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unknown) = 0;
     virtual cGridMesh* CreateGridMesh(int width, int height, int flags) = 0;
@@ -393,9 +393,9 @@ public:
     virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail) = 0;
     virtual int GetOutCode(const t4Vector& pos) = 0;
     virtual t4Vector GetScreenCoord(const t4Vector& pos) = 0;
-    virtual int func_001E1B10(const t4Vector& min, const t4Vector& max) = 0;
+    virtual int ClipBoxToView(const t4Vector& min, const t4Vector& max) = 0;
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform) = 0;
-    virtual int func_001E1E68(const t4Vector& min, const t4Vector& max) = 0;
+    virtual int ClipBoxToGuardBand(const t4Vector& min, const t4Vector& max) = 0;
     virtual int func_001EA300() { return 0; }
     virtual int func_001EA2F8() { return 0; }
     virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
@@ -407,7 +407,7 @@ public:
     virtual void func_001E9038() = 0;
     virtual void func_001E9008(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool
                                flag) = 0;
-    virtual void func_001E8FD8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
+    virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                int index) = 0;
     virtual void func_001DF478(const tCharModel* model, const t4Matrix* matrices) = 0;
     virtual void func_001EA2E8(cUnknown205018* part, float* weights) {}
@@ -415,7 +415,7 @@ public:
                                const unsigned long* vector2) = 0;
     virtual void func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour) = 0;
     virtual void func_001EA2E0() {}
-    virtual void* func_001E9FF0() { return 0; }
+    virtual void* getCurrentFrameCount() { return 0; }
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,
                                         int count, t4Matrix* out) = 0;
     virtual void SetLensFXCallBack(void (*callback)(void* data), void* data) = 0;
@@ -430,7 +430,8 @@ class cPS2GraphicsMan : public cGraphicsMan {
 public:
     virtual void Init();                                       // slot 1
     virtual void Purge();                                      // slot 2
-    virtual cBezierMan* func_001EA068();                       // slot 3: the patch manager
+    // Descriptive name: Returns the bezier patch manager.
+    virtual cBezierMan* GetBezierMan();                       // slot 3: the patch manager
     virtual bool SetDisplayMode(int mode);                     // slot 4
     virtual int SetDisplayMode(int width, int height, int colourBits, int zBits); // slot 5
     virtual int GetDisplayMode(int width, int height, int colourBits, int zBits); // slot 6
@@ -481,21 +482,21 @@ public:
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour); // slot 48
     virtual unsigned int GetTextureWidth(int textureId);       // slot 49
     virtual unsigned int GetTextureHeight(int textureId);      // slot 50
-    virtual void func_001E9698();                              // slot 51: pushes a copy of the draw state
-    virtual void func_001E9670();                              // slot 52: pops the draw state stack
-    virtual void func_001E9628(); // slot 53 (signature unknown, declared to keep the vtable order)
-    virtual void func_001E9508(const tDrawStateSettings& settings); // slot 54
-    virtual void func_001E94E8(int value);                     // slot 55
-    virtual void func_001E9478(int value, int value2, float f); // slot 56
-    virtual void func_001E9458(int value);                     // slot 57
-    virtual int func_001E9448();                               // slot 58
-    virtual void func_001E9418(int value);                     // slot 59
-    virtual void func_001E93E8(int value, int value2);         // slot 60
+    virtual void PushDrawState();                              // slot 51: pushes a copy of the draw state
+    virtual void PopDrawState();                              // slot 52: pops the draw state stack
+    virtual void SetDefaultDrawState(); // slot 53 (signature unknown, declared to keep the vtable order)
+    virtual void SetDrawState(const tDrawStateSettings& settings); // slot 54
+    virtual void SetDepthMask(int value);                     // slot 55
+    virtual void SetPixelTest(int value, int value2, float f); // slot 56
+    virtual void SetDrawLayer(int value);                     // slot 57
+    virtual int GetDrawLayer();                               // slot 58
+    virtual void SetBlendMode(int value);                     // slot 59
+    virtual void SetAlphaSort(int value, int value2);         // slot 60
     virtual void SetTexture(int textureId, unsigned int context); // slot 61 (SSX 3's: sets one of the two texture ids)
-    virtual void func_001E9338(int value, int selector);       // slot 62
+    virtual void SetTextureClamp(int value, int selector);       // slot 62
     virtual void func_001E91E8(int mode, int selector);        // slot 63 (selector is unused)
-    virtual unsigned char func_001EA008();                     // slot 64
-    virtual unsigned char func_001E9FF8();                     // slot 65
+    virtual unsigned char GetBlendMode();                     // slot 64
+    virtual unsigned char GetAlphaSort();                     // slot 65
     virtual void SetLightMats(const tLightMats& mats);         // slot 66
     virtual void DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unknown); // slot 67
     virtual cGridMesh* CreateGridMesh(int width, int height, int flags); // slot 68
@@ -512,9 +513,11 @@ public:
     virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail); // slot 76 (SSX 3's name)
     virtual int GetOutCode(const t4Vector& pos); // slot 77: the clip outcode of a world position (SSX 3's name)
     virtual t4Vector GetScreenCoord(const t4Vector& pos); // slot 78: pos in screen pixels (SSX 3's name)
-    virtual int func_001E1B10(const t4Vector& min, const t4Vector& max); // slot 79: clips a box under the current matrix
+    // Descriptive name: Tests a box against the view with the current matrix.
+    virtual int ClipBoxToView(const t4Vector& min, const t4Vector& max); // slot 79: clips a box under the current matrix
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 80 (PSP name; 1 = outside the view)
-    virtual int func_001E1E68(const t4Vector& min, const t4Vector& max); // slot 81: clips a box under the guard band matrix
+    // Descriptive name: Tests a box against the guard band.
+    virtual int ClipBoxToGuardBand(const t4Vector& min, const t4Vector& max); // slot 81: clips a box under the guard band matrix
     // slot 82 is the base class's
     // slot 83 is the base class's
     // slot 84 (SSX 3's name, its job without the clipping, the deformation and the reflections): draws the model's meshes.
@@ -527,7 +530,7 @@ public:
     virtual void func_001E9068(); // slot 87: clears the patch manager's patches
     virtual void func_001E9038(); // slot 88: draws the patch manager's patches
     virtual void func_001E9008(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag); // slot 89: adds a patch to the patch manager
-    virtual void func_001E8FD8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value, int index); // slot 90: queues an entry with the patch manager
+    virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value, int index); // slot 90: queues an entry with the patch manager
     virtual void func_001DF478(const tCharModel* model, const t4Matrix* matrices); // slot 91: draws a rider's model (matrices isn't used)
     // slot 92 is the base class's
     virtual void func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
@@ -535,7 +538,7 @@ public:
     // slot 94: draws a rider's shadow model in one colour (the part 1 only if flag is set; unknown is unused)
     virtual void func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour);
     // slot 95 is the base class's
-    virtual void* func_001E9FF0();                             // slot 96
+    virtual void* getCurrentFrameCount();                             // slot 96
     // slot 97 (SSX 3's name): blends each entry of table from the bones' matrices, into out or BlendedMats
     virtual void GenerateBlendedMatrices(const t4Matrix* matrices, int* partOffsets, const tMdfBlendedMatrix* table,
                                          int count, t4Matrix* out);
@@ -544,8 +547,10 @@ public:
     virtual void func_001DF2D8(int numMatrices, const unsigned long* const* matrices); // slot 100: sends the matrices alone
     virtual void func_001DF120(float scale); // slot 101: divides LightMatrix0 by scale and sends the light matrices
     void ComputeNetMatrix(); // SSX 3's name
-    void func_001E93B8(int value, int value2);
-    void func_001E88C8(); // sends the draw state manager what changed in the current draw state
+    // Descriptive name: Sets the VU1 program and its packet in the current draw state.
+    void SetVu1Program(int value, int value2);
+    // Descriptive name: Passes the current draw state and textures to the draw state manager if they have changed.
+    void ApplyDrawState(); // sends the draw state manager what changed in the current draw state
     void SetScreenBrightness(float brightness);
     void SetDitherMatrix(const long* fields); // the 16 entries, row by row (SSX 3's name; its entries are ints)
     bool UploadImage(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5); // to the frame buffer (SSX 3's name)
@@ -557,10 +562,14 @@ public:
     void EnumerateDisplayModes(); // names each display mode "WxHxBPP (size k)"
     void SetRGBScale(const tRGB& colour);
     tRGB GetRGBScale();
-    void func_001DEA88();
-    void func_001DEB40(tGraphicsNode* node, int list);
-    void func_001DEBD0(tGraphicsNode* node);
-    void func_001DEC38(int force);
+    // Descriptive name: Empties the three object lists and puts the 64 nodes in the free one.
+    void InitNodeLists();
+    // Descriptive name: Moves a node to the front of a list.
+    void AddNode(tGraphicsNode* node, int list);
+    // Descriptive name: Takes a node out of its list.
+    void RemoveNode(tGraphicsNode* node);
+    // Descriptive name: Deletes the queued objects that are two frames old, or all of them if forced.
+    void DeleteQueuedObjects(int force);
     // Sets the display up from one mode's values. SSX 3's takes the display size and format and a DTV flag too.
     bool ApplyDisplayMode(unsigned int frameWidth, unsigned int frameHeight, unsigned int frameFormat, unsigned int zFormat,
                           short resetMode, short interlace, short fieldMode);
@@ -571,18 +580,19 @@ public:
     void func_001E9F48(int value);
     void func_001E9F50(int value);
     void func_001E9F58(int value);
-    int func_001E9FC0();
-    int func_001E9FC8();
+    int GetPSMFormat();
+    int GetFrameBufferWidth();
     int func_001E9FD0();
     void SetMinFlipWait(int wait); // GS interrupts to wait for while KickState is 4
-    void* func_001E9FE0();
+    // Descriptive name: Returns the draw state manager.
+    void* GetDrawStateMan();
     void OnGSInterrupt();  // counts GS interrupts; state 4 -> 5 after MinFlipWait of them
     void OnDMAInterrupt(); // state 1 -> 2, 3 -> 4
     void RunDmaKickThread();
     void FlipDisplayBuffers(bool enable1, bool waitVsync);
     void PageFlip(bool flag);
     static void RenderThreadEntry(void* arg); // the render thread's entry (arg is the manager)
-    void func_001E91A0(unsigned char value, int selector);
+    void SetFixAlpha(unsigned char value, int selector);
 
     // Out-of-line copies of inline members (no vtable slot).
     int GS_ID();

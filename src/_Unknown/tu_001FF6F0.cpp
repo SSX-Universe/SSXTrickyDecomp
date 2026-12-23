@@ -61,7 +61,7 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", Init__12cVideoStream);
 #ifdef SKIP_ASM
 void cVideoStream::Init()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     Unknown94 = AllocStreamShape(Width, Height, 1);
     Unknown98 = Width * Height * 2;
     MEM_fill(Unknown94 + 1, 0, Unknown98);
@@ -168,7 +168,7 @@ void cVideoStream::UploadShape()
 {
     if (Unknown90 && Unknown114) {
         Unknown90 = 0;
-        D_00337C58->Unknown724->SetNewTextureData(Unknown8C, Unknown94);
+        cAppMan::TheAppMan->Unknown724->SetNewTextureData(Unknown8C, Unknown94);
     }
 }
 #endif
@@ -281,9 +281,9 @@ int cVideoStreamMan::OpenFile(const char* path, int width, int height, int loop,
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FF6F0", func_00200098__15cVideoStreamMani);
+INCLUDE_ASM("_Unknown/tu_001FF6F0", releaseStream__15cVideoStreamMani);
 #ifdef SKIP_ASM
-int cVideoStreamMan::func_00200098(int slot)
+int cVideoStreamMan::releaseStream(int slot)
 {
     if (Unknown1C[slot] == 0) {
         return 0;
@@ -309,9 +309,9 @@ int cVideoStreamMan::func_002000F0(int slot)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FF6F0", func_00200148__15cVideoStreamMan);
+INCLUDE_ASM("_Unknown/tu_001FF6F0", resetAll__15cVideoStreamMan);
 #ifdef SKIP_ASM
-void cVideoStreamMan::func_00200148()
+void cVideoStreamMan::resetAll()
 {
     for (int i = 0; i < NumStreams; i++) {
         func_002000F0(i);
@@ -353,9 +353,9 @@ void cVideoStreamMan::update()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FF6F0", func_0017DF00__15cVideoStreamMan);
+INCLUDE_ASM("_Unknown/tu_001FF6F0", render__15cVideoStreamMan);
 #ifdef SKIP_ASM
-void cVideoStreamMan::func_0017DF00()
+void cVideoStreamMan::render()
 {
     for (int i = 0; i < NumStreams; i++) {
         if (Unknown1C[i] > 0) {
@@ -365,9 +365,9 @@ void cVideoStreamMan::func_0017DF00()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FF6F0", func_002002E8__15cVideoStreamMani);
+INCLUDE_ASM("_Unknown/tu_001FF6F0", getStreamStatus__15cVideoStreamMani);
 #ifdef SKIP_ASM
-int cVideoStreamMan::func_002002E8(int slot)
+int cVideoStreamMan::getStreamStatus(int slot)
 {
     return Streams[slot]->Unknown110;
 }

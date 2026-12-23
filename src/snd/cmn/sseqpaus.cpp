@@ -20,12 +20,12 @@ int SNDseqpause(int handle)
         SNDSYS_leavecritical();
         return index;
     }
-    seq = &D_003507F0.ssi[index];
+    seq = &sndms.ssi[index];
     // 3 is playing, 5 is paused (SNDseqresume undoes this).
     if (seq->status == 3) {
         seq->status = 5;
         for (i = 0; i < 24; i++) {
-            partial = &D_003507F0.smp[i];
+            partial = &sndms.smp[i];
             if (partial->seqindex == index && partial->shandle >= 0) {
                 SNDstop(partial->shandle);
             }

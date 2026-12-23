@@ -36,21 +36,21 @@ void func_001CE278(tLightMats* mats);
 
 extern cFE3DState* D_003471FC;
 
-void func_0026CF60(tFE3DUnknown74* record);
+void readPad(tFE3DUnknown74* record);
 void func_0026CF28(tFE3DUnknown74* record, int value);
 void func_001EA408(int a, int b);
-void func_0025EDF0(cObjUnknown346488* object, int course);
+void loadCourse(cObjUnknown346488* object, int course);
 extern const tBlockPoolDesc D_003A8D78[4];
 extern char* D_003470C8[];
 extern char* D_00347100[];
 extern char* D_00347130[];
-void func_0025F498(cObjUnknown346488* object, int flag);
+void freeCourse(cObjUnknown346488* object, int flag);
 #endif
 
 extern int D_0032E5F0;
 
 void func_00261B38(void* module, int a, int b, int c);
-void func_00269BE8(cFE3DThing* thing, int index, float value);
+void signalInstance(cFE3DThing* thing, int index, float value);
 extern char* D_00347158[];
 extern char D_003A8AF0[];
 extern const char* D_003471D0[];
@@ -58,8 +58,8 @@ extern char D_003470B8[];
 extern unsigned char D_003471F8;
 extern unsigned char D_00347200;
 int bxStringHash(char* name);
-cListNode* func_0026FE50(cList* list, unsigned int hash);
-int func_0026CEF8(tFE3DUnknown74* record);
+cListNode* findByHashName(cList* list, unsigned int hash);
+int isPadConnected(tFE3DUnknown74* record);
 
 
 // Fires a script event by name.
@@ -101,9 +101,9 @@ INCLUDE_ASM("fe/fe3dscene", func_00262A68__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262A68()
 {
-    D_00337C58->Unknown734->Unknown50->func_0026BE38(2);
+    cAppMan::TheAppMan->Unknown734->Unknown50->func_0026BE38(2);
     func_0013BAD8("onTitleOpen");
-    D_00337C58->Unknown734->UnknownA4->func_00271458(1);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271458(1);
 }
 #endif
 
@@ -112,11 +112,11 @@ INCLUDE_ASM("fe/fe3dscene", func_00262AD0__14tFE3DUnknown70);
 void tFE3DUnknown70::func_00262AD0()
 {
     for (int i = 0; i < 2; i++) {
-        D_00337C58->Unknown734->Unknown7C[i].func_00263270();
+        cAppMan::TheAppMan->Unknown734->Unknown7C[i].func_00263270();
     }
-    func_00261B38(D_00337C58->Unknown734, 0, 1, 4);
-    D_00337C58->Unknown734->Unknown50->func_0026BE38(6);
-    D_00337C58->Unknown734->UnknownA4->func_00271450(1);
+    func_00261B38(cAppMan::TheAppMan->Unknown734, 0, 1, 4);
+    cAppMan::TheAppMan->Unknown734->Unknown50->func_0026BE38(6);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271450(1);
 }
 #endif
 
@@ -124,8 +124,8 @@ INCLUDE_ASM("fe/fe3dscene", func_00262B78__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262B78()
 {
-    D_00337C58->Unknown734->Unknown50->func_0026BE38(0xB);
-    D_00337C58->Unknown734->UnknownA4->func_00271448(1);
+    cAppMan::TheAppMan->Unknown734->Unknown50->func_0026BE38(0xB);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271448(1);
 }
 #endif
 
@@ -133,7 +133,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262BD0__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262BD0()
 {
-    D_00337C58->Unknown734->UnknownA4->func_00271460(0);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271460(0);
     func_00262960(3);
 }
 #endif
@@ -142,7 +142,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262C20__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262C20()
 {
-    D_00337C58->Unknown734->UnknownA4->func_00271458(0);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271458(0);
 }
 #endif
 
@@ -150,7 +150,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262C60__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262C60()
 {
-    D_00337C58->Unknown734->UnknownA4->func_00271450(0);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271450(0);
 }
 #endif
 
@@ -158,7 +158,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262CA0__Fv);
 #ifdef SKIP_ASM
 void func_00262CA0()
 {
-    D_00337C58->Unknown734->UnknownA4->func_00271420();
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271420();
 }
 #endif
 
@@ -167,8 +167,8 @@ INCLUDE_ASM("fe/fe3dscene", func_00262CD8__14tFE3DUnknown70);
 void tFE3DUnknown70::func_00262CD8()
 {
     func_0013BAD8("onTitleStop");
-    D_00337C58->Unknown734->UnknownA4->func_00271428();
-    D_00337C58->Unknown734->UnknownA4->func_002714B8(3);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271428();
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(3);
 }
 #endif
 
@@ -176,7 +176,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262D48__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262D48()
 {
-    D_00337C58->Unknown734->UnknownA4->func_00271430();
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271430();
 }
 #endif
 
@@ -186,28 +186,28 @@ void tFE3DUnknown70::func_00262D80(int flag)
 {
     for (int i = 0; i < 10; i++) {
         cFE3DThing* thing = static_cast<cFE3DThing*>(
-            func_0026FE50(&D_00337C58->Unknown734->Scene, bxStringHash(D_00347158[i])));
+            findByHashName(&cAppMan::TheAppMan->Unknown734->Scene, bxStringHash(D_00347158[i])));
         if (thing) {
-            if (D_00337C58->Unknown734->UnknownF0 == 2 && flag) {
-                switch (D_0032B390.func_00163E28(D_0032B390.getRoster()->Unknown320, D_003A8AF0[i])) {
+            if (cAppMan::TheAppMan->Unknown734->UnknownF0 == 2 && flag) {
+                switch (D_0032B390.getMedal(D_0032B390.getRoster()->Unknown320, D_003A8AF0[i])) {
                 case 0:
-                    func_00269BE8(thing, 2, 2.0f);
-                    func_00269BE8(thing, 4, 1.0f);
+                    signalInstance(thing, 2, 2.0f);
+                    signalInstance(thing, 4, 1.0f);
                     break;
                 case 1:
-                    func_00269BE8(thing, 2, 1.0f);
-                    func_00269BE8(thing, 4, 1.0f);
+                    signalInstance(thing, 2, 1.0f);
+                    signalInstance(thing, 4, 1.0f);
                     break;
                 case 2:
-                    func_00269BE8(thing, 2, 0.0f);
-                    func_00269BE8(thing, 4, 1.0f);
+                    signalInstance(thing, 2, 0.0f);
+                    signalInstance(thing, 4, 1.0f);
                     break;
                 default:
-                    func_00269BE8(thing, 4, 0.0f);
+                    signalInstance(thing, 4, 0.0f);
                     break;
                 }
             } else {
-                func_00269BE8(thing, 4, 0.0f);
+                signalInstance(thing, 4, 0.0f);
             }
         }
     }
@@ -218,7 +218,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262F48__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00262F48()
 {
-    D_00337C58->Unknown734->UnknownA4->func_00271418();
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271418();
 }
 #endif
 
@@ -226,7 +226,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262F80__Fv);
 #ifdef SKIP_ASM
 void func_00262F80()
 {
-    D_00337C58->Unknown734->UnknownA4->func_002714B8(1);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(1);
 }
 #endif
 
@@ -234,7 +234,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00262FC0__Fv);
 #ifdef SKIP_ASM
 void func_00262FC0()
 {
-    D_00337C58->Unknown734->UnknownA4->func_002714B8(2);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(2);
 }
 #endif
 
@@ -243,26 +243,26 @@ INCLUDE_ASM("fe/fe3dscene", func_00263000__14tFE3DUnknown70ci);
 void tFE3DUnknown70::func_00263000(char value, int flag)
 {
     for (int i = 0; i < 10; i++) {
-        D_00337C58->Unknown734->UnknownFC[i]->func_00269CC8();
-        D_00337C58->Unknown734->UnknownFC[i]->unknownSlot4(0);
+        cAppMan::TheAppMan->Unknown734->UnknownFC[i]->closeMovie();
+        cAppMan::TheAppMan->Unknown734->UnknownFC[i]->unknownSlot4(0);
     }
     if (static_cast<unsigned char>(value) < 10) {
         if (flag) {
-            D_00337C58->Unknown734->UnknownFC[value]->func_00269C70(D_003471D0[value]);
-            D_00337C58->Unknown734->UnknownFC[value]->unknownSlot4(1);
+            cAppMan::TheAppMan->Unknown734->UnknownFC[value]->openMovie(D_003471D0[value]);
+            cAppMan::TheAppMan->Unknown734->UnknownFC[value]->unknownSlot4(1);
         }
-        D_00337C58->Unknown734->UnknownA4->func_002714A0(D_003A8AF0[value]);
+        cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714A0(D_003A8AF0[value]);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", func_00263150__14tFE3DUnknown70c);
+INCLUDE_ASM("fe/fe3dscene", openEntry__14tFE3DUnknown70c);
 #ifdef SKIP_ASM
-void tFE3DUnknown70::func_00263150(char value)
+void tFE3DUnknown70::openEntry(char value)
 {
     Unknown01 = value;
     func_0013BAD8(D_00347180[value].Name);
-    D_00337C58->Unknown734->UnknownA4->func_002714A8(0);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714A8(0);
 }
 #endif
 
@@ -270,7 +270,7 @@ INCLUDE_ASM("fe/fe3dscene", func_002631B0__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_002631B0()
 {
-    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x2C);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x2C);
 }
 #endif
 
@@ -278,7 +278,7 @@ INCLUDE_ASM("fe/fe3dscene", func_002631F0__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_002631F0()
 {
-    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x2D);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x2D);
 }
 #endif
 
@@ -286,7 +286,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00263230__14tFE3DUnknown70);
 #ifdef SKIP_ASM
 void tFE3DUnknown70::func_00263230()
 {
-    D_00337C58->Unknown734->UnknownA4->func_002714B8(0x2E);
+    cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x2E);
 }
 #endif
 
@@ -306,16 +306,16 @@ cFE3D::cFE3D(int flag)
 {
     UnknownF0 = 2;
     UnknownF4 = 0;
-    D_00337C58->Unknown08 = 0;
+    cAppMan::TheAppMan->Unknown08 = 0;
     UnknownF8 = 0;
     D_0032B390.Unknown3710 = 0;
     if (flag) {
         D_0032B390.Unknown3260 = 1;
     }
-    D_003211A8.func_00158D18(0x7D3E8);
+    D_003211A8.init(0x7D3E8);
     Unknown08 = 0;
-    Unknown04 = D_0032B390.func_00164288();
-    func_00263670(Unknown04);
+    Unknown04 = D_0032B390.countPlayers();
+    setNumPlayers(Unknown04);
 }
 #endif
 
@@ -323,15 +323,15 @@ INCLUDE_ASM("fe/fe3dscene", _$_5cFE3D);
 #ifdef SKIP_ASM
 cFE3D::~cFE3D()
 {
-    Unknown70.func_00261E98();
-    D_00337C58->Unknown72C->func_001FF6A0();
+    Unknown70.closeEntry();
+    cAppMan::TheAppMan->Unknown72C->stop();
     for (int i = 0; i < 12; i++) {
         Unknown20[i]->removeFromList();
         delete Unknown20[i];
     }
-    UnknownA8.func_00275C60();
-    Scene.func_0026FEB0();
-    func_0025F498(&D_00346488, 1);
+    UnknownA8.destroyStates();
+    Scene.destroyThings();
+    freeCourse(&gCourseData, 1);
     delete Unknown18;
     Unknown18 = 0;
     Unknown10->func_0023BEA0();
@@ -343,30 +343,30 @@ cFE3D::~cFE3D()
     UnknownA4->func_002713A8();
     delete UnknownA4;
     delete Unknown124;
-    D_00337C58->func_0017B938();
-    reinterpret_cast<cFont*>(D_00337C58->Unknown5C)->purge();
-    reinterpret_cast<cFont*>(D_00337C58->Unknown60)->purge();
-    D_00337C58->Unknown724->func_001E10B0();
-    D_003211A8.func_00159070();
-    D_003211A8.func_00158CC8();
+    cAppMan::TheAppMan->freeEffects();
+    reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown5C)->purge();
+    reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown60)->purge();
+    cAppMan::TheAppMan->Unknown724->func_001E10B0();
+    D_003211A8.reset();
+    D_003211A8.purge();
     gBucketMan.purge();
-    static_cast<cBlockMan&>(D_00345E48).func_0023D368();
-    D_00337C58->Unknown734 = 0;
+    static_cast<cBlockMan&>(gBlockMan).purge();
+    cAppMan::TheAppMan->Unknown734 = 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", func_00263670__5cFE3Dc);
+INCLUDE_ASM("fe/fe3dscene", setNumPlayers__5cFE3Dc);
 #ifdef SKIP_ASM
-void cFE3D::func_00263670(char value)
+void cFE3D::setNumPlayers(char value)
 {
     if (value < Unknown04) {
         for (int i = value; i < Unknown04; i++) {
-            D_0032B390.func_001637D0(i);
+            D_0032B390.clearSlot(i);
         }
     } else if (Unknown04 < value) {
         char count = value - static_cast<unsigned char>(Unknown04);
         for (int i = 0; i < count; i++) {
-            D_0032B390.func_001635B8(Unknown04 + i, Unknown04 + i, 0);
+            D_0032B390.setupSlot(Unknown04 + i, Unknown04 + i, 0);
         }
     }
     Unknown04 = value;
@@ -393,7 +393,7 @@ INCLUDE_ASM("fe/fe3dscene", func_00182068__5cFE3D);
 #ifdef SKIP_ASM
 void cFE3D::func_00182068()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     tAIUnknownOptions* options = D_0032B390.getOptions();
     if (options != 0) {
         graphics->SetTVDisplayFormat(static_cast<GMDisplayFormat>(options->Unknown167C));
@@ -416,18 +416,18 @@ void cFE3D::func_00182068()
     }
     if (D_0032B390.Unknown3260 == 1) {
         cFE3DStateVideo* intro = new ("f3dstvid", 0x10) cFE3DStateVideo;
-        intro->func_002ABB58("data/video/ssxintro.mpc");
+        intro->setFileName("data/video/ssxintro.mpc");
         intro->func_002ABB50(D_003471FC);
-        intro->func_00276460();
+        intro->onCreateScreen();
         UnknownF8 = new ("f3dstvid", 0x10) cFE3DStateVideo;
-        static_cast<cFE3DStateVideo*>(UnknownF8)->func_002ABB58("data/video/eabig.mpc");
+        static_cast<cFE3DStateVideo*>(UnknownF8)->setFileName("data/video/eabig.mpc");
         static_cast<cFE3DStateVideo*>(UnknownF8)->func_002ABA70(0);
         static_cast<cFE3DStateVideo*>(UnknownF8)->func_002ABB50(intro);
-        UnknownF8->func_00276460();
-        UnknownA8.func_00275B10(UnknownF8);
+        UnknownF8->onCreateScreen();
+        UnknownA8.push(UnknownF8);
         D_0032B390.Unknown3260 = 2;
     } else {
-        UnknownA8.func_00275B10(D_003471FC);
+        UnknownA8.push(D_003471FC);
     }
     Unknown08 = 1;
 }
@@ -438,42 +438,42 @@ INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 // 99.0%, see doc/problematic_functions.md
 void cFE3D::Init()
 {
-    int flags = D_003BB978;
-    D_003BB978 = 0x10;
-    D_00337C58->Unknown734 = this;
-    static_cast<cBlockMan&>(D_00345E48).init(4, D_003A8D78);
+    int flags = mb_default;
+    mb_default = 0x10;
+    cAppMan::TheAppMan->Unknown734 = this;
+    static_cast<cBlockMan&>(gBlockMan).init(4, D_003A8D78);
     gBucketMan.init(14);
     for (int i = 0; i < 2; i++) {
         Unknown74[i] = new ("fe3dinput", 0) tFE3DUnknown74(i);
         func_0026CF28(Unknown74[i], 0);
     }
-    D_003211A8.func_00158EA0(0, 1, 0, 0);
-    D_00337C58->Unknown08 = 3;
-    D_00337C58->Unknown724->func_001E1088(0);
-    D_00337C58->func_0017B8A8();
+    D_003211A8.loadMode(0, 1, 0, 0);
+    cAppMan::TheAppMan->Unknown08 = 3;
+    cAppMan::TheAppMan->Unknown724->func_001E1088(0);
+    cAppMan::TheAppMan->loadEffects();
     func_001EA408(1, 0);
     Unknown124 = new ("VideoStreamMan", 0) cVideoStreamMan(2);
     Unknown124->CreateVideoStream(128, 128);
     Unknown124->CreateVideoStream(128, 128);
-    reinterpret_cast<cFont*>(D_00337C58->Unknown5C)->loadFont("data/fonts/title.sfn", 0);
-    reinterpret_cast<cFont*>(D_00337C58->Unknown5C)->ScaleX = 1.4f;
-    reinterpret_cast<cFont*>(D_00337C58->Unknown5C)->ScaleY = 1.3f;
-    reinterpret_cast<cFont*>(D_00337C58->Unknown60)->loadFont("data/fonts/menu.sfn", 0);
-    reinterpret_cast<cFont*>(D_00337C58->Unknown60)->ScaleX = 1.8f;
-    reinterpret_cast<cFont*>(D_00337C58->Unknown60)->ScaleY = 1.4f;
-    D_00337C58->Unknown08 = 4;
+    reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown5C)->loadFont("data/fonts/title.sfn", 0);
+    reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown5C)->ScaleX = 1.4f;
+    reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown5C)->ScaleY = 1.3f;
+    reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown60)->loadFont("data/fonts/menu.sfn", 0);
+    reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown60)->ScaleX = 1.8f;
+    reinterpret_cast<cFont*>(cAppMan::TheAppMan->Unknown60)->ScaleY = 1.4f;
+    cAppMan::TheAppMan->Unknown08 = 4;
     Unknown1C = new ("f3trkbig", 0x10) cUnknown23BB70;
-    Unknown1C->func_0023BC28("data/models/ssxfe.big", 0x10);
-    func_0025EDF0(&D_00346488, -1);
-    Unknown1C->func_0023BCC0();
+    Unknown1C->open("data/models/ssxfe.big", 0x10);
+    loadCourse(&gCourseData, -1);
+    Unknown1C->close();
     delete Unknown1C;
     Unknown1C = 0;
     func_0013BAD8("FEStartScript");
-    D_00337C58->Unknown08 = 5;
+    cAppMan::TheAppMan->Unknown08 = 5;
     new ("FogMan", 0) cFogObjMan(4);
-    D_00337C58->Unknown728->func_001F1580();
-    D_00337C58->Unknown728->func_001F9970(0x2C9, 0);
-    D_00337C58->Unknown728->func_001F9F38();
+    cAppMan::TheAppMan->Unknown728->func_001F1580();
+    cAppMan::TheAppMan->Unknown728->func_001F9970(0x2C9, 0);
+    cAppMan::TheAppMan->Unknown728->func_001F9F38();
     Unknown0C = new ("f3bigmod", 0x10) cMemoryBigFile;
     Unknown10 = new ("f3bigbrd", 0) cMemoryBigFile;
     Unknown14 = new ("f3bigtex", 0) cAsyncBigFile;
@@ -483,23 +483,23 @@ void cFE3D::Init()
     Unknown14->func_0023BE90("data/char/texps2.big", 0);
     Unknown10->func_0023BE90("data/char/brdps2.big", 0);
     Unknown0C->func_0023BE90("data/char/mdlps2.big", 0x10);
-    D_00337C58->Unknown08 = 6;
-    for (int i = 0; i < D_0032B390.func_00164288(); i++) {
+    cAppMan::TheAppMan->Unknown08 = 6;
+    for (int i = 0; i < D_0032B390.countPlayers(); i++) {
         char* slot = D_0032B390.func_00164318(i);
         if (slot != 0 && *slot >= 0) {
             Unknown74[*slot]->Unknown44 = i;
-            Unknown7C[i].setUnknown1(func_002658E8(D_0032B390.func_00164330(*slot)));
+            Unknown7C[i].setUnknown1(findCharacterPlace(D_0032B390.getRiderId(*slot)));
         }
     }
-    if (D_0032B390.func_00164288() == 0) {
-        D_0032B390.func_001635B8(0, 0, D_00337C58->Unknown734->func_00265788(4));
-        func_00263670(1);
+    if (D_0032B390.countPlayers() == 0) {
+        D_0032B390.setupSlot(0, 0, cAppMan::TheAppMan->Unknown734->getCharacterAt(4));
+        setNumPlayers(1);
     }
     for (int i = 0; i < 12; i++) {
-        Unknown20[i] = new ("f3char", 0) cFE3DCharacter(D_00337C58->Unknown734->func_00265788(i));
+        Unknown20[i] = new ("f3char", 0) cFE3DCharacter(cAppMan::TheAppMan->Unknown734->getCharacterAt(i));
         Unknown20[i]->func_00267B18(0);
     }
-    D_00337C58->Unknown08 = 7;
+    cAppMan::TheAppMan->Unknown08 = 7;
     Unknown50 = new ("f3caman", 0) cFE3DCameraCombined;
     Scene.addToEnd(Unknown50);
     cFE3DGroup* characters = new ("f3grp", 0) cFE3DGroup;
@@ -508,18 +508,18 @@ void cFE3D::Init()
     Scene.addToEnd(characters);
     cFE3DAnimRotate* rotation = new ("f3anrot", 0) cFE3DAnimRotate;
     rotation->Unknown74 = bxStringHash("char");
-    rotation->func_0026C7E0(t3Vector(0.0f, 0.0f, 0.0f), t3Vector(0.0f, 0.0f, 0.0f));
-    characters->func_002ABC68(rotation);
+    rotation->setRange(t3Vector(0.0f, 0.0f, 0.0f), t3Vector(0.0f, 0.0f, 0.0f));
+    characters->addToEnd(rotation);
     for (int i = 0; i < 12; i++) {
         cFE3DGroup* group = new ("f3grp", 0) cFE3DGroup;
         group->Unknown74 = bxStringHash("char");
         group->unknownSlot3(1);
-        characters->func_002ABC68(group);
+        characters->addToEnd(group);
         t4Vector position;
         {
             cFE3DGeometry geometry;
-            geometry.func_00269A70(D_00347100[0]);
-            geometry.func_00269AD0(&position);
+            geometry.setInstanceByName(D_00347100[0]);
+            geometry.getInstancePosition(&position);
         }
         // How far the character is from the axis the group turns around.
         position.Vector.X = EA::Math::fSqrt(EA::Math::fAbs(position.Vector.X) * EA::Math::fAbs(position.Vector.X)
@@ -528,42 +528,42 @@ void cFE3D::Init()
         position.Vector.Y = 0.0f;
         Unknown60 = position;
         Unknown20[i]->Unknown0B8 = i;
-        group->func_002ABC68(Unknown20[i]);
+        group->addToEnd(Unknown20[i]);
     }
-    D_00337C58->Unknown08 = 8;
+    cAppMan::TheAppMan->Unknown08 = 8;
     for (char i = 0; i < 12; i++) {
         cFE3DGeometry* geometry = new ("f3MacMartyScrn", 0) cFE3DGeometry;
         geometry->Unknown74 = bxStringHash(D_003470C8[i]);
-        geometry->func_00269A70(D_003470C8[i]);
+        geometry->setInstanceByName(D_003470C8[i]);
         geometry->unknownSlot4(0);
-        func_00269BE8(geometry, 2, 0.0f);
+        signalInstance(geometry, 2, 0.0f);
         Scene.addToEnd(geometry);
     }
     {
         cFE3DGeometry geometry;
-        geometry.func_00269A70(D_003470C8[12]);
-        func_00269BE8(&geometry, 4, 0.0f);
+        geometry.setInstanceByName(D_003470C8[12]);
+        signalInstance(&geometry, 4, 0.0f);
         geometry.Unknown14 = 0;
     }
     for (int i = 0; i < 12; i++) {
         cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
         geometry->Unknown74 = bxStringHash(D_00347100[i]);
-        geometry->func_00269A70(D_00347100[i]);
+        geometry->setInstanceByName(D_00347100[i]);
         geometry->unknownSlot4(0);
-        func_00269BE8(geometry, 2, 0.0f);
+        signalInstance(geometry, 2, 0.0f);
         Scene.addToEnd(geometry);
     }
     for (int i = 0; i < 10; i++) {
         UnknownFC[i] = new ("f3venmv", 0) cFE3DMovieGeometry;
-        UnknownFC[i]->func_00269A70(D_00347130[i]);
+        UnknownFC[i]->setInstanceByName(D_00347130[i]);
         Scene.addToEnd(UnknownFC[i]);
     }
     for (int i = 0; i < 10; i++) {
         cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
         geometry->Unknown74 = bxStringHash(D_00347158[i]);
-        geometry->func_00269A70(D_00347158[i]);
+        geometry->setInstanceByName(D_00347158[i]);
         geometry->unknownSlot4(0);
-        func_00269BE8(geometry, 4, 0.0f);
+        signalInstance(geometry, 4, 0.0f);
         Scene.addToEnd(geometry);
     }
     if (UnknownA4 == 0) {
@@ -571,10 +571,10 @@ void cFE3D::Init()
         UnknownA4 = new ("fe3dsound", 0) cFE3DSound(static_cast<char>(D_003471F8));
         UnknownA4->func_002713B0();
     }
-    D_00337C58->Unknown08 = 9;
+    cAppMan::TheAppMan->Unknown08 = 9;
     switch (D_0032B390.Unknown3260) {
     case 16:
-        func_001FF648(D_00337C58->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, 3);
+        startFade(cAppMan::TheAppMan->Unknown72C, tRGB(0.0f, 0.0f, 0.0f), 0.0f, 1.0f, 0.5f, 3);
         // falls through
     case 1:
     case 2:
@@ -583,9 +583,9 @@ void cFE3D::Init()
         D_003471FC = new ("f3stttl", 0) cFE3DStateTitle;
         break;
     }
-    D_003471FC->func_00276460();
-    D_003BB978 = flags;
-    D_00337C58->Unknown08 = 10;
+    D_003471FC->onCreateScreen();
+    mb_default = flags;
+    cAppMan::TheAppMan->Unknown08 = 10;
 }
 #endif
 
@@ -593,49 +593,49 @@ INCLUDE_ASM("fe/fe3dscene", unknownSlot6__5cFE3D);
 #ifdef SKIP_ASM
 int cFE3D::unknownSlot6()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (!graphics->IsRenderReady()) {
         return 0;
     }
     if (Unknown06 == 0) {
-        Unknown124->func_0017DF00();
+        Unknown124->render();
     }
     if (UnknownF8 == 0 && UnknownA8.Unknown00.last() != 0
-        && static_cast<cFE3DState*>(UnknownA8.Unknown00.last())->func_00276430() != 0xC) {
-        D_00337C58->Unknown72C->func_001FF000();
+        && static_cast<cFE3DState*>(UnknownA8.Unknown00.last())->getStateType() != 0xC) {
+        cAppMan::TheAppMan->Unknown72C->renderFade();
         if (Unknown06 != 0) {
             return 1;
         }
-        graphics->func_001E9698();
+        graphics->PushDrawState();
         graphics->PushViewport();
         graphics->PushView();
-        graphics->func_001E9338(0, 0);
-        graphics->func_001E9418(0);
-        int saved = graphics->func_001E9FF8();
-        graphics->func_001E93E8(0, 0);
-        graphics->func_001E9478(1, 2, 0.08f);
-        if (D_00346488.Resolver.RefMan.Table != 0) {
+        graphics->SetTextureClamp(0, 0);
+        graphics->SetBlendMode(0);
+        int saved = graphics->GetAlphaSort();
+        graphics->SetAlphaSort(0, 0);
+        graphics->SetPixelTest(1, 2, 0.08f);
+        if (gCourseData.Resolver.RefMan.Table != 0) {
             tLightMats mats;
             func_001CE278(&mats);
             graphics->SetLightMats(mats);
-            graphics->func_001E9458(2);
-            Scene.func_0026FEB8();
-            func_002008F8(&D_00346488);
+            graphics->SetDrawLayer(2);
+            Scene.render();
+            renderPatches(&gCourseData);
             graphics->func_001E9038();
-            func_00200390(&D_00346488);
-            gBucketMan.func_0017D9D8(3);
-            gBucketMan.func_0017D9D8(4);
+            renderModels(&gCourseData);
+            gBucketMan.renderBucket(3);
+            gBucketMan.renderBucket(4);
         }
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
-        graphics->func_001E9418(3);
-        graphics->func_001E9478(2, 2, 0.08f);
+        graphics->SetBlendMode(3);
+        graphics->SetPixelTest(2, 2, 0.08f);
         D_00337FE8.Unknown10 = 2.0f;
-        graphics->func_001E93E8(1, 0);
-        Scene.func_0026FF40();
-        graphics->func_001E93E8(saved, 0);
+        graphics->SetAlphaSort(1, 0);
+        Scene.renderText();
+        graphics->SetAlphaSort(saved, 0);
         graphics->DrawFrame();
-        graphics->func_001E9670();
+        graphics->PopDrawState();
         graphics->PopViewport();
         graphics->PopView();
     } else {
@@ -652,18 +652,18 @@ INCLUDE_ASM("fe/fe3dscene", unknownSlot5__5cFE3D);
 #ifdef SKIP_ASM
 void cFE3D::unknownSlot5()
 {
-    D_00337C58->Unknown72C->func_001FECE8();
+    cAppMan::TheAppMan->Unknown72C->update();
     Unknown124->update();
     if (Unknown06 != 0) {
         if (Unknown06 == 1) {
             if (D_0032B390.Unknown3710 == 1) {
-                cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) cFELoadFromQuit(1));
+                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cFELoadFromQuit(1));
             } else if (D_0032B390.Roster.Unknown320 == 6) {
-                cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) cTrickTutorialLoad);
+                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) cTrickTutorialLoad);
             } else if (Unknown04 == 2) {
-                cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) c2PTrackLoad);
+                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c2PTrackLoad);
             } else {
-                cAppMan::getAppMan()->func_0017C6B8(new ("GameLoad", 0x10) c1PTrackLoad);
+                cAppMan::getAppMan()->startLoadModule(new ("GameLoad", 0x10) c1PTrackLoad);
             }
             Unknown06 = 2;
         }
@@ -672,29 +672,29 @@ void cFE3D::unknownSlot5()
         return;
     }
     for (int i = 0; i < 2; i++) {
-        func_0026CF60(Unknown74[i]);
+        readPad(Unknown74[i]);
     }
-    Scene.func_0026FF88();
+    Scene.update();
     gBucketMan.updateBucket(3);
     gBucketMan.updateBucket(4);
     if (UnknownF8 == 0) {
         int pressed = 0;
         for (int i = 0; i < 2; i++) {
-            if (func_0026CEF8(Unknown74[i]) && Unknown74[i]->Unknown00) {
+            if (isPadConnected(Unknown74[i]) && Unknown74[i]->Unknown00) {
                 pressed = 1;
             }
         }
         if (pressed) {
             UnknownF4 = 0;
-        } else if (!static_cast<cFE3DState*>(UnknownA8.Unknown00.last())->func_00276430() && ++UnknownF4 > 3600) {
+        } else if (!static_cast<cFE3DState*>(UnknownA8.Unknown00.last())->getStateType() && ++UnknownF4 > 3600) {
             // Nobody has played for a minute: show the introduction.
             UnknownF8 = new ("f3dstvid", 0x10) cFE3DStateVideo;
-            static_cast<cFE3DStateVideo*>(UnknownF8)->func_002ABB58("data/video/ssxintro.mpc");
-            UnknownF8->func_00276460();
-            UnknownA8.func_00275B10(UnknownF8);
+            static_cast<cFE3DStateVideo*>(UnknownF8)->setFileName("data/video/ssxintro.mpc");
+            UnknownF8->onCreateScreen();
+            UnknownA8.push(UnknownF8);
         }
     }
-    UnknownA8.func_00275AC8();
+    UnknownA8.update();
     D_00343050->func_0020EE58(0, 0.02f);
 }
 #endif
@@ -709,9 +709,9 @@ char cFE3D::func_00265758()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", func_00265788__5cFE3Dc);
+INCLUDE_ASM("fe/fe3dscene", getCharacterAt__5cFE3Dc);
 #ifdef SKIP_ASM
-int cFE3D::func_00265788(char index)
+int cFE3D::getCharacterAt(char index)
 {
     return D_003470B8[index];
 }
@@ -731,25 +731,25 @@ void cFE3D::func_002657A8()
         D_0032B390.Roster.Unknown31C = kVenueTrickTutorial;
         break;
     case 7:
-        D_0032B390.Roster.Unknown32C = D_0032B390.func_00163468(2, D_0032B390.getRoster()->Unknown31C)->Entries[0].Unknown10;
+        D_0032B390.Roster.Unknown32C = D_0032B390.getRecords(2, D_0032B390.getRoster()->Unknown31C)->Entries[0].Unknown10;
         D_0032B390.Roster.Count = Unknown04;
         break;
     default:
         D_0032B390.Roster.Count = D_0032B390.Options.Unknown16B0;
         break;
     }
-    D_0032B390.func_00163980();
+    D_0032B390.setupRoster();
     Unknown06 = 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", func_00265870__5cFE3D);
+INCLUDE_ASM("fe/fe3dscene", getNumPads__5cFE3D);
 #ifdef SKIP_ASM
-int cFE3D::func_00265870()
+int cFE3D::getNumPads()
 {
     char count = 0;
     for (int i = 0; i < 2; i++) {
-        if (func_0026CEF8(Unknown74[i])) {
+        if (isPadConnected(Unknown74[i])) {
             count++;
         }
     }
@@ -757,12 +757,12 @@ int cFE3D::func_00265870()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", func_002658E8__5cFE3Dc);
+INCLUDE_ASM("fe/fe3dscene", findCharacterPlace__5cFE3Dc);
 #ifdef SKIP_ASM
-int cFE3D::func_002658E8(char value)
+int cFE3D::findCharacterPlace(char value)
 {
     for (char i = 0; i < 12; i++) {
-        if (func_00265788(i) == value) {
+        if (getCharacterAt(i) == value) {
             return i;
         }
     }
@@ -779,14 +779,14 @@ cFE3DState* cFE3D::func_00265970(cFE3DState* caller)
         state->Unknown2D = 0;
         for (int i = 0; i < 2; i++) {
             if (Unknown74[i]->Unknown44 == 0) {
-                state->func_00271888(i);
+                state->setCtrlBitsByCtrlIndex(i);
             }
         }
         if (state->Unknown2D == 0) {
-            state->func_00271888(-1);
+            state->setCtrlBitsByCtrlIndex(-1);
         }
     } else {
-        state->func_00271888(-1);
+        state->setCtrlBitsByCtrlIndex(-1);
     }
     return state;
 }
@@ -796,10 +796,10 @@ INCLUDE_ASM("fe/fe3dscene", func_00265A58__5cFE3DP10cFE3DState);
 #ifdef SKIP_ASM
 cFE3DState* cFE3D::func_00265A58(cFE3DState* caller)
 {
-    if (func_00265C28()) {
+    if (hasTwoPads()) {
         return new ("f3stnumply", 0) cFE3DStateNumPlayers;
     }
-    func_00263670(1);
+    setNumPlayers(1);
     return func_00265970(caller);
 }
 #endif
@@ -865,7 +865,7 @@ void func_00265C20()
 {
 }
 
-INCLUDE_ASM("fe/fe3dscene", func_00265C28__5cFE3D);
+INCLUDE_ASM("fe/fe3dscene", hasTwoPads__5cFE3D);
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C50__5cFE3D);
 #ifdef SKIP_ASM
@@ -907,25 +907,25 @@ void cFE3D::func_00265C78()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", func_00265C88__5cFE3Dc);
+INCLUDE_ASM("fe/fe3dscene", setActivePad__5cFE3Dc);
 #ifdef SKIP_ASM
-void cFE3D::func_00265C88(char value)
+void cFE3D::setActivePad(char value)
 {
     Unknown05 = value;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", func_00265C90__5cFE3D);
+INCLUDE_ASM("fe/fe3dscene", getActivePad__5cFE3D);
 #ifdef SKIP_ASM
-char cFE3D::func_00265C90()
+char cFE3D::getActivePad()
 {
     return Unknown05;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", func_00265C98__5cFE3D);
+INCLUDE_ASM("fe/fe3dscene", getNumPlayers__5cFE3D);
 #ifdef SKIP_ASM
-char cFE3D::func_00265C98()
+char cFE3D::getNumPlayers()
 {
     return Unknown04;
 }

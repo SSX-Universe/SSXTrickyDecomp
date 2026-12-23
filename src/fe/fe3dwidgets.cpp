@@ -20,13 +20,13 @@
 #include "ui/overlayrecord.h"
 #include <string.h>
 
-void* func_002AC4B0(void* object, int index);         // the overlay record of an icon
+void* getOverlay(void* object, int index);         // the overlay record of an icon
 void func_001FC728(void* record, float a, float b, float c, float d, int arg, float tileWidth, float tileHeight);
 // The same with a colour for each corner.
-void func_001FCCC8(void* record, float x, float y, float width, float height, int flags, float tileWidth,
+void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, float tileWidth,
                    float tileHeight, const tVec4F& corner0, const tVec4F& corner1, const tVec4F& corner2,
                    const tVec4F& corner3);
-unsigned short* func_0017CD30(unsigned short* out, const unsigned short* text, int count);
+unsigned short* copyTextPart(unsigned short* out, const unsigned short* text, int count);
 
 #ifdef SKIP_ASM
 // These two add the static initialiser retail has.
@@ -38,7 +38,8 @@ static tVec4F D_003D36F0(1.0f, 1.0f, 1.0f, 1.0f); // white
 #endif
 extern float D_00348464; // the width and the height of a cell of the name entry
 extern float D_00348468;
-extern float D_0034846C; // the scale of its last cell's text
+// Descriptive name: The scale of the text in the front end name entry's last cell.
+extern float kNameEntryLastCellScale; // the scale of its last cell's text
 extern unsigned short D_00337E48; // '~': starts a heading of the scrolling text
 extern unsigned short D_00337E50; // '-': starts a line that the scrolling text leaves empty
 
@@ -54,19 +55,19 @@ void cFE3DIcon::unknownSlot11()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
-    D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
-    func_001FC178(func_002AC4B0(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
+    D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
+    func_001FC178(getOverlay(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
                   Unknown100.Vector.Y, Unknown114);
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002ADDB0__9cFE3DIconffi);
+INCLUDE_ASM("fe/fe3dwidgets", setIcon__9cFE3DIconffi);
 #ifdef SKIP_ASM
-void cFE3DIcon::func_002ADDB0(float x, float y, int value)
+void cFE3DIcon::setIcon(float x, float y, int value)
 {
     unknownSlot30(1);
     unknownSlot38(t4Vector(x, y, 0.0f, 0.0f));
@@ -83,8 +84,8 @@ void cFE3DIcon::func_002ADE40(int icon, int duration, float x, float y)
     unknownSlot38(t4Vector(x, y, 0, 0));
     Unknown110 = icon;
     unknownSlot9(D_003D36F0);
-    func_002AC348(5, reinterpret_cast<const t4Vector&>(D_003D3700));
-    func_002AC3B0(5, reinterpret_cast<const t4Vector&>(D_003D36F0), duration, 0);
+    setTweenStart(5, reinterpret_cast<const t4Vector&>(D_003D3700));
+    setTween(5, reinterpret_cast<const t4Vector&>(D_003D36F0), duration, 0);
     unknownSlot3(0);
     Unknown114 = 0;
 }
@@ -131,13 +132,13 @@ void cFE3DTiledIcon::unknownSlot11()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
-    D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
-    func_001FC728(func_002AC4B0(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
+    D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
+    func_001FC728(getOverlay(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
                   Unknown100.Vector.Y, Unknown114, Unknown120, Unknown124);
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
@@ -146,19 +147,19 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002AE098__11cFE3DWEntryii);
 void cFE3DWEntry::func_002AE098(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Unknown110);
-    float width = static_cast<tOverlayRecord*>(func_002AC4B0(this, icon))->ScaleX;
-    float height = static_cast<tOverlayRecord*>(func_002AC4B0(this, icon))->ScaleY;
+    float width = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleX;
+    float height = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleY;
     if (width > 17.0f) {
         width = 17.0f;
     }
     if (height > 17.0f) {
         height = 17.0f;
     }
-    iconWidget->func_002ADDB0(width, height, icon);
+    iconWidget->setIcon(width, height, icon);
     iconWidget->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Unknown114);
     Unknown118 = 5.0f;
-    line->func_002B15E8(text);
+    line->setUnicodeStringByID(text);
     line->Unknown118 = 0.7f;
     line->Unknown114 = 0;
     line->unknownSlot9(tVec4F(1.0f, 0, 0, 0));
@@ -176,18 +177,18 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002AE230__11cFE3DWEntryii);
 void cFE3DWEntry::func_002AE230(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Unknown114);
-    float width = static_cast<tOverlayRecord*>(func_002AC4B0(this, icon))->ScaleX;
-    float height = static_cast<tOverlayRecord*>(func_002AC4B0(this, icon))->ScaleY;
+    float width = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleX;
+    float height = static_cast<tOverlayRecord*>(getOverlay(this, icon))->ScaleY;
     if (width > 17.0f) {
         width = 17.0f;
     }
     if (height > 17.0f) {
         height = 17.0f;
     }
-    iconWidget->func_002ADDB0(width, height, icon);
+    iconWidget->setIcon(width, height, icon);
     iconWidget->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Unknown110);
-    line->func_002B15E8(text);
+    line->setUnicodeStringByID(text);
     line->Unknown118 = 0.7f;
     line->Unknown114 = 0;
     line->unknownSlot9(tVec4F(1.0f, 0, 0, 0));
@@ -202,7 +203,7 @@ void cFE3DWEntry::func_002AE230(int icon, int text)
 
 #ifdef SKIP_ASM
 // Descriptive name: moves a widget to a place, through its slot 13. Retail has it in line here and in cFE3DWEntry's slot 39;
-// cFE3DThing::func_002ACB20 does the same but is called.
+// cFE3DThing::setPosition does the same but is called.
 inline void moveWidget(cFE3DWidget* widget, const t4Vector& place)
 {
     t4Vector offset = place - widget->Unknown80;
@@ -211,10 +212,10 @@ inline void moveWidget(cFE3DWidget* widget, const t4Vector& place)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AE3C0__16cFE3DProgressBar);
+INCLUDE_ASM("fe/fe3dwidgets", placeArrows__16cFE3DProgressBar);
 #ifdef SKIP_ASM
 // Shows the two arrow widgets at the ends of the bar, each only while the value can still move that way.
-void cFE3DProgressBar::func_002AE3C0()
+void cFE3DProgressBar::placeArrows()
 {
     if (!Unknown188 && !Unknown18C) {
         return;
@@ -272,9 +273,9 @@ void cFE3DProgressBar::func_002AE3C0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AE760__16cFE3DProgressBar);
+INCLUDE_ASM("fe/fe3dwidgets", increase__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-float cFE3DProgressBar::func_002AE760()
+float cFE3DProgressBar::increase()
 {
     Unknown160 = Unknown160 + Unknown164;
     if (Unknown158 < Unknown160 && Unknown158 != -9999.0f) {
@@ -282,14 +283,14 @@ float cFE3DProgressBar::func_002AE760()
     } else if (Unknown160 > Unknown150) {
         Unknown160 = Unknown150;
     }
-    func_002AE3C0();
+    placeArrows();
     return Unknown160;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AE7F0__16cFE3DProgressBar);
+INCLUDE_ASM("fe/fe3dwidgets", decrease__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-float cFE3DProgressBar::func_002AE7F0()
+float cFE3DProgressBar::decrease()
 {
     Unknown160 = Unknown160 - Unknown164;
     if (Unknown160 < Unknown15C && Unknown15C != -9999.0f) {
@@ -297,7 +298,7 @@ float cFE3DProgressBar::func_002AE7F0()
     } else if (Unknown160 < Unknown154) {
         Unknown160 = Unknown154;
     }
-    func_002AE3C0();
+    placeArrows();
     return Unknown160;
 }
 #endif
@@ -312,9 +313,9 @@ void cFE3DProgressBar::unknownSlot11()
         return;
     }
     int flags = 0;
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
     tVec4F corner0;
     tVec4F corner1;
     tVec4F corner2;
@@ -361,53 +362,53 @@ void cFE3DProgressBar::unknownSlot11()
     default:
         return;
     }
-    D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown130));
-    func_001FC728(func_002AC4B0(this, Unknown16C), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+    D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown130));
+    func_001FC728(getOverlay(this, Unknown16C), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
                   Unknown100.Vector.Y, flags, Unknown178, Unknown17C);
     if (Unknown170 >= 0) {
         if (Unknown168 == 0) {
-            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X + Unknown100.Vector.X, Unknown80.Vector.Y,
+            func_001FC178(getOverlay(this, Unknown170), Unknown80.Vector.X + Unknown100.Vector.X, Unknown80.Vector.Y,
                           6.0f, Unknown100.Vector.Y, 0);
         } else if (Unknown168 == 1) {
-            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, 6.0f,
+            func_001FC178(getOverlay(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, 6.0f,
                           Unknown100.Vector.Y, 8);
         } else if (Unknown168 == 2) {
-            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+            func_001FC178(getOverlay(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
                           6.0f, 4);
         } else if (Unknown168 == 3) {
-            func_001FC178(func_002AC4B0(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y + Unknown100.Vector.Y,
+            func_001FC178(getOverlay(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y + Unknown100.Vector.Y,
                           Unknown100.Vector.X, 6.0f, 0);
         }
     }
-    graphics->func_001E9458(saved + Unknown70 + 1);
+    graphics->SetDrawLayer(saved + Unknown70 + 1);
     if (Unknown160 < Unknown158 && Unknown158 != -9999.0f) {
         float part = (Unknown158 - Unknown154) / range;
-        D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown140));
+        D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown140));
         switch (Unknown168) {
         case 0:
-            func_001FC728(func_002AC4B0(this, Unknown174), x, y, part * Unknown100.Vector.X, height, 0,
+            func_001FC728(getOverlay(this, Unknown174), x, y, part * Unknown100.Vector.X, height, 0,
                           part * Unknown180, Unknown184);
             break;
         case 1:
-            func_001FC728(func_002AC4B0(this, Unknown174), x, y, -part * Unknown100.Vector.X, height, 0,
+            func_001FC728(getOverlay(this, Unknown174), x, y, -part * Unknown100.Vector.X, height, 0,
                           part * Unknown180, Unknown184);
             break;
         case 2:
-            func_001FC728(func_002AC4B0(this, Unknown174), x, y, width, -part * Unknown100.Vector.Y, 0, Unknown180,
+            func_001FC728(getOverlay(this, Unknown174), x, y, width, -part * Unknown100.Vector.Y, 0, Unknown180,
                           part * Unknown184);
             break;
         case 3:
-            func_001FC728(func_002AC4B0(this, Unknown174), x, y, width, part * Unknown100.Vector.Y, 0, Unknown180,
+            func_001FC728(getOverlay(this, Unknown174), x, y, width, part * Unknown100.Vector.Y, 0, Unknown180,
                           part * Unknown184);
             break;
         }
-        graphics->func_001E9458(saved + Unknown70 + 2);
+        graphics->SetDrawLayer(saved + Unknown70 + 2);
     }
     if (Unknown168 == 0 || Unknown168 == 1) {
-        func_001FCCC8(func_002AC4B0(this, Unknown174), x, y, width, height, 0, value / range * Unknown180, Unknown184,
+        drawPictureTiled(getOverlay(this, Unknown174), x, y, width, height, 0, value / range * Unknown180, Unknown184,
                       corner0, corner1, corner2, corner3);
     } else {
-        func_001FCCC8(func_002AC4B0(this, Unknown174), x, y, width, height, 0, Unknown180, value / range * Unknown184,
+        drawPictureTiled(getOverlay(this, Unknown174), x, y, width, height, 0, Unknown180, value / range * Unknown184,
                       corner0, corner1, corner2, corner3);
     }
     if (Unknown0A0) {
@@ -418,7 +419,7 @@ void cFE3DProgressBar::unknownSlot11()
             Unknown18C->unknownSlot11();
         }
     }
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
@@ -430,29 +431,29 @@ int cFE3DProgressBar::unknownSlot28(const tFE3DUnknown74* message)
     if (Unknown0A4 || !message->Unknown00) {
         return 0;
     }
-    if ((Unknown168 == 0 && func_0026CEA8(&message->Unknown00)) || (Unknown168 == 1 && func_0026CE98(&message->Unknown00)) ||
-        (Unknown168 == 2 && func_0026CE78(&message->Unknown00)) || (Unknown168 == 3 && func_0026CE88(&message->Unknown00))) {
-        func_002AE760();
+    if ((Unknown168 == 0 && isRightKey(&message->Unknown00)) || (Unknown168 == 1 && isLeftKey(&message->Unknown00)) ||
+        (Unknown168 == 2 && isUpKey(&message->Unknown00)) || (Unknown168 == 3 && isDownKey(&message->Unknown00))) {
+        increase();
         if (Unknown18C) {
             Unknown18C->unknownSlot3(1);
         }
         if (Unknown0EC) {
-            Unknown0EC->func_002763B0(reinterpret_cast<const int*>(this));
+            Unknown0EC->onValueChange(reinterpret_cast<const int*>(this));
         }
         return 1;
     }
-    if ((Unknown168 == 0 && func_0026CE98(&message->Unknown00)) || (Unknown168 == 1 && func_0026CEA8(&message->Unknown00)) ||
-        (Unknown168 == 2 && func_0026CE88(&message->Unknown00)) || (Unknown168 == 3 && func_0026CE78(&message->Unknown00))) {
-        func_002AE7F0();
+    if ((Unknown168 == 0 && isLeftKey(&message->Unknown00)) || (Unknown168 == 1 && isRightKey(&message->Unknown00)) ||
+        (Unknown168 == 2 && isDownKey(&message->Unknown00)) || (Unknown168 == 3 && isUpKey(&message->Unknown00))) {
+        decrease();
         if (Unknown188) {
             Unknown188->unknownSlot3(1);
         }
         if (Unknown0EC) {
-            Unknown0EC->func_002763B0(reinterpret_cast<const int*>(this));
+            Unknown0EC->onValueChange(reinterpret_cast<const int*>(this));
         }
         return 1;
     }
-    return func_0026CE08(message) != 0;
+    return isSelectKey(message) != 0;
 }
 #endif
 
@@ -779,32 +780,32 @@ void cFE3DWEntry::unknownSlot11()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
     Unknown110->unknownSlot11();
     if (Unknown114) {
         Unknown114->unknownSlot11();
     }
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AFF90__13cFE3DWListBoxP9cListNode);
+INCLUDE_ASM("fe/fe3dwidgets", addEntry__13cFE3DWListBoxP9cListNode);
 #ifdef SKIP_ASM
-void cFE3DWListBox::func_002AFF90(cListNode* node)
+void cFE3DWListBox::addEntry(cListNode* node)
 {
     Unknown114.addToEnd(node);
     Unknown110 = static_cast<cFE3DWidget*>(Unknown114.first());
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002AFFD0__13cFE3DWListBox);
+INCLUDE_ASM("fe/fe3dwidgets", getSelectedIndex__13cFE3DWListBox);
 #ifdef SKIP_ASM
-int cFE3DWListBox::func_002AFFD0()
+int cFE3DWListBox::getSelectedIndex()
 {
     if (Unknown110) {
-        return Unknown110->func_002ABEC0();
+        return Unknown110->getIndex();
     }
     return -1;
 }
@@ -816,7 +817,7 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__13cFE3DWListBoxPC14tFE3DUnknown74);
 int cFE3DWListBox::unknownSlot28(const tFE3DUnknown74* message)
 {
     if (Unknown110) {
-        if (func_0026CE98(&message->Unknown00)) {
+        if (isLeftKey(&message->Unknown00)) {
             Unknown110->unknownSlot29(0);
             Unknown110 = static_cast<cFE3DWidget*>(Unknown110->Prev);
             if (Unknown110->isSentinel()) {
@@ -824,11 +825,11 @@ int cFE3DWListBox::unknownSlot28(const tFE3DUnknown74* message)
             }
             Unknown110->unknownSlot29(1);
             if (Unknown0EC) {
-                Unknown0EC->func_002763B0(reinterpret_cast<const int*>(this));
+                Unknown0EC->onValueChange(reinterpret_cast<const int*>(this));
             }
             return 1;
         }
-        if (func_0026CEA8(&message->Unknown00)) {
+        if (isRightKey(&message->Unknown00)) {
             Unknown110->unknownSlot29(0);
             Unknown110 = static_cast<cFE3DWidget*>(Unknown110->Next);
             if (Unknown110->isSentinel()) {
@@ -836,7 +837,7 @@ int cFE3DWListBox::unknownSlot28(const tFE3DUnknown74* message)
             }
             Unknown110->unknownSlot29(1);
             if (Unknown0EC) {
-                Unknown0EC->func_002763B0(reinterpret_cast<const int*>(this));
+                Unknown0EC->onValueChange(reinterpret_cast<const int*>(this));
             }
             return 1;
         }
@@ -890,17 +891,17 @@ cFE3DWNameEntry::cFE3DWNameEntry()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0410__15cFE3DWNameEntry);
+INCLUDE_ASM("fe/fe3dwidgets", getSelectedChar__15cFE3DWNameEntry);
 #ifdef SKIP_ASM
-char cFE3DWNameEntry::func_002B0410()
+char cFE3DWNameEntry::getSelectedChar()
 {
     return D_003B7F58[Unknown110];
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0428__15cFE3DWNameEntryc);
+INCLUDE_ASM("fe/fe3dwidgets", selectChar__15cFE3DWNameEntryc);
 #ifdef SKIP_ASM
-void cFE3DWNameEntry::func_002B0428(char value)
+void cFE3DWNameEntry::selectChar(char value)
 {
     for (int i = 0; i < 0x2A; i++) {
         if (D_003B7F58[i] == value) {
@@ -942,9 +943,9 @@ void cFE3DWNameEntry::unknownSlot11()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
     t4Vector position = Unknown80;
     for (int i = 0; i < 42; i++) {
         float x = (i % Unknown114) * D_00348464 * Unknown118 + position.Vector.X;
@@ -954,31 +955,31 @@ void cFE3DWNameEntry::unknownSlot11()
         text[1] = 0;
         if (i == Unknown110 && Unknown0A0) {
             if (Unknown11C) {
-                cFont* font = D_00337C58->Unknown60;
+                cFont* font = cAppMan::TheAppMan->Unknown60;
                 float cursorY = y + font->MaxCharHeight * Unknown118 * 0.5f + 2.0f;
-                Unknown11C->func_002ACB20(t4Vector(x + 1.0f, cursorY, 0.0f, 1.0f));
+                Unknown11C->setPosition(t4Vector(x + 1.0f, cursorY, 0.0f, 1.0f));
                 Unknown11C->unknownSlot11();
             }
-            D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown0AC));
+            D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown0AC));
         } else {
-            D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown0BC));
+            D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown0BC));
         }
         if (text[0] == 'e') {
-            cFont* font = D_00337C58->Unknown60;
-            float scale = Unknown118 * D_0034846C;
-            float textY = y + font->MaxCharHeight * (Unknown118 - D_0034846C) * 0.5f;
-            font->func_0019D770(scale, x, textY,
-                          func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x112));
+            cFont* font = cAppMan::TheAppMan->Unknown60;
+            float scale = Unknown118 * kNameEntryLastCellScale;
+            float textY = y + font->MaxCharHeight * (Unknown118 - kNameEntryLastCellScale) * 0.5f;
+            font->textCentred(scale, x, textY,
+                          LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x112));
         } else if (text[0] == 'd') {
-            cFont* font = D_00337C58->Unknown60;
+            cFont* font = cAppMan::TheAppMan->Unknown60;
             float height = font->MaxCharHeight * Unknown118;
-            float iconY = y + height - static_cast<tOverlayRecord*>(func_002AC4B0(this, 0x3B))->ScaleY;
-            func_0014EED0(func_002AC4B0(this, 0x3B), x, iconY, 0x20, 1.0f, 1.0f);
+            float iconY = y + height - static_cast<tOverlayRecord*>(getOverlay(this, 0x3B))->ScaleY;
+            func_0014EED0(getOverlay(this, 0x3B), x, iconY, 0x20, 1.0f, 1.0f);
         } else {
-            D_00337C58->Unknown60->func_0019D6E0(Unknown118, x, y, text);
+            cAppMan::TheAppMan->Unknown60->textCentred(Unknown118, x, y, text);
         }
     }
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
@@ -988,13 +989,13 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__15cFE3DWNameEntryPC14tFE3DUnknown74
 // sound number in Unknown120.
 int cFE3DWNameEntry::unknownSlot28(const tFE3DUnknown74* message)
 {
-    if (message->Index != D_00337C58->Unknown734->Unknown05 - 1) {
+    if (message->Index != cAppMan::TheAppMan->Unknown734->Unknown05 - 1) {
         return 0;
     }
     if (!message->Unknown00) {
         return 0;
     }
-    if (func_0026CE98(&message->Unknown00)) {
+    if (isLeftKey(&message->Unknown00)) {
         if (Unknown114 > 1) {
             if (Unknown110 % Unknown114 == 0) {
                 Unknown110 += Unknown114 - 1;
@@ -1005,12 +1006,12 @@ int cFE3DWNameEntry::unknownSlot28(const tFE3DUnknown74* message)
                 Unknown110--;
             }
         }
-        if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
+        if (cAppMan::TheAppMan->Unknown734) {
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
         }
         return 1;
     }
-    if (func_0026CEA8(&message->Unknown00)) {
+    if (isRightKey(&message->Unknown00)) {
         if (Unknown114 > 1) {
             int column = Unknown110 % Unknown114;
             if (column == Unknown114 - 1) {
@@ -1024,12 +1025,12 @@ int cFE3DWNameEntry::unknownSlot28(const tFE3DUnknown74* message)
                 Unknown110++;
             }
         }
-        if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
+        if (cAppMan::TheAppMan->Unknown734) {
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
         }
         return 1;
     }
-    if (func_0026CE78(&message->Unknown00)) {
+    if (isUpKey(&message->Unknown00)) {
         int count = 42;
         if ((count + Unknown114 - 1) / Unknown114 > 1) {
             if (Unknown110 / Unknown114 == 0) {
@@ -1045,12 +1046,12 @@ int cFE3DWNameEntry::unknownSlot28(const tFE3DUnknown74* message)
                 Unknown110 -= Unknown114;
             }
         }
-        if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
+        if (cAppMan::TheAppMan->Unknown734) {
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
         }
         return 1;
     }
-    if (func_0026CE88(&message->Unknown00)) {
+    if (isDownKey(&message->Unknown00)) {
         int rows = (Unknown114 + 41) / Unknown114;
         if (rows > 1) {
             if (Unknown110 / Unknown114 < rows - 1) {
@@ -1062,22 +1063,22 @@ int cFE3DWNameEntry::unknownSlot28(const tFE3DUnknown74* message)
                 Unknown110 %= Unknown114;
             }
         }
-        if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
+        if (cAppMan::TheAppMan->Unknown734) {
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[0]);
         }
         return 1;
     }
-    if (func_0026CE08(message)) {
-        Unknown0EC->func_002759A0(this);
-        if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[1]);
+    if (isSelectKey(message)) {
+        Unknown0EC->onSelect(this);
+        if (cAppMan::TheAppMan->Unknown734) {
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[1]);
         }
         return 1;
     }
-    if (func_0026CE30(message)) {
-        Unknown0EC->func_00275888(this);
-        if (D_00337C58->Unknown734) {
-            D_00337C58->Unknown734->UnknownA4->func_00271478(Unknown120[2]);
+    if (isBackKey(message)) {
+        Unknown0EC->onBack(this);
+        if (cAppMan::TheAppMan->Unknown734) {
+            cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown120[2]);
         }
         return 1;
     }
@@ -1094,7 +1095,7 @@ cFE3DWText::cFE3DWText(cFE3DState* state, cFE3DWidget* parent, cFont* font)
       Unknown120(0),
       Unknown124(-1)
 {
-    Unknown12C.func_00196028(Unknown110);
+    Unknown12C.setFont(Unknown110);
     cFE3DWText::unknownSlot38(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
     func_002B4E60(1);
     Unknown11C = false;
@@ -1108,11 +1109,11 @@ void cFE3DWText::unknownSlot11()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
-    Unknown12C.func_001957D8(-1, 0);
-    graphics->func_001E9458(saved);
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
+    Unknown12C.draw(-1, 0);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
@@ -1128,76 +1129,76 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__10cFE3DWTextP8t4Vector);
 #ifdef SKIP_ASM
 void cFE3DWText::unknownSlot37(t4Vector* out)
 {
-    *out = t4Vector(Unknown12C.func_001964D8(), Unknown12C.func_00196530(), 0.0f, 0.0f);
+    *out = t4Vector(Unknown12C.getWidth(), Unknown12C.getHeight(), 0.0f, 0.0f);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0F18__10cFE3DWTextPCUs);
+INCLUDE_ASM("fe/fe3dwidgets", setUnicodeString__10cFE3DWTextPCUs);
 #ifdef SKIP_ASM
-void cFE3DWText::func_002B0F18(const unsigned short* text)
+void cFE3DWText::setUnicodeString(const unsigned short* text)
 {
-    Unknown12C.func_00195FF0();
-    func_002B1008(text);
+    Unknown12C.clearText();
+    setUnicodeStringPrivate(text);
     Unknown120 = 1;
     Unknown124 = -1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0F68__FP11cFE3DWidgeti);
+INCLUDE_ASM("fe/fe3dwidgets", setTextByID__FP11cFE3DWidgeti);
 #ifdef SKIP_ASM
 // Sets a text widget's text from a string id.
-void func_002B0F68(cFE3DWidget* widget, int id)
+void setTextByID(cFE3DWidget* widget, int id)
 {
     cFE3DWText* text = static_cast<cFE3DWText*>(widget);
-    text->Unknown12C.func_00195FF0();
-    text->func_002B1070(id);
+    text->Unknown12C.clearText();
+    text->setUnicodeStringByID(id);
     text->Unknown124 = id;
     text->Unknown120 = 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B0FB8__FP11cFE3DWidgetPCc);
+INCLUDE_ASM("fe/fe3dwidgets", setText__FP11cFE3DWidgetPCc);
 #ifdef SKIP_ASM
 // Sets a text widget's text from a string.
-void func_002B0FB8(cFE3DWidget* widget, const char* string)
+void setText(cFE3DWidget* widget, const char* string)
 {
     cFE3DWText* text = static_cast<cFE3DWText*>(widget);
-    text->Unknown12C.func_00195FF0();
-    text->func_002B10C8(string);
+    text->Unknown12C.clearText();
+    text->setAsciiString(string);
     text->Unknown120 = 0;
     text->Unknown124 = -1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1008__10cFE3DWTextPCUs);
+INCLUDE_ASM("fe/fe3dwidgets", setUnicodeStringPrivate__10cFE3DWTextPCUs);
 #ifdef SKIP_ASM
-void cFE3DWText::func_002B1008(const unsigned short* text)
+void cFE3DWText::setUnicodeStringPrivate(const unsigned short* text)
 {
-    Unknown12C.func_00196028(Unknown110);
-    Unknown12C.func_00196070(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
-    Unknown12C.func_00196088(text);
+    Unknown12C.setFont(Unknown110);
+    Unknown12C.setRect(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
+    Unknown12C.addText(text);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1070__10cFE3DWTexti);
+INCLUDE_ASM("fe/fe3dwidgets", setUnicodeStringByID__10cFE3DWTexti);
 #ifdef SKIP_ASM
-void cFE3DWText::func_002B1070(int id)
+void cFE3DWText::setUnicodeStringByID(int id)
 {
-    func_002B1008(func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id));
+    setUnicodeStringPrivate(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id));
     Unknown124 = id;
     Unknown120 = 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B10C8__10cFE3DWTextPCc);
+INCLUDE_ASM("fe/fe3dwidgets", setAsciiString__10cFE3DWTextPCc);
 #ifdef SKIP_ASM
-void cFE3DWText::func_002B10C8(const char* text)
+void cFE3DWText::setAsciiString(const char* text)
 {
-    Unknown12C.func_00196028(Unknown110);
-    Unknown12C.func_00196070(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
+    Unknown12C.setFont(Unknown110);
+    Unknown12C.setRect(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
     Unknown120 = 0;
     Unknown124 = -1;
-    Unknown12C.func_00196128(text);
+    Unknown12C.addText(text);
 }
 #endif
 
@@ -1225,7 +1226,7 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__20cFE3DWSingleLineText);
 void cFE3DWSingleLineText::unknownSlot39()
 {
     if (Unknown11C != 0 && Unknown120 >= 0) {
-        func_002B15E8(Unknown120);
+        setUnicodeStringByID(Unknown120);
     }
 }
 #endif
@@ -1237,26 +1238,26 @@ void cFE3DWSingleLineText::unknownSlot11()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
-    D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
+    D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
     if (Unknown11C) {
         if (Unknown114) {
-            Unknown110->func_0019D568(Unknown118, Unknown80.Vector.X, Unknown80.Vector.Y,
+            Unknown110->textShadowed(Unknown118, Unknown80.Vector.X, Unknown80.Vector.Y,
                           static_cast<const unsigned short*>(Unknown124));
         } else {
             Unknown110->text(Unknown80.Vector.X, Unknown80.Vector.Y, static_cast<const unsigned short*>(Unknown124), Unknown118);
         }
     } else {
         if (Unknown114) {
-            Unknown110->func_0019D3F0(Unknown118, Unknown80.Vector.X, Unknown80.Vector.Y,
+            Unknown110->textShadowed(Unknown118, Unknown80.Vector.X, Unknown80.Vector.Y,
                                       static_cast<const char*>(Unknown124));
         } else {
             Unknown110->text(Unknown80.Vector.X, Unknown80.Vector.Y, static_cast<const char*>(Unknown124), Unknown118);
         }
     }
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
@@ -1273,7 +1274,7 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__20cFE3DWSingleLineTextP8t4Vector);
 void cFE3DWSingleLineText::unknownSlot37(t4Vector* out)
 {
     *out = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-    if (func_002B4A50()) {
+    if (isEmpty()) {
         return;
     }
     if (Unknown11C) {
@@ -1289,9 +1290,9 @@ void cFE3DWSingleLineText::unknownSlot37(t4Vector* out)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B15D0__20cFE3DWSingleLineTextPCUs);
+INCLUDE_ASM("fe/fe3dwidgets", setUnicodeString__20cFE3DWSingleLineTextPCUs);
 #ifdef SKIP_ASM
-void cFE3DWSingleLineText::func_002B15D0(const unsigned short* text)
+void cFE3DWSingleLineText::setUnicodeString(const unsigned short* text)
 {
     Unknown124 = text;
     Unknown11C = 1;
@@ -1299,19 +1300,19 @@ void cFE3DWSingleLineText::func_002B15D0(const unsigned short* text)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B15E8__20cFE3DWSingleLineTexti);
+INCLUDE_ASM("fe/fe3dwidgets", setUnicodeStringByID__20cFE3DWSingleLineTexti);
 #ifdef SKIP_ASM
-void cFE3DWSingleLineText::func_002B15E8(int id)
+void cFE3DWSingleLineText::setUnicodeStringByID(int id)
 {
-    Unknown124 = func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id);
+    Unknown124 = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), id);
     Unknown120 = id;
     Unknown11C = 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1638__20cFE3DWSingleLineTextPCc);
+INCLUDE_ASM("fe/fe3dwidgets", setAsciiString__20cFE3DWSingleLineTextPCc);
 #ifdef SKIP_ASM
-void cFE3DWSingleLineText::func_002B1638(const char* text)
+void cFE3DWSingleLineText::setAsciiString(const char* text)
 {
     Unknown124 = text;
     Unknown120 = -1;
@@ -1319,30 +1320,30 @@ void cFE3DWSingleLineText::func_002B1638(const char* text)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B15D0__28cFE3DWBufferedSingleLineTextPCUs);
+INCLUDE_ASM("fe/fe3dwidgets", setUnicodeString__28cFE3DWBufferedSingleLineTextPCUs);
 #ifdef SKIP_ASM
-void cFE3DWBufferedSingleLineText::func_002B15D0(const unsigned short* text)
+void cFE3DWBufferedSingleLineText::setUnicodeString(const unsigned short* text)
 {
-    func_0017CC80(Unknown130, text);
-    cFE3DWSingleLineText::func_002B15D0(Unknown130);
+    copyText(Unknown130, text);
+    cFE3DWSingleLineText::setUnicodeString(Unknown130);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B15E8__28cFE3DWBufferedSingleLineTexti);
+INCLUDE_ASM("fe/fe3dwidgets", setUnicodeStringByID__28cFE3DWBufferedSingleLineTexti);
 #ifdef SKIP_ASM
-void cFE3DWBufferedSingleLineText::func_002B15E8(int id)
+void cFE3DWBufferedSingleLineText::setUnicodeStringByID(int id)
 {
     Unknown130[0] = 0;
-    cFE3DWSingleLineText::func_002B15E8(id);
+    cFE3DWSingleLineText::setUnicodeStringByID(id);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1638__28cFE3DWBufferedSingleLineTextPCc);
+INCLUDE_ASM("fe/fe3dwidgets", setAsciiString__28cFE3DWBufferedSingleLineTextPCc);
 #ifdef SKIP_ASM
-void cFE3DWBufferedSingleLineText::func_002B1638(const char* text)
+void cFE3DWBufferedSingleLineText::setAsciiString(const char* text)
 {
     libc__strcpy_newlib_(reinterpret_cast<char*>(Unknown130), text);
-    cFE3DWSingleLineText::func_002B1638(reinterpret_cast<char*>(Unknown130));
+    cFE3DWSingleLineText::setAsciiString(reinterpret_cast<char*>(Unknown130));
 }
 #endif
 
@@ -1369,18 +1370,18 @@ void cFE3DWColouredText::unknownSlot11()
     if (!Unknown14) {
         return;
     }
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
     float x = Unknown80.Vector.X;
-    graphics->func_001E9458(saved + Unknown70);
+    graphics->SetDrawLayer(saved + Unknown70);
     if (Unknown140 > 0) {
-        D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown130));
+        D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown130));
         if (Unknown11C) {
             unsigned short buffer[256];
-            func_0017CD30(buffer, static_cast<const unsigned short*>(Unknown124), Unknown140);
+            copyTextPart(buffer, static_cast<const unsigned short*>(Unknown124), Unknown140);
             buffer[Unknown140] = 0;
             if (Unknown114) {
-                Unknown110->func_0019D568(Unknown118, x, Unknown80.Vector.Y, buffer);
+                Unknown110->textShadowed(Unknown118, x, Unknown80.Vector.Y, buffer);
             } else {
                 Unknown110->text(x, Unknown80.Vector.Y, buffer, Unknown118);
             }
@@ -1390,32 +1391,32 @@ void cFE3DWColouredText::unknownSlot11()
             strncpy(buffer, static_cast<const char*>(Unknown124), Unknown140);
             buffer[Unknown140] = 0;
             if (Unknown114) {
-                Unknown110->func_0019D3F0(Unknown118, x, Unknown80.Vector.Y, buffer);
+                Unknown110->textShadowed(Unknown118, x, Unknown80.Vector.Y, buffer);
             } else {
                 Unknown110->text(x, Unknown80.Vector.Y, buffer, Unknown118);
             }
             x += Unknown110->textExtent(buffer, 0, Unknown118);
         }
-        D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
+        D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
     } else {
-        D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown130));
+        D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown130));
     }
     if (Unknown11C) {
         const unsigned short* text = static_cast<const unsigned short*>(Unknown124) + Unknown140 + 1;
         if (Unknown114) {
-            Unknown110->func_0019D568(Unknown118, x, Unknown80.Vector.Y, text);
+            Unknown110->textShadowed(Unknown118, x, Unknown80.Vector.Y, text);
         } else {
             Unknown110->text(x, Unknown80.Vector.Y, text, Unknown118);
         }
     } else {
         const char* text = static_cast<const char*>(Unknown124) + Unknown140 + 1;
         if (Unknown114) {
-            Unknown110->func_0019D3F0(Unknown118, x, Unknown80.Vector.Y, text);
+            Unknown110->textShadowed(Unknown118, x, Unknown80.Vector.Y, text);
         } else {
             Unknown110->text(x, Unknown80.Vector.Y, text, Unknown118);
         }
     }
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
@@ -1445,7 +1446,7 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B1A68__18cFE3DWColouredText);
 void cFE3DWColouredText::func_002B1A68()
 {
     Unknown140 = -1;
-    if (func_002B4A50()) {
+    if (isEmpty()) {
         return;
     }
     if (Unknown11C) {
@@ -1486,7 +1487,7 @@ cFE3DScrollingText::cFE3DScrollingText(cFE3DState* state, cFE3DWidget* parent, c
       Unknown1B8(1)
 {
     MEM_fill(Unknown110, 0xFFFFFFFF, sizeof(Unknown110));
-    func_002B1FA8();
+    clearLines();
 }
 #endif
 
@@ -1496,7 +1497,7 @@ void cFE3DScrollingText::unknownSlot39()
 {
     Unknown1B0 = Unknown100.Vector.Y / (Unknown188->MaxCharHeight * Unknown18C + Unknown1AC);
     Unknown194 = Unknown198;
-    func_002B1FA8();
+    clearLines();
 }
 #endif
 
@@ -1513,9 +1514,9 @@ void cFE3DScrollingText::func_002B1DA0(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1DE8__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", scrollUp__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-void cFE3DScrollingText::func_002B1DE8()
+void cFE3DScrollingText::scrollUp()
 {
     for (int i = 1; i < Unknown1B0; i++) {
         Unknown110[i - 1] = Unknown110[i];
@@ -1524,9 +1525,9 @@ void cFE3DScrollingText::func_002B1DE8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1E58__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", scrollDown__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-void cFE3DScrollingText::func_002B1E58()
+void cFE3DScrollingText::scrollDown()
 {
     for (int i = Unknown1B0 - 1; i > 0; i--) {
         Unknown110[i] = Unknown110[i - 1];
@@ -1535,9 +1536,9 @@ void cFE3DScrollingText::func_002B1E58()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1EA0__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", countLines__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-int cFE3DScrollingText::func_002B1EA0()
+int cFE3DScrollingText::countLines()
 {
     int count = 0;
     for (int i = 0; i < Unknown1B0; i++) {
@@ -1549,11 +1550,11 @@ int cFE3DScrollingText::func_002B1EA0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1EE8__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", addNextLine__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-void cFE3DScrollingText::func_002B1EE8()
+void cFE3DScrollingText::addNextLine()
 {
-    if (func_002B1EA0() < Unknown1B0 && Unknown194 >= Unknown198 && Unknown194 <= Unknown19C) {
+    if (countLines() < Unknown1B0 && Unknown194 >= Unknown198 && Unknown194 <= Unknown19C) {
         int index = Unknown194;
         if (Unknown1A0 == 0) {
             Unknown194 = index + 1;
@@ -1563,16 +1564,16 @@ void cFE3DScrollingText::func_002B1EE8()
             func_002B1DA0(index);
         }
     }
-    if (func_002B1EA0() == 0) {
+    if (countLines() == 0) {
         Unknown194 = Unknown1A0 == 0 ? Unknown198 : Unknown19C;
-        func_002B1FA8();
+        clearLines();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1FA8__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", clearLines__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-void cFE3DScrollingText::func_002B1FA8()
+void cFE3DScrollingText::clearLines()
 {
     int i = 0;
     if (Unknown1B0 > 0) {
@@ -1584,9 +1585,9 @@ void cFE3DScrollingText::func_002B1FA8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B1FF0__18cFE3DScrollingTextf);
+INCLUDE_ASM("fe/fe3dwidgets", setSpeed__18cFE3DScrollingTextf);
 #ifdef SKIP_ASM
-void cFE3DScrollingText::func_002B1FF0(float value)
+void cFE3DScrollingText::setSpeed(float value)
 {
     float limit = Unknown188->MaxCharHeight * 0.35f;
     if (value < 0.1f) {
@@ -1616,14 +1617,14 @@ void cFE3DScrollingText::unknownSlot11()
         return;
     }
     cFont* font = Unknown188;
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     float y = Unknown80.Vector.Y - Unknown1A4;
     float step = font->MaxCharHeight * Unknown18C + Unknown1AC;
-    int saved = graphics->func_001E9448();
-    graphics->func_001E9458(saved + Unknown70);
+    int saved = graphics->GetDrawLayer();
+    graphics->SetDrawLayer(saved + Unknown70);
     for (int i = 0; i < Unknown1B0; i++) {
         if (Unknown110[i] != -1 &&
-            *func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), Unknown110[i]) != D_00337E50) {
+            *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), Unknown110[i]) != D_00337E50) {
             float alpha = 1.0f;
             if (i == 0) {
                 alpha = 1.0f - EA::Math::fAbs(Unknown1A4) / step;
@@ -1638,8 +1639,8 @@ void cFE3DScrollingText::unknownSlot11()
             if (Unknown1A0 == 1) {
                 alpha = 1.0f - alpha;
             }
-            int heading = *func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), Unknown110[i]) == D_00337E48;
-            const unsigned short* text = func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), Unknown110[i]);
+            int heading = *LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), Unknown110[i]) == D_00337E48;
+            const unsigned short* text = LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), Unknown110[i]);
             if (heading) {
                 font = Unknown188;
                 text++;
@@ -1653,18 +1654,18 @@ void cFE3DScrollingText::unknownSlot11()
             if (heading) {
                 tVec4F colour = Unknown0AC;
                 colour.X = alpha;
-                D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(colour));
+                D_00337FE8.setColour(reinterpret_cast<const tARGB&>(colour));
                 if (Unknown1B8) {
-                    font->func_0019D568(Unknown18C, x, y, text);
+                    font->textShadowed(Unknown18C, x, y, text);
                 } else {
                     font->text(x, y, text, Unknown18C);
                 }
             } else {
                 tVec4F colour = Unknown0BC;
                 colour.X = alpha;
-                D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(colour));
+                D_00337FE8.setColour(reinterpret_cast<const tARGB&>(colour));
                 if (Unknown1B4) {
-                    font->func_0019D568(Unknown18C, x, y, text);
+                    font->textShadowed(Unknown18C, x, y, text);
                 } else {
                     font->text(x, y, text, Unknown18C);
                 }
@@ -1672,7 +1673,7 @@ void cFE3DScrollingText::unknownSlot11()
         }
         y += step;
     }
-    graphics->func_001E9458(saved);
+    graphics->SetDrawLayer(saved);
 }
 #endif
 
@@ -1689,16 +1690,16 @@ void cFE3DScrollingText::unknownSlot12()
         float step = Unknown188->MaxCharHeight * Unknown18C + Unknown1AC;
         if (step < EA::Math::fAbs(Unknown1A4)) {
             if (Unknown1A0 == 0) {
-                func_002B1DE8();
+                scrollUp();
             } else {
-                func_002B1E58();
+                scrollDown();
             }
             if (Unknown1A4 > 0.0f) {
                 Unknown1A4 = Unknown1A4 - step;
             } else {
                 Unknown1A4 = Unknown1A4 + step;
             }
-            func_002B1EE8();
+            addNextLine();
         }
     }
     unknownSlot8();
@@ -1709,19 +1710,19 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__18cFE3DScrollingTextPC14tFE3DUnknow
 #ifdef SKIP_ASM
 int cFE3DScrollingText::unknownSlot28(const tFE3DUnknown74* message)
 {
-    if (func_0026CE78(&message->Unknown00)) {
+    if (isUpKey(&message->Unknown00)) {
         if (Unknown1A0 == 0) {
-            func_002B1FF0(Unknown1A8 + 0.1f);
+            setSpeed(Unknown1A8 + 0.1f);
         } else {
-            func_002B1FF0(Unknown1A8 - 0.1f);
+            setSpeed(Unknown1A8 - 0.1f);
         }
         return 1;
     }
-    if (func_0026CE88(&message->Unknown00)) {
+    if (isDownKey(&message->Unknown00)) {
         if (Unknown1A0 == 1) {
-            func_002B1FF0(Unknown1A8 + 0.1f);
+            setSpeed(Unknown1A8 + 0.1f);
         } else {
-            func_002B1FF0(Unknown1A8 - 0.1f);
+            setSpeed(Unknown1A8 - 0.1f);
         }
         return 1;
     }
@@ -1729,7 +1730,7 @@ int cFE3DScrollingText::unknownSlot28(const tFE3DUnknown74* message)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", _GLOBAL_$I$func_002B3950__16cFE3DProgressBarf);
+INCLUDE_ASM("fe/fe3dwidgets", _GLOBAL_$I$setValue__16cFE3DProgressBarf);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B26B0__18cFE3DScrollingTexti);
 
@@ -1745,35 +1746,35 @@ void cFE3DScrollingText::unknownSlot37(t4Vector* out)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B26D8__18cFE3DScrollingTextf);
+INCLUDE_ASM("fe/fe3dwidgets", setLineSpacing__18cFE3DScrollingTextf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B26E0__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", getLineSpacing__18cFE3DScrollingText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B26E8__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", getSpeed__18cFE3DScrollingText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B26F0__18cFE3DScrollingTexti);
+INCLUDE_ASM("fe/fe3dwidgets", setDirection__18cFE3DScrollingTexti);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B26F8__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", getDirection__18cFE3DScrollingText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2700__18cFE3DScrollingTexti);
+INCLUDE_ASM("fe/fe3dwidgets", setLastString__18cFE3DScrollingTexti);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2708__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", getLastString__18cFE3DScrollingText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2710__18cFE3DScrollingTexti);
+INCLUDE_ASM("fe/fe3dwidgets", setFirstString__18cFE3DScrollingTexti);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2718__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", getFirstString__18cFE3DScrollingText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2720__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", getNextString__18cFE3DScrollingText);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B2728__18cFE3DScrollingTexti);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B2730__18cFE3DScrollingText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2738__18cFE3DScrollingTextf);
+INCLUDE_ASM("fe/fe3dwidgets", setTextScale__18cFE3DScrollingTextf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2740__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", getTextScale__18cFE3DScrollingText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2748__18cFE3DScrollingText);
+INCLUDE_ASM("fe/fe3dwidgets", getFont__18cFE3DScrollingText);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_18cFE3DScrollingText);
 #ifdef SKIP_ASM
@@ -1837,13 +1838,13 @@ void cFE3DWNameEntry::unknownSlot12()
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B2A08__15cFE3DWNameEntryP11cFE3DWidget);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2A10__15cFE3DWNameEntryf);
+INCLUDE_ASM("fe/fe3dwidgets", setTextScale__15cFE3DWNameEntryf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2A18__15cFE3DWNameEntry);
+INCLUDE_ASM("fe/fe3dwidgets", getTextScale__15cFE3DWNameEntry);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2A20__15cFE3DWNameEntryi);
+INCLUDE_ASM("fe/fe3dwidgets", setNumColumns__15cFE3DWNameEntryi);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2A28__15cFE3DWNameEntry);
+INCLUDE_ASM("fe/fe3dwidgets", getNumColumns__15cFE3DWNameEntry);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_15cFE3DWNameEntry);
 #ifdef SKIP_ASM
@@ -1857,7 +1858,7 @@ INCLUDE_ASM("fe/fe3dwidgets", __15cFE3DWNameEntryP10cFE3DStateP11cFE3DWidgeti);
 
 INCLUDE_ASM("fe/fe3dwidgets", __tf15cFE3DWNameEntry);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2CA8__13cFE3DWListBox);
+INCLUDE_ASM("fe/fe3dwidgets", getSelected__13cFE3DWListBox);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_13cFE3DWListBox);
 #ifdef SKIP_ASM
@@ -1897,213 +1898,213 @@ void cFE3DWEntry::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3158__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isWidgetCentredVertically__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3158()
+int cFE3DWEntry::isWidgetCentredVertically()
 {
     return (Unknown130 & 0xC) == 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3168__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isWidgetAlignedBottom__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3168()
+int cFE3DWEntry::isWidgetAlignedBottom()
 {
     return (Unknown130 >> 3) & 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3178__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isWidgetAlignedTop__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3178()
+int cFE3DWEntry::isWidgetAlignedTop()
 {
     return (Unknown130 >> 2) & 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3188__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isWidgetCentred__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3188()
+int cFE3DWEntry::isWidgetCentred()
 {
     return Unknown130 == 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3198__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isWidgetCentredHorizontally__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3198()
+int cFE3DWEntry::isWidgetCentredHorizontally()
 {
     return (Unknown130 & 3) == 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B31A8__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isWidgetAlignedLeft__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B31A8()
+int cFE3DWEntry::isWidgetAlignedLeft()
 {
     return (Unknown130 >> 1) & 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B31B8__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isWidgetAlignedRight__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B31B8()
+int cFE3DWEntry::isWidgetAlignedRight()
 {
     return Unknown130 & 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B31C8__11cFE3DWEntryi);
+INCLUDE_ASM("fe/fe3dwidgets", setWidgetAlignment__11cFE3DWEntryi);
 #ifdef SKIP_ASM
-void cFE3DWEntry::func_002B31C8(int value)
+void cFE3DWEntry::setWidgetAlignment(int value)
 {
     Unknown130 = value;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B31D0__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", getWidgetAlignment__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B31D0()
+int cFE3DWEntry::getWidgetAlignment()
 {
     return Unknown130;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B31D8__11cFE3DWEntryRC8t4Vector);
+INCLUDE_ASM("fe/fe3dwidgets", setWidgetBox__11cFE3DWEntryRC8t4Vector);
 #ifdef SKIP_ASM
-void cFE3DWEntry::func_002B31D8(const t4Vector& value)
+void cFE3DWEntry::setWidgetBox(const t4Vector& value)
 {
     Unknown140 = value;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B31E8__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", getWidgetBox__11cFE3DWEntry);
 #ifdef SKIP_ASM
-t4Vector cFE3DWEntry::func_002B31E8()
+t4Vector cFE3DWEntry::getWidgetBox()
 {
     return Unknown140;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B31F8__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isEntryCentredVertically__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B31F8()
+int cFE3DWEntry::isEntryCentredVertically()
 {
     return (Unknown11C & 0xC) == 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3208__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isEntryAlignedBottom__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3208()
+int cFE3DWEntry::isEntryAlignedBottom()
 {
     return (Unknown11C >> 3) & 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3218__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isEntryAlignedTop__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3218()
+int cFE3DWEntry::isEntryAlignedTop()
 {
     return (Unknown11C >> 2) & 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3228__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isEntryCentred__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3228()
+int cFE3DWEntry::isEntryCentred()
 {
     return Unknown11C == 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3238__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isEntryCentredHorizontally__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3238()
+int cFE3DWEntry::isEntryCentredHorizontally()
 {
     return (Unknown11C & 3) == 0;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3248__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isEntryAlignedLeft__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3248()
+int cFE3DWEntry::isEntryAlignedLeft()
 {
     return (Unknown11C >> 1) & 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3258__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", isEntryAlignedRight__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3258()
+int cFE3DWEntry::isEntryAlignedRight()
 {
     return Unknown11C & 1;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3268__11cFE3DWEntryi);
+INCLUDE_ASM("fe/fe3dwidgets", setEntryAlignment__11cFE3DWEntryi);
 #ifdef SKIP_ASM
-void cFE3DWEntry::func_002B3268(int value)
+void cFE3DWEntry::setEntryAlignment(int value)
 {
     Unknown11C = value;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3270__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", getEntryAlignment__11cFE3DWEntry);
 #ifdef SKIP_ASM
-int cFE3DWEntry::func_002B3270()
+int cFE3DWEntry::getEntryAlignment()
 {
     return Unknown11C;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3278__11cFE3DWEntryRC8t4Vector);
+INCLUDE_ASM("fe/fe3dwidgets", setEntryBox__11cFE3DWEntryRC8t4Vector);
 #ifdef SKIP_ASM
-void cFE3DWEntry::func_002B3278(const t4Vector& value)
+void cFE3DWEntry::setEntryBox(const t4Vector& value)
 {
     Unknown120 = value;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3288__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", getEntryBox__11cFE3DWEntry);
 #ifdef SKIP_ASM
-t4Vector cFE3DWEntry::func_002B3288()
+t4Vector cFE3DWEntry::getEntryBox()
 {
     return Unknown120;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3298__11cFE3DWEntryf);
+INCLUDE_ASM("fe/fe3dwidgets", setSpacing__11cFE3DWEntryf);
 #ifdef SKIP_ASM
-void cFE3DWEntry::func_002B3298(float value)
+void cFE3DWEntry::setSpacing(float value)
 {
     Unknown118 = value;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B32A0__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", getSpacing__11cFE3DWEntry);
 #ifdef SKIP_ASM
-float cFE3DWEntry::func_002B32A0()
+float cFE3DWEntry::getSpacing()
 {
     return Unknown118;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B32A8__11cFE3DWEntryP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dwidgets", setWidget__11cFE3DWEntryP11cFE3DWidget);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B32F8__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", getWidget__11cFE3DWEntry);
 #ifdef SKIP_ASM
-cFE3DWidget* cFE3DWEntry::func_002B32F8()
+cFE3DWidget* cFE3DWEntry::getWidget()
 {
     return Unknown114;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3300__11cFE3DWEntryP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dwidgets", setEntry__11cFE3DWEntryP11cFE3DWidget);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3350__11cFE3DWEntry);
+INCLUDE_ASM("fe/fe3dwidgets", getEntry__11cFE3DWEntry);
 #ifdef SKIP_ASM
-cFE3DWidget* cFE3DWEntry::func_002B3350()
+cFE3DWidget* cFE3DWEntry::getEntry()
 {
     return Unknown110;
 }
@@ -2135,7 +2136,7 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__16cFE3DProgressBar);
 #ifdef SKIP_ASM
 void cFE3DProgressBar::unknownSlot39()
 {
-    func_002AE3C0();
+    placeArrows();
 }
 #endif
 
@@ -2149,31 +2150,31 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B3810__16cFE3DProgressBari);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3818__16cFE3DProgressBari);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3820__16cFE3DProgressBarf);
+INCLUDE_ASM("fe/fe3dwidgets", setHeight__16cFE3DProgressBarf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3860__16cFE3DProgressBarf);
+INCLUDE_ASM("fe/fe3dwidgets", setWidth__16cFE3DProgressBarf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B38A0__16cFE3DProgressBari);
+INCLUDE_ASM("fe/fe3dwidgets", setDirection__16cFE3DProgressBari);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B38A8__16cFE3DProgressBarRC6tVec4F);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B38D0__16cFE3DProgressBarRC6tVec4F);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B38F8__16cFE3DProgressBarRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", setEndColour__16cFE3DProgressBarRC6tVec4F);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3920__16cFE3DProgressBarRC6tVec4F);
+INCLUDE_ASM("fe/fe3dwidgets", setStartColour__16cFE3DProgressBarRC6tVec4F);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3948__16cFE3DProgressBarf);
+INCLUDE_ASM("fe/fe3dwidgets", setStep__16cFE3DProgressBarf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3950__16cFE3DProgressBarf);
+INCLUDE_ASM("fe/fe3dwidgets", setValue__16cFE3DProgressBarf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3958__16cFE3DProgressBarf);
+INCLUDE_ASM("fe/fe3dwidgets", setLowerLimit__16cFE3DProgressBarf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3960__16cFE3DProgressBarf);
+INCLUDE_ASM("fe/fe3dwidgets", setUpperLimit__16cFE3DProgressBarf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3968__16cFE3DProgressBarf);
+INCLUDE_ASM("fe/fe3dwidgets", setMinimum__16cFE3DProgressBarf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3970__16cFE3DProgressBarf);
+INCLUDE_ASM("fe/fe3dwidgets", setMaximum__16cFE3DProgressBarf);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3978__16cFE3DProgressBar);
 
@@ -2181,15 +2182,15 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B3980__16cFE3DProgressBar);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B3988__16cFE3DProgressBar);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3990__16cFE3DProgressBar);
+INCLUDE_ASM("fe/fe3dwidgets", getHeight__16cFE3DProgressBar);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3998__16cFE3DProgressBar);
+INCLUDE_ASM("fe/fe3dwidgets", getWidth__16cFE3DProgressBar);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B39A0__16cFE3DProgressBar);
+INCLUDE_ASM("fe/fe3dwidgets", getDirection__16cFE3DProgressBar);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B39A8__16cFE3DProgressBar);
+INCLUDE_ASM("fe/fe3dwidgets", getStep__16cFE3DProgressBar);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B39B0__16cFE3DProgressBar);
+INCLUDE_ASM("fe/fe3dwidgets", getValue__16cFE3DProgressBar);
 
 INCLUDE_ASM("fe/fe3dwidgets", destroyListNode__16cFE3DProgressBar);
 #ifdef SKIP_ASM
@@ -2218,33 +2219,33 @@ INCLUDE_ASM("fe/fe3dwidgets", __16cFE3DProgressBarP10cFE3DStateP11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dwidgets", __16cFE3DProgressBar);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3EC8__16cFE3DProgressBarP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dwidgets", setIncreaseArrow__16cFE3DProgressBarP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DProgressBar::func_002B3EC8(cFE3DWidget* value)
+void cFE3DProgressBar::setIncreaseArrow(cFE3DWidget* value)
 {
     Unknown18C = value;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3ED0__16cFE3DProgressBar);
+INCLUDE_ASM("fe/fe3dwidgets", getIncreaseArrow__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-cFE3DWidget* cFE3DProgressBar::func_002B3ED0()
+cFE3DWidget* cFE3DProgressBar::getIncreaseArrow()
 {
     return Unknown18C;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3ED8__16cFE3DProgressBarP11cFE3DWidget);
+INCLUDE_ASM("fe/fe3dwidgets", setDecreaseArrow__16cFE3DProgressBarP11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DProgressBar::func_002B3ED8(cFE3DWidget* value)
+void cFE3DProgressBar::setDecreaseArrow(cFE3DWidget* value)
 {
     Unknown188 = value;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3EE0__16cFE3DProgressBar);
+INCLUDE_ASM("fe/fe3dwidgets", getDecreaseArrow__16cFE3DProgressBar);
 #ifdef SKIP_ASM
-cFE3DWidget* cFE3DProgressBar::func_002B3EE0()
+cFE3DWidget* cFE3DProgressBar::getDecreaseArrow()
 {
     return Unknown188;
 }
@@ -2254,11 +2255,11 @@ INCLUDE_ASM("fe/fe3dwidgets", __tf16cFE3DProgressBar);
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot20__14cFE3DTiledIcon);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3F40__14cFE3DTiledIconff);
+INCLUDE_ASM("fe/fe3dwidgets", setTileUV__14cFE3DTiledIconff);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3F50__14cFE3DTiledIcon);
+INCLUDE_ASM("fe/fe3dwidgets", getTileV__14cFE3DTiledIcon);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B3F58__14cFE3DTiledIcon);
+INCLUDE_ASM("fe/fe3dwidgets", getTileU__14cFE3DTiledIcon);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_14cFE3DTiledIcon);
 #ifdef SKIP_ASM
@@ -2275,9 +2276,9 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot19__9cFE3DIcon);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B43F0__9cFE3DIconi);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B43F8__9cFE3DIconi);
+INCLUDE_ASM("fe/fe3dwidgets", setTexture__9cFE3DIconi);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4400__9cFE3DIcon);
+INCLUDE_ASM("fe/fe3dwidgets", getTexture__9cFE3DIcon);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_9cFE3DIcon);
 #ifdef SKIP_ASM
@@ -2318,23 +2319,23 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4A30__20cFE3DWSingleLineText);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4A38__20cFE3DWSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4A40__20cFE3DWSingleLineText);
+INCLUDE_ASM("fe/fe3dwidgets", getStringID__20cFE3DWSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4A48__20cFE3DWSingleLineText);
+INCLUDE_ASM("fe/fe3dwidgets", isUnicode__20cFE3DWSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4A50__20cFE3DWSingleLineText);
+INCLUDE_ASM("fe/fe3dwidgets", isEmpty__20cFE3DWSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4A80__20cFE3DWSingleLineTextf);
+INCLUDE_ASM("fe/fe3dwidgets", setTextScale__20cFE3DWSingleLineTextf);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4A88__20cFE3DWSingleLineText);
+INCLUDE_ASM("fe/fe3dwidgets", getTextScale__20cFE3DWSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4A90__20cFE3DWSingleLineTexti);
+INCLUDE_ASM("fe/fe3dwidgets", setShadow__20cFE3DWSingleLineTexti);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4A98__20cFE3DWSingleLineText);
+INCLUDE_ASM("fe/fe3dwidgets", hasShadow__20cFE3DWSingleLineText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4AA0__20cFE3DWSingleLineTextP5cFont);
+INCLUDE_ASM("fe/fe3dwidgets", setFont__20cFE3DWSingleLineTextP5cFont);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4AA8__20cFE3DWSingleLineText);
+INCLUDE_ASM("fe/fe3dwidgets", getFont__20cFE3DWSingleLineText);
 
 INCLUDE_ASM("fe/fe3dwidgets", __20cFE3DWSingleLineText);
 
@@ -2355,7 +2356,7 @@ void cFE3DWText::unknownSlot13(const t4Vector& value)
     t4Vector offset = value;
     offset.Vector.W = 0;
     Unknown80 += offset;
-    Unknown12C.func_00196070(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
+    Unknown12C.setRect(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
 }
 #endif
 
@@ -2364,8 +2365,8 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot38__10cFE3DWTextRC8t4Vector);
 void cFE3DWText::unknownSlot38(const t4Vector& value)
 {
     Unknown100 = value;
-    Unknown12C.func_00196070(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
-    Unknown12C.func_00196218(Unknown11C);
+    Unknown12C.setRect(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
+    Unknown12C.wrapText(Unknown11C);
 }
 #endif
 
@@ -2373,8 +2374,8 @@ INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__10cFE3DWText);
 #ifdef SKIP_ASM
 void cFE3DWText::unknownSlot39()
 {
-    Unknown12C.func_00196070(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
-    Unknown12C.func_00196218(Unknown11C);
+    Unknown12C.setRect(Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X, Unknown100.Vector.Y);
+    Unknown12C.wrapText(Unknown11C);
 }
 #endif
 
@@ -2395,13 +2396,13 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B4E60__10cFE3DWTexti);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B4EA0__10cFE3DWText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4EA8__10cFE3DWTextb);
+INCLUDE_ASM("fe/fe3dwidgets", setShadow__10cFE3DWTextb);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4EB8__10cFE3DWText);
+INCLUDE_ASM("fe/fe3dwidgets", hasShadow__10cFE3DWText);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4EC0__10cFE3DWTextP5cFont);
+INCLUDE_ASM("fe/fe3dwidgets", setFont__10cFE3DWTextP5cFont);
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B4EC8__10cFE3DWText);
+INCLUDE_ASM("fe/fe3dwidgets", getFont__10cFE3DWText);
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_10cFE3DWText);
 #ifdef SKIP_ASM

@@ -45,8 +45,10 @@ class cUnknown1F0E58 {
 public:
     cUnknown1F0E58();
     ~cUnknown1F0E58();
-    bool func_001F0E80(); // steps it; true once its count has reached the end
-    float func_001F0F48(); // its value
+    // Descriptive name: Advances the counter and tells whether it has reached its end.
+    bool update(); // steps it; true once its count has reached the end
+    // Descriptive name: Returns the counter's current value.
+    float getValue(); // its value
 
     /* 0x00 */ int Id; // -1 when free
     /* 0x04 */ int Start; // the step it starts in
@@ -58,17 +60,21 @@ public:
     /* 0x1C */ eUnknown1F0E58Type Type;
 };
 
-// Size 0x294: an object that takes its parameters in six ints (func_001F11C0) and is stepped each frame.
+// Size 0x294: an object that takes its parameters in six ints (addRecord) and is stepped each frame.
 class cUnknown1F10C0 {
 public:
     cUnknown1F10C0();
     ~cUnknown1F10C0();
-    void func_001F11C0(int a, int b, int c, int d, int e, int f);
+    // Descriptive name: Adds a record.
+    void addRecord(int a, int b, int c, int d, int e, int f);
     void func_001F12D0(); // update
-    void func_001F1258(); // removes every record
+    // Descriptive name: Empties the records.
+    void reset(); // removes every record
     void func_001F13B0(); // goes to the next step once every record of this one is over
-    int func_001F1448(int id); // the word at 0x14 of the record with that id, 0 if there is none
-    float func_001F1488(int id); // the value of the record with that id, 0 if there is none
+    // Descriptive name: Returns the count of the record with this id.
+    int getCount(int id); // the word at 0x14 of the record with that id, 0 if there is none
+    // Descriptive name: Returns the value of the record with this id.
+    float getValue(int id); // the value of the record with that id, 0 if there is none
 
     /* 0x000 */ int Step;
     /* 0x004 */ int NumActive; // the records of this step that are not over
@@ -119,11 +125,14 @@ struct tLoadPicture {
 };
 
 int func_0017CC48(const unsigned short* text); // the length of a text
-void func_002459B0(int mode, char* file);  // the picture of a game mode
-void func_00245A48(int track, char* file); // the picture of a track
-void func_00245B68(int rider, char* file); // the picture of a rider
+// Descriptive name: Writes the file name of the picture for the game mode.
+void getModePictureName(int mode, char* file);  // the picture of a game mode
+// Descriptive name: Writes the file name of the picture for the track.
+void getTrackPictureName(int track, char* file); // the picture of a track
+// Descriptive name: Writes the file name of the picture for the rider.
+void getRiderPictureName(int rider, char* file); // the picture of a rider
 
-// The kinds of prize, by number (descriptive names; 4 is a board). An enum: func_0016C420 orders its stores to the kind
+// The kinds of prize, by number (descriptive names; 4 is a board). An enum: addPrizes orders its stores to the kind
 // freely against those to the ints beside it.
 enum tPrizeKind {
     PRIZE_KIND_0,
@@ -138,34 +147,37 @@ enum tPrizeKind {
     PRIZE_KIND_9
 };
 
-// One of the prizes a race gave (0xC bytes); D_003353F8 is their number.
+// One of the prizes a race gave (0xC bytes); gNumPrizes is their number.
 struct tAIUnknown335400 {
     /* 0x0 */ int Unknown00;
     /* 0x4 */ tPrizeKind Unknown04;
     /* 0x8 */ int Unknown08; // its index
 };
-extern int D_003353F8;
-extern tAIUnknown335400 D_00335400[];
+// Descriptive name: How many prizes the last race gave.
+extern int gNumPrizes;
+// Descriptive name: The prizes the last race gave.
+extern tAIUnknown335400 gPrizes[];
 
 // The prizes of the race: returns how many there are, and sets prizes to the first one.
-// Descriptive name: getPrizes. Two functions show it in retail: func_0024F520 (main/loadmodules) and func_001C0050 of
+// Descriptive name: getPrizes. Two functions show it in retail: func_0024F520 (main/loadmodules) and onShow of
 // cUnlockedOverlay (ui/overlayman) both read the two symbols and end in a plain call, where the reads written in place
 // give a tail call (93.7% and 98.4%). There is no stack slot for the pointer. The other two functions with both reads
-// before a loop (func_001A88F8 in ui/overlayman, func_00232330 in _Unknown/tu_002307F0) match either way.
+// before a loop (updateOverlay in ui/overlayman, SayUnlocked in _Unknown/tu_002307F0) match either way.
 inline int getPrizes(const tAIUnknown335400*& prizes)
 {
-    prizes = D_00335400;
-    return D_003353F8;
+    prizes = gPrizes;
+    return gNumPrizes;
 }
 
 void func_0014EED0(void* record, float x, float y, int flags, float scaleX, float scaleY); // draws a picture record
 void func_001FC178(void* record, float x, float y, float width, float height, int flags);
 void func_001FC728(void* record, float x, float y, float width, float height, int flags, float a, float b);
-float func_00250E98(float angle); // a sine or cosine, as func_00250D60 is
+float fCos(float angle); // a sine or cosine, as fSin is
 extern int D_0032CA50;
 
 // The text ids of the two-player screen (0xE81 to 0xE84, set each time).
-extern int D_003463F8[4];
+// Descriptive name: The text ids of the two-player loading screen.
+extern int gTwoPlayerLoadTexts[4];
 
 void ASYNCFILE_setcallback(int handle, void (*callback)(int));
 int ASYNCFILE_load(const char* name, int flags);
@@ -174,7 +186,8 @@ int ASYNCFILE_cancel(int handle);
 int ASYNCFILE_release(int handle, void** out, int* size);
 
 // The path of the picture archive the loading screens open (data/textures/ps2load.big).
-extern char D_003463D8[];
+// Descriptive name: The path "data/textures/ps2load.big".
+extern char kLoadScreenArchive[];
 
 // The sound system object (D_00343050).
 extern cBXAudio* D_00343050;
@@ -198,14 +211,19 @@ public:
 
     void func_00244290(tLoadPicture* pictures, int count); // opens the archive to load the pictures
     void func_00244330();
-    int func_00245598(); // the track that is loading
-    void func_00244540(tSpinnerSlot* slots, int progress); // draws the ten pictures that show the progress
-    void func_002449F8(tSpinnerSlot* slots); // draws the two bars
-    void func_00244EE8(float x, float value);
+    // Descriptive name: Returns the track that is loaded.
+    int getLoadTrack(); // the track that is loading
+    // Descriptive name: Draws the icons that show the progress of the load.
+    void drawProgressIcons(tSpinnerSlot* slots, int progress); // draws the ten pictures that show the progress
+    // Descriptive name: Draws the border of the load screen.
+    void drawBorder(tSpinnerSlot* slots); // draws the two bars
+    // Descriptive name: Draws the spinning snowflake.
+    void drawFlake(float x, float value);
     // Draws a picture on a white panel with a black edge and shadow, and a label. Neither slots nor size is used.
     void func_002447A8(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
                        float size, int context);
-    void func_00244FC8(tSpinnerSlot* slots); // draws the background
+    // Descriptive name: Draws the backdrop of the load screen.
+    void drawBackdrop(tSpinnerSlot* slots); // draws the background
 
     /* 0x004 */ cUnknown1F8C98* Unknown04;
     /* 0x008 */ int Unknown08;

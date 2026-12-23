@@ -13,7 +13,7 @@ int SNDBANK_play(int bank, int patch, SNDPLAYOPTS* opts)
     if (SNDBANKI_valid(bank) < 0) {
         return -8;
     }
-    BANKVER5* header = D_00350FB8.banklist[bank].phdr;
+    BANKVER5* header = sndgs.banklist[bank].phdr;
     if (patch < 0 || patch >= header->numpatches) {
         return -8;
     }

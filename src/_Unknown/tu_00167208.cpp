@@ -5,9 +5,9 @@
 #include "_Unknown/tu_00167208.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", func_00167208__18cAggressionManager);
+INCLUDE_ASM("_Unknown/tu_00167208", initRelations__18cAggressionManager);
 #ifdef SKIP_ASM
-void cAggressionManager::func_00167208()
+void cAggressionManager::initRelations()
 {
     for (int i = 0; i < 12; i++) {
         for (int j = 0; j < 12; j++) {
@@ -628,9 +628,9 @@ int cAggressionManager::func_00167DE0(int first, int second)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", func_00167E00__18cAggressionManagerii);
+INCLUDE_ASM("_Unknown/tu_00167208", getRelation__18cAggressionManagerii);
 #ifdef SKIP_ASM
-int cAggressionManager::func_00167E00(int first, int second)
+int cAggressionManager::getRelation(int first, int second)
 {
     return Relations[first][second].UnknownC;
 }
@@ -666,23 +666,23 @@ int cAggressionManager::func_00167E60(int rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", func_00167EA0__18cAggressionManageriP15tAIUnknownEntryP19tAIUnknownTableSlot);
+INCLUDE_ASM("_Unknown/tu_00167208", setupRoster__18cAggressionManageriP15tAIUnknownEntryP19tAIUnknownTableSlot);
 #ifdef SKIP_ASM
 // Fills in how each entry's rider gets on with the others.
-void cAggressionManager::func_00167EA0(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots)
+void cAggressionManager::setupRoster(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots)
 {
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < count; j++) {
             int first = entries[i].Unknown38;
             int second = entries[j].Unknown38;
             if (entries[j].Unknown65 >= 0) {
-                entries[i].Unknown20[j].Unknown0 = slots[D_0032B390.func_00166550(entries[j].Unknown65)].Unknown18->Values[first].Unknown04;
+                entries[i].Unknown20[j].Unknown0 = slots[D_0032B390.findSlot(entries[j].Unknown65)].Unknown18->Values[first].Unknown04;
             } else {
                 entries[i].Unknown20[j].Unknown0 = func_00167DA0(first, second);
             }
             entries[i].Unknown20[j].Unknown1 = func_00167DE0(first, second);
             entries[i].Unknown20[j].Unknown2 = func_00167DC0(first, second);
-            entries[i].Unknown20[j].Unknown3 = func_00167E00(first, second);
+            entries[i].Unknown20[j].Unknown3 = getRelation(first, second);
         }
     }
 }
@@ -753,4 +753,4 @@ void func_001682D8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00167208", _GLOBAL_$I$func_00167208__18cAggressionManager);
+INCLUDE_ASM("_Unknown/tu_00167208", _GLOBAL_$I$initRelations__18cAggressionManager);

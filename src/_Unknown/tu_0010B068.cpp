@@ -43,7 +43,7 @@ void cRailSlideMotion::resolve()
     const t4Vector& side = Unknown4A60.getXAxis();
     const t4Vector& front = Unknown4A60.getYAxis();
     const t4Vector& up = Unknown4A60.getZAxis();
-    if (func_00259330(&D_00346488, boardPos, direction, &info)) {
+    if (splineIntersect(&gCourseData, boardPos, direction, &info)) {
         Unknown290 = info.Stype;
         Unknown2D0 = info.Ipos;
         if (direction * info.Inorm < 0.0f) {
@@ -135,7 +135,7 @@ void cRailSlideMotion::resolve()
             Unknown08 = rateslide(Unknown08, lean, 5.0f);
             float sine;
             float cosine;
-            func_00250C10(Unknown08, &sine, &cosine);
+            fSinCos(Unknown08, &sine, &cosine);
             t4Vector upNormal;
             if (!steep) {
                 upNormal = !(t4Vector(0.0f, 0.0f, 1.0f, 0.0f) - info.Inorm * info.Inorm.Vector.Z);
@@ -156,7 +156,7 @@ void cRailSlideMotion::resolve()
             t4Vector ahead(0.0f, 1.0f, 0.0f, 0.0f);
             rotation.prerotateto(rotation.xform(ahead), info.Inorm);
             Unknown170 = func_00250A48(Unknown170, rotation, 1.0f / 12.0f);
-            func_00129008();
+            updateOrientationImplicit();
         } else {
             // Push the rider off the rail, away from it.
             t4Vector push = !offset;
@@ -172,19 +172,19 @@ void cRailSlideMotion::resolve()
     }
     if (!onRail) {
         Unknown214.clear();
-        func_0011B018(Unknown5820.func_00156618(Unknown1B4 != Unknown464->Unknown40, Unknown1DC, 0, 0));
+        flagEventBoostPowerUp(Unknown5820.evTakeoff(Unknown1B4 != Unknown464->Unknown40, Unknown1DC, 0, 0));
         func_0012BEE0();
-        func_00127298();
-        func_0011F610(1);
+        playJumpAnim();
+        setMotionState(1);
         cSpinControlState& spin = *Unknown5AE0;
         spin.Unknown76C = 0.0f;
         spin.Unknown770 = 0.0f;
         spin.Unknown58 = 0;
-        func_0011F608(0x10);
+        setControlState(0x10);
     } else {
         Unknown470.sphMask = 3;
-        func_00125088();
-        func_00126250();
+        checkObjectCollisions();
+        checkTerrainCollision();
         Unknown470.sphMask = 0xFFFFFFFF;
     }
 }

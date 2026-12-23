@@ -146,7 +146,7 @@ void cReplay::reset()
     }
     for (i = 0; i < 4; i++) {
         Unknown5C[i].func_00194D10();
-        Unknown5C[i].func_001952D8(0);
+        Unknown5C[i].seek(0);
     }
     Unknown3964 = Unknown3968;
     Unknown3964->Unknown14 = 0;

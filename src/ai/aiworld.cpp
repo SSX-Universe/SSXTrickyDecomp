@@ -49,16 +49,16 @@ INCLUDE_ASM("ai/aiworld", func_00115DB8__FP8cAIWorld);
 #ifdef SKIP_ASM
 void func_00115DB8(cAIWorld* world)
 {
-    world->func_00115DF0();
+    world->clear();
 }
 #endif
 
-INCLUDE_ASM("ai/aiworld", func_00115DC0__FP8cAIWorld);
+INCLUDE_ASM("ai/aiworld", resetWorld__FP8cAIWorld);
 #ifdef SKIP_ASM
-void func_00115DC0(cAIWorld* world)
+void resetWorld(cAIWorld* world)
 {
-    world->func_00115DF0();
-    func_00115FE8(world);
+    world->clear();
+    resetObjects(world);
 }
 #endif
 
@@ -66,13 +66,13 @@ INCLUDE_ASM("ai/aiworld", func_00115DE8__FP8cAIWorld);
 #ifdef SKIP_ASM
 void func_00115DE8(cAIWorld* world)
 {
-    world->func_00115DF0();
+    world->clear();
 }
 #endif
 
-INCLUDE_ASM("ai/aiworld", func_00115DF0__8cAIWorld);
+INCLUDE_ASM("ai/aiworld", clear__8cAIWorld);
 #ifdef SKIP_ASM
-void cAIWorld::func_00115DF0()
+void cAIWorld::clear()
 {
     tAIWorldEntry* entry = Entries;
     int* slot = Slots;
@@ -91,49 +91,49 @@ INCLUDE_ASM("ai/aiworld", update__8cAIWorld);
 #ifdef SKIP_ASM
 void cAIWorld::update()
 {
-    D_003464B0.func_00251D70();
+    D_003464B0.ageHits();
     int i;
-    for (i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
-        D_00337C58->Unknown730->Unknown1C->Boarders[i]->func_0011D438();
+    for (i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88; i++) {
+        cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->updateGridCell();
     }
-    int count = D_00337C58->Unknown730->Unknown1C->Unknown88;
+    int count = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88;
     int useCamera = 0;
     for (i = 0; i < count; i++) {
-        if (D_00337C58->Unknown730->Unknown1C->Boarders[i]->Unknown42C != D_00337C58->Unknown730->Unknown1C->Boarders[i]->Unknown16C) {
+        if (cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Unknown42C != cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Unknown16C) {
             break;
         }
-        if (D_00337C58->Unknown730->Unknown1C->CurrentAIState < 2) {
+        if (cAppMan::TheAppMan->Unknown730->Unknown1C->CurrentAIState < 2) {
             useCamera = 1;
             break;
         }
     }
     if (i < count) {
-        func_001162C0();
+        ageEntries();
         for (i = 0; i < count; i++) {
-            func_001160F8(D_00337C58->Unknown730->Unknown1C->Boarders[i]->Unknown140);
+            func_001160F8(cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Unknown140);
         }
         if (useCamera) {
-            func_001160F8(t4Vector(D_00337C58->Unknown730->Views[0].Unknown10->func_00173C18()->Unknown00, 1.0f));
+            func_001160F8(t4Vector(cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->getSharedShot()->Unknown00, 1.0f));
         }
         func_001162F8();
     }
 }
 #endif
 
-INCLUDE_ASM("ai/aiworld", func_00115FE8__FP8cAIWorld);
+INCLUDE_ASM("ai/aiworld", resetObjects__FP8cAIWorld);
 #ifdef SKIP_ASM
-void func_00115FE8(cAIWorld* world)
+void resetObjects(cAIWorld* world)
 {
     int i = 0;
-    if (i < D_00337C58->Unknown730->Unknown1C->Unknown88) {
+    if (i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88) {
         do {
-            D_00337C58->Unknown730->Unknown1C->Boarders[i]->Unknown42C = -1;
+            cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Unknown42C = -1;
             i++;
-        } while (i < D_00337C58->Unknown730->Unknown1C->Unknown88);
+        } while (i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88);
     }
-    int count = D_00346488.Resolver.RefMan.Header->Count;
+    int count = gCourseData.Resolver.RefMan.Header->Count;
     for (int j = 0; j < count; j++) {
-        cAIUnknownRefItem* item = D_00346488.Resolver.RefMan.func_00254A28(j);
+        cAIUnknownRefItem* item = gCourseData.Resolver.RefMan.getInstance(j);
         int flags = item->UnknownE8 & 0xFFFF0000;
         flags |= flags >> 16;
         item->UnknownE8 = flags | 2;
@@ -142,7 +142,7 @@ void func_00115FE8(cAIWorld* world)
             item->UnknownE4 = 0;
         }
     }
-    func_00149A88();
+    clearUVScrollModels();
 }
 #endif
 
@@ -158,15 +158,15 @@ void cAIWorld::func_001160F8(const t4vect& position)
     addToCellRange(position.Vector.X, position.Vector.Y, minX, minY, maxX, maxY);
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
-            func_00116420(getCell(D_00346488.Resolver.RefMan, i, j));
+            request(getCell(gCourseData.Resolver.RefMan, i, j));
         }
     }
 }
 #endif
 
-INCLUDE_ASM("ai/aiworld", func_001162C0__8cAIWorld);
+INCLUDE_ASM("ai/aiworld", ageEntries__8cAIWorld);
 #ifdef SKIP_ASM
-void cAIWorld::func_001162C0()
+void cAIWorld::ageEntries()
 {
     for (int i = 0; i < 0x6C; i++) {
         if (Entries[i].Object) {
@@ -188,10 +188,10 @@ void cAIWorld::func_001162F8()
         n--;
         if (object) {
             if (e->Flag) {
-                func_0025FED0(&D_00346488.Resolver.RefMan, object);
+                func_0025FED0(&gCourseData.Resolver.RefMan, object);
                 e->Flag = 0;
             } else if (e->Count <= 0) {
-                func_00260108(&D_00346488.Resolver.RefMan, object);
+                func_00260108(&gCourseData.Resolver.RefMan, object);
                 e->Object = 0;
                 *slot = -1;
             }
@@ -202,9 +202,9 @@ void cAIWorld::func_001162F8()
 }
 #endif
 
-INCLUDE_ASM("ai/aiworld", func_001163A0__8cAIWorld);
+INCLUDE_ASM("ai/aiworld", dropAll__8cAIWorld);
 #ifdef SKIP_ASM
-void cAIWorld::func_001163A0()
+void cAIWorld::dropAll()
 {
     tAIWorldEntry* e = Entries;
     int* slot = Slots;
@@ -213,7 +213,7 @@ void cAIWorld::func_001163A0()
         void* object = e->Object;
         n--;
         if (object) {
-            func_00260108(&D_00346488.Resolver.RefMan, object);
+            func_00260108(&gCourseData.Resolver.RefMan, object);
             e->Object = 0;
             *slot = -1;
         }
@@ -223,11 +223,11 @@ void cAIWorld::func_001163A0()
 }
 #endif
 
-INCLUDE_ASM("ai/aiworld", func_00116420__8cAIWorldi);
+INCLUDE_ASM("ai/aiworld", request__8cAIWorldi);
 #ifdef SKIP_ASM
-void cAIWorld::func_00116420(int id)
+void cAIWorld::request(int id)
 {
-    void* object = getObject(D_00346488.Resolver.RefMan, id);
+    void* object = getObject(gCourseData.Resolver.RefMan, id);
     if (object) {
         tAIWorldEntry* freeEntry = 0;
         int* freeSlot = 0;
@@ -265,15 +265,15 @@ INCLUDE_ASM("ai/aiworld", readFromReplayFrame__8cAIWorldP14cBxReplayFrame);
 #ifdef SKIP_ASM
 void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
 {
-    func_001163A0();
-    func_00115FE8(this);
+    dropAll();
+    resetObjects(this);
     data->read(reinterpret_cast<char*>(Slots), sizeof(Slots));
     int* slot = Slots;
     tAIWorldEntry* entry = Entries;
     for (int i = 0; i < 0x6C; i++, entry++) {
         int id = *slot++;
         if (id != -1) {
-            cAIUnknownRefMan& man = D_00346488.Resolver.RefMan;
+            cAIUnknownRefMan& man = gCourseData.Resolver.RefMan;
             void* object = getObject(man, id);
             entry->Object = object;
             entry->Count = 1;
@@ -293,11 +293,11 @@ INCLUDE_ASM("ai/aiworld", _GLOBAL_$I$_$_8cAIWorld);
 #include "ui/overlaycolours.h"
 #endif
 
-INCLUDE_ASM("ai/aiworld", func_00116648__FP8cAIWorld);
+INCLUDE_ASM("ai/aiworld", restartWorld__FP8cAIWorld);
 #ifdef SKIP_ASM
-void func_00116648(cAIWorld* world)
+void restartWorld(cAIWorld* world)
 {
-    func_00115DC0(world);
+    resetWorld(world);
 }
 #endif
 

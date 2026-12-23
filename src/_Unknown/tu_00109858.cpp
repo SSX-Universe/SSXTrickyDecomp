@@ -4,8 +4,8 @@
 #include "sound/bxaudio.h"
 
 extern float D_0031D304;
-void func_00250C10(float angle, float* sine, float* cosine);
-float func_00250E98(float angle); // the cosine (fCos in SSX 3)
+void fSinCos(float angle, float* sine, float* cosine);
+float fCos(float angle); // the cosine (fCos in SSX 3)
 #ifdef SKIP_ASM
 float D_0031D308 = D_0031D304 / 30.0f;
 #include "ui/overlaycolours.h"
@@ -90,7 +90,7 @@ float cGroundMotion::getBoostForce(const tAIUnknown24* surface)
         if (pathFactor >= 0.0f) {
             along += pathFactor * attribute * accel;
         }
-        if (Unknown46C0.func_0015FDD0(0) == 0x221) {
+        if (Unknown46C0.getCurrentAnimID(0) == 0x221) {
             start += attribute * 0.2f * accel;
         }
         force += start < along ? along : start;
@@ -157,7 +157,8 @@ float cGroundMotion::getDigForce(const tAIUnknown24* surface, float speed, float
 }
 #endif
 
-extern unsigned int D_0031D300; // the spheres to test on the ground
+// Descriptive name: The rider's collision spheres tested while on the ground.
+extern unsigned int kGroundSphereMask; // the spheres to test on the ground
 
 #ifdef SKIP_ASM
 #endif
@@ -173,7 +174,7 @@ void cGroundMotion::resolve()
     float digSpeed = Unknown150 * Unknown330;
     float lean = Unknown214.X;
     float time = Unknown12C * (1.0f / 60.0f);
-    const tAIUnknown24* surface = &D_00337C58->Unknown730->Unknown24->Unknown000[Unknown290];
+    const tAIUnknown24* surface = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[Unknown290];
     float snowForce = getSnowForce(surface, Unknown1BC, normalSpeed, time);
     float boostForce = getBoostForce(surface);
     float slipForce = getSlipForce(surface, slipSpeed, D_0031D308 * snowForce / surface->Unknown00);
@@ -185,7 +186,7 @@ void cGroundMotion::resolve()
     float sine;
     float cosine;
     Unknown1D8 = surface->Unknown14 * 0.017453292f * Unknown214.X;
-    func_00250C10(Unknown1D8, &sine, &cosine);
+    fSinCos(Unknown1D8, &sine, &cosine);
     float leanForce;
     if (surface->Unknown00 * 2.0f < snowForce) {
         leanForce = surface->Unknown00 * 2.0f / cosine;
@@ -196,7 +197,7 @@ void cGroundMotion::resolve()
     t4Vector leanDirection = scaled(Unknown2A0, cosine) + scaled(Unknown330, sine);
     if (Unknown1FC.X == 0.0f && slipSpeed < -111.11111f &&
         (Unknown428 == 3 || Unknown428 == 5 || Unknown428 == 0xC)) {
-        func_0011F608(4);
+        setControlState(4);
     }
     t4Vector accel = scaled(Unknown2A0, snowForce) + scaled(leanDirection, leanForce) +
                      scaled(Unknown320, slipForce + boostForce) + scaled(Unknown330, digForce) +
@@ -278,12 +279,12 @@ void cGroundMotion::resolve()
             rate *= head;
         }
         rate = bracket(-0.10471976f, angle * rate, 0.10471976f);
-        func_00128E90(Unknown2A0, rate);
+        rotateOrientation(Unknown2A0, rate);
     }
-    Unknown470.sphMask = D_0031D300;
-    int hit = func_00126250();
+    Unknown470.sphMask = kGroundSphereMask;
+    int hit = checkTerrainCollision();
     Unknown470.sphMask = 0xFFFFFFFF;
-    int onGround = func_00128AE8();
+    int onGround = updateGround();
 
     // Hard surfaces take some of the speed into the ground away, keeping the speed.
     if (Unknown290 != 3 && Unknown290 != 4) {
@@ -306,9 +307,9 @@ void cGroundMotion::resolve()
         wipeOut.Unknown10 = !Unknown150;
         wipeOut.Velocity = Unknown2A0;
         wipeOut.Unknown30 = Unknown2A0 * Unknown150;
-        func_0011A798(Unknown140, Unknown150, Unknown2A0);
-        func_0011D830(wipeOut);
-        func_0011B018(Unknown5820.func_00156DE0(0));
+        rumbleOnHit(Unknown140, Unknown150, Unknown2A0);
+        flagEventWipeout(wipeOut);
+        flagEventBoostPowerUp(Unknown5820.evWipeout(0));
         return;
     }
 
@@ -322,7 +323,7 @@ void cGroundMotion::resolve()
             tilt = 0.99999f;
         }
         float angle = -EA::Math::fASin(tilt) * 0.23333861f;
-        func_00128E90(axis, angle);
+        rotateOrientation(axis, angle);
     }
 
     // The board chatters with speed, lean and braking.
@@ -336,9 +337,9 @@ void cGroundMotion::resolve()
     if (Unknown08 >= 6.2831855f) {
         Unknown08 -= 6.2831855f;
     }
-    Unknown1CC = amount * 7.5f * func_00250E98(Unknown08);
-    func_00125CB8();
-    func_00125088();
+    Unknown1CC = amount * 7.5f * fCos(Unknown08);
+    checkRailBoardCollisions();
+    checkObjectCollisions();
 }
 #endif
 

@@ -15,7 +15,8 @@ public:
     virtual void unknownSlot10(int value);
     virtual void unknownSlot11();
     virtual void unknownSlot12();
-    void func_00268308();
+    // Descriptive name: Draws the dialog's box from its overlay pieces.
+    void drawBox();
     void func_002686C0(float y);
     void func_00268808(float y);
     bool func_00268DB0() { return Unknown140[1] >= 0 && Unknown140[2] >= 0; }

@@ -64,14 +64,20 @@ public:
     void centertext(float x, float y, const unsigned short* str, float scale);
     void righttext(float x, float y, const char* str, float scale);
     void righttext(float x, float y, const unsigned short* str, float scale);
-    void func_0019D3F0(float scale, float x, float y, const char* format, ...); // textf with a black shadow
-    void func_0019D568(float scale, float x, float y, const unsigned short* format, ...);
-    void func_0019D6E0(float scale, float x, float y, const char* str); // centred on x, with a shadow
-    void func_0019D770(float scale, float x, float y, const unsigned short* str);
-    void func_0019D800(float scale, float x, float y, const char* str);
-    void func_0019D868(float scale, float x, float y, const unsigned short* str); // right-aligned, with a shadow
+    // Descriptive name: Draws the text with a shadow.
+    void textShadowed(float scale, float x, float y, const char* format, ...); // textf with a black shadow
+    // Descriptive name: Draws the text with a shadow.
+    void textShadowed(float scale, float x, float y, const unsigned short* format, ...);
+    // Descriptive name: Draws the shadowed text centred on x.
+    void textCentred(float scale, float x, float y, const char* str); // centred on x, with a shadow
+    // Descriptive name: Draws the shadowed text centred on x.
+    void textCentred(float scale, float x, float y, const unsigned short* str);
+    // Descriptive name: Draws the shadowed text so that it ends at x.
+    void textRight(float scale, float x, float y, const char* str);
+    // Descriptive name: Draws the shadowed text so that it ends at x.
+    void textRight(float scale, float x, float y, const unsigned short* str); // right-aligned, with a shadow
     void textf(float scale, float x, float y, const char* format, ...);
-    // Descriptive name. An inline, as retail reads the scale before the call it is multiplied with (func_00154E20).
+    // Descriptive name. An inline, as retail reads the scale before the call it is multiplied with (getWidth).
     float getScaleX() const { return ScaleX; }
     void textf(float scale, float x, float y, const unsigned short* format, ...);
     int textExtent(const char* str, tRect* rect, float scale) const; // the width, and the bounds if rect isn't 0
@@ -105,7 +111,7 @@ public:
     void func_0019DF90(int align, float scale, float x, float y, const unsigned short* text, int count, int shadow,
                        int unknown);
     void func_0019E380(cFont* font);
-    // Descriptive name: whether the characters typed play a sound. func_001C0058__16cUnlockedOverlay has it inlined:
+    // Descriptive name: whether the characters typed play a sound. renderFront__16cUnlockedOverlay has it inlined:
     // it writes the member through a kept address of the object, where a direct write uses the stack pointer.
     void setSound(int value) { Unknown04 = value; }
 

@@ -18,7 +18,7 @@ void cFE3DWidget::unknownSlot5()
     case 4: {
         t4Vector size;
         unknownSlot37(&size);
-        func_002AC348(Unknown20, size);
+        setTweenStart(Unknown20, size);
         break;
     }
     default:
@@ -148,15 +148,15 @@ int cFE3DWidget::unknownSlot15()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002AD7E0__11cFE3DWidget);
+INCLUDE_ASM("_Unknown/tu_002AD250", getState__11cFE3DWidget);
 #ifdef SKIP_ASM
-cFE3DState* cFE3DWidget::func_002AD7E0()
+cFE3DState* cFE3DWidget::getState()
 {
     return Unknown0EC;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002AD7E8__11cFE3DWidgetffff);
+INCLUDE_ASM("_Unknown/tu_002AD250", setSize__11cFE3DWidgetffff);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot38__11cFE3DWidgetRC8t4Vector);
 #ifdef SKIP_ASM
@@ -179,13 +179,13 @@ INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot36__11cFE3DWidgetP8t4VectorT1);
 void cFE3DWidget::unknownSlot36(t4Vector* min, t4Vector* max)
 {
     t4Vector size;
-    min->x() = func_002ACBB0()->Vector.X;
-    min->y() = func_002ACBB0()->Vector.Y;
-    min->z() = func_002ACBB0()->Vector.Z;
+    min->x() = getPositionPtr()->Vector.X;
+    min->y() = getPositionPtr()->Vector.Y;
+    min->z() = getPositionPtr()->Vector.Z;
     unknownSlot37(&size);
-    max->x() = func_002ACBB0()->Vector.X + size.Vector.X;
-    max->y() = func_002ACBB0()->Vector.Y + size.Vector.Y;
-    max->z() = func_002ACBB0()->Vector.Z + size.Vector.Z;
+    max->x() = getPositionPtr()->Vector.X + size.Vector.X;
+    max->y() = getPositionPtr()->Vector.Y + size.Vector.Y;
+    max->z() = getPositionPtr()->Vector.Z + size.Vector.Z;
 }
 #endif
 
@@ -221,7 +221,7 @@ void cFE3DWidget::unknownSlot32(const tVec4F& value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002AD988__11cFE3DWidget);
+INCLUDE_ASM("_Unknown/tu_002AD250", updateColour__11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot31__11cFE3DWidgeti);
 
@@ -229,41 +229,41 @@ INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot30__11cFE3DWidgeti);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot29__11cFE3DWidgeti);
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA38__11cFE3DWidget);
+INCLUDE_ASM("_Unknown/tu_002AD250", isEnabled__11cFE3DWidget);
 #ifdef SKIP_ASM
-int cFE3DWidget::func_002ADA38()
+int cFE3DWidget::isEnabled()
 {
     return Unknown0A8;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA40__11cFE3DWidget);
+INCLUDE_ASM("_Unknown/tu_002AD250", isStatic__11cFE3DWidget);
 #ifdef SKIP_ASM
-int cFE3DWidget::func_002ADA40()
+int cFE3DWidget::isStatic()
 {
     return Unknown0A4;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA48__11cFE3DWidget);
+INCLUDE_ASM("_Unknown/tu_002AD250", isFocused__11cFE3DWidget);
 #ifdef SKIP_ASM
-int cFE3DWidget::func_002ADA48()
+int cFE3DWidget::isFocused()
 {
     return Unknown0A0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA50__11cFE3DWidget);
+INCLUDE_ASM("_Unknown/tu_002AD250", getParent__11cFE3DWidget);
 #ifdef SKIP_ASM
-cFE3DWidget* cFE3DWidget::func_002ADA50()
+cFE3DWidget* cFE3DWidget::getParent()
 {
     return Unknown0F0;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA58__11cFE3DWidgetii);
+INCLUDE_ASM("_Unknown/tu_002AD250", sendInput__11cFE3DWidgetii);
 #ifdef SKIP_ASM
-void cFE3DWidget::func_002ADA58(int type, int value)
+void cFE3DWidget::sendInput(int type, int value)
 {
     D_00347E10.Unknown00 = type;
     D_00347E10.Index = value;

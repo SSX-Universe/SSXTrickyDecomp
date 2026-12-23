@@ -54,7 +54,7 @@ void cStartScreenSingle::unknownSlot5()
         Unknown14C8 = 1;
         Unknown04->ClearCardChanged();
     }
-    int buttons = func_001834A8();
+    int buttons = getPressed();
     if (Unknown14B8 > 0) {
         Unknown14B8--;
     }
@@ -67,7 +67,7 @@ void cStartScreenSingle::unknownSlot5()
     if (!Unknown04->IsBusy()) {
         if (Unknown14C8) {
             Unknown14C8 = 0;
-            func_001850E8(1);
+            setState(1);
             return;
         }
         if (Unknown3CC4 == 9 && Unknown14B8 > 0) {
@@ -80,34 +80,34 @@ void cStartScreenSingle::unknownSlot5()
             if (!Unknown04->IsAvailable()) {
                 if (Unknown04->IsInvalid()) {
                     if (Unknown3CC4 != 0x18) {
-                        func_001850E8(0x18);
+                        setState(0x18);
                         return;
                     }
                 } else if (Unknown3CC4 != 0x17) {
-                    func_001850E8(0x17);
+                    setState(0x17);
                     return;
                 }
             } else if (Unknown04->IsDamaged()) {
-                func_001850E8(0x19);
+                setState(0x19);
             } else if (!Unknown04->IsFormatted()) {
                 if (Unknown3CC4 != 0xD) {
-                    func_001850E8(0xD);
+                    setState(0xD);
                     return;
                 }
             } else if (!Unknown04->IsEncodingCorrect()) {
                 if (Unknown3CC4 != 0x11) {
-                    func_001850E8(0x11);
+                    setState(0x11);
                     return;
                 }
             } else if (Unknown3CC4 != 0x1A) {
-                func_001850E8(0x1A);
+                setState(0x1A);
                 return;
             }
         }
     }
     switch (Unknown3CC4) {
     case 0:
-        func_001850E8(1);
+        setState(1);
         break;
     case 1:
         if (Unknown04->IsBusy()) {
@@ -116,7 +116,7 @@ void cStartScreenSingle::unknownSlot5()
         if (Unknown14B8 > 0) {
             Unknown04->CheckDevice(0);
         } else {
-            func_001850E8(2);
+            setState(2);
         }
         break;
     case 3:
@@ -129,21 +129,21 @@ void cStartScreenSingle::unknownSlot5()
             Unknown14CC = 0;
             if (Unknown04->GetFreeSpace() < Unknown3CBC) {
                 Unknown14BC = Unknown3CBC;
-                func_001850E8(0x13);
+                setState(0x13);
             } else {
-                func_001850E8(9);
+                setState(9);
             }
         } else if (Unknown04->IsFileSlotBroken(0)) {
             Unknown14CC = 0;
-            func_001850E8(0x12);
+            setState(0x12);
         } else {
             Unknown14CC = 1;
-            func_001850E8(5);
+            setState(5);
         }
         break;
     case 5:
         if (Unknown04->IsReadWaiting() == 1) {
-            func_001850E8(6);
+            setState(6);
         }
         break;
     case 6:
@@ -153,7 +153,7 @@ void cStartScreenSingle::unknownSlot5()
                 int checksum = Options.Unknown27CC;
                 Options.Unknown27CC = 0;
                 if (func_002CE04C(&Options, sizeof(Options)) != checksum) {
-                    func_001850E8(0x12);
+                    setState(0x12);
                     break;
                 }
                 tAIUnknownTable* table = &D_0032B390;
@@ -163,9 +163,9 @@ void cStartScreenSingle::unknownSlot5()
                     SSXAUDIO_DeInit();
                     SSXAUDIO_Init(mode);
                 }
-                table->func_00161A98();
+                table->applyOptions();
                 Unknown3CB0 = 1;
-                cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+                cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
                 tRGB scale = graphics->GetRGBScale();
                 float low = 0.0f;
                 float brightness = Options.Unknown16AC + 0.5f;
@@ -177,21 +177,21 @@ void cStartScreenSingle::unknownSlot5()
                 }
                 graphics->FilterBrightness = brightness;
                 graphics->SetRGBScale(tRGB(scale));
-                D_00337C58->Unknown724->SetTVDisplayFormat(static_cast<GMDisplayFormat>(Options.Unknown167C));
+                cAppMan::TheAppMan->Unknown724->SetTVDisplayFormat(static_cast<GMDisplayFormat>(Options.Unknown167C));
             } else {
                 D_0032B390.Options.Unknown169C = 0;
             }
-            func_001850E8(7);
+            setState(7);
         }
         break;
     case 7:
         if (!Unknown04->IsBusy()) {
-            func_001850E8(8);
+            setState(8);
         }
         break;
     case 8:
         if (Unknown14C4 <= 0) {
-            func_001850E8(9);
+            setState(9);
         }
         break;
     case 9: {
@@ -208,43 +208,43 @@ void cStartScreenSingle::unknownSlot5()
         }
         if (broken) {
             Unknown14CC = 0;
-            func_001850E8(0x14);
+            setState(0x14);
         } else if (Unknown3CB8 < 4) {
             Unknown14C0 = Unknown04->GetNumFiles();
             int required = Unknown3CC0;
             if (Unknown04->GetFreeSpace() < required) {
                 Unknown14BC = required;
-                func_001850E8(0x15);
+                setState(0x15);
             } else {
-                func_001850E8(0x16);
+                setState(0x16);
             }
         } else {
-            func_001850E8(0x16);
+            setState(0x16);
         }
         break;
     }
     case 11:
         if (!Unknown04->IsBusy() && Unknown14B8 <= 0) {
-            func_001850E8(0xC);
+            setState(0xC);
         }
         break;
     case 12:
-        func_001850E8(2);
+        setState(2);
         break;
     case 13:
         if (buttons & 0x880) {
             Unknown14B8 = 0;
         }
         if (Unknown14B8 <= 0) {
-            func_001850E8(0x16);
+            setState(0x16);
         } else if (!Unknown04->IsAvailable()) {
             if (Unknown04->IsInvalid()) {
-                func_001850E8(0x18);
+                setState(0x18);
             } else {
-                func_001850E8(0x17);
+                setState(0x17);
             }
         } else if (Unknown04->IsDamaged()) {
-            func_001850E8(0x19);
+            setState(0x19);
         }
         break;
     case 14:
@@ -253,33 +253,33 @@ void cStartScreenSingle::unknownSlot5()
         }
         if (Unknown14B8 <= 0) {
             if (!Unknown04->DidFormatFail()) {
-                func_001850E8(0xF);
+                setState(0xF);
             } else {
-                func_001850E8(0x10);
+                setState(0x10);
             }
         } else if (Unknown04->DidFormatFail()) {
-            func_001850E8(0x10);
+            setState(0x10);
         }
         break;
     case 16:
         if (buttons & 0x880) {
-            func_001850E8(0x1B);
+            setState(0x1B);
         } else if (buttons & 0x40) {
-            func_001850E8(1);
+            setState(1);
         }
         break;
     case 15:
         if (Unknown14B8 <= 0) {
-            func_001850E8(0x1B);
+            setState(0x1B);
         }
         break;
     case 17:
         if (buttons & 0x880) {
-            func_001850E8(0x1B);
+            setState(0x1B);
         } else if (buttons & 0x40) {
-            func_001850E8(1);
+            setState(1);
         } else if (buttons & 0x10) {
-            func_001850E8(0xE);
+            setState(0xE);
         }
         break;
     case 23:
@@ -289,37 +289,37 @@ void cStartScreenSingle::unknownSlot5()
             Unknown14B8 = 0;
         }
         if (Unknown14B8 <= 0) {
-            func_001850E8(0x16);
+            setState(0x16);
         } else if (Unknown04->IsAvailable()) {
-            func_001850E8(0xB);
+            setState(0xB);
         }
         break;
     case 18:
     case 19:
         if (buttons & 0x120) {
-            func_001850E8(0xB);
+            setState(0xB);
         } else if (buttons & 0x880) {
-            func_001850E8(9);
+            setState(9);
         }
         break;
     case 20:
     case 21:
         if (buttons & 0x120) {
-            func_001850E8(0xB);
+            setState(0xB);
         } else if (buttons & 0x880) {
-            func_001850E8(0x16);
+            setState(0x16);
         }
         break;
     case 26:
         if (buttons & 0x120) {
-            func_001850E8(0xB);
+            setState(0xB);
         } else if (buttons & 0x880) {
-            func_001850E8(0x16);
+            setState(0x16);
         }
         break;
     case 22:
         if (Unknown3CB4 || Unknown3CB8 || Unknown04->GetFreeDirEntries() != 1) {
-            func_001850E8(0x1B);
+            setState(0x1B);
         }
         break;
     case 27:
@@ -328,9 +328,9 @@ void cStartScreenSingle::unknownSlot5()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001845A0", func_001850E8__18cStartScreenSinglei);
+INCLUDE_ASM("_Unknown/tu_001845A0", setState__18cStartScreenSinglei);
 #ifdef SKIP_ASM
-void cStartScreenSingle::func_001850E8(int state)
+void cStartScreenSingle::setState(int state)
 {
     char dir[0x40];
     char type[0x10];
@@ -345,18 +345,18 @@ void cStartScreenSingle::func_001850E8(int state)
     case 2:
         if (Unknown04->IsAvailable()) {
             if (Unknown04->IsDamaged()) {
-                func_001850E8(0x19);
+                setState(0x19);
             } else if (Unknown04->IsFormatted()) {
-                func_001850E8(3);
+                setState(3);
             } else if (!Unknown04->IsEncodingCorrect()) {
-                func_001850E8(0x11);
+                setState(0x11);
             } else {
-                func_001850E8(0xD);
+                setState(0xD);
             }
         } else if (Unknown04->IsInvalid()) {
-            func_001850E8(0x18);
+            setState(0x18);
         } else {
-            func_001850E8(0x17);
+            setState(0x17);
         }
         break;
     case 3:
@@ -427,10 +427,10 @@ void cStartScreenSingle::unknownSlot7()
     unsigned short text[0x100];
     unsigned short message[0x100];
 
-    box->func_00195EE8();
-    box->func_00196028(&Picture);
+    box->init();
+    box->setFont(&Picture);
     box->Unknown6C = 0;
-    box->func_001961F0(1.0f, 1.0f);
+    box->setScale(1.0f, 1.0f);
     switch (Unknown3CC4) {
     case 1:
         if (Unknown14C4 > 0) {
@@ -445,69 +445,69 @@ void cStartScreenSingle::unknownSlot7()
     case 11:
     case 12:
         box->setCentred(true);
-        func_0017CE38(text, func_001842A8(0x178), 1);
-        func_00183538(text, 0, 1);
+        formatText(text, getText(0x178), 1);
+        drawText(text, 0, 1);
         break;
     case 6:
     case 7:
     case 8:
         box->setCentred(true);
-        func_00183538(func_001842A8(0x147), 0, 1);
+        drawText(getText(0x147), 0, 1);
         break;
     case 13:
         box->setCentred(true);
-        func_00183538(func_001842A8(0x180), 0, 1);
+        drawText(getText(0x180), 0, 1);
         break;
     case 16:
         if (Unknown04->IsDamaged()) {
-            func_0017CE70(text, "%s\\%s", appText(0x166), appText(0xDE3));
+            usprintf(text, "%s\\%s", appText(0x166), appText(0xDE3));
         } else if (!Unknown04->IsAvailable()) {
-            func_0017CE70(text, "%s\\%s", appText(0x166), appText(0x19A));
+            usprintf(text, "%s\\%s", appText(0x166), appText(0x19A));
         } else {
-            func_0017CC80(text, appText(0x166));
+            copyText(text, appText(0x166));
         }
-        func_00183538(text, 0x22, 0);
+        drawText(text, 0x22, 0);
         break;
     case 15:
-        func_00183538(func_001842A8(0x164), 0, 1);
+        drawText(getText(0x164), 0, 1);
         break;
     case 23:
     case 24:
     case 25:
         box->setCentred(true);
-        func_00183538(func_001842A8(0x17F), 0, 1);
+        drawText(getText(0x17F), 0, 1);
         break;
     case 26:
         box->setCentred(true);
-        func_0017CE70(text, "%s\\%s", func_001842A8(0x179), func_001842A8(0x184));
-        func_00183538(text, 5, 1);
+        usprintf(text, "%s\\%s", getText(0x179), getText(0x184));
+        drawText(text, 5, 1);
         break;
     case 18:
         box->setCentred(true);
-        func_0017CE70(text, "%s\\%s", func_001842A8(0x17B), func_001842A8(0x184));
-        func_00183538(text, 5, 1);
+        usprintf(text, "%s\\%s", getText(0x17B), getText(0x184));
+        drawText(text, 5, 1);
         break;
     case 19:
         box->setCentred(true);
-        func_0017CE38(text, func_001842A8(0x17D), Unknown14BC);
-        func_0017CE70(message, "%s\\%s", text, func_001842A8(0x184));
-        func_00183538(message, 5, 1);
+        formatText(text, getText(0x17D), Unknown14BC);
+        usprintf(message, "%s\\%s", text, getText(0x184));
+        drawText(message, 5, 1);
         break;
     case 20:
         box->setCentred(true);
-        func_0017CE70(text, "%s\\%s", appText(0x181), func_001842A8(0x184));
-        func_00183538(text, 5, 1);
+        usprintf(text, "%s\\%s", appText(0x181), getText(0x184));
+        drawText(text, 5, 1);
         break;
     case 21:
         box->setCentred(true);
-        func_0017CE38(text, func_001842A8(0x17E), Unknown14BC);
+        formatText(text, getText(0x17E), Unknown14BC);
         if (Unknown14C0 == 1) {
-            func_0017CE70(message, "%s\\%s\\%s", text, func_001842A8(0x183), func_001842A8(0x184));
+            usprintf(message, "%s\\%s\\%s", text, getText(0x183), getText(0x184));
         } else {
-            func_0017CE38(number, func_001842A8(0x182), Unknown14C0);
-            func_0017CE70(message, "%s\\%s\\%s", text, number, func_001842A8(0x184));
+            formatText(number, getText(0x182), Unknown14C0);
+            usprintf(message, "%s\\%s\\%s", text, number, getText(0x184));
         }
-        func_00183538(message, 5, 1);
+        drawText(message, 5, 1);
         break;
     case 22:
         if (!Unknown3CB4 && !Unknown3CB8) {

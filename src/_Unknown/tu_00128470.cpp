@@ -17,22 +17,22 @@ INCLUDE_ASM("_Unknown/tu_00128470", func_00128470__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_00128470()
 {
-    func_0011F610(1);
+    setMotionState(1);
     if (Unknown428 == 10) {
-        func_001284E0(0.0f);
-        func_00126E30();
+        applyJumpPop(0.0f);
+        leavePrewind();
     } else {
         Unknown1C8 = Unknown208.X;
-        func_001284E0(0.0f);
-        func_0011F608(0xD);
+        applyJumpPop(0.0f);
+        setControlState(0xD);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_001284E0__8cBoarderf);
+INCLUDE_ASM("_Unknown/tu_00128470", applyJumpPop__8cBoarderf);
 #ifdef SKIP_ASM
 // Makes the rider jump, by how long the crouch lasted (SSX 3's cRider::applyJumpPop).
-void cBoarder::func_001284E0(float minimum)
+void cBoarder::applyJumpPop(float minimum)
 {
     float strength = Unknown464->Unknown0E[9] * 0.78700274f * 0.003921569f + 0.09851468f;
     float held = Unknown1C8 - Unknown208.X;
@@ -51,8 +51,8 @@ void cBoarder::func_001284E0(float minimum)
     if (Unknown424 == 3) {
         Unknown150 += Unknown1A0 * pop;
     } else {
-        float cosMin = func_00250E98(0.87266463f);
-        float cosMax = func_00250E98(1.2217305f);
+        float cosMin = fCos(0.87266463f);
+        float cosMax = fCos(1.2217305f);
         float steep = (Unknown2A0.Vector.Z - cosMin) * (1.0f / (cosMax - cosMin));
         if (Unknown320.Vector.Z < 0.0f || steep < 0.0f || Unknown150.Vector.Z < 0.0f) {
             t4Vector normal = !(Unknown2A0 + Unknown320 * 0.2f);
@@ -60,8 +60,8 @@ void cBoarder::func_001284E0(float minimum)
         } else {
             t4Vector across = !t4Vector(Unknown2A0.Vector.X, Unknown2A0.Vector.Y, 0.0f, 0.0f);
             t4Vector slip = !(Unknown320 - (Unknown320 * across) * across);
-            float sinMin = func_00250D60(0.0f);
-            float sinMax = func_00250D60(0.34906584f);
+            float sinMin = fSin(0.0f);
+            float sinMax = fSin(0.34906584f);
             float blend = steep * (slip.Vector.Z - sinMin) * (1.0f / (sinMax - sinMin));
             blend = bracket(0.0f, blend, 0.9f);
             isPipe = true;
@@ -70,7 +70,7 @@ void cBoarder::func_001284E0(float minimum)
             Unknown150 = (rest * Unknown150 + (blend * speed) * slip) * 0.5f + normal * pop;
         }
     }
-    func_0011B018(Unknown5820.func_00156618(Unknown1B4 != Unknown464->Unknown40, Unknown1DC, isPipe, 0));
+    flagEventBoostPowerUp(Unknown5820.evTakeoff(Unknown1B4 != Unknown464->Unknown40, Unknown1DC, isPipe, 0));
 }
 #endif
 
@@ -89,17 +89,17 @@ t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_00128AE8__8cBoarder);
+INCLUDE_ASM("_Unknown/tu_00128470", updateGround__8cBoarder);
 #ifdef SKIP_ASM
 // Finds the surface under the board: its type, normal and height, and the axes along it. False in the air.
-bool cBoarder::func_00128AE8()
+bool cBoarder::updateGround()
 {
     tIntersectInfo info;
     t4Vector start = Unknown140 + (Unknown464->Unknown60 * Unknown244.X) * Unknown330;
     t4Vector above = start + -100.0f * Unknown2A0;
     t4Vector below = start + 200.0f * Unknown2A0;
     cWorldLine line(above, below, 0.5f, kIntPrecision_High);
-    if (func_0025AFF8(&D_00346488, &line, &info, reinterpret_cast<tIntHint*>(&Unknown430)) < 0.0f) {
+    if (terrainIntersect(&gCourseData, &line, &info, reinterpret_cast<tIntHint*>(&Unknown430)) < 0.0f) {
         Unknown2A0 = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
         Unknown320 = !(Unknown180 - (Unknown180 * Unknown2A0) * Unknown2A0);
         Unknown330 = Unknown2A0 % Unknown320;
@@ -124,34 +124,34 @@ bool cBoarder::func_00128AE8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_00128E20__8cBoarder);
+INCLUDE_ASM("_Unknown/tu_00128470", resetOrientation__8cBoarder);
 #ifdef SKIP_ASM
 // Turns the rider to the start's direction.
-void cBoarder::func_00128E20()
+void cBoarder::resetOrientation()
 {
     identity(reinterpret_cast<tquat&>(Unknown170));
-    func_00128E90(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -1.5707964f);
+    rotateOrientation(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -1.5707964f);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_00128E90__8cBoarderRC8t4Vectorf);
+INCLUDE_ASM("_Unknown/tu_00128470", rotateOrientation__8cBoarderRC8t4Vectorf);
 #ifdef SKIP_ASM
 // SSX 3's cRider::rotateOrientation: turns the rider about axis.
-void cBoarder::func_00128E90(const t4Vector& axis, float angle)
+void cBoarder::rotateOrientation(const t4Vector& axis, float angle)
 {
     float sine;
     float cosine;
-    func_00250C10(angle * 0.5f, &sine, &cosine);
+    fSinCos(angle * 0.5f, &sine, &cosine);
     reinterpret_cast<tquat&>(Unknown170) = multiply(tquat(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z),
                             reinterpret_cast<const tquat&>(Unknown170));
-    func_00129008();
+    updateOrientationImplicit();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_00129008__8cBoarder);
+INCLUDE_ASM("_Unknown/tu_00128470", updateOrientationImplicit__8cBoarder);
 #ifdef SKIP_ASM
 // SSX 3's cRider::updateOrientationImplicit: makes the axes of the rotation.
-void cBoarder::func_00129008()
+void cBoarder::updateOrientationImplicit()
 {
     reinterpret_cast<tquat&>(Unknown170).normalize();
     const tquat& rotation = reinterpret_cast<const tquat&>(Unknown170);
@@ -188,7 +188,7 @@ static inline void setRotation(t4Matrix& matrix, const t4Vector& axis, float ang
 {
     float s;
     float c;
-    func_00250C10(angle, &s, &c);
+    fSinCos(angle, &s, &c);
     float t = 1.0f - c;
     float tx = t * axis.Vector.X;
     float ty = t * axis.Vector.Y;
@@ -317,8 +317,8 @@ void cBoarder::func_00129628()
         t4Vector after = Unknown4AA0 * center;
         Unknown4AA0.setOffset(Unknown4AA0.getOffset() + before - after);
     }
-    int sequence = Unknown46C0.func_0015FDD0(0);
-    if ((Unknown428 != 1 || sequence == 0x1FC) && sequence != 0x291 && sequence != 0x2AB && Unknown46C0.func_0015EEC0(0) != 0x10) {
+    int sequence = Unknown46C0.getCurrentAnimID(0);
+    if ((Unknown428 != 1 || sequence == 0x1FC) && sequence != 0x291 && sequence != 0x2AB && Unknown46C0.getCurrentAnimCategory(0) != 0x10) {
         t4Vector place = center;
         if (Unknown424 == 2 || Unknown424 == 4) {
             place += Unknown2C0 * Unknown1C0 * Unknown464->Unknown60;
@@ -329,7 +329,7 @@ void cBoarder::func_00129628()
             if (Unknown424 == 2 || Unknown424 == 3) {
                 float sine;
                 float cosine;
-                func_00250C10(Unknown164 * (-0.00785398204f / Unknown464->Unknown60), &sine, &cosine);
+                fSinCos(Unknown164 * (-0.00785398204f / Unknown464->Unknown60), &sine, &cosine);
                 t4Vector base = Unknown140 - Unknown4AA0.getOffset();
                 base = Unknown4AA0.getOffset() + base * Unknown1A0 * Unknown1A0;
                 float width = Unknown464->Unknown60 * 15.0f;
@@ -340,10 +340,10 @@ void cBoarder::func_00129628()
                 second = base - width * Unknown190 - reach * bracket(-0.8f, cosine, 0.8f) * Unknown180 -
                          lift * (0.1f < sine ? 0.1f : sine) * Unknown1A0;
                 Unknown4AA0.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
-                Unknown79C.func_002083F8(&Unknown4AA0, &first, &second);
+                Unknown79C.poseBodyWithIK(&Unknown4AA0, &first, &second);
             } else {
                 Unknown4AA0.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
-                Unknown79C.func_002083E8(&Unknown4AA0);
+                Unknown79C.poseBody(&Unknown4AA0);
             }
             t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8[0]);
             rotate(bones[4], t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Unknown168);
@@ -351,16 +351,16 @@ void cBoarder::func_00129628()
             board->setOffset(board->getOffset() - 15.0f * board->getYAxis() + 30.0f * board->getXAxis());
         } else {
             Unknown4AA0.translate(place - center + t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
-            first = Unknown79C.func_00208398(1, 1, &Unknown4A60);
-            second = Unknown79C.func_00208398(1, 0, &Unknown4A60);
-            Unknown79C.func_002083F8(&Unknown4AA0, &first, &second);
+            first = Unknown79C.transformHotSpot(1, 1, &Unknown4A60);
+            second = Unknown79C.transformHotSpot(1, 0, &Unknown4A60);
+            Unknown79C.poseBodyWithIK(&Unknown4AA0, &first, &second);
             t4Matrix* bones = getMatrices(Unknown79C.Unknown3CF8[0]);
             t4Matrix* board = getMatrices(Unknown79C.Unknown3CF8[1]);
             set3Matrix(bones[15], as3Matrix(*board) * Unknown3D0);
             set3Matrix(bones[18], as3Matrix(*board) * Unknown3F4);
         }
     } else {
-        Unknown79C.func_002083E8(&Unknown4AA0);
+        Unknown79C.poseBody(&Unknown4AA0);
     }
     Unknown4AA0.translate(center);
     const t4Matrix& board = Unknown4A60;
@@ -402,7 +402,7 @@ INCLUDE_ASM("_Unknown/tu_00128470", func_0012AE18__8cBoarderf);
 // 97.2%, see doc/problematic_functions.md
 void cBoarder::func_0012AE18(float)
 {
-    Unknown79C.func_002083D8(&Unknown4AA0);
+    Unknown79C.poseBoard(&Unknown4AA0);
     t4Matrix* board = getMatrices(Unknown79C.Unknown3CF8[1]);
     if (Unknown424 == 2) {
         t4Vector side;
@@ -428,7 +428,7 @@ void cBoarder::func_0012AE18(float)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_0012B340__8cBoarderR8t4VectorT1fi);
+INCLUDE_ASM("_Unknown/tu_00128470", predictFlight__8cBoarderR8t4VectorT1fi);
 #ifdef SKIP_ASM
 // Descriptive names: a place and a velocity, or how fast the two change.
 struct tFlight {
@@ -458,7 +458,7 @@ static inline void getChange(const tFlight& flight, tFlight& change)
 
 // Flies the rider for a time (Runge-Kutta, in steps of 0.2 s if fine). Not fine, each round takes the whole time as its
 // step, as retail does.
-void cBoarder::func_0012B340(t4Vector& position, t4Vector& velocity, float time, int fine)
+void cBoarder::predictFlight(t4Vector& position, t4Vector& velocity, float time, int fine)
 {
     Unknown1C4 = 3347.22217f;
     float step = time;
@@ -491,7 +491,7 @@ void cBoarder::func_0012B340(t4Vector& position, t4Vector& velocity, float time,
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_0012BA78__8cBoarderRC8t4VectorRfT2);
+INCLUDE_ASM("_Unknown/tu_00128470", checkLanding__8cBoarderRC8t4VectorRfT2);
 #ifdef SKIP_ASM
 // Descriptive name: whether a rail or a wall isn't what the rider touched.
 static inline bool isLandable(int surface)
@@ -500,11 +500,11 @@ static inline bool isLandable(int surface)
 }
 
 // Whether the rider lands on his feet; gives how far the board is off the snow's direction and off its way up.
-bool cBoarder::func_0012BA78(const t4Vector& normal, float& angle, float& turn)
+bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
 {
     cAIUnknown46C0* sequences = &Unknown46C0;
-    if (sequences->func_0015EEC0(0) == 0xE || sequences->func_0015EEC0(0) == 0xF || sequences->func_0015EEC0(0) == 0x10) {
-        if (!sequences->func_0015FFB8(4, 0)) {
+    if (sequences->getCurrentAnimCategory(0) == 0xE || sequences->getCurrentAnimCategory(0) == 0xF || sequences->getCurrentAnimCategory(0) == 0x10) {
+        if (!sequences->isCurrentAnimEventSet(4, 0)) {
             return false;
         }
     }
@@ -514,7 +514,7 @@ bool cBoarder::func_0012BA78(const t4Vector& normal, float& angle, float& turn)
     if (Unknown290 == 0) {
         return false;
     }
-    func_0011F608(1);
+    setControlState(1);
     static_cast<t4Vector&>(Unknown320) = !(Unknown180 - (Unknown180 * normal) * normal);
     reinterpret_cast<t4Vector&>(Unknown330) = normal % Unknown320;
     t4Vector direction = !Unknown150;
@@ -538,7 +538,7 @@ INCLUDE_ASM("_Unknown/tu_00128470", func_0012BEE0__8cBoarder);
 void cBoarder::func_0012BEE0()
 {
     if (Unknown428 == 0xF) {
-        func_0011F608(1);
+        setControlState(1);
     }
     func_00106DC0(this);
     if (Unknown1DC == 3 || Unknown1DC == 4) {

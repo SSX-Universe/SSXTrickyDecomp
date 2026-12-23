@@ -11,14 +11,14 @@
 
 extern int D_00337774;
 extern cBxCamera D_003368B0;
-// The jolt func_00174B38 adds to the view (descriptive names in the comments).
+// The jolt updateFade adds to the view (descriptive names in the comments).
 extern int D_003365F4;   // the frames the short one has left
 extern bool D_003365F8;   // whether the long one runs
 extern float D_003365FC; // its time
 extern float D_00336600;
 
-int func_0016FB08(t3Vector* position, const t3Vector* target, float size);
-float func_001704B0(float from, float to, float fromSlope, float toSlope, float amount);
+int pushOffGround(t3Vector* position, const t3Vector* target, float size);
+float hermite(float from, float to, float fromSlope, float toSlope, float amount);
 
 // The unit vector, or the vector itself when its length is 0 (SSX 3's t3Vector::operator!, t3vect's in the PSP build).
 static inline t3vect operator!(const t3vect& v)
@@ -38,25 +38,25 @@ static inline t3Vector divided(const t3Vector& v, float scale)
 }
 
 // Every component times scale, a real function in retail.
-t3Vector func_00102F80(const t3Vector& v, float scale);
+t3Vector scaled(const t3Vector& v, float scale);
 
-static inline t3Vector operator*(float scale, const t3Vector& v) { return func_00102F80(v, scale); }
+static inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
 
-// Descriptive name. An inline function, as func_00173270 reads the member again for its second comparison.
+// Descriptive name. An inline function, as update reads the member again for its second comparison.
 static inline int riderUnknown428(const cBoarder* boarder) { return boarder->Unknown428; }
 
 // Descriptive name: the point that is amount of the way from a to b. An inline function: with the sum written in place
-// in func_00174238, GCC keeps its result in registers, where retail reads it back.
+// in moveView, GCC keeps its result in registers, where retail reads it back.
 static inline t3Vector mixed(const t3Vector& a, const t3Vector& b, float amount)
 {
-    return func_00102F80(a, 1.0f - amount) + func_00102F80(b, amount);
+    return scaled(a, 1.0f - amount) + scaled(b, amount);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_001731F8__10tCamTarget);
+INCLUDE_ASM("_Unknown/tu_001731F8", updatePosition__10tCamTarget);
 #ifdef SKIP_ASM
 // Takes the rider's position and speed; the target doesn't move by itself.
-void tCamTarget::func_001731F8()
+void tCamTarget::updatePosition()
 {
     if (Boarder) {
         Position = getRow(Boarder->Unknown4AA0, 3);
@@ -66,10 +66,10 @@ void tCamTarget::func_001731F8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00173270__10tCamTargeti);
+INCLUDE_ASM("_Unknown/tu_001731F8", update__10tCamTargeti);
 #ifdef SKIP_ASM
 // Follows the rider: his position and speed, and the direction he goes in, smoothed unless restart is set.
-void tCamTarget::func_00173270(int restart)
+void tCamTarget::update(int restart)
 {
     if (Boarder) {
         if ((Direction.x() == 0.0f && Direction.y() == 0.0f) || ~Direction < 0.5f) {
@@ -121,16 +121,16 @@ cBxCamera::cBxCamera()
     D_003365F8 = false;
     D_003365FC = 0.0f;
     D_00336600 = 0.0f;
-    func_00173A88();
+    resetToDefault();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_001739F0__9cBxCamera);
+INCLUDE_ASM("_Unknown/tu_001731F8", setAtStart__9cBxCamera);
 #ifdef SKIP_ASM
 // Puts the view at the start of the course's first path.
-void cBxCamera::func_001739F0()
+void cBxCamera::setAtStart()
 {
-    Unknown42C.Unknown00 = t4Vector(D_00337FB8.func_00197EF0()->Start, 1.0f);
+    Unknown42C.Unknown00 = t4Vector(gPaths.getMainPath()->Start, 1.0f);
 }
 #endif
 
@@ -139,27 +139,27 @@ INCLUDE_ASM("_Unknown/tu_001731F8", func_00173A60__9cBxCamera);
 void cBxCamera::func_00173A60()
 {
     if (D_00337774) {
-        D_003368B0.func_00177DB0();
+        D_003368B0.restartView();
     } else {
-        func_00177DB0();
+        restartView();
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00173A88__9cBxCamera);
+INCLUDE_ASM("_Unknown/tu_001731F8", resetToDefault__9cBxCamera);
 #ifdef SKIP_ASM
-void cBxCamera::func_00173A88()
+void cBxCamera::resetToDefault()
 {
     Unknown000 = 1;
-    func_00173A98();
+    reset();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00173A98__9cBxCamera);
+INCLUDE_ASM("_Unknown/tu_001731F8", reset__9cBxCamera);
 #ifdef SKIP_ASM
-void cBxCamera::func_00173A98()
+void cBxCamera::reset()
 {
-    func_00173EB8();
+    applyView();
     Unknown020 = 0.0f;
     Unknown004 = 1;
     Unknown008 = 1;
@@ -193,45 +193,45 @@ void cBxCamera::func_00173A98()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00173C18__9cBxCamera);
+INCLUDE_ASM("_Unknown/tu_001731F8", getSharedShot__9cBxCamera);
 #ifdef SKIP_ASM
 // 71.7%, see doc/problematic_functions.md
-const tCamShot* cBxCamera::func_00173C18()
+const tCamShot* cBxCamera::getSharedShot()
 {
     if (D_00337774 && this != &D_003368B0) {
-        return D_003368B0.func_00173C18();
+        return D_003368B0.getSharedShot();
     }
     return &Unknown42C;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00173C48__9cBxCamera);
+INCLUDE_ASM("_Unknown/tu_001731F8", getShot__9cBxCamera);
 #ifdef SKIP_ASM
-const tCamShot* cBxCamera::func_00173C48() { return &Unknown42C; }
+const tCamShot* cBxCamera::getShot() { return &Unknown42C; }
 #endif
 
 #ifdef SKIP_ASM
 // Descriptive name: the target of a rider's character, from 14 on, is that rider. Inlined in retail: with the loop written
-// in place in func_00173C50 and a break, the function falls to 67.8%.
+// in place in setRider and a break, the function falls to 67.8%.
 inline void cBxCamera::setCharacterTarget(int index)
 {
     for (int i = 14; i < 26; i++) {
-        if (D_00337C58->Unknown730->func_001814A8(index)->Unknown464->Unknown38 == i - 14) {
-            Unknown4E8[i].Boarder = D_00337C58->Unknown730->func_001814A8(index);
+        if (cAppMan::TheAppMan->Unknown730->getRider(index)->Unknown464->Unknown38 == i - 14) {
+            Unknown4E8[i].Boarder = cAppMan::TheAppMan->Unknown730->getRider(index);
             return;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00173C50__9cBxCameraP8cBoarder);
+INCLUDE_ASM("_Unknown/tu_001731F8", setRider__9cBxCameraP8cBoarder);
 #ifdef SKIP_ASM
 // Sets the targets up for a rider: himself first, the others after him, then the ones before and after him in the
 // list of riders, and at 14 the place of each rider's character.
-void cBxCamera::func_00173C50(cBoarder* rider)
+void cBxCamera::setRider(cBoarder* rider)
 {
     if (this != &D_003368B0) {
-        D_003368B0.func_00173C50(rider);
+        D_003368B0.setRider(rider);
     }
     Unknown4E8[0].Boarder = rider;
     for (int j = 14; j < 26; j++) {
@@ -240,15 +240,15 @@ void cBxCamera::func_00173C50(cBoarder* rider)
     Unknown4E8[11].Boarder = 0;
     Unknown4E8[12].Boarder = 0;
     int next = 1;
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
-        if (D_00337C58->Unknown730->func_001814A8(i) != Unknown4E8[0].Boarder) {
-            Unknown4E8[next++].Boarder = D_00337C58->Unknown730->func_001814A8(i);
+    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
+        if (cAppMan::TheAppMan->Unknown730->getRider(i) != Unknown4E8[0].Boarder) {
+            Unknown4E8[next++].Boarder = cAppMan::TheAppMan->Unknown730->getRider(i);
         } else {
             if (i > 0) {
-                Unknown4E8[11].Boarder = D_00337C58->Unknown730->func_001814A8(i - 1);
+                Unknown4E8[11].Boarder = cAppMan::TheAppMan->Unknown730->getRider(i - 1);
             }
-            if (i < D_00337C58->Unknown730->Unknown1C->getNumRiders() - 1) {
-                Unknown4E8[12].Boarder = D_00337C58->Unknown730->func_001814A8(i + 1);
+            if (i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders() - 1) {
+                Unknown4E8[12].Boarder = cAppMan::TheAppMan->Unknown730->getRider(i + 1);
             }
         }
         setCharacterTarget(i);
@@ -256,9 +256,9 @@ void cBxCamera::func_00173C50(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00173E08__9cBxCamera);
+INCLUDE_ASM("_Unknown/tu_001731F8", getViewNumber__9cBxCamera);
 #ifdef SKIP_ASM
-int cBxCamera::func_00173E08()
+int cBxCamera::getViewNumber()
 {
     int value = 1;
     switch (Mode) {
@@ -279,9 +279,9 @@ int cBxCamera::func_00173E08()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00173E70__9cBxCamerai);
+INCLUDE_ASM("_Unknown/tu_001731F8", changeView__9cBxCamerai);
 #ifdef SKIP_ASM
-void cBxCamera::func_00173E70(int back)
+void cBxCamera::changeView(int back)
 {
     if (back) {
         Unknown000--;
@@ -294,58 +294,58 @@ void cBxCamera::func_00173E70(int back)
             Unknown000 = 0;
         }
     }
-    func_00173EB8();
+    applyView();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00173EB0__9cBxCamerai);
+INCLUDE_ASM("_Unknown/tu_001731F8", setView__9cBxCamerai);
 #ifdef SKIP_ASM
-void cBxCamera::func_00173EB0(int value)
+void cBxCamera::setView(int value)
 {
     Unknown000 = value;
-    func_00173EB8();
+    applyView();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00173EB8__9cBxCamera);
+INCLUDE_ASM("_Unknown/tu_001731F8", applyView__9cBxCamera);
 #ifdef SKIP_ASM
 // Goes to the mode the player chose.
-void cBxCamera::func_00173EB8()
+void cBxCamera::applyView()
 {
     switch (Unknown000) {
     case 0:
         Mode = 2;
-        func_00175EB8(1);
+        stopScript(1);
         break;
     case 1:
         Mode = 4;
-        func_00175EB8(1);
+        stopScript(1);
         break;
     case 2:
         Mode = 5;
-        func_00175EB8(1);
+        stopScript(1);
         break;
     case 3:
         Mode = 6;
-        func_00175EB8(1);
+        stopScript(1);
         break;
     default:
         Mode = 4;
-        func_00175EB8(1);
+        stopScript(1);
         break;
     }
     Unknown004 = 1;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00173F60__9cBxCamerai);
+INCLUDE_ASM("_Unknown/tu_001731F8", getTargetRider__9cBxCamerai);
 #ifdef SKIP_ASM
 // The index of a target's rider.
-int cBxCamera::func_00173F60(int target)
+int cBxCamera::getTargetRider(int target)
 {
     const tCamTarget& entry = Unknown4E8[target]; // looked up once, before the search: the match needs it
-    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
-        if (entry.Boarder == D_00337C58->Unknown730->func_001814A8(i)) {
+    for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
+        if (entry.Boarder == cAppMan::TheAppMan->Unknown730->getRider(i)) {
             return i;
         }
     }
@@ -353,29 +353,29 @@ int cBxCamera::func_00173F60(int target)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00174008__9cBxCamera);
+INCLUDE_ASM("_Unknown/tu_001731F8", getRider__9cBxCamera);
 #ifdef SKIP_ASM
-cBoarder* cBxCamera::func_00174008() { return Unknown4E8[0].Boarder; }
+cBoarder* cBxCamera::getRider() { return Unknown4E8[0].Boarder; }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00174010__9cBxCamera);
+INCLUDE_ASM("_Unknown/tu_001731F8", updateTargets__9cBxCamera);
 #ifdef SKIP_ASM
-void cBxCamera::func_00174010()
+void cBxCamera::updateTargets()
 {
     int i;
     for (i = 0; i < 26; i++) {
         Unknown828[i] = Unknown4E8[i];
     }
     UnknownEA8 = 1;
-    for (i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
-        Unknown4E8[i].func_00173270(Unknown004);
+    for (i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->getNumRiders(); i++) {
+        Unknown4E8[i].update(Unknown004);
     }
     if (Unknown4E8[0].Boarder) {
         Unknown4E8[8].Boarder = Unknown4E8[0].Boarder;
         Unknown4E8[8].Position = Unknown4E8[0].Boarder->Unknown57B0.getUnknown10();
     }
     for (i = 0; i < 16; i++) {
-        Unknown4E8[10 + i].func_001731F8();
+        Unknown4E8[10 + i].updatePosition();
     }
     if (Unknown00C < 3) {
         for (i = 0; i < 26; i++) {
@@ -385,16 +385,17 @@ void cBxCamera::func_00174010()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_001741D0__Fff);
+INCLUDE_ASM("_Unknown/tu_001731F8", angleDifference__Fff);
 #ifdef SKIP_ASM
 // The difference of two angles, in [-pi, pi).
-float func_001741D0(float angle, float centre) { return minradian(angle - centre); }
+// Descriptive name: the difference of two angles, within half a turn.
+float angleDifference(float angle, float centre) { return minradian(angle - centre); }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00174238__9cBxCamera);
+INCLUDE_ASM("_Unknown/tu_001731F8", moveView__9cBxCamera);
 #ifdef SKIP_ASM
 // Moves the view (Unknown42C) towards where the camera wants it (Unknown484), or puts it there.
-void cBxCamera::func_00174238()
+void cBxCamera::moveView()
 {
     Unknown01C = 1;
     t3Vector target = Unknown484.Unknown00;
@@ -420,26 +421,26 @@ void cBxCamera::func_00174238()
         }
         if (Unknown484.Unknown30) {
             if (Unknown020 > 0.0f) {
-                func_0016FB08(&Unknown42C.Unknown00, &Unknown484.Unknown24, 50.0f);
+                pushOffGround(&Unknown42C.Unknown00, &Unknown484.Unknown24, 50.0f);
             }
-            if (func_001741D0(Unknown484.Unknown0C, Unknown484.Unknown4C) < 0.0f) {
-                Unknown484.Unknown0C = func_001741D0(Unknown484.Unknown0C + 3.1415927f, 0.0f);
-                Unknown484.Unknown10 = func_001741D0(3.1415927f, Unknown484.Unknown10);
+            if (angleDifference(Unknown484.Unknown0C, Unknown484.Unknown4C) < 0.0f) {
+                Unknown484.Unknown0C = angleDifference(Unknown484.Unknown0C + 3.1415927f, 0.0f);
+                Unknown484.Unknown10 = angleDifference(3.1415927f, Unknown484.Unknown10);
             }
         }
         if (Unknown00C == 3) {
             Unknown484 = Unknown42C;
         }
-        Unknown42C.Unknown0C += func_001741D0(Unknown484.Unknown0C, Unknown42C.Unknown0C) / frames;
-        Unknown42C.Unknown10 += func_001741D0(Unknown484.Unknown10, Unknown42C.Unknown10) / frames;
-        Unknown42C.Unknown14 += func_001741D0(Unknown484.Unknown14, Unknown42C.Unknown14) / 25.0f;
+        Unknown42C.Unknown0C += angleDifference(Unknown484.Unknown0C, Unknown42C.Unknown0C) / frames;
+        Unknown42C.Unknown10 += angleDifference(Unknown484.Unknown10, Unknown42C.Unknown10) / frames;
+        Unknown42C.Unknown14 += angleDifference(Unknown484.Unknown14, Unknown42C.Unknown14) / 25.0f;
         Unknown42C.Unknown18 += (Unknown484.Unknown18 - Unknown42C.Unknown18) / frames;
     } else {
         Unknown484.Unknown54 = CAMSHOTVALUE_0;
         if (Unknown484.Unknown30) {
-            if (func_001741D0(Unknown484.Unknown0C, Unknown484.Unknown4C) < 0.0f) {
-                Unknown484.Unknown0C = func_001741D0(Unknown484.Unknown0C + 3.1415927f, 0.0f);
-                Unknown484.Unknown10 = func_001741D0(3.1415927f, Unknown484.Unknown10);
+            if (angleDifference(Unknown484.Unknown0C, Unknown484.Unknown4C) < 0.0f) {
+                Unknown484.Unknown0C = angleDifference(Unknown484.Unknown0C + 3.1415927f, 0.0f);
+                Unknown484.Unknown10 = angleDifference(3.1415927f, Unknown484.Unknown10);
             }
         }
         if (Unknown00C == 3) {
@@ -448,7 +449,7 @@ void cBxCamera::func_00174238()
         Unknown42C = Unknown484;
         Unknown4DC = Unknown484.Unknown00;
         if (Unknown484.Unknown30 && Unknown020 > 0.0f) {
-            func_0016FB08(&Unknown42C.Unknown00, &Unknown484.Unknown24, 50.0f);
+            pushOffGround(&Unknown42C.Unknown00, &Unknown484.Unknown24, 50.0f);
         }
         Unknown010 = 500.0f;
     }
@@ -460,10 +461,10 @@ void cBxCamera::func_00174238()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00174888__9cBxCameraPCc);
+INCLUDE_ASM("_Unknown/tu_001731F8", updateCamera__9cBxCameraPCc);
 #ifdef SKIP_ASM
 // Works out where a camera wants the view and moves the view.
-void cBxCamera::func_00174888(const char* name)
+void cBxCamera::updateCamera(const char* name)
 {
     CamCamera camera(name);
     if (!Unknown004) {
@@ -471,10 +472,10 @@ void cBxCamera::func_00174888(const char* name)
             return;
         }
         tCamShot before = Unknown484;
-        UnknownEB4 = camera.func_0016DDA8()->func_0016E900(&Unknown484, UnknownB68, Unknown004, 0);
+        UnknownEB4 = camera.getPosition()->placeShot(&Unknown484, UnknownB68, Unknown004, 0);
         Unknown484.Unknown00 = before.Unknown00 + (Unknown484.Unknown00 - before.Unknown00) * (1.0f - Unknown020);
     } else {
-        camera.func_0016DDA8()->func_0016E900(&Unknown484, UnknownB68, Unknown004, 0);
+        camera.getPosition()->placeShot(&Unknown484, UnknownB68, Unknown004, 0);
     }
     switch (Mode) {
     case 2:
@@ -484,27 +485,27 @@ void cBxCamera::func_00174888(const char* name)
     case 6:
         // Retail reads Unknown210 here and does the same either way.
         if (Unknown210) {
-            camera.func_0016DDB8()->func_001722E8(&Unknown484, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 1,
+            camera.getLook()->aimShot(&Unknown484, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 1,
                                                   0.0f);
         } else {
-            camera.func_0016DDB8()->func_001722E8(&Unknown484, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 1,
+            camera.getLook()->aimShot(&Unknown484, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 1,
                                                   0.0f);
         }
         break;
     default:
-        camera.func_0016DDB8()->func_001722E8(&Unknown484, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, 0.0f);
+        camera.getLook()->aimShot(&Unknown484, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, 0.0f);
         break;
     }
-    func_00174238();
+    moveView();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00174B38__9cBxCamera);
+INCLUDE_ASM("_Unknown/tu_001731F8", updateFade__9cBxCamera);
 #ifdef SKIP_ASM
-void cBxCamera::func_00174B38()
+void cBxCamera::updateFade()
 {
     if (D_003365F8) {
-        Unknown42C.Unknown20 = func_001704B0(0.7f, 0.0f, 1.6f, 0.0f, D_003365FC / 0.6f);
+        Unknown42C.Unknown20 = hermite(0.7f, 0.0f, 1.6f, 0.0f, D_003365FC / 0.6f);
         if (Unknown42C.Unknown20 > 0.99f) {
             Unknown42C.Unknown20 = 0.99f;
         }
@@ -522,18 +523,18 @@ void cBxCamera::func_00174B38()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00174C30__Fv);
+INCLUDE_ASM("_Unknown/tu_001731F8", startFade__Fv);
 #ifdef SKIP_ASM
-void func_00174C30()
+void startFade()
 {
     D_003365FC = 0.0f;
     D_003365F8 = true;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00174C48__Fv);
+INCLUDE_ASM("_Unknown/tu_001731F8", startBlack__Fv);
 #ifdef SKIP_ASM
-void func_00174C48() { D_003365F4 = 10; }
+void startBlack() { D_003365F4 = 10; }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00174C58__9cBxCameraR9CamCamera);
@@ -541,23 +542,23 @@ INCLUDE_ASM("_Unknown/tu_001731F8", func_00174C58__9cBxCameraR9CamCamera);
 void cBxCamera::func_00174C58(CamCamera& camera)
 {
     Unknown42C.Unknown1C = camera.Data->Unknown168;
-    func_00174B38();
+    updateFade();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00174C70__9cBxCameraPCc);
+INCLUDE_ASM("_Unknown/tu_001731F8", useCameraIfFree__9cBxCameraPCc);
 #ifdef SKIP_ASM
-void cBxCamera::func_00174C70(const char* name)
+void cBxCamera::useCameraIfFree(const char* name)
 {
     if (!Unknown034 && !Unknown1E4) {
-        func_00174C98(name);
+        useCamera(name);
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00174C98__9cBxCameraPCc);
+INCLUDE_ASM("_Unknown/tu_001731F8", useCamera__9cBxCameraPCc);
 #ifdef SKIP_ASM
-void cBxCamera::func_00174C98(const char* name)
+void cBxCamera::useCamera(const char* name)
 {
     libc__strcpy_newlib_(Name, name);
     CamCamera camera(name);
@@ -569,15 +570,15 @@ void cBxCamera::func_00174C98(const char* name)
     } else {
         Unknown00C = 0;
     }
-    func_00174888(name);
+    updateCamera(name);
     func_00174C58(camera);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001731F8", func_00174D28__9cBxCameraPCcT1f);
+INCLUDE_ASM("_Unknown/tu_001731F8", blendCameras__9cBxCameraPCcT1f);
 #ifdef SKIP_ASM
 // Moves the view from one camera to another; amount goes from 0 to 1. Returns whether it is there.
-int cBxCamera::func_00174D28(const char* from, const char* to, float amount)
+int cBxCamera::blendCameras(const char* from, const char* to, float amount)
 {
     static tCamShot first = Unknown484;
     static tCamShot second = Unknown484;
@@ -589,26 +590,26 @@ int cBxCamera::func_00174D28(const char* from, const char* to, float amount)
     }
     float time = 0.0f;
     CamCamera firstCamera(from);
-    firstCamera.func_0016DDA8()->func_0016E900(&first, UnknownB68, Unknown004, &time);
-    firstCamera.func_0016DDB8()->func_001722E8(&first, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, time);
+    firstCamera.getPosition()->placeShot(&first, UnknownB68, Unknown004, &time);
+    firstCamera.getLook()->aimShot(&first, UnknownB68, Unknown004, &Unknown010, UnknownEAC, 0, time);
     CamCamera secondCamera(to);
-    secondCamera.func_0016DDA8()->func_0016E900(&second, UnknownB68, restart, &time);
-    secondCamera.func_0016DDB8()->func_001722E8(&second, UnknownB68, restart, &Unknown010, UnknownEAC, 0, time);
+    secondCamera.getPosition()->placeShot(&second, UnknownB68, restart, &time);
+    secondCamera.getLook()->aimShot(&second, UnknownB68, restart, &Unknown010, UnknownEAC, 0, time);
     if (amount >= 1.0f) {
         Unknown484 = second;
         Unknown484.Unknown30 = CAMSHOTVALUE_0;
-        func_00174238();
+        moveView();
         func_00174C58(secondCamera);
         Unknown018 = 1;
         return 1;
     }
     Unknown484.Unknown00 = (second.Unknown00 - first.Unknown00) * amount + first.Unknown00;
-    Unknown484.Unknown0C = first.Unknown0C + func_001741D0(second.Unknown0C, first.Unknown0C) * amount;
-    Unknown484.Unknown10 = first.Unknown10 + func_001741D0(second.Unknown10, first.Unknown10) * amount;
-    Unknown484.Unknown14 = first.Unknown14 + func_001741D0(second.Unknown14, first.Unknown14) * amount;
+    Unknown484.Unknown0C = first.Unknown0C + angleDifference(second.Unknown0C, first.Unknown0C) * amount;
+    Unknown484.Unknown10 = first.Unknown10 + angleDifference(second.Unknown10, first.Unknown10) * amount;
+    Unknown484.Unknown14 = first.Unknown14 + angleDifference(second.Unknown14, first.Unknown14) * amount;
     Unknown484.Unknown18 = first.Unknown18 + (second.Unknown18 - first.Unknown18) * amount;
     Unknown484.Unknown30 = CAMSHOTVALUE_0;
-    func_00174238();
+    moveView();
     func_00174C58(firstCamera);
     return 0;
 }

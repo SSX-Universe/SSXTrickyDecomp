@@ -28,7 +28,7 @@ struct REQUESTQUEUE {
     /* 0x4 */ REQUESTSTRUCTtag* tail;
 };
 
-extern MUTEX D_004039D8; // guards the requests
+extern MUTEX mutex; // guards the requests
 
 REQUESTSTRUCTtag* locaterequest(int id);
 void releaserequest(REQUESTSTRUCTtag* req);
@@ -36,10 +36,10 @@ int ASYNCFILE_cancel(int handle);
 void loadfilesizecallback(int op, int result, void* data);
 extern void* (*D_003BB958)(const char* name, int size, int flags); // the file library's allocator
 extern int (*D_003BB95C)(void* block);                              // and its free
-extern REQUESTSTRUCTtag* D_003BB92C;                                // the request array
-extern int D_003BBB18;                                              // the number of requests in it
-extern REQUESTQUEUE D_003BBB20;                                     // the free requests
-extern int D_003BBB28;                                              // counts the ids given out, in steps of 0x100
+extern REQUESTSTRUCTtag* request;                                // the request array
+extern int numrequests;                                              // the number of requests in it
+extern REQUESTQUEUE freequeue;                                     // the free requests
+extern int requestidcounter;                                              // counts the ids given out, in steps of 0x100
 
 void loadfileclosecallback(int op, int result, void* data);
 void loadfilereadcallback(int op, int result, void* data);
@@ -51,7 +51,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", queueadd__FP12REQUESTQUEUEP16REQUESTSTR
 #ifdef SKIP_ASM
 void queueadd(REQUESTQUEUE* queue, REQUESTSTRUCTtag* req)
 {
-    MUTEX_lock(&D_004039D8);
+    MUTEX_lock(&mutex);
     if (queue->head == 0) {
         queue->head = req;
     } else {
@@ -59,7 +59,7 @@ void queueadd(REQUESTQUEUE* queue, REQUESTSTRUCTtag* req)
     }
     queue->tail = req;
     req->nextreq = 0;
-    MUTEX_unlock(&D_004039D8);
+    MUTEX_unlock(&mutex);
 }
 #endif
 
@@ -68,13 +68,13 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", queuefetch__FP12REQUESTQUEUE);
 REQUESTSTRUCTtag* queuefetch(REQUESTQUEUE* queue)
 {
     REQUESTSTRUCTtag* req;
-    MUTEX_lock(&D_004039D8);
+    MUTEX_lock(&mutex);
     req = 0;
     if (queue->head != 0) {
         req = queue->head;
         queue->head = req->nextreq;
     }
-    MUTEX_unlock(&D_004039D8);
+    MUTEX_unlock(&mutex);
     return req;
 }
 #endif
@@ -83,11 +83,11 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", newrequestid__FP16REQUESTSTRUCTtag);
 #ifdef SKIP_ASM
 void newrequestid(REQUESTSTRUCTtag* req)
 {
-    D_003BBB28 += 0x100;
-    if (D_003BBB28 == 0) {
-        D_003BBB28 = 0x100;
+    requestidcounter += 0x100;
+    if (requestidcounter == 0) {
+        requestidcounter = 0x100;
     }
-    req->id = (req->id & 0xFF) | D_003BBB28;
+    req->id = (req->id & 0xFF) | requestidcounter;
 }
 #endif
 
@@ -97,10 +97,10 @@ REQUESTSTRUCTtag* locaterequest(int id)
 {
     int index = id & 0xFF;
     REQUESTSTRUCTtag* req;
-    if (id < 0x100 || index >= D_003BBB18) {
+    if (id < 0x100 || index >= numrequests) {
         return 0;
     }
-    req = &D_003BB92C[index];
+    req = &request[index];
     if (req->id != id) {
         req = 0;
     }
@@ -118,7 +118,7 @@ void releaserequest(REQUESTSTRUCTtag* req)
     }
     req->fop = 0;
     req->id &= 0xFF;
-    queueadd(&D_003BBB20, req);
+    queueadd(&freequeue, req);
 }
 #endif
 
@@ -132,12 +132,12 @@ void finishrequest(REQUESTSTRUCTtag* req)
     void (*callback)(int id);
     int releaseflag;
 
-    MUTEX_lock(&D_004039D8);
+    MUTEX_lock(&mutex);
     req->fop = 0;
     cancelflag = req->cancelflag;
     callback = req->callback;
     releaseflag = req->releaseflag;
-    MUTEX_unlock(&D_004039D8);
+    MUTEX_unlock(&mutex);
     if (cancelflag != 0) {
         if (releaseflag == 0) {
             releaserequest(req);
@@ -271,19 +271,19 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_init);
 void ASYNCFILE_init(int requests, int memtype)
 {
     int i;
-    if (D_003BB92C == 0 && requests <= 0x100) {
-        D_003BBB18 = requests;
-        D_003BB92C = (REQUESTSTRUCTtag*)D_003BB958("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype);
-        D_003BBB20.head = D_003BB92C;
-        D_003BBB20.tail = &D_003BB92C[requests - 1];
-        MUTEX_create(&D_004039D8);
+    if (request == 0 && requests <= 0x100) {
+        numrequests = requests;
+        request = (REQUESTSTRUCTtag*)D_003BB958("ASYNCFILE", requests * sizeof(REQUESTSTRUCTtag), memtype);
+        freequeue.head = request;
+        freequeue.tail = &request[requests - 1];
+        MUTEX_create(&mutex);
         for (i = 0; i < requests; i++) {
-            REQUESTSTRUCTtag* req = &D_003BB92C[i];
+            REQUESTSTRUCTtag* req = &request[i];
             req->id = i;
-            req->nextreq = &D_003BB92C[i + 1];
+            req->nextreq = &request[i + 1];
             req->fop = 0;
         }
-        D_003BB92C[requests - 1].nextreq = 0;
+        request[requests - 1].nextreq = 0;
     }
 }
 #endif
@@ -295,14 +295,14 @@ void ASYNCFILE_restore(void)
 {
     int i;
     int busy;
-    if (D_003BB92C != 0) {
-        for (i = 0; i < D_003BBB18; i++) {
-            ASYNCFILE_cancel(D_003BB92C[i].id);
+    if (request != 0) {
+        for (i = 0; i < numrequests; i++) {
+            ASYNCFILE_cancel(request[i].id);
         }
         for (;;) {
             busy = 0;
-            for (i = 0; i < D_003BBB18; i++) {
-                if (D_003BB92C[i].fop != 0) {
+            for (i = 0; i < numrequests; i++) {
+                if (request[i].fop != 0) {
                     busy = 1;
                 }
             }
@@ -314,9 +314,9 @@ void ASYNCFILE_restore(void)
             }
             THREAD_yield(0);
         }
-        D_003BB95C(D_003BB92C);
-        MUTEX_destroy(&D_004039D8);
-        D_003BB92C = 0;
+        D_003BB95C(request);
+        MUTEX_destroy(&mutex);
+        request = 0;
     }
 }
 #endif
@@ -325,7 +325,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_load__FPCci);
 #ifdef SKIP_ASM
 int ASYNCFILE_load(const char* name, int memtype)
 {
-    REQUESTSTRUCTtag* req = queuefetch(&D_003BBB20);
+    REQUESTSTRUCTtag* req = queuefetch(&freequeue);
     if (req == 0) {
         return 0;
     }
@@ -350,7 +350,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_loadat);
 #ifdef SKIP_ASM
 int ASYNCFILE_loadat(const char* name, void* address, int maxsize)
 {
-    REQUESTSTRUCTtag* req = queuefetch(&D_003BBB20);
+    REQUESTSTRUCTtag* req = queuefetch(&freequeue);
     if (req == 0) {
         return 0;
     }
@@ -380,7 +380,7 @@ INCLUDE_ASM("realcore/file/cmn/hlafile", ASYNCFILE_read__FiiPvi);
 // Reads size bytes at offset from a file that is already open, as a request.
 int ASYNCFILE_read(int handle, int offset, void* data, int size)
 {
-    REQUESTSTRUCTtag* req = queuefetch(&D_003BBB20);
+    REQUESTSTRUCTtag* req = queuefetch(&freequeue);
     if (req == 0) {
         return 0;
     }
@@ -411,10 +411,10 @@ void ASYNCFILE_setcallback(int id, void (*callback)(int id))
     REQUESTSTRUCTtag* req = locaterequest(id);
     if (req != 0 && req->callback == 0) {
         int done;
-        MUTEX_lock(&D_004039D8);
+        MUTEX_lock(&mutex);
         done = req->fop == 0;
         req->callback = callback;
-        MUTEX_unlock(&D_004039D8);
+        MUTEX_unlock(&mutex);
         if (done) {
             callback(id);
         }
@@ -429,10 +429,10 @@ int ASYNCFILE_getstatus(int handle)
 {
     REQUESTSTRUCTtag* req;
     int status;
-    MUTEX_lock(&D_004039D8);
+    MUTEX_lock(&mutex);
     req = locaterequest(handle);
     status = req != 0 ? req->fop == 0 : -1;
-    MUTEX_unlock(&D_004039D8);
+    MUTEX_unlock(&mutex);
     return status;
 }
 #endif
@@ -446,7 +446,7 @@ int ASYNCFILE_release(int handle, void** address, int* size)
     REQUESTSTRUCTtag* req;
     int cancelflag = 0;
 
-    MUTEX_lock(&D_004039D8);
+    MUTEX_lock(&mutex);
     req = locaterequest(handle);
     if (req != 0) {
         cancelflag = req->cancelflag;
@@ -454,7 +454,7 @@ int ASYNCFILE_release(int handle, void** address, int* size)
             req->releaseflag = 1;
         }
     }
-    MUTEX_unlock(&D_004039D8);
+    MUTEX_unlock(&mutex);
     if (req == 0 || cancelflag != 0) {
         return -1;
     }
@@ -493,7 +493,7 @@ int ASYNCFILE_cancel(int handle)
     int cancelflag = 0;
     int releaseflag = 0;
 
-    MUTEX_lock(&D_004039D8);
+    MUTEX_lock(&mutex);
     req = locaterequest(handle);
     if (req != 0) {
         fop = req->fop;
@@ -503,7 +503,7 @@ int ASYNCFILE_cancel(int handle)
             req->cancelflag = 1;
         }
     }
-    MUTEX_unlock(&D_004039D8);
+    MUTEX_unlock(&mutex);
     if (req == 0 || cancelflag != 0 || req->cancelflag == 0) {
         return -1;
     }

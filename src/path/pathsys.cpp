@@ -55,37 +55,37 @@ void cPathSys::purgePaths()
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00197EF0__8cPathSys);
+INCLUDE_ASM("path/pathsys", getMainPath__8cPathSys);
 #ifdef SKIP_ASM
-cEventPath* cPathSys::func_00197EF0()
+cEventPath* cPathSys::getMainPath()
 {
     return Unknown10;
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00197EF8__8cPathSysi);
+INCLUDE_ASM("path/pathsys", getStartPath__8cPathSysi);
 #ifdef SKIP_ASM
-cAIPath* cPathSys::func_00197EF8(int index)
+cAIPath* cPathSys::getStartPath(int index)
 {
     return StartPaths[index];
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00197F08__8cPathSysRC6t4vectPP7cAIPathi);
+INCLUDE_ASM("path/pathsys", getNearResetPaths__8cPathSysRC6t4vectPP7cAIPathi);
 #ifdef SKIP_ASM
 // SSX 3's getNearResetPaths.
-int cPathSys::func_00197F08(const t4vect& position, cAIPath** paths, int count)
+int cPathSys::getNearResetPaths(const t4vect& position, cAIPath** paths, int count)
 {
-    return func_00197F28(position, paths, count, 1);
+    return getNearAIPaths(position, paths, count, 1);
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00197F28__8cPathSysRC6t4vectPP7cAIPathii);
+INCLUDE_ASM("path/pathsys", getNearAIPaths__8cPathSysRC6t4vectPP7cAIPathii);
 #ifdef SKIP_ASM
 // Fills paths with up to maxPaths AI paths: first those position is within, then the nearest others. With
 // resetOnly, paths that aren't reset paths are left out of the first pass and ranked as taken (SSX 3's
 // getNearAIPaths).
-int cPathSys::func_00197F28(const t4vect& position, cAIPath** paths, int maxPaths, int resetOnly)
+int cPathSys::getNearAIPaths(const t4vect& position, cAIPath** paths, int maxPaths, int resetOnly)
 {
     if (NumAIPaths < maxPaths) {
         maxPaths = NumAIPaths;
@@ -123,10 +123,10 @@ int cPathSys::func_00197F28(const t4vect& position, cAIPath** paths, int maxPath
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00198110__8cPathSysRC6t4vectPP10cEventPathi);
+INCLUDE_ASM("path/pathsys", getNearTrackPaths__8cPathSysRC6t4vectPP10cEventPathi);
 #ifdef SKIP_ASM
-// The event paths' version of func_00197F28 (SSX 3's getNearTrackPaths).
-int cPathSys::func_00198110(const t4vect& position, cEventPath** paths, int maxPaths)
+// The event paths' version of getNearAIPaths (SSX 3's getNearTrackPaths).
+int cPathSys::getNearTrackPaths(const t4vect& position, cEventPath** paths, int maxPaths)
 {
     int wanted = maxPaths;
     if (NumTrackPaths < maxPaths) {
@@ -230,10 +230,10 @@ int cPathSys::loadAIPaths(char* data)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00198688__8cPathSysP10cEventPath);
+INCLUDE_ASM("path/pathsys", getTrackPathIndex__8cPathSysP10cEventPath);
 #ifdef SKIP_ASM
 // The index of an event path, or -1 (SSX 3's getTrackPathIndex).
-int cPathSys::func_00198688(cEventPath* path)
+int cPathSys::getTrackPathIndex(cEventPath* path)
 {
     if (path) {
         for (int i = 0; i < NumTrackPaths; i++) {
@@ -246,10 +246,10 @@ int cPathSys::func_00198688(cEventPath* path)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_001986D8__8cPathSysP7cAIPath);
+INCLUDE_ASM("path/pathsys", getAIPathIndex__8cPathSysP7cAIPath);
 #ifdef SKIP_ASM
 // The index of an AI path, or -1 (SSX 3's getAIPathIndex).
-int cPathSys::func_001986D8(cAIPath* path)
+int cPathSys::getAIPathIndex(cAIPath* path)
 {
     if (path) {
         for (int i = 0; i < NumAIPaths; i++) {
@@ -282,9 +282,9 @@ void pathREAD_tInt32(int* dest, const char* src)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00198750__FPfPCc);
+INCLUDE_ASM("path/pathsys", pathREAD_float__FPfPCc);
 #ifdef SKIP_ASM
-void func_00198750(float* dest, const char* src)
+void pathREAD_float(float* dest, const char* src)
 {
     if (reinterpret_cast<const char*>(dest) != src) {
         MEM_copy(dest, src, sizeof(float));

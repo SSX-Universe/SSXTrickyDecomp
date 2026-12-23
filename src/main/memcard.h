@@ -123,8 +123,10 @@ public:
     cMCOverlayManager();
     virtual ~cMCOverlayManager();
     virtual void func_001D0EC8();
-    virtual int func_001D3B00();
-    virtual void func_001D3AF8();
+    // Descriptive name: Returns the buttons that were just pressed; the base class returns none.
+    virtual int getInput();
+    // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
+    virtual void callbackWriteStart();
     virtual int callbackWriteUpdate(int remaining);
     virtual void callbackWriteEnd();
     virtual void func_001D3AE0();
@@ -133,36 +135,63 @@ public:
     virtual int callbackReadUpdate(int remaining);
     virtual int callbackReadEnd();
     virtual void callbackReadFailed();
-    virtual void func_001D11B0();
-    virtual void func_001D3AB0(const unsigned short* title, const unsigned short* text, const unsigned short* other, int flag);
+    virtual void UpdateLoadDone();
+    // Descriptive name: Draws the text in a box with a yes and a no.
+    virtual void drawQuestion(const unsigned short* title, const unsigned short* text, const unsigned short* other, int flag);
     virtual void func_001D2CF0();
-    virtual void func_001D3AA8(const unsigned short* text);
-    virtual void func_001D3AA0();
-    virtual void func_001D22C8();
-    virtual void func_001D2320();
-    virtual void func_001D23B0();
-    virtual void func_001D2428();
-    virtual void func_001D3A98();
-    virtual void func_001D24A0();
-    virtual void func_001D3A90();
-    virtual void func_001D24F8();
-    virtual void func_001D2588();
+    // Descriptive name: Draws the text in a box.
+    virtual void drawMessage(const unsigned short* text);
+    // Descriptive name: Draws the save screen.
+    virtual void drawSaveScreen();
+    // Descriptive name: Draws the message shown while a file is saved.
+    virtual void drawSaving();
+    // Descriptive name: Draws the message for a finished save.
+    virtual void drawSaveDone();
+    // Descriptive name: Draws the message for a failed save.
+    virtual void drawSaveFailed();
+    // Descriptive name: Draws the message for a save that doesn't fit on the card.
+    virtual void drawSaveTooBig();
+    // Descriptive name: Draws the load screen.
+    virtual void drawLoadScreen();
+    // Descriptive name: Draws the message shown while a file is loaded.
+    virtual void drawLoading();
+    // Descriptive name: Draws the screen that lists the memory card slots.
+    virtual void drawDeviceSelect();
+    // Descriptive name: Draws the message for a finished load.
+    virtual void drawLoadDone();
+    // Descriptive name: Draws the message for a failed load.
+    virtual void drawLoadFailed();
     virtual void func_001D3A88();
-    virtual void func_001D2600();
-    virtual void func_001D2648();
-    virtual void func_001D2690();
-    virtual void func_001D26D8();
-    virtual void func_001D2770();
-    virtual void func_001D2808();
-    virtual void func_001D28A0();
-    virtual void func_001D2938();
-    virtual void func_001D29D0();
-    virtual void func_001D2A28();
-    virtual void func_001D2AA0();
-    virtual void func_001D2B38();
-    virtual void func_001D2B90();
-    virtual void func_001D2BE8();
-    virtual void func_001D2C78();
+    // Descriptive name: Draws the message for the state that checks the cards.
+    virtual void drawCheckCards();
+    // Descriptive name: Draws the message for the state that waits for the card check.
+    virtual void drawCheckCardsWait();
+    // Descriptive name: Draws the message shown while the card is read.
+    virtual void drawReadingCard();
+    // Descriptive name: Draws the question whether to overwrite the file.
+    virtual void drawOverwriteConfirm();
+    // Descriptive name: Draws the message for the state without a card.
+    virtual void drawNoCardsError();
+    // Descriptive name: Draws the message for the state with an invalid card.
+    virtual void drawCardInvalid();
+    // Descriptive name: Draws the message for a card without free blocks.
+    virtual void drawNoFreeBlocks();
+    // Descriptive name: Draws the question whether to format the card.
+    virtual void drawFormatConfirm();
+    // Descriptive name: Draws the message shown while the card is formatted.
+    virtual void drawFormatProgress();
+    // Descriptive name: Draws the message for a failed format.
+    virtual void drawFormatFailed();
+    // Descriptive name: Draws the question whether to delete the file.
+    virtual void drawDeleteConfirm();
+    // Descriptive name: Draws the message for the wait after a delete.
+    virtual void drawDeleteDoneWait();
+    // Descriptive name: Draws the message shown while a file is deleted.
+    virtual void drawDeleteProgress();
+    // Descriptive name: Draws the message for a finished delete.
+    virtual void drawDeleteDone();
+    // Descriptive name: Draws the message for a failed delete.
+    virtual void drawDeleteFailed();
     virtual void func_001D3A80();
     virtual void func_001D3A78();
     virtual void func_001D3A70(int device);
@@ -199,49 +228,50 @@ public:
     void ManagerLoseState();
     void update();
     void GetDeviceDisplayString(int device, unsigned short* pString, int size);
-    void func_001D1498();
+    void UpdateLoad();
     void UpdateReadingCard();
-    void func_001CFCF8();
+    void UpdateCardInvalid();
     void GatherDeviceInfo();
     void UpdateCheckCards();
     void UpdateSaveProgress();
-    void func_001D17C8();
+    void UpdateDeleteConfirm();
     void UpdateLoadProgress();
     void ReadFailed();
-    void func_001D1C30();
-    void func_001D1720();
-    void func_001D0150();
-    void func_001D0A38();
-    void func_001D0F20();
-    void func_001D0FF0();
-    void func_001D10B8();
+    void UpdateOverwriteConfirm();
+    void UpdateLoadClosing();
+    void UpdateFormatConfirm();
+    void UpdateSave();
+    void UpdateSaveClosing();
+    void UpdateLoadFailed();
+    void UpdateLoadDoneWait();
     void setTitleString(int file);
     void readSetFileType(int filetype);
     void writeSetFileType(int filetype);
-    void func_001D04D8();
-    void func_001CFAA8();
+    void UpdateNoFreeBlocks();
+    void UpdateNoCardsError();
     void CheckForCard(bool proceed);
     void UpdateDeleteDoneWait();
     void UpdatePreSaveFileDelete();
     void UpdateCreateFile();
     void UpdatePreSaveFile();
-    void func_001D05F8();
+    void UpdateSaveDone();
     void func_001D0358();
     void func_001D0420();
     void UpdateFormatProgress();
     void UpdateSaveFile();
-    void func_001CF8D0();
+    void UpdateCheckCardsWait();
     void func_001CF628();
     void func_001CF648();
     void func_001CF698();
-    void func_001CF6E8();
+    // Descriptive name: Draws the message or screen that belongs to the manager's state.
+    void drawManagerState();
     void ManagerStart();
     void WriteFailed();
-    void func_001D1268();
+    void UpdateLoadStart();
     void UpdateDeleteProgress();
     void func_001D1A10();
     void func_001D02E8();
-    void func_001D1BC0();
+    void UpdateDeleteDone();
     void ManagerLoadSaveUpdate();
     void managerDeviceSelectUpdate();
     void GetMessage(unsigned short* pString, int iNumberOfChars);

@@ -6,21 +6,22 @@
 #include "math.h"
 #include "ui/overlaycolours.h"
 
-float func_001741D0(float angle, float centre); // how far one angle is from another, less than half a turn
+float angleDifference(float angle, float centre); // how far one angle is from another, less than half a turn
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00170470", __7CamPathPCc);
 #ifdef SKIP_ASM
 CamPath::CamPath(const char* name)
 {
-    Data = static_cast<tCamPathData*>(func_0016E518(name, 3));
+    Data = static_cast<tCamPathData*>(find(name, 3));
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00170470", func_001704B0__Ffffff);
+INCLUDE_ASM("_Unknown/tu_00170470", hermite__Ffffff);
 #ifdef SKIP_ASM
 // A cubic between two values with a slope at each.
-float func_001704B0(float from, float to, float fromSlope, float toSlope, float amount)
+// Descriptive name: a cubic between two values with a slope at each.
+float hermite(float from, float to, float fromSlope, float toSlope, float amount)
 {
     float square = amount * amount;
     float cube = square * amount;
@@ -29,10 +30,10 @@ float func_001704B0(float from, float to, float fromSlope, float toSlope, float 
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00170470", func_00170510__7CamPathP10tCamTarget);
+INCLUDE_ASM("_Unknown/tu_00170470", start__7CamPathP10tCamTarget);
 #ifdef SKIP_ASM
 // Puts the path at its first camera.
-void CamPath::func_00170510(tCamTarget* targets)
+void CamPath::start(tCamTarget* targets)
 {
     if (Data->Count > 0) {
         Unknown04 = 0;
@@ -40,17 +41,17 @@ void CamPath::func_00170510(tCamTarget* targets)
         Unknown0C = 0.05f;
         tCamShot shot;
         CamCamera camera(Data->Names[0]);
-        camera.func_0016DDA8()->func_0016E900(&shot, targets, 1, 0);
+        camera.getPosition()->placeShot(&shot, targets, 1, 0);
         Unknown10 = shot.Unknown00;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00170470", func_00170610__7CamPathRC8tCamShotT1T1T1fPfT6);
+INCLUDE_ASM("_Unknown/tu_00170470", getPosition__7CamPathRC8tCamShotT1T1T1fPfT6);
 #ifdef SKIP_ASM
 // The position between two cameras of the path. The slopes come from the cameras beside them, scaled by the ratio of the
 // distances, which it hands back.
-t3Vector CamPath::func_00170610(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
+t3Vector CamPath::getPosition(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
                                 float amount, float* first, float* last)
 {
     t3Vector position;
@@ -82,23 +83,23 @@ t3Vector CamPath::func_00170610(const tCamShot& before, const tCamShot& from, co
         toY = (after.Unknown00.Vector.Y - from.Unknown00.Vector.Y) * ratio;
         toZ = (after.Unknown00.Vector.Z - from.Unknown00.Vector.Z) * ratio;
     }
-    position.Vector.X = func_001704B0(from.Unknown00.Vector.X, to.Unknown00.Vector.X, fromX, toX, amount);
-    position.Vector.Y = func_001704B0(from.Unknown00.Vector.Y, to.Unknown00.Vector.Y, fromY, toY, amount);
-    position.Vector.Z = func_001704B0(from.Unknown00.Vector.Z, to.Unknown00.Vector.Z, fromZ, toZ, amount);
+    position.Vector.X = hermite(from.Unknown00.Vector.X, to.Unknown00.Vector.X, fromX, toX, amount);
+    position.Vector.Y = hermite(from.Unknown00.Vector.Y, to.Unknown00.Vector.Y, fromY, toY, amount);
+    position.Vector.Z = hermite(from.Unknown00.Vector.Z, to.Unknown00.Vector.Z, fromZ, toZ, amount);
     return position;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00170470", func_001708E8__7CamPathRC8tCamShotT1T1T1f);
+INCLUDE_ASM("_Unknown/tu_00170470", getShot__7CamPathRC8tCamShotT1T1T1f);
 #ifdef SKIP_ASM
 // The shot between two cameras of the path: the position, the three angles and the field of view.
-tCamShot CamPath::func_001708E8(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
+tCamShot CamPath::getShot(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
                                 float amount)
 {
     tCamShot shot;
     float first;
     float last;
-    shot.Unknown00 = func_00170610(before, from, to, after, amount, &first, &last);
+    shot.Unknown00 = getPosition(before, from, to, after, amount, &first, &last);
     float from0C;
     float from10;
     float from14;
@@ -108,42 +109,42 @@ tCamShot CamPath::func_001708E8(const tCamShot& before, const tCamShot& from, co
     float to14;
     float to18;
     if (Unknown04 == 0) {
-        from0C = func_001741D0(to.Unknown0C, from.Unknown0C);
-        from10 = func_001741D0(to.Unknown10, from.Unknown10);
-        from14 = func_001741D0(to.Unknown14, from.Unknown14);
+        from0C = angleDifference(to.Unknown0C, from.Unknown0C);
+        from10 = angleDifference(to.Unknown10, from.Unknown10);
+        from14 = angleDifference(to.Unknown14, from.Unknown14);
         from18 = to.Unknown18 - from.Unknown18;
     } else {
-        from0C = func_001741D0(to.Unknown0C, before.Unknown0C) * first;
-        from10 = func_001741D0(to.Unknown10, before.Unknown10) * first;
-        from14 = func_001741D0(to.Unknown14, before.Unknown14) * first;
+        from0C = angleDifference(to.Unknown0C, before.Unknown0C) * first;
+        from10 = angleDifference(to.Unknown10, before.Unknown10) * first;
+        from14 = angleDifference(to.Unknown14, before.Unknown14) * first;
         from18 = to.Unknown18 - before.Unknown18;
     }
     if (Unknown04 >= Data->Count - 2) {
-        to0C = func_001741D0(to.Unknown0C, from.Unknown0C);
-        to10 = func_001741D0(to.Unknown10, from.Unknown10);
-        to14 = func_001741D0(to.Unknown14, from.Unknown14);
+        to0C = angleDifference(to.Unknown0C, from.Unknown0C);
+        to10 = angleDifference(to.Unknown10, from.Unknown10);
+        to14 = angleDifference(to.Unknown14, from.Unknown14);
         to18 = to.Unknown18 - from.Unknown18;
     } else {
-        to0C = func_001741D0(after.Unknown0C, from.Unknown0C) * last;
-        to10 = func_001741D0(after.Unknown10, from.Unknown10) * last;
-        to14 = func_001741D0(after.Unknown14, from.Unknown14) * last;
+        to0C = angleDifference(after.Unknown0C, from.Unknown0C) * last;
+        to10 = angleDifference(after.Unknown10, from.Unknown10) * last;
+        to14 = angleDifference(after.Unknown14, from.Unknown14) * last;
         to18 = after.Unknown18 - from.Unknown18;
     }
-    shot.Unknown0C = func_001704B0(from.Unknown0C, from.Unknown0C + func_001741D0(to.Unknown0C, from.Unknown0C), from0C,
+    shot.Unknown0C = hermite(from.Unknown0C, from.Unknown0C + angleDifference(to.Unknown0C, from.Unknown0C), from0C,
                                     to0C, amount);
-    shot.Unknown10 = func_001704B0(from.Unknown10, from.Unknown10 + func_001741D0(to.Unknown10, from.Unknown10), from10,
+    shot.Unknown10 = hermite(from.Unknown10, from.Unknown10 + angleDifference(to.Unknown10, from.Unknown10), from10,
                                     to10, amount);
-    shot.Unknown14 = func_001704B0(from.Unknown14, from.Unknown14 + func_001741D0(to.Unknown14, from.Unknown14), from14,
+    shot.Unknown14 = hermite(from.Unknown14, from.Unknown14 + angleDifference(to.Unknown14, from.Unknown14), from14,
                                     to14, amount);
-    shot.Unknown18 = func_001704B0(from.Unknown18, to.Unknown18, from18, to18, amount);
+    shot.Unknown18 = hermite(from.Unknown18, to.Unknown18, from18, to18, amount);
     return shot;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00170470", func_00170CA8__7CamPathP10tCamTargetPb);
+INCLUDE_ASM("_Unknown/tu_00170470", update__7CamPathP10tCamTargetPb);
 #ifdef SKIP_ASM
 // Moves along the path by one frame's distance and returns the shot there. Sets *ended after the last camera.
-tCamShot CamPath::func_00170CA8(tCamTarget* targets, bool* ended)
+tCamShot CamPath::update(tCamTarget* targets, bool* ended)
 {
     int first = 1;
     if (Data->Count < 2) {
@@ -161,14 +162,14 @@ tCamShot CamPath::func_00170CA8(tCamTarget* targets, bool* ended)
             int index = i - 1;
             if (Unknown04 + index >= 0 && Unknown04 + index < Data->Count) {
                 CamCamera camera(Data->Names[Unknown04 - 1 + i]);
-                camera.func_0016DDA8()->func_0016E900(&shots[i], targets, 1, 0);
+                camera.getPosition()->placeShot(&shots[i], targets, 1, 0);
                 float time = 0.0f;
-                camera.func_0016DDB8()->func_001722E8(&shots[i], targets, 1, &time, 0, 0, 0.0f);
+                camera.getLook()->aimShot(&shots[i], targets, 1, &time, 0, 0, 0.0f);
             }
         }
         if (first) {
             first = 0;
-            Unknown10 = func_00170610(shots[0], shots[1], shots[2], shots[3], Unknown08, &ratio, &ratio);
+            Unknown10 = getPosition(shots[0], shots[1], shots[2], shots[3], Unknown08, &ratio, &ratio);
         }
         found = 0;
         int back = 0;
@@ -187,7 +188,7 @@ tCamShot CamPath::func_00170CA8(tCamTarget* targets, bool* ended)
                 found = 1;
                 break;
             }
-            position = func_00170610(shots[0], shots[1], shots[2], shots[3], amount, &ratio, &ratio);
+            position = getPosition(shots[0], shots[1], shots[2], shots[3], amount, &ratio, &ratio);
             float speed = Unknown1C;
             if (speed == 0.0f) {
                 speed = Data->Unknown130;
@@ -233,16 +234,16 @@ tCamShot CamPath::func_00170CA8(tCamTarget* targets, bool* ended)
             break;
         case 2:
             if (Data->Count < 3) {
-                amount = func_001704B0(0.0f, 1.0f, 0.0f, 0.0f, amount);
+                amount = hermite(0.0f, 1.0f, 0.0f, 0.0f, amount);
                 break;
             }
             // falls through
         case 1:
-            amount = func_001704B0(0.0f, 1.0f, 0.0f, 1.0f, amount);
+            amount = hermite(0.0f, 1.0f, 0.0f, 1.0f, amount);
             break;
         case 3:
             if (Data->Count < 3) {
-                amount = func_001704B0(0.0f, 1.0f, 1.0f, 0.0f, amount);
+                amount = hermite(0.0f, 1.0f, 1.0f, 0.0f, amount);
             }
             break;
         }
@@ -252,11 +253,11 @@ tCamShot CamPath::func_00170CA8(tCamTarget* targets, bool* ended)
             break;
         case 2:
         case 3:
-            amount = func_001704B0(0.0f, 1.0f, 1.0f, 0.0f, amount);
+            amount = hermite(0.0f, 1.0f, 1.0f, 0.0f, amount);
             break;
         }
     }
-    return func_001708E8(shots[0], shots[1], shots[2], shots[3], amount);
+    return getShot(shots[0], shots[1], shots[2], shots[3], amount);
 }
 #endif
 

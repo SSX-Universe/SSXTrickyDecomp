@@ -115,8 +115,8 @@ These classes have no RTTI. The name comes from the tag passed to the allocator.
 
 | Class | String | Evidence |
 | --- | --- | --- |
-| `cAggressionManager` | "Aggression Manager" (0x379D40) | `func_001617A0` allocates the 0x900-byte object with this tag |
-| `tAnimMemBank` | "AnimMemBank" (0x378FA0) | `func_00157DA0` allocates the bank's buffer with this tag; the class is named after the buffer |
+| `cAggressionManager` | "Aggression Manager" (0x379D40) | `init` allocates the 0x900-byte object with this tag |
+| `tAnimMemBank` | "AnimMemBank" (0x378FA0) | `init` allocates the bank's buffer with this tag; the class is named after the buffer |
 
 ## Unnamed units identified so far
 
@@ -153,7 +153,7 @@ link-order position agree.
 | `tu_0018F020` | the replay (`cReplay` at game+0x40, SSX 3's class: strings "Frame Block", "ReplayCache", "WriteBlock"; same state enumeration; members State, ShowError, ReplayError, Loaded, EndReplay, AutoReplay and the functions isPlayback, startRace, endReplay, startAutoReplay, stopAutoReplay, addCache, removeCache, writeSetup, writeBuffered, clearFrame carry SSX 3's names after the same job and the same tests were found in the asm) | SSX 3 `replay/replay`, `frame`, `frameptr`, `replaycache` (older layout: no vtable on the frame block, cache inline) | `src/replay/` |
 | `tu_00116828` | the rider `cBoarder` (0x5B00 bytes; bases `cBoarderCache` at 0, `cBoarderState` at 0x10; type-info 0x122EB0 names "8cBoarder") | SSX 3 `ai/rider.cpp` (`cRider`); `cBoarderCache` is not SSX 3's `cBeing` | `src/ai/` |
 | `tu_0029F720` | `cFE3DStateOptions` (0x29E920-0x2AAB58; the part before 0x29F720 has no unit yet), then weak copies of `cFE3DWGroup`/`cFE3DWTextEntry` inline code | none (SSX 3's options screens are the 2D `cFEStateOptions*`) | `src/fe/fe3dstates_options.h` |
-| `tu_00252220` | `cCourseResolve_Common` (0x252220-0x254970), then `cAIUnknownRefMan`, the accessor class of `D_00346488` (0x254970-0x255560) | none found | `src/ai/airefman.h` |
+| `tu_00252220` | `cCourseResolve_Common` (0x252220-0x254970), then `cAIUnknownRefMan`, the accessor class of `gCourseData` (0x254970-0x255560) | none found | `src/ai/airefman.h` |
 | `tu_001A6BA0` | the in-game overlays: `cOverlayMan` (game+0x38, was `cAIUnknown38`), `cScreenOverlay` base (was `cAIUnknown38Item`), countdown/pop-finish/black-fade/lesson/... overlays. The lesson overlays' base is `cBackdropOverlay` (string `16cBackdropOverlay` in its type-info function 0x1BFFC8, vtable 0x38FB78, ctor 0x1A8900; both lesson `__tf` call it), and the pause, point-distribution, select-next-event and replay overlays derive from `cSaveOverlay` (`12cSaveOverlay`, `__tf` 0x1BFF08, bases `cBackdropOverlay` and `cMCOverlayManager`), neither named by `rtti_extract.py`. `cSaveOverlay` has `cBackdropOverlay` as a virtual base (pointer at 0x42C, backdrop at 0x438 standalone, after the derived data otherwise: 0x820 in the pause overlay). Two more classes found from `__tf` strings: `cSelectNextVenueOverlay` (`23cSelectNextVenueOverlay`, `__tf` 0x1BE088, derives from `cSaveOverlay`) and `cResultsOverlay` (`15cResultsOverlay`, `__tf` 0x1BFD70, base `cBackdropOverlay`) | none (SSX 3 has no overlay classes) | `src/ui/overlayman.h`, `src/ui/backdropoverlay.h`, `src/ui/saveoverlay.h` |
 
 ## Units renamed in the split pass (2026-12-19)
@@ -223,9 +223,9 @@ functions, including `MonitorTriggers` and the probable state reset `func_0022E3
 (three float triples in `.bss`). 0x22E4A0 duplicates midisys' pool-aware free, and 0x22E4E0 is called only from
 0x22E5A8 in the next unit; both are back in the asm gap `bx/text_0022E4A0`.
 
-Note: `func_001A8628`-`func_001A8678__14cScreenOverlay` are members (callers pass `this` in a0). Their class is
+Note: `playSelectSound`-`func_001A8678__14cScreenOverlay` are members (callers pass `this` in a0). Their class is
 cScreenOverlay: they are wrappers around cBXAudio calls that ignore `this`, and the code that calls them
-(`func_0014C098`, the results overlays' update) passes the overlay (the backdrop, the virtual base) in a0.
+(`drawOverlay`, the results overlays' update) passes the overlay (the backdrop, the virtual base) in a0.
 
 `tu_001A6BA0` results overlays (from the vtables in `.rodata`, 0x38F328-0x38F880, and their `__tf` functions):
 `cResultsOverlay` (`__tf15cResultsOverlay` 0x1BFD70, destructor 0x1BFC70) has `cBackdropOverlay` as a virtual
@@ -235,8 +235,8 @@ and `cRaceResultsOverlay` from `cResultsOverlay` and `cSaveOverlay` (0x1BFF08 is
 have no vtable of their own: the object holds the pointer to the backdrop first, then its data (up to 0x54 for
 `cHelpRaceOverlay`, 0x258 for `cNextRaceOverlay`), and the backdrop's cScreenOverlay vtable carries the overrides
 with a `this` delta (`0xFFAC` = -0x54). The vtable data names each class's overrides: the five slots after
-`func_001C0180` are render (`func_001C0060`), `func_001C0058`, update (`func_001A88F8`), `func_001C0050(int)` and
-`func_001C0048(int)`.
+`restoreFlags` are render (`renderBack`), `renderFront`, update (`updateOverlay`), `onShow(int)` and
+`onHide(int)`.
 
 ### Split pass 4 (2026-12-19)
 
@@ -248,7 +248,7 @@ with a `this` delta (`0xFFAC` = -0x54). The vtable data names each class's overr
 
 | Old unit | File | Name | Evidence |
 |---|---|---|---|
-| asm gap 0x22AAA0 + `tu_0022BC40` | `src/sound/icepick/worldtrigger.cpp` | SSX 3 path | holds SSX 3's `cWorldSound::GetAudioVolumeTriggers` (`func_0022BAF8`, same job), and its functions call `cWorldTriggerManager::HandleTrigger` as SSX 3's `worldtrigger.cpp` (`TriggerWorldAudio`, `TriggerGridAudioNode`) does; `func_0022BC40` is a float function the others call four times (SSX 3's `CalculateVolume` is the likely match, unconfirmed). In SSX 3 the file links after `worldtriggermanager`; here it links just before it. |
+| asm gap 0x22AAA0 + `tu_0022BC40` | `src/sound/icepick/worldtrigger.cpp` | SSX 3 path | holds SSX 3's `cWorldSound::GetAudioVolumeTriggers` (`GetAudioVolumeTriggers`, same job), and its functions call `cWorldTriggerManager::HandleTrigger` as SSX 3's `worldtrigger.cpp` (`TriggerWorldAudio`, `TriggerGridAudioNode`) does; `func_0022BC40` is a float function the others call four times (SSX 3's `CalculateVolume` is the likely match, unconfirmed). In SSX 3 the file links after `worldtriggermanager`; here it links just before it. |
 
 ### Split pass 6 (2026-12-23)
 
@@ -382,7 +382,7 @@ Fixes to borders of pass 8 that a border-proof pass found wrong.
 
 | Old unit or range | New file | Evidence |
 |---|---|---|
-| `_Unknown/tu_00222F88` | `sound/musicsys` | `monitor` ends with its type info and `operator delete` copy at 0x222F88; `func_00222FB0` searches `musicsys`' slot array and only `musicsys` calls it; no file ends between the two units. The file's static initialiser is now named after its first function (`_GLOBAL_$I$func_00222F88__FPce`). The 8-byte `func_00225FA0` after `musicsys`' copies is not one of them: it is the sound library callback whose address only `cPS2SoundManager::SetMode` takes, so it stays in `ps2soundman` |
+| `_Unknown/tu_00222F88` | `sound/musicsys` | `monitor` ends with its type info and `operator delete` copy at 0x222F88; `FindFreePathSlot` searches `musicsys`' slot array and only `musicsys` calls it; no file ends between the two units. The file's static initialiser is now named after its first function (`_GLOBAL_$I$func_00222F88__FPce`). The 8-byte `func_00225FA0` after `musicsys`' copies is not one of them: it is the sound library callback whose address only `cPS2SoundManager::SetMode` takes, so it stays in `ps2soundman` |
 | 0x23B5F8-0x23BB70 of `intersect/tree` | `intersect/treedef` | `tree` ends at 0x23B5F8 with a whole end-of-file block (the two type-info functions, the base destructor, the `vector * float` and `operator delete` copies). What follows is ordinary functions and a static initialiser, and `gIsPointInsideTri` and `gIsBoxSphereInt` can't be inline copies (`riderspheretree` calls them and has no copy). SSX 3 `intersect/treedef.cpp` holds `gIsBoxSphereInt`, so the file takes that name; SSX 3 keeps `gIsPointInsideTri` in `worldinttypes` and the axis table `gSphTreeAlignAxis`, which this file's initialiser builds, in `intersect_init`. The initialiser is now `_GLOBAL_$I$func_0023B5F8__FRC8t3VectorT0T0T0f` |
 | `_Unknown/unk_002391C8` | `intersect/bxtree` | probable, not proved: the file before ends with its `operator delete` copy at 0x2391C8, and nothing ends a file between `func_002391C8` (the empty assertion function `tree` calls 24 times) and `bxSphereTree`'s destructor. It could still be a file of its own, so `bxtree` has no row in `inline_copy_units.tsv` |
 | 0x2B7EF0-0x2B7F58 of `_Unknown/tu_002B79F8` | `gamesock/string_` | `CString()` and `CString(char)`, members of the class `string_` holds. No end-of-file block stands at 0x2B7EF0 or at 0x2B7F58, so the border rests on the class alone and `string_` has no row in `inline_copy_units.tsv` |
@@ -465,7 +465,7 @@ Names taken from SSX 3's per-class files where Tricky's function does the same j
 | 0x143B08 | `cFenceNode::neighbourCollide` | `cFenceNode::neighbourCollide` (`setForce`, then start the next/previous propagation timer at 4) |
 | 0x143B68 | `cFenceNode::update` | `cFenceNode::update` (neighbour timers, `Force += ForceStep`, expire, bounce, `updateGrid`) |
 | 0x143928 | `cFenceNode::makeNeighbour` | `cFenceNode::makeNeighbour` (allocates a `cFenceNode` for the neighbour, or calls its `neighbourCollide`); asm only |
-| 0x143CD0 | `cFenceNode::updateGrid` | `cFenceNode::updateGrid` (the 8-entry bend table D_0031D350); asm only |
+| 0x143CD0 | `cFenceNode::updateGrid` | `cFenceNode::updateGrid` (the 8-entry bend table bendtable); asm only |
 | 0x142948 | `cUVScrollNode::signal` | `cUVScrollModifier::signal` (200-205 there, 1-6 here: scroll speed, on/off times, offset) |
 | 0x1420B8 | `cUVScrollNode(bucket, data)` | `cUVScrollModifier(cBxReplayFrame*)` reads its state; Tricky's also reads a script-data pointer |
 | 0x142AF0 | `cTexFlip::func_00142AF0(inst, texIndex)` | like `cTexFlipModifier::setupTexFlip` plus the instance and start index; unnamed because it differs |
@@ -477,34 +477,34 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
 - `cBoostNodeState`: `Boost` t4Vector 0x10, `MaxSpeed` 0x20, `Drag` 0x24, `BoostTime` 0x28, `Time` 0x2C, `Type` 0x30, the
   same members as SSX 3 behind the 0x10-byte header. The nodes of this unit that embed a light/effect sub-object
   (boost, lap boost, random boost, tube-end boost, Z boost, trick trigger, particle, emitter, roller) call the unnamed
-  light-manager functions `func_0014FB38` (remove), `func_0014FA70` (add), `func_00150670` (constructor) and
-  `func_00150818` (set the instance's matrix); the sub-object's class (0x90 bytes, back pointer at 0x14) has to be
+  light-manager functions `removeBox` (remove), `addBox` (add), `func_00150670` (constructor) and
+  `setBounds` (set the instance's matrix); the sub-object's class (0x90 bytes, back pointer at 0x14) has to be
   defined before those constructors/destructors can be written.
 - Empty-looking loops with `0xF`/`0x17` counts and no stores in a constructor are member arrays of classes with an
   empty constructor (`t3Vector Verts[16]`, 24-entry `t4Vector` arrays in `cMeshAnimNode`): declare the arrays and
   the loops appear.
 - `cTexFlip` is SSX 3's `cTexFlipModifier` with the instance first: `Instance`, `TexIndex`, `NumMaterials`,
   `NumTexFlipMaterials`, then the 0x264-byte `tTexFlipMaterialBlockRecord` (`object/materialrecord.h`).
-- `D_0031D938` (128 entries of 0xC bytes) counts the UV scroll nodes per model (`tUVScrollModelUse`).
-- Unnamed callees still to be given a signature before more of the unit can be written: `func_0013AAF8` (called with
+- `gUVScrollModelUses` (128 entries of 0xC bytes) counts the UV scroll nodes per model (`tUVScrollModelUse`).
+- Unnamed callees still to be given a signature before more of the unit can be written: `runCollideScript` (called with
   only `this`; takes more arguments), the `cPS2GraphicsMan` slots 69, 79 and 80 (`DeleteGridMesh`, the
   `ClipBoundBox`/render pair; their signatures are in `render/ps2graphicsman.h` as `()`), and `cGame::Unknown44`
-  (the movie manager, `func_00200098`/`func_002001C8`).
+  (the movie manager, `releaseStream`/`func_002001C8`).
 - The `frand(lo, hi)` and `fCeil` helpers SSX 3 has (`bx/bxutil.h`, `eamath.h`) are missing in Tricky's `src/bx/bxutil.h`
-  and `src/math`; `func_00142C78`, `func_00142E90`, `func_001430B8`, `func_001460F0`, `func_001462D0`, `func_00144938`
+  and `src/math`; `setTexIndex`, `func_00142E90`, `func_001430B8`, `func_001460F0`, `func_001462D0`, `setupFlag`
   and the other `BXrand` users of this unit need them (retail inlines them from `eamath.h`).
-- `func_00192F30` is now declared once, in `object/nodereplay.h`, as `(cBxReplayFrame*, cAIUnknownRefItem*, cBxReplayFrame*)`
+- `writeReplayInstance` is now declared once, in `object/nodereplay.h`, as `(cBxReplayFrame*, cAIUnknownRefItem*, cBxReplayFrame*)`
   (what replay.cpp defines); `cScriptNode::Unknown0E4` has that type, and `scriptnode.h`/`railmannode.h` both include it.
 
 ### `object/railmannode` pass 3 (2026-12-19): shared blockers
 
 - `frand(range)` / `frand(lo, hi)` and `EA::Math::fCeil` (with `fTrunc`, SSX 3's `eamath.h` asm form) are now in
-  `bx/bxutil.h` and `math/eamath.h`. Retail inlines them: `cTexFlip::func_00142C78` matches except the assembler's
+  `bx/bxutil.h` and `math/eamath.h`. Retail inlines them: `cTexFlip::setTexIndex` matches except the assembler's
   `nop`s. Tricky's `cTexFlipNode` constructor adds a base to the `(rand - 1) * 8` of the one-argument form.
-- `cPS2GraphicsMan` slot 69 is `DeleteGridMesh(cGridMesh*)` (SSX 3's name; retail's returns 1: `func_001DEB40(node, 2)`
+- `cPS2GraphicsMan` slot 69 is `DeleteGridMesh(cGridMesh*)` (SSX 3's name; retail's returns 1: `AddNode(node, 2)`
   on the mesh's 0x54 member), slot 80 is `ClipBoundBox(min, max, transform)` (SSX 3's name; the same VU0 box test,
   returns 0, 1 or 2), and slot 79 is a two-argument sibling that clips under the current view matrix (`CurrentView`
-  at 0x3F4): `func_001E1B10(const t4Vector& min, const t4Vector& max)`. Slots 59 and 84 (the movie and effect
+  at 0x3F4): `ClipBoxToView(const t4Vector& min, const t4Vector& max)`. Slots 59 and 84 (the movie and effect
   render calls) still need signatures.
 - The 0x90-byte sub-object of the boost, lap boost, Z boost, trick trigger (at 0x50), roller (at 0x2C0) and the
   riders of `ai/boarder` is **not** an SSX 3 class (SSX 3's nodes keep their instances in a `nash` octree instead;
@@ -512,18 +512,18 @@ Layout findings (Tricky's flag, fence and mesh-anim nodes are the SSX 3 classes 
   x, y and z, 0x14 bytes each, from 0x08 and 0x44), each with the owner box, a pointer to the instance's
   `m_fvMin`/`m_fvMax` float it follows, and a lower flag (1 or 0); the box also holds the list index (0x80) and the
   owning node (0x84). The manager is what the game keeps at 0x30 (`cAIUnknown30`, a sorted list per axis).
-  Descriptive names (marked): `cBroadPhaseBox` (constructor 0x150670, `func_00150818` points the edges at the
-  instance's bounds, `setOwner` is the inline store), `cAIUnknown30::func_0014FA70` (add, returns the index) and
-  `func_0014FB38` (remove).
+  Descriptive names (marked): `cBroadPhaseBox` (constructor 0x150670, `setBounds` points the edges at the
+  instance's bounds, `setOwner` is the inline store), `cAIUnknown30::addBox` (add, returns the index) and
+  `removeBox` (remove).
 - `cGame::Unknown44` is the movie manager: `cVideoStreamMan*` (`_vt$15cVideoStreamMan`; the vtable's own
-  RTTI name). The member is `VideoStreamMan` (descriptive); `cVideoStreamMan::OpenFile`, `func_00200098` (release a
+  RTTI name). The member is `VideoStreamMan` (descriptive); `cVideoStreamMan::OpenFile`, `releaseStream` (release a
   slot) and `func_002001C8` (a slot's graphics memory) are mangled and declared in `video/videostreamman.h`.
 - Renamed: 0x140590 `__10cBoostNodeiP14cBxReplayFrame`, 0x140630 `_$_10cBoostNode`, 0x140498 the data constructor,
   0x140A98/0x140B38 `cLapBoostNode` constructor/destructor, 0x141BE0/0x141C80 `cZBoostNode`, 0x141AF0 its data
   constructor, 0x1479D0/0x147A80 `cTrickTriggerNode` constructor/destructor, 0x148CC8 `_$_10cMovieNode`, 0x141208,
   0x1412E8 (`cRandomBoostNode`), 0x141688, 0x141800 (`cTubeEndBoostNode`), 0x141FF0 (`cUVScrollNode` data
-  constructor), 0x142E90 (`cTexFlipNode` data constructor), 0x142C78 `cTexFlip::func_00142C78` (each constructor's
+  constructor), 0x142E90 (`cTexFlipNode` data constructor), 0x142C78 `cTexFlip::setTexIndex` (each constructor's
   vtable store and argument registers, plus the base constructor it calls, name its class).
 - Still open: the lap boost and trick trigger data constructors read `cBoarder` members (0x114 as an `lhu`, 0x460,
-  0x5910) that `ai/` doesn't declare; `func_0013AAF8` is called without its arguments; the particle and emitter nodes'
+  0x5910) that `ai/` doesn't declare; `runCollideScript` is called without its arguments; the particle and emitter nodes'
   0x10-byte sub-object (`func_001D8488`/`001D8490`/`001D8B00`/`001D8D80`) is another unnamed class.

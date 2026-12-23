@@ -12,7 +12,7 @@
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #include "realmem.h"
-void* func_002AC4B0(void* object, int index); // the overlay record of an icon
+void* getOverlay(void* object, int index); // the overlay record of an icon
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", __11cFE3DDialogP10cFE3DStateP11cFE3DWidget);
@@ -22,27 +22,27 @@ cFE3DDialog::cFE3DDialog(cFE3DState* state, cFE3DWidget* parent) : cFE3DWGroup(s
     for (int i = 0; i < 5; i++) {
         Unknown140[i] = -1;
     }
-    func_002AD7E8(100.0f, 30.0f, 0.0f, 0.0f);
+    setSize(100.0f, 30.0f, 0.0f, 0.0f);
     Unknown0AC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
     Unknown0BC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
     Unknown0CC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
     Unknown0DC = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
     Unknown140[4] = 0x11;
     Unknown140[3] = 0x12;
-    Unknown154 = static_cast<tOverlayRecord*>(func_002AC4B0(this, 0x11))->ScaleY;
+    Unknown154 = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
     Unknown158 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
     Unknown60 = tVec4F(0.88f, 0.1f, 0.1f, 0.1f);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268308__11cFE3DDialog);
+INCLUDE_ASM("_Unknown/tu_00268940", drawBox__11cFE3DDialog);
 #ifdef SKIP_ASM
 // Draws the box: its middle and the inner strips along the edges in the dialog's colour, then the edges over them.
-void cFE3DDialog::func_00268308()
+void cFE3DDialog::drawBox()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int saved = graphics->func_001E9448();
-    D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+    int saved = graphics->GetDrawLayer();
+    D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
     float half = Unknown154 * 0.5f;
     float overlap = Unknown154 * 0.16667f;
     float inset = Unknown100.Vector.X * 0.5f * 0.35938f;
@@ -57,40 +57,40 @@ void cFE3DDialog::func_00268308()
     if (func_00268D90()) {
         height -= Unknown154 - overlap;
     }
-    func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, width, height, 0);
+    func_001FC178(getOverlay(this, Unknown140[0]), x, y, width, height, 0);
     if (Unknown154 != 0.0f) {
         x = Unknown80.Vector.X + inset;
         y = Unknown80.Vector.Y + Unknown154 - half;
         width = Unknown100.Vector.X - (inset + inset);
         height = half - overlap;
         if (func_00268DB0()) {
-            func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, width, height, 0);
+            func_001FC178(getOverlay(this, Unknown140[0]), x, y, width, height, 0);
         }
         if (func_00268D90()) {
             y = Unknown80.Vector.Y + Unknown100.Vector.Y - Unknown154 + overlap;
-            func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, width, height, 0);
+            func_001FC178(getOverlay(this, Unknown140[0]), x, y, width, height, 0);
         }
-        graphics->func_001E9458(saved + 1);
-        D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown158));
+        graphics->SetDrawLayer(saved + 1);
+        D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown158));
         width = Unknown100.Vector.X * 0.5f;
         height = Unknown154;
         if (func_00268DB0()) {
             x = Unknown80.Vector.X;
             y = Unknown80.Vector.Y;
-            func_001FC178(func_002AC4B0(this, Unknown140[1]), x, y, width, height, 0);
+            func_001FC178(getOverlay(this, Unknown140[1]), x, y, width, height, 0);
             x = Unknown80.Vector.X + Unknown100.Vector.X;
             y = Unknown80.Vector.Y;
-            func_001FC178(func_002AC4B0(this, Unknown140[2]), x, y, width, height, 8);
+            func_001FC178(getOverlay(this, Unknown140[2]), x, y, width, height, 8);
         }
         if (func_00268D90()) {
             x = Unknown80.Vector.X + Unknown100.Vector.X;
             y = Unknown80.Vector.Y + Unknown100.Vector.Y;
-            func_001FC178(func_002AC4B0(this, Unknown140[3]), x, y, width, height, 0xC);
+            func_001FC178(getOverlay(this, Unknown140[3]), x, y, width, height, 0xC);
             x = Unknown80.Vector.X;
             y = Unknown80.Vector.Y + Unknown100.Vector.Y;
-            func_001FC178(func_002AC4B0(this, Unknown140[4]), x, y, width, height, 4);
+            func_001FC178(getOverlay(this, Unknown140[4]), x, y, width, height, 4);
         }
-        graphics->func_001E9458(saved);
+        graphics->SetDrawLayer(saved);
     }
 }
 #endif
@@ -107,8 +107,8 @@ void cFE3DDialog::func_002686C0(float y)
     unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
     Unknown158 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
     unknownSlot38(t4Vector(640.0f, y, 0.0f, 0.0f));
-    func_002ACB20(t4Vector(0.0f, (480.0f - y) * 0.5f, 0.0f, 1.0f));
-    Unknown154 = static_cast<tOverlayRecord*>(func_002AC4B0(this, Unknown140[4]))->ScaleY;
+    setPosition(t4Vector(0.0f, (480.0f - y) * 0.5f, 0.0f, 1.0f));
+    Unknown154 = static_cast<tOverlayRecord*>(getOverlay(this, Unknown140[4]))->ScaleY;
 }
 #endif
 
@@ -121,12 +121,12 @@ void cFE3DDialog::func_00268808(float y)
     Unknown140[2] = -1;
     Unknown140[4] = 0x11;
     Unknown140[3] = 0x12;
-    Unknown154 = static_cast<tOverlayRecord*>(func_002AC4B0(this, 0x11))->ScaleY;
+    Unknown154 = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
     unknownSlot9(tVec4F(0.88f, 0.1f, 0.1f, 0.1f));
     Unknown158 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
     unknownSlot38(t4Vector(640.0f, y, 0.0f, 0.0f));
-    func_002ACB20(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
-    Unknown154 = static_cast<tOverlayRecord*>(func_002AC4B0(this, 0x11))->ScaleY;
+    setPosition(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
+    Unknown154 = static_cast<tOverlayRecord*>(getOverlay(this, 0x11))->ScaleY;
 }
 #endif
 
@@ -135,11 +135,11 @@ INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot10__11cFE3DDialogi);
 void cFE3DDialog::unknownSlot10(int value)
 {
     if (Unknown14) {
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-        int saved = graphics->func_001E9448();
-        graphics->func_001E9458(saved + 1);
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        int saved = graphics->GetDrawLayer();
+        graphics->SetDrawLayer(saved + 1);
         cFE3DWGroup::unknownSlot10(value);
-        graphics->func_001E9458(saved);
+        graphics->SetDrawLayer(saved);
     }
 }
 #endif
@@ -149,13 +149,13 @@ INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot11__11cFE3DDialog);
 void cFE3DDialog::unknownSlot11()
 {
     if (Unknown14) {
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-        int saved = graphics->func_001E9448();
-        graphics->func_001E9458(saved + Unknown70);
-        func_00268308();
-        graphics->func_001E9458(saved + 1);
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
+        int saved = graphics->GetDrawLayer();
+        graphics->SetDrawLayer(saved + Unknown70);
+        drawBox();
+        graphics->SetDrawLayer(saved + 1);
         cFE3DWGroup::unknownSlot11();
-        graphics->func_001E9458(saved);
+        graphics->SetDrawLayer(saved);
     }
 }
 #endif
@@ -301,13 +301,13 @@ INCLUDE_ASM("_Unknown/tu_00268940", func_002695C8__FPv);
 // Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
 void func_002695C8(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = (int)block - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }

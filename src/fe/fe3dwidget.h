@@ -30,7 +30,7 @@ public:
           Unknown0F0(parent),
           Unknown100(0.0f, 0.0f, 0.0f, 1.0f)
     {
-        func_002AD988();
+        updateColour();
     }
     virtual ~cFE3DWidget();
     virtual void unknownSlot5();
@@ -41,17 +41,17 @@ public:
     virtual void unknownSlot29(int value)
     {
         Unknown0A0 = value;
-        func_002AD988();
+        updateColour();
     }
     virtual void unknownSlot30(int value)
     {
         Unknown0A4 = value;
-        func_002AD988();
+        updateColour();
     }
     virtual void unknownSlot31(int value)
     {
         Unknown0A8 = value;
-        func_002AD988();
+        updateColour();
     }
     virtual void unknownSlot32(const tVec4F& value);
     virtual void unknownSlot33(const tVec4F& value);
@@ -63,7 +63,8 @@ public:
     virtual void unknownSlot39();
 
     // Sets the widget's colour from its active and selected flags (unless it is running its 5th transition).
-    void func_002AD988()
+    // Descriptive name: Sets the colour that fits the focus and enabled flags, unless a colour tween runs.
+    void updateColour()
     {
         if (Unknown10 && Unknown20 == 5) {
             return;
@@ -80,17 +81,24 @@ public:
             unknownSlot9(Unknown0CC);
         }
     }
-    cFE3DState* func_002AD7E0();
+    // Descriptive name: Returns the screen that the widget belongs to.
+    cFE3DState* getState();
     // Descriptive name: no symbol or out-of-line copy is known for it. c2PTrackLoad's slot 7 reads the bar's height
     // through the address of the size, which retail keeps on the stack from the constructor on: with this getter the
-    // function matches, with the member or func_002B3990 it is at 95.9%.
+    // function matches, with the member or getHeight it is at 95.9%.
     const t4Vector& getSize() const { return Unknown100; }
-    void func_002AD7E8(float x, float y, float z, float w) { unknownSlot38(t4Vector(x, y, z, w)); }
-    int func_002ADA38();
-    int func_002ADA40();
-    int func_002ADA48();
-    cFE3DWidget* func_002ADA50();
-    void func_002ADA58(int type, int value);
+    // Descriptive name: Builds a vector from four floats and passes it to the virtual setSize (slot 38).
+    void setSize(float x, float y, float z, float w) { unknownSlot38(t4Vector(x, y, z, w)); }
+    // Descriptive name: Returns the flag 0xA8 that setEnabled (slot 31) stores.
+    int isEnabled();
+    // Descriptive name: Returns the flag 0xA4 that setStatic (slot 30) stores; menus skip static entries.
+    int isStatic();
+    // Descriptive name: Returns the flag 0xA0 that setFocus (slot 29) stores.
+    int isFocused();
+    // Descriptive name: Returns the widget at 0xF0 that owns this one.
+    cFE3DWidget* getParent();
+    // Descriptive name: Passes a made-up input message to the widget's own onInput slot.
+    void sendInput(int type, int value);
 
     /* 0xA0 */ int Unknown0A0;
     /* 0xA4 */ int Unknown0A4;

@@ -7,21 +7,21 @@
 int bxStringHash(char* name);
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269A70", func_00269A70__13cFE3DGeometryPc);
+INCLUDE_ASM("_Unknown/tu_00269A70", setInstanceByName__13cFE3DGeometryPc);
 #ifdef SKIP_ASM
-void cFE3DGeometry::func_00269A70(char* name)
+void cFE3DGeometry::setInstanceByName(char* name)
 {
     unsigned int hash = bxStringHash(name);
-    Unknown0A0 = reinterpret_cast<tInstanceRecord*>(D_00346488.Resolver.RefMan.func_002550C8(hash));
+    Unknown0A0 = reinterpret_cast<tInstanceRecord*>(gCourseData.Resolver.RefMan.findInstanceByHash(hash));
     if (Unknown0A0) {
         Unknown0A0->m_iFlags = (Unknown0A0->m_iFlags & ~2u) | 4;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00269A70", func_00269AD0__13cFE3DGeometryP8t4Vector);
+INCLUDE_ASM("_Unknown/tu_00269A70", getInstancePosition__13cFE3DGeometryP8t4Vector);
 #ifdef SKIP_ASM
-void cFE3DGeometry::func_00269AD0(t4Vector* out)
+void cFE3DGeometry::getInstancePosition(t4Vector* out)
 {
     if (Unknown0A0) {
         const t4Matrix& transform = Unknown0A0->m_fmTransform;

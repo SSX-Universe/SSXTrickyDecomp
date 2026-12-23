@@ -82,7 +82,7 @@ struct tGameView {
     /* 0x20 */ cAIUnknownView View;
 
     tGameView() {}
-    // Retail copies a view field by field, down to the members of View (func_00180518, func_00180848).
+    // Retail copies a view field by field, down to the members of View (resetViews, showLeaderFirst).
     tGameView(const tGameView& v) : Window(v.Window)
     {
         Unknown10 = v.Unknown10;
@@ -171,33 +171,54 @@ public:
     virtual void func_00182068();
     virtual void unknownSlot5();
     virtual int unknownSlot6();
-    void func_00180A10();
+    // Descriptive name: starts the race again.
+    void restart();
     bool func_0017F1F0(int id); // whether the rider with this id is the one to follow
-    void func_00180030(); // makes the cameras
-    void func_001802B8(); // deletes them
-    void func_00180518(); // puts the view swapped by func_00180848 back
-    int func_00180760(); // the view of the leader
-    void func_00180848(); // swaps the leader's view with the first
+    // Descriptive name: makes the views with their cameras, one for each player of up to two.
+    void createViews(); // makes the cameras
+    // Descriptive name: deletes the views' cameras.
+    void deleteViews(); // deletes them
+    // Descriptive name: gives each view its own rider again.
+    void resetViews(); // puts the view swapped by showLeaderFirst back
+    // Descriptive name: which view's rider leads, by score or by place.
+    int getLeader(); // the view of the leader
+    // Descriptive name: puts the view of the leading rider first.
+    void showLeaderFirst(); // swaps the leader's view with the first
     void func_00180C70();
-    void func_00181638();
-    bool func_0017F078();
+    // Descriptive name: updates the game for a frame, or its pause menu.
+    void update();
+    // Descriptive name: whether the game stands still: paused, in the debug menu, in a replay that stops the riders or
+    // by an overlay.
+    bool isPaused();
     bool func_0017F0F8();
     void func_0017F168(int value);
     void func_0017F1A0(int value);
     bool func_0017F190();
-    void func_0017F328();
-    void func_0017F390();
-    void func_001814C0();
-    bool func_001815A0();
-    void func_00181878();
-    cBoarder* func_001814A8(int index);
-    cCamControl* func_00181B68();
-    t4Matrix* func_00181B70(int index);
-    t3Vector func_00181B80(const t3Vector& point, int index);
-    t4Matrix* func_00181C08();
+    // Descriptive name: makes the camera of every view start anew instead of moving smoothly.
+    void restartCameras();
+    // Descriptive name: fills in each view's place, matrix and field of view from its camera.
+    void updateViews();
+    // Descriptive name: updates the buckets of nodes, only some of them during a pause.
+    void updateBuckets();
+    // Descriptive name: whether the player may pause now.
+    bool canPause();
+    // Descriptive name: updates the cameras and the views they give.
+    void updateCameras();
+    // Descriptive name: the rider with a number.
+    cBoarder* getRider(int index);
+    // Descriptive name: the camera control of the game.
+    cCamControl* getCamControl();
+    // Descriptive name: the matrix of a view.
+    t4Matrix* getViewMatrix(int index);
+    // Descriptive name: a point through the matrix of a view.
+    t3Vector toView(const t3Vector& point, int index);
+    // Descriptive name: the matrix of the view being drawn.
+    t4Matrix* getViewMatrix();
     t4Matrix* func_00181C20(int index);
-    cBxCamera* func_00181C30();
-    cBxCamera* func_00181C48(int index);
+    // Descriptive name: the camera of the view being drawn.
+    cBxCamera* getViewCamera();
+    // Descriptive name: the camera of a view.
+    cBxCamera* getViewCamera(int index);
     float func_00181C58();
     float func_00181C70(int index);
     void func_00181C80(float value);
@@ -206,17 +227,21 @@ public:
     cAIUnknownView* func_00181CC8();
     cAIUnknownView* func_00181CE0(int index);
     void func_00181CF0(int value);
-    int func_00181CF8();
-    cBoarder* func_00181D00(int index);
-    cBoarder* func_00181D10();
+    int getCurrentRenderViewNum();
+    // Descriptive name: the rider of a view.
+    cBoarder* getViewRider(int index);
+    // Descriptive name: the rider of the view being drawn.
+    cBoarder* getViewRider();
     // The view being drawn and a view by its index. Inline is an inference: most of retail's uses add the index to the
     // object before the array's offset, which this gives and Views[index] written in place doesn't; the game's own
-    // func_00180030 and func_00180518 only match with Views[index].
+    // createViews and resetViews only match with Views[index].
     tGameView* func_00181D28() { return &Views[CurrentView]; }
     tGameView* func_00181D40(int index) { return &Views[index]; }
-    void func_00181D60();
-    int func_00181D70();
-    int func_00181D78();
+    // Descriptive name: gives the whole screen to one view.
+    void useOneView();
+    // Descriptive name: the usual number of views.
+    int getUsualNumViews();
+    int getNumGameView();
     cFont* func_00181D80();
     cFont* func_00181D90();
     void func_00181DA0();
@@ -248,7 +273,7 @@ public:
     /* 0x54 */ bool Unknown54;
     /* 0x58 */ int Unknown58; // set once the loading screen has been made
     /* 0x5C */ tRGB Unknown5C; // the colour the screen is cleared to
-    /* 0x68 */ int Unknown68; // the view func_00180848 swapped with the first
+    /* 0x68 */ int Unknown68; // the view showLeaderFirst swapped with the first
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ float Unknown70;
     /* 0x74 */ bool Unknown74; // whether snow falls (the debug menu)

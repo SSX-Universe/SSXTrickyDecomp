@@ -19,13 +19,13 @@ INCLUDE_ASM("main/loadscreens", Init__12cStartScreen);
 #ifdef SKIP_ASM
 void cStartScreen::Init()
 {
-    D_00337C58->Unknown724->func_001E1088(0);
+    cAppMan::TheAppMan->Unknown724->func_001E1088(0);
     cFont* font = &Picture;
     font->loadFont("data/fonts/menu.sfn", 0);
     font->ScaleX = 1.8f;
     font->ScaleY = 1.4f;
-    D_00337C58->Unknown728->func_001F1580();
-    D_00337C58->Unknown728->func_001F9970(0x2C9, 0);
+    cAppMan::TheAppMan->Unknown728->func_001F1580();
+    cAppMan::TheAppMan->Unknown728->func_001F9970(0x2C9, 0);
     Unknown3CA8 = 0.01667f;
     Unknown3CAC = 1.0f;
     Unknown3CB0 = 0;
@@ -36,9 +36,9 @@ INCLUDE_ASM("main/loadscreens", func_00182068__12cStartScreen);
 #ifdef SKIP_ASM
 void cStartScreen::func_00182068()
 {
-    D_00337C58->Unknown724->func_001E1090();
+    cAppMan::TheAppMan->Unknown724->func_001E1090();
     Unknown04 = cMemCard::CreateInstance();
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetRGBScale(tRGB(1.0f, 1.0f, 1.0f));
     graphics->SetScreenBrightness(0.0f);
     Unknown14B8 = 0;
@@ -47,7 +47,7 @@ void cStartScreen::func_00182068()
     Unknown14BC = 0;
     Unknown14C0 = 0;
     Unknown44 = 0;
-    cAppMan::getAppMan()->func_0017C6B8(new ("FirstLoad", 0x10) cFirstLoad);
+    cAppMan::getAppMan()->startLoadModule(new ("FirstLoad", 0x10) cFirstLoad);
     Unknown3CA4 = 1;
 }
 #endif
@@ -57,28 +57,28 @@ INCLUDE_ASM("main/loadscreens", unknownSlot2__12cStartScreen);
 int cStartScreen::unknownSlot2()
 {
     if (Unknown44) {
-        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
         while (!graphics->IsRenderReady()) {
         }
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
-        graphics->func_001E9478(2, 0, 0.08f);
-        graphics->func_001E9458(6);
+        graphics->SetPixelTest(2, 0, 0.08f);
+        graphics->SetDrawLayer(6);
         D_00337FE8.Unknown10 = 0.01f;
-        graphics->func_001E9418(3);
+        graphics->SetBlendMode(3);
         graphics->SetTexture(-1, 0);
         D_00337FE8.func_00181A48(tRGB(0.0f, 0.0f, 0.0f));
-        D_00337FE8.func_0019B108(0.0f, 0.0f, 640.0f, 480.0f);
+        D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         graphics->DrawFrame();
         while (!graphics->IsRenderIdle()) {
         }
         Unknown04->CleanUp();
         cMemCard::DeleteInstance(Unknown04);
         Unknown04 = 0;
-        D_00337C58->AlsoInitLocale_(0);
+        cAppMan::TheAppMan->AlsoInitLocale_(0);
         if (!Unknown3CB0) {
-            D_0032B390.func_00163358();
+            D_0032B390.resetPlayerNames();
         }
         func_001843A0();
         Picture.purge();
@@ -94,22 +94,22 @@ INCLUDE_ASM("main/loadscreens", unknownSlot6__12cStartScreen);
 #ifdef SKIP_ASM
 int cStartScreen::unknownSlot6()
 {
-    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     if (!graphics->IsRenderReady()) {
         return 0;
     }
     graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
     graphics->IdentityView();
-    graphics->func_001E9478(2, 0, 0.08f);
-    graphics->func_001E9458(6);
+    graphics->SetPixelTest(2, 0, 0.08f);
+    graphics->SetDrawLayer(6);
     D_00337FE8.Unknown10 = 0.01f;
-    graphics->func_001E9418(3);
+    graphics->SetBlendMode(3);
     graphics->SetTexture(-1, 0);
     D_00337FE8.func_00181A48(tRGB(0.0f, 0.0f, 0.0f));
-    D_00337FE8.func_0019B730(0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    D_00337FE8.drawTexturedRect(0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     D_00337FE8.func_00181A48(tRGB(0.0f, 0.0f, 0.0f));
-    func_001FC178(func_001F9E50(D_00337C58->Unknown728, 0x28), 0.0f, 0.0f, 1.0f, 1.0f, 0);
+    func_001FC178(getPicture(cAppMan::TheAppMan->Unknown728, 0x28), 0.0f, 0.0f, 1.0f, 1.0f, 0);
     if (!Unknown44) {
         unknownSlot7();
     }
@@ -118,34 +118,34 @@ int cStartScreen::unknownSlot6()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_001834A8__12cStartScreen);
+INCLUDE_ASM("main/loadscreens", getPressed__12cStartScreen);
 #ifdef SKIP_ASM
-int cStartScreen::func_001834A8()
+int cStartScreen::getPressed()
 {
     int buttons = 0;
-    for (int i = 0; i < D_00337C58->Pads->NumPads; i++) {
-        cPadDevice* pad = D_00337C58->Pads->GetPad(i);
+    for (int i = 0; i < cAppMan::TheAppMan->Pads->NumPads; i++) {
+        cPadDevice* pad = cAppMan::TheAppMan->Pads->GetPad(i);
         buttons |= pad->Unknown10 & ~pad->Unknown0C;
     }
     return buttons;
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00183538__12cStartScreenPCUsii);
+INCLUDE_ASM("main/loadscreens", drawText__12cStartScreenPCUsii);
 #ifdef SKIP_ASM
-void cStartScreen::func_00183538(const unsigned short* text, int buttons, int centred)
+void cStartScreen::drawText(const unsigned short* text, int buttons, int centred)
 {
     cUnknown195FF0* box = &Text;
-    box->func_00196070(112.0f, 96.0f, 416.0f, Picture.MaxCharHeight * 4.0f);
-    box->func_00196088(text);
-    box->func_001961E8(box->Unknown14 + 4.0f);
+    box->setRect(112.0f, 96.0f, 416.0f, Picture.MaxCharHeight * 4.0f);
+    box->addText(text);
+    box->setLineHeight(box->Unknown14 + 4.0f);
     box->setCentred(true);
-    box->func_001964A0();
-    D_00337C58->Unknown724->func_001E9418(3);
+    box->getNumLines();
+    cAppMan::TheAppMan->Unknown724->SetBlendMode(3);
     D_00337FE8.func_00181A48(tRGB(1.0f, 1.0f, 1.0f));
-    box->func_001957D8(-1, 0);
+    box->draw(-1, 0);
     if (buttons) {
-        func_00183C20(buttons, centred);
+        drawButtons(buttons, centred);
     }
 }
 #endif
@@ -155,20 +155,20 @@ INCLUDE_ASM("main/loadscreens", func_00183660__12cStartScreen);
 void cStartScreen::func_00183660()
 {
     cUnknown195FF0* box = &Text;
-    box->func_00196070(112.0f, 230.4f, 416.0f, Picture.MaxCharHeight * 4.0f);
-    box->func_00195FF0();
-    box->func_00196088(appText(0x15E));
-    box->func_001961E8(box->Unknown14 + 4.0f);
+    box->setRect(112.0f, 230.4f, 416.0f, Picture.MaxCharHeight * 4.0f);
+    box->clearText();
+    box->addText(appText(0x15E));
+    box->setLineHeight(box->Unknown14 + 4.0f);
     box->setCentred(true);
-    D_00337C58->Unknown724->func_001E9418(3);
+    cAppMan::TheAppMan->Unknown724->SetBlendMode(3);
     box->Unknown3C = tVec4F(Unknown3CA8, 1.0f, 1.0f, 1.0f);
-    box->func_001957D8(-1, 0);
+    box->draw(-1, 0);
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00183788__12cStartScreenii);
+INCLUDE_ASM("main/loadscreens", getButtonsWidth__12cStartScreenii);
 #ifdef SKIP_ASM
-float cStartScreen::func_00183788(int count, int buttons)
+float cStartScreen::getButtonsWidth(int count, int buttons)
 {
     float width = 0.0f;
 
@@ -221,9 +221,9 @@ float cStartScreen::func_00183788(int count, int buttons)
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00183AE8__12cStartScreenffiPCUs);
+INCLUDE_ASM("main/loadscreens", drawButton__12cStartScreenffiPCUs);
 #ifdef SKIP_ASM
-float cStartScreen::func_00183AE8(float x, float y, int button, const unsigned short* text)
+float cStartScreen::drawButton(float x, float y, int button, const unsigned short* text)
 {
     int icon;
 
@@ -244,17 +244,17 @@ float cStartScreen::func_00183AE8(float x, float y, int button, const unsigned s
         icon = 0x52;
         break;
     }
-    func_0014EED0(func_001F9E50(D_00337C58->Unknown728, icon), x, y, 0, 1.0f, 1.0f);
+    func_0014EED0(getPicture(cAppMan::TheAppMan->Unknown728, icon), x, y, 0, 1.0f, 1.0f);
     D_00337FE8.func_00181A48(tRGB(1.0f, 1.0f, 1.0f));
     Picture.text(x + 35.0f, y, text, 1.0f);
     return Picture.textExtent(text, 0, 1.0f) + 60.0f;
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00183C20__12cStartScreenii);
+INCLUDE_ASM("main/loadscreens", drawButtons__12cStartScreenii);
 #ifdef SKIP_ASM
 // 96.3%, see doc/problematic_functions.md
-void cStartScreen::func_00183C20(int buttons, int centred)
+void cStartScreen::drawButtons(int buttons, int centred)
 {
     int count = 0;
     float x;
@@ -271,15 +271,15 @@ void cStartScreen::func_00183C20(int buttons, int centred)
         count++;
     }
     if (centred) {
-        x = 320.0f - func_00183788(count, buttons) * 0.5f;
+        x = 320.0f - getButtonsWidth(count, buttons) * 0.5f;
     } else {
         x = 160.0f;
     }
     if (count == 3) {
         if (buttons & 1) {
-            width += func_00183AE8(x, 340.0f, 1, appText(0x155));
+            width += drawButton(x, 340.0f, 1, appText(0x155));
         } else {
-            width += func_00183AE8(x, 340.0f, 2, appText(0xC9A));
+            width += drawButton(x, 340.0f, 2, appText(0xC9A));
         }
         if (centred) {
             x += width;
@@ -287,9 +287,9 @@ void cStartScreen::func_00183C20(int buttons, int centred)
             y += 30.0f;
         }
         if (buttons & 4) {
-            width += func_00183AE8(x, y, 4, appText(0x1BA));
+            width += drawButton(x, y, 4, appText(0x1BA));
         } else {
-            width += func_00183AE8(x, y, 0x20, appText(0x1BA));
+            width += drawButton(x, y, 0x20, appText(0x1BA));
         }
         if (centred) {
             x += width;
@@ -297,17 +297,17 @@ void cStartScreen::func_00183C20(int buttons, int centred)
             y += 30.0f;
         }
         if (buttons & 0x10) {
-            func_00183AE8(x, y, 0x10, appText(0x154));
+            drawButton(x, y, 0x10, appText(0x154));
         } else if (buttons & 8) {
-            func_00183AE8(x, y, 8, appText(0xC9B));
+            drawButton(x, y, 8, appText(0xC9B));
         } else {
-            func_00183AE8(x, y, 0x40, appText(0x162));
+            drawButton(x, y, 0x40, appText(0x162));
         }
     } else if (count == 2) {
         if (buttons & 1) {
-            width += func_00183AE8(x, 340.0f, 1, appText(0x155));
+            width += drawButton(x, 340.0f, 1, appText(0x155));
         } else {
-            width += func_00183AE8(x, 340.0f, 1, appText(0xC9A));
+            width += drawButton(x, 340.0f, 1, appText(0xC9A));
         }
         if (centred) {
             x += width;
@@ -315,39 +315,39 @@ void cStartScreen::func_00183C20(int buttons, int centred)
             y += 30.0f;
         }
         if (buttons & 4) {
-            func_00183AE8(x, y, 4, appText(0x1BA));
+            drawButton(x, y, 4, appText(0x1BA));
         } else if (buttons & 0x20) {
-            func_00183AE8(x, y, 0x20, appText(0x1BA));
+            drawButton(x, y, 0x20, appText(0x1BA));
         } else if (buttons & 0x10) {
-            func_00183AE8(x, y, 0x10, appText(0x154));
+            drawButton(x, y, 0x10, appText(0x154));
         } else if (buttons & 8) {
-            func_00183AE8(x, y, 8, appText(0xC9B));
+            drawButton(x, y, 8, appText(0xC9B));
         } else {
-            func_00183AE8(x, y, 0x40, appText(0x162));
+            drawButton(x, y, 0x40, appText(0x162));
         }
     } else if (count == 1) {
         if (buttons & 1) {
-            func_00183AE8(x, 340.0f, 1, appText(0x155));
+            drawButton(x, 340.0f, 1, appText(0x155));
         }
         if (buttons & 2) {
-            func_00183AE8(x, 340.0f, 2, appText(0xC9A));
+            drawButton(x, 340.0f, 2, appText(0xC9A));
         } else if (buttons & 8) {
-            func_00183AE8(x, 340.0f, 8, appText(0xC9B));
+            drawButton(x, 340.0f, 8, appText(0xC9B));
         } else if (buttons & 0x10) {
-            func_00183AE8(x, 340.0f, 0x10, appText(0x154));
+            drawButton(x, 340.0f, 0x10, appText(0x154));
         } else if (buttons & 4) {
-            func_00183AE8(x, 340.0f, 4, appText(0x1BA));
+            drawButton(x, 340.0f, 4, appText(0x1BA));
         } else {
-            func_00183AE8(x, 340.0f, 0x40, appText(0x162));
+            drawButton(x, 340.0f, 0x40, appText(0x162));
         }
     }
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_001842A8__12cStartScreeni);
+INCLUDE_ASM("main/loadscreens", getText__12cStartScreeni);
 #ifdef SKIP_ASM
 // 97.1%, see doc/problematic_functions.md
-const unsigned short* cStartScreen::func_001842A8(int id)
+const unsigned short* cStartScreen::getText(int id)
 {
     unsigned short* text = const_cast<unsigned short*>(appText(id));
     if (*text == '"') {
@@ -361,10 +361,10 @@ const unsigned short* cStartScreen::func_001842A8(int id)
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00184318__Fv);
+INCLUDE_ASM("main/loadscreens", createStartScreen__Fv);
 #ifdef SKIP_ASM
 // 84.4%, see doc/problematic_functions.md
-cStartScreenSingle* func_00184318()
+cStartScreenSingle* createStartScreen()
 {
     return new ("cStartScreenSingle", 0) cStartScreenSingle;
 }
@@ -417,11 +417,11 @@ void func_00184508(void* object, int flags)
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00184528__14cUnknown337FE8RC4tRGB);
+INCLUDE_ASM("main/loadscreens", setColour__14cUnknown337FE8RC4tRGB);
 #ifdef SKIP_ASM
-void cUnknown337FE8::func_00184528(const tRGB& colour)
+void cUnknown337FE8::setColour(const tRGB& colour)
 {
-    func_00182040(colour.R, colour.G, colour.B);
+    setColour(colour.R, colour.G, colour.B);
 }
 #endif
 
@@ -430,13 +430,13 @@ INCLUDE_ASM("main/loadscreens", func_00184538__FPv);
 // The same code as operator delete, once more.
 void func_00184538(void* block)
 {
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - gBlockMan.Start;
     int inPool = 0;
     if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
+        inPool = offset < gBlockMan.Size;
     }
     if (inPool) {
-        func_0023D420(&D_00345E48, block);
+        func_0023D420(&gBlockMan, block);
     } else {
         REAL__MEM_free(block);
     }
@@ -450,10 +450,11 @@ void func_00184578()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_00184580__FP5tARGBfff);
+INCLUDE_ASM("main/loadscreens", setOpaque__FP5tARGBfff);
 #ifdef SKIP_ASM
 // Sets a colour with an alpha of 1.
-void func_00184580(tARGB* colour, float r, float g, float b)
+// Descriptive name: sets a colour with an alpha of 1.
+void setOpaque(tARGB* colour, float r, float g, float b)
 {
     colour->A = 1.0f;
     colour->R = r;

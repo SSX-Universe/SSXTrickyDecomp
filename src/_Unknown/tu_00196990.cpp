@@ -16,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_00196990", populateData__10cEventPathPcii);
 void cEventPath::populateData(char* p, int id, int size)
 {
     if (!id) {
-        func_00198750(&Unknown38, p);
+        pathREAD_float(&Unknown38, p);
     }
 }
 #endif
