@@ -2,10 +2,11 @@
 #define UNKNOWN_TU_0016B9A0_H
 
 #include "common.h"
+#include "main/gamedata.h"
 
 // The eight courses in the order they are opened, with three numbers each (Descriptive name).
 struct tCourseOrder {
-    /* 0x0 */ int Course;
+    /* 0x0 */ tVenue Course;
     /* 0x4 */ int Values[3];
 };
 extern tCourseOrder D_003352F0[8];

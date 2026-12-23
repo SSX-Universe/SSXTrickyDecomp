@@ -4,17 +4,17 @@
 #include "main/gamedata.h"
 #include "ui/overlayman_callees.h"
 
-extern int D_0037EE18[10];
+extern tVenue D_0037EE18[10];
 extern bool D_003353F0; // whether the prize of number 6 was given
 extern bool D_003353F4; // the same for 7
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016B9A0__Fi);
 #ifdef SKIP_ASM
-int func_0016B9A0(int index)
+tVenue func_0016B9A0(int index)
 {
     if (index < 0 || index >= 8) {
-        return -1;
+        return kVenueNone;
     }
     return D_003352F0[index].Course;
 }
@@ -22,10 +22,10 @@ int func_0016B9A0(int index)
 
 INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016B9C8__Fi);
 #ifdef SKIP_ASM
-int func_0016B9C8(int index)
+tVenue func_0016B9C8(int index)
 {
     if (index < 0 || index >= 8) {
-        return -1;
+        return kVenueNone;
     }
     return D_00335370[index].Course;
 }
@@ -33,10 +33,10 @@ int func_0016B9C8(int index)
 
 INCLUDE_ASM("_Unknown/tu_0016B9A0", func_0016B9F0__Fi);
 #ifdef SKIP_ASM
-int func_0016B9F0(int index)
+tVenue func_0016B9F0(int index)
 {
     if (index < 0 || index >= 10) {
-        return -1;
+        return kVenueNone;
     }
     return D_0037EE18[index];
 }

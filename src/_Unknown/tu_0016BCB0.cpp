@@ -5,16 +5,9 @@
 
 #ifdef SKIP_ASM
 #include "_Unknown/tu_00167208.h"
+#include "_Unknown/tu_0016B9A0.h"
 #include "render/ps2graphicsman.h"
 #include "ui/overlaycolours.h"
-
-// The eight courses in the order they are opened, with three numbers each (descriptive name).
-struct tCourseOrder {
-    /* 0x0 */ int Course;
-    /* 0x4 */ int Values[3];
-};
-extern tCourseOrder D_003352F0[8];
-extern tCourseOrder D_00335370[8]; // the same for the other kind of race: the values are its scores
 
 // How the player's rivals are chosen between races: one per rider (descriptive name).
 enum tRivalState { RIVAL_NO, RIVAL_TAKEN, RIVAL_FREE }; // descriptive
@@ -30,8 +23,6 @@ extern bool D_003353F0; // whether the prize of number 6 was given
 extern bool D_003353F4; // the same for 7
 extern int D_0032E5E8;
 
-int* func_0016BA18(int course, int* index); // the place of a course in D_003352F0
-int* func_0016BA60(int course, int* index); // the same in D_00335370
 int func_0016BAA8(int score, int course);
 int func_0016BB58(int place);
 
