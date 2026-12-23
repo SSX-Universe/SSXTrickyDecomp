@@ -14,9 +14,9 @@ void cRailSlideControl::gainFocus(int previous)
     Unknown46C0.func_0015F050();
     if (Unknown420 == 2 && Unknown464->Unknown40) {
         if (Unknown1DC == 2) {
-            Unknown1DC = 1;
+            Unknown1DC = tUnknown1DC_1;
         } else if (Unknown1DC == 1) {
-            Unknown1DC = 2;
+            Unknown1DC = tUnknown1DC_2;
         }
     }
     if (Unknown1DC == 4) {

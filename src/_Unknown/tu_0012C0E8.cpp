@@ -770,7 +770,7 @@ void cAIUnknown3E0Part1C20::func_0012FED8()
     Unknown0030 = 0;
     Unknown0050 = 0;
     Unknown0054 = 0;
-    Unknown0000 = 0;
+    Unknown0000 = false;
     Unknown0004 = 0;
 }
 #endif
@@ -778,7 +778,7 @@ void cAIUnknown3E0Part1C20::func_0012FED8()
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FEF0__21cAIUnknown3E0Part1C20P8cBoarder);
 #ifdef SKIP_ASM
 // Descriptive name: the vector, pointing the other way when flip is set.
-static inline t4Vector flipped(const t4Vector& v, int flip)
+static inline t4Vector flipped(const t4Vector& v, bool flip)
 {
     if (flip) {
         return -1.0f * v;
@@ -817,7 +817,7 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
     float amount = surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f) < 0.0f ? 0.0f : surface->Unknown58 * (EA::Math::fAbs(lean) - 0.2f);
     if (Unknown0000) {
         if (Unknown0034 != 0.0f && (push < 0.0f) != (Unknown0034 < 0.0f)) {
-            Unknown0000 = 0;
+            Unknown0000 = false;
             func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150,
                           Unknown0030 * Unknown0034 + Unknown0034, 0.0f);
         } else {
@@ -834,7 +834,7 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
                 }
                 func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, Unknown0038);
             } else {
-                Unknown0000 = 0;
+                Unknown0000 = false;
                 func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, 0.0f);
             }
         }
@@ -848,7 +848,7 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
         Unknown0010 = position;
         func_00130960(boarder->Unknown5AE0->Unknown470, false);
         func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, Unknown0038);
-        Unknown0000 = 1;
+        Unknown0000 = true;
     }
 }
 #endif

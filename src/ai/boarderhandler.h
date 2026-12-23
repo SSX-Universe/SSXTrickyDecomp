@@ -149,7 +149,7 @@ public:
     /* 0x40 */ t4Vector Unknown40;
     /* 0x50 */ float Unknown50;
     /* 0x54 */ float Unknown54;
-    /* 0x58 */ int Unknown58;
+    /* 0x58 */ bool Unknown58;
     /* 0x5C */ int Unknown5C;
     /* 0x60 */ int Unknown60;
     /* 0x64 */ int Unknown64;

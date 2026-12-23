@@ -11,7 +11,7 @@ void cRailSlideControl::func_00107628()
     case 0:
         break;
     case 3:
-        Unknown1DC = 1;
+        Unknown1DC = tUnknown1DC_1;
         Unknown46C0.func_0015FCF8(0x254, 0, 5);
         break;
     case 4:
@@ -25,15 +25,15 @@ void cRailSlideControl::func_00107628()
             Unknown1B4 = 1;
             Unknown46C0.Unknown014 = 1;
         }
-        Unknown1DC = 2;
+        Unknown1DC = tUnknown1DC_2;
         Unknown46C0.func_0015FCF8(0x255, 0, 5);
         break;
     case 2:
-        Unknown1DC = 3;
+        Unknown1DC = tUnknown1DC_3;
         Unknown46C0.func_0015FCF8(0x256, 0, 5);
         break;
     case 1:
-        Unknown1DC = 4;
+        Unknown1DC = tUnknown1DC_4;
         Unknown46C0.func_0015FCF8(0x257, 0, 5);
         break;
     }

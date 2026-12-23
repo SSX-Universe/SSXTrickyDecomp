@@ -1183,9 +1183,9 @@ void tSkelSequenceList::func_0015A658(float delta)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A690__17tSkelSequenceListi);
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A690__17tSkelSequenceListb);
 #ifdef SKIP_ASM
-void tSkelSequenceList::func_0015A690(int value)
+void tSkelSequenceList::func_0015A690(bool value)
 {
     for (cSkelSequence* node = Head.Next; node != &Tail; node = node->Next) {
         static_cast<cBoarderSequence*>(node)->Unknown64 = value;

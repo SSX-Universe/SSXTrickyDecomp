@@ -74,16 +74,16 @@ void cAIUnknown7C0::func_00202868()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00202520", func_00202930__13cAIUnknown7C0P13tSequenceAnimffifi);
+INCLUDE_ASM("_Unknown/tu_00202520", func_00202930__13cAIUnknown7C0P13tSequenceAnimfffbi);
 #ifdef SKIP_ASM
 // Adds an animation to the ones that are mixed.
-void cAIUnknown7C0::func_00202930(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count)
+void cAIUnknown7C0::func_00202930(tSequenceAnim* anim, float frame, float weight, float value, bool isMirrored, int count)
 {
     if (Unknown28C < 10) {
         Unknown2B8[Unknown28C] = frame;
         Unknown2E0[Unknown28C] = weight;
         Unknown308[Unknown28C] = value;
-        Unknown330[Unknown28C] = static_cast<tAnimMirror>(arg);
+        Unknown330[Unknown28C] = isMirrored;
         Unknown358[Unknown28C] = count;
         Unknown290[Unknown28C++] = anim;
     }

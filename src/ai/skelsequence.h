@@ -46,7 +46,7 @@ public:
     tSkelSequenceList() { func_00203B48(); }
     void func_0015A600(int frames);
     void func_0015A658(float delta);
-    void func_0015A690(int value);
+    void func_0015A690(bool value);
     cBoarderSequence* func_0015A6C8(int id);
     cBoarderSequence* func_0015A700();
     void func_0015A760();

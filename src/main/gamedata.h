@@ -34,7 +34,7 @@ public:
     /* 0x20 */ tAIUnknownEntry20 Unknown20[6]; // one per rider
     /* 0x38 */ tRiderId Unknown38;
     /* 0x3C */ tRiderId Unknown3C;
-    /* 0x40 */ tEntryValue Unknown40;
+    /* 0x40 */ bool Unknown40; // the rider's Unknown1B4 at the start
     /* 0x44 */ tBoardKind Unknown44; // the rider's Unknown420
     /* 0x48 */ tEntryValue Unknown48; // which of the rider's models and textures to load: the board's
     /* 0x4C */ tEntryValue Unknown4C;
@@ -52,8 +52,8 @@ public:
     /* 0x6C */ int Unknown6C; // the number of the button map file the player's pad is set up from
     /* 0x70 */ float Unknown70;
     /* 0x74 */ int Unknown74; // 0-9; func_00155588 picks its thresholds by it
-    /* 0x78 */ int Unknown78;
-    /* 0x7C */ int Unknown7C;
+    /* 0x78 */ bool Unknown78;
+    /* 0x7C */ bool Unknown7C;
     /* 0x80 */ tEntryValue Unknown80;
 };
 
@@ -68,7 +68,7 @@ public:
     /* 0x20 */ unsigned char Unknown20;
     /* 0x21 */ char Unknown21[3];
     /* 0x24 */ float Unknown24;
-    /* 0x28 */ int Unknown28;
+    /* 0x28 */ bool Unknown28;
     /* 0x2C */ int Unknown2C;
     /* 0x30 */ tEntryValue Unknown30;
     /* 0x34 */ unsigned char Unknown34;
@@ -338,7 +338,7 @@ public:
     int func_001641F8();
 
     /* 0x00 */ tRiderId Unknown00; // an index into the array at 0x10 of the table and into D_00332148
-    /* 0x04 */ int Unknown04;
+    /* 0x04 */ bool Unknown04;
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10;
@@ -515,11 +515,11 @@ public:
     int func_00164DC0(int id);
     int func_00164E40(int id);
     int func_00164EC0(int id);
-    int func_00164F40(int id);
+    bool func_00164F40(int id);
     void func_00164DF8(int id, int value);
     void func_00164E78(int id, int value);
     void func_00164EF8(int id, int value);
-    void func_00164F78(int id, int value);
+    void func_00164F78(int id, bool value);
     int func_00164AC8(int id);
     int func_00164B60(int id);
     int func_00164BF8(int id);

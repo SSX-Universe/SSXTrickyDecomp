@@ -19,6 +19,10 @@ struct tAIUnknown390 {
 
 // Who steers a rider (unnamed): the computer (cComputer sets 0) or a player (cPlayer sets 1). That it's an enum is
 // inferred from cComputer::func_001383B0, whose stores come in another order with an int (96.3%).
+// Which way a rider is on a rail: 1 to 4 by the angle to it (func_00125CB8), 0 when he isn't on one. An enum, as retail's
+// order of loads and stores in func_00161118 needs a type of its own; with an int it is 97.5%.
+enum tUnknown1DC { tUnknown1DC_0, tUnknown1DC_1, tUnknown1DC_2, tUnknown1DC_3, tUnknown1DC_4 };
+
 enum tUnknown41C { tUnknown41C_0, tUnknown41C_1 };
 
 // What a rider keeps about each of the others: how far away he is and in which direction, and the counts between the two.
@@ -172,8 +176,8 @@ public:
     /* 0x180 */ t4Vector Unknown190;
     /* 0x190 */ t4Vector Unknown1A0;
     /* 0x1A0 */ float Unknown1B0; // the angle of Unknown180 in the ground plane; passed to cBoarder::func_0011CAE8
-    /* 0x1A4 */ int Unknown1B4;
-    /* 0x1A8 */ int Unknown1B8;
+    /* 0x1A4 */ bool Unknown1B4;
+    /* 0x1A8 */ bool Unknown1B8;
     /* 0x1AC */ float Unknown1BC;
     /* 0x1B0 */ float Unknown1C0;
     /* 0x1B4 */ float Unknown1C4; // the fastest the rider may go now
@@ -182,7 +186,7 @@ public:
     /* 0x1C0 */ float Unknown1D0; // the spin's angle, in radians
     /* 0x1C4 */ float Unknown1D4; // the flip's
     /* 0x1C8 */ float Unknown1D8; // how far the rider leans, in radians
-    /* 0x1CC */ int Unknown1DC;
+    /* 0x1CC */ tUnknown1DC Unknown1DC;
     /* 0x1D0 */ float Unknown1E0; // the direction func_00127918 was given
     /* 0x1D4 */ int Unknown1E4;
     /* 0x1D8 */ int Unknown1E8;
@@ -243,7 +247,9 @@ public:
     /* 0x3E4 */ t3Matrix Unknown3F4;
     /* 0x408 */ int Unknown418;
     /* 0x40C */ tUnknown41C Unknown41C; // who steers the rider
-    /* 0x410 */ int Unknown420;
+    /* 0x410 */ tBoardKind Unknown420;
+    // Descriptive name. Retail has it in line in func_00161118: with the member read in place that is 97.8%.
+    tBoardKind getUnknown420() const { return Unknown420; }
     /* 0x414 */ eMotionState Unknown424; // the evidence for the enum is cComputer::func_00139AB8 (0x139C20-0x139C30)
     /* 0x418 */ int Unknown428;
     // Descriptive name. An inline, as retail compares Unknown424 with two numbers one after the other

@@ -69,7 +69,7 @@ public:
     void func_001306B0(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
                        const t4Vector& velocity, float width, float alpha);
 
-    /* 0x0000 */ int Unknown0000; // whether the trail is being made
+    /* 0x0000 */ bool Unknown0000; // whether the trail is being made
     /* 0x0004 */ int Unknown0004;
     /* 0x0008 */ char Unknown0008[8];
     /* 0x0010 */ t4Vector Unknown0010; // where the last particle was added

@@ -518,8 +518,8 @@ tAIUnknown335260 D_00335260[4] = {
     { 3, { 6, 12, 15 } },
 };
 int D_003352A0 = 0;
-int D_003352A4 = 0;
-int D_003352A8 = 0;
+bool D_003352A4 = false;
+bool D_003352A8 = false;
 int D_003352AC = 0;
 int D_003352B0 = 0;
 cAggressionManager* D_003352B4 = 0;

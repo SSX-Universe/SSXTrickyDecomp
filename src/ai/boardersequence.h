@@ -17,7 +17,7 @@ public:
     /* 0x48 */ float Frames[3];
     /* 0x54 */ float Weights[3];
     /* 0x60 */ int Unknown60;
-    /* 0x64 */ int Unknown64;
+    /* 0x64 */ bool Unknown64;
     /* 0x68 */ int Unknown68;
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ float Unknown70;
@@ -49,7 +49,7 @@ public:
     float func_0015ABB0(int index) const { return Frames[index]; }
     float func_0015ABA0(int index) const { return Weights[index]; }
     int func_0015AB98() const { return Id; }
-    int func_0015AB80(int index) const { return Animations[0]->Frames->Marks[index]; }
+    unsigned short func_0015AB80(int index) const { return Animations[0]->Frames->Marks[index]; }
     int func_0015AB68(int index) const { return Animations[0]->Frames->Unknown1C[index]; }
     int func_0015AB58() const { return Animations[0]->Frames->Count; }
     int func_0015AB50() const { return Unknown68; }
@@ -67,7 +67,7 @@ public:
     void func_0015AA48(int index, float weight) { Weights[index] = weight; }
     void func_0015AA40(int id) { Id = id; }
     void func_0015AA38(int value) { Unknown68 = value; }
-    void func_0015AA30(int value) { Unknown64 = value; }
+    void func_0015AA30(bool value) { Unknown64 = value; }
     void func_0015AA28(int value) { Unknown60 = value; }
     void func_0015AA18() { Unknown60 = -1; }
 

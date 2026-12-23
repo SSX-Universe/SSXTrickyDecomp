@@ -5,10 +5,20 @@
 
 class cBoarder;
 
+// Which of the tables below has a sequence's animation. Descriptive names. An enum, as the order of the stores in
+// func_0015AEC0 needs a type of its own (99.2% with an int).
+enum tRiderSequenceKind {
+    KIND_BOARD = 0,  // D_003C0BD0
+    KIND_RIDER = 1,  // D_003C2FC8
+    KIND_SINGLE = 2, // D_003BFFD0
+    KIND_RANDOM = 3, // D_003BF180
+    KIND_NONE = 4,   // not filled in yet
+};
+
 // How a rider sequence is played; the numbers of the sequences are the index. Descriptive name.
 struct tRiderSequenceInfo {
     /* 0x00 */ int Unknown00; // what kind of sequence it is (func_0015EEC0)
-    /* 0x04 */ int Kind; // descriptive name: which table below has its animation (0 to 3)
+    /* 0x04 */ tRiderSequenceKind Kind; // descriptive name
     /* 0x08 */ int UpdateType;
     /* 0x0C */ int EndType; // descriptive name: what follows when it has ended
     /* 0x10 */ int Layer;

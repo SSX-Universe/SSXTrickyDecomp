@@ -355,7 +355,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                         func_00129008();
                         t4Vector pivot(0.0f, 0.0f, Unknown79C.Unknown24[Unknown79C.Unknown3D3C[0]].getUnknown108().Vector.Z, 0.0f);
                         Unknown140 -= Unknown170.xform(pivot - rotation.xform(pivot));
-                        Unknown1B4 ^= 1;
+                        Unknown1B4 = !Unknown1B4;
                         Unknown46C0.func_0015EEF8(3.1415927f);
                         Unknown46C0.setHeadingOffset(Unknown1B4 ? 3.1415927f : 0.0f);
                         Unknown46C0.setUnknown014(Unknown1B4);
