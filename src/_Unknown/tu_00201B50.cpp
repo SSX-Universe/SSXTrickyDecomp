@@ -207,11 +207,6 @@ INCLUDE_RODATA("_Unknown/tu_00201B50", _vt$13cAsyncBdrLoad);
 INCLUDE_ASM("_Unknown/tu_00201B50", __tf13cAsyncBdrLoad);
 
 INCLUDE_ASM("_Unknown/tu_00201B50", _$_8cBdrLoad);
-#ifdef SKIP_ASM
-cBdrLoad::~cBdrLoad()
-{
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_00201B50", __tf8cBdrLoad);
 

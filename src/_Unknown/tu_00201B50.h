@@ -1,8 +1,6 @@
 #ifndef UNKNOWN_TU_00201B50_H
 #define UNKNOWN_TU_00201B50_H
 
-#pragma interface
-
 #include "ai/asyncbigfile.h"
 
 class cBoarder;
@@ -53,7 +51,7 @@ struct tBdrLoadSlot {
 class cBdrLoad {
 public:
     cBdrLoad() { Unknown00 = 0; }
-    virtual ~cBdrLoad();
+    virtual ~cBdrLoad() {}
     void func_002010C8(cBoarder* rider, int arg);
     // Adds the file's part with this name to the model, if there are both.
     void func_00201118(const char* name, tCharModel* model, cMdfArchive* file);
