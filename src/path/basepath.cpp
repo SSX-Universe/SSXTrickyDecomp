@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#pragma implementation "basepath.h"
+#endif
 #include "common.h"
 #include "path/pathsys.h"
 #include "ai/boarderstate.h"
@@ -368,37 +371,15 @@ static const t3Vector D_003CE208 = t3Vector(0.0f, 0.0f, 1.0f);
 static const t3Vector D_003CE1F8 = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
-void cPath::populateData(char* p, int id, int size)
-{
-}
+INCLUDE_ASM("path/basepath", populateData__5cPathPcii);
 
-void cPath::populateDataWithDefaults()
-{
-}
+INCLUDE_ASM("path/basepath", populateDataWithDefaults__5cPath);
 
 INCLUDE_ASM("path/basepath", getNumEvents__C5cPath);
-#ifdef SKIP_ASM
-int cPath::getNumEvents() const
-{
-    return NumEvents;
-}
-#endif
 
 INCLUDE_ASM("path/basepath", getAllEvents__5cPath);
-#ifdef SKIP_ASM
-tPathEventNode* cPath::getAllEvents()
-{
-    return Events;
-}
-#endif
 
 INCLUDE_ASM("path/basepath", getStart__C5cPath);
-#ifdef SKIP_ASM
-t4Vector cPath::getStart() const
-{
-    return t4Vector(Start, 1.0f);
-}
-#endif
 
 INCLUDE_RODATA("path/basepath", D_0038C1E8);
 

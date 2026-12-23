@@ -1,3 +1,6 @@
+#ifdef SKIP_ASM
+#pragma implementation "aipath.h"
+#endif
 #include "common.h"
 #include "path/pathsys.h"
 
@@ -80,20 +83,8 @@ static const t3Vector D_003CDF38 = t3Vector(0.0f, 0.0f, 0.5f);
 #endif
 
 INCLUDE_ASM("path/aipath", getIsResetPath__C7cAIPath);
-#ifdef SKIP_ASM
-int cAIPath::getIsResetPath() const
-{
-    return IsResetPath;
-}
-#endif
 
 INCLUDE_ASM("path/aipath", getPathAttributes__C7cAIPath);
-#ifdef SKIP_ASM
-int cAIPath::getPathAttributes() const
-{
-    return PathAttributes;
-}
-#endif
 
 INCLUDE_RODATA("path/aipath", _vt$7cAIPath);
 
