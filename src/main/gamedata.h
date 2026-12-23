@@ -16,6 +16,9 @@ struct tAIUnknownEntry20 {
     /* 0x3 */ unsigned char Unknown3;
 };
 
+// Which of three kinds a board is (descriptive name; the values are only numbered).
+enum tBoardKind { tBoardKind_0, tBoardKind_1, tBoardKind_2 };
+
 // An entry of the roster: 0x84 bytes at 0x27E0.
 class tAIUnknownEntry {
 public:
@@ -28,7 +31,7 @@ public:
     /* 0x38 */ tRiderId Unknown38;
     /* 0x3C */ tRiderId Unknown3C;
     /* 0x40 */ tEntryValue Unknown40;
-    /* 0x44 */ tEntryValue Unknown44; // the rider's Unknown420
+    /* 0x44 */ tBoardKind Unknown44; // the rider's Unknown420
     /* 0x48 */ tEntryValue Unknown48; // which of the rider's models and textures to load: the board's
     /* 0x4C */ tEntryValue Unknown4C;
     /* 0x50 */ tEntryValue Unknown50; // the character's
@@ -356,7 +359,7 @@ public:
 struct tBoardInfo {
     /* 0x00 */ const char* Unknown00; // the board's name
     /* 0x04 */ char Unknown04[4];
-    /* 0x08 */ tEntryValue Unknown08; // which of the three tables of D_00333098 the board uses
+    /* 0x08 */ tBoardKind Unknown08; // which of the three tables of D_00333098 the board uses
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ unsigned char Bonuses[4];
 };
