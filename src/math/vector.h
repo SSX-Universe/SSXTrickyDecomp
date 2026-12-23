@@ -364,4 +364,33 @@ inline t4Vector operator!(const t4Vector& a)
     return result;
 }
 
+// A box from its lowest to its highest corner (SSX 3's, in its vector.h too). Size 0x20.
+struct tBoundBox {
+    // Grows the box to take in the point.
+    void add(const t4Vector& point)
+    {
+        if (point.x() < MinPoint.x()) {
+            MinPoint.x() = point.x();
+        }
+        if (point.y() < MinPoint.y()) {
+            MinPoint.y() = point.y();
+        }
+        if (point.z() < MinPoint.z()) {
+            MinPoint.z() = point.z();
+        }
+        if (point.x() > MaxPoint.x()) {
+            MaxPoint.x() = point.x();
+        }
+        if (point.y() > MaxPoint.y()) {
+            MaxPoint.y() = point.y();
+        }
+        if (point.z() > MaxPoint.z()) {
+            MaxPoint.z() = point.z();
+        }
+    }
+
+    /* 0x00 */ t4Vector MinPoint;
+    /* 0x10 */ t4Vector MaxPoint;
+};
+
 #endif /* MATH_VECTOR_H */

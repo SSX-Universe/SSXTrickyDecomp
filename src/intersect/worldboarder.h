@@ -3,12 +3,6 @@
 
 #include "intersect/worldinttypes.h"
 
-// A box between two corners (SSX 3 and PSP name). Size 0x20.
-struct tBoundBox {
-    /* 0x00 */ t4Vector MinPoint;
-    /* 0x10 */ t4Vector MaxPoint;
-};
-
 // One of a boarder's collision spheres. Size 0x20.
 struct tBoarderSphere {
     tBoarderSphere() {}

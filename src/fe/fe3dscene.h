@@ -167,7 +167,6 @@ struct tFE3DUnknown70 {
     void func_002631B0();
     void func_002631F0();
     void func_00263230();
-    void func_00261E98();
 
     /* 0x0 */ char Unknown00;
     /* 0x1 */ char Unknown01;

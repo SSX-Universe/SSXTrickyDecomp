@@ -725,7 +725,7 @@ void cFE3D::func_002657A8()
         break;
     case 6:
         D_0032B390.Roster.Count = 1;
-        D_0032B390.Roster.Unknown31C = 10;
+        D_0032B390.Roster.Unknown31C = kVenueTrickTutorial;
         break;
     case 7:
         D_0032B390.Roster.Unknown32C = D_0032B390.func_00163468(2, D_0032B390.getRoster()->Unknown31C)->Entries[0].Unknown10;

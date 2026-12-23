@@ -5,35 +5,6 @@
 
 struct tParticleData;
 
-// A box from its lowest to its highest corner (SSX 3's, in its vector.h). Size 0x20.
-struct tBoundBox {
-    // Grows the box to take in the point.
-    void add(const t4Vector& point)
-    {
-        if (point.x() < MinPoint.x()) {
-            MinPoint.x() = point.x();
-        }
-        if (point.y() < MinPoint.y()) {
-            MinPoint.y() = point.y();
-        }
-        if (point.z() < MinPoint.z()) {
-            MinPoint.z() = point.z();
-        }
-        if (point.x() > MaxPoint.x()) {
-            MaxPoint.x() = point.x();
-        }
-        if (point.y() > MaxPoint.y()) {
-            MaxPoint.y() = point.y();
-        }
-        if (point.z() > MaxPoint.z()) {
-            MaxPoint.z() = point.z();
-        }
-    }
-
-    /* 0x00 */ t4Vector MinPoint;
-    /* 0x10 */ t4Vector MaxPoint;
-};
-
 // The parameters and seeds of one static particle emitter, as the graphics manager draws it: slot 74 copies its 20
 // quadwords into the packet. The layout and the names are SSX 3's (render/particle.h), whose version has one more
 // quadword (SizeFinalDelta and three unused floats). Size 0x140.

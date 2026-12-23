@@ -42,11 +42,11 @@ int cBXAudio::func_00235710()
     if (!Unknown6E64) {
         return 1;
     }
-    int handle = func_00228E10(this, 1);
-    if (!func_00229F60(handle)) {
+    int handle = func_00228E10(1);
+    if (!STREAM_Requests(handle)) {
         return 1;
     }
-    return func_0022A048(this, handle, 500);
+    return STREAM_IsBufferFilled(handle, 500);
 }
 #endif
 
@@ -89,7 +89,7 @@ void cBXAudio::func_00235780(cBoarder* rider, int event)
         while (handle != -2) {
             if (handle >= 0) {
                 BANKMONITOR_GetHandle(handle, MONITOR_STREAM)->mPosition = &rider->Unknown140;
-                func_0022A1E0(this, func_00228E10(this, 1), handle);
+                STREAM_ReleaseHold(func_00228E10(1), handle);
             }
             handle = Pop(Unknown7DD4);
         }
@@ -123,16 +123,16 @@ void func_00235BA8(cBXAudio* audio, cBoarder* rider, int line, int queue)
         position = &D_00337C58->Unknown730->func_001814A8(0)->Unknown140;
     }
     if (queue) {
-        func_00228BB0(audio, 1, -1);
+        audio->func_00228BB0(1, -1);
         audio->Unknown7DD8 = 0;
-        func_00228BD8(audio, 1, position, func_00235530, 0, 1500.0f);
+        audio->func_00228BD8(1, position, func_00235530, 0, 1500.0f);
         if (!audio->Unknown7DD8) {
             Push(audio->Unknown7DD4, -1);
         }
         Push(audio->Unknown7DD4, -2);
-        func_00228BB0(audio, 1, 0);
+        audio->func_00228BB0(1, 0);
     } else {
-        func_00228BD8(audio, 1, position, 0, 0, 1500.0f);
+        audio->func_00228BD8(1, position, 0, 0, 1500.0f);
     }
 }
 #endif
