@@ -201,51 +201,51 @@ cPadDevice::cPadDevice()
 
 INCLUDE_ASM("input/ps2pad", func_0017AA58__10cPadDeviceii);
 #ifdef SKIP_ASM
-void cPadDevice::func_0017AA58(int a, int b)
+void cPadDevice::func_0017AA58(int on, int frames)
 {
 }
 #endif
 
 INCLUDE_ASM("input/ps2pad", func_0017AA60__10cPadDeviceif);
 #ifdef SKIP_ASM
-void cPadDevice::func_0017AA60(int a, float b)
+void cPadDevice::func_0017AA60(int frames, float strength)
 {
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AA68__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", func_0017AA68__10cPadDevicei);
 #ifdef SKIP_ASM
-int cPadDevice::func_0017AA68()
+int cPadDevice::func_0017AA68(int button)
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AA70__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", func_0017AA70__10cPadDevicei);
 #ifdef SKIP_ASM
-float cPadDevice::func_0017AA70()
+float cPadDevice::func_0017AA70(int button)
 {
     return 0.0f;
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AA80__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", func_0017AA80__10cPadDeviceP15tPadDeviceState);
 #ifdef SKIP_ASM
-void cPadDevice::func_0017AA80()
+void cPadDevice::func_0017AA80(tPadDeviceState* in)
 {
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AA88__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", func_0017AA88__10cPadDeviceP15tPadDeviceState);
 #ifdef SKIP_ASM
-void cPadDevice::func_0017AA88()
+void cPadDevice::func_0017AA88(tPadDeviceState* out)
 {
 }
 #endif
 
-INCLUDE_ASM("input/ps2pad", func_0017AA90__10cPadDevice);
+INCLUDE_ASM("input/ps2pad", func_0017AA90__10cPadDevicei);
 #ifdef SKIP_ASM
-void cPadDevice::func_0017AA90()
+void cPadDevice::func_0017AA90(int on)
 {
 }
 #endif

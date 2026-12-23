@@ -290,9 +290,9 @@ void cPS2Device::ConvertToBxFormat(void* buffer)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017B590__10cPS2Deviceii);
+INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA58__10cPS2Deviceii);
 #ifdef SKIP_ASM
-void cPS2Device::func_0017B590(int on, int frames)
+void cPS2Device::func_0017AA58(int on, int frames)
 {
     if (Unknown48) {
         MotorsChanged = 1;
@@ -302,9 +302,9 @@ void cPS2Device::func_0017B590(int on, int frames)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017B5B0__10cPS2Deviceif);
+INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA60__10cPS2Deviceif);
 #ifdef SKIP_ASM
-void cPS2Device::func_0017B5B0(int frames, float strength)
+void cPS2Device::func_0017AA60(int frames, float strength)
 {
     if (Unknown48) {
         MotorsChanged = 1;
@@ -314,12 +314,12 @@ void cPS2Device::func_0017B5B0(int frames, float strength)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017B5E8__10cPS2Devicei);
+INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA90__10cPS2Devicei);
 #ifdef SKIP_ASM
-void cPS2Device::func_0017B5E8(int mode)
+void cPS2Device::func_0017AA90(int on)
 {
-    if (Unknown48 != mode) {
-        Unknown48 = mode;
+    if (Unknown48 != on) {
+        Unknown48 = on;
         MotorsChanged = 1;
         LargeMotor = 0;
         SmallMotor = 0;
@@ -327,9 +327,9 @@ void cPS2Device::func_0017B5E8(int mode)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017B610__10cPS2Devicei);
+INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA68__10cPS2Devicei);
 #ifdef SKIP_ASM
-int cPS2Device::func_0017B610(int button)
+int cPS2Device::func_0017AA68(int button)
 {
     int ok = 0;
     if (Unknown4C && (unsigned int)button < 14 && button != 7) {
@@ -339,18 +339,18 @@ int cPS2Device::func_0017B610(int button)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017B640__10cPS2Devicei);
+INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA70__10cPS2Devicei);
 #ifdef SKIP_ASM
 // 80.0%, see doc/problematic_functions.md
-float cPS2Device::func_0017B640(int index)
+float cPS2Device::func_0017AA70(int button)
 {
-    return Buttons[index] / 255.0f;
+    return Buttons[button] / 255.0f;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017B668__10cPS2DeviceP15tPadDeviceState);
+INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA88__10cPS2DeviceP15tPadDeviceState);
 #ifdef SKIP_ASM
-void cPS2Device::func_0017B668(tPadDeviceState* out)
+void cPS2Device::func_0017AA88(tPadDeviceState* out)
 {
     out->Unknown00 = Unknown0C;
     out->Unknown04 = Unknown10;
@@ -363,9 +363,9 @@ void cPS2Device::func_0017B668(tPadDeviceState* out)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017B6B0__10cPS2DeviceP15tPadDeviceState);
+INCLUDE_ASM("_Unknown/tu_0017AD10", func_0017AA80__10cPS2DeviceP15tPadDeviceState);
 #ifdef SKIP_ASM
-void cPS2Device::func_0017B6B0(tPadDeviceState* in)
+void cPS2Device::func_0017AA80(tPadDeviceState* in)
 {
     Unknown0C = in->Unknown00;
     Unknown10 = in->Unknown04;

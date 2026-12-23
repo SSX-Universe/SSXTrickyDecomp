@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+struct tPadDeviceState;
+
 // A pad as the menu system reads it. The vtable pointer sits at 0x38 (GCC 2.x layout). Virtuals are in the order
 // of the retail vtable; slots 8-10 are pure here and filled in by cPS2Device (cPS2Device::GetInputBufferSize,
 // ::Read, ::ConvertToBxFormat in the upstream names). Only the members used by decompiled code are declared.
@@ -10,13 +12,13 @@ class cPadDevice {
 public:
     cPadDevice();
     virtual ~cPadDevice();
-    virtual int func_0017AA68();
-    virtual float func_0017AA70();
-    virtual void func_0017AA58(int a, int b);
-    virtual void func_0017AA60(int a, float b);
-    virtual void func_0017AA90();
-    virtual void func_0017AA88();
-    virtual void func_0017AA80();
+    virtual int func_0017AA68(int button); // whether a button reports pressure
+    virtual float func_0017AA70(int button); // how hard a button is pressed (0 to 1)
+    virtual void func_0017AA58(int on, int frames); // runs the small motor
+    virtual void func_0017AA60(int frames, float strength); // runs the large motor
+    virtual void func_0017AA90(int on); // turns the motors on or off
+    virtual void func_0017AA88(tPadDeviceState* out);
+    virtual void func_0017AA80(tPadDeviceState* in);
     virtual int GetInputBufferSize() = 0;
     virtual void Read(void* buffer) = 0;
     virtual void ConvertToBxFormat(void* buffer) = 0;
@@ -80,25 +82,23 @@ struct tPS2PadInput {
     /* 0x28 */ int RightY;
 };
 
-// The PS2 pad (size 0x1C0). Declared for the pad cache's constructor and the slots decompiled so far. Slots 1-7
-// override unnamed cPadDevice virtuals (0x17AA68-0x17AA90, whose real signatures take the arguments these slots
-// read), so they are declared here as plain members of their own names.
+// The PS2 pad (size 0x1C0). Declared for the pad cache's constructor and the slots decompiled so far.
 class cPS2Device : public cPadDevice {
 public:
     cPS2Device(int port, int slot, int a, int b);
     virtual ~cPS2Device();
+    virtual int func_0017AA68(int button);
+    virtual float func_0017AA70(int button);
+    virtual void func_0017AA58(int on, int frames);
+    virtual void func_0017AA60(int frames, float strength);
+    virtual void func_0017AA90(int on);
+    virtual void func_0017AA88(tPadDeviceState* out);
+    virtual void func_0017AA80(tPadDeviceState* in);
     virtual int GetInputBufferSize();
     virtual void Read(void* buffer);
     virtual void ConvertToBxFormat(void* buffer);
 
     void PadReadImpl(void* buffer);
-    int func_0017B610(int button);
-    float func_0017B640(int index);
-    void func_0017B590(int on, int frames);
-    void func_0017B5B0(int frames, float strength);
-    void func_0017B5E8(int mode);
-    void func_0017B668(tPadDeviceState* out);
-    void func_0017B6B0(tPadDeviceState* in);
 
     /* 0x3C */ int Port;
     /* 0x40 */ int Slot;

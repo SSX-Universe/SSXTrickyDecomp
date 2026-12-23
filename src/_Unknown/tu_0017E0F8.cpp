@@ -384,7 +384,6 @@ void cAIUnknown730::func_00180848()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180A10__13cAIUnknown730);
 #ifdef SKIP_ASM
-// 92.2%, see doc/problematic_functions.md
 void cAIUnknown730::func_00180A10()
 {
     func_00180518();
@@ -411,7 +410,7 @@ void cAIUnknown730::func_00180A10()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180B58__FP13cAIUnknown730);
 #ifdef SKIP_ASM
-// 91.3%, see doc/problematic_functions.md
+// 98.1%, see doc/problematic_functions.md
 void func_00180B58(cAIUnknown730* game)
 {
     game->func_00180518();
