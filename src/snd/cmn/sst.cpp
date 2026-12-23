@@ -115,20 +115,18 @@ void SNDSTRMI_releasecallback(void* frames, void* clientdata)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_framescallback);
 #ifdef SKIP_ASM
-// 96.3%, see doc/problematic_functions.md
+// 97.8%, see doc/problematic_functions.md
 // The packet player's callback for frames it has played: counts them off the requests, and removes those that are done.
 void SNDSTRMI_framescallback(int chan, int frames, void* clientdata)
 {
     SNDSTREAMCHANNEL* stream = static_cast<SNDSTREAMCHANNEL*>(clientdata);
-    SNDSTREAMREQUEST* request;
     unsigned int played = frames;
-    unsigned int extra;
+    unsigned int extra = 0;
     int count = 0;
 
-    do {
-        extra = 0;
+    for (;;) {
         count++;
-        request = stream->Unknown00;
+        SNDSTREAMREQUEST* request = stream->Unknown00;
         if (count > 200) {
             SNDSTRMI_removerequest(request->sndrequesthandle);
             return;
@@ -142,8 +140,12 @@ void SNDSTRMI_framescallback(int chan, int frames, void* clientdata)
         if (request->currentframe >= request->totalframes) {
             SNDSTRMI_removerequest(request->sndrequesthandle);
         }
+        if (extra == 0) {
+            return;
+        }
         played = extra;
-    } while (extra != 0);
+        extra = 0;
+    }
 }
 #endif
 
@@ -206,7 +208,7 @@ void func_002D1E30(SNDSTREAMCHANNEL* stream, void* chunk)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsedata);
 #ifdef SKIP_ASM
-// 78.9%, see doc/problematic_functions.md
+// 86.4%, see doc/problematic_functions.md
 // Submits a data chunk to the packet player. The chunk has its length in frames, each channel's offset, then the
 // samples.
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
@@ -224,10 +226,11 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
     offsets = &words[3];
     samples = reinterpret_cast<char*>(&offsets[channels]);
     for (i = 0; i < channels; i++) {
-        packet.psamples[i] = samples + offsets[i];
+        packet.psamples[i] = samples + *offsets++;
     }
     request = &stream->Unknown00[stream->Unknown17];
-    if (packet.numframes == 0) {
+    int numframes = packet.numframes;
+    if (numframes == 0) {
         request->Unknown20++;
         STREAM_release(stream->streamhandle, chunk);
         return;
