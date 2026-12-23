@@ -4,6 +4,7 @@
 #include "sound/bxaudio.h"
 #include <stdio.h>
 #include "string.h"
+#include "math/eamath.h"
 
 // The strings of each part of a trick's name.
 extern const char* D_00320970[];
@@ -54,28 +55,26 @@ float cAIUnknown5820::func_00155410()
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00155440__14cAIUnknown5820);
 #ifdef SKIP_ASM
-// 84.2%, see doc/problematic_functions.md
 int cAIUnknown5820::func_00155440()
 {
     float value = Multiplier * Score * 0.6786545f;
     if (value < 0.0f) {
         return 0;
     }
-    int points = static_cast<int>(value * 10000.0f + 5.0f);
+    int points = EA::Math::floatToInt(value * 10000.0f + 5.0f);
     return points - points % 10;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_001554C0__14cAIUnknown5820);
 #ifdef SKIP_ASM
-// 79.8%, see doc/problematic_functions.md
 int cAIUnknown5820::func_001554C0()
 {
     float value = Score * 0.6786545f;
     if (value < 0.0f) {
         return 0;
     }
-    int points = static_cast<int>(value * 10000.0f + 5.0f);
+    int points = EA::Math::floatToInt(value * 10000.0f + 5.0f);
     return points - points % 10;
 }
 #endif
@@ -313,17 +312,16 @@ float cAIUnknown5820::func_00155B10(int points)
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00155BB8__14cAIUnknown5820f);
 #ifdef SKIP_ASM
-// 61.5%, see doc/problematic_functions.md
 void cAIUnknown5820::func_00155BB8(float arg)
 {
-    func_00157330(9, static_cast<int>(arg), 0, 2.5f);
-    if (static_cast<int>(arg) == 1) {
+    func_00157330(9, EA::Math::floatToInt(arg), 0, 2.5f);
+    if (EA::Math::floatToInt(arg) == 1) {
         Unknown74.Unknown30++;
     }
-    if (static_cast<int>(arg) == 5) {
+    if (EA::Math::floatToInt(arg) == 5) {
         Unknown74.Unknown34++;
     }
-    if (static_cast<int>(arg) == 10) {
+    if (EA::Math::floatToInt(arg) == 10) {
         Unknown74.Unknown38++;
     }
 }
@@ -331,13 +329,12 @@ void cAIUnknown5820::func_00155BB8(float arg)
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00155C60__14cAIUnknown5820if);
 #ifdef SKIP_ASM
-// 48.8%, see doc/problematic_functions.md
 void cAIUnknown5820::func_00155C60(int flag, float value)
 {
     if (flag) {
-        func_00157330(11, static_cast<int>(value), 0, 2.5f);
+        func_00157330(11, EA::Math::floatToInt(value), 0, 2.5f);
     } else {
-        func_00157330(10, static_cast<int>(-value), 0, 5.0f);
+        func_00157330(10, EA::Math::floatToInt(-value), 0, 5.0f);
     }
 }
 #endif
@@ -358,20 +355,19 @@ void func_00155CC8()
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00155CD0__14cAIUnknown5820f);
 #ifdef SKIP_ASM
-// 69.5%, see doc/problematic_functions.md
 void cAIUnknown5820::func_00155CD0(float arg)
 {
-    if (static_cast<int>(arg) == 2) {
+    if (EA::Math::floatToInt(arg) == 2) {
         Unknown74.Unknown3C++;
     }
-    if (static_cast<int>(arg) == 3) {
+    if (EA::Math::floatToInt(arg) == 3) {
         Unknown74.Unknown40++;
     }
-    if (static_cast<int>(arg) == 5) {
+    if (EA::Math::floatToInt(arg) == 5) {
         Unknown74.Unknown44++;
     }
     if (arg > Multiplier) {
-        func_00157330(12, static_cast<int>(arg), 0, -1.0f);
+        func_00157330(12, EA::Math::floatToInt(arg), 0, -1.0f);
         Multiplier = arg;
     }
 }
