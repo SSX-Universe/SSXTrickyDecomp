@@ -89,6 +89,7 @@ public:
     bool func_001A1E50(float position, int type); // whether a marker of this type is within 500 units
     void func_001A1EB0();
     void func_001A2C40(int index, float top, float left, float width, float height); // draws one view's shapes
+    void func_001A4F70(int index, float top, float left, float width, float height); // draws one view's texts
     void func_001A6860(int index); // picks the layout for one of the views
     float func_001A68F8(float time, float scale); // a bounce that dies out
     void func_001A6AD0(int index);

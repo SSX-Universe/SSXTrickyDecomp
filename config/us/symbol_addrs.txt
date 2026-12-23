@@ -4287,6 +4287,7 @@ func_001A88F8__11cHUDOverlay = 0x001A1F18; //type:func
 func_001C0060__11cHUDOverlay = 0x001A27D0; //type:func
 func_001C0058__11cHUDOverlay = 0x001A2A00; //type:func
 func_001A2C40__11cHUDOverlayiffff = 0x001A2C40; //type:func
+func_001A4F70__11cHUDOverlayiffff = 0x001A4F70; //type:func
 func_001A6860__11cHUDOverlayi = 0x001A6860; //type:func
 func_001A68F8__11cHUDOverlayff = 0x001A68F8; //type:func
 _GLOBAL_$I$__11cHUDOverlay = 0x001A6998; //type:func
