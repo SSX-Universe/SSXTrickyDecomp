@@ -1068,3 +1068,7 @@ const char* D_003471D0[10] = {
 unsigned char D_003471F8 = 0;
 cFE3DState* D_003471FC = 0;
 unsigned char D_00347200 = 0;
+
+INCLUDE_ASM("fe/fe3dscene", func_00265E50);
+
+INCLUDE_ASM("fe/fe3dscene", func_00265E90);

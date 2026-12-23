@@ -359,8 +359,6 @@ segments:
       - [0x162638, cpp, intersect/worldsphtree]
       - [0x162b38, cpp, _Unknown/tu_00261B38]
       - [0x163960, cpp, fe/fe3dscene]  # descriptive
-      - [0x166e50, cpp, _Unknown/tu_00265E50]
-      - [0x166e90, cpp, _Unknown/tu_00265E90]
       - [0x166ed0, cpp, _Unknown/unk_00265ED0]
       - [0x166ed8, cpp, fe/fe3dcharacter]  # descriptive
       - [0x168f58, cpp, _Unknown/tu_00268940]
@@ -931,7 +929,6 @@ segments:
       - [0x2a95f8, .rodata, intersect/worldsphtree]
       - [0x2a9708, rodata]
       - [0x2a9ca0, .rodata, fe/fe3dscene]
-      - [0x2aa7a0, .rodata, _Unknown/tu_00265E50]
       - [0x2aa9d8, .rodata, fe/fe3dcharacter]
       - [0x2aad50, .rodata, _Unknown/tu_00268940]
       - [0x2ab660, rodata]
