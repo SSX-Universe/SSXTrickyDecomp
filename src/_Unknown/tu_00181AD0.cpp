@@ -129,9 +129,9 @@ cAIUnknownView* cGame::func_00181CE0(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181CF0__5cGamei);
+INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181CF0__5cGameb);
 #ifdef SKIP_ASM
-void cGame::func_00181CF0(int value)
+void cGame::func_00181CF0(bool value)
 {
     Unknown29C = value;
 }

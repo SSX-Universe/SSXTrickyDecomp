@@ -113,7 +113,7 @@ public:
     /* 0x14 */ int Unknown14;
     /* 0x18 */ float Unknown18;
     /* 0x1C */ float Unknown1C;
-    /* 0x20 */ int Unknown20; // set to leave Run
+    /* 0x20 */ bool Unknown20; // set to leave Run
     /* 0x24 */ cPadCache* Pads;
     /* 0x28 */ cExecutionMan* ExecutionMan;
     // vtable pointer at 0x2C
@@ -150,9 +150,9 @@ public:
     char* func_0017C2A0();
     int func_0017C2A8();
     void func_0017C2B0();
-    int func_0017C2C0();
+    bool func_0017C2C0();
     void func_0017C2C8();
-    int func_0017C2D8();
+    bool func_0017C2D8();
     cFont* func_0017C2E8();
     cFont* func_0017C2F0();
     int func_0017C2F8();
@@ -196,8 +196,8 @@ public:
     /* 0x738 */ int Unknown738;
     /* 0x73C */ int Unknown73C; // which module CreateModule makes next
     /* 0x740 */ char Unknown740[0x80]; // the build's date and time
-    /* 0x7C0 */ int Unknown7C0;
-    /* 0x7C4 */ int Unknown7C4;
+    /* 0x7C0 */ bool Unknown7C0;
+    /* 0x7C4 */ bool Unknown7C4;
     /* 0x7C8 */ int Unknown7C8;
 };
 
