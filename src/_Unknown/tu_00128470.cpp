@@ -18,13 +18,13 @@ INCLUDE_ASM("_Unknown/tu_00128470", func_00128470__8cBoarder);
 void cBoarder::func_00128470()
 {
     setMotionState(1);
-    if (Unknown428 == 10) {
+    if (Unknown428 == CS_Jump) {
         applyJumpPop(0.0f);
         leavePrewind();
     } else {
         Unknown1C8 = Unknown208.X;
         applyJumpPop(0.0f);
-        setControlState(0xD);
+        setControlState(CS_NaturalAir);
     }
 }
 #endif
@@ -318,7 +318,7 @@ void cBoarder::func_00129628()
         Unknown4AA0.setOffset(Unknown4AA0.getOffset() + before - after);
     }
     int sequence = Unknown46C0.getCurrentAnimID(0);
-    if ((Unknown428 != 1 || sequence == 0x1FC) && sequence != 0x291 && sequence != 0x2AB && Unknown46C0.getCurrentAnimCategory(0) != 0x10) {
+    if ((Unknown428 != CS_Void || sequence == 0x1FC) && sequence != 0x291 && sequence != 0x2AB && Unknown46C0.getCurrentAnimCategory(0) != 0x10) {
         t4Vector place = center;
         if (Unknown424 == 2 || Unknown424 == 4) {
             place += Unknown2C0 * Unknown1C0 * Unknown464->Unknown60;
@@ -514,7 +514,7 @@ bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
     if (SurfaceType == 0) {
         return false;
     }
-    setControlState(1);
+    setControlState(CS_Void);
     static_cast<t4Vector&>(SlipDir) = !(Unknown180 - (Unknown180 * normal) * normal);
     reinterpret_cast<t4Vector&>(DigDir) = normal % SlipDir;
     t4Vector direction = !Velocity;
@@ -537,8 +537,8 @@ INCLUDE_ASM("_Unknown/tu_00128470", func_0012BEE0__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0012BEE0()
 {
-    if (Unknown428 == 0xF) {
-        setControlState(1);
+    if (Unknown428 == CS_Railslide) {
+        setControlState(CS_Void);
     }
     func_00106DC0(this);
     if (Unknown1DC == 3 || Unknown1DC == 4) {

@@ -163,7 +163,7 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tAIUnknownSlot* slot, const 
         Unknown1C8 = 1.0f;
         applyJumpPop(0.0f);
         setMotionState(1);
-        setControlState(13);
+        setControlState(CS_NaturalAir);
         return false;
     }
 

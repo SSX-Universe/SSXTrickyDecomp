@@ -108,7 +108,7 @@ union tComputerInput {
 
 // Descriptive name: the control state and input of one frame, for whoever asks the rider for them. Size 0xC.
 struct tBoarderInputRecord {
-    /* 0x0 */ int Unknown0; // the rider's Unknown428, its control state
+    /* 0x0 */ eControlState Unknown0; // the rider's Unknown428
     /* 0x4 */ eMotionState Unknown4; // the rider's Unknown424
     /* 0x8 */ tComputerInput Unknown8;
 };
@@ -130,7 +130,7 @@ void cPlayer::getControlCmd(tComputerInput* input)
         record->Unknown4 = Unknown424;
     } else if (cAppMan::TheAppMan->Unknown730->Unknown38->func_001A77A8() &&
                (!cAppMan::TheAppMan->Unknown730->Unknown40 || !cAppMan::TheAppMan->Unknown730->Unknown40->AutoReplay)) {
-        if (Unknown428 == 0x10) {
+        if (Unknown428 == CS_Spin) {
             input->Spin.Unknown0 = 0x1A;
         }
         return;
@@ -139,16 +139,16 @@ void cPlayer::getControlCmd(tComputerInput* input)
         cAppMan::TheAppMan->Unknown730->LessonMan->showPose();
     }
     switch (Unknown428) {
-    case 1:
+    case CS_Void:
         break;
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 7:
-    case 11:
-    case 12:
-    case 18: {
+    case CS_Bump:
+    case CS_Cruise:
+    case CS_ChangeFakie:
+    case CS_FakieCruise:
+    case CS_Gate2Base:
+    case CS_LandHard:
+    case CS_LandNormal:
+    case CS_GetupFromSit: {
         float scale = 31.0f;
         updateSpeedScale();
         input->Air.Unknown5 = static_cast<int>(Unknown870->getAxis(4) * scale);
@@ -170,7 +170,7 @@ void cPlayer::getControlCmd(tComputerInput* input)
         cPlayerState::Unknown08 = 0x1A;
         break;
     }
-    case 15: {
+    case CS_Railslide: {
         float scale = 31.0f;
         updateSpeedScale();
         input->Air.Unknown5 = static_cast<int>(Unknown870->getAxis(4) * scale);
@@ -183,7 +183,7 @@ void cPlayer::getControlCmd(tComputerInput* input)
         input->Air.Unknown4 = Unknown870->isAny(0x1D);
         break;
     }
-    case 14: {
+    case CS_Prewind: {
         float scale = 31.0f;
         input->Air.Unknown17 = static_cast<int>(Unknown870->getAxis(12) * scale);
         input->Air.Unknown5 = static_cast<int>(Unknown870->getAxis(13) * scale);
@@ -195,11 +195,11 @@ void cPlayer::getControlCmd(tComputerInput* input)
         input->Air.Unknown4 = Unknown870->isAny(0x23);
         break;
     }
-    case 10:
+    case CS_Jump:
         input->Air.Unknown1 = Unknown870->isExact(0x1B);
         input->Air.Unknown0 = Unknown870->isExactPressed(0x25);
         break;
-    case 16:
+    case CS_Spin:
         input->Spin.Unknown8 = Unknown870->isExactPressed(0x25);
         input->Spin.Unknown9 = Unknown870->isAny(0x20);
         input->Spin.Unknown10 = Unknown870->isAny(0x21);
@@ -300,7 +300,7 @@ void cPlayer::getControlCmd(tComputerInput* input)
             }
         }
         break;
-    case 13: {
+    case CS_NaturalAir: {
         float scale = 31.0f;
         input->Prewind.Unknown1 = Unknown870->isExactPressed(0x25);
         input->Prewind.Unknown8 = static_cast<int>(Unknown870->getAxis(4) * scale);
@@ -400,25 +400,25 @@ void cPlayer::getControlCmd(tComputerInput* input)
         }
         break;
     }
-    case 19: {
+    case CS_Wipeout: {
         float scale = 31.0f;
         input->Ground.Unknown1 = static_cast<int>(Unknown870->getAxis(10) * scale);
         input->Ground.Unknown7 = static_cast<int>(Unknown870->getAxis(11) * scale);
         input->Ground.Unknown0 = Unknown870->isExactPressed(0x25);
         break;
     }
-    case 20:
+    case CS_WipeoutRecover:
         input->Ground.Unknown0 = Unknown870->isExactPressed(0x25);
         break;
-    case 8:
-    case 9:
-    case 17:
+    case CS_GateAnticipate:
+    case CS_GateLaunch:
+    case CS_SitAndWait:
         input->Rail.Unknown0 = static_cast<int>(Unknown870->getAxis(15) * 31.0f);
         break;
-    case 21:
+    case CS_LessonWait:
         input->Ground.Unknown0 = Unknown870->isAnyPressed(0x28);
         break;
-    case 22:
+    case CS_ResetWait:
         break;
     }
     if (cAppMan::TheAppMan->Unknown730->LessonMan) {
@@ -431,7 +431,7 @@ void cPlayer::getControlCmd(tComputerInput* input)
     if (record) {
         record->Unknown8 = *input;
     }
-    if (Unknown428 == 0x10) {
+    if (Unknown428 == CS_Spin) {
         if (input->Spin.Unknown11) {
             if (cPlayerState::Unknown08 == 0x1A) {
                 cPlayerState::Unknown08 = func_0011D3D8();

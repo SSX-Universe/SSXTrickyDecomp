@@ -16,7 +16,7 @@ void cGate2BaseControl::update(const tControlCmd& cmd)
         resetToPath(101.46069f);
     } else if (Unknown46C0.getCurrentAnimID(0) != 0x1FD) {
         setMotionState(2);
-        setControlState(3);
+        setControlState(CS_Cruise);
     }
 }
 #endif
@@ -126,7 +126,7 @@ void cGateLaunchControl::update(const tControlCmd& cmd)
             setMotionState(2);
         }
         Unknown46C0.play(0x1FD, 0, 5);
-        setControlState(7);
+        setControlState(CS_Gate2Base);
     }
     Unknown1C0 = getStartGateKneeOffset();
 }

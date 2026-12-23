@@ -620,11 +620,11 @@ public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     void _setMotionState(int state);
-    void _setControlState(int state);
+    void _setControlState(eControlState state);
     void loseMotionState(int next);
     void gainMotionState(int previous);
-    void loseControlState(int next);
-    void gainControlState(int previous);
+    void loseControlState(eControlState next);
+    void gainControlState(eControlState previous);
     void resolveMotion();
     void updateControl(const tControlCmd& cmd);
     // Descriptive name: draws what goes with the rider: the trails, the displays above him and his shadow.

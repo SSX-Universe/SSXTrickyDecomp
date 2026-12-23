@@ -36,10 +36,10 @@ void cWipeOutRecoverControl::update(const tControlCmd& cmd)
 {
     int id = Unknown46C0.getCurrentAnimID(0);
     if (id == 0x1FF || id == 0x221) {
-        setControlState(3);
+        setControlState(CS_Cruise);
         setMotionState(2);
     } else if (id == 0x202) {
-        setControlState(5);
+        setControlState(CS_FakieCruise);
         setMotionState(2);
     }
     if (cmd.CruiseCmd.Reset || !SurfaceType) {
