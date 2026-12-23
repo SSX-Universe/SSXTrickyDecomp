@@ -6,19 +6,28 @@
 #include "ai/asyncbigfile.h"
 
 class cBoarder;
+class cMdfArchive;
+struct tCharModel;
 
 // Which of a rider's files to load. Unnamed: called after the function that sets all but Unknown13.
 struct tUnknown201A98 {
     void func_00201A38(); // the preset cFE3DCharacter::func_00266320 loads with
+    void func_00201A58(); // this one and the next three are the same: everything but Unknown13
+    void func_00201A78();
     void func_00201A98();
+    void func_00201AB8();
     void func_00201AD8(); // the preset of cFE3DCharacter's slot 12
+    void func_00201B10(); // only the board's third and fourth files
 
-    // Descriptive names, after the bits: retail shifts and masks each bit before it tests it, in func_00201E68 and
-    // func_002021F8, as inline accessors do.
+    // Descriptive names, after the bits: retail shifts and masks each bit before it tests it, in func_00201E68,
+    // func_002021F8 and cBdrLoad's two, as inline accessors do.
     unsigned int has8() const { return Unknown8; }
     unsigned int has9() const { return Unknown9; }
+    unsigned int has10() const { return Unknown10; }
+    unsigned int has11() const { return Unknown11; }
+    unsigned int has12() const { return Unknown12; }
 
-    unsigned int Unknown0 : 8; // 0xF
+    unsigned int Unknown0 : 8; // a bit per level of detail, 0xF for all
     unsigned int Unknown8 : 1; // the character's first two files
     unsigned int Unknown9 : 1; // the character's third file
     unsigned int Unknown10 : 1; // the board's last file
@@ -46,12 +55,15 @@ public:
     cBdrLoad() { Unknown00 = 0; }
     virtual ~cBdrLoad();
     void func_002010C8(cBoarder* rider, int arg);
+    // Adds the file's part with this name to the model, if there are both.
+    void func_00201118(const char* name, tCharModel* model, cMdfArchive* file);
     void func_00201138(tBdrLoadSlot* slot); // gives the loaded data to the rider
     // Loads the files that flags asks for now, gives them to the rider and frees them. It is among this class's functions,
     // before cAsyncBdrLoad's, and uses its object only to call func_00201138.
+    void func_00201788(int wait);
     void func_00201790(cBoarder* rider, int arg, tUnknown201A98 flags);
 
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ int Unknown00; // whether to wait for the drawing to finish before a rider's models change
     /* 0x04 */ // vtable pointer
 };
 
