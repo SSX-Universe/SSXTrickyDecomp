@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "string.h"
 #ifdef SKIP_ASM
 #include "fe/fe3dstatemcoverlay.h"
 #include "main/gamedata.h"
@@ -9,15 +10,21 @@
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __17cFEStateMCOverlayii);
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_0028F380);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", _$_17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+cFEStateMCOverlay::~cFEStateMCOverlay()
+{
+    ManagerLoseState();
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_0028F3E0);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00276460__17cFEStateMCOverlay);
 
 void func_00290DD8()
 {
 }
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00290DE0);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3B00__17cFEStateMCOverlay);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00290FC8__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
@@ -35,7 +42,36 @@ void cFEStateMCOverlay::func_001D11B0()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00290FD8);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00275148__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_00275148()
+{
+    cFE3DState::func_00275148();
+    cMCOverlayManager::update();
+    if (Unknown2C80->Unknown14) {
+        tVec4F colour = Unknown2C80->Unknown60;
+        colour.X = mFlash;
+        Unknown2C80->unknownSlot9(colour);
+    }
+    if (mAction == 0 && mState < 4 && mState >= 2) {
+        if (!isUnknown10(2)) {
+            getWidget(this, 0xB)->unknownSlot4(0);
+            Unknown2C78->unknownSlot4(0);
+            D_00348028 = 0;
+        } else if (D_00348028 == 0) {
+            getWidget(this, 0xB)->unknownSlot4(1);
+            D_00348028 = 1;
+            mFlash = 1.0f;
+            mFlashStep = 0.01667f;
+        }
+    }
+    if (isManagerDone()) {
+        Unknown480 = 1;
+    } else if (isManagerLoaded() && mFileType != 1) {
+        Unknown484 = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3AD8__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
@@ -47,11 +83,58 @@ void cFEStateMCOverlay::func_001D3AD8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291198);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3AD0__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+// 92.4%, see doc/problematic_functions.md
+void cFEStateMCOverlay::func_001D3AD0()
+{
+    switch (mFileType) {
+    case 1:
+        MEM_fill(&Unknown4A4, 0, sizeof(Unknown4A4));
+        readFile(mFileCursor, reinterpret_cast<char*>(&Unknown4A4), sizeof(Unknown4A4));
+        break;
+    case 0: {
+        void* block = D_0032B390.Unknown36FC;
+        Unknown488 = 1;
+        Unknown4A0 = reinterpret_cast<int>(block);
+        readFile(mFileCursor, static_cast<char*>(block), sizeof(tAIUnknownRoster));
+        break;
+    }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291240);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackReadUpdate__17cFEStateMCOverlayi);
+#ifdef SKIP_ASM
+// 95.2%, see doc/problematic_functions.md
+int cFEStateMCOverlay::callbackReadUpdate(int remaining)
+{
+    if (mFileType != 0) {
+        return 0;
+    }
+    if (Unknown488) {
+        tAIUnknownRoster* roster = reinterpret_cast<tAIUnknownRoster*>(Unknown4A0);
+        Unknown488 = 0;
+        int checksum = roster->Unknown334;
+        roster->Unknown334 = 0;
+        int sum = func_002CE04C(roster, sizeof(tAIUnknownRoster));
+        Unknown4A0 += sizeof(tAIUnknownRoster);
+        if (sum != checksum) {
+            return 0;
+        }
+    }
+    if (remaining > 0) {
+        if (remaining > 0x4000) {
+            remaining = 0x4000;
+        }
+        ReadData(reinterpret_cast<char*>(Unknown4A0), remaining);
+        Unknown4A0 += remaining;
+    }
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002912E8);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackReadEnd__17cFEStateMCOverlay);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", callbackReadFailed__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
@@ -123,9 +206,25 @@ void cFEStateMCOverlay::OnHighlightPrevDevice()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002916C8);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3A58__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_001D3A58()
+{
+    cFE3DWidget* widget = getWidget(this, 0);
+    widget->unknownSlot4(0);
+    widget->unknownSlot29(0);
+    widget = getWidget(this, 0xB);
+    widget->unknownSlot31(1);
+    widget->unknownSlot4(1);
+    if (mSave) {
+        func_002718F0(0xB00);
+    } else {
+        func_002718F0(0x500);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002917B0);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", SetState__17cFEStateMCOverlayi);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291DA8__17cFEStateMCOverlayiii);
 #ifdef SKIP_ASM
@@ -137,21 +236,104 @@ void cFEStateMCOverlay::func_00291DA8(int id, int arg, int flags)
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00291E00__17cFEStateMCOverlayPCUsii);
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002923B8);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002923B8__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_002923B8()
+{
+    Unknown2C78->unknownSlot4(0);
+    Unknown2C78->unknownSlot29(0);
+    func_00292428(1);
+    func_002924D0(1);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292428);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292428__17cFEStateMCOverlayi);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_00292428(int visible)
+{
+    getWidget(this, 0xB)->unknownSlot4(visible);
+    getWidget(this, 0x15)->unknownSlot4(visible);
+    getWidget(this, 0x16)->unknownSlot4(visible);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002924D0);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002924D0__17cFEStateMCOverlayi);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_002924D0(int visible)
+{
+    cFE3DWidget* widget;
+    if (visible) {
+        widget = static_cast<cFE3DWidget*>(func_00271848(0x100));
+        widget->unknownSlot31(1);
+        if (mSave) {
+            widget = static_cast<cFE3DWidget*>(func_00271848(0x800));
+            widget->unknownSlot31(1);
+            widget = static_cast<cFE3DWidget*>(func_00271848(0x200));
+            widget->unknownSlot31(1);
+        } else {
+            widget = static_cast<cFE3DWidget*>(func_00271848(0x400));
+            widget->unknownSlot31(1);
+        }
+    } else {
+        widget = static_cast<cFE3DWidget*>(func_00271848(0x100));
+        widget->unknownSlot31(0);
+        if (mSave) {
+            widget = static_cast<cFE3DWidget*>(func_00271848(0x800));
+            widget->unknownSlot31(0);
+            widget = static_cast<cFE3DWidget*>(func_00271848(0x200));
+            widget->unknownSlot31(0);
+        } else {
+            widget = static_cast<cFE3DWidget*>(func_00271848(0x400));
+            widget->unknownSlot31(0);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292638);
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002927A8);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002927A8__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_002927A8()
+{
+    Unknown2C80->unknownSlot4(0);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002927D8);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002927D8__17cFEStateMCOverlayi);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_002927D8(int id)
+{
+    func_00292810(func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), id));
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292810);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292810__17cFEStateMCOverlayPCUs);
+#ifdef SKIP_ASM
+// 75.9%, see doc/problematic_functions.md
+void cFEStateMCOverlay::func_00292810(const unsigned short* text)
+{
+    Unknown2C7C->func_002B0F18(text);
+    Unknown2C7C->func_002B4E60(0);
+    Unknown2C7C->unknownSlot39();
+    Unknown2C7C->unknownSlot4(1);
+    Unknown2C7C->func_002B4CC0(reinterpret_cast<tFE3DFont*>(D_00337C58->Unknown60)->Unknown0C + 4.0f);
+    if (mAction == 0) {
+        func_002924D0(0);
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002928C0);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002928C0__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_002928C0()
+{
+    Unknown2C7C->unknownSlot4(0);
+    if (mAction == 0) {
+        func_002924D0(1);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", OnHighlightNextFile__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
@@ -173,9 +355,30 @@ void cFEStateMCOverlay::OnHighlightPrevFile()
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292968__17cFEStateMCOverlay);
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292C70);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D0EC8__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_001D0EC8()
+{
+    cMCOverlayManager::func_001D0EC8();
+    func_002923B8();
+    func_002928C0();
+    func_002930A8();
+    cFE3DWidget* widget = getWidget(this, 0);
+    widget->unknownSlot4(1);
+    func_00275468(widget);
+    getWidget(this, 0xB)->unknownSlot4(0);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292D18);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00275888__17cFEStateMCOverlayP11cFE3DWidget);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_00275888(cFE3DWidget* widget)
+{
+    if (mState != 7 && mState != 0x1C) {
+        cFE3DState::func_00275888(widget);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", SetAction__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
@@ -192,7 +395,14 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292D80__17cFEStateMCOverlay);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292E70);
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002930A8);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002930A8__17cFEStateMCOverlay);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_002930A8()
+{
+    getWidget(this, 0x15)->unknownSlot4(0);
+    getWidget(this, 0x16)->unknownSlot4(0);
+}
+#endif
 
 void func_00293118()
 {

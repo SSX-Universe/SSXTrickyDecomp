@@ -2,6 +2,7 @@
 #define FE_FE3DSTATEMCOVERLAY_H
 
 #include "fe/fe3dstate.h"
+#include "fe/fe3dwidgets.h"
 #include "main/gamedata.h"
 #include "main/memcard.h"
 
@@ -11,7 +12,25 @@ class cFEStateMCOverlay : public cMCOverlayManager, public cFE3DState {
 public:
     cFEStateMCOverlay(int a, int b);
     virtual ~cFEStateMCOverlay();
+    virtual void func_001D0EC8();
+    virtual int func_001D3B00();
+    virtual void func_001D3AD0();
+    virtual int callbackReadUpdate(int remaining);
+    virtual int callbackReadEnd();
+    virtual void func_001D3A58();
+    virtual void SetState(int state);
+    virtual void func_00276460();
+    virtual void func_00275148();
+    virtual void func_00275888(cFE3DWidget* widget);
     int func_00290FC8();
+    void func_002923B8();
+    void func_00292428(int visible);
+    void func_002924D0(int visible);
+    void func_002927A8();
+    void func_002927D8(int id);
+    void func_00292810(const unsigned short* text);
+    void func_002928C0();
+    void func_002930A8();
     virtual void func_001D11B0();
     virtual void func_001D3AD8();
     virtual void callbackReadFailed();
@@ -34,18 +53,26 @@ public:
 
     /* 0x480 */ int Unknown480;
     /* 0x484 */ int Unknown484;
-    /* 0x488 */ int Unknown488;
+    /* 0x488 */ int Unknown488; // set until the checksum of the first block read is checked
     /* 0x48C */ char Unknown48C[4];
     /* 0x490 */ int Unknown490; // a text id the constructor picks from the file type and direction
     /* 0x494 */ int Unknown494;
     /* 0x498 */ int Unknown498;
     /* 0x49C */ int Unknown49C;
-    /* 0x4A0 */ int Unknown4A0;
+    /* 0x4A0 */ int Unknown4A0; // the address where the next bytes read go
     /* 0x4A4 */ tAIUnknownOptions Unknown4A4; // the settings block the screen reads
-    /* 0x2C78 */ int Unknown2C78;
-    /* 0x2C7C */ int Unknown2C7C;
-    /* 0x2C80 */ int Unknown2C80;
+    /* 0x2C78 */ cFE3DWidget* Unknown2C78;
+    /* 0x2C7C */ cFE3DWText* Unknown2C7C;
+    /* 0x2C80 */ cFE3DWidget* Unknown2C80;
 };
+
+// The widget with this id in the screen's group at 0x38.
+inline cFE3DWidget* getWidget(cFE3DState* state, int id)
+{
+    return static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(state->Unknown38)->List.getByID(id));
+}
+
+extern int D_00348028;
 
 class cFE3DIconEntry : public cFE3DWEntry {
 public:
