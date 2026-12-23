@@ -19,6 +19,8 @@ struct t3vect {
     };
 };
 
+struct t4Vector;
+
 struct t3Vector : t3vect {
     t3Vector() {}
     t3Vector(float ix, float iy, float iz)
@@ -34,6 +36,8 @@ struct t3Vector : t3vect {
         Vector.Z = v.Vector.Z;
         return *this;
     }
+    // Takes x, y and z from a four-component vector (as in SSX 3).
+    inline t3Vector& operator=(const t4Vector& v);
     // Dot product (defined out of line in render/lightman).
     // The two operators below are SSX 3's.
     t3Vector operator+(const t3Vector& v) const
@@ -96,6 +100,11 @@ struct __attribute__((aligned(16))) t4Vector : t4vect {
     {
         Quad = v.Quad;
     }
+    // A row of a t4Matrix as a vector.
+    t4Vector(const t4vect& v)
+    {
+        Quad = v.Quad;
+    }
     t4Vector(const t3Vector& v, float w_)
     {
         Vector.X = v.Vector.X;
@@ -111,6 +120,14 @@ struct __attribute__((aligned(16))) t4Vector : t4vect {
         Vector.W = w_;
     }
 };
+
+inline t3Vector& t3Vector::operator=(const t4Vector& v)
+{
+    Vector.X = v.Vector.X;
+    Vector.Y = v.Vector.Y;
+    Vector.Z = v.Vector.Z;
+    return *this;
+}
 
 // EA's VU0 vector operators, inline asm in the original (the bodies are SSX 3's). Retail writes the result of the
 // compound forms straight back to the left operand and the result of the others to a temporary. SSX 3's +, - and /
