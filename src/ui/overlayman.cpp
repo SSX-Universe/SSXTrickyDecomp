@@ -3350,7 +3350,7 @@ void cRaceResultsOverlay::func_001B2158(tResultsRider* rider, int align, float x
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 82.2%, see doc/problematic_functions.md
+// 86.6%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001C0058()
 {
     if (cBackdropOverlay::Unknown328[0]) {
@@ -4518,7 +4518,7 @@ void cHiScoreRecordOverlay::func_001C0060()
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__21cHiScoreRecordOverlay);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
+// 99.9%, see doc/problematic_functions.md
 void cHiScoreRecordOverlay::func_001C0058()
 {
     int mode = D_0032B390.Roster.Unknown320;
@@ -5115,7 +5115,7 @@ void cSaveOverlay::func_001D3AA8(const unsigned short* message)
 
 INCLUDE_ASM("ui/overlayman", func_001D3A90__12cSaveOverlay);
 #ifdef SKIP_ASM
-// 94.5%, see doc/problematic_functions.md
+// 95.0%, see doc/problematic_functions.md
 void cSaveOverlay::func_001D3A90()
 {
     unsigned short name[0x100];

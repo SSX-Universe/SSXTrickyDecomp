@@ -1053,7 +1053,7 @@ void tAIUnknownTable::func_00164F78(int id, int value)
 
 INCLUDE_ASM("main/gamedata", func_00164FC0__15tAIUnknownTable);
 #ifdef SKIP_ASM
-// 93.7%, see doc/problematic_functions.md
+// 95.9%, see doc/problematic_functions.md
 // Descriptive member names. A course record that a rider of the race has beaten (unnamed); the list ends with a
 // negative rider. Size 0x10.
 struct tAIUnknown32ECA0 {

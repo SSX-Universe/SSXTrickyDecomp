@@ -1074,7 +1074,6 @@ void tAIUnknownTable::func_0016A998(int index)
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016A9D8__14cUnknown169E38P19tAIUnknownTableSlotP15tAIUnknownEntry);
 #ifdef SKIP_ASM
-// 98.8%, see doc/problematic_functions.md
 // Fills a roster entry for a player.
 void cUnknown169E38::func_0016A9D8(tAIUnknownTableSlot* slot, tAIUnknownEntry* entry)
 {

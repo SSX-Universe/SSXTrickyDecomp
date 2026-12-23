@@ -1456,7 +1456,7 @@ INCLUDE_ASM("ui/replayoverlay", func_001F01E8__14cReplayOverlay);
 void cReplayOverlay::func_001F01E8()
 {
     const unsigned short* texts[3];
-    int flags[] = {1, 1, 1};
+    bool flags[] = {true, true, true};
     texts[0] = appText(0x187);
     texts[1] = appText(0x161);
     texts[2] = appText(0x1DB);

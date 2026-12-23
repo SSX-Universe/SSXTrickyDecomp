@@ -60,7 +60,7 @@ void cFE3DWidget::unknownSlot7()
 
 INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot8__11cFE3DWidget);
 #ifdef SKIP_ASM
-// Descriptive names, as in _Unknown/tu_0012C0E8.
+// Descriptive names.
 static inline float clamp(float x, float low, float high) { return x < low ? low : high < x ? high : x; }
 
 static inline void clampColour(tVec4F& colour, float low, float high)
@@ -71,7 +71,6 @@ static inline void clampColour(tVec4F& colour, float low, float high)
     colour.X = clamp(colour.X, low, high);
 }
 
-// 98.2%, see doc/problematic_functions.md
 // Steps the tween: 1 moves the widget, 3 sets its size and 5 its colour.
 void cFE3DWidget::unknownSlot8()
 {
