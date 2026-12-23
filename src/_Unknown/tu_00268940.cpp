@@ -162,7 +162,15 @@ int cFE3DWGroup::unknownSlot21()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268E40);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot8__11cFE3DWGroup);
+#ifdef SKIP_ASM
+void cFE3DWGroup::unknownSlot8()
+{
+    cListFE3DUpdateActivityOp op;
+    List.traverseFlat(&op);
+    cFE3DWidget::unknownSlot8();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot7__11cFE3DWGroup);
 #ifdef SKIP_ASM
@@ -184,15 +192,46 @@ void cFE3DWGroup::unknownSlot6()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268F30);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot28__11cFE3DWGroupPCi);
+#ifdef SKIP_ASM
+int cFE3DWGroup::unknownSlot28(const int* message)
+{
+    if (Unknown0A4) {
+        return 0;
+    }
+    cListFE3DOnInputOp op;
+    op.Unknown4 = message;
+    if (List.traverseFlat(&op)) {
+        return 1;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00268F90);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot12__11cFE3DWGroup);
+#ifdef SKIP_ASM
+void cFE3DWGroup::unknownSlot12()
+{
+    if (Unknown10) {
+        cListFE3DUpdateOp op;
+        List.traverseFlat(&op);
+        unknownSlot8();
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00268FF0);
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_002690B8);
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_00269190);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot39__11cFE3DWGroup);
+#ifdef SKIP_ASM
+void cFE3DWGroup::unknownSlot39()
+{
+    cListFE3DFormatOp op;
+    List.traverseFlat(&op);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", destroyListNode__11cFE3DWGroup);
 #ifdef SKIP_ASM
@@ -203,7 +242,18 @@ void cFE3DWGroup::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00268940", func_002691F8);
+INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot36__11cFE3DWGroupP8t3VectorT1);
+#ifdef SKIP_ASM
+void cFE3DWGroup::unknownSlot36(t3Vector* min, t3Vector* max)
+{
+    min->Vector.X = min->Vector.Y = min->Vector.Z = 9999.0f;
+    max->Vector.X = max->Vector.Y = max->Vector.Z = -9999.0f;
+    cListFE3DGetExtentOp op;
+    op.Unknown4 = min;
+    op.Unknown8 = max;
+    List.traverseFlat(&op);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_00269270);
 

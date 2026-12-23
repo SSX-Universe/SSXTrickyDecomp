@@ -26,6 +26,7 @@ public:
     virtual ~cFE3DWidget();
     virtual void unknownSlot5();
     virtual void unknownSlot7();
+    virtual void unknownSlot8();
     virtual int unknownSlot15();
     virtual int unknownSlot28(const int* message);
     virtual void unknownSlot29(int value)
