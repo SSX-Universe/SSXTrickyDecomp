@@ -14,16 +14,28 @@ class cLessonMan;
 void func_0014C098(cLessonMan* lessons, cScreenOverlay* overlay); // a cLessonMan member (the object the game keeps at 0x34)
 
 // An overlay that slides and fades a picture in and out: the floats step by their speed each frame while the
-// flags of the matching bit are set. Size 0x32C.
+// flags of the matching bit are set. It also holds the texts of a small dialogue: two lines and three button prompts.
+// Size 0x348 (the overlays that have it as a virtual base allocate that much for it).
 class cBackdropOverlay : public cScreenOverlay {
 public:
     cBackdropOverlay();
     virtual ~cBackdropOverlay() {}
     virtual void func_001A88F8();
     virtual void func_001C0050(int arg);
-    bool func_001BFF68() const { return Unknown328 != 0; }
+    bool func_001BFF68() const { return Unknown328[0] != 0; }
 
+    void func_001A8FA0(float x, float y, float time);
+    void func_001A9928(const unsigned short* text, int value, float y);
     void func_001A9BB8(float value, int bits);
+    void func_001A9F80(float x, float y, float width, float height, int flags);
+    void func_001AA090(const unsigned short* line0, const unsigned short* line1, const unsigned short* prompt0,
+                       const unsigned short* prompt1, const unsigned short* prompt2);
+    void func_001AA268();
+    // Draws a column of texts: the pictures, the position, the scale, the texts and how many, the selected one (-1:
+    // none), a picture for it, and a flag per text.
+    void func_001AA630(int first, float x, float y, int arg, float scale, const unsigned short** texts, int count,
+                       int selected, int picture, int spacing, int centred, int* flags);
+    int func_001AAC08(int pad);
     void func_001A89B0(float value, int bits);
     void func_001A8AD8(float value, int bits);
     void func_001A8B70(int bits);
@@ -58,11 +70,16 @@ public:
     /* 0x8C */ float Unknown8C;
     /* 0x90 */ int Unknown90;
     /* 0x94 */ cUnknown1F10C0 Unknown94;
-    /* 0x328 */ int Unknown328;
-    /* 0x32C */ // (size)
+    /* 0x328 */ const unsigned short* Unknown328[2];
+    /* 0x330 */ const unsigned short* Unknown330;
+    /* 0x334 */ const unsigned short* Unknown334;
+    /* 0x338 */ const unsigned short* Unknown338;
+    /* 0x33C */ float Unknown33C; // the width of the widest line
+    /* 0x340 */ float Unknown340; // the height
+    /* 0x344 */ float Unknown344;
 };
 
-// Size 0x32C.
+// Size 0x348.
 class cLessonOverlay : public cBackdropOverlay {
 public:
     cLessonOverlay() {}
@@ -70,7 +87,7 @@ public:
     virtual void func_001C0060();
 };
 
-// Size 0x32C.
+// Size 0x348.
 class cLessonControllerOverlay : public cBackdropOverlay {
 public:
     cLessonControllerOverlay() {}

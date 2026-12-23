@@ -15,6 +15,7 @@
 #include "input/padcache.h"
 #include "math/vector.h"
 #include "ui/overlayman_callees.h"
+#include "_Unknown/tu_00154688.h"
 
 // Size 0x438 without the backdrop. Overrides of cMCOverlayManager slots 2, 13, 15, 16, 17, 23, 26 and 47-53.
 class cSaveOverlay : public cMCOverlayManager, public virtual cBackdropOverlay {
@@ -28,6 +29,12 @@ public:
         D_003381E0->Unknown2C = 0;
         return pressed;
     }
+    virtual void func_001D3AB0(const unsigned short* title, const unsigned short* text, const unsigned short* other, int flag);
+    virtual void func_001D3AA8(const unsigned short* text);
+    virtual void func_001D3AA0();
+    virtual void func_001D22C8();
+    virtual void func_001D3A90();
+    virtual void func_001D3A88();
     virtual void OnHighlightNextDevice();
     virtual void OnHighlightPrevDevice();
     virtual void func_001D3A58();
@@ -39,56 +46,146 @@ public:
     void func_001BFDF8(int value) { Unknown434 = value; }
 
     /* 0x42C */ // pointer to the virtual base cBackdropOverlay
-    /* 0x430 */ int Unknown430;
+    /* 0x430 */ int Unknown430; // 1 when the dialogue asks to save, 2 while the memory card screen runs
     /* 0x434 */ int Unknown434; // 0x1C2 after construction
+};
+
+extern const unsigned short* D_00338230[3];
+
+class cPauseMenuOverlay;
+
+// A line of a pause menu page. Size 0x18.
+struct tPauseMenuEntry {
+    void Set(int id, int value, int count, int flag, const unsigned short* text) // only ever inlined: the name isn't known
+    {
+        Unknown00 = id;
+        Unknown0C = count;
+        Unknown08 = value;
+        Unknown14 = text;
+        Unknown10 = flag;
+    }
+
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Unknown04;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C; // the number of values (0: the line has none)
+    /* 0x10 */ int Unknown10; // the value picks a text instead of filling a bar
+    /* 0x14 */ const unsigned short* Unknown14;
+};
+
+// A page of the pause menu. Size 0x138: the callbacks are pointers to members of the overlay.
+struct tPauseMenuPage {
+    /* 0x000 */ char Unknown000[0x14];
+    /* 0x014 */ int Unknown014;
+    /* 0x018 */ int Unknown018;
+    /* 0x01C */ tPauseMenuEntry Entries[10];
+    /* 0x10C */ const unsigned short* Unknown10C;
+    /* 0x110 */ void (cPauseMenuOverlay::*Unknown110)();
+    /* 0x118 */ void (cPauseMenuOverlay::*Unknown118)();
+    /* 0x120 */ void (cPauseMenuOverlay::*Unknown120)();
+    /* 0x128 */ void (cPauseMenuOverlay::*Unknown128)();
+    /* 0x130 */ void (cPauseMenuOverlay::*Unknown130)(int closing);
 };
 
 // The pause menu. The backdrop is at 0x820.
 class cPauseMenuOverlay : public cSaveOverlay {
 public:
-    virtual ~cPauseMenuOverlay();
+    cPauseMenuOverlay();
+    virtual ~cPauseMenuOverlay() {}
+    virtual cPauseMenuOverlay* func_001C01D8() { return this; }
+    cGameTrickInfo* func_001BE848() { return &Unknown7F8; }
     virtual void func_001D3AF8() { SettingsWriteStart(); }
     virtual int callbackWriteUpdate(int remaining) { return 0; }
     virtual void callbackWriteEnd() {}
     virtual void func_001D3AE0() {}
-    int* func_001BE848() { return &Unknown7F8; }
-    cPauseMenuOverlay* func_001BE850() { return this; }
+    virtual void func_001C0050(int arg);
+    virtual void func_001C0060();
+    virtual void func_001C0058();
+    virtual void func_001A88F8();
 
-    /* 0x438 */ char Unknown438[0x3C0];
-    /* 0x7F8 */ int Unknown7F8;
-    /* 0x7FC */ char Unknown7FC[0x24];
+    void func_001AC410(int page); // opens a page
+    void func_001AC580(); // closes the open one
+    void func_001AC678(); // fills in the first page
+    void func_001AC7E0();
+    void func_001ACE00();
+    void func_001AD198(); // fills in the options page
+    void func_001AD628();
+    void func_001ADD28();
+
+    /* 0x438 */ tPauseMenuPage Unknown438[3]; // the third is unused
+    /* 0x7E0 */ tPauseMenuPage* Unknown7E0[2];
+    /* 0x7E8 */ int Unknown7E8; // the index of the open page in the stack, -1 for none
+    /* 0x7EC */ int Unknown7EC; // the dialogue asks to leave (0: to start again)
+    /* 0x7F0 */ int Unknown7F0; // the trick book is open
+    /* 0x7F4 */ int Unknown7F4; // its page
+    /* 0x7F8 */ cGameTrickInfo Unknown7F8;
 };
 
-// The points screen after a race. Only the members used by decompiled code are declared.
+// The points screen after a race. The backdrop is at 0x44C.
 class cPointDistributionOverlay : public cSaveOverlay {
 public:
-    virtual ~cPointDistributionOverlay();
-    virtual void func_001D3AF8() { SettingsWriteStart(); }
-    cPointDistributionOverlay* func_001BE0E0() { return this; }
+    cPointDistributionOverlay() { Unknown440 = 0; }
+    virtual ~cPointDistributionOverlay() {}
+    virtual cPointDistributionOverlay* func_001C01C0() { return this; }
+    virtual void func_001C0050(int arg);
+    virtual void func_001C0048(int arg);
+    virtual void func_001A88F8();
+    virtual void func_001C0058();
+    virtual void func_001D3AF8();
+
+    int func_001BA300();
+
+    /* 0x438 */ int Unknown438;
+    /* 0x43C */ int Unknown43C;
+    /* 0x440 */ int Unknown440; // the selected stat (0-3)
+    /* 0x444 */ int Unknown444;
+    /* 0x448 */ float Unknown448; // the time left once Unknown444 is set
 };
 
-// The screen that offers the next event. Only the members used by decompiled code are declared.
+// The screen that offers the next event. The backdrop is at 0x478.
 class cSelectNextEventOverlay : public cSaveOverlay {
 public:
-    virtual ~cSelectNextEventOverlay();
-    virtual void func_001D3AF8() { SettingsWriteStart(); }
+    cSelectNextEventOverlay() { Unknown464 = 0; }
+    virtual ~cSelectNextEventOverlay() {}
+    virtual cSelectNextEventOverlay* func_001C01B8() { return this; }
     void func_001BDA30(int value) { Unknown464 = value; }
-    cSelectNextEventOverlay* func_001BDA38() { return this; }
+    virtual void func_001C0050(int arg);
+    virtual void func_001A88F8();
+    virtual void func_001C0058();
+    virtual void func_001D3AF8();
 
-    /* 0x438 */ char Unknown438[0x2C];
+    /* 0x438 */ const unsigned short* Unknown438[5]; // the texts of the lines
+    /* 0x44C */ int Unknown44C[5]; // nonzero: the line can be chosen
+    /* 0x460 */ int Unknown460; // the selected line (0-4)
     /* 0x464 */ int Unknown464;
+    /* 0x468 */ float Unknown468;
+    /* 0x46C */ float Unknown46C;
+    /* 0x470 */ float Unknown470;
+    /* 0x474 */ char Unknown474[4];
 };
 
 // The screen that offers the next venue (RTTI name: the string "23cSelectNextVenueOverlay" in the type-info
-// function at 0x1BE088, which calls cSaveOverlay's). Only the members used by decompiled code are declared.
+// function at 0x1BE088, which calls cSaveOverlay's). The backdrop is at 0x570.
 class cSelectNextVenueOverlay : public cSaveOverlay {
 public:
-    virtual ~cSelectNextVenueOverlay();
+    cSelectNextVenueOverlay() { Unknown55C = 0; }
+    virtual ~cSelectNextVenueOverlay() {}
+    virtual cSelectNextVenueOverlay* func_001C01B0() { return this; }
     void func_001BDD88(int value) { Unknown55C = value; }
-    cSelectNextVenueOverlay* func_001BDD90() { return this; }
+    virtual void func_001C0050(int arg);
+    virtual void func_001A88F8();
+    virtual void func_001C0058();
+    virtual void func_001D3AF8();
 
-    /* 0x438 */ char Unknown438[0x124];
+    /* 0x438 */ int Unknown438; // the number of lines
+    /* 0x43C */ int Unknown43C; // the number of venues
+    /* 0x440 */ int Unknown440[13]; // the venues
+    /* 0x474 */ char Unknown474[0x3C];
+    /* 0x4B0 */ int Unknown4B0[13]; // nonzero: the venue can be chosen
+    /* 0x4E4 */ char Unknown4E4[0x74];
+    /* 0x558 */ int Unknown558; // the selected line
     /* 0x55C */ int Unknown55C;
+    /* 0x560 */ char Unknown560[0x10];
 };
 
 #endif /* UI_SAVEOVERLAY_H */

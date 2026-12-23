@@ -12,6 +12,15 @@
 #include "fe3d_callees.h"
 
 class cPadDevice;
+class cHUDOverlay;
+class cPauseMenuOverlay;
+class cRaceResultsOverlay;
+class cPopFinishOverlay;
+class cPointDistributionOverlay;
+class cSelectNextEventOverlay;
+class cSelectNextVenueOverlay;
+class cNextRaceOverlay;
+class cHelpRaceOverlay;
 extern cPadDevice* D_003381E0; // the pad of the overlay that read the input last
 void func_0014EED0(void* record, float a, float b, int arg, float c, float d);
 
@@ -25,21 +34,29 @@ public:
     /* 0x20 */ float Unknown20;
 };
 
+// What func_001C0020 returns: a picture of the application's 0x728 member.
+struct tOverlayPicture {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ float Unknown04; // its width
+    /* 0x08 */ float Unknown08; // its height
+};
+
 // The base of the overlays. Size 0x2C: the data, then a vtable pointer at 0x28. Flags has a bit per kind of
 // request (func_001A7DB8 sets the bit of its argument and func_001A7E70 clears it; -1 is every bit).
 class cScreenOverlay {
 public:
     cScreenOverlay();
     virtual ~cScreenOverlay() {}
-    virtual int func_001C01E0() { return 0; }
-    virtual int func_001C01D8() { return 0; }
-    virtual int func_001C01D0() { return 0; }
-    virtual cScreenOverlay* func_001C01C8() { return 0; }
-    virtual int func_001C01C0() { return 0; }
-    virtual int func_001C01B8() { return 0; }
-    virtual int func_001C01B0() { return 0; }
-    virtual int func_001C01A8() { return 0; }
-    virtual int func_001C01A0() { return 0; }
+    // Each of these is overridden by one class only, which returns itself.
+    virtual cHUDOverlay* func_001C01E0() { return 0; }
+    virtual cPauseMenuOverlay* func_001C01D8() { return 0; }
+    virtual cRaceResultsOverlay* func_001C01D0() { return 0; }
+    virtual cPopFinishOverlay* func_001C01C8() { return 0; }
+    virtual cPointDistributionOverlay* func_001C01C0() { return 0; }
+    virtual cSelectNextEventOverlay* func_001C01B8() { return 0; }
+    virtual cSelectNextVenueOverlay* func_001C01B0() { return 0; }
+    virtual cNextRaceOverlay* func_001C01A8() { return 0; }
+    virtual cHelpRaceOverlay* func_001C01A0() { return 0; }
     virtual void func_001C0190() { Unknown24 = Flags; }
     virtual void func_001C0180() { Flags = Unknown24; }
     void func_001C0148() // calls the update of an overlay with Flags set
@@ -82,6 +99,8 @@ public:
     void func_001A7878(int pad);
     void func_001A7DB8(int arg);
     void func_001A7E70(int arg);
+    void func_001A7F40(); // draws the overlay (slot 12) for the current view
+    void func_001A8110(); // the same for slot 13
 
     /* 0x00 */ void* Unknown00; // the application's 0x728
     /* 0x04 */ int Unknown04; // the application's 0x60
@@ -146,7 +165,7 @@ class cPopFinishOverlay : public cScreenOverlay {
 public:
     cPopFinishOverlay() {}
     virtual ~cPopFinishOverlay() {}
-    virtual cScreenOverlay* func_001C01C8() { return this; }
+    virtual cPopFinishOverlay* func_001C01C8() { return this; }
     virtual void func_001C0060();
     virtual void func_001C0058();
     virtual void func_001A88F8();
@@ -175,17 +194,17 @@ public:
     void func_001A7860(int index, int arg);
     void func_001A7B30();
     void func_001A7B88();
-    int func_001A7BE0();
-    cScreenOverlay* func_001A7C10();
+    cHUDOverlay* func_001A7BE0();
+    cPopFinishOverlay* func_001A7C10();
     cScreenOverlay* func_001A7C40();
     cScreenOverlay* func_001A7C48();
     cScreenOverlay* func_001A7C50();
-    int func_001A7C58();
-    int func_001A7C88();
-    int func_001A7CB8();
-    int func_001A7CE8();
-    int func_001A7D18();
-    int func_001A7D48();
+    cPauseMenuOverlay* func_001A7C58();
+    cRaceResultsOverlay* func_001A7C88();
+    cPointDistributionOverlay* func_001A7CB8();
+    cSelectNextEventOverlay* func_001A7CE8();
+    cNextRaceOverlay* func_001A7D18();
+    cSelectNextVenueOverlay* func_001A7D48();
 
     /* 0x08 */ // vtable pointer
     /* 0x0C */ int Unknown0C;
