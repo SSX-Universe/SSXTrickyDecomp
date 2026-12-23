@@ -69,7 +69,7 @@ void cFE3DStateCharacterSelect::func_00276D78()
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
-// 88.4%, see doc/problematic_functions.md
+// 92.5%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::func_00276460()
 {
     func_00274208(105.0f, Unknown2E == 0 ? 0xDA7 : 0xDA8, 0x200A);
@@ -143,16 +143,18 @@ void cFE3DStateCharacterSelect::func_00276460()
     status->func_002B1638("ZZZZZZZZ");
     status->func_002B4A80(0.8f);
     status->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    t4Vector size;
-    status->unknownSlot37(&size);
-    status->func_002ACB20(t4Vector(250.0f, 75.0f - height - size.Vector.Y - 5.0f, 0.0f, 1.0f));
+    {
+        t4Vector size;
+        status->unknownSlot37(&size);
+        status->func_002ACB20(t4Vector(250.0f, 75.0f - height - size.Vector.Y - 5.0f, 0.0f, 1.0f));
+    }
     status->unknownSlot4(0);
     status->Unknown70 = 3;
     group->func_002762E0(status);
     UnknownEC = status;
     cFE3DWTextEntry* rank = new ("f3rdrranktxt", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
-    static_cast<cFE3DWSingleLineText*>(rank->Unknown110)->func_002B15E8(0xDD);
     UnknownE8 = rank;
+    static_cast<cFE3DWSingleLineText*>(rank->Unknown110)->func_002B15E8(0xDD);
     UnknownE8->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(UnknownE8)->Unknown110)->func_002B4A80(0.8f);
     static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(UnknownE8)->Unknown110)->func_002B4A90(1);
