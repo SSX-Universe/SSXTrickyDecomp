@@ -2,7 +2,7 @@
 #ifndef AI_BOARDERHANDLER_H
 #define AI_BOARDERHANDLER_H
 // No #pragma interface here: in retail the units that include this header keep the name strings of its classes (for
-// _Unknown/tu_00114C00 those before cAIState's at 0x365040). They give the order of the classes: the motions and
+// ai/aistate those before cAIState's at 0x365040). They give the order of the classes: the motions and
 // controls stand in the reverse of their declaration, their states in the order of theirs.
 
 #include "ai/ai.h"
