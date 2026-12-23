@@ -150,7 +150,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | Range | Unit | Kind | Sign that it is one file | Sign for the start |
 |---|---|---|---|---|
 | 114B20-114C00 | `ai/aistate` (end) | class or vtable | type info of cPreAI and inline copies; rodata chunk 93 is used on both sides (ai/aistate and 0x114C00) | - |
-| 1150B0-115100 | `_Unknown/tu_00114C00` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
+| 1150B0-115100 | `ai/aistate` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
 | 115DB8-115E28 | `ai/aiworld` (start) | class or vtable | `cAIWorld`'s functions (0x115DF0 here) lie on both sides and nowhere else | static initialiser 0x115CE8 ends the file before it |
 | 116668-1166F0 | `ai/aiworld` (end) | class or vtable | `cAIWorld`'s functions (0x1166A0 here) lie on both sides and nowhere else | - |
 | 137098-1371E0 | `ai/boarderrender` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
@@ -399,6 +399,7 @@ only what GCC writes at the end of a file.
 | 270038-2702E0 | `_Unknown/tu_0026FE50` | it holds the type info, destructors and inline functions of the list operators that this file's own functions create (0x26FE50, 0x26FEB8, 0x26FF40, 0x26FF88), behind the static initialiser; the object compiled from this file writes those same operators | the copy of operator delete 0x2702A0 ends the file; cFE3DSound's constructor 0x2702E0 is an ordinary function |
 | 238DD0-2391C8 | `_Unknown/tu_00238AF0` | both hold functions of SphereTreeBufCache (initCache 0x238AF0; purgeCache 0x238DD0 and AllocBuf 0x238F50) one after the other, with nothing between that GCC writes at the end of a file | the copy of operator delete 0x239188 ends the file; an ordinary function follows at 0x2391C8 |
 | 186AB0-186BA8 | `_Unknown/tu_001864F8` | it holds only cVideoModule's and cGameModule's type info, cGameModule's destructor and a copy of operator delete, behind this file's static initialiser (0x186A00); the object compiled from this file writes both type infos there since cVideoModule's slot 3 is inline in the header (936c79f3) | the copy of operator delete 0x186B68 ends the file |
+| 114C00-115100 | `ai/aistate` | the name string of its first type info (cAI, 0x364928) follows cPreAI's (0x364920, used by 0x114B58 of the unit) directly, 66 strings without a repeat; it holds only what GCC writes behind a file's functions and static initialiser (0x114948) | type info 0x1150B0 ends the file; ordinary functions follow from 0x115100 |
 
 ## Small units kept
 
