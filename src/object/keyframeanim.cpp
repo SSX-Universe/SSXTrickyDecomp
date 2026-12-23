@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "math/eamath.h"
-#include "ai/aiworld.h"
+#include "object/objunknown346488.h"
 #include "bx/bxobjnode.h"
 #include "object/keyframeanim.h"
 #include "realmem.h"
