@@ -388,10 +388,11 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180A10__13cAIUnknown730);
 void cAIUnknown730::func_00180A10()
 {
     func_00180518();
-    tGameView* view = Views;
     for (int i = 0; i < Unknown294; i++) {
-        view[i].Unknown10->func_00173A98();
+        tGameView* view = &Views[i];
+        view->Unknown10->func_00173A98();
     }
+    tGameView* view = &Views[0];
     view->Unknown10->func_00175EB8(1);
     func_00174C48();
     if (Unknown40) {
@@ -415,10 +416,11 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180B58__FP13cAIUnknown730);
 void func_00180B58(cAIUnknown730* game)
 {
     game->func_00180518();
-    tGameView* view = game->Views;
     for (int i = 0; i < game->Unknown294; i++) {
-        view[i].Unknown10->func_00173A98();
+        tGameView* view = &game->Views[i];
+        view->Unknown10->func_00173A98();
     }
+    tGameView* view = &game->Views[0];
     view->Unknown10->func_00175EB8(1);
     func_00174C48();
     if (game->Unknown40) {
