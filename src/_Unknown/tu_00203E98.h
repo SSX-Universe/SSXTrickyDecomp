@@ -139,6 +139,10 @@ struct tUnknown205080Header {
 // A model of a rider (unnamed).
 class cUnknown205018 {
 public:
+    cUnknown205018(cAIUnknown79CTimer* first, cAIUnknown79CTimer* second)
+        : Unknown00(0), Unknown04(0), Header(0), IsScaled(0), Unknown40(first), Unknown44(second)
+    {
+    }
     ~cUnknown205018();
     void func_00205068();
     void func_00205080(const tUnknown205080Header* header, const void* data);

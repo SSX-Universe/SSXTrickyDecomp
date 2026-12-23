@@ -27,9 +27,7 @@ static inline void setFrameMatrix(t4Matrix& matrix, const t3Vector& position, co
     func_00250C10(angles.Vector.Y, &sinY, &cosY);
     func_00250C10(angles.Vector.Z, &sinZ, &cosZ);
     float sinXsinY = sinX * sinY;
-    float cosXsinY = cosX * sinY;
     float cosXsinZ = cosX * sinZ;
-    float sinXcosZ = sinX * cosZ;
     matrix.Rows[0].Vector.X = cosY * cosZ;
     matrix.Rows[0].Vector.Y = -cosY * sinZ;
     matrix.Rows[0].Vector.Z = sinY;
@@ -38,8 +36,8 @@ static inline void setFrameMatrix(t4Matrix& matrix, const t3Vector& position, co
     matrix.Rows[1].Vector.Y = cosX * cosZ - sinXsinY * sinZ;
     matrix.Rows[1].Vector.Z = -sinX * cosY;
     matrix.Rows[1].Vector.W = 0.0f;
-    matrix.Rows[2].Vector.X = sinX * sinZ - cosXsinY * cosZ;
-    matrix.Rows[2].Vector.Y = cosXsinZ * sinY + sinXcosZ;
+    matrix.Rows[2].Vector.X = sinX * sinZ - cosX * sinY * cosZ;
+    matrix.Rows[2].Vector.Y = cosXsinZ * sinY + sinX * cosZ;
     matrix.Rows[2].Vector.Z = cosX * cosY;
     matrix.Rows[2].Vector.W = 0.0f;
     matrix.Rows[3].Vector.X = position.Vector.X;
@@ -48,24 +46,28 @@ static inline void setFrameMatrix(t4Matrix& matrix, const t3Vector& position, co
     matrix.Rows[3].Vector.W = 1.0f;
 }
 
-t3Vector D_003D2958(1.0f, 0.9645f, 0.0f);
-t3Vector D_003D2968(1.0f, 0.4746f, 0.0f);
-t3Vector D_003D2978(1.0f, 0.0758f, 0.002f);
+// Descriptive name: poses a joint: its parent's matrix, then its own position and angles.
+static inline void poseJoint(t4Matrix& joint, const t4Matrix& parent, const t3Vector& position, const t3Vector& angles)
+{
+    joint = parent;
+    t4Matrix local;
+    setFrameMatrix(local, position, angles);
+    joint *= local;
+}
+
+static t3Vector D_003D2978 = t3Vector(1.0f, 0.0758f, 0.002f);
+static t3Vector D_003D2968 = t3Vector(1.0f, 0.4746f, 0.0f);
+static t3Vector D_003D2958 = t3Vector(1.0f, 0.9645f, 0.0f);
 t4Matrix D_00341FC0[50]; // the bones' matrices of the model that is drawn
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002057A0", func_002057A0__14cUnknown205018iP8t4Matrix);
 #ifdef SKIP_ASM
-// Poses the joints whose parent is the given one, from its matrix, and theirs in turn.
 void cUnknown205018::func_002057A0(int parent, t4Matrix* matrix)
 {
     for (int i = 0; i < Header->Unknown42; i++) {
         if (Unknown18[i].Unknown12 == parent) {
-            t4Matrix& joint = Unknown04[i];
-            joint = *matrix;
-            t4Matrix local;
-            setFrameMatrix(local, Unknown00->Unknown108[i], Unknown00->Unknown000[i]);
-            joint *= local;
+            poseJoint(Unknown04[i], *matrix, Unknown00->Unknown108[i], Unknown00->Unknown000[i]);
             func_002057A0(i, &Unknown04[i]);
         }
     }
@@ -84,22 +86,11 @@ t4Vector cUnknown205018::func_002059F8(int index, t4Matrix* matrices)
 
 INCLUDE_ASM("_Unknown/tu_002057A0", func_00205A78__14cUnknown205018P8t4MatrixPvT2);
 #ifdef SKIP_ASM
-// Poses the body, then the two arms or legs (joints 16 to 18 and 13 to 15) towards what they are given.
 void cUnknown205018::func_00205A78(t4Matrix* matrix, void* first, void* second)
 {
-    {
-        t4Matrix& joint = Unknown04[0];
-        joint = *matrix;
-        t4Matrix local;
-        setFrameMatrix(local, Unknown00->Unknown108[0], Unknown00->Unknown000[0]);
-        joint *= local;
-    }
+    poseJoint(Unknown04[0], *matrix, Unknown00->Unknown108[0], Unknown00->Unknown000[0]);
     for (int i = 1; i < 13; i++) {
-        t4Matrix& joint = Unknown04[i];
-        joint = Unknown04[Unknown18[i].Unknown12];
-        t4Matrix local;
-        setFrameMatrix(local, Unknown00->Unknown108[i], Unknown00->Unknown000[i]);
-        joint *= local;
+        poseJoint(Unknown04[i], Unknown04[Unknown18[i].Unknown12], Unknown00->Unknown108[i], Unknown00->Unknown000[i]);
     }
     func_00205E98(16, 17, 18, first, Unknown04);
     func_00205E98(13, 14, 15, second, Unknown04);
@@ -114,8 +105,7 @@ INCLUDE_ASM("_Unknown/tu_002057A0", func_00206818__14cUnknown205018PP14cUnknown2
 void cUnknown205018::func_00206818(cUnknown205018** parts)
 {
     for (int i = 0; i < Header->Unknown42; i++) {
-        t4Matrix& joint = Unknown04[i];
-        joint = parts[Unknown18[i].Unknown10]->Unknown04[Unknown18[i].Unknown12];
+        Unknown04[i] = parts[Unknown18[i].Unknown10]->Unknown04[Unknown18[i].Unknown12];
         t4Matrix local;
         setFrameMatrix(local, Unknown00->Unknown108[i], Unknown00->Unknown000[i]);
         Unknown04[i] *= local;
@@ -136,14 +126,16 @@ INCLUDE_ASM("_Unknown/tu_002057A0", func_00206AC0__10tCharModelPC20tUnknown20508
 // Loads a part in place of the one with the same part ID, or in the first free place.
 void tCharModel::func_00206AC0(const tUnknown205080Header* header, const void* data)
 {
-    int index = Unknown08[header->Unknown4A];
+    int id = header->Unknown4A;
+    int index = Unknown08[id];
     if (index < 0) {
-        index = 0;
-        while (index < NumParts && Parts[index].Header) {
-            index++;
+        for (index = 0; index < NumParts; index++) {
+            if (!Parts[index].Header) {
+                break;
+            }
         }
     }
-    Unknown08[header->Unknown4A] = index;
+    Unknown08[id] = index;
     Parts[index].func_00205080(header, data);
     func_00206C10();
 }
@@ -210,13 +202,7 @@ void tCharModel::func_00206D68(int numParts)
 {
     Parts = reinterpret_cast<cUnknown205018*>(Unknown58F4->func_00203F60(numParts * sizeof(cUnknown205018)));
     for (int i = 0; i < numParts; i++) {
-        cUnknown205018* part = &Parts[i];
-        part->Unknown00 = 0;
-        part->Unknown04 = 0;
-        part->Header = 0;
-        part->IsScaled = 0;
-        part->Unknown40 = Unknown58F4;
-        part->Unknown44 = Unknown58F8;
+        new (&Parts[i]) cUnknown205018(Unknown58F4, Unknown58F8);
     }
     NumParts = numParts;
     for (int i = 0; i < 17; i++) {
@@ -299,8 +285,8 @@ void func_002070E8(cAIUnknown79C* model)
             part->func_00205068();
         }
     }
-    model->Unknown3F14 = 0;
     model->Unknown20 = 0;
+    model->Unknown3F14 = 0;
     model->Second.func_00203FA0();
 }
 #endif
@@ -327,14 +313,14 @@ INCLUDE_ASM("_Unknown/tu_002057A0", func_00207C30__13cAIUnknown79Ci);
 void cAIUnknown79C::func_00207C30(int index)
 {
     int partOffsets[32];
-    memset(partOffsets, 0, sizeof(partOffsets));
     int offset = 0;
+    memset(partOffsets, 0, sizeof(partOffsets));
     tCharModel* model = Unknown3F18;
     for (int i = 0; i < model->NumParts; i++) {
         cUnknown205018* part = &model->Parts[i];
         partOffsets[part->Header->Unknown4A] = offset;
         for (int j = 0; j < part->Header->Unknown42; j++) {
-            D_00341FC0[offset + j] = Unknown3D80[offset + j] * part->Unknown08[j];
+            D_00341FC0[offset + j] = part->Unknown08[j] * Unknown3D80[offset + j];
         }
         offset += part->Header->Unknown42;
     }
@@ -367,15 +353,15 @@ void cAIUnknown79C::func_00208010(int index)
 {
     if (index == 0) {
         int partOffsets[32];
-        memset(partOffsets, 0, sizeof(partOffsets));
         int offset = 0;
+        memset(partOffsets, 0, sizeof(partOffsets));
         tCharModel* model = Unknown3F18;
         model->Unknown58F0 = 0;
         for (int i = 0; i < model->NumParts; i++) {
             cUnknown205018* part = &model->Parts[i];
             partOffsets[part->Header->Unknown4A] = offset;
             for (int j = 0; j < part->Header->Unknown42; j++) {
-                D_00341FC0[offset + j] = Unknown3D80[offset + j] * part->Unknown08[j];
+                D_00341FC0[offset + j] = part->Unknown08[j] * Unknown3D80[offset + j];
             }
             offset += part->Header->Unknown42;
         }
@@ -483,7 +469,7 @@ void cMdfArchive::func_00208488(const char* name, tCharModel* model)
         const tUnknown205080Header* header = reinterpret_cast<const tUnknown205080Header*>(&ModelHeaders[i]);
         if (func_002FD398(header->Name, name, 15) == 0) {
             model->func_00206AC0(header, Data + header->Unknown10);
-            break;
+            return;
         }
     }
 }

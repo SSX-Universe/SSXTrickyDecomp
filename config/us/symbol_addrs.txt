@@ -1276,6 +1276,7 @@ libc__strcat = 0x002FCD4C; //type:func
 libc__strcmp = 0x002FD008; //type:func
 libc__strcpy_newlib_ = 0x002FD14C; //type:func
 func_002FD260__FPCc = 0x002FD260; //type:func
+func_002FD398__FPCcT0i = 0x002FD398; //type:func
 func_002FD478__FPCcT0i = 0x002FD478; //type:func
 strncpy = 0x002FD630; //type:func
 strtol = 0x002FE9F0; //type:func

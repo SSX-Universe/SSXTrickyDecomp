@@ -99,7 +99,14 @@ struct tCharModel {
     void func_00206EA0(cAIUnknown4838* textures);
     void func_00206F10(cAIUnknown4838* textures);
     // Descriptive name: the part with an ID, 0 if the model has none.
-    cUnknown205018* getPart(int id) { return Unknown08[id] < 0 ? 0 : &Parts[Unknown08[id]]; }
+    cUnknown205018* getPart(int id)
+    {
+        int index = Unknown08[id];
+        if (index < 0) {
+            return 0;
+        }
+        return &Parts[index];
+    }
 
     /* 0x00 */ int NumParts;
     /* 0x04 */ cUnknown205018* Parts;
