@@ -412,6 +412,7 @@ public:
     void func_001600D0(cBxReplayFrame* frame);
     float func_0015FE70(int arg);
 
+    int func_0015FB08(int id);
     int func_0015FCF8(int id, int arg, int frames);
     int func_0015FDD0(int layer);
     float func_0015FEC8(int layer);

@@ -342,6 +342,16 @@ public:
     int func_00164CD8(int id, int value);
     int func_00164D70(int id, int value);
     int func_0016B1D0(int rider, int index);
+    const unsigned short* func_0016B330(int course);
+    const unsigned short* func_0016B3F8(int course);
+    const unsigned short* func_0016B4C0(int course);
+    const unsigned short* func_0016B588(int course);
+    int func_0016B650(int course);
+    float func_0016B6D8(int course);
+    float func_0016B7B0(int course);
+    int func_0016B860(int course);
+    int func_0016B8E0(int course);
+    void func_0016A998(int index);
     int func_0016B1F8(int rider, int index);
     int func_0016B220(int rider, int index);
     int func_0016B248(int rider, int index);
