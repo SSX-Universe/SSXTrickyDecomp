@@ -475,19 +475,19 @@ INCLUDE_ASM("fe/fe3dstates_title", func_0029B5D0__18cFE3DStateEventSelP9cListNod
 void cFE3DStateEventSel::func_0029B5D0(cListNode* widget)
 {
     switch (widget->ID) {
-    case 0:
+    case 1:
         func_002B0F68(Unknown4C, 0xCA4);
         break;
-    case 1:
+    case 2:
         func_002B0F68(Unknown4C, 0xCC7);
         break;
-    case 2:
+    case 3:
         func_002B0F68(Unknown4C, 0xCCB);
         break;
-    case 3:
+    case 4:
         func_002B0F68(Unknown4C, 0xCA5);
         break;
-    case 4:
+    case 0:
         func_002B0F68(Unknown4C, 0xCCC);
         break;
     }

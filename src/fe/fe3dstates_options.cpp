@@ -436,11 +436,11 @@ void cFE3DStateOptions::func_002763B0(const int* message)
             object->unknownSlot50(getMessageFloat(message));
             object->unknownSlot9(0x15);
             break;
-        case 5:
+        case 6:
             object->unknownSlot52(getMessageFloat(message));
             object->unknownSlot9(0x16);
             break;
-        case 6:
+        case 5:
             object->unknownSlot44(getMessageFloat(message));
             break;
         }
