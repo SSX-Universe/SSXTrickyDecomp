@@ -150,7 +150,56 @@ void cRaceHandler::OnGainState(cAI& ai)
 #endif
 
 
+void func_00115A80(cRaceHandler* handler, cAI& ai);
+void func_00234058(cBXAudio* audio);
+
 INCLUDE_ASM("ai/aistate", OnUpdate__12cRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+void cRaceHandler::OnUpdate(cAI& ai)
+{
+    for (int i = 0; i < ai.Unknown88; i++) {
+        ai.Boarders[i]->func_0011B1F8();
+    }
+    func_00115A80(this, ai);
+    func_00115100(ai);
+    if (D_0032B390.Roster.Unknown320 == 3 || D_0032B390.Roster.Unknown320 == 5) {
+        ai.Unknown08 -= 1.0f / 60.0f;
+        bool expired = ai.Unknown08 <= 0.0f;
+        bool racing = false;
+        if (expired) {
+            ai.Unknown08 = 0.0f;
+            for (int i = 0; i < ai.Unknown88; i++) {
+                bool finished = ai.Boarders[i]->Unknown418 >= 0;
+                if (!finished) {
+                    racing = true;
+                }
+                ai.Boarders[i]->func_0011DA40();
+            }
+        }
+        if (racing) {
+            func_00234058(D_00343050);
+        }
+    } else {
+        ai.Unknown08 += 1.0f / 60.0f;
+    }
+    if (!D_00337C58->Unknown730->LessonMan) {
+        int finished = 1;
+        if (ai.Unknown7C > 0) {
+            for (int i = 0; i < ai.Unknown7C && finished; i++) {
+                finished = ai.Unknown8C[i]->Unknown0->func_0011D998();
+            }
+        } else {
+            for (int i = 0; i < ai.Unknown88 && finished; i++) {
+                finished = ai.Boarders[i]->func_0011D998();
+            }
+        }
+        if (finished) {
+            D_00343050->func_0021D610(0, 0.65f);
+            ai.func_00111738(-1);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/aistate", func_00113A88__3cAI);
 #ifdef SKIP_ASM

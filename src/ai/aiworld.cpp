@@ -6,6 +6,29 @@ extern float D_003BC090[3];
 extern float D_003BC080[3];
 extern float D_003BC070[3];
 
+static inline int getMin(const int& a, const int& b)
+{
+    return a < b ? a : b;
+}
+
+static inline int getMax(const int& a, const int& b)
+{
+    return a < b ? b : a;
+}
+
+static inline int clamp(int value, int low, int high)
+{
+    return value < low ? low : (high < value ? high : value);
+}
+
+// The id of a cell of the grid, with its coordinates kept inside.
+static inline int getCellId(cAIUnknownRefMan& man, int x, int y)
+{
+    x = clamp(x, 0, man.Table->Unknown2C - 1);
+    y = clamp(y, 0, man.Table->Unknown30 - 1);
+    return y * man.Table->Unknown2C + x;
+}
+
 INCLUDE_ASM("ai/aiworld", update__8cAIWorld);
 
 INCLUDE_ASM("ai/aiworld", func_00115FE8__FP8cAIWorld);
@@ -36,6 +59,31 @@ void func_00115FE8(cAIWorld* world)
 
 
 INCLUDE_ASM("ai/aiworld", func_001160F8__8cAIWorldRC6t4vect);
+#ifdef SKIP_ASM
+void cAIWorld::func_001160F8(const t4vect& position)
+{
+    cAIUnknownRefTable* table = D_00346488.Table;
+    int x = static_cast<int>((position.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28);
+    int y = static_cast<int>((position.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28);
+    int maxX = 0;
+    int maxY = 0;
+    int minX = 0x7FFFFFFF;
+    int minY = 0x7FFFFFFF;
+    maxX = getMax(maxX, x);
+    maxY = getMax(maxY, y);
+    minX = getMin(x - 2, minX);
+    minY = getMin(y - 2, minY);
+    maxX = table->Unknown2C - 1 < maxX ? table->Unknown2C - 1 : maxX;
+    maxY = table->Unknown30 - 1 < maxY ? table->Unknown30 - 1 : maxY;
+    minX = minX > -1 ? minX : 0;
+    minY = minY > -1 ? minY : 0;
+    for (int i = minX; i <= maxX; i++) {
+        for (int j = minY; j <= maxY; j++) {
+            func_00116420(getCellId(D_00346488, i, j));
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/aiworld", func_001162C0__8cAIWorld);
 #ifdef SKIP_ASM

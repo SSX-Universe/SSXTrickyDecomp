@@ -13,6 +13,33 @@
 extern int D_00333098[][3][60];
 unsigned int func_0023D4D8();
 bool func_00196858(cAIPath* arg, float value);
+float func_00197250(cPath* path, const t4vect& position, t4vect* nearest, float* distance);
+float func_00197478(cPath* path, const t4vect& position, t4vect* nearest, float* distance, int* node);
+t4Vector func_001979F8(cPath* path, float distance, int arg);
+float func_002510F8(float value); // the arc tangent
+
+// The direction of a vector in the ground plane.
+static inline float getDirection(float x, float y)
+{
+    if (x == 0.0f) {
+        if (y == 0.0f) {
+            return y;
+        }
+        if (y >= 0.0f) {
+            return 1.5707964f;
+        }
+        return -1.5707964f;
+    }
+    float angle = func_002510F8(y / x);
+    if (x < 0.0f) {
+        if (y > 0.0f) {
+            angle += 3.1415927f;
+        } else {
+            angle -= 3.1415927f;
+        }
+    }
+    return angle;
+}
 void* func_00260CB8(cAIUnknownRefMan* man, unsigned short first, unsigned short second, unsigned short third);
 // Unnamed functions of the rider's controls and handlers: they write and read what they keep at the address
 // they are given to a replay frame.
@@ -292,13 +319,88 @@ void cBoarder::func_00118068(cEventPath* first, cAIPath* second)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_00118090);
+INCLUDE_ASM("ai/boarder", func_00118090__8cBoarder);
+#ifdef SKIP_ASM
+void cBoarder::func_00118090()
+{
+    Unknown340 = Unknown344;
+    Unknown344 = func_00197478(Unknown57A4, Unknown140, &Unknown350, &Unknown348, &Unknown390);
+    Unknown360 = func_001979F8(Unknown57A4, Unknown344 + 800.0f, 0);
+    if (Unknown418 < 0) {
+        if (Unknown348 > 500.0f && D_00337C58->Unknown730->Unknown1C->Tick % 60 == 0) {
+            func_00118830(0);
+        } else if (Unknown57A4->getLength() - 200.0f < Unknown344) {
+            func_00118830(1);
+        } else if (Unknown57A4->isForkInPath(Unknown340, Unknown344)) {
+            func_00118830(0);
+        }
+    }
+    Unknown370 = getDirection(Unknown360.Vector.X - Unknown350.Vector.X, Unknown360.Vector.Y - Unknown350.Vector.Y);
+}
+#endif
 
-INCLUDE_ASM("ai/boarder", func_00118298);
+INCLUDE_ASM("ai/boarder", func_00118298__8cBoarder);
+#ifdef SKIP_ASM
+void cBoarder::func_00118298()
+{
+    t4Vector nearest(0.0f, 0.0f, 0.0f, 1.0f);
+    float distance;
+    float along = func_00197478(Unknown57A0, Unknown140, &nearest, &distance, &Unknown3B0);
+    Unknown374 = Unknown57A0->Unknown38 - along;
+    if (Unknown114 > 0) {
+        cEventPath* path = D_00337FB8.func_00197EF0();
+        if (Unknown374 - Unknown378 > path->Unknown38 * 0.5f) {
+            Unknown378 = Unknown374;
+        }
+    }
+    tPathEventNode** events;
+    int count;
+    if (Unknown374 < Unknown378) {
+        count = Unknown57A0->getEventsInRange(Unknown378, Unknown374, &events, &Unknown388, 0);
+        Unknown378 = Unknown374;
+    } else {
+        count = Unknown57A0->getEventsInRange(Unknown378, Unknown378, &events, &Unknown388, 0);
+    }
+    if (Unknown418 < 0) {
+        cEventPath* previous = Unknown57A0;
+        if (distance > 500.0f && D_00337C58->Unknown730->Unknown1C->Tick % 60 == 0) {
+            func_00118610(0);
+        } else if (Unknown57A0->getLength() - 200.0f < along) {
+            func_00118610(1);
+        } else if (Unknown57A0->isForkInPath(Unknown378, Unknown374)) {
+            func_00118610(0);
+        }
+        if (Unknown57A0 != previous) {
+            Unknown388 = 0;
+            Unknown3C4 = -1;
+            along = func_00197478(Unknown57A0, Unknown140, &nearest, &distance, &Unknown3B0);
+            Unknown374 = Unknown57A0->Unknown38 - along;
+            if (Unknown374 < Unknown378) {
+                count += Unknown57A0->getEventsInRange(Unknown378, Unknown374, &events, &Unknown388, count);
+                Unknown378 = Unknown374;
+            }
+        }
+    }
+    int found = 0;
+    int i;
+    for (i = 0; i < count; i++) {
+        found |= 1 << events[i]->Type;
+        func_0011A348(events[i]);
+    }
+    for (i = 0; i < 32; i++) {
+        if (((~found & Unknown384) >> i) & 1) {
+            tPathEventNode event;
+            event.Type = i;
+            event.Arg = 0;
+            func_0011A348(&event);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/boarder", func_00118610);
+INCLUDE_ASM("ai/boarder", func_00118610__8cBoarderi);
 
-INCLUDE_ASM("ai/boarder", func_00118830);
+INCLUDE_ASM("ai/boarder", func_00118830__8cBoarderi);
 
 INCLUDE_ASM("ai/boarder", func_00118C08);
 
@@ -306,7 +408,7 @@ INCLUDE_ASM("ai/boarder", func_00118F10);
 
 INCLUDE_ASM("ai/boarder", func_00119218);
 
-INCLUDE_ASM("ai/boarder", func_00119220);
+INCLUDE_ASM("ai/boarder", func_00119220__8cBoarderfi);
 
 INCLUDE_ASM("ai/boarder", func_00119BE0__8cBoarderff);
 #ifdef SKIP_ASM
@@ -341,6 +443,43 @@ void cBoarder::func_00119C90(float first, float second, int third)
 #endif
 
 INCLUDE_ASM("ai/boarder", func_00119D30__8cBoarderffi);
+#ifdef SKIP_ASM
+void cBoarder::func_00119D30(float first, float second, int third)
+{
+    t4Vector position;
+    Unknown57A0 = D_00337FB8.func_001982D0(&position, first);
+    float best = 1e37f;
+    cAIPath* paths[6];
+    int count = D_00337FB8.func_00197F08(position, paths, 6);
+    t4Vector nearest;
+    float distance;
+    for (int i = 0; i < count; i++) {
+        float along = func_00197250(paths[i], position, &nearest, &distance);
+        if (distance < best) {
+            best = distance;
+            Unknown57A4 = paths[i];
+            Unknown348 = distance;
+            Unknown344 = along;
+            Unknown340 = along;
+            Unknown350 = nearest;
+            Unknown3A4 = -1;
+        }
+    }
+    Unknown360 = func_001979F8(Unknown57A4, Unknown344 + 800.0f, 0);
+    Unknown370 = getDirection(Unknown360.Vector.X - Unknown350.Vector.X, Unknown360.Vector.Y - Unknown350.Vector.Y);
+    Unknown3C4 = -1;
+    Unknown3A4 = -1;
+    Unknown374 = Unknown57A0->Unknown38 - func_00197478(Unknown57A0, Unknown350, &nearest, &distance, &Unknown3B0);
+    if (Unknown114 > 0) {
+        float length = D_00337FB8.func_00197EF0()->Unknown38;
+        float ahead = Unknown374 - Unknown378;
+        if (ahead < 0.0f || ahead > length * 0.5f) {
+            Unknown378 = Unknown374;
+        }
+    }
+    func_00119220(second, third);
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_0011A020__8cBoarderffi);
 #ifdef SKIP_ASM
@@ -356,7 +495,7 @@ void cBoarder::func_0011A020(float first, float second, int index)
 
 INCLUDE_ASM("ai/boarder", func_0011A098);
 
-INCLUDE_ASM("ai/boarder", func_0011A348__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011A348__8cBoarderP14tPathEventNode);
 
 INCLUDE_ASM("ai/boarder", func_0011A798__8cBoarderiii);
 #ifdef SKIP_ASM

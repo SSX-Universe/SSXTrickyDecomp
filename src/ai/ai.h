@@ -97,6 +97,7 @@ public:
 
 class cRaceHandler : public cAIStateHandler {
 public:
+    void func_00115100(cAI& ai);
     virtual void OnGainState(cAI& ai);
     virtual void OnLoseState(cAI& ai);
     virtual void OnUpdate(cAI& ai);
@@ -410,7 +411,7 @@ public:
     virtual void update();
     virtual void func_00116AB8();
     virtual void func_00122E50();
-    virtual void func_0011A348();
+    virtual void func_0011A348(tPathEventNode* event);
     virtual void func_0011A798(int arg1, int arg2, int arg3);
     virtual void func_0011A7A0();
     virtual float func_00122E20();
@@ -427,6 +428,7 @@ public:
     float func_00122D00(float from, float to, unsigned char amount);
     void func_00129628();
     void func_00126748();
+    void func_00126FC0();
     void func_0011A7B0();
     void func_0011A7D0(int flag);
     void func_0011F608(int arg);
@@ -501,6 +503,11 @@ public:
     void func_00116A18(int flag);
     void func_00119BE0(float first, float second);
     void func_00119C90(float first, float second, int third);
+    void func_00118090();
+    void func_00118298();
+    void func_00118610(int arg);
+    void func_00118830(int arg);
+    void func_00119220(float value, int arg);
     void func_00119D30(float first, float second, int third);
     void func_0011A020(float first, float second, int index);
     void func_0011B1F8();

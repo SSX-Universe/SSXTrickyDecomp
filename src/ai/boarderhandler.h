@@ -351,6 +351,8 @@ public:
 
 // 0x740 (control state 16). Size 0x80.
 class cSpinControl : public cSpinControlState, virtual public cBoarder {
+public:
+    void func_00102800();
 };
 
 // 0x7C0 (control state 17). Size 0x10.

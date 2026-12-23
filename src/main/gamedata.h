@@ -10,7 +10,8 @@ class tAIUnknownEntry {
 public:
     /* 0x00 */ char Unknown00[0x12];
     /* 0x12 */ unsigned char Unknown12;
-    /* 0x13 */ char Unknown13[8];
+    /* 0x13 */ char Unknown13[7];
+    /* 0x1A */ unsigned char Unknown1A;
     /* 0x1B */ unsigned char Unknown1B;
     /* 0x1C */ char Unknown1C;
     /* 0x1D */ unsigned char Unknown1D;

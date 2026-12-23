@@ -115,17 +115,24 @@ public:
     /* 0x320 */ char Unknown330[0x10];
     /* 0x330 */ float Unknown340;
     /* 0x334 */ float Unknown344;
-    /* 0x338 */ int Unknown348;
-    /* 0x33C */ char Unknown34C[0x14];
+    /* 0x338 */ float Unknown348; // how far Unknown140 is from the AI path
+    /* 0x33C */ char Unknown34C[4];
+    /* 0x340 */ t4vect Unknown350; // the nearest point on the AI path
     /* 0x350 */ t4vect Unknown360;
-    /* 0x360 */ float Unknown370; // an angle (func_00250C10 of the audio)
+    /* 0x360 */ float Unknown370; // the direction from Unknown350 to Unknown360
     /* 0x364 */ float Unknown374;
-    /* 0x368 */ char Unknown378[4];
+    /* 0x368 */ float Unknown378; // the lowest Unknown374 so far
     /* 0x36C */ float Unknown37C;
     /* 0x370 */ float Unknown380;
-    /* 0x374 */ char Unknown384[0x20];
+    /* 0x374 */ int Unknown384; // a mask of the event types the rider is in
+    /* 0x378 */ int Unknown388; // the mask cPath::getEventsInRange fills
+    /* 0x37C */ char Unknown38C[4];
+    /* 0x380 */ int Unknown390;
+    /* 0x384 */ char Unknown394[0x10];
     /* 0x394 */ int Unknown3A4;
-    /* 0x398 */ char Unknown3A8[0x1C];
+    /* 0x398 */ char Unknown3A8[8];
+    /* 0x3A0 */ int Unknown3B0;
+    /* 0x3A4 */ char Unknown3B4[0x10];
     /* 0x3B4 */ int Unknown3C4;
     /* 0x3B8 */ char Unknown3C8[0x50];
     /* 0x408 */ int Unknown418;
