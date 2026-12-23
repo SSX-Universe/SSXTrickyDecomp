@@ -431,7 +431,7 @@ static inline void invertRigid(t4Matrix& matrix)
     position.Vector.W = 0.0f;
     position = func_00178078(matrix, position);
     position.Vector.W = 1.0f;
-    matrix.Rows[3].Quad = position.Quad; // as t4Matrix::setOffset does
+    matrix.setOffset(position);
 }
 
 // Descriptive names: what func_00207198 sets in a skeleton and in a part. They take the array's elements by reference;
