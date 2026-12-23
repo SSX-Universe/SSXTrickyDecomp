@@ -104,6 +104,8 @@ public:
     /* 0x48 */ int Unknown48;
     /* 0x4C */ int Unknown4C;
 };
+int func_0026CEF8(tFE3DUnknown74* record);
+int CheatMatchHelper(const int* buttons, const int* code);
 
 // Two bytes of the module's table at 0x7C.
 struct tFE3DSceneEntry {
@@ -179,7 +181,11 @@ public:
     void func_00265BF8(int value);
     char func_00265C00(int index);
     // Inlined in cFE3DStateCharacterSelect::func_002759A0; the copy at 0x00265C10 comes from the .cpp.
-    void func_00265C10(int index, char value) { (index + Unknown7C)->Unknown0 = value; }
+    void func_00265C10(int index, char value)
+    {
+        tFE3DSceneEntry& entry = Unknown7C[index];
+        entry.Unknown0 = value;
+    }
     t4Vector* func_00265C50();
     void func_00265C58(const t4Vector& value);
     char func_00265C70();
