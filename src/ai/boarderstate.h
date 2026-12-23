@@ -1,6 +1,7 @@
 #ifndef AI_BOARDERSTATE_H
 #define AI_BOARDERSTATE_H
 
+#include "replay/recordheader.h"
 #include "math/matrix3.h"
 #include "main/gamedata.h"
 #include "math/vector.h"
@@ -59,8 +60,8 @@ struct tBoarderValue : t3vect {
 
 // The rider's second base (RTTI name "13cBoarderState", type-info function 0x123278), the object at 0x10 of the
 // rider (the state constructor 0x122F10 and the rider's own code reach its members as this+0x10+offset). Its
-// RTTI base is cReplayRecordHeader, whose members are listed here until that class is declared. 0x460 bytes:
-// the rider's own members start at 0x470. The members keep the names of their offset in the rider (the offset
+// RTTI base is cReplayRecordHeader (size 0x450 and marker 0xDEADBEF8 when written). 0x460 bytes: the rider's own
+// members start at 0x470. The members keep the names of their offset in the rider (the offset
 // comment is the one in the state), as the units that read them through a cBoarder do.
 // The rider's motion state (SSX 3's name for the type and its values; the numbers are those of cBoarderHandler's motion
 // classes). Retail moves loads of it above stores to int members, which our compiler only does for an enum.
@@ -74,12 +75,10 @@ enum eMotionState {
     MS_WipeoutRecover = 6, // descriptive name, from cWipeOutRecoverMotion
 };
 
-class cBoarderState {
+class cBoarderState : public cReplayRecordHeader {
 public:
     cBoarderState();
 
-    /* 0x000 */ int Unknown010; // the size of the state when written (0x450)
-    /* 0x004 */ int Unknown014; // 0xDEADBEF8 when written
     /* 0x008 */ float Unknown18; // the time the rider was reset
     /* 0x00C */ float Unknown1C;
     /* 0x010 */ int Unknown20;

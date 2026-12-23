@@ -29,25 +29,19 @@ struct tBoarderQuaternion {
 tBoarderQuaternion func_001230F0(const tBoarderQuaternion& a, const tBoarderQuaternion& b);
 t3Vector func_00123208(const t3vect& v, float scale);
 
-// The saved states start with the size and marker of cReplayRecordHeader (their RTTI base).
-class cAirMotionState {
+// The saved states. Each derives from cReplayRecordHeader (their type info).
+class cAirMotionState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ char Unknown08[0x18];
 };
 
-class cGroundMotionState {
+class cGroundMotionState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ int Unknown08;
 };
 
-class cRailSlideMotionState {
+class cRailSlideMotionState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ char Unknown08[8];
 };
 
@@ -59,100 +53,74 @@ struct tAIUnknownWipeOut {
     /* 0x30 */ float Unknown30;
 };
 
-class cWipeoutMotionState {
+class cWipeoutMotionState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ float Unknown08; // over 0.1 the slide sound is silent
     /* 0x0C */ char Unknown0C[0x14];
     /* 0x20 */ tAIUnknownWipeOut WipeOut;
 };
 
-class cWipeOutRecoverMotionState {
+class cWipeOutRecoverMotionState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ int Unknown08;
 };
 
-class cBumpControlState {
+class cBumpControlState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ char Unknown08[8];
 };
 
-class cCruiseControlState {
+class cCruiseControlState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ char Unknown08[0xC];
 };
 
-class cFinishLineControlState {
+class cFinishLineControlState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ char Unknown08[8];
 };
 
-class cResetWaitControlState {
+class cResetWaitControlState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ int Unknown08;
     /* 0x0C */ float Unknown0C;
     /* 0x10 */ float Unknown10;
     /* 0x14 */ int Unknown14;
 };
 
-class cLessonWaitControlState {
+class cLessonWaitControlState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ int Unknown08;
 };
 
-class cGateAnticipateControlState {
+class cGateAnticipateControlState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ char Unknown08[0xC];
 };
 
-class cLandNormalControlState {
+class cLandNormalControlState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ int Unknown08;
 };
 
-class cNaturalAirControlState {
+class cNaturalAirControlState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ int Unknown08;
 };
 
-class cPrewindControlState {
+class cPrewindControlState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ int Unknown08;
 };
 
-class cRailSlideControlState {
+class cRailSlideControlState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ int Unknown08;
     /* 0x0C */ char Unknown0C[8];
 };
 
-class cSpinControlState {
+class cSpinControlState : public cReplayRecordHeader {
 public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
     /* 0x08 */ char Unknown08[0x24];
     /* 0x2C */ float Unknown76C; // radians a second; its handler offset, as the rider has an Unknown2C
     /* 0x30 */ float Unknown770; // the same for the other axis

@@ -263,8 +263,8 @@ INCLUDE_ASM("ai/boarder", writeToReplayFrame__15cBoarderHandlerP14cBxReplayFrame
 void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
 {
     cBoarderState& state = *this;
-    state.Unknown010 = 0x450;
-    state.Unknown014 = 0xDEADBEF8;
+    state.StateSize = 0x450;
+    state.StateMarker = 0xDEADBEF8;
     data->write(reinterpret_cast<const char*>(&state), 0x450);
     int version[2];
     version[0] = 1;
