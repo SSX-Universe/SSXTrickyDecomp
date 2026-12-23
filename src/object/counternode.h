@@ -115,9 +115,9 @@ public:
     virtual void expire(const bool runscript);
     virtual void loseFocus();
     virtual void signal(int signal, float arg);
-    virtual void func_0013B758();
+    virtual void func_0013B758(const t4Vector& center, const t3Vector& value);
     virtual void func_0013B750();
-    virtual void func_0013B748();
+    virtual struct tAnimObjectBounds* func_0013B748(); // the bounds of an animated object; 0 here
     void func_0013AAF8(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     void func_0013ABF0();
     void setActiveNode(tInstanceRecord* inst);

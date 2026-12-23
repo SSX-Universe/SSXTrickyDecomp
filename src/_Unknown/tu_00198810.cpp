@@ -92,7 +92,7 @@ cAnimObjectNode::cAnimObjectNode(int bucket, cBxReplayFrame* data) : cController
     int hasBounds;
     data->read(reinterpret_cast<char*>(&hasBounds), sizeof(hasBounds));
     if (hasBounds) {
-        func_001999E8();
+        cAnimObjectNode::func_0013B760();
         data->read(reinterpret_cast<char*>(&Bounds->Center), sizeof(t4Vector));
         data->read(reinterpret_cast<char*>(&Bounds->UnknownC8), sizeof(t3Vector));
     }
@@ -272,8 +272,7 @@ void cAnimObjectNode::func_00199320(const t4Matrix* transform, int flag)
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     if (func_0013B7B0() || (model->Unknown10 & 2)) {
         graphics->func_001E9478(0, 2, 0.01f);
-        graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model), Instance->m_MaterialBlock,
-                              *transform, &Instance->Unknown40, matrices, 0);
+        graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &Instance->Unknown40, matrices, 0);
         graphics->func_001E9478(0, 2, 0.08f);
     } else {
         tLightMats lights;
@@ -288,8 +287,7 @@ void cAnimObjectNode::func_00199320(const t4Matrix* transform, int flag)
                       &colours[2]);
         func_001CE310(&lights, transform);
         graphics->func_001E9478(0, 2, 0.01f);
-        graphics->RenderModel(reinterpret_cast<const tInstanceRecord*>(model), Instance->m_MaterialBlock,
-                              *transform, &lights.Matrix0, matrices, 0);
+        graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &lights.Matrix0, matrices, 0);
         graphics->func_001E9478(0, 2, 0.08f);
     }
 }
@@ -346,11 +344,11 @@ void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_001999E8__15cAnimObjectNode);
+INCLUDE_ASM("_Unknown/tu_00198810", func_0013B760__15cAnimObjectNode);
 #ifdef SKIP_ASM
 // 98.8%, see doc/problematic_functions.md
 // Makes the bounds: a cube around the instance that holds it whichever way it is turned.
-void cAnimObjectNode::func_001999E8()
+void cAnimObjectNode::func_0013B760()
 {
     Bounds = new ("AnimOverlapInfo", 0x40000000) tAnimObjectBounds;
     t4Vector min = t4Vector(Instance->m_fvMin, 1.0f) - Instance->getPosition();
@@ -397,9 +395,9 @@ void cAnimObjectNode::func_00199CC8(const t4Vector& center, const t3Vector& valu
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00199D08__15cAnimObjectNode);
+INCLUDE_ASM("_Unknown/tu_00198810", func_0013B748__15cAnimObjectNode);
 #ifdef SKIP_ASM
-tAnimObjectBounds* cAnimObjectNode::func_00199D08()
+tAnimObjectBounds* cAnimObjectNode::func_0013B748()
 {
     return Bounds;
 }
@@ -634,7 +632,7 @@ cAnimTexFlipNode::cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimO
     tAnimTexFlipData* flipData = static_cast<tAnimTexFlipData*>(data);
     float step = flipData->FlipSpeed * (1.0f / 60.0f);
     float texture = flipData->StartTexture;
-    FlipTime = 0;
+    FlipTime = 0.0f;
     FlipStep = step;
     float first = FlipTime;
     if (texture < first) {
@@ -747,17 +745,17 @@ int cAnimObjectNode::func_0019ADE8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019ADF0__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
+INCLUDE_ASM("_Unknown/tu_00198810", func_0013B758__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
 #ifdef SKIP_ASM
-void cAnimObjectNode::func_0019ADF0(const t4Vector& center, const t3Vector& value)
+void cAnimObjectNode::func_0013B758(const t4Vector& center, const t3Vector& value)
 {
     func_00199CC8(center, value);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019ADF8__15cAnimObjectNode);
+INCLUDE_ASM("_Unknown/tu_00198810", func_0013B7B0__15cAnimObjectNode);
 #ifdef SKIP_ASM
-bool cAnimObjectNode::func_0019ADF8()
+int cAnimObjectNode::func_0013B7B0()
 {
     return Bounds != 0;
 }
@@ -772,7 +770,7 @@ INCLUDE_ASM("_Unknown/tu_00198810", func_0019AE90__FPv);
 // Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
 void func_0019AE90(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
     int inPool = 0;
     if (offset > 0) {
         inPool = offset < D_00345E48.Size;
@@ -790,7 +788,7 @@ INCLUDE_ASM("_Unknown/tu_00198810", func_0019AED0__FPv);
 // Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete[]).
 void func_0019AED0(void* block)
 {
-    int offset = (int)block - D_00345E48.Start;
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
     int inPool = 0;
     if (offset > 0) {
         inPool = offset < D_00345E48.Size;
