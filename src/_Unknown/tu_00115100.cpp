@@ -1,3 +1,220 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ssort.h"
+
+#include "ai/ai.h"
+#include "main/gamedata.h"
+#include "path/pathsys.h"
+#include "sound/bxaudio.h"
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00115100", func_00115100__12cRaceHandlerR3cAI);
+#ifdef SKIP_ASM
+// 99.5%, see doc/problematic_functions.md
+// Every sixth tick: sorts the riders into their places, then pairs each one with a rider to follow and sets the limits
+// of how far he may be behind and ahead of him.
+void cRaceHandler::func_00115100(cAI& ai)
+{
+    int order[6];
+    int keys[6];
+    if (ai.Tick % 6 != 0) {
+        return;
+    }
+    if (ai.Unknown88 < 2 || !ai.Unknown7C) {
+        return;
+    }
+    int mode = D_0032B390.Roster.Unknown320;
+    int i;
+    for (i = 0; i < ai.Unknown88; i++) {
+        const tAIUnknown5894& score = ai.Boarders[i]->Unknown5820.Unknown74;
+        order[i] = i;
+        switch (mode) {
+        case 0:
+            keys[i] = score.Unknown48 - score.Unknown4C;
+            break;
+        case 3:
+        case 5:
+            keys[i] = score.Unknown7C;
+            break;
+        case 6:
+            keys[i] = i;
+            break;
+        case 1:
+        case 2:
+        case 4:
+        case 7:
+        default: {
+            cBoarder* rider = ai.Boarders[i];
+            if (rider->Unknown418 >= 0) {
+                keys[i] = 0x7FFFFFFF - rider->Unknown418;
+            } else {
+                keys[i] = -static_cast<int>(rider->func_001170D0() + static_cast<float>(rider->Unknown110 * 20));
+            }
+            break;
+        }
+        }
+    }
+    SORT_shell(ai.Unknown88, keys, order);
+    for (i = 0; i < ai.Unknown88; i++) {
+        if (ai.Boarders[order[i]]->Unknown110 != i) {
+            cBoarder* behind = 0;
+            cBoarder* ahead = 0;
+            if (i > 0) {
+                ahead = ai.Boarders[order[i - 1]];
+            }
+            if (i < ai.Unknown88 - 1) {
+                behind = ai.Boarders[order[i + 1]];
+            }
+            D_00343050->ChangePosition(ai.Boarders[order[i]], behind, ahead, ai.Boarders[order[i]]->Unknown110, i);
+        }
+        ai.Boarders[order[i]]->Unknown110 = i;
+    }
+    float table0[6] = {-800.1697f, -1101.8032f, -1415.9347f, -1809.3298f, -3506.754f, -3911.98f};
+    float table1[6] = {6030.3633f, 5509.6865f, 5008.2197f, 5000.6826f, 4017.698f, 1508.1605f};
+    float table2[6] = {-1869.0436f, -2147.7544f, -2427.94f, -2937.5317f, -3560.3767f, -4086.2075f};
+    float table3[6] = {5014.8394f, 4519.0815f, 4034.013f, 4097.2847f, 3029.9338f, 2022.4232f};
+    switch (mode) {
+    case 0:
+        for (i = 0; i < ai.Unknown88; i++) {
+            ai.Boarders[i]->Unknown104 = -517.34393f;
+            ai.Boarders[i]->Unknown108 = 517.34393f;
+        }
+        ai.Boarders[order[0]]->Unknown100 = order[1];
+        for (i = 1; i < ai.Unknown88; i++) {
+            ai.Boarders[order[i]]->Unknown100 = order[i - 1];
+        }
+        break;
+    case 2:
+    case 4: {
+        int computers[6];
+        int players[4];
+        int numComputers = 0;
+        int numPlayers = 0;
+        for (i = 0; i < ai.Unknown88; i++) {
+            int index = order[i];
+            if (ai.Boarders[index]->Unknown41C == 0) {
+                computers[numComputers++] = index;
+            } else {
+                players[numPlayers++] = index;
+            }
+        }
+        int group = ai.Unknown88 / ai.Unknown7C;
+        int player = 0;
+        float length = D_00337FB8.func_00197EF0()->Unknown38;
+        if (length <= 0.0f) {
+            length = 1.0f;
+        }
+        float finish = 0.0f;
+        float gap = 0.0f;
+        float finishScale = 1.0f;
+        float gapScale = 1.0f;
+        switch (D_0032B390.Roster.Unknown31C) {
+        case 0:
+            finish = 140005.72f;
+            gap = 1532.3651f;
+            break;
+        case 1:
+            finish = 125085.09f;
+            gap = 907.67194f;
+            break;
+        case 2:
+            finish = 159083.5f;
+            gap = 421.18005f;
+            break;
+        case 3:
+            finish = 138040.55f;
+            gap = -504.2323f;
+            break;
+        case 4:
+            finish = 142028.88f;
+            gap = 503.4722f;
+            break;
+        case 5:
+            finish = 131061.625f;
+            gap = 46.695477f;
+            break;
+        case 6:
+        case 7:
+            finish = gap = 0.0f;
+            break;
+        case 8:
+            finish = 40011.445f;
+            gap = 0.0f;
+            break;
+        case 11:
+            finish = 160036.53f;
+            gap = 0.0f;
+            break;
+        }
+        for (i = 0; i < ai.Unknown80; i++) {
+            cBoarder* rider = ai.Boarders[computers[i]];
+            cBoarder* target = ai.Boarders[players[player]];
+            float slack = 0.0f;
+            rider->Unknown100 = players[player];
+            float done = (length - rider->Unknown378) / length;
+            rider->Unknown108 = length;
+            rider->Unknown104 = -length;
+            if (mode == 4) {
+                switch (static_cast<unsigned short>(D_0032B390.Roster.Unknown330)) {
+                case 0:
+                    finishScale = 1.0f;
+                    gapScale = 0.60011744f;
+                    break;
+                case 1:
+                    finishScale = 0.5f;
+                    gapScale = 0.39999962f;
+                    break;
+                case 2:
+                    finishScale = 0.0f;
+                    gapScale = 0.35052386f;
+                    break;
+                }
+            } else {
+                switch (D_0032B390.Roster.Unknown338) {
+                case 0:
+                    finishScale = 1.0f;
+                    gapScale = 0.600729f;
+                    break;
+                case 1:
+                    finishScale = 0.5f;
+                    gapScale = 0.4006506f;
+                    break;
+                case 2:
+                    finishScale = 0.0f;
+                    gapScale = 0.3501341f;
+                    break;
+                }
+            }
+            if (target->Unknown110 > rider->Unknown110) {
+                float limit = mode == 2 ? table1[computers[i]] : table3[computers[i]];
+                if (limit < 0.0f) {
+                    limit = length;
+                } else {
+                    limit += gapScale * gap;
+                }
+                rider->Unknown108 = limit + (target->Unknown378 < finish ? target->Unknown378 * (1.0f - finishScale) : slack * done);
+            } else if (target->Unknown378 < finish) {
+                rider->Unknown104 = -length;
+            } else {
+                float limit = mode == 2 ? table0[computers[i]] : table2[computers[i]];
+                if (limit > 0.0f) {
+                    limit = -length;
+                } else {
+                    limit += gapScale * gap;
+                }
+                rider->Unknown104 = limit - slack * done;
+            }
+            if ((i + 1) % group == 0) {
+                player++;
+            }
+        }
+        break;
+    }
+    default:
+        for (i = 0; i < ai.Unknown88; i++) {
+            ai.Boarders[i]->Unknown100 = -1;
+        }
+        break;
+    }
+}
+#endif
