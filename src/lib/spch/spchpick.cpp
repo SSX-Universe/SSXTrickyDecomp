@@ -345,13 +345,16 @@ int iSPCH_RepeatEvent(UnkEventRec* rec, int channel)
 
 INCLUDE_ASM("lib/spch/spchpick", func_002BCF90);
 #ifdef SKIP_ASM
-// 68.3%, see doc/problematic_functions.md
 int func_002BCF90(VoxSentence* r, int kind)
 {
-    unsigned int mode = r->b3 & 3;
-
+    int mode = r->b3 & 3;
     int result = 0;
-    if ((mode == 1 && kind == 2) || (mode == 2 && kind != 2) || mode == 0) {
+
+    if (mode == 1 && kind == 2) {
+        result = 1;
+    } else if (mode == 2 && kind != 2) {
+        result = 1;
+    } else if (mode == 0) {
         result = 1;
     }
     return result;
@@ -382,7 +385,7 @@ int func_002BCFD8(int index, int column)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceGetChoices);
 #ifdef SKIP_ASM
-// 70.3%, see doc/problematic_functions.md
+// 84.6%, see doc/problematic_functions.md
 // Lists the candidate samples of every phrase of a sentence; 1 when each phrase has some.
 int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* sentence, int* values, int settings,
                              int missed, int mode)
@@ -390,26 +393,28 @@ int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* sentence, int* va
     int result = 1;
     int n = sentence->b3 >> 2;
 
-    if (n > 12 || !func_002BCF90(sentence, mode) || !iSPCH_TestRuleBits(settings, missed, &sentence->rule)) {
+    if (n > 12) {
+        result = 0;
+    } else if (!func_002BCF90(sentence, mode)) {
+        result = 0;
+    } else if (!iSPCH_TestRuleBits(settings, missed, &sentence->rule)) {
         result = 0;
     } else {
         q->b60 = n;
         for (int i = 0; i < n; i++) {
             PhrasePickInfo* pick = &q->entries[i];
-            VoxPhrase* phrase;
-            int count;
 
             pick->start = q->used;
-            phrase = reinterpret_cast<VoxPhrase*>(reinterpret_cast<char*>(sentence) + sentence->hdr[i] * 4);
+            VoxPhrase* phrase = reinterpret_cast<VoxPhrase*>(reinterpret_cast<char*>(sentence) + sentence->hdr[i] * 4);
             if (!iSPCH_GetPhraseBank(&phrase->key, reinterpret_cast<unsigned int*>(values),
                                      reinterpret_cast<UnkSlotRef*>(pick))) {
                 result = 0;
                 break;
             }
-            count = iSPCH_ChooseSamples(q, pick, phrase, values);
+            int count = iSPCH_ChooseSamples(q, pick, phrase, values);
             if (count == 0) {
                 result = 0;
-                break;
+                return result;
             }
             pick->count = count;
         }
@@ -523,6 +528,7 @@ int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInf
 
         if (phrase->ids[i] == 0xFE) {
             bound = 1;
+            // One variable for the index and the sample it finds, as retail's register use suggests; two give 99.3%.
             int picked = pick->sel = pick->start + func_002BE908(pick->count, pick->id);
             picked = q->buf[picked];
             int parm = func_002BCFD8(pick->id, i);
@@ -572,7 +578,7 @@ int iSPCH_PickPhraseSample(SentencePickInfo* q, VoxPhrase* phrase, PhrasePickInf
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceMakeChoice);
 #ifdef SKIP_ASM
-// 84.4%, see doc/problematic_functions.md
+// 97.1%, see doc/problematic_functions.md
 int iSPCH_SentenceMakeChoice(SentencePickInfo* q, VoxSentence* sentence, int mode, int limit)
 {
     int result;
@@ -586,12 +592,15 @@ int iSPCH_SentenceMakeChoice(SentencePickInfo* q, VoxSentence* sentence, int mod
 
         result = 1;
         for (int i = 0; i < n; i++) {
-            if (q->entries[i].count == 0 ||
-                !iSPCH_PickPhraseSample(
+            if (q->entries[i].count == 0) {
+                result = 0;
+                return result;
+            }
+            if (!iSPCH_PickPhraseSample(
                     q, reinterpret_cast<VoxPhrase*>(reinterpret_cast<char*>(sentence) + sentence->hdr[i] * 4),
                     &q->entries[i])) {
                 result = 0;
-                break;
+                return result;
             }
         }
     }
@@ -821,7 +830,7 @@ int func_002BDDF0(unsigned int word, unsigned int v, int j)
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 #ifdef SKIP_ASM
-// 94.9%, see doc/problematic_functions.md
+// 92.3%, see doc/problematic_functions.md
 int iSPCH_ChooseSentence(int* data)
 {
     unsigned char order[100];
@@ -867,8 +876,6 @@ int iSPCH_ChooseSentence(int* data)
             }
             result = 0;
             if (i < n) {
-                unsigned short* offsets = rec->index;
-
                 while (true) {
                     int index = order[i];
                     int fits = 1;
@@ -877,7 +884,7 @@ int iSPCH_ChooseSentence(int* data)
                     if (index < 0 || index >= n) {
                         return result;
                     }
-                    sentence = reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + offsets[index] * 4);
+                    sentence = reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[index] * 4);
                     if (hasContext && reinterpret_cast<unsigned short*>(contextData(rec) + 4)[index] != mask) {
                         fits = 0;
                     }

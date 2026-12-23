@@ -99,7 +99,6 @@ void iSPCH_RuleSet(EventKey* key, UnkEventRec* rec, int which, int* args)
 
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_GetRuleSettings);
 #ifdef SKIP_ASM
-// 96.9%, see doc/problematic_functions.md
 // Asks the game for each rule of an event; returns the bits that are set and stores the unanswered ones in missed.
 int iSPCH_GetRuleSettings(EventKey* key, UnkEventRec* rec, int* args, unsigned char* missed)
 {
@@ -137,7 +136,9 @@ int iSPCH_GetRuleSettings(EventKey* key, UnkEventRec* rec, int* args, unsigned c
             unsigned char bit = 1 << (7 - i);
             int id = rule.a;
             if (rule.c == 4) {
-                got = args[ruleParm] != 0 ? bit : 0;
+                if (args[ruleParm] != 0) {
+                    got = bit;
+                }
             } else {
                 int answer;
 

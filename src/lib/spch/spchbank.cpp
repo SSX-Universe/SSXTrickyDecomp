@@ -166,14 +166,13 @@ void iSPCHBank_AddToQueue(VOXBANKHDR* slot, int value)
 
 INCLUDE_ASM("lib/spch/spchbank", iSPCHBank_GetSampleTimeInQueue);
 #ifdef SKIP_ASM
-// 93.3%, see doc/problematic_functions.md
+// 96.6%, see doc/problematic_functions.md
 int iSPCHBank_GetSampleTimeInQueue(VOXBANKHDR* slot, int value)
 {
     int count = slot->count;
     int result = 0;
     int skip;
     int idx;
-    int i;
     unsigned char* data;
     unsigned char* ring;
 
@@ -184,21 +183,17 @@ int iSPCHBank_GetSampleTimeInQueue(VOXBANKHDR* slot, int value)
             skip = (slot->width + 7) / 8 + 1;
         }
         ring = data + skip;
-        i = 0;
-        idx = ring[0];
-        idx--;
-        ring++;
-        do {
+        idx = *ring++;
+        for (int i = 0; i < count; i++) {
+            idx--;
             if (idx < 0) {
                 idx = count - 1;
             }
             if (ring[idx] == value) {
                 result = i + 1;
-                break;
+                return result;
             }
-            i++;
-            idx--;
-        } while (i < count);
+        }
     }
     return result;
 }
@@ -235,14 +230,15 @@ void iSPCH_SetCycleBits(VOXBANKHDR* bank)
 
 INCLUDE_ASM("lib/spch/spchbank", SPCH_AddBank);
 #ifdef SKIP_ASM
-// 88.4%, see doc/problematic_functions.md
+// 94.9%, see doc/problematic_functions.md
 // Takes a loaded bank, unless its repeat queue has already been used (its position isn't 0 or an entry isn't 0xFF).
 int SPCH_AddBank(void* header)
 {
-    VOXBANKHDR* bank = static_cast<VOXBANKHDR*>(header);
     int result = -1;
 
     if (D_00348DCC != 0) {
+        VOXBANKHDR* bank = static_cast<VOXBANKHDR*>(header);
+
         if (bank->count != 0) {
             unsigned char* data = slotData(bank);
             int skip = 0;

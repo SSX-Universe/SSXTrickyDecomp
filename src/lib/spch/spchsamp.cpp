@@ -22,11 +22,10 @@ void iSPCH_InitSampleRequest(SampleRequest* obj)
 
 INCLUDE_ASM("lib/spch/spchsamp", iSPCH_GetSampleSizeData);
 #ifdef SKIP_ASM
-// 94.9%, see doc/problematic_functions.md
 int iSPCH_GetSampleSizeData(VOXBANKHDR* bank, int index, SampleRequest* out)
 {
-    int done = 0;
     int result = 0;
+    int done = 0;
     int end = 0;
 
     iSPCH_InitSampleRequest(out);
@@ -34,11 +33,10 @@ int iSPCH_GetSampleSizeData(VOXBANKHDR* bank, int index, SampleRequest* out)
         unsigned char* rec = bank->rows;
         int n = bank->flags & 0xF;
         int stride = n + 2;
-        int i;
 
         out->count = n;
         rec += index * stride;
-        for (i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             out->ids[i] = rec[i + 2];
         }
         if (rec[0] & 0x80) {
@@ -47,14 +45,13 @@ int iSPCH_GetSampleSizeData(VOXBANKHDR* bank, int index, SampleRequest* out)
             rec += index * stride;
         }
         unsigned char* next = rec + stride;
-        i = index + 1;
+        int i = index + 1;
         int scale = (bank->scale + 1) << 8;
         int start = (rec[0] << 8) + rec[1];
         start *= scale;
         out->start = start;
-        int count = bank->width;
         while (done == 0) {
-            if (i >= count) {
+            if (i >= bank->width) {
                 done = 1;
                 end = bank->end * scale;
             } else if (next[0] & 0x80) {

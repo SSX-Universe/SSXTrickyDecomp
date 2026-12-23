@@ -623,11 +623,11 @@ void func_002BC5D8(void)
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_Choose);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
+// 99.5%, see doc/problematic_functions.md
 int SPCH_Choose(int slot)
 {
-    int result = 0;
     int done = 0;
+    int result = 0;
 
     if (D_00348E48.counts[slot] != 0) {
         int event;
