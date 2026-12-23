@@ -462,6 +462,7 @@ void cHUDOverlay::func_001A1EB0()
 
 INCLUDE_ASM("ui/hudoverlay", func_001A88F8__11cHUDOverlay);
 #ifdef SKIP_ASM
+// 99.55%, see doc/problematic_functions.md
 void cHUDOverlay::func_001A88F8()
 {
     func_001A1EB0();
@@ -602,20 +603,19 @@ void cHUDOverlay::func_001A88F8()
                 rider->Unknown0A4 = true;
             }
             if (D_0032B390.getRoster()->getMode() == 3 || D_0032B390.getRoster()->getMode() == 5) {
-                const tAIUnknown5894& run = boarder->Unknown5820.Unknown74;
                 if (rider->Unknown098 > 0.0f) {
                     rider->Unknown098 += 1.0f / 120.0f;
                     if (rider->Unknown098 > 1.0f) {
                         rider->Unknown098 = 0.0f;
                     }
                 } else {
-                    if (run.Unknown7C >= Unknown0F8[0] && rider->Unknown094 == 2) {
+                    if (boarder->Unknown5820.Unknown74.Unknown7C >= Unknown0F8[0] && rider->Unknown094 == 2) {
                         rider->Unknown094 = 3;
                         rider->Unknown098 += 1.0f / 120.0f;
-                    } else if (run.Unknown7C >= Unknown0F8[1] && rider->Unknown094 == 1) {
+                    } else if (boarder->Unknown5820.Unknown74.Unknown7C >= Unknown0F8[1] && rider->Unknown094 == 1) {
                         rider->Unknown094 = 2;
                         rider->Unknown098 += 1.0f / 120.0f;
-                    } else if (run.Unknown7C >= Unknown0F8[2] && rider->Unknown094 == 0) {
+                    } else if (boarder->Unknown5820.Unknown74.Unknown7C >= Unknown0F8[2] && rider->Unknown094 == 0) {
                         rider->Unknown094 = 1;
                         rider->Unknown098 += 1.0f / 120.0f;
                     }
@@ -687,7 +687,7 @@ INCLUDE_ASM("ui/hudoverlay", func_001A2C40__11cHUDOverlayiffff);
 void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, float height)
 {
     int layout = D_003381E4;
-    cBoarder* boarder = (&D_00337C58->Unknown730->Views[index])->Unknown14;
+    cBoarder* boarder = D_00337C58->Unknown730->Views[index].Unknown14;
     tHUDRider* rider = &Riders[index];
     float alpha;
     if (D_00337C58->Unknown730->Unknown38->func_001A77A8() || boarder->Unknown418 >= 0) {
@@ -1223,7 +1223,7 @@ INCLUDE_ASM("ui/hudoverlay", func_001A4F70__11cHUDOverlayiffff);
 #ifdef SKIP_ASM
 void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, float height)
 {
-    cBoarder* boarder = (&D_00337C58->Unknown730->Views[index])->Unknown14;
+    cBoarder* boarder = D_00337C58->Unknown730->Views[index].Unknown14;
     cFont* font = getFont();
     float lineHeight = font->MaxCharHeight;
     int layout = D_003381E4;
