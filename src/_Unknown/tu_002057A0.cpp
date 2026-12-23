@@ -550,7 +550,12 @@ void cAIUnknown79C::func_00207B58(int count)
 
 INCLUDE_ASM("_Unknown/tu_002057A0", func_00207C30__13cAIUnknown79Ci);
 #ifdef SKIP_ASM
-// 97.7%, see doc/problematic_functions.md
+// Descriptive name: a part by its number, by reference; retail keeps the pointer to its header twice in the callers.
+static inline cUnknown205018& getPartAt(tCharModel* model, int index)
+{
+    return model->Parts[index];
+}
+
 void cAIUnknown79C::func_00207C30(int index)
 {
     int partOffsets[32];
@@ -558,15 +563,16 @@ void cAIUnknown79C::func_00207C30(int index)
     memset(partOffsets, 0, sizeof(partOffsets));
     tCharModel* model = Unknown3F18;
     for (int i = 0; i < model->NumParts; i++) {
-        cUnknown205018* part = &model->Parts[i];
-        partOffsets[part->Header->mPartId] = offset;
-        for (int j = 0; j < part->Header->mNumBones; j++) {
-            D_00341FC0[offset + j] = part->Unknown08[j] * getBoneMatrices()[offset + j];
+        cUnknown205018& part = getPartAt(model, i);
+        partOffsets[part.Header->mPartId] = offset;
+        for (int j = 0; j < part.Header->mNumBones; j++) {
+            D_00341FC0[offset + j] = part.Unknown08[j] * getBoneMatrices()[offset + j];
         }
-        offset += part->Header->mNumBones;
+        offset += part.Header->mNumBones;
     }
-    D_00337C58->Unknown724->GenerateBlendedMatrices(D_00341FC0, partOffsets, Unknown3F18[index].BlendedMatrices,
-                                                    Unknown3F18[index].NumBlendedMatrices, 0);
+    model = &Unknown3F18[index];
+    D_00337C58->Unknown724->GenerateBlendedMatrices(D_00341FC0, partOffsets, model->BlendedMatrices,
+                                                    model->NumBlendedMatrices, 0);
     D_00337C58->Unknown724->func_001DF478(&Unknown3F18[index], Unknown3D80);
 }
 #endif
@@ -608,7 +614,6 @@ void cAIUnknown79C::func_00207F18(cPlayerShadow* shadow, const tARGB& colour, co
 
 INCLUDE_ASM("_Unknown/tu_002057A0", func_00208010__13cAIUnknown79Ci);
 #ifdef SKIP_ASM
-// 97.7%, see doc/problematic_functions.md
 void cAIUnknown79C::func_00208010(int index)
 {
     if (index == 0) {
@@ -618,12 +623,12 @@ void cAIUnknown79C::func_00208010(int index)
         tCharModel* model = Unknown3F18;
         model->Unknown58F0 = 0;
         for (int i = 0; i < model->NumParts; i++) {
-            cUnknown205018* part = &model->Parts[i];
-            partOffsets[part->Header->mPartId] = offset;
-            for (int j = 0; j < part->Header->mNumBones; j++) {
-                D_00341FC0[offset + j] = part->Unknown08[j] * getBoneMatrices()[offset + j];
+            cUnknown205018& part = getPartAt(model, i);
+            partOffsets[part.Header->mPartId] = offset;
+            for (int j = 0; j < part.Header->mNumBones; j++) {
+                D_00341FC0[offset + j] = part.Unknown08[j] * getBoneMatrices()[offset + j];
             }
-            offset += part->Header->mNumBones;
+            offset += part.Header->mNumBones;
         }
         D_00337C58->Unknown724->GenerateBlendedMatrices(D_00341FC0, partOffsets, model->BlendedMatrices,
                                                         model->NumBlendedMatrices, 0);
