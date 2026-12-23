@@ -1,9 +1,16 @@
 #include "common.h"
+#include "main/loadmodules.h"
 #include "ai/ai.h"
 #include "math/quat.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #endif
+
+// Keeps a value within two limits (SSX 3's name).
+static inline float bracket(float low, float value, float high)
+{
+    return value < low ? low : high < value ? high : value;
+}
 
 void func_00106DC0(cBoarder* rider); // empty (_Unknown/unk_00106DC0)
 t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
@@ -25,6 +32,50 @@ void cBoarder::func_00128470()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_001284E0__8cBoarderf);
+#ifdef SKIP_ASM
+// Makes the rider jump, by how long the crouch lasted (SSX 3's cRider::applyJumpPop).
+// 98.1%, see doc/problematic_functions.md
+void cBoarder::func_001284E0(float minimum)
+{
+    float strength = static_cast<unsigned char>(Unknown464->Unknown13[4]) * 0.78700274f * 0.003921569f + 0.09851468f;
+    float held = Unknown1C8 - Unknown208.Vector.X;
+    float pop = held < 0.0f ? 0.0f : held;
+    float speed = ~Unknown150;
+    pop *= pop * strength;
+    if (speed < 993.4801f) {
+        pop *= speed * 0.88093346f + 24.678448f;
+    } else {
+        pop *= 899.86835f;
+    }
+    if (pop < minimum) {
+        pop = minimum;
+    }
+    bool isPipe = false;
+    if (Unknown424 == 3) {
+        Unknown150 += Unknown1A0 * pop;
+    } else {
+        float cosMin = func_00250E98(0.87266463f);
+        float cosMax = func_00250E98(1.2217305f);
+        float steep = (Unknown2A0.Vector.Z - cosMin) * (1.0f / (cosMax - cosMin));
+        if (Unknown320.Vector.Z < 0.0f || steep < 0.0f || Unknown150.Vector.Z < 0.0f) {
+            t4Vector normal = !(Unknown2A0 + static_cast<const t4Vector&>(Unknown320) * 0.2f);
+            Unknown150 += normal * pop;
+        } else {
+            t4Vector across = !t4Vector(Unknown2A0.Vector.X, Unknown2A0.Vector.Y, 0.0f, 0.0f);
+            t4Vector slip = !(static_cast<const t4Vector&>(Unknown320) - (static_cast<const t4Vector&>(Unknown320) * across) * across);
+            float sinMin = func_00250D60(0.0f);
+            float sinMax = func_00250D60(0.34906584f);
+            float blend = steep * (slip.Vector.Z - sinMin) * (1.0f / (sinMax - sinMin));
+            blend = bracket(0.0f, blend, 0.9f);
+            isPipe = true;
+            float rest = 1.0f - blend;
+            t4Vector normal = !(rest * Unknown2A0 + blend * slip);
+            Unknown150 = (rest * Unknown150 + (blend * speed) * slip) * 0.5f + normal * pop;
+        }
+    }
+    func_0011B018(Unknown5820.func_00156618(Unknown1B4 != Unknown464->Unknown40, Unknown1DC, isPipe, 0));
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_00128A18__FRC8t4VectorT0);
 #ifdef SKIP_ASM
@@ -68,6 +119,19 @@ void cBoarder::func_00128E90(const t4Vector& axis, float angle)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_00129008__8cBoarder);
+#ifdef SKIP_ASM
+// SSX 3's cRider::updateOrientationImplicit: makes the axes of the rotation.
+// 99.2%, see doc/problematic_functions.md
+void cBoarder::func_00129008()
+{
+    reinterpret_cast<tquat&>(Unknown170).normalize();
+    const tquat& rotation = reinterpret_cast<const tquat&>(Unknown170);
+    Unknown190 = rotation.xform(t4Vector(1.0f, 0.0f, 0.0f, 0.0f));
+    Unknown180 = rotation.xform(t4Vector(0.0f, 1.0f, 0.0f, 0.0f));
+    Unknown1A0 = rotation.xform(t4Vector(0.0f, 0.0f, 1.0f, 0.0f));
+    Unknown1B0 = EA::Math::fATan2(Unknown180.Vector.Y, Unknown180.Vector.X);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_00129500__8cBoarder);
 #ifdef SKIP_ASM

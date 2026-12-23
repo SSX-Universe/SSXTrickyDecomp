@@ -32,6 +32,7 @@ INCLUDE_ASM("_Unknown/tu_00127298", func_001272E8__8cBoarderbi);
 INCLUDE_ASM("_Unknown/tu_00127298", func_00127918__8cBoarderff);
 #ifdef SKIP_ASM
 // Plays the animation that fits the direction (x, y).
+// 98.4%, see doc/problematic_functions.md
 void cBoarder::func_00127918(float x, float y)
 {
     if (x == 0.0f && y == 0.0f) {

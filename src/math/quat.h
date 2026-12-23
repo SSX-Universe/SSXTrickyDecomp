@@ -61,11 +61,13 @@ inline tquat multiply(const tquat& a, const tquat& b)
 // The five below are tquat's, with SSX 3's names.
 inline void tquat::normalize()
 {
-    float square = W * W + V.Vector.X * V.Vector.X + V.Vector.Y * V.Vector.Y + V.Vector.Z * V.Vector.Z;
-    if (square != 0.0f) {
-        float scale = 1.0f / square;
+    float length = EA::Math::fSqrt(V.Vector.X * V.Vector.X + V.Vector.Y * V.Vector.Y + V.Vector.Z * V.Vector.Z + W * W);
+    if (length != 0.0f) {
+        float scale = 1.0f / length;
         W *= scale;
-        V *= scale;
+        V.Vector.X *= scale;
+        V.Vector.Y *= scale;
+        V.Vector.Z *= scale;
     } else {
         W = 1.0f;
     }
@@ -79,9 +81,10 @@ inline void tquat::prerotate(const t4Vector& axis, float angle)
 }
 inline t4Vector tquat::xform(const t4Vector& v) const
 {
+    const t3Vector& axis = V;
     const t3Vector& p = reinterpret_cast<const t3Vector&>(v);
-    t3Vector cross = V % p;
-    t3Vector cross2 = V % cross;
+    t3Vector cross = axis % p;
+    t3Vector cross2 = axis % cross;
     return t4Vector(p + func_00102F80(cross, W + W) + func_00102F80(cross2, 2.0f), 0.0f);
 }
 inline tquat tquat::invert() const
