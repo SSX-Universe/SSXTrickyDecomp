@@ -76,6 +76,10 @@ LIBRARY_UNKNOWN_UNITS = {
     "_Unknown/unk_002FB528",
 }
 COMMON_CXXFLAGS = "-fno-exceptions -fno-rtti"
+# Retail's game code was built with RTTI: its vtables point at the type-info functions the compiler writes. Only the
+# decompiled code (the -DSKIP_ASM objects) turns it on, so that the matching build, which still takes those functions
+# from asm, gets no second copy of them. EA's library groups have no type info.
+RTTI_CXXFLAGS = "-frtti"
 
 # How the decompiled code (the -DSKIP_ASM objects) of EA's libraries is built, by unit path: the first group with a
 # prefix of the unit's path wins. compiler "sn" is SN Systems' ee-gcc 2.95.3 (Wine), "ee" the game's own. The flags
@@ -182,7 +186,9 @@ def current_build(entry: LinkerEntry, language: str) -> dict:
     unit = str(Path(entry.src_paths[0]).with_suffix("")).removeprefix("src/")
     group = next((g for g in LIBRARY_GROUPS if unit.startswith(g["units"])), None)
     if group is None:
-        return {"task": f"{language}_ee_as", "extra_flags": unit_cflags(entry, "-DSKIP_ASM")}
+        library = unit.startswith(LIBRARY_PREFIXES) or unit in LIBRARY_UNKNOWN_UNITS
+        rtti = f"{RTTI_CXXFLAGS} " if language == "cpp" and not library else ""
+        return {"task": f"{language}_ee_as", "extra_flags": unit_cflags(entry, f"{rtti}-DSKIP_ASM")}
     variables = {} if group["loop_padding"] else {"hazardflags": "--no-loop-padding"}
     if "asflags" in group:
         variables["asflags"] = group["asflags"]

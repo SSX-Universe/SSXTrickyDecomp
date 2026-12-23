@@ -317,13 +317,15 @@ steer code generation, empty or fake `__asm__`, invented symbol names, `extern "
 
 ## Compiler flags
 
-Game code is built with `-O2 -G0 -fomit-frame-pointer -fno-exceptions -fno-rtti`. EA's libraries were built apart from the
+Game code is built with `-O2 -G0 -fomit-frame-pointer -fno-exceptions`, and its C++ with `-frtti` or `-fno-rtti`: see the
+table and "RTTI" below. EA's libraries were built apart from the
 game, with other compilers and flags; `LIBRARY_GROUPS` in `configure.py` picks them by path for the decompiled code (the
 `-DSKIP_ASM` objects). The matching build, which is all retail asm, doesn't use the table and needs no Wine.
 
 | Units | Compiler | Flags besides the common ones | Short loops |
 |---|---|---|---|
-| the game, `util/huffread`, `util/huffwrite` | ee-gcc 2.9-ee-991111-01 | none | padded |
+| the game's decompiled C++ (the `-DSKIP_ASM` objects) | ee-gcc 2.9-ee-991111-01 | `-frtti` | padded |
+| the game in the matching build and in `obj/target` | ee-gcc 2.9-ee-991111-01 | `-fno-rtti` | as in the asm |
 | `lib/spch` | ee-gcc 2.9-ee-991111-01 | `-fno-edge-lcm` | not padded |
 | `realcore`, `mem`, `shape` | SN ee-gcc 2.95.3 v1.14 | `-G8 -fno-strength-reduce -funsigned-char` | padded |
 | `snd` | SN ee-gcc 2.95.3 v1.14 | none | not padded |
@@ -363,9 +365,13 @@ The game, `lib/spch` and `snd` are `-G0`: they address globals with `lui`/`%lo`.
 with its size (`extern int x;`) goes through `$gp`. When retail uses `lui`/`%lo` for one, its variable is part of something
 larger or isn't small data: declare the struct it belongs to, or an array of unknown size (`extern T* x[];`, used as `x[0]`).
 
-All units use `-fno-rtti`, which is enough for objdiff matching: virtual calls match. Retail was built
-with RTTI on, though (it has `__tf` type-info functions and a type-info entry in every vtable), so before units are
-linked from C++ instead of asm, check the vtables they emit against retail: those units will probably need `-frtti`.
+**RTTI.** Retail's game code was built with RTTI on: it has a type-info function (`__tf<class>`) for every class with virtual
+functions, and a type-info entry in every vtable. The compiler writes those functions itself, from the class
+declarations, so never write one by hand. The decompiled code of the game's C++ units (`obj/current`, `-DSKIP_ASM`) is
+therefore built with `-frtti` (`RTTI_CXXFLAGS` in `configure.py`), and a type-info function that doesn't match points at
+a wrong class declaration: usually a missing or wrong base. The matching build and `obj/target` keep `-fno-rtti`, because
+their type-info functions still come from asm, and the compiler would add a second copy of each. A unit that gets linked
+from C++ instead of asm will need `-frtti` there too. EA's libraries have no type info and keep `-fno-rtti`.
 
 ## Before committing
 
