@@ -892,9 +892,10 @@ void cZBoostNode::update()
                     rider->Unknown140.Vector.Z = StateUnknown2C;
                 } else {
                     if (rider->Unknown424 == 5) {
-                        rider->func_0011CAE8(rider->Unknown140, rider->Unknown150, 0, rider->Unknown1B0, 0.0f);
+                        rider->func_0011CAE8(t4Vector(rider->Unknown140), t4Vector(rider->Unknown150), 0,
+                                             rider->Unknown1B0, 0.0f);
                     }
-                    t4Vector& velocity = static_cast<t4Vector&>(rider->Unknown150);
+                    t4Vector& velocity = rider->Unknown150;
                     float speed = StateMaxSpeed - velocity * StateUnknown10;
                     if (speed > 0.0f) {
                         t4Vector push = StateUnknown10 * (speed * StateDrag * (1.0f / 60.0f));
@@ -2618,7 +2619,7 @@ void cTrickTriggerNode::update()
                     if (rider->Unknown424 == 1) {
                         return;
                     }
-                    if (rider->Unknown5820.UnknownF0 - StateUnknown10 >= StateUnknown0C) {
+                    if (rider->Unknown5820.Unknown74.Unknown7C - StateUnknown10 >= StateUnknown0C) {
                         int script = func_0025FE78(&D_00346488, Instance, 4);
                         if (script != -1) {
                             new ("Script", 0x40000000) cScriptNode(3, script, Instance, 0, 0, 0);
