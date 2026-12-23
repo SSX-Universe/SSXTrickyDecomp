@@ -6,6 +6,7 @@
 #endif
 #include "fe/fe3dwidgets.h"
 #include "bx/appman.h"
+#include "fe/fe3dscene.h"
 #include "main/lessonman.h"
 #include "ui/overlayman_callees.h"
 #include "main/memcard.h"
@@ -21,6 +22,7 @@ int func_0026CE98(const int* message);
 int func_0026CEA8(const int* message);
 struct tFE3DUnknown74;
 int func_0026CE08(tFE3DUnknown74* message);
+int func_0026CE30(const int* message);
 
 void* func_002AC4B0(void* object, int index);         // the overlay record of an icon
 void func_001FC728(void* record, float a, float b, int arg, float c, float d, float tileWidth, float tileHeight);
@@ -204,6 +206,69 @@ void cFE3DWEntry::func_002AE230(int icon, int text)
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE3C0__16cFE3DProgressBar);
+#ifdef SKIP_ASM
+// Shows the two arrow widgets at the ends of the bar, each only while the value can still move that way.
+void cFE3DProgressBar::func_002AE3C0()
+{
+    if (!Unknown188 && !Unknown18C) {
+        return;
+    }
+    float x = Unknown80.Vector.X + Unknown100.Vector.X * 0.5f;
+    float y = Unknown80.Vector.Y + Unknown100.Vector.Y * 0.5f;
+    if (Unknown188) {
+        if (Unknown160 <= Unknown154) {
+            Unknown188->unknownSlot4(0);
+        } else {
+            Unknown188->unknownSlot4(1);
+            t4Vector size;
+            static_cast<cFE3DWidget*>(Unknown188)->unknownSlot37(&size);
+            t4Vector place = Unknown80;
+            if (Unknown168 == 1) {
+                place.Vector.X += Unknown100.Vector.X + 5.0f;
+                place.Vector.Y = y - size.Vector.Y * 0.5f;
+            } else if (Unknown168 == 0) {
+                place.Vector.X -= size.Vector.X + 5.0f;
+                place.Vector.Y = y - size.Vector.Y * 0.5f;
+            } else if (Unknown168 == 2) {
+                place.Vector.X = x - size.Vector.X * 0.5f;
+                place.Vector.Y += Unknown100.Vector.Y + 5.0f;
+            } else if (Unknown168 == 3) {
+                place.Vector.X = x - size.Vector.X * 0.5f;
+                place.Vector.Y -= size.Vector.Y + 5.0f;
+            }
+            t4Vector offset = place - Unknown188->Unknown80;
+            offset.Vector.W = 1.0f;
+            Unknown188->unknownSlot13(offset);
+        }
+    }
+    if (Unknown18C) {
+        if (Unknown160 >= Unknown150) {
+            Unknown18C->unknownSlot4(0);
+        } else {
+            Unknown18C->unknownSlot4(1);
+            t4Vector size;
+            static_cast<cFE3DWidget*>(Unknown18C)->unknownSlot37(&size);
+            t4Vector place = Unknown80;
+            if (Unknown168 == 1) {
+                place.Vector.X -= size.Vector.X + 5.0f;
+                place.Vector.Y = y - size.Vector.Y * 0.5f;
+            } else if (Unknown168 == 0) {
+                place.Vector.X += Unknown100.Vector.X + 5.0f;
+                place.Vector.Y = y - size.Vector.Y * 0.5f;
+            } else if (Unknown168 == 2) {
+                place.Vector.X = x - size.Vector.X * 0.5f;
+                place.Vector.Y -= size.Vector.Y + 5.0f;
+            } else if (Unknown168 == 3) {
+                place.Vector.X = x - size.Vector.X * 0.5f;
+                place.Vector.Y += Unknown100.Vector.Y + 5.0f;
+            }
+            t4Vector offset = place - Unknown18C->Unknown80;
+            offset.Vector.W = 1.0f;
+            Unknown18C->unknownSlot13(offset);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE760__16cFE3DProgressBar);
 #ifdef SKIP_ASM
@@ -407,6 +472,51 @@ void cFE3DWEntry::destroyListNode()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot36__11cFE3DWEntryP8t3VectorT1);
+#ifdef SKIP_ASM
+// Descriptive names: they move one coordinate of a box's corner so that the box takes in a value.
+inline void lower(float& corner, const float& value) { corner = value < corner ? value : corner; }
+inline void raise(float& corner, const float& value) { corner = corner < value ? value : corner; }
+
+// 98.8%, see doc/problematic_functions.md
+// The corners of the entry: its box and both widgets.
+void cFE3DWEntry::unknownSlot36(t3Vector* min, t3Vector* max)
+{
+    reinterpret_cast<t4Vector&>(*min) = Unknown80;
+    reinterpret_cast<t4Vector&>(*max) = reinterpret_cast<t4Vector&>(*min) + Unknown120;
+    t4Vector low = reinterpret_cast<t4Vector&>(*max);
+    t4Vector high;
+    Unknown110->unknownSlot36(reinterpret_cast<t3Vector*>(&low), reinterpret_cast<t3Vector*>(&high));
+    lower(min->Vector.X, low.Vector.X);
+    lower(min->Vector.Y, low.Vector.Y);
+    lower(min->Vector.Z, low.Vector.Z);
+    raise(max->Vector.X, high.Vector.X);
+    raise(max->Vector.Y, high.Vector.Y);
+    raise(max->Vector.Z, high.Vector.Z);
+    if (Unknown114) {
+        if (Unknown140.Vector.X != 0) {
+            float right = Unknown140.Vector.X;
+            if (Unknown120.Vector.X == 0) {
+                right += max->Vector.X;
+            } else {
+                right += Unknown80.Vector.X + Unknown120.Vector.X;
+            }
+            right += Unknown118;
+            raise(max->Vector.X, right);
+        }
+        if (Unknown140.Vector.Y != 0) {
+            float bottom = Unknown80.Vector.Y + Unknown140.Vector.Y;
+            raise(max->Vector.Y, bottom);
+        }
+        Unknown114->unknownSlot36(reinterpret_cast<t3Vector*>(&low), reinterpret_cast<t3Vector*>(&high));
+        lower(min->Vector.X, low.Vector.X);
+        lower(min->Vector.Y, low.Vector.Y);
+        lower(min->Vector.Z, low.Vector.Z);
+        raise(max->Vector.X, high.Vector.X);
+        raise(max->Vector.Y, high.Vector.Y);
+        raise(max->Vector.Z, high.Vector.Z);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__11cFE3DWEntryP8t4Vector);
 #ifdef SKIP_ASM
@@ -763,6 +873,109 @@ void cFE3DWNameEntry::unknownSlot11()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__15cFE3DWNameEntryPCi);
+#ifdef SKIP_ASM
+// 97.4%, see doc/problematic_functions.md
+// Moves the selection through the grid, wrapping round, or tells the screen of the other two buttons. Each has its own
+// sound number in Unknown120.
+int cFE3DWNameEntry::unknownSlot28(const int* message)
+{
+    if (message[16] != D_00337C58->Unknown734->Unknown05 - 1) {
+        return 0;
+    }
+    if (!message[0]) {
+        return 0;
+    }
+    if (func_0026CE98(message)) {
+        if (Unknown114 > 1) {
+            if (Unknown110 % Unknown114 == 0) {
+                int next = Unknown110 - 1;
+                Unknown110 = next + Unknown114;
+                if (Unknown110 > 41) {
+                    Unknown110 = 41;
+                }
+            } else {
+                Unknown110--;
+            }
+        }
+        if (D_00337C58->Unknown734) {
+            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[0]);
+        }
+        return 1;
+    }
+    if (func_0026CEA8(message)) {
+        if (Unknown114 > 1) {
+            int column = Unknown110 % Unknown114;
+            if (column == Unknown114 - 1) {
+                int next = Unknown110 + 1;
+                Unknown110 = next - Unknown114;
+                if (Unknown110 < 0) {
+                    Unknown110 = 0;
+                }
+            } else if (Unknown110 == 41) {
+                Unknown110 = Unknown110 - column;
+            } else {
+                Unknown110++;
+            }
+        }
+        if (D_00337C58->Unknown734) {
+            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[0]);
+        }
+        return 1;
+    }
+    if (func_0026CE78(message)) {
+        if ((Unknown114 + 41) / Unknown114 > 1) {
+            int column = Unknown110 % Unknown114;
+            if (Unknown110 / Unknown114 == 0) {
+                int width = 41 % Unknown114;
+                if (column < width) {
+                    width++;
+                    Unknown110 = 42 - width + column;
+                } else {
+                    Unknown110 = 41;
+                }
+            } else {
+                Unknown110 -= Unknown114;
+            }
+        }
+        if (D_00337C58->Unknown734) {
+            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[0]);
+        }
+        return 1;
+    }
+    if (func_0026CE88(message)) {
+        int rows = (Unknown114 + 41) / Unknown114;
+        if (rows > 1) {
+            if (Unknown110 / Unknown114 < rows - 1) {
+                Unknown110 += Unknown114;
+                if (Unknown110 > 41) {
+                    Unknown110 = 41;
+                }
+            } else {
+                Unknown110 %= Unknown114;
+            }
+        }
+        if (D_00337C58->Unknown734) {
+            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[0]);
+        }
+        return 1;
+    }
+    if (func_0026CE08(reinterpret_cast<tFE3DUnknown74*>(const_cast<int*>(message)))) {
+        Unknown0EC->func_002759A0(this);
+        if (D_00337C58->Unknown734) {
+            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[1]);
+        }
+        return 1;
+    }
+    if (func_0026CE30(message)) {
+        Unknown0EC->func_00275888(this);
+        if (D_00337C58->Unknown734) {
+            D_00337C58->Unknown734->UnknownA4->unknownSlot9(Unknown120[2]);
+        }
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __10cFE3DWTextP10cFE3DStateP11cFE3DWidgetP9tFE3DFont);
 #ifdef SKIP_ASM
