@@ -843,16 +843,16 @@ void func_00232240(cBXAudio* audio, int seconds)
         int event = 1;
         int which = 1;
         switch (D_0032DE8C) {
-        case 2:
-        case 4:
+        case 3:
+        case 5:
             event |= 0x10;
             if (seconds < 10) {
                 which = 5;
             }
             break;
-        case 3:
+        case 4:
             event |= 2;
-        case 5:
+        case 2:
             event |= 8;
             if (seconds < 5) {
                 which = 3;
@@ -931,7 +931,6 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00233138__FPiiii);
 void func_00233138(int* mask, int round, int place, int mode)
 {
     switch (mode) {
-    case 2:
     case 4:
         switch (round) {
         case 0:
@@ -955,7 +954,6 @@ void func_00233138(int* mask, int round, int place, int mode)
             *mask |= 0x200;
         }
         break;
-    case 3:
     case 5:
         if (place == 6) {
             *mask = 0x40;
@@ -966,10 +964,12 @@ void func_00233138(int* mask, int round, int place, int mode)
             *mask |= 0x400;
         }
         break;
-    case 6:
+    case 2:
+    case 3:
+    case 7:
         *mask = 2;
         break;
-    case 7:
+    case 6:
     default:
         *mask = 0;
         break;
