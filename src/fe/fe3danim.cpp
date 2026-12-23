@@ -267,8 +267,6 @@ void cFE3DCameraScripted::destroyListNode()
 INCLUDE_ASM("fe/fe3danim", unknownSlot10__19cFE3DCameraScriptedi);
 #ifdef SKIP_ASM
 // 99.1%, see doc/problematic_functions.md
-float func_002510F8(float x);
-
 // Places the view where the script's current frame has the camera.
 void cFE3DCameraScripted::unknownSlot10(int value)
 {
@@ -293,7 +291,7 @@ void cFE3DCameraScripted::unknownSlot10(int value)
         position.Vector.W = 1.0f;
         float fov = 3.14159265f / 4.0f;
         if (focalLength > 0.0f) {
-            fov = func_002510F8(8.9979506f / focalLength) * 2.0f;
+            fov = EA::Math::fATan(8.9979506f / focalLength) * 2.0f;
         }
         t4Vector axis(1.0f, 0.0f, 0.0f, 0.0f);
         rotate(view, axis, angles.Vector.X - 3.14159265f / 2.0f);

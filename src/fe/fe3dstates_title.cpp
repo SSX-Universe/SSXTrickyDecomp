@@ -6,6 +6,7 @@
 #include "fe/fe3dstates_title.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstates_character.h"
+#include "fe/fe3dtextentry.h"
 #include "_Unknown/tu_002AB860.h"
 #include "_Unknown/tu_002B51D8.h"
 #include "ai/ai.h"
@@ -17,15 +18,6 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
-#endif
-
-#ifdef SKIP_ASM
-// Always inlined in retail; the same as fe/fe3dstate's.
-inline cFE3DWTextEntry::cFE3DWTextEntry(cFE3DState* state, cFE3DWidget* parent, int font)
-    : cFE3DWEntry(state, parent, 2, 6)
-{
-    func_002B3300(new ("f3txtNTRY", 0) cFE3DWSingleLineText(state, reinterpret_cast<int>(parent), font));
-}
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__15cFE3DStateTitle);
@@ -226,7 +218,6 @@ cFE3DState* cFE3DStateDVDContent::func_002764A0()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 // Builds the screen: the background and logo, the title with its shadow, the four pulsing pictures, the menu, the rider's
 // two pictures, the arrows, the voice's name, and the jukebox, rider and character lists.
 // 98.9%, see doc/problematic_functions.md
@@ -335,7 +326,7 @@ void cFE3DStateDVDContent::func_00276460()
         int ids[] = { 0xCFB, 0xCF7, 0xCF6, 0xCF9, 0xCF8, 0xCFA, 0xCF5, 0xCFC, 0xCFD };
         for (int i = 0; i < 9; i++) {
             cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDMnu", 0)
-                cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+                cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
             item->ID = i;
             item->func_002B15E8(ids[i]);
             item->func_002B4A80(0.9f);
@@ -443,7 +434,7 @@ void cFE3DStateDVDContent::func_00276460()
     {
         cFE3DWTextEntry* voice = new ("f3DVDvoicesENTRY", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown60);
         cFE3DWSingleLineText* text = new ("f3DVDvoiceTXT", 0)
-            cFE3DWSingleLineText(this, reinterpret_cast<int>(voice), D_00337C58->Unknown5C);
+            cFE3DWSingleLineText(this, voice, D_00337C58->Unknown5C);
         text->func_002B1638("TESTING");
         text->func_002B4A80(0.8f);
         text->func_002B4A90(0);
@@ -486,7 +477,6 @@ void cFE3DStateDVDContent::func_00276460()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00296870__20cFE3DStateDVDContenti);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
 // Fills the list with what the DVD tells about one rider: the lines that start with a tilde are the questions.
 // 99.2%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00296870(int id)
@@ -562,7 +552,7 @@ void cFE3DStateDVDContent::func_00296870(int id)
         int unknown114;
         if (*text == D_00337E48[0]) {
             line = new ("f3DVDtxt", 0)
-                cFE3DWBufferedSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown5C);
+                cFE3DWBufferedSingleLineText(this, list, D_00337C58->Unknown5C);
             line->func_002B15D0(text + 1);
             if (previous == 0) {
                 position.Vector.Y += 25.0f;
@@ -574,7 +564,7 @@ void cFE3DStateDVDContent::func_00296870(int id)
             scale = 0.6f;
             unknown114 = 1;
         } else {
-            line = new ("f3DVDtxt", 0) cFE3DWSingleLineText(this, reinterpret_cast<int>(list), D_00337C58->Unknown60);
+            line = new ("f3DVDtxt", 0) cFE3DWSingleLineText(this, list, D_00337C58->Unknown60);
             line->func_002B15E8(i);
             if (previous == 1) {
                 position.Vector.Y += 20.0f;
@@ -623,7 +613,6 @@ void cFE3DStateDVDContent::func_00296870(int id)
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00297178__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
 // Builds the jukebox: two columns of tracks, and the title and artist of the one that plays.
 // 99.3%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00297178()
@@ -644,14 +633,14 @@ void cFE3DStateDVDContent::func_00297178()
         cFE3DWSingleLineText* item;
         if (i < 11) {
             item = new ("f3dtxtTRACK", 0)
-                cFE3DWSingleLineText(this, reinterpret_cast<int>(left), D_00337C58->Unknown60);
+                cFE3DWSingleLineText(this, left, D_00337C58->Unknown60);
             item->func_002AC3B0(2, t4Vector(640.0f, 0.0f, 0.0f, 0.0f), 30, 0);
             item->unknownSlot3(0);
             item->unknownSlot31(1);
             left->unknownSlot40(item);
         } else {
             item = new ("f3dtxtTRACK", 0)
-                cFE3DWSingleLineText(this, reinterpret_cast<int>(right), D_00337C58->Unknown60);
+                cFE3DWSingleLineText(this, right, D_00337C58->Unknown60);
             item->func_002AC3B0(2, t4Vector(-640.0f, 0.0f, 0.0f, 0.0f), 30, 0);
             item->unknownSlot3(0);
             item->unknownSlot31(1);
@@ -714,14 +703,14 @@ void cFE3DStateDVDContent::func_00297178()
     static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown110)->func_002B4A90(0);
     static_cast<cFE3DWSingleLineText*>(UnknownA4->Unknown110)->func_002B4A80(scale);
     cFE3DWSingleLineText* text = new ("f3DVDPlayTitle", 0)
-        cFE3DWSingleLineText(this, reinterpret_cast<int>(UnknownA0), D_00337C58->Unknown60);
+        cFE3DWSingleLineText(this, UnknownA0, D_00337C58->Unknown60);
     text->func_002B4A90(0);
     text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     text->func_002B1638("");
     text->func_002B4A80(scale);
     UnknownA0->func_002B32A8(text);
     text = new ("f3DVDPlayArtist", 0)
-        cFE3DWSingleLineText(this, reinterpret_cast<int>(UnknownA4), D_00337C58->Unknown60);
+        cFE3DWSingleLineText(this, UnknownA4, D_00337C58->Unknown60);
     text->func_002B4A90(0);
     text->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     text->func_002B1638("");
@@ -2154,7 +2143,6 @@ cFE3DState* cFE3DStateUserName::func_002764A0()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateUserName);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 // Builds the screen for typing a name: the heading, the letters with their highlight, and the name on its background.
 // 99.8%, see doc/problematic_functions.md
 void cFE3DStateUserName::func_00276460()
@@ -2162,7 +2150,7 @@ void cFE3DStateUserName::func_00276460()
     func_00274208(300.0f, 0xDB1, 0x200A);
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
-        cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+        cFE3DWSingleLineText(this, menu, D_00337C58->Unknown5C);
     item->func_002B4A80(D_003AE520);
     item->func_002B15E8(0xE1C);
     menu->unknownSlot40(item);
@@ -2194,7 +2182,7 @@ void cFE3DStateUserName::func_00276460()
     }
     cFE3DWGroup* group = static_cast<cFE3DWGroup*>(Unknown38);
     Unknown74 = new ("f3usrName", 0)
-        cFE3DWSingleLineText(this, reinterpret_cast<int>(group), D_00337C58->Unknown5C);
+        cFE3DWSingleLineText(this, group, D_00337C58->Unknown5C);
     Unknown74->func_002B1638(Unknown54);
     Unknown74->func_002B4A80(0.7f);
     Unknown74->unknownSlot9(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
