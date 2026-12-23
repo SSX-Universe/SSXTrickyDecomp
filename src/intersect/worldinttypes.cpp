@@ -7,21 +7,6 @@
 
 INCLUDE_ASM("intersect/worldinttypes", IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint);
 #ifdef SKIP_ASM
-// The cross product (SSX 3 name).
-inline t4Vector operator%(const t4Vector& a, const t4Vector& b)
-{
-    t4Vector result;
-    asm("lqc2 $vf4, %1\n"
-        "lqc2 $vf5, %2\n"
-        "vopmula.xyz ACC, $vf4, $vf5\n"
-        "vopmsub.xyz $vf6, $vf5, $vf4\n"
-        "vsub.w $vf6, $vf6, $vf6\n"
-        "sqc2 $vf6, %0"
-        : "=m"(result)
-        : "o"(a), "o"(b));
-    return result;
-}
-
 // Descriptive names (the bodies are inlined several times in each other).
 inline float minOf(float a, float b) { return a < b ? a : b; }
 inline float maxOf(float a, float b) { return a > b ? a : b; }
