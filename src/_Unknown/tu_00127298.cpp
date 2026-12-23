@@ -76,7 +76,7 @@ bool cBoarder::func_001272E8(bool start, int tweak)
             Unknown1E4 = 0x1A;
             Unknown46C0.func_0015F050();
         } else if (Unknown46C0.func_0015EEC0(0) == 0xE && Unknown46C0.func_0015FFB8(2, 0)) {
-            Unknown46C0.setFrameRateFactor(static_cast<unsigned char>(Unknown464->Unknown13[1]) * 0.805783391f * 0.003921569f + 0.782120347f);
+            Unknown46C0.setFrameRateFactor(Unknown464->Unknown0E[6] * 0.805783391f * 0.003921569f + 0.782120347f);
             int(*row)[4] = D_00333098[Unknown464->Unknown5C][Unknown464->Unknown44];
             for (int i = 0; i < 15; i++) {
                 if (row[i][1] == Unknown46C0.func_0015FDD0(0)) {
@@ -107,7 +107,7 @@ bool cBoarder::func_001272E8(bool start, int tweak)
             ready = Unknown46C0.func_0015FFB8(3, 0);
         }
         if (ready) {
-            Unknown46C0.setFrameRateFactor(static_cast<unsigned char>(Unknown464->Unknown13[1]) * 0.805783391f * 0.003921569f + 0.782120347f);
+            Unknown46C0.setFrameRateFactor(Unknown464->Unknown0E[6] * 0.805783391f * 0.003921569f + 0.782120347f);
             Unknown46C0.func_0015F050();
             int(*row)[4] = D_00333098[Unknown464->Unknown5C][Unknown464->Unknown44];
             for (int i = 0; i < 15; i++) {

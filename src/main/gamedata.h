@@ -28,7 +28,7 @@ public:
     /* 0x38 */ tRiderId Unknown38;
     /* 0x3C */ tRiderId Unknown3C;
     /* 0x40 */ tEntryValue Unknown40;
-    /* 0x44 */ int Unknown44;
+    /* 0x44 */ tEntryValue Unknown44; // the rider's Unknown420
     /* 0x48 */ tEntryValue Unknown48; // which of the rider's models and textures to load: the board's
     /* 0x4C */ tEntryValue Unknown4C;
     /* 0x50 */ tEntryValue Unknown50; // the character's
@@ -356,7 +356,7 @@ public:
 struct tBoardInfo {
     /* 0x00 */ const char* Unknown00; // the board's name
     /* 0x04 */ char Unknown04[4];
-    /* 0x08 */ int Unknown08; // which of the three tables of D_00333098 the board uses
+    /* 0x08 */ tEntryValue Unknown08; // which of the three tables of D_00333098 the board uses
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ unsigned char Bonuses[4];
 };

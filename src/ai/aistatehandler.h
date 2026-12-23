@@ -44,7 +44,6 @@ public:
     void func_00115100(cAI& ai);
     void func_00115A80(cAI& ai);
     virtual void OnGainState(cAI& ai);
-    virtual void OnLoseState(cAI& ai);
     virtual void OnUpdate(cAI& ai);
 };
 

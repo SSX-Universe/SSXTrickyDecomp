@@ -92,7 +92,6 @@ t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other)
 INCLUDE_ASM("_Unknown/tu_00128470", func_00128AE8__8cBoarder);
 #ifdef SKIP_ASM
 // Finds the surface under the board: its type, normal and height, and the axes along it. False in the air.
-// 89.0%, see doc/problematic_functions.md
 bool cBoarder::func_00128AE8()
 {
     tIntersectInfo info;
@@ -237,15 +236,15 @@ static inline t4Matrix* getMatrices(cAIUnknown3CF8* bones)
 // Descriptive name: the turn of a quaternion as a matrix.
 static inline void setRotation(t4Matrix& matrix, const tquat& q)
 {
-    float x2 = q.V.Vector.X + q.V.Vector.X;
-    float y2 = q.V.Vector.Y + q.V.Vector.Y;
-    float z2 = q.V.Vector.Z + q.V.Vector.Z;
-    float xx = q.V.Vector.X * x2;
-    float yy = q.V.Vector.Y * y2;
-    float zz = q.V.Vector.Z * z2;
-    float xy = q.V.Vector.X * y2;
-    float xz = q.V.Vector.X * z2;
-    float yz = q.V.Vector.Y * z2;
+    float x2 = q.X + q.X;
+    float y2 = q.Y + q.Y;
+    float z2 = q.Z + q.Z;
+    float xx = q.X * x2;
+    float yy = q.Y * y2;
+    float zz = q.Z * z2;
+    float xy = q.X * y2;
+    float xz = q.X * z2;
+    float yz = q.Y * z2;
     float wx = q.W * x2;
     float wy = q.W * y2;
     float wz = q.W * z2;
@@ -538,7 +537,7 @@ bool cBoarder::func_0012BA78(const t4Vector& normal, float& angle, float& turn)
     if (EA::Math::fAbs(angle) > 1.5707964f) {
         landing = -landing;
     }
-    landing *= static_cast<unsigned char>(Unknown464->Unknown13[3]) * -1.0374061f * 0.003921569f + 2.0408039f;
+    landing *= Unknown464->Unknown0E[8] * -1.0374061f * 0.003921569f + 2.0408039f;
     if (landing <= 2.6840878f && landing >= -2.9678249f) {
         return true;
     }
