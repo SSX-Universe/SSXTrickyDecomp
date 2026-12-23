@@ -17,7 +17,6 @@ int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
 unsigned short* func_0017CD30(unsigned short* out, const unsigned short* text, int count); // copies count characters
 void func_0017CDB8(char* out, const unsigned short* text, int count); // the same, narrowing them
 
-extern cBXAudio* D_00343050;
 extern int D_00337FFC; // whether the cursor shows
 extern int D_00338000; // counts down to the cursor's next change
 #endif

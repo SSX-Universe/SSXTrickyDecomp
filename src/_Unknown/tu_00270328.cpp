@@ -11,8 +11,6 @@
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
-extern cBXAudio* D_00343050;
-
 static inline void updateScene()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;

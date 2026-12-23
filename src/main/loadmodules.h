@@ -176,9 +176,6 @@ int ASYNCFILE_release(int handle, void** out, int* size);
 // The path of the picture archive the loading screens open (data/textures/ps2load.big).
 extern char D_003463D8[];
 
-// The sound system object (D_00343050).
-extern cBXAudio* D_00343050;
-
 // The loading screen with the flake spinner and the base of the other eight (RTTI cFlakeSpinnerLoad, vtable
 // 0x3A5338). Size 0x40C.
 class cFlakeSpinnerLoad : public cLoadModule {
