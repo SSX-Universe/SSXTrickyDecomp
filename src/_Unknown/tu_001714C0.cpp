@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "ai/boarderstate.h"
+#include "camera/camregion.h"
 #include "math.h"
 #include "math/matrix3.h"
 #include "ui/overlaycolours.h"
@@ -46,7 +47,7 @@ int CamRegion::func_00171500(tCamTarget* targets)
 
 INCLUDE_ASM("_Unknown/tu_001714C0", func_00171610__9CamRegionP10tCamTarget);
 #ifdef SKIP_ASM
-// 95.5%, see doc/problematic_functions.md
+// 95.4%, see doc/problematic_functions.md
 // Whether the region's target is inside it, and in the state it is for.
 int CamRegion::func_00171610(tCamTarget* targets)
 {

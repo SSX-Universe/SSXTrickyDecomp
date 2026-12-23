@@ -2,6 +2,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "camera/camera.h"
 #include "math/eamath.h"
 
 #include "bx/appman.h"

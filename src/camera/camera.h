@@ -4,9 +4,13 @@
 #include "math/vector.h"
 
 class cBoarder;
+struct tCamDirectorCue;
 
 // The camera's classes. Their names come from the RTTI; the file's name is SSX 3's. The classes that derive from
 // cOfflineObject have implicit destructors: retail has a copy of each in several files, all just a jump to the base's.
+// The order of the classes is retail's: the type names in the files that include this header stand in the reverse of it.
+// CamRegion and CamDirector aren't among them and have headers of their own.
+// Only 37 of retail's files have those type names, so ai/ai.h doesn't include this header: the files that use cBxCamera do.
 
 // What the camera code reads from the camera files (RTTI name; type-info function 0x16DCE8, vtable 0x37F350).
 class cOfflineObject {
@@ -156,6 +160,30 @@ public:
 
     /* 0x4 */ tCamDataPair* Data;
 };
+// A camera file's record of kind 1 (unnamed): the numbers of the animations, below zero after the last one.
+struct tCamAnimationList {
+    int Ids[1];
+};
+
+// CamAnimation derives from cOfflineObject (RTTI at 0x16DC68). Its vtable is at 0x37EE70.
+class CamAnimation : public cOfflineObject {
+public:
+    CamAnimation() {}
+    CamAnimation(const char* name);
+    CamAnimation(const char* name, const char* suffix);
+    void func_0016DA10(int rider, bool flag, const t4Vector& position, float value);
+    void func_0016DAA8();
+    bool func_0016DB88();
+
+    /* 0x04 */ tCamAnimationList* Animations;
+    /* 0x08 */ int Index;
+    /* 0x0C */ int Rider;
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ int Unknown14;
+    /* 0x20 */ t4Vector Position;
+    /* 0x30 */ float Unknown30;
+};
+
 // A camera path (unnamed): the names of the cameras it goes through.
 struct tCamPathData {
     /* 0x000 */ char Names[20][15];
@@ -209,56 +237,6 @@ public:
     /* 0x8 */ tCamSceneData* Data;
 };
 
-// A camera file's record of kind 1 (unnamed): the numbers of the animations, below zero after the last one.
-struct tCamAnimationList {
-    int Ids[1];
-};
-
-// CamAnimation derives from cOfflineObject (RTTI at 0x16DC68). Its vtable is at 0x37EE70.
-class CamAnimation : public cOfflineObject {
-public:
-    CamAnimation() {}
-    CamAnimation(const char* name);
-    CamAnimation(const char* name, const char* suffix);
-    void func_0016DA10(int rider, bool flag, const t4Vector& position, float value);
-    void func_0016DAA8();
-    bool func_0016DB88();
-
-    /* 0x04 */ tCamAnimationList* Animations;
-    /* 0x08 */ int Index;
-    /* 0x0C */ int Rider;
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Unknown14;
-    /* 0x20 */ t4Vector Position;
-    /* 0x30 */ float Unknown30;
-};
-
-// One thing a camera script does at its time (descriptive name): what it is depends on Type.
-struct tCamDirectorCue {
-    /* 0x00 */ char Name[16];
-    /* 0x10 */ int Type;
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ float Unknown18;
-    /* 0x1C */ float Unknown1C;
-    /* 0x20 */ float Start; // in seconds from the start of the script
-    /* 0x24 */ float End;
-    /* 0x28 */ int Unknown28;
-};
-
-// A camera script (descriptive name).
-struct tCamDirectorData {
-    /* 0x000 */ tCamDirectorCue Cues[20];
-    /* 0x370 */ int Count;
-};
-
-// The camera script of a name (RTTI name; vtable 0x380200).
-class CamDirector : public cOfflineObject {
-public:
-    CamDirector(const char* name);
-
-    /* 0x4 */ tCamDirectorData* Data;
-};
-
 // How far the camera has got in a director's list (unnamed).
 struct tCamProgress {
     /* 0x00 */ float Time;
@@ -266,44 +244,6 @@ struct tCamProgress {
     /* 0x14 */ int Index;
 };
 // The camera in each player view. Its destructor installs the cBxCamera vtable at 0xEB8.
-// A region of the camera file (unnamed): the cameras for its ways in, and which riders it takes.
-struct tCamRegionData : tCamData {
-    /* 0x120 */ char Unknown120[15];
-    /* 0x12F */ char Unknown12F[15];
-    /* 0x13E */ char Unknown13E[15];
-    /* 0x150 */ float Unknown150; // the radius of the region
-    /* 0x154 */ int Unknown154;   // an index into cBxCamera's targets
-    /* 0x158 */ int Unknown158;
-    /* 0x15C */ int Unknown15C;
-    /* 0x160 */ int Unknown160;
-    /* 0x164 */ int Unknown164;
-    /* 0x168 */ int Unknown168;
-    /* 0x16C */ int Unknown16C;
-    /* 0x170 */ short Unknown170;
-    /* 0x172 */ short Unknown172;
-    /* 0x174 */ int Unknown174;   // whether the region is a cylinder; a sphere if not
-    /* 0x178 */ float Unknown178; // its length
-    /* 0x17C */ float Unknown17C; // its turn about z
-    /* 0x180 */ float Unknown180; // and about y
-    /* 0x184 */ int Unknown184;   // whether the target has to be in the state func_00171500 looks at first
-    /* 0x188 */ float Unknown188; // how far the target has to be from its rider's Unknown57B0.Unknown10 then
-    /* 0x18C */ int Unknown18C;   // whether the target's rider has to be in state 5 or 6
-    /* 0x190 */ int Unknown190;   // the stage area the position is relative to (func_001777D0's which), 0 for none
-};
-
-// The class whose vtable is at 0x00381B20 (RTTI name).
-class CamRegion : public cOfflineObject {
-public:
-    CamRegion(const char* name);
-    CamRegion(tCamRegionData* data) { Data = data; }
-    int func_00171500(tCamTarget* targets);
-    int func_00171610(tCamTarget* targets);
-    int func_00171E28(tCamTarget* targets, tCamTarget* others, int kind);
-    void func_00171ED8();
-
-    /* 0x4 */ tCamRegionData* Data;
-};
-
 class cBxCamera {
 public:
     cBxCamera();

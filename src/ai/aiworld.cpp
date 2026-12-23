@@ -1,6 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "ai/aiworld.h"
+#include "camera/camera.h"
 #include "math/eamath.h"
 #include "intersect/aifwddiff.h"
 

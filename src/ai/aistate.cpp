@@ -3,6 +3,7 @@
 #pragma implementation "ai.h"
 #endif
 #include "ai/ai.h"
+#include "camera/camera.h"
 #include "sound/bxaudio.h"
 #include "main/gamedata.h"
 #include "math/eamath.h"

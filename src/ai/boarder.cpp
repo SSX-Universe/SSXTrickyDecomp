@@ -9,6 +9,7 @@
 #include "realmem.h"
 #include "math/eamath.h"
 #include "ai/aiworld.h"
+#include "camera/camera.h"
 #include "path/pathsys.h"
 #include "main/lessonman.h"
 #ifdef SKIP_ASM

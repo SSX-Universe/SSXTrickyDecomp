@@ -2,6 +2,7 @@
 #ifdef SKIP_ASM
 #include "main/loadmodules.h"
 #include "ai/ai.h"
+#include "camera/camera.h"
 #include "ai/aiworld.h"
 #include "ai/animbank.h"
 #include "bx/blockman.h"

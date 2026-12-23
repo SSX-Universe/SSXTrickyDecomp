@@ -4,6 +4,8 @@
 #include "ai/aiworld.h"
 #include "bx/bxutil.h"
 #include "camera/camcontrol.h"
+#include "camera/camdirector.h"
+#include "camera/camregion.h"
 #include "math/eamath.h"
 #include "math/matrix.h"
 #include "sound/bxaudio.h"

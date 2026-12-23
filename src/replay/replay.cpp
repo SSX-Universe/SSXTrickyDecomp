@@ -4,6 +4,7 @@
 #include "bx/bxobjnode.h"
 #include "replay/replay.h"
 #include "ai/aiworld.h"
+#include "camera/camera.h"
 #include "replay/frame.h"
 #include "replay/replaycache.h"
 #include "_Unknown/tu_00198810.h"

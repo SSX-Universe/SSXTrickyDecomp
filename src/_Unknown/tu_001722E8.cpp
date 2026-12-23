@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "camera/camera.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001722E8", func_001722E8__8tCamLookP8tCamShotP10tCamTargetiPfiif);

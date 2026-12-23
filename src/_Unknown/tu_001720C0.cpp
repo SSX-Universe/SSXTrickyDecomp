@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "camera/camera.h"
 #include "ui/overlaycolours.h"
 
 int func_001777D0(int which, t4Vector* position, float* angle);

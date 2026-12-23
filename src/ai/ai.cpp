@@ -2,6 +2,7 @@
 #include "ai/ai.h"
 #include "bx/bxobjnode.h"
 #include "bx/bxutil.h"
+#include "camera/camera.h"
 #include "sound/bxaudio.h"
 
 INCLUDE_ASM("ai/ai", func_001108F0__3cAI);
