@@ -6,6 +6,8 @@
 
 // Descriptive name: the larger of the two.
 static inline float maxFloat(float a, float b) { return a < b ? b : a; }
+// Descriptive name: the smaller of the two.
+static inline float minFloat(float a, float b) { return b < a ? b : a; }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0PartA320);
@@ -31,7 +33,7 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C190);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C4D0);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C7E0);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C7E0__21cAIUnknown3E0PartA320P8cBoarderRC8t4VectorT2T2);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012CCC8);
 
@@ -39,7 +41,7 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D108);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D6C0);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D890);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D890__21cAIUnknown3E0PartA320);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0Part99B0);
 #ifdef SKIP_ASM
@@ -62,14 +64,59 @@ void cAIUnknown3E0Part99B0::func_0012DFD0()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E008__21cAIUnknown3E0Part99B0P8cBoarderRC8t4VectorT2T2);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part99B0::func_0012E008(cBoarder* boarder, const t4Vector& position, const t4Vector& a,
+                                         const t4Vector& b)
+{
+    Unknown0970.func_0012C7E0(boarder, position, a, b);
+    if (boarder->Unknown2E0 != tUnknown2E0_2) {
+        if (Unknown0968 < 0.7f) {
+            func_0012E330(boarder->Unknown5AE0->Unknown470, position, b, a, 0.1f);
+        }
+        Unknown096C = minFloat(Unknown096C + 0.5f, 2.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E0E8__21cAIUnknown3E0Part99B0P8cBoarderf);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E330);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E330__21cAIUnknown3E0Part99B0RC20tBoarderRenderVectorRC8t4VectorT2T2f);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E6E8__21cAIUnknown3E0Part99B0P8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E918__21cAIUnknown3E0Part99B0);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part99B0::func_0012E918()
+{
+    Unknown0970.func_0012D890();
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E9478(0, 0, 0.08f);
+    graphics->func_001E94E8(1);
+    graphics->func_001E9418(5);
+    graphics->func_001E93E8(2, 0);
+    for (int i = 0; i < Unknown0960; i++) {
+        tBoardSprayParticle99B0& particle = Unknown0000[(Unknown0964 + i) % 30];
+        graphics->SetTexture(D_00337C58->Unknown30->Textures[particle.Unknown44 + 24], 0);
+        float size;
+        if (particle.Unknown40 < 0.2f) {
+            particle.Unknown20.A = particle.Unknown40 * particle.Unknown48 / 0.2f;
+            size = particle.Unknown40 * 120.0f / 0.2f;
+        } else {
+            float left = (2.0f - particle.Unknown40) * (1.0f / 1.8f); // the share of its life left after fading in
+            size = (particle.Unknown40 - 0.2f) * 130.0f / 1.8f + 120.0f;
+            particle.Unknown20.A = left * (left * 0.4f + 0.6f) * particle.Unknown48;
+        }
+        // where the particle is drawn
+        t4Vector position = particle.Unknown00 + (size * 0.9f) * particle.Unknown10;
+        graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown30[0], particle.Unknown30[1],
+                             particle.Unknown20);
+    }
+    graphics->func_001E9478(0, 2, 0.08f);
+    graphics->func_001E94E8(0);
+    graphics->func_001E93E8(0, 0);
+    graphics->func_001E9418(3);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __18cAIUnknown3E0Part0);
 #ifdef SKIP_ASM

@@ -177,6 +177,8 @@ class cAIUnknown3E0PartA320 {
 public:
     cAIUnknown3E0PartA320();
     void func_0012C178(); // empties it
+    void func_0012C7E0(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
+    void func_0012D890();
 
     /* 0x0000 */ char Unknown0000[0x10];
     /* 0x0010 */ int Unknown0010;
@@ -189,10 +191,14 @@ public:
 
 // One particle of the fifth ring (unnamed). Size 0x50.
 struct tBoardSprayParticle99B0 {
-    /* 0x00 */ char Unknown00[0x30];
-    /* 0x30 */ t2Vector Unknown30[2];
-    /* 0x40 */ int Unknown40; // its age
-    /* 0x44 */ char Unknown44[0xC];
+    /* 0x00 */ t4Vector Unknown00; // where it started
+    /* 0x10 */ t4Vector Unknown10; // its velocity
+    /* 0x20 */ tARGB Unknown20;
+    /* 0x30 */ t2Vector Unknown30[2]; // the texture corners
+    /* 0x40 */ float Unknown40;       // its age
+    /* 0x44 */ int Unknown44;         // the texture, from 24 on
+    /* 0x48 */ float Unknown48;       // the most opaque it gets
+    /* 0x4C */ char Unknown4C[4];
 };
 
 class cAIUnknown3E0Part99B0 {
@@ -203,12 +209,14 @@ public:
     void func_0012E0E8(cBoarder* boarder, float speed);
     void func_0012E6E8(cBoarder* boarder);
     void func_0012E918();
+    void func_0012E330(const tBoarderRenderVector& colour, const t4Vector& position, const t4Vector& a,
+                       const t4Vector& b, float amount);
 
     /* 0x0000 */ tBoardSprayParticle99B0 Unknown0000[30];
     /* 0x0960 */ int Unknown0960;
     /* 0x0964 */ int Unknown0964;
-    /* 0x0968 */ int Unknown0968;
-    /* 0x096C */ int Unknown096C;
+    /* 0x0968 */ float Unknown0968;
+    /* 0x096C */ float Unknown096C;
     /* 0x0970 */ cAIUnknown3E0PartA320 Unknown0970;
 };
 
