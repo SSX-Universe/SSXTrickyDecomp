@@ -474,12 +474,6 @@ void cEndRaceHandler::func_00113D58(cAI& ai)
 
 int func_0016BAA8(int score, int course);
 extern int D_0032ECA0;
-extern int D_003353F8;
-extern struct tAIUnknown335400 {
-    /* 0x0 */ int Unknown00;
-    /* 0x4 */ int Unknown04;
-    /* 0x8 */ int Unknown08;
-} D_00335400[];
 
 // The number of entries that aren't of kind 7.
 static inline int countEntries(const tAIUnknown335400* entries, int size)

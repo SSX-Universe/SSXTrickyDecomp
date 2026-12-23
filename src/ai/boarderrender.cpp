@@ -7,6 +7,7 @@
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
 #include "object/objunknown346488.h"
+#include "_Unknown/tu_001C7E90.h"
 
 // The parts of the rider's effects object below. Unnamed; each is called after its offset in the object.
 class cAIUnknown3E0Part0 {
@@ -95,14 +96,6 @@ public:
     /* 0x8020 */ cAIUnknown3E0Part8020 Unknown8020;
     /* 0x99B0 */ cAIUnknown3E0Part99B0 Unknown99B0;
     /* 0xB600 */ cAIUnknown3E0PartB600 UnknownB600;
-};
-
-// The object at 0x8 of cBoarderRender (unnamed; its allocation is called "BoaderShadow").
-class cAIUnknown008 {
-public:
-    cAIUnknown008();
-
-    /* 0x000 */ char Unknown000[0x180];
 };
 
 // A vertex as cPS2GraphicsMan::DrawMenuStrip takes it. Size 0x30.
@@ -314,7 +307,7 @@ cBoarderRender::cBoarderRender()
 {
     Unknown200.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC220);
     Unknown3E0 = new ("BoardSpray", 0) cAIUnknown3E0;
-    Unknown008 = new ("BoaderShadow", 0) cAIUnknown008;
+    Unknown008 = new ("BoaderShadow", 0) cUnknown1C8C38;
     Unknown3E4 = new ("PlayerIndicator", 0) cAIUnknown3E4;
     Unknown3E8 = new ("VisualAnger", 0) cAIUnknown3E8;
     Unknown00C.clear();

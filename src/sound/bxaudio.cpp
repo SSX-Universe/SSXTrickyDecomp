@@ -1868,35 +1868,35 @@ void cBXAudio::WipeoutHit(cBoarder* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/bxaudio", WipeoutSlideStart__8cBXAudioP15cWipeOutControl);
+INCLUDE_ASM("sound/bxaudio", WipeoutSlideStart__8cBXAudioP14cWipeOutMotion);
 #ifdef SKIP_ASM
 // 99.5%, see doc/problematic_functions.md
-void cBXAudio::WipeoutSlideStart(cWipeOutControl* wipeout)
+void cBXAudio::WipeoutSlideStart(cWipeOutMotion* wipeout)
 {
-    if (wipeout->Rider->Unknown5AE8 >= 0) {
+    if (wipeout->Unknown5AE8 >= 0) {
         return;
     }
-    if (wipeout->Rider->Unknown41C != 1 &&
-        CameraInRange(*static_cast<const t4Vector*>(&wipeout->Rider->Unknown140), 40.0f) < 0) {
+    if (wipeout->Unknown41C != 1 &&
+        CameraInRange(*static_cast<const t4Vector*>(&wipeout->Unknown140), 40.0f) < 0) {
         return;
     }
-    int vol = func_0020D928(7, static_cast<int>(wipeout->Rider->Unknown798));
+    int vol = func_0020D928(7, static_cast<int>(wipeout->Unknown798));
     if (vol > 127) {
         vol = 127;
     }
     if (vol < 0) {
         vol = 0;
     }
-    wipeout->Rider->Unknown5AEC = vol;
+    wipeout->Unknown5AEC = vol;
     SFX_Begin(0, 0x33);
     OPTS_Vol(vol);
     OPTS_VolControl(GetCurrAppliedVolumePtr(4));
-    OPTS_Position(&wipeout->Rider->Unknown140);
-    OPTS_Viewport(GetClosestCamera(wipeout ? wipeout->Rider : 0));
+    OPTS_Position(&wipeout->Unknown140);
+    OPTS_Viewport(GetClosestCamera(wipeout));
     OPTS_Ptr(wipeout);
     OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cBXAudio::HandleWipeoutSlide));
     OPTS_CloseOnEnd(false);
-    wipeout->Rider->Unknown5AE8 = SFX_End();
+    wipeout->Unknown5AE8 = SFX_End();
 }
 #endif
 
@@ -1905,13 +1905,13 @@ INCLUDE_ASM("sound/bxaudio", HandleWipeoutSlide__8cBXAudioP20cBankMonitorInstanc
 // Silences the slide while the rider is off the ground, and lets it go once the rider has no slide sound.
 void cBXAudio::HandleWipeoutSlide(cBankMonitorInstance* Inst, float Time)
 {
-    cWipeOutControl* wipeout = static_cast<cWipeOutControl*>(Inst->mPtr);
-    if (wipeout->Rider->Unknown5AE8 < 0) {
+    cWipeOutMotion* wipeout = static_cast<cWipeOutMotion*>(Inst->mPtr);
+    if (wipeout->Unknown5AE8 < 0) {
         Inst->Reset();
     } else if (wipeout->Unknown08 > 0.1f) {
         Inst->mBaseVol = 0;
     } else {
-        Inst->mBaseVol = wipeout->Rider->Unknown5AEC;
+        Inst->mBaseVol = wipeout->Unknown5AEC;
     }
 }
 #endif

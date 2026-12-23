@@ -241,6 +241,7 @@ public:
     void func_0014BB08(int state);
     void func_0014BD98();
     void func_0014C2A8();
+    void func_0014D928(int arg); // empty
     void func_0014D930();
     void func_0014D948();
     void func_0014D9C8();

@@ -115,7 +115,7 @@ unsigned int BXrand()
 
 INCLUDE_ASM("_Unknown/tu_0023D160", func_0023D4C8__FUi);
 #ifdef SKIP_ASM
-void func_0023D4C8__Fi(unsigned int seed)
+void func_0023D4C8(unsigned int seed)
 {
     D_00345E70.seed(seed);
 }

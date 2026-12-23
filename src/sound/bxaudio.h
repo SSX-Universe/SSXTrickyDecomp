@@ -10,15 +10,7 @@
 class cBoarder;
 struct tAudioUnknown7C;
 struct tInstanceRecord;
-
-// A rider's wipeout controller (RTTI name). Only the members the sounds read are declared.
-class cWipeOutControl {
-public:
-    /* 0x00 */ char Unknown00[8];
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ char Unknown0C[0x54];
-    /* 0x60 */ cBoarder* Rider;
-};
+class cWipeOutMotion; // the rider's wipeout motion (RTTI name, ai/boarderhandler.h)
 
 // One volume control's levels. Tricky's layout, not SSX 3's (tSoundVolume has no ducked level here). Size 0xC.
 struct tSoundVolume {
@@ -265,7 +257,7 @@ public:
     void Punch(cBoarder* puncher, cBoarder* victim);
     void Wipeout(cBoarder* rider, float boost);
     void WipeoutHit(cBoarder* rider);
-    void WipeoutSlideStart(cWipeOutControl* wipeout);
+    void WipeoutSlideStart(cWipeOutMotion* wipeout);
     void func_0021D680(cBoarder* rider);
     void func_0021D9B0(cBoarder* rider);
     // Sounds of a world instance (WorldSound is SSX 3's name).

@@ -160,9 +160,10 @@ int func_00230660(int line, const int& a);
 int func_002306C0(const int& a, const int& b);
 
 int func_00167E00(cAggressionManager* manager, int first, int second); // how two riders get on (0 to 2)
-int func_0016BAA8(int a, int b);
 void func_002CC938(void* data, int size); // clears a block
 }
+
+int func_0016BAA8(int a, int b);
 void func_00250C10(float angle, float* sine, float* cosine);
 
 extern cAggressionManager* D_003352B4;

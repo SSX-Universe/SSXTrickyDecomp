@@ -1608,13 +1608,13 @@ void cBXAudio::func_002347C8(cBoarder* rider, cBoarder* opponent)
             int opponentTalks = 0;
             if (rider->Unknown41C == 1 || rider == focus ||
                 func_00167E00(D_003352B4, rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38) == 1 ||
-                (rider->Slots[opponent->Unknown460].Unknown00 > 60.0f &&
-                 rider->Slots[opponent->Unknown460].Unknown0C > 0)) {
+                (rider->Slots[opponent->Unknown460].Unknown10 > 60.0f &&
+                 rider->Slots[opponent->Unknown460].Unknown1C > 0)) {
                 riderTalks = 1;
             }
             if (opponent->Unknown41C == 1 || opponent == focus ||
                 func_00167E00(D_003352B4, opponent->Unknown464->Unknown38, rider->Unknown464->Unknown38) == 1 ||
-                opponent->Slots[rider->Unknown460].Unknown00 > 60.0f) {
+                opponent->Slots[rider->Unknown460].Unknown10 > 60.0f) {
                 opponentTalks = 1;
             }
             if (opponentTalks || riderTalks) {
@@ -1686,7 +1686,7 @@ int func_00234C38(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
     case 0:
     case 1:
         if ((rider->Unknown118 && rider->Unknown120 == opponent->Unknown460) ||
-            rider->Slots[opponent->Unknown460].Unknown00 > 60.0f) {
+            rider->Slots[opponent->Unknown460].Unknown10 > 60.0f) {
             result = 1;
         }
         break;

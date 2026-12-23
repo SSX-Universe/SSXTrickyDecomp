@@ -151,7 +151,7 @@ void cAI::func_00110FA0()
 
 INCLUDE_ASM("ai/ai", func_00111108__3cAIii);
 #ifdef SKIP_ASM
-void func_0023D4C8(int seed);
+void func_0023D4C8(unsigned int seed);
 int func_002CDFD8();
 
 static inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
@@ -181,7 +181,7 @@ void cAI::func_00111108(int load, int restart)
             Unknown4F8 = 1;
             if (!UnknownE0 && !UnknownDC) {
                 for (int i = 0; i < roster->Count; i++) {
-                    RecoverControl.func_002010C8(Boarders[i], 1);
+                    Unknown124.func_002010C8(Boarders[i], 1);
                 }
             }
         } else {
@@ -189,9 +189,9 @@ void cAI::func_00111108(int load, int restart)
                 tUnknown201A98 options;
                 options.func_00201A98();
                 if (UnknownE0 || UnknownDC) {
-                    RecoverControl.func_00201790(Boarders[i], 1, options);
+                    Unknown124.func_00201790(Boarders[i], 1, options);
                 } else {
-                    RecoverControl.func_00201790(Boarders[i], 0, options);
+                    Unknown124.func_00201790(Boarders[i], 0, options);
                 }
             }
         }

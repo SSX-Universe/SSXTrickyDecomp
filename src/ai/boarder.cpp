@@ -514,7 +514,7 @@ void cBoarder::func_0011A348(tPathEventNode* event)
     if (isEventNew(Unknown384, Unknown388, event->Type)) {
         if (D_00337C58->Unknown730->LessonMan) {
             if (event->Type == 0x10) {
-                func_0014D928(D_00337C58->Unknown730->LessonMan, event->Arg);
+                D_00337C58->Unknown730->LessonMan->func_0014D928(event->Arg);
             }
             if (event->Type == 0xA) {
                 D_00337C58->Unknown730->LessonMan->func_0014D930();

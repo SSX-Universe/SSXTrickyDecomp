@@ -646,7 +646,6 @@ public:
     void func_00181D60();
     void func_00180848();
     int func_00180A10();
-    int func_0017F1F0(int rider);
     int func_00181D70();
     int func_00181D78();
     int func_00181D80();
@@ -787,7 +786,6 @@ public:
     virtual void func_00111820(int arg);
     virtual void func_00111708();
     virtual void func_00111738(int arg);
-    void func_001128B8();
     void func_00112920();
     void forceAIState(tAIState state);
     int func_00112848();

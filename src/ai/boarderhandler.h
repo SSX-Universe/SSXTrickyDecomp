@@ -6,7 +6,7 @@
 #include "ai/ai.h"
 
 class cAIUnknown3E0;
-class cAIUnknown008;
+class cUnknown1C8C38;
 class cAIUnknown3E4;
 class cAIUnknown3E8;
 
@@ -54,7 +54,8 @@ class cWipeoutMotionState {
 public:
     /* 0x00 */ int StateSize;
     /* 0x04 */ int StateMarker;
-    /* 0x08 */ char Unknown08[0x58];
+    /* 0x08 */ float Unknown08; // over 0.1 the slide sound is silent
+    /* 0x0C */ char Unknown0C[0x54];
 };
 
 class cWipeOutRecoverMotionState {
@@ -237,7 +238,7 @@ public:
 
     /* 0x000 */ // cBoarder virtual base pointer
     /* 0x004 */ int Unknown004;
-    /* 0x008 */ cAIUnknown008* Unknown008; // the shadow (0x180 bytes)
+    /* 0x008 */ cUnknown1C8C38* Unknown008; // the shadow (0x180 bytes)
     /* 0x00C */ tBoarderValue Unknown00C;
     /* 0x020 */ tBoarderRenderRecord Unknown020;
     /* 0x200 */ tBoarderRenderRecord Unknown200;

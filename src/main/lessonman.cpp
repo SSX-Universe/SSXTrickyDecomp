@@ -286,7 +286,7 @@ void cLessonMan::func_0014D898()
 }
 #endif
 
-void func_0014D928()
+void cLessonMan::func_0014D928(int)
 {
 }
 

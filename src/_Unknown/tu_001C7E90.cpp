@@ -6,6 +6,7 @@
 #include "math/matrix.h"
 #include "math/vector.h"
 #include "render/ps2graphicsman.h"
+#include "_Unknown/tu_001C7E90.h"
 
 extern int D_0032DB6C;
 extern t3Vector D_003D0D70;
@@ -14,24 +15,6 @@ extern t3Vector D_003D0D90;
 extern t3Vector D_003D0DA0;
 extern t3Vector D_003D0DB0;
 extern t3Vector D_003D0DC0;
-
-// A shadow-like object with a frame texture of its own (unnamed). Size at least 0x17C.
-class cUnknown1C8C38 {
-public:
-    cUnknown1C8C38();
-    void func_001C8BC8(); // queues it with the graphics manager's patch manager
-    void func_001C8C70(); // makes its texture if it has none
-
-    /* 0x000 */ char Unknown000[0xC];
-    /* 0x00C */ t3Vector Position;
-    /* 0x018 */ char Unknown018[0x78];
-    /* 0x090 */ t4Matrix Unknown090;
-    /* 0x0D0 */ t4Matrix Unknown0D0;
-    /* 0x110 */ char Unknown110[0x60];
-    /* 0x170 */ int Texture; // -1 until it is made
-    /* 0x174 */ int TextureWidth;
-    /* 0x178 */ int TextureHeight;
-};
 
 // descriptive name
 struct tSnowCell {
