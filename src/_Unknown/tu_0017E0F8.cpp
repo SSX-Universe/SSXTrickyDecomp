@@ -1,4 +1,13 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "main/loadmodules.h"
+
+class cVideoLoadModule : public cLoadModule {
+public:
+    virtual ~cVideoLoadModule();
+    virtual int unknownSlot3();
+};
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", cGame__cGame);
 
@@ -78,7 +87,13 @@ void func_001819C0()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001819C8);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot3__16cVideoLoadModule);
+#ifdef SKIP_ASM
+int cVideoLoadModule::unknownSlot3()
+{
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001819D0);
 
@@ -86,4 +101,9 @@ void func_001819D8()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001819E0);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", _$_16cVideoLoadModule);
+#ifdef SKIP_ASM
+cVideoLoadModule::~cVideoLoadModule()
+{
+}
+#endif

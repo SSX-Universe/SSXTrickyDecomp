@@ -217,7 +217,7 @@ public:
     /* 0xCC */ cList UnknownCC;
     /* 0xF0 */ int UnknownF0;
     /* 0xF4 */ int UnknownF4;
-    /* 0xF8 */ int UnknownF8;
+    /* 0xF8 */ cFE3DState* UnknownF8;
     /* 0xFC */ cFE3DMovieGeometry* UnknownFC[10];
     /* 0x124 */ void* Unknown124;
 };
