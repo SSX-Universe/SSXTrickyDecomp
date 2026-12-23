@@ -4,6 +4,11 @@
 #include "fe/fe3dscene.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dwidgets.h"
+#ifdef SKIP_ASM
+// This order: the file's static initialiser builds the record first.
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
+#endif
 
 // The menu commands a screen can show, by the ID of their entry. Size 0xC.
 struct tFE3DUnknown347F20 {
@@ -495,7 +500,7 @@ void cFE3DUnknown2759F0::func_00275C60()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", func_00275C88);
+INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$_$_10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", unknownSlot22__13cFE3DTextIcon);
 #ifdef SKIP_ASM

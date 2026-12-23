@@ -10,6 +10,11 @@
 #include "object/counternode.h"
 #include "object/objnodes.h"
 #include "video/videostreamman.h"
+#ifdef SKIP_ASM
+// This order: the file's static initialiser builds the record first.
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
+#endif
 
 // The scripts a front-end camera can play.
 extern tFE3DCameraScriptEntry D_00347208[];
@@ -855,7 +860,7 @@ void cFE3DCameraCombined::func_0026C370(int index)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", func_0026C380);
+INCLUDE_ASM("fe/fe3danim", _GLOBAL_$I$_$_9cFE3DAnim);
 
 INCLUDE_ASM("fe/fe3danim", func_0026C428__19cFE3DCameraCombined);
 

@@ -5,6 +5,11 @@
 #endif
 #include "fe/fe3dstates_character.h"
 #include "realmem.h"
+#ifdef SKIP_ASM
+// This order: the file's static initialiser builds the record first.
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterSelect);
 
@@ -554,7 +559,7 @@ void cFE3DStateCustomBody::func_0028DE90(cFE3DWidget* widget)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstates_character", func_0028DF58);
+INCLUDE_ASM("fe/fe3dstates_character", _GLOBAL_$I$func_00274F18__25cFE3DStateCharacterSelect);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E000);
 

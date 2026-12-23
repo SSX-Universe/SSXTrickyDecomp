@@ -1,6 +1,11 @@
 // Descriptive file name (the real one isn't known).
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstates_character.h"
+#ifdef SKIP_ASM
+// This order: the file's static initialiser builds the record first.
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
+#endif
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot40__9cFE3DMenuP9cListNode);
 #ifdef SKIP_ASM
@@ -199,7 +204,7 @@ INCLUDE_ASM("fe/fe3dmenu", unknownSlot36__9cFE3DMenuP8t3VectorT1);
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot37__9cFE3DMenuP8t4Vector);
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F1F8);
+INCLUDE_ASM("fe/fe3dmenu", _GLOBAL_$I$unknownSlot40__9cFE3DMenuP9cListNode);
 
 INCLUDE_ASM("fe/fe3dmenu", onListNode__22cListFE3DWMenuFormatOpP9cListNode);
 
