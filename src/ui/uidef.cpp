@@ -8,6 +8,7 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#include "_Unknown/tu_00270038.h"
 #endif
 
 INCLUDE_ASM("ui/uidef", destroyListNode__10cFE3DGroup);
@@ -20,6 +21,23 @@ void cFE3DGroup::destroyListNode()
 #endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot10__10cFE3DGroupi);
+#ifdef SKIP_ASM
+void cFE3DGroup::unknownSlot10(int value)
+{
+    if (Unknown14) {
+        cPS2GraphicsMan* graphics = static_cast<cApplication*>(D_00337C58)->Unknown724;
+        int saved = graphics->func_001E9448();
+        graphics->func_001E9458(saved + Unknown70);
+        cUnknown270218 matrix;
+        static_cast<t4Matrix&>(matrix) = t4Matrix::Identity;
+        func_002ABC18(&matrix, reinterpret_cast<const t4Matrix*>(value));
+        cListFE3DRenderOp op;
+        op.Unknown4 = reinterpret_cast<int>(&matrix);
+        List.traverseFlat(&op);
+        graphics->func_001E9458(saved);
+    }
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot11__10cFE3DGroup);
 #ifdef SKIP_ASM

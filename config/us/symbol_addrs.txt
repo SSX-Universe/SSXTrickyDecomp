@@ -4918,6 +4918,7 @@ __22cFE3DStateDifficultSel = 0x0029D928; //type:func
 func_00276430__22cFE3DStateDifficultSel = 0x0029D960; //type:func
 _vt$18cFE3DStateVenueSel = 0x003B2E10;
 __tf15cFE3DStateVideo = 0x002ABBC8; // type:func
+func_002ABC18__FP8t4MatrixPC8t4Matrix = 0x002ABC18; //type:func
 func_002ABC60__10cFE3DGroupP9cListNode = 0x002ABC60; //type:func
 func_002ABC68__10cFE3DGroupP9cListNode = 0x002ABC68; //type:func
 destroyListNode__10cFE3DGroup = 0x002ABC70; //type:func

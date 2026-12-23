@@ -197,11 +197,16 @@ public:
     virtual void* onListNode(cListNode* pNode);
 };
 
+struct t4Matrix;
+
+// Copies a matrix, eight bytes at a time (0x002ABC18, outside this unit).
+void func_002ABC18(t4Matrix* out, const t4Matrix* in);
+
 class cListFE3DRenderOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode);
 
-    /* 0x4 */ int Unknown4;
+    /* 0x4 */ int Unknown4; // the address of the matrix to draw with; cFE3DThing's slot 10 takes it as an int
 };
 
 class cListFE3DResetActivityOp : public cListOperator {
