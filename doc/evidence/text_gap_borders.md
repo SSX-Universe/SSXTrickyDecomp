@@ -359,6 +359,23 @@ has the class's vtable functions or methods.
 | `_Unknown/unk_00259028` | 259028 | `_Unknown/tu_00257DC0` |
 | `_Unknown/unk_002B7BF8` | 2B7BF8 | `_Unknown/tu_002B79F8` |
 
+### Copies of inline functions
+
+These units held only functions that GCC writes at the end of a file: copies of inline functions and type info. The
+file before each one uses their classes. With the list operators, `cFE3DWGroup`, `cFE3DState` and the text entries
+defined in their headers, the merged unit's object writes every function of the small unit, in retail's order, from the
+unit's own code and with nothing left over. The one exception is the copy of `__builtin_delete`: it comes out in its
+place too, but only once `operator delete` is inline (tested, not landed yet). The next unit starts with a file's own
+code, so the file ends where the small unit ended.
+
+| Small unit | Range | Now in | Static initialiser of that file | Sign that the small unit isn't a file of its own |
+|---|---|---|---|---|
+| `_Unknown/tu_00269388` | 269388-269A70 | `_Unknown/tu_00268940` | 268C38 | `cListFE3DOffsetOp`'s and `cFE3DWGroup`'s copies, used by `cFE3DDialog`; its end, `__tf17cListFE3DOffsetOp`, is the last function of our object |
+| `_Unknown/tu_0026FAA0` | 26FAA0-26FE50 | `fe/fe3dmenu` | 26F1F8 | the operators' copies, used by `cFE3DMenu`; its end, `__tf17cListFE3DOffsetOp`, is the last function of our object |
+| `_Unknown/tu_002766B8` | 2766B8-276BE8 | `fe/fe3dstate` | 275C88 | the operators' type info, used by `cFE3DWGroup`'s copies before it; its end, `__tf13cListOperator`, is the last function of our object |
+| `_Unknown/tu_0028EB40` | 28EB40-28F260 | `fe/fe3dstates_character` | 28DF58 | as above |
+| `_Unknown/tu_0029E200` | 29E200-29E920 | `fe/fe3dstates_title` | 29D688 | as above |
+
 ## Small units kept
 
 | Unit | Address | Why it stays |
