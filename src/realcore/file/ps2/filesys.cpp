@@ -750,7 +750,7 @@ void iFILESYS_CommandCompleteCallback(int success)
     FILEOPERATION_def* fop;
 
     D_0034EEC0.waitlevel++;
-    fop = D_0034EEC0.exec;
+    fop = const_cast<FILEOPERATION_def*>(D_0034EEC0.exec);
     if (fop != 0) {
         if (fop->cancelled) {
             fop->status = -1;

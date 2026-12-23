@@ -1,16 +1,54 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
+#include "cdvd_internal.h"
 #include "reallocale.h"
+
+class cUnknownTextTable;
+
+// Descriptive name: a little-endian number of the given width.
+static inline unsigned int getLittleEndian(const void* src, int bytes)
+{
+    const unsigned char* s = static_cast<const unsigned char*>(src);
+    int shift = 0;
+    unsigned int value = 0;
+
+    while (bytes--) {
+        value += *s++ << shift;
+        shift += 8;
+    }
+    return value;
+}
 #endif
 
-INCLUDE_ASM("realcore/std/cmn/locale", func_002C4ED8);
-
-INCLUDE_ASM("realcore/std/cmn/locale", func_002C5038);
+INCLUDE_ASM("realcore/std/cmn/locale", LOCALE_getstate);
 #ifdef SKIP_ASM
-void func_002C5038(unsigned short* dest, int flag, unsigned int value)
+int LOCALE_getstate(const void* data, unsigned int state)
 {
-    if (!flag) {
+    const LOCALE_HEADER* header = static_cast<const LOCALE_HEADER*>(data);
+
+    switch (state) {
+    case 0:
+        return getLittleEndian(&header->languageid, 2);
+    case 1:
+        return getLittleEndian(&header->languagecount, 2);
+    case 2: {
+        const LOCALE_LANGUAGE* language = reinterpret_cast<const LOCALE_LANGUAGE*>(
+            static_cast<const char*>(data) + getLittleEndian(&header->LanguageOffsets[header->languageid], 4));
+        return getLittleEndian(&language->stringcount, 4);
+    }
+    case 3:
+        return getLittleEndian(&header->flags, 4) & 1;
+    }
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("realcore/std/cmn/locale", LOCALE_setstate);
+#ifdef SKIP_ASM
+void LOCALE_setstate(unsigned short* dest, int skip, unsigned int value)
+{
+    if (!skip) {
         dest[7] = value;
         unsigned char* bytes = reinterpret_cast<unsigned char*>(&dest[7]);
         for (int i = 2; i != 0; i--) {
@@ -23,18 +61,48 @@ void func_002C5038(unsigned short* dest, int flag, unsigned int value)
 
 INCLUDE_ASM("realcore/std/cmn/locale", func_002C5070);
 #ifdef SKIP_ASM
+// bsearch's comparator for the index: the 16-bit key minus the entry's id.
 int func_002C5070(const unsigned short* key, const unsigned char* bytes)
 {
-    int shift = 0;
-    unsigned int value = 0;
-    for (int i = 1; i != -1; i--) {
-        value += *bytes++ << shift;
-        shift += 8;
-    }
-    return *key - static_cast<unsigned short>(value);
+    return *key - static_cast<unsigned short>(getLittleEndian(bytes, 2));
 }
 #endif
 
-INCLUDE_ASM("realcore/std/cmn/locale", func_002C50B0);
+INCLUDE_ASM("realcore/std/cmn/locale", getstringidbyindex);
+#ifdef SKIP_ASM
+// Looks a string id up in a file's index: 4-byte entries after its header, sorted by id. Returns the
+// entry's second halfword (the string number), or -1 when the id isn't there.
+int getstringidbyindex(unsigned short key, const LOCALE_INDEX* index)
+{
+    const void* found = func_002FA258(&key, index + 1, getLittleEndian(&index->stringcount, 4), 4,
+                                      reinterpret_cast<tCdCompare>(func_002C5070));
+    if (found) {
+        return getLittleEndian(static_cast<const unsigned char*>(found) + 2, 2);
+    }
+    return -1;
+}
+#endif
 
 INCLUDE_ASM("realcore/std/cmn/locale", func_002C5160__FP17cUnknownTextTablei);
+#ifdef SKIP_ASM
+// Partial (96.1%, SN compiler): only the registers of id and language differ.
+// The string of an id in the current language, or 0 when it is out of range (SSX 3's LOCALE_getstr). A file with an
+// index maps the id through it first.
+const unsigned short* func_002C5160(cUnknownTextTable* table, int id)
+{
+    const char* data = reinterpret_cast<const char*>(table);
+    const LOCALE_HEADER* header = reinterpret_cast<const LOCALE_HEADER*>(table);
+
+    if (getLittleEndian(&header->flags, 4) & 1) {
+        id = getstringidbyindex(
+            id, reinterpret_cast<const LOCALE_INDEX*>(data + getLittleEndian(&header->chunksize, 4)));
+    }
+    const LOCALE_LANGUAGE* language = reinterpret_cast<const LOCALE_LANGUAGE*>(
+        data + getLittleEndian(&header->LanguageOffsets[getLittleEndian(&header->languageid, 2)], 4));
+    if (id >= 0 && static_cast<unsigned int>(id) < getLittleEndian(&language->stringcount, 4)) {
+        return reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(language) +
+                                                       getLittleEndian(&language->StringOffsets[id], 4));
+    }
+    return 0;
+}
+#endif

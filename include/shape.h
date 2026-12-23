@@ -1,32 +1,43 @@
 #ifndef SHAPE_H
 #define SHAPE_H
 
-// EA's shape (texture) library. Struct and member names are SSX 3's.
+// EA's shape (texture) library. The structs are EA's (PSP debug info).
 
-// One image's header, or a block attached to it (the low byte of Unknown00 is the type; the rest the offset of the next
-// block, or 0). Only the members used by decompiled code are declared.
+// One image's header, or a block attached to it.
 struct SHAPE {
-    /* 0x00 */ int Unknown00;
+    /* 0x0 */ unsigned int type : 8;
+    /* 0x0 */ int next : 24; // the offset of the next block, or 0
+    /* 0x4 */ short width;
+    /* 0x6 */ short height;
+    /* 0x8 */ short centerx;
+    /* 0xA */ short centery;
+    /* 0xC */ int shapex : 12;
+    /* 0xC */ unsigned int referenced : 1;
+    /* 0xC */ unsigned int swizzled : 1;
+    /* 0xC */ unsigned int transposed : 1;
+    /* 0xC */ unsigned int reserved : 1;
+    /* 0xC */ int shapey : 12;
+    /* 0xC */ unsigned int mipmaps : 4;
 };
 
 // A shape file: its header, then a directory of the images in it.
-struct tShapeImage {
-    /* 0x0 */ char Shortname[4];
-    /* 0x4 */ int Offset; // from the start of the file
+struct SHAPETABLEENTRY {
+    /* 0x0 */ char id[4];
+    /* 0x4 */ int offset; // from the start of the file
 };
 
-struct tShapeFile {
-    /* 0x00 */ char MagicWord[4];
-    /* 0x04 */ int FileSize;
-    /* 0x08 */ int ImageCount;
-    /* 0x0C */ char Format[4];
-    /* 0x10 */ tShapeImage ShapeImages[1]; // ImageCount of them
+struct SHAPEFILE {
+    /* 0x00 */ char type[4];
+    /* 0x04 */ int len;
+    /* 0x08 */ int num;
+    /* 0x0C */ char creator[4];
+    /* 0x10 */ SHAPETABLEENTRY tbl[1]; // num of them
 };
 
 // Inline in retail too (SSX 3's shape.h).
 inline void* INLINESHAPE_pointer(void* file, int index)
 {
-    return static_cast<char*>(file) + static_cast<tShapeFile*>(file)->ShapeImages[index].Offset;
+    return static_cast<char*>(file) + static_cast<SHAPEFILE*>(file)->tbl[index].offset;
 }
 
 // The image that entry index of the directory points to, or 0 (hand-written asm).

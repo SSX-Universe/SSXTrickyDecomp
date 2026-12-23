@@ -10,11 +10,12 @@ char* SHAPE_longname(const SHAPE* shape)
 {
     if (shape != 0) {
         do {
-            if (*reinterpret_cast<const unsigned char*>(shape) == 0x70) {
+            if (shape->type == 0x70) {
                 return const_cast<char*>(reinterpret_cast<const char*>(shape) + 4);
             }
-            if (shape->Unknown00 & 0xFFFFFF00) {
-                shape = reinterpret_cast<const SHAPE*>(reinterpret_cast<const char*>(shape) + (shape->Unknown00 >> 8));
+            int header = *reinterpret_cast<const int*>(shape); // type and next in one word
+            if (header & 0xFFFFFF00) {
+                shape = reinterpret_cast<const SHAPE*>(reinterpret_cast<const char*>(shape) + (header >> 8));
             } else {
                 shape = 0;
             }

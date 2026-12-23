@@ -74,7 +74,7 @@ struct HANDLE_def {
 
 // The file system's state (SSX 3's gFileDevice). Size 0x34.
 // waitlevel is volatile, as in SSX 3: iFILESYS_CommandCompleteCallback changes it on the disc reader thread, and its asm
-// reads it again straight after storing it.
+// reads it again straight after storing it. exec points to a volatile operation in the PSP debug info.
 struct FILE_FILEDEVICE {
     /* 0x00 */ int maxfileops;  // operation slots
     /* 0x04 */ int maxopen;     // open-file slots
@@ -82,7 +82,7 @@ struct FILE_FILEDEVICE {
     /* 0x0C */ int numopsqueued;
     /* 0x10 */ volatile int waitlevel;
     /* 0x14 */ MUTEX mutex;
-    /* 0x20 */ FILEOPERATION_def* exec;    // the operation being run
+    /* 0x20 */ volatile FILEOPERATION_def* exec; // the operation being run
     /* 0x24 */ FILEOPERATION_def* oplist;  // maxfileops operations, then maxopen handles
     /* 0x28 */ char* handlelist;           // maxopen HANDLE_defs
     /* 0x2C */ FILEOPERATION_def* opqhead; // queued operations, by priority
