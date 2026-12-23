@@ -62,7 +62,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     func_0014B5A8();
     UnknownA0 = 20.0f;
     UnknownA4 = 20.0f;
-    TrickInfo.Unknown00 = D_00337C58->Unknown60;
+    TrickInfo.Font = D_00337C58->Unknown60;
     Unknown4E8 = 0;
     Unknown50C = 0;
     UnknownB0 = 0;
@@ -552,7 +552,7 @@ void func_0014C2D0(cLessonMan* man, cScreenOverlay* overlay)
         func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEA8),
         riderRecord(man->Unknown510).Unknown04);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    func_0019D770(overlay->Unknown08, 1.04f, 320.0f, 65.0f, title);
+    overlay->Unknown08->func_0019D770(1.04f, 320.0f, 65.0f, title);
     tAIUnknownSlotInfo* slot = reinterpret_cast<tAIUnknownSlotInfo*>(data.func_00163F18(data.func_00166580(0)));
     if (slot->func_00164060() >= man->Unknown50C) {
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -562,13 +562,13 @@ void func_0014C2D0(cLessonMan* man, cScreenOverlay* overlay)
     unsigned short page[0x10];
     func_0017CE38(page,
         func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xE6A), man->Unknown50C + 1);
-    float pageWidth = func_0019DC78(reinterpret_cast<tFE3DFont*>(overlay->Unknown08), page, 0, 1.12f);
-    func_0019D568(overlay->Unknown08, 1.12f, 212.0f, 110.0f, page);
+    float pageWidth = overlay->Unknown08->textExtent(page, 0, 1.12f);
+    overlay->Unknown08->func_0019D568(1.12f, 212.0f, 110.0f, page);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     unsigned short number[0x20];
     func_0017CE38(number,
         func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEA7), man->Unknown4E8 + 1);
-    func_0019D770(overlay->Unknown08, 0.61f, 318.0f, 155.0f, number);
+    overlay->Unknown08->func_0019D770(0.61f, 318.0f, 155.0f, number);
     unsigned short progress[0x20]; // made but not drawn
     func_0017CE38(progress,
         func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xE6B),
@@ -635,13 +635,13 @@ void func_0014C2D0(cLessonMan* man, cScreenOverlay* overlay)
     gGenTrickName(name, &func_00154638(man->Unknown510, man->Unknown4E8)->Name);
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     if (static_cast<unsigned int>(func_002FD260(name)) < 53) {
-        reinterpret_cast<cFont*>(overlay->Unknown04)->func_0019D6E0(0.9f, 314.0f, 187.0f, name);
+        overlay->Unknown04->func_0019D6E0(0.9f, 314.0f, 187.0f, name);
     } else {
-        reinterpret_cast<cFont*>(overlay->Unknown04)->func_0019D6E0(0.765f, 314.0f, 189.0f, name);
+        overlay->Unknown04->func_0019D6E0(0.765f, 314.0f, 189.0f, name);
     }
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.9804f, 0.7843f, 0.1686f));
     if (slot->func_00164258(man->Unknown4E8)) {
-        func_0019D770(overlay->Unknown04, 0.8f, 320.0f, 345.0f,
+        overlay->Unknown04->func_0019D770(0.8f, 320.0f, 345.0f,
             func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xC93));
     }
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
@@ -656,15 +656,15 @@ void func_0014C2D0(cLessonMan* man, cScreenOverlay* overlay)
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         overlay->func_001C0068(0x73, 40.0f, y, 0, 1.0f, 1.0f);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
-        func_0019D568(overlay->Unknown04, 0.73f, 64.0f, y + 4.0f,
+        overlay->Unknown04->func_0019D568(0.73f, 64.0f, y + 4.0f,
             func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1D7));
     }
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     if (man->UnknownB0 == 0) {
-        func_0019D770(overlay->Unknown04, 0.73f, 320.0f, 399.0f,
+        overlay->Unknown04->func_0019D770(0.73f, 320.0f, 399.0f,
             func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xDD9));
     } else if (man->UnknownB0 == 1) {
-        func_0019D770(overlay->Unknown04, 0.73f, 320.0f, 399.0f,
+        overlay->Unknown04->func_0019D770(0.73f, 320.0f, 399.0f,
             func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xDDA));
     }
 }

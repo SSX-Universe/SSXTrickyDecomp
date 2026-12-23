@@ -97,17 +97,9 @@ void cRollerNode::expire(const bool runscript)
 }
 #endif
 
-#ifdef SKIP_ASM
-// SSX 3's name: clamps x to [lo, hi].
-static inline float bracket(float lo, float x, float hi)
-{
-    return x < lo ? lo : hi < x ? hi : x;
-}
-#endif
-
 INCLUDE_ASM("object/railmannode", update__11cRollerNode);
 #ifdef SKIP_ASM
-// 95.4%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 // It tumbles under gravity and drag until its smoothed energy runs low or its last hit is ten seconds ago; then it
 // stops and expires.
 void cRollerNode::update()
