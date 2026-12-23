@@ -4,7 +4,7 @@
 #include "common.h"
 #include "math/vector.h"
 
-class cControllerNode;
+class cBxSortObjNode;
 
 // descriptive names (the real ones aren't known; the SSX 3 decomp has no equivalent, it keeps its objects in a
 // nash octree instead): the object at 0x30 of the game (cAIUnknown30) keeps a sorted list of box edges per axis,
@@ -20,22 +20,22 @@ struct tBroadPhaseEdge {
     /* 0x10 */ int Unknown10;
 };
 
-// A box a node keeps in the game's broad phase list (descriptive name). Size 0x90.
+// A box a node keeps in the game's broad phase list (descriptive name); a rider has one too. Size 0x88.
 class cBroadPhaseBox {
 public:
     cBroadPhaseBox();
     // Points the six edges at the instance's bounding box min and max (descriptive name).
     void func_00150818(const t3vect* min, const t3vect* max);
+    void func_00123098(t4vect* box); // in ai/boarder
 
-    void setOwner(cControllerNode* node) { Owner = node; }
+    void setOwner(cBxSortObjNode* node) { Owner = node; }
 
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04;
     /* 0x08 */ tBroadPhaseEdge Lower[3]; // x, y, z
     /* 0x44 */ tBroadPhaseEdge Upper[3];
     /* 0x80 */ int Index; // what the list returned when the box was added
-    /* 0x84 */ cControllerNode* Owner;
-    /* 0x88 */ char Unknown88[8];
+    /* 0x84 */ cBxSortObjNode* Owner;
 };
 
 #endif /* OBJECT_BROADPHASEBOX_H */
