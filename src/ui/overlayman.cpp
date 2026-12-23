@@ -16,6 +16,7 @@
 #include "ui/overlayman.h"
 #include "ui/backdropoverlay.h"
 #include "ui/saveoverlay.h"
+#include "fe/fe3dwidgets.h"
 #include "ui/resultsoverlay.h"
 #include "ui/replayoverlay.h"
 #include "ui/overlayman_callees.h"

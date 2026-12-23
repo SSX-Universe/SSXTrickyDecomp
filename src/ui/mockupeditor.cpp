@@ -2,7 +2,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "bx/appman.h"
-#include "fe/fe3dwidgets.h"
+#include "_Unknown/tu_00196128.h"
 #include "input/padcache.h"
 #include "render/bxps2tex.h"
 #include "render/font.h"

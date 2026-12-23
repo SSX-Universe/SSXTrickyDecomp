@@ -5,7 +5,7 @@
 #include "main/loadmodules.h"
 #include "main/memcard.h"
 #include "fe/fe3dscene.h"
-#include "fe/fe3dwidgets.h"
+#include "_Unknown/tu_00196128.h"
 
 #pragma interface
 

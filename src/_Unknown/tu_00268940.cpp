@@ -58,18 +58,18 @@ void cFE3DDialog::func_00268308()
     if (func_00268D90()) {
         height -= Unknown154 - overlap;
     }
-    func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, 0, width, height);
+    func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, width, height, 0);
     if (Unknown154 != 0.0f) {
         x = Unknown80.Vector.X + inset;
         y = Unknown80.Vector.Y + Unknown154 - half;
         width = Unknown100.Vector.X - (inset + inset);
         height = half - overlap;
         if (func_00268DB0()) {
-            func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, 0, width, height);
+            func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, width, height, 0);
         }
         if (func_00268D90()) {
             y = Unknown80.Vector.Y + Unknown100.Vector.Y - Unknown154 + overlap;
-            func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, 0, width, height);
+            func_001FC178(func_002AC4B0(this, Unknown140[0]), x, y, width, height, 0);
         }
         graphics->func_001E9458(saved + 1);
         D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown158));
@@ -78,18 +78,18 @@ void cFE3DDialog::func_00268308()
         if (func_00268DB0()) {
             x = Unknown80.Vector.X;
             y = Unknown80.Vector.Y;
-            func_001FC178(func_002AC4B0(this, Unknown140[1]), x, y, 0, width, height);
+            func_001FC178(func_002AC4B0(this, Unknown140[1]), x, y, width, height, 0);
             x = Unknown80.Vector.X + Unknown100.Vector.X;
             y = Unknown80.Vector.Y;
-            func_001FC178(func_002AC4B0(this, Unknown140[2]), x, y, 8, width, height);
+            func_001FC178(func_002AC4B0(this, Unknown140[2]), x, y, width, height, 8);
         }
         if (func_00268D90()) {
             x = Unknown80.Vector.X + Unknown100.Vector.X;
             y = Unknown80.Vector.Y + Unknown100.Vector.Y;
-            func_001FC178(func_002AC4B0(this, Unknown140[3]), x, y, 0xC, width, height);
+            func_001FC178(func_002AC4B0(this, Unknown140[3]), x, y, width, height, 0xC);
             x = Unknown80.Vector.X;
             y = Unknown80.Vector.Y + Unknown100.Vector.Y;
-            func_001FC178(func_002AC4B0(this, Unknown140[4]), x, y, 4, width, height);
+            func_001FC178(func_002AC4B0(this, Unknown140[4]), x, y, width, height, 4);
         }
         graphics->func_001E9458(saved);
     }

@@ -1,7 +1,7 @@
 #ifndef FE_FE3DWIDGETS_H
 #define FE_FE3DWIDGETS_H
 
-#include "fe/fe3dstate.h"
+#include "fe/fe3dwidget.h"
 #include "_Unknown/tu_00196128.h"
 #include "render/font.h"
 #include "render/bxps2tex.h"

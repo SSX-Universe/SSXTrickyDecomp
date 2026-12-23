@@ -4,7 +4,7 @@
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 
-#pragma implementation "fe3dstate.h"
+#pragma implementation "fe3dwidget.h"
 #endif
 #include "fe/fe3dstate.h"
 

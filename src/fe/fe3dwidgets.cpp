@@ -4,6 +4,7 @@
 #pragma implementation "fe3dwidgets.h"
 #pragma implementation "fe3dwentry.h"
 #endif
+#include "fe/fe3dstate.h"
 #include "fe/fe3dwidgets.h"
 #include "bx/appman.h"
 #include "fe/fe3dscene.h"

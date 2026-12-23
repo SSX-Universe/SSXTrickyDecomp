@@ -15,7 +15,7 @@
 #include "input/padcache.h"
 #include "math/vector.h"
 #include "ui/overlayman_callees.h"
-#include "fe/fe3dwidgets.h"
+#include "_Unknown/tu_00196128.h"
 #include "render/bxps2tex.h"
 #include "_Unknown/tu_00154688.h"
 
