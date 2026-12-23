@@ -186,6 +186,7 @@ public:
     void func_00175DE0(const char* name, int arg);
     int func_00175E50();
     void func_00173A98();
+    const t3vect& func_00173C18(); // the vector at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
     void func_00177DB0();
     void func_001776D0(int mode);
     void func_001776F0(int value);
@@ -217,7 +218,8 @@ public:
     /* 0x420 */ int Unknown420;
     /* 0x424 */ char Unknown424[4];
     /* 0x428 */ int Mode;
-    /* 0x42C */ char Unknown42C[0xA84];
+    /* 0x42C */ t3vect Unknown42C;
+    /* 0x438 */ char Unknown438[0xA78];
     /* 0xEB0 */ int UnknownEB0;
     /* 0xEB4 */ char UnknownEB4[4];
     /* 0xEB8 */ // vtable pointer

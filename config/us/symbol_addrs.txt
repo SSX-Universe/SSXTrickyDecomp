@@ -1839,6 +1839,7 @@ func_001703B8__Fv = 0x001703B8; // type:func
 func_00171300__Fv = 0x00171300; // type:func
 func_001730D8__Fv = 0x001730D8; // type:func
 func_00173A98__9cBxCamera = 0x00173A98; //type:func
+func_00173C18__9cBxCamera = 0x00173C18; //type:func
 func_00174C30__Fv = 0x00174C30; //type:func
 func_00174C48__Fv = 0x00174C48; //type:func
 func_00175C70__9cBxCamera = 0x00175C70; //type:func
