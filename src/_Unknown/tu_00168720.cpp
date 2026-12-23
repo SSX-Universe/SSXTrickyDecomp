@@ -2,6 +2,8 @@
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "bx/bxutil.h"
+#include "ui/overlayman_callees.h"
+#include "ui/overlaycolours.h"
 #include "realmem.h"
 
 // descriptive name
@@ -40,6 +42,17 @@ extern const tAIUnknown37B390 D_0037CD60[1];
 extern const char* D_0032F380[];
 extern tRiderOption D_003CD0E0[12][7];
 extern int D_003CD620[12][12];
+extern int D_003352B8[1];
+
+// Which of a rider's sixteen values a stat averages (unnamed). Size 0x10.
+struct tAIUnknown335260 {
+    /* 0x0 */ int Count;
+    /* 0x4 */ int Indices[3];
+};
+extern const tAIUnknown335260 D_00335260[4];
+
+cAIUnknown32ECF0 D_0032ECF0;
+tRaceLoadList D_0032EDC0;
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00168720__16cAIUnknown32ECF0iiii);
@@ -420,30 +433,66 @@ void tRaceLoadList::func_00169698(tAIUnknownRoster* roster)
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169948__13tRaceLoadListPi);
 #ifdef SKIP_ASM
-// 54.8%, see doc/problematic_functions.md
 int* tRaceLoadList::func_00169948(int* count)
 {
-    *count = 0;
-    while (*count < 90 && Animations[*count] != 0x1BF) {
-        (*count)++;
+    for (*count = 0; *count < 90; (*count)++) {
+        if (Animations[*count] == 0x1BF) {
+            break;
+        }
     }
     return Animations;
 }
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_001699A0__13tRaceLoadListi);
+#ifdef SKIP_ASM
+// Lists the animations the mode's parts play, the shortest first.
+void tRaceLoadList::func_001699A0(int mode)
+{
+    int animations[6];
+    int lengths[6];
+    int count = 0;
+    Mode = mode;
+    for (int i = 0; i < 6; i++) {
+        if (Choices[mode][i].Unknown8 >= 0) {
+            cBoarder* rider = D_00337C58->Unknown730->func_001814A8(0);
+            animations[count] = Choices[mode][i].Unknown8;
+            lengths[count] = rider->Unknown46C0.func_0015FB08(Choices[mode][i].Unknown4);
+            if (lengths[count] >= 0) {
+                count++;
+            }
+        }
+    }
+    int shortest;
+    for (int i = 0; i < count; i++) {
+        int best = -1;
+        for (int j = 0; j < count; j++) {
+            if (animations[j] != -1) {
+                if (best == -1 || lengths[j] < shortest) {
+                    best = j;
+                    shortest = lengths[j];
+                }
+            }
+        }
+        Sounds[i] = animations[best];
+        animations[best] = -1;
+    }
+    if (count < 6) {
+        Sounds[count] = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169B60__13tRaceLoadListPi);
 #ifdef SKIP_ASM
-// 67.3%, see doc/problematic_functions.md
 int* tRaceLoadList::func_00169B60(int* count)
 {
-    int* list = Sounds;
-    *count = 0;
-    while (*count < 6 && list[*count] != -1) {
-        (*count)++;
+    for (*count = 0; *count < 6; (*count)++) {
+        if (Sounds[*count] == -1) {
+            break;
+        }
     }
-    return list;
+    return Sounds;
 }
 #endif
 
@@ -457,9 +506,9 @@ const char* tRaceLoadList::func_00169BB8()
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169BE8__13tRaceLoadListP8cBoarderi);
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169D28);
+INCLUDE_ASM("_Unknown/tu_00168720", _GLOBAL_$D$D_0032ECF0);
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_00169D58);
+INCLUDE_ASM("_Unknown/tu_00168720", _GLOBAL_$I$D_0032ECF0);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169DF8__FPv);
 #ifdef SKIP_ASM
@@ -483,7 +532,19 @@ INCLUDE_ASM("_Unknown/tu_00168720", func_00169E38);
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016A978);
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016A998);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016A998__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+// Flips the flag at index and clears the others.
+void tAIUnknownTable::func_0016A998(int index)
+{
+    D_003352B8[index] ^= 1;
+    for (int i = 0; i < 1; i++) {
+        if (i != index) {
+            D_003352B8[i] = 0;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016A9D8__15tAIUnknownTableP19tAIUnknownTableSlotP15tAIUnknownEntry);
 
@@ -530,21 +591,305 @@ int tAIUnknownTable::func_0016B270(int rider, int index)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B298__15tAIUnknownTablePUcPCUc);
+#ifdef SKIP_ASM
+void tAIUnknownTable::func_0016B298(unsigned char* out, const unsigned char* values)
+{
+    for (int i = 0; i < 4; i++) {
+        int count = D_00335260[i].Count;
+        int sum = 0;
+        for (int j = 0; j < count; j++) {
+            sum += values[D_00335260[i].Indices[j]];
+        }
+        out[i] = sum / count;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016B330);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016B330__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+// Four texts of a course (unnamed), from the text table.
+const unsigned short* tAIUnknownTable::func_0016B330(int course)
+{
+    switch (course) {
+    case 0:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xEF);
+    case 1:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x20C);
+    case 2:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x2B);
+    case 3:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x141);
+    case 4:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x13B);
+    case 5:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xD);
+    case 6:
+    case 9:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1F1);
+    case 8:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x224);
+    case 7:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x241);
+    case 11:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xC96);
+    case 10:
+    default:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x117);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016B3F8);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016B3F8__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+const unsigned short* tAIUnknownTable::func_0016B3F8(int course)
+{
+    switch (course) {
+    case 0:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xF2);
+    case 1:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x20F);
+    case 2:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x2E);
+    case 3:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x144);
+    case 4:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x13E);
+    case 5:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x10);
+    case 6:
+    case 9:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1F4);
+    case 8:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x227);
+    case 7:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x244);
+    case 11:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xC98);
+    case 10:
+    default:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x119);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016B4C0);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016B4C0__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+const unsigned short* tAIUnknownTable::func_0016B4C0(int course)
+{
+    switch (course) {
+    case 0:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xF3);
+    case 1:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x210);
+    case 2:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x2F);
+    case 3:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x145);
+    case 4:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x13F);
+    case 5:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x11);
+    case 6:
+    case 9:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1F5);
+    case 8:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x228);
+    case 7:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x245);
+    case 11:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xC97);
+    case 10:
+    default:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x11A);
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016B588);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016B588__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+const unsigned short* tAIUnknownTable::func_0016B588(int course)
+{
+    switch (course) {
+    case 0:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xF1);
+    case 1:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x20E);
+    case 2:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x2D);
+    case 3:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x143);
+    case 4:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x13D);
+    case 5:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xF);
+    case 6:
+    case 9:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x1F3);
+    case 8:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x226);
+    case 7:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x243);
+    case 11:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0xC94);
+    case 10:
+    default:
+        return func_002C5160(static_cast<cUnknownTextTable*>(D_00337C58->Unknown50), 0x118);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_0016B650__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+// Three text ids and two factors of a course (unnamed).
+int tAIUnknownTable::func_0016B650(int course)
+{
+    switch (course) {
+    case 0:
+        return 0xE1D;
+    case 1:
+        return 0xE68;
+    case 2:
+        return 0xDF8;
+    case 3:
+        return 0xE3E;
+    case 4:
+        return 0xE3D;
+    case 5:
+        return 0xDF5;
+    case 6:
+    case 9:
+        return 0xE65;
+    case 8:
+        return 0xE69;
+    case 7:
+        return 0xE6C;
+    case 11:
+        return 0xE6D;
+    case 10:
+        return 0xE1A;
+    }
+    return 0xE1D;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016B6D8);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016B6D8__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+float tAIUnknownTable::func_0016B6D8(int course)
+{
+    switch (course) {
+    case 0:
+        return 0.092f;
+    case 1:
+    case 8:
+        return 0.92f;
+    case 2:
+        return 0.47f;
+    case 3:
+        return 0.12f;
+    case 4:
+        return 0.22f;
+    case 5:
+        return 0.035f;
+    case 6:
+    case 9:
+        return 0.46f;
+    case 7:
+    case 11:
+        return 0.08f;
+    case 10:
+    default:
+        return 0.05f;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016B7B0);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016B7B0__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+float tAIUnknownTable::func_0016B7B0(int course)
+{
+    switch (course) {
+    case 0:
+        return 0.25f;
+    case 1:
+    case 3:
+    case 8:
+        return 0.38f;
+    case 2:
+    case 6:
+    case 9:
+        return 0.29f;
+    case 4:
+        return 0.34f;
+    case 5:
+        return 0.37f;
+    case 7:
+    case 11:
+        return 0.2f;
+    case 10:
+    default:
+        return 0.05f;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016B860);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016B860__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+int tAIUnknownTable::func_0016B860(int course)
+{
+    switch (course) {
+    case 0:
+        return 0xF0;
+    case 1:
+        return 0x20D;
+    case 2:
+        return 0x2C;
+    case 3:
+        return 0x142;
+    case 4:
+        return 0x13C;
+    case 5:
+        return 0xE;
+    case 6:
+    case 9:
+        return 0x1F2;
+    case 8:
+        return 0x225;
+    case 7:
+        return 0x242;
+    case 11:
+        return 0xD30;
+    }
+    return 0x242;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00168720", func_0016B8E0);
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016B8E0__15tAIUnknownTablei);
+#ifdef SKIP_ASM
+int tAIUnknownTable::func_0016B8E0(int course)
+{
+    switch (course) {
+    case 0:
+        return 0xCCD;
+    case 1:
+        return 0xCCE;
+    case 2:
+        return 0xCCF;
+    case 3:
+        return 0xCD0;
+    case 4:
+        return 0xCD1;
+    case 5:
+        return 0xCD2;
+    case 6:
+    case 9:
+        return 0xCD3;
+    case 8:
+        return 0xCD4;
+    case 7:
+        return 0xCD6;
+    case 11:
+        return 0xCD5;
+    }
+    return 0x240;
+}
+#endif
