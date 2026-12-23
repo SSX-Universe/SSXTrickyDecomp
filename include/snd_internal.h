@@ -268,7 +268,8 @@ typedef struct SNDPACKETENTRY {
     /* 0x08 */ void* psamples[6];
 } SNDPACKETENTRY;
 
-// A packet player's channel. Names from the PSP debug info; the volatile members are volatile there too.
+// A packet player's channel. Names from the PSP debug info; the volatile members are volatile there too, but for
+// Unknown23, which it doesn't have.
 typedef struct SNDPACKETCHAN {
     /* 0x00 */ volatile int shandle; // the bank sound playing the channel
     /* 0x04 */ volatile int lastpackethandle;
@@ -276,7 +277,9 @@ typedef struct SNDPACKETCHAN {
     /* 0x14 */ volatile short outstandingpackets[6];
     /* 0x20 */ volatile short maxpackets;
     /* 0x22 */ volatile signed char masterpacketchan;
-    /* 0x23 */ unsigned char Unknown23; // cleared once the master channel has taken the last packet
+    // Volatile as two threads use it. Game: SNDPKTPLAY_start and SNDPKTPLAY_submit set it (SYNCTASK_run, SNDSYS_service,
+    // SNDSTRMI_service). Sound thread: SNDPKTPLAYI_get reads and clears it (SNDDRV_thread, MIX_audioslice).
+    /* 0x23 */ volatile unsigned char Unknown23; // cleared once the master channel has taken the last packet
     /* 0x24 */ volatile short releasepacket;
     /* 0x26 */ volatile short submitpacket;
     /* 0x28 */ volatile unsigned int totalframes;
