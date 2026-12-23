@@ -38,7 +38,7 @@ public:
     }
     // Descriptive name. Inlined where the overlays set it (renderFront of cHiScoreRecordOverlay and of
     // cPointDistributionOverlay): retail stores through the address of the object.
-    void setUnknown6C(bool value) { Unknown6C = value; }
+    void setUnknown6C(bool value) { HasShadow = value; }
     // Descriptive name: Resets the text, the scale and the line height.
     void init(); // sets every member to its default
     // Descriptive name: Returns the number of lines of the text.
@@ -84,21 +84,31 @@ public:
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ bool Unknown20;
     /* 0x24 */ bool Unknown24;
-    /* 0x28 */ float Unknown28; // how far every line but the first starts to the right
-    /* 0x2C */ int Unknown2C; // where the first line was drawn
+    // Descriptive name: How far every line but the first starts to the right.
+    /* 0x28 */ float LineIndent; // how far every line but the first starts to the right
+    // Descriptive name: Where the first line was drawn.
+    /* 0x2C */ int FirstLineX; // where the first line was drawn
     /* 0x30 */ int Unknown30;
     /* 0x34 */ float Unknown34; // how far to the right drawVCentred draws the text
-    /* 0x38 */ float Unknown38; // multiplies the alpha
-    /* 0x3C */ tVec4F Unknown3C; // the colour (cFE3DWText slot 9 sets it)
-    /* 0x4C */ tARGB Unknown4C; // the colour of a line that starts with a tilde
-    /* 0x5C */ tARGB Unknown5C; // the shadow's colour
-    /* 0x6C */ bool Unknown6C; // whether the text has a shadow
+    // Descriptive name: Multiplies the alpha.
+    /* 0x38 */ float AlphaScale; // multiplies the alpha
+    // Descriptive name: The text's colour.
+    /* 0x3C */ tVec4F TextColour; // the colour (cFE3DWText slot 9 sets it)
+    // Descriptive name: The colour of a line that starts with a tilde.
+    /* 0x4C */ tARGB HeadingColour; // the colour of a line that starts with a tilde
+    // Descriptive name: The shadow's colour.
+    /* 0x5C */ tARGB ShadowColour; // the shadow's colour
+    // Descriptive name: Whether the text has a shadow.
+    /* 0x6C */ bool HasShadow; // whether the text has a shadow
     /* 0x70 */ unsigned short* Lines[0x80]; // descriptive name: the start of each line in Unknown270
-    /* 0x270 */ unsigned short Unknown270[0x400]; // the string, split into lines
-    /* 0xA70 */ unsigned short UnknownA70[0x400]; // the string
+    // Descriptive name: The text, split into lines.
+    /* 0x270 */ unsigned short SplitText[0x400]; // the string, split into lines
+    // Descriptive name: The text as it was given.
+    /* 0xA70 */ unsigned short Text[0x400]; // the string
     // Size 0x1470: draw reads a word per line here, and in func_001D3A88__12cSaveOverlay the next local
     // after an object at sp+0 is at sp+0x1470.
-    /* 0x1270 */ int Unknown1270[0x80]; // the width of each line
+    // Descriptive name: The width of each line.
+    /* 0x1270 */ int LineWidths[0x80]; // the width of each line
 };
 
 #endif

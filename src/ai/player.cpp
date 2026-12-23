@@ -529,7 +529,7 @@ void cPlayer::updateSpeedScale()
     float scale = 1.0f;
     if (Unknown100 >= 0) {
         tAIUnknownSlot& slot = Slots[Unknown100];
-        float amount = slot.Unknown00 * fCos(slot.Unknown04 - Unknown370 + 3.1415927f);
+        float amount = slot.XYDist * fCos(slot.Theta - PathHeading + 3.1415927f);
         if (amount < Unknown104) {
             scale += (amount - Unknown104) / Unknown104;
             scale *= 1.0940528f;
@@ -545,7 +545,7 @@ bool cPlayer::isEventAhead(int type, float distance)
 {
     tPathEventNode** events;
     int typeMask = 0;
-    int count = Unknown57A4->getEventsInRange(Unknown340, Unknown344 + distance, &events,
+    int count = AIPath->getEventsInRange(Unknown340, PathParam + distance, &events,
                                                        &typeMask, 0);
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == type) {

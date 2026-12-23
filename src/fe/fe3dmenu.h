@@ -78,10 +78,10 @@ public:
     cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int unknown150, int unknown154, int unknown158);
     virtual ~cFE3DMenu() { destroyListNode(); }
     virtual void destroyListNode();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
+    virtual void setActiveDefaultStartData();
+    virtual void resetActivity();
+    virtual void renderText();
+    virtual void update();
     virtual void unknownSlot13(const t4Vector& value)
     {
         cListFE3DOffsetOp op;
@@ -97,34 +97,40 @@ public:
             Unknown14C->unknownSlot13(value);
         }
     }
-    virtual int unknownSlot18() { return 1; }
-    virtual int unknownSlot28(const tFE3DUnknown74* message);
-    virtual void unknownSlot29(int value)
+    // Descriptive name: Whether this is a menu; 1 from cFE3DMenu down.
+    virtual int isMenu() { return 1; }
+    virtual int onInput(const tFE3DUnknown74* message);
+    // Descriptive name: Stores the focus flag and updates the colour.
+    virtual void setFocus(int value)
     {
-        cFE3DWidget::unknownSlot29(value);
+        cFE3DWidget::setFocus(value);
         if (Unknown140) {
-            Unknown140->unknownSlot29(value);
+            Unknown140->setFocus(value);
             if (value) {
                 Unknown0EC->onSelectionChange(0, Unknown140);
             }
         }
         updateColour();
     }
-    virtual void unknownSlot36(t4Vector* min, t4Vector* max);
+    virtual void getExtent(t4Vector* min, t4Vector* max);
     virtual void unknownSlot37(t4Vector* out);
-    virtual void unknownSlot39();
-    virtual void unknownSlot40(cListNode* pNode);
-    virtual void unknownSlot41();
-    virtual void unknownSlot42();
-    virtual void unknownSlot43(int index)
+    virtual void format();
+    // Descriptive name: Adds an entry to the end of the menu's list (cFE3DMenu and cFE3DWList only).
+    virtual void addEntry(cListNode* pNode);
+    // Descriptive name: Selects the next entry (cFE3DMenu and cFE3DWList only).
+    virtual void selectNext();
+    // Descriptive name: Selects the previous entry (cFE3DMenu and cFE3DWList only).
+    virtual void selectPrevious();
+    // Descriptive name: Takes the focus from the selected entry and selects the one with the index.
+    virtual void setSelectedByIndex(int index)
     {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(List.getByIndex(index));
         if (widget) {
             if (Unknown140) {
-                Unknown140->unknownSlot29(0);
+                Unknown140->setFocus(0);
             }
             if (Unknown0A0) {
-                widget->unknownSlot29(1);
+                widget->setFocus(1);
             }
             Unknown140 = widget;
         }
@@ -187,10 +193,10 @@ public:
     {
         if (Unknown0A0) {
             if (Unknown148) {
-                Unknown148->unknownSlot11();
+                Unknown148->renderText();
             }
             if (Unknown14C) {
-                Unknown14C->unknownSlot11();
+                Unknown14C->renderText();
             }
         }
     }
@@ -199,10 +205,10 @@ public:
     {
         if (Unknown0A0) {
             if (Unknown148) {
-                Unknown148->unknownSlot10(value);
+                Unknown148->render(value);
             }
             if (Unknown14C) {
-                Unknown14C->unknownSlot10(value);
+                Unknown14C->render(value);
             }
         }
     }

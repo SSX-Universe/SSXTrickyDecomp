@@ -50,9 +50,9 @@ INCLUDE_ASM("_Unknown/tu_00201B50", func_00201C10__13cAsyncBdrLoadP13cAsyncBigFi
 #ifdef SKIP_ASM
 void cAsyncBdrLoad::func_00201C10(cAsyncBigFile* characters, cAsyncBigFile* bodies, cAsyncBigFile* boards)
 {
-    Unknown08 = characters;
-    Unknown0C = bodies;
-    Unknown10 = boards;
+    CharacterArchive = characters;
+    BodyArchive = bodies;
+    BoardArchive = boards;
 }
 #endif
 
@@ -63,16 +63,16 @@ void cAsyncBdrLoad::cancel(int index)
     tBdrLoadSlot* slot = &Slots[index];
     for (int i = 0; i < 3; i++) {
         if (slot->CharacterFiles[i] >= 0) {
-            if (Unknown0C && i == 2) {
-                Unknown0C->releaseFile(slot->CharacterFiles[2]);
+            if (BodyArchive && i == 2) {
+                BodyArchive->releaseFile(slot->CharacterFiles[2]);
             } else {
-                Unknown08->releaseFile(slot->CharacterFiles[i]);
+                CharacterArchive->releaseFile(slot->CharacterFiles[i]);
             }
         }
     }
     for (int i = 0; i < 5; i++) {
         if (slot->BoardFiles[i] >= 0) {
-            Unknown10->releaseFile(slot->BoardFiles[i]);
+            BoardArchive->releaseFile(slot->BoardFiles[i]);
         }
     }
     slot->State = 0;
@@ -88,10 +88,10 @@ bool cAsyncBdrLoad::isLoaded(int index)
         bool loaded = true;
         for (int i = 0; i < 3; i++) {
             if (slot->CharacterFiles[i] >= 0) {
-                if (Unknown0C && i == 2) {
-                    loaded = Unknown0C->isLoaded(slot->CharacterFiles[2]);
+                if (BodyArchive && i == 2) {
+                    loaded = BodyArchive->isLoaded(slot->CharacterFiles[2]);
                 } else {
-                    loaded = Unknown08->isLoaded(slot->CharacterFiles[i]);
+                    loaded = CharacterArchive->isLoaded(slot->CharacterFiles[i]);
                 }
                 if (!loaded) {
                     break;
@@ -101,7 +101,7 @@ bool cAsyncBdrLoad::isLoaded(int index)
         if (loaded) {
             for (int i = 0; i < 5; i++) {
                 if (slot->BoardFiles[i] >= 0) {
-                    loaded = Unknown10->isLoaded(slot->BoardFiles[i]);
+                    loaded = BoardArchive->isLoaded(slot->BoardFiles[i]);
                     if (!loaded) {
                         break;
                     }
@@ -137,26 +137,26 @@ int cAsyncBdrLoad::startLoad(cBoarder* rider, int arg, tUnknown201A98 flags)
                 slot->BoardFiles[j] = -1;
             }
             if (flags.has8()) {
-                slot->CharacterFiles[0] = Unknown08->requestFile(D_003419C8[entry->Unknown50], 0x10, 0, 0);
-                slot->CharacterFiles[1] = Unknown08->requestFile(D_00341A00[entry->Unknown58], 0x10, 0, 0);
+                slot->CharacterFiles[0] = CharacterArchive->requestFile(D_003419C8[entry->Unknown50], 0x10, 0, 0);
+                slot->CharacterFiles[1] = CharacterArchive->requestFile(D_00341A00[entry->Unknown58], 0x10, 0, 0);
             }
             if (flags.has9()) {
-                if (Unknown0C) {
-                    slot->CharacterFiles[2] = Unknown0C->requestFile(D_00341F98, 0x10, 0, 0);
+                if (BodyArchive) {
+                    slot->CharacterFiles[2] = BodyArchive->requestFile(D_00341F98, 0x10, 0, 0);
                 } else {
-                    slot->CharacterFiles[2] = Unknown08->requestFile(D_00341F98, 0x10, 0, 0);
+                    slot->CharacterFiles[2] = CharacterArchive->requestFile(D_00341F98, 0x10, 0, 0);
                 }
             }
             if (flags.has12()) {
-                slot->BoardFiles[0] = Unknown10->requestFile(D_00341CE8[entry->Unknown54].Unknown0, 0x10, 0, 0);
-                slot->BoardFiles[1] = Unknown10->requestFile(D_00341CE8[entry->Unknown54].Unknown4, 0x10, 0, 0);
+                slot->BoardFiles[0] = BoardArchive->requestFile(D_00341CE8[entry->Unknown54].Unknown0, 0x10, 0, 0);
+                slot->BoardFiles[1] = BoardArchive->requestFile(D_00341CE8[entry->Unknown54].Unknown4, 0x10, 0, 0);
             }
             if (flags.has11()) {
-                slot->BoardFiles[2] = Unknown10->requestFile(kBoardModelFiles[entry->Unknown4C].Unknown0, 0x10, 0, 0);
-                slot->BoardFiles[3] = Unknown10->requestFile(kBoardModelFiles[entry->Unknown4C].Unknown4, 0x10, 0, 0);
+                slot->BoardFiles[2] = BoardArchive->requestFile(kBoardModelFiles[entry->Unknown4C].Unknown0, 0x10, 0, 0);
+                slot->BoardFiles[3] = BoardArchive->requestFile(kBoardModelFiles[entry->Unknown4C].Unknown4, 0x10, 0, 0);
             }
             if (flags.has10()) {
-                slot->BoardFiles[4] = Unknown10->requestFile(D_00341D50[entry->Unknown48], 0x10, 0, 0);
+                slot->BoardFiles[4] = BoardArchive->requestFile(D_00341D50[entry->Unknown48], 0x10, 0, 0);
             }
             return i;
         }
@@ -173,10 +173,10 @@ void cAsyncBdrLoad::finishLoad(int index)
     cBoarder* rider = slot->Boarder;
     for (int i = 0; i < 3; i++) {
         if (slot->CharacterFiles[i] >= 0) {
-            if (Unknown0C && i == 2) {
-                slot->CharacterData[2] = Unknown0C->getFile(slot->CharacterFiles[2], 0x10);
+            if (BodyArchive && i == 2) {
+                slot->CharacterData[2] = BodyArchive->getFile(slot->CharacterFiles[2], 0x10);
             } else {
-                slot->CharacterData[i] = Unknown08->getFile(slot->CharacterFiles[i], 0x10);
+                slot->CharacterData[i] = CharacterArchive->getFile(slot->CharacterFiles[i], 0x10);
             }
         } else {
             slot->CharacterData[i] = 0;
@@ -184,7 +184,7 @@ void cAsyncBdrLoad::finishLoad(int index)
     }
     for (int i = 0; i < 5; i++) {
         if (slot->BoardFiles[i] >= 0) {
-            slot->BoardData[i] = Unknown10->getFile(slot->BoardFiles[i], 0x10);
+            slot->BoardData[i] = BoardArchive->getFile(slot->BoardFiles[i], 0x10);
         } else {
             slot->BoardData[i] = 0;
         }

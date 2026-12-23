@@ -77,33 +77,33 @@ void tCamTarget::update(int restart)
         }
         if (riderUnknown428(Boarder) != 18 && Boarder->getUnknown424() == 5) {
             if (!restart) {
-                Direction = (0.99f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Unknown150 +
-                            asVector3(0.01f * Boarder->Unknown150);
+                Direction = (0.99f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Velocity +
+                            asVector3(0.01f * Boarder->Velocity);
             } else {
-                Direction = Boarder->Unknown150;
+                Direction = Boarder->Velocity;
             }
         } else if (riderUnknown428(Boarder) != 18 && Boarder->getUnknown424() == 6) {
             if (!restart) {
-                Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Unknown150 +
-                            asVector3(0.05f * Boarder->Unknown150);
+                Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Velocity +
+                            asVector3(0.05f * Boarder->Velocity);
             } else {
-                Direction = Boarder->Unknown150;
+                Direction = Boarder->Velocity;
             }
         } else {
             Speed = Boarder->Unknown1B0;
             if (restart) {
-                if (~Boarder->Unknown150 < 10.0f) {
+                if (~Boarder->Velocity < 10.0f) {
                     Direction = Boarder->Unknown180;
                 } else {
-                    Direction = Boarder->Unknown150;
+                    Direction = Boarder->Velocity;
                 }
             } else {
-                if (~Boarder->Unknown150 < 10.0f) {
+                if (~Boarder->Velocity < 10.0f) {
                     Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) +
                                 asVector3(0.05f * Boarder->Unknown180);
                 } else {
                     Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) +
-                                asVector3(0.05f * !Boarder->Unknown150);
+                                asVector3(0.05f * !Boarder->Velocity);
                 }
             }
         }
@@ -372,7 +372,7 @@ void cBxCamera::updateTargets()
     }
     if (Unknown4E8[0].Boarder) {
         Unknown4E8[8].Boarder = Unknown4E8[0].Boarder;
-        Unknown4E8[8].Position = Unknown4E8[0].Boarder->Unknown57B0.getUnknown10();
+        Unknown4E8[8].Position = Unknown4E8[0].Boarder->AirPredictor.getUnknown10();
     }
     for (i = 0; i < 16; i++) {
         Unknown4E8[10 + i].updatePosition();

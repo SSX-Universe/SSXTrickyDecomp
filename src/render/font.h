@@ -85,7 +85,8 @@ public:
     int charAdvance(char ch) const;
     int charAdvance(unsigned short ch) const;
 
-    /* 0x00 */ int Unknown00; // the memory flags it was loaded with
+    // Descriptive name: The memory flags the font was loaded with.
+    /* 0x00 */ int MemFlags; // the memory flags it was loaded with
     /* 0x04 */ int NumGlyphs;
     /* 0x08 */ tGlyph* Glyphs;
     /* 0x0C */ int MaxCharHeight;
@@ -97,8 +98,10 @@ public:
     /* 0x24 */ float Unknown24;
     /* 0x28 */ int FirstCode;
     /* 0x2C */ int LastLinearCode;
-    /* 0x30 */ int Unknown30; // the texture's width and height
-    /* 0x34 */ int Unknown34;
+    // Descriptive name: The texture's width.
+    /* 0x30 */ int TextureWidth; // the texture's width and height
+    // Descriptive name: The texture's height.
+    /* 0x34 */ int TextureHeight;
     /* 0x38 */ int TextureID;
 };
 

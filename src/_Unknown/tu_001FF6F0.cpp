@@ -15,21 +15,21 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", __12cVideoStreamii);
 #ifdef SKIP_ASM
 cVideoStream::cVideoStream(int width, int height)
 {
-    Unknown100 = 0;
-    Unknown104 = 0;
+    LastFrameTick = 0;
+    UpdateTicks = 0;
     Width = width;
     Height = height;
-    Unknown110 = 0;
-    Unknown10C = 0;
-    Unknown114 = 0;
-    Unknown108 = 10;
+    Ended = 0;
+    Loop = 0;
+    FileOpen = 0;
+    FramesPerSecond = 10;
     Init();
 
     UnknownA4.NumMaterials = 4;
     for (int i = 0; i < 4; i++) {
         UnknownA4.Materials[i] = &UnknownA4.Material;
     }
-    UnknownA4.Material.Texture = Unknown8C;
+    UnknownA4.Material.Texture = TextureID;
     UnknownA4.Material.Unknown02 = -1;
     UnknownA4.Material.Unknown04 = -1;
     UnknownA4.Material.Unknown06 = -1;
@@ -38,9 +38,9 @@ cVideoStream::cVideoStream(int width, int height)
     int size = STREAM_overhead(2, 1, 1) + 0x18000;
     size += width * height / 2;
     size = size < 0x19000 ? 0x19000 : size;
-    Unknown88 = REAL__MEM_alloc("buffer", size, 0);
-    Unknown80 = STREAM_create(2, 1, 1, Unknown88, 0x19000);
-    Unknown84 = 0;
+    StreamBuffer = REAL__MEM_alloc("buffer", size, 0);
+    Stream = STREAM_create(2, 1, 1, StreamBuffer, 0x19000);
+    StreamRequest = 0;
 }
 #endif
 
@@ -48,11 +48,11 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", _$_12cVideoStream);
 #ifdef SKIP_ASM
 cVideoStream::~cVideoStream()
 {
-    if (Unknown114) {
+    if (FileOpen) {
         Stop();
     }
-    STREAM_destroy(Unknown80);
-    REAL__MEM_free(Unknown88);
+    STREAM_destroy(Stream);
+    REAL__MEM_free(StreamBuffer);
     func_001FF988();
 }
 #endif
@@ -62,10 +62,10 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", Init__12cVideoStream);
 void cVideoStream::Init()
 {
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    Unknown94 = AllocStreamShape(Width, Height, 1);
-    Unknown98 = Width * Height * 2;
-    MEM_fill(Unknown94 + 1, 0, Unknown98);
-    Unknown8C = graphics->AddTexture(Unknown94, "vbuf", GM_TEXTYPE_DYNAMIC);
+    FrameShape = AllocStreamShape(Width, Height, 1);
+    FrameSize = Width * Height * 2;
+    MEM_fill(FrameShape + 1, 0, FrameSize);
+    TextureID = graphics->AddTexture(FrameShape, "vbuf", GM_TEXTYPE_DYNAMIC);
 }
 #endif
 
@@ -75,9 +75,9 @@ void cVideoStream::DecompressStreamChunk(unsigned char* data)
 {
     data[0] = 0x60;
     SHAPE* shape = static_cast<SHAPE*>(UnpackStreamingShape(data));
-    MEM_copy(Unknown94 + 1, shape + 1, Unknown98);
+    MEM_copy(FrameShape + 1, shape + 1, FrameSize);
     REAL__MEM_free(shape);
-    Unknown90 = 1;
+    FrameReady = 1;
 }
 #endif
 
@@ -85,7 +85,7 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", func_001FF988__12cVideoStream);
 #ifdef SKIP_ASM
 void cVideoStream::func_001FF988()
 {
-    REAL__MEM_free(Unknown94);
+    REAL__MEM_free(FrameShape);
 }
 #endif
 
@@ -93,22 +93,22 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", OpenFile__12cVideoStreamPCcii);
 #ifdef SKIP_ASM
 void cVideoStream::OpenFile(const char* path, int loop, int framesPerSecond)
 {
-    if (Unknown114) {
+    if (FileOpen) {
         return;
     }
-    Unknown10C = loop;
-    Unknown114 = 1;
+    Loop = loop;
+    FileOpen = 1;
     if (framesPerSecond <= 0) {
         framesPerSecond = 1;
     } else if (framesPerSecond > 30) {
         framesPerSecond = 30;
     }
-    Unknown108 = framesPerSecond;
+    FramesPerSecond = framesPerSecond;
     libc__strcpy_newlib_(Path, path);
-    Unknown110 = 0;
-    Unknown84 = STREAM_queuefile(Unknown80, Path, 0, 0);
-    Unknown100 = 0;
-    Unknown104 = 0;
+    Ended = 0;
+    StreamRequest = STREAM_queuefile(Stream, Path, 0, 0);
+    LastFrameTick = 0;
+    UpdateTicks = 0;
 }
 #endif
 
@@ -116,9 +116,9 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", Stop__12cVideoStream);
 #ifdef SKIP_ASM
 void cVideoStream::Stop()
 {
-    if (Unknown114) {
-        Unknown114 = 0;
-        STREAM_cancelrequest(Unknown80, Unknown84);
+    if (FileOpen) {
+        FileOpen = 0;
+        STREAM_cancelrequest(Stream, StreamRequest);
     }
 }
 #endif
@@ -128,8 +128,8 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", func_001FFA38__12cVideoStream);
 void cVideoStream::func_001FFA38()
 {
     Stop();
-    STREAM_destroy(Unknown80);
-    Unknown80 = STREAM_create(2, 1, 1, Unknown88, 0x19000);
+    STREAM_destroy(Stream);
+    Stream = STREAM_create(2, 1, 1, StreamBuffer, 0x19000);
 }
 #endif
 
@@ -138,24 +138,24 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", Update__12cVideoStream);
 // 94.8%, see doc/problematic_functions.md
 void cVideoStream::Update()
 {
-    if (!Unknown114 || Unknown110) {
+    if (!FileOpen || Ended) {
         return;
     }
-    Unknown104++;
-    if (Unknown104 - Unknown100 < 60 / Unknown108) {
+    UpdateTicks++;
+    if (UpdateTicks - LastFrameTick < 60 / FramesPerSecond) {
         return;
     }
-    unsigned char* chunk = STREAM_get(Unknown80);
+    unsigned char* chunk = STREAM_get(Stream);
     if (chunk) {
-        Unknown100 = Unknown104;
+        LastFrameTick = UpdateTicks;
         DecompressStreamChunk(chunk + 8);
-        STREAM_release(Unknown80, chunk);
+        STREAM_release(Stream, chunk);
     }
-    if (STREAM_isendofstream(Unknown80)) {
-        if (Unknown10C) {
-            Unknown84 = STREAM_queuefile(Unknown80, Path, 0, 0);
+    if (STREAM_isendofstream(Stream)) {
+        if (Loop) {
+            StreamRequest = STREAM_queuefile(Stream, Path, 0, 0);
         } else {
-            Unknown110 = 1;
+            Ended = 1;
             Stop();
         }
     }
@@ -166,9 +166,9 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", UploadShape__12cVideoStream);
 #ifdef SKIP_ASM
 void cVideoStream::UploadShape()
 {
-    if (Unknown90 && Unknown114) {
-        Unknown90 = 0;
-        cAppMan::TheAppMan->Unknown724->SetNewTextureData(Unknown8C, Unknown94);
+    if (FrameReady && FileOpen) {
+        FrameReady = 0;
+        cAppMan::TheAppMan->Unknown724->SetNewTextureData(TextureID, FrameShape);
     }
 }
 #endif
@@ -264,14 +264,14 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", OpenFile__15cVideoStreamManPCciiii);
 int cVideoStreamMan::OpenFile(const char* path, int width, int height, int loop, int framesPerSecond)
 {
     for (int i = 0; i < NumStreams; i++) {
-        if (Streams[i]->Unknown114 && libc__strcmp(Streams[i]->Path, path) == 0 && Streams[i]->Unknown10C == loop
-            && Streams[i]->Unknown108 == framesPerSecond) {
+        if (Streams[i]->FileOpen && libc__strcmp(Streams[i]->Path, path) == 0 && Streams[i]->Loop == loop
+            && Streams[i]->FramesPerSecond == framesPerSecond) {
             Unknown1C[i]++;
             return i;
         }
     }
     for (int i = 0; i < NumStreams; i++) {
-        if (!Streams[i]->Unknown114 && Streams[i]->Width == width && Streams[i]->Height == height) {
+        if (!Streams[i]->FileOpen && Streams[i]->Width == width && Streams[i]->Height == height) {
             Streams[i]->OpenFile(path, loop, framesPerSecond);
             Unknown1C[i]++;
             return i;
@@ -326,7 +326,7 @@ int cVideoStreamMan::GetGsMemoryHandle(int slot)
     if (Unknown1C[slot] <= 0) {
         return -1;
     }
-    return Streams[slot]->Unknown8C;
+    return Streams[slot]->TextureID;
 }
 #endif
 
@@ -369,7 +369,7 @@ INCLUDE_ASM("_Unknown/tu_001FF6F0", getStreamStatus__15cVideoStreamMani);
 #ifdef SKIP_ASM
 int cVideoStreamMan::getStreamStatus(int slot)
 {
-    return Streams[slot]->Unknown110;
+    return Streams[slot]->Ended;
 }
 #endif
 

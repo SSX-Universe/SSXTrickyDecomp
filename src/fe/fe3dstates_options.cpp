@@ -26,7 +26,7 @@ inline void addListText(cFE3DState* state, cFE3DWList* list, int id, int textId)
     cFE3DWSingleLineText* text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, cAppMan::TheAppMan->Unknown60);
     text->ID = id;
     text->setUnicodeStringByID(textId);
-    list->unknownSlot40(text);
+    list->addEntry(text);
 }
 #endif
 
@@ -66,14 +66,14 @@ void cFE3DStateOptions::func_0029EA90()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Unknown7C[0].Unknown4->List;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(settings->Unknown18);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(settings->Unknown1C);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->setSelectedByIndex(settings->Unknown18);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->setSelectedByIndex(settings->Unknown1C);
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->setValue(settings->Levels[0]);
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->setValue(settings->Levels[1]);
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Unknown114)->setValue(settings->Levels[2]);
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(5))->Unknown114)->setValue(settings->Levels[3]);
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Unknown114)->setValue(settings->Levels[4]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Unknown114)->unknownSlot43(settings->Unknown14);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Unknown114)->setSelectedByIndex(settings->Unknown14);
 }
 #endif
 
@@ -96,10 +96,10 @@ void cFE3DStateOptions::func_0029EC70()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Unknown7C[1].Unknown4->List;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(settings->Values[0]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->unknownSlot43(settings->Values[2]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(settings->Values[1]);
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->unknownSlot43(settings->Values[3]);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->setSelectedByIndex(settings->Values[0]);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->setSelectedByIndex(settings->Values[2]);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->setSelectedByIndex(settings->Values[1]);
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->setSelectedByIndex(settings->Values[3]);
 }
 #endif
 
@@ -125,11 +125,11 @@ void cFE3DStateOptions::func_0029EE30()
 {
     tFE3DStateOptionsSettings* settings = &Unknown54;
     cList* items = &Unknown7C[2].Unknown4->List;
-    static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(settings->Values[1]);
-    static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(settings->Values[2]);
-    static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(settings->Values[3]);
-    static_cast<cFE3DMenu*>(getItem(items, 3))->unknownSlot43(settings->Values[4]);
-    static_cast<cFE3DMenu*>(getItem(items, 4))->unknownSlot43(settings->Unknown14);
+    static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(settings->Values[1]);
+    static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(settings->Values[2]);
+    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(settings->Values[3]);
+    static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(settings->Values[4]);
+    static_cast<cFE3DMenu*>(getItem(items, 4))->setSelectedByIndex(settings->Unknown14);
     static_cast<cFE3DProgressBar*>(getItem(items, 5))->setValue(settings->Levels[0]);
 }
 #endif
@@ -140,8 +140,8 @@ void cFE3DStateOptions::func_0029EF50()
 {
     cList* items = &Unknown7C[0].Unknown4->List;
     cFE3DSoundBase* object = cAppMan::TheAppMan->Unknown734->UnknownA4;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->unknownSlot43(object->func_00271398());
-    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->unknownSlot43(object->getPreset());
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(0))->Unknown114)->setSelectedByIndex(object->func_00271398());
+    static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(1))->Unknown114)->setSelectedByIndex(object->getPreset());
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(2))->Unknown114)->setValue(object->func_00271370());
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(3))->Unknown114)->setValue(object->func_00271340());
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(4))->Unknown114)->setValue(object->func_00271310());
@@ -149,9 +149,9 @@ void cFE3DStateOptions::func_0029EF50()
     static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(6))->Unknown114)->setValue(object->func_002712F8());
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(items->getByID(7))->Unknown114);
     if (object->func_002712E8()) {
-        menu->unknownSlot43(0);
+        menu->setSelectedByIndex(0);
     } else {
-        menu->unknownSlot43(1);
+        menu->setSelectedByIndex(1);
     }
 }
 #endif
@@ -216,10 +216,10 @@ void cFE3DStateOptions::func_0029F430()
 {
     tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[1].Unknown4->List;
-    static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(options->Unknown1670);
-    static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(options->Unknown1674);
-    static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(options->Unknown1684[0]);
-    static_cast<cFE3DMenu*>(getItem(items, 3))->unknownSlot43(options->Unknown1684[1]);
+    static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Unknown1670);
+    static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Unknown1674);
+    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->Unknown1684[0]);
+    static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(options->Unknown1684[1]);
 }
 #endif
 
@@ -264,11 +264,11 @@ void cFE3DStateOptions::func_0029F5F0()
 {
     tAIUnknownOptions* options = D_0032B390.getOptions();
     cList* items = &Unknown7C[2].Unknown4->List;
-    static_cast<cFE3DMenu*>(getItem(items, 0))->unknownSlot43(options->Unknown1678);
-    static_cast<cFE3DMenu*>(getItem(items, 1))->unknownSlot43(options->Unknown167C);
-    static_cast<cFE3DMenu*>(getItem(items, 2))->unknownSlot43(options->Unknown169C == 0);
-    static_cast<cFE3DMenu*>(getItem(items, 3))->unknownSlot43(options->Unknown16B4);
-    static_cast<cFE3DMenu*>(getItem(items, 4))->unknownSlot43(options->Unknown16B0 - 2);
+    static_cast<cFE3DMenu*>(getItem(items, 0))->setSelectedByIndex(options->Unknown1678);
+    static_cast<cFE3DMenu*>(getItem(items, 1))->setSelectedByIndex(options->Unknown167C);
+    static_cast<cFE3DMenu*>(getItem(items, 2))->setSelectedByIndex(options->Unknown169C == 0);
+    static_cast<cFE3DMenu*>(getItem(items, 3))->setSelectedByIndex(options->Unknown16B4);
+    static_cast<cFE3DMenu*>(getItem(items, 4))->setSelectedByIndex(options->Unknown16B0 - 2);
     static_cast<cFE3DProgressBar*>(getItem(items, 5))->setValue(cAppMan::TheAppMan->func_0017B970());
 }
 #endif
@@ -371,121 +371,121 @@ void cFE3DStateOptions::func_0029FB70()
         cFE3DWList* item = new ("f3wlstSpeaker", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setSideItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xE2);
         entry->ID = 0;
         entry->setWidget(item);
         item->ID = 0;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DWList* item = new ("f3wlstPreset", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setSideItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xD9);
         entry->ID = 1;
         entry->setWidget(item);
         item->ID = 1;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DProgressBar* item = new ("f3pbarMaster", 0) cFE3DProgressBar(this, menu);
         setSideItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC8);
         entry->ID = 2;
         entry->setWidget(item);
         item->ID = 2;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DProgressBar* item = new ("f3pbarMCSpeech", 0) cFE3DProgressBar(this, menu);
         setSideItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xCA);
         entry->ID = 3;
         entry->setWidget(item);
         item->ID = 3;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DProgressBar* item = new ("f3pbarCharSpeech", 0) cFE3DProgressBar(this, menu);
         setSideItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0x82);
         entry->ID = 4;
         entry->setWidget(item);
         item->ID = 4;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DProgressBar* item = new ("f3pbarMusic", 0) cFE3DProgressBar(this, menu);
         setSideItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xCF);
         entry->ID = 5;
         entry->setWidget(item);
         item->ID = 5;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DProgressBar* item = new ("f3pbarSFX", 0) cFE3DProgressBar(this, menu);
         setSideItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xDF);
         entry->ID = 6;
         entry->setWidget(item);
         item->ID = 6;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DWList* item = new ("f3wlstArcadeSFX", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setSideItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0x7B);
         entry->ID = 7;
         entry->setWidget(item);
         item->ID = 7;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     cFE3DWTextEntry* done = new ("f3optdone", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
     static_cast<cFE3DWSingleLineText*>(done->Unknown110)->setUnicodeStringByID(0xDCD);
-    done->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    done->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    done->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    done->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     done->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     done->Unknown11C = 5;
     done->ID = 0xABCD1234;
-    menu->unknownSlot40(done);
+    menu->addEntry(done);
     cFE3DWList* list;
     cFE3DWSingleLineText* text;
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 0));
@@ -493,68 +493,68 @@ void cFE3DStateOptions::func_0029FB70()
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 8;
     text->setUnicodeStringByID(0xCE);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 9;
     text->setUnicodeStringByID(0xE4);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 10;
     text->setUnicodeStringByID(0xE5);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 11;
     text->setUnicodeStringByID(0xB8);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 1));
     list->Unknown154 = 2;
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 12;
     text->setUnicodeStringByID(0xE6);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 13;
     text->setUnicodeStringByID(0xD4);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 14;
     text->setUnicodeStringByID(0xD1);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 15;
     text->setUnicodeStringByID(0xE0);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 16;
     text->setUnicodeStringByID(0xD0);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 17;
     text->setUnicodeStringByID(0xD3);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 7));
     list->Unknown154 = 2;
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 18;
     text->setUnicodeStringByID(0xD7);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 19;
     text->setUnicodeStringByID(0xD5);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     for (int i = 2; i < 7; i++) {
         cFE3DWidget* item = getItem(&menu->List, i);
-        if (item->unknownSlot23()) {
+        if (item->isProgressBar()) {
             cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
             bar->Unknown150 = 1.0f;
             bar->Unknown164 = 1.0f / 11.0f;
-            bar->unknownSlot30(0);
-            bar->unknownSlot4(1);
+            bar->setStatic(0);
+            bar->setVisible(1);
             bar->setSize(150.0f, 15.0f, 0.0f, 0.0f);
         }
     }
     func_0029EF50();
-    menu->unknownSlot39();
+    menu->format();
 }
 #endif
 
@@ -611,11 +611,11 @@ void cFE3DStateOptions::func_002A36E8()
             text->setTextScale(0.8f);
             UnknownC0[group]->addToEnd(text);
         }
-        UnknownC0[group]->unknownSlot4(0);
+        UnknownC0[group]->setVisible(0);
         UnknownC0[group]->setPosition(t4Vector(D_003D35A8, D_0034845C, 0.0f, 1.0f));
         page->addToEnd(UnknownC0[group]);
     }
-    UnknownC0[2]->unknownSlot4(1);
+    UnknownC0[2]->setVisible(1);
     func_002A9488();
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
@@ -625,14 +625,14 @@ void cFE3DStateOptions::func_002A36E8()
         list->setSound(2, -1);
         list->Unknown154 = 2;
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xEB);
         entry->ID = 0;
         entry->setWidget(list);
         list->ID = 0;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
@@ -642,14 +642,14 @@ void cFE3DStateOptions::func_002A36E8()
         list->setSound(2, -1);
         list->Unknown154 = 2;
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xEC);
         entry->ID = 1;
         entry->setWidget(list);
         list->ID = 1;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
@@ -659,14 +659,14 @@ void cFE3DStateOptions::func_002A36E8()
         list->setSound(2, -1);
         list->Unknown154 = 2;
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xB2);
         entry->ID = 2;
         entry->setWidget(list);
         list->ID = 2;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
@@ -676,38 +676,38 @@ void cFE3DStateOptions::func_002A36E8()
         list->setSound(2, -1);
         list->Unknown154 = 2;
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xB3);
         entry->ID = 3;
         entry->setWidget(list);
         list->ID = 3;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3optdone", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xDCD);
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         entry->Unknown11C = 5;
         entry->ID = 0xABCD1234;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     for (int i = 0; i < 2; i++) {
         cFE3DWList* list = static_cast<cFE3DWList*>(getItem(&menu->List, i));
         addListText(this, list, 4, 0xD5);
         addListText(this, list, 5, 0xD7);
-        list->unknownSlot39();
+        list->format();
     }
     for (int i = 0; i < 2; i++) {
         cFE3DWList* list = static_cast<cFE3DWList*>(getItem(&menu->List, i + 2));
         addListText(this, list, 6, 0xB7);
         addListText(this, list, 7, 0xDA);
-        list->unknownSlot39();
+        list->format();
     }
-    menu->unknownSlot39();
+    menu->format();
 }
 #endif
 
@@ -723,93 +723,93 @@ void cFE3DStateOptions::func_002A53D0()
         cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xE3);
         entry->ID = 0;
         entry->setWidget(item);
         item->ID = 0;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xED);
         entry->ID = 1;
         entry->setWidget(item);
         item->ID = 1;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0x7C);
         entry->ID = 2;
         entry->setWidget(item);
         item->ID = 2;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xDC);
         entry->ID = 3;
         entry->setWidget(item);
         item->ID = 3;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DWList* item = new ("f3wlst", 0) cFE3DWList(this, menu, 2, 0, 0, 1);
         setItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0xC9);
         entry->ID = 4;
         entry->setWidget(item);
         item->ID = 4;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     {
         cFE3DWTextEntry* entry = new ("f3wtxtentry", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
         cFE3DProgressBar* item = new ("f3pbar", 0) cFE3DProgressBar(this, menu);
         setItemKeys(item);
         entry->Unknown11C = 5;
-        entry->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        entry->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        entry->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->setUnicodeStringByID(0x80);
         entry->ID = 5;
         entry->setWidget(item);
         item->ID = 5;
-        menu->unknownSlot40(entry);
+        menu->addEntry(entry);
     }
     cFE3DWTextEntry* done = new ("f3optdone", 0) cFE3DWTextEntry(this, menu, cAppMan::TheAppMan->Unknown60);
     static_cast<cFE3DWSingleLineText*>(done->Unknown110)->setUnicodeStringByID(0xDCD);
-    done->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    done->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    done->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    done->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     done->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     done->Unknown11C = 5;
     done->ID = 0xABCD1234;
-    menu->unknownSlot40(done);
+    menu->addEntry(done);
     cFE3DWList* list;
     cFE3DWSingleLineText* text;
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 0));
@@ -817,90 +817,90 @@ void cFE3DStateOptions::func_002A53D0()
     text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 7;
     text->setUnicodeStringByID(0xBC);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 0));
     list->Unknown154 = 2;
     text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 8;
     text->setUnicodeStringByID(0xCD);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 1));
     list->Unknown154 = 2;
     text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 9;
     text->setUnicodeStringByID(0xD5);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 1));
     list->Unknown154 = 2;
     text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 10;
     text->setUnicodeStringByID(0xDE0);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 1));
     list->Unknown154 = 2;
     text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 11;
     text->setUnicodeStringByID(0xDE1);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 3));
     list->Unknown154 = 2;
     text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 14;
     text->setUnicodeStringByID(0xD2);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 3));
     list->Unknown154 = 2;
     text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 15;
     text->setUnicodeStringByID(0x78);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 2));
     list->Unknown154 = 2;
     text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 12;
     text->setUnicodeStringByID(0xD7);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 2));
     list->Unknown154 = 2;
     text = new ("f3wtsnglxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 13;
     text->setUnicodeStringByID(0xD5);
-    list->unknownSlot40(text);
+    list->addEntry(text);
     list = static_cast<cFE3DWList*>(getItem(&menu->List, 4));
     list->Unknown154 = 2;
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 16;
     text->setAsciiString("2");
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 17;
     text->setAsciiString("3");
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 18;
     text->setAsciiString("4");
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 19;
     text->setAsciiString("5");
-    list->unknownSlot40(text);
+    list->addEntry(text);
     text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->Unknown60);
     text->ID = 20;
     text->setAsciiString("6");
-    list->unknownSlot40(text);
-    getItem(&menu->List, 0)->unknownSlot39();
-    getItem(&menu->List, 1)->unknownSlot39();
-    getItem(&menu->List, 2)->unknownSlot39();
-    getItem(&menu->List, 3)->unknownSlot39();
-    getItem(&menu->List, 4)->unknownSlot39();
+    list->addEntry(text);
+    getItem(&menu->List, 0)->format();
+    getItem(&menu->List, 1)->format();
+    getItem(&menu->List, 2)->format();
+    getItem(&menu->List, 3)->format();
+    getItem(&menu->List, 4)->format();
     cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(getItem(&menu->List, 5));
-    bar->unknownSlot30(0);
+    bar->setStatic(0);
     bar->setSize(bar->Unknown100.Vector.X, 15.0f, 0.0f, 0.0f);
     bar->Unknown150 = 1.0f;
     bar->Unknown154 = 0.0f;
     bar->Unknown164 = 0.02f;
     bar->setValue(cAppMan::TheAppMan->func_0017B970());
-    menu->unknownSlot39();
+    menu->format();
 }
 #endif
 
@@ -914,25 +914,25 @@ void cFE3DStateOptions::func_002A7FD8()
     cFE3DWSingleLineText* item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown60);
     item->ID = 0;
     item->setUnicodeStringByID(0xDE);
-    item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    menu->unknownSlot40(item);
+    menu->addEntry(item);
     item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown60);
     item->ID = 1;
     item->setUnicodeStringByID(0xC6);
-    item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    menu->unknownSlot40(item);
+    menu->addEntry(item);
     item = new ("f3wsngltxt", 0) cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown60);
     item->ID = 2;
     item->setUnicodeStringByID(0xC7);
-    item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
     item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-    menu->unknownSlot40(item);
-    menu->unknownSlot39();
+    menu->addEntry(item);
+    menu->format();
 }
 #endif
 
@@ -945,13 +945,13 @@ void cFE3DStateOptions::func_002A8380()
         cFE3DScrollingText(this, menu, cAppMan::TheAppMan->Unknown60);
     text->setFirstString(0x85F);
     text->setLastString(0xBAA);
-    text->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-    text->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    text->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+    text->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     text->unknownSlot38(t4Vector(0.0f, 300.0f, 0.0f, 0.0f));
-    menu->unknownSlot40(text);
-    menu->unknownSlot39();
+    menu->addEntry(text);
+    menu->format();
     menu->Unknown110[2] = -1;
-    Unknown7C[4].Unknown8->unknownSlot3(0);
+    Unknown7C[4].Unknown8->setActive(0);
 }
 #endif
 
@@ -963,14 +963,14 @@ void cFE3DStateOptions::func_002A8520()
     icon->func_002ADF18();
     icon->unknownSlot38(t4Vector(9.0f, 9.0f, 0.0f, 0.0f));
     icon->Unknown70 = 1;
-    icon->unknownSlot4(0);
+    icon->setVisible(0);
     UnknownB8 = icon;
     addWidgetToEnd(icon);
     icon = new ("f3stopsmlar", 0) cFE3DIcon(this, 0);
     icon->func_002ADF30();
     icon->unknownSlot38(t4Vector(9.0f, 9.0f, 0.0f, 0.0f));
     icon->Unknown70 = 1;
-    icon->unknownSlot4(0);
+    icon->setVisible(0);
     UnknownBC = icon;
     addWidgetToEnd(icon);
 }
@@ -996,11 +996,11 @@ void cFE3DStateOptions::onCreateScreen()
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
         item->setTextScale(D_003AE520);
         item->setUnicodeStringByID(Unknown7C[i].Unknown0);
-        item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        item->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        item->setUnfocusedColour(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         item->ID = i;
-        menu->unknownSlot40(item);
+        menu->addEntry(item);
 
         cFE3DWGroup* group = new ("f3stopwgrp", 0) cFE3DWGroup(this, 0);
         cFE3DWSingleLineText* title = new ("controller options title", 0x10)
@@ -1013,7 +1013,7 @@ void cFE3DStateOptions::onCreateScreen()
         group->Unknown70 = 1;
         group->ID = i;
         Unknown7C[i].Unknown8 = group;
-        group->unknownSlot4(0);
+        group->setVisible(0);
         Unknown7C[i].Unknown4 = new ("f3stopmnu", 0) cFE3DMenu(this, group, 1, 2, 0);
         Unknown7C[i].Unknown4->Unknown110[4] = -1;
         Unknown7C[i].Unknown4->Unknown110[5] = -1;
@@ -1022,7 +1022,7 @@ void cFE3DStateOptions::onCreateScreen()
         }
         Unknown7C[i].Unknown4->Unknown158 = 1;
         group->addToEnd(Unknown7C[i].Unknown4);
-        group->unknownSlot3(1);
+        group->setActive(1);
         static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(group);
     }
     func_0029FB70();
@@ -1036,12 +1036,12 @@ void cFE3DStateOptions::onCreateScreen()
         t4Vector size;
         t4Vector boxSize;
         Unknown7C[i].Unknown4->unknownSlot37(&size);
-        getTitlePanel()->unknownSlot36(&low, &high);
+        getTitlePanel()->getExtent(&low, &high);
         float y = high.Vector.Y;
         y -= low.Vector.Y;
         getMenuPanel()->unknownSlot37(&boxSize);
         y -= 70.0f;
-        float height = 450.0f - static_cast<cFE3DDialog*>(getMenuPanel())->Unknown154;
+        float height = 450.0f - static_cast<cFE3DDialog*>(getMenuPanel())->EdgeHeight;
         if (Unknown7C[i].Unknown4) {
             float x = 320.0f;
             y += (height - size.Vector.Y) * 0.5f;
@@ -1055,9 +1055,9 @@ void cFE3DStateOptions::onCreateScreen()
                 Unknown7C[1].Unknown4->setSpacing(2.0f);
             }
             Unknown7C[i].Unknown4->unknownSlot13(t4Vector(x, y, 0.0f, 0.0f));
-            Unknown7C[i].Unknown4->unknownSlot39();
+            Unknown7C[i].Unknown4->format();
         }
-        Unknown7C[i].Unknown8->unknownSlot4(0);
+        Unknown7C[i].Unknown8->setVisible(0);
     }
     func_002742E8();
     Unknown20 = 0;
@@ -1083,7 +1083,7 @@ void cFE3DStateOptions::onGainFocus(cFE3DState* other)
     if (cAppMan::TheAppMan->Unknown734->Unknown06 == 0) {
         cFE3DState::onGainFocus(other);
         if (Unknown78 != -1) {
-            Unknown7C[Unknown78].Unknown8->unknownSlot4(1);
+            Unknown7C[Unknown78].Unknown8->setVisible(1);
         }
         func_0029FB40();
         if (other->getStateType() == 0xD) {
@@ -1122,11 +1122,11 @@ void cFE3DStateOptions::func_002A9350(cListNode* selection)
         break;
     }
     if (static_cast<cFE3DMenu*>(item->Unknown114)->Unknown140->ID == 6) {
-        UnknownC0[0]->unknownSlot4(1);
-        UnknownC0[1]->unknownSlot4(0);
+        UnknownC0[0]->setVisible(1);
+        UnknownC0[1]->setVisible(0);
     } else {
-        UnknownC0[0]->unknownSlot4(0);
-        UnknownC0[1]->unknownSlot4(1);
+        UnknownC0[0]->setVisible(0);
+        UnknownC0[1]->setVisible(1);
     }
 }
 #endif
@@ -1152,7 +1152,7 @@ void cFE3DStateOptions::func_002A9488()
         float baseY = UnknownC0[group]->Unknown80.Vector.Y;
         for (int i = 0; i < count; i++) {
             cFE3DWidget* node = static_cast<cFE3DWidget*>(UnknownC0[group]->List.getByIndex(i));
-            node->unknownSlot39();
+            node->format();
             node->setPosition(t4Vector(baseX + table[i].X, baseY + table[i].Y, 0.0f, 1.0f));
             int flags = table[i].Flags;
             if (flags & 0x68) {
@@ -1238,12 +1238,12 @@ void cFE3DStateOptions::func_002A9848(cFE3DWidget* previous, cFE3DWidget* next)
         }
         break;
     case 6:
-        UnknownC0[0]->unknownSlot4(1);
-        UnknownC0[1]->unknownSlot4(0);
+        UnknownC0[0]->setVisible(1);
+        UnknownC0[1]->setVisible(0);
         break;
     case 7:
-        UnknownC0[0]->unknownSlot4(0);
-        UnknownC0[1]->unknownSlot4(1);
+        UnknownC0[0]->setVisible(0);
+        UnknownC0[1]->setVisible(1);
         break;
     }
 }
@@ -1347,25 +1347,25 @@ INCLUDE_ASM("fe/fe3dstates_options", onSelectionChange__17cFE3DStateOptionsP11cF
 void cFE3DStateOptions::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
     cFE3DState::onSelectionChange(previous, next);
-    if (previous && previous->unknownSlot22() && static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114) {
-        if (static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114->unknownSlot17()) {
+    if (previous && previous->isEntry() && static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114) {
+        if (static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114->isList()) {
             cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114);
             setMenuArrows(menu, 0, 0);
-            UnknownB8->unknownSlot4(0);
-            UnknownBC->unknownSlot4(0);
-        } else if (static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114->unknownSlot23()) {
+            UnknownB8->setVisible(0);
+            UnknownBC->setVisible(0);
+        } else if (static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114->isProgressBar()) {
             cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(previous)->Unknown114);
             setBarArrows(bar, 0, 0);
-            UnknownB8->unknownSlot4(0);
-            UnknownBC->unknownSlot4(0);
+            UnknownB8->setVisible(0);
+            UnknownBC->setVisible(0);
         }
     }
-    if (next && next->unknownSlot22() && static_cast<cFE3DStateOptionsItem*>(next)->Unknown114) {
-        if (static_cast<cFE3DStateOptionsItem*>(next)->Unknown114->unknownSlot17()) {
+    if (next && next->isEntry() && static_cast<cFE3DStateOptionsItem*>(next)->Unknown114) {
+        if (static_cast<cFE3DStateOptionsItem*>(next)->Unknown114->isList()) {
             cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DStateOptionsItem*>(next)->Unknown114);
             setMenuArrows(menu, UnknownB8, UnknownBC);
             menu->placeArrows();
-        } else if (static_cast<cFE3DStateOptionsItem*>(next)->Unknown114->unknownSlot23()) {
+        } else if (static_cast<cFE3DStateOptionsItem*>(next)->Unknown114->isProgressBar()) {
             cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(next)->Unknown114);
             setBarArrows(bar, UnknownB8, UnknownBC);
             bar->placeArrows();
@@ -1373,17 +1373,17 @@ void cFE3DStateOptions::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* ne
     }
     showHelpText(next);
     if (next->ID == 0xABCD1234) {
-        static_cast<cFE3DWidget*>(getButton(2))->unknownSlot31(1);
+        static_cast<cFE3DWidget*>(getButton(2))->setEnabled(1);
     } else {
         if (Unknown78 == -1 || Unknown78 == 3) {
-            static_cast<cFE3DWidget*>(getButton(2))->unknownSlot31(1);
+            static_cast<cFE3DWidget*>(getButton(2))->setEnabled(1);
         } else {
-            static_cast<cFE3DWidget*>(getButton(2))->unknownSlot31(0);
+            static_cast<cFE3DWidget*>(getButton(2))->setEnabled(0);
         }
         if (Unknown78 == -1) {
             return;
         }
-        if (!previous || next->unknownSlot22()) {
+        if (!previous || next->isEntry()) {
             if (Unknown78 == 1) {
                 func_002A9350(next);
             }
@@ -1476,16 +1476,16 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
             func_0029ED50();
             break;
         case 4:
-            Unknown7C[4].Unknown8->unknownSlot3(1);
+            Unknown7C[4].Unknown8->setActive(1);
             func_002626B0(&cAppMan::TheAppMan->Unknown734->Unknown70);
-            static_cast<cFE3DWidget*>(getButton(2))->unknownSlot31(0);
+            static_cast<cFE3DWidget*>(getButton(2))->setEnabled(0);
             break;
         case 3:
             func_00262770(&cAppMan::TheAppMan->Unknown734->Unknown70);
             break;
         }
-        Unknown3C->unknownSlot4(0);
-        Unknown7C[Unknown78].Unknown8->unknownSlot4(1);
+        Unknown3C->setVisible(0);
+        Unknown7C[Unknown78].Unknown8->setVisible(1);
     } else if (Unknown78 == 3) {
         startClosingForward();
         skipTransition();
@@ -1504,23 +1504,23 @@ void cFE3DStateOptions::onSelect(cFE3DWidget* widget)
             return;
         }
         if (widget != getMenu()) {
-            if (widget->Unknown0F0 && widget->Unknown0F0->unknownSlot17()) {
+            if (widget->Unknown0F0 && widget->Unknown0F0->isList()) {
                 cFE3DMenu* menu = static_cast<cFE3DMenu*>(widget->Unknown0F0);
                 menu->Unknown148 = 0;
                 menu->Unknown14C = 0;
-                UnknownB8->unknownSlot4(0);
-                UnknownBC->unknownSlot4(0);
-            } else if (widget->unknownSlot22() && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown110->unknownSlot23()) {
+                UnknownB8->setVisible(0);
+                UnknownBC->setVisible(0);
+            } else if (widget->isEntry() && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown110->isProgressBar()) {
                 cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(widget)->Unknown110);
                 bar->Unknown188 = 0;
                 bar->Unknown18C = 0;
-                UnknownB8->unknownSlot4(0);
-                UnknownBC->unknownSlot4(0);
+                UnknownB8->setVisible(0);
+                UnknownBC->setVisible(0);
             }
         }
         if (Unknown78 != -1) {
-            getMenu()->unknownSlot4(1);
-            Unknown7C[Unknown78].Unknown8->unknownSlot4(0);
+            getMenu()->setVisible(1);
+            Unknown7C[Unknown78].Unknown8->setVisible(0);
         }
         Unknown78 = -1;
         setFocusedWidget(getMenu());
@@ -1549,30 +1549,30 @@ void cFE3DStateOptions::onBack(cFE3DWidget* widget)
         func_0029F720();
         break;
     case 4:
-        Unknown7C[4].Unknown8->unknownSlot3(0);
-        static_cast<cFE3DWidget*>(getButton(2))->unknownSlot31(0);
+        Unknown7C[4].Unknown8->setActive(0);
+        static_cast<cFE3DWidget*>(getButton(2))->setEnabled(0);
         break;
     case 3:
         break;
     }
     if (widget != getMenu()) {
-        if (widget->Unknown0F0 && widget->Unknown0F0->unknownSlot17()) {
+        if (widget->Unknown0F0 && widget->Unknown0F0->isList()) {
             cFE3DMenu* menu = static_cast<cFE3DMenu*>(widget->Unknown0F0);
             menu->Unknown148 = 0;
             menu->Unknown14C = 0;
-            UnknownB8->unknownSlot4(0);
-            UnknownBC->unknownSlot4(0);
-        } else if (widget->unknownSlot22() && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown114 && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown114->unknownSlot23()) {
+            UnknownB8->setVisible(0);
+            UnknownBC->setVisible(0);
+        } else if (widget->isEntry() && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown114 && static_cast<cFE3DStateOptionsItem*>(widget)->Unknown114->isProgressBar()) {
             cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(static_cast<cFE3DStateOptionsItem*>(widget)->Unknown114);
             bar->Unknown188 = 0;
             bar->Unknown18C = 0;
-            UnknownB8->unknownSlot4(0);
-            UnknownBC->unknownSlot4(0);
+            UnknownB8->setVisible(0);
+            UnknownBC->setVisible(0);
         }
     }
     if (Unknown78 != -1) {
-        getMenu()->unknownSlot4(1);
-        Unknown7C[Unknown78].Unknown8->unknownSlot4(0);
+        getMenu()->setVisible(1);
+        Unknown7C[Unknown78].Unknown8->setVisible(0);
         cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714B8(0x24);
     }
     Unknown78 = -1;
@@ -1595,7 +1595,7 @@ void cFE3DStateOptions::formatWidgets()
     cFE3DMenu* menu = Unknown7C[3].Unknown4;
     t4Vector low;
     t4Vector high;
-    menu->unknownSlot36(&low, &high);
+    menu->getExtent(&low, &high);
     menu->setPosition(t4Vector((640.0f - (high.Vector.X - low.Vector.X)) * 0.5f, menu->Unknown80.Vector.Y, 0.0f, 1.0f));
 }
 #endif
@@ -1609,7 +1609,7 @@ void cFE3DStateOptions::showHelpText(cListNode* widget)
     int id = widget->ID;
     if (id == 0xABCD1234) {
         setTextByID(Unknown4C, 0xDCE);
-        Unknown4C->unknownSlot39();
+        Unknown4C->format();
     } else {
         switch (Unknown78) {
         case -1:
@@ -1631,7 +1631,7 @@ void cFE3DStateOptions::showHelpText(cListNode* widget)
             setText(Unknown4C, D_003B42C8);
             break;
         }
-        Unknown4C->unknownSlot39();
+        Unknown4C->format();
     }
 }
 #endif

@@ -9,19 +9,19 @@ INCLUDE_ASM("_Unknown/tu_001029D0", loseFocus__12cSpinControli);
 // Takes the spin and the flip into the rider's own rotation, about the bone's height.
 void cSpinControl::loseFocus(int next)
 {
-    if (Unknown1D0 != 0.0f || Unknown1D4 != 0.0f) {
+    if (SpinAngle != 0.0f || FlipAngle != 0.0f) {
         float sine;
         float cosine;
-        fSinCos(Unknown1D0 * -0.5f, &sine, &cosine);
+        fSinCos(SpinAngle * -0.5f, &sine, &cosine);
         tquat rotation(cosine, 0.0f, 0.0f, sine);
-        fSinCos(Unknown1D4 * -0.5f, &sine, &cosine);
+        fSinCos(FlipAngle * -0.5f, &sine, &cosine);
         rotation *= tquat(cosine, sine, 0.0f, 0.0f);
         Unknown170 *= rotation;
         updateOrientationImplicit();
         t4Vector pivot(0.0f, 0.0f, Unknown79C.Unknown24[Unknown79C.Unknown3D3C[0]].getUnknown108().Vector.Z, 0.0f);
-        Unknown140 += Unknown170.xform(rotation.invxform(pivot) - pivot);
-        Unknown1D0 = 0.0f;
-        Unknown1D4 = 0.0f;
+        Position += Unknown170.xform(rotation.invxform(pivot) - pivot);
+        SpinAngle = 0.0f;
+        FlipAngle = 0.0f;
     }
 }
 #endif

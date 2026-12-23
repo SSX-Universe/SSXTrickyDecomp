@@ -116,7 +116,7 @@ void cRailSlideControl::changeFakie()
     Unknown1B4 ^= 1;
     rotateOrientation(Unknown1A0, 3.1415927f);
     cBoarder* rider = this;
-    rider->Unknown214.X = -rider->Unknown214.X;
+    rider->Lean.X = -rider->Lean.X;
     rider->Unknown46C0.Unknown014 = rider->Unknown1B4;
     rider->Unknown244.X = -rider->Unknown244.X;
     rider->Unknown280 = -rider->Unknown280;

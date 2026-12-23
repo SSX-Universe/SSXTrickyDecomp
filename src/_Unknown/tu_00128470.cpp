@@ -37,7 +37,7 @@ void cBoarder::applyJumpPop(float minimum)
     float strength = Unknown464->Unknown0E[9] * 0.78700274f * 0.003921569f + 0.09851468f;
     float held = Unknown1C8 - Unknown208.X;
     float pop = held < 0.0f ? 0.0f : held;
-    float speed = ~Unknown150;
+    float speed = ~Velocity;
     pop *= pop * strength;
     if (speed < 993.4801f) {
         pop *= speed * 0.88093346f + 24.678448f;
@@ -49,25 +49,25 @@ void cBoarder::applyJumpPop(float minimum)
     }
     bool isPipe = false;
     if (Unknown424 == 3) {
-        Unknown150 += Unknown1A0 * pop;
+        Velocity += Unknown1A0 * pop;
     } else {
         float cosMin = fCos(0.87266463f);
         float cosMax = fCos(1.2217305f);
-        float steep = (Unknown2A0.Vector.Z - cosMin) * (1.0f / (cosMax - cosMin));
-        if (Unknown320.Vector.Z < 0.0f || steep < 0.0f || Unknown150.Vector.Z < 0.0f) {
-            t4Vector normal = !(Unknown2A0 + Unknown320 * 0.2f);
-            Unknown150 += normal * pop;
+        float steep = (GroundNormal.Vector.Z - cosMin) * (1.0f / (cosMax - cosMin));
+        if (SlipDir.Vector.Z < 0.0f || steep < 0.0f || Velocity.Vector.Z < 0.0f) {
+            t4Vector normal = !(GroundNormal + SlipDir * 0.2f);
+            Velocity += normal * pop;
         } else {
-            t4Vector across = !t4Vector(Unknown2A0.Vector.X, Unknown2A0.Vector.Y, 0.0f, 0.0f);
-            t4Vector slip = !(Unknown320 - (Unknown320 * across) * across);
+            t4Vector across = !t4Vector(GroundNormal.Vector.X, GroundNormal.Vector.Y, 0.0f, 0.0f);
+            t4Vector slip = !(SlipDir - (SlipDir * across) * across);
             float sinMin = fSin(0.0f);
             float sinMax = fSin(0.34906584f);
             float blend = steep * (slip.Vector.Z - sinMin) * (1.0f / (sinMax - sinMin));
             blend = bracket(0.0f, blend, 0.9f);
             isPipe = true;
             float rest = 1.0f - blend;
-            t4Vector normal = !(rest * Unknown2A0 + blend * slip);
-            Unknown150 = (rest * Unknown150 + (blend * speed) * slip) * 0.5f + normal * pop;
+            t4Vector normal = !(rest * GroundNormal + blend * slip);
+            Velocity = (rest * Velocity + (blend * speed) * slip) * 0.5f + normal * pop;
         }
     }
     flagEventBoostPowerUp(Unknown5820.evTakeoff(Unknown1B4 != Unknown464->Unknown40, Unknown1DC, isPipe, 0));
@@ -95,30 +95,30 @@ INCLUDE_ASM("_Unknown/tu_00128470", updateGround__8cBoarder);
 bool cBoarder::updateGround()
 {
     tIntersectInfo info;
-    t4Vector start = Unknown140 + (Unknown464->Unknown60 * Unknown244.X) * Unknown330;
-    t4Vector above = start + -100.0f * Unknown2A0;
-    t4Vector below = start + 200.0f * Unknown2A0;
+    t4Vector start = Position + (Unknown464->Unknown60 * Unknown244.X) * DigDir;
+    t4Vector above = start + -100.0f * GroundNormal;
+    t4Vector below = start + 200.0f * GroundNormal;
     cWorldLine line(above, below, 0.5f, kIntPrecision_High);
     if (terrainIntersect(&gCourseData, &line, &info, reinterpret_cast<tIntHint*>(&Unknown430)) < 0.0f) {
-        Unknown2A0 = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
-        Unknown320 = !(Unknown180 - (Unknown180 * Unknown2A0) * Unknown2A0);
-        Unknown330 = Unknown2A0 % Unknown320;
+        GroundNormal = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
+        SlipDir = !(Unknown180 - (Unknown180 * GroundNormal) * GroundNormal);
+        DigDir = GroundNormal % SlipDir;
         Unknown2B0 = Unknown180;
         Unknown2E0 = tUnknown2E0_3;
         return false;
     }
-    if (Unknown290 != info.Stype) {
-        Unknown290 = info.Stype;
+    if (SurfaceType != info.Stype) {
+        SurfaceType = info.Stype;
         Unknown29C = 0x80000001;
     } else if (Unknown29C >= 0) {
         Unknown29C = 0;
     }
-    Unknown2A0 = info.Inorm;
+    GroundNormal = info.Inorm;
     Unknown2D0 = info.Ipos;
-    Unknown320 = !(Unknown180 - (Unknown180 * Unknown2A0) * Unknown2A0);
-    Unknown330 = Unknown2A0 % Unknown320;
-    Unknown1BC = (start - info.Ipos) * Unknown2A0;
-    Unknown2B0 = func_00128A18(Unknown2A0, Unknown180);
+    SlipDir = !(Unknown180 - (Unknown180 * GroundNormal) * GroundNormal);
+    DigDir = GroundNormal % SlipDir;
+    SnowOffset = (start - info.Ipos) * GroundNormal;
+    Unknown2B0 = func_00128A18(GroundNormal, Unknown180);
     Unknown2E0 = static_cast<tUnknown2E0>(info.HitType);
     return true;
 }
@@ -166,18 +166,18 @@ INCLUDE_ASM("_Unknown/tu_00128470", func_00129500__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_00129500()
 {
-    float lean = Unknown214.X;
+    float lean = Lean.X;
     if (Unknown424 == 3) {
         Unknown244.RateSlide(0.0f, 66.666664f);
     } else {
-        float speed = ~Unknown150 * 0.69444442f;
+        float speed = ~Velocity * 0.69444442f;
         float target = lean * -60.0f;
         if (speed < 1.0f) {
             target *= speed;
         }
         Unknown244.RateSlide(target, 66.666664f);
     }
-    Unknown2C0 = !(Unknown2C0 + Unknown2A0 * 0.5f);
+    Unknown2C0 = !(Unknown2C0 + GroundNormal * 0.5f);
 }
 #endif
 
@@ -292,21 +292,21 @@ static inline void set3Matrix(t4Matrix& matrix, const t3Matrix& rotation)
 void cBoarder::func_00129628()
 {
     setRotation(Unknown4AA0, reinterpret_cast<const tquat&>(Unknown170));
-    if (Unknown214.X != 0.0f && Unknown424 != 3) {
+    if (Lean.X != 0.0f && Unknown424 != 3) {
         if (Unknown420 == 2) {
-            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.X * 1.13446403f);
+            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 1.13446403f);
         } else if (Unknown420 == 0) {
-            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.X * 0.87266463f);
+            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 0.87266463f);
         } else {
-            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Unknown214.X * 0.87266463f);
+            rotate(Unknown4AA0, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * 0.87266463f);
         }
     }
-    Unknown4AA0.setOffset(Unknown140 + Unknown308 * Unknown2C0 + Unknown464->Unknown60 * Unknown244.X * Unknown330);
-    if (Unknown1D0 != 0.0f || Unknown1D4 != 0.0f) {
+    Unknown4AA0.setOffset(Position + Unknown308 * Unknown2C0 + Unknown464->Unknown60 * Unknown244.X * DigDir);
+    if (SpinAngle != 0.0f || FlipAngle != 0.0f) {
         float height = Unknown79C.getSkeleton(Unknown79C.Unknown3D3C[0])->getMiddle().Vector.Z;
         Unknown4AA0.translate(t4Vector(0.0f, 0.0f, height, 1.0f));
-        rotate(Unknown4AA0, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), Unknown1D0);
-        rotate(Unknown4AA0, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), Unknown1D4);
+        rotate(Unknown4AA0, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), SpinAngle);
+        rotate(Unknown4AA0, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), FlipAngle);
         Unknown4AA0.translate(t4Vector(0.0f, 0.0f, -height, 1.0f));
     }
     t4Vector center(Unknown79C.getSkeleton(Unknown79C.Unknown3D3C[0])->getMiddle(), 1.0f);
@@ -330,7 +330,7 @@ void cBoarder::func_00129628()
                 float sine;
                 float cosine;
                 fSinCos(Unknown164 * (-0.00785398204f / Unknown464->Unknown60), &sine, &cosine);
-                t4Vector base = Unknown140 - Unknown4AA0.getOffset();
+                t4Vector base = Position - Unknown4AA0.getOffset();
                 base = Unknown4AA0.getOffset() + base * Unknown1A0 * Unknown1A0;
                 float width = Unknown464->Unknown60 * 15.0f;
                 float reach = Unknown464->Unknown60 * 60.0f;
@@ -421,7 +421,7 @@ void cBoarder::func_0012AE18(float)
             }
         }
         if (Unknown1CC > 0.0f) {
-            board->translate(t4Vector(0.0f, 0.0f, 0.0f, 1.0f) + Unknown2A0 * Unknown1CC);
+            board->translate(t4Vector(0.0f, 0.0f, 0.0f, 1.0f) + GroundNormal * Unknown1CC);
         }
     }
     Unknown4A60 = *board;
@@ -508,16 +508,16 @@ bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
             return false;
         }
     }
-    if (!isLandable(Unknown290)) {
+    if (!isLandable(SurfaceType)) {
         return false;
     }
-    if (Unknown290 == 0) {
+    if (SurfaceType == 0) {
         return false;
     }
     setControlState(1);
-    static_cast<t4Vector&>(Unknown320) = !(Unknown180 - (Unknown180 * normal) * normal);
-    reinterpret_cast<t4Vector&>(Unknown330) = normal % Unknown320;
-    t4Vector direction = !Unknown150;
+    static_cast<t4Vector&>(SlipDir) = !(Unknown180 - (Unknown180 * normal) * normal);
+    reinterpret_cast<t4Vector&>(DigDir) = normal % SlipDir;
+    t4Vector direction = !Velocity;
     direction = !(direction - (direction * Unknown1A0) * Unknown1A0);
     angle = EA::Math::fACos(bracket(-0.9999999f, Unknown180 * direction, 0.9999999f));
     turn = -EA::Math::fATan2(Unknown180 * normal, Unknown1A0 * normal);

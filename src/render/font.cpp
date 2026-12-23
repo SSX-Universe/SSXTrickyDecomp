@@ -36,7 +36,7 @@ void cFont::linkFont(const char* data, int advance, int offsetY)
     OffsetX = file->OffsetX;
     OffsetY = file->OffsetY + offsetY;
     NumGlyphs = file->NumGlyphs;
-    Glyphs = new ("Glyphs", Unknown00) tGlyph[NumGlyphs];
+    Glyphs = new ("Glyphs", MemFlags) tGlyph[NumGlyphs];
 
     if (packed) {
         const tPackedGlyph* src = reinterpret_cast<const tPackedGlyph*>(table);
@@ -119,11 +119,11 @@ void cFont::downloadTexture(const SHAPE* shape)
     do {
         size <<= 1;
     } while (!(shape->height < size));
-    Unknown34 = Unknown30 = shape->width < size ? size : shape->width;
+    TextureHeight = TextureWidth = shape->width < size ? size : shape->width;
 
-    char* pixels = new ("FontTemp", Unknown00 ? 0 : 0x10) char[Unknown30 * Unknown34];
-    char* palette = new ("FontPalTemp", Unknown00 ? 0 : 0x10) char[0x400];
-    MEM_fill(pixels, 0, Unknown30 * Unknown34);
+    char* pixels = new ("FontTemp", MemFlags ? 0 : 0x10) char[TextureWidth * TextureHeight];
+    char* palette = new ("FontPalTemp", MemFlags ? 0 : 0x10) char[0x400];
+    MEM_fill(pixels, 0, TextureWidth * TextureHeight);
     MEM_fill(pixels, 0, 0x400); // the palette was probably meant
 
     const unsigned char* src = reinterpret_cast<const unsigned char*>(shape + 1);
@@ -136,7 +136,7 @@ void cFont::downloadTexture(const SHAPE* shape)
             dest++;
             src++;
         }
-        dest += Unknown30 - shape->width;
+        dest += TextureWidth - shape->width;
     }
 
     for (int i = 0; i < 16; i++) {
@@ -146,7 +146,7 @@ void cFont::downloadTexture(const SHAPE* shape)
         palette[i * 4 + 3] = (i << 7) / 15;
     }
 
-    TextureID = cAppMan::TheAppMan->Unknown724->AddTexture(pixels, "font", Unknown30, Unknown34, 0, 4, 1, palette,
+    TextureID = cAppMan::TheAppMan->Unknown724->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, 4, 1, palette,
                                                    GM_TEXTYPE_DYNAMIC);
     delete[] pixels;
     delete[] palette;
@@ -166,8 +166,8 @@ void cFont::text(float x, float y, const char* str, float scale)
     graphics->SetTexture(TextureID, 0);
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
-    graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / Unknown30,
-                           1.0f / Unknown34, D_00337FE8.Colour, D_00337FE8.Unknown10);
+    graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / TextureWidth,
+                           1.0f / TextureHeight, D_00337FE8.Colour, D_00337FE8.Unknown10);
 }
 #endif
 
@@ -183,8 +183,8 @@ void cFont::text(float x, float y, const unsigned short* str, float scale)
     graphics->SetTexture(TextureID, 0);
     x += OffsetX * scaleX;
     y += OffsetY * scaleY;
-    graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / Unknown30,
-                           1.0f / Unknown34, D_00337FE8.Colour, D_00337FE8.Unknown10);
+    graphics->DrawString3D(*this, x + Unknown20, y + Unknown24, str, scaleX, scaleY, 1.0f / TextureWidth,
+                           1.0f / TextureHeight, D_00337FE8.Colour, D_00337FE8.Unknown10);
 }
 #endif
 

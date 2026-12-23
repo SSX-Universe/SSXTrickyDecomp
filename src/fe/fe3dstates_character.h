@@ -96,18 +96,23 @@ public:
     void func_00276D78();
 
     /* 0x54 */ char Unknown54[0x30]; // unknown
-    /* 0x84 */ const tAIUnknown331EA8* Unknown84[12]; // the rider's table entry for each character
+    // Descriptive name: The rider's record for each character.
+    /* 0x84 */ const tAIUnknown331EA8* RiderRecords[12]; // the rider's table entry for each character
     /* 0xB4 */ int UnknownB4[4];     // set by the constructor
-    /* 0xC4 */ int UnknownC4; // counts down each frame; at 0 the two sets of widgets below swap
-    /* 0xC8 */ cFE3DProgressBar* UnknownC8[4]; // one bar for each stat
-    /* 0xD8 */ cFE3DWSingleLineText* UnknownD8[4]; // the stats as text
+    // Descriptive name: Counts down the frames until the two sets of widgets swap.
+    /* 0xC4 */ int SwapCountdown; // counts down each frame; at 0 the two sets of widgets below swap
+    // Descriptive name: One bar for each stat.
+    /* 0xC8 */ cFE3DProgressBar* StatBars[4]; // one bar for each stat
+    // Descriptive name: The stats as text.
+    /* 0xD8 */ cFE3DWSingleLineText* StatTexts[4]; // the stats as text
     /* 0xE8 */ cFE3DWTextEntry* UnknownE8;
     /* 0xEC */ cFE3DWSingleLineText* UnknownEC;
     /* 0xF0 */ cFE3DIcon* UnknownF0[10];
     /* 0x118 */ cFE3DIcon* Unknown118;
     /* 0x11C */ cFE3DWSingleLineText* Unknown11C;
     /* 0x120 */ cFE3DWGroup* Unknown120;
-    /* 0x124 */ cFE3DWSingleLineText* Unknown124[12]; // one per character
+    // Descriptive name: One menu entry for each character.
+    /* 0x124 */ cFE3DWSingleLineText* CharacterItems[12]; // one per character
 };
 
 class cFE3DStateCharacterModify : public cFE3DState {
@@ -249,12 +254,16 @@ public:
     void func_00285230();
 
     /* 0x54 */ int Unknown54;
-    /* 0x58 */ unsigned short Unknown58[13][30]; // texts of the best times, by track
-    /* 0x364 */ char Unknown364[13][30]; // texts of the best scores, by track
+    // Descriptive name: The texts of the best times, by track.
+    /* 0x58 */ unsigned short BestTimeTexts[13][30]; // texts of the best times, by track
+    // Descriptive name: The texts of the best scores, by track.
+    /* 0x364 */ char BestScoreTexts[13][30]; // texts of the best scores, by track
     /* 0x4EC */ cFE3DIcon* Unknown4EC;
-    /* 0x4F0 */ cFE3DWGroup* Unknown4F0[5]; // one for each page
+    // Descriptive name: The widgets of each page.
+    /* 0x4F0 */ cFE3DWGroup* PageGroups[5]; // one for each page
     /* 0x504 */ cFE3DWList* Unknown504;
-    /* 0x508 */ cFE3DWidget* Unknown508; // marks the row of the menu
+    // Descriptive name: The bar that marks the menu's row.
+    /* 0x508 */ cFE3DWidget* RowMarker; // marks the row of the menu
 };
 
 // Size 0x90 or more.

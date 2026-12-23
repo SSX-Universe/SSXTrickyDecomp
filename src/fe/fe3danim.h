@@ -28,7 +28,7 @@ public:
     {
     }
     virtual ~cFE3DAnim() {}
-    virtual void unknownSlot12();
+    virtual void update();
 
     // Descriptive name: Works out the progress per frame from the duration.
     void updateStep();
@@ -52,7 +52,7 @@ class cFE3DAnimTranslate : public cFE3DAnim {
 public:
     cFE3DAnimTranslate() {}
     virtual ~cFE3DAnimTranslate() {}
-    virtual void unknownSlot10(int value);
+    virtual void render(int value);
 
     // Descriptive name: Stores the positions that the animation moves between.
     void setRange(const t4Vector& from, const t4Vector& to)
@@ -70,8 +70,8 @@ class cFE3DAnimRotate : public cFE3DAnim {
 public:
     cFE3DAnimRotate() {}
     virtual ~cFE3DAnimRotate() {}
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot12();
+    virtual void render(int value);
+    virtual void update();
 
     // Descriptive name: Stores the rotations that the animation moves between.
     void setRange(const t3Vector& from, const t3Vector& to)
@@ -98,8 +98,9 @@ class cFE3DCamera : public cFE3DThing {
 public:
     cFE3DCamera();
     virtual ~cFE3DCamera() { destroyListNode(); }
-    virtual void unknownSlot10(int value);
-    virtual int unknownSlot28() { return 1; }
+    virtual void render(int value);
+    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
+    virtual int isFinished() { return 1; }
 
     // Descriptive name: Collects the course's patch groups in view and draws them.
     void drawWorld(const cAIUnknownView* view);
@@ -127,9 +128,10 @@ public:
     cFE3DCameraScripted();
     virtual ~cFE3DCameraScripted() { destroyListNode(); }
     virtual void destroyListNode();
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot12();
-    virtual int unknownSlot28() { return Unknown0B8; }
+    virtual void render(int value);
+    virtual void update();
+    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
+    virtual int isFinished() { return Unknown0B8; }
 
     // Descriptive name: Makes the camera script run 100 times faster, so it ends at once.
     void rushScript();
@@ -148,9 +150,10 @@ class cFE3DCameraCombined : public cFE3DCamera {
 public:
     cFE3DCameraCombined();
     virtual ~cFE3DCameraCombined() { destroyListNode(); }
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot12();
-    virtual int unknownSlot28();
+    virtual void render(int value);
+    virtual void update();
+    // Descriptive name: Whether the camera has finished moving; the plain camera always has.
+    virtual int isFinished();
 
     void func_0026B4E8(char index);
     void func_0026B760(char index);
@@ -182,7 +185,7 @@ class cFE3DGeometry : public cFE3DThing {
 public:
     cFE3DGeometry() : Unknown0A0(0) {}
     virtual ~cFE3DGeometry() {}
-    virtual void unknownSlot10(int value);
+    virtual void render(int value);
 
     // Descriptive name: Looks up the course instance to draw by its name.
     void setInstanceByName(char* name); // finds the instance of that name
@@ -197,7 +200,7 @@ class cFE3DMovieGeometry : public cFE3DGeometry {
 public:
     cFE3DMovieGeometry() : Unknown0B0(-1) {}
     virtual ~cFE3DMovieGeometry();
-    virtual void unknownSlot10(int value);
+    virtual void render(int value);
 
     // Descriptive name: Opens the movie file that is played on the instance.
     void openMovie(const char* file);

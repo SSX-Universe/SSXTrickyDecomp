@@ -33,11 +33,11 @@ void cUnknown195FF0::draw(int count, int cursor)
     for (int i = Unknown1C; i < 0x80 && Lines[i]; i++) {
         float x = Unknown04;
         if (Unknown20) {
-            x += Unknown0C * 0.5f - Unknown1270[i] * 0.5f;
+            x += Unknown0C * 0.5f - LineWidths[i] * 0.5f;
         } else if (Unknown24) {
-            x += Unknown0C - Unknown1270[i];
+            x += Unknown0C - LineWidths[i];
         } else if (i) {
-            x += Unknown28;
+            x += LineIndent;
         }
         if (*Lines[i]) {
             int length = func_0017CC48(Lines[i]);
@@ -55,19 +55,19 @@ void cUnknown195FF0::draw(int count, int cursor)
                     drawn += n;
                 }
             }
-            D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown3C));
-            D_00337FE8.scaleAlpha(Unknown38);
+            D_00337FE8.setColour(reinterpret_cast<const tARGB&>(TextColour));
+            D_00337FE8.scaleAlpha(AlphaScale);
             if (cursor) {
                 cUnknown19E388 text;
                 text.func_0019E380(Unknown00);
-                text.func_0019E460(0, Unknown18, x, y, Lines[i], n, Unknown6C, 1);
+                text.func_0019E460(0, Unknown18, x, y, Lines[i], n, HasShadow, 1);
             } else {
                 cUnknown19DEC0 text;
                 text.func_0019E380(Unknown00);
-                text.func_0019DF90(0, Unknown18, x, y, Lines[i], n, Unknown6C, 1);
+                text.func_0019DF90(0, Unknown18, x, y, Lines[i], n, HasShadow, 1);
             }
             if (i == Unknown1C) {
-                Unknown2C = EA::Math::floatToInt(x);
+                FirstLineX = EA::Math::floatToInt(x);
                 Unknown30 = EA::Math::floatToInt(y);
             }
         }
@@ -85,29 +85,29 @@ void cUnknown195FF0::draw()
     for (int i = Unknown1C; i < 0x80 && Lines[i]; i++) {
         float x = Unknown04;
         if (Unknown20) {
-            x += Unknown0C * 0.5f - Unknown1270[i] * 0.5f;
+            x += Unknown0C * 0.5f - LineWidths[i] * 0.5f;
         } else if (Unknown24) {
-            x += Unknown0C - Unknown1270[i];
+            x += Unknown0C - LineWidths[i];
         } else if (i) {
-            x += Unknown28;
+            x += LineIndent;
         }
         const unsigned short* line = Lines[i];
         if (*line) {
             bool marked = *line == '~';
             const unsigned short* text = marked ? line + 1 : line;
-            if (Unknown6C) {
-                D_00337FE8.setColour(Unknown5C);
+            if (HasShadow) {
+                D_00337FE8.setColour(ShadowColour);
                 Unknown00->text(x + 2.0f, y + 2.0f, text, Unknown18);
             }
             if (marked) {
-                Unknown4C = tARGB(1.0f, 0.0f, 0.0f, 1.0f);
-                D_00337FE8.setColour(Unknown4C);
+                HeadingColour = tARGB(1.0f, 0.0f, 0.0f, 1.0f);
+                D_00337FE8.setColour(HeadingColour);
             } else {
-                D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown3C));
+                D_00337FE8.setColour(reinterpret_cast<const tARGB&>(TextColour));
             }
             Unknown00->text(x, y, text, Unknown18);
             if (i == Unknown1C) {
-                Unknown2C = EA::Math::floatToInt(x);
+                FirstLineX = EA::Math::floatToInt(x);
                 Unknown30 = EA::Math::floatToInt(y);
             }
         }
@@ -170,13 +170,13 @@ INCLUDE_ASM("_Unknown/tu_00196128", init__14cUnknown195FF0);
 #ifdef SKIP_ASM
 void cUnknown195FF0::init()
 {
-    Unknown270[0] = 0;
-    UnknownA70[0] = 0;
+    SplitText[0] = 0;
+    Text[0] = 0;
     Unknown20 = 0;
     Unknown24 = 0;
-    Unknown3C = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-    Unknown5C = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
-    Unknown6C = 1;
+    TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    ShadowColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    HasShadow = 1;
     Unknown04 = 0.0f;
     Unknown08 = 0.0f;
     Unknown0C = 100.0f;
@@ -184,8 +184,8 @@ void cUnknown195FF0::init()
     setLineHeight(9.0f);
     Unknown1C = 0;
     Unknown18 = 1.0f;
-    Unknown38 = 1.0f;
-    Unknown28 = 0.0f;
+    AlphaScale = 1.0f;
+    LineIndent = 0.0f;
     Unknown34 = 0.0f;
     for (int i = 0; i < 0x80; i++) {
         Lines[i] = 0;
@@ -198,8 +198,8 @@ INCLUDE_ASM("_Unknown/tu_00196128", clearText__14cUnknown195FF0);
 // Empties the text.
 void cUnknown195FF0::clearText()
 {
-    Unknown270[0] = 0;
-    UnknownA70[0] = 0;
+    SplitText[0] = 0;
+    Text[0] = 0;
     for (int i = 0; i < 0x80; i++) {
         Lines[i] = 0;
     }
@@ -233,13 +233,13 @@ INCLUDE_ASM("_Unknown/tu_00196128", addText__14cUnknown195FF0PCUs);
 // Adds to the text, after a space unless it ends with a backslash (which starts a new line).
 int cUnknown195FF0::addText(const unsigned short* text)
 {
-    if (UnknownA70[0]) {
-        if (UnknownA70[func_0017CC48(UnknownA70) - 1] != '\\') {
-            appendText(UnknownA70, D_00337E58);
+    if (Text[0]) {
+        if (Text[func_0017CC48(Text) - 1] != '\\') {
+            appendText(Text, D_00337E58);
         }
-        appendText(UnknownA70, text);
+        appendText(Text, text);
     } else {
-        copyText(UnknownA70, text);
+        copyText(Text, text);
     }
     Unknown1C = 0;
     return wrapText(0);
@@ -291,9 +291,9 @@ int cUnknown195FF0::wrapText(int value)
     for (int j = 0; j < 0x80; j++) {
         Lines[j] = 0;
     }
-    copyText(Unknown270, UnknownA70);
-    if (Unknown270[0]) {
-        unsigned short* p = Unknown270;
+    copyText(SplitText, Text);
+    if (SplitText[0]) {
+        unsigned short* p = SplitText;
         unsigned short* start = p;
         unsigned short* space = p;
         bool end = false;
@@ -305,15 +305,15 @@ int cUnknown195FF0::wrapText(int value)
             if (blank || end || newLine) {
                 unsigned short saved = *p;
                 *p = 0;
-                Unknown1270[i] = Unknown00->textExtent(start, 0, Unknown18);
+                LineWidths[i] = Unknown00->textExtent(start, 0, Unknown18);
                 float indent = 0.0f;
                 if (i) {
-                    indent = Unknown28;
+                    indent = LineIndent;
                 }
-                if (width < Unknown1270[i] + indent || newLine) {
+                if (width < LineWidths[i] + indent || newLine) {
                     if (*space == ' ' && !newLine) {
                         *space = 0;
-                        Unknown1270[i] = Unknown00->textExtent(start, 0, Unknown18);
+                        LineWidths[i] = Unknown00->textExtent(start, 0, Unknown18);
                         Lines[i] = start;
                         i++;
                         space++;
@@ -323,7 +323,7 @@ int cUnknown195FF0::wrapText(int value)
                             p = space;
                         }
                         if (end && i < 0x80) {
-                            Unknown1270[i] = Unknown00->textExtent(space, 0, Unknown18);
+                            LineWidths[i] = Unknown00->textExtent(space, 0, Unknown18);
                             Lines[i] = space;
                             i++;
                         }
@@ -365,8 +365,8 @@ int cUnknown195FF0::getWidth()
 {
     int longest = 0;
     for (int i = 0; i < 0x80 && Lines[i]; i++) {
-        if (longest < Unknown1270[i]) {
-            longest = Unknown1270[i];
+        if (longest < LineWidths[i]) {
+            longest = LineWidths[i];
         }
     }
     return longest;

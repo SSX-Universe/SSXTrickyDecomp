@@ -33,13 +33,13 @@ void cGetupFromSitControl::update(const tControlCmd& cmd)
         setControlState(3);
         setMotionState(2);
         cBoarder* rider = this;
-        rider->Unknown150 += rider->Unknown180 * 416.66666f;
+        rider->Velocity += rider->Unknown180 * 416.66666f;
     } else {
-        Unknown150 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+        Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
     }
     cBoarder* rider = this;
     rider->Unknown208.clear();
-    rider->Unknown1FC.clear();
+    rider->Brake.clear();
 }
 #endif
 

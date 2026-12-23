@@ -95,7 +95,7 @@ public:
 
     float getBaseDistanceLeft() const; // SSX 3's cTrackPath has it
 
-    /* 0x38 */ float Unknown38; // the distance left to the end of the course at the path's start
+    /* 0x38 */ float BaseDistanceLeft; // the distance left to the end of the course at the path's start
 };
 
 // The course's paths (SSX 3's cPathSys, an older layout).

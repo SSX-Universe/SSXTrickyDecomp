@@ -33,8 +33,8 @@ int CamRegion::isInState(tCamTarget* targets)
 {
     if (Data->Unknown184) {
         cBoarder* boarder = targets[Data->Unknown154].Boarder;
-        if (boarder && boarder->Unknown57B0.Unknown08 > 0.33f) {
-            if (distance(asVector3(boarder->Unknown57B0.Unknown10), targets[Data->Unknown154].Position) >= Data->Unknown188) {
+        if (boarder && boarder->AirPredictor.Unknown08 > 0.33f) {
+            if (distance(asVector3(boarder->AirPredictor.Unknown10), targets[Data->Unknown154].Position) >= Data->Unknown188) {
                 return 1;
             }
         }

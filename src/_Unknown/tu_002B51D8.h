@@ -11,11 +11,11 @@ public:
     // Retail's constructor; it takes the kind of list before the menu's three values.
     cFE3DWList(cFE3DState* state, cFE3DWidget* parent, int kind, int unknown150, int unknown154, int unknown158)
         : cFE3DMenu(state, parent, unknown150, unknown154, unknown158),
-          Unknown190(kind),
+          ListKind(kind),
           Unknown194(0),
-          Unknown198(0),
-          Unknown19C(0),
-          Unknown1A0(0)
+          FirstShown(0),
+          LastShown(0),
+          NumShown(0)
     {
     }
     cFE3DWList()
@@ -24,18 +24,22 @@ public:
     }
     virtual ~cFE3DWList();
     virtual void destroyListNode();
-    virtual void unknownSlot5();
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
+    virtual void setActiveDefaultStartData();
+    virtual void render(int value);
+    virtual void renderText();
+    virtual void update();
     virtual void unknownSlot13(const t4Vector& value);
-    virtual int unknownSlot17();
-    virtual void unknownSlot36(t4Vector* min, t4Vector* max);
+    // Descriptive name: Whether this is a list; only cFE3DWList returns 1.
+    virtual int isList();
+    virtual void getExtent(t4Vector* min, t4Vector* max);
     virtual void unknownSlot37(t4Vector* out);
-    virtual void unknownSlot39();
-    virtual void unknownSlot41();
-    virtual void unknownSlot42();
-    virtual void unknownSlot43(int index);
+    virtual void format();
+    // Descriptive name: Selects the next entry (cFE3DMenu and cFE3DWList only).
+    virtual void selectNext();
+    // Descriptive name: Selects the previous entry (cFE3DMenu and cFE3DWList only).
+    virtual void selectPrevious();
+    // Descriptive name: Takes the focus from the selected entry and selects the one with the index.
+    virtual void setSelectedByIndex(int index);
     virtual void unknownSlot44(); // func_002B51D8: builds the two arrow icons
     void func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int direction);
     t4Vector func_002B5958();
@@ -46,17 +50,21 @@ public:
     // Descriptive name: Stores the list's style.
     void setStyle(int value)
     {
-        Unknown190 = value;
+        ListKind = value;
         Unknown13C = value == 4;
     }
     // Descriptive name: Returns the list's style.
     int getStyle();
 
-    /* 0x190 */ int Unknown190; // the kind of list, 1 to 4
+    // Descriptive name: The kind of list, 1 to 4.
+    /* 0x190 */ int ListKind; // the kind of list, 1 to 4
     /* 0x194 */ cFE3DWidget* Unknown194;
-    /* 0x198 */ cListNode* Unknown198; // the first entry shown
-    /* 0x19C */ cListNode* Unknown19C; // the last entry shown
-    /* 0x1A0 */ int Unknown1A0; // how many entries are shown
+    // Descriptive name: The first entry shown.
+    /* 0x198 */ cListNode* FirstShown; // the first entry shown
+    // Descriptive name: The last entry shown.
+    /* 0x19C */ cListNode* LastShown; // the last entry shown
+    // Descriptive name: How many entries are shown.
+    /* 0x1A0 */ int NumShown; // how many entries are shown
 };
 
 #endif /* TU_002B51D8_H */

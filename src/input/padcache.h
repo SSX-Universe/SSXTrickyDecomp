@@ -127,13 +127,17 @@ public:
     /* 0x40 */ int Slot;
     /* 0x44 */ int Unknown44;
     /* 0x48 */ int Unknown48; // 1 after construction; the motor setters do nothing while it is 0
-    /* 0x4C */ bool Unknown4C; // the buttons report pressure
-    /* 0x50 */ bool Unknown50; // a DualShock 2
-    /* 0x54 */ int Unknown54; // the motors are set up
+    // Descriptive name: Whether the buttons report pressure.
+    /* 0x4C */ bool HasPressure; // the buttons report pressure
+    // Descriptive name: Whether the pad is a DualShock 2.
+    /* 0x50 */ bool IsDualShock2; // a DualShock 2
+    // Descriptive name: Set once the motors are set up.
+    /* 0x54 */ int MotorsReady; // the motors are set up
     /* 0x58 */ int Unknown58;
     /* 0x5C */ int Unknown5C;
     /* 0x60 */ int State; // descriptive name: the setup state machine's state (0 = port closed)
-    /* 0x64 */ int Unknown64; // reads since the last request was done
+    // Descriptive name: How often the pad was read since the last request was done.
+    /* 0x64 */ int ReadsSinceRequest; // reads since the last request was done
     /* 0x68 */ unsigned char Buttons[0x10]; // descriptive name: one byte per button
     /* 0x78 */ unsigned char SmallMotor; // descriptive name
     /* 0x79 */ unsigned char LargeMotor; // descriptive name

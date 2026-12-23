@@ -85,13 +85,13 @@ void func_00243B88(int time, unsigned short* out)
 INCLUDE_ASM("main/loadmodules", __17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 cFlakeSpinnerLoad::cFlakeSpinnerLoad()
-    : Font0(0x10), Font1(0x10), Unknown164(0), Unknown168(0), Unknown16C(0), Unknown170(0), Unknown174(0),
+    : Font0(0x10), Font1(0x10), Unknown164(0), LoadingPicture(0), Unknown16C(0), Unknown170(0), NumPictures(0),
       Unknown160(1)
 {
-    Unknown90 = 0;
+    FadingIn = 0;
     Unknown04 = cAppMan::TheAppMan->Unknown728;
     Slot.Id = -1;
-    Unknown8C = 1.0f;
+    FadeAlpha = 1.0f;
     Slot.X = 365.0f / 512.0f;
     Slot.H = 419.0f / 512.0f;
     Slot.Y = 359.0f / 512.0f;
@@ -185,21 +185,21 @@ int cFlakeSpinnerLoad::unknownSlot2()
                     REAL__MEM_free(data);
                     data = Unknown16C;
                 }
-                Unknown168->Texture =
-                    cAppMan::TheAppMan->Unknown724->AddTexture(reinterpret_cast<const SHAPE*>(SHAPE_pointer(data, 0)), Unknown168->Name, GM_TEXTYPE_DYNAMIC);
-                Unknown168->Unknown00 = 1;
+                LoadingPicture->Texture =
+                    cAppMan::TheAppMan->Unknown724->AddTexture(reinterpret_cast<const SHAPE*>(SHAPE_pointer(data, 0)), LoadingPicture->Name, GM_TEXTYPE_DYNAMIC);
+                LoadingPicture->Unknown00 = 1;
                 if (owned) {
                     REAL__MEM_free(data);
                 }
-                Unknown168 = 0;
+                LoadingPicture = 0;
                 Unknown164 = 0;
             } else {
-                for (int i = 0; i < static_cast<signed char>(Unknown174); i++) {
+                for (int i = 0; i < static_cast<signed char>(NumPictures); i++) {
                     tLoadPicture* picture = &Unknown170[i];
                     if (picture->Unknown00 != 1) {
                         Unknown164 = ASYNCFILE_load(picture->File, 0);
                         if (Unknown164) {
-                            Unknown168 = picture;
+                            LoadingPicture = picture;
                             break;
                         }
                     }
@@ -234,7 +234,7 @@ void cFlakeSpinnerLoad::func_00244290(tLoadPicture* pictures, int count)
 {
     Unknown0D4.open(kLoadScreenArchive, 0x10);
     Unknown170 = pictures;
-    Unknown174 = count;
+    NumPictures = count;
     if (count) {
         char* buffer = static_cast<char*>(REAL__MEM_alloc("LoadPicDataBuffer", 0x11800, 0));
         if (buffer) {
@@ -244,7 +244,7 @@ void cFlakeSpinnerLoad::func_00244290(tLoadPicture* pictures, int count)
         Unknown160 = 0;
     }
     Unknown164 = 0;
-    Unknown168 = 0;
+    LoadingPicture = 0;
 }
 #endif
 
@@ -264,7 +264,7 @@ void cFlakeSpinnerLoad::func_00244330()
         Unknown16C = 0;
     }
     Unknown170 = 0;
-    Unknown174 = 0;
+    NumPictures = 0;
     Unknown0D4.close();
 }
 #endif
@@ -286,8 +286,8 @@ INCLUDE_ASM("main/loadmodules", unknownSlot3__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
 int cFlakeSpinnerLoad::unknownSlot3()
 {
-    Unknown90 = 1;
-    if (Unknown8C == 1.0f) {
+    FadingIn = 1;
+    if (FadeAlpha == 1.0f) {
         return 1;
     }
     return 0;
@@ -299,15 +299,15 @@ INCLUDE_ASM("main/loadmodules", unknownSlot5__17cFlakeSpinnerLoad);
 void cFlakeSpinnerLoad::unknownSlot5()
 {
     Unknown88 += 1.0f / 60.0f;
-    if (Unknown90) {
-        Unknown8C += 1.0f / 30.0f;
-        if (Unknown8C > 1.0f) {
-            Unknown8C = 1.0f;
+    if (FadingIn) {
+        FadeAlpha += 1.0f / 30.0f;
+        if (FadeAlpha > 1.0f) {
+            FadeAlpha = 1.0f;
         }
     } else {
-        Unknown8C -= 1.0f / 60.0f;
-        if (Unknown8C < 0.0f) {
-            Unknown8C = 0.0f;
+        FadeAlpha -= 1.0f / 60.0f;
+        if (FadeAlpha < 0.0f) {
+            FadeAlpha = 0.0f;
         }
     }
     Unknown178.func_001F12D0();
@@ -413,11 +413,11 @@ void cFlakeSpinnerLoad::unknownSlot6()
         if (UnknownB4 == 4) {
             Font0.textShadowed(1.0f, 28.0f, 430.0f, LOCALE_getstr(getTexts(), 0x175));
         }
-        if (Unknown8C > 0.0f) {
+        if (FadeAlpha > 0.0f) {
             graphics->SetDrawLayer(19);
             graphics->SetTexture(-1, 0);
-            const tFloat4& colour = Unknown90 ? UnknownA4 : Unknown94;
-            D_00337FE8.setColour(Unknown8C, colour.Y, colour.Z, colour.W);
+            const tFloat4& colour = FadingIn ? UnknownA4 : Unknown94;
+            D_00337FE8.setColour(FadeAlpha, colour.Y, colour.Z, colour.W);
             D_00337FE8.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         }
         graphics->PopView();
@@ -1432,7 +1432,7 @@ void c2PTrackLoad::unknownSlot7()
             bar.Unknown158 = static_cast<float>(stats[0][i].Unknown04) + stats[0][i].BoardBonus;
             bar.func_002B37E8(stats[0][i].Total, 1.0f);
             bar.setPosition(t4Vector(215.0f - width, y, 0.0f, 1.0f));
-            bar.unknownSlot11();
+            bar.renderText();
 
             bar.func_002B3818(0xC6);
             bar.func_002B3808(0xC7);
@@ -1444,7 +1444,7 @@ void c2PTrackLoad::unknownSlot7()
             bar.Unknown158 = static_cast<float>(stats[1][i].Unknown04) + stats[1][i].BoardBonus;
             bar.func_002B37E8(stats[1][i].Total, 1.0f);
             bar.setPosition(t4Vector(425.0f, y, 0.0f, 1.0f));
-            bar.unknownSlot11();
+            bar.renderText();
             y += bar.getSize().Vector.Y + 10.0f;
         }
         for (int i = 0; i < 2; i++) {
@@ -2137,13 +2137,13 @@ void cFELoadFromQuit::unknownSlot8()
         cUnknown195FF0& message = Unknown6DC;
         message.setFont(&Font0);
         message.init();
-        message.Unknown3C = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
-        message.Unknown6C = 0;
+        message.TextColour = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
+        message.HasShadow = 0;
         message.setScale(1.07f, 1.07f);
         message.setRect(320.0f, 205.0f, 280.0f, 320.0f);
         message.addText(LOCALE_getstr(getTexts(), Unknown1B4C * 2 + 0xD00));
         message.wrapText(0);
-        message.Unknown6C = 0;
+        message.HasShadow = 0;
         D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         message.draw(-1, 0);
     }
@@ -2456,15 +2456,15 @@ void cRiderRankingLoad::unknownSlot8()
         cUnknown195FF0 message;
         message.setFont(&Font0);
         message.init();
-        message.Unknown3C = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
-        message.Unknown6C = 0;
+        message.TextColour = tVec4F(1.0f, 0.0f, 0.0f, 0.0f);
+        message.HasShadow = 0;
         message.Unknown24 = 0;
         message.Unknown20 = 0;
         message.setScale(1.06f, 1.06f);
         message.setRect(320.0f, 152.0f, 270.0f, 120.0f);
         message.addText(Text1);
         message.wrapText(0);
-        message.Unknown6C = 0;
+        message.HasShadow = 0;
         message.draw(Unknown40C.getCount(2), 0);
         D_00337FE8.setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         Font0.righttext(380.0f, 290.0f, Text2, 1.2f);

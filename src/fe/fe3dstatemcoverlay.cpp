@@ -82,7 +82,7 @@ void cFEStateMCOverlay::onCreateScreen()
         } else {
             func_002720F8(0xDD6, 0x1F40, D_003AE51C);
         }
-        static_cast<cFE3DWidget*>(getButton(0x800))->unknownSlot4(0);
+        static_cast<cFE3DWidget*>(getButton(0x800))->setVisible(0);
     }
     enableButtons(0);
 
@@ -96,17 +96,17 @@ void cFEStateMCOverlay::onCreateScreen()
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->Unknown60);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(" ");
         widget->ID = id++;
-        widget->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
-        widget->unknownSlot35(tVec4F(0.7f, 0.953f, 0.729f, 0.106f));
-        devices->unknownSlot40(widget);
+        widget->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        widget->setDisabledFocusedColour(tVec4F(0.7f, 0.953f, 0.729f, 0.106f));
+        devices->addEntry(widget);
     }
     devices->Unknown170 = t4Vector(640.0f, 0.0f, 0.0f, 0.0f);
     devices->Unknown160 = 0;
     devices->setPosition(0.0f, 140.0f, 0.0f, 1.0f);
     devices->Unknown154 = 4;
-    devices->unknownSlot39();
+    devices->format();
     devices->Unknown70 = 1;
-    devices->unknownSlot4(1);
+    devices->setVisible(1);
 
     cFE3DMenu* files = new ("cFE3DMenu", 0x10) cFE3DMenu(this, 0, 1, mWrapItems, 0);
     files->Unknown158 = mWrapItems;
@@ -121,15 +121,15 @@ void cFEStateMCOverlay::onCreateScreen()
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->Unknown60);
         sprintf(text, "%d", i + 1);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(text);
-        widget->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        widget->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->setEntry(widget);
         widget = new ("cFE3DWBufferedSingleLineText", 0x10)
             cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->Unknown60);
         static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(" ");
         widget->ID = i + 12;
-        widget->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        widget->setFocusedColour(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
         entry->setWidget(widget);
-        files->unknownSlot40(entry);
+        files->addEntry(entry);
         if (mFileType != 0) {
             break;
         }
@@ -138,9 +138,9 @@ void cFEStateMCOverlay::onCreateScreen()
     files->Unknown160 = 0;
     files->setPosition(185.0f, 190.0f, 0.0f, 1.0f);
     files->Unknown154 = 6;
-    files->unknownSlot39();
+    files->format();
     files->Unknown70 = 1;
-    files->unknownSlot4(0);
+    files->setVisible(0);
 
     widget = new ("cFE3DWBufferedSingleLineText", 0x10)
         cFE3DWBufferedSingleLineText(this, 0, cAppMan::TheAppMan->Unknown5C);
@@ -167,7 +167,7 @@ void cFEStateMCOverlay::onCreateScreen()
     setText(widget, "  ");
     Unknown2C78->addToEnd(widget);
     Unknown2C78->Unknown70 = 6;
-    Unknown2C78->unknownSlot4(0);
+    Unknown2C78->setVisible(0);
     static_cast<cFE3DDialog*>(Unknown2C78)->func_002686C0(225.0f);
     position = Unknown2C78->Unknown80;
 
@@ -190,7 +190,7 @@ void cFEStateMCOverlay::onCreateScreen()
         cFE3DWText(this, 0, cAppMan::TheAppMan->Unknown60);
     setText(Unknown2C7C, "Status message");
     Unknown2C7C->ID = 17;
-    Unknown2C7C->unknownSlot4(0);
+    Unknown2C7C->setVisible(0);
     Unknown2C7C->Unknown70 = 1;
     cFE3DWText* status = Unknown2C7C;
     if (mSave) {
@@ -203,7 +203,7 @@ void cFEStateMCOverlay::onCreateScreen()
     Unknown2C80 = new ("cFE3DWText", 0x10)
         cFE3DWText(this, 0, cAppMan::TheAppMan->Unknown60);
     Unknown2C80->ID = 18;
-    Unknown2C80->unknownSlot4(0);
+    Unknown2C80->setVisible(0);
     Unknown2C80->Unknown70 = 1;
     cFE3DWText* prompt = Unknown2C80;
     placeThing(prompt, t4Vector(0.0f, 325.0f, 0.0f, 0.0f));
@@ -220,7 +220,7 @@ void cFEStateMCOverlay::onCreateScreen()
     getTitlePanel()->Unknown20 = 0;
     t4Vector low;
     t4Vector high;
-    getBottomPanel()->unknownSlot36(&low, &high);
+    getBottomPanel()->getExtent(&low, &high);
     getBottomPanel()->setPosition(0.0f, 480.0f - (high.Vector.Y - low.Vector.Y), 0.0f, 1.0f);
     getBottomPanel()->Unknown20 = 0;
 }
@@ -314,11 +314,11 @@ void cFEStateMCOverlay::onUpdate()
     }
     if (mAction == 0 && mState < 4 && mState >= 2) {
         if (!isUnknown10(2)) {
-            getWidget(this, 0xB)->unknownSlot4(0);
-            Unknown2C78->unknownSlot4(0);
+            getWidget(this, 0xB)->setVisible(0);
+            Unknown2C78->setVisible(0);
             D_00348028 = 0;
         } else if (D_00348028 == 0) {
-            getWidget(this, 0xB)->unknownSlot4(1);
+            getWidget(this, 0xB)->setVisible(1);
             D_00348028 = 1;
             mFlash = 1.0f;
             mFlashStep = 0.01667f;
@@ -500,19 +500,19 @@ void cFEStateMCOverlay::func_001D3A70(int device)
     cFE3DWBufferedSingleLineText* entry = static_cast<cFE3DWBufferedSingleLineText*>(menu->List.getByIndex(device));
     cFE3DWidget* button = static_cast<cFE3DWidget*>(getButton(0x40));
     if (!mDevices[device].bPluggedIn || !mDevices[device].bValid) {
-        entry->unknownSlot31(0);
-        if (device == Unknown21C) {
-            button->unknownSlot31(0);
+        entry->setEnabled(0);
+        if (device == mSelectedDevice) {
+            button->setEnabled(0);
         }
     } else {
-        entry->unknownSlot31(1);
-        if (device == Unknown21C) {
-            button->unknownSlot31(1);
+        entry->setEnabled(1);
+        if (device == mSelectedDevice) {
+            button->setEnabled(1);
         }
     }
     GetDeviceDisplayString(device, text, 0x80);
     entry->setUnicodeString(text);
-    menu->unknownSlot39();
+    menu->format();
 }
 #endif
 
@@ -521,7 +521,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", OnHighlightNextDevice__17cFEStateMCOverlay)
 void cFEStateMCOverlay::OnHighlightNextDevice()
 {
     cMCOverlayManager::OnHighlightNextDevice();
-    func_001D3A70(Unknown21C);
+    func_001D3A70(mSelectedDevice);
 }
 #endif
 
@@ -530,7 +530,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", OnHighlightPrevDevice__17cFEStateMCOverlay)
 void cFEStateMCOverlay::OnHighlightPrevDevice()
 {
     cMCOverlayManager::OnHighlightPrevDevice();
-    func_001D3A70(Unknown21C);
+    func_001D3A70(mSelectedDevice);
 }
 #endif
 
@@ -539,11 +539,11 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3A58__17cFEStateMCOverlay);
 void cFEStateMCOverlay::func_001D3A58()
 {
     cFE3DWidget* widget = getWidget(this, 0);
-    widget->unknownSlot4(0);
-    widget->unknownSlot29(0);
+    widget->setVisible(0);
+    widget->setFocus(0);
     widget = getWidget(this, 0xB);
-    widget->unknownSlot31(1);
-    widget->unknownSlot4(1);
+    widget->setEnabled(1);
+    widget->setVisible(1);
     if (mSave) {
         enableButtons(0xB00);
     } else {
@@ -583,13 +583,13 @@ void cFEStateMCOverlay::SetState(int state)
     case 3:
         func_00292E70();
         widget = getWidget(this, 0x16);
-        widget->unknownSlot4(0);
+        widget->setVisible(0);
         GetMessage(text, 0x200);
         func_00292810(text);
         break;
     case 6:
         widget = getWidget(this, 0x16);
-        widget->unknownSlot4(0);
+        widget->setVisible(0);
         func_00292D80();
         GetMessage(text, 0x200);
         func_00292810(text);
@@ -675,9 +675,9 @@ void cFEStateMCOverlay::SetState(int state)
                 break;
             }
         }
-        menu->unknownSlot39();
+        menu->format();
         func_00292968();
-        menu->unknownSlot43(mFileCursor);
+        menu->setSelectedByIndex(mFileCursor);
         setFocusedWidget(menu);
         func_00292E70();
         break;
@@ -735,54 +735,54 @@ void cFEStateMCOverlay::func_00291E00(const unsigned short* text, int visible, i
     Unknown2C78->unknownSlot37(&boxSize);
     boxPosition = Unknown2C78->Unknown80;
     line->setPosition(0.0f, boxPosition.Vector.Y + boxSize.Vector.Y * 0.5f - lineSize.Vector.Y * 0.5f, 0.0f, 1.0f);
-    line->unknownSlot39();
-    line->unknownSlot4(1);
-    Unknown2C78->unknownSlot31(1);
-    Unknown2C78->unknownSlot4(1);
+    line->format();
+    line->setVisible(1);
+    Unknown2C78->setEnabled(1);
+    Unknown2C78->setVisible(1);
     cFE3DWEntry* first = static_cast<cFE3DWEntry*>(Unknown2C78->List.getByID(0x13));
-    first->unknownSlot4(0);
+    first->setVisible(0);
     cFE3DWEntry* second = static_cast<cFE3DWEntry*>(Unknown2C78->List.getByID(0x14));
-    second->unknownSlot4(0);
+    second->setVisible(0);
     if (flags & 0x10) {
         first->func_002AE098(0x51, 0x155);
-        first->unknownSlot4(1);
+        first->setVisible(1);
     }
     if (flags & 1) {
         first->func_002AE098(0x51, 0x1BA);
-        first->unknownSlot4(1);
+        first->setVisible(1);
     }
     if (flags & 4) {
         first->func_002AE098(0x51, 0x155);
-        first->unknownSlot4(1);
+        first->setVisible(1);
     }
     if (flags & 8) {
         first->func_002AE098(0x51, 0x157);
-        first->unknownSlot4(1);
+        first->setVisible(1);
     }
     if (flags & 0x20) {
         first->func_002AE098(0x50, 0x162);
-        first->unknownSlot4(1);
+        first->setVisible(1);
     }
     if (flags & 0x40) {
         first->func_002AE098(0x51, 0x1D6);
-        first->unknownSlot4(1);
+        first->setVisible(1);
     }
     if (flags & 2) {
         if (!first->Unknown14) {
             first->func_002AE098(0x50, 0x154);
-            first->unknownSlot4(1);
+            first->setVisible(1);
         } else {
             if (mState == 10) {
                 second->func_002AE098(0x51, 0x154);
             } else {
                 second->func_002AE098(0x50, 0x154);
             }
-            second->unknownSlot4(1);
+            second->setVisible(1);
         }
     }
     if (flags & 0x80) {
         second->func_002AE098(0x50, 0x188);
-        second->unknownSlot4(1);
+        second->setVisible(1);
     }
     first->unknownSlot37(&firstSize);
     if (second->Unknown14) {
@@ -805,8 +805,8 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002923B8__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::func_002923B8()
 {
-    Unknown2C78->unknownSlot4(0);
-    Unknown2C78->unknownSlot29(0);
+    Unknown2C78->setVisible(0);
+    Unknown2C78->setFocus(0);
     func_00292428(1);
     func_002924D0(1);
 }
@@ -816,9 +816,9 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", func_00292428__17cFEStateMCOverlayi);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::func_00292428(int visible)
 {
-    getWidget(this, 0xB)->unknownSlot4(visible);
-    getWidget(this, 0x15)->unknownSlot4(visible);
-    getWidget(this, 0x16)->unknownSlot4(visible);
+    getWidget(this, 0xB)->setVisible(visible);
+    getWidget(this, 0x15)->setVisible(visible);
+    getWidget(this, 0x16)->setVisible(visible);
 }
 #endif
 
@@ -829,27 +829,27 @@ void cFEStateMCOverlay::func_002924D0(int visible)
     cFE3DWidget* widget;
     if (visible) {
         widget = static_cast<cFE3DWidget*>(getButton(0x100));
-        widget->unknownSlot31(1);
+        widget->setEnabled(1);
         if (mSave) {
             widget = static_cast<cFE3DWidget*>(getButton(0x800));
-            widget->unknownSlot31(1);
+            widget->setEnabled(1);
             widget = static_cast<cFE3DWidget*>(getButton(0x200));
-            widget->unknownSlot31(1);
+            widget->setEnabled(1);
         } else {
             widget = static_cast<cFE3DWidget*>(getButton(0x400));
-            widget->unknownSlot31(1);
+            widget->setEnabled(1);
         }
     } else {
         widget = static_cast<cFE3DWidget*>(getButton(0x100));
-        widget->unknownSlot31(0);
+        widget->setEnabled(0);
         if (mSave) {
             widget = static_cast<cFE3DWidget*>(getButton(0x800));
-            widget->unknownSlot31(0);
+            widget->setEnabled(0);
             widget = static_cast<cFE3DWidget*>(getButton(0x200));
-            widget->unknownSlot31(0);
+            widget->setEnabled(0);
         } else {
             widget = static_cast<cFE3DWidget*>(getButton(0x400));
-            widget->unknownSlot31(0);
+            widget->setEnabled(0);
         }
     }
 }
@@ -878,7 +878,7 @@ void cFEStateMCOverlay::func_00292638()
     t4Vector offset(position - prompt->Unknown80);
     offset.Vector.W = 1.0f;
     prompt->unknownSlot13(offset);
-    Unknown2C80->unknownSlot4(1);
+    Unknown2C80->setVisible(1);
 }
 #endif
 
@@ -886,7 +886,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002927A8__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::func_002927A8()
 {
-    Unknown2C80->unknownSlot4(0);
+    Unknown2C80->setVisible(0);
 }
 #endif
 
@@ -905,8 +905,8 @@ void cFEStateMCOverlay::func_00292810(const unsigned short* text)
 {
     Unknown2C7C->setUnicodeString(text);
     Unknown2C7C->func_002B4E60(0);
-    Unknown2C7C->unknownSlot39();
-    Unknown2C7C->unknownSlot4(1);
+    Unknown2C7C->format();
+    Unknown2C7C->setVisible(1);
     Unknown2C7C->func_002B4CC0(cAppMan::TheAppMan->Unknown60->MaxCharHeight + 4.0f);
     if (mAction == 0) {
         func_002924D0(0);
@@ -918,7 +918,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002928C0__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::func_002928C0()
 {
-    Unknown2C7C->unknownSlot4(0);
+    Unknown2C7C->setVisible(0);
     if (mAction == 0) {
         func_002924D0(1);
     }
@@ -955,19 +955,19 @@ void cFEStateMCOverlay::func_00292968()
         first = static_cast<cFE3DWidget*>(getButton(0x200));
         second = static_cast<cFE3DWidget*>(getButton(0x800));
         if (!mpMemCard->IsFormatted() || !mpMemCard->IsEncodingCorrect() || mpMemCard->IsDamaged()) {
-            first->unknownSlot31(1);
-            second->unknownSlot31(0);
+            first->setEnabled(1);
+            second->setEnabled(0);
             return;
         }
         if (!mpMemCard->IsAvailable()) {
-            first->unknownSlot31(0);
-            second->unknownSlot31(0);
+            first->setEnabled(0);
+            second->setEnabled(0);
             return;
         }
     } else {
         first = static_cast<cFE3DWidget*>(getButton(0x400));
         if (!mpMemCard->IsAvailable()) {
-            first->unknownSlot31(0);
+            first->setEnabled(0);
             return;
         }
     }
@@ -975,23 +975,23 @@ void cFEStateMCOverlay::func_00292968()
                func_0017CC48(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F)) * 2) == 0
         || !mpMemCard->HasFileName(mFileCursor)) {
         if (mSave) {
-            first->unknownSlot31(1);
+            first->setEnabled(1);
         } else {
-            first->unknownSlot31(0);
+            first->setEnabled(0);
         }
         if (second) {
-            second->unknownSlot31(0);
+            second->setEnabled(0);
         }
     } else if (memcmp(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x148),
                       func_0017CC48(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x148)) * 2) == 0) {
-        first->unknownSlot31(0);
+        first->setEnabled(0);
         if (second) {
-            second->unknownSlot31(1);
+            second->setEnabled(1);
         }
     } else {
-        first->unknownSlot31(1);
+        first->setEnabled(1);
         if (second) {
-            second->unknownSlot31(1);
+            second->setEnabled(1);
         }
     }
 }
@@ -1006,9 +1006,9 @@ void cFEStateMCOverlay::func_001D0EC8()
     func_002928C0();
     func_002930A8();
     cFE3DWidget* widget = getWidget(this, 0);
-    widget->unknownSlot4(1);
+    widget->setVisible(1);
     setFocusedWidget(widget);
-    getWidget(this, 0xB)->unknownSlot4(0);
+    getWidget(this, 0xB)->setVisible(0);
 }
 #endif
 
@@ -1048,7 +1048,7 @@ void cFEStateMCOverlay::func_00292D80()
         }
         i++;
     } while (i < 4);
-    menu->unknownSlot39();
+    menu->format();
 }
 #endif
 
@@ -1060,14 +1060,14 @@ void cFEStateMCOverlay::func_00292E70()
     t4Vector position;
     unsigned short text[0x80];
     cFE3DWidget* widget = getWidget(this, 0x15);
-    mpMemCard->GetDeviceName(Unknown21C, text, 0x80);
+    mpMemCard->GetDeviceName(mSelectedDevice, text, 0x80);
     static_cast<cFE3DWSingleLineText*>(widget)->setUnicodeString(text);
     widget->unknownSlot37(&size);
     float height = size.y();
     position.x() = 320.0f - size.x() * 0.5f;
     position.y() = getMenuPanel()->Unknown80.y() + 60.0f;
     placeThing(widget, position);
-    widget->unknownSlot4(1);
+    widget->setVisible(1);
     widget = getWidget(this, 0x16);
     mpMemCard->GetStatus(text);
     static_cast<cFE3DWText*>(widget)->setUnicodeString(text);
@@ -1075,7 +1075,7 @@ void cFEStateMCOverlay::func_00292E70()
     position.x() = 320.0f - size.x() * 0.5f;
     position.y() = getMenuPanel()->Unknown80.y() + 60.0f + height + 7.0f;
     placeThing(widget, position);
-    widget->unknownSlot4(1);
+    widget->setVisible(1);
 }
 #endif
 
@@ -1083,8 +1083,8 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", func_002930A8__17cFEStateMCOverlay);
 #ifdef SKIP_ASM
 void cFEStateMCOverlay::func_002930A8()
 {
-    getWidget(this, 0x15)->unknownSlot4(0);
-    getWidget(this, 0x16)->unknownSlot4(0);
+    getWidget(this, 0x15)->setVisible(0);
+    getWidget(this, 0x16)->setVisible(0);
 }
 #endif
 
@@ -1146,9 +1146,9 @@ INCLUDE_RODATA("fe/fe3dstatemcoverlay", _vt$14cFE3DIconEntry);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __tf17cFEStateMCOverlay);
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", unknownSlot22__13cFE3DIconText);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", isEntry__13cFE3DIconText);
 #ifdef SKIP_ASM
-int cFE3DIconText::unknownSlot22()
+int cFE3DIconText::isEntry()
 {
     return 1;
 }
@@ -1162,9 +1162,9 @@ int cFE3DIconText::unknownSlot41()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", unknownSlot19__13cFE3DIconText);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", isIcon__13cFE3DIconText);
 #ifdef SKIP_ASM
-int cFE3DIconText::unknownSlot19()
+int cFE3DIconText::isIcon()
 {
     return 1;
 }
@@ -1189,9 +1189,9 @@ int cFE3DIconEntry::unknownSlot40()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstatemcoverlay", unknownSlot19__14cFE3DIconEntry);
+INCLUDE_ASM("fe/fe3dstatemcoverlay", isIcon__14cFE3DIconEntry);
 #ifdef SKIP_ASM
-int cFE3DIconEntry::unknownSlot19()
+int cFE3DIconEntry::isIcon()
 {
     return 1;
 }

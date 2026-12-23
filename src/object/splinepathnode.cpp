@@ -191,7 +191,7 @@ void cSplinePathNode::func_001FAAD0(t4Vector* direction)
         }
     }
     float distance = Poses[0].Position * *direction;
-    float target = static_cast<const t4Vector&>(last->Unknown140) * *direction + 6000.0f;
+    float target = static_cast<const t4Vector&>(last->Position) * *direction + 6000.0f;
     Speed = (distance - target) / -10.0f;
 }
 #endif

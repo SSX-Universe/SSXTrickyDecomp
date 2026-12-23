@@ -14,7 +14,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
     switch (cFinishLineControlState::Unknown08) {
     case 0:
         setupCrouchBrake(0.0f, 1.0f);
-        if (isLate || EA::Math::fAbs(Unknown1FC.X) == 1.0f || ~Unknown150 < 277.77777f) {
+        if (isLate || EA::Math::fAbs(Brake.X) == 1.0f || ~Velocity < 277.77777f) {
             setupLean(0.0f);
             cFinishLineControlState::Unknown08 = 1;
         }
@@ -23,15 +23,15 @@ void cFinishLineControl::update(const tControlCmd& cmd)
         moveCrouch(0.0f);
         setupLean(0.0f);
         moveBrake(0.0f);
-        Unknown150 *= 0.93f;
-        if (isLate || (Unknown1FC.X == 0.0f && Unknown214.X == 0.0f)) {
+        Velocity *= 0.93f;
+        if (isLate || (Brake.X == 0.0f && Lean.X == 0.0f)) {
             Unknown46C0.play(0x2EE, 0, 5);
             cFinishLineControlState::Unknown08 = 2;
-            Unknown150 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+            Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         }
         break;
     case 2:
-        Unknown150 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+        Velocity = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
         if (isLate || Unknown46C0.isCurrentAnimEndFlag(0)) {
             tAIUnknownTable& data = D_0032B390;
             tAIUnknownRoster& roster = data.Roster;

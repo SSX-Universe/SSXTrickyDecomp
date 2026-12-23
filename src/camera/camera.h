@@ -235,12 +235,18 @@ public:
     // Descriptive name: moves along the path by a frame's distance and returns the shot there.
     tCamShot update(tCamTarget* targets, bool* ended);
 
-    /* 0x04 */ int Unknown04;      // the camera it is at
-    /* 0x08 */ float Unknown08;    // how far it is to the next one, 0 to 1
-    /* 0x0C */ float Unknown0C;    // the last step of that
-    /* 0x10 */ t3Vector Unknown10; // the position
-    /* 0x1C */ float Unknown1C;    // the speed, 0 for the path's own
-    /* 0x20 */ int Unknown20;      // whether it speeds up at the start and slows down at the end (0 to 3)
+    // Descriptive name: The camera of the path it is at.
+    /* 0x04 */ int Index;      // the camera it is at
+    // Descriptive name: How far it is to the next camera, 0 to 1.
+    /* 0x08 */ float Amount;    // how far it is to the next one, 0 to 1
+    // Descriptive name: The last change of the amount.
+    /* 0x0C */ float LastStep;    // the last step of that
+    // Descriptive name: The position on the path.
+    /* 0x10 */ t3Vector Position; // the position
+    // Descriptive name: The speed, 0 for the path's own.
+    /* 0x1C */ float Speed;    // the speed, 0 for the path's own
+    // Descriptive name: Whether it speeds up at the start and slows down at the end, 0 to 3.
+    /* 0x20 */ int EaseMode;      // whether it speeds up at the start and slows down at the end (0 to 3)
     /* 0x24 */ tCamPathData* Data;
 };
 // One of the riders a camera scene places (descriptive name).

@@ -34,7 +34,7 @@ INCLUDE_ASM("_Unknown/tu_00127298", updateTweak__8cBoarderbi);
 bool cBoarder::updateTweak(bool start, int tweak)
 {
     if (Unknown1E8 == 3) {
-        if (!(Unknown150.Vector.Z > 0.0f)) {
+        if (!(Velocity.Vector.Z > 0.0f)) {
             return false;
         }
         Unknown1E8 = 0;

@@ -72,7 +72,7 @@ void cBXAudio::PlayScriptEvent(cBoarder* rider, int event)
             OPTS_Viewport(GetClosestCamera(rider));
             OPTS_VolControl(GetCurrAppliedVolumePtr(3));
             OPTS_Radius(gRiderHearingRadius, -1.0f);
-            OPTS_Position(&rider->Unknown140);
+            OPTS_Position(&rider->Position);
             Unknown6E08 = SFX_End();
         } else if (event < 0x100) {
             int musicEvent = event - 0x80;
@@ -88,7 +88,7 @@ void cBXAudio::PlayScriptEvent(cBoarder* rider, int event)
         int handle = Pop(Unknown7DD4);
         while (handle != -2) {
             if (handle >= 0) {
-                BANKMONITOR_GetHandle(handle, MONITOR_STREAM)->mPosition = &rider->Unknown140;
+                BANKMONITOR_GetHandle(handle, MONITOR_STREAM)->mPosition = &rider->Position;
                 STREAM_ReleaseHold(SPEECH_GetStreamHandle(1), handle);
             }
             handle = Pop(Unknown7DD4);
@@ -118,9 +118,9 @@ void SayScriptLine(cBXAudio* audio, cBoarder* rider, int line, int queue)
     func_0022FD00(line);
     t4vect* position = 0;
     if (rider) {
-        position = &rider->Unknown140;
+        position = &rider->Position;
     } else if (queue) {
-        position = &cAppMan::TheAppMan->Unknown730->getRider(0)->Unknown140;
+        position = &cAppMan::TheAppMan->Unknown730->getRider(0)->Position;
     }
     if (queue) {
         audio->func_00228BB0(1, -1);

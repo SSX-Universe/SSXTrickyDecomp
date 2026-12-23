@@ -25,9 +25,9 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
     } else if (ahead < -0.707107f) {
         Unknown46C0.play(0x245, 0, 5);
     } else {
-        float speed = normal * Unknown150;
+        float speed = normal * Velocity;
         float side = Unknown190 * normal;
-        if (speed < 1111.1111f && ~Unknown150 > 1388.8888f) {
+        if (speed < 1111.1111f && ~Velocity > 1388.8888f) {
             spun = 1;
         }
         if (Unknown1B4) {

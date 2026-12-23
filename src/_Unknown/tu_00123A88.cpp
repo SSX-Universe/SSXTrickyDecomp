@@ -42,15 +42,15 @@ void cAirPredictor::func_00123B10()
     t4Vector velocity;
     reset();
     float time = 0.0f;
-    if (Unknown60->Unknown150.Vector.Z > 0.0f) {
+    if (Unknown60->Velocity.Vector.Z > 0.0f) {
         float low = 0.0f;
         float high = 4.0f;
         int i = 0;
         time = 2.0f;
         float range;
         do {
-            position = Unknown60->Unknown140;
-            velocity = Unknown60->Unknown150;
+            position = Unknown60->Position;
+            velocity = Unknown60->Velocity;
             Unknown60->predictFlight(position, velocity, time, 0);
             if (velocity.Vector.Z >= 0.0f) {
                 low = time;
@@ -68,8 +68,8 @@ void cAirPredictor::func_00123B10()
     }
 
     float step = 8.0f / 60.0f;
-    position = Unknown60->Unknown140;
-    velocity = Unknown60->Unknown150;
+    position = Unknown60->Position;
+    velocity = Unknown60->Velocity;
     Unknown08 = step;
     Unknown60->predictFlight(position, velocity, step, 1);
     t4Vector lastPosition = position;
@@ -103,9 +103,9 @@ void cAirPredictor::func_00123B10()
         scale *= 1.28f;
     }
     Unknown08 = 0.0f;
-    Unknown10 = Unknown60->Unknown140;
-    Unknown20 = Unknown60->Unknown150;
-    Unknown30 = Unknown60->Unknown2A0;
+    Unknown10 = Unknown60->Position;
+    Unknown20 = Unknown60->Velocity;
+    Unknown30 = Unknown60->GroundNormal;
     Unknown40 = -1;
     Unknown50 = 0.0f;
     Unknown44 = 0.0f;

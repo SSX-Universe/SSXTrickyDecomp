@@ -185,16 +185,22 @@ public:
     virtual void updateOverlay();
     void func_001B5BF8(int kind, int slot); // adds a line for what the player of the slot unlocked
 
-    /* 0x054 */ int Unknown054[4][10]; // per player slot: how many of each kind were unlocked
-    /* 0x0F4 */ int Unknown0F4[4][10]; // the last of each kind
-    /* 0x194 */ bool Unknown194[4]; // nonzero: the slot unlocked something
-    /* 0x1A4 */ int Unknown1A4; // the next line
+    // Descriptive name: How many of each kind each player slot unlocked.
+    /* 0x054 */ int UnlockCounts[4][10]; // per player slot: how many of each kind were unlocked
+    // Descriptive name: The last unlocked thing of each kind, by player slot.
+    /* 0x0F4 */ int LastUnlocks[4][10]; // the last of each kind
+    // Descriptive name: Whether each player slot unlocked something.
+    /* 0x194 */ bool HasUnlocks[4]; // nonzero: the slot unlocked something
+    // Descriptive name: The number of text lines filled in, so the next one's index.
+    /* 0x1A4 */ int NumLines; // the next line
     /* 0x1A8 */ int Unknown1A8;
     /* 0x1AC */ int Unknown1AC;
     /* 0x1B0 */ const char* Unknown1B0[4]; // the name getPlayerName gives for the slot
     /* 0x1C0 */ const char* Unknown1C0[4]; // the name to show for the slot
-    /* 0x1D0 */ int Unknown1D0[10]; // the picture of each kind
-    /* 0x1F8 */ int Unknown1F8[28]; // the picture of each line, -1 for none
+    // Descriptive name: The picture of each kind.
+    /* 0x1D0 */ int KindPictures[10]; // the picture of each kind
+    // Descriptive name: The picture of each line, -1 for none.
+    /* 0x1F8 */ int LinePictures[28]; // the picture of each line, -1 for none
 };
 
 // Size 0x39C.
@@ -282,13 +288,18 @@ public:
     int func_001B81B8();
 
     /* 0x054 */ float Unknown054;
-    /* 0x058 */ int Unknown058; // the row of the selected character
-    /* 0x05C */ int Unknown05C; // its column
-    /* 0x060 */ int Unknown060; // the length of the name
-    /* 0x064 */ char Unknown064[0xC]; // the name
+    // Descriptive name: The row of the selected character.
+    /* 0x058 */ int CursorRow; // the row of the selected character
+    // Descriptive name: The column of the selected character.
+    /* 0x05C */ int CursorColumn; // its column
+    // Descriptive name: The length of the name typed.
+    /* 0x060 */ int NameLength; // the length of the name
+    // Descriptive name: The name typed.
+    /* 0x064 */ char Name[0xC]; // the name
     /* 0x070 */ unsigned short Unknown070[0x50];
     /* 0x110 */ int Unknown110;
-    /* 0x114 */ bool Unknown114; // the next character replaces the name
+    // Descriptive name: Whether the next character replaces the name.
+    /* 0x114 */ bool ReplaceName; // the next character replaces the name
 };
 
 // Descriptive name: a rider's line of the results. Size 0x78.

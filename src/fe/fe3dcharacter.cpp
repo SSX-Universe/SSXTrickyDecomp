@@ -136,7 +136,7 @@ int cFE3DCharacter::func_002663E8()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", unknownSlot10__14cFE3DCharacteri);
+INCLUDE_ASM("fe/fe3dcharacter", render__14cFE3DCharacteri);
 #ifdef SKIP_ASM
 void fSinCos(float angle, float* sine, float* cosine);
 
@@ -181,7 +181,7 @@ inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
 
 // Draws the rider unless the box around him is out of view: first with ambient light only as far as its red goes, then
 // lit by the three lights, which are turned into view space.
-void cFE3DCharacter::unknownSlot10(int value)
+void cFE3DCharacter::render(int value)
 {
     if (Unknown14 && func_002663E8()) {
         cFE3D* fe = cAppMan::TheAppMan->Unknown734; // read before the calls
@@ -264,9 +264,9 @@ void cFE3DCharacter::unknownSlot10(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dcharacter", unknownSlot12__14cFE3DCharacter);
+INCLUDE_ASM("fe/fe3dcharacter", update__14cFE3DCharacter);
 #ifdef SKIP_ASM
-void cFE3DCharacter::unknownSlot12()
+void cFE3DCharacter::update()
 {
     if (Unknown160 || Unknown15C) {
         if (Unknown0B4 >= 0) {

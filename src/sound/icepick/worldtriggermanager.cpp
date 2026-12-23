@@ -810,7 +810,7 @@ int cWorldTriggerManager::HandleCollision(int Inst, int AudioTrigger, const cBoa
         D_00343050->OPTS_Vol(Vol);
         D_00343050->OPTS_VolControl(D_00343050->GetCurrAppliedVolumePtr(4));
         if (Rider) {
-            D_00343050->OPTS_Position(&Rider->Unknown140);
+            D_00343050->OPTS_Position(&Rider->Position);
             D_00343050->OPTS_Viewport(D_00343050->GetClosestCamera(Rider));
             D_00343050->mPosStatic[D_00343050->mInst] = 1;
         }

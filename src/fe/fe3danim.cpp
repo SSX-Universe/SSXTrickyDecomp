@@ -24,10 +24,10 @@
 // Descriptive name: The scripts a front-end camera can play.
 extern tFE3DCameraScriptEntry kFrontEndCameraScripts[];
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__13cFE3DGeometryi);
+INCLUDE_ASM("fe/fe3danim", render__13cFE3DGeometryi);
 #ifdef SKIP_ASM
 // Draws the instance with full ambient light. Unknown70 is added to the draw state's 0x0F meanwhile.
-void cFE3DGeometry::unknownSlot10(int value)
+void cFE3DGeometry::render(int value)
 {
     if (Unknown0A0 && Unknown14) {
         cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
@@ -83,10 +83,10 @@ void cFE3DMovieGeometry::closeMovie()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__18cFE3DMovieGeometryi);
+INCLUDE_ASM("fe/fe3danim", render__18cFE3DMovieGeometryi);
 #ifdef SKIP_ASM
 // Draws the instance with the movie's current picture as its material; without a movie, as a plain geometry.
-void cFE3DMovieGeometry::unknownSlot10(int value)
+void cFE3DMovieGeometry::render(int value)
 {
     if (Unknown0A0 && Unknown14) {
         cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
@@ -103,7 +103,7 @@ void cFE3DMovieGeometry::unknownSlot10(int value)
             graphics->RenderModel(Unknown0A0->m_Model, reinterpret_cast<const tMaterialBlockRecord*>(material),
                                   Unknown0A0->m_fmTransform, &lights.Matrix0, 0, 0);
         } else {
-            cFE3DGeometry::unknownSlot10(value);
+            cFE3DGeometry::render(value);
         }
         graphics->SetDrawLayer(previous);
     }
@@ -118,15 +118,15 @@ void cFE3DAnim::updateStep()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot12__9cFE3DAnim);
+INCLUDE_ASM("fe/fe3danim", update__9cFE3DAnim);
 #ifdef SKIP_ASM
-void cFE3DAnim::unknownSlot12()
+void cFE3DAnim::update()
 {
     Unknown0A0 = Unknown0A0 + Unknown0A8;
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__15cFE3DAnimRotatei);
+INCLUDE_ASM("fe/fe3danim", render__15cFE3DAnimRotatei);
 #ifdef SKIP_ASM
 void fSinCos(float angle, float* sine, float* cosine);
 
@@ -178,7 +178,7 @@ inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
     m *= rotation;
 }
 
-void cFE3DAnimRotate::unknownSlot10(int value)
+void cFE3DAnimRotate::render(int value)
 {
     if (Unknown0AC == 0) {
         t4Matrix copy = *reinterpret_cast<t4Matrix*>(value);
@@ -193,7 +193,7 @@ void cFE3DAnimRotate::unknownSlot10(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot12__15cFE3DAnimRotate);
+INCLUDE_ASM("fe/fe3danim", update__15cFE3DAnimRotate);
 #ifdef SKIP_ASM
 // Descriptive name: the part of the way from one vector to another. Inlined in retail: written in place, the function
 // below drops to 86%.
@@ -203,9 +203,9 @@ inline t3Vector unknownDelta(const t3Vector& from, const t3Vector& to, float fra
                     (to.Vector.Z - from.Vector.Z) * fraction);
 }
 
-void cFE3DAnimRotate::unknownSlot12()
+void cFE3DAnimRotate::update()
 {
-    cFE3DAnim::unknownSlot12();
+    cFE3DAnim::update();
     t3Vector value = unknownDelta(Unknown0B0, Unknown0BC, Unknown0A0);
     value += Unknown0B0;
     if (Unknown0AC) {
@@ -216,9 +216,9 @@ void cFE3DAnimRotate::unknownSlot12()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__18cFE3DAnimTranslatei);
+INCLUDE_ASM("fe/fe3danim", render__18cFE3DAnimTranslatei);
 #ifdef SKIP_ASM
-void cFE3DAnimTranslate::unknownSlot10(int value)
+void cFE3DAnimTranslate::render(int value)
 {
     if (Unknown0AC == 0) {
         t4Matrix copy = *reinterpret_cast<t4Matrix*>(value);
@@ -247,9 +247,9 @@ void cFE3DCamera::drawWorld(const cAIUnknownView* view)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__11cFE3DCamerai);
+INCLUDE_ASM("fe/fe3danim", render__11cFE3DCamerai);
 #ifdef SKIP_ASM
-void cFE3DCamera::unknownSlot10(int value)
+void cFE3DCamera::render(int value)
 {
     if (Unknown14) {
         t4Matrix view = t4Matrix::Identity;
@@ -308,10 +308,10 @@ void cFE3DCameraScripted::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__19cFE3DCameraScriptedi);
+INCLUDE_ASM("fe/fe3danim", render__19cFE3DCameraScriptedi);
 #ifdef SKIP_ASM
 // Places the view where the script's current frame has the camera.
-void cFE3DCameraScripted::unknownSlot10(int value)
+void cFE3DCameraScripted::render(int value)
 {
     if (Unknown14) {
         const cCamAnimFrame& frame = Unknown0B0->Frame;
@@ -354,11 +354,11 @@ void cFE3DCameraScripted::unknownSlot10(int value)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot12__19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", update__19cFE3DCameraScripted);
 #ifdef SKIP_ASM
-void cFE3DCameraScripted::unknownSlot12()
+void cFE3DCameraScripted::update()
 {
-    unknownSlot8();
+    updateActivity();
     Unknown0B8 = Unknown0B0->Finished;
 }
 #endif
@@ -395,29 +395,29 @@ cFE3DCameraCombined::cFE3DCameraCombined()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot12__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", update__19cFE3DCameraCombined);
 #ifdef SKIP_ASM
-void cFE3DCameraCombined::unknownSlot12()
+void cFE3DCameraCombined::update()
 {
-    Current->unknownSlot12();
+    Current->update();
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot10__19cFE3DCameraCombinedi);
+INCLUDE_ASM("fe/fe3danim", render__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
-void cFE3DCameraCombined::unknownSlot10(int value)
+void cFE3DCameraCombined::render(int value)
 {
     if (Unknown14 != 0) {
-        Current->unknownSlot10(value);
+        Current->render(value);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot28__19cFE3DCameraCombined);
+INCLUDE_ASM("fe/fe3danim", isFinished__19cFE3DCameraCombined);
 #ifdef SKIP_ASM
-int cFE3DCameraCombined::unknownSlot28()
+int cFE3DCameraCombined::isFinished()
 {
-    return Current->unknownSlot28();
+    return Current->isFinished();
 }
 #endif
 
@@ -1196,7 +1196,7 @@ INCLUDE_RODATA("fe/fe3danim", _vt$13cFE3DGeometry);
 
 INCLUDE_ASM("fe/fe3danim", __tf19cFE3DCameraCombined);
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot28__19cFE3DCameraScripted);
+INCLUDE_ASM("fe/fe3danim", isFinished__19cFE3DCameraScripted);
 
 INCLUDE_ASM("fe/fe3danim", getScript__19cFE3DCameraScripted);
 
@@ -1204,7 +1204,7 @@ INCLUDE_ASM("fe/fe3danim", _$_19cFE3DCameraScripted);
 
 INCLUDE_ASM("fe/fe3danim", __tf19cFE3DCameraScripted);
 
-INCLUDE_ASM("fe/fe3danim", unknownSlot28__11cFE3DCamera);
+INCLUDE_ASM("fe/fe3danim", isFinished__11cFE3DCamera);
 
 INCLUDE_ASM("fe/fe3danim", setFarPlane__11cFE3DCameraf);
 

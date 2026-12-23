@@ -519,7 +519,8 @@ public:
     /* 0x5C */ float TimeOn; // signal 3
     /* 0x60 */ float TimeOff; // signal 4
     /* 0x64 */ int Unknown64; // a count taken over the instance's meshes
-    /* 0x68 */ int Unknown68; // the slot of the instance's model in gUVScrollModelUses (-1 for none)
+    // Descriptive name: The slot of the instance's model in the UV scroll model table, -1 for none.
+    /* 0x68 */ int ModelUseSlot; // the slot of the instance's model in gUVScrollModelUses (-1 for none)
 };
 
 // A flip of texture frames on a world instance (RTTI name; SSX 3's cTexFlipModifier does the same job). The nodes
@@ -653,10 +654,13 @@ public:
     /* 0x4C */ float Flexibility;
     /* 0x50 */ tMakeFenceData* FenceData;
     /* 0x54 */ cGridMesh* GridMesh;
-    /* 0x58 */ t3Vector Unknown58[16]; // the grid's vertices (SSX 3's Verts)
-    /* 0x118 */ t2Vector Unknown118[16]; // the grid's texture coordinates
-    /* 0x198 */ t3Vector Unknown198; // the grid's normal
-    /* 0x1A4 */ t3Vector Unknown1A4; // the scale it is drawn with
+    /* 0x58 */ t3Vector Verts[16]; // the grid's vertices (SSX 3's Verts)
+    // Descriptive name: The grid's texture coordinates.
+    /* 0x118 */ t2Vector GridUVs[16]; // the grid's texture coordinates
+    // Descriptive name: The normal of the whole grid.
+    /* 0x198 */ t3Vector GridNormal; // the grid's normal
+    // Descriptive name: The scale the grid is drawn with.
+    /* 0x1A4 */ t3Vector DrawScale; // the scale it is drawn with
     /* 0x1B0 */ tInstanceRecord* NextInstance;
     /* 0x1B4 */ tInstanceRecord* PrevInstance;
 };
@@ -689,14 +693,19 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x38 */ int Unknown38; // from the script data: 0 when the first column is the fixed one
-    /* 0x3C */ float Unknown3C; // added to 0x44 every update
+    // Descriptive name: Added to the phase every update.
+    /* 0x3C */ float PhaseStep; // added to 0x44 every update
     /* 0x40 */ float Unknown40;
-    /* 0x44 */ float Unknown44; // wraps at 1
+    // Descriptive name: The wave's phase, 0 to 1.
+    /* 0x44 */ float Phase; // wraps at 1
     /* 0x48 */ tMakeFlagData* FlagData;
     /* 0x4C */ cGridMesh* GridMesh;
-    /* 0x50 */ t3Vector Unknown50[16]; // the grid's vertices
-    /* 0x110 */ t2Vector Unknown110[16]; // the grid's texture coordinates
-    /* 0x190 */ t3Vector Unknown190; // the scale it is drawn with
+    // Descriptive name: The grid's 16 vertices at rest.
+    /* 0x50 */ t3Vector GridVertices[16]; // the grid's vertices
+    // Descriptive name: The grid's texture coordinates.
+    /* 0x110 */ t2Vector GridUVs[16]; // the grid's texture coordinates
+    // Descriptive name: The scale the grid is drawn with.
+    /* 0x190 */ t3Vector DrawScale; // the scale it is drawn with
 };
 
 // A cracked node's saved state, written to the replay as one block. Size 0x14.
@@ -841,8 +850,10 @@ public:
     /* 0x6C0 */ t4Matrix* Unknown6C0; // an array it frees; its first position is where the light is taken
     /* 0x6C4 */ int Type;
     /* 0x6C8 */ float Drag;
-    /* 0x6CC */ int Unknown6CC; // whether the meshes still move and draw
-    /* 0x6D0 */ int Unknown6D0; // set once it has been in view; always drawn from then on
+    // Descriptive name: Whether the meshes still move and draw.
+    /* 0x6CC */ int MeshActive; // whether the meshes still move and draw
+    // Descriptive name: Set once it has been in view.
+    /* 0x6D0 */ int WasInView; // set once it has been in view; always drawn from then on
 };
 
 class cTrickTriggerNodeState : public cReplayRecordHeader { // size 0x20, marker 0xDEADBF20 when written

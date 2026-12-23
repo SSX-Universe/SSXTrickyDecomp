@@ -234,8 +234,10 @@ public:
     // Volatile: cAppMan::OnVBlankEnd (0x0017C9D8) steps and draws the screen (slots 3, 5 and 6: 0x00244490, 0x002444C0,
     // 0x00244B20) while the game loads. Retail reads the alpha again after each store, and the constructor (0x00243C78)
     // and slots 3, 5 and 6 match only with both.
-    /* 0x08C */ volatile float Unknown8C; // alpha of the full-screen quad
-    /* 0x090 */ volatile int Unknown90; // set by slot 3: the quad fades in instead of out
+    // Descriptive name: The alpha of the full-screen fade.
+    /* 0x08C */ volatile float FadeAlpha; // alpha of the full-screen quad
+    // Descriptive name: Set when the screen fades in instead of out.
+    /* 0x090 */ volatile int FadingIn; // set by slot 3: the quad fades in instead of out
     /* 0x094 */ tFloat4 Unknown94;
     /* 0x0A4 */ tFloat4 UnknownA4;
     /* 0x0B4 */ int UnknownB4;
@@ -243,10 +245,12 @@ public:
     /* 0x0D4 */ cUnknown23BB70 Unknown0D4;
     /* 0x160 */ int Unknown160;
     /* 0x164 */ int Unknown164;
-    /* 0x168 */ tLoadPicture* Unknown168; // the one that is loading
+    // Descriptive name: The picture that is loading.
+    /* 0x168 */ tLoadPicture* LoadingPicture; // the one that is loading
     /* 0x16C */ char* Unknown16C;
     /* 0x170 */ tLoadPicture* Unknown170;
-    /* 0x174 */ unsigned char Unknown174; // how many pictures
+    // Descriptive name: How many pictures there are.
+    /* 0x174 */ unsigned char NumPictures; // how many pictures
     /* 0x178 */ cUnknown1F10C0 Unknown178;
 };
 

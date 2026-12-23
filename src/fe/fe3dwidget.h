@@ -33,34 +33,42 @@ public:
         updateColour();
     }
     virtual ~cFE3DWidget();
-    virtual void unknownSlot5();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
-    virtual int unknownSlot15();
-    virtual int unknownSlot28(const tFE3DUnknown74* message);
-    virtual void unknownSlot29(int value)
+    virtual void setActiveDefaultStartData();
+    virtual void resetActivity();
+    virtual void updateActivity();
+    // Descriptive name: Whether this is a widget; 1 from cFE3DWidget down.
+    virtual int isWidget();
+    virtual int onInput(const tFE3DUnknown74* message);
+    // Descriptive name: Stores the focus flag and updates the colour.
+    virtual void setFocus(int value)
     {
         Unknown0A0 = value;
         updateColour();
     }
-    virtual void unknownSlot30(int value)
+    // Descriptive name: Stores the static flag; menus skip static entries.
+    virtual void setStatic(int value)
     {
         Unknown0A4 = value;
         updateColour();
     }
-    virtual void unknownSlot31(int value)
+    // Descriptive name: Stores the enabled flag and updates the colour.
+    virtual void setEnabled(int value)
     {
         Unknown0A8 = value;
         updateColour();
     }
-    virtual void unknownSlot32(const tVec4F& value);
-    virtual void unknownSlot33(const tVec4F& value);
-    virtual void unknownSlot34(const tVec4F& value);
-    virtual void unknownSlot35(const tVec4F& value);
-    virtual void unknownSlot36(t4Vector* min, t4Vector* max);
+    // Descriptive name: Sets the colour used while the widget is focused and enabled.
+    virtual void setFocusedColour(const tVec4F& value);
+    // Descriptive name: Sets the colour used while the widget is enabled without the focus.
+    virtual void setUnfocusedColour(const tVec4F& value);
+    // Descriptive name: Sets the colour used while the widget is disabled without the focus.
+    virtual void setDisabledColour(const tVec4F& value);
+    // Descriptive name: Sets the colour used while the widget is disabled and focused.
+    virtual void setDisabledFocusedColour(const tVec4F& value);
+    virtual void getExtent(t4Vector* min, t4Vector* max);
     virtual void unknownSlot37(t4Vector* out);
     virtual void unknownSlot38(const t4Vector& value);
-    virtual void unknownSlot39();
+    virtual void format();
 
     // Sets the widget's colour from its active and selected flags (unless it is running its 5th transition).
     // Descriptive name: Sets the colour that fits the focus and enabled flags, unless a colour tween runs.

@@ -11,8 +11,8 @@ class cReplayFrame : public cBxReplayFrame {
 public:
     cReplayFrame()
     {
-        Unknown18 = 0;
-        Unknown1C = 0;
+        FrameEndTick = 0;
+        FrameType = 0;
     }
     ~cReplayFrame();
     // Reads a saved frame: its header, then its block (SSX 3's loadFrame).
@@ -20,11 +20,11 @@ public:
 
     /* 0x10 */ cReplayFrame* Next;
     /* 0x14 */ cReplayFrame* Prev;
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
-    /* 0x20 */ unsigned int Unknown20; // the tick the frame starts at
+    /* 0x18 */ int FrameEndTick;
+    /* 0x1C */ int FrameType;
+    /* 0x20 */ unsigned int FrameStartTick; // the tick the frame starts at
 
-    unsigned int getFrameStartTick() const { return Unknown20; } // SSX 3 has the same accessor
+    unsigned int getFrameStartTick() const { return FrameStartTick; } // SSX 3 has the same accessor
 
     // Empties the frame's block and fields (SSX 3's cReplayFrame::clearFrame, older layout).
     void clearFrame();

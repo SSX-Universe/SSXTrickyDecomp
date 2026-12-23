@@ -156,13 +156,13 @@ void cFE3DState::enableButtons(int mask)
     for (cListNode* node = Unknown48->List.getByIndex(0); node && !node->isSentinel(); node = node->Next) {
         cFE3DWidget* entry = static_cast<cFE3DWidget*>(node);
         if (entry->ID & mask) {
-            entry->unknownSlot4(1);
+            entry->setVisible(1);
         } else {
-            entry->unknownSlot4(0);
+            entry->setVisible(0);
         }
         mask &= ~entry->ID;
     }
-    Unknown48->unknownSlot39();
+    Unknown48->format();
 }
 #endif
 
@@ -173,7 +173,7 @@ void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
 {
     if (commands) {
         Unknown48 = new ("f3buttns", 0) cFE3DMenu(this, parent, 1, 2, 0);
-        Unknown48->unknownSlot30(1);
+        Unknown48->setStatic(1);
         for (int i = 0; i < 17; i++) {
             if (D_00347F20[i].ID && (D_00347F20[i].ID & commands)) {
                 cFE3DTextIcon* entry = new ("f3dBUTTON", 0) cFE3DTextIcon(this, Unknown48, cAppMan::TheAppMan->Unknown60);
@@ -181,12 +181,12 @@ void cFE3DState::func_002719C0(int commands, cFE3DWidget* parent)
                 entry->ID = D_00347F20[i].ID;
                 entry->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
                 static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->Unknown114 = 1;
-                Unknown48->unknownSlot40(entry);
+                Unknown48->addEntry(entry);
                 commands &= ~D_00347F20[i].ID;
             }
         }
         Unknown48->Unknown15C = 2.0f;
-        Unknown48->unknownSlot39();
+        Unknown48->format();
         t4Vector size;
         Unknown48->unknownSlot37(&size);
         Unknown48->setPosition(595.0f, 37.0f, 0.0f, 1.0f);
@@ -316,7 +316,7 @@ void cFE3DState::func_00273F18(float y, int duration)
     cFE3DDialog* dialog = new ("f3dlg", 0) cFE3DDialog(this, 0);
     dialog->func_00268808(y);
     dialog->setTween(1, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), duration, 0);
-    dialog->unknownSlot3(0);
+    dialog->setActive(0);
     Unknown38 = dialog;
     Unknown38->Unknown70 = 2;
     addWidgetToEnd(Unknown38);
@@ -344,7 +344,7 @@ void cFE3DState::func_00274108(cFE3DWidget* parent)
     cFE3DWList* list = new ("f3wlst", 0) cFE3DWList(this, parent, 2, 0, 0, 1);
     Unknown3C = list;
     list->Unknown150 = 1;
-    list->Unknown190 = 1;
+    list->ListKind = 1;
     list->Unknown158 = 1;
     list->Unknown15C = 4.0f;
     list->Unknown13C = 0;
@@ -383,7 +383,7 @@ INCLUDE_ASM("fe/fe3dstate", func_002742E8__10cFE3DState);
 void cFE3DState::func_002742E8()
 {
     if (Unknown3C) {
-        Unknown3C->unknownSlot39();
+        Unknown3C->format();
         Unknown3C->unknownSlot13(Unknown3C->Unknown170 * -0.5f);
         if (Unknown3C->Unknown144 && Unknown3C->Unknown148) {
             t4Vector size;
@@ -404,12 +404,12 @@ void cFE3DState::func_002742E8()
                 if (entry->Unknown20 == 0) {
                     entry->setTweenStart(5, from);
                     entry->setTween(5, to, 30, 2);
-                    entry->unknownSlot3(0);
+                    entry->setActive(0);
                 }
                 node = node->Next;
             }
         }
-        Unknown3C->unknownSlot3(1);
+        Unknown3C->setActive(1);
         setFocusedWidget(Unknown3C);
     }
     if (Unknown38) {
@@ -420,22 +420,22 @@ void cFE3DState::func_002742E8()
     if (Unknown40) {
         t4Vector min;
         t4Vector max;
-        Unknown40->unknownSlot36(&min, &max);
+        Unknown40->getExtent(&min, &max);
         getTitlePanel()->setPosition(t4Vector(0.0f, min.Vector.Y - max.Vector.Y, 0.0f, 1.0f));
         Unknown40->setTween(1, t4Vector(0.0f, 0.0f, 0.0f, 1.0f), 30, 0);
-        Unknown40->unknownSlot3(0);
+        Unknown40->setActive(0);
     }
     if (Unknown44) {
         func_002755E8(getOverlay(7)->ScaleY + 40.0f + 35.0f);
         t4Vector min(0.0f, 480.0f, 0.0f, 1.0f);
         Unknown44->setPosition(min);
         t4Vector max;
-        Unknown44->unknownSlot36(&min, &max);
+        Unknown44->getExtent(&min, &max);
         t4Vector position(0.0f, 480.0f - (max.Vector.Y - min.Vector.Y), 0.0f, 1.0f);
         Unknown44->setTween(1, position, 30, 0);
-        Unknown44->unknownSlot3(0);
+        Unknown44->setActive(0);
     }
-    Unknown34->unknownSlot3(1);
+    Unknown34->setActive(1);
     startOpening();
 }
 #endif
@@ -446,15 +446,15 @@ void cFE3DState::startOpening()
 {
     if (Unknown38) {
         Unknown38->Unknown30 = 0;
-        Unknown38->unknownSlot3(1);
+        Unknown38->setActive(1);
     }
     if (Unknown40) {
         Unknown40->Unknown30 = 0;
-        Unknown40->unknownSlot3(1);
+        Unknown40->setActive(1);
     }
     if (Unknown44) {
         Unknown44->Unknown30 = 0;
-        Unknown44->unknownSlot3(1);
+        Unknown44->setActive(1);
     }
     Unknown10 = 0;
     if (Unknown44 || Unknown40) {
@@ -484,15 +484,15 @@ void cFE3DState::startClosingBack()
     onStartClosingBack();
     if (Unknown38) {
         Unknown38->Unknown30 = 1;
-        Unknown38->unknownSlot3(1);
+        Unknown38->setActive(1);
     }
     if (Unknown40) {
         Unknown40->Unknown30 = 1;
-        Unknown40->unknownSlot3(1);
+        Unknown40->setActive(1);
     }
     if (Unknown44) {
         Unknown44->Unknown30 = 1;
-        Unknown44->unknownSlot3(1);
+        Unknown44->setActive(1);
     }
     Unknown10 = 1;
     cAppMan::TheAppMan->Unknown734->UnknownA4->func_002713F8();
@@ -519,15 +519,15 @@ void cFE3DState::startClosingForward()
     }
     if (Unknown38) {
         Unknown38->Unknown30 = 1;
-        Unknown38->unknownSlot3(1);
+        Unknown38->setActive(1);
     }
     if (Unknown40) {
         Unknown40->Unknown30 = 1;
-        Unknown40->unknownSlot3(1);
+        Unknown40->setActive(1);
     }
     if (Unknown44) {
         Unknown44->Unknown30 = 1;
-        Unknown44->unknownSlot3(1);
+        Unknown44->setActive(1);
     }
     Unknown10 = 3;
     cAppMan::TheAppMan->Unknown734->UnknownA4->func_002713F8();
@@ -561,10 +561,10 @@ void cFE3DState::skipTransition()
     }
     if (Unknown10 == 0) {
         markOpen();
-        Unknown34->unknownSlot6();
+        Unknown34->skipActivity();
     } else if (Unknown10 == 3) {
         finishClosing();
-        Unknown34->unknownSlot6();
+        Unknown34->skipActivity();
     } else {
         finishClosing();
     }
@@ -607,7 +607,7 @@ void cFE3DState::updateTransition()
         }
         break;
     case 4:
-        if (cAppMan::TheAppMan->Unknown734->Unknown50 && cAppMan::TheAppMan->Unknown734->Unknown50->unknownSlot28()) {
+        if (cAppMan::TheAppMan->Unknown734->Unknown50 && cAppMan::TheAppMan->Unknown734->Unknown50->isFinished()) {
             finishClosing();
         }
         break;
@@ -628,8 +628,8 @@ inline tFE3DUnknown74*& getPad(tFE3DUnknown74** pads, int index)
 void cFE3DState::onGainFocus(cFE3DState* other)
 {
     Unknown24 = 0;
-    Unknown34->unknownSlot3(1);
-    Unknown34->unknownSlot4(1);
+    Unknown34->setActive(1);
+    Unknown34->setVisible(1);
     startOpening();
     for (int i = 0; i < 2; i++) {
         getPad(cAppMan::TheAppMan->Unknown734->Unknown74, i)->Unknown3C = isCtrlBitSet(i);
@@ -641,8 +641,8 @@ INCLUDE_ASM("fe/fe3dstate", onLoseFocus__10cFE3DStateP10cFE3DState);
 #ifdef SKIP_ASM
 void cFE3DState::onLoseFocus(cFE3DState* other)
 {
-    Unknown34->unknownSlot3(0);
-    Unknown34->unknownSlot4(0);
+    Unknown34->setActive(0);
+    Unknown34->setVisible(0);
 }
 #endif
 
@@ -652,8 +652,8 @@ void cFE3DState::formatWidgets()
 {
     cListNode* node = Unknown34->List.first();
     while (node && !node->isSentinel()) {
-        if (static_cast<cFE3DThing*>(node)->unknownSlot15()) {
-            static_cast<cFE3DWidget*>(node)->unknownSlot39();
+        if (static_cast<cFE3DThing*>(node)->isWidget()) {
+            static_cast<cFE3DWidget*>(node)->format();
         }
         node = node->Next;
     }
@@ -693,7 +693,7 @@ void cFE3DState::onUpdate()
 {
     cFE3D* scene = cAppMan::TheAppMan->Unknown734;
     updateTransition();
-    if (scene->Unknown50 && !scene->Unknown50->unknownSlot28() && Unknown28) {
+    if (scene->Unknown50 && !scene->Unknown50->isFinished() && Unknown28) {
         for (int i = 0; i < 2; i++) {
             if (isSelectKey(scene->Unknown74[i])) {
                 scene->Unknown50->rushScript();
@@ -703,20 +703,20 @@ void cFE3DState::onUpdate()
             }
         }
     }
-    if (isUnknown10(2) && (scene->Unknown50 == 0 || scene->Unknown50->unknownSlot28())) {
+    if (isUnknown10(2) && (scene->Unknown50 == 0 || scene->Unknown50->isFinished())) {
         int handled = 0;
         for (int i = 0; i < 2; i++) {
             if (Unknown18 && isKeyA(scene->Unknown74[i])) {
                 Unknown24 = 0;
                 startClosingForward();
-                Unknown34->unknownSlot6();
+                Unknown34->skipActivity();
                 cFE3DState* next = new ("f3stopt", 0x10) cFE3DStateOptions;
                 next->onCreateScreen();
                 scene->UnknownA8.push(next);
                 return;
             }
             if (Unknown30 && Unknown1C && isBackKey(scene->Unknown74[i])) {
-                handled = Unknown30->unknownSlot28(scene->Unknown74[i]);
+                handled = Unknown30->onInput(scene->Unknown74[i]);
             }
             bool pressed = false;
             if (scene->Unknown74[i]->Unknown3C) {
@@ -724,7 +724,7 @@ void cFE3DState::onUpdate()
             }
             if (pressed && scene->Unknown74[i]->Unknown00 && handled == 0 && Unknown30) {
                 scene->Unknown05 = i + 1;
-                handled = Unknown30->unknownSlot28(scene->Unknown74[i]);
+                handled = Unknown30->onInput(scene->Unknown74[i]);
             }
         }
     } else if (isUnknown10(5)) {
@@ -741,11 +741,11 @@ INCLUDE_ASM("fe/fe3dstate", setFocusedWidget__10cFE3DStateP11cFE3DWidget);
 void cFE3DState::setFocusedWidget(cFE3DWidget* widget)
 {
     if (Unknown30) {
-        Unknown30->unknownSlot29(0);
+        Unknown30->setFocus(0);
     }
     Unknown30 = widget;
     if (widget) {
-        widget->unknownSlot29(1);
+        widget->setFocus(1);
     }
 }
 #endif
@@ -832,12 +832,12 @@ INCLUDE_ASM("fe/fe3dstate", onSelectionChange__10cFE3DStateP11cFE3DWidgetT1);
 void cFE3DState::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
     if (previous && previous->Unknown0A8 && previous->Unknown10 && previous->Unknown20 == 5) {
-        previous->unknownSlot7();
-        previous->unknownSlot3(0);
+        previous->resetActivity();
+        previous->setActive(0);
     }
     if (next && next->Unknown0A8 && !next->Unknown10 && next->Unknown20 == 5) {
-        next->unknownSlot3(1);
-        next->unknownSlot7();
+        next->setActive(1);
+        next->resetActivity();
     }
 }
 #endif
@@ -938,13 +938,13 @@ void cFE3DUnknown2759F0::destroyStates()
 
 INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$addWidgetToFront__10cFE3DStateP11cFE3DWidget);
 
-INCLUDE_ASM("fe/fe3dstate", unknownSlot22__13cFE3DTextIcon);
+INCLUDE_ASM("fe/fe3dstate", isEntry__13cFE3DTextIcon);
 
 INCLUDE_ASM("fe/fe3dstate", func_00275D38__13cFE3DTextIcon);
 
 INCLUDE_ASM("fe/fe3dstate", func_00275DC0__13cFE3DTextIcon);
 
-INCLUDE_ASM("fe/fe3dstate", unknownSlot19__13cFE3DTextIcon);
+INCLUDE_ASM("fe/fe3dstate", isIcon__13cFE3DTextIcon);
 
 INCLUDE_ASM("fe/fe3dstate", _$_13cFE3DTextIcon);
 

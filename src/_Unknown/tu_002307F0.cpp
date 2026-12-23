@@ -2360,7 +2360,7 @@ void cBXAudio::func_00233950(cBoarder* rider, int which)
         !ReplayMode() &&
         D_0032DE8C != 6 &&
         ShouldSay(this, 0x15) &&
-        !(rider->Unknown150.Vector.Z < 30.0f * 44.704f) &&
+        !(rider->Velocity.Vector.Z < 30.0f * 44.704f) &&
         rider == GetFocusRider(-1)) {
         func_0022EC40(which == 1 ? 2 : 1);
     }
@@ -2726,8 +2726,8 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
     cBoarder* focus = GetFocusRider(-1);
     if ((rider->Unknown41C == 1 || opponent->Unknown41C == 1 || rider == focus || opponent == focus) &&
         SPEECH_IsReady(1)) {
-        int view = CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), gRiderHearingRadius);
-        if (view >= 0 && view == CameraInRange(static_cast<const t4Vector&>(opponent->Unknown140), gRiderHearingRadius)) {
+        int view = CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius);
+        if (view >= 0 && view == CameraInRange(static_cast<const t4Vector&>(opponent->Position), gRiderHearingRadius)) {
             int riderTalks = 0;
             int opponentTalks = 0;
             if (rider->Unknown41C == 1 || rider == focus) {
@@ -2752,9 +2752,9 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
                 }
                 float sine;
                 float cosine;
-                fSinCos(opponent->Unknown370, &sine, &cosine);
+                fSinCos(opponent->PathHeading, &sine, &cosine);
                 t3Vector direction(cosine, sine, 0.0f);
-                float speed = Dot(direction, rider->Unknown150) - Dot(direction, opponent->Unknown150);
+                float speed = Dot(direction, rider->Velocity) - Dot(direction, opponent->Velocity);
                 if (speed > 15.0f * 44.704f && speed < 40.0f * 44.704f) {
                     if (riderFirst) {
                         int close = func_00234C38(this, rider, opponent);
@@ -2765,7 +2765,7 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
                         } else {
                             func_0022F3F0(speaker, listener);
                         }
-                        SPEECH_SetRequest(1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
+                        SPEECH_SetRequest(1, &rider->Position, 0, rider->Unknown464->Unknown64, 0.0f);
                     } else {
                         int close = func_00234C38(this, opponent, rider);
                         int speaker = GetRiderSpeakerBit(opponent);
@@ -2775,7 +2775,7 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
                         } else {
                             func_0022F4B0(speaker, listener);
                         }
-                        SPEECH_SetRequest(1, &opponent->Unknown140, 0, opponent->Unknown464->Unknown64, 0.0f);
+                        SPEECH_SetRequest(1, &opponent->Position, 0, opponent->Unknown464->Unknown64, 0.0f);
                     }
                 }
             }
@@ -2838,8 +2838,8 @@ void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int ha
     if (!audio->SPEECH_IsReady(1)) {
         return;
     }
-    int opponentHeard = audio->CameraInRange(static_cast<const t4Vector&>(opponent->Unknown140), gRiderHearingRadius) >= 0;
-    int riderHeard = audio->CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), gRiderHearingRadius) >= 0;
+    int opponentHeard = audio->CameraInRange(static_cast<const t4Vector&>(opponent->Position), gRiderHearingRadius) >= 0;
+    int riderHeard = audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0;
     if (!opponentHeard && !riderHeard) {
         return;
     }
@@ -2868,7 +2868,7 @@ void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int ha
     int channel;
     if (!opponentTalks) {
         int close = func_00234C38(audio, rider, opponent);
-        position = &rider->Unknown140;
+        position = &rider->Position;
         speaker = GetRiderSpeakerBit(rider);
         channel = rider->Unknown464->Unknown64;
         if (!close) {
@@ -2887,7 +2887,7 @@ void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int ha
     }
     if (opponentTalks || line == 0) {
         int close = func_00234C38(audio, opponent, rider);
-        position = &opponent->Unknown140;
+        position = &opponent->Position;
         channel = 12;
         speaker = GetRiderSpeakerBit(opponent);
         if (close) {
@@ -2909,10 +2909,10 @@ void func_00234F68(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
     if (rider->Unknown418 < 0 && opponent->Unknown418 < 0 && audio->SPEECH_IsReady(1)) {
         cBoarder* focus = audio->GetFocusRider(-1);
         if (rider->Unknown41C == 1 || opponent->Unknown41C == 1 || rider == focus || opponent == focus) {
-            int view = audio->CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), gRiderHearingRadius);
-            if (view >= 0 && view == audio->CameraInRange(static_cast<const t4Vector&>(opponent->Unknown140), gRiderHearingRadius)) {
+            int view = audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius);
+            if (view >= 0 && view == audio->CameraInRange(static_cast<const t4Vector&>(opponent->Position), gRiderHearingRadius)) {
                 func_0022F330(GetRiderSpeakerBit(rider), GetRiderSubjectBit(opponent));
-                audio->SPEECH_SetRequest(1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
+                audio->SPEECH_SetRequest(1, &rider->Position, 0, rider->Unknown464->Unknown64, 0.0f);
             }
         }
     }
@@ -2926,7 +2926,7 @@ void cBXAudio::func_00235090(cBoarder* rider)
     if (rider->Unknown418 < 0) {
         PurgeSpeechIfPlaying(this, rider->Unknown464->Unknown64);
         PurgeSpeechIfPlaying(this, 12);
-        if (SPEECH_IsReady(1) && CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), gRiderHearingRadius) >= 0) {
+        if (SPEECH_IsReady(1) && CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
             int speaker = GetRiderSpeakerBit(rider);
             int which = 0x40;
             if (BXrand() & 1) {
@@ -2934,7 +2934,7 @@ void cBXAudio::func_00235090(cBoarder* rider)
             } else {
                 func_0022F680(speaker, which);
             }
-            SPEECH_SetRequest(1, &rider->Unknown140, 0, 13, 0.0f);
+            SPEECH_SetRequest(1, &rider->Position, 0, 13, 0.0f);
         }
     }
 }
@@ -2944,10 +2944,10 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00235170__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
 void cBXAudio::func_00235170(cBoarder* rider, int which)
 {
-    if (rider->Unknown418 < 0 && !(rider->Unknown57B0.Unknown44 < 3.0f) &&
+    if (rider->Unknown418 < 0 && !(rider->AirPredictor.Unknown44 < 3.0f) &&
         (rider->Unknown41C == 1 || GetFocusRider(-1) == rider) && rider->Unknown418 < 0 && SPEECH_IsReady(1)) {
         int speaker = GetRiderSpeakerBit(rider);
-        if (CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), gRiderHearingRadius) >= 0) {
+        if (CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
             switch (which) {
             case 0:
                 func_0022F730(speaker);
@@ -2956,7 +2956,7 @@ void cBXAudio::func_00235170(cBoarder* rider, int which)
                 func_0022F6E0(speaker);
                 break;
             }
-            SPEECH_SetRequest(1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
+            SPEECH_SetRequest(1, &rider->Position, 0, rider->Unknown464->Unknown64, 0.0f);
         }
     }
 }
@@ -2968,13 +2968,13 @@ void func_00235298(cBXAudio* audio, cBoarder* rider, float amount)
 {
     if (rider->Unknown418 < 0 && (rider->Unknown41C == 1 || audio->GetFocusRider(-1) == rider) && audio->SPEECH_IsReady(1)) {
         int speaker = GetRiderSpeakerBit(rider);
-        if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), gRiderHearingRadius) >= 0) {
+        if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
             if (amount >= 0.65f) {
                 func_0022F7D0(speaker);
             } else {
                 func_0022F780(speaker);
             }
-            audio->SPEECH_SetRequest(1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
+            audio->SPEECH_SetRequest(1, &rider->Position, 0, rider->Unknown464->Unknown64, 0.0f);
         }
     }
 }
@@ -2986,10 +2986,10 @@ void func_00235398(cBXAudio* audio, cBoarder* rider, int which)
 {
     if (rider->Unknown418 < 0) {
         PurgeSpeechIfPlaying(audio, rider->Unknown464->Unknown64);
-        if (audio->SPEECH_IsReady(1) && audio->CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), gRiderHearingRadius) >= 0) {
+        if (audio->SPEECH_IsReady(1) && audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
             if (which) {
                 func_0022F5D0(GetRiderSpeakerBit(rider));
-                audio->SPEECH_SetRequest(1, &rider->Unknown140, 0, 13, 0.0f);
+                audio->SPEECH_SetRequest(1, &rider->Position, 0, 13, 0.0f);
             } else {
                 audio->func_00235090(rider);
             }
@@ -3004,9 +3004,9 @@ void func_00235468(cBXAudio* audio, cBoarder* rider)
 {
     if (rider->Unknown418 < 0 && (rider->Unknown41C == 1 || audio->GetFocusRider(-1) == rider) && audio->SPEECH_IsReady(1)) {
         int speaker = GetRiderSpeakerBit(rider);
-        if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Unknown140), gRiderHearingRadius) >= 0) {
+        if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
             func_0022F820(speaker);
-            audio->SPEECH_SetRequest(1, &rider->Unknown140, 0, rider->Unknown464->Unknown64, 0.0f);
+            audio->SPEECH_SetRequest(1, &rider->Position, 0, rider->Unknown464->Unknown64, 0.0f);
         }
     }
 }

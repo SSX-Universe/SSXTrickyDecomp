@@ -16,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_00108110", update__15cWipeOutControlRC11tControlCmd);
 #ifdef SKIP_ASM
 void cWipeOutControl::update(const tControlCmd& cmd)
 {
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
@@ -42,7 +42,7 @@ void cWipeOutRecoverControl::update(const tControlCmd& cmd)
         setControlState(5);
         setMotionState(2);
     }
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }

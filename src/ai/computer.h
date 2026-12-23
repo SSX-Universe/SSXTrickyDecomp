@@ -54,19 +54,20 @@ union tComputerInput {
 // Saved immediately after the boarder handler, starting at 0x860.
 class cComputerState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ float Unknown868;
-    /* 0x0C */ float Unknown86C;
-    /* 0x10 */ float Unknown870;
+    /* 0x08 */ float mDesiredSpeed;
+    /* 0x0C */ float mAccuracy;
+    // Descriptive name: The accuracy the difficulty gives, copied to mAccuracy at the start.
+    /* 0x10 */ float BaseAccuracy;
     /* 0x14 */ float Unknown874;
-    /* 0x18 */ int Unknown878;
-    /* 0x1C */ int Unknown87C;
+    /* 0x18 */ int mGrabID;
+    /* 0x1C */ int mIsSpinTrick;
     /* 0x20 */ int Unknown880;
-    /* 0x24 */ int Unknown884;
-    /* 0x28 */ float Unknown888;
-    /* 0x2C */ float Unknown88C;
-    /* 0x30 */ int Unknown890;
-    /* 0x34 */ int Unknown894;
-    /* 0x38 */ int Unknown898;
+    /* 0x24 */ int mIsNaturalAir;
+    /* 0x28 */ float mSpinAxis;
+    /* 0x2C */ float mFlipAxis;
+    /* 0x30 */ int mTargetID;
+    /* 0x34 */ int mWanderTime;
+    /* 0x38 */ int mBadHeadingTime;
     /* 0x3C */ short HandlerIndex;
     /* 0x3E */ char Unknown89E[2];
 };

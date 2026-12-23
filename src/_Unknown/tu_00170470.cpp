@@ -36,13 +36,13 @@ INCLUDE_ASM("_Unknown/tu_00170470", start__7CamPathP10tCamTarget);
 void CamPath::start(tCamTarget* targets)
 {
     if (Data->Count > 0) {
-        Unknown04 = 0;
-        Unknown08 = 0.0f;
-        Unknown0C = 0.05f;
+        Index = 0;
+        Amount = 0.0f;
+        LastStep = 0.05f;
         tCamShot shot;
         CamCamera camera(Data->Names[0]);
         camera.getPosition()->placeShot(&shot, targets, 1, 0);
-        Unknown10 = shot.Unknown00;
+        Position = shot.Unknown00;
     }
 }
 #endif
@@ -61,7 +61,7 @@ t3Vector CamPath::getPosition(const tCamShot& before, const tCamShot& from, cons
     float toX;
     float toY;
     float toZ;
-    if (Unknown04 == 0) {
+    if (Index == 0) {
         fromX = to.Unknown00.Vector.X - from.Unknown00.Vector.X;
         fromY = to.Unknown00.Vector.Y - from.Unknown00.Vector.Y;
         fromZ = to.Unknown00.Vector.Z - from.Unknown00.Vector.Z;
@@ -72,7 +72,7 @@ t3Vector CamPath::getPosition(const tCamShot& before, const tCamShot& from, cons
         fromY = (to.Unknown00.Vector.Y - before.Unknown00.Vector.Y) * ratio;
         fromZ = (to.Unknown00.Vector.Z - before.Unknown00.Vector.Z) * ratio;
     }
-    if (Unknown04 >= Data->Count - 2) {
+    if (Index >= Data->Count - 2) {
         toX = to.Unknown00.Vector.X - from.Unknown00.Vector.X;
         toY = to.Unknown00.Vector.Y - from.Unknown00.Vector.Y;
         toZ = to.Unknown00.Vector.Z - from.Unknown00.Vector.Z;
@@ -108,7 +108,7 @@ tCamShot CamPath::getShot(const tCamShot& before, const tCamShot& from, const tC
     float to10;
     float to14;
     float to18;
-    if (Unknown04 == 0) {
+    if (Index == 0) {
         from0C = angleDifference(to.Unknown0C, from.Unknown0C);
         from10 = angleDifference(to.Unknown10, from.Unknown10);
         from14 = angleDifference(to.Unknown14, from.Unknown14);
@@ -119,7 +119,7 @@ tCamShot CamPath::getShot(const tCamShot& before, const tCamShot& from, const tC
         from14 = angleDifference(to.Unknown14, before.Unknown14) * first;
         from18 = to.Unknown18 - before.Unknown18;
     }
-    if (Unknown04 >= Data->Count - 2) {
+    if (Index >= Data->Count - 2) {
         to0C = angleDifference(to.Unknown0C, from.Unknown0C);
         to10 = angleDifference(to.Unknown10, from.Unknown10);
         to14 = angleDifference(to.Unknown14, from.Unknown14);
@@ -160,8 +160,8 @@ tCamShot CamPath::update(tCamTarget* targets, bool* ended)
     do {
         for (int i = 0; i < 4; i++) {
             int index = i - 1;
-            if (Unknown04 + index >= 0 && Unknown04 + index < Data->Count) {
-                CamCamera camera(Data->Names[Unknown04 - 1 + i]);
+            if (Index + index >= 0 && Index + index < Data->Count) {
+                CamCamera camera(Data->Names[Index - 1 + i]);
                 camera.getPosition()->placeShot(&shots[i], targets, 1, 0);
                 float time = 0.0f;
                 camera.getLook()->aimShot(&shots[i], targets, 1, &time, 0, 0, 0.0f);
@@ -169,13 +169,13 @@ tCamShot CamPath::update(tCamTarget* targets, bool* ended)
         }
         if (first) {
             first = 0;
-            Unknown10 = getPosition(shots[0], shots[1], shots[2], shots[3], Unknown08, &ratio, &ratio);
+            Position = getPosition(shots[0], shots[1], shots[2], shots[3], Amount, &ratio, &ratio);
         }
         found = 0;
         int back = 0;
         float previous = 0.0f;
-        amount = Unknown08;
-        float step = Unknown0C;
+        amount = Amount;
+        float step = LastStep;
         amount += step;
         // Looks for the point that is one frame's distance from the last one.
         while (true) {
@@ -189,11 +189,11 @@ tCamShot CamPath::update(tCamTarget* targets, bool* ended)
                 break;
             }
             position = getPosition(shots[0], shots[1], shots[2], shots[3], amount, &ratio, &ratio);
-            float speed = Unknown1C;
+            float speed = Speed;
             if (speed == 0.0f) {
                 speed = Data->Unknown130;
             }
-            float excess = ~(position - Unknown10) - speed / 60.0f;
+            float excess = ~(position - Position) - speed / 60.0f;
             if (!(EA::Math::fAbs(excess) > speed / 60.0f / 10.0f)) {
                 found = 1;
                 break;
@@ -213,23 +213,23 @@ tCamShot CamPath::update(tCamTarget* targets, bool* ended)
             previous = excess;
         }
         if (!found) {
-            if (Unknown04 >= Data->Count - 2) {
+            if (Index >= Data->Count - 2) {
                 found = 1;
                 amount = 1.0f;
                 *ended = true;
             } else {
-                Unknown04++;
+                Index++;
                 amount = 0.0f;
-                Unknown0C = 0.05f;
-                Unknown08 = amount;
+                LastStep = 0.05f;
+                Amount = amount;
             }
         }
     } while (found != 1);
-    Unknown0C = amount - Unknown08;
-    Unknown08 = amount;
-    Unknown10 = position;
-    if (Unknown04 == 0) {
-        switch (Unknown20) {
+    LastStep = amount - Amount;
+    Amount = amount;
+    Position = position;
+    if (Index == 0) {
+        switch (EaseMode) {
         case 0:
             break;
         case 2:
@@ -247,8 +247,8 @@ tCamShot CamPath::update(tCamTarget* targets, bool* ended)
             }
             break;
         }
-    } else if (Unknown04 >= Data->Count - 2) {
-        switch (Unknown20) {
+    } else if (Index >= Data->Count - 2) {
+        switch (EaseMode) {
         case 0:
             break;
         case 2:

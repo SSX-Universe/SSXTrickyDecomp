@@ -268,15 +268,15 @@ public:
     /* 0x00 */ cReplayFrame* Unknown00;
     /* 0x04 */ cReplayFrame* Unknown04; // the free frames
     /* 0x08 */ int Unknown08; // how many of Unknown3E68 are in use
-    /* 0x0C */ int Unknown0C; // the size of a frame's block
+    /* 0x0C */ int FrameBlockSize; // the size of a frame's block
     /* 0x10 */ cReplayFrame* Unknown10;
     /* 0x14 */ cReplayFrame* Unknown14;
     /* 0x18 */ cReplayFrame* Unknown18; // where the search for a frame to free goes on
-    /* 0x1C */ cReplayFrame* Unknown1C;
+    /* 0x1C */ cReplayFrame* SaveFrame;
     /* 0x20 */ tReplayState State;
     // Whether a recording is being played back (SSX 3: not recording and before the pre-race state).
     bool isPlayback() const { return State != kGameRecording && State < kPreRace; }
-    bool isEndOfPlayback() const { return isPlayback() && Unknown34 == Unknown30; } // SSX 3's
+    bool isEndOfPlayback() const { return isPlayback() && PlaybackTick == EndRecordTick; } // SSX 3's
     // SSX 3's; the local bool is there too.
     bool isPlaybackInput() const
     {
@@ -296,10 +296,10 @@ public:
     }
     /* 0x24 */ int Unknown24;
     /* 0x28 */ int Unknown28;
-    /* 0x2C */ unsigned int Unknown2C;
-    /* 0x30 */ unsigned int Unknown30;
-    /* 0x34 */ unsigned int Unknown34;
-    /* 0x38 */ unsigned int Unknown38;
+    /* 0x2C */ unsigned int RecordTick;
+    /* 0x30 */ unsigned int EndRecordTick;
+    /* 0x34 */ unsigned int PlaybackTick;
+    /* 0x38 */ unsigned int SaveFrameTicks;
     /* 0x3C */ int ShowError; // frames left to show the error
     /* 0x40 */ bool ReplayError;
     /* 0x44 */ int Unknown44;
@@ -314,12 +314,17 @@ public:
     /* 0x3920 */ cUnknown193118* Unknown3920[4];
     /* 0x3930 */ cReplayCache* Caches[4];
     /* 0x3940 */ int Unknown3940[3]; // how many slots of each type (1, 2) a player may hold
-    /* 0x394C */ int Unknown394C[4]; // how many slots each player holds in Unknown3DC8
-    /* 0x395C */ cUnknown193A78* Unknown395C; // the slot being recorded
-    /* 0x3960 */ unsigned int Unknown3960; // the tick it was started at
-    /* 0x3964 */ cUnknown193A78* Unknown3964; // the free slots
+    // Descriptive name: How many slots each player holds.
+    /* 0x394C */ int NumSlots[4]; // how many slots each player holds in Unknown3DC8
+    // Descriptive name: The slot being recorded.
+    /* 0x395C */ cUnknown193A78* RecordingSlot; // the slot being recorded
+    // Descriptive name: The tick at which the slot's recording started.
+    /* 0x3960 */ unsigned int RecordingStartTick; // the tick it was started at
+    // Descriptive name: The list of free slots.
+    /* 0x3964 */ cUnknown193A78* FreeSlots; // the free slots
     /* 0x3968 */ cUnknown193A78 Unknown3968[40];
-    /* 0x3DC8 */ cUnknown193A78* Unknown3DC8[4][10]; // per player, in tick order
+    // Descriptive name: The slots each player holds, in tick order.
+    /* 0x3DC8 */ cUnknown193A78* PlayerSlots[4][10]; // per player, in tick order
     /* 0x3E68 */ cReplayFrame Unknown3E68[16];
     /* 0x40A8 */ char* WriteBlock; // the 16KB block handed to the memory card (SSX 3 name)
     /* 0x40AC */ char* WriteData; // where the next saved bytes go in the 16KB block (SSX 3 name)

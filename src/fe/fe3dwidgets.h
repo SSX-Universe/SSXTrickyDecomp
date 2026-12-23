@@ -20,12 +20,12 @@ public:
     cFE3DScrollingText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     cFE3DScrollingText() {}
     virtual ~cFE3DScrollingText();
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
-    virtual int unknownSlot28(const tFE3DUnknown74* message);
+    virtual void renderText();
+    virtual void update();
+    virtual int onInput(const tFE3DUnknown74* message);
     virtual void unknownSlot37(t4Vector* out);
     virtual void unknownSlot38(const t4Vector& value);
-    virtual void unknownSlot39();
+    virtual void format();
 
     void func_002B1DA0(int value);
     // Descriptive name: Moves every line up by one and empties the last.
@@ -100,8 +100,8 @@ public:
     cFE3DWListBox() {}
     virtual ~cFE3DWListBox();
     virtual void destroyListNode();
-    virtual void unknownSlot11();
-    virtual int unknownSlot28(const tFE3DUnknown74* message);
+    virtual void renderText();
+    virtual int onInput(const tFE3DUnknown74* message);
     virtual void unknownSlot37(t4Vector* out);
 
     // Descriptive name: Adds an entry to the list box and selects the first one.
@@ -129,10 +129,11 @@ public:
     }
     virtual ~cFE3DWNameEntry();
     virtual void destroyListNode();
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
-    virtual int unknownSlot26() { return 1; }
-    virtual int unknownSlot28(const tFE3DUnknown74* message);
+    virtual void renderText();
+    virtual void update();
+    // Descriptive name: Whether this is the name entry; only cFE3DWNameEntry returns 1.
+    virtual int isNameEntry() { return 1; }
+    virtual int onInput(const tFE3DUnknown74* message);
     virtual void unknownSlot37(t4Vector* out);
 
     // Descriptive name: Returns the selected character.
@@ -190,10 +191,11 @@ public:
     cFE3DProgressBar() {}
     virtual ~cFE3DProgressBar();
     virtual void destroyListNode();
-    virtual void unknownSlot11();
-    virtual int unknownSlot23();
-    virtual int unknownSlot28(const tFE3DUnknown74* message);
-    virtual void unknownSlot39();
+    virtual void renderText();
+    // Descriptive name: Whether this is a progress bar; only cFE3DProgressBar returns 1.
+    virtual int isProgressBar();
+    virtual int onInput(const tFE3DUnknown74* message);
+    virtual void format();
 
     // Descriptive name: Puts the bar's two arrows beside it.
     void placeArrows();
@@ -298,8 +300,9 @@ public:
     }
     cFE3DIcon() {}
     virtual ~cFE3DIcon();
-    virtual void unknownSlot11();
-    virtual int unknownSlot19() { return 1; }
+    virtual void renderText();
+    // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
+    virtual int isIcon() { return 1; }
 
     // Descriptive name: Sets the icon's picture and size and makes it static.
     void setIcon(float x, float y, int value);
@@ -332,8 +335,9 @@ public:
     {
     }
     virtual ~cFE3DTiledIcon();
-    virtual void unknownSlot11();
-    virtual int unknownSlot20() { return 1; }
+    virtual void renderText();
+    // Descriptive name: Whether this is a tiled icon; only cFE3DTiledIcon returns 1.
+    virtual int isTiledIcon() { return 1; }
 
     // Descriptive name: Stores how often the picture repeats in both directions.
     void setTileUV(float x, float y)
@@ -358,10 +362,10 @@ public:
     cFE3DWSingleLineText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     cFE3DWSingleLineText() {}
     virtual ~cFE3DWSingleLineText();
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
+    virtual void renderText();
+    virtual void update();
     virtual void unknownSlot37(t4Vector* out);
-    virtual void unknownSlot39();
+    virtual void format();
     // Descriptive name: Stores the text, marks it as Unicode and clears the string ID.
     virtual void setUnicodeString(const unsigned short* text);
     // Descriptive name: Looks the string up by its ID, stores it with the ID and marks it as Unicode.
@@ -370,22 +374,22 @@ public:
     virtual void setAsciiString(const char* text);
     virtual int func_002B4A28() { return 1; }
 
-    const void* func_002B4A30() { return Unknown124; }
-    const void* func_002B4A38() { return Unknown124; }
+    const void* func_002B4A30() { return Text; }
+    const void* func_002B4A38() { return Text; }
     // Descriptive name: Returns the ID of the string, -1 if the text was given directly.
-    int getStringID() { return Unknown120; }
+    int getStringID() { return TextID; }
     // Descriptive name: Returns the flag that the string setters store; render picks the text call with it.
-    int isUnicode() { return Unknown11C; }
+    int isUnicode() { return IsWideText; }
     // Descriptive name: Whether there is no text to draw.
     int isEmpty()
     {
-        if (Unknown124 == 0) {
+        if (Text == 0) {
             return 1;
         }
-        if (Unknown11C) {
-            return *static_cast<const unsigned short*>(Unknown124) == 0;
+        if (IsWideText) {
+            return *static_cast<const unsigned short*>(Text) == 0;
         }
-        return *static_cast<const char*>(Unknown124) == 0;
+        return *static_cast<const char*>(Text) == 0;
     }
     // Descriptive name: Stores the scale of the text.
     void setTextScale(float value) { Unknown118 = value; }
@@ -404,9 +408,12 @@ public:
     /* 0x110 */ cFont* Unknown110;
     /* 0x114 */ int Unknown114;
     /* 0x118 */ float Unknown118;
-    /* 0x11C */ int Unknown11C; // the text is 16-bit characters
-    /* 0x120 */ int Unknown120; // the string id, or -1
-    /* 0x124 */ const void* Unknown124; // the text
+    // Descriptive name: Whether the text has 16-bit characters.
+    /* 0x11C */ int IsWideText; // the text is 16-bit characters
+    // Descriptive name: The string id, or -1.
+    /* 0x120 */ int TextID; // the string id, or -1
+    // Descriptive name: The text.
+    /* 0x124 */ const void* Text; // the text
 };
 
 // A line of text with a colour at 0x130 and a length limit at 0x140. Size at least 0x144.
@@ -418,13 +425,14 @@ public:
     {
     }
     virtual ~cFE3DWColouredText();
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
-    virtual int unknownSlot25() { return 1; }
+    virtual void renderText();
+    virtual void update();
+    // Descriptive name: Whether this is a coloured text; only cFE3DWColouredText returns 1.
+    virtual int isColouredText() { return 1; }
     virtual void unknownSlot37(t4Vector* out);
-    virtual void unknownSlot39()
+    virtual void format()
     {
-        cFE3DWSingleLineText::unknownSlot39();
+        cFE3DWSingleLineText::format();
         func_002B1A68();
     }
 
@@ -469,13 +477,14 @@ public:
     cFE3DWText(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DWText();
     virtual void unknownSlot9(const tVec4F& value);
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
+    virtual void renderText();
+    virtual void update();
     virtual void unknownSlot13(const t4Vector& value);
-    virtual int unknownSlot24() { return 1; }
+    // Descriptive name: Whether this is a text box; only cFE3DWText returns 1.
+    virtual int isText() { return 1; }
     virtual void unknownSlot37(t4Vector* out);
     virtual void unknownSlot38(const t4Vector& value);
-    virtual void unknownSlot39();
+    virtual void format();
 
     // Descriptive name: Clears the text box, sets the text, marks it as Unicode and clears the string ID.
     void setUnicodeString(const unsigned short* text);
@@ -489,7 +498,7 @@ public:
     // Descriptive name. func_002B4CC8 needs it: retail reads the text's Unknown14 through the pointer it passes on.
     cUnknown195FF0* getText() { return &Unknown12C; }
     void func_002B4CC8(float value) { getText()->setScale(value, getText()->Unknown14); }
-    int func_002B4CD8() { return Unknown12C.UnknownA70[0] == 0; }
+    int func_002B4CD8() { return Unknown12C.Text[0] == 0; }
     void func_002B4DE0(bool value) { Unknown11C = value; }
     int func_002B4DE8() { return Unknown11C; }
     void func_002B4E60(int value)
@@ -509,7 +518,7 @@ public:
     void setShadow(bool value)
     {
         Unknown114 = value;
-        Unknown12C.Unknown6C = value;
+        Unknown12C.HasShadow = value;
     }
     // Descriptive name: Returns the shadow flag.
     int hasShadow() { return Unknown114; }

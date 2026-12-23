@@ -46,17 +46,17 @@ cFE3DMenu::cFE3DMenu(cFE3DState* state, cFE3DWidget* parent, int unknown150, int
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot40__9cFE3DMenuP9cListNode);
+INCLUDE_ASM("fe/fe3dmenu", addEntry__9cFE3DMenuP9cListNode);
 #ifdef SKIP_ASM
-void cFE3DMenu::unknownSlot40(cListNode* pNode)
+void cFE3DMenu::addEntry(cListNode* pNode)
 {
     List.addToEnd(pNode);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot39__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", format__9cFE3DMenu);
 #ifdef SKIP_ASM
-void cFE3DMenu::unknownSlot39()
+void cFE3DMenu::format()
 {
     if (Unknown140 == 0 || Unknown140->Unknown0A4 || Unknown140->Unknown14 == 0) {
         cFE3DWidget* first = static_cast<cFE3DWidget*>(List.first());
@@ -66,7 +66,7 @@ void cFE3DMenu::unknownSlot39()
         Unknown140 = first;
     }
     if (Unknown0A0) {
-        Unknown140->unknownSlot29(1);
+        Unknown140->setFocus(1);
     }
     if (Unknown180) {
         cListFE3DFormatOp op;
@@ -79,7 +79,7 @@ void cFE3DMenu::unknownSlot39()
         Unknown170 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
         while (node && !node->isSentinel()) {
             cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
-            widget->unknownSlot39();
+            widget->format();
             t4Vector size;
             widget->unknownSlot37(&size);
             Unknown170.Vector.X = Unknown170.Vector.X < size.Vector.X ? size.Vector.X : Unknown170.Vector.X;
@@ -106,15 +106,15 @@ void cFE3DMenu::placeArrows()
     }
     t4Vector min;
     t4Vector max;
-    Unknown140->unknownSlot36(&min, &max);
+    Unknown140->getExtent(&min, &max);
     float middle = (min.Vector.Y + max.Vector.Y) * 0.5f;
     float left = min.Vector.X;
     if (Unknown150 == 0) {
         if (Unknown148) {
             if (Unknown158 == 0 && getSelected() == getPrev(getSelected())) {
-                Unknown148->unknownSlot4(0);
+                Unknown148->setVisible(0);
             } else {
-                Unknown148->unknownSlot4(1);
+                Unknown148->setVisible(1);
                 if (Unknown144 == 0) {
                     t4Vector size;
                     static_cast<cFE3DWidget*>(Unknown148)->unknownSlot37(&size);
@@ -127,9 +127,9 @@ void cFE3DMenu::placeArrows()
         }
         if (Unknown14C) {
             if (Unknown158 == 0 && getSelected() == getNext(getSelected())) {
-                Unknown14C->unknownSlot4(0);
+                Unknown14C->setVisible(0);
             } else {
-                Unknown14C->unknownSlot4(1);
+                Unknown14C->setVisible(1);
                 if (Unknown144 == 0) {
                     t4Vector size;
                     static_cast<cFE3DWidget*>(Unknown14C)->unknownSlot37(&size);
@@ -144,9 +144,9 @@ void cFE3DMenu::placeArrows()
         float x = left;
         if (Unknown148) {
             if (Unknown158 == 0 && getSelected() == getPrev(getSelected())) {
-                Unknown148->unknownSlot4(0);
+                Unknown148->setVisible(0);
             } else {
-                Unknown148->unknownSlot4(1);
+                Unknown148->setVisible(1);
                 t4Vector size;
                 static_cast<cFE3DWidget*>(Unknown148)->unknownSlot37(&size);
                 x = left - size.Vector.X;
@@ -158,9 +158,9 @@ void cFE3DMenu::placeArrows()
         }
         if (Unknown14C) {
             if (Unknown158 == 0 && getSelected() == getNext(getSelected())) {
-                Unknown14C->unknownSlot4(0);
+                Unknown14C->setVisible(0);
             } else {
-                Unknown14C->unknownSlot4(1);
+                Unknown14C->setVisible(1);
                 t4Vector size;
                 static_cast<cFE3DWidget*>(Unknown14C)->unknownSlot37(&size);
                 x -= size.Vector.X;
@@ -238,9 +238,9 @@ void cFE3DMenu::func_0026DF58(cFE3DWidget* entry, cFE3DWidget* other)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot28__9cFE3DMenuPC14tFE3DUnknown74);
+INCLUDE_ASM("fe/fe3dmenu", onInput__9cFE3DMenuPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-int cFE3DMenu::unknownSlot28(const tFE3DUnknown74* message)
+int cFE3DMenu::onInput(const tFE3DUnknown74* message)
 {
     if (message->Unknown00 == 0) {
         return 0;
@@ -254,15 +254,15 @@ int cFE3DMenu::unknownSlot28(const tFE3DUnknown74* message)
     if (Unknown0A4) {
         return 0;
     }
-    if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0 && Unknown140->unknownSlot28(message)) {
+    if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0 && Unknown140->onInput(message)) {
         return 1;
     }
     if ((isLeftKey(&message->Unknown00) && isHorizontal()) || (isUpKey(&message->Unknown00) && isVertical())) {
-        unknownSlot42();
+        selectPrevious();
         return 1;
     }
     if ((isRightKey(&message->Unknown00) && isHorizontal()) || (isDownKey(&message->Unknown00) && isVertical())) {
-        unknownSlot41();
+        selectNext();
         return 1;
     }
     if (isSelectKey(message)) {
@@ -363,9 +363,9 @@ cListNode* cFE3DMenu::getPrev(cListNode* pNode)
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot41__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", selectNext__9cFE3DMenu);
 #ifdef SKIP_ASM
-void cFE3DMenu::unknownSlot41()
+void cFE3DMenu::selectNext()
 {
     cListNode* node;
     if (Unknown13C) {
@@ -382,24 +382,24 @@ void cFE3DMenu::unknownSlot41()
     if (cAppMan::TheAppMan->Unknown734) {
         cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown110[1]);
     }
-    Unknown140->unknownSlot29(0);
+    Unknown140->setFocus(0);
     if (Unknown0EC) {
         Unknown0EC->onSelectionChange(Unknown140, static_cast<cFE3DWidget*>(node));
     }
     cFE3DThing* thing = Unknown14C;
     Unknown140 = static_cast<cFE3DWidget*>(node);
     if (thing) {
-        thing->unknownSlot7();
-        thing->unknownSlot3(1);
+        thing->resetActivity();
+        thing->setActive(1);
     }
     placeArrows();
-    Unknown140->unknownSlot29(1);
+    Unknown140->setFocus(1);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot42__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", selectPrevious__9cFE3DMenu);
 #ifdef SKIP_ASM
-void cFE3DMenu::unknownSlot42()
+void cFE3DMenu::selectPrevious()
 {
     cListNode* node;
     if (Unknown13C) {
@@ -416,44 +416,44 @@ void cFE3DMenu::unknownSlot42()
     if (cAppMan::TheAppMan->Unknown734) {
         cAppMan::TheAppMan->Unknown734->UnknownA4->func_00271478(Unknown110[1]);
     }
-    Unknown140->unknownSlot29(0);
+    Unknown140->setFocus(0);
     if (Unknown0EC) {
         Unknown0EC->onSelectionChange(Unknown140, static_cast<cFE3DWidget*>(node));
     }
     cFE3DThing* thing = Unknown148;
     Unknown140 = static_cast<cFE3DWidget*>(node);
     if (thing) {
-        thing->unknownSlot7();
-        thing->unknownSlot3(1);
+        thing->resetActivity();
+        thing->setActive(1);
     }
     placeArrows();
-    Unknown140->unknownSlot29(1);
+    Unknown140->setFocus(1);
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot5__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", setActiveDefaultStartData__9cFE3DMenu);
 #ifdef SKIP_ASM
-void cFE3DMenu::unknownSlot5()
+void cFE3DMenu::setActiveDefaultStartData()
 {
     cListFE3DSetActiveDefaultStartDataOp op;
     List.traverseFlat(&op);
-    cFE3DWidget::unknownSlot5();
+    cFE3DWidget::setActiveDefaultStartData();
     if (Unknown148) {
-        Unknown148->unknownSlot5();
+        Unknown148->setActiveDefaultStartData();
     }
     if (Unknown14C) {
-        Unknown14C->unknownSlot5();
+        Unknown14C->setActiveDefaultStartData();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot7__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", resetActivity__9cFE3DMenu);
 #ifdef SKIP_ASM
-void cFE3DMenu::unknownSlot7()
+void cFE3DMenu::resetActivity()
 {
     cListFE3DResetActivityOp op;
     List.traverseFlat(&op);
-    cFE3DWidget::unknownSlot7();
+    cFE3DWidget::resetActivity();
 }
 #endif
 
@@ -478,9 +478,9 @@ void cFE3DMenu::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot11__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", renderText__9cFE3DMenu);
 #ifdef SKIP_ASM
-void cFE3DMenu::unknownSlot11()
+void cFE3DMenu::renderText()
 {
     if (Unknown14) {
         cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
@@ -490,10 +490,10 @@ void cFE3DMenu::unknownSlot11()
         List.traverseFlat(&op);
         if (Unknown0A0) {
             if (Unknown148) {
-                Unknown148->unknownSlot11();
+                Unknown148->renderText();
             }
             if (Unknown14C) {
-                Unknown14C->unknownSlot11();
+                Unknown14C->renderText();
             }
         }
         graphics->SetDrawLayer(layer);
@@ -501,28 +501,28 @@ void cFE3DMenu::unknownSlot11()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot12__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", update__9cFE3DMenu);
 #ifdef SKIP_ASM
-void cFE3DMenu::unknownSlot12()
+void cFE3DMenu::update()
 {
     cListFE3DUpdateOp op;
     List.traverseFlat(&op);
     if (Unknown10) {
-        unknownSlot8();
+        updateActivity();
     }
     if (Unknown148) {
-        Unknown148->unknownSlot12();
+        Unknown148->update();
     }
     if (Unknown14C) {
-        Unknown14C->unknownSlot12();
+        Unknown14C->update();
     }
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot36__9cFE3DMenuP8t4VectorT1);
+INCLUDE_ASM("fe/fe3dmenu", getExtent__9cFE3DMenuP8t4VectorT1);
 #ifdef SKIP_ASM
 // 99.6%, see doc/problematic_functions.md
-void cFE3DMenu::unknownSlot36(t4Vector* min, t4Vector* max)
+void cFE3DMenu::getExtent(t4Vector* min, t4Vector* max)
 {
     cListNode* node = List.first();
     *min = t4Vector(99999.0f, 99999.0f, 99999.0f, 99999.0f);
@@ -532,7 +532,7 @@ void cFE3DMenu::unknownSlot36(t4Vector* min, t4Vector* max)
         if (widget->Unknown14) {
             t4Vector low;
             t4Vector high;
-            widget->unknownSlot36(&low, &high);
+            widget->getExtent(&low, &high);
             min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
             min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
             min->Vector.Z = low.Vector.Z < min->Vector.Z ? low.Vector.Z : min->Vector.Z;
@@ -547,7 +547,7 @@ void cFE3DMenu::unknownSlot36(t4Vector* min, t4Vector* max)
     if (Unknown148) {
         t4Vector low;
         t4Vector high;
-        static_cast<cFE3DWidget*>(Unknown148)->unknownSlot36(&low, &high);
+        static_cast<cFE3DWidget*>(Unknown148)->getExtent(&low, &high);
         min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
         min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
         min->Vector.Z = low.Vector.Z < min->Vector.Z ? low.Vector.Z : min->Vector.Z;
@@ -558,7 +558,7 @@ void cFE3DMenu::unknownSlot36(t4Vector* min, t4Vector* max)
     if (Unknown14C) {
         t4Vector low;
         t4Vector high;
-        static_cast<cFE3DWidget*>(Unknown14C)->unknownSlot36(&low, &high);
+        static_cast<cFE3DWidget*>(Unknown14C)->getExtent(&low, &high);
         min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
         min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
         min->Vector.Z = low.Vector.Z < min->Vector.Z ? low.Vector.Z : min->Vector.Z;
@@ -576,7 +576,7 @@ void cFE3DMenu::unknownSlot37(t4Vector* out)
     if (Unknown180) {
         t4Vector min;
         t4Vector max;
-        unknownSlot36(&min, &max);
+        getExtent(&min, &max);
         *out = max - min;
         return;
     }
@@ -641,9 +641,9 @@ INCLUDE_ASM("fe/fe3dmenu", __tf22cListFE3DWMenuFormatOp);
 
 INCLUDE_ASM("fe/fe3dmenu", _$_22cListFE3DWMenuFormatOp);
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot18__9cFE3DMenu);
+INCLUDE_ASM("fe/fe3dmenu", isMenu__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot29__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", setFocus__9cFE3DMenui);
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot13__9cFE3DMenuRC8t4Vector);
 
@@ -725,7 +725,7 @@ INCLUDE_ASM("fe/fe3dmenu", func_0026F8C8__9cFE3DMenui);
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F8D0__9cFE3DMenu);
 
-INCLUDE_ASM("fe/fe3dmenu", unknownSlot43__9cFE3DMenui);
+INCLUDE_ASM("fe/fe3dmenu", setSelectedByIndex__9cFE3DMenui);
 
 INCLUDE_ASM("fe/fe3dmenu", getSelected__9cFE3DMenu);
 

@@ -54,11 +54,12 @@ public:
     void drawRect(const tARGB& colour, float x, float y, float width, float height); // draws a rectangle
     // Descriptive name: Tells whether the memory card manager is running for the overlay.
     bool isManagerActive() { return Unknown430 == 2; }
-    void func_001BFDF8(int value) { Unknown434 = value; }
+    void func_001BFDF8(int value) { TitleText = value; }
 
     /* 0x42C */ // pointer to the virtual base cBackdropOverlay
     /* 0x430 */ int Unknown430; // 1 when the dialogue asks to save, 2 while the memory card screen runs
-    /* 0x434 */ int Unknown434; // 0x1C2 after construction
+    // Descriptive name: The text id of the title.
+    /* 0x434 */ int TitleText; // 0x1C2 after construction
 };
 
 extern const unsigned short* D_00338230[4];
@@ -138,19 +139,23 @@ public:
     // Descriptive name: Handles the input on the pause menu's options page.
     void updateOptionsPage();
 
-    /* 0x438 */ tPauseMenuPage Unknown438[3]; // the third is unused
+    // Descriptive name: The menu's pages.
+    /* 0x438 */ tPauseMenuPage Pages[3]; // the third is unused
     /* 0x7E0 */ tPauseMenuPage* Unknown7E0[2];
-    /* 0x7E8 */ int Unknown7E8; // the index of the open page in the stack, -1 for none
+    // Descriptive name: The index of the open page in the stack, -1 for none.
+    /* 0x7E8 */ int PageDepth; // the index of the open page in the stack, -1 for none
     /* 0x7EC */ int Unknown7EC; // the dialogue asks to leave (0: to start again)
-    /* 0x7F0 */ int Unknown7F0; // the trick book is open
-    /* 0x7F4 */ int Unknown7F4; // its page
+    // Descriptive name: Set while the trick book is open.
+    /* 0x7F0 */ int TrickBookOpen; // the trick book is open
+    // Descriptive name: The open page of the trick book.
+    /* 0x7F4 */ int TrickBookPage; // its page
     /* 0x7F8 */ cGameTrickInfo Unknown7F8;
 };
 
 // The points screen after a race. The backdrop is at 0x44C.
 class cPointDistributionOverlay : public cSaveOverlay {
 public:
-    cPointDistributionOverlay() { Unknown440 = 0; }
+    cPointDistributionOverlay() { SelectedStat = 0; }
     virtual ~cPointDistributionOverlay() {}
     // Descriptive name: Returns the overlay itself if it's the point distribution overlay, else 0.
     virtual cPointDistributionOverlay* getPointDistributionOverlay() { return this; }
@@ -169,9 +174,11 @@ public:
 
     /* 0x438 */ int Unknown438;
     /* 0x43C */ int Unknown43C;
-    /* 0x440 */ int Unknown440; // the selected stat (0-3)
+    // Descriptive name: The selected stat, 0 to 3.
+    /* 0x440 */ int SelectedStat; // the selected stat (0-3)
     /* 0x444 */ int Unknown444;
-    /* 0x448 */ float Unknown448; // the time left once Unknown444 is set
+    // Descriptive name: The seconds left before the screen closes.
+    /* 0x448 */ float TimeLeft; // the time left once Unknown444 is set
 };
 
 // The screen that offers the next event. The backdrop is at 0x478.
@@ -191,9 +198,12 @@ public:
     // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
     virtual void callbackWriteStart();
 
-    /* 0x438 */ const unsigned short* Unknown438[5]; // the texts of the lines
-    /* 0x44C */ bool Unknown44C[5]; // nonzero: the line can be chosen
-    /* 0x460 */ int Unknown460; // the selected line (0-4)
+    // Descriptive name: The texts of the five lines.
+    /* 0x438 */ const unsigned short* LineTexts[5]; // the texts of the lines
+    // Descriptive name: Whether each line can be chosen.
+    /* 0x44C */ bool LineEnabled[5]; // nonzero: the line can be chosen
+    // Descriptive name: The selected line, 0 to 4.
+    /* 0x460 */ int SelectedLine; // the selected line (0-4)
     /* 0x464 */ bool Unknown464;
     /* 0x468 */ float Unknown468;
     /* 0x46C */ float Unknown46C;
@@ -225,15 +235,22 @@ public:
     // Descriptive name: Called when the manager starts to write a file; the overrides call SettingsWriteStart.
     virtual void callbackWriteStart();
 
-    /* 0x438 */ int Unknown438; // the number of lines
-    /* 0x43C */ int Unknown43C; // the number of venues
-    /* 0x440 */ tVenue Unknown440[13]; // the venues
-    /* 0x474 */ unsigned short* Unknown474[15]; // the text of each line, in D_003CE378
-    /* 0x4B0 */ bool Unknown4B0[13]; // nonzero: the venue can be chosen
+    // Descriptive name: The number of lines: the venues and two more.
+    /* 0x438 */ int NumLines; // the number of lines
+    // Descriptive name: The number of venues listed.
+    /* 0x43C */ int NumVenues; // the number of venues
+    // Descriptive name: The venue of each line.
+    /* 0x440 */ tVenue Venues[13]; // the venues
+    // Descriptive name: The text of each line.
+    /* 0x474 */ unsigned short* LineTexts[15]; // the text of each line, in D_003CE378
+    // Descriptive name: Whether each venue can be chosen.
+    /* 0x4B0 */ bool VenueEnabled[13]; // nonzero: the venue can be chosen
     /* 0x4E4 */ char Unknown4E4[8];
-    /* 0x4EC */ int Unknown4EC[13]; // the picture of each venue
+    // Descriptive name: The picture of each venue.
+    /* 0x4EC */ int VenuePictures[13]; // the picture of each venue
     /* 0x520 */ char Unknown520[0x38];
-    /* 0x558 */ int Unknown558; // the selected line
+    // Descriptive name: The selected line.
+    /* 0x558 */ int SelectedLine; // the selected line
     /* 0x55C */ bool Unknown55C;
     /* 0x560 */ float Unknown560;
     /* 0x564 */ float Unknown564;

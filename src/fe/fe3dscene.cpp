@@ -244,12 +244,12 @@ void tFE3DUnknown70::func_00263000(char value, int flag)
 {
     for (int i = 0; i < 10; i++) {
         cAppMan::TheAppMan->Unknown734->UnknownFC[i]->closeMovie();
-        cAppMan::TheAppMan->Unknown734->UnknownFC[i]->unknownSlot4(0);
+        cAppMan::TheAppMan->Unknown734->UnknownFC[i]->setVisible(0);
     }
     if (static_cast<unsigned char>(value) < 10) {
         if (flag) {
             cAppMan::TheAppMan->Unknown734->UnknownFC[value]->openMovie(D_003471D0[value]);
-            cAppMan::TheAppMan->Unknown734->UnknownFC[value]->unknownSlot4(1);
+            cAppMan::TheAppMan->Unknown734->UnknownFC[value]->setVisible(1);
         }
         cAppMan::TheAppMan->Unknown734->UnknownA4->func_002714A0(D_003A8AF0[value]);
     }
@@ -404,7 +404,7 @@ void cFE3D::func_00182068()
         Unknown20[i]->func_00266320();
         while (!Unknown20[i]->func_002663E8()) {
             SYNCTASK_run(0);
-            Unknown20[i]->unknownSlot12();
+            Unknown20[i]->update();
         }
         Unknown20[i]->func_002661E8(0);
     }
@@ -504,7 +504,7 @@ void cFE3D::Init()
     Scene.addToEnd(Unknown50);
     cFE3DGroup* characters = new ("f3grp", 0) cFE3DGroup;
     characters->Unknown74 = bxStringHash("char grp");
-    characters->unknownSlot3(1);
+    characters->setActive(1);
     Scene.addToEnd(characters);
     cFE3DAnimRotate* rotation = new ("f3anrot", 0) cFE3DAnimRotate;
     rotation->Unknown74 = bxStringHash("char");
@@ -513,7 +513,7 @@ void cFE3D::Init()
     for (int i = 0; i < 12; i++) {
         cFE3DGroup* group = new ("f3grp", 0) cFE3DGroup;
         group->Unknown74 = bxStringHash("char");
-        group->unknownSlot3(1);
+        group->setActive(1);
         characters->addToEnd(group);
         t4Vector position;
         {
@@ -535,7 +535,7 @@ void cFE3D::Init()
         cFE3DGeometry* geometry = new ("f3MacMartyScrn", 0) cFE3DGeometry;
         geometry->Unknown74 = bxStringHash(D_003470C8[i]);
         geometry->setInstanceByName(D_003470C8[i]);
-        geometry->unknownSlot4(0);
+        geometry->setVisible(0);
         signalInstance(geometry, 2, 0.0f);
         Scene.addToEnd(geometry);
     }
@@ -549,7 +549,7 @@ void cFE3D::Init()
         cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
         geometry->Unknown74 = bxStringHash(D_00347100[i]);
         geometry->setInstanceByName(D_00347100[i]);
-        geometry->unknownSlot4(0);
+        geometry->setVisible(0);
         signalInstance(geometry, 2, 0.0f);
         Scene.addToEnd(geometry);
     }
@@ -562,7 +562,7 @@ void cFE3D::Init()
         cFE3DGeometry* geometry = new ("f3medal", 0) cFE3DGeometry;
         geometry->Unknown74 = bxStringHash(D_00347158[i]);
         geometry->setInstanceByName(D_00347158[i]);
-        geometry->unknownSlot4(0);
+        geometry->setVisible(0);
         signalInstance(geometry, 4, 0.0f);
         Scene.addToEnd(geometry);
     }

@@ -41,9 +41,9 @@ cBoarder::cBoarder()
 {
     t4Vector position(0.0f, 0.0f, 0.0f, 1.0f);
     t4Vector velocity(0.0f, 0.0f, 0.0f, 0.0f);
-    Unknown140 = position;
-    Unknown150 = velocity;
-    Unknown57B0.setRider(this);
+    Position = position;
+    Velocity = velocity;
+    AirPredictor.setRider(this);
     Unknown1C8 = 0.0f;
     Unknown470.setBones(Unknown4AE0);
     Unknown448 = 1.0f;
@@ -110,7 +110,7 @@ void cBoarder::initAlways()
     Unknown108 = 0.0f;
     Unknown2E4 = 0.0f;
     Unknown300 = 0.0f;
-    Unknown1D8 = 0;
+    LeanAngle = 0;
     Unknown284.set(1.0f);
     Unknown304 = 0;
     Unknown29C = 0;
@@ -128,9 +128,9 @@ void cBoarder::initAlways()
     Unknown424 = MS_None;
     Unknown428 = 0;
 
-    t4Vector direction = Unknown57A4->func_00197738(0.0f);
+    t4Vector direction = AIPath->func_00197738(0.0f);
     float angle = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
-    t4Vector position = t4Vector(Unknown57A4->Start, 1.0f) + getStartGateHorizOffset() * direction;
+    t4Vector position = t4Vector(AIPath->Start, 1.0f) + getStartGateHorizOffset() * direction;
     putAt(position, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), 0, angle, 0.0f);
     if (Unknown79C.isLoaded()) {
         func_00129628();
@@ -144,8 +144,8 @@ void cBoarder::initAlways()
     for (int i = 0; i < 6; i++) {
         Slots[i].Unknown08 = 0;
         Slots[i].Unknown0C = 0;
-        Slots[i].Unknown00 = 1e10f;
-        Slots[i].Unknown04 = 0.0f;
+        Slots[i].XYDist = 1e10f;
+        Slots[i].Theta = 0.0f;
         Slots[i].Unknown14 = Slots[i].Unknown10 = Unknown464->Unknown20[i].Unknown0;
         Slots[i].Unknown11 = Unknown464->Unknown20[i].Unknown1;
         Slots[i].Unknown12 = Unknown464->Unknown20[i].Unknown2;
@@ -159,11 +159,11 @@ void cBoarder::initAlways()
 
     const tAIUnknown24* part = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[1];
     Unknown1CC = 0;
-    Unknown294 = part->Unknown1C;
-    Unknown298 = part->Unknown20;
+    PowderDepth1G = part->PowderDepth1G;
+    PowderDepth3G = part->PowderDepth3G;
     Unknown1B4 = Unknown464->Unknown40;
-    Unknown2D0 = Unknown140;
-    Unknown290 = 1;
+    Unknown2D0 = Position;
+    SurfaceType = 1;
     Unknown118 = 0;
     Unknown16C = -1;
     Unknown42C = -1;
@@ -172,9 +172,9 @@ void cBoarder::initAlways()
     Unknown12C = 1.0f;
     Unknown130 = 0.0f;
     Unknown100 = -1;
-    Unknown450 = t3Vector(Unknown140.Vector.X, Unknown140.Vector.Y, Unknown140.Vector.Z);
+    Unknown450 = t3Vector(Position.Vector.X, Position.Vector.Y, Position.Vector.Z);
     tAIUnknownRoster* roster = D_0032B390.getRoster();
-    Unknown134 = 0.0f;
+    SpeedBoostSec = 0.0f;
     Unknown138 = 0.0f;
     Unknown13C = 0;
     Unknown308 = 0.0f;
@@ -182,16 +182,16 @@ void cBoarder::initAlways()
     Unknown164 = 0.0f;
     Unknown168 = 0.0f;
     Unknown418 = -1;
-    Unknown374 = Unknown378 = Unknown57A0->Unknown38;
-    Unknown350 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-    Unknown360 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    DistanceLeft = MinDistanceLeft = TrackPath->BaseDistanceLeft;
+    PathPos = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    IntersectPos = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     Unknown37C = 0.0f;
     if (roster->Unknown31C == 8) {
         for (int i = 0; i < gPaths.NumTrackPaths; i++) {
             cEventPath* path = &gPaths.TrackPaths[i];
             tPathEventNode* event = path->findEvent(13);
             if (event) {
-                Unknown37C = path->Unknown38 - event->ParamStart;
+                Unknown37C = path->BaseDistanceLeft - event->ParamStart;
                 break;
             }
         }
@@ -200,15 +200,15 @@ void cBoarder::initAlways()
         Unknown114 = 0;
     }
     updateTrackPath();
-    Unknown380 = Unknown374;
+    Unknown380 = DistanceLeft;
     if (roster->Unknown31C == 8) {
-        Unknown380 += gPaths.getMainPath()->Unknown38 * 3.0f;
+        Unknown380 += gPaths.getMainPath()->BaseDistanceLeft * 3.0f;
     }
     Unknown20 = 0;
     Unknown1C = Unknown464->Unknown70;
     Unknown24 = 0.0f;
     Unknown28 = BXrand() & 3;
-    Unknown57B0.reset();
+    AirPredictor.reset();
     Unknown5820.evReset();
     Unknown5820.reset();
     Unknown1DC = 0;
@@ -221,16 +221,16 @@ INCLUDE_ASM("ai/boarder", getDistanceLeft__8cBoarder);
 float cBoarder::getDistanceLeft()
 {
     if (Unknown114 == 0) {
-        return Unknown374;
+        return DistanceLeft;
     }
-    float step = gPaths.getMainPath()->Unknown38;
+    float step = gPaths.getMainPath()->BaseDistanceLeft;
     if (step <= 0.0f) {
         step = 1.0f;
     }
-    if (Unknown374 < Unknown37C) {
-        return Unknown114 * step + Unknown374;
+    if (DistanceLeft < Unknown37C) {
+        return Unknown114 * step + DistanceLeft;
     }
-    return (Unknown114 - 1) * step + Unknown374;
+    return (Unknown114 - 1) * step + DistanceLeft;
 }
 #endif
 
@@ -277,11 +277,11 @@ void cBoarder::update()
         return;
     }
     if (!cAppMan::TheAppMan->Unknown730->isPaused()) {
-        Unknown164 += Unknown150 * Unknown180 * (Unknown12C / 60.0f);
+        Unknown164 += Velocity * Unknown180 * (Unknown12C / 60.0f);
         Unknown1F0.update();
-        Unknown1FC.update();
+        Brake.update();
         Unknown208.update();
-        Unknown214.update();
+        Lean.update();
         Unknown268.update();
         Unknown220.update();
         Unknown22C.update();
@@ -292,7 +292,7 @@ void cBoarder::update()
         Unknown280 = rateslide(Unknown280, Unknown278, 1.0f / 12.0f);
         Unknown27C = rateslide(Unknown27C, Unknown274, 1.0f / 12.0f);
 
-        const tAIUnknown24* surface = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[Unknown290];
+        const tAIUnknown24* surface = &cAppMan::TheAppMan->Unknown730->Unknown24->Unknown000[SurfaceType];
         float target = 0.0f;
         if (Unknown424 == 2) {
             target = surface->Unknown28;
@@ -303,17 +303,17 @@ void cBoarder::update()
             angle = EA::Math::fATan2(getZAxis(Unknown4A60) * Unknown190, getZAxis(Unknown4A60) * Unknown180);
         }
         Unknown168 = rateslide(Unknown168, angle, 0.05235988f);
-        Unknown294 = rateslide(Unknown294, surface->Unknown1C, 100.0f / 60.0f);
-        Unknown298 = rateslide(Unknown298, surface->Unknown20, 100.0f / 60.0f);
+        PowderDepth1G = rateslide(PowderDepth1G, surface->PowderDepth1G, 100.0f / 60.0f);
+        PowderDepth3G = rateslide(PowderDepth3G, surface->PowderDepth3G, 100.0f / 60.0f);
         target = 0.0f;
         if (Unknown424 == 2) {
             target = 1.0f;
         }
         Unknown30C = rateslide(Unknown30C, target, 0.1f / 60.0f);
 
-        Unknown134 -= 1.0f / 60.0f;
-        if (Unknown134 <= 0.0f) {
-            Unknown134 = 0.0f;
+        SpeedBoostSec -= 1.0f / 60.0f;
+        if (SpeedBoostSec <= 0.0f) {
+            SpeedBoostSec = 0.0f;
         }
         Unknown138 -= 1.0f / 60.0f;
         if (Unknown138 <= 0.0f) {
@@ -321,11 +321,11 @@ void cBoarder::update()
         }
         Unknown5AE0->resolveMotion();
 
-        float speed = ~Unknown150;
+        float speed = ~Velocity;
         float allowed = speed;
         if (Unknown424 != 1) {
             float limit = 2788.8394f;
-            if (Unknown134 > 0.0f) {
+            if (SpeedBoostSec > 0.0f) {
                 limit = 3347.2222f;
             } else if (Unknown130 > 0.0f) {
                 if (Unknown1C > 0.66599226f) {
@@ -343,7 +343,7 @@ void cBoarder::update()
                 Unknown1C4 = limit;
             }
             if (Unknown1C4 < speed) {
-                Unknown150 *= Unknown1C4 / speed;
+                Velocity *= Unknown1C4 / speed;
                 allowed = Unknown1C4;
             }
         }
@@ -377,7 +377,7 @@ void cBoarder::update()
             resetToPath(101.46069f);
             Unknown300 = 0.0f;
         }
-        if (Unknown140.Vector.Z < gCourseData.Resolver.RefMan.Table->Unknown0C - 10000.0f) {
+        if (Position.Vector.Z < gCourseData.Resolver.RefMan.Table->Unknown0C - 10000.0f) {
             Unknown304 = 1;
             resetToPath(101.46069f);
         }
@@ -408,7 +408,7 @@ void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
     version[0] = 1;
     data->write(reinterpret_cast<const char*>(version), 8);
     Unknown46C0.writeToReplayFrame(data);
-    Unknown57B0.writeToReplayFrame(data);
+    AirPredictor.writeToReplayFrame(data);
     Unknown5820.writeToReplayFrame(data);
     cAirMotion::writeToReplayFrame(data);
     cGroundMotion::writeToReplayFrame(data);
@@ -426,8 +426,8 @@ void cBoarderHandler::writeToReplayFrame(cBxReplayFrame* data)
     cSpinControl::writeToReplayFrame(data);
     cResetWaitControl::writeToReplayFrame(data);
     short index[2];
-    index[0] = gPaths.getTrackPathIndex(Unknown57A0);
-    index[1] = gPaths.getAIPathIndex(Unknown57A4);
+    index[0] = gPaths.getTrackPathIndex(TrackPath);
+    index[1] = gPaths.getAIPathIndex(AIPath);
     data->write(reinterpret_cast<const char*>(index), 4);
 }
 #endif
@@ -441,7 +441,7 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
     int version[2];
     data->read(reinterpret_cast<char*>(version), 8);
     Unknown46C0.readFromReplayFrame(data);
-    Unknown57B0.readFromReplayFrame(data);
+    AirPredictor.readFromReplayFrame(data);
     Unknown5820.readFromReplayFrame(data);
     tAIUnknownCell& cell = Unknown430;
     cell.Unknown00 = getGroupPatch(&gCourseData.Resolver.RefMan, cell.Unknown10, cell.Unknown12, cell.Unknown14);
@@ -462,8 +462,8 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
     cResetWaitControl::readFromReplayFrame(data);
     short index[2];
     data->read(reinterpret_cast<char*>(index), 4);
-    Unknown57A0 = &gPaths.TrackPaths[index[0]];
-    Unknown57A4 = &gPaths.AIPaths[index[1]];
+    TrackPath = &gPaths.TrackPaths[index[0]];
+    AIPath = &gPaths.AIPaths[index[1]];
 }
 #endif
 
@@ -471,11 +471,11 @@ INCLUDE_ASM("ai/boarder", setPaths__8cBoarderP10cEventPathP7cAIPath);
 #ifdef SKIP_ASM
 void cBoarder::setPaths(cEventPath* first, cAIPath* second)
 {
-    Unknown57A0 = first;
-    Unknown57A4 = second;
-    Unknown344 = 0;
+    TrackPath = first;
+    AIPath = second;
+    PathParam = 0;
     Unknown340 = 0;
-    Unknown348 = 0;
+    PathDistXY = 0;
     Unknown390.Unknown14 = -1;
     Unknown3B0.Unknown14 = -1;
 }
@@ -485,19 +485,19 @@ INCLUDE_ASM("ai/boarder", updateAIPath__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::updateAIPath()
 {
-    Unknown340 = Unknown344;
-    Unknown344 = Unknown57A4->func_00197478(Unknown140, &Unknown350, &Unknown348, &Unknown390);
-    Unknown360 = Unknown57A4->getPathPos(Unknown344 + 800.0f, 0);
+    Unknown340 = PathParam;
+    PathParam = AIPath->func_00197478(Position, &PathPos, &PathDistXY, &Unknown390);
+    IntersectPos = AIPath->getPathPos(PathParam + 800.0f, 0);
     if (Unknown418 < 0) {
-        if (Unknown348 > 500.0f && cAppMan::TheAppMan->Unknown730->Unknown1C->Tick % 60 == 0) {
+        if (PathDistXY > 500.0f && cAppMan::TheAppMan->Unknown730->Unknown1C->Tick % 60 == 0) {
             checkAIPathSwitch(0);
-        } else if (Unknown57A4->getLength() - 200.0f < Unknown344) {
+        } else if (AIPath->getLength() - 200.0f < PathParam) {
             checkAIPathSwitch(1);
-        } else if (Unknown57A4->isForkInPath(Unknown340, Unknown344)) {
+        } else if (AIPath->isForkInPath(Unknown340, PathParam)) {
             checkAIPathSwitch(0);
         }
     }
-    Unknown370 = EA::Math::fATan2(Unknown360.Vector.Y - Unknown350.Vector.Y, Unknown360.Vector.X - Unknown350.Vector.X);
+    PathHeading = EA::Math::fATan2(IntersectPos.Vector.Y - PathPos.Vector.Y, IntersectPos.Vector.X - PathPos.Vector.X);
 }
 #endif
 
@@ -507,39 +507,39 @@ void cBoarder::updateTrackPath()
 {
     t4Vector nearest(0.0f, 0.0f, 0.0f, 1.0f);
     float distance;
-    float along = Unknown57A0->func_00197478(Unknown140, &nearest, &distance, &Unknown3B0);
-    Unknown374 = Unknown57A0->Unknown38 - along;
+    float along = TrackPath->func_00197478(Position, &nearest, &distance, &Unknown3B0);
+    DistanceLeft = TrackPath->BaseDistanceLeft - along;
     if (Unknown114 > 0) {
         cEventPath* path = gPaths.getMainPath();
-        if (Unknown374 - Unknown378 > path->Unknown38 * 0.5f) {
-            Unknown378 = Unknown374;
+        if (DistanceLeft - MinDistanceLeft > path->BaseDistanceLeft * 0.5f) {
+            MinDistanceLeft = DistanceLeft;
         }
     }
     tPathEventNode** events;
     int count;
-    if (Unknown374 < Unknown378) {
-        count = Unknown57A0->getEventsInRange(Unknown378, Unknown374, &events, &Unknown388, 0);
-        Unknown378 = Unknown374;
+    if (DistanceLeft < MinDistanceLeft) {
+        count = TrackPath->getEventsInRange(MinDistanceLeft, DistanceLeft, &events, &Unknown388, 0);
+        MinDistanceLeft = DistanceLeft;
     } else {
-        count = Unknown57A0->getEventsInRange(Unknown378, Unknown378, &events, &Unknown388, 0);
+        count = TrackPath->getEventsInRange(MinDistanceLeft, MinDistanceLeft, &events, &Unknown388, 0);
     }
     if (Unknown418 < 0) {
-        cEventPath* previous = Unknown57A0;
+        cEventPath* previous = TrackPath;
         if (distance > 500.0f && cAppMan::TheAppMan->Unknown730->Unknown1C->Tick % 60 == 0) {
             checkTrackPathSwitch(0);
-        } else if (Unknown57A0->getLength() - 200.0f < along) {
+        } else if (TrackPath->getLength() - 200.0f < along) {
             checkTrackPathSwitch(1);
-        } else if (Unknown57A0->isForkInPath(Unknown378, Unknown374)) {
+        } else if (TrackPath->isForkInPath(MinDistanceLeft, DistanceLeft)) {
             checkTrackPathSwitch(0);
         }
-        if (Unknown57A0 != previous) {
+        if (TrackPath != previous) {
             Unknown388 = 0;
             Unknown3B0.Unknown14 = -1;
-            along = Unknown57A0->func_00197478(Unknown140, &nearest, &distance, &Unknown3B0);
-            Unknown374 = Unknown57A0->Unknown38 - along;
-            if (Unknown374 < Unknown378) {
-                count += Unknown57A0->getEventsInRange(Unknown378, Unknown374, &events, &Unknown388, count);
-                Unknown378 = Unknown374;
+            along = TrackPath->func_00197478(Position, &nearest, &distance, &Unknown3B0);
+            DistanceLeft = TrackPath->BaseDistanceLeft - along;
+            if (DistanceLeft < MinDistanceLeft) {
+                count += TrackPath->getEventsInRange(MinDistanceLeft, DistanceLeft, &events, &Unknown388, count);
+                MinDistanceLeft = DistanceLeft;
             }
         }
     }
@@ -570,25 +570,25 @@ void cBoarder::checkTrackPathSwitch(int leave)
     t4Vector nearest;
     float distance;
     float best = 1e37f;
-    cEventPath* found = Unknown57A0;
+    cEventPath* found = TrackPath;
     int count = gPaths.getNearTrackPaths(position, paths, 3);
     for (int i = 0; i < count; i++) {
-        if (leave && paths[i] == Unknown57A0) {
+        if (leave && paths[i] == TrackPath) {
             continue;
         }
         float along = paths[i]->func_00197250(position, &nearest, &distance);
-        if (paths[i] == Unknown57A0 && fabsf(paths[i]->Unknown38 - Unknown374 - along) > 1600.0f) {
+        if (paths[i] == TrackPath && fabsf(paths[i]->BaseDistanceLeft - DistanceLeft - along) > 1600.0f) {
             Unknown3B0.Unknown14 = -1;
         }
         t4Vector ahead = position - paths[i]->getPathPos(along + 800.0f, 0);
-        t4Vector away = Unknown140 - nearest;
+        t4Vector away = Position - nearest;
         float total = away * away + ahead * ahead;
         if (total < best) {
             found = paths[i];
             best = total;
         }
     }
-    Unknown57A0 = found;
+    TrackPath = found;
 }
 #endif
 
@@ -633,7 +633,7 @@ void cBoarder::checkAIPathSwitch(int leave)
     }
     int count = gPaths.getNearAIPaths(position, paths, 6, 0);
     for (int i = 0; i < count; i++) {
-        if (paths[i] == Unknown57A4 && leave) {
+        if (paths[i] == AIPath && leave) {
             continue;
         }
         float along = paths[i]->func_00197250(position, &nearest, &distance);
@@ -641,7 +641,7 @@ void cBoarder::checkAIPathSwitch(int leave)
             continue;
         }
         t4Vector ahead = position - paths[i]->getPathPos(along + 800.0f, 0);
-        t4Vector away = Unknown140 - nearest;
+        t4Vector away = Position - nearest;
         float total = away * away + ahead * ahead;
         if (Unknown41C == 0) {
             int difference = paths[i]->PathAttributes - wanted;
@@ -653,17 +653,17 @@ void cBoarder::checkAIPathSwitch(int leave)
         if (total < best) {
             found = paths[i];
             best = total;
-            if (found == Unknown57A4) {
+            if (found == AIPath) {
                 found = 0;
             }
         }
     }
     if (found) {
-        Unknown57A4 = found;
+        AIPath = found;
         Unknown390.Unknown14 = -1;
-        Unknown344 = found->func_00197478(Unknown140, &Unknown350, &Unknown348, &Unknown390);
-        Unknown360 = Unknown57A4->getPathPos(Unknown344 + 800.0f, 0);
-        Unknown340 = Unknown344;
+        PathParam = found->func_00197478(Position, &PathPos, &PathDistXY, &Unknown390);
+        IntersectPos = AIPath->getPathPos(PathParam + 800.0f, 0);
+        Unknown340 = PathParam;
     }
 }
 #endif
@@ -679,13 +679,13 @@ void cBoarder::func_00118C08(float ahead)
     float distance;
     cAIPath* found = 0;
     float best = 1e37f;
-    float length = Unknown57A4->getLength();
-    if (Unknown344 + ahead <= length) {
-        position = Unknown57A4->getPathPos(Unknown344 + ahead, 0);
+    float length = AIPath->getLength();
+    if (PathParam + ahead <= length) {
+        position = AIPath->getPathPos(PathParam + ahead, 0);
     } else {
-        t4Vector direction = Unknown57A4->func_00197738(length);
-        t4Vector end = Unknown57A4->getPathPos(length, 0);
-        position = end + direction * (ahead - (length - Unknown344));
+        t4Vector direction = AIPath->func_00197738(length);
+        t4Vector end = AIPath->getPathPos(length, 0);
+        position = end + direction * (ahead - (length - PathParam));
     }
     int count = gPaths.getNearResetPaths(position, paths, 6);
     for (int i = 0; i < count; i++) {
@@ -699,18 +699,18 @@ void cBoarder::func_00118C08(float ahead)
         if (total < best) {
             found = paths[i];
             best = total;
-            if (found == Unknown57A4) {
+            if (found == AIPath) {
                 found = 0;
             }
         }
     }
     if (found) {
-        Unknown57A4 = found;
+        AIPath = found;
         Unknown390.Unknown14 = -1;
     }
-    Unknown344 = Unknown57A4->func_00197478(position, &Unknown350, &Unknown348, &Unknown390);
-    Unknown360 = Unknown57A4->getPathPos(Unknown344 + 800.0f, 0);
-    Unknown340 = Unknown344;
+    PathParam = AIPath->func_00197478(position, &PathPos, &PathDistXY, &Unknown390);
+    IntersectPos = AIPath->getPathPos(PathParam + 800.0f, 0);
+    Unknown340 = PathParam;
 }
 #endif
 
@@ -720,7 +720,7 @@ INCLUDE_ASM("ai/boarder", resetToPath__8cBoarderf);
 // Puts the rider back on his path, near the others when he is far behind.
 void cBoarder::resetToPath(float time)
 {
-    if (Unknown418 >= 0 || !isResetPermitted(Unknown57A4, Unknown344)) {
+    if (Unknown418 >= 0 || !isResetPermitted(AIPath, PathParam)) {
         return;
     }
     if (Unknown41C == 1) {
@@ -729,14 +729,14 @@ void cBoarder::resetToPath(float time)
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 == 0) {
         if (D_0032B390.Roster.Count >= 2) {
-            float sum = -Unknown374;
+            float sum = -DistanceLeft;
             for (int i = 0; i < roster->Count; i++) {
-                sum += cAppMan::TheAppMan->Unknown730->getRider(i)->Unknown374;
+                sum += cAppMan::TheAppMan->Unknown730->getRider(i)->DistanceLeft;
             }
             startReset(sum / (roster->Count - 1), time);
             return;
         }
-    } else if (D_0032B390.Roster.Count >= 2 && Unknown374 > 10000.0f && roster->Unknown31C != 8 &&
+    } else if (D_0032B390.Roster.Count >= 2 && DistanceLeft > 10000.0f && roster->Unknown31C != 8 &&
                (roster->Unknown320 == 2 || roster->Unknown320 == 7 || roster->Unknown320 == 4)) {
         int place = Unknown110 >= roster->Count - 1 ? Unknown110 - 1 : Unknown110 + 1;
         float speed = 0.0f;
@@ -745,7 +745,7 @@ void cBoarder::resetToPath(float time)
             do {
                 cBoarder* other = cAppMan::TheAppMan->Unknown730->getRider(i);
                 if (cAppMan::TheAppMan->Unknown730->getRider(i)->Unknown110 == place) {
-                    speed = ~other->Unknown150;
+                    speed = ~other->Velocity;
                     break;
                 }
                 i++;
@@ -795,15 +795,15 @@ struct tNearRider {
 // riders within 1,000 units: 200 to the side of each one's way.
 void cBoarder::putAtPath(float height, int avoid)
 {
-    Unknown350 = Unknown57A4->getResetPos(Unknown344);
-    t4Vector direction = Unknown57A4->func_00197738(Unknown344);
+    PathPos = AIPath->getResetPos(PathParam);
+    t4Vector direction = AIPath->func_00197738(PathParam);
     float heading = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
     if (avoid) {
         tNearRider riders[6];
         int count = 0;
         for (int i = 0; i < D_0032B390.Roster.Count; i++) {
             cBoarder* other = cAppMan::TheAppMan->Unknown730->getRider(i);
-            if (other != this && ~(other->Unknown140 - Unknown350) < 1000.0f) {
+            if (other != this && ~(other->Position - PathPos) < 1000.0f) {
                 riders[count].Rider = other;
                 riders[count].IsPassed = 0;
                 count++;
@@ -812,11 +812,11 @@ void cBoarder::putAtPath(float height, int avoid)
         if (count) {
             for (int i = 0; i < count; i++) {
                 cBoarder* other = riders[i].Rider;
-                t4Vector way = !other->Unknown150;
+                t4Vector way = !other->Velocity;
                 t4Vector across = way % t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
                 t4Vector side = !across;
                 riders[i].Side = side;
-                riders[i].Distance = -(other->Unknown140 * side);
+                riders[i].Distance = -(other->Position * side);
             }
             t4Vector offset(0.0f, 0.0f, 0.0f, 0.0f);
             int isMoved = 0;
@@ -826,7 +826,7 @@ void cBoarder::putAtPath(float height, int avoid)
                 int index = -1;
                 for (int i = 0; i < count; i++) {
                     if (!riders[i].IsPassed) {
-                        float gap = (Unknown350 + offset) * riders[i].Side + riders[i].Distance;
+                        float gap = (PathPos + offset) * riders[i].Side + riders[i].Distance;
                         if (EA::Math::fAbs(gap) < 199.0f && EA::Math::fAbs(gap) < nearest) {
                             riders[i].Gap = gap;
                             nearest = EA::Math::fAbs(gap);
@@ -889,19 +889,19 @@ void cBoarder::putAtPath(float height, int avoid)
                 }
                 t4Vector up(0.0f, 0.0f, height, 0.0f);
                 tIntersectInfo info;
-                cWorldLine line(Unknown350 + up, Unknown350 + up + offset, 0.5f, kIntPrecision_Med);
+                cWorldLine line(PathPos + up, PathPos + up + offset, 0.5f, kIntPrecision_Med);
                 if (terrainIntersect(&gCourseData, &line, &info, 0) >= 0.0f) {
                     isBlocked = true;
                 }
                 if (!isBlocked) {
-                    t4Vector way = !riders[last].Rider->Unknown150;
+                    t4Vector way = !riders[last].Rider->Velocity;
                     if (way * direction > 0.866f) {
                         direction = way;
                         heading = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
                     }
-                    Unknown350 += offset;
+                    PathPos += offset;
                 } else {
-                    putAtDistance(Unknown374 + 500.0f, height, 0);
+                    putAtDistance(DistanceLeft + 500.0f, height, 0);
                 }
             }
         }
@@ -912,7 +912,7 @@ void cBoarder::putAtPath(float height, int avoid)
     if (!func_0011F430()) {
         Unknown24 = 0.0f;
     }
-    putAt(Unknown350, direction, 0, heading, height);
+    putAt(PathPos, direction, 0, heading, height);
     if (Unknown38 >= 0) {
         cAppMan::TheAppMan->Unknown730->func_00181D40(Unknown38)->Unknown10->func_00173A60();
     }
@@ -923,7 +923,7 @@ INCLUDE_ASM("ai/boarder", startReset__8cBoarderff);
 #ifdef SKIP_ASM
 void cBoarder::startReset(float first, float second)
 {
-    if (Unknown418 < 0 && isResetPermitted(Unknown57A4, Unknown344)) {
+    if (Unknown418 < 0 && isResetPermitted(AIPath, PathParam)) {
         if (first < 0.0f) {
             first = 0.0f;
         }
@@ -940,7 +940,7 @@ INCLUDE_ASM("ai/boarder", startReset__8cBoarderffi);
 #ifdef SKIP_ASM
 void cBoarder::startReset(float first, float second, int third)
 {
-    if (Unknown418 < 0 && isResetPermitted(Unknown57A4, Unknown344)) {
+    if (Unknown418 < 0 && isResetPermitted(AIPath, PathParam)) {
         Unknown5AE0->cResetWaitControlState::Unknown14 = third;
         Unknown5AE0->cResetWaitControlState::Unknown10 = first;
         Unknown5AE0->cResetWaitControlState::Unknown0C = second;
@@ -955,7 +955,7 @@ INCLUDE_ASM("ai/boarder", putAtDistance__8cBoarderffi);
 void cBoarder::putAtDistance(float first, float second, int third)
 {
     t4Vector position;
-    Unknown57A0 = gPaths.func_001982D0(&position, first);
+    TrackPath = gPaths.func_001982D0(&position, first);
     float best = 1e37f;
     cAIPath* paths[6];
     int count = gPaths.getNearResetPaths(position, paths, 6);
@@ -965,24 +965,24 @@ void cBoarder::putAtDistance(float first, float second, int third)
         float along = paths[i]->func_00197250(position, &nearest, &distance);
         if (distance < best) {
             best = distance;
-            Unknown57A4 = paths[i];
-            Unknown348 = distance;
-            Unknown344 = along;
+            AIPath = paths[i];
+            PathDistXY = distance;
+            PathParam = along;
             Unknown340 = along;
-            Unknown350 = nearest;
+            PathPos = nearest;
             Unknown390.Unknown14 = -1;
         }
     }
-    Unknown360 = Unknown57A4->getPathPos(Unknown344 + 800.0f, 0);
-    Unknown370 = EA::Math::fATan2(Unknown360.Vector.Y - Unknown350.Vector.Y, Unknown360.Vector.X - Unknown350.Vector.X);
+    IntersectPos = AIPath->getPathPos(PathParam + 800.0f, 0);
+    PathHeading = EA::Math::fATan2(IntersectPos.Vector.Y - PathPos.Vector.Y, IntersectPos.Vector.X - PathPos.Vector.X);
     Unknown3B0.Unknown14 = -1;
     Unknown390.Unknown14 = -1;
-    Unknown374 = Unknown57A0->Unknown38 - Unknown57A0->func_00197478(Unknown350, &nearest, &distance, &Unknown3B0);
+    DistanceLeft = TrackPath->BaseDistanceLeft - TrackPath->func_00197478(PathPos, &nearest, &distance, &Unknown3B0);
     if (Unknown114 > 0) {
-        float length = gPaths.getMainPath()->Unknown38;
-        float ahead = Unknown374 - Unknown378;
+        float length = gPaths.getMainPath()->BaseDistanceLeft;
+        float ahead = DistanceLeft - MinDistanceLeft;
         if (ahead < 0.0f || ahead > length * 0.5f) {
-            Unknown378 = Unknown374;
+            MinDistanceLeft = DistanceLeft;
         }
     }
     putAtPath(second, third);
@@ -993,7 +993,7 @@ INCLUDE_ASM("ai/boarder", putNearRider__8cBoarderffi);
 #ifdef SKIP_ASM
 void cBoarder::putNearRider(float first, float second, int index)
 {
-    float value = cAppMan::TheAppMan->Unknown730->getRider(index)->Unknown374 + first;
+    float value = cAppMan::TheAppMan->Unknown730->getRider(index)->DistanceLeft + first;
     if (value < 0.0f) {
         value = 0.0f;
     }
@@ -1643,18 +1643,18 @@ INCLUDE_ASM("ai/boarder", putAt__8cBoarderRC8t4VectorT1iff);
 // Puts the rider at a place, with a velocity, a heading and a height above the ground.
 void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int flag, float heading, float height)
 {
-    Unknown140 = position;
-    Unknown150 = velocity;
+    Position = position;
+    Velocity = velocity;
     Unknown1C4 = 0.0f;
     scheduleGoodReaction(0, 0.0f);
     scheduleBadReaction(0);
     resetOrientation();
     rotateOrientation(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), heading);
-    Unknown1D0 = 0.0f;
-    Unknown1D4 = 0.0f;
-    Unknown1FC.clear();
+    SpinAngle = 0.0f;
+    FlipAngle = 0.0f;
+    Brake.clear();
     Unknown208.clear();
-    Unknown214.clear();
+    Lean.clear();
     Unknown220.clear();
     Unknown22C.clear();
     Unknown244.clear();
@@ -1664,13 +1664,13 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
     Unknown25C.clear();
     Unknown1DC = 0;
     Unknown268.clear();
-    Unknown2A0 = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
+    GroundNormal = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
     Unknown274 = 0.0f;
     Unknown278 = 0.0f;
     Unknown27C = 0.0f;
     Unknown280 = 0.0f;
     if (flag) {
-        Unknown374 = Unknown378 = -1.0f;
+        DistanceLeft = MinDistanceLeft = -1.0f;
         Unknown3B0.Unknown14 = -1;
         Unknown114 = 0;
     } else {
@@ -1681,9 +1681,9 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
         tIntersectInfo info;
         cWorldLine line(below, above, 0.0f, kIntPrecision_High);
         if (terrainIntersect(&gCourseData, &line, &info, reinterpret_cast<tIntHint*>(&Unknown430)) > 0.0f) {
-            Unknown140 = info.Ipos;
-            Unknown2A0 = info.Inorm;
-            t4Vector axis = Unknown2A0 % Unknown1A0;
+            Position = info.Ipos;
+            GroundNormal = info.Inorm;
+            t4Vector axis = GroundNormal % Unknown1A0;
             float sine = ~axis;
             if (sine > 0.00001f) {
                 axis /= sine;
@@ -1696,10 +1696,10 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
             }
         }
     }
-    Unknown330 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
-    Unknown2C0 = Unknown2A0;
-    Unknown140.Vector.Z += height;
-    Unknown57B0.reset();
+    DigDir = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+    Unknown2C0 = GroundNormal;
+    Position.Vector.Z += height;
+    AirPredictor.reset();
     if (!flag) {
         Unknown46C0.reset();
     }
@@ -1713,7 +1713,7 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int fla
         setMotionState(1);
         setControlState(13);
         Unknown46C0.play(0x223, 0, 5);
-        Unknown57B0.func_00123B10();
+        AirPredictor.func_00123B10();
         Unknown1E8 = 3;
     } else {
         updateGround();
@@ -1848,7 +1848,7 @@ INCLUDE_ASM("ai/boarder", updateGridCell__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::updateGridCell()
 {
-    Unknown16C = getCellAt(gCourseData.Resolver.RefMan, Unknown140.Vector.X, Unknown140.Vector.Y);
+    Unknown16C = getCellAt(gCourseData.Resolver.RefMan, Position.Vector.X, Position.Vector.Y);
 }
 #endif
 
@@ -1861,7 +1861,7 @@ void cBoarder::updateLeanAnim()
         return;
     }
     int phase = cAppMan::TheAppMan->Unknown730->Unknown1C->Tick % 18;
-    float speed = ~Unknown150;
+    float speed = ~Velocity;
     if (phase != 0) {
         return;
     }
@@ -1875,12 +1875,12 @@ void cBoarder::updateLeanAnim()
             }
         }
     } else {
-        float forward = Unknown150 * Unknown4AA0.getYAxis();
+        float forward = Velocity * Unknown4AA0.getYAxis();
         if (speed < 833.3333f) {
             id = forward < 0.0f ? 0x2F1 : 0x2F4;
         } else {
-            float side = Unknown150 * Unknown4AA0.getXAxis();
-            float up = Unknown150 * Unknown4AA0.getZAxis();
+            float side = Velocity * Unknown4AA0.getXAxis();
+            float up = Velocity * Unknown4AA0.getZAxis();
             float sideSize = EA::Math::fAbs(side);
             float upSize = EA::Math::fAbs(up);
             if (sideSize < upSize && upSize > 611.1111f) {
@@ -1988,12 +1988,12 @@ INCLUDE_ASM("ai/boarder", getAirTurn__8cBoarderR8t4VectorRf);
 // velocity, forwards or backwards, whichever is the smaller turn.
 void cBoarder::getAirTurn(t4Vector& axis, float& angle)
 {
-    bool isTurning = Unknown57B0.Unknown40 != 6 && Unknown57B0.Unknown40 != 10;
+    bool isTurning = AirPredictor.Unknown40 != 6 && AirPredictor.Unknown40 != 10;
     if (!isTurning) {
         angle = 0.0f;
         return;
     }
-    t4Vector up = !(Unknown57B0.Unknown30 + t4Vector(0.0f, 0.0f, Unknown57B0.Unknown30.Vector.Z * 0.5f, 0.0f));
+    t4Vector up = !(AirPredictor.Unknown30 + t4Vector(0.0f, 0.0f, AirPredictor.Unknown30.Vector.Z * 0.5f, 0.0f));
     tquat rotation;
     tquat other;
     identity(rotation);
@@ -2110,7 +2110,7 @@ INCLUDE_ASM("ai/boarder", func_0011E910__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::func_0011E910(float value)
 {
-    Unknown134 = value < Unknown134 ? Unknown134 : value;
+    SpeedBoostSec = value < SpeedBoostSec ? SpeedBoostSec : value;
 }
 #endif
 

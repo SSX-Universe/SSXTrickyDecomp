@@ -33,11 +33,11 @@ void cRaceHandler::func_00115A80(cAI& ai)
             t4Vector between;
             between = position - otherPosition;
             float distance = EA::Math::fSqrt(between.Vector.X * between.Vector.X + between.Vector.Y * between.Vector.Y);
-            rider->Slots[j].Unknown00 = distance;
-            other->Slots[i].Unknown00 = distance;
+            rider->Slots[j].XYDist = distance;
+            other->Slots[i].XYDist = distance;
             float angle = EA::Math::fATan2(between.Vector.Y, between.Vector.X);
-            rider->Slots[j].Unknown04 = minradian(angle + 3.1415927f);
-            other->Slots[i].Unknown04 = angle;
+            rider->Slots[j].Theta = minradian(angle + 3.1415927f);
+            other->Slots[i].Theta = angle;
         }
     }
 }

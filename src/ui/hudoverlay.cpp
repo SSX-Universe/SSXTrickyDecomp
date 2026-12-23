@@ -553,13 +553,13 @@ void cHUDOverlay::findTrackMarkers()
     int count = 1;
     for (int i = 0; i < gPaths.getNumTrackPaths(); i++) {
         cEventPath* path = &gPaths.TrackPaths[i];
-        float length = path->Unknown38;
+        float length = path->BaseDistanceLeft;
         tPathEventNode* event = path->Events;
         for (int j = 0; j < path->NumEvents; j++, event++) {
             switch (event->Type) {
             case 12:
                 if (D_0032B390.Roster.Unknown31C == 8) {
-                    float lapLength = gPaths.getMainPath()->Unknown38;
+                    float lapLength = gPaths.getMainPath()->BaseDistanceLeft;
                     for (int lap = 0; lap < 3; lap++) {
                         float position = length - event->ParamStart + lap * lapLength;
                         if (!func_001A1E50(position, 0)) {
@@ -579,7 +579,7 @@ void cHUDOverlay::findTrackMarkers()
                 break;
             case 13:
                 if (D_0032B390.Roster.Unknown31C == 8) {
-                    float lapLength = gPaths.getMainPath()->Unknown38;
+                    float lapLength = gPaths.getMainPath()->BaseDistanceLeft;
                     for (int lap = 1; lap < 3; lap++) {
                         float position = length - event->ParamStart + lap * lapLength;
                         if (!func_001A1E50(position, 2)) {
@@ -716,7 +716,7 @@ void cHUDOverlay::updateOverlay()
             rider->Unknown09C = (rider->Unknown09C + 1) % 54;
             rider->Unknown0A0 = 0;
             rider->Unknown0A4 = false;
-            if (state == 0x13 || boarder->Unknown290 == 0) {
+            if (state == 0x13 || boarder->SurfaceType == 0) {
                 if (rider->Unknown09C >= 0x13) {
                     rider->Unknown0A0 = 1;
                 }
@@ -779,7 +779,7 @@ void cHUDOverlay::updateOverlay()
                     rider->Unknown090 = 0.0f;
                 }
             }
-            if (~static_cast<const t4Vector&>(boarder->Unknown150) >= 3319.4443f) {
+            if (~static_cast<const t4Vector&>(boarder->Velocity) >= 3319.4443f) {
                 if (!rider->Unknown08C) {
                     rider->Unknown090 = 1.0f / 120.0f;
                     rider->Unknown08C = true;
@@ -1067,7 +1067,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
     }
     if (Unknown104 & 0x100) {
         int layer = graphics->GetDrawLayer();
-        float length = gPaths.getMainPath()->Unknown38;
+        float length = gPaths.getMainPath()->BaseDistanceLeft;
         const tHUDEntry& bar = *getEntry(7);
         const tHUDEntry& track = *getEntry(8);
         graphics->SetDrawLayer(10);
@@ -1083,7 +1083,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             cBoarder* other = cAppMan::TheAppMan->Unknown730->getRider(i);
             if (other != boarder && length > 0.0f) {
                 float distance = rider->Unknown0C4[i] / 20000.0f;
-                if (other->Unknown374 < 0.0f) {
+                if (other->DistanceLeft < 0.0f) {
                     distance = boarder->getDistanceLeft();
                 }
                 if (distance > -1.0f && distance < 1.0f) {
@@ -1557,7 +1557,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     if (Unknown104 & 0x800) {
         char speedText[16];
         char unit[16];
-        float speed = ~static_cast<const t4Vector&>(boarder->Unknown150);
+        float speed = ~static_cast<const t4Vector&>(boarder->Velocity);
         if (D_0032CA10) {
             sprintf(speedText, "%d", static_cast<int>(speed * 0.0223693624f));
             sprintf(unit, " mph");

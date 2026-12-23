@@ -38,7 +38,7 @@ INCLUDE_ASM("_Unknown/tu_001551C0", __14cAIUnknown5820);
 #ifdef SKIP_ASM
 cAIUnknown5820::cAIUnknown5820()
 {
-    Unknown24C = 0;
+    Rider = 0;
     reset();
     evReset();
 }
@@ -89,7 +89,7 @@ char* cAIUnknown5820::getShownTrickName(int* flag)
         int type = event->Type;
         *flag = type == 8;
         if (*flag || type == 7) {
-            return Unknown250;
+            return LastTrickName;
         }
     }
     return 0;
@@ -102,7 +102,7 @@ INCLUDE_ASM("_Unknown/tu_001551C0", getTrickGrade__14cAIUnknown5820);
 int cAIUnknown5820::getTrickGrade()
 {
     int points = getCurTrickPointsWithMult();
-    int step = Unknown24C->Unknown464->Unknown74;
+    int step = Rider->Unknown464->Unknown74;
     if (step == 0 && points >= 50000) {
         return 0;
     }
@@ -268,9 +268,9 @@ void cAIUnknown5820::reset()
         event->Type = 0;
         event++;
     }
-    MEM_fill(Unknown130, 0, sizeof(Unknown130));
+    MEM_fill(RecentTricks, 0, sizeof(RecentTricks));
     Unknown0C = 0;
-    Unknown158 = 0;
+    NextRecentTrick = 0;
     Unknown2C = Multiplier = 1.0f;
 }
 #endif
@@ -1238,7 +1238,7 @@ float cAIUnknown5820::evLand(int rail, int arg2, int arg3)
             func_00155CC8();
         }
     }
-    if (Unknown24C->Unknown418 >= 0) {
+    if (Rider->Unknown418 >= 0) {
         resetCurTrick();
         Multiplier = 1.0f;
         return 0.0f;
@@ -1335,7 +1335,7 @@ void cAIUnknown5820::update()
     }
     if (Unknown3C >= 0) {
         Unknown3C++;
-        float speed = ~static_cast<t4Vector&>(Unknown24C->Unknown150);
+        float speed = ~static_cast<t4Vector&>(Rider->Velocity);
         float scale = 1.0f;
         if (speed < 800.0f) {
             if (speed < 50.0f) {
@@ -1392,13 +1392,13 @@ INCLUDE_ASM("_Unknown/tu_001551C0", addTrick__14cAIUnknown5820PC13tTrickNameDefi
 // Names a trick and announces it.
 void cAIUnknown5820::addTrick(const tTrickNameDef* trick, int arg)
 {
-    Unknown6C = *trick;
-    gGenTrickName(Unknown250, trick);
+    LastTrick = *trick;
+    gGenTrickName(LastTrickName, trick);
     if (func_00157C50()) {
         if (arg && D_0032DE8C != 6) {
-            func_002333E0(D_00343050, Unknown24C);
+            func_002333E0(D_00343050, Rider);
         } else {
-            D_00343050->SayTrick(Unknown24C, trick, getCurTrickPointsWithMult());
+            D_00343050->SayTrick(Rider, trick, getCurTrickPointsWithMult());
         }
     }
     if (arg) {
@@ -1453,7 +1453,7 @@ int cAIUnknown5820::addToHistory(const tTrickNameDef* trick)
 {
     int count = 0;
     for (int i = 0; i < 5; i++) {
-        const tTrickNameDef* last = &Unknown130[i];
+        const tTrickNameDef* last = &RecentTricks[i];
         if (last->special == trick->special && last->grab == trick->grab && last->lateGrab == trick->lateGrab &&
             last->spin == trick->spin && last->postSpin == trick->postSpin && last->monster == trick->monster &&
             last->railSpin == trick->railSpin && last->flip == trick->flip && last->rail == trick->rail &&
@@ -1463,8 +1463,8 @@ int cAIUnknown5820::addToHistory(const tTrickNameDef* trick)
             count++;
         }
     }
-    Unknown130[Unknown158] = *trick;
-    Unknown158 = (Unknown158 + 1) % 5;
+    RecentTricks[NextRecentTrick] = *trick;
+    NextRecentTrick = (NextRecentTrick + 1) % 5;
     return count;
 }
 #endif
@@ -1518,7 +1518,7 @@ void cAIUnknown5820::addHUDfx(int type, int value, int arg, float duration)
         }
     }
     Events[index].set(type, value, arg, duration);
-    func_00233220(D_00343050, Unknown24C, type, value);
+    func_00233220(D_00343050, Rider, type, value);
 }
 #endif
 
@@ -1646,7 +1646,7 @@ INCLUDE_ASM("_Unknown/tu_001551C0", getTrickName__14cAIUnknown5820);
 #ifdef SKIP_ASM
 const char* cAIUnknown5820::getTrickName()
 {
-    return Unknown250;
+    return LastTrickName;
 }
 #endif
 
@@ -1665,7 +1665,7 @@ INCLUDE_ASM("_Unknown/tu_001551C0", readFromReplayFrame__14cAIUnknown5820P14cBxR
 void cAIUnknown5820::readFromReplayFrame(cBxReplayFrame* frame)
 {
     frame->read(reinterpret_cast<char*>(this), 0x24C);
-    gGenTrickName(Unknown250, &Unknown6C);
+    gGenTrickName(LastTrickName, &LastTrick);
 }
 #endif
 
@@ -1678,7 +1678,7 @@ void cAIUnknown5820::checkTrickGoals(const tTrickNameDef* trick)
     if (replay && replay->isPlayback()) {
         return;
     }
-    int id = Unknown24C->Unknown464->Unknown65;
+    int id = Rider->Unknown464->Unknown65;
     if (id < 0) {
         return;
     }
@@ -1698,7 +1698,7 @@ void cAIUnknown5820::checkTrickGoals(const tTrickNameDef* trick)
             int bit = 1 << i;
             if (!(info->Unknown08 & bit) && !(info->Unknown04 & bit) && getPage(i) == info->countCompletePages()) {
                 found = true;
-                *D_0032B390.func_00163F50(Unknown24C->Unknown464->Unknown65) |= bit;
+                *D_0032B390.func_00163F50(Rider->Unknown464->Unknown65) |= bit;
                 info->Unknown08 |= bit;
             }
         }
@@ -1727,7 +1727,7 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00157C50__14cAIUnknown5820);
 #ifdef SKIP_ASM
 int cAIUnknown5820::func_00157C50()
 {
-    return cAppMan::TheAppMan->Unknown730->func_0017F1F0(Unknown24C->Unknown460) && Unknown24C->Unknown418 < 0;
+    return cAppMan::TheAppMan->Unknown730->func_0017F1F0(Rider->Unknown460) && Rider->Unknown418 < 0;
 }
 #endif
 

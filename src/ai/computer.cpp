@@ -47,19 +47,19 @@ INCLUDE_ASM("ai/computer", Init__9cComputer);
 #ifdef SKIP_ASM
 void cComputer::Init()
 {
-    Unknown87C = 0;
+    mIsSpinTrick = 0;
     Unknown880 = 0;
-    Unknown884 = 0;
+    mIsNaturalAir = 0;
     Unknown41C = tUnknown41C_0;
-    Unknown888 = 0.0f;
-    Unknown88C = 0.0f;
-    Unknown878 = 26;
-    Unknown868 = 0.0f;
-    Unknown894 = 0;
-    Unknown898 = 0;
+    mSpinAxis = 0.0f;
+    mFlipAxis = 0.0f;
+    mGrabID = 26;
+    mDesiredSpeed = 0.0f;
+    mWanderTime = 0;
+    mBadHeadingTime = 0;
     func_0013A2B0();
-    Unknown890 = -1;
-    Unknown86C = Unknown870;
+    mTargetID = -1;
+    mAccuracy = BaseAccuracy;
     CurrentHandler = D_0031D318[1];
     HandlerIndex = 1;
 }
@@ -81,8 +81,8 @@ float cComputer::getSkill()
     if (!D_0032DEA4) {
         return 0.0f;
     }
-    if (Unknown86C != 1.0f) {
-        return Unknown86C / 1.104f;
+    if (mAccuracy != 1.0f) {
+        return mAccuracy / 1.104f;
     }
     return 1.0f;
 }
@@ -151,22 +151,22 @@ INCLUDE_ASM("ai/computer", getGateCmd__9cComputerP14tComputerInput);
 void cComputer::getGateCmd(tComputerInput* input)
 {
     float left = -cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown08;
-    if (left < (Unknown86C == 1.0f ? 30.0f : Unknown86C / 3.2585914f * 30.0f)) {
+    if (left < (mAccuracy == 1.0f ? 30.0f : mAccuracy / 3.2585914f * 30.0f)) {
         input->Rail.Unknown0 = 31;
         return;
     }
-    if (left < (Unknown86C == 1.0f ? 60.0f : Unknown86C / 3.2585914f * 60.0f)) {
+    if (left < (mAccuracy == 1.0f ? 60.0f : mAccuracy / 3.2585914f * 60.0f)) {
         input->Rail.Unknown0 = -31;
         return;
     }
-    if (Unknown238.X == Unknown238.Z || Unknown868 == 0.0f) {
+    if (Unknown238.X == Unknown238.Z || mDesiredSpeed == 0.0f) {
         if (Unknown238.X > 0.0f) {
-            Unknown868 = -1.0f;
+            mDesiredSpeed = -1.0f;
         } else {
-            Unknown868 = 1.0f;
+            mDesiredSpeed = 1.0f;
         }
     }
-    input->Rail.Unknown0 = static_cast<int>(Unknown868 * 31.0f);
+    input->Rail.Unknown0 = static_cast<int>(mDesiredSpeed * 31.0f);
 }
 #endif
 
@@ -176,11 +176,11 @@ void cComputer::getPrewindCmd(tComputerInput* input)
 {
     tPathEventNode** events;
     int mask = 0;
-    int count = Unknown57A4->getEventsInRange(Unknown340, Unknown344 + 50.0f, &events, &mask, 0);
+    int count = AIPath->getEventsInRange(Unknown340, PathParam + 50.0f, &events, &mask, 0);
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == 25) {
             if (mask & 0x2000000) {
-                if (~static_cast<t4Vector&>(Unknown150) < Unknown868 - 138.88889f) {
+                if (~static_cast<t4Vector&>(Velocity) < mDesiredSpeed - 138.88889f) {
                     input->Air.Unknown3 = 1;
                 }
                 input->Air.Unknown1 = 1;
@@ -188,9 +188,9 @@ void cComputer::getPrewindCmd(tComputerInput* input)
             break;
         }
     }
-    input->Air.Unknown17 = static_cast<int>(calcTurn(Unknown360) * 31.0f);
-    input->Air.Unknown5 = static_cast<int>(Unknown888 * 31.0f);
-    input->Air.Unknown11 = static_cast<int>(Unknown88C * 31.0f);
+    input->Air.Unknown17 = static_cast<int>(calcTurn(IntersectPos) * 31.0f);
+    input->Air.Unknown5 = static_cast<int>(mSpinAxis * 31.0f);
+    input->Air.Unknown11 = static_cast<int>(mFlipAxis * 31.0f);
 }
 #endif
 
@@ -222,12 +222,12 @@ INCLUDE_ASM("ai/computer", getNaturalAirCmd__9cComputerP14tComputerInput);
 #ifdef SKIP_ASM
 void cComputer::getNaturalAirCmd(tComputerInput* input)
 {
-    Unknown884 = 1;
-    Unknown87C = 0;
+    mIsNaturalAir = 1;
+    mIsSpinTrick = 0;
     Unknown880 = 0;
-    if (Unknown57B0.Unknown08 < 0.5f) {
-        input->Sit.Unknown8 = static_cast<int>(-calcTurn(Unknown360) * 31.0f);
-        Unknown878 = 26;
+    if (AirPredictor.Unknown08 < 0.5f) {
+        input->Sit.Unknown8 = static_cast<int>(-calcTurn(IntersectPos) * 31.0f);
+        mGrabID = 26;
     }
 }
 #endif
@@ -249,7 +249,7 @@ void cComputer::getRailslideCmd(tComputerInput* input)
     int passed;
     int left;
     int right;
-    if (checkForJumpEvent(&Unknown868, &passed, &left, &right) && passed) {
+    if (checkForJumpEvent(&mDesiredSpeed, &passed, &left, &right) && passed) {
         input->Air.Unknown1 = 1;
         setupPrewindState(left, right);
         return;
@@ -260,10 +260,10 @@ void cComputer::getRailslideCmd(tComputerInput* input)
         input->Air.Unknown5 = static_cast<int>(turn * 31.0f);
     } else if (rollSkill(Unknown464->Unknown0E[15])) {
         input->Air.Unknown3 = 1;
-        if (Unknown888 == 0.0f) {
-            Unknown888 = turn;
+        if (mSpinAxis == 0.0f) {
+            mSpinAxis = turn;
         }
-        float away = Unknown888 < 0.0f ? 1.0f : -1.0f;
+        float away = mSpinAxis < 0.0f ? 1.0f : -1.0f;
         input->Air.Unknown5 = static_cast<int>(away * 31.0f);
     }
 }
@@ -274,57 +274,57 @@ INCLUDE_ASM("ai/computer", getSpinCmd__9cComputerP14tComputerInput);
 // Holds the spin and flip until there is only time left to land them, picks the trick, and steers when neither is on.
 void cComputer::getSpinCmd(tComputerInput* input)
 {
-    float time = Unknown57B0.Unknown08;
-    if (Unknown87C) {
-        if (Unknown88C != 0.0f) {
-            int angle = static_cast<int>(Unknown1D4 * 57.295776f);
+    float time = AirPredictor.Unknown08;
+    if (mIsSpinTrick) {
+        if (mFlipAxis != 0.0f) {
+            int angle = static_cast<int>(FlipAngle * 57.295776f);
             if (angle < 0) {
                 angle = -angle;
             }
             angle %= 360;
             if (angle < 5 || angle > 340) {
                 if (time < 6.2831855f / __builtin_fabsf(Unknown5AE0->Unknown770)) {
-                    Unknown88C = 0.0f;
+                    mFlipAxis = 0.0f;
                 }
             }
         }
-        if (Unknown888 != 0.0f) {
+        if (mSpinAxis != 0.0f) {
             int half = Unknown420 == 2 ? 360 : 180;
-            int angle = static_cast<int>(Unknown1D0 * 57.295776f);
+            int angle = static_cast<int>(SpinAngle * 57.295776f);
             if (angle < 0) {
                 angle = -angle;
             }
             angle %= half;
             if (angle > half - 20 || angle < 5) {
                 if (time < half * 0.017453292f / EA::Math::fAbs(Unknown5AE0->Unknown76C)) {
-                    Unknown888 = 0.0f;
+                    mSpinAxis = 0.0f;
                 }
             }
         }
     }
-    if (Unknown878 == 26) {
-        if (Unknown884) {
+    if (mGrabID == 26) {
+        if (mIsNaturalAir) {
             float limit = 0.8f / (Unknown464->Unknown0E[6] * 0.8057834f * 0.003921569f + 0.78212035f);
-            if (Unknown57B0.Unknown4C > limit && time > limit) {
-                Unknown878 = chooseRandomGrab();
-                Unknown884 = 0;
+            if (AirPredictor.Unknown4C > limit && time > limit) {
+                mGrabID = chooseRandomGrab();
+                mIsNaturalAir = 0;
             }
         }
     } else if (Unknown880) {
         if (time < 0.3f) {
-            Unknown878 = 26;
+            mGrabID = 26;
         }
     } else {
         if (time < 0.8f / (Unknown464->Unknown0E[6] * 0.8057834f * 0.003921569f + 0.78212035f)) {
-            Unknown878 = 26;
+            mGrabID = 26;
         }
     }
-    input->Spin.Unknown12 = direction(Unknown888);
-    input->Spin.Unknown14 = direction(Unknown88C);
-    input->Spin.Unknown0 = Unknown878;
-    if (Unknown878 == 26 && Unknown888 == 0.0f && Unknown88C == 0.0f) {
-        input->Spin.Unknown20 = direction(-calcTurn(Unknown360));
-        t4Vector vector = Unknown57B0.Unknown30;
+    input->Spin.Unknown12 = direction(mSpinAxis);
+    input->Spin.Unknown14 = direction(mFlipAxis);
+    input->Spin.Unknown0 = mGrabID;
+    if (mGrabID == 26 && mSpinAxis == 0.0f && mFlipAxis == 0.0f) {
+        input->Spin.Unknown20 = direction(-calcTurn(IntersectPos));
+        t4Vector vector = AirPredictor.Unknown30;
         input->Spin.Unknown22 = direction(-calcTilt(vector));
     }
 }
@@ -336,7 +336,7 @@ int cComputer::checkForRail()
 {
     tPathEventNode** events;
     int mask = 0;
-    int count = Unknown57A4->getEventsInRange(Unknown340, Unknown344 + 0.0f,
+    int count = AIPath->getEventsInRange(Unknown340, PathParam + 0.0f,
                                                      &events, &mask, 0);
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == 27) {
@@ -353,14 +353,14 @@ bool cComputer::checkForJumpEvent(float* angle, int* passed, int* left, int* rig
 {
     tPathEventNode** events;
     int mask = 0;
-    int count = Unknown57A4->getEventsInRange(Unknown340, Unknown344 + 300.0f, &events, &mask, 0);
+    int count = AIPath->getEventsInRange(Unknown340, PathParam + 300.0f, &events, &mask, 0);
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == 25) {
             int arg = events[i]->Arg;
             *angle = (arg >> 2) * 27.777777f;
             *left = (arg >> 1) & 1;
             *right = arg & 1;
-            *passed = events[i]->ParamStart <= Unknown344;
+            *passed = events[i]->ParamStart <= PathParam;
             return true;
         }
     }
@@ -374,11 +374,11 @@ bool cComputer::checkForSpeedZone(float* angle, int* passed)
 {
     tPathEventNode** events;
     int mask = 0;
-    int count = Unknown57A4->getEventsInRange(Unknown340, Unknown344 + 600.0f, &events, &mask, 0);
+    int count = AIPath->getEventsInRange(Unknown340, PathParam + 600.0f, &events, &mask, 0);
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == 26) {
             *angle = events[i]->Arg * 27.777777f;
-            *passed = Unknown344 >= events[i]->ParamStart;
+            *passed = PathParam >= events[i]->ParamStart;
             return true;
         }
     }
@@ -399,8 +399,8 @@ bool cComputer::checkForPunching(int* value)
         return false;
     }
     for (int i = 0; i < game->Unknown1C->Unknown88; i++) {
-        if (i != Unknown460 && Slots[i].Unknown00 < 200.0f) {
-            float angle = minradian(Unknown1B0 - Slots[i].Unknown04);
+        if (i != Unknown460 && Slots[i].XYDist < 200.0f) {
+            float angle = minradian(Unknown1B0 - Slots[i].Theta);
             float size = __builtin_fabsf(angle);
             if (size > 0.5235988f && size < 2.6179938f) {
                 bool busy = false;
@@ -433,19 +433,19 @@ INCLUDE_ASM("ai/computer", checkForTargets__9cComputerPi);
 // Keeps or picks the rider to go for: the nearest one, with those behind counted as further away.
 bool cComputer::checkForTargets(int* value)
 {
-    if (Unknown890 >= 0) {
-        if (Slots[Unknown890].Unknown00 > 1050.0f || Unknown348 > 600.0f) {
-            Unknown890 = -1;
+    if (mTargetID >= 0) {
+        if (Slots[mTargetID].XYDist > 1050.0f || PathDistXY > 600.0f) {
+            mTargetID = -1;
         }
     }
-    if (Unknown890 < 0 && Unknown348 < 540.0f && cAppMan::TheAppMan->Unknown730->Unknown1C->Tick % 12 == 0) {
+    if (mTargetID < 0 && PathDistXY < 540.0f && cAppMan::TheAppMan->Unknown730->Unknown1C->Tick % 12 == 0) {
         float best = 1e10f;
         for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88; i++) {
             if (i != Unknown460) {
-                float distance = Slots[i].Unknown00;
+                float distance = Slots[i].XYDist;
                 if (!(distance > 700.0f)) {
                     int hit = checkForAttack(i);
-                    float ahead = fCos(minradian(Slots[i].Unknown04 - Unknown1B0));
+                    float ahead = fCos(minradian(Slots[i].Theta - Unknown1B0));
                     if (hit) {
                         distance *= __builtin_fabsf(ahead) + 1.0f;
                     } else {
@@ -454,13 +454,13 @@ bool cComputer::checkForTargets(int* value)
                     if (distance <= best) {
                         *value = hit;
                         best = distance;
-                        Unknown890 = i;
+                        mTargetID = i;
                     }
                 }
             }
         }
     }
-    return Unknown890 >= 0;
+    return mTargetID >= 0;
 }
 #endif
 
@@ -497,7 +497,7 @@ int cComputer::isFarBehind()
     int index = Unknown100;
     if (index >= 0) {
         tAIUnknownSlot* slot = &Slots[index];
-        if (slot->Unknown00 * fCos(slot->Unknown04 - Unknown370 + 3.1415927f) < Unknown104) {
+        if (slot->XYDist * fCos(slot->Theta - PathHeading + 3.1415927f) < Unknown104) {
             return 1;
         }
     }
@@ -512,7 +512,7 @@ int cComputer::isFarAhead()
     int index = Unknown100;
     if (index >= 0) {
         tAIUnknownSlot* slot = &Slots[index];
-        if (slot->Unknown00 * fCos(slot->Unknown04 - Unknown370 + 3.1415927f) > Unknown108) {
+        if (slot->XYDist * fCos(slot->Theta - PathHeading + 3.1415927f) > Unknown108) {
             return 1;
         }
     }
@@ -525,39 +525,39 @@ INCLUDE_ASM("ai/computer", checkForReset__9cComputer);
 // Whether the rider has been stuck, or going the wrong way, for long enough to be put back on the course.
 bool cComputer::checkForReset()
 {
-    float angle = minradian(Unknown370 - Unknown1B0);
-    if (Unknown890 < 0 && EA::Math::fAbs(angle) > 1.0471976f) {
-        Unknown898++;
+    float angle = minradian(PathHeading - Unknown1B0);
+    if (mTargetID < 0 && EA::Math::fAbs(angle) > 1.0471976f) {
+        mBadHeadingTime++;
     } else {
-        Unknown898 = 0;
+        mBadHeadingTime = 0;
     }
-    bool wrong = Unknown898 > 60;
+    bool wrong = mBadHeadingTime > 60;
     if (Unknown424 == MS_Wipeout) {
         wrong = false;
-        Unknown894++;
-    } else if (Unknown424 == MS_Railslide && Unknown898 > 0) {
+        mWanderTime++;
+    } else if (Unknown424 == MS_Railslide && mBadHeadingTime > 0) {
         return true;
     } else if (D_0032DE8C == 0) {
-        if (Unknown348 < 1500.0f) {
-            Unknown894 = 0;
+        if (PathDistXY < 1500.0f) {
+            mWanderTime = 0;
         } else {
-            Unknown894++;
+            mWanderTime++;
         }
-    } else if (Unknown424 == MS_Air || Unknown424 == MS_WipeoutRecover || Unknown348 < 1000.0f) {
+    } else if (Unknown424 == MS_Air || Unknown424 == MS_WipeoutRecover || PathDistXY < 1000.0f) {
         wrong = false;
-        Unknown894 = 0;
-        if (Unknown424 == MS_Air && Unknown57B0.Unknown4C > 30.0f) {
+        mWanderTime = 0;
+        if (Unknown424 == MS_Air && AirPredictor.Unknown4C > 30.0f) {
             return true;
         }
     } else {
-        Unknown894++;
+        mWanderTime++;
     }
     bool stuck = false;
     if (wrong) {
         stuck = true;
     } else {
-        float time = Unknown894;
-        if ((Unknown86C == 1.0f ? time : time * (Unknown86C / 31.410845f)) > 222.0f) {
+        float time = mWanderTime;
+        if ((mAccuracy == 1.0f ? time : time * (mAccuracy / 31.410845f)) > 222.0f) {
             stuck = true;
         }
     }
@@ -567,7 +567,7 @@ bool cComputer::checkForReset()
         stuck = (stuck || isFarBehind()) && !isFarAhead();
         break;
     default:
-        stuck = stuck && Unknown890 < 0;
+        stuck = stuck && mTargetID < 0;
         break;
     }
     return stuck;
@@ -580,26 +580,26 @@ INCLUDE_ASM("ai/computer", setupPrewindState__9cComputerii);
 void cComputer::setupPrewindState(int left, int right)
 {
     int spin = 0;
-    Unknown878 = 26;
+    mGrabID = 26;
     if (left || right) {
         spin = rollSkill(Unknown464->Unknown0E[15]);
     }
-    Unknown87C = spin;
-    Unknown880 = (func_0023D4D8() % 100) * (Unknown86C == 1.0f ? 0.0f : 1.0f - Unknown86C / 14.454015f) > 20.0f;
-    Unknown884 = 0;
+    mIsSpinTrick = spin;
+    Unknown880 = (func_0023D4D8() % 100) * (mAccuracy == 1.0f ? 0.0f : 1.0f - mAccuracy / 14.454015f) > 20.0f;
+    mIsNaturalAir = 0;
     if (rollSkill(Unknown464->Unknown0E[15])) {
-        Unknown878 = chooseRandomGrab();
+        mGrabID = chooseRandomGrab();
     } else {
-        Unknown878 = 26;
+        mGrabID = 26;
     }
-    if (Unknown87C) {
-        Unknown888 = left ? 1.0f : 0.0f;
-        Unknown88C = right ? 1.0f : 0.0f;
+    if (mIsSpinTrick) {
+        mSpinAxis = left ? 1.0f : 0.0f;
+        mFlipAxis = right ? 1.0f : 0.0f;
         if (func_0023D4D8() & 1) {
-            Unknown888 = -Unknown888;
+            mSpinAxis = -mSpinAxis;
         }
         if (func_0023D4D8() & 1) {
-            Unknown88C = -Unknown88C;
+            mFlipAxis = -mFlipAxis;
         }
     }
 }
@@ -610,12 +610,12 @@ INCLUDE_ASM("ai/computer", setupCrouch__9cComputerP14tComputerInput);
 void cComputer::setupCrouch(tComputerInput* input)
 {
     float scale;
-    if (Unknown86C == 1.0f) {
+    if (mAccuracy == 1.0f) {
         scale = 1.0f;
     } else {
-        scale = Unknown86C / 2.211699f;
+        scale = mAccuracy / 2.211699f;
     }
-    if (~static_cast<t4Vector&>(Unknown150) < 833.3333f) {
+    if (~static_cast<t4Vector&>(Velocity) < 833.3333f) {
         scale = 1.0f;
     }
     input->Air.Unknown11 = static_cast<int>(scale * 31.0f);
@@ -627,12 +627,12 @@ INCLUDE_ASM("ai/computer", setupRecklessCrouch__9cComputerP14tComputerInput);
 void cComputer::setupRecklessCrouch(tComputerInput* input)
 {
     float scale;
-    if (Unknown86C == 1.0f) {
+    if (mAccuracy == 1.0f) {
         scale = 1.0f;
     } else {
-        scale = Unknown86C / 2.211699f;
+        scale = mAccuracy / 2.211699f;
     }
-    if (~static_cast<t4Vector&>(Unknown150) < 833.3333f) {
+    if (~static_cast<t4Vector&>(Velocity) < 833.3333f) {
         scale = 1.0f;
     }
     input->Air.Unknown11 = static_cast<int>(scale * 31.0f);
@@ -650,7 +650,7 @@ float cComputer::setupWarp()
         return 1.0f;
     }
     tAIUnknownSlot* slot = &Slots[index];
-    float ahead = -slot->Unknown00 * fCos(slot->Unknown04 - Unknown370);
+    float ahead = -slot->XYDist * fCos(slot->Theta - PathHeading);
     float speed;
     if (ahead < Unknown104) {
         speed = ((ahead - Unknown104) / Unknown104 + 1.0f) * 1.1359849f;
@@ -672,11 +672,11 @@ void cComputer::updateSkill()
     if (game->Unknown1C->Tick % 60 == 0) {
         int index = Unknown100;
         if (index < 0) {
-            Unknown86C = Unknown870;
+            mAccuracy = BaseAccuracy;
         } else if (game->getRider(index)->Unknown110 < Unknown110) {
-            Unknown86C = Unknown870;
+            mAccuracy = BaseAccuracy;
         } else {
-            Unknown86C = Unknown874;
+            mAccuracy = Unknown874;
         }
     }
 }
@@ -693,13 +693,13 @@ void cComputer::func_0013A2B0()
         unsigned int heat = static_cast<unsigned int>(roster->Unknown330) >> 16;
         if (round == 0) {
             Unknown874 = 0.40481392f;
-            Unknown870 = 0.75485283f;
+            BaseAccuracy = 0.75485283f;
         } else if (round == 1) {
             Unknown874 = 0.7084023f;
-            Unknown870 = 0.9092155f;
+            BaseAccuracy = 0.9092155f;
         } else {
             Unknown874 = 0.95130837f;
-            Unknown870 = 1.0f;
+            BaseAccuracy = 1.0f;
         }
         float scale = 1.0f;
         // Retail has all eight cases, with the same value: its jump table has eight equal entries, and with the labels
@@ -731,27 +731,27 @@ void cComputer::func_0013A2B0()
             break;
         }
         Unknown874 *= scale;
-        Unknown870 *= scale;
+        BaseAccuracy *= scale;
     } else if (roster->Unknown320 == 2) {
         if (roster->Unknown338 == 0) {
             Unknown874 = 0.27413622f;
-            Unknown870 = 0.6069216f;
+            BaseAccuracy = 0.6069216f;
         } else if (roster->Unknown338 == 1) {
             Unknown874 = 0.65664715f;
-            Unknown870 = 0.87232536f;
+            BaseAccuracy = 0.87232536f;
         } else {
             Unknown874 = 0.94908917f;
-            Unknown870 = 1.0f;
+            BaseAccuracy = 1.0f;
         }
     } else {
         Unknown874 = 0.50875026f;
-        Unknown870 = 1.0f;
+        BaseAccuracy = 1.0f;
     }
     if (Unknown874 > 1.0f) {
         Unknown874 = 1.0f;
     }
-    if (Unknown870 > 1.0f) {
-        Unknown870 = 1.0f;
+    if (BaseAccuracy > 1.0f) {
+        BaseAccuracy = 1.0f;
     }
 }
 #endif

@@ -309,7 +309,7 @@ public:
     /* 0x164 */ bool mCheckAllowed;
     /* 0x168 */ sdevice mDevices[2];
     /* 0x218 */ int Unknown218;
-    /* 0x21C */ int Unknown21C;
+    /* 0x21C */ int mSelectedDevice;
     /* 0x220 */ int mCurrCheckDevice;
     /* 0x224 */ cMemCard* mpMemCard;
     /* 0x228 */ char Unknown228[0x128];

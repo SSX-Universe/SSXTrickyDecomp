@@ -685,7 +685,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         cOverlayMan* overlays = cAppMan::TheAppMan->Unknown730->Unknown38;
         overlays->hideOverlay(1, -1);
         overlays->showOverlay(9, -1);
-        reinterpret_cast<cReplayOverlay*>(overlays->getReplayOverlay())->Unknown440 = 1;
+        reinterpret_cast<cReplayOverlay*>(overlays->getReplayOverlay())->NextOverlay = 1;
         reinterpret_cast<cReplayOverlay*>(overlays->getReplayOverlay())->setState(1);
         cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->stopScript(1);
         Unknown04 = kEndRaceStep10;

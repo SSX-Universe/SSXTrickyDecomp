@@ -20,9 +20,11 @@ struct tDeci2Header {
 // The link's state, shared with DeciHandler, which Sony's Deci2 code calls while the driver runs. A member is volatile when
 // both sides use it.
 struct tDeci2State {
-    /* 0x00 */ int Unknown00; // the socket
+    // Descriptive name: The socket that sceDeci2 calls take.
+    /* 0x00 */ int Socket; // the socket
     /* 0x04 */ volatile int Unknown04; // bytes left to send: the driver sets it, the handler counts it down
-    /* 0x08 */ int Unknown08; // bytes received so far (only the handler uses it)
+    // Descriptive name: The bytes received so far.
+    /* 0x08 */ int BytesReceived; // bytes received so far (only the handler uses it)
     /* 0x0C */ char* Unknown0C; // what to send next
     /* 0x10 */ char* Unknown10; // where a whole packet is put
     /* 0x14 */ volatile int Unknown14; // size of the packet that is waiting, or 0: the handler sets it, the driver clears it
@@ -61,8 +63,8 @@ void CDeci2CopydataCommDriver::unknownSlot1()
     gDeci2State.Unknown0C = uncached(gDeci2SendBuffer);
     gDeci2State.Unknown10 = uncached(gDeci2PacketBuffer);
     gDeci2State.Unknown14 = 0;
-    gDeci2State.Unknown00 = ps2sdk__sceDeci2Open(0xE001, &gDeci2State, CDeci2CopyDataDriver__DeciHandler);
-    if (gDeci2State.Unknown00 >= 0) {
+    gDeci2State.Socket = ps2sdk__sceDeci2Open(0xE001, &gDeci2State, CDeci2CopyDataDriver__DeciHandler);
+    if (gDeci2State.Socket >= 0) {
         D_00403800 = this;
         SYNCTASK_add(func_002B7848, 0, 0);
     }
@@ -82,7 +84,7 @@ bool CDeci2CopydataCommDriver::unknownSlot2(const void* data, int size)
     int total = size + sizeof(tDeci2Header);
     gDeci2State.Unknown04 = total;
     fillHeader(reinterpret_cast<tDeci2Header*>(packet), static_cast<unsigned short>(gDeci2State.Unknown04), 0xE001, 'E', 'H', 0);
-    if (sceDeci2ReqSend(gDeci2State.Unknown00, 'H') < 0) {
+    if (sceDeci2ReqSend(gDeci2State.Socket, 'H') < 0) {
         return false;
     }
     while (!gDeci2State.Unknown20) {
@@ -107,7 +109,7 @@ void CDeci2CopydataCommDriver::unknownSlot5(int value)
     gDeci2State.Unknown04 = sizeof(tDeci2Header) + sizeof(int);
     fillHeader(reinterpret_cast<tDeci2Header*>(packet), static_cast<unsigned short>(gDeci2State.Unknown04), 0xE001, 'E', 'H', 1);
     *reinterpret_cast<int*>(packet + sizeof(tDeci2Header)) = value;
-    if (sceDeci2ReqSend(gDeci2State.Unknown00, 'H') < 0) {
+    if (sceDeci2ReqSend(gDeci2State.Socket, 'H') < 0) {
         return;
     }
     while (!gDeci2State.Unknown20) {
@@ -189,16 +191,16 @@ void CDeci2CopyDataDriver__DeciHandler(int event, int parameter, void* context)
     int count;
     switch (event) {
     case 1: // data has arrived
-        if (state->Unknown08 + parameter > sizeof(gDeci2ReceiveBuffer)) {
+        if (state->BytesReceived + parameter > sizeof(gDeci2ReceiveBuffer)) {
             state->Unknown1C = -100;
             break;
         }
-        count = sceDeci2ExRecv(state->Unknown00, gDeci2ReceiveBuffer + state->Unknown08, parameter);
+        count = sceDeci2ExRecv(state->Socket, gDeci2ReceiveBuffer + state->BytesReceived, parameter);
         if (count < 0) {
             state->Unknown1C = count;
             break;
         }
-        state->Unknown08 += count;
+        state->BytesReceived += count;
         break;
     case 2: { // the packet is complete
         tDeci2Header* header = reinterpret_cast<tDeci2Header*>(uncached(gDeci2ReceiveBuffer));
@@ -206,11 +208,11 @@ void CDeci2CopyDataDriver__DeciHandler(int event, int parameter, void* context)
         memcpy(state->Unknown10, uncached(gDeci2ReceiveBuffer + sizeof(tDeci2Header)), size);
         state->Unknown14 = size;
         state->Unknown18 = header->Unknown08;
-        state->Unknown08 = 0;
+        state->BytesReceived = 0;
         break;
     }
     case 3: // ready to send
-        count = sceDeci2ExSend(state->Unknown00, state->Unknown0C, state->Unknown04);
+        count = sceDeci2ExSend(state->Socket, state->Unknown0C, state->Unknown04);
         if (count < 0) {
             state->Unknown1C = count;
             break;

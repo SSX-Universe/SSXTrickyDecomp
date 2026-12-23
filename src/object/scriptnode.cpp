@@ -270,7 +270,7 @@ int cScriptNode::runCommand()
             break;
         case 0:
             if (Rider) {
-                float speed = ~static_cast<t4Vector&>(reinterpret_cast<cBoarder*>(Rider)->Unknown150);
+                float speed = ~static_cast<t4Vector&>(reinterpret_cast<cBoarder*>(Rider)->Velocity);
                 if (command->Args[1].Integer == 0) {
                     if (speed > command->Args[2].Real) {
                         return -1;

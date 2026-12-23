@@ -22,8 +22,8 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
     if (Unknown46C0.getCurrentAnimCategory(0) == 0xE) {
         cBoarder* rider = this;
         rider->Unknown208.set(1.0f);
-        rider->Unknown1FC.clear();
-        rider->Unknown214.clear();
+        rider->Brake.clear();
+        rider->Lean.clear();
         rider->Unknown268.clear();
         rider->Unknown46C0.play(0x1FF, 0, 5);
         setControlState(0xC);
@@ -35,8 +35,8 @@ void cAirMotion::playLandAnim(float turn, float lean, float fall)
             animation->Unknown020 = minradian(direction);
             rotateOrientation(Unknown1A0, 3.1415927f);
             Unknown46C0.changeHeadingOffset(-3.1415927f);
-            Unknown320 = -Unknown320;
-            Unknown330 = -Unknown330;
+            SlipDir = -SlipDir;
+            DigDir = -DigDir;
             if (Unknown1B4 != Unknown464->Unknown40) {
                 Unknown46C0.play(0x240, 0, 5);
             } else {

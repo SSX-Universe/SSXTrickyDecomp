@@ -83,9 +83,12 @@ public:
     // Descriptive name: Builds the boarder from the loaded files of a slot.
     void finishLoad(int index); // uses what was loaded
 
-    /* 0x08 */ cAsyncBigFile* Unknown08; // the character's files
-    /* 0x0C */ cAsyncBigFile* Unknown0C; // where the third of them comes from, or 0
-    /* 0x10 */ cAsyncBigFile* Unknown10; // the board's files
+    // Descriptive name: The archive of the character's files.
+    /* 0x08 */ cAsyncBigFile* CharacterArchive; // the character's files
+    // Descriptive name: The archive the third character file comes from, or 0.
+    /* 0x0C */ cAsyncBigFile* BodyArchive; // where the third of them comes from, or 0
+    // Descriptive name: The archive of the board's files.
+    /* 0x10 */ cAsyncBigFile* BoardArchive; // the board's files
     /* 0x14 */ tBdrLoadSlot Slots[12];
 };
 

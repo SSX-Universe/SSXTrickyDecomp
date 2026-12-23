@@ -26,23 +26,32 @@ public:
     }
     virtual ~cFE3DWEntry();
     virtual void destroyListNode();
-    virtual void unknownSlot3(int value);
-    virtual void unknownSlot4(int value);
+    // Descriptive name: Stores the active flag that isActive returns; groups pass it on.
+    virtual void setActive(int value);
+    // Descriptive name: Stores the visible flag that isVisible returns.
+    virtual void setVisible(int value);
     virtual void unknownSlot9(const tVec4F& value);
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
+    virtual void renderText();
+    virtual void update();
     virtual void unknownSlot13(const t4Vector& value);
-    virtual int unknownSlot22();
-    virtual int unknownSlot28(const tFE3DUnknown74* message);
-    virtual void unknownSlot29(int value);
-    virtual void unknownSlot31(int value);
-    virtual void unknownSlot32(const tVec4F& value);
-    virtual void unknownSlot33(const tVec4F& value);
-    virtual void unknownSlot34(const tVec4F& value);
-    virtual void unknownSlot35(const tVec4F& value);
-    virtual void unknownSlot36(t4Vector* min, t4Vector* max);
+    // Descriptive name: Whether this is an entry with a widget; 1 from cFE3DWEntry down.
+    virtual int isEntry();
+    virtual int onInput(const tFE3DUnknown74* message);
+    // Descriptive name: Stores the focus flag and updates the colour.
+    virtual void setFocus(int value);
+    // Descriptive name: Stores the enabled flag and updates the colour.
+    virtual void setEnabled(int value);
+    // Descriptive name: Sets the colour used while the widget is focused and enabled.
+    virtual void setFocusedColour(const tVec4F& value);
+    // Descriptive name: Sets the colour used while the widget is enabled without the focus.
+    virtual void setUnfocusedColour(const tVec4F& value);
+    // Descriptive name: Sets the colour used while the widget is disabled without the focus.
+    virtual void setDisabledColour(const tVec4F& value);
+    // Descriptive name: Sets the colour used while the widget is disabled and focused.
+    virtual void setDisabledFocusedColour(const tVec4F& value);
+    virtual void getExtent(t4Vector* min, t4Vector* max);
     virtual void unknownSlot37(t4Vector* out);
-    virtual void unknownSlot39();
+    virtual void format();
 
     // Set up an entry with an icon and a line of text: the icon on the left (AE098) or on the right (AE230).
     void func_002AE098(int icon, int text);

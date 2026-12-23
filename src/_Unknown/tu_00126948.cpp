@@ -17,15 +17,15 @@ void cBoarder::setupLean(float value)
             fullSpeed = 1134.9739f;
         }
     }
-    float speedScale = ~Unknown150 / fullSpeed;
+    float speedScale = ~Velocity / fullSpeed;
     if (speedScale < 1.0f) {
         value *= speedScale;
     }
-    float rate = bracket(0.1f, EA::Math::fAbs(value - Unknown214.X) * 7.0173593f, 8.0183487f);
-    if (Unknown290 == 3 || Unknown290 == 4) {
+    float rate = bracket(0.1f, EA::Math::fAbs(value - Lean.X) * 7.0173593f, 8.0183487f);
+    if (SurfaceType == 3 || SurfaceType == 4) {
         rate *= 0.59997261f;
     }
-    Unknown214.RateSlide(value, rate);
+    Lean.RateSlide(value, rate);
 }
 #endif
 
@@ -34,7 +34,7 @@ INCLUDE_ASM("_Unknown/tu_00126948", setupRailBalance__8cBoarderf);
 // Like SSX 3's cRider::setupRailBalance.
 void cBoarder::setupRailBalance(float value)
 {
-    Unknown214.RateSlide(value, bracket(0.1f, EA::Math::fAbs(value - Unknown214.X) * 7.0173593f, 8.0183487f));
+    Lean.RateSlide(value, bracket(0.1f, EA::Math::fAbs(value - Lean.X) * 7.0173593f, 8.0183487f));
 }
 #endif
 
@@ -43,8 +43,8 @@ INCLUDE_ASM("_Unknown/tu_00126948", setupCrouchBrake__8cBoarderff);
 // SSX 3's cRider::setupCrouchBrake: one of the two must be back at zero before the other moves.
 void cBoarder::setupCrouchBrake(float first, float second)
 {
-    if (first > 0.0f && Unknown1FC.X != 0.0f) {
-        Unknown1FC.RateSlide(0.0f, 5.0353317f);
+    if (first > 0.0f && Brake.X != 0.0f) {
+        Brake.RateSlide(0.0f, 5.0353317f);
     } else if (second != 0.0f && Unknown208.X > 0.0f) {
         Unknown208.RateSlide(0.0f, 5.0024881f);
     } else {
@@ -58,7 +58,7 @@ INCLUDE_ASM("_Unknown/tu_00126948", moveCrouch__8cBoarderf);
 #ifdef SKIP_ASM
 void cBoarder::moveCrouch(float value)
 {
-    if (value > 0.0f && Unknown1FC.X != 0.0f) {
+    if (value > 0.0f && Brake.X != 0.0f) {
         value = 0.0f;
     }
     float distance = EA::Math::fAbs(value - Unknown208.X);
@@ -75,24 +75,24 @@ void cBoarder::moveBrake(float value)
         value = bracket(-1.0f, value, 1.0f);
     }
     float target = value;
-    float lean = Unknown214.X;
-    float leanTarget = Unknown214.Z;
+    float lean = Lean.X;
+    float leanTarget = Lean.Z;
     if (target != 0.0f && Unknown208.X > 0.0f) {
         target = 0.0f;
     }
     if ((leanTarget < 0.0f && target > 0.0f) || (leanTarget > 0.0f && target < 0.0f)) {
         target = -value;
         if ((lean > 0.0f && leanTarget < 0.0f) || (lean < 0.0f && leanTarget > 0.0f)) {
-            leanTarget = EA::Math::fAbs(Unknown214.Y * Unknown1FC.X / lean);
-            Unknown1FC.RateSlide(target, leanTarget);
+            leanTarget = EA::Math::fAbs(Lean.Y * Brake.X / lean);
+            Brake.RateSlide(target, leanTarget);
         }
     }
-    float distance = EA::Math::fAbs(target - Unknown1FC.X);
+    float distance = EA::Math::fAbs(target - Brake.X);
     float rate = distance < 0.1f ? 0.1f : distance;
     if (target == 0.0f) {
         rate = 1.1f - rate;
     }
-    Unknown1FC.RateSlide(target, rate * 5.0353317f);
+    Brake.RateSlide(target, rate * 5.0353317f);
 }
 #endif
 

@@ -41,22 +41,35 @@ public:
     SHAPE* AllocStreamShape(int width, int height, int format);
 
     /* 0x000 */ char Path[0x80];
-    /* 0x080 */ int Unknown80; // the stream handle
-    /* 0x084 */ int Unknown84; // the stream request
-    /* 0x088 */ void* Unknown88; // the stream's buffer
-    /* 0x08C */ int Unknown8C; // the texture id
-    /* 0x090 */ int Unknown90; // 1 when a new frame waits for its upload
-    /* 0x094 */ SHAPE* Unknown94; // the current frame
-    /* 0x098 */ int Unknown98; // size of its pixels
+    // Descriptive name: The stream from STREAM_create.
+    /* 0x080 */ int Stream; // the stream handle
+    // Descriptive name: The request STREAM_queuefile gives.
+    /* 0x084 */ int StreamRequest; // the stream request
+    // Descriptive name: The buffer given to STREAM_create.
+    /* 0x088 */ void* StreamBuffer; // the stream's buffer
+    // Descriptive name: The texture the frames are uploaded to.
+    /* 0x08C */ int TextureID; // the texture id
+    // Descriptive name: Set when a new frame waits for its upload.
+    /* 0x090 */ int FrameReady; // 1 when a new frame waits for its upload
+    // Descriptive name: The shape that holds the current frame.
+    /* 0x094 */ SHAPE* FrameShape; // the current frame
+    // Descriptive name: The size of the frame's pixels in bytes.
+    /* 0x098 */ int FrameSize; // size of its pixels
     /* 0x09C */ int Width;
     /* 0x0A0 */ int Height;
     /* 0x0A4 */ tVideoStreamMaterialBlock UnknownA4;
-    /* 0x100 */ int Unknown100; // Unknown104 at the last new frame
-    /* 0x104 */ int Unknown104; // updates since the file was opened
-    /* 0x108 */ int Unknown108; // frames per second
-    /* 0x10C */ int Unknown10C; // starts over at the end of the file
-    /* 0x110 */ int Unknown110; // the movie is over
-    /* 0x114 */ int Unknown114; // a file is open
+    // Descriptive name: The update count at the last new frame.
+    /* 0x100 */ int LastFrameTick; // Unknown104 at the last new frame
+    // Descriptive name: The updates since the file was opened.
+    /* 0x104 */ int UpdateTicks; // updates since the file was opened
+    // Descriptive name: The frames per second.
+    /* 0x108 */ int FramesPerSecond; // frames per second
+    // Descriptive name: Whether the film starts over at its end.
+    /* 0x10C */ int Loop; // starts over at the end of the file
+    // Descriptive name: Set once the film is over.
+    /* 0x110 */ int Ended; // the movie is over
+    // Descriptive name: Set while a file is open.
+    /* 0x114 */ int FileOpen; // a file is open
 };
 
 // The movie manager (retail's RTTI name). Size 0x28.

@@ -86,30 +86,44 @@ class cFE3DThing : public cListNode {
 public:
     cFE3DThing();
     virtual ~cFE3DThing();
-    virtual void unknownSlot3(int value);
-    virtual void unknownSlot4(int value);
-    virtual void unknownSlot5();
-    virtual void unknownSlot6();
-    virtual void unknownSlot7();
-    virtual void unknownSlot8();
+    // Descriptive name: Stores the active flag that isActive returns; groups pass it on.
+    virtual void setActive(int value);
+    // Descriptive name: Stores the visible flag that isVisible returns.
+    virtual void setVisible(int value);
+    virtual void setActiveDefaultStartData();
+    virtual void skipActivity();
+    virtual void resetActivity();
+    virtual void updateActivity();
     virtual void unknownSlot9(const tVec4F& value);
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
+    virtual void render(int value);
+    virtual void renderText();
+    virtual void update();
     virtual void unknownSlot13(const t4Vector& value);
     virtual int unknownSlot14();
-    virtual int unknownSlot15();
-    virtual int unknownSlot16();
-    virtual int unknownSlot17();
-    virtual int unknownSlot18();
-    virtual int unknownSlot19();
-    virtual int unknownSlot20();
-    virtual int unknownSlot21();
-    virtual int unknownSlot22();
-    virtual int unknownSlot23();
-    virtual int unknownSlot24();
-    virtual int unknownSlot25();
-    virtual int unknownSlot26();
+    // Descriptive name: Whether this is a widget; 1 from cFE3DWidget down.
+    virtual int isWidget();
+    // Descriptive name: Whether this is a dialog; only cFE3DDialog returns 1.
+    virtual int isDialog();
+    // Descriptive name: Whether this is a list; only cFE3DWList returns 1.
+    virtual int isList();
+    // Descriptive name: Whether this is a menu; 1 from cFE3DMenu down.
+    virtual int isMenu();
+    // Descriptive name: Whether this is an icon; 1 from cFE3DIcon down.
+    virtual int isIcon();
+    // Descriptive name: Whether this is a tiled icon; only cFE3DTiledIcon returns 1.
+    virtual int isTiledIcon();
+    // Descriptive name: Whether this is a widget group; 1 from cFE3DWGroup down.
+    virtual int isGroup();
+    // Descriptive name: Whether this is an entry with a widget; 1 from cFE3DWEntry down.
+    virtual int isEntry();
+    // Descriptive name: Whether this is a progress bar; only cFE3DProgressBar returns 1.
+    virtual int isProgressBar();
+    // Descriptive name: Whether this is a text box; only cFE3DWText returns 1.
+    virtual int isText();
+    // Descriptive name: Whether this is a coloured text; only cFE3DWColouredText returns 1.
+    virtual int isColouredText();
+    // Descriptive name: Whether this is the name entry; only cFE3DWNameEntry returns 1.
+    virtual int isNameEntry();
     virtual int unknownSlot27();
 
     void func_002ACBF8(int value) { Unknown74 = value; }
@@ -220,11 +234,11 @@ public:
     cFE3DGroup();
     virtual ~cFE3DGroup();
     virtual void destroyListNode();
-    virtual void unknownSlot6();
-    virtual void unknownSlot7();
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot11();
-    virtual void unknownSlot12();
+    virtual void skipActivity();
+    virtual void resetActivity();
+    virtual void render(int value);
+    virtual void renderText();
+    virtual void update();
     virtual void unknownSlot13(const t4Vector& value);
 
     // Descriptive name: Adds the node to the front of the group's list.

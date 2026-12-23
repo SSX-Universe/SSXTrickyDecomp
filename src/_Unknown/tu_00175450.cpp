@@ -151,8 +151,8 @@ void cBxCamera::startPath(const char* name, float value, int arg)
     Unknown1E8 = path;
     CamPath& current = Unknown1E8;
     current.start(Unknown4E8);
-    current.Unknown1C = value;
-    current.Unknown20 = arg;
+    current.Speed = value;
+    current.EaseMode = arg;
 }
 #endif
 

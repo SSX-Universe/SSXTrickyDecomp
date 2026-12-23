@@ -6,8 +6,8 @@ INCLUDE_ASM("_Unknown/tu_001000B8", gainFocus__18cNaturalAirControli);
 void cNaturalAirControl::gainFocus(int previous)
 {
     cBoarder* rider = this;
-    rider->Unknown1FC.RateSlide(0.0f, 4.0f);
-    cNaturalAirControlState::Unknown08 = rider->Unknown214.X;
+    rider->Brake.RateSlide(0.0f, 4.0f);
+    cNaturalAirControlState::Unknown08 = rider->Lean.X;
 }
 #endif
 
@@ -28,11 +28,11 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
     if (id == 0x224) {
         cBoarder* rider = this;
         rider->Unknown1F0.clear();
-    } else if (Unknown1FC.X == 0.0f && Unknown214.X == 0.0f && Unknown268.X == 0.0f &&
+    } else if (Brake.X == 0.0f && Lean.X == 0.0f && Unknown268.X == 0.0f &&
                Unknown220.X == 0.0f && Unknown22C.X == 0.0f) {
         if (cmd.NaturalAirCmd.getUnknown8() != 0.0f || Unknown208.X < 0.5f || isPressed) {
             Unknown1F0.set(1.0f - Unknown208.X);
-            if (Unknown57B0.Unknown44 > 0.35f) {
+            if (AirPredictor.Unknown44 > 0.35f) {
                 playJumpAnim();
             }
             cSpinControl& spin = *Unknown5AE0;
@@ -42,12 +42,12 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
             setControlState(0x10);
         }
     } else if (isPressed) {
-        Unknown214.RateSlide(0.0f, 4.0f);
+        Lean.RateSlide(0.0f, 4.0f);
         Unknown268.RateSlide(0.0f, 4.0f);
         Unknown220.RateSlide(0.0f, 4.0f);
         Unknown22C.RateSlide(0.0f, 4.0f);
-    } else if (Unknown214.Z == 0.0f) {
-        Unknown214.RateSlide(0.0f, 4.0f);
+    } else if (Lean.Z == 0.0f) {
+        Lean.RateSlide(0.0f, 4.0f);
         Unknown268.RateSlide(0.0f, 4.0f);
         if (Unknown220.X != 0.0f && cmd.NaturalAirCmd.getUnknown14() == 0.0f) {
             Unknown220.RateSlide(0.0f, 4.0f);
@@ -57,13 +57,13 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
         }
     } else {
         setupLean(cmd.NaturalAirCmd.getUnknown8());
-        if (EA::Math::fAbs(cNaturalAirControlState::Unknown08) <= EA::Math::fAbs(Unknown214.X)) {
-            Unknown214.X = cNaturalAirControlState::Unknown08;
+        if (EA::Math::fAbs(cNaturalAirControlState::Unknown08) <= EA::Math::fAbs(Lean.X)) {
+            Lean.X = cNaturalAirControlState::Unknown08;
         } else {
-            Unknown214.RateSlide(0.0f, 4.0f);
+            Lean.RateSlide(0.0f, 4.0f);
         }
         if (id == 0x1FF) {
-            Unknown268.RateSlide(Unknown214.X, 2.0f);
+            Unknown268.RateSlide(Lean.X, 2.0f);
         } else {
             Unknown268.RateSlide(0.0f, 2.0f);
         }
@@ -142,7 +142,7 @@ void cSpinControl::gainFocus(int previous)
     }
     getAirTurn(cSpinControlState::Unknown40, cSpinControlState::Unknown34);
     if (!Unknown1DC || Unknown1A0.Vector.Z > 0.0f) {
-        t4Vector up = !(Unknown57B0.Unknown30 + t4Vector(0.0f, 0.0f, Unknown57B0.Unknown30.Vector.Z * 0.5f, 0.0f));
+        t4Vector up = !(AirPredictor.Unknown30 + t4Vector(0.0f, 0.0f, AirPredictor.Unknown30.Vector.Z * 0.5f, 0.0f));
         float angle = EA::Math::fAbs(cSpinControlState::Unknown34);
         float limit = up.Vector.Z * 2.0943952f;
         if (angle > (limit < 1.3962634f ? 1.3962634f : limit)) {
@@ -150,7 +150,7 @@ void cSpinControl::gainFocus(int previous)
         }
     }
     cBoarder* rider = this;
-    rider->Unknown214.RateSlide(0.0f, 4.0f);
+    rider->Lean.RateSlide(0.0f, 4.0f);
     rider->Unknown268.clear();
     Unknown50 = 0.0f;
     Unknown54 = 0.0f;
@@ -182,7 +182,7 @@ INCLUDE_ASM("_Unknown/tu_001000B8", update__12cSpinControlRC11tControlCmd);
 void cSpinControl::update(const tControlCmd& cmd)
 {
     float time = Unknown12C * (1.0f / 60.0f);
-    float left = Unknown57B0.Unknown08;
+    float left = AirPredictor.Unknown08;
     if (left > 0.0f && cSpinControlState::Unknown34 != 0.0f) {
         float turn = bracket(left * -1.3962634f, cSpinControlState::Unknown34, left * 1.3962634f);
         float share = time / (left < time ? time : left);
@@ -194,10 +194,10 @@ void cSpinControl::update(const tControlCmd& cmd)
         Unknown170 *= tquat(cosine, sine * Unknown40.Vector.X, sine * Unknown40.Vector.Y, sine * Unknown40.Vector.Z);
         updateOrientationImplicit();
     }
-    Unknown1D0 += cSpinControlState::Unknown76C * time;
-    Unknown1D4 += cSpinControlState::Unknown770 * time;
-    Unknown5820.evSpin(static_cast<int>(Unknown464->Unknown40 ? -Unknown1D0 * 57.295776f : Unknown1D0 * 57.295776f));
-    Unknown5820.evFlip(static_cast<int>(Unknown1D4 * 57.295776f));
+    SpinAngle += cSpinControlState::Unknown76C * time;
+    FlipAngle += cSpinControlState::Unknown770 * time;
+    Unknown5820.evSpin(static_cast<int>(Unknown464->Unknown40 ? -SpinAngle * 57.295776f : SpinAngle * 57.295776f));
+    Unknown5820.evFlip(static_cast<int>(FlipAngle * 57.295776f));
 
     float spin = cmd.SpinCmd.getUnknown12();
     float flip = cmd.SpinCmd.getUnknown14();
@@ -249,11 +249,11 @@ void cSpinControl::update(const tControlCmd& cmd)
                 if (id == 0x23D) {
                     turn = -turn;
                 }
-                Unknown1D0 += turn;
+                SpinAngle += turn;
                 Unknown10 -= turn;
             }
         }
-        float angle = Unknown1D0 + Unknown10;
+        float angle = SpinAngle + Unknown10;
         float spinLeft = minradian(angle);
         float off = EA::Math::fAbs(minradian(angle - Unknown274 * 2.0943952f));
         if (off < 0.6981317f) {
@@ -267,8 +267,8 @@ void cSpinControl::update(const tControlCmd& cmd)
         } else if (spinLeft > 0.0f) {
             spinLeft -= 3.1415927f;
         }
-        float flipLeft = minradian(Unknown1D4);
-        if (EA::Math::fAbs(minradian(Unknown1D4 - Unknown278 * 2.0943952f)) < 0.6981317f) {
+        float flipLeft = minradian(FlipAngle);
+        if (EA::Math::fAbs(minradian(FlipAngle - Unknown278 * 2.0943952f)) < 0.6981317f) {
             flipLeft = -flipLeft;
         } else if (cSpinControlState::Unknown20 > 0.0f) {
             if (flipLeft < 0.0f) {
@@ -335,17 +335,17 @@ void cSpinControl::update(const tControlCmd& cmd)
             }
             if (!Unknown5C) {
                 if (Unknown1F0.X == 0.0f && Unknown420 != 2) {
-                    t4Vector ahead = Unknown57B0.Unknown20;
-                    t4Vector up = Unknown57B0.Unknown30;
+                    t4Vector ahead = AirPredictor.Unknown20;
+                    t4Vector up = AirPredictor.Unknown30;
                     t4Vector forward = Unknown4AA0.getYAxis();
                     t4Vector flat = !(forward - forward * up * up);
-                    if (flat * ahead < 0.0f && forward * Unknown150 < 277.77777f) {
+                    if (flat * ahead < 0.0f && forward * Velocity < 277.77777f) {
                         float spinSine;
                         float spinCosine;
                         float flipSine;
                         float flipCosine;
-                        fSinCos(Unknown1D0 * -0.5f, &spinSine, &spinCosine);
-                        fSinCos(Unknown1D4 * -0.5f, &flipSine, &flipCosine);
+                        fSinCos(SpinAngle * -0.5f, &spinSine, &spinCosine);
+                        fSinCos(FlipAngle * -0.5f, &flipSine, &flipCosine);
                         tquat rotation(spinCosine, 0.0f, 0.0f, spinSine);
                         rotation *= tquat(flipCosine, flipSine, 0.0f, 0.0f);
                         rotation *= tquat(0.0f, 0.0f, 0.0f, 1.0f);
@@ -354,7 +354,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                         Unknown170 *= rotation;
                         updateOrientationImplicit();
                         t4Vector pivot(0.0f, 0.0f, Unknown79C.Unknown24[Unknown79C.Unknown3D3C[0]].getUnknown108().Vector.Z, 0.0f);
-                        Unknown140 -= Unknown170.xform(pivot - rotation.xform(pivot));
+                        Position -= Unknown170.xform(pivot - rotation.xform(pivot));
                         Unknown1B4 ^= 1;
                         Unknown46C0.changeHeadingOffset(3.1415927f);
                         Unknown46C0.setHeadingOffset(Unknown1B4 ? 3.1415927f : 0.0f);
@@ -369,10 +369,10 @@ void cSpinControl::update(const tControlCmd& cmd)
                 }
                 func_00127D08();
                 if (id == 0x223) {
-                    if (Unknown150.Vector.Z > 0.0f) {
+                    if (Velocity.Vector.Z > 0.0f) {
                         Unknown1F0.RateSlide(0.0f, 2.1666667f);
                     } else {
-                        const cAirPredictor& air = Unknown57B0;
+                        const cAirPredictor& air = AirPredictor;
                         float rest = air.Unknown08 - 0.25f;
                         if (rest > 0.0f) {
                             Unknown1F0.RateSlide(1.0f - rest / (rest + EA::Math::fAbs(air.Unknown50)), 3.3333333f);
@@ -391,7 +391,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                 float previous = Unknown274;
                 float value = rateslide(previous, adjustSpin, step);
                 Unknown274 = value;
-                Unknown1D0 += (value - previous) * 2.0943952f;
+                SpinAngle += (value - previous) * 2.0943952f;
             }
             if (adjustFlip != 0.0f) {
                 if (Unknown60) {
@@ -400,7 +400,7 @@ void cSpinControl::update(const tControlCmd& cmd)
                 float previous = Unknown278;
                 float value = rateslide(previous, -adjustFlip, step);
                 Unknown278 = value;
-                Unknown1D4 += (value - previous) * 2.0943952f;
+                FlipAngle += (value - previous) * 2.0943952f;
             }
             func_00127D08();
         } else if (adjustSpin != 0.0f || adjustFlip != 0.0f) {
@@ -409,7 +409,7 @@ void cSpinControl::update(const tControlCmd& cmd)
             Unknown46C0.play(0x222, 0, 5);
             func_00127D08();
             Unknown5C = 1;
-            Unknown60 = isStill && EA::Math::fAbs(minradian(Unknown1D0)) > 1.5707964f;
+            Unknown60 = isStill && EA::Math::fAbs(minradian(SpinAngle)) > 1.5707964f;
             if (Unknown64) {
                 Unknown60 ^= 1;
             }

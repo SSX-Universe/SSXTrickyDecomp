@@ -18,11 +18,11 @@ cPS2Device::cPS2Device(int port, int slot, int a, int b)
     Unknown04 = 0;
     Unknown44 = 0;
     Unknown48 = 1;
-    Unknown4C = false;
-    Unknown50 = false;
-    Unknown54 = 0;
+    HasPressure = false;
+    IsDualShock2 = false;
+    MotorsReady = 0;
     State = 0;
-    Unknown64 = 0;
+    ReadsSinceRequest = 0;
     SmallMotorFrames = -1;
     LargeMotorFrames = -1;
     MotorsChanged = 1;
@@ -76,9 +76,9 @@ void cPS2Device::PadReadImpl(void* buffer)
     switch (State) {
     case 1:
         if (state == 6) {
-            Unknown4C = false;
-            Unknown50 = false;
-            Unknown54 = 0;
+            HasPressure = false;
+            IsDualShock2 = false;
+            MotorsReady = 0;
             int id = func_002E7A88(Port, Slot, 1, 0);
             if (id != 0) {
                 switch (func_002E7A88(Port, Slot, 2, 0)) {
@@ -91,7 +91,7 @@ void cPS2Device::PadReadImpl(void* buffer)
                     State = 2;
                     break;
                 case 7:
-                    Unknown50 = true;
+                    IsDualShock2 = true;
                     State = 2;
                     break;
                 }
@@ -99,7 +99,7 @@ void cPS2Device::PadReadImpl(void* buffer)
         }
         break;
     case 2:
-        if (Unknown50 != Unknown58 && (Unknown5C || !Unknown44)) {
+        if (IsDualShock2 != Unknown58 && (Unknown5C || !Unknown44)) {
             int lock = 2;
             if (Unknown5C) {
                 lock = 3;
@@ -111,7 +111,7 @@ void cPS2Device::PadReadImpl(void* buffer)
             if (func_002E7BC0(Port, Slot, mode, lock) == 1) {
                 State = 3;
             }
-        } else if (Unknown50) {
+        } else if (IsDualShock2) {
             State = 4;
         } else {
             State = 7;
@@ -131,7 +131,7 @@ void cPS2Device::PadReadImpl(void* buffer)
         break;
     case 5:
         if (func_002E7FD0(Port, Slot) == 1) {
-            Unknown64 = 0;
+            ReadsSinceRequest = 0;
             State = 6;
         }
         break;
@@ -140,12 +140,12 @@ void cPS2Device::PadReadImpl(void* buffer)
         if (result == 1) {
             State = 5;
         } else if (result == 0) {
-            if (++Unknown64 >= 5) {
-                Unknown4C = false;
+            if (++ReadsSinceRequest >= 5) {
+                HasPressure = false;
                 State = 7;
             }
         } else {
-            Unknown64 = 0;
+            ReadsSinceRequest = 0;
         }
         break;
     }
@@ -158,7 +158,7 @@ void cPS2Device::PadReadImpl(void* buffer)
         break;
     case 8:
         if (func_002E7D30(Port, Slot, kPadMotorOrder) == 1) {
-            Unknown64 = 0;
+            ReadsSinceRequest = 0;
             State = 9;
         }
         break;
@@ -167,12 +167,12 @@ void cPS2Device::PadReadImpl(void* buffer)
         if (result == 1) {
             State = 8;
         } else if (result == 0) {
-            if (++Unknown64 >= 5) {
-                Unknown54 = 1;
+            if (++ReadsSinceRequest >= 5) {
+                MotorsReady = 1;
                 State = 10;
             }
         } else {
-            Unknown64 = 0;
+            ReadsSinceRequest = 0;
         }
         break;
     }
@@ -195,8 +195,8 @@ void cPS2Device::PadReadImpl(void* buffer)
             input->RightY = data[5];
             input->LeftX = data[6];
             input->LeftY = data[7];
-            input->HasSticks = Unknown50;
-            if (Unknown4C) {
+            input->HasSticks = IsDualShock2;
+            if (HasPressure) {
                 input->Pressures[0] = data[10];
                 input->Pressures[1] = data[11];
                 input->Pressures[2] = data[8];
@@ -362,7 +362,7 @@ INCLUDE_ASM("_Unknown/tu_0017AD10", hasPressure__10cPS2Devicei);
 int cPS2Device::hasPressure(int button)
 {
     int ok = 0;
-    if (Unknown4C && (unsigned int)button < 14 && button != 7) {
+    if (HasPressure && (unsigned int)button < 14 && button != 7) {
         ok = button != 8;
     }
     return ok;

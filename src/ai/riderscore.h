@@ -134,7 +134,7 @@ public:
     void reset();
     void update();
     float evReset();
-    void setUnknown24C(cBoarder* rider) { Unknown24C = rider; } // descriptive name
+    void setUnknown24C(cBoarder* rider) { Rider = rider; } // descriptive name
     float evAddPoints(int points);
     // Descriptive name: shows the seconds a time icon gives and counts the icon.
     void addTimeBonus(float arg);
@@ -200,13 +200,18 @@ public:
     /* 0x058 */ int Unknown58;
     /* 0x05C */ int Unknown5C;
     /* 0x060 */ int Unknown60[3];
-    /* 0x06C */ tTrickNameDef Unknown6C; // the last trick named
+    // Descriptive name: The last trick named.
+    /* 0x06C */ tTrickNameDef LastTrick; // the last trick named
     /* 0x074 */ tAIUnknown5894 Unknown74;
-    /* 0x130 */ tTrickNameDef Unknown130[5]; // the last tricks
-    /* 0x158 */ int Unknown158; // the next of them to replace
+    // Descriptive name: The last five tricks.
+    /* 0x130 */ tTrickNameDef RecentTricks[5]; // the last tricks
+    // Descriptive name: Which of the recent tricks is replaced next.
+    /* 0x158 */ int NextRecentTrick; // the next of them to replace
     /* 0x15C */ tRiderScoreEvent Events[12];
-    /* 0x24C */ cBoarder* Unknown24C; // the rider
-    /* 0x250 */ char Unknown250[0x70]; // the name of the last trick
+    // Descriptive name: The rider whose score it keeps.
+    /* 0x24C */ cBoarder* Rider; // the rider
+    // Descriptive name: The name of the last trick.
+    /* 0x250 */ char LastTrickName[0x70]; // the name of the last trick
 };
 
 #endif /* AI_RIDERSCORE_H */

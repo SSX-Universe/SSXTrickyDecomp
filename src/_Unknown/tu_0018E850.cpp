@@ -7,13 +7,13 @@ INCLUDE_ASM("_Unknown/tu_0018E850", __7cReplayiii);
 // players and the length to record.
 cReplay::cReplay(int players, int count, int minutes)
 {
-    Unknown0C = players * 0xC00 + 0x8000;
-    Unknown08 = 0xC9800 / Unknown0C;
+    FrameBlockSize = players * 0xC00 + 0x8000;
+    Unknown08 = 0xC9800 / FrameBlockSize;
     if (Unknown08 > 16) {
         Unknown08 = 16;
     }
-    Unknown38 = minutes * 3600 / (Unknown08 - 10);
-    Unknown38 = Unknown38 / 10 * 10;
+    SaveFrameTicks = minutes * 3600 / (Unknown08 - 10);
+    SaveFrameTicks = SaveFrameTicks / 10 * 10;
     if (count == 1) {
         Unknown3940[0] = 4;
         Unknown3940[1] = 3;
@@ -41,26 +41,26 @@ INCLUDE_ASM("_Unknown/tu_0018E850", init__7cReplay);
 // Allocates the frames' blocks and resets the replay (SSX 3's init).
 void cReplay::init()
 {
-    Unknown3960 = 0xFFFFFFFF;
+    RecordingStartTick = 0xFFFFFFFF;
     Unknown00 = 0;
     Unknown04 = 0;
     Unknown10 = 0;
     Unknown24 = 0;
-    Unknown395C = 0;
-    Unknown3964 = 0;
+    RecordingSlot = 0;
+    FreeSlots = 0;
     int i;
     for (i = 0; i < 4; i++) {
         cReplayCache*& cache = Caches[i];
         cache = 0;
         cUnknown193118*& player = Unknown3920[i];
         player = 0;
-        Unknown394C[i] = 0;
+        NumSlots[i] = 0;
         for (int j = 0; j < 10; j++) {
-            Unknown3DC8[i][j] = 0;
+            PlayerSlots[i][j] = 0;
         }
     }
     for (i = 0; i < Unknown08; i++) {
-        Unknown3E68[i].initBlock(Unknown0C);
+        Unknown3E68[i].initBlock(FrameBlockSize);
     }
     reset();
 }
@@ -81,23 +81,23 @@ void cReplay::reset()
 {
     frameSync();
     State = kPreRace;
-    Unknown3960 = 0xFFFFFFFF;
+    RecordingStartTick = 0xFFFFFFFF;
     Unknown28 = 0;
     AutoReplay = 0;
     Loaded = 0;
     ReplayError = false;
     ShowError = 0;
-    Unknown2C = 0;
-    Unknown30 = 0;
-    Unknown34 = 0;
+    RecordTick = 0;
+    EndRecordTick = 0;
+    PlaybackTick = 0;
     Unknown48 = 0;
     Unknown44 = 0;
-    Unknown1C = 0;
+    SaveFrame = 0;
     Unknown391C = 0;
     Unknown10 = 0;
     Unknown14 = 0;
     Unknown18 = 0;
-    Unknown395C = 0;
+    RecordingSlot = 0;
     EndReplay = 0;
     WriteBlock = 0;
     WriteData = 0;
@@ -127,11 +127,11 @@ void cReplay::reset()
         if (player) {
             player->func_001932E8();
         }
-        for (int j = 0; j < Unknown394C[i]; j++) {
-            Unknown3DC8[i][j]->func_001956C8();
-            Unknown3DC8[i][j] = 0;
+        for (int j = 0; j < NumSlots[i]; j++) {
+            PlayerSlots[i][j]->func_001956C8();
+            PlayerSlots[i][j] = 0;
         }
-        Unknown394C[i] = 0;
+        NumSlots[i] = 0;
     }
     for (frame = Unknown00; frame; frame = frame->Next) {
         frame->clearFrame();
@@ -148,11 +148,11 @@ void cReplay::reset()
         Unknown5C[i].func_00194D10();
         Unknown5C[i].seek(0);
     }
-    Unknown3964 = Unknown3968;
-    Unknown3964->Unknown14 = 0;
+    FreeSlots = Unknown3968;
+    FreeSlots->Unknown14 = 0;
     for (int i = 1; i < 10; i++) {
-        Unknown3968[i].Unknown14 = Unknown3964;
-        Unknown3964 = &Unknown3968[i];
+        Unknown3968[i].Unknown14 = FreeSlots;
+        FreeSlots = &Unknown3968[i];
     }
 }
 #endif
@@ -168,8 +168,8 @@ cReplayFrame* cReplay::allocReplayFrame()
     }
     cReplayFrame* frame = Unknown04;
     Unknown04 = frame->Next;
-    frame->Unknown1C = 0;
-    frame->Unknown18 = 0;
+    frame->FrameType = 0;
+    frame->FrameEndTick = 0;
     frame->Next = 0;
     frame->Prev = 0;
     return frame;
@@ -189,7 +189,7 @@ cReplayFrame* cReplay::func_0018EEC0(cReplayFrame* frame)
         if (!frame) {
             return 0;
         }
-        if (!frame->Unknown18) {
+        if (!frame->FrameEndTick) {
             break;
         }
         frame = frame->Next;
@@ -198,10 +198,10 @@ cReplayFrame* cReplay::func_0018EEC0(cReplayFrame* frame)
     if (!next) {
         return 0;
     }
-    if (next->Unknown18) {
+    if (next->FrameEndTick) {
         do {
             next = next->Next;
-        } while (next && next->Unknown18);
+        } while (next && next->FrameEndTick);
         if (!next) {
             frame = 0;
         }
@@ -221,7 +221,7 @@ void cReplay::freeOneReplayFrame()
     }
     Unknown18 = frame->Next;
     cReplayFrame* next = frame->Next;
-    while (next->Unknown18) {
+    while (next->FrameEndTick) {
         next = next->Next;
     }
     freeReplayFrame(frame);

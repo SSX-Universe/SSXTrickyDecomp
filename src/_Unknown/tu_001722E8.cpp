@@ -99,22 +99,22 @@ void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int arg2, float* arg
 
         if (targets[Unknown44->Target].Boarder) {
             int motion = targets[Unknown44->Target].Boarder->Unknown424;
-            if (motion == 1 && targets[Unknown44->Target].Boarder->Unknown57B0.Unknown08 < 0.033333335f) {
-                t3Vector velocity = asVector3(targets[Unknown44->Target].Boarder->Unknown57B0.Unknown20);
-                t3Vector normal = asVector3(!targets[Unknown44->Target].Boarder->Unknown57B0.Unknown30);
+            if (motion == 1 && targets[Unknown44->Target].Boarder->AirPredictor.Unknown08 < 0.033333335f) {
+                t3Vector velocity = asVector3(targets[Unknown44->Target].Boarder->AirPredictor.Unknown20);
+                t3Vector normal = asVector3(!targets[Unknown44->Target].Boarder->AirPredictor.Unknown30);
                 if (dot(-velocity, normal) > 1000.0f) {
                     *arg3 = 0.0f;
                 }
             } else if (arg5 == 1 && motion == 2 && *arg3 < 0.083333336f) {
-                t3Vector velocity = asVector3(targets[Unknown44->Target].Boarder->Unknown57B0.Unknown20);
-                t3Vector normal = asVector3(!targets[Unknown44->Target].Boarder->Unknown57B0.Unknown30);
+                t3Vector velocity = asVector3(targets[Unknown44->Target].Boarder->AirPredictor.Unknown20);
+                t3Vector normal = asVector3(!targets[Unknown44->Target].Boarder->AirPredictor.Unknown30);
                 float amount = dot(-velocity, normal);
                 amount = (amount - 1000.0f) / 3000.0f;
                 if (amount > 1.0f) {
                     amount = 1.0f;
                 }
                 float height = 200.0f;
-                switch (targets[Unknown44->Target].Boarder->Unknown290) {
+                switch (targets[Unknown44->Target].Boarder->SurfaceType) {
                 case 3:
                     height = 166.0f;
                     break;
@@ -139,7 +139,7 @@ void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int arg2, float* arg
         if (rider) {
             int motion = rider->Unknown424;
             if ((Unknown44->Unknown2C || arg4 == 1) && motion != 1 && motion != 3 && motion != 5 && motion != 6) {
-                t3Vector up = asVector3(rider->Unknown2A0);
+                t3Vector up = asVector3(rider->GroundNormal);
                 t3vect direction = !(target - position);
                 t3vect tipped = !(up - projectedOnto(up, direction));
                 t3Vector level(0.0f, 0.0f, 1.0f);

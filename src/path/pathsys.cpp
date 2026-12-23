@@ -167,12 +167,12 @@ INCLUDE_ASM("path/pathsys", func_001982D0__8cPathSysP6t4vectf);
 // The first event path that reaches a distance from the end of the course, with its position there, or 0.
 cEventPath* cPathSys::func_001982D0(t4vect* position, float distance)
 {
-    float left = Unknown10->Unknown38;
+    float left = Unknown10->BaseDistanceLeft;
     if (distance > left) {
         distance = left;
     }
     for (int i = 0; i < NumTrackPaths; i++) {
-        left = TrackPaths[i].Unknown38 - distance;
+        left = TrackPaths[i].BaseDistanceLeft - distance;
         if (left < 0.0f || TrackPaths[i].getLength() < left) {
             continue;
         }

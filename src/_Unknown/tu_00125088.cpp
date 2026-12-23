@@ -38,13 +38,13 @@ void cBoarder::checkObjectCollisions()
         float depth = staticObjectIntersect(&gCourseData, &test, &info);
         if (depth >= 0.0f) {
             if (Unknown424 == 2) {
-                info.Inorm = !(info.Inorm - info.Inorm * Unknown2A0 * Unknown2A0);
+                info.Inorm = !(info.Inorm - info.Inorm * GroundNormal * GroundNormal);
             }
-            float speed = -1.0f * info.Inorm * Unknown150;
+            float speed = -1.0f * info.Inorm * Velocity;
             tInstanceRecord* inst = info.Inst;
             tAIUnknownWipeOut hit;
             hit.Unknown00 = info.Ipos;
-            hit.Unknown10 = !Unknown150;
+            hit.Unknown10 = !Velocity;
             hit.Velocity = info.Inorm;
             hit.Unknown30 = speed;
             onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(this), reinterpret_cast<const tScriptPose*>(&hit),
@@ -69,10 +69,10 @@ void cBoarder::checkObjectCollisions()
             if (roller->Unknown150.IsRiderTreeCollision(&Unknown470, overlap, position)) {
                 tAIUnknownWipeOut hit;
                 hit.Unknown00 = position;
-                hit.Unknown10 = !Unknown150;
+                hit.Unknown10 = !Velocity;
                 hit.Velocity = !overlap;
-                hit.Unknown30 = hit.Velocity * (Unknown150 - roller->pointVelocity(position));
-                float speed = hit.Velocity * Unknown150;
+                hit.Unknown30 = hit.Velocity * (Velocity - roller->pointVelocity(position));
+                float speed = hit.Velocity * Velocity;
                 if (speed > 0.0f) {
                     func_00126540(hit, hit.Velocity, speed);
                 }
@@ -99,9 +99,9 @@ void cBoarder::checkObjectCollisions()
                 if (depth > 0.0f) {
                     tAIUnknownWipeOut hit;
                     hit.Unknown00 = info.Ipos;
-                    hit.Unknown10 = !Unknown150;
+                    hit.Unknown10 = !Velocity;
                     hit.Velocity = info.Inorm;
-                    hit.Unknown30 = hit.Velocity * Unknown150;
+                    hit.Unknown30 = hit.Velocity * Velocity;
                     onInstanceCollide(inst, reinterpret_cast<tScriptRider*>(this),
                                   reinterpret_cast<const tScriptPose*>(&hit),
                                   reinterpret_cast<const tScriptPose*>(&info));
@@ -158,10 +158,10 @@ void cBoarder::doObjectCollision(tInstanceRecord* inst, const tAIUnknownWipeOut&
     }
     addNormalDivergence(info.Inorm);
     float impulse;
-    float speed = -1.0f * info.Inorm * Unknown150;
+    float speed = -1.0f * info.Inorm * Velocity;
     if (!inst->m_pActiveNode || inst->m_pActiveNode->shouldRebound()) {
         t4Vector offset = depth * 1.1f * info.Inorm;
-        Unknown140 += offset;
+        Position += offset;
         moveFromCollision(offset);
         impulse = elastic * speed + speed;
         if (impulse < speed + 55.555553f) {
@@ -180,7 +180,7 @@ void cBoarder::doObjectCollision(tInstanceRecord* inst, const tAIUnknownWipeOut&
         impulse = EA::Math::fSqrt(left) - scaled;
     }
     rumble(speed * 0.0012f);
-    Unknown150 += impulse * info.Inorm;
+    Velocity += impulse * info.Inorm;
     func_00126540(hit, info.Inorm, impulse);
 }
 #endif
@@ -214,7 +214,7 @@ static inline float least(const float& a, const float& b)
 void cBoarder::checkRailBoardCollisions()
 {
     tIntersectInfo info;
-    t4Vector direction = !Unknown150;
+    t4Vector direction = !Velocity;
     const t4Vector& position = Unknown4A60.getOffset();
     const t4Vector& side = Unknown4A60.getXAxis();
     const t4Vector& front = Unknown4A60.getYAxis();
@@ -247,11 +247,11 @@ void cBoarder::checkRailBoardCollisions()
     float maxY = amount * 50.0f + (1.0f - amount) * 50.0f;
     float maxZ = amount * 50.0f + (1.0f - amount) * 30.0f;
     if (EA::Math::fAbs(x) < maxX * 0.9f && EA::Math::fAbs(y) < maxY * 0.9f && EA::Math::fAbs(z) < maxZ * 0.9f) {
-        float along = Unknown150 * info.Inorm;
+        float along = Velocity * info.Inorm;
         float speed = most(555.55554f, along);
-        speed = least(speed, ~Unknown150);
-        Unknown150 = speed * info.Inorm;
-        Unknown150.Vector.Z *= 0.1f;
+        speed = least(speed, ~Velocity);
+        Velocity = speed * info.Inorm;
+        Velocity.Vector.Z *= 0.1f;
         float across = side * info.Inorm;
         float height = up * info.Inorm;
         float angle = EA::Math::fATan2(height, across);
@@ -265,7 +265,7 @@ void cBoarder::checkRailBoardCollisions()
             Unknown1DC = 1;
         }
         D_00343050->Unknown6E40 = static_cast<tRailSurface>(info.Stype);
-        Unknown290 = info.Stype;
+        SurfaceType = info.Stype;
         flagEventBoostPowerUp(Unknown5820.evLand(Unknown1DC, Unknown1B4, 0));
         setMotionState(3);
         setControlState(0xF);
@@ -280,30 +280,30 @@ bool cBoarder::checkTerrainCollision()
 {
     tIntersectInfo info;
     cWorldBoarder test(&Unknown470, true);
-    setGround(test, Unknown2A0);
+    setGround(test, GroundNormal);
     float depth = terrainIntersect(&gCourseData, &test, &info, 0);
     if (depth > 0.0f) {
-        float along = Unknown2A0 * info.Inorm;
+        float along = GroundNormal * info.Inorm;
         if (along < 0.0f) {
-            info.Inorm = !(info.Inorm - along * Unknown2A0);
+            info.Inorm = !(info.Inorm - along * GroundNormal);
         }
         addNormalDivergence(info.Inorm);
         t4Vector offset = 1.1f * info.Inorm * depth;
         moveFromCollision(offset);
-        Unknown140 += offset;
-        float speed = -1.0f * info.Inorm * Unknown150;
+        Position += offset;
+        float speed = -1.0f * info.Inorm * Velocity;
         if (!(speed < 0.0f)) {
             float bounce = speed * 0.5f;
             if (bounce < 55.555553f) {
                 bounce = 55.555553f;
             }
-            Unknown150 += (speed + bounce) * info.Inorm;
+            Velocity += (speed + bounce) * info.Inorm;
             if (Unknown424 == 2) {
                 turnFromCollision(info.Inorm);
             }
             tAIUnknownWipeOut hit;
             hit.Unknown00 = info.Ipos;
-            hit.Unknown10 = !Unknown150;
+            hit.Unknown10 = !Velocity;
             hit.Velocity = info.Inorm;
             hit.Unknown30 = speed;
             func_00126540(hit, info.Inorm, bounce);
@@ -326,7 +326,7 @@ void cBoarder::func_00126540(const tAIUnknownWipeOut& hit, const t4Vector& norma
     t4Vector up = getRow(Unknown4AA0, 2);
     float facing = up * normal;
     float limit = facing * 833.3333f;
-    if (Unknown424 == 1 && ~Unknown150 < 833.3333f) {
+    if (Unknown424 == 1 && ~Velocity < 833.3333f) {
         Unknown300 += (2.5f - facing) * (normal.Vector.Z < 0.2f ? 0.2f : normal.Vector.Z);
     }
     if (Unknown424 == 5) {
@@ -361,9 +361,9 @@ void cBoarder::moveFromCollision(const t4Vector& offset)
 {
     t4Vector move = offset; // retail works this out too and then moves by offset
     if (Unknown424 == 2) {
-        float depth = offset * Unknown2A0;
+        float depth = offset * GroundNormal;
         if (depth < 0.0f) {
-            move = offset + depth * Unknown2A0;
+            move = offset + depth * GroundNormal;
         }
     }
     Unknown470.ApplyOffset(offset);

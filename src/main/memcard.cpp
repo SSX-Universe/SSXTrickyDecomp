@@ -54,7 +54,7 @@ cMCOverlayManager::cMCOverlayManager()
     mFlashStep = 0.01667f;
     Unknown218 = -1;
     MEM_fill(mDevices, 0, sizeof(mDevices));
-    Unknown21C = 0;
+    mSelectedDevice = 0;
     mCurrCheckDevice = 0;
     MEM_fill(mActiveTitleString, 0, 0x42);
     mCheckAllowed = false;
@@ -211,7 +211,7 @@ void cMCOverlayManager::SetState(int state)
         break;
     case 3:
         mFileCursor = 0;
-        mpMemCard->CheckDevice(Unknown21C);
+        mpMemCard->CheckDevice(mSelectedDevice);
         mCheckCard = true;
         break;
     case 6:
@@ -431,7 +431,7 @@ void cMCOverlayManager::ManagerLoadSaveUpdate()
             mState == 0xA || mState == 0x1B) {
             mCheckDeviceTicks--;
             if (!mCheckCard && mCheckDeviceTicks <= 0) {
-                mpMemCard->CheckDevice(Unknown21C);
+                mpMemCard->CheckDevice(mSelectedDevice);
                 mCheckCard = true;
             }
         }
@@ -1185,7 +1185,7 @@ void cMCOverlayManager::UpdateLoadDoneWait()
 {
     if (mDisplayWaitTicks > 0) {
         if (!mpMemCard->IsBusy()) {
-            mpMemCard->CheckDevice(Unknown21C);
+            mpMemCard->CheckDevice(mSelectedDevice);
         }
         mDisplayWaitTicks--;
     } else if (!mpMemCard->IsBusy()) {
@@ -1402,7 +1402,7 @@ void cMCOverlayManager::UpdateDeleteDoneWait()
                 SetState(0x1B);
                 return;
             }
-            mpMemCard->CheckDevice(Unknown21C);
+            mpMemCard->CheckDevice(mSelectedDevice);
         }
         mDisplayWaitTicks--;
     } else if (!mpMemCard->IsBusy()) {
@@ -1567,7 +1567,7 @@ void cMCOverlayManager::ManagerStart()
 {
     mCheckAllowed = true;
     mSaved = false;
-    Unknown21C = 0;
+    mSelectedDevice = 0;
     mpMemCard->CheckDevice(0);
     mCheckCard = true;
     mState = 0;
@@ -1602,10 +1602,10 @@ INCLUDE_ASM("main/memcard", OnHighlightNextDevice__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::OnHighlightNextDevice()
 {
-    if (Unknown21C < Unknown218 - 1) {
-        Unknown21C++;
+    if (mSelectedDevice < Unknown218 - 1) {
+        mSelectedDevice++;
     } else if (mWrapItems) {
-        Unknown21C = 0;
+        mSelectedDevice = 0;
     }
 }
 #endif
@@ -1614,10 +1614,10 @@ INCLUDE_ASM("main/memcard", OnHighlightPrevDevice__17cMCOverlayManager);
 #ifdef SKIP_ASM
 void cMCOverlayManager::OnHighlightPrevDevice()
 {
-    if (Unknown21C > 0) {
-        Unknown21C--;
+    if (mSelectedDevice > 0) {
+        mSelectedDevice--;
     } else if (mWrapItems) {
-        Unknown21C = Unknown218 - 1;
+        mSelectedDevice = Unknown218 - 1;
     }
 }
 #endif

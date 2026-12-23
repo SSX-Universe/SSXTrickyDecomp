@@ -11,7 +11,7 @@ void cGate2BaseControl::update(const tControlCmd& cmd)
     func_0011D038(cmd.CruiseCmd.Unknown3, cmd.CruiseCmd.Unknown4);
     setupLean(cmd.CruiseCmd.getUnknown5());
     func_00127918(cmd.CruiseCmd.getUnknown23(), cmd.CruiseCmd.getUnknown25());
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     } else if (Unknown46C0.getCurrentAnimID(0) != 0x1FD) {
@@ -115,9 +115,9 @@ INCLUDE_ASM("_Unknown/tu_00105DC0", update__18cGateLaunchControlRC11tControlCmd)
 void cGateLaunchControl::update(const tControlCmd& cmd)
 {
     Unknown238.update();
-    if (~Unknown150 == 0.0f) {
+    if (~Velocity == 0.0f) {
         if (Unknown238.X >= Unknown46C0.getCurrentAnimMarkTime(2, 0)) {
-            Unknown150 = Unknown180 * ((Unknown464->Unknown0E[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * Unknown1C8);
+            Velocity = Unknown180 * ((Unknown464->Unknown0E[7] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * Unknown1C8);
             setMotionState(2);
         }
     }

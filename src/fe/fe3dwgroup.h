@@ -12,7 +12,7 @@ class cListFE3DUpdateActivityOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
     {
-        static_cast<cFE3DWidget*>(pNode)->unknownSlot8();
+        static_cast<cFE3DWidget*>(pNode)->updateActivity();
         return 0;
     }
 };
@@ -24,7 +24,7 @@ class cListFE3DSetActiveDefaultStartDataOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
     {
-        static_cast<cFE3DThing*>(pNode)->unknownSlot5();
+        static_cast<cFE3DThing*>(pNode)->setActiveDefaultStartData();
         return 0;
     }
 };
@@ -33,7 +33,7 @@ class cListFE3DFormatOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)
     {
-        static_cast<cFE3DWidget*>(pNode)->unknownSlot39();
+        static_cast<cFE3DWidget*>(pNode)->format();
         return 0;
     }
 };
@@ -43,7 +43,7 @@ public:
     virtual void* onListNode(cListNode* pNode)
     {
         cFE3DWidget* widget = static_cast<cFE3DWidget*>(pNode);
-        if (widget->unknownSlot28(Unknown4)) {
+        if (widget->onInput(Unknown4)) {
             return widget;
         }
         return 0;
@@ -78,7 +78,7 @@ public:
         if (widget->Unknown14) {
             t4Vector low;
             t4Vector high;
-            widget->unknownSlot36(&low, &high);
+            widget->getExtent(&low, &high);
             lowerTo(Unknown4->Vector.X, low.Vector.X);
             lowerTo(Unknown4->Vector.Y, low.Vector.Y);
             lowerTo(Unknown4->Vector.Z, low.Vector.Z);
@@ -112,7 +112,7 @@ public:
         offset.Vector.W = 0.0f;
         Unknown80 += offset;
     }
-    virtual void unknownSlot36(t4Vector* min, t4Vector* max)
+    virtual void getExtent(t4Vector* min, t4Vector* max)
     {
         min->Vector.X = min->Vector.Y = min->Vector.Z = 9999.0f;
         max->Vector.X = max->Vector.Y = max->Vector.Z = -9999.0f;
@@ -126,12 +126,12 @@ public:
         List.destroyList();
         cListNode::destroyListNode();
     }
-    virtual void unknownSlot39()
+    virtual void format()
     {
         cListFE3DFormatOp op;
         List.traverseFlat(&op);
     }
-    virtual void unknownSlot10(int value)
+    virtual void render(int value)
     {
         if (Unknown14) {
             int saved = cAppMan::TheAppMan->Unknown724->GetDrawLayer();
@@ -142,7 +142,7 @@ public:
             cAppMan::TheAppMan->Unknown724->SetDrawLayer(saved);
         }
     }
-    virtual void unknownSlot11()
+    virtual void renderText()
     {
         if (Unknown14) {
             int saved = cAppMan::TheAppMan->Unknown724->GetDrawLayer();
@@ -152,15 +152,15 @@ public:
             cAppMan::TheAppMan->Unknown724->SetDrawLayer(saved);
         }
     }
-    virtual void unknownSlot12()
+    virtual void update()
     {
         if (Unknown10) {
             cListFE3DUpdateOp op;
             List.traverseFlat(&op);
-            unknownSlot8();
+            updateActivity();
         }
     }
-    virtual int unknownSlot28(const tFE3DUnknown74* message)
+    virtual int onInput(const tFE3DUnknown74* message)
     {
         if (Unknown0A4) {
             return 0;
@@ -172,25 +172,26 @@ public:
         }
         return 0;
     }
-    virtual void unknownSlot6()
+    virtual void skipActivity()
     {
         cListFE3DSkipActivityOp op;
         List.traverseFlat(&op);
-        cFE3DThing::unknownSlot6();
+        cFE3DThing::skipActivity();
     }
-    virtual void unknownSlot7()
+    virtual void resetActivity()
     {
         cListFE3DResetActivityOp op;
         List.traverseFlat(&op);
-        cFE3DWidget::unknownSlot7();
+        cFE3DWidget::resetActivity();
     }
-    virtual void unknownSlot8()
+    virtual void updateActivity()
     {
         cListFE3DUpdateActivityOp op;
         List.traverseFlat(&op);
-        cFE3DWidget::unknownSlot8();
+        cFE3DWidget::updateActivity();
     }
-    virtual int unknownSlot21() { return 1; }
+    // Descriptive name: Whether this is a widget group; 1 from cFE3DWGroup down.
+    virtual int isGroup() { return 1; }
 
     /* 0x110 */ cList List;
 };

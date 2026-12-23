@@ -113,27 +113,31 @@ class cGameState : public cReplayRecordHeader {
 
 // One of the records of the object the game keeps at 0x24 (unnamed). Size 0x64.
 struct tAIUnknown24 {
-    /* 0x00 */ float Unknown00; // the gravity (SSX 3's Gravity)
+    /* 0x00 */ float Gravity; // the gravity (SSX 3's Gravity)
     /* 0x04 */ float Unknown04; // the three terms of the friction, by speed
     /* 0x08 */ float Unknown08;
     /* 0x0C */ float Unknown0C;
-    /* 0x10 */ float Unknown10; // how well an edge digs in (SSX 3's Dig)
-    /* 0x14 */ float Unknown14; // degrees
-    /* 0x18 */ float Unknown18; // how high over the snow the rider is in the air (SSX 3's AirHeight)
-    /* 0x1C */ float Unknown1C;
-    /* 0x20 */ float Unknown20;
-    /* 0x24 */ float Unknown24; // the snow's damping (SSX 3's PowderDamping)
+    /* 0x10 */ float Dig; // how well an edge digs in (SSX 3's Dig)
+    /* 0x14 */ float MaxLeanAngle; // degrees
+    /* 0x18 */ float AirHeight; // how high over the snow the rider is in the air (SSX 3's AirHeight)
+    /* 0x1C */ float PowderDepth1G;
+    /* 0x20 */ float PowderDepth3G;
+    /* 0x24 */ float PowderDamping; // the snow's damping (SSX 3's PowderDamping)
     /* 0x28 */ float Unknown28;
-    /* 0x2C */ float Unknown2C; // km/h (SSX 3's AutoBoostSpeed)
-    /* 0x30 */ float Unknown30; // SSX 3's AutoBoostFactor
+    /* 0x2C */ float AutoBoostSpeed; // km/h (SSX 3's AutoBoostSpeed)
+    /* 0x30 */ float AutoBoostFactor; // SSX 3's AutoBoostFactor
     /* 0x34 */ float Unknown34;
     /* 0x38 */ float Unknown38;
-    /* 0x3C */ float Unknown3C;
-    /* 0x40 */ float Unknown40;
-    /* 0x44 */ int Unknown44; // the index of a texture
+    // Descriptive name: The shortest life of a spray particle.
+    /* 0x3C */ float SprayMinLife;
+    // Descriptive name: The longest life of a spray particle.
+    /* 0x40 */ float SprayMaxLife;
+    // Descriptive name: The texture of the snow spray's particles.
+    /* 0x44 */ int SprayTexture; // the index of a texture
     /* 0x48 */ float Unknown48;
     /* 0x4C */ float Unknown4C;
-    /* 0x50 */ float Unknown50;
+    // Descriptive name: The opacity of a spray particle.
+    /* 0x50 */ float SprayOpacity;
     /* 0x54 */ int Unknown54;
     /* 0x58 */ float Unknown58;
     /* 0x5C */ float Unknown5C;

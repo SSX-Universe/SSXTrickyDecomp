@@ -738,7 +738,7 @@ void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
     cUnknown195FF0 text;
     text.setFont(overlay->Unknown04);
     text.init();
-    text.Unknown3C = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    text.TextColour = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
     text.setScale(0.82f, 0.82f);
     text.Unknown20 = 1;
     text.Unknown24 = 0;
@@ -1206,7 +1206,7 @@ void cLessonPracticeHandler::OnGainState(cLessonMan& man)
     man.resetRider();
     int choices[] = {0x241, 0x243, 0x132};
     man.UnknownAC = choices[BXrand() % 3];
-    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown14->Unknown5820.Unknown250[0] = 0;
+    cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown14->Unknown5820.LastTrickName[0] = 0;
     D_00343050->ClearAndPurge(0);
     cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(10, -1);
     cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(14, -1);

@@ -150,7 +150,7 @@ public:
     void fadeEnd(int count)
     {
         if (count > 0) {
-            int index = Unknown1940 - Unknown1944 + count;
+            int index = NextRecord - NumRecords + count;
             for (int i = 0; i < count; i++, index--) {
                 if (index < 0) {
                     index += 100;
@@ -178,15 +178,23 @@ public:
 
     /* 0x0000 */ tAIUnknownTrail Current;
     /* 0x0040 */ tAIUnknownTrail Records[100];
-    /* 0x1940 */ int Unknown1940; // the next record to write
-    /* 0x1944 */ int Unknown1944; // the number of records in use
-    /* 0x1948 */ float Unknown1948; // goes up to 1 while the trail is made
-    /* 0x194C */ float Unknown194C; // the side the light is on, from -1 to 1
-    /* 0x1950 */ bool Unknown1950; // whether the current record is drawn
+    // Descriptive name: The next record to write.
+    /* 0x1940 */ int NextRecord; // the next record to write
+    // Descriptive name: The number of records in use.
+    /* 0x1944 */ int NumRecords; // the number of records in use
+    // Descriptive name: Goes up to 1 while the trail is made.
+    /* 0x1948 */ float TrailFade; // goes up to 1 while the trail is made
+    // Descriptive name: The side the light is on, -1 to 1.
+    /* 0x194C */ float LightSide; // the side the light is on, from -1 to 1
+    // Descriptive name: Whether the current record is drawn.
+    /* 0x1950 */ bool RecordDrawn; // whether the current record is drawn
     /* 0x1954 */ char Unknown1954[0xC];
-    /* 0x1960 */ t4Vector Unknown1960; // where the last record was made
-    /* 0x1970 */ t4Vector Unknown1970; // the direction of travel then
-    /* 0x1980 */ float Unknown1980; // the trail's width then
+    // Descriptive name: Where the last record was made.
+    /* 0x1960 */ t4Vector LastPosition; // where the last record was made
+    // Descriptive name: The direction of travel at the last record.
+    /* 0x1970 */ t4Vector LastDirection; // the direction of travel then
+    // Descriptive name: The trail's width at the last record.
+    /* 0x1980 */ float LastWidth; // the trail's width then
     /* 0x1984 */ char Unknown1984[0xC];
 };
 
@@ -230,11 +238,15 @@ public:
     // Descriptive name: throws up a strip when the rider digs an edge in, and moves the old ones.
     void update(cBoarder* boarder);
 
-    /* 0x0000 */ t4Vector Unknown0000; // where the last strip was laid
+    // Descriptive name: Where the last strip was laid.
+    /* 0x0000 */ t4Vector LastPosition; // where the last strip was laid
     /* 0x0010 */ float Unknown0010;
-    /* 0x0014 */ float Unknown0014; // the time to the next strip
-    /* 0x0018 */ int Unknown0018;   // the strips in use
-    /* 0x001C */ int Unknown001C;   // the newest one
+    // Descriptive name: The time to the next strip.
+    /* 0x0014 */ float NextStripTime; // the time to the next strip
+    // Descriptive name: The strips in use.
+    /* 0x0018 */ int NumStrips;   // the strips in use
+    // Descriptive name: The newest strip.
+    /* 0x001C */ int NewestStrip;   // the newest one
     /* 0x0020 */ tBoardSprayStrip Unknown0020[5];
 };
 

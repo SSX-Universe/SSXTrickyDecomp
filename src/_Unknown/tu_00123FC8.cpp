@@ -49,17 +49,17 @@ void cBoarder::checkOpponentCollisions()
                 if (func_0011D998()) {
                     if (!other->func_0011D998()) {
                         other->moveFromCollision(direction);
-                        other->Unknown140 += direction;
+                        other->Position += direction;
                     }
                 } else if (other->func_0011D998()) {
                     moveFromCollision(-1.0f * direction);
-                    Unknown140 -= direction;
+                    Position -= direction;
                 } else {
                     direction *= 0.55f;
                     moveFromCollision(-1.0f * direction);
-                    Unknown140 -= direction;
+                    Position -= direction;
                     other->moveFromCollision(direction);
-                    other->Unknown140 += direction;
+                    other->Position += direction;
                 }
                 if (mine->Unknown08 <= getTick() - 3) {
                     mine->Unknown08 = getTick();
@@ -73,7 +73,7 @@ void cBoarder::checkOpponentCollisions()
                         otherMass = 1e30f;
                     }
                     normal = !direction;
-                    impulse = (other->Unknown150 * normal - Unknown150 * normal) / (mass + otherMass);
+                    impulse = (other->Velocity * normal - Velocity * normal) / (mass + otherMass);
                     bool fell = doOpponentCollision(other, mine, normal, otherMass * impulse);
                     bool otherFell = other->doOpponentCollision(this, theirs, normal, -mass * impulse);
                     if (otherFell && !fell) {
@@ -122,12 +122,12 @@ void cBoarder::checkOpponentCollisions()
                 impulse = 108.58082f;
                 mass = getMass();
                 otherMass = other->getMass();
-                normal = !(other->Unknown140 - Unknown140);
+                normal = !(other->Position - Position);
                 if (!D_0032DB6C.Unknown320) {
                     impulse = 250.59537f;
                 }
                 t4Vector push = 6.6016498f * normal;
-                impulse += push * (other->Unknown150 - Unknown150) * mass / (mass + otherMass);
+                impulse += push * (other->Velocity - Velocity) * mass / (mass + otherMass);
                 if (impulse > 0.0f) {
                     float strength = lerpByte(0.54663557f, 1.2865676f, Unknown464->Unknown0E[4]);
                     if (other->doOpponentCollision(this, theirs, normal, impulse * strength)) {
@@ -151,14 +151,14 @@ INCLUDE_ASM("_Unknown/tu_00123FC8", doOpponentCollision__8cBoarderP8cBoarderP14t
 // Gives the rider an impulse from another one; returns whether it threw him (SSX 3's cRider::doOpponentCollision).
 bool cBoarder::doOpponentCollision(cBoarder* other, tAIUnknownSlot* slot, const t4Vector& direction, float impulse)
 {
-    float angle = minradian(Unknown1B0 - slot->Unknown04);
+    float angle = minradian(Unknown1B0 - slot->Theta);
     float hardness = EA::Math::fAbs(impulse);
     if (impulse < 0.0f) {
         impulse = -500.0f < impulse ? impulse : -500.0f;
     } else {
         impulse = impulse < 500.0f ? impulse : 500.0f;
     }
-    float up = direction * Unknown2A0 * impulse;
+    float up = direction * GroundNormal * impulse;
     if (hardness > 1000.0f && Unknown424 == 2 && EA::Math::fAbs(angle) < 0.7853982f && up > 0.0f) {
         Unknown1C8 = 1.0f;
         applyJumpPop(0.0f);
@@ -171,9 +171,9 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tAIUnknownSlot* slot, const 
     if (Unknown424 == 1) {
         change = impulse * direction;
     } else {
-        change = impulse * !(direction - Unknown2A0 * (direction * Unknown2A0));
+        change = impulse * !(direction - GroundNormal * (direction * GroundNormal));
     }
-    Unknown150 += change;
+    Velocity += change;
     rumble(impulse * 0.0012f);
     if (Unknown424 == 5 || Unknown424 == 6) {
         return false;
@@ -187,8 +187,8 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tAIUnknownSlot* slot, const 
     }
     if (limit < hardness || Unknown424 == 3) {
         tAIUnknownWipeOut hit;
-        hit.Unknown00 = Unknown140 + direction * slot->Unknown00;
-        hit.Unknown10 = !Unknown150;
+        hit.Unknown00 = Position + direction * slot->XYDist;
+        hit.Unknown10 = !Velocity;
         hit.Velocity = direction;
         hit.Unknown30 = impulse;
         flagEventWipeout(hit);

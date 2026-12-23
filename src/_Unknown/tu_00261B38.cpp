@@ -65,13 +65,13 @@ void func_00261B38(void* scene, int player, int current, int selected)
     cFE3D* module = static_cast<cFE3D*>(scene);
     char index = player;
     for (int i = 0; i < 12; i++) {
-        module->Unknown20[i]->unknownSlot4(0);
+        module->Unknown20[i]->setVisible(0);
     }
-    module->Unknown20[selected]->unknownSlot4(1);
-    module->Unknown20[(selected + 1) % 12]->unknownSlot4(1);
-    module->Unknown20[(selected + 2) % 12]->unknownSlot4(1);
-    module->Unknown20[(selected + 11) % 12]->unknownSlot4(1);
-    module->Unknown20[(selected + 10) % 12]->unknownSlot4(1);
+    module->Unknown20[selected]->setVisible(1);
+    module->Unknown20[(selected + 1) % 12]->setVisible(1);
+    module->Unknown20[(selected + 2) % 12]->setVisible(1);
+    module->Unknown20[(selected + 11) % 12]->setVisible(1);
+    module->Unknown20[(selected + 10) % 12]->setVisible(1);
     cFE3DThing* thing;
     thing = static_cast<cFE3DThing*>(findByHashName(
         &cAppMan::TheAppMan->Unknown734->Scene, bxStringHash(D_003470C8[module->Unknown7C[index].getUnknown1()])));

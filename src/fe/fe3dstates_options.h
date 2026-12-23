@@ -160,14 +160,14 @@ inline void setBarArrows(cFE3DProgressBar* bar, cFE3DWidget* left, cFE3DWidget* 
 // Descriptive name: sets the keys and colours of the item an entry opens, a bar or a list.
 inline void setItemKeys(cFE3DWidget* item)
 {
-    if (item->unknownSlot23()) {
+    if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
         bar->Unknown174 = 0x1A;
         bar->Unknown16C = 0x19;
         bar->Unknown130 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
         bar->Unknown110 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
         bar->Unknown120 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-    } else if (item->unknownSlot17()) {
+    } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
         menu->setSound(4, -1);
         menu->setSound(5, -1);
@@ -177,14 +177,14 @@ inline void setItemKeys(cFE3DWidget* item)
 // Descriptive name: the same, and lets a list move sideways only (the sound page).
 inline void setSideItemKeys(cFE3DWidget* item)
 {
-    if (item->unknownSlot23()) {
+    if (item->isProgressBar()) {
         cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
         bar->Unknown174 = 0x1A;
         bar->Unknown16C = 0x19;
         bar->Unknown130 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
         bar->Unknown110 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
         bar->Unknown120 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
-    } else if (item->unknownSlot17()) {
+    } else if (item->isList()) {
         cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
         menu->Unknown154 = 2;
         menu->setSound(4, -1);

@@ -54,9 +54,9 @@ void cFE3DGroup::destroyListNode()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot10__10cFE3DGroupi);
+INCLUDE_ASM("ui/uidef", render__10cFE3DGroupi);
 #ifdef SKIP_ASM
-void cFE3DGroup::unknownSlot10(int value)
+void cFE3DGroup::render(int value)
 {
     if (Unknown14) {
         cPS2GraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->Unknown724;
@@ -73,9 +73,9 @@ void cFE3DGroup::unknownSlot10(int value)
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot11__10cFE3DGroup);
+INCLUDE_ASM("ui/uidef", renderText__10cFE3DGroup);
 #ifdef SKIP_ASM
-void cFE3DGroup::unknownSlot11()
+void cFE3DGroup::renderText()
 {
     if (Unknown14) {
         cPS2GraphicsMan* graphics = static_cast<cApplication*>(cAppMan::TheAppMan)->Unknown724;
@@ -88,14 +88,14 @@ void cFE3DGroup::unknownSlot11()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot12__10cFE3DGroup);
+INCLUDE_ASM("ui/uidef", update__10cFE3DGroup);
 #ifdef SKIP_ASM
-void cFE3DGroup::unknownSlot12()
+void cFE3DGroup::update()
 {
     if (Unknown10) {
         cListFE3DUpdateOp op;
         List.traverseFlat(&op);
-        unknownSlot8();
+        updateActivity();
     }
 }
 #endif
@@ -304,9 +304,9 @@ void* cList::traverseFlat(cListOperator* pOperator)
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot5__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", setActiveDefaultStartData__10cFE3DThing);
 #ifdef SKIP_ASM
-void cFE3DThing::unknownSlot5()
+void cFE3DThing::setActiveDefaultStartData()
 {
     if (Unknown1C == 0) {
         switch (Unknown20) {
@@ -380,24 +380,24 @@ void cFE3DThing::setTween(int kind, const t4Vector& target, int duration, int lo
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot6__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", skipActivity__10cFE3DThing);
 #ifdef SKIP_ASM
-void cFE3DThing::unknownSlot6()
+void cFE3DThing::skipActivity()
 {
     if (Unknown10 != 0 && Unknown2C == 0) {
         Unknown24 = Unknown28;
-        unknownSlot8();
+        updateActivity();
     }
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot7__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", resetActivity__10cFE3DThing);
 #ifdef SKIP_ASM
-void cFE3DThing::unknownSlot7()
+void cFE3DThing::resetActivity()
 {
     Unknown18 = 1;
     Unknown24 = 0;
-    unknownSlot8();
+    updateActivity();
 }
 #endif
 
@@ -413,23 +413,23 @@ void* getOverlay(void* object, int index)
 
 INCLUDE_ASM("ui/uidef", _GLOBAL_$I$copyMatrix__FP8t4MatrixPC8t4Matrix);
 
-INCLUDE_ASM("ui/uidef", unknownSlot7__10cFE3DGroup);
+INCLUDE_ASM("ui/uidef", resetActivity__10cFE3DGroup);
 #ifdef SKIP_ASM
-void cFE3DGroup::unknownSlot7()
+void cFE3DGroup::resetActivity()
 {
     cListFE3DResetActivityOp op;
     List.traverseFlat(&op);
-    cFE3DThing::unknownSlot7();
+    cFE3DThing::resetActivity();
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot6__10cFE3DGroup);
+INCLUDE_ASM("ui/uidef", skipActivity__10cFE3DGroup);
 #ifdef SKIP_ASM
-void cFE3DGroup::unknownSlot6()
+void cFE3DGroup::skipActivity()
 {
     cListFE3DSkipActivityOp op;
     List.traverseFlat(&op);
-    cFE3DThing::unknownSlot6();
+    cFE3DThing::skipActivity();
 }
 #endif
 
@@ -524,97 +524,97 @@ int cFE3DThing::unknownSlot27()
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot26__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isNameEntry__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot26()
+int cFE3DThing::isNameEntry()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot25__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isColouredText__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot25()
+int cFE3DThing::isColouredText()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot24__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isText__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot24()
+int cFE3DThing::isText()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot23__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isProgressBar__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot23()
+int cFE3DThing::isProgressBar()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot22__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isEntry__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot22()
+int cFE3DThing::isEntry()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot21__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isGroup__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot21()
+int cFE3DThing::isGroup()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot20__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isTiledIcon__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot20()
+int cFE3DThing::isTiledIcon()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot19__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isIcon__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot19()
+int cFE3DThing::isIcon()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot18__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isMenu__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot18()
+int cFE3DThing::isMenu()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot17__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isList__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot17()
+int cFE3DThing::isList()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot16__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isDialog__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot16()
+int cFE3DThing::isDialog()
 {
     return 0;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot15__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", isWidget__10cFE3DThing);
 #ifdef SKIP_ASM
-int cFE3DThing::unknownSlot15()
+int cFE3DThing::isWidget()
 {
     return 0;
 }
@@ -668,19 +668,19 @@ INCLUDE_ASM("ui/uidef", getPosition__10cFE3DThingP8t4Vector);
 
 INCLUDE_ASM("ui/uidef", getPositionPtr__10cFE3DThing);
 
-INCLUDE_ASM("ui/uidef", unknownSlot12__10cFE3DThing);
+INCLUDE_ASM("ui/uidef", update__10cFE3DThing);
 #ifdef SKIP_ASM
-void cFE3DThing::unknownSlot12()
+void cFE3DThing::update()
 {
-    unknownSlot8();
+    updateActivity();
 }
 #endif
 
-void cFE3DThing::unknownSlot11()
+void cFE3DThing::renderText()
 {
 }
 
-void cFE3DThing::unknownSlot10(int value)
+void cFE3DThing::render(int value)
 {
 }
 
@@ -706,7 +706,7 @@ void cFE3DThing::unknownSlot9(const tVec4F& value)
 }
 #endif
 
-void cFE3DThing::unknownSlot8()
+void cFE3DThing::updateActivity()
 {
 }
 
@@ -726,17 +726,17 @@ INCLUDE_ASM("ui/uidef", setTweenReversed__10cFE3DThingi);
 
 INCLUDE_ASM("ui/uidef", isTweenReversed__10cFE3DThing);
 
-INCLUDE_ASM("ui/uidef", unknownSlot4__10cFE3DThingi);
+INCLUDE_ASM("ui/uidef", setVisible__10cFE3DThingi);
 #ifdef SKIP_ASM
-void cFE3DThing::unknownSlot4(int value)
+void cFE3DThing::setVisible(int value)
 {
     Unknown14 = value;
 }
 #endif
 
-INCLUDE_ASM("ui/uidef", unknownSlot3__10cFE3DThingi);
+INCLUDE_ASM("ui/uidef", setActive__10cFE3DThingi);
 #ifdef SKIP_ASM
-void cFE3DThing::unknownSlot3(int value)
+void cFE3DThing::setActive(int value)
 {
     Unknown10 = value;
 }

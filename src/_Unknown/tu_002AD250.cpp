@@ -9,9 +9,9 @@
 #include "fe/fe3dstate.h"
 #include "fe/fe3dscene.h"
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot5__11cFE3DWidget);
+INCLUDE_ASM("_Unknown/tu_002AD250", setActiveDefaultStartData__11cFE3DWidget);
 #ifdef SKIP_ASM
-void cFE3DWidget::unknownSlot5()
+void cFE3DWidget::setActiveDefaultStartData()
 {
     switch (Unknown20) {
     case 3:
@@ -22,16 +22,16 @@ void cFE3DWidget::unknownSlot5()
         break;
     }
     default:
-        cFE3DThing::unknownSlot5();
+        cFE3DThing::setActiveDefaultStartData();
         break;
     }
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot7__11cFE3DWidget);
+INCLUDE_ASM("_Unknown/tu_002AD250", resetActivity__11cFE3DWidget);
 #ifdef SKIP_ASM
 // Starts a tween: a relative one (kinds 2 and 4) becomes the absolute one, its target worked out from the start.
-void cFE3DWidget::unknownSlot7()
+void cFE3DWidget::resetActivity()
 {
     switch (Unknown20) {
     case 2:
@@ -55,11 +55,11 @@ void cFE3DWidget::unknownSlot7()
     Unknown18 = 1;
     Unknown24 = 0;
     Unknown30 = 0;
-    unknownSlot8();
+    updateActivity();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot8__11cFE3DWidget);
+INCLUDE_ASM("_Unknown/tu_002AD250", updateActivity__11cFE3DWidget);
 #ifdef SKIP_ASM
 // Descriptive names.
 static inline float clamp(float x, float low, float high) { return x < low ? low : high < x ? high : x; }
@@ -73,16 +73,16 @@ static inline void clampColour(tVec4F& colour, float low, float high)
 }
 
 // Steps the tween: 1 moves the widget, 3 sets its size and 5 its colour.
-void cFE3DWidget::unknownSlot8()
+void cFE3DWidget::updateActivity()
 {
     if (!Unknown10 || !Unknown20) {
         return;
     }
     if (!Unknown1C) {
-        unknownSlot5();
-        unknownSlot7();
+        setActiveDefaultStartData();
+        resetActivity();
     } else if (!Unknown18) {
-        unknownSlot7();
+        resetActivity();
     }
     float t = static_cast<float>(Unknown24) / static_cast<float>(Unknown28);
     const t4Vector* from;
@@ -126,7 +126,7 @@ void cFE3DWidget::unknownSlot8()
     if (Unknown24 > Unknown28) {
         Unknown24 = 0;
         if (Unknown2C == 0) {
-            unknownSlot3(0);
+            setActive(0);
         } else if (Unknown2C == 2) {
             Unknown30 = !Unknown30;
         }
@@ -134,15 +134,15 @@ void cFE3DWidget::unknownSlot8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", _GLOBAL_$I$unknownSlot29__11cFE3DWidgeti);
+INCLUDE_ASM("_Unknown/tu_002AD250", _GLOBAL_$I$setFocus__11cFE3DWidgeti);
 
-void cFE3DWidget::unknownSlot39()
+void cFE3DWidget::format()
 {
 }
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot15__11cFE3DWidget);
+INCLUDE_ASM("_Unknown/tu_002AD250", isWidget__11cFE3DWidget);
 #ifdef SKIP_ASM
-int cFE3DWidget::unknownSlot15()
+int cFE3DWidget::isWidget()
 {
     return 1;
 }
@@ -174,9 +174,9 @@ void cFE3DWidget::unknownSlot37(t4Vector* out)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot36__11cFE3DWidgetP8t4VectorT1);
+INCLUDE_ASM("_Unknown/tu_002AD250", getExtent__11cFE3DWidgetP8t4VectorT1);
 #ifdef SKIP_ASM
-void cFE3DWidget::unknownSlot36(t4Vector* min, t4Vector* max)
+void cFE3DWidget::getExtent(t4Vector* min, t4Vector* max)
 {
     t4Vector size;
     min->x() = getPositionPtr()->Vector.X;
@@ -189,33 +189,33 @@ void cFE3DWidget::unknownSlot36(t4Vector* min, t4Vector* max)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot35__11cFE3DWidgetRC6tVec4F);
+INCLUDE_ASM("_Unknown/tu_002AD250", setDisabledFocusedColour__11cFE3DWidgetRC6tVec4F);
 #ifdef SKIP_ASM
-void cFE3DWidget::unknownSlot35(const tVec4F& value)
+void cFE3DWidget::setDisabledFocusedColour(const tVec4F& value)
 {
     Unknown0DC = value;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot34__11cFE3DWidgetRC6tVec4F);
+INCLUDE_ASM("_Unknown/tu_002AD250", setDisabledColour__11cFE3DWidgetRC6tVec4F);
 #ifdef SKIP_ASM
-void cFE3DWidget::unknownSlot34(const tVec4F& value)
+void cFE3DWidget::setDisabledColour(const tVec4F& value)
 {
     Unknown0CC = value;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot33__11cFE3DWidgetRC6tVec4F);
+INCLUDE_ASM("_Unknown/tu_002AD250", setUnfocusedColour__11cFE3DWidgetRC6tVec4F);
 #ifdef SKIP_ASM
-void cFE3DWidget::unknownSlot33(const tVec4F& value)
+void cFE3DWidget::setUnfocusedColour(const tVec4F& value)
 {
     Unknown0BC = value;
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot32__11cFE3DWidgetRC6tVec4F);
+INCLUDE_ASM("_Unknown/tu_002AD250", setFocusedColour__11cFE3DWidgetRC6tVec4F);
 #ifdef SKIP_ASM
-void cFE3DWidget::unknownSlot32(const tVec4F& value)
+void cFE3DWidget::setFocusedColour(const tVec4F& value)
 {
     Unknown0AC = value;
 }
@@ -223,11 +223,11 @@ void cFE3DWidget::unknownSlot32(const tVec4F& value)
 
 INCLUDE_ASM("_Unknown/tu_002AD250", updateColour__11cFE3DWidget);
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot31__11cFE3DWidgeti);
+INCLUDE_ASM("_Unknown/tu_002AD250", setEnabled__11cFE3DWidgeti);
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot30__11cFE3DWidgeti);
+INCLUDE_ASM("_Unknown/tu_002AD250", setStatic__11cFE3DWidgeti);
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot29__11cFE3DWidgeti);
+INCLUDE_ASM("_Unknown/tu_002AD250", setFocus__11cFE3DWidgeti);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", isEnabled__11cFE3DWidget);
 #ifdef SKIP_ASM
@@ -268,13 +268,13 @@ void cFE3DWidget::sendInput(int type, int value)
     D_00347E10.Unknown00 = type;
     D_00347E10.Index = value;
     D_00347E10.Unknown3C = 1;
-    unknownSlot28(&D_00347E10);
+    onInput(&D_00347E10);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002AD250", unknownSlot28__11cFE3DWidgetPC14tFE3DUnknown74);
+INCLUDE_ASM("_Unknown/tu_002AD250", onInput__11cFE3DWidgetPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-int cFE3DWidget::unknownSlot28(const tFE3DUnknown74* message)
+int cFE3DWidget::onInput(const tFE3DUnknown74* message)
 {
     return 0;
 }

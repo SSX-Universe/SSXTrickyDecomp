@@ -110,7 +110,7 @@ void cAIWorld::update()
     if (i < count) {
         ageEntries();
         for (i = 0; i < count; i++) {
-            func_001160F8(cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Unknown140);
+            func_001160F8(cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i]->Position);
         }
         if (useCamera) {
             func_001160F8(t4Vector(cAppMan::TheAppMan->Unknown730->Views[0].Unknown10->getSharedShot()->Unknown00, 1.0f));

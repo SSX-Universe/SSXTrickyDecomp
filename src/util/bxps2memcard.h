@@ -129,23 +129,23 @@ public:
 
     /* 0x04 */ int State;
     /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
+    /* 0x0C */ int TitleLineFeed;
     /* 0x10 */ int Device; // the current device
     /* 0x14 */ int MaxFiles;
-    /* 0x18 */ int Unknown18; // an open libmc file, -1 for none
+    /* 0x18 */ int FileHandle; // an open libmc file, -1 for none
     /* 0x1C */ int DeleteSlot;
     /* 0x20 */ int TransferSize;
     /* 0x24 */ int SaveDataSize;
-    /* 0x28 */ int Unknown28;
+    /* 0x28 */ int FileSlot;
     /* 0x2C */ char* TransferData;
     /* 0x30 */ void* LoadBuffer;
-    /* 0x34 */ int Unknown34;
-    /* 0x38 */ int Unknown38;
-    /* 0x3C */ bool Unknown3C; // a card info request is running
+    /* 0x34 */ int LoadSize;
+    /* 0x38 */ int LoadHandle;
+    /* 0x3C */ bool InfoPending; // a card info request is running
     /* 0x40 */ int ReadFailed;
     /* 0x44 */ int WriteFailed;
     /* 0x48 */ int Unknown48;
-    /* 0x4C */ int Unknown4C;
+    /* 0x4C */ int NumDirEntries;
     /* 0x50 */ char TitleString[0x21];
     /* 0x71 */ char IconPath[0x40];
     /* 0xB1 */ char FileName[0x40];

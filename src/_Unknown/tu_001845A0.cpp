@@ -429,7 +429,7 @@ void cStartScreenSingle::unknownSlot7()
 
     box->init();
     box->setFont(&Picture);
-    box->Unknown6C = 0;
+    box->HasShadow = 0;
     box->setScale(1.0f, 1.0f);
     switch (Unknown3CC4) {
     case 1:

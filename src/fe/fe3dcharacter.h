@@ -36,8 +36,8 @@ class cFE3DCharacter : public cFE3DThing {
 public:
     cFE3DCharacter(int value);
     virtual ~cFE3DCharacter();
-    virtual void unknownSlot10(int value);
-    virtual void unknownSlot12();
+    virtual void render(int value);
+    virtual void update();
 
     void func_00266190(int value);
     void func_00266208();

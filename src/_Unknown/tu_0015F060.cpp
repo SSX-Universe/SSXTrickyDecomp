@@ -522,7 +522,7 @@ void cAIUnknown46C0::func_00160680(cBoarderSequence* sequence, float delta)
 {
     float x = Unknown24->Unknown268.X;
     float lengthX = EA::Math::fAbs(x);
-    float y = Unknown24->Unknown1FC.X;
+    float y = Unknown24->Brake.X;
     float lengthY = EA::Math::fAbs(y);
     float blend = Unknown24->Unknown208.X;
     int style = Unknown24->Unknown420;
@@ -681,7 +681,7 @@ INCLUDE_ASM("_Unknown/tu_0015F060", func_00161118__14cAIUnknown46C0P16cBoarderSe
 void cAIUnknown46C0::func_00161118(cBoarderSequence* sequence, float delta)
 {
     float weight = Unknown24->Unknown208.X;
-    float speed = Unknown24->Unknown214.X;
+    float speed = Unknown24->Lean.X;
     float amount = EA::Math::fAbs(speed);
     int style = Unknown24->Unknown420;
     int kind = Unknown24->Unknown1DC;
@@ -762,7 +762,7 @@ int cAIUnknown46C0::func_001613A0(cBoarderSequence* sequence)
 {
     Layers[0].func_00203BD8(sequence);
     cBoarder* rider = Unknown24;
-    rider->Unknown1FC.clear();
+    rider->Brake.clear();
     rider->Unknown208.clear();
     return play(0x1FF, 0, 5);
 }

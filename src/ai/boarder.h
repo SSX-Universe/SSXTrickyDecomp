@@ -36,7 +36,7 @@ class cBoarder : public cBoarderCache, public cBoarderState {
 public:
     // Descriptive name: the point a distance ahead of the rider, the way he moves. In line in functions 0x118610 and 0x118830:
     // written in place, they drop to 83.9% and 97.6%.
-    t4Vector getAhead(float distance) const { return Unknown140 + distance * !Unknown150; }
+    t4Vector getAhead(float distance) const { return Position + distance * !Velocity; }
 
     cBoarder();
     virtual ~cBoarder();
@@ -264,10 +264,10 @@ public:
     /* 0x4AA0 */ t4Matrix Unknown4AA0;
     /* 0x4AE0 */ t4Matrix Unknown4AE0[50];
     /* 0x5760 */ tAIUnknown5760 Unknown5760;
-    /* 0x57A0 */ cEventPath* Unknown57A0;
-    /* 0x57A4 */ cAIPath* Unknown57A4;
+    /* 0x57A0 */ cEventPath* TrackPath;
+    /* 0x57A4 */ cAIPath* AIPath;
     /* 0x57A8 */ char Unknown57A8[8];
-    /* 0x57B0 */ cAirPredictor Unknown57B0;
+    /* 0x57B0 */ cAirPredictor AirPredictor;
     /* 0x5820 */ cAIUnknown5820 Unknown5820;
     /* 0x5AE0 */ cBoarderHandler* Unknown5AE0;
     /* 0x5AE4 */ int Unknown5AE4;

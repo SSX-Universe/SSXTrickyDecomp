@@ -43,16 +43,16 @@ void cCruiseControl::update(const tControlCmd& cmd)
     if (id == 0x221) {
         Unknown268.RateSlide(0.0f, 2.0f);
     } else {
-        Unknown268.RateSlide(Unknown214.X, 2.0f);
+        Unknown268.RateSlide(Lean.X, 2.0f);
         if (!unknown && Unknown10) {
             moveBrake(0.0f);
-            if (Unknown1FC.X == 0.0f) {
+            if (Brake.X == 0.0f) {
                 setControlState(0xE);
                 func_00122D90(1);
                 return;
             }
-        } else if (Unknown208.X > 0.0f && EA::Math::fAbs(Unknown214.X) < 0.2f && Unknown1FC.X == 0.0f &&
-                   ~Unknown150 < 833.3333f) {
+        } else if (Unknown208.X > 0.0f && EA::Math::fAbs(Lean.X) < 0.2f && Brake.X == 0.0f &&
+                   ~Velocity < 833.3333f) {
             Unknown46C0.play(0x221, 0, 5);
         }
     }
@@ -62,7 +62,7 @@ void cCruiseControl::update(const tControlCmd& cmd)
     func_00103660();
     lookBehind();
     playLeanAnim();
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
@@ -92,8 +92,8 @@ void cCruiseControl::lookBehind()
     }
     for (int i = 0; i < cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown88; i++) {
         if (i != Unknown460) {
-            float angle = minradian(Slots[i].Unknown04 - Unknown1B0);
-            if (Slots[i].Unknown00 < 1477.6294f && EA::Math::fAbs(angle) > 2.0943952f) {
+            float angle = minradian(Slots[i].Theta - Unknown1B0);
+            if (Slots[i].XYDist < 1477.6294f && EA::Math::fAbs(angle) > 2.0943952f) {
                 Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 3) |
                     Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 4) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 9) |
                     Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 5));
@@ -130,8 +130,8 @@ void cCruiseControl::func_00103660()
         if (i != Unknown460) {
             bool isClose = Unknown118 && Unknown120 == i && Unknown124 < 3 && Unknown124 >= 0;
             if (isClose) {
-                float angle = minradian(Slots[i].Unknown04 - Unknown1B0);
-                if (Slots[i].Unknown00 < 1000.13214f && EA::Math::fAbs(angle) > 1.0471976f) {
+                float angle = minradian(Slots[i].Theta - Unknown1B0);
+                if (Slots[i].XYDist < 1000.13214f && EA::Math::fAbs(angle) > 1.0471976f) {
                     Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 3) |
                         Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 4) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 9) |
                         Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 10) |
@@ -162,8 +162,8 @@ INCLUDE_ASM("_Unknown/tu_00102FB0", playLeanAnim__14cCruiseControl);
 void cCruiseControl::playLeanAnim()
 {
     if (Unknown46C0.getCurrentAnimCategory(1) == 8) {
-        float lean = EA::Math::fAbs(Unknown214.X);
-        if (lean > 0.5502836f && Unknown214.X * Unknown214.Y > 0.0f && func_0023D4D8() % 96 == 0) {
+        float lean = EA::Math::fAbs(Lean.X);
+        if (lean > 0.5502836f && Lean.X * Lean.Y > 0.0f && func_0023D4D8() % 96 == 0) {
             Unknown46C0.setGraftingMask(Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 9) |
                 Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 10) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 11) |
                 Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 12) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 5) |
@@ -216,7 +216,7 @@ void cChangeFakieControl::gainFocus(int previous)
     float heading = isFakie ? 3.1415927f : 0.0f;
     cAIUnknown46C0* animation = &rider->Unknown46C0;
     animation->setHeadingOffset(heading);
-    rider->Unknown214.X = -rider->Unknown214.X;
+    rider->Lean.X = -rider->Lean.X;
     rider->Unknown244.X = -rider->Unknown244.X;
     rider->Unknown268.RateSlide(0.0f, 2.0f);
     if (rider->Unknown420 == 2) {
@@ -248,7 +248,7 @@ void cChangeFakieControl::update(const tControlCmd& cmd)
     }
     setupLean(cmd.CruiseCmd.getUnknown5());
     moveCrouch(cmd.CruiseCmd.getUnknown11());
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
@@ -260,7 +260,7 @@ INCLUDE_ASM("_Unknown/tu_00102FB0", loseFocus__19cChangeFakieControli);
 void cChangeFakieControl::loseFocus(int next)
 {
     cBoarder* rider = this;
-    rider->Unknown1FC.clear();
+    rider->Brake.clear();
 }
 #endif
 
@@ -288,7 +288,7 @@ void cBumpControl::update(const tControlCmd& cmd)
     } else {
         setControlState(3);
     }
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
@@ -301,7 +301,7 @@ void cBumpControl::loseFocus(int next)
 {
     cBoarder* rider = this;
     rider->Unknown208.clear();
-    rider->Unknown1FC.clear();
+    rider->Brake.clear();
     cBumpControlState::Unknown08 = 0.0f;
     Unknown0C = 0.0f;
 }
@@ -334,13 +334,13 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
 {
     int id = Unknown46C0.getCurrentAnimID(0);
     if (id == 0x203 || id == 0x204) {
-        Unknown150 *= 0.99f;
+        Velocity *= 0.99f;
     } else if (id == 0x202) {
         float turn = cmd.CruiseCmd.getUnknown5();
         if (Unknown418 >= 0) {
             turn = 1.0f;
         }
-        if (EA::Math::fAbs(turn) > 0.5f || Unknown180 * Unknown150 < 0.0f) {
+        if (EA::Math::fAbs(turn) > 0.5f || Unknown180 * Velocity < 0.0f) {
             Unknown1B4 ^= 1;
             Unknown46C0.setHeadingOffset(Unknown1B4 ? 3.1415927f : 0.0f);
             Unknown46C0.setUnknown014(Unknown1B4);
@@ -359,7 +359,7 @@ void cFakieCruiseControl::update(const tControlCmd& cmd)
     } else if (id == 0x1FF || id == 0x221) {
         setControlState(3);
     }
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
@@ -371,7 +371,7 @@ INCLUDE_ASM("_Unknown/tu_00102FB0", loseFocus__19cFakieCruiseControli);
 void cFakieCruiseControl::loseFocus(int next)
 {
     cBoarder* rider = this;
-    rider->Unknown1FC.clear();
+    rider->Brake.clear();
     rider->Unknown208.clear();
 }
 #endif
@@ -387,7 +387,7 @@ void cJumpControl::update(const tControlCmd& cmd)
     } else {
         setupLean(0.0f);
     }
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
@@ -415,7 +415,7 @@ void cLandHardControl::loseFocus(int next)
     func_00122D70();
     cBoarder* rider = this;
     rider->Unknown208.clear();
-    rider->Unknown1FC.clear();
+    rider->Brake.clear();
     rider->Unknown268.clear();
 }
 #endif
@@ -434,13 +434,13 @@ void cLandHardControl::update(const tControlCmd& cmd)
     } else if (id == 0x202) {
         setControlState(5);
     }
-    if (Unknown150 * Unknown180 < 0.0f) {
+    if (Velocity * Unknown180 < 0.0f) {
         setupLean(-cmd.CruiseCmd.getUnknown5());
     } else {
         setupLean(cmd.CruiseCmd.getUnknown5());
     }
     setupCrouchBrake(0.0f, cmd.CruiseCmd.getUnknown17());
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
@@ -469,7 +469,7 @@ void cLandNormalControl::gainFocus(int previous)
             Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 6) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 7) |
             Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 8) | Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 1) |
             Unknown79C.getMask(Unknown79C.Unknown3D3C[0], 2));
-        t4Vector direction = !Unknown150;
+        t4Vector direction = !Velocity;
         direction = !(direction - direction * Unknown1A0 * Unknown1A0);
         if (EA::Math::fAbs(Unknown180 * direction) > 0.866f) {
             Unknown46C0.play(0x20C, 0, 5);
@@ -509,17 +509,17 @@ void cLandNormalControl::update(const tControlCmd& cmd)
         }
     }
     if (!cmd.CruiseCmd.Unknown2) {
-        if (Unknown150 * Unknown180 < 0.0f) {
+        if (Velocity * Unknown180 < 0.0f) {
             setupLean(-cmd.CruiseCmd.getUnknown5());
         } else {
             setupLean(cmd.CruiseCmd.getUnknown5());
         }
     }
-    if (Unknown1FC.X == 0.0f) {
+    if (Brake.X == 0.0f) {
         float crouch = cmd.CruiseCmd.getUnknown11();
         Unknown208.RateSlide(crouch < cLandNormalControlState::Unknown08 ? cLandNormalControlState::Unknown08 : crouch, 8.333334f);
     }
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
@@ -551,9 +551,9 @@ INCLUDE_ASM("_Unknown/tu_00102FB0", gainFocus__15cPrewindControli);
 void cPrewindControl::gainFocus(int previous)
 {
     cBoarder* rider = this;
-    rider->Unknown214.RateSlide(0.0f, 6.6666665f);
+    rider->Lean.RateSlide(0.0f, 6.6666665f);
     rider->Unknown268.RateSlide(0.0f, 6.6666665f);
-    rider->Unknown1FC.RateSlide(0.0f, 6.6666665f);
+    rider->Brake.RateSlide(0.0f, 6.6666665f);
     rider->Unknown46C0.func_0015F050();
     Unknown46C0.play(0x217, 0, 5);
     cPrewindControlState::Unknown08 = 0;
@@ -609,13 +609,13 @@ void cPrewindControl::update(const tControlCmd& cmd)
             slidePrewind(cmd.CruiseCmd.getUnknown11(), Unknown1B4 ^ 1, &Unknown22C, rate);
         }
         turn = bracket(-0.5f, turn, 0.5f);
-        if (Unknown150 * Unknown180 > 0.0f) {
+        if (Velocity * Unknown180 > 0.0f) {
             setupLean(turn);
         } else if (turn != 0.0f) {
             cPrewindControlState::Unknown08 = 1;
         }
     }
-    if (cmd.CruiseCmd.Reset || !Unknown290) {
+    if (cmd.CruiseCmd.Reset || !SurfaceType) {
         Unknown304 = !cmd.CruiseCmd.Reset;
         resetToPath(101.46069f);
     }
@@ -628,6 +628,6 @@ void cPrewindControl::loseFocus(int next)
 {
     func_0011D038(false, false);
     cBoarder* rider = this;
-    rider->Unknown1FC.clear();
+    rider->Brake.clear();
 }
 #endif
