@@ -20,13 +20,18 @@
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: adds a line of text to a list.
-inline void addListText(cFE3DState* state, cFE3DWList* list, int id, int textId)
+// Descriptive name: fills a list with its two choices.
+inline void addListChoices(cFE3DState* state, cFE3DWList* list, int firstId, int firstTextId, int secondId, int secondTextId)
 {
     cFE3DWSingleLineText* text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, D_00337C58->Unknown60);
-    text->ID = id;
-    text->func_002B15E8(textId);
+    text->ID = firstId;
+    text->func_002B15E8(firstTextId);
     list->unknownSlot40(text);
+    text = new ("f3wsngltxt", 0) cFE3DWSingleLineText(state, list, D_00337C58->Unknown60);
+    text->ID = secondId;
+    text->func_002B15E8(secondTextId);
+    list->unknownSlot40(text);
+    list->unknownSlot39();
 }
 #endif
 
@@ -564,7 +569,6 @@ INCLUDE_RODATA("fe/fe3dstates_options", D_003B4080);
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A36E8__17cFE3DStateOptions);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
 void cFE3DStateOptions::func_002A36E8()
 {
     cFE3DWGroup* page = Unknown7C[1].Unknown8;
@@ -580,7 +584,7 @@ void cFE3DStateOptions::func_002A36E8()
         float height = func_002759C8(picture)->ScaleY * 0.8f;
         icon->Unknown110 = picture;
         icon->func_002AD7E8(width, height, 0.0f, 0.0f);
-        icon->func_002ACB20(t4Vector(D_003D35A8 + D_003483C8[i].X, D_0034845C + D_003483C8[i].Y, 0.0f, 1.0f));
+        icon->func_002ACB70(D_003D35A8 + D_003483C8[i].X, D_0034845C + D_003483C8[i].Y, 0.0f, 1.0f);
         page->func_002762E0(icon);
     }
     for (int group = 0; group < 3; group++) {
@@ -588,18 +592,18 @@ void cFE3DStateOptions::func_002A36E8()
         int count;
         // Retail tests for the second group twice and sets the same values both times.
         if (group == 1) {
-            count = 9;
             table = D_00348338;
+            count = 9;
         }
         if (group == 0) {
-            count = 7;
             table = D_003482C8;
-        } else if (group == 1) {
-            count = 9;
-            table = D_00348338;
-        } else if (group == 2) {
             count = 7;
+        } else if (group == 1) {
+            table = D_00348338;
+            count = 9;
+        } else if (group == 2) {
             table = D_00348258;
+            count = 7;
         }
         UnknownC0[group] = new ("f3ctrlcfggrp", 0) cFE3DWGroup(this, page);
         for (int i = 0; i < count; i++) {
@@ -607,12 +611,12 @@ void cFE3DStateOptions::func_002A36E8()
                 cFE3DWSingleLineText(this, UnknownC0[group], D_00337C58->Unknown60);
             text->Unknown70 = 0;
             text->func_002B15E8(table[i].Unknown0C);
-            text->func_002ACB20(t4Vector(table[i].X, table[i].Y, 0.0f, 1.0f));
+            text->func_002ACB70(table[i].X, table[i].Y, 0.0f, 1.0f);
             text->func_002B4A80(0.8f);
             UnknownC0[group]->func_002762E0(text);
         }
         UnknownC0[group]->unknownSlot4(0);
-        UnknownC0[group]->func_002ACB20(t4Vector(D_003D35A8, D_0034845C, 0.0f, 1.0f));
+        UnknownC0[group]->func_002ACB70(D_003D35A8, D_0034845C, 0.0f, 1.0f);
         page->func_002762E0(UnknownC0[group]);
     }
     UnknownC0[2]->unknownSlot4(1);
@@ -697,15 +701,11 @@ void cFE3DStateOptions::func_002A36E8()
     }
     for (int i = 0; i < 2; i++) {
         cFE3DWList* list = static_cast<cFE3DWList*>(getItem(&menu->List, i));
-        addListText(this, list, 4, 0xD5);
-        addListText(this, list, 5, 0xD7);
-        list->unknownSlot39();
+        addListChoices(this, list, 4, 0xD5, 5, 0xD7);
     }
     for (int i = 0; i < 2; i++) {
         cFE3DWList* list = static_cast<cFE3DWList*>(getItem(&menu->List, i + 2));
-        addListText(this, list, 6, 0xB7);
-        addListText(this, list, 7, 0xDA);
-        list->unknownSlot39();
+        addListChoices(this, list, 6, 0xB7, 7, 0xDA);
     }
     menu->unknownSlot39();
 }
