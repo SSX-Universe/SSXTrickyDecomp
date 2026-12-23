@@ -37,6 +37,7 @@ else
     python3 tools/matching_report.py --without-libraries "$REPORT" > "$T/report.log" || STATUS=1
 fi
 head -1 "$T/report.log"
+sed -n '/without a row/,$p' "$T/report.log"        # listed only: the rows are written with the reports
 [ $STATUS = 0 ] || echo "FAIL: no matching report"
 python3 tools/funcs_lost.py "$T/base.md" "$REPORT" | tee "$T/lost.txt"
 CALLEES=0

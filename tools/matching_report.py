@@ -258,6 +258,17 @@ def write_graphic(rows, date, desc):
     print(f"Wrote {GRAPHIC.relative_to(ROOT)}")
 
 
+def list_missing_rows(rows):
+    """Every partial needs a row in doc/problematic_functions.md; prints the ones without."""
+    named = set()
+    for line in (ROOT / "doc" / "problematic_functions.md").read_text().splitlines():
+        if line.startswith("| `"):
+            named.update(re.findall(r"`([^`]+)`", line.split("|")[1]))
+    missing = [f"{unit}: {name}" for unit, name, _, _, status, _ in rows if status == "Partial" and name not in named]
+    if missing:
+        print(f"{len(missing)} partial(s) without a row in doc/problematic_functions.md:", *missing, sep="\n  ")
+
+
 def main():
     if not OBJDIFF_JSON.exists() or not (ROOT / "obj" / "target").exists() or not (ROOT / "obj" / "current").exists():
         sys.exit("obj/target, obj/current or objdiff.json missing. Run `./configure.py -c --objects && ninja -j3` first.")
@@ -281,6 +292,7 @@ def main():
     write_markdown(rows, kept, date, desc, output, unbuilt)
     if output == OUTPUT:
         write_graphic(rows, date, desc)
+    list_missing_rows(rows)
 
 
 if __name__ == "__main__":
