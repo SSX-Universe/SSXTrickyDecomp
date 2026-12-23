@@ -905,6 +905,7 @@ void cReplayControlOverlay::func_001EDED0(int value)
 INCLUDE_ASM("ui/replayoverlay", func_001EDEF0__21cReplayControlOverlay);
 #ifdef SKIP_ASM
 // 99.2%, see doc/problematic_functions.md
+// 99.2%, see doc/problematic_functions.md
 void cReplayControlOverlay::func_001EDEF0()
 {
     if (Unknown4A4 || Unknown488) {
@@ -930,8 +931,7 @@ void cReplayControlOverlay::func_001EDEF0()
         func_001A9F80(1, left, y, 409.6f, 9.0f);
         graphics->SetTexture(-1, 0);
         if (Unknown4A8) {
-            int i = 1;
-            if (i < Unknown378.Unknown74->Unknown000) do {
+            for (int i = 1; i < Unknown378.Unknown74->Unknown000; i++) {
                 int tick = Unknown378.Unknown74->func_001953A0(i);
                 if (D_00337C58->Unknown730->Unknown40->isPlaybackInput() && tick == D_00337C58->Unknown730->Unknown40->Unknown34) {
                     D_00337FE8.func_0014EEE8(cyan);
@@ -942,8 +942,7 @@ void cReplayControlOverlay::func_001EDEF0()
                 D_00337FE8.func_0019C1E8(x, y - 6.0f, x, y);
                 x += 1.0f;
                 D_00337FE8.func_0019C1E8(x, y - 6.0f, x, y);
-                i++;
-            } while (i < Unknown378.Unknown74->Unknown000);
+            }
         }
         float progress = now / total;
         D_00337FE8.func_0014EEE8(yellow);
@@ -1433,18 +1432,16 @@ void cReplayOverlay::func_001EFEF0()
 
 INCLUDE_ASM("ui/replayoverlay", func_001F00C8__14cReplayOverlay);
 #ifdef SKIP_ASM
+// 89.1%, see doc/problematic_functions.md
 void cReplayOverlay::func_001F00C8()
 {
     int pad = 0;
-    int i = 0;
-    if (i < D_00337C58->Pads->NumPads) {
-        do {
-            if (D_00337C58->Pads->GetPad(i) == D_003381E0) {
-                pad = i;
-                break;
-            }
-            i++;
-        } while (i < D_00337C58->Pads->NumPads);
+    bool found = false;
+    for (int i = 0; i < D_00337C58->Pads->NumPads && !found; i++) {
+        if (D_00337C58->Pads->GetPad(i) == D_003381E0) {
+            pad = i;
+            found = true;
+        }
     }
     int answer = func_001AAC08(pad);
     if (answer == 1) {

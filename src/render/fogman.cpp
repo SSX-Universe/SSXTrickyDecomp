@@ -86,14 +86,10 @@ void cFogObjMan::func_001C9BA8()
         Volumes[i] = 0;
     }
     NumVolumes = D_00346488.Resolver.Header->NumFogVolumes;
-    int i = 0;
-    if (i < NumVolumes) {
-        do {
-            tPS2ParticleModel* data = func_00252318(&D_00346488, i);
-            data->Volume = Volumes[i] = new ("FogVolume", 0) cPS2FogVolume;
-            data->Volume->unknownSlot1(data);
-            i++;
-        } while (i < NumVolumes);
+    for (int i = 0; i < NumVolumes; i++) {
+        tPS2ParticleModel* data = func_00252318(&D_00346488, i);
+        data->Volume = Volumes[i] = new ("FogVolume", 0) cPS2FogVolume;
+        data->Volume->unknownSlot1(data);
     }
 }
 #endif

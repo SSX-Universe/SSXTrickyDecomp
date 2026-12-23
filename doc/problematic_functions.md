@@ -365,3 +365,5 @@ list when its function matches. `python3 tools/check_func.py --unit <unit>` prin
 `mfc1` (173 sites in 73 functions), even where the score drops for now: a drop means something else in the function
 is still wrong. Other conversions stay plain casts. The counts by unit and by function are in
 [evidence/float_to_int_f4.md](evidence/float_to_int_f4.md); to find the functions that use it, search `src/` for its name.
+| `func_001EDEF0__21cReplayControlOverlay` | `ui/replayoverlay` | 99.2% | Retail loads the list (0x3EC) again after its first use in two places, ours keeps it in a register. | - |
+| `func_001F00C8__14cReplayOverlay` | `ui/replayoverlay` | 89.1% | Retail leaves the pad search without a flag. | while, break (53.6), continue, an inline returning the pad (80.7) |
