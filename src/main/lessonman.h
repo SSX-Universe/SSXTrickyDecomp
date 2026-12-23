@@ -243,7 +243,7 @@ public:
     /* 0x4F8 */ int Unknown4F8;
     /* 0x4FC */ char Unknown4FC[0x10];
     /* 0x50C */ int Unknown50C;
-    /* 0x510 */ int Unknown510;
+    /* 0x510 */ tRiderId Unknown510; // the rider the lesson is for
     /* 0x514 */ cGameTrickInfo TrickInfo;
     /* 0x53C */ float Unknown53C;
 };
