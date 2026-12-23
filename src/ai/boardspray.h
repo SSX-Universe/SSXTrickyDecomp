@@ -179,6 +179,7 @@ public:
     void func_0012C178(); // empties it
     void func_0012C7E0(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
     void func_0012D890();
+    void func_0012CCC8(cBoarder* boarder, float speed);
     void func_0012D108(cBoarder* boarder);
 
     /* 0x0000 */ char Unknown0000[0x10];

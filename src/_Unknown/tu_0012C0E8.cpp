@@ -3,6 +3,7 @@
 #include "ai/boardspray.h"
 #include "math/eamath.h"
 #include "bx/appman.h"
+#include "bx/bxutil.h"
 #include "render/ps2graphicsman.h"
 
 // Descriptive name: the larger of the two.
@@ -36,7 +37,7 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C4D0);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C7E0__21cAIUnknown3E0PartA320P8cBoarderRC8t4VectorT2T2);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012CCC8);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012CCC8__21cAIUnknown3E0PartA320P8cBoarderf);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D108__21cAIUnknown3E0PartA320P8cBoarder);
 
@@ -80,6 +81,34 @@ void cAIUnknown3E0Part99B0::func_0012E008(cBoarder* boarder, const t4Vector& pos
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E0E8__21cAIUnknown3E0Part99B0P8cBoarderf);
+#ifdef SKIP_ASM
+// Descriptive name: the value kept inside the range.
+static inline int clampInt(int x, int lo, int hi)
+{
+    return x < lo ? lo : (x > hi ? hi : x);
+}
+
+// Throws up spray around the board, more of it the faster the rider goes.
+void cAIUnknown3E0Part99B0::func_0012E0E8(cBoarder* boarder, float speed)
+{
+    Unknown0970.func_0012CCC8(boarder, speed);
+    if (boarder->Unknown2E0 == tUnknown2E0_2) {
+        return;
+    }
+    const tBoarderRenderVector& light = boarder->Unknown5AE0->Unknown470;
+    int count = static_cast<int>(speed * -0.00090000004f);
+    count = clampInt(count, 2, 8);
+    float spread = (0.2f - speed * 0.00051428576f) * 1.5f;
+    for (int i = 0; i < count; i++) {
+        t4Vector position = boarder->Unknown140;
+        position += frand(-40.0f, 40.0f) * boarder->Unknown320;
+        position += frand(-40.0f, 40.0f) * boarder->Unknown330;
+        func_0012E330(light, position, boarder->Unknown2A0, boarder->Unknown150, 0.1f);
+    }
+    Unknown096C = minFloat(Unknown096C + spread, 1.5f);
+    Unknown0968 = 1.0f;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E330__21cAIUnknown3E0Part99B0RC20tBoarderRenderVectorRC8t4VectorT2T2f);
 
