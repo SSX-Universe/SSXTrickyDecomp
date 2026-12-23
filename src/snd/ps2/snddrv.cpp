@@ -238,7 +238,7 @@ void SNDPLATFORM_getvoicerange(int rendermode, int* first, int* end)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_outputcaps__Fv);
 #ifdef SKIP_ASM
-// 53.9%, see doc/problematic_functions.md
+// 96.9%, see doc/problematic_functions.md
 // Fills in the output capabilities and the default settings. Returns 0.
 int SNDPLATFORM_outputcaps()
 {
@@ -272,9 +272,9 @@ int SNDPLATFORM_outputcaps()
     D_00350FB8.sso.set.outputrateiopcpu = 48000;
     D_00350FB8.sso.set.outputchannels = 2;
     D_00350FB8.sso.set.routemaincpufxtoiopcpu = 0;
-    D_00350FB8.sso.set.resamplequality = 25;
     D_00350FB8.sso.set.loadiopmodules = 1;
     D_00350FB8.sso.set.iopmodulepath = D_00353180;
+    D_00350FB8.sso.set.resamplequality = 25;
     D_00350FB8.sso.set.iopcpuresamplequality = 25;
     D_00350FB8.sso.set.virtualspkrcfg3d[0][0] = 0;
     D_00350FB8.sso.set.virtualspkrcfg3d[1][0] = 0x4000;
@@ -461,9 +461,10 @@ void SNDDRV_strcat(unsigned char* dest, const unsigned char* src)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_initpacketbuffer);
 #ifdef SKIP_ASM
-// Descriptive name: takes the next bytes of the packet buffer and returns where they start. The two block headers that
-// nothing is written to are taken with it: retail cuts packetbufused to 16 bits before it adds their size, which our
-// compiler leaves out when the addition is written in place (98.3%).
+// Descriptive name: takes the next bytes of the packet buffer and returns where they start. The PCM block's header is
+// taken with it and filled in; the effect and DTS blocks have one of the same size that stays empty. With their size
+// added in place, retail's cut of packetbufused to 16 bits before it is missing (98.3%). Four other blocks are written
+// out, because the match is lost with the call there.
 static inline char* packetalloc(int size)
 {
     char* block = D_003531C0.ppacketbuf + D_003531C0.packetbufused;
@@ -491,8 +492,7 @@ void SNDDRV_initpacketbuffer(void)
     D_003531C0.packetbufused += 0xC;
     *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 3;
     D_003531C0.packetbufused += 4;
-    size = (int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused);
-    D_003531C0.packetbufused += 4;
+    size = (int*)packetalloc(4);
     D_003531C0.pvoicetable = (SNDVOICETABLE*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused);
     *size = sizeof(SNDVOICETABLE);
     D_003531C0.packetbufused += sizeof(SNDVOICETABLE);
@@ -509,8 +509,7 @@ void SNDDRV_initpacketbuffer(void)
     }
     *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 1;
     D_003531C0.packetbufused += 4;
-    pcmSize = (unsigned short*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused);
-    D_003531C0.packetbufused += 0xC;
+    pcmSize = (unsigned short*)packetalloc(0xC);
     channels = D_00350FB8.sso.set.outputchannels + D_00350FB8.sso.set.outputlfe;
     for (i = 0; i < channels; i++) {
         D_003531C0.pmixout[i] = (short*)(D_003531C0.ppacketbuf + (D_003531C0.packetbufused + i * length * 2));
