@@ -281,9 +281,9 @@ int cAIUnknown730::func_00181DD8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181DE0__13cAIUnknown730);
+INCLUDE_ASM("_Unknown/tu_00181AD0", unknownSlot3__13cAIUnknown730);
 #ifdef SKIP_ASM
-int cAIUnknown730::func_00181DE0()
+int cAIUnknown730::unknownSlot3()
 {
     return Unknown0C;
 }

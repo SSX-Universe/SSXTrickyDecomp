@@ -11,7 +11,6 @@ class cPS2GraphicsMan;
 class cAIUnknown72C;
 class cAIUnknown730;
 class cFE3D;
-class cGameModule;
 class cUnknown19C788;
 
 // One model in the application's list. Size 0x84.
@@ -65,6 +64,19 @@ public:
     virtual void Unknown4();
     virtual void Unknown5();
     virtual void Unknown6();
+};
+
+// Base of the game's modules (7 slots; slot 4 has a body, the rest are pure virtual in retail's vtable). Only the
+// vtable pointer is known; the module classes put their members from 0x4.
+class cGameModule {
+public:
+    virtual ~cGameModule();
+    virtual void unknownSlot1() = 0;
+    virtual int unknownSlot2() = 0;
+    virtual int unknownSlot3() = 0;
+    virtual void func_00182068();
+    virtual void unknownSlot5() = 0;
+    virtual int unknownSlot6() = 0; // renders; whether it did
 };
 
 // Runs the game's modules (SSX 3 name). Tricky's has its vtable pointer at 0x2C, after its members. Only what

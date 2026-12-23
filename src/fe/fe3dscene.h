@@ -17,19 +17,6 @@
 
 class cFE3DState;
 
-// Base of the game's modules (7 slots; slot 4 has a body, the rest are pure virtual in retail's vtable). Only the
-// vtable pointer is known; the module classes put their members from 0x4.
-class cGameModule {
-public:
-    virtual ~cGameModule();
-    virtual void unknownSlot1() = 0;
-    virtual int unknownSlot2() = 0;
-    virtual int unknownSlot3() = 0;
-    virtual void func_00182068();
-    virtual void unknownSlot5() = 0;
-    virtual int unknownSlot6() = 0; // renders; whether it did
-};
-
 // An unnamed polymorphic object the module keeps at 0xA4 (its vtable pointer is at 0; 55 slots in retail, only the
 // ones the code calls are typed). Its slot 1 starts a sound or state by number (-1 stops it).
 class tFE3DSceneUnknownA4 {

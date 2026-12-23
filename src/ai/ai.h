@@ -658,8 +658,24 @@ struct tGameView {
     /* 0x20 */ cAIUnknownView View;
 };
 
-class cAIUnknown730 {
+// The game's state, cGame's first base (RTTI; it has no vtable). Size 8.
+class cGameState {
 public:
+    /* 0x0 */ char Unknown0[8];
+};
+
+// The running game (RTTI cGame: cGameState at 0, cGameModule at 8). Size 0x2B0.
+class cAIUnknown730 : public cGameState, public cGameModule {
+public:
+    cAIUnknown730();
+    virtual ~cAIUnknown730();
+    virtual void unknownSlot1();
+    virtual int unknownSlot2();
+    virtual int unknownSlot3();
+    virtual void func_00182068();
+    virtual void unknownSlot5();
+    virtual int unknownSlot6();
+    void func_00180A10();
     bool func_0017F078();
     bool func_0017F0F8();
     int func_0017F1F0(int index);
@@ -705,9 +721,7 @@ public:
     int func_00181DC8();
     void func_00181DD0(int value);
     int func_00181DD8();
-    int func_00181DE0();
 
-    /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10; // the course's index
     /* 0x14 */ cAIWorld* Unknown14;
