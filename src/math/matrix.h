@@ -151,6 +151,33 @@ struct __attribute__((aligned(16))) t4Matrix {
         return result;
     }
 
+    // Transposes the matrix in place with the EE's 128-bit MMI word interleaves (PSP name; the body
+    // is SSX 3's, from its include/vector.h).
+    void transpose()
+    {
+        tQuadWord row0, row1, row2, row3, lo01, hi01, lo23, hi23;
+        asm volatile("lq %0, 0x0(%8)\n"
+                     "lq %1, 0x10(%8)\n"
+                     "lq %2, 0x20(%8)\n"
+                     "lq %3, 0x30(%8)\n"
+                     "pextlw %4, %1, %0\n"
+                     "pextuw %5, %1, %0\n"
+                     "pextlw %6, %3, %2\n"
+                     "pextuw %7, %3, %2\n"
+                     "pcpyld %0, %6, %4\n"
+                     "pcpyud %1, %4, %6\n"
+                     "pcpyld %2, %7, %5\n"
+                     "pcpyud %3, %5, %7\n"
+                     "sq %0, 0x0(%8)\n"
+                     "sq %1, 0x10(%8)\n"
+                     "sq %2, 0x20(%8)\n"
+                     "sq %3, 0x30(%8)"
+                     : "=&r"(row0), "=&r"(row1), "=&r"(row2), "=&r"(row3), "=&r"(lo01), "=&r"(hi01), "=&r"(lo23),
+                       "=&r"(hi23)
+                     : "r"(this)
+                     : "memory");
+    }
+
     static const t4Matrix Identity; // PSP name
 };
 
