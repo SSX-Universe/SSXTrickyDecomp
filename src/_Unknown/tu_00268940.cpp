@@ -37,6 +37,14 @@ static inline void renderGroupText(cFE3DWGroup* group)
 }
 #endif
 
+INCLUDE_ASM("_Unknown/tu_00268940", __11cFE3DDialogP10cFE3DStateP11cFE3DWidget);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268308__11cFE3DDialog);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_002686C0__11cFE3DDialogf);
+
+INCLUDE_ASM("_Unknown/tu_00268940", func_00268808__11cFE3DDialogf);
+
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot10__11cFE3DDialogi);
 #ifdef SKIP_ASM
 void cFE3DDialog::unknownSlot10(int value)
@@ -319,3 +327,5 @@ cFE3DWGroup::~cFE3DWGroup()
     destroyListNode();
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_00268940", __tf11cFE3DWGroup);

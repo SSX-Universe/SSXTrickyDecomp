@@ -3455,3 +3455,5 @@ cCameraNodeState::~cCameraNodeState() {}
 #endif
 
 INCLUDE_ASM("object/railmannode", __tf13cParticleNode);
+
+INCLUDE_ASM("object/railmannode", __tf12cEmitterNode);

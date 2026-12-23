@@ -1,6 +1,8 @@
 #include "intersect/aifwddiff.h"
 #include "realmem.h"
 
+INCLUDE_ASM("intersect/aifwddiff", __8cBxCache);
+
 INCLUDE_ASM("intersect/aifwddiff", _$_8cBxCache);
 #ifdef SKIP_ASM
 cBxCache::~cBxCache()
@@ -107,3 +109,25 @@ cAIFwdDiffCache::~cAIFwdDiffCache()
 {
 }
 #endif
+
+INCLUDE_ASM("intersect/aifwddiff", func_00251EF8);
+
+INCLUDE_ASM("intersect/aifwddiff", func_00251F50);
+
+INCLUDE_ASM("intersect/aifwddiff", func_00252028);
+
+INCLUDE_ASM("intersect/aifwddiff", func_002520A0);
+
+INCLUDE_ASM("intersect/aifwddiff", func_002520C0);
+
+INCLUDE_ASM("intersect/aifwddiff", __tf15cAIFwdDiffCache);
+
+INCLUDE_ASM("intersect/aifwddiff", func_00252118);
+
+INCLUDE_ASM("intersect/aifwddiff", func_00252120);
+
+INCLUDE_ASM("intersect/aifwddiff", __tf8cBxCache);
+
+INCLUDE_ASM("intersect/aifwddiff", func_00252168);
+
+INCLUDE_ASM("intersect/aifwddiff", func_002521A8);

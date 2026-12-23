@@ -278,3 +278,9 @@ cFE3DWidget::~cFE3DWidget()
 {
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADAC0);
+
+INCLUDE_ASM("_Unknown/tu_002AD250", __tf11cFE3DWidget);
+
+INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADCB8);

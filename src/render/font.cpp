@@ -630,3 +630,9 @@ void cUnknown19E388::func_0019E460(int align, float scale, float x, float y, con
     }
 }
 #endif
+
+INCLUDE_ASM("render/font", func_0019E6A0);
+
+INCLUDE_ASM("render/font", func_0019E720);
+
+INCLUDE_ASM("render/font", func_0019E760);

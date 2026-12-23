@@ -2385,3 +2385,17 @@ INCLUDE_ASM("fe/fe3dwidgets", _$_10cFE3DWText);
 #ifdef SKIP_ASM
 cFE3DWText::~cFE3DWText() {}
 #endif
+
+INCLUDE_ASM("fe/fe3dwidgets", func_002B4F20);
+
+INCLUDE_ASM("fe/fe3dwidgets", __tf10cFE3DWText);
+
+INCLUDE_ASM("fe/fe3dwidgets", func_002B5130);
+
+INCLUDE_ASM("fe/fe3dwidgets", func_002B5150);
+
+INCLUDE_ASM("fe/fe3dwidgets", func_002B5168);
+
+INCLUDE_ASM("fe/fe3dwidgets", func_002B5180);
+
+INCLUDE_ASM("fe/fe3dwidgets", func_002B51C0);

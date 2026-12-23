@@ -28,3 +28,5 @@ cUnknown1CAEF8::cUnknown1CAEF8()
     REAL__MEM_free(file);
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_001CAEF8", func_001CAFD0);

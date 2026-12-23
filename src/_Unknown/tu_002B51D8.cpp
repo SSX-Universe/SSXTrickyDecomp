@@ -554,3 +554,11 @@ cFE3DWList::~cFE3DWList()
     destroyListNode();
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6880);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B68E0);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", __tf10cFE3DWList);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6978);

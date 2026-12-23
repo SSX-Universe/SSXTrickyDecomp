@@ -251,3 +251,7 @@ float cWorldLine::GetIdealParam() const
     return idealParam;
 }
 #endif
+
+INCLUDE_ASM("intersect/worldline", __tf10cWorldLine);
+
+INCLUDE_ASM("intersect/worldline", func_0025EC30);

@@ -50,3 +50,5 @@ cUnknown270218::~cUnknown270218()
 INCLUDE_ASM("_Unknown/tu_00270038", func_00270238);
 
 INCLUDE_ASM("_Unknown/tu_00270038", func_00270260);
+
+INCLUDE_ASM("_Unknown/tu_00270038", func_002702A0);

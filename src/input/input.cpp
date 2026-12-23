@@ -316,3 +316,23 @@ int cInputParserUnknown::func_0017A1A8()
     return 1;
 }
 #endif
+
+INCLUDE_ASM("input/input", func_0017A208__19cInputParserUnknown);
+
+INCLUDE_ASM("input/input", func_0017A290__FP16cLessonRiderLinkP12tLessonBlockT1P17tLessonShortBlock);
+
+INCLUDE_ASM("input/input", func_0017A2F8__FP16cLessonRiderLinkP12tLessonBlockT1P17tLessonShortBlock);
+
+INCLUDE_ASM("input/input", func_0017A358);
+
+INCLUDE_ASM("input/input", func_0017A368);
+
+INCLUDE_ASM("input/input", func_0017A378);
+
+INCLUDE_ASM("input/input", func_0017A380);
+
+INCLUDE_ASM("input/input", func_0017A390);
+
+INCLUDE_ASM("input/input", __tf6cInput);
+
+INCLUDE_ASM("input/input", func_0017A3E0);

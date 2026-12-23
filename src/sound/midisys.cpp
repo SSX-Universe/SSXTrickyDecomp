@@ -10,6 +10,20 @@
 #include "sound/sndplayopts.h"
 
 
+INCLUDE_ASM("sound/midisys", __10FileParserPCci);
+
+INCLUDE_ASM("sound/midisys", _$_10FileParser);
+
+INCLUDE_ASM("sound/midisys", GetChar__10FileParser);
+
+INCLUDE_ASM("sound/midisys", SkipSpace__10FileParser);
+
+INCLUDE_ASM("sound/midisys", SkipComment__10FileParser);
+
+INCLUDE_ASM("sound/midisys", SkipSectionNames__10FileParser);
+
+INCLUDE_ASM("sound/midisys", FindEOL__10FileParser);
+
 INCLUDE_ASM("sound/midisys", FindNextSection__10FileParser);
 #ifdef SKIP_ASM
 // Moves past the next "[name]" and returns the name (in mKey), or 0.
@@ -309,3 +323,9 @@ int cMidiSys::func_00222798(cMonitorInstance* instance)
     return 1;
 }
 #endif
+
+INCLUDE_ASM("sound/midisys", func_00222888);
+
+INCLUDE_ASM("sound/midisys", __tf8cMidiSys);
+
+INCLUDE_ASM("sound/midisys", func_00222958);

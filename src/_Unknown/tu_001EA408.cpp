@@ -340,3 +340,5 @@ void cPS2LensFXObjNode::func_001EB0A8(tLensSun* sun)
     }
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_001EA408", __tf17cPS2LensFXObjNode);

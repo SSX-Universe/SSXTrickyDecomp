@@ -153,11 +153,12 @@ def write_markdown(rows, kept, date, desc, output, unbuilt):
         L += [f"{wrong} of {tables} vtables differ from retail (`tools/check_vtables.py`; the slots are in "
               "[doc/evidence/vtables_known.tsv](doc/evidence/vtables_known.tsv)).", ""]
     kb = sum(r[3] for r in kept)
+    with open("config/us/ssxdvd.yaml", encoding="utf-8") as f:
+        gaps = sum("name: bx/text_" in line for line in f)
     L += [f"Not counted above: {len(kept):,} functions ({kb:,} bytes) in asm segments with no source file: the Sony "
-          "SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that "
-          "no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such "
-          "as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm "
-          "for good.", ""]
+          f"SDK's `crt0` and the {gaps} `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps are parts of "
+          "libgcc, libstdc++ and libc (see `doc/evidence/libsplit_2CFEB0_end.md`). They count once they are split into "
+          "files.", ""]
     n_ph = sum(1 for u in by_unit if u.startswith(PLACEHOLDER_DIR))
     n_desc = sum(1 for u in by_unit if u in desc)
     ph_rows = [r for r in rows if r[0].startswith(PLACEHOLDER_DIR)]

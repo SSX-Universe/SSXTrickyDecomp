@@ -1239,3 +1239,5 @@ void cWorldTriggerManager::MonitorTriggers(bool monitor, bool delayed)
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", _GLOBAL_$I$WORLDTRIGGERMANAGER_Init__Fv);
+
+INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022E4A0);

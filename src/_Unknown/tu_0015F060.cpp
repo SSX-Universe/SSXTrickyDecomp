@@ -837,3 +837,15 @@ int cAIUnknown46C0::func_00161400(cBoarderSequence* sequence)
     return id;
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_0015F060", func_00161528__14cAIUnknown46C0P16cBoarderSequence);
+
+INCLUDE_ASM("_Unknown/tu_0015F060", func_00161568__14cAIUnknown46C0P16cBoarderSequence);
+
+INCLUDE_ASM("_Unknown/tu_0015F060", func_001615A8__14cAIUnknown46C0P16cBoarderSequence);
+
+INCLUDE_ASM("_Unknown/tu_0015F060", func_001615E8__14cAIUnknown46C0P16cBoarderSequence);
+
+INCLUDE_ASM("_Unknown/tu_0015F060", func_00161640__14cAIUnknown46C0P16cBoarderSequencei);
+
+INCLUDE_ASM("_Unknown/tu_0015F060", func_001616A0);

@@ -1720,3 +1720,7 @@ static tRGB HUDPurple = tRGB(0.5f, 0.0f, 0.5f);
 static tRGB HUDBlue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB HUDDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 #endif
+
+INCLUDE_ASM("ui/hudoverlay", __tf11cHUDOverlay);
+
+INCLUDE_ASM("ui/hudoverlay", func_001A6B88);

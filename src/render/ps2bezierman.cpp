@@ -2,6 +2,8 @@
 #include "render/ps2bezierman.h"
 #include "realmem.h"
 
+INCLUDE_ASM("render/ps2bezierman", __13cPS2BezierMan);
+
 INCLUDE_ASM("render/ps2bezierman", _$_13cPS2BezierMan);
 #ifdef SKIP_ASM
 cPS2BezierMan::~cPS2BezierMan()
@@ -285,3 +287,13 @@ void cPS2BezierMan::SetNearLOD(float lod)
     mNearLODcm = lod;
 }
 #endif
+
+INCLUDE_ASM("render/ps2bezierman", func_001DB898);
+
+INCLUDE_ASM("render/ps2bezierman", func_001DB8A0);
+
+INCLUDE_ASM("render/ps2bezierman", func_001DB8A8);
+
+INCLUDE_ASM("render/ps2bezierman", func_001DB8B0);
+
+INCLUDE_ASM("render/ps2bezierman", __tf13cPS2BezierMan);

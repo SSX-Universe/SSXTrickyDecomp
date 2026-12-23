@@ -27,6 +27,14 @@ static inline int clamp(int value, int low, int high)
     return value < low ? low : (high < value ? high : value);
 }
 
+INCLUDE_ASM("ai/aiworld", func_00115DB8__FP8cAIWorld);
+
+INCLUDE_ASM("ai/aiworld", func_00115DC0__FP8cAIWorld);
+
+INCLUDE_ASM("ai/aiworld", func_00115DE8__FP8cAIWorld);
+
+INCLUDE_ASM("ai/aiworld", func_00115DF0__8cAIWorld);
+
 INCLUDE_ASM("ai/aiworld", update__8cAIWorld);
 #ifdef SKIP_ASM
 // 89.9%, see doc/problematic_functions.md
@@ -288,3 +296,7 @@ cAIWorld::~cAIWorld()
 {
 }
 #endif
+
+INCLUDE_ASM("ai/aiworld", func_00116668);
+
+INCLUDE_ASM("ai/aiworld", __tf8cAIWorld);

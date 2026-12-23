@@ -2832,3 +2832,7 @@ void tPS2DrawState::func_001C71B0()
     Unknown0A = -1;
 }
 #endif
+
+INCLUDE_ASM("render/bxps2tex", __tf13tPS2DrawState);
+
+INCLUDE_ASM("render/bxps2tex", func_001C7250);

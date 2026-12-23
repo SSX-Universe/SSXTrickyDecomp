@@ -15,6 +15,8 @@ extern unsigned int* D_003CDD20;
 
 void debug_printf(const char* format, ...);
 
+INCLUDE_ASM("bx/ps2main", callWithFpuSaved__FiPvT1);
+
 INCLUDE_ASM("bx/ps2main", _$_16cPS2ExecutionMan);
 #ifdef SKIP_ASM
 cPS2ExecutionMan::~cPS2ExecutionMan()
@@ -250,3 +252,5 @@ cExecutionMan::~cExecutionMan()
 #endif
 
 INCLUDE_ASM("bx/ps2main", __tf13cExecutionMan);
+
+INCLUDE_ASM("bx/ps2main", func_00182CC8);

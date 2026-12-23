@@ -700,3 +700,5 @@ void cAppMan::func_0017CB40()
 INCLUDE_ASM("bx/appman", func_0017CBA0);
 
 INCLUDE_ASM("bx/appman", func_0017CBC8);
+
+INCLUDE_ASM("bx/appman", func_0017CC08);

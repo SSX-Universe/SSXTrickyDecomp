@@ -325,3 +325,5 @@ CDeci2CopydataCommDriver::CDeci2CopydataCommDriver()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002B71D0", __tf24CDeci2CopydataCommDriver);
+
+INCLUDE_ASM("_Unknown/tu_002B71D0", func_002B79A0);

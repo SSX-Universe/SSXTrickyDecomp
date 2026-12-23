@@ -387,3 +387,7 @@ cPadDevice::~cPadDevice()
 #endif
 
 INCLUDE_ASM("input/ps2pad", __tf10cPadDevice);
+
+INCLUDE_ASM("input/ps2pad", func_0017ABC0);
+
+INCLUDE_ASM("input/ps2pad", func_0017AC00);

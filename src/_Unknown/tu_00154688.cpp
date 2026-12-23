@@ -326,3 +326,9 @@ cTrickInfo::~cTrickInfo()
 {
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_00154688", func_00155120);
+
+INCLUDE_ASM("_Unknown/tu_00154688", __tf10cTrickInfo);
+
+INCLUDE_ASM("_Unknown/tu_00154688", func_00155180);

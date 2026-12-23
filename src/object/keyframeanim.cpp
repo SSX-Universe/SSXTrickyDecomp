@@ -7,6 +7,18 @@
 void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
 #endif
 
+INCLUDE_ASM("object/keyframeanim", __10cAnimFramePC11tAnimRecordf);
+
+INCLUDE_ASM("object/keyframeanim", setAnimRecord__10cAnimFramePC11tAnimRecordf);
+
+INCLUDE_ASM("object/keyframeanim", init__10cAnimFrame);
+
+INCLUDE_ASM("object/keyframeanim", writeToReplayFrame__14cMeshAnimFrameP14cBxReplayFrame);
+
+INCLUDE_ASM("object/keyframeanim", readFromReplayFrame__14cMeshAnimFrameP14cBxReplayFrame);
+
+INCLUDE_ASM("object/keyframeanim", func_001CB278);
+
 INCLUDE_ASM("object/keyframeanim", update__10cAnimFramef);
 #ifdef SKIP_ASM
 // 92.2%, see doc/problematic_functions.md
@@ -174,3 +186,9 @@ cAnimFrame::~cAnimFrame()
 {
 }
 #endif
+
+INCLUDE_ASM("object/keyframeanim", __10cAnimFrame);
+
+INCLUDE_ASM("object/keyframeanim", __tf10cAnimFrame);
+
+INCLUDE_ASM("object/keyframeanim", func_001CBAF8);

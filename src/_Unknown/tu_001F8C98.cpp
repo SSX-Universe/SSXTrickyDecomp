@@ -660,3 +660,7 @@ void cUnknown1F8C98::func_001F9F38()
     delete[] data;
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_001F8C98", func_001FA090);
+
+INCLUDE_ASM("_Unknown/tu_001F8C98", func_001FA0C8);

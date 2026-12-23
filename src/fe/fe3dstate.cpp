@@ -1084,3 +1084,31 @@ INCLUDE_ASM("fe/fe3dstate", func_00276498__10cFE3DStatei);
 INCLUDE_ASM("fe/fe3dstate", func_002764A0__10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", func_002764A8__10cFE3DState);
+
+INCLUDE_ASM("fe/fe3dstate", func_002764B8);
+
+INCLUDE_ASM("fe/fe3dstate", func_002764C8);
+
+INCLUDE_ASM("fe/fe3dstate", func_002764D8);
+
+INCLUDE_ASM("fe/fe3dstate", __tf10cFE3DState);
+
+INCLUDE_ASM("fe/fe3dstate", func_00276530);
+
+INCLUDE_ASM("fe/fe3dstate", func_00276538);
+
+INCLUDE_ASM("fe/fe3dstate", func_00276540);
+
+INCLUDE_ASM("fe/fe3dstate", func_00276548);
+
+INCLUDE_ASM("fe/fe3dstate", func_00276550);
+
+INCLUDE_ASM("fe/fe3dstate", func_00276558);
+
+INCLUDE_ASM("fe/fe3dstate", func_00276560);
+
+INCLUDE_ASM("fe/fe3dstate", func_00276568);
+
+INCLUDE_ASM("fe/fe3dstate", func_00276590);
+
+INCLUDE_ASM("fe/fe3dstate", func_002765D0);

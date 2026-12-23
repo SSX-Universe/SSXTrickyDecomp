@@ -239,3 +239,5 @@ bool cWorldIntersectType::func_0025D7A8(const t4Vector& vector)
     return false;
 }
 #endif
+
+INCLUDE_ASM("intersect/worldinttypes", __tf19cWorldIntersectType);

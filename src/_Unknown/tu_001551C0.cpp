@@ -1173,3 +1173,43 @@ int cAIUnknown5820::func_001568B0(int count)
     }
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00156900__14cAIUnknown5820i);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00156968);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_001569B0);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00156DE0__14cAIUnknown5820i);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00156E80__14cAIUnknown5820);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157008__14cAIUnknown5820);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157088__14cAIUnknown5820PC13tTrickNameDefi);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157198__14cAIUnknown5820i);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_001571E0__14cAIUnknown5820i);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157268__14cAIUnknown5820PC13tTrickNameDef);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157308);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157330__14cAIUnknown5820iiif);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157490__14cAIUnknown5820P13tTrickNameDefiii);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157978__FP18cLessonUnknown5820);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157980__14cAIUnknown5820P14cBxReplayFrame);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_001579A8__14cAIUnknown5820P14cBxReplayFrame);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_001579E0__14cAIUnknown5820PC13tTrickNameDef);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157C18);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157C50__14cAIUnknown5820);
+
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00157CB0);

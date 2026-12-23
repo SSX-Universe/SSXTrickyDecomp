@@ -77,3 +77,9 @@ INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DBE8);
 INCLUDE_ASM("_Unknown/tu_0016D990", __tf12CamAnimation);
 
 INCLUDE_ASM("_Unknown/tu_0016D990", _$_12CamAnimation);
+
+INCLUDE_ASM("_Unknown/tu_0016D990", _$_14cOfflineObject);
+
+INCLUDE_ASM("_Unknown/tu_0016D990", __tf14cOfflineObject);
+
+INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DD28);

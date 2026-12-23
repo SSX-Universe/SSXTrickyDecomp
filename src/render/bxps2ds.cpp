@@ -1,6 +1,10 @@
 #include "common.h"
 #include "render/bxps2tex.h"
 
+INCLUDE_ASM("render/bxps2ds", setScissor__9cGSPacketiiii);
+
+INCLUDE_ASM("render/bxps2ds", func_001C03B8);
+
 INCLUDE_ASM("render/bxps2ds", setAlpha__9cGSPacketiUci);
 #ifdef SKIP_ASM
 void cGSPacket::setAlpha(int mode, unsigned char fix, int context)
@@ -66,3 +70,11 @@ void cGSPacket::setAlpha(int mode, unsigned char fix, int context)
     NumEntries++;
 }
 #endif
+
+INCLUDE_ASM("render/bxps2ds", setClamp__9cGSPacketii);
+
+INCLUDE_ASM("render/bxps2ds", setZBuffer__9cGSPacketUiUiii);
+
+INCLUDE_ASM("render/bxps2ds", setTest__9cGSPacketiiii);
+
+INCLUDE_ASM("render/bxps2ds", closeList__9cGSPacketRPUli);

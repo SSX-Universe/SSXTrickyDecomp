@@ -1,0 +1,83 @@
+#include "common.h"
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00261B38__FPviii);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00261E98);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00261EE0__FP14tFE3DUnknown70i);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00261F20__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00261F60__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00261FA0__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00261FE0__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262020__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262060__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002620A0__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002620E0__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262120__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262160__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002621A0__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262228__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262260__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002622C8__FPv);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262300__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262338__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262388__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002623D8__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002623F0__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262438__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262478);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002624B8__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262508__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262548__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262588__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002625C8__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262608__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262670__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002626B0__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002626F0__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262730);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262770__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002627B0__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002627F0__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262840__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262890__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_002628E0__FP14tFE3DUnknown70);
+
+INCLUDE_ASM("_Unknown/tu_00261B38", func_00262920__FP14tFE3DUnknown70);

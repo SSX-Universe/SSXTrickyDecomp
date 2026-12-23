@@ -8,6 +8,10 @@
 float func_0025BF48(cObjUnknown346488* table, void* input, void* output, tInstanceRecord* inst);
 #endif
 
+INCLUDE_ASM("object/counternode", __15cControllerNodeiiP15tInstanceRecord);
+
+INCLUDE_ASM("object/counternode", __15cControllerNodeiP14cBxReplayFrame);
+
 INCLUDE_ASM("object/counternode", _$_15cControllerNode);
 #ifdef SKIP_ASM
 cControllerNode::~cControllerNode()
@@ -413,3 +417,5 @@ void cDeadNode::expire(const bool runscript)
 #endif
 
 INCLUDE_ASM("object/counternode", __tf9cDeadNode);
+
+INCLUDE_ASM("object/counternode", func_0013B748);

@@ -275,3 +275,19 @@ void cSplinePathNode::writeToReplayFrame(cBxReplayFrame* data)
     Path.func_002519B0(data);
 }
 #endif
+
+INCLUDE_ASM("object/splinepathnode", func_001FB230);
+
+INCLUDE_ASM("object/splinepathnode", func_001FB300);
+
+INCLUDE_ASM("object/splinepathnode", func_001FB350);
+
+INCLUDE_ASM("object/splinepathnode", __tf15cSplinePathNode);
+
+INCLUDE_ASM("object/splinepathnode", _$_14cUnknown2514C0);
+
+INCLUDE_ASM("object/splinepathnode", func_001FB3E8);
+
+INCLUDE_ASM("object/splinepathnode", func_001FB428);
+
+INCLUDE_ASM("object/splinepathnode", __tf20cSplinePathNodeState);

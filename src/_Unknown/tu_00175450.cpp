@@ -1001,3 +1001,5 @@ cBxCamera::~cBxCamera()
 {
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_00175450", __tf9cBxCamera);

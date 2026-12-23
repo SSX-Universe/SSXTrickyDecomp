@@ -50,3 +50,17 @@ int cPathSys::loadAIPaths(char* data)
     return data - start;
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_001983D0", func_00198688__8cPathSysP10cEventPath);
+
+INCLUDE_ASM("_Unknown/tu_001983D0", func_001986D8__8cPathSysP7cAIPath);
+
+INCLUDE_ASM("_Unknown/tu_001983D0", func_00198720);
+
+INCLUDE_ASM("_Unknown/tu_001983D0", pathREAD_tInt32__FPiPCc);
+
+INCLUDE_ASM("_Unknown/tu_001983D0", func_00198750__FPfPCc);
+
+INCLUDE_ASM("_Unknown/tu_001983D0", func_00198768);
+
+INCLUDE_ASM("_Unknown/tu_001983D0", func_001987D0);

@@ -6,6 +6,8 @@
 extern int D_00337C08[16];          // the pad's bit for each of cPadDevice's button bits, -1 for none
 extern unsigned char D_00337C50[6]; // the order of the motor bytes
 
+INCLUDE_ASM("_Unknown/tu_0017AD10", __10cPS2Deviceiiii);
+
 INCLUDE_ASM("_Unknown/tu_0017AD10", _$_10cPS2Device);
 #ifdef SKIP_ASM
 cPS2Device::~cPS2Device()

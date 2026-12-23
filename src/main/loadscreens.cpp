@@ -403,3 +403,9 @@ INCLUDE_ASM("main/loadscreens", _$_12cStartScreen);
 INCLUDE_ASM("main/loadscreens", func_001844A0);
 
 INCLUDE_ASM("main/loadscreens", func_001844C8);
+
+INCLUDE_ASM("main/loadscreens", func_00184508);
+
+INCLUDE_ASM("main/loadscreens", func_00184528);
+
+INCLUDE_ASM("main/loadscreens", func_00184538);

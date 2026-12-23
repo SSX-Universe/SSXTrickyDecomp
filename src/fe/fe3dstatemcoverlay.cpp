@@ -1220,3 +1220,5 @@ cFE3DIconEntry::~cFE3DIconEntry()
 {
 }
 #endif
+
+INCLUDE_ASM("fe/fe3dstatemcoverlay", __tf14cFE3DIconEntry);

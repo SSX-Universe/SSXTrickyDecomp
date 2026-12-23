@@ -39,3 +39,9 @@ cMemCard* cMemCard::CreateInstance()
     return new ("cPS2MemCard", 0x10) cPS2MemCard;
 }
 #endif
+
+INCLUDE_ASM("util/bxmemcard", DeleteInstance__8cMemCardP8cMemCard);
+
+INCLUDE_ASM("util/bxmemcard", asciiToShiftJIS__FUc);
+
+INCLUDE_ASM("util/bxmemcard", shiftJISToAscii__Fi);

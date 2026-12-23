@@ -98,3 +98,7 @@ float cWorldSphere::GetIdealParam() const
     return -1.0f;
 }
 #endif
+
+INCLUDE_ASM("intersect/worldsphere", __tf12cWorldSphere);
+
+INCLUDE_ASM("intersect/worldsphere", func_00261608);

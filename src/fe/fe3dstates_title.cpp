@@ -2350,3 +2350,33 @@ INCLUDE_ASM("fe/fe3dstates_title", __tf20cFE3DStateDVDContent);
 INCLUDE_ASM("fe/fe3dstates_title", _$_15cFE3DStateTitle);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276430__15cFE3DStateTitle);
+
+INCLUDE_ASM("fe/fe3dstates_title", __tf15cFE3DStateTitle);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029DCF8);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029DD00);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029DD50);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029DDA0);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029DDF0);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029DE50);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029DEB0);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029DF78);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E050);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E088);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E0B8);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E130);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E1A8);
+
+INCLUDE_ASM("fe/fe3dstates_title", func_0029E1B0);

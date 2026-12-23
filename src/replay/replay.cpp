@@ -2339,3 +2339,101 @@ bool cReplay::getSaveData(char** data, int& size)
     return true;
 }
 #endif
+
+INCLUDE_ASM("replay/replay", func_00194138__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_001941F8__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00194230__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00194268__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_001942B0__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_001942F0__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00194400__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00194418__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00194518__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00194550__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_001946B8__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_001946D0__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00194750__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_001947A0__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00194808__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00194820__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00194870__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_001948C0__7cReplay);
+
+INCLUDE_ASM("replay/replay", func_00194910);
+
+INCLUDE_ASM("replay/replay", func_00194C88);
+
+INCLUDE_ASM("replay/replay", func_00194CC0);
+
+INCLUDE_ASM("replay/replay", func_00194D10);
+
+INCLUDE_ASM("replay/replay", func_00194D18__14cUnknown194D18i);
+
+INCLUDE_ASM("replay/replay", func_00194D78__14cUnknown194D18Ui);
+
+INCLUDE_ASM("replay/replay", func_001950B8__14cUnknown194D18Ui);
+
+INCLUDE_ASM("replay/replay", func_001951D0__14cUnknown194D18);
+
+INCLUDE_ASM("replay/replay", func_001951F8__14cUnknown194D18);
+
+INCLUDE_ASM("replay/replay", func_001952D8__14cUnknown194D18Ui);
+
+INCLUDE_ASM("replay/replay", func_00195340__14cUnknown194D18i);
+
+INCLUDE_ASM("replay/replay", func_001953A0__14cUnknown194D18i);
+
+INCLUDE_ASM("replay/replay", func_001953C8__14cUnknown194D18);
+
+INCLUDE_ASM("replay/replay", func_00195428__14cUnknown195440);
+
+INCLUDE_ASM("replay/replay", func_00195440__14cUnknown195440);
+
+INCLUDE_ASM("replay/replay", func_00195460__14cUnknown195440);
+
+INCLUDE_ASM("replay/replay", func_00195488__14cUnknown195440);
+
+INCLUDE_ASM("replay/replay", func_001954B8__14cUnknown195440Ui);
+
+INCLUDE_ASM("replay/replay", func_00195510__14cUnknown195440Ui);
+
+INCLUDE_ASM("replay/replay", func_001955A0__14cUnknown195440);
+
+INCLUDE_ASM("replay/replay", func_001955B8__14cUnknown195440P14cUnknown193A78);
+
+INCLUDE_ASM("replay/replay", func_001955E0__14cUnknown195440i);
+
+INCLUDE_ASM("replay/replay", func_001955E8);
+
+INCLUDE_ASM("replay/replay", func_00195690__14cUnknown195440);
+
+INCLUDE_ASM("replay/replay", func_001956B0__14cUnknown1956B0);
+
+INCLUDE_ASM("replay/replay", func_001956C0__14cUnknown193A78);
+
+INCLUDE_ASM("replay/replay", func_001956C8);
+
+INCLUDE_ASM("replay/replay", func_001956F0);
+
+INCLUDE_ASM("replay/replay", func_00195710);
+
+INCLUDE_ASM("replay/replay", func_00195730);
+
+INCLUDE_ASM("replay/replay", func_00195770);

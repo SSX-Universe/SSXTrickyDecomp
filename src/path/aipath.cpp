@@ -23,3 +23,15 @@ void cAIPath::populateData(char* p, int id, int size)
     }
 }
 #endif
+
+INCLUDE_ASM("path/aipath", func_00196758);
+
+INCLUDE_ASM("path/aipath", func_00196858__FP7cAIPathf);
+
+INCLUDE_ASM("path/aipath", func_001968C8);
+
+INCLUDE_ASM("path/aipath", func_00196930);
+
+INCLUDE_ASM("path/aipath", func_00196938);
+
+INCLUDE_ASM("path/aipath", __tf7cAIPath);

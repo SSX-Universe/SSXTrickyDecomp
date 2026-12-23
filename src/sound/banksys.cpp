@@ -132,3 +132,17 @@ int cBankSys::SFX_Play2D(int Bank, int Patch)
     return SFX_End();
 }
 #endif
+
+INCLUDE_ASM("sound/banksys", func_0020D2D8);
+
+INCLUDE_ASM("sound/banksys", func_0020D4D0);
+
+INCLUDE_ASM("sound/banksys", func_0020D6B0);
+
+INCLUDE_ASM("sound/banksys", func_0020D868);
+
+INCLUDE_ASM("sound/banksys", func_0020D880);
+
+INCLUDE_ASM("sound/banksys", __tf8cBankSys);
+
+INCLUDE_ASM("sound/banksys", func_0020D8E8);

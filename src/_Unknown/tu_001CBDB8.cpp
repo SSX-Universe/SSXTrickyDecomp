@@ -22,6 +22,8 @@ struct tLensSettings {
 
 void func_002006E8(cObjUnknown346488* obj, cLensFXObjNode* node);
 
+INCLUDE_ASM("_Unknown/tu_001CBDB8", __14cLensFXObjNodei);
+
 INCLUDE_ASM("_Unknown/tu_001CBDB8", _$_14cLensFXObjNode);
 #ifdef SKIP_ASM
 cLensFXObjNode::~cLensFXObjNode()
@@ -61,3 +63,7 @@ void cLensFXObjNode::func_0017DF00()
     }
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_001CBDB8", func_001CC088);
+
+INCLUDE_ASM("_Unknown/tu_001CBDB8", func_001CC190__14cLensFXObjNode);

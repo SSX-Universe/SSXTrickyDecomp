@@ -840,3 +840,21 @@ cPreAI::~cPreAI()
 {
 }
 #endif
+
+INCLUDE_ASM("ai/aistate", func_00114B20);
+
+INCLUDE_ASM("ai/aistate", __tf6cPreAI);
+
+INCLUDE_ASM("ai/aistate", func_00114BA8);
+
+INCLUDE_ASM("ai/aistate", func_00114BB8);
+
+INCLUDE_ASM("ai/aistate", func_00114BC8);
+
+INCLUDE_ASM("ai/aistate", func_00114BE0);
+
+INCLUDE_ASM("ai/aistate", func_00114BE8);
+
+INCLUDE_ASM("ai/aistate", func_00114BF0);
+
+INCLUDE_ASM("ai/aistate", func_00114BF8);

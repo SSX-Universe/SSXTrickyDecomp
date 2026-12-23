@@ -11,6 +11,8 @@
 #include "ui/overlaycolours.h"
 #endif
 
+INCLUDE_ASM("_Unknown/tu_001864F8", __12cVideoModulePCci);
+
 INCLUDE_ASM("_Unknown/tu_001864F8", _$_12cVideoModule);
 #ifdef SKIP_ASM
 cVideoModule::~cVideoModule()

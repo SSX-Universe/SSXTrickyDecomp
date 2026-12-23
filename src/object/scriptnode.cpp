@@ -17,6 +17,12 @@
 // The STL's: throw() gives retail's null test. util/courseresolve.h has one without it, as func_00185F90 has no test.
 inline void* operator new(unsigned int, void* place) throw() { return place; }
 
+INCLUDE_ASM("object/scriptnode", __11cScriptNodeiiPvP12tScriptRiderPC11tScriptPoseT5);
+
+INCLUDE_ASM("object/scriptnode", __11cScriptNodeiPCcP12tScriptRiderPC11tScriptPoseT4);
+
+INCLUDE_ASM("object/scriptnode", func_0013BA30__11cScriptNodeP12tScriptRiderPC11tScriptPoseT2);
+
 INCLUDE_ASM("object/scriptnode", func_0013BAD8__FPCc);
 #ifdef SKIP_ASM
 // Starts the script of this name, ending any node that already plays it.
@@ -517,3 +523,9 @@ void func_0013D538(int script, void* unknown)
     new ("Script", 0x40000000) cScriptNode(3, script, unknown, 0, 0, 0);
 }
 #endif
+
+INCLUDE_ASM("object/scriptnode", func_0013D5C8);
+
+INCLUDE_ASM("object/scriptnode", __tf11cScriptNode);
+
+INCLUDE_ASM("object/scriptnode", __tf16cScriptNodeState);

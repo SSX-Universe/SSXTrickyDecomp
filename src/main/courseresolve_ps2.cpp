@@ -2,6 +2,8 @@
 #include "common.h"
 #include "main/courseresolve_ps2.h"
 
+INCLUDE_ASM("main/courseresolve_ps2", __18cCourseResolve_PS2);
+
 INCLUDE_ASM("main/courseresolve_ps2", _$_18cCourseResolve_PS2);
 #ifdef SKIP_ASM
 cCourseResolve_PS2::~cCourseResolve_PS2()

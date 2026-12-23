@@ -697,3 +697,7 @@ cInput* cPlayer::func_00153660()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00150E38", __tf7cPlayer);
+
+INCLUDE_ASM("_Unknown/tu_00150E38", func_001536C8);
+
+INCLUDE_ASM("_Unknown/tu_00150E38", func_001536D0);

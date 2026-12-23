@@ -942,3 +942,7 @@ char* C8bitBuffer::unknownSlot3(const CString& value)
     return unknownSlot2();
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9F90);
+
+INCLUDE_ASM("_Unknown/tu_002B7F58", __tf11C8bitBuffer);

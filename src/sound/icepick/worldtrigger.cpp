@@ -487,3 +487,7 @@ float cWorldSound::CalculateVolume(float type, float distance)
     return volume;
 }
 #endif
+
+INCLUDE_ASM("sound/icepick/worldtrigger", func_0022BD68);
+
+INCLUDE_ASM("sound/icepick/worldtrigger", func_0022BDE8);

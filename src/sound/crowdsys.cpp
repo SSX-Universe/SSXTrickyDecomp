@@ -7,6 +7,20 @@
 #include "sound/controller.h"
 
 
+INCLUDE_ASM("sound/crowdsys", __14tCrowdFileList);
+
+INCLUDE_ASM("sound/crowdsys", _$_14tCrowdFileList);
+
+INCLUDE_ASM("sound/crowdsys", Load__14tCrowdFileListPCci);
+
+INCLUDE_ASM("sound/crowdsys", GetRandom__14tCrowdFileList);
+
+INCLUDE_ASM("sound/crowdsys", Purge__14tCrowdFileList);
+
+INCLUDE_ASM("sound/crowdsys", __14tCrowdInstance);
+
+INCLUDE_ASM("sound/crowdsys", _$_14tCrowdInstance);
+
 INCLUDE_ASM("sound/crowdsys", func_0021EFB0__14tCrowdInstance);
 #ifdef SKIP_ASM
 // Finds the crowd's mean position and volume from its slots, keeps its sounds going there, and runs its cheer.
@@ -684,3 +698,15 @@ void cCrowdSys::BANKMONITOR_DestroyAll(tSndPlayCallback Callback)
     cBankMonitor::BANKMONITOR_DestroyAll(Callback);
 }
 #endif
+
+INCLUDE_ASM("sound/crowdsys", func_002214D0);
+
+INCLUDE_ASM("sound/crowdsys", __tf9cCrowdSys);
+
+INCLUDE_ASM("sound/crowdsys", _$_15tCrowdLevelData);
+
+INCLUDE_ASM("sound/crowdsys", func_002215A8);
+
+INCLUDE_ASM("sound/crowdsys", func_002215E8);
+
+INCLUDE_ASM("sound/crowdsys", func_00221628);

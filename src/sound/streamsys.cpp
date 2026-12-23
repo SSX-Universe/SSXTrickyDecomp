@@ -350,3 +350,59 @@ void cStreamSys::STREAM_CreateInstance(int stream, int memflags, int size)
     mStreamInstance[stream] = new ("StreamBuffer", memflags) cStreamInstance(this, memflags, size);
 }
 #endif
+
+INCLUDE_ASM("sound/streamsys", STREAM_Create__10cStreamSysiPfii);
+
+INCLUDE_ASM("sound/streamsys", STREAM_SetBigFile__10cStreamSysiPCc);
+
+INCLUDE_ASM("sound/streamsys", STREAM_Destroy__10cStreamSysi);
+
+INCLUDE_ASM("sound/streamsys", func_00229D98__10cStreamSys);
+
+INCLUDE_ASM("sound/streamsys", STREAM_Pause__10cStreamSys);
+
+INCLUDE_ASM("sound/streamsys", STREAM_Resume__10cStreamSys);
+
+INCLUDE_ASM("sound/streamsys", STREAM_Queue__10cStreamSysiiPCci);
+
+INCLUDE_ASM("sound/streamsys", STREAM_Queue__10cStreamSysiiii);
+
+INCLUDE_ASM("sound/streamsys", func_00229F60__10cStreamSysi);
+
+INCLUDE_ASM("sound/streamsys", STREAM_Purge__10cStreamSysi);
+
+INCLUDE_ASM("sound/streamsys", func_00229FC8__10cStreamSysi);
+
+INCLUDE_ASM("sound/streamsys", func_0022A008__10cStreamSysi);
+
+INCLUDE_ASM("sound/streamsys", func_0022A048);
+
+INCLUDE_ASM("sound/streamsys", func_0022A088);
+
+INCLUDE_ASM("sound/streamsys", func_0022A0C8);
+
+INCLUDE_ASM("sound/streamsys", func_0022A120);
+
+INCLUDE_ASM("sound/streamsys", STREAM_Playing__10cStreamSysi);
+
+INCLUDE_ASM("sound/streamsys", func_0022A1B8);
+
+INCLUDE_ASM("sound/streamsys", func_0022A1E0);
+
+INCLUDE_ASM("sound/streamsys", func_0022A208);
+
+INCLUDE_ASM("sound/streamsys", func_0022A228__10cStreamSysii);
+
+INCLUDE_ASM("sound/streamsys", func_0022A250);
+
+INCLUDE_ASM("sound/streamsys", func_0022A278);
+
+INCLUDE_ASM("sound/streamsys", func_0022A2B8__FP10cStreamSysi);
+
+INCLUDE_ASM("sound/streamsys", func_0022A2D0__10cStreamSysP16cMonitorInstance);
+
+INCLUDE_ASM("sound/streamsys", __tf10cStreamSys);
+
+INCLUDE_ASM("sound/streamsys", func_0022A348);
+
+INCLUDE_ASM("sound/streamsys", func_0022A388);

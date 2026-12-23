@@ -1426,3 +1426,21 @@ INCLUDE_ASM("main/lessonman", func_0014EF68__10cLessonMan);
 INCLUDE_ASM("main/lessonman", __tf10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", __tf18cLessonExitHandler);
+
+INCLUDE_ASM("main/lessonman", __tf17cLessonEndHandler);
+
+INCLUDE_ASM("main/lessonman", __tf25cLessonPracticeEndHandler);
+
+INCLUDE_ASM("main/lessonman", __tf22cLessonPracticeHandler);
+
+INCLUDE_ASM("main/lessonman", __tf21cLessonPerformHandler);
+
+INCLUDE_ASM("main/lessonman", __tf24cLessonPreviewEndHandler);
+
+INCLUDE_ASM("main/lessonman", __tf21cLessonPreviewHandler);
+
+INCLUDE_ASM("main/lessonman", __tf18cLessonWaitHandler);
+
+INCLUDE_ASM("main/lessonman", __tf19cLessonStartHandler);
+
+INCLUDE_ASM("main/lessonman", __tf19cLessonIntroHandler);

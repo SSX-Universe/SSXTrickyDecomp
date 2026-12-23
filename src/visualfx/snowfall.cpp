@@ -314,3 +314,5 @@ void func_001C9A18()
 INCLUDE_ASM("visualfx/snowfall", __tf12cSnowFallMan);
 
 INCLUDE_ASM("visualfx/snowfall", _$_12cSnowFallMan);
+
+INCLUDE_ASM("visualfx/snowfall", func_001C9AF0);

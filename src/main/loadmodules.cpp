@@ -1611,3 +1611,29 @@ void cRiderRankingLoad::unknownSlot5()
 INCLUDE_ASM("main/loadmodules", func_0024F918);
 
 INCLUDE_ASM("main/loadmodules", func_0024FA48);
+
+INCLUDE_ASM("main/loadmodules", func_0024FF58);
+
+INCLUDE_ASM("main/loadmodules", func_00250000);
+
+INCLUDE_ASM("main/loadmodules", __tf17cRiderRankingLoad);
+
+INCLUDE_ASM("main/loadmodules", __tf18cTrickTutorialLoad);
+
+INCLUDE_ASM("main/loadmodules", __tf15cFELoadFromQuit);
+
+INCLUDE_ASM("main/loadmodules", __tf9c2PFELoad);
+
+INCLUDE_ASM("main/loadmodules", __tf9c1PFELoad);
+
+INCLUDE_ASM("main/loadmodules", __tf12c2PTrackLoad);
+
+INCLUDE_ASM("main/loadmodules", __tf12c1PTrackLoad);
+
+INCLUDE_ASM("main/loadmodules", __tf10cFirstLoad);
+
+INCLUDE_ASM("main/loadmodules", __tf17cFlakeSpinnerLoad);
+
+INCLUDE_ASM("main/loadmodules", func_002502E8);
+
+INCLUDE_ASM("main/loadmodules", func_00250300);

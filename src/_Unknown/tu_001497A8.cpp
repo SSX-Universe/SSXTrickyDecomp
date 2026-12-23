@@ -3,6 +3,10 @@
 #include "object/railmannode.h"
 #endif
 
+INCLUDE_ASM("_Unknown/tu_001497A8", func_001496F8);
+
+INCLUDE_ASM("_Unknown/tu_001497A8", __tf12cCrackedNode);
+
 INCLUDE_ASM("_Unknown/tu_001497A8", __tf9cFlagNode);
 
 INCLUDE_ASM("_Unknown/tu_001497A8", __tf10cFenceNode);
@@ -33,3 +37,9 @@ cTexFlip::~cTexFlip()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001497A8", __tf8cTexFlip);
+
+INCLUDE_ASM("_Unknown/tu_001497A8", func_00149A50);
+
+INCLUDE_ASM("_Unknown/tu_001497A8", func_00149A88__Fv);
+
+INCLUDE_ASM("_Unknown/tu_001497A8", __tf13cUVScrollNode);

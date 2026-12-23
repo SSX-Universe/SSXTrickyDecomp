@@ -30,6 +30,8 @@ const char* func_00178310();
 const char* func_00178320();
 void func_001786D0(int value);
 
+INCLUDE_ASM("camera/camcontrol", __11cCamControli);
+
 INCLUDE_ASM("camera/camcontrol", _$_11cCamControl);
 #ifdef SKIP_ASM
 cCamControl::~cCamControl()
@@ -332,3 +334,15 @@ void func_00178BE8(int command, float scale)
 void cCamControl::func_0017DF00()
 {
 }
+
+INCLUDE_ASM("camera/camcontrol", func_00178DC8);
+
+INCLUDE_ASM("camera/camcontrol", func_00178E40);
+
+INCLUDE_ASM("camera/camcontrol", func_00178F20);
+
+INCLUDE_ASM("camera/camcontrol", func_00178F30);
+
+INCLUDE_ASM("camera/camcontrol", func_00178F40);
+
+INCLUDE_ASM("camera/camcontrol", __tf11cCamControl);

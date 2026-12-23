@@ -17,6 +17,10 @@ unsigned int cBxSortObjNode::ObjNodeSortIndex;
 unsigned int cBxSortObjNode::ObjNodeNoSortIndex;
 #endif
 
+INCLUDE_ASM("bx/bxobjnode", __10cBxObjNodei);
+
+INCLUDE_ASM("bx/bxobjnode", __10cBxObjNodeiP14cBxReplayFrame);
+
 INCLUDE_ASM("bx/bxobjnode", _$_10cBxObjNode);
 #ifdef SKIP_ASM
 cBxObjNode::~cBxObjNode()

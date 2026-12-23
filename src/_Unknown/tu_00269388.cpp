@@ -163,3 +163,5 @@ INCLUDE_ASM("_Unknown/tu_00269388", func_00269968);
 INCLUDE_ASM("_Unknown/tu_00269388", __tf23cListFE3DSkipActivityOp);
 
 INCLUDE_ASM("_Unknown/tu_00269388", func_002699E8);
+
+INCLUDE_ASM("_Unknown/tu_00269388", __tf17cListFE3DOffsetOp);

@@ -104,3 +104,5 @@ int cFE3DStateVideo::func_00276430()
     return 12;
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_002AB860", __tf15cFE3DStateVideo);

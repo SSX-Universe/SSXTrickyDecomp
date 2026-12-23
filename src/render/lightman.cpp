@@ -169,3 +169,9 @@ INCLUDE_ASM("render/lightman", SetChannel__9cLightManii);
 INCLUDE_ASM("render/lightman", LoadLight__9cLightManii);
 
 INCLUDE_ASM("render/lightman", CreateAmbient__9cLightManiRC5tARGBf);
+
+INCLUDE_ASM("render/lightman", func_001CE400);
+
+INCLUDE_ASM("render/lightman", __tf9cLightMan);
+
+INCLUDE_ASM("render/lightman", func_001CE450);

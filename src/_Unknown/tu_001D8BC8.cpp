@@ -270,3 +270,11 @@ void cParticleMan::func_0017DF00()
     }
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9A68);
+
+INCLUDE_ASM("_Unknown/tu_001D8BC8", __tf12cParticleMan);
+
+INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9B38);
+
+INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9B68);

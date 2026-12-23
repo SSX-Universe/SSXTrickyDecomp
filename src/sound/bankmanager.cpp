@@ -3,6 +3,16 @@
 #include "string.h"
 #include "sound/bankmanager.h"
 
+INCLUDE_ASM("sound/bankmanager", __13cBankInstance);
+
+INCLUDE_ASM("sound/bankmanager", _$_13cBankInstance);
+
+INCLUDE_ASM("sound/bankmanager", SharedUnload__13cBankInstance);
+
+INCLUDE_ASM("sound/bankmanager", SyncLoad__13cBankInstancePci);
+
+INCLUDE_ASM("sound/bankmanager", Unload__13cBankInstance);
+
 INCLUDE_ASM("sound/bankmanager", AllocMem__13cBankInstanceiii);
 #ifdef SKIP_ASM
 // Allocates the bank's sound memory and main memory. If the sound manager returns -3, the sound part is
@@ -263,3 +273,19 @@ void cBankManager::ASYNCSYS_OnEndAsyncLoad(int userHandle, int soundHandle, eAsy
     mBank[userHandle].OnEndAsyncLoad(soundHandle, endState, pFilename, pBuffer, dataSize);
 }
 #endif
+
+INCLUDE_ASM("sound/bankmanager", BANK_Handle__12cBankManageri);
+
+INCLUDE_ASM("sound/bankmanager", func_0020A6E0);
+
+INCLUDE_ASM("sound/bankmanager", func_0020A760);
+
+INCLUDE_ASM("sound/bankmanager", func_0020A780);
+
+INCLUDE_ASM("sound/bankmanager", func_0020A7A0);
+
+INCLUDE_ASM("sound/bankmanager", __tf12cBankManager);
+
+INCLUDE_ASM("sound/bankmanager", func_0020A808);
+
+INCLUDE_ASM("sound/bankmanager", func_0020A848);

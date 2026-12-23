@@ -1346,3 +1346,7 @@ void cBoarderHandler::func_00137020()
 #endif
 
 INCLUDE_ASM("ai/boarderrender", __tf14cBoarderRender);
+
+INCLUDE_ASM("ai/boarderrender", func_00137098);
+
+INCLUDE_ASM("ai/boarderrender", func_001370A0);

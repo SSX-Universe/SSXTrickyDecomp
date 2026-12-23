@@ -20,6 +20,8 @@ static inline void updateScene()
 }
 #endif
 
+INCLUDE_ASM("_Unknown/tu_00270328", func_002702E0);
+
 INCLUDE_ASM("_Unknown/tu_00270328", _$_10cFE3DSound);
 #ifdef SKIP_ASM
 cFE3DSound::~cFE3DSound()
@@ -661,3 +663,7 @@ void cFE3DSound::func_002712E0(int value)
     D_00343050->func_00212270(value);
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_00270328", func_00271140);
+
+INCLUDE_ASM("_Unknown/tu_00270328", __tf10cFE3DSound);

@@ -792,3 +792,7 @@ cComputer::~cComputer()
 {
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_00138210", func_0013A758);
+
+INCLUDE_ASM("_Unknown/tu_00138210", func_0013A760);

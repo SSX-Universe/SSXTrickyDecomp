@@ -3,6 +3,8 @@
 #include "intersect/worldboarder.h"
 #include "intersect/tree.h"
 
+INCLUDE_ASM("intersect/worldboarder", __13cWorldBoarderP18cBoarderSphereTreeb);
+
 INCLUDE_ASM("intersect/worldboarder", func_0025D7A8__13cWorldBoarderRC8t4Vector);
 #ifdef SKIP_ASM
 bool cWorldBoarder::func_0025D7A8(const t4Vector& vector)
@@ -126,3 +128,9 @@ cWorldBoarder::~cWorldBoarder()
 {
 }
 #endif
+
+INCLUDE_ASM("intersect/worldboarder", __tf13cWorldBoarder);
+
+INCLUDE_ASM("intersect/worldboarder", func_00257D50);
+
+INCLUDE_ASM("intersect/worldboarder", func_00257D80);

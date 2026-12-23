@@ -16,3 +16,11 @@ int func_00235D58(cBXAudio* audio, int kind)
     return static_cast<int>(BXrand() & 0x3FF) < D_003A3528[kind][level];
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_00235D58", func_00235DC8);
+
+INCLUDE_ASM("_Unknown/tu_00235D58", func_00235E70);
+
+INCLUDE_ASM("_Unknown/tu_00235D58", func_00235EC8);
+
+INCLUDE_ASM("_Unknown/tu_00235D58", func_00235F08);

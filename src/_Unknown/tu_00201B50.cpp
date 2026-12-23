@@ -201,3 +201,9 @@ void cAsyncBdrLoad::func_002021F8(int index)
 INCLUDE_ASM("_Unknown/tu_00201B50", _GLOBAL_$I$__13cAsyncBdrLoad);
 
 INCLUDE_ASM("_Unknown/tu_00201B50", __tf13cAsyncBdrLoad);
+
+INCLUDE_ASM("_Unknown/tu_00201B50", _$_8cBdrLoad);
+
+INCLUDE_ASM("_Unknown/tu_00201B50", __tf8cBdrLoad);
+
+INCLUDE_ASM("_Unknown/tu_00201B50", func_002024E0);

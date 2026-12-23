@@ -6,6 +6,10 @@
 #include "string.h"
 #endif
 
+INCLUDE_ASM("_Unknown/tu_00186268", __12cAIUnknown64);
+
+INCLUDE_ASM("_Unknown/tu_00186268", _$_12cAIUnknown64);
+
 INCLUDE_ASM("_Unknown/tu_00186268", func_00186268__12cAIUnknown64);
 #ifdef SKIP_ASM
 // Fills the list with the models of the character table, all but the one at index 12.
@@ -23,3 +27,17 @@ int cAIUnknown64::func_00186268()
     return 1;
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_00186268", func_00186348);
+
+INCLUDE_ASM("_Unknown/tu_00186268", func_00186350__FP12cAIUnknown64i);
+
+INCLUDE_ASM("_Unknown/tu_00186268", func_00186368__12cAIUnknown64i);
+
+INCLUDE_ASM("_Unknown/tu_00186268", func_00186380);
+
+INCLUDE_ASM("_Unknown/tu_00186268", func_001863F8__12cAIUnknown64i);
+
+INCLUDE_ASM("_Unknown/tu_00186268", func_00186440__12cAIUnknown64i);
+
+INCLUDE_ASM("_Unknown/tu_00186268", func_00186460);

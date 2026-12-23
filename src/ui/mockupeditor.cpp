@@ -93,6 +93,10 @@ public:
 };
 #endif
 
+INCLUDE_ASM("ui/mockupeditor", __14cUnknown1D3BB0);
+
+INCLUDE_ASM("ui/mockupeditor", _$_14cUnknown1D3BB0);
+
 INCLUDE_ASM("ui/mockupeditor", func_001D3BB0__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
 void cUnknown1D3BB0::func_001D3BB0()
@@ -603,3 +607,13 @@ void cUnknown1D42F0::func_001D4DE8(int page)
     }
 }
 #endif
+
+INCLUDE_ASM("ui/mockupeditor", func_001D4F80);
+
+INCLUDE_ASM("ui/mockupeditor", func_001D5028);
+
+INCLUDE_ASM("ui/mockupeditor", func_001D5040);
+
+INCLUDE_ASM("ui/mockupeditor", func_001D5058);
+
+INCLUDE_ASM("ui/mockupeditor", func_001D5098);

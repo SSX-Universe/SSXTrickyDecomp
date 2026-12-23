@@ -12,6 +12,8 @@
 #include "ui/uilistops.h"
 #endif
 
+INCLUDE_ASM("fe/fe3dmenu", __9cFE3DMenuP10cFE3DStateP11cFE3DWidgetiii);
+
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot40__9cFE3DMenuP9cListNode);
 #ifdef SKIP_ASM
 void cFE3DMenu::unknownSlot40(cListNode* pNode)
@@ -704,3 +706,7 @@ INCLUDE_ASM("fe/fe3dmenu", func_0026F9B0__9cFE3DMenuic);
 INCLUDE_ASM("fe/fe3dmenu", func_0026F9C0__9cFE3DMenui);
 
 INCLUDE_ASM("fe/fe3dmenu", _$_9cFE3DMenu);
+
+INCLUDE_ASM("fe/fe3dmenu", __tf9cFE3DMenu);
+
+INCLUDE_ASM("fe/fe3dmenu", func_0026FA70);

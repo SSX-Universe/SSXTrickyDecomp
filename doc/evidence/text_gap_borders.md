@@ -1,0 +1,343 @@
+# Borders of the units made from the undivided asm below 0x2C6000
+
+The `bx/text_` segments held game code that no unit covered. They are now units, most of them placeholders named by the
+address of their first function. A segment was divided only where the executable shows the end of a file, and a part
+was given to the unit beside it only with a sign that both are one file. The unit names say nothing about the original
+file names.
+
+What GCC writes into `.text` for one file: its functions, `_GLOBAL_$D$` and `_GLOBAL_$I$` (the static initialiser),
+inline functions and type info (`__tf`), then the file's own copies of static helpers and of `__builtin_delete`. The
+linker keeps one copy per file of these last ones: the 15-instruction `__builtin_delete` body is there 129 times below
+0x2C6000. So each marks a separate file, near its end.
+
+Signs, strongest first: static initialiser; type info and vtables; per-file copies; `.rodata` order; the order of the
+same functions in SSX 3. The last two only support a border. Alignment alone was not used. `_Unknown/unk_` units came
+from splat's empty functions and are no evidence of a file.
+
+## New units
+
+"Open" means there is no sign of a border on that side: the code may belong to the same file as the unit named there.
+
+| Range | Unit | Sign for its start | Open towards |
+|---|---|---|---|
+| 1000B8-102800 | `_Unknown/tu_001000B8` | crt0's own object ends: entry, _exit and _root are Sony's; from here on the code works on cBxReplayFrame and the riders' AI classes | `_Unknown/tu_00102800` (func_00100908 calls func_00102800) |
+| 1029D0-102FB0 | `_Unknown/tu_001029D0` | none: it starts where the unit before ends | `_Unknown/tu_00102800` |
+| 102FB0-1055F0 | `_Unknown/tu_00102FB0` | static initialiser 0x102E00; per-file inline copy 0x102F80 end the file before it | `_Unknown/tu_001055F0` |
+| 105A60-105BC0 | `_Unknown/tu_00105A60` | none: it starts where the unit before ends | `_Unknown/tu_001055F0` |
+| 105DC0-106500 | `_Unknown/tu_00105DC0` | none: it starts where the unit before ends | `_Unknown/tu_00105BC0` |
+| 106500-1065C8 | `_Unknown/tu_00106500` | static initialiser 0x106480 ends the file before it | - |
+| 1065C8-106668 | `_Unknown/tu_001065C8` | static initialiser 0x106548 ends the file before it | `_Unknown/tu_00106668` |
+| 106A00-106DC0 | `_Unknown/tu_00106A00` | none: it starts where the unit before ends | `_Unknown/tu_00106668` |
+| 106DC0-107628 | `_Unknown/tu_00106DC8` | static initialiser 0x106D18 ends the file before it | `_Unknown/tu_00107628` |
+| 107730-108110 | `_Unknown/tu_00107730` | none: it starts where the unit before ends | `_Unknown/tu_00107628` |
+| 108110-108310 | `_Unknown/tu_00108110` | static initialiser 0x108090 ends the file before it | - |
+| 108310-108378 | `_Unknown/tu_00108310` | static initialiser 0x108290 ends the file before it | `_Unknown/tu_00108378` |
+| 109308-109858 | `_Unknown/tu_00109308` | none: it starts where the unit before ends | `_Unknown/tu_00108378` |
+| 109858-10AFE0 | `_Unknown/tu_00109858` | static initialiser 0x1096A8; per-file inline copy 0x109828 end the file before it | - |
+| 10AFE0-10B068 | `_Unknown/tu_0010AFE8` | static initialiser 0x10AF18; per-file inline copy 0x10AFB0 end the file before it | - |
+| 10B068-10C198 | `_Unknown/tu_0010B068` | static initialiser 0x10AFE8 ends the file before it | - |
+| 10C198-1108F0 | `_Unknown/tu_0010C198` | static initialiser 0x10C0A0; per-file inline copy 0x10C168 end the file before it | - |
+| 112848-112B88 | `_Unknown/tu_00112848` | none: it starts where the unit before ends | `ai/ai;`; `ai/aistate` |
+| 115A30-115DB8 | `_Unknown/tu_00115A30` | none: it starts where the unit before ends | `_Unknown/tu_00115100` |
+| 1166F0-116828 | `_Unknown/tu_001166F0` | static initialiser 0x1165C8; type info 0x1166A0 end the file before it | - |
+| 123A88-123FC8 | `_Unknown/tu_00123A88` | type info 0x123A48 (18); per-file copy of __builtin_delete 0x123238 end the file before it | - |
+| 123FC8-124DD0 | `_Unknown/tu_00123FC8` | static initialiser 0x123F48 ends the file before it | `_Unknown/tu_00124DD0` |
+| 125088-126948 | `_Unknown/tu_00125088` | none: it starts where the unit before ends | `_Unknown/tu_00124DD0` |
+| 126948-126FC0 | `_Unknown/tu_00126948` | static initialiser 0x126888; per-file inline copy 0x126918 end the file before it | `_Unknown/tu_00126FC0` |
+| 127298-128470 | `_Unknown/tu_00127298` | none: it starts where the unit before ends | `_Unknown/tu_00126FC0` |
+| 128470-12C0E8 | `_Unknown/tu_00128470` | static initialiser 0x1283F0 ends the file before it | - |
+| 12C0E8-132648 | `_Unknown/tu_0012C0E8` | static initialiser 0x12BFF0; per-file inline copy 0x12C0B8 end the file before it | `ai/boarderrender` (0x1324C8 shares class cAIUnknown3E0Part8020 with it) |
+| 1371E0-138210 | `_Unknown/tu_001371E0` | type info 0x137040; per-file copy of __builtin_delete 0x1371A0 end the file before it | - |
+| 13D6C0-13E0B8 | `_Unknown/tu_0013D6C0` | type info 0x13D680 (3) ends the file before it | `object/railmannode` |
+| 14FA00-150670 | `_Unknown/tu_0014FA00` | none: it starts where the unit before ends | `_Unknown/tu_0014F608` |
+| 150670-150E38 | `_Unknown/tu_00150670` | per-file copy of __builtin_delete 0x150630 ends the file before it | `_Unknown/tu_00150E38` |
+| 1537D0-154578 | `_Unknown/tu_001537D0` | type info 0x153758 (2); per-file copy of __builtin_delete 0x153718 end the file before it | - |
+| 154578-154688 | `_Unknown/tu_00154578` | static initialiser 0x1544C0; per-file inline copy 0x154548 end the file before it | `_Unknown/tu_00154688` |
+| 15A760-15ADA8 | `_Unknown/tu_0015A760` | none: it starts where the unit before ends | `_Unknown/tu_00157DA0` |
+| 15ADA8-15F060 | `_Unknown/tu_0015ADA8` | type info 0x15AD68 (3); per-file copy of __builtin_delete 0x15ACD8 end the file before it | `_Unknown/tu_0015F060` (0x15EE30 shares class cAIUnknown46C0 with it) |
+| 161720-1617A0 | `_Unknown/tu_00161720` | static initialiser 0x1616A0 ends the file before it | `main/gamedata` |
+| 166840-167208 | `_Unknown/tu_00166840` | none: it starts where the unit before ends | `main/gamedata` |
+| 167208-168360 | `_Unknown/tu_00167208` | static initialiser 0x167180 ends the file before it | - |
+| 16B9A0-16BCB0 | `_Unknown/tu_0016B9A0` | per-file copy of __builtin_delete 0x16B960 ends the file before it | `_Unknown/tu_0016BCB0` (0x16BBA0 shares class tAIUnknown320C with it) |
+| 16DD68-16DF80 | `_Unknown/tu_0016DD68` | static initialiser 0x16DBE8; type info 0x16DCE8 (2); per-file copy of __builtin_delete 0x16DD28 end the file before it | - |
+| 16DF80-16E4C0 | `_Unknown/tu_0016DF80` | static initialiser 0x16DE00; type info 0x16DF00 (2); per-file copy of __builtin_delete 0x16DF40 end the file before it | `_Unknown/tu_0016E4C0` |
+| 16E518-16E6B0 | `_Unknown/tu_0016E518` | none: it starts where the unit before ends | `_Unknown/tu_0016E4C0` |
+| 16E6B0-16E870 | `_Unknown/tu_0016E6B0` | static initialiser 0x16E630 ends the file before it | - |
+| 16E870-16E8F0 | `_Unknown/tu_0016E870` | static initialiser 0x16E6F0; type info 0x16E7F0 (2); per-file copy of __builtin_delete 0x16E830 end the file before it | - |
+| 16E8F0-170470 | `_Unknown/tu_0016E8F0` | static initialiser 0x16E870 ends the file before it | - |
+| 170470-1714C0 | `_Unknown/tu_00170470` | static initialiser 0x1703C0; per-file inline copy 0x170440 end the file before it | - |
+| 1714C0-1720C0 | `_Unknown/tu_001714C0` | static initialiser 0x171308; type info 0x171410 (2); per-file copy of __builtin_delete 0x171480 end the file before it | - |
+| 1720C0-1722E8 | `_Unknown/tu_001720C0` | static initialiser 0x171EE0; type info 0x171FE0 (2); per-file copy of __builtin_delete 0x172080 end the file before it | - |
+| 1722E8-1731F8 | `_Unknown/tu_001722E8` | static initialiser 0x172168; type info 0x172268 (2); per-file copy of __builtin_delete 0x1722A8 end the file before it | - |
+| 1731F8-175450 | `_Unknown/tu_001731F8` | static initialiser 0x1730E0; per-file inline copy 0x1731C8 end the file before it | `_Unknown/tu_00175450` (0x173820 shares class cBxCamera with it) |
+| 1790B0-179138 | `_Unknown/tu_001790B8` | static initialiser 0x178E40; type info 0x179028 (3); per-file copy of __builtin_delete 0x179070 end the file before it | - |
+| 179138-1791B8 | `_Unknown/tu_00179138` | static initialiser 0x1790B8 ends the file before it | - |
+| 1791B8-179238 | `_Unknown/tu_001791B8` | static initialiser 0x179138 ends the file before it | - |
+| 179238-179860 | `_Unknown/tu_00179238` | static initialiser 0x1791B8 ends the file before it | `input/input` |
+| 17CC48-17CF50 | `_Unknown/tu_0017CC48` | type info 0x17CBC8; per-file copy of __builtin_delete 0x17CC08 end the file before it | - |
+| 1859C0-185B18 | `_Unknown/tu_001859C0` | none: it starts where the unit before ends | `_Unknown/tu_001845A0;`; `util/courseresolve` |
+| 18E850-18F020 | `_Unknown/tu_0018E850` | static initialiser 0x18DE60; type info 0x18E798 (19); per-file copy of __builtin_delete 0x18E7D8 end the file before it | `replay/replay` (0x18E9E8 shares class cReplay with it) |
+| 196B18-196BE8 | `_Unknown/tu_00196B18` | static initialiser 0x196A58; type info 0x196AC8 end the file before it | - |
+| 196BE8-196C50 | `_Unknown/tu_00196BE8` | static initialiser 0x196B18 ends the file before it | - |
+| 196C50-196CB8 | `_Unknown/tu_00196C50` | static initialiser 0x196BE8 ends the file before it | - |
+| 196CB8-196D88 | `_Unknown/tu_00196CB8` | static initialiser 0x196C50 ends the file before it | - |
+| 196D88-196E58 | `_Unknown/tu_00196D88` | static initialiser 0x196CB8 ends the file before it | - |
+| 196E58-196F28 | `_Unknown/tu_00196E58` | static initialiser 0x196D88 ends the file before it | - |
+| 197DA0-1983D0 | `_Unknown/tu_00197DA0` | static initialiser 0x197C78; type info 0x197D30; per-file inline copy 0x197D70 end the file before it | `_Unknown/tu_001983D0` (0x197EF0 shares class cPathSys with it) |
+| 19B0D0-19C788 | `_Unknown/tu_0019B0D0` | type info 0x19B090 (9); per-file copy of __builtin_delete 0x19AED0 end the file before it | - |
+| 19C788-19C910 | `_Unknown/tu_0019C788` | static initialiser 0x19C778 ends the file before it | `render/font` |
+| 19E7A0-19E888 | `_Unknown/tu_0019E7A0` | static initialiser 0x19E6A0; per-file copy of __builtin_delete 0x19E760 end the file before it | `ui/hudoverlay` |
+| 1C08A8-1C0CD8 | `_Unknown/tu_001C08A8` | SSX 3's order: render/bxps2ds (cGSPacket) ends, render/bxps2intc (cPS2IntC, saveRegisters 0x1C09D0, restoreRegisters, vif1IntcHandler) follows | - |
+| 1C7290-1C7810 | `_Unknown/tu_001C7290` | type info 0x1C7210; per-file copy of __builtin_delete 0x1C7250 end the file before it | `object/objnodes` |
+| 1D50B0-1D8BC8 | `_Unknown/tu_001D50B0` | static initialiser 0x1D4F80; per-file copy of __builtin_delete 0x1D5058 end the file before it | `_Unknown/tu_001D8BC8` (0x1D8488 shares class tNodeEffect with it) |
+| 1D9BA8-1D9BE0 | `_Unknown/tu_001D9BA8` | static initialiser 0x1D9A68; type info 0x1D9AE8; per-file copy of __builtin_delete 0x1D9B68 end the file before it | - |
+| 1F08D0-1F1520 | `_Unknown/tu_001F08D0` | type info 0x1F0808 (2); per-file copy of __builtin_delete 0x1F0878 end the file before it | - |
+| 1F1520-1F8C98 | `_Unknown/tu_001F1520` | per-file copy of __builtin_delete 0x1F14E0 ends the file before it | `_Unknown/tu_001F8C98` |
+| 1FB4E0-1FECC8 | `_Unknown/tu_001FB4E0` | static initialiser 0x1FB230; type info 0x1FB468 (2); per-file copy of __builtin_delete 0x1FB428 end the file before it | - |
+| 1FECC8-1FF6F0 | `_Unknown/tu_001FECC8` | static initialiser 0x1FEC90 ends the file before it | `_Unknown/tu_001FF6F0` |
+| 200390-2008F8 | `_Unknown/tu_00200390` | type info 0x200300; per-file copy of __builtin_delete 0x200350 end the file before it | `_Unknown/tu_002008F8` |
+| 2010C8-201B50 | `_Unknown/tu_002010C8` | static initialiser 0x201018; per-file inline copy 0x201098 end the file before it | `_Unknown/tu_00201B50` |
+| 202520-203A40 | `_Unknown/tu_00202520` | static initialiser 0x2023A8; type info 0x2024A0 (2); per-file copy of __builtin_delete 0x2024E0 end the file before it | `_Unknown/tu_00203A40` |
+| 203E88-203E98 | `_Unknown/tu_00203E88` | none: it starts where the unit before ends | `_Unknown/tu_00203A40;`; `_Unknown/tu_00203E98` |
+| 2057A0-2086D8 | `_Unknown/tu_002057A0` | none: it starts where the unit before ends | `_Unknown/tu_00203E98` |
+| 2086D8-208950 | `_Unknown/tu_002086D8` | static initialiser 0x208540; per-file copy of __builtin_delete 0x208698 end the file before it | `sound/asyncsys` |
+| 20C538-20C560 | `_Unknown/tu_0020C538` | type info 0x20C468; per-file copy of __builtin_delete 0x20C4F8 end the file before it | `sound/banksys` |
+| 20D928-20DA50 | `_Unknown/tu_0020D928` | type info 0x20D898; per-file copy of __builtin_delete 0x20D8E8 end the file before it | `sound/bxaudio` |
+| 222998-222BA0 | `_Unknown/tu_00222998` | static initialiser 0x222888; type info 0x222908; per-file copy of __builtin_delete 0x222958 end the file before it | `sound/monitor` (0x222B10 shares class cMonitor with it) |
+| 222F88-222FE8 | `_Unknown/tu_00222F88` | type info 0x222EF8; per-file copy of __builtin_delete 0x222F48 end the file before it | `sound/musicsys` |
+| 225A90-225FA0 | `_Unknown/tu_00225A90` | none: it starts where the unit before ends | `sound/musicsys` |
+| 227B00-227B38 | `_Unknown/tu_00227B00` | type info 0x227A80 (2); per-file copy of __builtin_delete 0x227AC0 end the file before it | `sound/speechsys` |
+| 228F88-228FB0 | `_Unknown/tu_00228F88` | static initialiser 0x228E38; type info 0x228EB8; per-file copy of __builtin_delete 0x228F48 end the file before it | `sound/streamsys` |
+| 22A3C8-22A470 | `_Unknown/tu_0022A3C8` | type info 0x22A2F8; per-file copy of __builtin_delete 0x22A388 end the file before it | - |
+| 22A470-22A6D8 | `_Unknown/tu_0022A470` | static initialiser 0x22A3C8 ends the file before it | `_Unknown/tu_0022A6D8` |
+| 22E4E0-22E550 | `_Unknown/tu_0022E4E0` | static initialiser 0x22E420; per-file copy of __builtin_delete 0x22E4A0 end the file before it | `_Unknown/tu_0022E550` |
+| 22E5A8-22E6A8 | `_Unknown/tu_0022E5A8` | none: it starts where the unit before ends | `_Unknown/tu_0022E550` |
+| 22E6A8-2307F0 | `_Unknown/tu_0022E6A8` | static initialiser 0x22E628 ends the file before it | `_Unknown/tu_002307F0` |
+| 2356A0-235D58 | `_Unknown/tu_002356A0` | none: it starts where the unit before ends | `_Unknown/tu_002307F0;`; `_Unknown/tu_00235D58` |
+| 235F48-235FC8 | `_Unknown/tu_00235F48` | static initialiser 0x235DC8; per-file copy of __builtin_delete 0x235F08 end the file before it | - |
+| 235FC8-236530 | `_Unknown/tu_00235FC8` | static initialiser 0x235F48 ends the file before it | `_Unknown/tu_00236530` |
+| 236758-238AF0 | `_Unknown/tu_00236758` | none: it starts where the unit before ends | `_Unknown/tu_00236530` |
+| 238DD0-2391C8 | `_Unknown/tu_00238DD0` | none: it starts where the unit before ends | `_Unknown/tu_00238AF0` |
+| 2391C8-239960 | `_Unknown/tu_002391D0` | per-file copy of __builtin_delete 0x239188 ends the file before it | - |
+| 239960-23B520 | `_Unknown/tu_00239960` | type info 0x2398E0; per-file inline copy 0x239930 end the file before it | `_Unknown/tu_0023B520` |
+| 250420-251390 | `_Unknown/tu_00250428` | static initialiser 0x24FF58; type info 0x250328 (10); per-file copy of __builtin_delete 0x2503C8 end the file before it | - |
+| 251390-251BA0 | `_Unknown/tu_00251390` | static initialiser 0x251238; per-file inline copy 0x2512C0 end the file before it | - |
+| 256188-257810 | `_Unknown/tu_00256188` | type info 0x256138 ends the file before it | - |
+| 257DC0-25C7C8 | `_Unknown/tu_00257DC0` | type info 0x257D00; per-file copy of __builtin_delete 0x257D80 end the file before it | `intersect/worldinttypes` |
+| 25D7F0-25D948 | `_Unknown/tu_0025D7F0` | type info 0x25D7B0 ends the file before it | `intersect/worldline` |
+| 25EC60-25EDF0 | `_Unknown/tu_0025EC60` | type info 0x25EBE0; per-file inline copy 0x25EC30 end the file before it | `_Unknown/tu_0025EDF0` |
+| 260B18-261120 | `_Unknown/tu_00260B18` | none: it starts where the unit before ends | `_Unknown/tu_0025EDF0` |
+| 261120-2611B0 | `_Unknown/tu_00261120` | static initialiser 0x260EA8; type info 0x261060 (2); per-file copy of __builtin_delete 0x2610E0 end the file before it | `intersect/worldsphere` |
+| 261B38-262960 | `_Unknown/tu_00261B38` | type info 0x261AA8; per-file copy of __builtin_delete 0x261AF8 end the file before it | `fe/fe3dscene` |
+| 269A70-269B08 | `_Unknown/tu_00269A70` | static initialiser 0x268C38; type info 0x269A20 (13); per-file copy of __builtin_delete 0x2695C8 end the file before it | `fe/fe3danim` |
+| 26CDC8-26CF60 | `_Unknown/tu_0026CDC8` | type info 0x26CD48; per-file inline copy 0x26CD98 end the file before it | `_Unknown/tu_0026CF60` |
+| 26D1C0-26D3B8 | `_Unknown/tu_0026D1C0` | none: it starts where the unit before ends | `_Unknown/tu_0026CF60` |
+| 26FE50-270038 | `_Unknown/tu_0026FE50` | type info 0x26FE00 (8); per-file copy of __builtin_delete 0x26FD88 end the file before it | `_Unknown/tu_00270038` |
+| 2714C0-2715C8 | `_Unknown/tu_002714C0` | none: it starts where the unit before ends | `_Unknown/tu_00271238;`; `fe/fe3dstate` |
+| 293388-2933D0 | `_Unknown/tu_00293388` | static initialiser 0x293168; type info 0x293338 (3) end the file before it | `fe/fe3dstates_title` |
+| 2B7118-2B71D0 | `_Unknown/tu_002B7118` | type info 0x2B7080; per-file inline copy 0x2B70C0 end the file before it | `_Unknown/tu_002B71D0` |
+| 2B79F8-2B7F58 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `_Unknown/tu_002B7F58` (0x2B7EF0 shares class CString with it) |
+
+## Parts that join an existing unit
+
+The start of a part that joins the unit after it has its own sign, given in the last column.
+
+| Range | Unit | Kind | Sign that it is one file | Sign for the start |
+|---|---|---|---|---|
+| 114B20-114C00 | `ai/aistate` (end) | class or vtable | type info of cPreAI and inline copies; rodata chunk 93 is used on both sides (ai/aistate and 0x114C00) | - |
+| 1150B0-115100 | `_Unknown/tu_00114C00` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
+| 115DB8-115E28 | `ai/aiworld` (start) | class or vtable | `cAIWorld`'s functions (0x115DF0 here) lie on both sides and nowhere else | static initialiser 0x115CE8 ends the file before it |
+| 116668-1166F0 | `ai/aiworld` (end) | class or vtable | `cAIWorld`'s functions (0x1166A0 here) lie on both sides and nowhere else | - |
+| 137098-1371E0 | `ai/boarderrender` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
+| 13A758-13A840 | `_Unknown/tu_00138210` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 13A840-13A8E0 | `object/counternode` (start) | class or vtable | `cControllerNode`'s functions (0x13A840 here) lie on both sides and nowhere else | per-file copy of __builtin_delete 0x13A788 and type info of cComputerState 0x13A7C8 end the file before it |
+| 13B748-13B8C0 | `object/counternode` (end) | class or vtable | `cControllerNode`'s functions (0x13B7D8 here) lie on both sides and nowhere else | - |
+| 13B8C0-13BAD8 | `object/scriptnode` (start) | class or vtable | `cScriptNode`'s functions (0x13B8C0 here) lie on both sides and nowhere else | static initialiser 0x13B578; type info 0x13B880 (6); per-file inline copy 0x13B750 end the file before it |
+| 13D5C8-13D6C0 | `object/scriptnode` (end) | class or vtable | `cScriptNode`'s functions (0x13D5D0 here) lie on both sides and nowhere else | - |
+| 1494F8-149550 | `object/railmannode` (end) | class or vtable | `cEmitterNode`'s functions (0x1494F8 here) lie on both sides and nowhere else | - |
+| 1496F8-1497A8 | `_Unknown/tu_001497A8` (start) | class or vtable | `cCrackedNode`'s functions (0x1496F8 here) lie on both sides and nowhere else | - |
+| 149A50-149B00 | `_Unknown/tu_001497A8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
+| 14F020-14F608 | `main/lessonman` (end) | class or vtable | `cLoadLessonHandler`'s functions (0x14F4B8 here) lie on both sides and nowhere else | - |
+| 1536C8-1537D0 | `_Unknown/tu_00150E38` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 155120-1551C0 | `_Unknown/tu_00154688` (end) | class or vtable | `cTrickInfo`'s functions (0x155140 here) lie on both sides and nowhere else | - |
+| 156900-157D58 | `_Unknown/tu_001551C0` (end) | class or vtable | `cAIUnknown5820`'s functions (0x157C50 here) lie on both sides and nowhere else | - |
+| 157D58-157DA0 | `_Unknown/tu_00157DA0` (start) | class or vtable | `tAnimMemBank`'s functions (0x157D58 here) lie on both sides and nowhere else | the initialiser at 0x157CB0 ends the file before it |
+| 161528-161720 | `_Unknown/tu_0015F060` (end) | class or vtable | `cAIUnknown46C0`'s functions (0x161640 here) lie on both sides and nowhere else | - |
+| 168688-168720 | `_Unknown/tu_00168360` (end) | class or vtable | `cAIUnknown32ECF0`'s functions (0x1686A8 here) lie on both sides and nowhere else | - |
+| 16B960-16B9A0 | `_Unknown/tu_00168720` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 16DCC0-16DD68 | `_Unknown/tu_0016D990` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 177EC0-177F00 | `_Unknown/tu_00175450` (end) | class or vtable | `cBxCamera`'s functions (0x177EC0 here) lie on both sides and nowhere else | - |
+| 178078-1781C0 | `_Unknown/tu_00177F00` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
+| 1781C0-178240 | `camera/camcontrol` (start) | class or vtable | `cCamControl`'s functions (0x1781C0 here) lie on both sides and nowhere else | type info 0x178038 (5); per-file copy of __builtin_delete 0x178180 end the file before it |
+| 178DC8-178FA0 | `camera/camcontrol` (end) | class or vtable | `cCamControl`'s functions (0x178F50 here) lie on both sides and nowhere else | - |
+| 179068-1790B0 | `_Unknown/tu_00178FA0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 17A208-17A420 | `input/input` (end) | class or vtable | `cInput`'s functions (0x17A3A0 here) lie on both sides and nowhere else | - |
+| 17ABC0-17AC40 | `input/ps2pad` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 17AC40-17AD10 | `_Unknown/tu_0017AD10` (start) | class or vtable | `cPS2Device`'s functions (0x17AC40 here) lie on both sides and nowhere else | type info 0x17AB80; per-file copy of __builtin_delete 0x17AC00 end the file before it |
+| 17CC08-17CC48 | `bx/appman` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 17CF50-17CFE0 | `bx/bxobjnode` (start) | class or vtable | cBxObjNode's constructors; rodata chunk 402 is the unit's | SSX 3's util/bxustr has the string functions 0x17CC48-0x17CF18 in this order (strlen, strcpy, strncpy, ..., strtolower); cBxObjNode's constructors follow |
+| 1819F8-181AD0 | `_Unknown/tu_0017E0F8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
+| 181F18-1820B0 | `_Unknown/tu_00181AD0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 182170-182418 | `bx/ps2main` (start) | SSX 3 order | callWithFpuSaved, in SSX 3's bx/ps2main | - |
+| 182CC8-182D08 | `bx/ps2main` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 184508-1845A0 | `main/loadscreens` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
+| 186170-1861F0 | `util/courseresolve` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 1861F0-186268 | `_Unknown/tu_00186268` (start) | class or vtable | `cAIUnknown64`'s functions (0x1861F0 here) lie on both sides and nowhere else | type info 0x186118; per-file copy of __builtin_delete 0x1861B0 end the file before it |
+| 186348-1864A0 | `_Unknown/tu_00186268` (end) | class or vtable | `cAIUnknown64`'s functions (0x186440 here) lie on both sides and nowhere else | - |
+| 1864A0-1864F8 | `_Unknown/tu_001864F8` (start) | class or vtable | `cVideoModule`'s functions (0x1864A0 here) lie on both sides and nowhere else | per-file copy of __builtin_delete 0x186460 ends the file before it |
+| 186B68-186BA8 | `_Unknown/tu_00186AB0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 18E720-18E850 | `util/menu` (end) | class or vtable | `cMenuItem`'s functions (0x18E798 here) lie on both sides and nowhere else | - |
+| 194138-1957B0 | `replay/replay` (end) | class or vtable | `cUnknown193A78`'s functions (0x1956C0 here) lie on both sides and nowhere else | - |
+| 1957B0-196128 | `_Unknown/tu_00196128` (start) | class or vtable | `cUnknown195FF0`'s functions (0x1957B0 here) lie on both sides and nowhere else | static initialiser 0x1955E8; per-file copy of __builtin_delete 0x195770 end the file before it |
+| 1961E8-196700 | `_Unknown/tu_00196128` (end) | class or vtable | `cUnknown195FF0`'s functions (0x196530 here) lie on both sides and nowhere else | - |
+| 196758-196990 | `path/aipath` (end) | class or vtable | `cAIPath`'s functions (0x196940 here) lie on both sides and nowhere else | - |
+| 196A58-196B18 | `_Unknown/tu_00196990` (end) | class or vtable | `cEventPath`'s functions (0x196AC8 here) lie on both sides and nowhere else | - |
+| 196F28-197910 | `path/pathsys` (start) | class or vtable | `cPath`'s functions (0x196F28 here) lie on both sides and nowhere else | static initialiser 0x196E58 ends the file before it |
+| 197CF0-197DA0 | `path/pathsys` (end) | class or vtable | `cPath`'s functions (0x197D30 here) lie on both sides and nowhere else | - |
+| 198688-198810 | `_Unknown/tu_001983D0` (end) | class or vtable | `cPathSys`'s functions (0x1986D8 here) lie on both sides and nowhere else | - |
+| 19E6A0-19E7A0 | `render/font` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: its static initialiser, per-file copy of __builtin_delete | - |
+| 1A6B38-1A6BA0 | `ui/hudoverlay` (end) | class or vtable | `cHUDOverlay`'s functions (0x1A6B38 here) lie on both sides and nowhere else | - |
+| 1C0210-1C0340 | `ui/overlayman` (end) | class or vtable | `cOverlayMan`'s functions (0x1C0260 here) lie on both sides and nowhere else | - |
+| 1C0340-1C03E8 | `render/bxps2ds` (start) | class or vtable | `cGSPacket`'s functions (0x1C0340 here) lie on both sides and nowhere else | type info 0x1C0260 (2); per-file copy of __builtin_delete 0x1C02E8 end the file before it |
+| 1C04F8-1C08A8 | `render/bxps2ds` (end) | SSX 3 order | cGSPacket methods in the order of SSX 3 render/bxps2ds | - |
+| 1C7210-1C7290 | `render/bxps2tex` (end) | class or vtable | `tPS2DrawState`'s functions (0x1C7210 here) lie on both sides and nowhere else | - |
+| 1C7E08-1C7E90 | `object/objnodes` (end) | class or vtable | `cTerrainObjNode`'s functions (0x1C7E40 here) lie on both sides and nowhere else | - |
+| 1C9AF0-1C9B20 | `visualfx/snowfall` (end) | inline copies | per-file inline copy behind the unit's initialiser 0x1C9A18 and type info | - |
+| 1C9B20-1C9B60 | `render/fogman` (start) | class or vtable | rodata chunk 525 at 0x1C9B20 | static initialiser 0x1C9A18; type info 0x1C9A98; per-file inline copy 0x1C9AF0 end the file before it |
+| 1CAD28-1CAEF8 | `render/fogman` (end) | class or vtable | `cFogVolume`'s functions (0x1CAE08 here) lie on both sides and nowhere else | - |
+| 1CAFD0-1CB078 | `_Unknown/tu_001CAEF8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: its static initialiser | - |
+| 1CB078-1CB300 | `object/keyframeanim` (start) | class or vtable | `cAnimFrame`'s functions (0x1CB078 here) lie on both sides and nowhere else | static initialiser 0x1CAFD0 ends the file before it |
+| 1CBA68-1CBBC8 | `object/keyframeanim` (end) | class or vtable | `cAnimFrame`'s functions (0x1CBAA0 here) lie on both sides and nowhere else | - |
+| 1CBBC8-1CBDB8 | `_Unknown/tu_001CBDB8` (start) | class or vtable | rodata chunk 530 at 0x1CBBC8 | type info 0x1CBB88 (5); per-file copy of __builtin_delete 0x1CBAF8 end the file before it |
+| 1CC088-1CD040 | `_Unknown/tu_001CBDB8` (end) | class or vtable | `cLensFXObjNode`'s functions (0x1CC190 here) lie on both sides and nowhere else | - |
+| 1CE400-1CE490 | `render/lightman` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete, type info | - |
+| 1CE490-1CE580 | `main/memcard` (start) | class or vtable | `cMCOverlayManager`'s functions (0x1CE490 here) lie on both sides and nowhere else | type info 0x1CE410; per-file copy of __builtin_delete 0x1CE450 end the file before it |
+| 1D3B08-1D3B88 | `main/memcard` (end) | class or vtable | `cMCOverlayManager`'s functions (0x1D3B08 here) lie on both sides and nowhere else | - |
+| 1D3B88-1D3BB0 | `ui/mockupeditor` (start) | class or vtable | `cUnknown1D3BB0`'s functions (0x1D3B88 here) lie on both sides and nowhere else | static initialiser 0x1D39A0; type info 0x1D3B08; per-file copy of __builtin_delete 0x1D3B48 end the file before it |
+| 1D4F80-1D50B0 | `ui/mockupeditor` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser, per-file copy of __builtin_delete | - |
+| 1D9A68-1D9BA8 | `_Unknown/tu_001D8BC8` (end) | class or vtable | `cParticleMan`'s functions (0x1D9AE8 here) lie on both sides and nowhere else | - |
+| 1D9BE0-1D9C40 | `render/ps2bezierman` (start) | class or vtable | `cPS2BezierMan`'s functions (0x1D9BE0 here) lie on both sides and nowhere else | static initialiser 0x1D9BA8 ends the file before it |
+| 1DB898-1DB908 | `render/ps2bezierman` (end) | class or vtable | `cPS2BezierMan`'s functions (0x1DB8B8 here) lie on both sides and nowhere else | - |
+| 1EA318-1EA408 | `render/ps2graphicsman` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 1EB580-1EB5D0 | `_Unknown/tu_001EA408` (end) | class or vtable | `cPS2LensFXObjNode`'s functions (0x1EB580 here) lie on both sides and nowhere else | - |
+| 1EB5D0-1EB6B8 | `ui/replayoverlay` (start) | class or vtable | rodata chunk 546 at 0x1EB5D0 | type info 0x1EB580 ends the file before it |
+| 1F0858-1F08D0 | `ui/replayoverlay` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
+| 1FA090-1FA108 | `_Unknown/tu_001F8C98` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: its static initialiser, per-file copy of __builtin_delete | - |
+| 1FB230-1FB4E0 | `object/splinepathnode` (end) | class or vtable | `cSplinePathNode`'s functions (0x1FB368 here) lie on both sides and nowhere else | - |
+| 200350-200390 | `_Unknown/tu_001FF6F0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 201018-2010C8 | `_Unknown/tu_002008F8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser | - |
+| 202478-202520 | `_Unknown/tu_00201B50` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 208C48-209C18 | `sound/asyncsys` (end) | class or vtable | `cAsyncSys`'s functions (0x209AF0 here) lie on both sides and nowhere else | - |
+| 209C18-209F70 | `sound/bankmanager` (start) | class or vtable | `cBankInstance`'s functions (0x209C18 here) lie on both sides and nowhere else | type info 0x209AF0; per-file copy of __builtin_delete 0x209BD8 end the file before it |
+| 20A6B0-20A888 | `sound/bankmanager` (end) | class or vtable | `cBankManager`'s functions (0x20A7B8 here) lie on both sides and nowhere else | - |
+| 20A888-20BB98 | `sound/bankmonitor` (start) | SSX 3 order | 0x20A888 is SSX 3's `__20cBankMonitorInstance`, in the same unit there | type info 0x20A7B8; per-file copy of __builtin_delete 0x20A848 end the file before it |
+| 20C200-20C538 | `sound/bankmonitor` (end) | class or vtable | `cBankMonitor`'s functions (0x20C468 here) lie on both sides and nowhere else | - |
+| 20D2D8-20D928 | `sound/banksys` (end) | class or vtable | `cBankSys`'s functions (0x20D898 here) lie on both sides and nowhere else | - |
+| 21E6E0-21E8A0 | `sound/bxaudio` (end) | class or vtable | type info of cBXAudio at 0x21E6E8, then inline destructors and the per-file copy of __builtin_delete | - |
+| 21E8A0-21E8D8 | `sound/controller` (start) | class or vtable | `cController`'s functions (0x21E8A0 here) lie on both sides and nowhere else | static initialiser 0x21E598; type info 0x21E6E8; per-file copy of __builtin_delete 0x21E860 end the file before it |
+| 21EB70-21ECA8 | `sound/controller` (end) | class or vtable | `cController`'s functions (0x21EC58 here) lie on both sides and nowhere else | - |
+| 21ECA8-21EFB0 | `sound/crowdsys` (start) | SSX 3 order | tCrowdFileList and tCrowdInstance, in SSX 3's sound/crowdsys | static initialiser 0x21EBD8; type info 0x21EC58 end the file before it |
+| 2214D0-221668 | `sound/crowdsys` (end) | class or vtable | `cCrowdSys`'s functions (0x2214E8 here) lie on both sides and nowhere else | - |
+| 221668-221A00 | `sound/midisys` (start) | class or vtable | `FileParser`'s functions (0x221668 here) lie on both sides and nowhere else | static initialiser 0x221428; type info 0x2214E8; per-file copy of __builtin_delete 0x221628 end the file before it |
+| 222888-222998 | `sound/midisys` (end) | class or vtable | `cMidiSys`'s functions (0x222908 here) lie on both sides and nowhere else | - |
+| 222C50-222F88 | `sound/monitor` (end) | class or vtable | `cMonitor`'s functions (0x222EF8 here) lie on both sides and nowhere else | - |
+| 225FA0-225FD8 | `sound/ps2soundman` (start) | class or vtable | `cPS2SoundManager`'s functions (0x225FA8 here) lie on both sides and nowhere else | type info 0x225ED0; per-file copy of __builtin_delete 0x225F60 end the file before it |
+| 2266A8-226848 | `sound/ps2soundman` (end) | class or vtable | `cSoundManager`'s functions (0x226788 here) lie on both sides and nowhere else | - |
+| 226DD8-227960 | `sound/sndplayopts` (end) | class or vtable | `cSndPlayOpts`'s functions (0x2278D0 here) lie on both sides and nowhere else | - |
+| 227960-2279C8 | `sound/soundsys` (start) | class or vtable | `cSoundSys`'s functions (0x227960 here) lie on both sides and nowhere else | per-file copy of __builtin_delete at 0x227920 ends the file before it |
+| 227A78-227B00 | `sound/soundsys` (end) | class or vtable | `cSoundSys`'s functions (0x227A80 here) lie on both sides and nowhere else | - |
+| 228AC0-228F88 | `sound/speechsys` (end) | class or vtable | `cSpeechSys`'s functions (0x228EB8 here) lie on both sides and nowhere else | - |
+| 229AE8-22A3C8 | `sound/streamsys` (end) | class or vtable | `cStreamSys`'s functions (0x22A2F8 here) lie on both sides and nowhere else | - |
+| 22BD68-22BE18 | `sound/icepick/worldtrigger` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser | - |
+| 22E4A0-22E4E0 | `sound/icepick/worldtriggermanager` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 235DC8-235F48 | `_Unknown/tu_00235D58` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, its static initialiser, per-file copy of __builtin_delete | - |
+| 23D088-23D160 | `_Unknown/tu_0023B520` (end) | class or vtable | `cAsyncBigFile`'s functions (0x23D088 here) lie on both sides and nowhere else | - |
+| 23D738-23D908 | `util/bxmemcard` (end) | SSX 3 order | SSX 3's util/bxmemcard order: DeleteInstance, asciiToShiftJIS, shiftJISToAscii | - |
+| 23D908-23D940 | `util/bxps2memcard` (start) | class or vtable | `cPS2MemCard`'s functions (0x23D908 here) lie on both sides and nowhere else | SSX 3's util/bxmemcard ends with shiftJISToAscii (0x23D868); cPS2MemCard's constructor belongs to util/bxps2memcard |
+| 2400A8-2400F8 | `util/bxps2memcard` (end) | class or vtable | `cPS2MemCard`'s functions (0x2400A8 here) lie on both sides and nowhere else | - |
+| 24FF58-250420 | `main/loadmodules` (end) | class or vtable | `cFlakeSpinnerLoad`'s functions (0x250298 here) lie on both sides and nowhere else | - |
+| 251BA0-251BC8 | `intersect/aifwddiff` (start) | class or vtable | `cBxCache`'s functions (0x251BA0 here) lie on both sides and nowhere else | static initialiser 0x251B20 ends the file before it |
+| 251EF8-2521E8 | `intersect/aifwddiff` (end) | class or vtable | `cBxCache`'s functions (0x252128 here) lie on both sides and nowhere else | - |
+| 2521E8-252220 | `main/courseresolve_common` (start) | class or vtable | rodata chunk 661 at 0x2521E8 | type info 0x252128 (2); per-file copy of __builtin_delete 0x2521A8 end the file before it |
+| 2555A8-2555E8 | `main/courseresolve_ps2` (start) | class or vtable | `cCourseResolve_PS2`'s functions (0x2555A8 here) lie on both sides and nowhere else | type info 0x255568 ends the file before it |
+| 257810-2578C0 | `intersect/worldboarder` (start) | class or vtable | rodata chunk 663 at 0x257810 | static initialiser 0x2577A0; per-file copy of __builtin_delete 0x2577D0 end the file before it |
+| 257D00-257DC0 | `intersect/worldboarder` (end) | class or vtable | `cWorldBoarder`'s functions (0x257D00 here) lie on both sides and nowhere else | - |
+| 25D7B0-25D7F0 | `intersect/worldinttypes` (end) | class or vtable | `cWorldIntersectType`'s functions (0x25D7B0 here) lie on both sides and nowhere else | - |
+| 25EBE0-25EC60 | `intersect/worldline` (end) | class or vtable | `cWorldLine`'s functions (0x25EBE0 here) lie on both sides and nowhere else | - |
+| 2615B8-261638 | `intersect/worldsphere` (end) | class or vtable | `cWorldSphere`'s functions (0x2615B8 here) lie on both sides and nowhere else | - |
+| 261638-261700 | `intersect/worldsphtree` (start) | class or vtable | rodata chunk 676 at 0x261638 | type info 0x2615B8; per-file inline copy 0x261608 end the file before it |
+| 261AA8-261B38 | `intersect/worldsphtree` (end) | class or vtable | `cWorldSphTree`'s functions (0x261AA8 here) lie on both sides and nowhere else | - |
+| 265DD8-265ED0 | `fe/fe3dscene` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete, type info | - |
+| 267F08-267F58 | `fe/fe3dcharacter` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 267F58-268940 | `_Unknown/tu_00268940` (start) | class or vtable | `cFE3DDialog`'s functions (0x267F58 here) lie on both sides and nowhere else | static initialiser 0x267D88; type info 0x267EC8 (2); per-file copy of __builtin_delete 0x267F18 end the file before it |
+| 269338-269388 | `_Unknown/tu_00268940` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: type info | - |
+| 269A20-269A70 | `_Unknown/tu_00269388` (end) | class or vtable | `cListFE3DOffsetOp`'s functions (0x269A20 here) lie on both sides and nowhere else | - |
+| 26CC58-26CDC8 | `fe/fe3danim` (end) | class or vtable | `cFE3DGeometry`'s functions (0x26CD48 here) lie on both sides and nowhere else | - |
+| 26D3B8-26D658 | `fe/fe3dmenu` (start) | class or vtable | `cFE3DMenu`'s functions (0x26D3B8 here) lie on both sides and nowhere else | static initialiser 0x26D260; per-file copy of __builtin_delete 0x26D378 end the file before it |
+| 26FA20-26FAA0 | `fe/fe3dmenu` (end) | class or vtable | `cFE3DMenu`'s functions (0x26FA20 here) lie on both sides and nowhere else | - |
+| 2702A0-2702E0 | `_Unknown/tu_00270038` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: per-file copy of __builtin_delete | - |
+| 2702E0-270328 | `_Unknown/tu_00270328` (start) | class or vtable | rodata chunk 722 at 0x2702E0 | static initialiser 0x26FFD0; type info 0x270260 (5); per-file copy of __builtin_delete 0x2702A0 end the file before it |
+| 271140-271238 | `_Unknown/tu_00270328` (end) | class or vtable | `cFE3DSound`'s functions (0x2711E8 here) lie on both sides and nowhere else | - |
+| 2764B8-2766B8 | `fe/fe3dstate` (end) | class or vtable | `cFE3DState`'s functions (0x2764E0 here) lie on both sides and nowhere else | - |
+| 276BE8-276C70 | `fe/fe3dstates_character` (start) | class or vtable | `cFE3DStateCharacterSelect`'s functions (0x276BE8 here) lie on both sides and nowhere else | type info 0x276BA8 (12); per-file copy of __builtin_delete 0x276590 end the file before it |
+| 28E5E8-28EB40 | `fe/fe3dstates_character` (end) | class or vtable | `cFE3DStateCharacterSelect`'s functions (0x28E5E8 here) lie on both sides and nowhere else | - |
+| 293338-293388 | `fe/fe3dstatemcoverlay` (end) | class or vtable | `cFE3DIconEntry`'s functions (0x293338 here) lie on both sides and nowhere else | - |
+| 29DCA8-29E200 | `fe/fe3dstates_title` (end) | class or vtable | `cFE3DStateTitle`'s functions (0x29DCA8 here) lie on both sides and nowhere else | - |
+| 2ABBC8-2ABC18 | `_Unknown/tu_002AB860` (end) | class or vtable | `cFE3DStateVideo`'s functions (0x2ABBC8 here) lie on both sides and nowhere else | - |
+| 2ABC18-2ABC70 | `ui/uidef` (start) | class or vtable | `cFE3DGroup`'s functions (0x2ABC60 here) lie on both sides and nowhere else | type info 0x2ABBC8 ends the file before it |
+| 2ADAC0-2ADCE8 | `_Unknown/tu_002AD250` (end) | class or vtable | `cFE3DWidget`'s functions (0x2ADC68 here) lie on both sides and nowhere else | - |
+| 2B4F20-2B51D8 | `fe/fe3dwidgets` (end) | class or vtable | `cFE3DWText`'s functions (0x2B50E0 here) lie on both sides and nowhere else | - |
+| 2B6880-2B69B0 | `_Unknown/tu_002B51D8` (end) | class or vtable | `cFE3DWList`'s functions (0x2B6928 here) lie on both sides and nowhere else | - |
+| 2B6A70-2B6AE0 | `_Unknown/tu_002B69B0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
+| 2B70C0-2B7118 | `_Unknown/tu_002B6AE0` (end) | inline copies | inline copy (the same code at 0x2B79A0) behind the type info of CCommDriver | - |
+| 2B79A0-2B79F8 | `_Unknown/tu_002B71D0` (end) | inline copies | inline copy (the same code at 0x2B70C0) behind the type info of CDeci2CopydataCommDriver | - |
+| 2B9F90-2B9FD8 | `_Unknown/tu_002B7F58` (end) | class or vtable | `C8bitBuffer`'s functions (0x2B9F98 here) lie on both sides and nowhere else | - |
+| 2BAB08-2BAB58 | `_Unknown/tu_002B9FD8` (end) | class or vtable | `cPS2VideoPlayer`'s functions (0x2BAB08 here) lie on both sides and nowhere else | - |
+
+## Parts still separate
+
+An existing small unit lies between these and the rest of the range they belong to above. Their borders are not file
+borders. They become one unit only when it is certain which file the small unit belongs to.
+
+| Placeholder | Range | Belongs to the range |
+|---|---|---|
+| `_Unknown/tu_00104790` | 104790-1055F0 | 102FB0-1055F0 |
+| `_Unknown/tu_00106548` | 106548-1065C8 | 106500-1065C8 |
+| `_Unknown/tu_00106A48` | 106A48-106DC0 | 106A00-106DC0 |
+| `_Unknown/tu_00108198` | 108198-108310 | 108110-108310 |
+| `_Unknown/tu_0010EBD0` | 10EBD0-1108F0 | 10C198-1108F0 |
+| `_Unknown/tu_001370C8` | 1370C8-1371E0 | 137098-1371E0 |
+| `_Unknown/tu_0013A788` | 13A788-13A840 | 13A758-13A840 |
+| `_Unknown/tu_0013B770` | 13B770-13B798 | 13B748-13B8C0 |
+| `_Unknown/tu_0013B7A8` | 13B7A8-13B7C0 | 13B748-13B8C0 |
+| `_Unknown/tu_0013B7D0` | 13B7D0-13B880 | 13B748-13B8C0 |
+| `_Unknown/tu_0014F2F8` | 14F2F8-14F348 | 14F020-14F608 |
+| `_Unknown/tu_0014F350` | 14F350-14F400 | 14F020-14F608 |
+| `_Unknown/tu_0014F408` | 14F408-14F458 | 14F020-14F608 |
+| `_Unknown/tu_0014F460` | 14F460-14F4B0 | 14F020-14F608 |
+| `_Unknown/tu_0014F4B8` | 14F4B8-14F508 | 14F020-14F608 |
+| `_Unknown/tu_0014F550` | 14F550-14F608 | 14F020-14F608 |
+| `_Unknown/tu_001536F8` | 1536F8-1537D0 | 1536C8-1537D0 |
+| `_Unknown/tu_00167DA0` | 167DA0-1682D8 | 167208-168360 |
+| `_Unknown/tu_001682E0` | 1682E0-168360 | 167208-168360 |
+| `_Unknown/tu_0016DF40` | 16DF40-16DF80 | 16DD68-16DF80 |
+| `_Unknown/tu_0016E830` | 16E830-16E870 | 16E6B0-16E870 |
+| `_Unknown/tu_001703C0` | 1703C0-170470 | 16E8F0-170470 |
+| `_Unknown/tu_00171308` | 171308-171410 | 170470-1714C0 |
+| `_Unknown/tu_00171450` | 171450-1714C0 | 170470-1714C0 |
+| `_Unknown/tu_00172020` | 172020-1720C0 | 1714C0-1720C0 |
+| `_Unknown/tu_001722A8` | 1722A8-1722E8 | 1720C0-1722E8 |
+| `_Unknown/tu_001730E0` | 1730E0-1731F8 | 1722E8-1731F8 |
+| `_Unknown/tu_00181A68` | 181A68-181AB8 | 1819F8-181AD0 |
+| `_Unknown/tu_00184580` | 184580-1845A0 | 184508-1845A0 |
+| `_Unknown/tu_0018EBD0` | 18EBD0-18F020 | 18E850-18F020 |
+| `_Unknown/tu_001C09D0` | 1C09D0-1C0CD8 | 1C08A8-1C0CD8 |
+| `_Unknown/tu_001EA358` | 1EA358-1EA408 | 1EA318-1EA408 |
+| `_Unknown/tu_001FF6A0` | 1FF6A0-1FF6F0 | 1FECC8-1FF6F0 |
+| `_Unknown/tu_00235780` | 235780-235D58 | 2356A0-235D58 |
+| `_Unknown/tu_00250368` | 250368-250420 | 24FF58-250420 |
+| `_Unknown/tu_002575B8` | 2575B8-257810 | 256188-257810 |
+| `_Unknown/tu_00259030` | 259030-25C7C8 | 257DC0-25C7C8 |
+| `_Unknown/tu_00261030` | 261030-261120 | 260B18-261120 |
+| `_Unknown/tu_00265E90` | 265E90-265ED0 | 265DD8-265ED0 |
+| `_Unknown/tu_002B7C00` | 2B7C00-2B7F58 | 2B79F8-2B7F58 |

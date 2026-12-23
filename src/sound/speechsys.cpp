@@ -423,3 +423,29 @@ void cSpeechSys::func_00228A00(int index, int stream, const char* section, float
     mSpeechInstance[index] = new ("SpeechInstance", 0) cSpeechInstance(index, stream, section, volControl, a5);
 }
 #endif
+
+INCLUDE_ASM("sound/speechsys", func_00228AC0__10cSpeechSysiPCc);
+
+INCLUDE_ASM("sound/speechsys", func_00228AE8);
+
+INCLUDE_ASM("sound/speechsys", func_00228B88__10cSpeechSysii);
+
+INCLUDE_ASM("sound/speechsys", func_00228BB0);
+
+INCLUDE_ASM("sound/speechsys", func_00228BD8);
+
+INCLUDE_ASM("sound/speechsys", func_00228C80);
+
+INCLUDE_ASM("sound/speechsys", func_00228D10__8cBXAudioi);
+
+INCLUDE_ASM("sound/speechsys", func_00228DD0);
+
+INCLUDE_ASM("sound/speechsys", func_00228E10);
+
+INCLUDE_ASM("sound/speechsys", func_00228E38);
+
+INCLUDE_ASM("sound/speechsys", __tf10cSpeechSys);
+
+INCLUDE_ASM("sound/speechsys", func_00228F08);
+
+INCLUDE_ASM("sound/speechsys", func_00228F48);

@@ -23,6 +23,8 @@ static inline const unsigned short* getText(int id)
 bool cMCOverlayManager::mSaveInProgress = false;
 #endif
 
+INCLUDE_ASM("main/memcard", __17cMCOverlayManager);
+
 INCLUDE_ASM("main/memcard", _$_17cMCOverlayManager);
 #ifdef SKIP_ASM
 cMCOverlayManager::~cMCOverlayManager()
@@ -2130,3 +2132,7 @@ int cMCOverlayManager::func_001D3B00()
     return 0;
 }
 #endif
+
+INCLUDE_ASM("main/memcard", __tf17cMCOverlayManager);
+
+INCLUDE_ASM("main/memcard", func_001D3B48);

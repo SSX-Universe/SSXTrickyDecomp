@@ -28,6 +28,10 @@ struct tAnimTrack {
 
 #endif
 
+INCLUDE_ASM("_Unknown/tu_00157DA0", __12tAnimMemBank);
+
+INCLUDE_ASM("_Unknown/tu_00157DA0", func_00157D68__12tAnimMemBank);
+
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00157DA0__12tAnimMemBanki);
 #ifdef SKIP_ASM
 void tAnimMemBank::func_00157DA0(int size)

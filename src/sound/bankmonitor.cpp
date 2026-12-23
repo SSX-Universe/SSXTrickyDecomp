@@ -5,6 +5,52 @@
 
 void bxLogPrint(char* format, ...);
 
+INCLUDE_ASM("sound/bankmonitor", __20cBankMonitorInstance);
+
+INCLUDE_ASM("sound/bankmonitor", _$_20cBankMonitorInstance);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020A8E0);
+
+INCLUDE_ASM("sound/bankmonitor", Reset__20cBankMonitorInstance);
+
+INCLUDE_ASM("sound/bankmonitor", IsFree__20cBankMonitorInstance);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020AA78);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020AAB8);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020AB28);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020AB48);
+
+INCLUDE_ASM("sound/bankmonitor", SetBank__20cBankMonitorInstanceii);
+
+INCLUDE_ASM("sound/bankmonitor", SetStream__20cBankMonitorInstanceiPCci);
+
+INCLUDE_ASM("sound/bankmonitor", SetMIDI__20cBankMonitorInstancePci);
+
+INCLUDE_ASM("sound/bankmonitor", SetLastDistance__20cBankMonitorInstanceP12cBankMonitor);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020AC50);
+
+INCLUDE_ASM("sound/bankmonitor", PitchUpdate__20cBankMonitorInstancei);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020AE28);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020B0B8);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020B158);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020B688);
+
+INCLUDE_ASM("sound/bankmonitor", Update3D__20cBankMonitorInstanceP12cBankMonitorf);
+
+INCLUDE_ASM("sound/bankmonitor", Pause__20cBankMonitorInstance);
+
+INCLUDE_ASM("sound/bankmonitor", Resume__20cBankMonitorInstance);
+
+INCLUDE_ASM("sound/bankmonitor", Fade__20cBankMonitorInstancefib);
+
 INCLUDE_ASM("sound/bankmonitor", __12cBankMonitor14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 cBankMonitor::cBankMonitor(eSOUNDDEF_MODE audioMode)
@@ -147,3 +193,31 @@ void cBankMonitor::BANKMONITOR_DestroyAll(tSndPlayCallback Callback)
     }
 }
 #endif
+
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_GetHandle__12cBankMonitori12eMonitorType);
+
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_StopHandle__12cBankMonitorif12eMonitorType);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020C308);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020C380);
+
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_CameraChange__12cBankMonitor);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020C428);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020C430);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020C438);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020C440);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020C448);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020C450);
+
+INCLUDE_ASM("sound/bankmonitor", __tf12cBankMonitor);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020C4B8);
+
+INCLUDE_ASM("sound/bankmonitor", func_0020C4F8);

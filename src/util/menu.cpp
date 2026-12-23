@@ -2088,3 +2088,23 @@ INCLUDE_ASM("util/menu", setValue__13cBoolMenuItemPb);
 INCLUDE_ASM("util/menu", __tf13cBoolMenuItem);
 
 INCLUDE_ASM("util/menu", _$_13cBoolMenuItem);
+
+INCLUDE_ASM("util/menu", func_0018E720);
+
+INCLUDE_ASM("util/menu", func_0018E730);
+
+INCLUDE_ASM("util/menu", func_0018E740);
+
+INCLUDE_ASM("util/menu", __tf5cMenu);
+
+INCLUDE_ASM("util/menu", func_0018E788);
+
+INCLUDE_ASM("util/menu", func_0018E790);
+
+INCLUDE_ASM("util/menu", __tf9cMenuItem);
+
+INCLUDE_ASM("util/menu", func_0018E7D8);
+
+INCLUDE_ASM("util/menu", func_0018E818);
+
+INCLUDE_ASM("util/menu", func_0018E830);

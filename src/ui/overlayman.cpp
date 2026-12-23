@@ -6362,3 +6362,19 @@ INCLUDE_ASM("ui/overlayman", func_001C01D8__14cScreenOverlay);
 INCLUDE_ASM("ui/overlayman", func_001C01E0__14cScreenOverlay);
 
 INCLUDE_ASM("ui/overlayman", _$_14cScreenOverlay);
+
+INCLUDE_ASM("ui/overlayman", __tf14cScreenOverlay);
+
+INCLUDE_ASM("ui/overlayman", func_001C0250);
+
+INCLUDE_ASM("ui/overlayman", func_001C0258);
+
+INCLUDE_ASM("ui/overlayman", __tf11cOverlayMan);
+
+INCLUDE_ASM("ui/overlayman", func_001C02B0);
+
+INCLUDE_ASM("ui/overlayman", func_001C02C8);
+
+INCLUDE_ASM("ui/overlayman", func_001C02E8);
+
+INCLUDE_ASM("ui/overlayman", func_001C0328);

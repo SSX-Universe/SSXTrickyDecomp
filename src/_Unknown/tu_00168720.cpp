@@ -1568,3 +1568,5 @@ int tAIUnknownTable::func_0016B8E0(int course)
     return 0x240;
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_00168720", func_0016B960);

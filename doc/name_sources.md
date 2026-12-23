@@ -267,6 +267,11 @@ with a `this` delta (`0xFFAC` = -0x54). The vtable data names each class's overr
 
 0x23D5F8 is now `_GLOBAL_$I$BXsrand__FUi`: GCC names the initialiser after the file's first function.
 
+### Split pass 7 (2026-12-23)
+
+The undivided `bx/text_` asm below 0x2C6000 became units: placeholders named by address, or a part of the unit beside it.
+No new names. Each border and its sign: `doc/evidence/text_gap_borders.md`.
+
 ### Identification pass 1 (2026-12-19): the largest game units
 
 A read-only pass over the eleven largest `_Unknown` game units, checked against the asm before applying.

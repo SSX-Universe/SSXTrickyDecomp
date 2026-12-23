@@ -13,6 +13,12 @@
 #include "_Unknown/tu_00270038.h"
 #endif
 
+INCLUDE_ASM("ui/uidef", func_002ABC18__FP8t4MatrixPC8t4Matrix);
+
+INCLUDE_ASM("ui/uidef", func_002ABC60__10cFE3DGroupP9cListNode);
+
+INCLUDE_ASM("ui/uidef", func_002ABC68__10cFE3DGroupP9cListNode);
+
 INCLUDE_ASM("ui/uidef", destroyListNode__10cFE3DGroup);
 #ifdef SKIP_ASM
 void cFE3DGroup::destroyListNode()

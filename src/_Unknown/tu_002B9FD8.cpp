@@ -329,3 +329,5 @@ int cPS2VideoPlayer::unknownSlot5()
     return Unknown08;
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_002B9FD8", __tf15cPS2VideoPlayer);

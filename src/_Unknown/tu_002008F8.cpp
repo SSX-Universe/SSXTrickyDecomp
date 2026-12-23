@@ -154,3 +154,7 @@ void func_002008F8(cObjUnknown346488* obj)
     }
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_002008F8", func_00201018);
+
+INCLUDE_ASM("_Unknown/tu_002008F8", func_00201098);

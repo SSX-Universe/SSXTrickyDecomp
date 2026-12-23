@@ -87,3 +87,5 @@ void cSelectLessonHandler::OnGainState(cAI& ai)
 {
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_00114C00", __tf20cSelectLessonHandler);

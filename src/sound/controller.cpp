@@ -2,6 +2,8 @@
 #include "sound/monitor.h"
 #include "sound/controller.h"
 
+INCLUDE_ASM("sound/controller", __11cControllerii14eSOUNDDEF_MODE);
+
 INCLUDE_ASM("sound/controller", _$_11cController);
 #ifdef SKIP_ASM
 cController::~cController()
@@ -70,3 +72,9 @@ void cController::MONITOR_Update()
     }
 }
 #endif
+
+INCLUDE_ASM("sound/controller", func_0021EB70__11cControllerf);
+
+INCLUDE_ASM("sound/controller", func_0021EBD8);
+
+INCLUDE_ASM("sound/controller", __tf11cController);

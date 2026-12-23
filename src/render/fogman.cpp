@@ -3,6 +3,8 @@
 #include "render/fogman.h"
 #include "realmem.h"
 
+INCLUDE_ASM("render/fogman", __10cFogObjMani);
+
 INCLUDE_ASM("render/fogman", _$_10cFogObjMan);
 #ifdef SKIP_ASM
 cFogObjMan::~cFogObjMan()
@@ -99,3 +101,19 @@ void cPS2FogVolume::unknownSlot2()
 }
 
 INCLUDE_ASM("render/fogman", unknownSlot3__13cPS2FogVolume);
+
+INCLUDE_ASM("render/fogman", func_001CAD28);
+
+INCLUDE_ASM("render/fogman", func_001CAD38);
+
+INCLUDE_ASM("render/fogman", __tf13cPS2FogVolume);
+
+INCLUDE_ASM("render/fogman", __tf10cFogObjMan);
+
+INCLUDE_ASM("render/fogman", __tf10cFogVolume);
+
+INCLUDE_ASM("render/fogman", func_001CAE48);
+
+INCLUDE_ASM("render/fogman", func_001CAE78);
+
+INCLUDE_ASM("render/fogman", func_001CAEB8);

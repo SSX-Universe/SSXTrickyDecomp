@@ -38,3 +38,9 @@ bool cEventPath::isForkInPath(float l, float h)
     return cPath::isForkInPath(start, end);
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_00196990", func_00196A58);
+
+INCLUDE_ASM("_Unknown/tu_00196990", func_00196AC0);
+
+INCLUDE_ASM("_Unknown/tu_00196990", __tf10cEventPath);

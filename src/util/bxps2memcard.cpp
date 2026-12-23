@@ -36,6 +36,8 @@ extern float D_00345FD0[3][4]; // light colours
 extern float D_00346000[4]; // ambient light
 extern const int D_003A49E0[]; // the icon files' sizes
 
+INCLUDE_ASM("util/bxps2memcard", __11cPS2MemCard);
+
 INCLUDE_ASM("util/bxps2memcard", _$_11cPS2MemCard);
 #ifdef SKIP_ASM
 cPS2MemCard::~cPS2MemCard()
@@ -1508,3 +1510,5 @@ int cPS2MemCard::GetDevice()
     return Device;
 }
 #endif
+
+INCLUDE_ASM("util/bxps2memcard", __tf11cPS2MemCard);

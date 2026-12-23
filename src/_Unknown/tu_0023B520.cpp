@@ -734,3 +734,11 @@ int cAsyncBigFile::func_0023D080()
     return Unknown00;
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_0023B520", __tf13cAsyncBigFile);
+
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023D0C8);
+
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023D108);
+
+INCLUDE_ASM("_Unknown/tu_0023B520", __9cBlockMan);

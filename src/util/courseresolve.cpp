@@ -196,3 +196,7 @@ INCLUDE_ASM("util/courseresolve", _$_14cCourseResolve);
 #ifdef SKIP_ASM
 // cCourseResolve has no destructor of its own: the compiler's stub jumps to cCourseResolve_PS2's.
 #endif
+
+INCLUDE_ASM("util/courseresolve", func_00186170);
+
+INCLUDE_ASM("util/courseresolve", func_001861B0);

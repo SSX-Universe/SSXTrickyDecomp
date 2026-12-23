@@ -1,5 +1,7 @@
 #include "intersect/worldsphtree.h"
 
+INCLUDE_ASM("intersect/worldsphtree", __13cWorldSphTreeP12bxSphereTreeb);
+
 INCLUDE_ASM("intersect/worldsphtree", Transform__13cWorldSphTreeRC8t4Matrixf);
 #ifdef SKIP_ASM
 void cWorldSphTree::Transform(const t4Matrix& matrix, float scale)
@@ -93,3 +95,7 @@ cWorldSphTree::~cWorldSphTree()
 {
 }
 #endif
+
+INCLUDE_ASM("intersect/worldsphtree", __tf13cWorldSphTree);
+
+INCLUDE_ASM("intersect/worldsphtree", func_00261AF8);

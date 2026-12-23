@@ -32,3 +32,29 @@ void cAsyncSys::ASYNCSYS_Init(unsigned int bufferSize, int memType)
     }
 }
 #endif
+
+INCLUDE_ASM("sound/asyncsys", func_00208C48__9cAsyncSys);
+
+INCLUDE_ASM("sound/asyncsys", func_00208CB0);
+
+INCLUDE_ASM("sound/asyncsys", ASYNCSYS_QueueLoad__9cAsyncSysiPcii);
+
+INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Cancel__9cAsyncSysi);
+
+INCLUDE_ASM("sound/asyncsys", func_00209408);
+
+INCLUDE_ASM("sound/asyncsys", func_00209A98__9cAsyncSys);
+
+INCLUDE_ASM("sound/asyncsys", func_00209AA0);
+
+INCLUDE_ASM("sound/asyncsys", func_00209AA8);
+
+INCLUDE_ASM("sound/asyncsys", func_00209AE8);
+
+INCLUDE_ASM("sound/asyncsys", __tf9cAsyncSys);
+
+INCLUDE_ASM("sound/asyncsys", _$_11cCircBuffer);
+
+INCLUDE_ASM("sound/asyncsys", func_00209B98);
+
+INCLUDE_ASM("sound/asyncsys", func_00209BD8);

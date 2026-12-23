@@ -3915,3 +3915,17 @@ unsigned int cBXAudio::SndRand()
     return BXrand();
 }
 #endif
+
+INCLUDE_ASM("sound/bxaudio", func_0021E6E0);
+
+INCLUDE_ASM("sound/bxaudio", __tf8cBXAudio);
+
+INCLUDE_ASM("sound/bxaudio", _$_15tAudioUnknown50);
+
+INCLUDE_ASM("sound/bxaudio", func_0021E788);
+
+INCLUDE_ASM("sound/bxaudio", func_0021E7E0__20cBankMonitorInstancei);
+
+INCLUDE_ASM("sound/bxaudio", func_0021E820);
+
+INCLUDE_ASM("sound/bxaudio", func_0021E860);

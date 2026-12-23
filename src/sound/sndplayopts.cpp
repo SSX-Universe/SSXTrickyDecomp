@@ -65,3 +65,91 @@ cSndPlayOpts::~cSndPlayOpts()
     }
 }
 #endif
+
+INCLUDE_ASM("sound/sndplayopts", OPTS_Radius__12cSndPlayOptsff);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226E28);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226E40);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226E58);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226E88);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226EA0);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226EB8);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226ED0);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226EF0);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226F08);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226F28);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226F48);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226F60);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226F78);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226F90);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226FA8);
+
+INCLUDE_ASM("sound/sndplayopts", func_00226FC8);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227128);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227268);
+
+INCLUDE_ASM("sound/sndplayopts", func_002272F8);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227318);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227338);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227350);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227508);
+
+INCLUDE_ASM("sound/sndplayopts", func_002276B8);
+
+INCLUDE_ASM("sound/sndplayopts", OPTS_LibDefault__12cSndPlayOpts);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227720);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227738);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227750);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227768);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227780);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227798);
+
+INCLUDE_ASM("sound/sndplayopts", func_002277B0);
+
+INCLUDE_ASM("sound/sndplayopts", func_002277C8);
+
+INCLUDE_ASM("sound/sndplayopts", func_002277E8);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227808);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227848);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227860);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227878);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227890);
+
+INCLUDE_ASM("sound/sndplayopts", func_002278A8);
+
+INCLUDE_ASM("sound/sndplayopts", func_002278C0);
+
+INCLUDE_ASM("sound/sndplayopts", __tf12cSndPlayOpts);
+
+INCLUDE_ASM("sound/sndplayopts", func_00227920);

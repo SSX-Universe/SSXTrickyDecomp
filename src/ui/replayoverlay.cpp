@@ -34,6 +34,8 @@ extern tUnknown33F0B0 D_0033F0B0[13];
 extern tUnknown33F150 D_0033F150[18];
 #endif
 
+INCLUDE_ASM("ui/replayoverlay", func_001EB5D0);
+
 INCLUDE_ASM("ui/replayoverlay", _$_21cReplayControlOverlay);
 #ifdef SKIP_ASM
 cReplayControlOverlay::~cReplayControlOverlay()
@@ -1520,3 +1522,9 @@ INCLUDE_ASM("ui/replayoverlay", func_001F07E8__21cReplayControlOverlay);
 INCLUDE_ASM("ui/replayoverlay", func_001F07F8__21cReplayControlOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", __tf21cReplayControlOverlay);
+
+INCLUDE_ASM("ui/replayoverlay", func_001F0858);
+
+INCLUDE_ASM("ui/replayoverlay", func_001F0878);
+
+INCLUDE_ASM("ui/replayoverlay", func_001F08B8);

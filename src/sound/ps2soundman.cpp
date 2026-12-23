@@ -4,6 +4,10 @@
 #include "sound/ps2soundman.h"
 #include "sound/sndplayopts.h"
 
+INCLUDE_ASM("sound/ps2soundman", func_00225FA0);
+
+INCLUDE_ASM("sound/ps2soundman", __16cPS2SoundManager);
+
 INCLUDE_ASM("sound/ps2soundman", _$_16cPS2SoundManager);
 #ifdef SKIP_ASM
 cPS2SoundManager::~cPS2SoundManager()
@@ -257,3 +261,15 @@ void cPS2SoundManager::RestoreSoundMemLoadLimits()
     mLoadLimited = 0;
 }
 #endif
+
+INCLUDE_ASM("sound/ps2soundman", AllocBlock__16cPS2SoundManager);
+
+INCLUDE_ASM("sound/ps2soundman", FreeBlock__16cPS2SoundManagerP11tSoundBlock);
+
+INCLUDE_ASM("sound/ps2soundman", __tf16cPS2SoundManager);
+
+INCLUDE_ASM("sound/ps2soundman", __tf13cSoundManager);
+
+INCLUDE_ASM("sound/ps2soundman", func_002267C8);
+
+INCLUDE_ASM("sound/ps2soundman", func_00226808);

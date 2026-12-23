@@ -19,6 +19,8 @@
 #include "ui/overlaycolours.h"
 #endif
 
+INCLUDE_ASM("fe/fe3dstates_character", __25cFE3DStateCharacterSelect);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateCharacterSelect::func_002764A0()
@@ -2696,3 +2698,33 @@ int cFE3DStateCharacterSelect::func_00276430()
     return 4;
 }
 #endif
+
+INCLUDE_ASM("fe/fe3dstates_character", __tf25cFE3DStateCharacterSelect);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028E638);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028E640);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028E690);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028E6E0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028E730);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028E790);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028E7F0);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028E8B8);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028E990);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028E9C8);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028E9F8);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EA70);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EAE8);
+
+INCLUDE_ASM("fe/fe3dstates_character", func_0028EAF0);

@@ -124,3 +124,7 @@ cAIUnknown32ECF0::cAIUnknown32ECF0()
     }
 }
 #endif
+
+INCLUDE_ASM("_Unknown/tu_00168360", _$_16cAIUnknown32ECF0);
+
+INCLUDE_ASM("_Unknown/tu_00168360", func_001686A8__16cAIUnknown32ECF0);

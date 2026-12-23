@@ -3,6 +3,24 @@
 
 extern tPathEventNode* D_00337EF0[];
 
+INCLUDE_ASM("path/pathsys", initPath__5cPathPc);
+
+INCLUDE_ASM("path/pathsys", func_00197130);
+
+INCLUDE_ASM("path/pathsys", func_00197170);
+
+INCLUDE_ASM("path/pathsys", func_00197250__5cPathRC6t4vectP6t4vectPf);
+
+INCLUDE_ASM("path/pathsys", func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390);
+
+INCLUDE_ASM("path/pathsys", func_00197738__5cPathf);
+
+INCLUDE_ASM("path/pathsys", func_001977A0);
+
+INCLUDE_ASM("path/pathsys", func_001977F0__5cPathi);
+
+INCLUDE_ASM("path/pathsys", func_00197830);
+
 INCLUDE_ASM("path/pathsys", getEventsInRange__5cPathffPPP14tPathEventNodePii);
 #ifdef SKIP_ASM
 int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeMask, int index)
@@ -120,3 +138,13 @@ void cPath::populateData(char* p, int id, int size)
 void cPath::populateDataWithDefaults()
 {
 }
+
+INCLUDE_ASM("path/pathsys", func_00197CF0);
+
+INCLUDE_ASM("path/pathsys", func_00197CF8);
+
+INCLUDE_ASM("path/pathsys", func_00197D00);
+
+INCLUDE_ASM("path/pathsys", __tf5cPath);
+
+INCLUDE_ASM("path/pathsys", func_00197D70);
