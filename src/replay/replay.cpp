@@ -400,7 +400,7 @@ void cReplay::saveDeadBucket(cBxReplayFrame* data)
         for (node = gBucketMan.first(0xD); node; node = gBucketMan.next(node, 0xD)) {
             // Slot 10 gives the instance a controller node drives.
             int id = reinterpret_cast<cAIUnknownRefItem*>(static_cast<cBxTypeObjNode*>(node)->func_0017DD98())
-                - D_00346488.Resolver.Header->Items;
+                - D_00346488.Resolver.RefMan.Header->Items;
             data->write(reinterpret_cast<const char*>(&id), sizeof(id));
         }
     }
@@ -417,7 +417,7 @@ void cReplay::restoreDeadBucket(cBxReplayFrame* data)
         int id;
         data->read(reinterpret_cast<char*>(&id), sizeof(id));
         new ("Dead Object", 0x40000000)
-            cDeadNode(reinterpret_cast<tInstanceRecord*>(D_00346488.Resolver.func_00254A28(id)), 0);
+            cDeadNode(reinterpret_cast<tInstanceRecord*>(D_00346488.Resolver.RefMan.func_00254A28(id)), 0);
     }
 }
 #endif
@@ -1723,7 +1723,7 @@ cAIUnknownRefItem* func_00192DF0(cBxReplayFrame* unused, cBxReplayFrame* data)
     int id;
     data->read(reinterpret_cast<char*>(&id), 4);
     if (id >= 0) {
-        item = D_00346488.Resolver.func_00254A28(id);
+        item = D_00346488.Resolver.RefMan.func_00254A28(id);
     }
     return item;
 }
@@ -1738,7 +1738,7 @@ cAIUnknownRefItem* func_00192E40(cBxReplayFrame* unused, cBxObjNode* node, cBxRe
     tReplayRefRecord record;
     data->read(reinterpret_cast<char*>(&record), 8);
     if (record.Id >= 0) {
-        item = D_00346488.Resolver.func_00254A28(record.Id);
+        item = D_00346488.Resolver.RefMan.func_00254A28(record.Id);
         if (record.Valid) {
             item->UnknownE4 = node;
             item->UnknownE8 = (item->UnknownE8 & 0xFFFF0000) | record.Flags;
@@ -1774,7 +1774,7 @@ void func_00192F30(cBxReplayFrame* unused, cAIUnknownRefItem* item, cBxReplayFra
 {
     int id = -1;
     if (item) {
-        id = item - D_00346488.Resolver.Header->Items;
+        id = item - D_00346488.Resolver.RefMan.Header->Items;
     }
     data->write(reinterpret_cast<const char*>(&id), 4);
 }
@@ -1788,7 +1788,7 @@ void func_00192F78(cBxReplayFrame* unused, cBxObjNode* node, cAIUnknownRefItem* 
     if (item) {
         record.Valid = item->UnknownE4 == node;
         record.Flags = item->UnknownE8;
-        record.Id = item - D_00346488.Resolver.Header->Items;
+        record.Id = item - D_00346488.Resolver.RefMan.Header->Items;
     } else {
         record.Valid = 0;
         record.Id = -1;

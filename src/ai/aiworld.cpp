@@ -131,9 +131,9 @@ void func_00115FE8(cAIWorld* world)
             i++;
         } while (i < D_00337C58->Unknown730->Unknown1C->Unknown88);
     }
-    int count = D_00346488.Resolver.Header->Count;
+    int count = D_00346488.Resolver.RefMan.Header->Count;
     for (int j = 0; j < count; j++) {
-        cAIUnknownRefItem* item = D_00346488.Resolver.func_00254A28(j);
+        cAIUnknownRefItem* item = D_00346488.Resolver.RefMan.func_00254A28(j);
         int flags = item->UnknownE8 & 0xFFFF0000;
         flags |= flags >> 16;
         item->UnknownE8 = flags | 2;
@@ -155,7 +155,7 @@ void cAIWorld::func_001160F8(const t4vect& position)
     int maxY = 0;
     int minX = 0x7FFFFFFF;
     int minY = 0x7FFFFFFF;
-    cAIUnknownRefTable* table = D_00346488.Resolver.Table;
+    cAIUnknownRefTable* table = D_00346488.Resolver.RefMan.Table;
     int x = EA::Math::floatToInt((position.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28);
     int y = EA::Math::floatToInt((position.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28);
     if (maxX < x) {
@@ -184,7 +184,7 @@ void cAIWorld::func_001160F8(const t4vect& position)
     }
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
-            func_00116420(getCell(D_00346488.Resolver, i, j));
+            func_00116420(getCell(D_00346488.Resolver.RefMan, i, j));
         }
     }
 }
@@ -214,10 +214,10 @@ void cAIWorld::func_001162F8()
         n--;
         if (object) {
             if (e->Flag) {
-                func_0025FED0(&D_00346488.Resolver, object);
+                func_0025FED0(&D_00346488.Resolver.RefMan, object);
                 e->Flag = 0;
             } else if (e->Count <= 0) {
-                func_00260108(&D_00346488.Resolver, object);
+                func_00260108(&D_00346488.Resolver.RefMan, object);
                 e->Object = 0;
                 *slot = -1;
             }
@@ -239,7 +239,7 @@ void cAIWorld::func_001163A0()
         void* object = e->Object;
         n--;
         if (object) {
-            func_00260108(&D_00346488.Resolver, object);
+            func_00260108(&D_00346488.Resolver.RefMan, object);
             e->Object = 0;
             *slot = -1;
         }
@@ -253,7 +253,7 @@ INCLUDE_ASM("ai/aiworld", func_00116420__8cAIWorldi);
 #ifdef SKIP_ASM
 void cAIWorld::func_00116420(int id)
 {
-    void* object = getObject(D_00346488.Resolver, id);
+    void* object = getObject(D_00346488.Resolver.RefMan, id);
     if (object) {
         tAIWorldEntry* freeEntry = 0;
         int* freeSlot = 0;
@@ -299,10 +299,10 @@ void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
     tAIWorldEntry* entry = Entries;
     for (int i = 0; i < 0x6C; i++) {
         if (*slot != -1) {
-            void* object = getObject(D_00346488.Resolver, *slot);
+            void* object = getObject(D_00346488.Resolver.RefMan, *slot);
             entry->Object = object;
             entry->Count = 1;
-            func_00260060(&D_00346488.Resolver, object);
+            func_00260060(&D_00346488.Resolver.RefMan, object);
             entry->Flag = 0;
         } else {
             entry->Object = 0;

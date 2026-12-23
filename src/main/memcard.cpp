@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "main/memcard.h"
 #include "realmem.h"
 #include <stdio.h>
@@ -2179,19 +2182,3 @@ INCLUDE_RODATA("main/memcard", _vt$17cMCOverlayManager);
 INCLUDE_ASM("main/memcard", __tf17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", func_001D3B48__FPv);
-#ifdef SKIP_ASM
-// The same code as operator delete, once more.
-void func_001D3B48(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif

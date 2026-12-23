@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "math/eamath.h"
 #include "bx/bxutil.h"
@@ -1043,19 +1046,3 @@ int tAIUnknownTable::func_0016B8E0(int course)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00169E38", func_0016B960__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it came from there, otherwise to REAL.
-void func_0016B960(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif

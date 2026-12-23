@@ -1,5 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "render/fogman.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
@@ -86,7 +89,7 @@ void cFogObjMan::func_001C9BA8()
     for (int i = 0x3F; i >= 0; i--) {
         Volumes[i] = 0;
     }
-    NumVolumes = D_00346488.Resolver.Header->NumFogVolumes;
+    NumVolumes = D_00346488.Resolver.RefMan.Header->NumFogVolumes;
     for (int i = 0; i < NumVolumes; i++) {
         tPS2ParticleModel* data = func_00252318(&D_00346488, i);
         data->Volume = Volumes[i] = new ("FogVolume", 0) cPS2FogVolume;
@@ -149,7 +152,7 @@ void cFogObjMan::func_0017DF00()
         if (group->NodesInView == 0) {
             continue;
         }
-        for (int j = 0; j < D_00346488.Resolver.Table->NumINodes; j++) {
+        for (int j = 0; j < D_00346488.Resolver.RefMan.Table->NumINodes; j++) {
             tPS2INode* node = &group->Unknown38INodes[j];
             int count = node->NumParticleModelsInside;
             if (count == 0) {

@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
 #include "bx/appman.h"
 #include "realmem.h"
 #include "file_stubs.h"

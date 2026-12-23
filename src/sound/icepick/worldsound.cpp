@@ -88,7 +88,7 @@ int cWorldSound::ResolveAudioFile()
     for (int i = 0; i < NumInstances; i++, audio++) {
         audio->Data = reinterpret_cast<tInstanceAudioData*>(file + reinterpret_cast<int>(audio->Data));
         audio->Instance = reinterpret_cast<tInstanceRecord*>(
-            D_00346488.Resolver.func_002550C8(reinterpret_cast<unsigned int>(audio->Instance)));
+            D_00346488.Resolver.RefMan.func_002550C8(reinterpret_cast<unsigned int>(audio->Instance)));
         if (audio->Instance) {
             audio->Instance->Audio = audio;
         }
@@ -103,11 +103,11 @@ INCLUDE_ASM("sound/icepick/worldsound", CreateAudioGrid__11cWorldSound);
 // temporary block with room for four links per instance, then in one of the size that was used.
 int cWorldSound::CreateAudioGrid()
 {
-    Width = D_00346488.Resolver.Table ? D_00346488.Resolver.Table->Unknown2C : 0;
-    Height = D_00346488.Resolver.Table ? D_00346488.Resolver.Table->Unknown30 : 0;
+    Width = D_00346488.Resolver.RefMan.Table ? D_00346488.Resolver.RefMan.Table->Unknown2C : 0;
+    Height = D_00346488.Resolver.RefMan.Table ? D_00346488.Resolver.RefMan.Table->Unknown30 : 0;
     Cells = new ("AudioTGroups", 0) tAudioGridCell[Width * Height];
-    Origin = t2Vector(D_00346488.Resolver.Table->Unknown04, D_00346488.Resolver.Table->Unknown08);
-    CellSize = D_00346488.Resolver.Table->Unknown28;
+    Origin = t2Vector(D_00346488.Resolver.RefMan.Table->Unknown04, D_00346488.Resolver.RefMan.Table->Unknown08);
+    CellSize = D_00346488.Resolver.RefMan.Table->Unknown28;
     int i;
     int j;
     // As in retail, a cell's X comes from its row and its Y from its column.
@@ -289,8 +289,8 @@ void cWorldSound::AddInstanceToGrid(tInstanceAudio* audio)
             }
         }
     }
-    int lastX = D_00346488.Resolver.Table->Unknown2C - 1;
-    int lastY = D_00346488.Resolver.Table->Unknown30 - 1;
+    int lastX = D_00346488.Resolver.RefMan.Table->Unknown2C - 1;
+    int lastY = D_00346488.Resolver.RefMan.Table->Unknown30 - 1;
     for (i = 0; i < 2; i++) {
         if (range[i][0] > lastX) {
             range[i][0] = lastX;

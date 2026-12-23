@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "video/videostreamman.h"
 #include "bx/appman.h"
 #include "realmem.h"

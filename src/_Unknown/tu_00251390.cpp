@@ -34,7 +34,7 @@ INCLUDE_ASM("_Unknown/tu_00251390", func_002514C0__14cUnknown2514C0i);
 void cUnknown2514C0::func_002514C0(int index)
 {
     Index = index;
-    Segment = D_00346488.Resolver.func_00254B20(index)->Segment;
+    Segment = D_00346488.Resolver.RefMan.func_00254B20(index)->Segment;
     Length = func_00251968();
 }
 #endif
@@ -91,7 +91,7 @@ INCLUDE_ASM("_Unknown/tu_00251390", func_002516A8__14cUnknown2514C0);
 // Is any of the path's box in view?
 int cUnknown2514C0::func_002516A8()
 {
-    tAIUnknownRef28* spline = D_00346488.Resolver.func_00254B20(getIndex());
+    tAIUnknownRef28* spline = D_00346488.Resolver.RefMan.func_00254B20(getIndex());
     // Retail makes the smallest corner first, which needs the names (21.1% without).
     t4Vector min(spline->BoundMin, 1.0f);
     t4Vector max(spline->BoundMax, 1.0f);
@@ -161,7 +161,7 @@ void cUnknown2514C0::func_002519B0(cBxReplayFrame* data)
     StateSize = 0xC;
     data->write(reinterpret_cast<const char*>(this), 0xC);
     // The segment is saved as its offset from the splines.
-    int offset = reinterpret_cast<int>(Segment) - reinterpret_cast<int>(D_00346488.Resolver.func_002553E8());
+    int offset = reinterpret_cast<int>(Segment) - reinterpret_cast<int>(D_00346488.Resolver.RefMan.func_002553E8());
     data->write(reinterpret_cast<const char*>(&offset), sizeof(offset));
 }
 #endif
@@ -173,7 +173,7 @@ void cUnknown2514C0::func_00251A28(cBxReplayFrame* data)
     int offset;
     data->read(reinterpret_cast<char*>(this), 0xC);
     data->read(reinterpret_cast<char*>(&offset), sizeof(offset));
-    Segment = reinterpret_cast<tAIUnknownRef80*>(reinterpret_cast<int>(D_00346488.Resolver.func_002553E8()) + offset);
+    Segment = reinterpret_cast<tAIUnknownRef80*>(reinterpret_cast<int>(D_00346488.Resolver.RefMan.func_002553E8()) + offset);
     Length = func_00251968();
 }
 #endif

@@ -1,9 +1,9 @@
 #ifndef GAMEVECDELETE_H
 #define GAMEVECDELETE_H
 
-// Descriptive file name. Some files have a second copy of the code of gamedelete.h's operator delete right after it: the
-// array form, inline in a header too. Only the units that need that copy include this one, under SKIP_ASM, after
-// gamedelete.h.
+// Descriptive file name. Many files have a second copy of the code of gamedelete.h's operator delete beside it: the array
+// form, inline in a header too. The named copy is __builtin_vec_delete (0x0014A040, in object/railmannode). Only the units
+// that need that copy include this one, under SKIP_ASM and before their other headers; it brings gamedelete.h.
 
 #include "gamedelete.h"
 

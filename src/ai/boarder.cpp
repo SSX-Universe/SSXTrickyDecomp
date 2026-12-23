@@ -380,7 +380,7 @@ void cBoarder::update()
             func_00118F10(101.46069f);
             Unknown300 = 0.0f;
         }
-        if (Unknown140.Vector.Z < D_00346488.Resolver.Table->Unknown0C - 10000.0f) {
+        if (Unknown140.Vector.Z < D_00346488.Resolver.RefMan.Table->Unknown0C - 10000.0f) {
             Unknown304 = 1;
             func_00118F10(101.46069f);
         }
@@ -447,7 +447,7 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
     Unknown57B0.func_00123F30(data);
     Unknown5820.func_001579A8(data);
     tAIUnknownCell& cell = Unknown430;
-    cell.Unknown00 = func_00260CB8(&D_00346488.Resolver, cell.Unknown10, cell.Unknown12, cell.Unknown14);
+    cell.Unknown00 = func_00260CB8(&D_00346488.Resolver.RefMan, cell.Unknown10, cell.Unknown12, cell.Unknown14);
     cAirMotion::readFromReplayFrame(data);
     cGroundMotion::readFromReplayFrame(data);
     cRailSlideMotion::readFromReplayFrame(data);
@@ -1849,7 +1849,7 @@ INCLUDE_ASM("ai/boarder", func_0011D438__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::func_0011D438()
 {
-    Unknown16C = getCellAt(D_00346488.Resolver, Unknown140.Vector.X, Unknown140.Vector.Y);
+    Unknown16C = getCellAt(D_00346488.Resolver.RefMan, Unknown140.Vector.X, Unknown140.Vector.Y);
 }
 #endif
 

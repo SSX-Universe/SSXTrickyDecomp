@@ -488,7 +488,7 @@ cRailNode::~cRailNode()
     Instance->m_iFlags |= Instance->m_iFlags >> 16;
     Instance->m_iFlags |= 2;
     if (StateRail != -1) {
-        tRailResource* rail = func_002609B0(&D_00346488.Resolver, StateRail);
+        tRailResource* rail = func_002609B0(&D_00346488.Resolver.RefMan, StateRail);
         unsigned int flags = rail->Flags;
         rail->Flags = (flags & 0xFFFF0000) | (flags >> 16);
     }
@@ -548,7 +548,7 @@ INCLUDE_ASM("object/railmannode", func_001403C0__9cRailNode);
 void cRailNode::func_001403C0()
 {
     if (StateRail != -1) {
-        func_002609B0(&D_00346488.Resolver, StateRail)->Flags |= 1;
+        func_002609B0(&D_00346488.Resolver.RefMan, StateRail)->Flags |= 1;
     }
 }
 #endif
@@ -558,7 +558,7 @@ INCLUDE_ASM("object/railmannode", func_00140400__9cRailNode);
 void cRailNode::func_00140400()
 {
     if (StateRail != -1) {
-        func_002609B0(&D_00346488.Resolver, StateRail)->Flags &= ~1;
+        func_002609B0(&D_00346488.Resolver.RefMan, StateRail)->Flags &= ~1;
     }
 }
 #endif
@@ -2261,8 +2261,8 @@ void func_001458E0()
             }
         }
     }
-    for (int i = 0; i < D_00346488.Resolver.func_002554B8(); i++) {
-        tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(D_00346488.Resolver.func_00254A28(i));
+    for (int i = 0; i < D_00346488.Resolver.RefMan.func_002554B8(); i++) {
+        tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(D_00346488.Resolver.RefMan.func_00254A28(i));
         if (inst->m_Model->Unknown10 & 1) {
             tMaterialID* materials = inst->m_MaterialBlock->Materials;
             for (int j = 0; j < inst->m_MaterialBlock->NumMaterials; j++) {
@@ -2994,7 +2994,7 @@ INCLUDE_ASM("object/railmannode", __11cCameraNodeiP15tMakeCameraData);
 // value our compiler loads it later than retail does.
 static inline tCameraAnimation* findCameraAnimation(const int& index)
 {
-    return static_cast<tCameraAnimation*>(D_00346488.Resolver.func_00254B78(index));
+    return static_cast<tCameraAnimation*>(D_00346488.Resolver.RefMan.func_00254B78(index));
 }
 
 cCameraNode::cCameraNode(const int bucket, tMakeCameraData* data) : cBxTypeObjNode(bucket, 1000)
@@ -3018,7 +3018,7 @@ INCLUDE_ASM("object/railmannode", func_00148350__11cCameraNodePC15tCameraNodeDat
 void cCameraNode::func_00148350(const tCameraNodeData* params)
 {
     int hash = bxStringHash(params->Name);
-    Animation = reinterpret_cast<tCameraAnimation*>(D_00346488.Resolver.func_00255150(hash));
+    Animation = reinterpret_cast<tCameraAnimation*>(D_00346488.Resolver.RefMan.func_00255150(hash));
     if (Animation) {
         Start = (params->Start < 0.0f ? Animation->Length : params->Start) / 30.0f;
         End = params->End < 0.0f ? Animation->Length / 30.0f : params->End / 30.0f;
@@ -3317,11 +3317,11 @@ INCLUDE_ASM("object/railmannode", func_00148ED8__12cRailManNodei);
 // Sets or clears the flag of the rail's resource that says whether the rail is on.
 void cRailManNode::func_00148ED8(int index)
 {
-    func_002609B0(&D_00346488.Resolver, RailInfo[index].Unknown0);
+    func_002609B0(&D_00346488.Resolver.RefMan, RailInfo[index].Unknown0);
     if (RailInfo[index].Unknown2) {
-        func_002609B0(&D_00346488.Resolver, RailInfo[index].Unknown0)->Flags |= 1;
+        func_002609B0(&D_00346488.Resolver.RefMan, RailInfo[index].Unknown0)->Flags |= 1;
     } else {
-        func_002609B0(&D_00346488.Resolver, RailInfo[index].Unknown0)->Flags &= ~1;
+        func_002609B0(&D_00346488.Resolver.RefMan, RailInfo[index].Unknown0)->Flags &= ~1;
     }
 }
 #endif
@@ -3332,7 +3332,7 @@ cRailManNode::~cRailManNode()
 {
     for (int i = 0; i < 128; i++) {
         if (RailInfo[i].Unknown0 != -1) {
-            tRailResource* rail = func_002609B0(&D_00346488.Resolver, RailInfo[i].Unknown0);
+            tRailResource* rail = func_002609B0(&D_00346488.Resolver.RefMan, RailInfo[i].Unknown0);
             unsigned int flags = rail->Flags;
             rail->Flags = (flags & 0xFFFF0000) | (flags >> 16);
         }

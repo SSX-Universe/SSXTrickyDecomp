@@ -6,6 +6,9 @@ struct tUnknown33F3B8 {
     int Flags;
 };
 #ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "_Unknown/tu_001F8C98.h"
 #include "bx/appman.h"
 #include "main/loadmodules.h"

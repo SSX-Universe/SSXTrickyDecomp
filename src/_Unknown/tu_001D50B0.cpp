@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamedelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "object/railmannode.h"
 #include "math/eamath.h"
 #include "math/matrix.h"
@@ -456,16 +459,5 @@ void tNodeEffect::readFromReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("_Unknown/tu_001D50B0", func_001D8DC0);
 
 INCLUDE_ASM("_Unknown/tu_001D50B0", func_001D8DF0__FPv);
-#ifdef SKIP_ASM
-// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
-void func_001D8DF0(void* block)
-{
-    if (isInPool(&D_00345E48, block)) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_RODATA("_Unknown/tu_001D50B0", D_00392CF8);

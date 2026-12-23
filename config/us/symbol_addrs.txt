@@ -880,7 +880,7 @@ func_0025A028__FPfP20tBoarderRenderVectorP8t4VectorPC8t4VectorPC20tBoarderRender
 func_0025AF70__FPfPC20tBoarderRenderVector = 0x0025AF70; //type:func
 func_0025C690__FP17cObjUnknown346488P19cWorldIntersectTypeP14tIntersectInfo = 0x0025C690; //type:func
 __17cObjUnknown346488 = 0x0025ECE8; //type:func
-cCourseResolve___cCourseResolve = 0x0025ED70; //type:func
+_$_17cObjUnknown346488 = 0x0025ED70; //type:func
 func_0025EDF0__FP17cObjUnknown346488i = 0x0025EDF0; //type:func
 func_0025F498__FP17cObjUnknown346488i = 0x0025F498; //type:func
 func_0025F598__FP17cObjUnknown346488PCc = 0x0025F598; //type:func

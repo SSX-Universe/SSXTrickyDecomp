@@ -16,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_00260B18", func_00260B18__17cObjUnknown346488RC8t4Vecto
 #ifdef SKIP_ASM
 tPS2INode* cObjUnknown346488::func_00260B18(const t4Vector& position, int* x, int* y)
 {
-    cAIUnknownRefTable* table = Resolver.Table;
+    cAIUnknownRefTable* table = Resolver.RefMan.Table;
     if (!table) {
         return 0;
     }
@@ -31,20 +31,20 @@ INCLUDE_ASM("_Unknown/tu_00260B18", func_00260BA8__17cObjUnknown346488ii);
 #ifdef SKIP_ASM
 tPS2INode* cObjUnknown346488::func_00260BA8(int x, int y)
 {
-    if (x < 0 || x >= Resolver.Table->Unknown2C * Resolver.Table->INodeWide || !Resolver.Table || y < 0 ||
-        y >= Resolver.Table->Unknown30 * Resolver.Table->INodeWide) {
+    if (x < 0 || x >= Resolver.RefMan.Table->Unknown2C * Resolver.RefMan.Table->INodeWide || !Resolver.RefMan.Table || y < 0 ||
+        y >= Resolver.RefMan.Table->Unknown30 * Resolver.RefMan.Table->INodeWide) {
         return 0;
     }
-    int groupX = x / Resolver.Table->INodeWide;
-    int groupY = y / Resolver.Table->INodeWide;
-    int index = clampCell(groupX, 0, Resolver.Table->Unknown2C - 1) +
-                clampCell(groupY, 0, Resolver.Table->Unknown30 - 1) * Resolver.Table->Unknown2C;
-    tPS2TGroup* group = static_cast<tPS2TGroup*>(Resolver.Table->Objects[index]);
+    int groupX = x / Resolver.RefMan.Table->INodeWide;
+    int groupY = y / Resolver.RefMan.Table->INodeWide;
+    int index = clampCell(groupX, 0, Resolver.RefMan.Table->Unknown2C - 1) +
+                clampCell(groupY, 0, Resolver.RefMan.Table->Unknown30 - 1) * Resolver.RefMan.Table->Unknown2C;
+    tPS2TGroup* group = static_cast<tPS2TGroup*>(Resolver.RefMan.Table->Objects[index]);
     if (!group) {
         return 0;
     }
-    return &group->Unknown38INodes[(y - groupY * Resolver.Table->INodeWide) * Resolver.Table->INodeWide +
-                                   (x - groupX * Resolver.Table->INodeWide)];
+    return &group->Unknown38INodes[(y - groupY * Resolver.RefMan.Table->INodeWide) * Resolver.RefMan.Table->INodeWide +
+                                   (x - groupX * Resolver.RefMan.Table->INodeWide)];
 }
 #endif
 
@@ -82,13 +82,13 @@ INCLUDE_ASM("_Unknown/tu_00260B18", func_00260D08__17cObjUnknown346488PC10tPS2TG
 #ifdef SKIP_ASM
 tPS2INode* cObjUnknown346488::func_00260D08(const tPS2TGroup* group, float x, float y)
 {
-    int column = clampCell(static_cast<int>(Resolver.Table->INodeWide * (x + Resolver.Table->Unknown28 * 0.5f) /
-                                            Resolver.Table->Unknown28),
-                           0, Resolver.Table->INodeWide - 1);
-    int row = clampCell(static_cast<int>(Resolver.Table->INodeWide * (y + Resolver.Table->Unknown28 * 0.5f) /
-                                         Resolver.Table->Unknown28),
-                        0, Resolver.Table->INodeWide - 1);
-    return &group->Unknown38INodes[row * Resolver.Table->INodeWide + column];
+    int column = clampCell(static_cast<int>(Resolver.RefMan.Table->INodeWide * (x + Resolver.RefMan.Table->Unknown28 * 0.5f) /
+                                            Resolver.RefMan.Table->Unknown28),
+                           0, Resolver.RefMan.Table->INodeWide - 1);
+    int row = clampCell(static_cast<int>(Resolver.RefMan.Table->INodeWide * (y + Resolver.RefMan.Table->Unknown28 * 0.5f) /
+                                         Resolver.RefMan.Table->Unknown28),
+                        0, Resolver.RefMan.Table->INodeWide - 1);
+    return &group->Unknown38INodes[row * Resolver.RefMan.Table->INodeWide + column];
 }
 #endif
 
