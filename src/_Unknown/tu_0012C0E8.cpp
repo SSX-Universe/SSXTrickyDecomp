@@ -73,7 +73,7 @@ void cAIUnknown3E0PartA320::func_0012C190(tBoardSprayStrip& strip, const t4Vecto
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C4D0__21cAIUnknown3E0PartA320R16tBoardSprayStripRC8t4VectorfT2T2T2fff);
 #ifdef SKIP_ASM
 // Shapes a strip as a fan, tapering to its two ends.
-// Partial, 97.7% (doc/problematic_functions.md).
+// Partial, 97.9% (doc/problematic_functions.md).
 void cAIUnknown3E0PartA320::func_0012C4D0(tBoardSprayStrip& strip, const t4Vector& lean, float size, const t4Vector& side,
                                           const t4Vector& up, const t4Vector& across, float width,
                                           float alpha, float along)
