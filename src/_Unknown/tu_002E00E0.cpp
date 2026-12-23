@@ -149,7 +149,7 @@ INCLUDE_ASM("_Unknown/tu_002E00E0", MIX_playinit);
 #ifdef SKIP_ASM
 // Sets up a mixer voice for playback: clears the voice's filters, picks the decoder from the sample format and the play
 // type, allocates and initialises it and links it into the filter chain.
-void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* Unknown5, void* ploopstart, int totalframes,
+void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* ptsdata, int numchan, int totalframes,
                   int sustainstart, int sustainend, int requester)
 {
     UNPACKINITPARAMS upip;
@@ -193,7 +193,7 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* U
     if (sndmix.filterunpackinit[upindex] != 0) {
         psmv->pups = (SFILTERNODE*)SNDMEMI_allocz(sndmix.filterunpacksize[upindex]);
         upip.psample = psample;
-        upip.ploopstart = ploopstart;
+        upip.numchan = numchan;
         upip.totalframes = totalframes;
         upip.sustainstart = sustainstart;
         upip.sustainend = sustainend;

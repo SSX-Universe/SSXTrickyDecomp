@@ -29,6 +29,6 @@ void MIX_setpitch(int voice, int pitch)
 }
 #endif
 
-void func_002E1130()
+void MIX_settimemult(int voice, int timemult)
 {
 }

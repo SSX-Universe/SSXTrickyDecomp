@@ -16,7 +16,7 @@ struct SFILTERNODE {
 // What MIX_playinit hands a decoder's init function.
 struct UNPACKINITPARAMS {
     /* 0x00 */ void* psample;
-    /* 0x04 */ void* ploopstart;
+    /* 0x04 */ int numchan;
     /* 0x08 */ int totalframes;
     /* 0x0C */ int sustainstart;
     /* 0x10 */ int sustainend;
@@ -227,6 +227,7 @@ struct MIXCONFIG {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ unsigned char Unknown4; // the number of voices
     /* 0x5 */ unsigned char Unknown5; // the number of outputs
+    /* 0x6 */ unsigned char Unknown6;
     /* 0x8 */ void (*Unknown8)(int voice); // called when a voice has stopped
 };
 
@@ -235,7 +236,7 @@ struct SNDMIXSTATE {
     /* 0x000 */ MIXCONFIG mc;
     /* 0x00C */ short outputframeincr;
     /* 0x00E */ unsigned char resamplequality;
-    /* 0x010 */ int Unknown10;
+    /* 0x010 */ void (*Unknown10)(void); // clears the effect
     /* 0x014 */ void (*Unknown14)(SNDMIXVOICE* psmv, int frames, short* psrc, int offset); // adds to the effect send
     /* 0x018 */ void (*fxadd)(int frames);
     /* 0x01C */ int* Unknown1C; // when set, the effect send is copied here and no delay line runs
@@ -296,7 +297,7 @@ void MIX_create(MIXCONFIG* pmc);
 void MIX_destroy(void);
 void MIX_reset(void);
 void MIX_setresamplequality(int quality);
-void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* Unknown5, void* ploopstart, int totalframes,
+void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* ptsdata, int numchan, int totalframes,
                   int sustainstart, int sustainend, int requester);
 void MIX_play(int voice);
 void MIXI_stop(int voice);
@@ -310,6 +311,7 @@ void MIX_setfxdest(int* pbuf);
 void func_002E1000(int voice, int level);
 int MIX_getframe(int voice);
 void MIX_setpitch(int voice, int pitch);
+void MIX_settimemult(int voice, int timemult);
 void MIX_setclip(int voice, int level);
 void MIX_sethighpass(int voice, int cutoff);
 void MIX_setlowpass(int voice, float ratio);

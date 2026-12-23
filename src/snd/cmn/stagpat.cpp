@@ -132,8 +132,8 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
             for (i = 0; i < patch->numchan; i++) {
                 chan->azimuthOffsets[i] = patch->azimuth[i];
             }
-            if (func_002DD9C8(patch, bank, voice, options->timemult, options->pad2, options->lowpasscutoff,
-                              options->highpasscutoff) >= 0) {
+            if (SNDPLATFORM_playtimbre(patch, bank, voice, options->timemult, options->pad2, options->lowpasscutoff,
+                                       options->highpasscutoff) >= 0) {
                 return handle;
             }
             for (i = 0; i < patch->numchan; i++) {

@@ -1,7 +1,7 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
-#include "snd_internal.h"
+#include "snddrv.h"
 #endif
 
 INCLUDE_ASM("snd/ps2/snddrv_tail", SNDDRV_getmastervoice__Fi);
@@ -66,3 +66,33 @@ int SNDPLATFORM_packetplaydestroy(int handle)
 #endif
 
 INCLUDE_ASM("snd/ps2/snddrv_tail", SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFORMATPPv);
+#ifdef SKIP_ASM
+// 84.1%, see doc/problematic_functions.md
+// Starts the voices of a packet channel through the mixer. Returns 0.
+int SNDPLATFORM_packetplay(int chan, int voice, int timemult, int pad2, int lowpasscutoff, int highpasscutoff,
+                           SNDSAMPLEFORMAT* format, void** ptsdata)
+{
+    SoundChannel* channel = &D_00350FB8.chan[voice];
+    int i;
+
+    if (!(channel->rendermode & 8)) {
+        if (channel->rendermode & 4) {
+            for (i = 0; i < channel->numchan; i++) {
+                MIX_playinit(channel->voices[i] - (D_00350FB8.voicesspu + D_00350FB8.voicesiopcpu), format->samplerep,
+                             0, 0, ptsdata[i], channel->numchan, channel->frames, -1, -1, i);
+            }
+            SNDPLATFORM_setpitch(channel->voices[0]);
+            SNDPLATFORM_set3dpos(channel->voices[0]);
+            SNDPLATFORM_setfxlevel(channel->voices[0], 0);
+            SNDPLATFORM_timemult(channel->voices[0], timemult);
+            SNDDRV_setcliplevel(channel->voices[0], pad2);
+            SNDPLATFORM_lowpass(channel->voices[0], lowpasscutoff);
+            SNDPLATFORM_highpass(channel->voices[0], highpasscutoff);
+            for (i = 0; i < channel->numchan; i++) {
+                MIX_play(channel->voices[i] - (D_00350FB8.voicesspu + D_00350FB8.voicesiopcpu));
+            }
+        }
+    }
+    return 0;
+}
+#endif

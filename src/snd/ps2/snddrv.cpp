@@ -1,91 +1,1201 @@
 #include "common.h"
 
 #ifdef SKIP_ASM
-#include "snd_internal.h"
+#include "snddrv.h"
+#include "string.h"
 
-struct tSoundDriver {
-    /* 0x000 */ char Unknown00[0x164];
-    /* 0x164 */ unsigned char Unknown164;
-};
-
-extern tSoundDriver D_003531C0;
+#define VOICES_BEFORE_MIXER (D_00350FB8.voicesspu + D_00350FB8.voicesiopcpu)
 #endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DA8D8);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0setmacflags);
+#ifdef SKIP_ASM
+// Recreates saved VU0 MAC flags with one vector multiply that sets them: each lane's operands are picked by its zero
+// and overflow or underflow bits, and the second one is negated for the sign bit.
+void SNDDRV_vu0setmacflags(int flags)
+{
+    float lhs[4] __attribute__((aligned(16)));
+    float rhs[4] __attribute__((aligned(16)));
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        float value;
+        if ((flags & 0x8800) == 0) {
+            value = 0.0f;
+            if (!(flags & 8)) {
+                value = 1.0f;
+            }
+        } else {
+            value = 1e-30f;
+            if (!(flags & 8)) {
+                value = 1e30f;
+            }
+        }
+        lhs[i] = value;
+        if (flags & 0x80) {
+            value = -value;
+        }
+        rhs[i] = value;
+        flags <<= 1;
+    }
+    __asm__ __volatile__("lqc2       $vf1, %0\n"
+                         "lqc2       $vf2, %1\n"
+                         "vmul.xyzw  $vf1, $vf1, $vf2\n"
+                         "vnop\n"
+                         "vnop\n"
+                         "vnop\n"
+                         :
+                         : "m"(lhs[0]), "m"(rhs[0]));
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0save);
+#ifdef SKIP_ASM
+// Saves the VU0 registers (vf1 to vf31, the accumulator and the MAC flags) before the sound thread uses VU0.
+void SNDDRV_vu0save(void* buf)
+{
+    __asm__ volatile(".set push\n"
+                     ".set noreorder\n"
+                     "daddu      $8, %0, $0\n"
+                     "cfc2.i     $9, $vi17\n"
+                     "sqc2       $vf1, 0x0($8)\n"
+                     "sqc2       $vf2, 0x10($8)\n"
+                     "sw         $9, 0x200($8)\n"
+                     "sqc2       $vf3, 0x20($8)\n"
+                     "sqc2       $vf4, 0x30($8)\n"
+                     "ctc2.ni    $9, $vi16\n"
+                     "sqc2       $vf5, 0x40($8)\n"
+                     "sqc2       $vf6, 0x50($8)\n"
+                     "sw         $9, 0x204($8)\n"
+                     "sqc2       $vf7, 0x60($8)\n"
+                     "sqc2       $vf8, 0x70($8)\n"
+                     "vmaddx.xyzw $vf1, $vf0, $vf0x\n"
+                     "sqc2       $vf9, 0x80($8)\n"
+                     "sqc2       $vf10, 0x90($8)\n"
+                     "sqc2       $vf11, 0xA0($8)\n"
+                     "sqc2       $vf12, 0xB0($8)\n"
+                     "sqc2       $vf13, 0xC0($8)\n"
+                     "sqc2       $vf14, 0xD0($8)\n"
+                     "sqc2       $vf15, 0xE0($8)\n"
+                     "sqc2       $vf16, 0xF0($8)\n"
+                     "sqc2       $vf17, 0x100($8)\n"
+                     "sqc2       $vf18, 0x110($8)\n"
+                     "sqc2       $vf19, 0x120($8)\n"
+                     "sqc2       $vf20, 0x130($8)\n"
+                     "sqc2       $vf21, 0x140($8)\n"
+                     "sqc2       $vf22, 0x150($8)\n"
+                     "sqc2       $vf23, 0x160($8)\n"
+                     "sqc2       $vf24, 0x170($8)\n"
+                     "sqc2       $vf25, 0x180($8)\n"
+                     "sqc2       $vf26, 0x190($8)\n"
+                     "sqc2       $vf27, 0x1A0($8)\n"
+                     "sqc2       $vf28, 0x1B0($8)\n"
+                     "sqc2       $vf29, 0x1C0($8)\n"
+                     "sqc2       $vf30, 0x1D0($8)\n"
+                     "sqc2       $vf31, 0x1E0($8)\n"
+                     "sqc2       $vf1, 0x1F0($8)\n"
+                     ".set pop\n"
+                     :
+                     : "r"(buf)
+                     : "$8", "$9", "memory");
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DAA20);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0restore);
+#ifdef SKIP_ASM
+// 92.9%, see doc/problematic_functions.md
+// Puts the VU0 registers SNDDRV_vu0save saved back.
+void SNDDRV_vu0restore(void* buf)
+{
+    __asm__ __volatile__(".set push\n"
+                         ".set noreorder\n"
+                         "daddu      $8, %0, $0\n"
+                         "lqc2       $vf1, 0x1F0($8)\n"
+                         "vaddax.xyzw ACC, $vf1, $vf0x\n"
+                         "lqc2       $vf1, 0x0($8)\n"
+                         "lqc2       $vf2, 0x10($8)\n"
+                         "lqc2       $vf3, 0x20($8)\n"
+                         "lqc2       $vf4, 0x30($8)\n"
+                         "lqc2       $vf5, 0x40($8)\n"
+                         "lqc2       $vf6, 0x50($8)\n"
+                         ".set pop\n"
+                         :
+                         : "r"(buf)
+                         : "$8", "$9", "memory");
+    SNDDRV_vu0setmacflags(((int*)buf)[0x80]);
+    __asm__ __volatile__(".set push\n"
+                         ".set noreorder\n"
+                         "daddu      $8, %0, $0\n"
+                         "lqc2       $vf7, 0x60($8)\n"
+                         "lqc2       $vf8, 0x70($8)\n"
+                         "lqc2       $vf9, 0x80($8)\n"
+                         "lqc2       $vf10, 0x90($8)\n"
+                         "lqc2       $vf11, 0xA0($8)\n"
+                         "lqc2       $vf12, 0xB0($8)\n"
+                         "lw         $9, 0x204($8)\n"
+                         "lqc2       $vf13, 0xC0($8)\n"
+                         "lqc2       $vf14, 0xD0($8)\n"
+                         "ctc2.ni    $9, $vi16\n"
+                         "lqc2       $vf15, 0xE0($8)\n"
+                         "lqc2       $vf16, 0xF0($8)\n"
+                         "lqc2       $vf17, 0x100($8)\n"
+                         "lqc2       $vf18, 0x110($8)\n"
+                         "lqc2       $vf19, 0x120($8)\n"
+                         "lqc2       $vf20, 0x130($8)\n"
+                         "lqc2       $vf21, 0x140($8)\n"
+                         "lqc2       $vf22, 0x150($8)\n"
+                         "lqc2       $vf23, 0x160($8)\n"
+                         "lqc2       $vf24, 0x170($8)\n"
+                         "lqc2       $vf25, 0x180($8)\n"
+                         "lqc2       $vf26, 0x190($8)\n"
+                         "lqc2       $vf27, 0x1A0($8)\n"
+                         "lqc2       $vf28, 0x1B0($8)\n"
+                         "lqc2       $vf29, 0x1C0($8)\n"
+                         "lqc2       $vf30, 0x1D0($8)\n"
+                         "lqc2       $vf31, 0x1E0($8)\n"
+                         ".set pop\n"
+                         :
+                         : "r"(buf)
+                         : "$8", "$9", "memory");
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DAAE0);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sprsave);
+#ifdef SKIP_ASM
+// 75.2%, see doc/problematic_functions.md
+// Saves the scratchpad's work area and the DMA channel registers.
+void SNDDRV_sprsave(void)
+{
+    D_003531C0.UnknownB3C[0] = *(volatile int*)0x1000D010;
+    D_003531C0.UnknownB3C[1] = *(volatile int*)0x1000D080;
+    D_003531C0.UnknownB3C[2] = *(volatile int*)0x1000D020;
+    D_003531C0.UnknownB3C[3] = *(volatile int*)0x1000D410;
+    D_003531C0.UnknownB3C[4] = *(volatile int*)0x1000D430;
+    D_003531C0.UnknownB3C[5] = *(volatile int*)0x1000D480;
+    D_003531C0.UnknownB3C[6] = *(volatile int*)0x1000D420;
+    SNDDRV_dmafromspr(D_00350FB8.fastramaddr, (int)D_003531C0.pscratchsave, D_003531C0.fastramsize >> 4, 0x10000);
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DAB88);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sprrestore);
+#ifdef SKIP_ASM
+// 94.3%, see doc/problematic_functions.md
+// Puts back what SNDDRV_sprsave saved.
+void SNDDRV_sprrestore(void)
+{
+    SNDDRV_dmatospr((int)D_003531C0.pscratchsave, D_00350FB8.fastramaddr, D_003531C0.fastramsize >> 4, 0x10000);
+    *(volatile int*)0x1000D010 = D_003531C0.UnknownB3C[0];
+    *(volatile int*)0x1000D080 = D_003531C0.UnknownB3C[1];
+    *(volatile int*)0x1000D020 = D_003531C0.UnknownB3C[2];
+    *(volatile int*)0x1000D410 = D_003531C0.UnknownB3C[3];
+    *(volatile int*)0x1000D430 = D_003531C0.UnknownB3C[4];
+    *(volatile int*)0x1000D480 = D_003531C0.UnknownB3C[5];
+    *(volatile int*)0x1000D420 = D_003531C0.UnknownB3C[6];
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DAC38);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_iopcall);
+#ifdef SKIP_ASM
+// 83.7%, see doc/problematic_functions.md
+// Calls a function of the IOP driver with size bytes of data and returns its reply.
+int SNDDRV_iopcall(int number, void* source, int size)
+{
+    if (size != 0) {
+        func_002DECAC(D_003531C0.Unknown000, source, size);
+    }
+    sceSifCallRpc(&D_003531C0.sifclient, number, 0, D_003531C0.Unknown000, size, D_003531C0.Unknown000, 4, 0, 0);
+    return D_003531C0.Unknown000[0];
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DACB0);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_freegroupvoice);
+#ifdef SKIP_ASM
+// 53.3%, see doc/problematic_functions.md
+// Frees a software mixer voice, given by its mixer index (the mixer's voice-done callback).
+void SNDDRV_freegroupvoice(int voice)
+{
+    voice += D_00350FB8.voicesspu;
+    voice += D_00350FB8.voicesiopcpu;
+    SNDVOICEI_free(voice);
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_getvoicerange__FiPiT1);
+#ifdef SKIP_ASM
+// Gives the first voice and the end of the voice range for a rendermode bit: 8, 0x100 or 4.
+void SNDPLATFORM_getvoicerange(int rendermode, int* first, int* end)
+{
+    if (rendermode & 0x8) {
+        *first = 0;
+        *end = D_00350FB8.voicesspu;
+    } else if (rendermode & 0x100) {
+        *first = D_00350FB8.voicesspu;
+        *end = D_00350FB8.voicesspu + D_00350FB8.voicesiopcpu;
+    } else if (rendermode & 0x4) {
+        *first = D_00350FB8.voicesspu + D_00350FB8.voicesiopcpu;
+        *end = D_00350FB8.voicestotal;
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_outputcaps__Fv);
+#ifdef SKIP_ASM
+// 46.7%, see doc/problematic_functions.md
+// Fills in the output capabilities and the default settings. Returns 0.
+int SNDPLATFORM_outputcaps()
+{
+    D_00350FB8.Unknown0C = 0;
+    D_00350FB8.outputratemin = 24000;
+    D_00350FB8.voicesmaincpumax = 0x20;
+    D_00350FB8.outputratemax = 48000;
+    D_00350FB8.voicesiopcpumax = 0x10;
+    D_00350FB8.outputchannelsmax = 5;
+    D_00350FB8.outputchannelsmin = 1;
+    D_00350FB8.outputspdifmode = 1;
+    D_00350FB8.voicesspumax = 0x30;
+    D_00350FB8.caprendermode[0] = 40;
+    D_00350FB8.capnumrendermodes = 6;
+    D_00350FB8.Unknown34 = 0;
+    D_00350FB8.Unknown32 = 0;
+    D_00350FB8.voicesmaincpu = 8;
+    D_00350FB8.caprendermode[3] = 72;
+    D_00350FB8.caprendermode[1] = 36;
+    D_00350FB8.caprendermode[4] = 68;
+    D_00350FB8.caprendermode[2] = 288;
+    D_00350FB8.voicesiopcpu = 8;
+    D_00350FB8.rendermode[0] = 40;
+    D_00350FB8.rendermode[1] = 36;
+    D_00350FB8.outputrate = 48000;
+    D_00350FB8.caprendermode[5] = 320;
+    D_00350FB8.numrendermodes = 3;
+    D_00350FB8.rendermode[2] = 288;
+    D_00350FB8.voicesspu = 0x30;
+    D_00350FB8.maxstreams = 8;
+    D_00350FB8.outputrateiopcpu = 48000;
+    D_00350FB8.outputchannels = 2;
+    D_00350FB8.Unknown37 = 0;
+    D_00350FB8.resamplequality = 25;
+    D_00350FB8.loadiopmodules = 1;
+    D_00350FB8.iopmodulepath = D_00353180;
+    D_00350FB8.iopcpuresamplequality = 25;
+    D_00350FB8.virtualspkrcfg3d[0][0] = 0;
+    D_00350FB8.virtualspkrcfg3d[1][0] = 0x4000;
+    D_00350FB8.virtualspkrcfg3d[1][1] = 0xC000;
+    D_00350FB8.virtualspkrcfg3d[2][0] = 0x2AAA;
+    D_00350FB8.virtualspkrcfg3d[2][1] = 0x8000;
+    D_00350FB8.virtualspkrcfg3d[2][2] = 0xD555;
+    D_00350FB8.virtualspkrcfg3d[3][0] = 0x2000;
+    D_00350FB8.virtualspkrcfg3d[3][1] = 0x6000;
+    D_00350FB8.virtualspkrcfg3d[3][2] = 0xA000;
+    D_00350FB8.virtualspkrcfg3d[3][3] = 0xE000;
+    D_00350FB8.virtualspkrcfg3d[4][0] = 0;
+    D_00350FB8.virtualspkrcfg3d[4][1] = 0x2000;
+    D_00350FB8.virtualspkrcfg3d[4][2] = 0x6000;
+    D_00350FB8.virtualspkrcfg3d[4][3] = 0xA000;
+    D_00350FB8.virtualspkrcfg3d[4][4] = 0xE000;
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DAEE8);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_outputset__Fv);
+#ifdef SKIP_ASM
+// 84.2%, see doc/problematic_functions.md
+// Applies the output settings: clamps them to what the hardware can do, then, once the library is running, takes over
+// only the ones that may still change. Returns 0.
+int SNDPLATFORM_outputset()
+{
+    SNDSYSSET set = *(SNDSYSSET*)D_00350FB8.Unknown20;
+    int i;
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DB3B8);
+    if (D_00350FB8.installed) {
+        *(SNDSYSSET*)D_00350FB8.Unknown20 = D_00350FB8.prevset;
+        if (D_00350FB8.prevset.outputspdifmode != set.outputspdifmode) {
+            return 0;
+        }
+    }
+    if (set.outputrate <= 24000) {
+        set.outputrate = 24000;
+    } else if (set.outputrate <= 36000) {
+        set.outputrate = 36000;
+    } else {
+        set.outputrate = 48000;
+    }
+    if (set.outputrateiopcpu <= 24000) {
+        set.outputrateiopcpu = 24000;
+    } else if (set.outputrateiopcpu <= 36000) {
+        set.outputrateiopcpu = 36000;
+    } else {
+        set.outputrateiopcpu = 48000;
+    }
+    if (set.outputspdifmode & 2) {
+        set.voicesspu = 0x18;
+        if (set.outputchannels < 4) {
+            set.outputchannels = 4;
+        }
+    }
+    if (set.outputspdifmode & 1) {
+        if (set.outputchannels >= 3) {
+            set.outputchannels = 2;
+        }
+        set.outputlfe = 0;
+    }
+    if (set.dtsquality > 100) {
+        set.dtsquality = 100;
+    }
+    if (set.outputchannels < D_00350FB8.outputchannelsmin) {
+        set.outputchannels = D_00350FB8.outputchannelsmin;
+    } else if (set.outputchannels > D_00350FB8.outputchannelsmax) {
+        set.outputchannels = D_00350FB8.outputchannelsmax;
+    }
+    if (set.outputchannels == 5) {
+        set.outputlfe = 1;
+    } else {
+        set.outputlfe = 0;
+    }
+    if (set.voicesmaincpu > D_00350FB8.voicesmaincpumax) {
+        set.voicesmaincpu = D_00350FB8.voicesmaincpumax;
+    }
+    if (set.voicesiopcpu > D_00350FB8.voicesiopcpumax) {
+        set.voicesiopcpu = D_00350FB8.voicesiopcpumax;
+    }
+    if (set.voicesspu > D_00350FB8.voicesspumax) {
+        set.voicesspu = D_00350FB8.voicesspumax;
+    }
+    if (set.maxstreams > 0x20) {
+        set.maxstreams = 0x20;
+    }
+    MIX_setresamplequality(set.resamplequality);
+    if (D_00350FB8.fastramaddr != 0 && (set.fastramaddr & 0xF)) {
+        set.fastramaddr = ((set.fastramaddr + 0xF) >> 4) << 4;
+        set.fastramsize -= 0x10;
+    }
+    if (D_00350FB8.installed) {
+        D_00350FB8.resamplequality = set.resamplequality;
+        D_00350FB8.iopcpuresamplequality = set.iopcpuresamplequality;
+        D_003531C0.pvoicetable->Unknown00C = set.iopcpuresamplequality;
+        if (D_00350FB8.prevset.outputchannels != set.outputchannels) {
+            D_00350FB8.outputchannels = set.outputchannels;
+            for (i = 0; i < D_00350FB8.voicestotal; i++) {
+                if (D_00350FB8.chan[i].status == 1 && D_00350FB8.chan[i].masterchan < 0) {
+                    SNDPLATFORM_set3dpos(i);
+                }
+            }
+        }
+    } else {
+        D_00350FB8.voicestotal = set.voicesmaincpu + set.voicesiopcpu + set.voicesspu;
+        *(SNDSYSSET*)D_00350FB8.Unknown20 = set;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DB690);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_freeendedvoices);
+#ifdef SKIP_ASM
+// 91.6%, see doc/problematic_functions.md
+// Frees the hardware voices whose sound has ended on the IOP.
+void SNDDRV_freeendedvoices(void)
+{
+    int i;
+    int j;
+    int voice;
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DB6F0);
+    for (i = 0; i < D_00350FB8.voicesspu; i++) {
+        if (D_003531C0.pvoicetable->Unknown010[i].Unknown0 != 0 && D_00350FB8.chan[i].masterchan == -1 &&
+            D_003531C0.Unknown050[i] == 0 && D_00350FB8.chan[i].timestamp + 5 < D_00350FB8.audiotick) {
+            for (j = 0; j < D_00350FB8.chan[i].numchan; j++) {
+                voice = D_00350FB8.chan[i].voices[j];
+                D_003531C0.pvoicetable->Unknown010[voice].Unknown0 = 0;
+                SNDVOICEI_free(voice);
+                if (D_00350FB8.outputspdifmode == 2) {
+                    D_003531C0.pvoicetable->Unknown010[voice + 24].Unknown0 = 0;
+                }
+            }
+        }
+    }
+    for (i = 0; i < D_00350FB8.voicesiopcpu; i++) {
+        if (D_003531C0.pvoicetable->Unknown190[i].Unknown0 != 0 &&
+            D_00350FB8.chan[i + D_00350FB8.voicesspu].masterchan == -1 && D_003531C0.Unknown110[i] == -1 &&
+            D_00350FB8.chan[i + D_00350FB8.voicesspu].timestamp + 5 < D_00350FB8.audiotick) {
+            for (j = 0; j < D_00350FB8.chan[i + D_00350FB8.voicesspu].numchan; j++) {
+                voice = D_00350FB8.chan[i + D_00350FB8.voicesspu].voices[j];
+                D_003531C0.pvoicetable->Unknown190[voice - D_00350FB8.voicesspu].Unknown0 = 0;
+                SNDVOICEI_free(voice);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DB738);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sifcmdhandler);
+#ifdef SKIP_ASM
+// 57.9%, see doc/problematic_functions.md
+// The SIF command handler: a finished transfer frees its queue slot; the packet buffer's address is kept and wakes the
+// sound thread.
+void SNDDRV_sifcmdhandler(void* packet, void* data)
+{
+    SNDDRVSIFCMD* message = (SNDDRVSIFCMD*)packet;
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DBAB8);
+    switch (message->Unknown10) {
+    case 2:
+        SNDDRV_transferdone(message->Unknown0C);
+        break;
+    case 0:
+        D_003531C0.transfer.addr = message->Unknown0C;
+        iSignalSema(D_003531C0.threadsema);
+        break;
+    case 3:
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_strcat);
+#ifdef SKIP_ASM
+// 51.1%, see doc/problematic_functions.md
+// strcat without a return value.
+void SNDDRV_strcat(unsigned char* dest, const unsigned char* src)
+{
+    while (*dest) {
+        dest++;
+    }
+    while (*src) {
+        *dest++ = *src++;
+    }
+    *dest = 0;
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_initpacketbuffer);
+#ifdef SKIP_ASM
+// 45.1%, see doc/problematic_functions.md
+// Lays out the buffer of tagged blocks the sound thread sends the IOP each frame.
+void SNDDRV_initpacketbuffer(void)
+{
+    int samples;
+    int length;
+    int* size;
+    unsigned short* pcmSize;
+    unsigned short dtsBlock;
+    unsigned short effectBlock;
+    int channels;
+    int i;
+
+    D_003531C0.ppacketbuf = (char*)((int)D_00355F80 | 0x20000000);
+    libc__unoptimized_memset(D_003531C0.ppacketbuf, 0, 0x2C00);
+    length = samples = (D_00350FB8.outputrate << 9) / 48000;
+    D_003531C0.packetbufused = 0;
+    *(int*)D_003531C0.ppacketbuf = 0;
+    D_003531C0.packetbufused += 4;
+    D_003531C0.ppackethdr = (unsigned int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused);
+    D_003531C0.packetbufused += 0xC;
+    *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 3;
+    D_003531C0.packetbufused += 4;
+    size = (int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused);
+    D_003531C0.packetbufused += 4;
+    D_003531C0.pvoicetable = (SNDVOICETABLE*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused);
+    *size = sizeof(SNDVOICETABLE);
+    D_003531C0.packetbufused += sizeof(SNDVOICETABLE);
+    while (D_003531C0.packetbufused & 0xF) {
+        D_003531C0.packetbufused++;
+        (*size)++;
+    }
+    if (D_00350FB8.Unknown37) {
+        *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 2;
+        D_003531C0.packetbufused += 4;
+        effectBlock = D_003531C0.packetbufused;
+        D_003531C0.packetbufused = effectBlock + 0xC;
+        MIX_setfxdest((int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused));
+        D_003531C0.packetbufused += samples * 4;
+    }
+    *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 1;
+    D_003531C0.packetbufused += 4;
+    pcmSize = (unsigned short*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused);
+    D_003531C0.packetbufused += 0xC;
+    channels = D_00350FB8.outputchannels + D_00350FB8.outputlfe;
+    for (i = 0; i < channels; i++) {
+        D_003531C0.pmixout[i] = (short*)(D_003531C0.ppacketbuf + (D_003531C0.packetbufused + i * length * 2));
+    }
+    *pcmSize = length * ((D_00350FB8.outputchannels + D_00350FB8.outputlfe) << 1);
+    if (D_00350FB8.outputchannels == 1) {
+        D_003531C0.pmixout[1] = (short*)(D_003531C0.ppacketbuf + (D_003531C0.packetbufused + samples * 2));
+        *pcmSize += samples * 2;
+    }
+    D_003531C0.packetbufused += *pcmSize;
+    *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 4;
+    D_003531C0.packetbufused += 4;
+    D_003531C0.UnknownB1C = (int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused);
+    D_003531C0.packetbufused += 0x2C;
+    if (D_00350FB8.outputspdifmode & 2) {
+        *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 5;
+        D_003531C0.packetbufused += 4;
+        // The DTS block is a 0xC-byte header and 0x800 bytes of output.
+        dtsBlock = D_003531C0.packetbufused;
+        D_003531C0.packetbufused += 0xC;
+        D_003531C0.pdtsout = D_003531C0.ppacketbuf + D_003531C0.packetbufused;
+        D_003531C0.packetbufused = dtsBlock + 0x80C;
+    }
+    *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 6;
+    D_003531C0.packetbufused += 4;
+    D_003531C0.Unknown15C = (unsigned int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused);
+    D_003531C0.packetbufused += 0xC;
+    *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 7;
+    D_003531C0.packetbufused += 0x10;
+    D_003531C0.ppackethdr[1] = D_003531C0.packetbufused;
+    D_003531C0.transfer.data = (unsigned int)D_00355F80;
+    D_003531C0.transfer.mode = 0;
+    D_003531C0.transfer.size = D_003531C0.packetbufused;
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_thread);
+#ifdef SKIP_ASM
+// 93.6%, see doc/problematic_functions.md
+// The sound thread: mixes, encodes and sends one buffer to the IOP every time its semaphore is signalled.
+void SNDDRV_thread(void* arg)
+{
+    for (;;) {
+        WaitSema(D_003531C0.threadsema);
+        if (D_00350FB8.installed == 0) {
+            continue;
+        }
+        SNDI_mutexlock();
+        if (D_00350FB8.profileenter != 0) {
+            D_00350FB8.profileenter();
+        }
+        func_002D05A0(94);
+        SNDDRV_freeendedvoices();
+        MIX_audioslice(D_003531C0.pmixout, D_003531C0.framesamples);
+        if (D_00350FB8.outputspdifmode & 2) {
+            if (D_003531C0.fastramsize != 0) {
+                SNDDRV_sprsave();
+            }
+            SNDDRV_vu0save(D_00353D50);
+            D_00353D48((int*)D_003531C0.UnknownAF8, (int)D_003531C0.pdtsout, D_003531C0.pdtswork);
+            SNDDRV_vu0restore(D_00353D50);
+            if (D_003531C0.fastramsize != 0) {
+                SNDDRV_sprrestore();
+            }
+        } else if (D_00350FB8.outputchannels == 1) {
+            func_002DECAC(D_003531C0.pmixout[1], D_003531C0.pmixout[0], D_003531C0.framesamples << 1);
+        }
+        *D_003531C0.ppackethdr = D_00350FB8.servertick;
+        *D_003531C0.Unknown15C = D_00350FB8.servertick;
+        FlushCache(0);
+        sceSifSetDma(&D_003531C0.transfer, 1);
+        if (D_00350FB8.profileleave != 0) {
+            D_00350FB8.profileleave();
+        }
+        SNDI_mutexunlock();
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_init__Fv);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DC1F0);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_restore__Fv);
+#ifdef SKIP_ASM
+// 87.6%, see doc/problematic_functions.md
+// Shuts the driver down: leaves the critical section, turns the effect off, lets the server run 10 more ticks, stops
+// the IOP driver, then frees what SNDPLATFORM_init allocated. Returns 0.
+int SNDPLATFORM_restore()
+{
+    unsigned int end;
 
-void func_002DC338()
+    while (D_00350FB8.incritical) {
+        func_002D0938();
+    }
+    if (D_003531C0.UnknownAC4 != 0) {
+        D_003531C0.UnknownAC4(0x50, 0);
+    }
+    end = D_00350FB8.audiotick + 10;
+    while (D_00350FB8.audiotick < end) {
+        SNDSYS_service();
+    }
+    SNDDRV_iopcall(1, 0, 0);
+    MIX_setfxdest(0);
+    D_00350FB8.installed = 0;
+    func_002D0908();
+    if (D_003531C0.UnknownAF4 != 0) {
+        SNDMEMI_free(D_003531C0.UnknownAF4);
+        D_003531C0.UnknownAF4 = 0;
+    }
+    if (D_003531C0.pdtsstate != 0) {
+        SNDMEMI_free(D_003531C0.pdtsstate);
+        D_003531C0.pdtsstate = 0;
+    }
+    if (D_003531C0.pscratchsave != 0) {
+        SNDMEMI_free(D_003531C0.pscratchsave);
+        D_003531C0.pscratchsave = 0;
+    }
+    MIX_destroy();
+    SNDMEMI_free(D_003531C0.psegments);
+    func_002D0938();
+    return 0;
+}
+#endif
+
+void iSNDserve()
 {
 }
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_stop__Fi);
+#ifdef SKIP_ASM
+// 82.6%, see doc/problematic_functions.md
+// Stops and frees a channel's voices. Returns 0.
+int SNDPLATFORM_stop(int key)
+{
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    int i;
+
+    if (chan->rendermode & 0x8) {
+        for (i = 0; i < chan->numchan; i++) {
+            D_003531C0.pvoicetable->Unknown010[chan->voices[i]].Unknown0 = 0;
+            SNDVOICEI_free(chan->voices[i]);
+            if (D_00350FB8.outputspdifmode == 2) {
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i] + 24].Unknown0 = 0;
+            }
+        }
+    } else if (chan->rendermode & 0x100) {
+        for (i = 0; i < chan->numchan; i++) {
+            D_003531C0.pvoicetable->Unknown190[chan->voices[i] - D_00350FB8.voicesspu].Unknown0 = 0;
+            SNDVOICEI_free(chan->voices[i]);
+        }
+    } else {
+        for (i = 0; i < chan->numchan; i++) {
+            MIX_stop(chan->voices[i] - VOICES_BEFORE_MIXER);
+            SNDVOICEI_free(chan->voices[i]);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_setpitch__Fi);
+#ifdef SKIP_ASM
+// 88.3%, see doc/problematic_functions.md
+// Applies a channel's pitch to each of its voices: the sample rate over the output rate (4096 = 1.0, 65536 for the
+// mixer) times finalpitch. Returns 0.
+int SNDPLATFORM_setpitch(int key)
+{
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    unsigned long pitch;
+    int i;
+
+    if (chan->rendermode & 8) {
+        pitch = (unsigned long)((chan->samplerate << 12) / 48000) * chan->finalpitch >> 12;
+        if (pitch >= 0x4000) {
+            pitch = 0x3FFF;
+        }
+        for (i = 0; i < chan->numchan; i++) {
+            D_003531C0.pvoicetable->Unknown010[chan->voices[i]].Unknown4 = pitch;
+            if (D_00350FB8.outputspdifmode == 2) {
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i] + 24].Unknown4 = pitch;
+            }
+        }
+    } else if (chan->rendermode & 0x100) {
+        pitch = (unsigned long)((chan->samplerate << 12) / D_00350FB8.outputrateiopcpu) * chan->finalpitch >> 12;
+        for (i = 0; i < chan->numchan; i++) {
+            D_003531C0.pvoicetable->Unknown190[chan->voices[i] - D_00350FB8.voicesspu].Unknown4 = pitch;
+        }
+    } else {
+        pitch = ((unsigned long)chan->samplerate << 16) / D_00350FB8.outputrate * chan->finalpitch >> 12;
+        for (i = 0; i < chan->numchan; i++) {
+            MIX_setpitch(chan->voices[i] - VOICES_BEFORE_MIXER, pitch);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_setfxlevel__Fii);
+#ifdef SKIP_ASM
+// 89.3%, see doc/problematic_functions.md
+// Applies the levels SNDI_calcfxlevel worked out for the effect bus to each of a channel's voices; SPU voices only have
+// the send switched on or off. Returns 0.
+int SNDPLATFORM_setfxlevel(int key, int bus)
+{
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    int i;
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DC8E8);
+    if (chan->rendermode & 8) {
+        for (i = 0; i < chan->numchan; i++) {
+            if (chan->Unknown5E[0] != 0) {
+                D_003531C0.pvoicetable->Unknown000 |= 1UL << chan->voices[i];
+            } else {
+                D_003531C0.pvoicetable->Unknown000 &= ~(1UL << chan->voices[i]);
+            }
+            if (D_00350FB8.outputspdifmode == 2) {
+                if (chan->Unknown5E[0] != 0) {
+                    D_003531C0.pvoicetable->Unknown000 |= 1UL << (chan->voices[i] + 24);
+                } else {
+                    D_003531C0.pvoicetable->Unknown000 &= ~(1UL << (chan->voices[i] + 24));
+                }
+            }
+        }
+    } else if (chan->rendermode & 0x100) {
+        for (i = 0; i < chan->numchan; i++) {
+            D_003531C0.pvoicetable->Unknown190[chan->voices[i] - D_00350FB8.voicesspu].UnknownB = chan->Unknown60[0];
+        }
+    } else {
+        for (i = 0; i < chan->numchan; i++) {
+            func_002E1000(chan->voices[i] - VOICES_BEFORE_MIXER, chan->Unknown5F[0] << 8);
+        }
+    }
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_setvol__Fi);
+#ifdef SKIP_ASM
+// 95.8%, see doc/problematic_functions.md
+// Applies a channel's volume and speaker gains to each of its voices.
+void SNDPLATFORM_setvol(int key)
+{
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    int i;
+    int j;
+    int outputs;
+
+    if (chan->rendermode & 8) {
+        for (i = 0; i < chan->numchan; i++) {
+            if (D_00350FB8.outputspdifmode != 2) {
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i]].Unknown6 =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[1] * chan->finalvol >> 15;
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i]].Unknown7 =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[0] * chan->finalvol >> 15;
+            } else if (D_00350FB8.outputchannels == 4) {
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i]].Unknown6 =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[3] * chan->finalvol >> 15;
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i]].Unknown7 =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[0] * chan->finalvol >> 15;
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i] + 24].Unknown6 =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[2] * chan->finalvol >> 15;
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i] + 24].Unknown7 =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[1] * chan->finalvol >> 15;
+            } else {
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i]].Unknown6 =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[4] * chan->finalvol >> 15;
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i]].Unknown7 =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[1] * chan->finalvol >> 15;
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i] + 24].Unknown6 =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[3] * chan->finalvol >> 15;
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i] + 24].Unknown7 =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[2] * chan->finalvol >> 15;
+            }
+        }
+    } else if (chan->rendermode & 0x100) {
+        if (D_00350FB8.outputchannels == 1) {
+            outputs = 2;
+        } else {
+            outputs = D_00350FB8.outputchannels;
+        }
+        for (i = 0; i < chan->numchan; i++) {
+            for (j = 0; j < outputs; j++) {
+                D_003531C0.pvoicetable->Unknown190[chan->voices[i] - D_00350FB8.voicesspu].Unknown6[j] =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[j] * chan->finalvol >> 15;
+            }
+        }
+    } else {
+        for (i = 0; i < chan->numchan; i++) {
+            func_002E0980(chan->voices[i] - VOICES_BEFORE_MIXER, chan->finalvol << 8,
+                          D_003531C0.Unknown338[chan->voices[i]].balances);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_timemult__Fii);
+#ifdef SKIP_ASM
+// 81.8%, see doc/problematic_functions.md
+int SNDPLATFORM_timemult(int key, int timemult)
+{
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    int i;
+
+    if (chan->rendermode & 4) {
+        for (i = 0; i < chan->numchan; i++) {
+            MIX_settimemult(chan->voices[i] - VOICES_BEFORE_MIXER, timemult);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_setcliplevel);
+#ifdef SKIP_ASM
+// 83.2%, see doc/problematic_functions.md
+// Sets the clip level of a channel's software mixer voices.
+void SNDDRV_setcliplevel(int key, int level)
+{
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    int i;
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DCDF0);
+    if (chan->rendermode & 4) {
+        for (i = 0; i < chan->numchan; i++) {
+            MIX_setclip(chan->voices[i] - VOICES_BEFORE_MIXER, level);
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_lowpass__Fii);
+#ifdef SKIP_ASM
+// 81.8%, see doc/problematic_functions.md
+// Sets the low-pass cutoff of a channel's software mixer voices, as a fraction of half the output rate.
+void SNDPLATFORM_lowpass(int key, int cutoff)
+{
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    int i;
+
+    if (chan->rendermode & 4) {
+        float ratio = cutoff * (1.0f / (D_00350FB8.outputrate * 0.5f));
+
+        for (i = 0; i < chan->numchan; i++) {
+            MIX_setlowpass(chan->voices[i] - VOICES_BEFORE_MIXER, ratio);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_highpass);
+#ifdef SKIP_ASM
+// 83.2%, see doc/problematic_functions.md
+// Sets the high-pass cutoff of a channel's software mixer voices.
+void SNDPLATFORM_highpass(int key, int cutoff)
+{
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    int i;
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DCF80);
+    if (chan->rendermode & 4) {
+        for (i = 0; i < chan->numchan; i++) {
+            MIX_sethighpass(chan->voices[i] - VOICES_BEFORE_MIXER, cutoff);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DCFD8);
+INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexalloc__Fv);
+#ifdef SKIP_ASM
+// 89.1%, see doc/problematic_functions.md
+// Creates the sound library's mutex, unowned.
+void SNDI_mutexalloc()
+{
+    D_00403B70.maxCount = 20;
+    D_003531C0.mutexowner = -1;
+    D_00403B70.initCount = 1;
+    D_003531C0.mutexlocks = 0;
+    D_003531C0.mutex = CreateSema(&D_00403B70);
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DD000);
+INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexfree__Fv);
+#ifdef SKIP_ASM
+// 44.0%, see doc/problematic_functions.md
+void SNDI_mutexfree()
+{
+    DeleteSema(D_003531C0.mutex);
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DD060);
+INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexlock__Fv);
+#ifdef SKIP_ASM
+// 85.0%, see doc/problematic_functions.md
+void SNDI_mutexlock()
+{
+    int thread = GetThreadId();
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DD0D0);
+    if (D_003531C0.mutexowner == thread) {
+        D_003531C0.mutexlocks++;
+    } else {
+        WaitSema(D_003531C0.mutex);
+        D_003531C0.mutexowner = thread;
+        D_003531C0.mutexlocks++;
+    }
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DD188);
+INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexunlock__Fv);
+#ifdef SKIP_ASM
+// 89.3%, see doc/problematic_functions.md
+void SNDI_mutexunlock()
+{
+    int thread = GetThreadId();
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DD278);
+    if (D_003531C0.mutexowner == thread) {
+        D_003531C0.mutexlocks--;
+        if (D_003531C0.mutexlocks == 0) {
+            D_003531C0.mutexowner = -1;
+        }
+    }
+    if (D_003531C0.mutexlocks <= 0) {
+        SignalSema(D_003531C0.mutex);
+    }
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DD388);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_setupiopfx);
+#ifdef SKIP_ASM
+// 65.2%, see doc/problematic_functions.md
+// Sends the mixer's effect to the IOP: hooks the mixer, counts the change in the packet buffer and copies the settings
+// after it. Type 0 is no effect.
+void SNDDRV_setupiopfx(int type)
+{
+    SNDFXBUS* bus = D_00350FB8.fxbus;
+    SNDFXCONFIG* config;
+
+    sndmix.Unknown14 = func_002E0C40;
+    sndmix.fxadd = func_002E0C90;
+    D_00358BC0++;
+    D_003531C0.UnknownB1C[0] = D_00358BC0;
+    if (type == 0) {
+        D_003531C0.UnknownB1C[1] = 0;
+    } else {
+        if (type == 1) {
+            config = (SNDFXCONFIG*)bus->Unknown08;
+        } else {
+            config = &D_00358B80;
+        }
+        func_002DECAC(&D_003531C0.UnknownB1C[1], config,
+                      (config->numdelays[0] + config->numdelays[1] + config->numdelays[2]) * 4 + 8);
+    }
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_reverbmode);
+#ifdef SKIP_ASM
+// Maps a reverb setting to a mode number, then sets the SPU memory limit from that mode's size and fills in the reverb
+// settings.
+void SNDDRV_reverbmode(unsigned int setting, int delay, int feedback)
+{
+    if (setting < 2) {
+        setting = 0;
+    } else if (setting == 5) {
+        setting = 1;
+    } else if (setting == 10) {
+        setting = 2;
+    } else if (setting == 20) {
+        setting = 3;
+    } else if (setting == 30) {
+        setting = 4;
+    } else if (setting == 40) {
+        setting = 5;
+    } else if (setting == 50) {
+        setting = 6;
+    } else if (setting == 100) {
+        setting = 9;
+    } else if (setting == 110) {
+        setting = 8;
+    } else if (setting == 120) {
+        setting = 7;
+    }
+    D_003531C0.UnknownABE = (0x200000 - D_00358B98[setting]) >> 6;
+    D_003531C0.pvoicetable->Unknown008 = setting;
+    D_003531C0.pvoicetable->Unknown009 = delay;
+    D_003531C0.pvoicetable->Unknown00A = feedback;
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_initfx);
+#ifdef SKIP_ASM
+// 77.4%, see doc/problematic_functions.md
+// Sets the effect type for some rendermode bits: 0x40 the SPU's reverb, 0x20 the IOP's effect, 0x10 the mixer's.
+void SNDDRV_initfx(int flags, int type)
+{
+    SNDFXBUS* bus = D_00350FB8.fxbus;
+    SNDFXCONFIG* config;
+
+    func_002D0908();
+    if (flags & 0x40) {
+        SNDDRV_reverbmode(type, bus->Unknown08, bus->Unknown0C);
+    }
+    if (flags & 0x20) {
+        SNDDRV_setupiopfx(type);
+    }
+    if (flags & 0x10) {
+        if (type == 0 || D_00350FB8.Unknown37 != 0) {
+            if (D_00350FB8.Unknown37 == 0) {
+                sndmix.Unknown10 = 0;
+                sndmix.Unknown14 = 0;
+                sndmix.fxadd = 0;
+            }
+            func_002E4EC0();
+        } else {
+            if (type == 1) {
+                config = (SNDFXCONFIG*)bus->Unknown08;
+            } else {
+                config = &D_00358B80;
+            }
+            func_002E4CA0(D_00350FB8.outputrate, config);
+            sndmix.Unknown10 = func_002E0C10;
+            sndmix.Unknown14 = func_002E0C40;
+            sndmix.fxadd = func_002E0C90;
+        }
+    }
+    func_002D0938();
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_resetfx);
+#ifdef SKIP_ASM
+// 91.5%, see doc/problematic_functions.md
+// Sets an effect bus's rendermode bits (the bus number is in the low bits) and applies its settings once the library is
+// running. Returns 0.
+int SNDDRV_resetfx(int flags)
+{
+    int bus = flags & ~0xF8;
+
+    D_003531C0.UnknownACC[bus] = flags;
+    D_003531C0.UnknownAC4 = SNDDRV_initfx;
+    if (D_00350FB8.installed) {
+        SNDDRV_initfx(flags, D_00350FB8.fxbus[bus].Unknown00);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DD3F0);
+#ifdef SKIP_ASM
+// Puts an effect bus level in the voice table. Returns 0.
+int func_002DD3F0(int bus, int level)
+{
+    if (D_003531C0.pvoicetable != 0) {
+        D_003531C0.pvoicetable->Unknown00B = level;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DD408);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_mirrorgains);
+#ifdef SKIP_ASM
+// Mirrors a pair of speaker gains into the quadrant of a direction: classifies the direction (dx, dy) into one of four
+// regions by its signs and larger component, and the gains into another by the azimuth's half and which gain is larger;
+// negates x for a negative dx and y for a negative dy, then one more axis when the two regions disagree.
+void SNDDRV_mirrorgains(int angle, short* x, short* y, int dx, int dy)
+{
+    int deltaRegion;
+    int pointRegion;
+    int flipAxis;
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DD560);
+    if (dx < 0 && dy < 0) {
+        deltaRegion = dx < dy ? 1 : 2;
+    } else if (dx >= 0 && dy >= 0) {
+        deltaRegion = dx < dy ? 2 : 1;
+    } else {
+        int ax = dx > -1 ? dx : -dx;
+        if (dy < 0 ? -dy < ax : dy < ax) {
+            deltaRegion = 4;
+        } else {
+            deltaRegion = 3;
+        }
+    }
+    flipAxis = 0;
+    if ((unsigned int)(angle - 0x4000) < 0x8000) {
+        pointRegion = 4;
+        if (*x < *y) {
+            pointRegion = 3;
+        }
+        if (deltaRegion < 3) {
+            flipAxis = (pointRegion == 3 && deltaRegion == 2) ? 1 : 2;
+        }
+    } else {
+        pointRegion = 1;
+        if (*x < *y) {
+            pointRegion = 2;
+        }
+        if (deltaRegion >= 3) {
+            flipAxis = (pointRegion == 2 && deltaRegion == 3) ? 1 : 2;
+        }
+    }
+    if (dx < 0) {
+        *x *= -1;
+    }
+    if (dy < 0) {
+        *y *= -1;
+    }
+    if (flipAxis == 1) {
+        *x *= -1;
+    } else if (flipAxis == 2) {
+        *y *= -1;
+    }
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_set3dpos__Fi);
+#ifdef SKIP_ASM
+// 93.9%, see doc/problematic_functions.md
+// Works out the speaker gains of a channel's voices from its direction, then applies the volume.
+void SNDPLATFORM_set3dpos(int key)
+{
+    short rear[6];
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    SNDDRVVOICE* gains = &D_003531C0.Unknown338[key];
+    SNDDRVSOURCE* layout = D_00358BC8;
+    int i;
+    int j;
+
+    if (D_00350FB8.outputchannels == 1) {
+        for (i = 0; i < chan->numchan; i++) {
+            D_003531C0.Unknown338[chan->voices[i]].balances[0] = 0x6000;
+            D_003531C0.Unknown338[chan->voices[i]].balances[1] = 0x6000;
+        }
+        if (chan->numchan == 6) {
+            D_003531C0.Unknown338[chan->voices[5]].balances[0] = 0;
+            D_003531C0.Unknown338[chan->voices[5]].balances[1] = 0;
+        }
+        SNDPLATFORM_setvol(key);
+        return;
+    }
+
+    if (chan->numchan == 1) {
+        if (D_00350FB8.outputlfe) {
+            gains->balances[D_00350FB8.outputchannels] = 0;
+        }
+        func_002D68A8(chan->azimuth, gains->balances);
+        if (chan->rendermode & 0x40) {
+            SNDDRV_mirrorgains(chan->azimuth, &gains->balances[1], gains->balances, gains->Unknown10, gains->Unknown12);
+            gains->Unknown10 = gains->balances[1];
+            gains->Unknown12 = gains->balances[0];
+        } else if (D_00350FB8.outputchannels == 5 && (chan->rendermode & 8)) {
+            func_002D68A8((unsigned short)(chan->azimuth - 0x8000), rear);
+            gains->balances[4] = rear[2];
+            gains->balances[1] = rear[3];
+        }
+    } else {
+        if (D_00350FB8.outputchannels == 2) {
+            if (chan->rendermode & 0x40) {
+                if (chan->numchan == 6) {
+                    layout = D_00358BF8;
+                } else if (chan->numchan == 4) {
+                    layout = D_00358C20;
+                }
+            } else if (chan->numchan == 6) {
+                layout = D_00358BE0;
+            } else if (chan->numchan == 4) {
+                layout = D_00358C10;
+            }
+        }
+        for (i = 0; i < chan->numchan; i++) {
+            if (i == 5 && D_00350FB8.outputlfe) {
+                for (j = 0; j < D_00350FB8.outputchannels; j++) {
+                    D_003531C0.Unknown338[chan->voices[i]].balances[j] = 0;
+                }
+                D_003531C0.Unknown338[chan->voices[i]].balances[j] = 0x7FFF;
+            } else {
+                func_002D68A8(chan->azimuthOffsets[i] + layout[i].azimuth,
+                              D_003531C0.Unknown338[chan->voices[i]].balances);
+            }
+            for (j = 0; j < D_00350FB8.outputchannels + D_00350FB8.outputlfe; j++) {
+                D_003531C0.Unknown338[chan->voices[i]].balances[j] =
+                    D_003531C0.Unknown338[chan->voices[i]].balances[j] * layout[i].level >> 15;
+            }
+            if ((chan->rendermode & 0x40) &&
+                (unsigned int)(chan->azimuthOffsets[i] + layout[i].azimuth - 0x4001) < 0x7FFF) {
+                D_003531C0.Unknown338[chan->voices[i]].balances[0] *= -1;
+            }
+        }
+    }
+    SNDPLATFORM_setvol(key);
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_asyncresolvetimbre);
 #ifdef SKIP_ASM
@@ -99,51 +1209,554 @@ int SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER* patch, char* mem, int* start
 }
 #endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DD9C8);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii);
+#ifdef SKIP_ASM
+// 74.9%, see doc/problematic_functions.md
+// Starts a timbre's voices on a channel through its render path (SPU, IOP CPU or the mixer). Returns 0.
+int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patch, void* bank, int voice, int timemult, int pad2, int lowpasscutoff,
+                           int highpasscutoff)
+{
+    SoundChannel* chan = &D_00350FB8.chan[voice];
+    int i;
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DDDC8);
+    if (chan->rendermode & 8) {
+        SNDPLATFORM_setpitch(voice);
+        SNDPLATFORM_set3dpos(voice);
+        SNDPLATFORM_setfxlevel(voice, 0);
+        for (i = 0; i < chan->numchan; i++) {
+            D_003531C0.Unknown338[chan->voices[i]].Unknown0C = *patch->paudioramaddr;
+            if (i == 1) {
+                D_003531C0.Unknown338[chan->voices[1]].Unknown0C += (chan->frames << 4) / 28;
+            }
+            D_003531C0.UnknownAD8 += 0x800000;
+            D_003531C0.pvoicetable->Unknown010[chan->voices[i]].Unknown0 =
+                D_003531C0.Unknown338[chan->voices[i]].Unknown0C | D_003531C0.UnknownAD8;
+            D_003531C0.Unknown050[chan->voices[i]] = D_003531C0.Unknown338[chan->voices[i]].Unknown0C;
+            if (D_00350FB8.outputspdifmode == 2) {
+                D_003531C0.pvoicetable->Unknown010[chan->voices[i] + 24].Unknown0 =
+                    D_003531C0.Unknown338[chan->voices[i]].Unknown0C | D_003531C0.UnknownAD8;
+                D_003531C0.Unknown050[chan->voices[i] + 24] = D_003531C0.Unknown338[chan->voices[i]].Unknown0C;
+            }
+        }
+    } else if (chan->rendermode & 0x100) {
+        SNDPLATFORM_setpitch(voice);
+        SNDPLATFORM_set3dpos(voice);
+        SNDPLATFORM_setfxlevel(voice, 0);
+        for (i = 0; i < chan->numchan; i++) {
+            D_003531C0.Unknown338[chan->voices[i]].Unknown0C =
+                *patch->paudioramaddr + (patch->sampleoffset[i] - patch->sampleoffset[0]);
+            D_003531C0.UnknownAD8 += 0x800000;
+            D_003531C0.pvoicetable->Unknown190[chan->voices[i] - D_00350FB8.voicesspu].Unknown0 =
+                D_003531C0.Unknown338[chan->voices[i]].Unknown0C | D_003531C0.UnknownAD8;
+            D_003531C0.Unknown110[chan->voices[i] - D_00350FB8.voicesspu] = 0;
+        }
+    } else {
+        for (i = 0; i < chan->numchan; i++) {
+            MIX_playinit(chan->voices[i] - VOICES_BEFORE_MIXER, patch->samplerep, 1,
+                         (char*)bank + patch->sampleoffset[i], 0, chan->numchan, chan->frames, patch->sustainstart,
+                         patch->sustainend, i);
+        }
+        SNDPLATFORM_setpitch(chan->voices[0]);
+        SNDPLATFORM_set3dpos(chan->voices[0]);
+        SNDPLATFORM_setfxlevel(chan->voices[0], 0);
+        SNDPLATFORM_timemult(chan->voices[0], timemult);
+        SNDDRV_setcliplevel(chan->voices[0], pad2);
+        SNDPLATFORM_lowpass(chan->voices[0], lowpasscutoff);
+        SNDPLATFORM_highpass(chan->voices[0], highpasscutoff);
+        for (i = 0; i < chan->numchan; i++) {
+            MIX_play(chan->voices[i] - VOICES_BEFORE_MIXER);
+        }
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DDDE8);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_download);
+#ifdef SKIP_ASM
+// 72.5%, see doc/problematic_functions.md
+int SNDPLATFORM_download(int type, void* src, void* dst, int size)
+{
+    return SNDDRV_queuedownload(type, (int)src, (int)dst, size, 10);
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DDE08);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_downloadcomplete);
+#ifdef SKIP_ASM
+// 72.5%, see doc/problematic_functions.md
+int SNDPLATFORM_downloadcomplete(int id)
+{
+    return SNDDRV_waittransfer(id);
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DDEB8);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_getcurframe__Fi);
+#ifdef SKIP_ASM
+// 68.0%, see doc/problematic_functions.md
+// The frame a voice has reached: the rendermode picks which kind of voice it is (SPU, IOP CPU or main CPU).
+int SNDPLATFORM_getcurframe(int key)
+{
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    SNDDRVVOICE* rec = &D_003531C0.Unknown338[key];
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE088);
+    if (chan->rendermode & 0x8) {
+        return (unsigned int)((D_003531C0.Unknown050[key] - rec->Unknown0C) * 28) >> 4;
+    }
+    if (chan->rendermode & 0x100) {
+        return D_003531C0.Unknown110[key - D_00350FB8.voicesspu];
+    }
+    return MIX_getframe(key - VOICES_BEFORE_MIXER);
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE108);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_startnexttransfer);
+#ifdef SKIP_ASM
+// 90.3%, see doc/problematic_functions.md
+// Starts the next queued sound memory transfer: picks the entry with the highest priority, the lowest id among equals,
+// sends its data to the IOP and then a request for it.
+void SNDDRV_startnexttransfer(int inInterrupt)
+{
+    SNDDRVREQUEST request;
+    sceSifDmaData transfer;
+    SNDDRVTRANSFER* chosen;
+    int count = 0;
+    unsigned int best = 0xFFFFFFFF;
+    unsigned char priority = 0;
+    int i;
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE258);
+    for (i = 0; i < 28; i++) {
+        SNDDRVTRANSFER* entry = &D_003531C0.transfers[i];
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE368);
+        if (entry->id != 0) {
+            count++;
+            if (priority < entry->priority) {
+                D_003531C0.nexttransfer = i;
+                best = entry->id;
+                priority = entry->priority;
+            } else if (entry->priority == priority && entry->id < best) {
+                D_003531C0.nexttransfer = i;
+                best = entry->id;
+            }
+            if (count >= (signed char)D_003531C0.numtransfers) {
+                break;
+            }
+        }
+    }
+    chosen = &D_003531C0.transfers[(signed char)D_003531C0.nexttransfer];
+    transfer.size = chosen->size;
+    transfer.data = chosen->src;
+    transfer.addr = (unsigned int)D_003531C0.Unknown328[0].Unknown4;
+    transfer.mode = 0;
+    if (inInterrupt) {
+        iFlushCache(0);
+        while (isceSifDmaStat(D_00358C30) >= 0) {
+        }
+        D_00358C30 = isceSifSetDma(&transfer, 1);
+    } else {
+        FlushCache(0);
+        while (sceSifDmaStat(D_00358C30) >= 0) {
+        }
+        D_00358C30 = sceSifSetDma(&transfer, 1);
+    }
+    D_003531C0.transferactive = 1;
+    request.size = sizeof(SNDDRVREQUEST);
+    request.Unknown10 = 1;
+    request.id = chosen->id;
+    request.staging = D_003531C0.Unknown328[0].Unknown4;
+    request.dst = chosen->dst;
+    request.length = chosen->size;
+    if (inInterrupt) {
+        isceSifSendCmd(0, &request, sizeof(SNDDRVREQUEST), 0, 0, 0);
+    } else {
+        sceSifSendCmd(0, &request, sizeof(SNDDRVREQUEST), 0, 0, 0);
+    }
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE3B8);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_kicktransfers);
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE418);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_queuetransfer);
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_queuedownload);
+#ifdef SKIP_ASM
+// 80.9%, see doc/problematic_functions.md
+// Queues a transfer to sound memory in pieces of up to 4 KB. Before each piece it waits until at least 5 of the 28
+// queue slots are free. Returns the last piece's id, 0 for a size of 0.
+int SNDDRV_queuedownload(int type, int src, int dst, int size, int priority)
+{
+    int id = 0;
+    int chunk;
+
+    while (size > 0) {
+        chunk = 0x1000;
+        if (!(size > 0xFFF)) {
+            chunk = size;
+        }
+        while (28 - (signed char)D_003531C0.numtransfers < 5) {
+            SNDDRV_kicktransfers(0);
+        }
+        id = SNDDRV_queuetransfer(type, src, dst, chunk, priority);
+        src += chunk;
+        dst += chunk;
+        size -= chunk;
+    }
+    return id;
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_waittransfer);
+#ifdef SKIP_ASM
+// Returns 1 once the transfer is no longer queued.
+int SNDDRV_waittransfer(int id)
+{
+    int i;
+
+    if ((signed char)D_003531C0.numtransfers <= 0) {
+        return 1;
+    }
+    for (i = 0; i < 28; i++) {
+        if (D_003531C0.transfers[i].id == id) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_transferdone);
+#ifdef SKIP_ASM
+// 75.1%, see doc/problematic_functions.md
+// Frees the queue slot of a finished transfer and starts the next one.
+void SNDDRV_transferdone(int id)
+{
+    int i;
+
+    for (i = 0; i < 28; i++) {
+        if (D_003531C0.transfers[i].id == id) {
+            D_003531C0.transferactive = 0;
+            D_003531C0.numtransfers--;
+            D_003531C0.transfers[i].id = 0;
+            SNDDRV_kicktransfers(1);
+            return;
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sendblock);
+#ifdef SKIP_ASM
+// 90.6%, see doc/problematic_functions.md
+// Sends a block to the IOP once the last transfer is done.
+void SNDDRV_sendblock(void* data, void* addr, int size, int inInterrupt)
+{
+    sceSifDmaData transfer;
+
+    transfer.data = (unsigned int)data;
+    transfer.size = size;
+    transfer.addr = (unsigned int)addr;
+    transfer.mode = 0;
+    if (inInterrupt) {
+        iFlushCache(0);
+        while (isceSifDmaStat(D_00358C30) >= 0) {
+        }
+        D_00358C30 = isceSifSetDma(&transfer, 1);
+    } else {
+        FlushCache(0);
+        while (sceSifDmaStat(D_00358C30) >= 0) {
+        }
+        D_00358C30 = sceSifSetDma(&transfer, 1);
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", func_002DE4A8);
 #ifdef SKIP_ASM
-// 54.4%, see doc/problematic_functions.md
+// Returns the number of free transfer queue slots.
 int func_002DE4A8(void)
 {
-    return 28 - (signed char)D_003531C0.Unknown164;
+    return 28 - (signed char)D_003531C0.numtransfers;
 }
 #endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_dmatospr);
+#ifdef SKIP_ASM
+// 78.1%, see doc/problematic_functions.md
+// Copies count quadwords to the scratchpad; flag 0x10000 waits for the end.
+void SNDDRV_dmatospr(int a, int b, int count, int flags)
+{
+    int status;
+
+    do {
+        status = *(volatile int*)0x1000D400;
+    } while (status & 0x100);
+    *(volatile int*)0x1000D410 = a;
+    *(volatile int*)0x1000D480 = b;
+    *(volatile int*)0x1000D420 = count;
+    *(volatile int*)0x1000D400 = 0x100;
+    if (flags & 0x10000) {
+        do {
+            status = *(volatile int*)0x1000D400;
+        } while (status & 0x100);
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_dmafromspr);
+#ifdef SKIP_ASM
+// 78.1%, see doc/problematic_functions.md
+// Copies count quadwords from the scratchpad; flag 0x10000 waits for the end.
+void SNDDRV_dmafromspr(int a, int b, int count, int flags)
+{
+    int status;
+
+    do {
+        status = *(volatile int*)0x1000D000;
+    } while (status & 0x100);
+    *(volatile int*)0x1000D010 = b;
+    *(volatile int*)0x1000D080 = a;
+    *(volatile int*)0x1000D020 = count;
+    *(volatile int*)0x1000D000 = 0x100;
+    if (flags & 0x10000) {
+        do {
+            status = *(volatile int*)0x1000D000;
+        } while (status & 0x100);
+    }
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_clipsegment);
+#ifdef SKIP_ASM
+// Clips a start and count to the SPU memory limits.
+void SNDDRV_clipsegment(int* start, int* count)
+{
+    if (*start < D_003531C0.memlimitlow) {
+        int clipped = D_003531C0.memlimitlow - *start;
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE640);
+        *start = D_003531C0.memlimitlow;
+        *count -= clipped;
+    }
+    if (*start + *count > D_003531C0.memlimithigh) {
+        *count = D_003531C0.memlimithigh - *start;
+    }
+    if (*start + *count > D_003531C0.UnknownABE) {
+        *count = D_003531C0.UnknownABE - *start;
+    }
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE848);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_memalloc);
+#ifdef SKIP_ASM
+// 62.8%, see doc/problematic_functions.md
+// Allocates sound memory: size + 0x40 bytes of IOP heap for type 0x100; otherwise finds the first gap of the sorted
+// segment table, clipped to the limits, that holds the size in 64-byte units, inserts a segment there and returns its
+// address, or 0 when nothing fits.
+void* SNDPLATFORM_memalloc(int type, int size)
+{
+    int start;
+    int length;
+    int i = 0;
+    int j;
+    SNDDRVSEGMENT* segment;
+    SNDDRVSEGMENT* previous;
+
+    if (type == 0x100) {
+        return sceSifAllocIopHeap(size + 0x40);
+    }
+    if (D_003531C0.numsegments >= D_00350FB8.maxbanks) {
+        return 0;
+    }
+    size += 0x3F;
+    size >>= 6;
+    if (D_003531C0.numsegments == 0) {
+        start = D_003531C0.memlimitlow;
+        length = D_003531C0.memlimithigh - D_003531C0.memlimitlow;
+        SNDDRV_clipsegment(&start, &length);
+        if (length < size) {
+            return 0;
+        }
+    } else {
+        for (i = 0; i < D_003531C0.numsegments; i++) {
+            segment = &D_003531C0.psegments[i];
+            if (i == 0) {
+                start = D_003531C0.memlimitlow;
+            } else {
+                previous = &D_003531C0.psegments[i - 1];
+                start = previous->start + previous->size;
+            }
+            length = segment->start - start;
+            SNDDRV_clipsegment(&start, &length);
+            if (length >= size) {
+                for (j = D_003531C0.numsegments; i < j; j--) {
+                    D_003531C0.psegments[j] = D_003531C0.psegments[j - 1];
+                }
+                segment = &D_003531C0.psegments[i];
+                segment->start = start;
+                segment->size = size;
+                D_003531C0.numsegments++;
+                return (void*)(start << 6);
+            }
+        }
+        previous = &D_003531C0.psegments[i - 1];
+        start = previous->start + previous->size;
+        length = D_003531C0.memlimithigh - start;
+        SNDDRV_clipsegment(&start, &length);
+        if (length < size) {
+            return 0;
+        }
+    }
+    segment = &D_003531C0.psegments[i];
+    segment->start = start;
+    segment->size = size;
+    D_003531C0.numsegments++;
+    return (void*)(start << 6);
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_memfree);
+#ifdef SKIP_ASM
+// 94.8%, see doc/problematic_functions.md
+// Frees sound memory: IOP heap for type 0x100, else the SPU memory segment starting at the address. Returns 0, or -8
+// when no segment starts there.
+int SNDPLATFORM_memfree(int type, void* mem)
+{
+    unsigned int address;
+    int i;
+
+    if (type == 0x100) {
+        return sceSifFreeSysMemory(mem);
+    }
+    address = (unsigned int)mem >> 6;
+    for (i = 0; i < D_003531C0.numsegments; i++) {
+        SNDDRVSEGMENT* segment = &D_003531C0.psegments[i];
+
+        if (segment->start == address) {
+            D_003531C0.numsegments--;
+            for (; i < D_003531C0.numsegments; i++) {
+                D_003531C0.psegments[i] = D_003531C0.psegments[i + 1];
+            }
+            return 0;
+        }
+    }
+    return -8;
+}
+#endif
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_memlimits__Fii);
+#ifdef SKIP_ASM
+// Sets the SPU memory limits (64-byte units, so a size rounds up to 64): the lower one starts at 0x141 units (-1 picks
+// that), the upper one is at most 0x8000 (-1 picks that). Returns 0, or -8 if one is out of range.
+int SNDPLATFORM_memlimits(int low, int high)
+{
+    if (low == -1) {
+        D_003531C0.memlimitlow = 0x141;
+    } else {
+        low = (low + 0x3F) >> 6;
+        if (low < 0x141) {
+            return -8;
+        }
+        D_003531C0.memlimitlow = low;
+    }
+    if (high == -1) {
+        D_003531C0.memlimithigh = 0x8000;
+    } else {
+        high = (high + 0x3F) >> 6;
+        if (high > 0x8000) {
+            return -8;
+        }
+        D_003531C0.memlimithigh = high;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DE998);
+INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_memlargest);
+#ifdef SKIP_ASM
+// 81.5%, see doc/problematic_functions.md
+// Finds the largest free block of SPU memory: checks the gaps before, between and after the allocated segments, stores
+// the block's address in *out and returns its size in bytes.
+int SNDDRV_memlargest(int* out)
+{
+    int start;
+    int length;
+    int best = 0;
+    int i;
+    SNDDRVSEGMENT* segment;
+    SNDDRVSEGMENT* previous;
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DEB38);
+    if (D_003531C0.numsegments == 0) {
+        start = D_003531C0.memlimitlow;
+        length = D_003531C0.memlimithigh - D_003531C0.memlimitlow;
+        SNDDRV_clipsegment(&start, &length);
+        best = length;
+        *out = start;
+    } else {
+        for (i = 0; i < D_003531C0.numsegments; i++) {
+            segment = &D_003531C0.psegments[i];
+            if (i == 0) {
+                start = segment->start;
+                length = segment->start - 0x141;
+                SNDDRV_clipsegment(&start, &length);
+                if (best < length) {
+                    best = length;
+                    *out = start;
+                }
+            } else {
+                previous = &D_003531C0.psegments[i - 1];
+                start = previous->start + previous->size;
+                length = segment->start - start;
+                SNDDRV_clipsegment(&start, &length);
+                if (best < length) {
+                    best = length;
+                    *out = start;
+                }
+            }
+        }
+        previous = &D_003531C0.psegments[i - 1];
+        start = previous->start + previous->size;
+        length = D_003531C0.UnknownABE - start;
+        SNDDRV_clipsegment(&start, &length);
+        if (best < length) {
+            best = length;
+            *out = start;
+        }
+    }
+    *out <<= 6;
+    return best << 6;
+}
+#endif
 
-INCLUDE_ASM("snd/ps2/snddrv", func_002DEBF8);
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_filteradd);
+#ifdef SKIP_ASM
+// 84.6%, see doc/problematic_functions.md
+// Adds a custom filter to each of a channel's software mixer voices; -7 for other render kinds.
+int SNDPLATFORM_filteradd(int key, SNDFILTERDEF* filter)
+{
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    int i;
+
+    if (chan->rendermode & 4) {
+        for (i = 0; i < chan->numchan; i++) {
+            MIX_filteradd(chan->voices[i] - VOICES_BEFORE_MIXER, i, filter);
+        }
+        return 0;
+    }
+    return -7;
+}
+#endif
+
+INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_filterremove);
+#ifdef SKIP_ASM
+// 83.6%, see doc/problematic_functions.md
+// Removes a custom filter from each of a channel's software mixer voices. Returns 0.
+int SNDPLATFORM_filterremove(int key, int order)
+{
+    SoundChannel* chan = &D_00350FB8.chan[key];
+    int i;
+
+    if (chan->rendermode & 4) {
+        for (i = 0; i < chan->numchan; i++) {
+            MIX_filterremove(chan->voices[i] - VOICES_BEFORE_MIXER, order);
+        }
+    }
+    return 0;
+}
+#endif

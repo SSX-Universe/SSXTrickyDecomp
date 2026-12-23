@@ -45,7 +45,9 @@ struct SNDFXBUS {
     /* 0x4 */ signed char Unknown04; // three levels
     /* 0x5 */ signed char Unknown05;
     /* 0x6 */ signed char Unknown06;
-    /* 0x7 */ char Unknown07[9];
+    /* 0x7 */ char Unknown07;
+    /* 0x8 */ int Unknown08; // the settings of effect type 1, or the reverb delay
+    /* 0xC */ int Unknown0C; // the reverb feedback
 };
 
 struct SoundChannel {
@@ -105,34 +107,85 @@ struct SoundChannel {
     /* 0x86 */ unsigned short finalpitch; // detunepitch * progpitch >> 12
 };
 
+// The settings block (SSX 3's SNDSYSOPTS.set); SoundGlobals' members from 0x20 name its fields.
+struct SNDSYSSET {
+    /* 0x00 */ char Unknown00[4];
+    /* 0x04 */ unsigned short maxbanks;
+    /* 0x06 */ unsigned short outputrate;
+    /* 0x08 */ unsigned short outputrateiopcpu;
+    /* 0x0A */ unsigned char voicesmaincpu;
+    /* 0x0B */ unsigned char voicesiopcpu;
+    /* 0x0C */ unsigned char voicesspu;
+    /* 0x0D */ char Unknown0D[8];
+    /* 0x15 */ unsigned char resamplequality;
+    /* 0x16 */ unsigned char iopcpuresamplequality;
+    /* 0x17 */ char Unknown17[3];
+    /* 0x1A */ unsigned char maxstreams;
+    /* 0x1B */ unsigned char outputchannels;
+    /* 0x1C */ unsigned char outputlfe;
+    /* 0x1D */ unsigned char outputspdifmode;
+    /* 0x1E */ unsigned char dtsquality;
+    /* 0x1F */ char Unknown1F[0x34 - 0x1F];
+    /* 0x34 */ unsigned int fastramaddr;
+    /* 0x38 */ int fastramsize;
+    /* 0x3C */ char Unknown3C[0xD0 - 0x3C];
+};
+
 struct SoundGlobals {
-    /* 0x000 */ char Unknown00[0x24];
+    // The output capabilities (SSX 3's SNDSYSCAP).
+    /* 0x000 */ unsigned short outputratemin;
+    /* 0x002 */ unsigned short outputratemax;
+    /* 0x004 */ unsigned char outputchannelsmin;
+    /* 0x005 */ unsigned char outputchannelsmax;
+    /* 0x006 */ unsigned char voicesmaincpumax;
+    /* 0x007 */ unsigned char voicesiopcpumax;
+    /* 0x008 */ unsigned char voicesspumax;
+    /* 0x009 */ char Unknown09[3];
+    /* 0x00C */ unsigned char Unknown0C;
+    /* 0x00D */ char Unknown0D[6];
+    /* 0x013 */ unsigned char capnumrendermodes;
+    /* 0x014 */ unsigned short caprendermode[6];
+    // The settings, up to 0xF0: a SNDSYSSET as a whole.
+    /* 0x020 */ char Unknown20[4];
     /* 0x024 */ unsigned short maxbanks;
     /* 0x026 */ unsigned short outputrate;
-    /* 0x028 */ char Unknown28[3];
+    /* 0x028 */ unsigned short outputrateiopcpu;
+    /* 0x02A */ unsigned char voicesmaincpu;
     /* 0x02B */ unsigned char voicesiopcpu;
     /* 0x02C */ unsigned char voicesspu;
-    /* 0x02D */ char Unknown2D[0x37 - 0x2D];
-    /* 0x037 */ unsigned char Unknown37; // picks which of a bus's levels SNDI_calcfxlevel uses
+    /* 0x02D */ char Unknown2D[0x32 - 0x2D];
+    /* 0x032 */ unsigned char Unknown32;
+    /* 0x033 */ unsigned char loadiopmodules;
+    /* 0x034 */ unsigned char Unknown34;
+    /* 0x035 */ unsigned char resamplequality;
+    /* 0x036 */ unsigned char iopcpuresamplequality;
+    /* 0x037 */ unsigned char Unknown37; // the mixer's effect send goes to the IOP; picks which of a bus's levels SNDI_calcfxlevel uses
     /* 0x038 */ char Unknown38[2];
     /* 0x03A */ unsigned char maxstreams;
     /* 0x03B */ unsigned char outputchannels;
-    /* 0x03C */ char Unknown3C[3];
+    /* 0x03C */ unsigned char outputlfe;
+    /* 0x03D */ unsigned char outputspdifmode;
+    /* 0x03E */ unsigned char dtsquality;
     /* 0x03F */ unsigned char numrendermodes;
     /* 0x040 */ unsigned short rendermode[6];
-    /* 0x04C */ char Unknown4C[0x60 - 0x4C];
+    /* 0x04C */ char Unknown4C[0x54 - 0x4C];
+    /* 0x054 */ unsigned int fastramaddr;
+    /* 0x058 */ int fastramsize;
+    /* 0x05C */ char* iopmodulepath;
     /* 0x060 */ unsigned short virtualspkrcfg3d[6][6]; // speaker azimuths, by output channel count - 1
-    /* 0x0A8 */ char UnknownA8[0x1D8 - 0xA8];
+    /* 0x0A8 */ char UnknownA8[0x108 - 0xA8];
+    /* 0x108 */ SNDSYSSET prevset; // the settings before the last change
     /* 0x1D8 */ signed char installed;
     /* 0x1D9 */ signed char mastervol;
-    /* 0x1DA */ char Unknown1DA[2];
+    /* 0x1DA */ char Unknown1DA;
+    /* 0x1DB */ volatile unsigned char incritical; // shared with the sound thread
     /* 0x1DC */ signed char numserverclients100hz;
     /* 0x1DD */ signed char numserverclients;
     /* 0x1DE */ char Unknown1DE;
     /* 0x1DF */ unsigned char Unknown1DF; // the CPU byte the mixer's decoders and resampler get
     /* 0x1E0 */ short voicestotal;
     /* 0x1E2 */ char Unknown1E2[2];
-    /* 0x1E4 */ unsigned int audiotick; // counts the 100 Hz server's runs
+    /* 0x1E4 */ volatile unsigned int audiotick; // counts the 100 Hz server's runs; shared with the sound thread
     /* 0x1E8 */ char Unknown1E8[4];
     /* 0x1EC */ void (*serverclient100hz[6])(void);
     /* 0x204 */ void (*serverclient[6])(void);
@@ -142,6 +195,9 @@ struct SoundGlobals {
     /* 0x248 */ SNDFXBUS fxbus[1];
     /* 0x258 */ SNDMEMSTATE* mm;
     /* 0x25C */ unsigned short srcchancfg3d[6][6]; // azimuths of a sound's channels, by channel count - 1
+    /* 0x2A4 */ void (*profileenter)(void); // the sound thread calls these around each frame, when set
+    /* 0x2A8 */ void (*profileleave)(void);
+    /* 0x2AC */ volatile unsigned int servertick; // shared with the sound thread
 };
 
 // One timbre of a patch, as SNDI_parsetimbre unpacks its tags.
@@ -330,6 +386,8 @@ float SNDI_cos(float angle);
 int SNDPLATFORM_stop(int key);
 int SNDPLATFORM_setpitch(int key);
 int SNDPLATFORM_setfxlevel(int voice, int bus);
+int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patch, void* bank, int voice, int timemult, int pad2, int lowpasscutoff,
+                           int highpasscutoff);
 
 extern "C" {
 int func_002D24A8(void);
@@ -347,8 +405,6 @@ int SNDPKTPLAY_destroy(int chan);
 int func_002D65F0(int level);
 void func_002D6618(void);
 void func_002D68A8(int azimuth, short* volumes);
-int func_002DD9C8(SNDIPATCHHEADER* patch, void* bank, int voice, int timemult, int pad2, int lowpasscutoff,
-                  int highpasscutoff);
 int SNDPKTPLAY_framesoutstanding(int index);
 int SNDPKTPLAY_hardwareframesoutstanding(int index);
 int SNDPLATFORM_asyncresolvetimbre(SNDIPATCHHEADER* patch, char* mem, int* start);
