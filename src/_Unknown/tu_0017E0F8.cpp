@@ -460,7 +460,7 @@ void cAIUnknown730::func_00182068()
     gWorldTriggerManager->Reset();
     D_00343050->func_002116D8();
     if (Unknown40 && Unknown40->Loaded) {
-        reinterpret_cast<cScreenOverlay*>(Unknown38)->func_001A7878(D_0032E5EC);
+        Unknown38->func_001A7878(D_0032E5EC);
         Unknown38->func_001A7848(9, -1);
         Unknown38->func_001A7BE0()->func_001EF990(1);
     }
@@ -651,7 +651,7 @@ void cAIUnknown730::func_00181638()
                 }
             } else {
                 D_00337E08.setActivePad(pad);
-                reinterpret_cast<cScreenOverlay*>(Unknown38)->func_001A7878(pad);
+                Unknown38->func_001A7878(pad);
                 if (D_00337E08.MenuDepth) {
                     D_00337E08.activate(1);
                 } else {

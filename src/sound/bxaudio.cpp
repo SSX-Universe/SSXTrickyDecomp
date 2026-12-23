@@ -862,7 +862,7 @@ void cBXAudio::func_00211098()
     }
     func_00210C38();
     func_00224CF8(track);
-    func_00187F58(&D_00337C58->Unknown730->DebugMenu->Unknown1968);
+    D_00337C58->Unknown730->DebugMenu->SoundMenu.func_00187F58();
 
     char path[0x80];
     Unknown38DC = 0;

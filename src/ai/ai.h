@@ -844,7 +844,6 @@ public:
     void func_00181638();
     bool func_0017F078();
     bool func_0017F0F8();
-    int func_0017F1F0(int index);
     void func_0017F168(int value);
     void func_0017F1A0(int value);
     bool func_0017F190();

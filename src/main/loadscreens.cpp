@@ -157,7 +157,7 @@ void cStartScreen::func_00183660()
     cUnknown195FF0* box = &Text;
     box->func_00196070(112.0f, 230.4f, 416.0f, reinterpret_cast<tFE3DFont*>(&Picture)->MaxCharHeight * 4.0f);
     box->func_00195FF0();
-    box->func_00196088(func_002C5160(0x15E));
+    box->func_00196088(appText(0x15E));
     box->func_001961E8(box->Unknown14 + 4.0f);
     box->Unknown20 = 1;
     box->Unknown24 = 0;
@@ -175,46 +175,46 @@ float cStartScreen::func_00183788(int count, int buttons)
 
     if (count == 3) {
         if (buttons & 1) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x155), 0, 1.0f);
+            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x155), 0, 1.0f);
         } else {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0xC9A), 0, 1.0f);
+            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9A), 0, 1.0f);
         }
-        width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x1BA), 0, 1.0f);
+        width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x1BA), 0, 1.0f);
         if (buttons & 0x10) {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x154), 0, 1.0f);
+            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x154), 0, 1.0f);
         } else if (buttons & 8) {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0xC9B), 0, 1.0f);
+            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9B), 0, 1.0f);
         } else {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x162), 0, 1.0f);
+            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x162), 0, 1.0f);
         }
     } else if (count == 2) {
         if (buttons & 1) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x155), 0, 1.0f);
+            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x155), 0, 1.0f);
         } else {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0xC9A), 0, 1.0f);
+            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9A), 0, 1.0f);
         }
         if (buttons & 4) {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x1BA), 0, 1.0f);
+            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x1BA), 0, 1.0f);
         } else if (buttons & 0x10) {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x154), 0, 1.0f);
+            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x154), 0, 1.0f);
         } else if (buttons & 8) {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0xC9B), 0, 1.0f);
+            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9B), 0, 1.0f);
         } else {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x162), 0, 1.0f);
+            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x162), 0, 1.0f);
         }
     } else if (count == 1) {
         if (buttons & 2) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0xC9A), 0, 1.0f);
+            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9A), 0, 1.0f);
         } else if (buttons & 1) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x155), 0, 1.0f);
+            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x155), 0, 1.0f);
         } else if (buttons & 8) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0xC9B), 0, 1.0f);
+            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0xC9B), 0, 1.0f);
         } else if (buttons & 0x10) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x154), 0, 1.0f);
+            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x154), 0, 1.0f);
         } else if (buttons & 4) {
-            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x1BA), 0, 1.0f);
+            width = func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x1BA), 0, 1.0f);
         } else {
-            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), func_002C5160(0x162), 0, 1.0f);
+            width += func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), appText(0x162), 0, 1.0f);
         }
     }
     width += count * 35.0f;
@@ -279,9 +279,9 @@ void cStartScreen::func_00183C20(int buttons, int centred)
     }
     if (count == 3) {
         if (buttons & 1) {
-            width += func_00183AE8(x, 340.0f, 1, func_002C5160(0x155));
+            width += func_00183AE8(x, 340.0f, 1, appText(0x155));
         } else {
-            width += func_00183AE8(x, 340.0f, 2, func_002C5160(0xC9A));
+            width += func_00183AE8(x, 340.0f, 2, appText(0xC9A));
         }
         if (centred) {
             x += width;
@@ -289,9 +289,9 @@ void cStartScreen::func_00183C20(int buttons, int centred)
             y += 30.0f;
         }
         if (buttons & 4) {
-            width += func_00183AE8(x, y, 4, func_002C5160(0x1BA));
+            width += func_00183AE8(x, y, 4, appText(0x1BA));
         } else {
-            width += func_00183AE8(x, y, 0x20, func_002C5160(0x1BA));
+            width += func_00183AE8(x, y, 0x20, appText(0x1BA));
         }
         if (centred) {
             x += width;
@@ -299,17 +299,17 @@ void cStartScreen::func_00183C20(int buttons, int centred)
             y += 30.0f;
         }
         if (buttons & 0x10) {
-            func_00183AE8(x, y, 0x10, func_002C5160(0x154));
+            func_00183AE8(x, y, 0x10, appText(0x154));
         } else if (buttons & 8) {
-            func_00183AE8(x, y, 8, func_002C5160(0xC9B));
+            func_00183AE8(x, y, 8, appText(0xC9B));
         } else {
-            func_00183AE8(x, y, 0x40, func_002C5160(0x162));
+            func_00183AE8(x, y, 0x40, appText(0x162));
         }
     } else if (count == 2) {
         if (buttons & 1) {
-            width += func_00183AE8(x, 340.0f, 1, func_002C5160(0x155));
+            width += func_00183AE8(x, 340.0f, 1, appText(0x155));
         } else {
-            width += func_00183AE8(x, 340.0f, 1, func_002C5160(0xC9A));
+            width += func_00183AE8(x, 340.0f, 1, appText(0xC9A));
         }
         if (centred) {
             x += width;
@@ -317,30 +317,30 @@ void cStartScreen::func_00183C20(int buttons, int centred)
             y += 30.0f;
         }
         if (buttons & 4) {
-            func_00183AE8(x, y, 4, func_002C5160(0x1BA));
+            func_00183AE8(x, y, 4, appText(0x1BA));
         } else if (buttons & 0x20) {
-            func_00183AE8(x, y, 0x20, func_002C5160(0x1BA));
+            func_00183AE8(x, y, 0x20, appText(0x1BA));
         } else if (buttons & 0x10) {
-            func_00183AE8(x, y, 0x10, func_002C5160(0x154));
+            func_00183AE8(x, y, 0x10, appText(0x154));
         } else if (buttons & 8) {
-            func_00183AE8(x, y, 8, func_002C5160(0xC9B));
+            func_00183AE8(x, y, 8, appText(0xC9B));
         } else {
-            func_00183AE8(x, y, 0x40, func_002C5160(0x162));
+            func_00183AE8(x, y, 0x40, appText(0x162));
         }
     } else if (count == 1) {
         if (buttons & 1) {
-            func_00183AE8(x, 340.0f, 1, func_002C5160(0x155));
+            func_00183AE8(x, 340.0f, 1, appText(0x155));
         }
         if (buttons & 2) {
-            func_00183AE8(x, 340.0f, 2, func_002C5160(0xC9A));
+            func_00183AE8(x, 340.0f, 2, appText(0xC9A));
         } else if (buttons & 8) {
-            func_00183AE8(x, 340.0f, 8, func_002C5160(0xC9B));
+            func_00183AE8(x, 340.0f, 8, appText(0xC9B));
         } else if (buttons & 0x10) {
-            func_00183AE8(x, 340.0f, 0x10, func_002C5160(0x154));
+            func_00183AE8(x, 340.0f, 0x10, appText(0x154));
         } else if (buttons & 4) {
-            func_00183AE8(x, 340.0f, 4, func_002C5160(0x1BA));
+            func_00183AE8(x, 340.0f, 4, appText(0x1BA));
         } else {
-            func_00183AE8(x, 340.0f, 0x40, func_002C5160(0x162));
+            func_00183AE8(x, 340.0f, 0x40, appText(0x162));
         }
     }
 }
@@ -351,7 +351,7 @@ INCLUDE_ASM("main/loadscreens", func_001842A8__12cStartScreeni);
 // 97.1%, see doc/problematic_functions.md
 const unsigned short* cStartScreen::func_001842A8(int id)
 {
-    unsigned short* text = const_cast<unsigned short*>(func_002C5160(id));
+    unsigned short* text = const_cast<unsigned short*>(appText(id));
     if (*text == '"') {
         text++;
     }

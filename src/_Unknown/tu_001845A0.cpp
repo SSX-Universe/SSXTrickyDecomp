@@ -462,11 +462,11 @@ void cStartScreenSingle::unknownSlot7()
         break;
     case 16:
         if (Unknown04->IsDamaged()) {
-            func_0017CE70(text, "%s\\%s", func_002C5160(0x166), func_002C5160(0xDE3));
+            func_0017CE70(text, "%s\\%s", appText(0x166), appText(0xDE3));
         } else if (!Unknown04->IsAvailable()) {
-            func_0017CE70(text, "%s\\%s", func_002C5160(0x166), func_002C5160(0x19A));
+            func_0017CE70(text, "%s\\%s", appText(0x166), appText(0x19A));
         } else {
-            func_0017CC80(text, func_002C5160(0x166));
+            func_0017CC80(text, appText(0x166));
         }
         func_00183538(text, 0x22, 0);
         break;
@@ -502,7 +502,7 @@ void cStartScreenSingle::unknownSlot7()
     case 20:
         box->Unknown20 = 1;
         box->Unknown24 = 0;
-        func_0017CE70(text, "%s\\%s", func_002C5160(0x181), func_001842A8(0x184));
+        func_0017CE70(text, "%s\\%s", appText(0x181), func_001842A8(0x184));
         func_00183538(text, 5, 1);
         break;
     case 21:
