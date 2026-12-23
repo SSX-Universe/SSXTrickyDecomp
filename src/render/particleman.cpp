@@ -1,5 +1,8 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
+#ifdef SKIP_ASM
 #include "object/railmannode.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"

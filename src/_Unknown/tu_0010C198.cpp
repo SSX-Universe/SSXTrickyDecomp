@@ -658,8 +658,26 @@ bool cWipeOutMotion::func_0010FD58()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", writeToReplayFrame__14cWipeOutMotionP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cWipeOutMotion::writeToReplayFrame(cBxReplayFrame* frame)
+{
+    cWipeoutMotionState& state = *this;
+    state.StateMarker = 0xDEADBF24;
+    state.StateSize = sizeof(cWipeoutMotionState);
+    frame->write(reinterpret_cast<const char*>(&state), sizeof(cWipeoutMotionState));
+    Unknown70.writeToReplayFrame(frame);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", readFromReplayFrame__14cWipeOutMotionP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cWipeOutMotion::readFromReplayFrame(cBxReplayFrame* frame)
+{
+    cWipeoutMotionState& state = *this;
+    frame->read(reinterpret_cast<char*>(&state), sizeof(cWipeoutMotionState));
+    Unknown70.readFromReplayFrame(frame);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", gainFocus__21cWipeOutRecoverMotioni);
 #ifdef SKIP_ASM
@@ -735,8 +753,20 @@ void cWipeOutRecoverMotion::readFromReplayFrame(cBxReplayFrame* frame)
 INCLUDE_ASM("_Unknown/tu_0010C198", _GLOBAL_$I$gainFocus__14cWipeOutMotioni);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110830__10cRigidBodyRC8t4Vector);
+#ifdef SKIP_ASM
+void cRigidBody::func_00110830(const t4Vector& offset)
+{
+    func_001108D0(Pose.P, offset);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110838__15cBroadPhasePairP14cBroadPhaseBox);
+#ifdef SKIP_ASM
+int cBroadPhasePair::func_00110838(cBroadPhaseBox* box)
+{
+    return Boxes[1] == box;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_00110848);
 
@@ -751,3 +781,8 @@ INCLUDE_ASM("_Unknown/tu_0010C198", func_001108A0);
 INCLUDE_ASM("_Unknown/tu_0010C198", func_001108D0__FR8t4VectorRC8t4Vector);
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_001108D8__FR8t4VectorRC8t4Vector);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+unsigned int D_0031D310 = 0xFC3; // the spheres to test while he gets up
+int D_0031D314 = 0x273C3;        // the spheres to test while he lies

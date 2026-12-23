@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "gamedelete.h"
+#include "gamevecdelete.h"
 #endif
 #include "eeasm.h"
 #include "render/ps2graphicsman.h"

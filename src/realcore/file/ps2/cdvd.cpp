@@ -1,7 +1,8 @@
 #include "common.h"
 
-#ifdef SKIP_ASM
 #include "cdvd_internal.h"
+
+#ifdef SKIP_ASM
 #include "eekernel.h"
 #include "string.h"
 
@@ -555,3 +556,11 @@ char* CDVD_findentry(const char* name)
     return 0;
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+tCdState D_00349D50 = { 0 };
+int D_00349D98[10] = { 0 }; // nothing refers to these; the gap before the 64-byte aligned sector buffer
+char D_00349DC0[0x800] = { 0 };  // the sector buffer
+char D_0034A5C0[0x800] = { 0 };  // the callback thread's stack
+char D_0034ADC0[0x4000] = { 0 }; // the reader thread's stack

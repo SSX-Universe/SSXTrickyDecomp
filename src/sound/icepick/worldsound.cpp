@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 #include "filesys.h"
 #include "filesys_internal.h"
 #include "realmem.h"
@@ -326,37 +329,5 @@ float func_0022B2C0(const t3Vector& a, const t3Vector& b)
 #endif
 
 INCLUDE_ASM("sound/icepick/worldsound", func_0022B2F0__FPv);
-#ifdef SKIP_ASM
-// Gives a block back to the game's pool when it lies inside it, otherwise to REAL (a copy of operator delete).
-void func_0022B2F0(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif
 
 INCLUDE_ASM("sound/icepick/worldsound", func_0022B330__FPv);
-#ifdef SKIP_ASM
-// Another copy of it (operator delete[]).
-void func_0022B330(void* block)
-{
-    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
-    int inPool = 0;
-    if (offset > 0) {
-        inPool = offset < D_00345E48.Size;
-    }
-    if (inPool) {
-        func_0023D420(&D_00345E48, block);
-    } else {
-        REAL__MEM_free(block);
-    }
-}
-#endif

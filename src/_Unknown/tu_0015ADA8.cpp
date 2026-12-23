@@ -1,6 +1,6 @@
 #include "common.h"
-#ifdef SKIP_ASM
 #include "_Unknown/tu_0015ADA8.h"
+#ifdef SKIP_ASM
 #include "ai/ai.h"
 #include "ai/boardersequence.h"
 #include "bx/bxutil.h"
@@ -2212,3 +2212,7 @@ void cAIUnknown46C0::func_0015F050()
     Layers[1].func_0015A600(10);
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+#include "_Unknown/tu_0015ADA8_data.inc"

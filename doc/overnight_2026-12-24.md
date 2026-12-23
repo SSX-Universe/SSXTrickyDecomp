@@ -30,6 +30,11 @@
 7. **Colour initialisers in units with no public symbol** (tu_001790B8, tu_0010AFE8, tu_00196BE8, tu_001D9BA8, ...)
    can't pair: GCC names them after the file plus a random suffix. A tool rule that pairs `_GLOBAL_$I$` by unit would
    bring in about 5-10 compiler-written initialisers. Want that rule?
+8. **Static data goes at the end of each file**, not above the first INCLUDE_ASM as SSX 3 does. GCC names a file's
+   static initialiser after the first global it defines, so data at the top renamed 14 initialisers. This is a
+   difference from SSX 3's convention; tell me if you'd rather match SSX 3 and rename instead.
+9. **.sdata can't move into C++ yet.** The matching build uses `-G0`, so small variables land in .data. Moving them
+   needs `-G8` per unit (or a `section(".sdata")` attribute). Which do you want?
 
 ## Split review
 
@@ -57,3 +62,12 @@ The review found no boundary evidence inside the four biggest units (overlayman,
 `libs/pathxSND.c` string most likely comes from a file included into musicsys, not from a separate object; the reason
 is in doc/name_sources.md. `__tf9cMusicSys` matches after the musicsys merge. Not applied yet: `tu_00222F88`
 (0x222F88-0x222FE8) is probably the start of sound/musicsys.
+
+## Data
+
+The data worker ported SSX 3's pad_owned_data and tools/undefined_data.py, and defined the .data of 44 units in C++:
+the Data bar goes from 38.9% to 52.6% (+89,088 bytes). It is being merged with split pass 8. Skipped:
+- pieces that cut through an object (render/font, tu_0016B9A0, tu_00168720, tu_0016E8F0);
+- types with constructors (fogman, bxutil, camcontrol);
+- bytes of unknown type (smemman, srandom, inittmr, smixer);
+- all .sdata.

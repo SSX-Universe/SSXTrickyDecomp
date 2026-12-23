@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "gamedelete.h"
+#include "gamevecdelete.h"
 #endif
 #ifdef SKIP_ASM
 #include "bx/bxobjnode.h"

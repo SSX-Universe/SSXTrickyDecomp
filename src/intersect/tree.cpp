@@ -1,4 +1,7 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "gamevecdelete.h"
+#endif
 
 #ifdef SKIP_ASM
 #pragma implementation "tree.h"

@@ -17,7 +17,6 @@
 
 void func_0014EED0(void* record, float x, float y, int arg, float scaleX, float scaleY);
 char* func_0017CCF8(char* dest, const unsigned short* src); // narrows a string
-
 extern int D_0033F010; // counts the frames of the selected item's blinking, 0 to 40
 
 // What an item shows (descriptive names; Type is an enum because its store doesn't alias the editor's int fields).
@@ -673,3 +672,7 @@ void cUnknown337FE8::func_001D5098(float a, float r, float g, float b)
     Colour.B = b;
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+int D_0033F010 = 0; // counts the frames of the selected item's blinking, 0 to 40

@@ -682,6 +682,33 @@ def fix_vu_acc_registers():
             path.write_text("\n".join(fixed), encoding="utf-8")
 
 
+def pad_owned_data():
+    """The retail objects' .data, .sdata and .rodata sections are padded to 8 bytes (every unit's piece starts on an
+    8-byte boundary). The linker script packs input sections at 4, so a unit that defines its own data in C++
+    gets the padding back here (SSX 3's pad_owned_data). A unit whose next yaml entry starts off an 8-byte boundary
+    gets none."""
+    path = ROOT / LD_PATH
+    entries = []        # (start, line) of every yaml entry, both forms
+    for line in (ROOT / YAML_FILE).read_text(encoding="utf-8").split("\n"):
+        m = re.match(r"\s*- (?:\[|\{.*?start: *)(0x[0-9A-Fa-f]+)", line)
+        if m:
+            entries.append((int(m.group(1), 16), line))
+    owned = set()       # (unit, section) of every `[0x..., .data|.sdata|.rodata, <unit>]` entry to pad
+    for i, (start, line) in enumerate(entries):
+        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.(?:data|sdata|rodata)), ([^\]]+)\]", line)
+        if m and i + 1 < len(entries) and entries[i + 1][0] % 8 == 0:
+            owned.add((m.group(2).strip(), m.group(1)))
+    lines = path.read_text(encoding="utf-8").split("\n")
+    out = []
+    for line in lines:
+        out.append(line)
+        m = re.match(r"(\s*)\S*?src/(\S+)\.(?:c|cpp)\.o\((\.data|\.sdata|\.rodata)\);", line)
+        if m and (m.group(2), m.group(3)) in owned:
+            out.append(m.group(1) + ". = ALIGN(., 8);")
+    if out != lines:
+        path.write_text("\n".join(out), encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Configure the project")
     parser.add_argument(
@@ -724,6 +751,7 @@ def main():
 
     split.main([YAML_FILE], modes="all", verbose=False)
     fix_vu_acc_registers()
+    pad_owned_data()
 
     linker_entries = split.linker_writer.entries
 

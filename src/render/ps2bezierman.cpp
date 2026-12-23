@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "gamedelete.h"
+#include "gamevecdelete.h"
 #endif
 #include "render/ps2bezierman.h"
 #include "realmem.h"

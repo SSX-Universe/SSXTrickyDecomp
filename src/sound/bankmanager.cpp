@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "gamedelete.h"
+#include "gamevecdelete.h"
 #endif
 #include "filesys_internal.h"
 #include "memclass.h"

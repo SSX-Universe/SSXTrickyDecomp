@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "gamedelete.h"
+#include "gamevecdelete.h"
 #endif
 #include "realmem.h"
 #include "filesys_internal.h"
@@ -249,3 +249,10 @@ INCLUDE_ASM("sound/asyncsys", _$_11cCircBuffer);
 INCLUDE_ASM("sound/asyncsys", func_00209B98);
 
 INCLUDE_ASM("sound/asyncsys", func_00209BD8);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+class cAsyncSys;
+class cBankManager;
+cAsyncSys* D_00342C40 = 0;
+cBankManager* D_00342C44 = 0;

@@ -1,6 +1,12 @@
 #include "common.h"
+
+// A texture file and the flags it is loaded with.
+struct tUnknown33F3B8 {
+    const char* Path;
+    int Flags;
+};
 #ifdef SKIP_ASM
-#include "gamedelete.h"
+#include "gamevecdelete.h"
 #endif
 #ifdef SKIP_ASM
 #include "_Unknown/tu_001F8C98.h"
@@ -11,11 +17,6 @@
 #include "realstream.h"
 #include "render/ps2graphicsman.h"
 
-// A texture file and the flags it is loaded with.
-struct tUnknown33F3B8 {
-    const char* Path;
-    int Flags;
-};
 // A picture and the name of its shape.
 struct tUnknown340A20 {
     int Index;
@@ -715,3 +716,7 @@ void cUnknown1F8C98::func_001F9F38()
 INCLUDE_ASM("_Unknown/tu_001F8C98", _GLOBAL_$I$func_001F8C98__14cUnknown1F8C98Pv);
 
 INCLUDE_ASM("_Unknown/tu_001F8C98", func_001FA0C8);
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+#include "_Unknown/tu_001F8C98_data.inc"

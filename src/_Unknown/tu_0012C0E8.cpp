@@ -1,60 +1,293 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#include "ai/boardspray.h"
+#include "math/eamath.h"
+#include "bx/appman.h"
+#include "render/ps2graphicsman.h"
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C0E8);
+// Descriptive name: the larger of the two.
+static inline float maxFloat(float a, float b) { return a < b ? b : a; }
+// Descriptive name: the smaller of the two.
+static inline float minFloat(float a, float b) { return b < a ? b : a; }
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C178);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0PartA320);
+#ifdef SKIP_ASM
+cAIUnknown3E0PartA320::cAIUnknown3E0PartA320()
+{
+    func_0012C178();
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C178__21cAIUnknown3E0PartA320);
+#ifdef SKIP_ASM
+void cAIUnknown3E0PartA320::func_0012C178()
+{
+    Unknown0018 = 0;
+    Unknown001C = 0;
+    Unknown0010 = 0;
+    Unknown0014 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C190);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C4D0);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C7E0);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012C7E0__21cAIUnknown3E0PartA320P8cBoarderRC8t4VectorT2T2);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012CCC8);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D108);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D108__21cAIUnknown3E0PartA320P8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D6C0);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D890);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012D890__21cAIUnknown3E0PartA320);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0Part99B0);
+#ifdef SKIP_ASM
+cAIUnknown3E0Part99B0::cAIUnknown3E0Part99B0()
+{
+    func_0012DFD0();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012DFD0__21cAIUnknown3E0Part99B0);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part99B0::func_0012DFD0()
+{
+    Unknown0970.func_0012C178();
+    Unknown0960 = 0;
+    Unknown0964 = 0;
+    Unknown096C = 0;
+    Unknown0968 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E008__21cAIUnknown3E0Part99B0P8cBoarderRC8t4VectorT2T2);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part99B0::func_0012E008(cBoarder* boarder, const t4Vector& position, const t4Vector& a,
+                                         const t4Vector& b)
+{
+    Unknown0970.func_0012C7E0(boarder, position, a, b);
+    if (boarder->Unknown2E0 != tUnknown2E0_2) {
+        if (Unknown0968 < 0.7f) {
+            func_0012E330(boarder->Unknown5AE0->Unknown470, position, b, a, 0.1f);
+        }
+        Unknown096C = minFloat(Unknown096C + 0.5f, 2.0f);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E0E8__21cAIUnknown3E0Part99B0P8cBoarderf);
 
-INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E330);
+INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E330__21cAIUnknown3E0Part99B0RC20tBoarderRenderVectorRC8t4VectorT2T2f);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E6E8__21cAIUnknown3E0Part99B0P8cBoarder);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part99B0::func_0012E6E8(cBoarder* boarder)
+{
+    Unknown0970.func_0012D108(boarder);
+    float speed = ~boarder->Unknown150; // the rider's speed; named: the match needs it
+    if (boarder->Unknown2E0 != tUnknown2E0_2 && fabsf(boarder->Unknown1FC.X) > 0.7f &&
+        boarder->Unknown424 == MS_Ground && speed > 277.77777f) {
+        Unknown096C = minFloat(Unknown096C + 0.05f, 1.0f);
+    }
+    if (Unknown096C > 0.0f) {
+        float amount = Unknown096C * 0.1f; // how much is thrown up
+        if (Unknown0968 < amount + 0.5f) {
+            func_0012E330(boarder->Unknown5AE0->Unknown470, boarder->Unknown2D0, boarder->Unknown2A0,
+                          boarder->Unknown150, amount * 0.5f);
+        }
+        Unknown096C -= 1.0f / 60.0f;
+    }
+    Unknown0968 *= 0.6666666f;
+    for (int i = Unknown0960 - 1; i >= 0; i--) {
+        int index = Unknown0964 + i;
+        tBoardSprayParticle99B0& particle = Unknown0000[index % 30];
+        particle.Unknown40 += 1.0f / 60.0f;
+        if (particle.Unknown40 > 2.0f) {
+            Unknown0960 = Unknown0960 - 1 - i;
+            Unknown0964 = (index + 1) % 30;
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012E918__21cAIUnknown3E0Part99B0);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part99B0::func_0012E918()
+{
+    Unknown0970.func_0012D890();
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E9478(0, 0, 0.08f);
+    graphics->func_001E94E8(1);
+    graphics->func_001E9418(5);
+    graphics->func_001E93E8(2, 0);
+    for (int i = 0; i < Unknown0960; i++) {
+        tBoardSprayParticle99B0& particle = Unknown0000[(Unknown0964 + i) % 30];
+        graphics->SetTexture(D_00337C58->Unknown30->Textures[particle.Unknown44 + 24], 0);
+        float size;
+        if (particle.Unknown40 < 0.2f) {
+            particle.Unknown20.A = particle.Unknown40 * particle.Unknown48 / 0.2f;
+            size = particle.Unknown40 * 120.0f / 0.2f;
+        } else {
+            float left = (2.0f - particle.Unknown40) * (1.0f / 1.8f); // the share of its life left after fading in
+            size = (particle.Unknown40 - 0.2f) * 130.0f / 1.8f + 120.0f;
+            particle.Unknown20.A = left * (left * 0.4f + 0.6f) * particle.Unknown48;
+        }
+        // where the particle is drawn; named: the match needs it
+        t4Vector position = particle.Unknown00 + (size * 0.9f) * particle.Unknown10;
+        graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown30[0], particle.Unknown30[1],
+                             particle.Unknown20);
+    }
+    graphics->func_001E9478(0, 2, 0.08f);
+    graphics->func_001E94E8(0);
+    graphics->func_001E93E8(0, 0);
+    graphics->func_001E9418(3);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __18cAIUnknown3E0Part0);
+#ifdef SKIP_ASM
+cAIUnknown3E0Part0::cAIUnknown3E0Part0()
+{
+    func_0012EC98();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", _$_18cAIUnknown3E0Part0);
+#ifdef SKIP_ASM
+cAIUnknown3E0Part0::~cAIUnknown3E0Part0()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012EC98__18cAIUnknown3E0Part0);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part0::func_0012EC98()
+{
+    Unknown1C10 = 0;
+    Unknown1C14 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012ECA8__18cAIUnknown3E0Part0P8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012F178__18cAIUnknown3E0Part0);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part0::func_0012F178()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E9478(0, 0, 0.08f);
+    graphics->func_001E94E8(1);
+    graphics->func_001E9418(5);
+    graphics->func_001E93E8(2, 0);
+    for (int i = 0; i < Unknown1C10; i++) {
+        tBoardSprayParticle0& particle = Unknown0010[(Unknown1C14 + i) % 64];
+        if (particle.Unknown00 > particle.Unknown5C) {
+            continue;
+        }
+        graphics->SetTexture(D_00337C58->Unknown30->Textures[particle.Unknown40 + 24], 0);
+        float size = maxFloat(particle.Unknown64 / particle.Unknown5C * particle.Unknown00, particle.Unknown60);
+        if (particle.Unknown00 < particle.Unknown58) {
+            particle.Unknown48.A = particle.Unknown44 * particle.Unknown00 / particle.Unknown58;
+        } else {
+            particle.Unknown48.A = (particle.Unknown5C - particle.Unknown00) * particle.Unknown44 /
+                                   (particle.Unknown5C - particle.Unknown58);
+        }
+        // where the particle is drawn; named: the match needs it
+        t4Vector position = particle.Unknown20 + (size * 0.5f) * particle.Unknown30;
+        graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown04[0], particle.Unknown04[1],
+                             particle.Unknown48);
+    }
+    graphics->func_001E9478(0, 2, 0.08f);
+    graphics->func_001E94E8(0);
+    graphics->func_001E93E8(0, 0);
+    graphics->func_001E9418(3);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0PartB600);
+#ifdef SKIP_ASM
+cAIUnknown3E0PartB600::cAIUnknown3E0PartB600()
+{
+    func_0012F4B0();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", _$_21cAIUnknown3E0PartB600);
+#ifdef SKIP_ASM
+cAIUnknown3E0PartB600::~cAIUnknown3E0PartB600()
+{
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012F4B0__21cAIUnknown3E0PartB600);
+#ifdef SKIP_ASM
+void cAIUnknown3E0PartB600::func_0012F4B0()
+{
+    Unknown0D50 = 0;
+    Unknown0D54 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012F4C0__21cAIUnknown3E0PartB600P8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FB40__21cAIUnknown3E0PartB600);
+#ifdef SKIP_ASM
+void cAIUnknown3E0PartB600::func_0012FB40()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E9478(0, 0, 0.08f);
+    graphics->func_001E94E8(1);
+    graphics->func_001E9418(5);
+    graphics->func_001E93E8(2, 0);
+    for (int i = 0; i < Unknown0D50; i++) {
+        tBoardSprayParticleB600& particle = Unknown0050[(Unknown0D54 + i) % 64];
+        if (particle.Unknown00 > particle.Unknown28) {
+            continue;
+        }
+        graphics->SetTexture(D_00337C58->Unknown30->Textures[particle.Unknown1C + 24], 0);
+        float size = maxFloat(particle.Unknown30 / particle.Unknown28 * particle.Unknown00, particle.Unknown2C);
+        if (particle.Unknown00 < particle.Unknown24) {
+            Unknown0040.A = particle.Unknown20 * particle.Unknown00 / particle.Unknown24;
+        } else {
+            Unknown0040.A = (particle.Unknown28 - particle.Unknown00) * particle.Unknown20 /
+                            (particle.Unknown28 - particle.Unknown24);
+        }
+        // where the particle is drawn; named: the match needs it
+        t4Vector position = Unknown0000 + (particle.Unknown14 - particle.Unknown00 * 200.0f) * Unknown0010 +
+                            particle.Unknown18 * Unknown0020 + (size * 0.5f) * Unknown0030;
+        graphics->DrawSprite(position, t2Vector(size, size), particle.Unknown04[0], particle.Unknown04[1], Unknown0040);
+    }
+    graphics->func_001E9478(0, 2, 0.08f);
+    graphics->func_001E94E8(0);
+    graphics->func_001E93E8(0, 0);
+    graphics->func_001E9418(3);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0Part1C20);
+#ifdef SKIP_ASM
+cAIUnknown3E0Part1C20::cAIUnknown3E0Part1C20()
+{
+    func_0012FED8();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FED8__21cAIUnknown3E0Part1C20);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part1C20::func_0012FED8()
+{
+    Unknown0030 = 0;
+    Unknown0050 = 0;
+    Unknown0054 = 0;
+    Unknown0000 = 0;
+    Unknown0004 = 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FEF0__21cAIUnknown3E0Part1C20P8cBoarder);
 
@@ -65,15 +298,91 @@ INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130960);
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130B98__21cAIUnknown3E0Part1C20);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0Part4B60);
+#ifdef SKIP_ASM
+cAIUnknown3E0Part4B60::cAIUnknown3E0Part4B60()
+{
+    func_00131160();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00131160__21cAIUnknown3E0Part4B60);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part4B60::func_00131160()
+{
+    Unknown0000 = 0;
+    Unknown0004 = 0;
+    Unknown0008 = 0;
+    Unknown0020 = 0;
+    Unknown0024 = tBoarderRenderVector(0.0f, 0.0f, 0.0f, 0.0f);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001311B0__21cAIUnknown3E0Part4B60P8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00132308__21cAIUnknown3E0Part4B60);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part4B60::func_00132308()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    graphics->func_001E94E8(1);
+    graphics->func_001E9478(0, 0, 0.08f);
+    graphics->func_001E93E8(2, 0);
+    for (int i = 0; i < Unknown0000; i++) {
+        tBoardSprayParticle4B60& particle = Unknown0040[(Unknown0004 + i) % 40];
+        if (particle.Unknown000.NumParticles) {
+            graphics->SetTexture(particle.Unknown140, 0);
+            graphics->func_001E9418(particle.Unknown144);
+            graphics->RenderParticleEmitter(particle.Unknown000);
+        }
+    }
+    graphics->func_001E9478(0, 2, 0.08f);
+    graphics->func_001E94E8(0);
+    graphics->func_001E93E8(0, 0);
+    graphics->func_001E9418(3);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0Part8020);
+#ifdef SKIP_ASM
+cAIUnknown3E0Part8020::cAIUnknown3E0Part8020()
+{
+    func_00132518();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00132518__21cAIUnknown3E0Part8020);
+#ifdef SKIP_ASM
+void cAIUnknown3E0Part8020::func_00132518()
+{
+    Unknown194C = 0.0f;
+    Unknown1944 = 0;
+    Unknown1940 = 0;
+    Unknown1948 = 0.0f;
+    for (int i = 0; i < 100; i++) {
+        Records[i].Unknown28 = Records[i].Unknown20 = Records[i].Unknown24 = Records[i].LeftAlpha =
+            Records[i].RightAlpha = Unknown194C;
+    }
+    Unknown1960 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    Unknown1950 = false;
+    Unknown1970 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    Unknown1980 = 0.0f;
+    Current.Unknown20 = Current.Unknown24 = Current.LeftAlpha = Current.RightAlpha = Current.Unknown28 = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001325B8__21cAIUnknown3E0Part8020P15cBoarderHandlerRC8t4Vector);
+#ifdef SKIP_ASM
+// How much light the rider gets from a direction: the ambient colour, and each light that shines from that side.
+float cAIUnknown3E0Part8020::func_001325B8(cBoarderHandler* handler, const t4Vector& direction)
+{
+    float total = handler->Unknown400.Values[1] + handler->Unknown400.Values[2] + handler->Unknown400.Values[3];
+    for (int i = 0; i < 3; i++) {
+        float facing = direction * reinterpret_cast<const t4Vector&>(handler->Unknown440[i]); // the light's direction
+        if (facing > 0.0f) {
+            total += facing * (handler->Unknown410[i].Values[1] + handler->Unknown410[i].Values[2] +
+                               handler->Unknown410[i].Values[3]);
+        }
+    }
+    return total;
+}
+#endif

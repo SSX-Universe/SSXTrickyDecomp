@@ -103,3 +103,7 @@ void func_001C72E8(cGame* game)
     graphics->Unknown640 = kUnknown640_1;
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+int D_0033D7D8[13] = { 0, 1, 2, 3, 5, 7, 8, 4, 9, 10, 11, 6, 12 }; // the buckets that are drawn, in order

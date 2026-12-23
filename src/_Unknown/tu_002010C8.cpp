@@ -310,3 +310,231 @@ void tUnknown201A98::func_00201B10()
     Unknown13 = 0;
 }
 #endif
+
+// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
+// that a file defines, and retail's is named after a function.
+extern const char D_0039B0E0[];
+extern const char D_0039B0F0[];
+extern const char D_0039B100[];
+extern const char D_0039B108[];
+extern const char D_0039B118[];
+extern const char D_0039B128[];
+extern const char D_0039B138[];
+extern const char D_0039B148[];
+extern const char D_0039B160[];
+extern const char D_0039B170[];
+extern const char D_0039B180[];
+extern const char D_0039B190[];
+extern const char D_0039B1A0[];
+extern const char D_0039B1B0[];
+extern const char D_0039B1C0[];
+extern const char D_0039B1D0[];
+extern const char D_0039B1E0[];
+extern const char D_0039B1E8[];
+extern const char D_0039B200[];
+extern const char D_0039B210[];
+extern const char D_0039B220[];
+extern const char D_0039B230[];
+extern const char D_0039B240[];
+extern const char D_0039B258[];
+extern const char D_0039B268[];
+extern const char D_0039B278[];
+extern const char D_0039B288[];
+extern const char D_0039B2A0[];
+extern const char D_0039B2B0[];
+extern const char D_0039B2C0[];
+extern const char D_0039B2D0[];
+extern const char D_0039B2E0[];
+extern const char D_0039B2F0[];
+extern const char D_0039B300[];
+extern const char D_0039B310[];
+extern const char D_0039B320[];
+extern const char D_0039B338[];
+extern const char D_0039B348[];
+extern const char D_0039B358[];
+extern const char D_0039B368[];
+extern const char D_0039B380[];
+extern const char D_0039B390[];
+extern const char D_0039B3A0[];
+extern const char D_0039B3B0[];
+extern const char D_0039B3C8[];
+extern const char D_0039B3D0[];
+extern const char D_0039B3D8[];
+extern const char D_0039B3E0[];
+extern const char D_0039B3E8[];
+extern const char D_0039B3F0[];
+extern const char D_0039B3F8[];
+extern const char D_0039B400[];
+extern const char D_0039B408[];
+extern const char D_0039B410[];
+// The names of the riders' model parts, by level of detail.
+const char* D_00341318[13][4][3] = {
+    {
+        { D_0039B0E0, 0, 0 },
+        { D_0039B0F0, 0, 0 },
+        { D_0039B100, 0, 0 },
+        { D_0039B108, 0, 0 }
+    },
+    {
+        { D_0039B0E0, D_0039B118, 0 },
+        { D_0039B0F0, D_0039B128, 0 },
+        { D_0039B100, D_0039B138, 0 },
+        { D_0039B108, D_0039B148, 0 }
+    },
+    {
+        { D_0039B0E0, 0, 0 },
+        { D_0039B0F0, 0, 0 },
+        { D_0039B100, 0, 0 },
+        { D_0039B108, 0, 0 }
+    },
+    {
+        { D_0039B0E0, 0, 0 },
+        { D_0039B0F0, 0, 0 },
+        { D_0039B100, 0, 0 },
+        { D_0039B108, 0, 0 }
+    },
+    {
+        { D_0039B0E0, 0, 0 },
+        { D_0039B0F0, 0, 0 },
+        { D_0039B100, 0, 0 },
+        { D_0039B108, 0, 0 }
+    },
+    {
+        { D_0039B0E0, 0, 0 },
+        { D_0039B0F0, 0, 0 },
+        { D_0039B100, 0, 0 },
+        { D_0039B108, 0, 0 }
+    },
+    {
+        { D_0039B0E0, 0, 0 },
+        { D_0039B0F0, 0, 0 },
+        { D_0039B100, 0, 0 },
+        { D_0039B108, 0, 0 }
+    },
+    {
+        { D_0039B0E0, 0, 0 },
+        { D_0039B0F0, 0, 0 },
+        { D_0039B100, 0, 0 },
+        { D_0039B108, 0, 0 }
+    },
+    {
+        { D_0039B0E0, 0, 0 },
+        { D_0039B0F0, 0, 0 },
+        { D_0039B100, 0, 0 },
+        { D_0039B108, 0, 0 }
+    },
+    {
+        { D_0039B0E0, 0, 0 },
+        { D_0039B0F0, 0, 0 },
+        { D_0039B100, 0, 0 },
+        { D_0039B108, 0, 0 }
+    },
+    {
+        { D_0039B0E0, 0, 0 },
+        { D_0039B0F0, 0, 0 },
+        { D_0039B100, 0, 0 },
+        { D_0039B108, 0, 0 }
+    },
+    {
+        { D_0039B0E0, 0, 0 },
+        { D_0039B0F0, 0, 0 },
+        { D_0039B100, 0, 0 },
+        { D_0039B108, 0, 0 }
+    },
+    {
+        { D_0039B0E0, D_0039B118, 0 },
+        { D_0039B0F0, D_0039B128, 0 },
+        { D_0039B100, D_0039B138, 0 },
+        { D_0039B108, D_0039B148, 0 }
+    }
+};
+const char* D_00341588[13][4][5] = {
+    {
+        { D_0039B160, D_0039B170, D_0039B180, D_0039B190, D_0039B1A0 },
+        { 0, D_0039B1B0, D_0039B1C0, 0, 0 },
+        { 0, D_0039B1D0, D_0039B1E0, 0, 0 },
+        { 0, D_0039B1E8, D_0039B200, 0, 0 }
+    },
+    {
+        { 0, D_0039B210, D_0039B180, D_0039B190, D_0039B1A0 },
+        { 0, D_0039B220, D_0039B1C0, 0, 0 },
+        { 0, D_0039B230, D_0039B1E0, 0, 0 },
+        { 0, D_0039B240, D_0039B200, 0, 0 }
+    },
+    {
+        { D_0039B160, D_0039B258, D_0039B180, D_0039B190, D_0039B1A0 },
+        { 0, D_0039B268, D_0039B1C0, 0, 0 },
+        { 0, D_0039B278, D_0039B1E0, 0, 0 },
+        { 0, D_0039B288, D_0039B200, 0, 0 }
+    },
+    {
+        { D_0039B2A0, 0, D_0039B180, D_0039B190, D_0039B1A0 },
+        { 0, 0, D_0039B1C0, 0, 0 },
+        { 0, 0, D_0039B1E0, 0, 0 },
+        { 0, 0, D_0039B200, 0, 0 }
+    },
+    {
+        { D_0039B160, 0, D_0039B180, D_0039B190, D_0039B1A0 },
+        { 0, 0, D_0039B1C0, 0, 0 },
+        { 0, 0, D_0039B1E0, 0, 0 },
+        { 0, 0, D_0039B200, 0, 0 }
+    },
+    {
+        { D_0039B160, 0, D_0039B180, D_0039B190, D_0039B1A0 },
+        { 0, 0, D_0039B1C0, 0, 0 },
+        { 0, 0, D_0039B1E0, 0, 0 },
+        { 0, 0, D_0039B200, 0, 0 }
+    },
+    {
+        { D_0039B160, D_0039B2B0, 0, D_0039B190, D_0039B1A0 },
+        { 0, D_0039B2C0, D_0039B1C0, 0, 0 },
+        { 0, D_0039B2D0, D_0039B1E0, 0, 0 },
+        { 0, D_0039B2E0, D_0039B200, 0, 0 }
+    },
+    {
+        { D_0039B160, 0, D_0039B180, D_0039B190, D_0039B1A0 },
+        { 0, 0, D_0039B1C0, 0, 0 },
+        { 0, 0, D_0039B1E0, 0, 0 },
+        { 0, 0, D_0039B200, 0, 0 }
+    },
+    {
+        { 0, D_0039B2F0, 0, D_0039B190, D_0039B1A0 },
+        { 0, D_0039B300, D_0039B1C0, 0, 0 },
+        { 0, D_0039B310, D_0039B1E0, 0, 0 },
+        { 0, D_0039B320, D_0039B200, 0, 0 }
+    },
+    {
+        { D_0039B160, 0, 0, D_0039B190, D_0039B1A0 },
+        { 0, 0, D_0039B1C0, 0, 0 },
+        { 0, 0, D_0039B1E0, 0, 0 },
+        { 0, 0, D_0039B200, 0, 0 }
+    },
+    {
+        { D_0039B160, D_0039B338, 0, D_0039B190, D_0039B1A0 },
+        { 0, D_0039B348, D_0039B1C0, 0, 0 },
+        { 0, D_0039B358, D_0039B1E0, 0, 0 },
+        { 0, D_0039B368, D_0039B200, 0, 0 }
+    },
+    {
+        { D_0039B160, D_0039B380, D_0039B180, D_0039B190, D_0039B1A0 },
+        { 0, D_0039B390, D_0039B1C0, 0, 0 },
+        { 0, D_0039B3A0, D_0039B1E0, 0, 0 },
+        { 0, D_0039B3B0, D_0039B200, 0, 0 }
+    },
+    {
+        { 0, 0, 0, D_0039B190, D_0039B1A0 },
+        { 0, 0, D_0039B1C0, 0, 0 },
+        { 0, 0, D_0039B1E0, 0, 0 },
+        { 0, 0, D_0039B200, 0, 0 }
+    }
+};
+const char* D_00341998[2][2][3] = {
+    {
+        { D_0039B3C8, D_0039B3D0, D_0039B3D8 },
+        { D_0039B3E0, D_0039B3E8, D_0039B3F0 }
+    },
+    {
+        { D_0039B3F8, D_0039B400, D_0039B408 },
+        { D_0039B3F8, D_0039B400, D_0039B410 }
+    }
+};
