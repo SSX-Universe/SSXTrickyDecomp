@@ -1073,7 +1073,6 @@ void cBackdropOverlay::func_001A9928(const unsigned short* text, int layer, floa
 
 INCLUDE_ASM("ui/overlayman", func_001A9BB8__16cBackdropOverlayfi);
 #ifdef SKIP_ASM
-// 100.0%, see doc/problematic_functions.md
 void cBackdropOverlay::func_001A9BB8(float height, int layer)
 {
     if (Unknown60 & 0x40) {
@@ -1090,7 +1089,7 @@ void cBackdropOverlay::func_001A9BB8(float height, int layer)
     float width = static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown04;
     float corner = static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown08;
     float scale = 340.0f / width;
-    width *= scale;
+    float scaled = scale * width;
     float half = Unknown2C * 0.5f;
     float left = Unknown38 - 20.0f;
     float middle = Unknown38 + 320.0f;
@@ -1098,14 +1097,14 @@ void cBackdropOverlay::func_001A9BB8(float height, int layer)
     float bottom = half + 240.0f - corner;
     float edgeY = corner * 0.21f;
     float insetY = corner * 0.26f;
-    float edgeX = width * 0.455f;
+    float edgeX = scaled * 0.455f;
     D_00337FE8.func_0014EEE8(tARGB(Unknown50, 0.1f, 0.1f, 0.1f));
     D_00337FE8.Colour.A = Unknown50;
     graphics->func_001E9458(layer);
     D_00337C58->Unknown724->SetTexture(-1, 0);
     D_00337FE8.func_0019B108(left, Unknown48 + top + corner - edgeY, 680.0f, Unknown2C - corner - corner + edgeY + edgeY);
     float innerX = left + edgeX;
-    float innerWidth = (width - edgeX) * 2.0f;
+    float innerWidth = (scaled - edgeX) * 2.0f;
     float innerHeight = corner - edgeY - insetY;
     D_00337FE8.func_0019B108(innerX, Unknown48 + top + insetY, innerWidth, innerHeight);
     D_00337FE8.func_0019B108(innerX, Unknown48 + bottom + edgeY, innerWidth, innerHeight);
@@ -4518,7 +4517,6 @@ void cHiScoreRecordOverlay::func_001C0060()
 
 INCLUDE_ASM("ui/overlayman", func_001C0058__21cHiScoreRecordOverlay);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void cHiScoreRecordOverlay::func_001C0058()
 {
     int mode = D_0032B390.Roster.Unknown320;
@@ -4531,17 +4529,18 @@ void cHiScoreRecordOverlay::func_001C0058()
     for (int row = 0; row < 3; row++) {
         float x = D_003CE788;
         for (int column = 0; column < 14; column++) {
+            float width;
             text[0] = D_003382A0[row][column];
             if (text[0] == 0) {
                 break;
             }
             if (text[0] == 'e') {
-                float width = cScreenOverlay::Unknown04->textExtent(appText(0x112), 0, 0.55f);
+                width = cScreenOverlay::Unknown04->textExtent(appText(0x112), 0, 0.55f);
                 cScreenOverlay::Unknown04->text(x - width * 0.5f, y + 4.0f, appText(0x112), 0.55f);
             } else if (text[0] == 'd') {
                 func_001C0068(0x32, x - 5.0f, y + 3.0f, 1, 1.23f, 1.23f);
             } else {
-                float width = cScreenOverlay::Unknown04->textExtent(text, 0, 1.0f);
+                width = cScreenOverlay::Unknown04->textExtent(text, 0, 1.0f);
                 cScreenOverlay::Unknown04->text(x - width * 0.5f, y, text, 1.0f);
             }
             x += D_00338218;
@@ -4606,7 +4605,11 @@ void cHiScoreRecordOverlay::func_001C0058()
         }
         bool enabled = true;
         cScreenOverlay::Unknown04->textExtent(prompt, 0, 0.73f);
-        func_001AA630(3, 600.0f, mode == 7 ? 405.0f : 430.0f, 0, 0.73f, &prompt, 1, -1, 0x74, 1, 0, &enabled);
+        float height = 430.0f;
+        if (mode == 7) {
+            height = 405.0f;
+        }
+        func_001AA630(3, 600.0f, height, 0, 0.73f, &prompt, 1, -1, 0x74, 1, 0, &enabled);
     }
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
     D_00337FE8.scaleAlpha(Unknown70);
