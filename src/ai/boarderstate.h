@@ -220,14 +220,14 @@ public:
     /* 0x2FC */ float Unknown30C;
     /* 0x300 */ int Unknown310;
     /* 0x304 */ char Unknown314[0xC];
-    /* 0x310 */ t4vect Unknown320; // dotted with Unknown150 by the audio (func_0021A6A8)
+    /* 0x310 */ t4Vector Unknown320; // dotted with Unknown150 by the audio (func_0021A6A8)
     /* 0x320 */ t4Vector Unknown330;
     /* 0x330 */ float Unknown340;
     /* 0x334 */ float Unknown344;
     /* 0x338 */ float Unknown348; // how far Unknown140 is from the AI path
     /* 0x33C */ char Unknown34C[4];
-    /* 0x340 */ t4vect Unknown350; // the nearest point on the AI path
-    /* 0x350 */ t4vect Unknown360;
+    /* 0x340 */ t4Vector Unknown350; // the nearest point on the AI path
+    /* 0x350 */ t4Vector Unknown360;
     /* 0x360 */ float Unknown370; // the direction from Unknown350 to Unknown360
     /* 0x364 */ float Unknown374;
     /* 0x368 */ float Unknown378; // the lowest Unknown374 so far

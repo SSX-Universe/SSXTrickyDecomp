@@ -52,11 +52,11 @@ void cBoarder::func_001284E0(float minimum)
         float cosMax = func_00250E98(1.2217305f);
         float steep = (Unknown2A0.Vector.Z - cosMin) * (1.0f / (cosMax - cosMin));
         if (Unknown320.Vector.Z < 0.0f || steep < 0.0f || Unknown150.Vector.Z < 0.0f) {
-            t4Vector normal = !(Unknown2A0 + static_cast<const t4Vector&>(Unknown320) * 0.2f);
+            t4Vector normal = !(Unknown2A0 + Unknown320 * 0.2f);
             Unknown150 += normal * pop;
         } else {
             t4Vector across = !t4Vector(Unknown2A0.Vector.X, Unknown2A0.Vector.Y, 0.0f, 0.0f);
-            t4Vector slip = !(static_cast<const t4Vector&>(Unknown320) - (static_cast<const t4Vector&>(Unknown320) * across) * across);
+            t4Vector slip = !(Unknown320 - (Unknown320 * across) * across);
             float sinMin = func_00250D60(0.0f);
             float sinMax = func_00250D60(0.34906584f);
             float blend = steep * (slip.Vector.Z - sinMin) * (1.0f / (sinMax - sinMin));
@@ -492,7 +492,7 @@ bool cBoarder::func_0012BA78(const t4Vector& normal, float& angle, float& turn)
     }
     func_0011F608(1);
     static_cast<t4Vector&>(Unknown320) = !(Unknown180 - (Unknown180 * normal) * normal);
-    reinterpret_cast<t4Vector&>(Unknown330) = normal % static_cast<const t4Vector&>(Unknown320);
+    reinterpret_cast<t4Vector&>(Unknown330) = normal % Unknown320;
     t4Vector direction = !Unknown150;
     direction = !(direction - (direction * Unknown1A0) * Unknown1A0);
     angle = EA::Math::fACos(bracket(-0.9999999f, Unknown180 * direction, 0.9999999f));

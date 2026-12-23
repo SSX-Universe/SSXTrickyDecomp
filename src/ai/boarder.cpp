@@ -22,6 +22,12 @@ static tRGB BoarderNavy = tRGB(0.0f, 0.0f, 0.5f);
 #include "ui/overlaydefaults.h"
 #endif
 
+// Keeps a value within two limits (SSX 3's name).
+static inline float bracket(float low, float value, float high)
+{
+    return value < low ? low : high < value ? high : value;
+}
+
 union tComputerInput {
     unsigned int Word;
 };
