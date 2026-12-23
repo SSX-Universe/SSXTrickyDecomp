@@ -401,7 +401,7 @@ segments:
       - [0x1b8118, cpp, _Unknown/tu_002B7118]
       - [0x1b81d0, cpp, _Unknown/tu_002B71D0]
       - [0x1b89f8, cpp, _Unknown/tu_002B79F8]
-      - [0x1b8f58, cpp, gamesock/string_]
+      - [0x1b8ef0, cpp, gamesock/string_]
       - [0x1bafd8, cpp, _Unknown/tu_002B9FD8]
       - [0x1bbb58, cpp, _Unknown/tu_002BAB58]
       - [0x1bbc78, cpp, lib/spch/spchrslv]

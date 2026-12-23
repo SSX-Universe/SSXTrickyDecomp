@@ -135,7 +135,7 @@ from splat's empty functions and are no evidence of a file.
 | 26FE50-270038 | `_Unknown/tu_0026FE50` | type info 0x26FE00 (8); per-file copy of __builtin_delete 0x26FD88 end the file before it | `_Unknown/tu_00270038` |
 | 2714C0-2715C8 | `_Unknown/tu_002714C0` | none: it starts where the unit before ends | `_Unknown/tu_00271238;`; `fe/fe3dstate` |
 | 2B7118-2B71D0 | `_Unknown/tu_002B7118` | type info 0x2B7080; per-file inline copy 0x2B70C0 end the file before it | `_Unknown/tu_002B71D0` |
-| 2B79F8-2B7F58 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `gamesock/string_` (0x2B7EF0 shares class CString with it) |
+| 2B79F8-2B7EF0 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `gamesock/string_` (which starts at 0x2B7EF0, class CString, since split pass 9) |
 
 ## `bx/appman` divided at 0x17C530
 
