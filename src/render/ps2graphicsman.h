@@ -289,9 +289,15 @@ struct tLightMats {
     /* 0x40 */ t4Matrix Matrix1;
 };
 
+// A viewport's projection (descriptive names; an enum because its store doesn't alias the graphics manager's ints).
+enum eProjection {
+    PROJECTION_PERSPECTIVE = 0,
+    PROJECTION_ORTHOGRAPHIC = 1
+};
+
 // One entry of the viewport stack (0x34 bytes; the PS2 build of SSX 3 has a larger one).
 struct tViewportEntry {
-    /* 0x00 */ int Orthographic; // 1 after SetViewportOrthographic, 0 after SetViewportPerspective
+    /* 0x00 */ eProjection Projection;
     /* 0x04 */ float WindowX;
     /* 0x08 */ float WindowY;
     /* 0x0C */ float WindowW;
@@ -504,8 +510,10 @@ public:
     /* 0x5F0 */ t4Vector ScreenScale;         // clip space to GS pixels, scale
     /* 0x600 */ t4Vector ScreenOffset;        // and offset
     /* 0x610 */ tWindowRect Scissor;
-    /* 0x618 */ char Unknown618[0x18];
-    /* 0x630 */ t4Vector Unknown630; // what CalcSortZ scales (w) and limits (x) its key with
+    /* 0x618 */ float CurrentFOV; // the perspective projection's (SSX 3's names)
+    /* 0x61C */ float CurrentFarZ;
+    /* 0x620 */ float SortZRange;
+    /* 0x630 */ t4Vector SortZScale; // what CalcSortZ scales (w) and limits (x) its key with
     /* 0x640 */ int Unknown640;
     /* 0x644 */ int Unknown644;
     /* 0x648 */ int Unknown648;

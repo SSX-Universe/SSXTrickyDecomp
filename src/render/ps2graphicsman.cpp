@@ -7,11 +7,15 @@
 #include "eekernel.h"
 #include "realmem.h"
 #include "render/ps2intc.h"
+#include "render/font.h"
 #include "render/linebuilder.h"
+#include "math/eamath.h"
 #include "math/vu0micro.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2lightman.h"
 #include "bx/appman.h"
+#include "ai/ai.h"
+#include "math.h"
 #include "string.h"
 #include "memmove.h"
 #include "eedmac.h"
@@ -35,13 +39,7 @@ static inline float bracket(float low, float value, float high)
 // The same for whole numbers.
 static inline int bracketInt(int low, int value, int high)
 {
-    if (value < low) {
-        return low;
-    }
-    if (high < value) {
-        return high;
-    }
-    return value;
+    return low <= value ? (value <? high) : low;
 }
 
 // The VU1 programs' entry points (micro memory addresses; the MSCAL immediate is the address / 8).
@@ -49,6 +47,17 @@ extern char D_70[];  // the matrix upload
 extern char D_130[]; // a grid mesh's first chunk
 extern char D_1E0[]; // a grid mesh's other chunks
 extern char D_5E0[]; // the menu strip
+
+// The bit pattern of a float.
+static inline int floatBits(float value)
+{
+    union {
+        float Float;
+        int Int;
+    } bits;
+    bits.Float = value;
+    return bits.Int;
+}
 
 // What func_001E93B8 does, inlined: sets the command (and its packet) the draw state manager runs next.
 static inline void setCommand(tDrawState* state, bool& dirty, int command, unsigned long* packet)
@@ -371,7 +380,166 @@ void cPS2GraphicsMan::GetViewportPerspective(float& fov, float& nearZ, float& fa
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DC3E0);
+INCLUDE_ASM("render/ps2graphicsman", SetViewportPerspective__15cPS2GraphicsManfff);
+#ifdef SKIP_ASM
+// 93%, see doc/problematic_functions.md
+// Sets a perspective projection for the top viewport: the matrices to clip space, guard band and GS coordinates, the
+// scissor and the sort key's range. The near plane is kept away from the camera, further while the race is set up.
+void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
+{
+    tViewportEntry* viewport = &ViewportStack[mViewportStackIdx];
+    viewport->Projection = PROJECTION_PERSPECTIVE;
+    cAIUnknown730* game = D_00337C58->Unknown730;
+    if (game && game->Unknown1C->CurrentAIState == AIS_PreRace) {
+        nearZ = nearZ < 100.0f ? 100.0f : nearZ;
+    } else if (D_00337C58->Unknown734) {
+        nearZ = 10.0f;
+    } else {
+        nearZ = nearZ < 10.0f ? 10.0f : nearZ;
+    }
+    viewport->NearZ = nearZ;
+    viewport->FarZ = farZ;
+    viewport->FOV = fov;
+    float x = ViewportStack[mViewportStackIdx].WindowX;
+    float y = ViewportStack[mViewportStackIdx].WindowY;
+    float w = ViewportStack[mViewportStackIdx].WindowW;
+    float h = ViewportStack[mViewportStackIdx].WindowH;
+    float aspect;
+    float zScale;
+    float zCentre;
+    float zMax;
+    if (mZPSM == 0x31) {
+        zMax = 16777215.0f;
+        zScale = -8388486.0f;
+        zCentre = 8388486.0f;
+    } else {
+        zMax = 65535.0f;
+        zScale = -32767.5f;
+        zCentre = 32767.5f;
+    }
+    CurrentFarZ = farZ;
+    CurrentFOV = fov;
+    unsigned int screenHeight = GetScreenHeight();
+    unsigned int screenWidth = GetScreenWidth();
+    aspect = static_cast<float>(screenHeight) * 1.3333334f / static_cast<float>(screenWidth);
+    float s;
+    float c;
+    func_00250C10(fov, &s, &c);
+    float sx = w * 0.5f / (s / c);
+    float sy = sx * aspect;
+    int format = mTVDisplayFormat.mDisplayFormat;
+    if (format < 3) {
+        if (format >= 0) {
+            sx *= mTVDisplayFormat.mfXAspectAdjust;
+            sy *= mTVDisplayFormat.mfYAspectAdjust;
+        }
+    }
+    float offX = 32768.0f - static_cast<float>(GetScreenWidth() * 8);
+    float offY = 32768.0f - static_cast<float>(GetScreenHeight() * 8);
+    float zz = -zMax * nearZ / (farZ - nearZ);
+    ScreenMatrix.Rows[0].x() = sx * 16.0f;
+    ScreenMatrix.Rows[1].x() = 0.0f;
+    ScreenMatrix.Rows[2].x() = (w * 0.5f + x) * 16.0f + offX;
+    ScreenMatrix.Rows[3].x() = 0.0f;
+    ScreenMatrix.Rows[0].y() = 0.0f;
+    ScreenMatrix.Rows[1].y() = -sy * 16.0f;
+    ScreenMatrix.Rows[2].y() = (h * 0.5f + y) * 16.0f + offY;
+    ScreenMatrix.Rows[3].y() = 0.0f;
+    ScreenMatrix.Rows[0].z() = 0.0f;
+    ScreenMatrix.Rows[1].z() = 0.0f;
+    ScreenMatrix.Rows[2].z() = zz;
+    float zOffset = -farZ * zz + viewport->ZBias;
+    ScreenMatrix.Rows[3].z() = zOffset;
+    ScreenMatrix.Rows[0].w() = 0.0f;
+    ScreenMatrix.Rows[1].w() = 0.0f;
+    ScreenMatrix.Rows[2].w() = 1.0f;
+    ScreenMatrix.Rows[3].w() = 0.0f;
+    ScreenMin.x() = x * 16.0f + offX;
+    ScreenMin.y() = y * 16.0f + offY;
+    ScreenMin.z() = zz * nearZ + zOffset;
+    ScreenMax.x() = (x + w) * 16.0f + offX;
+    ScreenMax.y() = (y + h) * 16.0f + offY;
+    ScreenMax.z() = zz * farZ + zOffset;
+    ScreenMin.w() = 1.0f / nearZ;
+    ScreenMax.w() = 1.0f / farZ;
+    NetMatrixValid = 0;
+    float aspect2 = aspect * (w / h);
+    float px = 1.0f / tanf(fov);
+    float py = 1.0f / tanf(fov) * aspect2;
+    format = mTVDisplayFormat.mDisplayFormat;
+    if (format < 3) {
+        if (format >= 0) {
+            px *= mTVDisplayFormat.mfXAspectAdjust;
+            py *= mTVDisplayFormat.mfYAspectAdjust;
+        }
+    }
+    float width = static_cast<float>(GetScreenWidth());
+    float cx = -(width * 0.5f) + w * 0.5f + x;
+    float height = static_cast<float>(GetScreenHeight());
+    float cy = -(height * 0.5f) + h * 0.5f + y;
+    float zA = (farZ + nearZ) / (farZ - nearZ);
+    float zB = -(2.0f * farZ * nearZ) / (farZ - nearZ);
+    ProjMatrix.Rows[0].x() = px;
+    ProjMatrix.Rows[0].y() = 0.0f;
+    ProjMatrix.Rows[0].z() = 0.0f;
+    ProjMatrix.Rows[0].w() = 0.0f;
+    ProjMatrix.Rows[1].x() = 0.0f;
+    ProjMatrix.Rows[1].y() = py;
+    ProjMatrix.Rows[1].z() = 0.0f;
+    ProjMatrix.Rows[1].w() = 0.0f;
+    ProjMatrix.Rows[2].x() = 0.0f;
+    ProjMatrix.Rows[2].y() = 0.0f;
+    ProjMatrix.Rows[2].z() = zA;
+    ProjMatrix.Rows[2].w() = 1.0f;
+    ProjMatrix.Rows[3].x() = 0.0f;
+    ProjMatrix.Rows[3].y() = 0.0f;
+    ProjMatrix.Rows[3].z() = zB;
+    ProjMatrix.Rows[3].w() = 0.0f;
+    ScreenScale.x() = w * 0.5f;
+    ScreenScale.y() = -(h * 0.5f);
+    ScreenScale.z() = zScale;
+    ScreenScale.w() = 0.0f;
+    ScreenOffset.x() = cx + 2047.5f;
+    ScreenOffset.y() = cy + 2047.5f;
+    ScreenOffset.z() = zCentre + viewport->ZBias;
+    ScreenOffset.w() = 0.0f;
+    float gw = 896.0356f - 2.0f * __builtin_fabsf(cx);
+    float gh = 1024.0325f - 2.0f * __builtin_fabsf(cy);
+    GuardBandProjMatrix.Rows[0].x() = w / gw * px;
+    GuardBandProjMatrix.Rows[0].y() = 0.0f;
+    GuardBandProjMatrix.Rows[0].z() = 0.0f;
+    GuardBandProjMatrix.Rows[0].w() = 0.0f;
+    GuardBandProjMatrix.Rows[1].x() = 0.0f;
+    GuardBandProjMatrix.Rows[1].y() = h / gh * py;
+    GuardBandProjMatrix.Rows[1].z() = 0.0f;
+    GuardBandProjMatrix.Rows[1].w() = 0.0f;
+    GuardBandProjMatrix.Rows[2].x() = 0.0f;
+    GuardBandProjMatrix.Rows[2].y() = 0.0f;
+    GuardBandProjMatrix.Rows[2].z() = zA;
+    GuardBandProjMatrix.Rows[2].w() = 1.0f;
+    GuardBandProjMatrix.Rows[3].x() = 0.0f;
+    GuardBandProjMatrix.Rows[3].y() = 0.0f;
+    GuardBandProjMatrix.Rows[3].z() = zB;
+    GuardBandProjMatrix.Rows[3].w() = 0.0f;
+    GuardBandScale.x() = gw * 0.5f;
+    GuardBandScale.y() = -(gh * 0.5f);
+    GuardBandScale.z() = zScale;
+    GuardBandScale.w() = 0.0f;
+    GuardBandOffset.x() = cx + 2047.5f;
+    GuardBandOffset.y() = cy + 2047.5f;
+    GuardBandOffset.z() = zCentre + viewport->ZBias;
+    GuardBandOffset.w() = 0.0f;
+    Scissor.X = bracketInt(0, EA::Math::floatToInt(x), GetScreenWidth() - 1);
+    Scissor.Y = bracketInt(0, EA::Math::floatToInt(y), GetScreenHeight() - 1);
+    Scissor.W = bracketInt(0, EA::Math::floatToInt(w), GetScreenWidth() - Scissor.X);
+    Scissor.H = bracketInt(0, EA::Math::floatToInt(h), GetScreenHeight() - Scissor.Y);
+    SortZRange = 40000.0f;
+    SortZScale.x() = 1023.0f;
+    SortZScale.y() = 0.0f;
+    SortZScale.z() = 0.0f;
+    SortZScale.w() = 1023.0f / 40000.0f;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportZBias__15cPS2GraphicsManfRC8t4Vector);
 #ifdef SKIP_ASM
@@ -408,7 +576,141 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_001DCE08);
+INCLUDE_ASM("render/ps2graphicsman", SetViewportOrthographic__15cPS2GraphicsManffffff);
+#ifdef SKIP_ASM
+// 90%, see doc/problematic_functions.md
+// The same for an orthographic projection of the box at (left, top), right wide and bottom high.
+void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ)
+{
+    tViewportEntry* viewport = &ViewportStack[mViewportStackIdx];
+    viewport->Projection = PROJECTION_ORTHOGRAPHIC;
+    viewport->Left = left;
+    viewport->Top = top;
+    viewport->Right = right;
+    viewport->Bottom = bottom;
+    viewport->NearZ = nearZ;
+    viewport->FarZ = farZ;
+    float x = ViewportStack[mViewportStackIdx].WindowX;
+    float y = ViewportStack[mViewportStackIdx].WindowY;
+    float w = ViewportStack[mViewportStackIdx].WindowW;
+    float h = ViewportStack[mViewportStackIdx].WindowH;
+    float zMax;
+    if (mZPSM == 0x31) {
+        zMax = 16777215.0f;
+    } else {
+        zMax = 65535.0f;
+    }
+    float offX = 32768.0f - static_cast<float>(GetScreenWidth() * 8);
+    float offY = 32768.0f - static_cast<float>(GetScreenHeight() * 8);
+    float sx = w / right * 16.0f;
+    float sy = h / bottom * 16.0f;
+    float zz = -zMax / (farZ - nearZ);
+    float zOffset = -farZ * zz;
+    ScreenMatrix.Rows[0].x() = sx;
+    ScreenMatrix.Rows[1].x() = 0.0f;
+    ScreenMatrix.Rows[2].x() = 0.0f;
+    ScreenMatrix.Rows[3].x() = x * 16.0f - sx * left + offX;
+    ScreenMatrix.Rows[0].y() = 0.0f;
+    ScreenMatrix.Rows[1].y() = sy;
+    ScreenMatrix.Rows[2].y() = 0.0f;
+    ScreenMatrix.Rows[3].y() = y * 16.0f - sy * top + offY;
+    ScreenMatrix.Rows[0].z() = 0.0f;
+    ScreenMatrix.Rows[1].z() = 0.0f;
+    ScreenMatrix.Rows[2].z() = zz;
+    ScreenMatrix.Rows[3].z() = zOffset;
+    ScreenMatrix.Rows[0].w() = 0.0f;
+    ScreenMatrix.Rows[1].w() = 0.0f;
+    ScreenMatrix.Rows[2].w() = 0.0f;
+    ScreenMatrix.Rows[3].w() = 1.0f;
+    ScreenMin.x() = x * 16.0f + offX;
+    ScreenMin.y() = y * 16.0f + offY;
+    ScreenMin.z() = zz * nearZ + zOffset;
+    ScreenMin.w() = 1.0f;
+    ScreenMax.x() = (x + w) * 16.0f + offX;
+    ScreenMax.y() = (y + h) * 16.0f + offY;
+    ScreenMax.z() = zz * farZ + zOffset;
+    ScreenMax.w() = 1.0f;
+    NetMatrixValid = 0;
+    float zScale;
+    float zCentre;
+    if (mZPSM == 0x31) {
+        zScale = -8388486.0f;
+        zCentre = 8388486.0f;
+    } else {
+        zScale = -32767.5f;
+        zCentre = 32767.5f;
+    }
+    float px = 2.0f / right;
+    float py = 2.0f / bottom;
+    float width = static_cast<float>(GetScreenWidth());
+    float cx = -(width * 0.5f) + w * 0.5f + x;
+    float height = static_cast<float>(GetScreenHeight());
+    float cy = -(height * 0.5f) + h * 0.5f + y;
+    float zA = 2.0f / (farZ - nearZ);
+    float zB = -(farZ + nearZ) / (farZ - nearZ);
+    ProjMatrix.Rows[0].x() = px;
+    ProjMatrix.Rows[0].y() = 0.0f;
+    ProjMatrix.Rows[0].z() = 0.0f;
+    ProjMatrix.Rows[0].w() = 0.0f;
+    ProjMatrix.Rows[1].x() = 0.0f;
+    ProjMatrix.Rows[1].y() = py;
+    ProjMatrix.Rows[1].z() = 0.0f;
+    ProjMatrix.Rows[1].w() = 0.0f;
+    ProjMatrix.Rows[2].x() = 0.0f;
+    ProjMatrix.Rows[2].y() = 0.0f;
+    ProjMatrix.Rows[2].z() = zA;
+    ProjMatrix.Rows[2].w() = 0.0f;
+    ProjMatrix.Rows[3].x() = -1.0f;
+    ProjMatrix.Rows[3].y() = -1.0f;
+    ProjMatrix.Rows[3].z() = zB;
+    ProjMatrix.Rows[3].w() = 1.0f;
+    ScreenScale.x() = w * 0.5f;
+    ScreenScale.y() = h * 0.5f;
+    ScreenScale.z() = zScale;
+    ScreenScale.w() = 0.0f;
+    ScreenOffset.x() = cx + 2047.5f;
+    ScreenOffset.y() = cy + 2047.5f;
+    ScreenOffset.z() = zCentre;
+    ScreenOffset.w() = 0.0f;
+    float gw = 896.0356f - 2.0f * __builtin_fabsf(cx);
+    float gh = 1024.0325f - 2.0f * __builtin_fabsf(cy);
+    float gx = w / gw;
+    float gy = h / gh;
+    GuardBandProjMatrix.Rows[0].x() = gx * px;
+    GuardBandProjMatrix.Rows[0].y() = 0.0f;
+    GuardBandProjMatrix.Rows[0].z() = 0.0f;
+    GuardBandProjMatrix.Rows[0].w() = 0.0f;
+    GuardBandProjMatrix.Rows[1].x() = 0.0f;
+    GuardBandProjMatrix.Rows[1].y() = gy * py;
+    GuardBandProjMatrix.Rows[1].z() = 0.0f;
+    GuardBandProjMatrix.Rows[1].w() = 0.0f;
+    GuardBandProjMatrix.Rows[2].x() = 0.0f;
+    GuardBandProjMatrix.Rows[2].y() = 0.0f;
+    GuardBandProjMatrix.Rows[2].z() = zA;
+    GuardBandProjMatrix.Rows[2].w() = 0.0f;
+    GuardBandProjMatrix.Rows[3].x() = -gx;
+    GuardBandProjMatrix.Rows[3].y() = -gy;
+    GuardBandProjMatrix.Rows[3].z() = zB;
+    GuardBandProjMatrix.Rows[3].w() = 1.0f;
+    GuardBandScale.x() = gw * 0.5f;
+    GuardBandScale.y() = gh * 0.5f;
+    GuardBandScale.z() = zScale;
+    GuardBandScale.w() = 0.0f;
+    GuardBandOffset.x() = cx + 2047.5f;
+    GuardBandOffset.y() = cy + 2047.5f;
+    GuardBandOffset.z() = zCentre;
+    GuardBandOffset.w() = 0.0f;
+    Scissor.X = bracketInt(0, EA::Math::floatToInt(x), GetScreenWidth() - 1);
+    Scissor.Y = bracketInt(0, EA::Math::floatToInt(y), GetScreenHeight() - 1);
+    Scissor.W = bracketInt(0, EA::Math::floatToInt(w), GetScreenWidth() - Scissor.X);
+    Scissor.H = bracketInt(0, EA::Math::floatToInt(h), GetScreenHeight() - Scissor.Y);
+    SortZRange = 40000.0f;
+    SortZScale.x() = 1023.0f;
+    SortZScale.y() = 0.0f;
+    SortZScale.z() = 0.0f;
+    SortZScale.w() = 1023.0f / 40000.0f;
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", SetTVDisplayFormat__15cPS2GraphicsMan15GMDisplayFormat);
 #ifdef SKIP_ASM
@@ -461,11 +763,266 @@ void cPS2GraphicsMan::DrawFrame()
 }
 #endif
 
+#ifdef SKIP_ASM
+// The clip outcode of a point already in clip space, an inline.
+inline int cPS2GraphicsMan::projOutCode(const t4Vector& point)
+{
+    int code = 0;
+    if (point.x() < ScreenMin.x()) {
+        code = 2;
+    }
+    if (ScreenMax.x() < point.x()) {
+        code |= 1;
+    }
+    if (point.y() < ScreenMin.y()) {
+        code |= 8;
+    }
+    if (ScreenMax.y() < point.y()) {
+        code |= 4;
+    }
+    if (point.w() < 0.0f) {
+        code ^= 0x2F;
+    } else {
+        if (point.z() > ScreenMin.z()) {
+            code |= 0x20;
+        }
+        if (point.z() < ScreenMax.z()) {
+            code |= 0x10;
+        }
+    }
+    return code;
+}
+#endif
+
 INCLUDE_ASM("render/ps2graphicsman", DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorT2T2RC5tARGB);
+#ifdef SKIP_ASM
+// A screen-facing sprite of size around position: skipped when both corners are outside the same side of the clip
+// bounds, otherwise a GS sprite (ST, RGBAQ and XYZ2, then ST and XYZ2) queued with the draw state.
+void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
+                                 const tARGB& colour)
+{
+    ComputeNetMatrix();
+    t4Vector centre = ScreenNetMatrix * position;
+    float width = size.Vector.X;
+    float height = size.Vector.Y;
+    float inverseW = 1.0f / centre.w();
+    centre.x() *= inverseW;
+    centre.y() *= inverseW;
+    centre.w() = inverseW;
+    t4Vector half(ScreenMatrix.Rows[0].x() * width * inverseW, ScreenMatrix.Rows[1].y() * height * inverseW, 0.0f,
+                  0.0f);
+    t4Vector low = centre - half;
+    t4Vector high = centre + half;
+    if (projOutCode(low) & projOutCode(high)) {
+        return;
+    }
+    unsigned long* start = VifPtr;
+    *VifPtr++ = 0x10000005;
+    *VifPtr++ = 0;
+    *VifPtr++ = 0;
+    *VifPtr++ = 0x5000000400000000;
+    *VifPtr++ = 0x6400000000008001;
+    *VifPtr++ = 0x525120;
+    *VifPtr++ = 0x56;
+    *VifPtr++ = floatBits(uv0.Vector.X) | static_cast<long>(floatBits(uv0.Vector.Y)) << 32;
+    *VifPtr++ = static_cast<long>(static_cast<int>(colour.R * 128.0f)) |
+                static_cast<long>(static_cast<int>(colour.G * 128.0f)) << 8 |
+                static_cast<long>(static_cast<int>(colour.B * 128.0f)) << 16 |
+                static_cast<long>(static_cast<int>(colour.A * 128.0f)) << 24 | static_cast<long>(floatBits(1.0f)) << 32;
+    *VifPtr++ = static_cast<int>(low.x()) | static_cast<long>(static_cast<int>(low.y())) << 16 |
+                static_cast<long>(static_cast<int>(low.z() * low.w())) << 32;
+    *VifPtr++ = floatBits(uv1.Vector.X) | static_cast<long>(floatBits(uv1.Vector.Y)) << 32;
+    *VifPtr++ = static_cast<int>(high.x()) | static_cast<long>(static_cast<int>(high.y())) << 16 |
+                static_cast<long>(static_cast<int>(high.z() * high.w())) << 32;
+    unsigned long* end = VifPtr;
+    VifPtr += 2;
+    AddDMAToWorld(start, end, false);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCcffffRC5tARGBf);
+#ifdef SKIP_ASM
+// Draws text at (x, y) on the plane at depth z as one GS sprite per glyph, scaled by (scaleX, scaleY), with texture
+// coordinates scaled by (scaleU, scaleV). An orthographic view maps the corners through the screen matrix; a perspective
+// one projects each glyph's centre and sizes it by 1 / w.
+void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* text, float scaleX, float scaleY,
+                                   float scaleU, float scaleV, const tARGB& colour, float z)
+{
+    ComputeNetMatrix();
+    unsigned long* out = VifPtr;
+    unsigned long* start = out;
+    out += 10;
+    int count = 0;
+    if (ViewportStack[mViewportStackIdx].Projection != PROJECTION_PERSPECTIVE) {
+        float depth = ScreenMatrix.Rows[2].z() * z + ScreenMatrix.Rows[3].z();
+        t4Vector topLeft;
+        t4Vector bottomRight;
+        topLeft.z() = depth;
+        topLeft.w() = 1.0f;
+        bottomRight.z() = depth;
+        bottomRight.w() = 1.0f;
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(static_cast<unsigned char>(*text));
+            if (glyph) {
+                count++;
+                t2Vector uv0(glyph->u * scaleU, glyph->v * scaleV);
+                t2Vector uv1((glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                topLeft.x() =
+                    (x + glyph->xoffset * scaleX) * ScreenMatrix.Rows[0].x() + ScreenMatrix.Rows[3].x();
+                topLeft.y() =
+                    (y + glyph->yoffset * scaleY) * ScreenMatrix.Rows[1].y() + ScreenMatrix.Rows[3].y();
+                bottomRight.x() = topLeft.x() + glyph->width * scaleX * ScreenMatrix.Rows[0].x();
+                bottomRight.y() = topLeft.y() + glyph->height * scaleY * ScreenMatrix.Rows[1].y();
+                out[0] = floatBits(uv0.Vector.X) | static_cast<long>(floatBits(uv0.Vector.Y)) << 32;
+                out[1] = static_cast<int>(topLeft.x()) | static_cast<long>(static_cast<int>(topLeft.y())) << 16 |
+                         static_cast<long>(static_cast<int>(topLeft.z())) << 32;
+                out[2] = floatBits(uv1.Vector.X) | static_cast<long>(floatBits(uv1.Vector.Y)) << 32;
+                out[3] = static_cast<int>(bottomRight.x()) |
+                         static_cast<long>(static_cast<int>(bottomRight.y())) << 16 |
+                         static_cast<long>(static_cast<int>(bottomRight.z())) << 32;
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    } else {
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(static_cast<unsigned char>(*text));
+            if (glyph) {
+                count++;
+                t2Vector uv0(glyph->u * scaleU, glyph->v * scaleV);
+                t2Vector uv1((glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                t2Vector half(glyph->width * scaleX * 0.5f, glyph->height * scaleY * 0.5f);
+                t4Vector centre(x + glyph->xoffset * scaleX + half.Vector.X, y + glyph->yoffset * scaleY + half.Vector.Y, z, 1.0f);
+                t4Vector projected = ScreenNetMatrix * centre;
+                float inverseW = 1.0f / projected.w();
+                projected.x() *= inverseW;
+                projected.y() *= inverseW;
+                projected.w() = inverseW;
+                t4Vector extent(ScreenMatrix.Rows[0].x() * half.Vector.X * inverseW,
+                                ScreenMatrix.Rows[1].y() * half.Vector.Y * inverseW, 0.0f, 0.0f);
+                t4Vector topLeft = projected - extent;
+                t4Vector bottomRight = projected + extent;
+                out[0] = floatBits(uv0.Vector.X) | static_cast<long>(floatBits(uv0.Vector.Y)) << 32;
+                out[1] = static_cast<int>(topLeft.x()) | static_cast<long>(static_cast<int>(topLeft.y())) << 16 |
+                         static_cast<long>(static_cast<int>(topLeft.z() * topLeft.w())) << 32;
+                out[2] = floatBits(uv1.Vector.X) | static_cast<long>(floatBits(uv1.Vector.Y)) << 32;
+                out[3] = static_cast<int>(bottomRight.x()) |
+                         static_cast<long>(static_cast<int>(bottomRight.y())) << 16 |
+                         static_cast<long>(static_cast<int>(bottomRight.z() * bottomRight.w())) << 32;
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    }
+    start[0] = (count * 2 + 4) | 0x10000000;
+    start[1] = 0;
+    start[2] = 0;
+    start[3] = static_cast<unsigned long>(static_cast<unsigned int>(count * 2 + 3) | 0x50000000) << 32;
+    start[4] = 0x2400000000000001;
+    start[5] = 0x10;
+    start[6] = 0x56;
+    start[7] = static_cast<long>(static_cast<int>(colour.R * 242.25f)) |
+               static_cast<long>(static_cast<int>(colour.G * 242.25f)) << 8 |
+               static_cast<long>(static_cast<int>(colour.B * 242.25f)) << 16 |
+               static_cast<long>(static_cast<int>(colour.A * 128.0f)) << 24 | static_cast<long>(floatBits(1.0f)) << 32;
+    start[8] = static_cast<unsigned long>(count) | (1UL << 15) | (1UL << 58) | (4UL << 60);
+    start[9] = 0x5252;
+    VifPtr = out + 2;
+    AddDMAToWorld(start, out, false);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCUsffffRC5tARGBf);
+#ifdef SKIP_ASM
+// Draws text at (x, y) on the plane at depth z as one GS sprite per glyph, scaled by (scaleX, scaleY), with texture
+// coordinates scaled by (scaleU, scaleV). An orthographic view maps the corners through the screen matrix; a perspective
+// one projects each glyph's centre and sizes it by 1 / w.
+void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned short* text, float scaleX, float scaleY,
+                                   float scaleU, float scaleV, const tARGB& colour, float z)
+{
+    ComputeNetMatrix();
+    unsigned long* out = VifPtr;
+    unsigned long* start = out;
+    out += 10;
+    int count = 0;
+    if (ViewportStack[mViewportStackIdx].Projection != PROJECTION_PERSPECTIVE) {
+        float depth = ScreenMatrix.Rows[2].z() * z + ScreenMatrix.Rows[3].z();
+        t4Vector topLeft;
+        t4Vector bottomRight;
+        topLeft.z() = depth;
+        topLeft.w() = 1.0f;
+        bottomRight.z() = depth;
+        bottomRight.w() = 1.0f;
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(*text);
+            if (glyph) {
+                count++;
+                t2Vector uv0(glyph->u * scaleU, glyph->v * scaleV);
+                t2Vector uv1((glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                topLeft.x() =
+                    (x + glyph->xoffset * scaleX) * ScreenMatrix.Rows[0].x() + ScreenMatrix.Rows[3].x();
+                topLeft.y() =
+                    (y + glyph->yoffset * scaleY) * ScreenMatrix.Rows[1].y() + ScreenMatrix.Rows[3].y();
+                bottomRight.x() = topLeft.x() + glyph->width * scaleX * ScreenMatrix.Rows[0].x();
+                bottomRight.y() = topLeft.y() + glyph->height * scaleY * ScreenMatrix.Rows[1].y();
+                out[0] = floatBits(uv0.Vector.X) | static_cast<long>(floatBits(uv0.Vector.Y)) << 32;
+                out[1] = static_cast<int>(topLeft.x()) | static_cast<long>(static_cast<int>(topLeft.y())) << 16 |
+                         static_cast<long>(static_cast<int>(topLeft.z())) << 32;
+                out[2] = floatBits(uv1.Vector.X) | static_cast<long>(floatBits(uv1.Vector.Y)) << 32;
+                out[3] = static_cast<int>(bottomRight.x()) |
+                         static_cast<long>(static_cast<int>(bottomRight.y())) << 16 |
+                         static_cast<long>(static_cast<int>(bottomRight.z())) << 32;
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    } else {
+        for (; *text; text++) {
+            const tGlyph* glyph = font.findChar(*text);
+            if (glyph) {
+                count++;
+                t2Vector uv0(glyph->u * scaleU, glyph->v * scaleV);
+                t2Vector uv1((glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
+                t2Vector half(glyph->width * scaleX * 0.5f, glyph->height * scaleY * 0.5f);
+                t4Vector centre(x + glyph->xoffset * scaleX + half.Vector.X, y + glyph->yoffset * scaleY + half.Vector.Y, z, 1.0f);
+                t4Vector projected = ScreenNetMatrix * centre;
+                float inverseW = 1.0f / projected.w();
+                projected.x() *= inverseW;
+                projected.y() *= inverseW;
+                projected.w() = inverseW;
+                t4Vector extent(ScreenMatrix.Rows[0].x() * half.Vector.X * inverseW,
+                                ScreenMatrix.Rows[1].y() * half.Vector.Y * inverseW, 0.0f, 0.0f);
+                t4Vector topLeft = projected - extent;
+                t4Vector bottomRight = projected + extent;
+                out[0] = floatBits(uv0.Vector.X) | static_cast<long>(floatBits(uv0.Vector.Y)) << 32;
+                out[1] = static_cast<int>(topLeft.x()) | static_cast<long>(static_cast<int>(topLeft.y())) << 16 |
+                         static_cast<long>(static_cast<int>(topLeft.z() * topLeft.w())) << 32;
+                out[2] = floatBits(uv1.Vector.X) | static_cast<long>(floatBits(uv1.Vector.Y)) << 32;
+                out[3] = static_cast<int>(bottomRight.x()) |
+                         static_cast<long>(static_cast<int>(bottomRight.y())) << 16 |
+                         static_cast<long>(static_cast<int>(bottomRight.z() * bottomRight.w())) << 32;
+                out += 4;
+                x += glyph->advance * scaleX;
+            }
+        }
+    }
+    start[0] = (count * 2 + 4) | 0x10000000;
+    start[1] = 0;
+    start[2] = 0;
+    start[3] = static_cast<unsigned long>(static_cast<unsigned int>(count * 2 + 3) | 0x50000000) << 32;
+    start[4] = 0x2400000000000001;
+    start[5] = 0x10;
+    start[6] = 0x56;
+    start[7] = static_cast<long>(static_cast<int>(colour.R * 242.25f)) |
+               static_cast<long>(static_cast<int>(colour.G * 242.25f)) << 8 |
+               static_cast<long>(static_cast<int>(colour.B * 242.25f)) << 16 |
+               static_cast<long>(static_cast<int>(colour.A * 128.0f)) << 24 | static_cast<long>(floatBits(1.0f)) << 32;
+    start[8] = static_cast<unsigned long>(count) | (1UL << 15) | (1UL << 58) | (4UL << 60);
+    start[9] = 0x5252;
+    VifPtr = out + 2;
+    AddDMAToWorld(start, out, false);
+}
+#endif
 
 INCLUDE_ASM("render/ps2graphicsman", DrawMenuStrip__15cPS2GraphicsManiPC9tBxVertexi);
 #ifdef SKIP_ASM
@@ -1213,7 +1770,7 @@ unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 int cPS2GraphicsMan::CalcSortZ(const t4Vector& point)
 {
     ComputeNetMatrix();
-    return vu0CalcSortZ(point, CurrentNetMatrix, Unknown630);
+    return vu0CalcSortZ(point, CurrentNetMatrix, SortZScale);
 }
 
 // Rebuilds the matrices that depend on the view when it has changed. An inline: the functions below have it in line, the
@@ -1993,10 +2550,10 @@ void cPS2GraphicsMan::SetViewportWindow(float x, float y, float w, float h)
     ViewportStack[mViewportStackIdx].WindowY = y;
     ViewportStack[mViewportStackIdx].WindowW = w;
     ViewportStack[mViewportStackIdx].WindowH = h;
-    Scissor.X = bracketInt(0, static_cast<int>(x), GetScreenWidth() - 1);
-    Scissor.Y = bracketInt(0, static_cast<int>(y), GetScreenHeight() - 1);
-    Scissor.W = bracketInt(0, static_cast<int>(w), GetScreenWidth() - Scissor.X);
-    Scissor.H = bracketInt(0, static_cast<int>(h), GetScreenHeight() - Scissor.Y);
+    Scissor.X = bracketInt(0, EA::Math::floatToInt(x), GetScreenWidth() - 1);
+    Scissor.Y = bracketInt(0, EA::Math::floatToInt(y), GetScreenHeight() - 1);
+    Scissor.W = bracketInt(0, EA::Math::floatToInt(w), GetScreenWidth() - Scissor.X);
+    Scissor.H = bracketInt(0, EA::Math::floatToInt(h), GetScreenHeight() - Scissor.Y);
     mDrawStateMan->func_001C4C38(&Scissor);
 }
 #endif
@@ -2008,7 +2565,7 @@ void cPS2GraphicsMan::PopViewport()
     mViewportStackIdx--;
     tViewportEntry* entry = &ViewportStack[mViewportStackIdx];
     SetViewportWindow(entry->WindowX, entry->WindowY, entry->WindowW, entry->WindowH);
-    if (entry->Orthographic) {
+    if (entry->Projection != PROJECTION_PERSPECTIVE) {
         SetViewportOrthographic(entry->Left, entry->Top, entry->Right, entry->Bottom, entry->NearZ, entry->FarZ);
     } else {
         SetViewportPerspective(entry->FOV, entry->NearZ, entry->FarZ);
@@ -2114,34 +2671,6 @@ int cPS2GraphicsMan::GetCurrentField()
 #endif
 
 INCLUDE_ASM("render/ps2graphicsman", projOutCode__15cPS2GraphicsManRC8t4Vector);
-#ifdef SKIP_ASM
-int cPS2GraphicsMan::projOutCode(const t4Vector& point)
-{
-    int code = 0;
-    if (point.Vector.X < ScreenMin.Vector.X) {
-        code = 2;
-    }
-    if (ScreenMax.Vector.X < point.Vector.X) {
-        code |= 1;
-    }
-    if (point.Vector.Y < ScreenMin.Vector.Y) {
-        code |= 8;
-    }
-    if (ScreenMax.Vector.Y < point.Vector.Y) {
-        code |= 4;
-    }
-    if (point.Vector.W < 0.0f) {
-        return code ^ 0x2F;
-    }
-    if (ScreenMin.Vector.Z < point.Vector.Z) {
-        code |= 0x20;
-    }
-    if (point.Vector.Z < ScreenMax.Vector.Z) {
-        code |= 0x10;
-    }
-    return code;
-}
-#endif
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E8FD8__15cPS2GraphicsManPC8t4VectorPC8t4MatrixT2fi);
 #ifdef SKIP_ASM
@@ -2512,10 +3041,10 @@ INCLUDE_ASM("render/ps2graphicsman", SetView__15cPS2GraphicsManfffRC8t4Vector);
 void cPS2GraphicsMan::SetView(float xAngle, float zAngle, float yAngle, const t4Vector& position)
 {
     *CurrentView = t4Matrix::Identity;
-    CurrentView->Rows[1].Vector.Y = 0.0f;
-    CurrentView->Rows[2].Vector.Y = 1.0f;
-    CurrentView->Rows[1].Vector.Z = 1.0f;
-    CurrentView->Rows[2].Vector.Z = 0.0f;
+    CurrentView->Rows[1].y() = 0.0f;
+    CurrentView->Rows[2].y() = 1.0f;
+    CurrentView->Rows[1].z() = 1.0f;
+    CurrentView->Rows[2].z() = 0.0f;
     rotateMatrix(*CurrentView, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), -xAngle);
     rotateMatrix(*CurrentView, t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -zAngle);
     rotateMatrix(*CurrentView, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), -yAngle);
