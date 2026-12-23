@@ -465,10 +465,10 @@ int func_002315E0(cBXAudio* audio, int id)
     int result = 0;
     tAIUnknownTable* table = &D_0032B390;
     tAIUnknownRoster* roster = &table->Roster;
-    tAudioUnknown498* results = reinterpret_cast<tAudioUnknown498*>(table->Unknown3264);
+    tAIUnknown3264* results = &table->Unknown3264;
     for (int i = 0; i < roster->Count; i++) {
         if (roster->Entries[i].Unknown65 == id) {
-            tAudioUnknownBC* rider = &results->Unknown30[i];
+            tAIUnknown3294* rider = &results->Unknown30[i];
             int low = 0;
             int high = 0;
             int first = 0;
@@ -582,7 +582,7 @@ int func_00231800(cBXAudio* audio)
     int id = -1;
     tAIUnknownTable* table = &D_0032B390;
     tAIUnknownRoster* roster = &table->Roster;
-    tAudioUnknown498* results = reinterpret_cast<tAudioUnknown498*>(table->Unknown3264);
+    tAIUnknown3264* results = &table->Unknown3264;
     for (int i = 0; i < roster->Count; i++) {
         int current = roster->Entries[results->Unknown00[i]].Unknown65;
         if (current >= 0) {
@@ -666,7 +666,7 @@ int func_00231AF8(cBXAudio* audio)
         return 0;
     }
     int id = roster->Entries[0].Unknown65;
-    int place = func_0016BAA8(*reinterpret_cast<int*>(&table->Unknown3264[0xAC]), roster->Unknown31C);
+    int place = func_0016BAA8(table->Unknown3264.Unknown30[0].Unknown7C, roster->Unknown31C);
     int medal = 0;
     switch (place) {
     case 0:
@@ -710,7 +710,7 @@ void func_00231C50(cBXAudio* audio)
     int kind = 2;
     tAIUnknownTable* table = &D_0032B390;
     tAIUnknownRoster* roster = &table->Roster;
-    tAudioUnknown498* results = reinterpret_cast<tAudioUnknown498*>(table->Unknown3264);
+    tAIUnknown3264* results = &table->Unknown3264;
     if (roster->Unknown320 == 4) {
         int id = -1;
         int found = 0;

@@ -268,13 +268,30 @@ int func_00164110(int count);
 
 // One of the six records in the table's results (unnamed). Size 0xBC.
 struct tAIUnknown3294 {
-    /* 0x00 */ char Unknown00[0x7C];
+    /* 0x00 */ char Unknown00[0x10];
+    /* 0x10 */ int Unknown10;
+    /* 0x14 */ int Unknown14;
+    /* 0x18 */ int Unknown18;
+    /* 0x1C */ int Unknown1C;
+    /* 0x20 */ char Unknown20[0x28];
+    /* 0x48 */ int Unknown48;
+    /* 0x4C */ char Unknown4C[0x10];
+    /* 0x5C */ float Unknown5C; // three times in seconds
+    /* 0x60 */ float Unknown60;
+    /* 0x64 */ float Unknown64;
+    /* 0x68 */ char Unknown68[4];
+    /* 0x6C */ float Unknown6C;
+    /* 0x70 */ char Unknown70[0xC];
     /* 0x7C */ int Unknown7C;
-    /* 0x80 */ char Unknown80[0x3C];
+    /* 0x80 */ char Unknown80[0x34];
+    /* 0xB4 */ int UnknownB4[2]; // one per player
 };
 
 // The results of a race at 0x3264 of the table (unnamed). Size 0x498.
 struct tAIUnknown3264 {
+    // Descriptive name: a rider's record.
+    tAIUnknown3294* getRecord(int index) { return &Unknown30[index]; }
+
     /* 0x00 */ int Unknown00[6]; // the riders' numbers by place
     /* 0x18 */ int Unknown18[6]; // another order of the riders
     /* 0x30 */ tAIUnknown3294 Unknown30[6];
@@ -360,7 +377,7 @@ public:
     const unsigned short* func_0016B3F8(int course);
     const unsigned short* func_0016B4C0(int course);
     const unsigned short* func_0016B588(int course);
-    int func_0016B650(int course);
+    int func_0016B650(int track); // the text id of a track
     float func_0016B6D8(int course);
     float func_0016B7B0(int course);
     int func_0016B860(int course);
@@ -377,7 +394,6 @@ public:
     void func_001646B0(int id, int board, tRiderStat* stats);
     void func_00165468(tAIUnknownTableSlot* slot, tBoardInfo* board, tRiderStat* stats);
     int func_00164730(int id);
-    int func_0016B650(int track); // the text id of a track
     int func_00164840(int id);
     const unsigned short* func_00164808(int id);
     const unsigned short* func_001634C0(int n);

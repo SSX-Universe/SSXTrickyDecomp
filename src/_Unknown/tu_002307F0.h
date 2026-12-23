@@ -16,26 +16,6 @@ struct tAudioUnknown7C {
     /* 0x04 */ int Unknown04[30];
 };
 
-// The results of a race at 0x3264 of D_0032B390 (tAIUnknownTable::Unknown3264). Size 0x498.
-struct tAudioUnknownBC {
-    /* 0x00 */ char Unknown00[0x18];
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
-    /* 0x20 */ char Unknown20[0x28];
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ char Unknown4C[0x20];
-    /* 0x6C */ float Unknown6C;
-    /* 0x70 */ char Unknown70[0xC];
-    /* 0x7C */ int Unknown7C;
-    /* 0x80 */ char Unknown80[0x34];
-    /* 0xB4 */ int UnknownB4[2]; // one per player
-};
-struct tAudioUnknown498 {
-    /* 0x00 */ int Unknown00[6]; // the riders' numbers by place
-    /* 0x18 */ char Unknown18[0x18];
-    /* 0x30 */ tAudioUnknownBC Unknown30[6];
-};
-
 // An entry of D_0032ECA0, ended by a negative number. Size 0x10.
 struct tAudioUnknown10 {
     /* 0x0 */ int Unknown0; // a character

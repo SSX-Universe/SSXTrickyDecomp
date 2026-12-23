@@ -39,7 +39,7 @@ inline int getLevel(int pad)
 // Descriptive name: getRecord.
 inline tAIUnknown3294* getRecord(int pad)
 {
-    return reinterpret_cast<tAIUnknown3264*>(D_0032B390.Unknown3264)->getRecord(D_0032B390.func_00166598(pad));
+    return D_0032B390.Unknown3264.getRecord(D_0032B390.func_00166598(pad));
 }
 
 // The roster's mode.

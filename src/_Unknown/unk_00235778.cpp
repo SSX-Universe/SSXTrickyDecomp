@@ -1,5 +1,6 @@
 #include "common.h"
+#include "sound/bxaudio.h"
 
-void func_00235778()
+void cBXAudio::func_00235778(int)
 {
 }

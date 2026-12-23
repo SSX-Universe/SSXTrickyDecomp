@@ -62,7 +62,7 @@ class cAIUnknown3E0Part99B0 {
 public:
     cAIUnknown3E0Part99B0();
     void func_0012DFD0();
-    void func_0012E008(cBoarder* boarder, int arg2, int arg3, int arg4);
+    void func_0012E008(cBoarder* boarder, int arg, const t4Vector& a, const t4Vector& b);
     void func_0012E0E8(cBoarder* boarder);
     void func_0012E6E8(cBoarder* boarder);
     void func_0012E918();
@@ -87,7 +87,7 @@ public:
     void func_001350C0(cBoarder* boarder);
     void func_00135170();
     void func_00135200();
-    void func_00135258(cBoarder* boarder, int arg2, int arg3, int arg4);
+    void func_00135258(cBoarder* boarder, int arg, const t4Vector& a, const t4Vector& b);
     void func_00135268(cBoarder* boarder);
 
     /* 0x0000 */ cAIUnknown3E0Part0 Unknown0000;
@@ -284,11 +284,11 @@ void cAIUnknown3E0::func_00135200()
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", func_00135258__13cAIUnknown3E0P8cBoarderiii);
+INCLUDE_ASM("ai/boarderrender", func_00135258__13cAIUnknown3E0P8cBoarderiRC8t4VectorT3);
 #ifdef SKIP_ASM
-void cAIUnknown3E0::func_00135258(cBoarder* boarder, int arg2, int arg3, int arg4)
+void cAIUnknown3E0::func_00135258(cBoarder* boarder, int arg, const t4Vector& a, const t4Vector& b)
 {
-    Unknown99B0.func_0012E008(boarder, arg2, arg3, arg4);
+    Unknown99B0.func_0012E008(boarder, arg, a, b);
 }
 #endif
 
@@ -433,11 +433,11 @@ void cBoarderRender::func_00136E38(tBoarderRenderMatrix* out)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", func_00136E70__15cBoarderHandleriii);
+INCLUDE_ASM("ai/boarderrender", func_00136E70__15cBoarderHandleriRC8t4VectorT2);
 #ifdef SKIP_ASM
-void cBoarderHandler::func_00136E70(int arg1, int arg2, int arg3)
+void cBoarderHandler::func_00136E70(int arg, const t4Vector& a, const t4Vector& b)
 {
-    Unknown3E0->func_00135258(this, arg1, arg2, arg3);
+    Unknown3E0->func_00135258(this, arg, a, b);
 }
 #endif
 

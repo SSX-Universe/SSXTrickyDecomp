@@ -98,32 +98,6 @@ void func_002459B0(int mode, char* file);  // the picture of a game mode
 void func_00245A48(int track, char* file); // the picture of a track
 void func_00245B68(int rider, char* file); // the picture of a rider
 
-// A record of the array below (0xBC bytes).
-class tAIUnknown3294 {
-public:
-    /* 0x00 */ char Unknown00[0x10];
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ char Unknown18[4];
-    /* 0x1C */ int Unknown1C;
-    /* 0x20 */ char Unknown20[0x28];
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ char Unknown4C[0x10];
-    /* 0x5C */ float Unknown5C; // three times in seconds
-    /* 0x60 */ float Unknown60;
-    /* 0x64 */ float Unknown64;
-    /* 0x68 */ char Unknown68[0x54];
-};
-
-// The object at 0x3264 of the game-data table: a record per rider of the race.
-class tAIUnknown3264 {
-public:
-    tAIUnknown3294* getRecord(int index) { return &Unknown30[index]; }
-
-    /* 0x00 */ char Unknown00[0x30];
-    /* 0x30 */ tAIUnknown3294 Unknown30[6];
-};
-
 // One of the prizes a race gave (0xC bytes); D_003353F8 is their number.
 struct tAIUnknown335400 {
     /* 0x0 */ int Unknown00;

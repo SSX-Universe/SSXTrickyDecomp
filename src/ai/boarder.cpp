@@ -603,11 +603,11 @@ void cBoarder::func_0011A348(tPathEventNode* event)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011A798__8cBoarderiii);
+INCLUDE_ASM("ai/boarder", func_0011A798__8cBoarderiRC8t4VectorT2);
 #ifdef SKIP_ASM
-void cBoarder::func_0011A798(int arg1, int arg2, int arg3)
+void cBoarder::func_0011A798(int arg, const t4Vector& a, const t4Vector& b)
 {
-    Unknown5AE0->func_00136E70(arg1, arg2, arg3);
+    Unknown5AE0->func_00136E70(arg, a, b);
 }
 #endif
 

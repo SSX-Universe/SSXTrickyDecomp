@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 // Sorts count keys and moves the values along with them (unnamed).
-void func_002CFD90(int count, int* keys, int* values);
+void SORT_shell(int count, int* keys, int* values);
 
 #ifdef __cplusplus
 }

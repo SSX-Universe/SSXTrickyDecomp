@@ -1204,7 +1204,7 @@ void tAIUnknownTable::func_00165A40()
         riders[i] = i;
         keys[i] = BXrand();
     }
-    func_002CFD90(12, keys, riders);
+    SORT_shell(12, keys, riders);
     for (i = 0; i < Roster.Count; i++) {
         func_0016AE68(&D_00331EA8[riders[i]], 0, &Roster.Entries[i]);
     }
@@ -1228,7 +1228,7 @@ void tAIUnknownTable::func_00165B98()
         riders[i] = i;
         keys[i] = BXrand();
     }
-    func_002CFD90(12, keys, riders);
+    SORT_shell(12, keys, riders);
     for (i = 0; i < Roster.Count; i++) {
         func_0016AE68(&D_00331EA8[riders[i]], 0, &Roster.Entries[i]);
     }
