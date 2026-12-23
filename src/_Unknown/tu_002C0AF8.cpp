@@ -131,7 +131,8 @@ int PATH_createstream(int project, int track, char* path, int latency, void* opt
             }
             D_003495C8->Tracks[track] = self;
             if (PATH_numtracks(0x0F000000) == 1) {
-                func_00223648(PATHI_servicetask, PATHI_servicetimer, reinterpret_cast<void (*)()>(PATH_shutdown));
+                func_00223648(reinterpret_cast<int (*)()>(PATHI_servicetask), PATHI_servicetimer,
+                              reinterpret_cast<void (*)()>(PATH_shutdown));
             }
             self->Sound = func_002231D8(path, static_cast<SNDPLAYOPTS*>(opts), requests, maxchunks, mem, size);
             if (self->Sound < 0) {

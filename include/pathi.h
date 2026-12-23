@@ -22,7 +22,7 @@ struct PATHFINDNODE {
     /* 0x3 */ unsigned char Section; // the low 7 bits pick the event table's column; bit 7 is a flag
     /* 0x4 */ unsigned char Beats;   // beats in each bar
     /* 0x5 */ unsigned char Bars;    // parts of the node, 0 when it isn't divided
-    /* 0x6 */ signed char Sync;      // how the next node waits for this one: 0 not at all, -1 and 0x7F are special
+    /* 0x6 */ unsigned char Sync;    // how the next node waits for this one: 0 not at all, 0xFF and 0x7F are special
     /* 0x7 */ unsigned char SyncStep;
     /* 0x8 */ unsigned char SyncStart; // from 1
     /* 0x9 */ unsigned char LoopCount;
@@ -133,10 +133,11 @@ extern signed char D_003495D1;              // paused
 extern signed char D_003495D2;              // the volume percent new tracks get (volscale)
 extern signed char D_003495D3;              // the selected project's number, -1 when none is (pflock)
 extern PATHPROJECT D_003495E0[4];           // pfstates
-extern char* D_00349D30;                    // a buffer PATHI_init writes 'P' to
+extern char* D_00349D30;                    // the author string, "PATHAUTH: ... v11S" (SSX 3's pathlibauthor)
 
 void PATHI_error(const char* format, ...);
 int PATHI_init(void);
+char* PATH_version(void);
 int PATHI_switchproject(int index);
 PATHTRACK* PATHI_gettrackptr(unsigned int trackhandle);
 int PATHI_sampleoffset(int index);
@@ -146,7 +147,7 @@ int PATHI_routenode(int index, int value);
 void PATHI_seeknextnode(int index);
 int PATHI_queuenode(PATHTRACK* track, signed char purge);
 int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait);
-int PATHI_servicetask(void);
+void PATHI_servicetask(void);
 void PATHI_servicetimer(void);
 
 extern "C" {
@@ -155,7 +156,11 @@ short func_002BF320(short event, short track, PathLevel* level); // what an even
 short func_002BF490(short event, PATHTRACK* track, PathLevel* level);
 int func_002BF508(int index); // runs the first event on a track
 void func_002BFA78(short event); // takes the tracks back from an event
-char* func_002C0AE8(void);
+void func_002F5450(int status) __attribute__((noreturn)); // the C library's exit
+
+// The game's side (sound/musicsys) takes the patch as signed: C names don't show it (SSX 3's two sides differ too).
+int pathxSND_play(int index, int priority, const char* name, unsigned int key, signed char volume, unsigned char patch,
+                  signed char purge);
 }
 
 // The game's side (sound/musicsys).
@@ -166,8 +171,6 @@ int func_002234E0(int index);                // whether it can take a request
 int func_002235A0(int index);                // the time left in its queue
 void func_00223648(int (*timerCallback)(), void (*callback)(), void (*shutdown)());
 void func_00223710();
-int func_00223950(int index, int priority, const char* name, unsigned int key, signed char volume, signed char patch,
-                  signed char purge);
 void func_00223A90(int index, int hold);
 int func_00223AC0(int index, int value, int time); // fades a player's volume
 int func_00223B70(int index, int value);           // sets it

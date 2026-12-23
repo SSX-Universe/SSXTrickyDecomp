@@ -338,12 +338,12 @@ int func_00223780(int index, int* currentTime, int* timeToEnd)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00223950__FiiPCcUiScScSc);
+INCLUDE_ASM("sound/musicsys", pathxSND_play);
 #ifdef SKIP_ASM
 int func_00223B70(int index, int value);
 
 // Queues a file on a PATH slot, or plays a bank sound on it.
-int func_00223950(int index, int priority, const char* name, unsigned int key, signed char volume, signed char patch,
+int pathxSND_play(int index, int priority, const char* name, unsigned int key, signed char volume, signed char patch,
                   signed char purge)
 {
     int result;
@@ -959,6 +959,7 @@ void cMusicSys::func_002253E8(int arg)
 
 INCLUDE_ASM("sound/musicsys", func_00225408__9cMusicSysi);
 #ifdef SKIP_ASM
+// Nothing calls this: that the argument is a latency comes from the stream's function only.
 void cMusicSys::func_00225408(int latency)
 {
     if (mSongInstance) {

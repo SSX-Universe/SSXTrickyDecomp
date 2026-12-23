@@ -34,6 +34,9 @@ int SNDSTRM_create(struct SNDPLAYOPTS* opts, int requests, int packets, void* bu
 int SNDBANK_patchinfo(int bank, int patch, void* format, void* info, unsigned int* samples); // a patch's sample info
 int SNDMIDI_play(struct SNDPLAYOPTS* opts, const char* data, int bank, int drumbank); // plays a MIDI file
 
+// The game's side of PathFinder (sound/musicsys): queues a file on a player, or plays a bank sound on it.
+int pathxSND_play(int index, int priority, const char* name, unsigned int key, signed char volume, signed char patch,
+                  signed char purge);
 
 float fmodf(float x, float y); // fmodf
 
