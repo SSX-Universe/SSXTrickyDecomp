@@ -155,6 +155,8 @@ tMIR cBoolMenuItem::input()
     exception for now (2026-12-23): use it only where retail has `cvt.w.s $f4` followed at once by `mfc1`, call it
     at every such site rather than at some of them, and never write the sequence as asm inside a function. It is
     marked for review in the final clean-up.
+  - Also allowed: `src/math/vector.h`'s operators for `t4Vector` (`+`, `-`, `+=`, `-=` and `*=`). EA hand-written VU0 code,
+    user-approved on SSX 3's terms.
 - Use C++ casts in new code: `static_cast` between related classes, `reinterpret_cast` for pointer/integer
   reinterpretation. Avoid C-style casts.
 - Keep the statement order needed for a match, but otherwise write the most natural form. Split long
