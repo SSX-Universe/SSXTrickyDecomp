@@ -30,10 +30,12 @@ public:
     void initCells();
     // Descriptive name: Sets the alpha of the snowfall.
     void setAlpha(float alpha);
-    void func_001C90D0(float density);
+    // Descriptive name: Sets the density of the snowfall.
+    void setDensity(float density);
     // Descriptive name: Sets the size of a snowfall cell.
     void setCellSize(float size);
-    void func_001C91C0(float first, float second);
+    // Descriptive name: Sets the near and far range of the snowfall.
+    void setRange(float first, float second);
     // Descriptive name: Sets the velocity of the snowfall.
     void setVelocity(const t4Vector& velocity);
     void func_001C9218();

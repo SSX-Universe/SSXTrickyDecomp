@@ -45,7 +45,7 @@ bool cBoarder::updateTweak(bool start, int tweak)
                 Unknown5820.evGrabHold(Unknown46C0.getCurrentAnimID(0));
             }
             Unknown1EC++;
-            D_00343050->func_00218E20(this);
+            gpBXAudio->func_00218E20(this);
         }
         if (Unknown1E8 == 4 && Unknown46C0.getCurrentAnimCategory(0) == 0x10 && !Unknown46C0.isCurrentAnimEventSet(3, 0)) {
             if (Unknown46C0.isCurrentAnimEventJustSet(1, 0)) {
@@ -58,7 +58,7 @@ bool cBoarder::updateTweak(bool start, int tweak)
             return true;
         }
         if (Unknown1E4 != tweak || Unknown1E8 != 0) {
-            D_00343050->func_00218E28(this);
+            gpBXAudio->func_00218E28(this);
             if (Unknown46C0.getCurrentAnimCategory(0) == 0xF) {
                 Unknown46C0.stopKind(0xF);
             } else if (Unknown46C0.getCurrentAnimCategory(0) == 0xE) {
@@ -89,7 +89,7 @@ bool cBoarder::updateTweak(bool start, int tweak)
                         Unknown46C0.play(row[i][2], 0, 5);
                         Unknown5820.setGrabPower(row[i][2]);
                         Unknown1E8 = 1;
-                        D_00343050->Tweak(this);
+                        gpBXAudio->Tweak(this);
                     }
                     break;
                 }
@@ -205,7 +205,7 @@ void cBoarder::playBadReaction()
                 Unknown46C0.clearGraftingMask();
             }
             if (Unknown428 != 6) {
-                func_00235468(D_00343050, this);
+                func_00235468(gpBXAudio, this);
             }
             Unknown30 = -1;
         }
@@ -227,7 +227,7 @@ void cBoarder::playGoodReaction()
                                         Unknown79C.getMask(index, 8) | Unknown79C.getMask(index, 2));
                 Unknown46C0.play(0x214, 0, 5);
                 Unknown46C0.clearGraftingMask();
-                func_00235298(D_00343050, this, Unknown34);
+                func_00235298(gpBXAudio, this, Unknown34);
             }
             Unknown2C = -1;
         }

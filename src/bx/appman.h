@@ -42,7 +42,8 @@ public:
     /* 0x000 */ int Unknown000; // how many entries are filled in
     /* 0x004 */ tAIUnknown64Entry Unknown004[12];
 };
-const char* func_00186350(cAIUnknown64* list, int index);
+// Descriptive name: the name of a model in the list.
+const char* getModelEntryName(cAIUnknown64* list, int index);
 
 // The particle textures (unnamed; the application keeps it at 0x30, allocated as "EffectsLoader"). Size 0x98.
 class cUnknown1CAEF8 {

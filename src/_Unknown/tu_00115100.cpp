@@ -75,7 +75,7 @@ void cRaceHandler::func_00115100(cAI& ai)
             if (i < ai.Unknown88 - 1) {
                 behind = ai.Boarders[order[i + 1]];
             }
-            D_00343050->ChangePosition(ai.Boarders[order[i]], behind, ahead, ai.Boarders[order[i]]->Unknown110, i);
+            gpBXAudio->ChangePosition(ai.Boarders[order[i]], behind, ahead, ai.Boarders[order[i]]->Unknown110, i);
         }
         ai.Boarders[order[i]]->Unknown110 = i;
     }

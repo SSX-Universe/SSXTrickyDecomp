@@ -104,7 +104,7 @@ void tAIUnknownTable::setupStatPoints()
             for (int j = 0; j < 4; j++) {
                 MinStats[i][j] = extra->Stats[j];
                 CurrentStats[i][j] = MinStats[i][j];
-                MaxStats[i][j] = static_cast<int>(D_00331EA8[Slots[i].Unknown14->Unknown00].StatScale[j] * 0.4f + 0.5f);
+                MaxStats[i][j] = static_cast<int>(gRiderRecords[Slots[i].Unknown14->Unknown00].StatScale[j] * 0.4f + 0.5f);
                 if (D_003352AC) {
                     CurrentStats[i][j] = MaxStats[i][j];
                     MinStats[i][j] = MaxStats[i][j];

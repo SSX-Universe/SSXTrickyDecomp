@@ -51,7 +51,7 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
     int index;
     int i = 0;
 
-    sprintf(name, "%s_sky", func_00186350(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Unknown730->Unknown10));
+    sprintf(name, "%s_sky", getModelEntryName(&cAppMan::TheAppMan->Unknown64, cAppMan::TheAppMan->Unknown730->Unknown10));
     char* key = name;
     for (;;) {
         if (stricmp_(key, kCourseFileNames[i]) == 0) {

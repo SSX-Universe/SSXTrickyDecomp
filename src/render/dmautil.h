@@ -12,10 +12,13 @@ void dmaRecvVif1Normal(unsigned int madr, int qwc, int flags);     // VIF1 to me
 void dmaToScratchpad(void* madr, void* sadr, int qwc, int flags);  // channel 9
 void dmaFromScratchpad(void* sadr, void* madr, int qwc, int flags); // channel 8
 void sendVif1Chain(void* data, int flags);                         // VIF1 chain
-void func_002408C8(void* data, int flags);                         // GIF chain (SSX 3's sendGifChain)
+// Descriptive name: Sends a DMA chain to the GIF.
+void sendGifChain(void* data, int flags);                         // GIF chain (SSX 3's sendGifChain)
 void setDmaEnable(int enable);                                     // the DMA controller's enable bit
 unsigned long* RebaseChainRefs(unsigned long* chain);
-void func_00240A98(int data, int addrA, int addrB, int addrC);     // SSX 3's FlattenChain
-void func_00240C78(int data, int addrA, int addrB, int addrC);     // SSX 3's PackChainCntBlocks
+// Descriptive name: Turns a DMA chain into one flat block.
+void FlattenChain(int data, int addrA, int addrB, int addrC);     // SSX 3's FlattenChain
+// Descriptive name: Packs a DMA chain's blocks into CNT blocks.
+void PackChainCntBlocks(int data, int addrA, int addrB, int addrC);     // SSX 3's PackChainCntBlocks
 
 #endif /* RENDER_DMAUTIL_H */

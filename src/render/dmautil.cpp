@@ -161,9 +161,9 @@ void sendVif1Chain(void* data, int flags)
 }
 #endif
 
-INCLUDE_ASM("render/dmautil", func_002408C8__FPvi);
+INCLUDE_ASM("render/dmautil", sendGifChain__FPvi);
 #ifdef SKIP_ASM
-void func_002408C8(void* data, int flags)
+void sendGifChain(void* data, int flags)
 {
     if (flags & 4) {
         while (*D2_CHCR & 0x100) {
@@ -243,13 +243,13 @@ unsigned long* RebaseChainRefs(unsigned long* chain)
 }
 #endif
 
-INCLUDE_ASM("render/dmautil", func_00240A98__Fiiii);
+INCLUDE_ASM("render/dmautil", FlattenChain__Fiiii);
 #ifdef SKIP_ASM
 // Flattens a DMA chain in place into one block (SSX 3's FlattenChain): copies the cnt payloads after the first
 // quadword, turns the ref tags that point at addrA or addrB into calls of the two VU1 microprograms and the one at
 // addrC into a fixed quadword, copies the ret tag and its data last and writes the quadword count into the first tag.
 // Other tag ids do not advance the walk (such a chain never ends).
-void func_00240A98(int data, int addrA, int addrB, int addrC)
+void FlattenChain(int data, int addrA, int addrB, int addrC)
 {
     char* buf = reinterpret_cast<char*>(data);
     unsigned int programA = reinterpret_cast<unsigned int>(D_130) >> 3;
@@ -322,12 +322,12 @@ void func_00240A98(int data, int addrA, int addrB, int addrC)
 }
 #endif
 
-INCLUDE_ASM("render/dmautil", func_00240C78__Fiiii);
+INCLUDE_ASM("render/dmautil", PackChainCntBlocks__Fiiii);
 #ifdef SKIP_ASM
 // Rewrites a DMA chain in place as cnt blocks (SSX 3's PackChainCntBlocks): copies the cnt payloads, turns the ref
 // tags that point at addrA or addrB into calls of the two VU1 microprograms, and closes the block at the ref to addrC
 // (rebased onto the buffer) to open a new one; at the ret tag it closes the open block and copies the tag with its data.
-void func_00240C78(int chain, int addrA, int addrB, int addrC)
+void PackChainCntBlocks(int chain, int addrA, int addrB, int addrC)
 {
     char* buf = reinterpret_cast<char*>(chain);
     unsigned int programA = reinterpret_cast<unsigned int>(D_130) >> 3;

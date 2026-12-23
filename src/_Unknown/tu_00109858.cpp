@@ -17,7 +17,7 @@ void cGroundMotion::gainFocus(int previous)
 {
     Unknown1DC = tUnknown1DC_0;
     Unknown08 = 0.0f;
-    D_00343050->func_00218B68(this);
+    gpBXAudio->func_00218B68(this);
 }
 #endif
 

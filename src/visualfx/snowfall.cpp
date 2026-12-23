@@ -61,9 +61,9 @@ void cSnowFallMan::setAlpha(float alpha)
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C90D0__12cSnowFallManf);
+INCLUDE_ASM("visualfx/snowfall", setDensity__12cSnowFallManf);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C90D0(float density)
+void cSnowFallMan::setDensity(float density)
 {
     Density = density;
     int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / 1000000.0f));
@@ -89,9 +89,9 @@ void cSnowFallMan::setCellSize(float size)
 }
 #endif
 
-INCLUDE_ASM("visualfx/snowfall", func_001C91C0__12cSnowFallManff);
+INCLUDE_ASM("visualfx/snowfall", setRange__12cSnowFallManff);
 #ifdef SKIP_ASM
-void cSnowFallMan::func_001C91C0(float first, float second)
+void cSnowFallMan::setRange(float first, float second)
 {
     Unknown4BC = first;
     Unknown4C0 = second;
@@ -218,7 +218,7 @@ void cSnowFallMan::render()
     tGameView* view = &cAppMan::TheAppMan->Unknown730->Views[cAppMan::TheAppMan->Unknown730->CurrentView];
     float density = view->Unknown14->Unknown18;
     if (density != Density) {
-        func_001C90D0(density);
+        setDensity(density);
     }
     cAIUnknownView* eye = &cAppMan::TheAppMan->Unknown730->Views[cAppMan::TheAppMan->Unknown730->CurrentView].View;
     t4Vector position = eye->Position - Offset;

@@ -39,7 +39,7 @@ void cUnknown195FF0::draw(int count, int cursor)
             x += LineIndent;
         }
         if (*Lines[i]) {
-            int length = func_0017CC48(Lines[i]);
+            int length = textLength(Lines[i]);
             int n;
             if (count == -1) {
                 drawn += length;
@@ -233,7 +233,7 @@ INCLUDE_ASM("_Unknown/tu_00196128", addText__14cUnknown195FF0PCUs);
 int cUnknown195FF0::addText(const unsigned short* text)
 {
     if (Text[0]) {
-        if (Text[func_0017CC48(Text) - 1] != '\\') {
+        if (Text[textLength(Text) - 1] != '\\') {
             appendText(Text, D_00337E58);
         }
         appendText(Text, text);
@@ -255,7 +255,7 @@ int cUnknown195FF0::addText(const char* text)
         return wrapText(0);
     }
     unsigned short* wide = new ("temp", 0x10) unsigned short[length];
-    func_0017CCB8(wide, text);
+    widenText(wide, text);
     int result = addText(wide);
     delete[] wide;
     return result;

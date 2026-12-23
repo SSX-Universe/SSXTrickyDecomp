@@ -109,7 +109,7 @@ int cStartScreen::unknownSlot6()
     D_00337FE8.func_00181A48(tRGB(0.0f, 0.0f, 0.0f));
     D_00337FE8.drawTexturedRect(0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     D_00337FE8.func_00181A48(tRGB(0.0f, 0.0f, 0.0f));
-    func_001FC178(getPicture(cAppMan::TheAppMan->Unknown728, 0x28), 0.0f, 0.0f, 1.0f, 1.0f, 0);
+    drawPictureSized(getPicture(cAppMan::TheAppMan->Unknown728, 0x28), 0.0f, 0.0f, 1.0f, 1.0f, 0);
     if (!Unknown44) {
         unknownSlot7();
     }
@@ -353,7 +353,7 @@ const unsigned short* cStartScreen::getText(int id)
     if (*text == '"') {
         text++;
     }
-    int length = func_0017CC48(text);
+    int length = textLength(text);
     if (length && text[length - 1] == '"') {
         text[length - 1] = 0;
     }
@@ -384,7 +384,7 @@ INCLUDE_ASM("main/loadscreens", func_001843E0__FPvffiff);
 void func_001843E0(void* record, float a, float b, int arg, float c, float d)
 {
     tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    func_001FC178(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
+    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
 }
 #endif
 

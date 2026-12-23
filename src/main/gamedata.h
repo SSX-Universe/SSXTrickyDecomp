@@ -75,7 +75,7 @@ public:
     /* 0x35 */ char Unknown35[3];
 };
 
-// A record of the array at 0x10 of the table (0x14 bytes each, one per index of D_00332148's rows).
+// A record of the array at 0x10 of the table (0x14 bytes each, one per index of gBoardInfo's rows).
 class tAIUnknownRecord14 {
 public:
     /* 0x00 */ tRiderId Unknown00;
@@ -91,7 +91,7 @@ public:
 class tAIUnknownCourseEntry {
 public:
     /* 0x00 */ char Unknown00[0xC]; // a name
-    /* 0x0C */ int Unknown0C; // an index into D_00331EA8
+    /* 0x0C */ int Unknown0C; // an index into gRiderRecords
     /* 0x10 */ int Unknown10;
 };
 // A part of the course table's record (unnamed, 0x70 bytes: tAIUnknownRecord150's A, B and C).
@@ -128,7 +128,7 @@ struct tSlotValue {
     /* 0x04 */ int Unknown04;
 };
 
-// Descriptive name: a track, an index into D_00332F28. An enum: resetOptions stores the bests' tracks and the ints around
+// Descriptive name: a track, an index into gVenueRecords. An enum: resetOptions stores the bests' tracks and the ints around
 // them in another order than for ints.
 enum tCourseId { COURSE_NONE = 13 }; // one more than the last course
 
@@ -285,7 +285,7 @@ public:
     /* 0x1C */ int Values[12];
 };
 
-// Descriptive names: the venues, named after the records of D_00332F28 they index. An enum, as retail's stores of one
+// Descriptive names: the venues, named after the records of gVenueRecords they index. An enum, as retail's stores of one
 // move past stores of ints (onShow__23cSelectNextVenueOverlayi).
 enum tVenue {
     kVenueNone = -1,
@@ -330,8 +330,8 @@ public:
 
     /* 0x000 */ int Count; // the number of entries
     /* 0x004 */ tAIUnknownEntry Entries[6];
-    /* 0x31C */ tVenue Unknown31C; // an index into D_00332F28
-    /* 0x320 */ tGameMode Unknown320; // a mode (3 and 5 read D_00332F28)
+    /* 0x31C */ tVenue Unknown31C; // an index into gVenueRecords
+    /* 0x320 */ tGameMode Unknown320; // a mode (3 and 5 read gVenueRecords)
     /* 0x324 */ int Unknown324; // a random seed (BXrand)
     /* 0x328 */ int Unknown328; // another
     /* 0x32C */ int Unknown32C;
@@ -359,7 +359,7 @@ public:
     // Descriptive name: the first of the book's 30 entries that isn't done, -1 if all are.
     int getFirstNotDone();
 
-    /* 0x00 */ tRiderId Unknown00; // an index into the array at 0x10 of the table and into D_00332148
+    /* 0x00 */ tRiderId Unknown00; // an index into the array at 0x10 of the table and into gBoardInfo
     /* 0x04 */ bool Unknown04;
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C;
@@ -398,24 +398,26 @@ struct tRiderStat {
     /* 0x0C */ int Total;
 };
 
-extern tAIUnknown331EA8 D_00331EA8[];
-extern tBoardInfo D_00332148[][12];
+// Descriptive name: One record per rider, indexed by the rider's number.
+extern tAIUnknown331EA8 gRiderRecords[];
+// Descriptive name: The board records, by rider and board ([][12]).
+extern tBoardInfo gBoardInfo[][12];
 
 // Two inline accessors for the tables above. That the original had them is an inference: retail adds the index before the
-// table's address at all 33 uses of D_00331EA8 that a scan found, 27 of them for a field at a nonzero offset, and at all
-// 10 of D_00332148, 2 of them so. Our compiler puts the address first there when the element is indexed directly, and the
+// table's address at all 33 uses of gRiderRecords that a scan found, 27 of them for a field at a nonzero offset, and at all
+// 10 of gBoardInfo, 2 of them so. Our compiler puts the address first there when the element is indexed directly, and the
 // index first through a reference, a pointer or an inline. Use them where retail has the index first at a nonzero offset,
 // and plain indexing where it has the address first (StatScale) or where the offset is 0, which says nothing.
 // Descriptive name: a rider's record.
 inline const tAIUnknown331EA8& riderRecord(int rider)
 {
-    return D_00331EA8[rider];
+    return gRiderRecords[rider];
 }
 
 // Descriptive name: the record of one of a rider's boards.
 inline const tBoardInfo& riderBoard(int rider, int board)
 {
-    return D_00332148[rider][board];
+    return gBoardInfo[rider][board];
 }
 
 extern int D_003352AC;

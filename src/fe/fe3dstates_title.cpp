@@ -218,7 +218,7 @@ cFE3DState* cFE3DStateDVDContent::createNextState()
         }
     } else if (Unknown30 == Unknown6C) {
         char name[256];
-        tAIUnknown331EA8* rider = &D_00331EA8[Unknown68->Unknown140->ID];
+        tAIUnknown331EA8* rider = &gRiderRecords[Unknown68->Unknown140->ID];
         sprintf(name, "data/video/cv_%s.mpc", rider->Prefix);
         state->setFileName(name);
     } else if (Unknown30 == Unknown74) {
@@ -1376,7 +1376,7 @@ void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
     if (Unknown30 == Unknown6C) {
         static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown110)->setAsciiString(D_00348068[next->ID]);
         // A sum rather than an index: retail's addition has the scaled number first and the table's address second.
-        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->setAsciiString((D_00331EA8 + next->ID)->Unknown04);
+        static_cast<cFE3DWSingleLineText*>(Unknown60->Unknown114)->setAsciiString((gRiderRecords + next->ID)->Unknown04);
         Unknown60->format();
     }
     if (Unknown30 == Unknown3C) {
@@ -2182,7 +2182,7 @@ void cFE3DStateVenueSel::onCreateScreen()
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
     menu->Unknown158 = 1;
     for (int i = 0; i < 10; i++) {
-        tAIUnknownRecord* record = &D_00332F28[D_003A8AF0[i]];
+        tAIUnknownRecord* record = &gVenueRecords[D_003A8AF0[i]];
         const char* name = record->Unknown04;
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->Unknown5C);
