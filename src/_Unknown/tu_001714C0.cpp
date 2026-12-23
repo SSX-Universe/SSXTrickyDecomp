@@ -150,3 +150,11 @@ INCLUDE_ASM("_Unknown/tu_001714C0", __tf9CamRegion);
 INCLUDE_ASM("_Unknown/tu_001714C0", _$_9CamRegion);
 
 INCLUDE_ASM("_Unknown/tu_001714C0", func_00171FB8);
+
+INCLUDE_ASM("_Unknown/tu_001714C0", func_00171FE0);
+
+INCLUDE_ASM("_Unknown/tu_001714C0", func_00172020);
+
+INCLUDE_ASM("_Unknown/tu_001714C0", func_00172050);
+
+INCLUDE_ASM("_Unknown/tu_001714C0", func_00172080);
