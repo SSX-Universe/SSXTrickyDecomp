@@ -699,7 +699,6 @@ int tAIUnknownTable::func_00164368(int id)
 
 INCLUDE_ASM("main/gamedata", func_00164398__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-// 97.1%, see doc/problematic_functions.md
 int tAIUnknownTable::func_00164398(int id, int stat)
 {
     int index = func_00166550(id);
@@ -708,11 +707,11 @@ int tAIUnknownTable::func_00164398(int id, int stat)
         CurrentStats[index][stat]++;
         Slots[index].Unknown18->Stats[stat]++;
         int rider = Slots[index].Unknown14->Unknown00;
-        Slots[index].Unknown18->ScaledPoints =
-            static_cast<int>((static_cast<float>(AvailablePoints[index]) / Unknown3840[index]) * PointScale[index]);
-        Slots[index].Unknown18->ScaledStats[stat] =
-            static_cast<int>((static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat]) *
-                  D_00331EA8[rider].StatScale[stat]);
+        // The points left and then the stat, as parts of their maximum; the match needs the name (97.1% without).
+        float ratio = static_cast<float>(AvailablePoints[index]) / Unknown3840[index];
+        Slots[index].Unknown18->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
+        ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
+        Slots[index].Unknown18->ScaledStats[stat] = static_cast<int>(ratio * D_00331EA8[rider].StatScale[stat]);
         return 1;
     }
     return 0;
@@ -721,7 +720,6 @@ int tAIUnknownTable::func_00164398(int id, int stat)
 
 INCLUDE_ASM("main/gamedata", func_001644E8__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-// 98.3%, see doc/problematic_functions.md
 int tAIUnknownTable::func_001644E8(int id, int stat)
 {
     int index = func_00166550(id);
@@ -730,11 +728,11 @@ int tAIUnknownTable::func_001644E8(int id, int stat)
         CurrentStats[index][stat]--;
         Slots[index].Unknown18->Stats[stat]--;
         int rider = Slots[index].Unknown14->Unknown00;
-        Slots[index].Unknown18->ScaledPoints =
-            static_cast<int>((static_cast<float>(AvailablePoints[index]) / Unknown3840[index]) * PointScale[index]);
-        Slots[index].Unknown18->ScaledStats[stat] =
-            static_cast<int>((static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat]) *
-                  D_00331EA8[rider].StatScale[stat]);
+        // The points left and then the stat, as parts of their maximum; the match needs the name (98.3% without).
+        float ratio = static_cast<float>(AvailablePoints[index]) / Unknown3840[index];
+        Slots[index].Unknown18->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
+        ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
+        Slots[index].Unknown18->ScaledStats[stat] = static_cast<int>(ratio * D_00331EA8[rider].StatScale[stat]);
         return 1;
     }
     return 0;

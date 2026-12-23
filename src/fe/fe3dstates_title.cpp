@@ -1930,13 +1930,14 @@ cFE3DState* cFE3DStateVenueSel::func_002764A0()
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029BAA0__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
-// 97.0%, see doc/problematic_functions.md
 void cFE3DStateVenueSel::func_0029BAA0()
 {
     for (int i = 0; i < 10; i++) {
         int unlocked = D_0032B390.func_00163BB8(D_0032B390.getRoster()->Unknown320, D_003A8AF0[i]);
         Unknown54[i]->unknownSlot31(unlocked);
-        func_00269BE8(D_00337C58->Unknown734->UnknownFC[i], 2, unlocked ? 1.0f : 0.0f);
+        // The venue's; read before the test, as in retail. The match needs it so (97.0% without).
+        cFE3DMovieGeometry* movie = D_00337C58->Unknown734->UnknownFC[i];
+        func_00269BE8(movie, 2, unlocked ? 1.0f : 0.0f);
     }
 }
 #endif

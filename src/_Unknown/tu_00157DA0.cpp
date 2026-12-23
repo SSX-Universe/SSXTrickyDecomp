@@ -940,17 +940,17 @@ void cBoarderSequence::func_00159E38(int frames)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E80__16cBoarderSequence);
 #ifdef SKIP_ASM
-// 90.2%, see doc/problematic_functions.md
 float cBoarderSequence::func_00159E80()
 {
     float last = Animations[0]->Frames->Count - 1;
+    float frame = Frames[0]; // read before the test, as in retail; 90.2% without the name
     if (last == 0.0f) {
         last = 1.0f;
     }
     if (Unknown10 < 0.0f) {
-        return (last - Frames[0]) / last;
+        return (last - frame) / last;
     }
-    return Frames[0] / last;
+    return frame / last;
 }
 #endif
 
@@ -1078,14 +1078,14 @@ void cBoarderSequence::func_0015A030(float delta)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A330__16cBoarderSequencei);
 #ifdef SKIP_ASM
-// 83.0%, see doc/problematic_functions.md
 void cBoarderSequence::func_0015A330(int frames)
 {
     if (!frames) {
         Unknown6C = 0xFFFFFFF;
         Unknown70 = -1.0f;
     } else {
-        Unknown6C = Animations[0]->Frames->Count - (frames + 1);
+        int next = frames + 1; // the match needs the name: 83.0% without
+        Unknown6C = Animations[0]->Frames->Count - next;
         Unknown70 = EA::Math::fAbs(Unknown10) * -30.0f / (frames * 60.0f);
     }
 }
