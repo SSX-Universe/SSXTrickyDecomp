@@ -17,6 +17,9 @@ public:
     void func_001955B8(cUnknown193A78* slot); // adds a slot
     cUnknown193A78* func_00195428(); // the current slot
     int func_00195488(); // moves to the next slot, or returns 0 at the last one
+    int func_001954B8(unsigned int tick); // moves to the first slot after the tick, or returns 0
+    int func_00195510(unsigned int tick); // moves to the last slot before the tick, or returns 0
+    void func_001955E0(int index); // makes a slot the current one
 
     /* 0x00 */ int Count;
     /* 0x04 */ int Current;
@@ -26,15 +29,17 @@ public:
 class cUnknown194D18 {
 public:
     void func_00194D18(int index);
-    int func_00194D78();
-    void func_001950B8();
+    int func_00194D78(unsigned int tick);
+    void func_001950B8(unsigned int tick);
+    unsigned int func_001953A0(int index); // the first word of an entry (its tick)
     int func_001951D0();
     int func_001951F8();
     int func_00195340(int arg);
     void func_001953C8();
     void func_001952D8(unsigned int ticks);
 
-    /* 0x000 */ char Unknown000[0xE24];
+    /* 0x000 */ int Unknown000; // the number of entries
+    /* 0x004 */ char Unknown004[0xE20];
 };
 // A running count and byte sum of the data written to a saved replay (SSX 3's tWriteCheckSum).
 struct tWriteCheckSum {
@@ -115,8 +120,8 @@ public:
     void func_00192458();
     void func_00191BE0();
     void func_00190C28();
-    int func_00190C40();
-    void func_00190C70();
+    int func_00190C40(unsigned int tick);
+    void func_00190C70(unsigned int tick);
     int func_00190C88();
     int func_00190CB8(int arg);
     void func_00190D40();
@@ -185,6 +190,24 @@ public:
     /* 0x20 */ int State; // 9 StartAutoReplay, 10 PreRace, 11 StartRace, 13 ReplayEnd (SSX 3 tReplayState)
     // Whether a recording is being played back (SSX 3: not recording and before the pre-race state).
     bool isPlayback() const { return State != 0 && State < 10; }
+    bool isEndOfPlayback() const { return isPlayback() && Unknown34 == Unknown30; } // SSX 3's
+    // SSX 3's; the local bool is there too.
+    bool isPlaybackInput() const
+    {
+        bool input = State == 3;
+        return input;
+    }
+    // Descriptive names, from SSX 3's states kInstantPlayback (2) and kPlaybackStart (7).
+    bool isInstantPlayback() const
+    {
+        bool instant = State == 2;
+        return instant;
+    }
+    bool isPlaybackStart() const
+    {
+        bool start = State == 7;
+        return start;
+    }
     /* 0x24 */ int Unknown24;
     /* 0x28 */ int Unknown28;
     /* 0x2C */ unsigned int Unknown2C;

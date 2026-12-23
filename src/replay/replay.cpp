@@ -411,19 +411,19 @@ void cReplay::func_00190C28()
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00190C40__7cReplay);
+INCLUDE_ASM("replay/replay", func_00190C40__7cReplayUi);
 #ifdef SKIP_ASM
-int cReplay::func_00190C40()
+int cReplay::func_00190C40(unsigned int tick)
 {
-    return Unknown5C[Unknown24].func_00194D78();
+    return Unknown5C[Unknown24].func_00194D78(tick);
 }
 #endif
 
-INCLUDE_ASM("replay/replay", func_00190C70__7cReplay);
+INCLUDE_ASM("replay/replay", func_00190C70__7cReplayUi);
 #ifdef SKIP_ASM
-void cReplay::func_00190C70()
+void cReplay::func_00190C70(unsigned int tick)
 {
-    Unknown5C[Unknown24].func_001950B8();
+    Unknown5C[Unknown24].func_001950B8(tick);
 }
 #endif
 
