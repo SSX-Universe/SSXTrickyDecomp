@@ -5,12 +5,22 @@
 #include "replay/frame.h"
 #include "replay/replaycache.h"
 
+class cBoarder;
+
 // The thing the replay follows through the frames, set with func_00191B18 (unnamed; no name evidence).
 class cUnknown195440 {
 public:
     unsigned int func_00195440();
     unsigned int func_00195460();
     cReplayFrame* func_001955A0();
+    void func_00195690(); // empties the list
+    void func_001955B8(cUnknown193A78* slot); // adds a slot
+    cUnknown193A78* func_00195428(); // the current slot
+    int func_00195488(); // moves to the next slot, or returns 0 at the last one
+
+    /* 0x00 */ int Count;
+    /* 0x04 */ int Current;
+    /* 0x08 */ cUnknown193A78* Slots[10];
 };
 // One of the four 0xE24-byte records the replay keeps from 0x5C, one per player (unnamed).
 class cUnknown194D18 {
@@ -22,6 +32,7 @@ public:
     int func_001951F8();
     int func_00195340(int arg);
     void func_001953C8();
+    void func_001952D8(unsigned int ticks);
 
     /* 0x000 */ char Unknown000[0xE24];
 };
@@ -43,8 +54,52 @@ struct tNumObj {
     /* 0x0 */ int Count;
     /* 0x4 */ int Flags;
 };
+// What func_00191D88 fills in about the replay (unnamed). Size 0x78.
+class cUnknown1956B0 {
+public:
+    void func_001956B0(); // zeroes it
+
+    /* 0x00 */ int FrameCount;
+    /* 0x04 */ unsigned int Unknown04; // the replay's Unknown30
+    /* 0x08 */ unsigned int FrameTicks[16]; // the tick each frame starts at
+    /* 0x48 */ int SlotCount;
+    /* 0x4C */ cUnknown193A78* Slots[10];
+    /* 0x74 */ cUnknown194D18* Unknown74;
+};
 class cReplay {
 public:
+    void func_0018F208();
+    cReplayFrame* func_0018EE68();
+    void func_0018F448(cReplayFrame* frame, int ticks, int purge);
+    void func_00191298();
+    void func_00191778(int all);
+    void func_00191830();
+    cUnknown193118* func_00191A18(int player);
+    void func_00191D88(cUnknown1956B0* info);
+    int func_001921E0();
+    int func_001922A8();
+    int func_001925F8();
+    bool func_00193CE0(cBoarder* rider);
+    // Fills the write block with the next part of the saved replay; false once all of it has been given (SSX 3
+    // name).
+    bool getSaveData(char** data, int& size);
+    // The stages of a save, one for each value of Unknown40C4.
+    void func_00194138();
+    void func_001941F8();
+    void func_00194230();
+    void func_00194268();
+    void func_001942B0();
+    void func_001942F0();
+    void func_00194400();
+    void func_00194418();
+    void func_00194518();
+    void func_00194550();
+    void func_001946B8();
+    void func_001946D0();
+    void func_00194750();
+    void func_001947A0();
+    void func_00194808();
+    void func_00194820();
     void func_0018EBD0();
     void func_00194870();
     void func_001948C0();
@@ -118,7 +173,8 @@ public:
     void startRace();
 
     /* 0x00 */ cReplayFrame* Unknown00;
-    /* 0x04 */ char Unknown04[8];
+    /* 0x04 */ char Unknown04[4];
+    /* 0x08 */ int Unknown08; // how many of Unknown3E68 are in use
     /* 0x0C */ int Unknown0C; // the size of a frame's block
     /* 0x10 */ cReplayFrame* Unknown10;
     /* 0x14 */ cReplayFrame* Unknown14;
@@ -129,12 +185,12 @@ public:
     bool isPlayback() const { return State != 0 && State < 10; }
     /* 0x24 */ int Unknown24;
     /* 0x28 */ int Unknown28;
-    /* 0x2C */ int Unknown2C;
+    /* 0x2C */ unsigned int Unknown2C;
     /* 0x30 */ unsigned int Unknown30;
     /* 0x34 */ unsigned int Unknown34;
-    /* 0x38 */ char Unknown38[4];
+    /* 0x38 */ unsigned int Unknown38;
     /* 0x3C */ int ShowError; // frames left to show the error
-    /* 0x40 */ int ReplayError;
+    /* 0x40 */ bool ReplayError;
     /* 0x44 */ char Unknown44[4];
     /* 0x48 */ int Unknown48;
     /* 0x4C */ int Loaded;
@@ -142,17 +198,18 @@ public:
     /* 0x54 */ int AutoReplay;
     /* 0x58 */ int Unknown58;
     /* 0x5C */ cUnknown194D18 Unknown5C[4];
-    /* 0x38EC */ char Unknown38EC[0x30];
+    /* 0x38EC */ cUnknown195440 Unknown38EC;
     /* 0x391C */ cUnknown195440* Unknown391C;
     /* 0x3920 */ cUnknown193118* Unknown3920[4];
     /* 0x3930 */ cReplayCache* Caches[4];
     /* 0x3940 */ int Unknown3940[3]; // how many slots of each type (1, 2) a player may hold
     /* 0x394C */ int Unknown394C[4]; // how many slots each player holds in Unknown3DC8
-    /* 0x395C */ char Unknown395C[8];
+    /* 0x395C */ cUnknown193A78* Unknown395C; // the slot being recorded
+    /* 0x3960 */ unsigned int Unknown3960; // the tick it was started at
     /* 0x3964 */ cUnknown193A78* Unknown3964; // the free slots
     /* 0x3968 */ char Unknown3968[0x460];
     /* 0x3DC8 */ cUnknown193A78* Unknown3DC8[4][10]; // per player, in tick order
-    /* 0x3E68 */ char Unknown3E68[0x240];
+    /* 0x3E68 */ cReplayFrame Unknown3E68[16];
     /* 0x40A8 */ char* WriteBlock; // the 16KB block handed to the memory card (SSX 3 name)
     /* 0x40AC */ char* WriteData; // where the next saved bytes go in the 16KB block (SSX 3 name)
     /* 0x40B0 */ char* WriteTmp; // the temporary write buffer (SSX 3 name)

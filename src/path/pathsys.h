@@ -40,6 +40,11 @@ public:
     /* 0x1C */ t3Vector MinBound;
     /* 0x28 */ t3Vector MaxBound;
 
+    // Reads the path from its data; returns the bytes used (SSX 3 name).
+    int initPath(char* data);
+    // The position at a distance along the path (SSX 3 name; the flag is cleared past the end).
+    t4Vector getPathPos(float distance, bool* onPath) const;
+
     // The sum of the segments' lengths.
     float getLength() const;
 
@@ -66,6 +71,21 @@ public:
     virtual void populateData(char* p, int id, int size);
 
     /* 0x38 */ float Unknown38;
+};
+
+// The course's paths (SSX 3's cPathSys, an older layout). ai/ai.h declares the same object as cAIUnknown337FB8.
+class cPathSys {
+public:
+    int loadTrackPaths(char* data); // SSX 3 names
+    int loadAIPaths(char* data);
+
+    /* 0x00 */ int NumAIPaths;
+    /* 0x04 */ cAIPath* AIPaths;
+    /* 0x08 */ int NumTrackPaths;
+    /* 0x0C */ cEventPath* TrackPaths;
+    /* 0x10 */ cEventPath* Unknown10; // one of the event paths, by an index in the data
+    /* 0x14 */ cAIPath* StartPaths[6]; // by an index in the data
+    /* 0x2C */ char* Data;
 };
 
 // Copy a value out of path data (SSX 3 names).

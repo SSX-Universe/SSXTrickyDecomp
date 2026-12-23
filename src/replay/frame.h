@@ -17,7 +17,6 @@ public:
     /* 0x18 */ int Unknown18;
     /* 0x1C */ int Unknown1C;
     /* 0x20 */ unsigned int Unknown20; // the tick the frame starts at
-    /* 0x24 */ char Unknown24[0x1C];
 
     // Empties the frame's block and fields (SSX 3's cReplayFrame::clearFrame, older layout).
     void clearFrame();
@@ -31,6 +30,13 @@ struct tReplayFrameSave {
     /* 0x0C */ int Unknown0C; // the frame's Unknown18
     /* 0x10 */ int Unknown10; // the frame's Unknown1C
     /* 0x14 */ tFramePtrSave Data;
+};
+
+// What a player's record is saved as, before its slots (unnamed; 0x18 bytes).
+struct tUnknown193118Save {
+    /* 0x00 */ int Marker; // 0x11111114
+    /* 0x04 */ int Count;
+    /* 0x08 */ unsigned int Ticks[4]; // of each slot's frame
 };
 
 // A slot as the replay saves it (unnamed; 0x20 bytes).
@@ -50,6 +56,7 @@ struct tUnknown193A78Save {
 class cUnknown193A78 {
 public:
     void func_00193A78();
+    void func_001956C0();
     float func_00193AA0(int which);
     void func_00193AD0();
     void func_00193AD8(int frames);
@@ -84,6 +91,7 @@ public:
     void func_001937D0();
     int func_001934F0(int which);
     void func_001938C8(char** data);
+    bool func_001939A0(char** data);
     int func_00193250(int which);
     int func_001932A8(int type);
     // Forgets a frame.

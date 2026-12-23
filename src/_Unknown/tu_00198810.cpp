@@ -1,117 +1,12 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "_Unknown/tu_00198810.h"
 #include "object/railmannode.h"
+#include "object/scriptnode.h"
+#include "ai/ai.h"
+#include "bx/appman.h"
 #include "realmem.h"
-
-// descriptive name
-struct tAnimObjectData;
-
-// Animating course objects. The state precedes the controller in each replay constructor.
-class cAnimObjectNodeState {
-public:
-    /* 0x00 */ int StateSize;
-    /* 0x04 */ int StateMarker;
-    /* 0x08 */ char Unknown08[4];
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ char Unknown10[8];
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
-    /* 0x20 */ char Unknown20[4];
-    /* 0x24 */ float Time;
-    /* 0x28 */ char Unknown28[8];
-};
-
-// descriptive name
-struct tAnimObjectBounds {
-    /* 0x00 */ t4Vector Center;
-    /* 0x10 */ t4Vector Extent;
-    /* 0x20 */ t4Vector Min;
-    /* 0x30 */ t4Vector Max;
-    /* 0x40 */ char Unknown40[0x88];
-    /* 0xC8 */ t3Vector UnknownC8;
-};
-
-class cAnimObjectNode : public cAnimObjectNodeState, public cControllerNode {
-public:
-    cAnimObjectNode(int bucket, int type, tInstanceRecord* instance, tAnimObjectData* data, int start, int flag);
-    cAnimObjectNode(int bucket, cBxReplayFrame* data);
-    virtual ~cAnimObjectNode();
-    virtual void update();
-    virtual void func_0017DF00();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void signal(int signal, float arg);
-    void func_00199030();
-    virtual void loseFocus();
-    virtual void func_00199258();
-    virtual void func_00199320(tInstanceRecord* instance, int flag);
-    virtual int func_0019ADE8();
-    t4Matrix* func_001998D0(int index);
-    void func_00199CC8(const t4Vector& center, const t3Vector& value);
-    tAnimObjectBounds* func_00199D08();
-    bool func_0019ADF8();
-
-    /* 0x5C */ int FrameCount;
-    /* 0x60 */ cMeshAnimFrame* Frames;
-    /* 0x64 */ tAnimObjectBounds* Bounds;
-};
-
-class cAnimDeltaNode : public cAnimObjectNode {
-public:
-    cAnimDeltaNode(int bucket, tInstanceRecord* instance, tAnimObjectData* data, int start);
-    cAnimDeltaNode(int bucket, cBxReplayFrame* data);
-    virtual ~cAnimDeltaNode();
-    virtual void signal(int signal, float arg);
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-
-    /* 0x68 */ float Delta;
-};
-
-class cAnimComboNodeState {
-public:
-    /* 0x00 */ int ComboSize;
-    /* 0x04 */ int ComboMarker;
-    /* 0x08 */ float AnimSpeed2;
-    /* 0x0C */ float CurrTime2;
-    /* 0x10 */ float FromTime2;
-    /* 0x14 */ float ToTime2;
-    /* 0x18 */ char AnimActive2;
-    /* 0x19 */ char AnimComplete2;
-    /* 0x1A */ char Stop;
-    /* 0x1B */ char StopInPlace;
-};
-
-class cAnimComboNode : public cAnimComboNodeState, public cAnimObjectNode {
-public:
-    cAnimComboNode(int bucket, cBxReplayFrame* data);
-    virtual ~cAnimComboNode();
-    virtual void func_00199258();
-    virtual void signal(int signal, float arg);
-    virtual void loseFocus();
-    virtual void update();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-
-    /* 0x84 */ t4Matrix* ComboXform;
-};
-
-class cAnimTexFlipNodeState {
-public:
-    /* 0x00 */ int FlipSize;
-    /* 0x04 */ int FlipMarker;
-    /* 0x08 */ char Unknown08[8];
-    /* 0x10 */ int Texture;
-    /* 0x14 */ char Unknown14[4];
-};
-
-class cAnimTexFlipNode : public cAnimTexFlipNodeState, public cAnimObjectNode {
-public:
-    cAnimTexFlipNode(int bucket, cBxReplayFrame* data);
-    virtual ~cAnimTexFlipNode();
-    virtual void func_0017DF00();
-    virtual void func_00199320(tInstanceRecord* instance, int flag);
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-
-    /* 0x80 */ cTexFlip Flip;
-};
+#include "render/ps2graphicsman.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", __15cAnimObjectNodeiiP15tInstanceRecordP15tAnimObjectDataii);
@@ -119,10 +14,35 @@ INCLUDE_ASM("_Unknown/tu_00198810", __15cAnimObjectNodeiiP15tInstanceRecordP15tA
 INCLUDE_ASM("_Unknown/tu_00198810", __15cAnimObjectNodeiP14cBxReplayFrame);
 
 INCLUDE_ASM("_Unknown/tu_00198810", _$_15cAnimObjectNode);
+#ifdef SKIP_ASM
+cAnimObjectNode::~cAnimObjectNode()
+{
+    if (Bounds) {
+        D_00337C58->Unknown730->Unknown30->func_0014FB38(reinterpret_cast<cBroadPhaseBox*>(Bounds->Box));
+        delete Bounds;
+    }
+    if (Frames) {
+        delete[] Frames;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00198EB8);
+INCLUDE_ASM("_Unknown/tu_00198810", func_0013B798__15cAnimObjectNodeP12tScriptRiderPC11tScriptPoseT2);
+#ifdef SKIP_ASM
+// Runs the instance's script, unless it ran less than Unknown18 ticks ago.
+void cAnimObjectNode::func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+{
+    if (Unknown1C == 0) {
+        int script = func_0025FE78(&D_00346488, Instance, 1);
+        Unknown1C = Unknown18;
+        if (script != -1) {
+            new ("Script", 0x40000000) cScriptNode(3, script, Instance, rider, start, end);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00198FC0);
+INCLUDE_ASM("_Unknown/tu_00198810", func_00198FC0__15cAnimObjectNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_00199030__15cAnimObjectNode);
 #ifdef SKIP_ASM
@@ -152,7 +72,7 @@ void cAnimObjectNode::func_00199258()
 {
     if (Frames) {
         for (int i = 0; i < FrameCount; i++) {
-            Frames[i].update(Time);
+            Frames[i].update(CurrTime);
         }
     }
 }
@@ -206,7 +126,7 @@ void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_001999E8);
+INCLUDE_ASM("_Unknown/tu_00198810", func_001999E8__15cAnimObjectNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_00199CC8__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
 #ifdef SKIP_ASM
@@ -233,7 +153,7 @@ cAnimDeltaNode::cAnimDeltaNode(int bucket, tInstanceRecord* instance, tAnimObjec
     : cAnimObjectNode(bucket, 0x101, instance, data, start, 1)
 {
     Delta = 0.0f;
-    Unknown0C = 0;
+    AnimActive = 0;
 }
 #endif
 
@@ -245,7 +165,7 @@ cAnimDeltaNode::cAnimDeltaNode(int bucket, cBxReplayFrame* data) : cAnimObjectNo
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00199DB8);
+INCLUDE_ASM("_Unknown/tu_00198810", update__14cAnimDeltaNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", signal__14cAnimDeltaNodeif);
 #ifdef SKIP_ASM
@@ -268,7 +188,7 @@ void cAnimDeltaNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_00199F20);
+INCLUDE_ASM("_Unknown/tu_00198810", __14cAnimComboNodeiP15tInstanceRecordP15tAnimObjectDatai);
 
 INCLUDE_ASM("_Unknown/tu_00198810", __14cAnimComboNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -318,7 +238,7 @@ void cAnimComboNode::update()
 
 INCLUDE_ASM("_Unknown/tu_00198810", signal__14cAnimComboNodeif);
 #ifdef SKIP_ASM
-// 91.6%, see doc/problematic_functions.md
+// 61.9%, see doc/problematic_functions.md
 void cAnimComboNode::signal(int signal, float arg)
 {
     if (signal == 3) {
@@ -396,7 +316,7 @@ void cAnimComboNode::func_00199258()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019A5A8);
+INCLUDE_ASM("_Unknown/tu_00198810", __16cAnimTexFlipNodeiP15tInstanceRecordP15tAnimObjectDatai);
 
 INCLUDE_ASM("_Unknown/tu_00198810", __16cAnimTexFlipNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -407,7 +327,7 @@ cAnimTexFlipNode::cAnimTexFlipNode(int bucket, cBxReplayFrame* data) : cAnimObje
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019A778);
+INCLUDE_ASM("_Unknown/tu_00198810", update__16cAnimTexFlipNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0017DF00__16cAnimTexFlipNode);
 #ifdef SKIP_ASM
@@ -440,11 +360,20 @@ void cAnimTexFlipNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019A998);
+INCLUDE_ASM("_Unknown/tu_00198810", _GLOBAL_$I$__15cAnimObjectNodeiiP15tInstanceRecordP15tAnimObjectDataii);
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019AA18);
+INCLUDE_ASM("_Unknown/tu_00198810", func_0019AA18__15cAnimObjectNode);
+#ifdef SKIP_ASM
+// 62.6%, see doc/problematic_functions.md
+bool cAnimObjectNode::func_0019AA18()
+{
+    t4Vector min(Instance->m_fvMin.Vector.X, Instance->m_fvMin.Vector.Y, Instance->m_fvMin.Vector.Z, 1.0f);
+    t4Vector max(Instance->m_fvMax.Vector.X, Instance->m_fvMax.Vector.Y, Instance->m_fvMax.Vector.Z, 1.0f);
+    return D_00337C58->Unknown724->func_001E1B10(min, max) != 1;
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019AAB0);
+INCLUDE_ASM("_Unknown/tu_00198810", func_0019AAB0__15cAnimObjectNode);
 
 INCLUDE_ASM("_Unknown/tu_00198810", _$_16cAnimTexFlipNode);
 #ifdef SKIP_ASM
@@ -472,7 +401,13 @@ int cAnimObjectNode::func_0019ADE8()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00198810", func_0019ADF0);
+INCLUDE_ASM("_Unknown/tu_00198810", func_0019ADF0__15cAnimObjectNodeRC8t4VectorRC8t3Vector);
+#ifdef SKIP_ASM
+void cAnimObjectNode::func_0019ADF0(const t4Vector& center, const t3Vector& value)
+{
+    func_00199CC8(center, value);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019ADF8__15cAnimObjectNode);
 #ifdef SKIP_ASM

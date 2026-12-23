@@ -9,7 +9,6 @@
 
 INCLUDE_ASM("_Unknown/tu_0019C910", linkFont__5cFontPCcii);
 #ifdef SKIP_ASM
-// 97%, see doc/problematic_functions.md
 // Copies the file's glyph table, adding advance to every glyph's, then downloads its texture.
 void cFont::linkFont(const char* data, int advance, int offsetY)
 {
@@ -95,11 +94,11 @@ const tGlyph* cFont::findChar(int code) const
 
 INCLUDE_ASM("_Unknown/tu_0019C910", downloadTexture__5cFontPC5SHAPE);
 #ifdef SKIP_ASM
-// 74%, see doc/problematic_functions.md
+// 91.1%, see doc/problematic_functions.md
 // Uploads the font's 4-bit image to a square texture, with a white palette whose alpha ramps from clear to solid.
 void cFont::downloadTexture(const SHAPE* shape)
 {
-    const unsigned char* src = reinterpret_cast<const unsigned char*>(shape + 1);
+
     int size = 1;
     do {
         size <<= 1;
@@ -111,6 +110,7 @@ void cFont::downloadTexture(const SHAPE* shape)
     MEM_fill(pixels, 0, Unknown30 * Unknown34);
     MEM_fill(pixels, 0, 0x400); // the palette was probably meant
 
+    const unsigned char* src = reinterpret_cast<const unsigned char*>(shape + 1);
     char* dest = pixels;
     for (int y = 0; y < shape->height; y++) {
         for (int x = 0; x < shape->width / 2; x++) {
@@ -123,13 +123,11 @@ void cFont::downloadTexture(const SHAPE* shape)
         dest += Unknown30 - shape->width;
     }
 
-    char* entry = palette;
     for (int i = 0; i < 16; i++) {
-        entry[0] = 0x80;
-        entry[1] = 0x80;
-        entry[2] = 0x80;
-        entry[3] = (i << 7) / 15;
-        entry += 4;
+        palette[i * 4 + 1] = 0x80;
+        palette[i * 4 + 2] = 0x80;
+        palette[i * 4 + 0] = 0x80;
+        palette[i * 4 + 3] = (i << 7) / 15;
     }
 
     TextureID = D_00337C58->Unknown724->AddTexture(pixels, "font", Unknown30, Unknown34, 0, 4, 1, palette,
@@ -141,7 +139,7 @@ void cFont::downloadTexture(const SHAPE* shape)
 
 INCLUDE_ASM("_Unknown/tu_0019C910", text__5cFontfffPCc);
 #ifdef SKIP_ASM
-// 94%, see doc/problematic_functions.md
+// 94.0%, see doc/problematic_functions.md
 // Draws str at (x, y).
 void cFont::text(float x, float y, float scale, const char* str)
 {
@@ -160,7 +158,7 @@ void cFont::text(float x, float y, float scale, const char* str)
 
 INCLUDE_ASM("_Unknown/tu_0019C910", text__5cFontfffPCUs);
 #ifdef SKIP_ASM
-// 94%, see doc/problematic_functions.md
+// 94.0%, see doc/problematic_functions.md
 void cFont::text(float x, float y, float scale, const unsigned short* str)
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
