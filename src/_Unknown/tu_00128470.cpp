@@ -2,6 +2,9 @@
 #include "main/loadmodules.h"
 #include "ai/ai.h"
 #include "math/quat.h"
+#include "_Unknown/tu_00259030.h"
+#include "intersect/worldline.h"
+#include "object/objunknown346488.h"
 #include "math/matrix3.h"
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
@@ -86,7 +89,41 @@ t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_00128AE8);
+INCLUDE_ASM("_Unknown/tu_00128470", func_00128AE8__8cBoarder);
+#ifdef SKIP_ASM
+// Finds the surface under the board: its type, normal and height, and the axes along it. False in the air.
+// 89.0%, see doc/problematic_functions.md
+bool cBoarder::func_00128AE8()
+{
+    tIntersectInfo info;
+    t4Vector start = Unknown140 + (Unknown464->Unknown60 * Unknown244.Vector.X) * Unknown330;
+    t4Vector above = start + -100.0f * Unknown2A0;
+    t4Vector below = start + 200.0f * Unknown2A0;
+    cWorldLine line(above, below, 0.5f, kIntPrecision_High);
+    if (func_0025AFF8(&D_00346488, &line, &info, reinterpret_cast<tIntHint*>(&Unknown430)) < 0.0f) {
+        Unknown2A0 = t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
+        Unknown320 = !(Unknown180 - (Unknown180 * Unknown2A0) * Unknown2A0);
+        Unknown330 = Unknown2A0 % Unknown320;
+        Unknown2B0 = Unknown180;
+        Unknown2E0 = tUnknown2E0_3;
+        return false;
+    }
+    if (Unknown290 != info.Stype) {
+        Unknown290 = info.Stype;
+        Unknown29C = 0x80000001;
+    } else if (Unknown29C >= 0) {
+        Unknown29C = 0;
+    }
+    Unknown2A0 = info.Inorm;
+    Unknown2D0 = info.Ipos;
+    Unknown320 = !(Unknown180 - (Unknown180 * Unknown2A0) * Unknown2A0);
+    Unknown330 = Unknown2A0 % Unknown320;
+    Unknown1BC = (start - info.Ipos) * Unknown2A0;
+    Unknown2B0 = func_00128A18(Unknown2A0, Unknown180);
+    Unknown2E0 = static_cast<tUnknown2E0>(info.HitType);
+    return true;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_00128E20__8cBoarder);
 #ifdef SKIP_ASM

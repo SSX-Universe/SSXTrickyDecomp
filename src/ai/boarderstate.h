@@ -207,7 +207,7 @@ public:
     /* 0x288 */ float Unknown298;
     /* 0x28C */ int Unknown29C;
     /* 0x290 */ t4Vector Unknown2A0;
-    /* 0x2A0 */ char Unknown2B0[0x10];
+    /* 0x2A0 */ t4Vector Unknown2B0;
     /* 0x2B0 */ t4Vector Unknown2C0;
     /* 0x2C0 */ t4Vector Unknown2D0;
     /* 0x2D0 */ tUnknown2E0 Unknown2E0;

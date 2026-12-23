@@ -307,6 +307,7 @@ public:
     void func_0011DB00(t4Vector& axis, float& angle);
     void func_00125C48(const t4Vector& vector);
     void func_001267A0(const t4Vector& offset);
+    bool func_00128AE8();
     void func_00126948(float value);
     bool func_001272E8(bool start, int tweak);
     void func_00126AC8(float value);
