@@ -238,6 +238,7 @@ public:
     // Called from the AI and the lessons with the sound system object.
     void func_00235B70();
     void func_002356A0();
+    int func_00235710();
     void func_002355C8();
     void func_002356F0(int value);
     void func_00231318();
@@ -333,7 +334,7 @@ public:
     /* 0x6AE0 */ int Unknown6AE0[200];
     /* 0x6E00 */ int Unknown6E00;
     /* 0x6E04 */ int Unknown6E04;
-    /* 0x6E08 */ char Unknown6E08[0x6E0C - 0x6E08];
+    /* 0x6E08 */ int Unknown6E08; // the handle of the last sound func_00235780 played
     /* 0x6E0C */ int Unknown6E0C[6]; // a handle per rider (-1 for none)
     /* 0x6E24 */ cCircBuffer mPlayHistory; // four ints per sound: instance, handle, time, stop (SSX 3's name)
     /* 0x6E34 */ int Unknown6E34;

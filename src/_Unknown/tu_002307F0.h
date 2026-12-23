@@ -37,13 +37,16 @@ inline int Peek(const cCircBuffer* buffer)
     }
     return buffer->Array[buffer->Tail];
 }
-inline void Pop(cCircBuffer* buffer)
+inline int Pop(cCircBuffer* buffer) // removes and returns the oldest entry, or -1 when empty
 {
-    if (buffer->Head != buffer->Tail) {
-        if (++buffer->Tail >= buffer->ArraySize) {
-            buffer->Tail = 0;
-        }
+    if (buffer->Head == buffer->Tail) {
+        return -1;
     }
+    int value = buffer->Array[buffer->Tail];
+    if (++buffer->Tail >= buffer->ArraySize) {
+        buffer->Tail = 0;
+    }
+    return value;
 }
 
 // The dot product of a direction and the first three components of a t4vect.
@@ -53,6 +56,10 @@ inline float Dot(const t3vect& a, const t4vect& b)
     return a.Vector.X * b.Vector.X + a.Vector.Y * b.Vector.Y + a.Vector.Z * b.Vector.Z;
 }
 
+void func_00235530(int handle); // called when a line ends
+void func_0022FD00(int line);
+void func_00235BA8(cBXAudio* audio, cBoarder* rider, int line, int queue);
+
 extern "C" {
 // The speech system's functions that are still plain assembly.
 void func_00228BD8(cBXAudio* audio, int channel, const t4vect* position, void (*callback)(int), int speaker,
@@ -61,6 +68,8 @@ void func_00228BB0(cBXAudio* audio, int channel, int value);
 int func_00228E10(cBXAudio* audio, int channel);
 int func_0022A0C8(cBXAudio* audio, int handle);
 int func_0022A278(cBXAudio* audio, int handle);
+int func_0022A048(cBXAudio* audio, int handle, int time);
+void func_0022A1E0(cBXAudio* audio, int handle, int request);
 
 // The generated sentence functions (0x0022E5A8 to 0x002307F0): each fills in a request from its parameters, bit masks
 // of the choices for a word, and returns what the speech library makes of it.
