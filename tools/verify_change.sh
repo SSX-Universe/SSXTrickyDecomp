@@ -2,6 +2,7 @@
 # Gate for a change: nothing that matched may stop matching, and the full build must stay byte-identical.
 #
 # usage: tools/verify_change.sh [base]      (repo root; base = the commit you started from, default HEAD)
+# JOBS=<n> sets how many compiles run at once (default 2: other worktrees build too)
 #
 # 1. builds the per-function objects and regenerates MATCHING.md;
 # 2. compares it with the base commit's MATCHING.md (tools/funcs_lost.py): DROP = a file has fewer Matching
@@ -29,13 +30,13 @@ configure --objects
 UNBUILT=$(grep -c '"not_built": true' objdiff.json)
 REPORT=MATCHING.md
 if [ "$UNBUILT" = 0 ]; then
-    ninja -j3 2>&1 | grep -E "error|FAILED" -A2 | head -20
+    ninja -j"${JOBS:-2}" 2>&1 | grep -E "error|FAILED" -A2 | head -20
     python3 tools/matching_report.py > "$T/report.log" || STATUS=1
 else
     grep -A4 "^warning: SN ee-gcc" "$T/configure.log"
     echo "NOT BUILT: $UNBUILT EA library units. Their matches are not counted below, and neither checked nor lost."
     REPORT="$T/new.md"
-    ninja -j3 $(ninja -t targets all | sed -e '/_sn_ee_as$/d' -e 's/: [a-z_]*$//') 2>&1 | grep -E "error|FAILED" -A2 | head -20
+    ninja -j"${JOBS:-2}" $(ninja -t targets all | sed -e '/_sn_ee_as$/d' -e 's/: [a-z_]*$//') 2>&1 | grep -E "error|FAILED" -A2 | head -20
     python3 tools/matching_report.py --without-libraries "$REPORT" > "$T/report.log" || STATUS=1
 fi
 head -1 "$T/report.log"
@@ -51,7 +52,7 @@ python3 tools/check_data.py || VALUES=1
 VTABLES=0
 python3 tools/check_vtables.py --base "$BASE" || VTABLES=1
 configure
-LINK=$(ninja -j3 2>&1 | tail -1); echo "$LINK"
+LINK=$(ninja -j"${JOBS:-2}" 2>&1 | tail -1); echo "$LINK"
 grep -qE '^(DROP|LOST-MATCH)' "$T/lost.txt" && STATUS=1
 [ $CALLEES = 0 ] || { echo "FAIL: compiled code calls symbols that nothing defines"; STATUS=1; }
 [ $TABLES = 0 ] || { echo "FAIL: a matching function has a wrong jump table, or the tables could not be checked"; STATUS=1; }

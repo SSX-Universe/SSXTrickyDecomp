@@ -2,6 +2,7 @@
 # Prepare a git worktree of this repository for decomp work: link the git-ignored pieces from the main
 # checkout, then split and build the objects so tools/check_func.py works.
 # usage: tools/worker_setup.sh [main checkout]      (run from the worktree root; default: the repository's main worktree)
+# JOBS=<n> sets how many compiles run at once (default 2: other worktrees build too)
 set -euo pipefail
 MAIN="${1:-$(git worktree list --porcelain | sed -n '1s/^worktree //p')}"
 [ "$(realpath .)" = "$(realpath "$MAIN")" ] && { echo "run this in a worktree, not the main checkout"; exit 1; }
@@ -25,6 +26,6 @@ link tools/objdiff
 
 . .venv/bin/activate
 ./configure.py -c --objects > /dev/null
-ninja -j3 | tail -3
+ninja -j"${JOBS:-2}" | tail -3
 [ -f disc/SLUS_203.26 ] || { echo "disc/SLUS_203.26 is missing"; exit 1; }
 echo "worktree ready: tools/check_func.py <unit> <symbol> works"
