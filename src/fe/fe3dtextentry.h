@@ -27,7 +27,7 @@ class cFE3DTextIcon : public cFE3DWTextEntry {
 public:
     cFE3DTextIcon(cFE3DState* state, cFE3DWidget* parent, cFont* font);
     virtual ~cFE3DTextIcon() {}
-    void func_0028E020(int icon, float x, float y) { static_cast<cFE3DIcon*>(Unknown114)->func_002ADDB0(icon, x, y); }
+    void func_0028E020(int icon, float x, float y) { static_cast<cFE3DIcon*>(Unknown114)->func_002ADDB0(x, y, icon); }
     virtual int unknownSlot19() { return 1; }
     virtual int func_00275DC0() { return 1; }
     virtual int func_00275D38() { return 1; }

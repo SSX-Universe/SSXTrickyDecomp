@@ -571,7 +571,6 @@ void cFE3DStateCharacterAccept::func_002758C0(cFE3DWidget* previous, cFE3DWidget
 
 INCLUDE_ASM("fe/fe3dstates_character", func_002759A0__25cFE3DStateCharacterAcceptP11cFE3DWidget);
 #ifdef SKIP_ASM
-// 88.9%, see doc/problematic_functions.md
 void cFE3DStateCharacterAccept::func_002759A0(cFE3DWidget* widget)
 {
     cFE3D* scene = D_00337C58->Unknown734;
@@ -2572,12 +2571,6 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028E010);
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E018);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E020__13cFE3DTextIconiff);
-#ifdef SKIP_ASM
-void cFE3DTextIcon::func_0028E020(int icon, float x, float y)
-{
-    static_cast<cFE3DIcon*>(Unknown114)->func_002ADDB0(x, y, icon);
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E028);
 

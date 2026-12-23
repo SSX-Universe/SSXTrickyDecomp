@@ -79,6 +79,10 @@ public:
         }
     }
     cFE3DState* func_002AD7E0();
+    // Descriptive name: no symbol or out-of-line copy is known for it. c2PTrackLoad's slot 7 reads the bar's height
+    // through the address of the size, which retail keeps on the stack from the constructor on: with this getter the
+    // function matches, with the member or func_002B3990 it is at 95.9%.
+    const t4Vector& getSize() const { return Unknown100; }
     void func_002AD7E8(float x, float y, float z, float w) { unknownSlot38(t4Vector(x, y, z, w)); }
     int func_002ADA38();
     int func_002ADA40();
