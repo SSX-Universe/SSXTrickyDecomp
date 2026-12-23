@@ -6,7 +6,7 @@
 extern tPathEventNode* D_00337EF0[];
 extern const int D_00337E70[0x20]; // the ID of each event type in the path data (SSX 3's kEventTypeToUID)
 
-INCLUDE_ASM("path/pathsys", initPath__5cPathPc);
+INCLUDE_ASM("path/basepath", initPath__5cPathPc);
 #ifdef SKIP_ASM
 // The data starts with a list of extra blocks (type, size, contents), then the counts, the start point and
 // bounds, and the nodes and events.
@@ -54,7 +54,7 @@ int cPath::initPath(char* data)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", populateNode__5cPathPcPQ25cPath9tPathNode);
+INCLUDE_ASM("path/basepath", populateNode__5cPathPcPQ25cPath9tPathNode);
 #ifdef SKIP_ASM
 void cPath::populateNode(char* data, tPathNode* node)
 {
@@ -63,7 +63,7 @@ void cPath::populateNode(char* data, tPathNode* node)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", populateEvent__5cPathPcP14tPathEventNode);
+INCLUDE_ASM("path/basepath", populateEvent__5cPathPcP14tPathEventNode);
 #ifdef SKIP_ASM
 // Reads an event: its type's ID, argument, and the stretch of the path it covers.
 void cPath::populateEvent(char* data, tPathEventNode* node)
@@ -86,7 +86,7 @@ void cPath::populateEvent(char* data, tPathEventNode* node)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00197250__5cPathRC6t4vectP6t4vectPf);
+INCLUDE_ASM("path/basepath", func_00197250__5cPathRC6t4vectP6t4vectPf);
 #ifdef SKIP_ASM
 // SSX 3's intersectPath, always measured in x and y only.
 float cPath::func_00197250(const t4vect& position, t4vect* nearest, float* distance)
@@ -119,7 +119,7 @@ float cPath::func_00197250(const t4vect& position, t4vect* nearest, float* dista
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390);
+INCLUDE_ASM("path/basepath", func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390);
 #ifdef SKIP_ASM
 // 98.0%, see doc/problematic_functions.md
 // As func_00197250, but resumes from the last result when it holds a segment, and stores the segment the nearest
@@ -178,7 +178,7 @@ float cPath::func_00197478(const t4vect& position, t4vect* nearest, float* dista
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_00197738__5cPathf);
+INCLUDE_ASM("path/basepath", func_00197738__5cPathf);
 #ifdef SKIP_ASM
 // The direction of the segment that holds the distance (SSX 3's getPathHeading).
 t4Vector cPath::func_00197738(float distance)
@@ -193,7 +193,7 @@ t4Vector cPath::func_00197738(float distance)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_001977A0__5cPathii);
+INCLUDE_ASM("path/basepath", func_001977A0__5cPathii);
 #ifdef SKIP_ASM
 // The first event of a type with an argument, or 0.
 tPathEventNode* cPath::func_001977A0(int type, int arg)
@@ -208,7 +208,7 @@ tPathEventNode* cPath::func_001977A0(int type, int arg)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", func_001977F0__5cPathi);
+INCLUDE_ASM("path/basepath", func_001977F0__5cPathi);
 #ifdef SKIP_ASM
 // The first event of a type, or 0.
 tPathEventNode* cPath::func_001977F0(int type)
@@ -223,7 +223,7 @@ tPathEventNode* cPath::func_001977F0(int type)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", getProximity__C5cPathRC6t4vect);
+INCLUDE_ASM("path/basepath", getProximity__C5cPathRC6t4vect);
 #ifdef SKIP_ASM
 float cPath::getProximity(const t4vect& position) const
 {
@@ -259,7 +259,7 @@ float cPath::getProximity(const t4vect& position) const
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", getEventsInRange__5cPathffPPP14tPathEventNodePii);
+INCLUDE_ASM("path/basepath", getEventsInRange__5cPathffPPP14tPathEventNodePii);
 #ifdef SKIP_ASM
 int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeMask, int index)
 {
@@ -282,7 +282,7 @@ int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeM
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", getPathPos__C5cPathfPb);
+INCLUDE_ASM("path/basepath", getPathPos__C5cPathfPb);
 #ifdef SKIP_ASM
 t4Vector cPath::getPathPos(float distance, bool* onPath) const
 {
@@ -308,7 +308,7 @@ t4Vector cPath::getPathPos(float distance, bool* onPath) const
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", getLength__C5cPath);
+INCLUDE_ASM("path/basepath", getLength__C5cPath);
 #ifdef SKIP_ASM
 float cPath::getLength() const
 {
@@ -324,7 +324,7 @@ float cPath::getLength() const
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", isForkInPath__5cPathff);
+INCLUDE_ASM("path/basepath", isForkInPath__5cPathff);
 #ifdef SKIP_ASM
 bool cPath::isForkInPath(float l, float h)
 {
@@ -339,7 +339,7 @@ bool cPath::isForkInPath(float l, float h)
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", isPathInBox__C5cPathRC8t3VectorT1);
+INCLUDE_ASM("path/basepath", isPathInBox__C5cPathRC8t3VectorT1);
 #ifdef SKIP_ASM
 bool cPath::isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const
 {
@@ -361,7 +361,7 @@ bool cPath::isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", _GLOBAL_$I$initPath__5cPathPc);
+INCLUDE_ASM("path/basepath", _GLOBAL_$I$initPath__5cPathPc);
 #ifdef SKIP_ASM
 static const t3Vector D_003CE228 = t3Vector(1.0f, 0.0f, 1.0f);
 static const t3Vector D_003CE218 = t3Vector(0.5f, 0.0f, 0.5f);
@@ -377,7 +377,7 @@ void cPath::populateDataWithDefaults()
 {
 }
 
-INCLUDE_ASM("path/pathsys", getNumEvents__C5cPath);
+INCLUDE_ASM("path/basepath", getNumEvents__C5cPath);
 #ifdef SKIP_ASM
 int cPath::getNumEvents() const
 {
@@ -385,7 +385,7 @@ int cPath::getNumEvents() const
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", getAllEvents__5cPath);
+INCLUDE_ASM("path/basepath", getAllEvents__5cPath);
 #ifdef SKIP_ASM
 tPathEventNode* cPath::getAllEvents()
 {
@@ -393,7 +393,7 @@ tPathEventNode* cPath::getAllEvents()
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", getStart__C5cPath);
+INCLUDE_ASM("path/basepath", getStart__C5cPath);
 #ifdef SKIP_ASM
 t4Vector cPath::getStart() const
 {
@@ -401,9 +401,9 @@ t4Vector cPath::getStart() const
 }
 #endif
 
-INCLUDE_ASM("path/pathsys", __tf5cPath);
+INCLUDE_ASM("path/basepath", __tf5cPath);
 
-INCLUDE_ASM("path/pathsys", func_00197D70__FRC8t4Vectorf);
+INCLUDE_ASM("path/basepath", func_00197D70__FRC8t4Vectorf);
 #ifdef SKIP_ASM
 // The same code as the inline operator* in math/vector.h.
 t4Vector func_00197D70(const t4Vector& a, float scale)
