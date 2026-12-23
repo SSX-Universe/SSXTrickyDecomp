@@ -479,7 +479,7 @@ int CDVD_findfile(const char* name, unsigned int, int* index)
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_readstep);
 #ifdef SKIP_ASM
-// 97.5% with SN 1.14: the store to read->Head and the conditional move of length change places.
+// 97.9%, see doc/problematic_functions.md
 // Starts reading from a file (a table index from 1), taking what it can from the sector already in the buffer.
 // Returns the number of bytes the read will give.
 int CDVD_readstep(int file, void* data, int offset, int size)
@@ -488,10 +488,10 @@ int CDVD_readstep(int file, void* data, int offset, int size)
     tCdRead* read = &D_00349D50.Read;
     int length;
 
-    if (entry->Size - offset < size) {
-        length = entry->Size - offset;
-    } else {
+    if (entry->Size - offset >= size) {
         length = size;
+    } else {
+        length = entry->Size - offset;
     }
     read->Dest = (char*)data;
     read->Head = offset % 0x800;

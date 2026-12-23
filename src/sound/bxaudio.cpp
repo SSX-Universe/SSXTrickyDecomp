@@ -2706,8 +2706,8 @@ static inline int pop(tAudioUnknown50* program)
 // Runs a surface's sound program (func_0021A7C8 compiles it) for the rider, giving the volume and the bend.
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* bend)
 {
-    int done = 0;
     int value;
+    int done = 0;
     program->Unknown44 = 0;
     program->Unknown48 = 0;
     while (!done) {

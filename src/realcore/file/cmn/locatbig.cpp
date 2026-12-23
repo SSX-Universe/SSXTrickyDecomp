@@ -55,7 +55,7 @@ int BIG_sizeofheader(const void* data)
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_locateentryz);
 #ifdef SKIP_ASM
-// Partial (91.4%, SN compiler): only the registers of the entry pointer and the name differ.
+// Partial (92.1%, SN compiler): only the registers of the entry pointer and the name differ.
 // Finds the archive member with this name (or, with a null name, this index) in a BIG header. Stores its offset and
 // size and returns its name, or null.
 char* BIG_locateentryz(const void* data, const char* name, int index, int* offset, int* size)
@@ -70,7 +70,13 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
         entry = header + 6;
         while (entry < end) {
             char* entryname = const_cast<char*>(entry) + 6;
-            if ((name == 0 && i == index) || (name != 0 && stricmp_(entryname, name) == 0)) {
+            int found;
+            if (name == 0) {
+                found = i == index;
+            } else {
+                found = stricmp_(entryname, name) == 0;
+            }
+            if (found) {
                 if (offset != 0) {
                     *offset = getm(entry, 3);
                 }
@@ -87,7 +93,13 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
         entry = header + 16;
         while (entry < end) {
             char* entryname = const_cast<char*>(entry) + 8;
-            if ((name == 0 && i == index) || (name != 0 && stricmp_(entryname, name) == 0)) {
+            int found;
+            if (name == 0) {
+                found = i == index;
+            } else {
+                found = stricmp_(entryname, name) == 0;
+            }
+            if (found) {
                 if (offset != 0) {
                     *offset = getm(entry, 4);
                 }
