@@ -133,7 +133,7 @@ void cBxCamera::func_00177020()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00175450", func_00177078);
+INCLUDE_ASM("_Unknown/tu_00175450", func_00177078__9cBxCamera);
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00177640);
 

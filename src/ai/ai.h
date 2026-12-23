@@ -184,6 +184,7 @@ public:
 class cBxCamera {
 public:
     virtual ~cBxCamera();
+    virtual void func_00177078();
     void func_00175C70();
     void func_00175E88(const char* name);
     void func_00175EB8(int arg);

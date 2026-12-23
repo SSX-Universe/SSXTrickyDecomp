@@ -1928,6 +1928,7 @@ func_00175E88__9cBxCameraPCc = 0x00175E88; //type:func
 func_00175EB8__9cBxCamerai = 0x00175EB8; //type:func
 func_00176F38__9cBxCamera = 0x00176F38; //type:func
 func_00177020__9cBxCamera = 0x00177020; //type:func
+func_00177078__9cBxCamera = 0x00177078; //type:func
 func_001776D0__9cBxCamerai = 0x001776D0; //type:func
 func_001776F0__9cBxCamerai = 0x001776F0; //type:func
 func_00177DA8__9cBxCamera = 0x00177DA8; //type:func
