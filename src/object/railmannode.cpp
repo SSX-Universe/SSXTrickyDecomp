@@ -3107,9 +3107,10 @@ void cCollideEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/railmannode", __10cMovieNodeiP15tInstanceRecord);
+INCLUDE_ASM("object/railmannode", __10cMovieNodeiP15tInstanceRecordP13tMakeNodeData);
 #ifdef SKIP_ASM
-cMovieNode::cMovieNode(const int bucket, tInstanceRecord* inst) : cControllerNode(bucket, 0x17, inst)
+cMovieNode::cMovieNode(const int bucket, tInstanceRecord* inst, tMakeNodeData* data)
+    : cControllerNode(bucket, 0x17, inst)
 {
     func_00148B28();
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;

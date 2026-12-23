@@ -476,10 +476,14 @@ public:
     /* 0x84 */ char StateUnknown84[0xC];
 };
 
+struct tMakeRollerData;
+
 // A node that rolls an instance (RTTI: cRollerNodeState, cControllerNode; SSX 3's cRollerModifier is the nearest
 // class). Only what decompiled code uses is declared.
 class cRollerNode : public cControllerNode, public cRigidBody, public cRollerNodeState {
 public:
+    cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* collide,
+                const tScriptPose* end, tMakeRollerData* data);
     cRollerNode(const int bucket, cBxReplayFrame* data);
     virtual ~cRollerNode();
     virtual void update();
@@ -1112,12 +1116,13 @@ public:
 
     /* 0x90 */ cTexFlip Unknown90;
     /* 0x308 */ int Unknown308;
+    /* 0x30C */ char Unknown30C[0x24]; // from the size func_0013C5D0 allocates
 };
 
 // A node that plays a movie (RTTI: cControllerNode).
 class cMovieNode : public cControllerNode {
 public:
-    cMovieNode(const int bucket, tInstanceRecord* inst);
+    cMovieNode(const int bucket, tInstanceRecord* inst, tMakeNodeData* data); // data is unused, but it is passed
     cMovieNode(const int bucket, cBxReplayFrame* data);
     ~cMovieNode();
     virtual void update();
@@ -1142,5 +1147,7 @@ public:
     /* 0x2C */ tMakeParticleData* Unknown2C;
     /* 0x30 */ tNodeEffect Effect;
 };
+
+bool func_00148900(cBoarder* rider);
 
 #endif /* OBJECT_RAILMANNODE_H */
