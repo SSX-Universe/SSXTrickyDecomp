@@ -217,14 +217,14 @@ void cPS2VideoPlayer::unknownSlot1(const char* name, int value)
     while (STREAM_gettable(Unknown38) < 0x64000 && STREAM_state(Unknown38) == 1) {
         SYNCTASK_run(0);
     }
-    func_002D4A60(&Unknown40);
+    SNDplaysetdef(&Unknown40);
     int size = SNDSTRM_overheadtap(1, 30);
     Unknown30 = REAL__MEM_alloc("audiobuff", size, D_003BB978);
-    UnknownB0 = func_002D2DD8(Unknown34, &Unknown40, 1, 30, Unknown30, size);
+    UnknownB0 = SNDSTRM_createtap(Unknown34, &Unknown40, 1, 30, Unknown30, size);
     if (!STREAM_gettable(Unknown34)) {
         UnknownB4 = -1;
     } else {
-        UnknownB4 = func_002D2DB0(UnknownB0, 0, Unknown3C);
+        UnknownB4 = SNDSTRM_queuerequestid(UnknownB0, 0, Unknown3C);
     }
     while (!Unknown10) {
         unknownSlot2();
@@ -248,7 +248,7 @@ void cPS2VideoPlayer::unknownSlot3(int value)
                 Unknown10 = 1;
             } else if (UnknownB4 >= 0) {
                 func_002D0908();
-                func_002D2C10(UnknownB4, &Unknown58);
+                SNDSTRM_requeststatus(UnknownB4, &Unknown58);
                 func_002D0938();
                 if (Unknown58.state == 3) {
                     Unknown10 = 1;
@@ -279,7 +279,7 @@ INCLUDE_ASM("_Unknown/tu_002B9FD8", func_002BA998__15cPS2VideoPlayer);
 // Frees everything the film used.
 void cPS2VideoPlayer::func_002BA998()
 {
-    func_002D28A8(UnknownB0);
+    SNDSTRM_destroy(UnknownB0);
     STREAM_destroy(Unknown38);
     func_002EA150(&Unknown68);
     REAL__MEM_free(Unknown30);
