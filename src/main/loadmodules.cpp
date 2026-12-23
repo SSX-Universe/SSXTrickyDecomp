@@ -14,6 +14,10 @@
 #include <stdio.h>
 #include "bx/bxutil.h"
 #include "render/bxps2tex.h"
+#ifdef SKIP_ASM
+#include "ui/overlaydefaults.h"
+#include "ui/overlaycolours.h"
+#endif
 
 
 #ifdef SKIP_ASM
@@ -2452,9 +2456,15 @@ void cRiderRankingLoad::unknownSlot8()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_0024FF58);
+INCLUDE_ASM("main/loadmodules", _GLOBAL_$I$func_00243B88__FiPUs);
 
-INCLUDE_ASM("main/loadmodules", func_00250000);
+INCLUDE_ASM("main/loadmodules", func_00250000__14cUnknown337FE8RC5tARGB);
+#ifdef SKIP_ASM
+void cUnknown337FE8::func_00250000(const tARGB& colour)
+{
+    func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", __tf17cRiderRankingLoad);
 
@@ -2474,6 +2484,14 @@ INCLUDE_ASM("main/loadmodules", __tf10cFirstLoad);
 
 INCLUDE_ASM("main/loadmodules", __tf17cFlakeSpinnerLoad);
 
-INCLUDE_ASM("main/loadmodules", func_002502E8);
+INCLUDE_ASM("main/loadmodules", func_002502E8__FPvffiff);
+#ifdef SKIP_ASM
+void func_002502E8(void* record, float a, float b, int arg, float c, float d)
+{
+    tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
+    func_001FC178(record, a, b, arg, entry->ScaleX * c, entry->ScaleY * d);
+}
+#endif
 
+// A second copy of cLoadModule's destructor (0x00181E48).
 INCLUDE_ASM("main/loadmodules", func_00250300);
