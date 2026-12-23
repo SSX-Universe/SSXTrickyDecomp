@@ -11,6 +11,7 @@
 // comment, the type-info entry not counted).
 
 struct tInstanceRecord;
+union tParticleInstanceRef;
 
 // An INode of the course data (unnamed): the bounds of a part of the course and the offsets of what it holds.
 struct tPS2INode {
@@ -33,7 +34,10 @@ struct tPS2INode {
     /* 0x3C */ int SplinesOffset;
     /* 0x40 */ int LightsInsideOffset;
     /* 0x44 */ int LightsCrossingOffset;
-    /* 0x48 */ int ParticleModelsOffset;
+    /* 0x48 */ union {
+        int ParticleModelsOffset; // resolved to a pointer
+        tParticleInstanceRef* ParticleModels;
+    };
 
     // Descriptive name: inlined in retail's func_00260458; written in place, that function drops from a match to 91.0%.
     bool isEmpty() const
@@ -242,6 +246,7 @@ struct tPS2Animation {
 
 struct tPS2ParticleHierarchy;
 struct tPS2ParticleMesh;
+class cFogVolume;
 
 // A particle model of the course data (unnamed). The models follow each other, each starting with its length.
 struct tPS2ParticleModel {
@@ -253,6 +258,7 @@ struct tPS2ParticleModel {
     };
     /* 0x0C */ char Unknown0C[4];
     /* 0x10 */ float AnimTime;
+    /* 0x14 */ cFogVolume* Volume; // made from it by the fog manager
 };
 
 // One hierarchy of a particle model (unnamed, 0x10 bytes): offsets from the hierarchy itself.
@@ -306,6 +312,13 @@ struct tPS2Channel {
     /* 0x04 */ int Offset;
 };
 
+// A sphere of a particle mesh (SSX 3's record and member names).
+struct tParticleVolumeRecord {
+    /* 0x00 */ t3vect m_fvPos;
+    /* 0x0C */ t3vect m_fvRGB;
+    /* 0x18 */ float m_fRadius;
+};
+
 // A particle mesh of the course data (unnamed).
 struct tPS2ParticleMesh {
     /* 0x00 */ int Length;
@@ -313,7 +326,10 @@ struct tPS2ParticleMesh {
     /* 0x10 */ float BBoxMax[3];
     /* 0x1C */ int Flags;
     /* 0x20 */ int NumVolumes;
-    /* 0x24 */ int VolumeOffset; // resolved to a pointer
+    /* 0x24 */ union {
+        int VolumeOffset; // resolved to a pointer
+        tParticleVolumeRecord* Volumes;
+    };
 };
 
 // A mesh of a model hierarchy (unnamed): the packets it holds are read through its fields.

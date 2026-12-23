@@ -2,6 +2,7 @@
 #define AI_AIREFMAN_H
 
 #include "bx/bxobjnode.h"
+#include "math/matrix.h"
 
 // The inline accessors of cAIUnknownRefMan have out-of-line copies in main/courseresolve_common.
 #pragma interface
@@ -71,13 +72,16 @@ struct tAIUnknownRefTextures {
     /* 0x0 */ int Count;
     /* 0x4 */ int Textures[1];
 };
-struct tAIUnknownRef70 {
-    /* 0x00 */ char Unknown00[0x40];
+struct tPS2ParticleModel;
+struct tAIUnknownRef70 { // SSX 3's tParticleInstanceRecord
+    /* 0x00 */ t4Matrix m_fmTransform;
     /* 0x40 */ union {
         int ParticleModelIndex; // resolved to a pointer
-        void* ParticleModel;
+        tPS2ParticleModel* ParticleModel;
     };
-    /* 0x44 */ char Unknown44[0x20];
+    /* 0x44 */ t3Vector m_fvMin; // the bounds, in the world
+    /* 0x50 */ t3Vector m_fvMax;
+    /* 0x5C */ char Unknown5C[8];
     /* 0x64 */ int Unknown64;
     /* 0x68 */ char Unknown68[8];
 };

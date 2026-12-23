@@ -65,7 +65,7 @@ void* cCourseResolve_Common::func_002522E0(int index)
 
 INCLUDE_ASM("main/courseresolve_common", func_00252318__FP17cObjUnknown346488i);
 #ifdef SKIP_ASM
-tFogVolumeData* func_00252318(cObjUnknown346488* data, int index)
+tPS2ParticleModel* func_00252318(cObjUnknown346488* data, int index)
 {
     if (index >= 4000) {
         return 0;
@@ -76,7 +76,7 @@ tFogVolumeData* func_00252318(cObjUnknown346488* data, int index)
     if (!data->Resolver.Header->Unknown70) {
         return 0;
     }
-    return static_cast<tFogVolumeData*>(data->Resolver.Header->Unknown70[index]);
+    return static_cast<tPS2ParticleModel*>(data->Resolver.Header->Unknown70[index]);
 }
 #endif
 
