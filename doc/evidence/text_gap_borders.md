@@ -104,7 +104,7 @@ from splat's empty functions and are no evidence of a file.
 | 20C538-20C560 | `_Unknown/tu_0020C538` | type info 0x20C468; per-file copy of __builtin_delete 0x20C4F8 end the file before it | `sound/banksys` |
 | 20D928-20DA50 | `_Unknown/tu_0020D928` | type info 0x20D898; per-file copy of __builtin_delete 0x20D8E8 end the file before it | `sound/bxaudio` |
 | 222998-222BA0 | `_Unknown/tu_00222998` | static initialiser 0x222888; type info 0x222908; per-file copy of __builtin_delete 0x222958 end the file before it | `sound/monitor` (0x222B10 shares class cMonitor with it) |
-| 222F88-222FE8 | `_Unknown/tu_00222F88` | type info 0x222EF8; per-file copy of __builtin_delete 0x222F48 end the file before it | `sound/musicsys` |
+| 222F88-222FE8 | `sound/musicsys` (start; `_Unknown/tu_00222F88` until split pass 9) | type info 0x222EF8; per-file copy of __builtin_delete 0x222F48 end the file before it | - |
 | 225A90-225FA0 | `_Unknown/tu_00225A90` | none: it starts where the unit before ends | `sound/musicsys` |
 | 227B00-227B38 | `_Unknown/tu_00227B00` | type info 0x227A80 (2); per-file copy of __builtin_delete 0x227AC0 end the file before it | `sound/speechsys` |
 | 228F88-228FB0 | `_Unknown/tu_00228F88` | static initialiser 0x228E38; type info 0x228EB8; per-file copy of __builtin_delete 0x228F48 end the file before it | `sound/streamsys` |
@@ -135,7 +135,7 @@ from splat's empty functions and are no evidence of a file.
 | 26FE50-270038 | `_Unknown/tu_0026FE50` | type info 0x26FE00 (8); per-file copy of __builtin_delete 0x26FD88 end the file before it | `_Unknown/tu_00270038` |
 | 2714C0-2715C8 | `_Unknown/tu_002714C0` | none: it starts where the unit before ends | `_Unknown/tu_00271238;`; `fe/fe3dstate` |
 | 2B7118-2B71D0 | `_Unknown/tu_002B7118` | type info 0x2B7080; per-file inline copy 0x2B70C0 end the file before it | `_Unknown/tu_002B71D0` |
-| 2B79F8-2B7F58 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `gamesock/string_` (0x2B7EF0 shares class CString with it) |
+| 2B79F8-2B7EF0 | `_Unknown/tu_002B79F8` | type info 0x2B7950; per-file inline copy 0x2B79A0 end the file before it | `gamesock/string_` (which starts at 0x2B7EF0, class CString, since split pass 9) |
 
 ## `bx/appman` divided at 0x17C530
 
@@ -402,7 +402,6 @@ code, so the file ends where the small unit ended.
 | `_Unknown/unk_00186BA8` | 186BA8 | a border sign at its start |
 | `_Unknown/tu_0019B090` | 19B090 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
 | `_Unknown/tu_001CBB38` | 1CBB38 | type info of `cAnimFrameState` and `cReplayRecordHeader`, and no function of those classes in the unit before it |
-| `_Unknown/unk_002391C8` | 2391C8 | a border sign at its start |
 | `_Unknown/tu_00250328` | 250328 | type info of `cLoadModule`, and no function of that class in the unit before it |
 | `_Unknown/unk_00250420` | 250420 | a border sign at its start |
 | `_Unknown/tu_00260FE0` | 260FE0 | type info of `cCourseResolve`, and no function of that class in the unit before it |

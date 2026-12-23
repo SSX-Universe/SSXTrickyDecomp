@@ -10,6 +10,14 @@
 #include "render/ps2graphicsman.h"
 #endif
 
+INCLUDE_ASM("intersect/bxtree", func_002391C8__Fb);
+#ifdef SKIP_ASM
+// An assertion's function in a release build: callers pass the condition.
+void func_002391C8(bool)
+{
+}
+#endif
+
 INCLUDE_ASM("intersect/bxtree", _$_12bxSphereTree);
 #ifdef SKIP_ASM
 bxSphereTree::~bxSphereTree()

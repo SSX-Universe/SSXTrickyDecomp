@@ -188,28 +188,6 @@ int cUnknown2B7A08::func_002B7E78()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002B79F8", __7CString);
-#ifdef SKIP_ASM
-CString::CString()
-{
-    Data = 0;
-    Size = 0;
-    Capacity = 0;
-}
-#endif
-
-INCLUDE_ASM("_Unknown/tu_002B79F8", __7CStringc);
-#ifdef SKIP_ASM
-CString::CString(char value)
-{
-    Data = 0;
-    Size = 0;
-    Capacity = 0;
-    func_002B8950(1);
-    Data[0] = value;
-}
-#endif
-
 // The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
 // that a file defines, and retail's is named after a function.
 char* D_00348670 = 0; // the packet being sent or received
