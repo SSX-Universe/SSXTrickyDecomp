@@ -687,7 +687,6 @@ int func_00231AF8(cBXAudio* audio)
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00231C50__8cBXAudio);
 #ifdef SKIP_ASM
 // Sums up the race once it is over.
-// 98.3%, see doc/problematic_functions.md
 void cBXAudio::func_00231C50()
 {
     if (Unknown7DCC & 0x10) {
@@ -765,7 +764,9 @@ void cBXAudio::func_00231C50()
             }
         }
     } else if (roster->Unknown320 == 5) {
-        if (func_0016BAA8(results->Unknown30[0].Unknown7C, roster->Unknown31C) != 3) {
+        // 0 to 2 are the medals, 3 is none. The match needs the named result (98.3% with the call in the test).
+        bool medal = func_0016BAA8(results->Unknown30[0].Unknown7C, roster->Unknown31C) != 3;
+        if (medal) {
             func_00230240(0x11, 4, language, kind);
             func_00228BD8(0, 0, 0, 0, 0.0f);
         }
