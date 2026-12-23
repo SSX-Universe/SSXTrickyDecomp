@@ -54,7 +54,7 @@ struct t3Matrix {
         M[2][2] = t.M[0][2] * o.M[2][0] + t.M[1][2] * o.M[2][1] + t.M[2][2] * o.M[2][2];
         return *this;
     }
-    // The matrix times v.
+    // The matrix times v (SSX 3's).
     t3Vector operator*(const t3Vector& v) const
     {
         t3Vector r;
@@ -106,15 +106,6 @@ struct t3Matrix {
         M[2][1] = t;
     }
 
-    // The matrix times v (SSX 3's).
-    t3Vector operator*(const t3Vector& v) const
-    {
-        t3Vector r;
-        r.Vector.X = M[0][0] * v.Vector.X + M[1][0] * v.Vector.Y + M[2][0] * v.Vector.Z;
-        r.Vector.Y = M[0][1] * v.Vector.X + M[1][1] * v.Vector.Y + M[2][1] * v.Vector.Z;
-        r.Vector.Z = M[0][2] * v.Vector.X + M[1][2] * v.Vector.Y + M[2][2] * v.Vector.Z;
-        return r;
-    }
     t3Matrix operator*(float scale) const
     {
         t3Matrix r;
