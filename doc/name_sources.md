@@ -416,6 +416,33 @@ The earlier `cUVScrollNode::` names on `loseFocus`/`expire`/`func_00140398`/`fun
 `func_001415A0`/`func_001419F8` and `cCrackedNode::func_001433B8` were wrong owners (they belong to `cRailNode`,
 `cTimerNode`, `cLapBoostNode`, `cRandomBoostNode`, `cTubeEndBoostNode`, `cTexFlipNode`) and were renamed.
 
+### Split pass 10 (2026-12-24): the units that hold only a static initialiser
+
+Nothing was merged. A file has one static initialiser, written after its ordinary functions and before its copies of
+inline functions and its type info. In each case below the unit before already ends its file (with its own initialiser,
+or with type info and copies), and the code after belongs to a later file. So each of these 13 units is a source file
+of its own, with no function but the initialiser.
+
+| Unit | Why it isn't the end of the file before | Why it isn't the start of the file after |
+|---|---|---|
+| `tu_00196B18` | `tu_00196990` has its initialiser 0x196A58, then `__tf10cEventPath` | another initialiser follows at once |
+| `tu_00196BE8`, `tu_00196C50`, `tu_00196CB8`, `tu_00196D88` | follows an initialiser | another initialiser follows at once |
+| `tu_00196E58` | follows an initialiser | `path/basepath` has its own (0x197C78) |
+| `tu_0016E870` | `CamDirector`'s file has its initialiser 0x16E6F0, then only copies (0x16E770-0x16E870) | the `tCamData` file has its own (0x1703C0) |
+| `tu_001790B8`, `tu_00179138` | follows `camera/camcontrol`'s initialiser 0x178E40 and copies (to 0x1790B0), or another of these | another initialiser follows at once |
+| `tu_001791B8` | follows an initialiser | `cInput`'s code follows, and an initialiser comes before a file's copies, not before its functions |
+| `tu_00235F48` | `tu_00235D58` has its initialiser 0x235DC8, then copies | `intersect/riderspheretree`'s functions follow |
+| `tu_0022A3C8` | `sound/streamsys` ends with `__tf10cStreamSys` and copies, which would come after an initialiser of its own | `sound/icepick/worldsound` has its own (0x22B240) |
+| `tu_0010AFE8` | `cGroundMotion`'s file has its initialiser 0x10AF18, then a `vector * float` copy | the `cRailSlideMotion` file has its own (0x10C0A0) |
+
+The data they initialise (file statics in `.bss`) has no other reference, so it names no other owner. The retail
+`.ctors` table lists them in address order, which agrees with any of this.
+
+They can't pair in objdiff as they are: with no public symbol, GCC names the initialiser after the object file
+(`_GLOBAL_$I$obj_current_<unit>.o...` plus a generated suffix), and no evidence gives a global these files defined.
+`tu_0010AFE8` with `ui/overlaycolours.h` already compiles to retail's instructions (apart from the unlinked `.bss`
+addends and the alignment nop). Counting them needs a tool that pairs a unit's only initialiser, not a split change.
+
 ### Split pass check: `object/railmannode` stays one unit (2026-12-19)
 
 The unit holds about 20 node classes that SSX 3 keeps in separate files (`debouncenode`, `boostnode`, `fencenode`,
