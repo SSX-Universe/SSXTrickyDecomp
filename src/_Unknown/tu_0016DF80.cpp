@@ -156,8 +156,7 @@ void* func_0016E408(void** file, int kind)
     }
     int offset = static_cast<tCamFileHeader*>(*file)->First[kind];
     if (offset != -1) {
-        tCamFileRecord* record = static_cast<tCamFileRecord*>(func_0016DFD0(file, offset));
-        return func_0016DFD0(file, record->Data);
+        return func_0016DFD0(file, static_cast<tCamFileRecord*>(func_0016DFD0(file, offset))->Data);
     }
     return 0;
 }
@@ -172,8 +171,7 @@ void* func_0016E468(void** file, void* data, int kind)
     }
     int offset = static_cast<tCamFileRecord*>(data)[-1].Next;
     if (offset != -1) {
-        tCamFileRecord* record = static_cast<tCamFileRecord*>(func_0016DFD0(file, offset));
-        return func_0016DFD0(file, record->Data);
+        return func_0016DFD0(file, static_cast<tCamFileRecord*>(func_0016DFD0(file, offset))->Data);
     }
     return 0;
 }

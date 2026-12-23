@@ -5,6 +5,7 @@
 
 INCLUDE_ASM("_Unknown/tu_0015ADA8", func_0015ADA8__FiP8cBoarder);
 #ifdef SKIP_ASM
+// 97.9%, see doc/problematic_functions.md
 int func_0015ADA8(int id, cBoarder* rider)
 {
     int source = D_00325FA8[id].Kind;
@@ -17,8 +18,8 @@ int func_0015ADA8(int id, cBoarder* rider)
         return 0x585;
     } else if (source == 3) {
         tRiderSequenceVariants range = D_003BF180[id];
-        int row = range.First + func_0023D4D8() % range.Count;
-        return D_003BFD80[row][rider->Unknown420];
+        // Pointer arithmetic: retail adds the first variant's row to the table before the random one.
+        return (D_003BFD80 + range.First)[func_0023D4D8() % range.Count][rider->Unknown420];
     }
     return D_003BFFD0[id];
 }
