@@ -220,7 +220,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `__15cBoarderHandleris` | `ai/boarder` | 99.3% | stack slots of the spilled member addresses | - |
 | `_$_15cBoarderHandler` | `ai/boarder` | 99.4% | stack slots of the spilled member addresses | - |
 | `func_00118610__8cBoarderi` | `ai/boarder` | 83.9% | retail loads 800.0 and forms the address of the nearest point for each call; ours keeps both in registers | locals moved, the calls in one expression |
-| `update__8cAIWorld` | `ai/aiworld` | 89.9% | not analysed | - |
 | `func_00118C08__8cBoarderf` | `ai/boarder` | 99.9% | the stack slots of three spilled pointers are in another order | order of the declarations |
 | `func_0011A098__8cBoarderRC8t4Matrix` | `ai/boarder` | 98.3% | retail has the div.s in a delay slot, ours before the branch | row by value and by reference |
 | `func_0011D4E8__8cBoarder` | `ai/boarder` | 97.2% | retail keeps the matrix's address in a register for rows 1 and 2, ours addresses them from the rider | about 12, among them a matrix reference and each row as a local |
@@ -228,7 +227,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `__13cAIUnknown3E8` | `ai/boarderrender` | 99.0% | ours addresses the array through base + 0x50, retail from the object | - |
 | `func_00136C48__14cBoarderRenderP20tBoarderRenderMatrix` | `ai/boarderrender` | 88.9% | retail interleaves the loads and stores of the final point through two pointers (s0, s1) | about 25 |
 | `__14cBoarderRenderi` | `ai/boarderrender` | 98.6% | not analysed | - |
-| `func_00136C48__14cBoarderRenderP20tBoarderRenderMatrix` | `ai/boarderrender` | 88.9% | retail interleaves the loads and stores of the final point through two pointers (s0, s1) | about 25 |
 | `func_00133940__13cAIUnknown3E4P8cBoarder` | `ai/boarderrender` | 95.1% | retail loads the pulse's value and forms its address at the start of both colour branches, ours after them; registers follow | an early local (88.8%), through a pointer (87.5%), read in each branch (94.0%), the rest of the function in each branch (62.5%) |
 | `func_001343D0__13cAIUnknown3E8P8cBoarder` | `ai/boarderrender` | 95.7% | retail has div.s in two branch delay slots; registers of the mode test; the address of the rider's matrix is kept in a register | level by a local and by a conditional expression (best), mode test as a switch, matrix through an accessor |
 | `func_00134830__13cAIUnknown3E8` | `ai/boarderrender` | 93.4% | retail's frame is 0x10 smaller; it reads the two sizes through pointers, as with an operator[] of t2Vector (94.6% with one); order of the size's and the fade's branches | output parameters or return values for the colours, one interpolation helper (best), size by an inline function, a conditional expression or statements |
