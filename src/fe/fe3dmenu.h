@@ -24,16 +24,6 @@ inline void placeThing(cFE3DThing* thing, const t4Vector& pos)
     thing->unknownSlot13(offset);
 }
 
-// An operator the menu runs over its entries.
-class cListFE3DSetActiveDefaultStartDataOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode)
-    {
-        static_cast<cFE3DThing*>(pNode)->unknownSlot5();
-        return 0;
-    }
-};
-
 // An operator the menu runs over its entries: lays out the entries of a menu from the menu's own members. Size 0x40.
 class cListFE3DWMenuFormatOp : public cListOperator {
 public:

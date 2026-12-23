@@ -17,6 +17,18 @@ public:
     }
 };
 
+#include "fe/fe3dstatebase.h"
+
+// An operator the menu runs over its entries (fe/fe3dmenu).
+class cListFE3DSetActiveDefaultStartDataOp : public cListOperator {
+public:
+    virtual void* onListNode(cListNode* pNode)
+    {
+        static_cast<cFE3DThing*>(pNode)->unknownSlot5();
+        return 0;
+    }
+};
+
 class cListFE3DFormatOp : public cListOperator {
 public:
     virtual void* onListNode(cListNode* pNode)

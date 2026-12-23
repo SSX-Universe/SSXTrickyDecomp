@@ -170,6 +170,4 @@ public:
 
 #include "fe/fe3dwentry.h"
 
-#include "fe/fe3dstatebase.h"
-
 #endif /* FE_FE3DSTATE_H */

@@ -902,7 +902,7 @@ void cFE3DUnknown2759F0::func_00275C60()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$__10cFE3DState);
+INCLUDE_ASM("fe/fe3dstate", _GLOBAL_$I$func_002763F8__10cFE3DStateP11cFE3DWidget);
 
 INCLUDE_ASM("fe/fe3dstate", unknownSlot22__13cFE3DTextIcon);
 
@@ -981,20 +981,8 @@ INCLUDE_ASM("fe/fe3dstate", func_002763E0__10cFE3DState);
 INCLUDE_ASM("fe/fe3dstate", func_002763E8__10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", func_002763F0__10cFE3DStateP11cFE3DWidget);
-#ifdef SKIP_ASM
-void cFE3DState::func_002763F0(cFE3DWidget* widget)
-{
-    Unknown34->func_002ABC68(widget);
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_002763F8__10cFE3DStateP11cFE3DWidget);
-#ifdef SKIP_ASM
-void cFE3DState::func_002763F8(cFE3DWidget* widget)
-{
-    Unknown34->func_002ABC60(widget);
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dstate", func_00276400__10cFE3DState);
 
@@ -1040,11 +1028,11 @@ INCLUDE_ASM("fe/fe3dstate", func_002764A0__10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", func_002764A8__10cFE3DState);
 
-INCLUDE_ASM("fe/fe3dstate", func_002764B8);
+INCLUDE_ASM("fe/fe3dstate", func_002764B8__10cFE3DState);
 
-INCLUDE_ASM("fe/fe3dstate", func_002764C8);
+INCLUDE_ASM("fe/fe3dstate", func_002764C8__10cFE3DState);
 
-INCLUDE_ASM("fe/fe3dstate", func_002764D8);
+INCLUDE_ASM("fe/fe3dstate", func_002764D8__10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", __tf10cFE3DState);
 
