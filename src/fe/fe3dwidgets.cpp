@@ -1649,6 +1649,12 @@ cFE3DWidget* cFE3DWEntry::func_002B3350()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", _$_11cFE3DWEntry);
+#ifdef SKIP_ASM
+cFE3DWEntry::~cFE3DWEntry()
+{
+    destroyListNode();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", __11cFE3DWEntryP10cFE3DStateP11cFE3DWidgetii);
 
