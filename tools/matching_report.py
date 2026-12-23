@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_strings
 import match_rules
 import type_info
+import check_vtables
 
 ROOT = Path(__file__).resolve().parent.parent
 OBJDIFF = ROOT / "tools" / "objdiff" / "objdiff-cli-linux-x86_64"
@@ -141,6 +142,10 @@ def write_markdown(rows, kept, date, desc, output, unbuilt):
     L += [f"Of the matching functions, {len(made)} are type info: the compiler writes them from the class declarations, so "
           "they aren't decompiled code (`tools/type_info.py` compares them with retail).", ""]
     L += [f"Code matched: {mb:,} of {tb:,} bytes ({mb / tb * 100:.2f}%).", ""]
+    wrong, tables = check_vtables.summary(json.loads(OBJDIFF_JSON.read_text())["units"])
+    if wrong:
+        L += [f"{wrong} of {tables} vtables differ from retail (`tools/check_vtables.py`; the slots are in "
+              "[doc/evidence/vtables_known.tsv](doc/evidence/vtables_known.tsv)).", ""]
     kb = sum(r[3] for r in kept)
     L += [f"Not counted above: {len(kept):,} functions ({kb:,} bytes) in asm segments with no source file: the Sony "
           "SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that "
