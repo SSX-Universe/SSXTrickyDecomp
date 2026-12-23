@@ -109,8 +109,10 @@ void TIMER_restore(void)
 }
 #endif
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF7E0);
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("realcore/system/ps2/inittmr", func_002CF8E8);
 
 INCLUDE_ASM("realcore/system/ps2/inittmr", tmrint);

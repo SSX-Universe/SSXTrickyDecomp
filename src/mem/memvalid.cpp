@@ -173,4 +173,5 @@ int func_002CDFD8(void)
 }
 #endif
 
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
 INCLUDE_ASM("mem/memvalid", func_002CE04C__FPCvi);
