@@ -11,9 +11,9 @@ Snapshot as of 2026-12-24.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 7,788 | 89.34% |
-| Partial | 263 | 3.02% |
-| Not started | 666 | 7.64% |
+| Matching | 7,802 | 89.50% |
+| Partial | 262 | 3.01% |
+| Not started | 653 | 7.49% |
 | **Total** | **8,717** | |
 
 Of the matching functions, 432 are type info: the compiler writes them from the class declarations, so they aren't decompiled code. 71 of those are further copies of a class's type-info function, counted by the rule in `tools/type_info.py`.
@@ -22,11 +22,9 @@ Of the matching functions, 432 are type info: the compiler writes them from the 
 
 **Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,106 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,120 matching functions written as C++ by hand.
 
-**Byte check:** 1 functions that objdiff's rules accept are counted as Partial (99.99%), because once linked they would not give retail's bytes (`tools/check_bytes.py`): `_Unknown/tu_001D9BA8` _GLOBAL_$I$D_003D0EF0.
-
-Code matched: 1,584,068 of 2,065,800 bytes (76.68%).
+Code matched: 1,586,100 of 2,065,800 bytes (76.78%).
 
 1 of 327 vtables differ from retail (`tools/check_vtables.py`; the slots are in [doc/evidence/vtables_known.tsv](doc/evidence/vtables_known.tsv)).
 
@@ -368,22 +366,35 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `_Unknown/tu_00106668` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00107628` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00108378` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_0010AFE8` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00115100` | placeholder | 0 | 1 | 0 | 1 |
 | `_Unknown/tu_00124DD0` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00126FC0` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_0016DF40` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_0016E4C0` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_0016E830` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_0016E870` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_001790B8` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_00179138` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_001791B8` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_001820B0` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00186AB0` | placeholder | 1 | 0 | 3 | 4 |
-| `_Unknown/tu_001D9BA8` | placeholder | 0 | 1 | 0 | 1 |
+| `_Unknown/tu_00196B18` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_00196BE8` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_00196C50` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_00196CB8` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_00196D88` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_00196E58` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_001D9BA8` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00203E88` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_002086D8` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_0020C538` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00227B00` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00228F88` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_0022A3C8` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_0022E4E0` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_0022E550` | placeholder | 1 | 0 | 0 | 1 |
+| `_Unknown/tu_00235F48` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00238AF0` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_0025D7F0` | placeholder | 1 | 0 | 0 | 1 |
 | `_Unknown/tu_00261120` | placeholder | 1 | 0 | 0 | 1 |
@@ -721,7 +732,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_0010AFE8` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0010AFE8` | Matching | 100.00% | 128 |
 
 ### `_Unknown/tu_0010B068` (placeholder)
 
@@ -1612,7 +1627,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_0016E870` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0016E870` | Matching | 100.00% | 128 |
 
 ### `_Unknown/tu_0016E8F0` (placeholder)
 
@@ -1790,15 +1809,27 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_001790B8` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_001790B8` | Matching | 100.00% | 128 |
 
 ### `_Unknown/tu_00179138` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00179138` | Matching | 100.00% | 128 |
 
 ### `_Unknown/tu_001791B8` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_001791B8` | Matching | 100.00% | 128 |
 
 ### `_Unknown/tu_00179238` (placeholder)
 
@@ -2188,27 +2219,51 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_00196B18` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00196B18` | Matching | 100.00% | 208 |
 
 ### `_Unknown/tu_00196BE8` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00196BE8` | Matching | 100.00% | 104 |
 
 ### `_Unknown/tu_00196C50` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00196C50` | Matching | 100.00% | 104 |
 
 ### `_Unknown/tu_00196CB8` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00196CB8` | Matching | 100.00% | 208 |
 
 ### `_Unknown/tu_00196D88` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00196D88` | Matching | 100.00% | 208 |
 
 ### `_Unknown/tu_00196E58` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00196E58` | Matching | 100.00% | 208 |
 
 ### `_Unknown/tu_00198810` (placeholder)
 
@@ -2415,11 +2470,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_001D9BA8` (placeholder)
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `global constructors keyed to D_003D0EF0` | Partial | 99.99% | 56 |
+| `global constructors keyed to D_003D0EF0` | Matching | 100.00% | 56 |
 
 ### `_Unknown/tu_001EA408` (placeholder)
 
@@ -2793,7 +2848,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_0022A3C8` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0022A3C8()` | Matching | 100.00% | 168 |
 
 ### `_Unknown/tu_0022E4E0` (placeholder)
 
@@ -3019,7 +3078,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_00235F48` (placeholder)
 
-0 matching, 0 partial, 1 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_00235F48` | Matching | 100.00% | 128 |
 
 ### `_Unknown/tu_00238AF0` (placeholder)
 
