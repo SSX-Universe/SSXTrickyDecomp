@@ -3624,8 +3624,9 @@ struct tObjectUnknown149EF8 {
     /* 0x4 */ int Unknown4;
 };
 
-t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // operator+= out of line, as is func_001108D8
-t4Vector& func_001108D8(t4Vector& a, const t4Vector& b);
+t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // operator+= out of line, as is addTo
+// Descriptive name: adds a vector to another one.
+t4Vector& addTo(t4Vector& a, const t4Vector& b);
 #endif
 
 INCLUDE_RODATA("object/railmannode", D_0036DDF0);
@@ -3813,7 +3814,7 @@ INCLUDE_ASM("object/railmannode", func_0014A038__FR8t4VectorRC8t4Vector);
 #ifdef SKIP_ASM
 void func_0014A038(t4Vector& a, const t4Vector& b)
 {
-    func_001108D8(a, b);
+    addTo(a, b);
 }
 #endif
 
