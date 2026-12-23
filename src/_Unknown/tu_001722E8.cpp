@@ -51,8 +51,8 @@ static inline float dot(const t3vect& a, const t3vect& b)
 
 INCLUDE_ASM("_Unknown/tu_001722E8", func_001722E8__8tCamLookP8tCamShotP10tCamTargetiPfiif);
 #ifdef SKIP_ASM
-float D_00335724; // the last direction to the target in the ground plane
-float D_00335728;
+float D_00335724 = 0.0f; // the last direction to the target in the ground plane
+float D_00335728 = 0.0f;
 
 // Turns the shot to what the camera looks at.
 void tCamLook::func_001722E8(tCamShot* shot, tCamTarget* targets, int arg2, float* arg3, int arg4, int arg5, float arg6)
@@ -241,4 +241,11 @@ t3Vector func_001731C8(const t3Vector& v, float scale)
 {
     return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
 }
+#endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#ifndef SKIP_ASM
+// The C++ build defines them above the functions.
+float D_00335724 = 0.0f;
+float D_00335728 = 0.0f;
 #endif

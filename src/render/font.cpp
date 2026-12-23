@@ -673,3 +673,6 @@ void func_0019E760(void* block)
 
 INCLUDE_RODATA("render/font", D_0038CA18);
 
+// The unit's .data, at the end of the file (doc/data_sections.md).
+int D_00337FFC = 0;
+int D_00338000 = 70;

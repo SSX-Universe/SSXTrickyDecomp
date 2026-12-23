@@ -22,12 +22,16 @@ extern int D_003352B0;
 extern int D_003352B8[1];
 extern int D_00335258; // set until the tables above are filled
 
+#endif
+
 // Which of a rider's sixteen values a stat averages (unnamed). Size 0x10.
 struct tAIUnknown335260 {
     /* 0x0 */ int Count;
     /* 0x4 */ int Indices[3];
 };
-extern const tAIUnknown335260 D_00335260[4];
+
+#ifdef SKIP_ASM
+extern tAIUnknown335260 D_00335260[4];
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00169E38", __14cUnknown169E38);
@@ -1059,3 +1063,23 @@ void func_0016B960(void* block)
     }
 }
 #endif
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#ifndef SKIP_ASM
+#include "_Unknown/tu_00167208.h"
+#endif
+
+int D_00335258 = 1;
+tAIUnknown335260 D_00335260[4] = {
+    { 2, { 3, 5, 16 } },
+    { 2, { 0, 11, 16 } },
+    { 2, { 4, 8, 16 } },
+    { 3, { 6, 12, 15 } },
+};
+int D_003352A0 = 0;
+int D_003352A4 = 0;
+int D_003352A8 = 0;
+int D_003352AC = 0;
+int D_003352B0 = 0;
+cAggressionManager* D_003352B4 = 0;
+int D_003352B8[1] = { 0 };

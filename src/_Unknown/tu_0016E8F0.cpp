@@ -301,3 +301,8 @@ void tCamData::func_001703B8()
 INCLUDE_ASM("_Unknown/tu_0016E8F0", _GLOBAL_$I$func_0016E8F0__8tCamDataff);
 
 INCLUDE_ASM("_Unknown/tu_0016E8F0", func_00170440);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+int D_00335718 = 1;
+int D_0033571C = 1;
+int D_00335720 = 0;

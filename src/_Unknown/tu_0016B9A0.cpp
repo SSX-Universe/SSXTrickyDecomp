@@ -202,3 +202,28 @@ void tAIUnknown320C::func_0016BCA8()
 
 INCLUDE_RODATA("_Unknown/tu_0016B9A0", D_0037EE18);
 
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#ifndef SKIP_ASM
+#include "_Unknown/tu_0016B9A0.h"
+#endif
+
+tCourseOrder D_003352F0[8] = {
+    { (tVenue)0, { 1, 2, 3 } },
+    { (tVenue)1, { 1, 2, 3 } },
+    { (tVenue)2, { 1, 2, 3 } },
+    { (tVenue)3, { 1, 2, 3 } },
+    { (tVenue)4, { 1, 2, 3 } },
+    { (tVenue)8, { 1, 2, 3 } },
+    { (tVenue)5, { 1, 2, 3 } },
+    { (tVenue)11, { 1, 2, 3 } },
+};
+tCourseOrder D_00335370[8] = {
+    { (tVenue)0, { 55000, 40000, 25000 } },
+    { (tVenue)1, { 95000, 65000, 35000 } },
+    { (tVenue)2, { 225000, 150000, 75000 } },
+    { (tVenue)3, { 225000, 150000, 75000 } },
+    { (tVenue)4, { 275000, 175000, 125000 } },
+    { (tVenue)8, { 350000, 225000, 100000 } },
+    { (tVenue)5, { 175000, 115000, 75000 } },
+    { (tVenue)11, { 500000, 300000, 150000 } },
+};
