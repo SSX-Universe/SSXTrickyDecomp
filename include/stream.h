@@ -19,10 +19,9 @@ void STREAM_cancelrequest(int handle, int request);
 // The next chunk that has arrived, or 0; it is held until released.
 unsigned char* STREAM_get(int handle);
 void STREAM_release(int handle, void* chunk);
-// Unnamed; nonzero when the queued file has been read to its end (see docs/unnamed_symbols.md).
+// Unnamed; nonzero when the queued file has been read to its end.
 int STREAM_isendofstream(int handle);
-// The names below are not in the PSP build; they come from FIFA 2005's and NASCAR 2005's stream object
-// (docs/notes/ea_symbol_sources.md).
+// The names below are not in the PSP build; they come from FIFA 2005's and NASCAR 2005's symbols, through the SSX 3 decomp.
 // The priorities of the stream's file operation: low normally, high while it reads greedily.
 void STREAM_setpriority(int handle, int low, int high);
 // Sets a stream's greedystate; when it is set while the stream is reading, raises its file operation to the
@@ -36,12 +35,12 @@ int STREAM_taphandle(int handle, int tapnum);
 int STREAM_gettable(int handle);
 int STREAM_state(int handle);
 int STREAM_buffersize(int handle);
-// Unnamed (in no symbol table): the handle's tap number, and how much of the stream's buffer is in use.
-int STREAM_tapnum(int handle);
-int STREAM_bufferusage(int handle);
-// Unnamed: the id of the request the tap's next chunk belongs to, and the state of a request.
-int STREAM_taprequestid(int handle);
-int STREAM_requeststate(int handle, int request);
+// The handle's tap number, and how much of the stream's buffer is in use (in no symbol table).
+int STREAM_tapnum(int handle); // descriptive name
+int STREAM_bufferusage(int handle); // descriptive name
+// The id of the request the tap's next chunk belongs to, and the state of a request.
+int STREAM_taprequestid(int handle); // descriptive name
+int STREAM_requeststate(int handle, int request); // descriptive name
 
 #ifdef __cplusplus
 }

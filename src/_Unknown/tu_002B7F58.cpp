@@ -9,7 +9,7 @@ int func_002FD260(const char* text);
 class C8bitBuffer;
 
 // A string packed into bytes: its character type (0 = 8-bit, 1 = 16-bit), its length and the characters.
-struct tPackedString {
+struct tPackedString { // descriptive name
     /* 0x00 */ unsigned char Type;
     /* 0x01 */ unsigned int Length __attribute__((packed));
     /* 0x05 */ unsigned char Text[1];
