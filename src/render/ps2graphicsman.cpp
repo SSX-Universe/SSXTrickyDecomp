@@ -2012,7 +2012,8 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
     }
     *reinterpret_cast<volatile unsigned long*>(0x12000080) =
         641UL | (50UL << 12) | (static_cast<unsigned long>(static_cast<unsigned int>(DisplayMagH)) << 23) |
-        (static_cast<unsigned long>(static_cast<unsigned int>(DisplayMagV)) << 27) | (2560UL << 32) | (static_cast<unsigned long>((FrameHeight - 1) * fieldScale) << 44);
+        (static_cast<unsigned long>(static_cast<unsigned int>(DisplayMagV)) << 27) | (2560UL << 32) |
+        (static_cast<unsigned long>((FrameHeight - 1) * fieldScale) << 44);
     *reinterpret_cast<volatile unsigned long*>(0x120000E0) = 0; // BGCOLOR
 
     unsigned long* start = D_003D1070;

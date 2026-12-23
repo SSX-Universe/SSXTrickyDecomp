@@ -112,7 +112,7 @@ public:
     /* 0x02C */ int mNumQueued; // the entries at 0x30, 0xA0 bytes each
     /* 0x030 */ tQueuedEntry mQueued[8];
     /* 0x530 */ void* Unknown530;
-    /* 0x534 */ char Unknown534[0x10];
+    /* 0x534 */ unsigned int Unknown534[4]; // the constants chains the draw state manager calls (EE addresses)
     /* 0x544 */ tPatchEntry* mPatchPool; // 0xC000 bytes
     /* 0x548 */ int mNumPatches;
     /* 0x54C */ int mNum4x4Patches;
