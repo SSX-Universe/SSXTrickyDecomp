@@ -9,7 +9,6 @@
 #include "sound/midisys.h"
 #include "sound/sndplayopts.h"
 
-// cBankMonitor and cBankMonitorInstance functions, not renamed yet (SSX 3's BANKMONITOR_Create and SetMIDI).
 
 INCLUDE_ASM("sound/midisys", FindNextSection__10FileParser);
 #ifdef SKIP_ASM

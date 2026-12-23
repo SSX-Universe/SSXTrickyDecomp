@@ -2,6 +2,7 @@
 #define SOUND_BANKMONITOR_H
 
 #include "common.h"
+#include "math/vector.h"
 #include "sound/monitor.h"
 
 class cController;
@@ -37,13 +38,56 @@ public:
     void UpdateVol(int Vol) { mBaseVol = Vol; }
     int Calls(tSndPlayCallback Callback) { return Callback == mCallback; }
 
-    /* 0x00 */ int Unknown00;
+    // The setters are inline in SSX 3's PSP build, and retail has no copy of them.
+    void SetType(eMonitorType type) { mMonitorType = type; }
+    void SetHandle(int handle) { mHandle = handle; }
+    void SetVolControl(float* control) { mVolControl = control; }
+    void SetBaseVol(int vol) { mBaseVol = vol; }
+    void SetPosition(const t4vect* position) { mPosition = position; }
+    void SetCallback(tSndPlayCallback callback) { mCallback = callback; }
+    void SetPtr(void* ptr) { mPtr = ptr; }
+    void SetViewport(int viewport) { mViewport = viewport; }
+    void SetVanish(float vanish) { mVanish = vanish; }
+    void SetRadius(float radius) { mRadius = radius; }
+    void SetVolMultiplier(float multiplier) { mVolMultiplier = multiplier; }
+    void SetExternalVol(bool external) { mExternalVol = external; }
+    void SetActive(bool active) { mActive = active; }
+    // Keeps a copy of the position, for a sound that stays where it started.
+    void SetStatic()
+    {
+        mConstPos = *mPosition;
+        mPosition = &mConstPos;
+    }
+    void SetCloseOnEnd(bool closeOnEnd)
+    {
+        if (!mCloseStateLocked) {
+            mCloseOnEnd = closeOnEnd;
+        }
+    }
+    void SetBank(int Bank, int Patch);
+    void SetLastDistance(cBankMonitor* Monitor);
+
+    // The names are SSX 3's.
+    /* 0x00 */ eMonitorType mMonitorType;
     /* 0x04 */ int mHandle;
-    /* 0x08 */ char Unknown08[0x5C];
-    /* 0x64 */ int mBaseVol; // SSX 3's name
-    /* 0x68 */ char Unknown68[0x18];
+    /* 0x08 */ bool mActive;
+    /* 0x0C */ int mRestartBank;
+    /* 0x10 */ int mRestartPatch;
+    /* 0x14 */ char Unknown14[0x44];
+    /* 0x58 */ bool mCloseStateLocked;
+    /* 0x5C */ float mLastDist;
+    /* 0x60 */ float* mVolControl;
+    /* 0x64 */ int mBaseVol;
+    /* 0x68 */ const t4vect* mPosition;
+    /* 0x6C */ char Unknown6C[0x4];
+    /* 0x70 */ t4vect mConstPos;
     /* 0x80 */ void* mPtr; // the user pointer the play options gave (OPTS_Ptr)
-    /* 0x84 */ char Unknown84[0x18];
+    /* 0x84 */ int mViewport;
+    /* 0x88 */ float mVanish;
+    /* 0x8C */ float mRadius;
+    /* 0x90 */ float mVolMultiplier;
+    /* 0x94 */ bool mExternalVol;
+    /* 0x98 */ bool mCloseOnEnd;
     /* 0x9C */ tSndPlayCallback mCallback;
     /* 0xA4 */ char UnknownA4[0xC];
 };
@@ -62,7 +106,8 @@ public:
     virtual float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts) = 0;
 
     int FindFreeInstance(int SkipCount);
-    cBankMonitorInstance* BANKMONITOR_Create(int handle, int vol, eMonitorType type);
+    // Tracks a sound with the current play options (SSX 3's name); 0 if no instance is free, after stopping the sound.
+    cBankMonitorInstance* BANKMONITOR_Create(int Handle, int Vol, eMonitorType Type);
     void BANKMONITOR_Pause();
     void BANKMONITOR_Resume();
     void BANKMONITOR_Destroy(int Index);
