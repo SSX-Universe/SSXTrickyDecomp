@@ -128,6 +128,7 @@ public:
     int getNumTextures() const { return NumTexFlipMaterials; } // descriptive name
     void func_00142C78(int index);
     void func_00142DA8();
+    int getNumTextures() { return NumTexFlipMaterials; } // SSX 3's name
 
     /* 0x000 */ tInstanceRecord* Instance;
     /* 0x004 */ int TexIndex;
