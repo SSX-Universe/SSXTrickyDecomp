@@ -38,6 +38,7 @@ class cAIUnknownPlayer;
 class cLessonRiderLink;
 struct tComputerInput; // defined in _Unknown/tu_00138210.cpp
 class cUnknownTextTable;
+class tSequenceAnim;
 
 // An object driven by the AI before the game's update (RTTI name; vtable slot 1 is its update).
 class cPreAI : public cBxObjNode {
@@ -170,6 +171,9 @@ class tAIUnknownEntry;
 class cOfflineObject {
 public:
     virtual ~cOfflineObject();
+    // The record with this name and kind of the first camera file that has it; the second adds a suffix to the name.
+    void* func_0016E518(const char* name, int kind);
+    void* func_0016E588(const char* name, const char* suffix, int kind);
 };
 // Where and how a camera looks (unnamed, 0x58 bytes).
 struct tCamShot {
@@ -380,7 +384,8 @@ public:
     CamRegion(tCamRegionData* data) { Data = data; }
     virtual ~CamRegion();
     int func_00171E28(tCamTarget* targets, tCamTarget* others, int kind);
-    // Descriptive names: whether the region counts in a race of one, and in one of two in mode 7.
+    // Descriptive names: whether the region counts in a race of one, and in one of two in mode 7. Inlines, as retail
+    // compares their results with 1 and with the number at 0x00337774.
     bool forOne() const { return Data->Unknown164 != 0; }
     bool forTwo() const { return Data->Unknown168 != 0; }
 

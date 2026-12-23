@@ -1,9 +1,21 @@
 #include "common.h"
 #include "ai/ai.h"
 
-INCLUDE_ASM("_Unknown/tu_0016D990", func_0016D990);
+INCLUDE_ASM("_Unknown/tu_0016D990", __12CamAnimationPCc);
+#ifdef SKIP_ASM
+CamAnimation::CamAnimation(const char* name)
+{
+    Animations = static_cast<int*>(func_0016E518(name, 1));
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_0016D990", func_0016D9D0);
+INCLUDE_ASM("_Unknown/tu_0016D990", __12CamAnimationPCcT1);
+#ifdef SKIP_ASM
+CamAnimation::CamAnimation(const char* name, const char* suffix)
+{
+    Animations = static_cast<int*>(func_0016E588(name, suffix, 1));
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DA10__12CamAnimationibRC8t4Vectorf);
 #ifdef SKIP_ASM
@@ -65,4 +77,4 @@ INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DBE8);
 
 INCLUDE_ASM("_Unknown/tu_0016D990", __tf12CamAnimation);
 
-INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DCB8);
+INCLUDE_ASM("_Unknown/tu_0016D990", _$_12CamAnimation);
