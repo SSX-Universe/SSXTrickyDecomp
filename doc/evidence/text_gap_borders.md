@@ -380,13 +380,23 @@ code, so the file ends where the small unit ended.
 - 0x293390 is `cFE3DStateTitle`'s constructor, an ordinary function. The object of `fe/fe3dstates_title` writes it
   first.
 
+### Ends of files that the name strings prove
+
+GCC writes the name string of each type-info function into the .rodata of the same object, all of them in one run at its
+end, each name once. So a part belongs to the file before it when the strings of both stand in one run with no other data
+than base tables (pairs of a type-info object and an offset) between them and no name twice. The part itself holds
+only what GCC writes at the end of a file.
+
+| Part | Now in | Sign that it is one file | Sign for the end |
+|---|---|---|---|
+| 13B880-13B8C0 | `object/counternode` | the name string of its type info (cReplayRecordHeader, 0x36B5E0) follows cCounterNodeState's (0x36B5C8, used by 0x13B830 of the unit) directly | cScriptNode's constructor 0x13B8C0 starts the next file |
+
 ## Small units kept
 
 | Unit | Address | Why it stays |
 |---|---|---|
 | `_Unknown/unk_00106DC0` | 106DC0 | a border sign at its start |
 | `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
-| `_Unknown/tu_0013B880` | 13B880 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
 | `_Unknown/tu_0013D680` | 13D680 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
 | `_Unknown/unk_0014F508` | 14F508 | no unit on both sides of it |
 | `_Unknown/tu_0014F510` | 14F510 | type info of `cAIStateHandler`, and no function of that class in the unit before it |
