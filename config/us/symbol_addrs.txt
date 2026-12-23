@@ -6399,6 +6399,7 @@ __tf5cPath = 0x00197D30; // type:func
 func_00197EF0__8cPathSys = 0x00197EF0; //type:func
 func_00197EF8__8cPathSysi = 0x00197EF8; //type:func
 func_00197F08__8cPathSysRC6t4vectPP7cAIPathi = 0x00197F08; //type:func
+func_00197F28__8cPathSysRC6t4vectPP7cAIPathii = 0x00197F28; //type:func
 func_00198110__8cPathSysRC6t4vectPP10cEventPathi = 0x00198110; //type:func
 func_001982D0__8cPathSysP6t4vectf = 0x001982D0; //type:func
 loadTrackPaths__8cPathSysPc = 0x001983D0; //type:func

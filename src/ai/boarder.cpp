@@ -429,7 +429,7 @@ INCLUDE_ASM("ai/boarder", func_00118610__8cBoarderi);
 // Picks the event path that fits where the rider is and where he is heading. With leave set, he must change paths.
 void cBoarder::func_00118610(int leave)
 {
-    t4Vector position = Unknown140 + 800.0f * !Unknown150;
+    t4Vector position = getAhead(800.0f);
     cEventPath* paths[3];
     t4Vector nearest;
     float distance;
@@ -457,6 +457,80 @@ void cBoarder::func_00118610(int leave)
 #endif
 
 INCLUDE_ASM("ai/boarder", func_00118830__8cBoarderi);
+#ifdef SKIP_ASM
+// Picks the AI path that fits where the rider is and where he is heading. With leave set, he must change paths. A computer
+// rider also looks at the paths' attributes: he wants 0, 50 or 100, by the race and how he is doing.
+void cBoarder::func_00118830(int leave)
+{
+    t4Vector position = getAhead(800.0f);
+    cAIPath* paths[6];
+    t4Vector nearest;
+    float distance;
+    float best = 1e37f;
+    cAIPath* found = 0;
+    int wanted = 50;
+    if (Unknown41C == 0) {
+        if (Unknown420 == 2) {
+            if (Unknown110 == 0) {
+                wanted = 0;
+            } else if (Unknown1C < 0.0f) {
+                wanted = 100;
+            }
+        } else if (Unknown420 == 0) {
+            if (Unknown1C < 0.10337617f) {
+                wanted = 100;
+            } else if (Unknown110 == 2 || Unknown110 == 3) {
+                wanted = 0;
+            }
+        } else {
+            if (Unknown1C < 0.31186903f) {
+                wanted = 100;
+            } else if (Unknown110 == 3 || Unknown110 == 4) {
+                wanted = 0;
+            }
+        }
+        float skill = func_00122E20();
+        unsigned int chance = func_0023D4D8() % 100;
+        if (chance > static_cast<unsigned int>(skill * 100.0f)) {
+            wanted = 50;
+        }
+    }
+    int count = D_00337FB8.func_00197F28(position, paths, 6, 0);
+    for (int i = 0; i < count; i++) {
+        if (paths[i] == Unknown57A4 && leave) {
+            continue;
+        }
+        float along = paths[i]->func_00197250(position, &nearest, &distance);
+        if (along > paths[i]->getLength() - 200.0f) {
+            continue;
+        }
+        t4Vector ahead = position - paths[i]->getPathPos(along + 800.0f, 0);
+        t4Vector away = Unknown140 - nearest;
+        float total = away * away + ahead * ahead;
+        if (Unknown41C == 0) {
+            int difference = paths[i]->PathAttributes - wanted;
+            if (difference < 0) {
+                difference = -difference;
+            }
+            total -= (100 - difference) * 23187.357f;
+        }
+        if (total < best) {
+            found = paths[i];
+            best = total;
+            if (found == Unknown57A4) {
+                found = 0;
+            }
+        }
+    }
+    if (found) {
+        Unknown57A4 = found;
+        Unknown390.Unknown14 = -1;
+        Unknown344 = found->func_00197478(Unknown140, &Unknown350, &Unknown348, &Unknown390);
+        Unknown360 = Unknown57A4->getPathPos(Unknown344 + 800.0f, 0);
+        Unknown340 = Unknown344;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00118C08__8cBoarderf);
 #ifdef SKIP_ASM

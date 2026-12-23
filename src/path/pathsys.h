@@ -85,6 +85,7 @@ class cPathSys {
 public:
     cEventPath* func_001982D0(t4vect* position, float distance);
     int func_00197F08(const t4vect& position, cAIPath** paths, int count);
+    int func_00197F28(const t4vect& position, cAIPath** paths, int count, int unknown);
     int func_00198110(const t4vect& position, cEventPath** paths, int count);
     int loadTrackPaths(char* data); // SSX 3 names
     int loadAIPaths(char* data);

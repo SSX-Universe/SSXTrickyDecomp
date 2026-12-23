@@ -223,6 +223,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `__15cBoarderHandleris` | `ai/boarder` | 99.3% | stack slots of the spilled member addresses | - |
 | `_$_15cBoarderHandler` | `ai/boarder` | 99.4% | stack slots of the spilled member addresses | - |
 | `func_00118610__8cBoarderi` | `ai/boarder` | 83.9% | retail loads 800.0 and forms the address of the nearest point for each call; ours keeps both in registers | locals moved, the calls in one expression |
+| `update__8cAIWorld` | `ai/aiworld` | 89.9% | not analysed | - |
 | `func_00118C08__8cBoarderf` | `ai/boarder` | 99.9% | the stack slots of three spilled pointers are in another order | order of the declarations |
 | `func_0011A098__8cBoarderRC8t4Matrix` | `ai/boarder` | 98.3% | retail has the div.s in a delay slot, ours before the branch | row by value and by reference |
 | `func_0011D4E8__8cBoarder` | `ai/boarder` | 97.2% | retail keeps the matrix's address in a register for rows 1 and 2, ours addresses them from the rider | about 12, among them a matrix reference and each row as a local |
