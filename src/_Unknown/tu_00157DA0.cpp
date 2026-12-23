@@ -576,6 +576,146 @@ void cAIUnknown3211A8::func_00159140(int immediate)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159150__16cAIUnknown3211A8i);
+#ifdef SKIP_ASM
+// Loads the animation banks a race needs: eleven that are always needed, then one for each different pair of a rider
+// and a board type (Unknown44) among the players.
+void cAIUnknown3211A8::func_00159150(int immediate)
+{
+    func_00159738(0, immediate);
+    func_00159738(7, immediate);
+    func_00159738(5, immediate);
+    func_00159738(6, immediate);
+    func_00159738(8, immediate);
+    func_00159738(9, immediate);
+    func_00159738(10, immediate);
+    func_00159738(11, immediate);
+    func_00159738(1, immediate);
+    func_00159738(2, immediate);
+    func_00159738(3, immediate);
+    for (int i = 0; i < D_0032B390.getRoster()->Count; i++) {
+        if (D_0032B390.getRoster()->Entries[i].Unknown65 >= 0) {
+            int rider = D_0032B390.getRoster()->Entries[i].Unknown38;
+            int style = D_0032B390.getRoster()->Entries[i].Unknown44;
+            bool seen = false;
+            for (int j = 0; j < i && !seen; j++) {
+                if (D_0032B390.getRoster()->Entries[j].Unknown65 >= 0) {
+                    seen = D_0032B390.getRoster()->Entries[j].Unknown38 == rider && D_0032B390.getRoster()->Entries[j].Unknown44 == style;
+                }
+            }
+            if (!seen) {
+                if (style == 2 && rider == 0) {
+                    func_00159738(410, immediate);
+                }
+                if (style == 2 && rider == 7) {
+                    func_00159738(411, immediate);
+                }
+                if (style == 2 && rider == 3) {
+                    func_00159738(412, immediate);
+                }
+                if (style == 2 && rider == 6) {
+                    func_00159738(413, immediate);
+                }
+                if (style == 2 && rider == 5) {
+                    func_00159738(414, immediate);
+                }
+                if (style == 2 && rider == 4) {
+                    func_00159738(415, immediate);
+                }
+                if (style == 2 && rider == 2) {
+                    func_00159738(416, immediate);
+                }
+                if (style == 2 && rider == 1) {
+                    func_00159738(417, immediate);
+                }
+                if (style == 2 && rider == 8) {
+                    func_00159738(418, immediate);
+                }
+                if (style == 2 && rider == 9) {
+                    func_00159738(419, immediate);
+                }
+                if (style == 2 && rider == 10) {
+                    func_00159738(420, immediate);
+                }
+                if (style == 2 && rider == 11) {
+                    func_00159738(421, immediate);
+                }
+                if (style == 0 && rider == 0) {
+                    func_00159738(422, immediate);
+                }
+                if (style == 0 && rider == 7) {
+                    func_00159738(423, immediate);
+                }
+                if (style == 0 && rider == 3) {
+                    func_00159738(424, immediate);
+                }
+                if (style == 0 && rider == 6) {
+                    func_00159738(425, immediate);
+                }
+                if (style == 0 && rider == 5) {
+                    func_00159738(426, immediate);
+                }
+                if (style == 0 && rider == 4) {
+                    func_00159738(427, immediate);
+                }
+                if (style == 0 && rider == 2) {
+                    func_00159738(428, immediate);
+                }
+                if (style == 0 && rider == 1) {
+                    func_00159738(429, immediate);
+                }
+                if (style == 0 && rider == 8) {
+                    func_00159738(430, immediate);
+                }
+                if (style == 0 && rider == 9) {
+                    func_00159738(431, immediate);
+                }
+                if (style == 0 && rider == 10) {
+                    func_00159738(432, immediate);
+                }
+                if (style == 0 && rider == 11) {
+                    func_00159738(433, immediate);
+                }
+                if (style == 1 && rider == 0) {
+                    func_00159738(434, immediate);
+                }
+                if (style == 1 && rider == 7) {
+                    func_00159738(435, immediate);
+                }
+                if (style == 1 && rider == 3) {
+                    func_00159738(436, immediate);
+                }
+                if (style == 1 && rider == 6) {
+                    func_00159738(437, immediate);
+                }
+                if (style == 1 && rider == 5) {
+                    func_00159738(438, immediate);
+                }
+                if (style == 1 && rider == 4) {
+                    func_00159738(439, immediate);
+                }
+                if (style == 1 && rider == 2) {
+                    func_00159738(440, immediate);
+                }
+                if (style == 1 && rider == 1) {
+                    func_00159738(441, immediate);
+                }
+                if (style == 1 && rider == 8) {
+                    func_00159738(442, immediate);
+                }
+                if (style == 1 && rider == 9) {
+                    func_00159738(443, immediate);
+                }
+                if (style == 1 && rider == 10) {
+                    func_00159738(444, immediate);
+                }
+                if (style == 1 && rider == 11) {
+                    func_00159738(445, immediate);
+                }
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159730__16cAIUnknown3211A8i);
 #ifdef SKIP_ASM
