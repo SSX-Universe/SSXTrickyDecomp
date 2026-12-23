@@ -8,6 +8,7 @@
 #include "bx/bxutil.h"
 #include "ui/overlayman_callees.h"
 #include "realmem.h"
+#include "_Unknown/tu_00169E38.h"
 
 // Descriptive name: a board's number among all boards (12 for each rider). A type of its own: retail keeps the stores
 // of the three kinds of value below apart.

@@ -4,6 +4,7 @@
 #pragma implementation "lessonman.h"
 #endif
 #include "main/lessonman.h"
+#include "_Unknown/tu_00169E38.h"
 #include "render/font.h"
 #include "sound/bxaudio.h"
 #include "ui/overlayman.h"
@@ -40,7 +41,6 @@ extern char D_0031DF38[];
 extern char D_0031DF58[];
 extern char D_0031DF70[];
 // The inputs of the tricks: three tables for each value of a roster entry's Unknown5C, with rows of four values.
-extern int D_00333098[][3][15][4];
 extern float D_0031E068;
 extern float D_0031E06C;
 extern const char D_0036E3E0[];
