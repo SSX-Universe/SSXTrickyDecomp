@@ -4,6 +4,12 @@
 class cBoarder;
 class tAIUnknownRoster;
 
+// Descriptive names, both: retail's code shows that these are enums, as func_0016A9D8 and func_0016AE68 load them ahead of
+// earlier stores to ints, or ints ahead of earlier stores to them, which our compiler only does if the two types can't
+// alias. The constants aren't known; those here only give the range of the values that occur.
+enum tRiderId { RIDER_NONE = -1, RIDER_LAST = 11, RIDER_COUNT = 12 }; // a rider's number, an index into D_00331EA8; RIDER_COUNT also stands for none
+enum tEntryValue { ENTRY_VALUE_NONE = -1, ENTRY_VALUE_LAST = 0x91 };
+
 // One of the six parts of a race's opening (descriptive name). Size 0x10.
 struct tRaceLoadPart {
     /* 0x0 */ int Unknown0;
@@ -64,6 +70,11 @@ struct tAIUnknown3CC028 {
 };
 extern tAIUnknown3CC028 D_003CC028[];
 
+// The other riders of a race's opening, RIDER_COUNT where there is none (descriptive name): retail copies the five as one.
+struct tRaceRivals {
+    /* 0x00 */ tRiderId Riders[5];
+};
+
 // The object at 0x32ECF0 that picks the records of a race's opening (unnamed). Size 0xD0.
 class cAIUnknown32ECF0 {
 public:
@@ -76,13 +87,13 @@ public:
                       const tAIUnknown37B390* rule);
     void func_001689E0(const tAIUnknown37B390* rule);
     void func_00168A18(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg);
-    int* func_00168B80();
+    tRaceRivals* func_00168B80();
     void func_00168B88(tAIUnknownRoster* roster);
     void func_001691F0(int slot, int count, const tAIUnknown37B390* rules, int rider, int course, int mode, int arg,
                        const int* others, int otherCount);
     void func_00169378(tAIUnknownRoster* roster, int variant);
 
-    /* 0x00 */ int Others[5];
+    /* 0x00 */ tRaceRivals Others;
     /* 0x14 */ int Records[15];
     /* 0x50 */ int Views[15];
     /* 0x8C */ int Variants[15];

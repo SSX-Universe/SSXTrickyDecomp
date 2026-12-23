@@ -93,10 +93,25 @@ void func_002459B0(int mode, char* file);  // the picture of a game mode
 void func_00245A48(int track, char* file); // the picture of a track
 void func_00245B68(int rider, char* file); // the picture of a rider
 
+// The kinds of prize, by number (descriptive names; 4 is a board). An enum: func_0016C420 orders its stores to the kind
+// freely against those to the ints beside it.
+enum tPrizeKind {
+    PRIZE_KIND_0,
+    PRIZE_KIND_1,
+    PRIZE_KIND_2,
+    PRIZE_KIND_3,
+    PRIZE_KIND_BOARD,
+    PRIZE_KIND_5,
+    PRIZE_KIND_6,
+    PRIZE_KIND_7,
+    PRIZE_KIND_8,
+    PRIZE_KIND_9
+};
+
 // One of the prizes a race gave (0xC bytes); D_003353F8 is their number.
 struct tAIUnknown335400 {
     /* 0x0 */ int Unknown00;
-    /* 0x4 */ int Unknown04; // its kind (4 is a board)
+    /* 0x4 */ tPrizeKind Unknown04;
     /* 0x8 */ int Unknown08; // its index
 };
 extern int D_003353F8;

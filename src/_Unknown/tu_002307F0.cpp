@@ -317,14 +317,14 @@ void func_002310C8(cBXAudio* audio, cBoarder* rider, int kind)
             break;
         case 1:
             for (int i = 0; i < 12; i++) {
-                if (func_00167E00(D_003352B4, rider->Unknown464->Unknown38, i) == 2) {
+                if (D_003352B4->func_00167E00(rider->Unknown464->Unknown38, i) == 2) {
                     others |= func_00230880(i);
                 }
             }
             break;
         case 2:
             for (int i = 0; i < 12; i++) {
-                if (func_00167E00(D_003352B4, rider->Unknown464->Unknown38, i) == 1) {
+                if (D_003352B4->func_00167E00(rider->Unknown464->Unknown38, i) == 1) {
                     others |= func_00230880(i);
                 }
             }
@@ -1208,7 +1208,7 @@ void func_00233858(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
         D_0032DE8C != 6 &&
         func_00235D58(audio, 0x14) &&
         rider == audio->GetFocusRider(-1)) {
-        int relation = func_00167E00(D_003352B4, rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38);
+        int relation = D_003352B4->func_00167E00(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38);
         int mood = 0;
         switch (relation) {
         case 0:
@@ -1604,13 +1604,13 @@ void cBXAudio::func_002347C8(cBoarder* rider, cBoarder* opponent)
             int riderTalks = 0;
             int opponentTalks = 0;
             if (rider->Unknown41C == 1 || rider == focus ||
-                func_00167E00(D_003352B4, rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38) == 1 ||
+                D_003352B4->func_00167E00(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38) == 1 ||
                 (rider->Slots[opponent->Unknown460].Unknown10 > 60.0f &&
                  rider->Slots[opponent->Unknown460].Unknown1C > 0)) {
                 riderTalks = 1;
             }
             if (opponent->Unknown41C == 1 || opponent == focus ||
-                func_00167E00(D_003352B4, opponent->Unknown464->Unknown38, rider->Unknown464->Unknown38) == 1 ||
+                D_003352B4->func_00167E00(opponent->Unknown464->Unknown38, rider->Unknown464->Unknown38) == 1 ||
                 opponent->Slots[rider->Unknown460].Unknown10 > 60.0f) {
                 opponentTalks = 1;
             }
@@ -1677,7 +1677,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00234C38__FP8cBXAudioP8cBoarderT1);
 #ifdef SKIP_ASM
 int func_00234C38(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 {
-    int relation = func_00167E00(D_003352B4, rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38);
+    int relation = D_003352B4->func_00167E00(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38);
     int result = 0;
     switch (relation) {
     case 0:

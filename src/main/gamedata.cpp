@@ -12,16 +12,7 @@
 #include <stdio.h>
 
 #ifdef SKIP_ASM
-// Named by its allocation tag "Aggression Manager" (0x379D40, in func_001617A0).
-class cAggressionManager {
-public:
-    void func_00167208();
-    int func_00167DA0(int index, int rider);
-    void func_00167EA0(int count, tAIUnknownEntry* entries, tAIUnknownTableSlot* slots);
-
-    /* 0x000 */ char Unknown000[0x900];
-};
-extern cAggressionManager* D_003352B4;
+#include "_Unknown/tu_00167208.h"
 
 // Descriptive name: the locale text with this id.
 static inline const unsigned short* getText(int id)
@@ -707,7 +698,7 @@ int tAIUnknownTable::func_00164368(int id)
 
 INCLUDE_ASM("main/gamedata", func_00164398__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-// 95.9%, see doc/problematic_functions.md
+// 97.1%, see doc/problematic_functions.md
 int tAIUnknownTable::func_00164398(int id, int stat)
 {
     int index = func_00166550(id);
@@ -729,7 +720,7 @@ int tAIUnknownTable::func_00164398(int id, int stat)
 
 INCLUDE_ASM("main/gamedata", func_001644E8__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-// 96.1%, see doc/problematic_functions.md
+// 98.3%, see doc/problematic_functions.md
 int tAIUnknownTable::func_001644E8(int id, int stat)
 {
     int index = func_00166550(id);
@@ -1355,24 +1346,24 @@ void tAIUnknownTable::func_00165B98()
 
 INCLUDE_ASM("main/gamedata", func_00165CF0__15tAIUnknownTable);
 #ifdef SKIP_ASM
-// 96.2%, see doc/problematic_functions.md
+// 98.1%, see doc/problematic_functions.md
 // Fills the roster for a race: the players' riders, then their rivals, then others at random, in a random order.
 void tAIUnknownTable::func_00165CF0()
 {
-    int riders[6];
+    tRiderId riders[6];
     int slots[6];
     tAIUnknownSlotExtra* extra = 0;
     int used = 0;
     int count = 0;
     Roster.Unknown330 = 3;
     for (int i = 0; i < 6; i++) {
-        riders[i] = 12;
+        riders[i] = RIDER_COUNT;
         slots[i] = -1;
     }
     for (int i = 0; i < 4 && count != Roster.Count; i++) {
         if (Slots[i].Id >= 0) {
             slots[count] = i;
-            int rider = Slots[i].Unknown14->Unknown00;
+            tRiderId rider = Slots[i].Unknown14->Unknown00;
             riders[count] = rider;
             used |= 1 << rider;
             extra = Slots[i].Unknown18;
@@ -1380,15 +1371,15 @@ void tAIUnknownTable::func_00165CF0()
         }
     }
     if (riders[0] == 12) {
-        riders[0] = BXrand() % 12;
+        riders[0] = static_cast<tRiderId>(BXrand() % 12);
         used |= 1 << riders[0];
         count++;
     }
     D_0032ECF0.func_00168720(riders[0], Roster.Unknown31C, Roster.Unknown320, 3);
-    int* rivals = D_0032ECF0.func_00168B80();
+    tRaceRivals* rivals = D_0032ECF0.func_00168B80();
     for (int i = 0; i < 5 && count != Roster.Count; i++) {
-        if (rivals[i] != 12 && !((used >> rivals[i]) & 1)) {
-            riders[count] = rivals[i];
+        if (rivals->Riders[i] != 12 && !((used >> rivals->Riders[i]) & 1)) {
+            riders[count] = rivals->Riders[i];
             used |= 1 << riders[count];
             count++;
         }
@@ -1404,11 +1395,11 @@ void tAIUnknownTable::func_00165CF0()
         }
         while (count < Roster.Count) {
             int most = -1;
-            int rider = 12;
+            tRiderId rider = RIDER_COUNT;
             for (int i = 0; i < 12; i++) {
                 if (weights[i] > most) {
                     most = weights[i];
-                    rider = i;
+                    rider = static_cast<tRiderId>(i);
                 }
             }
             weights[rider] = -1;
@@ -1417,8 +1408,8 @@ void tAIUnknownTable::func_00165CF0()
         }
     }
     if (Roster.Count >= 2) {
-        int first = riders[0];
-        int rider;
+        tRiderId first = riders[0];
+        tRiderId rider;
         int slot;
         for (int i = 0; i < Roster.Count; i++) {
             int j = BXrand() % Roster.Count;
@@ -1426,7 +1417,7 @@ void tAIUnknownTable::func_00165CF0()
                 rider = riders[j];
                 slot = slots[j];
                 int otherSlot = slots[i];
-                int otherRider = riders[i];
+                tRiderId otherRider = riders[i];
                 slots[j] = otherSlot;
                 riders[j] = otherRider;
                 slots[i] = slot;
@@ -1442,7 +1433,7 @@ void tAIUnknownTable::func_00165CF0()
                 rider = riders[1];
                 slot = slots[1];
                 int otherSlot = slots[place];
-                int otherRider = riders[place];
+                tRiderId otherRider = riders[place];
                 slots[1] = otherSlot;
                 riders[1] = otherRider;
                 slots[place] = slot;
@@ -1450,10 +1441,10 @@ void tAIUnknownTable::func_00165CF0()
             }
             place = 1;
         }
-        if (rivals[0] != 12) {
+        if (rivals->Riders[0] != 12) {
             int other = -1;
             for (int i = 0; i < Roster.Count && other == -1; i++) {
-                if (riders[i] == rivals[0]) {
+                if (riders[i] == rivals->Riders[0]) {
                     other = i;
                 }
             }
@@ -1466,7 +1457,7 @@ void tAIUnknownTable::func_00165CF0()
                         rider = riders[0];
                         slot = slots[0];
                         int otherSlot = slots[1];
-                        int otherRider = riders[1];
+                        tRiderId otherRider = riders[1];
                         slots[0] = otherSlot;
                         riders[0] = otherRider;
                         slots[1] = slot;
@@ -1478,7 +1469,7 @@ void tAIUnknownTable::func_00165CF0()
                     rider = riders[place - 1];
                     slot = slots[place - 1];
                     int otherSlot = slots[other];
-                    int otherRider = riders[other];
+                    tRiderId otherRider = riders[other];
                     slots[place - 1] = otherSlot;
                     riders[place - 1] = otherRider;
                     slots[other] = slot;
@@ -1486,10 +1477,10 @@ void tAIUnknownTable::func_00165CF0()
                 }
             }
         }
-        if (rivals[1] != 12) {
+        if (rivals->Riders[1] != 12) {
             int other = -1;
             for (int i = 0; i < Roster.Count && other == -1; i++) {
-                if (riders[i] == rivals[1]) {
+                if (riders[i] == rivals->Riders[1]) {
                     other = i;
                 }
             }
@@ -1502,7 +1493,7 @@ void tAIUnknownTable::func_00165CF0()
                         rider = riders[place];
                         slot = slots[place];
                         int otherSlot = slots[Roster.Count - 2];
-                        int otherRider = riders[Roster.Count - 2];
+                        tRiderId otherRider = riders[Roster.Count - 2];
                         slots[place] = otherSlot;
                         riders[place] = otherRider;
                         slots[Roster.Count - 2] = slot;
@@ -1514,7 +1505,7 @@ void tAIUnknownTable::func_00165CF0()
                     rider = riders[place + 1];
                     slot = slots[place + 1];
                     int otherSlot = slots[other];
-                    int otherRider = riders[other];
+                    tRiderId otherRider = riders[other];
                     slots[place + 1] = otherSlot;
                     riders[place + 1] = otherRider;
                     slots[other] = slot;
@@ -1525,7 +1516,7 @@ void tAIUnknownTable::func_00165CF0()
     }
     for (int i = 0; i < Roster.Count; i++) {
         int slot = slots[i];
-        int rider = riders[i];
+        tRiderId rider = riders[i];
         if (slot < 0) {
             if (extra) {
                 func_0016AE68(&D_00331EA8[rider], &extra->Values[rider], &Roster.Entries[i]);
@@ -1636,7 +1627,7 @@ int tAIUnknownTable::func_00166598(int index)
 
 INCLUDE_ASM("main/gamedata", func_00166600__15tAIUnknownTablei);
 #ifdef SKIP_ASM
-// 76.7%, see doc/problematic_functions.md
+// 81.9%, see doc/problematic_functions.md
 // Gives a rider's saved record its starting values.
 void tAIUnknownTable::func_00166600(int index)
 {

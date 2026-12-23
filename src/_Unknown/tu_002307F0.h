@@ -5,9 +5,8 @@
 // library. The class's header declares only some of these as methods, so the rest take the audio object as an argument.
 
 #include "common.h"
+#include "_Unknown/tu_00167208.h"
 #include "sound/bxaudio.h"
-
-class cAggressionManager;
 
 // A line that is spoken as several sentences: its number, then the numbers of the sentences (-1 queues a pause), ended
 // by a zero. Size 0x7C.
@@ -138,14 +137,11 @@ int func_00230610(const int& a);
 int func_00230660(int line, const int& a);
 
 int func_002306C0(const int& a, const int& b);
-
-int func_00167E00(cAggressionManager* manager, int first, int second); // how two riders get on (0 to 2)
 }
 
 int func_0016BAA8(int a, int b);
 void func_00250C10(float angle, float* sine, float* cosine);
 
-extern cAggressionManager* D_003352B4;
 extern int D_0032DE88; // the current track number
 extern int D_0032DE8C; // the current mode number (0-9)
 extern float D_00343998; // how near a camera must be for a rider to be heard
