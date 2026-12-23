@@ -2276,7 +2276,7 @@ void cUnlockedOverlay::func_001C0050(int arg)
         Unknown1AC = D_0032B390.func_001618E0();
     }
     int count = D_003353F8;
-    const tUnlockedEntry* entries = D_00335400;
+    const tAIUnknown335400* entries = D_00335400;
     for (int slot = 0; slot < 4; slot++) {
         Unknown1B0[slot] = 0;
         Unknown1C0[slot] = 0;
