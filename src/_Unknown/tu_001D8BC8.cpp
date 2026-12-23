@@ -46,6 +46,7 @@ public:
     int func_001D9138(int index);
     int func_001D9700(int index);
     virtual void func_0017DF00();
+    virtual void update(); // slot 1 of retail's table (0x00392D30)
 
     /* 0x00C */ int ActiveSlots;
     /* 0x010 */ tParticleSlot Slots[12];
@@ -240,9 +241,12 @@ INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9208);
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9700__12cParticleMani);
 
-void func_001D98F8()
+INCLUDE_ASM("_Unknown/tu_001D8BC8", update__12cParticleMan);
+#ifdef SKIP_ASM
+void cParticleMan::update()
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", func_0017DF00__12cParticleMan);
 #ifdef SKIP_ASM

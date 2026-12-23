@@ -85,6 +85,7 @@ class cParticleMan : public cBxObjNode {
 public:
     cParticleMan(int bucket);
     virtual ~cParticleMan();
+    virtual void update();
 
     /* 0x00C */ char Unknown00C[0xB54];
 };
