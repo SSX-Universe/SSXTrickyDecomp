@@ -170,7 +170,6 @@ public:
     /* 0x3F1C */ int Unknown3F1C;         // how many there are
     /* 0x3F20 */ tCharModel* Unknown3F20; // the shadow's
 };
-void func_001507E8(void* object, t4vect* first, t4vect* second);
 // What a rider holds at 0x46C0 (unnamed); func_0015F7C8 walks its world at 0x24. The rider's constructor builds
 // the next object at 0x4838, so it is at most 0x178 bytes.
 class cAIUnknown46C0 {

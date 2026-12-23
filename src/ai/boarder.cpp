@@ -2,7 +2,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "boarder.h"
-#pragma implementation "boarderhandler.h"
 #endif
 #include "ai/ai.h"
 #include "sound/bxaudio.h"

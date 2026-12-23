@@ -1,8 +1,8 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
+#include "ai/ai.h" // before the node's header: retail's name strings have the node after the rider's classes
 #include "object/splinepathnode.h"
-#include "ai/ai.h"
 #include "_Unknown/tu_00150E38.h"
 #include "math/matrix.h"
 #include "realmem.h"

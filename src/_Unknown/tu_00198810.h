@@ -7,8 +7,8 @@
 #include "replay/recordheader.h"
 #include "common.h"
 #include "object/broadphasebox.h"
+#include "bx/appman.h"
 #include "object/railmannode.h"
-#include "ai/ai.h"
 #include "render/ps2graphicsman.h"
 
 // What a script asks for to animate an object. The first part's names are from SSX 3's tMakeAnimObjectData.

@@ -1,11 +1,12 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "tu_00198810.h"
+// ai/ai.h isn't included: retail's name strings of this unit have none of the rider's motions, controls and states.
 #include "_Unknown/tu_00198810.h"
 #include "object/railmannode.h"
 #include "object/scriptnode.h"
-#include "ai/ai.h"
 #include "bx/appman.h"
+#include "main/game.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
 #include "bx/bxutil.h"

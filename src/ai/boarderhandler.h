@@ -1,7 +1,9 @@
 // Descriptive file name (the real one isn't known).
 #ifndef AI_BOARDERHANDLER_H
 #define AI_BOARDERHANDLER_H
-#pragma interface
+// No #pragma interface here: in retail the units that include this header keep the name strings of its classes (for
+// _Unknown/tu_00114C00 those before cAIState's at 0x365040). They give the order of the classes: the motions and
+// controls stand in the reverse of their declaration, their states in the order of theirs.
 
 #include "ai/ai.h"
 #include "ai/boardercmd.h"
@@ -403,8 +405,25 @@ public:
     int func_001065F0();
 };
 
+// 0x810 (control state 22). Size 0x20.
+class cResetWaitControl : virtual public cBoarder, public cResetWaitControlState {
+public:
+    void gainFocus(int previous);
+    void loseFocus(int next);
+    void update(const tControlCmd& cmd);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
+};
+
 // 0x690 (control state 7). Size 0x10.
 class cGate2BaseControl : virtual public cBoarder {
+public:
+    void gainFocus(int previous);
+    void update(const tControlCmd& cmd);
+};
+
+// 0x800 (control state 21). Size 0x10.
+class cLessonWaitControl : virtual public cBoarder, private cLessonWaitControlState {
 public:
     void gainFocus(int previous);
     void update(const tControlCmd& cmd);
@@ -528,23 +547,6 @@ class cWipeOutRecoverControl : virtual public cBoarder {
 public:
     void loseFocus(int next);
     void update(const tControlCmd& cmd);
-};
-
-// 0x800 (control state 21). Size 0x10.
-class cLessonWaitControl : virtual public cBoarder, private cLessonWaitControlState {
-public:
-    void gainFocus(int previous);
-    void update(const tControlCmd& cmd);
-};
-
-// 0x810 (control state 22). Size 0x20.
-class cResetWaitControl : virtual public cBoarder, public cResetWaitControlState {
-public:
-    void gainFocus(int previous);
-    void loseFocus(int next);
-    void update(const tControlCmd& cmd);
-    void writeToReplayFrame(cBxReplayFrame* frame);
-    void readFromReplayFrame(cBxReplayFrame* frame);
 };
 
 // The rider's handler (RTTI name; type-info function 0x11F628, vtable 0x3661F0; cPlayer and cComputer derive from it).

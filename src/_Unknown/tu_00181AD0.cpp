@@ -2,6 +2,7 @@
 
 #ifdef SKIP_ASM
 #pragma implementation "game.h"
+#include "main/game.h" // first: retail's name strings have cGameState before the rider's classes
 #include "ai/ai.h"
 #include "render/unknown337fe8.h"
 #endif
