@@ -623,7 +623,7 @@ segments:
       - [0x222190, data]
       - [0x2252a0, .data, _Unknown/tu_00157DA0]
       - [0x2268b0, data]
-      - [0x226fa8, data, _Unknown/tu_0015ADA8]
+      - [0x226fa8, .data, _Unknown/tu_0015ADA8]
       - [0x22c390, data]
       - [0x232ea8, data, main/gamedata]
       - [0x233148, data]
