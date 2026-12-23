@@ -238,7 +238,7 @@ cMidiSys::~cMidiSys()
 
 INCLUDE_ASM("sound/midisys", MIDI_Open__8cMidiSysiPc);
 #ifdef SKIP_ASM
-// 83.6%, see doc/problematic_functions.md
+// 83.7%, see doc/problematic_functions.md
 void cMidiSys::MIDI_Open(int bank, char* data)
 {
     OPTS_Open();

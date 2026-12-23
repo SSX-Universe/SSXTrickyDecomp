@@ -1,5 +1,6 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#include "realthread.h"
 #include "math/eamath.h"
 #include "sound/bxaudio.h"
 #include "bx/bxutil.h"
@@ -43,7 +44,7 @@ tAudioUnknown50* func_0021A7C8(tAudioUnknown50* program, FileParser* file, const
 int bxStringHash(char* name);
 cListNode* func_0026FE50(cList* list, unsigned int hash); // unnamed: finds a node by its name's hash
 int func_0022A2B8(cStreamSys* streams, int stream); // unnamed: the stream's instance
-int func_0021A6A8(cBoarder* rider); // VU0, not decompiled
+int func_0021A6A8(cBoarder* rider); // unnamed: defined below
 int func_0020D928(int, int); // unnamed
 void func_002334B0(cBXAudio* audio); // unnamed
 void func_00230D78(cBXAudio* audio); // unnamed
@@ -51,13 +52,6 @@ void func_002CFBB0(int); // unnamed
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
 
 #ifdef SKIP_ASM
-// How many riders the AI manager has: SSX 3's cAI::getNumRiders (ai/ai.h). Retail's loops over the riders only come out
-// with the count read through an inline function (GetFocusRider, func_002116D8).
-static inline int getNumRiders(const cAI* ai)
-{
-    return ai->Unknown88;
-}
-
 // Descriptive name: the x, y and z of a t4Vector.
 static inline const t3Vector& asVector3(const t4Vector& v)
 {
@@ -288,12 +282,12 @@ int cBXAudio::SFX_Play2D(int Bank, int Patch)
 
 INCLUDE_ASM("sound/bxaudio", GetFocusRider__8cBXAudioi);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
+// 99.6%, see doc/problematic_functions.md
 cBoarder* cBXAudio::GetFocusRider(int viewport)
 {
     int replay = ReplayMode();
     if (replay || viewport == -1) {
-        for (int i = 0; i < getNumRiders(D_00337C58->Unknown730->Unknown1C); i++) {
+        for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
             if (replay) {
                 cAIUnknown730* game = D_00337C58->Unknown730;
                 if (game->Unknown40->func_00193CE0(game->func_001814A8(i))) {
@@ -304,8 +298,7 @@ cBoarder* cBXAudio::GetFocusRider(int viewport)
             }
         }
     } else {
-        tGameView* view = &D_00337C58->Unknown730->Views[viewport];
-        return reinterpret_cast<cBoarder*>(view->Unknown14);
+        return reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[viewport].Unknown14);
     }
     return D_00337C58->Unknown730->func_001814A8(0);
 }
@@ -362,7 +355,7 @@ void cBXAudio::func_0020EE58(int a, float b)
     case 5:
         break;
     case 6: {
-        int numRiders = getNumRiders(D_00337C58->Unknown730->Unknown1C);
+        int numRiders = D_00337C58->Unknown730->Unknown1C->getNumRiders();
         if (numRiders >= 2) {
             int level = 99 - (GetFocusRider(-1)->Unknown110 - 1) * 99 / (numRiders - 1);
             level = SNDOPTS_MAX(SNDOPTS_MIN(level, 99), 0);
@@ -644,7 +637,6 @@ int cBXAudio::GetClosestCamera(t4vect* Pos)
 
 INCLUDE_ASM("sound/bxaudio", GetClosestCamera__8cBXAudioPC8cBoarder);
 #ifdef SKIP_ASM
-// 78.9%, see doc/problematic_functions.md
 int cBXAudio::GetClosestCamera(const cBoarder* rider)
 {
     if (D_00337C58->Unknown730 == 0) {
@@ -732,7 +724,7 @@ INCLUDE_ASM("sound/bxaudio", BeginAllRiderSound__8cBXAudio);
 void cBXAudio::BeginAllRiderSound()
 {
     StopAllRiderSounds();
-    for (int i = 0; i < getNumRiders(D_00337C58->Unknown730->Unknown1C); i++) {
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
         BeginRiderSound(D_00337C58->Unknown730->func_001814A8(i));
     }
     mWindVolume = 0.0f;
@@ -937,7 +929,6 @@ void cBXAudio::func_00211098()
 
 INCLUDE_ASM("sound/bxaudio", func_002116D8__8cBXAudio);
 #ifdef SKIP_ASM
-// 95.6%, see doc/problematic_functions.md
 void cBXAudio::func_002116D8()
 {
     Unknown7DD0 = 1;
@@ -964,7 +955,7 @@ void cBXAudio::func_002116D8()
         SetAudioUpdateState(2);
     }
     Unknown6E68 = 10;
-    for (int i = 0; i < getNumRiders(D_00337C58->Unknown730->Unknown1C); i++) {
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
         cBoarder* rider = D_00337C58->Unknown730->func_001814A8(i);
         if (rider->Unknown41C == 1) {
             int value = rider->Unknown464->Unknown74;
@@ -1901,7 +1892,6 @@ void cBXAudio::PlayHistoryTimeout(int instance)
 
 INCLUDE_ASM("sound/bxaudio", func_00215F18__8cBXAudioP8cBoarderT1);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Two riders bump into each other: louder the faster they go together.
 void cBXAudio::func_00215F18(cBoarder* rider, cBoarder* other)
 {
@@ -1940,7 +1930,7 @@ void cBXAudio::func_002162F0(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", WorldSound__8cBXAudioP15tInstanceRecordi);
 #ifdef SKIP_ASM
-// 99.3%, see doc/problematic_functions.md
+// 99.4%, see doc/problematic_functions.md
 void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
 {
     if (PlayHistoryExists(reinterpret_cast<int>(inst))) {
@@ -2027,7 +2017,6 @@ void cBXAudio::func_00216C50(cBoarder* rider, tInstanceRecord* inst)
 
 INCLUDE_ASM("sound/bxaudio", func_00216D58__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 #define BXAUDIO_CLAMP(value, low, high) SNDOPTS_FMAX(SNDOPTS_MIN(value, high), low)
 // Descriptive name: value of range, on a volume's scale of 0 to 127.
 #define BXAUDIO_SCALE(value, range) \
@@ -2051,7 +2040,6 @@ void cBXAudio::func_00216D58(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", func_002174F8__8cBXAudioP8cBoarderi);
 #ifdef SKIP_ASM
-// 99.8%, see doc/problematic_functions.md
 // The rider takes off: the speech's remarks and the crowd for a long jump, then the surface's sound.
 void cBXAudio::func_002174F8(cBoarder* rider, int a2)
 {
@@ -2512,7 +2500,6 @@ void cBXAudio::func_0021A498(char* names)
 
 INCLUDE_ASM("sound/bxaudio", func_0021A548__8cBXAudioi);
 #ifdef SKIP_ASM
-// 78.8%, see doc/problematic_functions.md
 int cBXAudio::func_0021A548(int index)
 {
     int bank = 6;
@@ -2568,7 +2555,6 @@ int func_0021A6A8(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", func_0021A6F0__FP8cBoarder);
 #ifdef SKIP_ASM
-// 98.7%, see doc/problematic_functions.md
 int func_0021A6F0(cBoarder* rider)
 {
     int value = EA::Math::floatToInt(rider->Unknown160);
@@ -2578,7 +2564,6 @@ int func_0021A6F0(cBoarder* rider)
 
 INCLUDE_ASM("sound/bxaudio", func_0021A710__FP8cBoarder);
 #ifdef SKIP_ASM
-// 85.8%, see doc/problematic_functions.md
 int func_0021A710(cBoarder* rider)
 {
     int value = EA::Math::floatToInt(rider->Unknown214.Vector.X * 127.0f);

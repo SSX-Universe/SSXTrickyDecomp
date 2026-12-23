@@ -131,6 +131,7 @@ public:
     cReplayFrame* func_0018F328(int ticks, int arg);
     void func_00191B60(cUnknown195440* arg);
     void func_00193D30();
+    bool func_00193CE0(cBoarder* rider);
     // Adds the block to the running count and checksum of what is saved, and makes it the next to write.
     // Restores the objects saved in a bucket from the frame (SSX 3's restoreBucket takes its arguments the other
     // way round).

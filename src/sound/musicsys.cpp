@@ -573,7 +573,6 @@ void cMusicStream::func_00224490()
 
 INCLUDE_ASM("sound/musicsys", func_00224498__12cMusicStream);
 #ifdef SKIP_ASM
-// 91.4%, see doc/problematic_functions.md
 void cMusicStream::func_00224498()
 {
     if (mFadingOut == 0) {
@@ -813,7 +812,6 @@ cMusicSys::~cMusicSys()
 
 INCLUDE_ASM("sound/musicsys", func_00224CF8__9cMusicSysPCc);
 #ifdef SKIP_ASM
-// 89.5%, see doc/problematic_functions.md
 extern const char* D_0034314C; // data/config/music.inf
 
 void cMusicSys::func_00224CF8(const char* section)

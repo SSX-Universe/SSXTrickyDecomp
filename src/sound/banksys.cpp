@@ -45,6 +45,7 @@ int cBankSys::Play2DCallback(cMonitorInstance* Inst)
 
 INCLUDE_ASM("sound/banksys", SFX_End__8cBankSys);
 #ifdef SKIP_ASM
+// 98.1%, see doc/problematic_functions.md
 int cBankSys::SFX_End()
 {
     int baseVol = OPTS_GetVol();

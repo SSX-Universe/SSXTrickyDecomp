@@ -1,9 +1,10 @@
 #ifndef MATH_EAMATH_H
 #define MATH_EAMATH_H
 
+float func_002510F8(float x); // the arc tangent
+
 // EA's shared float math helpers, as in the SSX 3 decomp's eamath.h. They are inline: retail's callers contain
 // the truncation (cvt.w.s / cvt.s.w) in place.
-float func_002510F8(float x); // the arc tangent
 
 namespace EA {
 namespace Math {

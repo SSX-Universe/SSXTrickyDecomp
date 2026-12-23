@@ -116,8 +116,7 @@ void cWorldTriggerInstance::Update()
             int status = -1;
             m_bCrowdTrigger = false;
             if (bank == 6) {
-                tGameView* view = &D_00337C58->Unknown730->Views[m_iViewPort];
-        cBoarder* rider = reinterpret_cast<cBoarder*>(view->Unknown14);
+                cBoarder* rider = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[m_iViewPort].Unknown14);
                 if (rider != D_00343050->GetFocusRider(-1)) {
                     Reset();
                     return;
@@ -193,7 +192,7 @@ bool cWorldTriggerInstance::CrowdTrigger(int trigger)
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022C648__21cWorldTriggerInstanceiRi);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
+// 97.3%, see doc/problematic_functions.md
 // Starts loading the bank a swap trigger plays and gives its handle. The general chant (0x66) picks a random chant
 // bank: the first riders' character has its own, the rest share the general ones.
 bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
@@ -260,8 +259,7 @@ bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
         break;
     case 0x66:
     {
-        tGameView* view = &D_00337C58->Unknown730->Views[m_iViewPort];
-        cBoarder* rider = reinterpret_cast<cBoarder*>(view->Unknown14);
+        cBoarder* rider = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[m_iViewPort].Unknown14);
         if (rider != D_00343050->GetFocusRider(-1)) {
             return false;
         }
