@@ -169,7 +169,6 @@ void cPS2TexMan::AddFrameTargetPacket(int textureId, unsigned long*& packet)
 
 INCLUDE_ASM("render/bxps2tex", AddClearPacket__10cPS2TexManiRC5tARGBRPUl);
 #ifdef SKIP_ASM
-// 20.5%, see doc/problematic_functions.md
 void cPS2TexMan::AddClearPacket(int textureId, const tARGB& colour, unsigned long*& packet)
 {
     unsigned long* p = packet;
@@ -179,25 +178,27 @@ void cPS2TexMan::AddClearPacket(int textureId, const tARGB& colour, unsigned lon
         int i;
     } q;
     *p++ = 0x10000006;
+    p[0] = 0;
+    p[1] = 0;
     p[2] = 0x5000000500000000;
     p[3] = 0x4400000000000001;
     p[4] = 0x5510;
     p[5] = 0x10E;
-    p[0] = 0;
-    p[1] = 0;
+    int r = EA::Math::floatToInt(colour.R * 128.0f);
     q.f = 1.0f;
-    p[6] = (static_cast<unsigned long>(EA::Math::floatToInt(colour.R * 128.0f)) | (static_cast<unsigned long>(q.i) << 32) |
-            ((static_cast<unsigned long>(EA::Math::floatToInt(colour.B * 128.0f)) << 16) |
-             (static_cast<unsigned long>(EA::Math::floatToInt(colour.G * 128.0f)) << 8))) |
-           (static_cast<unsigned long>(EA::Math::floatToInt(colour.A * 128.0f)) << 24);
+    int b = EA::Math::floatToInt(colour.B * 128.0f);
+    int g = EA::Math::floatToInt(colour.G * 128.0f);
+    int a = EA::Math::floatToInt(colour.A * 128.0f);
+    p[6] = static_cast<unsigned long>(r) | (static_cast<unsigned long>(g) << 8) |
+           (static_cast<unsigned long>(b) << 16) | (static_cast<unsigned long>(a) << 24) | (static_cast<unsigned long>(q.i) << 32);
     p[7] = static_cast<unsigned long>((0x800 - (texture->Width >> 1)) << 4) |
            (static_cast<unsigned long>((0x800 - (texture->Height >> 1)) << 4) << 16) | 0x100000000;
     p[8] = static_cast<unsigned long>(((texture->Width >> 1) + 0x801) << 4) |
            (static_cast<unsigned long>(((texture->Height >> 1) + 0x801) << 4) << 16) | 0x100000000;
     p[9] = 0x1000000000008001;
     p[10] = 0xE;
-    p[11] = (static_cast<unsigned long>(texture->Width - 2) << 16) |
-            (static_cast<unsigned long>(texture->Height - 2) << 48) | 0x100000001;
+    p[11] = 1 | (static_cast<unsigned long>(texture->Width - 2) << 16) | (static_cast<unsigned long>(1) << 32) |
+            (static_cast<unsigned long>(texture->Height - 2) << 48);
     p[12] = 0x40;
     packet = p + 13;
 }
@@ -205,22 +206,20 @@ void cPS2TexMan::AddClearPacket(int textureId, const tARGB& colour, unsigned lon
 
 INCLUDE_ASM("render/bxps2tex", SetNewTextureData__10cPS2TexManPCcT1i);
 #ifdef SKIP_ASM
-// 98%, see doc/problematic_functions.md
 void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textureId)
 {
-    tPS2TexEntry* texture = &Textures[textureId];
-    switch (texture->TexelFormat) {
+    switch (Textures[textureId].TexelFormat) {
     case 0:
-        MEM_copy(texture->Data, data, texture->Width * texture->Height * 4);
+        MEM_copy(Textures[textureId].Data, data, Textures[textureId].Width * Textures[textureId].Height * 4);
         break;
     case 2:
-        MEM_copy(texture->Data, data, texture->Width * texture->Height * 2);
+        MEM_copy(Textures[textureId].Data, data, Textures[textureId].Width * Textures[textureId].Height * 2);
         break;
     case 19:
-        if (texture->Unknown3C) {
-            Swizzle8(texture->Width, texture->Height, const_cast<char*>(data), texture->Data);
+        if (Textures[textureId].Unknown3C) {
+            Swizzle8(Textures[textureId].Width, Textures[textureId].Height, const_cast<char*>(data), Textures[textureId].Data);
         } else {
-            MEM_copy(texture->Data, data, texture->Width * texture->Height);
+            MEM_copy(Textures[textureId].Data, data, Textures[textureId].Width * Textures[textureId].Height);
         }
         break;
     }
@@ -235,22 +234,20 @@ void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textu
         }
     }
     if (Textures[textureId].TexelFormat == 19) {
+        const char* src = clut;
         char* dst = Textures[textureId].Palette;
-        int n = 7;
-        do {
-            MEM_copy(dst, clut, 0x20);
-            n--;
-            MEM_copy(dst + 0x20, clut + 0x40, 0x20);
-            MEM_copy(dst + 0x40, clut + 0x20, 0x20);
-            MEM_copy(dst + 0x60, clut + 0x60, 0x20);
-            clut += 0x80;
+        for (int n = 7; n >= 0; n--) {
+            MEM_copy(dst, src, 0x20);
+            MEM_copy(dst + 0x20, src + 0x40, 0x20);
+            MEM_copy(dst + 0x40, src + 0x20, 0x20);
+            MEM_copy(dst + 0x60, src + 0x60, 0x20);
+            src += 0x80;
             dst += 0x80;
-        } while (n >= 0);
+        }
         if (Slots) {
-            tPS2TexEntry* entry = &Textures[textureId];
-            if (entry->Slot >= 0) {
-                Slots[entry->Slot].Texture = -1;
-                entry->Slot = -1;
+            if (Textures[textureId].Slot >= 0) {
+                Slots[Textures[textureId].Slot].Texture = -1;
+                Textures[textureId].Slot = -1;
             }
         }
     }
@@ -502,11 +499,9 @@ void cPS2TexMan::func_001C3D88(int textureId, unsigned long*& packet, int value)
 
 INCLUDE_ASM("render/bxps2tex", func_001C3F68__10cPS2TexManiRPUli);
 #ifdef SKIP_ASM
-// 97.6%, see doc/problematic_functions.md
 void cPS2TexMan::func_001C3F68(int textureId, unsigned long*& packet, int value)
 {
     unsigned long* p = packet;
-    tPS2TexEntry* texture = &Textures[textureId];
     *p++ = 0x10000007;
     p[2] = 0x5000004800000000;
     p[3] = 0x1000000000000004;
@@ -523,7 +518,7 @@ void cPS2TexMan::func_001C3F68(int textureId, unsigned long*& packet, int value)
     p[7] = 0;
     p[11] = 0;
     p[14] = 0;
-    p[15] = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(texture->Palette)) << 32) | 0x30000040;
+    p[15] = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(Textures[textureId].Palette)) << 32) | 0x30000040;
     p[16] = 0;
     p[17] = 0x10000002;
     p[18] = 0;
@@ -746,7 +741,6 @@ void cPS2DrawStateMan::func_001C4650(const t4Matrix* matrices)
 
 INCLUDE_ASM("render/bxps2tex", func_001C4C38__16cPS2DrawStateManP11tWindowRect);
 #ifdef SKIP_ASM
-// 86%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C4C38(tWindowRect* window)
 {
     CurrentUnknown20 = -1;
@@ -758,11 +752,12 @@ void cPS2DrawStateMan::func_001C4C38(tWindowRect* window)
         }
     }
     if (CurrentUnknown20 < 0) {
-        CurrentUnknown20 = NumWindows;
-        Windows[NumWindows].X = window->X;
-        Windows[NumWindows].Y = window->Y;
-        Windows[NumWindows].W = window->W;
-        Windows[NumWindows].H = window->H;
+        int index = NumWindows;
+        CurrentUnknown20 = index;
+        Windows[index].X = window->X;
+        Windows[index].Y = window->Y;
+        Windows[index].W = window->W;
+        Windows[index].H = window->H;
         NumWindows++;
     }
     CurrentStateValid = false;
@@ -891,31 +886,44 @@ INCLUDE_ASM("render/bxps2tex", func_001C57B8__16cPS2DrawStateManiiRPUl);
 
 INCLUDE_ASM("render/bxps2tex", func_001C5A18__16cPS2DrawStateManiiRPUl);
 #ifdef SKIP_ASM
-// 46%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C5A18(int mode, int context, unsigned long*& packet)
 {
-    int reg = context == 2 ? 9 : 8;
+    int reg;
+    switch (context) {
+    case 1:
+        reg = 8;
+        break;
+    case 2:
+        reg = 9;
+        break;
+    default:
+        reg = 8;
+        break;
+    }
     unsigned long* p = packet;
     *p++ = 0x10000003;
-    unsigned long value = mode == 1;
+    p[0] = 0;
+    p[1] = 0;
     p[2] = 0x5000000200000000;
     p[3] = 0x1000000000008001;
     p[4] = 0xE;
+    unsigned long base = mode == 1;
     packet = p + 6;
-    p[0] = 0;
-    p[1] = 0;
+    unsigned long* q = p + 5;
+    unsigned long value;
     if (mode == 1) {
-        value |= 4;
+        value = base | 4;
+    } else {
+        value = base;
     }
-    p[5] = value;
-    p[6] = reg;
-    packet = p + 7;
+    *q = value;
+    *packet++ = reg;
+
 }
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C5AC0__16cPS2DrawStateManiiRPUl);
 #ifdef SKIP_ASM
-// 67%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C5AC0(int mode, int context, unsigned long*& packet)
 {
     int reg;
@@ -932,19 +940,20 @@ void cPS2DrawStateMan::func_001C5AC0(int mode, int context, unsigned long*& pack
     }
     unsigned long* p = packet;
     *p++ = 0x10000003;
+    p[0] = 0;
+    p[1] = 0;
     p[2] = 0x5000000200000000;
     p[3] = 0x1000000000008001;
     p[4] = 0xE;
-    p[0] = 0;
-    p[1] = 0;
-    packet = p + 6;
     unsigned long value = Unknown_FA68 | (static_cast<unsigned long>(Unknown_FA64 - 0x30) << 24);
+    packet = p + 6;
     if (mode == 1) {
         value |= 0x100000000;
     }
     p[5] = value;
     p[6] = reg;
     packet = p + 7;
+
 }
 #endif
 
@@ -956,20 +965,21 @@ INCLUDE_ASM("render/bxps2tex", func_001C6F98__FPC13tPS2DrawStateT0);
 
 INCLUDE_ASM("render/bxps2tex", func_001C7068__FP13tTexStateNodeii);
 #ifdef SKIP_ASM
-// 76.9%, see doc/problematic_functions.md
 bool func_001C7068(tTexStateNode* node, int a, int b)
 {
-    return node->TextureA == a && node->TextureB == b;
+    if (node->TextureA == a && node->TextureB == b) {
+        return true;
+    }
+    return false;
 }
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C7088__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
-// 78%, see doc/problematic_functions.md
 int cPS2DrawStateMan::func_001C7088()
 {
     int depth = 19 - CurrentDrawState->State.Unknown0F;
-    int mode = 0;
+    int mode;
     switch (static_cast<int>(CurrentDrawState->State.Unknown0E)) {
     case 0:
         mode = 0x3FF;
@@ -979,6 +989,9 @@ int cPS2DrawStateMan::func_001C7088()
         break;
     case 2:
         mode = CurrentDrawState->State.Unknown04;
+        break;
+    default:
+        mode = 0;
         break;
     }
     int type;
@@ -1012,15 +1025,18 @@ int cPS2DrawStateMan::func_001C7088()
         type = 0;
         break;
     }
-    int unknown = CurrentDrawState->Unknown1C;
-    if (unknown < 0) {
-        unknown = 0;
+    int unknown = 0;
+    if (CurrentDrawState->Unknown1C >= 0) {
+        unknown = CurrentDrawState->Unknown1C;
     }
-    int texture = CurrentTexState->TextureA;
-    if (texture < 0) {
-        texture = 0;
+    int texture = 0;
+    if (CurrentTexState->TextureA >= 0) {
+        texture = CurrentTexState->TextureA;
     }
-    return (depth << 27) | unknown | ((type << 14) | (mode << 17)) | (texture << 5);
+    int key = (depth << 27) | unknown;
+    key |= ((type << 14) | (mode << 17));
+    key |= texture << 5;
+    return key;
 }
 #endif
 
