@@ -5,7 +5,6 @@
 #include "ui/uidef.h"
 #include "fe/fe3danim.h"
 #include "fe/fe3dcharacter.h"
-#include "fe/fe3dstatebase.h"
 #include "bx/appman.h"
 
 // Out-of-line copies of the inline members are in fe/fe3dscene (#pragma implementation in the .cpp).
@@ -186,6 +185,22 @@ class cAsyncBigFile;
 class cUnknown23BB70;
 class cVideoStreamMan;
 class cFE3DStateVideo;
+
+// The stack of open screens (unnamed; cFE3D keeps it at 0xA8). A closed screen waits in the second list until the next
+// update destroys it. Size 0x48.
+class cFE3DUnknown2759F0 {
+public:
+    ~cFE3DUnknown2759F0();
+    void func_00275A70();
+    void func_00275AC8();
+    void func_00275B10(cFE3DState* state); // opens a screen on top
+    cFE3DState* func_00275B90(); // takes the top screen off
+    void func_00275C10(); // closes the top screen
+    void func_00275C60();
+
+    /* 0x00 */ cList Unknown00;
+    /* 0x24 */ cList Unknown24;
+};
 
 class cFE3D : public cGameModule {
 public:

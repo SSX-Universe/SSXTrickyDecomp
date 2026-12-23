@@ -7,9 +7,8 @@
 #include "common.h"
 #include "_Unknown/tu_0023B520.h"
 #include "bx/appman.h"
-#include "fe/fe3dwidgets.h"
-#include "render/font.h"
 #include "shape.h"
+#include "_Unknown/tu_00196128.h"
 #include "_Unknown/tu_001F8C98.h"
 
 class cBXAudio;
