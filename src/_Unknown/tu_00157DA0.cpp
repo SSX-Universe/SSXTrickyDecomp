@@ -1,5 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
+#include "math/eamath.h"
 #include "ai/boardersequence.h"
 #include "realmem.h"
 
@@ -467,12 +468,11 @@ tAnimKey cAIUnknown3211A8::func_00158D68(int index)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00158DC0__16cAIUnknown3211A8G8tAnimKey);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 tSequenceAnim* cAIUnknown3211A8::func_00158DC0(tAnimKey key)
 {
     tSequenceAnim* anim = Entries[key.Bank].func_00158868(key.Anim);
-    anim->AnimIndex = key.Anim;
     anim->BankIndex = key.Bank;
+    anim->AnimIndex = key.Anim;
     int count = anim->Frames->ChildCount;
     for (int i = 0; i < count; i++) {
         tSequenceAnim* child = Entries[key.Bank].func_00158868(key.Anim + i + 1);
@@ -793,7 +793,6 @@ void tSequenceAnim::func_001598E8(tSequenceFrames* frames, char* first, char* se
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159910__13tSequenceAnimPC10tAnimJointi);
 #ifdef SKIP_ASM
-// 71.2%, see doc/problematic_functions.md
 void tSequenceAnim::func_00159910(const tAnimJoint* joints, int count)
 {
     if (First && Second) {
@@ -802,37 +801,37 @@ void tSequenceAnim::func_00159910(const tAnimJoint* joints, int count)
         for (int i = 0; i < count; i++) {
             Unknown02C[i] = track;
             if (!joints) {
-                Unknown0A4[track] = Second + *offsets;
+                *(Unknown0A4 + track) = Second + *offsets;
                 track++;
                 offsets++;
             } else {
                 int flags = joints[i].Flags;
                 if (flags & 1) {
-                    Unknown0A4[track] = Second + *offsets;
+                    *(Unknown0A4 + track) = Second + *offsets;
                     track++;
                     offsets++;
-                    Unknown0A4[track] = Second + *offsets;
+                    *(Unknown0A4 + track) = Second + *offsets;
                     track++;
                     offsets++;
-                    Unknown0A4[track] = Second + *offsets;
+                    *(Unknown0A4 + track) = Second + *offsets;
                     track++;
                     offsets++;
                 }
                 if (flags & 2) {
-                    Unknown0A4[track] = Second + *offsets;
+                    *(Unknown0A4 + track) = Second + *offsets;
                     track++;
                     offsets++;
-                    Unknown0A4[track] = Second + *offsets;
+                    *(Unknown0A4 + track) = Second + *offsets;
                     track++;
                     offsets++;
-                    Unknown0A4[track] = Second + *offsets;
+                    *(Unknown0A4 + track) = Second + *offsets;
                     track++;
                     offsets++;
                 }
             }
         }
-        Second = 0;
         First = 0;
+        Second = 0;
     }
 }
 #endif
@@ -905,7 +904,6 @@ void cBoarderSequence::func_00159BB8(int index, int animation)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159D88__16cBoarderSequencei);
 #ifdef SKIP_ASM
-// 97.0%, see doc/problematic_functions.md
 void cBoarderSequence::func_00159D88(int frames)
 {
     float speed = EA::Math::fAbs(Unknown10);
@@ -917,7 +915,9 @@ void cBoarderSequence::func_00159D88(int frames)
         }
     }
     if (frames < 0) {
-        frames = Animations[0]->Frames->Count - (static_cast<int>(Frames[0]) + 1);
+        int count = Animations[0]->Frames->Count;
+        int frame = static_cast<int>(Frames[0]) + 1;
+        frames = count - frame;
         if (frames <= 0) {
             frames = 1;
         }
@@ -936,17 +936,18 @@ void cBoarderSequence::func_00159E38(int frames)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E80__16cBoarderSequence);
 #ifdef SKIP_ASM
-// 90.2%, see doc/problematic_functions.md
+// 88.3%, see doc/problematic_functions.md
 float cBoarderSequence::func_00159E80()
 {
     float last = Animations[0]->Frames->Count - 1;
+    float frame = Frames[0];
     if (last == 0.0f) {
         last = 1.0f;
     }
     if (Unknown10 < 0.0f) {
-        return (last - Frames[0]) / last;
+        return (last - frame) / last;
     }
-    return Frames[0] / last;
+    return frame / last;
 }
 #endif
 
@@ -1001,7 +1002,6 @@ void cBoarderSequence::unknownSlot0()
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A030__16cBoarderSequencef);
 #ifdef SKIP_ASM
-// 98.2%, see doc/problematic_functions.md
 void cBoarderSequence::func_0015A030(float delta)
 {
     if (Unknown20 && hasEnded()) {
@@ -1016,7 +1016,6 @@ void cBoarderSequence::func_0015A030(float delta)
     Flags75 = 0;
     Flags76 = 0;
     SoundFlags = 0;
-    int last = Unknown60;
     for (int i = 0; i < count; i++) {
         float before = Frames[i];
         float step = delta * Unknown10 * 30.0f / 60.0f;
@@ -1049,8 +1048,8 @@ void cBoarderSequence::func_0015A030(float delta)
             }
         }
         if (step > 0.0f) {
-            if (last != -1 && Frames[i] > last) {
-                Frames[i] = last;
+            if (Unknown60 != -1 && Frames[i] > Unknown60) {
+                Frames[i] = Unknown60;
             }
             float end = Animations[i]->Frames->Count - 1;
             if (Frames[i] > end) {
@@ -1060,8 +1059,8 @@ void cBoarderSequence::func_0015A030(float delta)
                 }
             }
         } else {
-            if (last != -1 && Frames[i] < last) {
-                Frames[i] = last;
+            if (Unknown60 != -1 && Frames[i] < Unknown60) {
+                Frames[i] = Unknown60;
             }
             if (Frames[i] < 0.0f) {
                 Frames[i] = 0.0f;
@@ -1076,16 +1075,15 @@ void cBoarderSequence::func_0015A030(float delta)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A330__16cBoarderSequencei);
 #ifdef SKIP_ASM
-// 81.4%, see doc/problematic_functions.md
 void cBoarderSequence::func_0015A330(int frames)
 {
     if (!frames) {
         Unknown6C = 0xFFFFFFF;
         Unknown70 = -1.0f;
     } else {
-        float duration = frames * 60.0f;
-        Unknown6C = Animations[0]->Frames->Count - (frames + 1);
-        Unknown70 = fabsf(Unknown10) * -30.0f / duration;
+        int next = frames + 1;
+        Unknown6C = Animations[0]->Frames->Count - next;
+        Unknown70 = EA::Math::fAbs(Unknown10) * -30.0f / (frames * 60.0f);
     }
 }
 #endif
