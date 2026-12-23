@@ -696,6 +696,83 @@ void cAIUnknown3E0Part1C20::func_0012FED8()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_0012FEF0__21cAIUnknown3E0Part1C20P8cBoarder);
+#ifdef SKIP_ASM
+// Descriptive name: the vector, pointing the other way when flip is set.
+static inline t4Vector flipped(const t4Vector& v, int flip)
+{
+    if (flip) {
+        return -1.0f * v;
+    }
+    return v;
+}
+
+// Moves the trail's particles and adds to it while the rider carves through the snow.
+// Partial, 92.7% (doc/problematic_functions.md).
+void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
+{
+    for (int i = 0; i < Unknown0050; i++) {
+        tBoardSprayParticle1C20& particle = Unknown0060[(Unknown0054 + i) % 75];
+        particle.Unknown94 += 1.0f / 60.0f;
+        if (particle.Unknown94 > 0.9f) {
+            Unknown0050 = i;
+            break;
+        }
+        for (int j = 0; j < 4; j++) {
+            float share = j * 0.25f;
+            t4Vector acceleration =
+                -3.5f * particle.Unknown40[j] + t4Vector(0.0f, 0.0f, share * -2800.0f * share, 0.0f);
+            particle.Unknown00[j] += particle.Unknown40[j] * (1.0f / 60.0f);
+            particle.Unknown40[j] += acceleration * (1.0f / 60.0f);
+        }
+    }
+    float lean = boarder->Unknown214.X * (1.0f - fabsf(boarder->Unknown1FC.X));
+    if (boarder->Unknown1B4) {
+        lean = -lean;
+    }
+    t4Vector axis = getRow(boarder->Unknown4A60, 0);
+    const tAIUnknown24* surface = &D_00337C58->Unknown730->Unknown24->Unknown000[boarder->Unknown290];
+    t4Vector edge = !((axis % boarder->Unknown2A0) + (lean > 0.0f ? surface->Unknown5C : -surface->Unknown5C) * boarder->Unknown2A0);
+    float speed = ~boarder->Unknown150; // the rider's speed; named: the match needs it
+    t4Vector position = boarder->Unknown2D0;
+    float push = surface->Unknown60 * speed * lean;
+    float amount = maxFloat(surface->Unknown58 * (fabsf(lean) - 0.2f), 0.0f);
+    if (Unknown0000) {
+        if (Unknown0034 != 0.0f && (push < 0.0f) != (Unknown0034 < 0.0f)) {
+            Unknown0000 = 0;
+            func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150,
+                          Unknown0034 * Unknown0030 + Unknown0034, 0.0f);
+        } else {
+            Unknown0034 = push * (1.0f / 30.0f) + Unknown0034 * (29.0f / 30.0f);
+            Unknown0040 = !(edge * (1.0f / 6.0f) + (5.0f / 6.0f) * Unknown0040);
+            if (boarder->Unknown424 != MS_Ground || boarder->Unknown2E0 == tUnknown2E0_2) {
+                amount = 0.0f;
+            }
+            Unknown0038 = amount * (1.0f / 3.0f) + Unknown0038 * 0.6666666f;
+            if (Unknown0038 > 0.02f) {
+                if (~(position - Unknown0010) > 25.0f) {
+                    func_00130960(boarder->Unknown5AE0->Unknown470, 0);
+                    Unknown0010 = position;
+                }
+                func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, Unknown0038);
+            } else {
+                Unknown0000 = 0;
+                func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, 0.0f);
+            }
+        }
+    } else if (boarder->Unknown424 == MS_Ground && fabsf(lean) > 0.3f && boarder->Unknown2E0 != tUnknown2E0_2) {
+        Unknown0040 = edge;
+        Unknown0034 = 0.0f;
+        Unknown0038 = amount;
+        Unknown0004 = 0;
+        func_00130960(boarder->Unknown5AE0->Unknown470, 1);
+        func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, 0.0f);
+        Unknown0010 = position;
+        func_00130960(boarder->Unknown5AE0->Unknown470, 0);
+        func_001306B0(position, flipped(axis, boarder->Unknown1B4), Unknown0040, boarder->Unknown150, Unknown0034, Unknown0038);
+        Unknown0000 = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_001306B0__21cAIUnknown3E0Part1C20RC8t4VectorT1T1T1ff);
 #ifdef SKIP_ASM

@@ -52,7 +52,7 @@ struct tBoardSprayParticle1C20 {
     /* 0x40 */ t4Vector Unknown40[4]; // their velocities
     /* 0x80 */ tBoarderRenderVector Unknown80; // the colour, alpha first
     /* 0x90 */ float Unknown90; // where its texture is along the trail
-    /* 0x94 */ float Unknown94;
+    /* 0x94 */ float Unknown94; // its age
     /* 0x98 */ char Unknown98[4];
     /* 0x9C */ int Unknown9C;
 };
@@ -69,13 +69,16 @@ public:
     void func_001306B0(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
                        const t4Vector& velocity, float width, float alpha);
 
-    /* 0x0000 */ int Unknown0000;
+    /* 0x0000 */ int Unknown0000; // whether the trail is being made
     /* 0x0004 */ int Unknown0004;
-    /* 0x0008 */ char Unknown0008[0x18];
+    /* 0x0008 */ char Unknown0008[8];
+    /* 0x0010 */ t4Vector Unknown0010; // where the last particle was added
     /* 0x0020 */ t4Vector Unknown0020;
     /* 0x0030 */ float Unknown0030; // wanders between -0.3 and 0.3
-    /* 0x0034 */ char Unknown0034[0xC];
-    /* 0x0040 */ t4Vector Unknown0040;
+    /* 0x0034 */ float Unknown0034; // the trail's width
+    /* 0x0038 */ float Unknown0038; // and its strength
+    /* 0x003C */ char Unknown003C[4];
+    /* 0x0040 */ t4Vector Unknown0040; // the way the spray goes
     /* 0x0050 */ int Unknown0050;
     /* 0x0054 */ int Unknown0054;
     /* 0x0058 */ char Unknown0058[8];
