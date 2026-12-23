@@ -561,6 +561,9 @@ public:
     void func_00166A58();
     // Used by other classes; tAIUnknownTable's own methods read Options directly.
     tAIUnknownOptions* getOptions() { return &Options; } // descriptive name
+    // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (func_00285230 of
+    // cFE3DStateRiderProfile), as a method that returns them by value does.
+    tRiderBests getRiderBests(int id) const { return Options.Unknown00F8[id].Unknown60; }
 
     /* 0x0004 */ int Unknown0004;
     /* 0x0008 */ tAIUnknownOptions Options;

@@ -67,6 +67,8 @@ inline void setTrickBookKeys(cFE3DMenu* menu)
     menu->func_0026F9B0(2, 4);
 }
 
+class cFE3DWTextEntry;
+
 class cFE3DStateCharacterSelect : public cFE3DState {
 public:
     cFE3DStateCharacterSelect();
@@ -90,13 +92,13 @@ public:
     /* 0xC4 */ int UnknownC4; // counts down each frame; at 0 the two sets of widgets below swap
     /* 0xC8 */ cFE3DProgressBar* UnknownC8[4]; // one bar for each stat
     /* 0xD8 */ cFE3DWSingleLineText* UnknownD8[4]; // the stats as text
-    /* 0xE8 */ cFE3DWidget* UnknownE8;
+    /* 0xE8 */ cFE3DWTextEntry* UnknownE8;
     /* 0xEC */ cFE3DWSingleLineText* UnknownEC;
     /* 0xF0 */ cFE3DIcon* UnknownF0[10];
-    /* 0x118 */ cFE3DWidget* Unknown118;
+    /* 0x118 */ cFE3DIcon* Unknown118;
     /* 0x11C */ cFE3DWSingleLineText* Unknown11C;
-    /* 0x120 */ cFE3DWidget* Unknown120;
-    /* 0x124 */ cFE3DWidget* Unknown124[12]; // one per character
+    /* 0x120 */ cFE3DWGroup* Unknown120;
+    /* 0x124 */ cFE3DWSingleLineText* Unknown124[12]; // one per character
 };
 
 class cFE3DStateCharacterModify : public cFE3DState {
@@ -232,7 +234,7 @@ public:
     /* 0x68 */ cFE3DProgressBar* Unknown68[4]; // one bar for each stat
     /* 0x78 */ cFE3DWSingleLineText* Unknown78[4]; // the stats as text
     /* 0x88 */ cFE3DWSingleLineText* Unknown88;
-    /* 0x8C */ cFE3DWidget* Unknown8C;
+    /* 0x8C */ cFE3DWGroup* Unknown8C;
 };
 
 class cFE3DStateCustomBody : public cFE3DState {

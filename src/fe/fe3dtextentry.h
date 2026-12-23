@@ -20,6 +20,7 @@ public:
     virtual int func_00275DB8() { return 1; }
     void setText(const unsigned short* text);
     void setText(const char* text);
+    void setText(int id);
 };
 
 // A text entry with an icon (43 slots).
@@ -69,6 +70,13 @@ inline void cFE3DWTextEntry::setText(const unsigned short* text)
 inline void cFE3DWTextEntry::setText(const char* text)
 {
     static_cast<cFE3DWSingleLineText*>(Unknown110)->func_002B1638(text);
+}
+
+// Descriptive name, like the two above: the text of a string id. Retail reads an id out of an array before it sets up the call
+// (the stat loops of func_00276460 of cFE3DStateCustomBoard and cFE3DStateCharacterSelect), as an argument of an inline is.
+inline void cFE3DWTextEntry::setText(int id)
+{
+    static_cast<cFE3DWSingleLineText*>(Unknown110)->func_002B15E8(id);
 }
 
 inline cFE3DIconEntry::cFE3DIconEntry(cFE3DState* state, cFE3DWidget* parent)
