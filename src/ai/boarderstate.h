@@ -56,8 +56,8 @@ public:
         Unknown04 = 0;
         Unknown06 = 0;
         Unknown08 = 0;
-        Unknown0C = 0;
         Unknown14 = Unknown12 = Unknown10 = 0xFFFF;
+        Unknown0C = 0;
     }
 
     /* 0x00 */ void* Unknown00;
@@ -135,6 +135,36 @@ enum eMotionState {
     MS_WipeoutRecover = 6, // descriptive name, from cWipeOutRecoverMotion
 };
 
+// The rider's control state: which of cBoarderHandler's control classes runs him. The type's name is SSX 3's
+// (setControlState__6cRider13eControlState); its numbers are others there. The values are named after the classes that
+// cBoarderHandler::updateControl calls for them. CS_Void, Bump, Cruise, FinishLine, NaturalAir, Prewind, Railslide, Spin and
+// Wipeout are SSX 3's names too, the rest are descriptive.
+enum eControlState {
+    CS_None = 0, // descriptive name: no class
+    CS_Void = 1,
+    CS_Bump = 2,
+    CS_Cruise = 3,
+    CS_ChangeFakie = 4,
+    CS_FakieCruise = 5,
+    CS_FinishLine = 6,
+    CS_Gate2Base = 7,
+    CS_GateAnticipate = 8,
+    CS_GateLaunch = 9,
+    CS_Jump = 10,
+    CS_LandHard = 11,
+    CS_LandNormal = 12,
+    CS_NaturalAir = 13,
+    CS_Prewind = 14,
+    CS_Railslide = 15,
+    CS_Spin = 16,
+    CS_SitAndWait = 17,
+    CS_GetupFromSit = 18,
+    CS_Wipeout = 19,
+    CS_WipeoutRecover = 20,
+    CS_LessonWait = 21,
+    CS_ResetWait = 22,
+};
+
 class cBoarderState : public cReplayRecordHeader {
 public:
     cBoarderState();
@@ -156,7 +186,7 @@ public:
     /* 0x0FC */ int Unknown10C; // the Unknown110 the audio was last told
     /* 0x100 */ int Unknown110;
     /* 0x104 */ int Unknown114;
-    /* 0x108 */ int Unknown118;
+    /* 0x108 */ bool Unknown118; // whether he is angry (startAnger)
     /* 0x10C */ int Unknown11C;
     /* 0x110 */ int Unknown120; // the slot in use
     /* 0x114 */ tContactStrength Unknown124;
@@ -256,7 +286,7 @@ public:
     // Descriptive name. Retail has it in line in func_00161118: with the member read in place that is 97.8%.
     tBoardKind getUnknown420() const { return Unknown420; }
     /* 0x414 */ eMotionState Unknown424; // the evidence for the enum is cComputer::checkForReset (0x139C20-0x139C30)
-    /* 0x418 */ int Unknown428;
+    /* 0x418 */ eControlState Unknown428;
     // Descriptive name. An inline, as retail compares Unknown424 with two numbers one after the other
     // (update), which GCC makes a range test for the member itself.
     int getUnknown424() const { return Unknown424; }

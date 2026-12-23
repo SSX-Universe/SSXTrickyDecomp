@@ -129,7 +129,7 @@ void cRailSlideControl::update(const tControlCmd& cmd)
             setupRailBalance(turn);
             moveCrouch(cmd.CruiseCmd.getUnknown11());
             if (Unknown10) {
-                setControlState(0xE);
+                setControlState(CS_Prewind);
             }
         }
     } else if (Unknown46C0.isCurrentAnimEndFlag(0)) {

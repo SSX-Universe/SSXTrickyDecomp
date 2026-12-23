@@ -147,7 +147,7 @@ INCLUDE_ASM("_Unknown/tu_00125088", doObjectCollision__8cBoarderP15tInstanceReco
 void cBoarder::doObjectCollision(tInstanceRecord* inst, const tAIUnknownWipeOut& hit, const tIntersectInfo& info,
                              float depth)
 {
-    if (Unknown428 == 0x16) {
+    if (Unknown428 == CS_ResetWait) {
         return;
     }
     float mass = inst->UnknownEC->Unknown00;
@@ -268,7 +268,7 @@ void cBoarder::checkRailBoardCollisions()
         SurfaceType = info.Stype;
         flagEventBoostPowerUp(Unknown5820.evLand(Unknown1DC, Unknown1B4, 0));
         setMotionState(3);
-        setControlState(0xF);
+        setControlState(CS_Railslide);
     }
 }
 #endif

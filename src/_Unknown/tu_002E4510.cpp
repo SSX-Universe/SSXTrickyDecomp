@@ -56,7 +56,7 @@ void func_002E4510(RSFSTATE* prss, int frames, short* psrc, short* pdst)
 
 INCLUDE_ASM("_Unknown/tu_002E4510", func_002E45A0);
 #ifdef SKIP_ASM
-// 84.8%, see doc/problematic_functions.md
+// 99.7%, see doc/problematic_functions.md
 // Resamples with linear interpolation, four frames a pass.
 void func_002E45A0(RSFSTATE* prss, int frames, short* psrc, short* pdst)
 {
@@ -70,9 +70,6 @@ void func_002E45A0(RSFSTATE* prss, int frames, short* psrc, short* pdst)
     unsigned int frac2;
     unsigned int frac3;
     int index0;
-    int index1;
-    int index2;
-    int index3;
     int delta0;
     int delta1;
     int delta2;
@@ -80,25 +77,25 @@ void func_002E45A0(RSFSTATE* prss, int frames, short* psrc, short* pdst)
 
     for (i = 0; i < frames; i += 4) {
         pos0 = prss->acc16_16;
-        frac0 = pos0 & 0xFFFF;
-        index0 = pos0 >> 16;
         pos1 = prss->acc16_16 + prss->incr16_16;
-        frac1 = pos1 & 0xFFFF;
-        index1 = pos1 >> 16;
         pos2 = prss->acc16_16 + prss->incr16_16x2;
-        frac2 = pos2 & 0xFFFF;
-        index2 = pos2 >> 16;
         pos3 = prss->acc16_16 + prss->incr16_16x3;
+        frac0 = pos0 & 0xFFFF;
+        frac1 = pos1 & 0xFFFF;
+        frac2 = pos2 & 0xFFFF;
         frac3 = pos3 & 0xFFFF;
-        index3 = pos3 >> 16;
+        index0 = pos0 >> 16;
+        pos1 >>= 16;
+        pos2 >>= 16;
+        pos3 >>= 16;
         delta0 = psrc[index0 + 1] - psrc[index0];
-        delta1 = psrc[index1 + 1] - psrc[index1];
-        delta2 = psrc[index2 + 1] - psrc[index2];
-        delta3 = psrc[index3 + 1] - psrc[index3];
+        delta1 = psrc[pos1 + 1] - psrc[pos1];
+        delta2 = psrc[pos2 + 1] - psrc[pos2];
+        delta3 = psrc[pos3 + 1] - psrc[pos3];
         pdst[i] = psrc[index0] + (delta0 * frac0 >> 16);
-        pdst[i + 1] = psrc[index1] + (delta1 * frac1 >> 16);
-        pdst[i + 2] = psrc[index2] + (delta2 * frac2 >> 16);
-        pdst[i + 3] = psrc[index3] + (delta3 * frac3 >> 16);
+        pdst[i + 1] = psrc[pos1] + (delta1 * frac1 >> 16);
+        pdst[i + 2] = psrc[pos2] + (delta2 * frac2 >> 16);
+        pdst[i + 3] = psrc[pos3] + (delta3 * frac3 >> 16);
         prss->acc16_16 += prss->incr16_16x4;
     }
 }
