@@ -1,0 +1,38 @@
+#ifndef TU_002B51D8_H
+#define TU_002B51D8_H
+
+#include "fe/fe3dmenu.h"
+
+class cFE3DWList : public cFE3DMenu {
+public:
+    virtual ~cFE3DWList();
+    virtual void destroyListNode();
+    virtual void unknownSlot5();
+    virtual void unknownSlot10(int value);
+    virtual void unknownSlot11();
+    virtual void unknownSlot12();
+    virtual void unknownSlot13(const t4Vector& value);
+    virtual int unknownSlot17();
+    virtual void unknownSlot36(t3Vector* min, t3Vector* max);
+    virtual void unknownSlot37(t4Vector* out);
+    virtual void unknownSlot39();
+    virtual void unknownSlot41();
+    virtual void unknownSlot42();
+    virtual void unknownSlot43(int index);
+    void func_002B5668(cFE3DWidget* previous, cFE3DWidget* current, int direction);
+    t4Vector func_002B5958();
+    int func_002B67F8();
+    void func_002B6800(int value);
+    void func_002B6808(cFE3DWidget* value);
+    cFE3DWidget* func_002B6810();
+    void func_002B6818(int value);
+    int func_002B6830();
+
+    /* 0x190 */ int Unknown190; // the kind of list, 1 to 4
+    /* 0x194 */ cFE3DWidget* Unknown194;
+    /* 0x198 */ cListNode* Unknown198; // the first entry shown
+    /* 0x19C */ cListNode* Unknown19C; // the last entry shown
+    /* 0x1A0 */ int Unknown1A0; // how many entries are shown
+};
+
+#endif /* TU_002B51D8_H */
