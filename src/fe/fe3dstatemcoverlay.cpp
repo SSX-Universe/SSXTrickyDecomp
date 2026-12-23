@@ -507,6 +507,31 @@ void cFEStateMCOverlay::callbackWriteEnd()
 #endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", func_001D3A70__17cFEStateMCOverlayi);
+#ifdef SKIP_ASM
+void cFEStateMCOverlay::func_001D3A70(int device)
+{
+    unsigned short text[0x80];
+    MEM_fill(text, 0, sizeof(text));
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(getWidget(this, 0));
+    func_002718F0(0x140);
+    cFE3DWBufferedSingleLineText* entry = static_cast<cFE3DWBufferedSingleLineText*>(menu->List.getByIndex(device));
+    cFE3DWidget* button = static_cast<cFE3DWidget*>(func_00271848(0x40));
+    if (!mDevices[device].bPluggedIn || !mDevices[device].bValid) {
+        entry->unknownSlot31(0);
+        if (device == Unknown21C) {
+            button->unknownSlot31(0);
+        }
+    } else {
+        entry->unknownSlot31(1);
+        if (device == Unknown21C) {
+            button->unknownSlot31(1);
+        }
+    }
+    GetDeviceDisplayString(device, text, 0x80);
+    entry->func_002B15D0(text);
+    menu->unknownSlot39();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", OnHighlightNextDevice__17cFEStateMCOverlay);
 #ifdef SKIP_ASM

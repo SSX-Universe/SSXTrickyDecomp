@@ -2,6 +2,7 @@
 #include "ai/ai.h"
 #include "_Unknown/tu_0023B520.h"
 #include "math/vector.h"
+#include "math/vu0micro.h"
 #ifdef SKIP_ASM
 #include "main/loadmodules.h"
 #include "filesys.h"
@@ -19,7 +20,7 @@ struct tBigFileRequest {
     /* 0x10 */ int Flags;
     /* 0x14 */ int Size;
     /* 0x18 */ int Handle;
-    /* 0x1C */ void* Data;
+    /* 0x1C */ char* Data;
     /* 0x20 */ char* Buffer; // the unpacked data
     /* 0x24 */ char Path[0x34];
     /* 0x58 */ int RefCount;
@@ -77,22 +78,30 @@ bool func_0023B5F8(const t3Vector& a, const t3Vector& b, const t3Vector& c, cons
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", gIsPointInsideTri__FRC8t4VectorT0T0T0f);
+#ifdef SKIP_ASM
+// Whether point lies inside the triangle a, b, c. epsilon isn't passed on to the micro code.
+bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon)
+{
+    return vu0Micro570(a, b, c, point) != 0;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", gIsBoxSphereInt__FRC8t3VectorT0RC8t4VectorfR8t4VectorT4Rf);
 #ifdef SKIP_ASM
 // Whether a sphere touches a box from the inside of one of its slabs: for each axis on which the centre lies within the
 // box's other two extents, takes the nearer face the sphere reaches. Returns the point on that face, its outward normal
 // and the depth (SSX 3 name and parameters).
-// 93.6%, see doc/problematic_functions.md
 bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& cen, float rad, t4Vector& ipos,
                      t4Vector& inorm, float& param)
 {
     const float kBoxSphereInfinity = 1e30f;
+    float minP;
+    float maxP;
     param = kBoxSphereInfinity;
     if (cen.Vector.Y >= bMin.Vector.Y && cen.Vector.Y <= bMax.Vector.Y &&
         cen.Vector.Z >= bMin.Vector.Z && cen.Vector.Z <= bMax.Vector.Z) {
-        float minP = cen.Vector.X - bMin.Vector.X + rad;
-        float maxP = bMax.Vector.X - cen.Vector.X + rad;
+        minP = cen.Vector.X - bMin.Vector.X + rad;
+        maxP = bMax.Vector.X - cen.Vector.X + rad;
         if (minP >= 0.0f && maxP >= 0.0f) {
             if (minP < param) {
                 ipos = cen;
@@ -110,8 +119,8 @@ bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector&
     }
     if (cen.Vector.X >= bMin.Vector.X && cen.Vector.X <= bMax.Vector.X &&
         cen.Vector.Z >= bMin.Vector.Z && cen.Vector.Z <= bMax.Vector.Z) {
-        float minP = cen.Vector.Y - bMin.Vector.Y + rad;
-        float maxP = bMax.Vector.Y - cen.Vector.Y + rad;
+        minP = cen.Vector.Y - bMin.Vector.Y + rad;
+        maxP = bMax.Vector.Y - cen.Vector.Y + rad;
         if (minP >= 0.0f && maxP >= 0.0f) {
             if (minP < param) {
                 ipos = cen;
@@ -129,8 +138,8 @@ bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector&
     }
     if (cen.Vector.Y >= bMin.Vector.Y && cen.Vector.Y <= bMax.Vector.Y &&
         cen.Vector.X >= bMin.Vector.X && cen.Vector.X <= bMax.Vector.X) {
-        float minP = cen.Vector.Z - bMin.Vector.Z + rad;
-        float maxP = bMax.Vector.Z - cen.Vector.Z + rad;
+        minP = cen.Vector.Z - bMin.Vector.Z + rad;
+        maxP = bMax.Vector.Z - cen.Vector.Z + rad;
         if (minP >= 0.0f && maxP >= 0.0f) {
             if (minP < param) {
                 ipos = cen;
@@ -303,20 +312,21 @@ void func_0023BEB0(int handle)
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023BF18__FiPvi);
 #ifdef SKIP_ASM
 // Finishes the request that was loading through handle.
-// 72.7%, see doc/problematic_functions.md
+// Retail clears Handle twice too, before and after the other members.
 void func_0023BF18(int handle, void* data, int size)
 {
     for (int i = 0; i < 100; i++) {
-        tBigFileRequest& request = D_00343A58[i];
-        if (request.Status == 2 && request.Handle == handle) {
-            request.Handle = 0;
-            request.Data = data;
-            request.Size = size;
-            request.Status = 3;
-            if (request.Callback) {
-                request.Callback(request.CallbackData, data);
+        if (D_00343A58[i].Status == 2 && D_00343A58[i].Handle == handle) {
+            D_00343A58[i].Handle = 0;
+            D_00343A58[i].Status = 3;
+            D_00343A58[i].Size = size;
+            D_00343A58[i].Data = static_cast<char*>(data);
+            D_00343A58[i].Handle = 0;
+            void (*callback)(int, void*) = D_00343A58[i].Callback;
+            if (callback) {
+                callback(D_00343A58[i].CallbackData, data);
             }
-            cAsyncBigFile* owner = request.Owner;
+            cAsyncBigFile* owner = D_00343A58[i].Owner;
             if (owner->Unknown0C) {
                 owner->Unknown08 = 0;
                 owner->func_0023C088();
@@ -619,7 +629,6 @@ bool cMemoryBigFile::func_0023C370(int index)
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C398__14cMemoryBigFileii);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
 char* cMemoryBigFile::func_0023C398(int index, int flags)
 {
     if (!D_00343A58[index].Buffer) {
@@ -636,8 +645,8 @@ char* cMemoryBigFile::func_0023C398(int index, int flags)
             data = new ("ABigFileUnpack", flags) char[size];
             MEM_copy(data, D_00343A58[index].Data, size);
         }
-        D_00343A58[index].Buffer = data;
         D_00343A58[index].Data = 0;
+        D_00343A58[index].Buffer = data;
     }
     return D_00343A58[index].Buffer;
 }
@@ -645,7 +654,6 @@ char* cMemoryBigFile::func_0023C398(int index, int flags)
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C5C0__14cMemoryBigFileiiPCc);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 char* cMemoryBigFile::func_0023C5C0(int index, int flags, const char* name)
 {
     char* data = 0;
@@ -662,8 +670,8 @@ char* cMemoryBigFile::func_0023C5C0(int index, int flags, const char* name)
             data = new ("ABigFileUnpack", flags) char[size];
             MEM_copy(data, D_00343A58[index].Data, size);
         }
-        D_00343A58[index].Buffer = 0;
         D_00343A58[index].Data = 0;
+        D_00343A58[index].Buffer = 0;
     }
     return data;
 }

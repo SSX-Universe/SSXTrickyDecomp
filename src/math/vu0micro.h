@@ -45,6 +45,29 @@ inline void vu0Micro320(const t4Vector& min, const t4Vector& max, const t4Matrix
     vi2 = out2;
 }
 
+extern char D_570[]; // tests a point against a triangle (vu0Micro570)
+
+// Descriptive name. Micro subroutine 0x570 (another program than the box clip at SSX 3's 0x570; SSX 3 has this one at
+// 0x6E0): the point-in-triangle test behind gIsPointInsideTri. In: vf10-vf12 = the corners, vf13 = the point.
+// Out: vi2 (nonzero = inside). The entry is a signed int here: retail shifts it with sra.
+inline int vu0Micro570(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point)
+{
+    int entry = reinterpret_cast<int>(D_570) >> 3;
+    int result;
+    asm volatile("lqc2 $vf10, %1\n"
+                 "lqc2 $vf11, %2\n"
+                 "lqc2 $vf12, %3\n"
+                 "lqc2 $vf13, %4\n"
+                 "ctc2.ni %5, $vi27\n"
+                 "vnop\n"
+                 "vnop\n"
+                 "vcallmsr $vi27\n"
+                 "cfc2.i %0, $vi2"
+                 : "=r"(result)
+                 : "m"(a), "m"(b), "m"(c), "m"(point), "r"(entry));
+    return result;
+}
+
 // Descriptive name: the point through the matrix, before the divide.
 inline t4Vector vu0ProjectToClip(const t4Vector& v, const t4Matrix& m)
 {
