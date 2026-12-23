@@ -306,22 +306,21 @@ typedef struct SNDFILTERDEF {
 // A queued stream request. Names from the PSP debug info where it has the member; those are volatile there too.
 // Unknown0C isn't in it. It's volatile because retail stores it (0x002D2060) and loads it back (0x002D2078) in
 // SNDSTRMI_parsedata, which our compiler does only then.
-// Unknown08, 20 and 24 aren't in it either. They're volatile because two threads use them: SNDSTRMI_queue sets them
-// for the game, and SNDSTRMI_service's functions use them on the sound thread. Retail also leaves the delay slot after
-// queue's last store (0x002D2850) empty, as our compiler does only then.
+// Unknown08, 20 and 24 aren't in it either. All their direct uses are on the game's thread, SNDSTRMI_service's too
+// (SYNCTASK_run, SNDSYS_service). The sound thread only moves them: SNDSTRMI_framescallback has SNDSTRMI_removerequest
+// copy the requests behind a finished one, whole. They're volatile for retail's code. Made plain, 08 or 24 becomes
+// the last store of SNDSTRMI_queue and moves into the delay slot that retail leaves empty (0x002D2858), and
+// SNDSTRMI_parsedata loads 20 before it stores outstandingframes, which retail does after it (0x002D203C).
 typedef struct SNDSTREAMREQUEST {
     /* 0x00 */ volatile int streamrequestid;  // the file stream's request
     /* 0x04 */ volatile int sndrequesthandle; // the low byte is the stream
-    // game: SNDSTRMI_queue writes, SNDSTRM_requeststatus reads; sound thread: SNDSTRMI_parsedata reads and writes
     /* 0x08 */ volatile int Unknown08;        // the first packet submitted, -1 before that
     /* 0x0C */ volatile int Unknown0C;        // the last one
     /* 0x10 */ volatile unsigned int avgdatarate; // bytes a second
     /* 0x14 */ volatile unsigned int currentframe;
     /* 0x18 */ volatile unsigned int totalframes;
     /* 0x1C */ volatile unsigned int outstandingframes;
-    // game: SNDSTRMI_queue writes; sound thread: SNDSTRMI_parsedata counts it up
     /* 0x20 */ volatile int Unknown20;  // the data chunks parsed
-    // game: SNDSTRMI_queue writes; sound thread: func_002D1E30 writes
     /* 0x24 */ volatile int Unknown24;  // the value of the request's SCCl chunk
     /* 0x28 */ volatile short holdtime; // plays once this many milliseconds are buffered; negative: held
     /* 0x2A */ unsigned char continuation;
