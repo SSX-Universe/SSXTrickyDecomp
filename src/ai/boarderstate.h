@@ -120,7 +120,9 @@ public:
     /* 0x240 */ tBoarderValue Unknown250;
     /* 0x24C */ tBoarderValue Unknown25C;
     /* 0x258 */ tBoarderValue Unknown268;
-    /* 0x264 */ char Unknown274[0x10];
+    /* 0x264 */ char Unknown274[8];
+    /* 0x26C */ float Unknown27C;
+    /* 0x270 */ float Unknown280;
     /* 0x274 */ tBoarderValue Unknown284;
     /* 0x280 */ int Unknown290; // the rider's surface type (cBXAudio::Surface)
     /* 0x284 */ char Unknown294[0x7C];
