@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import argparse
+import fcntl
+import hashlib
 import os
 import shutil
 import subprocess
@@ -99,7 +101,10 @@ LIBRARY_GROUPS = [
 # SN's compiler is a Windows program. Only it runs under Wine: preprocessing and compiling, not assembling. Each checkout
 # has a Wine prefix of its own, because one wineserver would serialize the compiles of every worktree.
 SN_DIR = f"{TOOLS_DIR}/cc/eegcc-2.95.3-V1.14"
-WINE_PREFIX = os.environ.get("WINEPREFIX") or os.path.expanduser(f"~/.wine-pool/{ROOT.name}")
+SN_MISSING = "SN ee-gcc 1.14 / wine not found: needed only for EA library units, see tools/cc/README.md"
+SN_CHECKSUMS = "tools/cc/eegcc-2.95.3-V1.14.sha256"
+WINE_POOL = os.path.expanduser("~/.wine-pool")
+WINE_PREFIX = os.environ.get("WINEPREFIX") or f"{WINE_POOL}/{ROOT.name}"
 WINE_ENV = {"WINEPREFIX": WINE_PREFIX, "WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml=", "DISPLAY": ""}
 SN_GCC = " ".join(f"{k}='{v}'" for k, v in WINE_ENV.items()) + f" wine {SN_DIR}/bin/ee-gcc.exe"
 SN_FLAGS = f"-c {COMMON_INCLUDES} -B{SN_DIR}/lib/gcc-lib/ee/2.95.3/ {COMMON_CFLAGS}"
@@ -185,18 +190,47 @@ def current_build(entry: LinkerEntry, language: str) -> dict:
     }
 
 
-def check_sn_compiler():
-    """Create this checkout's Wine prefix before ninja runs 'wine' in parallel; say what is missing if it can't run."""
-    missing = [name for name, there in ((SN_DIR, os.path.isdir(SN_DIR)), ("wine", shutil.which("wine"))) if not there]
-    if missing:
-        print(f"warning: {' and '.join(missing)} not found: the decompiled code of EA's library units (realcore/, mem/, "
-              "shape/, snd/) won't build. Game units don't need it. See tools/cc/README.md.")
-    elif not os.path.isdir(WINE_PREFIX):
-        os.makedirs(os.path.dirname(WINE_PREFIX), exist_ok=True)
-        subprocess.run(["wineboot", "-i"], env={**os.environ, **WINE_ENV}, check=True, capture_output=True)
+def make_wine_prefix():
+    """A Wine prefix is 580 MB, nearly all of it Wine's own DLLs. So one template is made per user, and each checkout's
+    prefix hard-links the template's drive_c (3 MB) with a registry of its own."""
+    template = os.path.join(WINE_POOL, "tricky-template")
+    os.makedirs(WINE_POOL, exist_ok=True)
+    with open(os.path.join(WINE_POOL, "tricky.lock"), "w", encoding="utf-8") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)            # another worktree may be doing the same
+        if not os.path.isdir(template):
+            new = template + ".new"
+            shutil.rmtree(new, ignore_errors=True)
+            env = {**os.environ, **WINE_ENV, "WINEPREFIX": new}
+            subprocess.run(["wineboot", "-i"], env=env, check=True, capture_output=True)
+            subprocess.run(["wineserver", "-w"], env=env, check=True)       # it writes the registry when it exits
+            os.rename(new, template)
+        if not os.path.isdir(WINE_PREFIX):
+            new = WINE_PREFIX + ".new"
+            shutil.rmtree(new, ignore_errors=True)
+            shutil.copytree(template, new, symlinks=True, copy_function=os.link)
+            for name in os.listdir(new):
+                if os.path.isfile(os.path.join(new, name)):
+                    os.remove(os.path.join(new, name))
+                    shutil.copy2(os.path.join(template, name), new)
+            os.rename(new, WINE_PREFIX)
 
 
-def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_only=False, dual_objects=False):
+def prepare_sn_compiler() -> bool:
+    """Get SN's compiler ready to run. Returns False when it or Wine is missing: library objects then fail to build."""
+    if not os.path.isdir(SN_DIR) or not shutil.which("wine"):
+        return False
+    for line in (ROOT / SN_CHECKSUMS).read_text(encoding="utf-8").splitlines():
+        digest, name = line.split()
+        path = TOOLS_DIR / "cc" / name
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            print(f"warning: tools/cc/{name} is missing or isn't the file listed in {SN_CHECKSUMS}: "
+                  "library code may not compile, or compile differently")
+    if not os.path.isdir(WINE_PREFIX):
+        make_wine_prefix()
+    return True
+
+
+def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_only=False, dual_objects=False, have_sn=False):
     """
     Build the objects and the final ELF file.
     If objects_only is True, only build objects and skip linking/checksum.
@@ -350,16 +384,17 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     )
 
     # The same with SN's compiler, for EA's libraries.
+    no_sn = f"echo '{SN_MISSING}' && false"
     ninja.rule(
         "cc_sn_ee_as",
         description="cc (sn) $in",
-        command=f"{SN_GCC} {SN_FLAGS} $in $cflags -S -o $out.s && {ee_as} && {strip}",
+        command=no_sn if not have_sn else f"{SN_GCC} {SN_FLAGS} $in $cflags -S -o $out.s && {ee_as} && {strip}",
     )
 
     ninja.rule(
         "cpp_sn_ee_as",
         description="cpp (sn) $in",
-        command=f"{SN_GCC} -xc++ {SN_FLAGS} {COMMON_CXXFLAGS} $in $cflags -S -o $out.s && {ee_as} && {strip}",
+        command=no_sn if not have_sn else f"{SN_GCC} -xc++ {SN_FLAGS} {COMMON_CXXFLAGS} $in $cflags -S -o $out.s && {ee_as} && {strip}",
     )
 
     ninja.rule(
@@ -565,8 +600,7 @@ def main():
     linker_entries = split.linker_writer.entries
 
     if do_objects:
-        check_sn_compiler()
-        build_stuff(linker_entries, skip_checksum=True, objects_only=True, dual_objects=True)
+        build_stuff(linker_entries, skip_checksum=True, objects_only=True, dual_objects=True, have_sn=prepare_sn_compiler())
     else:
         build_stuff(linker_entries, do_skip_checksum)
 

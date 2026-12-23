@@ -24,14 +24,21 @@ binaries with no source and no notice, which is what it did before.
 and `snd` libraries were built with it: their functions save `$31` with `sq`, which no native compiler here does. Only the
 decompiled code of those units uses it (the `--objects` build); game code and the matching build never do.
 
-It isn't in the repository either. SSX 3's decomp uses the same one, from decomp.me's compiler store:
-<https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.95.3-114.tar.gz>. Unpack it so that
-`tools/cc/eegcc-2.95.3-V1.14/bin/ee-gcc.exe` exists (or copy the directory from an SSX 3 checkout);
-`tools/worker_setup.sh` links it into worktrees. Nothing downloads it for you, and there is no pinned checksum yet.
+It isn't in the repository and must not be committed. To install it, copy `tools/cc/eegcc-2.95.3-V1.14/` from an SSX 3
+decomp checkout. That project gets it from decomp.me's compiler store:
+<https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.95.3-114.tar.gz>. Either way
+`tools/cc/eegcc-2.95.3-V1.14/bin/ee-gcc.exe` must exist afterwards;
+`tools/worker_setup.sh` links it into worktrees. Nothing downloads it for you. `eegcc-2.95.3-V1.14.sha256` lists the
+checksums of the copy the match counts were measured with; `./configure.py --objects` warns about a file that differs.
 
-It needs `wine`. `./configure.py --objects` creates a Wine prefix per checkout, `~/.wine-pool/<directory name>` (about
-580 MB; set `WINEPREFIX` to use another one), so that builds in several worktrees don't wait for one wineserver. Without
-Wine or the compiler, configure prints a warning and only those library units fail to build.
+It needs `wine`. `./configure.py --objects` gives each checkout a Wine prefix of its own, `~/.wine-pool/<directory name>`,
+so that builds in several worktrees don't wait for one wineserver (set `WINEPREFIX` to use another one). The first run
+makes `~/.wine-pool/tricky-template` (580 MB); the prefixes hard-link its files and take 3 MB each. After a Wine upgrade,
+or when a worktree is gone, they can simply be deleted.
+
+Without Wine or the compiler, the matching build and its link still work. In the `--objects` build the library units fail
+with "SN ee-gcc 1.14 / wine not found"; game units don't (`tools/check_func.py` on one works, and `ninja -k 0` builds
+them all). `tools/matching_report.py` needs every object, so it stops.
 
 ## Which compiler the game used
 

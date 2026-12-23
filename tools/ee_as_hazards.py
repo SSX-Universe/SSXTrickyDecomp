@@ -26,6 +26,8 @@ With --no-loop-padding, for the units of EA's sound and speech libraries (LIBRAR
 loops Points every backward branch at a second name for its label, defined at the end of the file. Our `as` fills loops
       of fewer than six instructions up with nops, and has no option against it that still accepts EE instructions; it
       doesn't do it when it can't tell yet that the branch goes backward. The branch itself assembles the same.
+      This gives retail's instructions; it isn't how retail's assembler worked, which simply didn't pad these loops.
+      The option is set per library, from the counts below, never per function.
       Retail loops of that size, padded / not padded: sound library 1 / 52 (the one is SFILTER_remove), speech library
       0 / 12. The rest of EA's libraries were built with the padding (72 / 5) and so was the game.
 

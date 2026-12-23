@@ -60,7 +60,8 @@ def collect(units):
             sys.exit(f"{unit['target_path']} is missing: run ./configure.py -c --objects && ninja -j3")
         has_src = "base_path" in unit
         if has_src and not (ROOT / unit["base_path"]).exists():
-            sys.exit(f"{unit['base_path']} is missing: run ./configure.py -c --objects && ninja -j3")
+            sys.exit(f"{unit['base_path']} is missing: run ./configure.py -c --objects && ninja -j3 "
+                     "(EA library units need SN's compiler and Wine, see tools/cc/README.md)")
         data = diff_unit(unit, tmp)
         secs = check_strings.sections(str(ROOT / unit["base_path"])) if has_src else None
         right = {s["name"]: s for s in data.get("right", {}).get("symbols", []) if s.get("kind") == "SYMBOL_FUNCTION"}
