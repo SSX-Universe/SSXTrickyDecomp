@@ -990,7 +990,6 @@ void cFE3DWNameEntry::unknownSlot11()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__15cFE3DWNameEntryPC14tFE3DUnknown74);
 #ifdef SKIP_ASM
-// 98.1%, see doc/problematic_functions.md
 // Moves the selection through the grid, wrapping round, or tells the screen of the other two buttons. Each has its own
 // sound number in Unknown120.
 int cFE3DWNameEntry::unknownSlot28(const tFE3DUnknown74* message)
@@ -1037,16 +1036,16 @@ int cFE3DWNameEntry::unknownSlot28(const tFE3DUnknown74* message)
         return 1;
     }
     if (func_0026CE78(&message->Unknown00)) {
-        if ((Unknown114 + 41) / Unknown114 > 1) {
-            int column = Unknown110 % Unknown114;
+        int count = 42;
+        if ((count + Unknown114 - 1) / Unknown114 > 1) {
             if (Unknown110 / Unknown114 == 0) {
-                int width = 41 % Unknown114;
+                int column = Unknown110 % Unknown114;
+                int width = (count - 1) % Unknown114;
                 if (column < width) {
                     width++;
-                    Unknown110 = 42 - width;
-                    Unknown110 += column;
+                    Unknown110 = count - width + column;
                 } else {
-                    Unknown110 = 41;
+                    Unknown110 = count - 1;
                 }
             } else {
                 Unknown110 -= Unknown114;
