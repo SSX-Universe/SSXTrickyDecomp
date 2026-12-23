@@ -95,7 +95,7 @@ const tGlyph* cFont::findChar(int code) const
 
 INCLUDE_ASM("render/font", downloadTexture__5cFontPC5SHAPE);
 #ifdef SKIP_ASM
-// 91.1%, see doc/problematic_functions.md
+// 99.8%, see doc/problematic_functions.md
 // Uploads the font's 4-bit image to a square texture, with a white palette whose alpha ramps from clear to solid.
 void cFont::downloadTexture(const SHAPE* shape)
 {

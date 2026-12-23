@@ -689,6 +689,7 @@ void cReplay::startRace()
 
 INCLUDE_ASM("replay/replay", func_00191298__7cReplay);
 #ifdef SKIP_ASM
+// 100.0%, see doc/problematic_functions.md
 // Steps the replay by a frame, by its state.
 void cReplay::func_00191298()
 {
