@@ -7,7 +7,6 @@
 #include "stdio.h"
 #include "string.h"
 
-int func_002FD260(const char* text); // strlen
 
 // Descriptive name: a node of the selected project's map (the same steps are inlined all over the unit).
 static inline PATHFINDNODE* getNode(int node)

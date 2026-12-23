@@ -198,6 +198,18 @@ void cBoarder::func_00125C48(const t4Vector& vector)
 
 INCLUDE_ASM("_Unknown/tu_00125088", func_00125CB8__8cBoarder);
 #ifdef SKIP_ASM
+// Descriptive names: the larger and the smaller of two, as in cGroundMotion::getBoostForce. In line in function 0x125CB8:
+// with the comparisons written there it drops to 99.7%.
+static inline float most(const float& a, const float& b)
+{
+    return a < b ? b : a;
+}
+
+static inline float least(const float& a, const float& b)
+{
+    return a < b ? a : b;
+}
+
 // Puts the rider on a rail when his board is near enough to one (SSX 3's cRider::checkRailBoardCollisions).
 void cBoarder::func_00125CB8()
 {
@@ -236,9 +248,8 @@ void cBoarder::func_00125CB8()
     float maxZ = amount * 50.0f + (1.0f - amount) * 30.0f;
     if (EA::Math::fAbs(x) < maxX * 0.9f && EA::Math::fAbs(y) < maxY * 0.9f && EA::Math::fAbs(z) < maxZ * 0.9f) {
         float along = Unknown150 * info.Inorm;
-        float limit = 555.55554f < along ? along : 555.55554f;
-        float length = ~Unknown150;
-        float speed = limit < length ? limit : length;
+        float speed = most(555.55554f, along);
+        speed = least(speed, ~Unknown150);
         Unknown150 = speed * info.Inorm;
         Unknown150.Vector.Z *= 0.1f;
         float across = side * info.Inorm;
@@ -253,10 +264,9 @@ void cBoarder::func_00125CB8()
         } else {
             Unknown1DC = 1;
         }
-        int mode = Unknown1DC;
-        int press = Unknown1B4;
-        Unknown290 = D_00343050->Unknown6E40 = info.Stype;
-        func_0011B018(Unknown5820.func_001569B0(mode, press, 0));
+        D_00343050->Unknown6E40 = static_cast<tRailSurface>(info.Stype);
+        Unknown290 = info.Stype;
+        func_0011B018(Unknown5820.func_001569B0(Unknown1DC, Unknown1B4, 0));
         func_0011F610(3);
         func_0011F608(0xF);
     }

@@ -8,6 +8,8 @@ extern "C" {
 
 int stricmp_(const char* a, const char* b);
 char* func_002FD7F0(const char* haystack, const char* needle); // strstr
+// strlen (0x002FD260). The placeholder name stays: GCC treats a function called strlen as a builtin, which could change callers.
+int func_002FD260(const char* text);
 int libc__strcmp(const char* a, const char* b);
 char* libc__strcat(char* dest, const char* src);
 char* libc__strcpy_newlib_(char* dest, const char* src);

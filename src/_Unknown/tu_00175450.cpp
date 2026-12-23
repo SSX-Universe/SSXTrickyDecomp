@@ -25,7 +25,7 @@ struct tCamModeName {
 
 extern int D_00337774;
 extern const char* D_00336650[]; // for each rider number, the suffix of the names of its own animations, or none
-extern int D_003365F8;
+extern bool D_003365F8;
 extern float D_003365FC;
 extern float D_00336600;
 
@@ -191,9 +191,9 @@ void cBxCamera::func_00175DE0(const char* name, int arg)
         func_00176F38();
         Unknown00C = 0;
         Unknown020 = 0.0f;
-        Unknown038 = 0;
-        Unknown420 = 0;
-        Unknown044 = 0;
+        Unknown038 = false;
+        Unknown420 = false;
+        Unknown044 = false;
         Unknown034 = 1;
         func_00175E88(name);
         Unknown048 = 0;
@@ -236,12 +236,12 @@ void cBxCamera::func_00175EB8(int arg)
     }
     func_00176F38();
     func_00175C70();
-    UnknownEB0 = 0;
+    UnknownEB0 = false;
     Unknown034 = 0;
-    Unknown038 = 0;
+    Unknown038 = false;
     Unknown03C = 0;
-    Unknown420 = 0;
-    Unknown044 = 0;
+    Unknown420 = false;
+    Unknown044 = false;
 }
 #endif
 
@@ -265,7 +265,6 @@ INCLUDE_RODATA("_Unknown/tu_00175450", D_00382E78);
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00175F50__9cBxCamera);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
 // Moves the camera's script on by a frame and does what its cues say. A script that has ended goes back to the one that
 // called it.
 void cBxCamera::func_00175F50()
@@ -289,7 +288,7 @@ void cBxCamera::func_00175F50()
         if (Unknown044) {
             done = func_00230FF8(D_00343050) != 0;
             if (done) {
-                Unknown044 = 0;
+                Unknown044 = false;
             }
         }
         if (!done) {
@@ -353,10 +352,10 @@ void cBxCamera::func_00175F50()
                 func_00174C98(Name);
                 return;
             case 8:
-                Unknown038 = 1;
+                Unknown038 = true;
                 break;
             case 9:
-                Unknown038 = 0;
+                Unknown038 = false;
                 break;
             case 0xD:
                 func_00177DB0();
@@ -373,17 +372,17 @@ void cBxCamera::func_00175F50()
                 }
                 break;
             case 0x18:
-                UnknownEAC = 1;
+                UnknownEAC = true;
                 break;
             case 0x19:
-                UnknownEAC = 0;
+                UnknownEAC = false;
                 break;
             case 0x20:
                 Unknown034 = 0;
                 func_00175EB8(1);
                 return;
             case 0x1E:
-                UnknownEB0 = 1;
+                UnknownEB0 = true;
                 break;
             case 0x1F:
                 if (!Resources[0].func_0016DB88()) {
@@ -407,12 +406,12 @@ void cBxCamera::func_00175F50()
                 break;
             case 0x16:
                 Unknown424 = director.Data->Cues[index].Unknown1C;
-                Unknown420 = 1;
+                Unknown420 = true;
                 break;
             case 0x17:
-                D_003365F8 = 1;
-                D_00336600 = 0.5f;
+                D_003365F8 = true;
                 D_003365FC = 0.0f;
+                D_00336600 = 0.5f;
                 break;
             case 0x21:
                 if (!func_002312B0(D_00343050)) {
@@ -423,7 +422,7 @@ void cBxCamera::func_00175F50()
                 D_00343050->func_00231318();
                 break;
             case 0x28:
-                Unknown044 = 1;
+                Unknown044 = true;
                 break;
             case 0x29:
                 func_002310C8(D_00343050, Unknown4E8[0].Boarder, 0);
@@ -441,10 +440,10 @@ void cBxCamera::func_00175F50()
                 break;
             }
             case 0x26:
-                D_00337C58->Unknown730->Unknown4C = 1;
+                D_00337C58->Unknown730->Unknown4C = true;
                 break;
             case 0x27:
-                D_00337C58->Unknown730->Unknown4C = 0;
+                D_00337C58->Unknown730->Unknown4C = false;
                 break;
             case 0x10:
             case 0x13:
@@ -467,8 +466,8 @@ void cBxCamera::func_00175F50()
         if (Unknown00C == 3) {
             Unknown00C = 0;
         }
+        moved = true;
         if (index < director.Data->Count - 1) {
-            moved = true;
             index++;
         } else {
             for (;;) {
@@ -794,7 +793,7 @@ void cBxCamera::func_00177078()
     int running = Unknown034;
     cReplay* replay = D_00337C58->Unknown730->Unknown40;
     Unknown01C = 0;
-    if (!replay || (replay->State != 3 && !replay->isEndOfPlayback()) || Unknown004) {
+    if (!replay || (replay->State != kPlaybackInput && !replay->isEndOfPlayback()) || Unknown004) {
         func_00175F50();
         func_00175CB0();
         func_00177020();

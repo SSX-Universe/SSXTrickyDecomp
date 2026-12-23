@@ -23,7 +23,6 @@ extern int D_003BB970;         // the host file FILEDEV_readexec last read (host
 extern int D_003BB974;         // and where its read position is (hostreadpos)
 extern char D_0034EEF8[];      // the current directory (currentdirectory)
 
-int func_002FD260(const char* text);                         // strlen
 int func_002FD478(const char* a, const char* b, int length); // strncmp
 
 int FILEDEV_readexec(void);

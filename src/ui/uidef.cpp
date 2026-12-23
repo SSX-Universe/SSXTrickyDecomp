@@ -629,13 +629,9 @@ int cFE3DThing::unknownSlot14()
 
 INCLUDE_ASM("ui/uidef", func_002ACA88__10cFE3DThingRC8t3Vector);
 #ifdef SKIP_ASM
-// 98.5%, see doc/problematic_functions.md
-t3Vector& cFE3DThing::func_002ACA88(const t3Vector& value)
+void cFE3DThing::func_002ACA88(const t3Vector& value)
 {
-    Unknown90.Vector.X = value.Vector.X;
-    Unknown90.Vector.Y = value.Vector.Y;
-    Unknown90.Vector.Z = value.Vector.Z;
-    return Unknown90;
+    Unknown90 = value;
 }
 #endif
 

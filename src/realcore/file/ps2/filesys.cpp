@@ -8,7 +8,6 @@
 #include "realthread.h"
 #include "string.h"
 
-int func_002FD260(const char* text);                         // strlen
 int func_002FD478(const char* a, const char* b, int length); // strncmp
 #endif
 

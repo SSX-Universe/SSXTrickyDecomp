@@ -806,7 +806,6 @@ INCLUDE_RODATA("fe/fe3dstates_title", D_003B2858);
 INCLUDE_ASM("fe/fe3dstates_title", func_00297178__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
 // Builds the jukebox: two columns of tracks, and the title and artist of the one that plays.
-// 99.9%, see doc/problematic_functions.md
 void cFE3DStateDVDContent::func_00297178()
 {
     tVec4F colour0(1.0f, 0.0f, 0.0f, 0.0f);
@@ -877,9 +876,12 @@ void cFE3DStateDVDContent::func_00297178()
     columns->unknownSlot39();
     Unknown70 = columns;
     func_002763F0(columns);
-    float y = 115.0f;
-    float x = 250.0f;
-    float scale = 0.9f;
+    float y;
+    float x;
+    float scale;
+    x = 250.0f;
+    y = 115.0f;
+    scale = 0.9f;
     UnknownA0 = new ("f3DVDcurPlayTitle", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown60);
     UnknownA4 = new ("f3DVDcurPlayArtist", 0) cFE3DWTextEntry(this, 0, D_00337C58->Unknown60);
     static_cast<cFE3DWSingleLineText*>(UnknownA0->Unknown110)->func_002B15E8(0xDD1);

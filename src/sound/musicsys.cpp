@@ -23,7 +23,6 @@ extern void (*D_00343144)(); // called at shutdown
 extern float D_00343058; // the music volume scale
 extern cMusicSys* D_00343150;
 
-int func_002FD260(const char* text); // strlen
 
 INCLUDE_ASM("sound/musicsys", func_00222F88__FPce);
 #ifdef SKIP_ASM

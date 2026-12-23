@@ -973,54 +973,50 @@ static inline t3vect normalized(const t3vect& v)
     return v;
 }
 
-// 81%, see doc/problematic_functions.md
+// 99.99%, see doc/problematic_functions.md
 // Updates the rider's lighting and effects, and runs the two particle systems at his feet.
 void cBoarderRender::update()
 {
     func_00135EB8();
-    cUnknown205018* part = this->Unknown79C.Unknown3CF8[0];
-    t4Matrix* bones = 0;
-    if (part) {
-        bones = part->Unknown04;
-    }
+    t4Matrix* bones = Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
     Unknown004 = 0;
     if (Unknown13C) {
         if (!Unknown3EC) {
             tParticleSettings settings;
+            Unknown3EC = 1;
             settings.LastPosition = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
             settings.Velocity = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+            settings.Damp = 0.9903558f;
             settings.Count = 0.4455377f;
             settings.CountR = 0.0f;
             settings.CountRest = 0.0f;
-            settings.Life = 60;
-            settings.LifeR = 0;
             settings.StartColour = t4Vector(1.0f, 1.3134012f, 1.2891573f, 1.0417476f);
             settings.StartColourR = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
             settings.EndColour = t4Vector(0.0f, 0.0f, 0.0f, 1.2399222f);
-            Unknown3EC = 1;
             settings.EndColourR = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+            settings.Force = t4Vector(0.0f, 0.0f, -52.315754f, 60.0f) / 60.0f;
+            settings.Life = 60;
+            settings.LifeR = 0;
             settings.StartSize = 22.386444f;
             settings.StartSizeR = 0.0f;
             settings.EndSize = 2.5005205f;
             settings.EndSizeR = 0.0f;
-            settings.Damp = 0.9903558f;
-            settings.Force = t4Vector(0.0f, 0.0f, -52.315754f, 60.0f) / 60.0f;
             settings.TextureId = D_00337C58->Unknown30->Textures[20];
 
             t3Vector toe0;
             t3Vector foot0;
-            foot0 = getRow(bones[12], 3);
-            toe0 = getRow(bones[11], 3);
             t3Vector direction0;
+            foot0 = asVector3(bones[12].getOffset());
+            toe0 = asVector3(bones[11].getOffset());
             direction0 = normalized(foot0 - toe0);
             settings.Position = t4Vector(foot0 + func_00102F80(direction0, 3.0679526f), 1.0f);
             Unknown3F0[0] = D_00337C58->Unknown730->ParticleMan->func_001D9060(&settings);
 
             t3Vector toe1;
             t3Vector foot1;
-            foot1 = getRow(bones[8], 3);
-            toe1 = getRow(bones[7], 3);
             t3Vector direction1;
+            foot1 = asVector3(bones[8].getOffset());
+            toe1 = asVector3(bones[7].getOffset());
             direction1 = normalized(foot1 - toe1);
             settings.Position = t4Vector(foot1 + func_00102F80(direction1, 3.0679526f), 1.0f);
             Unknown3F0[1] = D_00337C58->Unknown730->ParticleMan->func_001D9060(&settings);
@@ -1043,18 +1039,18 @@ void cBoarderRender::update()
             }
             t4Vector back0;
             t4Vector front0;
-            front0 = getRow(bones[12], 3);
-            back0 = getRow(bones[11], 3);
             t4Vector heading0;
+            front0 = bones[12].getOffset();
+            back0 = bones[11].getOffset();
             heading0 = !(front0 - back0);
             D_00337C58->Unknown730->ParticleMan->func_001D9208(
                 Unknown3F0[0], front0 + 3.0679526f * heading0, Unknown150 * (1.0f / 60.0f));
 
             t4Vector back1;
             t4Vector front1;
-            front1 = getRow(bones[8], 3);
-            back1 = getRow(bones[7], 3);
             t4Vector heading1;
+            front1 = bones[8].getOffset();
+            back1 = bones[7].getOffset();
             heading1 = !(front1 - back1);
             D_00337C58->Unknown730->ParticleMan->func_001D9208(
                 Unknown3F0[1], front1 + 3.0679526f * heading1, Unknown150 * (1.0f / 60.0f));
@@ -1175,7 +1171,6 @@ void cBoarderRender::func_00136370()
 
 INCLUDE_ASM("ai/boarderrender", func_001364D0__15cBoarderHandler);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
 // Draws the rider and what goes with him: the trails, the displays above him and his shadow.
 void cBoarderHandler::func_001364D0()
 {
@@ -1211,14 +1206,14 @@ void cBoarderHandler::func_001364D0()
     }
     t4Vector min;
     t4Vector max;
-    min.Vector.X = position.Vector.X - radius;
-    min.Vector.Y = position.Vector.Y - radius;
-    min.Vector.Z = position.Vector.Z + -50.0f;
-    min.Vector.W = 1.0f;
-    max.Vector.X = position.Vector.X + radius;
-    max.Vector.Y = position.Vector.Y + radius;
-    max.Vector.Z = position.Vector.Z + 150.0f;
-    max.Vector.W = 1.0f;
+    min.x() = position.x() - radius;
+    min.y() = position.y() - radius;
+    min.z() = position.z() + -50.0f;
+    min.w() = 1.0f;
+    max.x() = position.x() + radius;
+    max.y() = position.y() + radius;
+    max.z() = position.z() + 150.0f;
+    max.w() = 1.0f;
     if (graphics->func_001E1B10(min, max) == 1) {
         return;
     }
@@ -1254,8 +1249,7 @@ void cBoarderHandler::func_001364D0()
     if (D_00337C58->Unknown730) {
         if (!Unknown004) {
             Unknown004 = 1;
-            cBoarder* rider = this;
-            t4Matrix* bones = rider->Unknown79C.Unknown3CF8[0] ? rider->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
+            t4Matrix* bones = Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
             t3Vector middle;
             t3Vector light;
             {
@@ -1267,15 +1261,15 @@ void cBoarderHandler::func_001364D0()
             light.Vector.X = 0.0f;
             light.Vector.Y = 0.0f;
             light.Vector.Z = -1.0f;
-            Unknown008->CalculateShadowProjection(middle, reinterpret_cast<const t3Vector&>(rider->Unknown1A0), light,
-                                                  rider->Unknown4AE0, rider->Unknown5760.Rows);
-            unsigned char previous = graphics->func_001E9448();
+            Unknown008->CalculateShadowProjection(middle, reinterpret_cast<const t3Vector&>(Unknown1A0), light,
+                                                  Unknown4AE0, Unknown5760.Rows);
+            int previous = graphics->func_001E9448();
             graphics->func_001E9458(1);
             graphics->func_001E9478(2, 0, 0.08f);
             graphics->func_001E94E8(1);
             graphics->func_001E9418(0);
-            graphics->LockFrameToTexture(Unknown008->mLockTexture);
-            graphics->ShadowClearLockTexture(Unknown008->mLockTexture, tARGB(0.0f, 0.0f, 0.0f, 0.0f));
+            graphics->LockFrameToTexture(Unknown008->GetShadowLockTID());
+            graphics->ShadowClearLockTexture(Unknown008->GetShadowLockTID(), tARGB(0.0f, 0.0f, 0.0f, 0.0f));
             float height = 0.0f;
             if (Unknown424 == 2) {
                 height = Unknown1BC >= 0.0f ? 0.0f : Unknown1BC < -5.0f ? -5.0f : Unknown1BC;
