@@ -30,6 +30,14 @@ inline t4Vector operator*(const t4Vector& v, const t4Matrix& m)
                         v.Vector.Z * m.Rows[3].Vector.Z + v.Vector.W * m.Rows[3].Vector.W);
 }
 
+// The matrix's third row (a member of t4Matrix in SSX 3).
+static inline t4Vector getZAxis(const t4Matrix& matrix)
+{
+    t4Vector axis;
+    axis.Quad = matrix.Rows[2].Quad;
+    return axis;
+}
+
 // Descriptive name: func_00122E48 in line.
 static inline int getUnknown41C(const cBoarder* boarder) { return boarder->Unknown41C; }
 
@@ -658,17 +666,16 @@ void cAIUnknown3E4::func_00133890()
 
 INCLUDE_ASM("ai/boarderrender", func_00133940__13cAIUnknown3E4P8cBoarder);
 #ifdef SKIP_ASM
-// 98.9%, see doc/problematic_functions.md
 // Puts the indicator above the rider's head and pulses its two middle rows.
 void cAIUnknown3E4::func_00133940(cBoarder* boarder)
 {
     t4Matrix* bones = boarder->Unknown79C.Unknown3CF8[0] ? boarder->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
     Unknown010 = getRow(bones[4], 3) + t4Vector(0.0f, 0.0f, -Unknown244, 0.0f);
     Unknown000 = Unknown010 + t4Vector(0.0f, 0.0f, -Unknown248, 0.0f);
-    float top = 0.0f;
     Unknown020 = Unknown010 + t4Vector(0.0f, 0.0f, Unknown240 * 0.5f, 0.0f);
     Unknown030 = Unknown010 + t4Vector(0.0f, 0.0f, Unknown240, 0.0f);
 
+    float top = 0.0f;
     float bottom = (Unknown240 + Unknown248) / Unknown250;
     float lower = bottom - Unknown248 / Unknown250;
     float upper = lower - Unknown240 * 0.5f / Unknown250;
@@ -702,27 +709,14 @@ void cAIUnknown3E4::func_00133940(cBoarder* boarder)
         }
     }
 
-    tBoarderValue* alpha = &Unknown254;
     if (Unknown254.X <= 20.0f) {
-        alpha->Z = 40.0f;
-        alpha->Y = 45.192516f;
+        Unknown254.RateSlide(40.0f, 45.192516f);
     } else if (Unknown254.X >= 40.0f) {
-        alpha->Z = 20.0f;
-        alpha->Y = 45.192516f;
+        Unknown254.RateSlide(20.0f, 45.192516f);
     }
-    float step = alpha->Y * 0.016666668f;
-    float next;
-    if (Unknown254.X > alpha->Z + step) {
-        next = Unknown254.X - step;
-    } else if (Unknown254.X < alpha->Z - step) {
-        next = Unknown254.X + step;
-    } else {
-        next = alpha->Z;
-    }
-    alpha->X = next;
-    int amount = static_cast<int>(Unknown254.X);
+    Unknown254.update();
     for (int i = 2; i < 6; i++) {
-        Unknown0C0[i].A = amount;
+        Unknown0C0[i].A = static_cast<int>(Unknown254.X);
     }
     Unknown0C0[0].A = 0;
     Unknown0C0[1].A = 0;
@@ -809,9 +803,9 @@ INCLUDE_ASM("ai/boarderrender", func_001343D0__13cAIUnknown3E8P8cBoarder);
 // Works out what the display above another rider shows: how much he has against each player.
 void cAIUnknown3E8::func_001343D0(cBoarder* boarder)
 {
+    int mode = D_0032B390.getRoster()->getMode();
     Unknown050[0].IsShown = 0;
     Unknown050[1].IsShown = 0;
-    int mode = D_0032B390.Roster.Unknown320;
     if (mode != 4 && mode != 2) {
         return;
     }
@@ -900,7 +894,6 @@ void cAIUnknown3E8::func_001343D0(cBoarder* boarder)
 
 INCLUDE_ASM("ai/boarderrender", func_00134830__13cAIUnknown3E8);
 #ifdef SKIP_ASM
-// 95.2%, see doc/problematic_functions.md
 // Draws the display above the rider for the player whose view this is.
 void cAIUnknown3E8::func_00134830()
 {
@@ -928,11 +921,11 @@ void cAIUnknown3E8::func_00134830()
         if (!Unknown050[i].Unknown6C) {
             float level = Unknown050[i].Unknown00;
             if (level < 1.0f) {
-                colour = blend(Unknown000, Unknown010, level);
+                colour = Unknown000 + level * (Unknown010 - Unknown000);
             } else if (level < 2.0f) {
-                colour = blend(Unknown010, Unknown020, level - 1.0f);
+                colour = Unknown010 + (level - 1.0f) * (Unknown020 - Unknown010);
             } else {
-                colour = blend(Unknown020, Unknown030, level - 2.0f);
+                colour = Unknown020 + (level - 2.0f) * (Unknown030 - Unknown020);
             }
             colour.Vector.X = fade * 0.77786f;
         } else {
@@ -941,11 +934,11 @@ void cAIUnknown3E8::func_00134830()
             t4Vector to;
             float level = Unknown050[i].Unknown00;
             if (level < 1.0f) {
-                to = blend(Unknown000, Unknown010, level);
+                to = Unknown000 + level * (Unknown010 - Unknown000);
             } else if (level < 2.0f) {
-                to = blend(Unknown010, Unknown020, level - 1.0f);
+                to = Unknown010 + (level - 1.0f) * (Unknown020 - Unknown010);
             } else {
-                to = blend(Unknown020, Unknown030, level - 2.0f);
+                to = Unknown020 + (level - 2.0f) * (Unknown030 - Unknown020);
             }
             colour = blend(from, to, fade);
             scale.Vector.Y = scale.Vector.X = fade * (1.3f - 1.0f) + 1.0f;
@@ -953,19 +946,20 @@ void cAIUnknown3E8::func_00134830()
         }
     } else if (Unknown050[i].Unknown50) {
         getAttackColour(Unknown050[i].Unknown70, colour);
+        float part;
         float time = Unknown050[i].Unknown54;
         if (time < 1.0f / 3.0f) {
-            time = time * 3.0f;
-            scale.Vector.X = time * (0.2f - 0.2f) + 0.2f;
-            scale.Vector.Y = time * (1.401849f - 0.3f) + 0.3f;
+            part = time * 3.0f;
+            scale.Vector.X = part * (0.2f - 0.2f) + 0.2f;
+            scale.Vector.Y = part * (1.401849f - 0.3f) + 0.3f;
         } else if (time < 2.0f / 3.0f) {
-            time = (time - 1.0f / 3.0f) * 3.0f;
-            scale.Vector.X = time * (1.5982834f - 0.2f) + 0.2f;
-            scale.Vector.Y = time * (0.4342727f - 1.401849f) + 1.401849f;
+            part = (time - 1.0f / 3.0f) * 3.0f;
+            scale.Vector.X = part * (1.5982834f - 0.2f) + 0.2f;
+            scale.Vector.Y = part * (0.4342727f - 1.401849f) + 1.401849f;
         } else {
-            time = (time - 2.0f / 3.0f) * 3.0f;
-            scale.Vector.X = time * (1.0f - 1.5982834f) + 1.5982834f;
-            scale.Vector.Y = time * (1.0f - 0.4342727f) + 0.4342727f;
+            part = (time - 2.0f / 3.0f) * 3.0f;
+            scale.Vector.X = part * (1.0f - 1.5982834f) + 1.5982834f;
+            scale.Vector.Y = part * (1.0f - 0.4342727f) + 0.4342727f;
         }
         Unknown050[i].Unknown68 = 0.0f;
     } else {
@@ -973,29 +967,24 @@ void cAIUnknown3E8::func_00134830()
         scale.Vector.Y = scale.Vector.X = Unknown050[i].Unknown68 * (1.3408505f - 1.0f) + 1.0f;
         colour.Vector.X += Unknown050[i].Unknown68 * (0.77786f - colour.Vector.X);
     }
-    tAIUnknown3E8Entry& entry = Unknown050[i];
-    entry.Colour.A = colour.Vector.X;
-    entry.Colour.R = colour.Vector.Y;
-    entry.Colour.G = colour.Vector.Z;
-    entry.Colour.B = colour.Vector.W;
+    Unknown050[i].Colour.A = colour.Vector.X;
+    Unknown050[i].Colour.R = colour.Vector.Y;
+    Unknown050[i].Colour.G = colour.Vector.Z;
+    Unknown050[i].Colour.B = colour.Vector.W;
 
     graphics->func_001E9698();
     graphics->func_001E9478(0, 2, 0.01f);
     graphics->func_001E93E8(2, 0);
     graphics->SetTexture(D_00337C58->Unknown30->Textures[37], 0);
-    float size;
     if (position.Vector.Z <= 500.0f) {
-        size = position.Vector.Z / 500.0f;
-        size *= 33.20431f;
+        Unknown050[i].Size.Vector.Y = Unknown050[i].Size.Vector.X = position.Vector.Z / 500.0f * 33.20431f;
     } else if (position.Vector.Z >= 3000.0f) {
-        size = position.Vector.Z / 3000.0f;
-        size *= 33.20431f;
+        Unknown050[i].Size.Vector.Y = Unknown050[i].Size.Vector.X = position.Vector.Z / 3000.0f * 33.20431f;
     } else {
-        size = 33.20431f;
+        Unknown050[i].Size.Vector.Y = Unknown050[i].Size.Vector.X = 33.20431f;
     }
-    entry.Size.Vector.X = entry.Size.Vector.Y = size;
-    Unknown050[i].Size.Vector.X *= scale.Vector.X;
-    Unknown050[i].Size.Vector.Y *= scale.Vector.Y;
+    Unknown050[i].Size[0] *= scale[0];
+    Unknown050[i].Size[1] *= scale[1];
     if (position.Vector.Z > 2777.4009f) {
         Unknown050[i].Colour.A *= 1.0f - (position.Vector.Z - 2777.4009f) / (3700.0784f - 2777.4009f);
     }
@@ -1325,17 +1314,7 @@ void cBoarderHandler::func_001364D0()
 
 INCLUDE_ASM("ai/boarderrender", func_00136C48__14cBoarderRenderP20tBoarderRenderMatrix);
 #ifdef SKIP_ASM
-// Descriptive name: the point 15 units past a bone, on the line from the bone before it. Retail has it in line twice in
-// function 0x136C48.
-static inline void extend(t4Vector& tip, const t4Matrix& a, const t4Matrix& b)
-{
-    t4Vector end = getRow(a, 3);
-    t4Vector start = getRow(b, 3);
-    t4Vector direction = !(end - start);
-    tip = t4Vector(reinterpret_cast<const t3Vector&>(static_cast<const t4Vector&>(end + 15.000990f * direction)), 1.0f);
-}
-
-// 88.9%, see doc/problematic_functions.md
+// Two points 15 units past bones 8 and 12, on the line from the bone before, and bones 6 and 10.
 void cBoarderRender::func_00136C48(tBoarderRenderMatrix* out)
 {
     t4Matrix* bones = Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
@@ -1430,9 +1409,21 @@ void cBoarderHandler::func_00137020()
 
 INCLUDE_ASM("ai/boarderrender", __tf14cBoarderRender);
 
-INCLUDE_ASM("ai/boarderrender", func_00137098);
+INCLUDE_ASM("ai/boarderrender", func_00137098__Fv);
+#ifdef SKIP_ASM
+int func_00137098()
+{
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("ai/boarderrender", func_001370A0);
+INCLUDE_ASM("ai/boarderrender", func_001370A0__Fv);
+#ifdef SKIP_ASM
+int func_001370A0()
+{
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_001370A8__Fv);
 #ifdef SKIP_ASM
