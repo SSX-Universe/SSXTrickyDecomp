@@ -8339,3 +8339,5 @@ _GLOBAL_$I$__11CamDirectorPCc = 0x0016E6F0; //type:func
 _GLOBAL_$I$func_0016E8F0__8tCamDataff = 0x001703C0; //type:func
 _GLOBAL_$I$func_001722E8__8tCamLookP8tCamShotP10tCamTargetiPfiif = 0x001730E0; //type:func
 _GLOBAL_$I$func_002008F8__FP17cObjUnknown346488 = 0x00201018; //type:func
+_GLOBAL_$I$isPauseAI__C7cReplay = 0x001955E8; //type:func
+_GLOBAL_$I$__14cUnknown195FF0 = 0x001965E8; //type:func
