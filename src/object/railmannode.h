@@ -342,6 +342,10 @@ struct tquat {
     }
     // Turns it by an angle about a unit axis (PSP name).
     inline void rotate(const t4Vector& axis, float angle);
+    // The same turn applied on the left (PSP name).
+    inline void prerotate(const t4Vector& axis, float angle);
+    void rotateto(const t4Vector& from, const t4Vector& to); // 0x00250728 (PSP name)
+    void prerotateto(const t4Vector& from, const t4Vector& to); // 0x002508B8 (PSP name)
     // A vector rotated by it (PSP name).
     t3Vector xform(const t3Vector& v) const
     {
@@ -429,6 +433,13 @@ inline void tquat::rotate(const t4Vector& axis, float angle)
     func_00250C10(angle * 0.5f, &sine, &cosine);
     tquat rotation(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z);
     *this = func_00102E80(*this, rotation);
+}
+inline void tquat::prerotate(const t4Vector& axis, float angle)
+{
+    float sine;
+    float cosine;
+    func_00250C10(angle * 0.5f, &sine, &cosine);
+    *this = func_00102E80(tquat(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z), *this);
 }
 
 // A position and a rotation (SSX 3 name).
