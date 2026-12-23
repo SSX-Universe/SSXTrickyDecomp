@@ -171,9 +171,14 @@ public:
 class cFE3DWEntry : public cFE3DWidget {
 public:
     virtual ~cFE3DWEntry();
+    virtual void unknownSlot11();
     virtual void unknownSlot12();
     virtual int unknownSlot22();
+    virtual void unknownSlot37(t4Vector* out);
 
+    // Set up an entry with an icon and a line of text: the icon on the left (AE098) or on the right (AE230).
+    void func_002AE098(int icon, int text);
+    void func_002AE230(int icon, int text);
     int func_002B3158();
     int func_002B3168();
     int func_002B3178();
