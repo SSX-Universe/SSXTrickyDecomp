@@ -1757,7 +1757,7 @@ void cMenu::renderUpArrow(const tRect& rect)
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
-    D_00337FE8.func_00181A48(kItemTextColour);
+    D_00337FE8.setColour(kItemTextColour);
     D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + rect.H - 4.0f, rect.X + rect.W * 0.5f, rect.Y + 4.0f);
     D_00337FE8.drawLine(rect.X + rect.W * 0.5f, rect.Y + 4.0f, rect.X + rect.W - 4.0f, rect.Y + rect.H - 4.0f);
     D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + rect.H - 5.0f, rect.X + rect.W * 0.5f, rect.Y + 3.0f);
@@ -1773,7 +1773,7 @@ void cMenu::renderDownArrow(const tRect& rect)
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
-    D_00337FE8.func_00181A48(kItemTextColour);
+    D_00337FE8.setColour(kItemTextColour);
     D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + 4.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f);
     D_00337FE8.drawLine(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f, rect.X + rect.W - 4.0f, rect.Y + 4.0f);
     D_00337FE8.drawLine(rect.X + 4.0f, rect.Y + 5.0f, rect.X + rect.W * 0.5f, rect.Y + rect.H - 3.0f);
@@ -1817,7 +1817,7 @@ void cMenuItem::textRender(tRect rect, const char* caption, const char* value, c
                            tRGB textColour)
 {
     drawBox(rect, boxColour, 1);
-    D_00337FE8.func_00181A48(textColour);
+    D_00337FE8.setColour(textColour);
     if (caption) {
         Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, caption, 1.0f);
     }
@@ -1871,7 +1871,7 @@ void cStringMenuItem::render(tRect rect)
 
     drawBox(rect, focused ? kFocusItemBoxColour : kItemBoxColour, 1);
     tRGB textColour = focused ? kFocusItemTextColour : kItemTextColour;
-    D_00337FE8.func_00181A48(textColour);
+    D_00337FE8.setColour(textColour);
     Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, Caption, 1.0f);
     int width = TEXT_WIDTH(Text);
     Menu->MenuSys->Font->text(rect.X + (rect.W - width) - 10, rect.Y + 1, Text, 1.0f);
@@ -1917,7 +1917,7 @@ void cColorMenuItem::render(tRect rect)
     int barX = rect.X + rect.W - 0xC0;
     int valueX = barX - 0x14;
     tRGB textColour = this == Menu->getFocusItem() ? kFocusItemTextColour : kItemTextColour;
-    D_00337FE8.func_00181A48(textColour);
+    D_00337FE8.setColour(textColour);
     Menu->MenuSys->Font->text(rect.X + 10, rect.Y + 1, D_0038A088[Adjust], 1.0f);
     char text[16];
     sprintf(text, "%d", static_cast<int>((*Color)[Adjust] * 255.99f));
@@ -1960,7 +1960,7 @@ void cRGBTitleMenuItem::render(tRect rect)
 {
     textRender(rect, Caption, 0, 0);
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
-    D_00337FE8.func_00181A48(*Color);
+    D_00337FE8.setColour(*Color);
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(0);
     D_00337FE8.func_0018DF38(tRect(rect.X + rect.W - 0x21, rect.Y + 4, 0x17, 0x17));
