@@ -24,21 +24,24 @@ public:
 
 class cPlayer : public cBoarderHandler, public cPlayerState {
 public:
+    cPlayer(int bucket);
     virtual ~cPlayer();
+    // These override the rider's virtuals of the same address (cPlayer's vtable of the rider is at 0x36F168).
     virtual void update();
+    virtual void func_00122E50();
+    virtual void func_0011A798(int arg, const t4Vector& a, const t4Vector& b);
+    virtual void func_0011A7A0(float amount);
+    virtual void func_00122D90(int value);
+    virtual void func_00122D88(float value);
+    virtual void func_00122D80(float value);
+    virtual void func_00122D70();
+    virtual void func_00122D68();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);
     // Whether an event of the type lies on the AI path up to this far ahead of the rider.
     bool func_00153220(int type, float distance);
-    void func_0011A798(int arg, const t4Vector& a, const t4Vector& b);
-    void func_0011A7A0(float amount);
     cUnknown193A78* func_00153538(int index);
     bool func_00153558(int index);
-    void func_00153590();
-    void func_001535B0();
-    void func_001535D0(float value);
-    void func_00153608(float value);
-    void func_00153640(int value);
     cLessonRiderLink* func_00153660();
 
     /* 0x870 */ cLessonRiderLink* Unknown870;
@@ -50,11 +53,24 @@ public:
 #include "ui/overlaydefaults.h"
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00150E38);
+INCLUDE_ASM("_Unknown/tu_00150E38", __7cPlayerii);
+#ifdef SKIP_ASM
+// 86.3%, see doc/problematic_functions.md
+cPlayer::cPlayer(int bucket) : cBoarderHandler(bucket)
+{
+    ReplayCache = 0;
+    Unknown87C = 0;
+    if (D_00337C58->Unknown730->Unknown40) {
+        ReplayCache = D_00337C58->Unknown730->Unknown40->addCache();
+        Unknown87C = D_00337C58->Unknown730->Unknown40->func_00191A18(D_00337C58->Unknown730->Unknown1C->Unknown7C);
+    }
+    Unknown41C = 1;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00150E38", _$_7cPlayer);
 #ifdef SKIP_ASM
-// 70.8%, see doc/problematic_functions.md
+// 82.8%, see doc/problematic_functions.md
 cPlayer::~cPlayer()
 {
     if (ReplayCache) {
@@ -67,7 +83,7 @@ cPlayer::~cPlayer()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00151250);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_00122E50__7cPlayer);
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00152770);
 
@@ -172,9 +188,9 @@ bool cPlayer::func_00153558(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153590__7cPlayer);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_00122D68__7cPlayer);
 #ifdef SKIP_ASM
-void cPlayer::func_00153590()
+void cPlayer::func_00122D68()
 {
     if (Unknown87C) {
         Unknown87C->func_001932E8();
@@ -182,9 +198,9 @@ void cPlayer::func_00153590()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001535B0__7cPlayer);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_00122D70__7cPlayer);
 #ifdef SKIP_ASM
-void cPlayer::func_001535B0()
+void cPlayer::func_00122D70()
 {
     if (Unknown87C) {
         Unknown87C->func_00193448();
@@ -192,9 +208,9 @@ void cPlayer::func_001535B0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_001535D0__7cPlayerf);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_00122D80__7cPlayerf);
 #ifdef SKIP_ASM
-void cPlayer::func_001535D0(float value)
+void cPlayer::func_00122D80(float value)
 {
     if (Unknown87C) {
         cUnknown193A78* slot = Unknown87C->Unknown04;
@@ -205,9 +221,9 @@ void cPlayer::func_001535D0(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153608__7cPlayerf);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_00122D88__7cPlayerf);
 #ifdef SKIP_ASM
-void cPlayer::func_00153608(float value)
+void cPlayer::func_00122D88(float value)
 {
     if (Unknown87C) {
         cUnknown193A78* slot = Unknown87C->Unknown04;
@@ -218,9 +234,9 @@ void cPlayer::func_00153608(float value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00150E38", func_00153640__7cPlayeri);
+INCLUDE_ASM("_Unknown/tu_00150E38", func_00122D90__7cPlayeri);
 #ifdef SKIP_ASM
-void cPlayer::func_00153640(int value)
+void cPlayer::func_00122D90(int value)
 {
     if (Unknown87C) {
         Unknown87C->func_00193370(value);
