@@ -28,11 +28,9 @@ int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeM
 
 INCLUDE_ASM("path/pathsys", getPathPos__C5cPathfPb);
 #ifdef SKIP_ASM
-// 5.8%, see doc/problematic_functions.md
-// The position at a distance along the path; *onPath tells whether the path is that long.
 t4Vector cPath::getPathPos(float distance, bool* onPath) const
 {
-    t4Vector pos(Start.Vector.X, Start.Vector.Y, Start.Vector.Z, 1.0f);
+    t4Vector pos(Start, 1.0f);
     if (onPath) {
         *onPath = true;
     }
@@ -44,14 +42,12 @@ t4Vector cPath::getPathPos(float distance, bool* onPath) const
             }
             return pos;
         }
-        if (distance < node->Len) {
-            return t4Vector(pos.Vector.X + node->Dir.Vector.X * distance, pos.Vector.Y + node->Dir.Vector.Y * distance,
-                            pos.Vector.Z + node->Dir.Vector.Z * distance, pos.Vector.W);
+        float len = node->Len;
+        if (distance < len) {
+            return pos + distance * t4Vector(node->Dir, 0.0f);
         }
-        pos.Vector.X += node->Dir.Vector.X * node->Len;
-        pos.Vector.Y += node->Dir.Vector.Y * node->Len;
-        pos.Vector.Z += node->Dir.Vector.Z * node->Len;
-        distance -= node->Len;
+        distance -= len;
+        pos += len * t4Vector(node->Dir, 0.0f);
     }
 }
 #endif
