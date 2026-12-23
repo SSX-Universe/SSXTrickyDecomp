@@ -407,13 +407,10 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `unknownSlot8__11cFE3DWidget` | `_Unknown/tu_002AD250` | 78.8% | retail tests Unknown30 once and assigns from/to in both arms; its frame is 0xA0 | clamp in a helper or in place |
 | `func_002AE098__11cFE3DWEntryii` | `fe/fe3dwidgets` | 98.0% | not narrowed down | - |
 | `func_002AE230__11cFE3DWEntryii` | `fe/fe3dwidgets` | 98.0% | not narrowed down | - |
-| `unknownSlot11__16cFE3DProgressBar` | `fe/fe3dwidgets` | 95.4% | div.s in delay slot (three); retail also shares the tail of the case 2 call with 0 and 1 | 12 orders of position and size |
+| `unknownSlot11__16cFE3DProgressBar` | `fe/fe3dwidgets` | 95.5% | div.s in delay slot (three); retail also shares the tail of the case 2 call with 0 and 1 | 12 orders of position and size |
 | `unknownSlot36__11cFE3DWEntryP8t3VectorT1` | `fe/fe3dwidgets` | 98.9% | float register choice only | 16 forms (min and max helpers, order of the starting corners) |
 | `unknownSlot28__15cFE3DWNameEntryPCi` | `fe/fe3dwidgets` | 97.3% | s0/s1 swapped; v1/a0 in the up and down branches | 7 forms (local or member for the new selection) |
-| `unknownSlot11__18cFE3DScrollingText` | `fe/fe3dwidgets` | 98.2% | order of two float loads; the text argument is set one instruction early | - |
-| `unknownSlot37__11cFE3DWEntryP8t4Vector` | `fe/fe3dwidgets` | 91.7% | the saves in the prologue, and which local is loaded back | - |
-| `unknownSlot39__11cFE3DWEntry` | `fe/fe3dwidgets` | 96.3% | retail builds the second size in a temporary of its own (the frame is 0x10 larger) and doesn't keep an address in $s1 | - |
-| `unknownSlot11__15cFE3DWNameEntry` | `fe/fe3dwidgets` | 98.0% | the text argument of `func_0019D770` is set before the scale | - |
+| `unknownSlot11__18cFE3DScrollingText` | `fe/fe3dwidgets` | 99.1% | order of two float loads; the text argument is set one instruction early | - |
 | `unknownSlot44__10cFE3DWList` | `_Unknown/tu_002B51D8` | 99.5% | order of the 0x148 and 0x70 stores; v0/v1 swapped | - |
 | `func_002B5668__10cFE3DWListP11cFE3DWidgetT1i` | `_Unknown/tu_002B51D8` | 98.3% | retail has `xori v0,v0,1; bnez`, ours tests directly | - |
 | `func_002B5958__10cFE3DWList` | `_Unknown/tu_002B51D8` | 95.8% | register use and instruction order; not narrowed down | - |
