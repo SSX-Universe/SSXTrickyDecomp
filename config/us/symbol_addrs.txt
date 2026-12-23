@@ -6724,6 +6724,7 @@ func_00181A48__14cUnknown337FE8RC4tRGB = 0x00181A48; //type:func
 _vt$16cVideoLoadModule = 0x00386900;
 _vt$12cVideoModule = 0x00388570;
 __tf12cVideoPlayer = 0x002BAB80; // type:func
+func_002BABC0__FPv = 0x002BABC0; //type:func
 iSPCH_InitInGame = 0x002BADC0; //type:func
 SPCH_GetSampleDataRate = 0x002BAE08; //type:func
 SPCH_InitRuleCallbacks = 0x002BAE88; //type:func
