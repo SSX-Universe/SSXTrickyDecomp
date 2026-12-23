@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "render/font.h"
+#include "_Unknown/tu_0017CC48.h"
 #include "bx/appman.h"
 #include "gamesock_libc.h"
 #include "math/eamath.h"
@@ -13,7 +14,6 @@
 #include <string.h>
 #include "ui/overlaycolours.h"
 
-int func_0017CC48(const unsigned short* text); // the length of a 16-bit string
 unsigned short* func_0017CD30(unsigned short* out, const unsigned short* text, int count); // copies count characters
 void func_0017CDB8(char* out, const unsigned short* text, int count); // the same, narrowing them
 

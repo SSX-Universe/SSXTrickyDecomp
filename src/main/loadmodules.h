@@ -8,6 +8,7 @@
 #include "bx/asyncbigfile.h"
 #include "bx/appman.h"
 #include "shape.h"
+#include "_Unknown/tu_0017CC48.h"
 #include "_Unknown/tu_00196128.h"
 #include "_Unknown/tu_001F8C98.h"
 
@@ -118,7 +119,6 @@ struct tLoadPicture {
     }
 };
 
-int func_0017CC48(const unsigned short* text); // the length of a text
 void func_002459B0(int mode, char* file);  // the picture of a game mode
 void func_00245A48(int track, char* file); // the picture of a track
 void func_00245B68(int rider, char* file); // the picture of a rider

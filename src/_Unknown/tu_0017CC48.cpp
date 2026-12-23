@@ -1,6 +1,7 @@
 // Descriptive file name: SSX 3's util/bxustr, whose functions these are, in the same order (its C++ overloads of strlen,
 // strcpy, strncpy, strcat and sprintf for 16-bit strings, and strtolower).
 #include "common.h"
+#include "_Unknown/tu_0017CC48.h"
 #include <stdarg.h>
 #include "string.h"
 #include "ustr.h"
