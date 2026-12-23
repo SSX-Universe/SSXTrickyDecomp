@@ -1,7 +1,7 @@
 #include "common.h"
+#include "sndmix.h"
 
 #ifdef SKIP_ASM
-#include "sndmix.h"
 #include "snd_internal.h"
 #endif
 
