@@ -217,7 +217,7 @@ public:
                            float amount, float* first, float* last);
     tCamShot func_001708E8(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
                            float amount);
-    tCamShot func_00170CA8(tCamTarget* targets, int* ended);
+    tCamShot func_00170CA8(tCamTarget* targets, bool* ended);
 
     /* 0x04 */ int Unknown04;      // the camera it is at
     /* 0x08 */ float Unknown08;    // how far it is to the next one, 0 to 1
