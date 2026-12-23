@@ -963,6 +963,9 @@ INCLUDE_ASM("ai/boarderrender", update__14cBoarderRender);
 #ifdef SKIP_ASM
 t3Vector func_00102F80(const t3Vector& v, float scale);
 
+// `scale * vector` in line over `vector * scale` (0x00102F80), as math/vector.h has it for t4Vector.
+static inline t3Vector operator*(float scale, const t3Vector& v) { return func_00102F80(v, scale); }
+
 // Descriptive name: the vector scaled to unit length, or itself when it has none.
 static inline t3vect normalized(const t3vect& v)
 {
@@ -973,7 +976,6 @@ static inline t3vect normalized(const t3vect& v)
     return v;
 }
 
-// 99.99%, see doc/problematic_functions.md
 // Updates the rider's lighting and effects, and runs the two particle systems at his feet.
 void cBoarderRender::update()
 {
@@ -1009,7 +1011,7 @@ void cBoarderRender::update()
             foot0 = asVector3(bones[12].getOffset());
             toe0 = asVector3(bones[11].getOffset());
             direction0 = normalized(foot0 - toe0);
-            settings.Position = t4Vector(foot0 + func_00102F80(direction0, 3.0679526f), 1.0f);
+            settings.Position = t4Vector(foot0 + 3.0679526f * direction0, 1.0f);
             Unknown3F0[0] = D_00337C58->Unknown730->ParticleMan->func_001D9060(&settings);
 
             t3Vector toe1;
@@ -1018,7 +1020,7 @@ void cBoarderRender::update()
             foot1 = asVector3(bones[8].getOffset());
             toe1 = asVector3(bones[7].getOffset());
             direction1 = normalized(foot1 - toe1);
-            settings.Position = t4Vector(foot1 + func_00102F80(direction1, 3.0679526f), 1.0f);
+            settings.Position = t4Vector(foot1 + 3.0679526f * direction1, 1.0f);
             Unknown3F0[1] = D_00337C58->Unknown730->ParticleMan->func_001D9060(&settings);
         }
     } else if (Unknown3EC) {
