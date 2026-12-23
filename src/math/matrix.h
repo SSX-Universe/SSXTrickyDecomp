@@ -70,7 +70,8 @@ struct __attribute__((aligned(16))) t4Matrix {
         return result;
     }
 
-    // Puts other in front, in place: this matrix becomes other * this (not this * other).
+    // Puts other in front, in place: this matrix becomes other * this (not this * other). SSX 3's has no noreorder
+    // block, and Tricky gives no reason to add one: of its in-place products only one is followed by a jump.
     void operator*=(const t4Matrix& other)
     {
         asm volatile("lqc2 $vf4, 0x0(%0)\n"

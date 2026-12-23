@@ -102,7 +102,7 @@ public:
     int func_002ADA38();
     int func_002ADA40();
     int func_002ADA48();
-    int func_002ADA50();
+    cFE3DWidget* func_002ADA50();
     void func_002ADA58(int type, int value);
 
     /* 0xA0 */ int Unknown0A0;

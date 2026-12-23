@@ -95,7 +95,7 @@ public:
     /* 0x114 */ cList Unknown114;
 };
 
-// A widget with an owned child widget at 0x11C and a name buffer at 0x120. Size at least 0x121.
+// A widget with an owned child widget at 0x11C and a name buffer at 0x120. Size at least 0x123.
 class cFE3DWNameEntry : public cFE3DWidget {
 public:
     cFE3DWNameEntry();
@@ -133,7 +133,7 @@ public:
 };
 
 // A widget that draws a bar; four colours sit at 0x110-0x14F and the rest is a run of placeholder settings. Size at
-// least 0x190. Its accessors are defined out of line in fe/fe3dwidgets.
+// least 0x190.
 class cFE3DProgressBar : public cFE3DWidget {
 public:
     cFE3DProgressBar(cFE3DState* state, cFE3DWidget* parent)
@@ -396,7 +396,8 @@ public:
 class cUnknown195FF0 {
 public:
     cUnknown195FF0();
-    // Descriptive name: no symbol is known for it (inlined in cFE3DWText::func_002B4E60).
+    // Descriptive name: no symbol is known for it. cFE3DWText::func_002B4E60 has it inlined three times: retail stores
+    // both members through this+0x12C, the embedded object's address, instead of offsets from the widget.
     void setLineFlags(int first, int second)
     {
         Unknown20 = first;

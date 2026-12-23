@@ -21,7 +21,7 @@ struct t3vect {
     };
 
     float operator*(const t3vect& v) const; // the dot product, a real call in retail (0x00137140)
-    inline float operator~() const;         // the length
+    inline float operator~() const;         // the length (t3vect::operator~ in the PSP build)
 };
 
 struct t4Vector;
@@ -78,7 +78,7 @@ struct t3Vector : t3vect {
         Vector.Z -= v.Vector.Z;
         return *this;
     }
-    // The cross product.
+    // The cross product (t3vect::operator% in the PSP build).
     t3Vector operator%(const t3Vector& v) const
     {
         return t3Vector(Vector.Y * v.Vector.Z - Vector.Z * v.Vector.Y, Vector.Z * v.Vector.X - Vector.X * v.Vector.Z,
@@ -107,7 +107,8 @@ struct __attribute__((aligned(16))) t4vect {
     };
 
     // A store through this float reference can't alias a pointer, so GCC keeps the vector's address in a register
-    // across it, as retail does in cPS2GraphicsMan::SetView(float, float, float, const t4Vector&).
+    // across
+    // it, as retail does in cPS2GraphicsMan::SetView(float, float, float, const t4Vector&).
     float& operator[](int index) { return Array.M[index]; }
 
     // The components (PSP names), with the same effect.

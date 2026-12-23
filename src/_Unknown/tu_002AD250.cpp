@@ -247,9 +247,9 @@ int cFE3DWidget::func_002ADA48()
 
 INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADA50__11cFE3DWidget);
 #ifdef SKIP_ASM
-int cFE3DWidget::func_002ADA50()
+cFE3DWidget* cFE3DWidget::func_002ADA50()
 {
-    return reinterpret_cast<int>(Unknown0F0);
+    return Unknown0F0;
 }
 #endif
 
