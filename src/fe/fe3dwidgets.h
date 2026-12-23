@@ -19,6 +19,7 @@ class tFE3DFont : public cFont {
 // number of slots in use at 0x1B0. Size at least 0x1BC.
 class cFE3DScrollingText : public cFE3DWidget {
 public:
+    cFE3DScrollingText() {}
     virtual ~cFE3DScrollingText();
     virtual void unknownSlot11();
     virtual void unknownSlot12();

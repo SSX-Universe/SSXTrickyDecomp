@@ -1197,7 +1197,7 @@ INCLUDE_ASM("fe/fe3dwidgets", _$_18cFE3DScrollingText);
 cFE3DScrollingText::~cFE3DScrollingText() {}
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002B2768);
+INCLUDE_ASM("fe/fe3dwidgets", __18cFE3DScrollingText);
 
 INCLUDE_ASM("fe/fe3dwidgets", __tf18cFE3DScrollingText);
 
