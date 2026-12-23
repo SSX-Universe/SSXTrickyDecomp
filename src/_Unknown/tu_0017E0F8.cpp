@@ -128,7 +128,7 @@ void cGame::Init()
     Unknown48 = 0;
     Unknown70 = -1.0f;
     func_0023D4C8(roster->Unknown328);
-    Unknown54 = 0;
+    Unknown54 = false;
     D_00337C58->Unknown08 = 2;
     Unknown58 = 0;
     Unknown50 = 0;

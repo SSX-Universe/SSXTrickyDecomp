@@ -219,7 +219,7 @@ public:
     /* 0x48 */ int Unknown48;
     /* 0x4C */ int Unknown4C;
     /* 0x50 */ int Unknown50;
-    /* 0x54 */ int Unknown54;
+    /* 0x54 */ bool Unknown54;
     /* 0x58 */ int Unknown58; // set once the loading screen has been made
     /* 0x5C */ tRGB Unknown5C; // the colour the screen is cleared to
     /* 0x68 */ int Unknown68; // the view func_00180848 swapped with the first
