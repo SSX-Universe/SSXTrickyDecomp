@@ -91,7 +91,7 @@ int cInputParserUnknown::func_00179A88(int index)
 {
     char path[0x50];
     sprintf(path, "data/config/btnmap%d.dat", index);
-    if (!func_002C7E38(path)) {
+    if (!FILE_exists(path)) {
         return 0;
     }
     char* text = static_cast<char*>(REAL__loadfileadr_(path, 0));

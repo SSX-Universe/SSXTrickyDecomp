@@ -875,8 +875,6 @@ public:
     tGameView* func_00181D28();
     tGameView* func_00181D40(int index);
     void func_00181D60();
-    void func_00180848();
-    int func_00180A10();
     int func_00181D70();
     int func_00181D78();
     cUnknown19C788* func_00181D80();

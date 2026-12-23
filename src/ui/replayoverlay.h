@@ -17,7 +17,6 @@ public:
     virtual void func_001D3AE0();
     virtual void callbackWriteEnd();
     virtual int func_001D3B00();
-    void func_001EF990(int value);
     void func_001F0578();
     void func_001F0580();
     void func_001F0588();

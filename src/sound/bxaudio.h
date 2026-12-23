@@ -245,8 +245,6 @@ public:
     void func_00213F88();
     void func_002141D0();
     void func_00228D10(int value);
-    void func_00211B58();
-    void func_002116D8();
     void func_00214E60(int flag);
     void func_00210C38();
     void func_0021B828();

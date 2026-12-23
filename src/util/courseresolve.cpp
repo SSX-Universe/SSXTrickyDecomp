@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "util/courseresolve.h"
-#include "filesys.h"
+#include "filesys_internal.h"
 #include "object/objunknown346488.h"
 #include "stdio.h"
 
@@ -43,7 +43,7 @@ int cCourseResolveUnknown::func_00185C28(const char* name)
         return -1;
     }
     cCourseResolve* resolve = func_00185D50(index);
-    if (!func_002C7E38(path)) {
+    if (!FILE_exists(path)) {
         return -1;
     }
     void* file = FILE_loadpack(path, 0);

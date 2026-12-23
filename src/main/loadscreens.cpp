@@ -135,7 +135,7 @@ INCLUDE_ASM("main/loadscreens", func_00183538__12cStartScreenPCUsii);
 void cStartScreen::func_00183538(const unsigned short* text, int buttons, int centred)
 {
     cUnknown195FF0* box = &Text;
-    box->func_00196070(112.0f, 96.0f, 416.0f, reinterpret_cast<tFE3DFont*>(&Picture)->Unknown0C * 4.0f);
+    box->func_00196070(112.0f, 96.0f, 416.0f, reinterpret_cast<tFE3DFont*>(&Picture)->MaxCharHeight * 4.0f);
     box->func_00196088(text);
     box->func_001961E8(box->Unknown14 + 4.0f);
     box->Unknown20 = 1;
@@ -155,7 +155,7 @@ INCLUDE_ASM("main/loadscreens", func_00183660__12cStartScreen);
 void cStartScreen::func_00183660()
 {
     cUnknown195FF0* box = &Text;
-    box->func_00196070(112.0f, 230.4f, 416.0f, reinterpret_cast<tFE3DFont*>(&Picture)->Unknown0C * 4.0f);
+    box->func_00196070(112.0f, 230.4f, 416.0f, reinterpret_cast<tFE3DFont*>(&Picture)->MaxCharHeight * 4.0f);
     box->func_00195FF0();
     box->func_00196088(func_002C5160(0x15E));
     box->func_001961E8(box->Unknown14 + 4.0f);
