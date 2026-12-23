@@ -35,6 +35,7 @@ public:
     virtual ~cMemoryBigFile();
     virtual void func_0023BE90(const char* path, int flags);
     virtual void func_0023BEA0();
+    virtual void func_0023C088();
     virtual void func_0023C190(char* dest, const char* path);
     virtual void func_0023C8D0(int index);
     virtual bool func_0023C370(int index);
@@ -601,9 +602,12 @@ void cMemoryBigFile::func_0023C8D0(int index)
 }
 #endif
 
-void func_0023CB70()
+INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C088__14cMemoryBigFile);
+#ifdef SKIP_ASM
+void cMemoryBigFile::func_0023C088()
 {
 }
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023C370__14cMemoryBigFilei);
 #ifdef SKIP_ASM

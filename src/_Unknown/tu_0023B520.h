@@ -22,10 +22,17 @@ public:
     /* 0x88 */ int Handle;
 };
 
-// Named by its type info; its vtable has only the destructor.
+struct tSphTreeInfo;
+
+// The buffers SphereTree unpacks its trees into, SphereTree's base class. Named by its type info; its vtable has only
+// the destructor. The method names are SSX 3's, which has them in SphereTree.
 class SphereTreeBufCache {
 public:
+    void initCache(int numBuffers, int depth, int numBigBuffers, int bigDepth); // in tu_00238AF0
+    void purgeCache(); // frees what initCache allocates
     virtual ~SphereTreeBufCache();
+    // The tree's unpacked bits, from the cache or unpacked into it.
+    unsigned char* AllocBuf(tSphTreeInfo* info);
 };
 
 #endif /* UNKNOWN_TU_0023B520_H */

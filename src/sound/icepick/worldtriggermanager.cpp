@@ -192,7 +192,7 @@ bool cWorldTriggerInstance::CrowdTrigger(int trigger)
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", func_0022C648__21cWorldTriggerInstanceiRi);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
+// 97.9%, see doc/problematic_functions.md
 // Starts loading the bank a swap trigger plays and gives its handle. The general chant (0x66) picks a random chant
 // bank: the first riders' character has its own, the rest share the general ones.
 bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
@@ -257,35 +257,35 @@ bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
     case 0x60:
         __builtin_strcpy(path, "|data\\audio\\Truckidle.bnk");
         break;
-    case 0x66:
-    {
+    case 0x66: {
         cBoarder* rider = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[m_iViewPort].Unknown14);
-        if (rider != D_00343050->GetFocusRider(-1)) {
-            return false;
-        }
         int index;
-        if (rider->Unknown110 < 2) {
-            index = (D_00343050->SndRand() & 0x7FFF) * gWorldTriggerManager->NumCharChantBanks / 0x7FFF;
-            if (index < gWorldTriggerManager->NumCharChantBanks) {
-                libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[rider->Unknown464->Unknown38][index]);
-            } else {
-                return false;
-            }
-        } else if (rider->Unknown110 < 4) {
-            int roll = (D_00343050->SndRand() & 0x7FFF) * 101 / 0x7FFF;
-            if (roll < 50) {
+        if (rider == D_00343050->GetFocusRider(-1)) {
+            if (rider->Unknown110 < 2) {
                 index = (D_00343050->SndRand() & 0x7FFF) * gWorldTriggerManager->NumCharChantBanks / 0x7FFF;
-                if (index >= gWorldTriggerManager->NumCharChantBanks) {
+                if (index < gWorldTriggerManager->NumCharChantBanks) {
+                    libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[rider->Unknown464->Unknown38][index]);
+                } else {
                     return false;
                 }
-                libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[rider->Unknown464->Unknown38][index]);
+            } else if (rider->Unknown110 < 4) {
+                if (static_cast<int>((D_00343050->SndRand() & 0x7FFF) * 101 / 0x7FFF) < 50) {
+                    index = (D_00343050->SndRand() & 0x7FFF) * gWorldTriggerManager->NumCharChantBanks / 0x7FFF;
+                    if (index < gWorldTriggerManager->NumCharChantBanks) {
+                        libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[rider->Unknown464->Unknown38][index]);
+                    } else {
+                        return false;
+                    }
+                } else {
+                    index = (D_00343050->SndRand() & 0x7FFF) * gWorldTriggerManager->NumGenChantBanks / 0x7FFF;
+                    libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[12][index]);
+                }
             } else {
                 index = (D_00343050->SndRand() & 0x7FFF) * gWorldTriggerManager->NumGenChantBanks / 0x7FFF;
                 libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[12][index]);
             }
         } else {
-            index = (D_00343050->SndRand() & 0x7FFF) * gWorldTriggerManager->NumGenChantBanks / 0x7FFF;
-            libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[12][index]);
+            return false;
         }
         break;
     }
