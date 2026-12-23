@@ -31,7 +31,8 @@ inline t4Vector transformed(const t4Vector& v, const t4Matrix& m)
     return transform(m, v);
 }
 
-// Descriptive name: a corner's x and y from a vector. func_001CC190 sets four corners with it.
+// Descriptive name: a corner's x and y from a vector. func_001CC190 sets four corners with it;
+// written in place, it is at 92.9%.
 inline void setPoint(t2Vector& point, const t4Vector& v)
 {
     point.Vector.X = v.Vector.X;

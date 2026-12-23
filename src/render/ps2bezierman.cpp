@@ -31,6 +31,7 @@ unsigned int D_003D0F10[6] = {
 };
 
 // Descriptive name: func_001E93B8 with no packet, in line. Sets the command the draw state manager runs next.
+// Written in place, DrawPatches drops from a match to 96.6% and func_001DA5C8 to 98.0%.
 static inline void setCommand(cPS2GraphicsMan* graphics, int command)
 {
     tDrawState* state = graphics->mCurrentDrawState;
@@ -41,18 +42,8 @@ static inline void setCommand(cPS2GraphicsMan* graphics, int command)
     }
 }
 
-// Descriptive name: the GS CLAMP register that keeps the texture coordinates inside the patch's part of the light map.
-static inline unsigned long lightMapClamp(const tPatchRecord* patch)
-{
-    int u = EA::Math::floatToInt(patch->m_fMapScale[0] * 128.0f);
-    int v = EA::Math::floatToInt(patch->m_fMapScale[1] * 128.0f);
-    int size = EA::Math::floatToInt(patch->m_fMapScale[2] * 128.0f);
-    return 0xA | static_cast<unsigned long>(u) << 4 | static_cast<unsigned long>(u + size - 1) << 14 |
-           static_cast<unsigned long>(v) << 24 | static_cast<unsigned long>(v + size - 1) << 34;
-}
-
 // Descriptive name: the packet that starts a patch's program: a reference to the patch's data (0x15 quads), the light
-// map's CLAMP_2 and the MSCAL.
+// map's CLAMP_2 and the MSCAL. Three places write it; in place nothing changes.
 static inline void writePatch(unsigned long* packet, int at, const tPatchEntry* entry, const tPatchList* list, int program)
 {
     packet[at] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(entry->Patch)) << 32 | 0x30000015;
@@ -63,13 +54,18 @@ static inline void writePatch(unsigned long* packet, int at, const tPatchEntry* 
     packet[at + 5] = 0x5000000200000000;
     packet[at + 6] = 0x1000000000008001;
     packet[at + 7] = 0xE;
-    packet[at + 8] = lightMapClamp(entry->Patch);
+    // The light map's part of the texture, which its coordinates are kept inside.
+    int u = EA::Math::floatToInt(entry->Patch->m_fMapScale[0] * 128.0f);
+    int v = EA::Math::floatToInt(entry->Patch->m_fMapScale[1] * 128.0f);
+    int size = EA::Math::floatToInt(entry->Patch->m_fMapScale[2] * 128.0f);
+    packet[at + 8] = 0xA | static_cast<unsigned long>(u) << 4 | static_cast<unsigned long>(u + size - 1) << 14 |
+                     static_cast<unsigned long>(v) << 24 | static_cast<unsigned long>(v + size - 1) << 34;
     packet[at + 9] = 9;
     packet[at + 10] = 0;
     packet[at + 11] = static_cast<unsigned long>(list->Programs[program] | 0x14000000) << 32;
 }
 
-// Descriptive name: a queued entry's second matrix.
+// Descriptive name: a queued entry's second matrix. Two places write it; in place nothing changes.
 static inline void writeQueuedMatrix(unsigned long* packet, int at, const tQueuedEntry* queued)
 {
     packet[at] = reinterpret_cast<const unsigned long*>(&queued->Second)[0];
@@ -82,7 +78,7 @@ static inline void writeQueuedMatrix(unsigned long* packet, int at, const tQueue
     packet[at + 7] = reinterpret_cast<const unsigned long*>(&queued->Second)[7];
 }
 
-// Descriptive name: the four levels of detail, a word each.
+// Descriptive name: the four levels of detail, a word each. Three places write them; in place nothing changes.
 static inline void writeLods(unsigned long* packet, int at, const tPatchEntry* entry)
 {
     int* words = reinterpret_cast<int*>(packet);

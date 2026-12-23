@@ -53,7 +53,8 @@ static inline int fogOutCode(const cPS2GraphicsMan* graphics, const t4Vector& p)
     return code;
 }
 
-// CalcSortZ of the graphics manager, which retail has in line here.
+// CalcSortZ of the graphics manager, which retail has in line here. Written in place, unknownSlot3 drops from 99.6% to
+// 96.8%.
 static inline int calcSortZ(cPS2GraphicsMan* graphics, const t4Vector& point)
 {
     graphics->ComputeNetMatrix();
