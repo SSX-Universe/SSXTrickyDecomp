@@ -24,7 +24,6 @@ extern void* (*D_003BB958)(const char* name, int size, int flags); // the file l
 extern int (*D_003BB95C)(void* block);                              // and its free
 extern const char* D_003BBA58; // the device FILE_save puts before a name (SSX 3's REAL_filedevice)
 
-int func_002FD260(const char* text);                         // strlen
 int func_002FD478(const char* a, const char* b, int length); // strncmp
 
 int loadfileatom(int priority, void* data);

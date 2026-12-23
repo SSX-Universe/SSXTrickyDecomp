@@ -48,7 +48,7 @@ inline int getLevel(int pad)
 // Descriptive name: getRecord.
 inline tAIUnknown3294* getRecord(int pad)
 {
-    return D_0032B390.Unknown3264.getRecord(D_0032B390.func_00166598(pad));
+    return D_0032B390.getResults()->getRecord(D_0032B390.func_00166598(pad));
 }
 
 // The roster's mode.
@@ -1572,7 +1572,7 @@ int c1PFELoad::unknownSlot10()
 
 INCLUDE_ASM("main/loadmodules", func_0024A188__9c1PFELoad);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 void c1PFELoad::func_0024A188()
 {
     int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
@@ -2358,18 +2358,29 @@ void cRiderRankingLoad::func_00182060()
 
 INCLUDE_ASM("main/loadmodules", func_0024F520__17cRiderRankingLoad);
 #ifdef SKIP_ASM
-// 85.4%, see doc/problematic_functions.md
+// The prizes of the race: returns how many there are, and sets prizes to the first one.
+// Descriptive name: getPrizes. Retail has it inlined: its address-taken argument is what keeps func_0024F520's last call
+// from being a tail call. Written in place, the function falls to 93.7%.
+inline int getPrizes(const tAIUnknown335400*& prizes)
+{
+    prizes = D_00335400;
+    return D_003353F8;
+}
+
 void cRiderRankingLoad::func_0024F520()
 {
     // The rider of the first pad and the board among the prizes of the race (0 if there is none).
+    int rider;
     int board = 0;
-    int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
-    int count = D_003353F8;
-    const tAIUnknown335400* prizes = D_00335400;
-    for (int i = 0; i < count; i++) {
-        if (prizes[i].Unknown04 == 4) {
-            board = prizes[i].Unknown08;
-            break;
+    rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
+    const tAIUnknown335400* prizes;
+    int count = getPrizes(prizes);
+    if (count > 0) {
+        for (int i = 0; i < count; i++) {
+            if (prizes[i].Unknown04 == 4) {
+                board = prizes[i].Unknown08;
+                break;
+            }
         }
     }
     func_0017CC80(Text0, func_002C5160(getTexts(), 0xD2A));

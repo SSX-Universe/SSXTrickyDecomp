@@ -17,6 +17,13 @@ public:
         Unknown24 = second;
     }
     ~cUnknown195FF0() {}
+    // Descriptive name: sets the two flags setAlign sets. Every caller passes true. Written in place, or through
+    // setLineFlags, cStartScreenSingle::unknownSlot7 is 94.4%: retail stores Unknown24 first.
+    void setCentred(bool centred)
+    {
+        Unknown24 = !centred;
+        Unknown20 = centred;
+    }
     // Descriptive name. func_001957D8 centres each line if Unknown20 is set and aligns it right if Unknown24 is.
     // Retail stores 0 and then 1 to Unknown20 (0x001B778C, 0x001B7794 and 0x001BB5C4, 0x001BB5D8): it's inlined.
     void setAlign(int align)

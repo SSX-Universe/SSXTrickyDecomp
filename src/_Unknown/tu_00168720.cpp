@@ -165,15 +165,13 @@ tRaceRivals* cAIUnknown32ECF0::func_00168B80()
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00168B88__16cAIUnknown32ECF0P16tAIUnknownRoster);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
 void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
 {
-    int riders = roster->Count;
     bool present = true;
     for (int i = 0; i < 5 && present; i++) {
         if (Others.Riders[i] != 12) {
             present = false;
-            for (int j = 0; j < riders && !present; j++) {
+            for (int j = 0; j < roster->Count && !present; j++) {
                 present = roster->Entries[j].Unknown38 == Others.Riders[i];
             }
         }
@@ -185,10 +183,9 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
     int entry = -1;
     int special = -1;
     int same = 0;
-    int otherCount = 0;
     int players = 0;
-    for (int i = 0; i < riders; i++) {
-        if (roster->Entries[i].Unknown80 == 2 && special < 0) {
+    for (int i = 0, otherCount = 0; i < roster->Count; i++) {
+        if (roster->Entries[i].Unknown80 != 2 && special < 0) {
             special = i;
         }
         if (roster->Entries[i].Unknown38 == Rider && entry < 0) {
@@ -206,7 +203,7 @@ void cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster* roster)
     if (special >= 0) {
         entry = special;
     }
-    int arg = static_cast<unsigned short>(roster->Unknown330);
+    int arg = roster->Unknown330 & 0xFFFF;
     if (special < 0 && same < 2) {
         if (!present) {
             func_001691F0(0, 9, D_0037B390, Rider, roster->Unknown31C, roster->Unknown320, arg, others,

@@ -121,7 +121,6 @@ float cPath::func_00197250(const t4vect& position, t4vect* nearest, float* dista
 
 INCLUDE_ASM("path/basepath", func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 // As func_00197250, but resumes from the last result when it holds a segment, and stores the segment the nearest
 // point is on back into it. A resumed search stops at the first segment whose nearest point is inside it, or once
 // it is more than 3000 units past where it started.
@@ -138,7 +137,7 @@ float cPath::func_00197478(const t4vect& position, t4vect* nearest, float* dista
     if (resume) {
         total = last->Unknown10;
         i = last->Unknown14;
-        cur = last->Unknown00;
+        cur = static_cast<const t4Vector&>(last->Unknown00);
         limit = total + 3000.0f;
     } else {
         i = 0;

@@ -80,7 +80,7 @@ INCLUDE_ASM("_Unknown/tu_0018E850", reset__7cReplay);
 void cReplay::reset()
 {
     frameSync();
-    State = 10;
+    State = kPreRace;
     Unknown3960 = 0xFFFFFFFF;
     Unknown28 = 0;
     AutoReplay = 0;

@@ -3,8 +3,8 @@
 #ifdef SKIP_ASM
 #include "memclass.h"
 #include "realthread.h"
+#include "string.h"
 
-int func_002FD260(const char* text); // strlen
 
 // Called when no free block is large enough; returns 1 to try again (SSX 3's MEM_allocfailcallback).
 extern int (*D_003BB990)(const char* name, int size, int flags);

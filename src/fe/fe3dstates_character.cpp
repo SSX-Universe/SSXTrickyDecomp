@@ -69,7 +69,7 @@ void cFE3DStateCharacterSelect::func_00276D78()
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
-// 92.5%, see doc/problematic_functions.md
+// 93.4%, see doc/problematic_functions.md
 void cFE3DStateCharacterSelect::func_00276460()
 {
     func_00274208(105.0f, Unknown2E == 0 ? 0xDA7 : 0xDA8, 0x200A);
@@ -103,12 +103,12 @@ void cFE3DStateCharacterSelect::func_00276460()
         cFE3DProgressBar* bar = new ("f3bar", 0) cFE3DProgressBar(this, entry);
         entry->func_002B32A8(bar);
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.7f);
-        entry->func_002ACB20(t4Vector(170.0f, y, 0.0f, 1.0f));
+        entry->func_002ACB70(170.0f, y, 0.0f, 1.0f);
         entry->Unknown11C = 1;
         entry->Unknown130 = 2;
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B15E8(UnknownB4[i]);
         entry->Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        entry->Unknown70 = 3;
+        entry->func_002ACC00(3);
         entry->Unknown118 = 8.0f;
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A90(1);
         bar->func_002B3818(0x1F);
@@ -125,10 +125,10 @@ void cFE3DStateCharacterSelect::func_00276460()
         value->func_002B1638("10/100");
         value->func_002B4A80(0.7f);
         value->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        value->Unknown70 = 3;
+        value->func_002ACC00(3);
         value->func_002B4A90(1);
-        value->func_002ACB20(t4Vector(
-            450.0f, y - D_00337C58->Unknown60->MaxCharHeight * value->func_002B4A88() * 0.5f, 0.0f, 1.0f));
+        value->func_002ACB70(
+            450.0f, y - D_00337C58->Unknown60->MaxCharHeight * value->func_002B4A88() * 0.5f, 0.0f, 1.0f);
         UnknownC8[i] = bar;
         UnknownD8[i] = value;
         group->func_002762E0(entry);
@@ -146,10 +146,10 @@ void cFE3DStateCharacterSelect::func_00276460()
     {
         t4Vector size;
         status->unknownSlot37(&size);
-        status->func_002ACB20(t4Vector(250.0f, 75.0f - height - size.Vector.Y - 5.0f, 0.0f, 1.0f));
+        status->func_002ACB70(250.0f, 75.0f - height - size.Vector.Y - 5.0f, 0.0f, 1.0f);
     }
     status->unknownSlot4(0);
-    status->Unknown70 = 3;
+    status->func_002ACC00(3);
     group->func_002762E0(status);
     UnknownEC = status;
     cFE3DWTextEntry* rank = new ("f3rdrranktxt", 0) cFE3DWTextEntry(this, group, D_00337C58->Unknown60);
@@ -160,38 +160,38 @@ void cFE3DStateCharacterSelect::func_00276460()
     static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(UnknownE8)->Unknown110)->func_002B4A90(1);
     UnknownE8->unknownSlot4(0);
     static_cast<cFE3DWEntry*>(UnknownE8)->Unknown11C = 1;
-    UnknownE8->func_002ACB20(t4Vector(250.0f - width - 6.0f, 75.0f, 0.0f, 1.0f));
-    UnknownE8->Unknown70 = 3;
+    UnknownE8->func_002ACB70(250.0f - width - 6.0f, 75.0f, 0.0f, 1.0f);
+    UnknownE8->func_002ACC00(3);
     UnknownE8->unknownSlot39();
     group->func_002762E0(UnknownE8);
     for (int i = 0; i < 10; i++) {
         cFE3DIcon* icon = new ("f3charrankICN", 0) cFE3DIcon(this, group);
         icon->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
-        icon->func_002ACB20(t4Vector(i * (width + 6.0f) + 250.0f, 75.0f, 0.0f, 1.0f));
+        icon->func_002ACB70(i * (width + 6.0f) + 250.0f, 75.0f, 0.0f, 1.0f);
         icon->func_002AD7E8(width, height, 0.0f, 0.0f);
         icon->func_002B43F8(0x1C);
         icon->func_002B43F0(0x60);
         icon->unknownSlot4(0);
-        icon->Unknown70 = 4;
+        icon->func_002ACC00(4);
         group->func_002762E0(icon);
         UnknownF0[i] = icon;
     }
     cFE3DIcon* current = new ("f3currRankICN", 0) cFE3DIcon(this, group);
     current->func_002B43F8(-5);
     Unknown118 = current;
-    current->func_002ACB20(t4Vector(250.0f, 73.0f, 0.0f, 1.0f));
+    current->func_002ACB70(250.0f, 73.0f, 0.0f, 1.0f);
     Unknown118->func_002AD7E8(3.0f, func_002759C8(0x1B)->ScaleY + 9.0f, 0.0f, 0.0f);
     Unknown118->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
     static_cast<cFE3DIcon*>(Unknown118)->func_002B43F0(0x60);
     Unknown118->unknownSlot4(0);
-    Unknown118->Unknown70 = 3;
+    Unknown118->func_002ACC00(3);
     group->func_002762E0(Unknown118);
     Unknown11C = new ("f3boadType", 0) cFE3DWSingleLineText(this, Unknown44, D_00337C58->Unknown60);
     Unknown11C->func_002B4A80(D_003AE540);
-    Unknown11C->Unknown70 = 8;
+    Unknown11C->func_002ACC00(8);
     Unknown11C->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown11C->func_002B4A90(1);
-    Unknown11C->func_002ACB20(t4Vector(D_003AE538, 18.0f, 0.0f, 1.0f));
+    Unknown11C->func_002ACB70(D_003AE538, 18.0f, 0.0f, 1.0f);
     Unknown11C->func_002B1638(D_003AF5C8);
     static_cast<cFE3DWGroup*>(Unknown44)->func_002762E0(Unknown11C);
     func_002742E8();
@@ -2555,7 +2555,6 @@ cFE3DState* cFE3DStateRiderProfile::func_002764A0()
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00274DF0__22cFE3DStateRiderProfileP10cFE3DState);
 #ifdef SKIP_ASM
-// 97.4%, see doc/problematic_functions.md
 void cFE3DStateRiderProfile::func_00274DF0(cFE3DState* other)
 {
     D_00337C58->Unknown734->UnknownA4->func_00271420();
@@ -2609,8 +2608,7 @@ void cFE3DStateRiderProfile::func_00274DF0(cFE3DState* other)
     t4Vector cell = Unknown504->Unknown170;
     t4Vector size;
     Unknown504->Unknown140->unknownSlot37(&size);
-    Unknown508->func_002ACB20(
-        t4Vector(0.0f, position.Vector.Y + (size.Vector.Y - cell.Vector.Y) * 0.5f - 2.0f, 0.0f, 1.0f));
+    Unknown508->func_002ACB70(0.0f, position.Vector.Y + (size.Vector.Y - cell.Vector.Y) * 0.5f - 2.0f, 0.0f, 1.0f);
     cFE3DState::func_00274DF0(other);
 }
 #endif
@@ -2744,7 +2742,7 @@ cFE3DStateCustomBoard::cFE3DStateCustomBoard()
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__21cFE3DStateCustomBoard);
 #ifdef SKIP_ASM
-// 93.4%, see doc/problematic_functions.md
+// 96.5%, see doc/problematic_functions.md
 void cFE3DStateCustomBoard::func_00276460()
 {
     int player = Unknown2E;
@@ -2771,7 +2769,7 @@ void cFE3DStateCustomBoard::func_00276460()
         cFE3DProgressBar* bar = new ("f3bar", 0) cFE3DProgressBar(this, entry);
         entry->func_002B32A8(bar);
         static_cast<cFE3DWSingleLineText*>(entry->Unknown110)->func_002B4A80(0.7f);
-        entry->func_002ACB20(t4Vector(170.0f, y, 0.0f, 1.0f));
+        entry->func_002ACB70(170.0f, y, 0.0f, 1.0f);
         entry->Unknown11C = 1;
         entry->Unknown130 = 2;
         entry->Unknown110->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
@@ -2795,8 +2793,8 @@ void cFE3DStateCustomBoard::func_00276460()
         value->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
         value->Unknown70 = 4;
         value->func_002B4A90(1);
-        value->func_002ACB20(t4Vector(
-            450.0f, y - D_00337C58->Unknown60->MaxCharHeight * value->func_002B4A88() * 0.5f, 0.0f, 1.0f));
+        value->func_002ACB70(
+            450.0f, y - D_00337C58->Unknown60->MaxCharHeight * value->func_002B4A88() * 0.5f, 0.0f, 1.0f);
         Unknown68[i] = bar;
         Unknown78[i] = value;
         group->func_002762E0(entry);
@@ -2808,7 +2806,7 @@ void cFE3DStateCustomBoard::func_00276460()
     Unknown88->Unknown70 = 8;
     Unknown88->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     Unknown88->func_002B4A90(1);
-    Unknown88->func_002ACB20(t4Vector(D_003AE538, 18.0f, 0.0f, 1.0f));
+    Unknown88->func_002ACB70(D_003AE538, 18.0f, 0.0f, 1.0f);
     static_cast<cFE3DWGroup*>(Unknown44)->func_002762E0(Unknown88);
     func_002742E8();
     Unknown20 = 0;

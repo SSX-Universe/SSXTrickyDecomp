@@ -415,15 +415,15 @@ void tNodeEffect::func_001D8B20()
 INCLUDE_ASM("_Unknown/tu_001D50B0", func_001D8BC8__11tNodeEffect);
 #ifdef SKIP_ASM
 // Draws the emitter unless its bounds are outside the view (SSX 3's cStaticEmitter::render).
-// 87.6%, see doc/problematic_functions.md
 void tNodeEffect::func_001D8BC8()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     if (graphics->func_001E1B10(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
         return;
     }
-    // Looked up before the calls below, as in retail.
-    int blendMode = D_00392CF8[bracket(0, BlendMode, 10)];
+    // Looked up before the calls below, as in retail, which works the index out before it forms the table's address
+    // (written as an index: 87.6%).
+    int blendMode = *(D_00392CF8 + bracket(0, BlendMode, 10));
     graphics->func_001E94E8(1);
     graphics->func_001E9478(0, 0, 0.08f);
     graphics->func_001E9418(blendMode);

@@ -1823,7 +1823,7 @@ void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, f
         }
     }
     cReplay* replay = D_00337C58->Unknown730->Unknown40;
-    if (replay && replay->ReplayError && replay->State == 0) {
+    if (replay && replay->ReplayError && replay->State == kGameRecording) {
         cFont* errorFont = reinterpret_cast<cFont*>(D_00337C58->Unknown60);
         if (replay->ShowError > 0) {
             float scale = 1.0f;
