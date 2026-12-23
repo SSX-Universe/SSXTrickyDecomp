@@ -361,11 +361,11 @@ INCLUDE_ASM("ai/boarder", func_0011A098);
 
 INCLUDE_ASM("ai/boarder", func_0011A348__8cBoarder);
 
-INCLUDE_ASM("ai/boarder", func_0011A798__8cBoarder);
+INCLUDE_ASM("ai/boarder", func_0011A798__8cBoarderiii);
 #ifdef SKIP_ASM
-void cBoarder::func_0011A798()
+void cBoarder::func_0011A798(int arg1, int arg2, int arg3)
 {
-    func_00136E70(Unknown5AE0);
+    func_00136E70(Unknown5AE0, arg1, arg2, arg3);
 }
 #endif
 

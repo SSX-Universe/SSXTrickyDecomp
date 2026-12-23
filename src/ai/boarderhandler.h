@@ -6,6 +6,9 @@
 #include "ai/ai.h"
 
 class cAIUnknown3E0;
+class cAIUnknown008;
+class cAIUnknown3E4;
+class cAIUnknown3E8;
 
 // The rider's motion and control classes (all RTTI names, from the type-info functions at 0x120998-0x1239D0).
 // cBoarderHandler derives from every one of them, and each has the rider as a virtual base, as SSX 3's motion and
@@ -129,24 +132,67 @@ public:
     /* 0x08 */ char Unknown08[0x68];
 };
 
-// Paired records at 0x20 and 0x200 of the rider handler. Size 0x1E0.
+// A colour of the rider's effects: the static objects at 0x3BC220-0x3BC250.
+struct tBoarderColour {
+    /* 0x0 */ float R;
+    /* 0x4 */ float G;
+    /* 0x8 */ float B;
+};
+
+struct tBoarderRenderVector {
+    tBoarderRenderVector() {}
+    tBoarderRenderVector(float x, float y, float z, float w)
+    {
+        Values[0] = x;
+        Values[1] = y;
+        Values[2] = z;
+        Values[3] = w;
+    }
+    // A colour, alpha first.
+    tBoarderRenderVector(float alpha, const tBoarderColour& colour)
+    {
+        Values[0] = alpha;
+        Values[1] = colour.R;
+        Values[2] = colour.G;
+        Values[3] = colour.B;
+    }
+
+    /* 0x00 */ float Values[4];
+};
+
+struct tBoarderRenderMatrix : t4Matrix {
+    tBoarderRenderMatrix() {}
+};
+
+// The rings of up to seven matrices at 0x20 and 0x200 of the rider's drawing side. Size 0x1E0.
 // descriptive name
 struct tBoarderRenderRecord {
+    tBoarderRenderRecord() { clear(); }
     void clear()
     {
         Unknown1C4 = 0;
         Unknown1C0 = 0;
     }
+    t4Matrix* next() { return &Matrices[Unknown1C0]; }
+    void add()
+    {
+        Unknown1C0 = (Unknown1C0 + 1) % 7;
+        if (Unknown1C4 < 7) {
+            Unknown1C4++;
+        }
+    }
+    void remove()
+    {
+        if (Unknown1C4 > 0) {
+            Unknown1C4--;
+        }
+    }
 
-    /* 0x000 */ char Unknown000[0x1C0];
-    /* 0x1C0 */ int Unknown1C0;
-    /* 0x1C4 */ int Unknown1C4;
-    /* 0x1C8 */ char Unknown1C8[0x18];
-};
-
-// descriptive name
-struct tBoarderRenderVector {
-    /* 0x00 */ float Values[4];
+    /* 0x000 */ tBoarderRenderMatrix Matrices[7];
+    /* 0x1C0 */ int Unknown1C0; // the slot the next matrix goes to
+    /* 0x1C4 */ int Unknown1C4; // the number of matrices in use
+    /* 0x1C8 */ tBoarderRenderVector Unknown1C8; // the colour, alpha first
+    /* 0x1D8 */ char Unknown1D8[8];
 };
 
 // The rider's drawing side (RTTI name, type-info function 0x137040, vtable 0x369B20). Size 0x480.
@@ -155,12 +201,24 @@ public:
     cBoarderRender();
     virtual ~cBoarderRender();
     virtual void update();
+    void func_00136148();
+    void func_00136C48(t4Matrix* out);
+    void func_00136E38(t4Matrix* out);
 
     /* 0x000 */ // cBoarder virtual base pointer
-    /* 0x004 */ char Unknown004[0x1C];
-    /* 0x020 */ tBoarderRenderRecord Unknown020[2];
+    /* 0x004 */ int Unknown004;
+    /* 0x008 */ cAIUnknown008* Unknown008; // the shadow (0x180 bytes)
+    /* 0x00C */ tBoarderValue Unknown00C;
+    /* 0x020 */ tBoarderRenderRecord Unknown020;
+    /* 0x200 */ tBoarderRenderRecord Unknown200;
     /* 0x3E0 */ cAIUnknown3E0* Unknown3E0; // the rider's effects (0xC360 bytes)
-    /* 0x3E4 */ char Unknown3E4[0x1C];
+    /* 0x3E4 */ cAIUnknown3E4* Unknown3E4; // the player's indicator (0x260 bytes)
+    /* 0x3E8 */ cAIUnknown3E8* Unknown3E8; // 0x150 bytes
+    /* 0x3EC */ int Unknown3EC; // set while the two particle systems below run
+    /* 0x3F0 */ int Unknown3F0;
+    /* 0x3F4 */ int Unknown3F4;
+    /* 0x3F8 */ int Unknown3F8;
+    /* 0x3FC */ int Unknown3FC;
     /* 0x400 */ tBoarderRenderVector Unknown400;
     /* 0x410 */ tBoarderRenderVector Unknown410[3];
     /* 0x440 */ tBoarderRenderVector Unknown440[3];
@@ -335,7 +393,6 @@ public:
     void func_0011C770();
     void func_0011C9A0();
     void func_001364D0();
-    void func_00136E38(t4Matrix* out);
     void func_00136E90();
     tBoarderRenderVector* func_00136FF0(int index);
     tBoarderRenderVector* func_00137000(int index);

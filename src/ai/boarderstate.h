@@ -38,6 +38,12 @@ public:
 struct tBoarderValue : t3vect {
     tBoarderValue() { func_001230E0(0.0f); }
     void func_001230E0(float value);
+    void clear()
+    {
+        Vector.X = 0.0f;
+        Vector.Y = 0.0f;
+        Vector.Z = 0.0f;
+    }
 };
 
 // The rider's second base (RTTI name "13cBoarderState", type-info function 0x123278), the object at 0x10 of the

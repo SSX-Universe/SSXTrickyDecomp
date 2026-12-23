@@ -3,70 +3,392 @@
 #ifdef SKIP_ASM
 #include "ai/ai.h"
 
-// The effects object at 0x3E0 of cBoarderRender (unnamed, 0xC360 bytes; allocated by the constructor at 0x135278).
+#include "bx/appman.h"
+#include "realmem.h"
+#include "render/ps2graphicsman.h"
+
+// The parts of the rider's effects object below. Unnamed; each is called after its offset in the object.
+class cAIUnknown3E0Part0 {
+public:
+    cAIUnknown3E0Part0();
+    ~cAIUnknown3E0Part0();
+    void func_0012EC98();
+    void func_0012ECA8(cBoarder* boarder);
+    void func_0012F178();
+
+    /* 0x0000 */ char Unknown0000[0x1C20];
+};
+
+class cAIUnknown3E0Part1C20 {
+public:
+    cAIUnknown3E0Part1C20();
+    void func_0012FED8();
+    void func_0012FEF0(cBoarder* boarder);
+    void func_00130B98();
+
+    /* 0x0000 */ char Unknown0000[0x2F40];
+};
+
+class cAIUnknown3E0Part4B60 {
+public:
+    cAIUnknown3E0Part4B60();
+    void func_00131160();
+    void func_001311B0(cBoarder* boarder);
+    void func_00132308();
+
+    /* 0x0000 */ char Unknown0000[0x24];
+    /* 0x0024 */ tBoarderRenderVector Unknown0024;
+    /* 0x0034 */ char Unknown0034[0x348C];
+};
+
+// The trail: a ring of up to 100 records of 0x40 bytes.
+class cAIUnknown3E0Part8020 {
+public:
+    cAIUnknown3E0Part8020();
+    void func_00132518();
+    void func_00132648(cBoarder* boarder);
+    void func_001331A8();
+    void func_001333C0(int side);
+
+    /* 0x0000 */ char Unknown0000[0x1940];
+    /* 0x1940 */ int Unknown1940;
+    /* 0x1944 */ int Unknown1944; // the number of records in use
+    /* 0x1948 */ char Unknown1948[0x48];
+};
+
+class cAIUnknown3E0Part99B0 {
+public:
+    cAIUnknown3E0Part99B0();
+    void func_0012DFD0();
+    void func_0012E008(cBoarder* boarder, int arg2, int arg3, int arg4);
+    void func_0012E0E8(cBoarder* boarder);
+    void func_0012E6E8(cBoarder* boarder);
+    void func_0012E918();
+
+    /* 0x0000 */ char Unknown0000[0x1C50];
+};
+
+class cAIUnknown3E0PartB600 {
+public:
+    cAIUnknown3E0PartB600();
+    ~cAIUnknown3E0PartB600();
+    void func_0012F4B0();
+    void func_0012F4C0(cBoarder* boarder);
+    void func_0012FB40();
+
+    /* 0x0000 */ char Unknown0000[0xD60];
+};
+
+// The effects object at 0x3E0 of cBoarderRender (unnamed; its allocation is called "BoardSpray"). Size 0xC360.
 class cAIUnknown3E0 {
 public:
+    void func_001350C0(cBoarder* boarder);
+    void func_00135170();
     void func_00135200();
+    void func_00135258(cBoarder* boarder, int arg2, int arg3, int arg4);
     void func_00135268(cBoarder* boarder);
+
+    /* 0x0000 */ cAIUnknown3E0Part0 Unknown0000;
+    /* 0x1C20 */ cAIUnknown3E0Part1C20 Unknown1C20;
+    /* 0x4B60 */ cAIUnknown3E0Part4B60 Unknown4B60;
+    /* 0x8020 */ cAIUnknown3E0Part8020 Unknown8020;
+    /* 0x99B0 */ cAIUnknown3E0Part99B0 Unknown99B0;
+    /* 0xB600 */ cAIUnknown3E0PartB600 UnknownB600;
 };
+
+// The object at 0x8 of cBoarderRender (unnamed; its allocation is called "BoaderShadow").
+class cAIUnknown008 {
+public:
+    cAIUnknown008();
+
+    /* 0x000 */ char Unknown000[0x180];
+};
+
+// A vertex as cPS2GraphicsMan::DrawMenuStrip takes it. Size 0x30.
+struct tBoarderVertex {
+    tBoarderVertex() {}
+
+    /* 0x00 */ float U;
+    /* 0x04 */ float V;
+    /* 0x08 */ float Q;
+    /* 0x0C */ int Unknown0C;
+    /* 0x10 */ int R;
+    /* 0x14 */ int G;
+    /* 0x18 */ int B;
+    /* 0x1C */ int A;
+    /* 0x20 */ t4Vector Position;
+};
+
+// The object at 0x3E4 of cBoarderRender (unnamed; its allocation is called "PlayerIndicator").
+class cAIUnknown3E4 {
+public:
+    cAIUnknown3E4();
+    void func_00133890();
+
+    /* 0x000 */ t4Matrix Unknown000; // four corners
+    /* 0x040 */ t4Vector Unknown040[8];
+    /* 0x0C0 */ tBoarderVertex Unknown0C0[8];
+    /* 0x240 */ float Unknown240;
+    /* 0x244 */ float Unknown244;
+    /* 0x248 */ float Unknown248;
+    /* 0x24C */ float Unknown24C;
+    /* 0x250 */ float Unknown250;
+    /* 0x254 */ tBoarderValue Unknown254;
+};
+
+struct tAIUnknown3E8Entry {
+    tAIUnknown3E8Entry() {}
+
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ char Unknown04[0x24];
+    /* 0x28 */ float Unknown28;
+    /* 0x2C */ float Unknown2C;
+    /* 0x30 */ float Unknown30;
+    /* 0x34 */ int Unknown34;
+    /* 0x38 */ tBoarderRenderVector Unknown38;
+    /* 0x48 */ int Unknown48;
+    /* 0x4C */ int Unknown4C;
+    /* 0x50 */ int Unknown50;
+    /* 0x54 */ int Unknown54;
+    /* 0x58 */ char Unknown58;
+    /* 0x5C */ int Unknown5C;
+    /* 0x60 */ int Unknown60;
+    /* 0x64 */ int Unknown64;
+    /* 0x68 */ int Unknown68;
+    /* 0x6C */ char Unknown6C[0x14];
+};
+
+// The object at 0x3E8 of cBoarderRender (unnamed; its allocation is called "VisualAnger").
+class cAIUnknown3E8 {
+public:
+    cAIUnknown3E8();
+
+    /* 0x000 */ t4vect Unknown000[4];
+    /* 0x040 */ int Unknown040;
+    /* 0x044 */ char Unknown044[0xC];
+    /* 0x050 */ tAIUnknown3E8Entry Unknown050[2];
+};
+
+extern const tBoarderColour D_003BC220;
+extern const tBoarderColour D_003BC230;
+extern const tBoarderColour D_003BC240;
+extern const tBoarderColour D_003BC250;
 #endif
 
-INCLUDE_ASM("ai/boarderrender", func_00132648);
+INCLUDE_ASM("ai/boarderrender", func_00132648__21cAIUnknown3E0Part8020P8cBoarder);
 
-INCLUDE_ASM("ai/boarderrender", func_001331A8);
+INCLUDE_ASM("ai/boarderrender", func_001331A8__21cAIUnknown3E0Part8020);
 
-INCLUDE_ASM("ai/boarderrender", func_001333C0);
+INCLUDE_ASM("ai/boarderrender", func_001333C0__21cAIUnknown3E0Part8020i);
 
-INCLUDE_ASM("ai/boarderrender", func_00133808);
+INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E4);
+#ifdef SKIP_ASM
+cAIUnknown3E4::cAIUnknown3E4()
+{
+    func_00133890();
+}
+#endif
 
-INCLUDE_ASM("ai/boarderrender", func_00133890);
+INCLUDE_ASM("ai/boarderrender", func_00133890__13cAIUnknown3E4);
+#ifdef SKIP_ASM
+void cAIUnknown3E4::func_00133890()
+{
+    for (int i = 0; i < 8; i++) {
+        Unknown040[i] = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+        Unknown0C0[i].Q = 1.0f;
+    }
+    Unknown240 = 20000.0f;
+    Unknown244 = -130.90843f;
+    Unknown248 = 132.54291f;
+    Unknown24C = 50.5f;
+    Unknown250 = 300.13037f;
+    Unknown254.clear();
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00133940);
 
 INCLUDE_ASM("ai/boarderrender", func_00133C20);
 
-INCLUDE_ASM("ai/boarderrender", func_00134288);
+INCLUDE_ASM("ai/boarderrender", __13cAIUnknown3E8);
+#ifdef SKIP_ASM
+cAIUnknown3E8::cAIUnknown3E8()
+{
+    Unknown000[0] = t4Vector(0.33327362f, 1.0f, 1.0f, 1.0f);
+    Unknown000[1] = t4Vector(0.33327362f, 1.99f, 1.99f, 0.0f);
+    Unknown000[2] = t4Vector(0.33327362f, 1.99f, 1.0f, 0.0f);
+    Unknown000[3] = t4Vector(0.33327362f, 1.99f, 0.0f, 0.0f);
+    Unknown040 = 1;
+    for (int i = 0; i < 2; i++) {
+        tAIUnknown3E8Entry& entry = Unknown050[i];
+        entry.Unknown00 = 0;
+        entry.Unknown48 = 0;
+        entry.Unknown38 = tBoarderRenderVector(1.0f, 1.0f, 1.0f, 1.0f);
+        entry.Unknown28 = 0.0f;
+        entry.Unknown2C = 1.0f;
+        entry.Unknown30 = 1.0f;
+        entry.Unknown34 = 0;
+        entry.Unknown58 = 0;
+        entry.Unknown5C = 0;
+        entry.Unknown60 = 0;
+        entry.Unknown4C = 3;
+        entry.Unknown50 = 0;
+        entry.Unknown54 = 0;
+        entry.Unknown64 = 1;
+        entry.Unknown68 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_001343D0);
 
 INCLUDE_ASM("ai/boarderrender", func_00134830);
 
-INCLUDE_ASM("ai/boarderrender", func_001350C0);
+INCLUDE_ASM("ai/boarderrender", func_001350C0__13cAIUnknown3E0P8cBoarder);
+#ifdef SKIP_ASM
+void cAIUnknown3E0::func_001350C0(cBoarder* boarder)
+{
+    Unknown0000.func_0012ECA8(boarder);
+    Unknown1C20.func_0012FEF0(boarder);
+    Unknown4B60.func_001311B0(boarder);
+    Unknown99B0.func_0012E6E8(boarder);
+    UnknownB600.func_0012F4C0(boarder);
+    cAIUnknown730* game = D_00337C58->Unknown730;
+    if (game->Unknown298 < 2 || game->Unknown1C->Unknown88 < 3) {
+        Unknown8020.func_00132648(boarder);
+    }
+}
+#endif
 
-INCLUDE_ASM("ai/boarderrender", func_00135170);
+INCLUDE_ASM("ai/boarderrender", func_00135170__13cAIUnknown3E0);
+#ifdef SKIP_ASM
+void cAIUnknown3E0::func_00135170()
+{
+    Unknown0000.func_0012F178();
+    Unknown1C20.func_00130B98();
+    Unknown4B60.func_00132308();
+    Unknown99B0.func_0012E918();
+    UnknownB600.func_0012FB40();
+    cAIUnknown730* game = D_00337C58->Unknown730;
+    if (game->Unknown298 < 2 || game->Unknown1C->Unknown88 < 3) {
+        Unknown8020.func_001331A8();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00135200__13cAIUnknown3E0);
+#ifdef SKIP_ASM
+void cAIUnknown3E0::func_00135200()
+{
+    Unknown0000.func_0012EC98();
+    Unknown1C20.func_0012FED8();
+    Unknown4B60.func_00131160();
+    Unknown8020.func_00132518();
+    Unknown99B0.func_0012DFD0();
+    UnknownB600.func_0012F4B0();
+}
+#endif
 
-INCLUDE_ASM("ai/boarderrender", func_00135258);
+INCLUDE_ASM("ai/boarderrender", func_00135258__13cAIUnknown3E0P8cBoarderiii);
+#ifdef SKIP_ASM
+void cAIUnknown3E0::func_00135258(cBoarder* boarder, int arg2, int arg3, int arg4)
+{
+    Unknown99B0.func_0012E008(boarder, arg2, arg3, arg4);
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00135268__13cAIUnknown3E0P8cBoarder);
+#ifdef SKIP_ASM
+void cAIUnknown3E0::func_00135268(cBoarder* boarder)
+{
+    Unknown99B0.func_0012E0E8(boarder);
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", __14cBoarderRenderi);
+#ifdef SKIP_ASM
+cBoarderRender::cBoarderRender()
+{
+    Unknown200.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC220);
+    Unknown3E0 = new ("BoardSpray", 0) cAIUnknown3E0;
+    Unknown008 = new ("BoaderShadow", 0) cAIUnknown008;
+    Unknown3E4 = new ("PlayerIndicator", 0) cAIUnknown3E4;
+    Unknown3E8 = new ("VisualAnger", 0) cAIUnknown3E8;
+    Unknown00C.clear();
+    Unknown3EC = 0;
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", _$_14cBoarderRender);
+#ifdef SKIP_ASM
+cBoarderRender::~cBoarderRender()
+{
+    delete Unknown3E0;
+    delete Unknown008;
+    delete Unknown3E4;
+    delete Unknown3E8;
+    Unknown3EC = 0;
+    Unknown3F0 = -1;
+    Unknown3F4 = -1;
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", update__14cBoarderRender);
 
 INCLUDE_ASM("ai/boarderrender", func_00135EB8);
 
-INCLUDE_ASM("ai/boarderrender", func_00136148);
+INCLUDE_ASM("ai/boarderrender", func_00136148__14cBoarderRender);
+#ifdef SKIP_ASM
+void cBoarderRender::func_00136148()
+{
+    if (D_00337C58->Unknown730->Unknown1C->Tick % 3 == 0) {
+        if (Unknown130 > 0.0f || Unknown134 > 0.0f) {
+            if (Unknown134 > 0.0f) {
+                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC250);
+            } else if (Unknown130 > 0.66599226f) {
+                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC250);
+            } else if (Unknown130 > 0.333629936f) {
+                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC240);
+            } else {
+                Unknown020.Unknown1C8 = tBoarderRenderVector(0.0f, D_003BC230);
+            }
+            func_00136C48(Unknown020.next());
+            Unknown020.add();
+        } else {
+            Unknown020.remove();
+        }
+    }
+    if (Unknown428 == 16) {
+        func_00136E38(Unknown200.next());
+        Unknown200.add();
+    } else {
+        Unknown200.remove();
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00136370);
 
 INCLUDE_ASM("ai/boarderrender", func_001364D0__15cBoarderHandler);
 
-INCLUDE_ASM("ai/boarderrender", func_00136C48);
+INCLUDE_ASM("ai/boarderrender", func_00136C48__14cBoarderRenderP8t4Matrix);
 
-INCLUDE_ASM("ai/boarderrender", func_00136E38__15cBoarderHandlerP8t4Matrix);
+INCLUDE_ASM("ai/boarderrender", func_00136E38__14cBoarderRenderP8t4Matrix);
 #ifdef SKIP_ASM
 // 68.2%, see doc/problematic_functions.md
-void cBoarderHandler::func_00136E38(t4Matrix* out)
+void cBoarderRender::func_00136E38(t4Matrix* out)
 {
     *out = Unknown5760;
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", func_00136E70__FP15cBoarderHandler);
+INCLUDE_ASM("ai/boarderrender", func_00136E70__FP15cBoarderHandleriii);
+#ifdef SKIP_ASM
+void func_00136E70(cBoarderHandler* object, int arg1, int arg2, int arg3)
+{
+    object->Unknown3E0->func_00135258(object, arg1, arg2, arg3);
+}
+#endif
 
 INCLUDE_ASM("ai/boarderrender", func_00136E90__15cBoarderHandler);
 #ifdef SKIP_ASM
@@ -81,14 +403,14 @@ INCLUDE_ASM("ai/boarderrender", func_00136EA0__FP15cBoarderHandler);
 void func_00136EA0(cBoarderHandler* object)
 {
     object->Unknown3E0->func_00135200();
-    object->Unknown020[0].clear();
-    object->Unknown020[1].clear();
+    object->Unknown020.clear();
+    object->Unknown200.clear();
 }
 #endif
 
 INCLUDE_ASM("ai/boarderrender", func_00136EE0);
 
-INCLUDE_ASM("ai/boarderrender", func_00136F88);
+INCLUDE_ASM("ai/boarderrender", _$_13cAIUnknown3E0);
 
 INCLUDE_ASM("ai/boarderrender", func_00136FF0__15cBoarderHandleri);
 #ifdef SKIP_ASM
@@ -126,8 +448,8 @@ INCLUDE_ASM("ai/boarderrender", func_00137020__15cBoarderHandler);
 #ifdef SKIP_ASM
 void cBoarderHandler::func_00137020()
 {
-    Unknown020[0].clear();
-    Unknown020[1].clear();
+    Unknown020.clear();
+    Unknown200.clear();
 }
 #endif
 

@@ -407,7 +407,7 @@ public:
     virtual void func_00116AB8();
     virtual void func_00122E50();
     virtual void func_0011A348();
-    virtual void func_0011A798();
+    virtual void func_0011A798(int arg1, int arg2, int arg3);
     virtual void func_0011A7A0();
     virtual float func_00122E20();
     virtual void func_00122D90();
@@ -654,7 +654,7 @@ public:
 void func_0013BAD8(const char* name);
 void func_00180350(cAIUnknown730* game);
 void func_00181D50(cAIUnknown730* game);
-void func_00136E70(cBoarderHandler* object);
+void func_00136E70(cBoarderHandler* object, int arg1, int arg2, int arg3);
 void func_00136EA0(cBoarderHandler* object);
 cBxCamera* func_00181470(int id);
 void func_00180B58(cAIUnknown730* game);
