@@ -31,6 +31,12 @@ struct tFE3DStateOptionsLayout {
 extern tFE3DStateOptionsLayout D_003482C8[];
 extern tFE3DStateOptionsLayout D_00348338[];
 extern tFE3DStateOptionsLayout D_00348258[];
+extern tFE3DStateOptionsLayout D_003483C8[]; // the three pictures of the controller page
+
+// Where the controller page's picture stands: x is worked out once from the picture's width (D_00348460 is set then).
+extern float D_003D35A8;
+extern float D_0034845C;
+extern int D_00348460;
 
 // The screen's table of pages (12 bytes each): the text id of the title, the menu and the group that holds both.
 struct tFE3DStateOptionsEntry {
@@ -145,6 +151,23 @@ inline void setBarArrows(cFE3DProgressBar* bar, cFE3DWidget* left, cFE3DWidget* 
 {
     bar->Unknown188 = left;
     bar->Unknown18C = right;
+}
+// Descriptive name: sets the keys and colours of the item an entry opens, a bar or a list.
+inline void setItemKeys(cFE3DWidget* item)
+{
+    if (item->unknownSlot23()) {
+        cFE3DProgressBar* bar = static_cast<cFE3DProgressBar*>(item);
+        bar->Unknown174 = 0x1A;
+        bar->Unknown16C = 0x19;
+        bar->Unknown130 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->Unknown110 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+        bar->Unknown120 = tVec4F(1.0f, 1.0f, 1.0f, 1.0f);
+    } else if (item->unknownSlot17()) {
+        cFE3DMenu* menu = static_cast<cFE3DMenu*>(item);
+        menu->func_0026F9B0(4, -1);
+        menu->func_0026F9B0(5, -1);
+        menu->func_0026F9B0(2, -1);
+    }
 }
 // Descriptive name: the widget of the entry with this id.
 inline cFE3DWidget* getItem(cList* items, int id)

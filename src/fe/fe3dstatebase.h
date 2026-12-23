@@ -9,6 +9,7 @@
 
 class cFE3DWidget;
 class cFE3DMenu;
+struct tUnknown1F9E50;
 
 // Base of the menu screens (27 slots; cListNode's two are 1 and 2). Size 0x54. Allocated children are
 // cFE3DWidget-derived and the group at 0x34 holds the 3D things the screen shows.
@@ -49,7 +50,7 @@ public:
     void func_00275468(cFE3DWidget* widget);
     int func_002754D8();
     void func_00275760(int id);
-    void* func_002759C8(int index);
+    tUnknown1F9E50* func_002759C8(int index); // a picture
     cListNode* func_00271848(int id);
     int func_00271868(char bit);
     void func_00271888(char bit);
