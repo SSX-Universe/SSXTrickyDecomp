@@ -68,9 +68,9 @@ void cFE3DIcon::unknownSlot11()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dwidgets", func_002ADDB0__9cFE3DIconiff);
+INCLUDE_ASM("fe/fe3dwidgets", func_002ADDB0__9cFE3DIconffi);
 #ifdef SKIP_ASM
-void cFE3DIcon::func_002ADDB0(int value, float x, float y)
+void cFE3DIcon::func_002ADDB0(float x, float y, int value)
 {
     unknownSlot30(1);
     unknownSlot38(t4Vector(x, y, 0.0f, 0.0f));
@@ -147,7 +147,6 @@ void cFE3DTiledIcon::unknownSlot11()
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE098__11cFE3DWEntryii);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 void cFE3DWEntry::func_002AE098(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Unknown110);
@@ -159,7 +158,7 @@ void cFE3DWEntry::func_002AE098(int icon, int text)
     if (height > 17.0f) {
         height = 17.0f;
     }
-    iconWidget->func_002ADDB0(icon, width, height);
+    iconWidget->func_002ADDB0(width, height, icon);
     iconWidget->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Unknown114);
     Unknown118 = 5.0f;
@@ -178,7 +177,6 @@ void cFE3DWEntry::func_002AE098(int icon, int text)
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002AE230__11cFE3DWEntryii);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 void cFE3DWEntry::func_002AE230(int icon, int text)
 {
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Unknown114);
@@ -190,7 +188,7 @@ void cFE3DWEntry::func_002AE230(int icon, int text)
     if (height > 17.0f) {
         height = 17.0f;
     }
-    iconWidget->func_002ADDB0(icon, width, height);
+    iconWidget->func_002ADDB0(width, height, icon);
     iconWidget->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
     cFE3DWSingleLineText* line = static_cast<cFE3DWSingleLineText*>(Unknown110);
     line->func_002B15E8(text);
@@ -989,7 +987,7 @@ void cFE3DWNameEntry::unknownSlot11()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot28__15cFE3DWNameEntryPCi);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
+// 98.1%, see doc/problematic_functions.md
 // Moves the selection through the grid, wrapping round, or tells the screen of the other two buttons. Each has its own
 // sound number in Unknown120.
 int cFE3DWNameEntry::unknownSlot28(const int* message)
@@ -1042,7 +1040,8 @@ int cFE3DWNameEntry::unknownSlot28(const int* message)
                 int width = 41 % Unknown114;
                 if (column < width) {
                     width++;
-                    Unknown110 = 42 - width + column;
+                    Unknown110 = 42 - width;
+                    Unknown110 += column;
                 } else {
                     Unknown110 = 41;
                 }
@@ -1368,7 +1367,7 @@ cFE3DWColouredText::~cFE3DWColouredText() {}
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DWColouredText);
 #ifdef SKIP_ASM
-// 95.5%, see doc/problematic_functions.md
+// 99.2%, see doc/problematic_functions.md
 // Draws the first Unknown140 characters in the text's own colour and the ones after the next in the widget's.
 void cFE3DWColouredText::unknownSlot11()
 {
@@ -1380,7 +1379,6 @@ void cFE3DWColouredText::unknownSlot11()
     float x = Unknown80.Vector.X;
     graphics->func_001E9458(saved + Unknown70);
     if (Unknown140 > 0) {
-        int width;
         D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown130));
         if (Unknown11C) {
             unsigned short buffer[256];
@@ -1391,7 +1389,7 @@ void cFE3DWColouredText::unknownSlot11()
             } else {
                 Unknown110->text(x, Unknown80.Vector.Y, buffer, Unknown118);
             }
-            width = Unknown110->textExtent(buffer, 0, Unknown118);
+            x += Unknown110->textExtent(buffer, 0, Unknown118);
         } else {
             char buffer[256];
             strncpy(buffer, static_cast<const char*>(Unknown124), Unknown140);
@@ -1401,9 +1399,8 @@ void cFE3DWColouredText::unknownSlot11()
             } else {
                 Unknown110->text(x, Unknown80.Vector.Y, buffer, Unknown118);
             }
-            width = Unknown110->textExtent(buffer, 0, Unknown118);
+            x += Unknown110->textExtent(buffer, 0, Unknown118);
         }
-        x += width;
         D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown60));
     } else {
         D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown130));

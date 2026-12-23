@@ -249,7 +249,7 @@ public:
     virtual void unknownSlot11();
     virtual int unknownSlot19() { return 1; }
 
-    void func_002ADDB0(int value, float x, float y);
+    void func_002ADDB0(float x, float y, int value);
     void func_002ADE40(int a, int b, float x, float y);
     void func_002ADF18();
     void func_002ADF30();
