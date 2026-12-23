@@ -209,7 +209,7 @@ public:
     void func_002449F8(tSpinnerSlot* slots); // draws the two bars
     void func_00244EE8(float x, float value);
     // Draws a picture on a white panel with a black edge and shadow, and a label. Neither slots nor size is used.
-    void func_002447A8(tSpinnerSlot* slots, float x, float y, int texture, const unsigned short* text, float shade,
+    void func_002447A8(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
                        float size, int context);
     void func_00244FC8(tSpinnerSlot* slots); // draws the background
 

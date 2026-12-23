@@ -226,10 +226,10 @@ void cFlakeSpinnerLoad::func_00244540(tSpinnerSlot* slots, int progress)
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", func_002447A8__17cFlakeSpinnerLoadP12tSpinnerSlotffiPCUsffi);
+INCLUDE_ASM("main/loadmodules", func_002447A8__17cFlakeSpinnerLoadP12tSpinnerSlotiffPCUsffi);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::func_002447A8(tSpinnerSlot* slots, float x, float y, int texture, const unsigned short* text,
-                                      float shade, float size, int context)
+void cFlakeSpinnerLoad::func_002447A8(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text, float shade,
+                                      float size, int context)
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     cFont& font = Font1;
@@ -984,6 +984,42 @@ void c2PTrackLoad::func_00249250(float x, float y, float w, float h)
 #endif
 
 INCLUDE_ASM("main/loadmodules", unknownSlot8__12c2PTrackLoad);
+#ifdef SKIP_ASM
+void c2PTrackLoad::unknownSlot8()
+{
+    int mode = D_0032B390.Roster.Unknown320;
+    if (D_0032B390.Unknown3708 == 1) {
+        mode = D_0032B390.Unknown3818;
+    }
+    D_00337C58->Unknown724->func_001E9458(6);
+    switch (mode) {
+    case 8:
+    case 9:
+        break;
+    default:
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
+        Font1.text(30.0f, 30.0f, Texts[0], 1.2f);
+        textExtent(reinterpret_cast<cFont*>(&Font1), Texts[0], 0, 1.2f);
+        D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
+        func_00249250(320.0f, 197.0f, 600.0f, 2.0f);
+        Font1.centertext(320.0f, 205.0f, Texts[2], 0.7f);
+        func_00249250(320.0f, 227.0f, 600.0f, 2.0f);
+        Font1.centertext(320.0f, 235.0f, Texts[3], 0.7f);
+        Font1.centertext(320.0f, 255.0f, Texts[4], 0.7f);
+        Font1.centertext(320.0f, 275.0f, Texts[5], 0.7f);
+        Font1.centertext(320.0f, 295.0f, Texts[6], 0.7f);
+        func_00249250(320.0f, 317.0f, 600.0f, 2.0f);
+        Font1.centertext(320.0f, 325.0f, Texts[7], 0.7f);
+        func_00249250(320.0f, 347.0f, 600.0f, 2.0f);
+        D_00337FE8.setColour(1.0f, 0.0f, 0.0f, 0.0f);
+        Font0.centertext(140.0f, 205.0f, Texts[10], 1.0f);
+        Font0.centertext(140.0f, 325.0f, Texts[12], 1.0f);
+        Font0.centertext(490.0f, 205.0f, Texts[11], 1.0f);
+        Font0.centertext(490.0f, 325.0f, Texts[13], 1.0f);
+        break;
+    }
+}
+#endif
 
 INCLUDE_ASM("main/loadmodules", __9c1PFELoad);
 #ifdef SKIP_ASM
@@ -1405,10 +1441,10 @@ void c2PFELoad::unknownSlot7()
             if (picture->Unknown00 == 1) {
                 switch (i) {
                 case 0:
-                    func_002447A8(Slots, 23.0f, 100.0f, picture->Texture, 0, 1.0f, 192.0f, 7);
+                    func_002447A8(Slots, picture->Texture, 23.0f, 100.0f, 0, 1.0f, 192.0f, 7);
                     break;
                 case 1:
-                    func_002447A8(Slots, 360.0f, 100.0f, picture->Texture, 0, 1.0f, 192.0f, 7);
+                    func_002447A8(Slots, picture->Texture, 360.0f, 100.0f, 0, 1.0f, 192.0f, 7);
                     break;
                 }
             }
@@ -1894,7 +1930,7 @@ void cRiderRankingLoad::unknownSlot7()
         func_0014EED0(&Slots[0], 10.0f, 0.0f, 0, 0.9f, 0.9f);
         tLoadPicture* picture = &Pictures[0];
         if (picture->Unknown00 == 1) {
-            func_002447A8(Slots, 23.0f, 150.0f, picture->Texture, 0, 1.0f, 192.0f, 7);
+            func_002447A8(Slots, picture->Texture, 23.0f, 150.0f, 0, 1.0f, 192.0f, 7);
         }
         func_00244540(Slots, D_00337C58->Unknown08);
     }
