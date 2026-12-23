@@ -15,10 +15,10 @@ public:
     };
 
     // Virtual slots in the order of the retail vtable; each takes an index into the tables.
-    virtual int func_00179860(int index);
-    virtual int func_00179890(int index);
-    virtual int func_001798C8(int index);
-    virtual int func_00179900(int index);
+    virtual bool func_00179860(int index);
+    virtual bool func_00179890(int index);
+    virtual bool func_001798C8(int index);
+    virtual bool func_00179900(int index);
 
     void func_00179238(cPadDevice* pad);
     bool func_00179758(int index);
