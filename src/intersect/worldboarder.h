@@ -15,6 +15,7 @@ class cBoarderSphereTree {
 public:
     cBoarderSphereTree();
     ~cBoarderSphereTree();
+    void func_00236050(float value);
     void func_00236128(t4Matrix* matrices);
     cBoarderSphereTree& operator=(const cBoarderSphereTree& tree);
     void ApplyTransform(const t4Matrix& matrix);

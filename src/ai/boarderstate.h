@@ -20,7 +20,8 @@ class tAIUnknownSlot {
 public:
     /* 0x00 */ float Unknown00; // the squared distance to the other rider in the ground plane (function 0x115A80)
     /* 0x04 */ float Unknown04; // the direction to him
-    /* 0x08 */ char Unknown08[8];
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
     /* 0x10 */ signed char Unknown10;
     /* 0x11 */ signed char Unknown11;
     /* 0x12 */ signed char Unknown12;
@@ -37,8 +38,22 @@ public:
 // (func_00260CB8, in the table D_00346488), which the replay reader looks up again when it restores the rider.
 class tAIUnknownCell {
 public:
+    // Descriptive name. In line in function 0x116AB8, which stores through a pointer to this object.
+    void clear()
+    {
+        Unknown00 = 0;
+        Unknown04 = 0;
+        Unknown06 = 0;
+        Unknown08 = 0;
+        Unknown0C = 0;
+        Unknown14 = Unknown12 = Unknown10 = 0xFFFF;
+    }
+
     /* 0x00 */ void* Unknown00;
-    /* 0x04 */ char Unknown04[0xC];
+    /* 0x04 */ short Unknown04;
+    /* 0x06 */ short Unknown06;
+    /* 0x08 */ int Unknown08;
+    /* 0x0C */ int Unknown0C;
     /* 0x10 */ unsigned short Unknown10;
     /* 0x12 */ unsigned short Unknown12;
     /* 0x14 */ unsigned short Unknown14;
@@ -54,6 +69,13 @@ struct tBoarderValue : t3vect {
     {
         Vector.Z = 0.0f;
         Vector.X = 0.0f;
+        Vector.Y = 0.0f;
+    }
+    // Descriptive name: func_001230E0 in line, as in function 0x116AB8.
+    void set(float value)
+    {
+        Vector.Z = value;
+        Vector.X = value;
         Vector.Y = 0.0f;
     }
 };
@@ -109,7 +131,8 @@ public:
     /* 0x130 */ t4Vector Unknown140; // 16-byte aligned: the state starts at 0x10 of the rider, not at 4
     /* 0x140 */ t4Vector Unknown150;
     /* 0x150 */ float Unknown160; // read by the audio (func_0021A6F0)
-    /* 0x154 */ char Unknown164[8];
+    /* 0x154 */ int Unknown164;
+    /* 0x158 */ int Unknown168;
     /* 0x15C */ int Unknown16C;
     /* 0x160 */ char Unknown170[0x10];
     /* 0x170 */ t4Vector Unknown180;
@@ -124,12 +147,13 @@ public:
     /* 0x1B0 */ float Unknown1C0;
     /* 0x1B4 */ char Unknown1C4[4];
     /* 0x1B8 */ int Unknown1C8;
-    /* 0x1BC */ char Unknown1CC[4];
+    /* 0x1BC */ int Unknown1CC;
     /* 0x1C0 */ float Unknown1D0; // an angle, in radians
     /* 0x1C4 */ float Unknown1D4; // another
-    /* 0x1C8 */ char Unknown1D8[4];
+    /* 0x1C8 */ int Unknown1D8;
     /* 0x1CC */ int Unknown1DC;
-    /* 0x1D0 */ char Unknown1E0[8];
+    /* 0x1D0 */ char Unknown1E0[4];
+    /* 0x1D4 */ int Unknown1E4;
     /* 0x1D8 */ int Unknown1E8;
     /* 0x1DC */ int Unknown1EC;
     /* 0x1E0 */ tBoarderValue Unknown1F0;
@@ -148,7 +172,20 @@ public:
     /* 0x270 */ float Unknown280;
     /* 0x274 */ tBoarderValue Unknown284;
     /* 0x280 */ int Unknown290; // the rider's surface type (cBXAudio::Surface)
-    /* 0x284 */ char Unknown294[0x7C];
+    /* 0x284 */ float Unknown294;
+    /* 0x288 */ float Unknown298;
+    /* 0x28C */ int Unknown29C;
+    /* 0x290 */ t4Vector Unknown2A0;
+    /* 0x2A0 */ char Unknown2B0[0x20];
+    /* 0x2C0 */ t4Vector Unknown2D0;
+    /* 0x2D0 */ char Unknown2E0[4];
+    /* 0x2D4 */ int Unknown2E4;
+    /* 0x2D8 */ char Unknown2E8[8];
+    /* 0x2E0 */ t4Vector Unknown2F0;
+    /* 0x2F0 */ int Unknown300;
+    /* 0x2F4 */ int Unknown304;
+    /* 0x2F8 */ int Unknown308;
+    /* 0x2FC */ int Unknown30C;
     /* 0x300 */ int Unknown310;
     /* 0x304 */ char Unknown314[0xC];
     /* 0x310 */ t4vect Unknown320; // dotted with Unknown150 by the audio (func_0021A6A8)
@@ -183,7 +220,8 @@ public:
     /* 0x420 */ tAIUnknownCell Unknown430;
     /* 0x438 */ float Unknown448;
     /* 0x43C */ float Unknown44C; // the alpha cBlackFadeOverlay draws with
-    /* 0x440 */ char Unknown450[0x10];
+    /* 0x440 */ t3Vector Unknown450;
+    /* 0x44C */ char Unknown45C[4];
     /* 0x450 */ int Unknown460;
     /* 0x454 */ tAIUnknownEntry* Unknown464;
     /* 0x458 */ char Unknown468[8];

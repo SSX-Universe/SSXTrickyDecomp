@@ -434,7 +434,8 @@ public:
     /* 0x390 */ char Unknown390[4];
 };
 
-// What the rider keeps at 0x79C: a pair of timers first. Size 0x3F24.
+// What the rider keeps at 0x79C: a pair of timers first (the size of the object isn't known).
+// What the rider keeps at 0x79C: a pair of timers first (0x3F24 bytes, up to the next member).
 class cAIUnknown79C {
 public:
     cAIUnknown79C();
@@ -446,6 +447,8 @@ public:
     void func_002083D8(t4Matrix* matrix);
     void func_002083E8(t4Matrix* matrix);
     void func_00208400();
+    // Descriptive name. In line in functions 0x116AB8 and 0x2021F8, which read it through a pointer to this object.
+    int isLoaded() const { return Unknown3F14; }
 
     /* 0x00 */ cAIUnknown79CTimer First;
     /* 0x10 */ cAIUnknown79CTimer Second;

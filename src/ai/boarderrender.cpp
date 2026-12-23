@@ -880,7 +880,7 @@ INCLUDE_ASM("ai/boarderrender", func_001364D0__15cBoarderHandler);
 // Draws the rider and what goes with him: the trails, the displays above him and his shadow.
 void cBoarderHandler::func_001364D0()
 {
-    if (!Unknown46B0 || D_00337C58->Unknown730->Unknown1C->CurrentAIState == 6 || Unknown448 == 0.0f) {
+    if (!Unknown79C.Unknown3F14 || D_00337C58->Unknown730->Unknown1C->CurrentAIState == 6 || Unknown448 == 0.0f) {
         return;
     }
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;

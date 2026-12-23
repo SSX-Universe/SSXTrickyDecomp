@@ -18,6 +18,7 @@ public:
     // Descriptive name. In line in the rider's constructor (__8cBoarder), which stores through a pointer to this
     // object kept in a register: a direct store to the rider's member doesn't give that.
     void setRider(cBoarder* rider) { Unknown60 = rider; }
+    void func_00123AB8();
     void func_00123F08(cBxReplayFrame* frame);
     void func_00123F30(cBxReplayFrame* frame);
 
@@ -152,7 +153,7 @@ public:
     /* 0x130 */ char Unknown130[0x28];
     /* 0x158 */ int Unknown158;
     /* 0x15C */ tRiderScoreEvent Events[12];
-    /* 0x24C */ int Unknown24C;
+    /* 0x24C */ cBoarder* Unknown24C; // the rider
     /* 0x250 */ char Unknown250[0x70];
 };
 

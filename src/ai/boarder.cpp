@@ -5,6 +5,7 @@
 #endif
 #include "ai/ai.h"
 #include "sound/bxaudio.h"
+#include "bx/bxutil.h"
 #include "realmem.h"
 #include "math/eamath.h"
 #include "ai/aiworld.h"
@@ -21,7 +22,6 @@ static tRGB BoarderNavy = tRGB(0.0f, 0.0f, 0.5f);
 
 // An unnamed table: three groups of 15 records of four words for each of the entries' Unknown5C.
 extern int D_00333098[][3][60];
-unsigned int func_0023D4D8();
 bool func_00196858(cAIPath* arg, float value);
 
 // Descriptive name: the direction of a vector in the ground plane.
@@ -211,6 +211,122 @@ void cBoarder::func_00116A88(int flag)
 #endif
 
 INCLUDE_ASM("ai/boarder", func_00116AB8__8cBoarder);
+#ifdef SKIP_ASM
+// 89.8%, see doc/problematic_functions.md
+// Puts the rider at the start of his path and resets him.
+void cBoarder::func_00116AB8()
+{
+    Unknown2F0 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+    Unknown448 = 1.0f;
+    Unknown104 = 0.0f;
+    Unknown108 = 0;
+    Unknown2E4 = 0;
+    Unknown300 = 0;
+    Unknown1D8 = 0;
+    Unknown284.set(1.0f);
+    Unknown304 = 0;
+    Unknown29C = 0;
+    Unknown384 = 0;
+    Unknown388 = 0;
+    func_0011F3B8(0.0f, 0);
+    func_0011F3F8(0);
+    Unknown46C0.func_0015EE30();
+    for (int i = 0; i < 50; i++) {
+        Unknown4AE0[i] = t4Matrix::Identity;
+    }
+    Unknown470.func_00236128(Unknown79C.Unknown3CF8 ? Unknown79C.Unknown3CF8->Unknown4 : 0);
+    Unknown470.func_00236050(Unknown464->Unknown60);
+    Unknown430.clear();
+    Unknown424 = 0;
+    Unknown428 = 0;
+
+    t4Vector direction = Unknown57A4->func_00197738(0.0f);
+    float angle = getDirection(direction.Vector.X, direction.Vector.Y);
+    t4Vector position = t4Vector(Unknown57A4->Start, 1.0f) + func_0011EA00() * direction;
+    func_0011CAE8(position, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), 0, angle, 0.0f);
+    if (Unknown79C.isLoaded()) {
+        func_00129628();
+    }
+    func_0011F610(4);
+    func_0011F608(1);
+    Unknown1E4 = 0x1A;
+    Unknown1E8 = 0;
+    Unknown1EC = 0;
+    Unknown18 = D_00337C58->Unknown730->Unknown78;
+    for (int i = 0; i < 6; i++) {
+        Slots[i].Unknown08 = 0;
+        Slots[i].Unknown00 = 1e10f;
+        Slots[i].Unknown0C = 0;
+        Slots[i].Unknown04 = 0.0f;
+        Slots[i].Unknown14 = Slots[i].Unknown10 = Unknown464->Unknown20[i][0];
+        Slots[i].Unknown11 = Unknown464->Unknown20[i][1];
+        Slots[i].Unknown12 = Unknown464->Unknown20[i][2];
+        Slots[i].Unknown13 = 0;
+        Slots[i].Unknown15 = Unknown464->Unknown20[i][3];
+        Slots[i].Unknown16 = 0;
+        Slots[i].Unknown18 = 0;
+        Slots[i].Unknown1A = 0;
+        Slots[i].Unknown1C = 0;
+    }
+
+    const tAIUnknown24Part64* part = &D_00337C58->Unknown730->Unknown24->Unknown64;
+    Unknown1CC = 0;
+    Unknown1B4 = Unknown464->Unknown40;
+    Unknown2D0 = Unknown140;
+    Unknown294 = part->Unknown1C;
+    Unknown298 = part->Unknown20;
+    Unknown290 = 1;
+    Unknown10C = -1;
+    Unknown16C = -1;
+    Unknown12C = 1.0f;
+    Unknown110 = 0;
+    Unknown42C = -1;
+    Unknown118 = 0;
+    Unknown13C = 0;
+    Unknown100 = -1;
+    Unknown418 = -1;
+    Unknown450 = t3Vector(Unknown140.Vector.X, Unknown140.Vector.Y, Unknown140.Vector.Z);
+    tAIUnknownRoster* roster = D_0032B390.getRoster();
+    Unknown30C = 0;
+    Unknown37C = 0.0f;
+    Unknown138 = 0.0f;
+    Unknown134 = 0.0f;
+    Unknown130 = 0.0f;
+    Unknown168 = 0;
+    Unknown374 = Unknown378 = Unknown57A0->Unknown38;
+    Unknown350 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    Unknown360 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    Unknown164 = 0;
+    Unknown308 = 0;
+    if (roster->Unknown31C == 8) {
+        for (int i = 0; i < D_00337FB8.NumTrackPaths; i++) {
+            cEventPath* path = &D_00337FB8.TrackPaths[i];
+            tPathEventNode* event = path->func_001977F0(13);
+            if (event) {
+                Unknown37C = path->Unknown38 - event->ParamStart;
+                break;
+            }
+        }
+        Unknown114 = 4;
+    } else {
+        Unknown114 = 0;
+    }
+    func_00118298();
+    Unknown380 = Unknown374;
+    if (roster->Unknown31C == 8) {
+        Unknown380 += D_00337FB8.func_00197EF0()->Unknown38 * 3.0f;
+    }
+    Unknown20 = 0;
+    Unknown1C = Unknown464->Unknown70;
+    Unknown24 = 0.0f;
+    Unknown28 = BXrand() & 3;
+    Unknown57B0.func_00123AB8();
+    Unknown5820.func_00155AA8();
+    Unknown5820.func_00155A20();
+    Unknown5820.Unknown24C = this;
+    Unknown1DC = 0;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_001170D0__8cBoarder);
 #ifdef SKIP_ASM
