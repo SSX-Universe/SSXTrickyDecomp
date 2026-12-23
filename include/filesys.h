@@ -6,6 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 int func_002CA6F8(int operation);
+void REAL__unpack_wrapper_(void* data, void* dest);
 int REAL__unpacksize_wrapper_(void* data);
 #endif
 int func_002C9488(const void* a, const void* b);

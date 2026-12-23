@@ -2,6 +2,7 @@
 #define AI_AI_H
 
 #include "math/vector.h"
+#include "ai/animbank.h"
 #include "math/matrix.h"
 
 class cPS2GraphicsMan;
@@ -634,14 +635,6 @@ public:
     /* 0x298 */ int Unknown298;
     /* 0x29C */ int Unknown29C;
 };
-
-// A game object the AI clears when it is destroyed (unnamed; the global D_003211A8, about 0x2D00 bytes: a table
-// of 0x1BE entries of 0x18 bytes at 0x724, with a list of pointers at 0x18).
-class cAIUnknown3211A8 {
-public:
-    void func_00159070();
-};
-extern cAIUnknown3211A8 D_003211A8;
 
 // Unnamed functions of the game's own code the AI calls.
 void func_0013BAD8(const char* name);

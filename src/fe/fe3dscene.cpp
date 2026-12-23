@@ -8,6 +8,7 @@
 #include "fe/fe3dstates_character.h"
 #include "fe/fe3dstates_title.h"
 #include "realmem.h"
+#include "ai/animbank.h"
 
 extern int D_0032E5F0;
 
@@ -25,7 +26,6 @@ extern char D_003470B8[];
 extern unsigned char D_003471F8;
 extern unsigned char D_00347200;
 int bxStringHash(char* name);
-extern char D_003211A8[];
 extern float D_003D2DF8[];
 extern float D_003D2E08[];
 extern float D_003D2E18[];
@@ -39,7 +39,6 @@ struct tFE3DUnknown3D2E28 {
     float Unknown18;
 };
 extern tFE3DUnknown3D2E28 D_003D2E28;
-void func_00158D18(void* object, int value);
 cListNode* func_0026FE50(cList* list, unsigned int hash);
 int func_0026CEF8(tFE3DUnknown74* record);
 
@@ -299,7 +298,7 @@ cFE3D::cFE3D(int flag)
     if (flag) {
         D_0032B390.Unknown3260 = 1;
     }
-    func_00158D18(D_003211A8, 0x7D3E8);
+    D_003211A8.func_00158D18(0x7D3E8);
     Unknown08 = 0;
     Unknown04 = D_0032B390.func_00164288();
     func_00263670(Unknown04);

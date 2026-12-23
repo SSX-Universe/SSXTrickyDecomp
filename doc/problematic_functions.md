@@ -5,6 +5,9 @@ form tried, so the next attempt starts from there. Remove the row when the funct
 
 | Function | Unit | Best | What differs | Tried |
 | --- | --- | --- | --- | --- |
+| `func_00159A80__13tSequenceAnim` | `_Unknown/tu_00157DA0` | 78.4% | Recursive child traversal uses a different saved register for the object and child array. | Tried indexed for loop, child array local and do loop. |
+| `__13tSequenceAnim` | `_Unknown/tu_00157DA0` | 77.6% | Array clearing and child pointer initialization scheduled differently. | Compared indexed and pointer loops, counter directions and store order. |
+| `func_00158798__14tAnimBankEntryii` | `_Unknown/tu_00157DA0` | 72.0% | Record address registers and float conversion scheduling differ. | Tried direct indexing and local record and frame values. |
 | `writeToReplayFrame__16cBoarderSequenceP14cBxReplayFrame` | `_Unknown/tu_00157DA0` | 73.4% | Compiler walks animation pointers directly instead of using the retail scaled index. | Tried paired IDs, separate locals, explicit state pointer and loop variants. |
 | `unknownSlot2__16cBoarderSequence` | `_Unknown/tu_00157DA0` | 91.7% | One missing hazard nop at the frame conversion. | Direct threshold comparison and base update. |
 | `func_00159B50__16cBoarderSequence` | `_Unknown/tu_00157DA0` | 91.6% | Retail constructs the all-ones fill with lui/ori and swaps the virtual call registers. | Tried -1 and 0xFFFFFFFF. |
