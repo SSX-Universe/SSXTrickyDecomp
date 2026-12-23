@@ -210,7 +210,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001B1278__19cRaceResultsOverlayP13tResultsRideri` | `ui/overlayman` | 84.9% | register allocation | results declared before entry: 88.6 before the rebase, not kept; floatToInt at its four sites |
 | `func_001B16F0__19cRaceResultsOverlay` | `ui/overlayman` | 96.7% | Retail forms the address of the roster (0x0032DB6C) again before each of the two tests of its count; ours keeps %hi(D_0032B390) in s6. | getRoster(), a getter of the roster for the count: 96.1% in both tests, 96.9% in the second only. A local pointer to the roster matches, but would be there only for that. |
 | `func_001C0058__19cRaceResultsOverlay` | `ui/overlayman` | 86.6% | not narrowed down further | first correct version |
-| `func_001C0050__20cViewHiScoresOverlayi` | `ui/overlayman` | 93.0% | not narrowed down further | first correct version |
 | `func_001C0058__16cNextRaceOverlay` | `ui/overlayman` | 96.9% | Retail loads the mode through the roster's own address and keeps the table in another register. | The mode through Roster.getMode() gives that load, but 94.8% in all; getRoster(), the mode not kept: no better. |
 | `__21cHiScoreRecordOverlayi` | `ui/overlayman` | 71.8% | retail copies the string into a local array that nothing reads | not reproduced: it would be a dead store |
 | `func_001C0050__21cHiScoreRecordOverlayi` | `ui/overlayman` | 91.4% | not narrowed down further | first correct version |

@@ -1474,24 +1474,24 @@ void cResultsOverlay::func_001C0058()
             bool plain = false;
             D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             D_00337FE8.scaleAlpha(Unknown70);
-            if (D_00338510[row] != -1 || D_003384F0[column] != -1) {
-                int style = D_003384F0[column];
-                if (style < D_00338510[row]) {
-                    style = D_00338510[row];
+            if (D_00338510[row] != kResultsColourNone || D_003384F0[column] != kResultsColourNone) {
+                tResultsColour colour = D_003384F0[column];
+                if (colour < D_00338510[row]) {
+                    colour = D_00338510[row];
                 }
-                switch (style) {
-                case 0:
+                switch (colour) {
+                case kResultsColourYellow:
                     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
                     D_00337FE8.scaleAlpha(Unknown70);
                     break;
-                case 1:
+                case kResultsColourOrange:
                     D_00337FE8.Colour.A = 1.0f;
                     D_00337FE8.Colour.R = 1.0f;
                     D_00337FE8.Colour.G = 0.5f;
                     D_00337FE8.Colour.B = 0.0f;
                     D_00337FE8.scaleAlpha(Unknown70);
                     break;
-                case 2:
+                case kResultsColourWhite:
                     plain = true;
                     D_00337FE8.func_0014EEE8(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
                     D_00337FE8.scaleAlpha(Unknown70);
@@ -2649,10 +2649,10 @@ void cRaceResultsOverlay::func_001C0050(int arg)
     UnknownC8 = false;
     UnknownC4 = 0;
     for (i = 0; i < 16; i++) {
-        D_00338510[i] = -1;
+        D_00338510[i] = kResultsColourNone;
     }
     for (i = 0; i < 8; i++) {
-        D_003384F0[i] = -1;
+        D_003384F0[i] = kResultsColourNone;
     }
     switch (D_0032B390.Roster.Unknown320) {
     case 4:
@@ -2802,12 +2802,12 @@ void cRaceResultsOverlay::func_001AF950()
         func_0017CE70(text, "%d%s", place, appText(suffix));
         func_001BFA30(0, i, text);
         if (roster->Entries[entry].Unknown65 == -1) {
-            D_00338510[i] = -1;
+            D_00338510[i] = kResultsColourNone;
             func_001BFA50(1, i, (D_00331EA8 + roster->Entries[entry].Unknown38)->Unknown04);
             func_001BFA50(2, i, "");
             func_001A6BA0(results->Unknown18[entry], func_001BFA70(3, i));
         } else {
-            D_00338510[i] = 0;
+            D_00338510[i] = kResultsColourYellow;
             func_001BFA50(1, i, roster->Entries[entry].Name);
             func_001BFA50(2, i, "");
             func_001A6BA0(results->Unknown18[entry], func_001BFA70(3, i));
@@ -2904,9 +2904,9 @@ void cRaceResultsOverlay::func_001B0188()
         func_0017CE70(text, "%d%s", place, appText(suffix));
         func_001BFA30(0, i, text);
         if (roster->Entries[entry].Unknown65 == -1) {
-            D_00338510[i] = -1;
+            D_00338510[i] = kResultsColourNone;
         } else {
-            D_00338510[i] = 0;
+            D_00338510[i] = kResultsColourYellow;
         }
         func_001BFA50(1, i, roster->Entries[entry].Name);
         if (D_0032B390.func_00164288() == 1) {
@@ -2979,10 +2979,10 @@ void cRaceResultsOverlay::func_001B0BB8()
     Unknown18 = 320.0f;
     int i;
     for (i = 0; i < 16; i++) {
-        D_00338510[i] = -1;
+        D_00338510[i] = kResultsColourNone;
     }
     for (i = 0; i < 8; i++) {
-        D_003384F0[i] = -1;
+        D_003384F0[i] = kResultsColourNone;
     }
     if (Unknown0C) {
         cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, appText(0x18D));
@@ -3051,16 +3051,16 @@ void cRaceResultsOverlay::func_001B0BB8()
             for (i = 0; i < UnknownE8; i++) {
                 switch (UnknownD0[i]) {
                 case 0:
-                    D_003384F0[1] = 0;
+                    D_003384F0[1] = kResultsColourYellow;
                     break;
                 case 1:
-                    D_003384F0[4] = 0;
+                    D_003384F0[4] = kResultsColourYellow;
                     break;
                 }
             }
         }
     }
-    D_00338510[0] = 0;
+    D_00338510[0] = kResultsColourYellow;
     D_003382D0[0].Unknown04 = 0;
     D_003382D0[1].Unknown04 = 3;
     cResultsOverlay::Unknown04 = func_001B0998(&D_003382D0[0]);
@@ -3151,10 +3151,10 @@ void cRaceResultsOverlay::func_001B16F0()
     int i;
     int rows = cResultsOverlay::Unknown04;
     for (i = 0; i < rows; i++) {
-        D_00338510[i] = -1;
+        D_00338510[i] = kResultsColourNone;
     }
     for (i = 0; i < 8; i++) {
-        D_003384F0[i] = -1;
+        D_003384F0[i] = kResultsColourNone;
     }
     cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, appText(0xDB6));
     cResultsOverlay::Unknown34++;
@@ -3634,7 +3634,6 @@ cViewHiScoresOverlay::cViewHiScoresOverlay()
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__20cViewHiScoresOverlayi);
 #ifdef SKIP_ASM
-// 93.0%, see doc/problematic_functions.md
 void cViewHiScoresOverlay::func_001C0050(int arg)
 {
     cBackdropOverlay::func_001C0050(arg);
@@ -3642,20 +3641,20 @@ void cViewHiScoresOverlay::func_001C0050(int arg)
     cResultsOverlay::Unknown38 = 0;
     cResultsOverlay::Unknown34 = 0;
     func_001AAE10(static_cast<tOverlayPicture*>(func_001C0020(0x37))->Unknown08 + 10.0f + 7.0f + 23.0f + 39.0f, 3.0f);
-    D_003384D0[0] = kResultsAlignLeft;
     D_00338598[0] = 131.0f;
-    D_003384D0[1] = kResultsAlignLeft;
     D_00338598[1] = 214.0f;
-    D_003384D0[2] = kResultsAlignLeft;
     D_00338598[2] = 342.0f;
-    D_003384D0[3] = kResultsAlignRight;
     D_00338598[3] = 415.0f;
     D_00338598[4] = 505.0f;
+    D_003384D0[0] = kResultsAlignLeft;
+    D_003384D0[1] = kResultsAlignLeft;
+    D_003384D0[2] = kResultsAlignLeft;
+    D_003384D0[3] = kResultsAlignRight;
     for (int i = 0; i < 16; i++) {
-        D_00338510[i] = -1;
+        D_00338510[i] = kResultsColourNone;
     }
     for (int i = 0; i < 8; i++) {
-        D_003384F0[i] = -1;
+        D_003384F0[i] = kResultsColourNone;
     }
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 != 7) {
@@ -3687,11 +3686,11 @@ void cViewHiScoresOverlay::func_001C0050(int arg)
         func_001BFAB0(3, appText(0xE5E));
     }
     for (int i = 0; i < 8; i++) {
-        D_003384F0[i] = -1;
+        D_003384F0[i] = kResultsColourNone;
     }
     for (int i = 0; i < part->Count; i++) {
         tAIUnknownCourseEntry* entry = &part->Entries[i];
-        D_00338510[i] = -1;
+        D_00338510[i] = kResultsColourNone;
         func_001BFA08(0, i, i + 1);
         func_001BFA50(1, i, entry->Unknown00);
         func_001BFA50(2, i, (D_00331EA8 + entry->Unknown0C)->Unknown04);
@@ -3753,10 +3752,10 @@ void cNextRaceOverlay::func_001C0050(int arg)
     cResultsOverlay::Unknown34 = 0;
     Entries[0].Set(0, appText(0x18D));
     for (int i = 0; i < 16; i++) {
-        D_00338510[i] = -1;
+        D_00338510[i] = kResultsColourNone;
     }
     for (int i = 0; i < 8; i++) {
-        D_003384F0[i] = -1;
+        D_003384F0[i] = kResultsColourNone;
     }
     Unknown1D8 = 0;
     switch (D_0032B390.Roster.Unknown320) {
@@ -3787,7 +3786,7 @@ void cNextRaceOverlay::func_001C0048(int arg)
 
 INCLUDE_ASM("ui/overlayman", func_001B4250__16cNextRaceOverlay);
 #ifdef SKIP_ASM
-// 97.8%, see doc/problematic_functions.md
+// 99.1%, see doc/problematic_functions.md
 void cNextRaceOverlay::func_001B4250()
 {
     if (D_0032B390.func_00164288() == 1) {
@@ -3824,7 +3823,7 @@ void cNextRaceOverlay::func_001B4250()
     for (int i = 0; i < roster->Count; i++) {
         if (roster->Entries[i].Unknown65 == -1) {
             func_001BFA50(0, line, roster->Entries[i].Name);
-            D_00338510[line] = -1;
+            D_00338510[line] = kResultsColourNone;
             line++;
         }
     }
@@ -3833,14 +3832,13 @@ void cNextRaceOverlay::func_001B4250()
 
 INCLUDE_ASM("ui/overlayman", func_001B44C0__16cNextRaceOverlay);
 #ifdef SKIP_ASM
-// 94.8%, see doc/problematic_functions.md
 void cNextRaceOverlay::func_001B44C0()
 {
     const char* points[3];
     char text[0x10];
     tAIUnknownRoster* roster = D_0032B390.getRoster();
-    func_001BFBE0(1, 410.0f);
     func_001BFBE0(0, 131.0f);
+    func_001BFBE0(1, 410.0f);
     Unknown08 = 1;
     Unknown04 = 0;
     tAIUnknownCourseEntry* entry = D_0032B390.func_00163468(1, roster->Unknown31C)->Entries;
@@ -4193,10 +4191,10 @@ void cUnlockedOverlay::func_001C0050(int arg)
     cResultsOverlay::Unknown34 = 0;
     Entries[0].Set(0, appText(0x18D));
     for (i = 0; i < 16; i++) {
-        D_00338510[i] = 2;
+        D_00338510[i] = kResultsColourWhite;
     }
     for (i = 0; i < 8; i++) {
-        D_003384F0[i] = 2;
+        D_003384F0[i] = kResultsColourWhite;
     }
     func_001BFB20("");
     Unknown1A8 = 0;
@@ -4428,10 +4426,10 @@ void cHiScoreRecordOverlay::func_001C0050(int arg)
     cResultsOverlay::Unknown38 = 0;
     cResultsOverlay::Unknown34 = 0;
     for (int i = 0; i < 16; i++) {
-        D_00338510[i] = -1;
+        D_00338510[i] = kResultsColourNone;
     }
     for (int i = 0; i < 8; i++) {
-        D_003384F0[i] = -1;
+        D_003384F0[i] = kResultsColourNone;
     }
     MEM_fill(Unknown064, 0, 0xB);
     tAIUnknownCoursePart* part = 0;
@@ -4736,7 +4734,7 @@ int cHiScoreRecordOverlay::func_001B81B8()
         tAIUnknownCourseEntry* entry = &part->Entries[i];
         func_001BFA08(0, i, i + 1);
         if (entry == record->Unknown0C) {
-            D_00338510[i] = 2;
+            D_00338510[i] = kResultsColourWhite;
             Unknown054 = D_00338550[i];
             D_00343050->func_00232240(i);
             if (Unknown114) {
@@ -4744,7 +4742,7 @@ int cHiScoreRecordOverlay::func_001B81B8()
                 func_0017CE38(Unknown070, appText(0x114), Unknown064);
             }
         } else {
-            D_00338510[i] = -1;
+            D_00338510[i] = kResultsColourNone;
             func_001BFA50(1, i, entry->Unknown00);
         }
         func_001BFA50(2, i, (D_00331EA8 + entry->Unknown0C)->Unknown04);

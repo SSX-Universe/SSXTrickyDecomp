@@ -30,8 +30,16 @@ enum tResultsAlign {
     kResultsAlignRight = 2,
 };
 extern tResultsAlign D_003384D0[8];
-extern int D_003384F0[8];
-extern int D_00338510[16]; // the pad each line belongs to, -1 for none
+// Descriptive names, from the colours func_001C0058 of cResultsOverlay draws them in. The higher of a cell's row and column
+// counts. An enum and not an int: in func_001C0050__20cViewHiScoresOverlayi the stores don't stop a load of an int.
+enum tResultsColour {
+    kResultsColourNone = -1, // white, like kResultsColourWhite
+    kResultsColourYellow = 0,
+    kResultsColourOrange = 1,
+    kResultsColourWhite = 2,
+};
+extern tResultsColour D_003384F0[8];   // of each column
+extern tResultsColour D_00338510[16];  // of each row
 extern float D_00338598[];
 extern float D_00338550[17];
 
