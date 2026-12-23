@@ -13,7 +13,7 @@ INCLUDE_ASM("object/objnodes", func_0017DF00__15cTerrainObjNode);
 void cTerrainObjNode::func_0017DF00()
 {
     cAIUnknown730* game = D_00337C58->Unknown730;
-    const cAIUnknownView* view = &game->Views[game->CurrentView].View;
+    const cAIUnknownView* view = &game->func_00181D28()->View;
     float value = 30000.0f;
     if (game != 0 || game->Unknown2C != 0) {
         if (game->Unknown298 >= 2) {

@@ -60,8 +60,8 @@ INCLUDE_ASM("ai/ai", func_00110A40__3cAI);
 void cAI::func_00110A40()
 {
     const char* list = D_0032EDC0.func_00169BB8();
-    D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
-    D_00337C58->Unknown730->Views[0].Unknown10->func_00175DE0(list, 1);
+    D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
+    D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175DE0(list, 1);
     func_001FF2B0(D_00337C58->Unknown72C, 1.0f);
 }
 #endif
@@ -93,7 +93,7 @@ int cAI::func_00110AB8()
     }
     if (pressed) {
         func_00110980();
-        D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+        D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
     }
     return pressed;
 }

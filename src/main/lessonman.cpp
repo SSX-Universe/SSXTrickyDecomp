@@ -480,7 +480,7 @@ INCLUDE_ASM("main/lessonman", func_0014D138__FP10cLessonManP14cScreenOverlay);
 void func_0014D138(cLessonMan* man, cScreenOverlay* overlay)
 {
     static_cast<cBackdropOverlay*>(overlay)->func_001A9BB8(man->Unknown53C, 4);
-    cLessonUnknown5820* record = &reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->Views[0].Unknown14)->Unknown5820;
+    cLessonUnknown5820* record = &reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->func_00181D40(0)->Unknown14)->Unknown5820;
     char name[0x100];
     libc__strcpy_newlib_(name, func_00157978(record));
     D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
@@ -577,11 +577,11 @@ void cLessonMan::func_0014D7D0()
     gBucketMan.purgeBucket(13);
     gBucketMan.purgeBucket(4);
     D_00337C58->Unknown730->Unknown38->func_001A7860(12, 0);
-    D_00337C58->Unknown730->Views[0].Unknown10->func_00173A98();
+    D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00173A98();
     func_00136EA0(D_00337C58->Unknown730->Unknown1C->Unknown8C[0]->Unknown0->Unknown5AE0);
     func_00115DC0(D_00337C58->Unknown730->Unknown14);
     D_00337C58->Unknown730->LessonMan->func_0014D898();
-    D_00337C58->Unknown730->Views[0].Unknown10->func_00177DB0();
+    D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00177DB0();
     func_00174C48();
 }
 #endif
@@ -694,7 +694,7 @@ void cLessonIntroHandler::OnGainState(cLessonMan& man)
 {
     D_00343050->func_00228D10(0);
     D_00343050->func_00231398(0);
-    D_00337C58->Unknown730->Views[0].Unknown10->func_00175DE0("RaceInBlocks2", 0);
+    D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175DE0("RaceInBlocks2", 0);
     D_00337C58->Unknown730->Unknown38->func_001A7848(10, -1);
 }
 #endif
@@ -718,7 +718,7 @@ INCLUDE_ASM("main/lessonman", OnUpdate__19cLessonStartHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonStartHandler::OnUpdate(cLessonMan& man)
 {
-    if (!D_00337C58->Unknown730->Views[0].Unknown10->func_00175E50()) {
+    if (!D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175E50()) {
         man.func_0014BAA8(kLessonStateWait);
     }
 }
@@ -967,7 +967,7 @@ void cLessonPracticeHandler::OnGainState(cLessonMan& man)
     man.func_0014B768();
     int choices[] = {0x241, 0x243, 0x132};
     man.UnknownAC = choices[BXrand() % 3];
-    reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->Views[0].Unknown14)->Unknown5A70 = 0;
+    reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->func_00181D40(0)->Unknown14)->Unknown5A70 = 0;
     D_00343050->func_00228D10(0);
     D_00337C58->Unknown730->Unknown38->func_001A7860(10, -1);
     D_00337C58->Unknown730->Unknown38->func_001A7848(14, -1);
@@ -983,7 +983,7 @@ void cLessonPracticeHandler::OnUpdate(cLessonMan& man)
         man.func_0014BAA8(kLessonStatePracticeEnd);
         return;
     }
-    if (func_002FD260(func_00157978(&reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->Views[0].Unknown14)->Unknown5820))) {
+    if (func_002FD260(func_00157978(&reinterpret_cast<cLessonUnknownA4*>(D_00337C58->Unknown730->func_00181D40(0)->Unknown14)->Unknown5820))) {
         man.Unknown64 = 1;
     }
 }

@@ -2355,7 +2355,7 @@ void cPopFinishOverlay::func_001A88F8()
                 switch (D_0032B390.Roster.Unknown320) {
                 case 3:
                 case 5: {
-                    cBoarder* boarder = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[i].Unknown14);
+                    cBoarder* boarder = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(i)->Unknown14);
                     int score = boarder->Unknown5820.Unknown74.Unknown7C;
                     if (!(static_cast<float>(boarder->Unknown418) <= 0.0f)) {
                         func_0017CE70(Entries[i].Unknown16, "%d", score);
@@ -2387,7 +2387,7 @@ void cPopFinishOverlay::func_001A88F8()
                     break;
                 }
                 case 9: {
-                    cBoarder* boarder = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[i].Unknown14);
+                    cBoarder* boarder = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(i)->Unknown14);
                     Entries[i].Unknown00 = 1;
                     func_001A6BA0(boarder->func_0011F2A0(), Entries[i].Unknown16);
                     break;
@@ -2397,7 +2397,7 @@ void cPopFinishOverlay::func_001A88F8()
                     if (D_0032B390.Roster.Unknown320 == 2 || (D_0032B390.Roster.Unknown320 == 4 && D_0032B390.func_001635B0() == 2)) {
                         Entries[i].Unknown00 = 1;
                     }
-                    cBoarder* boarder = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[i].Unknown14);
+                    cBoarder* boarder = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(i)->Unknown14);
                     int place = boarder->Unknown110;
                     int medal = func_0016BB58(place);
                     Entries[i].Unknown14[0] = place + '1';

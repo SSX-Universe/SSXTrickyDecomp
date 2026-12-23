@@ -299,7 +299,7 @@ cBoarder* cBXAudio::GetFocusRider(int viewport)
             }
         }
     } else {
-        return reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[viewport].Unknown14);
+        return reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(viewport)->Unknown14);
     }
     return D_00337C58->Unknown730->func_001814A8(0);
 }
@@ -3114,7 +3114,7 @@ INCLUDE_ASM("sound/bxaudio", GetCameraPos__8cBXAudioi);
 t4vect* cBXAudio::GetCameraPos(int viewport)
 {
     if (D_00337C58->Unknown730) {
-        return &D_00337C58->Unknown730->Views[viewport].View.Position;
+        return &D_00337C58->Unknown730->func_00181D40(viewport)->View.Position;
     }
     cList* scene = &D_00337C58->Unknown734->Scene;
     cFE3DThing* camera = static_cast<cFE3DThing*>(func_0026FE50(scene, bxStringHash("cFE3DCameraAnimated")));

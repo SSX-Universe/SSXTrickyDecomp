@@ -211,7 +211,7 @@ bool cAIUnknown730::func_0017F1F0(int id)
     int best = 0;
     int bestValue = 30000;
     for (int i = 0; i < Unknown298; i++) {
-        cBoarder* rider = Views[i].Unknown14;
+        cBoarder* rider = func_00181D40(i)->Unknown14;
         if (rider->Unknown110 < bestValue) {
             best = rider->Unknown460;
             bestValue = rider->Unknown110;
@@ -226,7 +226,7 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F328__13cAIUnknown730);
 void cAIUnknown730::func_0017F328()
 {
     for (int i = 0; i < Unknown298; i++) {
-        Views[i].Unknown10->func_00177DB0();
+        func_00181D40(i)->Unknown10->func_00177DB0();
     }
 }
 #endif
@@ -284,7 +284,7 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", func_001802B8__13cAIUnknown730);
 void cAIUnknown730::func_001802B8()
 {
     for (int i = 0; i < Unknown298; i++) {
-        delete Views[i].Unknown10;
+        delete func_00181D40(i)->Unknown10;
     }
     delete CamControl;
 }
@@ -299,15 +299,15 @@ void func_00180350(cAIUnknown730* game)
     int height = D_00337C58->Unknown724->GetScreenHeight();
     switch (game->Unknown298) {
         case 1:
-            game->Views[0].Window = tRect(0, 0, width, height);
+            game->func_00181D40(0)->Window = tRect(0, 0, width, height);
             break;
         case 2:
             if (game->Unknown29C) {
-                game->Views[0].Window = tRect(0, 0, width / 2 - 2, height);
-                game->Views[1].Window = tRect(width / 2 + 2, 0, width / 2 - 2, height);
+                game->func_00181D40(0)->Window = tRect(0, 0, width / 2 - 2, height);
+                game->func_00181D40(1)->Window = tRect(width / 2 + 2, 0, width / 2 - 2, height);
             } else {
-                game->Views[0].Window = tRect(0, 0, width, height / 2 - 2);
-                game->Views[1].Window = tRect(0, height / 2 + 2, width, height / 2 - 2);
+                game->func_00181D40(0)->Window = tRect(0, 0, width, height / 2 - 2);
+                game->func_00181D40(1)->Window = tRect(0, height / 2 + 2, width, height / 2 - 2);
             }
             break;
     }
@@ -345,7 +345,7 @@ int cAIUnknown730::func_00180760()
     if (D_0032DE8C == 5 || D_0032DE8C == 3) {
         float best = 0.0f;
         for (int i = 0; i < Unknown298; i++) {
-            float score = Views[i].Unknown14->Unknown5820.Unknown74.Unknown7C;
+            float score = func_00181D40(i)->Unknown14->Unknown5820.Unknown74.Unknown7C;
             if (best < score || leader == -1) {
                 best = score;
                 leader = i;
@@ -354,7 +354,7 @@ int cAIUnknown730::func_00180760()
     } else {
         float best = 0.0f;
         for (int i = 0; i < Unknown298; i++) {
-            float value = Views[i].Unknown14->Unknown418;
+            float value = func_00181D40(i)->Unknown14->Unknown418;
             if (value < best || leader == -1) {
                 best = value;
                 leader = i;
@@ -389,9 +389,9 @@ void cAIUnknown730::func_00180A10()
 {
     func_00180518();
     for (int i = 0; i < Unknown294; i++) {
-        Views[i].Unknown10->func_00173A98();
+        func_00181D40(i)->Unknown10->func_00173A98();
     }
-    Views[0].Unknown10->func_00175EB8(1);
+    func_00181D40(0)->Unknown10->func_00175EB8(1);
     func_00174C48();
     if (Unknown40) {
         Unknown40->func_0018EBD0();
@@ -416,9 +416,9 @@ void func_00180B58(cAIUnknown730* game)
 {
     game->func_00180518();
     for (int i = 0; i < game->Unknown294; i++) {
-        game->Views[i].Unknown10->func_00173A98();
+        game->func_00181D40(i)->Unknown10->func_00173A98();
     }
-    game->Views[0].Unknown10->func_00175EB8(1);
+    game->func_00181D40(0)->Unknown10->func_00175EB8(1);
     func_00174C48();
     if (game->Unknown40) {
         game->Unknown40->func_0018EBD0();
@@ -562,7 +562,7 @@ cBxCamera* func_00181470(int id)
 {
     cAIUnknown730* game = D_00337C58->Unknown730;
     if (id < game->Unknown294) {
-        return (&game->Views[id])->Unknown10;
+        return game->func_00181D40(id)->Unknown10;
     }
     return 0;
 }

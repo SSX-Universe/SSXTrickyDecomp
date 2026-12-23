@@ -1327,9 +1327,9 @@ void cBXAudio::func_00233BA0(cBoarder* rider, int count, int kind)
         D_00337C58->Unknown730->Unknown1C->Unknown88 >= 2 &&
         rider == GetFocusRider(-1)) {
         int player = 0;
-        if (reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[0].Unknown14) == rider) {
+        if (reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(0)->Unknown14) == rider) {
             player = 1;
-        } else if (reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->Views[1].Unknown14) == rider) {
+        } else if (reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(1)->Unknown14) == rider) {
             player = 2;
         }
         int trick;

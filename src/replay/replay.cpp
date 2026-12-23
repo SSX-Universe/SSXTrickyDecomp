@@ -759,7 +759,7 @@ void cReplay::func_00191298()
         func_00191830();
         break;
     case 9: {
-        D_00337C58->Unknown730->Views[0].Unknown10->func_00175EB8(1);
+        D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
         Unknown38EC.func_00195690();
         Unknown24 = D_00337C58->Unknown730->Unknown68;
         if (Unknown24 < 0) {
