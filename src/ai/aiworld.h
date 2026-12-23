@@ -1,6 +1,9 @@
 #ifndef AI_AIWORLD_H
 #define AI_AIWORLD_H
 
+// The inline members have out-of-line copies in ai/aiworld.cpp (#pragma implementation there).
+#pragma interface
+
 #include "ai/ai.h"
 #include "ai/airefman.h"
 #include "object/objunknown346488.h"
@@ -21,7 +24,7 @@ struct tAIWorldEntry {
 class cAIWorld : public cBxObjNode {
 public:
     cAIWorld(int bucket) : cBxObjNode(bucket) {}
-    virtual ~cAIWorld();
+    virtual ~cAIWorld() {}
     virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void readFromReplayFrame(cBxReplayFrame* data);

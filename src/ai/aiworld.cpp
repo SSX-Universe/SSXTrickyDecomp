@@ -1,14 +1,14 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "aiworld.h"
+#endif
 #include "ai/aiworld.h"
 #include "camera/camera.h"
 #include "math/eamath.h"
 #include "intersect/aifwddiff.h"
 
 extern cBxCache D_003464B0;
-extern float D_003BC090[3];
-extern float D_003BC080[3];
-extern float D_003BC070[3];
 
 // Descriptive name.
 static inline int getMin(const int& a, const int& b)
@@ -28,13 +28,64 @@ static inline int clamp(int value, int low, int high)
     return value < low ? low : (high < value ? high : value);
 }
 
+// Descriptive name: the object with an id of the table, 0 for the id 0xFFFF.
+static inline void* getObject(const cAIUnknownRefMan& man, int id)
+{
+    if (id == 0xFFFF) {
+        return 0;
+    }
+    return man.Table->Objects[id];
+}
+
+// Descriptive name: the number of the grid cell at a column and row, both kept inside the grid.
+static inline int getCell(const cAIUnknownRefMan& man, int x, int y)
+{
+    x = clamp(x, 0, man.Table->Unknown2C - 1);
+    y = clamp(y, 0, man.Table->Unknown30 - 1);
+    return y * man.Table->Unknown2C + x;
+}
+
 INCLUDE_ASM("ai/aiworld", func_00115DB8__FP8cAIWorld);
+#ifdef SKIP_ASM
+void func_00115DB8(cAIWorld* world)
+{
+    world->func_00115DF0();
+}
+#endif
 
 INCLUDE_ASM("ai/aiworld", func_00115DC0__FP8cAIWorld);
+#ifdef SKIP_ASM
+void func_00115DC0(cAIWorld* world)
+{
+    world->func_00115DF0();
+    func_00115FE8(world);
+}
+#endif
 
 INCLUDE_ASM("ai/aiworld", func_00115DE8__FP8cAIWorld);
+#ifdef SKIP_ASM
+void func_00115DE8(cAIWorld* world)
+{
+    world->func_00115DF0();
+}
+#endif
 
 INCLUDE_ASM("ai/aiworld", func_00115DF0__8cAIWorld);
+#ifdef SKIP_ASM
+void cAIWorld::func_00115DF0()
+{
+    tAIWorldEntry* entry = Entries;
+    int* slot = Slots;
+    for (int i = 0; i < 0x6C; i++) {
+        entry->Object = 0;
+        entry->Count = 0;
+        entry->Flag = 0;
+        *slot = -1;
+        entry++;
+        slot++;
+    }
+}
+#endif
 
 INCLUDE_ASM("ai/aiworld", update__8cAIWorld);
 #ifdef SKIP_ASM
@@ -100,29 +151,43 @@ void func_00115FE8(cAIWorld* world)
 
 INCLUDE_ASM("ai/aiworld", func_001160F8__8cAIWorldRC6t4vect);
 #ifdef SKIP_ASM
-// 41.6%, see doc/problematic_functions.md
+// 79.9%, see doc/problematic_functions.md
 void cAIWorld::func_001160F8(const t4vect& position)
 {
-    cAIUnknownRefTable* table = D_00346488.Resolver.Table;
-    int x = EA::Math::floatToInt((position.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28);
-    int y = EA::Math::floatToInt((position.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28);
     int maxX = 0;
     int maxY = 0;
     int minX = 0x7FFFFFFF;
     int minY = 0x7FFFFFFF;
-    maxX = getMax(maxX, x);
-    maxY = getMax(maxY, y);
-    minX = getMin(x - 2, minX);
-    minY = getMin(y - 2, minY);
-    maxX = table->Unknown2C - 1 < maxX ? table->Unknown2C - 1 : maxX;
-    maxY = table->Unknown30 - 1 < maxY ? table->Unknown30 - 1 : maxY;
-    minX = minX > -1 ? minX : 0;
-    minY = minY > -1 ? minY : 0;
+    cAIUnknownRefTable* table = D_00346488.Resolver.Table;
+    int x = EA::Math::floatToInt((position.Vector.X - table->Unknown04 + table->Unknown28) / table->Unknown28);
+    int y = EA::Math::floatToInt((position.Vector.Y - table->Unknown08 + table->Unknown28) / table->Unknown28);
+    if (maxX < x) {
+        maxX = x;
+    }
+    if (x - 2 < minX) {
+        minX = x - 2;
+    }
+    if (maxY < y) {
+        maxY = y;
+    }
+    if (y - 2 < minY) {
+        minY = y - 2;
+    }
+    if (table->Unknown2C - 1 < maxX) {
+        maxX = table->Unknown2C - 1;
+    }
+    if (minX < 0) {
+        minX = 0;
+    }
+    if (table->Unknown30 - 1 < maxY) {
+        maxY = table->Unknown30 - 1;
+    }
+    if (minY < 0) {
+        minY = 0;
+    }
     for (int i = minX; i <= maxX; i++) {
         for (int j = minY; j <= maxY; j++) {
-            int cellX = clamp(i, 0, D_00346488.Resolver.Table->Unknown2C - 1);
-            int cellY = clamp(j, 0, D_00346488.Resolver.Table->Unknown30 - 1);
-            func_00116420(cellY * D_00346488.Resolver.Table->Unknown2C + cellX);
+            func_00116420(getCell(D_00346488.Resolver, i, j));
         }
     }
 }
@@ -130,18 +195,13 @@ void cAIWorld::func_001160F8(const t4vect& position)
 
 INCLUDE_ASM("ai/aiworld", func_001162C0__8cAIWorld);
 #ifdef SKIP_ASM
-// 83.6%, see doc/problematic_functions.md
 void cAIWorld::func_001162C0()
 {
-    tAIWorldEntry* e = Entries;
-    int n = 0x6B;
-    do {
-        if (e->Object) {
-            e->Count--;
+    for (int i = 0; i < 0x6C; i++) {
+        if (Entries[i].Object) {
+            Entries[i].Count--;
         }
-        e++;
-        n--;
-    } while (n >= 0);
+    }
 }
 #endif
 
@@ -194,32 +254,30 @@ void cAIWorld::func_001163A0()
 
 INCLUDE_ASM("ai/aiworld", func_00116420__8cAIWorldi);
 #ifdef SKIP_ASM
-// 75.3%, see doc/problematic_functions.md
 void cAIWorld::func_00116420(int id)
 {
-    void* object;
-    if (id == 0xFFFF) {
-        object = 0;
-    } else {
-        object = D_00346488.Resolver.Table->Objects[id];
-    }
+    void* object = getObject(D_00346488.Resolver, id);
     if (object) {
         tAIWorldEntry* freeEntry = 0;
         int* freeSlot = 0;
+        tAIWorldEntry* entry = Entries;
+        int* slot = Slots;
         for (int i = 0; i < 0x6C; i++) {
-            if (Entries[i].Object == object) {
-                Entries[i].Count = 1;
+            if (entry->Object == object) {
+                entry->Count = 1;
                 return;
             }
-            if (!freeEntry && !Entries[i].Object) {
-                freeEntry = &Entries[i];
-                freeSlot = &Slots[i];
+            if (!freeEntry && !entry->Object) {
+                freeEntry = entry;
+                freeSlot = slot;
             }
+            entry++;
+            slot++;
         }
         *freeSlot = id;
-        freeEntry->Flag = 1;
         freeEntry->Object = object;
         freeEntry->Count = 1;
+        freeEntry->Flag = 1;
     }
 }
 #endif
@@ -234,53 +292,35 @@ void cAIWorld::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("ai/aiworld", readFromReplayFrame__8cAIWorldP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// 44.6%, see doc/problematic_functions.md
+// 97.9%, see doc/problematic_functions.md
 void cAIWorld::readFromReplayFrame(cBxReplayFrame* data)
 {
     func_001163A0();
     func_00115FE8(this);
-    data->read(reinterpret_cast<char*>(Slots), 0x1B0);
-    tAIWorldEntry* e = Entries;
+    data->read(reinterpret_cast<char*>(Slots), sizeof(Slots));
     int* slot = Slots;
-    int n = 0x6B;
-    do {
-        int id = *slot;
-        n--;
-        slot++;
-        if (id != -1) {
-            void* object = 0;
-            if (id != 0xFFFF) {
-                object = D_00346488.Resolver.Table->Objects[id];
-            }
-            e->Count = 1;
-            e->Object = object;
+    tAIWorldEntry* entry = Entries;
+    for (int i = 0; i < 0x6C; i++) {
+        if (*slot != -1) {
+            void* object = getObject(D_00346488.Resolver, *slot);
+            entry->Object = object;
+            entry->Count = 1;
             func_00260060(&D_00346488.Resolver, object);
-            e->Flag = 0;
+            entry->Flag = 0;
         } else {
-            e->Object = 0;
-            e->Count = 0;
-            e->Flag = 0;
+            entry->Object = 0;
+            entry->Count = 0;
+            entry->Flag = 0;
         }
-        e++;
-    } while (n >= 0);
+        slot++;
+        entry++;
+    }
 }
 #endif
 
-INCLUDE_ASM("ai/aiworld", func_001165C8__Fv);
+INCLUDE_ASM("ai/aiworld", _GLOBAL_$I$_$_8cAIWorld);
 #ifdef SKIP_ASM
-// 78.9%, see doc/problematic_functions.md
-void func_001165C8()
-{
-    D_003BC090[2] = 0.002f;
-    D_003BC090[0] = 1.0f;
-    D_003BC070[0] = 1.0f;
-    D_003BC090[1] = 0.0758f;
-    D_003BC080[0] = 1.0f;
-    D_003BC080[1] = 0.4746f;
-    D_003BC080[2] = 0.0f;
-    D_003BC070[1] = 0.9645f;
-    D_003BC070[2] = 0.0f;
-}
+#include "ui/overlaycolours.h"
 #endif
 
 INCLUDE_ASM("ai/aiworld", func_00116648__FP8cAIWorld);
@@ -291,13 +331,9 @@ void func_00116648(cAIWorld* world)
 }
 #endif
 
+// The destructor and the constructor are inline in ai/aiworld.h.
 INCLUDE_ASM("ai/aiworld", _$_8cAIWorld);
-#ifdef SKIP_ASM
-cAIWorld::~cAIWorld()
-{
-}
-#endif
 
-INCLUDE_ASM("ai/aiworld", func_00116668);
+INCLUDE_ASM("ai/aiworld", __8cAIWorldi);
 
 INCLUDE_ASM("ai/aiworld", __tf8cAIWorld);
