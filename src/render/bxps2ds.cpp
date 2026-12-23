@@ -3,18 +3,22 @@
 #ifdef SKIP_ASM
 
 extern unsigned long D_0033D6C0[]; // where closeList builds the tags of a list sent as a DMA subroutine
+
+// The values of two GS registers, as the Sony SDK's libgraph macros of these names build them.
+#define SCE_GS_SET_CLAMP(wms, wmt, minu, maxu, minv, maxv)                                                            \
+    ((unsigned long)(wms) | ((unsigned long)(wmt) << 2) | ((unsigned long)(minu) << 4) |                              \
+     ((unsigned long)(maxu) << 14) | ((unsigned long)(minv) << 24) | ((unsigned long)(maxv) << 34))
+#define SCE_GS_SET_SCISSOR(scax0, scax1, scay0, scay1)                                                                \
+    ((unsigned long)(scax0) | ((unsigned long)(scax1) << 16) | ((unsigned long)(scay0) << 32) |                       \
+     ((unsigned long)(scay1) << 48))
 #endif
 
 INCLUDE_ASM("render/bxps2ds", setScissor__9cGSPacketiiii);
 #ifdef SKIP_ASM
-// 94%, see doc/problematic_functions.md
 // Limits both contexts' drawing to the w by h rectangle at (x, y).
 void cGSPacket::setScissor(int x, int w, int y, int h)
 {
-    int x1 = x + (w - 1);
-    int y1 = y + (h - 1);
-    unsigned long scissor = ((unsigned long)y1 << 48) | (unsigned long)x | ((unsigned long)y << 32) |
-                            ((unsigned long)x1 << 16);
+    unsigned long scissor = SCE_GS_SET_SCISSOR(x, x + (w - 1), y, y + (h - 1));
     *Next++ = scissor;
     *Next++ = 0x40; // SCISSOR_1
     *Next++ = scissor;
@@ -101,7 +105,6 @@ void cGSPacket::setAlpha(int mode, unsigned char fix, int context)
 
 INCLUDE_ASM("render/bxps2ds", setClamp__9cGSPacketii);
 #ifdef SKIP_ASM
-// 91.7%, see doc/problematic_functions.md
 void cGSPacket::setClamp(int mode, int context)
 {
     int reg;
@@ -114,7 +117,7 @@ void cGSPacket::setClamp(int mode, int context)
         reg = 0x09; // CLAMP_2
         break;
     }
-    *Next++ = (unsigned long)(mode == 1) | ((unsigned long)(mode == 1) << 2); // both directions
+    *Next++ = SCE_GS_SET_CLAMP(mode == 1, mode == 1, 0, 0, 0, 0); // the same in both directions
     *Next++ = reg;
     NumEntries++;
 }

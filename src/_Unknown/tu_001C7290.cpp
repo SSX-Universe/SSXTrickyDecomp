@@ -32,7 +32,6 @@ static inline float clamp(float value, float low, float high)
 }
 
 // Draws the game: each view, then the menu, the lessons and the overlays over the whole screen.
-// 99.99%: retail keeps the address of the view and we that of its member at 0x20, for the two values of the perspective.
 void func_001C72E8(cGame* game)
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
@@ -70,8 +69,8 @@ void func_001C72E8(cGame* game)
     for (int i = 0; i < game->Unknown298; i++) {
         game->CurrentView = i;
         graphics->SetViewportWindow(reinterpret_cast<const tViewportWindow&>(game->Views[i].Window));
-        const cAIUnknownView& view = game->Views[game->CurrentView].View;
-        graphics->SetViewportPerspective(view.Unknown50, view.Unknown54, farZ);
+        graphics->SetViewportPerspective((game->Views + game->CurrentView)->View.Unknown50,
+                                         (game->Views + game->CurrentView)->View.Unknown54, farZ);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->func_001E9418(0);
         int layer = graphics->func_001E9448();

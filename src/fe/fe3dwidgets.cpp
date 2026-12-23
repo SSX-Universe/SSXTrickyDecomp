@@ -30,7 +30,7 @@ void func_001FC728(void* record, float a, float b, float c, float d, int arg, fl
 void func_001FCCC8(void* record, float x, float y, float width, float height, int flags, float tileWidth,
                    float tileHeight, const tVec4F& corner0, const tVec4F& corner1, const tVec4F& corner2,
                    const tVec4F& corner3);
-void func_0017CD30(unsigned short* out, const unsigned short* text, int count);
+unsigned short* func_0017CD30(unsigned short* out, const unsigned short* text, int count);
 
 #ifdef SKIP_ASM
 // These two add the static initialiser retail has.
@@ -1367,7 +1367,6 @@ cFE3DWColouredText::~cFE3DWColouredText() {}
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DWColouredText);
 #ifdef SKIP_ASM
-// 99.2%, see doc/problematic_functions.md
 // Draws the first Unknown140 characters in the text's own colour and the ones after the next in the widget's.
 void cFE3DWColouredText::unknownSlot11()
 {

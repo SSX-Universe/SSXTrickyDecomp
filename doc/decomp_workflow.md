@@ -34,6 +34,10 @@ objects (`./configure.py -c --objects && ninja`).
    Define functions in address order: two empty virtuals defined in swapped order changed the vtable and the link.
    Vectors: a 16-byte copy compiles to `lq`/`sq` only through the 128-bit `tQuadWord` type (`src/math/vector.h`,
    as in SSX 3's EA vector header); a plain struct copy gives `ld`/`sd`. A `t4Vector` returned by value needs its own copy constructor (`t4Vector(const t4Vector&)`, the same `tQuadWord` copy) to give the hidden-pointer return one `lq`/`sq`; the base `t4vect` must stay free of constructors, or arrays of vectors in other classes grow construction loops.
+   A callee declared `void` that really returns a value can swap v0 and v1 after the call (`func_0017CD30` returns its
+   destination, as `strncpy` does; `cFE3DWColouredText::unknownSlot11` matched once it was declared so).
+   GS register values are best written as the Sony SDK's libgraph macros, with every field, zeros included
+   (`SCE_GS_SET_CLAMP` in `render/bxps2ds`: the zero fields change the code).
    Loops over a constant bound often match only as `do { ... i++; } while (i < N);`.
    Names follow `doc/name_sources.md`. A function with no evidence for a name keeps `func_XXXXXXXX` (as a member,
    `func_XXXXXXXX__8cMenuSys...`). Never invent a name.
