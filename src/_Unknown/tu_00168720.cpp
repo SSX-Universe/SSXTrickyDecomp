@@ -510,6 +510,25 @@ const char* tRaceLoadList::func_00169BB8()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", func_00169BE8__13tRaceLoadListP8cBoarderi);
+#ifdef SKIP_ASM
+// 68.5%, see doc/problematic_functions.md
+// Starts the sequence of the mode's part with this animation on the rider.
+void tRaceLoadList::func_00169BE8(cBoarder* rider, int animation)
+{
+    for (int i = 0; i < 6; i++) {
+        if (Choices[Mode][i].Unknown0 == animation) {
+            if (Choices[Mode][i].Unknown8 >= 0) {
+                rider->Unknown46C0.func_0015FBB8(Choices[Mode][i].Unknown4, Choices[Mode][i].Unknown8);
+            }
+            rider->Unknown46C0.Unknown014 = 0;
+            rider->Unknown46C0.Unknown018 = 1.0f;
+            rider->Unknown46C0.Unknown020 = minradian(0.0f);
+            rider->Unknown46C0.func_0015FCF8(Choices[Mode][i].Unknown4, 0, 5);
+            break;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00168720", _GLOBAL_$D$D_0032ECF0);
 
