@@ -1,6 +1,12 @@
 #include "common.h"
 #include "ai/ai.h"
 #include "math/quat.h"
+#ifdef SKIP_ASM
+#include "ui/overlaycolours.h"
+#endif
+
+void func_00106DC0(cBoarder* rider); // empty (_Unknown/unk_00106DC0)
+t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other);
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_00128470__8cBoarder);
 #ifdef SKIP_ASM
@@ -20,7 +26,20 @@ void cBoarder::func_00128470()
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_001284E0__8cBoarderf);
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_00128A18);
+INCLUDE_ASM("_Unknown/tu_00128470", func_00128A18__FRC8t4VectorT0);
+#ifdef SKIP_ASM
+// The way up of a surface along direction; other when direction is vertical.
+t4Vector func_00128A18(const t4Vector& direction, const t4Vector& other)
+{
+    t4Vector side = direction % t4Vector(0.0f, 0.0f, 1.0f, 0.0f);
+    float length = ~side;
+    if (length > 0.0001f) {
+        side /= length;
+        return direction % side;
+    }
+    return other;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_00128AE8);
 
@@ -51,6 +70,23 @@ void cBoarder::func_00128E90(const t4Vector& axis, float angle)
 INCLUDE_ASM("_Unknown/tu_00128470", func_00129008__8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_00129500__8cBoarder);
+#ifdef SKIP_ASM
+void cBoarder::func_00129500()
+{
+    float lean = Unknown214.Vector.X;
+    if (Unknown424 == 3) {
+        Unknown244.RateSlide(0.0f, 66.666664f);
+    } else {
+        float speed = ~Unknown150 * 0.69444442f;
+        float target = lean * -60.0f;
+        if (speed < 1.0f) {
+            target *= speed;
+        }
+        Unknown244.RateSlide(target, 66.666664f);
+    }
+    Unknown2C0 = !(Unknown2C0 + Unknown2A0 * 0.5f);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_00129628__8cBoarder);
 
@@ -61,8 +97,24 @@ INCLUDE_ASM("_Unknown/tu_00128470", func_0012B340);
 INCLUDE_ASM("_Unknown/tu_00128470", func_0012BA78);
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_0012BEE0__8cBoarder);
+#ifdef SKIP_ASM
+void cBoarder::func_0012BEE0()
+{
+    if (Unknown428 == 0xF) {
+        func_0011F608(1);
+    }
+    func_00106DC0(this);
+    if (Unknown1DC == 3 || Unknown1DC == 4) {
+        if (Unknown420 == 2 && Unknown464->Unknown40 != 0) {
+            Unknown46C0.setHeadingOffset(3.1415927f);
+        } else {
+            Unknown46C0.setHeadingOffset(0.0f);
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_00128470", func_0012BFF0);
+INCLUDE_ASM("_Unknown/tu_00128470", _GLOBAL_$I$func_00128470__8cBoarder);
 
 INCLUDE_ASM("_Unknown/tu_00128470", func_0012C070);
 

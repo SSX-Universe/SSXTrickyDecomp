@@ -164,7 +164,7 @@ public:
     /* 0x1C4 */ float Unknown1D4; // another
     /* 0x1C8 */ int Unknown1D8;
     /* 0x1CC */ int Unknown1DC;
-    /* 0x1D0 */ char Unknown1E0[4];
+    /* 0x1D0 */ float Unknown1E0; // the direction func_00127918 was given
     /* 0x1D4 */ int Unknown1E4;
     /* 0x1D8 */ int Unknown1E8;
     /* 0x1DC */ int Unknown1EC;
@@ -189,7 +189,8 @@ public:
     /* 0x288 */ float Unknown298;
     /* 0x28C */ int Unknown29C;
     /* 0x290 */ t4Vector Unknown2A0;
-    /* 0x2A0 */ char Unknown2B0[0x20];
+    /* 0x2A0 */ char Unknown2B0[0x10];
+    /* 0x2B0 */ t4Vector Unknown2C0;
     /* 0x2C0 */ t4Vector Unknown2D0;
     /* 0x2D0 */ tUnknown2E0 Unknown2E0;
     /* 0x2D4 */ float Unknown2E4;

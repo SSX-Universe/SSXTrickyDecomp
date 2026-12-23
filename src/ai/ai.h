@@ -187,6 +187,7 @@ class cAIUnknown46C0 {
 public:
     cAIUnknown46C0();
     void setGraftingMask(unsigned int mask) { Unknown01C = mask; } // descriptive name
+    void setHeadingOffset(float angle) { Unknown020 = minradian(angle); } // SSX 3's name
     void clearGraftingMask() { Unknown01C = 0xFFFFFFFF; } // SSX 3's name
     void func_0015F7C8();
     void func_0015EE30();
@@ -307,6 +308,7 @@ public:
     void func_00129500();
     void func_00118F10(float time);
     void func_0011DB00(t4Vector& axis, float& angle);
+    void func_00125C48(const t4Vector& vector);
     void func_00126948(float value);
     void func_00126AC8(float value);
     void func_00126B38(float first, float second);
@@ -315,7 +317,10 @@ public:
     void func_00126E30();
     void func_00126FC0();
     void func_00127298();
+    void func_00127918(float x, float y);
     void func_00127D08();
+    void func_00127E80();
+    void func_00128150();
     void func_00128470();
     void func_001284E0(float value);
     void func_00128E20();

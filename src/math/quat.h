@@ -8,7 +8,7 @@ float func_00250D60(float angle); // the sine
 void func_00250C10(float angle, float* sine, float* cosine);
 t3Vector func_00102F80(const t3Vector& v, float scale);
 
-// A quaternion, real part first (PSP name). Its product, setter and rotateto are real functions in retail.
+// A quaternion, real part first (PSP name). Its product, setter and prerotateto are real functions in retail.
 struct tquat {
     tquat() {}
     tquat(float w, float x, float y, float z)
@@ -27,7 +27,7 @@ struct tquat {
         W = q.W;
         return *this;
     }
-    void rotateto(const t4Vector& from, const t4Vector& to); // makes it the turn from one vector to the other (PSP name)
+    void prerotateto(const t4Vector& from, const t4Vector& to); // turns it by the turn from one vector to the other (PSP name)
     inline void prerotate(const t4Vector& axis, float angle); // PSP name
     inline t4Vector xform(const t4Vector& v) const; // PSP name
     inline tquat invert() const; // PSP name
