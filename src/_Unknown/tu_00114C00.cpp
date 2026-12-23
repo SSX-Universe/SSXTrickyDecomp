@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "ai.h"
+#pragma implementation "aimanager.h"
 #endif
 #include "ai/ai.h"
 #include "realmem.h"

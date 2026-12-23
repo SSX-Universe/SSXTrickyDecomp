@@ -39,6 +39,8 @@ struct tCharModel;
 #include "intersect/worldboarder.h"
 
 class cAI;
+class cPostAI;
+class cPreAI;
 class cVideoStreamMan;
 class cParticleMan;
 class cLessonMan;
@@ -48,23 +50,6 @@ class cLessonRiderLink;
 union tComputerInput; // defined in ai/boarderstate.h or tu_00138210.cpp
 class cUnknownTextTable;
 class tSequenceAnim;
-
-// An object driven by the AI before the game's update (RTTI name; vtable slot 1 is its update).
-class cPreAI : public cBxObjNode {
-public:
-    cPreAI(int bucket) : cBxObjNode(bucket) {}
-    virtual ~cPreAI();
-    virtual void update();
-};
-
-// The same after it.
-class cPostAI : public cBxObjNode {
-public:
-    cPostAI(int bucket) : cBxObjNode(bucket) {}
-    virtual ~cPostAI();
-    virtual void update();
-    void func_001147F8();
-};
 
 // The names of Tricky's AI states, taken from the strings forceAIState stores.
 enum tAIState {

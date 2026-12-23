@@ -1,6 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "ai.h"
+#pragma implementation "aimanager.h"
 #endif
 #include "ai/ai.h"
 #include "camera/camera.h"
@@ -776,7 +777,7 @@ cAIUnknownPlayer* cAI::func_001148E8(int arg)
 }
 #endif
 
-INCLUDE_ASM("ai/aistate", _GLOBAL_$I$OnGainState__15cPreRaceHandlerR3cAI);
+INCLUDE_ASM("ai/aistate", _GLOBAL_$I$_$_6cPreAI);
 #ifdef SKIP_ASM
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -788,38 +789,29 @@ static tRGB Blue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB Navy = tRGB(0.0f, 0.0f, 0.5f);
 #endif
 
+// The rest is inline in ai/aimanager.h.
 INCLUDE_ASM("ai/aistate", _$_7cPostAI);
-#ifdef SKIP_ASM
-cPostAI::~cPostAI()
-{
-}
-#endif
 
 INCLUDE_ASM("ai/aistate", __7cPostAIi);
 
 INCLUDE_ASM("ai/aistate", __tf7cPostAI);
 
 INCLUDE_ASM("ai/aistate", _$_6cPreAI);
-#ifdef SKIP_ASM
-cPreAI::~cPreAI()
-{
-}
-#endif
 
-INCLUDE_ASM("ai/aistate", func_00114B20);
+INCLUDE_ASM("ai/aistate", __6cPreAIi);
 
 INCLUDE_ASM("ai/aistate", __tf6cPreAI);
 
-INCLUDE_ASM("ai/aistate", func_00114BA8);
+INCLUDE_ASM("ai/aistate", func_00114BA8__3cAI);
 
-INCLUDE_ASM("ai/aistate", func_00114BB8);
+INCLUDE_ASM("ai/aistate", func_00114BB8__3cAI);
 
-INCLUDE_ASM("ai/aistate", func_00114BC8);
+INCLUDE_ASM("ai/aistate", func_00114BC8__3cAI);
 
-INCLUDE_ASM("ai/aistate", func_00114BE0);
+INCLUDE_ASM("ai/aistate", func_00114BE0__3cAI);
 
-INCLUDE_ASM("ai/aistate", func_00114BE8);
+INCLUDE_ASM("ai/aistate", func_00114BE8__3cAI);
 
-INCLUDE_ASM("ai/aistate", func_00114BF0);
+INCLUDE_ASM("ai/aistate", func_00114BF0__3cAI);
 
-INCLUDE_ASM("ai/aistate", func_00114BF8);
+INCLUDE_ASM("ai/aistate", func_00114BF8__3cAI);
