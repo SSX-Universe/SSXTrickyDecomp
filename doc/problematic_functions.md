@@ -146,7 +146,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_0019B8C8__14cUnknown337FE8fffff` | `_Unknown/tu_0019B0D0` | 99.9% | Order of two multiplications. | - |
 | `func_0019BB48__14cUnknown337FE8fffffffff` | `_Unknown/tu_0019B0D0` | 99.9% | Order of two multiplications, as in `func_0019B8C8`. | - |
 | `func_00197478__5cPathRC6t4vectP6t4vectPfP13tAIUnknown390` | `path/pathsys` | 98.0% | An addition is done before a vector is stored, and a `nop` is in another place. | - |
-| `setClamp__9cGSPacketii` | `render/bxps2ds` | 91.7% | Retail makes the register's value in `v0` on both paths, ours in the argument's register. | - |
 | `func_00194268__7cReplay` | `replay/replay` | 76.7% | Ours copies `this` to another register first. | - |
 | `load__7cReplayPPc` | `replay/replay` | 99.0% | Order of the stores to 0x28 and 0x20. | - |
 | `PATH_event__Fisi` | `_Unknown/tu_002BECA0` | 99.3% | The operand order of three `addu` (retail adds the offset to the project, ours the project to the offset), in the loop that moves the queue and where the event is stored. | The loop through moveEvent, which gives the two offsets, and one counter for both loops (own counter 99.0%). In the helper: a local project, pointers (96.8%), a reference to the source (99.0%), pointer arithmetic, memcpy; the indices as short (93.3%) or unsigned; a struct around the event. |
