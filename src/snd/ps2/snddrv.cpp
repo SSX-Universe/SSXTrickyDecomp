@@ -238,56 +238,55 @@ void SNDPLATFORM_getvoicerange(int rendermode, int* first, int* end)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_outputcaps__Fv);
 #ifdef SKIP_ASM
-// 96.9%, see doc/problematic_functions.md
 // Fills in the output capabilities and the default settings. Returns 0.
 int SNDPLATFORM_outputcaps()
 {
     D_00350FB8.sso.cap.Unknown0C = 0;
-    D_00350FB8.sso.cap.outputratemin = 24000;
-    D_00350FB8.sso.cap.voicesmaincpumax = 0x20;
     D_00350FB8.sso.cap.outputratemax = 48000;
+    D_00350FB8.sso.cap.voicesmaincpumax = 0x20;
     D_00350FB8.sso.cap.voicesiopcpumax = 0x10;
-    D_00350FB8.sso.cap.outputchannelsmax = 5;
-    D_00350FB8.sso.cap.outputchannelsmin = 1;
-    D_00350FB8.sso.set.outputspdifmode = 1;
     D_00350FB8.sso.cap.voicesspumax = 0x30;
-    D_00350FB8.sso.cap.rendermode[0] = 40;
+    D_00350FB8.sso.cap.outputratemin = 24000;
+    D_00350FB8.sso.cap.outputchannelsmin = 1;
+    D_00350FB8.sso.cap.outputchannelsmax = 5;
+    D_00350FB8.sso.set.outputspdifmode = 1;
     D_00350FB8.sso.cap.numrendermodes = 6;
+    D_00350FB8.sso.cap.rendermode[0] = 40;
+    D_00350FB8.sso.cap.rendermode[1] = 36;
+    D_00350FB8.sso.cap.rendermode[3] = 72;
+    D_00350FB8.sso.cap.rendermode[4] = 68;
     D_00350FB8.sso.set.Unknown14 = 0;
+    D_00350FB8.sso.cap.rendermode[2] = 288;
     D_00350FB8.sso.set.Unknown12 = 0;
     D_00350FB8.sso.set.voicesmaincpu = 8;
-    D_00350FB8.sso.cap.rendermode[3] = 72;
-    D_00350FB8.sso.cap.rendermode[1] = 36;
-    D_00350FB8.sso.cap.rendermode[4] = 68;
-    D_00350FB8.sso.cap.rendermode[2] = 288;
+    D_00350FB8.sso.cap.rendermode[5] = 320;
     D_00350FB8.sso.set.voicesiopcpu = 8;
+    D_00350FB8.sso.set.numrendermodes = 3;
+    D_00350FB8.sso.set.maxstreams = 8;
     D_00350FB8.sso.set.rendermode[0] = 40;
     D_00350FB8.sso.set.rendermode[1] = 36;
-    D_00350FB8.sso.set.outputrate = 48000;
-    D_00350FB8.sso.cap.rendermode[5] = 320;
-    D_00350FB8.sso.set.numrendermodes = 3;
     D_00350FB8.sso.set.rendermode[2] = 288;
-    D_00350FB8.sso.set.voicesspu = 0x30;
-    D_00350FB8.sso.set.maxstreams = 8;
+    D_00350FB8.sso.set.outputrate = 48000;
     D_00350FB8.sso.set.outputrateiopcpu = 48000;
-    D_00350FB8.sso.set.outputchannels = 2;
-    D_00350FB8.sso.set.routemaincpufxtoiopcpu = 0;
+    D_00350FB8.sso.set.voicesspu = 0x30;
     D_00350FB8.sso.set.loadiopmodules = 1;
+    D_00350FB8.sso.set.outputchannels = 2;
     D_00350FB8.sso.set.iopmodulepath = D_00353180;
+    D_00350FB8.sso.set.routemaincpufxtoiopcpu = 0;
     D_00350FB8.sso.set.resamplequality = 25;
-    D_00350FB8.sso.set.iopcpuresamplequality = 25;
     D_00350FB8.sso.set.virtualspkrcfg3d[0][0] = 0;
+    D_00350FB8.sso.set.iopcpuresamplequality = 25;
     D_00350FB8.sso.set.virtualspkrcfg3d[1][0] = 0x4000;
     D_00350FB8.sso.set.virtualspkrcfg3d[1][1] = 0xC000;
     D_00350FB8.sso.set.virtualspkrcfg3d[2][0] = 0x2AAA;
     D_00350FB8.sso.set.virtualspkrcfg3d[2][1] = 0x8000;
-    D_00350FB8.sso.set.virtualspkrcfg3d[2][2] = 0xD555;
     D_00350FB8.sso.set.virtualspkrcfg3d[3][0] = 0x2000;
     D_00350FB8.sso.set.virtualspkrcfg3d[3][1] = 0x6000;
     D_00350FB8.sso.set.virtualspkrcfg3d[3][2] = 0xA000;
+    D_00350FB8.sso.set.virtualspkrcfg3d[2][2] = 0xD555;
     D_00350FB8.sso.set.virtualspkrcfg3d[3][3] = 0xE000;
-    D_00350FB8.sso.set.virtualspkrcfg3d[4][0] = 0;
     D_00350FB8.sso.set.virtualspkrcfg3d[4][1] = 0x2000;
+    D_00350FB8.sso.set.virtualspkrcfg3d[4][0] = 0;
     D_00350FB8.sso.set.virtualspkrcfg3d[4][2] = 0x6000;
     D_00350FB8.sso.set.virtualspkrcfg3d[4][3] = 0xA000;
     D_00350FB8.sso.set.virtualspkrcfg3d[4][4] = 0xE000;
