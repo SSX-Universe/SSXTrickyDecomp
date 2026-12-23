@@ -76,15 +76,7 @@ struct tFE3DStateOptionsSettings {
 
 class cFE3DStateOptions : public cFE3DState {
 public:
-    cFE3DStateOptions()
-        : Unknown78(-1)
-    {
-        Unknown18 = 0;
-        for (int i = 0; i < 5; i++) {
-            Unknown80[i].Unknown0 = 0;
-            Unknown80[i].Unknown4 = 0;
-        }
-    }
+    cFE3DStateOptions();
     ~cFE3DStateOptions() {}
     virtual cFE3DState* func_002764A0();
     virtual void func_002717E8();

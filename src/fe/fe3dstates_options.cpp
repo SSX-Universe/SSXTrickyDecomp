@@ -13,6 +13,17 @@
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_options", __17cFE3DStateOptions);
+#ifdef SKIP_ASM
+cFE3DStateOptions::cFE3DStateOptions()
+    : Unknown78(-1)
+{
+    Unknown18 = 0;
+    for (int i = 0; i < 5; i++) {
+        Unknown80[i].Unknown0 = 0;
+        Unknown80[i].Unknown4 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029E988__17cFE3DStateOptions);
 #ifdef SKIP_ASM
