@@ -5,6 +5,7 @@
 #include "object/materialrecord.h"
 #include "math/vector.h"
 #include "math/matrix.h"
+#include "render/graphicstypes.h"
 #include "render/mdfblendedmatrix.h"
 #include "math/vector2.h"
 #include "shape.h"
@@ -64,15 +65,6 @@ struct tMeshQuadRecord {
     /* 0x28 */ tMeshQuadContext** Contexts;
 };
 
-// The display format the TV is set to (SSX 3 name, size 0x14).
-struct tTVDisplayFormat {
-    /* 0x00 */ int mDisplayFormat;
-    /* 0x04 */ float mfTVYOffset;
-    /* 0x08 */ float mfTVYScale;
-    /* 0x0C */ float mfXAspectAdjust;
-    /* 0x10 */ float mfYAspectAdjust;
-};
-
 // One display mode (stride 0x94 in Tricky; SSX 3's is 0xA4). The name comes first; GetScreenWidth and
 // GetScreenHeight read the frame size.
 struct tDisplayMode {
@@ -114,29 +106,6 @@ struct tDrawStateSettings {
     /* 0x24 */ int Unknown24;
     /* 0x28 */ int Unknown28;
     /* 0x2C */ int Unknown2C;
-};
-
-// A colour with float components, 0 to 1.
-struct tRGB {
-    tRGB() {}
-    tRGB(float r, float g, float b)
-    {
-        R = r;
-        G = g;
-        B = b;
-    }
-    // Retail copies by-value arguments channel by channel, and block-copies the last class argument a second time;
-    // without this constructor there is only the block copy.
-    tRGB(const tRGB& c)
-    {
-        R = c.R;
-        G = c.G;
-        B = c.B;
-    }
-    float& operator[](int channel) { return (&R)[channel]; }
-    /* 0x00 */ float R;
-    /* 0x04 */ float G;
-    /* 0x08 */ float B;
 };
 
 // The list a graphics node is on (descriptive names; an enum because its store doesn't alias the lists' counts).

@@ -30,6 +30,7 @@ struct tCharModel;
 #include "ui/overlayman.h"
 #include "_Unknown/tu_00201B50.h"
 #include "_Unknown/tu_00203E98.h"
+#include "_Unknown/tu_001FECC8.h"
 #include "ai/boarderstate.h"
 #include "ai/trickname.h"
 #include "ai/aistatehandler.h"
@@ -392,16 +393,6 @@ public:
     /* 0xEB4 */ int UnknownEB4;
     /* 0xEB8 */ // vtable pointer
 };
-// What the application keeps at 0x72C (unnamed).
-class cAIUnknown72C {
-public:
-    cAIUnknown72C();
-    void func_001FF4C8(float value);
-    void func_001FECE8();
-    void func_001FF000();
-
-    /* 0x00 */ char Unknown00[0x7C];
-};
 class cBoarderHandler;
 
 // A set of bone matrices of what the rider keeps at 0x79C.
@@ -729,7 +720,6 @@ void func_00181D50(cGame* game);
 void func_00136EA0(cBoarderHandler* object);
 cBxCamera* func_00181470(int id);
 void func_00180B58(cGame* game);
-void func_001FF2B0(cAIUnknown72C* obj, float value);
 
 // Unnamed globals the AI code reads.
 class cBXAudio;
