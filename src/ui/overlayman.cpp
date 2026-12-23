@@ -765,13 +765,9 @@ void cScreenOverlay::func_001A88F8()
 
 INCLUDE_ASM("ui/overlayman", __16cBackdropOverlay);
 #ifdef SKIP_ASM
-// 92.6%, see doc/problematic_functions.md
 cBackdropOverlay::cBackdropOverlay()
 {
-    Unknown58 = 0.65f;
-    Unknown70 = 1.0f;
     Unknown328[0] = 0;
-    Unknown90 = 1;
     Unknown60 = 1;
     Unknown38 = 0.0f;
     Unknown3C = 0.0f;
@@ -780,9 +776,11 @@ cBackdropOverlay::cBackdropOverlay()
     Unknown4C = 0.0f;
     Unknown50 = 0.65f;
     Unknown54 = 0.0f;
+    Unknown58 = 0.65f;
     Unknown64 = 0.0f;
     Unknown68 = 0.0f;
     Unknown6C = 0.0f;
+    Unknown70 = 1.0f;
     Unknown74 = 0.0f;
     Unknown5C = 0.0f;
     Unknown7C = 1;
@@ -790,6 +788,7 @@ cBackdropOverlay::cBackdropOverlay()
     Unknown84 = 0.0f;
     Unknown88 = 0.0f;
     Unknown8C = 0.0f;
+    Unknown90 = 1;
 }
 #endif
 
@@ -4260,7 +4259,7 @@ void cUnlockedOverlay::func_001B5BF8(int kind, int slot)
 
 INCLUDE_ASM("ui/overlayman", func_001C0050__16cUnlockedOverlayi);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
+// 99.4%, see doc/problematic_functions.md
 void cUnlockedOverlay::func_001C0050(int arg)
 {
     int i;
@@ -4282,8 +4281,8 @@ void cUnlockedOverlay::func_001C0050(int arg)
     } else {
         Unknown1AC = D_0032B390.func_001618E0();
     }
-    int count = D_003353F8;
-    const tAIUnknown335400* entries = D_00335400;
+    const tAIUnknown335400* entries;
+    int count = getPrizes(entries);
     for (i = 0; i < 4; i++) {
         Unknown1B0[i] = 0;
         Unknown1C0[i] = 0;
