@@ -69,6 +69,8 @@ public:
     void MONITOR_DestroyAll(); // resets every slot
     void MONITOR_DestroyAll(tMonitorCallback callback); // frees every slot that would call callback
 
+    // The three counters are volatile in the PSP build's debug info too (cMonitor, at 0x8C, 0x90 and 0x94 there): the
+    // 100 Hz callback changes them from another thread.
     /* 0x80 */ volatile int mCounter;
     /* 0x84 */ volatile int mLastCounter;
     /* 0x88 */ volatile int mReEntryCheck;
