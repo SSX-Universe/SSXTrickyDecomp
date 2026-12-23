@@ -421,12 +421,11 @@ int func_00164110(int count)
 
 INCLUDE_ASM("main/gamedata", func_00164178__18tAIUnknownSlotInfoi);
 #ifdef SKIP_ASM
-// 99.7%, see doc/problematic_functions.md
 int tAIUnknownSlotInfo::func_00164178(int count)
 {
     int n = 0;
     for (int i = 0; i < func_00164108(count); i++) {
-        if (func_00164258(func_00164110(count) + i)) {
+        if (func_00164258(i + func_00164110(count))) {
             n++;
         }
     }
