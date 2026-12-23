@@ -1,4 +1,7 @@
 #include "input/input.h"
+#include "filesys.h"
+#include "realmem.h"
+#include "stdio.h"
 
 // C string functions (unnamed).
 int func_002FD260(const char* text);
@@ -82,9 +85,70 @@ float cInput::func_00179940(int index)
 }
 #endif
 
-INCLUDE_ASM("input/input", func_00179A88);
+INCLUDE_ASM("input/input", func_00179A88__19cInputParserUnknowni);
+#ifdef SKIP_ASM
+int cInputParserUnknown::func_00179A88(int index)
+{
+    char path[0x50];
+    sprintf(path, "data/config/btnmap%d.dat", index);
+    if (!func_002C7E38(path)) {
+        return 0;
+    }
+    char* text = static_cast<char*>(REAL__loadfileadr_(path, 0));
+    if (!text) {
+        return 0;
+    }
+    int size = func_002CD9B0(text);
+    Text = text;
+    Remaining = size;
+    func_00179B18();
+    delete[] text;
+    return 1;
+}
+#endif
 
-INCLUDE_ASM("input/input", func_00179B18);
+INCLUDE_ASM("input/input", func_00179B18__19cInputParserUnknown);
+#ifdef SKIP_ASM
+void cInputParserUnknown::func_00179B18()
+{
+    char first[0x50];
+    char second[0x50];
+    char format[] = "{%*[ \t]%*[a-zA-Z],%*[ \t](%[0-9a-zA-Z_| \t]),%*[ \t](%[0-9a-zA-Z_| \t])";
+    NumA = 0;
+    NumB = 0;
+    NumC = 0;
+    if (func_00179D98("IS_BOOL")) {
+        while (!func_0017A1A8() && func_0017A148()) {
+            if (sscanf(Text, format, first, second) == 2) {
+                func_00179FB0(first, second);
+            }
+            if (!func_0017A208()) {
+                break;
+            }
+        }
+    }
+    if (func_00179D98("IS_BOOLGRAB")) {
+        while (!func_0017A1A8() && func_0017A148()) {
+            if (sscanf(Text, format, first, second) == 2) {
+                func_0017A038(first, second);
+            }
+            if (!func_0017A208()) {
+                break;
+            }
+        }
+    }
+    if (func_00179D98("IS_ANALOG")) {
+        while (!func_0017A1A8() && func_0017A148()) {
+            if (sscanf(Text, format, first, second) == 2) {
+                func_0017A0A0(first, second);
+            }
+            if (!func_0017A208()) {
+                break;
+            }
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("input/input", func_00179D98__19cInputParserUnknownPCc);
 #ifdef SKIP_ASM

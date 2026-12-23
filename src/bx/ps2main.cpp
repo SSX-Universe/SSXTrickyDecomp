@@ -4,6 +4,13 @@
 #include <string.h>
 #include "realmem.h"
 
+extern unsigned int* D_003CDD14;
+extern unsigned int* D_003CDD18;
+extern unsigned int* D_003CDD1C;
+extern unsigned int* D_003CDD20;
+
+void debug_printf(const char* format, ...);
+
 INCLUDE_ASM("bx/ps2main", _$_16cPS2ExecutionMan);
 #ifdef SKIP_ASM
 cPS2ExecutionMan::~cPS2ExecutionMan()
@@ -106,9 +113,48 @@ void cPS2ExecutionMan::wakeup()
 }
 #endif
 
-INCLUDE_ASM("bx/ps2main", func_00182680);
+INCLUDE_ASM("bx/ps2main", func_00182680__FPUiT0T0);
+#ifdef SKIP_ASM
+// Fills the space before the heap and the stack below this frame with a marker, for func_00182728 to measure.
+void func_00182680(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsigned int* stackBase)
+{
+    unsigned int here[4];
+    D_003CDD14 = preHeapEnd;
+    D_003CDD18 = preHeapStart;
+    D_003CDD1C = stackBase;
+    D_003CDD20 = reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned int>(here) | 0xFFFF);
+    for (unsigned int* p = preHeapStart; p < preHeapEnd; p++) {
+        *p = 0xDEAFC0ED;
+    }
+    for (unsigned int* q = stackBase; q < here - 0x100; q++) {
+        *q = 0xDEAFC0ED;
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/ps2main", func_00182728);
+INCLUDE_ASM("bx/ps2main", func_00182728__Fv);
+#ifdef SKIP_ASM
+// 98.3%, see doc/problematic_functions.md
+// Reports how much of both was used.
+void func_00182728()
+{
+    if (!D_003CDD14) {
+        return;
+    }
+    unsigned int* p = D_003CDD14 - 1;
+    for (; p >= D_003CDD18; p--) {
+        if (*p != 0xDEAFC0ED) {
+            break;
+        }
+    }
+    debug_printf("Pre heap space used: %d\n", p - D_003CDD18);
+    p = D_003CDD1C;
+    while (*p == 0xDEAFC0ED) {
+        p++;
+    }
+    debug_printf("Post heap space used: %d\n", D_003CDD20 - p);
+}
+#endif
 
 INCLUDE_ASM("bx/ps2main", bxInit__Fv);
 

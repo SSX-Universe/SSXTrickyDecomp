@@ -30,7 +30,6 @@ void cStartScreenSingle::func_00182068()
 
 INCLUDE_ASM("_Unknown/tu_001845A0", unknownSlot5__18cStartScreenSingle);
 #ifdef SKIP_ASM
-// 98.0%, see doc/problematic_functions.md
 void cStartScreenSingle::unknownSlot5()
 {
     Unknown3CA8 += Unknown3CAC;
@@ -166,14 +165,16 @@ void cStartScreenSingle::unknownSlot5()
                 Unknown3CB0 = 1;
                 cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
                 tRGB scale = graphics->GetRGBScale();
+                float low = 0.0f;
                 float brightness = Options.Unknown16AC + 0.5f;
-                if (brightness < 0.0f) {
-                    brightness = 0.0f;
-                } else if (brightness > 2.0f) {
-                    brightness = 2.0f;
+                float high = 2.0f;
+                if (brightness < low) {
+                    brightness = low;
+                } else if (high < brightness) {
+                    brightness = high;
                 }
                 graphics->FilterBrightness = brightness;
-                graphics->SetRGBScale(scale);
+                graphics->SetRGBScale(tRGB(scale));
                 D_00337C58->Unknown724->SetTVDisplayFormat(static_cast<GMDisplayFormat>(Options.Unknown167C));
             } else {
                 D_0032B390.Options.Unknown169C = 0;

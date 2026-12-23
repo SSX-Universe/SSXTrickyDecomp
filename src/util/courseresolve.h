@@ -24,12 +24,13 @@ extern tCourseEntry D_003880C0[];
 class cCourseResolveUnknown {
 public:
     ~cCourseResolveUnknown();
-    void* func_00185D50(int index);
+    cCourseResolve* func_00185D50(int index);
     void* func_00185D68(int slot);
     int func_00185DC0();
     void func_00185DC8(int value);
     int func_00185C28(const char* name);
     void func_00185B18(int id);
+    void func_00185DD0(cCourseResolve* resolve, const char* path);
 
     /* 0x00 */ int NumCourses;
     /* 0x04 */ cCourseResolve Resolvers[10];

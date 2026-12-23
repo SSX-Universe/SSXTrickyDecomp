@@ -195,7 +195,9 @@ struct tCamTarget {
 };
 // The second part of a camera's data, at 0x120 of it (unnamed).
 struct tCamLook {
-    /* 0x00 */ char Unknown00[0x44];
+    /* 0x00 */ char Unknown00[0x20];
+    /* 0x20 */ float Unknown20;
+    /* 0x24 */ char Unknown24[0x20];
     /* 0x44 */ tCamLook* Unknown44;
 };
 // The first part of a camera's data (unnamed): it reaches its values through the pointer.
@@ -214,6 +216,9 @@ struct tCamData {
     /* 0x100 */ float Unknown100;
     /* 0x104 */ char Unknown104[0x18];
     /* 0x11C */ tCamData* Unknown11C;
+};
+// The two parts a CamCamera points to (unnamed): func_001786D0 copies them one by one.
+struct tCamDataPair : tCamData {
     /* 0x120 */ tCamLook Unknown120;
 };
 // The camera of a name (RTTI name; vtable 0x37F558).
@@ -224,7 +229,7 @@ public:
     tCamData* func_0016DDA8();
     tCamLook* func_0016DDB8();
 
-    /* 0x4 */ tCamData* Data;
+    /* 0x4 */ tCamDataPair* Data;
 };
 // The camera path of a name (RTTI name; type-info function 0x171388, vtable 0x3814C0).
 class CamPath : public cOfflineObject {
@@ -289,6 +294,7 @@ public:
     int func_00177DD0();
     void func_00175DE0(const char* name, int arg);
     int func_00175E50();
+    void func_00173A88();
     void func_00173A98();
     const t3vect& func_00173C18(); // the vector at 0x42C, of the camera at 0x3368B0 when D_00337774 is set
     int func_00173E08(); // 0 to 3 from Unknown428
@@ -850,6 +856,7 @@ public:
     cBoarder* func_001814A8(int index);
     cCamControl* func_00181B68();
     t4Matrix* func_00181B70(int index);
+    t3Vector func_00181B80(const t3Vector& point, int index);
     t4Matrix* func_00181C08();
     t4Matrix* func_00181C20(int index);
     cBxCamera* func_00181C30();
@@ -1026,7 +1033,8 @@ public:
     /* 0x68 */ const char* AIStateName;
     /* 0x6C */ void* Unknown6C[4];
     /* 0x7C */ int Unknown7C; // a count (of Unknown8C)
-    /* 0x80 */ char Unknown80[8];
+    /* 0x80 */ char Unknown80[4];
+    /* 0x84 */ int Unknown84; // a count too: Unknown8C holds Unknown7C + Unknown84 (func_001785C0)
     /* 0x88 */ int Unknown88; // a count (the array at 0xC4 and the table D_0032B390 have this many entries)
     /* 0x8C */ cAIUnknownPlayer* Unknown8C[4];
     /* 0x9C */ cAIUnknownPlayer* Unknown9C[6];

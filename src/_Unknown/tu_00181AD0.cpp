@@ -28,7 +28,15 @@ t4Matrix* cAIUnknown730::func_00181B70(int index)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181B80);
+INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181B80__13cAIUnknown730RC8t3Vectori);
+#ifdef SKIP_ASM
+// A point through the view's matrix.
+t3Vector cAIUnknown730::func_00181B80(const t3Vector& point, int index)
+{
+    t4Vector result = Views[index].View.Matrix * t4Vector(point, 1.0f);
+    return reinterpret_cast<t3Vector&>(result);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181C08__13cAIUnknown730);
 #ifdef SKIP_ASM

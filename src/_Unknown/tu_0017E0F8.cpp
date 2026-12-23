@@ -77,6 +77,7 @@ INCLUDE_ASM("_Unknown/tu_0017E0F8", cGame__Init);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", _$_13cAIUnknown730);
 #ifdef SKIP_ASM
+// 97.8%, see doc/problematic_functions.md
 cAIUnknown730::~cAIUnknown730()
 {
     D_00337C58->Unknown08 = 0;
@@ -383,6 +384,7 @@ void cAIUnknown730::func_00180848()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180A10__13cAIUnknown730);
 #ifdef SKIP_ASM
+// 92.2%, see doc/problematic_functions.md
 void cAIUnknown730::func_00180A10()
 {
     func_00180518();
@@ -409,6 +411,7 @@ void cAIUnknown730::func_00180A10()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00180B58__FP13cAIUnknown730);
 #ifdef SKIP_ASM
+// 91.3%, see doc/problematic_functions.md
 void func_00180B58(cAIUnknown730* game)
 {
     game->func_00180518();
@@ -449,6 +452,7 @@ void cAIUnknown730::func_00180C70()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00182068__13cAIUnknown730);
 #ifdef SKIP_ASM
+// 94.2%, see doc/problematic_functions.md
 void cAIUnknown730::func_00182068()
 {
     D_00337C58->Unknown724->SetScreenClearColour(Unknown5C);
@@ -520,6 +524,7 @@ void cAIUnknown730::unknownSlot5()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", unknownSlot6__13cAIUnknown730);
 #ifdef SKIP_ASM
+// 95.0%, see doc/problematic_functions.md
 int cAIUnknown730::unknownSlot6()
 {
     if (!D_00337C58->Unknown724->IsRenderReady()) {
@@ -617,6 +622,7 @@ bool cAIUnknown730::func_001815A0()
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181638__13cAIUnknown730);
 #ifdef SKIP_ASM
+// 85.9%, see doc/problematic_functions.md
 void cAIUnknown730::func_00181638()
 {
     if (Unknown40) {

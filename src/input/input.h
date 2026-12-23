@@ -51,6 +51,8 @@ public:
     int func_00179D98(const char* name);
     int func_0017A1A8();
     int func_0017A208();
+    int func_00179A88(int index); // reads a button map file
+    void func_00179B18(); // parses its text
 
     /* 0x00 */ const char* Text;
     /* 0x04 */ int Remaining; // characters left in Text

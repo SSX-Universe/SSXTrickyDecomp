@@ -95,6 +95,30 @@ float cApplication::func_0017B970()
 #endif
 
 INCLUDE_ASM("bx/appman", func_0017B980__12cApplicationf);
+#ifdef SKIP_ASM
+// Sets the brightness and marks the options as changed.
+void cApplication::func_0017B980(float value)
+{
+    cPS2GraphicsMan* graphics = Unknown724;
+    tRGB scale = graphics->GetRGBScale();
+    float low = 0.0f;
+    float brightness = value + 0.5f;
+    float high = 2.0f;
+    if (brightness < low) {
+        brightness = low;
+    } else if (high < brightness) {
+        brightness = high;
+    }
+    graphics->FilterBrightness = brightness;
+    graphics->SetRGBScale(tRGB(scale));
+    tAIUnknownTable* table = &D_0032B390;
+    tAIUnknownOptions* options = &table->Options;
+    if (value != options->Unknown16AC) {
+        options->Unknown16AC = value;
+        table->Unknown3258 = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/appman", Init__12cApplicationiPPc);
 #ifdef SKIP_ASM

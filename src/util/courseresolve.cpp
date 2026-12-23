@@ -1,6 +1,12 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "util/courseresolve.h"
+#include "filesys.h"
+#include "object/objunknown346488.h"
+#include "stdio.h"
+
+extern const char D_003A7B58[]; // ".pbd"
+int func_002609D0(cAIUnknownRefMan* man, const char* name, int** textures);
 
 INCLUDE_ASM("util/courseresolve", func_00185B18__21cCourseResolveUnknowni);
 #ifdef SKIP_ASM
@@ -23,10 +29,39 @@ void cCourseResolveUnknown::func_00185B18(int id)
 #endif
 
 INCLUDE_ASM("util/courseresolve", func_00185C28__21cCourseResolveUnknownPCc);
+#ifdef SKIP_ASM
+// 90.9%, see doc/problematic_functions.md
+// Loads a model file into the next free resolver and returns its index, or -1.
+int cCourseResolveUnknown::func_00185C28(const char* name)
+{
+    char path[0x80];
+    char shapes[0x80];
+    sprintf(path, "data/models/%s%s", name, D_003A7B58);
+    sprintf(shapes, "data/models/%s%s", name, ".ssh");
+    int index = func_00185DC0();
+    if (index >= 10) {
+        return -1;
+    }
+    cCourseResolve* resolve = func_00185D50(index);
+    if (!func_002C7E38(path)) {
+        return -1;
+    }
+    void* file = func_002C8A70(path, 0);
+    int status = resolve->ResolveGrouplessData_(static_cast<tResolveFile*>(file));
+    if (!status) {
+        func_00185DD0(resolve, shapes);
+        func_00185DC8(index + 1);
+    }
+    if (!status) {
+        func_00255DF0(resolve, static_cast<tPS2CourseData*>(file));
+    }
+    return index;
+}
+#endif
 
 INCLUDE_ASM("util/courseresolve", func_00185D50__21cCourseResolveUnknowni);
 #ifdef SKIP_ASM
-void* cCourseResolveUnknown::func_00185D50(int index)
+cCourseResolve* cCourseResolveUnknown::func_00185D50(int index)
 {
     return &Resolvers[index];
 }
@@ -68,7 +103,48 @@ void cCourseResolveUnknown::func_00185DC8(int value)
 }
 #endif
 
-INCLUDE_ASM("util/courseresolve", func_00185DD0);
+INCLUDE_ASM("util/courseresolve", func_00185DD0__21cCourseResolveUnknownP14cCourseResolvePCc);
+#ifdef SKIP_ASM
+// Replaces the texture indices of a resolved file with the textures of its shape file.
+void cCourseResolveUnknown::func_00185DD0(cCourseResolve* resolve, const char* path)
+{
+    int* textures;
+    if (!func_002609D0(reinterpret_cast<cAIUnknownRefMan*>(&D_00346488), path, &textures)) {
+        return;
+    }
+    cAIUnknownRefMan* man = reinterpret_cast<cAIUnknownRefMan*>(resolve);
+    int materials = man->Header->Unknown14;
+    for (int i = 0; i < materials; i++) {
+        tAIUnknownRef48* material = man->func_00254AF0(i);
+        for (int j = 0; j < 4; j++) {
+            if (material->Unknown00[j] >= 0) {
+                material->Unknown00[j] = textures[material->Unknown00[j]];
+            }
+        }
+        tAIUnknownRefTextures* flip = material->Unknown44Textures;
+        if (flip) {
+            int* texture = flip->Textures;
+            for (int k = 0; k < flip->Count; k++) {
+                *texture = textures[*texture];
+                texture++;
+            }
+            material->Unknown00[0] = flip->Textures[0];
+        }
+    }
+    int patches = man->Header->Unknown08;
+    for (int n = 0; n < patches; n++) {
+        tAIUnknownRef1C0* patch = man->func_002549F8(n);
+        for (int m = 0; m < 4; m++) {
+            if (patch->Unknown1B0[m] >= 0 && ((patch->Unknown1AC >> (m * 3)) & 7) != 5) {
+                patch->Unknown1B0[m] = textures[patch->Unknown1B0[m]];
+            }
+        }
+    }
+    if (textures) {
+        delete[] textures;
+    }
+}
+#endif
 
 INCLUDE_ASM("util/courseresolve", func_00185F80__Fv);
 #ifdef SKIP_ASM

@@ -1,12 +1,27 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "camera/camcontrol.h"
+#include "ui/overlayman.h"
+#include "util/menu.h"
 #include "stdio.h"
 
 extern int D_0032DE88;
 extern int D_0033777C;
 extern int D_00337780;
-extern void* D_00337788[];
+extern cBxCamera* D_00337788[];
+extern int D_00337770;
+extern int D_00337774;
+extern cBxCamera D_003368B0;
+extern cMenuSys D_00337E08;
+
+// A name for each camera mode, ended by mode 13.
+struct tCameraModeName {
+    int Mode;
+    const char* Name;
+};
+extern tCameraModeName D_00336608[];
+
+float func_001741D0(float angle, float centre);
 extern int D_003368A0;
 
 void func_001783E8();
@@ -31,7 +46,7 @@ void func_001782A8(void*, void* object)
 {
     int n = D_00337780;
     D_00337780 = n + 1;
-    D_00337788[n] = object;
+    D_00337788[n] = static_cast<cBxCamera*>(object);
 }
 #endif
 
@@ -116,9 +131,42 @@ void func_001783E8()
 }
 #endif
 
-INCLUDE_ASM("camera/camcontrol", func_001784D0);
+INCLUDE_ASM("camera/camcontrol", update__11cCamControl);
+#ifdef SKIP_ASM
+void cCamControl::update()
+{
+    func_001782D0();
+    if (D_00337E08.isActive() || D_00337C58->Unknown730->Unknown38->func_001A77F8()) {
+        return;
+    }
+    if (D_00337774) {
+        D_003368B0.func_00177078();
+    } else {
+        for (int i = 0; i < D_00337780; i++) {
+            D_00337788[i]->func_00177078();
+        }
+    }
+    D_0033777C = 0;
+}
+#endif
 
 INCLUDE_ASM("camera/camcontrol", func_001785C0__Fii);
+#ifdef SKIP_ASM
+void func_001785C0(int on, int player)
+{
+    D_00337774 = on;
+    D_003368B0.func_00173A88();
+    D_00337770 = 0;
+    if (on) {
+        cAI* ai = D_00337C58->Unknown730->Unknown1C;
+        if (player >= ai->Unknown7C + ai->Unknown84) {
+            player = 0;
+        }
+        func_00178A28(ai->Unknown8C[player]->Unknown0->Unknown460, 0, 0.0f, 0.0f, 10.0f, 1.0f);
+        func_001786D0(7);
+    }
+}
+#endif
 
 INCLUDE_ASM("camera/camcontrol", func_00178680__Fv);
 #ifdef SKIP_ASM
@@ -144,12 +192,142 @@ int func_001786C0()
 #endif
 
 INCLUDE_ASM("camera/camcontrol", func_001786D0__Fi);
+#ifdef SKIP_ASM
+void func_001786D0(int mode)
+{
+    if (mode < 1 || mode > 8) {
+        mode = 7;
+    }
+    D_003368A0 = mode;
+    D_003368B0.func_001776D0(mode);
+    D_003368B0.func_00175EB8(1);
+    const char* name = "replay start";
+    for (int i = 0; D_00336608[i].Mode != 13; i++) {
+        if (D_00336608[i].Mode == mode) {
+            name = D_00336608[i].Name;
+        }
+    }
+    CamCamera from(name);
+    CamCamera to("replay cam");
+    *to.func_0016DDA8() = *from.func_0016DDA8();
+    *to.func_0016DDB8() = *from.func_0016DDB8();
+    D_003368B0.func_00177DB0();
+}
+#endif
 
 INCLUDE_ASM("camera/camcontrol", func_00178968__FPfT0T0T0Pi);
+#ifdef SKIP_ASM
+void func_00178968(float* a, float* b, float* c, float* d, int* rider)
+{
+    CamCamera camera("replay cam");
+    tCamData* data = camera.func_0016DDA8();
+    tCamLook* look = camera.func_0016DDB8();
+    *a = data->Unknown11C->Unknown0DC;
+    *b = data->Unknown11C->Unknown100;
+    *c = data->Unknown11C->Unknown0CC;
+    *d = look->Unknown44->Unknown20;
+    *rider = D_00337770;
+}
+#endif
 
 INCLUDE_ASM("camera/camcontrol", func_00178A28__Fiiffff);
+#ifdef SKIP_ASM
+// 98.5%, see doc/problematic_functions.md
+void func_00178A28(int rider, int update, float a, float b, float c, float d)
+{
+    CamCamera camera("replay cam");
+    tCamData* data = camera.func_0016DDA8();
+    tCamLook* look = camera.func_0016DDB8();
+    if (b > 1.0f) {
+        b = 1.0f;
+    } else if (b < -1.0f) {
+        b = -1.0f;
+    }
+    if (c < 200.0f) {
+        c = 200.0f;
+    } else if (c > 1200.0f) {
+        c = 1200.0f;
+    }
+    if (d * c < 300.0f) {
+        d = 300.0f / c;
+    }
+    if (d < 0.5f) {
+        d = 0.5f;
+    } else if (d > 1.9f) {
+        d = 1.9f;
+    }
+    data->Unknown11C->Unknown0DC = a;
+    data->Unknown11C->Unknown100 = b;
+    data->Unknown11C->Unknown0CC = c;
+    look->Unknown44->Unknown20 = d;
+    D_003368B0.func_00173C50(D_00337C58->Unknown730->func_001814A8(rider));
+    D_00337770 = rider;
+    if (update) {
+        D_003368B0.func_00177DB0();
+    }
+}
+#endif
 
-INCLUDE_ASM("camera/camcontrol", func_00178BE8);
+INCLUDE_ASM("camera/camcontrol", func_00178BE8__Fif);
+#ifdef SKIP_ASM
+// 96.5%, see doc/problematic_functions.md
+void func_00178BE8(int command, float scale)
+{
+    float angle = scale * 0.034906585f;
+    float distance = scale * 5.0f;
+    float zoom = scale * 0.0055555557f;
+    float a;
+    float b;
+    float c;
+    float d;
+    int rider;
+    func_00178968(&a, &b, &c, &d, &rider);
+    switch (command) {
+    case 0:
+        a -= angle;
+        break;
+    case 1:
+        a += angle;
+        break;
+    case 2:
+        b -= angle;
+        break;
+    case 3:
+        b += angle;
+        break;
+    case 8:
+        c -= distance;
+        break;
+    case 9:
+        c += distance;
+        break;
+    case 6:
+        d -= zoom;
+        break;
+    case 7:
+        d += zoom;
+        break;
+    case 4:
+        rider++;
+        if (rider >= D_00337C58->Unknown730->Unknown1C->Unknown88) {
+            rider = 0;
+        }
+        D_003368B0.func_00177DB0();
+        D_00337788[0]->func_00177DB0();
+        break;
+    case 5:
+        rider--;
+        if (rider < 0) {
+            rider = D_00337C58->Unknown730->Unknown1C->Unknown88 - 1;
+        }
+        D_003368B0.func_00177DB0();
+        D_00337788[0]->func_00177DB0();
+        break;
+    }
+    func_001741D0(a, 0.0f);
+    func_00178A28(rider, 0, a, b, c, d);
+}
+#endif
 
 void func_00178DC0()
 {
