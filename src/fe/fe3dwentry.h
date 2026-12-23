@@ -27,7 +27,7 @@ public:
     virtual ~cFE3DWEntry();
     virtual void destroyListNode();
     virtual void unknownSlot3(int value);
-    virtual void unknownSlot4(int value);
+    virtual void unknownSlot4(bool value);
     virtual void unknownSlot9(const tVec4F& value);
     virtual void unknownSlot11();
     virtual void unknownSlot12();
