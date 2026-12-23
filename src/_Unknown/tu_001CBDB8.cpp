@@ -13,7 +13,8 @@
 float func_00250D60(float angle); // the sine of an angle
 float func_00250E98(float angle); // the cosine of an angle
 
-// The vector with a length of 1, or the vector itself when it has none (SSX 3 writes it as operator!).
+// Descriptive name: the vector with a length of 1, or the vector itself when it has none (SSX 3 writes it as
+// operator!). One use: written in place, func_001CC190 is at 98.9% instead of matching.
 inline t3vect normalised(const t3vect& v)
 {
     float length = ~v;
