@@ -59,6 +59,8 @@ class cLessonUnknownA4 {
 public:
     /* 0x0000 */ char Unknown0000[0x5820];
     /* 0x5820 */ cLessonUnknown5820 Unknown5820;
+    /* 0x5824 */ char Unknown5824[0x24C];
+    /* 0x5A70 */ char Unknown5A70;
 };
 
 // The tricks of the lesson (0x46C of cLessonMan, freed with it): how far the lesson has got.
@@ -232,6 +234,7 @@ public:
     int func_0014EF10() { return 0; }
     bool func_0014EF18() { return State == kLessonStatePerform; }
     bool func_0014EF28() { return State == kLessonStatePreview; }
+    bool func_0014EF38();
     int func_0014EF60() { return Unknown4E8; }
     int func_0014EF68() { return Unknown64; }
 

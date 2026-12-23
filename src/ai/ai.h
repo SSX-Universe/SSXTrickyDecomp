@@ -719,6 +719,7 @@ public:
     virtual void func_00111820(int arg);
     virtual void func_00111708();
     virtual void func_00111738(int arg);
+    void func_00112920();
     void forceAIState(tAIState state);
     int func_00112848();
     void func_00113A88();
