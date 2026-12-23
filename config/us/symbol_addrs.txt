@@ -336,6 +336,7 @@ func_001C1F50__10cPS2TexManiiii = 0x001C1F50; //type:func
 func_001C3348__10cPS2TexMan = 0x001C3348; //type:func
 func_001C3480__10cPS2TexMani = 0x001C3480; //type:func
 func_001C3560__10cPS2TexMan = 0x001C3560; //type:func
+func_001C3650__10cPS2TexManii = 0x001C3650; //type:func
 func_001C3760__10cPS2TexMani = 0x001C3760; //type:func
 func_001C3818__10cPS2TexManiiRPUl = 0x001C3818; //type:func
 func_001C3BA8__10cPS2TexManii = 0x001C3BA8; //type:func

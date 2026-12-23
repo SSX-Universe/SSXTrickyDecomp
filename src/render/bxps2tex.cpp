@@ -2,6 +2,7 @@
 #include "common.h"
 #include "render/bxps2tex.h"
 #include "string.h"
+#include "sort.h"
 #include "eekernel.h"
 #include "realmem.h"
 #include "bx/appman.h"
@@ -22,16 +23,16 @@ void cPS2TexMan::Init()
     LoadTextures = 0;
     Unknown2C = 0;
     Unknown30 = 0;
-    Unknown34 = 0;
+    BlockSizes = 0;
     NumSlots = 0;
     Slots = 0;
     debug_printf("Init Tex Man\n");
     Unknown44 = -1;
     Unknown48 = -1;
     Unknown4C = -1;
-    Unknown50 = 0;
-    Unknown58 = 0;
-    Unknown60 = 0;
+    MipAddresses[0] = 0;
+    MipAddresses[1] = 0;
+    MipAddresses[2] = 0;
     Unknown78 = 1;
     func_001C0DA8();
 }
@@ -45,7 +46,7 @@ void cPS2TexMan::Purge()
 {
     if (Unknown2C) {
         Unknown30 = 0;
-        Unknown34 = 0;
+        BlockSizes = 0;
         Blocks = 0;
         Unknown2C = 0;
         Unknown38 = 0;
@@ -53,9 +54,9 @@ void cPS2TexMan::Purge()
     Unknown44 = -1;
     Unknown48 = -1;
     Unknown4C = -1;
-    Unknown50 = 0;
-    Unknown58 = 0;
-    Unknown60 = 0;
+    MipAddresses[0] = 0;
+    MipAddresses[1] = 0;
+    MipAddresses[2] = 0;
     if (Slots) {
         Slots = 0;
     }
@@ -322,7 +323,7 @@ void cPS2TexMan::func_001C3560()
     Unknown14 = 0;
     if (Unknown2C) {
         Unknown30 = 0;
-        Unknown34 = 0;
+        BlockSizes = 0;
         Blocks = 0;
         Unknown2C = 0;
         Unknown38 = 0;
@@ -337,7 +338,34 @@ void cPS2TexMan::func_001C3560()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_001C3650);
+INCLUDE_ASM("render/bxps2tex", func_001C3650__10cPS2TexManii);
+#ifdef SKIP_ASM
+int cPS2TexMan::func_001C3650(int size, int skip)
+{
+    int best = -1;
+    float bestPriority = 0.0f;
+    for (int i = Unknown40; i < Unknown2C; i++) {
+        tPS2TexBlockSize* blockSize = &BlockSizes[i];
+        if (blockSize->Size == size || (blockSize->Size > size && blockSize->Count >= 2)) {
+            for (tPS2TexBlock* block = blockSize->First; block; block = block->Next) {
+                if (block->Texture < 0) {
+                    return block->Index;
+                }
+                float priority = Textures[block->Texture].Unknown58 * BlockSizes[i].Size;
+                if (best < 0 || priority < bestPriority) {
+                    if (block->Index != skip) {
+                        best = block->Index;
+                        bestPriority = priority;
+                    }
+                }
+            }
+        }
+    }
+    Textures[Blocks[best].Texture].Block = -1;
+    Blocks[best].Texture = -1;
+    return best;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C3760__10cPS2TexMani);
 #ifdef SKIP_ASM
@@ -365,6 +393,115 @@ int cPS2TexMan::func_001C3760(int skip)
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C3818__10cPS2TexManiiRPUl);
+#ifdef SKIP_ASM
+int cPS2TexMan::func_001C3818(int textureId, int slot, unsigned long*& packet)
+{
+    tPS2TexEntry* texture = &Textures[textureId];
+    texture->Unknown58 += 1.0f;
+    int otherBlock;
+    int otherSlot;
+    if (slot == 1) {
+        if (textureId == Unknown70) {
+            return 0;
+        }
+        Unknown70 = textureId;
+        if (Unknown74 >= 0) {
+            otherBlock = Textures[Unknown74].Block;
+            otherSlot = Textures[Unknown74].Slot;
+        } else {
+            otherBlock = -1;
+            otherSlot = -1;
+        }
+    } else {
+        if (textureId == Unknown74) {
+            return 0;
+        }
+        Unknown74 = textureId;
+        if (Unknown70 >= 0) {
+            otherBlock = Textures[Unknown70].Block;
+            otherSlot = Textures[Unknown70].Slot;
+        } else {
+            otherBlock = -1;
+            otherSlot = -1;
+        }
+    }
+    unsigned long* p = packet;
+    *p++ = 0x10000001;
+    p[0] = 0;
+    p[1] = 0x1100000000000000;
+    p[2] = 0;
+    packet = p + 3;
+    int result = 1;
+    if (texture->Block < 0) {
+        result = 2;
+        texture->Block = func_001C3650(texture->Unknown0C, otherBlock);
+        Blocks[texture->Block].Texture = textureId;
+        func_001C3D88(textureId, packet, Blocks[texture->Block].Address);
+    }
+    int palette;
+    switch (texture->TexelFormat) {
+    case 0x13:
+    case 0x1B:
+        if (texture->Slot < 0) {
+            texture->Slot = func_001C3760(otherSlot);
+            Slots[texture->Slot].Texture = textureId;
+            func_001C3F68(textureId, packet, Slots[texture->Slot].Unknown00);
+        }
+        palette = Slots[texture->Slot].Unknown00;
+        break;
+    default:
+        palette = 0;
+        break;
+    }
+    if (texture->Unknown40) {
+        unsigned long* p = packet;
+        *p++ = 0x10000005;
+        p[0] = 0;
+        p[1] = 0x1100000000000000;
+        p[2] = 0x5000000400000000;
+        p[3] = 0x1000000000008003;
+        p[4] = 0xE;
+        packet = p + 5;
+    } else {
+        unsigned long* p = packet;
+        *p++ = 0x10000004;
+        p[0] = 0;
+        p[1] = 0x1100000000000000;
+        p[2] = 0x5000000300000000;
+        p[3] = 0x1000000000008002;
+        p[4] = 0xE;
+        packet = p + 5;
+    }
+    unsigned long tex0;
+    unsigned long tex1;
+    unsigned long miptbp;
+    if (slot == 1) {
+        tex0 = 6;
+        tex1 = 0x14;
+        miptbp = 0x34;
+    } else {
+        tex0 = 7;
+        tex1 = 0x15;
+        miptbp = 0x35;
+    }
+    int width = texture->Width;
+    if (width < 64) {
+        width = 64;
+    }
+    unsigned long* q = packet;
+    *q++ = texture->Unknown4C | (static_cast<unsigned long>(texture->Unknown40) << 2) | (static_cast<unsigned long>(1) << 5) | (static_cast<unsigned long>(5) << 6) | (static_cast<unsigned long>(texture->Unknown50) << 19) | (static_cast<unsigned long>(texture->Unknown54) << 32);
+    q[0] = tex1;
+    q[1] = Blocks[texture->Block].Address | (static_cast<unsigned long>(width / 64) << 14) | (static_cast<unsigned long>(texture->TexelFormat) << 20) | (static_cast<unsigned long>(texture->WidthLog2) << 26) | (static_cast<unsigned long>(texture->HeightLog2) << 30) | (static_cast<unsigned long>(1) << 34) | (static_cast<unsigned long>(palette) << 37) | (static_cast<unsigned long>(1) << 61);
+    q[2] = tex0;
+    packet = q + 3;
+    if (texture->Unknown40) {
+        q[3] = MipAddresses[texture->Unknown44];
+        q[4] = miptbp;
+        packet = q + 5;
+    }
+    return result;
+}
+#endif
 
 // A quadword of the scratchpad (0x70000000), where retail builds the packet.
 static inline unsigned long& scratchpad(int offset)
@@ -608,6 +745,17 @@ void cPS2DrawStateMan::func_001C4270()
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C42A0__16cPS2DrawStateMan);
+#ifdef SKIP_ASM
+void cPS2DrawStateMan::func_001C42A0()
+{
+    func_002CFC00(NumSorted, SortKeys, SortTemp);
+    for (int i = 0; i < NumSorted; i++) {
+        int index = SortKeys[i] >> 16;
+        SortKeys[i] = (index << 16) | (static_cast<unsigned int>(Sorted[index]->SortKey) >> 16);
+    }
+    func_002CFC00(NumSorted, SortKeys, SortTemp);
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C4340__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
@@ -880,8 +1028,161 @@ INCLUDE_ASM("render/bxps2tex", func_001C51F0__16cPS2DrawStateManP13tPS2DrawState
 INCLUDE_ASM("render/bxps2tex", func_001C5368__16cPS2DrawStateManP14tDrawStateNodeiiRPUl);
 
 INCLUDE_ASM("render/bxps2tex", func_001C56A8__16cPS2DrawStateManiRPUl);
+#ifdef SKIP_ASM
+void cPS2DrawStateMan::func_001C56A8(int window, unsigned long*& packet)
+{
+    unsigned long* p = packet;
+    *p++ = 0x10000004;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0x5000000300000000;
+    p[3] = 0x1000000000008002;
+    p[4] = 0xE;
+    p[5] = Windows[window].X | (static_cast<unsigned long>(Windows[window].X + (Windows[window].W - 1)) << 16) | (static_cast<unsigned long>(Windows[window].Y) << 32) | (static_cast<unsigned long>(Windows[window].Y + (Windows[window].H - 1)) << 48);
+    p[6] = 0x40;
+    p[7] = Windows[window].X | (static_cast<unsigned long>(Windows[window].X + (Windows[window].W - 1)) << 16) | (static_cast<unsigned long>(Windows[window].Y) << 32) | (static_cast<unsigned long>(Windows[window].Y + (Windows[window].H - 1)) << 48);
+    p[8] = 0x41;
+    packet = p + 9;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C57B8__16cPS2DrawStateManiiRPUl);
+#ifdef SKIP_ASM
+void cPS2DrawStateMan::func_001C57B8(int mode, int context, unsigned long*& packet)
+{
+    int reg;
+    switch (context) {
+    case 1:
+        reg = 0x42;
+        break;
+    case 2:
+        reg = 0x43;
+        break;
+    default:
+        reg = 0x42;
+        break;
+    }
+    switch (mode) {
+    case 0: {
+        unsigned long* p = packet;
+        *p++ = 0x10000003;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0x5000000200000000;
+        p[3] = 0x1000000000008001;
+        p[4] = 0xE;
+        p[5] = 0x2A;
+        p[6] = reg;
+        packet = p + 7;
+        break;
+    }
+    case 3: {
+        unsigned long* p = packet;
+        *p++ = 0x10000003;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0x5000000200000000;
+        p[3] = 0x1000000000008001;
+        p[4] = 0xE;
+        p[5] = 0x44;
+        p[6] = reg;
+        packet = p + 7;
+        break;
+    }
+    case 4: {
+        unsigned long* p = packet;
+        *p++ = 0x10000003;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0x5000000200000000;
+        p[3] = 0x1000000000008001;
+        p[4] = 0xE;
+        p[5] = 0x46;
+        p[6] = reg;
+        packet = p + 7;
+        break;
+    }
+    case 8: {
+        unsigned long* p = packet;
+        *p++ = 0x10000003;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0x5000000200000000;
+        p[3] = 0x1000000000008001;
+        p[4] = 0xE;
+        p[5] = 0x49;
+        p[6] = reg;
+        packet = p + 7;
+        break;
+    }
+    case 5: {
+        unsigned long* p = packet;
+        *p++ = 0x10000003;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0x5000000200000000;
+        p[3] = 0x1000000000008001;
+        p[4] = 0xE;
+        p[5] = 0x48;
+        p[6] = reg;
+        packet = p + 7;
+        break;
+    }
+    case 6: {
+        unsigned long* p = packet;
+        *p++ = 0x10000003;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0x5000000200000000;
+        p[3] = 0x1000000000008001;
+        p[4] = 0xE;
+        p[5] = 0x81;
+        p[6] = reg;
+        packet = p + 7;
+        break;
+    }
+    case 7: {
+        unsigned long* p = packet;
+        *p++ = 0x10000003;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0x5000000200000000;
+        p[3] = 0x1000000000008001;
+        p[4] = 0xE;
+        p[5] = 0x42;
+        p[6] = reg;
+        packet = p + 7;
+        break;
+    }
+    case 2: {
+        unsigned long* p = packet;
+        *p++ = 0x10000003;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0x5000000200000000;
+        p[3] = 0x1000000000008001;
+        p[4] = 0xE;
+        p[5] = 0x89;
+        p[6] = reg;
+        packet = p + 7;
+        break;
+    }
+    case 1: {
+        unsigned long* p = packet;
+        *p++ = 0x10000003;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0x5000000200000000;
+        p[3] = 0x1000000000008001;
+        p[4] = 0xE;
+        p[5] = 0x6A;
+        p[6] = reg;
+        packet = p + 7;
+        break;
+    }
+    }
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C5A18__16cPS2DrawStateManiiRPUl);
 #ifdef SKIP_ASM
@@ -957,10 +1258,75 @@ void cPS2DrawStateMan::func_001C5AC0(int mode, int context, unsigned long*& pack
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C5B78__16cPS2DrawStateManiiifRPUl);
+#ifdef SKIP_ASM
+void cPS2DrawStateMan::func_001C5B78(int depthTest, int alphaTest, int context, float reference, unsigned long*& packet)
+{
+    int reg;
+    switch (context) {
+    case 1:
+        reg = 0x47;
+        break;
+    case 2:
+        reg = 0x48;
+        break;
+    default:
+        reg = 0x47;
+        break;
+    }
+    int alphaMethod;
+    switch (alphaTest) {
+    case 1:
+        alphaMethod = 2;
+        break;
+    case 2:
+        alphaMethod = 6;
+        break;
+    case 0:
+    default:
+        alphaMethod = 1;
+        break;
+    }
+    unsigned long* p = packet;
+    *p++ = 0x10000003;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0x5000000200000000;
+    p[3] = 0x1000000000008001;
+    p[4] = 0xE;
+    packet = p + 5;
+    int depthMethod = 1;
+    switch (depthTest) {
+    case 0:
+        depthMethod = 3;
+        break;
+    case 1:
+        depthMethod = 2;
+        break;
+    case 2:
+        depthMethod = 1;
+        break;
+    }
+    *packet++ = 1 | (static_cast<unsigned long>(alphaMethod) << 1) | (static_cast<unsigned long>(static_cast<int>(reference * 128.0f)) << 4) | (static_cast<unsigned long>(1) << 16) | (static_cast<unsigned long>(depthMethod) << 17);
+    *packet++ = reg;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C5C88);
 
 INCLUDE_ASM("render/bxps2tex", func_001C6F98__FPC13tPS2DrawStateT0);
+#ifdef SKIP_ASM
+bool func_001C6F98(const tPS2DrawState* a, const tPS2DrawState* b)
+{
+    if (a->Unknown04 == b->Unknown04 && a->Unknown0E == b->Unknown0E && a->Unknown0F == b->Unknown0F &&
+        a->Unknown10 == b->Unknown10 && a->Unknown00 == b->Unknown00 && a->Unknown11 == b->Unknown11 &&
+        a->Unknown12 == b->Unknown12 && a->Unknown13 == b->Unknown13 && a->Unknown06 == b->Unknown06 &&
+        a->Unknown14 == b->Unknown14 && a->Unknown15 == b->Unknown15 && a->Unknown0C == b->Unknown0C &&
+        a->Unknown16 == b->Unknown16 && a->Unknown17 == b->Unknown17 && a->Unknown0D == b->Unknown0D) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C7068__FP13tTexStateNodeii);
 #ifdef SKIP_ASM

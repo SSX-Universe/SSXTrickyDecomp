@@ -57,9 +57,19 @@ struct tPS2TexEntry {
 struct tPS2TexBlock {
     /* 0x00 */ int Address;
     /* 0x04 */ int Texture; // the texture that holds it, or -1
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ int Index; // its index in the block table
+    /* 0x0C */ tPS2TexBlock* Next; // the next block of the same size
+    /* 0x10 */ int Unknown10;
+};
+
+// descriptive name: the blocks of one size (0x18 bytes).
+struct tPS2TexBlockSize {
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ int Size; // in 256 byte units
+    /* 0x08 */ int Count;
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ int Unknown10;
+    /* 0x14 */ tPS2TexBlock* First;
 };
 
 // One slot of the manager's slot list (0x10 bytes).
@@ -85,6 +95,7 @@ public:
     void func_001C3480(int flags);
     void func_001C3560();
     void func_001C1F50(int a, int b, int c, int d); // sets the manager up (called with the four values at graphics manager 0x1714)
+    int func_001C3650(int size, int skip); // finds a block for a texture of this size, throwing out the least wanted one
     int func_001C3760(int skip);
     int func_001C3818(int textureId, int slot, unsigned long*& packet); // makes a texture resident for texture slot 1 or 2
     void func_001C3BA8(int textureId, int address);
@@ -110,16 +121,14 @@ public:
     /* 0x28 */ int NumLockedTextures;
     /* 0x2C */ int Unknown2C;
     /* 0x30 */ int Unknown30;
-    /* 0x34 */ int Unknown34;
+    /* 0x34 */ tPS2TexBlockSize* BlockSizes; // descriptive name
     /* 0x38 */ int Unknown38;
     /* 0x3C */ tPS2TexBlock* Blocks;
     /* 0x40 */ int Unknown40;
     /* 0x44 */ int Unknown44;
     /* 0x48 */ int Unknown48;
     /* 0x4C */ int Unknown4C;
-    /* 0x50 */ long Unknown50;
-    /* 0x58 */ long Unknown58;
-    /* 0x60 */ long Unknown60;
+    /* 0x50 */ long MipAddresses[3]; // descriptive name: MIPTBP1 values, picked by the texture's Unknown44
     /* 0x68 */ int NumSlots;
     /* 0x6C */ tPS2TexSlot* Slots;
     /* 0x70 */ int Unknown70;
@@ -189,8 +198,11 @@ public:
     void func_001C51F0(tPS2DrawState* state, unsigned long*& packet); // builds the packet that sets every register of the state
     void func_001C5368(tDrawStateNode* state, int a, int b, unsigned long*& packet); // applies a draw state
     int func_001C7088();
+    void func_001C56A8(int window, unsigned long*& packet); // sets both scissors to the window
+    void func_001C57B8(int mode, int context, unsigned long*& packet); // sets the alpha blending
     void func_001C5A18(int mode, int context, unsigned long*& packet);
     void func_001C5AC0(int mode, int context, unsigned long*& packet);
+    void func_001C5B78(int depthTest, int alphaTest, int context, float reference, unsigned long*& packet); // sets the pixel tests
 
     /* 0x0000 */ int NumTexStates;
     /* 0x0004 */ tTexStateNode* TexStates; // "Texture State Pool", 0x800 nodes
@@ -203,8 +215,8 @@ public:
     /* 0x3224 */ tTexStateNode* Buckets[512]; // hash buckets of TexStates
     /* 0x3A24 */ int NumSorted;
     /* 0x3A28 */ tDrawStateNode* Sorted[0x1000];
-    /* 0x7A28 */ unsigned int SortKeys[0x1000]; // the sort key in the low half, the index in the high half
-    /* 0xBA28 */ unsigned int SortTemp[0x1000];
+    /* 0x7A28 */ int SortKeys[0x1000]; // the sort key in the low half, the index in the high half
+    /* 0xBA28 */ int SortTemp[0x1000];
     /* 0xFA28 */ tPS2DrawState Current; // the state last applied
     /* 0xFA44 */ int CurrentTextureA;
     /* 0xFA48 */ int CurrentTextureB;
