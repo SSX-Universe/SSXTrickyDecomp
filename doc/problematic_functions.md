@@ -101,7 +101,6 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_0017DF00__13cMeshAnimNode` | `object/railmannode` | 99.7% | Order in which the addresses of the light arrays are hoisted out of the loop, and their registers. | 15 orders and scopes of the light locals |
 | `__10cLessonManP13cAsyncBdrLoadi` | `main/lessonman` | 99.7% | The order of two stores (`TrickList`, `Current`) and which stack slots eight saved addresses get. The slots follow GCSE's hash table: ours has 329 buckets, retail's order needs 334 or 335, so its source had about ten more instructions at that point | about 170: orders of the three stores, constructors and setters of cLessonTrickList, the rider's record, graphics and link as locals or written out, inline helpers |
 | `func_0014C2D0__FP10cLessonManP14cScreenOverlay` | `main/lessonman` | 99.9% | Which stack slots five saved addresses get (GCSE's hash table: ours has 351 buckets, retail's order needs 355 or 357 or more) | about 45: orders and places of the locals, the products' order, inline getters and helpers |
-| `func_001A88F8__19cRaceResultsOverlay` | `ui/overlayman` | 99.6% | order of two stores | - |
 | `func_001B4250__16cNextRaceOverlay` | `ui/overlayman` | 99.1% | when the address of D_003384D0 is made | - |
 | `func_001B5BF8__16cUnlockedOverlayii` | `ui/overlayman` | 82.4% | order of the address arithmetic for the call to func_0017CE38 | - |
 | `func_001C0050__16cUnlockedOverlayi` | `ui/overlayman` | 98.4% | saved registers | - |

@@ -2941,7 +2941,7 @@ void cRaceResultsOverlay::func_001B0188()
         func_001BFAB0(1, appText(0xE5D));
         func_001BFAB0(4, appText(0xE61));
     }
-    cResultsOverlay::Unknown08 = columns;
+    Unknown08 = columns;
     cResultsOverlay::Unknown04 = D_0032B390.Roster.Count;
     cResultsOverlay::Entries[cResultsOverlay::Unknown34].Set(0, appText(0xDB5));
     cResultsOverlay::Unknown34++;
@@ -3572,7 +3572,6 @@ INCLUDE_RODATA("ui/overlayman", D_0038E448);
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 void cRaceResultsOverlay::func_001A88F8()
 {
     cResultsOverlay::func_001A88F8();
@@ -3626,7 +3625,7 @@ void cRaceResultsOverlay::func_001A88F8()
         }
         if (buttons & 0x800) {
             func_001A8668();
-            switch (cResultsOverlay::Entries[cResultsOverlay::Unknown38].Unknown00) {
+            switch (Entries[cResultsOverlay::Unknown38].Unknown00) {
             case 0:
                 D_00337C58->Unknown730->Unknown38->func_001A7860(1, -1);
                 if (D_0032B390.Roster.Unknown320 == 1) {
