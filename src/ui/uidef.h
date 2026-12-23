@@ -186,45 +186,10 @@ inline cFE3DThing::cFE3DThing()
     Unknown90 = t3Vector(0.0f, 0.0f, 0.0f);
 }
 
-// The operators the front end runs over its things. Each calls one virtual slot of cFE3DThing on every node.
-class cListFE3DUpdateOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode);
-};
-
-class cListFE3DRenderTextOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode);
-};
-
 struct t4Matrix;
 
 // Copies a matrix, eight bytes at a time (0x002ABC18, outside this unit).
 void func_002ABC18(t4Matrix* out, const t4Matrix* in);
-
-class cListFE3DRenderOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode);
-
-    /* 0x4 */ int Unknown4; // the address of the matrix to draw with; cFE3DThing's slot 10 takes it as an int
-};
-
-class cListFE3DResetActivityOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode);
-};
-
-class cListFE3DSkipActivityOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode);
-};
-
-class cListFE3DOffsetOp : public cListOperator {
-public:
-    virtual void* onListNode(cListNode* pNode);
-
-    /* 0x10 */ t4Vector Offset;
-};
 
 // A thing that holds a list of things. Size 0xC4.
 class cFE3DGroup : public cFE3DThing {

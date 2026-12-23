@@ -7,6 +7,7 @@
 #include "ui/overlayman_callees.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#include "ui/uilistops.h"
 
 // What slots 10 and 11 of the widget group do; retail has them inside cFE3DDialog's as well.
 // Descriptive name: renderGroup.

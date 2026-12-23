@@ -9,6 +9,7 @@
 // This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#include "ui/uilistops.h"
 #endif
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot40__9cFE3DMenuP9cListNode);

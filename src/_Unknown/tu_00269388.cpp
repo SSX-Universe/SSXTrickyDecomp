@@ -1,8 +1,10 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "fe3dstate.h"
+#pragma implementation "uilistops.h"
 #endif
 #include "fe/fe3dstate.h"
+#include "ui/uilistops.h"
 #include "realmem.h"
 
 INCLUDE_ASM("_Unknown/tu_00269388", _$_20cListFE3DGetExtentOp);

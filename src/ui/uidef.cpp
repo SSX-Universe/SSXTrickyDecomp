@@ -1,7 +1,9 @@
 #ifdef SKIP_ASM
 #pragma implementation "uidef.h"
+#pragma implementation "uilistops.h"
 #endif
 #include "ui/uidef.h"
+#include "ui/uilistops.h"
 #include "bx/appman.h"
 #include "fe3d_callees.h"
 #include "render/ps2graphicsman.h"
@@ -433,13 +435,6 @@ INCLUDE_ASM("ui/uidef", func_002AC870);
 #endif
 
 INCLUDE_ASM("ui/uidef", onListNode__17cListFE3DUpdateOpP9cListNode);
-#ifdef SKIP_ASM
-void* cListFE3DUpdateOp::onListNode(cListNode* pNode)
-{
-    static_cast<cFE3DThing*>(pNode)->unknownSlot12();
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002AC8A8);
 
@@ -448,13 +443,6 @@ INCLUDE_ASM("ui/uidef", func_002AC8F8);
 #endif
 
 INCLUDE_ASM("ui/uidef", onListNode__21cListFE3DRenderTextOpP9cListNode);
-#ifdef SKIP_ASM
-void* cListFE3DRenderTextOp::onListNode(cListNode* pNode)
-{
-    static_cast<cFE3DThing*>(pNode)->unknownSlot11();
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002AC930);
 
@@ -463,13 +451,6 @@ INCLUDE_ASM("ui/uidef", func_002AC980);
 #endif
 
 INCLUDE_ASM("ui/uidef", onListNode__17cListFE3DRenderOpP9cListNode);
-#ifdef SKIP_ASM
-void* cListFE3DRenderOp::onListNode(cListNode* pNode)
-{
-    static_cast<cFE3DThing*>(pNode)->unknownSlot10(Unknown4);
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002AC9C0);
 
@@ -800,34 +781,13 @@ INCLUDE_ASM("ui/uidef", func_002AD048);
 INCLUDE_ASM("ui/uidef", func_002AD088);
 
 INCLUDE_ASM("ui/uidef", onListNode__24cListFE3DResetActivityOpP9cListNode);
-#ifdef SKIP_ASM
-void* cListFE3DResetActivityOp::onListNode(cListNode* pNode)
-{
-    static_cast<cFE3DThing*>(pNode)->unknownSlot7();
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002AD0F8);
 
 INCLUDE_ASM("ui/uidef", onListNode__23cListFE3DSkipActivityOpP9cListNode);
-#ifdef SKIP_ASM
-void* cListFE3DSkipActivityOp::onListNode(cListNode* pNode)
-{
-    static_cast<cFE3DThing*>(pNode)->unknownSlot6();
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002AD178);
 
 INCLUDE_ASM("ui/uidef", onListNode__17cListFE3DOffsetOpP9cListNode);
-#ifdef SKIP_ASM
-void* cListFE3DOffsetOp::onListNode(cListNode* pNode)
-{
-    static_cast<cFE3DThing*>(pNode)->unknownSlot13(Offset);
-    return 0;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002AD200);

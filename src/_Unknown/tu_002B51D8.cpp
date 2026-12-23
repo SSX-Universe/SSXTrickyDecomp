@@ -8,6 +8,7 @@
 // These two add the static initialiser retail has.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#include "ui/uilistops.h"
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", unknownSlot44__10cFE3DWList);
