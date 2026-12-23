@@ -8,6 +8,7 @@
 #include "bx/bxobjnode.h"
 #include "math/matrix.h"
 #include "math/vector.h"
+#include "math/vector2.h"
 #include "render/ps2graphicsman.h"
 
 // A rectangle in pixels: util/menu.h's tRect, whose header can't be included with render/ps2graphicsman.h (both define
@@ -17,6 +18,7 @@ struct tLensRect {
     int Y;
     int W;
     int H;
+
 };
 
 // A rectangle and the texture area it shows, in pixels (descriptive name).
@@ -69,25 +71,51 @@ struct tLensRayAlpha {
 struct tLensSun {
     /* 0x000 */ int Active; // nothing is drawn while this is 0
     /* 0x004 */ char Unknown004[0xC];
-    /* 0x010 */ tLensPoint Centre;
-    /* 0x018 */ char Unknown018[8];
+    /* 0x010 */ t4Vector Centre; // on the screen
     /* 0x020 */ float Unknown20; // the depth
     /* 0x024 */ tLensRect Unknown24;
     /* 0x034 */ tLensRect Unknown34; // the part of the z buffer the depth test reads
     /* 0x044 */ float Visibility; // what the depth test gave, a factor of the alpha
     /* 0x048 */ tLensQuad Quad;
-    /* 0x068 */ char Unknown068[4];
+    /* 0x068 */ float Unknown68; // set to 1, as Unknown78 (the colours' alphas?)
     /* 0x06C */ float Red;
     /* 0x070 */ float Green;
     /* 0x074 */ float Blue;
-    /* 0x078 */ char Unknown078[4];
+    /* 0x078 */ float Unknown78;
     /* 0x07C */ float RayRed;
     /* 0x080 */ float RayGreen;
     /* 0x084 */ float RayBlue;
     /* 0x088 */ int NumPoints;
-    /* 0x08C */ tLensPoint Points[45];
+    /* 0x08C */ t2Vector Points[45];
     /* 0x1F4 */ tLensRayAlpha Alphas[45];
     /* 0x35C */ char Unknown35C[4];
+};
+
+// An entry of the rays' table at D_00391CF8 (descriptive name).
+struct tLensRay {
+    /* 0x0 */ float Angle; // in radians, rising
+    /* 0x4 */ float Alpha;
+};
+
+// The course's lens effect settings, at 0x2C of the game (descriptive name). The colours are 0 to 255.
+struct tLensSettings {
+    /* 0x00 */ int SunEnabled;
+    /* 0x04 */ int RayRed;
+    /* 0x08 */ int RayGreen;
+    /* 0x0C */ int RayBlue;
+    /* 0x10 */ float Unknown10; // the rays' alpha
+    /* 0x14 */ float SunSize;
+    /* 0x18 */ int SunRed;
+    /* 0x1C */ int SunGreen;
+    /* 0x20 */ int SunBlue;
+    /* 0x24 */ float Unknown24; // the sun's alpha
+    /* 0x28 */ float SunHeading; // in degrees, as the pitch
+    /* 0x2C */ float SunPitch;
+    /* 0x30 */ float SunDistance;
+    /* 0x34 */ char Unknown34[8];
+    /* 0x3C */ float Unknown3C; // the alphas of a halo's three rectangles
+    /* 0x40 */ float Unknown40;
+    /* 0x44 */ float Unknown44;
 };
 
 // The camera a view's halos are projected with (SSX 3's name and members). Size 0x60.

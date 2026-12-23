@@ -21,6 +21,9 @@ struct t2Vector {
         return *this;
     }
 
+    float& x() { return Vector.X; }
+    float& y() { return Vector.Y; }
+
     union {
         /* 0x0 */ struct {
             float X;

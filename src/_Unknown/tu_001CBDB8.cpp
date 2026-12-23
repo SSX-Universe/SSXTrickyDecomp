@@ -8,18 +8,6 @@
 #include "object/objunknown346488.h"
 #include "render/ps2graphicsman.h"
 
-// The course's lighting settings as the lens effects read them (0x2C of the game; descriptive name).
-struct tLensSettings {
-    /* 0x00 */ char Unknown00[0x10];
-    /* 0x10 */ float Unknown10;
-    /* 0x14 */ char Unknown14[0x10];
-    /* 0x24 */ float Unknown24;
-    /* 0x28 */ char Unknown28[0x14];
-    /* 0x3C */ float Unknown3C;
-    /* 0x40 */ float Unknown40;
-    /* 0x44 */ float Unknown44;
-};
-
 void func_002006E8(cObjUnknown346488* obj, cLensFXObjNode* node);
 
 INCLUDE_ASM("_Unknown/tu_001CBDB8", __14cLensFXObjNodei);
