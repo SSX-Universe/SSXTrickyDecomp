@@ -219,8 +219,9 @@ public:
     /* 0x048 */ cFont Font1;
     /* 0x084 */ char Unknown84[0x4];
     /* 0x088 */ float Unknown88;
-    // Volatile: cAppMan::OnVBlankEnd steps and draws the screen (slots 3, 5 and 6) while the game loads. Retail reads
-    // the alpha again after each store, and the constructor and slots 3, 5 and 6 match only with both.
+    // Volatile: cAppMan::OnVBlankEnd (0x0017C9D8) steps and draws the screen (slots 3, 5 and 6: 0x00244490, 0x002444C0,
+    // 0x00244B20) while the game loads. Retail reads the alpha again after each store, and the constructor (0x00243C78)
+    // and slots 3, 5 and 6 match only with both.
     /* 0x08C */ volatile float Unknown8C; // alpha of the full-screen quad
     /* 0x090 */ volatile int Unknown90; // set by slot 3: the quad fades in instead of out
     /* 0x094 */ tFloat4 Unknown94;
