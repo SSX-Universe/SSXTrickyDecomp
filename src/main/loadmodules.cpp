@@ -816,7 +816,6 @@ int c2PTrackLoad::unknownSlot10()
 
 INCLUDE_ASM("main/loadmodules", func_002485F8__12c2PTrackLoad);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 void c2PTrackLoad::func_002485F8()
 {
     int mode = D_0032B390.Roster.Unknown320;

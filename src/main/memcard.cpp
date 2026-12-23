@@ -953,7 +953,6 @@ void cMCOverlayManager::UpdateLoadProgress()
 
 INCLUDE_ASM("main/memcard", func_001D1498__17cMCOverlayManager);
 #ifdef SKIP_ASM
-// 99.4%, see doc/problematic_functions.md
 void cMCOverlayManager::func_001D1498()
 {
     if (!mCheckCard) {

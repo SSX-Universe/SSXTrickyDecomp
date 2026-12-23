@@ -367,7 +367,6 @@ void cLessonMan::func_0014BD98()
 
 INCLUDE_ASM("main/lessonman", func_0014C098__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
-// 99.9%, see doc/problematic_functions.md
 // Draws the lesson's part of an overlay.
 void func_0014C098(cLessonMan* man, cScreenOverlay* overlay)
 {

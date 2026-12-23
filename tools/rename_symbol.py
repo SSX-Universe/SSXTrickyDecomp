@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Give functions their real (mangled) names in config/us/symbol_addrs.txt and in src/ INCLUDE_ASM lines.
+"""Give functions their real (mangled) names in config/us/symbol_addrs.txt and reloc_addrs.txt, and in INCLUDE_ASM lines.
 
 Usage:
     python3 tools/rename_symbol.py <address> <new_name> [<address> <new_name> ...]
@@ -21,6 +21,7 @@ import subprocess, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYMS = os.path.join(ROOT, "config", "us", "symbol_addrs.txt")
+RELOCS = os.path.join(ROOT, "config", "us", "reloc_addrs.txt")
 
 
 def main():
@@ -104,6 +105,11 @@ def main():
         for k, _addr, line in sorted(inserts, key=lambda t: (t[0], t[1]), reverse=True):
             lines.insert(k, line)
     open(SYMS, "w", encoding="utf-8", newline="").write(nl.join(lines))
+
+    relocs = open(RELOCS, encoding="utf-8").read()
+    new_relocs = re.sub(r"(symbol:)(\S+)", lambda m: m.group(1) + renames.get(m.group(2), m.group(2)), relocs)
+    if new_relocs != relocs:
+        open(RELOCS, "w", encoding="utf-8", newline="").write(new_relocs)
 
     changed = 0
     for dirpath, _, files in os.walk(os.path.join(ROOT, "src")):

@@ -54,6 +54,8 @@ options:
     config/us/eac_symbol_addrs.txt
   ]
 
+  reloc_addrs_path: config/us/reloc_addrs.txt
+
   extensions_path: tools/splat_ext
 
   section_order: [

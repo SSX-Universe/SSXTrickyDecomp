@@ -166,7 +166,6 @@ INCLUDE_ASM("main/gamedata", func_00161B40__15tAIUnknownTable);
 
 INCLUDE_ASM("main/gamedata", func_00163358__15tAIUnknownTable);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 void tAIUnknownTable::func_00163358()
 {
     for (int i = 0; i < 4; i++) {
