@@ -1,8 +1,6 @@
 #ifndef MATH_EAMATH_H
 #define MATH_EAMATH_H
 
-float func_002510F8(float x); // the arc tangent
-
 // EA's shared float math helpers, as in the SSX 3 decomp's eamath.h. They are inline: retail's callers contain
 // the truncation (cvt.w.s / cvt.s.w) in place.
 float func_002510F8(float x); // the arc tangent
@@ -12,6 +10,7 @@ namespace Math {
 
 static const float kPi = 3.1415927f;
 float fASin(float x); // a real function (0x00250FD0)
+float fATan(float x); // a real function (0x002510F8)
 // The arc cosine, as pi/2 less the arc sine (SSX 3's inline).
 inline float fACos(float x) { return 3.1415927f / 2.0f - fASin(x); }
 
@@ -69,7 +68,7 @@ inline int floatToInt(float x)
     return r;
 }
 
-// The angle of (x, y) (SSX 3's inline; it calls the arc tangent, fATan there).
+// The angle of (x, y) (SSX 3's inline).
 inline float fATan2(float y, float x)
 {
     if (x == 0.0f) {
@@ -82,7 +81,7 @@ inline float fATan2(float y, float x)
         return -(3.1415927f / 2.0f);
     }
 
-    float angle = func_002510F8(y / x);
+    float angle = fATan(y / x);
     if (x < 0.0f) {
         if (y > 0.0f) {
             angle += 3.1415927f;

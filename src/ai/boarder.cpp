@@ -23,7 +23,6 @@ static tRGB BoarderNavy = tRGB(0.0f, 0.0f, 0.5f);
 extern int D_00333098[][3][60];
 unsigned int func_0023D4D8();
 bool func_00196858(cAIPath* arg, float value);
-float func_002510F8(float value); // the arc tangent
 
 // Descriptive name: the direction of a vector in the ground plane.
 static inline float getDirection(float x, float y)
@@ -37,7 +36,7 @@ static inline float getDirection(float x, float y)
         }
         return -1.5707964f;
     }
-    float angle = func_002510F8(y / x);
+    float angle = EA::Math::fATan(y / x);
     if (x < 0.0f) {
         if (y > 0.0f) {
             angle += 3.1415927f;

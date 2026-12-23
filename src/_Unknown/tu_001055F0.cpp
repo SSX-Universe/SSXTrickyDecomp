@@ -1,7 +1,6 @@
 #include "common.h"
 #include "ai/ai.h"
-
-float func_002510F8(float value); // the arc tangent
+#include "math/eamath.h"
 
 // Descriptive name: the direction of a vector in the ground plane.
 static inline float getDirection(float x, float y)
@@ -16,7 +15,7 @@ static inline float getDirection(float x, float y)
             angle = -1.5707964f;
         }
     } else {
-        angle = func_002510F8(y / x);
+        angle = EA::Math::fATan(y / x);
         if (x < 0.0f) {
             if (y > 0.0f) {
                 angle += 3.1415927f;
