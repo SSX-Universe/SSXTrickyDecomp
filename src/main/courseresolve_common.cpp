@@ -1333,7 +1333,7 @@ int cAIUnknownRefMan::func_002551D8(unsigned int key)
 
 INCLUDE_ASM("main/courseresolve_common", func_00255260__16cAIUnknownRefManUiPi);
 #ifdef SKIP_ASM
-// 99%, see doc/problematic_functions.md
+// 99.1%, see doc/problematic_functions.md
 int cAIUnknownRefMan::func_00255260(unsigned int key, int* type)
 {
     if (func_00254E20()) {

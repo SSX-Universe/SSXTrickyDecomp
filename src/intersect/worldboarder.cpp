@@ -6,7 +6,7 @@ INCLUDE_ASM("intersect/worldboarder", func_002578C0);
 
 INCLUDE_ASM("intersect/worldboarder", Transform__13cWorldBoarderRC8t4Matrixf);
 #ifdef SKIP_ASM
-// 74%, see doc/problematic_functions.md
+// 74.1%, see doc/problematic_functions.md
 void cWorldBoarder::Transform(const t4Matrix& matrix, float scale)
 {
     localTree = *st;

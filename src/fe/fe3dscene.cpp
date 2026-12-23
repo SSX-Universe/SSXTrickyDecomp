@@ -436,7 +436,7 @@ int cFE3D::func_00265AF8()
 
 INCLUDE_ASM("fe/fe3dscene", func_00265B10__Fv);
 #ifdef SKIP_ASM
-// 62%, see doc/problematic_functions.md
+// 62.5%, see doc/problematic_functions.md
 void func_00265B10()
 {
     D_003D2DF8[0] = 1.0f;
@@ -497,7 +497,7 @@ void cFE3D::func_00265BF8(int value)
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C00__5cFE3Di);
 #ifdef SKIP_ASM
-// 95%, see doc/problematic_functions.md
+// 95.0%, see doc/problematic_functions.md
 char cFE3D::func_00265C00(int index)
 {
     return Unknown7C[index].Unknown0;
@@ -506,7 +506,7 @@ char cFE3D::func_00265C00(int index)
 
 INCLUDE_ASM("fe/fe3dscene", func_00265C10__5cFE3Dic);
 #ifdef SKIP_ASM
-// 95%, see doc/problematic_functions.md
+// 95.0%, see doc/problematic_functions.md
 void cFE3D::func_00265C10(int index, char value)
 {
     Unknown7C[index].Unknown0 = value;

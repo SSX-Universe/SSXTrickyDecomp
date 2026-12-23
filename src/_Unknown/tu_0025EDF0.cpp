@@ -51,7 +51,7 @@ INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025FED0__FP16cAIUnknownRefManPv);
 
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_00260060__FP16cAIUnknownRefManPv);
 #ifdef SKIP_ASM
-// 56%, see doc/problematic_functions.md
+// 56.3%, see doc/problematic_functions.md
 void func_00260060(cAIUnknownRefMan* man, void* object)
 {
     tPS2TGroup* group = static_cast<tPS2TGroup*>(object);

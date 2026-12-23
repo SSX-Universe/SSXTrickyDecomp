@@ -184,6 +184,7 @@ int cFE3DCharacter::func_002679A0(char player, char bit, char step)
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267B18__14cFE3DCharacterc);
 #ifdef SKIP_ASM
+// 94.8%, see doc/problematic_functions.md
 void cFE3DCharacter::func_00267B18(char value)
 {
     char id = *D_0032B390.func_00164318(value);

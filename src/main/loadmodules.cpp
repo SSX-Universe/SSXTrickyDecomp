@@ -62,6 +62,7 @@ inline int getMode(const tAIUnknownRoster* roster)
 
 INCLUDE_ASM("main/loadmodules", func_00243B88__FiPUs);
 #ifdef SKIP_ASM
+// 92.8%, see doc/problematic_functions.md
 // Writes a time in hundredths of a second as text, as func_001A6BA0 (ui/overlayman) does.
 void func_00243B88(int time, unsigned short* out)
 {
@@ -179,7 +180,7 @@ void cFlakeSpinnerLoad::func_00182060()
 
 INCLUDE_ASM("main/loadmodules", unknownSlot3__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
-// 60%, see doc/problematic_functions.md
+// 60.0%, see doc/problematic_functions.md
 int cFlakeSpinnerLoad::unknownSlot3()
 {
     Unknown90 = 1;
@@ -215,13 +216,11 @@ void cFlakeSpinnerLoad::func_00244540(tSpinnerSlot* slots, int progress)
     float steps[10] = {0.0f, 50.0f, 45.0f, 50.0f, 54.0f, 43.0f, 43.0f, 52.0f, 52.0f, 57.0f};
     float heights[10] = {430.0f, 422.0f, 419.0f, 415.0f, 406.0f, 410.0f, 413.0f, 418.0f, 426.0f, 430.0f};
     float scales[10] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.9f, 0.8f, 0.8f, 0.9f};
-    if (progress > 10) {
-        progress = 10;
-    }
+    int count = progress > 10 ? 10 : progress;
     float x = 120.0f;
     for (int i = D_0032CA50 == 3; i < 10; i++) {
         x += steps[i];
-        if (i >= progress) {
+        if (i >= count) {
             D_00337FE8.A = 0.38f;
             D_00337FE8.R = 1.0f;
             D_00337FE8.G = 1.0f;
@@ -664,6 +663,7 @@ int c2PTrackLoad::unknownSlot10()
 
 INCLUDE_ASM("main/loadmodules", func_002485F8__12c2PTrackLoad);
 #ifdef SKIP_ASM
+// 99.9%, see doc/problematic_functions.md
 void c2PTrackLoad::func_002485F8()
 {
     int mode = D_0032B390.Roster.Unknown320;
@@ -830,6 +830,7 @@ int c1PFELoad::unknownSlot10()
 
 INCLUDE_ASM("main/loadmodules", func_0024A188__9c1PFELoad);
 #ifdef SKIP_ASM
+// 94.4%, see doc/problematic_functions.md
 void c1PFELoad::func_0024A188()
 {
     int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
@@ -1027,6 +1028,7 @@ int c2PFELoad::unknownSlot3()
 
 INCLUDE_ASM("main/loadmodules", func_0024BBD0__9c2PFELoad);
 #ifdef SKIP_ASM
+// 93.1%, see doc/problematic_functions.md
 void c2PFELoad::func_0024BBD0()
 {
     int rider0 = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
@@ -1124,6 +1126,7 @@ INCLUDE_ASM("main/loadmodules", func_0024C428);
 
 INCLUDE_ASM("main/loadmodules", __15cFELoadFromQuiti);
 #ifdef SKIP_ASM
+// 96.1%, see doc/problematic_functions.md
 cFELoadFromQuit::cFELoadFromQuit(int value)
 {
     Unknown94 = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
@@ -1400,6 +1403,7 @@ void cRiderRankingLoad::func_00182060()
 
 INCLUDE_ASM("main/loadmodules", func_0024F520__17cRiderRankingLoad);
 #ifdef SKIP_ASM
+// 93.2%, see doc/problematic_functions.md
 void cRiderRankingLoad::func_0024F520()
 {
     int rider;
