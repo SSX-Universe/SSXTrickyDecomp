@@ -662,6 +662,7 @@ class cAIUnknown730 {
 public:
     bool func_0017F078();
     bool func_0017F0F8();
+    int func_0017F1F0(int index);
     void func_0017F168(int value);
     void func_0017F1A0(int value);
     bool func_0017F190();
@@ -740,7 +741,7 @@ public:
     /* 0x294 */ int Unknown294;
     /* 0x298 */ int Unknown298;
     /* 0x29C */ int Unknown29C;
-    /* 0x2A0 */ cDebugMenu* Unknown2A0;
+    /* 0x2A0 */ cDebugMenu* DebugMenu; // descriptive name
 };
 
 // Unnamed functions of the game's own code the AI calls.
