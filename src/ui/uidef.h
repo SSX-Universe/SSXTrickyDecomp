@@ -65,11 +65,11 @@ public:
 struct tVec4F {
     tVec4F() {}
     tVec4F(float x, float y, float z, float w)
+        : X(x),
+          Y(y),
+          Z(z),
+          W(w)
     {
-        X = x;
-        Y = y;
-        Z = z;
-        W = w;
     }
     float X;
     float Y;
