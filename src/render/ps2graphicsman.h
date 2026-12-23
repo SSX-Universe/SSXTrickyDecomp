@@ -139,12 +139,20 @@ struct tRGB {
     /* 0x08 */ float B;
 };
 
+// The list a graphics node is on (descriptive names; an enum because its store doesn't alias the lists' counts).
+enum eGraphicsList {
+    GRAPHICSLIST_FREE = 0,
+    GRAPHICSLIST_USED = 1,
+    GRAPHICSLIST_DELETED = 2, // deleted once the frames that draw it are done
+    GRAPHICSLIST_NONE = 3
+};
+
 // One node of the manager's four-list pool (0x14 bytes). List 3 is the unlinked state.
 struct tGraphicsNode {
     /* 0x00 */ tGraphicsNode* Next;
     /* 0x04 */ tGraphicsNode* Prev;
     /* 0x08 */ cGridMesh* Object; // deleted through its virtual destructor
-    /* 0x0C */ int ListIndex;
+    /* 0x0C */ eGraphicsList ListIndex;
     /* 0x10 */ unsigned int Unknown10;
 };
 

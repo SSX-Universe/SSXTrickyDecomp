@@ -313,23 +313,27 @@ INCLUDE_ASM("render/ps2graphicsman", GetDisplayMode__15cPS2GraphicsManiiii);
 // 73.8%, see doc/problematic_functions.md
 int cPS2GraphicsMan::GetDisplayMode(int width, int height, int colourBits, int zBits)
 {
-    tDisplayMode* displayMode = DisplayModes;
-    for (int i = 0; i < NumDisplayModes; i++, displayMode++) {
-        if (displayMode->FrameWidth != width || displayMode->FrameHeight != height) {
+    tDisplayMode* displayModes = DisplayModes;
+    for (int i = 0; i < NumDisplayModes; i++) {
+        if (displayModes[i].FrameWidth != width || displayModes[i].FrameHeight != height) {
             continue;
         }
         int colourMatches = 0;
+        int zMatches = 0;
         switch (colourBits) {
         case 24:
-            colourMatches = displayMode->FramePSM == 1;
+            if (displayModes[i].FramePSM == 1) {
+                colourMatches = 1;
+            }
             break;
         case 32:
-            colourMatches = displayMode->FramePSM == 0;
+            if (displayModes[i].FramePSM == 0) {
+                colourMatches = 1;
+            }
             break;
         }
-        int zMatches = 0;
-        if (zBits == 24) {
-            zMatches = displayMode->ZPSM == 0x31;
+        if (zBits == 24 && displayModes[i].ZPSM == 0x31) {
+            zMatches = 1;
         }
         if (colourMatches == 0 || zMatches == 0) {
             continue;
@@ -1098,10 +1102,10 @@ void cPS2GraphicsMan::func_001DEA88()
     ListCounts[2] = 0;
     int i = 0;
     do {
-        Nodes[i].ListIndex = 3;
+        Nodes[i].ListIndex = GRAPHICSLIST_NONE;
         Nodes[i].Object = 0;
         Nodes[i].Unknown10 = 0;
-        func_001DEB40(&Nodes[i], 0);
+        func_001DEB40(&Nodes[i], GRAPHICSLIST_FREE);
         i++;
     } while (i < 64);
 }
@@ -1111,11 +1115,11 @@ INCLUDE_ASM("render/ps2graphicsman", func_001DEB40__15cPS2GraphicsManP13tGraphic
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::func_001DEB40(tGraphicsNode* node, int list)
 {
-    if (node->ListIndex != 3) {
+    if (node->ListIndex != GRAPHICSLIST_NONE) {
         func_001DEBD0(node);
     }
     node->Prev = 0;
-    node->ListIndex = list;
+    node->ListIndex = static_cast<eGraphicsList>(list);
     node->Next = ListHeads[list];
     if (ListHeads[list] != 0) {
         ListHeads[list]->Prev = node;
@@ -1138,9 +1142,8 @@ void cPS2GraphicsMan::func_001DEBD0(tGraphicsNode* node)
     if (node->Next != 0) {
         node->Next->Prev = node->Prev;
     }
-    int list = node->ListIndex;
-    node->ListIndex = 3;
-    ListCounts[list]--;
+    ListCounts[node->ListIndex]--;
+    node->ListIndex = GRAPHICSLIST_NONE;
 }
 #endif
 
@@ -1162,7 +1165,7 @@ void cPS2GraphicsMan::func_001DEC38(int force)
             delete node->Object;
             node->Object = 0;
             node->Unknown10 = 0;
-            func_001DEB40(node, 0);
+            func_001DEB40(node, GRAPHICSLIST_FREE);
         }
     } while (iter != 0);
 }
@@ -1190,7 +1193,7 @@ cGridMesh* cPS2GraphicsMan::CreateGridMesh(int width, int height, int flags)
     node->Object = mesh;
     mesh->Unknown54 = node;
     node->Unknown10 = 0;
-    func_001DEB40(node, 1);
+    func_001DEB40(node, GRAPHICSLIST_USED);
     return mesh;
 }
 #endif
@@ -1199,7 +1202,7 @@ INCLUDE_ASM("render/ps2graphicsman", DeleteGridMesh__15cPS2GraphicsManP9cGridMes
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::DeleteGridMesh(cGridMesh* mesh)
 {
-    func_001DEB40(static_cast<cPS2GridMesh*>(mesh)->Unknown54, 2);
+    func_001DEB40(static_cast<cPS2GridMesh*>(mesh)->Unknown54, GRAPHICSLIST_DELETED);
     return 1;
 }
 #endif
@@ -1315,13 +1318,11 @@ void cPS2GraphicsMan::EnumerateDisplayModes()
     DisplayModes = modes;
     tDisplayMode* mode = modes;
     int i = 0;
-    do {
-        int bpp = mode->FramePSM == 2 ? 16 : (mode->FramePSM == 1 ? 24 : 32);
+    for (; i < NumDisplayModes; i++, mode++) {
+        int bpp = modes[i].FramePSM == 2 ? 16 : (modes[i].FramePSM == 1 ? 24 : 32);
         float size = (GetBufferBlocks(mode->FrameWidth, mode->FrameHeight, mode->FramePSM, mode->ZPSM) << 8) / 1024.0f;
         sprintf(mode->Name, "%dx%dx%d (%.2fk)", mode->FrameWidth, mode->FrameHeight, bpp, size);
-        i++;
-        mode++;
-    } while (i < NumDisplayModes);
+    }
 }
 #endif
 
@@ -1918,11 +1919,9 @@ INCLUDE_ASM("render/ps2graphicsman", IsFrameReady__15cPS2GraphicsMan);
 // 68%, see doc/problematic_functions.md
 bool cPS2GraphicsMan::IsFrameReady()
 {
-    volatile eVifBufState* state = VifBufState;
-    state += CurrentVifBuf;
-    if (*state == VIFBUF_FREE || *state == VIFBUF_FILLING) {
-        if (*state == VIFBUF_FREE) {
-            *state = VIFBUF_FILLING;
+    if (VifBufState[CurrentVifBuf] == VIFBUF_FREE || VifBufState[CurrentVifBuf] == VIFBUF_FILLING) {
+        if (VifBufState[CurrentVifBuf] == VIFBUF_FREE) {
+            VifBufState[CurrentVifBuf] = VIFBUF_FILLING;
         }
         return 1;
     }
@@ -2085,16 +2084,22 @@ cPS2GridMesh::cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int f
     m_iNumStrip = height - 1;
     m_iStripLen = width * 2;
     int size = GetPacketSize(m_iNumStrip, m_iStripLen);
-    char* mem = new ("GridMeshMem", flags) char[size * 2 + m_iNumStrip * 32];
+    int total = size * 2;
+    total += m_iNumStrip * 32;
+    char* mem = new ("GridMeshMem", flags) char[total];
     m_pMem = mem;
     if (mem == 0) {
         mbOK = false;
     } else {
-        Packets[0] = mem;
-        Packets[1] = mem + size;
-        Strips[0] = reinterpret_cast<tGridStrip*>(mem + size + size);
-        Strips[1] = Strips[0] + m_iNumStrip;
+        char* cursor = mem;
         mbOK = true;
+        Packets[0] = cursor;
+        cursor += size;
+        Packets[1] = cursor;
+        cursor += size;
+        Strips[0] = reinterpret_cast<tGridStrip*>(cursor);
+        cursor += m_iNumStrip * sizeof(tGridStrip);
+        Strips[1] = reinterpret_cast<tGridStrip*>(cursor);
         BuildPacket(m_iNumStrip, m_iStripLen, Strips[0], Packets[0]);
         BuildPacket(m_iNumStrip, m_iStripLen, Strips[1], Packets[1]);
         m_bUpdate = 0;
