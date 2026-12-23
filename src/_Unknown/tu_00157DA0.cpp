@@ -5,6 +5,7 @@
 
 #include "ai/ai.h"
 #include "filesys.h"
+#include "math/eamath.h"
 #include <stdio.h>
 
 extern const char* D_003258B0[];
@@ -905,10 +906,10 @@ void cBoarderSequence::func_00159BB8(int index, int animation)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159D88__16cBoarderSequencei);
 #ifdef SKIP_ASM
-// 90.2%, see doc/problematic_functions.md
+// 97.0%, see doc/problematic_functions.md
 void cBoarderSequence::func_00159D88(int frames)
 {
-    float speed = fabsf(Unknown10);
+    float speed = EA::Math::fAbs(Unknown10);
     if (!Unknown20) {
         if (Unknown10 < 0.0f) {
             Unknown60 = 0;
@@ -928,10 +929,9 @@ void cBoarderSequence::func_00159D88(int frames)
 
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_00159E38__16cBoarderSequencei);
 #ifdef SKIP_ASM
-// 71.1%, see doc/problematic_functions.md
 void cBoarderSequence::func_00159E38(int frames)
 {
-    Unknown0C = (1.0f - Unknown08) * (fabsf(Unknown10) * 30.0f / (frames * 60));
+    Unknown0C = (1.0f - Unknown08) * (EA::Math::fAbs(Unknown10) * 30.0f / (frames * 60));
 }
 #endif
 

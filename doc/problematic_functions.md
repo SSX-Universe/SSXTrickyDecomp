@@ -16,8 +16,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_00138460__9cComputer` | `_Unknown/tu_00138210` | 92.7% | Return scheduling: retail has a `jr ra` where ours has a delay slot `nop`. | Compared direct returns and a local result. |
 | `func_001383B0__9cComputer` | `_Unknown/tu_00138210` | 96.4% | Reset stores to the rider and AI state differ in order. | Tried a rider pointer and multiple field initialization orders. |
 | `func_0015A330__16cBoarderSequencei` | `_Unknown/tu_00157DA0` | 81.4% | Duration conversion and rate scheduling. | Tried store orders and local duration. |
-| `func_00159E38__16cBoarderSequencei` | `_Unknown/tu_00157DA0` | 71.1% | Float constants and multiplication scheduled differently. | Tried local rate, duration and operand order. |
-| `func_00159D88__16cBoarderSequencei` | `_Unknown/tu_00157DA0` | 90.2% | Float scheduling and remaining frame subtraction. | Used a local speed and explicit integer frame conversion. |
+| `func_00159D88__16cBoarderSequencei` | `_Unknown/tu_00157DA0` | 97.0% | Float scheduling and remaining frame subtraction. | Used a local speed and explicit integer frame conversion. |
 | `func_00159738__16cAIUnknown3211A8ii` | `_Unknown/tu_00157DA0` | 88.8% | Retail computes the entry offset twice, once for the `Header` test and once for the call. | Early return, nested tests, `Entries + index` for the calls. `(Entries + index)->Header` in the test only gives 88.9%. |
 | `func_00176F38__9cBxCamera` | `_Unknown/tu_00175450` | 87.0% | Retail keeps the address of the roster count in s5 next to the table in s6, and has separate `i + 1` copies on each path. | Indexed and pointer access; a local roster pointer (86.8%, and banned). |
 | `func_00169948__13tRaceLoadListPi` | `_Unknown/tu_00168720` | 82.7% | Retail branches separately for an empty animation list and returns its base in a register. | Tried indexed, local pointer, for and do loops. |
