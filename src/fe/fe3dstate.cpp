@@ -20,6 +20,7 @@
 // This order: the file's static initialiser builds the record first.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#include "gamedelete.h"
 #endif
 
 // The menu commands a screen can show, by the ID of their entry. Size 0xC.

@@ -17,6 +17,7 @@
 #include "ui/overlaydefaults.h"
 #include "ui/overlayman_callees.h"
 #include "ui/overlaycolours.h"
+#include "gamedelete.h"
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_character", __25cFE3DStateCharacterSelect);

@@ -19,6 +19,7 @@
 #ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#include "gamedelete.h"
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", __15cFE3DStateTitle);
