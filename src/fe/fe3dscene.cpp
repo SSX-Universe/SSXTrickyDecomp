@@ -488,7 +488,7 @@ void cFE3D::Init()
         char* slot = D_0032B390.func_00164318(i);
         if (slot != 0 && *slot >= 0) {
             Unknown74[*slot]->Unknown44 = i;
-            Unknown7C[i].Unknown1 = func_002658E8(D_0032B390.func_00164330(*slot));
+            Unknown7C[i].setUnknown1(func_002658E8(D_0032B390.func_00164330(*slot)));
         }
     }
     if (D_0032B390.func_00164288() == 0) {
