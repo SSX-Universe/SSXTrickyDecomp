@@ -217,7 +217,7 @@ public:
                            float amount, float* first, float* last);
     tCamShot func_001708E8(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
                            float amount);
-    tCamShot func_00170CA8(tCamTarget* targets, int* ended);
+    tCamShot func_00170CA8(tCamTarget* targets, bool* ended);
 
     /* 0x04 */ int Unknown04;      // the camera it is at
     /* 0x08 */ float Unknown08;    // how far it is to the next one, 0 to 1
@@ -320,10 +320,10 @@ public:
     /* 0x020 */ float Unknown020;
     /* 0x024 */ char Name[16];
     /* 0x034 */ int Unknown034;
-    /* 0x038 */ int Unknown038;
+    /* 0x038 */ bool Unknown038;
     /* 0x03C */ int Unknown03C;
     /* 0x040 */ int Unknown040;
-    /* 0x044 */ int Unknown044;
+    /* 0x044 */ bool Unknown044;
     /* 0x048 */ int Unknown048;
     /* 0x04C */ tCamProgress Unknown04C;
     /* 0x064 */ tCamProgress Unknown064[16]; // the ones to return to; Unknown048 is their count
@@ -332,7 +332,7 @@ public:
     /* 0x210 */ int Unknown210;
     /* 0x214 */ CamScene Unknown214;
     /* 0x220 */ CamAnimation Resources[8];
-    /* 0x420 */ int Unknown420;
+    /* 0x420 */ bool Unknown420;
     /* 0x424 */ float Unknown424;
     /* 0x428 */ int Mode;
     /* 0x42C */ tCamShot Unknown42C;
@@ -342,8 +342,8 @@ public:
     /* 0x828 */ tCamTarget Unknown828[26];
     /* 0xB68 */ tCamTarget UnknownB68[26];
     /* 0xEA8 */ int UnknownEA8;
-    /* 0xEAC */ int UnknownEAC;
-    /* 0xEB0 */ int UnknownEB0;
+    /* 0xEAC */ bool UnknownEAC;
+    /* 0xEB0 */ bool UnknownEB0;
     /* 0xEB4 */ int UnknownEB4;
     /* 0xEB8 */ // vtable pointer
 };

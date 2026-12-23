@@ -48,7 +48,7 @@ inline int getLevel(int pad)
 // Descriptive name: getRecord.
 inline tAIUnknown3294* getRecord(int pad)
 {
-    return D_0032B390.Unknown3264.getRecord(D_0032B390.func_00166598(pad));
+    return D_0032B390.getResults()->getRecord(D_0032B390.func_00166598(pad));
 }
 
 // The roster's mode.
@@ -1572,7 +1572,7 @@ int c1PFELoad::unknownSlot10()
 
 INCLUDE_ASM("main/loadmodules", func_0024A188__9c1PFELoad);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
+// 98.8%, see doc/problematic_functions.md
 void c1PFELoad::func_0024A188()
 {
     int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
@@ -2358,18 +2358,21 @@ void cRiderRankingLoad::func_00182060()
 
 INCLUDE_ASM("main/loadmodules", func_0024F520__17cRiderRankingLoad);
 #ifdef SKIP_ASM
-// 85.4%, see doc/problematic_functions.md
 void cRiderRankingLoad::func_0024F520()
 {
     // The rider of the first pad and the board among the prizes of the race (0 if there is none).
+    int rider;
     int board = 0;
-    int rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
-    int count = D_003353F8;
-    const tAIUnknown335400* prizes = D_00335400;
-    for (int i = 0; i < count; i++) {
-        if (prizes[i].Unknown04 == 4) {
-            board = prizes[i].Unknown08;
-            break;
+    rider = D_0032B390.func_00164330(D_0032B390.func_00166580(0));
+    const tAIUnknown335400* prizes;
+    int count = getPrizes(prizes);
+    // The loop tests this as well, but retail has a separate path for no prizes (0x24F62C) next to the loop's own exit.
+    if (count > 0) {
+        for (int i = 0; i < count; i++) {
+            if (prizes[i].Unknown04 == 4) {
+                board = prizes[i].Unknown08;
+                break;
+            }
         }
     }
     func_0017CC80(Text0, func_002C5160(getTexts(), 0xD2A));
@@ -2542,3 +2545,67 @@ char D_003463D8[] = "data/textures/ps2load.big";
 int D_003463F8[4] = { 0 };
 // Nothing refers to these.
 int D_00346408[2] = { 0 };
+
+INCLUDE_ASM("main/loadmodules", func_00250328);
+
+#ifdef SKIP_ASM
+#include "math/vector.h"
+#endif
+
+INCLUDE_ASM("main/loadmodules", func_00250368__FPvi);
+#ifdef SKIP_ASM
+// The destructor of a class without members to destroy, which isn't known: only the in-charge flag's delete is left.
+void func_00250368(void* object, int inCharge)
+{
+    if (inCharge & 1) {
+        operator delete(object);
+    }
+}
+#endif
+
+INCLUDE_ASM("main/loadmodules", func_00250388__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete.
+void func_00250388(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
+
+INCLUDE_ASM("main/loadmodules", func_002503C8__FPv);
+#ifdef SKIP_ASM
+// The same code as operator delete.
+void func_002503C8(void* block)
+{
+    int offset = reinterpret_cast<int>(block) - D_00345E48.Start;
+    int inPool = 0;
+    if (offset > 0) {
+        inPool = offset < D_00345E48.Size;
+    }
+    if (inPool) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
+
+INCLUDE_ASM("main/loadmodules", func_00250408__FP6t4vectffff);
+#ifdef SKIP_ASM
+void func_00250408(t4vect* vector, float x, float y, float z, float w)
+{
+    vector->Vector.X = x;
+    vector->Vector.Y = y;
+    vector->Vector.Z = z;
+    vector->Vector.W = w;
+}
+#endif

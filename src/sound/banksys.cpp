@@ -9,6 +9,8 @@
 #include "sound/controller.h"
 #include "snd2.h"
 
+INCLUDE_RODATA("sound/banksys", D_0039E850);
+
 INCLUDE_ASM("sound/banksys", __8cBankSysi14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 cBankSys::cBankSys(int MaxBanks, eSOUNDDEF_MODE audioMode)
@@ -173,3 +175,6 @@ int D_00342C50[2][128] = {
         1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     },
 };
+
+INCLUDE_RODATA("sound/banksys", D_0039E960);
+

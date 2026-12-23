@@ -12,6 +12,50 @@ cListNode* func_0026FE50(cList* list, unsigned int hash);
 void func_0013BAD8(const char* name);
 #endif
 
+// The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
+// come before the functions' constants.
+#include "fe/fe3dscene.h"
+
+// Nothing refers to these.
+const char* D_00347080[14] = {
+    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", 0,
+};
+
+char D_003470B8[12] = { 3, 1, 8, 10, 0, 7, 11, 9, 2, 6, 5, 4 };
+char* D_003470C8[14] = {
+    "mdl_csMac_0", "mdl_csKaori_0", "mdl_csPsymon_0", "mdl_csBrodi_0", "mdl_csEddie_0", "mdl_csElise_0",
+    "mdl_csMarisol_0", "mdl_csSeeiah_0", "mdl_csLuther_0", "mdl_csJp_0", "mdl_csZoe_0", "mdl_csMoby_0", "mdl_csMarty_0",
+    0,
+};
+char* D_00347100[12] = {
+    "mdl_Cplatform_01", "mdl_Cplatform_02", "mdl_Cplatform_03", "mdl_Cplatform_04", "mdl_Cplatform_05",
+    "mdl_Cplatform_06", "mdl_Cplatform_07", "mdl_Cplatform_08", "mdl_Cplatform_09", "mdl_Cplatform_010",
+    "mdl_Cplatform_011", "mdl_Cplatform_012",
+};
+char* D_00347130[10] = {
+    "mdl_videoscreen_00", "mdl_videoscreen_09", "mdl_videoscreen_08", "mdl_videoscreen_07", "mdl_videoscreen_06",
+    "mdl_videoscreen_05", "mdl_videoscreen_04", "mdl_videoscreen_03", "mdl_videoscreen_02", "mdl_videoscreen_01",
+};
+char* D_00347158[10] = {
+    "mdl_medal_00", "mdl_medal_09", "mdl_medal_08", "mdl_medal_07", "mdl_medal_06", "mdl_medal_05", "mdl_medal_04",
+    "mdl_medal_03", "mdl_medal_02", "mdl_medal_01",
+};
+// The order of the venues in the title screen's lists.
+extern const char D_003A8AF0[10] = { 0, 1, 2, 3, 4, 8, 5, 11, 7, 6 };
+tFE3DEventName D_00347180[10] = {
+    { "FEGari1", "FEGari2" }, { "FESnow1", "FESnow2" }, { "FEElys1", "FEElys2" }, { "FEMesa1", "FEMesa2" },
+    { "FEMerq1", "FEMerq2" }, { "FEMega1", "FEMega2" }, { "FEAloha1", "FEAloha2" }, { "FEAlas1", "FEAlas2" },
+    { "FEUntr1", "FEUntr2" }, { "FEPipe1", "FEPipe2" },
+};
+const char* D_003471D0[10] = {
+    "data/video/gari.sss", "data/video/snow.sss", "data/video/elysium.sss", "data/video/mesa.sss",
+    "data/video/merquer.sss", "data/video/megaple.sss", "data/video/aloha.sss", "data/video/alaska.sss",
+    "data/video/untrack.sss", "data/video/pipe.sss",
+};
+unsigned char D_003471F8 = 0;
+cFE3DState* D_003471FC = 0;
+unsigned char D_00347200 = 0;
+
 INCLUDE_ASM("_Unknown/tu_00261B38", func_00261B38__FPviii);
 #ifdef SKIP_ASM
 // Shows the five characters around the selected one, and moves the highlight from a player's last choice to the
@@ -389,3 +433,4 @@ void func_00262920(tFE3DUnknown70* manager)
     D_00337C58->Unknown734->UnknownA4->func_002714B8(0xF);
 }
 #endif
+

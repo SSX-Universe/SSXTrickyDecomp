@@ -7,6 +7,8 @@
 #include "sound/sndplayopts.h"
 #include "sound/streamsys.h"
 
+INCLUDE_RODATA("sound/streamsys", D_003A0560);
+
 INCLUDE_ASM("sound/streamsys", __15cStreamInstanceP12cSndPlayOptsii);
 #ifdef SKIP_ASM
 cStreamInstance::cStreamInstance(cSndPlayOpts* opts, int memflags, int size)
@@ -664,3 +666,6 @@ void func_0022A388(void* block)
     }
 }
 #endif
+
+INCLUDE_RODATA("sound/streamsys", D_003A0824);
+

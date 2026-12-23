@@ -2104,7 +2104,7 @@ void cPS2DrawStateMan::func_001C5B78(int depthTest, int alphaTest, int context, 
 
 INCLUDE_ASM("render/bxps2tex", func_001C5C88__16cPS2DrawStateManiiiRPUl);
 #ifdef SKIP_ASM
-// 91.2%, see doc/problematic_functions.md
+// 93.1%, see doc/problematic_functions.md
 // The patch shaders' VU1 programs (DMA chains).
 extern char D_0030F960[], D_003110F0[], D_00312AF0[], D_00314620[];
 extern char D_00319E30[], D_0031C260[], D_0031C790[], D_00318080[];
@@ -2465,42 +2465,38 @@ void cPS2DrawStateMan::func_001C5C88(int shader, int stage, int microprogram, un
         case 0: {
             unsigned long* p = packet;
             *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_0031C260)) << 32) | 0x50000000;
-            float x = view.ViewProj.Rows[0].Vector.X;
             p[0] = 0;
             p[1] = 0x10000008;
             p[2] = 0;
             p[3] = 0;
             p[4] = 0x6C07000000000000;
             packet = p + 5;
-            float y = view.ViewProj.Rows[1].Vector.Y;
             addVectors(packet, &view.WorldClip, 4);
             t4Vector scale = view.ScreenScale;
-            scale.Vector.Z *= 0.0625f;
+            scale.z() *= 0.0625f;
             addVectors(packet, &scale, 1);
             t4Vector offset = view.ScreenOffset;
-            offset.Vector.Z *= 0.0625f;
+            offset.z() *= 0.0625f;
             addVectors(packet, &offset, 1);
-            t4Vector projection(x, y, 0.0f, 0.0f);
+            t4Vector projection(view.ViewProj.Rows[0].x(), view.ViewProj.Rows[1].y(), 0.0f, 0.0f);
             addVectors(packet, &projection, 1);
             break;
         }
         case 1: {
             unsigned long* p = packet;
             *p++ = 0x10000008;
-            float x = view.ViewProj.Rows[0].Vector.X;
             p[0] = 0;
             p[1] = 0;
             p[2] = 0x6C07000000000000;
             packet = p + 3;
-            float y = view.ViewProj.Rows[1].Vector.Y;
             addVectors(packet, &view.WorldClip, 4);
             t4Vector scale = view.ScreenScale;
-            scale.Vector.Z *= 0.0625f;
+            scale.z() *= 0.0625f;
             addVectors(packet, &scale, 1);
             t4Vector offset = view.ScreenOffset;
-            offset.Vector.Z *= 0.0625f;
+            offset.z() *= 0.0625f;
             addVectors(packet, &offset, 1);
-            t4Vector projection(x, y, 0.0f, 0.0f);
+            t4Vector projection(view.ViewProj.Rows[0].x(), view.ViewProj.Rows[1].y(), 0.0f, 0.0f);
             addVectors(packet, &projection, 1);
             break;
         }
@@ -2513,42 +2509,38 @@ void cPS2DrawStateMan::func_001C5C88(int shader, int stage, int microprogram, un
         case 0: {
             unsigned long* p = packet;
             *p++ = (static_cast<unsigned long>(reinterpret_cast<unsigned int>(D_0031C790)) << 32) | 0x50000000;
-            float x = view.ViewProj.Rows[0].Vector.X;
             p[0] = 0;
             p[1] = 0x10000008;
             p[2] = 0;
             p[3] = 0;
             p[4] = 0x6C07000000000000;
             packet = p + 5;
-            float y = view.ViewProj.Rows[1].Vector.Y;
             addVectors(packet, &view.WorldClip, 4);
             t4Vector scale = view.ScreenScale;
-            scale.Vector.Z *= 0.0625f;
+            scale.z() *= 0.0625f;
             addVectors(packet, &scale, 1);
             t4Vector offset = view.ScreenOffset;
-            offset.Vector.Z *= 0.0625f;
+            offset.z() *= 0.0625f;
             addVectors(packet, &offset, 1);
-            t4Vector projection(x, y, 0.0f, 0.0f);
+            t4Vector projection(view.ViewProj.Rows[0].x(), view.ViewProj.Rows[1].y(), 0.0f, 0.0f);
             addVectors(packet, &projection, 1);
             break;
         }
         case 1: {
             unsigned long* p = packet;
             *p++ = 0x10000008;
-            float x = view.ViewProj.Rows[0].Vector.X;
             p[0] = 0;
             p[1] = 0;
             p[2] = 0x6C07000000000000;
             packet = p + 3;
-            float y = view.ViewProj.Rows[1].Vector.Y;
             addVectors(packet, &view.WorldClip, 4);
             t4Vector scale = view.ScreenScale;
-            scale.Vector.Z *= 0.0625f;
+            scale.z() *= 0.0625f;
             addVectors(packet, &scale, 1);
             t4Vector offset = view.ScreenOffset;
-            offset.Vector.Z *= 0.0625f;
+            offset.z() *= 0.0625f;
             addVectors(packet, &offset, 1);
-            t4Vector projection(x, y, 0.0f, 0.0f);
+            t4Vector projection(view.ViewProj.Rows[0].x(), view.ViewProj.Rows[1].y(), 0.0f, 0.0f);
             addVectors(packet, &projection, 1);
             break;
         }

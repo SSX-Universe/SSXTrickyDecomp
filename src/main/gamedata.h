@@ -22,6 +22,10 @@ enum tBoardKind { tBoardKind_0, tBoardKind_1, tBoardKind_2 };
 // An entry of the roster: 0x84 bytes at 0x27E0.
 class tAIUnknownEntry {
 public:
+    // Descriptive name: the rider the entry is for. Weak evidence: only func_00168028 and func_00168180, the same loop
+    // twice, match with it and not with the member; func_00167EA0 reads the member directly and doesn't match with this.
+    tRiderId getRider() const { return Unknown38; }
+
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
     /* 0x04 */ char Name[0xA]; // descriptive name
     /* 0x0E */ unsigned char Unknown0E[0x10]; // the rider's sixteen values (percent of 255)
@@ -358,7 +362,7 @@ public:
 // descriptive name
 struct tBoardInfo {
     /* 0x00 */ const char* Unknown00; // the board's name
-    /* 0x04 */ char Unknown04[4];
+    /* 0x04 */ int Unknown04; // its index among the rider's boards
     /* 0x08 */ tBoardKind Unknown08; // which of the three tables of D_00333098 the board uses
     /* 0x0C */ int Unknown0C;
     /* 0x10 */ unsigned char Bonuses[4];
@@ -399,6 +403,10 @@ int func_00164108(int count);
 int func_001640A8(int count);
 int func_00164110(int count);
 
+// What a rider's record says of him and one of the players (unnamed); 3 is the player's own record. That it's an enum is
+// inferred from cAI::func_00111820, whose stores come in another order with an int (99.7%).
+enum tUnknown9C { tUnknown9C_0, tUnknown9C_1, tUnknown9C_2, tUnknown9C_3 };
+
 // One of the six records in the table's results (unnamed). Size 0xBC.
 struct tAIUnknown3294 {
     /* 0x00 */ int Unknown00; // shown divided by 180
@@ -425,7 +433,7 @@ struct tAIUnknown3294 {
     /* 0x7C */ int Unknown7C; // the score
     /* 0x80 */ char Unknown80[4];
     /* 0x84 */ int Unknown84[6];
-    /* 0x9C */ int Unknown9C[2]; // one per player
+    /* 0x9C */ tUnknown9C Unknown9C[2]; // one per player
     /* 0xA4 */ int UnknownA4[2]; // per player
     /* 0xAC */ int UnknownAC[2];
     /* 0xB4 */ int UnknownB4[2]; // one per player
@@ -557,6 +565,9 @@ public:
     void func_00166A58();
     // Used by other classes; tAIUnknownTable's own methods read Options directly.
     tAIUnknownOptions* getOptions() { return &Options; } // descriptive name
+    // Descriptive name: a copy of a rider's bests. Retail adds the offset of the bests after the index (func_00285230 of
+    // cFE3DStateRiderProfile), as a method that returns them by value does.
+    tRiderBests getRiderBests(int id) const { return Options.Unknown00F8[id].Unknown60; }
 
     /* 0x0004 */ int Unknown0004;
     /* 0x0008 */ tAIUnknownOptions Options;

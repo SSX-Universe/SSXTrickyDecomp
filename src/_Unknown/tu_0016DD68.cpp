@@ -43,6 +43,8 @@ void CamCamera::func_0016DDD0()
 
 INCLUDE_ASM("_Unknown/tu_0016DD68", _GLOBAL_$I$__9CamCameraPCc);
 
+INCLUDE_RODATA("_Unknown/tu_0016DD68", D_0037F548);
+
 INCLUDE_RODATA("_Unknown/tu_0016DD68", _vt$9CamCamera);
 
 INCLUDE_ASM("_Unknown/tu_0016DD68", __tf9CamCamera);

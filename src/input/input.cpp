@@ -16,7 +16,6 @@ struct tPadButtonName {
 extern tPadButtonName D_00337A90[47];
 
 // C string functions (unnamed).
-int func_002FD260(const char* text);
 int func_002FD478(const char* a, const char* b, int length);
 
 INCLUDE_ASM("input/input", func_00179860__6cInputi);

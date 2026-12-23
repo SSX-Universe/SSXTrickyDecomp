@@ -12,7 +12,6 @@ class cPS2GraphicsMan;
 class cAIUnknown72C;
 class cGame;
 class cFE3D;
-class cLoadModule;
 class cFont;
 
 // One model in the application's list. Size 0x84.
@@ -52,7 +51,7 @@ public:
 // pointer is at 0 and it has no data. Slots 1-4 are pure virtual.
 class cExecutionMan {
 public:
-    virtual ~cExecutionMan();
+    virtual ~cExecutionMan() {}
     virtual void init() = 0;
     virtual void purge() = 0;
     virtual void wait() = 0; // SSX 3 name for slot 3 (cAppMan::mainLoop waits on it)
@@ -63,13 +62,28 @@ public:
 // vtable pointer is known; the module classes put their members from 0x4.
 class cGameModule {
 public:
-    virtual ~cGameModule();
+    virtual ~cGameModule() {}
     virtual void Init() = 0;
     virtual int unknownSlot2() = 0;
     virtual int unknownSlot3() = 0;
-    virtual void func_00182068();
+    virtual void func_00182068() {}
     virtual void unknownSlot5() = 0;
     virtual int unknownSlot6() = 0; // renders; whether it did
+};
+
+// The base of the modules that run while something loads (RTTI cLoadModule, vtable 0x386F40, size 4).
+// cVideoLoadModule derives from it too. Slots 1-3, 5 and 6 are pure virtual.
+class cLoadModule {
+public:
+    virtual ~cLoadModule() {}
+    virtual void unknownSlot1() = 0;
+    virtual int unknownSlot2() = 0;
+    virtual int unknownSlot3() = 0;
+    virtual void func_00182060() {}
+    virtual void unknownSlot5() = 0;
+    virtual void unknownSlot6() = 0;
+
+    // vtable pointer at 0x0
 };
 
 // Runs the game's modules (SSX 3 name). Tricky's has its vtable pointer at 0x2C, after its members. Only what
@@ -78,11 +92,12 @@ class cAppMan {
 public:
     cAppMan(cExecutionMan* executionMan);
     void OnVBlankEnd();
-    virtual ~cAppMan();
+    virtual ~cAppMan() {}
     virtual void Init(int argc, char** argv) = 0;
     virtual void Purge() = 0;
     virtual cGameModule* CreateModule() = 0;
     int Run(int argc, char** argv);
+    inline void runOneModule(); // descriptive name (see appman.cpp)
     void RunModule();
     static cAppMan* getAppMan();
     void func_0017C6B8(cLoadModule* module);
@@ -122,6 +137,7 @@ public:
     virtual void Init(int argc, char** argv);
     virtual void Purge();
     virtual cGameModule* CreateModule();
+    void func_0017BDF0(); // empty; Init calls it with this still in a0
     void InitOnce();
     void AlsoInitLocale_(int language);
     void func_0017B848(int index);

@@ -3,7 +3,7 @@
 #include "ai/ai.h"
 #include "ai/boarderstate.h"
 #include "camera/camregion.h"
-#include "math.h"
+#include "math/eamath.h"
 #include "math/matrix3.h"
 #include "ui/overlaycolours.h"
 
@@ -52,20 +52,19 @@ int CamRegion::func_00171500(tCamTarget* targets)
 
 INCLUDE_ASM("_Unknown/tu_001714C0", func_00171610__9CamRegionP10tCamTarget);
 #ifdef SKIP_ASM
-// 95.4%, see doc/problematic_functions.md
 // Whether the region's target is inside it, and in the state it is for.
 int CamRegion::func_00171610(tCamTarget* targets)
 {
     Data->Unknown11C = &Data->Unknown000;
     t3Vector position;
-    position.Vector.X = Data->Unknown000.Unknown03C;
-    position.Vector.Y = Data->Unknown000.Unknown068;
-    position.Vector.Z = Data->Unknown000.Unknown094;
+    position.x() = Data->Unknown000.Unknown03C;
+    position.y() = Data->Unknown000.Unknown068;
+    position.z() = Data->Unknown000.Unknown094;
     float turn = 0.0f;
     if (Data->Unknown190) {
         t4Vector moved(position.Vector.X, position.Vector.Y, position.Vector.Z, 0.0f);
         if (func_001777D0(Data->Unknown190, &moved, &turn)) {
-            position = moved;
+            position = asVector3(moved);
         }
     }
     if (Data->Unknown174) {
@@ -75,8 +74,8 @@ int CamRegion::func_00171610(tCamTarget* targets)
         if (limit < Data->Unknown150) {
             limit = Data->Unknown150;
         }
-        if (!(fabsf(offset.Vector.X) <= limit) || !(fabsf(offset.Vector.Y) <= limit) ||
-            !(fabsf(offset.Vector.Z) <= limit)) {
+        if (!(EA::Math::fAbs(offset.x()) <= limit) || !(EA::Math::fAbs(offset.y()) <= limit) ||
+            !(EA::Math::fAbs(offset.z()) <= limit)) {
             return 0;
         }
         float angle = Data->Unknown17C;
@@ -90,7 +89,7 @@ int CamRegion::func_00171610(tCamTarget* targets)
         float amount =
             (offset.Vector.X * axis.Vector.X + offset.Vector.Y * axis.Vector.Y + offset.Vector.Z * axis.Vector.Z) /
             (half * half);
-        if (!(fabsf(amount) <= 1.0f)) {
+        if (!(EA::Math::fAbs(amount) <= 1.0f)) {
             return 0;
         }
         offset = offset - func_00102F80(axis, amount);
@@ -99,8 +98,8 @@ int CamRegion::func_00171610(tCamTarget* targets)
         }
     } else {
         t3Vector offset = position - targets[Data->Unknown154].Position;
-        if (!(fabsf(offset.Vector.X) <= Data->Unknown150) || !(fabsf(offset.Vector.Y) <= Data->Unknown150) ||
-            !(fabsf(offset.Vector.Z) <= Data->Unknown150)) {
+        if (!(EA::Math::fAbs(offset.x()) <= Data->Unknown150) || !(EA::Math::fAbs(offset.y()) <= Data->Unknown150) ||
+            !(EA::Math::fAbs(offset.z()) <= Data->Unknown150)) {
             return 0;
         }
         if (~offset < Data->Unknown150) {
@@ -141,6 +140,10 @@ void CamRegion::func_00171ED8()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001714C0", _GLOBAL_$I$__9CamRegionPCc);
+
+INCLUDE_RODATA("_Unknown/tu_001714C0", D_00381B10);
+
+INCLUDE_RODATA("_Unknown/tu_001714C0", D_00381B20);
 
 INCLUDE_ASM("_Unknown/tu_001714C0", __tf9CamRegion);
 
