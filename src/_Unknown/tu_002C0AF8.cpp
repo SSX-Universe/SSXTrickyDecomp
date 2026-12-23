@@ -328,7 +328,7 @@ int func_002C1500(int projects, unsigned int* time)
 
 INCLUDE_ASM("_Unknown/tu_002C0AF8", PATH_event__Fisi);
 #ifdef SKIP_ASM
-// Partial (99.0%, SN compiler): registers in the loop that moves the queue.
+// Partial (97.2%, SN compiler): retail steps two offsets in the loop that moves the queue, ours one.
 // Queues an event (bits 8-11 of its id: the project) for the tracks a mask selects, ahead of the queued ones with a
 // lower priority. Priority 2 stops everything first if the event is the first in the queue; a negative one takes the
 // tracks back from the event instead.
@@ -373,8 +373,7 @@ int PATH_event(int tracks, short eventID, int priority)
             }
             if (slot < 16) {
                 for (int j = 15; j > slot; j--) {
-                    int from = j - 1;
-                    D_003495C8->Events[j] = D_003495C8->Events[from];
+                    D_003495C8->Events[j] = D_003495C8->Events[j - 1];
                 }
                 D_003495C8->Events[slot] = event;
                 if (event.Priority == 2) {
@@ -399,7 +398,8 @@ int PATH_event(int tracks, short eventID, int priority)
 INCLUDE_ASM("_Unknown/tu_002C0AF8", PATH_branchto__FiiSc);
 #ifdef SKIP_ASM
 // Descriptive name: puts an event with the id ~node first in the queue of each project a mask selects. Stops when the
-// node isn't in the project's map or belongs to a track the mask doesn't select first.
+// node isn't in the project's map or belongs to a track the mask doesn't select first. Inlined in retail: written in
+// place, with flags or a set loop counter for the early exits, PATH_branchto doesn't match (0% in the checker).
 static inline void postBranch(int tracks, int node, signed char immediate)
 {
     for (int i = 0; i < 4; i++) {
@@ -450,10 +450,15 @@ int PATH_branchto(int tracks, int node, signed char immediate)
 
 INCLUDE_ASM("_Unknown/tu_002C0AF8", PATH_destroy__Fi);
 #ifdef SKIP_ASM
-// Descriptive name: takes the first track a handle selects from its project and closes its player.
-static inline PATHTRACK* removeTrack(int trackhandle)
+// Partial (97.2%, SN compiler): two saved registers are swapped, and ours sets i on the way out of the loops.
+// Closes the first track a handle selects, frees its project when it was the last one, and shuts the player down when
+// nothing is left. Returns the closed track.
+int PATH_destroy(int trackhandle)
 {
     PATHTRACK* track = 0;
+    if (D_003495D0 == 0 || D_003495D3 >= 0) {
+        return 0;
+    }
     for (int i = 0; i < 4; i++) {
         if ((trackhandle & (0x1000000 << i)) && PATHI_switchproject(i) >= 0) {
             for (int j = 0; j < 24; j++) {
@@ -465,23 +470,11 @@ static inline PATHTRACK* removeTrack(int trackhandle)
                     if (PATH_numtracks(0x1000000 << i) == 0) {
                         D_003495C8->Map = 0;
                     }
-                    return track;
+                    i = 4; break;
                 }
             }
         }
     }
-    return track;
-}
-
-// Partial (93.9%, SN compiler): retail clears track before the first test.
-// Closes the first track a handle selects, frees its project when it was the last one, and shuts the player down when
-// nothing is left. Returns the closed track.
-int PATH_destroy(int trackhandle)
-{
-    if (D_003495D0 == 0 || D_003495D3 >= 0) {
-        return 0;
-    }
-    PATHTRACK* track = removeTrack(trackhandle);
     int left = PATH_numtracks(0x0F000000);
     if (D_003495D0 != 0 && left == 0) {
         func_00223710();

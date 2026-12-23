@@ -1,7 +1,7 @@
 address	name	unit	hand-written part	signs	checked by
 002C2660	func_002C2660	shape/cmn/shplongname	the whole function	nop in the delay slot of jr after a load the compiler would put there; the next function starts right after it, off the 8-byte boundary every compiled function has	w15
 002C266C	SHAPE_pointer__FPvi	shape/cmn/shpsubs	the whole function	starts off the 8-byte boundary; the assembler bgeu macro (sltu into $1); $9 and $11 used while $2, $3 and $6-$8 stay free	w15
-002C26A8	SHAPE_name	shape/cmn/shpsubs	the whole function	the assembler bgeu macro (sltu into $1); the unaligned store swr before swl; $9 and $11 used while $2, $3, $7 and $8 stay free	w15
+002C2694	SHAPE_name	shape/cmn/shpsubs	the whole function	the assembler bgeu macro (sltu into $1); the unaligned store swr before swl; $9 and $11 used while $2, $3, $7 and $8 stay free	w15
 002CE04C	func_002CE04C__FPCvi	mem/memvalid	the whole function	$9-$14 used while $6-$8 stay free in a leaf; loop unrolled four times with its state swapped between $2 and $3; a nop in the delay slot of the byte loop's entry branch and after a load	w15
 002CE114	MEM_copy	realcore/system/cmn/memcopy	the whole function	loop copying four quadword registers (lq/sq); the same bgez test twice in a row, twice; a second entry point past the return, looped with j	w15
 002CF7E0	func_002CF7E0	realcore/system/ps2/inittmr	the whole function	saves all 32 FPU registers in order through $2 with sd; no compiler code around it	w15
@@ -37,4 +37,3 @@ address	name	unit	hand-written part	signs	checked by
 002E4AF8	MIXI_mixscaled	_Unknown/tu_002E4510	the whole function	trapping addi (5); MMI arithmetic	w16
 002E4F18	func_002E4F18	_Unknown/tu_002E4CA0	all but the prologue and epilogue	trapping addi (3); MMI arithmetic	w16
 002E4F98	func_002E4F98	_Unknown/tu_002E4CA0	second loop only	trapping add (12)	w16
-address	name	unit	hand-written part	signs	checked by
