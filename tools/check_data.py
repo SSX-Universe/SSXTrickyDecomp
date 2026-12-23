@@ -150,12 +150,12 @@ class Data:
         for section, (_, kind, flags, _, start, size, *_) in enumerate(self.obj.headers):
             if kind != 1 or not flags & 2 or flags & 4:             # SHT_PROGBITS, SHF_ALLOC and not SHF_EXECINSTR
                 continue
-            content = b"\0" + self.obj.data[start:start + size]
-            found = content.find(b"\0" + text.encode() + b"\0")
+            content = self.obj.data[start:start + size]
+            found = content.find(text.encode() + b"\0")
             while found >= 0:
                 if found % 4 == 0:
                     yield section, found
-                found = content.find(b"\0" + text.encode() + b"\0", found + 1)
+                found = content.find(text.encode() + b"\0", found + 1)
 
     def is_code(self, section):
         return bool(self.obj.headers[section][2] & 4)               # SHF_EXECINSTR
