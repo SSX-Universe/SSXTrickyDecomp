@@ -1,4 +1,8 @@
 // Descriptive file name (the real one isn't known).
+#ifdef SKIP_ASM
+// The out-of-line copies of the inline functions of fe/fe3dmenu.h are emitted here.
+#pragma implementation "fe3dmenu.h"
+#endif
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstates_character.h"
 #ifdef SKIP_ASM
@@ -16,14 +20,278 @@ void cFE3DMenu::unknownSlot40(cListNode* pNode)
 #endif
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot39__9cFE3DMenu);
+#ifdef SKIP_ASM
+void cFE3DMenu::unknownSlot39()
+{
+    if (Unknown140 == 0 || Unknown140->Unknown0A4 || Unknown140->Unknown14 == 0) {
+        cFE3DWidget* first = static_cast<cFE3DWidget*>(List.first());
+        if (first->Unknown0A4 || first->Unknown14 == 0) {
+            first = static_cast<cFE3DWidget*>(func_0026E538(first));
+        }
+        Unknown140 = first;
+    }
+    if (Unknown0A0) {
+        Unknown140->unknownSlot29(1);
+    }
+    if (Unknown180) {
+        cListFE3DFormatOp op;
+        List.traverseFlat(&op);
+        func_0026D8C8();
+        return;
+    }
+    if (Unknown160) {
+        cListNode* node = List.first();
+        Unknown170 = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+        while (node && !node->isSentinel()) {
+            cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
+            widget->unknownSlot39();
+            t4Vector size;
+            widget->unknownSlot37(&size);
+            Unknown170.Vector.X = Unknown170.Vector.X < size.Vector.X ? size.Vector.X : Unknown170.Vector.X;
+            Unknown170.Vector.Y = Unknown170.Vector.Y < size.Vector.Y ? size.Vector.Y : Unknown170.Vector.Y;
+            Unknown170.Vector.Z = Unknown170.Vector.Z < size.Vector.Z ? size.Vector.Z : Unknown170.Vector.Z;
+            node = node->Next;
+        }
+    } else {
+        cListFE3DFormatOp op;
+        List.traverseFlat(&op);
+    }
+    cListFE3DWMenuFormatOp op(Unknown80, Unknown150, Unknown154, Unknown15C, Unknown170);
+    List.traverseFlat(&op);
+    func_0026D8C8();
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026D8C8__9cFE3DMenu);
+#ifdef SKIP_ASM
+// 96.5%, see doc/problematic_functions.md
+inline int isFirstVisible(cFE3DMenu* m, cListNode* n) { return n == m->func_0026E5C8(n); }
+inline int isLastVisible(cFE3DMenu* m, cListNode* n) { return n == m->func_0026E538(n); }
+void cFE3DMenu::func_0026D8C8()
+{
+    if (Unknown148 == 0 && Unknown14C == 0) {
+        return;
+    }
+    t4Vector min;
+    t4Vector max;
+    Unknown140->unknownSlot36(reinterpret_cast<t3Vector*>(&min), reinterpret_cast<t3Vector*>(&max));
+    float middle = (min.Vector.Y + max.Vector.Y) * 0.5f;
+    float left = min.Vector.X;
+    if (Unknown150 == 0) {
+        if (Unknown148) {
+            if (Unknown158 == 0 && isFirstVisible(this, Unknown140)) {
+                Unknown148->unknownSlot4(0);
+            } else {
+                Unknown148->unknownSlot4(1);
+                if (Unknown144 == 0) {
+                    t4Vector size;
+                    static_cast<cFE3DWidget*>(Unknown148)->unknownSlot37(&size);
+                    t4Vector position = Unknown80;
+                    position.Vector.X = min.Vector.X - size.Vector.X - 5.0f;
+                    position.Vector.Y = middle - size.Vector.Y * 0.5f;
+                    placeThing(Unknown148, position);
+                }
+            }
+        }
+        if (Unknown14C) {
+            if (Unknown158 == 0 && isLastVisible(this, Unknown140)) {
+                Unknown14C->unknownSlot4(0);
+            } else {
+                Unknown14C->unknownSlot4(1);
+                if (Unknown144 == 0) {
+                    t4Vector size;
+                    static_cast<cFE3DWidget*>(Unknown14C)->unknownSlot37(&size);
+                    t4Vector position = Unknown80;
+                    position.Vector.X = max.Vector.X + 5.0f;
+                    position.Vector.Y = middle - size.Vector.Y * 0.5f;
+                    placeThing(Unknown14C, position);
+                }
+            }
+        }
+    } else {
+        float x = left;
+        if (Unknown148) {
+            if (Unknown158 == 0 && isFirstVisible(this, Unknown140)) {
+                Unknown148->unknownSlot4(0);
+            } else {
+                Unknown148->unknownSlot4(1);
+                t4Vector size;
+                static_cast<cFE3DWidget*>(Unknown148)->unknownSlot37(&size);
+                x = left - size.Vector.X;
+                t4Vector position = Unknown80;
+                position.Vector.X = x - 5.0f;
+                position.Vector.Y = middle - size.Vector.Y * 0.5f;
+                placeThing(Unknown148, position);
+            }
+        }
+        if (Unknown14C) {
+            if (Unknown158 == 0 && isLastVisible(this, Unknown140)) {
+                Unknown14C->unknownSlot4(0);
+            } else {
+                Unknown14C->unknownSlot4(1);
+                t4Vector size;
+                static_cast<cFE3DWidget*>(Unknown14C)->unknownSlot37(&size);
+                x -= size.Vector.X;
+                t4Vector position = Unknown80;
+                position.Vector.X = x - 5.0f;
+                position.Vector.Y = middle - size.Vector.Y * 0.5f;
+                placeThing(Unknown14C, position);
+            }
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026DD60__9cFE3DMenuP9cListNodeT1);
+INCLUDE_ASM("fe/fe3dmenu", func_0026DD60__9cFE3DMenuP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+// 98.2%, see doc/problematic_functions.md
+void cFE3DMenu::func_0026DD60(cFE3DWidget* entry, cFE3DWidget* other)
+{
+    t4Vector position = entry->Unknown80;
+    t4Vector otherSize;
+    other->unknownSlot37(&otherSize);
+    t4Vector size;
+    entry->unknownSlot37(&size);
+    if (Unknown150 == 0) {
+        if (Unknown170.Vector.X != 0.0f) {
+            position.Vector.X -= Unknown170.Vector.X + (otherSize.Vector.X - size.Vector.X) * 0.5f + Unknown15C;
+        } else {
+            position.Vector.X -= size.Vector.X + Unknown15C;
+        }
+        if (Unknown170.Vector.Y != 0.0f) {
+            position.Vector.Y += (size.Vector.Y - otherSize.Vector.Y) * 0.5f;
+        }
+    } else {
+        if (Unknown170.Vector.X != 0.0f) {
+            position.Vector.X += (size.Vector.X - otherSize.Vector.X) * 0.5f;
+        }
+        if (Unknown170.Vector.Y != 0.0f) {
+            position.Vector.Y -= Unknown170.Vector.Y + (otherSize.Vector.Y - size.Vector.Y) * 0.5f + Unknown15C;
+        } else {
+            position.Vector.Y -= size.Vector.Y + Unknown15C;
+        }
+    }
+    placeThing(other, position);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026DF58__9cFE3DMenuP9cListNodeT1);
+INCLUDE_ASM("fe/fe3dmenu", func_0026DF58__9cFE3DMenuP11cFE3DWidgetT1);
+#ifdef SKIP_ASM
+// 98.2%, see doc/problematic_functions.md
+void cFE3DMenu::func_0026DF58(cFE3DWidget* entry, cFE3DWidget* other)
+{
+    t4Vector position = entry->Unknown80;
+    t4Vector otherSize;
+    other->unknownSlot37(&otherSize);
+    t4Vector size;
+    entry->unknownSlot37(&size);
+    if (Unknown150 == 0) {
+        if (Unknown170.Vector.X != 0.0f) {
+            position.Vector.X += Unknown170.Vector.X + (size.Vector.X - otherSize.Vector.X) * 0.5f + Unknown15C;
+        } else {
+            position.Vector.X += size.Vector.X + Unknown15C;
+        }
+        if (Unknown170.Vector.Y != 0.0f) {
+            position.Vector.Y += (size.Vector.Y - otherSize.Vector.Y) * 0.5f;
+        }
+    } else {
+        if (Unknown170.Vector.X != 0.0f) {
+            position.Vector.X += (size.Vector.X - otherSize.Vector.X) * 0.5f;
+        }
+        if (Unknown170.Vector.Y != 0.0f) {
+            position.Vector.Y += Unknown170.Vector.Y + (size.Vector.Y - otherSize.Vector.Y) * 0.5f + Unknown15C;
+        } else {
+            position.Vector.Y += size.Vector.Y + Unknown15C;
+        }
+    }
+    placeThing(other, position);
+}
+#endif
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026E150);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot28__9cFE3DMenuPCi);
+#ifdef SKIP_ASM
+int cFE3DMenu::unknownSlot28(const int* message)
+{
+    if (message[0] == 0) {
+        return 0;
+    }
+    if (Unknown10 && Unknown0EC) {
+        Unknown0EC->func_00274BE0();
+        if (!Unknown0EC->isUnknown10(2)) {
+            return 0;
+        }
+    }
+    if (Unknown0A4) {
+        return 0;
+    }
+    if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0 && Unknown140->unknownSlot28(message)) {
+        return 1;
+    }
+    if ((func_0026CE98(message) && func_0026F7A0()) || (func_0026CE78(message) && func_0026F790())) {
+        unknownSlot42();
+        return 1;
+    }
+    if ((func_0026CEA8(message) && func_0026F7A0()) || (func_0026CE88(message) && func_0026F790())) {
+        unknownSlot41();
+        return 1;
+    }
+    if (func_0026CE08(reinterpret_cast<tFE3DUnknown74*>(const_cast<int*>(message)))) {
+        cFE3D* scene = D_00337C58->Unknown734;
+        if (scene) {
+            if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
+                scene->UnknownA4->unknownSlot9(Unknown110[2]);
+            } else {
+                scene->UnknownA4->unknownSlot9(Unknown110[0]);
+            }
+        }
+        if (Unknown0EC && Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
+            Unknown0EC->func_002759A0(Unknown140);
+        }
+        return 1;
+    }
+    if (func_0026CE30(message)) {
+        cFE3D* scene = D_00337C58->Unknown734;
+        if (scene) {
+            if (Unknown0EC == 0) {
+                return 1;
+            }
+            if (Unknown0EC->Unknown1C) {
+                scene->UnknownA4->unknownSlot9(Unknown110[3]);
+            }
+        }
+        if (Unknown0EC) {
+            Unknown0EC->func_00275888(Unknown140);
+        }
+        return 1;
+    }
+    if (func_0026CE68(message)) {
+        cFE3D* scene = D_00337C58->Unknown734;
+        if (scene) {
+            if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
+                scene->UnknownA4->unknownSlot9(Unknown110[4]);
+            } else {
+                scene->UnknownA4->unknownSlot9(Unknown110[6]);
+            }
+        }
+        if (Unknown0EC && Unknown140->Unknown0A4 == 0) {
+            Unknown0EC->func_002763A8(Unknown140);
+        }
+    } else if (func_0026CE58(message)) {
+        cFE3D* scene = D_00337C58->Unknown734;
+        if (scene) {
+            if (Unknown140->Unknown0A8 && Unknown140->Unknown0A4 == 0) {
+                scene->UnknownA4->unknownSlot9(Unknown110[5]);
+            } else {
+                scene->UnknownA4->unknownSlot9(Unknown110[0]);
+            }
+        }
+        if (Unknown0EC && Unknown140->Unknown0A4 == 0) {
+            Unknown0EC->func_002763A0(Unknown140);
+        }
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026E538__9cFE3DMenuP9cListNode);
 #ifdef SKIP_ASM
@@ -181,6 +449,27 @@ void cFE3DMenu::destroyListNode()
 #endif
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot11__9cFE3DMenu);
+#ifdef SKIP_ASM
+void cFE3DMenu::unknownSlot11()
+{
+    if (Unknown14) {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        int layer = graphics->func_001E9448();
+        graphics->func_001E9458(layer + Unknown70);
+        cListFE3DRenderTextOp op;
+        List.traverseFlat(&op);
+        if (Unknown0A0) {
+            if (Unknown148) {
+                Unknown148->unknownSlot11();
+            }
+            if (Unknown14C) {
+                Unknown14C->unknownSlot11();
+            }
+        }
+        graphics->func_001E9458(layer);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot12__9cFE3DMenu);
 #ifdef SKIP_ASM
@@ -201,8 +490,114 @@ void cFE3DMenu::unknownSlot12()
 #endif
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot36__9cFE3DMenuP8t3VectorT1);
+#ifdef SKIP_ASM
+// 99.6%, see doc/problematic_functions.md
+void cFE3DMenu::unknownSlot36(t3Vector* min, t3Vector* max)
+{
+    t4Vector* min4 = reinterpret_cast<t4Vector*>(min);
+    t4Vector* max4 = reinterpret_cast<t4Vector*>(max);
+    cListNode* node = List.first();
+    *min4 = t4Vector(99999.0f, 99999.0f, 99999.0f, 99999.0f);
+    *max4 = t4Vector(-99999.0f, -99999.0f, -99999.0f, -99999.0f);
+    while (!node->isSentinel()) {
+        cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
+        if (widget->Unknown14) {
+            t4Vector low;
+            t4Vector high;
+            widget->unknownSlot36(reinterpret_cast<t3Vector*>(&low), reinterpret_cast<t3Vector*>(&high));
+            min4->Vector.X = low.Vector.X < min4->Vector.X ? low.Vector.X : min4->Vector.X;
+            min4->Vector.Y = low.Vector.Y < min4->Vector.Y ? low.Vector.Y : min4->Vector.Y;
+            min4->Vector.Z = low.Vector.Z < min4->Vector.Z ? low.Vector.Z : min4->Vector.Z;
+            min4->Vector.W = low.Vector.W < min4->Vector.W ? low.Vector.W : min4->Vector.W;
+            max4->Vector.X = max4->Vector.X < high.Vector.X ? high.Vector.X : max4->Vector.X;
+            max4->Vector.Y = max4->Vector.Y < high.Vector.Y ? high.Vector.Y : max4->Vector.Y;
+            max4->Vector.Z = max4->Vector.Z < high.Vector.Z ? high.Vector.Z : max4->Vector.Z;
+            max4->Vector.W = max4->Vector.W < high.Vector.W ? high.Vector.W : max4->Vector.W;
+        }
+        node = node->Next;
+    }
+    if (Unknown148) {
+        t3Vector low;
+        t3Vector high;
+        static_cast<cFE3DWidget*>(Unknown148)->unknownSlot36(&low, &high);
+        min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
+        min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
+        min->Vector.Z = low.Vector.Z < min->Vector.Z ? low.Vector.Z : min->Vector.Z;
+        max->Vector.X = max->Vector.X < high.Vector.X ? high.Vector.X : max->Vector.X;
+        max->Vector.Y = max->Vector.Y < high.Vector.Y ? high.Vector.Y : max->Vector.Y;
+        max->Vector.Z = max->Vector.Z < high.Vector.Z ? high.Vector.Z : max->Vector.Z;
+    }
+    if (Unknown14C) {
+        t3Vector low;
+        t3Vector high;
+        static_cast<cFE3DWidget*>(Unknown14C)->unknownSlot36(&low, &high);
+        min->Vector.X = low.Vector.X < min->Vector.X ? low.Vector.X : min->Vector.X;
+        min->Vector.Y = low.Vector.Y < min->Vector.Y ? low.Vector.Y : min->Vector.Y;
+        min->Vector.Z = low.Vector.Z < min->Vector.Z ? low.Vector.Z : min->Vector.Z;
+        max->Vector.X = max->Vector.X < high.Vector.X ? high.Vector.X : max->Vector.X;
+        max->Vector.Y = max->Vector.Y < high.Vector.Y ? high.Vector.Y : max->Vector.Y;
+        max->Vector.Z = max->Vector.Z < high.Vector.Z ? high.Vector.Z : max->Vector.Z;
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot37__9cFE3DMenuP8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DMenu::unknownSlot37(t4Vector* out)
+{
+    if (Unknown180) {
+        t4Vector min;
+        t4Vector max;
+        unknownSlot36(reinterpret_cast<t3Vector*>(&min), reinterpret_cast<t3Vector*>(&max));
+        *out = max - min;
+        return;
+    }
+    cListNode* node = List.first();
+    *out = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+    while (!node->isSentinel()) {
+        cFE3DWidget* widget = static_cast<cFE3DWidget*>(node);
+        if (widget->Unknown14) {
+            t4Vector size;
+            widget->unknownSlot37(&size);
+            if (Unknown150 == 0) {
+                if (Unknown170.Vector.X != 0.0f) {
+                    out->Vector.X += Unknown170.Vector.X + Unknown15C;
+                } else {
+                    out->Vector.X += size.Vector.X + Unknown15C;
+                }
+                if (out->Vector.Y < size.Vector.Y) {
+                    out->Vector.Y = size.Vector.Y;
+                }
+            } else {
+                if (Unknown170.Vector.Y != 0.0f) {
+                    out->Vector.Y += Unknown170.Vector.Y + Unknown15C;
+                } else {
+                    out->Vector.Y += size.Vector.Y + Unknown15C;
+                }
+                if (out->Vector.X < size.Vector.X) {
+                    out->Vector.X = size.Vector.X;
+                }
+            }
+        }
+        node = node->Next;
+    }
+    if (Unknown150 == 0) {
+        if (out->Vector.X > 0.0f) {
+            out->Vector.X -= Unknown15C;
+        }
+        if (Unknown170.Vector.Y != 0.0f) {
+            out->Vector.Y = Unknown170.Vector.Y;
+        }
+    } else {
+        if (out->Vector.Y > 0.0f) {
+            out->Vector.Y -= Unknown15C;
+        }
+        if (Unknown170.Vector.X != 0.0f) {
+            out->Vector.X = Unknown170.Vector.X;
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dmenu", _GLOBAL_$I$unknownSlot40__9cFE3DMenuP9cListNode);
 
@@ -213,45 +608,14 @@ INCLUDE_ASM("fe/fe3dmenu", __tf22cListFE3DWMenuFormatOp);
 INCLUDE_ASM("fe/fe3dmenu", _$_22cListFE3DWMenuFormatOp);
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot18__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::unknownSlot18()
-{
-    return 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot29__9cFE3DMenui);
-#ifdef SKIP_ASM
-void cFE3DMenu::unknownSlot29(int value)
-{
-    cFE3DWidget::unknownSlot29(value);
-    if (Unknown140) {
-        Unknown140->unknownSlot29(value);
-        if (value) {
-            Unknown0EC->func_002758C0(0, Unknown140);
-        }
-    }
-    func_002AD988();
-}
-#endif
 
-INCLUDE_ASM("fe/fe3dmenu", func_0026F5C0);
+INCLUDE_ASM("fe/fe3dmenu", unknownSlot13__9cFE3DMenuRC8t4Vector);
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F678__9cFE3DMenui);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F678(int value)
-{
-    Unknown180 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F680__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F680()
-{
-    return Unknown180;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F688__9cFE3DMenuRC8t4Vector);
 #ifdef SKIP_ASM
@@ -270,328 +634,77 @@ void cFE3DMenu::func_0026F698(float x, float y)
 #endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F6C8__9cFE3DMenuP8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F6C8(t4Vector* out)
-{
-    *out = Unknown170;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F6D8__9cFE3DMenu);
-#ifdef SKIP_ASM
-t4Vector* cFE3DMenu::func_0026F6D8()
-{
-    return &Unknown170;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F6E0__9cFE3DMenui);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F6E0(int value)
-{
-    Unknown160 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F6E8__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F6E8()
-{
-    return Unknown160;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F6F0__9cFE3DMenuf);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F6F0(float value)
-{
-    Unknown15C = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F6F8__9cFE3DMenu);
-#ifdef SKIP_ASM
-float cFE3DMenu::func_0026F6F8()
-{
-    return Unknown15C;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F700__9cFE3DMenui);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F700(int value)
-{
-    Unknown158 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F708__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F708()
-{
-    return Unknown158;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F710__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F710()
-{
-    return (Unknown154 & 0xC) == 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F720__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F720()
-{
-    return (Unknown154 >> 3) & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F730__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F730()
-{
-    return (Unknown154 >> 2) & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F740__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F740()
-{
-    return Unknown154 == 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F750__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F750()
-{
-    return (Unknown154 & 3) == 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F760__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F760()
-{
-    return (Unknown154 >> 1) & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F770__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F770()
-{
-    return Unknown154 & 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F780__9cFE3DMenui);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F780(int value)
-{
-    Unknown154 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F788__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F788()
-{
-    return Unknown154;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F790__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F790()
-{
-    return Unknown150 == 1;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F7A0__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F7A0()
-{
-    return Unknown150 == 0;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F7B0__9cFE3DMenui);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F7B0(int value)
-{
-    Unknown150 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F7B8__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F7B8()
-{
-    return Unknown150;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F7C0__9cFE3DMenu);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F7C0()
-{
-    if (Unknown0A0) {
-        if (Unknown148) {
-            Unknown148->unknownSlot11();
-        }
-        if (Unknown14C) {
-            Unknown14C->unknownSlot11();
-        }
-    }
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F830__9cFE3DMenui);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F830(int value)
-{
-    if (Unknown0A0) {
-        if (Unknown148) {
-            Unknown148->unknownSlot10(value);
-        }
-        if (Unknown14C) {
-            Unknown14C->unknownSlot10(value);
-        }
-    }
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F8A8__9cFE3DMenuP10cFE3DThing);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F8A8(cFE3DThing* value)
-{
-    Unknown14C = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F8B0__9cFE3DMenu);
-#ifdef SKIP_ASM
-cFE3DThing* cFE3DMenu::func_0026F8B0()
-{
-    return Unknown14C;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F8B8__9cFE3DMenuP10cFE3DThing);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F8B8(cFE3DThing* value)
-{
-    Unknown148 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F8C0__9cFE3DMenu);
-#ifdef SKIP_ASM
-cFE3DThing* cFE3DMenu::func_0026F8C0()
-{
-    return Unknown148;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F8C8__9cFE3DMenui);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F8C8(int value)
-{
-    Unknown144 = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F8D0__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F8D0()
-{
-    return Unknown144;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", unknownSlot43__9cFE3DMenui);
-#ifdef SKIP_ASM
-void cFE3DMenu::unknownSlot43(int index)
-{
-    cFE3DWidget* widget = static_cast<cFE3DWidget*>(List.getByIndex(index));
-    if (widget) {
-        if (Unknown140) {
-            Unknown140->unknownSlot29(0);
-        }
-        if (Unknown0A0) {
-            widget->unknownSlot29(1);
-        }
-        Unknown140 = widget;
-    }
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F958__9cFE3DMenu);
-#ifdef SKIP_ASM
-cFE3DWidget* cFE3DMenu::func_0026F958()
-{
-    return Unknown140;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F960__9cFE3DMenui);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F960(int value)
-{
-    Unknown13C = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F968__9cFE3DMenu);
-#ifdef SKIP_ASM
-int cFE3DMenu::func_0026F968()
-{
-    return Unknown13C;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F970__9cFE3DMenui);
-#ifdef SKIP_ASM
-cListNode* cFE3DMenu::func_0026F970(int index)
-{
-    return List.getByIndex(index);
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F990__9cFE3DMenui);
-#ifdef SKIP_ASM
-cListNode* cFE3DMenu::func_0026F990(int id)
-{
-    return List.getByID(id);
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F9B0__9cFE3DMenuic);
-#ifdef SKIP_ASM
-void cFE3DMenu::func_0026F9B0(int index, char value)
-{
-    Unknown110[index] = value;
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026F9C0__9cFE3DMenui);
-#ifdef SKIP_ASM
-char cFE3DMenu::func_0026F9C0(int index)
-{
-    return Unknown110[index];
-}
-#endif
 
 INCLUDE_ASM("fe/fe3dmenu", _$_9cFE3DMenu);
-#ifdef SKIP_ASM
-cFE3DMenu::~cFE3DMenu()
-{
-    destroyListNode();
-}
-#endif
