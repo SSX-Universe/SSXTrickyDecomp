@@ -39,7 +39,7 @@ public:
     void func_00224458(int value);
     void func_00224470(int value);
     void func_00224488(int arg);
-    void func_00224490();
+    void func_00224490(int latency);
     void func_00224498();
     int IsLoopBankBusy(cBankManager* banks);
     int func_00224768();
@@ -94,7 +94,7 @@ public:
     void func_00225CA8(); // stops the beat monitor if one runs (unnamed)
     void func_00225260();
     void func_002253E8(int arg);
-    void func_00225408();
+    void func_00225408(int latency);
     void func_00225428(signed char volume);
     void func_00225448(float seconds);
     void func_00225318(int value);

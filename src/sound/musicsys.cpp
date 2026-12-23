@@ -4,6 +4,7 @@
 #include "realmem.h"
 #include "snd.h"
 #include "snd2.h"
+#include "path.h"
 #include "stdio.h"
 #include "string.h"
 #include "sound/musicsys.h"
@@ -497,10 +498,10 @@ cMusicStream::cMusicStream(const char* path, const char* name, cMonitor* monitor
     char file[0x100];
     sprintf(file, "%s%s", path, mPathData);
     FILE_loadat(file, mPathFile, sizeof(mPathFile));
-    func_002C0B08(mPathFile);
+    PATH_addmapfile(mPathFile);
     sprintf(file, "%s%s", path, mMusData);
     monitor->OPTS_ScaleVol(mPathLevel / 100.0f);
-    mHandle = func_002C0CB0(0, 0, file, 500, monitor->OPTS_Current(), 2, 150, mpStreamBuffer, 0x37000);
+    mHandle = PATH_createstream(0, 0, file, 500, monitor->OPTS_Current(), 2, 150, mpStreamBuffer, 0x37000);
 }
 #endif
 
@@ -510,7 +511,7 @@ cMusicStream::~cMusicStream()
 {
     D_00343150->ASYNCSYS_Cancel(mBank);
     if (mHandle >= 0) {
-        func_002C1A38(mHandle);
+        PATH_destroy(mHandle);
     }
     if (mpStreamBuffer) {
         delete[] mpStreamBuffer;
@@ -542,7 +543,7 @@ INCLUDE_ASM("sound/musicsys", func_00224458__12cMusicStreami);
 #ifdef SKIP_ASM
 void cMusicStream::func_00224458(int value)
 {
-    func_002C15C8(mHandle, value, 0);
+    PATH_event(mHandle, value, 0);
 }
 #endif
 
@@ -550,7 +551,7 @@ INCLUDE_ASM("sound/musicsys", func_00224470__12cMusicStreami);
 #ifdef SKIP_ASM
 void cMusicStream::func_00224470(int value)
 {
-    func_002C15C8(mHandle, value, 1);
+    PATH_event(mHandle, value, 1);
 }
 #endif
 
@@ -558,15 +559,15 @@ INCLUDE_ASM("sound/musicsys", func_00224488__12cMusicStreami);
 #ifdef SKIP_ASM
 void cMusicStream::func_00224488(int arg)
 {
-    func_002C1288(mHandle, arg);
+    PATH_control(mHandle, arg);
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00224490__12cMusicStream);
+INCLUDE_ASM("sound/musicsys", func_00224490__12cMusicStreami);
 #ifdef SKIP_ASM
-void cMusicStream::func_00224490()
+void cMusicStream::func_00224490(int latency)
 {
-    func_002C1130(mHandle);
+    PATH_latency(mHandle, latency);
 }
 #endif
 
@@ -606,7 +607,7 @@ INCLUDE_ASM("sound/musicsys", GetHandle__12cMusicStream);
 #ifdef SKIP_ASM
 int cMusicStream::GetHandle()
 {
-    int slot = func_002C1168(mHandle);
+    int slot = PATH_getplayer(mHandle);
     return D_00343158[slot].Handle;
 }
 #endif
@@ -638,9 +639,9 @@ INCLUDE_ASM("sound/musicsys", func_00224768__12cMusicStream);
 #ifdef SKIP_ASM
 int cMusicStream::func_00224768()
 {
-    int info[8];
-    func_002C1190(mHandle, info);
-    return info[0];
+    PATHSTATUS info;
+    PATH_status(mHandle, &info);
+    return info.playingnode;
 }
 #endif
 
@@ -956,12 +957,12 @@ void cMusicSys::func_002253E8(int arg)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_00225408__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", func_00225408__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::func_00225408()
+void cMusicSys::func_00225408(int latency)
 {
     if (mSongInstance) {
-        mSongInstance->func_00224490();
+        mSongInstance->func_00224490(latency);
     }
 }
 #endif

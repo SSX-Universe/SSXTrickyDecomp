@@ -1,0 +1,42 @@
+#ifndef PATH_H
+#define PATH_H
+
+// EA PathFinder, the interactive music library: its public functions. The names are SSX 3's (src/lib/path), whose
+// version of the library is later. A track handle has the project's bit in bits 24-27 and the track's in bits 0-23.
+
+// What PATH_status fills in. Size 0x14.
+struct PATHSTATUS {
+    /* 0x00 */ int playingnode;
+    /* 0x04 */ int nodeduration;
+    /* 0x08 */ int timeleftinnode;
+    /* 0x0C */ int playingpart;
+    /* 0x10 */ int nextnode; // descriptive: the track's node, which is ahead of the one playing
+};
+
+int PATH_addmapfile(char* pmap);
+int PATH_createstream(int project, int track, char* path, int latency, void* opts, int requests, int maxchunks,
+                      char* mem, int size);
+int PATH_streammemsize(int count, int priority);
+void PATH_setprojectparms(unsigned int projects, int first, int second);
+int PATH_latency(int trackhandle, int latency);
+int PATH_getplayer(int trackhandle);
+int PATH_status(int trackhandle, PATHSTATUS* psps);
+int PATH_control(int tracks, unsigned int controller);
+void PATH_clearallevents(int projects);
+int PATH_numevents(unsigned int projects);
+int PATH_event(int tracks, short eventID, int priority);
+int PATH_branchto(int tracks, int node, signed char immediate);
+int PATH_destroy(int trackhandle);
+void PATH_pause(int tracks, signed char pause);
+void PATH_stop(int tracks);
+void PATH_volume(int tracks, signed char scale);
+void PATH_fade(int tracks, int volume, int milliseconds);
+int PATH_numtracks(unsigned int projects);
+int PATH_shutdown(void);
+
+extern "C" {
+void func_002C0AF8(void (*callback)(int project, int node)); // sets the callback for control nodes
+int func_002C1500(int projects, unsigned int* time); // the first pending event's number, or -1
+}
+
+#endif // PATH_H
