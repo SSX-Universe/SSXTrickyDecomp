@@ -7,6 +7,7 @@
 #include "ai/skelsequence.h"
 #include "math/matrix.h"
 
+class cDebugMenu;
 class cPS2GraphicsMan;
 
 // The AI manager and its state handlers. Only what decompiled code uses is declared; the members and layouts
@@ -739,6 +740,7 @@ public:
     /* 0x294 */ int Unknown294;
     /* 0x298 */ int Unknown298;
     /* 0x29C */ int Unknown29C;
+    /* 0x2A0 */ cDebugMenu* Unknown2A0;
 };
 
 // Unnamed functions of the game's own code the AI calls.
