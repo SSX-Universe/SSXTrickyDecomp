@@ -2,6 +2,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "ai/boardspray.h"
 #include "camera/camera.h"
 #include "math/eamath.h"
 
@@ -40,139 +41,6 @@ static inline t4Vector getZAxis(const t4Matrix& matrix)
 
 // Descriptive name: func_00122E48 in line.
 static inline int getUnknown41C(const cBoarder* boarder) { return boarder->Unknown41C; }
-
-// The parts of the rider's effects object below. Unnamed; each is called after its offset in the object.
-class cAIUnknown3E0Part0 {
-public:
-    cAIUnknown3E0Part0();
-    ~cAIUnknown3E0Part0();
-    void func_0012EC98();
-    void func_0012ECA8(cBoarder* boarder);
-    void func_0012F178();
-
-    /* 0x0000 */ char Unknown0000[0x1C20];
-};
-
-class cAIUnknown3E0Part1C20 {
-public:
-    cAIUnknown3E0Part1C20();
-    void func_0012FED8();
-    void func_0012FEF0(cBoarder* boarder);
-    void func_00130B98();
-
-    /* 0x0000 */ char Unknown0000[0x2F40];
-};
-
-class cAIUnknown3E0Part4B60 {
-public:
-    cAIUnknown3E0Part4B60();
-    void func_00131160();
-    void func_001311B0(cBoarder* boarder);
-    void func_00132308();
-
-    /* 0x0000 */ char Unknown0000[0x24];
-    /* 0x0024 */ tBoarderRenderVector Unknown0024;
-    /* 0x0034 */ char Unknown0034[0x348C];
-};
-
-// A record of the trail (unnamed): the two edges of the board. Size 0x40.
-// The rider's surface type; retail's stores of it don't alias the ints beside it, so it is an enum.
-enum tAIUnknownSurface { tAIUnknownSurface_0, tAIUnknownSurface_19 = 19 };
-
-struct tAIUnknownTrail {
-    /* 0x00 */ t4Vector Left;
-    /* 0x10 */ t4Vector Right;
-    /* 0x20 */ float Unknown20; // the left edge's share of the light
-    /* 0x24 */ float Unknown24; // the right edge's
-    /* 0x28 */ float Unknown28; // fades the record in and out
-    /* 0x2C */ float LeftAlpha;
-    /* 0x30 */ float RightAlpha;
-    /* 0x34 */ tAIUnknownSurface Unknown34; // the rider's Unknown290
-    /* 0x38 */ bool IsEnd; // the strip stops here
-    /* 0x3C */ float Width; // of the texture
-};
-
-// The trail: a ring of up to 100 records.
-class cAIUnknown3E0Part8020 {
-public:
-    // Descriptive name: fades the oldest records.
-    void fadeEnd(int count)
-    {
-        if (count > 0) {
-            int index = Unknown1940 - Unknown1944 + count;
-            for (int i = 0; i < count; i++, index--) {
-                if (index < 0) {
-                    index += 100;
-                }
-                Records[index].Unknown28 -= 0.1f;
-                if (Records[index].Unknown28 < 0.0f) {
-                    Records[index].Unknown28 = 0.0f;
-                }
-                Records[index].LeftAlpha = Records[index].Unknown20 * Records[index].Unknown28;
-                Records[index].RightAlpha = Records[index].Unknown24 * Records[index].Unknown28;
-            }
-        }
-    }
-    cAIUnknown3E0Part8020();
-    void func_00132518();
-    float func_001325B8(cBoarderHandler* handler, const t4Vector& direction);
-    void func_00132648(cBoarder* boarder);
-    void func_001331A8();
-    void func_001333C0(int side);
-
-    /* 0x0000 */ tAIUnknownTrail Current;
-    /* 0x0040 */ tAIUnknownTrail Records[100];
-    /* 0x1940 */ int Unknown1940; // the next record to write
-    /* 0x1944 */ int Unknown1944; // the number of records in use
-    /* 0x1948 */ float Unknown1948; // goes up to 1 while the trail is made
-    /* 0x194C */ float Unknown194C; // the side the light is on, from -1 to 1
-    /* 0x1950 */ bool Unknown1950; // whether the current record is drawn
-    /* 0x1954 */ char Unknown1954[0xC];
-    /* 0x1960 */ t4Vector Unknown1960; // where the last record was made
-    /* 0x1970 */ t4Vector Unknown1970; // the direction of travel then
-    /* 0x1980 */ float Unknown1980; // the trail's width then
-    /* 0x1984 */ char Unknown1984[0xC];
-};
-
-class cAIUnknown3E0Part99B0 {
-public:
-    cAIUnknown3E0Part99B0();
-    void func_0012DFD0();
-    void func_0012E008(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
-    void func_0012E0E8(cBoarder* boarder, float speed);
-    void func_0012E6E8(cBoarder* boarder);
-    void func_0012E918();
-
-    /* 0x0000 */ char Unknown0000[0x1C50];
-};
-
-class cAIUnknown3E0PartB600 {
-public:
-    cAIUnknown3E0PartB600();
-    ~cAIUnknown3E0PartB600();
-    void func_0012F4B0();
-    void func_0012F4C0(cBoarder* boarder);
-    void func_0012FB40();
-
-    /* 0x0000 */ char Unknown0000[0xD60];
-};
-
-// The effects object at 0x3E0 of cBoarderRender (unnamed; its allocation is called "BoardSpray"). Size 0xC360.
-class cAIUnknown3E0 {
-public:
-    void func_001350C0(cBoarder* boarder);
-    void func_00135170();
-    void func_00135200();
-    void func_00135258(cBoarder* boarder, const t4Vector& position, const t4Vector& a, const t4Vector& b);
-    void func_00135268(cBoarder* boarder, float speed);
-
-    /* 0x0000 */ cAIUnknown3E0Part0 Unknown0000;
-    /* 0x1C20 */ cAIUnknown3E0Part1C20 Unknown1C20;
-    /* 0x4B60 */ cAIUnknown3E0Part4B60 Unknown4B60;
-    /* 0x8020 */ cAIUnknown3E0Part8020 Unknown8020;
-    /* 0x99B0 */ cAIUnknown3E0Part99B0 Unknown99B0;
-    /* 0xB600 */ cAIUnknown3E0PartB600 UnknownB600;
-};
 
 // The object at 0x3E4 of cBoarderRender (unnamed; its allocation is called "PlayerIndicator").
 class cAIUnknown3E4 {

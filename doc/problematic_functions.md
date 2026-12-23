@@ -267,6 +267,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_001CD040__14cLensFXObjNode` | `render/lightman` | 99.8% | retail's frame has 0x40 unused bytes at its bottom; the first `position` product takes its address directly; two `div.s` stay out of the delay slots | view as reference, pointer or index form; vectors as t2Vector, t3Vector, t4Vector and float arrays; order of the declarations |
 | `func_001DA5C8__13cPS2BezierManP15cPS2GraphicsMan` | `render/ps2bezierman` | 99.9% | the first loop's `second` is spilled to 0x58 in retail, 0x5C in ours | about 110: scopes and order of the declarations, the queued entry in place; getters for the counts and the flag |
 | `unknownSlot3__13cPS2FogVolumeRC8t4Matrixif` | `render/fogman` | 99.5% | `this` and the graphics manager swap s3 and s4 | 16 forms; a getter for the number of spheres |
+| `func_00132518__21cAIUnknown3E0Part8020` | `_Unknown/tu_0012C0E8` | 92.8% | Retail reads `Unknown194C` once before the loop, and stores the current record's five floats from the y of the second vector temporary, loaded before the two quadword stores. | Separate and chained assignments of `Unknown194C` in the loop (chained: the load is hoisted, but the store order differs); the current record from `0.0f` (this form) and from `Unknown1970.Vector.Y`. |
 
 ## Type info that differs from retail's
 
