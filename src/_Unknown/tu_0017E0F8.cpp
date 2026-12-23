@@ -389,11 +389,9 @@ void cAIUnknown730::func_00180A10()
 {
     func_00180518();
     for (int i = 0; i < Unknown294; i++) {
-        tGameView* view = &Views[i];
-        view->Unknown10->func_00173A98();
+        Views[i].Unknown10->func_00173A98();
     }
-    tGameView* view = &Views[0];
-    view->Unknown10->func_00175EB8(1);
+    Views[0].Unknown10->func_00175EB8(1);
     func_00174C48();
     if (Unknown40) {
         Unknown40->func_0018EBD0();
@@ -417,11 +415,9 @@ void func_00180B58(cAIUnknown730* game)
 {
     game->func_00180518();
     for (int i = 0; i < game->Unknown294; i++) {
-        tGameView* view = &game->Views[i];
-        view->Unknown10->func_00173A98();
+        game->Views[i].Unknown10->func_00173A98();
     }
-    tGameView* view = &game->Views[0];
-    view->Unknown10->func_00175EB8(1);
+    game->Views[0].Unknown10->func_00175EB8(1);
     func_00174C48();
     if (game->Unknown40) {
         game->Unknown40->func_0018EBD0();
@@ -563,7 +559,7 @@ cBxCamera* func_00181470(int id)
 {
     cAIUnknown730* game = D_00337C58->Unknown730;
     if (id < game->Unknown294) {
-        return game->Views[id].Unknown10;
+        return (&game->Views[id])->Unknown10;
     }
     return 0;
 }
