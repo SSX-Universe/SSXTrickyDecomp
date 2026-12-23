@@ -65,6 +65,8 @@ public:
     /* 0x38 */ // vtable pointer
 };
 
+union tComputerInput;
+
 class cLessonRiderLink {
 public:
     int func_00179758(int input);
@@ -258,7 +260,7 @@ public:
     void func_0014B638();
     void func_0014B768();
     void func_0014B7C8();
-    void func_0014B8A8();
+    void func_0014B8A8(tComputerInput* input);
     void func_0014B958();
     void func_0014BAA8(int state);
     void func_0014CF38(float arg0, float arg1);

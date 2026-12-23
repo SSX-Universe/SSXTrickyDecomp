@@ -150,9 +150,9 @@ void cLessonMan::func_0014B7C8()
 }
 #endif
 
-INCLUDE_ASM("main/lessonman", func_0014B8A8__10cLessonMan);
+INCLUDE_ASM("main/lessonman", func_0014B8A8__10cLessonManP14tComputerInput);
 #ifdef SKIP_ASM
-void cLessonMan::func_0014B8A8()
+void cLessonMan::func_0014B8A8(tComputerInput* input)
 {
     if (func_0014EF28()) {
         if (TrickList->Current < TrickList->Total) {
