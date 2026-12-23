@@ -489,9 +489,10 @@ void c1PTrackLoad::unknownSlot9()
 #endif
 
 #ifdef SKIP_ASM
-// Every derived screen sets the same 28 pictures. Each screen class has its own Slots, at an offset of its own, and
-// retail addresses them from the screen, so this takes the screen itself (a parameter for the slots adds a pointer to
-// them: 96.8%). A picture's corners are in 512ths of its texture.
+// Descriptive name: sets the 28 pictures every loading screen draws. Each screen class has its own Slots, at an offset of
+// its own. The template form is an inference from the eight functions it matches: retail addresses the pictures from the
+// screen, and a function that takes the slots keeps a pointer to them (96.8%). A picture's corners are in 512ths of its
+// texture.
 template <class tScreen>
 static inline void setSpinnerSlots(tScreen* screen, const cUnknown1F8C98* textures)
 {
