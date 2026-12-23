@@ -1,5 +1,5 @@
-#ifndef _UNKNOWN_TU_0019C910_H
-#define _UNKNOWN_TU_0019C910_H
+#ifndef RENDER_FONT_H
+#define RENDER_FONT_H
 
 #include "common.h"
 #include "render/unknown337fe8.h"
@@ -108,4 +108,4 @@ public:
 
 unsigned short* func_0017CCB8(unsigned short* out, const char* text); // widens a string
 
-#endif /* _UNKNOWN_TU_0019C910_H */
+#endif /* RENDER_FONT_H */

@@ -20,7 +20,7 @@ Code matched: 444,808 of 1,614,880 bytes (27.54%).
 
 Not counted above: 2,311 functions (541,808 bytes) in asm segments with no source file: the Sony SDK's `crt0` and the 200 `bx/text_XXXXXXXX` gaps between the bounded source files. The gaps hold code that no evidence has assigned to a file yet (the Sony SDK, libc and libgcc, EA's libraries, and game code such as `FileParser`), so they count once they are split into files. Nothing in them is known to stay asm for good.
 
-**File names:** 198 of 403 source files have a real name, 35 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 170 are placeholders under `src/_Unknown/` (1,937 of the 6,895 functions, awaiting proper splits).
+**File names:** 203 of 407 source files have a real name, 35 a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and 169 are placeholders under `src/_Unknown/` (1,873 of the 6,895 functions, awaiting proper splits).
 
 ## Per-file summary
 
@@ -90,19 +90,17 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `realcore/file/cmn/hlafile` |  | 20 | 0 | 0 | 20 |
 | `sound/bankmanager` |  | 19 | 1 | 0 | 20 |
 | `_Unknown/tu_0017E0F8` | placeholder | 18 | 1 | 21 | 40 |
-| `_Unknown/tu_0019C910` | placeholder | 18 | 1 | 11 | 30 |
 | `_Unknown/tu_00203A40` | placeholder | 19 | 0 | 4 | 23 |
 | `_Unknown/tu_002400F8` | placeholder | 18 | 1 | 2 | 21 |
 | `_Unknown/tu_002B51D8` | placeholder | 18 | 1 | 5 | 24 |
 | `ai/ai` |  | 13 | 6 | 4 | 23 |
+| `render/font` |  | 18 | 1 | 11 | 30 |
 | `input/input` |  | 17 | 1 | 2 | 20 |
 | `sound/midisys` |  | 16 | 2 | 0 | 18 |
 | `ui/replayoverlay` | descriptive | 18 | 0 | 26 | 44 |
-| `_Unknown/tu_0023D160` | placeholder | 17 | 0 | 2 | 19 |
 | `realcore/file/ps2/cdvd` |  | 16 | 1 | 0 | 17 |
 | `_Unknown/tu_00150E38` | placeholder | 15 | 1 | 5 | 21 |
 | `object/keyframeanim` |  | 14 | 2 | 3 | 19 |
-| `_Unknown/tu_001C7E90` | placeholder | 10 | 5 | 7 | 22 |
 | `_Unknown/tu_0014F608` | placeholder | 14 | 0 | 0 | 14 |
 | `lib/spch/spchbank` |  | 11 | 3 | 0 | 14 |
 | `_Unknown/tu_00154688` | placeholder | 13 | 0 | 4 | 17 |
@@ -117,15 +115,16 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `main/courseresolve_ps2` | descriptive | 11 | 0 | 2 | 13 |
 | `realcore/file/cmn/locatbig` |  | 10 | 1 | 0 | 11 |
 | `ui/hudoverlay` | descriptive | 10 | 1 | 8 | 19 |
+| `visualfx/snowfall` |  | 8 | 3 | 4 | 15 |
 | `_Unknown/tu_00114C00` | placeholder | 10 | 0 | 9 | 19 |
 | `_Unknown/tu_0017AD10` | placeholder | 9 | 1 | 3 | 13 |
 | `_Unknown/tu_00269388` | placeholder | 9 | 1 | 23 | 33 |
 | `_Unknown/tu_002B6AE0` | placeholder | 10 | 0 | 7 | 17 |
+| `bx/bxutil` |  | 10 | 0 | 0 | 10 |
 | `camera/camcontrol` | descriptive | 9 | 1 | 6 | 16 |
 | `realcore/file/ps2/filedev` |  | 9 | 1 | 0 | 10 |
 | `realcore/std/cmn/ustrcore` |  | 10 | 0 | 0 | 10 |
 | `util/courseresolve` | descriptive | 10 | 0 | 3 | 13 |
-| `_Unknown/tu_0016BCB0` | placeholder | 6 | 3 | 13 | 22 |
 | `_Unknown/tu_0025EDF0` | placeholder | 7 | 2 | 8 | 17 |
 | `bx/ps2main` |  | 9 | 0 | 5 | 14 |
 | `lib/spch/spchinit` |  | 8 | 1 | 0 | 9 |
@@ -144,16 +143,20 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `intersect/worldboarder` | descriptive | 5 | 1 | 5 | 11 |
 | `intersect/worldinttypes` |  | 3 | 3 | 2 | 8 |
 | `lib/spch/spchrand` |  | 5 | 1 | 0 | 6 |
+| `_Unknown/tu_0016BCB0` | placeholder | 4 | 1 | 8 | 13 |
 | `lib/spch/spchrule` |  | 3 | 2 | 0 | 5 |
 | `main/loadscreens` |  | 5 | 0 | 15 | 20 |
 | `snd/cmn/spktplay` |  | 3 | 2 | 10 | 15 |
 | `snd/ps2/snddrv_tail` |  | 5 | 0 | 1 | 6 |
 | `sound/controller` |  | 5 | 0 | 0 | 5 |
+| `_Unknown/tu_0016D990` | placeholder | 2 | 2 | 5 | 9 |
 | `_Unknown/tu_00196990` | placeholder | 4 | 0 | 0 | 4 |
+| `_Unknown/tu_001C7E90` | placeholder | 2 | 2 | 3 | 7 |
 | `_Unknown/unk_001370A8` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/unk_0013A768` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/unk_0013B750` | placeholder | 4 | 0 | 0 | 4 |
 | `_Unknown/unk_001536D8` | placeholder | 4 | 0 | 0 | 4 |
+| `bx/blockman` |  | 4 | 0 | 2 | 6 |
 | `sound/banksys` |  | 4 | 0 | 3 | 7 |
 | `util/huffread` |  | 4 | 0 | 2 | 6 |
 | `_Unknown/tu_001497A8` | placeholder | 3 | 0 | 5 | 8 |
@@ -166,6 +169,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `mem/resize` |  | 3 | 0 | 2 | 5 |
 | `snd/cmn/smemman` |  | 3 | 0 | 2 | 5 |
 | `snd/ps2/snddrv` |  | 2 | 1 | 56 | 59 |
+| `util/bxmemcard` |  | 3 | 0 | 0 | 3 |
 | `_Unknown/tu_00105BC0` | placeholder | 2 | 0 | 1 | 3 |
 | `_Unknown/tu_00149550` | placeholder | 2 | 0 | 4 | 6 |
 | `_Unknown/tu_00182060` | placeholder | 2 | 0 | 1 | 3 |
@@ -650,7 +654,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `_Unknown/tu_0016BCB0` (placeholder)
 
-6 matching, 3 partial, 13 not started (22 total)
+4 matching, 1 partial, 8 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -658,10 +662,17 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tAIUnknown320C::func_0016C3B0` | Matching | 100.00% | 112 |
 | `tAIUnknown320C::func_0016D0A8` | Matching | 100.00% | 8 |
 | `tAIUnknown320C::func_0016D1F8(int)` | Matching | 100.00% | 56 |
+| `func_0016C228(tAIUnknown320C*, int, tAIUnknownEntry*)` | Partial | 94.27% | 256 |
+
+### `_Unknown/tu_0016D990` (placeholder)
+
+2 matching, 2 partial, 5 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
 | `CamAnimation::func_0016DB88` | Matching | 100.00% | 88 |
 | `func_0016DBE0()` | Matching | 100.00% | 8 |
 | `CamAnimation::func_0016DAA8` | Partial | 99.64% | 224 |
-| `func_0016C228(tAIUnknown320C*, int, tAIUnknownEntry*)` | Partial | 94.27% | 256 |
 | `CamAnimation::func_0016DA10(int, bool, t4Vector const &, float)` | Partial | 90.37% | 152 |
 
 ### `_Unknown/tu_0016DF00` (placeholder)
@@ -916,57 +927,20 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 0 matching, 0 partial, 1 not started (1 total)
 
-### `_Unknown/tu_0019C910` (placeholder)
-
-18 matching, 1 partial, 11 not started (30 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cUnknown19DEC0::~cUnknown19DEC0(void)` | Matching | 100.00% | 32 |
-| `cUnknown19E388::~cUnknown19E388(void)` | Matching | 100.00% | 8 |
-| `cUnknown19DEC0::cUnknown19DEC0(void)` | Matching | 100.00% | 16 |
-| `cUnknown19E388::cUnknown19E388(void)` | Matching | 100.00% | 40 |
-| `cFont::centertext(float, float, float, char const *)` | Matching | 100.00% | 104 |
-| `cFont::charAdvance(unsigned short) const` | Matching | 100.00% | 40 |
-| `cFont::charAdvance(char) const` | Matching | 100.00% | 40 |
-| `cFont::findChar(int) const` | Matching | 100.00% | 152 |
-| `cFont::func_0019D3F0(float, float, float, char const *, ...)` | Matching | 100.00% | 376 |
-| `cFont::func_0019D800(float, float, float, char const *)` | Matching | 100.00% | 104 |
-| `cUnknown19DEC0::func_0019DEF0(int, char const *, float, float, float, int, int)` | Matching | 100.00% | 160 |
-| `cUnknown19DEC0::func_0019E380(cFont *)` | Matching | 100.00% | 8 |
-| `cUnknown19E388::func_0019E3B8(int, char const *, float, float, float, int, int, int)` | Matching | 100.00% | 168 |
-| `cFont::linkFont(char const *, int, int)` | Matching | 100.00% | 768 |
-| `cFont::righttext(float, float, float, char const *)` | Matching | 100.00% | 104 |
-| `cFont::text(float, float, float, unsigned short const *)` | Matching | 100.00% | 336 |
-| `cFont::text(float, float, float, char const *)` | Matching | 100.00% | 336 |
-| `cFont::textf(float, float, float, char const *, ...)` | Matching | 100.00% | 128 |
-| `cFont::downloadTexture(SHAPE const *)` | Partial | 91.12% | 712 |
-
 ### `_Unknown/tu_001C03E8` (placeholder)
 
 0 matching, 0 partial, 1 not started (1 total)
 
 ### `_Unknown/tu_001C7E90` (placeholder)
 
-10 matching, 5 partial, 7 not started (22 total)
+2 matching, 2 partial, 3 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cSnowFallMan::~cSnowFallMan(void)` | Matching | 100.00% | 8 |
-| `cSnowFallMan::cSnowFallMan(int)` | Matching | 100.00% | 272 |
 | `cUnknown1C8C38::func_001C8C70` | Matching | 100.00% | 96 |
 | `func_001C8CD0()` | Matching | 100.00% | 128 |
-| `cSnowFallMan::func_001C8EC8` | Matching | 100.00% | 512 |
-| `cSnowFallMan::func_001C90C8(float)` | Matching | 100.00% | 8 |
-| `cSnowFallMan::func_001C90D0(float)` | Matching | 100.00% | 96 |
-| `cSnowFallMan::func_001C91C0(float, float)` | Matching | 100.00% | 72 |
-| `cSnowFallMan::func_001C9208(t4Vector const &)` | Matching | 100.00% | 16 |
-| `func_001C9A18()` | Matching | 100.00% | 128 |
-| `cSnowFallMan::func_001C9218` | Partial | 70.30% | 160 |
-| `cSnowFallMan::func_001C9130(float)` | Partial | 63.14% | 144 |
 | `cUnknown1C8C38::func_001C8BC8` | Partial | 24.57% | 112 |
 | `cUnknown1C8C38::cUnknown1C8C38(void)` | Partial | 23.29% | 56 |
-| `cSnowFallMan::update` | Partial | 0.00% | 88 |
 
 ### `_Unknown/tu_001CAEF8` (placeholder)
 
@@ -1308,30 +1282,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAsyncBigFile::func_0023C8D0(int)` | Partial | 96.33% | 256 |
 | `cAsyncBigFile::cAsyncBigFile(void)` | Partial | 92.78% | 128 |
 | `func_0023BF18(int, void*, int)` | Partial | 72.66% | 248 |
-
-### `_Unknown/tu_0023D160` (placeholder)
-
-17 matching, 0 partial, 2 not started (19 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `AIfrand(float, float)` | Matching | 100.00% | 104 |
-| `AIrangernd(float, float)` | Matching | 100.00% | 80 |
-| `AsciiToShiftJIS(void*, unsigned short*, const char*)` | Matching | 100.00% | 88 |
-| `BXrand()` | Matching | 100.00% | 32 |
-| `BXsrand(unsigned int)` | Matching | 100.00% | 16 |
-| `cMemCard::CreateInstance` | Matching | 100.00% | 88 |
-| `MemPool_Alloc` | Matching | 100.00% | 112 |
-| `ShiftJISToAscii(void*, char*, const short*)` | Matching | 100.00% | 96 |
-| `global constructors keyed to cBlockMan::init(int, tBlockPoolDesc const *)` | Matching | 100.00% | 48 |
-| `debug_printf(const char*, ...)` | Matching | 100.00% | 40 |
-| `cBlockMan::func_0023D368` | Matching | 100.00% | 72 |
-| `func_0023D420` | Matching | 100.00% | 40 |
-| `func_0023D4C8(unsigned int)` | Matching | 100.00% | 16 |
-| `func_0023D4D8()` | Matching | 100.00% | 32 |
-| `func_0023D5B0(cBxReplayFrame*)` | Matching | 100.00% | 16 |
-| `func_0023D5C0(cBxReplayFrame*)` | Matching | 100.00% | 16 |
-| `cBlockMan::init(int, tBlockPoolDesc const *)` | Matching | 100.00% | 520 |
 
 ### `_Unknown/tu_002400F8` (placeholder)
 
@@ -2597,6 +2547,17 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cApplication::Init(int, char **)` | Partial | 92.73% | 392 |
 | `cAppMan::RunModule` | Partial | 26.43% | 544 |
 
+### `bx/blockman`
+
+4 matching, 0 partial, 2 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MemPool_Alloc` | Matching | 100.00% | 112 |
+| `cBlockMan::func_0023D368` | Matching | 100.00% | 72 |
+| `func_0023D420` | Matching | 100.00% | 40 |
+| `cBlockMan::init(int, tBlockPoolDesc const *)` | Matching | 100.00% | 520 |
+
 ### `bx/bxobjnode` (descriptive)
 
 58 matching, 0 partial, 10 not started (68 total)
@@ -2661,6 +2622,23 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBucketMan::updateBucket(int)` | Matching | 100.00% | 136 |
 | `cBxSortObjNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
 | `cBxTypeObjNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 48 |
+
+### `bx/bxutil`
+
+10 matching, 0 partial, 0 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `AIfrand(float, float)` | Matching | 100.00% | 104 |
+| `AIrangernd(float, float)` | Matching | 100.00% | 80 |
+| `BXrand()` | Matching | 100.00% | 32 |
+| `BXsrand(unsigned int)` | Matching | 100.00% | 16 |
+| `global constructors keyed to BXsrand(unsigned int)` | Matching | 100.00% | 48 |
+| `debug_printf(const char*, ...)` | Matching | 100.00% | 40 |
+| `func_0023D4C8(unsigned int)` | Matching | 100.00% | 16 |
+| `func_0023D4D8()` | Matching | 100.00% | 32 |
+| `func_0023D5B0(cBxReplayFrame*)` | Matching | 100.00% | 16 |
+| `func_0023D5C0(cBxReplayFrame*)` | Matching | 100.00% | 16 |
 
 ### `bx/core/hashname`
 
@@ -4956,6 +4934,32 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFogObjMan::update` | Matching | 100.00% | 8 |
 | `cFogObjMan::func_001C9BA8` | Partial | 82.32% | 296 |
 
+### `render/font`
+
+18 matching, 1 partial, 11 not started (30 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cUnknown19DEC0::~cUnknown19DEC0(void)` | Matching | 100.00% | 32 |
+| `cUnknown19E388::~cUnknown19E388(void)` | Matching | 100.00% | 8 |
+| `cUnknown19DEC0::cUnknown19DEC0(void)` | Matching | 100.00% | 16 |
+| `cUnknown19E388::cUnknown19E388(void)` | Matching | 100.00% | 40 |
+| `cFont::centertext(float, float, float, char const *)` | Matching | 100.00% | 104 |
+| `cFont::charAdvance(unsigned short) const` | Matching | 100.00% | 40 |
+| `cFont::charAdvance(char) const` | Matching | 100.00% | 40 |
+| `cFont::findChar(int) const` | Matching | 100.00% | 152 |
+| `cFont::func_0019D3F0(float, float, float, char const *, ...)` | Matching | 100.00% | 376 |
+| `cFont::func_0019D800(float, float, float, char const *)` | Matching | 100.00% | 104 |
+| `cUnknown19DEC0::func_0019DEF0(int, char const *, float, float, float, int, int)` | Matching | 100.00% | 160 |
+| `cUnknown19DEC0::func_0019E380(cFont *)` | Matching | 100.00% | 8 |
+| `cUnknown19E388::func_0019E3B8(int, char const *, float, float, float, int, int, int)` | Matching | 100.00% | 168 |
+| `cFont::linkFont(char const *, int, int)` | Matching | 100.00% | 768 |
+| `cFont::righttext(float, float, float, char const *)` | Matching | 100.00% | 104 |
+| `cFont::text(float, float, float, unsigned short const *)` | Matching | 100.00% | 336 |
+| `cFont::text(float, float, float, char const *)` | Matching | 100.00% | 336 |
+| `cFont::textf(float, float, float, char const *, ...)` | Matching | 100.00% | 128 |
+| `cFont::downloadTexture(SHAPE const *)` | Partial | 91.12% | 712 |
+
 ### `render/lightman`
 
 12 matching, 1 partial, 5 not started (18 total)
@@ -6797,6 +6801,16 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cList::traverseFlat(cListOperator *)` | Partial | 91.15% | 104 |
 | `cList::size` | Partial | 73.93% | 56 |
 
+### `util/bxmemcard`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `AsciiToShiftJIS(void*, unsigned short*, const char*)` | Matching | 100.00% | 88 |
+| `cMemCard::CreateInstance` | Matching | 100.00% | 88 |
+| `ShiftJISToAscii(void*, char*, const short*)` | Matching | 100.00% | 96 |
+
 ### `util/bxps2memcard`
 
 76 matching, 1 partial, 6 not started (83 total)
@@ -7107,4 +7121,22 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cStringMenuItem::input` | Partial | 96.22% | 1032 |
 | `cMenuItem::textRender(tRect, char const *, char const *, char const *, tRGB, tRGB)` | Partial | 93.18% | 528 |
 | `drawBox(tRect, tRGB, int)` | Partial | 71.01% | 936 |
+
+### `visualfx/snowfall`
+
+8 matching, 3 partial, 4 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSnowFallMan::~cSnowFallMan(void)` | Matching | 100.00% | 8 |
+| `cSnowFallMan::cSnowFallMan(int)` | Matching | 100.00% | 272 |
+| `cSnowFallMan::func_001C8EC8` | Matching | 100.00% | 512 |
+| `cSnowFallMan::func_001C90C8(float)` | Matching | 100.00% | 8 |
+| `cSnowFallMan::func_001C90D0(float)` | Matching | 100.00% | 96 |
+| `cSnowFallMan::func_001C91C0(float, float)` | Matching | 100.00% | 72 |
+| `cSnowFallMan::func_001C9208(t4Vector const &)` | Matching | 100.00% | 16 |
+| `func_001C9A18()` | Matching | 100.00% | 128 |
+| `cSnowFallMan::func_001C9218` | Partial | 70.30% | 160 |
+| `cSnowFallMan::func_001C9130(float)` | Partial | 63.14% | 144 |
+| `cSnowFallMan::update` | Partial | 0.00% | 88 |
 

@@ -2,7 +2,7 @@
 #define FE_FE3DWIDGETS_H
 
 #include "fe/fe3dstate.h"
-#include "_Unknown/tu_0019C910.h"
+#include "render/font.h"
 
 // Inline functions have out-of-line copies in fe/fe3dwidgets (#pragma implementation in the .cpp).
 #pragma interface

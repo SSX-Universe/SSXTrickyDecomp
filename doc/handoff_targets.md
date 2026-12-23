@@ -101,7 +101,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `snd/ps2/snddrv` | `SNDDRV_vu0save` | 0xa0 | `snd/ps2/snddrv` |
 | `snd/ps2/snddrv` | `SNDPLATFORM_highpass` | 0xb0 | `snd/ps2/snddrv` |
 
-## 2. Small not-started functions in named files (459)
+## 2. Small not-started functions in named files (461)
 
 0x30 bytes or less (12 instructions). Mostly getters, setters, wrappers, empty virtuals and inline copies.
 
@@ -116,6 +116,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `bx/appman` | `_$_14cUnknown1CAEF8` | 0x1c |
 | `bx/appman` | `_$_14cUnknown1F8C98` | 0x1c |
 | `bx/appman` | `func_0017CBA0` | 0x24 |
+| `bx/blockman` | `func_0023D448` | 0xc |
 | `bx/bxobjnode` | `_GLOBAL_$I$gBucketMan` | 0xc |
 | `bx/bxobjnode` | `__10cBxObjNode` | 0x1c |
 | `bx/bxobjnode` | `__14cBxTypeObjNode` | 0x1c |
@@ -566,6 +567,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `util/menu` | `setValue__13cBoolMenuItemPb` | 0x8 |
 | `util/menu` | `setValue__14cAngleMenuItemPf` | 0x8 |
 | `util/menu` | `setValue__14cFloatMenuItemPf` | 0x8 |
+| `visualfx/snowfall` | `_$_12cSnowFallMan` | 0x8 |
 
 ## 3. Partial functions at 95% or more (142)
 
@@ -591,7 +593,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `sound/ps2soundman` | `cPS2SoundManager::SetMode(eSOUNDDEF_MODE)` | 99.7% |
 | `sound/bxaudio` | `cBXAudio::func_00216D58(cBoarder *)` | 99.7% |
 | `main/gamedata` | `tAIUnknownTable::func_00163358` | 99.7% |
-| `_Unknown/tu_0016BCB0` | `CamAnimation::func_0016DAA8` | 99.6% |
+| `_Unknown/tu_0016D990` | `CamAnimation::func_0016DAA8` | 99.6% |
 | `sound/bxaudio` | `cBXAudio::func_0021DCE0(cBoarder *)` | 99.6% |
 | `main/lessonman` | `cLessonPreviewHandler::OnGainState(cLessonMan &)` | 99.6% |
 | `main/lessonman` | `cLessonPerformHandler::OnGainState(cLessonMan &)` | 99.6% |

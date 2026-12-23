@@ -246,6 +246,21 @@ with a `this` delta (`0xFFAC` = -0x54). The vtable data names each class's overr
 |---|---|---|---|
 | asm gap 0x22AAA0 + `tu_0022BC40` | `src/sound/icepick/worldtrigger.cpp` | SSX 3 path | holds SSX 3's `cWorldSound::GetAudioVolumeTriggers` (`func_0022BAF8`, same job), and its functions call `cWorldTriggerManager::HandleTrigger` as SSX 3's `worldtrigger.cpp` (`TriggerWorldAudio`, `TriggerGridAudioNode`) does; `func_0022BC40` is a float function the others call four times (SSX 3's `CalculateVolume` is the likely match, unconfirmed). In SSX 3 the file links after `worldtriggermanager`; here it links just before it. |
 
+### Split pass 6 (2026-12-23)
+
+`doc/evidence/static_initialisers_ntsc.md` lists the static initialisers; two in one unit mean two original files.
+
+| Old unit | File | Name | Evidence |
+|---|---|---|---|
+| `tu_0016BCB0` from 0x16D990 | `src/_Unknown/tu_0016D990.cpp` | none yet | initialisers at 0x16D910 and 0x16DBE8; `CamAnimation`'s functions, its type-info function and the second initialiser follow the first one |
+| `tu_001C7E90` from 0x1C8DB8 | `src/visualfx/snowfall.cpp` | SSX 3 path | initialisers at 0x1C8CD0 and 0x1C9A18; everything from 0x1C8DB8 on is `cSnowFallMan` (RTTI name), and SSX 3's `visualfx/snowfall.cpp` holds its falling snow (`cSnowFall`, also an object node) |
+| `tu_0023D160`, 0x23D160-0x23D498 | `src/bx/blockman.cpp` | SSX 3 path | `cBlockMan` with SSX 3's `init` and the "BlockManMem" tag; ends with its own initialiser (0x23D448, constructs the manager at 0x345E48) and the free function that uses it |
+| `tu_0023D160`, 0x23D498-0x23D628 | `src/bx/bxutil.cpp` | SSX 3 path | `BXsrand`, `BXrand`, `AIfrand`, `AIrangernd` in SSX 3's order; the initialiser at 0x23D5F8 constructs `BXrandom` and the AI stream |
+| `tu_0023D160`, 0x23D628-0x23D738 | `src/util/bxmemcard.cpp` | SSX 3 path | `AsciiToShiftJIS`, `ShiftJISToAscii` and `cMemCard::CreateInstance`, SSX 3's first three functions in the same order |
+| `tu_0019C910` | `src/render/font.cpp` (and `font.h`) | SSX 3 path | tags "Glyphs" (0x38C9E8), "FontTemp" (0x38C9F0) and "FontPalTemp" (0x38CA00); `linkFont`, `downloadTexture`, `text`, `centertext` and `righttext` do the jobs of SSX 3's `cFont` methods |
+
+0x23D5F8 is now `_GLOBAL_$I$BXsrand__FUi`: GCC names the initialiser after the file's first function.
+
 ### Identification pass 1 (2026-12-19): the largest game units
 
 A read-only pass over the eleven largest `_Unknown` game units, checked against the asm before applying.

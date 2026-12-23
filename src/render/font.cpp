@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "_Unknown/tu_0019C910.h"
+#include "render/font.h"
 #include "bx/appman.h"
 #include "gamesock_libc.h"
 #include "realmem.h"
@@ -8,7 +8,7 @@
 #include <stdarg.h>
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", linkFont__5cFontPCcii);
+INCLUDE_ASM("render/font", linkFont__5cFontPCcii);
 #ifdef SKIP_ASM
 // Copies the file's glyph table, adding advance to every glyph's, then downloads its texture.
 void cFont::linkFont(const char* data, int advance, int offsetY)
@@ -64,7 +64,7 @@ void cFont::linkFont(const char* data, int advance, int offsetY)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", findChar__C5cFonti);
+INCLUDE_ASM("render/font", findChar__C5cFonti);
 #ifdef SKIP_ASM
 // Codes up to LastLinearCode index Glyphs directly; the rest are sorted and binary searched.
 const tGlyph* cFont::findChar(int code) const
@@ -93,7 +93,7 @@ const tGlyph* cFont::findChar(int code) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", downloadTexture__5cFontPC5SHAPE);
+INCLUDE_ASM("render/font", downloadTexture__5cFontPC5SHAPE);
 #ifdef SKIP_ASM
 // 91.1%, see doc/problematic_functions.md
 // Uploads the font's 4-bit image to a square texture, with a white palette whose alpha ramps from clear to solid.
@@ -138,7 +138,7 @@ void cFont::downloadTexture(const SHAPE* shape)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", text__5cFontfffPCc);
+INCLUDE_ASM("render/font", text__5cFontfffPCc);
 #ifdef SKIP_ASM
 // Draws str at (x, y).
 void cFont::text(float x, float y, float scale, const char* str)
@@ -156,7 +156,7 @@ void cFont::text(float x, float y, float scale, const char* str)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", text__5cFontfffPCUs);
+INCLUDE_ASM("render/font", text__5cFontfffPCUs);
 #ifdef SKIP_ASM
 void cFont::text(float x, float y, float scale, const unsigned short* str)
 {
@@ -173,7 +173,7 @@ void cFont::text(float x, float y, float scale, const unsigned short* str)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", centertext__5cFontfffPCc);
+INCLUDE_ASM("render/font", centertext__5cFontfffPCc);
 #ifdef SKIP_ASM
 void cFont::centertext(float x, float y, float scale, const char* str)
 {
@@ -183,9 +183,9 @@ void cFont::centertext(float x, float y, float scale, const char* str)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", centertext__5cFontfffPCUs);
+INCLUDE_ASM("render/font", centertext__5cFontfffPCUs);
 
-INCLUDE_ASM("_Unknown/tu_0019C910", righttext__5cFontfffPCc);
+INCLUDE_ASM("render/font", righttext__5cFontfffPCc);
 #ifdef SKIP_ASM
 void cFont::righttext(float x, float y, float scale, const char* str)
 {
@@ -195,9 +195,9 @@ void cFont::righttext(float x, float y, float scale, const char* str)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", righttext__5cFontfffPCUs);
+INCLUDE_ASM("render/font", righttext__5cFontfffPCUs);
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D3F0__5cFontfffPCce);
+INCLUDE_ASM("render/font", func_0019D3F0__5cFontfffPCce);
 #ifdef SKIP_ASM
 // Draws the formatted text over a black copy of itself two units down and to the right, one draw layer below.
 void cFont::func_0019D3F0(float scale, float x, float y, const char* format, ...)
@@ -225,13 +225,13 @@ void cFont::func_0019D3F0(float scale, float x, float y, const char* format, ...
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D568__FiPCUsfff);
+INCLUDE_ASM("render/font", func_0019D568__FiPCUsfff);
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D6E0);
+INCLUDE_ASM("render/font", func_0019D6E0);
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D770__FiPCUsfff);
+INCLUDE_ASM("render/font", func_0019D770__FiPCUsfff);
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D800__5cFontfffPCc);
+INCLUDE_ASM("render/font", func_0019D800__5cFontfffPCc);
 #ifdef SKIP_ASM
 void cFont::func_0019D800(float scale, float x, float y, const char* str)
 {
@@ -241,9 +241,9 @@ void cFont::func_0019D800(float scale, float x, float y, const char* str)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D868__5cFontfffPCUs);
+INCLUDE_ASM("render/font", func_0019D868__5cFontfffPCUs);
 
-INCLUDE_ASM("_Unknown/tu_0019C910", textf__5cFontfffPCce);
+INCLUDE_ASM("render/font", textf__5cFontfffPCce);
 #ifdef SKIP_ASM
 void cFont::textf(float scale, float x, float y, const char* format, ...)
 {
@@ -255,9 +255,9 @@ void cFont::textf(float scale, float x, float y, const char* format, ...)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019D960);
+INCLUDE_ASM("render/font", func_0019D960);
 
-INCLUDE_ASM("_Unknown/tu_0019C910", charAdvance__C5cFontc);
+INCLUDE_ASM("render/font", charAdvance__C5cFontc);
 #ifdef SKIP_ASM
 // How far ch moves the position on, 0 when the font doesn't have it.
 int cFont::charAdvance(char ch) const
@@ -267,7 +267,7 @@ int cFont::charAdvance(char ch) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", charAdvance__C5cFontUs);
+INCLUDE_ASM("render/font", charAdvance__C5cFontUs);
 #ifdef SKIP_ASM
 int cFont::charAdvance(unsigned short ch) const
 {
@@ -276,11 +276,11 @@ int cFont::charAdvance(unsigned short ch) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019DA30__FP9tFE3DFontPCcP8t4Vectorf);
+INCLUDE_ASM("render/font", func_0019DA30__FP9tFE3DFontPCcP8t4Vectorf);
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019DC78__FP9tFE3DFontPCUsP8t4Vectorf);
+INCLUDE_ASM("render/font", func_0019DC78__FP9tFE3DFontPCUsP8t4Vectorf);
 
-INCLUDE_ASM("_Unknown/tu_0019C910", __14cUnknown19DEC0);
+INCLUDE_ASM("render/font", __14cUnknown19DEC0);
 #ifdef SKIP_ASM
 cUnknown19DEC0::cUnknown19DEC0()
 {
@@ -288,14 +288,14 @@ cUnknown19DEC0::cUnknown19DEC0()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", _$_14cUnknown19DEC0);
+INCLUDE_ASM("render/font", _$_14cUnknown19DEC0);
 #ifdef SKIP_ASM
 cUnknown19DEC0::~cUnknown19DEC0()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019DEF0__14cUnknown19DEC0iPCcfffii);
+INCLUDE_ASM("render/font", func_0019DEF0__14cUnknown19DEC0iPCcfffii);
 #ifdef SKIP_ASM
 void cUnknown19DEC0::func_0019DEF0(int align, const char* text, float scale, float x, float y, int count, int shadow)
 {
@@ -305,9 +305,9 @@ void cUnknown19DEC0::func_0019DEF0(int align, const char* text, float scale, flo
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019DF90__14cUnknown19DEC0iPCUsfffiii);
+INCLUDE_ASM("render/font", func_0019DF90__14cUnknown19DEC0iPCUsfffiii);
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019E380__14cUnknown19DEC0P5cFont);
+INCLUDE_ASM("render/font", func_0019E380__14cUnknown19DEC0P5cFont);
 #ifdef SKIP_ASM
 void cUnknown19DEC0::func_0019E380(cFont* font)
 {
@@ -315,21 +315,21 @@ void cUnknown19DEC0::func_0019E380(cFont* font)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", __14cUnknown19E388);
+INCLUDE_ASM("render/font", __14cUnknown19E388);
 #ifdef SKIP_ASM
 cUnknown19E388::cUnknown19E388()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", _$_14cUnknown19E388);
+INCLUDE_ASM("render/font", _$_14cUnknown19E388);
 #ifdef SKIP_ASM
 cUnknown19E388::~cUnknown19E388()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019E3B8__14cUnknown19E388iPCcfffiii);
+INCLUDE_ASM("render/font", func_0019E3B8__14cUnknown19E388iPCcfffiii);
 #ifdef SKIP_ASM
 void cUnknown19E388::func_0019E3B8(int align, const char* text, float scale, float x, float y, int count,
                                    int shadow, int cursor)
@@ -340,4 +340,4 @@ void cUnknown19E388::func_0019E3B8(int align, const char* text, float scale, flo
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0019C910", func_0019E460__14cUnknown19E388iPCUsfffiii);
+INCLUDE_ASM("render/font", func_0019E460__14cUnknown19E388iPCUsfffiii);

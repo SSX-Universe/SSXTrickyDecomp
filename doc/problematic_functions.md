@@ -12,9 +12,9 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_00165660__15tAIUnknownTableP16tAIUnknown331EA8P18tAIUnknownRecord14` | `main/gamedata` | 47.0% | Retail loads all three source words before the first store; the direct copy loads and stores one word at a time. | Direct copy with the zero stores in both orders, chained and first. Lead: an inline helper that takes the three values as `int` arguments matches, as do three locals that only load the values first (banned). |
 | `OnGainState__21cLessonPreviewHandlerR10cLessonMan` | `main/lessonman` | 99.6% | Same instructions; `v0` and `v1` are swapped between the rider index and the `D_00331EA8` address. | Index, prefix and lesson number locals, alone and together. Lead: `(D_00331EA8 + man.Unknown510)->Prefix` matches, as does a pointer local to the record (used once, so only steering). |
 | `OnGainState__21cLessonPerformHandlerR10cLessonMan` | `main/lessonman` | 99.6% | As `OnGainState__21cLessonPreviewHandlerR10cLessonMan`. | The indexed form. Lead: as the preview handler. |
-| `update__12cSnowFallMan` | `_Unknown/tu_001C7E90` | 0.0% | Retail uses VU0 multiply and add. | Recovered the four-component update and 1/60 tick as scalar C++. |
-| `func_001C9218__12cSnowFallMan` | `_Unknown/tu_001C7E90` | 70.3% | Retail subtracts the displacement with VU0. | Compared separate component calculations with a local displacement vector. |
-| `func_001C9130__12cSnowFallManf` | `_Unknown/tu_001C7E90` | 63.1% | Retail reloads size for each axis. | Tried explicit indices and argument versus field reads. |
+| `update__12cSnowFallMan` | `visualfx/snowfall` | 0.0% | Retail uses VU0 multiply and add. | Recovered the four-component update and 1/60 tick as scalar C++. |
+| `func_001C9218__12cSnowFallMan` | `visualfx/snowfall` | 70.3% | Retail subtracts the displacement with VU0. | Compared separate component calculations with a local displacement vector. |
+| `func_001C9130__12cSnowFallManf` | `visualfx/snowfall` | 63.1% | Retail reloads size for each axis. | Tried explicit indices and argument versus field reads. |
 | `func_00199258__14cAnimComboNode` | `_Unknown/tu_00198810` | 88.2% | see the diff | - |
 | `signal__14cAnimComboNodeif` | `_Unknown/tu_00198810` | 91.6% | quadword copies; 91.6 with the `vector.h` change below | - |
 | `__14cAnimComboNodeiP14cBxReplayFrame` | `_Unknown/tu_00198810` | 70.7% | the constructor loop of the matrix array | - |
@@ -30,8 +30,8 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_00159E38__16cBoarderSequencei` | `_Unknown/tu_00157DA0` | 71.1% | Float constants and multiplication scheduled differently. | Tried local rate, duration and operand order. |
 | `func_00159D88__16cBoarderSequencei` | `_Unknown/tu_00157DA0` | 90.2% | Float scheduling and remaining frame subtraction. | Used a local speed and explicit integer frame conversion. |
 | `func_00159738__16cAIUnknown3211A8ii` | `_Unknown/tu_00157DA0` | 88.8% | Retail computes the entry offset twice, once for the `Header` test and once for the call. | Early return, nested tests, `Entries + index` for the calls. `(Entries + index)->Header` in the test only gives 88.9%. |
-| `func_0016DAA8__12CamAnimation` | `_Unknown/tu_0016BCB0` | 99.6% | Operand order for the animation list address calculation. | Tried indexed access, pointer addition and a local list pointer. |
-| `func_0016DA10__12CamAnimationibRC8t4Vectorf` | `_Unknown/tu_0016BCB0` | 90.4% | Setup store scheduling and animation index addressing. | Tried different initialization orders. |
+| `func_0016DAA8__12CamAnimation` | `_Unknown/tu_0016D990` | 99.6% | Operand order for the animation list address calculation. | Tried indexed access, pointer addition and a local list pointer. |
+| `func_0016DA10__12CamAnimationibRC8t4Vectorf` | `_Unknown/tu_0016D990` | 90.4% | Setup store scheduling and animation index addressing. | Tried different initialization orders. |
 | `func_00176F38__9cBxCamera` | `_Unknown/tu_00175450` | 87.0% | Retail keeps the address of the roster count in s5 next to the table in s6, and has separate `i + 1` copies on each path. | Indexed and pointer access; a local roster pointer (86.8%, and banned). |
 | `func_00175E50__9cBxCamera` | `_Unknown/tu_00175450` | 86.1% | Conditional return instruction selection. | Tried both guard polarities, a combined expression and a result local. |
 | `func_00155CD0__14cAIUnknown5820f` | `_Unknown/tu_001551C0` | 69.5% | Repeated conversions and multiplier comparison scheduling differ. | Explicit cast at each threshold and event call. |
@@ -288,7 +288,7 @@ callers, which GCC can't generate. User-approved on SSX 3's terms; the rule is i
 | `func_002340B8__FP8cBXAudioP8cBoarder` | `_Unknown/tu_002307F0` | 97.1% | Store order of resetCurrent (sound/sndplayopts.h, not mine). | see Requests |
 | `func_00234308__FP8cBXAudioP8cBoarder` | `_Unknown/tu_002307F0` | 96.4% | The same. | see Requests |
 | `func_002347C8__8cBXAudioP8cBoarderT1` | `_Unknown/tu_002307F0` | 99.1% | s4/s5 swapped. | Dot inline or written out |
-| `downloadTexture__5cFontPC5SHAPE` | `_Unknown/tu_0019C910` | 91.1% | the sign test on the DMA flags; 99.8 with the `realmem.h` change below | locals for width/height/flags, flag conditions reversed, one or two increments per statement |
+| `downloadTexture__5cFontPC5SHAPE` | `render/font` | 91.1% | the sign test on the DMA flags; 99.8 with the `realmem.h` change below | locals for width/height/flags, flag conditions reversed, one or two increments per statement |
 | `func_0019AA18__15cAnimObjectNode` | `_Unknown/tu_00198810` | 62.6% | needs `t4Vector(const t3Vector&, float)` | - |
 | `getPathPos__C5cPathfPb` | `path/pathsys` | 5.8% | retail uses VU0 vector operators; the body is plain float code with the same results | - |
 | `func_001A1E50__11cHUDOverlayfi` | `ui/hudoverlay` | 96.8% | retail has `bnel`, ours `bne`, so `i++` lands in a different delay slot | 8 loop and condition forms |

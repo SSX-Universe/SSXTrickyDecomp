@@ -213,6 +213,7 @@ segments:
       - [0x69720, cpp, _Unknown/tu_00168720]
       - { type: asm, start: 0x6c960, name: bx/text_0016B960 }
       - [0x6ccb0, cpp, _Unknown/tu_0016BCB0]
+      - [0x6e990, cpp, _Unknown/tu_0016D990]
       - { type: asm, start: 0x6ecc0, name: bx/text_0016DCC0 }
       - [0x6ef00, cpp, _Unknown/tu_0016DF00]
       - { type: asm, start: 0x6ef40, name: bx/text_0016DF40 }
@@ -297,7 +298,7 @@ segments:
       - [0x99810, cpp, _Unknown/tu_00198810]
       - [0x9c090, cpp, _Unknown/tu_0019B090]
       - { type: asm, start: 0x9c0d0, name: bx/text_0019B0D0 }
-      - [0x9d910, cpp, _Unknown/tu_0019C910]
+      - [0x9d910, cpp, render/font]
       - { type: asm, start: 0x9f6a0, name: bx/text_0019E6A0 }
       - [0x9f888, cpp, ui/hudoverlay]  # descriptive
       - { type: asm, start: 0xa7b38, name: bx/text_001A6B38 }
@@ -312,6 +313,7 @@ segments:
       - [0xc8810, cpp, object/objnodes]  # descriptive
       - { type: asm, start: 0xc8e08, name: bx/text_001C7E08 }
       - [0xc8e90, cpp, _Unknown/tu_001C7E90]
+      - [0xc9db8, cpp, visualfx/snowfall]
       - { type: asm, start: 0xcaaf0, name: bx/text_001C9AF0 }
       - [0xcab60, cpp, render/fogman]  # descriptive
       - { type: asm, start: 0xcbd28, name: bx/text_001CAD28 }
@@ -407,7 +409,9 @@ segments:
       - { type: asm, start: 0x13a1d0, name: bx/text_002391D0 }
       - [0x13c520, cpp, _Unknown/tu_0023B520]
       - { type: asm, start: 0x13e088, name: bx/text_0023D088 }
-      - [0x13e160, cpp, _Unknown/tu_0023D160]
+      - [0x13e160, cpp, bx/blockman]
+      - [0x13e498, cpp, bx/bxutil]
+      - [0x13e628, cpp, util/bxmemcard]
       - { type: asm, start: 0x13e738, name: bx/text_0023D738 }
       - [0x13e940, cpp, util/bxps2memcard]
       - { type: asm, start: 0x1410a8, name: bx/text_002400A8 }

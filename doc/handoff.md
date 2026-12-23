@@ -139,7 +139,7 @@ This is the easiest work, mostly EA library code: SPCH speech, SND sound, shape,
 
 Some SSX 3 files are `.c` (the SPCH and some SND files). Tricky keeps them as `.cpp`, so declare their C functions `extern "C"` in the `include/` header, as the rules above allow.
 
-### List 2: small not-started functions in named files (459)
+### List 2: small not-started functions in named files (461)
 
 These are 0x30 bytes (12 instructions) or less: getters, setters, wrappers, empty virtual functions and destructors, small inline copies.
 - Look up the class in the unit's header.
