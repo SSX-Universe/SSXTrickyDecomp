@@ -1276,7 +1276,6 @@ void cFE3DWSingleLineText::unknownSlot12()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__20cFE3DWSingleLineTextP8t4Vector);
 #ifdef SKIP_ASM
-// 85.9%, see doc/problematic_functions.md
 void cFE3DWSingleLineText::unknownSlot37(t4Vector* out)
 {
     *out = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
@@ -1619,7 +1618,6 @@ void cFE3DScrollingText::unknownSlot38(const t4Vector& value)
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 99.1%, see doc/problematic_functions.md
 // Draws the lines, fading the first and the last with the scroll position.
 void cFE3DScrollingText::unknownSlot11()
 {
@@ -1689,7 +1687,6 @@ void cFE3DScrollingText::unknownSlot11()
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot12__18cFE3DScrollingText);
 #ifdef SKIP_ASM
-// 94.8%, see doc/problematic_functions.md
 void cFE3DScrollingText::unknownSlot12()
 {
     if (Unknown14) {
