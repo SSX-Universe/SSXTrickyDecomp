@@ -175,13 +175,11 @@ float tAnimTrack::func_00158030(const unsigned char* data, float time)
     switch (type) {
     case 0:
         value = fetchFloat24(data);
-        data += 3;
         break;
     case 1: {
         float a = fetchFloat24(data);
         data += 3;
         float b = fetchFloat24(data);
-        data += 3;
         value = time * a + b;
         break;
     }
@@ -191,7 +189,6 @@ float tAnimTrack::func_00158030(const unsigned char* data, float time)
         float b = fetchFloat24(data);
         data += 3;
         float c = fetchFloat24(data);
-        data += 3;
         value = time * (time * a + b) + c;
         break;
     }
@@ -203,7 +200,6 @@ float tAnimTrack::func_00158030(const unsigned char* data, float time)
         float c = fetchFloat24(data);
         data += 3;
         float d = fetchFloat24(data);
-        data += 3;
         value = time * (time * (time * a + b) + c) + d;
         break;
     }
