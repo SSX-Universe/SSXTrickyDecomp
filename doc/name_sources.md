@@ -363,6 +363,7 @@ it, and the data is one run. So the two are joined, and only the file whose boun
 | `tu_001D8BC8`: 0x1D8BC8-0x1D8E30 to `_Unknown/tu_001D50B0`, the rest renamed | `render/particleman` (descriptive) | the `tNodeEffect` tail ends in the file's inline helper and `operator delete` copy 0x1D8DF0, before `cParticleMan` (RTTI) starts |
 | `path/pathsys` (renamed) | `path/basepath` | `cPath::initPath`, `populateNode`, `populateEvent`, `intersectPath` of SSX 3 `path/basepath.cpp`; its own static initialiser ends it |
 | `tu_00197DA0`, `tu_001983D0` | `path/pathsys` | `cPathSys` load, purge, near-path and reader functions in the order of SSX 3 `path/pathsys.cpp`; one static initialiser and one `operator delete` copy, at the end |
+| `tu_00235FC8`, `tu_00236530`, `tu_00236758` | `intersect/riderspheretree` | `cBoarderSphereTree`'s methods are SSX 3 `cRiderSphereTree`'s in `intersect/riderspheretree.cpp`; no static initialiser or `operator delete` copy between them |
 
 ## `object/railmannode` class mapping
 

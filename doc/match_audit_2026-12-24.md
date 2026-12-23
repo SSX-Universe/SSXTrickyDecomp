@@ -60,7 +60,7 @@ Problems it found across src/:
   - `tu_00157DA0.cpp:1094` `int next = frames + 1;`.
 - **The named-value marker is undercounted.** Of 288 locals assigned once and used on the next line, 10 carry the
   "match needs it" comment. Most read as natural code.
-- **Helpers kept because folding them costs the match**, for example tu_00235FC8's `bonePosition`.
+- **Helpers kept because folding them costs the match**, for example intersect/riderspheretree's `bonePosition`.
 - **The g++ named-return-value extension** in basepath.cpp:184 and tu_00250428.cpp:22.
 - **The match rules.** Trailing padding accepts any number of nops, not one. The data checks (check_data,
   check_addresses) are a merge gate but not part of the Matching status.
