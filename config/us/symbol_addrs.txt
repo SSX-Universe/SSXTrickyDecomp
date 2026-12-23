@@ -1423,6 +1423,7 @@ _17cMCOverlayManager$mSaveInProgress = 0x0033EFBC; // size:0x4
 modes = 0x0033F018; // size:0x94
 gWorldTriggerManager = 0x0034370C;
 BXrandom = 0x00345E58; // size:0x18
+_8t3Matrix$Identity = 0x00346410; // size:0x24
 _8t4Matrix$Identity = 0x00346440; // size:0x40
 sndmix = 0x00358CB8; // size:0x1D0
 
