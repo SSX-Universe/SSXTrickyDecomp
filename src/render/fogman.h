@@ -62,7 +62,7 @@ public:
     void func_001C9CD0(); // deletes the volumes
 
     /* 0x0C */ int NumVolumes;
-    /* 0x10 */ cFogVolume* Volumes[64]; // one for each volume
+    /* 0x10 */ cPS2FogVolume* Volumes[64]; // one for each volume (the PS2 class: func_001C9BA8 stores and calls it as such)
 };
 
 #endif /* RENDER_FOGMAN_H */
