@@ -12,20 +12,17 @@ void cAnimFrame::update(float time)
 {
     cAnimChannel** channel = reinterpret_cast<cAnimChannel**>(AnimRecord->m_pChannels);
     unsigned int bit = 1;
-    cAnimSegment* segment;
-    int* seg = Seg;
     float* val = Vals;
-    cAnimChannel* current = *channel++;
-    int* curSeg = seg++;
+    int* seg = Seg;
     for (int i = 0; i < 16; i++, bit <<= 1, val++) {
         if (AnimRecord->m_ChannelMask & bit) {
-            segment = current->getSegment(*curSeg);
+            cAnimChannel* current = *channel++;
+            cAnimSegment* segment = current->getSegment(*seg);
             if (!segment->checkTime(time)) {
-                segment = current->nextSegment(*curSeg, time);
+                segment = current->nextSegment(*seg, time);
             }
             *val = segment->getValue(time);
-            current = *channel++;
-            curSeg = seg++;
+            seg++;
         }
     }
 }
@@ -155,11 +152,6 @@ cCamAnimFrame::~cCamAnimFrame()
 #endif
 
 INCLUDE_ASM("object/keyframeanim", __13cCamAnimFrame);
-#ifdef SKIP_ASM
-cCamAnimFrame::cCamAnimFrame()
-{
-}
-#endif
 
 INCLUDE_ASM("object/keyframeanim", __tf13cCamAnimFrame);
 

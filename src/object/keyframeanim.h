@@ -83,7 +83,7 @@ public:
 // A keyframed camera animation.
 class cCamAnimFrame : public cAnimFrame {
 public:
-    cCamAnimFrame();
+    cCamAnimFrame() {} // inlined in the camera nodes, as in SSX 3
     cCamAnimFrame(const tAnimRecord* record, float time);
     virtual ~cCamAnimFrame();
     virtual void update(float time);
