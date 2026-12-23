@@ -8,6 +8,7 @@
 #include "ui/overlayman.h"
 #include "main/gamedata.h"
 #include "realmem.h"
+#include "render/font.h"
 #include "render/ps2graphicsman.h"
 #include "input/padcache.h"
 #endif
@@ -19,10 +20,10 @@ void cStartScreen::unknownSlot1()
     D_00337C58->Unknown724->func_001E1088(0);
     cUnknown19C788* font = &Picture;
     font->func_0019C858("data/fonts/menu.sfn", 0);
-    reinterpret_cast<float*>(font)[6] = 1.8f;
-    reinterpret_cast<float*>(font)[7] = 1.4f;
+    reinterpret_cast<cFont*>(font)->ScaleX = 1.8f;
+    reinterpret_cast<cFont*>(font)->ScaleY = 1.4f;
     func_001F1580(D_00337C58->Unknown728);
-    func_001F9970(D_00337C58->Unknown728, 0x2C9, 0);
+    D_00337C58->Unknown728->func_001F9970(0x2C9, 0);
     Unknown3CA8 = 0.01667f;
     Unknown3CAC = 1.0f;
     Unknown3CB0 = 0;
@@ -246,7 +247,7 @@ float cStartScreen::func_00183AE8(float x, float y, int button, const unsigned s
     }
     func_0014EED0(func_001F9E50(D_00337C58->Unknown728, icon), x, y, 0, 1.0f, 1.0f);
     D_00337FE8.func_00181A48(tRGB(1.0f, 1.0f, 1.0f));
-    func_0019D0C0(reinterpret_cast<tFE3DFont*>(&Picture), text, x + 35.0f, y, 1.0f);
+    reinterpret_cast<cFont*>(&Picture)->text(x + 35.0f, y, 1.0f, text);
     return func_0019DC78(reinterpret_cast<tFE3DFont*>(&Picture), text, 0, 1.0f) + 60.0f;
 }
 #endif

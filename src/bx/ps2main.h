@@ -3,7 +3,6 @@
 
 #include "bx/appman.h"
 
-// The PS2 execution manager. It runs a timer thread, signalled from an interrupt handler on every vblank.  Size 0x4030.
 // Mark the space before the heap and below the stack, and report how much of it was used.
 void func_00182680(unsigned int* preHeapEnd, unsigned int* preHeapStart, unsigned int* stackBase);
 void func_00182728();
@@ -15,6 +14,7 @@ cExecutionMan* bxInitExecution();
 // The interrupt handler that calls its argument with the FPU registers saved (still asm).
 int callWithFpuSaved(int cause, void* arg, void* addr);
 
+// The PS2 execution manager. It runs a timer thread, signalled from an interrupt handler on every vblank.  Size 0x4030.
 class cPS2ExecutionMan : public cExecutionMan {
 public:
     virtual ~cPS2ExecutionMan();

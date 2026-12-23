@@ -46,7 +46,7 @@ int cCourseResolveUnknown::func_00185C28(const char* name)
     if (!func_002C7E38(path)) {
         return -1;
     }
-    void* file = func_002C8A70(path, 0);
+    void* file = FILE_loadpack(path, 0);
     int status = resolve->ResolveGrouplessData_(static_cast<tResolveFile*>(file));
     if (!status) {
         func_00185DD0(resolve, shapes);

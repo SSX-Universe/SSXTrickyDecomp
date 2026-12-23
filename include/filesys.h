@@ -23,8 +23,6 @@ int FILE_exists(const char* path);
 // Loads a whole file into memory and returns the block (REAL's loadfileadr; 0x002C8018, the second argument is the
 // allocation flags).
 void* REAL__loadfileadr_(const char* path, int flags);
-// Loads a packed file into memory and returns the block (unnamed; 0x002C8A70).
-void* func_002C8A70(const char* path, int flags);
 // Reads the header of a sound file ("big file") into memory allocated with flags (unnamed; 0x002C8668).
 void* FILE_loadbigheader(const char* path, int flags);
 // Finds an entry of a big file by name or, with a null name, by index; stores its offset (unnamed; 0x002CC010).

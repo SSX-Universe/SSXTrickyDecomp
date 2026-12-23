@@ -182,6 +182,5 @@ inline cAppMan* cAppMan::getAppMan() { return D_00337C58; }
 // negative index gives a fixed default record.
 void* func_001F9E50(void* base, int index);
 void func_001F1580(void* base);
-void func_001F9970(void* base, int index, int arg);
 
 #endif /* BX_APPMAN_H */

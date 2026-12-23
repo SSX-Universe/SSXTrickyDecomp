@@ -347,7 +347,7 @@ void cReplay::func_00190878(int arg)
         if (Unknown391C) {
             func_00174C30();
         }
-        D_00337C58->Unknown730->Unknown20->func_001147F8();
+        D_00337C58->Unknown730->PostAI->func_001147F8();
         return;
     }
     if (!(Unknown34 < Unknown30)) {
@@ -394,7 +394,7 @@ void cReplay::func_00190878(int arg)
         func_00190C28();
     }
     if (Unknown34 % 60 == 0) {
-        D_00337C58->Unknown730->Unknown20->func_001147F8();
+        D_00337C58->Unknown730->PostAI->func_001147F8();
     } else if (Unknown34 % 10 == 0) {
         D_00337C58->Unknown730->Unknown30->func_0014FE18();
         D_00337C58->Unknown730->Unknown30->func_00150428();
@@ -1040,14 +1040,14 @@ void cReplay::func_00191BE0()
             restoreFrame(Unknown1C);
         }
         if (EndReplay) {
-            D_00337C58->Unknown730->Unknown20->func_001147F8();
+            D_00337C58->Unknown730->PostAI->func_001147F8();
             State = 13;
         } else {
             if (Unknown1C) {
                 func_0018EFA0(Unknown1C);
                 Unknown1C = 0;
             }
-            D_00337C58->Unknown730->Unknown20->func_001147F8();
+            D_00337C58->Unknown730->PostAI->func_001147F8();
             State = 0;
         }
     }
