@@ -119,8 +119,8 @@ public:
     int func_002ACBF0() { return Unknown74; }
     void func_002ACC00(int value) { Unknown70 = value; }
     int func_002ACC08() { return Unknown70; }
-    void func_002ACC10(tVec4F* out);
-    tVec4F* func_002ACC38();
+    void func_002ACC10(tVec4F* out) { *out = Unknown60; }
+    tVec4F* func_002ACC38() { return &Unknown60; }
     void func_002ACCB0(int value) { Unknown28 = value; }
     int func_002ACCB8() { return Unknown28; }
     void func_002ACCC0(int value) { Unknown24 = value; }
@@ -132,18 +132,18 @@ public:
     int func_002ACD00() { return Unknown14; }
     int func_002ACD08() { return Unknown10; }
     t3Vector& func_002ACA88(const t3Vector& value);
-    void func_002ACAA8(float x, float y, float z);
-    void func_002ACAD0(t3Vector* out);
-    t3Vector* func_002ACAF0();
-    void func_002ACBA0(t4Vector* out);
-    t4Vector* func_002ACBB0();
+    void func_002ACAA8(float x, float y, float z) { func_002ACA88(t3Vector(x, y, z)); }
+    void func_002ACAD0(t3Vector* out) { *out = Unknown90; }
+    t3Vector* func_002ACAF0() { return &Unknown90; }
+    void func_002ACBA0(t4Vector* out) { *out = Unknown80; }
+    t4Vector* func_002ACBB0() { return &Unknown80; }
     void func_002AC348(int index, const t4Vector& value);
     // Sets up a tween of the given kind to a target: Unknown20 = kind, Unknown28 = duration, Unknown2C = loop flag,
     // and resets Unknown18/24/30 (the update slot counts Unknown24 up to Unknown28). Callers pass a 0 or 1 loop flag.
     void func_002AC3B0(int kind, const t4Vector& target, int duration, int loop);
-    void func_002ACC40(float x, float y, float z, float w);
-    void func_002ACB20(const t4Vector& value);
-    void func_002ACB70(float x, float y, float z, float w);
+    void func_002ACC40(float x, float y, float z, float w) { unknownSlot9(tVec4F(x, y, z, w)); }
+    void func_002ACB20(const t4Vector& value); // moves the thing so that its position becomes value
+    void func_002ACB70(float x, float y, float z, float w) { func_002ACB20(t4Vector(x, y, z, w)); }
 
     /* 0x10 */ int Unknown10;
     /* 0x14 */ int Unknown14;

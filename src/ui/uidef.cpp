@@ -584,56 +584,28 @@ t3Vector& cFE3DThing::func_002ACA88(const t3Vector& value)
 #endif
 
 INCLUDE_ASM("ui/uidef", func_002ACAA8__10cFE3DThingfff);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACAA8(float x, float y, float z)
-{
-    func_002ACA88(t3Vector(x, y, z));
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACAD0__10cFE3DThingP8t3Vector);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACAD0(t3Vector* out)
-{
-    *out = Unknown90;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACAF0__10cFE3DThing);
-#ifdef SKIP_ASM
-t3Vector* cFE3DThing::func_002ACAF0()
-{
-    return &Unknown90;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot13__10cFE3DThingRC8t4Vector);
 
 INCLUDE_ASM("ui/uidef", func_002ACB20__10cFE3DThingRC8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DThing::func_002ACB20(const t4Vector& value)
+{
+    t4Vector offset(value - Unknown80);
+    offset.Vector.W = 1.0f;
+    unknownSlot13(offset);
+}
+#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACB70__10cFE3DThingffff);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACB70(float x, float y, float z, float w)
-{
-    func_002ACB20(t4Vector(x, y, z, w));
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACBA0__10cFE3DThingP8t4Vector);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACBA0(t4Vector* out)
-{
-    *out = Unknown80;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACBB0__10cFE3DThing);
-#ifdef SKIP_ASM
-t4Vector* cFE3DThing::func_002ACBB0()
-{
-    return &Unknown80;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot12__10cFE3DThing);
 #ifdef SKIP_ASM
@@ -660,28 +632,10 @@ INCLUDE_ASM("ui/uidef", func_002ACC00__10cFE3DThingi);
 INCLUDE_ASM("ui/uidef", func_002ACC08__10cFE3DThing);
 
 INCLUDE_ASM("ui/uidef", func_002ACC10__10cFE3DThingP6tVec4F);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACC10(tVec4F* out)
-{
-    *out = Unknown60;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACC38__10cFE3DThing);
-#ifdef SKIP_ASM
-tVec4F* cFE3DThing::func_002ACC38()
-{
-    return &Unknown60;
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", func_002ACC40__10cFE3DThingffff);
-#ifdef SKIP_ASM
-void cFE3DThing::func_002ACC40(float x, float y, float z, float w)
-{
-    unknownSlot9(tVec4F(x, y, z, w));
-}
-#endif
 
 INCLUDE_ASM("ui/uidef", unknownSlot9__10cFE3DThingRC6tVec4F);
 #ifdef SKIP_ASM
