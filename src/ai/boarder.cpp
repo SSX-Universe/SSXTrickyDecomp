@@ -219,7 +219,7 @@ void cBoarder::func_00116AB8()
     for (int i = 0; i < 50; i++) {
         Unknown4AE0[i] = t4Matrix::Identity;
     }
-    Unknown470.func_00236128(Unknown79C.Unknown3CF8 ? Unknown79C.Unknown3CF8->Unknown4 : 0);
+    Unknown470.func_00236128(Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0);
     Unknown470.func_00236050(Unknown464->Unknown60);
     Unknown430.clear();
     Unknown424 = MS_None;

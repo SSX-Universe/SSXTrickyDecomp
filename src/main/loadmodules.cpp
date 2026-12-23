@@ -1468,7 +1468,7 @@ void c2PTrackLoad::unknownSlot8()
     default:
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.text(30.0f, 30.0f, Texts[0], 1.2f);
-        textExtent(reinterpret_cast<cFont*>(&Font1), Texts[0], 0, 1.2f);
+        Font1.textExtent(Texts[0], 0, 1.2f);
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         func_00249250(320.0f, 197.0f, 600.0f, 2.0f);
         Font1.centertext(320.0f, 205.0f, Texts[2], 0.7f);
@@ -2102,7 +2102,7 @@ void cFELoadFromQuit::unknownSlot8()
         D_00337FE8.func_0014EEE8(tARGB(1.0f, 0.953f, 0.729f, 0.106f));
         Font1.func_0019D568(1.2f, 30.0f, 27.0f, Texts[0]);
         float x = 320.0f;
-        float left = 620.0f - textExtent(&Font0, func_002C5160(getTexts(), Unknown1B4C * 2 + 0xCFF), 0, 1.2f);
+        float left = 620.0f - Font0.textExtent(func_002C5160(getTexts(), Unknown1B4C * 2 + 0xCFF), 0, 1.2f);
         if (left < 320.0f) {
             x = left;
         }

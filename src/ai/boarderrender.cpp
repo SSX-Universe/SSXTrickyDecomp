@@ -344,7 +344,7 @@ void cAIUnknown3E0Part8020::func_00132648(cBoarder* boarder)
         leftBack = boarder->Unknown5760.Rows[2];
         rightBack = boarder->Unknown5760.Rows[3];
     } else {
-        const t4Matrix* bones = boarder->Unknown79C.Unknown3CF8 ? boarder->Unknown79C.Unknown3CF8->Unknown4 : 0;
+        const t4Matrix* bones = boarder->Unknown79C.Unknown3CF8[0] ? boarder->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
         rightFront = getRow(bones[12], 3);
         leftFront = getRow(bones[8], 3);
         leftBack = boarder->Unknown5760.Rows[0];
@@ -620,7 +620,7 @@ INCLUDE_ASM("ai/boarderrender", func_00133940__13cAIUnknown3E4P8cBoarder);
 // Puts the indicator above the rider's head and pulses its two middle rows.
 void cAIUnknown3E4::func_00133940(cBoarder* boarder)
 {
-    t4Matrix* bones = boarder->Unknown79C.Unknown3CF8 ? boarder->Unknown79C.Unknown3CF8->Unknown4 : 0;
+    t4Matrix* bones = boarder->Unknown79C.Unknown3CF8[0] ? boarder->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
     Unknown010 = getRow(bones[4], 3) + t4Vector(0.0f, 0.0f, -Unknown244, 0.0f);
     Unknown000 = Unknown010 + t4Vector(0.0f, 0.0f, -Unknown248, 0.0f);
     float top = 0.0f;
@@ -809,7 +809,7 @@ void cAIUnknown3E8::func_001343D0(cBoarder* boarder)
             Unknown050[i].Unknown5C = 1;
         }
         Unknown050[i].Unknown58 = boarder->Slots[players[i]].Unknown13;
-        t4Matrix* bones = boarder->Unknown79C.Unknown3CF8 ? boarder->Unknown79C.Unknown3CF8->Unknown4 : 0;
+        t4Matrix* bones = boarder->Unknown79C.Unknown3CF8[0] ? boarder->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
         Unknown050[i].Position = getRow(bones[4], 3) + getRow(boarder->Unknown4AA0, 2) * 95.90865f;
     }
 }
@@ -1201,7 +1201,7 @@ void cBoarderHandler::func_001364D0()
         if (!Unknown004) {
             Unknown004 = 1;
             cBoarder* rider = this;
-            t4Matrix* bones = rider->Unknown79C.Unknown3CF8 ? rider->Unknown79C.Unknown3CF8->Unknown4 : 0;
+            t4Matrix* bones = rider->Unknown79C.Unknown3CF8[0] ? rider->Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
             t3Vector middle;
             t3Vector light;
             {
@@ -1256,7 +1256,7 @@ static inline void extend(t4Vector& tip, const t4Matrix& a, const t4Matrix& b)
 // 88.9%, see doc/problematic_functions.md
 void cBoarderRender::func_00136C48(tBoarderRenderMatrix* out)
 {
-    t4Matrix* bones = Unknown79C.Unknown3CF8 ? Unknown79C.Unknown3CF8->Unknown4 : 0;
+    t4Matrix* bones = Unknown79C.Unknown3CF8[0] ? Unknown79C.Unknown3CF8[0]->Unknown04 : 0;
     extend(out->Row0, bones[8], bones[7]);
     out->Row1 = getRow(bones[6], 3);
     extend(out->Row2, bones[12], bones[11]);

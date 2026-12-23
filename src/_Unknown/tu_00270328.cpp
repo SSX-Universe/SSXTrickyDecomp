@@ -20,7 +20,7 @@ static inline void updateScene()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00270328", func_002702E0);
+INCLUDE_ASM("_Unknown/tu_00270328", __10cFE3DSoundi);
 
 INCLUDE_ASM("_Unknown/tu_00270328", _$_10cFE3DSound);
 #ifdef SKIP_ASM

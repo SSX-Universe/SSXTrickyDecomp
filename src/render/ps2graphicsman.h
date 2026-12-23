@@ -24,9 +24,7 @@ struct tCharModel;
 class cAIUnknown79C;
 struct tSnowBoxData;
 struct tARGB;
-struct tCharModel;
 struct tMdfBlendedMatrix;
-class cAIUnknown79C;
 class cUnknown205018;
 struct tInstanceRecord;
 struct tModelRecord;
@@ -409,7 +407,7 @@ public:
     virtual void func_001E8FD8(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
                                int index) = 0;
     virtual void func_001DF478(const tCharModel* model, const t4Matrix* matrices) = 0;
-    virtual void func_001EA2E8() {}
+    virtual void func_001EA2E8(cUnknown205018* part, float* weights) {}
     virtual void func_001DFE30(int unknown, int unknown2, const unsigned long* matrix, const unsigned long* vector,
                                const unsigned long* vector2) = 0;
     virtual void func_001DFF88(int flag, int unknown, const cAIUnknown79C* model, const tARGB& colour) = 0;

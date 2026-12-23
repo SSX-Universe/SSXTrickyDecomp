@@ -440,7 +440,7 @@ void cFE3D::func_00182068()
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 #ifdef SKIP_ASM
 // 98.7%, see doc/problematic_functions.md
-void cFE3D::unknownSlot1()
+void cFE3D::Init()
 {
     int flags = D_003BB978;
     D_003BB978 = 0x10;
@@ -620,7 +620,7 @@ int cFE3D::unknownSlot6()
         int saved = graphics->func_001E9FF8();
         graphics->func_001E93E8(0, 0);
         graphics->func_001E9478(1, 2, 0.08f);
-        if (D_00346488.Table != 0) {
+        if (D_00346488.Resolver.Table != 0) {
             tLightMats mats;
             func_001CE278(&mats);
             graphics->SetLightMats(mats);

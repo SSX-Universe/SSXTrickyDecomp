@@ -1303,7 +1303,7 @@ void cPS2GraphicsMan::func_001DF478(const tCharModel* model, const t4Matrix* mat
     func_001DF120(model->Parts->Scale);
     ComputeNetMatrix();
     for (i = 0; i < numParts; i++) {
-        const tCharModelPart* part = &model->Parts[i];
+        const cUnknown205018* part = &model->Parts[i];
         int firstBlock = 0;
         material = part->Materials;
         float scale = part->Scale * 2560.0f;
@@ -1360,7 +1360,7 @@ void cPS2GraphicsMan::func_001DF478(const tCharModel* model, const t4Matrix* mat
                 AddDMAToWorld(start, end, false);
             }
             if (material->Flags & 0x100) {
-                const float* weights = part->Morph->Weights;
+                const float* weights = part->Unknown00->Unknown210;
                 start = VifPtr;
                 for (int j = 0; j < material->NumTracks; j++) {
                     morphBlock = part->MatrixBlocks[firstBlock + j];
@@ -1369,7 +1369,7 @@ void cPS2GraphicsMan::func_001DF478(const tCharModel* model, const t4Matrix* mat
                         blendMatrices[k] = reinterpret_cast<const unsigned long*>(&BlendedMats[id]);
                     }
                     func_001DF2D8(morphBlock.Count, blendMatrices);
-                    if (part->Morph->Unknown288) {
+                    if (part->Unknown00->Unknown288) {
                         int numKeys = material->Tracks[j].NumKeys;
                         bool even = !(numKeys & 1);
                         if (!even) {
@@ -1490,10 +1490,10 @@ void cPS2GraphicsMan::func_001DFF88(int flag, int unknown, const cAIUnknown79C* 
     const tCharModel* charModel = model->Unknown3F18;
     const t4Matrix* bones = model->Unknown3D80;
     for (int i = 0; i < charModel->NumParts; i++) {
-        const tCharModelPart* part = &charModel->Parts[i];
+        const cUnknown205018* part = &charModel->Parts[i];
         partOffsets[part->Header->mPartId] = numBones;
         for (int j = 0; j < part->Header->mNumBones; j++) {
-            D_00341FC0[numBones + j] = part->BoneMatrices[j] * bones[numBones + j];
+            D_00341FC0[numBones + j] = part->Unknown08[j] * bones[numBones + j];
         }
         numBones += part->Header->mNumBones;
     }
@@ -1501,7 +1501,7 @@ void cPS2GraphicsMan::func_001DFF88(int flag, int unknown, const cAIUnknown79C* 
     GenerateBlendedMatrices(D_00341FC0, partOffsets, shadow->BlendedMatrices, shadow->NumBlendedMatrices, 0);
     int numParts = shadow->NumParts;
     for (int i = 0; i < numParts; i++) {
-        const tCharModelPart* part = &shadow->Parts[i];
+        const cUnknown205018* part = &shadow->Parts[i];
         if (part->Header->mPartId == 1 && !flag) {
             continue;
         }
@@ -4500,7 +4500,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E9FF0__12cGraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001EA2E0__12cGraphicsMan);
 
-INCLUDE_ASM("render/ps2graphicsman", func_001EA2E8__12cGraphicsMan);
+INCLUDE_ASM("render/ps2graphicsman", func_001EA2E8__12cGraphicsManP14cUnknown205018Pf);
 
 INCLUDE_ASM("render/ps2graphicsman", SetShinyBoarder__12cGraphicsManb);
 

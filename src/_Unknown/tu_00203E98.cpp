@@ -545,14 +545,14 @@ tUnknown204638* func_00204E00(tUnknown204638* packet, float scale)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00204F28__22tUnknown205080Materialiif);
+INCLUDE_ASM("_Unknown/tu_00203E98", func_00204F28__12tMdfMaterialiif);
 #ifdef SKIP_ASM
-void tUnknown205080Material::func_00204F28(int unused, int count, float scale)
+void tMdfMaterial::func_00204F28(int unused, int count, float scale)
 {
     if (Flags & 0x100) {
-        for (int i = 0; i < NumParts; i++) {
-            for (int j = 0; j < Parts[i].NumPackets; j++) {
-                func_002049B0(reinterpret_cast<tUnknown204638*>(Parts[i].Packets[j].Unknown0), scale, count);
+        for (int i = 0; i < NumTracks; i++) {
+            for (int j = 0; j < Tracks[i].NumKeys; j++) {
+                func_002049B0(reinterpret_cast<tUnknown204638*>(Tracks[i].Keys[j].Packet), scale, count);
             }
         }
     }
@@ -577,17 +577,17 @@ void cUnknown205018::func_00205068()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_00203E98", func_00205080__14cUnknown205018PC20tUnknown205080HeaderPCv);
+INCLUDE_ASM("_Unknown/tu_00203E98", func_00205080__14cUnknown205018PC15tMdfModelHeaderPCv);
 #ifdef SKIP_ASM
-void cUnknown205018::func_00205080(const tUnknown205080Header* header, const void* data)
+void cUnknown205018::func_00205080(const tMdfModelHeader* header, const void* data)
 {
-    if (header->Unknown4A == 1) {
-        Header = reinterpret_cast<tUnknown205080Header*>(Unknown44->func_00203F60(sizeof(tUnknown205080Header)));
+    if (header->mPartId == 1) {
+        Header = reinterpret_cast<tMdfModelHeader*>(Unknown44->func_00203F60(sizeof(tMdfModelHeader)));
         *Header = *header;
         Data = Unknown44->func_00203F60(header->DataSize);
         memcpy(Data, data, header->DataSize);
     } else {
-        Header = reinterpret_cast<tUnknown205080Header*>(Unknown40->func_00203F60(sizeof(tUnknown205080Header)));
+        Header = reinterpret_cast<tMdfModelHeader*>(Unknown40->func_00203F60(sizeof(tMdfModelHeader)));
         *Header = *header;
         Data = Unknown40->func_00203F60(header->DataSize);
         memcpy(Data, data, header->DataSize);
@@ -596,26 +596,26 @@ void cUnknown205018::func_00205080(const tUnknown205080Header* header, const voi
     char* base = Data;
     Unknown18 = reinterpret_cast<tAnimJoint*>(base + header->Unknown18);
     Names = reinterpret_cast<tUnknown205080Names*>(base);
-    Unknown30 = reinterpret_cast<tUnknown205080Unknown30*>(base + header->Unknown2C);
+    MatrixBlocks = reinterpret_cast<tMpfMatrixBlock*>(base + header->Unknown2C);
     for (int i = 0; i < header->Unknown3E; i++) {
-        Unknown30[i].Unknown4 = base + reinterpret_cast<int>(Unknown30[i].Unknown4);
+        MatrixBlocks[i].Ids = reinterpret_cast<int*>(base + reinterpret_cast<int>(MatrixBlocks[i].Ids));
     }
-    Unknown2C = reinterpret_cast<tMdfBlendedMatrix*>(base + header->Unknown30);
+    BlendedMatrices = reinterpret_cast<tMdfBlendedMatrix*>(base + header->Unknown30);
     for (int i = 0; i < header->Unknown3C; i++) {
-        Unknown2C[i].m_matrixList =
-            reinterpret_cast<tMdfBlendedMatrixComponent*>(base + reinterpret_cast<int>(Unknown2C[i].m_matrixList));
+        BlendedMatrices[i].m_matrixList =
+            reinterpret_cast<tMdfBlendedMatrixComponent*>(base + reinterpret_cast<int>(BlendedMatrices[i].m_matrixList));
     }
     Unknown1C = reinterpret_cast<tUnknown205080Unknown1C*>(base + header->Unknown1C);
     Unknown20 = reinterpret_cast<tUnknown205080Unknown20*>(base + header->Unknown28);
-    Materials = reinterpret_cast<tUnknown205080Material*>(base + header->MaterialOffset);
-    for (int i = 0; i < header->NumMaterials; i++) {
-        Materials[i].Parts = reinterpret_cast<tUnknown205080Part*>(base + reinterpret_cast<int>(Materials[i].Parts));
-        for (int j = 0; j < Materials[i].NumParts; j++) {
-            Materials[i].Parts[j].Packets = reinterpret_cast<tUnknown205080Packet*>(
-                base + reinterpret_cast<int>(Materials[i].Parts[j].Packets));
-            for (int k = 0; k < Materials[i].Parts[j].NumPackets; k++) {
-                Materials[i].Parts[j].Packets[k].Unknown0 = reinterpret_cast<int>(base) + Materials[i].Parts[j].Packets[k].Unknown0;
-                Materials[i].Parts[j].Packets[k].Unknown4 += Materials[i].Parts[j].Packets[k].Unknown0;
+    Materials = reinterpret_cast<tMdfMaterial*>(base + header->MaterialOffset);
+    for (int i = 0; i < header->mNumMaterialGroups; i++) {
+        Materials[i].Tracks = reinterpret_cast<tMdfTrack*>(base + reinterpret_cast<int>(Materials[i].Tracks));
+        for (int j = 0; j < Materials[i].NumTracks; j++) {
+            Materials[i].Tracks[j].Keys = reinterpret_cast<tMdfKey*>(
+                base + reinterpret_cast<int>(Materials[i].Tracks[j].Keys));
+            for (int k = 0; k < Materials[i].Tracks[j].NumKeys; k++) {
+                Materials[i].Tracks[j].Keys[k].Packet = reinterpret_cast<unsigned int>(base) + Materials[i].Tracks[j].Keys[k].Packet;
+                Materials[i].Tracks[j].Keys[k].MorphPacket += Materials[i].Tracks[j].Keys[k].Packet;
             }
         }
     }
@@ -638,7 +638,7 @@ void cUnknown205018::func_002054F0(float scale)
     if (!IsScaled) {
         Scale = scale;
         IsScaled = 1;
-        for (int i = 0; i < Header->Unknown42; i++) {
+        for (int i = 0; i < Header->mNumBones; i++) {
             Unknown18[i].Unknown18 *= scale;
         }
         for (int i = 0; i < Header->Unknown46; i++) {
@@ -665,13 +665,13 @@ INCLUDE_ASM("_Unknown/tu_00203E98", func_00205670__14cUnknown205018P14cAIUnknown
 void cUnknown205018::func_00205670(cAIUnknown4838* textures)
 {
     if (!IsScaled) {
-        tUnknown205080Material* materials = Materials;
+        tMdfMaterial* materials = Materials;
 
-        for (int i = 0; i < Header->NumMaterials; i++) {
-            if (func_002FD478(Names[materials[i].Texture].Names[0], "boot", 4) == 0) {
+        for (int i = 0; i < Header->mNumMaterialGroups; i++) {
+            if (func_002FD478(Names[materials[i].TextureId].Names[0], "boot", 4) == 0) {
                 materials[i].Flags |= 0x8000;
             }
-            const tUnknown205080Names* names = &Names[materials[i].Texture];
+            const tUnknown205080Names* names = &Names[materials[i].TextureId];
             float value;
             if (names->Names[3][0]) {
                 value = names->Unknown14;
@@ -680,8 +680,8 @@ void cUnknown205018::func_00205670(cAIUnknown4838* textures)
             } else {
                 value = 0.0f;
             }
-            materials[i].Unknown08 = static_cast<int>(value * 127.0f);
-            materials[i].Texture = textures->func_00204598(names->Names[0]);
+            materials[i].EnvMap = static_cast<int>(value * 127.0f);
+            materials[i].TextureId = textures->func_00204598(names->Names[0]);
         }
     }
 }

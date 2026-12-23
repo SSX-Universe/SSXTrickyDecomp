@@ -75,26 +75,34 @@ tUnknown204638* func_00204B80(tUnknown204638* packet, float scale);
 tUnknown204638* func_00204CB8(tUnknown204638* packet, float scale);
 tUnknown204638* func_00204E00(tUnknown204638* packet, float scale);
 
-// One packet of a material's part (unnamed). Offsets in the file, pointers once loaded.
-struct tUnknown205080Packet {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ int Unknown4; // relative to Unknown0 in the file
-    /* 0x8 */ int Unknown8;
+// Where one piece of a track's mesh data is.
+struct tMdfKey {
+    /* 0x0 */ unsigned int Packet;      // the piece's DMA packet
+    /* 0x4 */ unsigned int MorphPacket; // its morph targets' data, one after the other
+    /* 0x8 */ int MorphSize;            // the size of one morph target's
 };
-struct tUnknown205080Part {
-    /* 0x0 */ tUnknown205080Packet* Packets;
-    /* 0x4 */ int NumPackets;
+
+struct tMdfTrack {
+    /* 0x0 */ tMdfKey* Keys;
+    /* 0x4 */ int NumKeys;
 };
-// A material of a rider's model (unnamed).
-struct tUnknown205080Material {
+
+struct tMdfMaterial {
     void func_00204F28(int unused, int count, float scale);
 
-    /* 0x00 */ int Flags; // 0x8000 is set for "boot"
-    /* 0x04 */ int Texture; // an index of Names until func_00205670 changes it to a texture id
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int NumParts;
-    /* 0x10 */ tUnknown205080Part* Parts;
+    /* 0x00 */ int Flags; // 1 plain meshes, 0x100 meshes with morph targets, 0x8000 blended (set for "boot")
+    /* 0x04 */ int TextureId; // an index of Names until func_00205670 changes it to a texture id
+    /* 0x08 */ int EnvMap; // negative for the second environment texture
+    /* 0x0C */ int NumTracks;
+    /* 0x10 */ tMdfTrack* Tracks;
 };
+
+// The blended matrices one track uses.
+struct tMpfMatrixBlock {
+    /* 0x0 */ int Count;
+    /* 0x4 */ int* Ids;
+};
+
 // The texture names of a material (unnamed).
 struct tUnknown205080Names {
     /* 0x00 */ char Names[5][4];
@@ -109,12 +117,8 @@ struct tUnknown205080Unknown20 {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ int Unknown4; // an offset in the model's data
 };
-struct tUnknown205080Unknown30 {
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ char* Unknown4;
-};
-// The header of a model in its file (unnamed): offsets in the data that follows, then counts.
-struct tUnknown205080Header {
+// The header of a model in its file (SSX 3's names; its layout is a little different): offsets in the data that follows, then counts.
+struct tMdfModelHeader {
     /* 0x00 */ char Name[0x10];
     /* 0x10 */ int Unknown10; // where its data starts in the archive's
     /* 0x14 */ int DataSize;
@@ -128,12 +132,12 @@ struct tUnknown205080Header {
     /* 0x34 */ char Unknown34[8];
     /* 0x3C */ short Unknown3C;
     /* 0x3E */ short Unknown3E;
-    /* 0x40 */ short NumMaterials;
-    /* 0x42 */ short Unknown42;
+    /* 0x40 */ short mNumMaterialGroups;
+    /* 0x42 */ short mNumBones;
     /* 0x44 */ short NumNames;
     /* 0x46 */ short Unknown46;
-    /* 0x48 */ short Unknown48;
-    /* 0x4A */ char Unknown4A; // 1 when the model goes in the second memory block
+    /* 0x48 */ short mNumMorphTargs;
+    /* 0x4A */ signed char mPartId; // 1 when the model goes in the second memory block
     /* 0x4B */ char Unknown4B[5];
 };
 // A model of a rider (unnamed).
@@ -145,7 +149,7 @@ public:
     }
     ~cUnknown205018();
     void func_00205068();
-    void func_00205080(const tUnknown205080Header* header, const void* data);
+    void func_00205080(const tMdfModelHeader* header, const void* data);
     char* func_002054C8(int index, int* unknown0);
     void func_002054F0(float scale);
     void func_002055C0(cAIUnknown4838* textures);
@@ -159,16 +163,16 @@ public:
     /* 0x00 */ cAIUnknown7C0* Unknown00; // the skeleton it is posed with
     /* 0x04 */ t4Matrix* Unknown04;      // the joints' matrices
     /* 0x08 */ t4Matrix* Unknown08;
-    /* 0x0C */ tUnknown205080Header* Header;
+    /* 0x0C */ tMdfModelHeader* Header;
     /* 0x10 */ char* Data;
     /* 0x14 */ tUnknown205080Names* Names; // at the start of Data
     /* 0x18 */ tAnimJoint* Unknown18;
     /* 0x1C */ tUnknown205080Unknown1C* Unknown1C;
     /* 0x20 */ tUnknown205080Unknown20* Unknown20;
     /* 0x24 */ char Unknown24[8];
-    /* 0x2C */ tMdfBlendedMatrix* Unknown2C;
-    /* 0x30 */ tUnknown205080Unknown30* Unknown30;
-    /* 0x34 */ tUnknown205080Material* Materials;
+    /* 0x2C */ tMdfBlendedMatrix* BlendedMatrices;
+    /* 0x30 */ tMpfMatrixBlock* MatrixBlocks; // one for each track of each material
+    /* 0x34 */ tMdfMaterial* Materials;
     /* 0x38 */ float Scale;
     /* 0x3C */ int IsScaled;
     /* 0x40 */ cAIUnknown79CTimer* Unknown40;

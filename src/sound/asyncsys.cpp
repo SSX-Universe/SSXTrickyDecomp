@@ -160,11 +160,11 @@ void cAsyncSys::ASYNCSYS_Update()
                 int size = 0;
                 ASYNCFILE_release(mHandle, &pBuffer, &size);
                 if (size > 0) {
-                    if (func_002D0F98(&mHandle, pBuffer) != 7) {
-                        func_002D1200(mHandle);
+                    if (SNDbankadd(&mHandle, pBuffer) != 7) {
+                        SNDbankremove(mHandle);
                         void* pMainMem = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), size, mMainMemFlags.Peek());
                         MEM_copy(pMainMem, pBuffer, size);
-                        func_002D0F98(&mHandle, pMainMem);
+                        SNDbankadd(&mHandle, pMainMem);
                         ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
                                                 mFilename[mFilenameIndex.Peek()], pMainMem, size);
                     } else {
@@ -172,7 +172,7 @@ void cAsyncSys::ASYNCSYS_Update()
                         int keepSize = SNDbankheadersize(mHandle);
                         void* pMainMem =
                             ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), keepSize, mMainMemFlags.Peek());
-                        func_002D1448(pMainMem, mHandle);
+                        SNDbankheadercopy(pMainMem, mHandle);
                         ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
                                                 mFilename[mFilenameIndex.Peek()], pMainMem, keepSize);
                     }
@@ -204,7 +204,7 @@ void cAsyncSys::ASYNCSYS_Update()
                 int size = 0;
                 ASYNCFILE_release(mHandle, &pBuffer, &size);
                 if (size > 0) {
-                    func_002D0F98(&mHandle, pBuffer);
+                    SNDbankadd(&mHandle, pBuffer);
                     ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
                                             mFilename[mFilenameIndex.Peek()], pBuffer, size);
                 } else {

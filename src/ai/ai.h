@@ -411,7 +411,6 @@ public:
     void func_00202990();
     void func_002029D8();
     void func_00202B00();
-    void func_00267F08();
     // Descriptive name.
     int getNumJoints() { return Unknown388 ? Unknown38C : 0; }
 
@@ -465,8 +464,6 @@ public:
     void setLoaded(int loaded) { Unknown3F14 = loaded; }
     t4Matrix* getBoneMatrices() { return Unknown3D80; }
     cAIUnknown7C0* getSkeletons() { return Unknown24; }
-    // Descriptive name: w01's, for cFE3DCharacter.
-    cAIUnknown7C0* getSkeleton(int index) { return &Unknown24[index]; }
 
     /* 0x00 */ cAIUnknown79CTimer First;
     /* 0x10 */ cAIUnknown79CTimer Second;

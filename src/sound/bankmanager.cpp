@@ -2,6 +2,7 @@
 #include "filesys_internal.h"
 #include "memclass.h"
 #include "realmem.h"
+#include "snd2.h"
 #include "string.h"
 #include "sound/bankmanager.h"
 
@@ -75,11 +76,11 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
     if (mAllocLocation == keSoundMemLocation_Sound) {
         D_00342C44->pManager->SetSoundMemLoadLimits(mSoundMemHandle);
     }
-    switch (func_002D0F98(&mBankHandle, data)) {
+    switch (SNDbankadd(&mBankHandle, data)) {
     case 7: {
         int size = SNDbankheadersize(mBankHandle);
         if (mAllocLocation == keSoundMemLocation_Sound) {
-            func_002D1448(mpMainMemData, mBankHandle);
+            SNDbankheadercopy(mpMainMemData, mBankHandle);
         } else {
             mpMainMemData = data;
             _MEM_resize(data, size);
@@ -114,7 +115,7 @@ void cBankInstance::Unload()
 {
     if (mBankStatus == USED) {
         mBankStatus = EMPTY;
-        func_002D1200(mBankHandle);
+        SNDbankremove(mBankHandle);
         mBankHandle = -1;
         if (mAllocLocation == keSoundMemLocation_Dynamic) {
             REAL__MEM_free(mpMainMemData);

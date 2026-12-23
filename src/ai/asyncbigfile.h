@@ -43,6 +43,7 @@ public:
     virtual ~cMemoryBigFile();
     virtual void func_0023BE90(const char* path, int flags);
     virtual void func_0023BEA0();
+    virtual void func_0023C088();
     virtual void func_0023C190(char* dest, const char* path);
     virtual void func_0023C8D0(int index);
     virtual bool func_0023C370(int index);

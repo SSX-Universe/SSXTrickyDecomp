@@ -456,6 +456,6 @@ INCLUDE_ASM("fe/fe3dcharacter", func_00267EA0);
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267EC8);
 
-INCLUDE_ASM("fe/fe3dcharacter", func_00267F08);
+INCLUDE_ASM("fe/fe3dcharacter", func_00267F08__13cAIUnknown7C0);
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267F18);

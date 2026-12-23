@@ -50,13 +50,6 @@ static inline void setFrameMatrix(t4Matrix& matrix, const t3Vector& position, co
     matrix.Rows[3].Vector.W = 1.0f;
 }
 
-// Descriptive name.
-static inline t4Vector getRow(const t4Matrix& matrix, int index)
-{
-    t4Vector row = matrix.Rows[index];
-    return row;
-}
-
 // Descriptive name: poses a joint: its parent's matrix, then its own position and angles.
 static inline void poseJoint(t4Matrix& joint, const t4Matrix& parent, const t3Vector& position, const t3Vector& angles)
 {
@@ -76,7 +69,7 @@ INCLUDE_ASM("_Unknown/tu_002057A0", func_002057A0__14cUnknown205018iP8t4Matrix);
 #ifdef SKIP_ASM
 void cUnknown205018::func_002057A0(int parent, t4Matrix* matrix)
 {
-    for (int i = 0; i < Header->Unknown42; i++) {
+    for (int i = 0; i < Header->mNumBones; i++) {
         if (Unknown18[i].Unknown12 == parent) {
             poseJoint(Unknown04[i], *matrix, Unknown00->Unknown108[i], Unknown00->Unknown000[i]);
             func_002057A0(i, &Unknown04[i]);
@@ -231,7 +224,7 @@ INCLUDE_ASM("_Unknown/tu_002057A0", func_00206818__14cUnknown205018PP14cUnknown2
 // Poses every joint from its parent, which may be in another part.
 void cUnknown205018::func_00206818(cUnknown205018** parts)
 {
-    for (int i = 0; i < Header->Unknown42; i++) {
+    for (int i = 0; i < Header->mNumBones; i++) {
         Unknown04[i] = parts[Unknown18[i].Unknown10]->Unknown04[Unknown18[i].Unknown12];
         t4Matrix local;
         setFrameMatrix(local, Unknown00->Unknown108[i], Unknown00->Unknown000[i]);
@@ -248,12 +241,12 @@ tCharModel::~tCharModel()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_002057A0", func_00206AC0__10tCharModelPC20tUnknown205080HeaderPCv);
+INCLUDE_ASM("_Unknown/tu_002057A0", func_00206AC0__10tCharModelPC15tMdfModelHeaderPCv);
 #ifdef SKIP_ASM
 // Loads a part in place of the one with the same part ID, or in the first free place.
-void tCharModel::func_00206AC0(const tUnknown205080Header* header, const void* data)
+void tCharModel::func_00206AC0(const tMdfModelHeader* header, const void* data)
 {
-    int id = header->Unknown4A;
+    int id = header->mPartId;
     int index = Unknown08[id];
     if (index < 0) {
         for (index = 0; index < NumParts; index++) {
@@ -299,12 +292,12 @@ void tCharModel::func_00206C10()
 {
     for (int i = 0; i < NumParts; i++) {
         cUnknown205018* part = &Parts[i];
-        const tUnknown205080Header* header = part->Header;
+        const tMdfModelHeader* header = part->Header;
         if (!header) {
             break;
         }
         for (int j = 0; j < header->Unknown3C; j++) {
-            tMdfBlendedMatrix* matrix = &part->Unknown2C[j];
+            tMdfBlendedMatrix* matrix = &part->BlendedMatrices[j];
             int id;
             for (id = 0; id < NumBlendedMatrices; id++) {
                 if (func_00206B88(&BlendedMatrices[id], matrix)) {
@@ -462,9 +455,9 @@ void cAIUnknown79C::func_00207198(t4Matrix* matrices, float value)
         tCharModel* model = &Unknown3F18[i];
         for (int j = 0; j < model->NumParts; j++) {
             cUnknown205018* part = &model->Parts[j];
-            int numJoints = part->Header->Unknown42;
-            int id = part->Header->Unknown4A;
-            int numTargets = part->Header->Unknown48;
+            int numJoints = part->Header->mNumBones;
+            int id = part->Header->mPartId;
+            int numTargets = part->Header->mNumMorphTargs;
             if (numJoints || numTargets) {
                 int offset = 0;
                 int count = Unknown20;
@@ -497,7 +490,7 @@ void cAIUnknown79C::func_00207198(t4Matrix* matrices, float value)
         for (int j = 0; j < model->NumParts; j++) {
             cUnknown205018* part = &model->Parts[j];
             if (!part->IsScaled) {
-                for (int k = 0; k < part->Header->Unknown42; k++) {
+                for (int k = 0; k < part->Header->mNumBones; k++) {
                     setFrameMatrix(part->Unknown08[k], part->Unknown18[k].Unknown18, part->Unknown18[k].Unknown24);
                 }
             }
@@ -505,7 +498,7 @@ void cAIUnknown79C::func_00207198(t4Matrix* matrices, float value)
         for (int j = 0; j < model->NumParts; j++) {
             cUnknown205018* part = &model->Parts[j];
             if (!part->IsScaled) {
-                for (int k = 0; k < part->Header->Unknown42; k++) {
+                for (int k = 0; k < part->Header->mNumBones; k++) {
                     if (part->Unknown18[k].Unknown10 >= 0) {
                         cUnknown205018* other = model->getPart(part->Unknown18[k].Unknown10);
                         part->Unknown08[k] = part->Unknown08[k] * other->Unknown08[part->Unknown18[k].Unknown12];
@@ -553,11 +546,11 @@ void cAIUnknown79C::func_00207C30(int index)
     tCharModel* model = Unknown3F18;
     for (int i = 0; i < model->NumParts; i++) {
         cUnknown205018* part = &model->Parts[i];
-        partOffsets[part->Header->Unknown4A] = offset;
-        for (int j = 0; j < part->Header->Unknown42; j++) {
+        partOffsets[part->Header->mPartId] = offset;
+        for (int j = 0; j < part->Header->mNumBones; j++) {
             D_00341FC0[offset + j] = part->Unknown08[j] * getBoneMatrices()[offset + j];
         }
-        offset += part->Header->Unknown42;
+        offset += part->Header->mNumBones;
     }
     D_00337C58->Unknown724->GenerateBlendedMatrices(D_00341FC0, partOffsets, Unknown3F18[index].BlendedMatrices,
                                                     Unknown3F18[index].NumBlendedMatrices, 0);
@@ -571,7 +564,7 @@ void cAIUnknown79C::func_00207E50(int index)
 {
     for (int i = 0; i < getModels()[index].NumParts; i++) {
         cUnknown205018* part = &getModels()[index].Parts[i];
-        if (part->Header->Unknown48) {
+        if (part->Header->mNumMorphTargs) {
             D_00337C58->Unknown724->func_001EA2E8(part, part->Unknown00->Unknown210);
         }
     }
@@ -593,11 +586,11 @@ void cAIUnknown79C::func_00208010(int index)
         model->Unknown58F0 = 0;
         for (int i = 0; i < model->NumParts; i++) {
             cUnknown205018* part = &model->Parts[i];
-            partOffsets[part->Header->Unknown4A] = offset;
-            for (int j = 0; j < part->Header->Unknown42; j++) {
+            partOffsets[part->Header->mPartId] = offset;
+            for (int j = 0; j < part->Header->mNumBones; j++) {
                 D_00341FC0[offset + j] = part->Unknown08[j] * getBoneMatrices()[offset + j];
             }
-            offset += part->Header->Unknown42;
+            offset += part->Header->mNumBones;
         }
         D_00337C58->Unknown724->GenerateBlendedMatrices(D_00341FC0, partOffsets, model->BlendedMatrices,
                                                         model->NumBlendedMatrices, 0);
@@ -701,7 +694,7 @@ INCLUDE_ASM("_Unknown/tu_002057A0", func_00208488__11cMdfArchivePCcP10tCharModel
 void cMdfArchive::func_00208488(const char* name, tCharModel* model)
 {
     for (int i = 0; i < ArchiveHeader->mNumModels; i++) {
-        const tUnknown205080Header* header = reinterpret_cast<const tUnknown205080Header*>(&ModelHeaders[i]);
+        const tMdfModelHeader* header = &ModelHeaders[i];
         if (func_002FD398(header->Name, name, 15) == 0) {
             model->func_00206AC0(header, Data + header->Unknown10);
             return;
