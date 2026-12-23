@@ -33,6 +33,8 @@ cFE3DStateTitle::cFE3DStateTitle()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B20A0);
+
 INCLUDE_RODATA("fe/fe3dstates_title", D_003B20B0);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__15cFE3DStateTitle);

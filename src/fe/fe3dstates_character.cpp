@@ -38,6 +38,12 @@ cFE3DStateCharacterSelect::cFE3DStateCharacterSelect()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF4B0);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF4C0);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF4F0);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateCharacterSelect::func_002764A0()
@@ -66,6 +72,8 @@ void cFE3DStateCharacterSelect::func_00276D78()
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF520);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
@@ -443,6 +451,30 @@ void cFE3DStateCharacterSelect::func_002759A0(cFE3DWidget* widget)
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF548);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF558);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF560);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF568);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF578);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF588);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF598);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF5A8);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF5B8);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF5C8);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF5D0);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF5D8);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_002764A0__25cFE3DStateCharacterModify);
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateCharacterModify::func_002764A0()
@@ -587,6 +619,20 @@ void cFE3DStateCharacterModify::func_00276418()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF618);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF628);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF638);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF648);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF658);
+
+INCLUDE_RODATA("fe/fe3dstates_character", jtbl_003AF670);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF688);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_002758C0__25cFE3DStateCharacterModifyP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
 void cFE3DStateCharacterModify::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
@@ -726,6 +772,8 @@ void cFE3DStateCharacterAccept::func_0027A240(cFE3DWidget* widget)
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF6B8);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_0027A288__19cFE3DStateTrickBooki);
 #ifdef SKIP_ASM
 void cFE3DStateTrickBook::func_0027A288(int index)
@@ -812,6 +860,8 @@ void cFE3DStateTrickBook::func_0027A4A8(int count)
     Unknown108->func_002ACB20(t4Vector((640.0f - size.Vector.X) * 0.5f, Unknown108->Unknown80.Vector.Y, 0.0f, 1.0f));
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF6F0);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__19cFE3DStateTrickBook);
 #ifdef SKIP_ASM
@@ -1672,6 +1722,8 @@ void cFE3DStateRiderProfile::func_0027F600()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF8D0);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_00282D30__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
 // Fills the third page: the best times and scores on each track, and the list of ranks.
@@ -1925,6 +1977,30 @@ void cFE3DStateRiderProfile::func_00284C70()
     group->unknownSlot3(1);
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF918);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF930);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF940);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF950);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF958);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF970);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF978);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF988);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF998);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF9A8);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF9B8);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AF9C8);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00284F60__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
@@ -2487,6 +2563,8 @@ void cFE3DStateRiderProfile::func_00285230()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFAC0);
+
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__22cFE3DStateRiderProfile);
 #ifdef SKIP_ASM
 void cFE3DStateRiderProfile::func_00276460()
@@ -2741,6 +2819,8 @@ cFE3DStateCustomBoard::cFE3DStateCustomBoard()
     Unknown58[3] = 0x29;
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFB58);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_00276460__21cFE3DStateCustomBoard);
 #ifdef SKIP_ASM
@@ -3043,6 +3123,28 @@ INCLUDE_ASM("fe/fe3dstates_character", func_0028E018);
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E020__13cFE3DTextIconiff);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E028);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFB78);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFBA0);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFE70);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003AFF50);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003B002C);
+
+INCLUDE_RODATA("fe/fe3dstates_character", D_003B0030);
+
+INCLUDE_RODATA("fe/fe3dstates_character", _vt$22cFE3DStateRiderProfile);
+
+INCLUDE_RODATA("fe/fe3dstates_character", _vt$19cFE3DStateTrickBook);
+
+INCLUDE_RODATA("fe/fe3dstates_character", _vt$25cFE3DStateCharacterAccept);
+
+INCLUDE_RODATA("fe/fe3dstates_character", _vt$25cFE3DStateCharacterModify);
+
+INCLUDE_RODATA("fe/fe3dstates_character", _vt$25cFE3DStateCharacterSelect);
 
 INCLUDE_ASM("fe/fe3dstates_character", func_0028E040);
 

@@ -1372,3 +1372,6 @@ char* D_00349D30 = D_003B8E40;
 // Nothing refers to these.
 int D_00349D34 = 0;
 int D_00349D38[2] = { 0 };
+
+INCLUDE_RODATA("_Unknown/tu_002BECA0", D_003B8E40);
+

@@ -450,3 +450,6 @@ tUnknown341CE8 D_00341CE8[13] = {
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
 #include "_Unknown/tu_00201B50_data.inc"
+
+INCLUDE_RODATA("_Unknown/tu_00201B50", D_0039E280);
+

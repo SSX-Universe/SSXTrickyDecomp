@@ -195,6 +195,8 @@ INCLUDE_ASM("sound/monitor", MONITOR_Resume__8cMonitor);
 
 INCLUDE_ASM("sound/monitor", MONITOR_Pause__8cMonitor);
 
+INCLUDE_RODATA("sound/monitor", D_0039FE68);
+
 INCLUDE_ASM("sound/monitor", __tf8cMonitor);
 
 INCLUDE_ASM("sound/monitor", func_00222F48__FPv);

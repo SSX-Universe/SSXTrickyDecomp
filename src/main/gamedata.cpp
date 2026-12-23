@@ -22,6 +22,8 @@ static inline const unsigned short* getText(int id)
 }
 #endif
 
+INCLUDE_RODATA("main/gamedata", D_00379D20);
+
 INCLUDE_ASM("main/gamedata", func_001617A0__15tAIUnknownTable);
 #ifdef SKIP_ASM
 void tAIUnknownTable::func_001617A0()

@@ -137,6 +137,8 @@ static tRGB VisualAngerColour = tRGB(0.8f, 0.8f, 0.9f); // descriptive name
 
 #endif
 
+INCLUDE_RODATA("ai/boarderrender", D_00369A50);
+
 INCLUDE_ASM("ai/boarderrender", func_00132648__21cAIUnknown3E0Part8020P8cBoarder);
 #ifdef SKIP_ASM
 // Descriptive names, from func_00132648. The match needs along, clamp and cAIUnknown3E0Part8020::fadeEnd in line: retail

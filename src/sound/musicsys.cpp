@@ -47,6 +47,8 @@ int func_00222FB0()
 }
 #endif
 
+INCLUDE_RODATA("sound/musicsys", D_0039FEB8);
+
 INCLUDE_ASM("sound/musicsys", func_00222FE8__FiPCc);
 #ifdef SKIP_ASM
 int func_00222FE8(int index, const char* file)

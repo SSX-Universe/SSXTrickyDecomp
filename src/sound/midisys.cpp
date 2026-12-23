@@ -12,6 +12,8 @@
 #include "sound/midisys.h"
 #include "sound/sndplayopts.h"
 
+INCLUDE_RODATA("sound/midisys", D_0039FD60);
+
 INCLUDE_ASM("sound/midisys", __8cMidiSysi14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 cMidiSys::cMidiSys(int MaxBanks, eSOUNDDEF_MODE audioMode)

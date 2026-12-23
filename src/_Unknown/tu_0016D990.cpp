@@ -81,6 +81,10 @@ void func_0016DBE0()
 
 INCLUDE_ASM("_Unknown/tu_0016D990", _GLOBAL_$I$__12CamAnimationPCc);
 
+INCLUDE_RODATA("_Unknown/tu_0016D990", D_0037EE60);
+
+INCLUDE_RODATA("_Unknown/tu_0016D990", D_0037EE70);
+
 INCLUDE_ASM("_Unknown/tu_0016D990", __tf12CamAnimation);
 
 INCLUDE_ASM("_Unknown/tu_0016D990", _$_12CamAnimation);
@@ -90,3 +94,6 @@ INCLUDE_ASM("_Unknown/tu_0016D990", _$_14cOfflineObject);
 INCLUDE_ASM("_Unknown/tu_0016D990", __tf14cOfflineObject);
 
 INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DD28__FPv);
+
+INCLUDE_RODATA("_Unknown/tu_0016D990", D_0037F350);
+

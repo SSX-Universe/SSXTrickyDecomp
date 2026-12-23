@@ -56,6 +56,10 @@ struct tPackedMesh {
 };
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_0025EDF0", D_003A7B50);
+
+INCLUDE_RODATA("_Unknown/tu_0025EDF0", D_003A7B58);
+
 INCLUDE_ASM("_Unknown/tu_0025EDF0", func_0025EDF0__FP17cObjUnknown346488i);
 #ifdef SKIP_ASM
 // 98.0%, see doc/problematic_functions.md

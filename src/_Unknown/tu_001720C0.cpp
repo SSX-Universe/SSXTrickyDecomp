@@ -33,6 +33,10 @@ int CamScene::func_00172100(int index, t4Vector* position, float* angle)
 
 INCLUDE_ASM("_Unknown/tu_001720C0", _GLOBAL_$I$__8CamScenePCc);
 
+INCLUDE_RODATA("_Unknown/tu_001720C0", D_00382170);
+
+INCLUDE_RODATA("_Unknown/tu_001720C0", D_00382180);
+
 INCLUDE_ASM("_Unknown/tu_001720C0", __tf8CamScene);
 
 INCLUDE_ASM("_Unknown/tu_001720C0", _$_8CamScene);
