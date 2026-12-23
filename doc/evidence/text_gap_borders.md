@@ -390,6 +390,7 @@ only what GCC writes at the end of a file.
 | Part | Now in | Sign that it is one file | Sign for the end |
 |---|---|---|---|
 | 13B880-13B8C0 | `object/counternode` | the name string of its type info (cReplayRecordHeader, 0x36B5E0) follows cCounterNodeState's (0x36B5C8, used by 0x13B830 of the unit) directly | cScriptNode's constructor 0x13B8C0 starts the next file |
+| 13D680-13D6C0 | `object/scriptnode` | the name string of its type info (cReplayRecordHeader, 0x36C1B0) follows cScriptNodeState's (0x36C198, used by 0x13D630 of the unit) directly | the file's last type info; ordinary functions follow from 0x13D6C0 |
 
 ## Small units kept
 
@@ -397,7 +398,6 @@ only what GCC writes at the end of a file.
 |---|---|---|
 | `_Unknown/unk_00106DC0` | 106DC0 | a border sign at its start |
 | `_Unknown/unk_0010AFE0` | 10AFE0 | a border sign at its start |
-| `_Unknown/tu_0013D680` | 13D680 | type info of `cReplayRecordHeader`, and no function of that class in the unit before it |
 | `_Unknown/unk_0014F508` | 14F508 | no unit on both sides of it |
 | `_Unknown/tu_0014F510` | 14F510 | type info of `cAIStateHandler`, and no function of that class in the unit before it |
 | `_Unknown/tu_0015AD18` | 15AD18 | type info of `cBoarderSequenceState` and `cReplayRecordHeader`, and no function of those classes in the unit before it |
