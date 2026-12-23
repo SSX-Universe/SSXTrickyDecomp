@@ -165,7 +165,7 @@ public:
     /* 0x169C */ int Unknown169C;
     /* 0x16A0 */ int Unknown16A0[2]; // per view: the camera (func_00173E08)
     /* 0x16A8 */ int Unknown16A8;
-    /* 0x16AC */ char Unknown16AC[4];
+    /* 0x16AC */ float Unknown16AC; // brightness, less 0.5
     /* 0x16B0 */ int Unknown16B0;
     /* 0x16B4 */ int Unknown16B4;
     /* 0x16B8 */ int Unknown16B8; // the language

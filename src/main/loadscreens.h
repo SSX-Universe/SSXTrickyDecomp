@@ -1,6 +1,7 @@
 #ifndef MAIN_LOADSCREENS_H
 #define MAIN_LOADSCREENS_H
 
+#include "main/gamedata.h"
 #include "main/loadmodules.h"
 #include "main/memcard.h"
 #include "fe/fe3dscene.h"
@@ -39,7 +40,7 @@ public:
     /* 0x14C4 */ int Unknown14C4;
     /* 0x14C8 */ int Unknown14C8;
     /* 0x14CC */ int Unknown14CC;
-    /* 0x14D0 */ char Unknown14D0[0x3CA4 - 0x14D0];
+    /* 0x14D0 */ tAIUnknownOptions Options; // read from the memory card
     /* 0x3CA4 */ int Unknown3CA4;
     /* 0x3CA8 */ float Unknown3CA8;
     /* 0x3CAC */ float Unknown3CAC;

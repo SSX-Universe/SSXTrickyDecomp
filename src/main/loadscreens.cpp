@@ -89,6 +89,7 @@ int cStartScreen::unknownSlot2()
 
 INCLUDE_ASM("main/loadscreens", unknownSlot6__12cStartScreen);
 #ifdef SKIP_ASM
+// 97.8%, see doc/problematic_functions.md
 int cStartScreen::unknownSlot6()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
@@ -252,6 +253,7 @@ float cStartScreen::func_00183AE8(float x, float y, int button, const unsigned s
 
 INCLUDE_ASM("main/loadscreens", func_00183C20__12cStartScreenii);
 #ifdef SKIP_ASM
+// 96.3%, see doc/problematic_functions.md
 void cStartScreen::func_00183C20(int buttons, int centred)
 {
     int count = 0;
@@ -344,6 +346,7 @@ void cStartScreen::func_00183C20(int buttons, int centred)
 
 INCLUDE_ASM("main/loadscreens", func_001842A8__12cStartScreeni);
 #ifdef SKIP_ASM
+// 97.1%, see doc/problematic_functions.md
 const unsigned short* cStartScreen::func_001842A8(int id)
 {
     unsigned short* text = const_cast<unsigned short*>(func_002C5160(id));
@@ -360,6 +363,7 @@ const unsigned short* cStartScreen::func_001842A8(int id)
 
 INCLUDE_ASM("main/loadscreens", func_00184318__Fv);
 #ifdef SKIP_ASM
+// 84.4%, see doc/problematic_functions.md
 cStartScreenSingle* func_00184318()
 {
     return new ("cStartScreenSingle", 0) cStartScreenSingle;
