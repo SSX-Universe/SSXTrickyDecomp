@@ -52,3 +52,8 @@ The medium ones wait for you, since each rests on one kind of evidence: render/p
 render/bxps2intc, render/bxshadow, the snd/mix supxa* split, snd/mix/sfrsf, the main/game merge, sound/bxspeech (desc),
 and the libgcc/tinfo names for the toolchain units.
 The review found no boundary evidence inside the four biggest units (overlayman, railmannode, fe3dwidgets, boarder).
+
+**Applied (split pass 8):** all the high rows except `lib/path/pathxsnd`. Its `.data` sits inside musicsys's, so the
+`libs/pathxSND.c` string most likely comes from a file included into musicsys, not from a separate object; the reason
+is in doc/name_sources.md. `__tf9cMusicSys` matches after the musicsys merge. Not applied yet: `tu_00222F88`
+(0x222F88-0x222FE8) is probably the start of sound/musicsys.
