@@ -6,6 +6,8 @@
 #include "fe/fe3dstates_title.h"
 #include "fe/fe3dmenu.h"
 #include "fe/fe3dstates_character.h"
+#include "_Unknown/tu_002AB860.h"
+#include "ai/ai.h"
 #include "main/gamedata.h"
 #include "main/memcard.h"
 #include "ui/overlayman_callees.h"
@@ -31,6 +33,54 @@ cFE3DState* cFE3DStateTitle::func_002764A0()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__15cFE3DStateTitle);
+#ifdef SKIP_ASM
+// 99.3%, see doc/problematic_functions.md
+void cFE3DStateTitle::func_00276460()
+{
+    func_00274108(this, 0);
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    menu->Unknown154 = 2;
+    func_002763F0(this, menu);
+    int ids[] = { 0xE70, 0xCF3 };
+    for (int i = 0; i < 2; i++) {
+        cFE3DWSingleLineText* item = new ("f3wtxtTitle", 0) cFE3DWSingleLineText(this, 0, D_00337C58->Unknown5C);
+        item->ID = i;
+        item->func_002B15E8(ids[i]);
+        menu->unknownSlot40(item);
+    }
+    Unknown54 = new ("f3TitleHlp", 0) cFE3DWSingleLineText(this, 0, D_00337C58->Unknown60);
+    Unknown54->func_002B15E8(0x6B);
+    Unknown54->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown54->func_002B4A80(0.8f);
+    Unknown54->func_002B4A90(1);
+    {
+        t4Vector size;
+        Unknown54->unknownSlot37(&size);
+        setPosition(Unknown54, 38.0f, 410.0f);
+    }
+    func_002763F0(this, Unknown54);
+    Unknown58 = new ("f3TitleHlp", 0) cFE3DWSingleLineText(this, 0, D_00337C58->Unknown60);
+    Unknown58->func_002B15E8(0xDD8);
+    Unknown58->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+    Unknown58->func_002B4A80(0.8f);
+    Unknown58->func_002B4A90(1);
+    {
+        t4Vector size;
+        Unknown58->unknownSlot37(&size);
+        setPosition(Unknown58, 20.0f, 428.0f);
+    }
+    func_002763F0(this, Unknown58);
+    func_002719C0(this, 2, 0);
+    func_002718F0(this, 2);
+    Unknown48->Unknown70 = 2;
+    setPosition(Unknown48, Unknown48->Unknown80.Vector.X, 428.0f);
+    static_cast<cFE3DWSingleLineText*>(static_cast<cFE3DWEntry*>(func_00271848(2))->Unknown110)->func_002B4A80(0.8f);
+    Unknown48->unknownSlot39();
+    func_002763F0(this, Unknown48);
+    func_002742E8(this);
+    setPosition(Unknown3C, 20.0f, 330.0f);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__15cFE3DStateTitleP10cFE3DState);
 #ifdef SKIP_ASM
@@ -113,6 +163,54 @@ void cFE3DStateTitle::func_00274F18()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__20cFE3DStateDVDContent);
+#ifdef SKIP_ASM
+cFE3DState* cFE3DStateDVDContent::func_002764A0()
+{
+    cFE3DWidget* selected = static_cast<cFE3DMenu*>(Unknown30)->Unknown140;
+    cFE3DStateVideo* state = new ("f3stvid", 0) cFE3DStateVideo;
+    if (Unknown30 == Unknown3C) {
+        switch (selected->ID) {
+        case 0:
+            state->func_002ABB58("data/video/evolve.mpc");
+            break;
+        case 1:
+            state->func_002ABB58("data/video/tricks.mpc");
+            break;
+        case 2:
+            state->func_002ABB58("data/video/tracks.mpc");
+            break;
+        case 3:
+            state->func_002ABB58("data/video/charactr.mpc");
+            break;
+        case 6:
+            state->func_002ABB58("data/video/audio.mpc");
+            break;
+        case 5:
+            state->func_002ABB58("data/video/music.mpc");
+            break;
+        case 4:
+        case 7:
+        case 8:
+            break;
+        }
+    } else if (Unknown30 == Unknown6C) {
+        char name[256];
+        tAIUnknown331EA8* rider = &D_00331EA8[Unknown68->Unknown140->ID];
+        sprintf(name, "data/video/cv_%s.mpc", rider->Prefix);
+        state->func_002ABB58(name);
+    } else if (Unknown30 == Unknown74) {
+        switch (selected->ID) {
+        case 0:
+            state->func_002ABB58("data/video/sled2pr.mpc");
+            break;
+        case 1:
+            state->func_002ABB58("data/video/nbapromo.mpc");
+            break;
+        }
+    }
+    return state;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateDVDContent);
 
@@ -224,6 +322,33 @@ cFE3DState* cFE3DStateModeSelect::func_002764A0()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateModeSelect);
+#ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
+void cFE3DStateModeSelect::func_00276460()
+{
+    func_00274208(this, 105.0f, 0xDAB, 0x200A);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 1, 0);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 0, 3);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 6, 3);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 2, 1);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 3, 2);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 4, 1);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 5, 1);
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    int ids[] = { 0xE0A, 0xE0B, 0xE0C };
+    for (unsigned int i = 0; i < sizeof(ids) / sizeof(ids[0]); i++) {
+        cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+        item->func_002B4A80(D_003AE520);
+        item->func_002B15E8(ids[i]);
+        item->ID = i;
+        menu->unknownSlot40(item);
+    }
+    func_002742E8(this);
+    Unknown28 = 0;
+    static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(1);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__20cFE3DStateModeSelectP10cFE3DState);
 #ifdef SKIP_ASM
@@ -365,6 +490,29 @@ cFE3DState* cFE3DStateNumPlayers::func_002764A0()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateNumPlayers);
+#ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
+void cFE3DStateNumPlayers::func_00276460()
+{
+    func_00274278(this, 194.0f, 0xDAC, 0x200A);
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    int ids[] = { 0xE0D, 0xE1B };
+    for (int i = 0; i < 2; i++) {
+        cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+        item->func_002B4A80(D_003AE520);
+        item->func_002B15E8(ids[i]);
+        item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        item->ID = i;
+        menu->unknownSlot40(item);
+    }
+    func_002742E8(this);
+    Unknown20 = 0;
+    Unknown28 = 1;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__20cFE3DStateNumPlayersP10cFE3DState);
 #ifdef SKIP_ASM
@@ -502,6 +650,51 @@ cFE3DState* cFE3DStateEventSel::func_002764A0()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateEventSel);
+#ifdef SKIP_ASM
+// 99.0%, see doc/problematic_functions.md
+void cFE3DStateEventSel::func_00276460()
+{
+    cFE3D* scene = D_00337C58->Unknown734;
+    int ids[] = { 0xE85, 0xE04, 0xE05, 0xE06, 0xE07 };
+    static const int events0[] = { 2, 3, 0 };
+    static const int events1[] = { 1, 4 };
+    static const int events2[] = { 2, 3 };
+    const int* events = 0;
+    unsigned int count = 0;
+    switch (scene->UnknownF0) {
+    case 0:
+        events = events0;
+        count = 3;
+        break;
+    case 1:
+        events = events1;
+        count = 2;
+        break;
+    case 2:
+        events = events2;
+        count = 2;
+        break;
+    }
+    if (count == 3) {
+        func_00274278(this, 224.0f, 0xDAA, 0x200A);
+    } else {
+        func_00274278(this, 194.0f, 0xDAA, 0x200A);
+    }
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    for (unsigned int i = 0; i < count; i++) {
+        cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+        item->func_002B4A80(D_003AE520);
+        item->func_002B15E8(ids[events[i]]);
+        item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        item->ID = events[i];
+        menu->unknownSlot40(item);
+    }
+    func_002742E8(this);
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__18cFE3DStateEventSelP10cFE3DState);
 #ifdef SKIP_ASM
@@ -623,6 +816,28 @@ cFE3DState* cFE3DStateDifficultSel::func_002764A0()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__22cFE3DStateDifficultSel);
+#ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
+void cFE3DStateDifficultSel::func_00276460()
+{
+    func_00274278(this, 224.0f, 0xDA9, 0x200A);
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    int ids[] = { 0xE03, 0xE09, 0xE08 };
+    for (unsigned int i = 0; i < sizeof(ids) / sizeof(ids[0]); i++) {
+        cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+        item->func_002B4A80(D_003AE520);
+        item->func_002B15E8(ids[i]);
+        item->unknownSlot32(tVec4F(1.0f, 0.953f, 0.729f, 0.106f));
+        item->unknownSlot33(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        item->unknownSlot9(tVec4F(1.0f, 1.0f, 1.0f, 1.0f));
+        item->ID = i;
+        menu->unknownSlot40(item);
+    }
+    func_002742E8(this);
+    Unknown20 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__22cFE3DStateDifficultSelP10cFE3DState);
 #ifdef SKIP_ASM
@@ -702,6 +917,39 @@ void cFE3DStateVenueSel::func_0029BAA0()
 #endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__18cFE3DStateVenueSel);
+#ifdef SKIP_ASM
+// 99.8%, see doc/problematic_functions.md
+void cFE3DStateVenueSel::func_00276460()
+{
+    cFE3D* scene = D_00337C58->Unknown734;
+    func_00274208(this, 105.0f, 0xDAD, 0x200A);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 1, 0);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 0, 3);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 6, 3);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 2, 1);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 3, 2);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 4, 1);
+    setMenuKey(static_cast<cFE3DMenu*>(Unknown3C), 5, 1);
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(Unknown3C);
+    menu->Unknown158 = 1;
+    for (int i = 0; i < 10; i++) {
+        tAIUnknownRecord* record = &D_00332F28[D_003A8AF0[i]];
+        const char* name = record->Unknown04;
+        cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
+            cFE3DWSingleLineText(this, reinterpret_cast<int>(menu), D_00337C58->Unknown5C);
+        Unknown54[i] = item;
+        item->func_002B4A80(D_003AE520);
+        item->func_002B1638(name);
+        item->Unknown74 = bxStringHash(const_cast<char*>(name));
+        item->ID = i;
+        menu->unknownSlot40(item);
+    }
+    func_0029BAA0();
+    func_002742E8(this);
+    static_cast<cFE3DMenu*>(Unknown3C)->unknownSlot43(scene->Unknown50->Unknown185);
+    Unknown28 = 0;
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__18cFE3DStateVenueSelP10cFE3DState);
 #ifdef SKIP_ASM
@@ -832,14 +1080,13 @@ INCLUDE_ASM("fe/fe3dstates_title", func_002759A0__18cFE3DStateVenueSelP11cFE3DWi
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__18cFE3DStateUserName);
 #ifdef SKIP_ASM
-// 95.0%, see doc/problematic_functions.md
 cFE3DState* cFE3DStateUserName::func_002764A0()
 {
     if (Unknown6C) {
         cFE3DState* state = new ("f3stcharaccpt", 0) cFE3DStateCharacterAccept;
-        state->Unknown2D = Unknown2D;
-        state->Unknown2C = Unknown2C;
-        state->Unknown2E = Unknown2E;
+        set2D(state, Unknown2D);
+        set2C(state, Unknown2C);
+        set2E(state, Unknown2E);
         return state;
     }
     return 0;

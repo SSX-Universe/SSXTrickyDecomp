@@ -1,28 +1,9 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#include "fe/fe3dstate.h"
+#pragma implementation "tu_002AB860.h"
+#include "_Unknown/tu_002AB860.h"
 #include "fe/fe3dscene.h"
 #include "string.h"
-#include "video/videoplayer.h"
-
-class cFE3DStateVideo : public cFE3DState {
-public:
-    cFE3DStateVideo();
-    virtual ~cFE3DStateVideo();
-    virtual int func_00276430();
-    virtual void func_00274DF0(cFE3DState* other);
-    virtual void func_00274EC0(cFE3DState* other);
-    virtual void func_00275148();
-    virtual void unknownSlot27();
-    void func_002ABA70(int value);
-    void func_002ABB50(int value);
-    void func_002ABB58(const char* value);
-
-    /* 0x54 */ char Unknown54[0x100];
-    /* 0x154 */ cVideoPlayer* Unknown154;
-    /* 0x158 */ int Unknown158;
-    /* 0x15C */ int Unknown15C;
-};
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002AB860", func_00275148__15cFE3DStateVideo);
@@ -110,14 +91,6 @@ cFE3DStateVideo::~cFE3DStateVideo()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002AB860", __15cFE3DStateVideo);
-#ifdef SKIP_ASM
-cFE3DStateVideo::cFE3DStateVideo()
-{
-    Unknown158 = 1;
-    Unknown154 = 0;
-    Unknown15C = 0;
-}
-#endif
 
 INCLUDE_ASM("_Unknown/tu_002AB860", func_00276430__15cFE3DStateVideo);
 #ifdef SKIP_ASM

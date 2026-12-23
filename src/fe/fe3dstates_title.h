@@ -58,6 +58,7 @@ int func_0016B8E0(tAIUnknownTable* table, int track);
 int func_00164968(tAIUnknownTable* table, int id, const char* name);
 void func_001FF648(cAIUnknown72C* sound, const t3Vector& position, int a, float b, float c, float d);
 int func_002FD260(const char* text); // strlen
+int bxStringHash(char* name);
 // The rest of the screen set-up is cFE3DState's (still asm in fe/fe3dstate).
 void func_00274108(cFE3DState* state, int a);
 void func_00274208(cFE3DState* state, float y, int titleId, int flags);
@@ -80,6 +81,28 @@ inline tAIUnknownRoster* getRoster(tAIUnknownTable* table)
 inline cFE3DThing* getVenueMarker(cFE3D* scene, int index)
 {
     return scene->UnknownFC[index];
+}
+// Sets one entry of a menu's key table.
+inline void setMenuKey(cFE3DMenu* menu, int index, char value)
+{
+    menu->Unknown110[index] = value;
+}
+inline void setPosition(cFE3DThing* thing, float x, float y)
+{
+    thing->func_002ACB20(t4Vector(x, y, 0.0f, 1.0f));
+}
+// cFE3DState's inline setters of the three player members.
+inline void set2C(cFE3DState* state, char value)
+{
+    state->Unknown2C = value;
+}
+inline void set2D(cFE3DState* state, char value)
+{
+    state->Unknown2D = value;
+}
+inline void set2E(cFE3DState* state, char value)
+{
+    state->Unknown2E = value;
 }
 extern const float D_003AE520; // the scale of the menu text
 
