@@ -41,7 +41,7 @@ SphereTreeBufCache::~SphereTreeBufCache()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B548);
+INCLUDE_ASM("_Unknown/tu_0023B520", __tf18SphereTreeBufCache);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023B588);
 

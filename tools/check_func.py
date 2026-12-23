@@ -106,6 +106,13 @@ def main():
     if wrongf:
         matched = False
         notes = ["WRONG FLOAT CONSTANT: " + "; ".join(wrongf)] + notes
+    # ...and, once linked, the bytes must be retail's: relocations resolved, own data compared (tools/check_bytes.py).
+    if matched and symbol not in proved:
+        import check_bytes
+        bad = check_bytes.failures({unit["name"]}).get((unit["name"], symbol))
+        if bad:
+            matched = False
+            notes = ["DIFFERS ONCE LINKED: " + bad] + notes
     if symbol in proved:
         matched = not proved[symbol]
     if proved.get(symbol):
