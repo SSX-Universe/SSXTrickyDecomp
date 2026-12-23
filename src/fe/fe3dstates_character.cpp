@@ -914,7 +914,7 @@ void cFE3DStateTrickBook::func_002763A8(cFE3DWidget* widget)
     } else {
         D_0032B390.func_001637D0(1);
     }
-    D_0032B390.Roster.Unknown320 = static_cast<tRosterMode>(6);
+    D_0032B390.Roster.Unknown320 = kGameMode6;
     D_00337C58->Unknown734->UnknownA4->unknownSlot1(-1);
     D_00337C58->Unknown734->UnknownF0 = 3;
     func_00274878();

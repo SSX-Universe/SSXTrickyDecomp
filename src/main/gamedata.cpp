@@ -316,7 +316,7 @@ INCLUDE_ASM("main/gamedata", func_00163980__15tAIUnknownTable);
 void tAIUnknownTable::func_00163980()
 {
     if (Roster.Unknown31C == 10) {
-        Roster.Unknown320 = static_cast<tRosterMode>(6);
+        Roster.Unknown320 = kGameMode6;
     }
     func_00165558();
     int i;
@@ -352,7 +352,7 @@ void tAIUnknownTable::func_00163AB0()
         Unknown3260 = Unknown320C.func_0016C3B0();
     } else {
         if (Roster.Unknown320 == 6) {
-            Roster.Unknown320 = static_cast<tRosterMode>(4);
+            Roster.Unknown320 = kGameMode4;
         }
         Unknown3260 = 2;
     }

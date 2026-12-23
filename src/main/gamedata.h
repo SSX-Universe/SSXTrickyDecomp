@@ -280,8 +280,8 @@ public:
 
     /* 0x000 */ int Count; // the number of entries
     /* 0x004 */ tAIUnknownEntry Entries[6];
-    /* 0x31C */ int Unknown31C; // an index into D_00332F28
-    /* 0x320 */ tRosterMode Unknown320; // a mode (3 and 5 read D_00332F28)
+    /* 0x31C */ tVenue Unknown31C; // an index into D_00332F28
+    /* 0x320 */ tGameMode Unknown320; // a mode (3 and 5 read D_00332F28)
     /* 0x324 */ int Unknown324; // a random seed (BXrand)
     /* 0x328 */ int Unknown328; // another
     /* 0x32C */ int Unknown32C;

@@ -323,4 +323,54 @@ inline t4Vector transform(const t4Matrix& m, const t4Vector& v)
                         v.Vector.Z * m.Rows[3].Vector.Z + v.Vector.W * m.Rows[3].Vector.W);
 }
 
+void func_00250C10(float angle, float* sine, float* cosine);
+
+inline void t4Matrix::setRotation(const t4Vector& axis, float angle)
+{
+    float s;
+    float c;
+    func_00250C10(angle, &s, &c);
+    float t = 1.0f - c;
+    float tx = t * axis.Vector.X;
+    float ty = t * axis.Vector.Y;
+    float tz = t * axis.Vector.Z;
+    float sx = s * axis.Vector.X;
+    float sy = s * axis.Vector.Y;
+    float sz = s * axis.Vector.Z;
+    Rows[0].Vector.X = tx * axis.Vector.X + c;
+    Rows[1].Vector.X = tx * axis.Vector.Y + sz;
+    Rows[2].Vector.X = tx * axis.Vector.Z - sy;
+    Rows[3].Vector.X = 0.0f;
+    Rows[0].Vector.Y = ty * axis.Vector.X - sz;
+    Rows[1].Vector.Y = ty * axis.Vector.Y + c;
+    Rows[2].Vector.Y = ty * axis.Vector.Z + sx;
+    Rows[3].Vector.Y = 0.0f;
+    Rows[0].Vector.Z = tz * axis.Vector.X + sy;
+    Rows[1].Vector.Z = tz * axis.Vector.Y - sx;
+    Rows[2].Vector.Z = tz * axis.Vector.Z + c;
+    Rows[3].Vector.Z = 0.0f;
+    Rows[0].Vector.W = 0.0f;
+    Rows[1].Vector.W = 0.0f;
+    Rows[2].Vector.W = 0.0f;
+    Rows[3].Vector.W = 1.0f;
+}
+
+inline void t4Matrix::rotate(const t4Vector& axis, float angle)
+{
+    t4Matrix rotation;
+    rotation.setRotation(axis, angle);
+    *this *= rotation;
+}
+
+inline void t4Matrix::preRotate(const t4Vector& axis, float angle)
+{
+    t4Matrix old(*this);
+    t4Vector offset = old.getOffset();
+    t4Vector origin(0.0f, 0.0f, 0.0f, 1.0f);
+    old.Rows[3].Quad = origin.Quad;
+    setRotation(axis, angle);
+    Rows[3].Quad = offset.Quad;
+    *this *= old;
+}
+
 #endif /* MATH_MATRIX_H */

@@ -22,9 +22,9 @@ public:
         Colour.G = g;
         Colour.B = b;
     }
-    // Descriptive name: fades the colour. func_001957D8__14cUnknown195FF0ii reads the factor before the alpha, as an
-    // argument is; most other files write the product out.
-    void fade(float alpha) { Colour.A *= alpha; }
+    // Descriptive name: fades the colour. Retail reads the factor before the alpha it multiplies
+    // (func_001AA630__16cBackdropOverlayiffPCUsfPPCUsiiiiiPb).
+    void scaleAlpha(float alpha) { Colour.A *= alpha; }
     void func_0018DF60(tRGB colour, float alpha) { func_0014F5F0(alpha, colour.R, colour.G, colour.B); }
     void func_001966E8(float a, float r, float g, float b); // a copy of func_0014F5F0
     // Copies of the two above and of func_00181A48 that other files hold; nothing calls them.

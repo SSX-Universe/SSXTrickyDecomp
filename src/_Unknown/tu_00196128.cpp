@@ -55,7 +55,7 @@ void cUnknown195FF0::func_001957D8(int count, int cursor)
                 }
             }
             D_00337FE8.func_0014EEE8(reinterpret_cast<const tARGB&>(Unknown3C));
-            D_00337FE8.fade(Unknown38);
+            D_00337FE8.scaleAlpha(Unknown38);
             if (cursor) {
                 cUnknown19E388 text;
                 text.func_0019E380(Unknown00);
