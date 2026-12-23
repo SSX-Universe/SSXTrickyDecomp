@@ -40,7 +40,7 @@ void func_001CE140(tLightMats* lights, const t4Vector* ambient, const t4Vector* 
 void func_001CE310(tLightMats* lights, const t4Matrix* transform); // turns the directions into the model's space
 #endif
 
-extern const float D_0031D350[8]; // half a sine wave, the bend of a fence's grid
+extern float D_0031D350[8]; // half a sine wave, the bend of a fence's grid
 
 INCLUDE_ASM("object/railmannode", _$_11cRollerNode);
 #ifdef SKIP_ASM
@@ -3912,3 +3912,22 @@ t4Vector& func_0014A9F8(t4Vector& a, const t4Vector& b)
 INCLUDE_ASM("object/railmannode", __tf15cRigidBodyState);
 
 INCLUDE_ASM("object/railmannode", func_0014AA60);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+#ifndef SKIP_ASM
+#include "object/railmannode.h"
+#endif
+
+int D_0031D338[6] = { 0 };
+float D_0031D350[8] = { 0.0f, 0.38267f, 0.7071f, 0.92387f, 0.92387f, 0.7071f, 0.38267f, 0.0f };
+int D_0031D370 = 0;
+int D_0031D378[4][16] = {
+    { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 },
+    { 0, 1, 2, 3, 2, 1, 0, 7, 8, 9, 10, 11, 12, 13, 14, 15 },
+    { 0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 0, 0 },
+    { 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 },
+};
+unsigned int D_0031D478[8] = { 256, 0, 50, 100, 200, 100, 50, 0 };
+int D_0031D498[6] = { 0 };
+cRailManNode* cRailManNode::ActiveNode = 0;
+tMaterialRecord D_0031D4B8[16] = { { 0 } };
