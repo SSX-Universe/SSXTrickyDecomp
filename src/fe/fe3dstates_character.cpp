@@ -940,11 +940,11 @@ void cFE3DStateRiderProfile::func_0027E918()
     Unknown4EC = portrait;
     cFE3DTiledIcon* edge = new ("f3dtldIconEdge", 0) cFE3DTiledIcon(this, 0);
     edge->Unknown110 = 0x28;
-    edge->func_002AD7E8(func_002759C8(0x28)->Width, 364.0f, 0.0f, 0.0f);
+    edge->func_002AD7E8(func_002759C8(0x28)->ScaleX, 364.0f, 0.0f, 0.0f);
     edge->unknownSlot9(tVec4F(1.0f, 0.3912f, 0.5265f, 0.5191f));
-    edge->func_002ACB20(t4Vector(180.0f - func_002759C8(0x28)->Width, 58.0f, 0.0f, 1.0f));
+    edge->func_002ACB20(t4Vector(180.0f - func_002759C8(0x28)->ScaleX, 58.0f, 0.0f, 1.0f));
     edge->Unknown70 = 3;
-    edge->func_002B3F40(1.0f, 480.0f / func_002759C8(0x28)->Height);
+    edge->func_002B3F40(1.0f, 480.0f / func_002759C8(0x28)->ScaleY);
     func_002763F0(edge);
     cFE3DIcon* bar = new ("f3dltrbox", 0) cFE3DIcon(this, 0);
     bar->unknownSlot9(tVec4F(1.0f, 0.0f, 0.0f, 0.0f));
