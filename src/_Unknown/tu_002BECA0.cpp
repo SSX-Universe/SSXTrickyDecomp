@@ -14,6 +14,14 @@ static inline PATHFINDNODE* getNode(int node)
 {
     return reinterpret_cast<PATHFINDNODE*>(reinterpret_cast<int*>(D_003495C8->Map) + D_003495C8->NodeOffsets[node]);
 }
+
+// Descriptive name: copies a queued event of the selected project to another place in the queue. In line in the two loops
+// that move the queue (PATHI_servicetask, PATH_event): retail steps an offset for each of the two places, which the
+// assignment written in the loops doesn't give.
+static inline void moveEvent(int to, int from)
+{
+    D_003495C8->Events[to] = D_003495C8->Events[from];
+}
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002BECA0", PATHI_init__Fv);
@@ -589,7 +597,7 @@ static inline int timeUntil(unsigned int time, int now)
     return wait;
 }
 
-// Partial (97.1%, SN compiler): the loop that moves the event queue steps two offsets in retail, one here.
+// Partial (99.9%, SN compiler): the operand order of two additions in the loop that moves the event queue.
 // Services the projects' tracks: releases the ones on hold, runs the first event on the tracks it is due on, and
 // queues the next node of the tracks that are about to run out.
 void PATHI_servicetask(void)
@@ -682,7 +690,7 @@ void PATHI_servicetask(void)
             if (event->Tracks == -1 && event->EndTime < now) {
                 func_002BEF08(0xFFFFFF);
                 for (int k = 0; k < 15; k++) {
-                    D_003495C8->Events[k] = D_003495C8->Events[k + 1];
+                    moveEvent(k, k + 1);
                 }
                 D_003495C8->Events[15].Tracks = 0;
             }
@@ -1080,7 +1088,7 @@ int func_002C1500(int projects, unsigned int* time)
 
 INCLUDE_ASM("_Unknown/tu_002BECA0", PATH_event__Fisi);
 #ifdef SKIP_ASM
-// Partial (97.2%, SN compiler): retail steps two offsets in the loop that moves the queue, ours one.
+// Partial (99.3%, SN compiler): the operand order of three additions of an offset to the project.
 // Queues an event (bits 8-11 of its id: the project) for the tracks a mask selects, ahead of the queued ones with a
 // lower priority. Priority 2 stops everything first if the event is the first in the queue; a negative one takes the
 // tracks back from the event instead.
@@ -1117,15 +1125,16 @@ int PATH_event(int tracks, short eventID, int priority)
         if (priority < 0) {
             func_002BFA78(eventID);
         } else {
-            for (int k = 0; k < 16; k++) {
+            int k;
+            for (k = 0; k < 16; k++) {
                 if (D_003495C8->Events[k].Tracks == 0 || D_003495C8->Events[k].Priority < priority) {
                     slot = k;
                     break;
                 }
             }
             if (slot < 16) {
-                for (int j = 15; j > slot; j--) {
-                    D_003495C8->Events[j] = D_003495C8->Events[j - 1];
+                for (k = 15; k > slot; k--) {
+                    moveEvent(k, k - 1);
                 }
                 D_003495C8->Events[slot] = event;
                 if (event.Priority == 2) {
