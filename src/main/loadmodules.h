@@ -12,7 +12,6 @@
 #include "_Unknown/tu_00196128.h"
 #include "_Unknown/tu_001F8C98.h"
 
-class cBXAudio;
 class cPS2GraphicsMan;
 
 // Four floats stored as a plain struct (4-byte aligned: retail copies it with ldl/ldr, not lq/sq).
