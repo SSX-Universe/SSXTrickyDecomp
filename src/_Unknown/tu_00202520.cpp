@@ -36,7 +36,8 @@ INCLUDE_ASM("_Unknown/tu_00202520", func_00202758__FRC8t3VectorT0R8t3Vectorf);
 // Turns part of the way.
 void func_00202758(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount)
 {
-    out = from + func_00102F80(func_00202520(from, to), amount);
+    t3Vector turn = func_00202520(from, to);
+    out = from + func_00102F80(turn, amount);
 }
 #endif
 
@@ -72,14 +73,17 @@ void cAIUnknown7C0::func_00202868()
 
 INCLUDE_ASM("_Unknown/tu_00202520", func_00202930__13cAIUnknown7C0P13tSequenceAnimffifi);
 #ifdef SKIP_ASM
+// 82.3%, see doc/problematic_functions.md
+// Adds an animation to the ones that are mixed.
 void cAIUnknown7C0::func_00202930(tSequenceAnim* anim, float frame, float weight, int arg, float value, int count)
 {
-    if (Unknown28C < 10) {
-        Unknown2B8[Unknown28C] = frame;
-        Unknown2E0[Unknown28C] = weight;
-        Unknown330[Unknown28C] = arg;
-        Unknown308[Unknown28C] = value;
-        Unknown358[Unknown28C] = count;
+    int index = Unknown28C;
+    if (index < 10) {
+        Unknown2B8[index] = frame;
+        Unknown330[index] = arg;
+        Unknown2E0[index] = weight;
+        Unknown308[index] = value;
+        Unknown358[index] = count;
         Unknown290[Unknown28C++] = anim;
     }
 }
@@ -89,12 +93,13 @@ INCLUDE_ASM("_Unknown/tu_00202520", func_00202990__13cAIUnknown7C0);
 #ifdef SKIP_ASM
 void cAIUnknown7C0::func_00202990()
 {
-    if (Unknown28C) {
-        if (Unknown388) {
-            func_00202B00();
-        } else {
-            func_002029D8();
-        }
+    if (!Unknown28C) {
+        return;
+    }
+    if (Unknown388) {
+        func_00202B00();
+    } else {
+        func_002029D8();
     }
 }
 #endif
@@ -109,7 +114,7 @@ void cAIUnknown7C0::func_002029D8()
         for (int j = 0; j < Unknown38C; j++) {
             tSequenceAnim* anim = Unknown290[i];
             tAnimTrack* track = reinterpret_cast<tAnimTrack*>(&anim->Unknown0A4[anim->Unknown02C[j]]);
-            Unknown210[j] += track->func_00157ED8(Unknown2B8[i]) * Unknown2E0[i];
+            Unknown210[j] += Unknown2E0[i] * track->func_00157ED8(Unknown2B8[i]);
         }
     }
     Unknown288 = 1;
