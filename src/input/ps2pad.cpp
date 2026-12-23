@@ -43,8 +43,8 @@ void cPadCache::init()
         InputSize += Pads[i]->GetInputBufferSize();
     }
     Buffer = new ("InputCache", 0) char[InputSize * NumFrames];
-    Unknown0C = 0;
-    Unknown10 = 0;
+    CacheReadPos = 0;
+    CacheWritePos = 0;
 }
 #endif
 
@@ -67,7 +67,7 @@ INCLUDE_ASM("input/ps2pad", func_0017A658__9cPadCache);
 #ifdef SKIP_ASM
 void cPadCache::func_0017A658()
 {
-    Unknown0C = Unknown10;
+    CacheReadPos = CacheWritePos;
 }
 #endif
 
@@ -77,12 +77,12 @@ INCLUDE_ASM("input/ps2pad", ReadPads__9cPadCache);
 void cPadCache::ReadPads()
 {
     int i = 0;
-    char* buffer = Buffer + Unknown10 * InputSize;
+    char* buffer = Buffer + CacheWritePos * InputSize;
     for (; i < NumPads; i++) {
         Pads[i]->Read(buffer);
         buffer += Pads[i]->GetInputBufferSize();
     }
-    Unknown10 = (Unknown10 + 1) % NumFrames;
+    CacheWritePos = (CacheWritePos + 1) % NumFrames;
 }
 #endif
 
@@ -90,16 +90,16 @@ INCLUDE_ASM("input/ps2pad", GetInputs__9cPadCache);
 #ifdef SKIP_ASM
 int cPadCache::GetInputs()
 {
-    if (Unknown0C == Unknown10) {
+    if (CacheReadPos == CacheWritePos) {
         return 0;
     }
     int i = 0;
-    char* buffer = Buffer + Unknown0C * InputSize;
+    char* buffer = Buffer + CacheReadPos * InputSize;
     for (; i < NumPads; i++) {
         Pads[i]->ConvertToBxFormat(buffer);
         buffer += Pads[i]->GetInputBufferSize();
     }
-    Unknown0C = (Unknown0C + 1) % NumFrames;
+    CacheReadPos = (CacheReadPos + 1) % NumFrames;
     return 1;
 }
 #endif

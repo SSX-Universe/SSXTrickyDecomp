@@ -125,8 +125,11 @@ public:
     /* 0x00 */ char* Buffer;
     /* 0x04 */ int InputSize; // bytes of one frame, summed over the pads
     /* 0x08 */ unsigned int NumFrames;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10;
+    /* 0x0C */ int CacheReadPos; // SSX 3 names; frame numbers in Buffer
+    // volatile as in SSX 3: ReadPads advances it in the timer thread (the vblank interrupt signals
+    // cPS2ExecutionMan::_timerThreadFunc, which runs cAppMan::OnVBlankEnd, ReadPads' only caller) while the main
+    // thread compares it with CacheReadPos.
+    /* 0x10 */ volatile int CacheWritePos;
     /* 0x14 */ int NumPads;
     /* 0x18 */ cPadDevice* Pads[4];
 };
