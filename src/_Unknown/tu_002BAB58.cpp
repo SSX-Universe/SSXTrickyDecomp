@@ -34,3 +34,6 @@ void func_002BABC0(void* block)
 INCLUDE_ASM("_Unknown/tu_002BAB58", func_002BAC00);
 
 INCLUDE_ASM("_Unknown/tu_002BAB58", func_002BAC40);
+
+INCLUDE_RODATA("_Unknown/tu_002BAB58", _vt$12cVideoPlayer);
+

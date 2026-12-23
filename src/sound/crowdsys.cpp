@@ -515,6 +515,8 @@ void cCrowdSys::CROWD_Update()
 }
 #endif
 
+INCLUDE_RODATA("sound/crowdsys", D_0039FBD8);
+
 INCLUDE_ASM("sound/crowdsys", CROWD_Init__9cCrowdSysPCcT1ii);
 #ifdef SKIP_ASM
 // Makes the crowds and loads the level's settings over the global ones.
@@ -789,6 +791,8 @@ tCrowdLevelData* cCrowdSys::CROWD_GetData(int intensity)
     return &CrowdData[intensity];
 }
 #endif
+
+INCLUDE_RODATA("sound/crowdsys", _vt$9cCrowdSys);
 
 INCLUDE_ASM("sound/crowdsys", __tf9cCrowdSys);
 

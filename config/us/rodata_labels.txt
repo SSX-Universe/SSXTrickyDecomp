@@ -1,0 +1,3 @@
+// Labels for .rodata bytes nothing refers to (tools/rodata_gaps.py), so that an owned piece emits them
+D_0038A3F8 = 0x0038A3F8;
+D_00390B10 = 0x00390B10;

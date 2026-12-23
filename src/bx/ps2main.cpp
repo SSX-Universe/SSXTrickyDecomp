@@ -290,6 +290,8 @@ cExecutionMan* bxInitExecution()
 }
 #endif
 
+INCLUDE_RODATA("bx/ps2main", _vt$16cPS2ExecutionMan);
+
 INCLUDE_ASM("bx/ps2main", __tf16cPS2ExecutionMan);
 
 INCLUDE_ASM("bx/ps2main", _$_13cExecutionMan);
@@ -318,3 +320,6 @@ void func_00182CC8(void* block)
     }
 }
 #endif
+
+INCLUDE_RODATA("bx/ps2main", _vt$13cExecutionMan);
+

@@ -147,3 +147,10 @@ void cAIUnknown32ECF0::func_001686A8()
     Rider = 12;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00168360", D_0037AB50);
+
+INCLUDE_RODATA("_Unknown/tu_00168360", D_0037B260);
+
+INCLUDE_RODATA("_Unknown/tu_00168360", D_0037B2D8);
+

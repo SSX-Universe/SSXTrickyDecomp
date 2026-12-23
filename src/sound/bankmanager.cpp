@@ -396,6 +396,8 @@ INCLUDE_ASM("sound/bankmanager", BANK_Used__12cBankManageri);
 
 INCLUDE_ASM("sound/bankmanager", BANK_Status__12cBankManageri);
 
+INCLUDE_RODATA("sound/bankmanager", _vt$12cBankManager);
+
 INCLUDE_ASM("sound/bankmanager", __tf12cBankManager);
 
 INCLUDE_ASM("sound/bankmanager", func_0020A808);

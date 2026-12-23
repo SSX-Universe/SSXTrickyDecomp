@@ -386,6 +386,10 @@ cPadDevice::~cPadDevice()
 }
 #endif
 
+INCLUDE_RODATA("input/ps2pad", D_003857C0);
+
+INCLUDE_RODATA("input/ps2pad", _vt$10cPadDevice);
+
 INCLUDE_ASM("input/ps2pad", __tf10cPadDevice);
 
 INCLUDE_ASM("input/ps2pad", func_0017ABC0);

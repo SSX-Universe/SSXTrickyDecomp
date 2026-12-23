@@ -329,4 +329,6 @@ int cPS2VideoPlayer::unknownSlot5()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_002B9FD8", _vt$15cPS2VideoPlayer);
+
 INCLUDE_ASM("_Unknown/tu_002B9FD8", __tf15cPS2VideoPlayer);

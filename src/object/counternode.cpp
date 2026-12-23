@@ -141,6 +141,8 @@ void cControllerNode::func_0013ABF0()
 }
 #endif
 
+INCLUDE_RODATA("object/counternode", D_0036B0A8);
+
 INCLUDE_ASM("object/counternode", makeDead__FP15tInstanceRecordPC13tMakeDeadData);
 #ifdef SKIP_ASM
 void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
@@ -394,6 +396,14 @@ cCounterNode::~cCounterNode()
 }
 #endif
 
+INCLUDE_RODATA("object/counternode", _vt$12cCounterNode);
+
+INCLUDE_RODATA("object/counternode", _vt$12cRestoreNode);
+
+INCLUDE_RODATA("object/counternode", _vt$9cDeadNode);
+
+INCLUDE_RODATA("object/counternode", _vt$15cControllerNode);
+
 INCLUDE_ASM("object/counternode", __tf12cCounterNode);
 
 INCLUDE_ASM("object/counternode", signal__12cRestoreNodeif);
@@ -409,6 +419,8 @@ void cRestoreNode::expire(const bool runscript)
 {
 }
 #endif
+
+INCLUDE_RODATA("object/counternode", D_0036B488);
 
 INCLUDE_ASM("object/counternode", __tf12cRestoreNode);
 
@@ -432,6 +444,8 @@ void cDeadNode::expire(const bool runscript)
 {
 }
 #endif
+
+INCLUDE_RODATA("object/counternode", D_0036B4A8);
 
 INCLUDE_ASM("object/counternode", __tf9cDeadNode);
 
@@ -541,5 +555,7 @@ int cControllerNode::func_0013B7D0()
 #endif
 
 INCLUDE_ASM("object/counternode", __tf15cControllerNode);
+
+INCLUDE_RODATA("object/counternode", D_0036B4D8);
 
 INCLUDE_ASM("object/counternode", __tf17cCounterNodeState);

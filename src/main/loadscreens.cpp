@@ -398,6 +398,8 @@ int cStartScreen::unknownSlot3()
 }
 #endif
 
+INCLUDE_RODATA("main/loadscreens", _vt$12cStartScreen);
+
 INCLUDE_ASM("main/loadscreens", __tf12cStartScreen);
 
 INCLUDE_ASM("main/loadscreens", _$_12cStartScreen);
@@ -461,3 +463,18 @@ void func_00184580(tARGB* colour, float r, float g, float b)
     colour->B = b;
 }
 #endif
+
+INCLUDE_RODATA("main/loadscreens", jtbl_003877D0);
+
+INCLUDE_RODATA("main/loadscreens", D_00387840);
+
+INCLUDE_RODATA("main/loadscreens", jtbl_00387850);
+
+INCLUDE_RODATA("main/loadscreens", D_003878C0);
+
+INCLUDE_RODATA("main/loadscreens", D_003878C8);
+
+INCLUDE_RODATA("main/loadscreens", jtbl_003878E0);
+
+INCLUDE_RODATA("main/loadscreens", _vt$18cStartScreenSingle);
+

@@ -150,3 +150,6 @@ void func_002008F8(cObjUnknown346488* obj)
 INCLUDE_ASM("_Unknown/tu_002008F8", func_00201018);
 
 INCLUDE_ASM("_Unknown/tu_002008F8", func_00201098);
+
+INCLUDE_RODATA("_Unknown/tu_002008F8", D_0039AFB8);
+

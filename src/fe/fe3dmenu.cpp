@@ -628,6 +628,12 @@ INCLUDE_ASM("fe/fe3dmenu", _GLOBAL_$I$_$_9cFE3DMenu);
 
 INCLUDE_ASM("fe/fe3dmenu", onListNode__22cListFE3DWMenuFormatOpP9cListNode);
 
+INCLUDE_RODATA("fe/fe3dmenu", _vt$22cListFE3DWMenuFormatOp);
+
+INCLUDE_RODATA("fe/fe3dmenu", _vt$9cFE3DMenu);
+
+INCLUDE_RODATA("fe/fe3dmenu", _vt$36cListFE3DSetActiveDefaultStartDataOp);
+
 INCLUDE_ASM("fe/fe3dmenu", __tf22cListFE3DWMenuFormatOp);
 
 INCLUDE_ASM("fe/fe3dmenu", _$_22cListFE3DWMenuFormatOp);
@@ -757,6 +763,8 @@ INCLUDE_ASM("fe/fe3dmenu", func_0026FC00);
 INCLUDE_ASM("fe/fe3dmenu", func_0026FC08);
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026FC10);
+
+INCLUDE_RODATA("fe/fe3dmenu", D_003AD428);
 
 INCLUDE_ASM("fe/fe3dmenu", func_0026FC40);
 

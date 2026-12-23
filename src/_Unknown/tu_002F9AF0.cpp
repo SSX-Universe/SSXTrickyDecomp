@@ -10,6 +10,10 @@ INCLUDE_ASM("_Unknown/tu_002F9AF0", func_002F9B98);
 
 INCLUDE_ASM("_Unknown/tu_002F9AF0", func_002F9BD0);
 
+INCLUDE_RODATA("_Unknown/tu_002F9AF0", D_003BA368);
+
+INCLUDE_RODATA("_Unknown/tu_002F9AF0", D_003BA370);
+
 INCLUDE_ASM("_Unknown/tu_002F9AF0", func_002F9C08);
 
 INCLUDE_ASM("_Unknown/tu_002F9AF0", func_002F9C40);
@@ -17,6 +21,8 @@ INCLUDE_ASM("_Unknown/tu_002F9AF0", func_002F9C40);
 INCLUDE_ASM("_Unknown/tu_002F9AF0", func_002F9C78);
 
 INCLUDE_ASM("_Unknown/tu_002F9AF0", func_002F9CB0);
+
+INCLUDE_RODATA("_Unknown/tu_002F9AF0", D_003BA390);
 
 INCLUDE_ASM("_Unknown/tu_002F9AF0", func_002F9CE8);
 
@@ -33,6 +39,20 @@ INCLUDE_ASM("_Unknown/tu_002F9AF0", func_002F9E00);
 INCLUDE_ASM("_Unknown/tu_002F9AF0", func_002F9E38);
 
 INCLUDE_ASM("_Unknown/tu_002F9AF0", func_002F9E70);
+
+INCLUDE_RODATA("_Unknown/tu_002F9AF0", _vt$17__array_type_info);
+
+INCLUDE_RODATA("_Unknown/tu_002F9AF0", _vt$16__ptmd_type_info);
+
+INCLUDE_RODATA("_Unknown/tu_002F9AF0", _vt$16__ptmf_type_info);
+
+INCLUDE_RODATA("_Unknown/tu_002F9AF0", _vt$16__func_type_info);
+
+INCLUDE_RODATA("_Unknown/tu_002F9AF0", _vt$19__builtin_type_info);
+
+INCLUDE_RODATA("_Unknown/tu_002F9AF0", _vt$16__attr_type_info);
+
+INCLUDE_RODATA("_Unknown/tu_002F9AF0", _vt$19__pointer_type_info);
 
 INCLUDE_ASM("_Unknown/tu_002F9AF0", __tf17__array_type_info);
 

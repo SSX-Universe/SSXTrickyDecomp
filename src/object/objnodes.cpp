@@ -110,6 +110,12 @@ void cSkyBoxObjNode::func_0017DF00()
 
 INCLUDE_ASM("object/objnodes", _GLOBAL_$I$func_0017DF00__15cTerrainObjNode);
 
+INCLUDE_RODATA("object/objnodes", _vt$14cSkyBoxObjNode);
+
+INCLUDE_RODATA("object/objnodes", _vt$14cModelsObjNode);
+
+INCLUDE_RODATA("object/objnodes", _vt$15cTerrainObjNode);
+
 INCLUDE_ASM("object/objnodes", __tf14cSkyBoxObjNode);
 
 INCLUDE_ASM("object/objnodes", _$_14cModelsObjNode);

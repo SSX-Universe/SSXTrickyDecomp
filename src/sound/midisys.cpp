@@ -316,6 +316,8 @@ void func_00222040(void* block)
 }
 #endif
 
+INCLUDE_RODATA("sound/midisys", D_0039FD58);
+
 INCLUDE_ASM("sound/midisys", __8cMidiSysi14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 cMidiSys::cMidiSys(int MaxBanks, eSOUNDDEF_MODE audioMode)
@@ -431,6 +433,10 @@ void func_00222888()
     D_003D2A68.Vector.Z = 0.0f;
 }
 #endif
+
+INCLUDE_RODATA("sound/midisys", D_0039FD80);
+
+INCLUDE_RODATA("sound/midisys", _vt$8cMidiSys);
 
 INCLUDE_ASM("sound/midisys", __tf8cMidiSys);
 

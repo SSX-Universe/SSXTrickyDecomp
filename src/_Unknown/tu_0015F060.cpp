@@ -765,6 +765,18 @@ int cAIUnknown46C0::func_001613A0(cBoarderSequence* sequence)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_0015F060", D_00379180);
+
+INCLUDE_RODATA("_Unknown/tu_0015F060", D_00379190);
+
+INCLUDE_RODATA("_Unknown/tu_0015F060", D_003791D0);
+
+INCLUDE_RODATA("_Unknown/tu_0015F060", D_003791E8);
+
+INCLUDE_RODATA("_Unknown/tu_0015F060", D_00379260);
+
+INCLUDE_RODATA("_Unknown/tu_0015F060", D_003794B8);
+
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161400__14cAIUnknown46C0P16cBoarderSequence);
 #ifdef SKIP_ASM
 int cAIUnknown46C0::func_00161400(cBoarderSequence* sequence)

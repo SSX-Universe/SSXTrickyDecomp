@@ -120,3 +120,6 @@ int cVideoModule::unknownSlot3()
     return Unknown04;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_001864F8", _vt$12cVideoModule);
+

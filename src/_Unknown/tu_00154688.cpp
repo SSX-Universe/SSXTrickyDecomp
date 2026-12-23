@@ -282,6 +282,16 @@ cGameTrickInfo::~cGameTrickInfo()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00154688", D_0036FA80);
+
+INCLUDE_RODATA("_Unknown/tu_00154688", D_0036FA88);
+
+INCLUDE_RODATA("_Unknown/tu_00154688", D_0036FA90);
+
+INCLUDE_RODATA("_Unknown/tu_00154688", _vt$14cGameTrickInfo);
+
+INCLUDE_RODATA("_Unknown/tu_00154688", _vt$10cTrickInfo);
+
 INCLUDE_ASM("_Unknown/tu_00154688", __tf14cGameTrickInfo);
 
 INCLUDE_ASM("_Unknown/tu_00154688", func_001550C0__14cGameTrickInfoi);

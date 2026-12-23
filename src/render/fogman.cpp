@@ -394,6 +394,12 @@ int func_001CAD28(const void* a, const void* b)
 
 INCLUDE_ASM("render/fogman", _GLOBAL_$I$D_0033D810);
 
+INCLUDE_RODATA("render/fogman", _vt$13cPS2FogVolume);
+
+INCLUDE_RODATA("render/fogman", _vt$10cFogObjMan);
+
+INCLUDE_RODATA("render/fogman", _vt$10cFogVolume);
+
 INCLUDE_ASM("render/fogman", __tf13cPS2FogVolume);
 
 INCLUDE_ASM("render/fogman", __tf10cFogObjMan);

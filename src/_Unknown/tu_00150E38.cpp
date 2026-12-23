@@ -443,6 +443,8 @@ void cPlayer::func_00122E50(tComputerInput* input)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00150E38", D_0036F118);
+
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00152770__7cPlayerP6cInput);
 #ifdef SKIP_ASM
 // Sets up the player's pad from a button map file, and the rumble with it.
@@ -696,6 +698,10 @@ cInput* cPlayer::func_00153660()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00150E38", _vt$7cPlayer$8cBoarder);
+
+INCLUDE_RODATA("_Unknown/tu_00150E38", _vt$7cPlayer);
+
 INCLUDE_ASM("_Unknown/tu_00150E38", __tf7cPlayer);
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_001536C8__Fv);
@@ -746,5 +752,7 @@ void func_001536F0()
 INCLUDE_ASM("_Unknown/tu_00150E38", func_001536F8);
 
 INCLUDE_ASM("_Unknown/tu_00150E38", func_00153718);
+
+INCLUDE_RODATA("_Unknown/tu_00150E38", D_0036F2F8);
 
 INCLUDE_ASM("_Unknown/tu_00150E38", __tf12cPlayerState);

@@ -1709,6 +1709,8 @@ cFenceNode::cFenceNode(const int bucket, cBxReplayFrame* data) : cControllerNode
 }
 #endif
 
+INCLUDE_RODATA("object/railmannode", D_0036C390);
+
 INCLUDE_ASM("object/railmannode", makeNeighbour__10cFenceNodeP15tInstanceRecordb);
 #ifdef SKIP_ASM
 void cFenceNode::makeNeighbour(tInstanceRecord* pInst, bool bNext)
@@ -3379,9 +3381,63 @@ void cRailManNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/railmannode", _GLOBAL_$I$_$_11cRollerNode);
 
+INCLUDE_RODATA("object/railmannode", _vt$12cRailManNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$10cMovieNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$19cCollideEmitterNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$11cCameraNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$13cParticleNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$12cEmitterNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$17cTrickTriggerNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$13cMeshAnimNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$13cCrowdBoxNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$13cDebounceNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$12cCrackedNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$9cFlagNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$10cFenceNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$20cUVScrollTexFlipNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$12cTexFlipNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$8cTexFlip);
+
+INCLUDE_RODATA("object/railmannode", _vt$13cUVScrollNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$11cZBoostNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$17cTubeEndBoostNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$16cRandomBoostNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$13cLapBoostNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$10cBoostNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$9cRailNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$10cTimerNode);
+
+INCLUDE_RODATA("object/railmannode", _vt$11cRollerNode);
+
 INCLUDE_ASM("object/railmannode", __tf12cRailManNode);
 
+INCLUDE_RODATA("object/railmannode", D_0036DC20);
+
 INCLUDE_ASM("object/railmannode", __tf10cMovieNode);
+
+INCLUDE_RODATA("object/railmannode", D_0036DC38);
 
 INCLUDE_ASM("object/railmannode", __tf19cCollideEmitterNode);
 
@@ -3446,6 +3502,8 @@ void func_001493E0()
 {
 }
 
+INCLUDE_RODATA("object/railmannode", D_0036DC58);
+
 INCLUDE_ASM("object/railmannode", __tf11cCameraNode);
 
 INCLUDE_ASM("object/railmannode", _$_16cCameraNodeState);
@@ -3453,11 +3511,17 @@ INCLUDE_ASM("object/railmannode", _$_16cCameraNodeState);
 cCameraNodeState::~cCameraNodeState() {}
 #endif
 
+INCLUDE_RODATA("object/railmannode", D_0036DC78);
+
 INCLUDE_ASM("object/railmannode", __tf13cParticleNode);
 
 INCLUDE_ASM("object/railmannode", __tf12cEmitterNode);
 
+INCLUDE_RODATA("object/railmannode", D_0036DCA8);
+
 INCLUDE_ASM("object/railmannode", __tf17cTrickTriggerNode);
+
+INCLUDE_RODATA("object/railmannode", D_0036DCC8);
 
 INCLUDE_ASM("object/railmannode", __tf13cMeshAnimNode);
 
@@ -3468,6 +3532,8 @@ cCrowdBoxNode::~cCrowdBoxNode()
 }
 #endif
 
+INCLUDE_RODATA("object/railmannode", D_0036DCE8);
+
 INCLUDE_ASM("object/railmannode", __tf13cCrowdBoxNode);
 
 INCLUDE_ASM("object/railmannode", _$_13cDebounceNode);
@@ -3476,6 +3542,8 @@ cDebounceNode::~cDebounceNode()
 {
 }
 #endif
+
+INCLUDE_RODATA("object/railmannode", D_0036DD08);
 
 INCLUDE_ASM("object/railmannode", __tf13cDebounceNode);
 
@@ -3488,7 +3556,11 @@ cCrackedNode::~cCrackedNode()
 
 INCLUDE_ASM("object/railmannode", __tf12cCrackedNode);
 
+INCLUDE_RODATA("object/railmannode", D_0036DD38);
+
 INCLUDE_ASM("object/railmannode", __tf9cFlagNode);
+
+INCLUDE_RODATA("object/railmannode", D_0036DD58);
 
 INCLUDE_ASM("object/railmannode", __tf10cFenceNode);
 
@@ -3499,6 +3571,8 @@ cUVScrollTexFlipNode::~cUVScrollTexFlipNode()
 }
 #endif
 
+INCLUDE_RODATA("object/railmannode", D_0036DD78);
+
 INCLUDE_ASM("object/railmannode", __tf20cUVScrollTexFlipNode);
 
 INCLUDE_ASM("object/railmannode", _$_12cTexFlipNode);
@@ -3508,6 +3582,8 @@ cTexFlipNode::~cTexFlipNode()
 }
 #endif
 
+INCLUDE_RODATA("object/railmannode", D_0036DDA0);
+
 INCLUDE_ASM("object/railmannode", __tf12cTexFlipNode);
 
 INCLUDE_ASM("object/railmannode", _$_8cTexFlip);
@@ -3516,6 +3592,8 @@ cTexFlip::~cTexFlip()
 {
 }
 #endif
+
+INCLUDE_RODATA("object/railmannode", D_0036DDC0);
 
 INCLUDE_ASM("object/railmannode", __tf8cTexFlip);
 
@@ -3551,6 +3629,8 @@ t4Vector& func_001108D0(t4Vector& a, const t4Vector& b); // operator+= out of li
 t4Vector& func_001108D8(t4Vector& a, const t4Vector& b);
 #endif
 
+INCLUDE_RODATA("object/railmannode", D_0036DDF0);
+
 INCLUDE_ASM("object/railmannode", __tf11cZBoostNode);
 
 INCLUDE_ASM("object/railmannode", func_00149B60__Fii);
@@ -3568,6 +3648,8 @@ cTubeEndBoostNode::~cTubeEndBoostNode()
 }
 #endif
 
+INCLUDE_RODATA("object/railmannode", D_0036DE10);
+
 INCLUDE_ASM("object/railmannode", __tf17cTubeEndBoostNode);
 
 INCLUDE_ASM("object/railmannode", _$_16cRandomBoostNode);
@@ -3577,7 +3659,11 @@ cRandomBoostNode::~cRandomBoostNode()
 }
 #endif
 
+INCLUDE_RODATA("object/railmannode", D_0036DE38);
+
 INCLUDE_ASM("object/railmannode", __tf16cRandomBoostNode);
+
+INCLUDE_RODATA("object/railmannode", D_0036DE60);
 
 INCLUDE_ASM("object/railmannode", __tf13cLapBoostNode);
 
@@ -3595,7 +3681,11 @@ void cBoostNode::boostStart()
 }
 #endif
 
+INCLUDE_RODATA("object/railmannode", D_0036DE80);
+
 INCLUDE_ASM("object/railmannode", __tf10cBoostNode);
+
+INCLUDE_RODATA("object/railmannode", D_0036DEA0);
 
 INCLUDE_ASM("object/railmannode", __tf9cRailNode);
 
@@ -3605,6 +3695,8 @@ cTimerNode::~cTimerNode()
 {
 }
 #endif
+
+INCLUDE_RODATA("object/railmannode", D_0036DEC0);
 
 INCLUDE_ASM("object/railmannode", __tf10cTimerNode);
 
@@ -3663,6 +3755,8 @@ void cRollerNode::loseFocus()
     delete this;
 }
 #endif
+
+INCLUDE_RODATA("object/railmannode", D_0036DEE0);
 
 INCLUDE_ASM("object/railmannode", __tf11cRollerNode);
 
@@ -3759,7 +3853,13 @@ void func_0014A080(void* block)
 }
 #endif
 
+INCLUDE_RODATA("object/railmannode", D_0036DF00);
+
 INCLUDE_ASM("object/railmannode", __tf10cRigidBody);
+
+INCLUDE_RODATA("object/railmannode", D_0036E000);
+
+INCLUDE_RODATA("object/railmannode", D_0036E018);
 
 INCLUDE_ASM("object/railmannode", __tf16cRollerNodeState);
 

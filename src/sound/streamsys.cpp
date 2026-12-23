@@ -625,6 +625,8 @@ int cStreamSys::STREAM_ReleaseHoldCallback(cMonitorInstance* instance)
 }
 #endif
 
+INCLUDE_RODATA("sound/streamsys", _vt$10cStreamSys);
+
 INCLUDE_ASM("sound/streamsys", __tf10cStreamSys);
 
 INCLUDE_ASM("sound/streamsys", func_0022A348__FPv);

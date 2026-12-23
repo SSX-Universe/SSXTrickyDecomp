@@ -311,6 +311,8 @@ void func_001C9A18()
 }
 #endif
 
+INCLUDE_RODATA("visualfx/snowfall", _vt$12cSnowFallMan);
+
 INCLUDE_ASM("visualfx/snowfall", __tf12cSnowFallMan);
 
 INCLUDE_ASM("visualfx/snowfall", _$_12cSnowFallMan);

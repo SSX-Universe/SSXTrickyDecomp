@@ -238,12 +238,25 @@ class Object:
         return Function([self.word(section, start + p) for p in range(0, size, 4)], pointer, entry)
 
 
+def code_part(text):
+    """The lines of a split asm file outside its `.section .rodata` blocks"""
+    out, section = [], ".text"
+    for line in text.split("\n"):
+        if line.startswith(".section"):
+            section = line.split()[1]
+        elif section != ".rodata":
+            out.append(line)
+    return "\n".join(out)
+
+
 def retail_function(unit, name, retail):
     """Retail's Function from the split asm of an INCLUDE_ASM, or None. Its tables are read from the executable."""
     path = os.path.join(ROOT, "asm", "nonmatchings", unit, name + ".s")
     if not os.path.exists(path):
         return None
-    found = ASM_WORD.findall(open(path).read())
+    # Only the code: a function whose rodata splat migrated into its file (an owned .rodata piece, doc/data_sections.md)
+    # starts with a `.section .rodata` block holding its jump tables, whose words would read as instructions.
+    found = ASM_WORD.findall(code_part(open(path).read()))
     start = int(found[0][0], 16)
     words = [struct.unpack("<I", bytes.fromhex(word))[0] for _, word in found]
 

@@ -430,6 +430,10 @@ int func_00223C40(int index)
 }
 #endif
 
+INCLUDE_RODATA("sound/musicsys", D_0039FF00);
+
+INCLUDE_RODATA("sound/musicsys", D_0039FF18);
+
 INCLUDE_ASM("sound/musicsys", func_00223CA8__FPCcT0P8cMonitorScPfi);
 #ifdef SKIP_ASM
 cMusicStream* func_00223CA8(const char* path, const char* name, cMonitor* monitor, signed char volume, float* volControl,
@@ -742,6 +746,18 @@ void cMusicStream::ApplyDelay(cMusicSys* sys)
     sys->mDelay[sys->mInst].mTime = mDelayTime;
 }
 #endif
+
+INCLUDE_RODATA("sound/musicsys", D_003A0030);
+
+INCLUDE_RODATA("sound/musicsys", D_003A0040);
+
+INCLUDE_RODATA("sound/musicsys", D_003A0050);
+
+INCLUDE_RODATA("sound/musicsys", D_003A0058);
+
+INCLUDE_RODATA("sound/musicsys", D_003A0060);
+
+INCLUDE_RODATA("sound/musicsys", D_003A0068);
 
 INCLUDE_ASM("sound/musicsys", __9cMusicSysii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
@@ -1188,3 +1204,14 @@ int cMusicSys::MUSIC_LoopBankFreeCallback(cMonitorInstance* instance)
     return 1;
 }
 #endif
+
+INCLUDE_RODATA("sound/musicsys", D_003A0090);
+
+INCLUDE_RODATA("sound/musicsys", D_003A0098);
+
+INCLUDE_RODATA("sound/musicsys", D_003A00A0);
+
+INCLUDE_RODATA("sound/musicsys", D_003A00A8);
+
+INCLUDE_RODATA("sound/musicsys", _vt$9cMusicSys);
+

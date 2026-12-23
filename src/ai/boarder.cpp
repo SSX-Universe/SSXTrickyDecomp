@@ -2525,6 +2525,70 @@ void cBoarderHandler::func_0017DF00()
 }
 #endif
 
+INCLUDE_RODATA("ai/boarder", D_003661F0);
+
+INCLUDE_RODATA("ai/boarder", D_00366250);
+
+INCLUDE_RODATA("ai/boarder", D_00366300);
+
+INCLUDE_RODATA("ai/boarder", D_003663B0);
+
+INCLUDE_RODATA("ai/boarder", D_00366460);
+
+INCLUDE_RODATA("ai/boarder", D_00366510);
+
+INCLUDE_RODATA("ai/boarder", D_003665C0);
+
+INCLUDE_RODATA("ai/boarder", D_00366670);
+
+INCLUDE_RODATA("ai/boarder", D_00366720);
+
+INCLUDE_RODATA("ai/boarder", D_003667D0);
+
+INCLUDE_RODATA("ai/boarder", D_00366880);
+
+INCLUDE_RODATA("ai/boarder", D_00366930);
+
+INCLUDE_RODATA("ai/boarder", D_003669E0);
+
+INCLUDE_RODATA("ai/boarder", D_00366A90);
+
+INCLUDE_RODATA("ai/boarder", D_00366B40);
+
+INCLUDE_RODATA("ai/boarder", D_00366BF0);
+
+INCLUDE_RODATA("ai/boarder", D_00366CA0);
+
+INCLUDE_RODATA("ai/boarder", D_00366D50);
+
+INCLUDE_RODATA("ai/boarder", D_00366E00);
+
+INCLUDE_RODATA("ai/boarder", D_00366EB0);
+
+INCLUDE_RODATA("ai/boarder", D_00366F60);
+
+INCLUDE_RODATA("ai/boarder", D_00367010);
+
+INCLUDE_RODATA("ai/boarder", D_003670C0);
+
+INCLUDE_RODATA("ai/boarder", D_00367170);
+
+INCLUDE_RODATA("ai/boarder", D_00367220);
+
+INCLUDE_RODATA("ai/boarder", D_003672D0);
+
+INCLUDE_RODATA("ai/boarder", D_00367380);
+
+INCLUDE_RODATA("ai/boarder", D_00367430);
+
+INCLUDE_RODATA("ai/boarder", D_003674E0);
+
+INCLUDE_RODATA("ai/boarder", D_00367590);
+
+INCLUDE_RODATA("ai/boarder", _vt$8cBoarder);
+
+INCLUDE_RODATA("ai/boarder", _vt$13cBoarderCache);
+
 INCLUDE_ASM("ai/boarder", __tf15cBoarderHandler);
 
 INCLUDE_ASM("ai/boarder", _$_15cBoarderHandler);
@@ -2534,9 +2598,13 @@ cBoarderHandler::~cBoarderHandler()
 }
 #endif
 
+INCLUDE_RODATA("ai/boarder", D_003677D8);
+
 INCLUDE_ASM("ai/boarder", __tf22cWipeOutRecoverControl);
 
 INCLUDE_ASM("ai/boarder", _$_22cWipeOutRecoverControl);
+
+INCLUDE_RODATA("ai/boarder", D_003678F0);
 
 INCLUDE_ASM("ai/boarder", __tf15cWipeOutControl);
 
@@ -2554,21 +2622,31 @@ INCLUDE_ASM("ai/boarder", __tf12cSpinControl);
 
 INCLUDE_ASM("ai/boarder", _$_12cSpinControl);
 
+INCLUDE_RODATA("ai/boarder", D_00367950);
+
 INCLUDE_ASM("ai/boarder", __tf17cRailSlideControl);
 
 INCLUDE_ASM("ai/boarder", _$_17cRailSlideControl);
+
+INCLUDE_RODATA("ai/boarder", D_00367978);
 
 INCLUDE_ASM("ai/boarder", __tf15cPrewindControl);
 
 INCLUDE_ASM("ai/boarder", _$_15cPrewindControl);
 
+INCLUDE_RODATA("ai/boarder", D_003679A0);
+
 INCLUDE_ASM("ai/boarder", __tf18cNaturalAirControl);
 
 INCLUDE_ASM("ai/boarder", _$_18cNaturalAirControl);
 
+INCLUDE_RODATA("ai/boarder", D_003679C8);
+
 INCLUDE_ASM("ai/boarder", __tf18cLandNormalControl);
 
 INCLUDE_ASM("ai/boarder", _$_18cLandNormalControl);
+
+INCLUDE_RODATA("ai/boarder", D_003679F0);
 
 INCLUDE_ASM("ai/boarder", __tf16cLandHardControl);
 
@@ -2586,9 +2664,13 @@ INCLUDE_ASM("ai/boarder", __tf22cGateAnticipateControl);
 
 INCLUDE_ASM("ai/boarder", _$_22cGateAnticipateControl);
 
+INCLUDE_RODATA("ai/boarder", D_00367A60);
+
 INCLUDE_ASM("ai/boarder", __tf18cLessonWaitControl);
 
 INCLUDE_ASM("ai/boarder", _$_18cLessonWaitControl);
+
+INCLUDE_RODATA("ai/boarder", D_00367A88);
 
 INCLUDE_ASM("ai/boarder", __tf17cGate2BaseControl);
 
@@ -2598,9 +2680,13 @@ INCLUDE_ASM("ai/boarder", __tf17cResetWaitControl);
 
 INCLUDE_ASM("ai/boarder", _$_17cResetWaitControl);
 
+INCLUDE_RODATA("ai/boarder", D_00367AC8);
+
 INCLUDE_ASM("ai/boarder", __tf18cFinishLineControl);
 
 INCLUDE_ASM("ai/boarder", _$_18cFinishLineControl);
+
+INCLUDE_RODATA("ai/boarder", D_00367AF0);
 
 INCLUDE_ASM("ai/boarder", __tf19cFakieCruiseControl);
 
@@ -2614,9 +2700,13 @@ INCLUDE_ASM("ai/boarder", __tf14cCruiseControl);
 
 INCLUDE_ASM("ai/boarder", _$_14cCruiseControl);
 
+INCLUDE_RODATA("ai/boarder", D_00367B48);
+
 INCLUDE_ASM("ai/boarder", __tf12cBumpControl);
 
 INCLUDE_ASM("ai/boarder", _$_12cBumpControl);
+
+INCLUDE_RODATA("ai/boarder", D_00367B68);
 
 INCLUDE_ASM("ai/boarder", __tf12cVoidControl);
 
@@ -2626,9 +2716,13 @@ INCLUDE_ASM("ai/boarder", __tf21cWipeOutRecoverMotion);
 
 INCLUDE_ASM("ai/boarder", _$_21cWipeOutRecoverMotion);
 
+INCLUDE_RODATA("ai/boarder", D_00367BA0);
+
 INCLUDE_ASM("ai/boarder", __tf14cWipeOutMotion);
 
 INCLUDE_ASM("ai/boarder", _$_14cWipeOutMotion);
+
+INCLUDE_RODATA("ai/boarder", D_00367BC8);
 
 INCLUDE_ASM("ai/boarder", __tf13cStaticMotion);
 
@@ -2638,9 +2732,13 @@ INCLUDE_ASM("ai/boarder", __tf16cRailSlideMotion);
 
 INCLUDE_ASM("ai/boarder", _$_16cRailSlideMotion);
 
+INCLUDE_RODATA("ai/boarder", D_00367C00);
+
 INCLUDE_ASM("ai/boarder", __tf13cGroundMotion);
 
 INCLUDE_ASM("ai/boarder", _$_13cGroundMotion);
+
+INCLUDE_RODATA("ai/boarder", D_00367C20);
 
 INCLUDE_ASM("ai/boarder", __tf10cAirMotion);
 
@@ -2886,6 +2984,8 @@ void cBoarder::func_00122EA8()
 }
 #endif
 
+INCLUDE_RODATA("ai/boarder", D_00367C40);
+
 INCLUDE_ASM("ai/boarder", __tf8cBoarder);
 
 INCLUDE_ASM("ai/boarder", __13cBoarderState);
@@ -2933,6 +3033,8 @@ cBoarderCache::~cBoarderCache()
 {
 }
 #endif
+
+INCLUDE_RODATA("ai/boarder", D_00367C60);
 
 INCLUDE_ASM("ai/boarder", __tf13cBoarderCache);
 
@@ -3025,6 +3127,8 @@ void func_00123238(void* block)
 #endif
 
 INCLUDE_ASM("ai/boarder", __tf13cBoarderState);
+
+INCLUDE_RODATA("ai/boarder", D_00367D68);
 
 INCLUDE_ASM("ai/boarder", __tf15cAirMotionState);
 

@@ -782,6 +782,10 @@ INCLUDE_ASM("_Unknown/tu_00138210", _GLOBAL_$I$__9cComputerii);
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A5A0__9cComputeri);
 
+INCLUDE_RODATA("_Unknown/tu_00138210", D_0036A910);
+
+INCLUDE_RODATA("_Unknown/tu_00138210", D_0036A9C0);
+
 INCLUDE_ASM("_Unknown/tu_00138210", __tf9cComputer);
 
 INCLUDE_ASM("_Unknown/tu_00138210", _$_9cComputer);
@@ -824,5 +828,7 @@ void func_0013A780()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00138210", func_0013A788);
+
+INCLUDE_RODATA("_Unknown/tu_00138210", D_0036AA88);
 
 INCLUDE_ASM("_Unknown/tu_00138210", __tf14cComputerState);

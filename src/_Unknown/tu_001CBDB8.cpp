@@ -252,3 +252,6 @@ void cLensFXObjNode::func_001CC190()
     }
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_001CBDB8", _vt$14cLensFXObjNode);
+

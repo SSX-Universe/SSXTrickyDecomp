@@ -165,6 +165,8 @@ INCLUDE_ASM("sound/sndplayopts", OPTS_Current__12cSndPlayOpts);
 
 INCLUDE_ASM("sound/sndplayopts", OPTS_Instance__12cSndPlayOpts);
 
+INCLUDE_RODATA("sound/sndplayopts", _vt$12cSndPlayOpts);
+
 INCLUDE_ASM("sound/sndplayopts", __tf12cSndPlayOpts);
 
 INCLUDE_ASM("sound/sndplayopts", func_00227920__FPv);

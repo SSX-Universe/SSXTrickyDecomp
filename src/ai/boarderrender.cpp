@@ -1417,6 +1417,10 @@ void cBoarderHandler::func_00137020()
 }
 #endif
 
+INCLUDE_RODATA("ai/boarderrender", _vt$14cBoarderRender$8cBoarder);
+
+INCLUDE_RODATA("ai/boarderrender", D_00369C68);
+
 INCLUDE_ASM("ai/boarderrender", __tf14cBoarderRender);
 
 INCLUDE_ASM("ai/boarderrender", func_00137098__Fv);

@@ -767,4 +767,6 @@ unsigned int cPS2BezierMan::func_001DB8B0()
 }
 #endif
 
+INCLUDE_RODATA("render/ps2bezierman", _vt$13cPS2BezierMan);
+
 INCLUDE_ASM("render/ps2bezierman", __tf13cPS2BezierMan);

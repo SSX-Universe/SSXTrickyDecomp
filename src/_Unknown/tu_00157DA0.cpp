@@ -1196,6 +1196,8 @@ cBoarderSequence* tSkelSequenceList::func_0015A6C8(int id)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00157DA0", D_00379000);
+
 INCLUDE_ASM("_Unknown/tu_00157DA0", func_0015A700__17tSkelSequenceList);
 #ifdef SKIP_ASM
 cBoarderSequence* tSkelSequenceList::func_0015A700()
@@ -1203,3 +1205,6 @@ cBoarderSequence* tSkelSequenceList::func_0015A700()
     return new ("BdrSeq", 0xC0000000) cBoarderSequence;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00157DA0", _vt$16cBoarderSequence);
+

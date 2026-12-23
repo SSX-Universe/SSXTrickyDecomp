@@ -463,6 +463,14 @@ cFE3DGroup::~cFE3DGroup()
 
 INCLUDE_ASM("ui/uidef", __10cFE3DGroup);
 
+INCLUDE_RODATA("ui/uidef", _vt$10cFE3DGroup);
+
+INCLUDE_RODATA("ui/uidef", _vt$10cFE3DThing);
+
+INCLUDE_RODATA("ui/uidef", _vt$5cList);
+
+INCLUDE_RODATA("ui/uidef", _vt$9cListNode);
+
 INCLUDE_ASM("ui/uidef", __tf10cFE3DGroup);
 
 INCLUDE_ASM("ui/uidef", func_002AC860);
@@ -478,6 +486,12 @@ INCLUDE_ASM("ui/uidef", func_002AC870);
 #endif
 
 INCLUDE_ASM("ui/uidef", onListNode__17cListFE3DUpdateOpP9cListNode);
+
+INCLUDE_RODATA("ui/uidef", D_003B5C28);
+
+INCLUDE_RODATA("ui/uidef", D_003B5C48);
+
+INCLUDE_RODATA("ui/uidef", D_003B5C68);
 
 INCLUDE_ASM("ui/uidef", func_002AC8A8);
 

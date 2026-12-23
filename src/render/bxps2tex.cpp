@@ -2741,6 +2741,8 @@ bool func_001C7068(tTexStateNode* node, int a, int b)
 }
 #endif
 
+INCLUDE_RODATA("render/bxps2tex", _vt$13tPS2DrawState);
+
 INCLUDE_ASM("render/bxps2tex", func_001C7088__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
 int cPS2DrawStateMan::func_001C7088()
@@ -2830,6 +2832,8 @@ void tPS2DrawState::func_001C71B0()
     Unknown0A = -1;
 }
 #endif
+
+INCLUDE_RODATA("render/bxps2tex", D_00390B10);
 
 INCLUDE_ASM("render/bxps2tex", __tf13tPS2DrawState);
 

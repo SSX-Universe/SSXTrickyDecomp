@@ -30,6 +30,8 @@ cFE3DStateTitle::cFE3DStateTitle()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B20B0);
+
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__15cFE3DStateTitle);
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateTitle::func_002764A0()
@@ -47,6 +49,8 @@ cFE3DState* cFE3DStateTitle::func_002764A0()
     return state;
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2108);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__15cFE3DStateTitle);
 #ifdef SKIP_ASM
@@ -225,6 +229,48 @@ cFE3DState* cFE3DStateDVDContent::func_002764A0()
     return state;
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2238);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2248);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2258);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2278);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2290);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B22A0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B22B0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B22C0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B22D0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B22E0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B22F8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2308);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2318);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2330);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2340);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2350);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2360);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2370);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2380);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2390);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B23A0);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00276460__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
@@ -483,6 +529,30 @@ void cFE3DStateDVDContent::func_00276460()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2420);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2448);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2460);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2470);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2480);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2490);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B24A0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B24B0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B24C8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B24D8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B24E0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B24F0);
+
 INCLUDE_ASM("fe/fe3dstates_title", func_00296870__20cFE3DStateDVDContenti);
 #ifdef SKIP_ASM
 // Fills the list with what the DVD tells about one rider: the lines that start with a tilde are the questions.
@@ -616,6 +686,118 @@ void cFE3DStateDVDContent::func_00296870(int id)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2560);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2570);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2580);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2588);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2598);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B25A0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B25A8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B25B8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B25C0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B25D0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B25E0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B25E8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2608);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2610);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2618);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2638);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2640);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2648);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2658);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2668);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2670);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2680);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2690);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2698);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B26B0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B26C8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B26D0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B26E0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B26F8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2700);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2718);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2728);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2730);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2748);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2758);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2760);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2770);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2778);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2780);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2790);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2798);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B27A8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B27B0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B27C0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B27D0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B27E0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B27F0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B27F8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2810);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2818);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2820);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2830);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2838);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2840);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2848);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2858);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00297178__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
@@ -776,6 +958,16 @@ void cFE3DStateDVDContent::func_00297FA0()
     func_002763F0(list);
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B28F0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B28F8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2908);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2918);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2948);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_00298368__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
@@ -1387,6 +1579,10 @@ void cFE3DStateModeSelect::func_00276460()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2A38);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2A48);
+
 INCLUDE_ASM("fe/fe3dstates_title", func_00274DF0__20cFE3DStateModeSelectP10cFE3DState);
 #ifdef SKIP_ASM
 void cFE3DStateModeSelect::func_00274DF0(cFE3DState* other)
@@ -1623,6 +1819,10 @@ void cFE3DStateNumPlayers::func_0029AD28(cListNode* widget)
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2A80);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2A88);
+
 INCLUDE_ASM("fe/fe3dstates_title", func_002764A0__18cFE3DStateEventSel);
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateEventSel::func_002764A0()
@@ -1768,6 +1968,14 @@ void cFE3DStateEventSel::func_00276418()
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2AB8);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2AD0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2AE0);
+
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2AE8);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_002758C0__18cFE3DStateEventSelP11cFE3DWidgetT1);
 #ifdef SKIP_ASM
@@ -2058,6 +2266,8 @@ void cFE3DStateVenueSel::func_002758C0(cFE3DWidget* previous, cFE3DWidget* next)
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_title", D_003B2B28);
+
 INCLUDE_ASM("fe/fe3dstates_title", func_0029C010__18cFE3DStateVenueSelP11cFE3DWidget);
 #ifdef SKIP_ASM
 void cFE3DStateVenueSel::func_0029C010(cFE3DWidget* widget)
@@ -2289,6 +2499,22 @@ INCLUDE_ASM("fe/fe3dstates_title", func_0029D730);
 INCLUDE_ASM("fe/fe3dstates_title", func_0029D738);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029D740);
+
+INCLUDE_RODATA("fe/fe3dstates_title", _vt$18cFE3DStateUserName);
+
+INCLUDE_RODATA("fe/fe3dstates_title", _vt$18cFE3DStateVenueSel);
+
+INCLUDE_RODATA("fe/fe3dstates_title", _vt$22cFE3DStateDifficultSel);
+
+INCLUDE_RODATA("fe/fe3dstates_title", _vt$18cFE3DStateEventSel);
+
+INCLUDE_RODATA("fe/fe3dstates_title", _vt$20cFE3DStateNumPlayers);
+
+INCLUDE_RODATA("fe/fe3dstates_title", _vt$20cFE3DStateModeSelect);
+
+INCLUDE_RODATA("fe/fe3dstates_title", _vt$20cFE3DStateDVDContent);
+
+INCLUDE_RODATA("fe/fe3dstates_title", _vt$15cFE3DStateTitle);
 
 INCLUDE_ASM("fe/fe3dstates_title", func_0029D758);
 

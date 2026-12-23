@@ -8,6 +8,14 @@
 #include "sound/bxaudio.h"
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00115100", D_00365060);
+
+INCLUDE_RODATA("_Unknown/tu_00115100", D_00365078);
+
+INCLUDE_RODATA("_Unknown/tu_00115100", D_00365090);
+
+INCLUDE_RODATA("_Unknown/tu_00115100", D_003650A8);
+
 INCLUDE_ASM("_Unknown/tu_00115100", func_00115100__12cRaceHandlerR3cAI);
 #ifdef SKIP_ASM
 // 99.5%, see doc/problematic_functions.md

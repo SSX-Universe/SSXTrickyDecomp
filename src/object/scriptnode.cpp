@@ -203,6 +203,8 @@ void cScriptNode::func_0013BE78()
 }
 #endif
 
+INCLUDE_RODATA("object/scriptnode", D_0036B600);
+
 INCLUDE_ASM("object/scriptnode", func_0013BFD0__11cScriptNode);
 #ifdef SKIP_ASM
 // Runs the current command. Returns 1 to go on with the next one, 0 to wait and -1 to end the script.
@@ -582,6 +584,10 @@ tScriptRider* cScriptNode::func_0013D5C8()
 }
 #endif
 
+INCLUDE_RODATA("object/scriptnode", _vt$11cScriptNode);
+
 INCLUDE_ASM("object/scriptnode", __tf11cScriptNode);
+
+INCLUDE_RODATA("object/scriptnode", D_0036C0A0);
 
 INCLUDE_ASM("object/scriptnode", __tf16cScriptNodeState);

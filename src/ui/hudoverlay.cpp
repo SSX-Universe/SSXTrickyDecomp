@@ -44,6 +44,210 @@ inline cFont* cHUDOverlay::getFont()
 }
 #endif
 
+INCLUDE_RODATA("ui/hudoverlay", D_0038D020);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D060);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D078);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D090);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D0A8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D0C0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D0D8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D0F0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D108);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D120);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D138);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D150);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D168);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D180);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D198);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D1B0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D1C8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D1E0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D1F8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D210);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D228);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D240);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D258);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D270);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D288);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D2A0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D2B8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D2D0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D2E8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D300);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D318);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D330);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D348);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D360);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D378);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D390);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D3A8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D3C0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D3D8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D3F0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D408);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D420);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D438);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D450);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D468);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D480);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D498);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D4B0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D4C8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D4E0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D4F8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D510);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D528);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D540);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D558);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D570);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D588);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D5A0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D5B8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D5D0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D5E8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D600);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D618);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D630);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D648);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D660);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D678);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D690);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D6A8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D6C0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D6D8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D6F0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D708);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D720);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D738);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D750);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D768);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D780);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D798);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D7B0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D7C8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D7E0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D7F8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D810);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D828);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D840);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D858);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D870);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D888);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D8A0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D8B8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D8D0);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D8E8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D900);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D918);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D930);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D948);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D960);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D978);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D990);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D9A8);
+
+INCLUDE_RODATA("ui/hudoverlay", D_0038D9C0);
+
 INCLUDE_ASM("ui/hudoverlay", __11cHUDOverlay);
 #ifdef SKIP_ASM
 cHUDOverlay::cHUDOverlay()
@@ -1220,6 +1424,8 @@ void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, f
 }
 #endif
 
+INCLUDE_RODATA("ui/hudoverlay", D_0038DA60);
+
 INCLUDE_ASM("ui/hudoverlay", func_001A4F70__11cHUDOverlayiffff);
 #ifdef SKIP_ASM
 void cHUDOverlay::func_001A4F70(int index, float top, float left, float width, float height)
@@ -1718,6 +1924,8 @@ static tRGB HUDPurple = tRGB(0.5f, 0.0f, 0.5f);
 static tRGB HUDBlue = tRGB(0.0f, 0.0f, 1.0f);
 static tRGB HUDDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 #endif
+
+INCLUDE_RODATA("ui/hudoverlay", _vt$11cHUDOverlay);
 
 INCLUDE_ASM("ui/hudoverlay", __tf11cHUDOverlay);
 

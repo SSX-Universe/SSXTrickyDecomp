@@ -292,6 +292,10 @@ void cSplinePathNode::func_001FB350(float speed)
 }
 #endif
 
+INCLUDE_RODATA("object/splinepathnode", D_0039A6F8);
+
+INCLUDE_RODATA("object/splinepathnode", _vt$15cSplinePathNode);
+
 INCLUDE_ASM("object/splinepathnode", __tf15cSplinePathNode);
 
 INCLUDE_ASM("object/splinepathnode", _$_14cUnknown2514C0);
@@ -304,5 +308,7 @@ cUnknown2514C0::~cUnknown2514C0()
 INCLUDE_ASM("object/splinepathnode", func_001FB3E8);
 
 INCLUDE_ASM("object/splinepathnode", func_001FB428);
+
+INCLUDE_RODATA("object/splinepathnode", D_0039A798);
 
 INCLUDE_ASM("object/splinepathnode", __tf20cSplinePathNodeState);

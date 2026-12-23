@@ -17,6 +17,10 @@ cAI::~cAI()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00114C00", D_00364930);
+
+INCLUDE_RODATA("_Unknown/tu_00114C00", D_00364940);
+
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf15cEndRaceHandler);
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf12cRaceHandler);
@@ -24,6 +28,8 @@ INCLUDE_ASM("_Unknown/tu_00114C00", __tf12cRaceHandler);
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf17cStartRaceHandler);
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf17cCountdownHandler);
+
+INCLUDE_RODATA("_Unknown/tu_00114C00", D_003649B0);
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf15cPreRaceHandler);
 
@@ -58,6 +64,10 @@ void operator delete(void* block)
     }
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00114C00", _vt$21cReplayEndRaceHandler);
+
+INCLUDE_RODATA("_Unknown/tu_00114C00", _vt$20cSelectLessonHandler);
 
 INCLUDE_ASM("_Unknown/tu_00114C00", __tf8cAIState);
 

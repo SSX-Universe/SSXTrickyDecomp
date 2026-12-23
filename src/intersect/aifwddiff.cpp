@@ -204,6 +204,10 @@ tAIFwdDiff* cAIFwdDiffCache::func_002520C0()
 }
 #endif
 
+INCLUDE_RODATA("intersect/aifwddiff", _vt$15cAIFwdDiffCache);
+
+INCLUDE_RODATA("intersect/aifwddiff", _vt$8cBxCache);
+
 INCLUDE_ASM("intersect/aifwddiff", __tf15cAIFwdDiffCache);
 
 INCLUDE_ASM("intersect/aifwddiff", func_00252118__8cBxCache);

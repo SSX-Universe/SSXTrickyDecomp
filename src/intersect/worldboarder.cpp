@@ -166,3 +166,6 @@ void func_00257D80(void* block)
     }
 }
 #endif
+
+INCLUDE_RODATA("intersect/worldboarder", _vt$13cWorldBoarder);
+

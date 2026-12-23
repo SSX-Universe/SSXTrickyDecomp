@@ -186,6 +186,10 @@ void cMCOverlayManager::setTitleString(int file)
 }
 #endif
 
+INCLUDE_RODATA("main/memcard", D_00391EF0);
+
+INCLUDE_RODATA("main/memcard", D_00391EF8);
+
 INCLUDE_ASM("main/memcard", SetState__17cMCOverlayManageri);
 #ifdef SKIP_ASM
 void cMCOverlayManager::SetState(int state)
@@ -2169,6 +2173,8 @@ int cMCOverlayManager::func_001D3B00()
     return 0;
 }
 #endif
+
+INCLUDE_RODATA("main/memcard", _vt$17cMCOverlayManager);
 
 INCLUDE_ASM("main/memcard", __tf17cMCOverlayManager);
 

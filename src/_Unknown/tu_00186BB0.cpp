@@ -90,6 +90,18 @@ tMIR cResolutionMenu::onCommand(cMenuItem* item, int command)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388C70);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388C80);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388C90);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388CA0);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388CB8);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388CC8);
+
 INCLUDE_ASM("_Unknown/tu_00186BB0", __18cRenderOptionsMenu);
 #ifdef SKIP_ASM
 cRenderOptionsMenu::cRenderOptionsMenu()
@@ -139,6 +151,22 @@ void cRenderOptionsMenu::onChange(cMenuItem* item)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388CE8);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388CF0);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388CF8);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388D10);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388D18);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388D20);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388D38);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388D48);
+
 INCLUDE_ASM("_Unknown/tu_00186BB0", __18cBezierOptionsMenu);
 #ifdef SKIP_ASM
 cBezierOptionsMenu::cBezierOptionsMenu()
@@ -184,6 +212,8 @@ void cBezierOptionsMenu::onChange(cMenuItem* item)
     }
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388DB8);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __16cGameOptionsMenu);
 #ifdef SKIP_ASM
@@ -305,6 +335,40 @@ void cDebugMenu::onLoseFocus()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388E70);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388E78);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388E80);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388E88);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388EA0);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388EB0);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388EB8);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388EC0);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388EC8);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388ED8);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388F00);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388F10);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388F20);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388F30);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388F40);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388F50);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", D_00388F60);
+
 INCLUDE_ASM("_Unknown/tu_00186BB0", __16cSoundVolumeMenu);
 #ifdef SKIP_ASM
 cSoundVolumeMenu::cSoundVolumeMenu()
@@ -400,6 +464,18 @@ cSoundVolumeMenu* cDebugMenu::func_001883B8()
     return &SoundMenu;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", _vt$10cDebugMenu);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", _vt$16cSoundVolumeMenu);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", _vt$16cGameOptionsMenu);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", _vt$18cRenderOptionsMenu);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", _vt$15cResolutionMenu);
+
+INCLUDE_RODATA("_Unknown/tu_00186BB0", _vt$18cBezierOptionsMenu);
 
 INCLUDE_ASM("_Unknown/tu_00186BB0", __tf10cDebugMenu);
 

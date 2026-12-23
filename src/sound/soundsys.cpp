@@ -38,6 +38,8 @@ cSoundManager* cSoundSys::GetSoundManager()
 }
 #endif
 
+INCLUDE_RODATA("sound/soundsys", _vt$9cSoundSys);
+
 INCLUDE_ASM("sound/soundsys", __tf9cSoundSys);
 
 INCLUDE_ASM("sound/soundsys", func_00227AC0__FPv);

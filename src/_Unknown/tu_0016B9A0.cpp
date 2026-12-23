@@ -199,3 +199,6 @@ void tAIUnknown320C::func_0016BCA8()
     Unknown14 = RIVAL_RACE_FIRST;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_0016B9A0", D_0037EE18);
+

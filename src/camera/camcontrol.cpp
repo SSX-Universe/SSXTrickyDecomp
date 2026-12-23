@@ -296,6 +296,8 @@ void func_00178A28(float a, float b, float c, float d, int rider, int update)
 }
 #endif
 
+INCLUDE_RODATA("camera/camcontrol", D_00383920);
+
 INCLUDE_ASM("camera/camcontrol", func_00178BE8__Fif);
 #ifdef SKIP_ASM
 void func_00178BE8(int command, float scale)
@@ -388,5 +390,7 @@ int func_00178F40()
     return D_00337774;
 }
 #endif
+
+INCLUDE_RODATA("camera/camcontrol", _vt$11cCamControl);
 
 INCLUDE_ASM("camera/camcontrol", __tf11cCamControl);

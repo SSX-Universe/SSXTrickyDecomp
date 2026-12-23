@@ -670,3 +670,6 @@ void func_0019E760(void* block)
     }
 }
 #endif
+
+INCLUDE_RODATA("render/font", D_0038CA18);
+

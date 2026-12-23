@@ -51,3 +51,6 @@ void cBoarder::func_00124DD0(const t4Vector& normal, int arg)
     func_0011F608(2);
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00124DD0", D_00368540);
+

@@ -289,6 +289,8 @@ cFE3DWidget::~cFE3DWidget()
 
 INCLUDE_ASM("_Unknown/tu_002AD250", __11cFE3DWidgetP10cFE3DStateP11cFE3DWidget);
 
+INCLUDE_RODATA("_Unknown/tu_002AD250", _vt$11cFE3DWidget);
+
 INCLUDE_ASM("_Unknown/tu_002AD250", __tf11cFE3DWidget);
 
 INCLUDE_ASM("_Unknown/tu_002AD250", func_002ADCB8);

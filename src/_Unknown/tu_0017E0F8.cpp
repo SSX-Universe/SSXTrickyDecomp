@@ -961,6 +961,10 @@ cVideoLoadModule::~cVideoLoadModule()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_0017E0F8", _vt$16cVideoLoadModule);
+
+INCLUDE_RODATA("_Unknown/tu_0017E0F8", _vt$5cGame);
+
 INCLUDE_ASM("_Unknown/tu_0017E0F8", __tf16cVideoLoadModule);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_00181A48__14cUnknown337FE8RC4tRGB);

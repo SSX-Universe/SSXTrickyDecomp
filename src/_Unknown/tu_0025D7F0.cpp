@@ -24,3 +24,6 @@ cWorldLine::cWorldLine(const t4Vector& start, const t4Vector& end, float ideal, 
     boxCenter = (boxMin + boxMax) / 2.0f;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_0025D7F0", _vt$10cWorldLine);
+

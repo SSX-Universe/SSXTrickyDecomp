@@ -117,6 +117,8 @@ cWorldSphTree::~cWorldSphTree()
 }
 #endif
 
+INCLUDE_RODATA("intersect/worldsphtree", _vt$13cWorldSphTree);
+
 INCLUDE_ASM("intersect/worldsphtree", __tf13cWorldSphTree);
 
 INCLUDE_ASM("intersect/worldsphtree", func_00261AF8__FPv);

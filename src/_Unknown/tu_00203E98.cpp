@@ -686,3 +686,14 @@ void cUnknown205018::func_00205670(cAIUnknown4838* textures)
     }
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00203E98", D_0039E510);
+
+INCLUDE_RODATA("_Unknown/tu_00203E98", D_0039E518);
+
+INCLUDE_RODATA("_Unknown/tu_00203E98", D_0039E520);
+
+INCLUDE_RODATA("_Unknown/tu_00203E98", D_0039E528);
+
+INCLUDE_RODATA("_Unknown/tu_00203E98", D_0039E530);
+

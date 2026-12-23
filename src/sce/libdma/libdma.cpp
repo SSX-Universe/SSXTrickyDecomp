@@ -33,3 +33,6 @@ INCLUDE_ASM("sce/libdma/libdma", func_002E61A0);
 INCLUDE_ASM("sce/libdma/libdma", func_002E6270);
 
 INCLUDE_ASM("sce/libdma/libdma", func_002E6290);
+
+INCLUDE_RODATA("sce/libdma/libdma", D_003B91E8);
+

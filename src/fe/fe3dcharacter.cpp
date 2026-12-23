@@ -583,6 +583,8 @@ INCLUDE_ASM("fe/fe3dcharacter", func_00267E40__14cFE3DCharacteri);
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267E48__14cFE3DCharacter);
 
+INCLUDE_RODATA("fe/fe3dcharacter", _vt$14cFE3DCharacter);
+
 INCLUDE_ASM("fe/fe3dcharacter", __tf14cFE3DCharacter);
 
 INCLUDE_ASM("fe/fe3dcharacter", func_00267EA0);

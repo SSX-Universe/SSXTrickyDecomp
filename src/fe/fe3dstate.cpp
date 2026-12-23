@@ -33,6 +33,20 @@ extern tFE3DUnknown347F20 D_00347F20[17];
 extern const char D_003AE5C8[]; // an empty string
 int func_0026CE08(const tFE3DUnknown74* record);
 
+INCLUDE_RODATA("fe/fe3dstate", D_003AE4E0);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE510);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE51C);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE520);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE524);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE538);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE540);
+
 INCLUDE_ASM("fe/fe3dstate", __10cFE3DState);
 #ifdef SKIP_ASM
 cFE3DState::cFE3DState()
@@ -280,6 +294,8 @@ void cFE3DState::func_002720F8(int titleId, int commands, int duration)
     func_002763F0(Unknown44);
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE5C8);
 
 INCLUDE_ASM("fe/fe3dstate", func_00273F18__10cFE3DStatefi);
 #ifdef SKIP_ASM
@@ -657,6 +673,8 @@ void cFE3DState::func_00274F18()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstate", D_003AE5D8);
+
 INCLUDE_ASM("fe/fe3dstate", func_00275148__10cFE3DState);
 #ifdef SKIP_ASM
 void cFE3DState::func_00275148()
@@ -919,6 +937,32 @@ INCLUDE_ASM("fe/fe3dstate", unknownSlot19__13cFE3DTextIcon);
 
 INCLUDE_ASM("fe/fe3dstate", _$_13cFE3DTextIcon);
 
+INCLUDE_RODATA("fe/fe3dstate", D_003AE5E8);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE600);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE618);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE628);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE640);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE650);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE660);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE668);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE680);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AE688);
+
+INCLUDE_RODATA("fe/fe3dstate", _vt$13cFE3DTextIcon);
+
+INCLUDE_RODATA("fe/fe3dstate", _vt$15cFE3DWTextEntry);
+
+INCLUDE_RODATA("fe/fe3dstate", _vt$10cFE3DState);
+
 INCLUDE_ASM("fe/fe3dstate", __tf13cFE3DTextIcon);
 
 INCLUDE_ASM("fe/fe3dstate", func_00275DB8__15cFE3DWTextEntry);
@@ -1038,6 +1082,12 @@ INCLUDE_ASM("fe/fe3dstate", func_002764B8__10cFE3DState);
 INCLUDE_ASM("fe/fe3dstate", func_002764C8__10cFE3DState);
 
 INCLUDE_ASM("fe/fe3dstate", func_002764D8__10cFE3DState);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AEFD8);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AEFF0);
+
+INCLUDE_RODATA("fe/fe3dstate", D_003AF008);
 
 INCLUDE_ASM("fe/fe3dstate", __tf10cFE3DState);
 

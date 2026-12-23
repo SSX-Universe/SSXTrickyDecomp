@@ -311,6 +311,8 @@ void cPS2SoundManager::FreeBlock(tSoundBlock* block)
 }
 #endif
 
+INCLUDE_RODATA("sound/ps2soundman", _vt$16cPS2SoundManager);
+
 INCLUDE_ASM("sound/ps2soundman", __tf16cPS2SoundManager);
 
 INCLUDE_ASM("sound/ps2soundman", __tf13cSoundManager);

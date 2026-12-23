@@ -560,6 +560,8 @@ INCLUDE_ASM("_Unknown/tu_002B51D8", __10cFE3DWListP10cFE3DStateP11cFE3DWidgetiii
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", __10cFE3DWList);
 
+INCLUDE_RODATA("_Unknown/tu_002B51D8", _vt$10cFE3DWList);
+
 INCLUDE_ASM("_Unknown/tu_002B51D8", __tf10cFE3DWList);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6978);

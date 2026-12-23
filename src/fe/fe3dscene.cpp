@@ -385,6 +385,10 @@ int cFE3D::unknownSlot2()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dscene", D_003A8D38);
+
+INCLUDE_RODATA("fe/fe3dscene", D_003A8D48);
+
 INCLUDE_ASM("fe/fe3dscene", func_00182068__5cFE3D);
 #ifdef SKIP_ASM
 void cFE3D::func_00182068()
@@ -933,6 +937,10 @@ cFE3D::cFE3D()
 {
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dscene", _vt$5cFE3D);
+
+INCLUDE_RODATA("fe/fe3dscene", _vt$10cFE3DScene);
 
 INCLUDE_ASM("fe/fe3dscene", __tf5cFE3D);
 

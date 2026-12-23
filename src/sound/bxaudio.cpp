@@ -51,6 +51,24 @@ void func_002334B0(cBXAudio* audio); // unnamed
 void func_00230D78(cBXAudio* audio); // unnamed
 void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* pitch); // unnamed
 
+INCLUDE_RODATA("sound/bxaudio", D_0039E960);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039E970);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039E988);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039E9A0);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039E9B8);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039E9D8);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039E9F0);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EA08);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EA20);
+
 INCLUDE_ASM("sound/bxaudio", SSXAUDIO_Init__Fi);
 #ifdef SKIP_ASM
 void SSXAUDIO_Init(int mode)
@@ -412,6 +430,16 @@ void cBXAudio::func_0020F160(int character)
 }
 #endif
 
+INCLUDE_RODATA("sound/bxaudio", D_0039EA80);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EA88);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EA98);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EAA8);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EAB0);
+
 INCLUDE_ASM("sound/bxaudio", func_0020F430__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_0020F430()
@@ -509,6 +537,8 @@ void cBXAudio::EndWind()
     mWindPlaying = 0;
 }
 #endif
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EAD0);
 
 INCLUDE_ASM("sound/bxaudio", Surface__8cBXAudioP8cBoarder);
 #ifdef SKIP_ASM
@@ -751,6 +781,18 @@ void cBXAudio::StopAllRiderSounds()
     Unknown6E80 = 0;
 }
 #endif
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EB38);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EB40);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EB48);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EB50);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EB58);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EB60);
 
 INCLUDE_ASM("sound/bxaudio", func_00210C38__8cBXAudio);
 #ifdef SKIP_ASM
@@ -1068,6 +1110,22 @@ void cBXAudio::func_00211B58()
     }
 }
 #endif
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EC78);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EC80);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EC88);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EC90);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039EC98);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039ECA0);
+
+INCLUDE_RODATA("sound/bxaudio", jtbl_0039ECC0);
+
+INCLUDE_RODATA("sound/bxaudio", D_0039ECF0);
 
 INCLUDE_ASM("sound/bxaudio", SetCurrVolume__8cBXAudioif);
 #ifdef SKIP_ASM
@@ -3219,6 +3277,8 @@ void cBXAudio::func_0021C348(int* event)
 }
 #endif
 
+INCLUDE_RODATA("sound/bxaudio", D_0039F118);
+
 INCLUDE_ASM("sound/bxaudio", func_0021C370__8cBXAudioP16cMonitorInstance);
 #ifdef SKIP_ASM
 int cBXAudio::func_0021C370(cMonitorInstance* Inst)
@@ -3910,6 +3970,10 @@ void cBXAudio::func_0021E6E0(int value)
     Unknown7DD0 = value;
 }
 #endif
+
+INCLUDE_RODATA("sound/bxaudio", D_0039F1F8);
+
+INCLUDE_RODATA("sound/bxaudio", _vt$8cBXAudio);
 
 INCLUDE_ASM("sound/bxaudio", __tf8cBXAudio);
 

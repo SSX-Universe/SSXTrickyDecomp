@@ -300,6 +300,100 @@ int cInputParserUnknown::func_0017A148()
 }
 #endif
 
+INCLUDE_RODATA("input/input", D_00385488);
+
+INCLUDE_RODATA("input/input", D_00385490);
+
+INCLUDE_RODATA("input/input", D_00385498);
+
+INCLUDE_RODATA("input/input", D_003854A0);
+
+INCLUDE_RODATA("input/input", D_003854B0);
+
+INCLUDE_RODATA("input/input", D_003854C0);
+
+INCLUDE_RODATA("input/input", D_003854D0);
+
+INCLUDE_RODATA("input/input", D_003854D8);
+
+INCLUDE_RODATA("input/input", D_003854E8);
+
+INCLUDE_RODATA("input/input", D_003854F8);
+
+INCLUDE_RODATA("input/input", D_00385508);
+
+INCLUDE_RODATA("input/input", D_00385510);
+
+INCLUDE_RODATA("input/input", D_00385520);
+
+INCLUDE_RODATA("input/input", D_00385530);
+
+INCLUDE_RODATA("input/input", D_00385540);
+
+INCLUDE_RODATA("input/input", D_00385548);
+
+INCLUDE_RODATA("input/input", D_00385558);
+
+INCLUDE_RODATA("input/input", D_00385560);
+
+INCLUDE_RODATA("input/input", D_00385568);
+
+INCLUDE_RODATA("input/input", D_00385570);
+
+INCLUDE_RODATA("input/input", D_00385578);
+
+INCLUDE_RODATA("input/input", D_00385580);
+
+INCLUDE_RODATA("input/input", D_00385588);
+
+INCLUDE_RODATA("input/input", D_00385590);
+
+INCLUDE_RODATA("input/input", D_00385598);
+
+INCLUDE_RODATA("input/input", D_003855A0);
+
+INCLUDE_RODATA("input/input", D_003855A8);
+
+INCLUDE_RODATA("input/input", D_003855B8);
+
+INCLUDE_RODATA("input/input", D_003855C8);
+
+INCLUDE_RODATA("input/input", D_003855E0);
+
+INCLUDE_RODATA("input/input", D_003855F8);
+
+INCLUDE_RODATA("input/input", D_00385608);
+
+INCLUDE_RODATA("input/input", D_00385620);
+
+INCLUDE_RODATA("input/input", D_00385638);
+
+INCLUDE_RODATA("input/input", D_00385648);
+
+INCLUDE_RODATA("input/input", D_00385660);
+
+INCLUDE_RODATA("input/input", D_00385678);
+
+INCLUDE_RODATA("input/input", D_00385688);
+
+INCLUDE_RODATA("input/input", D_003856A0);
+
+INCLUDE_RODATA("input/input", D_003856B8);
+
+INCLUDE_RODATA("input/input", D_003856C8);
+
+INCLUDE_RODATA("input/input", D_003856E0);
+
+INCLUDE_RODATA("input/input", D_003856F8);
+
+INCLUDE_RODATA("input/input", D_00385708);
+
+INCLUDE_RODATA("input/input", D_00385720);
+
+INCLUDE_RODATA("input/input", D_00385738);
+
+INCLUDE_RODATA("input/input", D_00385740);
+
 INCLUDE_ASM("input/input", func_0017A1A8__19cInputParserUnknown);
 #ifdef SKIP_ASM
 // Whether the text is at the end of an entry ("};") or has run out; moves past the "};".
@@ -381,6 +475,8 @@ int cInput::func_0017A390()
     return Pad->Unknown2C;
 }
 #endif
+
+INCLUDE_RODATA("input/input", _vt$6cInput);
 
 INCLUDE_ASM("input/input", __tf6cInput);
 

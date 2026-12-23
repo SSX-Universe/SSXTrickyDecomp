@@ -177,6 +177,8 @@ void cUnknown1D3BB0::func_001D3C00(int selected)
 }
 #endif
 
+INCLUDE_RODATA("ui/mockupeditor", D_003924E8);
+
 INCLUDE_ASM("ui/mockupeditor", func_001D3E40__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
 void cUnknown1D3BB0::func_001D3E40()

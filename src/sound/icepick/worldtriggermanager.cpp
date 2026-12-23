@@ -515,6 +515,156 @@ void cWorldTriggerInstance::Reset()
 }
 #endif
 
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0B90);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0BB0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0BC8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0BE0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0BF8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0C18);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0C38);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0C58);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0C70);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0C88);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0CA8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0CC0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0CD8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0CF0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0D08);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0D28);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0D48);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0D68);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0D88);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0DA8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0DC0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0DD8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0DF0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0E08);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0E28);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0E48);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0E68);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0E88);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0EA0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0EB8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0ED0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0EE8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0F00);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0F18);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0F30);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0F50);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0F70);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0F90);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0FB0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0FD0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A0FF8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1010);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1030);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1050);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1070);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1090);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A10B8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A10D8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A10F8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1118);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1138);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1158);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1180);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A11A0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A11B8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A11D0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A11E8);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1200);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1220);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1240);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1260);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1280);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A12A0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A12C0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A12E0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1300);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1320);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1340);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1368);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1398);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A13B0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A13D0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A13F0);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", D_003A1410);
+
+INCLUDE_RODATA("sound/icepick/worldtriggermanager", jtbl_003A1430);
+
 INCLUDE_ASM("sound/icepick/worldtriggermanager", __20cWorldTriggerManager);
 #ifdef SKIP_ASM
 cWorldTriggerManager::cWorldTriggerManager()

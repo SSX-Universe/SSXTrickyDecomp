@@ -275,3 +275,6 @@ void func_001CBAF8(void* block)
     }
 }
 #endif
+
+INCLUDE_RODATA("object/keyframeanim", D_00391BA0);
+

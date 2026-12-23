@@ -23,6 +23,12 @@ int func_00234730(cBoarder* rider);
 int func_00234C38(cBXAudio* audio, cBoarder* rider, cBoarder* opponent);
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A25C0);
+
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A25D0);
+
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A25F0);
+
 INCLUDE_ASM("_Unknown/tu_002307F0", func_002307F0__Fi);
 #ifdef SKIP_ASM
 int func_002307F0(int value)
@@ -369,6 +375,18 @@ void cBXAudio::func_00231318()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A26E8);
+
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A26F0);
+
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A26F8);
+
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A2700);
+
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A2708);
+
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A2720);
+
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00231398__8cBXAudioi);
 #ifdef SKIP_ASM
 void cBXAudio::func_00231398(int value)
@@ -426,6 +444,8 @@ void cBXAudio::func_002314E0(int index)
     func_00228BD8(0, 0, 0, 0, 0.0f);
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A2750);
 
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00231548__FP8cBXAudio);
 #ifdef SKIP_ASM
@@ -1999,6 +2019,8 @@ void cBXAudio::func_00232498(cBoarder* rider, const tTrickNameDef* trick, int po
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A2CB0);
+
 INCLUDE_ASM("_Unknown/tu_002307F0", func_00233138__FPiiii);
 #ifdef SKIP_ASM
 void func_00233138(int* mask, int round, int place, int mode)
@@ -2992,3 +3014,8 @@ void cBXAudio::func_002355C8()
     }
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A3528);
+
+INCLUDE_RODATA("_Unknown/tu_002307F0", D_003A38E8);
+

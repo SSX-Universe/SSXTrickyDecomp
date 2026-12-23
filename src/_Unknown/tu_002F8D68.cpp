@@ -18,6 +18,18 @@ INCLUDE_ASM("_Unknown/tu_002F8D68", func_002F8F08);
 
 INCLUDE_ASM("_Unknown/tu_002F8D68", func_002F90E0);
 
+INCLUDE_RODATA("_Unknown/tu_002F8D68", _vt$17__class_type_info);
+
+INCLUDE_RODATA("_Unknown/tu_002F8D68", _vt$14__si_type_info);
+
+INCLUDE_RODATA("_Unknown/tu_002F8D68", _vt$16__user_type_info);
+
+INCLUDE_RODATA("_Unknown/tu_002F8D68", _vt$10bad_typeid);
+
+INCLUDE_RODATA("_Unknown/tu_002F8D68", _vt$8bad_cast);
+
+INCLUDE_RODATA("_Unknown/tu_002F8D68", _vt$9type_info);
+
 INCLUDE_ASM("_Unknown/tu_002F8D68", cxxabi____class_type_info_____class_type_info);
 
 INCLUDE_ASM("_Unknown/tu_002F8D68", func_002F9150);

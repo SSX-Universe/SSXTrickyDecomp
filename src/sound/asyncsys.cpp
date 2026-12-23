@@ -237,6 +237,8 @@ INCLUDE_ASM("sound/asyncsys", ASYNCSYS_GetCurrOperationUserHandle__9cAsyncSys);
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Busy__9cAsyncSys);
 
+INCLUDE_RODATA("sound/asyncsys", _vt$9cAsyncSys);
+
 INCLUDE_ASM("sound/asyncsys", __tf9cAsyncSys);
 
 INCLUDE_ASM("sound/asyncsys", _$_11cCircBuffer);

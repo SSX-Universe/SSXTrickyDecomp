@@ -603,3 +603,6 @@ void tAIUnknown320C::func_0016D300()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0016BCB0", _GLOBAL_$I$func_0016BCB0__14tAIUnknown320C);
+
+INCLUDE_RODATA("_Unknown/tu_0016BCB0", D_0037EE40);
+

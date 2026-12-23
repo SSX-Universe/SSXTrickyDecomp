@@ -36,6 +36,10 @@ INCLUDE_ASM("_Unknown/tu_002F67B0", func_002F6DE8);
 
 INCLUDE_ASM("_Unknown/tu_002F67B0", func_002F6E18);
 
+INCLUDE_RODATA("_Unknown/tu_002F67B0", _vt$13bad_exception);
+
+INCLUDE_RODATA("_Unknown/tu_002F67B0", _vt$9exception);
+
 INCLUDE_ASM("_Unknown/tu_002F67B0", __tf13bad_exception);
 
 INCLUDE_ASM("_Unknown/tu_002F67B0", func_002F6E80);

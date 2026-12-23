@@ -71,6 +71,20 @@ void func_001A6BA0(int time, unsigned short* out)
 }
 #endif
 
+INCLUDE_RODATA("ui/overlayman", D_0038E200);
+
+INCLUDE_RODATA("ui/overlayman", D_0038E208);
+
+INCLUDE_RODATA("ui/overlayman", D_0038E210);
+
+INCLUDE_RODATA("ui/overlayman", D_0038E218);
+
+INCLUDE_RODATA("ui/overlayman", D_0038E220);
+
+INCLUDE_RODATA("ui/overlayman", D_0038E280);
+
+INCLUDE_RODATA("ui/overlayman", D_0038E290);
+
 INCLUDE_ASM("ui/overlayman", func_001A6C90__FiPUs);
 #ifdef SKIP_ASM
 // Writes a time in hundredths of a second as text, with a minus sign for a negative one.
@@ -1915,6 +1929,10 @@ void cPauseMenuOverlay::func_001AC7E0()
 }
 #endif
 
+INCLUDE_RODATA("ui/overlayman", D_0038E328);
+
+INCLUDE_RODATA("ui/overlayman", D_0038E330);
+
 INCLUDE_ASM("ui/overlayman", func_001ACE00__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
 void cPauseMenuOverlay::func_001ACE00()
@@ -2049,6 +2067,10 @@ void cPauseMenuOverlay::func_001AD198()
     page->Unknown118 = &cPauseMenuOverlay::func_001AD628;
 }
 #endif
+
+INCLUDE_RODATA("ui/overlayman", D_0038E380);
+
+INCLUDE_RODATA("ui/overlayman", D_0038E388);
 
 INCLUDE_ASM("ui/overlayman", func_001AD628__17cPauseMenuOverlay);
 #ifdef SKIP_ASM
@@ -3545,6 +3567,8 @@ void cRaceResultsOverlay::func_001C0058()
     }
 }
 #endif
+
+INCLUDE_RODATA("ui/overlayman", D_0038E448);
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__19cRaceResultsOverlay);
 #ifdef SKIP_ASM
@@ -5888,6 +5912,8 @@ void cSelectNextEventOverlay::func_001C0050(int arg)
 }
 #endif
 
+INCLUDE_RODATA("ui/overlayman", D_0038E5F0);
+
 INCLUDE_ASM("ui/overlayman", func_001A88F8__23cSelectNextEventOverlay);
 #ifdef SKIP_ASM
 void cSelectNextEventOverlay::func_001A88F8()
@@ -6166,6 +6192,62 @@ INCLUDE_ASM("ui/overlayman", _$_23cSelectNextEventOverlay);
 
 INCLUDE_ASM("ui/overlayman", __23cSelectNextEventOverlayi);
 
+INCLUDE_RODATA("ui/overlayman", D_0038E618);
+
+INCLUDE_RODATA("ui/overlayman", _vt$23cSelectNextEventOverlay);
+
+INCLUDE_RODATA("ui/overlayman", D_0038E878);
+
+INCLUDE_RODATA("ui/overlayman", D_0038E910);
+
+INCLUDE_RODATA("ui/overlayman", D_0038EAD8);
+
+INCLUDE_RODATA("ui/overlayman", _vt$25cPointDistributionOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$24cLessonControllerOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$14cLessonOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$17cBlackFadeOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$20cPopAsyncLoadOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$17cPopFinishOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$17cCountdownOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$17cPauseMenuOverlay$16cBackdropOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$17cPauseMenuOverlay);
+
+INCLUDE_RODATA("ui/overlayman", D_0038F328);
+
+INCLUDE_RODATA("ui/overlayman", D_0038F3C0);
+
+INCLUDE_RODATA("ui/overlayman", D_0038F458);
+
+INCLUDE_RODATA("ui/overlayman", D_0038F4F0);
+
+INCLUDE_RODATA("ui/overlayman", D_0038F588);
+
+INCLUDE_RODATA("ui/overlayman", D_0038F620);
+
+INCLUDE_RODATA("ui/overlayman", D_0038F7E8);
+
+INCLUDE_RODATA("ui/overlayman", D_0038F880);
+
+INCLUDE_RODATA("ui/overlayman", _vt$12cSaveOverlay$16cBackdropOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$12cSaveOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$16cBackdropOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$14cScreenOverlay);
+
+INCLUDE_RODATA("ui/overlayman", _vt$11cOverlayMan);
+
+INCLUDE_RODATA("ui/overlayman", D_00390038);
+
 INCLUDE_ASM("ui/overlayman", __tf23cSelectNextEventOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001BDD88__23cSelectNextVenueOverlayb);
@@ -6175,6 +6257,8 @@ INCLUDE_ASM("ui/overlayman", func_001C01B0__23cSelectNextVenueOverlay);
 INCLUDE_ASM("ui/overlayman", _$_23cSelectNextVenueOverlay);
 
 INCLUDE_ASM("ui/overlayman", __23cSelectNextVenueOverlayi);
+
+INCLUDE_RODATA("ui/overlayman", D_00390378);
 
 INCLUDE_ASM("ui/overlayman", __tf23cSelectNextVenueOverlay);
 
@@ -6251,6 +6335,8 @@ INCLUDE_ASM("ui/overlayman", __tf16cUnlockedOverlay);
 INCLUDE_ASM("ui/overlayman", func_001C01A0__16cHelpRaceOverlay);
 
 INCLUDE_ASM("ui/overlayman", _$_16cHelpRaceOverlay);
+
+INCLUDE_RODATA("ui/overlayman", D_00390488);
 
 INCLUDE_ASM("ui/overlayman", __tf16cHelpRaceOverlay);
 
@@ -6356,6 +6442,8 @@ INCLUDE_ASM("ui/overlayman", func_001BFC40__C15cResultsOverlayi);
 
 INCLUDE_ASM("ui/overlayman", _$_15cResultsOverlay);
 
+INCLUDE_RODATA("ui/overlayman", D_00390508);
+
 INCLUDE_ASM("ui/overlayman", __tf15cResultsOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001D3B00__12cSaveOverlay);
@@ -6367,11 +6455,15 @@ INCLUDE_ASM("ui/overlayman", func_001BFDF8__12cSaveOverlayi);
 INCLUDE_ASM("ui/overlayman", _$_12cSaveOverlay);
 // Defined inline in saveoverlay.h.
 
+INCLUDE_RODATA("ui/overlayman", D_00390530);
+
 INCLUDE_ASM("ui/overlayman", __tf12cSaveOverlay);
 
 INCLUDE_ASM("ui/overlayman", func_001BFF68__C16cBackdropOverlay);
 
 INCLUDE_ASM("ui/overlayman", _$_16cBackdropOverlay);
+
+INCLUDE_RODATA("ui/overlayman", D_00390548);
 
 INCLUDE_ASM("ui/overlayman", __tf16cBackdropOverlay);
 
@@ -6496,3 +6588,12 @@ void cUnknown337FE8::func_001C0328(float a, float r, float g, float b)
     Colour.B = b;
 }
 #endif
+
+INCLUDE_RODATA("ui/overlayman", D_00390810);
+
+INCLUDE_RODATA("ui/overlayman", D_00390828);
+
+INCLUDE_RODATA("ui/overlayman", D_00390838);
+
+INCLUDE_RODATA("ui/overlayman", D_00390848);
+

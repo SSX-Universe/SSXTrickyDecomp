@@ -134,6 +134,8 @@ void func_001DB9B0(void* block)
 }
 #endif
 
+INCLUDE_RODATA("render/ps2graphicsman", _vt$10cBezierMan);
+
 INCLUDE_ASM("render/ps2graphicsman", construct__9cLightMan);
 #ifdef SKIP_ASM
 // The PS2 build always makes the PS2 light manager.
@@ -1156,6 +1158,8 @@ void cPS2GraphicsMan::func_001DEC38(int force)
     } while (iter != 0);
 }
 #endif
+
+INCLUDE_RODATA("render/ps2graphicsman", D_003931D8);
 
 INCLUDE_ASM("render/ps2graphicsman", CreateGridMesh__15cPS2GraphicsManiii);
 #ifdef SKIP_ASM
@@ -2904,6 +2908,8 @@ bool cPS2GraphicsMan::UploadImage(int unknown1, int unknown2, int unknown3, int 
 }
 #endif
 
+INCLUDE_RODATA("render/ps2graphicsman", D_00393550);
+
 INCLUDE_ASM("render/ps2graphicsman", UploadImageRows__15cPS2GraphicsManiiiiiiii);
 #ifdef SKIP_ASM
 // 95.3%, see doc/problematic_functions.md
@@ -3795,6 +3801,16 @@ bool cPS2GridMesh::IsOk()
     return mbOK;
 }
 #endif
+
+INCLUDE_RODATA("render/ps2graphicsman", _vt$12cPS2GridMesh);
+
+INCLUDE_RODATA("render/ps2graphicsman", _vt$15cPS2GraphicsMan);
+
+INCLUDE_RODATA("render/ps2graphicsman", _vt$12cPS2LightMan);
+
+INCLUDE_RODATA("render/ps2graphicsman", _vt$9cGridMesh);
+
+INCLUDE_RODATA("render/ps2graphicsman", _vt$12cGraphicsMan);
 
 INCLUDE_ASM("render/ps2graphicsman", __tf12cPS2GridMesh);
 

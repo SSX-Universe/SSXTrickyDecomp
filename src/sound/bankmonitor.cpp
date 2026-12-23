@@ -781,6 +781,8 @@ cBankMonitorInstance* cBankMonitor::BANKMONITOR_GetInstance(int Index)
 }
 #endif
 
+INCLUDE_RODATA("sound/bankmonitor", _vt$12cBankMonitor);
+
 INCLUDE_ASM("sound/bankmonitor", __tf12cBankMonitor);
 
 INCLUDE_ASM("sound/bankmonitor", func_0020C4B8__FPv);

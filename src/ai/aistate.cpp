@@ -241,6 +241,10 @@ void cStartRaceHandler::OnLoseState(cAI& ai)
 }
 #endif
 
+INCLUDE_RODATA("ai/aistate", D_00364620);
+
+INCLUDE_RODATA("ai/aistate", D_00364628);
+
 INCLUDE_ASM("ai/aistate", OnGainState__17cCountdownHandlerR3cAI);
 #ifdef SKIP_ASM
 void cCountdownHandler::OnGainState(cAI& ai)
@@ -795,6 +799,22 @@ static tRGB Navy = tRGB(0.0f, 0.0f, 0.5f);
 INCLUDE_ASM("ai/aistate", _$_7cPostAI);
 
 INCLUDE_ASM("ai/aistate", __7cPostAIi);
+
+INCLUDE_RODATA("ai/aistate", _vt$7cPostAI);
+
+INCLUDE_RODATA("ai/aistate", _vt$6cPreAI);
+
+INCLUDE_RODATA("ai/aistate", _vt$3cAI);
+
+INCLUDE_RODATA("ai/aistate", _vt$15cEndRaceHandler);
+
+INCLUDE_RODATA("ai/aistate", _vt$12cRaceHandler);
+
+INCLUDE_RODATA("ai/aistate", _vt$17cStartRaceHandler);
+
+INCLUDE_RODATA("ai/aistate", _vt$17cCountdownHandler);
+
+INCLUDE_RODATA("ai/aistate", _vt$15cPreRaceHandler);
 
 INCLUDE_ASM("ai/aistate", __tf7cPostAI);
 

@@ -272,6 +272,14 @@ void cApplication::func_0017C118()
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_0017B748", _vt$12cApplication);
+
+INCLUDE_RODATA("_Unknown/tu_0017B748", D_00386118);
+
+INCLUDE_RODATA("_Unknown/tu_0017B748", D_00386128);
+
+INCLUDE_RODATA("_Unknown/tu_0017B748", _vt$7cAppMan);
+
 INCLUDE_ASM("_Unknown/tu_0017B748", AlsoInitLocale___12cApplicationi);
 #ifdef SKIP_ASM
 // Loads the text of a language (0 American, 1 British) and makes it the current one.
@@ -521,3 +529,6 @@ void func_0017C4F0(void* block)
     }
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_0017B748", D_00386380);
+

@@ -407,4 +407,6 @@ void cPS2Device::func_0017AA80(tPadDeviceState* in)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_0017AD10", _vt$10cPS2Device);
+
 INCLUDE_ASM("_Unknown/tu_0017AD10", __tf10cPS2Device);

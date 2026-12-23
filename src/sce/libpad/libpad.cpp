@@ -60,3 +60,14 @@ INCLUDE_ASM("sce/libpad/libpad", func_002E81B8);
 INCLUDE_ASM("sce/libpad/libpad", func_002E8220);
 
 INCLUDE_ASM("sce/libpad/libpad", func_002E8288);
+
+INCLUDE_RODATA("sce/libpad/libpad", D_003B9330);
+
+INCLUDE_RODATA("sce/libpad/libpad", D_003B9338);
+
+INCLUDE_RODATA("sce/libpad/libpad", D_003B9340);
+
+INCLUDE_RODATA("sce/libpad/libpad", D_003B9348);
+
+INCLUDE_RODATA("sce/libpad/libpad", D_003B9358);
+

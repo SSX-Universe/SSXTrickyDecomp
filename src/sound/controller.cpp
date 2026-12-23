@@ -114,4 +114,6 @@ void func_0021EBD8()
 }
 #endif
 
+INCLUDE_RODATA("sound/controller", _vt$11cController);
+
 INCLUDE_ASM("sound/controller", __tf11cController);

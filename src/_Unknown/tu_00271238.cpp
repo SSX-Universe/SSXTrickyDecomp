@@ -271,3 +271,6 @@ void cFE3DSoundBase::func_002714B0(signed char value)
 void cFE3DSoundBase::func_002714B8(int value)
 {
 }
+
+INCLUDE_RODATA("_Unknown/tu_00271238", _vt$14cFE3DSoundBase);
+

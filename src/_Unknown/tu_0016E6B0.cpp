@@ -14,6 +14,8 @@ CamDirector::CamDirector(const char* name)
 
 INCLUDE_ASM("_Unknown/tu_0016E6B0", func_0016E6F0);
 
+INCLUDE_RODATA("_Unknown/tu_0016E6B0", _vt$11CamDirector);
+
 INCLUDE_ASM("_Unknown/tu_0016E6B0", __tf11CamDirector);
 
 INCLUDE_ASM("_Unknown/tu_0016E6B0", _$_11CamDirector);

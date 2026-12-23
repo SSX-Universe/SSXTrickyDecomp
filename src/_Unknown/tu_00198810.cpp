@@ -344,6 +344,8 @@ void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C338);
+
 INCLUDE_ASM("_Unknown/tu_00198810", func_0013B760__15cAnimObjectNode);
 #ifdef SKIP_ASM
 // Makes the bounds: a cube around the instance that holds it whichever way it is turned.
@@ -723,7 +725,19 @@ cAnimTexFlipNode::~cAnimTexFlipNode()
 {}
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C358);
+
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C368);
+
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C460);
+
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C558);
+
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C650);
+
 INCLUDE_ASM("_Unknown/tu_00198810", __tf16cAnimTexFlipNode);
+
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C780);
 
 INCLUDE_ASM("_Unknown/tu_00198810", __tf14cAnimComboNode);
 
@@ -732,6 +746,8 @@ INCLUDE_ASM("_Unknown/tu_00198810", _$_14cAnimDeltaNode);
 cAnimDeltaNode::~cAnimDeltaNode()
 {}
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C7A8);
 
 INCLUDE_ASM("_Unknown/tu_00198810", __tf14cAnimDeltaNode);
 
@@ -758,6 +774,8 @@ int cAnimObjectNode::func_0013B7B0()
     return Bounds != 0;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C7D0);
 
 INCLUDE_ASM("_Unknown/tu_00198810", __tf15cAnimObjectNode);
 
@@ -799,7 +817,13 @@ void func_0019AED0(void* block)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C7F0);
+
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C800);
+
 INCLUDE_ASM("_Unknown/tu_00198810", __tf20cAnimObjectNodeState);
+
+INCLUDE_RODATA("_Unknown/tu_00198810", D_0038C910);
 
 INCLUDE_ASM("_Unknown/tu_00198810", __tf19cAnimComboNodeState);
 

@@ -44,6 +44,8 @@ void func_00174C30();
 void func_00178968(float* a, float* b, float* c, float* d, int* rider);
 void func_00178A28(float a, float b, float c, float d, int rider, int arg);
 
+INCLUDE_RODATA("replay/replay", D_0038A0A0);
+
 INCLUDE_ASM("replay/replay", isPauseAI__C7cReplay);
 #ifdef SKIP_ASM
 // Whether the AI should hold still for the current replay state (SSX 3's isPauseAI, older layout).
@@ -3244,3 +3246,8 @@ void func_00195770(void* block)
     }
 }
 #endif
+
+INCLUDE_RODATA("replay/replay", D_0038A3F8);
+
+INCLUDE_RODATA("replay/replay", D_0038AAC0);
+

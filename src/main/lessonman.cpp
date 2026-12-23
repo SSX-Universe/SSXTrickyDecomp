@@ -57,6 +57,8 @@ void func_0014D138(cLessonMan* man, cScreenOverlay* overlay);
 void func_0014D320(cLessonMan* man, cScreenOverlay* overlay);
 #endif
 
+INCLUDE_RODATA("main/lessonman", D_0036E3E0);
+
 INCLUDE_ASM("main/lessonman", __10cLessonManP13cAsyncBdrLoadi);
 #ifdef SKIP_ASM
 // Loads the pictures of the trick pages and the rider's tutorial, and maps the pad as the button map file says.
@@ -181,6 +183,8 @@ void cLessonMan::func_0014B5A8()
     func_0014BAA8(kLessonStateInit);
 }
 #endif
+
+INCLUDE_RODATA("main/lessonman", D_0036E450);
 
 INCLUDE_ASM("main/lessonman", func_0014B638__10cLessonMan);
 #ifdef SKIP_ASM
@@ -914,6 +918,12 @@ void cLessonInitHandler::OnGainState(cLessonMan& man)
 }
 #endif
 
+INCLUDE_RODATA("main/lessonman", D_0036E508);
+
+INCLUDE_RODATA("main/lessonman", D_0036E520);
+
+INCLUDE_RODATA("main/lessonman", D_0036E538);
+
 INCLUDE_ASM("main/lessonman", OnGainState__19cLessonIntroHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonIntroHandler::OnGainState(cLessonMan& man)
@@ -1425,7 +1435,43 @@ INCLUDE_ASM("main/lessonman", func_0014EF60__10cLessonMan);
 
 INCLUDE_ASM("main/lessonman", func_0014EF68__10cLessonMan);
 
+INCLUDE_RODATA("main/lessonman", D_0036E560);
+
+INCLUDE_RODATA("main/lessonman", _vt$10cLessonMan);
+
+INCLUDE_RODATA("main/lessonman", _vt$18cLessonExitHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$17cLessonEndHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$25cLessonPracticeEndHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$22cLessonPracticeHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$21cLessonPerformHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$24cLessonPreviewEndHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$21cLessonPreviewHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$18cLessonWaitHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$19cLessonStartHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$19cLessonIntroHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$18cLessonInitHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$17cEndLessonHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$21cRestartLessonHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$17cPreLessonHandler);
+
+INCLUDE_RODATA("main/lessonman", _vt$18cLoadLessonHandler);
+
 INCLUDE_ASM("main/lessonman", __tf10cLessonMan);
+
+INCLUDE_RODATA("main/lessonman", D_0036E818);
 
 INCLUDE_ASM("main/lessonman", __tf18cLessonExitHandler);
 

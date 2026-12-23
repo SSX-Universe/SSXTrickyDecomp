@@ -59,6 +59,8 @@ inline int getMode(const tAIUnknownRoster* roster)
 }
 #endif
 
+INCLUDE_RODATA("main/loadmodules", D_003A4B30);
+
 INCLUDE_ASM("main/loadmodules", func_00243B88__FiPUs);
 #ifdef SKIP_ASM
 // Writes a time in hundredths of a second as text, as func_001A6BA0 (ui/overlayman) does.
@@ -530,6 +532,12 @@ INCLUDE_ASM("main/loadmodules", _$_10cFirstLoad);
 cFirstLoad::~cFirstLoad() {}
 #endif
 
+INCLUDE_RODATA("main/loadmodules", D_003A4C30);
+
+INCLUDE_RODATA("main/loadmodules", D_003A4C58);
+
+INCLUDE_RODATA("main/loadmodules", D_003A4C80);
+
 INCLUDE_ASM("main/loadmodules", unknownSlot9__10cFirstLoad);
 #ifdef SKIP_ASM
 void cFirstLoad::unknownSlot9()
@@ -621,6 +629,16 @@ void func_002459B0(int mode, char* file)
     }
 }
 #endif
+
+INCLUDE_RODATA("main/loadmodules", D_003A4CE0);
+
+INCLUDE_RODATA("main/loadmodules", D_003A4CE8);
+
+INCLUDE_RODATA("main/loadmodules", D_003A4CF8);
+
+INCLUDE_RODATA("main/loadmodules", D_003A4D08);
+
+INCLUDE_RODATA("main/loadmodules", jtbl_003A4D20);
 
 INCLUDE_ASM("main/loadmodules", func_00245A48__FiPc);
 #ifdef SKIP_ASM
@@ -1274,6 +1292,10 @@ int c2PTrackLoad::unknownSlot10()
     return 0;
 }
 #endif
+
+INCLUDE_RODATA("main/loadmodules", D_003A4F78);
+
+INCLUDE_RODATA("main/loadmodules", D_003A4F80);
 
 INCLUDE_ASM("main/loadmodules", func_002485F8__12c2PTrackLoad);
 #ifdef SKIP_ASM
@@ -2466,6 +2488,24 @@ void cUnknown337FE8::func_00250000(const tARGB& colour)
     func_0014F5F0(colour.A, colour.R, colour.G, colour.B);
 }
 #endif
+
+INCLUDE_RODATA("main/loadmodules", _vt$17cRiderRankingLoad);
+
+INCLUDE_RODATA("main/loadmodules", _vt$18cTrickTutorialLoad);
+
+INCLUDE_RODATA("main/loadmodules", _vt$15cFELoadFromQuit);
+
+INCLUDE_RODATA("main/loadmodules", _vt$9c2PFELoad);
+
+INCLUDE_RODATA("main/loadmodules", _vt$9c1PFELoad);
+
+INCLUDE_RODATA("main/loadmodules", _vt$12c2PTrackLoad);
+
+INCLUDE_RODATA("main/loadmodules", _vt$12c1PTrackLoad);
+
+INCLUDE_RODATA("main/loadmodules", _vt$10cFirstLoad);
+
+INCLUDE_RODATA("main/loadmodules", _vt$17cFlakeSpinnerLoad);
 
 INCLUDE_ASM("main/loadmodules", __tf17cRiderRankingLoad);
 

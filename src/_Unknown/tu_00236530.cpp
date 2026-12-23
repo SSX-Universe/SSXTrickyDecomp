@@ -36,3 +36,6 @@ void func_00236530(const cBoarderSphereTree* spheres, float& mass, t4Vector& cen
     }
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00236530", D_003A3F68);
+

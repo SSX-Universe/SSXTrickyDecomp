@@ -144,6 +144,72 @@ int cCourseResolve_PS2::ResolveDataHeader(tResolveFile* file)
 }
 #endif
 
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7220);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7230);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7248);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7258);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7268);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7278);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7290);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A72A0);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A72B8);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A72C8);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A72D8);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A72F0);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7308);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7318);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7328);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7338);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7348);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7360);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7370);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7380);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7390);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A73A8);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A73B8);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A73C8);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A73E0);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A73F8);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7410);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7420);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7440);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7458);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7470);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7480);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A7490);
+
 INCLUDE_ASM("main/courseresolve_ps2", ResolveMeshContext__18cCourseResolve_PS2P15tPS2MeshContext);
 #ifdef SKIP_ASM
 int cCourseResolve_PS2::ResolveMeshContext(tPS2MeshContext* context)
@@ -156,6 +222,12 @@ int cCourseResolve_PS2::ResolveMeshContext(tPS2MeshContext* context)
     return 1;
 }
 #endif
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A74D8);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A74E0);
+
+INCLUDE_RODATA("main/courseresolve_ps2", D_003A74F0);
 
 INCLUDE_ASM("main/courseresolve_ps2", ResolveParticleMesh__18cCourseResolve_PS2P16tPS2ParticleMesh);
 #ifdef SKIP_ASM
@@ -288,5 +360,7 @@ int func_00256128(cCourseResolve_PS2* resolve)
     return reinterpret_cast<tResolveFile*>(resolve->RefMan.Header)->Unknown84;
 }
 #endif
+
+INCLUDE_RODATA("main/courseresolve_ps2", _vt$18cCourseResolve_PS2);
 
 INCLUDE_ASM("main/courseresolve_ps2", __tf18cCourseResolve_PS2);

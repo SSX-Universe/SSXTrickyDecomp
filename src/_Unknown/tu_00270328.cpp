@@ -676,4 +676,6 @@ void cFE3DSound::func_002712E0(int value)
 
 INCLUDE_ASM("_Unknown/tu_00270328", _GLOBAL_$I$__10cFE3DSoundi);
 
+INCLUDE_RODATA("_Unknown/tu_00270328", _vt$10cFE3DSound);
+
 INCLUDE_ASM("_Unknown/tu_00270328", __tf10cFE3DSound);

@@ -270,6 +270,8 @@ void cFE3DStateOptions::func_0029F5F0()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_options", D_003B3F80);
+
 INCLUDE_ASM("fe/fe3dstates_options", func_0029F720__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_0029F720()
@@ -351,6 +353,8 @@ void cFE3DStateOptions::func_0029FB40()
     func_0029F5F0();
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_options", D_003B3FD8);
 
 INCLUDE_ASM("fe/fe3dstates_options", func_0029FB70__17cFE3DStateOptions);
 #ifdef SKIP_ASM
@@ -549,6 +553,10 @@ void cFE3DStateOptions::func_0029FB70()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_options", D_003B4070);
+
+INCLUDE_RODATA("fe/fe3dstates_options", D_003B4080);
+
 INCLUDE_ASM("fe/fe3dstates_options", func_002A36E8__17cFE3DStateOptions);
 #ifdef SKIP_ASM
 // 99.0%, see doc/problematic_functions.md
@@ -697,6 +705,8 @@ void cFE3DStateOptions::func_002A36E8()
     menu->unknownSlot39();
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstates_options", D_003B40C0);
 
 INCLUDE_ASM("fe/fe3dstates_options", func_002A53D0__17cFE3DStateOptions);
 #ifdef SKIP_ASM
@@ -1586,6 +1596,8 @@ void cFE3DStateOptions::func_00274F18()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstates_options", D_003B42C8);
+
 INCLUDE_ASM("fe/fe3dstates_options", func_002AA998__17cFE3DStateOptionsP9cListNode);
 #ifdef SKIP_ASM
 void cFE3DStateOptions::func_002AA998(cListNode* widget)
@@ -1623,6 +1635,8 @@ void cFE3DStateOptions::func_002AA998(cListNode* widget)
 INCLUDE_ASM("fe/fe3dstates_options", _GLOBAL_$I$__17cFE3DStateOptions);
 
 INCLUDE_ASM("fe/fe3dstates_options", _$_17cFE3DStateOptions);
+
+INCLUDE_RODATA("fe/fe3dstates_options", _vt$17cFE3DStateOptions);
 
 INCLUDE_ASM("fe/fe3dstates_options", __tf17cFE3DStateOptions);
 

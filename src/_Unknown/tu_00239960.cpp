@@ -503,4 +503,9 @@ INCLUDE_ASM("_Unknown/tu_00239960", GetMomentOfInertia__C10SphereTree);
 
 INCLUDE_ASM("_Unknown/tu_00239960", GetCenterOfMass__C10SphereTree);
 
+INCLUDE_RODATA("_Unknown/tu_00239960", _vt$10SphereTree);
+
 INCLUDE_ASM("_Unknown/tu_00239960", __tf10SphereTree);
+
+INCLUDE_RODATA("_Unknown/tu_00239960", D_003A40D8);
+

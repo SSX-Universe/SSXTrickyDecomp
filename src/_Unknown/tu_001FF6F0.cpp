@@ -370,6 +370,8 @@ int cVideoStreamMan::func_002002E8(int slot)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_001FF6F0", _vt$15cVideoStreamMan);
+
 INCLUDE_ASM("_Unknown/tu_001FF6F0", __tf15cVideoStreamMan);
 
 INCLUDE_ASM("_Unknown/tu_001FF6F0", func_00200350);

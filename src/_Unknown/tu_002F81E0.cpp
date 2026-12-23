@@ -1,5 +1,7 @@
 #include "common.h"
 
+INCLUDE_RODATA("_Unknown/tu_002F81E0", D_003BA100);
+
 INCLUDE_ASM("_Unknown/tu_002F81E0", func_002F81E0);
 
 INCLUDE_ASM("_Unknown/tu_002F81E0", func_002F82E8);
@@ -27,6 +29,8 @@ INCLUDE_ASM("_Unknown/tu_002F81E0", __nw__FUiPv);
 INCLUDE_ASM("_Unknown/tu_002F81E0", __vn__FUiPv);
 
 INCLUDE_ASM("_Unknown/tu_002F81E0", func_002F8B38);
+
+INCLUDE_RODATA("_Unknown/tu_002F81E0", _vt$9bad_alloc);
 
 INCLUDE_ASM("_Unknown/tu_002F81E0", __tf9bad_alloc);
 

@@ -146,6 +146,10 @@ INCLUDE_ASM("sound/banksys", SFX_Patch__8cBankSysi);
 
 INCLUDE_ASM("sound/banksys", SFX_Bank__8cBankSysi);
 
+INCLUDE_RODATA("sound/banksys", D_0039E870);
+
+INCLUDE_RODATA("sound/banksys", _vt$8cBankSys);
+
 INCLUDE_ASM("sound/banksys", __tf8cBankSys);
 
 INCLUDE_ASM("sound/banksys", func_0020D8E8__FPv);

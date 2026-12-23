@@ -455,6 +455,12 @@ cBxSortObjNode::~cBxSortObjNode()
 }
 #endif
 
+INCLUDE_RODATA("bx/bxobjnode", _vt$14cBxSortObjNode);
+
+INCLUDE_RODATA("bx/bxobjnode", D_003864C0);
+
+INCLUDE_RODATA("bx/bxobjnode", D_00386520);
+
 INCLUDE_ASM("bx/bxobjnode", __tf14cBxSortObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", func_0017DD78__14cBxTypeObjNode);
@@ -478,6 +484,8 @@ cBxTypeObjNode::~cBxTypeObjNode()
 
 INCLUDE_ASM("bx/bxobjnode", __14cBxTypeObjNode);
 
+INCLUDE_RODATA("bx/bxobjnode", D_00386670);
+
 INCLUDE_ASM("bx/bxobjnode", __tf14cBxTypeObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", _$_Q210cBucketMan13tBucketHeader);
@@ -500,6 +508,8 @@ INCLUDE_ASM("bx/bxobjnode", update__10cBxObjNode);
 
 // The default constructor: defined inline in bxobjnode.h, emitted here by #pragma implementation.
 INCLUDE_ASM("bx/bxobjnode", __10cBxObjNode);
+
+INCLUDE_RODATA("bx/bxobjnode", D_00386698);
 
 INCLUDE_ASM("bx/bxobjnode", __tf10cBxObjNode);
 
@@ -530,6 +540,8 @@ void func_0017DFB0(void* block)
 #endif
 
 INCLUDE_ASM("bx/bxobjnode", __tf19cBxTypeObjNodeState);
+
+INCLUDE_RODATA("bx/bxobjnode", D_003866D0);
 
 INCLUDE_ASM("bx/bxobjnode", __tf19cBxSortObjNodeState);
 

@@ -239,6 +239,16 @@ void cBxCamera::func_00175EB8(int arg)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382E38);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382E48);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382E58);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382E68);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382E78);
+
 INCLUDE_ASM("_Unknown/tu_00175450", func_00175F50__9cBxCamera);
 #ifdef SKIP_ASM
 // 97.2%, see doc/problematic_functions.md
@@ -503,6 +513,30 @@ static inline int riderOfCharacter(int character)
     return -1;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382F58);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382F60);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382F68);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382F70);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382F78);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382F80);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382F88);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382F90);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382F98);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382FA0);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382FA8);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00382FB0);
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176850__9cBxCameraP15tCamDirectorCue);
 #ifdef SKIP_ASM
@@ -966,6 +1000,12 @@ int func_001779B8(int which, t4Vector* position, float* angle)
 INCLUDE_ASM("_Unknown/tu_00175450", _GLOBAL_$D$D_00335730);
 
 INCLUDE_ASM("_Unknown/tu_00175450", _GLOBAL_$I$D_00335730);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00383068);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", D_00383080);
+
+INCLUDE_RODATA("_Unknown/tu_00175450", _vt$9cBxCamera);
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00177D48);
 

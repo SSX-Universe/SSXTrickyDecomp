@@ -594,6 +594,8 @@ void FILESYS_getcurrentpath(char* dest)
 }
 #endif
 
+INCLUDE_RODATA("realcore/file/ps2/filesys", D_003B9088);
+
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_ExecCommand);
 #ifdef SKIP_ASM
 // Queues command (if not null) by priority, then, unless an operation is running or the system is paused (waitlevel),

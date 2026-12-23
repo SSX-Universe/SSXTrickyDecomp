@@ -206,6 +206,16 @@ INCLUDE_ASM("_Unknown/tu_00268940", func_00268DB0__11cFE3DDialog);
 
 INCLUDE_ASM("_Unknown/tu_00268940", _$_11cFE3DDialog);
 
+INCLUDE_RODATA("_Unknown/tu_00268940", _vt$11cFE3DDialog);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", _vt$11cFE3DWGroup);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", _vt$17cListFE3DUpdateOp);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", _vt$21cListFE3DRenderTextOp);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", _vt$17cListFE3DRenderOp);
+
 INCLUDE_ASM("_Unknown/tu_00268940", __tf11cFE3DDialog);
 
 INCLUDE_ASM("_Unknown/tu_00268940", unknownSlot21__11cFE3DWGroup);
@@ -251,6 +261,20 @@ INCLUDE_ASM("_Unknown/tu_00268940", _$_23cListFE3DSkipActivityOp);
 INCLUDE_ASM("_Unknown/tu_00268940", _$_17cListFE3DOffsetOp);
 
 INCLUDE_ASM("_Unknown/tu_00268940", func_002693C0);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA490);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA4A8);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA4C0);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA500);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA520);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA540);
+
+INCLUDE_RODATA("_Unknown/tu_00268940", D_003AA560);
 
 INCLUDE_ASM("_Unknown/tu_00268940", __tf17cListFE3DUpdateOp);
 

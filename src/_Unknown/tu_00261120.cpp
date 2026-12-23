@@ -23,3 +23,6 @@ cWorldSphere::cWorldSphere(const t4Vector& center, float radius)
     boxCenter = center;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00261120", _vt$12cWorldSphere);
+

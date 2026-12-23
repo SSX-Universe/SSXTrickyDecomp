@@ -29,6 +29,8 @@ void cCourseResolveUnknown::func_00185B18(int id)
 }
 #endif
 
+INCLUDE_RODATA("util/courseresolve", D_003880C0);
+
 INCLUDE_ASM("util/courseresolve", func_00185C28__21cCourseResolveUnknownPCc);
 #ifdef SKIP_ASM
 // Descriptive name: resolves a loaded model file and gives it the textures of its shape file. Inlined in retail, which tests
@@ -196,6 +198,8 @@ cCourseResolveUnknown::~cCourseResolveUnknown()
 {
 }
 #endif
+
+INCLUDE_RODATA("util/courseresolve", D_00388350);
 
 INCLUDE_ASM("util/courseresolve", __tf14cCourseResolve);
 

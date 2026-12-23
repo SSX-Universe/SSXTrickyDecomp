@@ -283,6 +283,8 @@ INCLUDE_ASM("_Unknown/tu_00181AD0", __tf5cGame);
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", _$_11cLoadModule);
 
+INCLUDE_RODATA("_Unknown/tu_00181AD0", D_00386EF0);
+
 INCLUDE_ASM("_Unknown/tu_00181AD0", __tf11cLoadModule);
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", _$_11cGameModule);
@@ -296,6 +298,10 @@ INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181F50);
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181F80);
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", func_00181FB0);
+
+INCLUDE_RODATA("_Unknown/tu_00181AD0", D_00386F40);
+
+INCLUDE_RODATA("_Unknown/tu_00181AD0", D_00386F80);
 
 INCLUDE_ASM("_Unknown/tu_00181AD0", __tf10cGameState);
 

@@ -334,6 +334,8 @@ int cSpeechInstance::IsPlaying()
 }
 #endif
 
+INCLUDE_RODATA("sound/speechsys", D_003A0420);
+
 INCLUDE_ASM("sound/speechsys", __10cSpeechSysii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 cSpeechSys::cSpeechSys(int MaxBanks, int numStreams, eSOUNDDEF_MODE audioMode)
@@ -573,6 +575,8 @@ void func_00228E38()
     D_003D2AC8.Vector.Z = 0.0f;
 }
 #endif
+
+INCLUDE_RODATA("sound/speechsys", _vt$10cSpeechSys);
 
 INCLUDE_ASM("sound/speechsys", __tf10cSpeechSys);
 

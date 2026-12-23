@@ -420,6 +420,132 @@ int cFE3DCameraCombined::unknownSlot28()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3danim", D_003AA918);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AA938);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AA940);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AA960);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AA980);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AA9A0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AA9C0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AA9E8);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAA10);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAA38);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAA60);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAA88);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAAB0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAAD8);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAAF8);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAB18);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAB40);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAB68);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAB90);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AABB8);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AABE0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAC08);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAC30);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAC58);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAC78);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAC98);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AACC0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AACE8);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAD10);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAD38);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAD60);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAD88);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AADB0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AADE0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAE08);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAE30);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAE58);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAE80);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAEA8);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAED0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAEF8);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAF28);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAF50);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAF78);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAFA0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AAFD0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB000);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB030);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB058);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB080);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB0A8);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB0C8);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB0F0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB118);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB140);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB168);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB190);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB1B8);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB1E0);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB208);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB230);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB258);
+
+INCLUDE_RODATA("fe/fe3danim", D_003AB280);
+
 INCLUDE_ASM("fe/fe3danim", func_0026B4E8__19cFE3DCameraCombinedc);
 #ifdef SKIP_ASM
 void cFE3DCameraCombined::func_0026B4E8(char index)
@@ -1048,6 +1174,22 @@ INCLUDE_ASM("fe/fe3danim", func_0026C430__19cFE3DCameraCombined);
 INCLUDE_ASM("fe/fe3danim", func_0026C438__19cFE3DCameraCombined);
 
 INCLUDE_ASM("fe/fe3danim", _$_19cFE3DCameraCombined);
+
+INCLUDE_RODATA("fe/fe3danim", _vt$19cFE3DCameraCombined);
+
+INCLUDE_RODATA("fe/fe3danim", _vt$19cFE3DCameraScripted);
+
+INCLUDE_RODATA("fe/fe3danim", _vt$11cFE3DCamera);
+
+INCLUDE_RODATA("fe/fe3danim", _vt$18cFE3DAnimTranslate);
+
+INCLUDE_RODATA("fe/fe3danim", _vt$15cFE3DAnimRotate);
+
+INCLUDE_RODATA("fe/fe3danim", _vt$9cFE3DAnim);
+
+INCLUDE_RODATA("fe/fe3danim", _vt$18cFE3DMovieGeometry);
+
+INCLUDE_RODATA("fe/fe3danim", _vt$13cFE3DGeometry);
 
 INCLUDE_ASM("fe/fe3danim", __tf19cFE3DCameraCombined);
 

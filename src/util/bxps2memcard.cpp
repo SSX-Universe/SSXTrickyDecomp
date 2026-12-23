@@ -238,6 +238,8 @@ void cPS2MemCard::ClearCardChanged()
 }
 #endif
 
+INCLUDE_RODATA("util/bxps2memcard", D_003A42A0);
+
 INCLUDE_ASM("util/bxps2memcard", CreateFileSlot__11cPS2MemCardPCc);
 #ifdef SKIP_ASM
 void cPS2MemCard::CreateFileSlot(const char* name)
@@ -1517,4 +1519,17 @@ int cPS2MemCard::GetDevice()
 }
 #endif
 
+INCLUDE_RODATA("util/bxps2memcard", D_003A4590);
+
+INCLUDE_RODATA("util/bxps2memcard", _vt$11cPS2MemCard);
+
 INCLUDE_ASM("util/bxps2memcard", __tf11cPS2MemCard);
+
+INCLUDE_RODATA("util/bxps2memcard", D_003A47A0);
+
+INCLUDE_RODATA("util/bxps2memcard", _vt$8cMemCard);
+
+INCLUDE_RODATA("util/bxps2memcard", D_003A49E0);
+
+INCLUDE_RODATA("util/bxps2memcard", D_003A49F0);
+

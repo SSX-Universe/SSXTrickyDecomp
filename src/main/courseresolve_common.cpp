@@ -167,6 +167,52 @@ int cCourseResolve_Common::ResolveTGroupHeader(tPS2TGroupData* data, tResolveFil
 }
 #endif
 
+INCLUDE_RODATA("main/courseresolve_common", D_003A6568);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6580);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6590);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6598);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A65A0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A65C0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A65D0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A65E0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A65F0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6600);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6610);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6620);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6630);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6640);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6650);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6660);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6670);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6680);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6690);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A66A0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A66B8);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A66C8);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A66E8);
+
 INCLUDE_ASM("main/courseresolve_common", ResolveTGroups__21cCourseResolve_CommonP14tPS2TGroupData);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveTGroups(tPS2TGroupData* data)
@@ -260,6 +306,20 @@ int cCourseResolve_Common::ResolveTGroup(tPS2TGroup* group)
 }
 #endif
 
+INCLUDE_RODATA("main/courseresolve_common", D_003A6738);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6748);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6758);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6770);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6780);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6798);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A67B0);
+
 INCLUDE_ASM("main/courseresolve_common", ResolveINode__21cCourseResolve_CommoniP9tPS2INode);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveINode(int base, tPS2INode* node)
@@ -305,6 +365,30 @@ int cCourseResolve_Common::ResolveINode(int base, tPS2INode* node)
     return 1;
 }
 #endif
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A67D0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A67E0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A67F8);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6810);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6828);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6840);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6860);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6870);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6880);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6890);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A68A8);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A68C0);
 
 INCLUDE_ASM("main/courseresolve_common", ResolveDataHeader__21cCourseResolve_CommonP12tResolveFile);
 #ifdef SKIP_ASM
@@ -425,6 +509,60 @@ int cCourseResolve_Common::ResolveDataHeader(tResolveFile* file)
 }
 #endif
 
+INCLUDE_RODATA("main/courseresolve_common", D_003A6948);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6958);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6970);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6980);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6998);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A69A8);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A69C0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A69D8);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A69E8);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6A00);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6A10);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6A20);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6A30);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6A48);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6A58);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6A68);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6A88);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6A98);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6AB0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6AC0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6AD0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6AE8);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6B00);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6B18);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6B38);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6B50);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6B60);
+
 INCLUDE_ASM("main/courseresolve_common", ResolveInstances__21cCourseResolve_CommoniP17cAIUnknownRefItem);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveInstances(int count, cAIUnknownRefItem* instances)
@@ -513,6 +651,24 @@ int cCourseResolve_Common::ResolveModel(tPS2ModelDMA* model)
 }
 #endif
 
+INCLUDE_RODATA("main/courseresolve_common", D_003A6C00);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6C10);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6C20);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6C38);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6C50);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6C60);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6C70);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6C80);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6C90);
+
 INCLUDE_ASM("main/courseresolve_common", ResolveModelHierarchies__21cCourseResolve_CommoniP13tPS2Hierarchy);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveModelHierarchies(int count, tPS2Hierarchy* hierarchies)
@@ -557,6 +713,16 @@ int cCourseResolve_Common::ResolveModelHierarchies(int count, tPS2Hierarchy* hie
 }
 #endif
 
+INCLUDE_RODATA("main/courseresolve_common", D_003A6CE0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6CF0);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6D08);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6D20);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6D38);
+
 INCLUDE_ASM("main/courseresolve_common", ResolveMesh__21cCourseResolve_CommonP8tPS2Mesh);
 #ifdef SKIP_ASM
 int cCourseResolve_Common::ResolveMesh(tPS2Mesh* mesh)
@@ -588,6 +754,12 @@ int cCourseResolve_Common::ResolveMeshContext(tPS2MeshContext* context)
     return 1;
 }
 #endif
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6D68);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6D70);
+
+INCLUDE_RODATA("main/courseresolve_common", D_003A6D78);
 
 INCLUDE_ASM("main/courseresolve_common", ResolveParticleModelPointers__21cCourseResolve_CommoniPii);
 #ifdef SKIP_ASM
@@ -1423,5 +1595,7 @@ INCLUDE_ASM("main/courseresolve_common", func_00255548__16cAIUnknownRefMan);
 INCLUDE_ASM("main/courseresolve_common", func_00255558__16cAIUnknownRefMan);
 
 INCLUDE_ASM("main/courseresolve_common", func_00255560__16cAIUnknownRefMan);
+
+INCLUDE_RODATA("main/courseresolve_common", _vt$21cCourseResolve_Common);
 
 INCLUDE_ASM("main/courseresolve_common", __tf21cCourseResolve_Common);

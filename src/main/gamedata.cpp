@@ -154,6 +154,8 @@ void tAIUnknownTable::func_00161A98()
 }
 #endif
 
+INCLUDE_RODATA("main/gamedata", D_00379D58);
+
 INCLUDE_ASM("main/gamedata", func_00161B40__15tAIUnknownTable);
 #ifdef SKIP_ASM
 // 98.9%, see doc/problematic_functions.md
@@ -560,6 +562,104 @@ void tAIUnknownTable::func_00161B40()
     func_00166C70();
 }
 #endif
+
+INCLUDE_RODATA("main/gamedata", D_00379D88);
+
+INCLUDE_RODATA("main/gamedata", D_00379D90);
+
+INCLUDE_RODATA("main/gamedata", D_00379D98);
+
+INCLUDE_RODATA("main/gamedata", D_00379DA0);
+
+INCLUDE_RODATA("main/gamedata", D_00379DA8);
+
+INCLUDE_RODATA("main/gamedata", D_00379DB0);
+
+INCLUDE_RODATA("main/gamedata", D_00379DB8);
+
+INCLUDE_RODATA("main/gamedata", D_00379DC0);
+
+INCLUDE_RODATA("main/gamedata", D_00379DC8);
+
+INCLUDE_RODATA("main/gamedata", D_00379DD0);
+
+INCLUDE_RODATA("main/gamedata", D_00379DE0);
+
+INCLUDE_RODATA("main/gamedata", D_00379DE8);
+
+INCLUDE_RODATA("main/gamedata", D_00379DF8);
+
+INCLUDE_RODATA("main/gamedata", D_00379E00);
+
+INCLUDE_RODATA("main/gamedata", D_00379E08);
+
+INCLUDE_RODATA("main/gamedata", D_00379E10);
+
+INCLUDE_RODATA("main/gamedata", D_00379E20);
+
+INCLUDE_RODATA("main/gamedata", D_00379E28);
+
+INCLUDE_RODATA("main/gamedata", D_00379E30);
+
+INCLUDE_RODATA("main/gamedata", D_00379E40);
+
+INCLUDE_RODATA("main/gamedata", D_00379E48);
+
+INCLUDE_RODATA("main/gamedata", D_00379E50);
+
+INCLUDE_RODATA("main/gamedata", D_00379E58);
+
+INCLUDE_RODATA("main/gamedata", D_00379E60);
+
+INCLUDE_RODATA("main/gamedata", D_00379E68);
+
+INCLUDE_RODATA("main/gamedata", D_00379E70);
+
+INCLUDE_RODATA("main/gamedata", D_00379E78);
+
+INCLUDE_RODATA("main/gamedata", D_00379E80);
+
+INCLUDE_RODATA("main/gamedata", D_00379E88);
+
+INCLUDE_RODATA("main/gamedata", D_00379E90);
+
+INCLUDE_RODATA("main/gamedata", D_00379E98);
+
+INCLUDE_RODATA("main/gamedata", D_00379EA0);
+
+INCLUDE_RODATA("main/gamedata", D_00379EA8);
+
+INCLUDE_RODATA("main/gamedata", D_00379EB0);
+
+INCLUDE_RODATA("main/gamedata", D_00379EB8);
+
+INCLUDE_RODATA("main/gamedata", D_00379EC8);
+
+INCLUDE_RODATA("main/gamedata", D_00379ED0);
+
+INCLUDE_RODATA("main/gamedata", D_00379EE0);
+
+INCLUDE_RODATA("main/gamedata", D_00379EE8);
+
+INCLUDE_RODATA("main/gamedata", D_00379EF8);
+
+INCLUDE_RODATA("main/gamedata", D_00379F00);
+
+INCLUDE_RODATA("main/gamedata", D_00379F10);
+
+INCLUDE_RODATA("main/gamedata", D_00379F18);
+
+INCLUDE_RODATA("main/gamedata", D_00379F20);
+
+INCLUDE_RODATA("main/gamedata", D_00379F30);
+
+INCLUDE_RODATA("main/gamedata", D_00379F38);
+
+INCLUDE_RODATA("main/gamedata", D_00379F40);
+
+INCLUDE_RODATA("main/gamedata", D_00379F48);
+
+INCLUDE_RODATA("main/gamedata", D_00379F58);
 
 INCLUDE_ASM("main/gamedata", func_00163358__15tAIUnknownTable);
 #ifdef SKIP_ASM
@@ -990,6 +1090,10 @@ int func_00164108(int count)
     return 5;
 }
 #endif
+
+INCLUDE_RODATA("main/gamedata", D_00379FA8);
+
+INCLUDE_RODATA("main/gamedata", D_00379FD0);
 
 INCLUDE_ASM("main/gamedata", func_00164110__Fi);
 #ifdef SKIP_ASM

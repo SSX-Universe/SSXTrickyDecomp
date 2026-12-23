@@ -1109,7 +1109,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPlayer::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 64 |
 | `cPlayer::update` | Matching | 100.00% | 104 |
 | `cPlayer::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
-| `cPlayer::func_00122E50(tComputerInput *)` | Partial | 99.84% | 5408 |
+| `cPlayer::func_00122E50(tComputerInput *)` | Partial | 99.85% | 5408 |
 
 ### `_Unknown/tu_001537D0` (placeholder)
 
@@ -1163,7 +1163,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_001550E0()` | Matching | 100.00% | 8 |
 | `func_001550E8()` | Matching | 100.00% | 8 |
 | `cTrickInfo::func_001550F0(cFont *)` | Matching | 100.00% | 8 |
-| `func_001546C8(cInput*, char*, const tTrickKeys*)` | Partial | 91.62% | 1104 |
+| `func_001546C8(cInput*, char*, const tTrickKeys*)` | Partial | 91.74% | 1104 |
 
 ### `_Unknown/tu_001551C0` (placeholder)
 
@@ -1276,8 +1276,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderSequence::unknownSlot1` | Matching | 100.00% | 272 |
 | `cBoarderSequence::unknownSlot2` | Matching | 100.00% | 48 |
 | `cBoarderSequence::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 216 |
-| `tAnimTrack::func_00158030(unsigned char const *, float)` | Partial | 99.07% | 1680 |
-| `tAnimTrack::func_00157ED8(float)` | Partial | 98.37% | 344 |
+| `tAnimTrack::func_00158030(unsigned char const *, float)` | Partial | 99.10% | 1680 |
+| `tAnimTrack::func_00157ED8(float)` | Partial | 98.49% | 344 |
 | `cBoarderSequence::func_00159D88(int)` | Partial | 97.02% | 176 |
 | `cAIUnknown3211A8::func_00159738(int, int)` | Partial | 88.76% | 152 |
 
@@ -1803,7 +1803,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBxCamera::func_00177DA8` | Matching | 100.00% | 8 |
 | `cBxCamera::func_00177DB0` | Matching | 100.00% | 32 |
 | `cBxCamera::func_00177DD0` | Matching | 100.00% | 8 |
-| `cBxCamera::func_00175F50` | Partial | 97.21% | 2000 |
+| `cBxCamera::func_00175F50` | Partial | 97.26% | 2000 |
 | `cBxCamera::func_00177078` | Partial | 95.13% | 1480 |
 | `cBxCamera::func_00176F38` | Partial | 87.21% | 232 |
 | `cBxCamera::func_00176850(tCamDirectorCue *)` | Partial | 79.68% | 1768 |
@@ -1861,7 +1861,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2Device::func_0017AA88(tPadDeviceState *)` | Matching | 100.00% | 72 |
 | `cPS2Device::func_0017AA90(int)` | Matching | 100.00% | 40 |
 | `cPS2Device::cPS2Device(int, int, int, int)` | Partial | 93.94% | 208 |
-| `cPS2Device::PadReadImpl(void *)` | Partial | 93.73% | 1288 |
+| `cPS2Device::PadReadImpl(void *)` | Partial | 93.76% | 1288 |
 
 ### `_Unknown/tu_0017B748` (placeholder)
 
@@ -2323,7 +2323,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cAnimDeltaNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 64 |
 | `cAnimObjectNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 240 |
 | `cAnimTexFlipNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
-| `cAnimTexFlipNode::cAnimTexFlipNode(int, tInstanceRecord *, tAnimObjectData *, int)` | Partial | 99.77% | 344 |
+| `cAnimTexFlipNode::cAnimTexFlipNode(int, tInstanceRecord *, tAnimObjectData *, int)` | Partial | 99.88% | 344 |
 
 ### `_Unknown/tu_0019B090` (placeholder)
 
@@ -2568,7 +2568,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cUnknown1F8C98::func_001F9E78(int)` | Matching | 100.00% | 24 |
 | `cUnknown1F8C98::func_001F9E90(int, int)` | Matching | 100.00% | 88 |
 | `cUnknown1F8C98::func_001F9EE8(int, tOverlayRecord const &)` | Matching | 100.00% | 80 |
-| `cUnknown1F8C98::func_001F9F38` | Partial | 98.20% | 344 |
+| `cUnknown1F8C98::func_001F9F38` | Partial | 98.49% | 344 |
 | `func_001F9D28(void*)` | Partial | 97.47% | 296 |
 
 ### `_Unknown/tu_001FB4E0` (placeholder)
@@ -2776,7 +2776,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cUnknown205018::func_002054F0(float)` | Matching | 100.00% | 208 |
 | `cUnknown205018::func_002055C0(cAIUnknown4838 *)` | Matching | 100.00% | 176 |
 | `cUnknown205018::func_00205670(cAIUnknown4838 *)` | Matching | 100.00% | 304 |
-| `cAIUnknown4838::func_002042E8(void *)` | Partial | 97.50% | 200 |
+| `cAIUnknown4838::func_002042E8(void *)` | Partial | 97.60% | 200 |
 | `func_00204B80(tUnknown204638*, float)` | Partial | 95.64% | 312 |
 | `func_00204638(tUnknown204638*, float)` | Partial | 90.34% | 472 |
 
@@ -4038,7 +4038,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `CDeci2CopydataCommDriver::unknownSlot7` | Matching | 100.00% | 8 |
 | `CDeci2CopydataCommDriver::unknownSlot8` | Matching | 100.00% | 8 |
 | `CDeci2CopydataCommDriver::func_002B7550(tDeci2Packet *)` | Partial | 99.50% | 32 |
-| `CDeci2CopyDataDriver__DeciHandler` | Partial | 90.30% | 368 |
+| `CDeci2CopyDataDriver__DeciHandler` | Partial | 90.41% | 368 |
 
 ### `_Unknown/tu_002B79F8` (placeholder)
 
@@ -5111,7 +5111,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_00178F40()` | Matching | 100.00% | 16 |
 | `cCamControl::func_0017DF00` | Matching | 100.00% | 8 |
 | `cCamControl::update` | Matching | 100.00% | 240 |
-| `func_001783E8()` | Partial | 92.33% | 232 |
+| `func_001783E8()` | Partial | 92.50% | 232 |
 
 ### `fe/fe3danim` (descriptive)
 
@@ -5492,7 +5492,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DState::func_00274000(cFE3DWidget *)` | Partial | 99.67% | 264 |
 | `cFE3DState::func_002755E8(float)` | Partial | 98.40% | 376 |
 | `cFE3DState::func_002720F8(int, int, int)` | Partial | 96.31% | 7712 |
-| `cFE3DState::func_002719C0(int, cFE3DWidget *)` | Partial | 93.47% | 1848 |
+| `cFE3DState::func_002719C0(int, cFE3DWidget *)` | Partial | 93.50% | 1848 |
 
 ### `fe/fe3dstatemcoverlay` (descriptive)
 
@@ -5724,8 +5724,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_002AB748` | Matching | 100.00% | 80 |
 | `func_002AB7D0` | Matching | 100.00% | 80 |
 | `func_002AB820` | Matching | 100.00% | 64 |
-| `cFE3DStateOptions::func_00276460` | Partial | 99.68% | 2008 |
-| `cFE3DStateOptions::func_002A36E8` | Partial | 99.04% | 7400 |
+| `cFE3DStateOptions::func_00276460` | Partial | 99.76% | 2008 |
+| `cFE3DStateOptions::func_002A36E8` | Partial | 99.09% | 7400 |
 | `cFE3DStateOptions::func_0029EE30` | Partial | 96.39% | 288 |
 | `cFE3DStateOptions::func_0029F5F0` | Partial | 94.39% | 304 |
 | `cFE3DStateOptions::func_002A7FD8` | Partial | 92.11% | 936 |
@@ -5847,10 +5847,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_0029E808` | Matching | 100.00% | 80 |
 | `func_0029E890` | Matching | 100.00% | 80 |
 | `func_0029E8E0` | Matching | 100.00% | 64 |
-| `cFE3DStateDVDContent::func_00297178` | Partial | 99.86% | 3624 |
+| `cFE3DStateDVDContent::func_00297178` | Partial | 99.88% | 3624 |
 | `cFE3DStateUserName::func_00276460` | Partial | 99.76% | 3936 |
 | `cFE3DStateDVDContent::func_00296870(int)` | Partial | 99.69% | 2312 |
-| `cFE3DStateDVDContent::func_00276460` | Partial | 99.50% | 10848 |
+| `cFE3DStateDVDContent::func_00276460` | Partial | 99.51% | 10848 |
 | `cFE3DStateUserName::func_00274DF0(cFE3DState *)` | Partial | 92.53% | 280 |
 | `cFE3DStateDVDContent::func_00297FA0` | Partial | 91.16% | 968 |
 | `cFE3DStateDVDContent::func_00298368` | Partial | 89.71% | 856 |
@@ -6986,7 +6986,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cStartScreen::unknownSlot6` | Matching | 100.00% | 720 |
 | `cStartScreen::func_001842A8(int)` | Partial | 97.14% | 112 |
 | `cStartScreen::func_00183C20(int, int)` | Partial | 96.34% | 1672 |
-| `func_00184318()` | Partial | 84.35% | 136 |
+| `func_00184318()` | Partial | 84.65% | 136 |
 
 ### `main/memcard`
 
@@ -7127,7 +7127,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMCOverlayManager::writeClose` | Matching | 100.00% | 48 |
 | `cMCOverlayManager::writeSetFileType(int)` | Matching | 100.00% | 264 |
 | `cMCOverlayManager::writeSetSize(int)` | Matching | 100.00% | 72 |
-| `cMCOverlayManager::ManagerLoadSaveUpdate` | Partial | 99.62% | 1512 |
+| `cMCOverlayManager::ManagerLoadSaveUpdate` | Partial | 99.67% | 1512 |
 
 ### `mem/memalloc`
 
@@ -8217,7 +8217,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tPS2DrawState::func_001C71B0` | Matching | 100.00% | 96 |
 | `func_001C7250(void*)` | Matching | 100.00% | 64 |
 | `cPS2DrawStateMan::func_001C4468(int)` | Partial | 97.29% | 464 |
-| `cPS2DrawStateMan::func_001C5C88(int, int, int, unsigned long *&)` | Partial | 91.23% | 4880 |
+| `cPS2DrawStateMan::func_001C5C88(int, int, int, unsigned long *&)` | Partial | 91.24% | 4880 |
 
 ### `render/fogman` (descriptive)
 
@@ -8245,7 +8245,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFogVolume::unknownSlot3(t4Matrix const &, int, float)` | Matching | 100.00% | 8 |
 | `cFogObjMan::update` | Matching | 100.00% | 8 |
 | `cPS2FogVolume::unknownSlot3(t4Matrix const &, int, float)` | Partial | 99.55% | 1928 |
-| `cFogObjMan::func_001C9BA8` | Partial | 94.46% | 296 |
+| `cFogObjMan::func_001C9BA8` | Partial | 94.59% | 296 |
 
 ### `render/font`
 
@@ -11219,7 +11219,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cPS2MemCard::~cPS2MemCard(void)` | Matching | 100.00% | 88 |
 | `cPS2MemCard::cPS2MemCard(void)` | Matching | 100.00% | 56 |
 | `cPS2MemCard type_info function` | Matching | 100.00% | 80 |
-| `cPS2MemCard::Update` | Partial | 99.79% | 3480 |
+| `cPS2MemCard::Update` | Partial | 99.80% | 3480 |
 | `cPS2MemCard::Init` | Partial | 98.70% | 368 |
 
 ### `util/courseresolve` (descriptive)
@@ -11484,7 +11484,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMenuItem::textPreRender(char const *, char const *, char const *)` | Matching | 100.00% | 576 |
 | `cMenuItem::textRender(tRect, char const *, char const *, char const *)` | Matching | 100.00% | 440 |
 | `cMenuItem::textRender(tRect, char const *, char const *, char const *, tRGB, tRGB)` | Matching | 100.00% | 528 |
-| `cColorMenuItem::preRender` | Partial | 99.77% | 568 |
+| `cColorMenuItem::preRender` | Partial | 99.85% | 568 |
 | `drawBox(tRect, tRGB, int)` | Partial | 98.72% | 936 |
 | `cStringMenuItem::input` | Partial | 96.22% | 1032 |
 

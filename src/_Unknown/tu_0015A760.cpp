@@ -114,3 +114,6 @@ INCLUDE_ASM("_Unknown/tu_0015A760", _$_14tAnimBankEntry);
 INCLUDE_ASM("_Unknown/tu_0015A760", func_0015AC98);
 
 INCLUDE_ASM("_Unknown/tu_0015A760", func_0015ACD8);
+
+INCLUDE_RODATA("_Unknown/tu_0015A760", D_003790B8);
+

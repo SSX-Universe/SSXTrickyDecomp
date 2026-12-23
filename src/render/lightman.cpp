@@ -15,6 +15,8 @@ void func_00250C10(float angle, float* sine, float* cosine); // the sine and cos
 
 #endif
 
+INCLUDE_RODATA("render/lightman", D_00391C60);
+
 INCLUDE_ASM("render/lightman", func_001CD040__14cLensFXObjNode);
 #ifdef SKIP_ASM
 // Places the current view's sun: its rectangle on the screen, and the fan of rays from it to the view's edges.
@@ -414,6 +416,10 @@ cLightMan* cLightMan::getTheLightMan()
     return TheLightMan;
 }
 #endif
+
+INCLUDE_RODATA("render/lightman", D_00391CFC);
+
+INCLUDE_RODATA("render/lightman", _vt$9cLightMan);
 
 INCLUDE_ASM("render/lightman", __tf9cLightMan);
 

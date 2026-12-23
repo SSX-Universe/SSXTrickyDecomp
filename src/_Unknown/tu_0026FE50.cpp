@@ -59,3 +59,6 @@ void cFE3DScene::func_0026FF88()
 INCLUDE_ASM("_Unknown/tu_0026FE50", _GLOBAL_$I$func_0026FE50__FP5cListUi);
 
 INCLUDE_ASM("_Unknown/tu_0026FE50", func_00270008);
+
+INCLUDE_RODATA("_Unknown/tu_0026FE50", _vt$23cListFE3DFindHashNameOp);
+

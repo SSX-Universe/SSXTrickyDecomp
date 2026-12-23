@@ -1134,6 +1134,14 @@ int cFEStateMCOverlay::func_00276430()
 }
 #endif
 
+INCLUDE_RODATA("fe/fe3dstatemcoverlay", D_003B12B8);
+
+INCLUDE_RODATA("fe/fe3dstatemcoverlay", _vt$17cFEStateMCOverlay);
+
+INCLUDE_RODATA("fe/fe3dstatemcoverlay", _vt$13cFE3DIconText);
+
+INCLUDE_RODATA("fe/fe3dstatemcoverlay", _vt$14cFE3DIconEntry);
+
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __tf17cFEStateMCOverlay);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", unknownSlot22__13cFE3DIconText);
@@ -1166,6 +1174,8 @@ cFE3DIconText::~cFE3DIconText()
 {
 }
 #endif
+
+INCLUDE_RODATA("fe/fe3dstatemcoverlay", D_003B1820);
 
 INCLUDE_ASM("fe/fe3dstatemcoverlay", __tf13cFE3DIconText);
 

@@ -74,6 +74,8 @@ void func_001D8DF0(void* block)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_001D8BC8", D_00392CF8);
+
 INCLUDE_ASM("_Unknown/tu_001D8BC8", __12cParticleMani);
 #ifdef SKIP_ASM
 cParticleMan::cParticleMan(int bucket) : cBxObjNode(bucket)
@@ -353,6 +355,8 @@ void cParticleMan::func_0017DF00()
 #endif
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", _GLOBAL_$I$func_001D8BC8__11tNodeEffect);
+
+INCLUDE_RODATA("_Unknown/tu_001D8BC8", _vt$12cParticleMan);
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", __tf12cParticleMan);
 

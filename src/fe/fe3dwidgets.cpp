@@ -1787,6 +1787,36 @@ cFE3DScrollingText::~cFE3DScrollingText() {}
 
 INCLUDE_ASM("fe/fe3dwidgets", __18cFE3DScrollingText);
 
+INCLUDE_RODATA("fe/fe3dwidgets", _vt$18cFE3DScrollingText);
+
+INCLUDE_RODATA("fe/fe3dwidgets", _vt$15cFE3DWNameEntry);
+
+INCLUDE_RODATA("fe/fe3dwidgets", _vt$13cFE3DWListBox);
+
+INCLUDE_RODATA("fe/fe3dwidgets", _vt$11cFE3DWEntry);
+
+INCLUDE_RODATA("fe/fe3dwidgets", _vt$16cFE3DProgressBar);
+
+INCLUDE_RODATA("fe/fe3dwidgets", D_003B6E30);
+
+INCLUDE_RODATA("fe/fe3dwidgets", _vt$14cFE3DTiledIcon);
+
+INCLUDE_RODATA("fe/fe3dwidgets", D_003B6F78);
+
+INCLUDE_RODATA("fe/fe3dwidgets", _vt$9cFE3DIcon);
+
+INCLUDE_RODATA("fe/fe3dwidgets", D_003B70C0);
+
+INCLUDE_RODATA("fe/fe3dwidgets", _vt$18cFE3DWColouredText);
+
+INCLUDE_RODATA("fe/fe3dwidgets", _vt$28cFE3DWBufferedSingleLineText);
+
+INCLUDE_RODATA("fe/fe3dwidgets", D_003B7390);
+
+INCLUDE_RODATA("fe/fe3dwidgets", _vt$20cFE3DWSingleLineText);
+
+INCLUDE_RODATA("fe/fe3dwidgets", _vt$10cFE3DWText);
+
 INCLUDE_ASM("fe/fe3dwidgets", __tf18cFE3DScrollingText);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B2970__15cFE3DWNameEntryic);
@@ -2396,3 +2426,6 @@ INCLUDE_ASM("fe/fe3dwidgets", func_002B5168);
 INCLUDE_ASM("fe/fe3dwidgets", func_002B5180);
 
 INCLUDE_ASM("fe/fe3dwidgets", func_002B51C0);
+
+INCLUDE_RODATA("fe/fe3dwidgets", D_003B7F58);
+

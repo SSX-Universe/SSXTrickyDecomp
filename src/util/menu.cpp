@@ -1073,6 +1073,8 @@ tMIR cIntMenuItem::input()
 }
 #endif
 
+INCLUDE_RODATA("util/menu", D_00389978);
+
 INCLUDE_ASM("util/menu", preRender__12cIntMenuItem);
 #ifdef SKIP_ASM
 tRect cIntMenuItem::preRender()
@@ -1157,6 +1159,10 @@ tRect cFloatMenuItem::preRender()
     return textPreRender(Caption, 0, "-9999999999.999");
 }
 #endif
+
+INCLUDE_RODATA("util/menu", D_00389998);
+
+INCLUDE_RODATA("util/menu", D_003899A0);
 
 INCLUDE_ASM("util/menu", render__14cFloatMenuItemG5tRect);
 #ifdef SKIP_ASM
@@ -1976,6 +1982,44 @@ INCLUDE_ASM("util/menu", func_0018DF60__14cUnknown337FE8G4tRGBf);
 
 INCLUDE_ASM("util/menu", func_0018DF70);
 
+INCLUDE_RODATA("util/menu", _vt$10cErrorMenu);
+
+INCLUDE_RODATA("util/menu", _vt$12cRGBMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$17cRGBTitleMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$15cExpandMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$19cExpandMenuItemMenu);
+
+INCLUDE_RODATA("util/menu", _vt$14cColorMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$15cStringMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$14cAngleMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$14cFloatMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$12cIntMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$14cSpaceMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$13cNullMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$16cCommandMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$12cPopMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$12cSubMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$13cEnumMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$13cBoolMenuItem);
+
+INCLUDE_RODATA("util/menu", _vt$5cMenu);
+
+INCLUDE_RODATA("util/menu", _vt$9cMenuItem);
+
 INCLUDE_ASM("util/menu", __tf10cErrorMenu);
 
 INCLUDE_ASM("util/menu", _$_10cErrorMenu);
@@ -2143,3 +2187,12 @@ void cUnknown337FE8::func_0018E830(float r, float g, float b)
     Colour.B = b;
 }
 #endif
+
+INCLUDE_RODATA("util/menu", D_0038A070);
+
+INCLUDE_RODATA("util/menu", D_0038A078);
+
+INCLUDE_RODATA("util/menu", D_0038A080);
+
+INCLUDE_RODATA("util/menu", D_0038A088);
+

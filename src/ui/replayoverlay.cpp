@@ -1466,6 +1466,8 @@ void cReplayOverlay::func_001F01E8()
 }
 #endif
 
+INCLUDE_RODATA("ui/replayoverlay", D_003940B8);
+
 INCLUDE_ASM("ui/replayoverlay", func_001D3AF8__14cReplayOverlay);
 #ifdef SKIP_ASM
 void cReplayOverlay::func_001D3AF8()
@@ -1542,6 +1544,12 @@ INCLUDE_ASM("ui/replayoverlay", func_001C01E0__14cReplayOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", _$_14cReplayOverlay);
 
+INCLUDE_RODATA("ui/replayoverlay", _vt$14cReplayOverlay$16cBackdropOverlay);
+
+INCLUDE_RODATA("ui/replayoverlay", _vt$14cReplayOverlay);
+
+INCLUDE_RODATA("ui/replayoverlay", _vt$21cReplayControlOverlay);
+
 INCLUDE_ASM("ui/replayoverlay", __tf14cReplayOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", func_001F07D8__21cReplayControlOverlay);
@@ -1551,6 +1559,8 @@ INCLUDE_ASM("ui/replayoverlay", func_001F07E0__21cReplayControlOverlay);
 INCLUDE_ASM("ui/replayoverlay", func_001F07E8__21cReplayControlOverlay);
 
 INCLUDE_ASM("ui/replayoverlay", func_001F07F8__21cReplayControlOverlay);
+
+INCLUDE_RODATA("ui/replayoverlay", D_00394870);
 
 INCLUDE_ASM("ui/replayoverlay", __tf21cReplayControlOverlay);
 

@@ -198,6 +198,8 @@ void cAsyncBdrLoad::func_002021F8(int index)
 
 INCLUDE_ASM("_Unknown/tu_00201B50", _GLOBAL_$I$__13cAsyncBdrLoad);
 
+INCLUDE_RODATA("_Unknown/tu_00201B50", _vt$13cAsyncBdrLoad);
+
 INCLUDE_ASM("_Unknown/tu_00201B50", __tf13cAsyncBdrLoad);
 
 INCLUDE_ASM("_Unknown/tu_00201B50", _$_8cBdrLoad);

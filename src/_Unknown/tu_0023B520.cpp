@@ -661,6 +661,16 @@ char* cMemoryBigFile::func_0023C5C0(int index, int flags, const char* name)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_0023B520", D_003A40F8);
+
+INCLUDE_RODATA("_Unknown/tu_0023B520", D_003A4108);
+
+INCLUDE_RODATA("_Unknown/tu_0023B520", D_003A4110);
+
+INCLUDE_RODATA("_Unknown/tu_0023B520", _vt$14cMemoryBigFile);
+
+INCLUDE_RODATA("_Unknown/tu_0023B520", _vt$13cAsyncBigFile);
+
 INCLUDE_ASM("_Unknown/tu_0023B520", __tf14cMemoryBigFile);
 
 INCLUDE_ASM("_Unknown/tu_0023B520", func_0023D040__13cAsyncBigFile);

@@ -62,6 +62,12 @@ CString::CString(const char* text, unsigned int size)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_002B7F58", D_003B8B58);
+
+INCLUDE_RODATA("_Unknown/tu_002B7F58", D_003B8B88);
+
+INCLUDE_RODATA("_Unknown/tu_002B7F58", D_003B8B98);
+
 INCLUDE_ASM("_Unknown/tu_002B7F58", __7CStringPCUsUi);
 #ifdef SKIP_ASM
 CString::CString(const unsigned short* text, unsigned int size)
@@ -572,6 +578,8 @@ void CString::func_002B91A8(const CString& other)
 }
 #endif
 
+INCLUDE_RODATA("_Unknown/tu_002B7F58", D_003B8BB8);
+
 INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9258__7CStringRC7CStringT1);
 #ifdef SKIP_ASM
 // Replaces every str1 with str2 and returns how many there were.
@@ -665,6 +673,8 @@ unsigned int CString::func_002B9598() const
     return *reinterpret_cast<unsigned int*>(Data);
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_002B7F58", D_003B8BF0);
 
 INCLUDE_ASM("_Unknown/tu_002B7F58", Set__7CStringPvUi);
 #ifdef SKIP_ASM
@@ -944,5 +954,7 @@ char* C8bitBuffer::unknownSlot3(const CString& value)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_002B7F58", func_002B9F90);
+
+INCLUDE_RODATA("_Unknown/tu_002B7F58", _vt$11C8bitBuffer);
 
 INCLUDE_ASM("_Unknown/tu_002B7F58", __tf11C8bitBuffer);
