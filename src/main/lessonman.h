@@ -49,7 +49,7 @@ struct tUnknown31DF88 {
     /* 0x8 */ int Picture; // descriptive name
     /* 0xC */ int Buttons;
 };
-extern const tUnknown31DF88 D_0031DF88[14];
+extern tUnknown31DF88 D_0031DF88[14];
 
 // The lesson states (cLessonManState::State), numbered after the handler each one selects (func_0014BB08).
 enum tLessonState {

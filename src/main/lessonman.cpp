@@ -36,9 +36,9 @@ static tRGB LessonDarkBlue = tRGB(0.0f, 0.0f, 0.5f);
 #include "ui/overlaydefaults.h"
 #include "ai/ai.h"
 
-extern const char D_0031DF38[];
-extern const char D_0031DF58[];
-extern const char D_0031DF70[];
+extern char D_0031DF38[];
+extern char D_0031DF58[];
+extern char D_0031DF70[];
 extern cMenuSys D_00337E08;
 // The inputs of the tricks: three tables for each value of a roster entry's Unknown5C, with rows of four values.
 extern int D_00333098[][3][15][4];
@@ -1541,3 +1541,26 @@ void cLoadLessonHandler::OnLoseState(cAI& ai)
 #endif
 
 INCLUDE_ASM("main/lessonman", __tf18cLoadLessonHandler);
+
+// The unit's .data, at the end of the file (doc/data_sections.md).
+char D_0031DF38[] = "|data\\tutorial\\%s%02d.inp";
+char D_0031DF58[] = "data/tutorial/%s.big";
+char D_0031DF70[] = "data/textures/tb_%s%d%s";
+tUnknown31DF88 D_0031DF88[14] = {
+    { 29.0f, 9.0f, 127, 512 },
+    { 192.0f, 9.0f, 129, 1024 },
+    { 34.0f, 0.0f, 128, 4096 },
+    { 185.0f, 0.0f, 130, 8192 },
+    { 22.0f, 66.0f, 119, 8 },
+    { 51.0f, 66.0f, 120, 4 },
+    { 38.0f, 76.0f, 122, 2 },
+    { 36.0f, 50.0f, 121, 1 },
+    { 177.0f, 65.0f, 134, 16 },
+    { 198.0f, 46.0f, 132, 32 },
+    { 216.0f, 64.0f, 131, 64 },
+    { 194.0f, 82.0f, 133, 2048 },
+    { 94.0f, 62.0f, 123, 256 },
+    { 142.0f, 62.0f, 124, 128 },
+};
+float D_0031E068 = 1.0f;
+float D_0031E06C = 0.004f;
