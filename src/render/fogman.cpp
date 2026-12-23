@@ -130,7 +130,7 @@ static inline t4Vector viewPosition(const t4Matrix& view)
 void cFogObjMan::func_0017DF00()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
-    int texture = D_00337C58->Unknown30->Textures[34];
+    int texture = D_00337C58->Unknown30->Textures[34]; // read before the calls below
     graphics->func_001E9698();
     graphics->func_001E9458(4);
     graphics->SetTexture(texture, 0);
@@ -158,6 +158,7 @@ void cFogObjMan::func_0017DF00()
             if (((group->NodesInView >> j) & 1) == 0) {
                 continue;
             }
+            // Both are read once for the node, before the calls in the loop.
             bool partial = !((group->NodesWhollyInView >> j) & 1);
             tParticleInstanceRef* instances = node->ParticleModels;
             for (int k = 0; k < count; k++) {

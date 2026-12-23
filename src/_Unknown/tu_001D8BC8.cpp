@@ -24,6 +24,7 @@ void tNodeEffect::func_001D8BC8()
     if (graphics->func_001E1B10(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
         return;
     }
+    // Looked up before the calls below, as in retail.
     int blendMode = D_00392CF8[bracket(0, BlendMode, 10)];
     graphics->func_001E94E8(1);
     graphics->func_001E9478(0, 0, 0.08f);
@@ -263,6 +264,7 @@ int cParticleMan::func_001D9208(int index, const t4Vector& position, const t4Vec
     for (int i = 0; i < count; i++) {
         int life = settings->Life + static_cast<int>(settings->LifeR * frand(-1.0f, 1.0f));
         float startSize = settings->StartSize + settings->StartSizeR * frand(-1.0f, 1.0f);
+        // Taken here to keep the order of the random numbers.
         float endSize = settings->EndSize + settings->EndSizeR * frand(-1.0f, 1.0f);
         t4Vector startColour;
         t4Vector endColour;

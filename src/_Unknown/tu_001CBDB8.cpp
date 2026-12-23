@@ -137,7 +137,7 @@ void cLensFXObjNode::func_001CC190()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
     const tLensSettings* settings = reinterpret_cast<const tLensSettings*>(D_00337C58->Unknown730->Unknown2C);
-    int numHalos = NumHalos[Buffer][View];
+    int numHalos = NumHalos[Buffer][View]; // read once, before the calls in the loop
     for (int i = 0; i < numHalos; i++) {
         tLensHalo* halo = &Halos[Buffer][View][i];
         t4Vector position(halo->Light->m_fvWorldPos, 1.0f);
