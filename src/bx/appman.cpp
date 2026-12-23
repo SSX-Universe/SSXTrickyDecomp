@@ -16,8 +16,10 @@
 #include "fe/fe3dscene.h"
 #include "render/ps2graphicsman.h"
 #include "render/bxps2tex.h"
+#ifdef SKIP_ASM
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
+#endif
 
 void func_002CED00(int);
 int func_002FD260(const char* text);
