@@ -104,7 +104,7 @@ static const tBlockPoolDesc blockPools[12] = {
     {192, 0x400}, {60, 0x580}, {40, 0x800}, {1, 0x1000}, {1, 0x2000}, {1, 0x4000},
 };
 
-// 98.5%, see doc/problematic_functions.md
+// 97.4%, see doc/problematic_functions.md
 // Loads a race: makes the game's managers, its views, its fonts and overlays. Unknown08 counts the steps.
 void cGame::Init()
 {
