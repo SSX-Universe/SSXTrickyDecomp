@@ -1,10 +1,37 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "ai/ai.h"
+#include "ai/trickname.h"
+#include <stdio.h>
 #include "string.h"
+
+// The strings of each part of a trick's name.
+extern const char* D_00320970[];
+extern const char* D_00320988[];
+extern const char* D_00320998[];
+extern const char* D_003209C8[];
+extern const char* D_003209D8[];
+extern const char* D_003209F0[];
+extern const char* D_00320AA8[];
+extern const char* D_00320AD8[];
+extern const char* D_00320AE8[];
+extern const char* D_00320B08[];
+extern const char* D_00320B20[];
+extern const char* D_00320B50[];
+extern const char* D_00320B58[];
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_001551C0);
+INCLUDE_ASM("_Unknown/tu_001551C0", gGenTrickName__FPcPC13tTrickNameDef);
+#ifdef SKIP_ASM
+// Builds a trick's display name from the string of each of its parts.
+void gGenTrickName(char* destBuf, const tTrickNameDef* name)
+{
+    sprintf(destBuf, "%s%s%s%s%s%s%s%s%s%s%s%s%s%s", D_00320B08[name->rail], D_00320B20[name->railSpin],
+            D_00320970[name->takeoff], D_00320988[name->orient], D_00320998[name->spin], D_003209C8[name->reps],
+            D_003209D8[name->flip], D_003209F0[name->special], D_00320AA8[name->postSpin], D_00320B58[name->grab],
+            D_00320B50[name->toLate], D_00320B58[name->lateGrab], D_00320AD8[name->land], D_00320AE8[name->monster]);
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001551C0", __14cAIUnknown5820);
 #ifdef SKIP_ASM
@@ -70,7 +97,166 @@ char* cAIUnknown5820::func_00155538(int* flag)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_00155588);
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00155588__14cAIUnknown5820);
+#ifdef SKIP_ASM
+// Grades the run's points from 0 (best) to 5 by the thresholds of the rider's roster entry.
+int cAIUnknown5820::func_00155588()
+{
+    int points = func_00155440();
+    int step = reinterpret_cast<cBoarder*>(Unknown24C)->Unknown464->Unknown74;
+    if (step == 0 && points >= 50000) {
+        return 0;
+    }
+    if (step == 1 && points >= 48000) {
+        return 0;
+    }
+    if (step == 2 && points >= 46000) {
+        return 0;
+    }
+    if (step == 3 && points >= 44000) {
+        return 0;
+    }
+    if (step == 4 && points >= 42000) {
+        return 0;
+    }
+    if (step == 5 && points >= 40000) {
+        return 0;
+    }
+    if (step == 6 && points >= 38000) {
+        return 0;
+    }
+    if (step == 7 && points >= 36000) {
+        return 0;
+    }
+    if (step == 8 && points >= 34000) {
+        return 0;
+    }
+    if (step == 9 && points >= 32000) {
+        return 0;
+    }
+    if (step == 0 && points >= 40000) {
+        return 1;
+    }
+    if (step == 1 && points >= 38000) {
+        return 1;
+    }
+    if (step == 2 && points >= 36000) {
+        return 1;
+    }
+    if (step == 3 && points >= 34000) {
+        return 1;
+    }
+    if (step == 4 && points >= 32000) {
+        return 1;
+    }
+    if (step == 5 && points >= 30000) {
+        return 1;
+    }
+    if (step == 6 && points >= 28000) {
+        return 1;
+    }
+    if (step == 7 && points >= 26000) {
+        return 1;
+    }
+    if (step == 8 && points >= 24000) {
+        return 1;
+    }
+    if (step == 9 && points >= 22000) {
+        return 1;
+    }
+    if (step == 0 && points >= 30000) {
+        return 2;
+    }
+    if (step == 1 && points >= 28000) {
+        return 2;
+    }
+    if (step == 2 && points >= 36000) {
+        return 2;
+    }
+    if (step == 3 && points >= 24000) {
+        return 2;
+    }
+    if (step == 4 && points >= 22000) {
+        return 2;
+    }
+    if (step == 5 && points >= 20000) {
+        return 2;
+    }
+    if (step == 6 && points >= 18000) {
+        return 2;
+    }
+    if (step == 7 && points >= 16000) {
+        return 2;
+    }
+    if (step == 8 && points >= 14000) {
+        return 2;
+    }
+    if (step == 9 && points >= 12000) {
+        return 2;
+    }
+    if (step == 0 && points >= 20000) {
+        return 3;
+    }
+    if (step == 1 && points >= 18000) {
+        return 3;
+    }
+    if (step == 2 && points >= 16000) {
+        return 3;
+    }
+    if (step == 3 && points >= 14000) {
+        return 3;
+    }
+    if (step == 4 && points >= 12000) {
+        return 3;
+    }
+    if (step == 5 && points >= 10000) {
+        return 3;
+    }
+    if (step == 6 && points >= 8000) {
+        return 3;
+    }
+    if (step == 7 && points >= 6000) {
+        return 3;
+    }
+    if (step == 8 && points >= 4000) {
+        return 3;
+    }
+    if (step == 9 && points >= 2000) {
+        return 3;
+    }
+    if (step == 0 && points >= 0) {
+        return 4;
+    }
+    if (step == 1 && points >= 0) {
+        return 4;
+    }
+    if (step == 2 && points >= 0) {
+        return 4;
+    }
+    if (step == 3 && points >= 0) {
+        return 4;
+    }
+    if (step == 4 && points >= 0) {
+        return 4;
+    }
+    if (step == 5 && points >= 0) {
+        return 4;
+    }
+    if (step == 6 && points >= 0) {
+        return 4;
+    }
+    if (step == 7 && points >= 0) {
+        return 4;
+    }
+    if (step == 8 && points >= 0) {
+        return 4;
+    }
+    if (step == 9 && points >= 0) {
+        return 4;
+    }
+    return 5;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00155A20__14cAIUnknown5820);
 #ifdef SKIP_ASM
@@ -235,11 +421,652 @@ void cAIUnknown5820::func_00155E68(int angle)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_00155EE8);
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00155EE8__14cAIUnknown5820i);
+#ifdef SKIP_ASM
+// Scores the trick begun by the number of tricks already in the run and picks its multiplier.
+void cAIUnknown5820::func_00155EE8(int type)
+{
+    int count;
+    for (count = 0; count < 3; count++) {
+        if (Unknown60[count] == 0) {
+            break;
+        }
+    }
+    Unknown38 = 0;
+    Score += (count + 1) * 0.04249751f;
+    switch (type) {
+    case 0x278:
+    case 0x279:
+    case 0x27A:
+    case 0x27D:
+    case 0x281:
+    case 0x287:
+    case 0x289:
+    case 0x28A:
+    case 0x28B:
+    case 0x28D:
+    case 0x28F:
+    case 0x298:
+    case 0x29C:
+    case 0x29D:
+    case 0x2A6:
+        Unknown2C = 2.0f;
+        break;
+    case 0x27B:
+    case 0x291:
+    case 0x296:
+    case 0x2A8:
+        Unknown2C = 2.5f;
+        break;
+    case 0x27C:
+    case 0x28E:
+        Unknown2C = 1.25f;
+        break;
+    case 0x27E:
+    case 0x282:
+    case 0x283:
+    case 0x28C:
+        Unknown2C = 1.0f;
+        break;
+    case 0x27F:
+    case 0x280:
+    case 0x285:
+    case 0x286:
+    case 0x288:
+        Unknown2C = 1.5f;
+        break;
+    case 0x284:
+    case 0x290:
+        Unknown2C = 1.75f;
+        break;
+    case 0x292:
+    case 0x293:
+    case 0x294:
+    case 0x297:
+    case 0x29B:
+    case 0x2A1:
+    case 0x2A3:
+    case 0x2A4:
+    case 0x2A5:
+    case 0x2A7:
+    case 0x2A9:
+        Unknown2C = 4.0f;
+        break;
+    case 0x295:
+    case 0x2AB:
+        Unknown2C = 5.0f;
+        break;
+    case 0x299:
+    case 0x29A:
+    case 0x29F:
+    case 0x2A0:
+    case 0x2A2:
+        Unknown2C = 3.0f;
+        break;
+    case 0x29E:
+    case 0x2AA:
+        Unknown2C = 3.5f;
+        break;
+    case 0x2AC:
+    case 0x2AD:
+    case 0x2AE:
+    case 0x2AF:
+    case 0x2B0:
+    case 0x2B1:
+    case 0x2B2:
+    case 0x2B3:
+    case 0x2B4:
+    case 0x2B5:
+    case 0x2B6:
+    case 0x2B7:
+    case 0x2B8:
+    case 0x2B9:
+    case 0x2BA:
+    case 0x2BB:
+    case 0x2BC:
+    case 0x2BD:
+    case 0x2BE:
+    case 0x2BF:
+    case 0x2C0:
+    case 0x2C1:
+    case 0x2C2:
+    case 0x2C3:
+    case 0x2C4:
+    case 0x2C5:
+    case 0x2C6:
+    case 0x2C7:
+    case 0x2C8:
+    case 0x2C9:
+    case 0x2CA:
+    case 0x2CB:
+    case 0x2CC:
+    case 0x2CD:
+    case 0x2CE:
+    case 0x2CF:
+        Unknown2C = 18.0f;
+        break;
+    case 0x2D0:
+    case 0x2D1:
+    case 0x2D2:
+    case 0x2D3:
+    case 0x2D4:
+    case 0x2D5:
+    case 0x2D6:
+    case 0x2D7:
+    case 0x2D8:
+    case 0x2D9:
+    case 0x2DA:
+    case 0x2DB:
+        Unknown2C = 20.0f;
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_00156050);
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00156050__14cAIUnknown5820i);
+#ifdef SKIP_ASM
+void cAIUnknown5820::func_00156050(int type)
+{
+    switch (type) {
+    case 0x278:
+    case 0x279:
+    case 0x27A:
+    case 0x27D:
+    case 0x281:
+    case 0x287:
+    case 0x289:
+    case 0x28A:
+    case 0x28B:
+    case 0x28D:
+    case 0x28F:
+    case 0x298:
+    case 0x29C:
+    case 0x29D:
+    case 0x2A6:
+        Unknown2C = 2.0f;
+        break;
+    case 0x27B:
+    case 0x291:
+    case 0x296:
+    case 0x2A8:
+        Unknown2C = 2.5f;
+        break;
+    case 0x27C:
+    case 0x28E:
+        Unknown2C = 1.25f;
+        break;
+    case 0x27E:
+    case 0x282:
+    case 0x283:
+    case 0x28C:
+        Unknown2C = 1.0f;
+        break;
+    case 0x27F:
+    case 0x280:
+    case 0x285:
+    case 0x286:
+    case 0x288:
+        Unknown2C = 1.5f;
+        break;
+    case 0x284:
+    case 0x290:
+        Unknown2C = 1.75f;
+        break;
+    case 0x292:
+    case 0x293:
+    case 0x294:
+    case 0x297:
+    case 0x29B:
+    case 0x2A1:
+    case 0x2A3:
+    case 0x2A4:
+    case 0x2A5:
+    case 0x2A7:
+    case 0x2A9:
+        Unknown2C = 4.0f;
+        break;
+    case 0x295:
+    case 0x2AB:
+        Unknown2C = 5.0f;
+        break;
+    case 0x299:
+    case 0x29A:
+    case 0x29F:
+    case 0x2A0:
+    case 0x2A2:
+        Unknown2C = 3.0f;
+        break;
+    case 0x29E:
+    case 0x2AA:
+        Unknown2C = 3.5f;
+        break;
+    case 0x2AC:
+    case 0x2AD:
+    case 0x2AE:
+    case 0x2AF:
+    case 0x2B0:
+    case 0x2B1:
+    case 0x2B2:
+    case 0x2B3:
+    case 0x2B4:
+    case 0x2B5:
+    case 0x2B6:
+    case 0x2B7:
+    case 0x2B8:
+    case 0x2B9:
+    case 0x2BA:
+    case 0x2BB:
+    case 0x2BC:
+    case 0x2BD:
+    case 0x2BE:
+    case 0x2BF:
+    case 0x2C0:
+    case 0x2C1:
+    case 0x2C2:
+    case 0x2C3:
+    case 0x2C4:
+    case 0x2C5:
+    case 0x2C6:
+    case 0x2C7:
+    case 0x2C8:
+    case 0x2C9:
+    case 0x2CA:
+    case 0x2CB:
+    case 0x2CC:
+    case 0x2CD:
+    case 0x2CE:
+    case 0x2CF:
+        Unknown2C = 18.0f;
+        break;
+    case 0x2D0:
+    case 0x2D1:
+    case 0x2D2:
+    case 0x2D3:
+    case 0x2D4:
+    case 0x2D5:
+    case 0x2D6:
+    case 0x2D7:
+    case 0x2D8:
+    case 0x2D9:
+    case 0x2DA:
+    case 0x2DB:
+        Unknown2C = 20.0f;
+        break;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001551C0", func_00156148);
+INCLUDE_ASM("_Unknown/tu_001551C0", func_00156148__14cAIUnknown5820if);
+#ifdef SKIP_ASM
+void cAIUnknown5820::func_00156148(int type, float value)
+{
+    if (Unknown38 >= 0) {
+        int special = 0;
+        int trick = 0;
+        switch (type) {
+        case 0x278:
+            trick = 1;
+            break;
+        case 0x279:
+            trick = 2;
+            break;
+        case 0x27A:
+            trick = 3;
+            break;
+        case 0x27B:
+            trick = 4;
+            break;
+        case 0x27C:
+            trick = 5;
+            break;
+        case 0x27D:
+            trick = 6;
+            break;
+        case 0x27E:
+            trick = 7;
+            break;
+        case 0x27F:
+            trick = 8;
+            break;
+        case 0x280:
+            trick = 9;
+            break;
+        case 0x281:
+            trick = 10;
+            break;
+        case 0x282:
+            trick = 11;
+            break;
+        case 0x283:
+            trick = 12;
+            break;
+        case 0x284:
+            trick = 13;
+            break;
+        case 0x285:
+            trick = 14;
+            break;
+        case 0x286:
+            trick = 15;
+            break;
+        case 0x287:
+            trick = 16;
+            break;
+        case 0x288:
+            trick = 17;
+            break;
+        case 0x289:
+            trick = 18;
+            break;
+        case 0x28A:
+            trick = 19;
+            break;
+        case 0x28B:
+            trick = 20;
+            break;
+        case 0x28C:
+            trick = 21;
+            break;
+        case 0x28D:
+            trick = 22;
+            break;
+        case 0x28E:
+            trick = 23;
+            break;
+        case 0x28F:
+            trick = 24;
+            break;
+        case 0x290:
+            trick = 25;
+            break;
+        case 0x291:
+            trick = 26;
+            break;
+        case 0x292:
+            trick = 27;
+            break;
+        case 0x293:
+            trick = 28;
+            break;
+        case 0x294:
+            trick = 29;
+            break;
+        case 0x295:
+            trick = 30;
+            break;
+        case 0x296:
+            trick = 31;
+            break;
+        case 0x297:
+            trick = 32;
+            break;
+        case 0x298:
+            trick = 33;
+            break;
+        case 0x299:
+            trick = 34;
+            break;
+        case 0x29A:
+            trick = 35;
+            break;
+        case 0x29B:
+            trick = 36;
+            break;
+        case 0x29C:
+            trick = 37;
+            break;
+        case 0x29D:
+            trick = 38;
+            break;
+        case 0x29E:
+            trick = 39;
+            break;
+        case 0x29F:
+            trick = 40;
+            break;
+        case 0x2A0:
+            trick = 41;
+            break;
+        case 0x2A1:
+            trick = 42;
+            break;
+        case 0x2A2:
+            trick = 43;
+            break;
+        case 0x2A3:
+            trick = 44;
+            break;
+        case 0x2A4:
+            trick = 45;
+            break;
+        case 0x2A5:
+            trick = 46;
+            break;
+        case 0x2A6:
+            trick = 47;
+            break;
+        case 0x2A7:
+            trick = 48;
+            break;
+        case 0x2A8:
+            trick = 49;
+            break;
+        case 0x2A9:
+            trick = 50;
+            break;
+        case 0x2AA:
+            trick = 51;
+            break;
+        case 0x2AB:
+            trick = 52;
+            break;
+        case 0x2AC:
+            trick = 53;
+            special = 1;
+            break;
+        case 0x2AD:
+            trick = 54;
+            special = 1;
+            break;
+        case 0x2AE:
+            trick = 55;
+            special = 1;
+            break;
+        case 0x2AF:
+            trick = 56;
+            special = 1;
+            break;
+        case 0x2B0:
+            trick = 57;
+            special = 1;
+            break;
+        case 0x2B1:
+            trick = 58;
+            special = 1;
+            break;
+        case 0x2B2:
+            trick = 59;
+            special = 1;
+            break;
+        case 0x2B3:
+            trick = 60;
+            special = 1;
+            break;
+        case 0x2B4:
+            trick = 61;
+            special = 1;
+            break;
+        case 0x2B5:
+            trick = 62;
+            special = 1;
+            break;
+        case 0x2B6:
+            trick = 63;
+            special = 1;
+            break;
+        case 0x2B7:
+            trick = 64;
+            special = 1;
+            break;
+        case 0x2B8:
+            trick = 65;
+            special = 1;
+            break;
+        case 0x2B9:
+            trick = 66;
+            special = 1;
+            break;
+        case 0x2BA:
+            trick = 67;
+            special = 1;
+            break;
+        case 0x2BB:
+            trick = 68;
+            special = 1;
+            break;
+        case 0x2BC:
+            trick = 69;
+            special = 1;
+            break;
+        case 0x2BD:
+            trick = 70;
+            special = 1;
+            break;
+        case 0x2BE:
+            trick = 71;
+            special = 1;
+            break;
+        case 0x2BF:
+            trick = 72;
+            special = 1;
+            break;
+        case 0x2C0:
+            trick = 73;
+            special = 1;
+            break;
+        case 0x2C1:
+            trick = 74;
+            special = 1;
+            break;
+        case 0x2C2:
+            trick = 75;
+            special = 1;
+            break;
+        case 0x2C3:
+            trick = 76;
+            special = 1;
+            break;
+        case 0x2C4:
+            trick = 77;
+            special = 1;
+            break;
+        case 0x2C5:
+            trick = 78;
+            special = 1;
+            break;
+        case 0x2C6:
+            trick = 79;
+            special = 1;
+            break;
+        case 0x2C7:
+            trick = 80;
+            special = 1;
+            break;
+        case 0x2C8:
+            trick = 81;
+            special = 1;
+            break;
+        case 0x2C9:
+            trick = 82;
+            special = 1;
+            break;
+        case 0x2CA:
+            trick = 83;
+            special = 1;
+            break;
+        case 0x2CB:
+            trick = 84;
+            special = 1;
+            break;
+        case 0x2CC:
+            trick = 85;
+            special = 1;
+            break;
+        case 0x2CD:
+            trick = 86;
+            special = 1;
+            break;
+        case 0x2CE:
+            trick = 87;
+            special = 1;
+            break;
+        case 0x2CF:
+            trick = 88;
+            special = 1;
+            break;
+        case 0x2D0:
+            trick = 89;
+            special = 1;
+            break;
+        case 0x2D1:
+            trick = 90;
+            special = 1;
+            break;
+        case 0x2D2:
+            trick = 91;
+            special = 1;
+            break;
+        case 0x2D3:
+            trick = 92;
+            special = 1;
+            break;
+        case 0x2D4:
+            trick = 93;
+            special = 1;
+            break;
+        case 0x2D5:
+            trick = 94;
+            special = 1;
+            break;
+        case 0x2D6:
+            trick = 95;
+            special = 1;
+            break;
+        case 0x2D7:
+            trick = 96;
+            special = 1;
+            break;
+        case 0x2D8:
+            trick = 97;
+            special = 1;
+            break;
+        case 0x2D9:
+            trick = 98;
+            special = 1;
+            break;
+        case 0x2DA:
+            trick = 99;
+            special = 1;
+            break;
+        case 0x2DB:
+            trick = 100;
+            special = 1;
+            break;
+        }
+        func_001571E0(trick);
+        if (special) {
+            Unknown5C++;
+        } else {
+            Unknown58++;
+        }
+        float time = Unknown38 * (1.0f / 60.0f);
+        Unknown50 += time;
+        Unknown54 = time < Unknown54 ? Unknown54 : time;
+        Score += value * 0.04500384f * Unknown2C;
+        Unknown38 = -1;
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00156568);
 
