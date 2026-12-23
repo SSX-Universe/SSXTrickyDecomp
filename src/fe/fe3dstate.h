@@ -34,6 +34,21 @@ extern int D_00347E10[];
 // Size is 0x110 or less (cFE3DWGroup's list sits at 0x110).
 class cFE3DWidget : public cFE3DThing {
 public:
+    // Always inlined in retail. The widgets with a default constructor of their own pass no state.
+    cFE3DWidget(cFE3DState* state = 0, int value = 0)
+        : Unknown0A0(0),
+          Unknown0A4(0),
+          Unknown0A8(1),
+          Unknown0AC(1.0f, 0.953f, 0.729f, 0.106f),
+          Unknown0BC(1.0f, 1.0f, 1.0f, 1.0f),
+          Unknown0CC(1.0f, 0.5f, 0.5f, 0.5f),
+          Unknown0DC(1.0f, 0.5f, 0.5f, 0.5f),
+          Unknown0EC(state),
+          Unknown0F0(value),
+          Unknown100(0.0f, 0.0f, 0.0f, 1.0f)
+    {
+        func_002AD988();
+    }
     virtual ~cFE3DWidget();
     virtual void unknownSlot5();
     virtual void unknownSlot7();
