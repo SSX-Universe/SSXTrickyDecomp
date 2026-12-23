@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Check the constants of decompiled functions that live in data: floats, initialised arrays and structs, tables.
+
+objdiff compares immediates, but not the bytes behind `lwc1 $f0, %lo(D_XXXXXXXX)` or `addiu $a0, %lo(D_XXXXXXXX)`: when
+the C++ has its own copy of the data, a wrong value in it is still a MATCH in check_func.py. For every reference to data
+that the C++ object itself defines, this compares the compiled bytes with retail's at the address retail refers to:
+  - a load or store: as many bytes as it moves;
+  - an address, or a load with an index: the whole object. Its end is that of its symbol or, for unnamed data, the next
+    thing in the section that anything refers to;
+  - the address of a function of its own, and a pointer inside an object: what it leads to, not the number.
+
+    python3 tools/check_data.py                 every unit
+    python3 tools/check_data.py <unit> [...]    only these units (e.g. sound/bxaudio)
+
+Run after `python3 configure.py -c --objects && ninja` (it reads obj/current; delete that first if a header changed).
+Exits non-zero if a matching function has a wrong value. Partials are only listed, because their rows may be paired wrongly.
+What can't be decided is listed under "check by hand"; a partial's references with no counterpart are only counted.
+
+It doesn't look at strings (check_strings.py), jump tables (check_jumptables.py) or vtables, and it can't see:
+  - data the C++ only declares (`extern float D_XXXXXXXX;`): there is no value to compare;
+  - data no compiled function refers to, and functions that are still INCLUDE_ASM;
+  - the end of an unnamed object when retail's has more elements than ours.
+"""
+import functools, json, os, re, struct, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_strings
+import match_rules
+from check_jumptables import Object, R_MIPS_32
+from check_strings import ELF, ROOT, c_string, retail_bytes
+
+WIDTH = {"lb": 1, "lbu": 1, "sb": 1, "lh": 2, "lhu": 2, "sh": 2, "lw": 4, "lwu": 4, "sw": 4, "lwc1": 4, "swc1": 4,
+         "lwr": 4, "swr": 4, "ld": 8, "sd": 8, "ldr": 8, "sdr": 8, "lq": 16, "sq": 16, "lqc2": 16, "sqc2": 16}
+OTHER_HALF = ("lwl", "swl", "ldl", "sdl")       # its lwr/ldr partner has the address of the whole value
+BASE = re.compile(r"\((\w+)\)$")
+
+
+def decimal(word):
+    """The shortest decimal that gives the float with these bits, or None when they don't look like a float."""
+    value, = struct.unpack("<f", struct.pack("<I", word))
+    if not 1e-6 < abs(value) < 1e9:
+        return None
+    texts = (f"{value:.{digits}g}" for digits in range(1, 10))
+    return next(text for text in texts if struct.unpack("<I", struct.pack("<f", float(text)))[0] == word)
+
+
+def number(word):
+    """A word as hex, and as a float when it looks like one."""
+    text = decimal(word)
+    return f"{text} (0x{word:08X})" if text else f"0x{word:X}"
+
+
+@functools.cache
+def expressions():
+    """float bits -> the shortest product or quotient of two simple constants that gives them"""
+    constants = {f"{n / 100:g}": n / 100 for n in range(1, 101)}
+    constants.update({f"{n / 10:g}": n / 10 for n in range(1, 101)})
+    constants.update({str(n): float(n) for n in (*range(1, 101), 120, 180, 255, 256, 360, 1000)})
+    constants["3.14159265"] = 3.14159265
+    single = {name: struct.unpack("<f", struct.pack("<f", v))[0] for name, v in constants.items()}
+    out = {}
+    for a, x in single.items():
+        for b, y in single.items():
+            for text, value in ((f"{a} * {b}", x * y), (f"{a} / {b}", x / y)):
+                bits, = struct.unpack("<I", struct.pack("<f", value))
+                if bits not in out or len(text) < len(out[bits]):
+                    out[bits] = text
+    return out
+
+
+def hint(ours, theirs):
+    """An expression for retail's float when ours is only a few units in the last place away, else nothing"""
+    plain = decimal(theirs)
+    if not 0 < abs(ours - theirs) <= 8 or plain is None:
+        return ""
+    # A short decimal is a literal of its own; only an odd one needs an expression.
+    text = expressions().get(theirs & 0x7FFFFFFF) if len(plain.strip("-")) > 7 else None
+    sign = "-" if theirs >> 31 else ""
+    return f", {abs(ours - theirs)} unit(s) in the last place apart" + (f": {sign}{text}?" if text else "")
+
+
+class Data:
+    """The data sections of a compiled object, and where the objects in them end."""
+
+    def __init__(self, obj):
+        self.obj = obj
+        self.starts = {}                        # section -> offsets something refers to or a symbol starts at
+        for section, found in obj.relocations.items():
+            for at, (kind, where, offset) in found.items():
+                # lwl, ldl, swl and sdl refer to the last byte of a value
+                if kind == R_MIPS_32 or obj.word(section, at) >> 26 not in (0x22, 0x1A, 0x2A, 0x2C):
+                    self.starts.setdefault(where, set()).add(offset)
+        self.symbols = [s for s in obj.symbols if 0 < s[4] < 0xFF00 and s[3] < 3]
+        for _, value, _, _, section in self.symbols:
+            self.starts.setdefault(section, set()).add(value)
+
+    def is_code(self, section):
+        return bool(self.obj.headers[section][2] & 4)               # SHF_EXECINSTR
+
+    def function(self, section, offset):
+        """The name of the function that starts at an offset, or None"""
+        found = (n for n, value, _, kind, where in self.obj.symbols if kind == 2 and (where, value) == (section, offset))
+        return next(found, None)
+
+    def symbol(self, section, offset):
+        """(name, end) of the sized symbol that covers an offset, or (None, None)"""
+        for name, value, size, _, where in self.symbols:
+            if where == section and value <= offset < value + size:
+                return name, value + size
+        return None, None
+
+    def end(self, section, offset):
+        size = self.obj.headers[section][5]
+        return min((s for s in self.starts[section] if s > offset), default=size)
+
+    def read(self, section, offset, length):
+        _, kind, _, _, start, size, *_ = self.obj.headers[section]
+        length = max(0, min(length, size - offset))
+        return bytes(length) if kind == 8 else self.obj.data[start + offset:start + offset + length]    # 8: .bss
+
+
+def is_string(ours, theirs):
+    """Whether both are one string and the zeros that pad it: check_strings.py's job."""
+    a, b = c_string(ours, 0, len(ours)), c_string(theirs, 0, 4096)
+    return a is not None and b is not None and len(ours) - len(a) <= 16 and not any(ours[len(a):])
+
+
+def compare_address(name, addend, address):
+    """(problems, doubts) for the address of a named symbol against retail's"""
+    ours = match_rules._call_address(name) if name else None
+    if ours is None:
+        return [], [f"points to {name or 'the middle of a function'}, retail to 0x{address:08X}"]
+    return ([] if ours + addend == address else [f"retail points to 0x{address:08X}, the C++ to {name}"]), []
+
+
+def compare_pointer(data, section, offset, word, retail, seen):
+    """(problems, doubts) for a pointer in our data against retail's word"""
+    place = data.obj.relocations[section].get(offset)
+    if place is None:                                               # defined in another object
+        return compare_address(*data.obj.pointers[section][offset], word)
+    if data.is_code(place[1]):
+        return compare_address(data.function(*place[1:]), 0, word)
+    return compare_object(data, place[1], place[2], word, retail, seen)
+
+
+def compare_object(data, section, offset, address, retail, seen, width=None):
+    """(problems, doubts) for the object at an offset of our section, or its first `width` bytes, against retail's at
+    address"""
+    if (section, offset, address, width) in seen:
+        return [], []
+    seen.add((section, offset, address, width))
+    name, end = data.symbol(section, offset)
+    if name and name.startswith("_vt$"):
+        return [], []
+    end = offset + width if width else end or data.end(section, offset)
+    ours = data.read(section, offset, end - offset)
+    theirs = retail_bytes(retail, address, len(ours))
+    if not ours or theirs is None:
+        return [], [f"0x{address:08X}: no bytes to compare"]
+    if not width and is_string(ours, theirs):
+        return [], []
+    problems, doubts = [], []
+    # Zeros at the end of unnamed data can be padding, which retail may have used for the next object.
+    used = len(ours) if name or width else max(len(ours.rstrip(b"\0")), 1)
+    if len(ours) - used >= 8:
+        used = len(ours) - 7
+    pointers = data.obj.pointers.get(section, {})
+    for i in range(0, len(ours), 4):
+        a, b = ours[i:i + 4], theirs[i:i + 4]
+        if offset + i in pointers and len(a) == 4:
+            p, d = compare_pointer(data, section, offset + i, int.from_bytes(b, "little"), retail, seen)
+            problems += [f"+0x{i:X}: {t}" for t in p]
+            doubts += [f"+0x{i:X}: {t}" for t in d]
+        elif a != b:
+            x, y = int.from_bytes(a, "little"), int.from_bytes(b, "little")
+            padding = a[:max(0, used - i)] == b[:max(0, used - i)]
+            text = f"0x{address + i:08X} (+0x{i:X}) is {number(y)}, the C++ has {number(x)}"
+            if padding:
+                doubts.append(text + " or it ends here")
+            else:
+                problems.append(text + hint(x, y))
+    return problems, doubts
+
+
+def is_indexed(rows, i, reg):
+    """Whether the address register of a load was made by an addition, not by the `lui` of the address alone."""
+    writes = (text.split(None, 1)[0] for text, _ in reversed(rows[:i]) if re.match(rf"\s*\w+\s+{reg}, ", text))
+    return next(writes, "lui") != "lui"
+
+
+def compare_function(left, right, data, code, retail):
+    """(problems, doubts, references compared, rows without a counterpart) for one function (objdiff JSON symbols)"""
+    problems, doubts, unpaired, count, seen = [], [], [], 0, set()
+    rows = match_rules.rows(right)
+    for i, theirs, ours in check_strings.paired_rows(left, right):
+        instruction = right["instructions"][i].get("instruction")
+        place = code.get(int(instruction.get("address", 0))) if instruction else None
+        if place is None or "jtbl_" in theirs:
+            continue
+        op = ours.split()[0]
+        if op in OTHER_HALF:
+            continue
+        address = check_strings.retail_address(theirs)
+        if address is None or theirs.split()[0] != op:
+            unpaired.append(f"`{ours}` has no counterpart: retail `{theirs}`")
+            continue
+        count += 1
+        base = BASE.search(ours)
+        if data.is_code(place[1]):
+            problems += [f"`{ours}`: {p}" for p in compare_address(data.function(*place[1:]), 0, address)[0]]
+            continue
+        width = None if op not in WIDTH or is_indexed(rows, i, base[1]) else WIDTH[op]
+        found = compare_object(data, place[1], place[2], address, retail, seen, width)
+        problems += found[0]
+        doubts += found[1]
+    return problems, doubts, count, unpaired
+
+
+def main():
+    os.chdir(ROOT)
+    if any(a.startswith("-") for a in sys.argv[1:]):
+        sys.exit(__doc__)
+    units = {u["name"]: u for u in json.load(open("objdiff.json"))["units"] if "base_path" in u}
+    if set(sys.argv[1:]) - set(units):
+        sys.exit("no such unit: " + ", ".join(sorted(set(sys.argv[1:]) - set(units))))
+    chosen = [units[name] for name in sys.argv[1:] or units]
+    missing = [u["name"] for u in chosen if not os.path.exists(u["base_path"])]
+    if missing:
+        sys.exit(f"{len(missing)} objects are missing (e.g. {missing[0]}): run ./configure.py -c --objects && ninja")
+
+    retail = open(ELF, "rb").read()
+    wrong, partial, by_hand = [], [], []
+    functions = references = skipped = 0
+    for unit in chosen:
+        obj = Object(unit["base_path"])
+        compiled = {name: section for name, _, size, kind, section in obj.symbols if kind == 2 and size and section}
+        if not compiled:
+            continue
+        data = Data(obj)
+        diff = check_strings.diff_unit(unit["name"])
+        right = {s["name"]: s for s in diff["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
+        for left in diff["left"]["symbols"]:
+            r = right.get(left["name"])
+            if left.get("kind") != "SYMBOL_FUNCTION" or r is None or not r.get("instructions"):
+                continue
+            functions += 1
+            code = obj.relocations.get(compiled[left["name"]], {})
+            problems, doubts, count, unpaired = compare_function(left, r, data, code, retail)
+            references += count
+            matched = (problems or doubts or unpaired) and match_rules.compare(left, r)[0]
+            where = f"{unit['name']}: {left['name']}"
+            if matched:
+                doubts += unpaired
+            else:
+                skipped += len(unpaired)            # a partial's rows needn't line up
+            if problems:
+                (wrong if matched else partial).append((where, problems))
+            if doubts:
+                by_hand.append((where + ("" if matched else " (partial)"), doubts))
+    for title, found in (("WRONG DATA in matching functions:", wrong), ("Different data in partials:", partial),
+                         ("Check by hand:", by_hand)):
+        if found:
+            print(title)
+        for where, lines in found:
+            print("\n".join([f"  {where}"] + [f"    {line}" for line in lines]))
+    print(f"{functions} compiled functions, {references} references to their own data compared, {skipped} in partials "
+          "without a counterpart")
+    print(f"{len(wrong)} matching function(s) with a wrong value, {len(partial)} partial(s) with a difference, "
+          f"{len(by_hand)} to check by hand")
+    return 1 if wrong else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

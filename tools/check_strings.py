@@ -55,7 +55,50 @@ def sections(path):
     return out
 
 
+def paired_rows(left, right):
+    """(row, retail's instruction, the C++'s) for the rows of one function that refer to data on the C++ side by a low
+    half or $gp (the %hi rows don't show the whole address). check_data.py uses it too."""
+    for i, ((a, _), (b, _)) in enumerate(zip(match_rules.rows(left), match_rules.rows(right))):
+        if "%lo(" in b or "%gp_rel(" in b or "(gp)" in b:
+            yield i, a, b
+
+
+def retail_address(text):
+    """The address a retail instruction refers to with a low half or $gp, or None"""
+    m = match_rules.LO_SYM.search(text) or re.search(r"%gp_rel\(([A-Za-z_$][\w$]*)([+-]0x[0-9a-fA-F]+)?\)", text)
+    if m:
+        address = match_rules._resolve(m.group(1), m.group(2))
+        if address is None and match_rules._call_address(m.group(1)) is not None:       # func_XXXXXXXX
+            address = match_rules._call_address(m.group(1)) + int(m.group(2) or "0", 16)
+        return address
+    m = re.search(r"(-?0x[0-9a-fA-F]+)\(gp\)", text) or re.search(r"\bgp, (-?0x[0-9a-fA-F]+)$", text)
+    return GP + int(m.group(1), 16) if m else None
+
+
+def retail_bytes(retail, address, length):
+    """Retail's initial bytes at an address (zeros in .bss), or None outside its data"""
+    if not DATA[0] <= address <= address + length <= DATA[2]:
+        return None
+    stored = max(0, min(length, DATA[1] - address))
+    return retail[address - FILE_DELTA:address - FILE_DELTA + stored] + bytes(length - stored)
+
+
+def diff_unit(unit):
+    """objdiff's JSON for one unit: retail on the left, the C++ on the right"""
+    with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as fh:
+        out = fh.name
+    res = subprocess.run([OBJDIFF, "diff", "-p", ROOT, "-u", unit, "-o", out, "--format", "json"],
+                         capture_output=True, text=True)
+    try:
+        if res.returncode != 0:
+            sys.exit(f"objdiff failed on {unit}: {res.stderr or res.stdout}")
+        return json.load(open(out))
+    finally:
+        os.unlink(out)
+
+
 GP = 0x004A30F0
+DATA = 0x0031D300, 0x003BBAC9, 0x0040C174       # retail's data: start, end of the stored bytes, end of .bss
 RETAIL_GP = re.compile(r"(-?0x[0-9a-fA-F]+)\(gp\)")
 OWN_LIT4 = re.compile(r"\[\.lit4\](?:\+(0x[0-9a-fA-F]+))?\(gp\)")
 
@@ -65,7 +108,7 @@ def wrong_floats(left, right, secs, retail):
     `lwc1 f0, -0x54fc(gp)` against `lwc1 f0, [.lit4]+0xc(gp)` as a data rename without comparing the values."""
     problems = []
     lit4 = secs.get(".lit4", b"")
-    for (a, _), (b, _) in zip(match_rules.rows(left), match_rules.rows(right)):
+    for _, a, b in paired_rows(left, right):
         ma, mb = RETAIL_GP.search(a), OWN_LIT4.search(b)
         if not ma or not mb or match_rules._strip_syms(a) != match_rules._strip_syms(b):
             continue
@@ -83,7 +126,7 @@ def wrong_floats(left, right, secs, retail):
 def wrong_literals(left, right, secs, retail):
     """The string literals of one function (objdiff JSON symbols) that differ from retail, as messages."""
     problems, seen = [], set()
-    for (a, _), (b, _) in zip(match_rules.rows(left), match_rules.rows(right)):
+    for _, a, b in paired_rows(left, right):
         ma, mb = RETAIL_SYM.search(a), OWN_SECTION.search(b)
         if not ma or not mb or match_rules._strip_syms(a) != match_rules._strip_syms(b):
             continue                         # not the same instruction (a partial whose rows don't line up)
@@ -115,14 +158,7 @@ def check_unit(unit, objdiff_units, retail):
     u = objdiff_units.get(unit)
     if u is None or not os.path.exists(u["base_path"]):
         return []
-    with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as fh:
-        out = fh.name
-    res = subprocess.run([OBJDIFF, "diff", "-p", ".", "-u", unit, "-o", out, "--format", "json"],
-                         capture_output=True, text=True)
-    if res.returncode != 0:
-        return [f"{unit}: objdiff failed"]
-    data = json.load(open(out))
-    os.unlink(out)
+    data = diff_unit(unit)
     secs = sections(u["base_path"])
     right = {s["name"]: s for s in data["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
     problems = []

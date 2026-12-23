@@ -31,14 +31,14 @@ What it can't detect:
 The lowest case is the constant subtracted from the index before the bounds check. If the source itself subtracts it
 (`switch (x - 1)`), the printed case values are those of x.
 """
-import json, os, re, struct, subprocess, sys, tempfile
+import json, os, re, struct, sys
 from collections import namedtuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import match_rules
-from check_strings import ELF, FILE_DELTA, OBJDIFF, ROOT
+from check_strings import ELF, FILE_DELTA, ROOT, diff_unit
 
-R_MIPS_32, R_MIPS_HI16, R_MIPS_LO16 = 2, 5, 6
+R_MIPS_32, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16, R_MIPS_LITERAL = 2, 5, 6, 7, 8
 RA = 31
 TEXT = 0x00100000, 0x0031E300       # retail's code
 ASM_WORD = re.compile(r"^\s*/\* [0-9A-F]+ ([0-9A-F]{8}) ([0-9A-F]{8}) \*/", re.M)
@@ -182,6 +182,7 @@ class Object:
         shentsize, shnum, _ = struct.unpack_from("<HHH", d, 0x2E)
         self.headers = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
         self.symbols, self.relocations = [], {}
+        self.pointers = {}                                          # section -> {offset: (symbol, addend)}
         for _, kind, _, _, off, size, link, _, _, _ in self.headers:
             if kind == 2:                                           # SHT_SYMTAB
                 names = self.headers[link][4]
@@ -202,7 +203,9 @@ class Object:
         for p in range(off, off + size, 8):
             offset, info = struct.unpack_from("<II", self.data, p)
             kind, symbol = info & 0xFF, info >> 8
-            _, value, _, _, section = self.symbols[symbol]
+            name, value, _, _, section = self.symbols[symbol]
+            if kind == R_MIPS_32:
+                self.pointers.setdefault(target, {})[offset] = name, self.word(target, offset)
             if section == 0 or section >= 0xFF00:
                 continue
             addend = self.word(target, offset)
@@ -210,6 +213,8 @@ class Object:
                 high[symbol] = (addend & 0xFFFF) << 16
             elif kind == R_MIPS_LO16:
                 out[offset] = kind, section, value + high.get(symbol, 0) + signed(addend & 0xFFFF)
+            elif kind in (R_MIPS_GPREL16, R_MIPS_LITERAL):
+                out[offset] = kind, section, value + signed(addend & 0xFFFF)
             elif kind == R_MIPS_32:
                 out[offset] = kind, section, value + addend
         return out
@@ -314,14 +319,7 @@ def compare_groups(ours, theirs):
 
 def matching(unit, names):
     """The names in this unit that are full matches, by check_func.py's rules."""
-    with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as fh:
-        out = fh.name
-    res = subprocess.run([OBJDIFF, "diff", "-p", ".", "-u", unit, "-o", out, "--format", "json"],
-                         capture_output=True, text=True)
-    if res.returncode != 0:
-        sys.exit(f"objdiff failed on {unit}: {res.stderr or res.stdout}")
-    data = json.load(open(out))
-    os.unlink(out)
+    data = diff_unit(unit)
     left, right = ({s["name"]: s for s in data[side]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
                    for side in ("left", "right"))
     return {n for n in names if n in left and n in right and match_rules.compare(left[n], right[n])[0]}
