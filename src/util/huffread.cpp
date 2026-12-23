@@ -523,10 +523,10 @@ int HUFF_size(const void* compresseddata)
 }
 #endif
 
-INCLUDE_ASM("util/huffread", func_00241E28__FPCUciPUc);
+INCLUDE_ASM("util/huffread", HUFF_decode);
 #ifdef SKIP_ASM
 // SSX 3's HUFF_decode: decompresses src into dst and returns the decompressed size.
-int func_00241E28(const unsigned char* src, int unused, unsigned char* dst)
+int HUFF_decode(const unsigned char* src, int unused, unsigned char* dst)
 {
     return HUFF_decompress((unsigned char*)src, dst);
 }

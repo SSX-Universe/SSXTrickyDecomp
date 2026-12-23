@@ -8,8 +8,8 @@
 #include "replay/replaycache.h"
 #include "object/counternode.h"
 #include "realmem.h"
+#include "util/huff.h"
 #include <string.h>
-int func_00241E28(const unsigned char* src, int unused, unsigned char* dst);
 
 // The base the replay saves pointers into the game's table of references against (unnamed).
 extern char* D_0034649C;
@@ -1476,11 +1476,11 @@ bool cReplayCache::load(char** d)
     int size;
     MEM_copy(&size, *d, sizeof(size));
     *d += sizeof(size);
-    func_00241E28(reinterpret_cast<const unsigned char*>(*d), 0, reinterpret_cast<unsigned char*>(Commands));
+    HUFF_decode(reinterpret_cast<const unsigned char*>(*d), 0, reinterpret_cast<unsigned char*>(Commands));
     *d += size;
     MEM_copy(&size, *d, sizeof(size));
     *d += sizeof(size);
-    func_00241E28(reinterpret_cast<const unsigned char*>(*d), 0, Counts);
+    HUFF_decode(reinterpret_cast<const unsigned char*>(*d), 0, Counts);
     *d += size;
     return true;
 }
@@ -1600,7 +1600,7 @@ bool cBxReplayFrame::loadBlock(char** d, tFramePtrSave* ptrsave)
     int packedSize;
     MEM_copy(&packedSize, *d, 4);
     *d += 4;
-    int size = func_00241E28(reinterpret_cast<const unsigned char*>(*d), 0, reinterpret_cast<unsigned char*>(Block));
+    int size = HUFF_decode(reinterpret_cast<const unsigned char*>(*d), 0, reinterpret_cast<unsigned char*>(Block));
     *d += packedSize;
     WriteData = Block + size;
     readRewind();
