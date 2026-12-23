@@ -2373,7 +2373,6 @@ void cPopFinishOverlay::func_001C0048(int arg)
 
 INCLUDE_ASM("ui/overlayman", func_001A88F8__17cPopFinishOverlay);
 #ifdef SKIP_ASM
-// 94.7%, see doc/problematic_functions.md
 void cPopFinishOverlay::func_001A88F8()
 {
     if (D_00337C58->Unknown730->Unknown38->func_001A77F8()) {
@@ -2384,8 +2383,8 @@ void cPopFinishOverlay::func_001A88F8()
             Entries[i].Unknown04--;
             if (Entries[i].Unknown04 == 0) {
                 Entries[i].Unknown08 = false;
-                Entries[i].Unknown00 = 0;
-                Entries[i].Unknown0C = 0;
+                Entries[i].Unknown00 = false;
+                Entries[i].Unknown0C = false;
                 Entries[i].Unknown16[0] = 0;
                 switch (D_0032B390.Roster.Unknown320) {
                 case 3:
@@ -2400,17 +2399,17 @@ void cPopFinishOverlay::func_001A88F8()
                             case 0:
                                 Entries[i].Unknown14[0] = '1';
                                 Entries[i].Unknown10 = 0x29;
-                                Entries[i].Unknown00 = 1;
+                                Entries[i].Unknown00 = true;
                                 break;
                             case 1:
                                 Entries[i].Unknown14[0] = '2';
                                 Entries[i].Unknown10 = 0x28;
-                                Entries[i].Unknown00 = 1;
+                                Entries[i].Unknown00 = true;
                                 break;
                             case 2:
                                 Entries[i].Unknown14[0] = '3';
                                 Entries[i].Unknown10 = 0x27;
-                                Entries[i].Unknown00 = 1;
+                                Entries[i].Unknown00 = true;
                                 break;
                             default:
                                 Entries[i].Unknown14[0] = 0;
@@ -2423,14 +2422,14 @@ void cPopFinishOverlay::func_001A88F8()
                 }
                 case 9: {
                     cBoarder* boarder = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(i)->Unknown14);
-                    Entries[i].Unknown00 = 1;
+                    Entries[i].Unknown00 = true;
                     func_001A6BA0(boarder->func_0011F2A0(), Entries[i].Unknown16);
                     break;
                 }
                 case 2:
                 case 4: {
                     if (D_0032B390.Roster.Unknown320 == 2 || (D_0032B390.Roster.Unknown320 == 4 && D_0032B390.func_001635B0() == 2)) {
-                        Entries[i].Unknown00 = 1;
+                        Entries[i].Unknown00 = true;
                     }
                     cBoarder* boarder = reinterpret_cast<cBoarder*>(D_00337C58->Unknown730->func_00181D40(i)->Unknown14);
                     int place = boarder->Unknown110;
@@ -2454,8 +2453,8 @@ void cPopFinishOverlay::func_001A88F8()
                     break;
                 }
                 case 7:
-                    Entries[i].Unknown00 = 0;
-                    Entries[i].Unknown0C = 1;
+                    Entries[i].Unknown00 = false;
+                    Entries[i].Unknown0C = true;
                     break;
                 }
             }
