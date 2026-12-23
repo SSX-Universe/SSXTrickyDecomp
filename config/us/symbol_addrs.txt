@@ -4678,6 +4678,7 @@ __tf16cBoarderSequence = 0x0015ABE8; // type:func
 __tf21cBoarderSequenceState = 0x0015AD18; //type:func
 __tf19cReplayRecordHeader = 0x0015AD68; //type:func
 func_0015ADA8__FiP8cBoarder = 0x0015ADA8; //type:func
+func_0015AEC0__Fv = 0x0015AEC0; //type:func
 __14cAIUnknown46C0 = 0x0015ED68; //type:func
 func_0015EE30__14cAIUnknown46C0 = 0x0015EE30; //type:func
 func_0015EEC0__14cAIUnknown46C0i = 0x0015EEC0; //type:func

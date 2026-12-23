@@ -4,18 +4,7 @@
 #include "math/eamath.h"
 #include "ai/boardersequence.h"
 #include "sound/bxaudio.h"
-
-// descriptive name
-struct tRiderSequenceInfo {
-    /* 0x00 */ char Unknown00[8];
-    /* 0x08 */ int UpdateType;
-    /* 0x0C */ int EndType; // descriptive name: what follows when it has ended
-    /* 0x10 */ int Layer;
-    /* 0x14 */ int Unknown14; // frames to fade in over
-    /* 0x18 */ int Unknown18;
-};
-extern tRiderSequenceInfo D_00325FA8[];
-int func_0015ADA8(int id, cBoarder* rider);
+#include "_Unknown/tu_0015ADA8.h"
 
 // The animations of a rider's ride style: what each number is for is unknown.
 extern int D_00379190[][5];
