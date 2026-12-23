@@ -107,7 +107,7 @@ public:
     /* 0x338 */ int Unknown348;
     /* 0x33C */ char Unknown34C[0x14];
     /* 0x350 */ t4vect Unknown360;
-    /* 0x360 */ char Unknown370[4];
+    /* 0x360 */ float Unknown370; // an angle (func_00250C10 of the audio)
     /* 0x364 */ float Unknown374;
     /* 0x368 */ char Unknown378[4];
     /* 0x36C */ float Unknown37C;
