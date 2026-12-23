@@ -2,7 +2,36 @@
 #ifdef SKIP_ASM
 #include "bx/bxobjnode.h"
 #include "bx/bxutil.h"
+#include "bx/appman.h"
+#include "math/matrix.h"
 #include "math/vector.h"
+#include "render/ps2graphicsman.h"
+
+extern int D_0032DB6C;
+extern t3Vector D_003D0D70;
+extern t3Vector D_003D0D80;
+extern t3Vector D_003D0D90;
+extern t3Vector D_003D0DA0;
+extern t3Vector D_003D0DB0;
+extern t3Vector D_003D0DC0;
+
+// A shadow-like object with a frame texture of its own (unnamed). Size at least 0x17C.
+class cUnknown1C8C38 {
+public:
+    cUnknown1C8C38();
+    void func_001C8BC8(); // queues it with the graphics manager's patch manager
+    void func_001C8C70(); // makes its texture if it has none
+
+    /* 0x000 */ char Unknown000[0xC];
+    /* 0x00C */ t3Vector Position;
+    /* 0x018 */ char Unknown018[0x78];
+    /* 0x090 */ t4Matrix Unknown090;
+    /* 0x0D0 */ t4Matrix Unknown0D0;
+    /* 0x110 */ char Unknown110[0x60];
+    /* 0x170 */ int Texture; // -1 until it is made
+    /* 0x174 */ int TextureWidth;
+    /* 0x178 */ int TextureHeight;
+};
 
 // descriptive name
 struct tSnowCell {
@@ -45,13 +74,68 @@ public:
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C7E90);
 
-INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8BC8);
+INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8BC8__14cUnknown1C8C38);
+#ifdef SKIP_ASM
+// 30%, see doc/problematic_functions.md
+// Makes a point of a position.
+static inline void setPoint(t4Vector& point, const t3Vector& position)
+{
+    point.Vector.X = position.Vector.X;
+    point.Vector.Y = position.Vector.Y;
+    point.Vector.Z = position.Vector.Z;
+    point.Vector.W = 1.0f;
+}
 
-INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8C38);
+void cUnknown1C8C38::func_001C8BC8()
+{
+    cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+    t4Vector point;
+    setPoint(point, Position);
+    graphics->func_001E8FD8(&point, &Unknown090, &Unknown0D0, 1.0f, Texture);
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8C70);
+INCLUDE_ASM("_Unknown/tu_001C7E90", __14cUnknown1C8C38);
+#ifdef SKIP_ASM
+// 23%, see doc/problematic_functions.md
+cUnknown1C8C38::cUnknown1C8C38()
+{
+    Texture = -1;
+    if (D_0032DB6C == 1) {
+        TextureWidth = TextureHeight = 0x100;
+    } else {
+        TextureWidth = TextureHeight = 0x80;
+    }
+}
+#endif
 
-INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8CD0);
+INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8C70__14cUnknown1C8C38);
+#ifdef SKIP_ASM
+void cUnknown1C8C38::func_001C8C70()
+{
+    if (Texture < 0) {
+        Texture = D_00337C58->Unknown724->AddLockedFrameTexture(TextureWidth, TextureHeight, 2);
+    }
+}
+#endif
+
+INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8CD0__Fv);
+#ifdef SKIP_ASM
+// 93%, see doc/problematic_functions.md
+// Sets three vectors (unnamed globals).
+void func_001C8CD0()
+{
+    D_003D0D90.Vector.X = 1.0f;
+    D_003D0D90.Vector.Y = 0.0758f;
+    D_003D0D90.Vector.Z = 0.002f;
+    D_003D0D80.Vector.X = 1.0f;
+    D_003D0D80.Vector.Y = 0.4746f;
+    D_003D0D80.Vector.Z = 0.0f;
+    D_003D0D70.Vector.X = 1.0f;
+    D_003D0D70.Vector.Y = 0.9645f;
+    D_003D0D70.Vector.Z = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8D50);
 
@@ -74,6 +158,7 @@ cSnowFallMan::cSnowFallMan(int bucket) : cBxObjNode(bucket)
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C8EC8__12cSnowFallMan);
 #ifdef SKIP_ASM
+// 96%, see doc/problematic_functions.md
 void cSnowFallMan::func_001C8EC8()
 {
     int count = static_cast<int>(Density * (CellSize * CellSize * CellSize / 1000000.0f));
@@ -106,6 +191,7 @@ void cSnowFallMan::func_001C90C8(float alpha)
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C90D0__12cSnowFallManf);
 #ifdef SKIP_ASM
+// 87%, see doc/problematic_functions.md
 void cSnowFallMan::func_001C90D0(float density)
 {
     Density = density;
@@ -119,7 +205,7 @@ void cSnowFallMan::func_001C90D0(float density)
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C9130__12cSnowFallManf);
 #ifdef SKIP_ASM
-// 63.1%, see doc/problematic_functions.md
+// 63%, see doc/problematic_functions.md
 void cSnowFallMan::func_001C9130(float size)
 {
     CellSize = size;
@@ -157,7 +243,7 @@ void cSnowFallMan::func_001C9208(const t4Vector& velocity)
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C9218__12cSnowFallMan);
 #ifdef SKIP_ASM
-// 70.3%, see doc/problematic_functions.md
+// 57%, see doc/problematic_functions.md
 void cSnowFallMan::func_001C9218()
 {
     float span = CellSize + CellSize;
@@ -173,7 +259,7 @@ void cSnowFallMan::func_001C9218()
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", update__12cSnowFallMan);
 #ifdef SKIP_ASM
-// 0.0%, see doc/problematic_functions.md
+// 0%, see doc/problematic_functions.md
 void cSnowFallMan::update()
 {
     for (int i = 0; i < 4; i++) {
@@ -189,7 +275,23 @@ INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C9388);
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C9740);
 
-INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C9A18);
+INCLUDE_ASM("_Unknown/tu_001C7E90", func_001C9A18__Fv);
+#ifdef SKIP_ASM
+// 93%, see doc/problematic_functions.md
+// Sets three vectors (unnamed globals).
+void func_001C9A18()
+{
+    D_003D0DC0.Vector.X = 1.0f;
+    D_003D0DC0.Vector.Y = 0.0758f;
+    D_003D0DC0.Vector.Z = 0.002f;
+    D_003D0DB0.Vector.X = 1.0f;
+    D_003D0DB0.Vector.Y = 0.4746f;
+    D_003D0DB0.Vector.Z = 0.0f;
+    D_003D0DA0.Vector.X = 1.0f;
+    D_003D0DA0.Vector.Y = 0.9645f;
+    D_003D0DA0.Vector.Z = 0.0f;
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001C7E90", __tf12cSnowFallMan);
 

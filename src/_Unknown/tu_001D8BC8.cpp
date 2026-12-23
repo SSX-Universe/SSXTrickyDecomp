@@ -44,7 +44,7 @@ public:
     int func_001D9060(const tParticleSettings* settings);
     tParticleSettings* func_001D9108(int index);
     int func_001D9138(int index);
-    void func_001D9700(int index);
+    int func_001D9700(int index);
     virtual void func_0017DF00();
 
     /* 0x00C */ int ActiveSlots;
@@ -82,7 +82,25 @@ void tNodeEffect::readFromReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8DC0);
 
-INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8DF0);
+INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D8DF0__FPv);
+#ifdef SKIP_ASM
+// Whether the block lies in the pool.
+static inline int isInPool(const tMemPool* pool, const void* block)
+{
+    int offset = reinterpret_cast<int>(block) - pool->Start;
+    return offset > 0 && offset < pool->Size;
+}
+
+// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
+void func_001D8DF0(void* block)
+{
+    if (isInPool(&D_00345E48, block)) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", __12cParticleMani);
 #ifdef SKIP_ASM
@@ -199,7 +217,7 @@ tParticleSettings* cParticleMan::func_001D9108(int index)
 
 INCLUDE_ASM("_Unknown/tu_001D8BC8", func_001D9138__12cParticleMani);
 #ifdef SKIP_ASM
-// 91.3%, see doc/problematic_functions.md
+// 91%, see doc/problematic_functions.md
 int cParticleMan::func_001D9138(int index)
 {
     int result = 0;

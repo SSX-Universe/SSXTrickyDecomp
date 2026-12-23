@@ -81,6 +81,7 @@ public:
 
 INCLUDE_ASM("ui/mockupeditor", func_001D3BB0__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
+// 99.1%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D3BB0()
 {
     strcpy(Name, "");
@@ -101,6 +102,7 @@ void cUnknown1D3BB0::func_001D3BB0()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D3C00__14cUnknown1D3BB0i);
 #ifdef SKIP_ASM
+// 84%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D3C00(int selected)
 {
     D_00337C58->Unknown724->func_001E9458(0x13);
@@ -146,6 +148,7 @@ void cUnknown1D3BB0::func_001D3C00(int selected)
 
 INCLUDE_ASM("ui/mockupeditor", func_001D3E40__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
+// 91%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D3E40()
 {
     switch (Field) {
@@ -176,6 +179,7 @@ void cUnknown1D3BB0::func_001D3E40()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D3F30__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
+// 91%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D3F30()
 {
     switch (Field) {
@@ -206,6 +210,7 @@ void cUnknown1D3BB0::func_001D3F30()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D4020__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
+// 95%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D4020()
 {
     if (Type == 3) {
@@ -246,6 +251,7 @@ INCLUDE_ASM("ui/mockupeditor", func_001D40E4);
 
 INCLUDE_ASM("ui/mockupeditor", func_001D40F0__14cUnknown1D3BB0);
 #ifdef SKIP_ASM
+// 95%, see doc/problematic_functions.md
 void cUnknown1D3BB0::func_001D40F0()
 {
     if (Type == 3) {
@@ -337,6 +343,7 @@ void cUnknown1D42F0::func_001D42F0()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D4338__14cUnknown1D42F0);
 #ifdef SKIP_ASM
+// 99.7%, see doc/problematic_functions.md
 void cUnknown1D42F0::func_001D4338()
 {
     if (Count > 0 && Visible) {
@@ -438,6 +445,7 @@ void cUnknown1D42F0::func_001D47C0()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D47F0__14cUnknown1D42F0);
 #ifdef SKIP_ASM
+// 98%, see doc/problematic_functions.md
 void cUnknown1D42F0::func_001D47F0()
 {
     cPadDevice* pad = D_00337C58->Pads->GetPad(0);
@@ -578,6 +586,7 @@ void cUnknown1D42F0::func_001D4D78()
 
 INCLUDE_ASM("ui/mockupeditor", func_001D4DE8__14cUnknown1D42F0i);
 #ifdef SKIP_ASM
+// 14%, see doc/problematic_functions.md
 void cUnknown1D42F0::func_001D4DE8(int page)
 {
     if (page == 0) {

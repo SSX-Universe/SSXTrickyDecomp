@@ -95,6 +95,7 @@ cLightMan* cLightMan::construct()
 
 INCLUDE_ASM("render/ps2graphicsman", construct__12cGraphicsMan);
 #ifdef SKIP_ASM
+// 23%, see doc/problematic_functions.md
 // The PS2 build always makes the PS2 graphics manager.
 cGraphicsMan* cGraphicsMan::construct()
 {
@@ -111,6 +112,7 @@ cGraphicsMan::~cGraphicsMan()
 
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
+// 94%, see doc/problematic_functions.md
 // Sets the renderer up: the DMA/VIF/VU/GS reset, the packet buffers, the render thread with its semaphores and the GS
 // and DMA channel 1 interrupt handlers, the display modes, the texture, draw state and patch managers, then the default
 // dither, clear colour, brightness, display format and mode.
@@ -230,6 +232,7 @@ void cPS2GraphicsMan::Init()
 
 INCLUDE_ASM("render/ps2graphicsman", Purge__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
+// 97%, see doc/problematic_functions.md
 void cPS2GraphicsMan::Purge()
 {
     delete[] BlendedMats;
@@ -251,7 +254,7 @@ void cPS2GraphicsMan::Purge()
 
 INCLUDE_ASM("render/ps2graphicsman", GetDisplayMode__15cPS2GraphicsManiiii);
 #ifdef SKIP_ASM
-// 74%, see doc/problematic_functions.md
+// 73%, see doc/problematic_functions.md
 int cPS2GraphicsMan::GetDisplayMode(int width, int height, int colourBits, int zBits)
 {
     tDisplayMode* displayMode = DisplayModes;
@@ -295,7 +298,7 @@ int cPS2GraphicsMan::SetDisplayMode(int width, int height, int colourBits, int z
 
 INCLUDE_ASM("render/ps2graphicsman", SetDisplayMode__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-// 99%, see doc/problematic_functions.md
+// 99.4%, see doc/problematic_functions.md
 bool cPS2GraphicsMan::SetDisplayMode(int mode)
 {
     if (CurrentDisplayMode == mode) {
@@ -357,7 +360,7 @@ void cPS2GraphicsMan::SetTVDisplayFormat(GMDisplayFormat format)
 
 INCLUDE_ASM("render/ps2graphicsman", DrawFrame__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 96.5%, see doc/problematic_functions.md
+// 96%, see doc/problematic_functions.md
 void cPS2GraphicsMan::DrawFrame()
 {
     unsigned long* chain = VifPtr;
@@ -427,7 +430,7 @@ void cPS2GraphicsMan::func_001DEB40(tGraphicsNode* node, int list)
 
 INCLUDE_ASM("render/ps2graphicsman", func_001DEBD0__15cPS2GraphicsManP13tGraphicsNode);
 #ifdef SKIP_ASM
-// 68.4%, see doc/problematic_functions.md
+// 68%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001DEBD0(tGraphicsNode* node)
 {
     if (node->Prev == 0) {
@@ -518,10 +521,10 @@ INCLUDE_ASM("render/ps2graphicsman", func_001DFF88);
 
 INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
+// 77%, see doc/problematic_functions.md
 // The display mode table (Tricky has one mode; SSX 3's has eight).
 extern tDisplayMode modes[];
 
-// 78.7%, see doc/problematic_functions.md
 // Names each mode "WxHxBPP (size k)".
 void cPS2GraphicsMan::EnumerateDisplayModes()
 {
@@ -609,6 +612,7 @@ bool cPS2GraphicsMan::IsZFormatCompatible(int frameFormat, int zFormat)
 
 INCLUDE_ASM("render/ps2graphicsman", ApplyDisplayMode__15cPS2GraphicsManUiUiUiUisss);
 #ifdef SKIP_ASM
+// 99.2%, see doc/problematic_functions.md
 extern unsigned int D_003BBA6C; // the display's width and height
 extern unsigned int D_003BBA70;
 
@@ -743,6 +747,7 @@ void cPS2GraphicsMan::SetDitherMatrix(const long* fields)
 
 INCLUDE_ASM("render/ps2graphicsman", SetRGBScale__15cPS2GraphicsManRC4tRGB);
 #ifdef SKIP_ASM
+// 96%, see doc/problematic_functions.md
 void cPS2GraphicsMan::SetRGBScale(const tRGB& colour)
 {
     RGBScale[0] = static_cast<unsigned int>(bracket(0.0f, colour.R, 1.0f) * 128.0f);
@@ -902,10 +907,9 @@ bool cPS2GraphicsMan::RestoreFrameLock()
 
 INCLUDE_ASM("render/ps2graphicsman", AddLockedFrameTexture__15cPS2GraphicsManiii);
 #ifdef SKIP_ASM
-// 17.5%, see doc/problematic_functions.md
-void cPS2GraphicsMan::AddLockedFrameTexture(int width, int height, int texelFormat)
+int cPS2GraphicsMan::AddLockedFrameTexture(int width, int height, int texelFormat)
 {
-    mTexMan->AddLockedFrameTexture(width, height, texelFormat);
+    return mTexMan->AddLockedFrameTexture(width, height, texelFormat);
 }
 #endif
 
@@ -1024,7 +1028,7 @@ bool cPS2GraphicsMan::func_001E40F0()
 
 INCLUDE_ASM("render/ps2graphicsman", RenderThreadEntry__15cPS2GraphicsManPv);
 #ifdef SKIP_ASM
-// 17.5%, see doc/problematic_functions.md
+// 17%, see doc/problematic_functions.md
 void cPS2GraphicsMan::RenderThreadEntry(void* arg)
 {
     static_cast<cPS2GraphicsMan*>(arg)->RunDmaKickThread();
@@ -1033,7 +1037,7 @@ void cPS2GraphicsMan::RenderThreadEntry(void* arg)
 
 INCLUDE_ASM("render/ps2graphicsman", RunDmaKickThread__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 94.8%, see doc/problematic_functions.md
+// 94%, see doc/problematic_functions.md
 void cPS2GraphicsMan::RunDmaKickThread()
 {
     for (;;) {
@@ -1085,6 +1089,7 @@ INCLUDE_ASM("render/ps2graphicsman", ClipLineSegment__15cPS2GraphicsManP9tBxVert
 
 INCLUDE_ASM("render/ps2graphicsman", __12cPS2GridMeshiiP15cPS2GraphicsMani);
 #ifdef SKIP_ASM
+// 87%, see doc/problematic_functions.md
 // One block holds both packed vertex buffers and both strip arrays; mbOK says whether it was allocated.
 cPS2GridMesh::cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags)
 {
@@ -1217,6 +1222,7 @@ void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours)
 
 INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorT1P8t2Vector);
 #ifdef SKIP_ASM
+// 88%, see doc/problematic_functions.md
 // Packs each strip's two rows of vertices, colours and UVs, interleaved, into the buffer not in use, or into both the
 // first time.
 void cPS2GridMesh::Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs)
@@ -1279,6 +1285,7 @@ INCLUDE_ASM("render/ps2graphicsman", Render__12cPS2GridMeshPC8t4MatrixiP8t4Matri
 
 INCLUDE_ASM("render/ps2graphicsman", GetPacketSize__12cPS2GridMeshii);
 #ifdef SKIP_ASM
+// 95%, see doc/problematic_functions.md
 // Splits the strips into chunks of at most 0xDD quadwords, then totals the DMA packet quadwords of one buffer.
 int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
 {
@@ -1342,6 +1349,7 @@ INCLUDE_ASM("render/ps2graphicsman", func_001E7AC0);
 
 INCLUDE_ASM("render/ps2graphicsman", PackUv__12cPS2GridMeshPsiRC8t2Vector);
 #ifdef SKIP_ASM
+// 93%, see doc/problematic_functions.md
 void cPS2GridMesh::PackUv(short* uvs, int index, const t2Vector& uv)
 {
     uvs[index * 2 + 0] = static_cast<int>(uv.Vector.X * 4096.0f);
@@ -1351,6 +1359,7 @@ void cPS2GridMesh::PackUv(short* uvs, int index, const t2Vector& uv)
 
 INCLUDE_ASM("render/ps2graphicsman", PackColour__12cPS2GridMeshPsiRC8t3Vector);
 #ifdef SKIP_ASM
+// 88%, see doc/problematic_functions.md
 void cPS2GridMesh::PackColour(short* verts, int index, const t3Vector& pos)
 {
     int i = index * 3;
@@ -1362,6 +1371,7 @@ void cPS2GridMesh::PackColour(short* verts, int index, const t3Vector& pos)
 
 INCLUDE_ASM("render/ps2graphicsman", PackVertex__12cPS2GridMeshPsiRC8t3Vector);
 #ifdef SKIP_ASM
+// 88%, see doc/problematic_functions.md
 void cPS2GridMesh::PackVertex(short* verts, int index, const t3Vector& pos)
 {
     int i = index * 3;
@@ -1442,6 +1452,7 @@ tViewportWindow cPS2GraphicsMan::GetViewportWindow()
 
 INCLUDE_ASM("render/ps2graphicsman", SetViewportWindow__15cPS2GraphicsManffff);
 #ifdef SKIP_ASM
+// 75%, see doc/problematic_functions.md
 // Sets the top viewport's window, kept inside the TV's safe area, and its scissor.
 void cPS2GraphicsMan::SetViewportWindow(float x, float y, float w, float h)
 {
@@ -1586,6 +1597,7 @@ int cPS2GraphicsMan::GetCurrentField()
 
 INCLUDE_ASM("render/ps2graphicsman", projOutCode__15cPS2GraphicsManRC8t4Vector);
 #ifdef SKIP_ASM
+// 97%, see doc/problematic_functions.md
 int cPS2GraphicsMan::projOutCode(const t4Vector& point)
 {
     int code = 0;
@@ -1677,7 +1689,7 @@ INCLUDE_ASM("render/ps2graphicsman", CalcSortZ__15cPS2GraphicsManRC8t4Vector);
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E91A0__15cPS2GraphicsManUci);
 #ifdef SKIP_ASM
-// 78%, see doc/problematic_functions.md
+// 77%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001E91A0(unsigned char value, int selector)
 {
     tDrawState* state = mCurrentDrawState;
@@ -1695,7 +1707,7 @@ void cPS2GraphicsMan::func_001E91A0(unsigned char value, int selector)
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E91E8__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-// 21%, see doc/problematic_functions.md
+// 20%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001E91E8(int mode)
 {
     tDrawState* state = mCurrentDrawState;
@@ -1771,7 +1783,7 @@ void cPS2GraphicsMan::SetTexture(int textureId, unsigned int context)
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E93B8__15cPS2GraphicsManii);
 #ifdef SKIP_ASM
-// 77%, see doc/problematic_functions.md
+// 76%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001E93B8(int value, int value2)
 {
     tDrawState* state = mCurrentDrawState;
@@ -1798,7 +1810,7 @@ void cPS2GraphicsMan::func_001E93E8(int value, int value2)
 
 INCLUDE_ASM("render/ps2graphicsman", func_001E9418__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-// 77%, see doc/problematic_functions.md
+// 76%, see doc/problematic_functions.md
 void cPS2GraphicsMan::func_001E9418(int value)
 {
     tDrawState* state = mCurrentDrawState;
@@ -1951,7 +1963,7 @@ void cPS2GraphicsMan::PopView()
 
 INCLUDE_ASM("render/ps2graphicsman", PushView__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 60.8%, see doc/problematic_functions.md
+// 60%, see doc/problematic_functions.md
 void cPS2GraphicsMan::PushView()
 {
     CurrentView[1] = CurrentView[0];
@@ -2018,7 +2030,7 @@ float cPS2GraphicsMan::GetFilterBrightness()
 
 INCLUDE_ASM("render/ps2graphicsman", SetFilterBrightness__15cPS2GraphicsManf);
 #ifdef SKIP_ASM
-// 98.1%, see doc/problematic_functions.md
+// 85%, see doc/problematic_functions.md
 void cPS2GraphicsMan::SetFilterBrightness(float brightness)
 {
     float low = 0.0f;

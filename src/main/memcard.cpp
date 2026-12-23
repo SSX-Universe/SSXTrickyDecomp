@@ -183,6 +183,7 @@ void cMCOverlayManager::ManagerLoseState()
 
 INCLUDE_ASM("main/memcard", update__17cMCOverlayManager);
 #ifdef SKIP_ASM
+// 89%, see doc/problematic_functions.md
 void cMCOverlayManager::update()
 {
     mFlash += mFlashStep;
@@ -673,6 +674,7 @@ void cMCOverlayManager::UpdateCreateFile()
 
 INCLUDE_ASM("main/memcard", UpdateSaveFile__17cMCOverlayManager);
 #ifdef SKIP_ASM
+// 83%, see doc/problematic_functions.md
 void cMCOverlayManager::UpdateSaveFile()
 {
     mProgress = (float)mSavedSize / (float)mSize;
@@ -682,6 +684,7 @@ void cMCOverlayManager::UpdateSaveFile()
 
 INCLUDE_ASM("main/memcard", UpdateSaveProgress__17cMCOverlayManager);
 #ifdef SKIP_ASM
+// 96%, see doc/problematic_functions.md
 void cMCOverlayManager::UpdateSaveProgress()
 {
     mProgress = (float)mSavedSize / (float)mSize;
@@ -808,6 +811,7 @@ void cMCOverlayManager::func_001D1268()
 
 INCLUDE_ASM("main/memcard", UpdateLoadProgress__17cMCOverlayManager);
 #ifdef SKIP_ASM
+// 96%, see doc/problematic_functions.md
 void cMCOverlayManager::UpdateLoadProgress()
 {
     mProgress = (float)mpMemCard->GetDataSize() / (float)mSize;
@@ -1119,8 +1123,8 @@ void cMCOverlayManager::ReadFailed()
 #endif
 
 INCLUDE_ASM("main/memcard", SettingsWriteStart__17cMCOverlayManager);
-// 99.4%, see doc/problematic_functions.md
 #ifdef SKIP_ASM
+// 99.4%, see doc/problematic_functions.md
 void cMCOverlayManager::SettingsWriteStart()
 {
     char fileName[0x41];

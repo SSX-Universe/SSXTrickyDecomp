@@ -67,9 +67,9 @@ void cPS2TexMan::Purge()
 
 INCLUDE_ASM("render/bxps2tex", AddTexture__10cPS2TexManPCcUiUiUiiT1T1i14eGMTexLockType);
 
-// 65.7%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", AddLockedFrameTexture__10cPS2TexManiii);
 #ifdef SKIP_ASM
+// 80%, see doc/problematic_functions.md
 // The power of two a texture size is, or -1 (only sizes up to 512 are valid).
 static inline int sizeLog2(int size)
 {
@@ -168,6 +168,7 @@ void cPS2TexMan::AddFrameTargetPacket(int textureId, unsigned long*& packet)
 
 INCLUDE_ASM("render/bxps2tex", AddClearPacket__10cPS2TexManiRC5tARGBRPUl);
 #ifdef SKIP_ASM
+// 25%, see doc/problematic_functions.md
 void cPS2TexMan::AddClearPacket(int textureId, const tARGB& colour, unsigned long*& packet)
 {
     unsigned long* p = packet;
@@ -201,9 +202,9 @@ void cPS2TexMan::AddClearPacket(int textureId, const tARGB& colour, unsigned lon
 }
 #endif
 
-// 20.5%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", SetNewTextureData__10cPS2TexManPCcT1i);
 #ifdef SKIP_ASM
+// 98%, see doc/problematic_functions.md
 void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textureId)
 {
     tPS2TexEntry* texture = &Textures[textureId];
@@ -259,6 +260,7 @@ INCLUDE_ASM("render/bxps2tex", func_001C1F50__10cPS2TexManiiii);
 
 INCLUDE_ASM("render/bxps2tex", func_001C3348__10cPS2TexMan);
 #ifdef SKIP_ASM
+// 85%, see doc/problematic_functions.md
 void cPS2TexMan::func_001C3348()
 {
     for (int i = 0; i < NumTextures; i++) {
@@ -310,6 +312,7 @@ void cPS2TexMan::func_001C3480(int flags)
 
 INCLUDE_ASM("render/bxps2tex", func_001C3560__10cPS2TexMan);
 #ifdef SKIP_ASM
+// 93%, see doc/problematic_functions.md
 void cPS2TexMan::func_001C3560()
 {
     for (int i = 0; i < NumTextures; i++) {
@@ -372,9 +375,9 @@ static inline unsigned long& scratchpad(int offset)
     return *reinterpret_cast<unsigned long*>(0x70000000 + offset);
 }
 
-// 73.7%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C3BA8__10cPS2TexManii);
 #ifdef SKIP_ASM
+// 73%, see doc/problematic_functions.md
 void cPS2TexMan::func_001C3BA8(int textureId, int address)
 {
     tPS2TexEntry* texture = &Textures[textureId];
@@ -431,9 +434,9 @@ void cPS2TexMan::func_001C3BA8(int textureId, int address)
 }
 #endif
 
-// 73.7%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C3D88__10cPS2TexManiRPUli);
 #ifdef SKIP_ASM
+// 64%, see doc/problematic_functions.md
 void cPS2TexMan::func_001C3D88(int textureId, unsigned long*& packet, int value)
 {
     tPS2TexEntry* texture = &Textures[textureId];
@@ -500,9 +503,9 @@ void cPS2TexMan::func_001C3D88(int textureId, unsigned long*& packet, int value)
 }
 #endif
 
-// 64.5%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C3F68__10cPS2TexManiRPUli);
 #ifdef SKIP_ASM
+// 97%, see doc/problematic_functions.md
 void cPS2TexMan::func_001C3F68(int textureId, unsigned long*& packet, int value)
 {
     unsigned long* p = packet;
@@ -615,9 +618,9 @@ void cPS2DrawStateMan::func_001C4270()
 
 INCLUDE_ASM("render/bxps2tex", func_001C42A0__16cPS2DrawStateMan);
 
-// 86.1%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C4340__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
+// 95%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C4340()
 {
     int key = CurrentTextureA > -1 ? CurrentTextureA : 0;
@@ -660,9 +663,9 @@ void cPS2DrawStateMan::func_001C4638(int a, int b)
 
 INCLUDE_ASM("render/bxps2tex", func_001C4650);
 
-// 67.4%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C4C38__16cPS2DrawStateManP11tWindowRect);
 #ifdef SKIP_ASM
+// 86%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C4C38(tWindowRect* window)
 {
     CurrentUnknown20 = -1;
@@ -699,6 +702,7 @@ void cPS2DrawStateMan::func_001C4D30(int a, int b)
 
 INCLUDE_ASM("render/bxps2tex", func_001C4D68__16cPS2DrawStateManP13tPS2DrawState);
 #ifdef SKIP_ASM
+// 80%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C4D68(tPS2DrawState* state)
 {
     if (state->Unknown0E != Current.Unknown0E) {
@@ -785,9 +789,9 @@ INCLUDE_ASM("render/bxps2tex", func_001C56A8__16cPS2DrawStateManiRPUl);
 
 INCLUDE_ASM("render/bxps2tex", func_001C57B8__16cPS2DrawStateManiiRPUl);
 
-// 46.3%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C5A18__16cPS2DrawStateManiiRPUl);
 #ifdef SKIP_ASM
+// 46%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C5A18(int mode, int context, unsigned long*& packet)
 {
     int reg = context == 2 ? 9 : 8;
@@ -809,9 +813,9 @@ void cPS2DrawStateMan::func_001C5A18(int mode, int context, unsigned long*& pack
 }
 #endif
 
-// 46.3%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C5AC0__16cPS2DrawStateManiiRPUl);
 #ifdef SKIP_ASM
+// 67%, see doc/problematic_functions.md
 void cPS2DrawStateMan::func_001C5AC0(int mode, int context, unsigned long*& packet)
 {
     int reg;
@@ -850,18 +854,18 @@ INCLUDE_ASM("render/bxps2tex", func_001C5C88);
 
 INCLUDE_ASM("render/bxps2tex", func_001C6F98__FPC13tPS2DrawStateT0);
 
-// 76.9%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C7068__FP13tTexStateNodeii);
 #ifdef SKIP_ASM
+// 76%, see doc/problematic_functions.md
 int func_001C7068(tTexStateNode* node, int a, int b)
 {
     return node->TextureA == a && node->TextureB == b;
 }
 #endif
 
-// 76.9%, see doc/problematic_functions.md
 INCLUDE_ASM("render/bxps2tex", func_001C7088__16cPS2DrawStateMan);
 #ifdef SKIP_ASM
+// 69%, see doc/problematic_functions.md
 int cPS2DrawStateMan::func_001C7088()
 {
     int depth = 19 - CurrentDrawState->State.Unknown0F;

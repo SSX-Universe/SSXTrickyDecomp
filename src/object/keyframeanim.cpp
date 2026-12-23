@@ -1,9 +1,11 @@
 #include "common.h"
 #include "object/keyframeanim.h"
 
+void func_00250C10(float angle, float* sine, float* cosine); // the sine and cosine of an angle
+
 INCLUDE_ASM("object/keyframeanim", update__10cAnimFramef);
 #ifdef SKIP_ASM
-// 74.2%, see doc/problematic_functions.md
+// 74%, see doc/problematic_functions.md
 // Evaluates every active channel at time into Vals.
 void cAnimFrame::update(float time)
 {
@@ -29,6 +31,49 @@ void cAnimFrame::update(float time)
 #endif
 
 INCLUDE_ASM("object/keyframeanim", update__14cMeshAnimFramef);
+#ifdef SKIP_ASM
+// 99.9%, see doc/problematic_functions.md
+// The matrix of a position and three angles (radians).
+static inline void setFrameMatrix(t4Matrix& matrix, const t4Vector& position, const t3Vector& angles)
+{
+    float sinX;
+    float cosX;
+    float sinY;
+    float cosY;
+    float sinZ;
+    float cosZ;
+    func_00250C10(angles.Vector.X, &sinX, &cosX);
+    func_00250C10(angles.Vector.Y, &sinY, &cosY);
+    func_00250C10(angles.Vector.Z, &sinZ, &cosZ);
+    float sinXsinY = sinX * sinY;
+    float cosXsinZ = cosX * sinZ;
+    matrix.Rows[0].Vector.X = cosY * cosZ;
+    matrix.Rows[0].Vector.Y = -cosY * sinZ;
+    matrix.Rows[0].Vector.Z = sinY;
+    matrix.Rows[0].Vector.W = 0.0f;
+    matrix.Rows[1].Vector.X = sinXsinY * cosZ + cosXsinZ;
+    matrix.Rows[1].Vector.Y = cosX * cosZ - sinXsinY * sinZ;
+    matrix.Rows[1].Vector.Z = -sinX * cosY;
+    matrix.Rows[1].Vector.W = 0.0f;
+    matrix.Rows[2].Vector.X = sinX * sinZ - cosX * sinY * cosZ;
+    matrix.Rows[2].Vector.Y = cosXsinZ * sinY + sinX * cosZ;
+    matrix.Rows[2].Vector.Z = cosX * cosY;
+    matrix.Rows[2].Vector.W = 0.0f;
+    matrix.Rows[3].Vector.X = position.Vector.X;
+    matrix.Rows[3].Vector.Y = position.Vector.Y;
+    matrix.Rows[3].Vector.Z = position.Vector.Z;
+    matrix.Rows[3].Vector.W = 1.0f;
+}
+
+// Builds the frame matrix from the position and angle channels.
+void cMeshAnimFrame::update(float time)
+{
+    cAnimFrame::update(time);
+    t4Vector position(Vals[0], Vals[1], Vals[2], 1.0f);
+    t3Vector angles(-(Vals[3] * 0.017453292f), -(Vals[4] * 0.017453292f), -(Vals[5] * 0.017453292f));
+    setFrameMatrix(FrameMatrix, position, angles);
+}
+#endif
 
 INCLUDE_ASM("object/keyframeanim", func_001CB658__14cMeshAnimFrameRC8t4Matrix);
 
@@ -103,6 +148,11 @@ void cCamAnimFrame::setAnimRecord(tAnimRecord* record, float time)
 #endif
 
 INCLUDE_ASM("object/keyframeanim", _$_13cCamAnimFrame);
+#ifdef SKIP_ASM
+cCamAnimFrame::~cCamAnimFrame()
+{
+}
+#endif
 
 INCLUDE_ASM("object/keyframeanim", __13cCamAnimFrame);
 #ifdef SKIP_ASM

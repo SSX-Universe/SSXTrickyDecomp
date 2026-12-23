@@ -330,7 +330,7 @@ public:
                            eGMTexLockType lockType); // slot 42 (SSX 3's has two more arguments)
     virtual void SetNewTextureData(int textureId, const SHAPE* shape); // slot 43
     virtual void SetNewTextureData(int textureId, const char* data, const char* clut); // slot 44
-    virtual void AddLockedFrameTexture(int width, int height, int texelFormat); // slot 45 (void: retail doesn't tail-call the texture manager)
+    virtual int AddLockedFrameTexture(int width, int height, int texelFormat); // slot 45
     virtual bool LockFrameToTexture(int textureId, bool flag); // slot 46 (flag is unused)
     virtual bool RestoreFrameLock();                           // slot 47
     virtual void ShadowClearLockTexture(int textureId, const tARGB& colour); // slot 48
