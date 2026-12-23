@@ -304,13 +304,10 @@ typedef struct SNDFILTERDEF {
 } SNDFILTERDEF;
 
 // A queued stream request. Names from the PSP debug info where it has the member; those are volatile there too.
-// Unknown0C isn't in it. It's volatile because retail stores it (0x002D2060) and loads it back (0x002D2078) in
-// SNDSTRMI_parsedata, which our compiler does only then.
-// Unknown08, 20 and 24 aren't in it either. Two threads are NOT shown for them: all their direct uses are on the game's
+// Unknown08, 0C, 20 and 24 aren't in it. Two threads are NOT shown for them: all their direct uses are on the game's
 // thread, SNDSTRMI_service's too (SYNCTASK_run, SNDSYS_service), and the sound thread only moves them when
-// SNDSTRMI_removerequest copies whole requests. 08 and 24 are volatile for one reason only, the match of
-// SNDSTRMI_queue: made plain, either becomes its last store and moves into the delay slot that retail leaves empty
-// (0x002D2858).
+// SNDSTRMI_removerequest copies whole requests. 08, 0C and 24 are volatile for one reason only, the match of
+// SNDSTRMI_queue: with any of them plain, a store moves into the delay slot that retail leaves empty (0x002D2858).
 typedef struct SNDSTREAMREQUEST {
     /* 0x00 */ volatile int streamrequestid;  // the file stream's request
     /* 0x04 */ volatile int sndrequesthandle; // the low byte is the stream
