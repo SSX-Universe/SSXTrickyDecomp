@@ -694,9 +694,9 @@ void cHUDOverlay::updateOverlay()
                 cBoarder* boarder = (&cAppMan::TheAppMan->Unknown730->Views[i])->Unknown14;
                 if (boarder && boarder->Unknown418 < 0) {
                     if (time == 10) {
-                        SayTenSecondsLeft(D_00343050, boarder);
+                        SayTenSecondsLeft(gpBXAudio, boarder);
                     }
-                    D_00343050->func_00216930();
+                    gpBXAudio->func_00216930();
                     break;
                 }
                 i++;
@@ -729,7 +729,7 @@ void cHUDOverlay::updateOverlay()
                 rider->Unknown008 = score.getCurTrickPoints();
                 if (Unknown104 & 0x10000) {
                     if (rider->Unknown004 % 100 < EA::Math::floatToInt(previous) % 100) {
-                        D_00343050->func_0021A210();
+                        gpBXAudio->func_0021A210();
                     }
                 }
             } else {
@@ -1292,7 +1292,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 float y = top + entry.Y;
                 float x = left + entry.X;
                 int layer = graphics->GetDrawLayer();
-                if (rider->Unknown008 < D_00338120[0].Points) {
+                if (rider->Unknown008 < kScoreColours[0].Points) {
                     rider->Unknown0B4 = 0;
                     rider->Unknown0B8 = 0.0f;
                 }
@@ -1327,9 +1327,9 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                 float endWidth = static_cast<tOverlayRecord*>(getOverlayPicture(0x38))->ScaleX + boxHeight * 0.37f;
                 y -= scale * 7.0f;
-                func_001FC728(getOverlayPicture(0x3A), x, y, textWidth, boxHeight, 0x20, textWidth, 1.0f);
-                func_001FC178(getOverlayPicture(0x38), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
-                func_001FC178(getOverlayPicture(0x39), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
+                drawPictureTiled(getOverlayPicture(0x3A), x, y, textWidth, boxHeight, 0x20, textWidth, 1.0f);
+                drawPictureSized(getOverlayPicture(0x38), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
+                drawPictureSized(getOverlayPicture(0x39), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
             } else {
                 D_00337FE8.setColour(alpha, 1.0f, 1.0f, 1.0f);
                 drawNumber(this, rider->Unknown008, entry.Flags, left + entry.X, top + entry.Y, scale, 0.0f);
@@ -1367,9 +1367,9 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                         float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                         float endWidth = static_cast<tOverlayRecord*>(getOverlayPicture(0x38))->ScaleX + boxHeight * 0.37f;
                         y -= scale * 7.0f;
-                        func_001FC178(getOverlayPicture(0x3A), x, y, textWidth, boxHeight, 0x20);
-                        func_001FC178(getOverlayPicture(0x38), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
-                        func_001FC178(getOverlayPicture(0x39), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
+                        drawPictureSized(getOverlayPicture(0x3A), x, y, textWidth, boxHeight, 0x20);
+                        drawPictureSized(getOverlayPicture(0x38), x - textWidth * 0.5f, y, endWidth, boxHeight, 8);
+                        drawPictureSized(getOverlayPicture(0x39), x + textWidth * 0.5f, y, endWidth, boxHeight, 0);
                     }
                 } else if (event.getType() == 1) {
                     float time = event.Time / event.Duration;

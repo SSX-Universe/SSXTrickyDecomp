@@ -972,7 +972,7 @@ void cFEStateMCOverlay::func_00292968()
         }
     }
     if (memcmp(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F),
-               func_0017CC48(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F)) * 2) == 0
+               textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F)) * 2) == 0
         || !mpMemCard->HasFileName(mFileCursor)) {
         if (mSave) {
             first->setEnabled(1);
@@ -983,7 +983,7 @@ void cFEStateMCOverlay::func_00292968()
             second->setEnabled(0);
         }
     } else if (memcmp(title, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x148),
-                      func_0017CC48(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x148)) * 2) == 0) {
+                      textLength(LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x148)) * 2) == 0) {
         first->setEnabled(0);
         if (second) {
             second->setEnabled(1);

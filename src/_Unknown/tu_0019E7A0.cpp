@@ -10,19 +10,19 @@ int func_0019E7A0(int points, tARGB* colour)
 {
     int index = 0;
     if (colour != 0) {
-        colour->A = D_00338120[0].Colour.A;
-        colour->R = D_00338120[0].Colour.R;
-        colour->G = D_00338120[0].Colour.G;
-        colour->B = D_00338120[0].Colour.B;
+        colour->A = kScoreColours[0].Colour.A;
+        colour->R = kScoreColours[0].Colour.R;
+        colour->G = kScoreColours[0].Colour.G;
+        colour->B = kScoreColours[0].Colour.B;
     }
     for (int i = 5; i >= 0; i--) {
-        if (points >= D_00338120[i].Points) {
+        if (points >= kScoreColours[i].Points) {
             index = i;
             if (colour != 0) {
-                colour->A = D_00338120[i].Colour.A;
-                colour->R = D_00338120[i].Colour.R;
-                colour->G = D_00338120[i].Colour.G;
-                colour->B = D_00338120[i].Colour.B;
+                colour->A = kScoreColours[i].Colour.A;
+                colour->R = kScoreColours[i].Colour.R;
+                colour->G = kScoreColours[i].Colour.G;
+                colour->B = kScoreColours[i].Colour.B;
             }
             break;
         }
@@ -36,9 +36,9 @@ INCLUDE_ASM("_Unknown/tu_0019E7A0", func_0019E840__FiP6tVec4F);
 // The colour at an index, its alpha first.
 void func_0019E840(int index, tVec4F* colour)
 {
-    colour->X = D_00338120[index].Colour.A;
-    colour->Y = D_00338120[index].Colour.R;
-    colour->Z = D_00338120[index].Colour.G;
-    colour->W = D_00338120[index].Colour.B;
+    colour->X = kScoreColours[index].Colour.A;
+    colour->Y = kScoreColours[index].Colour.R;
+    colour->Z = kScoreColours[index].Colour.G;
+    colour->W = kScoreColours[index].Colour.B;
 }
 #endif

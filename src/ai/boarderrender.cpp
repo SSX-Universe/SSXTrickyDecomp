@@ -1346,9 +1346,9 @@ void cBoarderHandler::addLanding(float speed)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", func_00136EA0__FP15cBoarderHandler);
+INCLUDE_ASM("ai/boarderrender", resetHandlerEffects__FP15cBoarderHandler);
 #ifdef SKIP_ASM
-void func_00136EA0(cBoarderHandler* object)
+void resetHandlerEffects(cBoarderHandler* object)
 {
     object->Unknown3E0->reset();
     object->Unknown020.clear();

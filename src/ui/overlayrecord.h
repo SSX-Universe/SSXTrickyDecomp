@@ -20,7 +20,9 @@ struct tOverlayRecord {
 };
 
 // Draw a picture record; the second repeats the picture.
-void func_001FC178(void* record, float x, float y, float width, float height, int flags);
-void func_001FC728(void* record, float x, float y, float width, float height, int flags, float tilesX, float tilesY);
+// Descriptive name: Draws an overlay picture at a size.
+void drawPictureSized(void* record, float x, float y, float width, float height, int flags);
+// Descriptive name: Draws an overlay picture as tiles.
+void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, float tilesX, float tilesY);
 
 #endif

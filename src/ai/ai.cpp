@@ -14,7 +14,7 @@
 #endif
 #include "realmem.h"
 
-void func_0013BAD8(const char* name); // from object/scriptnode.h, whose types would add to this object
+void restartScript(const char* name); // from object/scriptnode.h, whose types would add to this object
 
 INCLUDE_ASM("ai/ai", init__3cAI);
 #ifdef SKIP_ASM
@@ -43,8 +43,8 @@ INCLUDE_ASM("ai/ai", func_00110980__3cAI);
 #ifdef SKIP_ASM
 void cAI::func_00110980()
 {
-    D_00343050->StopAISpeech();
-    D_00343050->PurgeScriptSpeech();
+    gpBXAudio->StopAISpeech();
+    gpBXAudio->PurgeScriptSpeech();
 }
 #endif
 
@@ -57,9 +57,9 @@ int cAI::loadRaceSounds()
     if (count == 0) {
         return 0;
     }
-    D_00343050->InitScriptSpeech();
+    gpBXAudio->InitScriptSpeech();
     for (int i = 0; i < count; i++) {
-        D_00343050->QueueScriptLine(list[i]);
+        gpBXAudio->QueueScriptLine(list[i]);
     }
     return 0;
 }
@@ -599,18 +599,18 @@ void cAI::startModeScripts()
     case 6:
     case 8:
     default:
-        func_0013BAD8("FreerideMode");
+        restartScript("FreerideMode");
         break;
     case 0:
     case 2:
     case 4:
     case 7:
     case 9:
-        func_0013BAD8("RaceMode");
+        restartScript("RaceMode");
         break;
     case 3:
     case 5:
-        func_0013BAD8("ShowoffMode");
+        restartScript("ShowoffMode");
         break;
     }
 }

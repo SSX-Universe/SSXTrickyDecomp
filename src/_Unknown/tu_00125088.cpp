@@ -52,7 +52,7 @@ void cBoarder::checkObjectCollisions()
             if (inst->m_iFlags & 0x80) {
                 doObjectCollision(inst, hit, info, depth);
             }
-            D_00343050->CollisionSound(this, inst);
+            gpBXAudio->CollisionSound(this, inst);
         }
     }
 
@@ -107,7 +107,7 @@ void cBoarder::checkObjectCollisions()
                                   reinterpret_cast<const tScriptPose*>(&info));
                     if (inst->m_iFlags & 0x80) {
                         doObjectCollision(inst, hit, info, depth);
-                        D_00343050->CollisionSound(this, inst);
+                        gpBXAudio->CollisionSound(this, inst);
                     }
                 }
             }
@@ -264,7 +264,7 @@ void cBoarder::checkRailBoardCollisions()
         } else {
             Unknown1DC = tUnknown1DC_1;
         }
-        D_00343050->Unknown6E40 = static_cast<tRailSurface>(info.Stype);
+        gpBXAudio->Unknown6E40 = static_cast<tRailSurface>(info.Stype);
         SurfaceType = info.Stype;
         flagEventBoostPowerUp(Unknown5820.evLand(Unknown1DC, Unknown1B4, 0));
         setMotionState(3);
@@ -308,9 +308,9 @@ bool cBoarder::checkTerrainCollision()
             hit.Unknown30 = speed;
             func_00126540(hit, info.Inorm, bounce);
             if (info.Inst) {
-                D_00343050->CollisionSound(this, info.Inst);
+                gpBXAudio->CollisionSound(this, info.Inst);
             }
-            D_00343050->func_002162F0(this);
+            gpBXAudio->func_002162F0(this);
             return true;
         }
     }

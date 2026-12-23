@@ -724,7 +724,7 @@ void cBoarder::resetToPath(float time)
         return;
     }
     if (Unknown41C == 1) {
-        D_00343050->PlayFinishLine(this);
+        gpBXAudio->PlayFinishLine(this);
     }
     tAIUnknownRoster* roster = D_0032B390.getRoster();
     if (roster->Unknown320 == 0) {
@@ -1067,75 +1067,75 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
             Unknown114--;
         }
         if (event->Type == 0xC && Unknown418 < 0) {
-            D_00343050->func_00233EE0(this);
+            gpBXAudio->func_00233EE0(this);
             flagEventPathCheckpoint(event->Arg);
         }
         if (isEventNew(Unknown384, Unknown388, event->Type)) {
             if (event->Type == 0xC) {
-                D_00343050->func_00233EE0(this);
-                D_00343050->func_00233BA0(this, Unknown10C, Unknown110);
+                gpBXAudio->func_00233EE0(this);
+                gpBXAudio->func_00233BA0(this, Unknown10C, Unknown110);
                 Unknown10C = Unknown110;
             }
             if (cAppMan::TheAppMan->Unknown730->func_0017F1F0(Unknown460)) {
                 switch (event->Type) {
                 case 1:
-                    D_00343050->MUSIC_Event(0);
+                    gpBXAudio->MUSIC_Event(0);
                     break;
                 case 9:
-                    D_00343050->MUSIC_Event(9);
+                    gpBXAudio->MUSIC_Event(9);
                     break;
                 case 18:
                     if (Unknown114 == 0) {
-                        D_00343050->MUSIC_Event(10);
-                        D_00343050->func_0021E528(this);
+                        gpBXAudio->MUSIC_Event(10);
+                        gpBXAudio->func_0021E528(this);
                     }
                     break;
                 case 19:
-                    D_00343050->func_00234558(this, 0);
+                    gpBXAudio->func_00234558(this, 0);
                     break;
                 case 20:
-                    D_00343050->func_00234558(this, 1);
+                    gpBXAudio->func_00234558(this, 1);
                     break;
                 case 21:
-                    D_00343050->func_00234610(this, 0);
+                    gpBXAudio->func_00234610(this, 0);
                     break;
                 case 22:
-                    D_00343050->func_00233740(this);
+                    gpBXAudio->func_00233740(this);
                     break;
                 case 10:
                     if (Unknown114 == 0) {
-                        D_00343050->MUSIC_Event(10);
+                        gpBXAudio->MUSIC_Event(10);
                     }
                     break;
                 }
             }
             if (isEventNew(Unknown384, Unknown388, event->Type)) {
-                D_00343050->func_0021C0A0(this, reinterpret_cast<int*>(&event->Type), 1);
+                gpBXAudio->func_0021C0A0(this, reinterpret_cast<int*>(&event->Type), 1);
             }
         }
     }
     if (isEventOver(Unknown384, Unknown388, event->Type)) {
-        D_00343050->func_0021C0A0(this, reinterpret_cast<int*>(&event->Type), 0);
+        gpBXAudio->func_0021C0A0(this, reinterpret_cast<int*>(&event->Type), 0);
     }
     if (event->Type == 0xE) {
         if (isEventNew(Unknown384, Unknown388, event->Type)) {
-            D_00343050->func_0021D0B0(0);
+            gpBXAudio->func_0021D0B0(0);
         } else if (isEventOver(Unknown384, Unknown388, event->Type)) {
-            D_00343050->StopTunnelAmbience();
+            gpBXAudio->StopTunnelAmbience();
         }
     }
     if (event->Type == 0x17) {
         if (isEventNew(Unknown384, Unknown388, event->Type)) {
-            D_00343050->func_0021D0B0(1);
+            gpBXAudio->func_0021D0B0(1);
         } else if (isEventOver(Unknown384, Unknown388, event->Type)) {
-            D_00343050->StopTunnelAmbience();
+            gpBXAudio->StopTunnelAmbience();
         }
     }
     if (event->Type == 0x18) {
         if (isEventNew(Unknown384, Unknown388, event->Type)) {
-            D_00343050->func_0021D0B0(2);
+            gpBXAudio->func_0021D0B0(2);
         } else if (isEventOver(Unknown384, Unknown388, event->Type)) {
-            D_00343050->StopTunnelAmbience();
+            gpBXAudio->StopTunnelAmbience();
         }
     }
 }
@@ -1160,7 +1160,7 @@ INCLUDE_ASM("ai/boarder", resetEffects__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::resetEffects()
 {
-    func_00136EA0(Unknown5AE0);
+    resetHandlerEffects(Unknown5AE0);
 }
 #endif
 
@@ -1263,7 +1263,7 @@ void cBoarder::flagEventBoostPowerUp(float value)
     float amount = value * (Unknown464->Unknown0E[15] * 0.35966223f * (1.0f / 255.0f) + 0.9787758f);
     func_00122D88(amount);
     if (Unknown1C < 0.85f && Unknown1C + amount >= 1.0f) {
-        D_00343050->func_002191C0(this);
+        gpBXAudio->func_002191C0(this);
     }
     Unknown1C += amount;
     Unknown1C = bracket(0.0f, Unknown1C, 1.0f);
@@ -1273,9 +1273,9 @@ void cBoarder::flagEventBoostPowerUp(float value)
         if (previous <= 0.0f) {
             Unknown28 = (Unknown28 + 1) % 4;
         }
-        D_00343050->func_0021DCE0(this);
+        gpBXAudio->func_0021DCE0(this);
         if (previous <= 0.0f) {
-            D_00343050->func_0021C610(this);
+            gpBXAudio->func_0021C610(this);
         }
     }
 }
@@ -1760,7 +1760,7 @@ void cBoarder::func_0011D038(bool first, bool second)
         if (Unknown130 == 0.0f) {
             cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
             if (!replay || !replay->isPlayback()) {
-                D_00343050->TurboOn(this, second);
+                gpBXAudio->TurboOn(this, second);
             }
             if (second) {
                 limit = Unknown1C > 0.66599226f ? 0.7499248f : (Unknown1C > 0.33362994f ? 0.55031186f : 0.6500709f);
@@ -1792,10 +1792,10 @@ void cBoarder::func_0011D038(bool first, bool second)
         cReplay* replay = cAppMan::TheAppMan->Unknown730->Unknown40;
         if (!replay || !replay->isPlayback()) {
             if (first && second) {
-                D_00343050->func_002197D8(this);
+                gpBXAudio->func_002197D8(this);
             }
             if (Unknown130 > 0.0f) {
-                D_00343050->TurboOff(this);
+                gpBXAudio->TurboOff(this);
             }
         }
         Unknown130 = 0.0f;
@@ -1918,7 +1918,7 @@ void cBoarder::flagEventWipeout(const tAIUnknownWipeOut& wipeOut)
         Unknown1C = Unknown1C < 0.66599226f ? Unknown1C : 0.66599226f;
         Unknown24 = 0.0f;
     }
-    D_00343050->Wipeout(this, value);
+    gpBXAudio->Wipeout(this, value);
     Unknown5AE0->cWipeoutMotionState::WipeOut = wipeOut;
     setControlState(CS_Wipeout);
     setMotionState(5);
@@ -2062,7 +2062,7 @@ void cBoarder::flagEventTrickMultiplier(float value)
         }
     }
     if (Unknown41C == 1) {
-        D_00343050->func_00219D70(value);
+        gpBXAudio->func_00219D70(value);
     }
 }
 #endif
@@ -2090,7 +2090,7 @@ void cBoarder::flagEventPathCheckpoint(int amount)
         int points = getLead();
         Unknown5820.func_00155C60(0, points);
     }
-    D_00343050->func_00233EE0(this);
+    gpBXAudio->func_00233EE0(this);
 }
 #endif
 
@@ -2102,7 +2102,7 @@ void cBoarder::flagEventTimeBonus(float value)
         Unknown5820.addTimeBonus(value);
         cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown08 += value;
     }
-    D_00343050->func_00219FC0(value);
+    gpBXAudio->func_00219FC0(value);
 }
 #endif
 
@@ -2281,7 +2281,7 @@ void cBoarder::startAnger(cBoarder* other)
     }
     if (Slots[Unknown120].Unknown10 >= 80.98926f) {
         Unknown124 = kContactHard;
-        D_00343050->func_002336B8(this, other);
+        gpBXAudio->func_002336B8(this, other);
         Slots[Unknown120].Unknown1C += 3;
     } else if (Slots[Unknown120].Unknown10 >= 60.0f) {
         Unknown124 = kContactMedium;

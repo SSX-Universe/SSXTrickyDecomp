@@ -93,16 +93,16 @@ void cWorldTriggerInstance::Update()
                 return;
             }
             m_bCrowdTrigger = true;
-            D_00343050->CROWD_Open();
-            D_00343050->OPTS_Vol(static_cast<int>(m_fVolume * 127.0f));
-            D_00343050->OPTS_VolControl(D_00343050->GetCurrAppliedVolumePtr(4));
+            gpBXAudio->CROWD_Open();
+            gpBXAudio->OPTS_Vol(static_cast<int>(m_fVolume * 127.0f));
+            gpBXAudio->OPTS_VolControl(gpBXAudio->GetCurrAppliedVolumePtr(4));
             if (m_bPositional) {
-                D_00343050->OPTS_Position(&m_vPosition);
-                D_00343050->OPTS_ExternalVol(true);
-                D_00343050->OPTS_CloseOnEnd(false);
+                gpBXAudio->OPTS_Position(&m_vPosition);
+                gpBXAudio->OPTS_ExternalVol(true);
+                gpBXAudio->OPTS_CloseOnEnd(false);
             }
-            D_00343050->OPTS_Viewport(m_iViewPort);
-            m_iAudioHandle = D_00343050->CROWD_Play(patch);
+            gpBXAudio->OPTS_Viewport(m_iViewPort);
+            m_iAudioHandle = gpBXAudio->CROWD_Play(patch);
         } else {
             int bank;
             int patch;
@@ -118,7 +118,7 @@ void cWorldTriggerInstance::Update()
             m_bCrowdTrigger = false;
             if (bank == 6) {
                 cBoarder* rider = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(m_iViewPort)->Unknown14);
-                if (rider != D_00343050->GetFocusRider(-1)) {
+                if (rider != gpBXAudio->GetFocusRider(-1)) {
                     Reset();
                     return;
                 }
@@ -130,29 +130,29 @@ void cWorldTriggerInstance::Update()
                     Reset();
                     return;
                 }
-                status = D_00343050->func_0021A548(m_iSwapBank);
+                status = gpBXAudio->func_0021A548(m_iSwapBank);
             }
             if (!gWorldTriggerManager->AfterCollisionTrigger(m_eAudioTrigger) ||
                 gWorldTriggerManager->ObjectHit(m_iObjectRef)) {
                 if (bank != 6 || status == 1) {
-                    D_00343050->SFX_Begin(bank, patch);
-                    D_00343050->OPTS_Vol(static_cast<int>(m_fVolume * 127.0f));
-                    D_00343050->OPTS_VolControl(D_00343050->GetCurrAppliedVolumePtr(4));
+                    gpBXAudio->SFX_Begin(bank, patch);
+                    gpBXAudio->OPTS_Vol(static_cast<int>(m_fVolume * 127.0f));
+                    gpBXAudio->OPTS_VolControl(gpBXAudio->GetCurrAppliedVolumePtr(4));
                     if (m_bPositional) {
-                        D_00343050->OPTS_Position(&m_vPosition);
-                        D_00343050->OPTS_ExternalVol(true);
-                        D_00343050->OPTS_CloseOnEnd(false);
+                        gpBXAudio->OPTS_Position(&m_vPosition);
+                        gpBXAudio->OPTS_ExternalVol(true);
+                        gpBXAudio->OPTS_CloseOnEnd(false);
                     }
-                    m_iAudioHandle = D_00343050->SFX_End();
+                    m_iAudioHandle = gpBXAudio->SFX_End();
                 }
             } else {
                 Reset();
             }
         }
     } else if (m_bCrowdTrigger) {
-        D_00343050->CROWD_SetVolume(m_iAudioHandle, static_cast<int>(m_fVolume * 127.0f));
+        gpBXAudio->CROWD_SetVolume(m_iAudioHandle, static_cast<int>(m_fVolume * 127.0f));
     } else {
-        cBankMonitorInstance* instance = D_00343050->BANKMONITOR_GetHandle(m_iAudioHandle, MONITOR_BANK);
+        cBankMonitorInstance* instance = gpBXAudio->BANKMONITOR_GetHandle(m_iAudioHandle, MONITOR_BANK);
         if (instance) {
             instance->mBaseVol = static_cast<int>(m_fVolume * 127.0f);
         }
@@ -166,9 +166,9 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", Stop__21cWorldTriggerInstance);
 void cWorldTriggerInstance::Stop()
 {
     if (m_bCrowdTrigger) {
-        D_00343050->CROWD_Stop(m_iAudioHandle, 0.25f);
+        gpBXAudio->CROWD_Stop(m_iAudioHandle, 0.25f);
     } else {
-        D_00343050->BANKMONITOR_StopHandle(m_iAudioHandle, 0.25f, MONITOR_BANK);
+        gpBXAudio->BANKMONITOR_StopHandle(m_iAudioHandle, 0.25f, MONITOR_BANK);
     }
     m_iAudioHandle = -1;
     m_iSwapBank = -1;
@@ -260,28 +260,28 @@ bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
     case 0x66: {
         cBoarder* rider = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Unknown730->func_00181D40(m_iViewPort)->Unknown14);
         int index;
-        if (rider == D_00343050->GetFocusRider(-1)) {
+        if (rider == gpBXAudio->GetFocusRider(-1)) {
             if (rider->Unknown110 < 2) {
-                index = (D_00343050->SndRand() & 0x7FFF) * gWorldTriggerManager->NumCharChantBanks / 0x7FFF;
+                index = (gpBXAudio->SndRand() & 0x7FFF) * gWorldTriggerManager->NumCharChantBanks / 0x7FFF;
                 if (index < gWorldTriggerManager->NumCharChantBanks) {
                     libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[rider->Unknown464->Unknown38][index]);
                 } else {
                     return false;
                 }
             } else if (rider->Unknown110 < 4) {
-                if (static_cast<int>((D_00343050->SndRand() & 0x7FFF) * 101 / 0x7FFF) < 50) {
-                    index = (D_00343050->SndRand() & 0x7FFF) * gWorldTriggerManager->NumCharChantBanks / 0x7FFF;
+                if (static_cast<int>((gpBXAudio->SndRand() & 0x7FFF) * 101 / 0x7FFF) < 50) {
+                    index = (gpBXAudio->SndRand() & 0x7FFF) * gWorldTriggerManager->NumCharChantBanks / 0x7FFF;
                     if (index < gWorldTriggerManager->NumCharChantBanks) {
                         libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[rider->Unknown464->Unknown38][index]);
                     } else {
                         return false;
                     }
                 } else {
-                    index = (D_00343050->SndRand() & 0x7FFF) * gWorldTriggerManager->NumGenChantBanks / 0x7FFF;
+                    index = (gpBXAudio->SndRand() & 0x7FFF) * gWorldTriggerManager->NumGenChantBanks / 0x7FFF;
                     libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[12][index]);
                 }
             } else {
-                index = (D_00343050->SndRand() & 0x7FFF) * gWorldTriggerManager->NumGenChantBanks / 0x7FFF;
+                index = (gpBXAudio->SndRand() & 0x7FFF) * gWorldTriggerManager->NumGenChantBanks / 0x7FFF;
                 libc__strcpy_newlib_(path, gWorldTriggerManager->ChantBank[12][index]);
             }
         } else {
@@ -501,7 +501,7 @@ bool cWorldTriggerInstance::func_0022C648(int trigger, int& swapBank)
         swapBank = -1;
         return false;
     }
-    swapBank = D_00343050->FindBank(path);
+    swapBank = gpBXAudio->FindBank(path);
     return true;
 }
 #endif
@@ -806,15 +806,15 @@ int cWorldTriggerManager::HandleCollision(int Inst, int AudioTrigger, const cBoa
     int bank;
     int patch;
     if (TriggerToPatch(AudioTrigger, bank, patch, 1)) {
-        D_00343050->SFX_Begin(bank, patch);
-        D_00343050->OPTS_Vol(Vol);
-        D_00343050->OPTS_VolControl(D_00343050->GetCurrAppliedVolumePtr(4));
+        gpBXAudio->SFX_Begin(bank, patch);
+        gpBXAudio->OPTS_Vol(Vol);
+        gpBXAudio->OPTS_VolControl(gpBXAudio->GetCurrAppliedVolumePtr(4));
         if (Rider) {
-            D_00343050->OPTS_Position(&Rider->Position);
-            D_00343050->OPTS_Viewport(D_00343050->GetClosestCamera(Rider));
-            D_00343050->mPosStatic[D_00343050->mInst] = 1;
+            gpBXAudio->OPTS_Position(&Rider->Position);
+            gpBXAudio->OPTS_Viewport(gpBXAudio->GetClosestCamera(Rider));
+            gpBXAudio->mPosStatic[gpBXAudio->mInst] = 1;
         }
-        return D_00343050->SFX_End();
+        return gpBXAudio->SFX_End();
     }
     return -1;
 }
@@ -1381,7 +1381,7 @@ void cWorldTriggerManager::MonitorTriggers(bool monitor, bool delayed)
     if (!monitor || !delayed) {
         mMonitorTriggers = monitor;
     } else {
-        D_00343050->DelayMonitorTriggers();
+        gpBXAudio->DelayMonitorTriggers();
     }
 }
 #endif

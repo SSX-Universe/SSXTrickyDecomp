@@ -567,7 +567,7 @@ void SNDDRV_thread(void* arg)
                 SNDDRV_sprsave();
             }
             SNDDRV_vu0save(snddrvvu0save);
-            D_00353D48((int*)SndDrvPs2.UnknownAF8, (int)SndDrvPs2.pdtsout, SndDrvPs2.pdtswork);
+            snddtsencode((int*)SndDrvPs2.UnknownAF8, (int)SndDrvPs2.pdtsout, SndDrvPs2.pdtswork);
             SNDDRV_vu0restore(snddrvvu0save);
             if (SndDrvPs2.fastramsize != 0) {
                 SNDDRV_sprrestore();
@@ -618,9 +618,9 @@ int SNDPLATFORM_init()
     SNDDRV_initpacketbuffer();
     if (sndgs.sso.set.outputspdifmode & 2) {
         if (sndgs.sso.set.outputchannels == 5) {
-            D_00353D40(2, sndgs.sso.set.dtsquality, &stateSize, &workSize);
+            snddtsgetsizes(2, sndgs.sso.set.dtsquality, &stateSize, &workSize);
         } else {
-            D_00353D40(1, sndgs.sso.set.dtsquality, &stateSize, &workSize);
+            snddtsgetsizes(1, sndgs.sso.set.dtsquality, &stateSize, &workSize);
         }
         if (sndgs.sso.set.fastramaddr != 0 && workSize < sndgs.sso.set.fastramsize) {
             SndDrvPs2.pdtsstate = (char*)SNDMEMI_allocz(stateSize);
@@ -631,9 +631,9 @@ int SNDPLATFORM_init()
             SndDrvPs2.pdtswork = SndDrvPs2.pdtsstate + stateSize;
         }
         if (sndgs.sso.set.outputchannels == 5) {
-            D_00353D44(2, sndgs.sso.set.dtsquality, SndDrvPs2.pdtsstate);
+            snddtsinit(2, sndgs.sso.set.dtsquality, SndDrvPs2.pdtsstate);
         } else {
-            D_00353D44(1, sndgs.sso.set.dtsquality, SndDrvPs2.pdtsstate);
+            snddtsinit(1, sndgs.sso.set.dtsquality, SndDrvPs2.pdtsstate);
         }
         size = (sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe) << 10;
         SndDrvPs2.UnknownAF4 = (char*)SNDMEMI_allocz(size);
@@ -1959,9 +1959,9 @@ char* snddrvmodulepath = D_003B9130;
 int snddrvbound = 0;
 SNDPLATFORMSTATE SndDrvPs2 __attribute__((aligned(64))) = { { 0 } };
 // The DTS encoder's functions, which DTSENC_install sets.
-int (*D_00353D40)(int, int, int*, int*) __attribute__((aligned(64))) = 0;
-int (*D_00353D44)(int, int, char*) = 0;
-int (*D_00353D48)(int*, int, char*) = 0;
+int (*snddtsgetsizes)(int, int, int*, int*) __attribute__((aligned(64))) = 0;
+int (*snddtsinit)(int, int, char*) = 0;
+int (*snddtsencode)(int*, int, char*) = 0;
 char snddrvvu0save[0x210] __attribute__((aligned(16))) = { 0 };
 char snddrvthreadstack[0x2000] __attribute__((aligned(16))) = { 0 };
 int snddrvthreadid = 0;

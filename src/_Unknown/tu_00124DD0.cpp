@@ -2,7 +2,7 @@
 #include "ai/ai.h"
 
 class cBXAudio;
-extern cBXAudio* D_00343050; // from sound/bxaudio.h, whose types would add to this object
+extern cBXAudio* gpBXAudio; // from sound/bxaudio.h, whose types would add to this object
 unsigned int func_0023D4D8(); // a random number
 void func_00235398(cBXAudio* audio, cBoarder* rider, int which);
 extern const float D_00368540[5];
@@ -49,7 +49,7 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
             Unknown46C0.play(0x246, 0, 5);
         }
     }
-    func_00235398(D_00343050, this, spun);
+    func_00235398(gpBXAudio, this, spun);
     setControlState(CS_Bump);
 }
 #endif

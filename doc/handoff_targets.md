@@ -781,7 +781,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `ai/boarder` | `cBoarder::resetToPath(float)` | 99.3% |
 | `_Unknown/tu_002BECA0` | `PATH_event(int, short, int)` | 99.3% |
 | `_Unknown/tu_0015ADA8` | `initAnimMap()` | 99.2% |
-| `_Unknown/tu_002401A0` | `func_00240C78(int, int, int, int)` | 99.1% |
+| `_Unknown/tu_002401A0` | `PackChainCntBlocks(int, int, int, int)` | 99.1% |
 | `_Unknown/tu_00257DC0` | `func_0025A160(cObjUnknown346488 *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
 | `util/menu` | `cColorMenuItem::preRender` | 99.8% |
 | `_Unknown/tu_00157DA0` | `tAnimTrack::getSegmentValue(unsigned char const *, float)` | 99.1% |

@@ -21,8 +21,10 @@ void* LoadPathBank(const char* file); // reads a file into a new block
 // Descriptive name: Calls the PATH library's timer hook.
 int SND_update(); // the library timer callback
 extern int (*D_0034313C)();
-extern void (*D_00343140)(); // the callback the library calls at 100 Hz
-extern void (*D_00343144)(); // called at shutdown
+// Descriptive name: The callback the sound library calls at 100 Hz for the music.
+extern void (*gMusic100HzCallback)(); // the callback the library calls at 100 Hz
+// Descriptive name: Called once when the music system shuts down.
+extern void (*gMusicShutdownCallback)(); // called at shutdown
 extern float gMusicScaling; // the music volume scale
 extern cMusicSys* gMusicSys;
 
@@ -276,8 +278,8 @@ void pathxSND_create(int (*timerCallback)(), void (*callback)(), void (*shutdown
         gPathSlots[i].Buffer = 0;
     }
     D_0034313C = timerCallback;
-    D_00343144 = shutdown;
-    D_00343140 = callback;
+    gMusicShutdownCallback = shutdown;
+    gMusic100HzCallback = callback;
     SNDSYS_add100hzclient(callback);
     SYNCTASK_add(SND_update, 5, 100);
     REALabortfilename = "libs/pathxSND.c";
@@ -292,14 +294,14 @@ INCLUDE_ASM("sound/musicsys", pathxSND_destroy);
 void pathxSND_destroy()
 {
     if (D_0034313C) {
-        SNDSYS_remove100hzclient(D_00343140);
+        SNDSYS_remove100hzclient(gMusic100HzCallback);
         SYNCTASK_del(SND_update);
         D_0034313C = 0;
-        if (D_00343144) {
-            D_00343144();
+        if (gMusicShutdownCallback) {
+            gMusicShutdownCallback();
         }
-        D_00343144 = 0;
-        D_00343140 = 0;
+        gMusicShutdownCallback = 0;
+        gMusic100HzCallback = 0;
     }
 }
 #endif
@@ -1528,8 +1530,8 @@ void (*D_00343134)() = 0;
 // Nothing refers to this.
 int D_00343138 = 0;
 int (*D_0034313C)() = 0;
-void (*D_00343140)() = 0;
-void (*D_00343144)() = 0;
+void (*gMusic100HzCallback)() = 0;
+void (*gMusicShutdownCallback)() = 0;
 const char* kpMusicConfigFilename = D_0039FF00;
 const char* D_0034314C = D_0039FF18;
 cMusicSys* gMusicSys = 0;

@@ -2266,7 +2266,7 @@ void cReplay::startAutoReplay()
 {
     if (!AutoReplay && State != kStartAutoReplay) {
         State = kStartAutoReplay;
-        D_00343050->BeginAllRiderSound();
+        gpBXAudio->BeginAllRiderSound();
     }
 }
 #endif
@@ -2277,7 +2277,7 @@ void cReplay::stopAutoReplay()
 {
     if (AutoReplay) {
         func_00191BE0();
-        D_00343050->StopAllRiderSounds();
+        gpBXAudio->StopAllRiderSounds();
     }
     State = kReplayEnd;
 }

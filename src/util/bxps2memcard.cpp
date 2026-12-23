@@ -1270,7 +1270,7 @@ void cPS2MemCard::GetTitleString(int slot, unsigned short* title)
 {
     unsigned short buffer[64];
     if (State >= 5 && State <= 16) {
-        func_0017CCB8(buffer, "");
+        widenText(buffer, "");
     } else if (!IsAvailable()) {
         copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F));
     } else if (!IsFormatted()) {
@@ -1284,7 +1284,7 @@ void cPS2MemCard::GetTitleString(int slot, unsigned short* title)
     } else if (!HasFileName(slot)) {
         copyText(buffer, LOCALE_getstr(static_cast<cUnknownTextTable*>(cAppMan::TheAppMan->Unknown50), 0x15F));
     } else {
-        func_0017CCB8(buffer, Files[slot].Title);
+        widenText(buffer, Files[slot].Title);
     }
     buffer[32] = 0;
     copyText(title, buffer);

@@ -134,8 +134,8 @@ void cBoarder::checkOpponentCollisions()
                         awardKnockdown();
                         other->func_0011E988();
                     }
-                    D_00343050->Punch(this, other);
-                    func_00233CB8(D_00343050, other);
+                    gpBXAudio->Punch(this, other);
+                    func_00233CB8(gpBXAudio, other);
                     mine->Unknown1A++;
                     theirs->Unknown0C = getTick();
                     mine->Unknown0C = getTick();
@@ -193,18 +193,18 @@ bool cBoarder::doOpponentCollision(cBoarder* other, tAIUnknownSlot* slot, const 
         hit.Unknown30 = impulse;
         flagEventWipeout(hit);
         flagEventKnockdown(other);
-        PlayBumpSpeech(D_00343050, other, this, other->Unknown46C0.getCurrentAnimCategory(1) != 0x15, 1);
-        func_00233858(D_00343050, this, other);
+        PlayBumpSpeech(gpBXAudio, other, this, other->Unknown46C0.getCurrentAnimCategory(1) != 0x15, 1);
+        func_00233858(gpBXAudio, this, other);
         return true;
     }
     if (hardness > 167.31738f) {
         doBump(direction, 0);
         if (other->Unknown46C0.getCurrentAnimCategory(1) == 0x15) {
             flagEventHardBump(other);
-            PlayBumpSpeech(D_00343050, other, this, 0, 0);
+            PlayBumpSpeech(gpBXAudio, other, this, 0, 0);
         } else {
             flagEventBump(other);
-            PlayBumpSpeech(D_00343050, other, this, 1, 0);
+            PlayBumpSpeech(gpBXAudio, other, this, 1, 0);
         }
     }
     return false;
