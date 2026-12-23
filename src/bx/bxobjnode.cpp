@@ -470,9 +470,31 @@ INCLUDE_ASM("bx/bxobjnode", __10cBxObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", __tf10cBxObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DF70);
+INCLUDE_ASM("bx/bxobjnode", func_0017DF70__FPv);
+#ifdef SKIP_ASM
+// Frees a block: back to the game's pool if it came from there, otherwise to REAL.
+void func_0017DF70(void* block)
+{
+    if (isInPool(&D_00345E48, block)) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
-INCLUDE_ASM("bx/bxobjnode", func_0017DFB0);
+INCLUDE_ASM("bx/bxobjnode", func_0017DFB0__FPv);
+#ifdef SKIP_ASM
+// The same code again.
+void func_0017DFB0(void* block)
+{
+    if (isInPool(&D_00345E48, block)) {
+        func_0023D420(&D_00345E48, block);
+    } else {
+        REAL__MEM_free(block);
+    }
+}
+#endif
 
 INCLUDE_ASM("bx/bxobjnode", __tf19cBxTypeObjNodeState);
 
