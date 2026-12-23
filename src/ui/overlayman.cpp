@@ -4976,6 +4976,9 @@ void cSaveOverlay::func_001D3A88()
 
 INCLUDE_ASM("ui/overlayman", func_001D3AA0__12cSaveOverlay);
 #ifdef SKIP_ASM
+// y, step and x are each set again for the second part of the screen, as retail shows: 86.4 (the first line) and 288.0
+// are both in f24, 36.0 and -2.0 in f26, 448.0 and 420.0 in f25, each kept across calls, and 420.0 is loaded only before
+// the last text that uses 448.0. With a variable for each value: 99.5% (step), 99.6% (y), 96.8% (x, one more saved register).
 void cSaveOverlay::func_001D3AA0()
 {
     func_001A9BB8(420.0f, 5);
