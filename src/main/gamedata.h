@@ -145,7 +145,9 @@ public:
     /* 0x24 */ tAIUnknownExtraEntry Unknown24[13];
     /* 0x58 */ int Unknown58;
     /* 0x5C */ int Unknown5C;
-    /* 0x60 */ char Unknown60[0x104];
+    /* 0x60 */ char Unknown60[0x9C];
+    /* 0xFC */ int UnknownFC[13]; // by track
+    /* 0x130 */ int Unknown130[13]; // by track
     /* 0x164 */ tSlotValue Values[12];
 };
 
