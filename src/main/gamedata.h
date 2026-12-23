@@ -348,6 +348,8 @@ public:
     int func_001618E0();
     int func_00161900(int index);
     unsigned short func_001635B0();
+    // Descriptive name: the roster. Retail forms the address of the object first and adds 0x27DC to it.
+    tAIUnknownRoster* getRoster() { return &Roster; }
     void func_00163358();
     void func_00164FC0();
     void func_00166FA0(int id, int course, int value);
