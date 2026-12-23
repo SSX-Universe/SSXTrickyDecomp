@@ -61,7 +61,10 @@ struct tMeshQuadContext {
     /* 0x10 */ unsigned long* UVOffsetPacket; // descriptive name: RenderModel writes the UV offset here
 };
 struct tMeshQuadRecord {
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ int Unknown00;
+    /* 0x04 */ t3Vector BBoxMin; // this name and the next two are the course resolver's (tPS2Mesh)
+    /* 0x10 */ t3Vector BBoxMax;
+    /* 0x1C */ int Flags; // bit 0: its triangles have two sides
     /* 0x20 */ int Unknown20; // how many contexts it has, summed over a model's meshes by cUVScrollNode
     /* 0x24 */ char Unknown24[4];
     /* 0x28 */ tMeshQuadContext** Contexts;

@@ -87,7 +87,19 @@ struct tAIUnknownRef70 { // SSX 3's tParticleInstanceRecord
     /* 0x64 */ int Unknown64;
     /* 0x68 */ char Unknown68[8];
 };
-struct tAIUnknownRef5C { char Unknown00[0x5C]; };
+struct tAIUnknownRef5C {
+    /* 0x00 */ int Unknown00; // the kind of light: 0 directional, 1 a spotlight, 2 a point light, 3 ambient
+    /* 0x04 */ int Unknown04; // flags; 0x100: it tints the other lights, 0x200: it isn't tinted
+    /* 0x08 */ char Unknown08[8];
+    /* 0x10 */ t3Vector Unknown10; // the colour
+    /* 0x1C */ t3Vector Unknown1C; // the direction
+    /* 0x28 */ t3Vector Unknown28; // the position
+    /* 0x34 */ char Unknown34[0x18];
+    /* 0x4C */ float Unknown4C; // the cosine of a spotlight's angle
+    /* 0x50 */ int Unknown50; // how it falls off with the distance: 1 linear, 2 with its square, 3 with its cube
+    /* 0x54 */ float Unknown54; // the power of the cosine a spotlight falls off with
+    /* 0x58 */ char Unknown58[4];
+};
 struct tAIUnknownRef48 {
     /* 0x00 */ short Unknown00[4]; // texture indices, -1 for none
     /* 0x08 */ char Unknown08[0x3C];
@@ -107,7 +119,9 @@ struct tAIUnknownRef28 {
         int SegmentIndex; // resolved to a pointer
         tAIUnknownRef80* Segment;
     };
-    /* 0x24 */ char Unknown24[4];
+    /* 0x24 */ int Unknown24; // the surface type
+
+    bool isHidden() const { return (Unknown18 & 1) == 0; } // Descriptive name
 };
 // One segment of a spline (unnamed).
 struct tAIUnknownRef80 {

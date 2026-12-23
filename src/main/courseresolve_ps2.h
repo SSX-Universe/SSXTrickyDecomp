@@ -60,7 +60,10 @@ struct tPS2INode {
         int ModelsOffset; // resolved to a pointer
         tInstanceRecord** Models;
     };
-    /* 0x3C */ int SplinesOffset;
+    /* 0x3C */ union {
+        int SplinesOffset; // resolved to a pointer
+        tSplineSegmentRef* Splines;
+    };
     /* 0x40 */ int LightsInsideOffset;
     /* 0x44 */ int LightsCrossingOffset;
     /* 0x48 */ union {

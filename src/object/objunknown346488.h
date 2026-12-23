@@ -2,6 +2,7 @@
 #define OBJECT_OBJUNKNOWN346488_H
 
 #include "ai/airefman.h"
+#include "intersect/aifwddiff.h"
 #include "math/vector.h"
 
 // The course data the world nodes read (unnamed global D_00346488): the sky box, models, terrain, script and fog nodes
@@ -20,6 +21,13 @@ struct tSphereTreeList {
     ~tSphereTreeList();
 
     /* 0x0 */ bxSphereTree* Trees;
+    /* 0x4 */ int Count;
+};
+
+// An entry of the table at 0x20 (unnamed): an array of collision meshes.
+struct tPolyModelMesh;
+struct tPolyModelMeshList {
+    /* 0x0 */ tPolyModelMesh* Meshes;
     /* 0x4 */ int Count;
 };
 
@@ -44,6 +52,7 @@ public:
     tSphereTreeList* func_00260CA0(const tInstanceRecord* inst);
     // The group's node at x and y, which are relative to the group's centre and kept inside the group.
     tPS2INode* func_00260D08(const tPS2TGroup* group, float x, float y);
+    void func_0025C750(const tPatchRecord* patch, tAIFwdDiff** diff); // looks the patch up in FwdDiffCache
     void func_00260F90(); // empties the list at 0x3C
     void func_00260F98(tPS2TGroup* group); // adds to it
 
@@ -57,7 +66,10 @@ public:
         int PoseBase; // subtracted from the pointer in a pose
         tSphereTreeList* SphereTrees;
     };
-    /* 0x1C */ char Unknown1C[0x20];
+    /* 0x1C */ char Unknown1C[4];
+    /* 0x20 */ tPolyModelMeshList* PolyModelMeshes;
+    /* 0x24 */ char Unknown24[4];
+    /* 0x28 */ cAIFwdDiffCache FwdDiffCache; // descriptive name
     /* 0x3C */ cUnknown25EC60 Unknown3C; // the groups in view
 };
 extern cObjUnknown346488 D_00346488;

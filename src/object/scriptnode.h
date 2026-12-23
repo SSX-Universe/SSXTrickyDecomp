@@ -41,8 +41,11 @@ struct tNamedScript {
 };
 // descriptive name
 struct tInstanceScripts {
-    /* 0x00 */ char Unknown00[0x12];
-    /* 0x12 */ short Unknown12; // an index into cObjUnknown346488's SphereTrees
+    /* 0x00 */ float Unknown00;
+    /* 0x04 */ char Unknown04[8];
+    /* 0x0C */ int SurfaceType; // -1 for none
+    /* 0x10 */ short Method; // how it is intersected, as in SSX 3: 1 meshes, 2 boxes, 3 sphere trees
+    /* 0x12 */ short Unknown12; // an index into cObjUnknown346488's SphereTrees or PolyModelMeshes
     /* 0x14 */ short Index;
 };
 
