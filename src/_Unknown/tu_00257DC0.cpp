@@ -16,7 +16,7 @@ INCLUDE_ASM("_Unknown/tu_00257DC0", func_00257DC0__12cAIUnknown28);
 #ifdef SKIP_ASM
 void cAIUnknown28::func_00257DC0()
 {
-    t3vect colour;
+    tRGB colour;
     for (int i = 0; i < 13; i++) {
         Configs[i].Unknown00 = 0;
         Configs[i].Unknown04 = 248;
@@ -51,9 +51,9 @@ void cAIUnknown28::func_00257DC0()
         Configs[i].Unknown78 = 2;
         Configs[i].Unknown7C = 0;
         Configs[i].Unknown80 = 0.0f;
-        colour.Vector.X = 1.0f;
-        colour.Vector.Y = 1.0f;
-        colour.Vector.Z = 1.0f;
+        colour.R = 1.0f;
+        colour.G = 1.0f;
+        colour.B = 1.0f;
         Configs[i].Unknown84 = colour;
         Configs[i].Unknown90 = 1.991f;
     }
@@ -91,9 +91,9 @@ void cAIUnknown28::func_00257DC0()
     Configs[1].Unknown78 = 3;
     Configs[1].Unknown7C = 0;
     Configs[1].Unknown80 = 0.42827866f;
-    colour.Vector.X = 0.0f;
-    colour.Vector.Y = 0.0f;
-    colour.Vector.Z = 0.3449f;
+    colour.R = 0.0f;
+    colour.G = 0.0f;
+    colour.B = 0.3449f;
     Configs[1].Unknown84 = colour;
     Configs[1].Unknown90 = 1.7048194f;
 
@@ -130,9 +130,9 @@ void cAIUnknown28::func_00257DC0()
     Configs[3].Unknown78 = 3;
     Configs[3].Unknown7C = 0;
     Configs[3].Unknown80 = 1.0f;
-    colour.Vector.X = 0.4605f;
-    colour.Vector.Y = 0.3207f;
-    colour.Vector.Z = 0.2789f;
+    colour.R = 0.4605f;
+    colour.G = 0.3207f;
+    colour.B = 0.2789f;
     Configs[3].Unknown84 = colour;
     Configs[3].Unknown90 = 1.991f;
 
@@ -169,9 +169,9 @@ void cAIUnknown28::func_00257DC0()
     Configs[6].Unknown78 = 3;
     Configs[6].Unknown7C = 1;
     Configs[6].Unknown80 = 1.0f;
-    colour.Vector.X = 0.2066f;
-    colour.Vector.Y = 0.2055f;
-    colour.Vector.Z = 0.3488f;
+    colour.R = 0.2066f;
+    colour.G = 0.2055f;
+    colour.B = 0.3488f;
     Configs[6].Unknown84 = colour;
     Configs[6].Unknown90 = 1.991f;
 
@@ -208,9 +208,9 @@ void cAIUnknown28::func_00257DC0()
     Configs[8].Unknown78 = 3;
     Configs[8].Unknown7C = 0;
     Configs[8].Unknown80 = 0.0f;
-    colour.Vector.X = 1.0f;
-    colour.Vector.Y = 1.0f;
-    colour.Vector.Z = 1.0f;
+    colour.R = 1.0f;
+    colour.G = 1.0f;
+    colour.B = 1.0f;
     Configs[8].Unknown84 = colour;
     Configs[8].Unknown90 = 1.991f;
 
@@ -247,9 +247,9 @@ void cAIUnknown28::func_00257DC0()
     Configs[2].Unknown78 = 3;
     Configs[2].Unknown7C = 0;
     Configs[2].Unknown80 = 1.0f;
-    colour.Vector.X = 0.3836f;
-    colour.Vector.Y = 0.2395f;
-    colour.Vector.Z = 0.3828f;
+    colour.R = 0.3836f;
+    colour.G = 0.2395f;
+    colour.B = 0.3828f;
     Configs[2].Unknown84 = colour;
     Configs[2].Unknown90 = 1.991f;
 
@@ -286,9 +286,9 @@ void cAIUnknown28::func_00257DC0()
     Configs[5].Unknown78 = 3;
     Configs[5].Unknown7C = 0;
     Configs[5].Unknown80 = 0.6724496f;
-    colour.Vector.X = 0.1254f;
-    colour.Vector.Y = 0.2184f;
-    colour.Vector.Z = 0.2895f;
+    colour.R = 0.1254f;
+    colour.G = 0.2184f;
+    colour.B = 0.2895f;
     Configs[5].Unknown84 = colour;
     Configs[5].Unknown90 = 1.991f;
 
@@ -325,9 +325,9 @@ void cAIUnknown28::func_00257DC0()
     Configs[10].Unknown78 = 3;
     Configs[10].Unknown7C = 0;
     Configs[10].Unknown80 = 1.0f;
-    colour.Vector.X = 0.1762f;
-    colour.Vector.Y = 0.3148f;
-    colour.Vector.Z = 0.3637f;
+    colour.R = 0.1762f;
+    colour.G = 0.3148f;
+    colour.B = 0.3637f;
     Configs[10].Unknown84 = colour;
     Configs[10].Unknown90 = 1.991f;
 
@@ -364,9 +364,9 @@ void cAIUnknown28::func_00257DC0()
     Configs[7].Unknown78 = 3;
     Configs[7].Unknown7C = 0;
     Configs[7].Unknown80 = 1.0f;
-    colour.Vector.X = 0.4973f;
-    colour.Vector.Y = 0.4133f;
-    colour.Vector.Z = 0.3934f;
+    colour.R = 0.4973f;
+    colour.G = 0.4133f;
+    colour.B = 0.3934f;
     Configs[7].Unknown84 = colour;
     Configs[7].Unknown90 = 1.991f;
 
@@ -403,9 +403,9 @@ void cAIUnknown28::func_00257DC0()
     Configs[0].Unknown78 = 2;
     Configs[0].Unknown7C = 0;
     Configs[0].Unknown80 = 0.4071505f;
-    colour.Vector.X = 0.0f;
-    colour.Vector.Y = 0.0f;
-    colour.Vector.Z = 0.0f;
+    colour.R = 0.0f;
+    colour.G = 0.0f;
+    colour.B = 0.0f;
     Configs[0].Unknown84 = colour;
     Configs[0].Unknown90 = 1.991f;
 
@@ -442,9 +442,9 @@ void cAIUnknown28::func_00257DC0()
     Configs[11].Unknown78 = 3;
     Configs[11].Unknown7C = 0;
     Configs[11].Unknown80 = 0.81631136f;
-    colour.Vector.X = 0.4145f;
-    colour.Vector.Y = 0.384f;
-    colour.Vector.Z = 0.3395f;
+    colour.R = 0.4145f;
+    colour.G = 0.384f;
+    colour.B = 0.3395f;
     Configs[11].Unknown84 = colour;
     Configs[11].Unknown90 = 1.991f;
 
@@ -481,9 +481,9 @@ void cAIUnknown28::func_00257DC0()
     Configs[4].Unknown78 = 3;
     Configs[4].Unknown7C = 1;
     Configs[4].Unknown80 = 1.0f;
-    colour.Vector.X = 0.2742f;
-    colour.Vector.Y = 0.3457f;
-    colour.Vector.Z = 0.3828f;
+    colour.R = 0.2742f;
+    colour.G = 0.3457f;
+    colour.B = 0.3828f;
     Configs[4].Unknown84 = colour;
     Configs[4].Unknown90 = 1.991f;
 }
@@ -1295,3 +1295,8 @@ t4Vector func_0025C798(const t4Vector& v, float scale)
     return v * scale;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00257DC0", D_003A78D8);
+
+INCLUDE_RODATA("_Unknown/tu_00257DC0", D_003A78E0);
+

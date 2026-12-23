@@ -1,7 +1,3 @@
-#ifdef SKIP_ASM
-#pragma implementation "menu.h"
-#endif
-
 #include "util/menu.h"
 #include "math/eamath.h"
 #include "input/padcache.h"
@@ -1290,7 +1286,6 @@ inline char stepChar(char c, int step)
     return c;
 }
 
-// 96.2%, see doc/problematic_functions.md
 // Left and right move the cursor (right also adds a character at the end); four other keys step the character
 // under it, insert one and delete one.
 tMIR cStringMenuItem::input()
@@ -1331,9 +1326,8 @@ tMIR cStringMenuItem::input()
         int length = func_002FD260(Text);
         if (length < Size - 1) {
             Text[length + 1] = 0;
-            int i = length;
-            while (Unknown1C < i--) {
-                Text[i + 1] = Text[i];
+            while (Unknown1C < length--) {
+                Text[length + 1] = Text[length];
             }
             Text[Unknown1C] = stepChar(0, 1);
             Menu->onChange(this);

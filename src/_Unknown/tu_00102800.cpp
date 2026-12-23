@@ -1,6 +1,8 @@
 #include "common.h"
 #include "ai/ai.h"
 
+INCLUDE_RODATA("_Unknown/tu_00102800", D_0035F700);
+
 INCLUDE_ASM("_Unknown/tu_00102800", func_00102800__12cSpinControl);
 #ifdef SKIP_ASM
 void cSpinControl::func_00102800()
@@ -78,3 +80,6 @@ void cSpinControl::func_00102800()
     Unknown46C0.Unknown018 = 1.0f;
 }
 #endif
+
+INCLUDE_RODATA("_Unknown/tu_00102800", D_0035F858);
+

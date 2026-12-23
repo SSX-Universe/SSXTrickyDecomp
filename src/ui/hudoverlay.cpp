@@ -894,7 +894,7 @@ INCLUDE_ASM("ui/hudoverlay", func_001A2C40__11cHUDOverlayiffff);
 void cHUDOverlay::func_001A2C40(int index, float top, float left, float width, float height)
 {
     int layout = D_003381E4;
-    cBoarder* boarder = D_00337C58->Unknown730->Views[index].Unknown14;
+    cBoarder* boarder = D_00337C58->Unknown730->func_00181D40(index)->Unknown14;
     tHUDRider* rider = &Riders[index];
     float alpha;
     if (D_00337C58->Unknown730->Unknown38->func_001A77A8() || boarder->Unknown418 >= 0) {

@@ -826,3 +826,5 @@ INCLUDE_ASM("_Unknown/tu_00198810", __tf19cAnimComboNodeState);
 INCLUDE_ASM("_Unknown/tu_00198810", __tf21cAnimTexFlipNodeState);
 
 INCLUDE_ASM("_Unknown/tu_00198810", func_0019B050);
+
+INCLUDE_ASM("_Unknown/tu_00198810", func_0019B090);

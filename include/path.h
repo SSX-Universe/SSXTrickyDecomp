@@ -5,13 +5,17 @@
 // version of the library is later. A track handle has the project's bit in bits 24-27 and the track's in bits 0-23.
 
 // What PATH_status fills in. Size 0x14.
-struct PATHSTATUS {
+typedef struct PATHSTATUS {
     /* 0x00 */ int playingnode;
     /* 0x04 */ int nodeduration;
     /* 0x08 */ int timeleftinnode;
     /* 0x0C */ int playingpart;
     /* 0x10 */ int nextnode; // descriptive: the track's node, which is ahead of the one playing
-};
+} PATHSTATUS;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 int PATH_addmapfile(char* pmap);
 int PATH_createstream(int project, int track, char* path, int latency, void* opts, int requests, int maxchunks,
@@ -34,9 +38,11 @@ void PATH_fade(int tracks, int volume, int milliseconds);
 int PATH_numtracks(unsigned int projects);
 int PATH_shutdown(void);
 
-extern "C" {
 void func_002C0AF8(void (*callback)(int project, int node)); // sets the callback for control nodes
 int func_002C1500(int projects, unsigned int* time); // the first pending event's number, or -1
+
+#ifdef __cplusplus
 }
+#endif
 
 #endif // PATH_H
