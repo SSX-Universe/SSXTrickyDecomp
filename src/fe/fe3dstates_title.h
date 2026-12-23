@@ -2,7 +2,9 @@
 #define FE_FE3DSTATES_TITLE_H
 
 #include "fe/fe3dscene.h"
+#include "fe/fe3dmenu.h"
 #include "fe/fe3dstate.h"
+#include "fe/fe3dwidgets.h"
 
 // Inline functions have out-of-line copies in fe/fe3dstates_title (#pragma implementation in the .cpp).
 #pragma interface
@@ -49,11 +51,42 @@ extern int D_0032DEA4;
 extern int D_0032DE8C; // the current mode number (0-9)
 int func_001F9D28(void* application);
 void func_002B0F68(cFE3DWidget* widget, int id);
+class tAIUnknownTable;
+int func_0016B860(tAIUnknownTable* table, int track);
+int func_0016B8E0(tAIUnknownTable* table, int track);
+int func_00164968(tAIUnknownTable* table, int id, const char* name);
+void func_001FF648(cAIUnknown72C* sound, const t3Vector& position, int a, float b, float c, float d);
+int func_002FD260(const char* text); // strlen
+// The rest of the screen set-up is cFE3DState's (still asm in fe/fe3dstate).
+void func_00274108(cFE3DState* state, int a);
+void func_00274208(cFE3DState* state, float y, int titleId, int flags);
+void func_00274278(cFE3DState* state, float y, int titleId, int flags);
+void func_002742E8(cFE3DState* state);
+void func_002719C0(cFE3DState* state, int a, int b);
+void func_002718F0(cFE3DState* state, int id);
+void func_002763F0(cFE3DState* state, cFE3DWidget* widget);
+// The text table the application keeps at 0x50.
+class cUnknownTextTable;
+inline cUnknownTextTable* getTextTable()
+{
+    return static_cast<cUnknownTextTable*>(D_00337C58->Unknown50);
+}
+extern const float D_003AE520; // the scale of the menu text
+
+// The texts of the DVD content screen's entries (12 bytes each).
+struct tFE3DStateDVDText {
+    /* 0x0 */ const char* Unknown0;
+    /* 0x4 */ const char* Unknown4;
+    /* 0x8 */ const char* Unknown8;
+};
+extern tFE3DStateDVDText D_003480C8[];
 
 // The title screen. Its allocator (slot 10) builds the mode select or the DVD content screen.
 class cFE3DStateTitle : public cFE3DState {
 public:
     ~cFE3DStateTitle() {}
+    cFE3DState* func_002764A0();
+    void func_00276460();
     void func_00274DF0(cFE3DState* other);
     void func_00274EC0(cFE3DState* other);
     void func_00274F18();
@@ -62,14 +95,16 @@ public:
     void func_002759A0(cFE3DWidget* widget);
     int func_00276430() { return 0; }
 
-    /* 0x54 */ cFE3DWidget* Unknown54;
-    /* 0x58 */ cFE3DWidget* Unknown58;
+    /* 0x54 */ cFE3DWSingleLineText* Unknown54;
+    /* 0x58 */ cFE3DWSingleLineText* Unknown58;
 };
 
 class cFE3DStateModeSelect : public cFE3DState {
 public:
     cFE3DStateModeSelect() {}
     ~cFE3DStateModeSelect() {}
+    cFE3DState* func_002764A0();
+    void func_00276460();
     void func_00274DF0(cFE3DState* other);
     void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     void func_002759A0(cFE3DWidget* widget);
@@ -84,6 +119,7 @@ class cFE3DStateNumPlayers : public cFE3DState {
 public:
     cFE3DStateNumPlayers() {}
     ~cFE3DStateNumPlayers() {}
+    void func_00276460();
     void func_00274DF0(cFE3DState* other);
     cFE3DState* func_002764A0();
     void func_00276420();
@@ -103,18 +139,26 @@ public:
         Unknown70 = 0;
     }
     ~cFE3DStateUserName() {}
+    cFE3DState* func_002764A0();
+    void func_00276460();
+    void func_00274DF0(cFE3DState* other);
+    void func_00275888(cFE3DWidget* widget);
+    void func_002759A0(cFE3DWidget* widget);
+    void func_0029D7A8(int value);
     int func_00276430() { return 0xA; }
 
-    /* 0x54 */ char Unknown54[0x14];
-    /* 0x68 */ int Unknown68;
+    /* 0x54 */ char Unknown54[0x14]; // the name being typed
+    /* 0x68 */ int Unknown68; // the next key replaces the name
     /* 0x6C */ int Unknown6C;
-    /* 0x70 */ int Unknown70;
+    /* 0x70 */ cFE3DWNameEntry* Unknown70;
+    /* 0x74 */ cFE3DWidget* Unknown74; // the widget that shows the name
 };
 
 class cFE3DStateVenueSel : public cFE3DState {
 public:
     cFE3DStateVenueSel() {}
     ~cFE3DStateVenueSel() {}
+    void func_00276460();
     void func_00274DF0(cFE3DState* other);
     void func_00274EC0(cFE3DState* other);
     cFE3DState* func_002764A0();
@@ -122,16 +166,19 @@ public:
     void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     void func_00276428();
     void func_0029BAA0();
-    void func_0029C010(cListNode* widget);
+    void func_002759A0(cFE3DWidget* widget);
+    void func_0029C010(cFE3DWidget* widget);
     int func_00276430() { return 8; }
 
-    /* 0x54 */ cFE3DWidget* Unknown54[10]; // the screen's members, unknown (the object is 0x7C bytes)
+    /* 0x54 */ cFE3DWidget* Unknown54[10]; // the menu's entries, one per track
 };
 
 class cFE3DStateEventSel : public cFE3DState {
 public:
     cFE3DStateEventSel() {}
     ~cFE3DStateEventSel() {}
+    cFE3DState* func_002764A0();
+    void func_00276460();
     void func_00274DF0(cFE3DState* other);
     void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
     void func_002759A0(cFE3DWidget* widget);
@@ -145,6 +192,7 @@ class cFE3DStateDifficultSel : public cFE3DState {
 public:
     cFE3DStateDifficultSel() {}
     ~cFE3DStateDifficultSel() {}
+    void func_00276460();
     void func_00274DF0(cFE3DState* other);
     cFE3DState* func_002764A0();
     void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
@@ -171,29 +219,44 @@ public:
         Unknown9C = 0;
     }
     ~cFE3DStateDVDContent() {}
+    cFE3DState* func_002764A0();
+    void func_00276460();
+    void func_002758C0(cFE3DWidget* previous, cFE3DWidget* next);
+    void func_002759A0(cFE3DWidget* widget);
+    void func_00275888(cFE3DWidget* widget);
+    void func_00275148();
     void func_00274DF0(cFE3DState* other);
     void func_00274EC0(cFE3DState* other);
     int func_00276430() { return 0xB; }
     void func_002763A0() {}
     void func_002763A8() {}
+    void func_00296870(int id);
+    void func_00299338(cFE3DWidget* widget);
+    void func_002994C8(int id);
+    void func_002995A8(const char* text);
     void func_00299688();
 
     /* 0x54 */ int Unknown54;
-    /* 0x58 */ cFE3DWidget* Unknown58;
-    /* 0x5C */ cFE3DWidget* Unknown5C;
+    /* 0x58 */ cFE3DWEntry* Unknown58;
+    /* 0x5C */ cFE3DWEntry* Unknown5C;
     /* 0x60 */ int Unknown60;
-    /* 0x64 */ int Unknown64;
-    /* 0x68 */ int Unknown68;
-    /* 0x6C */ int Unknown6C;
-    /* 0x70 */ int Unknown70;
-    /* 0x74 */ int Unknown74;
-    /* 0x78 */ int Unknown78;
-    /* 0x7C */ char Unknown7C[0x14];
+    /* 0x64 */ cFE3DWidget* Unknown64;
+    /* 0x68 */ cFE3DMenu* Unknown68;
+    /* 0x6C */ cFE3DMenu* Unknown6C;
+    /* 0x70 */ cFE3DMenu* Unknown70;
+    /* 0x74 */ cFE3DMenu* Unknown74;
+    /* 0x78 */ cFE3DWidget* Unknown78;
+    /* 0x7C */ cFE3DWidget* Unknown7C;
+    /* 0x80 */ char Unknown80[0x10];
     /* 0x90 */ int Unknown90;
-    /* 0x94 */ int Unknown94;
+    /* 0x94 */ cFE3DWidget* Unknown94;
     /* 0x98 */ int Unknown98;
-    /* 0x9C */ int Unknown9C;
-    /* 0xA0 */ char UnknownA0[0x18];
+    /* 0x9C */ cFE3DWidget* Unknown9C;
+    /* 0xA0 */ cFE3DWEntry* UnknownA0;
+    /* 0xA4 */ cFE3DWEntry* UnknownA4;
+    /* 0xA8 */ int UnknownA8;
+    /* 0xAC */ char UnknownAC[8];
+    /* 0xB4 */ int UnknownB4;
 };
 
 #endif /* FE_FE3DSTATES_TITLE_H */
