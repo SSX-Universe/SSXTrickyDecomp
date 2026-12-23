@@ -4,16 +4,17 @@
 
 #ifdef SKIP_ASM
 // The host read FILEDEV_readreq queues for FILEDEV_readexec (SSX 3's gReadRequest).
-// fd, offset and size are volatile, as in SSX 3: a completion callback that starts the next command can queue a request
-// from the disc reader thread, and FILEDEV_readexec's asm reads all three again with no call in between.
 struct FILEDEV_READREQ {
     /* 0x00 */ int Unknown00; // 1 while a read is pending
-    /* 0x04 */ volatile int fd;
+    /* 0x04 */ int fd;
     /* 0x08 */ void* data;
-    /* 0x0C */ volatile int offset;
-    /* 0x10 */ volatile int size;
+    /* 0x0C */ int offset;
+    /* 0x10 */ int size;
 };
-extern FILEDEV_READREQ D_004039E8;
+// volatile, as SSX 3 declares it: a completion callback that starts the next command can queue a request from the disc
+// reader thread. FILEDEV_readexec's asm reads fd, offset and size again with no call in between; for the other two
+// members only the order of the accesses shows it.
+extern volatile FILEDEV_READREQ D_004039E8;
 extern int D_003BBA60;         // the file system in use: 1 the disc, 2 the host (SSX 3's currentfilesystem)
 extern int D_003BBA64;         // the ones that can be used: bit 0 the disc, bit 1 the host (availablefilesystems)
 extern const char* D_003BBA58; // the host prefix (REAL_filedevice)
@@ -176,13 +177,12 @@ int FILEDEV_close(int handle)
 
 INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_readreq__FiPvii);
 #ifdef SKIP_ASM
-// Partial, see doc/problematic_functions.md.
 // Starts a read of size bytes at offset (SSX 3's FILEDEV_readreq): at once on the disc (device 1, the fd's top byte),
 // else queued for the sync task. Returns 0 when a host read is already pending.
 int FILEDEV_readreq(int fd, void* data, int offset, int size)
 {
-    int handle = fd & 0xFFFFFF;
     int device = fd >> 24;
+    int handle = fd & 0xFFFFFF;
 
     if (device == 1) {
         return CDVD_readstep(handle, data, offset, size);

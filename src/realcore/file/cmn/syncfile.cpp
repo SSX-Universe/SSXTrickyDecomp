@@ -3,14 +3,15 @@
 
 #ifdef SKIP_ASM
 // A transfer syncblockio runs in blocks; the completion callback updates it. Size 0x24.
-// remaining and block are volatile, as in SSX 3: synccallback changes them on the disc reader thread while syncblockio
-// waits, and the asm reads both again straight after storing them.
+// The int members are volatile, as SSX 3 declares them: synccallback changes them on the disc reader thread while
+// syncblockio waits. The asm reads remaining and block again straight after storing them. For priority, handle, offset
+// and total it shows no reload, only that their accesses stay in source order between those of the other two.
 struct SYNC_TRANSFER_OP {
-    /* 0x00 */ int priority;
-    /* 0x04 */ int handle;
-    /* 0x08 */ int offset;    // where the next block goes
+    /* 0x00 */ volatile int priority;
+    /* 0x04 */ volatile int handle;
+    /* 0x08 */ volatile int offset;    // where the next block goes
     /* 0x0C */ volatile int remaining; // bytes still to move; 0 ends the transfer
-    /* 0x10 */ int total;     // bytes moved so far
+    /* 0x10 */ volatile int total;     // bytes moved so far
     /* 0x14 */ volatile int block;     // the size of the block in flight
     /* 0x18 */ char* data;
     /* 0x1C */ int (*func)(int handle, int offset, void* data, int size, int priority, void* userdata);
@@ -20,7 +21,6 @@ struct SYNC_TRANSFER_OP {
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", synccallback__FiiPv);
 #ifdef SKIP_ASM
-// Partial, see doc/problematic_functions.md.
 // Called when one block of a syncblockio finishes: advances past the bytes moved and queues the next block of at
 // most 0x8000 bytes, or ends the transfer (on a failure or a short block).
 void synccallback(int op, int status, void* userdata)
@@ -57,7 +57,6 @@ void synccallback(int op, int status, void* userdata)
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", syncblockio__FiiPviiPFiiPviiPv_i);
 #ifdef SKIP_ASM
-// Partial, see doc/problematic_functions.md.
 // Reads or writes size bytes with op in blocks of at most 0x8000 bytes and waits for the whole transfer.
 // Returns the number of bytes moved.
 int syncblockio(int handle, int offset, void* data, int size, int priority,
@@ -80,9 +79,9 @@ int syncblockio(int handle, int offset, void* data, int size, int priority,
     io.op = result;
     if (result != 0) {
         FILESYS_callbackop(result, synccallback);
-        do {
+        while (io.remaining != 0 || io.op != 0) {
             FILESYS_waitop(io.op);
-        } while (io.remaining != 0 || io.op != 0);
+        }
     }
     return io.total;
 }

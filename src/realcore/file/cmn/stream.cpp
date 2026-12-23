@@ -318,7 +318,8 @@ void readcallback(int op, int result, void* data)
 INCLUDE_ASM("realcore/file/cmn/stream", startnextrequest__FP15STREAMHEADERtagi);
 #ifdef SKIP_ASM
 // Steps to the next request. Returns 0 if it did or if the current request is still active (1), and 1 if there is none
-// left. Descriptive name: the compiler inlines it, and no symbol table has it.
+// left. Descriptive name: no symbol table has it. Used once: it stands for the do/while (0) block SSX 3 has here, whose
+// breaks are the returns.
 static inline int advancerequest(STREAMHEADERtag* stream)
 {
     REQUESTSTRUCTtag* cur = stream->curreq;

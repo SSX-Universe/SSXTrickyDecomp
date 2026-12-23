@@ -55,6 +55,7 @@ void iFILESYS_CommandCompleteCallback(int success);
 
 // The unpacked size of packed data, from its header.
 int REAL__unpacksize(const void* data);
+int REAL__unpack(const void* data, void* dest);
 // Load a whole file into memory from the file library's allocator. The z forms leave the request's abortflag 0.
 void* FILE_loadz(const char* name, int memFlags);
 void* FILE_loadsize(const char* name, int* size, int memFlags);
