@@ -4,7 +4,6 @@
 #endif
 
 #ifdef SKIP_ASM
-#pragma implementation "tree.h"
 #include "intersect/tree.h"
 #include "math/eamath.h"
 #include "math/vector.h"
@@ -514,11 +513,6 @@ INCLUDE_ASM("intersect/tree", __tf10SphereTree);
 INCLUDE_RODATA("intersect/tree", D_003A40D8);
 
 INCLUDE_ASM("intersect/tree", _$_18SphereTreeBufCache);
-#ifdef SKIP_ASM
-SphereTreeBufCache::~SphereTreeBufCache()
-{
-}
-#endif
 
 INCLUDE_ASM("intersect/tree", __tf18SphereTreeBufCache);
 
