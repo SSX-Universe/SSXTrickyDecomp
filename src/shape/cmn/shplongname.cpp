@@ -2,19 +2,27 @@
 
 #ifdef SKIP_ASM
 #include "shape.h"
-
-struct tShapeHeader {
-    /* 0x00 */ char Unknown00[8];
-    /* 0x08 */ int Count;
-};
 #endif
 
 INCLUDE_ASM("shape/cmn/shplongname", SHAPE_longname);
-
-INCLUDE_ASM("shape/cmn/shplongname", func_002C2660);
 #ifdef SKIP_ASM
-int func_002C2660(const void* header)
+char* SHAPE_longname(const SHAPE* shape)
 {
-    return static_cast<const tShapeHeader*>(header)->Count;
+    if (shape != 0) {
+        do {
+            if (*reinterpret_cast<const unsigned char*>(shape) == 0x70) {
+                return const_cast<char*>(reinterpret_cast<const char*>(shape) + 4);
+            }
+            if (shape->Unknown00 & 0xFFFFFF00) {
+                shape = reinterpret_cast<const SHAPE*>(reinterpret_cast<const char*>(shape) + (shape->Unknown00 >> 8));
+            } else {
+                shape = 0;
+            }
+        } while (shape != 0);
+    }
+    return 0;
 }
 #endif
+
+// Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): stays asm.
+INCLUDE_ASM("shape/cmn/shplongname", func_002C2660);

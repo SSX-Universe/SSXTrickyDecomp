@@ -19,6 +19,7 @@ struct SYNC_TRANSFER_OP {
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", synccallback__FiiPv);
 #ifdef SKIP_ASM
+// Partial (97.1%, SN compiler): the order the arguments of io->func are loaded.
 // Called when one block of a syncblockio finishes: advances past the bytes moved and queues the next block of at
 // most 0x8000 bytes, or ends the transfer (on a failure or a short block).
 void synccallback(int op, int status, void* userdata)
@@ -55,6 +56,7 @@ void synccallback(int op, int status, void* userdata)
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", syncblockio__FiiPviiPFiiPviiPv_i);
 #ifdef SKIP_ASM
+// Partial (73.3%, SN compiler): the order io's members are stored.
 // Reads or writes size bytes with op in blocks of at most 0x8000 bytes and waits for the whole transfer.
 // Returns the number of bytes moved.
 int syncblockio(int handle, int offset, void* data, int size, int priority,

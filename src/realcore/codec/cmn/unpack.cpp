@@ -6,18 +6,6 @@
 #include "refpack.h"
 
 extern int (*D_003BB928)(const void* data, void* dest); // an optional decoder for types 0x1E and 0x9E
-
-// A big-endian number of the given width (SSX 3's name).
-static inline unsigned int getm(const void* src, int bytes)
-{
-    const unsigned char* s = static_cast<const unsigned char*>(src);
-    unsigned int value = 0;
-
-    while (bytes--) {
-        value = (value << 8) + *s++;
-    }
-    return value;
-}
 #endif
 
 INCLUDE_ASM("realcore/codec/cmn/unpack", REAL__unpack);
