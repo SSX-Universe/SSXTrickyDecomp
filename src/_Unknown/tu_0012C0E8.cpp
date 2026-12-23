@@ -781,7 +781,7 @@ static inline t4Vector flipped(const t4Vector& v, int flip)
 }
 
 // Moves the trail's particles and adds to it while the rider carves through the snow.
-// Partial, 92.7% (doc/problematic_functions.md).
+// Partial, 93.7% (doc/problematic_functions.md).
 void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
 {
     for (int i = 0; i < Unknown0050; i++) {
@@ -804,10 +804,10 @@ void cAIUnknown3E0Part1C20::func_0012FEF0(cBoarder* boarder)
         lean = -lean;
     }
     t4Vector axis = getRow(boarder->Unknown4A60, 0);
+    t4Vector position = boarder->Unknown2D0;
     const tAIUnknown24* surface = &D_00337C58->Unknown730->Unknown24->Unknown000[boarder->Unknown290];
     t4Vector edge = !((axis % boarder->Unknown2A0) + (lean > 0.0f ? surface->Unknown5C : -surface->Unknown5C) * boarder->Unknown2A0);
     float speed = ~boarder->Unknown150; // the rider's speed; named: the match needs it
-    t4Vector position = boarder->Unknown2D0;
     float push = surface->Unknown60 * speed * lean;
     float amount = maxFloat(surface->Unknown58 * (fabsf(lean) - 0.2f), 0.0f);
     if (Unknown0000) {
