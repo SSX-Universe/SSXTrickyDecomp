@@ -47,6 +47,8 @@ extern "C" {
 int MEM_initblock(MEMBLOCK* block, const char* name, int size, int infosize, int type, MEMBLOCK* prev, MEMBLOCK* next);
 // The bytes the class of flags adds after a block's data, its name included.
 int func_002CC9A0(const char* name, int flags);
+// Changes the size of a block in place, as far as the free memory after it allows. Returns data.
+void* _MEM_resize(void* data, int size);
 // The name stored after a block's data, or 0.
 const char* func_002CD9B8(void* data);
 
