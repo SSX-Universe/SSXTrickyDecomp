@@ -22,7 +22,9 @@ public:
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
     /* 0x04 */ char Name[0xE]; // descriptive name
     /* 0x12 */ unsigned char Unknown12;
-    /* 0x13 */ char Unknown13[7];
+    /* 0x13 */ char Unknown13;
+    /* 0x14 */ unsigned char Unknown14;
+    /* 0x15 */ char Unknown15[5];
     /* 0x1A */ unsigned char Unknown1A;
     /* 0x1B */ unsigned char Unknown1B;
     /* 0x1C */ char Unknown1C;

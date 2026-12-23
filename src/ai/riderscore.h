@@ -23,7 +23,9 @@ public:
 
     /* 0x00 */ char Unknown00[0x8];
     /* 0x08 */ float Unknown08; // read by the audio (cBXAudio::GetCrowdTrickLevel)
-    /* 0x0C */ char Unknown0C[0x38];
+    /* 0x0C */ char Unknown0C[0x24];
+    /* 0x30 */ t4Vector Unknown30;
+    /* 0x40 */ char Unknown40[0x4];
     /* 0x44 */ float Unknown44; // the audio reads it at the rider's 0x57F4 (func_002174F8)
     /* 0x48 */ char Unknown48[0x4];
     /* 0x4C */ float Unknown4C; // the audio fades the music over it and Unknown50 (func_0021B828)

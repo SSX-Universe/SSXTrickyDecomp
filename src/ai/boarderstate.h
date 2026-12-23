@@ -80,8 +80,8 @@ public:
     /* 0x02C */ int Unknown3C;
     /* 0x030 */ tAIUnknownSlot Slots[6];
     /* 0x0F0 */ int Unknown100;
-    /* 0x0F4 */ float Unknown104;
-    /* 0x0F8 */ float Unknown108;
+    /* 0x0F4 */ float Unknown104; // cComputer compares how far another rider is ahead with it
+    /* 0x0F8 */ float Unknown108; // the same, the upper one of the two
     /* 0x0FC */ int Unknown10C; // the Unknown110 the audio was last told
     /* 0x100 */ int Unknown110;
     /* 0x104 */ int Unknown114;
@@ -112,7 +112,10 @@ public:
     /* 0x1B0 */ float Unknown1C0;
     /* 0x1B4 */ char Unknown1C4[4];
     /* 0x1B8 */ int Unknown1C8;
-    /* 0x1BC */ char Unknown1CC[0x10];
+    /* 0x1BC */ char Unknown1CC[4];
+    /* 0x1C0 */ float Unknown1D0; // an angle, in radians
+    /* 0x1C4 */ float Unknown1D4; // another
+    /* 0x1C8 */ char Unknown1D8[4];
     /* 0x1CC */ int Unknown1DC;
     /* 0x1D0 */ char Unknown1E0[8];
     /* 0x1D8 */ int Unknown1E8;
