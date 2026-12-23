@@ -821,6 +821,97 @@ void cAIUnknown3E0Part1C20::func_00130960(const tBoarderRenderVector& colour, in
 #endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", func_00130B98__21cAIUnknown3E0Part1C20);
+#ifdef SKIP_ASM
+// Draws the trail: a fan from the board to the newest particle, then three bands along the older ones.
+// Partial, 73.1% (doc/problematic_functions.md).
+void cAIUnknown3E0Part1C20::func_00130B98()
+{
+    if (Unknown0050 != 0) {
+        cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
+        graphics->SetTexture(D_00337C58->Unknown30->Textures[3], 0);
+        graphics->func_001E9338(0, 0);
+        graphics->func_001E9418(5);
+        graphics->func_001E94E8(1);
+        graphics->func_001E9478(0, 0, 0.08f);
+        graphics->func_001E93E8(2, 0);
+        const tBoardSprayParticle1C20& newest = Unknown0060[Unknown0054];
+        float fade = (0.9f - newest.Unknown94) * (1.0f / 0.9f); // the share of its life the newest has left
+        // the newest particle's colour as the GS takes it
+        int red = static_cast<int>(newest.Unknown80.Values[1] * 128.0f);
+        int green = static_cast<int>(newest.Unknown80.Values[2] * 128.0f);
+        int blue = static_cast<int>(newest.Unknown80.Values[3] * 128.0f);
+        int alpha = static_cast<int>(newest.Unknown80.Values[0] * fade * 128.0f);
+        float along = newest.Unknown90; // where the newest particle is along the texture
+        int count = 0;
+        tBxVertex fan[8];
+        for (int i = 0; i < 4; i++) {
+            fan[count].Position = Unknown0020;
+            fan[count].R = red;
+            fan[count].G = green;
+            fan[count].B = blue;
+            fan[count].A = 0;
+            fan[count].U = along + 1.0f;
+            fan[count].V = 0.5f;
+            fan[count].Unknown08 = 1.0f;
+            count++;
+            fan[count].Position = newest.Unknown00[i];
+            fan[count].R = red;
+            fan[count].G = green;
+            fan[count].B = blue;
+            fan[count].A = alpha;
+            fan[count].U = along;
+            fan[count].V = 0.98f - i * 0.32f;
+            fan[count].Unknown08 = 1.0f;
+            count++;
+        }
+        graphics->DrawMenuStrip(count, fan, 0);
+        tBxVertex vertices[150];
+        for (int band = 1; band < 4; band++) {
+            count = 0;
+            for (int i = 0; i < Unknown0050 - 1; i++) {
+                const tBoardSprayParticle1C20& particle = Unknown0060[(Unknown0054 + i) % 75];
+                float left = (0.9f - particle.Unknown94) * (1.0f / 0.9f); // the share of its life left
+                // its colour as the GS takes it
+                int red = static_cast<int>(particle.Unknown80.Values[1] * 128.0f);
+                int green = static_cast<int>(particle.Unknown80.Values[2] * 128.0f);
+                int blue = static_cast<int>(particle.Unknown80.Values[3] * 128.0f);
+                int alpha = static_cast<int>(particle.Unknown80.Values[0] * left * 128.0f);
+                vertices[count].Position = particle.Unknown00[band - 1];
+                vertices[count].R = red;
+                vertices[count].G = green;
+                vertices[count].B = blue;
+                vertices[count].A = alpha;
+                vertices[count].U = particle.Unknown90;
+                vertices[count].V = 0.98f - (band - 1) * 0.32f;
+                vertices[count].Unknown08 = 1.0f;
+                count++;
+                vertices[count].Position = particle.Unknown00[band];
+                vertices[count].R = red;
+                vertices[count].G = green;
+                vertices[count].B = blue;
+                vertices[count].A = alpha;
+                vertices[count].U = particle.Unknown90;
+                vertices[count].V = 0.98f - band * 0.32f;
+                vertices[count].Unknown08 = 1.0f;
+                count++;
+                if (particle.Unknown9C) {
+                    if (count >= 3) {
+                        graphics->DrawMenuStrip(count, vertices, 0);
+                    }
+                    count = 0;
+                }
+            }
+            if (count >= 3) {
+                graphics->DrawMenuStrip(count, vertices, 0);
+            }
+        }
+        graphics->func_001E94E8(0);
+        graphics->func_001E9478(0, 2, 0.08f);
+        graphics->func_001E93E8(0, 0);
+        graphics->func_001E9418(3);
+    }
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_0012C0E8", __21cAIUnknown3E0Part4B60);
 #ifdef SKIP_ASM
