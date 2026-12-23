@@ -345,7 +345,7 @@ int cAIUnknown730::func_00180760()
     if (D_0032DE8C == 5 || D_0032DE8C == 3) {
         float best = 0.0f;
         for (int i = 0; i < Unknown298; i++) {
-            float score = Views[i].Unknown14->Unknown5820.UnknownF0;
+            float score = Views[i].Unknown14->Unknown5820.Unknown74.Unknown7C;
             if (best < score || leader == -1) {
                 best = score;
                 leader = i;

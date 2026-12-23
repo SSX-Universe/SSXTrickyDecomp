@@ -39,7 +39,6 @@ void CamAnimation::func_0016DA10(int rider, bool flag, const t4Vector& position,
 
 INCLUDE_ASM("_Unknown/tu_0016D990", func_0016DAA8__12CamAnimation);
 #ifdef SKIP_ASM
-// 99.6%, see doc/problematic_functions.md
 void CamAnimation::func_0016DAA8()
 {
     cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(Rider);

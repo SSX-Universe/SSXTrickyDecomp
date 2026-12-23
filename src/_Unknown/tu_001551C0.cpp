@@ -1089,7 +1089,6 @@ float cAIUnknown5820::func_00156568(int type)
 
 INCLUDE_ASM("_Unknown/tu_001551C0", func_00156618__14cAIUnknown5820iiii);
 #ifdef SKIP_ASM
-// 98.4%, see doc/problematic_functions.md
 float cAIUnknown5820::func_00156618(int arg1, int rail, int arg3, int arg4)
 {
     if (func_00157C50()) {

@@ -56,7 +56,7 @@ void cAIWorld::update()
             func_001160F8(D_00337C58->Unknown730->Unknown1C->Boarders[i]->Unknown140);
         }
         if (useCamera) {
-            func_001160F8(t4Vector(static_cast<const t3Vector&>(D_00337C58->Unknown730->Views[0].Unknown10->func_00173C18()), 1.0f));
+            func_001160F8(t4Vector(D_00337C58->Unknown730->Views[0].Unknown10->func_00173C18().Unknown00, 1.0f));
         }
         func_001162F8();
     }
