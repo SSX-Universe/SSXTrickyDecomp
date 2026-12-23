@@ -155,7 +155,7 @@ cBoarder::cBoarder()
     t4Vector velocity(0.0f, 0.0f, 0.0f, 0.0f);
     Unknown140 = position;
     Unknown150 = velocity;
-    Unknown57B0.setRider(this);
+    Unknown57B0.Unknown60 = this;
     Unknown1C8 = 0;
     Unknown470.func_00236128(Unknown4AE0);
     Unknown448 = 1.0f;
@@ -600,15 +600,6 @@ void cBoarder::func_0011A020(float first, float second, int index)
         value = 0.0f;
     }
     func_00119D30(value, second, 1);
-}
-#endif
-
-#ifdef SKIP_ASM
-// Descriptive name: a row of a matrix by value. Retail has the copy in line here and in functions 0x11D4E8 and 0x136C48.
-static inline t4Vector getRow(const t4Matrix& matrix, int row)
-{
-    t4Vector v = matrix.Rows[row];
-    return v;
 }
 #endif
 

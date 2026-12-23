@@ -166,14 +166,6 @@ public:
 #include "ui/overlaycolours.h"
 static tRGB VisualAngerColour = tRGB(0.8f, 0.8f, 0.9f); // descriptive name
 
-// Here because ai.h's includers can't all see tRGB: util/menu.h has a struct of the same name.
-inline tBoarderRenderVector::tBoarderRenderVector(float alpha, const tRGB& colour)
-{
-    Values[0] = alpha;
-    Values[1] = colour.R;
-    Values[2] = colour.G;
-    Values[3] = colour.B;
-}
 #endif
 
 INCLUDE_ASM("ai/boarderrender", func_00132648__21cAIUnknown3E0Part8020P8cBoarder);
@@ -447,16 +439,12 @@ INCLUDE_ASM("ai/boarderrender", func_001364D0__15cBoarderHandler);
 
 INCLUDE_ASM("ai/boarderrender", func_00136C48__14cBoarderRenderP20tBoarderRenderMatrix);
 #ifdef SKIP_ASM
-static inline t4Vector getPosition(const t4Matrix& matrix)
-{
-    t4Vector v = matrix.Rows[3];
-    return v;
-}
-
+// Descriptive name: the point 15 units past a bone, on the line from the bone before it. Retail has it in line twice in
+// function 0x136C48.
 static inline void extend(t4Vector& tip, const t4Matrix& a, const t4Matrix& b)
 {
-    t4Vector end = getPosition(a);
-    t4Vector start = getPosition(b);
+    t4Vector end = getRow(a, 3);
+    t4Vector start = getRow(b, 3);
     t4Vector direction = !(end - start);
     tip = t4Vector(reinterpret_cast<const t3Vector&>(static_cast<const t4Vector&>(end + 15.000990f * direction)), 1.0f);
 }
@@ -466,9 +454,9 @@ void cBoarderRender::func_00136C48(tBoarderRenderMatrix* out)
 {
     t4Matrix* bones = Unknown79C.Unknown3CF8 ? Unknown79C.Unknown3CF8->Unknown4 : 0;
     extend(out->Row0, bones[8], bones[7]);
-    out->Row1 = getPosition(bones[6]);
+    out->Row1 = getRow(bones[6], 3);
     extend(out->Row2, bones[12], bones[11]);
-    out->Row3 = getPosition(bones[10]);
+    out->Row3 = getRow(bones[10], 3);
 }
 #endif
 

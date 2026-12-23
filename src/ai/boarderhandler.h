@@ -4,7 +4,7 @@
 #pragma interface
 
 #include "ai/ai.h"
-struct tRGB;
+#include "render/ps2graphicsman.h"
 
 class cAIUnknown3E0;
 class cUnknown1C8C38;
@@ -166,7 +166,13 @@ struct tBoarderRenderVector {
         Values[3] = w;
     }
     // A colour, alpha first.
-    inline tBoarderRenderVector(float alpha, const tRGB& colour);
+    tBoarderRenderVector(float alpha, const tRGB& colour)
+    {
+        Values[0] = alpha;
+        Values[1] = colour.R;
+        Values[2] = colour.G;
+        Values[3] = colour.B;
+    }
     tBoarderRenderVector& operator+=(const tBoarderRenderVector& v)
     {
         Values[0] += v.Values[0];

@@ -394,7 +394,6 @@ class cAIUnknown57B0 {
 public:
     cAIUnknown57B0();
     ~cAIUnknown57B0() {}
-    void setRider(cBoarder* rider) { Unknown60 = rider; } // descriptive name
     void func_00123F08(cBxReplayFrame* frame);
     void func_00123F30(cBxReplayFrame* frame);
 
@@ -522,13 +521,6 @@ void func_001507E8(void* object, t4vect* first, t4vect* second);
 class cAIUnknown46C0 {
 public:
     cAIUnknown46C0();
-    // Descriptive name: which way the rider faces. Retail has it in line in functions 0x103EB8, 0x1043F8, 0x10C198,
-    // 0x11A840 and 0x11CAE8, always through a pointer to this object.
-    void setDirection(int fakie, float angle)
-    {
-        Unknown020 = minradian(angle);
-        Unknown014 = fakie;
-    }
     void func_0015F7C8();
     void func_0015EE30();
     void func_0015F700();
@@ -598,6 +590,13 @@ public:
     virtual int func_00122FD0();
     virtual int func_00122FC8();
 };
+
+// Descriptive name: a row of a matrix by value. Retail has the copy in line in functions 0x11A098, 0x11D4E8 and 0x136C48.
+inline t4Vector getRow(const t4Matrix& matrix, int row)
+{
+    t4Vector v = matrix.Rows[row];
+    return v;
+}
 
 // A matrix of the rider at 0x5760, unnamed: his constructor runs one for each of its rows. Size 0x40.
 struct tAIUnknown5760 {

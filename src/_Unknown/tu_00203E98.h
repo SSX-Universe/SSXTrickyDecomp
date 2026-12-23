@@ -20,7 +20,7 @@ public:
     /* 0x0C */ int Size;
 };
 
-// What a rider keeps at 0x4838 (unnamed, 0x298 bytes up to the vector at 0x4AD0): the four-letter names of its
+// What a rider keeps at 0x4838 (unnamed, 0x268 bytes up to the matrix at 0x4AA0): the four-letter names of its
 // textures and the ids the graphics manager gave them.
 class cAIUnknown4838 {
 public:
