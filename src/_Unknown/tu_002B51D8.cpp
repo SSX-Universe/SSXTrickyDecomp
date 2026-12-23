@@ -565,3 +565,15 @@ INCLUDE_RODATA("_Unknown/tu_002B51D8", _vt$10cFE3DWList);
 INCLUDE_ASM("_Unknown/tu_002B51D8", __tf10cFE3DWList);
 
 INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6978);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B69B0);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6A00);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6A08);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6A30);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6A70);
+
+INCLUDE_ASM("_Unknown/tu_002B51D8", func_002B6AA0);

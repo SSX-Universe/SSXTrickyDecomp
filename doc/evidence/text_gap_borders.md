@@ -293,7 +293,7 @@ The start of a part that joins the unit after it has its own sign, given in the 
 | 2ADAC0-2ADCE8 | `_Unknown/tu_002AD250` (end) | class or vtable | `cFE3DWidget`'s functions (0x2ADC68 here) lie on both sides and nowhere else | - |
 | 2B4F20-2B51D8 | `fe/fe3dwidgets` (end) | class or vtable | `cFE3DWText`'s functions (0x2B50E0 here) lie on both sides and nowhere else | - |
 | 2B6880-2B69B0 | `_Unknown/tu_002B51D8` (end) | class or vtable | `cFE3DWList`'s functions (0x2B6928 here) lie on both sides and nowhere else | - |
-| 2B6A70-2B6AE0 | `_Unknown/tu_002B69B0` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
+| 2B6A70-2B6AE0 | `_Unknown/tu_002B51D8` (end) | end of file | only what GCC writes at the end of a file, after the unit's functions: inline copies, per-file copy of __builtin_delete | - |
 | 2B70C0-2B7118 | `_Unknown/tu_002B6AE0` (end) | inline copies | inline copy (the same code at 0x2B79A0) behind the type info of CCommDriver | - |
 | 2B79A0-2B79F8 | `_Unknown/tu_002B71D0` (end) | inline copies | inline copy (the same code at 0x2B70C0) behind the type info of CDeci2CopydataCommDriver | - |
 | 2B9F90-2B9FD8 | `gamesock/string_` (end) | class or vtable | `C8bitBuffer`'s functions (0x2B9F98 here) lie on both sides and nowhere else | - |
@@ -395,6 +395,7 @@ only what GCC writes at the end of a file.
 | 1CBB38-1CBBC8 | `object/keyframeanim` | the name strings of its type info (cAnimFrameState 0x391BA8, cReplayRecordHeader 0x391BC0) follow cAnimFrame's (0x391B90, used by 0x1CBAA0 of the unit) with only that class's base table between | type info 0x1CBB88 ends the file, after the copy of operator delete 0x1CBAF8 |
 | 250328-250420 | `main/loadmodules` | the name string of its type info (cLoadModule, 0x3A5A98) follows cFlakeSpinnerLoad's (0x3A5A70, used by 0x250298 of the unit) in one run; after it come only inline copies | the copies of operator delete 0x250388 and 0x2503C8 end the file |
 | 265E50-265ED0 | `fe/fe3dscene` | the name string of its type info (cGameModule, 0x3A97A0) stands in one run with cFE3DScene's (0x3A9580, used by 0x265DD8 of the unit), 24 strings without a repeat | the copy of operator delete 0x265E90 ends the file |
+| 2B69B0-2B6AE0 | `_Unknown/tu_002B51D8` | the name strings of its type info (cListFE3DOffsetOp 0x3B86B0, cListOperator 0x3B8760) stand in one run with cFE3DWList's (0x3B81C8, used by 0x2B6928 of the unit), 51 strings and their base tables without a repeat | the copy of operator delete 0x2B6AA0 ends the file |
 
 ## Small units kept
 

@@ -383,7 +383,6 @@ segments:
       - [0x1ae250, cpp, _Unknown/tu_002AD250]
       - [0x1aece8, cpp, fe/fe3dwidgets]  # descriptive
       - [0x1b61d8, cpp, _Unknown/tu_002B51D8]
-      - [0x1b79b0, cpp, _Unknown/tu_002B69B0]
       - [0x1b7ae0, cpp, _Unknown/tu_002B6AE0]
       - [0x1b8118, cpp, _Unknown/tu_002B7118]
       - [0x1b81d0, cpp, _Unknown/tu_002B71D0]
@@ -950,7 +949,6 @@ segments:
       - [0x2b6e00, .rodata, _Unknown/tu_002AD250]
       - [0x2b77d0, .rodata, fe/fe3dwidgets]
       - [0x2b8fd8, .rodata, _Unknown/tu_002B51D8]
-      - [0x2b96b0, .rodata, _Unknown/tu_002B69B0]
       - [0x2b99a0, rodata]
       - [0x2b9a28, .rodata, _Unknown/tu_002B6AE0]
       - [0x2b9a40, .rodata, _Unknown/tu_002B71D0]
