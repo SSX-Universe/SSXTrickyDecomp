@@ -466,8 +466,85 @@ void cFE3DWEntry::unknownSlot37(t4Vector* out)
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot39__11cFE3DWEntry);
+#ifdef SKIP_ASM
+// 95.8%, see doc/problematic_functions.md
+// Lays out the two widgets: each goes to the left, right or middle and the top, bottom or middle of its box.
+void cFE3DWEntry::unknownSlot39()
+{
+    t4Vector position = Unknown80;
+    t4Vector size;
+    t4Vector target;
+    Unknown110->unknownSlot39();
+    Unknown110->unknownSlot37(&size);
+    if ((Unknown11C >> 1) & 1) {
+        target.Vector.X = position.Vector.X;
+    } else if (Unknown11C & 1) {
+        target.Vector.X = position.Vector.X + Unknown120.Vector.X - size.Vector.X;
+    } else {
+        target.Vector.X = position.Vector.X + (Unknown120.Vector.X - size.Vector.X) * 0.5f;
+    }
+    if ((Unknown11C >> 2) & 1) {
+        target.Vector.Y = position.Vector.Y;
+    } else if ((Unknown11C >> 3) & 1) {
+        target.Vector.Y = position.Vector.Y + Unknown120.Vector.Y - size.Vector.Y;
+    } else {
+        target.Vector.Y = position.Vector.Y + (Unknown120.Vector.Y - size.Vector.Y) * 0.5f;
+    }
+    target.Vector.Z = position.Vector.Z;
+    {
+        t4Vector offset = target - Unknown110->Unknown80;
+        offset.Vector.W = 1.0f;
+        Unknown110->unknownSlot13(offset);
+    }
+    if (Unknown114) {
+        Unknown114->unknownSlot39();
+        if (Unknown120.Vector.X == 0 && ((Unknown11C >> 1) & 1) == 0) {
+            if ((Unknown11C & 3) == 0) {
+                position.Vector.X += size.Vector.X * 0.5f;
+            }
+        } else {
+            position.Vector.X += size.Vector.X;
+        }
+        position.Vector.X += Unknown118;
+        t4Vector other;
+        Unknown114->unknownSlot37(&other);
+        if ((Unknown130 >> 1) & 1) {
+            target.Vector.X = position.Vector.X;
+        } else if (Unknown130 & 1) {
+            target.Vector.X = position.Vector.X + Unknown140.Vector.X - other.Vector.X;
+        } else {
+            target.Vector.X = position.Vector.X + (Unknown140.Vector.X - other.Vector.X) * 0.5f;
+        }
+        if ((Unknown130 >> 2) & 1) {
+            target.Vector.Y = position.Vector.Y;
+        } else if ((Unknown130 >> 3) & 1) {
+            target.Vector.Y = position.Vector.Y + Unknown140.Vector.Y - other.Vector.Y;
+        } else {
+            target.Vector.Y = position.Vector.Y + (Unknown140.Vector.Y - other.Vector.Y) * 0.5f;
+        }
+        target.Vector.Z = position.Vector.Z;
+        {
+            t4Vector offset = target - Unknown114->Unknown80;
+            offset.Vector.W = 1.0f;
+            Unknown114->unknownSlot13(offset);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot13__11cFE3DWEntryRC8t4Vector);
+#ifdef SKIP_ASM
+void cFE3DWEntry::unknownSlot13(const t4Vector& value)
+{
+    t4Vector offset = value;
+    offset.Vector.W = 0;
+    Unknown80 += offset;
+    Unknown110->unknownSlot13(value);
+    if (Unknown114) {
+        Unknown114->unknownSlot13(value);
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__11cFE3DWEntry);
 #ifdef SKIP_ASM
@@ -553,6 +630,19 @@ void cFE3DWListBox::destroyListNode()
 #endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot11__13cFE3DWListBox);
+#ifdef SKIP_ASM
+// Moves the selected widget to the box's place and draws it.
+void cFE3DWListBox::unknownSlot11()
+{
+    if (Unknown14 && Unknown110) {
+        t4Vector offset = Unknown80 - Unknown110->Unknown80;
+        offset.Vector.W = 1.0f;
+        Unknown110->unknownSlot13(offset);
+        Unknown110->unknownSlot9(Unknown60);
+        Unknown110->unknownSlot11();
+    }
+}
+#endif
 
 INCLUDE_ASM("fe/fe3dwidgets", unknownSlot37__13cFE3DWListBoxP8t4Vector);
 #ifdef SKIP_ASM
