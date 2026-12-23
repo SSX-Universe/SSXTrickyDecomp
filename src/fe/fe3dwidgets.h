@@ -185,8 +185,8 @@ public:
     void func_002B3808(int value) { Unknown174 = value; }
     void func_002B3810(int value) { Unknown170 = value; }
     void func_002B3818(int value) { Unknown16C = value; }
-    void func_002B3820(float y) { unknownSlot38(t4Vector(Unknown100.Vector.X, y, 0.0f, 0.0f)); }
-    void func_002B3860(float x) { unknownSlot38(t4Vector(x, Unknown100.Vector.Y, 0.0f, 0.0f)); }
+    void func_002B3820(float y) { func_002AD7E8(Unknown100.Vector.X, y, 0.0f, 0.0f); }
+    void func_002B3860(float x) { func_002AD7E8(x, Unknown100.Vector.Y, 0.0f, 0.0f); }
     void func_002B38A0(int value) { Unknown168 = value; }
     void func_002B38A8(const tVec4F& value) { Unknown140 = value; }
     void func_002B38D0(const tVec4F& value) { Unknown130 = value; }
