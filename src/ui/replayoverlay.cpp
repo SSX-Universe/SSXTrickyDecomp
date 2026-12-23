@@ -931,7 +931,7 @@ void cReplayControlOverlay::func_001EDEF0()
         func_001A9F80(1, left, y, 409.6f, 9.0f);
         graphics->SetTexture(-1, 0);
         if (Unknown4A8) {
-            for (int i = 1; i < Unknown378.Unknown74->Unknown000; i++) {
+            for (int i = 1; i < Unknown378.Unknown74->Count; i++) {
                 int tick = Unknown378.Unknown74->func_001953A0(i);
                 if (D_00337C58->Unknown730->Unknown40->isPlaybackInput() && tick == D_00337C58->Unknown730->Unknown40->Unknown34) {
                     D_00337FE8.func_0014EEE8(cyan);
