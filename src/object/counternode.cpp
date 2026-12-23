@@ -2,6 +2,7 @@
 #include "object/counternode.h"
 #ifdef SKIP_ASM
 #include "object/scriptnode.h"
+#include "realmem.h"
 
 float func_0025BF48(cObjUnknown346488* table, void* input, void* output, tInstanceRecord* inst);
 #endif
@@ -97,9 +98,26 @@ float cControllerNode::func_0013AAD0(void* input, void* output)
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013AAF8);
+INCLUDE_ASM("object/counternode", func_0013AAF8__15cControllerNodeP12tScriptRiderPC11tScriptPoseT2);
+#ifdef SKIP_ASM
+void cControllerNode::func_0013AAF8(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+{
+    int script = func_0025FE78(&D_00346488, Instance, 1);
+    if (script != -1) {
+        new ("Script", 0x40000000) cScriptNode(3, script, Instance, rider, start, end);
+    }
+}
+#endif
 
-INCLUDE_ASM("object/counternode", func_0013ABF0);
+INCLUDE_ASM("object/counternode", func_0013ABF0__15cControllerNode);
+#ifdef SKIP_ASM
+void cControllerNode::func_0013ABF0()
+{
+    tInstanceRecord* inst = Instance;
+    delete this;
+    new ("DeadNode", 0x40000000) cDeadNode(inst, 0);
+}
+#endif
 
 INCLUDE_ASM("object/counternode", func_0013AC88);
 
@@ -167,7 +185,16 @@ void cRestoreNode::writeToReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013B0B8);
+INCLUDE_ASM("object/counternode", __12cCounterNodeiP15tInstanceRecordP16tMakeCounterData);
+#ifdef SKIP_ASM
+cCounterNode::cCounterNode(const int bucket, tInstanceRecord* inst, tMakeCounterData* data)
+    : cControllerNode(bucket, 6, inst)
+{
+    Count = static_cast<short>(data->StartCount);
+    Counted = 0;
+    StateUnknown0C = static_cast<int>(data->Timeout * 60.0f);
+}
+#endif
 
 INCLUDE_ASM("object/counternode", __12cCounterNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
@@ -177,7 +204,21 @@ cCounterNode::cCounterNode(const int bucket, cBxReplayFrame* data) : cController
 }
 #endif
 
-INCLUDE_ASM("object/counternode", func_0013B178);
+INCLUDE_ASM("object/counternode", update__12cCounterNode);
+#ifdef SKIP_ASM
+void cCounterNode::update()
+{
+    if (Count <= 0) {
+        int script = func_0025FE78(&D_00346488, Instance, 4);
+        if (script >= 0) {
+            func_0013D538(script, Instance);
+        }
+        expire(false);
+    } else if (StateUnknown0C > 0 && --StateUnknown0C == 0) {
+        expire(true);
+    }
+}
+#endif
 
 INCLUDE_ASM("object/counternode", loseFocus__12cCounterNode);
 #ifdef SKIP_ASM

@@ -400,6 +400,7 @@ struct tMakeTexFlipData {
 class cTexFlipNode : public cControllerNode, public cTexFlipNodeState {
 public:
     virtual ~cTexFlipNode();
+    virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data);
     cTexFlipNode(const int bucket, cBxReplayFrame* data);
     void func_001433B8();
@@ -607,6 +608,7 @@ public:
     cUVScrollNode(const int bucket, const int type, tInstanceRecord* inst, tMakeUVScrollData* data);
     cUVScrollNode(const int bucket, cBxReplayFrame* data);
     virtual ~cUVScrollNode();
+    virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     void func_001421A8();
     void func_00142220();
     void signal(int signal, float arg);

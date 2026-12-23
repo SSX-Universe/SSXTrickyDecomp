@@ -662,7 +662,16 @@ void cUVScrollNode::func_00142220()
 
 INCLUDE_ASM("object/railmannode", func_001422E0);
 
-INCLUDE_ASM("object/railmannode", func_00142690);
+INCLUDE_ASM("object/railmannode", func_0013B798__13cUVScrollNodeP12tScriptRiderPC11tScriptPoseT2);
+#ifdef SKIP_ASM
+void cUVScrollNode::func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+{
+    if (StateUnknown20 <= 0) {
+        func_0013AAF8(rider, start, end);
+        StateUnknown20 = 30;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_001426D0);
 
@@ -804,7 +813,16 @@ cTexFlipNode::cTexFlipNode(const int bucket, cBxReplayFrame* data) : cController
 
 INCLUDE_ASM("object/railmannode", func_001430B8);
 
-INCLUDE_ASM("object/railmannode", func_00143378);
+INCLUDE_ASM("object/railmannode", func_0013B798__12cTexFlipNodeP12tScriptRiderPC11tScriptPoseT2);
+#ifdef SKIP_ASM
+void cTexFlipNode::func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end)
+{
+    if (StateUnknown24 <= 0) {
+        func_0013AAF8(rider, start, end);
+        StateUnknown24 = 30;
+    }
+}
+#endif
 
 INCLUDE_ASM("object/railmannode", func_001433B8__12cTexFlipNode);
 #ifdef SKIP_ASM

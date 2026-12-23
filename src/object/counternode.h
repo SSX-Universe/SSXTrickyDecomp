@@ -7,6 +7,8 @@
 #include "object/materialrecord.h"
 
 class cControllerNode;
+struct tScriptRider;
+struct tScriptPose;
 struct tMeshData {
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ int Unknown20; // summed over a model's meshes by cUVScrollNode
@@ -55,7 +57,7 @@ public:
     virtual void func_0013B7B8();
     virtual void func_0013B7B0();
     virtual void func_0013B7A0();
-    virtual void func_0013B798();
+    virtual void func_0013B798(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
     virtual void func_0013B770();
     virtual void func_0013B768();
     virtual void func_0013B760();
@@ -65,6 +67,8 @@ public:
     virtual void func_0013B758();
     virtual void func_0013B750();
     virtual void func_0013B748();
+    void func_0013AAF8(tScriptRider* rider, const tScriptPose* start, const tScriptPose* end);
+    void func_0013ABF0();
     void setActiveNode(tInstanceRecord* inst);
     void clearActiveNode(tInstanceRecord* inst);
     bool runExpireScript();
@@ -95,7 +99,13 @@ public:
     /* 0x04 */ int StateMarker; // 0xDEADBEFE when written
     /* 0x08 */ short Count;
     /* 0x0A */ short Counted; // a bit for each signal argument 1-10 that was counted
-    /* 0x0C */ int StateUnknown0C;
+    /* 0x0C */ int StateUnknown0C; // remaining timeout in ticks
+};
+
+struct tMakeCounterData {
+    /* 0x00 */ char Unknown00[0xC];
+    /* 0x0C */ int StartCount;
+    /* 0x10 */ float Timeout;
 };
 
 // An object that counts the signals it receives. RTTI lists cCounterNodeState before cControllerNode, but the
@@ -103,6 +113,8 @@ public:
 class cCounterNode : public cControllerNode, public cCounterNodeState {
 public:
     virtual ~cCounterNode();
+    cCounterNode(const int bucket, tInstanceRecord* inst, tMakeCounterData* data);
+    virtual void update();
     cCounterNode(const int bucket, cBxReplayFrame* data);
     void writeToReplayFrame(cBxReplayFrame* data);
     void signal(int signal, float arg);
