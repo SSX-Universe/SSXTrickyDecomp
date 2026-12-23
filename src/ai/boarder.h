@@ -128,7 +128,7 @@ public:
     void func_0012BEE0();
     void func_0011A7B0();
     void func_0011A7D0(int flag);
-    void setControlState(int arg);
+    void setControlState(eControlState state);
     // Descriptive name: gives the rider his number and his roster entry.
     void setEntry(int count, tAIUnknownEntry* entry);
     int func_00122D38();
@@ -138,7 +138,7 @@ public:
     int func_00122D58();
     int getViewIndex();
     void setViewIndex(int value);
-    int getControlState();
+    eControlState getControlState();
     int getMotionState();
     int func_00122E40();
     int func_00122E48();

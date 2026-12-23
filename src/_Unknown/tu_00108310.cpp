@@ -11,7 +11,7 @@ void cAirMotion::gainFocus(int previous)
     rider->Unknown1E4 = 0x1A;
     rider->Unknown1E8 = 0;
     rider->Unknown1EC = 0;
-    D_00343050->func_002174F8(rider, rider->Unknown428 == 0xD);
+    D_00343050->func_002174F8(rider, rider->Unknown428 == CS_NaturalAir);
 }
 #endif
 

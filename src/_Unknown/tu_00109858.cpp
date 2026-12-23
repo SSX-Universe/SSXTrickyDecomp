@@ -196,8 +196,8 @@ void cGroundMotion::resolve()
     snowForce -= leanForce;
     t4Vector leanDirection = scaled(GroundNormal, cosine) + scaled(DigDir, sine);
     if (Brake.X == 0.0f && slipSpeed < -111.11111f &&
-        (Unknown428 == 3 || Unknown428 == 5 || Unknown428 == 0xC)) {
-        setControlState(4);
+        (Unknown428 == CS_Cruise || Unknown428 == CS_FakieCruise || Unknown428 == CS_LandNormal)) {
+        setControlState(CS_ChangeFakie);
     }
     t4Vector accel = scaled(GroundNormal, snowForce) + scaled(leanDirection, leanForce) +
                      scaled(SlipDir, slipForce + boostForce) + scaled(DigDir, digForce) +
@@ -232,13 +232,13 @@ void cGroundMotion::resolve()
         high = 10.0f * Unknown208.X;
     }
     float knee = bracket(low, Unknown1C0, high);
-    if (Unknown428 == 0xB || Unknown428 == 0xC) {
+    if (Unknown428 == CS_LandHard || Unknown428 == CS_LandNormal) {
         knee = 0.0f;
     }
     Unknown1C0 = rateslide(Unknown1C0, knee, 1.6666666f);
 
     // Turning: the lean kicks the board round, more slowly the further it faces downhill.
-    if (Unknown428 != 0xE || Lean.X != 0.0f) {
+    if (Unknown428 != CS_Prewind || Lean.X != 0.0f) {
         float speed = ~Velocity;
         t4Vector up = Velocity % SlipDir / speed;
         float side = bracket(-0.99999f, up * GroundNormal, 0.99999f);

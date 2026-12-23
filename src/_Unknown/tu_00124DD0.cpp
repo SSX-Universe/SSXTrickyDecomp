@@ -13,10 +13,10 @@ INCLUDE_ASM("_Unknown/tu_00124DD0", doBump__8cBoarderRC8t4Vectori);
 // (SSX 3's cRider::doBump).
 void cBoarder::doBump(const t4Vector& normal, int arg)
 {
-    if (Unknown428 != 2 && !arg) {
+    if (Unknown428 != CS_Bump && !arg) {
         flagEventBoostPowerUp(-0.02001444f);
     }
-    if (Unknown428 != 3 && Unknown428 != 14) {
+    if (Unknown428 != CS_Cruise && Unknown428 != CS_Prewind) {
         return;
     }
 
@@ -50,7 +50,7 @@ void cBoarder::doBump(const t4Vector& normal, int arg)
         }
     }
     func_00235398(D_00343050, this, spun);
-    setControlState(2);
+    setControlState(CS_Bump);
 }
 #endif
 

@@ -204,7 +204,7 @@ void cBoarder::playBadReaction()
                 Unknown46C0.play(0x215, 0, 5);
                 Unknown46C0.clearGraftingMask();
             }
-            if (Unknown428 != 6) {
+            if (Unknown428 != CS_FinishLine) {
                 func_00235468(D_00343050, this);
             }
             Unknown30 = -1;

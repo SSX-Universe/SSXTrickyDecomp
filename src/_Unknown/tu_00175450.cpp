@@ -821,7 +821,7 @@ void cBxCamera::update()
     }
 
     int mode = Mode;
-    if (mode != 1 && !D_00337774 && Unknown4E8[0].Boarder && Unknown4E8[0].Boarder->Unknown428 != 18) {
+    if (mode != 1 && !D_00337774 && Unknown4E8[0].Boarder && Unknown4E8[0].Boarder->Unknown428 != CS_GetupFromSit) {
         if (!UnknownEB4 && (Unknown4E8[0].Boarder->getUnknown424() == 5 ||
                             Unknown4E8[0].Boarder->getUnknown424() == 6)) {
             Unknown020 += 0.029166667f;

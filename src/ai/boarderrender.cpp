@@ -1132,7 +1132,7 @@ void cBoarderRender::updateStreamers()
             Unknown020.remove();
         }
     }
-    if (Unknown428 == 16) {
+    if (Unknown428 == CS_Spin) {
         getBoardPoints(Unknown200.next());
         Unknown200.add();
     } else {
