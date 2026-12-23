@@ -155,13 +155,13 @@ void cBankMonitorInstance::SetBank(int Bank, int Patch)
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", SetStream__20cBankMonitorInstanceiPCci);
+INCLUDE_ASM("sound/bankmonitor", SetStream__20cBankMonitorInstanceP15cStreamInstancePCci);
 #ifdef SKIP_ASM
-void cBankMonitorInstance::SetStream(int bank, const char* name, int unknown)
+void cBankMonitorInstance::SetStream(cStreamInstance* stream, const char* name, int offset)
 {
-    mRestartBank = bank;
+    mStream = stream;
     libc__strcpy_newlib_(mRestartName, name);
-    Unknown50 = unknown;
+    mRestartOffset = offset;
 }
 #endif
 

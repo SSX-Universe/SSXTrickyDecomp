@@ -44,7 +44,6 @@ int func_0020D9F0(int); // unnamed
 tAudioUnknown50* func_0021A7C8(tAudioUnknown50* program, FileParser* file, const char* surface, const char* sound); // unnamed
 int bxStringHash(char* name);
 cListNode* func_0026FE50(cList* list, unsigned int hash); // unnamed: finds a node by its name's hash
-int func_0022A2B8(cStreamSys* streams, int stream); // unnamed: the stream's instance
 int func_0021A6A8(cBoarder* rider); // unnamed: defined below
 int func_0020D928(int, int); // unnamed
 void func_002334B0(cBXAudio* audio); // unnamed
@@ -214,7 +213,7 @@ int cBXAudio::PlayPositional(int stream, const char* name, int offset, t4vect* p
     }
     cBankMonitorInstance* instance = BANKMONITOR_Create(handle, 127, MONITOR_STREAM);
     if (instance) {
-        instance->SetStream(func_0022A2B8(this, stream), name, offset);
+        instance->SetStream(STREAM_GetInstance(stream), name, offset);
     }
     OPTS_Close();
     return handle;
@@ -333,13 +332,13 @@ void cBXAudio::func_0020EE58(int a, float b)
     switch (Unknown6E34) {
     case 2:
         func_0021D610(0, D_0034306C);
-        if (func_00229F60(2) < 4) {
+        if (STREAM_Requests(2) < 4) {
             SetAudioUpdateState(3);
         }
         break;
     case 3:
     case 4:
-        if (func_00229F60(2) < 2) {
+        if (STREAM_Requests(2) < 2) {
             int track = (SndRand() & 0x7FFF) * 8 / 0x7FFF + 8;
             if (D_0032DE88 == 7 || D_0032DE88 == 3 || D_0032DE88 == 8 || D_0032DE88 == 0xB) {
                 track = Unknown6E44++;
@@ -439,7 +438,7 @@ void cBXAudio::func_0020F430()
     func_00225380(0);
     func_00225240();
     Unknown6E68 = 10;
-    func_00229D98();
+    STREAM_Update();
 }
 #endif
 
@@ -455,7 +454,7 @@ INCLUDE_ASM("sound/bxaudio", func_0020F510__8cBXAudio);
 #ifdef SKIP_ASM
 int cBXAudio::func_0020F510()
 {
-    return func_00229F60(0) == 0;
+    return STREAM_Requests(0) == 0;
 }
 #endif
 
@@ -967,7 +966,7 @@ void cBXAudio::func_002116D8()
         Unknown6E6C[i] = 0;
     }
     Unknown7DDC = 0;
-    func_00229D98();
+    STREAM_Update();
 }
 #endif
 
@@ -1044,9 +1043,9 @@ void cBXAudio::func_00211B58()
     D_00343050->STREAM_Purge(2);
     D_00343050->func_00228D10(0);
     D_00343050->func_00228D10(1);
-    D_00343050->func_0022A228(2, 0x7F);
-    D_00343050->func_0022A228(0, 0x7F);
-    D_00343050->func_0022A228(3, 0x7F);
+    D_00343050->STREAM_SetBaseVolume(2, 0x7F);
+    D_00343050->STREAM_SetBaseVolume(0, 0x7F);
+    D_00343050->STREAM_SetBaseVolume(3, 0x7F);
     func_0021C4D0();
     func_0021D5C8();
     gWorldTriggerManager->ResetStates();
@@ -3589,7 +3588,7 @@ INCLUDE_ASM("sound/bxaudio", func_0021D028__8cBXAudio);
 int cBXAudio::func_0021D028()
 {
     int result = 0;
-    if (func_00229F60(2) == 0) {
+    if (STREAM_Requests(2) == 0) {
         result = STREAM_Playing(2) == 0;
     }
     return result;

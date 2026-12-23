@@ -196,13 +196,13 @@ INCLUDE_ASM("sound/speechsys", func_002282E0__15cSpeechInstance);
 #ifdef SKIP_ASM
 int cSpeechInstance::func_002282E0()
 {
-    int state = D_00343700->func_00229F60(mStream);
+    int state = D_00343700->STREAM_Requests(mStream);
     if (state == 0) {
         return 1;
     }
     if (state == 1) {
         if (D_00343700->STREAM_Playing(mStream)) {
-            bool soon = static_cast<int>(D_00343700->func_00229FC8(mStream)) < 500;
+            bool soon = static_cast<int>(D_00343700->STREAM_TimeRemaining(mStream)) < 500;
             int result = 0;
             if (soon) {
                 result = state;
@@ -245,11 +245,11 @@ int cSpeechInstance::func_00228400(tSpeechSample* sample)
             char name[0x100];
             sprintf(name, "%s.dat", mBanks[i]->mName);
             int handle = -1;
-            int length = static_cast<int>(D_00343700->func_0022A008(Unknown004));
-            int otherTime = static_cast<int>(D_00343700->func_00229FC8(Unknown004));
-            int time = static_cast<int>(D_00343700->func_00229FC8(mStream));
+            int length = static_cast<int>(D_00343700->STREAM_RequestLength(Unknown004));
+            int otherTime = static_cast<int>(D_00343700->STREAM_TimeRemaining(Unknown004));
+            int time = static_cast<int>(D_00343700->STREAM_TimeRemaining(mStream));
             int difference = abs(time - otherTime);
-            if (D_00343700->func_00229F60(mStream) && Unknown348 && Unknown004 != -1) {
+            if (D_00343700->STREAM_Requests(mStream) && Unknown348 && Unknown004 != -1) {
                 if (D_00343700->STREAM_Playing(mStream)) {
                     if (otherTime > 300) {
                         if (difference >= 40) {
@@ -259,7 +259,7 @@ int cSpeechInstance::func_00228400(tSpeechSample* sample)
                                                                 mRadius);
                             if (handle >= 0) {
                                 D_00343700->MONITOR_Create(otherTime,
-                                                           static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0,
+                                                           static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback), 0,
                                                            handle, 0, 0, 0);
                             }
                             return handle;
@@ -273,7 +273,7 @@ int cSpeechInstance::func_00228400(tSpeechSample* sample)
                                                             mRadius);
                         if (handle >= 0) {
                             D_00343700->MONITOR_Create(otherTime,
-                                                       static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0,
+                                                       static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback), 0,
                                                        handle, 0, 0, 0);
                         }
                         return handle;
@@ -290,7 +290,7 @@ int cSpeechInstance::func_00228400(tSpeechSample* sample)
                 handle = D_00343700->PlayPositional(mStream, name, sample->mOffset, mPosition, -1, mPtr, mRadius);
                 if (handle >= 0) {
                     D_00343700->MONITOR_Create(otherTime,
-                                               static_cast<tMonitorCallback>(&cStreamSys::func_0022A2D0), 0,
+                                               static_cast<tMonitorCallback>(&cStreamSys::STREAM_ReleaseHoldCallback), 0,
                                                handle, 0, 0, 0);
                 }
                 return handle;

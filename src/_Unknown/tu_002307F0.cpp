@@ -294,7 +294,7 @@ int func_00230FF8(cBXAudio* audio)
         return 1;
     }
     int count = 0;
-    while ((!Empty(audio->Unknown7DBC) && func_0022A0C8(audio, audio->Unknown7DBC->Array[audio->Unknown7DBC->Tail])) ||
+    while ((!Empty(audio->Unknown7DBC) && audio->STREAM_IsRequestedDequeued(audio->Unknown7DBC->Array[audio->Unknown7DBC->Tail])) ||
            Peek(audio->Unknown7DBC) < 0) {
         Pop(audio->Unknown7DBC);
         count++;
@@ -342,7 +342,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_002312B0__FP8cBXAudio);
 #ifdef SKIP_ASM
 int func_002312B0(cBXAudio* audio)
 {
-    int handle = func_0022A278(audio, func_00228E10(audio, 0));
+    int handle = audio->STREAM_GetCurrActiveSampleHandle(func_00228E10(audio, 0));
     if (handle < 0) {
         return 0;
     }
@@ -358,7 +358,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00231318__8cBXAudio);
 #ifdef SKIP_ASM
 void cBXAudio::func_00231318()
 {
-    int handle = func_0022A278(this, func_00228E10(this, 0));
+    int handle = STREAM_GetCurrActiveSampleHandle(func_00228E10(this, 0));
     if (handle >= 0) {
         cBankMonitorInstance* instance = BANKMONITOR_GetHandle(handle, static_cast<eMonitorType>(3));
         if (instance && reinterpret_cast<int>(instance->mPtr) == 1) {
@@ -2729,7 +2729,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00234BB8__FP8cBXAudioi);
 // Stops the riders' channel if `speaker` is the one speaking; whether the channel is free.
 int func_00234BB8(cBXAudio* audio, int speaker)
 {
-    int handle = func_0022A278(audio, func_00228E10(audio, 1));
+    int handle = audio->STREAM_GetCurrActiveSampleHandle(func_00228E10(audio, 1));
     if (handle < 0) {
         return 1;
     }

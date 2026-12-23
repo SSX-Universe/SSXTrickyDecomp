@@ -37,7 +37,7 @@ public:
     void InvalidateDoppler() { mLastDist = -1.0f; }
     void Pause();
     void Resume();
-    void SetStream(int bank, const char* name, int unknown);
+    void SetStream(cStreamInstance* stream, const char* name, int offset);
     void SetMIDI(char* data, int bank);
     void PitchUpdate(int Pitch);
     void Fade(float Duration, int Level, bool ResetMonitor);
@@ -91,7 +91,7 @@ public:
         /* 0x10 */ int mRestartPatch;
         /* 0x10 */ char mRestartName[0x40]; // a stream's file name, by SetStream
     };
-    /* 0x50 */ int Unknown50;
+    /* 0x50 */ int mRestartOffset; // descriptive name; the offset the stream was queued with, by SetStream
     /* 0x54 */ int mFading;
     /* 0x58 */ bool mCloseStateLocked;
     /* 0x5C */ float mLastDist;
