@@ -563,7 +563,7 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `util/menu` | `setValue__14cFloatMenuItemPf` | 0x8 |
 | `visualfx/snowfall` | `_$_12cSnowFallMan` | 0x8 |
 
-## 3. Partial functions at 95% or more (206)
+## 3. Partial functions at 95% or more (203)
 
 Read the function's row in `doc/problematic_functions.md` first: it says what was already tried.
 
@@ -610,6 +610,7 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `ai/ai` | `cAI::func_001108F0` | 99.5% |
 | `ui/overlayman` | `cRaceResultsOverlay::func_001B2158(tResultsRider *, int, float, float, float, float)` | 99.5% |
 | `sound/bxaudio` | `cBXAudio::WorldSound(tInstanceRecord *, int)` | 99.4% |
+| `lib/spch/spchevnt` | `SPCH_Choose` | 99.4% |
 | `_Unknown/tu_002E1D80` | `func_002E1FF0` | 99.3% |
 | `sound/bxaudio` | `func_0021AE90(tAudioUnknown50 *, cBoarder *, int *, int *)` | 99.3% |
 | `object/scriptnode` | `cScriptNode::func_0013BE78` | 99.3% |
@@ -712,7 +713,6 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_002BECA0` | `PATH_destroy(int)` | 97.2% |
 | `_Unknown/tu_002BECA0` | `PATH_event(int, short, int)` | 97.2% |
 | `fe/fe3dstatemcoverlay` | `cFEStateMCOverlay::func_00291E00(unsigned short const *, int, int)` | 97.2% |
-| `lib/spch/spchpick` | `iSPCH_SampleExists` | 97.2% |
 | `snd/cmn/srender` | `SNDI_validrendermode(int*, SNDIPATCHHEADER*)` | 97.2% |
 | `main/gamedata` | `tAIUnknownTable::func_00164398(int, int)` | 97.1% |
 | `main/loadscreens` | `cStartScreen::func_001842A8(int)` | 97.1% |
@@ -723,8 +723,8 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `ui/mockupeditor` | `cUnknown1D42F0::func_001D4DE8(int)` | 97.1% |
 | `_Unknown/tu_00157DA0` | `cBoarderSequence::func_00159D88(int)` | 97.0% |
 | `fe/fe3dstates_title` | `cFE3DStateVenueSel::func_0029BAA0` | 97.0% |
-| `lib/spch/spchrule` | `iSPCH_RuleSet` | 97.0% |
 | `fe/fe3dstates_title` | `cFE3DStateEventSel::func_002764A0` | 97.0% |
+| `lib/spch/spchrule` | `iSPCH_GetRuleSettings` | 96.9% |
 | `render/ps2graphicsman` | `cPS2GraphicsMan::func_001DFF88(int, int, cAIUnknown79C const *, tARGB const &)` | 96.9% |
 | `snd/cmn/sst` | `SNDSTRMI_queue` | 96.9% |
 | `ui/overlayman` | `cRaceResultsOverlay::func_001B0998(tResultsRider *)` | 96.9% |
@@ -747,11 +747,9 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `realcore/file/cmn/loadpack` | `FILE_loadpackz` | 96.2% |
 | `util/menu` | `cStringMenuItem::input` | 96.2% |
 | `realcore/std/cmn/locale` | `func_002C5160(cUnknownTextTable*, int)` | 96.1% |
-| `lib/spch/spchpick` | `iSPCH_SaveChosenSentence` | 96.1% |
 | `_Unknown/tu_0025EDF0` | `func_00260278(cObjUnknown346488*, const cAIUnknownView*, int)` | 96.0% |
 | `realcore/system/ps2/inittmr` | `REAL__inittimer` | 96.0% |
 | `ai/boarder` | `cBoarderHandler type_info function` | 95.9% |
-| `lib/spch/spchrule` | `iSPCH_GetRuleSettings` | 95.9% |
 | `ui/overlayman` | `cNextRaceOverlay::func_001C0058` | 95.8% |
 | `_Unknown/tu_00168720` | `cAIUnknown32ECF0::func_00168B88(tAIUnknownRoster *)` | 95.8% |
 | `fe/fe3dstatemcoverlay` | `cFEStateMCOverlay::func_00292E70` | 95.8% |
@@ -770,7 +768,6 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `ai/ai` | `cAI::func_00110AB8` | 95.2% |
 | `ai/boarder` | `cBoarder::func_0011E6F8(int)` | 95.2% |
 | `fe/fe3dstatemcoverlay` | `cFEStateMCOverlay::callbackReadUpdate(int)` | 95.2% |
-| `lib/spch/spchpick` | `iSPCH_SentenceLength` | 95.2% |
 | `ui/overlayman` | `cBackdropOverlay::func_001A9F80(int, float, float, float, float)` | 95.2% |
 | `ai/boarderrender` | `cAIUnknown3E8::func_00134830` | 95.2% |
 | `main/gamedata` | `tAIUnknownTable::func_001635B8(int, int, int)` | 95.1% |
