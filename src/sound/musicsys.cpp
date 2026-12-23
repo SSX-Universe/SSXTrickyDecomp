@@ -33,7 +33,6 @@ extern void (*D_00343144)(); // called at shutdown
 extern float D_00343058; // the music volume scale
 extern cMusicSys* D_00343150;
 
-
 int func_002FD260(const char* text); // strlen
 
 INCLUDE_ASM("sound/musicsys", func_00222FE8__FiPCc);
@@ -133,7 +132,7 @@ int func_002231D8(const char* name, SNDPLAYOPTS* opts, int requests, int priorit
         D_00343158[index].Handle = func_002D2888(&D_00343158[index].Opts, requests, priority, buffer, size);
     } else {
         D_00343158[index].IsBank = 1;
-        D_00343158[index].Handle = func_00222FE8(index, reinterpret_cast<int>(name));
+        D_00343158[index].Handle = func_00222FE8(index, name);
     }
     return D_00343158[index].Handle > -1 ? index : D_00343158[index].Handle;
 }
@@ -311,7 +310,7 @@ int func_00223780(int index, int* currentTime, int* timeToEnd)
         unsigned short format[8]; // the sample rate first
         char info[0x70];
         unsigned int samples;
-        result = func_002D1570(slot->Handle, D_00343158[index].Unknown0C, format, info, &samples);
+        result = SNDBANK_patchinfo(slot->Handle, D_00343158[index].Unknown0C, format, info, &samples);
         if (result < 0) {
             return result;
         }
@@ -499,7 +498,7 @@ cMusicStream::cMusicStream(const char* path, const char* name, cMonitor* monitor
     }
     char file[0x100];
     sprintf(file, "%s%s", path, mPathData);
-    func_002C82F0(file, mPathFile, sizeof(mPathFile));
+    FILE_loadat(file, mPathFile, sizeof(mPathFile));
     func_002C0B08(mPathFile);
     sprintf(file, "%s%s", path, mMusData);
     monitor->OPTS_ScaleVol(mPathLevel / 100.0f);

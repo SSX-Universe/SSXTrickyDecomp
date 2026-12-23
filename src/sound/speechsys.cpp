@@ -4,6 +4,7 @@
 #include "spch.h"
 #include "spch_internal.h"
 #include "filesys.h"
+#include "filesys_internal.h"
 #include "stdio.h"
 #include "string.h"
 #include "sound/controller.h"
@@ -110,7 +111,7 @@ void cSpeechInstance::LoadConfig(int index, int section)
             if (stricmp_("BASEPATH", key) == 0) {
                 file.AssignString("BASEPATH", mBasePath);
                 sprintf(path, "%sheaders.big", mBasePath);
-                mSlotData[mNumSlots] = func_002C8068(path, 0);
+                mSlotData[mNumSlots] = FILE_loadz(path, 0);
                 if (mSlotData[mNumSlots]) {
                     directory[0] = 0;
                     sprintf(path, "%seventdat\\events.evt", mBasePath);
@@ -125,7 +126,7 @@ void cSpeechInstance::LoadConfig(int index, int section)
                             break;
                         }
                     }
-                    void* events = func_002CC0D8(mSlotData[mNumSlots], entry);
+                    void* events = BIG_locatez(mSlotData[mNumSlots], entry);
                     mSlots[mNumSlots].mLoaded = 0;
                     mSlots[mNumSlots].mData = events;
                     if (!events) {
@@ -134,10 +135,10 @@ void cSpeechInstance::LoadConfig(int index, int section)
                         break;
                     }
                     func_002BAD70(static_cast<VoxDat*>(events), index);
-                    int count = func_002CC1B0(mSlotData[mNumSlots]);
+                    int count = BIG_count(mSlotData[mNumSlots]);
                     for (int entryIndex = 0; entryIndex < count; entryIndex++) {
                         int offset;
-                        char* name = func_002CBDC0(mSlotData[mNumSlots], 0, entryIndex, &offset, 0);
+                        char* name = BIG_locateentryz(mSlotData[mNumSlots], 0, entryIndex, &offset, 0);
                         char* data = static_cast<char*>(mSlotData[mNumSlots]) + offset;
                         if (data != mSlots[mNumSlots].mData) {
                             sprintf(bankPath, "%s%s", directory, name);
@@ -148,7 +149,7 @@ void cSpeechInstance::LoadConfig(int index, int section)
                     mNumSlots++;
                 } else {
                     sprintf(path, "%seventdat\\events.evt", mBasePath);
-                    void* events = func_002C8068(path, 0);
+                    void* events = FILE_loadz(path, 0);
                     mSlots[mNumSlots].mData = events;
                     if (!events) {
                         break;

@@ -30,7 +30,7 @@ int cBankMonitor::FindFreeInstance(int SkipCount)
 }
 #endif
 
-INCLUDE_ASM("sound/bankmonitor", func_0020BD68);
+INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Create__12cBankMonitorii12eMonitorType);
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Pause__12cBankMonitor);
 #ifdef SKIP_ASM

@@ -6,7 +6,6 @@
 #include "sound/fileparser.h"
 #include "sound/controller.h"
 
-void func_0020AD38(cBankMonitorInstance* instance, int pitch); // SSX 3's PitchUpdate, not renamed yet
 
 INCLUDE_ASM("sound/crowdsys", func_0021EFB0__14tCrowdInstance);
 #ifdef SKIP_ASM
@@ -156,7 +155,7 @@ void tCrowdInstance::func_0021EFB0()
         } else {
             int cheerVolume = best;
             if (mState == 2) {
-                func_0020AD38(voice, pitch);
+                voice->PitchUpdate(pitch);
                 cheerVolume = best * volume >> 12;
             }
             voice->UpdateVol(cheerVolume);

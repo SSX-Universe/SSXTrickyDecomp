@@ -31,10 +31,6 @@ int func_0020D9F0(int); // unnamed
 tAudioUnknown50* func_0021A7C8(tAudioUnknown50* program, FileParser* file, const char* surface, const char* sound); // unnamed
 int bxStringHash(char* name);
 cListNode* func_0026FE50(cList* list, unsigned int hash); // unnamed: finds a node by its name's hash
-int func_0017F1F0(cAIUnknown730* game, int index); // unnamed
-int func_00193CE0(cReplay* replay, cBoarder* rider); // unnamed
-cBankMonitorInstance* func_0020BD68(cBankMonitor* monitor, int handle, int volume, int type); // unnamed
-void func_0020ABB8(cBankMonitorInstance* instance, int stream, const char* name, int offset); // unnamed
 int func_0022A2B8(cStreamSys* streams, int stream); // unnamed: the stream's instance
 int func_0021A6A8(cBoarder* rider); // VU0, not decompiled
 int func_0020D928(int, int); // unnamed
@@ -132,9 +128,9 @@ int cBXAudio::PlayPositional(int stream, const char* name, int offset, t4vect* p
         OPTS_Position(position);
         OPTS_Viewport(GetClosestCamera(position));
     }
-    cBankMonitorInstance* instance = func_0020BD68(this, handle, 127, MONITOR_STREAM);
+    cBankMonitorInstance* instance = BANKMONITOR_Create(handle, 127, MONITOR_STREAM);
     if (instance) {
-        func_0020ABB8(instance, func_0022A2B8(this, stream), name, offset);
+        instance->SetStream(func_0022A2B8(this, stream), name, offset);
     }
     OPTS_Close();
     return handle;
@@ -184,10 +180,10 @@ cBoarder* cBXAudio::GetFocusRider(int viewport)
         for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
             if (replay) {
                 cAIUnknown730* game = D_00337C58->Unknown730;
-                if (func_00193CE0(game->Unknown40, game->func_001814A8(i))) {
+                if (game->Unknown40->func_00193CE0(game->func_001814A8(i))) {
                     return D_00337C58->Unknown730->func_001814A8(i);
                 }
-            } else if (func_0017F1F0(D_00337C58->Unknown730, i)) {
+            } else if (D_00337C58->Unknown730->func_0017F1F0(i)) {
                 return D_00337C58->Unknown730->func_001814A8(i);
             }
         }
@@ -2438,7 +2434,7 @@ void func_0021AE90(tAudioUnknown50* program, cBoarder* rider, int* vol, int* ben
             program->Unknown4C = program->Unknown4C * program->Unknown4C;
             break;
         case 4:
-            program->Unknown4C = static_cast<int>(__builtin_sqrtf(static_cast<float>(program->Unknown4C)));
+            program->Unknown4C = static_cast<int>(EA::Math::fSqrt(static_cast<float>(program->Unknown4C)));
             break;
         case 5:
             break;

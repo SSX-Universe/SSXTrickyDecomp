@@ -91,7 +91,7 @@ void cAIUnknown730::func_0017F1A0(int value)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1F0);
+INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F1F0__13cAIUnknown730i);
 
 INCLUDE_ASM("_Unknown/tu_0017E0F8", func_0017F328__13cAIUnknown730);
 #ifdef SKIP_ASM

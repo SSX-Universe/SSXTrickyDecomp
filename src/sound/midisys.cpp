@@ -10,8 +10,6 @@
 #include "sound/sndplayopts.h"
 
 // cBankMonitor and cBankMonitorInstance functions, not renamed yet (SSX 3's BANKMONITOR_Create and SetMIDI).
-cBankMonitorInstance* func_0020BD68(cBankMonitor* monitor, int handle, int volume, int type);
-void func_0020ABF8(cBankMonitorInstance* instance, char* data, int bank);
 
 INCLUDE_ASM("sound/midisys", FindNextSection__10FileParser);
 #ifdef SKIP_ASM
@@ -271,12 +269,12 @@ int cMidiSys::MIDI_Play()
     if (OPTS_GetRadius() == 0.0f && bank >= 0) {
         char* data = mMidiBank[inst].mData;
         func_002D0908();
-        handle = func_002D4440(OPTS_Current(), data, bank, -1);
+        handle = SNDMIDI_play(OPTS_Current(), data, bank, -1);
         func_002D0938();
     }
-    cBankMonitorInstance* monitor = func_0020BD68(this, handle, baseVol, MONITOR_MIDI);
+    cBankMonitorInstance* monitor = BANKMONITOR_Create(handle, baseVol, MONITOR_MIDI);
     if (monitor) {
-        func_0020ABF8(monitor, mMidiBank[inst].mData, bank);
+        monitor->SetMIDI(mMidiBank[inst].mData, bank);
     }
     cDelayOpts* delay = OPTS_GetDelay();
     if (delay->mCount > 0) {

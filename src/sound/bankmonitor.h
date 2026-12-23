@@ -25,6 +25,9 @@ public:
     int IsFree();
     void Pause();
     void Resume();
+    void SetStream(int bank, const char* name, int unknown);
+    void SetMIDI(char* data, int bank);
+    void PitchUpdate(int Pitch);
     void Fade(float Duration, int Level, bool ResetMonitor);
     void func_0021E7E0(int bend); // pitch-bends the sound in mHandle inside a critical section (unnamed)
     // Whether callback is the one this instance calls.
@@ -58,6 +61,7 @@ public:
     virtual void Unknown_8() = 0;
 
     int FindFreeInstance(int SkipCount);
+    cBankMonitorInstance* BANKMONITOR_Create(int handle, int vol, eMonitorType type);
     void BANKMONITOR_Pause();
     void BANKMONITOR_Resume();
     void BANKMONITOR_Destroy(int Index);
