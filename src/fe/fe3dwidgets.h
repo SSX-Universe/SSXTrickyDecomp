@@ -475,11 +475,9 @@ public:
     void func_002B1070(int id);
     void func_002B10C8(const char* text);
     void func_002B4CC0(float value) { Unknown12C.func_001961E8(value); }
-    void func_002B4CC8(float value)
-    {
-        cUnknown195FF0* text = &Unknown12C;
-        text->func_001961F0(value, text->Unknown14);
-    }
+    // Descriptive name. func_002B4CC8 needs it: retail reads the text's Unknown14 through the pointer it passes on.
+    cUnknown195FF0* getText() { return &Unknown12C; }
+    void func_002B4CC8(float value) { getText()->func_001961F0(value, getText()->Unknown14); }
     int func_002B4CD8() { return Unknown12C.UnknownA70[0] == 0; }
     void func_002B4DE0(bool value) { Unknown11C = value; }
     int func_002B4DE8() { return Unknown11C; }
