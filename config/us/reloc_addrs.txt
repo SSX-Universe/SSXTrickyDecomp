@@ -13,7 +13,7 @@ rom:0x4D190 reloc:MIPS_LO16 symbol:_7cAppMan$TheAppMan
 // func_00151250 (ai/player)
 rom:0x53590 reloc:MIPS_LO16 symbol:_7cAppMan$TheAppMan
 // addHUDfx__14cAIUnknown5820iiif (unsplit)
-rom:0x5835C reloc:MIPS_HI16 symbol:D_00343050
+rom:0x5835C reloc:MIPS_HI16 symbol:gpBXAudio
 // resetPlayerNames__15tAIUnknownTable (main/gamedata): two strings after D_00379F60, their `lui`s included
 rom:0x64380 reloc:MIPS_HI16 symbol:D_00379F60 addend:0x10
 rom:0x64388 reloc:MIPS_HI16 symbol:D_00379F60 addend:0x20
@@ -91,7 +91,7 @@ rom:0xBC76C reloc:MIPS_HI16 symbol:D_0038E220
 rom:0xBC7B8 reloc:MIPS_HI16 symbol:D_003CE378
 rom:0xBC7C0 reloc:MIPS_HI16 symbol:D_0038E220
 // func_001C72E8 (unsplit)
-rom:0xC8494 reloc:MIPS_HI16 symbol:D_00337E08
+rom:0xC8494 reloc:MIPS_HI16 symbol:gMenuSystem
 // UpdateSave (main/memcard)
 rom:0xD1D64 reloc:MIPS_LO16 symbol:D_0033EFE8
 // UpdateLoad__17cMCOverlayManager (main/memcard)

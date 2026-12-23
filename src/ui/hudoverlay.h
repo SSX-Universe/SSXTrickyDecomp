@@ -18,7 +18,8 @@ struct tScoreColour {
     /* 0x00 */ float Points;
     /* 0x04 */ tARGB Colour;
 };
-extern tScoreColour D_00338120[6];
+// Descriptive name: The colour of a score, by the points it reaches (6 entries).
+extern tScoreColour kScoreColours[6];
 
 class cFont;
 

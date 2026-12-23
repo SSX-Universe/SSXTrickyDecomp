@@ -73,7 +73,7 @@ section to 8 bytes, as retail's objects are, so no filler variable is needed for
    and so on: write the number. Take float values from the retail bytes, not from splat's rounded text.
 5. **Labels inside an object** that asm still uses need the object's size in `config/us/symbol_addrs.txt`
    (`gMemCardIconSys = 0x00346010; // size:0x3C4`), so that splat writes them as `object + offset`. Add only the sizes
-   that are needed, and relink: `D_00325FA8`, which needed none, made another unit's `.rodata` come out 0x18
+   that are needed, and relink: `gRiderSequenceInfo`, which needed none, made another unit's `.rodata` come out 0x18
    bytes short.
 6. **Check.** `./configure.py -c && ninja` must end with `out/SLUS_203.26: OK`. If it doesn't, compare where
    each piece lands in `out/SLUS_203.26.map` with its yaml address. Then build the objects

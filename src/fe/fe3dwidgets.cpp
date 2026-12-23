@@ -21,7 +21,7 @@
 #include <string.h>
 
 void* getOverlay(void* object, int index);         // the overlay record of an icon
-// func_001FC728 with a colour for each corner.
+// drawPictureTiled with a colour for each corner.
 void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, float tileWidth,
                    float tileHeight, const tVec4F& corner0, const tVec4F& corner1, const tVec4F& corner2,
                    const tVec4F& corner3);
@@ -57,7 +57,7 @@ void cFE3DIcon::renderText()
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + Unknown70);
     D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
-    func_001FC178(getOverlay(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+    drawPictureSized(getOverlay(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
                   Unknown100.Vector.Y, Unknown114);
     graphics->SetDrawLayer(saved);
 }
@@ -134,7 +134,7 @@ void cFE3DTiledIcon::renderText()
     int saved = graphics->GetDrawLayer();
     graphics->SetDrawLayer(saved + Unknown70);
     D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown60));
-    func_001FC728(getOverlay(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+    drawPictureTiled(getOverlay(this, Unknown110), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
                   Unknown100.Vector.Y, Unknown114, Unknown120, Unknown124);
     graphics->SetDrawLayer(saved);
 }
@@ -361,20 +361,20 @@ void cFE3DProgressBar::renderText()
         return;
     }
     D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown130));
-    func_001FC728(getOverlay(this, Unknown16C), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+    drawPictureTiled(getOverlay(this, Unknown16C), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
                   Unknown100.Vector.Y, flags, Unknown178, Unknown17C);
     if (Unknown170 >= 0) {
         if (Unknown168 == 0) {
-            func_001FC178(getOverlay(this, Unknown170), Unknown80.Vector.X + Unknown100.Vector.X, Unknown80.Vector.Y,
+            drawPictureSized(getOverlay(this, Unknown170), Unknown80.Vector.X + Unknown100.Vector.X, Unknown80.Vector.Y,
                           6.0f, Unknown100.Vector.Y, 0);
         } else if (Unknown168 == 1) {
-            func_001FC178(getOverlay(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, 6.0f,
+            drawPictureSized(getOverlay(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, 6.0f,
                           Unknown100.Vector.Y, 8);
         } else if (Unknown168 == 2) {
-            func_001FC178(getOverlay(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
+            drawPictureSized(getOverlay(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y, Unknown100.Vector.X,
                           6.0f, 4);
         } else if (Unknown168 == 3) {
-            func_001FC178(getOverlay(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y + Unknown100.Vector.Y,
+            drawPictureSized(getOverlay(this, Unknown170), Unknown80.Vector.X, Unknown80.Vector.Y + Unknown100.Vector.Y,
                           Unknown100.Vector.X, 6.0f, 0);
         }
     }
@@ -384,19 +384,19 @@ void cFE3DProgressBar::renderText()
         D_00337FE8.setColour(reinterpret_cast<const tARGB&>(Unknown140));
         switch (Unknown168) {
         case 0:
-            func_001FC728(getOverlay(this, Unknown174), x, y, part * Unknown100.Vector.X, height, 0,
+            drawPictureTiled(getOverlay(this, Unknown174), x, y, part * Unknown100.Vector.X, height, 0,
                           part * Unknown180, Unknown184);
             break;
         case 1:
-            func_001FC728(getOverlay(this, Unknown174), x, y, -part * Unknown100.Vector.X, height, 0,
+            drawPictureTiled(getOverlay(this, Unknown174), x, y, -part * Unknown100.Vector.X, height, 0,
                           part * Unknown180, Unknown184);
             break;
         case 2:
-            func_001FC728(getOverlay(this, Unknown174), x, y, width, -part * Unknown100.Vector.Y, 0, Unknown180,
+            drawPictureTiled(getOverlay(this, Unknown174), x, y, width, -part * Unknown100.Vector.Y, 0, Unknown180,
                           part * Unknown184);
             break;
         case 3:
-            func_001FC728(getOverlay(this, Unknown174), x, y, width, part * Unknown100.Vector.Y, 0, Unknown180,
+            drawPictureTiled(getOverlay(this, Unknown174), x, y, width, part * Unknown100.Vector.Y, 0, Unknown180,
                           part * Unknown184);
             break;
         }
@@ -916,7 +916,7 @@ void cFE3DWNameEntry::unknownSlot37(t4Vector* out)
 {
     int columns = Unknown114;
     int rows = (columns + 41) / columns;
-    out->x() = columns * D_00348464 * Unknown118 - D_00348464 * 0.5f * Unknown118;
+    out->x() = columns * kNameEntryCellSize * Unknown118 - kNameEntryCellSize * 0.5f * Unknown118;
     out->y() = rows * D_00348468 * Unknown118;
 }
 #endif
@@ -946,7 +946,7 @@ void cFE3DWNameEntry::renderText()
     graphics->SetDrawLayer(saved + Unknown70);
     t4Vector position = Unknown80;
     for (int i = 0; i < 42; i++) {
-        float x = (i % Unknown114) * D_00348464 * Unknown118 + position.Vector.X;
+        float x = (i % Unknown114) * kNameEntryCellSize * Unknown118 + position.Vector.X;
         float y = (i / Unknown114) * D_00348468 * Unknown118 + position.Vector.Y;
         char text[2];
         text[0] = D_003B7F58[i];

@@ -229,7 +229,7 @@ void cRollerNode::startRolling(cBoarder* rider)
             func_0013B7C0();
         }
         if (rider) {
-            D_00343050->CollisionSound(rider, Instance);
+            gpBXAudio->CollisionSound(rider, Instance);
         }
     }
 }
@@ -2340,7 +2340,7 @@ void cCrowdBoxNode::update()
                 cBoarder* rider = cAppMan::TheAppMan->Unknown730->Unknown1C->Boarders[i];
                 if (rider->Unknown41C == 1) {
                     if (~(static_cast<t4Vector&>(rider->Position) - getMatrixPosition(Instance->m_fmTransform)) <= 20000.0f) {
-                        StateUnknown10 = (D_00343050->GetInstanceIntensity(rider->Unknown38) + 4) & 7;
+                        StateUnknown10 = (gpBXAudio->GetInstanceIntensity(rider->Unknown38) + 4) & 7;
                     }
                 }
             }

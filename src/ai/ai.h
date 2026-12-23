@@ -269,7 +269,8 @@ public:
 void divideScreen(cGame* game);
 // Descriptive name: goes back to the usual number of views and divides the screen again.
 void restoreViews(cGame* game);
-void func_00136EA0(cBoarderHandler* object);
+// Descriptive name: forgets the rider's sprays, trails and streamers.
+void resetHandlerEffects(cBoarderHandler* object);
 // Descriptive name: the camera of a view, 0 if there is no such view.
 cBxCamera* getCamera(int id);
 void func_00180B58(cGame* game);
@@ -289,7 +290,8 @@ public:
     /* 0x14 */ const char* Unknown14; // the model's file name
     /* 0x18 */ int Unknown18;
 };
-extern tAIUnknownRecord D_00332F28[];
+// Descriptive name: One record per venue, indexed by tVenue.
+extern tAIUnknownRecord gVenueRecords[];
 // Descriptive name: keeps how each rider feels about the player at the end of a race.
 void keepRelations(tAIUnknown320C* out, int count, tAIUnknownEntry* entries);
 

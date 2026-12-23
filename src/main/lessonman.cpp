@@ -80,7 +80,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
     TrickList->Total = 0;
     cPlayer* player = cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[0];
     Unknown510 = player->Unknown464->Unknown38;
-    const tAIUnknown331EA8* rider = &D_00331EA8[Unknown510];
+    const tAIUnknown331EA8* rider = &gRiderRecords[Unknown510];
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
     int texture = 0;
     char path[0x100];
@@ -286,7 +286,7 @@ void cLessonMan::update()
     if (reinterpret_cast<cPauseMenuOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->getPauseMenuOverlay())->Flags) {
         return;
     }
-    if (D_00337E08.isActive()) {
+    if (gMenuSystem.isActive()) {
         return;
     }
     Ticks++;
@@ -474,7 +474,7 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
     if (reinterpret_cast<cPauseMenuOverlay*>(cAppMan::TheAppMan->Unknown730->Unknown38->getPauseMenuOverlay())->Flags) {
         return;
     }
-    if (D_00337E08.isActive()) {
+    if (gMenuSystem.isActive()) {
         return;
     }
     switch (State) {
@@ -810,7 +810,7 @@ void cLessonMan::clearWorld()
     gBucketMan.purgeBucket(4);
     cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(12, 0);
     cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->reset();
-    func_00136EA0(cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[0]->Unknown5AE0);
+    resetHandlerEffects(cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[0]->Unknown5AE0);
     resetWorld(cAppMan::TheAppMan->Unknown730->Unknown14);
     cAppMan::TheAppMan->Unknown730->LessonMan->resetPlayer();
     cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->restartView();
@@ -930,8 +930,8 @@ INCLUDE_ASM("main/lessonman", OnGainState__19cLessonIntroHandlerR10cLessonMan);
 #ifdef SKIP_ASM
 void cLessonIntroHandler::OnGainState(cLessonMan& man)
 {
-    D_00343050->ClearAndPurge(0);
-    D_00343050->SayLessonLine(0);
+    gpBXAudio->ClearAndPurge(0);
+    gpBXAudio->SayLessonLine(0);
     cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown10->startScript("RaceInBlocks2", 0);
     cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(10, -1);
 }
@@ -1076,8 +1076,8 @@ void cLessonPreviewHandler::OnGainState(cLessonMan& man)
     cAppMan::TheAppMan->Unknown730->Unknown1C->Unknown8C[0]->Unknown870->setMap(
         man.PreviewControls.Values, man.PreviewControls.Masks, man.PreviewControls.Axes);
     man.resetRider();
-    D_00343050->ClearAndPurge(0);
-    D_00343050->SayLessonLine(1);
+    gpBXAudio->ClearAndPurge(0);
+    gpBXAudio->SayLessonLine(1);
     cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
     sprintf(path, D_0031DF38, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
     FILE_loadpackat(path, man.TrickList, 0x4D598);
@@ -1161,8 +1161,8 @@ void cLessonPerformHandler::OnGainState(cLessonMan& man)
     char path[256];
     man.resetRider();
     cAppMan::TheAppMan->Unknown730->Unknown38->func_001A7C48()->func_001A8668();
-    D_00343050->ClearAndPurge(0);
-    D_00343050->SayLessonLine(2);
+    gpBXAudio->ClearAndPurge(0);
+    gpBXAudio->SayLessonLine(2);
     sprintf(path, D_0031DF38, riderRecord(man.Unknown510).Prefix, man.Unknown4E8 + 1);
     FILE_loadpackat(path, man.TrickList, 0x4D598);
     man.TrickList->Current = 0;
@@ -1191,9 +1191,9 @@ INCLUDE_ASM("main/lessonman", OnLoseState__21cLessonPerformHandlerR10cLessonMan)
 void cLessonPerformHandler::OnLoseState(cLessonMan& man)
 {
     if (man.Unknown64) {
-        D_00343050->SayLessonLine(4);
+        gpBXAudio->SayLessonLine(4);
     } else {
-        D_00343050->SayLessonLine(5);
+        gpBXAudio->SayLessonLine(5);
     }
 }
 #endif
@@ -1206,7 +1206,7 @@ void cLessonPracticeHandler::OnGainState(cLessonMan& man)
     int choices[] = {0x241, 0x243, 0x132};
     man.UnknownAC = choices[BXrand() % 3];
     cAppMan::TheAppMan->Unknown730->func_00181D40(0)->Unknown14->Unknown5820.LastTrickName[0] = 0;
-    D_00343050->ClearAndPurge(0);
+    gpBXAudio->ClearAndPurge(0);
     cAppMan::TheAppMan->Unknown730->Unknown38->hideOverlay(10, -1);
     cAppMan::TheAppMan->Unknown730->Unknown38->showOverlay(14, -1);
     cAppMan::TheAppMan->Unknown730->Unknown1C->setAIState(AIS_Countdown);
@@ -1411,7 +1411,7 @@ INCLUDE_ASM("main/lessonman", func_0014EED0__FPvffiff);
 void func_0014EED0(void* record, float a, float b, int arg, float c, float d)
 {
     tOverlayRecord* entry = static_cast<tOverlayRecord*>(record);
-    func_001FC178(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
+    drawPictureSized(record, a, b, entry->ScaleX * c, entry->ScaleY * d, arg);
 }
 #endif
 

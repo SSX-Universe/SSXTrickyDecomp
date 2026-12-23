@@ -1796,4 +1796,4 @@ int D_003483F8[22] = {
 int D_00348450[3] = { 3311, 3312, 3313 };
 float D_0034845C = 115.0f;
 int gControllerPagePlaced = 0;
-float D_00348464 = 30.0f;
+float kNameEntryCellSize = 30.0f;

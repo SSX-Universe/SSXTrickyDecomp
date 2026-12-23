@@ -111,7 +111,7 @@ public:
     // Descriptive name: Returns the title of the results screen.
     unsigned short* getTitle() { return D_0033C9C0; }
     // Descriptive name: Sets the title of the results screen.
-    void setTitle(const char* text) { func_0017CCB8(D_0033C9C0, text); }
+    void setTitle(const char* text) { widenText(D_0033C9C0, text); }
     // Descriptive name: Sets the title of the results screen.
     void setTitle(const unsigned short* text) { copyText(D_0033C9C0, text); }
     // Descriptive name: Returns the header text of a column.
@@ -119,7 +119,7 @@ public:
     // Descriptive name: Returns the header text of a column.
     unsigned short* getColumnHeader(int index) { return gResultsHeadings[index]; }
     // Descriptive name: Sets the header text of a column.
-    void setColumnHeader(int index, const char* text) { func_0017CCB8(gResultsHeadings[index], text); }
+    void setColumnHeader(int index, const char* text) { widenText(gResultsHeadings[index], text); }
     // Descriptive name: Sets the header text of a column.
     void setColumnHeader(int index, const unsigned short* text) { copyText(gResultsHeadings[index], text); }
     // Descriptive name: Returns the text of a cell of the results table.
@@ -127,7 +127,7 @@ public:
     // Descriptive name: Returns the text of a cell of the results table.
     unsigned short* getColumnText(int group, int index) { return gResultsText[group][index]; }
     // Descriptive name: Copies a text into a cell of the results table.
-    void setColumnText(int group, int index, const char* text) { func_0017CCB8(gResultsText[group][index], text); }
+    void setColumnText(int group, int index, const char* text) { widenText(gResultsText[group][index], text); }
     // Descriptive name: Copies a text into a cell of the results table.
     void setColumnText(int group, int index, const unsigned short* text)
     {

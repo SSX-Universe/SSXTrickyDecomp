@@ -33,6 +33,7 @@ public:
 
     /* 0x000 */ tAggressionRelation Relations[12][12]; // by rider, then by the other rider (descriptive name)
 };
-extern cAggressionManager* D_003352B4;
+// Descriptive name: The one cAggressionManager, made with the text "Aggression Manager".
+extern cAggressionManager* gpAggressionManager;
 
 #endif /* UNKNOWN_TU_00167208_H */

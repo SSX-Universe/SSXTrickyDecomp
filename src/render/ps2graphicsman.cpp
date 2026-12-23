@@ -1457,12 +1457,12 @@ void cPS2GraphicsMan::func_001DFF88(int flag, int unknown, const cAIUnknown79C* 
         const cUnknown205018* part = &charModel->Parts[i];
         partOffsets[part->Header->mPartId] = numBones;
         for (int j = 0; j < part->Header->mNumBones; j++) {
-            D_00341FC0[numBones + j] = part->Unknown08[j] * bones[numBones + j];
+            gBoneMatrices[numBones + j] = part->Unknown08[j] * bones[numBones + j];
         }
         numBones += part->Header->mNumBones;
     }
     const tCharModel* shadow = model->Unknown3F20;
-    GenerateBlendedMatrices(D_00341FC0, partOffsets, shadow->BlendedMatrices, shadow->NumBlendedMatrices, 0);
+    GenerateBlendedMatrices(gBoneMatrices, partOffsets, shadow->BlendedMatrices, shadow->NumBlendedMatrices, 0);
     int numParts = shadow->NumParts;
     for (int i = 0; i < numParts; i++) {
         const cUnknown205018* part = &shadow->Parts[i];
@@ -2934,7 +2934,7 @@ void cPS2GraphicsMan::UploadImageRows(int src, int dbp, int w, int height, int d
         src += bpr * rows;
     } while (height != 0);
 
-    func_002408C8(reinterpret_cast<void*>(0x70000000), 6);
+    sendGifChain(reinterpret_cast<void*>(0x70000000), 6);
 }
 #endif
 

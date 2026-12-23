@@ -8,9 +8,9 @@ INCLUDE_ASM("snd/ps2/dtsencoder", SNDSYS_linkdtsencoder);
 #ifdef SKIP_ASM
 void SNDSYS_linkdtsencoder()
 {
-    D_00353D40 = DTSENC_getbuffersize;
-    D_00353D44 = DTSENC_init;
-    D_00353D48 = DTSENC_encodeframe;
+    snddtsgetsizes = DTSENC_getbuffersize;
+    snddtsinit = DTSENC_init;
+    snddtsencode = DTSENC_encodeframe;
 }
 #endif
 
@@ -163,7 +163,7 @@ void DTSENC_encodelfe(int lfeInput, signed char* out, signed char* out8)
 
     max = 0.0f;
     min = 0.0f;
-    DTSENC_decimatelfe((short*)lfeInput, buf, snddtsbitpos->Unknown6C, D_00353100);
+    DTSENC_decimatelfe((short*)lfeInput, buf, snddtsbitpos->Unknown6C, snddtslfefilter);
     for (i = 0; i < 8; i++) {
         if (max < buf[i]) {
             max = buf[i];
@@ -176,16 +176,16 @@ void DTSENC_encodelfe(int lfeInput, signed char* out, signed char* out8)
         max = min;
     }
     if (max < 4.0f) {
-        idx = D_00353138[(int)max];
+        idx = snddtslfescale[(int)max];
     } else {
         n = (int)((float)*(int*)&max * 6.524646209982166e-07f) - 696;
         idx = n + 1;
-        if (max < (float)D_00351B60[n]) {
+        if (max < (float)snddtsscalefactors[n]) {
             idx = n;
         }
     }
     *out = idx;
-    scale = 1.0f / (float)D_00351B60[idx] * 28.571428298950195f;
+    scale = 1.0f / (float)snddtsscalefactors[idx] * 28.571428298950195f;
     for (i = 0; i < 8; i++) {
         out8[i] = (int)(buf[i] * scale);
     }
@@ -281,11 +281,11 @@ void DTSENC_quantize40(int ch)
     for (i = 0; i < 24; i++) {
         x = ((float*)snddtsstate->UnknownA20)[i] * snddtsbitpos->Unknown0C[i];
         if (x < 4.0f) {
-            idx = D_00353138[(int)x];
+            idx = snddtslfescale[(int)x];
         } else {
             n = (int)((float)*(int *)&x * 6.5246462099821656e-07f) - 696;
             idx = n + 1;
-            if (x < (float)D_00351B60[n]) {
+            if (x < (float)snddtsscalefactors[n]) {
                 idx = n;
             }
         }
@@ -294,7 +294,7 @@ void DTSENC_quantize40(int ch)
     out = snddtsbitpos->Unknown08 + (ch * 220 + 234);
     quantized = snddtsstate->UnknownA00;
     for (i = 0; i < 14; i++) {
-        DTSENC_quantize10bit(snddtsstate->Unknown000[i], quantized, 1.0f / (float)D_00351B60[sf[i]]);
+        DTSENC_quantize10bit(snddtsstate->Unknown000[i], quantized, 1.0f / (float)snddtsscalefactors[sf[i]]);
         out[1] = quantized[0] >> 2;
         out[0] = (quantized[0] << 6) | (quantized[1] >> 4);
         out[3] = (quantized[1] << 4) | (quantized[2] >> 6);
@@ -319,7 +319,7 @@ void DTSENC_quantize40(int ch)
     }
     for (; i < 24; i++) {
         DTSENC_quantize8bit(snddtsstate->Unknown000[i], (unsigned char*)quantized,
-                            1.0f / (float)D_00351B60[sf[i]]);
+                            1.0f / (float)snddtsscalefactors[sf[i]]);
         codeBytes = (unsigned char *)quantized;
         out[1] = codeBytes[0];
         out[0] = codeBytes[1];
@@ -425,12 +425,12 @@ void DTSENC_quantize51(int ch)
     for (i = 0; i < 24; i++) {
         x = ((float*)snddtsstate->UnknownA20)[i] * snddtsbitpos->Unknown0C[i];
         if (x < 4.0f) {
-            index = D_00353138[(int)x];
+            index = snddtslfescale[(int)x];
         } else {
             // log2 from the float's bits, then a check against the table entry
             n = (int)((float)*(int*)&x * 6.5246462099821656e-07f) - 696;
             index = n + 1;
-            if (x < (float)D_00351B60[n]) {
+            if (x < (float)snddtsscalefactors[n]) {
                 index = n;
             }
         }
@@ -440,7 +440,7 @@ void DTSENC_quantize51(int ch)
     quantized = snddtsstate->UnknownA00;
     bytes = (unsigned char*)quantized;
     for (i = 0; i < 5; i++) {
-        DTSENC_quantize10bit(snddtsstate->Unknown000[i], quantized, 1.0f / (float)D_00351B60[scale[i]]);
+        DTSENC_quantize10bit(snddtsstate->Unknown000[i], quantized, 1.0f / (float)snddtsscalefactors[scale[i]]);
         out[1] = (out[1] & 0xF8) | (quantized[0] >> 7);
         out[0] = (quantized[0] << 1) | (quantized[1] >> 9);
         out[3] = quantized[1] >> 1;
@@ -467,7 +467,7 @@ void DTSENC_quantize51(int ch)
     }
     for (; i < 14; i++) {
         DTSENC_quantize8bit(snddtsstate->Unknown000[i], (unsigned char*)quantized,
-                            1.0f / (float)D_00351B60[scale[i]]);
+                            1.0f / (float)snddtsscalefactors[scale[i]]);
         out[1] = (out[1] & 0xF8) | (bytes[0] >> 5);
         out[0] = (bytes[0] << 3) | (bytes[1] >> 5);
         out[3] = (bytes[1] << 3) | (bytes[2] >> 5);
@@ -490,7 +490,7 @@ void DTSENC_quantize51(int ch)
     }
     for (; i < 24; i += 2) {
         DTSENC_quantize5bit(snddtsstate->Unknown000[i], (unsigned char*)quantized,
-                            1.0f / (float)D_00351B60[scale[i]]);
+                            1.0f / (float)snddtsscalefactors[scale[i]]);
         out[1] = (out[1] & 0xF8) | (bytes[0] >> 2);
         out[0] = (bytes[0] << 6) | (bytes[1] << 1) | (bytes[2] >> 4);
         out[3] = (bytes[2] << 4) | (bytes[3] >> 1);
@@ -504,7 +504,7 @@ void DTSENC_quantize51(int ch)
         out[0x361] = bytes[14] | (bytes[13] << 5);
         out[0x360] = (out[0x360] & 7) | (bytes[15] << 3);
         DTSENC_quantize5bit(snddtsstate->Unknown000[i + 1], (unsigned char*)quantized,
-                            1.0f / (float)D_00351B60[scale[i + 1]]);
+                            1.0f / (float)snddtsscalefactors[scale[i + 1]]);
         out[4] = (out[4] & 0xF8) | (bytes[0] >> 2);
         out[7] = (bytes[0] << 6) | (bytes[1] << 1) | (bytes[2] >> 4);
         out[6] = (bytes[2] << 4) | (bytes[3] >> 1);
@@ -685,26 +685,26 @@ int DTSENC_init(int mode, int rate, char* buf)
     case 1:
         for (; i < 14; i++) {
             snddtsbitpos->Unknown0C[i] = 0.00195694715f;
-            D_00351E40[i] = D_00351B00[i] / 0.010999918f;
+            snddtsbandlevels[i] = snddtsbandcos[i] / 0.010999918f;
         }
         for (; i < 24; i++) {
             snddtsbitpos->Unknown0C[i] = 0.00787401572f;
-            D_00351E40[i] = D_00351B00[i] / 0.0350000858f;
+            snddtsbandlevels[i] = snddtsbandcos[i] / 0.0350000858f;
         }
         break;
     case 2:
     default:
         for (; i < 5; i++) {
             snddtsbitpos->Unknown0C[i] = 0.00195694715f;
-            D_00351E40[i] = D_00351B00[i] / 0.010999918f;
+            snddtsbandlevels[i] = snddtsbandcos[i] / 0.010999918f;
         }
         for (; i < 14; i++) {
             snddtsbitpos->Unknown0C[i] = 0.00787401572f;
-            D_00351E40[i] = D_00351B00[i] / 0.0350000858f;
+            snddtsbandlevels[i] = snddtsbandcos[i] / 0.0350000858f;
         }
         for (; i < 24; i++) {
             snddtsbitpos->Unknown0C[i] = 0.0666666701f;
-            D_00351E40[i] = D_00351B00[i] / 0.190000057f;
+            snddtsbandlevels[i] = snddtsbandcos[i] / 0.190000057f;
         }
         break;
     }
@@ -729,13 +729,13 @@ int DTSENC_encodeframe(int* data, int output, char* buf)
         buf += 0xA40;
         snddtsstate->UnknownA24 = buf;
         if (snddtsbitpos->Unknown04 == 0xE0) {
-            DTSENC_dmatospr(D_00351F00, buf, 0x40, 0);
+            DTSENC_dmatospr(snddtsqmfwindow0, buf, 0x40, 0);
             buf += 0x400;
         } else if (snddtsbitpos->Unknown04 == 352) {
-            DTSENC_dmatospr(D_00352300, buf, 0x60, 0);
+            DTSENC_dmatospr(snddtsqmfwindow1, buf, 0x60, 0);
             buf += 0x600;
         } else {
-            DTSENC_dmatospr(D_00352900, buf, 0x80, 0);
+            DTSENC_dmatospr(snddtsqmfwindow2, buf, 0x80, 0);
             buf += 0x800;
         }
         snddtsstate->UnknownA20 = buf;
@@ -745,21 +745,21 @@ int DTSENC_encodeframe(int* data, int output, char* buf)
         snddtsstate->UnknownA30 = buf + 0x30;
         snddtsstate->UnknownA34 = buf + 0x60;
         snddtsstate->UnknownA38 = buf + 0xC0;
-        DTSENC_dmatospr(D_00351D80, buf, 18, 0x10000);
+        DTSENC_dmatospr(snddtscos4, buf, 18, 0x10000);
     } else {
         snddtsstate->UnknownA20 = buf + 0xA40;
         if (snddtsbitpos->Unknown04 == 0xE0) {
-            snddtsstate->UnknownA24 = (char*)D_00351F00;
+            snddtsstate->UnknownA24 = (char*)snddtsqmfwindow0;
         } else if (snddtsbitpos->Unknown04 == 352) {
-            snddtsstate->UnknownA24 = (char*)D_00352300;
+            snddtsstate->UnknownA24 = (char*)snddtsqmfwindow1;
         } else if (snddtsbitpos->Unknown04 == 0x1E0) {
-            snddtsstate->UnknownA24 = (char*)D_00352900;
+            snddtsstate->UnknownA24 = (char*)snddtsqmfwindow2;
         }
-        snddtsstate->UnknownA28 = (char*)D_00351D80;
-        snddtsstate->UnknownA2C = (char*)D_00351D90;
-        snddtsstate->UnknownA30 = (char*)D_00351DB0;
-        snddtsstate->UnknownA34 = (char*)D_00351DE0;
-        snddtsstate->UnknownA38 = (char*)D_00351E40;
+        snddtsstate->UnknownA28 = (char*)snddtscos4;
+        snddtsstate->UnknownA2C = (char*)snddtscos8;
+        snddtsstate->UnknownA30 = (char*)snddtscos16;
+        snddtsstate->UnknownA34 = (char*)snddtscos32;
+        snddtsstate->UnknownA38 = (char*)snddtsbandlevels;
     }
     if (snddtsbitpos->Unknown08 != (unsigned char*)output) {
         snddtsbitpos->Unknown08 = (unsigned char*)output;

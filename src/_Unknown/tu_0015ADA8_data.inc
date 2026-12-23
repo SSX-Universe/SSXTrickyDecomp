@@ -1,6 +1,6 @@
 // The initialised data of this unit, in address order (doc/data_sections.md).
 // How each rider sequence is played.
-tRiderSequenceInfo D_00325FA8[767] = {
+tRiderSequenceInfo gRiderSequenceInfo[767] = {
     { 13, KIND_NONE, 3, 0, 0, 0, 0 }, { 13, KIND_NONE, 2, 0, 0, 0, 0 }, { 13, KIND_NONE, 2, 0, 0, 0, 0 },
     { 13, KIND_NONE, 2, 0, 0, 0, 0 }, { 13, KIND_NONE, 2, 0, 0, 0, 0 }, { 13, KIND_NONE, 2, 0, 0, 0, 0 },
     { 13, KIND_NONE, 2, 0, 0, 0, 0 }, { 13, KIND_NONE, 2, 0, 0, 0, 0 }, { 13, KIND_NONE, 2, 0, 0, 0, 0 },

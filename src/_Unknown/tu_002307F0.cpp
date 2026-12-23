@@ -148,7 +148,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", StoreNarratorHandle__Fi);
 // Descriptive name: Keeps the sample handle of the narrator line that was requested last.
 void StoreNarratorHandle(int handle)
 {
-    D_00343050->Unknown7DC8 = handle;
+    gpBXAudio->Unknown7DC8 = handle;
 }
 #endif
 
@@ -338,14 +338,14 @@ void func_002310C8(cBXAudio* audio, cBoarder* rider, int kind)
             break;
         case 1:
             for (int i = 0; i < 12; i++) {
-                if (D_003352B4->getRelation(rider->Unknown464->Unknown38, i) == 2) {
+                if (gpAggressionManager->getRelation(rider->Unknown464->Unknown38, i) == 2) {
                     others |= func_00230880(i);
                 }
             }
             break;
         case 2:
             for (int i = 0; i < 12; i++) {
-                if (D_003352B4->getRelation(rider->Unknown464->Unknown38, i) == 1) {
+                if (gpAggressionManager->getRelation(rider->Unknown464->Unknown38, i) == 1) {
                     others |= func_00230880(i);
                 }
             }
@@ -699,7 +699,7 @@ int SayShowoffResult(cBXAudio* audio)
         return 0;
     }
     int id = roster->Entries[0].Unknown65;
-    int place = func_0016BAA8(D_0032B390.Unknown3264.Unknown30[0].Unknown7C, roster->Unknown31C);
+    int place = getShowoffMedal(D_0032B390.Unknown3264.Unknown30[0].Unknown7C, roster->Unknown31C);
     int medal = 0;
     switch (place) {
     case 0:
@@ -806,7 +806,7 @@ void cBXAudio::SayResultsScreen()
         }
     } else if (roster->Unknown320 == 5) {
         // 0 to 2 are the medals, 3 is none. The match needs the named result (98.3% with the call in the test).
-        bool medal = func_0016BAA8(results->Unknown30[0].Unknown7C, roster->Unknown31C) != 3;
+        bool medal = getShowoffMedal(results->Unknown30[0].Unknown7C, roster->Unknown31C) != 3;
         if (medal) {
             func_00230240(0x11, 4, language, kind);
             SPEECH_SetRequest(0, 0, 0, 0, 0.0f);
@@ -2335,7 +2335,7 @@ void func_00233858(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
         D_0032DE8C != 6 &&
         ShouldSay(audio, 0x14) &&
         rider == audio->GetFocusRider(-1)) {
-        int relation = D_003352B4->getRelation(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38);
+        int relation = gpAggressionManager->getRelation(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38);
         int mood = 0;
         switch (relation) {
         case 0:
@@ -2733,14 +2733,14 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
             int opponentTalks = 0;
             if (rider->Unknown41C == 1 || rider == focus) {
                 riderTalks = 1;
-            } else if (D_003352B4->getRelation(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38) == 1 ||
+            } else if (gpAggressionManager->getRelation(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38) == 1 ||
                        (rider->Slots[opponent->Unknown460].Unknown10 > 60.0f &&
                         rider->Slots[opponent->Unknown460].Unknown1C > 0)) {
                 riderTalks = 1;
             }
             if (opponent->Unknown41C == 1 || opponent == focus) {
                 opponentTalks = 1;
-            } else if (D_003352B4->getRelation(opponent->Unknown464->Unknown38, rider->Unknown464->Unknown38) == 1 ||
+            } else if (gpAggressionManager->getRelation(opponent->Unknown464->Unknown38, rider->Unknown464->Unknown38) == 1 ||
                        opponent->Slots[rider->Unknown460].Unknown10 > 60.0f) {
                 opponentTalks = 1;
             }
@@ -2808,7 +2808,7 @@ INCLUDE_ASM("_Unknown/tu_002307F0", func_00234C38__FP8cBXAudioP8cBoarderT1);
 #ifdef SKIP_ASM
 int func_00234C38(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
 {
-    int relation = D_003352B4->getRelation(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38);
+    int relation = gpAggressionManager->getRelation(rider->Unknown464->Unknown38, opponent->Unknown464->Unknown38);
     int result = 0;
     switch (relation) {
     case 0:
@@ -3022,9 +3022,9 @@ INCLUDE_ASM("_Unknown/tu_002307F0", StoreScriptHandle__Fi);
 // Queues the handle of a tutorial sentence.
 void StoreScriptHandle(int handle)
 {
-    Push(D_00343050->Unknown7DD4, handle);
-    D_00343050->func_00228BB0(1, 0);
-    D_00343050->Unknown7DD8 = 1;
+    Push(gpBXAudio->Unknown7DD4, handle);
+    gpBXAudio->func_00228BB0(1, 0);
+    gpBXAudio->Unknown7DD8 = 1;
 }
 #endif
 

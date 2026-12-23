@@ -358,11 +358,11 @@ int cPS2TexMan::Swizzle8(int width, int height, char* buffer, char* data)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FB4E0", func_001FC178__FPvffffi);
+INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureSized__FPvffffi);
 #ifdef SKIP_ASM
 // Draws a texture's rectangle. The flags: 1 mirrors it, 2 turns it upside down, 4 and 8 put (x, y) at the bottom and at
 // the right, 0x10 turns it on its side, 0x20 and 0x40 centre it.
-void func_001FC178(void* object, float x, float y, float width, float height, int flags)
+void drawPictureSized(void* object, float x, float y, float width, float height, int flags)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
@@ -487,11 +487,11 @@ void drawPicture(void* object, float x, float y, int flags, float width, float h
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tu_001FB4E0", func_001FC728__FPvffffiff);
+INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureTiled__FPvffffiff);
 #ifdef SKIP_ASM
 // Fills a rectangle with tiles of a texture, tilesX by tilesY of them; the last ones are cut off. The flags are
-// func_001FC178's.
-void func_001FC728(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY)
+// drawPictureSized's.
+void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY)
 {
     tOverlayRecord* record = static_cast<tOverlayRecord*>(object);
     cPS2GraphicsMan* graphics = cAppMan::TheAppMan->Unknown724;
@@ -791,7 +791,7 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
 
 INCLUDE_ASM("_Unknown/tu_001FB4E0", drawPictureRotated__FPvfffiff);
 #ifdef SKIP_ASM
-// func_001FC178 turned by an angle.
+// drawPictureSized turned by an angle.
 // Descriptive name: Draws an overlay picture turned by an angle.
 void drawPictureRotated(void* object, float angle, float x, float y, int flags, float width, float height)
 {

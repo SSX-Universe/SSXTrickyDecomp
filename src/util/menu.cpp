@@ -1734,7 +1734,7 @@ void drawBox(tRect rect, tRGB colour, int)
 
 #ifdef SKIP_ASM
 // The menu system instance and the menu's six colours, built by the unit's static initialiser.
-cMenuSys D_00337E08;
+cMenuSys gMenuSystem;
 // Descriptive name: The box colour of the other menu items.
 static const tRGB kItemBoxColour = tRGB(0.0f, 0.0f, 0.459f);       // the box of the other items
 // Descriptive name: The box colour of the focused menu item.
