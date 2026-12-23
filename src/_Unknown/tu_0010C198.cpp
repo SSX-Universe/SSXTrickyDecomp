@@ -260,12 +260,13 @@ t4Vector cWipeOutMotion::func_0010D6F8()
 
 INCLUDE_ASM("_Unknown/tu_0010C198", func_0010DAD8__14cWipeOutMotion);
 #ifdef SKIP_ASM
-// 88.8%, see doc/problematic_functions.md
 void cWipeOutMotion::func_0010DAD8()
 {
     tPose pose;
-    pose.P = func_0010D6F8();
+    // The centre has a name of its own, as in func_0010DCA8; with the call in place the function drops to 88.6%.
+    t4Vector centre = func_0010D6F8();
     pose.Q = Unknown170;
+    pose.P = centre;
     Unknown70.Pose = pose;
     Unknown70.setV(Unknown150);
     Unknown70.setW(t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
