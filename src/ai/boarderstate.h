@@ -248,6 +248,8 @@ public:
     /* 0x408 */ int Unknown418;
     /* 0x40C */ tUnknown41C Unknown41C; // who steers the rider
     /* 0x410 */ tBoardKind Unknown420;
+    // Descriptive name. Retail has it in line in func_00161118: with the member read in place that is 97.8%.
+    tBoardKind getUnknown420() const { return Unknown420; }
     /* 0x414 */ eMotionState Unknown424; // the evidence for the enum is cComputer::func_00139AB8 (0x139C20-0x139C30)
     /* 0x418 */ int Unknown428;
     // Descriptive name. An inline, as retail compares Unknown424 with two numbers one after the other

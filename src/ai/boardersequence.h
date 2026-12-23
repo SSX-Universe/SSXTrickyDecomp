@@ -49,7 +49,7 @@ public:
     float func_0015ABB0(int index) const { return Frames[index]; }
     float func_0015ABA0(int index) const { return Weights[index]; }
     int func_0015AB98() const { return Id; }
-    int func_0015AB80(int index) const { return Animations[0]->Frames->Marks[index]; }
+    unsigned short func_0015AB80(int index) const { return Animations[0]->Frames->Marks[index]; }
     int func_0015AB68(int index) const { return Animations[0]->Frames->Unknown1C[index]; }
     int func_0015AB58() const { return Animations[0]->Frames->Count; }
     int func_0015AB50() const { return Unknown68; }

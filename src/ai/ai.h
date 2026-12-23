@@ -128,6 +128,8 @@ public:
     void func_00208010(int index);
     void func_00208400();
     // Descriptive name. cFE3DCharacter's func_002663F8 needs it for the order of the address (w11).
+    // Descriptive name. Retail has it in line in cAIUnknown46C0::func_0015F7C8: with the member read in place that is 93.9%.
+    int getNumSkeletons() const { return Unknown20; }
     cAIUnknown7C0* getSkeleton(int index) { return &Unknown24[index]; }
     // Descriptive name. In line six times in func_00127D08 and about 50 times in the controls at 0x1000B8-0x108378: the bit of one
     // of the skeleton's bones in cAIUnknown46C0's Unknown01C.

@@ -30,7 +30,6 @@ static inline cSkelSequence* getTail(tSkelSequenceList* list) { return &list->Ta
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F060__14cAIUnknown46C0P16cBoarderSequenceP17tSkelSequenceListiii);
 #ifdef SKIP_ASM
-// 97.2%, see doc/problematic_functions.md
 int cAIUnknown46C0::func_0015F060(cBoarderSequence* sequence, tSkelSequenceList* list, int id, int offset, int start)
 {
     int animation = func_0015ADA8(id, Unknown24);
@@ -50,23 +49,23 @@ int cAIUnknown46C0::func_0015F060(cBoarderSequence* sequence, tSkelSequenceList*
     int frame = 0;
     switch (start) {
     case 1:
-        if (sequence->Animations[0]->Frames->Marks[0] != 0xFFFF) {
-            frame = sequence->Animations[0]->Frames->Marks[0];
+        if (sequence->func_0015AB80(0) != 0xFFFF) {
+            frame = sequence->func_0015AB80(0);
         }
         break;
     case 2:
-        if (sequence->Animations[0]->Frames->Marks[1] != 0xFFFF) {
-            frame = sequence->Animations[0]->Frames->Marks[1];
+        if (sequence->func_0015AB80(1) != 0xFFFF) {
+            frame = sequence->func_0015AB80(1);
         }
         break;
     case 3:
-        if (sequence->Animations[0]->Frames->Marks[2] != 0xFFFF) {
-            frame = sequence->Animations[0]->Frames->Marks[2];
+        if (sequence->func_0015AB80(2) != 0xFFFF) {
+            frame = sequence->func_0015AB80(2);
         }
         break;
     case 4:
-        if (sequence->Animations[0]->Frames->Marks[3] != 0xFFFF) {
-            frame = sequence->Animations[0]->Frames->Marks[3];
+        if (sequence->func_0015AB80(3) != 0xFFFF) {
+            frame = sequence->func_0015AB80(3);
         }
         break;
     case 6:
@@ -241,7 +240,6 @@ void cAIUnknown46C0::func_0015F700()
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_0015F7C8__14cAIUnknown46C0);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_0015F7C8()
 {
     cBoarderSequence* sequences[12];
@@ -256,8 +254,8 @@ void cAIUnknown46C0::func_0015F7C8()
             }
         }
     }
-    for (int i = 0; i < Unknown24->Unknown79C.Unknown20; i++) {
-        cAIUnknown7C0* skeleton = &Unknown24->Unknown79C.Unknown24[i];
+    for (int i = 0; i < Unknown24->Unknown79C.getNumSkeletons(); i++) {
+        cAIUnknown7C0* skeleton = Unknown24->Unknown79C.getSkeleton(i);
         int id = skeleton->Unknown384;
         skeleton->func_00202868();
         for (int j = 0; j < count; j++) {
@@ -675,14 +673,13 @@ void cAIUnknown46C0::func_00160B20(cBoarderSequence* sequence)
 
 INCLUDE_ASM("_Unknown/tu_0015F060", func_00161118__14cAIUnknown46C0P16cBoarderSequencef);
 #ifdef SKIP_ASM
-// 96.2%, see doc/problematic_functions.md
 void cAIUnknown46C0::func_00161118(cBoarderSequence* sequence, float delta)
 {
     float weight = Unknown24->Unknown208.X;
     float speed = Unknown24->Unknown214.X;
     float amount = EA::Math::fAbs(speed);
-    int style = Unknown24->Unknown420;
     int kind = Unknown24->Unknown1DC;
+    int style = Unknown24->getUnknown420();
     sequence->Count = 2;
     sequence->Weights[0] = 1.0f - weight;
     sequence->Weights[1] = weight;
