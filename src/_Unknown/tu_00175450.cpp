@@ -493,7 +493,7 @@ void func_00176720(int* first, int* second, int* before, int* after)
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176850__9cBxCameraP15tCamDirectorCue);
 #ifdef SKIP_ASM
-// 88.5%, see doc/problematic_functions.md
+// 76.7%, see doc/problematic_functions.md
 // Starts the scene a cue names: finds the riders for its actors and gives each its animation and its place.
 void cBxCamera::func_00176850(tCamDirectorCue* cue)
 {
@@ -528,16 +528,11 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
                 used[after] = 1;
             } else if (who < 26) {
                 if (who >= 14) {
-                    int j = 0;
-                    if (D_00337C58->Unknown730->Unknown1C->getNumRiders() > 0) {
-                        do {
-                            cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(j);
-                            if (boarder->Unknown464->Unknown38 == who - 14) {
-                                used[j] = 1;
-                                break;
-                            }
-                            j++;
-                        } while (j < D_00337C58->Unknown730->Unknown1C->getNumRiders());
+                    for (int j = 0; j < D_00337C58->Unknown730->Unknown1C->getNumRiders(); j++) {
+                        if (D_00337C58->Unknown730->func_001814A8(j)->Unknown464->Unknown38 == who - 14) {
+                            used[j] = 1;
+                            break;
+                        }
                     }
                 }
             }
@@ -594,16 +589,11 @@ void cBxCamera::func_00176850(tCamDirectorCue* cue)
             case 23:
             case 24:
             case 25: {
-                int j = 0;
-                if (D_00337C58->Unknown730->Unknown1C->getNumRiders() > 0) {
-                    do {
-                        cBoarder* boarder = D_00337C58->Unknown730->func_001814A8(j);
-                        if (boarder->Unknown464->Unknown38 == who - 14) {
-                            rider = j;
-                            break;
-                        }
-                        j++;
-                    } while (j < D_00337C58->Unknown730->Unknown1C->getNumRiders());
+                for (int j = 0; j < D_00337C58->Unknown730->Unknown1C->getNumRiders(); j++) {
+                    if (D_00337C58->Unknown730->func_001814A8(j)->Unknown464->Unknown38 == who - 14) {
+                        rider = j;
+                        break;
+                    }
                 }
                 break;
             }

@@ -40,8 +40,7 @@ void CamPath::func_00170510(tCamTarget* targets)
         Unknown0C = 0.05f;
         tCamShot shot;
         CamCamera camera(Data->Names[0]);
-        tCamData* data = camera.func_0016DDA8();
-                data->func_0016E900(&shot, targets, 1, 0);
+        camera.func_0016DDA8()->func_0016E900(&shot, targets, 1, 0);
         Unknown10 = shot.Unknown00;
     }
 }
@@ -163,8 +162,7 @@ tCamShot CamPath::func_00170CA8(tCamTarget* targets, int* ended)
             int index = i - 1;
             if (Unknown04 + index >= 0 && Unknown04 + index < Data->Count) {
                 CamCamera camera(Data->Names[Unknown04 - 1 + i]);
-                tCamData* data = camera.func_0016DDA8();
-                data->func_0016E900(&shots[i], targets, 1, 0);
+                camera.func_0016DDA8()->func_0016E900(&shots[i], targets, 1, 0);
                 float time = 0.0f;
                 camera.func_0016DDB8()->func_001722E8(&shots[i], targets, 1, &time, 0, 0, 0.0f);
             }

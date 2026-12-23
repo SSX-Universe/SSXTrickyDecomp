@@ -20,6 +20,12 @@ CamRegion::CamRegion(const char* name)
 }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive name. An inline function: with the length written in place in func_00171500, GCC makes a 0 or 1 of the
+// comparison first, where retail branches on it.
+static inline float distance(const t3Vector& a, const t3Vector& b) { return ~(a - b); }
+#endif
+
 INCLUDE_ASM("_Unknown/tu_001714C0", func_00171500__9CamRegionP10tCamTarget);
 #ifdef SKIP_ASM
 // Whether the region's target is in the state the region is for.
@@ -28,8 +34,7 @@ int CamRegion::func_00171500(tCamTarget* targets)
     if (Data->Unknown184) {
         cBoarder* boarder = targets[Data->Unknown154].Boarder;
         if (boarder && boarder->Unknown57B0.Unknown08 > 0.33f) {
-            t3Vector offset = boarder->Unknown57B0.Unknown10 - targets[Data->Unknown154].Position;
-            if (~offset >= Data->Unknown188) {
+            if (distance(boarder->Unknown57B0.Unknown10, targets[Data->Unknown154].Position) >= Data->Unknown188) {
                 return 1;
             }
         }

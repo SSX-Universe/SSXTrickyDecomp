@@ -17,17 +17,16 @@ CamScene::CamScene(const char* name)
 
 INCLUDE_ASM("_Unknown/tu_001720C0", func_00172100__8CamSceneiP8t4VectorPf);
 #ifdef SKIP_ASM
-// 89.2%, see doc/problematic_functions.md
+// 63.4%, see doc/problematic_functions.md
 // Where one of the scene's riders stands. angle goes in as his own, and is turned with the stage area.
 int CamScene::func_00172100(int index, t4Vector* position, float* angle)
 {
     const tCamSceneData* data = Data;
     position->Vector.X = data->Actors[index].Position.Vector.X;
-    int area = data->Actors[index].Unknown1C;
     position->Vector.W = 1.0f;
     position->Vector.Y = data->Actors[index].Position.Vector.Y;
     position->Vector.Z = data->Actors[index].Position.Vector.Z;
-    return func_001777D0(area, position, angle);
+    return func_001777D0(data->Actors[index].Unknown1C, position, angle);
 }
 #endif
 

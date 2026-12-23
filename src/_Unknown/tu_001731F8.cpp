@@ -202,11 +202,11 @@ void cBxCamera::func_00173A98()
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00173C18__9cBxCamera);
 #ifdef SKIP_ASM
+// 71.7%, see doc/problematic_functions.md
 const tCamShot* cBxCamera::func_00173C18()
 {
-    cBxCamera* shared = &D_003368B0;
-    if (D_00337774 && this != shared) {
-        return shared->func_00173C18();
+    if (D_00337774 && this != &D_003368B0) {
+        return D_003368B0.func_00173C18();
     }
     return &Unknown42C;
 }
@@ -340,12 +340,12 @@ void cBxCamera::func_00173EB8()
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00173F60__9cBxCamerai);
 #ifdef SKIP_ASM
+// 70.8%, see doc/problematic_functions.md
 // The index of a target's rider.
 int cBxCamera::func_00173F60(int target)
 {
-    tCamTarget& followed = Unknown4E8[target];
     for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
-        if (followed.Boarder == D_00337C58->Unknown730->func_001814A8(i)) {
+        if (Unknown4E8[target].Boarder == D_00337C58->Unknown730->func_001814A8(i)) {
             return i;
         }
     }
@@ -393,6 +393,7 @@ float func_001741D0(float angle, float centre) { return minradian(angle - centre
 
 INCLUDE_ASM("_Unknown/tu_001731F8", func_00174238__9cBxCamera);
 #ifdef SKIP_ASM
+// 97.5%, see doc/problematic_functions.md
 // Moves the view (Unknown42C) towards where the camera wants it (Unknown484), or puts it there.
 void cBxCamera::func_00174238()
 {
@@ -408,13 +409,12 @@ void cBxCamera::func_00174238()
         } else {
             Unknown4DC = Unknown484.Unknown00;
         }
-        float divisor = 1.0f;
         float frames = Unknown484.Unknown48;
         if (frames < 50.0f && Unknown020 > 0.0f) {
             frames = Unknown020 * 20.0f + 10.0f;
         }
         if (Unknown00C < 3) {
-            Unknown42C.Unknown00 += divided(target - Unknown42C.Unknown00, divisor);
+            Unknown42C.Unknown00 += divided(target - Unknown42C.Unknown00, 1.0f);
         }
         if (Unknown484.Unknown30) {
             if (Unknown020 > 0.0f) {
