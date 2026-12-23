@@ -18,6 +18,26 @@ void cSitAndWaitControl::func_00105BC0(int arg)
 #endif
 
 INCLUDE_ASM("_Unknown/tu_00105BC0", func_00105C60__20cGetupFromSitControli);
+#ifdef SKIP_ASM
+void cGetupFromSitControl::func_00105C60(int previous)
+{
+    int id = Unknown46C0.func_0015FDD0(0);
+    if (id == 0x1FF || id == 0x221 || Unknown46C0.func_0015FF40(0)) {
+        if (id != 0x221) {
+            Unknown46C0.func_0015FCF8(0x221, 0, 5);
+        }
+        func_0011F608(3);
+        func_0011F610(2);
+        cBoarder* rider = this;
+        rider->Unknown150 += rider->Unknown180 * 416.66666f;
+    } else {
+        Unknown150 = t4Vector(0.0f, 0.0f, 0.0f, 0.0f);
+    }
+    cBoarder* rider = this;
+    rider->Unknown208.clear();
+    rider->Unknown1FC.clear();
+}
+#endif
 
 INCLUDE_ASM("_Unknown/tu_00105BC0", func_00105D80__17cGate2BaseControli);
 #ifdef SKIP_ASM

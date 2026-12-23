@@ -707,7 +707,9 @@ public:
     void func_00119C90(float first, float second, int third);
     void func_00118090();
     void func_00118298();
-    void func_00118610(int arg);
+    void func_00118610(int leave);
+    void func_00118C08(float ahead);
+    void func_0011A098(const t4Matrix& start);
     void func_00118830(int arg);
     void func_00119220(float value, int arg);
     void func_00119D30(float first, float second, int third);

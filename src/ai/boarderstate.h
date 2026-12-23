@@ -100,7 +100,9 @@ public:
     /* 0x150 */ float Unknown160; // read by the audio (func_0021A6F0)
     /* 0x154 */ char Unknown164[8];
     /* 0x15C */ int Unknown16C;
-    /* 0x160 */ char Unknown170[0x28];
+    /* 0x160 */ char Unknown170[0x10];
+    /* 0x170 */ t4Vector Unknown180;
+    /* 0x180 */ char Unknown190[8];
     /* 0x188 */ float Unknown198;
     /* 0x18C */ char Unknown19C[0x18];
     /* 0x1A4 */ int Unknown1B4;

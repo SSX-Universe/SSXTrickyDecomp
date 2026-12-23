@@ -51,6 +51,7 @@ public:
     // The rider's version starts at the segment of the last call.
     float func_00197250(const t4vect& position, t4vect* nearest, float* distance);
     float func_00197478(const t4vect& position, t4vect* nearest, float* distance, tAIUnknown390* last);
+    t4Vector func_00197738(float distance); // the direction there
     // The sum of the segments' lengths.
     float getLength() const;
 
@@ -84,6 +85,7 @@ class cPathSys {
 public:
     cEventPath* func_001982D0(t4vect* position, float distance);
     int func_00197F08(const t4vect& position, cAIPath** paths, int count);
+    int func_00198110(const t4vect& position, cEventPath** paths, int count);
     int loadTrackPaths(char* data); // SSX 3 names
     int loadAIPaths(char* data);
     // Replay frames identify the rider's event and AI paths by index.

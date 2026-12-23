@@ -426,10 +426,86 @@ void cBoarder::func_00118298()
 #endif
 
 INCLUDE_ASM("ai/boarder", func_00118610__8cBoarderi);
+#ifdef SKIP_ASM
+// 83.9%, see doc/problematic_functions.md
+// Picks the event path that fits where the rider is and where he is heading. With leave set, he must change paths.
+void cBoarder::func_00118610(int leave)
+{
+    t4Vector position = static_cast<const t4Vector&>(Unknown140) + 800.0f * !Unknown150;
+    cEventPath* paths[3];
+    t4Vector nearest;
+    float distance;
+    float best = 1e37f;
+    cEventPath* found = Unknown57A0;
+    int count = D_00337FB8.func_00198110(position, paths, 3);
+    for (int i = 0; i < count; i++) {
+        if (leave && paths[i] == Unknown57A0) {
+            continue;
+        }
+        float along = paths[i]->func_00197250(position, &nearest, &distance);
+        if (paths[i] == Unknown57A0 && fabsf(paths[i]->Unknown38 - Unknown374 - along) > 1600.0f) {
+            Unknown3B0.Unknown14 = -1;
+        }
+        t4Vector ahead = position - paths[i]->getPathPos(along + 800.0f, 0);
+        t4Vector away = static_cast<const t4Vector&>(Unknown140) - nearest;
+        float total = away * away + ahead * ahead;
+        if (total < best) {
+            found = paths[i];
+            best = total;
+        }
+    }
+    Unknown57A0 = found;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00118830__8cBoarderi);
 
-INCLUDE_ASM("ai/boarder", func_00118C08);
+INCLUDE_ASM("ai/boarder", func_00118C08__8cBoarderf);
+#ifdef SKIP_ASM
+// 99.9%, see doc/problematic_functions.md
+// Follows the AI path to a distance ahead of the rider, changing to another one when that fits better.
+void cBoarder::func_00118C08(float ahead)
+{
+    cAIPath* paths[6];
+    t4Vector nearest;
+    t4Vector position;
+    float distance;
+    cAIPath* found = 0;
+    float best = 1e37f;
+    float length = Unknown57A4->getLength();
+    if (Unknown344 + ahead <= length) {
+        position = Unknown57A4->getPathPos(Unknown344 + ahead, 0);
+    } else {
+        t4Vector direction = Unknown57A4->func_00197738(length);
+        t4Vector end = Unknown57A4->getPathPos(length, 0);
+        position = end + direction * (ahead - (length - Unknown344));
+    }
+    int count = D_00337FB8.func_00197F08(position, paths, 6);
+    for (int i = 0; i < count; i++) {
+        float along = paths[i]->func_00197250(position, &nearest, &distance);
+        if (paths[i]->getLength() - 200.0f < along) {
+            continue;
+        }
+        t4Vector onward = position - paths[i]->getPathPos(along + 800.0f, 0);
+        t4Vector away = position - nearest;
+        float total = away * away + onward * onward;
+        if (total < best) {
+            found = paths[i];
+            best = total;
+            if (found == Unknown57A4) {
+                found = 0;
+            }
+        }
+    }
+    if (found) {
+        Unknown57A4 = found;
+        Unknown390.Unknown14 = -1;
+    }
+    Unknown344 = Unknown57A4->func_00197478(position, &Unknown350, &Unknown348, &Unknown390);
+    Unknown360 = Unknown57A4->getPathPos(Unknown344 + 800.0f, 0);
+    Unknown340 = Unknown344;
+}
+#endif
 
 INCLUDE_ASM("ai/boarder", func_00118F10);
 
@@ -527,7 +603,36 @@ void cBoarder::func_0011A020(float first, float second, int index)
 }
 #endif
 
-INCLUDE_ASM("ai/boarder", func_0011A098);
+INCLUDE_ASM("ai/boarder", func_0011A098__8cBoarderRC8t4Matrix);
+#ifdef SKIP_ASM
+// 98.3%, see doc/problematic_functions.md
+// Puts the rider at his place by a start position: 300 units to the side of it, ahead of it or both.
+void cBoarder::func_0011A098(const t4Matrix& start)
+{
+    t4Vector position;
+    position = t4Vector(start.Rows[3]);
+    t4Vector offset(0.0f, 0.0f, 0.0f, 0.0f);
+    if (Unknown460 == 0) {
+        offset = t4Vector(-1.0f, 0.0f, 0.0f, 0.0f);
+    } else if (Unknown460 == 1) {
+        offset = t4Vector(-1.0f, 1.0f, 0.0f, 0.0f);
+    } else if (Unknown460 == 2) {
+        offset = t4Vector(0.0f, 1.0f, 0.0f, 0.0f);
+    } else if (Unknown460 == 3) {
+        offset = t4Vector(1.0f, 1.0f, 0.0f, 0.0f);
+    } else if (Unknown460 == 4) {
+        offset = t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
+    }
+    offset = start * offset * 300.0f;
+    position += offset;
+    t4Vector direction = start * t4Vector(0.0f, 1.0f, 0.0f, 0.0f);
+    float angle = getDirection(direction.Vector.X, direction.Vector.Y);
+    func_0011CAE8(position, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), 0, angle, 0.0f);
+    if (Unknown38 >= 0) {
+        (D_00337C58->Unknown730->Views + Unknown38)->Unknown10->func_00177DB0();
+    }
+}
+#endif
 
 // Descriptive name: whether an event of a type has begun since the previous mask.
 static inline int isEventNew(int previous, int current, int type)
