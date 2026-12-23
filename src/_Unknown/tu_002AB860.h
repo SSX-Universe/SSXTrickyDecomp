@@ -24,14 +24,14 @@ public:
     virtual void unknownSlot27();
     void func_002ABA70(int value);
     // Sets the screen that follows. Retail's copy is among the unit's inline functions, and cFE3D::func_00182068 has it in
-    // line; it only matches when 0x15C has the type of cFE3D's own pointer to this screen (UnknownF8).
-    void func_002ABB50(cFE3DState* value) { Unknown15C = static_cast<cFE3DStateVideo*>(value); }
+    // line.
+    void func_002ABB50(cFE3DState* value) { Unknown15C = value; }
     void func_002ABB58(const char* value);
 
     /* 0x54 */ char Unknown54[0x100];
     /* 0x154 */ cVideoPlayer* Unknown154;
     /* 0x158 */ int Unknown158;
-    /* 0x15C */ cFE3DStateVideo* Unknown15C; // the screen that follows
+    /* 0x15C */ cFE3DState* Unknown15C; // the screen that follows
 };
 
 #endif /* TU_002AB860_H */

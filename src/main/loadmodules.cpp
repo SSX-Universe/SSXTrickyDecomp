@@ -384,6 +384,7 @@ void cFlakeSpinnerLoad::func_002449F8(tSpinnerSlot* slots)
 
 INCLUDE_ASM("main/loadmodules", unknownSlot6__17cFlakeSpinnerLoad);
 #ifdef SKIP_ASM
+// 98.9%, see doc/problematic_functions.md
 void cFlakeSpinnerLoad::unknownSlot6()
 {
     cPS2GraphicsMan* graphics = D_00337C58->Unknown724;

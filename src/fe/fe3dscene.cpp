@@ -425,9 +425,9 @@ void cFE3D::func_00182068()
         intro->func_002ABB50(D_003471FC);
         intro->func_00276460();
         UnknownF8 = new ("f3dstvid", 0x10) cFE3DStateVideo;
-        UnknownF8->func_002ABB58("data/video/eabig.mpc");
-        UnknownF8->func_002ABA70(0);
-        UnknownF8->func_002ABB50(intro);
+        static_cast<cFE3DStateVideo*>(UnknownF8)->func_002ABB58("data/video/eabig.mpc");
+        static_cast<cFE3DStateVideo*>(UnknownF8)->func_002ABA70(0);
+        static_cast<cFE3DStateVideo*>(UnknownF8)->func_002ABB50(intro);
         UnknownF8->func_00276460();
         UnknownA8.func_00275B10(UnknownF8);
         D_0032B390.Unknown3260 = 2;
@@ -440,7 +440,7 @@ void cFE3D::func_00182068()
 
 INCLUDE_ASM("fe/fe3dscene", Init__5cFE3D);
 #ifdef SKIP_ASM
-// 99.0%, see doc/problematic_functions.md
+// 98.7%, see doc/problematic_functions.md
 void cFE3D::unknownSlot1()
 {
     int flags = D_003BB978;
@@ -493,8 +493,7 @@ void cFE3D::unknownSlot1()
         char* slot = D_0032B390.func_00164318(i);
         if (slot != 0 && *slot >= 0) {
             Unknown74[*slot]->Unknown44 = i;
-            tFE3DSceneEntry& entry = Unknown7C[i];
-            entry.Unknown1 = func_002658E8(D_0032B390.func_00164330(*slot));
+            Unknown7C[i].Unknown1 = func_002658E8(D_0032B390.func_00164330(*slot));
         }
     }
     if (D_0032B390.func_00164288() == 0) {
@@ -528,7 +527,8 @@ void cFE3D::unknownSlot1()
             geometry.func_00269AD0(&position);
         }
         // How far the character is from the axis the group turns around.
-        position.Vector.X = EA::Math::fSqrt(EA::Math::fAbs(position.Vector.X) * EA::Math::fAbs(position.Vector.X) + EA::Math::fAbs(position.Vector.Y) * EA::Math::fAbs(position.Vector.Y));
+        position.Vector.X = EA::Math::fSqrt(EA::Math::fAbs(position.Vector.X) * EA::Math::fAbs(position.Vector.X)
+                                            + EA::Math::fAbs(position.Vector.Y) * EA::Math::fAbs(position.Vector.Y));
         position.Vector.W = 1.0f;
         position.Vector.Y = 0.0f;
         Unknown60 = position;
@@ -576,13 +576,13 @@ void cFE3D::unknownSlot1()
         UnknownA4 = reinterpret_cast<tFE3DSceneUnknownA4*>(new ("fe3dsound", 0) cFE3DSound(static_cast<char>(D_003471F8)));
         UnknownA4->unknownSlot34();
     }
-    int start = D_0032B390.Unknown3260;
     D_00337C58->Unknown08 = 9;
-    switch (start) {
+    switch (D_0032B390.Unknown3260) {
     case 16: {
         t3Vector colour(0.0f, 0.0f, 0.0f);
         func_001FF648(D_00337C58->Unknown72C, colour, 3, 0.0f, 1.0f, 0.5f);
     }
+        // falls through
     case 1:
     case 2:
     case 4:
@@ -647,7 +647,7 @@ int cFE3D::unknownSlot6()
         graphics->PopView();
     } else {
         if (UnknownF8 != 0) {
-            UnknownF8->unknownSlot27();
+            static_cast<cFE3DStateVideo*>(UnknownF8)->unknownSlot27();
         }
         graphics->DrawFrame();
     }
@@ -696,7 +696,7 @@ void cFE3D::unknownSlot5()
         } else if (!static_cast<cFE3DState*>(UnknownA8.Unknown00.last())->func_00276430() && ++UnknownF4 > 3600) {
             // Nobody has played for a minute: show the introduction.
             UnknownF8 = new ("f3dstvid", 0x10) cFE3DStateVideo;
-            UnknownF8->func_002ABB58("data/video/ssxintro.mpc");
+            static_cast<cFE3DStateVideo*>(UnknownF8)->func_002ABB58("data/video/ssxintro.mpc");
             UnknownF8->func_00276460();
             UnknownA8.func_00275B10(UnknownF8);
         }

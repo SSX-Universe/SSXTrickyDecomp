@@ -235,7 +235,7 @@ public:
     /* 0xA8 */ cFE3DUnknown2759F0 UnknownA8; // the open screens
     /* 0xF0 */ int UnknownF0;
     /* 0xF4 */ int UnknownF4;
-    /* 0xF8 */ cFE3DStateVideo* UnknownF8; // the movie, drawn instead of the scene
+    /* 0xF8 */ cFE3DState* UnknownF8; // the movie, drawn instead of the scene
     /* 0xFC */ cFE3DMovieGeometry* UnknownFC[10];
     /* 0x124 */ cVideoStreamMan* Unknown124;
 };
