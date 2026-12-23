@@ -26,7 +26,8 @@ inline void gGenPatchMinMax(tAIFwdInfo* cell, const t4Vector* v00, const t4Vecto
     }
 }
 
-// Builds the unit normal of the triangle a, b, c on first use, 1.0e10 meaning not built (gGenPatchNormal in the PSP build of SSX 3).
+// Builds the unit normal of the triangle a, b, c on first use, 1.0e10 meaning not built (gGenPatchNormal in the PSP
+// build of SSX 3).
 inline void gGenPatchNormal(t4Vector& normal, const t4Vector& a, const t4Vector& b, const t4Vector& c)
 {
     if (normal.Vector.X == 1.0e10f) {
@@ -80,7 +81,8 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
             gGenPatchNormal(cachedCell->mNorm0, *v11, *v10, *v01);
             if (IsTriInt(*v11, *v10, *v01, cachedCell->mNorm0, point, normal, t)) {
                 if (Precision == kIntPrecision_High) {
-                    IntersectSubPatch(patch, hint->mU * uvScale + uvOffset, hint->mV * uvScale + uvOffset, point, normal, t);
+                    IntersectSubPatch(patch, hint->mU * uvScale + uvOffset, hint->mV * uvScale + uvOffset, point,
+                                      normal, t);
                 }
                 return true;
             }
@@ -88,7 +90,8 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
             gGenPatchNormal(cachedCell->mNorm1, *v01, *v10, *v00);
             if (IsTriInt(*v01, *v10, *v00, cachedCell->mNorm1, point, normal, t)) {
                 if (Precision == kIntPrecision_High) {
-                    IntersectSubPatch(patch, hint->mU * uvScale + uvOffset, hint->mV * uvScale + uvOffset, point, normal, t);
+                    IntersectSubPatch(patch, hint->mU * uvScale + uvOffset, hint->mV * uvScale + uvOffset, point,
+                                      normal, t);
                 }
                 return true;
             }

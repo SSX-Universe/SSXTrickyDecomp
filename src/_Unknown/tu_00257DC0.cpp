@@ -503,7 +503,8 @@ inline int clampCell(int value, int low, int high)
     return value < low ? low : high < value ? high : value;
 }
 
-// The columns and rows of terrain groups a test can touch. Descriptive names; three functions have the three steps inline.
+// The columns and rows of terrain groups a test can touch. Descriptive names; three functions have the three steps
+// inline.
 inline void resetCellRange(int& minX, int& minY, int& maxX, int& maxY)
 {
     minX = 0x7FFFFFFF;
@@ -543,7 +544,8 @@ inline void addToCellRange(float x, float y, int& minX, int& minY, int& maxX, in
     }
 }
 
-// Descriptive names: a group's place in the table, and the group at a column and row. x and y are kept inside the course.
+// Descriptive names: a group's place in the table, and the group at a column and row. x and y are kept inside the
+// course.
 inline int getGroupIndex(cObjUnknown346488* table, int x, int y)
 {
     int column = clampCell(x, 0, table->Resolver.Table->Unknown2C - 1);
@@ -669,7 +671,7 @@ inline t4Vector splineSlope(const t4Matrix& emat, float w)
     return emat * v;
 }
 
-// 99.2%, see doc/problematic_functions.md
+// 95.6%, see doc/problematic_functions.md
 bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4Vector& direction, tIntersectInfo* info)
 {
     bool found = false;
@@ -686,12 +688,14 @@ bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4V
             if (group && isNear(asVector(group->BBoxMin), asVector(group->BBoxMax), position, 300.0f)) {
                 for (int i = 0; i < D_00346488.Resolver.Table->NumINodes; i++) {
                     const tPS2INode* node = &group->Unknown38INodes[i];
-                    if (!node->isEmpty() && isNear(asVector(node->BBoxMin), asVector(node->BBoxMax), position, 300.0f) &&
+                    if (!node->isEmpty() &&
+                        isNear(asVector(node->BBoxMin), asVector(node->BBoxMax), position, 300.0f) &&
                         node->NumSplinesInside) {
                         for (int j = 0; j < node->NumSplinesInside; j++) {
                             const tAIUnknownRef80* segment = node->Splines[j].Pointer;
                             const tAIUnknownRef28* spline = segment->Spline;
-                            if (!spline->isHidden() && isNear(segment->Unknown5C, segment->Unknown68, position, 300.0f)) {
+                            if (!spline->isHidden() &&
+                                isNear(segment->Unknown5C, segment->Unknown68, position, 300.0f)) {
                                 // The chord nearest the point, then a golden section search around it (SSX 3's
                                 // staticSplineSegmentIntersect).
                                 int k;
@@ -702,12 +706,12 @@ bool func_00259330(cObjUnknown346488* table, const t4Vector& position, const t4V
                                 float x0 = 0.0f;
                                 float x3 = 1.0f;
                                 t4Vector nextp;
+                                t4Vector chord;
                                 lastp = splineEval(segment->Unknown00, x0);
                                 float closestDist = ~(position - lastp);
                                 int closest = 0;
                                 for (k = 1; k < 5; k++) {
                                     nextp = splineEval(segment->Unknown00, k * 0.25f);
-                                    t4Vector chord;
                                     chord = nextp - lastp;
                                     float t = ((position - lastp) * chord) / (chord * chord);
                                     if (t < 0.0f) {
@@ -904,14 +908,20 @@ void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRen
     const t4Vector& point = *static_cast<const t4Vector*>(position);
     float x = point.Vector.X;
     float y = point.Vector.Y;
-    int column = EA::Math::floatToInt((x - table->Resolver.Table->Unknown04 + table->Resolver.Table->Unknown28) / table->Resolver.Table->Unknown28) - 1;
-    int row = EA::Math::floatToInt((y - table->Resolver.Table->Unknown08 + table->Resolver.Table->Unknown28) / table->Resolver.Table->Unknown28) - 1;
+    int column = EA::Math::floatToInt((x - table->Resolver.Table->Unknown04 + table->Resolver.Table->Unknown28) /
+                                         table->Resolver.Table->Unknown28) - 1;
+    int row = EA::Math::floatToInt((y - table->Resolver.Table->Unknown08 + table->Resolver.Table->Unknown28) /
+                                      table->Resolver.Table->Unknown28) - 1;
     const tPS2TGroup* group = getGroup(table, column, row);
     if (!group) {
         return;
     }
-    t3Vector centre = asVector3(t4Vector(column * table->Resolver.Table->Unknown28 + table->Resolver.Table->Unknown28 * 0.5f + table->Resolver.Table->Unknown04,
-                                         row * table->Resolver.Table->Unknown28 + table->Resolver.Table->Unknown28 * 0.5f + table->Resolver.Table->Unknown08, 0.0f, 1.0f));
+    t3Vector centre = asVector3(
+        t4Vector(column * table->Resolver.Table->Unknown28 + table->Resolver.Table->Unknown28 * 0.5f +
+                     table->Resolver.Table->Unknown04,
+                 row * table->Resolver.Table->Unknown28 + table->Resolver.Table->Unknown28 * 0.5f +
+                     table->Resolver.Table->Unknown08,
+                 0.0f, 1.0f));
     const tPS2INode* node =
         table->func_00260D08(group, x - centre.Vector.X, y - centre.Vector.Y);
     const tLightRef* lights = node->LightsCrossing;
@@ -968,7 +978,8 @@ void func_0025A160(cObjUnknown346488* table, const t4vect* position, tBoarderRen
                 float distance = ~direction;
                 direction /= distance;
                 float intensity = lightFalloff(light->Unknown50, distance);
-                tBoarderRenderVector colour(0.0f, light->Unknown10.Vector.X * intensity, light->Unknown10.Vector.Y * intensity,
+                tBoarderRenderVector colour(0.0f, light->Unknown10.Vector.X * intensity,
+                                            light->Unknown10.Vector.Y * intensity,
                                             light->Unknown10.Vector.Z * intensity);
                 if (tinted && !(light->Unknown04 & 0x200)) {
                     tintLight(colour, tint);
@@ -1145,8 +1156,10 @@ float func_0025B878(cObjUnknown346488* table, cWorldIntersectType* test, tInters
                             tInstanceRecord* inst = node->Models[j];
                             if ((inst->m_iFlags & 0x20) && inst->UnknownEC->SurfaceType == -1) {
                                 if (inst->m_pActiveNode && inst->m_pActiveNode->func_0017DD78()) {
-                                    t4Vector boxMin = t4Vector(inst->m_fvMin, 1.0f) - getMatrixPosition(inst->m_fmTransform);
-                                    t4Vector boxMax = t4Vector(inst->m_fvMax, 1.0f) - getMatrixPosition(inst->m_fmTransform);
+                                    t4Vector boxMin =
+                                        t4Vector(inst->m_fvMin, 1.0f) - getMatrixPosition(inst->m_fmTransform);
+                                    t4Vector boxMax =
+                                        t4Vector(inst->m_fvMax, 1.0f) - getMatrixPosition(inst->m_fmTransform);
                                     float low = boxMin.Vector.X;
                                     if (boxMin.Vector.Y < low) {
                                         low = boxMin.Vector.Y;

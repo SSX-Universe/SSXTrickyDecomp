@@ -4,8 +4,8 @@
 #include "math/matrix.h"
 #include "math/vector.h"
 
-// The object at D_00346480 that cAIFwdDiffCache runs the VU0 patch tesselation through (unnamed class; the SSX 3 decomp's
-// tVu0Patch). The last three methods are EA's hand-written VU0 code.
+// The object at D_00346480 that cAIFwdDiffCache runs the VU0 patch tesselation through (unnamed class; the SSX 3
+// decomp's tVu0Patch). The last three methods are EA's hand-written VU0 code.
 class cUnknown346480 {
 public:
     cUnknown346480() : Channel(0) {}

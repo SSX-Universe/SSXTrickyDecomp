@@ -138,7 +138,8 @@ void cAIFwdDiffCache::func_00251EF8(int count)
 
 INCLUDE_ASM("intersect/aifwddiff", func_00251F50__15cAIFwdDiffCachePC12tPatchRecordPP10tAIFwdDiff);
 #ifdef SKIP_ASM
-// Returns the patch's cached forward differences; a patch that isn't there takes the least used slot (SSX 3's GetFwdDiff).
+// Returns the patch's cached forward differences; a patch that isn't there takes the least used slot (SSX 3's
+// GetFwdDiff).
 void cAIFwdDiffCache::func_00251F50(const tPatchRecord* patch, tAIFwdDiff** diff)
 {
     tAIFwdDiff* entry = reinterpret_cast<tAIFwdDiff*>(Data);
