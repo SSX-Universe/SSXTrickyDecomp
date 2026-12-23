@@ -19,20 +19,27 @@
 #define GS_CSR GS_REG(0x12001000)
 #define GS_BUSDIR GS_REG(0x12001040)
 
-// GS primitive data in the two packed forms the packets use.
-#define GS_UV(u, v) ((u) | static_cast<unsigned long>(v) << 16)
-#define GS_XYZ(x, y, z) ((x) | static_cast<unsigned long>(y) << 16 | (z))
-
-// Descriptive name: the RGBAQ value of a colour, without its alpha: 128 is full, and Q is 1.0.
-static inline unsigned long packColour(float red, float green, float blue)
+static inline int floatBits(float value)
 {
-    union {
-        float Value;
-        int Bits;
-    } q;
-    q.Value = 1.0f;
-    return static_cast<int>(red * 128.0f) | static_cast<unsigned long>(static_cast<int>(green * 128.0f)) << 8 |
-           static_cast<unsigned long>(static_cast<int>(blue * 128.0f)) << 16 | static_cast<unsigned long>(q.Bits) << 32;
+    return *reinterpret_cast<int*>(&value);
+}
+
+// Descriptive names, for the next three: the GS registers of the packets below, packed into one doubleword each.
+static inline unsigned long packUV(int u, int v)
+{
+    return static_cast<unsigned long>(u) | static_cast<unsigned long>(v) << 16;
+}
+
+static inline unsigned long packXYZ(int x, int y, int z)
+{
+    return static_cast<unsigned long>(x) | static_cast<unsigned long>(y) << 16 | static_cast<unsigned long>(z) << 32;
+}
+
+static inline unsigned long packRGBAQ(int red, int green, int blue, int alpha, float q)
+{
+    return static_cast<unsigned long>(red) | static_cast<unsigned long>(green) << 8 |
+           static_cast<unsigned long>(blue) << 16 | static_cast<unsigned long>(alpha) << 24 |
+           static_cast<unsigned long>(floatBits(q)) << 32;
 }
 #endif
 
@@ -205,28 +212,28 @@ void cPS2LensFXObjNode::func_001EAB88()
 
 INCLUDE_ASM("_Unknown/tu_001EA408", func_001EAB90__17cPS2LensFXObjNodeP9tLensHalo);
 #ifdef SKIP_ASM
-// 30.4%, see doc/problematic_functions.md
+// 33.1%, see doc/problematic_functions.md
 void cPS2LensFXObjNode::func_001EAB90(tLensHalo* halo)
 {
     if (halo->Active) {
         cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
         int offsetX = 0x800 - graphics->FrameWidth / 2;
         int offsetY = 0x800 - graphics->FrameHeight / 2;
-        float alpha = halo->Unknown48 * halo->Visibility;
-        unsigned long colour = packColour(halo->Red, halo->Green, halo->Blue);
-        unsigned long z = static_cast<unsigned long>(static_cast<int>(halo->Unknown20)) << 32;
-        int x0, y0, x1, y1, u0, v0, u1, v1;
-        int level;
+        float level = halo->Unknown48 * halo->Visibility;
+        int red = static_cast<int>(halo->Red * 128.0f);
+        int green = static_cast<int>(halo->Green * 128.0f);
+        int blue = static_cast<int>(halo->Blue * 128.0f);
+        int z = static_cast<int>(halo->Unknown20);
         unsigned long* packet = &Packet[PacketSize];
-        x0 = (offsetX + halo->Quads[0].X) << 4;
-        y0 = (offsetY + halo->Quads[0].Y) << 4;
-        x1 = (offsetX + (halo->Quads[0].X + halo->Quads[0].W)) << 4;
-        y1 = (offsetY + (halo->Quads[0].Y + halo->Quads[0].H)) << 4;
-        u0 = halo->Quads[0].U << 4;
-        v0 = halo->Quads[0].V << 4;
-        u1 = (halo->Quads[0].U + halo->Quads[0].UW) << 4;
-        v1 = (halo->Quads[0].V + halo->Quads[0].VH) << 4;
-        level = static_cast<int>(alpha * Unknown2FC4[0] * 128.0f);
+        int alpha = static_cast<int>(level * Unknown2FC4[0] * 128.0f);
+        int x0 = (offsetX + halo->Quads[0].X) << 4;
+        int y0 = (offsetY + halo->Quads[0].Y) << 4;
+        int x1 = (offsetX + (halo->Quads[0].X + halo->Quads[0].W)) << 4;
+        int y1 = (offsetY + (halo->Quads[0].Y + halo->Quads[0].H)) << 4;
+        int u0 = halo->Quads[0].U << 4;
+        int v0 = halo->Quads[0].V << 4;
+        int u1 = ((halo->Quads[0].U + halo->Quads[0].UW) << 4) - 16;
+        int v1 = ((halo->Quads[0].V + halo->Quads[0].VH) << 4) - 16;
         packet[0] = 0x1000000F;
         packet[1] = 0;
         packet[2] = 0;
@@ -234,33 +241,33 @@ void cPS2LensFXObjNode::func_001EAB90(tLensHalo* halo)
         packet[4] = 0x6400000000008001;
         packet[5] = 0x535310;
         packet[6] = 0x156;
-        packet[7] = colour | static_cast<unsigned long>(level) << 24;
-        packet[8] = GS_UV(u0, v0);
-        packet[9] = GS_XYZ(x0, y0, z);
-        packet[10] = GS_UV(u1 - 16, v1 - 16);
-        packet[11] = GS_XYZ(x1, y1, z);
+        packet[7] = packRGBAQ(red, green, blue, alpha, 1.0f);
+        packet[8] = packUV(u0, v0);
+        packet[9] = packXYZ(x0, y0, z);
+        packet[10] = packUV(u1, v1);
+        packet[11] = packXYZ(x1, y1, z);
+        alpha = static_cast<int>(level * Unknown2FC4[1] * 128.0f);
         x0 = (offsetX + halo->Quads[1].X) << 4;
         y0 = (offsetY + halo->Quads[1].Y) << 4;
         x1 = (offsetX + (halo->Quads[1].X + halo->Quads[1].W)) << 4;
         y1 = (offsetY + (halo->Quads[1].Y + halo->Quads[1].H)) << 4;
         u0 = halo->Quads[1].U << 4;
         v0 = halo->Quads[1].V << 4;
-        u1 = (halo->Quads[1].U + halo->Quads[1].UW) << 4;
-        v1 = (halo->Quads[1].V + halo->Quads[1].VH) << 4;
-        level = static_cast<int>(alpha * Unknown2FC4[1] * 128.0f);
+        u1 = ((halo->Quads[1].U + halo->Quads[1].UW) << 4) - 16;
+        v1 = ((halo->Quads[1].V + halo->Quads[1].VH) << 4) - 16;
         packet[12] = 0x6400000000008001;
         packet[13] = 0x535310;
         packet[14] = 0x156;
-        packet[15] = colour | static_cast<unsigned long>(level) << 24;
-        packet[16] = GS_UV(u0, v0);
-        packet[17] = GS_XYZ(x0, y0, z);
-        packet[18] = GS_UV(u1 - 16, v1 - 16);
-        packet[19] = GS_XYZ(x1, y1, z);
-        level = static_cast<int>(alpha * Unknown2FC4[2] * 128.0f);
+        packet[15] = packRGBAQ(red, green, blue, alpha, 1.0f);
+        packet[16] = packUV(u0, v0);
+        packet[17] = packXYZ(x0, y0, z);
+        packet[18] = packUV(u1, v1);
+        packet[19] = packXYZ(x1, y1, z);
+        alpha = static_cast<int>(level * Unknown2FC4[2] * 128.0f);
         u0 = halo->U << 4;
         v0 = halo->V << 4;
-        u1 = (halo->U + halo->UW) << 4;
-        v1 = (halo->V + halo->VH) << 4;
+        u1 = ((halo->U + halo->UW) << 4) - 16;
+        v1 = ((halo->V + halo->VH) << 4) - 16;
         x0 = (offsetX + static_cast<int>(halo->Corners[0].X)) << 4;
         y0 = (offsetY + static_cast<int>(halo->Corners[0].Y)) << 4;
         x1 = (offsetX + static_cast<int>(halo->Corners[1].X)) << 4;
@@ -272,15 +279,15 @@ void cPS2LensFXObjNode::func_001EAB90(tLensHalo* halo)
         packet[20] = 0xA400000000008001;
         packet[21] = 0x5353535310;
         packet[22] = 0x154;
-        packet[23] = colour | static_cast<unsigned long>(level) << 24;
-        packet[24] = GS_UV(u0, v0);
-        packet[25] = GS_XYZ(x0, y0, 0x100000000);
-        packet[26] = GS_UV(u1 - 16, v0);
-        packet[27] = GS_XYZ(x1, y1, 0x100000000);
-        packet[28] = GS_UV(u0, v1 - 16);
-        packet[29] = GS_XYZ(x2, y2, 0x100000000);
-        packet[30] = GS_UV(u1 - 16, v1 - 16);
-        packet[31] = GS_XYZ(x3, y3, 0x100000000);
+        packet[23] = packRGBAQ(red, green, blue, alpha, 1.0f);
+        packet[24] = packUV(u0, v0);
+        packet[25] = packXYZ(x0, y0, 1);
+        packet[26] = packUV(u1, v0);
+        packet[27] = packXYZ(x1, y1, 1);
+        packet[28] = packUV(u0, v1);
+        packet[29] = packXYZ(x2, y2, 1);
+        packet[30] = packUV(u1, v1);
+        packet[31] = packXYZ(x3, y3, 1);
         PacketSize += 32;
     }
 }
@@ -288,53 +295,70 @@ void cPS2LensFXObjNode::func_001EAB90(tLensHalo* halo)
 
 INCLUDE_ASM("_Unknown/tu_001EA408", func_001EB0A8__17cPS2LensFXObjNodeP8tLensSun);
 #ifdef SKIP_ASM
-// 42.5%, see doc/problematic_functions.md
+// 45.5%, see doc/problematic_functions.md
 void cPS2LensFXObjNode::func_001EB0A8(tLensSun* sun)
 {
     if (sun->Active) {
         cPS2GraphicsMan* graphics = D_00337C58->Unknown724;
         int offsetX = 0x800 - graphics->FrameWidth / 2;
         int offsetY = 0x800 - graphics->FrameHeight / 2;
-        unsigned long z = static_cast<unsigned long>(static_cast<int>(sun->Unknown20)) << 32;
-        Packet[PacketSize] = 0x10000005;
-        Packet[PacketSize + 1] = 0;
-        Packet[PacketSize + 2] = 0;
-        Packet[PacketSize + 3] = 0x5000000400000000;
-        Packet[PacketSize + 4] = 0x6400000000008001;
-        Packet[PacketSize + 5] = 0x535310;
-        Packet[PacketSize + 6] = 0x156;
-        Packet[PacketSize + 7] = packColour(sun->Red, sun->Green, sun->Blue) |
-                    static_cast<unsigned long>(static_cast<int>(sun->Visibility * Unknown2FC4[3] * 128.0f)) << 24;
-        Packet[PacketSize + 8] = GS_UV(sun->Quad.U << 4, sun->Quad.V << 4);
-        Packet[PacketSize + 9] = GS_XYZ((offsetX + sun->Quad.X) << 4, (offsetY + sun->Quad.Y) << 4, z);
-        Packet[PacketSize + 10] = GS_UV(((sun->Quad.U + sun->Quad.UW) << 4) - 16, ((sun->Quad.V + sun->Quad.VH) << 4) - 16);
-        Packet[PacketSize + 11] = GS_XYZ((offsetX + (sun->Quad.X + sun->Quad.W)) << 4,
-                            (offsetY + (sun->Quad.Y + sun->Quad.H)) << 4, z);
+        int z = static_cast<int>(sun->Unknown20);
+        int red = static_cast<int>(sun->Red * 128.0f);
+        int green = static_cast<int>(sun->Green * 128.0f);
+        int blue = static_cast<int>(sun->Blue * 128.0f);
+        int alpha = static_cast<int>(sun->Visibility * Unknown2FC4[3] * 128.0f);
+        int x0 = (offsetX + sun->Quad.X) << 4;
+        int y0 = (offsetY + sun->Quad.Y) << 4;
+        int x1 = (offsetX + (sun->Quad.X + sun->Quad.W)) << 4;
+        int y1 = (offsetY + (sun->Quad.Y + sun->Quad.H)) << 4;
+        unsigned long* packet = &Packet[PacketSize];
+        packet[0] = 0x10000005;
+        packet[1] = 0;
+        packet[2] = 0;
+        packet[3] = 0x5000000400000000;
+        packet[4] = 0x6400000000008001;
+        packet[5] = 0x535310;
+        packet[6] = 0x156;
+        packet[7] = packRGBAQ(red, green, blue, alpha, 1.0f);
+        packet[8] = packUV(sun->Quad.U << 4, sun->Quad.V << 4);
+        packet[9] = packXYZ(x0, y0, z);
+        packet[10] = packUV(((sun->Quad.U + sun->Quad.UW) << 4) - 16, ((sun->Quad.V + sun->Quad.VH) << 4) - 16);
+        packet[11] = packXYZ(x1, y1, z);
         PacketSize += 12;
         int numRays = sun->NumPoints - 1;
-        Packet[PacketSize] = (numRays * 3 + 4) | 0x10000000;
-        Packet[PacketSize + 1] = 0;
-        Packet[PacketSize + 2] = 0;
-        Packet[PacketSize + 3] = static_cast<unsigned long>((numRays * 3 + 3) | 0x50000000) << 32;
-        Packet[PacketSize + 4] = 0x1400000000008001;
-        Packet[PacketSize + 5] = 0;
-        Packet[PacketSize + 6] = 0x14B;
-        Packet[PacketSize + 7] = 0;
-        Packet[PacketSize + 8] = (numRays | 0x8000) | 0x6400000000000000;
-        Packet[PacketSize + 9] = 0x515151;
+        packet = &Packet[PacketSize];
+        packet[0] = (numRays * 3 + 4) | 0x10000000;
+        packet[1] = 0;
+        packet[2] = 0;
+        packet[3] = static_cast<unsigned long>((numRays * 3 + 3) | 0x50000000) << 32;
+        packet[4] = 0x1400000000008001;
+        packet[5] = 0;
+        packet[6] = 0x14B;
+        packet[7] = 0;
+        packet[8] = (numRays | 0x8000) | 0x6400000000000000;
+        packet[9] = 0x515151;
         PacketSize += 10;
-        float alpha = sun->Visibility * Unknown2FC4[4];
+        float level = sun->Visibility * Unknown2FC4[4] * 128.0f;
         int centreX = (offsetX + static_cast<int>(sun->Centre.X)) << 4;
         int centreY = (offsetY + static_cast<int>(sun->Centre.Y)) << 4;
+        red = static_cast<int>(sun->RayRed * 128.0f);
+        green = static_cast<int>(sun->RayGreen * 128.0f);
+        blue = static_cast<int>(sun->RayBlue * 128.0f);
         for (int i = 0; i < sun->NumPoints - 1; i++) {
-            unsigned long colour = packColour(sun->RayRed, sun->RayGreen, sun->RayBlue);
-            tLensPoint* point = &sun->Points[i];
-            Packet[PacketSize] = colour | static_cast<unsigned long>(static_cast<int>(alpha * sun->Alphas[i].Centre * 128.0f)) << 24;
-            Packet[PacketSize + 1] = GS_XYZ(centreX, centreY, z);
-            Packet[PacketSize + 2] = colour | static_cast<unsigned long>(static_cast<int>(alpha * sun->Alphas[i].Edge * sun->Alphas[i].Centre * 128.0f)) << 24;
-            Packet[PacketSize + 3] = GS_XYZ((offsetX + static_cast<int>(point[0].X)) << 4, (offsetY + static_cast<int>(point[0].Y)) << 4, z);
-            Packet[PacketSize + 4] = colour | static_cast<unsigned long>(static_cast<int>(alpha * sun->Alphas[i + 1].Edge * sun->Alphas[i].Centre * 128.0f)) << 24;
-            Packet[PacketSize + 5] = GS_XYZ((offsetX + static_cast<int>(point[1].X)) << 4, (offsetY + static_cast<int>(point[1].Y)) << 4, z);
+            x0 = (offsetX + static_cast<int>((sun->Points + i)->X)) << 4;
+            y0 = (offsetY + static_cast<int>((sun->Points + i)->Y)) << 4;
+            x1 = (offsetX + static_cast<int>((sun->Points + i + 1)->X)) << 4;
+            y1 = (offsetY + static_cast<int>((sun->Points + i + 1)->Y)) << 4;
+            alpha = static_cast<int>(level * sun->Alphas[i].Centre);
+            packet = &Packet[PacketSize];
+            packet[0] = packRGBAQ(red, green, blue, alpha, 1.0f);
+            packet[1] = packXYZ(centreX, centreY, z);
+            packet[2] = packRGBAQ(red, green, blue,
+                                  static_cast<int>(level * sun->Alphas[i].Edge * sun->Alphas[i].Centre), 1.0f);
+            packet[3] = packXYZ(x0, y0, z);
+            packet[4] = packRGBAQ(red, green, blue,
+                                  static_cast<int>(level * sun->Alphas[i + 1].Edge * sun->Alphas[i].Centre), 1.0f);
+            packet[5] = packXYZ(x1, y1, z);
             PacketSize += 6;
         }
     }
