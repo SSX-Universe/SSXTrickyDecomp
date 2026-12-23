@@ -466,27 +466,24 @@ void cBxCamera::func_00175F50()
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00176720__FPiT0T0T0);
 #ifdef SKIP_ASM
-// 94.3%, see doc/problematic_functions.md
 void func_00176720(int* first, int* second, int* before, int* after)
 {
     *first = -1;
     *second = -1;
     *before = -1;
     *after = -1;
-    int i = 0;
-    while (i < D_00337C58->Unknown730->Unknown1C->Unknown88) {
+    for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->getNumRiders(); i++) {
         if (D_00337C58->Unknown730->func_001814A8(i)->Unknown38 == 0) {
             *first = i;
         }
         if (D_00337C58->Unknown730->func_001814A8(i)->Unknown38 == 1) {
             *second = i;
         }
-        i++;
     }
     if (*first > 0) {
         *before = *first - 1;
     }
-    if (*first < D_00337C58->Unknown730->Unknown1C->Unknown88 - 1) {
+    if (*first < D_00337C58->Unknown730->Unknown1C->getNumRiders() - 1) {
         *after = *first + 1;
     }
 }
@@ -683,7 +680,7 @@ void cBxCamera::func_00177020()
 
 INCLUDE_ASM("_Unknown/tu_00175450", func_00177078__9cBxCamera);
 #ifdef SKIP_ASM
-// 94.3%, see doc/problematic_functions.md
+// 95.1%, see doc/problematic_functions.md
 // A camera for a mode of the camera.
 struct tCamModeName {
     int Mode;
@@ -756,8 +753,7 @@ void cBxCamera::func_00177078()
     int running = Unknown034;
     cReplay* replay = D_00337C58->Unknown730->Unknown40;
     Unknown01C = 0;
-    if (!replay || (replay->State != 3 && !(replay->isPlayback() && replay->Unknown34 == replay->Unknown30)) ||
-        Unknown004) {
+    if (!replay || (replay->State != 3 && !replay->isEndOfPlayback()) || Unknown004) {
         func_00175F50();
         func_00175CB0();
         func_00177020();
