@@ -102,7 +102,7 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00155588__14cAIUnknown5820);
 int cAIUnknown5820::func_00155588()
 {
     int points = func_00155440();
-    int step = reinterpret_cast<cBoarder*>(Unknown24C)->Unknown464->Unknown74;
+    int step = Unknown24C->Unknown464->Unknown74;
     if (step == 0 && points >= 50000) {
         return 0;
     }
@@ -262,7 +262,7 @@ INCLUDE_ASM("_Unknown/tu_001551C0", func_00155A20__14cAIUnknown5820);
 void cAIUnknown5820::func_00155A20()
 {
     MEM_fill(&Unknown74, 0, sizeof(Unknown74));
-    char* values = Unknown130;
+    tTrickNameDef* values = Unknown130;
     Unknown74.Unknown70 = -1;
     tRiderScoreEvent* event = Events;
     for (int i = 0; i < 12; i++) {
