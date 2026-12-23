@@ -22,7 +22,14 @@ extern float D_003385BC;
 extern unsigned short D_003385C0[8][16][64];
 extern unsigned short D_0033C5C0[8][64];
 extern unsigned short D_0033C9C0[];
-extern int D_003384D0[8];
+// Descriptive names: where a column of the results puts its text (func_001C0058 of cResultsOverlay). An enum and not an
+// int: retail moves the stores of these past the ones around them, which func_001C0050__21cHiScoreRecordOverlayi shows.
+enum tResultsAlign {
+    kResultsAlignLeft = 0,
+    kResultsAlignCentre = 1,
+    kResultsAlignRight = 2,
+};
+extern tResultsAlign D_003384D0[8];
 extern int D_003384F0[8];
 extern int D_00338510[16]; // the pad each line belongs to, -1 for none
 extern float D_00338598[];
@@ -63,7 +70,7 @@ public:
     /* 0x44 */ int Unknown44;
     /* 0x48 */ int Unknown48;
     /* 0x4C */ int Unknown4C;
-    /* 0x50 */ int Unknown50;
+    /* 0x50 */ bool Unknown50;
     // Inline members, declared in the reverse of their retail address order.
     float func_001BFC40(int index) const { return D_00338550[index + 1] - D_00338550[index]; }
     void func_001BFC10(int index, float delta) { D_00338550[index + 1] = D_00338550[index] + delta; }
@@ -71,8 +78,8 @@ public:
     void func_001BFBE0(int index, float value) { D_00338598[index] = value; }
     float func_001BFBB0(int index) const { return D_00338598[index + 1] - D_00338598[index]; }
     void func_001BFB80(int index, float delta) { D_00338598[index + 1] = D_00338598[index] + delta; }
-    int func_001BFB68(int index) const { return D_003384D0[index]; }
-    void func_001BFB50(int index, int value) { D_003384D0[index] = value; }
+    tResultsAlign func_001BFB68(int index) const { return D_003384D0[index]; }
+    void func_001BFB50(int index, tResultsAlign value) { D_003384D0[index] = value; }
     const unsigned short* func_001BFB40() const { return D_0033C9C0; }
     unsigned short* func_001BFB30() { return D_0033C9C0; }
     void func_001BFB20(const char* text) { func_0017CCB8(D_0033C9C0, text); }
@@ -127,7 +134,7 @@ public:
 
     /* 0x054 */ int Unknown054[4][10]; // per player slot: how many of each kind were unlocked
     /* 0x0F4 */ int Unknown0F4[4][10]; // the last of each kind
-    /* 0x194 */ int Unknown194[4]; // nonzero: the slot unlocked something
+    /* 0x194 */ bool Unknown194[4]; // nonzero: the slot unlocked something
     /* 0x1A4 */ int Unknown1A4; // the next line
     /* 0x1A8 */ int Unknown1A8;
     /* 0x1AC */ int Unknown1AC;
@@ -169,7 +176,7 @@ public:
     /* 0x054 */ unsigned short Unknown054[0x60];
     /* 0x114 */ const unsigned short* Unknown114;
     /* 0x118 */ unsigned short Unknown118[3][32];
-    /* 0x1D8 */ int Unknown1D8;
+    /* 0x1D8 */ bool Unknown1D8;
     /* 0x1DC */ float Unknown1DC;
     /* 0x1E0 */ unsigned short Unknown1E0[20];
     /* 0x208 */ unsigned short Unknown208[20];
@@ -266,7 +273,7 @@ public:
     /* 0xCC */ int UnknownCC;
     /* 0xD0 */ int UnknownD0[4];
     /* 0xE0 */ char UnknownE0[8];
-    /* 0xE8 */ int UnknownE8;
+    /* 0xE8 */ bool UnknownE8;
     /* 0xEC */ char UnknownEC[0x20];
 };
 

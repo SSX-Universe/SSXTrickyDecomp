@@ -142,7 +142,7 @@ public:
 // One of the two entries of cPopFinishOverlay. Size 0x3C.
 class tPopFinishEntry {
 public:
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ bool Unknown00;
     /* 0x04 */ int Unknown04; // frames until the entry fills in its text
     /* 0x08 */ int Unknown08; // it is waiting to
     /* 0x0C */ int Unknown0C;

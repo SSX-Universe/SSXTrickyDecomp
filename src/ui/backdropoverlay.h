@@ -37,7 +37,7 @@ public:
     // is 0 is grey. With animate set the selected text grows and shrinks.
     void func_001AA630(int align, float x, float y, const unsigned short* title, float scale,
                        const unsigned short** texts, int count, int selected, int picture, int arg, int animate,
-                       int* flags);
+                       bool* flags);
     int func_001AAC08(int pad);
     void func_001A89B0(int bits, float value);
     void func_001A8AD8(int bits, float value);

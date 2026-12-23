@@ -451,7 +451,7 @@ public:
     int func_00163D98(int id, int bit);
     int func_00163CC0(int which);
     int func_00163B38(int bit);
-    int func_00163BB8(int mode, int index);
+    bool func_00163BB8(int mode, int index);
     tAIUnknownCoursePart* func_00163468(int which, int index);
     void func_00166450();
     void func_001664B0();
@@ -537,8 +537,8 @@ public:
     /* 0x370C */ bool Unknown370C;
     /* 0x3710 */ int Unknown3710;
     /* 0x3714 */ char Unknown3714[0x100];
-    /* 0x3814 */ int Unknown3814; // a track
-    /* 0x3818 */ int Unknown3818; // a mode, as Unknown320 of the roster
+    /* 0x3814 */ tVenue Unknown3814; // a track
+    /* 0x3818 */ tGameMode Unknown3818; // a mode, as Unknown320 of the roster
     /* 0x381C */ int Unknown381C;
     /* 0x3820 */ int PointScale[4];
     /* 0x3830 */ int AvailablePoints[4];

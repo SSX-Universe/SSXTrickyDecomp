@@ -382,7 +382,7 @@ int tAIUnknownTable::func_00163B38(int bit)
 
 INCLUDE_ASM("main/gamedata", func_00163BB8__15tAIUnknownTableii);
 #ifdef SKIP_ASM
-int tAIUnknownTable::func_00163BB8(int mode, int index)
+bool tAIUnknownTable::func_00163BB8(int mode, int index)
 {
     int masks[10] = {0xFFFFFBFF, 0xFFFFFBFF, 0xFFFFFB3F, 0xFFFFFB7F, 0xFFFFFB3F,
                      0xFFFFFB3F, 0xFFFFFE00, 0xFFFFFB3F, 0xFFFFFBFF, 0xFFFFFFFF};

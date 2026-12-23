@@ -276,7 +276,7 @@ public:
     /* 0x060 */ int Unknown60;
     /* 0x064 */ int Unknown64; // a flag
     /* 0x068 */ const unsigned short* Choices[7]; // strings of the menu
-    /* 0x084 */ int Unknown84[7];
+    /* 0x084 */ bool Unknown84[7];
     /* 0x0A0 */ float UnknownA0;
     /* 0x0A4 */ float UnknownA4;
     /* 0x0A8 */ cUnknown23BB70* UnknownA8;

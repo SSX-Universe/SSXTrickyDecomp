@@ -5,6 +5,7 @@
 // strings of the locale tables).
 #include "ai/trickname.h"
 #include "bx/appman.h"
+#include "main/gamedata.h"
 #include "render/unknown337fe8.h"
 
 class cUnknownTextTable;
@@ -19,9 +20,9 @@ class cBXAudio;
 
 int func_0016BB58(int value); // at most 3
 int func_0016BAA8(int score, int course); // 0 to 2: gold, silver or bronze for a score; 3: none
-int func_0016B9A0(int index); // entries of three tables, -1 when out of range
-int func_0016B9C8(int index);
-int func_0016B9F0(int index);
+tVenue func_0016B9A0(int index); // entries of three tables, -1 when out of range
+tVenue func_0016B9C8(int index);
+tVenue func_0016B9F0(int index);
 
 int func_0017F158(cGame* game);
 void func_001FC728(void* record, float x, float y, float width, float height, int flags, float u, float v);

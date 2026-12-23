@@ -73,7 +73,7 @@ struct tPauseMenuEntry {
     /* 0x04 */ int Unknown04;
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Unknown0C; // the number of values (0: the line has none)
-    /* 0x10 */ int Unknown10; // the value picks a text instead of filling a bar
+    /* 0x10 */ bool Unknown10; // the value picks a text instead of filling a bar
     /* 0x14 */ const unsigned short* Unknown14;
 };
 
@@ -159,7 +159,7 @@ public:
     virtual void func_001D3AF8();
 
     /* 0x438 */ const unsigned short* Unknown438[5]; // the texts of the lines
-    /* 0x44C */ int Unknown44C[5]; // nonzero: the line can be chosen
+    /* 0x44C */ bool Unknown44C[5]; // nonzero: the line can be chosen
     /* 0x460 */ int Unknown460; // the selected line (0-4)
     /* 0x464 */ int Unknown464;
     /* 0x468 */ float Unknown468;
@@ -189,9 +189,9 @@ public:
 
     /* 0x438 */ int Unknown438; // the number of lines
     /* 0x43C */ int Unknown43C; // the number of venues
-    /* 0x440 */ int Unknown440[13]; // the venues
+    /* 0x440 */ tVenue Unknown440[13]; // the venues
     /* 0x474 */ unsigned short* Unknown474[15]; // the text of each line, in D_003CE378
-    /* 0x4B0 */ int Unknown4B0[13]; // nonzero: the venue can be chosen
+    /* 0x4B0 */ bool Unknown4B0[13]; // nonzero: the venue can be chosen
     /* 0x4E4 */ char Unknown4E4[8];
     /* 0x4EC */ int Unknown4EC[13]; // the picture of each venue
     /* 0x520 */ char Unknown520[0x38];
