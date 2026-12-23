@@ -48,8 +48,8 @@ cApplication::cApplication(cExecutionMan* executionMan) : cAppMan(executionMan),
     Unknown7C8 = 0;
     Unknown7C0 = 1;
     Unknown7C4 = 1;
-    Unknown5C = new ("Title Font", 0) cUnknown19C788(0);
-    Unknown60 = new ("Menu Font", 0) cUnknown19C788(0);
+    Unknown5C = reinterpret_cast<int>(new ("Title Font", 0) cUnknown19C788(0));
+    Unknown60 = reinterpret_cast<int>(new ("Menu Font", 0) cUnknown19C788(0));
 }
 #endif
 
@@ -228,8 +228,8 @@ INCLUDE_ASM("bx/appman", Purge__12cApplication);
 void cApplication::Purge()
 {
     debug_printf("cApplication::Purge\n");
-    delete Unknown60;
-    delete Unknown5C;
+    delete reinterpret_cast<cUnknown19C788*>(Unknown60);
+    delete reinterpret_cast<cUnknown19C788*>(Unknown5C);
     FILESYS_delbigsync(Unknown34, 100);
     FILESYS_delbigsync(Unknown38, 100);
     FILESYS_delbigsync(Unknown3C, 100);
@@ -368,7 +368,7 @@ INCLUDE_ASM("bx/appman", func_0017C2E8__12cApplication);
 #ifdef SKIP_ASM
 cUnknown19C788* cApplication::func_0017C2E8()
 {
-    return Unknown60;
+    return reinterpret_cast<cUnknown19C788*>(Unknown60);
 }
 #endif
 
@@ -376,7 +376,7 @@ INCLUDE_ASM("bx/appman", func_0017C2F0__12cApplication);
 #ifdef SKIP_ASM
 cUnknown19C788* cApplication::func_0017C2F0()
 {
-    return Unknown5C;
+    return reinterpret_cast<cUnknown19C788*>(Unknown5C);
 }
 #endif
 

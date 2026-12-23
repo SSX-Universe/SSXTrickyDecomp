@@ -155,8 +155,8 @@ public:
     // 0x054: its size, below
     /* 0x054 */ int Unknown54;
     /* 0x058 */ int Unknown58;
-    /* 0x05C */ cUnknown19C788* Unknown5C; // the title font
-    /* 0x060 */ cUnknown19C788* Unknown60; // the menu font
+    /* 0x05C */ int Unknown5C; // the title font, a cUnknown19C788*
+    /* 0x060 */ int Unknown60; // the menu font, a cUnknown19C788*
     /* 0x064 */ cAIUnknown64 Unknown64;
     /* 0x698 */ cUnknown23BB70 Unknown698;
     /* 0x724 */ cPS2GraphicsMan* Unknown724;
