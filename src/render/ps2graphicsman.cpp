@@ -162,7 +162,7 @@ cGraphicsMan::~cGraphicsMan()
 
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 97.3%, see doc/problematic_functions.md
+// 99.8%, see doc/problematic_functions.md
 // Sets the renderer up: the DMA/VIF/VU/GS reset, the packet buffers, the render thread with its semaphores and the GS
 // and DMA channel 1 interrupt handlers, the display modes, the texture, draw state and patch managers, then the default
 // dither, clear colour, brightness, display format and mode.
@@ -1550,7 +1550,7 @@ void cPS2GraphicsMan::func_001DFF88(int flag, int unknown, const cAIUnknown79C* 
 
 INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 90.8%, see doc/problematic_functions.md
+// 97.1%, see doc/problematic_functions.md
 // The display mode table (Tricky has one mode; SSX 3's has eight).
 extern tDisplayMode modes[];
 
@@ -1560,11 +1560,11 @@ void cPS2GraphicsMan::EnumerateDisplayModes()
     NumDisplayModes = 1;
     DisplayModes = modes;
     tDisplayMode* mode = modes;
-    int i = 0;
-    for (; i < NumDisplayModes; i++, mode++) {
-        int bpp = modes[i].FramePSM == 2 ? 16 : (modes[i].FramePSM == 1 ? 24 : 32);
+    const char* format = "%dx%dx%d (%.2fk)";
+    for (int i = 0; i < NumDisplayModes; i++, mode++) {
+        int bpp = mode->FramePSM == 2 ? 16 : (mode->FramePSM == 1 ? 24 : 32);
         float size = (GetBufferBlocks(mode->FrameWidth, mode->FrameHeight, mode->FramePSM, mode->ZPSM) << 8) / 1024.0f;
-        sprintf(mode->Name, "%dx%dx%d (%.2fk)", mode->FrameWidth, mode->FrameHeight, bpp, size);
+        sprintf(mode->Name, format, modes[i].FrameWidth, modes[i].FrameHeight, bpp, size);
     }
 }
 #endif
@@ -2909,7 +2909,7 @@ bool cPS2GraphicsMan::UploadImage(int unknown1, int unknown2, int unknown3, int 
 
 INCLUDE_ASM("render/ps2graphicsman", UploadImageRows__15cPS2GraphicsManiiiiiiii);
 #ifdef SKIP_ASM
-// 94.6%, see doc/problematic_functions.md
+// 95.3%, see doc/problematic_functions.md
 // Uploads rows of an image from main memory to the GS through the scratchpad: the bytes per row come from the pixel
 // format, then each chunk of at most 0x7FFF0 bytes gets a 0x90-byte packet (a DMA cnt tag, an A+D GIF tag with
 // BITBLTBUF, TRXPOS, TRXREG, TEXFLUSH and TRXDIR, an IMAGE GIF tag and a DMA ref, refe on the last chunk). dbp is
@@ -2943,7 +2943,6 @@ void cPS2GraphicsMan::UploadImageRows(int src, int dbp, int w, int height, int d
     }
 
     do {
-        unsigned long srcHi = static_cast<unsigned long>(src) << 32;
         int qwc;
         int rows = 0x7FFF0 / bpr;
         if (height < rows) {
@@ -2968,6 +2967,7 @@ void cPS2GraphicsMan::UploadImageRows(int src, int dbp, int w, int height, int d
         qwc = (bpr * rows) >> 4;
         packet[14] = static_cast<unsigned long>(qwc) | (1UL << 15) | (2UL << 58);
         packet[15] = 0;
+        unsigned long srcHi = static_cast<unsigned long>(src) << 32;
         packet[16] = qwc | (height != 0 ? srcHi | (3UL << 28) : srcHi);
         dsay += rows;
         packet[17] = 0;
