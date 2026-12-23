@@ -5,7 +5,6 @@
 #include "string.h"
 #include "ustr.h"
 
-int func_002FD260(const char* text); // strlen
 
 INCLUDE_ASM("_Unknown/tu_0017CC48", func_0017CC48__FPCUs);
 #ifdef SKIP_ASM

@@ -3,8 +3,8 @@
 #include "gamesock_libc.h"
 #include "stdarg.h"
 #include "stdio.h"
+#include "string.h"
 
-int func_002FD260(const char* text);
 
 #include "gamesock/string_.h"
 #endif

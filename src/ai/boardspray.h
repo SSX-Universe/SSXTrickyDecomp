@@ -54,7 +54,7 @@ struct tBoardSprayParticle1C20 {
     /* 0x90 */ float Unknown90; // where its texture is along the trail
     /* 0x94 */ float Unknown94; // its age
     /* 0x98 */ char Unknown98[4];
-    /* 0x9C */ int Unknown9C;
+    /* 0x9C */ bool Unknown9C; // the trail stops here
 };
 
 class cAIUnknown3E0Part1C20 {
@@ -63,8 +63,8 @@ public:
     void func_0012FED8(); // empties the ring
     void func_0012FEF0(cBoarder* boarder);
     void func_00130B98();
-    // Adds a particle of about this colour.
-    void func_00130960(const tBoarderRenderVector& colour, int arg);
+    // Adds a particle of about this colour; the trail stops at it when isEnd is set.
+    void func_00130960(const tBoarderRenderVector& colour, bool isEnd);
     // Lays out the points and velocities of the next particle.
     void func_001306B0(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
                        const t4Vector& velocity, float width, float alpha);

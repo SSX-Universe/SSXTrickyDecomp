@@ -13,6 +13,7 @@ public:
                                    const t4Matrix* skelMatrices, const t4Vector* boardCorners);
     void AddShadow(); // queues it with the graphics manager's patch manager
     void LockShadowTexture(); // makes its texture if it has none
+    int GetShadowLockTID() const { return mLockTexture; } // PSP name (from SSX 3)
 
     /* 0x000 */ t3Vector mObjUp;
     /* 0x00C */ t3Vector mProjPos;

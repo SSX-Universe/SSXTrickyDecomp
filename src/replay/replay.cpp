@@ -55,9 +55,9 @@ bool cReplay::isPauseAI() const
 {
     bool ret = false;
     switch (State) {
-    case 1:
-    case 2:
-    case 7:
+    case kGamePlayback:
+    case kInstantPlayback:
+    case kPlaybackStart:
         if (!Unknown48) {
             ret = true;
         }
@@ -68,23 +68,23 @@ bool cReplay::isPauseAI() const
             return true;
         }
         break;
-    case 4:
+    case kPlaybackStep:
         if (!(Unknown34 < Unknown30)) {
             ret = true;
         }
         break;
-    case 3:
-    case 5:
-    case 6:
-    case 8:
-    case 9:
+    case kPlaybackInput:
+    case kPlaybackUpdate:
+    case kPlaybackStepUpdate:
+    case kPlaybackLoad:
+    case kStartAutoReplay:
         ret = true;
         break;
-    case 0:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
+    case kGameRecording:
+    case kPreRace:
+    case kStartRace:
+    case kStartRace1:
+    case kReplayEnd:
         break;
     }
     return ret;
@@ -470,7 +470,7 @@ void cReplay::func_00190878(int arg)
             func_00190878(1);
         } else {
             Unknown34 = Unknown30;
-            State = 3;
+            State = kPlaybackInput;
         }
         return;
     }
@@ -491,7 +491,7 @@ void cReplay::func_00190878(int arg)
                 func_00178968(&a, &b, &c, &d, &index);
                 func_00178A28(a, b, c, d, rider->Unknown460, 0);
             } else {
-                State = 3;
+                State = kPlaybackInput;
             }
             return;
         }
@@ -789,8 +789,8 @@ INCLUDE_ASM("replay/replay", startRace__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::startRace()
 {
-    if (State == 10) {
-        State = 11;
+    if (State == kPreRace) {
+        State = kStartRace;
     }
 }
 #endif
@@ -808,21 +808,21 @@ void cReplay::func_00191298()
     }
     Unknown48 = 0;
     if (Unknown28 == 7) {
-        State = 3;
+        State = kPlaybackInput;
     }
     switch (State) {
-    case 11:
+    case kStartRace:
         gBucketMan.purgeBucket(3);
         gBucketMan.purgeBucket(0xD);
         gBucketMan.purgeBucket(4);
         D_00337C58->Unknown730->Unknown14->func_00115DF0();
         func_00115FE8(D_00337C58->Unknown730->Unknown14);
         func_00190D40();
-        State = 12;
+        State = kStartRace1;
         break;
-    case 0:
-    case 12:
-        State = 0;
+    case kGameRecording:
+    case kStartRace1:
+        State = kGameRecording;
         Unknown1C = 0;
         if (EndReplay) {
             if (!Loaded) {
@@ -831,7 +831,7 @@ void cReplay::func_00191298()
                 if (frame) {
                     frame->Unknown1C++;
                 }
-                State = 13;
+                State = kReplayEnd;
             }
         } else {
             if (!ReplayError && Unknown2C % 60 == 0) {
@@ -852,21 +852,21 @@ void cReplay::func_00191298()
             Unknown2C++;
         }
         break;
-    case 3:
+    case kPlaybackInput:
         func_001924A0();
         func_00191830();
         break;
-    case 2:
+    case kInstantPlayback:
         if (Unknown34 % 10 == 0) {
             if (func_001922A8()) {
-                State = 1;
+                State = kGamePlayback;
             } else {
-                State = 3;
+                State = kPlaybackInput;
             }
         }
         func_00191830();
         break;
-    case 9: {
+    case kStartAutoReplay: {
         D_00337C58->Unknown730->func_00181D40(0)->Unknown10->func_00175EB8(1);
         Unknown38EC.func_00195690();
         Unknown24 = D_00337C58->Unknown730->Unknown68;
@@ -919,20 +919,20 @@ void cReplay::func_00191298()
         } else {
             func_00191B60(0);
         }
-        State = 1;
+        State = kGamePlayback;
         AutoReplay = 1;
         break;
     }
-    case 8:
+    case kPlaybackLoad:
         func_00191830();
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-        State = 3;
+    case kPlaybackStep:
+    case kPlaybackUpdate:
+    case kPlaybackStepUpdate:
+    case kPlaybackStart:
+        State = kPlaybackInput;
         break;
-    case 10:
-    case 13:
+    case kPreRace:
+    case kReplayEnd:
         break;
     default:
         func_00191830();
@@ -987,16 +987,16 @@ void cReplay::func_00191830()
     case 10:
         func_0018F0D8();
         func_00190878(1);
-        State = 5;
+        State = kPlaybackUpdate;
         break;
     case 1:
         Unknown391C = 0;
         func_0018F0D8();
         func_00190878(1);
         if (Unknown34) {
-            State = 5;
+            State = kPlaybackUpdate;
         } else {
-            State = 6;
+            State = kPlaybackStepUpdate;
         }
         func_00174C30();
         break;
@@ -1005,9 +1005,9 @@ void cReplay::func_00191830()
         func_0018F168();
         func_00190878(1);
         if (Unknown34) {
-            State = 5;
+            State = kPlaybackUpdate;
         } else {
-            State = 6;
+            State = kPlaybackStepUpdate;
         }
         func_00174C30();
         break;
@@ -1022,9 +1022,9 @@ void cReplay::func_00191830()
         }
         func_00190878(1);
         if (Unknown34) {
-            State = 5;
+            State = kPlaybackUpdate;
         } else {
-            State = 6;
+            State = kPlaybackStepUpdate;
         }
         func_00174C30();
         break;
@@ -1034,30 +1034,30 @@ void cReplay::func_00191830()
         if (Unknown14->Next) {
             func_00191190();
             func_00190878(1);
-            State = 5;
+            State = kPlaybackUpdate;
             func_00174C30();
         }
         break;
     case 5:
         Unknown391C = 0;
         func_00190878(0);
-        State = 4;
+        State = kPlaybackStep;
         break;
     case 7:
-        State = 3;
+        State = kPlaybackInput;
         break;
     case 6:
-        if (State == 3) {
-            State = 1;
+        if (State == kPlaybackInput) {
+            State = kGamePlayback;
         } else {
-            State = 3;
+            State = kPlaybackInput;
         }
         break;
     case 8:
-        State = 2;
+        State = kInstantPlayback;
         break;
     default:
-        if (State != 3) {
+        if (State != kPlaybackInput) {
             Unknown48 = 1;
             func_00190878(0);
         }
@@ -1125,7 +1125,7 @@ void cReplay::func_00191B60(cUnknown195440* arg)
     Unknown391C = arg;
     Unknown28 = 0;
     AutoReplay = 0;
-    State = 7;
+    State = kPlaybackStart;
     func_0018F0D8();
     func_00190878(1);
 }
@@ -1148,14 +1148,14 @@ void cReplay::func_00191BE0()
         }
         if (EndReplay) {
             D_00337C58->Unknown730->PostAI->func_001147F8();
-            State = 13;
+            State = kReplayEnd;
         } else {
             if (Unknown1C) {
                 freeReplayFrame(Unknown1C);
                 Unknown1C = 0;
             }
             D_00337C58->Unknown730->PostAI->func_001147F8();
-            State = 0;
+            State = kGameRecording;
         }
     }
 }
@@ -1487,27 +1487,27 @@ bool cReplayCache::updateControlCmd(tControlCmd& cmd)
 {
     bool ret = false;
     switch (D_00337C58->Unknown730->Unknown40->State) {
-    case 0:
+    case kGameRecording:
         if (D_00337C58->Unknown730->Unknown40->EndReplay || D_00337C58->Unknown730->Unknown40->Loaded
             || D_00337C58->Unknown730->Unknown40->ReplayError) {
             break;
         }
         addControlCmd(cmd);
         ret = true;
-    case 3:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
+    case kPlaybackInput:
+    case kPlaybackUpdate:
+    case kPlaybackStepUpdate:
+    case kPlaybackStart:
+    case kPlaybackLoad:
+    case kStartAutoReplay:
+    case kPreRace:
+    case kStartRace:
+    case kStartRace1:
+    case kReplayEnd:
         break;
-    case 1:
-    case 2:
-    case 4:
+    case kGamePlayback:
+    case kInstantPlayback:
+    case kPlaybackStep:
         ret = getControlCmd(cmd);
         break;
     }
@@ -2263,8 +2263,8 @@ INCLUDE_ASM("replay/replay", startAutoReplay__7cReplay);
 #ifdef SKIP_ASM
 void cReplay::startAutoReplay()
 {
-    if (!AutoReplay && State != 9) {
-        State = 9;
+    if (!AutoReplay && State != kStartAutoReplay) {
+        State = kStartAutoReplay;
         D_00343050->BeginAllRiderSound();
     }
 }
@@ -2278,7 +2278,7 @@ void cReplay::stopAutoReplay()
         func_00191BE0();
         D_00343050->StopAllRiderSounds();
     }
-    State = 13;
+    State = kReplayEnd;
 }
 #endif
 
@@ -2497,8 +2497,7 @@ INCLUDE_ASM("replay/replay", func_00194268__7cReplay);
 void cReplay::func_00194268()
 {
     if (WriteIndex < WriteIndexMax) {
-        int index = WriteIndex++;
-        writeSetup(reinterpret_cast<char*>(&Unknown5C[index]), sizeof(cUnknown194D18));
+        writeSetup(Unknown5C[WriteIndex++].getSaveData(), sizeof(cUnknown194D18));
     } else {
         WriteSrc = 0;
         WriteSrcSize = 0;
@@ -2821,7 +2820,7 @@ bool cReplay::load(char** data)
         }
     }
     Unknown391C = 0;
-    State = 8;
+    State = kPlaybackLoad;
     Unknown28 = 1;
     for (int i = 0; i < D_00337C58->Unknown730->Unknown1C->Unknown88; i++) {
         D_00337C58->Unknown730->func_001814A8(i)->Unknown5AE0->func_00135EB8();

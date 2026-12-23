@@ -418,7 +418,6 @@ int cStartScreenSingle::unknownSlot6()
 
 INCLUDE_ASM("_Unknown/tu_001845A0", unknownSlot7__18cStartScreenSingle);
 #ifdef SKIP_ASM
-// 94.4%, see doc/problematic_functions.md
 void cStartScreenSingle::unknownSlot7()
 {
     cUnknown195FF0* box = &Text;
@@ -443,21 +442,18 @@ void cStartScreenSingle::unknownSlot7()
     case 10:
     case 11:
     case 12:
-        box->Unknown20 = 1;
-        box->Unknown24 = 0;
+        box->setCentred(true);
         func_0017CE38(text, func_001842A8(0x178), 1);
         func_00183538(text, 0, 1);
         break;
     case 6:
     case 7:
     case 8:
-        box->Unknown20 = 1;
-        box->Unknown24 = 0;
+        box->setCentred(true);
         func_00183538(func_001842A8(0x147), 0, 1);
         break;
     case 13:
-        box->Unknown20 = 1;
-        box->Unknown24 = 0;
+        box->setCentred(true);
         func_00183538(func_001842A8(0x180), 0, 1);
         break;
     case 16:
@@ -476,38 +472,32 @@ void cStartScreenSingle::unknownSlot7()
     case 23:
     case 24:
     case 25:
-        box->Unknown20 = 1;
-        box->Unknown24 = 0;
+        box->setCentred(true);
         func_00183538(func_001842A8(0x17F), 0, 1);
         break;
     case 26:
-        box->Unknown20 = 1;
-        box->Unknown24 = 0;
+        box->setCentred(true);
         func_0017CE70(text, "%s\\%s", func_001842A8(0x179), func_001842A8(0x184));
         func_00183538(text, 5, 1);
         break;
     case 18:
-        box->Unknown20 = 1;
-        box->Unknown24 = 0;
+        box->setCentred(true);
         func_0017CE70(text, "%s\\%s", func_001842A8(0x17B), func_001842A8(0x184));
         func_00183538(text, 5, 1);
         break;
     case 19:
-        box->Unknown20 = 1;
-        box->Unknown24 = 0;
+        box->setCentred(true);
         func_0017CE38(text, func_001842A8(0x17D), Unknown14BC);
         func_0017CE70(message, "%s\\%s", text, func_001842A8(0x184));
         func_00183538(message, 5, 1);
         break;
     case 20:
-        box->Unknown20 = 1;
-        box->Unknown24 = 0;
+        box->setCentred(true);
         func_0017CE70(text, "%s\\%s", appText(0x181), func_001842A8(0x184));
         func_00183538(text, 5, 1);
         break;
     case 21:
-        box->Unknown20 = 1;
-        box->Unknown24 = 0;
+        box->setCentred(true);
         func_0017CE38(text, func_001842A8(0x17E), Unknown14BC);
         if (Unknown14C0 == 1) {
             func_0017CE70(message, "%s\\%s\\%s", text, func_001842A8(0x183), func_001842A8(0x184));
