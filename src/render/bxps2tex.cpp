@@ -1,4 +1,5 @@
 #include "math/eamath.h"
+#include "math.h"
 #include "common.h"
 #include "render/bxps2tex.h"
 #include "render/ps2bezierman.h"
@@ -8,6 +9,7 @@
 #include "realmem.h"
 #include "bx/appman.h"
 #include "ai/ai.h"
+#include "fe/fe3dscene.h"
 
 int func_002FD478(const char* a, const char* b, int length);
 
@@ -42,6 +44,31 @@ void cPS2TexMan::Init()
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C0DA8__10cPS2TexMan);
+#ifdef SKIP_ASM
+// 79.21%, see doc/problematic_functions.md
+// The course has a pair of settings for one player and another for more; TEX1's K is -log2 of the first number, shifted
+// by L (the second), with four fraction bits.
+void cPS2TexMan::func_001C0DA8()
+{
+    cAIUnknown730* game = D_00337C58->Unknown730;
+    if (game && game->Unknown2C && game->Unknown2C->Unknown68) {
+        float scale;
+        Unknown00 = 0;
+        if (game->Unknown298 == 1) {
+            scale = game->Unknown2C->Unknown6C;
+            Unknown04 = game->Unknown2C->Unknown70;
+        } else {
+            scale = game->Unknown2C->Unknown74;
+            Unknown04 = game->Unknown2C->Unknown78;
+        }
+        Unknown08 = EA::Math::floatToInt(-(logf(scale) / 0.6931472f * (1 << Unknown04)) * 16.0f);
+    } else {
+        Unknown00 = 1;
+        Unknown04 = 0;
+        Unknown08 = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", Purge__10cPS2TexMan);
 #ifdef SKIP_ASM
@@ -1160,6 +1187,48 @@ void cPS2DrawStateMan::func_001C4F28(unsigned long* start, unsigned long* end, i
 #endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C4FE0__16cPS2DrawStateManRPUl);
+#ifdef SKIP_ASM
+unsigned long* cPS2DrawStateMan::func_001C4FE0(unsigned long*& chain)
+{
+    tTexStateNode* texState = 0;
+    cPS2TexMan* texMan = D_00337C58->Unknown724->mTexMan;
+    unsigned long* start = chain;
+    CurrentUnknown1C = -1;
+    CurrentUnknown20 = -1;
+    func_001C4220(&Current);
+    func_001C51F0(chain);
+    func_001C42A0();
+    for (int i = 0; i < NumSorted; i++) {
+        for (tDrawStateNode* node = Sorted[SortKeys[i] >> 16]; node; node = node->Unknown38) {
+            if (texState != node->TexState) {
+                texState = node->TexState;
+                if (texState->TextureA >= 0) {
+                    texMan->func_001C3818(texState->TextureA, 1, chain);
+                }
+                if (texState->TextureB >= 0) {
+                    texMan->func_001C3818(texState->TextureB, 2, chain);
+                }
+            }
+            func_001C5368(node, node->Unknown1C, node->Unknown20, chain);
+            node->Unknown30[0] = 0x60000000;
+            node->Unknown30[1] = 0;
+            *chain++ = static_cast<unsigned long>(static_cast<unsigned int>(node->Unknown2C)) << 32 | 0x50000000;
+            *chain++ = 0;
+        }
+    }
+    cAIUnknown730* game = D_00337C58->Unknown730;
+    if (game) {
+        // cGame's second base; ai/ai.h doesn't have its bases yet.
+        cGameModule* module = reinterpret_cast<cGameModule*>(&game->Unknown00[8]);
+        if (module->unknownSlot3()) {
+            texMan->func_001C3818(D_00337C58->Unknown30->Textures[28], 1, chain);
+        }
+    }
+    *chain++ = 0x70000000;
+    *chain++ = 0;
+    return start;
+}
+#endif
 
 INCLUDE_ASM("render/bxps2tex", func_001C51F0__16cPS2DrawStateManRPUl);
 #ifdef SKIP_ASM

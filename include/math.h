@@ -5,6 +5,7 @@
 extern "C" {
 #endif
 
+float logf(float x);
 float tanf(float x);
 
 #ifdef __cplusplus
