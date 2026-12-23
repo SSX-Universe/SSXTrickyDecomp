@@ -261,9 +261,18 @@ def data_progress():
     """(initialised data bytes owned by C/C++ segments, total initialised data bytes), as SSX 3's report counts it.
 
     Counts .data, .rodata and .sdata from the yaml: a byte is done when the segment that holds it is a C/C++ unit
-    or a data subsegment linked to one. Until the data sections are split into files this is 0."""
+    or a data subsegment linked to one. An undotted `data`/`rodata`/`sdata` entry of a unit in config/linked_cxx.txt
+    counts too: the link takes those bytes from the unit's compiled C++ (stage B, doc/data_sections.md)."""
+    linked = set()
+    table = ROOT / "config" / "linked_cxx.txt"
+    if table.exists():
+        linked = {l.split("#", 1)[0].strip() for l in table.read_text().splitlines()} - {""}
     entries = []
     for line in (ROOT / "config" / "us" / "ssxdvd.yaml").read_text().splitlines():
+        m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+),\s*(s?data|rodata),\s*([^\]]+)\]", line)
+        if m and m.group(3).strip() in linked:
+            entries.append((int(m.group(1), 16), "." + m.group(2)))
+            continue
         m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+),\s*([\w.]+)", line)
         if not m:
             m = re.match(r"\s*- \{\s*type:\s*([\w.]+),.*?start:\s*(0x[0-9A-Fa-f]+)", line)
