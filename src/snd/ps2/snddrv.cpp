@@ -461,7 +461,16 @@ void SNDDRV_strcat(unsigned char* dest, const unsigned char* src)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_initpacketbuffer);
 #ifdef SKIP_ASM
-// 98.3%, see doc/problematic_functions.md
+// Descriptive name: takes the next bytes of the packet buffer and returns where they start. The two block headers that
+// nothing is written to are taken with it: retail cuts packetbufused to 16 bits before it adds their size, which our
+// compiler leaves out when the addition is written in place (98.3%).
+static inline char* packetalloc(int size)
+{
+    char* block = D_003531C0.ppacketbuf + D_003531C0.packetbufused;
+    D_003531C0.packetbufused += size;
+    return block;
+}
+
 // Lays out the buffer of tagged blocks the sound thread sends the IOP each frame.
 void SNDDRV_initpacketbuffer(void)
 {
@@ -494,7 +503,7 @@ void SNDDRV_initpacketbuffer(void)
     if (D_00350FB8.sso.set.routemaincpufxtoiopcpu) {
         *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 2;
         D_003531C0.packetbufused += 4;
-        D_003531C0.packetbufused += 0xC;
+        packetalloc(0xC);
         MIX_setfxdest((int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused));
         D_003531C0.packetbufused += samples * 4;
     }
@@ -520,7 +529,7 @@ void SNDDRV_initpacketbuffer(void)
         *(int*)(D_003531C0.ppacketbuf + D_003531C0.packetbufused) = 5;
         D_003531C0.packetbufused += 4;
         // The DTS block is a 0xC-byte header and 0x800 bytes of output.
-        D_003531C0.packetbufused += 0xC;
+        packetalloc(0xC);
         D_003531C0.pdtsout = D_003531C0.ppacketbuf + D_003531C0.packetbufused;
         D_003531C0.packetbufused += 0x800;
     }
@@ -1256,7 +1265,6 @@ void SNDDRV_mirrorgains(int angle, short* x, short* y, int dx, int dy)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_set3dpos__Fi);
 #ifdef SKIP_ASM
-// 99.5%, see doc/problematic_functions.md
 // Works out the speaker gains of a channel's voices from its direction, then applies the volume.
 void SNDPLATFORM_set3dpos(int key)
 {
