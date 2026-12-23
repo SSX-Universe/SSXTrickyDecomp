@@ -31,14 +31,16 @@ decomp checkout. That project gets it from decomp.me's compiler store:
 `tools/worker_setup.sh` links it into worktrees. Nothing downloads it for you. `eegcc-2.95.3-V1.14.sha256` lists the
 checksums of the copy the match counts were measured with; `./configure.py --objects` warns about a file that differs.
 
-It needs `wine`. `./configure.py --objects` gives each checkout a Wine prefix of its own, `~/.wine-pool/<directory name>`,
-so that builds in several worktrees don't wait for one wineserver (set `WINEPREFIX` to use another one). The first run
-makes `~/.wine-pool/tricky-template` (580 MB); the prefixes hard-link its files and take 3 MB each. After a Wine upgrade,
-or when a worktree is gone, they can simply be deleted.
+It needs Wine, with 32-bit support. `configure.py` looks for `wine` and `wineserver` on `PATH`, next to the `wine`
+binary and in the usual folders (`WINE_DIRS`). `./configure.py --objects` gives each checkout a Wine prefix of its
+own, `~/.wine-pool/<directory name>`, so that builds in several worktrees don't wait for one wineserver (set `WINEPREFIX`
+to use another one). The first run makes `~/.wine-pool/tricky-template` (580 MB); the prefixes hard-link its files and
+take 3 MB each. After a Wine upgrade, or when a worktree is gone, they can simply be deleted.
 
-Without Wine or the compiler, the matching build and its link still work. In the `--objects` build the library units fail
-with "SN ee-gcc 1.14 / wine not found"; game units don't (`tools/check_func.py` on one works, and `ninja -k 0` builds
-them all). `tools/matching_report.py` needs every object, so it stops.
+Without the compiler or a working Wine, `./configure.py --objects` warns and says why, and the matching build and its
+link still work. In the `--objects` build the library units fail with "SN ee-gcc 1.14 / wine not found"; game units don't
+(`tools/check_func.py` on one works, and `ninja -k 0` builds them all). `tools/matching_report.py` needs every object, so
+it stops; `tools/verify_change.sh` leaves the library units out and says so.
 
 ## Which compiler the game used
 
@@ -57,8 +59,8 @@ We have been able to recover important compiler flags (for at least C) from a ma
 | Test                    | `-g -O2 -fno-edge-lcm`                   | Close to release flags but with -g (debug info) and no fp-omission |
 | Release (and ReleaseCD) | `-O2 -fno-edge-lcm -fomit-frame-pointer` | Adds fp-omission.                                                  |
 
-These are SSX OG's flags. `-fno-edge-lcm` doesn't fit Tricky's game code (measured: +119/-2 matches without it), so only
-EA's speech library (`lib/spch`) is built with it. See "Compiler flags" in `doc/decomp_workflow.md`.
+These are SSX OG's flags. `-fno-edge-lcm` doesn't fit Tricky's game code (measured: +119/-2 matches without it). Of the
+decompiled code only EA's speech library (`lib/spch`) is compiled with that flag, by the same compiler as the game. See "Compiler flags" in `doc/decomp_workflow.md`.
 
 `-fno-exceptions` is no longer a guess: without it, gcc 2.9 emits a
 `_GLOBAL_$F$<translation unit>` frame-registration entry into `.data` for every

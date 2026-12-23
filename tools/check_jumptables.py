@@ -377,7 +377,7 @@ def main():
     args = [a for a in sys.argv[1:] if a != "--list"]
     if any(a.startswith("-") for a in args):
         sys.exit(__doc__)
-    units = {u["name"]: u for u in json.load(open("objdiff.json"))["units"] if "base_path" in u}
+    units = {u["name"]: u for u in match_rules.buildable(json.load(open("objdiff.json"))["units"]) if "base_path" in u}
     only = args.pop() if len(args) == 2 and args[1] not in units else None
     if set(args) - set(units):
         sys.exit("no such unit: " + ", ".join(sorted(set(args) - set(units))))

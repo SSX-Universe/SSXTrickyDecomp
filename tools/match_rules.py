@@ -378,3 +378,11 @@ def compare(left, right):
     if matched and data_renames:
         notes.append("static data not linked yet: " + ", ".join(f"{t} = {c}" for t, c in sorted(data_renames)))
     return matched, pct, notes
+
+
+def buildable(units):
+    """The units of objdiff.json without EA's library units where configure.py found no way to build them."""
+    built = [u for u in units if not u["metadata"].get("not_built")]
+    if len(built) < len(units):
+        print(f"not checked: {len(units) - len(built)} EA library units, which can't be built here (see tools/cc/README.md)")
+    return built

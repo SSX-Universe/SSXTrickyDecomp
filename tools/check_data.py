@@ -220,7 +220,7 @@ def main():
     os.chdir(ROOT)
     if any(a.startswith("-") for a in sys.argv[1:]):
         sys.exit(__doc__)
-    units = {u["name"]: u for u in json.load(open("objdiff.json"))["units"] if "base_path" in u}
+    units = {u["name"]: u for u in match_rules.buildable(json.load(open("objdiff.json"))["units"]) if "base_path" in u}
     if set(sys.argv[1:]) - set(units):
         sys.exit("no such unit: " + ", ".join(sorted(set(sys.argv[1:]) - set(units))))
     chosen = [units[name] for name in sys.argv[1:] or units]

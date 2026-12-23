@@ -20,6 +20,9 @@ vtable (a virtual function declared in a header under a placeholder name) is cou
 import glob, json, os, re, subprocess, sys
 from collections import defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import match_rules
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NM = os.path.join(ROOT, "tools", "binutils", "mips-ps2-decompals-nm")
 OBJDUMP = os.path.join(ROOT, "tools", "binutils", "mips-ps2-decompals-objdump")
@@ -54,7 +57,7 @@ def references(path):
 
 
 def main():
-    units = json.load(open(os.path.join(ROOT, "objdiff.json")))["units"]
+    units = match_rules.buildable(json.load(open(os.path.join(ROOT, "objdiff.json")))["units"])
     current = {os.path.join(ROOT, u["base_path"]): u["name"] for u in units if "base_path" in u}
     missing = [name for path, name in current.items() if not os.path.exists(path)]
     if missing:

@@ -9,6 +9,8 @@ For each unit it diffs obj/target against obj/current with objdiff and classifie
                and the checker always agree;
   Partial      has C++ under #ifdef SKIP_ASM that does not match yet (objdiff's percentage is shown);
   Not started  still only an INCLUDE_ASM stub.
+`--without-libraries <file>` is for a machine that can't build EA's library units (no Wine or SN compiler): it leaves them
+out, lists them in the report, and writes that to <file> only. MATCHING.md and the graphic need every unit.
 Units with no source file (asm gaps between files, the SDK's crt0) are counted apart, not in the totals.
 """
 import datetime
@@ -101,7 +103,7 @@ def tag(unit, desc):
     return "descriptive" if unit in desc else ""
 
 
-def write_markdown(rows, kept, date, desc):
+def write_markdown(rows, kept, date, desc, output, unbuilt):
     by_unit = defaultdict(list)
     for unit, name, dem, size, status, mp in rows:
         by_unit[unit].append((name, dem, size, status, mp))
@@ -143,6 +145,8 @@ def write_markdown(rows, kept, date, desc):
           f"{n_desc} a descriptive one (marked `# descriptive` in the yaml, a name made up from the contents), and "
           f"{n_ph} are placeholders under `src/_Unknown/` ({len(ph_rows):,} of the {total:,} functions, awaiting "
           "proper splits).", ""]
+    if unbuilt:
+        L += ["**Not built here, so not counted above:**", *(f"- not built: `{unit}`" for unit in unbuilt), ""]
     L += ["## Per-file summary", ""]
     L += ["Only files with at least one Matching or Partial function are listed; the full breakdown below has every "
           "file. *Name*: `placeholder` is a unit under `src/_Unknown/`, `descriptive` a made-up file name.", ""]
@@ -168,8 +172,8 @@ def write_markdown(rows, kept, date, desc):
             for name, dem, size, status, mp in sorted(att, key=lambda x: (-x[4], x[0])):
                 L.append(f"| `{(dem or name).replace('|', chr(92) + '|')}` | {status} | {mp:.2f}% | {size} |")
             L.append("")
-    OUTPUT.write_text("\n".join(L) + "\n")
-    print(f"Wrote {OUTPUT.name}: {mat} matching, {par} partial, {nst} not started")
+    output.write_text("\n".join(L) + "\n")
+    print(f"Wrote {output.name}: {mat} matching, {par} partial, {nst} not started")
 
 
 # Initialised data sections of the retail ELF (file offset, size), from its section headers.
@@ -257,16 +261,26 @@ def write_graphic(rows, date, desc):
 def main():
     if not OBJDIFF_JSON.exists() or not (ROOT / "obj" / "target").exists() or not (ROOT / "obj" / "current").exists():
         sys.exit("obj/target, obj/current or objdiff.json missing. Run `./configure.py -c --objects && ninja -j3` first.")
+    output = OUTPUT
+    if len(sys.argv) == 3 and sys.argv[1] == "--without-libraries":
+        output = Path(sys.argv[2]).resolve()
+    elif len(sys.argv) > 1:
+        sys.exit(__doc__)
     os.chdir(ROOT)
     units = json.loads(OBJDIFF_JSON.read_text())["units"]
+    unbuilt = []
+    if output != OUTPUT:
+        unbuilt = [u["name"] for u in units if u["metadata"].get("not_built")]
+        units = [u for u in units if u["name"] not in unbuilt]
     rows = collect(units)
     no_src = {u["name"] for u in units if "base_path" not in u}
     kept = [r for r in rows if r[0] in no_src]
     rows = [r for r in rows if r[0] not in no_src]
     date = datetime.date.today().isoformat()
     desc = descriptive_units()
-    write_markdown(rows, kept, date, desc)
-    write_graphic(rows, date, desc)
+    write_markdown(rows, kept, date, desc, output, unbuilt)
+    if output == OUTPUT:
+        write_graphic(rows, date, desc)
 
 
 if __name__ == "__main__":

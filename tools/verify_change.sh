@@ -11,30 +11,47 @@
 #    and that no function that matches has a wrong switch jump table (tools/check_jumptables.py) or a wrong value in its own
 #    data (tools/check_data.py): objdiff doesn't compare those. Differences in partials are only listed;
 # 4. builds and links the full executable, which must end with "out/SLUS_203.26: OK".
+# Where EA's library units can't be built (no Wine or SN compiler, see tools/cc/README.md), it says so and checks the
+# rest: their functions count neither as matching nor as lost, and MATCHING.md and the graphic stay as they are.
 # Exit status 0 only when there is no DROP, no LOST-MATCH, no unknown callee, no wrong jump table or
 # data value, and the link is OK.
 BASE="${1:-HEAD}"
 cd "$(dirname "$0")/.." && . .venv/bin/activate || exit 1
 T=$(mktemp -d)
+trap 'rm -rf "$T"' EXIT
+STATUS=0
+NOTE=
 git show "$BASE:MATCHING.md" > "$T/base.md" || exit 1
-./configure.py -c --objects >/dev/null 2>&1
-ninja -j3 2>&1 | grep -E "error|FAILED" -A2 | head -20
-python3 tools/matching_report.py | head -1
-python3 tools/funcs_lost.py "$T/base.md" MATCHING.md | tee "$T/lost.txt"
+configure() { ./configure.py -c "$@" >"$T/configure.log" 2>&1 || { tail -5 "$T/configure.log"; echo "FAIL: configure.py stopped"; exit 1; }; }
+configure --objects
+UNBUILT=$(grep -c '"not_built": true' objdiff.json)
+REPORT=MATCHING.md
+if [ "$UNBUILT" = 0 ]; then
+    ninja -j3 2>&1 | grep -E "error|FAILED" -A2 | head -20
+    python3 tools/matching_report.py > "$T/report.log" || STATUS=1
+else
+    grep -A4 "^warning: SN ee-gcc" "$T/configure.log"
+    echo "NOT BUILT: $UNBUILT EA library units. Their matches are not counted below, and neither checked nor lost."
+    REPORT="$T/new.md"
+    ninja -j3 $(ninja -t targets all | sed -e '/_sn_ee_as$/d' -e 's/: [a-z_]*$//') 2>&1 | grep -E "error|FAILED" -A2 | head -20
+    python3 tools/matching_report.py --without-libraries "$REPORT" > "$T/report.log" || STATUS=1
+fi
+head -1 "$T/report.log"
+[ $STATUS = 0 ] || echo "FAIL: no matching report"
+python3 tools/funcs_lost.py "$T/base.md" "$REPORT" | tee "$T/lost.txt"
 CALLEES=0
 python3 tools/check_callees.py || CALLEES=1
 TABLES=0
 python3 tools/check_jumptables.py || TABLES=1
 VALUES=0
 python3 tools/check_data.py || VALUES=1
-./configure.py -c >/dev/null 2>&1
+configure
 LINK=$(ninja -j3 2>&1 | tail -1); echo "$LINK"
-STATUS=0
 grep -qE '^(DROP|LOST-MATCH)' "$T/lost.txt" && STATUS=1
 [ $CALLEES = 0 ] || { echo "FAIL: compiled code calls symbols that nothing defines"; STATUS=1; }
 [ $TABLES = 0 ] || { echo "FAIL: a matching function has a wrong jump table, or the tables could not be checked"; STATUS=1; }
 [ $VALUES = 0 ] || { echo "FAIL: a matching function has a wrong value in its data, or the data could not be checked"; STATUS=1; }
 case "$LINK" in *"out/SLUS_203.26: OK"*) ;; *) echo "FAIL: the linked executable is not byte-identical"; STATUS=1;; esac
-rm -rf "$T"
-[ $STATUS = 0 ] && echo "PASS" || echo "FAIL"
+[ "$UNBUILT" = 0 ] || NOTE=" (without the $UNBUILT EA library units, which were not built)"
+[ $STATUS = 0 ] && echo "PASS$NOTE" || echo "FAIL$NOTE"
 exit $STATUS
