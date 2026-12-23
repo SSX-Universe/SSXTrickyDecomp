@@ -507,8 +507,12 @@ public:
         Vel = v;
     }
     // SSX 3's inline functions.
+    // getInvMOI, getP and getW: descriptive names, after setInvMOI, setP and setW.
+    const t3Matrix& getInvMOI() const { return InvMOI; }
+    const t4Vector& getP() const { return BodyUnknown50; }
     const t4Vector& getL() const { return BodyUnknown60; }
     const t4Vector& getV() const { return Vel; }
+    const t4Vector& getW() const { return AngVel; }
     // Descriptive name: the velocity of the body's point at p.
     t4Vector pointVelocity(const t4Vector& p) const { return Vel + AngVel % (p - Pose.P); }
 };
